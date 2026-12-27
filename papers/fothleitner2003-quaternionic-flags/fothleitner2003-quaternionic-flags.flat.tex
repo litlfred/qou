@@ -305,7 +305,7 @@
 
 \title{Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}
 \author{Philip Foth, Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/3568300ac25d85742e4d2c91287f30185b210ad1}{\texttt{3568300ac}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -324,7 +324,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Geometry of Four-Vector Fields on Quaternionic Flag Manifolds}\\[0.8em]
 {\large Philip Foth, Frederick Leitner}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/602bf34abb251755b047a969a8fdf0f1155bb5c1}{\texttt{602bf34ab}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/3568300ac25d85742e4d2c91287f30185b210ad1}{\texttt{3568300ac}})}
 \end{center}
 
 \vspace{0.8em}
@@ -357,6 +357,10 @@ This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/
 In this paper we wish to describe certain natural $4$-vector fields on quaternionic flag manifolds. In the context of the Poisson geometry, a bi-vector field is penultimate in the study of the geometry of the underlying manifold. Analogously, we make use of a $4$-vector field, closed under the Schouten bracket with itself, which we call a \emph{quatrisson} structure, to reveal the internal structures of certain natural spaces arising in geometry, namely quaternionic flag manifolds. A more general definition involving a multi-vector field was first given in \cite{azcarraga-perelomov-perezbueno1996}. Another generalization, the Nambu-Poisson structure, was studied in \cite{takhtajan1994}.
 
 Quaternionic flag manifolds possess natural group invariant quatrisson structures, and the study of the geometry of the flag manifolds can be pursued in the natural setup of quatrisson 4-vector fields and tetraplectic structures \cite{foth2002}. In particular, we describe the so-called Bruhat quatrisson 4-vector fields on quaternionic flag manifolds where the leaf decompositions coincide with the Bruhat decompositions of $\mathrm{GL}_n(\mathbb{H})$ defined purely combinatorially. We also show that the existence of the Bruhat decomposition leads to a description of the tetraplectic leaves in the group $\mathrm{Sp}(n)$ in terms of the dressing action on the group.
+
+\begin{quote}
+\textbf{Status (this edition, 2026-12-26).} For the Bruhat $4$-vector field of the source, the leaves are not the Bruhat cells when $n\ge3$ (\hyperref[rem:fl-leaves-are-cells-withdrawn]{Theorem 5.7, withdrawn}), and the leaves in $\mathrm{Sp}(n)$ are not the dressing orbits when $n\ge2$ (\hyperref[rem:fl-leaves-are-dressing-orbits-withdrawn]{Theorem 7.2, withdrawn}). For another $4$-vector field the leaves are the Bruhat cells, for every $n$ (\hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}).
+\end{quote}
 
 Drinfeld \cite{drinfeld1983}, Lu and Weinstein \cite{luweinstein1990}, Semenov-Tian-Shansky \cite{semenov-tian-shansky1985}, and Soibelman \cite{soibelman1991} first described this setup in the context of standard Poisson geometry, and this viewpoint has been elaborated by many others. Several important features of the Poisson geometry of flag manifolds readily translate to our situation, including Schubert calculus and a version of generalized hamiltonian dynamics. We suggest that further studies of these structures might lead to interesting results related to the geometry and (equivariant) differential calculus on quaternionic flag manifolds as well as quantum groups.
 
@@ -767,7 +771,7 @@ and denoting by $\Lambda^L$ and $\Lambda^R$ the left and right invariant $4$-vec
 
 \begin{proposition}[{Proposition 4.1 (The Bruhat quatrisson structure on $\mathbb{HP}^1$)}]
   \label{prop:fl-bruhat-quatrisson-hp1}
-  \blockannot[compiled]{prop:fl-bruhat-quatrisson-hp1}{FothLeitner2003.BruhatQuatrisson.prop_4_1}{fothleitner2003-quaternionic-flags/hp1/fl-bruhat-quatrisson-hp1.md}
+  \blockannot[compiled]{prop:fl-bruhat-quatrisson-hp1}{FothLeitner2003.FlagManifold.prop_4_1}{fothleitner2003-quaternionic-flags/hp1/fl-bruhat-quatrisson-hp1.md}
   \uses{fl-hp1-kappa, def:fl-quatrisson, fl-spheroid-and-flag}
 \textbf{Proposition 4.1.} \emph{The 4-vector field $\kappa$ is a quatrisson structure on $\mathrm{Sp}(2)$. Moreover, $\kappa$ descends to a vector field $\aleph$ on $\mathbb{HP}^1\simeq\allowbreak{}\Sigma\backslash\mathrm{Sp}(2)$ inducing a $\Sigma$-invariant quatrisson structure on $\mathbb{HP}^1$, called the} Bruhat quatrisson structure.
 \end{proposition}
@@ -775,20 +779,44 @@ and denoting by $\Lambda^L$ and $\Lambda^R$ the left and right invariant $4$-vec
 \begin{proof}[{Proof (Lean verified): Proof of Proposition 4.1}]
   \label{prf:fl-bruhat-quatrisson-hp1}
   \blockannot[drafted]{prf:fl-bruhat-quatrisson-hp1}{}{fothleitner2003-quaternionic-flags/hp1/fl-bruhat-quatrisson-hp1-proof.md}
-  \uses{prop:fl-bruhat-quatrisson-hp1, sp2-commutator-table, prop:fl-schouten-bracket}
+  \uses{prop:fl-bruhat-quatrisson-hp1, sp2-commutator-table, prop:fl-schouten-bracket, lem:fl-kappa-multiplicative}
 The fact that $\kappa$ is a quatrisson structure on $\mathrm{Sp}(2)$ is nothing more than the fact that $[\kappa,\kappa]\in\bigwedge^7\chi(\mathrm{Sp}(2))=\allowbreak{}0$. To show that $\aleph$ is $\Sigma$-invariant, and hence descends, we may apply the same formalism of the Poisson case and show that for any $X\in\mathfrak{s}$ we have $\mathrm{ad}_X(\Lambda)=\allowbreak{}[X,\Lambda]=\allowbreak{}0$. This follows readily from the above commutator relations and the Leibniz rule of the Schouten bracket. It is clear that $[\aleph,\aleph]=0$. $\square$
 
 \begin{quote}
 \textbf{Erratum E4.3} \emph{(settled by the author, 2026-12-22)}. The proposition holds, but the first reason does not: $\dim\mathrm{Sp}(2)=10$, so $\bigwedge^7\chi(\mathrm{Sp}(2))\ne0$. The proof below replaces it.
 \end{quote}
 
-\textbf{Proof (this edition, erratum E4.3).} Invariant multivector fields on a Lie group satisfy $[P^L,Q^L]=[P,Q]^L$, $[P^R,Q^R]=-[P,Q]^R$ and $[P^L,Q^R]=0$, where the bracket on the right is the Schouten bracket of $\bigwedge\mathfrak{sp}_2$. So $[\kappa,\kappa]=\allowbreak{}[\Lambda,\Lambda]^L-\allowbreak{}[\Lambda,\Lambda]^R$, and it is enough to see that $[\Lambda,\Lambda]=0$.
+\textbf{Proof (this edition, erratum E4.3).} The idea is to compute $[\kappa,\kappa]$ on the group. Left- and right-invariant fields commute, so it splits into a left and a right copy of $[\Lambda,\Lambda]$, and this bracket vanishes because $\Lambda$ is a product of only four vectors. On the quotient the bracket has too high a degree; there the work is to see that $\aleph$ is well defined and smooth.
 
-Write $\Lambda=\allowbreak{}x_0\wedge x_1\wedge x_2\wedge x_3$. By the Leibniz rule $[\Lambda,\Lambda]$ is a sum of terms $\pm[x_i,x_j]\wedge\hat x_i\wedge\hat x_j$, where $\hat x_i$ is the product of the three factors other than $x_i$. The product $\hat x_i\wedge\hat x_j$ has six factors taken from four vectors, so two of them are equal and it is $0$.
+For $X\in\mathfrak{sp}_2$ let $X^L(g)=L_{g*}X$ and $X^R(g)=R_{g*}X$ be the left- and right-invariant fields.
 
-For the descent, let $\sigma=\allowbreak{}\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$. Hence $\kappa$ is invariant under left and right translation by $\Sigma$. Invariance on the left makes it descend to $\aleph$ on $\Sigma\backslash\mathrm{Sp}(2)$; invariance on the right makes $\aleph$ invariant under $\Sigma$. Since $\kappa$ projects to $\aleph$, $[\kappa,\kappa]=0$ projects to $[\aleph,\aleph]=0$. $\square$
+\emph{Brackets of invariant fields.} We need
 
-Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1} proves this after translation to the identity, where $\kappa(g)$ is $\mathrm{Ad}_g\Lambda-\Lambda$ and $[\kappa,\kappa](g)$ is $\mathrm{Ad}_g[\Lambda,\Lambda]-\allowbreak{}[\Lambda,\Lambda]$. The brackets of invariant fields quoted at the start of the proof are not in Lean.
+\[
+[X^L,Y^L]=[X,Y]^L,\qquad [X^R,Y^R]=-[X,Y]^R,\qquad [X^L,Y^R]=0 .
+\]
+
+The first is the definition of the bracket of $\mathfrak{sp}_2$, together with the fact that left translations preserve brackets. For the second, let $\iota(g)=g^{-1}$. Since $\iota\circ R_g=L_{g^{-1}}\circ\iota$ and $\iota_*=-1$ on $\mathfrak{sp}_2$, the diffeomorphism $\iota$ takes $X^L$ to $-X^R$, so it takes the first identity to the second. For the third, fix $g$ and let $f$ be a smooth function near $g$. Put $F(a,b)=f(agb)$ for $a,b$ near $1$. Then $Y^Rf$ is the derivative of $F$ in $a$ along $Y$, and $X^Lf$ is its derivative in $b$ along $X$. So $X^LY^Rf$ and $Y^RX^Lf$ at $g$ are the two mixed second derivatives of $F$ at $(1,1)$, and these are equal.
+
+\emph{Multivector fields.} Extend $X\mapsto X^L$ and $X\mapsto X^R$ to products, $P\mapsto P^L$ and $P\mapsto P^R$. The Schouten bracket is determined by its values on vectors and functions through the Leibniz rule, and constants have zero bracket with everything. So the three identities extend from vectors to products:
+
+\[
+[P^L,Q^L]=[P,Q]^L,\qquad [P^R,Q^R]=-[P,Q]^R,\qquad [P^L,Q^R]=0,
+\]
+where the bracket on the right is the Schouten bracket of $\bigwedge\mathfrak{sp}_2$. With $\kappa=\Lambda^L-\Lambda^R$ this gives $[\kappa,\kappa]=\allowbreak{}[\Lambda,\Lambda]^L-\allowbreak{}[\Lambda,\Lambda]^R$, and it is enough to see that $[\Lambda,\Lambda]=0$.
+
+\emph{The bracket $[\Lambda,\Lambda]$.} Write $\Lambda=\allowbreak{}x_0\wedge x_1\wedge x_2\wedge x_3$. By the Leibniz rule $[\Lambda,\Lambda]$ is a sum of terms $\pm[x_i,x_j]\wedge\hat x_i\wedge\hat x_j$, where $\hat x_i$ is the product of the three factors other than $x_i$. The product $\hat x_i\wedge\hat x_j$ has six factors taken from four vectors, so two of them are equal and it is $0$.
+
+\emph{The descent.} Let $\sigma=\allowbreak{}\mathrm{diag}(\sigma_1,\sigma_2)\in\Sigma$. Then $\mathrm{Ad}_\sigma$ maps the matrix with entry $u\in\mathbb{H}$ at $(1,2)$ and $-\bar u$ at $(2,1)$ to the one with entry $\sigma_1u\bar\sigma_2$. Multiplication by unit quaternions on either side has determinant $1$ on $\mathbb{H}=\mathbb{R}^4$, and $\Lambda$ is the volume element of this copy of $\mathbb{H}$, so $\mathrm{Ad}_\sigma\Lambda=\Lambda$, that is, $\kappa(\sigma)=0$. Let $p(h)=\Sigma h$. For all $g,h$ we have $\kappa(gh)=\allowbreak{}L_{g*}\kappa(h)+\allowbreak{}R_{h*}\kappa(g)$: the terms $L_{g*}R_{h*}\Lambda$ on the right cancel (\hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3}). So $\kappa(\sigma h)=\allowbreak{}L_{\sigma*}\kappa(h)$. Since also $p\circ L_\sigma=p$, the value $p_*\kappa(h)$ depends only on $p(h)$. This defines $\aleph(p(h))=p_*\kappa(h)$. In the same way $\kappa(h\sigma)=\allowbreak{}R_{\sigma*}\kappa(h)$, so $\aleph$ is invariant under $\Sigma$.
+
+\emph{The field $\aleph$ is smooth.} Let $\gamma(X)$ be the vector field on $\mathbb{HP}^1$ whose value at $y$ is the derivative of $t\mapsto y\cdot\exp(tX)$ at $0$, and extend $\gamma$ to products. Then $p_*\Lambda^L(h)=\allowbreak{}\gamma(\Lambda)(p(h))$, and $p_*\Lambda^R(h)=\allowbreak{}\gamma(\mathrm{Ad}_{h^{-1}}\Lambda)(p(h))$. For a basis $b_i$ of $\bigwedge^4\mathfrak{sp}_2$ write $\mathrm{Ad}_{h^{-1}}\Lambda=\allowbreak{}\sum_if_i(h)\,b_i$. The functions $f_i$ are smooth, and they are functions of $p(h)$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$. A function on $\mathbb{HP}^1$ is smooth when its pull-back along the submersion $p$ is, so the $f_i$ are smooth functions on $\mathbb{HP}^1$, and
+
+\[
+\aleph=\gamma(\Lambda)-\sum_if_i\,\gamma(b_i)
+\]
+is a smooth $4$-vector field. Its bracket $[\aleph,\aleph]$ is a $7$-vector field on a manifold of dimension $4$, so it is $0$. $\square$
+
+Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Flag\allowbreak{}Manifold.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1} proves the proposition with these steps, on the Lie group $\mathrm{Sp}(2)$ and the $4$-dimensional manifold $\Sigma\backslash\mathrm{Sp}(2)$, which is taken as the definition of $\mathbb{HP}^1$. The charts of $\mathrm{Sp}(2)$ are Cayley transforms, and those of $\Sigma\backslash\mathrm{Sp}(2)$ come from a local slice of $\Sigma$ (\texttt{Unitary\allowbreak{}Lie.\allowbreak{}Expectation.\allowbreak{}exists\_\allowbreak{}slice}). The formula $[\kappa,\kappa]=\allowbreak{}[\Lambda,\Lambda]^L-\allowbreak{}[\Lambda,\Lambda]^R$ holds there for every Lie group and every $\Lambda$ (\texttt{br\_\allowbreak{}kappa\allowbreak{}VF}).
 \end{proof}
 
 \section{The Bruhat quatrisson structure in coordinates}
@@ -868,28 +896,30 @@ Then if $\Lambda^L$ and $\Lambda^R$ are the right and left invariant $4$-vector 
 
 Unlike the $\mathrm{Sp}(2)$ case, when $n>2$, one can readily check that $\kappa$ will not be a quatrisson structure on $\mathrm{Sp}(n)$ by making use of the Leibniz rule and commutator relations similar to those as above and noting that there will be some terms that will not cancel. However, we still have:
 
-\begin{proposition}[{Proposition 5.1 (The Bruhat quatrisson structure on $F_n$)}]
+\begin{proposition}[{Proposition 5.1, corrected (The Bruhat quatrisson structure on $F_n$)}]
   \label{prop:fl-bruhat-quatrisson-flag}
-  \blockannot[drafted]{prop:fl-bruhat-quatrisson-flag}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag.md}
+  \blockannot[compiled]{prop:fl-bruhat-quatrisson-flag}{FothLeitner2003.FlagManifold.prop_5_1}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag.md}
   \uses{fl-flag-lambda, def:fl-quatrisson, fl-spheroid-and-flag}
-\textbf{Proposition 5.1.} \emph{The 4-vector field $\kappa$ descends to $\Sigma\backslash\mathrm{Sp}(n)$, inducing a $\Sigma$-invariant quatrisson structure $\aleph$, called the} Bruhat quatrisson structure.
+\textbf{Proposition 5.1, corrected (this edition, erratum E5.4).} \emph{For every $n$ the 4-vector field $\kappa$ descends to exactly one 4-vector field $\aleph$ on $F_n=\Sigma\backslash\mathrm{Sp}(n)$. The field $\aleph$ is smooth and $\Sigma$-invariant. It is a quatrisson structure, that is, $[\aleph,\aleph]=0$, exactly for $n\le2$.} We keep the source's name for $\aleph$, the \emph{Bruhat quatrisson structure}, also for $n\ge3$.
+
+The source states that $\aleph$ is a quatrisson structure for every $n$. That is false for $n\ge3$.
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 5.1}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 5.1}]
   \label{prf:fl-bruhat-quatrisson-flag}
   \blockannot[drafted]{prf:fl-bruhat-quatrisson-flag}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag-proof.md}
-  \uses{prop:fl-bruhat-quatrisson-flag, prop:fl-bruhat-quatrisson-hp1, prop:fl-leaves-in-cells}
-For $\kappa$ to descend and be invariant we need to show that both the left and right translations by elements of the Spheroid leave $\kappa$ invariant, meaning that the adjoint action by the Spheroid on $\Lambda$ is trivial. This can be checked similarly to the $n=2$ case of \hyperref[prop:fl-bruhat-quatrisson-hp1]{Proposition 4.1}. One can also directly check that $[\aleph,\aleph]=0$ on $\Sigma\backslash\mathrm{Sp}(n)$, which will also follow from \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6}. $\square$
+  \uses{prop:fl-bruhat-quatrisson-flag, prop:fl-bruhat-quatrisson-hp1, rem:erratum-e5-4-lean}
+The field $\kappa$ is invariant under $\Sigma$, so it descends. Its bracket on $F_n$ is the image of its bracket on the group, where it can be computed in the Lie algebra. For $n\le2$ the image is $0$ because $F_n$ is too small, and for $n\ge3$ one permutation matrix shows that it is not.
 
-\begin{quote}
-\textbf{Erratum E5.4} \emph{(settled by the author, 2026-12-22)}. The descent and the $\Sigma$-invariance hold for every $n$. The equation $[\aleph,\aleph]=0$ is false for every $n\ge3$, so $\aleph$ is not a quatrisson structure there. The second reason given above rests on \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} and, through it, on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which is false (erratum E5.2).
-\end{quote}
+\textbf{Descent and invariance.} Let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entry $u\in\mathbb{H}$ at $(p,q)$, $-\bar u$ at $(q,p)$ and $0$ elsewhere, and let $\omega_{pq}$ be its volume element in the basis $u=1,i,j,k$, so that $\Lambda=\sum_{p<q}\omega_{pq}$. For $\sigma=\allowbreak{}\mathrm{diag}(\sigma_1,\dots,\sigma_n)\in\Sigma$ the map $\mathrm{Ad}_\sigma$ acts on $V_{pq}$ by $u\mapsto\sigma_pu\bar\sigma_q$, which has determinant $1$. So $\mathrm{Ad}_\sigma\Lambda=\Lambda$, and $\kappa$ is invariant under left and right translation by $\Sigma$, as in \hyperref[prf:fl-bruhat-quatrisson-hp1]{Proposition 4.1}. So $\kappa$ vanishes on $\Sigma$, and the value $\pi_*\kappa(g)$, with $\pi\colon\mathrm{Sp}(n)\to F_n$ the projection, depends only on $\pi(g)$. This is $\aleph(\pi(g))$. It is smooth because $\pi$ has smooth local sections, and it is $\Sigma$-invariant because $\kappa$ is.
 
-\textbf{Proof of the part that holds (this edition).} Let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entry $u\in\mathbb{H}$ at $(p,q)$, $-\bar u$ at $(q,p)$ and $0$ elsewhere, and let $\omega_{pq}$ be its volume element in the basis $u=1,i,j,k$, so that $\Lambda=\sum_{p<q}\omega_{pq}$. For $\sigma=\allowbreak{}\mathrm{diag}(\sigma_1,\dots,\sigma_n)\in\Sigma$ the map $\mathrm{Ad}_\sigma$ acts on $V_{pq}$ by $u\mapsto\sigma_pu\bar\sigma_q$, which has determinant $1$. So $\mathrm{Ad}_\sigma\Lambda=\Lambda$, and $\kappa$ is invariant under left and right translation by $\Sigma$, as in \hyperref[prf:fl-bruhat-quatrisson-hp1]{Proposition 4.1}.
+\textbf{The case $n\le2$.} The bracket $[\aleph,\aleph]$ is a $7$-vector field. The dimension of $F_n$ is $2n(n-1)\le4$, so $\bigwedge^7TF_n=0$.
 
-\textbf{Why $[\aleph,\aleph]\ne0$ for $n\ge3$ (this edition).} Translate from the right to the identity. Then $[\kappa,\kappa](g)$ becomes $\mathrm{Ad}_g\Omega-\Omega$ with $\Omega=[\Lambda,\Lambda]$, and $[\aleph,\aleph](\Sigma g)$ is its image in $\bigwedge^7(\mathfrak{sp}_n/\mathfrak{s})$, where $\mathfrak{sp}_n/\mathfrak{s}=\allowbreak{}\bigoplus_{p<q}V_{pq}$.
+\textbf{The bracket on $F_n$ comes from the group.} The fields $\kappa$ and $\aleph$ are related by $\pi$: $\pi_*\kappa(g)=\aleph(\pi(g))$. Brackets of related multivector fields are related, so $[\aleph,\aleph](\pi(g))=\allowbreak{}\pi_*[\kappa,\kappa](g)$. This is an induction on the degree. The bracket of a multivector field $W$ with a function $f$ is the contraction $df\,\lrcorner\,W$, so the Jacobi identity expresses $df\,\lrcorner\,[W,W']$ through the brackets of $df\,\lrcorner\,W$ with $W'$ and of $W$ with $df\,\lrcorner\,W'$, which have smaller degree. A multivector of positive degree at a point is zero when all its contractions with covectors are, and every covector at a point of $F_n$ is the differential of a smooth function on $F_n$.
 
-The bracket of $4$-vectors is symmetric and $[\omega_{pq},\omega_{pq}]=0$, as for $n=2$, so $\Omega$ is twice the sum of $[\omega_{pq},\omega_{rs}]$ over unordered pairs of different blocks. Such a bracket is $0$ unless the two blocks share exactly one index. If they do, their commutators lie in the third block of the same triple of indices, so $[\omega_{pq},\omega_{rs}]$ has three factors from $V_{pq}$, three from $V_{rs}$ and one from that third block. Different pairs of blocks therefore contribute to different summands of $\bigwedge^7\bigl(\bigoplus V_{pq}\bigr)$.
+On the group, left- and right-invariant fields commute, so $[\kappa,\kappa]$ is the left translate of $\Omega=[\Lambda,\Lambda]$ minus its right translate. Translated from the right to the identity it is $\mathrm{Ad}_g\Omega-\Omega$. The kernel of $\pi_*$ becomes the diagonal subalgebra $\mathfrak{s}$. So $[\aleph,\aleph](\pi(g))$ is the image of $\mathrm{Ad}_g\Omega-\Omega$ in $\bigwedge^7(\mathfrak{sp}_n/\mathfrak{s})$, where $\mathfrak{sp}_n/\mathfrak{s}=\allowbreak{}\bigoplus_{p<q}V_{pq}$.
+
+\textbf{The case $n\ge3$.} The bracket of $4$-vectors is symmetric and $[\omega_{pq},\omega_{pq}]=0$, as for $n=2$, so $\Omega$ is twice the sum of $[\omega_{pq},\omega_{rs}]$ over unordered pairs of different blocks. Such a bracket is $0$ unless the two blocks share exactly one index. If they do, their commutators lie in the third block of the same triple of indices, so $[\omega_{pq},\omega_{rs}]$ has three factors from $V_{pq}$, three from $V_{rs}$ and one from that third block. Different pairs of blocks therefore contribute to different summands of $\bigwedge^7\bigl(\bigoplus V_{pq}\bigr)$.
 
 Take for $g$ the permutation matrix $w$ of $(1\,2)$ with entries $w_{21}=1$, $w_{12}=-1$ and $w_{rr}=1$ for $r\ge3$. On $V_{12}$ the map $\mathrm{Ad}_w$ is $u\mapsto\bar u$, which has determinant $-1$, so $\mathrm{Ad}_w\omega_{12}=\allowbreak{}-\omega_{12}$. For $r\ge3$ it exchanges $\omega_{1r}$ and $\omega_{2r}$, and it fixes every other $\omega_{pq}$. The part of $\Omega$ with three factors from each of $V_{12}$ and $V_{13}$ is $2[\omega_{12},\omega_{13}]$, and the same part of $\mathrm{Ad}_w\Omega$ is $\mathrm{Ad}_w\,2[\omega_{12},\omega_{23}]=\allowbreak{}-2[\omega_{12},\omega_{13}]$. So this part of $[\aleph,\aleph](\Sigma w)$ is
 
@@ -897,9 +927,13 @@ Take for $g$ the permutation matrix $w$ of $(1\,2)$ with entries $w_{21}=1$, $w_
 -4\,[\omega_{12},\omega_{13}].
 \]
 
-It is not zero. The commutator of the elements $u\in V_{12}$ and $v\in V_{13}$ is the element $-\bar uv\in V_{23}$. The coefficient of $E^{2,3}\wedge S_i^{1,2}\wedge S_j^{1,2}\wedge S_k^{1,2}\wedge S_i^{1,3}\wedge S_j^{1,3}\wedge S_k^{1,3}$ in $[\omega_{12},\omega_{13}]$ comes only from the commutator $[E^{1,2},E^{1,3}]=-E^{2,3}$, and it is $\pm1$. $\square$
+It is not zero. The commutator of the elements $u\in V_{12}$ and $v\in V_{13}$ is the element $-\bar uv\in V_{23}$. The coefficient of $E^{2,3}\wedge S_i^{1,2}\wedge S_j^{1,2}\wedge S_k^{1,2}\wedge S_i^{1,3}\wedge S_j^{1,3}\wedge S_k^{1,3}$ in $[\omega_{12},\omega_{13}]$ comes only from the commutator $[E^{1,2},E^{1,3}]=-E^{2,3}$, and it is $\pm1$. So $[\aleph,\aleph]\ne0$. $\square$
 
-Both parts are in Lean for every $n$: see \hyperref[rem:erratum-e5-4-lean]{erratum E5.4, formalised}.
+\begin{quote}
+\textbf{Erratum E5.4} \emph{(settled by the author, 2026-12-22)}. The source gives two reasons for $[\aleph,\aleph]=0$: a direct check, and \hyperref[conj:fl-leaves-in-cells]{Proposition 5.6}. The second rests on \hyperref[rem:fl-embeddings-respect-withdrawn]{Lemma 5.5}, which is false (erratum E5.2). The computation at the matrix $w$ is also in \hyperref[rem:erratum-e5-4-lean]{erratum E5.4, formalised}.
+\end{quote}
+
+In Lean, for every $n$ and with no hypotheses: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Flag\allowbreak{}Manifold.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}1}. Brackets of related fields are \texttt{Quatrisson\allowbreak{}Action.\allowbreak{}related\_\allowbreak{}br}.
 \end{proof}
 
 \section{Multiplicative actions}
@@ -961,7 +995,7 @@ Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}lemma\_\allowbreak{}5\_\
 
 \begin{proposition}[{Proposition 5.4 (The action on $F_n$ is multiplicative)}]
   \label{prop:fl-action-multiplicative}
-  \blockannot[compiled]{prop:fl-action-multiplicative}{FothLeitner2003.prop_5_4}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative.md}
+  \blockannot[compiled]{prop:fl-action-multiplicative}{FothLeitner2003.FlagManifold.prop_5_4}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative.md}
   \uses{prop:fl-bruhat-quatrisson-flag, def:fl-mult-act, lem:fl-kappa-multiplicative}
 \textbf{Proposition 5.4.} \emph{Let $\aleph$ be the Bruhat quatrisson structure on $\Sigma\backslash\mathrm{Sp}(n)$. The action map}
 
@@ -998,7 +1032,7 @@ By \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3}, $\kappa(hg)=\allowbreak{}L
 
 This is the multiplicativity identity of Definition 5.2 for the action, with respect to $\kappa\oplus\aleph$. $\square$
 
-Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}4} proves this identity in the abstract setting of \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3}. Only the descent part of \hyperref[prop:fl-bruhat-quatrisson-flag]{Proposition 5.1} is used, and it holds for every $n$. For $n\ge3$ the field $\aleph$ is not quatrisson (erratum E5.4), so Definition 5.2 is read for a $4$-vector field without that condition. The Lean statement assumes the two equations for $\beta_g$ and $\beta_y$, and that $\aleph(p(h))=p_*\kappa(h)$.
+Lean: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Flag\allowbreak{}Manifold.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}4} proves this for every $n$, on the Lie group $\mathrm{Sp}(n)$ and the manifold $\Sigma\backslash\mathrm{Sp}(n)$, with the derivatives of the translations and of the action. The charts of $\mathrm{Sp}(n)$ are Cayley transforms, and those of $\Sigma\backslash\mathrm{Sp}(n)$ come from a local slice of $\Sigma$ (\texttt{Unitary\allowbreak{}Lie.\allowbreak{}Expectation.\allowbreak{}exists\_\allowbreak{}slice}). The descent of $\kappa$ is part of the statement: $\kappa$ vanishes on $\Sigma$ because $\mathrm{Ad}_\sigma\Lambda=\Lambda$, so $p_*\kappa(h)$ depends only on $p(h)$. For $n\ge3$ the field $\aleph$ is not quatrisson (erratum E5.4), so Definition 5.2 is read for a $4$-vector field without that condition.
 \end{proof}
 
 \phantomsection\label{fl-embeddings}
@@ -1014,175 +1048,29 @@ A_{r,r+1}=\begin{pmatrix}\mathrm{Id}&&&0\\&a&b&\\&c&d&\\0&&&\mathrm{Id}\end{pmat
 \]
 with $a$ in the $r$-th row.
 
-\begin{lemma}[{Lemma 5.5 (The embeddings respect $\kappa$)}]
-  \label{lem:fl-embeddings-respect}
-  \blockannot[drafted]{lem:fl-embeddings-respect}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-embeddings-respect.md}
-  \uses{fl-embeddings, fl-hp1-kappa, fl-flag-lambda}
-\textbf{Lemma 5.5.} \emph{The embeddings $f_{r,r+1}\colon\mathrm{Sp}(2)\hookrightarrow\mathrm{Sp}(n)$ respect the multiplicative 4-vector fields $\kappa$.}
-\end{lemma}
-
-\begin{proof}[{Proof (sketch): Proof of Lemma 5.5}]
-  \label{prf:fl-embeddings-respect}
-  \blockannot[drafted]{prf:fl-embeddings-respect}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-embeddings-respect-proof.md}
-  \uses{lem:fl-embeddings-respect}
-Straightforward. $\square$
-
-\begin{quote}
-\textbf{Erratum E5.2} \emph{(accepted by the author, 2026-12-18)}. False for $n\ge3$ in the reading "$f=f_{r,r+1}$ is a map of $4$-vector fields", $f_*\kappa_{\mathrm{Sp}(2)}(A)=\allowbreak{}\kappa_{\mathrm{Sp}(n)}(f(A))$, which is the reading \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} needs for $F_w$ to be a tetraplectomorphism. The check below finds the obstruction.
-\end{quote}
-
-\textbf{Check (this edition, erratum E5.2).} Write $\kappa(x)=\allowbreak{}R_{x*}(\mathrm{Ad}_x\Lambda-\allowbreak{}\Lambda)$, which is $L_{x*}\Lambda-R_{x*}\Lambda$. Since $f$ is a group homomorphism, $f\circ R_A=R_{f(A)}\circ f$ and $f_*\mathrm{Ad}_A=\allowbreak{}\mathrm{Ad}_{f(A)}f_*$, so with $g=f(A)$ and $\Lambda'=\Lambda_n-f_*\Lambda_2$ (the sum over the positive roots $(p,q)\ne(r,r+1)$):
-
-\[
-\kappa_{\mathrm{Sp}(n)}(g)-f_*\kappa_{\mathrm{Sp}(2)}(A)=R_{g*}\bigl(\mathrm{Ad}_g\Lambda'-\Lambda'\bigr).
-\]
-
-So the lemma holds at $A$ exactly when $\mathrm{Ad}_g\Lambda'=\Lambda'$.
-
-For each pair $p<q$ let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entry $u\in\mathbb{H}$ at $(p,q)$, $-\bar u$ at $(q,p)$ and $0$ elsewhere; then $E^{p,q},S^{p,q}_i,S^{p,q}_j,S^{p,q}_k$ is the basis $u=1,i,j,k$ of $V_{pq}$ and its term of $\Lambda$ is the volume element $\omega_{pq}$ of $V_{pq}\cong\mathbb{H}$. Take $n=3$, $r=1$, so $\Lambda'=\omega_{13}+\omega_{23}$, and $A=\allowbreak{}\begin{pmatrix}c&-s\\ s&c\end{pmatrix}$ with $c=\cos\theta$, $s=\sin\theta$, which lies in $\mathrm{Sp}(2)$. Then $\mathrm{Ad}_g$ preserves $W=V_{13}\oplus V_{23}$ and acts on the third-column entries $(u,v)$ by $(u,v)\mapsto(cu-sv,\,su+cv)$. Identify $W=\mathbb{H}\otimes\mathbb{R}^2$ with basis $x\otimes e_a$. The coefficient of $1\otimes e_1\wedge i\otimes e_1\wedge j\otimes e_1\wedge k\otimes e_2$ in $\mathrm{Ad}_g(\omega_{13}+\allowbreak{}\omega_{23})$ is $c^3s$ from $\omega_{13}$ and $(-s)^3c$ from $\omega_{23}$, and it is $0$ in $\omega_{13}+\omega_{23}$. So
-
-\[
-\mathrm{Ad}_g\Lambda'-\Lambda'\ne0\quad\text{whenever}\quad c^3s-s^3c=\tfrac14\sin4\theta\ne0,
-\]
-for example at $\theta=\pi/7$. Hence $f_*\kappa_{\mathrm{Sp}(2)}\ne\kappa_{\mathrm{Sp}(3)}\circ f$. The same block $V_{p r}\oplus V_{p,r+1}$ or $V_{r q}\oplus V_{r+1,q}$ exists for every $n\ge3$ and every $r$, so the lemma fails for all $n\ge3$. The cause: in the Poisson case of \cite{lu1999} the corresponding term is the symplectic form $\omega_1+\omega_2$ on $\mathbb{C}^2$, which is $\mathrm{U}(2)$-invariant, while the sum of the two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant (it is not even invariant under the real rotations). The identity does hold for $A$ in the normaliser of the diagonal subgroup, $\Sigma_2$ and the Weyl element, since those permute the $V_{pq}$ other than $V_{r,r+1}$ and act on each of these with determinant $1$. A numerical check of the coordinates of $\mathrm{Ad}_g\Lambda'-\Lambda'$ in a basis of $\mathfrak{sp}_3$ gives the same non-zero answer.
-
-\textbf{No repair by changing $\Lambda$ (this edition).} For $n=3$ the requirement that both $f_{1,2}$ and $f_{2,3}$ respect $\kappa$ is the pair of linear conditions $\mathrm{ad}_X(\Lambda-\allowbreak{}f_{r*}\Lambda_2)=\allowbreak{}0$ for $X\in f_{r*}\mathfrak{sp}_2$, $r=1,2$, on $\Lambda\in\bigwedge^4\mathfrak{sp}_3$. The homogeneous part has trivial kernel (the two copies of $\mathfrak{sp}_2$ generate $\mathfrak{sp}_3$, and $\bigwedge^4\mathfrak{sp}_3$ has no invariants since $H^4(\mathrm{Sp}(3);\mathbb{R})=0$), and the inhomogeneous system has no solution. So no choice of $\Lambda$ makes the lemma true.
-
-\textbf{In Lean (this edition).} For every $n\ge3$ and every pair of rows, neighbouring or not, the formula for the difference and the counterexample are in \hyperref[rem:erratum-e5-2-lean]{erratum E5.2, formalised}.
-\end{proof}
-
-\section{Tetraplectic leaves and Bruhat cells}
+\phantomsection\label{rem:fl-embeddings-respect-withdrawn}\section{Tetraplectic leaves and Bruhat cells}
 \label{sec:fl-leaves-and-cells}
 \sectionannot{sec:fl-leaves-and-cells}
-\begin{proposition}[{Proposition 5.6 (Tetraplectic leaves of $\mathrm{Sp}(n)$)}]
-  \label{prop:fl-leaves-in-cells}
-  \blockannot[drafted]{prop:fl-leaves-in-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells.md}
-  \uses{def:fl-tetraplectic-leaf, fl-bruhat-decomposition, lem:fl-kappa-multiplicative, lem:fl-embeddings-respect, prop:fl-action-multiplicative}
-\textbf{Proposition 5.6.} \emph{Every tetraplectic leaf $L$ of $\mathrm{Sp}(n)$ lies entirely in some $\mathcal{Z}_w$. If $L_w$ is a tetraplectic leaf containing the permutation matrix $P_w$ corresponding to some $w\in S_n$, and we write $w=\prod_{i=1}^m\tau_i$ as a minimal product of adjacent transpositions, we have a tetraplectomorphism}
+\begin{conjecture}[{Conjecture (Proposition 5.6 of the source: tetraplectic leaves of $\mathrm{Sp}(n)$)}]
+  \label{conj:fl-leaves-in-cells}
+  \blockannot[drafted]{conj:fl-leaves-in-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells.md}
+  \uses{def:fl-tetraplectic-leaf, fl-bruhat-decomposition}
+\textbf{Conjecture.} \emph{Every tetraplectic leaf $L$ of $\mathrm{Sp}(n)$ lies entirely in some $\mathcal{Z}_w$.}
 
-\[
-F_w\colon L_{\tau_1}\times\dots\times L_{\tau_m}\to L_w,\qquad (l_1,\dots,l_m)\mapsto l_1l_2\cdots l_m .
-\]
+This is the first claim of Proposition 5.6 of the source, whose proof rests on \hyperref[rem:fl-embeddings-respect-withdrawn]{Lemma 5.5}, which is false. It is true for $n\le3$. For $n=2$ the only lower cell is $\Sigma$, where $\kappa=0$, so a leaf of positive dimension stays in the open cell; for $n=3$ see the remark below. The other claims of that proposition, and what is known, are in the \hyperref[rem:fl-leaves-in-cells-known]{remark below}.
+\end{conjecture}
 
-\emph{Moreover, for $\sigma\in\Sigma$, the tetraplectic leaf through $\sigma P_w$ equals $\sigma L_w$.}
-\end{proposition}
-
-\begin{proof}[{Proof (sketch): Proof of Proposition 5.6}]
-  \label{prf:fl-leaves-in-cells}
-  \blockannot[drafted]{prf:fl-leaves-in-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-in-cells-proof.md}
-  \uses{prop:fl-leaves-in-cells, def:fl-tetraplectic-leaf, prop:fl-bruhat-quatrisson-flag, rem:erratum-e5-4-lean, thm:fl-leaves-are-cells-corrected, lem:fl-embeddings-respect}
-(cf. \cite{lu1999}, \cite{soibelman1991}.) Immediately follows from the discussion above. $\square$
-
-\begin{quote}
-\textbf{Status (this edition, 2026-12-25).}
-\begin{itemize}
-  \item The first claim is proved for $n=3$: no tetraplectic leaf of positive dimension meets a lower Bruhat cell.
-  \item For every $n$, no leaf passes through $\Sigma P_w\Sigma$ when $0<\mathrm{len}\,w<\mathrm{len}\,w_0$.
-  \item The last claim holds for every $n$. Left translation by $\sigma\in\Sigma$ carries $\kappa$ to itself, because $\mathrm{Ad}_\sigma\Lambda=\Lambda$ (erratum E5.4), so it carries leaves to leaves (proof of the last claim below).
-  \item The factorisation $F_w$ is vacuous for $n\ge3$: no leaf passes through $P_\tau$ for an adjacent transposition $\tau$.
-  \item For the corrected field $\aleph^+$ of the \hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}, the product map of the length-$1$ cells onto the cell of $w$ is a diffeomorphism of leaves. It is not a tetraplectomorphism for any positive weights.
-  \item For $n\ge4$ the first claim is still open at the points of the lower cells off $\Sigma P_w\Sigma$.
-\end{itemize}
-\end{quote}
-
-\textbf{No leaf through $\Sigma P_w\Sigma$ (this edition, every $n$).} Translate from the right, so that $\kappa(g)=\allowbreak{}\mathrm{Ad}_g\Lambda-\allowbreak{}\Lambda$. Write $\Lambda=\sum_{p<q}\omega_{pq}$, with $\omega_{pq}$ the volume element of $V_{pq}$ (as in erratum E5.2). The permutation $P_w$ permutes the $V_{pq}$, and it reverses the orientation exactly on a set $I$ of pairs with $\vert I\vert =\mathrm{len}\,w$. So $\omega_0=\allowbreak{}\kappa(P_w)=\allowbreak{}-2\sum_{J\in I}\omega_J$, and its image is $S_0=\bigoplus_{J\in I}V_J$, of dimension $r=4\,\mathrm{len}\,w$.
-
-\begin{itemize}
-  \item Near $\omega_0$ the $4$-vectors whose image has dimension $r$ form a submanifold, since the image moves continuously where its dimension is constant. Its tangent space at $\omega_0$ lies in $\bigwedge^3S_0\wedge\mathfrak{sp}_n$.
-  \item A leaf through $P_w$ has dimension $r$, lies in that rank locus, and has tangent space $S_0$. So $\mathrm{ad}_X(\mathrm{Ad}_{P_w}\Lambda)\in\bigwedge^3S_0\wedge\mathfrak{sp}_n$ for every $X\in S_0$.
-  \item Since $0<\vert I\vert <\binom n2$, there are pairs $J\in I$ and $K\notin I$ that share exactly one index. (Take any $J\in I$ and $K\notin I$. If they are disjoint, the pair joining an index of $J$ to an index of $K$ works with one of them.)
-  \item Let $X\in V_J$ be nonzero. Only the term $\pm\omega_K$ of $\mathrm{Ad}_{P_w}\Lambda$ has three legs in $V_K$. So the component of $\mathrm{ad}_X(\mathrm{Ad}_{P_w}\Lambda)$ in $\bigwedge^3V_K\otimes V_{J\triangle K}$ is the map $[X,\cdot\,]\colon V_K\to\allowbreak{} V_{J\triangle K}$, which is not zero.
-  \item That component has at most one leg in $S_0$, so it is not in $\bigwedge^3S_0\wedge\mathfrak{sp}_n$. This contradiction shows that no leaf passes through $P_w$. By $\Sigma$-invariance, none passes through $\Sigma P_w\Sigma$ either.
-\end{itemize}
-
-\textbf{The first claim for $n=3$ (this edition).}
-
-\emph{Step 1: reduction to rotations.} The cell of $s_a$ is $\Sigma\{R^{a}_\theta:0<\allowbreak{}\theta\le\allowbreak{}\pi/2\}\Sigma$, where $R^a_\theta$ is the real rotation in rows $a,a+1$. This follows from the decomposition $\mathrm{Sp}(2)=\allowbreak{}\Sigma_2\{R_\theta\}\Sigma_2$. By the Iwasawa decomposition, the cell of $s_as_b$ is the product of the two cells. In $\Sigma R^1_\theta\Sigma R^2_\phi\Sigma$ the middle factor moves to the outside, because $\mathrm{diag}(a,b,c)=\allowbreak{}\mathrm{diag}(a,a,c)\,\mathrm{diag}(1,1,v^{-1})\,\mathrm{diag}(1,v,v)$ with $v=a^{-1}b$. The rank of $\kappa$ is invariant under $\Sigma$ on both sides.
-
-\emph{Step 2: the rank at a real point.} For $O\in\mathrm{SO}(3)$ split $\mathfrak{sp}_3=\allowbreak{}\mathfrak{so}_3\oplus\allowbreak{}\mathrm{Sym}^2\mathbb{R}^3\otimes\mathrm{Im}\,\mathbb{H}$. The identity part of $\mathrm{Sym}^2$ drops out; put $V=\mathrm{Sym}^2_0\mathbb{R}^3$. The volume element of $S\otimes\mathrm{Im}\,\mathbb{H}$ is the cube $S^3\in\mathrm{Sym}^3V\otimes\bigwedge^3\mathrm{Im}\,\mathbb{H}$ (Cauchy decomposition). The image of $\kappa(O)$ is invariant under $\mathrm{Sp}(1)$ acting on $\mathrm{Im}\,\mathbb{H}$, so it has the form (its $\mathfrak{so}_3$ part) $\oplus\,U\otimes\mathrm{Im}\,\mathbb{H}$. Hence
-$\operatorname{rank}\kappa(O)=\allowbreak{}\dim\operatorname{span}\{F_1,F_2,F_3\}+\allowbreak{}3\dim U,\qquad F_k=\allowbreak{}\sum_r[OE_rO^{\mathsf T}]_k\,(OS_rO^{\mathsf T})^3-\allowbreak{}S_k^3,$
-where $E_r,S_r$ are the antisymmetric and symmetric unit matrices of the pair $r$, and $U$ is the space of essential variables of the cubics $F_k$.
-
-\emph{Step 3: exact ranks.} Put $t=\tan\theta/2$ and $u=\tan\phi/2$ in $(0,1]$; all entries are then rational.
-
-\begin{itemize}
-  \item On a cell of length $1$, $\det(CC^{\mathsf T})$ is a positive multiple of $t^6(1-t^2)^4p_{20}(t)$, and the fourth Gram invariant of the essential variables is a positive multiple of $t^8(1-t^2)^8p_8(t)$. Sturm's theorem shows that $p_{20}$ and $p_8$ have no root in $(0,1]$. So the rank is $3+3\cdot4=15$ for $0<t<1$, and $4$ at $t=1$, which is $P_w$.
-  \item On a cell of length $2$, in both orders of the factors, the gcd of the $3\times3$ minors of the coefficient matrix and the gcd of the $5\times5$ minors of the essential-variable matrix have no zero in $(0,1)^2$. So the rank there is $18$. On each edge, where one parameter is $1$, the rank is $15$. At the corner, $P_w$, it is $8$.
-\end{itemize}
-
-A leaf has dimension $4l$, equal to the rank. So in a lower cell a leaf could only pass through $\Sigma P_w\Sigma$, and by the step above none does. On the identity cell $\Sigma$, $\kappa=0$ and the leaves are points. $\square$
-
-\textbf{$F_w$ for the corrected field (this edition).} Identify the cell of $\tau$ with $\mathbb{H}$ through $h\mapsto\mathcal{B}P_\tau x_\tau(h)$, and put $F_w(\ldots,\mathcal{B}P_{\tau_i}x(h_i),\ldots)=\allowbreak{}\mathcal{B}P_{\tau_1}x(h_1)\cdots P_{\tau_m}x(h_m)$. Moving the root groups past the permutation matrices gives the normal form $\mathcal{B}P_w\prod x_\beta(h_i)$, so $F_w$ is a diffeomorphism onto the cell of $w$.
-
-Take $n=3$, $w=s_1s_2$ and $h_1=h_2=1$, and compare $F_{w*}(\aleph^+\allowbreak{}_{\tau_1}+\allowbreak{}\aleph^+\allowbreak{}_{\tau_2})$ with $\aleph^+$ in the Plücker coordinates of the tangent space. They differ in exactly one coordinate, by $-t_{13}$. For $s_2s_1$ the same happens. For $s_1s_2s_1$ the defect equations, which are linear in the weights, have only the solution $0$. So no positive weights make $F_w$ a tetraplectomorphism.
-
-The computations are exact over $\mathbb{Q}$ and are not in Lean.
-
-\begin{quote}
-\textbf{Erratum E5.5} \emph{(settled by the author, 2026-12-22)}. The tetraplectic leaves do not fill $\mathrm{Sp}(n)$ for any $n\ge2$. Let $A$ be a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$ in $\mathrm{Sp}(2)$. At the point $f_{1,2}(A)$ (for $n=2$ this is $A$) the field $\kappa$ has rank $7+8(n-2)$. This is odd, so no tetraplectic leaf passes through the point.
-\end{quote}
-
-\textbf{Check (this edition, erratum E5.5).} By \hyperref[def:fl-tetraplectic-leaf]{Definition 3.7} a leaf $L$ has dimension $4l$, and its tangent space at a point is the image of $\kappa^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ there. So the rank of $\kappa$ at a point of a leaf is divisible by $4$. Translate from the right to the identity, so that $\kappa(g)$ becomes $\mathrm{Ad}_g\Lambda-\Lambda$.
-
-\emph{The case $n=2$.} Put $H_x=\mathrm{diag}(x,-x)$ for $x\in\{i,j,k\}$. The map $\mathrm{Ad}_A$ fixes $E$ and sends $S_x$ to $T_x=\allowbreak{}\cos2\theta\,S_x\pm\allowbreak{}\sin2\theta\,H_x$. So $\kappa(A)$ becomes
-
-\[
-E\wedge\bigl(T_i\wedge T_j\wedge T_k-S_i\wedge S_j\wedge S_k\bigr).
-\]
-
-For $\sin2\theta\ne0$ the seven vectors $E,T_i,T_j,T_k,S_i,S_j,S_k$ are linearly independent. Contracting with the dual vectors of $T_i,T_j,T_k$ gives $\pm E$. Contracting with the dual vector of $E$ and those of two of the $T_x$ gives $\pm$ the third, and likewise for the $S_x$. So the image of $\kappa^\sharp$ has dimension $7$.
-
-\emph{The case $n\ge3$.} Let $V_{pq}\subset\mathfrak{sp}_n$ be the matrices with entry $u\in\mathbb{H}$ at $(p,q)$, $-\bar u$ at $(q,p)$ and $0$ elsewhere, and let $\omega_{pq}$ be its volume element, so that $\Lambda=\sum_{p<q}\omega_{pq}$. Put $g=f_{1,2}(A)$. The map $\mathrm{Ad}_g$ preserves the image $D$ of $\mathfrak{sp}_2$ under $f_{1,2}$ and each $W_r=V_{1r}\oplus V_{2r}$ with $r\ge3$, and it is the identity on the other $V_{pq}$. These subspaces are independent, so $\kappa(g)$ is a sum of one $4$-vector on $D$ and one on each $W_r$, and its image is the direct sum of their images.
-
-\begin{itemize}
-  \item The $4$-vector on $D$ is that of the case $n=2$, and its image has dimension $7$.
-  \item The $4$-vector on $W_r$ is $\mathrm{Ad}_g(\omega_{1r}+\allowbreak{}\omega_{2r})-\allowbreak{}(\omega_{1r}+\allowbreak{}\omega_{2r})$, the same for every $r$. For $n=3$ the image of $\aleph^\sharp$ is all of $V_{12}\oplus W_3$ by \hyperref[rem:erratum-e5-3-lean]{erratum E5.3}, so the image of this $4$-vector is all of $W_r$, of dimension $8$.
-\end{itemize}
-
-So the rank of $\kappa$ at $g$ is $7+8(n-2)$. $\square$
-
-\textbf{Consequence for Theorem 5.7.} Modulo $\mathfrak{s}$ the $4$-vector on $D$ becomes a multiple of $\omega_{12}$, which is not zero by erratum E5.3. So the rank of $\aleph$ at $\Sigma g$ is $4+8(n-2)$. The point $\Sigma g$ lies in the Bruhat cell of $(1\,2)$, which has dimension $4$. Hence Theorem 5.7 fails for every $n\ge3$.
-
-\textbf{Proof of the last claim (this edition).} Let $\sigma\in\Sigma$ and write $l_g$ and $r_g$ for left and right translation by $g$, so that $\kappa(g)=\allowbreak{}(l_g)_*\Lambda-\allowbreak{}(r_g)_*\Lambda$ (the other reading of the source's left and right conventions changes only the sign of $\kappa$, which does not affect the argument). Left and right translations commute, and $(l_\sigma)_*\Lambda=\allowbreak{}(r_\sigma)_*\mathrm{Ad}_\sigma\Lambda$ at the identity. The proof of the \hyperref[prop:fl-bruhat-quatrisson-flag]{Bruhat quatrisson structure on the flag} shows $\mathrm{Ad}_\sigma\Lambda=\Lambda$, because $\mathrm{Ad}_\sigma$ acts on each block $V_{pq}$ by $u\mapsto\sigma_pu\bar\sigma_q$, which has determinant $1$. Hence, for every $g$,
-
-\[
-(l_\sigma)_*\kappa(g)=(l_{\sigma g})_*\Lambda-(r_g)_*(l_\sigma)_*\Lambda=(l_{\sigma g})_*\Lambda-(r_g)_*(r_\sigma)_*\Lambda=(l_{\sigma g})_*\Lambda-(r_{\sigma g})_*\Lambda=\kappa(\sigma g).
-\]
-
-So $l_\sigma$ is a diffeomorphism of $\mathrm{Sp}(n)$ that carries $\kappa$ to $\kappa$. Conditions 1 to 3 of \hyperref[def:fl-tetraplectic-leaf]{Definition 3.7} are statements about $\kappa$ along a submanifold and about inclusions of such submanifolds, and condition 4 does not involve the submanifold. All of them are preserved by a diffeomorphism that carries $\kappa$ to itself, and so is the inverse $l_{\sigma^{-1}}$. Hence $L\mapsto\sigma L$ is a bijection from the tetraplectic leaves through $P_w$ onto the tetraplectic leaves through $\sigma P_w$. In particular, if $L_w$ is a tetraplectic leaf containing $P_w$, then $\sigma L_w$ is a tetraplectic leaf containing $\sigma P_w$, and it is the only one exactly when $L_w$ is the only leaf through $P_w$. $\square$
-
-The argument uses only $\mathrm{Ad}_\sigma\Lambda=\Lambda$, which holds for every $n$ (\hyperref[rem:erratum-e5-4-lean]{erratum E5.4, formalised}). It does not use \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, and it does not show that any leaf exists through $P_w$.
-\end{proof}
-
-\phantomsection\label{fl-leaves-as-orbits}
+\phantomsection\label{rem:fl-leaves-in-cells-known}\phantomsection\label{fl-leaves-as-orbits}
 More explicitly, one can follow \cite{lu1999} to identify $L_w$ with the $\mathcal{V}_w$-orbit of $P_w$, and in the next section we will define and exploit the analogues of the dressing action \cite{semenov-tian-shansky1985} to get clearer picture of the tetraplectic leaves. In any case, we have the following:
 
 \begin{quote}
-\textbf{Status (this edition, 2026-12-25).} For $n\ge3$ and $0<\mathrm{len}\,w<\mathrm{len}\,w_0$ there is no tetraplectic leaf $L_w$ through $P_w$: at $P_w$ the image of $\kappa$ leaves the locus where the rank stays $4\,\mathrm{len}\,w$ (\hyperref[prf:fl-leaves-in-cells]{proof of Proposition 5.6}). So the identification applies only to $w=e$ and to $n=2$; for the longest $w$ it is open. On $F_n$ the orbit picture holds for the corrected field $\aleph^+$, whose leaves are the $\mathcal{U}$-orbits (\hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}).
+\textbf{Status (this edition, 2026-12-25).} For $n\ge3$ and $0<\mathrm{len}\,w<\mathrm{len}\,w_0$ there is no tetraplectic leaf $L_w$ through $P_w$: at $P_w$ the image of $\kappa$ leaves the locus where the rank stays $4\,\mathrm{len}\,w$ (\hyperref[rem:fl-leaves-in-cells-known]{proof of Proposition 5.6}). So the identification applies only to $w=e$ and to $n=2$; for the longest $w$ it is open. On $F_n$ the orbit picture holds for the corrected field $\aleph^+$, whose leaves are the $\mathcal{U}$-orbits (\hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}).
 \end{quote}
 
-\begin{theorem}[{Theorem 5.7 (Tetraplectic leaves are Bruhat cells)}]
-  \label{thm:fl-leaves-are-cells}
-  \blockannot[drafted]{thm:fl-leaves-are-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells.md}
-  \uses{prop:fl-bruhat-quatrisson-flag, prop:fl-leaves-in-cells, fl-spheroid-and-flag}
-\textbf{Theorem 5.7.} \emph{The tetraplectic leaf decomposition of the quaternionic flag manifold $F_n\simeq\allowbreak{}\mathcal{B}\backslash\mathrm{GL}_n(\mathbb{H})$ arising from the Bruhat quatrisson structure coincides with the Bruhat cell decomposition.}
-\end{theorem}
-
-\begin{proof}[{Proof (sketch): Proof of Theorem 5.7}]
-  \label{prf:fl-leaves-are-cells}
-  \blockannot[drafted]{prf:fl-leaves-are-cells}{}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-proof.md}
-  \uses{thm:fl-leaves-are-cells, prop:fl-leaves-in-cells}
-The important point is that any tetraplectic leaf in $\mathrm{Sp}(n)$ under the quotient map $\mathrm{Sp}(n)\to\allowbreak{}\Sigma\backslash\mathrm{Sp}(n)$ maps tetraplectomorphically onto a Bruhat cell, as follows from the results in this section. $\square$
-
-\begin{quote}
-\textbf{Erratum E5.3} \emph{(settled by the author, 2026-12-19)}. The statement fails for $n=3$: at points $\Sigma f_{1,2}(A)$ of the $4$-dimensional cell of $(1\,2)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, the Bruhat $4$-vector field has rank $12$, so the leaf through them is open. The argument above rests on \hyperref[prop:fl-leaves-in-cells]{Proposition 5.6} and, through it, on \hyperref[lem:fl-embeddings-respect]{Lemma 5.5}, which is false (erratum E5.2). Formalised in \hyperref[rem:erratum-e5-3-lean]{erratum E5.3} as \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}. A true statement for every $n$ is the \hyperref[thm:fl-leaves-are-cells-corrected]{corrected theorem}.
-\end{quote}
-\end{proof}
-
-\begin{theorem}[{Theorem 5.7, corrected (a $4$-vector field whose leaves are the Bruhat cells)}]
+\phantomsection\label{rem:fl-leaves-are-cells-withdrawn}\begin{theorem}[{Theorem 5.7, corrected (a $4$-vector field whose leaves are the Bruhat cells)}]
   \label{thm:fl-leaves-are-cells-corrected}
   \blockannot[compiled]{thm:fl-leaves-are-cells-corrected}{FothLeitner2003.BruhatField.leaves_are_cells}{fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected.md}
-  \uses{fl-spheroid-and-flag, fl-matrix-subgroups, thm:fl-leaves-are-cells}
+  \uses{fl-spheroid-and-flag, fl-matrix-subgroups, rem:fl-leaves-are-cells-withdrawn}
 \textbf{Theorem 5.7, corrected (this edition, erratum E5.3).} \emph{For $p<q$ let $\upsilon_{pq}=\allowbreak{}e_{pq}\wedge ie_{pq}\wedge je_{pq}\wedge ke_{pq}$ be the volume element of $\mathbb{H}e_{pq}\subset\mathfrak{u}=\allowbreak{}\mathrm{Lie}(\mathcal{U})$. Let $\Lambda^+\allowbreak{}=\sum_{p<q}t_{pq}\,\upsilon_{pq}$ with real $t_{pq}>0$, for instance $t_{pq}=1$, and let $\aleph^+$ be the image of $\Lambda^+$ under the infinitesimal right action of $\mathcal{U}$ on $F_n=\allowbreak{}\mathcal{B}\backslash\mathrm{GL}_n(\mathbb{H})$. Then at every point $x\in F_n$ the image of $(\aleph^+\allowbreak{})^\sharp\colon\bigwedge^3T_x^*\to\allowbreak{} T_x$ is the tangent space of the Bruhat cell through $x$. So $\aleph^+$ has rank $4\,\mathrm{len}(w)$ on the cell of $w$. Every cell is connected, and a connected subset of $F_n$ on which $\aleph^+$ has constant rank lies in one cell. So the leaves of $\aleph^+$, the maximal connected integral manifolds of the image, are the Bruhat cells.}
 \end{theorem}
 
@@ -1324,43 +1212,13 @@ The Iwasawa decomposition is stated in the paper without proof or citation (\hyp
 \phantomsection\label{fl-dressing-goal}
 Our goal of this section is to relate the orbits of the dressing action with the tetraplectic leaves of the group $\mathrm{Sp}(n)$. Notice that we have restricted the usual dressing action to $\mathcal{R}\mathcal{U}$ since we will be only concerned with $\mathcal{R}\mathcal{U}$ orbits of the dressing action in the remainder. Finally, we can state the main result of this section.
 
-\begin{theorem}[{Theorem 7.2 (Tetraplectic leaves are dressing orbits)}]
-  \label{thm:fl-leaves-are-dressing-orbits}
-  \blockannot[drafted]{thm:fl-leaves-are-dressing-orbits}{}{fothleitner2003-quaternionic-flags/dressing-action/fl-leaves-are-dressing-orbits.md}
-  \uses{def:fl-dressing-action, prop:fl-leaves-in-cells, fl-flag-lambda}
-\textbf{Theorem 7.2.} \emph{The tetraplectic leaves of $\kappa$ on $\mathrm{Sp}(n)$ are the orbits of the dressing action of $\mathcal{R}\mathcal{U}$ on $\mathrm{Sp}(n)$.}
-\end{theorem}
-
-\begin{proof}[{Proof of Theorem 7.2}]
-  \label{prf:fl-leaves-are-dressing-orbits}
-  \blockannot[drafted]{prf:fl-leaves-are-dressing-orbits}{}{fothleitner2003-quaternionic-flags/dressing-action/fl-leaves-are-dressing-orbits-proof.md}
-  \uses{thm:fl-leaves-are-dressing-orbits, prop:fl-leaves-in-cells, fl-bruhat-decomposition, fl-spheroid-and-flag}
-We already know that the leaves are parametrized by $S_n$ and $\Sigma$. More precisely, we define the center of any leaf as the element $P_w\sigma$, where $w$ as usual is the permutation matrix corresponding to $w\in S_n$, and $\sigma\in\Sigma$. The dressing action can be rewritten as $(G,K)\mapsto GKG'\in\mathrm{Sp}(n)$, for $G,G'\in\mathcal{R}\mathcal{U}$, which leaves us in the same (open) submanifold of the Bruhat decomposition.
-
-Taking $K=\sigma P_w$, we see that the orbit of a dressing action on a cell remains in that cell as there are no permutations appearing in $G$ or $G'$. Further, the fact that the orbit is contained within a single leaf follows from $G$ and $G'$ being upper triangular with real diagonal, and thus the dressing action does not introduce any non-trivial elements of $\Sigma$.
-
-For the opposite inclusion, suppose we are given two points $K_1,K_2$ of a tetraplectic leaf. As the $K_i$ are in the same leaf, this implies that the $K_i$'s have the same permutation type $w$ in the Bruhat decomposition, so we write $K_i=B_iP_wV_i$ for some $B_i\in\mathcal{B}$ and some $V_i\in\mathcal{V}_w$. Then we have $B_2B_1^{-1}K_1=K_2V_2V_1^{-1}$ with $V_2V_1^{-1}\in\mathcal{V}_w$. Now, as $B_i\in\mathcal{B}$, we may write
-
-\[
-B_i=\mathrm{diag}(d_1^i,\dots,d_n^i)\,\mathrm{diag}(r_1^i,\dots,r_n^i),\qquad r_j^i\in\mathbb{R}_+,\ d_j^i\in\mathrm{Sp}(1).
-\]
-
-But as the orbits are parametrized by $\Sigma$, we know that $d_j^1$ corresponds to $d_j^2$, which implies that $B_2B_1^{-1}$ must be in $\mathcal{R}$, from which it follows that the $K_i$'s lie in the same orbit. $\square$
-
-\begin{quote}
-\textbf{Erratum E7.1} \emph{(settled by the author, 2026-12-22)}. False for every $n\ge2$. The proof assumes at the start that the leaves fill $\mathrm{Sp}(n)$, and by \hyperref[prf:fl-leaves-in-cells]{erratum E5.5} they do not.
-\end{quote}
-
-\textbf{Check (this edition, erratum E7.1).} The orbits of the dressing action cover $\mathrm{Sp}(n)$. So if the leaves were the orbits, every point would lie on a leaf. By \hyperref[prf:fl-leaves-in-cells]{erratum E5.5} no leaf passes through $f_{1,2}(A)$, where $A$ is a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$.
-\end{proof}
-
-\phantomsection\label{fl-dressing-remarks}
+\phantomsection\label{rem:fl-leaves-are-dressing-orbits-withdrawn}\phantomsection\label{fl-dressing-remarks}
 Another possible proof of the above result can be obtained using the infinitesimal computations near the centers of each leaf \cite{luweinstein1990}, \cite{semenov-tian-shansky1985}. Once we know that the tetraplectic leaves go along the orbits of the dressing action infinitesimally, the analyticity of the manifolds in question will provide a global coincidence.
 
 We have established that the orbits of the dressing action of $\mathcal{R}\mathcal{U}$ on $\mathrm{Sp}(n)$ coincide with the tetraplectic leaves induced by the 4-vector field $\kappa$, and these are permuted by the action of $\Sigma$. Therefore we have obtained a geometric orbit picture for any tetraplectic leaf or a Bruhat cell in $F_n$.
 
 \begin{quote}
-\textbf{Status (this edition, 2026-12-25).} The coincidence stated above rests on \hyperref[thm:fl-leaves-are-dressing-orbits]{Theorem 7.2}, which is false for every $n\ge2$ (erratum E7.1): the dressing orbits cover $\mathrm{Sp}(n)$, and the leaves do not. The orbit picture of the Bruhat cells in $F_n$ survives through the \hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}, where the cells are the $\mathcal{U}$-orbits and the leaves of $\aleph^+$.
+\textbf{Status (this edition, 2026-12-25).} The coincidence stated above rests on \hyperref[rem:fl-leaves-are-dressing-orbits-withdrawn]{Theorem 7.2}, which is false for every $n\ge2$ (erratum E7.1): the dressing orbits cover $\mathrm{Sp}(n)$, and the leaves do not. The orbit picture of the Bruhat cells in $F_n$ survives through the \hyperref[thm:fl-leaves-are-cells-corrected]{corrected Theorem 5.7}, where the cells are the $\mathcal{U}$-orbits and the leaves of $\aleph^+$.
 \end{quote}
  \clearpage
 \chapter{Further remarks}
@@ -1409,24 +1267,24 @@ E4.1. \hyperref[sp2-commutator-table]{The commutator relations of $\mathfrak{sp}
 
 E4.2 \emph{(settled)}. \hyperref[hp1-radial-factor]{The radial factor}: the sentence before Proposition 4.2 gives $g(\rho)=\allowbreak{}\frac{1+3\rho^4}{(1+\rho^2)^3}$, which is $\aleph/\chi$; Proposition 4.2 gives $g(\rho)=(1+\rho^2)(1+3\rho^4)$. \textbf{Settled 2026-12-04 by the author:} Proposition 4.2 is right; the sentence before it is corrected. The ratio $\aleph/\chi$ in Proposition 4.2 is proved in this edition (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}HP1.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}2}); the paper found it by a computer calculation.
 
-E4.3 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-hp1]{Proposition 4.1}: the proof takes $[\kappa,\kappa]=0$ from $\bigwedge^7\chi(\mathrm{Sp}(2))=0$, but $\dim\mathrm{Sp}(2)=10$. The proposition holds: every term of $[\Lambda,\Lambda]$ has six factors taken from four vectors. A proof is supplied. Lean proves the statement translated to the identity: $\mathrm{Ad}_g[\Lambda,\Lambda]-\allowbreak{}[\Lambda,\Lambda]=\allowbreak{}0$, and the invariance of $\kappa$ under $\Sigma$ on both sides (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1}). \textbf{Settled 2026-12-22 by the author.}
+E4.3 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-hp1]{Proposition 4.1}: the proof takes $[\kappa,\kappa]=0$ from $\bigwedge^7\chi(\mathrm{Sp}(2))=0$, but $\dim\mathrm{Sp}(2)=10$. The proposition holds: every term of $[\Lambda,\Lambda]$ has six factors taken from four vectors. A proof is supplied. Lean proves the statement translated to the identity: $\mathrm{Ad}_g[\Lambda,\Lambda]-\allowbreak{}[\Lambda,\Lambda]=\allowbreak{}0$, and the invariance of $\kappa$ under $\Sigma$ on both sides (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1}), and the proposition itself on the Lie group $\mathrm{Sp}(2)$ and the manifold $\Sigma\backslash\mathrm{Sp}(2)$ (\texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Flag\allowbreak{}Manifold.\allowbreak{}prop\_\allowbreak{}4\_\allowbreak{}1}). \textbf{Settled 2026-12-22 by the author.}
 
 \textbf{Quatrisson structures on flag manifolds}
 
 E5.1. \hyperref[lem:fl-kappa-multiplicative]{Lemma 5.3} has no proof and \hyperref[prf:fl-action-multiplicative]{Proposition 5.4} is "straightforward": both proofs are supplied. Proposition 5.4 is read with the right action $\Sigma h\cdot g=\Sigma hg$, since $\mathrm{Sp}(n)$ does not act on the left on $\Sigma\backslash\mathrm{Sp}(n)$.
 
-E5.2 \emph{(accepted by the author, 2026-12-18)}. \hyperref[prf:fl-embeddings-respect]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6} and Theorem 5.7 rely on the lemma; see E5.3 and E5.5. The lemma has a \hyperref[rem:erratum-e5-2-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}false} (proved for every $n\ge3$ and every pair of rows, at $c=3/5$, $s=4/5$).
+E5.2 \emph{(accepted by the author, 2026-12-18)}. \hyperref[rem:fl-embeddings-respect-withdrawn]{Lemma 5.5}: false for $n\ge3$. For $A$ a real rotation by $\theta$ in $\mathrm{Sp}(2)$, $\kappa(f_{r,r+1}(A))-\allowbreak{}f_{r,r+1*}\kappa(A)$ has a coefficient $\tfrac14\sin4\theta$. The sum of two quaternionic line volumes on $\mathbb{H}^2$ is not $\mathrm{Sp}(2)$-invariant, unlike the symplectic form in the Poisson case. \hyperref[rem:fl-leaves-in-cells-known]{Proposition 5.6} and Theorem 5.7 rely on the lemma; see E5.3 and E5.5. The lemma has a \hyperref[rem:erratum-e5-2-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{lemma\_\allowbreak{}5\_\allowbreak{}5\_\allowbreak{}false} (proved for every $n\ge3$ and every pair of rows, at $c=3/5$, $s=4/5$).
 No change of $\Lambda$ repairs the lemma: for $n=3$ there is no $4$-vector $\Lambda\in\bigwedge^4\mathfrak{sp}_3$ for which both $f_{1,2}$ and $f_{2,3}$ respect $\kappa$ (the linear conditions have full rank and no solution).
 
-E5.3 \emph{(settled)}. \hyperref[prf:fl-leaves-are-cells]{Theorem 5.7}: false for $n=3$. At $\Sigma f_{1,2}(A)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, a point of the $4$-dimensional Bruhat cell of the transposition $(1\,2)$, the Bruhat $4$-vector field $\aleph$ on $\Sigma\backslash\mathrm{Sp}(3)$ has rank $12$ (the image of $\aleph^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ is the whole tangent space), while at the Weyl point of that cell it has rank $4$. So the tetraplectic leaf through such a point is open and is not the cell. In the Poisson case of \cite{lu1999} the same computation gives rank $2$, the cell dimension, on the corresponding cell of $\mathrm{SU}(3)$. \textbf{Settled 2026-12-19 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-3-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false} (proved, rank $12$ at $c=3/5$, $s=4/5$). The same failure holds for every $n\ge3$ and every pair of neighbouring rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}. A \hyperref[thm:fl-leaves-are-cells-corrected]{corrected theorem}, with another $4$-vector field and proved in Lean for every $n$, was added on 2026-12-23.
+E5.3 \emph{(settled)}. \hyperref[rem:fl-leaves-are-cells-withdrawn]{Theorem 5.7}: false for $n=3$. At $\Sigma f_{1,2}(A)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, a point of the $4$-dimensional Bruhat cell of the transposition $(1\,2)$, the Bruhat $4$-vector field $\aleph$ on $\Sigma\backslash\mathrm{Sp}(3)$ has rank $12$ (the image of $\aleph^\sharp\colon\bigwedge^3T^*\to\allowbreak{} T$ is the whole tangent space), while at the Weyl point of that cell it has rank $4$. So the tetraplectic leaf through such a point is open and is not the cell. In the Poisson case of \cite{lu1999} the same computation gives rank $2$, the cell dimension, on the corresponding cell of $\mathrm{SU}(3)$. \textbf{Settled 2026-12-19 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-3-lean]{Lean pair}: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaves\allowbreak{}Erratum.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false} (proved, rank $12$ at $c=3/5$, $s=4/5$). The same failure holds for every $n\ge3$ and every pair of neighbouring rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}theorem\_\allowbreak{}5\_\allowbreak{}7\_\allowbreak{}false}. A \hyperref[thm:fl-leaves-are-cells-corrected]{corrected theorem}, with another $4$-vector field and proved in Lean for every $n$, was added on 2026-12-23.
 
-E5.4 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-flag]{Proposition 5.1}: $\kappa$ descends to $\Sigma\backslash\mathrm{Sp}(n)$ and $\aleph$ is $\Sigma$-invariant, but $[\aleph,\aleph]\ne0$ for every $n\ge3$, so $\aleph$ is a quatrisson structure only for $n\le2$. At the permutation matrix $w$ of $(1\,2)$ the bracket contains $-4[\omega_{12},\omega_{13}]$, where $\omega_{pq}$ is the term of $\Lambda$ that belongs to $p<q$. \textbf{Settled 2026-12-22 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-4-lean]{Lean pair} for every $n$: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}false} (proved); \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}corrected} proves the part that holds, for every $n$.
+E5.4 \emph{(settled)}. \hyperref[prf:fl-bruhat-quatrisson-flag]{Proposition 5.1}: $\kappa$ descends to $\Sigma\backslash\mathrm{Sp}(n)$ and $\aleph$ is $\Sigma$-invariant, but $[\aleph,\aleph]\ne0$ for every $n\ge3$, so $\aleph$ is a quatrisson structure only for $n\le2$. At the permutation matrix $w$ of $(1\,2)$ the bracket contains $-4[\omega_{12},\omega_{13}]$, where $\omega_{pq}$ is the term of $\Lambda$ that belongs to $p<q$. \textbf{Settled 2026-12-22 by the author:} recorded as an erratum with a \hyperref[rem:erratum-e5-4-lean]{Lean pair} for every $n$: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Bruhat\allowbreak{}Quatrisson.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}as\_\allowbreak{}printed} (with \texttt{sorry}) and \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}false} (proved); \texttt{prop\_\allowbreak{}5\_\allowbreak{}1\_\allowbreak{}corrected} proves the part that holds, for every $n$. The proposition is stated in its corrected form, which is proved on the manifold $\Sigma\backslash\mathrm{Sp}(n)$ for every $n$: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Flag\allowbreak{}Manifold.\allowbreak{}prop\_\allowbreak{}5\_\allowbreak{}1}.
 
-E5.5 \emph{(settled)}. \hyperref[prf:fl-leaves-in-cells]{Proposition 5.6}: the tetraplectic leaves do not fill $\mathrm{Sp}(n)$ for any $n\ge2$. At the image under $f_{1,2}$ of a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$ the field $\kappa$ has rank $7+8(n-2)$, which is odd, so no leaf passes through this point. The proposition itself stays without a proof. The same computation gives $\aleph$ the rank $4+8(n-2)$ at a point of a $4$-dimensional cell, so Theorem 5.7 fails for every $n\ge3$. Both ranks are proved in Lean, for a rotation in any two rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}rank\_\allowbreak{}kappa\allowbreak{}R\_\allowbreak{}rot\allowbreak{}G\_\allowbreak{}of\_\allowbreak{}ordered} and \texttt{rank\_\allowbreak{}aleph\allowbreak{}R\_\allowbreak{}rot\allowbreak{}G\_\allowbreak{}of\_\allowbreak{}ordered}. \textbf{Settled 2026-12-22 by the author.}
+E5.5 \emph{(settled)}. \hyperref[rem:fl-leaves-in-cells-known]{Proposition 5.6}: the tetraplectic leaves do not fill $\mathrm{Sp}(n)$ for any $n\ge2$. At the image under $f_{1,2}$ of a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$ the field $\kappa$ has rank $7+8(n-2)$, which is odd, so no leaf passes through this point. The proposition itself stays without a proof. The same computation gives $\aleph$ the rank $4+8(n-2)$ at a point of a $4$-dimensional cell, so Theorem 5.7 fails for every $n\ge3$. Both ranks are proved in Lean, for a rotation in any two rows: \texttt{Foth\allowbreak{}Leitner2003.\allowbreak{}Leaf\allowbreak{}Rank.\allowbreak{}rank\_\allowbreak{}kappa\allowbreak{}R\_\allowbreak{}rot\allowbreak{}G\_\allowbreak{}of\_\allowbreak{}ordered} and \texttt{rank\_\allowbreak{}aleph\allowbreak{}R\_\allowbreak{}rot\allowbreak{}G\_\allowbreak{}of\_\allowbreak{}ordered}. \textbf{Settled 2026-12-22 by the author.}
 
 \textbf{The dressing action}
 
-E7.1 \emph{(settled)}. \hyperref[prf:fl-leaves-are-dressing-orbits]{Theorem 7.2}: false for every $n\ge2$. The orbits of the dressing action cover $\mathrm{Sp}(n)$, and by E5.5 the leaves do not. \textbf{Settled 2026-12-22 by the author.}
+E7.1 \emph{(settled)}. \hyperref[rem:fl-leaves-are-dressing-orbits-withdrawn]{Theorem 7.2}: false for every $n\ge2$. The orbits of the dressing action cover $\mathrm{Sp}(n)$, and by E5.5 the leaves do not. \textbf{Settled 2026-12-22 by the author.}
 
 \textbf{References}
 
