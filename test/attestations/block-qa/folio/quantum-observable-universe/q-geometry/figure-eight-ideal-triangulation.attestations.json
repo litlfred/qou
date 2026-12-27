@@ -108,6 +108,38 @@
         },
         "reviewed_tree": "49effed3605a29059780389478f3b0467f2a3289",
         "evidence": "Statement and Lean unchanged; the closing remark says that the volume of the quotient by Riley's group is proved, and that its identification with the knot complement is cited."
+      },
+      {
+        "field_hash": {
+          "md": "12b835357b71",
+          "ts": "cadaeb29e093",
+          "lean": "21c7f0fdec75",
+          "lean_statement": "47f06e6632e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
+        "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
+      },
+      {
+        "field_hash": {
+          "md": "9447e23078b6",
+          "ts": "9f03682f931b",
+          "lean": "21c7f0fdec75",
+          "lean_statement": "47f06e6632e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
+        "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
       }
     ]
   }

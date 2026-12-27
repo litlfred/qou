@@ -7,10 +7,9 @@ import HeckeTemperleyLieb.HeckeSymmetricAlgebra
 
 Let `w` be a braid word on `n + 1` strands with exponent sum `e`.  The coefficient of `v^(e + n)` in
 its HOMFLY polynomial, the last one allowed by the Morton–Franks–Williams window, is
-`(-z⁻¹)^n · τ(w)`, where `τ` is the symmetrising trace of the Hecke algebra.
+`(-z⁻¹)^n · τ(w)`, where `τ` is the symmetrising trace of the Hecke algebra. The full twist is
+`Δ² = (s₀ ⋯ s_{n-1})^(n+1)` (`BraidMonoidTwist.ascPow_eq_halfTwist_sq`).
 
-* `ascPow_eq_murphyProd`: `(s₀ ⋯ s_{n-1})^(n+1)` is the full twist `Δ²`, in every monoid with the
-  braid relations.
 * `symTrace_pos`: `τ(β Δ Δ) > 0` for every positive braid `β`, over an ordered ring with
   `q - q⁻¹ > 0`.
 * `homfly_top`: the coefficient of `v^(e + n)`.
@@ -22,89 +21,6 @@ its HOMFLY polynomial, the last one allowed by the Morton–Franks–Williams wi
 set_option autoImplicit false
 
 namespace QOU.SchurWeyl
-
-/-! ## The full twist as a power -/
-
-namespace BraidMonoidTwist
-
-variable {M : Type*} [Monoid M] (s : ℕ → M)
-
-/-- `s_n s_{n-1} ⋯ s_{n-k+1}`, a descending word with `k` letters. -/
-def descFrom : ℕ → ℕ → M
-  | _, 0 => 1
-  | n, k + 1 => s n * descFrom (n - 1) k
-
-theorem descFrom_full : ∀ n, descFrom s n (n + 1) = desc s (n + 1)
-  | 0 => rfl
-  | n + 1 => by rw [descFrom, Nat.add_sub_cancel, descFrom_full n]; rfl
-
-variable {s} {N : ℕ}
-variable (hbraid : ∀ i, i + 1 < N → s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1))
-  (hfar : ∀ i j, j + 2 ≤ i → i < N → s i * s j = s j * s i)
-include hfar
-
-theorem gen_comm_asc : ∀ k j, k + 1 ≤ j → j < N → s j * asc s k = asc s k * s j
-  | 0, _, _, _ => by simp [asc]
-  | k + 1, j, hk, hj => by
-      rw [asc, ← mul_assoc, gen_comm_asc k j (by omega) hj, mul_assoc, hfar j k (by omega) hj,
-        mul_assoc]
-
-include hbraid
-
-/-- Moving a generator through `s₀ ⋯ s_{p-1}` lowers its index by one. -/
-theorem gen_mul_asc (j : ℕ) : ∀ p, j + 2 ≤ p → p ≤ N → s (j + 1) * asc s p = asc s p * s j
-  | 0, h, _ => by omega
-  | p + 1, h, hp => by
-      rcases h.eq_or_lt with h | h
-      · obtain rfl : p = j + 1 := by omega
-        rw [asc, asc]
-        calc s (j + 1) * (asc s j * s j * s (j + 1))
-            = (s (j + 1) * asc s j) * s j * s (j + 1) := by simp only [mul_assoc]
-          _ = asc s j * (s (j + 1) * s j * s (j + 1)) := by
-              rw [gen_comm_asc hfar j (j + 1) le_rfl (by omega)]; simp only [mul_assoc]
-          _ = asc s j * s j * s (j + 1) * s j := by
-              rw [← hbraid j (by omega)]; simp only [mul_assoc]
-      · rw [asc, ← mul_assoc, gen_mul_asc j p (by omega) (by omega), mul_assoc, mul_assoc,
-          hfar p j (by omega) (by omega)]
-
-theorem descFrom_mul_asc {p : ℕ} (hp : p ≤ N) : ∀ k m, k ≤ m + 1 → m + 2 ≤ p →
-    descFrom s (m + 1) k * asc s p = asc s p * descFrom s m k
-  | 0, _, _, _ => by simp [descFrom]
-  | 1, m, _, hm => by
-      simp only [descFrom, mul_one]
-      exact gen_mul_asc hbraid hfar m p hm hp
-  | k + 2, m, hk, hm => by
-      obtain ⟨m, rfl⟩ : ∃ i, m = i + 1 := ⟨m - 1, by omega⟩
-      rw [descFrom, Nat.add_sub_cancel, mul_assoc, descFrom_mul_asc hp (k + 1) m (by omega)
-        (by omega), ← mul_assoc, gen_mul_asc hbraid hfar (m + 1) p hm hp, mul_assoc]
-      rfl
-
-theorem asc_pow (n : ℕ) (hn : n + 1 ≤ N) : ∀ k, k ≤ n + 1 →
-    asc s (n + 1) ^ k = asc s n ^ k * descFrom s n k
-  | 0, _ => by simp [descFrom]
-  | k + 1, hk => by
-      have h : descFrom s n k * asc s (n + 1) = asc s (n + 1) * descFrom s (n - 1) k := by
-        rcases k with _ | k
-        · simp [descFrom]
-        · obtain ⟨m, rfl⟩ : ∃ i, n = i + 1 := ⟨n - 1, by omega⟩
-          exact descFrom_mul_asc hbraid hfar hn (k + 1) m (by omega) (by omega)
-      rw [pow_succ, asc_pow n hn k (by omega), mul_assoc, h, pow_succ, descFrom]
-      simp only [asc, mul_assoc]
-
-/-- **The full twist is a power**: `(s₀ ⋯ s_{n-1})^(n+1) = L₀ L₁ ⋯ L_n`. -/
-theorem ascPow_eq_murphyProd : ∀ n, n ≤ N → asc s n ^ (n + 1) = murphyProd s (n + 1)
-  | 0, _ => by simp [asc, murphyProd, murphy]
-  | n + 1, hn => by
-      rw [pow_succ, asc_pow hbraid hfar n hn (n + 1) le_rfl,
-        ascPow_eq_murphyProd n (by omega), descFrom_full, mul_assoc, ← murphy_eq_desc_asc]
-      rfl
-
-/-- `(s₀ ⋯ s_{n-1})^(n+1) = Δ²`. -/
-theorem ascPow_eq_halfTwist_sq (n : ℕ) (hn : n ≤ N) :
-    asc s n ^ (n + 1) = halfTwist s (n + 1) * halfTwist s (n + 1) := by
-  rw [ascPow_eq_murphyProd hbraid hfar n hn, halfTwist_sq_eq_murphy hbraid hfar (n + 1) (by omega)]
-
-end BraidMonoidTwist
 
 /-! ## The longest permutation -/
 

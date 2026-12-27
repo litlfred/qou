@@ -12,9 +12,6 @@
   ],
   "label": "prose:info-gravitational-julia-hausdorff-intro",
   "kind": "prose",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-photon-threading-mass"
-  ],
   "text": "info-gravitational-julia-hausdorff-intro.md",
   "provenance": "authored"
 }

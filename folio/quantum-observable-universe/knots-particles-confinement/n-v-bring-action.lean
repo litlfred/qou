@@ -24,8 +24,7 @@ namespace QOU.Observations
 /-- The electroweak slice of the brane tower.
     Currently abstract: a level of the GB filtration / jet order
     at which the weak scale v emerges.  Concrete identification
-    pending paper-side construction (see
-    `conj:mass-endomorphism` for the underlying tower). -/
+    pending paper-side construction. -/
 opaque ElectroweakSlice : Type
 
 /-- The Iwahori-Hecke algebra restricted to the EW slice.

@@ -89,6 +89,6 @@ jobs:
   publish:
     needs: changed
     if: needs.changed.outputs.run == 'true'
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@aaf3272bff6b4ea72eb7bb4f454965e430bee4b9 # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@081806f58f94d8b0d4cacd4b8402dc28f4e59dd6 # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}

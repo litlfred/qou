@@ -14,11 +14,11 @@ set_option autoImplicit false
 namespace QOU.Core.LayeredGluing
 
 /-- **A maximum of the volume** is a maximum for the word with the letters exchanged and for the mirror image. -/
-theorem isBendMax_symmetry {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool} {W : Fin m → ℝ} (hW : IsBendMax σ w W) :
-    IsBendMax σ (fun i => !w i) W ∧ IsBendMax σ.symm (fun i => !w (σ.symm i)) W := by
+theorem isBendMax_symmetry {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool} {P : Fin m → Prop} {W : Fin m → ℝ} (hW : IsBendMax σ w P W) :
+    IsBendMax σ (fun i => !w i) P W ∧ IsBendMax σ.symm (fun i => !w (σ.symm i)) P W := by
   have key : ∀ (σ' : Equiv.Perm (Fin m)) (w' : Fin m → Bool), (∀ (V : Fin m → ℝ) i, layerAngle σ' w' Real.pi V i 0 = layerAngle σ w Real.pi V i 0 ∧
       layerAngle σ' w' Real.pi V i 1 = layerAngle σ w Real.pi V i 2 ∧ layerAngle σ' w' Real.pi V i 2 = layerAngle σ w Real.pi V i 1) →
-      IsBendMax σ' w' W := by
+      IsBendMax σ' w' P W := by
     intro σ' w' h
     have hv : ∀ V, bendVolume σ' w' V = bendVolume σ w V := fun V => by
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -31,7 +31,7 @@ theorem isBendMax_symmetry {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bo
       show 0 ≤ layerAngle σ' w' Real.pi V i 0 ∧ 0 ≤ layerAngle σ' w' Real.pi V i 1 ∧ 0 ≤ layerAngle σ' w' Real.pi V i 2 ↔
         0 ≤ layerAngle σ w Real.pi V i 0 ∧ 0 ≤ layerAngle σ w Real.pi V i 1 ∧ 0 ≤ layerAngle σ w Real.pi V i 2
       rw [a, b, c, and_comm (a := 0 ≤ layerAngle σ w Real.pi V i 2)]
-    exact ⟨(hn W).2 hW.nonneg, fun V hV => by rw [hv, hv]; exact hW.le V ((hn V).1 hV)⟩
+    exact ⟨(hn W).2 hW.nonneg, hW.fold, fun V hV hP => by rw [hv, hv]; exact hW.le V ((hn V).1 hV) hP⟩
   exact ⟨key _ _ fun V i => layerAngle_not _ _ _, key _ _ fun V i => layerAngle_mirror _ _ _⟩
 
 end QOU.Core.LayeredGluing

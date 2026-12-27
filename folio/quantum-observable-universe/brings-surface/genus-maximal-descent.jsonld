@@ -14,7 +14,11 @@
   "kind": "proposition",
   "title": "Genus of the one-complex-dimensional descent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-archimedean-condition"
+    "papers/quantum-observable-universe/blocks/def-archimedean-condition",
+    "papers/quantum-observable-universe/blocks/rem-brings-curve",
+    "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
+    "papers/quantum-observable-universe/blocks/prop-bring-holomorphic-differentials"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-genus-maximal-descent"
@@ -22,9 +26,11 @@
   "tags": [
     "archimedean-universe",
     "genus",
-    "riemann-roch"
+    "riemann-roch",
+    "euler-characteristic",
+    "automorphism-group"
   ],
-  "leanRef": "qou:QOU.Archimedean.genus_maximal_descent",
+  "leanRef": "qou:QOU.Archimedean.genus_of_euler_char",
   "text": "genus-maximal-descent.md",
   "leanSource": "genus-maximal-descent.lean",
   "provenance": "authored"

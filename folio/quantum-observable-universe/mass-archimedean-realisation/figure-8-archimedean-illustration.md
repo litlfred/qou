@@ -61,7 +61,7 @@ $$
 where $D$ is the Bloch-Wigner dilogarithm and $\mathrm{Cl}_2$ is
 the Clausen function. The transcendence of $\mathrm{Cl}_2(\pi/3)$
 is conjectural in number theory but the *form* of the answer is
-forced by Bloch-Suslin pentagon-uniqueness \cite{suslin1991}: any archimedean
+forced by [Bloch-Suslin pentagon-uniqueness](#prop:archimedean-functor-uniqueness): any archimedean
 realization of the aether's pentagon-coherent class must
 factor through $D$, and the figure-8's two-ideal-tetrahedron
 triangulation pins down the specific shape parameter $z = e^{i\pi/3}$.

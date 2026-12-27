@@ -16,7 +16,7 @@ A *hyperbolic structure* on $X$ is an atlas of charts to $\mathbb{H}^3$ whose ch
 2. *(the structure) $X$ has a hyperbolic structure in whose charts the $i$-th simplex is an ideal tetrahedron with the dihedral angles $\arg z_i$, $\arg z_i'$, $\arg z_i''$.*
 3. *(completeness, by products) Let $S$ be a set of closed normal curves that spans. This structure is complete if and only if $H'(c) = 1$ for all $c \in S$. If it is complete, its volume is finite: a set of finite volume in $\mathbb{H}^3$ is mapped onto $X$ by the covering.*
 4. *(completeness, by logarithms) It is complete if and only if there are two simple closed normal curves in every vertex link with $H = 0$, such that all these curves together span. Let $S$ be a set of simple closed normal curves that spans, none of them zero in the homology. The structure is complete if and only if $H(c) = 0$ for all $c \in S$.*
-5. *(an example) Let three tetrahedra be glued as in the triangulation `m015` of the complement of the knot $5_2$, and let all three have the shape $y$ with $y^3 - 2y^2 + 3y - 1 = 0$ and $\operatorname{Im} y > 0$. The products around the three edges are*
+5. *(an example) Let three tetrahedra be glued as in the triangulation `m015` of the [complement of the knot $5_2$](#thm:five-two-complement), and let all three have the shape $y$ with $y^3 - 2y^2 + 3y - 1 = 0$ and $\operatorname{Im} y > 0$. The products around the three edges are*
 $$
   y^2\, y'\, (y'')^4, \qquad y^2\, (y')^2 (y'')^2, \qquad y^2\, (y')^3,
 $$
