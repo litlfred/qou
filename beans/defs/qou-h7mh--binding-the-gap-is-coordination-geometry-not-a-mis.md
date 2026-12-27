@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T20:51:00Z
-updated_at: 2026-12-27T05:59:38Z
+updated_at: 2026-12-27T08:03:42Z
 parent: qou-v2om
 ---
 
@@ -166,3 +166,8 @@ Claimed by 'Derive shell closures and magic numbers': derive the bond count from
 ## 2026-12-27 06:00Z what symmetry decides is proved
 A label-blind sum over all pairs grows in proportion to A exactly when closed shells are inert to each other. It then gives 3A/2 bonds on closed shells, minus (2/5) T(T+4) on the shape of least isospin. An owner card for the PR is pending. Files are in /mnt/project-files/bond-count-2026-12-27/.
 Stays open: this count has no bond between two alphas, and its isospin loss lacks the 1/A factor, so heavy nuclei need a range. The range and motion are held by 'Derive the energies from first principles'.
+
+
+
+## 2026-12-27 08:03Z clarification (from qou-v0yw)
+The 3A/2 count is a label-blind sum over all pairs, not a graph with three bonds per nucleon. qou-v0yw shows that the graph itself is not determined under the current rules.

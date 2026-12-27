@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-11T17:06:19Z
-updated_at: 2026-12-27T07:59:17Z
+updated_at: 2026-12-27T08:03:42Z
 parent: qou-v2om
 ---
 
@@ -184,3 +184,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-27 08:00Z claimed
 Claimed by 'Derive shell closures and magic numbers', building on the SU(4) bond count (qou-h7mh).
+
+
+
+## 2026-12-27 08:03Z the graph is left open under the rules on hand (proved in Lean, no measured value)
+1. Any bond weight computed from data that treat like nucleons alike gives every pair of a kind the same weight, so the graph has all of them or none. A graph can only belong to an arrangement of places.
+2. With at most three bonds each and as many bonds as possible, six nucleons have two graphs with nine bonds: the prism (2 triangles) and K3,3 (0 triangles).
+3. With the most contacts in the packed network, five nucleons have two graphs with eight contacts, the greatest number: one with 4 triangles and one with 5.
+So the bond count is fixed in these cases, but a triple term in the energy is not defined without a further rule. What would settle it is the state over arrangements, which needs the energy of motion and the plain pressure (energy thread). Keep open: the bean asked for the graph, and this shows a new rule is needed, which is the owner's call. Batch 2 bundle (six commits, d00fa85674): /mnt/project-files/bond-graph-2026-12-27/.
