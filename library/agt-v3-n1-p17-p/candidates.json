@@ -219,11 +219,15 @@
    "block_id": "thm-sec-003-02",
    "block_iri": "library/agt-v3-n1-p17-p/blocks/thm-sec-003-02",
    "claim_id": "agt-v3-n1-p17-p#theorem:3.2",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/QBeta/HabiroCyclotomicOddLocus.lean:habiroTerm_bar_odd_eq_coeff_asymmetry"
+    "folio/quantum-observable-universe/lean/QCalculus/MasbaumTwistPowers.lean:masbaum_theorem_3_2_skein",
+    "folio/quantum-observable-universe/lean/MathlibExt/AnnularSkein/SolidTorus.lean:twist_closure",
+    "folio/quantum-observable-universe/lean/MathlibExt/AnnularSkein/SolidTorus.lean:hopf_closure"
    ],
-   "needs_lean_proof": true
+   "needs_lean_proof": false,
+   "lean_note": "Over a commutative ring with a unit A in which every a^n - a^(-n), n >= 1, is a unit. The powers of omega are taken in the completion of the skein module of the solid torus. The twist eigenvalues (3) and the Hopf pairing (4), which the source recalls, are proved from Temperley-Lieb diagrams.",
+   "lean_updated": "2026-12-27 qou-mb32 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "lemma",
