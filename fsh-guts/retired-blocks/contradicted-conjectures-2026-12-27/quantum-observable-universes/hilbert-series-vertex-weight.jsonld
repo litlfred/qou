@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-hilbert-series-vertex-weight",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:hilbert-series-vertex-weight",
+  "kind": "conjecture",
+  "title": "The one-sided vertex weight as the graded Hilbert series of $\\mathrm{Sym}(V_2)$ for $U_q(\\mathfrak{sl}_2)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hyperbolic-coordinate-o"
+  ],
+  "tags": [
+    "hilbert-series",
+    "molien",
+    "quantum-dimension",
+    "one-sided-weight",
+    "conditional"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.HilbertSeriesVertexWeight",
+  "text": "hilbert-series-vertex-weight.md",
+  "leanSource": "hilbert-series-vertex-weight.lean",
+  "provenance": "authored"
+}
