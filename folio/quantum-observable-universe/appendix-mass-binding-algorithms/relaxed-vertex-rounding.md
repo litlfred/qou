@@ -1,4 +1,4 @@
-Let $K$ be a linearly ordered commutative ring. For a pair of candidates $a, b$ with costs $c_a, c_b \in K$ and values $x_a, x_b \in K$, put
+Let $K$ be a linearly ordered commutative ring in which the product of two positive elements is positive. For a pair of candidates $a, b$ with costs $c_a, c_b \in K$ and values $x_a, x_b \in K$, put
 $$
   \sigma(a, b) = c_b - c_a, \qquad \chi(a, b) = c_a\, x_b - c_b\, x_a .
 $$
@@ -19,5 +19,9 @@ $$
 $$
 then $\sigma(a, b)\,(x_j - x_a) \le \sigma(a, j)\,(x_b - x_a)$.
 5. Under the hypotheses of part 4, $\chi(a, b)\,(x_j - x_a) \le \chi(a, j)\,(x_b - x_a)$.
+6. *(The relaxed optimum lies on a candidate or an edge.)* Let $(c_i, x_i)$, $i \in I$, be finitely many candidates and let $w_i \ge 0$ be weights with $W = \sum_i w_i > 0$ and $\sum_i w_i x_i \ge 0$. Then there is a candidate $j$ with $x_j \ge 0$ and $c_j\,W \le \sum_i w_i c_i$, or there are candidates $a, b$ with $x_a < 0 < x_b$ and
+$$
+  \chi(a, b)\,W \le (x_b - x_a)\, \textstyle\sum_i w_i c_i .
+$$
 
-All statements are cleared of the positive denominators $x_b - x_a$ and $x_j - x_a$, so no division occurs. Over an ordered field one may divide, and it follows at once that the weights of part 2 divided by $d$ are a convex combination with value $0$ and cost $\chi(a,b)/d$, and that part 5 reads $\chi(a,b)/(x_b - x_a) \le \chi(a,j)/(x_j - x_a)$: under the margin condition the value-$0$ mixture on the edge $[a, b]$ costs no more than the one on the edge $[a, j]$. The intended application is to round the optimum of the linear relaxation of a one-constraint selection problem (choose the cheapest candidate with value $\ge 0$): when that optimum lies on an edge $[a,b]$ with $x_a < 0 < x_b$, the edge has exactly one endpoint with value $\ge 0$, namely $b$; that the relaxed optimum lies on such an edge is not proved here.
+All statements are cleared of the positive denominators $x_b - x_a$ and $x_j - x_a$, so no division occurs. Over an ordered field one may divide, and it follows at once that the weights of part 2 divided by $d$ are a convex combination with value $0$ and cost $\chi(a,b)/d$, and that part 5 reads $\chi(a,b)/(x_b - x_a) \le \chi(a,j)/(x_j - x_a)$: under the margin condition the value-$0$ mixture on the edge $[a, b]$ costs no more than the one on the edge $[a, j]$. The intended application is to round the optimum of the linear relaxation of a one-constraint selection problem (choose the cheapest candidate with value $\ge 0$): if the relaxation has a feasible point, then by part 6 its optimum is attained at a candidate with value $\ge 0$, which is then the optimum of the selection problem too, or at the value-$0$ mixture on an edge $[a,b]$ with $x_a < 0 < x_b$. Such an edge has exactly one endpoint with value $\ge 0$, namely $b$.
