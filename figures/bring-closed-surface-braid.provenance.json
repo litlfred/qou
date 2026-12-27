@@ -27,10 +27,10 @@
     "ref": "sim:bring-braids-3d",
     "title": "Closed braids on Bring's surface",
     "path": "simulators/bring_braids_3d.html",
-    "commit": "c74671b2b8ff6cf7d66d6b68b3058b14c82b4249",
+    "commit": "a45d08b43616e6cf260a005bbd9b4a70b6b909ca",
     "uncommittedChanges": [],
     "files": {
-      "simulators/bring_braids_3d.html": "ac5071cae1ad2959b964f19bcd4aa4348aab4ff77ed882bd688ab99d4aeeea60",
+      "simulators/bring_braids_3d.html": "3966d53fb0c1b31a4610100d85b667ac7f5d68f780cd67c3648a89297879a603",
       "simulators/bring_braids_3d/drawing.js": "885eb858e76025aab43695ca83f3640ac69160bd0b3fa5ff60a594441f57c48a",
       "simulators/bring_braids_3d/geometry.js": "fd23ad1d562eef2453ffa50b467470663f477fd2a3797f707ef7bc46ae9b91e8",
       "simulators/bring_braids_3d/loops.json": "eae94446f464e99cc2f595e80f7e571608de71afaecb2e7e89c4d0cbc4f11dd4",
@@ -72,7 +72,7 @@
     "sha256": "a1c1cee818c0406413c90e83333bd179adbf7c911b3f59a04ed83faa96c73217"
   },
   "sceneUrl": "simulators/bring_braids_3d.html?surface=solid&word=borromean&zoom=1.2",
-  "generatedAt": "2026-12-27T14:38:30Z",
+  "generatedAt": "2026-12-27T14:48:58Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
-  "generatedWith": "Generated with: Closed braids on Bring's surface (sim:bring-braids-3d), view default, surface = solid, word = borromean, zoom = 1.2; simulators/bring_braids_3d.html at c74671b (JavaScript and WebGL 2 in the page (floating point; permutations and words exact)); no random seed; output sha256 a1c1cee818c0; 2026-12-27."
+  "generatedWith": "Generated with: Closed braids on Bring's surface (sim:bring-braids-3d), view default, surface = solid, word = borromean, zoom = 1.2; simulators/bring_braids_3d.html at a45d08b (JavaScript and WebGL 2 in the page (floating point; permutations and words exact)); no random seed; output sha256 a1c1cee818c0; 2026-12-27."
 }
