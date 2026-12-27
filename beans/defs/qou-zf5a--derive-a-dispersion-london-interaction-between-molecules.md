@@ -1,14 +1,13 @@
 ---
 # qou-zf5a
-$schema: bean/1.0.0
 title: Derive a dispersion (London) interaction between molecules
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:29Z
+updated_at: 2026-12-27T06:17:14Z
 parent: qou-zfe5
 ---
 
@@ -23,3 +22,8 @@ Observable, pass bar and the missing input are fixed in computations/benchmarks/
 
 ## Narrowed 2026-12-19
 See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thread-847z3v) for the literature and the narrowed blocker of this bean.
+
+
+
+## 2026-12-27 06:19Z claimed
+Claimed by 'Derive shell closures and magic numbers': derive the missing QOU input named in the preregistration from the postulates, prove the structural part in Lean, then run the preregistered comparison outside the proofs.
