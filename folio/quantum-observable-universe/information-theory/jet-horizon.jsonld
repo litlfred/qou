@@ -26,7 +26,7 @@
   "defines": [
     "jet-horizon"
   ],
-  "leanRef": "qou:QOU.InformationTheory.JetHorizon",
+  "leanRef": "qou:QOU.JetHorizon",
   "text": "jet-horizon.md",
   "provenance": "authored"
 }

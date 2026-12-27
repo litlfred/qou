@@ -3,10 +3,8 @@
 Suppose the per-isotope binding of the canonical braid $\mathcal{B}_K$ admits
 the two structural inputs of the many-body conjecture ([Binding many-body series equals the jet-order filtration](#conj:binding-manybody-eq-jet-filtration)):
 
-1. **(C)** the binding is a finite body-order series, the cluster
-   filtration coinciding with the jet-graded filtration
-   ([Body order equals jet degree: the n-nucleon cluster sits at jet vertical degree n](#conj:bond-order-eq-jet-degree)):
-   $B(K)=\sum_{n} B_n$, with $B_n$ the $n$-body term; and
+1. **(C)** the binding is a finite body-order series:
+   $B(K)=\sum_{n} B_n$, with $B_n$ the contribution of body order $n$; and
 2. **(B)** each body term is $m_e$ times the corresponding
    prolonged Seiberg--Witten period, $B_n = m_e\,a_D^{(n)}$ (the :refterm[mass identity]{#mass-identity}
    applied to the degree-$n$ graded piece).
@@ -26,6 +24,7 @@ $$
 
 by [the residue form of the period](#prop:sw-period-residue-sum).
 
-Both inputs are hypotheses here. Input (C) is
-[a conjecture](#conj:bond-order-eq-jet-degree), and input (B) is open. The choice of
+Both inputs are hypotheses here, and both are open. The conjecture that
+[body order equals jet degree](#conj:bond-order-eq-jet-degree) concerns the expansion of the trace,
+not of the binding, so it does not supply input (C). The choice of
 the subsets $E_n$ is not settled by the residue form and has to be made separately.

@@ -4,7 +4,7 @@ export default definition({
   label: "def:q-reeb-flow-on-color-coords",
   defines: ["q-reeb-flow-on-color-coords"],
   lean: {
-    ref: "qou:QOU.Core.QReebFlowOnColorCoords",
+    ref: "qou:QOU.CategoricalReeb.QReebFlowOnColorCoords",
     validation: "leanok",
   },
   title: "The $q$-Reeb flow in color-sector coordinates",
