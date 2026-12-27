@@ -1,0 +1,89 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T00:22:31.385610+00:00",
+  "commitSha": "2b6b6cb62f05f2b57d8205fcf6185c9f4a8fa91e",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 5,
+  "computation": "emitted-photon-main-1234",
+  "scriptFile": "emitted_photon_word_probe.py",
+  "scriptHash": "60b49ed9504b",
+  "scriptCommitSha": "f6a1ca942d6b183ca044e665f298a5ef6dbf37db",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/emitted_photon_word/emitted_photon_word_probe.py",
+      "main",
+      "1,2,3,4"
+    ],
+    "reproduce": "python3 -u computations/probes/emitted_photon_word/emitted_photon_word_probe.py main 1,2,3,4"
+  },
+  "description": "Emitted-photon test on seven strands: PREREGISTRATION.md, RESULT.md. Exact modulo a prime.",
+  "data": {
+    "results": {
+      "prime": 2147483629,
+      "q": [
+        2096705776,
+        343756821
+      ],
+      "conjugators": 53,
+      "lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "controls": {
+        "b photon by hand passes P1": true,
+        "c separate word is invariant": true,
+        "e 1 + xV is recognised": true,
+        "d σ₃² is not invariant": true,
+        "a decay words in V0, V1": 23
+      },
+      "stats": {
+        "S3": 80,
+        "S3 S1": 23,
+        "S3 S1 split": 16,
+        "S3 S1 linked": 7,
+        "linked: one element": 7,
+        "linked: P3 (class)": 1,
+        "linked: P2": 1,
+        "linked: product (1 + a s0)(1 + b s1)": 1,
+        "linked: P3": 1,
+        "linked: P2 (class)": 1
+      },
+      "hits": [
+        {
+          "X": "V3 V2 V3 V2",
+          "passes": [
+            "P2",
+            "P2 (class)",
+            "P3",
+            "P3 (class)",
+            "one element",
+            "product (1 + a s0)(1 + b s1)"
+          ]
+        }
+      ]
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "arithmetic modulo a prime at random q; q0 is not read"
+}
