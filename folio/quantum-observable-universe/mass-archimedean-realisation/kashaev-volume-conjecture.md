@@ -24,8 +24,9 @@ $\mathcal{K}_p$ with $p \geq 6$ \cite[Cor. 1.4]{chen-zhu-twist-knots-ii-2023}.
 These proofs give a full asymptotic expansion whose leading term is the
 volume together with the Chern–Simons invariant, modulo
 $\pi^2\sqrt{-1}\,\mathbb{Z}$. Torus knots are not hyperbolic; for them the
-Kashaev invariant grows subexponentially \cite{kashaev-tirkkonen2014}, which
-is the vanishing right-hand side.
+Kashaev invariant [grows at most like $N^{3/2}$](#thm:torus-knot-kashaev-invariants)
+\cite{kashaev-tirkkonen2014}, so the limit is $0$, which is the vanishing
+right-hand side.
 
 Inside QOU, KVC is the consistency statement that the archimedean
 realisation functor $\tau_{\mathrm{arch}} = \pi_\infty \circ \tau$

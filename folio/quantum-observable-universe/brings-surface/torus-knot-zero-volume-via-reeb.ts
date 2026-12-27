@@ -12,6 +12,6 @@ export default remark({
     "3-cycle",
     "reeb-flow",
   ],
-  uses: ["conj:reeb-bundle-complement-equals-volume"],
+  uses: ["conj:reeb-bundle-complement-equals-volume", "thm:torus-knot-kashaev-invariants"],
   cites: ["murakami2004a"],
 });
