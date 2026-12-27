@@ -8,12 +8,12 @@ priority: normal
 tags:
     - cited-result
     - stabilization
-created_at: 2026-12-27T07:40:00Z
-updated_at: 2026-12-27T07:40:00Z
+created_at: 2026-12-27T06:52:00Z
+updated_at: 2026-12-27T06:55:19Z
 parent: qou-5vkl
 ---
 
-Issue #20486. Two remarks of `thm:explicit-central-idempotent-cross-checks` said "not formalised here" and "not proved here". `IsBar` is generalised to `IsBarTo` (from a parameter q to a parameter q'), the construction in `HeckeCarrierInstancesAndFormalDischarge` too, and `BraidKnotOctonion/CentralIdempotentBar.lean` is new.
+Issue #20486. Also covers the finite-potential fact on `cascade-termination-light-cone` (`ChainReaction.exists_potential_iff`). Two remarks of `thm:explicit-central-idempotent-cross-checks` said "not formalised here" and "not proved here". `IsBar` is generalised to `IsBarTo` (from a parameter q to a parameter q'), the construction in `HeckeCarrierInstancesAndFormalDischarge` too, and `BraidKnotOctonion/CentralIdempotentBar.lean` is new.
 
 ## Done when
 
