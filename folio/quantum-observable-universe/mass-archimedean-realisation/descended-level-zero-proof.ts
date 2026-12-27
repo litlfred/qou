@@ -10,4 +10,5 @@ export default proof({
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"Lean checks the regularisation identity (`QOU.Descent.HabiroTransient.geometric_regular_pair`, `even_regular_sum`, `even_regular_sum_eq_zero`); the evenness\"" },
   ],
+  citedSteps: [{ cite: "habiro2008" }],
 });
