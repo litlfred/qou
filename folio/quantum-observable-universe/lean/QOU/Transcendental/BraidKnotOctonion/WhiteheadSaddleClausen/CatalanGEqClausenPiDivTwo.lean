@@ -55,7 +55,7 @@ theorem catalanG_eq_clausen_pi_div_two :
   have hoddsum : (∑' k : ℕ, g (2 * k + 1)) = 0 := by
     rw [tsum_congr hodd_eq, tsum_zero]
   have hevensum : (∑' k : ℕ, g (2 * k)) = QOU.Knot.WhiteheadVC.catalanG := by
-    unfold QOU.Knot.WhiteheadVC.catalanG
+    unfold QOU.Knot.WhiteheadVC.catalanG QOU.Transcendental.Volumes.catalanConstant
     exact tsum_congr heven_eq
   have hCl : ClausenFunctionMathlibFiller.Cl_2 (π / 2) = ∑' k : ℕ, g k := by
     simp only [hgdef, ClausenFunctionMathlibFiller.Cl_2]
