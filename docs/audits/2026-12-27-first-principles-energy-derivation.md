@@ -858,7 +858,7 @@ which does not vanish at rest (`turning_mass.py`). So the shape, the isospin and
 
 - **Two neutrons are never bound by it,** for any g and any number of neutrons.
 - **The deuteron is bound on the face-centred lattice once g[2] passes 7.80 K** (§5.19), so once g passes 3.88 K at q = 1.1.
-- **Four touching nucleons** with isospin 0 have a total pull of 6g at q = 1, three times that of the deuteron at rest (computed). So the limit of 3 in §5.11 applies to nucleons that cannot move into empty places. With empty places the ratio of binding energies can be larger (§5.20).
+- **Four touching nucleons** with isospin 0 have a total pull of 6g at q = 1, three times that of the deuteron at rest (computed). So the limit of 3 in §5.11 applies to nucleons that cannot move into empty places. With empty places the ratio could be larger or smaller. *Corrected at 16:10 UTC:* §5.40 finds about 2.3 to 2.4 for this bond, not a larger value.
 
 This does not use the open choice of §5.18, a direction in space, or a loop direction.
 
@@ -958,6 +958,99 @@ So **if** the ruled bond is this sum, then x = 1/q, that is **ετ = log q**. Th
 2. *The crossing clock.* If one crossing takes one tick, a word of c crossings lasts c ticks. Its energy is then ε·c/c = ε at the first level, the same for every word, and M = 6ε is lost. **So "one crossing is one tick" and "energy counts crossings" cannot both hold under one rule.** The rule needs one round of a particle's braid per tick, whatever its length. Results in §5.22 to §5.25 that use both are affected in the same way.
 
 **Also open.** A free nucleon is one fixed word here. If its own other words were added to the sum, its rest energy would fall below 6ε.
+
+### 5.39 Planck time and Wick time
+
+The owner, 15:58 UTC: *"there is plank time tick which is complete reeb circuit. then there is the wick time that is sub-plank and on which the crossings CNA happen. they are already related"*. This settles the conflict of §5.38: energy is counted per Planck tick, and crossings take place inside it. It replaces "one crossing is one tick".
+
+**What the paper gives.** With ħ_q = 1 - 1/q, one Reeb circuit lasts t_P = q/(q - 1), so ħ_q·t_P = 1 (`discrete-planck-step`). By the owner's remark of 21 December, Wick steps go down the tower: step j has the share q^(-j)·ħ_q of the circuit, j = 0, 1, 2, … (`down_step_sub_planck`). Let each crossing take one step.
+
+**1. Every braid fits inside one tick (from the paper's own sum).** The first c steps take
+
+> ħ_q(1 + q⁻¹ + … + q^(-(c-1))) = **1 - q^(-c)** of the circuit,
+
+which is below 1 for every c. The sum is in `spacetime-length-distance-layers`. So a nucleon (6 crossings) and a pass of two nucleons (9) each fit in one Planck tick, and "one round is one tick" holds for a word of any length. With equal steps of size ħ_q only q/(q - 1) crossings would fit, 11 at q = 1.1.
+
+**2. The part of the tick that is left is q^(-c).** This is the factor x^c of §5.38 with x = 1/q. Its logarithm counts crossings:
+
+> **-log(part left)/t_P = c·log q/t_P, so ε = log q/t_P and M = 6 log q/t_P.**
+
+**3. What this settles.**
+
+- *The two energy rules share one clock.* κ = 1/t_P and ε = log q/t_P, so κ log q = ε, and the open ratio of §5.1 is 1/log q. §5.37 had to assume this.
+- *A pass takes one tick, not nine.* So the pull of the ruled bond is g[2] = M/3, and the deuteron binds on the face-centred lattice once a contact is longer than 2.4/M.
+
+**4. What is given and what is read in**
+
+| Step | Status |
+|---|---|
+| One tick is one Reeb circuit; crossings happen in Wick time | ruled |
+| Wick steps shrink by 1/q each | ruled on 21 December; the size of a step is in Lean |
+| Each crossing takes one step | a reading. The paper models one step as one braiding, but with equal steps |
+| The weight of a word is the part of the tick it leaves | **chosen.** It is what turns the time into an energy |
+
+*The thermal step does not give the cost by itself.* σ_q multiplies a state of Reeb weight n by q^(-2n). Braid words commute with the torus, so they have weight 0 and σ_q leaves them unchanged. The cost of a crossing comes from the shrinking steps, not from σ_q.
+
+**5. What changes in earlier sections.** In §5.23 and §5.24 a loop of two crossings took two ticks. It now takes one. The amplitude g_p doubles, and by §5.24 its result has not settled: with one pair per corner the pull becomes a push. **So the pair pull of §5.23 no longer has a reliable size.** The nine-tick rows of §5.37 fall away. The lattice relation in §5.25 keeps its form if light crosses one lattice step per Planck tick, which is an assumption.
+
+**A caution on units.** M = 6 log q/t_P is in the paper's internal units. If t_P were read as the Planck time in seconds, M would be near the Planck mass. The ratios used here, such as g/M, do not depend on the unit. The paper also records two different expressions for the Planck time (`energy-scale-planck`); this section uses q/(q - 1).
+
+### 5.40 Helium-4 with the ruled bond
+
+*Asked by the thread on nucleon graphs.* Do four nucleons bind more than two separate deuterons, if touching pairs pull with strength v in the channel spin 1, isospin 0 only? v = g[2] is the pull and K the hop, on the endless face-centred lattice with never two nucleons on a corner. A random walk carries the full spin-isospin state of the four (`fcc_four_mixed.py`). It reads a single pair about 3 percent too deep at time step 0.004, so the last column uses a pair from the same program.
+
+| v/K | Two deuterons, exact | Two deuterons, same program | Helium-4 | Gain |
+|---|---|---|---|---|
+| 10 | 0.94 | 0.96 to 1.05 | 1.10 | not resolved |
+| 11 | 1.81 | 1.88 | 2.07 ± 0.03 | 0.2 |
+| 12 | 2.86 | 2.99 | 3.25 ± 0.03 | 0.25 |
+| 13 | 4.06 | 4.15 | 4.65 ± 0.04 | 0.5 |
+| 14 | 5.36 | 5.45 | 6.17 ± 0.03 | 0.7 |
+| 17 | 9.76 | about 10 | 11.7 | 1.7 |
+
+Rows 11 to 14 come from a longer run (four seeds for helium-4, two for the pair, time 12, `fcc_four_long.py`), and the energies had stopped changing. The errors are statistical only.
+
+- **Four nucleons bind with the ruled bond alone from about v = 11 K upwards.** At 11 K and 12 K the gain is small, so the exact edge is uncertain. At 10 K it can't be told from zero.
+- **Between 7.8 K and about 10 K there may be deuterons with no helium-4.** With v = M/3 and K = 1/(4Mℓ²) (§5.39, conditional), v = 11 K means Mℓ of about 2.9.
+- **Helium-4 is only 2.2 to 2.4 times as deeply bound as the deuteron.** For very strong pulls the ratio goes to 3. Comparison only: the measured ratio is about 12.7. **So the ruled bond alone does not make helium-4 special.** The cases of §5.20, with a second and weaker pull in the other channel, gave 7 to 38.
+
+**The missing piece** is a pull that two neutrons feel as well, too weak to bind them alone. The ruled bond has none.
+
+### 5.41 Two ways out of 12 against 16
+
+*Asked by the owner (15:59 UTC): the q-ILP compares crossings first, and two nucleons cost 12 apart and at least 16 joined and neutral. How is that resolved?*
+
+**(a) Add up all braids in a tick.** Not derived.
+
+- Wick time gives a factor q^(-1) per crossing, given the reading of §5.39. With it a joined word at 16 is suppressed by q^(-4), which is 0.68 at q = 1.1, not forbidden. So a pull exists although 12 is the cheapest.
+- It does not say why to add braids up instead of taking the cheapest. That is an extra rule. By the ruling of 2026-12-04 the sum is a labelled probe.
+- It does not give the minus sign of the ruled bond and does not exclude the inverse crossing.
+
+**(b) Do not charge for photons.** Three versions, `free_contact*.py`:
+
+| Version | Result |
+|---|---|
+| Every photon crossing is free | Fails. The nucleon is itself three photon letters, (σ₀σ₁⁻¹)³, so it would cost 0 |
+| Only photon letters written between nucleons are free | Depends on how the word is written: a photon at the contact uses a crossing of two strands of the same nucleon |
+| **A crossing is free when its two strands belong to different nucleons** | Can be read off any word. The nucleon keeps its cost 6. Joined neutral words then cost 12 as well |
+
+With the third version the count ties at 12 and the action decides. The joined words tried are built from k commutators of the loops of one strand around two strands of the other nucleon. The numbers are the lowest full trace found in a random search of up to 2000 words for each k, divided by that of two separate nucleons.
+
+| k | q = 1.02 | q = 1.1 | q = 1.3 |
+|---|---|---|---|
+| 1 | 1.00000 | 0.9990 | 0.917 |
+| 2 | 0.99999 | 0.9959 | 0.452 |
+| 3 | 0.99998 | 0.9909 | -0.018 |
+| 6 | 0.99995 | 0.9739 | -1.127 |
+
+- **The action picks the joined side.** So this rule does give a pull.
+- **It gives the same pull to pn, nn and pp.** The full trace adds over all isospin states of the word and does not know which pair it is (§5.4). Split by isospin, the k = 1 words lie below 1 in both channels at q = 1.1: 0.9972 at the lowest for isospin 0 and 0.9984 for isospin 1.
+- **No lowest word was found.** Every further photon is free and lowers the action again, and at q = 1.3 the action goes below 0, where its logarithm has no meaning. This is a search and not a proof that there is no minimum. If there is none, the q-ILP has no ground state under this rule, and something must limit the number of photons. The length of a tick does not: every word fits into one (§5.39).
+- The middle level of the cost, the number of active pairs, was not compared here.
+
+**So neither way resolves 12 against 16 by itself.** Free photons between nucleons is the more promising one, and it still lacks two things: a limit on the number of photons, and a reason for isospin 0 to gain more. The ruled bond e = q - σ has the second by construction: it is [2] on isospin 0 and 0 on isospin 1.
+
+**One quark of each nucleon.** The alpha and beta thread derived what e gives when it acts on one quark of each nucleon: the isospin 1 pull is r = (3D - 1)/(D(D + 1)) of the isospin 0 pull, with D = q² + 1 + q⁻². Checked here separately by projecting the six strands (`tangent_photon.py`): 0.6667, 0.6653, 0.6616 and 0.6484 at q = 1, 1.05, 1.1 and 1.2, as the formula says. This is the kind of weaker pull that §5.40 lacks. Which of the two readings of the bond holds, whole nucleon or one quark, is not derived.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
