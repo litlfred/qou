@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**Fulman 2003, Theorem 1.2.** For `n ≥ 2` and every real `x₀`, with `λ ⊢ n` chosen from the\nPlancherel measure `d_λ²/n!`,\n`|P((n−1)/√2 · χ^λ(12)/dim λ ≤ x₀) − (2π)^{-1/2} ∫_{−∞}^{x₀} e^{−x²/2} dx| ≤ 40.1 n^{-1/4}`.\nThe dimension and the character are those of the Specht module over `ℂ`. The proof gives the better\nconstant `7` (`kerov_clt_rate`)."
      },
-     "usedBy": [
-      {
-       "label": "conj:jet-convergence-classical-limit",
-       "title": "Jet-filtered knot invariant converges to classical dimension-weighted average",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/jet-convergence-classical-limit.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:jet-convergence-classical-limit"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "Error bound in Kerov's central limit theorem",
@@ -84,14 +75,8 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
-   "places": [
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/ef28b00059fea6f53031630ce98fdae28e627900/folio/quantum-observable-universe/mass-archimedean-realisation"
-    }
-   ]
+   "files": 0,
+   "places": []
   }
  },
  "source": {

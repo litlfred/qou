@@ -366,8 +366,8 @@
       "@id": "https://litlfred.github.io/qou/tools/produce-nuclear-dn2m-stage8-species-d-scored-probe.jsonld",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-nuclear-dn2m-stage8-species-d-scored-probe",
-      "title": "Produce dn2m-stage8-species-d-scored-thomas-rescore.witness.json",
-      "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "title": "Produce dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json",
+      "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -378,9 +378,9 @@
         "inputs": [],
         "outputs": [
           {
-            "name": "dn2m-stage8-species-d-scored-thomas-rescore",
+            "name": "dn2m-stage8-species-d-scored-thomas-rescore-fp",
             "schema": "https://litlfred.github.io/folio-assistant/cat-harness/tool-types.schema.json#/$defs/RepoPath",
-            "description": "`computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json`, a computation-witness node."
+            "description": "`computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`, a computation-witness node."
           }
         ]
       },

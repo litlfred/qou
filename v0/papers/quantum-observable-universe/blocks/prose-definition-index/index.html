@@ -93,12 +93,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.TauDecayQValue/QOU.TauDecay.qValue"><code>QOU.TauDecay.qValue</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#def:q-beta-bar-even-kernel-typeclass">def:q-beta-bar-even-kernel-typeclass</a></td>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, <code class="language-math math-inline">q=1</code> shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate <code class="language-math math-inline">F(q)</code> becomes a single class-instance attempt</td>
-<td>Formal Verification Architecture, MathlibExt, and Reservoir Libraries</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixFormalisationNotes.QBetaBarEvenKernelTypeclass/QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel"><code>QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:qbeta-d-frame-ck-ladder">def:qbeta-d-frame-ck-ladder</a></td>
 <td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> product ladder at the canonical Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code></td>
 <td>Ch 10</td>
@@ -3305,22 +3299,10 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QGeometry.X5BringWeightIdentification/QOU.HyperellipticQuintic.weight_match_iso"><code>QOU.HyperellipticQuintic.weight_match_iso</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:qbeta-c8-c10-silver-rationals">prop:qbeta-c8-c10-silver-rationals</a></td>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> closed-form values of <code class="language-math math-inline">c_8, c_9, c_{10}</code> at the silver ratio <code class="language-math math-inline">q = 1 + \sqrt{2}</code></td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.QBetaC8C10SilverRationals/QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals"><code>QOU.MassTheory.Backing.QBetaC8C10SilverRationals.qbeta_c8_c10_silver_rationals</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:q-beta-cos-resummation">prop:q-beta-cos-resummation</a></td>
 <td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> cos-resummation at <code class="language-math math-inline">z = q^3/(q^2+1)</code>: <code class="language-math math-inline">\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)</code>, and half the trace of any operator with eigenphases <code class="language-math math-inline">\pm(z-1)h/2</code> on <code class="language-math math-inline">V_{(2,1)}</code></td>
 <td>Ch 24</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.QBetaCosResummation/QOU.Interactions.q_beta_cos_resummation_full"><code>QOU.Interactions.q_beta_cos_resummation_full</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:q-beta-q-eq-one-shadow-gate">prop:q-beta-q-eq-one-shadow-gate</a></td>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision-ladder <code class="language-math math-inline">\S 4(c)</code> formalize-first gate — any candidate Habiro element <code class="language-math math-inline">F(q)</code> must reproduce the canonical integer shadows at <code class="language-math math-inline">q = 1</code>: <code class="language-math math-inline">c_2 \to -1</code> (the structural N=2 anchor) and <code class="language-math math-inline">c_3 \to J_{\text{Hopf}}(1) = -2</code> (registry anchor); a candidate failing either is structurally REFUTED</td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.QBetaQEqOneShadowGate/QOU.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors"><code>QOU.QBeta.QOneShadowGate.qbeta_q_eq_one_shadow_anchors</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:electron-period-base">prop:electron-period-base</a></td>
@@ -3435,6 +3417,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>A bond's trace factor is the same on every tree bond and different on a cycle-closing bond</td>
 <td>Ch 24</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.BondFactorTreeVsCycle/QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement"><code>QOU.Nuclear.BondFactorTreeVsCycle.bond_factor_tree_vs_cycle_statement</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:jet-convergence-classical-limit">prop:jet-convergence-classical-limit</a></td>
+<td>A bound for the share of the standard channel</td>
+<td>Ch 23</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ClassicalShareBound/QOU.BraidKnot.ClassicalShare.standard_channel_bound"><code>QOU.BraidKnot.ClassicalShare.standard_channel_bound</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:closed-braid-connected-sum">prop:closed-braid-connected-sum</a></td>
@@ -4989,6 +4977,12 @@ addEventListener("DOMContentLoaded", () => {
 <td>Explicit central primitive idempotents <code class="language-math math-inline">e_\lambda</code> via Jucys–Murphy elements</td>
 <td>Ch 10</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.ExplicitCentralIdempotentCentreBasis/QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent"><code>QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:spectral-normal-form">prop:spectral-normal-form</a></td>
+<td>Exponents of eigenvalues over an ordered field with infinitesimals</td>
+<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.SpectralNormalFormTheorem/QOU.AppendixSurreals.spectral_exponents"><code>QOU.AppendixSurreals.spectral_exponents</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:braiding-eigenvalue-extraction">prop:braiding-eigenvalue-extraction</a></td>
@@ -7931,6 +7925,12 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.PShellTermRatio/QOU.Observations.PShellTermRatio.p_shell_term_ratio_statement"><code>QOU.Observations.PShellTermRatio.p_shell_term_ratio_statement</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:jet-filtered-knot-factor">prop:jet-filtered-knot-factor</a></td>
+<td>The pairs of nucleons do not determine a link</td>
+<td>Ch 23</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.PairOrderJones/QOU.BraidKnot.PairOrderJones.pairs_do_not_determine_link"><code>QOU.BraidKnot.PairOrderJones.pairs_do_not_determine_link</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:photon-lie-closure">prop:photon-lie-closure</a></td>
 <td>The photon directions are not closed under bracket, and a bracket can return to them</td>
 <td>Ch 13</td>
@@ -9536,12 +9536,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>—</td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:q-beta-radius-of-convergence-gate">conj:q-beta-radius-of-convergence-gate</a></td>
-<td><code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision-ladder <code class="language-math math-inline">\S 4(a)</code> gate — the log-correction generating function <code class="language-math math-inline">g(u) = \sum_{k \ge 2} c_k u^k</code> has a unique dominant simple pole at <code class="language-math math-inline">u_{\text{aether}}</code></td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.QBetaRadiusOfConvergenceGate/QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate"><code>QOU.QBeta.RadiusOfConvergenceGate.qbeta_g_simple_pole_at_u_substrate</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:calibration-cohomology-alignment">conj:calibration-cohomology-alignment</a></td>
 <td><code class="language-math math-inline">\mathrm{Cal}_e</code> and <code class="language-math math-inline">\mathrm{Cal}_q</code> are the scale and period of the Hodge data on <code class="language-math math-inline">H^1(\mathrm{Bring})</code></td>
 <td>Ch 22</td>
@@ -9558,12 +9552,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><code class="language-math math-inline">\Phi_q</code> / <code class="language-math math-inline">\mathrm{Li}_2^q</code> machinery is the AJ-conjecture machinery</td>
 <td>Ch 29</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.PhiQAjMachineryIdentification/QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj"><code>QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:qbeta-c4-from-c3-c8-product-identity">conj:qbeta-c4-from-c3-c8-product-identity</a></td>
-<td><code class="language-math math-inline">c_4 = c_8 / c_3</code> via the structural product identity <code class="language-math math-inline">c_3 \cdot c_4 = c_8</code></td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.QbetaC4FromC3C8ProductIdentity/QOU.QBeta.c4_eq_c8_div_c3_at_silver"><code>QOU.QBeta.c4_eq_c8_div_c3_at_silver</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:q-beta-c-k-recursion-from-habiro-q-difference">conj:q-beta-c-k-recursion-from-habiro-q-difference</a></td>
@@ -9678,18 +9666,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Applicability of the Wenzl-bridge <code class="language-math math-inline">y_\lambda</code> formula in QOU: Schur--Weyl + 1-dim trace space</td>
 <td>Ch 23</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassArchimedeanRealisation.WenzlBridgeApplicabilityQou/QOU.BraidsAndKnots.wenzl_bridge_applicability_qou"><code>QOU.BraidsAndKnots.wenzl_bridge_applicability_qou</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-residue">conj:gs-archimedean-agreement-residue</a></td>
-<td>Archimedean agreement (proton instance): degree-48 Habiro trace at <code class="language-math math-inline">u_0</code></td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.HabiroResidueSumEquivalence.protonExample.archimedean_agreement"><code>QOU.BraidsAndKnots.HabiroResidueSumEquivalence.protonExample.archimedean_agreement</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:gs-archimedean-agreement-trace">conj:gs-archimedean-agreement-trace</a></td>
-<td>Archimedean agreement: Habiro polynomial trace evaluates to GB mass</td>
-<td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.HabiroResidueSumEquivalence.archimedean_agreement"><code>QCalculus.HabiroResidueSumEquivalence.archimedean_agreement</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:archimedean-stpart">conj:archimedean-stpart</a></td>
@@ -9966,12 +9942,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Closed-dihedral spin-<code class="language-math math-inline">\tfrac{1}{2}</code> half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> nuclear complex</td>
 <td>Ch 28</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder/QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass"><code>QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:qbeta-c-k-closed-forms">conj:qbeta-c-k-closed-forms</a></td>
-<td>Closed-form conjectures for <code class="language-math math-inline">c_4, c_5, c_6, c_7</code> in the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> precision ladder (<code class="language-math math-inline">z = \sqrt{q}/(q+1)</code> frame)</td>
-<td>Ch 10</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.ConjQbetaCKClosedForms/QOU.BraidKnot.QBetaCKClosedForms"><code>QOU.BraidKnot.QBetaCKClosedForms</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:alpha-k-categorical-closure">conj:alpha-k-categorical-closure</a></td>
@@ -10446,18 +10416,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Iwahori–Hecke algebra is the anyon algebra: every QOU particle is anyonic before observation</td>
 <td>Ch 24</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.HeckeAnyonicSubstrate/QOU.BraidKnot.HeckeAnyonicSubstrate"><code>QOU.BraidKnot.HeckeAnyonicSubstrate</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:jet-filtered-knot-factor">conj:jet-filtered-knot-factor</a></td>
-<td>Jet-filtered knot factor: per-level character convergence and nuclear quotient braid</td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.jet_filtered_knot_factor/QOU.BraidKnot.jet_filtered_knot_factor"><code>QOU.BraidKnot.jet_filtered_knot_factor</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:jet-convergence-classical-limit">conj:jet-convergence-classical-limit</a></td>
-<td>Jet-filtered knot invariant converges to classical dimension-weighted average</td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.jet_convergence_classical_limit/QOU.BraidKnot.jet_convergence_classical_limit"><code>QOU.BraidKnot.jet_convergence_classical_limit</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:three-knot-jet-order-independence">conj:three-knot-jet-order-independence</a></td>
@@ -11048,12 +11006,6 @@ addEventListener("DOMContentLoaded", () => {
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GBResidueSpectralSum/QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition"><code>QOU.BraidKnot.GBResidueSpectralSum.spectral_decomposition</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:spectral-normal-form">conj:spectral-normal-form</a></td>
-<td>Spectral gap closure and singularity formation as <code class="language-math math-inline">q \to 1</code> read from normal-form exponents</td>
-<td>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.SpectralNormalForm/QOU.AppendixSurreals.SpectralNormalForm"><code>QOU.AppendixSurreals.SpectralNormalForm</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:q-spectral-sobolev">conj:q-spectral-sobolev</a></td>
 <td>Spectral theory and Sobolev embedding for the <code class="language-math math-inline">q</code>-Laplacian on <code class="language-math math-inline">\Omega^1(A)</code></td>
 <td>Ch 12</td>
@@ -11382,12 +11334,6 @@ addEventListener("DOMContentLoaded", () => {
 <td>Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj <code class="language-math math-inline">\to</code> 2, chiral pair <code class="language-math math-inline">\to</code> 3) for all partitions</td>
 <td>Ch 21</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.TwoFiltrationBridgeGeneral/QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general"><code>QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:two-filtration-bridge">conj:two-filtration-bridge</a></td>
-<td>Two-filtration bridge: iterated-integral depth <code class="language-math math-inline">\leftrightarrow</code> partition-cellular GB-depth via <code class="language-math math-inline">e_\lambda</code></td>
-<td>Ch 21</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.TwoFiltrationBridge/QOU.BraidKnot.TwoFiltrationBridge"><code>QOU.BraidKnot.TwoFiltrationBridge</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:alpha-em-two-loop-bloch-schwinger">conj:alpha-em-two-loop-bloch-schwinger</a></td>

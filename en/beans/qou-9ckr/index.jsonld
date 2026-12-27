@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-9ckr",
   "dcterms:title": "Backfill KG nodes for Lean topic MathlibExt (294 modules)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-11-28T20:58:27Z",
   "dcterms:modified": "2026-11-28T20:58:27Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9ckr--backfill-kg-nodes-for-lean-topic-mathlibext-294-mo.md"
   },
-  "dcterms:description": "Library modules in topic `MathlibExt` with no block in the paper: 294 need a block, 1 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic MathlibExt`. Definition of done and conventions: parent epic qou-qm2d."
+  "dcterms:description": "Library modules in topic `MathlibExt` with no block in the paper: 294 need a block, 1 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic MathlibExt`. Definition of done and conventions: parent epic qou-qm2d.\n\n## 2026-12-27 05:5xZ claimed\nClaimed by thread \"Drain work items on epics\" (Carl 22:07Z Dec 26 \"Keep draining\"). Plan as for qou-bun3: shard triage, blocks for clean theorems only, independent review, one card before PR."
 }

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-geol",
   "dcterms:title": "Exceptional divisor against Bring surface: list the pages that disagree on which is the base and which the divisor",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T04:20:00Z",
-  "dcterms:modified": "2026-12-27T04:20:00Z",
+  "dcterms:modified": "2026-12-27T07:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-geoc/",
     "dcterms:identifier": "qou-geoc",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geol--exceptional-divisor-against-bring-surface-list-the.md"
   },
-  "dcterms:description": "Pages disagree and need one wording. **No new ruling is made here:** litlfred withdrew the ruling of the evening of 2026-12-26 as a misunderstanding, so the older pages stand (Bring as base curve, sphere as fibre).\n- `vertex-is-exceptional-divisor`, `approach-to-exceptional-divisor`, `meridian-exceptional-divisor-note`: S_p ≅ ℙ¹.\n- issue #11034, in litlfred's words: Bring as the exceptional divisor.\n- `2026-12-03-bring-gaps-status.md`: base curve M₀, fibre ℂP¹, divisor \"not Bring\".\nThe divisor itself is not constructed (qou-y2ko).\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nA table lists each page and its reading, and the one question that remains goes to litlfred on a card."
+  "dcterms:description": "Pages disagree and need one wording. **No new ruling is made here:** litlfred withdrew the ruling of the evening of 2026-12-26 as a misunderstanding, so the older pages stand (Bring as base curve, sphere as fibre).\n- `vertex-is-exceptional-divisor`, `approach-to-exceptional-divisor`, `meridian-exceptional-divisor-note`: S_p ≅ ℙ¹.\n- issue #11034, in litlfred's words: Bring as the exceptional divisor.\n- `2026-12-03-bring-gaps-status.md`: base curve M₀, fibre ℂP¹, divisor \"not Bring\".\nThe divisor itself is not constructed (qou-y2ko).\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nA table lists each page and its reading, and the one question that remains goes to litlfred on a card.\n\n## Verdict, 2026-12-27\n\nThree meanings, from three blow-ups: a sphere at a point p of M; six spheres at the branch points, in the plane of the colour cubic; Bring's surface itself, at the vertex of its cone. They do not conflict. In the blown-up light cone, ℙ¹ × ℙ¹, Bring is a curve of bidegree (3, 3) and each ruling line meets it three times. One wrong sentence on two pages is corrected on the branch; litlfred is asked on a card. D_r, D_g, D_b of `higgs-t28` are defined nowhere (qou-y2ko). Table: §1 of [the note](https://github.com/litlfred/qou/blob/claude/project-thread-8y8wzj/docs/audits/2026-12-27-bring-base-divisor-directions.md), on a branch, no pull request yet."
 }

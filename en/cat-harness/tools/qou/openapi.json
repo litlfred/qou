@@ -3988,59 +3988,11 @@
         ]
       }
     },
-    "/tools/produce-audit-delta-s-chain": {
-      "post": {
-        "operationId": "produce-audit-delta-s-chain",
-        "summary": "Produce delta-S-chain-audit.witness.json",
-        "description": "Run the computation `computations/audit_delta_S_chain.py`, which writes `computations/delta-S-chain-audit.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-audit-delta-s-chain/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "delta-S-chain-audit": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/delta-S-chain-audit.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-audit-delta-s-chain.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/audit_delta_S_chain.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-audits-brundan-kleshchev-audit": {
       "post": {
         "operationId": "produce-audits-brundan-kleshchev-audit",
         "summary": "Produce brundan-kleshchev-audit.witness.json",
-        "description": "Run the computation `computations/audits/brundan_kleshchev_audit.py`, which writes `computations/audits/brundan-kleshchev-audit.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/bar-involution-invariance.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/audits/brundan_kleshchev_audit.py`, which writes `computations/audits/brundan-kleshchev-audit.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/bar-involution-plancherel.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -6048,7 +6000,7 @@
       "post": {
         "operationId": "produce-confined-knot-binding",
         "summary": "Produce confined-knot-binding.witness.json",
-        "description": "Run the computation `computations/confined_knot_binding.py`, which writes `computations/confined-knot-binding.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/confined_knot_binding.py`, which writes `computations/confined-knot-binding.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9744,7 +9696,7 @@
       "post": {
         "operationId": "produce-intermediate-knot-detection",
         "summary": "Produce intermediate-knot-detection.witness.json",
-        "description": "Run the computation `computations/intermediate_knot_detection.py`, which writes `computations/intermediate-knot-detection.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/intermediate_knot_detection.py`, which writes `computations/intermediate-knot-detection.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -9840,7 +9792,7 @@
       "post": {
         "operationId": "produce-jet-knot-invariants",
         "summary": "Produce jet-knot-invariants.witness.json",
-        "description": "Run the computation `computations/jet_knot_invariants.py`, which writes `computations/jet-knot-invariants.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/jet_knot_invariants.py`, which writes `computations/jet-knot-invariants.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -10608,7 +10560,7 @@
       "post": {
         "operationId": "produce-markov-markov-pipeline-cross-validator",
         "summary": "Produce markov-pipeline-cross-validation.witness.json",
-        "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/habiro-residue-sum-equivalence.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-graded-markov-trace-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/markov/markov_pipeline_cross_validator.py`, which writes `computations/markov/markov-pipeline-cross-validation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/habiro-residue-sum-equivalence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11903,8 +11855,8 @@
     "/tools/produce-nuclear-dn2m-stage8-species-d-scored-probe": {
       "post": {
         "operationId": "produce-nuclear-dn2m-stage8-species-d-scored-probe",
-        "summary": "Produce dn2m-stage8-species-d-scored-thomas-rescore.witness.json",
-        "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "summary": "Produce dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json",
+        "description": "Run the computation `computations/nuclear/dn2m_stage8_species_d_scored_probe.py`, which writes `computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -11920,9 +11872,9 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "dn2m-stage8-species-d-scored-thomas-rescore": {
+                    "dn2m-stage8-species-d-scored-thomas-rescore-fp": {
                       "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json`, a computation-witness node."
+                      "description": "`computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json`, a computation-witness node."
                     }
                   }
                 }
@@ -13200,7 +13152,7 @@
       "post": {
         "operationId": "produce-probe-q-beta-operator-valued-n3",
         "summary": "Produce q-beta-operator-valued-N3.witness.json",
-        "description": "Run the computation `computations/probe_q_beta_operator_valued_N3.py`, which writes `computations/q-beta-operator-valued-N3.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/typed-b3-sub-braid-extraction.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probe_q_beta_operator_valued_N3.py`, which writes `computations/q-beta-operator-valued-N3.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -14544,7 +14496,7 @@
       "post": {
         "operationId": "produce-probes-composite-beta-halflives-and-benchmark-qbeta-probe",
         "summary": "Produce composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
-        "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.ts`, `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`, `folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts`, `folio/quantum-observable-universe/observations/qvalue-observation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -18292,7 +18244,7 @@
       "post": {
         "operationId": "produce-probes-the-free-energy-reading-has-no-energy-spectrum-probe",
         "summary": "Produce the_free_energy_reading_has_no_energy_spectrum_probe.witness.json",
-        "description": "Run the computation `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.py`, which writes `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/bond-log-ratio-is-a-free-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.py`, which writes `computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/bond-log-ratio-is-a-free-energy.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -18868,7 +18820,7 @@
       "post": {
         "operationId": "produce-q-pinning-50-digit",
         "summary": "Produce q-pinning-50-digit.witness.json",
-        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 20 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 25 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`, `folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts`, `folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.ts`, `folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.ts`, `folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -19392,150 +19344,6 @@
         ]
       }
     },
-    "/tools/produce-qbeta-qbeta-decay-sdp-extended-ck": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-decay-sdp-extended-ck",
-        "summary": "Produce qbeta-decay-sdp-extended-ck.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_decay_sdp_extended_ck.py`, which writes `computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate-proof.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-decay-sdp-extended-ck/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-decay-sdp-extended-ck": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-decay-sdp-extended-ck.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-decay-sdp-extended-ck.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_decay_sdp_extended_ck.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-qbeta-qbeta-decay-sdp-full-ck": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-decay-sdp-full-ck",
-        "summary": "Produce qbeta-decay-sdp-full-ck-derivation.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_decay_sdp_full_ck.py`, which writes `computations/qbeta/qbeta-decay-sdp-full-ck-derivation.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-endomorphism/conj-qbeta-c-k-closed-forms.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-decay-sdp-full-ck/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-decay-sdp-full-ck-derivation": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-decay-sdp-full-ck-derivation.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-decay-sdp-full-ck.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_decay_sdp_full_ck.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-qbeta-qbeta-direction-sanity-gate-probe": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-direction-sanity-gate-probe",
-        "summary": "Produce qbeta-direction-sanity-gate-probe.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_direction_sanity_gate_probe.py`, which writes `computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-direction-sanity-gate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-direction-sanity-gate-probe/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-direction-sanity-gate-probe": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-direction-sanity-gate-probe.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-direction-sanity-gate-probe.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_direction_sanity_gate_probe.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-qbeta-qbeta-frobenius-gram-h3-probe": {
       "post": {
         "operationId": "produce-qbeta-qbeta-frobenius-gram-h3-probe",
@@ -19776,102 +19584,6 @@
         ]
       }
     },
-    "/tools/produce-qbeta-qbeta-precision-ladder-n5": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-precision-ladder-n5",
-        "summary": "Produce qbeta-precision-ladder-n5.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_precision_ladder_n5.py`, which writes `computations/qbeta/qbeta-precision-ladder-n5.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-categorical-precision-ladder.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-precision-ladder-n5/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-precision-ladder-n5": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-precision-ladder-n5.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-precision-ladder-n5.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_precision_ladder_n5.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-qbeta-qbeta-q-eq-one-shadow-gate-probe": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-q-eq-one-shadow-gate-probe",
-        "summary": "Produce qbeta-q-eq-one-shadow-gate-probe.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py`, which writes `computations/qbeta/qbeta-q-eq-one-shadow-gate-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-q-eq-one-shadow-gate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-q-eq-one-shadow-gate-probe/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-q-eq-one-shadow-gate-probe": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-q-eq-one-shadow-gate-probe.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-q-eq-one-shadow-gate-probe.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_q_eq_one_shadow_gate_probe.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-qbeta-qbeta-qbessel-contiguity-cfinite": {
       "post": {
         "operationId": "produce-qbeta-qbeta-qbessel-contiguity-cfinite",
@@ -19920,54 +19632,6 @@
         ]
       }
     },
-    "/tools/produce-qbeta-qbeta-radius-of-convergence-gate-probe": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-radius-of-convergence-gate-probe",
-        "summary": "Produce qbeta-radius-of-convergence-gate-probe.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_radius_of_convergence_gate_probe.py`, which writes `computations/qbeta/qbeta-radius-of-convergence-gate-probe.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-radius-of-convergence-gate.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-radius-of-convergence-gate-probe/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-radius-of-convergence-gate-probe": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-radius-of-convergence-gate-probe.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-radius-of-convergence-gate-probe.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_radius_of_convergence_gate_probe.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-qbeta-qbeta-silver-ratio-pell-lucas-ck": {
       "post": {
         "operationId": "produce-qbeta-qbeta-silver-ratio-pell-lucas-ck",
@@ -20001,54 +19665,6 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-silver-ratio-pell-lucas-ck.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/qbeta/qbeta_silver_ratio_pell_lucas_ck.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-qbeta-qbeta-silver-rationals": {
-      "post": {
-        "operationId": "produce-qbeta-qbeta-silver-rationals",
-        "summary": "Produce qbeta-silver-rationals.witness.json",
-        "description": "Run the computation `computations/qbeta/qbeta_silver_rationals.py`, which writes `computations/qbeta/qbeta-silver-rationals.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c4-from-c3-c8-product-identity.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/qbeta-c8-c10-silver-rationals.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-qbeta-qbeta-silver-rationals/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "qbeta-silver-rationals": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/qbeta/qbeta-silver-rationals.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-qbeta-qbeta-silver-rationals.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/qbeta/qbeta_silver_rationals.py"
         },
         "x-install": {
           "none": true
@@ -20452,7 +20068,7 @@
       "post": {
         "operationId": "produce-rigid-monoidal-gap-invariance-check",
         "summary": "Produce rigid-monoidal-gap-invariance.witness.json",
-        "description": "Run the computation `computations/rigid_monoidal_gap_invariance_check.py`, which writes `computations/rigid-monoidal-gap-invariance.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/prop-rigid-monoidal-structural-gap-invariance.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/rigid_monoidal_gap_invariance_check.py`, which writes `computations/rigid-monoidal-gap-invariance.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/prop-rigid-monoidal-structural-gap-invariance.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -23236,7 +22852,7 @@
       "post": {
         "operationId": "produce-y-lambda-macdonald-telescope",
         "summary": "Produce y-lambda-macdonald-telescope.witness.json",
-        "description": "Run the computation `computations/y_lambda_macdonald_telescope.py`, which writes `computations/y-lambda-macdonald-telescope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/macdonald-hook-telescope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/y_lambda_macdonald_telescope.py`, which writes `computations/y-lambda-macdonald-telescope.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
