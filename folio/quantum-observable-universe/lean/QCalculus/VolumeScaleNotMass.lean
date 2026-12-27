@@ -39,6 +39,17 @@ theorem volumeScale_add (hbar : Lˣ) (v w : L) :
     volumeScale hbar (v + w) = volumeScale hbar v + volumeScale hbar w := by
   simp only [volumeScale, add_mul]
 
+/-- Exchanging `q` and `q⁻¹` sends `ħ = 1 - q⁻¹` to `1 - q = -q ħ`. The square removes the sign, and
+the volume scale is multiplied by `q⁻²`. -/
+theorem volumeScale_bar (q hbar hbar' : Lˣ) (hh : (hbar : L) = 1 - ↑q⁻¹) (hh' : (hbar' : L) = 1 - q)
+    (v : L) : volumeScale hbar' v = (↑q⁻¹ : L) ^ 2 * volumeScale hbar v := by
+  have h : (hbar' : L) = -((q : L) * hbar) := by rw [hh', hh, mul_sub, Units.mul_inv]; ring
+  symm
+  rw [eq_volumeScale_iff, h, neg_sq, mul_pow]
+  calc (↑q⁻¹ : L) ^ 2 * volumeScale hbar v * ((q : L) ^ 2 * (hbar : L) ^ 2)
+      = ((↑q⁻¹ : L) * q) ^ 2 * (volumeScale hbar v * (hbar : L) ^ 2) := by ring
+    _ = v := by rw [Units.inv_mul, one_pow, one_mul, volumeScale_mul_sq]
+
 /-- A solution of `m ħ² = v` forces `v` to vanish at `q = 1`. -/
 theorem value_eq_zero (ev : R →+* K) {q qi m v : R}
     (hq : q * qi = 1) (h1 : ev q = 1) (h : m * (1 - qi) ^ 2 = v) : ev v = 0 := by

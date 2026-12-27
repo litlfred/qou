@@ -2242,7 +2242,8 @@
 | [conj:three-strand-port-cap](#conj:three-strand-port-cap) | Three-strand port cap of the production binding | Ch 29 | [`QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.PortCapBudget/QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement) |
 | [conj:tilting-module-rigidity](#conj:tilting-module-rigidity) | Tilting module rigidity | Ch 33 | [`QOU.Archimedean.tilting_module_rigidity`](https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.TiltingModuleRigidity/QOU.Archimedean.tilting_module_rigidity) |
 | [conj:topological-mass](#conj:topological-mass) | Topological Decomposition of Mass | Ch 11 | — |
-| [conj:topological-mass-formula](#conj:topological-mass-formula) | Topological mass formula (Archimedean) | Ch 22 | [`QOU.Torsion.ArchimedeanMassFormula`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ArchimedeanMassFormula/QOU.Torsion.ArchimedeanMassFormula) |
+| [def:volume-scale](#def:volume-scale) | Volume scale of a hyperbolic knot | Ch 22 | `QCalculus.VolumeScale.volumeScale` |
+| [prop:volume-scale-not-mass](#prop:volume-scale-not-mass) | The mass of a braid class is not a volume scale | Ch 22 | `QOU.Torsion.MassTraceMarkovClass.massClass_ne_volumeScale` |
 | [conj:qbeta-toroidal-harmonics-basis](#conj:qbeta-toroidal-harmonics-basis) | Toroidal harmonics global basis | Ch 23 | — |
 | [conj:active-set-trace-concentration](#conj:active-set-trace-concentration) | Trace concentration via Littlewood--Richardson fusion of nucleon ground states | Ch 23 | — |
 | [conj:qbeta-trace-counit-convergence](#conj:qbeta-trace-counit-convergence) | Trace–counit convergence of the $\mathfrak{Q}_\beta$ mass difference | Ch 25 | [`QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence`](https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.QbetaTraceCounitConvergence/QOU.Interactions.QBetaConvergence.QBetaTraceCounitConvergence) |
