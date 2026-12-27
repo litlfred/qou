@@ -41,7 +41,7 @@ the bounds below, and no novelty is claimed.
 | `prop:q-rogers-pentagon-archimedean` | `C_K(q-1)²`, `K` compact, `q ≥ 1/2` | `x = (q-1)²/q` times a formula in `u, v`, on each side; all `q > 0`, all of `(0,1)²` | `QRogersPentagonExplicit` |
 | `prop:beta-eq-ln-q-dictionary` | `1 + ħ/2 + O(ħ²)` | error between `ħ²/3` and `qħ²/3`, and the series | `LogHbarBounds` |
 | `prop:observation-energy` | `O((δq)²)`, `L(δq)²` in the proof | `L(δq)²/2`, attained | `ObservationRemainderSharp` |
-| `conj:casimir-epsilon-vacuum` (text not edited, see D) | `O(L⁻³)` | `π³/(5760L³)` to `π³/(5760L³)·16L²/(16L²-1)` | `CasimirGapBounds` |
+| `conj:casimir-epsilon-vacuum` | `O(L⁻³)` | `π³/(5760L³)` to `π³/(5760L³)·16L²/(16L²-1)` | `CasimirGapBounds` |
 
 ## C. A finding in the Wigner block
 
@@ -54,9 +54,9 @@ rows. Four equal rows force `S = T = 0`, so there is no isospin part there. The 
 The leading denominator is `A + 4`, not `A`. The supermultiplet Casimir `T(T+4)` does enter, through the pair count.
 The four numbered items of the proposition are unchanged.
 
-## D. Exact form available, block belongs to another open pull request
+## D. Exact form available, applied after the other pull requests settled
 
-| Block | Form | Open pull request |
+| Block | Form | Pull request it waited for |
 |---|---|---|
 | `casimir-epsilon-vacuum` | the bound in B | #13530, #13512 |
 | `notation-collisions` | same bound as `prop:beta-eq-ln-q-dictionary` | #16074 |
