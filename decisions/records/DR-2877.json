@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2877",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The Lean proof of Fulman's Theorem 1.2 is opened as a pull request and goes to the merge steward.",
+  "decides": "Open the pull request for Fulman's theorem only, or later Lean-only proofs too?",
+  "statement": "The Lean proof of Fulman's Theorem 1.2 (Berry–Esseen bound for Kerov's central limit theorem) is opened as a pull request and goes to the merge steward. Each later Lean-only proof of a cited result is asked on its own card.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open this one only",
+      "chosen": true
+    },
+    {
+      "label": "This one and later proofs",
+      "chosen": false
+    },
+    {
+      "label": "Not now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2230",
+      "quote": "Open this one only"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4m4FuVWupm48BaGhDAinD1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-fu12"
+    }
+  ],
+  "decidedAt": "2026-12-26",
+  "raisedAt": "2026-12-26",
+  "history": [
+    {
+      "at": "2026-12-26",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The Lean proof of Fulman's Theorem 1.2 is opened as a pull request and goes to the merge steward.",
+  "createdAt": "2026-12-26",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2230",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
