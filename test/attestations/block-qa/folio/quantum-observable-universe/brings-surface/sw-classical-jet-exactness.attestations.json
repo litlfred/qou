@@ -330,6 +330,22 @@
         },
         "reviewed_tree": "ac08ba0bf0aa93c897a5fb5b7ef13f29e4980111",
         "evidence": "Lean QOU.Transcendental.BringsSurface.classical_jet_exactness compiled with standard axioms (propext, Classical.choice, Quot.sound); its four parts match exactness, residues, periods over cycles and the comparison with I(m)/m."
+      },
+      {
+        "field_hash": {
+          "md": "5c4fcc68df87",
+          "ts": "50f6a4cb881c",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "caa87b489b0dbf0c132f9d81ded14524b4d2ebae",
+        "evidence": "Clarifying sentence added after the second reading; Lean theorem unchanged, standard axioms."
       }
     ]
   }
