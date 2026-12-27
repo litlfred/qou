@@ -43,6 +43,6 @@ theorem finiteVolume_of_completeAtlas {T : Type*} [Finite T] {S : Glue T (Fin 4)
       obtain ⟨i, x⟩ := x
       exact ⟨ψ i x, mem_iUnion.2 ⟨i, x, rfl⟩, hqψ i x⟩
   · refine (MeasureTheory.measure_iUnion_fintype_le _ _).trans_lt ?_
-    exact ENNReal.sum_lt_top.2 fun i _ => (h i).2
+    exact ENNReal.sum_lt_top.2 fun i _ => (h i).2.trans_lt ENNReal.ofReal_lt_top
 
 end QOU.HyperbolicVolume.Angled

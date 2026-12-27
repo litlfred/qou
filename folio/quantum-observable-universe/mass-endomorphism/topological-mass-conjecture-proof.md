@@ -15,3 +15,5 @@ The decomposition would follow from the three statements below, none of which is
  contribution at $D_i$ equals $\bigl\lVert\Phi_q(z_i)\bigr\rVert$,
  where $z_i = |\hat{V}_i(q)|$ is the algebraic-volume magnitude of
  the generator at the $i$-th blow-up centre.
+ This contribution cannot be the transient trace, which is
+ [not a quantum dilogarithm](#prop:transient-trace-not-dilogarithm).

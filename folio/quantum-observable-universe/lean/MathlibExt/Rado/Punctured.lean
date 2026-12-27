@@ -45,6 +45,31 @@ theorem mem_of_vertexVec_mem_simplex {s : Finset V} {v : V} (h : vertexVec v ∈
   have := (simplex_subset_coords s h).2 v hv
   simp [vertexVec] at this
 
+/-- The coordinates of a point of a simplex sum to one. -/
+theorem sum_eq_one_of_mem_simplex [Fintype V] {s : Finset V} {x : V → ℝ} (hx : x ∈ simplex s) :
+    ∑ w, x w = 1 := by
+  refine (convexHull_min (t := {y : V → ℝ | ∑ w, y w = 1}) ?_ ?_ hx : _)
+  · rintro _ ⟨v, -, rfl⟩
+    simp [vertexVec]
+  · intro y hy z hz a b _ _ hab
+    simp only [Set.mem_setOf_eq, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
+      ← Finset.mul_sum] at hy hz ⊢
+    rw [hy, hz, mul_one, mul_one, hab]
+
+/-- A point of a simplex with coordinate one at `v` is the corner `e_v`. -/
+theorem eq_vertexVec_of_one_le [Fintype V] {s : Finset V} {x : V → ℝ} (hx : x ∈ simplex s)
+    {v : V} (hv : 1 ≤ x v) : x = vertexVec v := by
+  have hnn := (simplex_subset_coords s hx).1
+  have hsum := sum_eq_one_of_mem_simplex hx
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ v)] at hsum
+  have hrest : ∑ w ∈ Finset.univ.erase v, x w = 0 := by
+    have := Finset.sum_nonneg (fun w (_ : w ∈ Finset.univ.erase v) => hnn w); linarith
+  have hzero := (Finset.sum_eq_zero_iff_of_nonneg (fun w _ => hnn w)).1 hrest
+  funext w
+  by_cases hw : w = v
+  · subst hw; simp [vertexVec]; linarith
+  · simp [vertexVec, Pi.single_apply, hw, hzero w (Finset.mem_erase.2 ⟨hw, Finset.mem_univ _⟩)]
+
 /-- The barycentre of a face. -/
 noncomputable def bary (s : Finset V) : V → ℝ := s.centerMass (fun _ => (1 : ℝ)) vertexVec
 
@@ -74,6 +99,37 @@ theorem bary_mem_punctured (s : Finset V) (hs : 2 ≤ s.card) : bary s ∈ punct
   have := congrFun hb w
   simp [vertexVec, hwv] at this
   exact (bary_pos s hw).ne' this.symm
+
+/-- The barycentre of a face with at least two corners has every coordinate below one. -/
+theorem bary_lt_one [Fintype V] (s : Finset V) (hs : 2 ≤ s.card) (v : V) : bary s v < 1 := by
+  have hne : s.Nonempty := Finset.card_pos.1 (by omega)
+  obtain ⟨w, hw, hwv⟩ := Finset.exists_mem_ne (by omega : 1 < s.card) v
+  have hnn := (simplex_subset_coords s (bary_mem s hne)).1
+  have hsum := sum_eq_one_of_mem_simplex (bary_mem s hne)
+  have hle : ∑ u ∈ ({v, w} : Finset V), bary s u ≤ ∑ u, bary s u :=
+    Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun u _ _ => hnn u)
+  rw [Finset.sum_pair (Ne.symm hwv)] at hle
+  have := bary_pos s hw
+  linarith
+
+/-- **The segment from a corner toward the barycentre lies in the face minus its corners**,
+except for the corner itself. -/
+theorem segment_mem_punctured [Fintype V] (s : Finset V) (hs : 2 ≤ s.card) {v : V} (hv : v ∈ s)
+    {ε : ℝ} (h0 : 0 < ε) (h1 : ε ≤ 1) :
+    (1 - ε) • vertexVec v + ε • bary s ∈ punctured s := by
+  have hne : s.Nonempty := Finset.card_pos.1 (by omega)
+  refine ⟨(convex_convexHull ℝ _) (subset_convexHull ℝ _ (Set.mem_image_of_mem _ hv)) (bary_mem s hne)
+    (by linarith) h0.le (by ring), ?_⟩
+  rintro ⟨u, -, hpu⟩
+  have h := congrFun hpu v
+  have hb := bary_lt_one s hs v
+  have hbp := bary_pos s hv
+  by_cases huv : u = v
+  · subst huv
+    simp [vertexVec] at h
+    nlinarith
+  · simp [vertexVec, huv] at h
+    nlinarith
 
 /-- **A face minus its corners is star-shaped about its barycentre.** -/
 theorem starConvex_punctured (s : Finset V) (hs : 2 ≤ s.card) :

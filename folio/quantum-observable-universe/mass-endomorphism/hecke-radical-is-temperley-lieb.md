@@ -57,15 +57,12 @@ $\mathrm{SU}_q(2)$ Schur--Weyl rank cap \cite{jimbo1986}.
 
 **Measured and proved parts**
 
-The dimension count above **was** a measurement rather than a theorem of this
-paper; it is now a theorem, at every $n$ (below). The
-measurement came first and is kept, because it is what the theorem was checked
-against. The
+The dimension count above is a theorem at every $n$ (below). It is also
+checked numerically: the
 weights were evaluated for every partition of $n = 2,\dots,7$ at $50$ decimal places,
 with worst residual $1.34 \times 10^{-51}$ against the closed form
-$y_{(n-k,k)} = [n-2k+1]_q/[2]_q^{\,n}$. That run is now recorded, and
-strengthened, in the two-row weight-family computation: rather than a residual
-at one $q$, the normalisation is checked as an **exact identity in $q$**,
+$y_{(n-k,k)} = [n-2k+1]_q/[2]_q^{\,n}$. The two-row weight-family computation strengthens this: rather than a residual
+at one $q$, it checks the normalisation as an **exact identity in $q$**,
 
 $$
   \sum_{k} f^{(n-k,k)}\,[n-2k+1]_q \;=\; [2]_q^{\,n},
@@ -87,7 +84,7 @@ none of which is the isomorphism:
 - $\sum \dim^2 = C_n$ over the two-**row** shapes and,
   separately, over the two-**column** shapes;
 - $\dim \lambda = \dim \lambda'$ **for this family**,
-  which the next section had been asserting without backing.
+  which the next section uses.
 
 **The isomorphism and the ideal equality.** Over any field of
 characteristic zero and for $q \neq 0$ not a root of unity,
@@ -126,9 +123,7 @@ so they are equinumerous; the families are nevertheless
 different sets (witnessed by the single
 row $(3)$); and their squared-dimension totals agree.
 The equality $\dim \lambda = \dim \lambda'$ used
-above is proved for this family rather than
-assumed --- it had been asserted here as though standard, and while it *is*
-standard for general partitions, nothing in this corpus had it.
+above is proved for this family; it is also standard for general partitions.
 
 The practical consequence: transposition is the only correct transport between
 the two conventions, and it is not the identity. At the level of the algebra the transport is the

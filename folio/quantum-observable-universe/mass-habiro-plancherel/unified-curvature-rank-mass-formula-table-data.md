@@ -1,4 +1,4 @@
-| Stratum | Legacy name | Identification |
+| Stratum | Named term | Identification |
 |:-:|---|---|
 | $k = 0$ | Term 1 | descended Frobenius integral $\bigl\lvert\!\int_A \rho(\beta_\mathcal{K})\bigr\rvert$ |
 | $k = 1$ | Term 2 | single-row hook strata |

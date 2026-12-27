@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "giedt2007",
+  "type": "article-journal",
+  "title": "Power-counting theorem for staggered fermions",
+  "author": [
+    {
+      "family": "Giedt",
+      "given": "Joel"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.nuclphysb.2007.05.012",
+  "number": "arXiv:hep-lat/0606003",
+  "URL": "https://arxiv.org/abs/hep-lat/0606003",
+  "note": "ACCESS: arXiv PDF read 2026-12-26, sections 3.2 and 3.3 (Reisz's lattice power-counting theorem and the Reisz-Luescher conditions V1, V2, L1, L2, C1, C2). Cited for rem in thm:lattice-weight-cut: vertices and propagator denominators depend on a only through k a and m a. Light ingest, nothing placed in library/."
+}

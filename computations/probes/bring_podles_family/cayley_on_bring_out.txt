@@ -1,0 +1,9 @@
+disc_y F = -4 w (w^10 + 11 w^5 - 1): True
+half-turn (w,y) -> (-1/w,-1/y) keeps F: True
+order 5 (w,y) -> (z w, z^2 y), z^5 = 1: True
+at y = 1/s: F s^3 = -s**3*w**2 + s**2 - s*w**3 - w -> w = s^2 + ...: ramified; at y = 0: y = w^2 + ..., w is the coordinate
+F(w, w^2 Y) = w^2 (Y - 1 - w^5 (Y^3 + Y^2)): True
+critical points, values of R: [(1/2 - sqrt(5)/2, -5*sqrt(5)/2 - 11/2), (1/2 + sqrt(5)/2, -11/2 + 5*sqrt(5)/2)]
+max of R on [1, oo) = -11/2 + 5*sqrt(5)/2 < 1: True and R >= 0 there: the two zeros Y = 1, oo of R lie in one component of |R| < 1
+that component: degree 3, 2 critical points, chi = 1: a disc, so |R| = 1 upstairs is ONE circle (3-cycle); 5 is prime to 3, so the equator |w| = 1 also has one circle over it
+order-5 points of the arctan law: t^2 in [5 - 2*sqrt(5), 2*sqrt(5) + 5] (put t for tan^2)
