@@ -30,7 +30,7 @@
     "rigid-dualizing",
     "frobenius-pairing"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.geom_universality",
+  "leanRef": "qou:QOU.BraidKnot.geom_universality",
   "text": "geom-universality.md",
   "leanSource": "geom-universality.lean",
   "provenance": "authored"

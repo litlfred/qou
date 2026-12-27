@@ -193,12 +193,6 @@ section OrderedPositivity
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hle
-  have hb : b ≤ 0 := not_lt.mp hle
-  have hprod : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hb
-  linarith
-
 private lemma eq_zero_of_mul_eq_zero_pos {a b : R} (ha : 0 < a) (hab : a * b = 0) : b = 0 := by
   rcases lt_trichotomy b 0 with hlt | heq | hgt
   · have : a * b < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -300,13 +294,13 @@ theorem neutron_beta_correlations_ordered_bounds (lam a A B : R)
     have h1 : 0 < (1 + 3 * lam ^ 2) * (-a) := by
       have : (1 + 3 * lam ^ 2) * (-a) = -((1 + 3 * lam ^ 2) * a) := by ring
       rw [this, ha]; linarith
-    have := pos_of_mul_pos_left hD_pos h1
+    have := pos_of_mul_pos_right h1 hD_pos.le
     linarith
   have ha_gt_neg1 : -1 < a := by
     have h1 : 0 < (1 + 3 * lam ^ 2) * (a + 1) := by
       have : (1 + 3 * lam ^ 2) * (a + 1) = (1 + 3 * lam ^ 2) * a + (1 + 3 * lam ^ 2) := by ring
       rw [this, ha]; linarith
-    have := pos_of_mul_pos_left hD_pos h1
+    have := pos_of_mul_pos_right h1 hD_pos.le
     linarith
   -- Bounds on A: -1 < A < 0
   have hA_neg : A < 0 := by
@@ -315,7 +309,7 @@ theorem neutron_beta_correlations_ordered_bounds (lam a A B : R)
       rw [this, hA]
       have hfac : -(-2 * lam * (lam - 1)) = (2 * lam) * (lam - 1) := by ring
       rw [hfac]; exact mul_pos (by linarith) (by linarith)
-    have := pos_of_mul_pos_left hD_pos h1
+    have := pos_of_mul_pos_right h1 hD_pos.le
     linarith
   have hA_gt_neg1 : -1 < A := by
     have h1 : 0 < (1 + 3 * lam ^ 2) * (A + 1) := by
@@ -328,13 +322,13 @@ theorem neutron_beta_correlations_ordered_bounds (lam a A B : R)
         have : (lam + 1) ^ 2 = (lam + 1) * (lam + 1) := by ring
         rw [this]; exact mul_pos hl1 hl1
       linarith
-    have := pos_of_mul_pos_left hD_pos h1
+    have := pos_of_mul_pos_right h1 hD_pos.le
     linarith
   -- Bounds on B: 0 < B < 1
   have hB_pos : 0 < B := by
     have h1 : 0 < (1 + 3 * lam ^ 2) * B := by
       rw [hB]; exact mul_pos (by linarith) (by linarith)
-    exact pos_of_mul_pos_left hD_pos h1
+    exact pos_of_mul_pos_right h1 hD_pos.le
   have hB_lt1 : B < 1 := by
     have h1 : 0 < (1 + 3 * lam ^ 2) * (1 - B) := by
       have : (1 + 3 * lam ^ 2) * (1 - B) = (1 + 3 * lam ^ 2) - (1 + 3 * lam ^ 2) * B := by ring
@@ -345,7 +339,7 @@ theorem neutron_beta_correlations_ordered_bounds (lam a A B : R)
         have : (lam - 1) ^ 2 = (lam - 1) * (lam - 1) := by ring
         rw [this]; exact mul_pos hd hd
       linarith
-    have := pos_of_mul_pos_left hD_pos h1
+    have := pos_of_mul_pos_right h1 hD_pos.le
     linarith
   exact ⟨hLin, hQuad, ⟨ha_gt_neg1, ha_neg⟩, ⟨hA_gt_neg1, hA_neg⟩, ⟨hB_pos, hB_lt1⟩⟩
 
@@ -427,7 +421,7 @@ theorem quarkonium_e1_and_ozi_ordered
     have hLHS_coeff : 0 < 81 * pi_val * alpha ^ 2 * ec2 := mul_pos (mul_pos (by linarith) ha2) hec_pos
     have hRHS_pos : 0 < 10 * (pi_val ^ 2 - 9) * alpha_s ^ 3 :=
       mul_pos (by linarith) (pow_pos has 3)
-    exact pos_of_mul_pos_left hLHS_coeff (by rw [hOc]; exact hRHS_pos)
+    exact pos_of_mul_pos_right (by rw [hOc]; exact hRHS_pos) hLHS_coeff.le
   exact ⟨⟨hG1_pos, hG12⟩, hec_eq, ⟨hRozi_c_pos, hRozi_eq⟩⟩
 
 -- =========================================================================
