@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-10-10T14:43:05Z
-updated_at: 2026-12-26T16:21:01Z
+updated_at: 2026-12-27T00:35:07Z
 parent: b9cj
 ---
 
@@ -79,3 +79,5 @@ The theorem is proved, but its text misses the vacuum-loop factor that the defin
 2026-12-24 07:35Z: text correction is in PR 18778, with the merge steward.
 
 2026-12-26 16:25Z: PR 18778 merged 2026-12-24 14:14Z (e68ee7f396); issue 18623. Left: integral = counit for the actual data.
+
+2026-12-27T00:33Z: PR #20035 (130 Lean comment lines cite ten papers by bibliography key, issue #18598) merged as 083d1e1f29.
