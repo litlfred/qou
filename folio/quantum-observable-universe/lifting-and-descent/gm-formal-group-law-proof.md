@@ -1,0 +1,5 @@
+*Part 1.* Each $F_j$ has zero constant term, because $F(0, 0) = 0$ by either unit law. So $F_j(a, b)$ is a well-defined power series with zero constant term whenever $a$ and $b$ have zero constant term. The unit laws give $F(a, 0) = a$ and $F(0, b) = b$. For associativity, substitute $(a, b, c)$ into $F(F(X, Y), Z) = F(X, F(Y, Z))$. Substitution of series with zero constant term is compatible with composition, so both sides become $(a \cdot b) \cdot c$ and $a \cdot (b \cdot c)$. Commutativity follows in the same way from $F(X, Y) = F(Y, X)$.
+
+*Part 2.* $X + 0 + X \cdot 0 = X$ and $0 + Y + 0 \cdot Y = Y$. Both $F(F(X, Y), Z)$ and $F(X, F(Y, Z))$ equal $X + Y + Z + XY + XZ + YZ + XYZ$. The series is symmetric in $X$ and $Y$, and $(1 + X)(1 + Y) = 1 + X + Y + XY$.
+
+*Part 3.* The map sends a series with zero constant term to one with constant term $1$, and $f \mapsto f - 1$ is its inverse. It sends the identity $0$ to $1$. By part 2, $(1 + a)(1 + b) = 1 + F(a, b)$, so it is multiplicative.

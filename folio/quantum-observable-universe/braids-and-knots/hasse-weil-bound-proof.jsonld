@@ -12,9 +12,13 @@
   ],
   "label": "prf:hasse-weil-bound",
   "kind": "proof",
-  "title": "Proof of Hasse--Weil bound for the fundamental eigenvalues",
+  "title": "Proof of the Hasse--Weil bound for curves over a finite field",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound"
+    "papers/quantum-observable-universe/blocks/thm-hasse-weil-bound",
+    "papers/quantum-observable-universe/blocks/def-local-q-zeta-function"
+  ],
+  "cites": [
+    "references/rosen2002"
   ],
   "text": "hasse-weil-bound-proof.md",
   "provenance": "authored"

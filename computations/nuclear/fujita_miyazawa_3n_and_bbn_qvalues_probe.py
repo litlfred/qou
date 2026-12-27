@@ -1030,6 +1030,62 @@ def main() -> int:
     )
     wb.add_data("zero_fit_fujita_miyazawa_and_bbn_arms", arms_out)
     wb.add_data("bbn_dd_mirror_branch_csb_and_convention_audit", csb_audit)
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": (
+                "Evaluated AME2020 light-nucleus binding energies and BBN reaction Q-values plus CODATA 2022 "
+                "neutron-proton mass difference strictly isolated at the post-prediction comparison boundary; "
+                "never fitted and never fed into zero-fit QOU Fujita-Miyazawa 3N force formulas."
+            ),
+            "role": "experimental_comparison_target_only",
+            "targets": {
+                "ame2020_light_nucleus_bindings_MeV": {
+                    "value": "computations/data/ame2020.json (d, 3H, 3He, 4He, 6Li, 7Li, 7Be, 12C, 16O)",
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; Huang et al. 2021, Chin. Phys. C 45, 030002)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "Q_dd_to_tp_AME2020": {
+                    "value": fmt(q_dd_tp_ame, 12),
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 reaction Q-value d + d -> t + p",
+                    "role": "experimental_comparison_target_only",
+                },
+                "Q_dd_to_3Hen_AME2020": {
+                    "value": fmt(q_dd_3hen_ame, 12),
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 reaction Q-value d + d -> 3He + n",
+                    "role": "experimental_comparison_target_only",
+                },
+                "B_3H_minus_B_3He_AME2020": {
+                    "value": fmt(b_split_3h_3he_ame, 12),
+                    "uncertainty": None,
+                    "unit": "MeV",
+                    "citation": "AME2020 Coulomb binding split B(3H) - B(3He)",
+                    "role": "experimental_comparison_target_only",
+                },
+                "Delta_m_np_CODATA2022": {
+                    "value": fmt(dm_np_codata, 12),
+                    "uncertainty": "0.00000046",
+                    "unit": "MeV",
+                    "citation": "CODATA 2022 neutron-proton mass difference energy equivalent",
+                    "role": "experimental_comparison_target_only",
+                },
+                "Q_beta_3H_nuclear_AME2020_CODATA2022": {
+                    "value": fmt(q_beta_3h_ame_codata_kev, 10),
+                    "uncertainty": None,
+                    "unit": "keV",
+                    "citation": "AME2020 / CODATA 2022 tritium beta-decay endpoint",
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
 
     wb.add_assertion(
         "tjon_0_1_4_triples_and_ikeda_4N_alpha_decomposition_exact",

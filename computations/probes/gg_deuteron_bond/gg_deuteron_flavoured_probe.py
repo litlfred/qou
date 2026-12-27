@@ -37,7 +37,6 @@ import mpmath as mp  # noqa: E402
 
 WORK_DPS = 85
 OUT_DPS = 80
-mp.mp.dps = WORK_DPS
 
 import qbeta_e0  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, M_E_MEV  # noqa: E402
@@ -97,7 +96,11 @@ def _spot_check_v0v0v0_mpmath(q0: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
 
 
 def main() -> int:
-    mp.mp.dps = WORK_DPS
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     max_l = int(sys.argv[1]) if len(sys.argv) > 1 else 6
     q0 = q_at(dps=WORK_DPS)
     m_e = mp.mpf(str(M_E_MEV))

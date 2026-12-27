@@ -49,7 +49,8 @@ check("j = 2: y = 1 + q sigma satisfies y^2 = P_(S_2)(q^2) y = (1 + q^2) y  (ide
       all(z(e) for e in (y2 * y2 - (1 + qs ** 2) * y2)))
 
 print("\n== Euler's identity, numerically at proton q0 (60 dps) ==")
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))
 q = +Q_MP; h = q - 1 / q; p = q ** -2  # proton pin (registry)
 E = lambda x: mp.fprod(1 + x * q ** (-(2 * m + 1)) for m in range(4000))
 Pn = lambda j: mp.fprod(mp.fsum(q ** (2 * a) for a in range(i)) for i in range(1, j + 1))

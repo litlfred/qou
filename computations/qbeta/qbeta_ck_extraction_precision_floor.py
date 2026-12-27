@@ -236,7 +236,10 @@ def main() -> int:
                f"{mp.nstr(n_anchors_c4,3)} independent physical anchors "
                f"(> cap {FEASIBILITY_ANCHOR_CAP}); only one neutron Q-value exists.",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates c_k extraction precision floor from proton-anchored q-beta-operator-valued-N3 witness",
+    })
     print(f"  Witness: {out.name}")
     return 0
 

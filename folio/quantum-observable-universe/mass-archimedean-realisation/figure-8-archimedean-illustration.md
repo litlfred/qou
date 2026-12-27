@@ -1,7 +1,7 @@
 The figure-8 knot $4_1$ is the smallest hyperbolic knot
 \cite{thurston1978} and serves as the cleanest illustration of the
 dual existence forced by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 *algebraic / motivic in the :refterm[aether]{#aether}, transcendental in the
 laboratory*.
 
@@ -10,8 +10,8 @@ into Bring's surface (genus $4$) as the amphichiral mass mechanism.
 Its braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$ realises
 on $4$ strands and the braid closure reproduces $4_1$ inside the
 genus-$4$ handlebody. The amphichirality
-$4_1 \cong 4_1^{\,\text{mirror}}$ — equivalently, invariance under
-the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$ — is what selects the
+$4_1 \cong 4_1^{\,\text{mirror}}$, equivalently invariance under
+the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$, is what selects the
 figure-8 as a *mass* invariant rather than a chirality invariant.
 
 **Pre-archimedean (aether) representation.**
@@ -78,9 +78,9 @@ measurement. Both pictures are needed:
 | Archimedean | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ | $\mathbb{R}$ (transcendental) | Laboratory mass-scale, Higgs-like amphichiral mechanism |
 
 The bridge between the two columns is uniquely determined by
-[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#conj:archimedean-functor-uniqueness):
+[Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 no other archimedean image is admissible.
 
-The exact algebraic values ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
-2\,\mathrm{Cl}_2(\pi/3)$ matches the standard hyperbolic
-2-tetrahedra triangulation \cite{thurston1978}.
+The value ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
+2\,\mathrm{Cl}_2(\pi/3)$ is the volume of the standard triangulation
+by two regular ideal tetrahedra \cite{thurston1978}.

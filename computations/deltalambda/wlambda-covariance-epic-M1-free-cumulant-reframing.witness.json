@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:17:37.027883+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T17:31:24.912007+00:00",
+  "commitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "assertions": [
     {
       "name": "covariance_epic_M1_free_cumulant_reframing",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 16,
   "computation": "wlambda-covariance-epic-M1-free-cumulant-reframing",
   "scriptFile": "wlambda_covariance_epic_M1_free_cumulant_reframing.py",
-  "scriptHash": "55b33e652dce",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "d7a4b1badc57",
+  "scriptCommitSha": "7be4c8559038942be73f96905a2e574bc07e35db",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -54,5 +52,7 @@
     "cov_R3_R4_zero": true,
     "cov_Sh_R3_zero": true,
     "open": "sign of Cov(Sum h, R4) = M_1>0 still open; Sum h not in A, not poly(R)+g(ell+lam1)"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact Kerov free-cumulant reframing of first odd moment M_1; no q0 dependence"
 }

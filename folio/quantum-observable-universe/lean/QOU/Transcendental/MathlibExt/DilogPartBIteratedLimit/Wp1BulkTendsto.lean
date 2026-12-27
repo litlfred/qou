@@ -1,6 +1,7 @@
 import QOU.Transcendental.MathlibExt.DilogPartBIteratedLimit
 import QOU.Transcendental.MathlibExt.DilogPartBBranchPointSum
 import QOU.Transcendental.MathlibExt.DilogReflection.LiTwoSumSubTwoLiTwoHalf
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 
 /-!
 # `DilogPartBIteratedLimit`, step 2 of 3: `wp1_bulk_tendsto`

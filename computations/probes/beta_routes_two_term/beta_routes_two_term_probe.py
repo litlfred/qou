@@ -39,7 +39,6 @@ from qou_substrate.precision import fmt  # noqa: E402
 import two_term_engine as E  # noqa: E402
 
 DPS = 70
-mp.mp.dps = DPS
 T0 = time.time()
 ASSERTS: list = []
 
@@ -53,8 +52,9 @@ def check(name, ok, note=""):
     log(f"{'PASS' if ok else 'FAIL'} {name} {note}")
 
 
-Q0 = C.q_at(DPS)
-ME = mp.mpf(C.M_E_MEV_STR)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = C.q_at(DPS)
+    ME = mp.mpf(C.M_E_MEV_STR)
 
 COL_A = ("quark",) * 3 + ("lepton",) * 3
 COL_B = ("quark",) * 3 + ("lepton",) + ("neutral",) * 2
@@ -319,10 +319,173 @@ def order_at_one(v3, v4):
     """exact values at q = 1+1e-3, 1+1e-4 -> estimated power of (q-1)."""
     if v3 == 0 or v4 == 0:
         return None
-    return round(float(mp.log(abs(mp.mpf(v3.numerator) / v3.denominator / (mp.mpf(v4.numerator) / v4.denominator))) / mp.log(10)))
+    return int(mp.nint(mp.log(abs(mp.mpf(v3.numerator) / v3.denominator / (mp.mpf(v4.numerator) / v4.denominator))) / mp.log(10)))
+
+
+def _install_flint_engine():
+    """Exact FLINT fmpq_mat (Fraction) & certified 95-dps arb_mat (mpf) acceleration for two_term_engine."""
+    import flint  # noqa: PLC0415
+
+    orig_mm = E.mm
+    orig_rho = E._rho_compute
+    _ARB_DPS = 95
+    _GEN_CACHE: dict = {}
+    _FAC_CACHE: dict = {}
+
+    def _fr_to_fmpq(x: Fr) -> flint.fmpq:
+        return flint.fmpq(x.numerator, x.denominator)
+
+    def _fmpq_to_fr(x: flint.fmpq) -> Fr:
+        return Fr(int(x.p), int(x.q))
+
+    def _mp_to_arb(x) -> flint.arb:
+        return flint.arb(mp.nstr(x, _ARB_DPS))
+
+    def _arb_to_mp(a: flint.arb) -> mp.mpf:
+        return mp.mpf(a.mid().str(82, radius=False))
+
+    def _to_fmat(M):
+        d = len(M)
+        if isinstance(E.q, Fr):
+            return flint.fmpq_mat(d, d, [_fr_to_fmpq(x) for row in M for x in row])
+        flint.ctx.dps = _ARB_DPS
+        return flint.arb_mat(d, d, [_mp_to_arb(x) for row in M for x in row])
+
+    def _from_fmat(F):
+        d = F.nrows()
+        if isinstance(E.q, Fr):
+            return [[_fmpq_to_fr(F[i, j]) for j in range(d)] for i in range(d)]
+        return [[_arb_to_mp(F[i, j]) for j in range(d)] for i in range(d)]
+
+    def _fast_mm(A, B):
+        if isinstance(E.q, (Fr, mp.mpf)):
+            return _from_fmat(_to_fmat(A) * _to_fmat(B))
+        return orig_mm(A, B)
+
+    def _gen_mat(N, m, g):
+        qkey = ("Fr", E.q.numerator, E.q.denominator) if isinstance(E.q, Fr) else ("mp", mp.nstr(E.q, 75))
+        key = (qkey, N, m, g)
+        hit = _GEN_CACHE.get(key)
+        if hit is not None:
+            return hit
+        bs = E.blocks(N)[m]
+        ix = {b: i for i, b in enumerate(bs)}
+        d = len(bs)
+        inv = g < 0
+        gi = g if g >= 0 else -g - 1
+        if isinstance(E.q, Fr):
+            entries = [flint.fmpq(0)] * (d * d)
+            for j, b in enumerate(bs):
+                for k, v in E._apply_gen({b: E.ONE}, gi, inv).items():
+                    entries[ix[k] * d + j] = _fr_to_fmpq(v)
+            M = flint.fmpq_mat(d, d, entries)
+        else:
+            flint.ctx.dps = _ARB_DPS
+            entries = [flint.arb(0)] * (d * d)
+            for j, b in enumerate(bs):
+                for k, v in E._apply_gen({b: E.ONE}, gi, inv).items():
+                    entries[ix[k] * d + j] = _mp_to_arb(v)
+            M = flint.arb_mat(d, d, entries)
+        _GEN_CACHE[key] = M
+        return M
+
+    def _eye_fmat(d):
+        if isinstance(E.q, Fr):
+            return flint.fmpq_mat(d, d, [1 if i == j else 0 for i in range(d) for j in range(d)])
+        flint.ctx.dps = _ARB_DPS
+        return flint.arb_mat(d, d, [1 if i == j else 0 for i in range(d) for j in range(d)])
+
+    def _fac_mat(N, m, fac):
+        qkey = ("Fr", E.q.numerator, E.q.denominator) if isinstance(E.q, Fr) else ("mp", mp.nstr(E.q, 75))
+        fkey = (qkey, N, m, tuple((c if isinstance(c, Fr) else mp.nstr(c, 75), tuple(ls)) for c, ls in fac))
+        hit = _FAC_CACHE.get(fkey)
+        if hit is not None:
+            return hit
+        d = len(E.blocks(N)[m])
+        acc = None
+        for coef, letters in fac:
+            if coef == 0:
+                continue
+            W = _eye_fmat(d)
+            for g in letters:
+                W = W * _gen_mat(N, m, g)
+            sc = _fr_to_fmpq(coef) if isinstance(E.q, Fr) else _mp_to_arb(coef)
+            term = W * sc
+            acc = term if acc is None else acc + term
+        if acc is None:
+            acc = flint.fmpq_mat(d, d) if isinstance(E.q, Fr) else flint.arb_mat(d, d)
+        _FAC_CACHE[fkey] = acc
+        return acc
+
+    def _fast_rho_compute(N, elem):
+        if not isinstance(E.q, (Fr, mp.mpf)):
+            return orig_rho(N, elem)
+        if isinstance(E.q, mp.mpf):
+            flint.ctx.dps = _ARB_DPS
+        res = {}
+        for m, bs in E.blocks(N).items():
+            d = len(bs)
+            M = _eye_fmat(d)
+            for fac in elem:
+                M = M * _fac_mat(N, m, fac)
+            res[m] = _from_fmat(M)
+        return res
+
+    def _fast_t_two(colours, rho, kind="cov"):
+        ins = E.insertions(tuple(colours))
+        N = len(colours)
+        tot = E.ZERO
+        for m, M in rho.items():
+            X = ins[m][kind]
+            d = len(M)
+            tr_xm = E.ZERO
+            for i in range(d):
+                Xi = X[i]
+                for j in range(d):
+                    xij = Xi[j]
+                    if xij != 0:
+                        mji = M[j][i]
+                        if mji != 0:
+                            tr_xm += xij * mji
+            tot += (E.q ** m) * tr_xm
+        return tot / (E.QD2 ** N)
+
+    def _fast_sector_trace(N, rho, pred, insertion=None):
+        tot = E.ZERO
+        for m, M in rho.items():
+            qm = E.q ** m
+            X = None if insertion is None else insertion[m]
+            d = len(M)
+            for i, b in enumerate(E.blocks(N)[m]):
+                if not pred(b):
+                    continue
+                if X is None:
+                    tot += qm * M[i][i]
+                else:
+                    Xi = X[i]
+                    acc = E.ZERO
+                    for j in range(d):
+                        xij = Xi[j]
+                        if xij != 0:
+                            mji = M[j][i]
+                            if mji != 0:
+                                acc += xij * mji
+                    tot += qm * acc
+        return tot
+
+    E.mm = _fast_mm
+    E._rho_compute = _fast_rho_compute
+    E.t_two = _fast_t_two
+    E.sector_trace = _fast_sector_trace
 
 
 def main():
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        _install_flint_engine()
+        return _main()
+
+
+def _main():
     log(f"q0 (proton) = {mp.nstr(Q0, 30)}")
     runs = {}
     for tag, qv in (("q2", Fr(2)), ("q3/2", Fr(3, 2)), ("q1+1e-3", Fr(1001, 1000)), ("q1+1e-4", Fr(10001, 10000))):

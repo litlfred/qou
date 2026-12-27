@@ -3,7 +3,7 @@
 $$
   \mathcal{Z}_K
   \;:=\;
-  \{q \in Q : e_\lambda(q)\, T_w = 0 \text{ for some } \lambda \text{ with } e_\lambda(\cdot)\, T_w \not\equiv 0\}
+  \{q \in Q : y_\lambda(q)\, \chi^\lambda_q(T_w) = 0 \text{ for some } \lambda \text{ with } y_\lambda\, \chi^\lambda(T_w) \not\equiv 0\}
 $$
 
-*be the set of isolated parameters at which a block component of $T_w$ that is not identically zero vanishes. Then the [confinement level](#def:confinement-level) $\ell(K, q)$ is **locally constant** on $Q \setminus (\mathcal{B} \cup \mathcal{Z}_K)$: for any such $q$ there exists an open $U \ni q$ such that $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. The level changes only at points of $\mathcal{B} \cup \mathcal{Z}_K$; the points of $\mathcal{B}$ are the **categorical phase boundaries**.*
+*be the set of isolated parameters at which a term of the trace of $T_w$ that is not identically zero vanishes. Then the [confinement level](#def:confinement-level) $\ell(K, q)$ is **locally constant** on $Q \setminus (\mathcal{B} \cup \mathcal{Z}_K)$: for any such $q$ there exists an open $U \ni q$ such that $\ell(K, q') = \ell(K, q)$ for all $q' \in U$. The level changes only at points of $\mathcal{B} \cup \mathcal{Z}_K$; the points of $\mathcal{B}$ are the **categorical phase boundaries**.*

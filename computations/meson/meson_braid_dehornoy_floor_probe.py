@@ -168,7 +168,10 @@ def main() -> None:
         source=("Delta^6 = (s1 s2)^9 has floor 3. The prior audit estimated "
                 "24 by misreading the bracketing power as the required "
                 "braid."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure braid-group Dehornoy floor computation by handle reduction; no q0 dependence",
+    })
 
     print("validation against Ito's own values:")
     for v in validation:

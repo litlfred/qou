@@ -85,8 +85,10 @@ from convolution_provenance import CONVOLUTION  # noqa: E402
 # 2026-08-26). `-h/2` is `strict_averaged`, the COLOUR-BLIND convention.
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
 DPS = 40
-mp.mp.dps = DPS + 10  # guard digits
+set_compute_dps(DPS + 10)  # guard digits
 
 # ── canonical q_0 at mpf precision ─────────────────────────────────────
 _Q0_SOURCE = f"qou_substrate.constants.q_at({DPS})"

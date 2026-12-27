@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-crossed-module-inertia-central",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:crossed-module-inertia-central",
+  "kind": "proof",
+  "title": "Proof that the inertia subgroup of a crossed module is central",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossed-module-inertia-central"
+  ],
+  "text": "crossed-module-inertia-central-proof.md",
+  "provenance": "authored"
+}

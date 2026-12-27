@@ -1,0 +1,2 @@
+{"reason": "initial baseline", "grew": [], "rules_sha256": "f28910f369a7bbe603efe1f878f5140844215b1c88723511e35ecb301805eca0"}
+{"reason": "rule change: nested comparison-boundary keys judged by leaf key; new warn kind EVADE for comments that route a boundary read past a ratchet tag (f6_f10 M_Pl case); warn-only, coordinator request 2026-12-25", "grew": ["GREW computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py EVADE 0 -> 1"], "rules_sha256": "51b060d403c73c27216f9c251e5c914a5611e8c73fa767660698124841023818"}

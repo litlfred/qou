@@ -19,7 +19,7 @@ HLF (all `n`), via the shared q-integer convention. The general-`n` q-HLF as a
 rep-theoretic identity (`dim_q(λ) = ` generic degree at every `q`) is a larger build tracked
 separately; the cohort cases already cover the physical range.
 
-Pure algebra over a generic `[Field R]`; the `q=1` evaluation is not archimedean.
+Pure algebra over a commutative ring; the `q=1` evaluation is not archimedean.
 -/
 
 open YoungDiagram
@@ -27,7 +27,7 @@ open scoped BigOperators
 
 namespace QOU.Mathlib
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The q-hook product** `∏_{c∈μ} [hook(c)]_q` — q-analogue of `hookLengthProduct`, over the
     corpus Gaussian q-integer `[k]_q = ∑_{i<k} q^i` (`QOU.BraidKnot.qIntGeo`). -/

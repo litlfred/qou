@@ -1,3 +1,4 @@
+import QOU.Core.RingInverse
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -44,11 +45,11 @@ open scoped BigOperators
 
 section LipSeminormTheory
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {A : Type*} [Ring A] [Algebra K A]
 
 /-- A Rieffel Lipschitz seminorm on a unital `K`-algebra `A`, vanishing on `1`. -/
-structure LipSeminorm (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+structure LipSeminorm (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (A : Type*) [Ring A] [Algebra K A] where
   toFun : A → K
   nonneg : ∀ a, 0 ≤ toFun a
@@ -130,31 +131,44 @@ theorem isDualBound_triangle {L : LipSeminorm K A} {φ χ ψ : UnitalState K A} 
 def HasScalarKernel (L : LipSeminorm K A) : Prop :=
   ∀ a : A, L.toFun a = 0 ↔ ∃ c : K, a = algebraMap K A c
 
+/-- Every non-zero scalar has unbounded multiples. This holds in every ordered field
+(`multiplesUnbounded_of_field`) and in every Archimedean ordered ring, such as `ℤ`
+(`multiplesUnbounded_of_archimedean`); it fails when some `δ ≠ 0` is infinitesimal compared
+with `1` and has no large multiple, as `X` in `ℤ[X]` ordered by lowest coefficient. -/
+def MultiplesUnbounded (K : Type*) [CommRing K] [LinearOrder K] : Prop :=
+  ∀ δ : K, δ ≠ 0 → ∀ M : K, ∃ t : K, M < |t * δ|
+
+theorem multiplesUnbounded_of_field (F : Type*) [Field F] [LinearOrder F]
+    [IsStrictOrderedRing F] : MultiplesUnbounded F := fun δ hδ M =>
+  ⟨(|M| + 1) / δ, by
+    rw [div_mul_cancel₀ _ hδ, abs_of_pos (by positivity)]
+    exact lt_of_le_of_lt (le_abs_self M) (lt_add_one _)⟩
+
+theorem multiplesUnbounded_of_archimedean [Archimedean K] : MultiplesUnbounded K := by
+  intro δ hδ M
+  obtain ⟨n, hn⟩ := Archimedean.arch M (abs_pos.mpr hδ)
+  refine ⟨(n + 1 : ℕ), ?_⟩
+  rw [abs_mul, Nat.abs_cast, Nat.cast_succ, add_mul, one_mul, ← nsmul_eq_mul]
+  exact lt_of_le_of_lt hn (lt_add_of_pos_right _ (abs_pos.mpr hδ))
+
 /-- Any kernel element `r` (`L(r) = 0`) separated by two states (`φ(r) ≠ ψ(r)`)
-drives the dual Lipschitz objective past every proposed finite bound `M`. -/
-theorem unbounded_of_nonscalar_kernel (L : LipSeminorm K A)
+drives the dual Lipschitz objective past every proposed finite bound `M`, over any ordered
+commutative ring whose non-zero scalars have unbounded multiples. -/
+theorem unbounded_of_nonscalar_kernel (hK : MultiplesUnbounded K) (L : LipSeminorm K A)
     (φ ψ : UnitalState K A) {r : A} (hr : L.toFun r = 0)
     (hsep : φ.toLinear r ≠ ψ.toLinear r) (M : K) :
     ∃ b : A, IsLipOne L b ∧ M < |φ.toLinear b - ψ.toLinear b| := by
-  set δ : K := φ.toLinear r - ψ.toLinear r
-  have hδ : δ ≠ 0 := sub_ne_zero.mpr hsep
-  set t : K := (|M| + 1) / δ
+  obtain ⟨t, ht⟩ := hK _ (sub_ne_zero.mpr hsep) M
   refine ⟨t • r, ?_, ?_⟩
   · rw [IsLipOne, L.homog, hr, mul_zero]
     exact zero_le_one
-  · have hlin : φ.toLinear (t • r) - ψ.toLinear (t • r) = |M| + 1 := by
-      simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub]
-      exact div_mul_cancel₀ (|M| + 1) hδ
-    rw [hlin]
-    have hpos : 0 < |M| + 1 := by positivity
-    rw [abs_of_pos hpos]
-    exact lt_of_le_of_lt (le_abs_self M) (by linarith)
+  · simpa only [LinearMap.map_smul, smul_eq_mul, ← mul_sub] using ht
 
 /-- **Rieffel's Quotient Faithfulness Theorem (finite-bound direction):**
 When unital states separate non-scalar elements of `A` (as on the faithful
 quotient `TL_n(q) = H_n(q) / rad`) and every state pair admits a finite
 `IsDualBound`, the Lip-seminorm kernel equals the scalar subalgebra `K · 1_A`. -/
-theorem hasScalarKernel_of_state_bounded (L : LipSeminorm K A)
+theorem hasScalarKernel_of_state_bounded (hK : MultiplesUnbounded K) (L : LipSeminorm K A)
     (hsep : ∀ r : A, (∀ φ ψ : UnitalState K A, φ.toLinear r = ψ.toLinear r) →
       ∃ c : K, r = algebraMap K A c)
     (hbdd : ∀ φ ψ : UnitalState K A, ∃ M : K, IsDualBound L φ ψ M) :
@@ -166,58 +180,83 @@ theorem hasScalarKernel_of_state_bounded (L : LipSeminorm K A)
     intro φ ψ
     by_contra hne
     obtain ⟨M, hM⟩ := hbdd φ ψ
-    obtain ⟨b, hb, hgt⟩ := unbounded_of_nonscalar_kernel L φ ψ hr hne M
+    obtain ⟨b, hb, hgt⟩ := unbounded_of_nonscalar_kernel hK L φ ψ hr hne M
     exact lt_irrefl M (lt_of_lt_of_le hgt (hM b hb))
   · rintro ⟨c, rfl⟩
     exact L.map_algebraMap c
 
 /-- **Metric Identity of Indiscernibles (`d_L(φ, ψ) = 0 ↔ φ = ψ`):**
-Zero Connes–Rieffel dual bound equates unital states on `A` over any
-strictly ordered field `K` (zero `ℝ`). -/
-theorem isDualBound_zero_iff_eq (L : LipSeminorm K A)
-    (φ ψ : UnitalState K A) :
+Zero Connes–Rieffel dual bound equates unital states on `A` over any ordered commutative ring
+in which every positive scalar has a positive multiple at most `1`. Every ordered field
+satisfies this (`small_multiple_of_field`). Over `ℤ` it fails, and so does the statement:
+`dualBound_zero_ne_int`. -/
+theorem isDualBound_zero_iff_eq (hK : ∀ l : K, 0 < l → ∃ t : K, 0 < t ∧ t * l ≤ 1)
+    (L : LipSeminorm K A) (φ ψ : UnitalState K A) :
     IsDualBound L φ ψ 0 ↔ φ = ψ := by
   constructor
   · intro h0
     ext x
-    rcases eq_or_lt_of_le (L.nonneg x) with hx0 | hxpos
-    · have hlip : IsLipOne L x := by
-        rw [IsLipOne, ← hx0]
-        exact zero_le_one
-      have habs : |φ.toLinear x - ψ.toLinear x| ≤ 0 := h0 x hlip
-      exact sub_eq_zero.mp (abs_nonpos_iff.mp habs)
-    · set t : K := (L.toFun x)⁻¹
-      have htpos : 0 < t := inv_pos.mpr hxpos
-      have htne : t ≠ 0 := ne_of_gt htpos
-      have hlip : IsLipOne L (t • x) := by
-        rw [IsLipOne, L.homog, abs_of_pos htpos, inv_mul_cancel₀ (ne_of_gt hxpos)]
-      have habs : |φ.toLinear (t • x) - ψ.toLinear (t • x)| ≤ 0 := h0 (t • x) hlip
-      have hsub : φ.toLinear (t • x) - ψ.toLinear (t • x) = 0 :=
-        abs_nonpos_iff.mp habs
-      simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub] at hsub
-      exact sub_eq_zero.mp ((mul_eq_zero.mp hsub).resolve_left htne)
+    obtain ⟨t, htpos, ht⟩ : ∃ t : K, 0 < t ∧ t * L.toFun x ≤ 1 := by
+      rcases eq_or_lt_of_le (L.nonneg x) with hx0 | hxpos
+      · exact ⟨1, zero_lt_one, by rw [← hx0, mul_zero]; exact zero_le_one⟩
+      · exact hK _ hxpos
+    have habs := h0 (t • x) (by rw [IsLipOne, L.homog, abs_of_pos htpos]; exact ht)
+    have hsub := abs_nonpos_iff.mp habs
+    simp only [LinearMap.map_smul, smul_eq_mul, ← mul_sub] at hsub
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hsub).resolve_left htpos.ne')
   · rintro rfl
     exact isDualBound_self L φ
+
+theorem small_multiple_of_field (F : Type*) [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    (l : F) (hl : 0 < l) : ∃ t : F, 0 < t ∧ t * l ≤ 1 :=
+  ⟨l⁻¹, inv_pos.mpr hl, (inv_mul_cancel₀ hl.ne').le⟩
+
+/-- The seminorm `L(a, b) = 2 |a - b|` on `ℤ × ℤ`. -/
+def twiceGap : LipSeminorm ℤ (ℤ × ℤ) where
+  toFun a := 2 * |a.1 - a.2|
+  nonneg a := by positivity
+  map_one := by simp
+  homog c a := by
+    simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, ← mul_sub, abs_mul]; ring
+  subadd a b := by
+    have h := abs_add_le (a.1 - a.2) (b.1 - b.2)
+    rw [show (a.1 - a.2) + (b.1 - b.2) = (a + b).1 - (a + b).2 by
+      simp only [Prod.fst_add, Prod.snd_add]; ring] at h
+    linarith
+
+/-- Over `ℤ` two different states can be at dual distance `0`: for `twiceGap` the only elements
+of the unit ball are the scalars, and the two coordinate states agree on those. -/
+theorem dualBound_zero_ne_int :
+    ∃ φ ψ : UnitalState ℤ (ℤ × ℤ), IsDualBound twiceGap φ ψ 0 ∧ φ ≠ ψ := by
+  refine ⟨⟨LinearMap.fst ℤ ℤ ℤ, rfl⟩, ⟨LinearMap.snd ℤ ℤ ℤ, rfl⟩, ?_, ?_⟩
+  · intro a ha
+    have ha' : 2 * |a.1 - a.2| ≤ 1 := ha
+    change |a.1 - a.2| ≤ 0
+    omega
+  · intro h
+    have := congrArg (fun s => s.toLinear ((1, 0) : ℤ × ℤ)) h
+    simp at this
 
 /-- **Trace-Radical Descent of Finite-Distance States:**
 Whenever `L` vanishes on the null radical `{r | ∀ b, tr (r * b) = 0}` of a trace
 functional `tr : A → K`, any state pair admitting a finite Connes–Rieffel dual bound
 agrees identically on that radical and therefore descends to the quotient `A / rad(tr)`. -/
-theorem finite_dualBound_eq_on_traceRadical (L : LipSeminorm K A)
+theorem finite_dualBound_eq_on_traceRadical (hK : MultiplesUnbounded K)
+    (L : LipSeminorm K A)
     (tr : A → K) (hrad : ∀ r : A, (∀ b : A, tr (r * b) = 0) → L.toFun r = 0)
     (φ ψ : UnitalState K A) (hbdd : ∃ M : K, IsDualBound L φ ψ M)
     (r : A) (hr : ∀ b : A, tr (r * b) = 0) :
     φ.toLinear r = ψ.toLinear r := by
   by_contra hne
   obtain ⟨M, hM⟩ := hbdd
-  obtain ⟨b, hb, hgt⟩ := unbounded_of_nonscalar_kernel L φ ψ (hrad r hr) hne M
+  obtain ⟨b, hb, hgt⟩ := unbounded_of_nonscalar_kernel hK L φ ψ (hrad r hr) hne M
   exact lt_irrefl M (lt_of_lt_of_le hgt (hM b hb))
 
 end LipSeminormTheory
 
 section KantorovichRubinsteinFiniteGraph
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A scalar potential `f : V → K` is 1-Lipschitz with respect to edge costs `cost`
 along adjacency relation `adj`. -/
@@ -296,11 +335,15 @@ theorem kantorovich_primal_ge_dual {V : Type*} [Fintype V]
           mul_le_mul_of_nonneg_left (hlip u v) (hπ u v)
 
 /-- Categorical Dirac operator `D_∇ = q⁻¹ ∇ + ℏ_q ι_ξ ∇` convex cost weights over
-any ordered field (`1 < q`): both weights are strictly positive and sum to `1`. -/
-theorem dirac_convex_weights {q : K} (hq : 1 < q) :
-    0 < q⁻¹ ∧ 0 < (1 - q⁻¹) ∧ q⁻¹ + (1 - q⁻¹) = 1 := by
-  have hq0 : (0 : K) < q := lt_trans zero_lt_one hq
-  exact ⟨inv_pos.mpr hq0, sub_pos.mpr (inv_lt_one_of_one_lt₀ hq), by ring⟩
+any ordered commutative ring (`1 < q`, `q` a unit): both weights are strictly positive and sum
+to `1`. -/
+theorem dirac_convex_weights {q : K} (hu : IsUnit q) (hq : 1 < q) :
+    0 < Ring.inverse q ∧ 0 < (1 - Ring.inverse q) ∧
+      Ring.inverse q + (1 - Ring.inverse q) = 1 := by
+  have hi := QOU.Core.RingInverse.inverse_pos_of_pos (lt_trans zero_lt_one hq) hu
+  refine ⟨hi, ?_, by ring⟩
+  have h := mul_pos hi (sub_pos.mpr hq)
+  rwa [mul_sub, Ring.inverse_mul_cancel _ hu, mul_one] at h
 
 end KantorovichRubinsteinFiniteGraph
 

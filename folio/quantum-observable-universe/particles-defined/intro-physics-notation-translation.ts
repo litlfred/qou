@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:intro-physics-notation-translation",
-  title: "Physics notation and partially applied slot operators",
+  title: "Physics notation and bra–ket slot operators",
   cites: [
     "dirac1939",
     "abramsky-coecke2004",

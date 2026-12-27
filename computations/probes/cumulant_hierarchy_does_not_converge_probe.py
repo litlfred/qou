@@ -166,12 +166,12 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
-_Q = q_at(mp.mp.dps)
-_H = _Q - 1 / _Q
-HF, DPN = float(_H), float(D_PN)
-_MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
-ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
+with mp.workdps(max(40, mp.mp.dps)):
+    _Q = q_at(mp.mp.dps)
+    _H = _Q - 1 / _Q
+    HF, DPN = float(_H), float(D_PN)
+    _MEM = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
+    ALPHA = float(_qbeta_e0.order_zero_scaled(_MEM, _Q))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
 ORDER = "pnpnn"          # 5He at production ordering
@@ -260,6 +260,11 @@ def word_parts(order, parts_list):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     assertions = []
     print("t7qv — the cumulant hierarchy, and whether it converges")
     tf = trM(NS, word_parts(ORDER, []))

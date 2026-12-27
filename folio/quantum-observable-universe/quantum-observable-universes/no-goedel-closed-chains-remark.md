@@ -1,4 +1,4 @@
-Take time order to be the order of crossing applications, so one tick is one application of a crossing, as in the proof of ([braiding-induced ordering](#prop:braiding-induced-ordering)). This is a modelling choice. What follows from it is ([crossing-application chains](#lem:crossing-application-chains)).
+Take time order to be the order of crossing applications, so one tick is one application of a crossing, as in the proof of [braiding-induced ordering](#prop:braiding-induced-ordering). This is a modelling choice. What follows from it is [the lemma on crossing-application chains](#lem:crossing-application-chains).
 
 Gödel's rotating solution \cite{goedel1949} is homogeneous, and a closed timelike curve passes through every event. Since Gödel's spacetime is connected, this is equivalent to saying that the chronological future $I^{+}(p)$ is all of spacetime for every $p$.
 

@@ -63,6 +63,7 @@ table is at the bottom.)
 
 | Task | qou skill | General rule it instantiates |
 |---|---|---|
+| **Swarm / Merge Manager cold pickup (READ FIRST)** | [`swarm-sibling-launch`](skills/local/swarm-sibling-launch.md), [`epic-continuity-and-stall-handover`](skills/local/epic-continuity-and-stall-handover.md), [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) | `req:agent-workflow#bidirectional-relay-continuity`, `#shared-sibling-caches`, `#never-self-merge` |
 | Retire, deprecate or get rid of content | [`fsh-guts-recycle-bin`](skills/local/fsh-guts-recycle-bin.md) | `req:agent-workflow` (no deletion without consent) |
 | Plan, claim and track work | [`qou-work-plan`](skills/local/qou-work-plan.md), [`bean-coordination`](skills/local/bean-coordination.md) | cat-harness `session-intent`, `req:agent-workflow#beans-primary-tracker` |
 | Branch, PR, merge | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`prepare-merge`](skills/local/prepare-merge.md) | cat-harness `continual-progress`, `coordinate` |

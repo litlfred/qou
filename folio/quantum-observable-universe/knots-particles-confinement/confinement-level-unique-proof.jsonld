@@ -15,7 +15,8 @@
   "title": "Proof of the uniqueness of the confinement level",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-level-unique",
-    "papers/quantum-observable-universe/blocks/def-confinement-level"
+    "papers/quantum-observable-universe/blocks/def-confinement-level",
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-exists"
   ],
   "text": "confinement-level-unique-proof.md",
   "provenance": "authored"

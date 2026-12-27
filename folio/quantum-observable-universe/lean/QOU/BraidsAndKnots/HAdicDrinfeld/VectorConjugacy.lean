@@ -110,12 +110,6 @@ section Kernel
 variable (ht : t.Valid N) (hN : N ≠ 0)
 
 include ht in
-lemma weight_const {K : Type*} [CommRing K] (s : Kˣ) (i : Fin N) :
-    t.weight s i * t.weight s i.rev = Units.map (Int.castRingHom K).toMonoidHom
-      ⟨t.sign, t.sign, t.sign_mul_sign, t.sign_mul_sign⟩ :=
-  Units.ext ((t.weight_mul_rev ht s i).trans rfl)
-
-include ht in
 /-- The transpose of an operator in Jimbo's representation. -/
 theorem jimbo_adj {K : Type u} [CommRing K] [Algebra ℚ K] (s : Kˣ) (p : ℕ)
     (x : FreeAlgebra K (Gen p)) : jimboRep t s N p (rev x) = adjOp (jimboRep t s N p x) := by

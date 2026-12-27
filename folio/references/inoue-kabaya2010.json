@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "inoue-kabaya2010",
+  "type": "article",
+  "title": "Quandle homology and complex volume",
+  "author": [
+    {
+      "family": "Inoue",
+      "given": "Ayumu"
+    },
+    {
+      "family": "Kabaya",
+      "given": "Yuichi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1012.2923"
+}

@@ -17,7 +17,7 @@ independent `85`-dps `mpmath` + exact `ℚ(q)` cross-checks across:
   5. Exploratory 4-strand `H_4(q)` flavoured `γγ` census (`L <= 6`) and 6-strand neutral
      `e^- + ν̄_e + 0_1` lepton-pair census (`L <= 5`).
 
-Zero `float64` (`mp.mp.dps = 85`, `parse_float=str`, `q0Anchor = "proton"`). No fitting.
+Zero `float64` (`90`-dps `mpmath` via `mp.workdps`, `parse_float=str`, `q0Anchor = "proton"`). No fitting.
 """
 from __future__ import annotations
 
@@ -48,7 +48,6 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 WORK_DPS = 90
 OUT_DPS = 80
-mp.mp.dps = WORK_DPS
 
 _UPSTREAM_RECORDS: list = []
 
@@ -91,7 +90,7 @@ def _find_or_build_cli() -> Path:
 
 def _run_cli(bin_path: Path) -> dict:
     cmd = [
-        "nice", "-n", "15", str(bin_path),
+        str(bin_path),
         "--prec-bits", "320",
         "--dps", str(OUT_DPS),
         "--flavoured-max-vertices", "6",
@@ -139,7 +138,8 @@ def _mp_h3_mul(a: list[mp.mpf], b: list[mp.mpf], h: mp.mpf) -> list[mp.mpf]:
 
 
 def main() -> int:
-    mp.mp.dps = WORK_DPS
+    from _precision import set_compute_dps  # noqa: PLC0415
+    set_compute_dps(WORK_DPS)
     gg_bond_path = REPO / "computations" / "probes" / "gg_deuteron_bond" / "gg-deuteron-bond.witness.json"
     gg_bond_w = record_upstream(gg_bond_path, _UPSTREAM_RECORDS)
 

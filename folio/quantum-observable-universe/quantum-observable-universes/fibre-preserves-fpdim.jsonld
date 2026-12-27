@@ -14,13 +14,13 @@
   "kind": "conjecture",
   "title": "The fibre functor preserves Frobenius–Perron dimension (Kesten form of N46)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms"
   ],
   "cites": [
     "references/kyed2008",
     "references/banicavergnioux2009",
-    "references/egno2015",
-    "references/bichon2003"
+    "references/egno2015"
   ],
   "tags": [
     "fibre-functor",

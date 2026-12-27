@@ -12,7 +12,7 @@
   ],
   "label": "prop:local-aether-q",
   "kind": "proposition",
-  "title": "Local Value of the Aether Parameter",
+  "title": "Local Value of the Aether Deformation Parameter",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-photonic-hall"
   ],

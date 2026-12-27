@@ -8,7 +8,7 @@ but the next section makes it concrete by instantiating the
 correspondence as $q$-opers.
 
 The section opens with the Definition: $q$-Langlands dual group, the deformation
-of the classical dual that carries the [aether parameter](#quantum-observable-universe:def:aether-parameter) on the
+of the classical dual that carries the [aether deformation parameter](#quantum-observable-universe:def:aether-parameter) on the
 spectral side. The Conjecture: $q$-Geometric Langlands correspondence
 then states the equivalence itself — between $q$-$\mathcal{D}$-modules
 on $\mathrm{Bun}_{G_q}$ and quasi-coherent sheaves on
@@ -23,8 +23,7 @@ obstruction. The Conjecture: Kummer filtration on $q$-local systems
 reads the Kummer reduction as the level-$n$ lifting obstruction of
 $q$-local systems through the [brane](#quantum-observable-universe:rem:glossary-brane) tower, pinning the correspondence
 to the arithmetic locus where the quantum integer $[n]_q$ is nonzero.
-The Conjecture: Fibre-functor mediation of the $q$-Langlands
-correspondence asserts that the rigid fibre functor implements the
-equivalence by Tannaka–Krein reconstruction, with the Remark: Proof
-sketch for fibre-functor mediation outlining the argument the next
-section instantiates concretely for $q$-opers.
+The Conjecture: Normalisation of the $q$-Langlands correspondence asks
+for the object that fixes the equivalence. Two propositions before it
+show that such a normalisation makes the equivalence unique, and that
+the fibre functor alone does not.

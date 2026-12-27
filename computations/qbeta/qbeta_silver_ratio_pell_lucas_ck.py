@@ -207,7 +207,10 @@ def main() -> None:
         "exactly at silver, where [2]_q² = (2√2)² = 8",
     )
 
-    w.save()
+    w.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact Pell-Lucas algebra of c_k evaluated at the algebraic silver ratio q = 1 + sqrt(2); does not use q0",
+    })
 
 
 if __name__ == "__main__":

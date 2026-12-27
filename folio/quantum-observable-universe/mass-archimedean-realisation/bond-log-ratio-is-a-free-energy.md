@@ -83,14 +83,14 @@ $\mathrm{D}$, $\mathrm{T}$, $^3$He and $^4$He).
 
 **Scope**
 
-No number changes. Every computation of $L$ stands as a correct free-energy
+Every computation of $L$ stands as a correct free-energy
 difference; only the identification of that difference with the binding energy
 is open. The all-pairs extension is a separate
-matter and is retired for a separate reason: its bond multiset does not
+matter, set aside for a separate reason: its bond multiset does not
 determine a braid word at all
 ([the ordering ambiguity](#conj:canonical-closure-torus-chain)).
 
-**Why the reading cannot supply the identification — prior to all three misses**
+**Limits of the reading for the identification, prior to all three misses**
 
 The three bullets above are evidence about a formula. There is a prior fact
 about the *reading*, and it is an identity in $q$ rather than a measurement at

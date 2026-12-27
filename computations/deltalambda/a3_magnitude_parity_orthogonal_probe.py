@@ -167,7 +167,11 @@ def main() -> int:
     wb.add_assertion("n9_structure_14pairs_2selfconj",
                      computed=f"{len(pairs)}pairs+{len(self_conj)}sc", expected="14pairs+2sc")
     wb.add_assertion("sgn_plus_one_at_n9", computed=str(int(sgn)), expected="1")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates A=3 Borromean magnitude/parity probe at canonical proton anchor q_parameter.Q_MP",
+    })
 
     print("=== Does conjugation parity constrain the A=3 magnitude? NO (orthogonal) ===")
     print(f"n=9: {len(parts)} partitions = {len(pairs)} conjugate pairs + {len(self_conj)} self-conjugate "

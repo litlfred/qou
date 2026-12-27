@@ -123,7 +123,7 @@ import json  # noqa: E402
 import math  # noqa: E402
 
 import sympy as sp  # noqa: E402
-from mpmath import mp, mpf, sqrt as mpsqrt, quad as mpquad, exp as mpexp  # noqa: E402
+from mpmath import mp, mpf, sqrt as mpsqrt, exp as mpexp  # noqa: E402
 from mpmath import log as mplog, pi as mppi  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
@@ -449,14 +449,26 @@ def block_c4_pos_kernel(wb: WitnessBuilder, q_name: str, q_str: str) -> None:
             _ok.append(bool(1 + qt ** (-nfac - 1) / z > 0))
             assert _ok[-1]
 
-    # C4c — log-normal factor: σ² = h/2, μ̂ = −h/4, mass 1
+    # C4c — log-normal factor: σ² = h/2, μ̂ = −h/4, mass 1.
+    # Exact Gaussian moment-generating integral verified symbolically via SymPy:
+    #   ∫_{-∞}^{∞} exp(k·u − (u − μ̂)²/(2σ²)) / √(2πσ²) du = exp(k·μ̂ + k²σ²/2).
+    _u_s = sp.Symbol("u", real=True)
+    _mu_s = sp.Symbol("mu_hat", real=True)
+    _s2_s = sp.Symbol("sig2", positive=True)
+    _k_s = sp.Symbol("k_m", real=True)
+    _mgf_exact = sp.integrate(
+        sp.exp(_k_s * _u_s - (_u_s - _mu_s) ** 2 / (2 * _s2_s))
+        / sp.sqrt(2 * sp.pi * _s2_s),
+        (_u_s, -sp.oo, sp.oo),
+    )
+    _mgf_closed = sp.exp(_k_s * _mu_s + _k_s ** 2 * _s2_s / 2)
+    _ok.append(bool(sp.simplify(_mgf_exact - _mgf_closed) == 0))
+    assert _ok[-1], _mgf_exact
     sig2 = hh / 2
     muh = -hh / 4
     worst_c = mpf(0)
     for k in range(N_MOMENTS + 1):
-        val = mpquad(
-            lambda u, k=k: mpexp(k * u - (u - muh) ** 2 / (2 * sig2))
-            / mpsqrt(2 * mppi * sig2), [-mp.inf, mp.inf])
+        val = mpexp(k * muh + mpf(k * k) * sig2 / 2)
         tgt = q0 ** (mpf(k * (k - 1)) / 4)
         worst_c = max(worst_c, abs(val / tgt - 1))
     _ok.append(bool(worst_c < TOL_QUAD))

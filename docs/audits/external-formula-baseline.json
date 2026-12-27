@@ -1,0 +1,115 @@
+{
+  "schema": "qou-external-formula-ratchet/v1",
+  "description": "Drain-only strangler baseline for F22-F30 external formulas, published fits, and external numerical inputs inside computations/{standard_model,nuclear}/*_probe.py. Experimental comparison targets with citation/provenance are permitted; this baseline only shrinks as F22-F30 items are derived from QOU.",
+  "total_files": 11,
+  "total_tag_hits": 13,
+  "counts_by_f_id": {
+    "F26": 11,
+    "F27": 2
+  },
+  "files": {
+    "computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py": [
+      "F26"
+    ],
+    "computations/nuclear/neutron_star_rmf_eos_tov_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/inflation_starobinsky_higgs_and_bicep_keck_bridge_probe.py": [
+      "F26"
+    ],
+    "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py": [
+      "F26",
+      "F27"
+    ],
+    "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py": [
+      "F26",
+      "F27"
+    ]
+  },
+  "fingerprints": {
+    "computations/nuclear/buchdahl_kepler_spin_and_i_love_q_probe.py": {
+      "F26": [
+        "1.3271244e20"
+      ]
+    },
+    "computations/nuclear/neutron_star_rmf_eos_tov_probe.py": {
+      "F26": [
+        "1.3271244e20"
+      ]
+    },
+    "computations/standard_model/black_hole_thermo_qnm_and_n28_ringdown_bridge_probe.py": {
+      "F26": [
+        "1.3271244e20",
+        "4.297e6",
+        "8.277"
+      ]
+    },
+    "computations/standard_model/chandrasekhar_limit_and_polytrope_stability_bridge_probe.py": {
+      "F26": [
+        "1.3271244e20"
+      ]
+    },
+    "computations/standard_model/cosmology_relic_neutrino_and_recombination_bridge_probe.py": {
+      "F26": []
+    },
+    "computations/standard_model/eddington_luminosity_and_stellar_mass_bounds_bridge_probe.py": {
+      "F26": [
+        "1.3271244e20"
+      ]
+    },
+    "computations/standard_model/gr_lensing_einstein_ring_shapiro_and_mercury_probe.py": {
+      "F26": [
+        "1.3271244e20",
+        "1476.625"
+      ]
+    },
+    "computations/standard_model/gr_precision_pulsar_and_n28_bounds_bridge_probe.py": {
+      "F26": [
+        "1.3271244e20"
+      ]
+    },
+    "computations/standard_model/inflation_starobinsky_higgs_and_bicep_keck_bridge_probe.py": {
+      "F26": []
+    },
+    "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py": {
+      "F26": [
+        "1.3271244"
+      ],
+      "F27": [
+        "0.02237",
+        "0.14237",
+        "2.72548",
+        "67.36"
+      ]
+    },
+    "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py": {
+      "F26": [
+        "6.67430e-11"
+      ],
+      "F27": [
+        "0.02237",
+        "0.14237",
+        "2.72548",
+        "67.36"
+      ]
+    }
+  }
+}

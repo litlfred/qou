@@ -90,7 +90,7 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     ser_log1, ser_cos0, rat_series, load_net_symbolic, ser_div,
 )
 
-mp.mp.dps = 60
+# Working precision (60 dps) scoped via mp.workdps in main().
 HERE = Path(__file__).resolve().parent
 R3 = sp.sqrt(3)
 
@@ -361,6 +361,11 @@ def growth_diagnostic(dk, lo):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     print("=" * 78)
     print(f" route 2 — D-ladder generating-function structure hunt (ORD {ORD})")

@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:08:35.456419+00:00",
-  "commitSha": "c1595d67b641e9e4890a27516e361dc582e043d6",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T13:58:44.602021+00:00",
+  "commitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "assertions": [
     {
       "name": "clausen_partial_sum_agrees_with_polylog",
-      "computed": "0.0000000000004330122688791926727186522822266690885556235937728621161528441162178148",
+      "computed": "0.0000000000004330122688791926727186522822266690885556235937728621161654133987792263",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-12",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52445,
+  "durationMs": 27300,
   "computation": "gb-depth-period-bring-fig8",
   "scriptFile": "gb_depth_period_bring_fig8.py",
-  "scriptHash": "9a62711e4742",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "e96c976ab3f2",
+  "scriptCommitSha": "a9b07362aeb8835f02ee167faa2a037353f9b083",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,7 +40,7 @@
     "reproduce": "python3 -u computations/gb_depth_period_bring_fig8.py"
   },
   "description": "Depth-2 numerical witness for conj:bring-figure-eight-depth-2-witness — the depth-2 instance of the keystone conjecture conj:gb-depth-period-correspondence.  The figure-8 knot 4_1 embeds in Bring's genus-4 surface via the 4-strand braid word sigma_1 sigma_2^{-1} sigma_1 sigma_2^{-1}.  The depth-2 grouplike Li_2^q at the regular-ideal-tetrahedron shape z = e^(i pi/3) has std-part 2 Cl_2(pi/3) = Vol(S^3 \\ 4_1) by Lobachevsky-Thurston. Computed at 50 decimal digits via mpmath.polylog. The Clausen-series 2M-term partial sum is a low-precision sanity check (~13-digit / SnapPy-range agreement), NOT a 50-digit independent cross-validation. Per Copilot PR #634 review.",
-  "timestamp": "2026-08-30T14:08:35.281784+00:00",
+  "timestamp": "2026-12-23T13:58:44.517360+00:00",
   "precision_decimal_digits": 70,
   "shape_parameter": {
     "form": "e^(i pi/3)",
@@ -57,13 +55,13 @@
   },
   "algebraic_side_clausen": {
     "expression": "2 * Cl_2(pi/3) = 2 * sum_{k>=1} sin(k pi/3) / k^2",
-    "value_str": "2.029883212819740262311284301221759224165605284149155207628751075669348",
+    "value_str": "2.02988321281974026231128430122175922416560528414915520762875107566936",
     "method": "direct partial sum, 2_000_000 terms (~13-digit)",
     "purpose": "sanity check at SnapPy precision range only"
   },
-  "sanity_check_residual": "0.0000000000004330122688791926727186522822266690885556235937728621161528441162178148",
+  "sanity_check_residual": "0.0000000000004330122688791926727186522822266690885556235937728621161654133987792263",
   "sanity_check_below_1e_minus_12": true,
-  "fifty_digit_value_authority": "mpmath.polylog at mp.dps=50 is the canonical computation; cross-validation to 50 digits would require an independent high-precision routine (e.g. Lobachevsky integral via mpmath.quad or BBP-style formula) — deferred",
+  "fifty_digit_value_authority": "mpmath.polylog at 50 dps is the canonical computation; cross-validation to 50 digits would require an independent high-precision routine (e.g. Lobachevsky integral via mpmath.quad or BBP-style formula) — deferred",
   "geometric_identification": {
     "claim": "2 D(e^(i pi/3)) = Vol(S^3 \\ 4_1)",
     "justification": "figure-8 complement = 2 regular ideal tetrahedra (Thurston 1978); regular-tet volume = D(e^(i pi/3)).",

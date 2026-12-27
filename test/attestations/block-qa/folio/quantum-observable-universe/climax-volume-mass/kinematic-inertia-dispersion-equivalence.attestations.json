@@ -42,6 +42,22 @@
         "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
         "evidence": "Each clause of the statement (jet formula, refutation on constant series, items 1 to 3 with the q = 1 obstruction) is a conjunct of QOU.BraidsAndKnots.kinematic_inertia_dispersion_equivalence with its own hypotheses. Compiled with lean-direct 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
         "notes": "Read by the agent that wrote this change, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "b5c94ff85391",
+          "ts": "782e76c85059",
+          "lean": "75a795b595a9",
+          "lean_statement": "ca8aea79b3ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "fresh-referee-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "notes": "Fresh referee 2026-12-25: conjuncts match each clause; non-vacuous coefficient extraction. Note: item 3 relation is a hypothesis in Lean; prose 'so that' reads as derived."
       }
     ]
   }

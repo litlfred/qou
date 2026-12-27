@@ -1,0 +1,12 @@
+{
+  "description": "The one defining witness field for each shared constant that blocks quote. A block quoting one of these writes a Liquid reference to the field named here, never to a downstream witness that copies the value. Owner card 2026-12-24 (DR-2573): the list lives in qou, not in the platform. Design: docs/audits/2026-12-24-witness-substitution-provenance-at-source.md.",
+  "constants": {
+    "q_0": {
+      "symbol": "q_0",
+      "reference": "qou.computations.q-pinning-50-digit.derived_50_digit.q",
+      "witness": "computations/q-pinning-50-digit.witness.json",
+      "script": "computations/q_pinning_50_digit.py",
+      "note": "CODATA 2022 muon pin (q0Anchor muon). Downstream witnesses that still carry the retired frozen pin 1.10997858275138... are not sources."
+    }
+  }
+}

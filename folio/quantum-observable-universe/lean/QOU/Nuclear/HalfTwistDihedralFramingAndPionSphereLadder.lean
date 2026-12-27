@@ -422,7 +422,7 @@ theorem k2_fermiSpacing_even_even_identity {R : Type*} [CommRing R] [NoZeroDivis
     correction (2 * a) (2 * b) * A_val = a_K2 * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 := by
   intro A_val hAval
   have h3_ne : (3 : R) ≠ 0 := by exact_mod_cast (by decide : (3 : ℕ) ≠ 0)
-  have hsp3 := h.spacing_eq (2 * a + 2 * b)
+  have hsp3 := h.spacing_eq (2 * a + 2 * b) (by omega)
   have hsp : A_val * spacing (2 * a + 2 * b) = 8 * a_K2 := by
     have hmul : (3 : R) * (A_val * spacing (2 * a + 2 * b) - 8 * a_K2) = 0 := by
       rw [hAval]; linear_combination hsp3

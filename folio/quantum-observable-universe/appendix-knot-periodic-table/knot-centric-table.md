@@ -29,7 +29,7 @@ the Borromean baryon.
    eigenvalues of the photon-electron transfer matrix
    $T_{\gamma e}(q)$
    ([shell structure eigenvalues](#prop:shell-structure-eigenvalues)):
-   at the :refterm[aether parameter]{#aether-parameter} $q$, the larger eigenvalue
+   at the :refterm[aether deformation parameter]{#aether-parameter} $q$, the larger eigenvalue
    $\lambda_+ \approx 1.1073$ governs shell energy scaling via a
    Chebyshev recurrence.
 
@@ -46,7 +46,7 @@ are magic shells created by spin-orbit coupling
 (threshold $N = 3$, conjecturally the strand count of $\mathcal{B}_3$): the highest-$j$
 sub-level drops into the previous HO shell, creating a
 new stability pair.  Elements in these rows are
-**magic-receptive** — they fill the spin-orbit-split
+**magic-receptive**: they fill the spin-orbit-split
 sub-shell that leads to the next magic number.
 
 **Column structure (proton sub-shell filling).**
@@ -59,7 +59,7 @@ See [Table 2](#tbl:knot-centric-table-table2-data).
 
 Each sub-shell group is separated by a gap in the grid.
 The first element in a row (far left) is the
-magic-receptive element — the first proton past the
+magic-receptive element, the first proton past the
 previous stability pair.  The last element (far right) is
 the magic number that closes the shell.
 

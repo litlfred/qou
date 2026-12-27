@@ -12,13 +12,16 @@
   Only (i) is bar-invariant; (ii) is not
   (`computations/probes/pn_interface_bar_structure_probe.py`).
 
-  This file proves two things.
+  This file proves the following, over a commutative ring.
   * `pn_averaging_bar_iff`: within the family σ_c = z − c·h with
     `z = q³/(q²+1)` (convention D), σ_c is bar-invariant at `q` iff
     `(c(q) + c(q⁻¹) − 1)·h = 0`.
-  * `pn_averaging_unique`: for a constant `c`, bar-invariance at any
-    `q` with `h(q) ≠ 0` forces `2c = 1`, so the uniform form is the
-    unique bar-invariant member with constant `c`.  For a
+  * `pn_averaging_split_bar_iff`: the form (ii) is bar-invariant iff `δ·h² = 0`.
+  * `resolvent_not_average_weight`: the Bring resolvent, as one weight for all
+    nine colour pairs, is not normalised and not bar-invariant for `q > 1`.
+  * `pn_averaging_unique`: for a constant `c`, bar-invariance means
+    `(2c − 1)·h = 0`; if `h` is not a zero divisor this forces `2c = 1`,
+    so the uniform form is the unique bar-invariant member with constant `c`.  For a
     `q`-dependent `c` there is no uniqueness: every `c` with
     `c + c̄ = 1` qualifies.
 
@@ -37,8 +40,7 @@ import Mathlib.Algebra.Ring.Basic
 import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 
 namespace QOU.BraidKnot
 
@@ -98,15 +100,9 @@ inductive QuarkType where
 
 /-- A **color-pair weight** function: takes the quark types at the
     paired sheets across the p-n boundary and returns the
-    substrate-q weighting factor.  Closing this function to the
-    canonical Bring color-tube form is the open math —
-    `probe_pn_flavor_asymmetry.py` Scheme 4 PL integration on
-    Bring's surface gives the empirical recipe; the closed
-    substrate form per
-    `lambda_scale_refinement_h4_correction_bring.py` is
-    `w(_, _, q) = 1 / (1 − h_q · q^{10})` at the substrate value
-    (independent of the quark-type pair, modulo the higher-order
-    `h_q^4` correction tracked in that probe). -/
+    substrate-q weighting factor.  Choosing this function is open.  The Bring
+    resolvent `1/(1 − h_q·qⁿ)`, the same for every pair, is not a normalised
+    choice for `q > 1`, for any `n`: see `resolvent_not_average_weight`. -/
 abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
   QuarkType → QuarkType → R → R
 
@@ -115,30 +111,12 @@ abbrev ColorPairWeight (R : Type u) [CommRing R] : Type u :=
     across the p-n boundary, with per-pair weights given by a
     `ColorPairWeight` function carried by the substrate.
 
-    The class field `weight` is the **open math entry point**:
-    closing it to the canonical Bring color-tube weighted form
-    is the Phase 5q audit's load-bearing step.  The structural
-    decomposition `factors` is the substantive content this
-    class adds — the 2·(u,u) + 4·(u,d) + 1·(d,u) + 2·(d,d)
-    quark-pair multiplicities arise from p = uud × n = udd.
-
-    **Derivation-chain note (2026-05-30).**  The substrate
-    evaluation `w(t, t', q) = 1/(1 − h_q · q^{10})` per
-    `lambda_scale_refinement_h4_correction_bring.py` is not
-    purely empirical: the `q^{10}` exponent is the residue/pole
-    order of σ on the torus knot T(3,5), derived via
-    `prop:alpha-shift-torus-knot` (`alphaShift p k = k·(p−1)`,
-    Lean-proved in `mass-habiro-plancherel/alpha-shift-torus-knot.lean`
-    conditional on `HasAlphaShiftTorus 3 5`).  T(3,5) is the
-    second member of the genus-4 force-carrier pair
-    `{T(2,9), T(3,5)}` on Bring's surface
-    (`prop:em-coupling-bring-zero-mode`, genus g = 4).  Thus the
-    "10" in the closed-form Bring weight is derived; the
-    remaining open math is the residue calculation giving the
-    resolvent `1/(1 − ·)` form. -/
+    The class field `weight` is the open choice.  The structural decomposition
+    `factors` is the content this class adds — the 2·(u,u) + 4·(u,d) +
+    1·(d,u) + 2·(d,d) quark-pair multiplicities arise from
+    p = uud × n = udd. -/
 class ColorFlavorCompatible (R : Type u) [CommRing R] (σ_pn : PnAveragingForm R) where
-  /-- The per-pair color-tube weighting function.  Pinning this to
-      the canonical Bring color-tube form is the open math. -/
+  /-- The per-pair color-tube weighting function.  Choosing it is open. -/
   weight : ColorPairWeight R
   /-- The reciprocal of the 9-pair count, carried as ring data (§7c
       R[h] pattern) rather than as a field division `1/9`. -/
@@ -190,70 +168,173 @@ theorem pn_averaging_unique_via_weight
 
 /-! ### Bar-invariant averagings under convention D
 
-Over a field, with `z = q³/(q²+1)` and `h = q − q⁻¹`, the bar involution
-`q ↦ q⁻¹` sends `z` to `z − h` and `h` to `−h`.  So the averaging
-`z − c·h` is bar-invariant exactly when `c + c̄ = 1`. -/
+Over a commutative ring, with `qi` the inverse of `q`, `u` the inverse of `q² + 1` and `ub` the
+inverse of `q⁻² + 1`, put `z = q³ u` and `h = q − q⁻¹`.  The bar involution `q ↦ q⁻¹` sends `z`
+to `z − h` and `h` to `−h`.  So `z − c·h` is bar-invariant exactly when `(c + c̄ − 1) h = 0`. -/
 
 section ConventionD
 
-variable {R : Type u} [Field R]
+variable {R : Type u} [CommRing R]
 
-/-- The convention-D Markov parameter `z = q³/(q²+1)`. -/
-def pnZD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+/-- The convention-D Markov parameter `z = q³/(q²+1)`, with `u` the inverse of `q² + 1`. -/
+def pnZD (q u : R) : R := q ^ 3 * u
 
-/-- The Hecke parameter `h = q − q⁻¹`. -/
-def pnH (q : R) : R := q - q⁻¹
+/-- The Hecke parameter `h = q − q⁻¹`, with `qi` the inverse of `q`. -/
+def pnH (q qi : R) : R := q - qi
 
-theorem pnH_inv (q : R) : pnH q⁻¹ = - pnH q := by
-  unfold pnH; rw [inv_inv]; ring
+theorem pnH_inv (q qi : R) : pnH qi q = - pnH q qi := by
+  unfold pnH; ring
+
+/-- The inverse of `q⁻² + 1` is `q²` times the inverse of `q² + 1`. -/
+theorem pn_inv_bar {q qi u ub : R} (hq : q * qi = 1) (hu : u * (q ^ 2 + 1) = 1)
+    (hub : ub * (qi ^ 2 + 1) = 1) : ub = q ^ 2 * u := by
+  linear_combination (-ub) * hu + q ^ 2 * u * hub - ub * u * (q * qi + 1) * hq
 
 /-- `z̄ = z − h` under convention D. -/
-theorem pnZD_inv (q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    pnZD q⁻¹ = pnZD q - pnH q := by
+theorem pnZD_inv {q qi u ub : R} (hq : q * qi = 1) (hu : u * (q ^ 2 + 1) = 1)
+    (hub : ub * (qi ^ 2 + 1) = 1) : pnZD qi ub = pnZD q u - pnH q qi := by
   unfold pnZD pnH
-  have h' : (q⁻¹) ^ 2 + 1 ≠ 0 := by
-    rw [inv_pow]
-    intro h
-    apply hq2
-    have hq2' : q ^ 2 ≠ 0 := pow_ne_zero 2 hq0
-    have := congrArg (· * q ^ 2) h
-    simp only [add_mul, inv_mul_cancel₀ hq2', zero_mul, one_mul] at this
-    linear_combination this
-  field_simp
-  rw [add_comm 1 (q ^ 2), div_self hq2]
-  ring
+  rw [pn_inv_bar hq hu hub]
+  linear_combination (-(q - qi)) * hu + u * (qi * (q * qi + 1) - q) * hq
 
-/-- **Bar-invariance criterion.**  The averaging `z − c·h` takes the same
-    value at `q` and `q⁻¹` iff `(c(q) + c(q⁻¹) − 1)·h(q) = 0`. -/
-theorem pn_averaging_bar_iff (c : R → R) (q : R) (hq0 : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
-    pnZD q - c q * pnH q = pnZD q⁻¹ - c q⁻¹ * pnH q⁻¹ ↔
-      (c q + c q⁻¹ - 1) * pnH q = 0 := by
-  rw [pnZD_inv q hq0 hq2, pnH_inv]
+/-- **Bar-invariance criterion.**  The averaging `z − c·h` takes the same value at `q` and `q⁻¹`
+    iff `(c + c̄ − 1)·h = 0`, where `c` and `cb` are the values of the coefficient at `q` and
+    at `q⁻¹`. -/
+theorem pn_averaging_bar_iff {q qi u ub : R} (c cb : R) (hq : q * qi = 1)
+    (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
+    pnZD q u - c * pnH q qi = pnZD qi ub - cb * pnH qi q ↔
+      (c + cb - 1) * pnH q qi = 0 := by
+  rw [pnZD_inv hq hu hub, pnH_inv q qi]
   constructor
   · intro h; linear_combination -h
   · intro h; linear_combination -h
 
-/-- **Uniqueness among constant coefficients.**  If `z − c·h` with a
-    constant `c` is bar-invariant at some `q` with `h(q) ≠ 0`, then
-    `2c = 1`: the uniform form `z − h/2` is the only one.  This says
-    nothing about a `q`-dependent `c`, such as the colour-weighted form. -/
-theorem pn_averaging_unique (c q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hh : pnH q ≠ 0)
-    (hbar : pnZD q - c * pnH q = pnZD q⁻¹ - c * pnH q⁻¹) :
-    2 * c = 1 := by
-  have := (pn_averaging_bar_iff (fun _ => c) q hq0 hq2).1 hbar
-  have h2 : c + c - 1 = 0 := (mul_eq_zero.1 this).resolve_right hh
-  linear_combination h2
+/-- **Constant coefficients.**  For a constant `c` the criterion reads `(2c − 1)·h = 0`; if `h`
+    is not a zero divisor it forces `2c = 1`.  This says nothing about a `q`-dependent `c`, such
+    as the colour-weighted form. -/
+theorem pn_averaging_unique {q qi u ub : R} (c : R) (hq : q * qi = 1)
+    (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
+    (pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q ↔ (2 * c - 1) * pnH q qi = 0) ∧
+      ((∀ x : R, x * pnH q qi = 0 → x = 0) →
+        pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q → 2 * c = 1) := by
+  have key : pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q ↔
+      (2 * c - 1) * pnH q qi = 0 := by
+    rw [pn_averaging_bar_iff c c hq hu hub, ← two_mul]
+  exact ⟨key, fun hreg hbar => sub_eq_zero.mp (hreg _ (key.mp hbar))⟩
 
-/-- The uniform form is bar-invariant (existence half). -/
-theorem pn_averaging_uniform_bar (q : R) (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (two : (2 : R) ≠ 0) :
-    pnZD q - 2⁻¹ * pnH q = pnZD q⁻¹ - 2⁻¹ * pnH q⁻¹ := by
-  refine (pn_averaging_bar_iff (fun _ => (2 : R)⁻¹) q hq0 hq2).2 ?_
-  have : (2 : R)⁻¹ + 2⁻¹ - 1 = 0 := by field_simp; ring
-  simp [this]
+/-- **The bar-invariant averagings, collected.**  The criterion for any coefficient, its form for a
+    constant one, and `2c = 1` for a constant one when `h` is not a zero divisor. -/
+theorem pn_averaging_bar_statement {q qi u ub : R} (hq : q * qi = 1)
+    (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
+    (∀ c cb : R, pnZD q u - c * pnH q qi = pnZD qi ub - cb * pnH qi q ↔
+      (c + cb - 1) * pnH q qi = 0) ∧
+    (∀ c : R, pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q ↔
+      (2 * c - 1) * pnH q qi = 0) ∧
+    ((∀ x : R, x * pnH q qi = 0 → x = 0) → ∀ c : R,
+      pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q → 2 * c = 1) :=
+  ⟨fun c cb => pn_averaging_bar_iff c cb hq hu hub,
+    fun c => (pn_averaging_unique c hq hu hub).1,
+    fun hreg c => (pn_averaging_unique c hq hu hub).2 hreg⟩
+
+/-- The uniform form is bar-invariant (existence half); `half` is the inverse of `2`. -/
+theorem pn_averaging_uniform_bar {q qi u ub half : R} (h2 : 2 * half = 1) (hq : q * qi = 1)
+    (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
+    pnZD q u - half * pnH q qi = pnZD qi ub - half * pnH qi q := by
+  rw [(pn_averaging_unique half hq hu hub).1, h2, sub_self, zero_mul]
+
+/-- **The flavour-split coefficient.**  For `c = 1/2 − d/4`, with `d` sent to `−q² d` by the bar
+    involution, the averaging is bar-invariant iff `d·h² = 0`. -/
+theorem pn_averaging_split_bar_iff {q qi u ub half quarter d : R} (h2 : 2 * half = 1)
+    (h4 : 4 * quarter = 1) (hq : q * qi = 1) (hu : u * (q ^ 2 + 1) = 1)
+    (hub : ub * (qi ^ 2 + 1) = 1) :
+    pnZD q u - (half - quarter * d) * pnH q qi =
+        pnZD qi ub - (half - quarter * (-(q ^ 2 * d))) * pnH qi q ↔
+      d * pnH q qi ^ 2 = 0 := by
+  rw [pn_averaging_bar_iff _ _ hq hu hub]
+  unfold pnH
+  constructor
+  · intro h
+    linear_combination 4 * qi * h - 4 * qi * (q - qi) * h2
+      - (d * (q - qi) * (q ^ 2 - 1) * qi) * h4 - d * (q - qi) * q * hq
+  · intro h
+    linear_combination quarter * q * h + (q - qi) * h2 + quarter * d * (q - qi) * hq
 
 end ConventionD
+
+/-! ### The Bring resolvent is not a colour weight of the average
+
+Give all nine colour pairs the same weight, the resolvent `F` with `F · (1 − h qⁿ) = 1`. -/
+
+section Resolvent
+
+variable {R : Type u} [CommRing R]
+
+/-- The average over the nine quark pairs `uud × udd`, with one weight for each pair of types. -/
+def nineAverage (ninth uu ud du dd : R) : R := ninth * (2 * uu + 4 * ud + 1 * du + 2 * dd)
+
+/-- A weight that does not see the quark types is itself the average. -/
+theorem nineAverage_blind {ninth : R} (h9 : 9 * ninth = 1) (w : R) :
+    nineAverage ninth w w w w = w := by
+  unfold nineAverage; linear_combination w * h9
+
+/-- The resolvent equals one exactly when `h = 0`. -/
+theorem resolvent_eq_one_iff {q qi F : R} (n : ℕ) (hq : q * qi = 1)
+    (hF : F * (1 - pnH q qi * q ^ n) = 1) : F = 1 ↔ pnH q qi = 0 := by
+  have hn : q ^ n * qi ^ n = 1 := by rw [← mul_pow, hq, one_pow]
+  constructor
+  · intro h
+    rw [h] at hF
+    linear_combination (-(qi ^ n)) * hF - pnH q qi * hn
+  · intro h
+    rw [h] at hF
+    linear_combination hF
+
+/-- The resolvent is bar-invariant exactly when `h (qⁿ + q⁻ⁿ) = 0`. -/
+theorem resolvent_bar_iff {q qi F Fb : R} (n : ℕ) (hF : F * (1 - pnH q qi * q ^ n) = 1)
+    (hFb : Fb * (1 - pnH qi q * qi ^ n) = 1) :
+    F = Fb ↔ pnH q qi * (q ^ n + qi ^ n) = 0 := by
+  rw [pnH_inv q qi] at hFb
+  constructor
+  · intro h
+    rw [← h] at hFb
+    linear_combination (1 - pnH q qi * q ^ n) * hFb - (1 + pnH q qi * qi ^ n) * hF
+  · intro h
+    linear_combination (-F) * hFb + Fb * hF + F * Fb * h
+
+/-- In an ordered commutative ring, for `q > 1`, the resolvent is neither one nor bar-invariant,
+    whatever `n` is. -/
+theorem resolvent_excluded [LinearOrder R] [IsStrictOrderedRing R] {q qi F Fb : R} (n : ℕ)
+    (hq : q * qi = 1) (h1 : 1 < q) (hF : F * (1 - pnH q qi * q ^ n) = 1)
+    (hFb : Fb * (1 - pnH qi q * qi ^ n) = 1) : F ≠ 1 ∧ F ≠ Fb := by
+  have hq0 : 0 < q := lt_trans zero_lt_one h1
+  have hi : 0 < qi := by
+    rcases lt_or_ge 0 qi with h | h
+    · exact h
+    · have := mul_nonpos_of_nonneg_of_nonpos hq0.le h
+      rw [hq] at this
+      exact absurd zero_lt_one (not_lt.mpr this)
+  have hi1 : qi < 1 := by
+    calc qi = 1 * qi := (one_mul qi).symm
+      _ < q * qi := mul_lt_mul_of_pos_right h1 hi
+      _ = 1 := hq
+  have hh : 0 < pnH q qi := sub_pos.mpr (lt_trans hi1 h1)
+  have hs : 0 < q ^ n + qi ^ n := add_pos (pow_pos hq0 n) (pow_pos hi n)
+  exact ⟨fun h => hh.ne' ((resolvent_eq_one_iff n hq hF).mp h),
+    fun h => (mul_pos hh hs).ne' ((resolvent_bar_iff n hF hFb).mp h)⟩
+
+/-- **The Bring resolvent is not a normalised colour weight.**  With the same weight `F` on all
+    nine pairs: the average is `F`; it is one iff `h = 0`; it is bar-invariant iff
+    `h (qⁿ + q⁻ⁿ) = 0`; and in an ordered ring neither happens for `q > 1`, for any `n`. -/
+theorem resolvent_not_average_weight {ninth q qi F Fb : R} (n : ℕ) (h9 : 9 * ninth = 1)
+    (hq : q * qi = 1) (hF : F * (1 - pnH q qi * q ^ n) = 1)
+    (hFb : Fb * (1 - pnH qi q * qi ^ n) = 1) :
+    nineAverage ninth F F F F = F ∧
+      (F = 1 ↔ pnH q qi = 0) ∧
+      (F = Fb ↔ pnH q qi * (q ^ n + qi ^ n) = 0) ∧
+      (∀ [LinearOrder R] [IsStrictOrderedRing R], 1 < q → F ≠ 1 ∧ F ≠ Fb) :=
+  ⟨nineAverage_blind h9 F, resolvent_eq_one_iff n hq hF, resolvent_bar_iff n hF hFb,
+    fun h1 => resolvent_excluded n hq h1 hF hFb⟩
+
+end Resolvent
 
 end QOU.BraidKnot

@@ -214,8 +214,9 @@ theorem chain_over_atom_He4_of_letters (a b : ℚ) (hab : a + b ≠ 0) :
     (c1Closed a b 2 0 + c1Closed a b 1 1 + c1Closed a b 0 2) / c1Closed a b 2 2
       = 24 / 7 := by
   rw [pairSum_of_letters, he4_of_letters]
-  field_simp
-  try ring
+  have hden : 7 * (a + b) / 128 ≠ 0 := div_ne_zero (mul_ne_zero (by norm_num) hab) (by norm_num)
+  rw [div_eq_iff hden]
+  ring
 
 /-- The closed form at the Borromean weights reproduces all six definitions
 above. -/

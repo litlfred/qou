@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/weierstrass-gauss-manin-connection",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/weierstrass-gauss-manin-connection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "abf13e45266c",
+          "ts": "f196af288c70",
+          "lean": "10fe83d41113"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T15:25:39.753Z",
+        "evidence": "Independent check of QOU/GaussManin/WeierstrassConnection.lean against weierstrass-gauss-manin-connection.md: over [CommRing R], disc/N₁/N₂/Cohom definitions, gm_omega (4Δ ∂ω ≡ -N₁ω - 6N₂η), gm_eta (8Δ ∂η ≡ g₂N₂ω + 2N₁η), gmEnd scaled by 8Δ on Fin 2 → R, and gm_trace_zero match verbatim. 0 sorry.",
+        "notes": "Independent narrative-Lean verification by Antigravity W7 (did not author PR #16024): narrative statement matches the QOU.GaussManin Lean module verbatim."
+      }
+    ]
+  }
+}

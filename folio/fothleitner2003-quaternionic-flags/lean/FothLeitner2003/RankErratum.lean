@@ -152,8 +152,9 @@ theorem rank_xi_not_dvd_four [Nontrivial K] : ¬ 4 ∣ rank K := by
 
 /-! ### Erratum E3.1: the printed lemma and its correction
 
-The printed lemma is stated as printed, with `sorry`; it is false, and its correction, the
-negation, is proved. Process: `paper-erratum-formalisation` (folio-assistant-sci). -/
+The printed lemma is stated as printed, unproved, in `FothLeitner2003.RankErratumAsPrinted`, so that
+modules importing this one carry no unproved statement in their import cone. It is false, and its correction, the negation, is
+proved here. Process: `paper-erratum-formalisation` (folio-assistant-sci). -/
 
 /-- Contraction of an arbitrary multivector `ξ` by `α, β, γ`, read as a vector of `V`. -/
 def contrVecOf (ξ : ExteriorAlgebra K (V K)) (α β γ : Module.Dual K (V K)) : V K :=
@@ -176,21 +177,10 @@ lemma xi_mem : xi K ∈ ⋀[K]^4 (V K) := by
         (Submodule.mul_mem_mul (LinearMap.mem_range_self _ _) (LinearMap.mem_range_self _ _)))
   exact Submodule.add_mem _ (h _ _ _ _) (h _ _ _ _)
 
-/-- **Lemma 3.6 of [fothleitner2003], as printed**, read as the multilinear-algebra statement
-its proof appeals to: every 4-vector on `K⁸` has contraction rank divisible by 4.
-
-Erratum: E3.1 (as printed). False: `lemma_3_6_false`. Adjudicated by the author 2026-12-04
-(false as stated; withdrawn). -/
-theorem lemma_3_6_as_printed [Nontrivial K] (ξ : ExteriorAlgebra K (V K)) (_hξ : ξ ∈ ⋀[K]^4 (V K)) :
-    4 ∣ rankOf K ξ := by
-  -- Ref: [fothleitner2003] Lemma 3.6
-  -- Erratum: E3.1 (as printed). The statement is false; see `lemma_3_6_false`.
-  sorry
-
 /-- **Lemma 3.6, corrected.** The printed statement fails: some 4-vector on `K⁸` has
 contraction rank not divisible by 4 (namely `ξ`, of rank 6).
 
-Erratum: E3.1 (corrected). Refutes `lemma_3_6_as_printed`. -/
+Erratum: E3.1 (corrected). Refutes `lemma_3_6_as_printed` (stated in `FothLeitner2003.RankErratumAsPrinted`). -/
 theorem lemma_3_6_false [Nontrivial K] :
     ¬ ∀ ξ : ExteriorAlgebra K (V K), ξ ∈ ⋀[K]^4 (V K) → 4 ∣ rankOf K ξ := fun h =>
   rank_xi_not_dvd_four K (rankOf_xi K ▸ h (xi K) (xi_mem K))

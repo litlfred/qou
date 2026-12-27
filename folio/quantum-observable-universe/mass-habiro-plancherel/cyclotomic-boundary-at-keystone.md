@@ -30,8 +30,8 @@ body order $n=6$ that is *neither* a calibration *nor* the quintic order.
 A000085; the Frobenius–Schur identity, proved for all $n$ by RSK:
 involutions $\leftrightarrow$ SYT). So $S(n)$ is the $q$-deformed involution
 number — a Rogers–Szegő / $q$-Hermite moment — and the recurrence above is
-the $q$-lift of $I(n)=I(n-1)+(n-1)I(n-2)$, with $D(n)$ its deviation. Prior
-analysis of this $q$-involution kernel establishes the tail's structure: a
+the $q$-lift of $I(n)=I(n-1)+(n-1)I(n-2)$, with $D(n)$ its deviation. Analysis
+of this $q$-involution kernel gives the tail's structure: a
 $(q-1)^2$ double root times a bar-even cofactor that is cyclotomic through
 $n=5$ and acquires a genuine non-cyclotomic, **non-$q$-holonomic** factor
 from $n=6$ — the same non-holonomicity that obstructs any fixed-order closed
@@ -39,7 +39,7 @@ form for $S(n)$. This is the mechanism that governs $D(n)$: it is a property
 of *cancellation in the alternating sum*, not of any individual quantum
 dimension.
 
-**Why the individual quantum dimensions do not locate the boundary.** Every
+**Failure of individual quantum dimensions to locate the boundary.** Every
 $\dim_q(\lambda) = [n]_q!/\prod_c [h(c)]_q$ is a **product of cyclotomic
 polynomials for every $n$** (a ratio of cyclotomic products that is a
 polynomial). So cyclotomic-purity of the individual dimensions does not
@@ -96,7 +96,7 @@ said is the dovetail with $S(n)=\sum_{\lambda\vdash n}\dim_q(\lambda)=
 $E_8$ marks carries the Verlinde measure $W_\lambda$. Specific root
 magnitudes are not interpreted.
 
-**What is proved.** *Derived from the definition:* for $2 \le n \le 9$, over a generic field with the hook
+**Proved statements.** *Derived from the definition:* for $2 \le n \le 9$, over a generic field with the hook
 brackets nonzero, the hook-length definition above gives $q^{m_n}D(n) = P_n(q)$ for an explicit
 $P_n \in \mathbb{Z}[q]$. In particular $D(2) = D(3) = 0$, $D(4) = q^{-2}\Phi_1^2\Phi_3$ and
 $D(5) = 2q^{-4}\Phi_1^2\Phi_2^2\Phi_3\Phi_6$, so the forward direction holds for every $n \le 5$.
@@ -113,8 +113,8 @@ $(p, a)$ with $\varphi(m) > \deg P_n$ per $n$ refutes the factorisation (for exa
 $p = 47$, $a = 28$, $m = 23$, $\varphi(23) = 22 > 14$). This uses no analysis and no
 discriminant. The polynomials $P_2, \dots, P_9$ follow directly from the hook-length expansion above, and
 $P_{10}, \dots, P_{20}$ are evaluated explicitly by exact integer arithmetic.
-The earlier $n = 6$ route (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
-= -44208 < 0$) remains proved.
+A second route for $n = 6$ (the deg-8 core $C_6$, palindrome identity, $\mathrm{disc}(\tilde C)
+= -44208 < 0$) is also proved.
 
 **Two infinite families.** Write $n = T_j + r$ with
 $T_j = j(j+1)/2$ and $1 \le r \le j+1$.

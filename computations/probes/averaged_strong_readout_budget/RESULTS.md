@@ -351,3 +351,27 @@ readings open. It is not. `bulk_coefficients_derived/RESULTS.md` §12 already sh
 isovector term: at N = Z it adds +4.56 MeV per nucleon of like-pair repulsion (undoing the derived volume term)
 and, because S_cross = 0, an equal linear |N-Z| term. §15 then uses reading U. So U is the corpus reading, and the
 D diagnostic above should not be read as a way to close the gap. Scope (a). Nothing is wired.
+
+## Result 2026-12-25: Addendum 7 rerun on the FCC site-sum Coulomb: NOT SUPPORTED (both arms)
+
+Preregistration: PREREGISTRATION.md "Preregistration 2026-12-25, FCC site-sum Coulomb rerun of Addendum 7"
+(commit d3edf827291, before the run). Script `coulomb_shape_fcc_probe.py`, witness `coulomb-shape-fcc.witness.json`;
+the Addendum 7 script and witness are unchanged. Strong parts S as committed (G: S_gs; IP: max(S_swap, S_ip), HiGHS
+300 s, not re-solved); B, the shell term and E_C recomputed with the current production code.
+Reproduction (structural): R1 holds (E_C equals the mass table's FCC column for all 14), R2 holds (IP input equals
+the committed rescore S_best for all 14). The run is valid.
+
+| arm | r(dB, E_C) | r(dB, A) | r(dB, A^(2/3)) | r(dB, shell) | slope dB on E_C (diagnostic) | verdict |
+|---|---|---|---|---|---|---|
+| G (swap ground state) | +0.972 | +0.962 | +0.960 | +0.022 | +0.173 | NOT SUPPORTED |
+| IP (best known) | +0.975 | +0.962 | +0.960 | +0.001 | +0.190 | NOT SUPPORTED |
+
+- Failing conditions, both arms: r_C <= -0.9 (r_C is now positive), and |r_C| exceeds |r_A| and |r_A^(2/3)| by
+  at least 0.02 (margins 0.010 to 0.015). The shell condition passes. Verdict per the preregistered rule: NOT SUPPORTED.
+- What moved: with the FCC Coulomb (E_C 561 to 1365 MeV on this sample, against 404 to 965 before) the
+  heavy side is no longer over-bound. dB = B_AME - B is now +189 to +350 MeV and rises with A, so the Addendum 7
+  question (is the heavy over-binding a too-weak Coulomb?) no longer has an over-binding to explain. dB still tracks
+  E_C, A and A^(2/3) about equally, so the sample still cannot separate a Coulomb shape from a plain rise with A.
+  This matches the cost stated on the #12890 owner card: the strong part does not carry the extra Coulomb.
+- The model's shell term still does not track dB (|r| <= 0.03). Scope (a): a correlation test of one shape on 14
+  nuclides; nothing wired, nothing fitted. Correlations are mpmath values, not exact.

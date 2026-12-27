@@ -73,7 +73,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 import qbeta_5two_stokes_barodd_index_probe as sb  # noqa: E402  (corpus H_num)
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 
@@ -90,10 +90,23 @@ MU8 = mp.e ** (1j * mp.pi / 4)          # FW eq (7): μ₈, an 8th root of unity
 # proton pin, which is what this producer computes at.
 Q0_MUON = Q_MP
 
+_TAU_POW_CACHE: dict = {}
+
 
 def e(x):
     """FW's e(x) = exp(2πi x)."""
     return mp.e ** (2 * mp.pi * 1j * x)
+
+
+def _tau_cache_entry(tau):
+    key = (mp.mp.dps, tau)
+    entry = _TAU_POW_CACHE.get(key)
+    if entry is None:
+        q = e(tau)
+        qt = e(-1 / tau)
+        entry = [q, qt, [q], [abs(q)], [mp.mpf(1)], [mp.mpf(1)]]
+        _TAU_POW_CACHE[key] = entry
+    return entry
 
 
 def phi_fw(z, tau, kmax=12000):
@@ -104,26 +117,128 @@ def phi_fw(z, tau, kmax=12000):
     quasi-periodicity Φ(z−τ;τ)=(1−e(z))Φ(z;τ) (G1)."""
     z = mp.mpc(z)
     tau = mp.mpc(tau)
-    q = e(tau)
-    qt = e(-1 / tau)
+    q, qt, q_pows, abs_q_pows, qt_pows, abs_qt_pows = _tau_cache_entry(tau)
     ez = e(z)
     ezt = e(z / tau)
+    abs_ez = abs(ez)
+    abs_ezt = abs(ezt)
     tol = mp.mpf(10) ** (-mp.mp.dps - 8)
     num = mp.mpf(1)
-    qp = q
     for k in range(kmax):
-        num *= (1 - qp * ez)
-        qp *= q
-        if abs(qp) * abs(ez) < tol and k > 2:
+        if k >= len(q_pows):
+            nxt = q_pows[-1] * q
+            q_pows.append(nxt)
+            abs_q_pows.append(abs(nxt))
+        num *= (1 - q_pows[k] * ez)
+        if k + 1 >= len(q_pows):
+            nxt = q_pows[-1] * q
+            q_pows.append(nxt)
+            abs_q_pows.append(abs(nxt))
+        if abs_q_pows[k + 1] * abs_ez < tol and k > 2:
             break
     den = mp.mpf(1)
-    qtp = mp.mpf(1)
     for k in range(kmax):
-        den *= (1 - qtp * ezt)
-        qtp *= qt
-        if abs(qtp) * abs(ezt) < tol and k > 2:
+        if k >= len(qt_pows):
+            nxt = qt_pows[-1] * qt
+            qt_pows.append(nxt)
+            abs_qt_pows.append(abs(nxt))
+        den *= (1 - qt_pows[k] * ezt)
+        if k + 1 >= len(qt_pows):
+            nxt = qt_pows[-1] * qt
+            qt_pows.append(nxt)
+            abs_qt_pows.append(abs(nxt))
+        if abs_qt_pows[k + 1] * abs_ezt < tol and k > 2:
             break
     return num / den
+
+
+def _flint_ray_integrands(tau, A, B, m, l, eps):
+    import flint
+    work_dps = mp.mp.dps + 15
+    old_dps = flint.ctx.dps
+    flint.ctx.dps = work_dps
+    two_pi_i = flint.acb(0, 2) * flint.acb.pi()
+
+    def e_acb(x):
+        return (two_pi_i * x).exp()
+
+    def to_acb(x):
+        return flint.acb(mp.nstr(mp.re(x), work_dps), mp.nstr(mp.im(x), work_dps))
+
+    def to_mp(x):
+        return mp.mpc(x.real.str(work_dps, radius=False), x.imag.str(work_dps, radius=False))
+
+    tau_a = to_acb(tau)
+    q_a = e_acb(tau_a)
+    qt_a = e_acb(-1 / tau_a)
+    q_pows = [q_a]
+    abs_q_pows = [abs(q_a)]
+    qt_pows = [flint.acb(1)]
+    abs_qt_pows = [flint.arb(1)]
+    tol = flint.arb(10) ** (-mp.mp.dps - 8)
+
+    def phi_acb(z_a, kmax=12000):
+        ez = e_acb(z_a)
+        ezt = e_acb(z_a / tau_a)
+        abs_ez = abs(ez)
+        abs_ezt = abs(ezt)
+        num = flint.acb(1)
+        for k in range(kmax):
+            if k >= len(q_pows):
+                nxt = q_pows[-1] * q_a
+                q_pows.append(nxt)
+                abs_q_pows.append(abs(nxt))
+            num *= (1 - q_pows[k] * ez)
+            if k + 1 >= len(q_pows):
+                nxt = q_pows[-1] * q_a
+                q_pows.append(nxt)
+                abs_q_pows.append(abs(nxt))
+            if abs_q_pows[k + 1] * abs_ez < tol and k > 2:
+                break
+        den = flint.acb(1)
+        for k in range(kmax):
+            if k >= len(qt_pows):
+                nxt = qt_pows[-1] * qt_a
+                qt_pows.append(nxt)
+                abs_qt_pows.append(abs(nxt))
+            den *= (1 - qt_pows[k] * ezt)
+            if k + 1 >= len(qt_pows):
+                nxt = qt_pows[-1] * qt_a
+                qt_pows.append(nxt)
+                abs_qt_pows.append(abs(nxt))
+            if abs_qt_pows[k + 1] * abs_ezt < tol and k > 2:
+                break
+        return num / den
+
+    sq = tau_a.sqrt()
+    eps_a = to_acb(eps)
+    dp = (flint.acb(0, 1) / sq) * (flint.acb(0, -A) * eps_a).exp()
+    dm = (flint.acb(0, 1) / sq) * (flint.acb(0, -(A - B)) * eps_a).exp()
+    base = flint.acb(-1, 0) / 2 + flint.acb(l, 0)
+    half_A = flint.acb(A, 0) / 2
+
+    def integ_acb(z_a):
+        return phi_acb((z_a - l) * tau_a) ** B * e_acb(
+            half_A * z_a * (z_a * tau_a + tau_a + 1) + m * z_a * tau_a
+        )
+
+    def f_pos(t):
+        return to_mp(integ_acb(base + dp * to_acb(t)) * dp)
+
+    def f_neg(t):
+        return to_mp(integ_acb(base + dm * to_acb(t)) * dm)
+
+    def endp_fn(T_val):
+        T_a = to_acb(T_val)
+        return max(
+            abs(to_mp(integ_acb(base + dp * T_a))),
+            abs(to_mp(integ_acb(base + dm * (-T_a)))),
+        )
+
+    def restore():
+        flint.ctx.dps = old_dps
+
+    return f_pos, f_neg, endp_fn, restore
 
 
 def I_ml(tau, A, B, m, l, T=mp.mpf(9), eps=mp.mpf("0.10"), prefactor=True):
@@ -135,24 +250,38 @@ def I_ml(tau, A, B, m, l, T=mp.mpf(9), eps=mp.mpf("0.10"), prefactor=True):
     (m,ℓ)=(0,0) with B>A>0; higher m / shifted ℓ have out-migrating saddles that
     a straight ray does not resolve (see GAP note / bean)."""
     tau = mp.mpc(tau)
-    sq = mp.sqrt(tau)
-    dp = (1j / sq) * mp.e ** (-1j * A * eps)        # t ≥ 0 ray direction
-    dm = (1j / sq) * mp.e ** (-1j * (A - B) * eps)  # t ≤ 0 ray direction
-    base = mp.mpf(-1) / 2 + l
+    restore = None
+    try:
+        f_pos, f_neg, endp_fn, restore = _flint_ray_integrands(tau, A, B, m, l, eps)
+    except ImportError:
+        sq = mp.sqrt(tau)
+        dp = (1j / sq) * mp.e ** (-1j * A * eps)        # t ≥ 0 ray direction
+        dm = (1j / sq) * mp.e ** (-1j * (A - B) * eps)  # t ≤ 0 ray direction
+        base = mp.mpf(-1) / 2 + l
 
-    def integrand(z):
-        return phi_fw((z - l) * tau, tau) ** B * e(
-            (mp.mpf(A) / 2) * z * (z * tau + tau + 1) + m * z * tau)
+        def integrand(z):
+            return phi_fw((z - l) * tau, tau) ** B * e(
+                (mp.mpf(A) / 2) * z * (z * tau + tau + 1) + m * z * tau)
 
-    Ipos = mp.quad(lambda t: integrand(base + dp * t) * dp, [0, T])
-    Ineg = mp.quad(lambda t: integrand(base + dm * t) * dm, [-T, 0])
-    val = Ipos + Ineg
-    if prefactor:
-        q = e(tau)
-        qt = e(-1 / tau)
-        val *= MU8 ** B * qt ** (-mp.mpf(B) / 24) * q ** (mp.mpf(B) / 24)
-    endp = max(abs(integrand(base + dp * T)), abs(integrand(base + dm * (-T))))
-    return val, endp
+        f_pos = lambda t: integrand(base + dp * t) * dp   # noqa: E731
+        f_neg = lambda t: integrand(base + dm * t) * dm   # noqa: E731
+        endp_fn = lambda T_val: max(                      # noqa: E731
+            abs(integrand(base + dp * T_val)), abs(integrand(base + dm * (-T_val)))
+        )
+
+    try:
+        Ipos = mp.quad(f_pos, [0, T])
+        Ineg = mp.quad(f_neg, [-T, 0])
+        val = Ipos + Ineg
+        if prefactor:
+            q = e(tau)
+            qt = e(-1 / tau)
+            val *= MU8 ** B * qt ** (-mp.mpf(B) / 24) * q ** (mp.mpf(B) / 24)
+        endp = endp_fn(T)
+        return val, endp
+    finally:
+        if restore is not None:
+            restore()
 
 
 def z_ggm_factorization(tau):
@@ -174,7 +303,7 @@ def z_ggm_factorization(tau):
 
 
 def _relerr(a, c):
-    return float(mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-40")))
+    return mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-40"))
 
 
 def main() -> int:
@@ -228,8 +357,8 @@ def main() -> int:
     for ev, v in zip(eps_vals, I_eps):
         print(f"     ε={ev}: {mp.nstr(v, 18)}")
     print(f"     max rel spread: {mp.nstr(g2_spread, 4)}  "
-          f"{'PASS' if g2_spread < 1e-15 else 'FAIL'}")
-    g2_ok = g2_spread < 1e-15
+          f"{'PASS' if g2_spread < mp.mpf('1e-15') else 'FAIL'}")
+    g2_ok = g2_spread < mp.mpf("1e-15")
 
     # ---- G3: I_FW vs corpus GGM H-series factorization ----
     print("\n[G3] I_{0,0}^{5₂}(τ) vs the corpus GGM/Peacock H-series "
@@ -238,7 +367,7 @@ def main() -> int:
     g3_im_max = mp.mpf(0)
     for s in ("0.6", "0.85", "1.1", "1.4"):
         tau = mp.mpc(0, mp.mpf(s))
-        I_full = I_ml(tau, A_52, B_52, 0, 0)[0]
+        I_full = I00_eval if s == "0.6" else I_ml(tau, A_52, B_52, 0, 0)[0]
         Z = z_ggm_factorization(tau)
         R = I_full / Z
         im_frac = mp.fabs(mp.im(R)) / mp.fabs(R)
@@ -248,11 +377,11 @@ def main() -> int:
         print(f"     τ=i·{s}: I_FW/Z_GGM = {mp.nstr(R, 12)}  "
               f"|Im/|R|| = {mp.nstr(im_frac, 3)}")
     print(f"     max |Im(ratio)/|ratio|| : {mp.nstr(g3_im_max, 4)}  "
-          f"{'PASS (phase resolves — same analytic object)' if g3_im_max < 1e-20 else 'FAIL'}")
+          f"{'PASS (phase resolves — same analytic object)' if g3_im_max < mp.mpf('1e-20') else 'FAIL'}")
     print("     NOTE: the residual REAL factor is the FW↔GGM change-of-"
           "variables Jacobian (τ-dependent, O(1)); its closed form is a "
           "bean-filed GAP, not a correctness question about I_{0,0}.")
-    g3_ok = g3_im_max < 1e-20
+    g3_ok = g3_im_max < mp.mpf("1e-20")
 
     # ---- eq-(14) recursion: the honest partial + the GAP ----
     print("\n[eq14] FW eq (14) recursion — HONEST PARTIAL.", flush=True)
@@ -285,14 +414,14 @@ def main() -> int:
         "no fit; nothing wired.")
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
 
-    wb.add_assertion("phi_quasi_periodicity", computed=float(g1_err),
-                     expected=0.0, tolerance=1e-25,
+    wb.add_assertion("phi_quasi_periodicity", computed=fmt(g1_err),
+                     expected="0", tolerance="1e-25",
                      source="G1: Φ(z−τ;τ)=(1−e(z))Φ(z;τ) max rel err over 3 pts")
-    wb.add_assertion("I00_eps_independence", computed=float(g2_spread),
-                     expected=0.0, tolerance=1e-15,
+    wb.add_assertion("I00_eps_independence", computed=fmt(g2_spread),
+                     expected="0", tolerance="1e-15",
                      source="G2: I_{0,0} independent of contour tilt ε∈{0.04..0.20}")
     wb.add_assertion("I00_phase_matches_ggm_factorization",
-                     computed=float(g3_im_max), expected=0.0, tolerance=1e-20,
+                     computed=fmt(g3_im_max), expected="0", tolerance="1e-20",
                      source="G3: Im(I_FW/Z_GGM)/|ratio|→0 — same analytic object")
 
     wb.add_data("knot", "5_2")

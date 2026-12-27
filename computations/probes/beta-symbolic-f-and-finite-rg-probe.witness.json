@@ -1,0 +1,504 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T18:55:01.450748+00:00",
+  "commitSha": "8e52082210bf3fe60b91c1ee7e7797c482490c01",
+  "assertions": [
+    {
+      "name": "lean_commring_symbolic_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "BetaPhaseSpaceSymbolic + JointVolumeFormBox + Sector5QEDRunning + Option4WeakVertex"
+    },
+    {
+      "name": "symbolic_f_sym_bare_within_12ppb_of_flint_sommerfeld",
+      "computed": "11.8654093732",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "12",
+      "source": "f_sym(W_0^bare, alpha_QOU) vs certified flint.acb.integral Sommerfeld (+11.865 ppb, rad < 1e-70)"
+    },
+    {
+      "name": "symbolic_f_sym_recoil_within_12ppb_of_flint_sommerfeld",
+      "computed": "11.8590978411",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "12",
+      "source": "f_sym(W_0^rec, alpha_QOU) vs certified flint.acb.integral Sommerfeld (+11.859 ppb, rad < 1e-70)"
+    },
+    {
+      "name": "flint_certified_ball_radius_below_1e_65",
+      "computed": "1.41276455331282e-72",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-65",
+      "source": "flint.acb.integral certified ball radius + analytic lower-tail bound < 1e-100"
+    },
+    {
+      "name": "finite_filtration_cutoff_split_and_defect_identities_exact_85dps",
+      "computed": "1.4981364335015034647e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "QOU.Nuclear.FiniteFiltrationBetaDecay (renormProd_add, renormProd_split_assoc, renormProd_one_add_sub_one)"
+    },
+    {
+      "name": "sector5_44_step_quadratic_lower_bound_strict",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.StandardModel.Sector5QEDRunning.mult_rg_44_step_quad_bound at QOU delta_0"
+    },
+    {
+      "name": "reeb_dipole_born_matches_seng_elastic_within_2pct_and_reproduces_benchmark",
+      "computed": "0.681772683063399",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "2",
+      "source": "Zero-fit Lambda_D^Reeb = m_p/q_0 SU(6) Born vs Seng et al. (2018) 2*1.06(6)e-3 (+0.68%); benchmark pull 0.03 sigma"
+    },
+    {
+      "name": "baseline_44step_finite_filtration_delta_rv_within_1sigma_ms06",
+      "computed": "0.931022796408827",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "Baseline 44-step finite-filtration Delta_R^V vs Marciano-Sirlin (2006) 0.02361(38)"
+    },
+    {
+      "name": "sector5_running_delta_rv_within_1sigma_both_ms06_and_cirigliano",
+      "computed": "0.964318955169265",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "Sector-5 multiplicative QED running + QOU 2-loop pQCD A_g + Reeb Born within +-1 sigma of BOTH MS06 0.02361(38) & Cirigliano 0.02426(32)"
+    },
+    {
+      "name": "option4_tau_n_within_1sigma_pdg_bottle_with_recoil_wm",
+      "computed": "0.971371150238466",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1",
+      "source": "Option-4 free-neutron lifetime with Sector-5 Delta_R^V, f_sym, and Wilkinson recoil-shape/WM vs PDG 2024 bottle 878.4(5) s"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 228,
+  "computation": "beta-symbolic-f-and-finite-rg-probe",
+  "scriptFile": "beta_symbolic_f_and_finite_rg_probe.py",
+  "scriptHash": "1afd1da94a39",
+  "scriptCommitSha": "8e52082210bf3fe60b91c1ee7e7797c482490c01",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 60,
+    "guard_digits": 35,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/beta_symbolic_f_and_finite_rg_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/beta_symbolic_f_and_finite_rg_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit witness certifying: (1) exact symbolic neutron beta phase space f_sym(W_0, alpha) against rigorous flint.acb.integral Sommerfeld ball arithmetic (+11.87 ppb bare / +11.86 ppb recoil, ball radius < 1e-70); (2) finite 44-step q_0-filtration + Sector-5 JointVolumeForm multiplicative QED running + QOU 2-loop Lambert-W_{-1} pQCD A_g + zero-parameter Reeb dipole Born (Lambda_D^Reeb = m_p/q_0) for Delta_R^V (0.023256 baseline -> 0.023977 Sector-5, within +-1 sigma of both MS06 and Cirigliano); and (3) Option-4 free-neutron lifetime tau_n and superallowed Ft.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 65,
+    "flint_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true
+  },
+  "data": {
+    "anti_fit_declaration": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "calibrations_used": [
+        "CAL-1 (m_e)",
+        "CAL-2 (proton-electron ratio)",
+        "CAL-3 (m_pi+-)"
+      ],
+      "comparison_boundary_isolated": true
+    },
+    "lean_commring_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "joint5d_6_mul_cGammaW": 24,
+      "joint5d_cGammaW": 4,
+      "sector5_one_gen_sum_Q2": "8/3",
+      "sector5_light_quarks_sum_Q2": "2",
+      "sector5_five_flavor_sum_Q2": "20/3",
+      "sector5_44_step_quad_coeff": 946
+    },
+    "q0_electroweak_and_reeb_scales": {
+      "q0_proton": "1.1099785827513808075916690956107688798744991218735787360728142402",
+      "ln_q0": "0.10434072031951951231590627997307239705374428082898430325086225895",
+      "alpha_em_inv_form_b": "137.03599912695091242017270049642000673995567550571804579375172155",
+      "M_W_sirlin_GeV": "80.2396723974222433159779787556",
+      "M_Z_sirlin_GeV": "91.0565418184780593056391266175",
+      "MZ_over_mp": "97.047053668680002840607307255680621544818125256527797352139192845",
+      "MW_over_mp": "85.518554054396572345477223159917765818211727813901209773128734859",
+      "ln_MZ_over_mp_div_ln_q0": "43.84861381292862496975234",
+      "ln_MW_over_mp_div_ln_q0": "42.63659811108413574550408",
+      "N_filtration_steps": 44,
+      "Lambda_D_Reeb_GeV": "0.84530648069043298102151202463167011016339679858907763412885421897",
+      "alpha_qed_sector5_at_mp_inv": "134.9777529769576615042560",
+      "alpha_qed_sector5_at_MZ_inv": "128.8327498744282244405256",
+      "alpha_s_2loop_at_mp": "0.4534564248655905760568056",
+      "alpha_s_2loop_at_mtau": "0.3064783725738605800295875",
+      "alpha_s_2loop_at_MZ": "0.1170698993483193243692876",
+      "g_A_sym3": "1.2545035220866090026562989193670602297169593314581744688767135952",
+      "g_A_shared_g_qCG": "1.2689147927637578111564554613416529648112291921243327692821970997",
+      "lambda_star_qCG_born_dressed": "1.2727386082214141371503769231494337955867614075894909519271988957",
+      "V_ud_star_3x3_skew_cayley": "0.97436499213355863514620115777261773995095500551812854384616689238",
+      "K_beta_s": "5968.8627056344976908429176129168214196548042232935267693068613238",
+      "delta_out_sirlin_model": "0.015035062362373609601325903781400000"
+    },
+    "part1_exact_symbolic_phase_space": {
+      "lean_companion_modules": [
+        "QOU.Core.BetaPhaseSpaceSymbolic",
+        "QOU.Transcendental.Nuclear.BetaPhaseSpaceExact",
+        "QOU.Transcendental.Nuclear.BetaCoulomb1Exact",
+        "QOU.Transcendental.Nuclear.BetaCoulomb2Exact"
+      ],
+      "cases": {
+        "bare_endpoint_qou_alpha": {
+          "description": "Bare endpoint W_0 = (m_n - m_p)/m_e with QOU Form-B alpha_EM",
+          "W0": "2.5309885827624848894383940050904373413831833400941498907875183997",
+          "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
+          "f0_tree": "1.6360991820482809078412736874370949201629916182873339569083487980",
+          "df1_coulomb_O_pi_alpha": "0.054842246693445941527512865631939429714760946523968914284907596848",
+          "df2_coulomb_O_pi2_alpha2": "0.00072726778053197022775297703668766896351525881927679179107137476820",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034396542643083127870123672597452346052431089875057284434680903543",
+          "f_sym_total": "1.6916652568679945112837525177384622736066625805215921572558843015",
+          "f_sommerfeld_flint_midpoint": "1.6916652367956939542530838719831464007547684709328834563678689434",
+          "f_sommerfeld_flint_ball_radius": "1.41247478835172e-72",
+          "f_sommerfeld_lower_tail_bound": "5.87441864744533e-109",
+          "f_sommerfeld_certified_total_radius": "1.41247478835172e-72",
+          "rel_diff_sym_vs_flint": "1.186540937322272557638828e-8",
+          "rel_diff_ppb": "11.8654093732227"
+        },
+        "recoil_endpoint_qou_alpha": {
+          "description": "Recoil endpoint W_0^rec = (m_n^2 - m_p^2 + m_e^2)/(2 m_n m_e) with QOU Form-B alpha_EM",
+          "W0": "2.5295185356527627348436812331040614417696203223745271093518031224",
+          "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
+          "f0_tree": "1.6298959564160089566138621527893792612898818218707897429115264532",
+          "df1_coulomb_O_pi_alpha": "0.054652020125358981508515140957447929748645923067492243682142213616",
+          "df2_coulomb_O_pi2_alpha2": "0.00072507335438320371523307921709237308983844409928621807851589601243",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034330519600500825704623798245119176229237864181475919588993431677",
+          "f_sym_total": "1.6852696168437910917550399105840950522107432652511500570802256635",
+          "f_sommerfeld_flint_midpoint": "1.6852695968580140539429197030338882782446198276955324767493056990",
+          "f_sommerfeld_flint_ball_radius": "1.40633252852774e-72",
+          "f_sommerfeld_lower_tail_bound": "5.86314289223170e-109",
+          "f_sommerfeld_certified_total_radius": "1.40633252852774e-72",
+          "rel_diff_sym_vs_flint": "1.185909784112479033460294e-8",
+          "rel_diff_ppb": "11.8590978411248"
+        },
+        "bare_endpoint_codata_alpha": {
+          "description": "Bare endpoint with CODATA alpha_EM (comparison cross-check)",
+          "W0": "2.5309885827624848894383940050904373413831833400941498907875183997",
+          "alpha_used": "0.0072973525643000000000000000000000000000000000000000000000000000000",
+          "f0_tree": "1.6360991820482809078412736874370949201629916182873339569083487980",
+          "df1_coulomb_O_pi_alpha": "0.054842246673179965563053658346422466276694205100374143353651846179",
+          "df2_coulomb_O_pi2_alpha2": "0.00072726777999447250488799932594942940240186593469637658739158549263",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034396542604951237863640856495531675214290905488996815957781889103",
+          "f_sym_total": "1.6916652568471948507854289810238172626745662602318555771677964515",
+          "f_sommerfeld_flint_midpoint": "1.6916652367748943233162395295789585749582593905547414676090049659",
+          "f_sommerfeld_flint_ball_radius": "1.41247478624328e-72",
+          "f_sommerfeld_lower_tail_bound": "5.87441914293416e-109",
+          "f_sommerfeld_certified_total_radius": "1.41247478624328e-72",
+          "rel_diff_sym_vs_flint": "1.186540935589383424424720e-8",
+          "rel_diff_ppb": "11.8654093558938"
+        },
+        "recoil_endpoint_codata_alpha": {
+          "description": "Recoil endpoint with CODATA alpha_EM (comparison cross-check)",
+          "W0": "2.5295185356527627348436812331040614417696203223745271093518031224",
+          "alpha_used": "0.0072973525643000000000000000000000000000000000000000000000000000000",
+          "f0_tree": "1.6298959564160089566138621527893792612898818218707897429115264532",
+          "df1_coulomb_O_pi_alpha": "0.054652020105163300385881088350293871350984776024312643445007851563",
+          "df2_coulomb_O_pi2_alpha2": "0.00072507335384732781460405234436821430852516276310666037593918175770",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034330519562442128618248257617710407382631975811820679065095880936",
+          "f_sym_total": "1.6852696168230633406014854686582795759086534974606278646645669770",
+          "f_sommerfeld_flint_midpoint": "1.6852695968372863322231978503795396744179394599068523330056753752",
+          "f_sommerfeld_flint_ball_radius": "1.40633252431086e-72",
+          "f_sommerfeld_lower_tail_bound": "5.86314338676946e-109",
+          "f_sommerfeld_certified_total_radius": "1.40633252431086e-72",
+          "rel_diff_sym_vs_flint": "1.185909782380529405688554e-8",
+          "rel_diff_ppb": "11.8590978238053"
+        },
+        "cottingham_A1_bare_qou_alpha": {
+          "description": "Zero-fit QOU Pathway-A1 Cottingham Delta m_np (+35.4 eV) bare endpoint",
+          "W0": "2.5310578066166708010826949162259101027335939437783616188324265916",
+          "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
+          "f0_tree": "1.6363917352763920113196762428667375907990603035439279183593978867",
+          "df1_coulomb_O_pi_alpha": "0.054851216756886431672750666614371483864747891297973974737524811058",
+          "df2_coulomb_O_pi2_alpha2": "0.00072737123661927601599282039008927642659451546818729119470540162153",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034399653201985049715710266324474947018922310048101033200219449417",
+          "f_sym_total": "1.6919668833045775205034481588445659035957008180790843741883080774",
+          "f_sommerfeld_flint_midpoint": "1.6919668632281971303754680376681797268395828007278863335879958069",
+          "f_sommerfeld_flint_ball_radius": "1.41276455331282e-72",
+          "f_sommerfeld_lower_tail_bound": "5.87494988471317e-109",
+          "f_sommerfeld_certified_total_radius": "1.41276455331282e-72",
+          "rel_diff_sym_vs_flint": "1.186570542630081059277455e-8",
+          "rel_diff_ppb": "11.8657054263008"
+        },
+        "cottingham_A1_recoil_qou_alpha": {
+          "description": "Zero-fit QOU Pathway-A1 Cottingham Delta m_np (+35.4 eV) recoil endpoint",
+          "W0": "2.5295876642728292779396510982427801473693846853856410427203389968",
+          "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
+          "f0_tree": "1.6301872564457469815784590353436359336658479957695808067069273463",
+          "df1_coulomb_O_pi_alpha": "0.054660954239976432718258541480873975350286303304959027341450449540",
+          "df2_coulomb_O_pi2_alpha2": "0.00072517643634138782592454043519587450541186490593470991597378426397",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034333622897415869068890382609274233457663092360091246705468959935",
+          "f_sym_total": "1.6855699537597750605357352282214448560982003976712385348396810332",
+          "f_sommerfeld_flint_midpoint": "1.6855699337699342524353368997937754605347982268763437777757723880",
+          "f_sommerfeld_flint_ball_radius": "1.40662087029213e-72",
+          "f_sommerfeld_lower_tail_bound": "5.86367288926002e-109",
+          "f_sommerfeld_certified_total_radius": "1.40662087029213e-72",
+          "rel_diff_sym_vs_flint": "1.185939569021099961288299e-8",
+          "rel_diff_ppb": "11.8593956902110"
+        }
+      }
+    },
+    "part2_reeb_dipole_born_and_44step_filtration_delta_rv": {
+      "lean_companion_modules": [
+        "QOU.Nuclear.FiniteFiltrationBetaDecay",
+        "QOU.StandardModel.JointVolumeFormBox",
+        "QOU.StandardModel.Sector5QEDRunning",
+        "QOU.StandardModel.Option4WeakVertex"
+      ],
+      "reeb_dipole_born": {
+        "Lambda_D_Reeb_over_mp": "0.90091828395574149216082288248109393601474162661055418069111818572",
+        "I_Born_Reeb_with_MW_flint": "0.72416711177830185513081256996269725526510665445529744680604639584",
+        "I_Born_Reeb_with_MW_flint_radius": "1.28796471146688e-71",
+        "I_Born_Reeb_no_MW_flint": "0.72417942822853290175041191757141567785978244277996425144273013529",
+        "two_Box_Born_Reeb_SU6_sym3": "0.0021102122460984188733750356022367096625126236513569894278086321871",
+        "two_Box_Born_Reeb_SU6_shared_g": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+        "seng2018_literature_benchmark_amp_reproduced": "0.001058397178931251518450787",
+        "seng2018_literature_benchmark_target_amp": "0.00106",
+        "seng2018_literature_benchmark_pull_sigma": "0.0267136844791414"
+      },
+      "sector5_44_step_quadratic_bound": {
+        "delta_0_qou": "0.00048472931230971762914721187697894234084076365178253583325974425934",
+        "lhs_1_plus_44d_plus_946d2": "1.0215503642725043658575382596567776558240549500837129615332500330",
+        "rhs_1_plus_d_pow_44": "1.0215518801978423317362817030830976196566771744716921435571742980",
+        "strict_excess_cubic_and_higher": "0.000001515925337965878743443426"
+      },
+      "delta_rv_arms": {
+        "baseline_const_alpha_44step_exactZ_shared_g": {
+          "label": "Baseline 44-step constant-alpha filtration (exact M_Z) + QOU 2-loop pQCD A_g + Reeb dipole Born (shared-G)",
+          "uv_44step_renormProd_minus_1": "0.021121757756483701709454956088344418225678423820092482040886759042",
+          "uv_44step_linear_sum": "0.020906753444469057956854821060389454634789740126653817569621944920",
+          "uv_multiplicative_excess": "0.00021500431201464375260013502795496359088868369343866447126481412184",
+          "A_g_qou_2loop": "-0.2995970888333125401891737",
+          "two_Box_Born_Reeb": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+          "Delta_R_V": "0.023256211337364645769918876519267690607227377348076150028173032759",
+          "pct_of_seng2018": "94.2691987732657",
+          "pull_sigma_ms06": "-0.931022796408827",
+          "pull_sigma_cirigliano2023": "-3.13683957073548",
+          "pull_sigma_seng2018": "-6.42631210288797",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": false,
+          "finite_filtration_identity_max_err": "1.1236023251261275985e-95"
+        },
+        "baseline_const_alpha_44step_exactZ_sym3": {
+          "label": "Baseline 44-step constant-alpha filtration (exact M_Z) + QOU 2-loop pQCD A_g + Reeb dipole Born (Sym^3)",
+          "uv_44step_renormProd_minus_1": "0.021121757756483701709454956088344418225678423820092482040886759042",
+          "uv_44step_linear_sum": "0.020906753444469057956854821060389454634789740126653817569621944920",
+          "uv_multiplicative_excess": "0.00021500431201464375260013502795496359088868369343866447126481412184",
+          "A_g_qou_2loop": "-0.2995970888333125401891737",
+          "two_Box_Born_Reeb": "0.0021102122460984188733750356022367096625126236513569894278086321871",
+          "Delta_R_V": "0.023231970002582120582829991690581127888191047471449471468695391229",
+          "pct_of_seng2018": "94.1709363704180",
+          "pull_sigma_ms06": "-0.994815782678630",
+          "pull_sigma_cirigliano2023": "-3.21259374193087",
+          "pull_sigma_seng2018": "-6.53649998826309",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": false,
+          "finite_filtration_identity_max_err": "1.1236023251261275985e-95"
+        },
+        "sector5_mult_qed_44step_mwAx_shared_g": {
+          "label": "Sector-5 multiplicative QED running (44 steps, 3->M_Z + 1->M_W) + QOU 2-loop pQCD A_g + Reeb dipole Born (shared-G)",
+          "uv_44step_renormProd_minus_1": "0.021841987622083376607023767236833340280833001123625312681773906370",
+          "uv_44step_linear_sum": "0.021612182899511262869221089293342193598609417117842936661330682398",
+          "uv_multiplicative_excess": "0.00022980472257211373780267794349114668222358400578237602044322397196",
+          "A_g_qou_2loop": "-0.2948321354767117003056519",
+          "two_Box_Born_Reeb": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+          "Delta_R_V": "0.023976441202964320667487687667756612662381954651608980669060180087",
+          "pct_of_seng2018": "97.1886550586312",
+          "pull_sigma_ms06": "0.964318955169265",
+          "pull_sigma_cirigliano2023": "-0.886121240736498",
+          "pull_sigma_seng2018": "-3.15253998652582",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": true,
+          "finite_filtration_identity_max_err": "7.4906821675075173234e-96"
+        },
+        "sector5_mult_qed_44step_mwAx_sym3": {
+          "label": "Sector-5 multiplicative QED running (44 steps, 3->M_Z + 1->M_W) + QOU 2-loop pQCD A_g + Reeb dipole Born (Sym^3)",
+          "uv_44step_renormProd_minus_1": "0.021841987622083376607023767236833340280833001123625312681773906370",
+          "uv_44step_linear_sum": "0.021612182899511262869221089293342193598609417117842936661330682398",
+          "uv_multiplicative_excess": "0.00022980472257211373780267794349114668222358400578237602044322397196",
+          "A_g_qou_2loop": "-0.2948321354767117003056519",
+          "two_Box_Born_Reeb": "0.0021102122460984188733750356022367096625126236513569894278086321871",
+          "Delta_R_V": "0.023952199868181795480398802839070049943345624774982302109582538557",
+          "pct_of_seng2018": "97.0903926557835",
+          "pull_sigma_ms06": "0.900525968899462",
+          "pull_sigma_cirigliano2023": "-0.961875411931889",
+          "pull_sigma_seng2018": "-3.26272787190093",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": true,
+          "finite_filtration_identity_max_err": "7.4906821675075173234e-96"
+        },
+        "sector5_mult_qed_exactZ_mwAx_shared_g": {
+          "label": "Sector-5 multiplicative QED running (exact M_Z/M_W endpoints) + QOU 2-loop pQCD A_g + Reeb dipole Born (shared-G)",
+          "uv_44step_renormProd_minus_1": "0.021782186595391350052232094207619361321796308947427942853267733448",
+          "uv_44step_linear_sum": "0.021553637505054864620963791264578443912446369250000457329304443368",
+          "uv_multiplicative_excess": "0.00022854909033648543126830294304091740934993969742748552396329007963",
+          "A_g_qou_2loop": "-0.2948321354767117003056519",
+          "two_Box_Born_Reeb": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+          "Delta_R_V": "0.023916640176272294112696014638542633703345262475411610840554007165",
+          "pct_of_seng2018": "96.9462512212091",
+          "pull_sigma_ms06": "0.806947832295511",
+          "pull_sigma_cirigliano2023": "-1.07299944914908",
+          "pull_sigma_seng2018": "-3.42436283512594",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": false,
+          "finite_filtration_identity_max_err": "5.6180116256306379926e-96"
+        },
+        "sector5_mult_qed_44step_c4_os56_shared_g": {
+          "label": "Sector-5 multiplicative QED running (44 steps, uniform c_gammaW=4, OS 5/6) + QOU 2-loop pQCD A_g + Reeb dipole Born (shared-G)",
+          "uv_44step_renormProd_minus_1": "0.021826933122267239987226981076120271221499938201042588673597565442",
+          "uv_44step_linear_sum": "0.021597436870469543423993749334026789668311291495196890270161724645",
+          "uv_multiplicative_excess": "0.00022949625179769656323323174209348155318864670584569840343584079629",
+          "A_g_qou_2loop": "-0.3001849835429246050531302",
+          "two_Box_Born_Reeb": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+          "Delta_R_V": "0.023961386703148184047690901507043543603048891729026256660883839159",
+          "pct_of_seng2018": "97.1276315490401",
+          "pull_sigma_ms06": "0.924701850389958",
+          "pull_sigma_cirigliano2023": "-0.933166552661925",
+          "pull_sigma_seng2018": "-3.22096953114462",
+          "within_1sigma_ms06": true,
+          "within_1sigma_cirigliano2023": true,
+          "finite_filtration_identity_max_err": "1.4981364335015034647e-95"
+        },
+        "sector5_mult_qed_exactZ_c4_pure1L_shared_g": {
+          "label": "Sector-5 multiplicative QED running (exact M_Z, uniform c_gammaW=4, pure 1L) + QOU 2-loop pQCD A_g + Reeb dipole Born (shared-G)",
+          "uv_44step_renormProd_minus_1": "0.021935626757449663938510159884827266955407083465245688929278071503",
+          "uv_44step_linear_sum": "0.021703857334262083463070424085196951570434538382964908578208241389",
+          "uv_multiplicative_excess": "0.00023176942318758047543973579963031538497254508228078035106983011445",
+          "A_g_qou_2loop": "-0.2995970888333125401891737",
+          "two_Box_Born_Reeb": "0.0021344535808809440604639204309232723815489535279836679872862737169",
+          "Delta_R_V": "0.024070080338330607998974080315750539336956036993229356916564345220",
+          "pct_of_seng2018": "97.5682218821670",
+          "pull_sigma_ms06": "1.21073773244897",
+          "pull_sigma_cirigliano2023": "-0.593498942716850",
+          "pull_sigma_seng2018": "-2.72690755304269",
+          "within_1sigma_ms06": false,
+          "within_1sigma_cirigliano2023": true,
+          "finite_filtration_identity_max_err": "9.3633527093843966543e-96"
+        }
+      }
+    },
+    "part3_option4_free_neutron_lifetime_and_superallowed_ft": {
+      "tau_n_matrix": {
+        "option4_3x3_Vud_star_lambda_qCG_f_sym_bare_sector5": {
+          "tau_n_pred_s": "880.37979124059693565347196208225293537349492702168015584215473392",
+          "rel_err_pct_vs_bottle": "0.225386070195462",
+          "pull_sigma_bottle": "3.95958248119387",
+          "pull_sigma_beam": "-3.81010437970153"
+        },
+        "option4_3x3_Vud_star_lambda_qCG_f_sym_bare_plus_recoil_wm_sector5": {
+          "tau_n_pred_s": "878.88568557511923295744430676075964397873108417857657566352673846",
+          "rel_err_pct_vs_bottle": "0.0552920736702223",
+          "pull_sigma_bottle": "0.971371150238466",
+          "pull_sigma_beam": "-4.55715721244038"
+        },
+        "option4_3x3_Vud_star_lambda_qCG_f_sym_cottingham_A1_sector5": {
+          "tau_n_pred_s": "880.22284619522290460952903736168242469735539287007798231558137726",
+          "rel_err_pct_vs_bottle": "0.207518920221187",
+          "pull_sigma_bottle": "3.64569239044581",
+          "pull_sigma_beam": "-3.88857690238855"
+        },
+        "option4_3x3_Vud_star_lambda_qCG_f_sym_cottingham_A1_plus_recoil_wm_sector5": {
+          "tau_n_pred_s": "878.72900688352091904714888425844307147584645389845061626792590323",
+          "rel_err_pct_vs_bottle": "0.0374552463024726",
+          "pull_sigma_bottle": "0.658013767041838",
+          "pull_sigma_beam": "-4.63549655823954"
+        },
+        "option4_3x3_Vud_star_lambda_qCG_f_sym_recoil_sector5": {
+          "tau_n_pred_s": "883.72085439932361235112794049870715677321451258603381098558831621",
+          "rel_err_pct_vs_bottle": "0.605743897919355",
+          "pull_sigma_bottle": "10.6417087986472",
+          "pull_sigma_beam": "-2.13957280033819"
+        },
+        "option4_3x3_Vud_star_lambda_qCG_f_Wilkinson_1p6887_sector5": {
+          "tau_n_pred_s": "881.92568584734754508617290037656881714111465491502920534683347493",
+          "rel_err_pct_vs_bottle": "0.401375893368345",
+          "pull_sigma_bottle": "7.05137169469509",
+          "pull_sigma_beam": "-3.03715707632623"
+        },
+        "option4_ag_pade_Vud_lambda_qCG_f_Wilkinson_1p6887_sector5": {
+          "tau_n_pred_s": "880.79440971122658503768236008895410012038564322286756470341154177",
+          "rel_err_pct_vs_bottle": "0.272587626505759",
+          "pull_sigma_bottle": "4.78881942245317",
+          "pull_sigma_beam": "-3.60279514438671"
+        },
+        "option4_3x3_Vud_star_lambda_sym3_f_Wilkinson_1p6887_sector5": {
+          "tau_n_pred_s": "898.67166498223401417809016220143162852746428947988504547855974105",
+          "rel_err_pct_vs_bottle": "2.30779428304121",
+          "pull_sigma_bottle": "40.5433299644680",
+          "pull_sigma_beam": "5.33583249111701"
+        },
+        "baseline_const_alpha_3x3_Vud_star_lambda_qCG_f_sym_bare_plus_recoil_wm": {
+          "tau_n_pred_s": "879.50429869682404522299255853420612284130079684855165706169740555",
+          "rel_err_pct_vs_bottle": "0.125717064756836",
+          "pull_sigma_bottle": "2.20859739364809",
+          "pull_sigma_beam": "-4.24785065158798"
+        }
+      },
+      "superallowed_00_Ft_with_sector5_Delta_R_V_s": "3069.9286736291875096741196149229116575793746511595452384982513173",
+      "superallowed_00_Ft_with_sector5_rel_pct": "-0.0762083531334320",
+      "superallowed_00_Ft_with_baseline_Delta_R_V_s": "3072.0894758715885183301696430298932064962656040743170519142507804",
+      "superallowed_00_Ft_with_baseline_rel_pct": "-0.00587592003344373",
+      "Ft_exp_hardy_towner2020_s": "3072.27",
+      "Ft_exp_hardy_towner2020_unc_s": "0.72"
+    },
+    "comparison_boundary": {
+      "pdg2024_tau_n_bottle_s": "878.4",
+      "pdg2024_tau_n_bottle_unc_s": "0.5",
+      "pdg2024_tau_n_beam_s": "888.0",
+      "pdg2024_tau_n_beam_unc_s": "2.0",
+      "pdg2024_lambda_axial": "1.2754",
+      "pdg2024_lambda_axial_unc": "0.0013",
+      "pdg2024_v_ud": "0.97373",
+      "pdg2024_v_ud_unc": "0.00031",
+      "hardy_towner2020_ft_s": "3072.27",
+      "hardy_towner2020_ft_unc_s": "0.72",
+      "marciano_sirlin2006_delta_rv": "0.02361",
+      "marciano_sirlin2006_delta_rv_unc": "0.00038",
+      "seng2018_delta_rv": "0.02467",
+      "seng2018_delta_rv_unc": "0.00022",
+      "seng2018_born_box_amp": "0.00106",
+      "seng2018_born_box_amp_unc": "0.00006",
+      "cirigliano2023_delta_rv": "0.02426",
+      "cirigliano2023_delta_rv_unc": "0.00032",
+      "wilkinson1982_cms2018_neutron_fC": "1.6887",
+      "wilkinson1982_recoil_wm_shift": "0.00170",
+      "seng_lit_mu_s": "0.87980455",
+      "seng_lit_lambda_v_GeV": "0.84",
+      "seng_lit_lambda_a_GeV": "1.0"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

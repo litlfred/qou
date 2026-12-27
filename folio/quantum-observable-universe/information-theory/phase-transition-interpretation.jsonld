@@ -15,6 +15,7 @@
   "title": "Three phases from Hecke channels and the triple point",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-phase-transition-boundary",
+    "papers/quantum-observable-universe/blocks/rem-phase-transition-split-channels",
     "papers/quantum-observable-universe/blocks/conj-composite-crossing-parity",
     "papers/quantum-observable-universe/blocks/rem-composite-crossing-sublimation-criteria"
   ],

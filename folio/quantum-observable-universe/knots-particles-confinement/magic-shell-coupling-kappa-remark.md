@@ -1,4 +1,4 @@
-**No physical quantity is claimed for the [expression $\kappa_{\mathrm{closed}}$](#def:magic-shell-coupling-kappa).** At the :refterm[aether parameter]{#aether-parameter} it evaluates to $\kappa_{\mathrm{closed}} \approx -1.0704$. It was formerly proposed as the per-excess slope of a magic-shell coupling; that identification is withdrawn, for the reason recorded below. The name is retained for cross-reference clarity, not because the identification stands.
+**No physical quantity is claimed for the [expression $\kappa_{\mathrm{closed}}$](#def:magic-shell-coupling-kappa).** At the :refterm[aether deformation parameter]{#aether-parameter} it evaluates to $\kappa_{\mathrm{closed}} \approx -1.0704$. It was formerly proposed as the per-excess slope of a magic-shell coupling; that identification is withdrawn, for the reason recorded below. The name is retained for cross-reference clarity, not because the identification stands.
 
 **Reason for the withdrawal.**
 
@@ -23,7 +23,7 @@ That single diagnosis accounts for the two independent negatives found before it
 
 The following hold independently of any physical reading, and are unaffected by the withdrawal.
 
-The bracket is the canonical balanced q-integer: $[n]_q$ as written here coincides the library's balanced $q$-integer, unconditionally and including on the degenerate locus, so this definition introduces no competing q-integer convention.
+The bracket is the canonical balanced q-integer: $[n]_q$ as written here coincides with the balanced $q$-integer, unconditionally and including on the degenerate locus, so this definition introduces no competing q-integer convention.
 
 The denominator is a q-factorial. $[2]_q \cdot [3]_q = [3]_q!$, hence
 

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-hq-bi-filtration-axes-grid",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hq-bi-filtration-axes-grid",
+  "kind": "remark",
+  "title": "The bi-filtration: axes, refinements, compatibility and low-degree grid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
+    "papers/quantum-observable-universe/blocks/rem-chirality-period-pairing",
+    "papers/quantum-observable-universe/blocks/rem-bring-embeddable-knots"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
+  "text": "hq-bi-filtration-axes-grid.md",
+  "provenance": "authored"
+}

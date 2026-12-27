@@ -12,7 +12,7 @@ Let $y$ be a diagonal charge with $\sum_i y_i = 0$ and $y_S = \sum_{i \in S} y_i
 
 With $y = Q(\alpha) = T_3 + \alpha Y_0$, the even part is
 $1 \oplus \Lambda^2 5 \oplus \bar 5$: one generation and a singlet, the $\mathrm{Spin}(10)$
-spinor of \cite{baez-huerta2010}. The odd part is its charge conjugate.
+spinor of \cite{baez-huerta2010}. The odd part carries the opposite charges (item 2).
 
 **Proof.** Items 1 and 2 (the bijection) are finite checks over the $32$ subsets. For the
 charge, $y_S + y_{S^c} = \sum_i y_i = 0$. Item 3 follows from item 2 and the odd-part
@@ -26,3 +26,21 @@ wedge, which is the Fermi channel of
 [the Hecke sign-channel proposition](hecke-sign-channel-is-fermi.md). The $\mathbb{Z}/2$
 grading by strand count is free. Two things are still inputs: that strands are odd, and the
 sign that takes the even part (rather than the odd part) as matter.
+
+The singlet $\Lambda^0$ is the right-handed neutrino $\nu^c$. A charge that the Yukawa couplings and the
+$\mathrm{SU}(2)$ anomaly vertex preserve, equal on all generations, is a constant plus a sum over the
+strands of $S$, and the pair $\nu^c \nu^c$ carries the inverse of the charge of the determinant
+$\Lambda^2 V \otimes \Lambda^3 C$. A Majorana mass term for $\nu^c$ is allowed under one premise: the joint
+volume form of :refterm[N34]{#named-choice-n34} holds for the strands with every charge that the couplings
+preserve. In a universe with $\mathrm{id}_{\mathbf 1} \neq 0$ the form is a nonzero morphism from the determinant to
+$\mathbf 1$, so it holds for charged strands exactly when the determinant is neutral, and that is exactly when the
+pair is neutral. The size of the mass is not determined.
+
+The premise is a reading of N34 and is not proved here. For integer charges the form leaves exactly the multiples
+of hypercharge. The couplings also preserve $B - L$, which is nonzero on the determinant, so $B - L$ breaks the
+form. If $B - L$ were exact instead, it would forbid the pair and the neutrino would be Dirac.
+
+This agrees with the reading in which the antiparticle dualises the weights $(T_3, B, Y)$ and keeps the
+strand label, so that $\nu^c$, with all weights zero, is its own antiparticle. The complement
+$S \mapsto S^c$ also negates every charge that the couplings preserve, but it changes the parity of the strand count, so
+it is not the antiparticle map.

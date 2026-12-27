@@ -153,7 +153,13 @@ theorem jonesWeightD_eq_ocneanuWeight {q : R} (hq : q ≠ 0) (hq21 : q ^ 2 + 1 �
     (h1 : q ^ 2 ≠ 1) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : R) ^ i ≠ 1) {a b : ℕ} (h : b ≤ a) :
     jonesWeightD q a b =
       QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (QOU.SchurWeyl.twoRow a b h) := by
-  rw [QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y q hq hq21 h1 hgen h]
-  rfl
+  have hgen' : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : R) ^ i) := fun i hi =>
+    isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (Ne.symm (hgen i hi)))
+  have e := QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y q (isUnit_iff_ne_zero.mpr hq)
+    (isUnit_iff_ne_zero.mpr hq21) (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr h1)) hgen' h
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv] at e
+  rw [e]
+  simp only [jonesWeightD, QOU.Mass.TwoRowBratteliWeights.y, Ring.inverse_eq_inv',
+    div_eq_mul_inv]
 
 end QOU.BraidsAndKnots

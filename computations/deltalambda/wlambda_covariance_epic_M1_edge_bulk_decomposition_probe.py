@@ -28,7 +28,8 @@ scope-(a); NO float64; nothing wired; no c_k; L2 unchanged. Gap qou-k5r5 OPEN.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.mp.dps))
 TARGET = 8 / mp.pi ** 2
 
 

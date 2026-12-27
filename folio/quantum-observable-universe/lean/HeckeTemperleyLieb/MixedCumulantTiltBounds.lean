@@ -154,10 +154,10 @@ theorem field_centered_cumulant3_eq {ι K : Type*} [Field K]
         w i * (L i - Z₁ / Z₀) ^ 2 * (Ω i - W₀ / Z₀)
           = w i * (Z₀ * L i - Z₁) ^ 2 * (Z₀ * Ω i - W₀) / Z₀ ^ 3 := by
     intro i _
-    field_simp [hZ0]
+    linear_combination (-L i ^ 2 * Ω i * Z₀ ^ 2 * Z₀⁻¹ ^ 2 * w i - L i ^ 2 * Ω i * Z₀ * Z₀⁻¹ * w i - L i ^ 2 * Ω i * w i + L i ^ 2 * W₀ * Z₀ * Z₀⁻¹ ^ 2 * w i + L i ^ 2 * W₀ * Z₀⁻¹ * w i + 2 * L i * Ω i * Z₀ * Z₁ * Z₀⁻¹ ^ 2 * w i + 2 * L i * Ω i * Z₁ * Z₀⁻¹ * w i - 2 * L i * W₀ * Z₁ * Z₀⁻¹ ^ 2 * w i - Ω i * Z₁ ^ 2 * Z₀⁻¹ ^ 2 * w i) * mul_inv_cancel₀ hZ0
   rw [Finset.sum_congr rfl hterm, ← Finset.sum_div, hclear]
-  field_simp [hZ0]
-  rfl
+  show Z₀ * clearedCumulant3 Z₀ Z₁ Z₂ W₀ W₁ W₂ / Z₀ ^ 3 / Z₀ = _
+  rw [mul_div_assoc, mul_div_cancel_left₀ _ hZ0]
 
 /-! ## §2. Gaussian Linear-Quadratic Padé Cumulant Chain (`qou-4wl1` Rescope Core) -/
 
@@ -218,15 +218,13 @@ theorem gqf_pade_remainder_domination {K : Type*} [Field K] [LinearOrder K] [IsS
   have hden_ne : 1 + γ ≠ 0 := ne_of_gt hden
   have hrem_eq : g1 - gp0 = (-(α * σ)) * γ / (1 + γ) := by
     dsimp only [g1, gp0]
-    field_simp [hden_ne]
-    ring
+    linear_combination (α * σ) * mul_inv_cancel₀ hden_ne
   have hrem_pos : 0 < g1 - gp0 := by
     rw [hrem_eq]
     exact div_pos (mul_pos (neg_pos.mpr hmain) hγ) hden
   have hrem_lt : g1 - gp0 < -gp0 := by
     have hdiff : -gp0 - (g1 - gp0) = (-(α * σ)) / (1 + γ) := by
       dsimp only [g1, gp0]
-      field_simp [hden_ne]
       ring
     have hpos : 0 < -gp0 - (g1 - gp0) := by
       rw [hdiff]

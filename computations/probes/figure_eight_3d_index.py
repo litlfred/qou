@@ -183,7 +183,10 @@ def main() -> int:
     wb.add_assertion("index_is_power_series", computed=float(neg_ok),
                      expected=1.0, tolerance=0.5,
                      source="no negative q-powers (1-efficient, Cor 10.21)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact formal q-series coefficients of the GGM 3D-index of the figure-eight knot; no numeric q0 evaluation",
+    })
 
     print(f"\n  RESULT: {'ALL OK — 3D-index validated' if all_ok and neg_ok else 'CHECK'}")
     return 0 if (all_ok and neg_ok) else 1

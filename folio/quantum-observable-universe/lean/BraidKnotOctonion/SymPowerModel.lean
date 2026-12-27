@@ -255,28 +255,39 @@ theorem word_ind (j : ℕ) : (wordRep R n).word (ind R n 0) (List.replicate j 0)
 
 section Char0
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
 
 variable (K) in
 /-- The symmetriser. -/
 noncomputable def symm (n : ℕ) : Module.End K (Tensor K 2 n) :=
-  ((n.factorial : ℕ) : K)⁻¹ • ∑ π : Equiv.Perm (Fin n), permE K 2 π
+  Ring.inverse ((n.factorial : ℕ) : K) • ∑ π : Equiv.Perm (Fin n), permE K 2 π
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem permE_mul_symm (π : Equiv.Perm (Fin n)) : permE K 2 π * symm K n = symm K n := by
   rw [symm, mul_smul_comm, Finset.mul_sum]
   exact congrArg _ (Fintype.sum_equiv (Equiv.mulLeft π) _ _ fun τ => rfl)
 
-theorem fact_ne (n : ℕ) : ((n.factorial : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.2 n.factorial_ne_zero
+omit [CommRing K] in
+/-- In a `ℚ`-algebra every natural number is a unit. -/
+theorem natCast_isUnit {K : Type*} [CommRing K] [Algebra ℚ K] (k : ℕ) (hk : k ≠ 0) :
+    IsUnit ((k : ℕ) : K) := by
+  have h := (isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hk : ((k : ℕ) : ℚ) ≠ 0)).map
+    (algebraMap ℚ K)
+  rwa [map_natCast] at h
+
+theorem fact_unit (n : ℕ) : IsUnit ((n.factorial : ℕ) : K) :=
+  natCast_isUnit n.factorial n.factorial_ne_zero
+
+theorem fact_ne [Nontrivial K] (n : ℕ) : ((n.factorial : ℕ) : K) ≠ 0 := (fact_unit n).ne_zero
 
 theorem symm_mul_symm : symm K n * symm K n = symm K n := by
   conv_lhs => enter [1]; rw [symm]
   rw [smul_mul_assoc, Finset.sum_mul]
   simp only [permE_mul_symm]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul K, smul_smul,
-    inv_mul_cancel₀ (fact_ne n), one_smul]
+    Ring.inverse_mul_cancel _ (fact_unit n), one_smul]
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem symm_mem : symm K n ∈ Submodule.span K (Set.range (permE K 2 (n := n))) :=
   Submodule.smul_mem _ _ (Submodule.sum_mem _ fun π _ => Submodule.subset_span ⟨π, rfl⟩)
 
@@ -287,9 +298,9 @@ theorem symm_ind (j : ℕ) : symm K n (ind K n j) = ind K n j := by
   rw [symm, LinearMap.smul_apply, LinearMap.sum_apply]
   simp only [e]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, ← Nat.cast_smul_eq_nsmul K, smul_smul,
-    inv_mul_cancel₀ (fact_ne n), one_smul]
+    Ring.inverse_mul_cancel _ (fact_unit n), one_smul]
 
-theorem model_symm (n : ℕ) : Model n n (symm K n) where
+theorem model_symm [Nontrivial K] (n : ℕ) : Model n n (symm K n) where
   idem := symm_mul_symm
   mem := symm_mem
   stable := stable_range symm_mem
@@ -329,11 +340,11 @@ theorem model_symm (n : ℕ) : Model n n (symm K n) where
         obtain ⟨π, rfl⟩ := exists_perm_of_zc h
         obtain ⟨φ, rfl⟩ := hψ
         exact (congrFun (LinearMap.congr_fun (permE_mul_symm π) φ) c).symm
-      have e : (⟨ψ, hψ⟩ : LinearMap.range (symm K n)) = ∑ j ∈ Finset.range (n + 1), (ψ (w j) * ((j.factorial : ℕ) : K)⁻¹) •
+      have e : (⟨ψ, hψ⟩ : LinearMap.range (symm K n)) = ∑ j ∈ Finset.range (n + 1), (ψ (w j) * Ring.inverse ((j.factorial : ℕ) : K)) •
           ((wordRep K n).restrict (stable_range symm_mem)).word ⟨ind K n 0, ⟨_, symm_ind 0⟩⟩ (List.replicate j 0) := by
         refine Subtype.ext (funext fun c => ?_)
         rw [AddSubmonoidClass.coe_finset_sum, Finset.sum_apply, Finset.sum_eq_single (zc c)]
-        · rw [Submodule.coe_smul, QWt.word_restrict, word_ind, smul_smul, mul_assoc, inv_mul_cancel₀ (fact_ne _), mul_one,
+        · rw [Submodule.coe_smul, QWt.word_restrict, word_ind, smul_smul, mul_assoc, Ring.inverse_mul_cancel _ (fact_unit _), mul_one,
             Pi.smul_apply, ind, if_pos rfl, smul_eq_mul, mul_one]
           exact hsym _ _ (hw _ (hle c)).symm
         · intro j _ hj
@@ -347,32 +358,34 @@ theorem model_symm (n : ℕ) : Model n n (symm K n) where
 variable (K) in
 /-- The antisymmetriser of two factors. -/
 noncomputable def alt : Module.End K (Tensor K 2 2) :=
-  (2 : K)⁻¹ • (permE K 2 1 - permE K 2 (Equiv.swap 0 1))
+  Ring.inverse (2 : K) • (permE K 2 1 - permE K 2 (Equiv.swap 0 1))
 
 /-- `e₁ ⊗ e₀ − e₀ ⊗ e₁`. -/
 def altv (K : Type*) [CommRing K] : Tensor K 2 2 := fun c => if c 0 = c 1 then 0 else if c 0 = 1 then 1 else -1
 
-omit [CharZero K] in
-theorem alt_apply (ψ : Tensor K 2 2) : alt K ψ = (2⁻¹ * (ψ ![1, 0] - ψ ![0, 1])) • altv K := funext fun c => by
+omit [Algebra ℚ K] in
+theorem alt_apply (ψ : Tensor K 2 2) :
+    alt K ψ = (Ring.inverse 2 * (ψ ![1, 0] - ψ ![0, 1])) • altv K := funext fun c => by
   have h : ∃ u v, c = ![u, v] := ⟨c 0, c 1, funext fun i => by fin_cases i <;> rfl⟩
   obtain ⟨u, v, rfl⟩ := h
   have hs : ![u, v] ∘ Equiv.swap (0 : Fin 2) 1 = ![v, u] := funext fun i => by fin_cases i <;> rfl
-  change (2 : K)⁻¹ * (ψ ![u, v] - ψ (![u, v] ∘ Equiv.swap (0 : Fin 2) 1)) = _
+  change Ring.inverse (2 : K) * (ψ ![u, v] - ψ (![u, v] ∘ Equiv.swap (0 : Fin 2) 1)) = _
   rw [hs, Pi.smul_apply, smul_eq_mul, mul_assoc]
-  refine congrArg ((2 : K)⁻¹ * ·) ?_
+  refine congrArg (Ring.inverse (2 : K) * ·) ?_
   fin_cases u <;> fin_cases v <;> simp [altv]
 
 theorem alt_altv : alt K (altv K) = altv K := by
   rw [alt_apply]
-  have : (2⁻¹ * (altv K ![1, 0] - altv K ![0, 1]) : K) = 1 := by
-    simp [altv]; rw [one_add_one_eq_two]; exact inv_mul_cancel₀ two_ne_zero
+  have : (Ring.inverse 2 * (altv K ![1, 0] - altv K ![0, 1]) : K) = 1 := by
+    simp [altv]; rw [one_add_one_eq_two]
+    exact_mod_cast Ring.inverse_mul_cancel _ (natCast_isUnit (K := K) 2 two_ne_zero)
   rw [this, one_smul]
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem alt_mem : alt K ∈ Submodule.span K (Set.range (permE K 2 (n := 2))) :=
   Submodule.smul_mem _ _ (Submodule.sub_mem _ (Submodule.subset_span ⟨_, rfl⟩) (Submodule.subset_span ⟨_, rfl⟩))
 
-theorem model_alt : Model 2 0 (alt K) where
+theorem model_alt [Nontrivial K] : Model 2 0 (alt K) where
   idem := LinearMap.ext fun ψ => by
     rw [Module.End.mul_apply, congrArg (alt K) (alt_apply ψ), map_smul, alt_altv, ← alt_apply]
   mem := alt_mem
@@ -395,13 +408,13 @@ theorem model_alt : Model 2 0 (alt K) where
       fin_cases u <;> fin_cases v <;> simp
     · refine eq_top_iff.2 fun ⟨ψ, hψ⟩ _ => ?_
       obtain ⟨φ, rfl⟩ := hψ
-      have e : (⟨alt K φ, ⟨φ, rfl⟩⟩ : LinearMap.range (alt K)) = (2⁻¹ * (φ ![1, 0] - φ ![0, 1])) •
+      have e : (⟨alt K φ, ⟨φ, rfl⟩⟩ : LinearMap.range (alt K)) = (Ring.inverse 2 * (φ ![1, 0] - φ ![0, 1])) •
           ((wordRep K 2).restrict (stable_range alt_mem)).word ⟨altv K, ⟨_, alt_altv⟩⟩ [] := Subtype.ext (alt_apply φ)
       rw [e]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
 
 /-- **Every simple module is cut out of a tensor power of `K²` by a combination of permutations.** -/
-theorem exists_model (lam : ℕ) : ∃ (r : ℕ) (y : Module.End K (Tensor K 2 (r + 1))), Model (r + 1) lam y := by
+theorem exists_model [Nontrivial K] (lam : ℕ) : ∃ (r : ℕ) (y : Module.End K (Tensor K 2 (r + 1))), Model (r + 1) lam y := by
   rcases lam with _ | r
   · exact ⟨1, _, model_alt⟩
   · exact ⟨r, _, model_symm (r + 1)⟩

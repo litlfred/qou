@@ -53,16 +53,16 @@ for _p in (_ROOT / "computations", _ROOT / "computations" / "substrate"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+from _precision import set_compute_dps                # noqa: E402
+set_compute_dps()
 from mpmath import mp, mpf, nstr                      # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP                # noqa: E402
 import pyhecke_native as ph                           # noqa: E402
 from witness_base import WitnessBuilder               # noqa: E402
 
 DPS = 50
-mp.dps = DPS
 MU, EL = (3, 2), (3, 1, 1)
 BORROMEAN = [(-1, 1), (1, 2)] * 3      # beta = (sigma_1^-1 sigma_2)^3
-PPB = mpf("210e-9")
 
 
 def q_int(k, q):
@@ -98,23 +98,32 @@ def W(lam, q):
 
 
 def chi(lam, q):
-    return mp.mpmathify(ph.chi_lambda_braid_mpfr(list(lam), BORROMEAN, str(q), DPS))
+    work_dps = max(DPS, mp.dps)
+    with mp.workdps(work_dps):
+        return mp.mpmathify(ph.chi_lambda_braid_mpfr(list(lam), BORROMEAN, nstr(q, work_dps), work_dps))
 
 
 def shift(q):
     """(T_mu, T_e, delta) with the W_lambda weighting."""
-    tm, te = W(list(MU), q) * chi(MU, q), W(list(EL), q) * chi(EL, q)
-    return tm, te, tm - te
+    with mp.workdps(max(DPS, mp.dps)):
+        tm, te = W(list(MU), q) * chi(MU, q), W(list(EL), q) * chi(EL, q)
+        return tm, te, tm - te
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.dps)):
+        return _run_main()
+
+
+def _run_main() -> int:
+    PPB = mpf("210e-9")
     q = Q_MP
     w = WitnessBuilder("keystone-wlambda-vs-ylambda-projected-shift", engine="python")
 
     print("=" * 78)
     print("Keystone muon/electron projected shift: W_lambda vs y_lambda")
     print("=" * 78)
-    print(f"q_0 = {q}   dps = {DPS}\n")
+    print(f"q_0 = {q}   dps = {mp.dps}\n")
 
     # --- the two weight families, side by side --------------------------------
     from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric as Y

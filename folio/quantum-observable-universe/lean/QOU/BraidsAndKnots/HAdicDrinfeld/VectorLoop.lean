@@ -75,23 +75,6 @@ theorem isMiddle_unique {a b : k} (ha : IsMiddle t N c Φ a) (hb : IsMiddle t N 
   rw [map_mul, liftEnd_cupS, liftEnd_cupS]
   exact h
 
-/-- `Φ(c y, 0) = 1` and `Φ(0, c y) = 1`. -/
-theorem eval_axis {A : Type*} [Ring A] [Algebra k A] [Algebra ℚ A] {M : ℕ}
-    {E : FreeAlgebra ℚ (Fin 2)} (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0) (y : A) :
-    eval (c • y) 0 Φ = 1 ∧ eval 0 (c • y) Φ = 1 := by
-  let f := (Polynomial.aeval (R := k) y).toRingHom.toRatAlgHom
-  have hC : (Polynomial.C c) ^ M = 0 := by rw [← map_pow, hc, map_zero]
-  have hS := multiples_wordsVanish (K := Polynomial k) hC
-  have hx : Polynomial.C c * Polynomial.X ∈
-    (multiples (Polynomial k) (Polynomial.C c)).toAddSubgroup := ⟨Polynomial.X, rfl⟩
-  have hf : f (Polynomial.C c * Polynomial.X) = c • y := by
-    change Polynomial.aeval y (Polynomial.C c * Polynomial.X) = _
-    rw [map_mul, Polynomial.aeval_C, Polynomial.aeval_X, Algebra.smul_def]
-  have h1 := congrArg f (formal_commute hΦ hS hx (zero_mem _) (Commute.zero_right _))
-  have h2 := congrArg f (formal_commute hΦ hS (zero_mem _) hx (Commute.zero_left _))
-  rw [map_eval, hf, map_zero, map_one] at h1 h2
-  exact ⟨h1, h2⟩
-
 /-- On the last two strands the cup and cap are not deformed. -/
 theorem vCap_last {M : ℕ} {E : FreeAlgebra ℚ (Fin 2)} (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0) :
     vCap t N c Φ 1 1 = cupS k t N 1 0 := by
@@ -117,47 +100,6 @@ theorem eq_zero_of_smul_cup {a : k} (h : a • cupS k t N 1 0 = 0) : a = 0 := by
   have h0 : cupS ℚ t N 1 0 ≠ 0 := fun h0 =>
     cupS_mul_ne_zero (n := 1) t ht hN one_lt_two (by rw [h0, zero_mul])
   exact eq_zero_of_smul_lift N h0 (by rwa [liftEnd_cupS])
-
-omit [Algebra ℚ k] in
-/-- The skein relation fixes `z r δ`. -/
-theorem skein_loop {A : Type*} [Ring A] [Algebra k A] {m : ℕ} {z r r' δ : k} {t e : Fin m → A}
-    (H : IsBMWRep m z r r' δ t e) (i : Fin m) : (z * r * δ - (1 + z * r - r * r)) • e i = 0 := by
-  have h1 : t i * t i * e i = (r * r) • e i := by
-    rw [mul_assoc, H.te, mul_smul_comm, H.te, smul_smul]
-  have h2 : t i * t i * e i = (1 + z * r - z * r * δ) • e i := by
-    rw [H.skein, sub_mul, add_mul, one_mul, smul_mul_assoc, smul_mul_assoc, H.te, H.ee, smul_smul,
-      smul_smul, sub_smul, add_smul, one_smul]
-  have h3 := h1.symm.trans h2
-  have h4 : z * r * δ - (1 + z * r - r * r) = r * r - (1 + z * r - z * r * δ) := by ring
-  rw [h4, sub_smul, h3, sub_self]
-
-/-- `q − q⁻¹` is a unit times `h` in `ℚ[h]/(h^m)`. -/
-theorem exists_unit_z {m : ℕ} (hm : m ≠ 0) {E : FreeAlgebra ℚ (Fin 2)}
-    (hl : (eval (Polynomial.X : Polynomial ℚ) 0 E).coeff 1 ≠ 0) :
-    ∃ u : Trunc m, IsUnit u ∧
-      eval (Trunc.h m) 0 E - eval (-Trunc.h m) 0 E = Trunc.h m * u := by
-  let p : Polynomial ℚ := eval Polynomial.X 0 E
-  let q : Polynomial ℚ := p.comp (Polynomial.C (-1) * Polynomial.X)
-  let π := AdjoinRoot.mkₐ (R := ℚ) (Polynomial.X ^ m : Polynomial ℚ)
-  have h1 : eval (Trunc.h m) 0 E = π p := by
-    rw [map_eval, map_zero]; rfl
-  have h2 : eval (-Trunc.h m) 0 E = π q := by
-    have e : q = Polynomial.aeval (Polynomial.C (-1) * Polynomial.X : Polynomial ℚ) p := rfl
-    rw [e, map_eval, Polynomial.aeval_X, map_zero, map_eval, map_zero, map_mul,
-      show (Polynomial.C (-1) : Polynomial ℚ) = -1 by simp, map_neg, map_one, neg_one_mul]
-    rfl
-  have h3 (n) : (p - q).coeff n = p.coeff n - p.coeff n * (-1) ^ n := by
-    rw [Polynomial.coeff_sub, Polynomial.comp_C_mul_X_coeff]
-  obtain ⟨g, hg⟩ := Polynomial.X_dvd_iff.mpr ((h3 0).trans (by simp))
-  refine ⟨π g, Trunc.isUnit_of_res hm ?_, ?_⟩
-  · change Trunc.res hm (AdjoinRoot.mk _ g) ≠ 0
-    rw [Trunc.res_mk]
-    have h4 := h3 1
-    rw [hg, show (1 : ℕ) = 0 + 1 from rfl, Polynomial.coeff_X_mul] at h4
-    rw [h4]
-    intro h5
-    exact hl (by rw [zero_add] at h5; change p.coeff 1 = 0; linarith)
-  · rw [h1, h2, ← map_sub, hg, map_mul]; rfl
 
 include ht hN in
 /-- The loop value is `a'` times the undeformed one. -/

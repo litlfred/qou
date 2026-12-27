@@ -1,0 +1,292 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:48:52.357949+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+  "assertions": [
+    {
+      "name": "sympy_all_9_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "TopHelicityAndWBosonDecaysBridge (all 9 SymPy identities)"
+    },
+    {
+      "name": "top_helicity_born_goldstone_longitudinal_dominance",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "TopHelicityAndWBosonDecaysBridge.top_helicity_born_simplex_and_longitudinal_dominance"
+    },
+    {
+      "name": "top_helicity_finite_mb_kallen_chirality_product_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "TopHelicityAndWBosonDecaysBridge.top_helicity_finite_mb_kallen_chirality_identity"
+    },
+    {
+      "name": "fgkm_2001_analytic_nlo_qcd_sum_rule_100dps",
+      "computed": "0e-118",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Fischer-Groote-Korner-Mauser PRD 63, 031501 (2001) Eqs. (14)-(17)"
+    },
+    {
+      "name": "top_helicity_simplex_closure_all_arms_100dps",
+      "computed": "0e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "F_0 + F_L + F_R = 1 across Born, NLO, and NNLO+EW arms"
+    },
+    {
+      "name": "top_helicity_full_nnlo_ew_within_1sigma_atlas_13tev",
+      "computed": "0.921963334742",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "ATLAS 13 TeV Run-2 PLB 843 (2023) 137829"
+    },
+    {
+      "name": "qcd_4L_rk4_running_MW_and_mt_convergence",
+      "computed": "4.16212512831718233613631e-19",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-18",
+      "source": "4-loop QCD RK4 step-doubling 360 vs 720 at M_W and m_t"
+    },
+    {
+      "name": "w_boson_branching_simplex_and_qcd_shift_direction",
+      "computed": "0e-101",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "TopHelicityAndWBosonDecaysBridge.w_boson_branching_simplex_ckm_unitarity_and_qcd_shift"
+    },
+    {
+      "name": "w_boson_width_and_brs_within_1sigma_pdg2024",
+      "computed": "0.321166786300",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.0",
+      "source": "PDG 2024 Gamma_W, BR(W->lnu), BR(W->had)"
+    },
+    {
+      "name": "w_boson_nc1_excluded_over_95sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "TopHelicityAndWBosonDecaysBridge.w_boson_tree_level_color_discrimination_nc3_vs_nc1"
+    },
+    {
+      "name": "flint_110dps_vs_mpmath_105dps_crosscheck",
+      "computed": "3.7824308850760404475105e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Independent 110-dps FLINT arb vs 105-dps mpmath cross-check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "top-helicity-and-w-boson-decays-bridge",
+  "scriptFile": "top_helicity_and_w_boson_decays_probe.py",
+  "scriptHash": "bfa23131732e",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "precisionMetadata": {
+    "compute_dps": 105,
+    "output_dps": 85,
+    "guard_digits": 20,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/top_helicity_and_w_boson_decays_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/top_helicity_and_w_boson_decays_probe.py"
+  },
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "lean_module": "QOU.StandardModel.TopHelicityAndWBosonDecaysBridge",
+  "precision": {
+    "flint_dps": 120,
+    "mpmath_crosscheck_dps": 105,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_diff": "3.7824308850760404475105e-102",
+    "rk4_as_MW_conv": "1.99545416376595584626213e-22",
+    "rk4_as_mt_conv": "4.16212512831718233613631e-19",
+    "fgkm_nlo_sum_rule_res": "0e-118",
+    "elapsed_ms": 201
+  },
+  "sympy_stage_t2_defects": {
+    "kallen_chirality_product_defect": "0",
+    "finite_mb_total_weight_defect": "0",
+    "goldstone_dominance_defect": "0",
+    "helicity_difference_defect": "0",
+    "w_branching_simplex_defect": "0",
+    "w_had_qcd_shift_defect": "0",
+    "w_lep_qcd_shift_defect": "0",
+    "nc3_vs_nc1_had_defect": "0",
+    "nc3_vs_nc1_lep_defect": "0"
+  },
+  "upstream_qou_zero_fit_inputs_85dps": {
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "v_weak_sigma_neg1_GeV": "246.2196435993589877135803344008121051789854338084654364700596642800364481053126643429",
+    "G_F_GeV_inv2": "1.166378768165449885628306539236065163919796382496677638006352223419393997024011372472e-5",
+    "M_W_2L_GeV": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
+    "m_t_pole_GeV": "172.5135389188200000000000000000000000000000000000000000000000000000000000000000000000",
+    "x_MW_over_mt": "0.4651210154304513302496334374388414374574233298295054651655151228644944753738388560941",
+    "alpha_s_MZ": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "alpha_s_MW_4L": "0.1202490304286241130761987357292478138459401356329072869746921959653895954722911079522",
+    "alpha_s_mt_4L": "0.1075855064697118531605135345683879165525764458691128702351637909803506038311889960606",
+    "ckm_row1_2gen_V_ud2_plus_V_us2": "0.9999896939591764197338865335857727581476341514523692380339712725996680435863456529196"
+  },
+  "top_quark_w_helicity_arms_85dps": {
+    "ArmA1_Born_mb0": {
+      "F0": "0.6979949518512572955908010954322407653248074887615912337184866642537600225667706815885",
+      "FL": "0.3020050481487427044091989045677592346751925112384087662815133357462399774332293184115",
+      "FR": "0",
+      "simplex_residual": "0e-120"
+    },
+    "ArmA2_Born_mb_4p78GeV": {
+      "F0": "0.6973300850994354143442736321697709052315356867778333266199883798519637962934478391912",
+      "FL": "0.3022918094191834984094174816272303405513830507562782654173543792522696895564787091786",
+      "FR": "0.0003781054813810872463088862029987542170812624658884079626572408957665141500734516301537",
+      "dF0_mb": "-0.000664866751821881246527463",
+      "dFL_mb": "0.000286761270440794000218577",
+      "dFR_mb": "0.000378105481381087246308886",
+      "chirality_product_residual": "0e-103"
+    },
+    "ArmA3_Analytic_NLO_QCD_FGKM2001_mb0": {
+      "dG_tot_over_G0": "-0.08577713150693264342691546463931791994737562821396180350303079945584457579509877228881",
+      "dG_0_over_G0": "-0.06675306450232274789544425447378024918387152197635273593621174823754419188473551628398",
+      "dG_L_over_G0": "-0.01996329039805002632212719907132206265183870126336390835125011945992414818114585823533",
+      "dG_R_over_G0": "0.0009392233934401307906559889057843918883345950257548407844310682416237642707826022304940",
+      "F0": "0.6904682754101565312642064142144887785326246102769246613344372670477882553092689895825",
+      "FL": "0.3085043783859705856155400315463900774727344193208753402530114790897335541740406246478",
+      "FR": "0.001027346203872883120253554239121143994640970402199998412551253862478190516690385769699",
+      "dF0_nlo": "-0.00752667644110076432659468",
+      "dFL_nlo": "0.00649933023722788120634113",
+      "dFR_nlo": "0.00102734620387288312025355",
+      "fgkm_sum_rule_residual": "0e-118",
+      "F0_arb_rad": "3.92516200219476345e-119"
+    },
+    "ArmA4_Full_NNLO_QCD_mb_EW": {
+      "F0": "0.6886911525816274581262894056920454502633057665028857801293792174225527058916994171767",
+      "FL": "0.3097023299873179461252881934084456542922722578646535548774505691041209091681239862923",
+      "FR": "0.001606517431054595748422400899508895444421975632460664993170213473326384940176596531032",
+      "simplex_residual": "0e-118",
+      "pull_F0_ATLAS_CMS_comb_sigma": "-0.307774815598",
+      "pull_FL_ATLAS_CMS_comb_sigma": "-0.481606364789",
+      "pull_FR_ATLAS_CMS_comb_sigma": "1.37235963301",
+      "pull_F0_ATLAS_13TeV_sigma": "0.312743505442",
+      "pull_FL_ATLAS_13TeV_sigma": "-0.921963334742",
+      "pull_FR_ATLAS_13TeV_sigma": "0.257608387932"
+    }
+  },
+  "w_boson_decay_widths_and_brs_85dps": {
+    "R_QCD_4L_MW": "1.039453467513812912428203707279405575280406707975282743097649737146989361033226491173",
+    "Gamma_l_born_GeV": "0.2260429285271751948929189873376287040979642797086705669215161345719418440000282562233",
+    "ArmB1_Pure_4L_QCD": {
+      "Gamma_W_GeV": "2.087895420768820997607918040972619785926989819999286615665618198160857040260250516145",
+      "BR_l_pct": "10.82635300018714154525639223712024735923971715622823159547500083435731429342823551741",
+      "BR_had_pct": "67.52094099943857536423082328863925792228084853131530521357499749692805711971529344777"
+    },
+    "ArmB2_Full_4L_QCD_plus_1L_EW": {
+      "Gamma_l_MeV": "225.2517782773300817107937708819470036336214047296902199372908281009400475460281573265",
+      "Gamma_had_GeV": "1.403281708665433854029686937996518898734384734761257850292524873390584363322168985037",
+      "Gamma_W_GeV": "2.079037043497424099162068250642359909635248948950328510104397357693404505960253457016",
+      "BR_l_pct": "10.83442832256630572348625259727161530448701222057517179976158308592394974595195182679",
+      "BR_had_pct": "67.49671503230108282954124220818515408653896333827448460071525074222815076214414451964",
+      "simplex_residual": "0e-101",
+      "pull_Gamma_W_PDG_sigma": "-0.141975154823",
+      "pull_BR_l_PDG_sigma": "-0.284129749263",
+      "pull_BR_had_PDG_sigma": "0.321166786300"
+    },
+    "Counterfactual_Nc1": {
+      "Gamma_W_GeV": "1.143515904387134863142276958644680643812325792442823276576047442099681597078807466992",
+      "BR_l_pct": "19.69817624863323055707347716235368201220061364265665059942227516102037358815088940887",
+      "BR_had_pct": "40.90547125410030832877956851293895396339815907203004820173317451693887923554733177338",
+      "pull_BR_l_PDG_sigma": "98.2019583181",
+      "pull_BR_had_PDG_sigma": "-98.1649212811"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "PDG 2024 (PRD 110, 030001); ATLAS+CMS 8 TeV Combination (JHEP 08 (2020) 051, CMS-TOP-19-004); ATLAS 13 TeV Run-2 (PLB 843 (2023) 137829, arXiv:2209.14903); Czarnecki-Korner-Piclum NNLO SM (PRD 81 (2010) 111503, arXiv:1005.2625)",
+    "m_p_GeV": "0.93827208943",
+    "M_Z_GeV": "91.1876",
+    "m_b_pole_GeV": "4.78",
+    "F0_ATLAS_CMS_comb": {
+      "val": "0.693",
+      "unc": "0.014"
+    },
+    "FL_ATLAS_CMS_comb": {
+      "val": "0.315",
+      "unc": "0.011"
+    },
+    "FR_ATLAS_CMS_comb": {
+      "val": "-0.008",
+      "unc": "0.007"
+    },
+    "F0_ATLAS_13TeV": {
+      "val": "0.684",
+      "unc": "0.015"
+    },
+    "FL_ATLAS_13TeV": {
+      "val": "0.318",
+      "unc": "0.009"
+    },
+    "FR_ATLAS_13TeV": {
+      "val": "-0.002",
+      "unc": "0.014"
+    },
+    "F0_CKP2010_NNLO_SM": {
+      "val": "0.687",
+      "unc": "0.005"
+    },
+    "FL_CKP2010_NNLO_SM": {
+      "val": "0.311",
+      "unc": "0.005"
+    },
+    "FR_CKP2010_NNLO_SM": {
+      "val": "0.0017",
+      "unc": "0.0001"
+    },
+    "Gamma_W_PDG_GeV": {
+      "val": "2.085",
+      "unc": "0.042"
+    },
+    "Gamma_W_lnu_PDG_MeV": {
+      "val": "226.4",
+      "unc": "4.6"
+    },
+    "BR_W_lnu_PDG_pct": {
+      "val": "10.86",
+      "unc": "0.09"
+    },
+    "BR_W_had_PDG_pct": {
+      "val": "67.41",
+      "unc": "0.27"
+    },
+    "note": "All experimental & reference values are strictly isolated for post-hoc comparison; zero fitted parameters."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

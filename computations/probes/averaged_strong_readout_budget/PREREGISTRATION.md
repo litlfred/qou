@@ -343,3 +343,64 @@ Diagnostic only, not scored: reading D (5.867 MeV, the other corpus reading). Th
 is the one the corpus already used; this choice is made before seeing any result.
 Caveat: the tensor term and the central cells are treated as additive; no cell weight is known to contain a
 tensor piece, but that is a reading, not a proof. Scope (a). Nothing is wired.
+
+## Preregistration 2026-12-25, FCC site-sum Coulomb rerun of Addendum 7 (written and committed before the rerun)
+
+Why: PR #12890 moved the production `coulomb_energy_mev(Z, A)` (A >= 5) to the FCC site sum
+(docs/audits/2026-12-07-coulomb-production-site-sum.md). `coulomb_shape_probe.py` calls it live but reads B and
+the shell term from witnesses computed with the old ball Coulomb, so a plain rerun is inconsistent: E_C moves
+(e.g. 160Ho 404.01 -> 561.03 MeV) while dB does not, and the shell control becomes B_old - (S - E_C_new). The
+Addendum 7 text and result are not rewritten; they stand as the result on the old Coulomb.
+
+Known before this preregistration (stated so it can be discounted): the coordinator reported that the plain,
+inconsistent rerun gives E_C 404.01 -> 561.03 MeV for 160Ho, flips the condition "|r_C| exceeds |r_shell| by 0.02"
+to false, and leaves the verdict NOT SUPPORTED. No number of the consistent rerun defined below has been seen.
+
+Ground-state input (chosen now, not by outcome): the strong parts S do not depend on the Coulomb term (the swap
+ascent and the integer program maximise S alone), so they are reused exactly as committed:
+- arm G: S_gs_MeV from `ground-state-readout.witness.json`;
+- arm IP: S_best = max(S_swap_MeV, S_ip_exact_MeV) from `ground-state-exact-maximum.witness.json` as committed
+  (HiGHS 1.16.1, 300 s limit; where HiGHS stopped on the limit this is a lower bound, as before). The integer
+  program is NOT re-solved.
+Recomputed with the current production code, same formula as ground_state_readout.py / rescore_exact_maximum.py:
+E_C = coulomb_energy_mev(Z, A) (no shape argument), B = S - E_C + ShellTerm.delta_b(Z, N, S - E_C), shell = B - (S - E_C),
+dB = B_AME - B, B_AME from the committed ground-state-readout witness. Sample: the same 14 nuclides with A 151 to 300.
+Output: new witness `coulomb-shape-fcc.witness.json` from a new producer `coulomb_shape_fcc_probe.py`; the old
+producer and `coulomb-shape.witness.json` are left untouched.
+
+Reproduction check (structural, not numeric): valid iff (R1) for each of the 14, E_C equals `E_C_corpus_MeV` of
+`computations/mass-table-comprehensive.witness.json` at its 6 printed decimals (both on the FCC site sum), and
+(R2) the IP-arm S_best taken from the exact-maximum witness equals S_best_MeV of the committed
+`ground-state-exact-maximum-rescore.witness.json` for each of the 14 (the inputs are the committed ones). If either
+fails the run is void and reported as void.
+
+Test, per arm, unchanged from Addendum 7: Pearson r_C = r(dB, E_C), controls r_A, r_S = r(dB, A^(2/3)), r_sh =
+r(dB, shell). SUPPORTED iff r_C <= -0.9 AND |r_C| >= |r_ctl| + 0.02 for each control; otherwise NOT SUPPORTED with
+the failing conditions named. The least-squares slope of dB on E_C is reported as a diagnostic only. No condition
+or threshold is dropped. Scope (a) as before. Numerics: mpmath at the probe's compute precision (correlations are
+irrational; no value is claimed exact), no float64.
+
+## Preregistration 2026-12-26, deterministic node limit for the exact-maximum rerun (written and committed before the rerun)
+
+Why: Addenda 4 and 5 stop HiGHS after 300 s of wall time. How far a time limit gets depends on the machine,
+so a rerun of the committed `ground-state-exact-maximum.witness.json` (19 of 28 rows stopped on the time
+limit, `n_swap_optimal` 1) cannot reproduce it, and the witness lacks provenance fields. Owner card
+2026-12-26 22:02Z chose "Deterministic node limit" over a second 300 s run.
+
+The one change, fixed now: each nuclide's integer program stops on a branch-and-bound node limit instead of
+a time limit. HiGHS 1.16.1, `mip_max_nodes = 1757`, `threads = 1`, `random_seed = 0`, and no time limit.
+1757 is the node count HiGHS reached in 300 s on the largest of the 28 (Z = 114, N = 176), measured
+2026-12-26 in this container before this text was written. It was chosen to match the old budget at its
+hardest point. It was not chosen by any outcome: no binding error, S value or optimality verdict of a
+node-limited run has been seen. With one thread and a fixed seed the search is deterministic, so the same
+inputs give the same rows on any machine.
+
+Unchanged: the model, the 28 nuclides, the exact mpmath re-scoring of each arrangement, and the optimality
+test (IP value not above swap + 1e-9 MeV and dual bound not above swap + 1e-6 MeV). A row whose status is
+not Optimal stays a lower bound and is reported as one. All 28 rows are recomputed from a fresh checkpoint.
+The witness records `mip_max_nodes`, `threads` and `random_seed`, and still records `time_limit_s` (now null).
+
+Reported: per nuclide the new status, S_ip and dual bound beside the committed 300 s values, and
+`n_swap_optimal` old and new. Downstream witnesses that read this one (`ground-state-exact-maximum-rescore`,
+`coulomb-shape`, `coulomb-shape-fcc`) are NOT regenerated in this run; any value of theirs that would move
+is listed, and regenerating them is the owner's call.

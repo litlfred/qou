@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/quartet-weight-not-port-share",
+    "path": "folio/quantum-observable-universe/observations/quartet-weight-not-port-share"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "91a4042a4147",
+          "ts": "457cb989ac10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-main-health-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
+        "evidence": "Independent review of QOU.Nuclear.QuartetK4Share vs narrative statement and proof. Item 1 matches total_end_share_le (sum s <= 3*|V| by Finset.sum_fiberwise). Item 2 matches bulk_production_saturates (12*sb = 3), w4_bulk_end_sum (4*(9*sb+3*sq) = 15), and w4_breaks_bulk_budget (not (9*sb+3*sq <= 3)). Item 3 matches reallocation_gain_le (sum w*s <= 3*b), bulk_production_energy (4*(3*b-E) = 4*((1-w)*b)), and quartet_reallocation_lt_w4 (4*((1-w)*b) < w4 for b > 0, 2 < 5*w). Non-vacuous, no sorry or axiom."
+      }
+    ]
+  }
+}

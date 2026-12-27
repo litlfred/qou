@@ -5,14 +5,18 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 
 `folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.md`
 item 2 records hypercharge `Y` as **open**: the writhe map is falsified as a
-`Y` assignment (proton and neutron share `Y = +1` while their writhes
-differ), so a second crossing invariant independent of the writhe is
-required.  `flavor-charge-assignments.md` states two batteries a candidate
+`Y` assignment (proton and neutron share the strong hypercharge `Y_s = +1`,
+that is `Y = 1/2`, while their writhes differ), so a second crossing
+invariant independent of the writhe is required.  `flavor-charge-assignments.md` states two batteries a candidate
 must pass:
 
 * **B1** Gell-Mann--Nishijima on the nucleon doublet;
 * **B2** the first-generation spectrum, `Y` of `(u, d, e⁻, νₑ)` equal to
-  `{+1/3, +1/3, -1, -1}` left-handed and `{+4/3, -2/3, -2, 0}` right-handed.
+  `{+1/6, +1/6, -1/2, -1/2}` left-handed and `{+2/3, -1/3, -1, 0}` right-handed.
+
+Hypercharge is normalised by `Q = I₃ + Y` (PDG, owner card 2026-12-25); the
+strong Gell-Mann--Nishijima hypercharge of the eightfold-way chapter is
+`Y_s = 2Y` on these non-strange states.
 
 This file measures what those batteries *constrain*.  It proves nothing
 about any candidate invariant and derives no hypercharge; it is the
@@ -21,18 +25,10 @@ discipline" -- narrow the target before searching for an object to hit it.
 
 ## Division-free formulation
 
-Gell-Mann--Nishijima is usually written `Q = I₃ + Y/2`.  That form needs `2`
-to be invertible -- a hypothesis about the base ring with no physical
-content, and one that is easy to state too strongly (`CharZero` is far more
-than is needed; `2 ≠ 0` would be enough).  We avoid the question entirely by
-using the **cleared** form throughout:
-
-  `2Q = 2I₃ + Y`
-
-equivalent to the familiar form whenever `2 ≠ 0`, and better behaved when it
-is not.  Every result below then holds over an arbitrary `CommRing R` with
-**no characteristic hypothesis at all**: in the cleared form `Y` is
-*subtracted* out, never *divided* out.
+In the normalisation `Q = I₃ + Y` the charge relation needs no division, so
+every result below holds over an arbitrary `CommRing R` with **no
+characteristic hypothesis at all**: `Y` is *subtracted* out, never *divided*
+out.
 
 The physical charges are thirds and halves, so the concrete tables store
 **six times** each quantum number (`sixQ = 6Q`, and so on).  Every entry is
@@ -47,11 +43,11 @@ then an integer and the whole battery is integer arithmetic, closed by
   separate no two candidates, exactly the vacuity established for
   Gell-Mann--Okubo in `GellMannOkuboIdentity.lean`.
 * `lh_hypercharge_eq_baryon_sub_lepton` -- the left-handed half of B2 is
-  termwise `Y = B - L`.
+  termwise `2Y = B - L`.
 * `nucleon_hypercharge_eq_baryon_number` -- on the nucleon doublet `L = 0`,
-  so B1 is the `L = 0` restriction `Y = B`.
+  so B1 is the `L = 0` restriction `2Y = B`.
 
-**Honest scope (AGENTS.md anti-laundering).** `Y = B - L` on the left-handed
+**Honest scope (AGENTS.md anti-laundering).** `2Y = B - L` on the left-handed
 sector is a *standard Standard-Model identity*, not a QOU derivation, and
 nothing here derives `B`, `L`, or `Y` from the substrate.  The content is
 the **reduction**: B2 imposes one independent condition, not two, and B1 is
@@ -71,14 +67,10 @@ import Mathlib.Tactic.NormNum
 
 namespace QOU.StandardModel
 
-/-- The Gell-Mann--Nishijima relation in **cleared (division-free)** form,
-`2Q = 2I₃ + Y`.
-
-Equivalent to the familiar `Q = I₃ + Y/2` whenever `2` is invertible, but
-stated so that it makes sense -- and the results below hold -- over an
-arbitrary commutative ring, with no characteristic hypothesis. -/
+/-- The Gell-Mann--Nishijima charge relation in the normalisation `Q = I₃ + Y`,
+division-free over an arbitrary commutative ring. -/
 def GellMannNishijima {R : Type*} [CommRing R] (Q I₃ Y : R) : Prop :=
-  2 * Q = 2 * I₃ + Y
+  Q = I₃ + Y
 
 /-- **The right-handed battery is an identity, not a test.**
 
@@ -87,7 +79,7 @@ On a weak singlet (`I₃ = 0`) the Gell-Mann--Nishijima relation determines
 satisfy GMN against the *same* derived charge agree on every right-handed
 row: the right-handed half of B2 has no discriminating power.
 
-No characteristic hypothesis is needed -- in the cleared form `Y` is
+No characteristic hypothesis is needed -- in this form `Y` is
 subtracted out, never divided out. -/
 theorem hypercharge_determined_of_isospin_zero {R : Type*} [CommRing R]
     (Q Y₁ Y₂ : R)
@@ -97,10 +89,10 @@ theorem hypercharge_determined_of_isospin_zero {R : Type*} [CommRing R]
   unfold GellMannNishijima at h₁ h₂
   linear_combination h₂ - h₁
 
-/-- The right-handed hypercharge forced by GMN at `I₃ = 0` is `2Q`. -/
-theorem rh_hypercharge_eq_two_mul_charge {R : Type*} [CommRing R]
+/-- The right-handed hypercharge forced by GMN at `I₃ = 0` is `Q`. -/
+theorem rh_hypercharge_eq_charge {R : Type*} [CommRing R]
     (Q Y : R) (h : GellMannNishijima Q 0 Y) :
-    Y = 2 * Q := by
+    Y = Q := by
   unfold GellMannNishijima at h
   linear_combination -h
 
@@ -116,9 +108,9 @@ structure FermionCharges where
 
 namespace FermionCharges
 
-/-- Six times the hypercharge forced by GMN: from `2Q = 2I₃ + Y` we get
-`Y = 2Q - 2I₃`, hence `6Y = 2·(6Q) - 2·(6I₃)`. -/
-def sixHypercharge (f : FermionCharges) : ℤ := 2 * f.sixQ - 2 * f.sixI₃
+/-- Six times the hypercharge forced by GMN: from `Q = I₃ + Y` we get
+`Y = Q - I₃`, hence `6Y = 6Q - 6I₃`. -/
+def sixHypercharge (f : FermionCharges) : ℤ := f.sixQ - f.sixI₃
 
 /-- Six times the anomaly-free combination `B - L`. -/
 def sixBaryonMinusLepton (f : FermionCharges) : ℤ := f.sixB - f.sixL
@@ -148,21 +140,21 @@ def electronL : FermionCharges := ⟨-6, -3, 0, 6⟩
 
 /-- **The left-handed battery is exactly `B - L`.**
 
-For each of the four first-generation left-handed fermions, the hypercharge
-forced by Gell-Mann--Nishijima equals baryon number minus lepton number.
-Pure integer arithmetic in the `6×` normalisation. -/
+For each of the four first-generation left-handed fermions, twice the
+hypercharge forced by Gell-Mann--Nishijima equals baryon number minus lepton
+number. Pure integer arithmetic in the `6×` normalisation. -/
 theorem lh_hypercharge_eq_baryon_sub_lepton :
-    upL.sixHypercharge = upL.sixBaryonMinusLepton ∧
-    downL.sixHypercharge = downL.sixBaryonMinusLepton ∧
-    nuEL.sixHypercharge = nuEL.sixBaryonMinusLepton ∧
-    electronL.sixHypercharge = electronL.sixBaryonMinusLepton := by
+    2 * upL.sixHypercharge = upL.sixBaryonMinusLepton ∧
+    2 * downL.sixHypercharge = downL.sixBaryonMinusLepton ∧
+    2 * nuEL.sixHypercharge = nuEL.sixBaryonMinusLepton ∧
+    2 * electronL.sixHypercharge = electronL.sixBaryonMinusLepton := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
-/-- The B2-LH targets, in the `6×` normalisation: `6Y = {2, 2, -6, -6}`,
-i.e. `Y = {+1/3, +1/3, -1, -1}` for `(u, d, νₑ, e⁻)`. -/
+/-- The B2-LH targets, in the `6×` normalisation: `6Y = {1, 1, -3, -3}`,
+i.e. `Y = {+1/6, +1/6, -1/2, -1/2}` for `(u, d, νₑ, e⁻)`. -/
 theorem lh_hypercharge_values :
-    upL.sixHypercharge = 2 ∧ downL.sixHypercharge = 2 ∧
-    nuEL.sixHypercharge = -6 ∧ electronL.sixHypercharge = -6 := by
+    upL.sixHypercharge = 1 ∧ downL.sixHypercharge = 1 ∧
+    nuEL.sixHypercharge = -3 ∧ electronL.sixHypercharge = -3 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
 
 /-- Proton: `Q = 1`, `I₃ = 1/2`, `B = 1`, `L = 0`. -/
@@ -173,19 +165,20 @@ def neutron : FermionCharges := ⟨0, -3, 6, 0⟩
 
 /-- **B1 is the `L = 0` restriction of B2-LH.**
 
-On the nucleon doublet lepton number vanishes, so the GMN-forced hypercharge
-equals the baryon number -- and equals `+1` for *both* the proton and the
-neutron.  This is the same degeneracy the chapter records as falsifying the
-writhe map: `Y` does not separate `p` from `n`, while the writhe does. -/
+On the nucleon doublet lepton number vanishes, so twice the GMN-forced
+hypercharge equals the baryon number (`Y_s = 2Y = B = 1`) for *both* the
+proton and the neutron.  This is the same degeneracy the chapter records as
+falsifying the writhe map: `Y` does not separate `p` from `n`, while the
+writhe does. -/
 theorem nucleon_hypercharge_eq_baryon_number :
-    proton.sixHypercharge = proton.sixB ∧
-    neutron.sixHypercharge = neutron.sixB ∧
+    2 * proton.sixHypercharge = proton.sixB ∧
+    2 * neutron.sixHypercharge = neutron.sixB ∧
     proton.sixHypercharge = neutron.sixHypercharge := by
   refine ⟨?_, ?_, ?_⟩ <;> decide
 
-/-- The nucleon hypercharge is `+1` (i.e. `6Y = 6`) for both. -/
-theorem nucleon_hypercharge_eq_one :
-    proton.sixHypercharge = 6 ∧ neutron.sixHypercharge = 6 := by
+/-- The nucleon hypercharge is `Y = 1/2` (i.e. `6Y = 3`, strong `Y_s = 1`) for both. -/
+theorem nucleon_hypercharge_eq_half :
+    proton.sixHypercharge = 3 ∧ neutron.sixHypercharge = 3 := by
   refine ⟨?_, ?_⟩ <;> decide
 
 end QOU.StandardModel

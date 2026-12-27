@@ -12,6 +12,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import QOU.BringsSurface.BringMapChain
+import QOU.BringsSurface.ThetaArfCount
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 
 /-!
@@ -65,6 +66,9 @@ the four pre-Archimedean pillars of `W3-00`:
    - `bring_spin_and_verlinde_counts`: proves `evenSpinCount 4 = 2³(2⁴ + 1) = 136`,
      `oddSpinCount 4 = 2³(2⁴ - 1) = 120 = |S₅|`, `136 + 120 = 256 = 2⁸`, and integer `SU(2)_k`
      Verlinde dimensions `(16, 136, 800, 3611)` for `k = 1, 2, 3, 4` at `g = 4`.
+   - `spinCounts_eq_arf_counts`: for `g ≥ 1`, `evenSpinCount g` and `oddSpinCount g` are the numbers
+     of quadratic refinements of the standard symplectic form on `F₂^{2g}` with Arf invariant `0`
+     and `1` (`QOU.BringsSurface.ThetaArfCount`, product decomposition into `g` hyperbolic planes).
 
 -- Ref: [faddeev-kashaev-volkov2000] https://arxiv.org/abs/hep-th/0006156
 -- Ref: [kashaev1998] https://doi.org/10.1023/A:1007460128279
@@ -1154,6 +1158,17 @@ theorem bring_spin_and_verlinde_counts :
     verlindeSU2K4 4 = 3611 := by
   decide
 
+/-- **The spin counts are Arf-invariant counts.** For `g ≥ 1`, `evenSpinCount g` and `oddSpinCount g`
+are the numbers of quadratic refinements of the standard symplectic form on `F₂^{2g}` with Arf
+invariant `0` and `1` (`QOU.BringsSurface.ThetaArfCount`, by the product decomposition into `g`
+hyperbolic planes). At `g = 4` these are `136` and `120` refinements of the form on `F₂⁸`. -/
+theorem spinCounts_eq_arf_counts (g : ℕ) (hg : 1 ≤ g) :
+    Nat.card {q : ThetaArfCount.V g → ZMod 2 //
+        ThetaArfCount.IsRefinement q ∧ ThetaArfCount.arf q = 0} = evenSpinCount g ∧
+      Nat.card {q : ThetaArfCount.V g → ZMod 2 //
+        ThetaArfCount.IsRefinement q ∧ ThetaArfCount.arf q = 1} = oddSpinCount g :=
+  ThetaArfCount.card_arf_refinements_closed g hg
+
 end HitchinMilnorWoodAndVerlinde
 
 
@@ -1210,7 +1225,13 @@ theorem complexified_cartan_statement :
         (hitchinFuchsianDatum 4 (by decide)).eulerNumber = 6)
     ∧ ((goldmanEulerStrata 4).card = 13 ∧ (goldmanEvenStrata 4).card = 7 ∧
         (goldmanOddStrata 4).card = 6)
-    ∧ (evenSpinCount 4 = 136 ∧ oddSpinCount 4 = 120) := by
+    ∧ (evenSpinCount 4 = 136 ∧ oddSpinCount 4 = 120)
+    -- (4, theta count) the parity counts as Arf-invariant counts on `F₂^{2g}`
+    ∧ (∀ g : ℕ, 1 ≤ g →
+        Nat.card {q : ThetaArfCount.V g → ZMod 2 //
+            ThetaArfCount.IsRefinement q ∧ ThetaArfCount.arf q = 0} = evenSpinCount g ∧
+          Nat.card {q : ThetaArfCount.V g → ZMod 2 //
+            ThetaArfCount.IsRefinement q ∧ ThetaArfCount.arf q = 1} = oddSpinCount g) := by
   refine ⟨fun z w => ⟨cartanDiag_det z, cartanDiag_mul z w, cartanDiag_trace z,
       cartanAdjoint_root_scaling z⟩,
     fun L => L.polar_identities, no_vonDyck245_surjection_to_A5,
@@ -1221,7 +1242,7 @@ theorem complexified_cartan_statement :
     fun H => ⟨(algebraic_milnor_wood_splitHiggs H).1, (algebraic_milnor_wood_splitHiggs H).2.1⟩,
     ⟨bring_fuchsian_saturation_and_shatz_jump.1, bring_fuchsian_saturation_and_shatz_jump.2.1⟩,
     ⟨goldman_strata_partition_g4.1, goldman_strata_partition_g4.2.1,
-      goldman_strata_partition_g4.2.2.1⟩, ⟨by decide, by decide⟩⟩
+      goldman_strata_partition_g4.2.2.1⟩, ⟨by decide, by decide⟩, spinCounts_eq_arf_counts⟩
 
 end Statement
 

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-noncommutative-jet",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:noncommutative-jet",
+  "kind": "proposition",
+  "title": "The noncommutative first-order jet and square-zero skew-primitives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/rem-jet-comul-does-not-restrict"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-noncommutative-jet"
+  ],
+  "tags": [
+    "jet",
+    "square-zero-extension",
+    "skew-primitive",
+    "noncommutative"
+  ],
+  "leanRef": "qou:QOU.LiftingDescent.skewPrimitive_sq",
+  "text": "noncommutative-jet.md",
+  "provenance": "authored"
+}

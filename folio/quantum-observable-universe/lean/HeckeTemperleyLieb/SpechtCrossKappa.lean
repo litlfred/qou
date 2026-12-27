@@ -212,9 +212,9 @@ theorem kapL_polytabloid (μ : YoungDiagram) (t : Tableau μ) :
   conv_lhs => rw [← SpechtIrreducible.kapL_of_self (k := k) μ t]
   rw [kapL_kapL, SpechtIrreducible.kapL_of_self]
 
-/-- A polytabloid is never zero over a characteristic-zero field: its
+/-- A polytabloid is never zero over a commutative ring of characteristic zero: its
 self-pairing is `|C_t|`. -/
-theorem polytabloid_ne_zero {K : Type} [Field K] [CharZero K] (μ : YoungDiagram)
+theorem polytabloid_ne_zero {K : Type} [CommRing K] [CharZero K] (μ : YoungDiagram)
     (t : Tableau μ) : polytabloid (k := K) t ≠ 0 := by
   intro hzero
   have h := SpechtIrreducible.bilinM_polytabloid_self (k := K) μ t

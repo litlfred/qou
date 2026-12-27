@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:29:06.968422+00:00",
-  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "computedAt": "2026-12-24T12:04:04.250958+00:00",
+  "commitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
   "assertions": [
     {
       "name": "four_one_qzeilberger_bar_covariance_and_apoly_symbol_exact",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 241,
   "computation": "jet-galois-derivation-and-compute-gaps-probe",
   "scriptFile": "jet_galois_derivation_and_compute_gaps_probe.py",
-  "scriptHash": "c8bcce1214c8",
-  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "scriptHash": "643a22bec483",
+  "scriptCommitSha": "eaac2dba3fe499b6c3732a3bf3c021ae77b7b7c8",
   "precisionMetadata": {
     "compute_dps": 110,
     "output_dps": 60,
@@ -87,7 +87,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -122,7 +123,7 @@
         "L_13": "11993418836659202/438438825",
         "L_14": "255476966615283496744/837856594575"
       },
-      "cumulant_derivation_us": 737226,
+      "cumulant_derivation_us": 1516686,
       "N_1000": {
         "ln_JN_exact": "333.1534820159786117943718985247592905712166142381613032159083825391293918986467534501",
         "ln_JN_wkb_K11": "333.1534820159786117943718985213276065134795806578622598019904578644423346352763699652",
@@ -130,16 +131,16 @@
         "abs_err_K11": "0.000000000000000000000000003431684057737033580299043413917924674687057263370383484925399903508433611922046845490",
         "abs_err_K14": "2.833266498531973042546380908367847153176813370016960953756488611326197781068164929360e-32",
         "abs_err_odd7_only_diagnostic": "0.0000007310949029400448322894868758408099864290518681726241443782107496462447262749593620180",
-        "exact_sum_us": 85402,
-        "wkb_K11_us": 524,
-        "wkb_K14_us": 207
+        "exact_sum_us": 306663,
+        "wkb_K11_us": 463,
+        "wkb_K14_us": 214
       },
       "N_10000": {
         "ln_JN_exact": "3244.200385109263102019876671736076795990004371652132000542354595642741342771678489516",
         "ln_JN_wkb_K14": "3244.200385109263102019876671736076795990004371652104264379526135918563507029742826768",
         "abs_err_K14": "2.773616282845972417783574193566274771092596279241239172734067334477524802469135795370e-47",
-        "exact_sum_us": 788651,
-        "wkb_K14_us": 632
+        "exact_sum_us": 2317541,
+        "wkb_K14_us": 481
       }
     },
     "cyclic_faddeev_zeta4_bridge_check": {

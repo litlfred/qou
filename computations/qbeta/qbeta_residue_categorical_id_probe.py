@@ -314,7 +314,10 @@ def main() -> int:
         tolerance=0,
         source="Tiered structural test; default expectation is no clean closure",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Q_beta residue categorical identification at canonical proton anchor q_at(80)",
+    })
     print(f"\n  Witness: {out.name}")
     return 0
 

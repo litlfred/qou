@@ -25,11 +25,12 @@ Taking `Q = q²` and `c = q⁻¹` satisfies both identically: `q⁻² · q² = 1
 
 **So the parameter, not the generator, is what moves.**  One does not adjoin `√q` to the base ring
 and rescale `T`; one instantiates the Iwahori algebra at `Q = q²` — the corpus's `q` is already the
-square root of the Iwahori parameter — and rescales by `q⁻¹`, which is in the field whenever
-`q ≠ 0`.
+square root of the Iwahori parameter — and rescales by `q⁻¹`, which is in the ring whenever
+`q` is a unit.
 
 This matters for §7c: the "adjoin a square root" reading forces a base-ring extension (and, if done
-carelessly, `ℝ`).  Nothing here leaves a generic `[Field R]`.
+carelessly, `ℝ`).  Nothing here leaves a generic `[CommRing R]`,
+with `q⁻¹` written `Ring.inverse q`.
 
 ## Scale-invariance of the other two relations
 
@@ -48,43 +49,45 @@ whole convention half of the bridge (bean `qou-0o6j`); what it still needs from
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A]
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 
 /-- **The quadratic bridge.**  If `T` satisfies the Iwahori relation at `Q = q²`, then `q⁻¹ · T`
-satisfies the corpus relation at `q`.  No square root, no base-ring extension: `q ≠ 0` suffices.
+satisfies the corpus relation at `q`.  No square root, no base-ring extension: `q` a unit suffices.
 
 Stated with the scalar action `•` rather than `algebraMap … * …`: the two agree by
 `Algebra.smul_def` (see `hecke_of_iwahori_algebraMap`), and `•` is what `smul_smul` /
 `smul_mul_assoc` / `mul_smul_comm` are stated for, so the scalars move without fighting
 `algebraMap`'s centrality. -/
-theorem hecke_of_iwahori (q : R) (hq : q ≠ 0) (T : A)
+theorem hecke_of_iwahori (q : R) (hq : IsUnit q) (T : A)
     (hT : (T - (q * q) • (1 : A)) * (T + 1) = 0) :
-    (q⁻¹ • T) * (q⁻¹ • T) = (q - q⁻¹) • (q⁻¹ • T) + 1 := by
+    (Ring.inverse q • T) * (Ring.inverse q • T) = (q - Ring.inverse q) • (Ring.inverse q • T) + 1 := by
   have hTsq : T * T = (q * q) • T + (q * q) • (1 : A) - T := by
     have h : T * T + T - (q * q) • T - (q * q) • (1 : A) = 0 := by
       have := hT
       simp only [sub_mul, mul_add, mul_one, smul_mul_assoc, one_mul] at this
       linear_combination (norm := noncomm_ring) this
     linear_combination (norm := noncomm_ring) h
-  have hinv : q⁻¹ * q⁻¹ * (q * q) = 1 := by field_simp
-  have hmix : (q - q⁻¹) * q⁻¹ = 1 - q⁻¹ * q⁻¹ := by field_simp
-  calc (q⁻¹ • T) * (q⁻¹ • T)
-      = (q⁻¹ * q⁻¹) • (T * T) := by
+  have hinv : (Ring.inverse q) * Ring.inverse q * (q * q) = 1 := by
+    linear_combination (q * Ring.inverse q + 1) * Ring.mul_inverse_cancel q hq
+  have hmix : (q - Ring.inverse q) * Ring.inverse q = 1 - Ring.inverse q * Ring.inverse q := by
+    linear_combination Ring.mul_inverse_cancel q hq
+  calc (Ring.inverse q • T) * (Ring.inverse q • T)
+      = (Ring.inverse q * Ring.inverse q) • (T * T) := by
         rw [smul_mul_assoc, mul_smul_comm, smul_smul]
-    _ = (q⁻¹ * q⁻¹) • ((q * q) • T + (q * q) • (1 : A) - T) := by rw [hTsq]
-    _ = (q⁻¹ * q⁻¹ * (q * q)) • T + (q⁻¹ * q⁻¹ * (q * q)) • (1 : A)
-          - (q⁻¹ * q⁻¹) • T := by
+    _ = (Ring.inverse q * Ring.inverse q) • ((q * q) • T + (q * q) • (1 : A) - T) := by rw [hTsq]
+    _ = (Ring.inverse q * Ring.inverse q * (q * q)) • T + (Ring.inverse q * Ring.inverse q * (q * q)) • (1 : A)
+          - (Ring.inverse q * Ring.inverse q) • T := by
         rw [smul_sub, smul_add, smul_smul, smul_smul]
-    _ = T + 1 - (q⁻¹ * q⁻¹) • T := by rw [hinv, one_smul, one_smul]
-    _ = (1 - q⁻¹ * q⁻¹) • T + 1 := by rw [sub_smul, one_smul]; abel
-    _ = ((q - q⁻¹) * q⁻¹) • T + 1 := by rw [hmix]
+    _ = T + 1 - (Ring.inverse q * Ring.inverse q) • T := by rw [hinv, one_smul, one_smul]
+    _ = (1 - Ring.inverse q * Ring.inverse q) • T + 1 := by rw [sub_smul, one_smul]; abel
+    _ = ((q - Ring.inverse q) * Ring.inverse q) • T + 1 := by rw [hmix]
     _ = _ := by rw [smul_smul]
 
 /-- The same statement in `algebraMap` form — the shape `HeckeGeneratorsBelow.hecke` expects. -/
-theorem hecke_of_iwahori_algebraMap (q : R) (hq : q ≠ 0) (T : A)
+theorem hecke_of_iwahori_algebraMap (q : R) (hq : IsUnit q) (T : A)
     (hT : (T - algebraMap R A (q * q)) * (T + 1) = 0) :
-    (algebraMap R A q⁻¹ * T) * (algebraMap R A q⁻¹ * T)
-      = algebraMap R A (q - q⁻¹) * (algebraMap R A q⁻¹ * T) + 1 := by
+    (algebraMap R A (Ring.inverse q) * T) * (algebraMap R A (Ring.inverse q) * T)
+      = algebraMap R A (q - Ring.inverse q) * (algebraMap R A (Ring.inverse q) * T) + 1 := by
   have hT' : (T - (q * q) • (1 : A)) * (T + 1) = 0 := by
     rwa [Algebra.smul_def, mul_one]
   have := hecke_of_iwahori q hq T hT'
@@ -111,17 +114,17 @@ i.e. it is a `HeckeGeneratorsBelow R A q n`.
 This is the convention half of bean `qou-0o6j`.  It is stated against a hypothesised `T`-family
 rather than against `QOU.IwahoriHecke` because that construction does not yet impose the braid
 relations (bean `qou-ayyi` / `qou-phir`); the moment it does, this is the instance. -/
-def heckeGeneratorsBelow_of_iwahori {n : ℕ} (q : R) (hq : q ≠ 0) (T : ℕ → A)
+noncomputable def heckeGeneratorsBelow_of_iwahori {n : ℕ} (q : R) (hq : IsUnit q) (T : ℕ → A)
     (hquad : ∀ i, i + 1 < n → (T i - (q * q) • (1 : A)) * (T i + 1) = 0)
     (hbraid : ∀ i, i + 2 < n → T i * T (i + 1) * T i = T (i + 1) * T i * T (i + 1))
     (hfar : ∀ i j, i + 1 < j → j + 1 < n → T i * T j = T j * T i) :
     HeckeGeneratorsBelow R A q n where
-  σ := fun i => q⁻¹ • T i
+  σ := fun i => (Ring.inverse q) • T i
   hecke := fun i hi => by
     have := hecke_of_iwahori q hq (T i) (hquad i hi)
     simpa only [Algebra.smul_def, mul_one] using this
-  braid := fun i hi => braid_of_scaled q⁻¹ (T i) (T (i + 1)) (hbraid i hi)
-  far := fun i j hij hjn => far_of_scaled q⁻¹ (T i) (T j) (hfar i j hij hjn)
+  braid := fun i hi => braid_of_scaled (Ring.inverse q) (T i) (T (i + 1)) (hbraid i hi)
+  far := fun i j hij hjn => far_of_scaled (Ring.inverse q) (T i) (T j) (hfar i j hij hjn)
 
 /-- **The payoff, demonstrated.**  An Iwahori-normalised family at `Q = q²` inherits Jucys–Murphy
 commutativity with no further hypotheses — the arc's theorems reach it through the bridge.
@@ -129,7 +132,7 @@ commutativity with no further hypotheses — the arc's theorems reach it through
 `jmRawB_comm` is the arc's result; everything this needed from the Iwahori side is the three
 relations at `Q = q²`.  The same composition carries `jmProdB_eq_deltaPowB`, `IsJMWeightB` and the
 theta tie-in. -/
-theorem iwahori_jm_comm {n : ℕ} (q : R) (hq : q ≠ 0) (T : ℕ → A)
+theorem iwahori_jm_comm {n : ℕ} (q : R) (hq : IsUnit q) (T : ℕ → A)
     (hquad : ∀ i, i + 1 < n → (T i - (q * q) • (1 : A)) * (T i + 1) = 0)
     (hbraid : ∀ i, i + 2 < n → T i * T (i + 1) * T i = T (i + 1) * T i * T (i + 1))
     (hfar : ∀ i j, i + 1 < j → j + 1 < n → T i * T j = T j * T i)
@@ -159,21 +162,22 @@ instead of `q²`, would fail it. -/
 /-- **The inverse rescaling.**  If `S` satisfies the corpus relation at `q`, then `q·S` satisfies
 the Iwahori relation at `Q = q²`.
 
-No `q ≠ 0` needed, unlike `hecke_of_iwahori`: this direction multiplies by `q` rather than by
-`q⁻¹`, and the identity survives `q = 0` (where Lean's `q⁻¹ = 0` makes both sides collapse). -/
-theorem iwahori_of_hecke (q : R) (S : A)
-    (hS : S * S = (q - q⁻¹) • S + 1) :
+`q` is a unit here as in `hecke_of_iwahori`: a non-unit `q` has
+`Ring.inverse q = 0`, and the identity then needs `q·S = q³·S`. -/
+theorem iwahori_of_hecke (q : R) (hq : IsUnit q) (S : A)
+    (hS : S * S = (q - Ring.inverse q) • S + 1) :
     (q • S - (q * q) • (1 : A)) * (q • S + 1) = 0 := by
-  have hcoef : q * q * (q - q⁻¹) + q - q * q * q = 0 := by field_simp; ring
+  have hcoef : q * q * (q - Ring.inverse q) + q - q * q * q = 0 := by
+    linear_combination -q * Ring.mul_inverse_cancel q hq
   have expand : (q • S - (q * q) • (1 : A)) * (q • S + 1)
       = (q * q) • (S * S) + q • S - (q * q * q) • S - (q * q) • (1 : A) := by
     simp only [sub_mul, mul_add, mul_one, one_mul, smul_mul_assoc, mul_smul_comm]
     module
-  have collapse : (q * q) • ((q - q⁻¹) • S + 1) + q • S - (q * q * q) • S - (q * q) • (1 : A)
-      = (q * q * (q - q⁻¹) + q - q * q * q) • S := by module
+  have collapse : (q * q) • ((q - Ring.inverse q) • S + 1) + q • S - (q * q * q) • S - (q * q) • (1 : A)
+      = (q * q * (q - Ring.inverse q) + q - q * q * q) • S := by module
   rw [expand, hS, collapse, hcoef, zero_smul]
 
-variable {K : Type} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The explicit `2×2` seminormal generators in **Iwahori** normalisation: `T i = q · σ i`. -/
 noncomputable def stdTwoIw (q : K) : ℕ → Matrix (Fin 2) (Fin 2) K
@@ -183,15 +187,15 @@ noncomputable def stdTwoIw (q : K) : ℕ → Matrix (Fin 2) (Fin 2) K
 
 /-- They satisfy the Iwahori relations at `Q = q²`, so `heckeGeneratorsBelow_of_iwahori` applies —
 the bridge has a concrete `dim = 2` input, not merely a hypothesised one. -/
-noncomputable def stdTwoIw_isHeckeGeneratorsBelow (q : K) (hq : q ≠ 0) :
+noncomputable def stdTwoIw_isHeckeGeneratorsBelow (q : K) (hq : IsUnit q) :
     HeckeGeneratorsBelow K (Matrix (Fin 2) (Fin 2) K) q 3 :=
   heckeGeneratorsBelow_of_iwahori q hq (stdTwoIw q)
     (by
       intro i hi
       have hi2 : i < 2 := by omega
       interval_cases i
-      · exact iwahori_of_hecke q _ (stdTwo_hecke0 hq)
-      · exact iwahori_of_hecke q _ (stdTwo_hecke1 hq))
+      · exact iwahori_of_hecke q hq _ (stdTwo_hecke0 hq)
+      · exact iwahori_of_hecke q hq _ (stdTwo_hecke1 hq))
     (by
       intro i hi
       have hi1 : i < 1 := by omega
@@ -202,11 +206,11 @@ noncomputable def stdTwoIw_isHeckeGeneratorsBelow (q : K) (hq : q ≠ 0) :
 /-- **The round trip.**  Rescaling `σ ↦ q·σ` into Iwahori normalisation and back through the bridge
 returns `σ`.  This is what would break if the scaling were inverted, or if the bridge used `Q = q`
 rather than `Q = q²`. -/
-theorem stdTwoIw_roundTrip (q : K) (hq : q ≠ 0) :
+theorem stdTwoIw_roundTrip (q : K) (hq : IsUnit q) :
     (stdTwoIw_isHeckeGeneratorsBelow q hq).σ 0 = stdTwo0 q
       ∧ (stdTwoIw_isHeckeGeneratorsBelow q hq).σ 1 = stdTwo1 q := by
   constructor <;>
-    · show q⁻¹ • (stdTwoIw q _) = _
-      simp only [stdTwoIw, smul_smul, inv_mul_cancel₀ hq, one_smul]
+    · show (Ring.inverse q) • (stdTwoIw q _) = _
+      simp only [stdTwoIw, smul_smul, Ring.inverse_mul_cancel q hq, one_smul]
 
 end QOU.BraidKnot.Hecke

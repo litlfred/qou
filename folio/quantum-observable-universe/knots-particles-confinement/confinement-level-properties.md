@@ -8,4 +8,4 @@
 *A confined knot $K$ at $q$ is **deeply confined** at level $\ell$ if and only if $E_\ell(q) \ll E_{\ell+1}(q)$. In nuclear contexts, this corresponds to magic numbers $A \in \{2, 8, 20, 28, 50, 82, 126\}$. The :refterm[nucleus]{#stable-nucleus} sits at the bottom of an energy gap, far from the next LP-boundary. Its $k_{\max}(K, q)$ jumps to a higher value than its non-magic neighbors.*
 
 **Dependence on the braid.**
-*For $q$ nonzero and not a root of unity, the level of a closed braid depends on the braid only through its number of strands ([all braids on $n$ strands have the same level](#prop:confinement-level-all-braids)).*
+*Membership of a braid in the filtration depends only on its number of strands ([all braids on $n$ strands lie in the same levels](#prop:confinement-level-all-braids)); the level, read from the terms of the trace, depends on the braid through the blocks on which its trace is nonzero. It drops below the top index only where a weight $y_\lambda$ or a character value $\chi^\lambda(T_w)$ vanishes, as for the Jones trace, whose weights vanish on partitions with more than two rows.*

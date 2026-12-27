@@ -122,14 +122,24 @@ theorem eq_one_or_neg_one_of_offDiag_eq_zero (hq0 : q ≠ 0) (hq2 : QOU.SchurWey
     have hd1 : (1 : K) - A⁻¹ ≠ 0 := by
       intro h
       apply hA1
-      field_simp at h
-      linear_combination h
+      linear_combination A * h + mul_inv_cancel₀ hA0
     have hd2 : (1 : K) - A ≠ 0 := sub_ne_zero.mpr (Ne.symm hA1)
     have hd2' : A - (1 : K) ≠ 0 := sub_ne_zero.mpr hA1
     -- clear denominators and factor
     have key : (A - q ^ 2) * (A * q ^ 2 - 1) = 0 := by
-      field_simp at hzero
-      linear_combination -hzero
+      have e := mul_inv_cancel₀ hq0
+      have ea := mul_inv_cancel₀ hA0
+      have eu := mul_inv_cancel₀ hd1
+      have ev := mul_inv_cancel₀ hd2
+      simp only [div_eq_mul_inv] at hzero
+      generalize (1 - A⁻¹)⁻¹ = u at eu hzero
+      generalize (1 - A)⁻¹ = v at ev hzero
+      generalize A⁻¹ = a at ea eu hzero
+      generalize q⁻¹ = r at e hzero
+      have h' : (1 - a) * (1 - A) + (q - r) ^ 2 = 0 := by
+        linear_combination (1 - a) * (1 - A) * hzero - (q - r) ^ 2 * ((1 - A) * v * eu + ev)
+      linear_combination (-A * q ^ 2) * h' - q ^ 2 * (1 - A) * ea - 2 * A * (q ^ 2 - 1) * e
+        + A * (q * r - 1) * e
     rcases mul_eq_zero.mp key with h | h
     · left
       have : q ^ (2 * d) = q ^ (2 : ℤ) := by rw [← hAdef]; rw [zpow_two, ← pow_two]; linear_combination h

@@ -99,14 +99,12 @@ from codata_2022_source import (  # noqa: E402
     M_E_MEV, Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR,
 )
 
-set_compute_dps(60)
-mp.mp.dps = 60
-
 _ORD = os.path.join(ROOT, "computations", "qbeta",
                     "qbeta_option_e_order_dof_range_probe.py")
 _spec = importlib.util.spec_from_file_location("_ord", _ORD)
 _ord = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_ord)
+set_compute_dps(max(70, mp.mp.dps))
 
 Q0 = _ord.Q0
 H0 = _ord.H0
@@ -143,11 +141,123 @@ def reading_letters(kind: str, gens, hopf):
 
 
 def tr_values_over_orderings(letters):
+    from collections import Counter  # noqa: PLC0415
+
     keys = [(g, str(d)) for g, d in letters]
-    lookup = {(g, str(d)): (g, d) for g, d in letters}
+    n = len(keys)
+    counts = Counter(keys)
+    # Every reading has 11 letters (prime) with >1 distinct key, so every
+    # cyclic orbit has exact size n = 11. Because tr_{z_D} is a Markov trace
+    # (tr(AB) = tr(BA)), all n cyclic rotations share the exact same trace.
+    # Fix a rarest key at position 0 and keep canonical necklaces when its
+    # multiplicity exceeds 1.
+    rarest = min(counts, key=lambda k: (counts[k], k))
+    rarest_mult = counts[rarest]
+    rem = list(keys)
+    rem.remove(rarest)
+
+    try:
+        import flint  # noqa: PLC0415
+    except ImportError:
+        flint = None
+
+    if flint is not None:
+        arb = flint.arb
+        ctx = flint.ctx
+        prev_prec = ctx.prec
+        ctx.prec = max(256, mp.mp.dps * 4 + 32)
+        try:
+            dps_s = mp.mp.dps + 8
+            h0_a = arb(mp.nstr(H0, dps_s))
+            zd_a = arb(mp.nstr(ZD, dps_s))
+            zd2_a = zd_a * zd_a
+            zd5_a = zd_a * (h0_a * zd_a + 1)
+            lookup_a = {
+                (g, str(d)): (g, arb(mp.nstr(d * H0, dps_s)), h0_a + arb(mp.nstr(d * H0, dps_s)))
+                for g, d in letters
+            }
+
+            def _step(nf, gen, dh, d_ch):
+                a0, a1, a2, a3, a4, a5 = nf
+                if gen == 0:
+                    return (a0 * dh + a1, a0 + a1 * d_ch,
+                            a2 * dh + a3, a2 + a3 * d_ch,
+                            a4 * dh + a5, a4 + a5 * d_ch)
+                return (a0 * dh + a2, a1 * dh + a4,
+                        a0 + a2 * d_ch, a3 * dh + a5,
+                        a1 + a4 * d_ch, a3 + a5 * d_ch)
+
+            one_nf = (arb(1), arb(0), arb(0), arb(0), arb(0), arb(0))
+            g0, dh0, dch0 = lookup_a[rarest]
+            states = [None] * n
+            states[0] = _step(one_nf, g0, dh0, dch0)
+            prev = None
+            out = []
+            m = n - 1
+            for tail in multiset_permutations(rem):
+                if rarest_mult > 1:
+                    full = [rarest] + tail
+                    canon = True
+                    for idx in range(1, n):
+                        if full[idx] == rarest:
+                            if full[idx:] + full[:idx] < full:
+                                canon = False
+                                break
+                    if not canon:
+                        continue
+                if prev is None:
+                    i = 0
+                else:
+                    i = 0
+                    while i < m and tail[i] == prev[i]:
+                        i += 1
+                nf = states[i]
+                for k in range(i, m):
+                    gen, dh, d_ch = lookup_a[tail[k]]
+                    nf = _step(nf, gen, dh, d_ch)
+                    states[k + 1] = nf
+                prev = tail
+                tr_a = (nf[0] + zd_a * (nf[1] + nf[2])
+                        + zd2_a * (nf[3] + nf[4]) + zd5_a * nf[5])
+                val = mp.mpf(tr_a.str(dps_s, radius=False))
+                out.extend([val] * n)
+            return out
+        finally:
+            ctx.prec = prev_prec
+
+    one = mp.mpf(1)
+    lookup = {(g, str(d)): (g, d * H0) for g, d in letters}
+    hm_num = _ord.hm_num
+    g0, dh0 = lookup[rarest]
+    states = [None] * n
+    states[0] = hm_num(list(_ord.ONE_NF), one, dh0, g0)
+    prev = None
     out = []
-    for perm in multiset_permutations(keys):
-        out.append(tr_at(word_nf([lookup[k] for k in perm]), ZD))
+    m = n - 1
+    for tail in multiset_permutations(rem):
+        if rarest_mult > 1:
+            full = [rarest] + tail
+            canon = True
+            for idx in range(1, n):
+                if full[idx] == rarest:
+                    if full[idx:] + full[:idx] < full:
+                        canon = False
+                        break
+            if not canon:
+                continue
+        if prev is None:
+            i = 0
+        else:
+            i = 0
+            while i < m and tail[i] == prev[i]:
+                i += 1
+        nf = states[i]
+        for k in range(i, m):
+            gen, dh = lookup[tail[k]]
+            nf = hm_num(nf, one, dh, gen)
+            states[k + 1] = nf
+        prev = tail
+        out.extend([tr_at(nf, ZD)] * n)
     return out
 
 
@@ -187,21 +297,29 @@ def main() -> int:
                 continue
             seen.add(key)
             vn = tr_values_over_orderings(reading_letters("n", gens, hopf))
-            vp = sorted(tr_values_over_orderings(reading_letters("p", gens, hopf)))
+            vp = tr_values_over_orderings(reading_letters("p", gens, hopf))
+            from collections import Counter as _Counter  # noqa: PLC0415
+            cn = _Counter(vn)
+            vp_items = sorted(_Counter(vp).items())
+            vp_vals = [v for v, _ in vp_items]
+            vp_pref = [0]
+            for _, mult in vp_items:
+                vp_pref.append(vp_pref[-1] + mult)
             half = TARGET * SIGMA_REL
             hits = 0
             nearest = None
-            for a in vn:
+            nvp = len(vp_vals)
+            for a, ma in cn.items():
                 for sgn in (1, -1):
                     want = a - sgn * TARGET
-                    i = bisect.bisect_left(vp, want)
+                    i = bisect.bisect_left(vp_vals, want)
                     for j in (i - 1, i):
-                        if 0 <= j < len(vp):
-                            dd = abs((a - vp[j]) - sgn * TARGET)
+                        if 0 <= j < nvp:
+                            dd = abs((a - vp_vals[j]) - sgn * TARGET)
                             if nearest is None or dd < nearest:
                                 nearest = dd
-                    hits += (bisect.bisect_right(vp, want + half)
-                             - bisect.bisect_left(vp, want - half))
+                    hits += ma * (vp_pref[bisect.bisect_right(vp_vals, want + half)]
+                                  - vp_pref[bisect.bisect_left(vp_vals, want - half)])
             npairs = len(vn) * len(vp)
             total_pairs += npairs
             total_hits += hits

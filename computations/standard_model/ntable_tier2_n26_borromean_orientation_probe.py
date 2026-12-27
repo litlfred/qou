@@ -535,6 +535,60 @@ def main() -> int:
             )
         for key, val in payload.items():
             wb.add_data(key, val)
+        _codata22_cit = (
+            "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, "
+            "Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+        )
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": "Owner Ruling #23: CODATA 2022 electron, proton, neutron masses and free-neutron Q_beta benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+                "role": "experimental_comparison_target_only",
+                "references": {
+                    "m_e_mev": {
+                        "value": value_str("electron mass energy equivalent in MeV"),
+                        "uncertainty": "0.00000000016",
+                        "units": "MeV",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_p_mev": {
+                        "value": value_str("proton mass energy equivalent in MeV"),
+                        "uncertainty": "0.00000029",
+                        "units": "MeV",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "m_n_mev": {
+                        "value": value_str("neutron mass energy equivalent in MeV"),
+                        "uncertainty": "0.00000048",
+                        "units": "MeV",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "dm_np_mev": {
+                        "value": s2["dm_np_codata_mev"][:12],
+                        "uncertainty": "0.00000046",
+                        "units": "MeV",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "q_beta_neutron_mev": {
+                        "value": s2["q_beta_neutron_codata_mev"][:12],
+                        "uncertainty": "0.00000046",
+                        "units": "MeV",
+                        "dataset": "CODATA 2022",
+                        "citation": _codata22_cit,
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
+        )
         out_path = Path(wb.save({"q0Anchor": "proton", "q0Value": q0_85_str}))
         out_path.chmod(0o644)
         print(f"Wrote witness: {out_path.relative_to(_ROOT)}")

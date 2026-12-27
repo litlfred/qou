@@ -31,6 +31,8 @@ variable {K : Type*} [Field K] {d : ℕ} {m n : ℕ}
 theorem NotRootOfUnity.inv {q : K} (hgen : NotRootOfUnity q) : NotRootOfUnity q⁻¹ := fun m hm h => by
   rw [inv_pow, inv_eq_one] at h; exact hgen m hm h
 
+section Main
+
 variable [NeZero d] {q : K} (hq : q ≠ 0) (hgen : NotRootOfUnity q)
 
 include hq hgen
@@ -66,7 +68,8 @@ theorem com_dword_le (n : ℕ) : com (dword (d := d) q q⁻¹ n) ≤ Algebra.adj
   rw [inv_inv] at h1
   refine h1 ⟨hT.dn, hT.up, wt_of_exponent (κ := content) (κ' := content) (fun h a => prod_eq_prod_pow_content h a)
     (fun h a => prod_eq_prod_pow_content h a) fun a b hab => funext fun x => ?_⟩
-  have h2 := congrFun (exponent_of_wt (dword_wt q q⁻¹) (dword_wt q q⁻¹) hq hgen (fun h _ v => hT.wt h v) hab) x
+  have h2 := congrFun (exponent_of_wt (dword_wt q q⁻¹) (dword_wt q q⁻¹) (isUnit_iff_ne_zero.mpr hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) (fun h _ v => hT.wt h v) hab) x
   simp only [exponent_eq] at h2
   have := content_le a x
   have := content_le b x
@@ -106,8 +109,10 @@ theorem exists_top (T : com (mixed (d := d) q q⁻¹ m n)) {μ : Fin d → ℕ} 
     sum_mem fun p _ => sum_mem fun r _ => Subalgebra.smul_mem _
       (mul_mem (adjoinV_mem_gen hq hgen (E p.1 r.1).2) (adjoinW_mem_gen hq hgen (F p.2 r.2).2)) _, fun v hv => ?_,
     fun ν hν hs' v hv => ?_⟩
-  · obtain ⟨h1, h2⟩ := rows_of_top hq hgen hs hv
-    obtain ⟨h1', h2'⟩ := rows_of_top hq hgen hs (T.2.map_hw hv)
+  · obtain ⟨h1, h2⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs hv
+    obtain ⟨h1', h2'⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs (T.2.map_hw hv)
     have h3 : ∀ (p r : (Fin m → Fin d) × (Fin n → Fin d)), opV K d m n (E p.1 r.1).1 (opW K d m n (F p.2 r.2).1 v) =
         fun s => v r * ((πA (Pi.single p.1 1) : Tensor K d m) s.1 * (πB (Pi.single p.2 1) : Tensor K d n) s.2) := by
       rintro ⟨a, b⟩ ⟨a', b'⟩
@@ -146,7 +151,8 @@ theorem exists_top (T : com (mixed (d := d) q q⁻¹ m n)) {μ : Fin d → ℕ} 
       exact sum_congr rfl fun a _ => by ring
     simp only [h8]
     exact h6 _ (h2' x) y
-  · obtain ⟨h1, h2⟩ := rows_of_top hq hgen hs' hv
+  · obtain ⟨h1, h2⟩ := rows_of_top (mul_inv_cancel₀ hq)
+      (notRootOfUnity_iff_genericUnits.1 hgen) hs' hv
     have h3 : ∀ p r : (Fin m → Fin d) × (Fin n → Fin d),
         opV K d m n (E p.1 r.1).1 (opW K d m n (F p.2 r.2).1 v) = 0 := fun p r => by
       by_cases h : (fun x => ν x - n) = α
@@ -182,7 +188,8 @@ omit [NeZero d] in
 theorem sum_weight {μ : Fin d → ℕ} {v : (Fin m → Fin d) × (Fin n → Fin d) → K} (hv : v ∈ hw (mixed q q⁻¹ m n) μ)
     (hv0 : v ≠ 0) : ∑ x, μ x + n = m + d * n ∧ ∑ x, (μ x - n) ≤ m ∧ ∀ x, μ x ≤ m + n := by
   obtain ⟨⟨a, b⟩, hab⟩ := Function.ne_iff.1 hv0
-  have h1 := fun x => weight_of_mem hq hgen hv hab x
+  have h1 := fun x => weight_of_mem (mul_inv_cancel₀ hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) hv hab x
   refine ⟨?_, ?_, fun x => ?_⟩
   · have h2 := sum_congr (rfl : (univ : Finset (Fin d)) = univ) fun x _ => h1 x
     rwa [sum_add_distrib, sum_add_distrib, sum_content, sum_content, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h2
@@ -208,7 +215,8 @@ theorem lower_mem (H : com (mixed (d := d) q q⁻¹ (m + 1) n) ≤ gen d q q⁻�
     have h1 : ∑ x, (μ x + (n + 1 - μ x)) = ∑ x, ((μ x - (n + 1)) + (n + 1)) := sum_congr rfl fun x _ => by omega
     rw [sum_add_distrib, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h1
     omega
-  obtain ⟨x, hx, hx0⟩ := exists_e_ne_zero hq hgen (α := fun x => μ x - (n + 1)) (β := fun x => n + 1 - μ x) (μ := μ)
+  obtain ⟨x, hx, hx0⟩ := exists_e_ne_zero (mul_inv_cancel₀ hq)
+    (notRootOfUnity_iff_genericUnits.1 hgen) (α := fun x => μ x - (n + 1)) (β := fun x => n + 1 - μ x) (μ := μ)
     (fun i j hij => Nat.sub_le_sub_right (hdom i j hij) _) (fun i j hij => Nat.sub_le_sub_left (hdom i j hij) _) hs1 hs2
     fun x => by
       have h1 : n + 1 - μ x ≤ ∑ x, (n + 1 - μ x) := single_le_sum (f := fun x => n + 1 - μ x) (fun _ _ => Nat.zero_le _) (mem_univ x)
@@ -226,7 +234,8 @@ theorem lower_mem (H : com (mixed (d := d) q q⁻¹ (m + 1) n) ≤ gen d q q⁻�
         ((hw _ μ).subtype (hwEnd _ μ e ⟨x, hx⟩)) = con0 K d q (m + 1) (n + 1) x p := rfl
     rw [h2, smul_eq_mul, inv_mul_cancel₀ hp, one_smul]
   rw [hE.unique hq hgen S h1]
-  exact mul_e_mul_mem hq hgen hqi H hd T.2 T'.2
+  exact mul_e_mul_mem (isUnit_iff_ne_zero.mpr hq) (notRootOfUnity_iff_genericUnits.1 hgen) hqi H
+    (isUnit_iff_ne_zero.mpr hd) T.2 T'.2
 
 theorem lower_mem' (H : ∀ k < n, ∀ m, com (mixed (d := d) q q⁻¹ m k) ≤ gen d q q⁻¹ m k) {μ : Fin d → ℕ}
     (hs : ∑ x, (μ x - n) < m) (u : hw (mixed (d := d) q q⁻¹ m n) μ) (hu : (u : (Fin m → Fin d) × (Fin n → Fin d) → K) ≠ 0)
@@ -290,13 +299,9 @@ theorem com_le_gen (n m : ℕ) : com (mixed (d := d) q q⁻¹ m n) ≤ gen d q q
   rw [h2]
   exact add_mem h1 hB
 
-end QOU.SchurWeyl.MixedTensor
+end Main
 
-namespace QOU.SchurWeyl.MixedTensor
-
-open Finset QOU.SchurWeyl.QuantumGLRing QOU.SchurWeyl.QuantumGL GenericParameter
-
-variable {K : Type*} [Field K] {d : ℕ} [NeZero d]
+variable [NeZero d]
 
 /-- **The two-sided Hecke algebra maps onto the operators on the mixed tensor space that commute with `U_q(gl_d)`.** -/
 theorem act_surjective (q : Kˣ) (hgen : NotRootOfUnity (q : K)) (m n : ℕ) : Function.Surjective (act d q m n) := by

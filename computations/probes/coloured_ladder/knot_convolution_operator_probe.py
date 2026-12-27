@@ -9,10 +9,12 @@ import sys
 from pathlib import Path
 import mpmath as mp
 
+from qou_substrate.precision import set_compute_dps
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "substrate"))
 from q_parameter import Q_MP  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(30)
 checks = []
 
 
@@ -22,22 +24,25 @@ def check(name, ok):
 
 
 def habiro_j41(Q, N):
-    s = 0
-    for m in range(N):
-        p = 1
-        for j in range(m):
-            p *= Q**N + Q**-N - Q**(j + 1) - Q**-(j + 1)
+    if N <= 0:
+        return 0
+    s = 1
+    p = 1
+    qn = Q**N + Q**-N
+    for m in range(1, N):
+        p *= qn - Q**m - Q**-m
         s += p
     return s
 
 
 def kashaev41(N):
+    if N <= 0:
+        return 0
     z = mp.expjpi(mp.mpf(2) / N)
-    s = 0
-    for m in range(N):
-        p = 1
-        for j in range(m):
-            p *= (1 - z**(j + 1)) * (1 - z**-(j + 1))
+    s = 1
+    p = 1
+    for m in range(1, N):
+        p *= (1 - z**m) * (1 - z**-m)
         s += p
     return s
 

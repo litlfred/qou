@@ -16,7 +16,7 @@ division of labor explicitly:
 
 * **Algebraic content (proved here, sorry-free).** The q-factorial telescope
   `[n]_q! = [n−K]_q! · ∏_{i<K} [n−i]_q` (`qFactorial_telescope`, induction on `K`) and
-  its division form (`qFactorial_div_telescope`, at `1 < q` where `[·]_q! ≠ 0`).
+  its division form (`qFactorial_div_telescope`, where `[n−K]_q!` is a unit).
 * **Combinatorial input — now PROVED in general (§HookSplit below).** The hook multiset
   of the padded shape splits as
   `hooks(μ[n]) = {1, …, n−|μ|−μ₁} ⊎ {n − c_j}_{j ≤ μ₁} ⊎ hooks(μ)` with
@@ -41,8 +41,8 @@ Ground ring: the combinatorics needs only a commutative product. The core (§Cor
 stated for an arbitrary weight `f : ℕ → M` on hook lengths, `M` a commutative monoid, and
 `hookWeight_level` is the identity cleared of denominators:
 `[n]! · D = (∏_{i<K} f(n−i)) · H(μ[n])`. With `f` the quantum integers of the vacuum ring it
-holds there with no division. The statements about `qDim` stay over `ℝ` only because `qDim` is
-defined by division and `1 < q` is what makes the brackets non-zero.
+holds there with no division. The statements about `qDim` hold over a commutative ring `R`:
+the only element divided out is the tail factorial `[n−K]_q!`, which is asked to be a unit.
 -/
 
 namespace QOU.Mass.PaddedShapeLevelRational
@@ -159,10 +159,12 @@ theorem hookWeight_level (f : ℕ → M) (mu : Partition) (B t : ℕ) (hB : ∀ 
 
 end Core
 
-/-! ## The q-dimension over `ℝ` -/
+/-! ## The q-dimension -/
+
+variable {R : Type*} [CommRing R]
 
 /-- The hook product `∏_{x ∈ λ} [h_x]_q` — the denominator fold of `qDim`, named. -/
-noncomputable def hookProd (q : ℝ) (lam : Partition) : ℝ :=
+noncomputable def hookProd (q : R) (lam : Partition) : R :=
   (List.range lam.length).foldl
     (fun acc i =>
       acc * (List.range ((lam[i]?).getD 0)).foldl
@@ -171,11 +173,11 @@ noncomputable def hookProd (q : ℝ) (lam : Partition) : ℝ :=
     1
 
 /-- `qDim` is definitionally the q-factorial over the named hook product. -/
-theorem qDim_eq_fact_div_hookProd (q : ℝ) (lam : Partition) :
-    qDim q lam = qFactorial q lam.size / hookProd q lam := rfl
+theorem qDim_eq_fact_mul_inverse_hookProd (q : R) (lam : Partition) :
+    qDim q lam = qFactorial q lam.size * Ring.inverse (hookProd q lam) := rfl
 
 /-- `[N]_q!` as a range product of brackets. -/
-theorem qFactorial_eq_prod_range (q : ℝ) (N : ℕ) :
+theorem qFactorial_eq_prod_range (q : R) (N : ℕ) :
     qFactorial q N = ∏ j ∈ Finset.range N, qBracket q (j + 1) := by
   induction N with
   | zero => simp
@@ -186,7 +188,7 @@ theorem qFactorial_eq_prod_range (q : ℝ) (N : ℕ) :
 /-- **q-factorial telescope**: `[n]_q! = [n−k]_q! · ∏_{i<k} [n−i]_q` for `k ≤ n`.
 The algebraic heart of padded-shape level-rationality: the last `k` brackets of the
 q-factorial form a fixed-size window sliding with `n`. -/
-theorem qFactorial_telescope (q : ℝ) (n : ℕ) :
+theorem qFactorial_telescope (q : R) (n : ℕ) :
     ∀ k : ℕ, k ≤ n →
       qFactorial q n = qFactorial q (n - k) * ∏ i ∈ Finset.range k, qBracket q (n - i) := by
   intro k h
@@ -195,18 +197,20 @@ theorem qFactorial_telescope (q : ℝ) (n : ℕ) :
 
 /-- Division-free form of the telescope, for downstream `rw` without nonzero
 hypotheses. -/
-theorem qFactorial_mul_telescope (q : ℝ) (n K : ℕ) (h : K ≤ n) (D : ℝ) :
+theorem qFactorial_mul_telescope (q : R) (n K : ℕ) (h : K ≤ n) (D : R) :
     qFactorial q n * D =
       qFactorial q (n - K) * ((∏ i ∈ Finset.range K, qBracket q (n - i)) * D) := by
   rw [qFactorial_telescope q n K h]; ring
 
-/-- Division form at `1 < q` (where `[n−K]_q! ≠ 0`):
+/-- Division form where `[n−K]_q!` is a unit:
 `[n]_q! / ([n−K]_q! · D) = ∏_{i<K} [n−i]_q / D`. -/
-theorem qFactorial_div_telescope {q : ℝ} (hq : 1 < q) (n K : ℕ) (h : K ≤ n) (D : ℝ) :
-    qFactorial q n / (qFactorial q (n - K) * D) =
-      (∏ i ∈ Finset.range K, qBracket q (n - i)) / D := by
-  rw [qFactorial_telescope q n K h,
-    mul_div_mul_left _ _ (qFactorial_ne_zero hq (n - K))]
+theorem qFactorial_div_telescope {q : R} (n K : ℕ) (hu : IsUnit (qFactorial q (n - K)))
+    (h : K ≤ n) (D : R) :
+    qFactorial q n * Ring.inverse (qFactorial q (n - K) * D) =
+      (∏ i ∈ Finset.range K, qBracket q (n - i)) * Ring.inverse D := by
+  rw [qFactorial_telescope q n K h, Ring.mul_inverse_rev]
+  linear_combination (∏ i ∈ Finset.range K, qBracket q (n - i)) * Ring.inverse D
+    * Ring.mul_inverse_cancel _ hu
 
 /-- **Level-rationality of the padded q-dimension** (conditional on the hook split).
 If the hook product of `λ = μ[n]` splits off the tail q-factorial —
@@ -220,12 +224,11 @@ a fixed rational function of `(q, q^{|λ|})`: the per-shape Deligne/TL restricti
 property. The interpolation-vs-feasibility verdict (audit §10): this per-shape
 rationality is exact, while the *sum* over the growing shape set escapes it — the
 stable truncation captures a collapsing fraction of `T_q(n)` at `q₀`. -/
-theorem qdim_level_rational_of_hook_split {q : ℝ} (hq : 1 < q) (lam : Partition)
-    (K : ℕ) (hK : K ≤ lam.size) (D : ℝ)
+theorem qdim_level_rational_of_hook_split {q : R} (lam : Partition) (K : ℕ)
+    (hu : IsUnit (qFactorial q (lam.size - K))) (hK : K ≤ lam.size) (D : R)
     (hsplit : hookProd q lam = qFactorial q (lam.size - K) * D) :
-    qDim q lam = (∏ i ∈ Finset.range K, qBracket q (lam.size - i)) / D := by
-  rw [qDim_eq_fact_div_hookProd, hsplit,
-    qFactorial_div_telescope hq lam.size K hK D]
+    qDim q lam = (∏ i ∈ Finset.range K, qBracket q (lam.size - i)) * Ring.inverse D := by
+  rw [qDim_eq_fact_mul_inverse_hookProd, hsplit, qFactorial_div_telescope lam.size K hu hK D]
 
 /-! ## HookSplit — the general combinatorial hook decomposition, proved
 
@@ -242,8 +245,8 @@ padded shape `(B + t) :: μ` with all parts of `μ` bounded by `B`. Structure:
   (`Finset.prod_range_succ'`, `Finset.prod_range_add`) apply. -/
 
 /-- Fold-to-product bridge: the multiplicative `List.range` fold is a `Finset.prod`. -/
-theorem foldl_mul_eq_prod (f : ℕ → ℝ) :
-    ∀ (N : ℕ) (a : ℝ),
+theorem foldl_mul_eq_prod (f : ℕ → R) :
+    ∀ (N : ℕ) (a : R),
       (List.range N).foldl (fun acc j => acc * f j) a = a * ∏ j ∈ Finset.range N, f j := by
   intro N
   induction N with
@@ -255,7 +258,7 @@ theorem foldl_mul_eq_prod (f : ℕ → ℝ) :
     rw [Finset.prod_range_succ, mul_assoc]
 
 /-- `hookProd` in `Finset.prod` form. -/
-theorem hookProd_eq_prod (q : ℝ) (lam : Partition) :
+theorem hookProd_eq_prod (q : R) (lam : Partition) :
     hookProd q lam =
       ∏ i ∈ Finset.range lam.length,
         ∏ j ∈ Finset.range ((lam[i]?).getD 0),
@@ -271,7 +274,7 @@ theorem hookProd_eq_prod (q : ℝ) (lam : Partition) :
 
 /-- The descending bracket product is the q-factorial:
 `∏_{j<T} [T−j]_q = [T]_q!`. -/
-theorem prod_desc_eq_qFactorial (q : ℝ) (T : ℕ) :
+theorem prod_desc_eq_qFactorial (q : R) (T : ℕ) :
     (∏ j ∈ Finset.range T, qBracket q (T - j)) = qFactorial q T := by
   rw [qFactorial_eq_prod_range]
   exact prod_desc_eq_weightFactorial (qBracket q) T
@@ -284,7 +287,7 @@ for `μ` with all parts `≤ B` and first row `B + t`,
 where `hook₀(j)` is the row-0 hook. The first row is parametrized as `B + t` (rather
 than `r` with `B ≤ r`) so no ℕ-subtraction rewriting is needed; no sortedness of `μ`
 is assumed. -/
-theorem hookProd_cons_split (q : ℝ) (mu : Partition) (B t : ℕ)
+theorem hookProd_cons_split (q : R) (mu : Partition) (B t : ℕ)
     (hB : ∀ p ∈ mu, p ≤ B) :
     hookProd q ((B + t) :: mu) =
       ((∏ j ∈ Finset.range B, qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) *
@@ -300,25 +303,25 @@ parts `≤ B` and first row `B + t` (i.e. `μ[n]` at level `n = |μ| + B + t`),
 with `D` the level-independent row-0-window × `hookProd μ` factor. The hook-split
 hypothesis of `qdim_level_rational_of_hook_split` is discharged by
 `hookProd_cons_split` — no conditional input remains. -/
-theorem qDim_cons_level_rational {q : ℝ} (hq : 1 < q) (mu : Partition) (B t : ℕ)
-    (hB : ∀ p ∈ mu, p ≤ B) :
+theorem qDim_cons_level_rational {q : R} (mu : Partition) (B t : ℕ)
+    (hu : IsUnit (qFactorial q t)) (hB : ∀ p ∈ mu, p ≤ B) :
     qDim q ((B + t) :: mu) =
       (∏ i ∈ Finset.range (mu.sum + B),
-        qBracket q (Partition.size ((B + t) :: mu) - i)) /
-      ((∏ j ∈ Finset.range B, qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) *
+        qBracket q (Partition.size ((B + t) :: mu) - i)) *
+      Ring.inverse ((∏ j ∈ Finset.range B, qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) *
         hookProd q mu) := by
   have hsize : Partition.size ((B + t) :: mu) = (B + t) + mu.sum := by
     simp [Partition.size]
   have hK : mu.sum + B ≤ Partition.size ((B + t) :: mu) := by
     rw [hsize]; omega
+  have hsub : Partition.size ((B + t) :: mu) - (mu.sum + B) = t := by rw [hsize]; omega
   have hsplit : hookProd q ((B + t) :: mu) =
       qFactorial q (Partition.size ((B + t) :: mu) - (mu.sum + B)) *
         ((∏ j ∈ Finset.range B, qBracket q (Partition.hookLength ((B + t) :: mu) 0 j)) *
           hookProd q mu) := by
     rw [hookProd_cons_split q mu B t hB]
-    have hsub : Partition.size ((B + t) :: mu) - (mu.sum + B) = t := by rw [hsize]; omega
     rw [hsub]
     ring
-  exact qdim_level_rational_of_hook_split hq ((B + t) :: mu) (mu.sum + B) hK _ hsplit
+  exact qdim_level_rational_of_hook_split ((B + t) :: mu) (mu.sum + B) (by rwa [hsub]) hK _ hsplit
 
 end QOU.Mass.PaddedShapeLevelRational

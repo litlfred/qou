@@ -1,3 +1,4 @@
+-- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 import Mathlib.Tactic
 
 /-!
@@ -7,6 +8,7 @@ import Mathlib.Tactic
 This file attacks — and returns an **honest scope-(a) negative on closure** — the
 question of whether the super-Berezinian even/odd cross-sector mixing term
 `t = B·D⁻¹·C` supplies the **A=3 magnitude factor**
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r* = μ₃/c₃ ≈ 1.585` (the factor by which every *single*-Markov-trace ingredient
 — level / geometric `W_λ` / edge / exact-order `μ̄_A` / Vassiliev-weight — is
 bracketed short; see `docs/coordination/option-e.md`).

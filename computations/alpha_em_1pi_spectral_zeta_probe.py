@@ -154,7 +154,10 @@ def main() -> int:
                   "decomposition is g-independent, so it cannot be the Bring-specific "
                   "mechanism — the g=4 match is coincidental.")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "spectral-zeta 1/pi loop-measure weight analysis on genus-4 surface; no q0 dependence",
+    })
     print(f"\nwitness → {out.name}")
     return 0 if obstruction_confirmed else 1
 

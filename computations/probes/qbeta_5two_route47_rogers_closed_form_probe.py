@@ -67,6 +67,8 @@ from mpmath import (arg, fabs, im, log, mp, mpc, mpf, nstr, pi, polylog,
 
 if str(pathlib.Path(__file__).resolve().parent.parent) not in _qou_sys.path:
     _qou_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from exact_algebraic import all_roots_mp  # noqa: E402
 
 Y_CUBIC = [1, -2, 3, -1]
@@ -83,7 +85,7 @@ def pentagon(x, y):
 
 
 def main() -> int:
-    mp.dps = 60
+    set_compute_dps()
     gates = []
 
     # Exact algebraic roots over Q (exact_algebraic, sdx8)

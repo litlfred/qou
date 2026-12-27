@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:primitive-braid-rep-conductor-seven",
+  "kind": "proposition",
+  "title": "A primitive non-self-dual three-dimensional braid representation has conductor seven",
+  "cites": [
+    "references/blichfeldt1917",
+    "references/schur1911",
+    "references/atlas1985"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PrimitiveBraidRepConductorSeven.primitive_conductor_seven_steps",
+  "text": "primitive-braid-rep-conductor-seven.md",
+  "provenance": "authored"
+}

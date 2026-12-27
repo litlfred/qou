@@ -1,35 +1,37 @@
 {
   "engine": "mpmath",
   "engineVersion": "1.3.0",
-  "computedAt": "2026-09-05T15:31:02.529445+00:00",
-  "commitSha": "e7511e3a01e09bc23e696b4e1c155df9c9cfc70d",
+  "computedAt": "2026-12-23T15:38:59.668930+00:00",
+  "commitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
   "assertions": [
     {
       "name": "0_value_B_located",
       "computed": "0",
       "expected": "1",
       "passed": false,
-      "detail": "could not locate value B in /workspace/qou/computations/qbeta/qbeta-h-frame-rungs.witness.json — the witness layout changed, or it has since been regenerated onto A"
+      "detail": "could not locate value B in /home/antigravity/worktrees/w1-qbeta-bugs/computations/qbeta/qbeta-h-frame-rungs.witness.json — the witness layout changed, or it has since been regenerated onto A"
     }
   ],
   "allPassed": false,
-  "durationMs": 7,
+  "durationMs": 21,
   "computation": "muon-pin-three-values",
   "scriptFile": "muon_pin_three_values_probe.py",
-  "scriptHash": "ba5f7a9c836a",
-  "scriptCommitSha": "27ac264f8de7a499860f71c707295f8c8e7838b6",
+  "scriptHash": "6a65f2f3d56d",
+  "scriptCommitSha": "22f60debc02d7514a45ad543f526013bc3df50ef",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

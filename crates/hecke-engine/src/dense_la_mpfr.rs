@@ -1,6 +1,6 @@
 //! §S2 — MPFR siblings of the dense linear-algebra helpers.
 //!
-//! Mirrors the four f64 helpers in [`crate::sdp_solver_clarabel`]
+//! Mirrors the four f64 helpers in `crate::sdp_solver_clarabel`
 //! (`sparse_to_dense`, `dense_dense_mul`, `invert_matrix_h`,
 //! `symmetrize`) at MPFR precision via [`rug::Float`].  Used by
 //! §S4-MPFR / §S5-MPFR (`sdp_solver_clarabel_mpfr` and the
@@ -13,7 +13,7 @@
 //! [`crate::seminormal_mpfr::dps_to_bits`] and pass it
 //! consistently.
 //!
-//! Per workplan [`CLARABEL_PRECISION_PLAN.md`] §S2.  The originally-
+//! Per workplan `CLARABEL_PRECISION_PLAN.md` §S2.  The originally-
 //! sketched fully-generic-over-`Scalar` design is deferred — the
 //! upstream Clarabel-rs `FloatT` trait already provides a usable
 //! abstraction once we instantiate `T = MpfrFloat` in §S4-MPFR;
@@ -24,7 +24,7 @@
 use rug::Float;
 
 /// Sparse → dense conversion at MPFR precision.  Mirrors
-/// [`crate::sdp_solver_clarabel::sparse_to_dense`] (private).
+/// `crate::sdp_solver_clarabel::sparse_to_dense` (private).
 pub fn sparse_to_dense_mpfr(
     sparse: &[Vec<(usize, Float)>],
     dim: usize,
@@ -42,7 +42,7 @@ pub fn sparse_to_dense_mpfr(
 }
 
 /// Dense × dense matrix product at MPFR precision.  Mirrors
-/// [`crate::sdp_solver_clarabel::dense_dense_mul`] (private).
+/// `crate::sdp_solver_clarabel::dense_dense_mul` (private).
 /// `a` is `n × k`, `b` is `k × m`, result is `n × m`.
 pub fn dense_dense_mul_mpfr(
     a: &[Vec<Float>],
@@ -77,7 +77,7 @@ pub fn dense_dense_mul_mpfr(
 /// Subtract `h` from each diagonal entry — used to convert
 /// ρ_λ(σ_i) into ρ_λ(σ_i⁻¹) via the Hecke relation
 /// `σ⁻¹ = σ − h`.  Mirrors
-/// [`crate::sdp_solver_clarabel::invert_matrix_h`] (private).
+/// `crate::sdp_solver_clarabel::invert_matrix_h` (private).
 pub fn invert_matrix_h_mpfr(
     m: &[Vec<Float>],
     h: &Float,
@@ -99,8 +99,8 @@ pub fn invert_matrix_h_mpfr(
     out
 }
 
-/// Symmetrize: out[i][j] = ½ · (m[i][j] + m[j][i]).  Mirrors
-/// [`crate::sdp_solver_clarabel::symmetrize`] (private).
+/// Symmetrize: `out[i][j] = ½ · (m[i][j] + m[j][i])`.  Mirrors
+/// `crate::sdp_solver_clarabel::symmetrize` (private).
 pub fn symmetrize_mpfr(m: &[Vec<Float>], prec: u32) -> Vec<Vec<Float>> {
     let n = m.len();
     let half = Float::with_val(prec, 1) / Float::with_val(prec, 2);
@@ -116,7 +116,7 @@ pub fn symmetrize_mpfr(m: &[Vec<Float>], prec: u32) -> Vec<Vec<Float>> {
     out
 }
 
-/// §S3 — MPFR analogue of [`crate::sdp_solver_clarabel`]'s
+/// §S3 — MPFR analogue of `crate::sdp_solver_clarabel`'s
 /// `svec_pack`: pack a `d × d` symmetric matrix into Clarabel's
 /// `PSDTriangleConeT(d)` svec convention — **upper-triangular**
 /// column-major with **off-diagonal entries scaled by √2**.

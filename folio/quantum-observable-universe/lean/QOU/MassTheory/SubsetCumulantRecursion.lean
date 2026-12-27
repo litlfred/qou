@@ -46,7 +46,7 @@ Two smaller facts from the same probe, about the seminormal form and the Hecke r
 
 Nothing here is numerical. The numbers live in the probe; the *reasons* live here.
 
-Ground ring: any `CommRing` for the cumulant layer, any `Field` for the seminormal layer.
+Ground ring: any commutative ring; in the seminormal layer `u` and `u² − 1` are units.
 Bean `qou-wx83`.
 -/
 
@@ -204,49 +204,51 @@ theorem cum_eq_zero_of_additive_split (L : Finset ι → R) (A B : Finset ι)
 
 section Seminormal
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The two diagonal entries of a branching seminormal block multiply to `−(h/(u − u⁻¹))²`,
 i.e. `−1/[ρ]_q²` once `h = q − q⁻¹` and `u = q^ρ`. -/
-theorem seminormal_diag_product (h u : K) (hu : u ≠ 0) (hu2 : u ^ 2 ≠ 1) :
-    (h / (1 - (u ^ 2)⁻¹)) * (h / (1 - u ^ 2)) = -(h / (u - u⁻¹)) ^ 2 := by
-  have hA : 1 - u ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hu2)
-  have hB : 1 - (u ^ 2)⁻¹ ≠ 0 := by
-    intro hc
-    apply hu2
-    have : (u ^ 2)⁻¹ = 1 := (sub_eq_zero.mp hc).symm
-    rw [inv_eq_one] at this
-    exact this
-  -- the denominators multiply to minus a square: `(1 − u⁻²)(1 − u²) = −(u − u⁻¹)²`
-  have key : (1 - (u ^ 2)⁻¹) * (1 - u ^ 2) = -(u - u⁻¹) ^ 2 := by
-    have h1 : u * u⁻¹ = 1 := mul_inv_cancel₀ hu
-    rw [← inv_pow]
-    linear_combination (u * u⁻¹ - 1) * h1
-  rw [div_mul_div_comm, key, div_neg, div_pow, ← sq]
+theorem seminormal_diag_product (h u : K) (hu : IsUnit u) (hu2 : IsUnit (u ^ 2 - 1)) :
+    (h * Ring.inverse (1 - Ring.inverse u ^ 2)) * (h * Ring.inverse (1 - u ^ 2))
+      = -(h * Ring.inverse (u - Ring.inverse u)) ^ 2 := by
+  -- `D = u − u⁻¹` is a unit, `1 − u⁻² = u⁻¹ D` and `1 − u² = −u D`
+  have h1 := Ring.mul_inverse_cancel u hu
+  have hD : IsUnit (u - Ring.inverse u) := by
+    rw [show u - Ring.inverse u = Ring.inverse u * (u ^ 2 - 1) by linear_combination -u * h1]
+    exact hu.ringInverse.mul hu2
+  have h2 := Ring.mul_inverse_cancel _ hD
+  have key : ∀ {a b : K}, a * b = 1 → Ring.inverse a = b := fun {a b} h =>
+    Ring.inverse_unit ⟨a, b, h, by rw [mul_comm]; exact h⟩
+  have e1 : Ring.inverse (1 - Ring.inverse u ^ 2) = u * Ring.inverse (u - Ring.inverse u) :=
+    key <| by linear_combination h2 - Ring.inverse u * Ring.inverse (u - Ring.inverse u) * h1
+  have e2 : Ring.inverse (1 - u ^ 2) = -(Ring.inverse u * Ring.inverse (u - Ring.inverse u)) :=
+    key <| by linear_combination h2 + u * Ring.inverse (u - Ring.inverse u) * h1
+  rw [e1, e2]
+  linear_combination -(h * Ring.inverse (u - Ring.inverse u)) ^ 2 * h1
 
 /-- Hence the off-diagonal radicand is `1 − (h/(u − u⁻¹))²`. -/
-theorem seminormal_radicand (h u : K) (hu : u ≠ 0) (hu2 : u ^ 2 ≠ 1) :
-    (h / (1 - (u ^ 2)⁻¹)) * (h / (1 - u ^ 2)) + 1 = 1 - (h / (u - u⁻¹)) ^ 2 := by
+theorem seminormal_radicand (h u : K) (hu : IsUnit u) (hu2 : IsUnit (u ^ 2 - 1)) :
+    (h * Ring.inverse (1 - Ring.inverse u ^ 2)) * (h * Ring.inverse (1 - u ^ 2)) + 1
+      = 1 - (h * Ring.inverse (u - Ring.inverse u)) ^ 2 := by
   rw [seminormal_diag_product h u hu hu2]; ring
 
-/-- In an ordered field the radicand is non-negative whenever `|h/(u − u⁻¹)| ≤ 1`, i.e.
+/-- In an ordered ring the radicand is non-negative whenever `|h/(u − u⁻¹)| ≤ 1`, i.e.
 `|[ρ]_q| ≥ 1` — so the `abs` in `sqrt(|a a' + 1|)` is a no-op there. -/
-theorem seminormal_radicand_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (h u : K) (hu : u ≠ 0) (hu2 : u ^ 2 ≠ 1) (hb : |h / (u - u⁻¹)| ≤ 1) :
-    0 ≤ (h / (1 - (u ^ 2)⁻¹)) * (h / (1 - u ^ 2)) + 1 := by
+theorem seminormal_radicand_nonneg [LinearOrder K] [IsStrictOrderedRing K]
+    (h u : K) (hu : IsUnit u) (hu2 : IsUnit (u ^ 2 - 1))
+    (hb : |h * Ring.inverse (u - Ring.inverse u)| ≤ 1) :
+    0 ≤ (h * Ring.inverse (1 - Ring.inverse u ^ 2)) * (h * Ring.inverse (1 - u ^ 2)) + 1 := by
   rw [seminormal_radicand h u hu hu2, sub_nonneg]
-  have := abs_le.mp hb
-  nlinarith [this.1, this.2]
+  exact (sq_le_one_iff_abs_le_one _).mpr hb
 
 /-- The Hecke quadratic `x² − h x − 1` with `h = q − q⁻¹` factors as `(x − q)(x + q⁻¹)`. -/
-theorem hecke_quadratic_factor (q x : K) (hq : q ≠ 0) :
-    (x - q) * (x + q⁻¹) = x ^ 2 - (q - q⁻¹) * x - 1 := by
-  field_simp
-  ring
+theorem hecke_quadratic_factor (q qi x : K) (hq : q * qi = 1) :
+    (x - q) * (x + qi) = x ^ 2 - (q - qi) * x - 1 := by
+  linear_combination -hq
 
 /-- Its two roots multiply to `−1`: the `det T = −1` of the arc, on any block. -/
-theorem hecke_root_product (q : K) (hq : q ≠ 0) : q * (-q⁻¹) = -1 := by
-  field_simp
+theorem hecke_root_product (q qi : K) (hq : q * qi = 1) : q * (-qi) = -1 := by
+  linear_combination -hq
 
 end Seminormal
 

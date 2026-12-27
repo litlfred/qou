@@ -13,68 +13,75 @@
       "R": "3/2",
       "excited_weight_upper": "2.928e-11",
       "grad_d_upper": "2.334e-5",
-      "r_grad_d_upper": "0.0005409",
+      "r_grad_d_upper": "0.000541",
       "response_residual": "1.272e-5",
-      "response_error": "3.616e-5",
-      "total_error": "0.0007322",
+      "response_error": "3.617e-5",
+      "total_error": "0.0007323",
       "dR_psi_sq": [
-        "0.11500592518",
-        "0.115669063337"
+        "0.115005892584",
+        "0.115669096037"
       ],
       "dtheta_psi_sq": [
-        "0.138139649577",
-        "0.138944966623"
+        "0.1381395991",
+        "0.138945017247"
       ],
       "adiabatic_derivative_terms_Eh": [
-        "9.60711642037e-5",
-        "9.66272491413e-5",
+        "9.60711342336e-5",
+        "9.66272792038e-5",
         "5.56e-7"
       ]
     },
     {
       "R": "2",
       "excited_weight_upper": "1.61e-12",
-      "grad_d_upper": "5.503e-6",
+      "grad_d_upper": "5.504e-6",
       "r_grad_d_upper": "0.0001232",
-      "response_residual": "3.415e-6",
-      "response_error": "7.938e-6",
+      "response_residual": "3.416e-6",
+      "response_error": "7.941e-6",
       "total_error": "0.0001651",
       "dR_psi_sq": [
-        "0.102996786642",
-        "0.103102761375"
+        "0.10299675969",
+        "0.103102788557"
       ],
       "dtheta_psi_sq": [
-        "0.286824335013",
-        "0.287088231246"
+        "0.286824250869",
+        "0.287088315702"
       ],
       "adiabatic_derivative_terms_Eh": [
-        "9.51461569204e-5",
-        "9.52398031587e-5",
-        "9.36e-8"
+        "9.51461307849e-5",
+        "9.52398294615e-5",
+        "9.37e-8"
       ]
     },
     {
       "R": "3",
-      "excited_weight_upper": "2.677e-14",
-      "grad_d_upper": "6.872e-7",
-      "r_grad_d_upper": "2.451e-5",
-      "response_residual": "2.934e-7",
-      "response_error": "1.266e-6",
-      "total_error": "3.281e-5",
+      "excited_weight_upper": "2.681e-14",
+      "grad_d_upper": "6.878e-7",
+      "r_grad_d_upper": "2.458e-5",
+      "response_residual": "2.944e-7",
+      "response_error": "1.269e-6",
+      "total_error": "3.289e-5",
       "dR_psi_sq": [
-        "0.0929487897716",
-        "0.0929621261498"
+        "0.0929487727217",
+        "0.0929621431706"
       ],
       "dtheta_psi_sq": [
-        "0.813340419714",
-        "0.813428823547"
+        "0.813340283597",
+        "0.813428959779"
       ],
       "adiabatic_derivative_terms_Eh": [
-        "9.98391637965e-5",
-        "9.98517765965e-5",
+        "9.9839146274e-5",
+        "9.98517941101e-5",
         "1.26e-8"
       ]
     }
   ],
-  "durationMs": 706025
+  "durationMs": 33740,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact rational H2+ C5.3a DBOC derivative intervals in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-23T15:01:44.245813+00:00",
+  "scriptFile": "certify_c5_dboc.py",
+  "scriptHash": "b801735dd41d",
+  "commitSha": "7f620cb092abbb1777d76a0cc7705e140d475c24"
 }

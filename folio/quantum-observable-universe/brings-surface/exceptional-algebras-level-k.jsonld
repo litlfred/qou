@@ -30,7 +30,7 @@
     "temperley-lieb",
     "braided-category"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.TLPathPresheaf.comm_separable_eight",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLPathPresheaf.comm_separable_eight",
   "text": "exceptional-algebras-level-k.md",
   "provenance": "authored"
 }

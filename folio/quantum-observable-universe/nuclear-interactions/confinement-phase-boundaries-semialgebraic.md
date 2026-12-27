@@ -3,4 +3,4 @@
 1. *$\Omega(P)$ is a semialgebraic subset of $\mathbb{R}$, and so a finite union of open intervals. In particular $P$ has finitely many phase boundaries in $\mathcal{G}$.*
 2. *Let $\Omega_\alpha$ be a phase. Suppose that for every $q \in \Omega_\alpha$ the program has an optimal primal–dual pair that is primal non-degenerate, dual non-degenerate and strictly complementary. Then $\sigma_F(P, \cdot)$ is real-analytic on $\Omega_\alpha$.*
 
-This replaces items 1 and 3 of [the phase-boundary conjecture](#conj:confinement-phase-boundaries). The earlier item 1, which said each boundary is the zero locus of one principal minor, is not claimed. Whether the non-degeneracy hypothesis holds at the aether parameters is not shown.
+This replaces items 1 and 3 of [the phase-boundary conjecture](#conj:confinement-phase-boundaries). The earlier item 1, which said each boundary is the zero locus of one principal minor, is not claimed. Whether the non-degeneracy hypothesis holds at the aether deformation parameters is not shown.

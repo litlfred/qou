@@ -127,7 +127,7 @@ theorem knotFactor_eq_one_of_trivial_braid {P : Type} (partitions : Finset P)
         = plancherelWeight lam := by
     intro lam hlam
     have h0 := hne lam hlam
-    field_simp
+    rw [mul_assoc, ← sq, mul_div_cancel_right₀ _ (pow_ne_zero 2 h0)]
   calc knotFactor
       = partitions.sum (fun lam => plancherelWeight lam * chi_one lam
           * chi_one lam / (chi_one lam) ^ 2) := h

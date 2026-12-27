@@ -5,7 +5,7 @@ import { chapter, section } from "../../schema/builders";
  *
  * The brane of a quantum observable universe carries a natural fluid
  * dynamics whose viscosity, vortex spectrum, and turbulence structure
- * depend on the aether parameter q:
+ * depend on the aether deformation parameter q:
  * (1) the brane fluid, vortex spectrum, and q-deformed turbulence,
  * (2) conditional global regularity of the q-NS model for q > 1,
  * (3) the global surface Euler class NS(A) = e(ξ) on the spectral surface
@@ -59,14 +59,52 @@ export default chapter({
     }),
 
     section({
+      title: "Energy budgets and triads on $\\mathcal{O}_q(\\mathrm{SU}(2))$",
+      label: "sec:qsu2-energy-budgets",
+      blocks: [
+        "qsu2-energy-budgets-intro",
+        "twisted-transport-energy-budget",
+        "twisted-transport-energy-budget-proof",
+        "haar-energy-budget-q-laplacian",
+        "haar-energy-budget-q-laplacian-proof",
+        "weight-block-ladder-q-laplacian",
+        "weight-block-ladder-q-laplacian-proof",
+        "oq-su2-q-laplacian-eigenbasis",
+        "oq-su2-q-laplacian-eigenbasis-proof",
+        "triad-weight-selection-twisted-skew",
+        "triad-weight-selection-twisted-skew-proof",
+        "derivation-transport-triad-conservation",
+        "derivation-transport-triad-conservation-proof",
+        "skew-symmetrised-advection",
+        "skew-symmetrised-advection-proof",
+      ],
+    }),
+
+    section({
+      title: "Little $q$-Legendre modes: which triads couple, and how far",
+      label: "sec:q-legendre-triads",
+      blocks: [
+        "q-legendre-triads-intro",
+        "little-q-legendre-norm-recurrence",
+        "little-q-legendre-norm-recurrence-proof",
+        "triad-coupling-spectral-sign-law",
+        "triad-coupling-spectral-sign-law-proof",
+        "raising-coupling-range-near-one",
+        "raising-coupling-range-near-one-proof",
+        "one-link-transfer-dissipation-scales",
+        "one-link-transfer-dissipation-scales-proof",
+        "forward-chain-cut-flux",
+        "forward-chain-cut-flux-proof",
+      ],
+    }),
+
+    section({
       title: "Vortex spectrum and helicity",
       label: "sec:vortex-spectrum",
       blocks: [
         "vortex-spectrum-intro",
         "vortex-intensity-modes",
         "vortex-intensity-modes-table-data",
-        "vortex-filament-q-laplacian",
-        "vortex-filament-q-laplacian-proof",
         "vortex-q-rotor",
         "discrete-vortex-spectrum",
         "discrete-vortex-spectrum-proof",
@@ -139,6 +177,12 @@ export default chapter({
         "regularity-breakdown-table-data",
         "p2-critical-exponent",
         "ns-surreal-bound",
+        "enstrophy-band-and-tail",
+        "enstrophy-band-and-tail-proof",
+        "enstrophy-near-one-finite-or-infinite",
+        "enstrophy-near-one-finite-or-infinite-proof",
+        "enstrophy-step-bounds",
+        "enstrophy-step-bounds-proof",
         "p4-universality",
         "p4-universality-argument",
         "p4-universality-interpretation",
@@ -157,7 +201,13 @@ export default chapter({
         "root-of-unity-truncation",
         "root-of-unity-truncation-interpretation",
         "tv-rt-string-net-root-of-unity-only",
+        "quantum-integers-vanish-only-at-roots-of-unity",
+        "quantum-integers-vanish-only-at-roots-of-unity-proof",
         "hyperbolic-overlap-saturation",
+        "pair-approach-riccati-law",
+        "pair-approach-riccati-law-proof",
+        "viscous-core-overlap-before-collision",
+        "viscous-core-overlap-before-collision-proof",
         "crow-approach-amplification",
         "q-ns-research-programme",
         "q-metric-contact-deformation",

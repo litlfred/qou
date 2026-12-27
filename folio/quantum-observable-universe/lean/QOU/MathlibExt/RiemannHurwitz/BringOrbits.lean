@@ -88,8 +88,8 @@ theorem exists_isRoots : ∃ α β γ : k, BringWeierstrassPoints.IsRoots 1 α �
     ((2 + α) ^ 2 - 4 * (α ^ 2 + 2 * α + 3)) (show 0 < 2 by norm_num)
   refine ⟨α, (-(2 + α) + d) / 2, (-(2 + α) - d) / 2, ?_, ?_, ?_⟩
   · ring
-  · field_simp; linear_combination -hd
-  · field_simp; linear_combination 4 * hα - α * hd
+  · linear_combination (-1 / 4) * hd
+  · linear_combination hα - α / 4 * hd
 
 section bring
 
@@ -131,8 +131,8 @@ theorem IsBring.isTransitiveType : genus k E = 4 ∧
 /-- **The short orbits of Bring's curve.** The automorphism group has order 120, and it has
 exactly three orbits of fewer than 120 points. They have 24, 30 and 60 points.
 
-Cited result: s40879-023-00706-0#proposition:3.1 (part; missing: that the meromorphic functions on
-the Riemann surface of Bring's curve are this function field) -/
+Cited result: s40879-023-00706-0#proposition:3.1 (part; missing: the statement for
+the Riemann surface, which is `RiemannSurfaceField.bring_orbits`) -/
 theorem IsBring.orbits : Nat.card (E ≃ₐ[k] E) = 120 ∧
     (∀ ν : curvePoints k E, (orbit (E ≃ₐ[k] E) ν).ncard ∈ ({24, 30, 60, 120} : Finset ℕ)) ∧
       ∀ n ∈ ({24, 30, 60} : Finset ℕ), ∃ ν : curvePoints k E, (orbit (E ≃ₐ[k] E) ν).ncard = n ∧

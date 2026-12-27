@@ -4,7 +4,7 @@ export default proof({
   label: "prf:b1-torus-knot-rows-theorem",
   of: "prop:b1-torus-knot-rows-theorem",
   title: "Proof of the period depths at the torus-knot rows",
-  uses: ["prop:b1-torus-knot-rows-theorem", "rem:b1-figure-8-row-depth-reading", "prop:torus-links-not-hyperbolic"],
+  uses: ["prop:b1-torus-knot-rows-theorem", "rem:b1-figure-8-row-depth-reading", "prop:torus-links-not-hyperbolic", "prop:torus-link-simplicial-volume-zero"],
   cites: ["kashaev-tirkkonen2014", "dubois-kashaev2007"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): The Lean declaration takes a context record whose fields are the Bloch--Suslin input, the torus-knot volume-conjecture input (named after Garoufalidis--L\u00ea in Lean) and an implication from both to the row statement for every coprime pair; the theorem applies that implication, so the row statement enters Lean as an assumption." },

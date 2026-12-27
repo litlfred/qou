@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gs-composition-diamond",
+  "kind": "proposition",
+  "title": "Five descriptions of a Gröbner--Shirshov basis",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma",
+    "papers/quantum-observable-universe/blocks/prop-gs-normal-form-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gs-composition-diamond"
+  ],
+  "cites": [
+    "references/bokutchenli2011"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "composition-diamond",
+    "normal-form",
+    "basis"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.NFBasis.compositionDiamond_tfae",
+  "text": "gs-composition-diamond.md",
+  "provenance": "authored"
+}

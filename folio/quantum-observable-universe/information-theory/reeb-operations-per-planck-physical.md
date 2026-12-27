@@ -1,4 +1,4 @@
-At the local :refterm[aether parameter]{#aether-parameter} $q_0$ ([local aether $q$](#prop:local-aether-q)),
+At the local :refterm[aether deformation parameter]{#aether-parameter} $q_0$ ([local aether $q$](#prop:local-aether-q)),
 approximately $10$ iterations of the Julia set dynamics $f_q$ occur within each Planck
 time. Each iteration:
 
@@ -9,5 +9,5 @@ time. Each iteration:
 The link-length resolution within the exceptional divisor grows with each operation.
 After $n$ steps, the divisor resolves knots up to crossing number $n$. Within a single
 :refterm[Planck time]{#planck-time} at $q = q_0$, the exceptional divisor completes $\sim 10$ braiding
-evaluations. This provides ample capacity to resolve the full electron-positron sector
-($c = 3$).
+evaluations. This is enough to resolve the full electron-positron sector
+(crossing number $3$).

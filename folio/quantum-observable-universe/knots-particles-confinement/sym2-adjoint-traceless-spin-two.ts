@@ -12,7 +12,7 @@ export default proposition({
   title:
     "The traceless part of $\\mathrm{Sym}^2(V_1)$ is the spin-$2$ object $V_2$",
   lean: {
-    ref: "qou:QOU.SU2.sym2_adjoint",
+    ref: "qou:SL2.unitary_sym2_adjoint",
     validation: "leanok",
   },
   uses: [
@@ -25,6 +25,7 @@ export default proposition({
   cites: ["fulton-harris1991"],
   tags: ["spin", "gauge-group", "symmetric-square", "clebsch-gordan"],
   authorNotes: [
+    { kind: "status", date: "2026-12-25", body: "Lean reference moved to `SL2.unitary_sym2_adjoint` (MathlibExt.SL2ClebschGordan): the same isomorphism for the unitary elements of $\\mathrm{SL}_2(K)$, $K$ a field of characteristic $0$ with an involution, which for $K = \\mathbb{C}$ is $\\mathrm{SU}(2)$ (QOU.SU2.isSU2 identifies it with Mathlib's matrix group). The former QOU.SU2.sym2_adjoint was this statement read through that identification. Bean qou-wh4o." },
     { kind: "status", date: "2026-12-22", body: "Proved for the group $\\mathrm{SU}(2)$ itself, so `provedIn` is removed: `QOU.SU2.sym2_adjoint` gives $\\mathrm{Sym}^2(V_1) \\cong V_0 \\oplus V_2$ by a map that commutes with $\\mathrm{SU}(2)$. Bean su2p." },
     { kind: "note", date: "2026-12-15", body: "Lean (qou-re46, owner card 2026-12-15 \"A: exact, build sl2 layer\"): Sl2Mod.sym2_adjoint_iso states the cited result exactly. V_j is the sl_2-module V(2j) on Fin (2j+1) → R with its integral action (MathlibExt.Sl2Modules); Sym^2(V_1) is the submodule of swap-invariant tensors in V(2) ⊗ V(2); over any commutative ring R in which 6 is a unit (so over Q, R and C) it is isomorphic to V(0) × V(4) by a linear equivalence that commutes with e, f and h. The map is explicit and integral; its inverse is 1/12 times an explicit integral map (Phi_comp_Psi, Psi_comp_Phi). The same file proves V_1 ⊗ V_1 ≅ V_0 ⊕ V_1 ⊕ V_2 with V_0, V_2 symmetric and V_1 alternating (tensor_V2_V2_decomposition). Axioms: propext, Classical.choice, Quot.sound. The earlier label-bookkeeping declaration QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two is unchanged." },
     { kind: "note", date: "2026-12-08", body: "provedIn (result-completeness case c): the decomposition Sym^2(V_1) ≅ V_0 ⊕ V_2 for SU(2) (sl_2 C) is the plethysm of Fulton–Harris, Lecture 11, §11.2 \"A Little Plethysm\" (section verified against the Springer chapter page and the table of contents; no finer number confirmed). Its use here for the gauge group G = Aut(τ) ≅ SU(2) goes through thm:su2-emergence." },

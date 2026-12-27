@@ -1,0 +1,408 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-26T09:21:50.954304+00:00",
+  "commitSha": "4278583f0306e0b40c02ebc76eaf4cbd2843c456",
+  "assertions": [
+    {
+      "name": "sympy_64dim_su6_axial_nogo_and_stage_t2_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "total_symbolic_defects = 0 (9/9 exact)"
+    },
+    {
+      "name": "borromean_q_catalan_alternating_contraction_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "0.89048439 < G_q=0.91671846 < 0.92879533 < 1"
+    },
+    {
+      "name": "mit_1s_cavity_eigenvalue_and_rms_wall_ratio_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "x0=2.042786943, resid=7.7258585e-116, rho_MIT=0.7289664278"
+    },
+    {
+      "name": "n47_kepler_fcc_ceiling_admits_rBor_and_excludes_r4_without_codata",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "eta(R_Bor)/eta_K=0.9930589 < 1 < eta(R_4)/eta_K=1.289042 (pure-QOU m_pi/M_p)"
+    },
+    {
+      "name": "su6_64dim_one_pion_loop_axial_quenching_nogo_all_regimes",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "g_A^{1-pion-loop (N+Delta)} / g_A^{(0)} < 1 strictly across all 4 Cauchy-Schwarz regimes"
+    },
+    {
+      "name": "axial_born_radiative_dressing_strictly_raises_gA_and_lowers_tau_n",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CB: 1.265621->1.269452 (890.236->885.790 s)"
+    },
+    {
+      "name": "dirac_cavity_4_2_1_transfer_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "P_L=0.17474133, Q_A=0.76701156, Q_orb=0.88350578, mu_S=0.44175289"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max |FLINT - mpmath| = 2.3868091e-113 (< 1e-100)"
+    },
+    {
+      "name": "flint_arb_enclosure_radius_lt_1e-95",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max arb ball radius = 5.5825698e-112 (< 1e-95)"
+    },
+    {
+      "name": "zero_fit_and_zero_fake_retirements",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "fitted_parameters = 0, selected = 'none', fake_retirements = 0 (F20 stays OPEN)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "f20-microscopic-ga-and-rbor",
+  "scriptFile": "f20_microscopic_ga_and_rbor_probe.py",
+  "scriptHash": "cef0765105df",
+  "scriptCommitSha": "4278583f0306e0b40c02ebc76eaf4cbd2843c456",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f20_microscopic_ga_and_rbor_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f20_microscopic_ga_and_rbor_probe.py"
+  },
+  "description": "115/85-dps dual python-flint (arb) + independent mpmath + exact 64-dim SU(6) SymPy certification for F20 residual atoms: (1) non-circular N47 Kepler FCC touching-bag exclusion of R_4 (+28.90% overpacking) and admission of R_Bor (99.31% of Kepler, zero CODATA magnetic moments), (2) unconditional 64-dim SU(6) 1-pion-loop (N+Delta) axial quenching no-go theorem, and (3) positive-sign axial Born radiative dressing, CM-recoil 4:2:1 transfer, and 12-arm tau_n audit backing QOU.Nuclear.F20MicroscopicAxialChargeAndBorromeanRadiusBridge.",
+  "parameters": {
+    "work_dps": 115,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "q0Anchor": "proton",
+    "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "lean_module": "QOU.Nuclear.F20MicroscopicAxialChargeAndBorromeanRadiusBridge",
+    "working_dps": 115,
+    "output_dps": 85,
+    "sympy_exact_verification": {
+      "total_symbolic_defects": 0,
+      "checks": {
+        "su6_64dim_bare_gt_5_over_3": true,
+        "su6_64dim_56plet_closure_and_norms_25_32": true,
+        "su6_64dim_axial_weights_exact_1over9_256over225_32over45": true,
+        "su6_64dim_degenerate_ratio_49_over_57": true,
+        "su6_axial_defect_cleared_identity_zero": true,
+        "su6_axial_positive_definite_sos_completion_zero": true,
+        "mit_cavity_rms_wall_gap_identity_zero": true,
+        "axial_born_radiative_difference_cleared_zero": true,
+        "dirac_cavity_cm_recoil_4_2_1_transfer_exact": true
+      },
+      "su6_64dim_exact_rationals": {
+        "norm_N": "25",
+        "norm_Delta": "32",
+        "c_NN": "1/9",
+        "c_ND": "256/225",
+        "c_DD_norm_to_N": "32/45",
+        "degenerate_axial_ratio": "49/57"
+      }
+    },
+    "atom1_noncircular_rBor_kepler_fcc_85dps": {
+      "G_q_borromean": "0.9167184594755520292197637254908954309035441438889793358378397358139129011350803474547",
+      "G_q_lower_bound_1_minus_inv_3q3": "0.8904843928763922722342787344127195454196541223555235852642555459349189184513571018501",
+      "G_q_upper_bound_plus_inv_5q5": "0.9287953304872125800888545312696611474478626679539004535019009584123605810992875042218",
+      "x0_MIT_1s12": "2.042786942738410977259838304105869296719323135105288859305037348000390549033134008357",
+      "rho_MIT_r_rms_over_R_bag": "0.7289664278173850315828104140324210473319137037166487432133813883904379352549539325427",
+      "mu_pi_pure_QOU_mpi_over_Mp": "0.1487525756896243106193301390586486614284853368461544050484835007440302909610351106896",
+      "Mp_R_Bor": "3.666873837902208116879054901963581723614176575555917343351358943255651604540321389819",
+      "Mp_R_4": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "Mp_R_Kepler_ceiling_at_N47": "3.675397339026873434013359446451407403759277631568026958563983164301226006064120203394",
+      "G_q_Kepler_ceiling_at_N47": "0.9188493347567183585033398616128518509398194078920067396409957910753065015160300508485",
+      "two_R_bag_MIT_over_lbar_pi_R_Bor": "1.496521396053907168139283217989587555472363716288173523843448918265705015010378792067",
+      "two_R_bag_MIT_over_lbar_pi_R_4": "1.632476558735444453376001893778355900471023671062239070356921998489544478057068558207",
+      "eta_bag_over_eta_Kepler_R_Bor": "0.9930589138828869128768485511762106337166959007545829449982734333284953000776853341040",
+      "eta_bag_over_eta_Kepler_R_4": "1.289042048577864749450071059638291193204618102253361812431420621073789143224751353935",
+      "flint_vs_mpmath_max_diff": "2.386809058e-113"
+    },
+    "atom2_microscopic_gA_and_tau_n_85dps": {
+      "su6_64dim_one_pion_loop_quenching_regimes": {
+        "degenerate_SU6_limit": {
+          "g_A_1loop_over_bare_ratio": "0.9413957147517947631034577",
+          "rel_shift_pct": "-5.8604285"
+        },
+        "borromean_physical_Delta_suppression_CS_max": {
+          "g_A_1loop_over_bare_ratio": "0.9107069455553509190247279",
+          "rel_shift_pct": "-8.9293054"
+        },
+        "borromean_physical_Delta_suppression_85pct_CS": {
+          "g_A_1loop_over_bare_ratio": "0.8888124328811294660204373",
+          "rel_shift_pct": "-11.118757"
+        },
+        "pure_N_no_Delta": {
+          "g_A_1loop_over_bare_ratio": "0.7873650391596763409171962",
+          "rel_shift_pct": "-21.263496"
+        }
+      },
+      "g_A_borromean_cb_bare": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+      "delta_RC_born_amp_cb": "0.003027042380039182159724231",
+      "lambda_star_borromean_cb_born_dressed": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
+      "g_A_qcg_bare": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
+      "delta_RC_born_amp_qcg": "0.003013453290530147358171815",
+      "lambda_star_qcg_born_dressed": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
+      "g_A_geometric_GT_4pi_hbar_q": "1.245097564918849908953924059769937175236167473807750121026775054487404061765823251014",
+      "borromean_static_P_L": "0.1747413328751604786072376756651600085543833370884185030056186162750772894234051312835",
+      "tau_n_12arm_matrix": {
+        "wave15_stage3A_ribbon__f20_borromean_cb_bare": {
+          "V_ud_arm": "wave15_stage3A_ribbon",
+          "g_A_arm": "f20_borromean_cb_bare",
+          "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+          "tau_n_pred_s": "890.2356378271299261883553115204167758729754123947643023054244407110110409056890052711",
+          "flint_vs_mpmath_tau_diff_s": "6.341416003e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.766757",
+            "g_A_pull_sigma_pdg2024": "-7.52248",
+            "tau_n_pull_sigma_bottle": "23.6713",
+            "tau_n_pull_sigma_beam": "1.15256"
+          }
+        },
+        "wave15_stage3B_iwahori__f20_borromean_cb_bare": {
+          "V_ud_arm": "wave15_stage3B_iwahori",
+          "g_A_arm": "f20_borromean_cb_bare",
+          "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+          "tau_n_pred_s": "890.1201526784634676863063956125192455905129884966921348890922540939984276644328253473",
+          "flint_vs_mpmath_tau_diff_s": "6.936731821e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.766757",
+            "g_A_pull_sigma_pdg2024": "-7.52248",
+            "tau_n_pull_sigma_bottle": "23.4403",
+            "tau_n_pull_sigma_beam": "1.10007"
+          }
+        },
+        "skew_cayley_3x3__f20_borromean_cb_bare": {
+          "V_ud_arm": "skew_cayley_3x3",
+          "g_A_arm": "f20_borromean_cb_bare",
+          "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
+          "tau_n_pred_s": "889.8113016117113505943528515895146897876269808554120478312881077576432801850955770624",
+          "flint_vs_mpmath_tau_diff_s": "6.672520939e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.766757",
+            "g_A_pull_sigma_pdg2024": "-7.52248",
+            "tau_n_pull_sigma_bottle": "22.8226",
+            "tau_n_pull_sigma_beam": "0.959683"
+          }
+        },
+        "wave15_stage3A_ribbon__f20_borromean_cb_born_dressed": {
+          "V_ud_arm": "wave15_stage3A_ribbon",
+          "g_A_arm": "f20_borromean_cb_born_dressed",
+          "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
+          "tau_n_pred_s": "885.7899957684596309668380128568736083616094352373766121644278845032606947993913760234",
+          "flint_vs_mpmath_tau_diff_s": "7.504251616e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.466374",
+            "g_A_pull_sigma_pdg2024": "-4.57549",
+            "tau_n_pull_sigma_bottle": "14.7800",
+            "tau_n_pull_sigma_beam": "-0.868184"
+          }
+        },
+        "wave15_stage3B_iwahori__f20_borromean_cb_born_dressed": {
+          "V_ud_arm": "wave15_stage3B_iwahori",
+          "g_A_arm": "f20_borromean_cb_born_dressed",
+          "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
+          "tau_n_pred_s": "885.6750873273661432686771287590852543784765647569638320252225842581985377725422182333",
+          "flint_vs_mpmath_tau_diff_s": "8.216215619e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.466374",
+            "g_A_pull_sigma_pdg2024": "-4.57549",
+            "tau_n_pull_sigma_bottle": "14.5502",
+            "tau_n_pull_sigma_beam": "-0.920415"
+          }
+        },
+        "skew_cayley_3x3__f20_borromean_cb_born_dressed": {
+          "V_ud_arm": "skew_cayley_3x3",
+          "g_A_arm": "f20_borromean_cb_born_dressed",
+          "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
+          "tau_n_pred_s": "885.3677785952879892315565614914411898845337295771814823314781470720930179371006665753",
+          "flint_vs_mpmath_tau_diff_s": "8.177163596e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.466374",
+            "g_A_pull_sigma_pdg2024": "-4.57549",
+            "tau_n_pull_sigma_bottle": "13.9356",
+            "tau_n_pull_sigma_beam": "-1.06010"
+          }
+        },
+        "wave15_stage3A_ribbon__qcg_shared_g_bare": {
+          "V_ud_arm": "wave15_stage3A_ribbon",
+          "g_A_arm": "qcg_shared_g_bare",
+          "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
+          "tau_n_pred_s": "886.4113524962582008548019319000980057228417281860682043801388282560545256958317300260",
+          "flint_vs_mpmath_tau_diff_s": "5.655316886e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.508484",
+            "g_A_pull_sigma_pdg2024": "-4.98862",
+            "tau_n_pull_sigma_bottle": "16.0227",
+            "tau_n_pull_sigma_beam": "-0.585749"
+          }
+        },
+        "wave15_stage3B_iwahori__qcg_shared_g_bare": {
+          "V_ud_arm": "wave15_stage3B_iwahori",
+          "g_A_arm": "qcg_shared_g_bare",
+          "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
+          "tau_n_pred_s": "886.2963634501304551861350768056809711828774785876965483719197070307516773792659610609",
+          "flint_vs_mpmath_tau_diff_s": "6.641645150e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.508484",
+            "g_A_pull_sigma_pdg2024": "-4.98862",
+            "tau_n_pull_sigma_bottle": "15.7927",
+            "tau_n_pull_sigma_beam": "-0.638017"
+          }
+        },
+        "skew_cayley_3x3__qcg_shared_g_bare": {
+          "V_ud_arm": "skew_cayley_3x3",
+          "g_A_arm": "qcg_shared_g_bare",
+          "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
+          "tau_n_pred_s": "885.9888391496341657041979256831800501594547753940559856437392774397809522623111149041",
+          "flint_vs_mpmath_tau_diff_s": "6.503504375e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.508484",
+            "g_A_pull_sigma_pdg2024": "-4.98862",
+            "tau_n_pull_sigma_bottle": "15.1777",
+            "tau_n_pull_sigma_beam": "-0.777800"
+          }
+        },
+        "wave15_stage3A_ribbon__qcg_lambda_star_born_dressed": {
+          "V_ud_arm": "wave15_stage3A_ribbon",
+          "g_A_arm": "qcg_lambda_star_born_dressed",
+          "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
+          "tau_n_pred_s": "882.0006909917736078317202192140999284317008914170238101954436279667508381570333810468",
+          "flint_vs_mpmath_tau_diff_s": "6.994203579e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.208671",
+            "g_A_pull_sigma_pdg2024": "-2.04722",
+            "tau_n_pull_sigma_bottle": "7.20138",
+            "tau_n_pull_sigma_beam": "-2.59060"
+          }
+        },
+        "wave15_stage3B_iwahori__qcg_lambda_star_born_dressed": {
+          "V_ud_arm": "wave15_stage3B_iwahori",
+          "g_A_arm": "qcg_lambda_star_born_dressed",
+          "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
+          "tau_n_pred_s": "881.8862741153927463467381006742959684564709573215445499399609694904465836518555168497",
+          "flint_vs_mpmath_tau_diff_s": "7.152159896e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.208671",
+            "g_A_pull_sigma_pdg2024": "-2.04722",
+            "tau_n_pull_sigma_bottle": "6.97255",
+            "tau_n_pull_sigma_beam": "-2.64260"
+          }
+        },
+        "skew_cayley_3x3__qcg_lambda_star_born_dressed": {
+          "V_ud_arm": "skew_cayley_3x3",
+          "g_A_arm": "qcg_lambda_star_born_dressed",
+          "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
+          "tau_n_pred_s": "881.5802800137032216528679616079703532883541874569584656382226299507318428890603645042",
+          "flint_vs_mpmath_tau_diff_s": "7.434927759e-112",
+          "diagnostic_post_hoc": {
+            "g_A_rel_pct_vs_pdg2024": "-0.208671",
+            "g_A_pull_sigma_pdg2024": "-2.04722",
+            "tau_n_pull_sigma_bottle": "6.36056",
+            "tau_n_pull_sigma_beam": "-2.78169"
+          }
+        }
+      }
+    },
+    "pure_qou_cm_recoil_sensitivity_and_verdict": {
+      "dirac_cavity_dln_gA_over_dln_PL": "-0.3037613214043745309194664",
+      "dirac_cavity_rel_pct_PL_per_pct_gA": "3.292058367986803170657243",
+      "dirac_cavity_abs_dPL_per_pct_gA": "0.005752586671248395213927623",
+      "born_dressing_tau_n_step_cb_s": "-4.44564",
+      "honest_f20_residual_verdict": "F20 remains OPEN (fake_retirements = 0). Atom 1 (R_Bor vs R_4) is upgraded from CODATA-match selection to a non-empirical conditional structural lock on N47 + MIT cavity geometry: classical R_4 violates the Kepler FCC close-packing ceiling by +28.90% (eta/eta_K = 1.2890), while R_Bor satisfies it at 99.31% (eta/eta_K = 0.9931, 2 R_bag^MIT/lbar_pi = 1.4965 vs 3/2). Atom 2 proves unconditionally from 64-dim SU(6) that 1-pion-loop (N + Delta) dressing ALWAYS quenches g_A (can never supply +delta g_A); applying QOU's positive axial Born radiative dressing lowers Borromean CB tau_n by -4.45 s (890.24 -> 885.79 s), leaving an honest irreducible +0.209% (lambda_*^{qCG}: 881.58..882.00 s) to +0.466% (lambda_*^{CB}: 885.37..885.79 s) microscopic axial-charge gap (0.69%..1.54% of P_L) above PDG Bottle 878.4 +/- 0.5 s."
+    },
+    "cross_engine_certification": {
+      "overall_flint_vs_mpmath_max_diff": "2.386809058e-113",
+      "max_flint_arb_ball_radius": "5.582569759e-112"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "warning": "Strictly post-hoc empirical benchmarks. NEVER used upstream in QOU derivations and NEVER used as pass/fail assertion gates (#19239 section 4).",
+      "targets": {
+        "pdg2024_g_A": {
+          "value": "1.2754",
+          "uncertainty": "0.0013",
+          "units": "dimensionless",
+          "source": "PDG 2024 Review of Particle Physics (Phys. Rev. D 110, 030001)"
+        },
+        "flag2024_g_A_nf211": {
+          "value": "1.2642",
+          "uncertainty": "0.0093",
+          "units": "dimensionless",
+          "source": "FLAG 2024 Lattice QCD Review (Nf = 2+1+1 average)"
+        },
+        "pdg2024_tau_n_bottle_s": {
+          "value": "878.4",
+          "uncertainty": "0.5",
+          "units": "s",
+          "source": "PDG 2024 bottle (UCN storage) world average"
+        },
+        "pdg2024_tau_n_beam_s": {
+          "value": "887.7",
+          "uncertainty": "2.2",
+          "units": "s",
+          "source": "PDG 2024 cold-neutron beam average (Yue et al., Phys. Rev. Lett. 111, 222501)"
+        },
+        "codata2022_dG_MEC_required": {
+          "value": "0.132862598",
+          "uncertainty": "0.000000040",
+          "units": "dimensionless",
+          "source": "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002)"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

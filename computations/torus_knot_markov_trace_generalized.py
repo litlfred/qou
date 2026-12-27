@@ -88,11 +88,10 @@ sys.path.insert(0, str(HERE))
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 Q_0 = Q_MP
-Q_0_F64 = float(Q_0)
 
 
 def torus_knot_braid_word(N: int, k: int) -> list[tuple[int, int]]:
@@ -107,8 +106,21 @@ def torus_knot_braid_word(N: int, k: int) -> list[tuple[int, int]]:
     return base * k
 
 
-def trM_torus_knot(N: int, k: int, q_f64: float = Q_0_F64) -> float:
-    """tr_M(T(N, k)) via q-Schur closed-form y_λ + chi_lambda_braid.
+def _q_schur_weights_mp(shapes: list[list[int]], N: int, q_val: mp.mpf) -> list[mp.mpf]:
+    """Exact q-Schur closed-form weights y_λ(q) = q^{content_sum(λ)} / [N]_q! in mpmath."""
+    h_q = q_val - mp.mpf(1) / q_val
+    n_fac = mp.mpf(1)
+    for m in range(1, N + 1):
+        n_fac *= (q_val ** m - q_val ** (-m)) / h_q
+    weights = []
+    for shape in shapes:
+        c_sum = sum(j - i for i, row in enumerate(shape) for j in range(row))
+        weights.append((q_val ** c_sum) / n_fac)
+    return weights
+
+
+def trM_torus_knot(N: int, k: int, q_val: mp.mpf = Q_0, dps: int = 60) -> mp.mpf:
+    """tr_M(T(N, k)) via q-Schur closed-form y_λ + chi_lambdas_braid_mpfr.
 
     Closed form for y_λ on H_N(q) from PR #1256:
       y_λ(q) = q^{content_sum(λ)} / [N]_q!
@@ -116,17 +128,19 @@ def trM_torus_knot(N: int, k: int, q_f64: float = Q_0_F64) -> float:
     Markov trace:
       tr_M(T(N, k)) = Σ_λ y_λ · χ_λ(braid)
 
-    Uses Rust upstream pn.trace_weights_n_q_schur + pn.chi_lambdas_braid.
+    Uses 60-dps MPFR characters via pn.chi_lambdas_braid_mpfr and exact
+    mpmath q-Schur weights.
     """
     shapes = pn.partitions_of(N)
-    y_lambda = pn.trace_weights_n_q_schur(N, q_f64)
+    y_lambda = _q_schur_weights_mp(shapes, N, q_val)
     word = torus_knot_braid_word(N, k)
-    chi_vals = pn.chi_lambdas_braid(shapes, word, q_f64)
-    return sum(y_lambda[i] * chi_vals[i] for i in range(len(shapes)))
+    q_str = mp.nstr(q_val, dps + 5, strip_zeros=False)
+    chi_strs = pn.chi_lambdas_braid_mpfr(shapes, word, q_str, dps)
+    return mp.fsum(y_lambda[i] * mp.mpf(chi_strs[i]) for i in range(len(shapes)))
 
 
-def h_expansion_via_fit(N: int, k: int, max_order: int = 6) -> list[float]:
-    """Fit polynomial in h to tr_M(T(N, k)) over multiple q samples."""
+def h_expansion_via_fit(N: int, k: int, max_order: int = 6) -> list[mp.mpf]:
+    """Fit polynomial in h to tr_M(T(N, k)) over multiple q samples in mpmath."""
     n_samples = max_order + 2
     h_samples = [mp.mpf("0.005") * (i + 1) for i in range(n_samples)]
 
@@ -134,23 +148,26 @@ def h_expansion_via_fit(N: int, k: int, max_order: int = 6) -> list[float]:
     for h_val in h_samples:
         # q = (h + sqrt(h² + 4)) / 2
         q_mpf = (h_val + mp.sqrt(h_val * h_val + 4)) / 2
-        q_f = float(q_mpf)
-        tr = trM_torus_knot(N, k, q_f)
+        tr = trM_torus_knot(N, k, q_mpf)
         tr_values.append(tr)
 
-    # Fit polynomial in h
-    h_vec = [float(h) for h in h_samples]
-    # Vandermonde matrix [h^0, h^1, ..., h^max_order]
-    import numpy as np
-    V = np.array([[h**j for j in range(max_order + 1)] for h in h_vec])
-    coefs, *_ = np.linalg.lstsq(V, np.array(tr_values), rcond=None)
-    return [float(c) for c in coefs]
+    # Fit polynomial in h via mpmath normal equations (avoids f64 Vandermonde noise)
+    n_coeffs = max_order + 1
+    V = mp.matrix(n_samples, n_coeffs)
+    R = mp.matrix(n_samples, 1)
+    for i, (h_val, tv) in enumerate(zip(h_samples, tr_values)):
+        for j in range(n_coeffs):
+            V[i, j] = h_val ** j
+        R[i, 0] = tv
+    VT = V.T
+    coefs = mp.lu_solve(VT * V, VT * R)
+    return [coefs[j, 0] for j in range(n_coeffs)]
 
 
 def main() -> int:
     print("=" * 100)
     print("Generalized torus-knot Markov trace via q-Schur closed form")
-    print(f"  q_0 = {Q_0_F64:.10f}    h_0 = {Q_0_F64 - 1/Q_0_F64:.10f}")
+    print(f"  q_0 = {float(Q_0):.10f}    h_0 = {float(Q_0 - 1/Q_0):.10f}")
     print("=" * 100)
     print()
 
@@ -173,29 +190,29 @@ def main() -> int:
     results = []
     for N, k, label in targets:
         print(f"━━ T({N}, {k}) — {label} ━━")
-        tr = trM_torus_knot(N, k, Q_0_F64)
+        tr = trM_torus_knot(N, k, Q_0)
         h_coefs = h_expansion_via_fit(N, k, max_order=6)
-        print(f"  tr_M(T({N},{k})) at q_0 = {tr:.10f}")
-        print(f"  h-expansion: {' + '.join(f'{c:+.4f}·h^{j}' for j, c in enumerate(h_coefs) if abs(c) > 1e-4)}")
+        print(f"  tr_M(T({N},{k})) at q_0 = {float(tr):.10f}")
+        print(f"  h-expansion: {' + '.join(f'{float(c):+.4f}·h^{j}' for j, c in enumerate(h_coefs) if abs(c) > mp.mpf('1e-4'))}")
         results.append({
             "N": N, "k": k, "label": label,
-            "tr_M_at_q0": float(tr),
-            "h_expansion": h_coefs,
+            "tr_M_at_q0": fmt(tr),
+            "h_expansion": [fmt(c) for c in h_coefs],
         })
         print()
 
     # Cross-check: H_2 results should match sibling 5418678c8 hardcoded values
     print("=== H_2 cross-check (sibling 5418678c8 hardcode reproduction) ===")
-    qi = 1 / Q_0_F64
-    sq_2_q = Q_0_F64 + qi
+    qi = mp.mpf(1) / Q_0
+    sq_2_q = Q_0 + qi
     for k in [3, 4, 6, 8]:
-        y_2 = Q_0_F64 / sq_2_q
+        y_2 = Q_0 / sq_2_q
         y_11 = qi / sq_2_q
         sign = (-1) ** k
-        tr_hardcode = y_2 * Q_0_F64 ** k + y_11 * sign * qi ** k
-        tr_generic = trM_torus_knot(2, k, Q_0_F64)
+        tr_hardcode = y_2 * Q_0 ** k + y_11 * sign * qi ** k
+        tr_generic = trM_torus_knot(2, k, Q_0)
         diff = abs(tr_hardcode - tr_generic)
-        print(f"  T(2,{k}): hardcode={tr_hardcode:.10f}, generic={tr_generic:.10f}, |diff|={diff:.2e}")
+        print(f"  T(2,{k}): hardcode={float(tr_hardcode):.10f}, generic={float(tr_generic):.10f}, |diff|={mp.nstr(diff, 3)}")
 
     # Witness
     w = WitnessBuilder("torus-knot-markov-trace-generalized", engine="python+pyhecke-native")
@@ -203,15 +220,15 @@ def main() -> int:
         "Generalized torus-knot Markov trace via q-Schur closed-form weights "
         "(PR #1256 trace_weights_n_q_schur). Extends sibling commit 5418678c8 "
         "from H_2 only (T(2,k) for W/Z/H) to arbitrary H_N (T(N,k) for any N≥2). "
-        "Uses Rust upstream pn.trace_weights_n_q_schur(N, q) + pn.chi_lambda_braid "
+        "Uses exact mpmath q-Schur weights + Rust pn.chi_lambdas_braid_mpfr "
         "directly — no LP, no hardcoded y_λ values. q-Schur convention with "
         "tr(σ_i) = h = q - q⁻¹."
     )
-    w.add_parameter("q_0", Q_0_F64)
+    w.add_parameter("q_0", fmt(Q_0))
     w.add_parameter("trace_convention", "q-Schur (tr(σ_i) = h = q - q⁻¹)")
     w.add_parameter(
         "upstream_function",
-        "pn.trace_weights_n_q_schur(N, q) — PR #1256 commit 4059af433",
+        "pn.chi_lambdas_braid_mpfr + exact mpmath q-Schur weights (PR #1256 closed form)",
     )
     w.add_data("per_torus_knot_results", results)
 

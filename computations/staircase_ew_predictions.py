@@ -51,13 +51,14 @@ import sympy as sp
 COMP_DIR = Path(__file__).parent
 sys.path.insert(0, str(COMP_DIR))
 
+from decimal import Decimal
 from witness_base import WitnessBuilder
 from q_parameter import Q_50_DIGIT_STR
-from hecke_character_symbolic import _hoefsmit_build
+from hecke_character_symbolic import standard_young_tableaux
 
 # ── Physical constants ──────────────────────────────────────────────
-COT_W_CODATA = 1.8230678710486174   # cot θ_W = cos/sin, CODATA 2018
-SIN2_W_CODATA = 0.23129             # sin² θ_W, CODATA 2018
+SIN2_W_CODATA = float(Decimal("0.23129"))                          # sin² θ_W, CODATA 2018
+COT_W_CODATA = math.sqrt((1.0 - SIN2_W_CODATA) / SIN2_W_CODATA)   # cot θ_W = cos/sin, CODATA 2018
 
 Q_SYM = sp.Float(Q_50_DIGIT_STR, 50)
 Q0 = float(Q_SYM)
@@ -133,29 +134,80 @@ def beta_ew_word(n_strands: int) -> list[int]:
 
 # ── Core computation ────────────────────────────────────────────────
 
+def _hoefsmit_build_numpy(shape: tuple[int, ...], q_sym: sp.Float) -> tuple[list[np.ndarray], int]:
+    """Exact same Hoefsmit seminormal generators as `_hoefsmit_build`, built
+    directly in numpy.complex128 using O(dim) dict lookup and per-rho exact
+    50-digit scalar caching instead of O(dim²) dense SymPy matrix allocation."""
+    n = sum(shape)
+    syts, _, contents = standard_young_tableaux(list(shape))
+    dim = len(syts)
+    if dim == 0:
+        return [], 0
+    syt_keys = [tuple(s[m] for m in range(1, n + 1)) for s in syts]
+    key_to_idx = {key: idx for idx, key in enumerate(syt_keys)}
+    h_sym = q_sym - q_sym ** (-1)
+    # Only O(n) distinct integer axial distances rho occur; evaluate each once at 50 dps
+    diag_cache: dict[int, complex] = {}
+    block_cache: dict[int, tuple[complex, complex, complex]] = {}
+
+    def _diag_a(rho: int) -> complex:
+        v = diag_cache.get(rho)
+        if v is None:
+            v = complex(sp.N(sp.cancel(h_sym / (1 - q_sym ** (-2 * rho))), 50))
+            diag_cache[rho] = v
+        return v
+
+    def _block_2x2(rho: int) -> tuple[complex, complex, complex]:
+        v = block_cache.get(rho)
+        if v is None:
+            a_s = sp.cancel(h_sym / (1 - q_sym ** (-2 * rho)))
+            ap_s = sp.cancel(h_sym / (1 - q_sym ** (2 * rho)))
+            b_s = sp.sqrt(sp.cancel(a_s * ap_s + 1))
+            v = (complex(sp.N(a_s, 50)), complex(sp.N(ap_s, 50)), complex(sp.N(b_s, 50)))
+            block_cache[rho] = v
+        return v
+
+    gen_np: list[np.ndarray] = []
+    for k in range(1, n):
+        M = np.zeros((dim, dim), dtype=np.complex128)
+        processed: set[int] = set()
+        for i in range(dim):
+            if i in processed:
+                continue
+            key = syt_keys[i]
+            ci_k = key[k - 1]
+            ci_k1 = key[k]
+            rho = contents[ci_k1] - contents[ci_k]
+            swap_list = list(key)
+            swap_list[k - 1], swap_list[k] = ci_k1, ci_k
+            j = key_to_idx.get(tuple(swap_list))
+            if j is None:
+                M[i, i] = _diag_a(rho)
+                processed.add(i)
+            else:
+                a, a_prime, b = _block_2x2(rho)
+                M[i, i] = a
+                M[j, j] = a_prime
+                M[i, j] = b
+                M[j, i] = b
+                processed.add(i)
+                processed.add(j)
+        gen_np.append(M)
+    return gen_np, dim
+
+
 def build_ew_matrix_numpy(
     shape: tuple[int, ...],
     q_sym: sp.Float,
     word: list[int],
     label: str = "",
 ) -> tuple[np.ndarray | None, int, float]:
-    """Build β_EW matrix for ``shape`` and return (M_numpy, dim, build_time).
-
-    Strategy: sympy-Float for generator build, numpy for word product.
-    """
+    """Build β_EW matrix for ``shape`` and return (M_numpy, dim, build_time)."""
     t0 = time.time()
-    generators, dim, _ = _hoefsmit_build(list(shape), q_sym)
+    gen_np, dim = _hoefsmit_build_numpy(shape, q_sym)
     build_s = time.time() - t0
     if label:
         print(f"    {label}: Hoefsmit build done in {build_s:.1f}s  (dim={dim})")
-
-    # Convert to numpy (fast)
-    t1 = time.time()
-    gen_np = [
-        np.array(M.tolist(), dtype=np.complex128)
-        for M in generators
-    ]
-    conv_s = time.time() - t1
 
     # Word product in numpy
     t2 = time.time()
@@ -166,7 +218,7 @@ def build_ew_matrix_numpy(
     prod_s = time.time() - t2
 
     if label:
-        print(f"    convert: {conv_s:.2f}s  word product: {prod_s:.2f}s")
+        print(f"    word product: {prod_s:.2f}s")
 
     total = time.time() - t0
     return M, dim, total
@@ -284,10 +336,10 @@ def corner_gen_eigenvalues(
     label: str,
 ) -> dict:
     """Eigenvalues of σ_0 (the corner generator) on V_shape."""
-    generators, dim, _ = _hoefsmit_build(list(shape), q_sym)
-    if not generators:
+    gen_np, dim = _hoefsmit_build_numpy(shape, q_sym)
+    if not gen_np:
         return {}
-    sigma0_np = np.array(generators[0].tolist(), dtype=np.complex128)
+    sigma0_np = gen_np[0]
     eigs = sorted(np.real(np.linalg.eigvals(sigma0_np)).tolist(), reverse=True)
 
     # Q-integer and hook analysis

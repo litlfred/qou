@@ -41,7 +41,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "gg_ntower"))
 import gg_ntower_probe as g  # noqa: E402
 
-mp.mp.dps = 60
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(60)
 q, K = g.q, g.K
 Q0 = mp.mpf(g.Q_50_DIGIT_STR)
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)

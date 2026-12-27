@@ -266,6 +266,22 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Statement: the clause 'as the chart-swap conjecture predicts' is dropped from the first hypothesis; the hypothesis itself (undeformed Reeb flow acts on Z by phase rotations) and the rotation law are unchanged and still stated as assumptions. Proof: the matching attribution sentence replaced by 'It is assumed here rather than derived'; argument unchanged.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "21934f067fff",
+          "ts": "f9a359cb403c",
+          "lean": "71c3e1e2ae6a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

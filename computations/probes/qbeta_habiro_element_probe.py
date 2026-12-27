@@ -563,7 +563,10 @@ def main() -> int:
         source="habiro_sum_mp(atom, u0) matches tr_M_at_q0 to ≤ 10 ppm "
                "via the corrected (u;u)_m Pochhammer + D(u) division.",
     )
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Habiro element probe at canonical proton anchor Q_50_DIGIT_STR",
+    })
     print(f"  ✓ Witness: qbeta-habiro-element-probe.witness.json")
     return 0
 

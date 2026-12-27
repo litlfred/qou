@@ -155,7 +155,7 @@ def main() -> int:
     w.add_data("S_free", mp.nstr(S_free, 50))
     w.add_data("rows", rows)
     w.add_data("verdict", verdict)
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates symmetrized binding closure at canonical proton-anchored q_parameter.Q_MP"})
     print(f"\n Witness: {out}")
     return 0
 

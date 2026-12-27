@@ -74,7 +74,7 @@ $$
 the $n = 3$ instance of the two-row closed form
 $y_{(n-k,k)} = [n-2k+1]_q/[2]_q^{\,n}$.
 
-**What the characterisation replaces**
+**Replaced characterisation**
 
 The selection criterion for the Markov trace is not non-degeneracy. The trace at $z = q^{3}/(q^{2}+1)$
 violates non-degeneracy by construction --- the pairing has a radical, and the radical
@@ -90,7 +90,7 @@ $n \le 2$ and bites at $n = 3$.
 **Archimedean specialisation.** What follows sits on the archimedean side of the
 algebraic→archimedean wall: it invokes real- or complex-analytic constructs --- real-valued
 physical observables, real-analytic bounds, transcendental constants, or numerical
-evaluation at the aether parameter $q_0$. Any generic categorical or
+evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At
 $q_0 = 1.10997858275138080759$ the Markov parameter evaluates to

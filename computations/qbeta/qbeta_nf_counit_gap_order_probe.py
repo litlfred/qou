@@ -203,7 +203,7 @@ def main() -> int:
     # numerics at the proton pin — reproduce the audit's 1.00579
     import mpmath as mp
     with mp.workdps(max(50, mp.mp.dps)):
-        q0 = mp.mpf(str(q_at()))
+        q0 = q_at(mp.mp.dps)
         hm = q0 - 1 / q0
 
         def ev(e):

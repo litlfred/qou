@@ -38,7 +38,6 @@ import qbeta_e0  # noqa: E402
 from codata_constants import Q_BETA_MEV  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 70
 q = sp.symbols("q", positive=True)
 h = q - 1 / q
 D2 = q + 1 / q
@@ -68,11 +67,17 @@ def eps_flavour(Xp, Xn):
 
 
 def at_q0(e):
-    v = sp.Rational(sp.simplify(sp.sympify(e).subs(q, Q0)))
-    return mp.mpf(int(v.p)) / mp.mpf(int(v.q))
+    with mp.workdps(max(70, mp.mp.dps)):
+        v = sp.Rational(sp.simplify(sp.sympify(e).subs(q, Q0)))
+        return mp.mpf(int(v.p)) / mp.mpf(int(v.q))
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     E0 = qbeta_e0.canonical()
     codata = mp.mpf(str(Q_BETA_MEV))
     with open(os.path.join(ROOT, "computations/per-observable-100x-status.witness.json")) as fh:

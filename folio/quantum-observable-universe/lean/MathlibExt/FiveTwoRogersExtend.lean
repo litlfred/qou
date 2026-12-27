@@ -107,7 +107,7 @@ theorem landen_mem_unit {x : ℝ} (hx : x < 0) : 0 ≤ x / (x - 1) ∧ x / (x - 
   refine ⟨le_of_lt (div_pos_of_neg_of_neg hx hd), ?_⟩
   have hne : x - 1 ≠ 0 := ne_of_lt hd
   have key : x / (x - 1) - 1 = 1 / (x - 1) := by
-    field_simp
+    rw [eq_div_iff hne, sub_mul, div_mul_cancel₀ _ hne]
     ring
   have hneg : 1 / (x - 1) < 0 := div_neg_of_pos_of_neg one_pos hd
   linarith

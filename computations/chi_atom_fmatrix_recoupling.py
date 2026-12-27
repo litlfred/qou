@@ -81,12 +81,11 @@ ATOM_ORACLE = {
 
 def load_atom_oracle(atom: str, dps: int = 50) -> dict[tuple, "mp.mpf"]:
     """Cached MPFR atom χ^λ — the per-A validation target for recoupling."""
-    if mp.mp.dps < dps:
-        mp.mp.dps = dps
-    f = HERE / ATOM_ORACLE[atom]
-    d = json.loads(f.read_text())
-    bp = d.get("by_partition") or d["data"]["by_partition"]
-    return {tuple(p["partition"]): mp.mpf(str(p["chi_lambda"])) for p in bp}
+    with mp.workdps(max(mp.mp.dps, dps)):
+        f = HERE / ATOM_ORACLE[atom]
+        d = json.loads(f.read_text())
+        bp = d.get("by_partition") or d["data"]["by_partition"]
+        return {tuple(p["partition"]): mp.mpf(str(p["chi_lambda"])) for p in bp}
 
 
 def validate_toolchain(dps: int = 50) -> bool:
@@ -99,21 +98,21 @@ def validate_toolchain(dps: int = 50) -> bool:
     from mass_at_3A_proper import atom_braid_word_3A
     from q_parameter import Q_50_DIGIT_STR
     from lr_coefficients import partitions_of
-    mp.mp.dps = max(mp.mp.dps, dps)
-    q = mp.mpf(Q_50_DIGIT_STR)
-    word = atom_braid_word_3A(1, 1)
-    native = chi_all_partitions_cd_mpfr(6, word, dps=dps)
-    max_rel = mp.mpf(0)
-    for lam in partitions_of(6):
-        lam = tuple(lam)
-        cf = chi_lambda_fast_mp(lam, word, q).real
-        nv = native[lam]
-        if nv != 0:
-            max_rel = max(max_rel, abs(cf - nv) / abs(nv))
-    ok = max_rel < mp.mpf(10) ** -12
-    print(f"  char_fast(mpmath) ≡ pyhecke_native on deuteron word: "
-          f"max_rel={mp.nstr(max_rel, 4)}  {'OK' if ok else 'MISMATCH'}")
-    return ok
+    with mp.workdps(max(mp.mp.dps, dps)):
+        q = mp.mpf(Q_50_DIGIT_STR)
+        word = atom_braid_word_3A(1, 1)
+        native = chi_all_partitions_cd_mpfr(6, word, dps=dps)
+        max_rel = mp.mpf(0)
+        for lam in partitions_of(6):
+            lam = tuple(lam)
+            cf = chi_lambda_fast_mp(lam, word, q).real
+            nv = native[lam]
+            if nv != 0:
+                max_rel = max(max_rel, abs(cf - nv) / abs(nv))
+        ok = max_rel < mp.mpf(10) ** -12
+        print(f"  char_fast(mpmath) ≡ pyhecke_native on deuteron word: "
+              f"max_rel={mp.nstr(max_rel, 4)}  {'OK' if ok else 'MISMATCH'}")
+        return ok
 
 
 if __name__ == "__main__":

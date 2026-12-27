@@ -11,7 +11,7 @@ term converges to `4G`,
 
 This module VALIDATES that input and pins the saddle:
 
-  1. Discrete saddle (argmax over n,k of log S_{n,k}) converges to the location
+  1. Discrete saddle (maximizer over n,k of log S_{n,k}) converges to the location
          (t*, x*) = (n*/N, k*/N) → (1/2, 1/4),
      and (2π/N)·log S_max → 4G (monotone from below; slow (3/2)logN/N tail).
 
@@ -19,10 +19,10 @@ This module VALIDATES that input and pins the saddle:
          2π · ∫_0^{1/2} [ log 2 + 2 log sin(π(u+1/4)) − log sin(π u) ] du  =  4G
      verified to 40 digits (= 8·Λ(π/4), the ideal regular octahedron).
 
-So the Lean obligation is concrete: with nseq N = argmax level (→ N/2) and kseq
-the inner argmax (→ N/4), the log(2 sin) Riemann sum converges to the above
-integral = 4G — exactly the Clausen/Lobachevsky machinery already landed for the
-figure-eight (`QOU.Knot.FigureEightVolumeSaddle` / `QOU.Knot.Clausen`).
+So the Lean obligation is concrete: with nseq N = maximizing level (→ N/2) and kseq
+the exact inner maximizer (N - n - 1)//2 (→ N/4), the log(2 sin) Riemann sum converges
+to the above integral = 4G — exactly the Clausen/Lobachevsky machinery already landed
+for the figure-eight (`QOU.Knot.FigureEightVolumeSaddle` / `QOU.Knot.Clausen`).
 
 Audit-only; no wiring.  -- Ref: [vanderveen2008] arXiv:math/0611181
 """
@@ -39,11 +39,9 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
@@ -51,18 +49,27 @@ VOL_4G = _NI.VOL_WHITEHEAD   # 4·Catalan = 8·Λ(π/4) = Vol(Whitehead)
 
 
 def discrete_saddle(N: int):
-    """(value, n*, k*) maximizing log S_{n,k} over 1≤n<N, 0≤k≤N-1-n."""
-    m = np.arange(N + 2)
-    with np.errstate(divide="ignore"):
-        a = np.log(np.sin(m * math.pi / N))     # a[m] = log sin(mπ/N)
-    best = (-1e18, 0, 0)
-    logS = np.zeros(N)
+    """(value, n*, k*) maximizing log S_{n,k} over 1≤n<N, 0≤k≤N-1-n.
+
+    Because log sin(πt) is strictly concave and symmetric around t = 1/2 on (0, 1),
+    for every fixed n the inner sum Σ_{j=1}^n log sin((k+j)π/N) attains its exact
+    maximum at k*(n) = (N - n - 1) // 2. Prefix sums then evaluate all n in O(N).
+    """
+    import mpmath as mp
+    log2 = mp.log(2)
+    pi_over_N = mp.pi / N
+    pref = [mp.mpf(0)] * N
+    for m in range(1, N):
+        pref[m] = pref[m - 1] + mp.log(mp.sin(m * pi_over_N))
+    best_val = None
+    best_n = 0
+    best_k = 0
     for n in range(1, N):
-        logS[:N - n] = logS[:N - n] + math.log(2) + 2 * a[np.arange(N - n) + n] - a[n]
-        km = int(np.argmax(logS[:N - n]))
-        if logS[km] > best[0]:
-            best = (float(logS[km]), n, km)
-    return best
+        km = (N - n - 1) // 2
+        val = n * log2 + 2 * (pref[km + n] - pref[km]) - pref[n]
+        if best_val is None or val > best_val:
+            best_val, best_n, best_k = val, n, km
+    return best_val, best_n, best_k
 
 
 def continuum_saddle_value():

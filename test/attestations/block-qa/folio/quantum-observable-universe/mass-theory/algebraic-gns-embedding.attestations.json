@@ -197,6 +197,23 @@
         "reviewed_at": "2026-12-11T15:36:30.252Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "AlgebraicGnsEmbedding.lean:219 algebraic_gns_construction: for tr real-linear with hpos (tr(x*x)>=0), hcyc (tracial) and hherm (tr(x*) = tr x), null set is a two-sided ideal, form well defined and definite, action descends, is a *-action and is faithful mod N. Statement now states (P) positivity+hermitian as hypothesis and claims exactly these, with completion/positivity source moved to rem:algebraic-gns-completion. Proof .md walks the Cauchy-Schwarz argument per clause. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "456ada14d8b3",
+          "ts": "6d2927cb9cdc",
+          "lean": "60f160dce650",
+          "lean_statement": "3c796f0dc95b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bd5660a8123a489392be4903c06eb3bde5c7b15e",
+        "evidence": "markovLim_gns",
+        "notes": "Compared the statement, the narrative proof and markovLim_gns clause by clause: (P) positivity, traciality and hermitian symmetry; two-sided ideal; well-defined form, definite modulo null elements; adjoint identity; faithful action on the trace-quotient. Lean is over any linearly ordered commutative ring with q and q + 1/q units, and the paper's case is the real numbers with q > 0. The narrative positivity step matches kappa_pos, act_dag and markovFamily_dag_mul. Uniqueness of the trace is markovLim_unique."
       }
     ],
     "proof-rater-strategy-clarity": [

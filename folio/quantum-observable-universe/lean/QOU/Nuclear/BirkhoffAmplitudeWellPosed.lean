@@ -1,3 +1,4 @@
+-- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
@@ -10,6 +11,7 @@ import Mathlib.Tactic
 `E` to the GLOBAL `0↔∞` Birkhoff connection matrix `P = (X^∞)⁻¹ X^0` of the DM q-cubic
 carrier C1:
 
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 * `QOU.QBeta.A3AntiSelfAdjointLift` (#4611) bracketed the A=3 lift `r* = μ₃/c₃ ≈ 1.585` to
   **one** free real DOF — the anti-self-adjoint amplitude `E := C + σ B` — and proved
   `E ↦ factor` is an affine **bijection** (`amplitude_surjective`/`amplitude_injective`),

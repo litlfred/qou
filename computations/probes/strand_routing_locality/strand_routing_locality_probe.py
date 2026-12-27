@@ -26,6 +26,9 @@ sys.path.insert(0, str(MC))
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 import binding_ceiling_q0_probe as b  # noqa: E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # before any module-scope mpf (import-time dps ratchet)
 
 A, N = 3, 9
 FILES = ["merge-cap-A5-L5-m8-c2.jsonl", "merge-cap-A5-L5-m8-c3.jsonl", "merge-cap-A5-L6-m8-c2.jsonl",

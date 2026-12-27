@@ -7,7 +7,8 @@ from pathlib import Path
 import mpmath as mp
 from qou_substrate.witness import atomic_write_json
 
-mp.mp.dps = 90
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(90, mp.mp.dps))
 HERE = Path(__file__).resolve().parent
 D = {m: {r["word"]: (mp.mpf(r["w0"]), mp.mpf(r["w1"])) for r in json.load(open(HERE / f"{m}.json"))["words"]}
      for m in ("h6", "h8", "q0")}

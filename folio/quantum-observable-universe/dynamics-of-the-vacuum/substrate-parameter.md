@@ -4,7 +4,7 @@ Let $k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ be the commutative [vacuum ring]
    $$
      k_q \;:=\; k[x] / (x^2 - \delta x + 1).
    $$
-2. **Aether parameter and chirality.** The **:defterm[aether parameter]{#aether-parameter}** is the chosen root $q := [x] \in k_q$ of $x^2 - \delta x + 1 = 0$. Since $q(\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \delta - q$, satisfying
+2. **Aether deformation parameter and chirality.** The **:defterm[aether deformation parameter]{#aether-parameter}** is the chosen root $q := [x] \in k_q$ of $x^2 - \delta x + 1 = 0$. Since $q(\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \delta - q$, satisfying
    $$
      q + q^{-1} = \delta, \qquad 1 + q^2 = q(q + q^{-1}) = q\delta.
    $$

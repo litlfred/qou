@@ -9,6 +9,7 @@ export default remark({
     "thm:parity-regime-selection",
     "prop:branching-qvalue-factorization",
     "prop:confinement-lp",
+    "def:Q-value-transition",
   ],
   authorNotes: [
     {

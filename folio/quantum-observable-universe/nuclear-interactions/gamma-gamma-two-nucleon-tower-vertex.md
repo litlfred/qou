@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring equipped with an invertible :refterm[aether parameter]{#aether-parameter} $q \in R^\times$, Hecke difference $h = q - q^{-1}$, and :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$. On $N \ge 3$ strands, let
+Let $R$ be a commutative ring equipped with an invertible :refterm[aether deformation parameter]{#aether-parameter} $q \in R^\times$, Hecke difference $h = q - q^{-1}$, and :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$. On $N \ge 3$ strands, let
 
 $$
 \gamma_i(\varphi_0, \varphi_1, \varphi_{01}) \;=\; \mathbf{1} + \varphi_0\,\sigma_i + \varphi_1\,\sigma_{i+1} + \varphi_{01}\,V_i,

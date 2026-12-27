@@ -9,6 +9,7 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
   },
   uses: [
+    "prop:gauge-hecke-braid-three-faithful",
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "def:quantum-observable-universe",
@@ -16,11 +17,13 @@ export default conjecture({
     "def:gauge-action-groupoid",
     "conj:gauge-hecke-realization",
     "conj:sm-gauge-truncation",
+    "prop:balanced-writhe-neutral-state-low-strands",
   ],
   cites: [
     "minkowski1977",
     "lohitsiri-tong2020-hypercharge-flt",
     "pdg2024",
+    "bharathram-birman-brendle2026-burau4",
   ],
   computation: {
     engine: "mpmath",

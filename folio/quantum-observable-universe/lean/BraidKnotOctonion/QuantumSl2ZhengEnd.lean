@@ -14,8 +14,8 @@ quantum trace formula of `QuantumSl2DecompositionEnd` gives
 `zhengJ_eq_trace` (`QuantumSl2ZhengFormula`, over a field): the same statement multiplied by
 `[N]`, with every quotient replaced by `Ring.inverse` of a unit or by a division-free identity.
 The framing scalars `φ, φ̄` are free parameters; van der Veen's choice is `q^{±m(m+2)}` when
-`c + d = 1` and `1` otherwise. Reading the trace as the coloured Jones polynomial of the closed
-link is the Reshetikhin–Turaev functor applied to the tangle decomposition, not formalised here.
+`c + d = 1` and `1` otherwise. That the trace is the coloured Jones polynomial of the diagram
+of the closed link is `framedValue_chain` (`WhiteheadChainLink`).
 
 -- Ref: [vanderveen2008] van der Veen, AGT 8 (2008) 603–624, Lemma 1 and its proof
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. XIV

@@ -96,6 +96,8 @@ for name, (Z, N, rec) in recorded.items():
     print(name, "character ratio", ratio, "recorded (projected)", rec)
 
 out = {"preregistration": "docs/audits/2026-12-19-pauli-witness-characters-prereg.md",
-       "all_pass": bool(ok), "checks": results, "table": table}
+       "all_pass": bool(ok), "checks": results, "table": table,
+       "q0Anchor": "independent",
+       "q0AnchorReason": "exact sympy algebra in H_A(q) with q a free symbol; q is never evaluated, so q_0 is not read"}
 Path(__file__).with_name("pauli-witness-characters.witness.json").write_text(json.dumps(out, indent=2) + "\n")
 print("ALL PASS" if ok else "SOME FAIL")

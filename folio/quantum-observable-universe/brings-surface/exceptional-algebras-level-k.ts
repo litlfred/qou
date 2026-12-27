@@ -5,7 +5,7 @@ export default proposition({
   title: "The algebras of type $E_6$ and $E_8$ at levels $10$ and $28$",
   tags: ["ade", "fusion-category", "separable-algebra", "temperley-lieb", "braided-category"],
   lean: {
-    ref: "qou:HeckeTemperleyLieb.TLPathPresheaf.comm_separable_eight",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLPathPresheaf.comm_separable_eight",
     validation: "not_checked",
   },
   uses: ["prop:separable-algebras-level-k", "prop:type-d-algebra-level-k"],

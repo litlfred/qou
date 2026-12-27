@@ -83,8 +83,9 @@ the three-dimensional Weyl count (`QOU.Nuclear.FermiSpacingFromWeylCount.spacing
 choice of them (2026-12-07, issue #12798). -/
 class FermiSpacing (R : Type*) [CommRing R] (epsF : R) (spacing : ℕ → R)
     (correction : ℕ → ℕ → R) : Prop where
-  /-- Fermi-gas spacing: `3·A·d_A = 8·ε` -/
-  spacing_eq : ∀ A : ℕ, spacing A * (3 * (A : R)) = 8 * epsF
+  /-- Fermi-gas spacing: `3·A·d_A = 8·ε` for every nucleus. Without `0 < A` the case `A = 0` would
+  read `0 = 8·ε` (`PauliLadderSpacingFreedom.eight_mul_eq_zero_of_all`). -/
+  spacing_eq : ∀ A : ℕ, 0 < A → spacing A * (3 * (A : R)) = 8 * epsF
   /-- the missing binding is the two-species ladder energy at that spacing -/
   correction_eq : ∀ N Z : ℕ, correction N Z = ladderShift (spacing (N + Z)) N Z
 
@@ -92,11 +93,11 @@ class FermiSpacing (R : Type*) [CommRing R] (epsF : R) (spacing : ℕ → R)
 coefficient is `ε/3`. -/
 theorem asymmetry_coefficient {epsF : R} {spacing : ℕ → R} {correction : ℕ → ℕ → R}
     (h2 : IsUnit (2 : R)) [h : FermiSpacing R epsF spacing correction] (a b : ℕ)
-    (_hA : 0 < a + b) :
+    (hA : 0 < a + b) :
     correction (2 * a) (2 * b) * (3 * ((2 * a + 2 * b : ℕ) : R)) =
       epsF * ((2 * a : ℕ) - (2 * b : ℕ) : R) ^ 2 := by
   rw [h.correction_eq]
-  have hs := h.spacing_eq (2 * a + 2 * b)
+  have hs := h.spacing_eq (2 * a + 2 * b) (by omega)
   have h4 : IsUnit (4 : R) := by
     have : (4 : R) = 2 ^ 2 := by norm_num
     rw [this]; exact h2.pow 2

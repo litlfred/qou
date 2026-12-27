@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-23T09:19:03.899351+00:00",
-  "commitSha": "19b444c7210234553a09bfc615fe4aece6d0a546",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T15:33:36.773217+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
   "assertions": [
     {
       "name": "kappa_w_corrected_is_four_thirds_of_preregistered_2026_12_11",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 267,
   "computation": "surface-symmetry-skin-and-alpha-quartet",
   "scriptFile": "surface_symmetry_skin_and_alpha_quartet_probe.py",
-  "scriptHash": "bef934db7efb",
-  "scriptCommitSha": "ec07362105cd9e65163e17d67a82023197b5b37a",
+  "scriptHash": "162e9cc5bc73",
+  "scriptCommitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 85,
@@ -50,11 +50,11 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -68,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 38335
+    "duration_ms": 819517
   },
   "data": {
     "anti_fit_protocol": {
@@ -608,7 +608,40 @@
       }
     },
     "kappa_w_derived_MeV": "3.862187251459874062981189077298587838327339871129222723678566126438060550548940496839",
-    "kappa_w_corrected_MeV": "5.149583001946498750641585436398117117769786494838963631571421501917414067398587329118"
+    "kappa_w_corrected_MeV": "5.149583001946498750641585436398117117769786494838963631571421501917414067398587329118",
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "AME2020_2548_binding_and_rest_masses": {
+          "count": 2548,
+          "qbeta_pairs": 1013,
+          "qalpha_emitters": 1051,
+          "mirror_doublets": 37,
+          "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 2021)"
+        },
+        "NUBASE2020_alpha_half_lives": {
+          "count": 6,
+          "citation": "NUBASE2020 (Kondev et al., Chin. Phys. C 45, 2021) & ENSDF"
+        },
+        "PREX2_208Pb_neutron_skin_fm": {
+          "value": "0.283",
+          "uncertainty": "0.071",
+          "unit": "fm",
+          "citation": "PREX-2 Collaboration (Adhikari et al., PRL 126, 2021)"
+        },
+        "CREX_48Ca_neutron_skin_fm": {
+          "value": "0.121",
+          "uncertainty": "0.035",
+          "unit": "fm",
+          "citation": "CREX Collaboration (Adhikari et al., PRL 129, 2022)"
+        },
+        "nuclear_charge_radii": {
+          "citation": "Angeli & Marinova (ADNDT 99, 2013)"
+        }
+      }
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

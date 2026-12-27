@@ -78,7 +78,8 @@ def s(c,letters,rule):
     d=tr(proj(c)); 
     return sp.factor(sp.simplify(tr(mul(proj(c),word(c,letters,rule)))/d)) if d!=0 else None
 import mpmath as mp
-mp.mp.dps=40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 from qou_substrate.constants import q_at
 q0=mp.mpf(q_at(mp.mp.dps)); me=mp.mpf('0.51099895069'); hb=1-1/q0
 E0f=me/(q0*(q0-1))/(1-hb**2)

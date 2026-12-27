@@ -15,7 +15,7 @@ Archimedean step: T3 Dw_window
 namespace QOU.Knot.WhiteheadInner
 
 open Real
-open QOU.Knot.FigureEightVolume
+open QOU.Knot.FigureEightVolume QOU.Core.WhiteheadWindowAlgebra
 
 
 /-- **Window brick (vdV Lemma 2a, signed, quantitative).**  On the window
@@ -25,8 +25,16 @@ theorem Dw_window {N n k : ℕ} {R : ℝ} (hN : 0 < N) (hR : 0 ≤ R) (hRN : 24 
     (hx : |(n : ℝ) - N / 2| ≤ R) (hy : |(k : ℝ) - N / 4| ≤ R) :
     |Dw N n k - Dw N (N / 2) (N / 4)| ≤ stepErr N (R + 2) * (2 * R + 2) := by
   have hε := stepErr_nonneg N (R + 2)
-  have hk0 := abs_div_four_sub_le N
-  have hn0 := abs_div_two_sub_le N
+  have hk0 : |((N / 4 : ℕ) : ℝ) - N / 4| ≤ 1 := by
+    have h := abs_mul_div_sub_le (R := ℝ) (m := 4) (by norm_num) N
+    push_cast at h
+    rw [abs_le] at h ⊢
+    constructor <;> linarith [h.1, h.2]
+  have hn0 : |((N / 2 : ℕ) : ℝ) - N / 2| ≤ 1 := by
+    have h := abs_mul_div_sub_le (R := ℝ) (m := 2) (by norm_num) N
+    push_cast at h
+    rw [abs_le] at h ⊢
+    constructor <;> linarith [h.1, h.2]
   -- k-leg at row n
   have hK : |Dw N n k - Dw N n (N / 4)| ≤ stepErr N (R + 2) * |(k : ℝ) - ((N / 4 : ℕ) : ℝ)| := by
     refine abs_sub_le_steps (fun i => Dw N n i) (N / 4) k _ (fun i h1 h2 => ?_)

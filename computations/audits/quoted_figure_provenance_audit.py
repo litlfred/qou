@@ -49,8 +49,8 @@ REMAINING LIMITS, stated rather than left to be discovered:
   * It checks digit provenance only. A figure can be a true copy of a witness
     value and still be the wrong quantity for the sentence around it.
 """
-from decimal import Decimal, ROUND_HALF_UP, getcontext
-getcontext().prec = 200   # witness values run to ~60 digits; default 28 raises InvalidOperation
+from decimal import Decimal, ROUND_HALF_UP, localcontext
+_DECIMAL_PREC = 200   # witness values run to ~60 digits; default 28 raises InvalidOperation
 import json, pathlib, re, subprocess, sys, tempfile
 
 DEFAULT_BEAN = 'beans/defs/qou-za3q--magnus-omega2-probes-call-the-plancherel-weight-y.md'
@@ -97,18 +97,19 @@ def load_truth(paths):
 
 def explains(q, truth):
     """'truncation' / 'rounding' if some witness value explains q, else None."""
-    places = len(q.split('.')[1])
-    qd = Decimal(q)
-    unit = Decimal(1).scaleb(-places)
-    for t in truth:
-        if str(t).startswith(q):
-            return 'truncation'
-        try:
-            if t.quantize(unit, rounding=ROUND_HALF_UP) == qd:
-                return 'rounding'
-        except Exception:
-            continue
-    return None
+    with localcontext(prec=_DECIMAL_PREC):
+        places = len(q.split('.')[1])
+        qd = Decimal(q)
+        unit = Decimal(1).scaleb(-places)
+        for t in truth:
+            if str(t).startswith(q):
+                return 'truncation'
+            try:
+                if t.quantize(unit, rounding=ROUND_HALF_UP) == qd:
+                    return 'rounding'
+            except Exception:
+                continue
+        return None
 
 
 def audit(bean_path, witness_paths, quiet=False):

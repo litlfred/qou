@@ -105,7 +105,10 @@ def main() -> int:
     wb.add_assertion("kashaev_converges_to_vol_4_1",
                      computed=1.0 if converging else 0.0, expected=1.0, tolerance=0.5,
                      source="(2π/N)ln⟨4₁⟩_N − N^{3/2} corr → Vol(4₁)=2.0298832 (volume conjecture, Andersen–Hansen)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "figure-eight Kashaev invariant at roots of unity q=exp(2*pi*i/N) vs Vol(4_1)=2*Cl_2(pi/3); no q0 dependence",
+    })
     return 0
 
 

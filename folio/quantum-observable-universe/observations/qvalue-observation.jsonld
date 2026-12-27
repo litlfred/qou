@@ -12,20 +12,23 @@
   ],
   "label": "rem:qvalue-observation",
   "kind": "remark",
-  "title": "Q-value predictions vs experiment: $q$-weighted channel separation",
+  "title": "$\\beta^-$ $Q$-values from the binding difference vs experiment",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
     "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
     "papers/quantum-observable-universe/blocks/rem-mass-comparison-table"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/cor-spectral-decomposition-qvalue",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "cites": [
+    "references/ame2020"
+  ],
   "tags": [
     "q-value",
     "beta-decay",
     "observation",
-    "channel-separation",
-    "q-weighted",
-    "nndc",
-    "error-propagation"
+    "binding-difference",
+    "ame2020"
   ],
   "text": "qvalue-observation.md",
   "provenance": "authored"

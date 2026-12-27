@@ -15,6 +15,7 @@
   "title": "Madelung transformation: quantum fluid and vortex filaments",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-schrodinger-jet-coaction",
+    "papers/quantum-observable-universe/blocks/ex-q-connection",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/rem-algebraic-filter"
   ],

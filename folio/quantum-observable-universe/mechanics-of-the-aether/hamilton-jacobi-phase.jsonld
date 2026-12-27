@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Hamilton--Jacobi equation for the phase and classical trajectories",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-geodesic-vortices"
+    "papers/quantum-observable-universe/blocks/rem-geodesic-vortices",
+    "papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
   "tags": [

@@ -1,6 +1,6 @@
 **Methodology generalisation**
 
-The same reduction applies to a closed braid $K \in B_n$ whose word factors as $\sigma_{i_1}^{k_1} \sigma_{i_2}^{k_2} \cdots$ with disjoint or commuting generator clusters. Each generator power $\sigma_i^{k}$ reduces via the recurrence $(a_k, b_k)$. One then reads the resulting linear combination off the $H_n(q)$ basis. For non-disjoint clusters (e.g., the word $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ with mixed signatures), the recurrence applies after the extra step $\sigma_i^{-1} = \sigma_i - h$ from the Hecke quadratic.
+The same reduction applies to a closed braid $K \in B_n$ whose word factors as $\sigma_{i_1}^{k_1} \sigma_{i_2}^{k_2} \cdots$ with disjoint or commuting generator clusters. Each generator power $\sigma_i^{k}$ reduces via the recurrence $(a_k, b_k)$. We then read the resulting linear combination off the $H_n(q)$ basis. For non-disjoint clusters (e.g., the word $\sigma_1^6 \sigma_2^4 \sigma_1^{-1}$ with mixed signatures), the recurrence applies after the extra step $\sigma_i^{-1} = \sigma_i - h$ from the Hecke quadratic.
 
 **Categorical interpretation**
 
@@ -17,7 +17,7 @@ whose denominator is not $12 q^{10}$, so it is not $p(q)/(12 q^{10})$. Nor is it
 
 **Evaluation at $q_0$ and the comparison with measurement**
 
-Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the closed form and evaluating at the aether parameter $q_0$ gives
+Substituting $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$ into the closed form and evaluating at the aether deformation parameter $q_0$ gives
 
 $$
   \mathrm{tr}_M(\sigma_1^7 \sigma_2^4)(q_0) \;\approx\; 1.884319\,467.

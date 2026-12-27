@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-no-positive-basis-for-bond-letter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:no-positive-basis-for-bond-letter",
+  "kind": "proposition",
+  "title": "No basis with nonnegative characters expands the letter $\\sigma_1\\sigma_2^{-1}$ with nonnegative coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-no-positive-basis-for-bond-letter"
+  ],
+  "tags": [
+    "nucleon-word",
+    "temperley-lieb",
+    "kazhdan-lusztig",
+    "positivity"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondLetterPositiveBasisNoGo.V_not_in_cone",
+  "text": "no-positive-basis-for-bond-letter.md",
+  "provenance": "authored"
+}

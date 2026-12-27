@@ -52,8 +52,8 @@ instance singleVolumeIrrational_canonical : SingleVolumeIrrational where
       apply pow_ne_zero
       have : 1 / q < 1 := (div_lt_one hq_pos).mpr hq
       linarith
-    field_simp
-    exact div_self (sub_ne_zero.mpr (ne_of_gt hq))
+    dsimp only
+    rw [div_mul_div_cancel₀ hbar_ne, div_self (ne_of_gt hvol)]
 
 
 end QOU.BraidKnot

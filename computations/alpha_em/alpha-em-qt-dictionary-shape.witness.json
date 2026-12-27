@@ -3,12 +3,12 @@
   "description": "Bean qou-tq20 tranche 6: q<->heat-time dictionary shape adjudication. Anchor q=1 <-> t=inf forced (consistency-1); canonical rate lambda = ln q (corpus); reciprocal power-law dictionaries t = c/|lambda|^p (p=1,2) pinned at one point FAIL the overdetermined curve test by 25.7%/128.2% (O(1), structural). Heat family does not realize the Markov deformation in this class; geometric family redirected to the MODULAR direction. Identification stays open. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-qt-dictionary-shape.md",
   "tier": "pre-stated overdetermined adjudication (exact Markov ratio + 30-dps theta); scope-(a) kills",
-  "computedAt": "2026-12-20T16:36:28.384629+00:00",
-  "commitSha": "2a095cc44df17214b60329489f52ef4f191dec04",
+  "computedAt": "2026-12-23T13:44:01.173893+00:00",
+  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "engine": "sympy+mpmath",
-  "engineVersion": "1.14.0/1.4.1",
+  "engineVersion": "1.14.0/1.3.0",
   "scriptFile": "alpha_em_qt_dictionary_shape_probe.py",
-  "scriptHash": "10b87e07d6a9",
+  "scriptHash": "53872ddb7a65",
   "assertions": [
     {
       "name": "anchor_orientation_forced",
@@ -37,7 +37,7 @@
     "shape_tests": {
       "1": {
         "c": "0.2586395653",
-        "max_rel_dev": 0.256527629472514,
+        "max_rel_dev": "0.256527629472514010935485216405917836967450724637015813229101",
         "devs": [
           "25.653%",
           "15.614%",
@@ -49,7 +49,7 @@
       },
       "2": {
         "c": "0.05771375112",
-        "max_rel_dev": 1.2816114343175167,
+        "max_rel_dev": "1.28161143431751675173072734283839451219399855984905851763860",
         "devs": [
           "128.161%",
           "74.281%",
@@ -67,7 +67,7 @@
     "bean": "qou-tq20 (B2 lift) tranche 6; #4019 consistency-1, #4022 structured null merged",
     "scope_guard": "these shapes alone, as-is; c pinned by pre-stated rule; tolerance pre-stated; no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

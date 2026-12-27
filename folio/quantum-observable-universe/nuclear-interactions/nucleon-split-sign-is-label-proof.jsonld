@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nucleon-split-sign-is-label",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-split-sign-is-label",
+  "kind": "proof",
+  "title": "Proof: The sign of the sector-mass split is the choice of the line that carries the down quark",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nucleon-split-sign-is-label",
+    "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NPSplittingSign.np_sign_gammaGamma",
+  "text": "nucleon-split-sign-is-label-proof.md",
+  "provenance": "authored"
+}

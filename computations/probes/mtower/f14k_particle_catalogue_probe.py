@@ -277,7 +277,8 @@ def reading3_ok(chars: dict[tuple[int, int], mp.mpf], tol: mp.mpf) -> bool:
 
 
 def run_two_layer_q_scan(lines: list[str]) -> None:
-    mp.mp.dps = 50
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(50, mp.mp.dps))
     tol = mp.mpf("1e-35")
     v0 = ((0, 1), (1, -1))
     v3_right = ((3, 1), (4, -1))

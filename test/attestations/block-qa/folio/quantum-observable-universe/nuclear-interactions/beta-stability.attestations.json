@@ -249,6 +249,22 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "beta-stability.lean beta_stability_complete covers unique global minimizer Z*(A) of E_A(Z), unique positive fixed point A* = p(2 + (a_C/(2 a_A)) A*^(2/3)), and light/heavy limits matching statement and proof (0 sorry).",
         "notes": "Bundled all claims in beta_stability_complete and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "3a6757777cb7",
+          "ts": "25e38ed62d92",
+          "lean": "a02622c8490a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

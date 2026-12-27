@@ -42,8 +42,9 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
 
 from mpmath import mp, mpf, power, fsum, taylor, matrix, eig  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 NMAX = 17
 NORD = 9
 N0 = 8

@@ -59,9 +59,10 @@ from _divided_power_commring import (  # noqa: E402
 )
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from _phi_q_util import phi_q  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 80
+set_compute_dps(max(80, mp.mp.dps))
 
 ORDERS: tuple[int, ...] = (16, 32, 64, 128)
 REPEATS: int = 9

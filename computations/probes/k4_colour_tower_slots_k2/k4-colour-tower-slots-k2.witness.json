@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:13:31.586867+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:12:33.934910+00:00",
+  "commitSha": "65b77da7b91940234272e1ecb6bc000e52a9c197",
   "assertions": [
     {
       "name": "fusion_matches_f6b_k_1_to_3",
@@ -14,7 +14,7 @@
     },
     {
       "name": "boundary_factored_matches_unfactored_mpmath",
-      "computed": "1.25188600575862463289139316858831475716555791415626027157173e-81",
+      "computed": "1.26835819004492232542943781554342416186510472881621106461873e-81",
       "expected": 0,
       "passed": true,
       "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-80",
@@ -46,25 +46,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1638490,
+  "durationMs": 293005,
   "computation": "k4-colour-tower-slots-k2",
   "scriptFile": "k4_colour_tower_slots_k2_probe.py",
-  "scriptHash": "b72dc3cf322c",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptHash": "c1a8a49e979b",
+  "scriptCommitSha": "65b77da7b91940234272e1ecb6bc000e52a9c197",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

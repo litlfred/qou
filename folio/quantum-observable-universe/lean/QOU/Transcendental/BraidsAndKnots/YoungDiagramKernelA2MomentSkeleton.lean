@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Complex.ExponentialBounds
+import QOU.Core.A2MomentSkeletonWitness
 
 /-!
 # The A2 moment skeleton alone cannot prove A2
@@ -10,8 +11,10 @@ measured the moment skeleton `M_0 = Σ ν_v = 0` and `M_k = Σ v^k ν_v > 0` for
 
 This file proves that statement as a theorem. Even positivity of EVERY moment
 `M_k`, `k ≥ 1`, together with `M_0 = 0`, does not imply `Σ ν_v log v ≥ 0`. A
-three-point signed measure on `{1, 2, 100}` has all of these properties and
-`Σ ν_v log v < 0`.
+three-point signed measure on `{1, 2, 100}`, with weights `97, −99, 2`, has all of these
+properties and `Σ ν_v log v < 0`. Its mass and its integer moments are facts about integers and
+live in `QOU.Core.A2MomentSkeletonWitness`, over any ordered commutative ring; this module keeps
+the logarithmic moment.
 
 Scope (b), structural exclusion of a METHOD: no argument that uses only the signs
 of the integer moments of `ν` can prove A2. It says nothing about the sign of A2
@@ -24,35 +27,13 @@ Archimedean step: T3 `log_moment_neg`. The remaining 1 statement(s) of this file
 
 namespace QOU.BraidsAndKnots.A2MomentSkeleton
 
-/-- The witness weights on the points `1, 2, 100`. -/
-noncomputable def ν : Fin 3 → ℝ
-  | 0 => 1 - 2 / 99
-  | 1 => -1
-  | 2 => 2 / 99
+export QOU.Core.A2MomentSkeletonWitness (pt pt_pos moment_zero moment_pos)
 
-/-- The witness support. -/
-def pt : Fin 3 → ℕ
-  | 0 => 1
-  | 1 => 2
-  | 2 => 100
-
-theorem moment_zero : ∑ i, ν i = 0 := by
-  simp [ν, Fin.sum_univ_three]; ring
-
-theorem moment_pos (k : ℕ) (hk : 1 ≤ k) : 0 < ∑ i, ν i * (pt i : ℝ) ^ k := by
-  simp only [Fin.sum_univ_three, ν, pt]
-  push_cast
-  have h50 : (50 : ℝ) ≤ 50 ^ k := by
-    simpa using pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 50) hk
-  have h2 : (0 : ℝ) < 2 ^ k := by positivity
-  have h100 : (100 : ℝ) ^ k = 50 ^ k * 2 ^ k := by
-    rw [← mul_pow]; norm_num
-  rw [h100, one_pow]
-  have key : (50 : ℝ) * 2 ^ k ≤ 50 ^ k * 2 ^ k := mul_le_mul_of_nonneg_right h50 h2.le
-  nlinarith [key, h2]
+/-- The witness weights on the points `1, 2, 100`, as real numbers. -/
+abbrev ν : Fin 3 → ℝ := QOU.Core.A2MomentSkeletonWitness.w
 
 theorem log_moment_neg : ∑ i, ν i * Real.log (pt i) < 0 := by
-  simp only [Fin.sum_univ_three, ν, pt]
+  simp only [Fin.sum_univ_three, ν, QOU.Core.A2MomentSkeletonWitness.w, pt]
   push_cast
   have hl2 := Real.log_two_gt_d9
   have he := Real.exp_one_gt_d9

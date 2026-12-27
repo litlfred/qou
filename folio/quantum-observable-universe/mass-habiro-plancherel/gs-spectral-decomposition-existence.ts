@@ -19,6 +19,8 @@ export default conjecture({
   },
   uses: [
     "conj:gs-residue-at-root-existence",
+    "prop:graded-trace-block-sum",
+    "prop:graded-trace-residue-vanishing",
   ],
   tags: [
     "gs-filtration",
@@ -29,6 +31,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "The graded trace and the confinement level are now the block-term ones; the cutoff of the residue sum is proved (prop:graded-trace-residue-vanishing). The decomposition itself stays a conjecture (owner card 2026-12-24 01:31Z, \"Restate on block energies\", then \"Go ahead, merge on pass\"; bean qou-31mb)." },
     { kind: "status", date: "2026-12-15", body: "Residue at a root of unity defined as Habiro evaluation, with membership in the Habiro ring as the stated hypothesis; reality claimed only for bar-invariant elements. Owner card tap 17:28:04Z 2026-12-15, option \"Habiro evaluation\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     {
       kind: "caveat",

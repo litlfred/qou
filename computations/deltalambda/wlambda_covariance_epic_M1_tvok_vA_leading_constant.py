@@ -41,7 +41,8 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from closed_form_cuts import T, rational_series_exact, to_mpf, u_hat_exact  # noqa: E402
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(40, mp.mp.dps))
 TARGET = 8 / mp.pi ** 2
 
 

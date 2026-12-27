@@ -144,5 +144,7 @@
       "character_ratio": "1",
       "recorded_projected": "0.129"
     }
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact sympy algebra in H_A(q) with q a free symbol; q is never evaluated, so q_0 is not read"
 }

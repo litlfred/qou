@@ -1,4 +1,4 @@
-q0 = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70  KMAX = 4  E0 = 0.78233340931 MeV
+q0 = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70  KMAX = 4  Q_beta(n) = 0.78233340931 MeV (CAL-2 unit; not E0)
 
 == (ii) extensivity: J_k(atom) = [k+1] Prod_pieces J~_k(piece) (link chart, cell P, 2H; F2c P1.1 also) ==
   2H [pn] cell P: 2 pieces, (lowest gen, #letters, strands) = [(0, 11, 3), (2, 17, 4)]
@@ -37,7 +37,7 @@ q0 = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70  KMAX = 4 
   r = 70.0: g(r)+g(1/r) = 9.0412404070714864408  (h/4lnq) ln^2 r = 9.0412404070714864408  dev 5.67e-42
   so the r column = -(1/r column) + (h/(4 ln q)) Sum_k [ln^2 r~_k(free) - ln^2 r~_k(atom)] per piece.
 
-== evaluation: B = Sum_(i>=2) b(Y_i), production nucleon order; MeV with E0; AME diagnostic ==
+== evaluation: B = Sum_(i>=2) b(Y_i), production nucleon order; MeV with Q_beta(n) (CAL-2 unit; not E0); AME diagnostic ==
 | nucleus | cell | orientation | B (MeV) at K = 1..4 | B/A (MeV) at K=4 | AME B (MeV) |
 |---|---|---|---|---|---|
 | 2H | P | 1/r | 0.20316545 0.34599372 0.40595229 0.41992987 | 0.20996494 | 2.224566 |

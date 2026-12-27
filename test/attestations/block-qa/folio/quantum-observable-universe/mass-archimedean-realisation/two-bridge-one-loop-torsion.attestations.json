@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/two-bridge-one-loop-torsion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca9e0effa17c",
+          "ts": "5e03b869b815",
+          "lean": "62babacd055c",
+          "lean_statement": "40eeec719f5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2f05c62f1c707dd6d5ca1ec4f5f60c358407cf6",
+        "evidence": "Read the statement, the proof and Word.exists_hasInvTorsion_solution with the definitions it uses. Mixed = letters of the crossings 1..n-1 not all equal; IsKnot = one strand through the diagram; IsShape with units s = z and 1-z units; hE = gluing equation of every edge; hm = meridian equation; IsFlattening = sum 1 on each tetrahedron, sum 2 around each edge. Item 1 = Param and Dehn of the holonomy; item 2 = HasInvTorsion with factor 2 and det oneLoopLin = t * zetaProd, t = ±2/tau. No hypothesis restates the claim.",
+        "notes": "The narrative proof follows the Lean route: recursion, first-order variation delta, Hessian, Ptolemy coordinates for any flattening, region labels, block-triangular torsion determinant."
+      },
+      {
+        "field_hash": {
+          "md": "ca9e0effa17c",
+          "ts": "5e03b869b815",
+          "lean": "62babacd055c",
+          "lean_statement": "40eeec719f5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2f05c62f1c707dd6d5ca1ec4f5f60c358407cf6",
+        "evidence": "Read the statement, the proof and Word.exists_hasInvTorsion_solution with the definitions it uses. Mixed = letters of the crossings 1..n-1 not all equal; IsKnot = one strand through the diagram; IsShape with units s = z and 1-z units; hE = gluing equation of every edge; hm = meridian equation; IsFlattening = sum 1 on each tetrahedron, sum 2 around each edge. Item 1 = Param and Dehn of the holonomy; item 2 = HasInvTorsion with factor 2 and det oneLoopLin = t * zetaProd, t = ±2/tau. No hypothesis restates the claim.",
+        "notes": "The narrative proof follows the Lean route: recursion, first-order variation delta, Hessian, Ptolemy coordinates for any flattening, region labels, block-triangular torsion determinant."
+      }
+    ]
+  }
+}

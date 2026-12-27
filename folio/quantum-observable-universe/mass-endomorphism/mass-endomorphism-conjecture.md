@@ -1,4 +1,4 @@
-The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ is defined categorically: it is the fibre functor image of the :refterm[mass integrand]{#mass-identity} $(\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$. The open problem consists of computing $\Phi_{\mathrm{mass}}(\beta)$ explicitly—expressing its NF decomposition in the basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ for specific braid words.
+The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ is defined categorically: it is the fibre functor image of the :refterm[mass integrand]{#mass-identity} $(\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$. The open problem consists of computing $\Phi_{\mathrm{mass}}(\beta)$ explicitly: expressing its NF decomposition in the basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ for specific braid words.
 
 **Scope: convenience target, not load-bearing**
 
@@ -25,7 +25,7 @@ The scope of a failure is therefore exactly this: the tower formula remains corr
 
 **Statement**
 
-**Conjecture (explicit mass endomorphism).** *The Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$ admits a closed-form NF decomposition in $H_n(R, q)$ expressible in terms of the braid word $\beta$, the aether parameter $q$, and the quantum dilogarithm $\Phi_q$. Specifically, the transient component satisfies:*
+**Conjecture (explicit mass endomorphism).** *The Hecke mass element $\Phi_{\mathrm{mass}}(\beta)$ admits a closed-form NF decomposition in $H_n(R, q)$ expressible in terms of the braid word $\beta$, the aether deformation parameter $q$, and the quantum dilogarithm $\Phi_q$. Specifically, the transient component satisfies:*
 
 $$
   \mathrm{tr}_M\!\bigl(\Phi^{\mathrm{trans}}(\beta)\bigr)
@@ -67,11 +67,11 @@ $$
 
 where $J_N$ is the $N$-colored Jones polynomial. This limit involves evaluating at roots of unity ($q = e^{2\pi i/N}$, not generic $q$), the $N$-dimensional representation (not the fundamental), and an asymptotic limit ($N \to \infty$). Each step departs from the Hecke algebra at generic $q$.
 
-The Habiro ring partially closes this gap. The colored Jones polynomials for all $N$ coexist as a single element of $\widehat{\mathbb{Z}[q]}$. The algebraic quantum volume $\mathrm{Vol}_q(\beta) = \prod \hat{V}_i$ embeds into $\widehat{\mathbb{Z}[q^{1/2}]}$. Its evaluations at roots of unity collectively encode the hyperbolic volume via the Volume Conjecture. The mass at $q_0$ is a different specialisation of the same Habiro element. One evaluates directly at the aether parameter, rather than passing through roots of unity.
+The Habiro ring partially closes this gap. The colored Jones polynomials for all $N$ coexist as a single element of $\widehat{\mathbb{Z}[q]}$. The algebraic quantum volume $\mathrm{Vol}_q(\beta) = \prod \hat{V}_i$ embeds into $\widehat{\mathbb{Z}[q^{1/2}]}$. Its evaluations at roots of unity collectively encode the hyperbolic volume via the Volume Conjecture. The mass at $q_0$ is a different specialisation of the same Habiro element. One evaluates directly at the aether deformation parameter, rather than passing through roots of unity.
 
 **Encoding requirements for $\Phi_{\mathrm{mass}}$**
 
-The brane tower $\{A_n\}$ provides the categorical version of $N \to \infty$. Each brane level $n$ contributes a transient trace $\Phi_q(z_n)$, and the full mass sums over all levels. A mass endomorphism $\Phi_{\mathrm{mass}}$ must encode this sum as a single element of $H_n(R, q)$.
+The brane tower $\{A_n\}$ provides the categorical version of $N \to \infty$. In the series above each brane level $n$ contributes a term $\Phi_q(z_n)$, and the full mass sums over all levels. A mass endomorphism $\Phi_{\mathrm{mass}}$ must encode this sum as a single element of $H_n(R, q)$.
 
 The quantum dilogarithm $\Phi_q(z) = \prod_{k=1}^{\infty}(1 - q^{-k}z)^{-1}$ is an infinite product. It is not a finite element of $H_n(R, q)$ for any $n$. However, the brane tower truncates at finite $N$ (determined by the knot crossing number), so the relevant sum is finite. The open question is whether this finite sum admits a closed-form expression in $H_n(R, q)$.
 

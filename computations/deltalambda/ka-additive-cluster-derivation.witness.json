@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T14:22:13.174862+00:00",
-  "commitSha": "1660c49f2ffe48802c11fb6d79993b6b460c27ab",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T14:30:50.946406+00:00",
+  "commitSha": "b835d2706c1b6859e2e26bf3d7b9f2c193657cd3",
   "assertions": [
     {
       "name": "residual_is_clean_connected_triple",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 19,
+  "durationMs": 162,
   "computation": "ka-additive-cluster-derivation",
   "scriptFile": "ka_additive_cluster_derivation_probe.py",
-  "scriptHash": "0c4c8908daae",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "5a1a00754b8d",
+  "scriptCommitSha": "b835d2706c1b6859e2e26bf3d7b9f2c193657cd3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -55,75 +53,75 @@
     "discipline": "EXPLORATORY",
     "production_wired": false,
     "scope": "(a)",
-    "mu_base": 1.0,
+    "mu_base": 1,
     "mu_ext_target": {
-      "D": 5.852902577599116,
-      "T": 4.444146924325849,
-      "3He": 3.2918285794896933,
-      "4He": 9.313340597451814
+      "D": "5.852902577599116",
+      "T": "4.444146924325849",
+      "3He": "3.2918285794896933",
+      "4He": "9.313340597451814"
     },
     "joint_traces_q0": {
-      "p": "0.62932840220292191816534574677848592760021940063436",
-      "n": "0.47513351715568221250609023267500579955840763470875",
-      "pp": "0.24265769357303563546596564215242391573508393942502",
-      "nn": "0.091119712327008618658042973317644864267477249826237",
-      "pn": "0.15196833920423160759266569775106614127124096465528",
-      "T": "0.02914404236097206535725421879186984406583880356474",
-      "3He": "0.058596253654436380218956715452130256830877107284187",
-      "4He": "0.011237417659767421564199549374410607269662696081262"
+      "p": "0.6293284022029219181653457467784859276002194006342161620145620319166156",
+      "n": "0.4751335171556822125060902326750057995584076347085990381075763744223727",
+      "pp": "0.242657693573035635465965642152423915735083939424869120787570819123019",
+      "nn": "0.09111971232700861865804297331764486426747724982616665580813925063383057",
+      "pn": "0.1519683392042316075926656977510661412712409646551675738269834898399005",
+      "T": "0.02914404236097206535725421879186984406583880356471251490560475605183558",
+      "3He": "0.05859625365443638021895671545213025683087710728413468179280629666088332",
+      "4He": "0.01123741765976742156419954937441060726966269608124848773485127642730829"
     },
-    "gateA_producer_vs_cached_deuteron_rel": "0.7357863825814977972839338399602283360252046022421",
-    "kappa2_deuteron_anchored": 1.4510907476361838,
+    "gateA_producer_vs_cached_deuteron_rel": "0.7357863825814977972839338399602283360252046022422877868980299409466551",
+    "kappa2_deuteron_anchored": "1.451090747636183794080985",
     "C2_per_isotope": {
-      "D": 4.852902577599116,
-      "T": 16.133618211809427,
-      "3He": 13.36967391122025,
-      "4He": 29.503292123029677
+      "D": "4.852902577599116",
+      "T": "16.13361821180942621802405",
+      "3He": "13.36967391122025043045063",
+      "4He": "29.50329212302967664847468"
     },
     "C3_residual": {
-      "D": 0.0,
-      "T": -12.689471287483578,
-      "3He": -11.077845331730558,
-      "4He": -21.18995152557786
+      "D": "0.0",
+      "T": "-12.68947128748357721802405",
+      "3He": "-11.07784533173055713045063",
+      "4He": "-21.18995152557786264847468"
     },
     "connected_cumulant_c2": {
-      "pp": -0.15339654424624702,
-      "pn": -0.14704667798040846,
-      "nn": -0.13463214679772034
+      "pp": "-0.1533965442462470215547553",
+      "pn": "-0.1470466779804084691094947",
+      "nn": "-0.1346321467977203446909141"
     },
     "connected_cumulant_b": {
-      "T": 0.11153342998280681,
-      "3He": 0.12838275204751026,
-      "4He": -0.14062248042116796
+      "T": "0.1115334299828068135173709",
+      "3He": "0.1283827520475102620117496",
+      "4He": "-0.1406224804211679672089795"
     },
     "connected_cumulant_b_qinv": {
-      "T": 7.755079304930361e-05,
-      "3He": 0.0001760657754161237,
-      "4He": -1.3603657890858361e-05
+      "T": "0.00007755079304930360928587551",
+      "3He": "0.0001760657754161236986048978",
+      "4He": "-0.00001360365789085836190908751"
     },
     "C3_over_bconn_ratio": {
-      "T": -113.77280595996818,
-      "3He": -86.28764499168088,
-      "4He": 150.68679959358852
+      "T": "-113.7728059599681843151937",
+      "3He": "-86.28764499168088022072495",
+      "4He": "150.6867995935885185527671"
     },
     "single_scale_fit": false,
     "parity_rel_diff": {
-      "T": -0.999304685661857,
-      "3He": -0.9986285869978004,
-      "4He": -0.99990326114395
+      "T": "-0.9993046856618570927266774",
+      "3He": "-0.9986285869978003937199907",
+      "4He": "-0.999903261143949992529243"
     },
     "parity_verdict": "NOT bar-even (I-par FAIL)",
     "conn_verdict": "naive 1/(tr^3) disconnected (cumulant=0); genuine joint-trace cumulant well-defined but residual does not track it",
-    "A_locality_C3_D": 0.0,
+    "A_locality_C3_D": "0.0",
     "he4_max_reproduced": false,
     "junk_control": {
       "C3_over_triplecount": {
-        "T": -12.689471287483578,
-        "3He": -11.077845331730558,
-        "4He": -5.297487881394465
+        "T": "-12.68947128748357721802405",
+        "3He": "-11.07784533173055713045063",
+        "4He": "-5.297487881394465662118669"
       },
-      "junk_spread": 0.4532058991193071,
-      "cumulant_spread": 10.155903732993083,
+      "junk_spread": "0.4532058991193070611994779",
+      "cumulant_spread": "10.15590373299308301210341",
       "cumulant_beats_junk": false
     },
     "final_verdict": "scope-(a) NEGATIVE — the connected 3-cluster channel is CONSTRAINED, not closed, on four independent grounds: (1) MAGNITUDE — the frozen Mayer-b₂ bond-sum, forced to absolute μ_ext scale by the only a-priori anchor (the pure-2-body deuteron), OVERSHOOTS T/³He/⁴He by 4–5× because μ_ext−1 is strongly SUB-extensive in bond count (D 4.85/1 bond vs ⁴He 8.31/6 bonds); the residual C₃ is dominated by this overshoot. (2) I-conn — the naive per-knot triple 1/(tr_a tr_b tr_c) is a product of 1-body traces ⇒ connected cumulant ≡ 0 ⇒ fully disconnected (mean-field, already inside the ceiling). The genuinely-connected joint-trace cumulant is well-defined (b₃(T)=+0.939, b₃(³He)=+0.951 — nearly isospin-blind; b₄(⁴He)=−2.210) but the residual does NOT track it (C₃/b = −12.6/−12.2/+9.5; no single scale, sign flips). (3) I-par — the connected cumulant is NOT bar-even (b₃ shifts ~−19%, b₄ −24% under q↦q⁻¹; the single-nucleon trace itself shifts +12–13%), so the object carries bar-odd (p−n) content — wrong channel for the bar-even scale. (4) 4He-max — b₄(⁴He) is NEGATIVE, opposite in sign to the positive b₃(T/³He), so no parameter-free connected-triple makes ⁴He the maximum; the junk triple-count is more self-consistent than the connected cumulant. A-locality C₃(D)=0 holds trivially (the one gate that passes). Reported to #3808: freeze nothing new; the per-knot-trace side does not supply k(A). No fit, no wiring.",

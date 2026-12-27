@@ -6,15 +6,16 @@
 
 Ref: [modularqholonomicmodules] Garoufalidis-Wheeler, eqs. (11)-(18), (28)-(33), (200)-(211).
 
-No float: everything is mpmath at mp.dps = DPS, with series truncated far below 10^-DPS/2.
+No float: everything is mpmath at DPS working digits, with series truncated far below 10^-DPS/2.
 These are numerical checks at sample points, not proofs; a residual at the 10^-40 level
 against an O(1) value is the evidence quoted in the Lean docstrings.
 """
 import functools
 from mpmath import mp, mpf, mpc, exp, pi, fabs, nstr
+from qou_substrate.precision import set_compute_dps
 
 DPS = 60
-mp.dps = DPS
+set_compute_dps(DPS)
 I = mpc(0, 1)
 
 
@@ -95,14 +96,26 @@ def figure_eight():
     show("(204) as extracted, coefficient 2 xi", fabs((1 - q12 * xs ** 2) * Bser(xs) + 2 * xs * Bser(q12 * xs) - Bser(q * xs)))
     show("(204) corrected, coefficient 2 q^(1/2) xi", fabs((1 - q12 * xs ** 2) * Bser(xs) + 2 * q12 * xs * Bser(q12 * xs) - Bser(q * xs)))
 
-    @functools.lru_cache(None)
-    def B(x):
-        if fabs(x) < 1:
-            return Bser(x)
-        return (B(q * x) - 2 * q12 * x * B(q12 * x)) / (1 - q12 * x * x)
+    def _B_orbit(base, k_min, k_max):
+        """Evaluate B(q12^k * base) for k in [k_min, k_max] in O(k_max - k_min) steps."""
+        cache = {}
+
+        def get(k):
+            if k in cache:
+                return cache[k]
+            xk = qe(mpf(k) / 2) * base
+            if fabs(xk) < 1:
+                val = Bser(xk)
+            else:
+                val = (get(k + 2) - 2 * q12 * xk * get(k + 1)) / (1 - q12 * xk * xk)
+            cache[k] = val
+            return val
+
+        return {k: get(k) for k in range(k_min, k_max + 1)}
 
     def f1(t, lam, N=30):
-        s = sum((-1) ** n * qe(mpf(n * (n + 1)) / 4) * lam ** n * B(qe(mpf(n) / 2) * lam * t)
+        bvals = _B_orbit(lam * t, -N, N)
+        s = sum((-1) ** n * qe(mpf(n * (n + 1)) / 4) * lam ** n * bvals[n]
                 for n in range(-N, N + 1))
         return theta(t) / (qinf ** 2 * thetaq12(lam)) * s
 
@@ -252,6 +265,6 @@ def hypergeometric():
 
 
 if __name__ == "__main__":
-    print(f"mp.dps = {mp.dps}")
+    print(f"working dps: {mp.dps}")
     figure_eight()
     hypergeometric()

@@ -1,4 +1,4 @@
-*For every real $q > 1$, in particular at the :refterm[aether parameter]{#aether-parameter} $q_0 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction on two or more modes) does not exist. The sequence of even moments*
+*For every real $q > 1$, in particular at the :refterm[aether deformation parameter]{#aether-parameter} $q_0 > 1$, the Bożejko-Speicher non-commutative $q$-Gaussian (the $q$-Fock-space construction on two or more modes) does not exist. The sequence of even moments*
 
 $$
   T_n(q) = \sum_{\pi} q^{\,\mathrm{cr}(\pi)}

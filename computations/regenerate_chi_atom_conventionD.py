@@ -127,20 +127,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--check", action="store_true", help="verify without writing")
     args = ap.parse_args()
-    mp.mp.dps = DPS
-    rc = 0
-    for name in TARGETS:
-        p = HERE / name
-        if not p.exists():
-            print(f"  SKIP {name} (absent)")
-            continue
-        ok, msg = process(p, write=not args.check)
-        print(f"  {'OK  ' if ok else 'FAIL'} {name:<44} {msg}")
-        if not ok:
-            rc = 1
-    if args.check:
-        print("\n--check: nothing written.")
-    return rc
+    with mp.workdps(DPS):
+        rc = 0
+        for name in TARGETS:
+            p = HERE / name
+            if not p.exists():
+                print(f"  SKIP {name} (absent)")
+                continue
+            ok, msg = process(p, write=not args.check)
+            print(f"  {'OK  ' if ok else 'FAIL'} {name:<44} {msg}")
+            if not ok:
+                rc = 1
+        if args.check:
+            print("\n--check: nothing written.")
+        return rc
 
 
 if __name__ == "__main__":

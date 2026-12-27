@@ -11,7 +11,7 @@ export default proposition({
   lean: { ref: "qou:QOU.AetherRadial.aether_radial_coordinate",
     validation: "not_checked",
   },
-  title: "Aether parameter as the radial coordinate",
+  title: "Aether deformation parameter as the radial coordinate",
   proofs: ["prf:aether-radial-coordinate"],
   tags: ["substrate", "projective", "boson", "fermion"],
   uses: [
@@ -19,6 +19,6 @@ export default proposition({
     "def:fermion-boson-decomposition",
     "def:quantum-planck-constant",
     "ex:q-reeb-flow",
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
   ],
 });

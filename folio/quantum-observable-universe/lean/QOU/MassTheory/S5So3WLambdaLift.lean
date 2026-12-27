@@ -1,3 +1,4 @@
+-- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 /-
 # The s5-so3 keystone `W_λ` re-weighting of the A=3 Borromean cluster is a
 # coefficient rescale of the production `y_λ` trace — closure is a coefficient
@@ -26,6 +27,8 @@ trace `y_λ → W_λ` is, by the same argument as `lift_is_coefficient_ratio`, a
 **coefficient rescale** `r = κ_W / κ_y` of the `O(h⁴)` cluster — it can supply a
 coefficient enhancement but **cannot change the leading `h`-order**.  So the
 Route-1 question is exactly: *does the derived `W_λ` re-weight ratio `r` equal
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 the `μ₃/v_y ≈ 1.585×` needed to close?*
 
 **Anti-fit discipline (STRICT).**  `W_λ` is fixed by `q₀` + the partition

@@ -44,7 +44,8 @@ NO float64 (mpmath.mpf). Nothing wired; no c_k; L2 unchanged. Gap qou-k5r5 OPEN.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(40, mp.mp.dps))
 V_A_POISSON = 8 / mp.pi ** 2
 C1 = mp.mpf('-0.0678')          # measured theta^{-1} coefficient of V_A/theta^2 (tvok STEP 2)
 

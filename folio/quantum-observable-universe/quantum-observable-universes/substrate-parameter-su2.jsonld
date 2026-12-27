@@ -12,7 +12,7 @@
   ],
   "label": "ex:aether-parameter-su2",
   "kind": "example",
-  "title": "Aether parameter for $\\mathrm{SU}(2)$",
+  "title": "Aether deformation parameter for $\\mathrm{SU}(2)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"

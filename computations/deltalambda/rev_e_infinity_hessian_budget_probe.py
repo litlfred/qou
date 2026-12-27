@@ -37,11 +37,11 @@ requirement closes the route (the true budget is an infimum over the domain).
    `lam <= 0.064396 = 1.2343 x`, which does not reopen anything.  The cross terms — the pair
    gains `epsx(g) - epsx(g + u_jp - u_j)` — inflate the diagonal reading by **6.42x**.  Both
    numbers are reported below so the gap is visible rather than inferred.
-2. **Second-differencing `G` at the probe's own `mp.dps = 25` returns noise.**  With
+2. **Second-differencing `G` at the probe's own 25 dps returns noise.**  With
    `h = 1e-18`, `(G(u+h) - 2G(u) + G(u-h))/h^2` loses ~36 digits and reported
    `H_ii ~ +9e11` — positive curvature on a function that is provably concave.  This script
    central-differences the probe's EXACT gradient `dG_coord` instead (one order of difference,
-   not two) at `mp.dps = 60` with the series caches cleared, and checks the Hessian's own
+   not two) at 60 dps with the series caches cleared, and checks the Hessian's own
    asymmetry as a conditioning witness (measured `< 1e-40`).
 
 ## No witness, deliberately
@@ -155,7 +155,8 @@ def main() -> int:
 
     ns = _load_defs(RELAX)
     load_dps = mp.mp.dps
-    mp.mp.dps = MEASURE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(MEASURE_DPS, mp.mp.dps))
     for key in ("_DC", "_GAMMA"):
         if isinstance(ns.get(key), dict):
             ns[key].clear()
@@ -168,7 +169,7 @@ def main() -> int:
     print("REV_n / Xbot: the TRUE concavity budget for the integrality penalty")
     print(f"  source {os.path.basename(RELAX)} sha256[:12] = {ns['_src_sha']}, "
           f"definitions through line {ns['_cut_line']}")
-    print(f"  loaded at mp.dps = {load_dps}; re-measured at mp.dps = {mp.mp.dps} with the "
+    print(f"  loaded at dps = {load_dps}; re-measured at dps = {mp.mp.dps} with the "
           f"series caches cleared")
     print(f"  probe's admissible range: lam < ln q0 / 2 = {mp.nstr(lam_max, 16)}  (SUFFICIENT, "
           f"not measured)")

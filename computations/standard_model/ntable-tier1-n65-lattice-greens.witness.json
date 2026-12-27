@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T03:38:29.729707+00:00",
-  "commitSha": "783cbb4f64d5fc057e27deb0b04c9bdc1239ddd8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:40:48.240325+00:00",
+  "commitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "assertions": [
     {
       "name": "n65_symbolic_characteristic_factorization_wronskian_and_dispersion_jets",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 943,
   "computation": "ntable-tier1-n65-lattice-greens",
   "scriptFile": "ntable_tier1_n65_lattice_greens_probe.py",
-  "scriptHash": "0f081e145f0b",
-  "scriptCommitSha": "783cbb4f64d5fc057e27deb0b04c9bdc1239ddd8",
+  "scriptHash": "704255e99b84",
+  "scriptCommitSha": "2c8e86a896e7fce8867f3c1da166405b61cbb65c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -171,12 +168,51 @@
           "physical_xi_fm_under_n47_pion_spacing_85dps": "3.877262118480064310197017513142526903056344009314743654022999050396117855428483420224"
         }
       ]
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "policy": "Owner Ruling #23: CODATA 2022 SI defining constants and PDG 2024 charged pion mass (Cal_pi physical length scale benchmark) are strictly post-derivation comparison targets; zero leakage into QOU zero-fit algebraic proofs.",
+      "role": "experimental_comparison_target_only",
+      "references": {
+        "pi_pm_mass_mev": {
+          "value": "139.57039",
+          "uncertainty": "0.00018",
+          "units": "MeV",
+          "dataset": "PDG 2024",
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001",
+          "role": "experimental_comparison_target_only"
+        },
+        "planck_constant_J_s": {
+          "value": "6.62607015e-34",
+          "uncertainty": "0 (exact SI 2019)",
+          "units": "J s",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "speed_of_light_m_s": {
+          "value": "299792458",
+          "uncertainty": "0 (exact SI 2019)",
+          "units": "m s^-1",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        },
+        "elementary_charge_C": {
+          "value": "1.602176634e-19",
+          "uncertainty": "0 (exact SI 2019)",
+          "units": "C",
+          "dataset": "CODATA 2022",
+          "citation": "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002",
+          "role": "experimental_comparison_target_only"
+        }
+      }
     }
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "work_dps": 95,
   "out_dps": 85,
   "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
-  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
 }

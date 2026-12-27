@@ -1,0 +1,140 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2874",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Merge the two alpha-decay pull requests, #18656 and #18378, into main",
+  "decides": "Merge the two alpha-decay pull requests, #18656 and #18378, into main",
+  "statement": "Merge the two alpha-decay pull requests into main: #18656 (the norm operator, the ceilings and the note) and #18378 (barrier radius, interior speed and the four corrected rows of `rem:alpha-decay-gamow-tunneling`).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Merge both",
+      "chosen": true
+    },
+    {
+      "label": "Merge only the proofs",
+      "chosen": false
+    },
+    {
+      "label": "Merge neither",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/2dfed9c0d/docs/coordination/owner-rulings.md#L17",
+      "quote": "Merge both"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGQSZFVi5eKLRPmiSbaFLvU"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#18656",
+      "url": "https://github.com/litlfred/qou/pull/18656"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#18378",
+      "url": "https://github.com/litlfred/qou/pull/18378"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-o6v0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pw9z"
+    },
+    {
+      "kind": "file",
+      "ref": "PR 18656, PR 18378; bean `qou-o6v0`, `qou-pw9z`"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 17"
+    }
+  ],
+  "summary": "Merge the two alpha-decay pull requests, #18656 and #18378, into main",
+  "createdAt": "2026-12-24",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "18656",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "18378",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

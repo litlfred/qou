@@ -23,11 +23,10 @@ operation: an analytic *limit statement* becomes a surreal
 equality. Two consequences are **derived, fully proved**, from the
 hypotheses of the conjecture:
 
-1. *Limits are computed by* $\mathrm{st} \circ \mathrm{ev}_\omega$
-.
+1. *Limits are computed by* $\mathrm{st} \circ \mathrm{ev}_\omega$.
 2. *Limit comparison*: if $a_n \le b_n$ eventually and both converge,
-   then $\lim a_n \le \lim b_n$
- — the eventual inequality is
+   then $\lim a_n \le \lim b_n$.
+   The eventual inequality is
    transferred to a single surreal inequality at $\omega$ and the
    archimedean conclusion recovered by the proved monotonicity of
    $\mathrm{st}$. The classical strict-inequality collapse is visible
@@ -41,7 +40,7 @@ The conjecture is stated as a precise hypothesis with **no
 proof** — it is open. For the concrete surreals the
 evaluation exists model-theoretically: Robinson's ultrapower supplies
 one \cite{robinson1966}, and the Berarducci–Mantova identification of
-surreals with transseries/germs \cite{berarducci-mantova2018} supplies the
+surreals with transseries/germs \cite{berarducci-mantova2019} supplies the
 canonical one for the definable-germ class (evaluation of the germ at
 $\omega$). Neither construction is available from the axiomatised
 surreal-field interface alone, which is exactly why the block is a

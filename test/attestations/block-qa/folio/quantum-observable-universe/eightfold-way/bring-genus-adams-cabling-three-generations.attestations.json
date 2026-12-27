@@ -39,6 +39,21 @@
         "reviewed_tree": "675f8a8b2c233dedd9dc860743879e4e54e00357",
         "evidence": "Items unchanged since the verdict of restale-review-rs4-2026-12-18; the genus (n-1)/2 for odd n now refers to prop:torus-link-t2n-genus (Lean: two_strand_torus) in place of a citation; torusTwoStrandSeifertGenus is this formula.",
         "notes": "Diff read against the Lean theorems."
+      },
+      {
+        "field_hash": {
+          "md": "85d9e49b7292",
+          "ts": "bc72e629d8bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

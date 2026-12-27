@@ -15,13 +15,18 @@
   "title": "Bar-involution Yang--Mills parity, nearest-neighbor Bring-handle chiral quark mass factorization, and radiative Strong-CP stability without an axion",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/quantum-observable-universe/blocks/conj-per-generation-z5-charge",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
     "papers/quantum-observable-universe/blocks/prop-strand-slot-separates-gen1"
   ],
   "cites": [
     "references/ellis-gaillard1979",
-    "references/vafa-witten1984",
+    "references/nelson1984-naturally-weak-cp",
+    "references/barr1984-strong-cp-without-pq",
+    "references/branco-lavoura-mota1989-nni",
+    "references/teranishi1986-invariants-matrices",
+    "references/khriplovich-vainshtein1994-theta-jarlskog",
     "references/jarlskog1985"
   ],
   "tags": [

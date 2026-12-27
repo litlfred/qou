@@ -106,22 +106,22 @@ for j, name in [(0, 'F'), (1, 'U')]:
     checks.append((f'q1_n_eq_4_{name}', sp.limit(n, q, 1) == 4))
     checks.append((f'not_bar_image_{name}', sp.simplify(n - p.subs(q, 1 / q)) != 0))
 
-mp.mp.dps = 40
-q0 = +Q_MP  # proton pin (registry; display only)
-rows = {}
-for name, (p, n) in avg.items():
-    pv = sp.lambdify(q, p, 'mpmath')(q0)
-    nv = sp.lambdify(q, n, 'mpmath')(q0)
-    rows[name] = (pv, nv)
-# 4. The sign of n - p at q0 flips between the two framings.
-checks.append(('sign_F_n_lt_p', rows['F'][1] < rows['F'][0]))
-checks.append(('sign_U_n_gt_p', rows['U'][1] > rows['U'][0]))
+with mp.workdps(40):
+    q0 = +Q_MP  # proton pin (registry; display only)
+    rows = {}
+    for name, (p, n) in avg.items():
+        pv = sp.lambdify(q, p, 'mpmath')(q0)
+        nv = sp.lambdify(q, n, 'mpmath')(q0)
+        rows[name] = (pv, nv)
+    # 4. The sign of n - p at q0 flips between the two framings.
+    checks.append(('sign_F_n_lt_p', rows['F'][1] < rows['F'][0]))
+    checks.append(('sign_U_n_gt_p', rows['U'][1] > rows['U'][0]))
 
-for name, (p, n) in avg.items():
-    print(f'{name}: S3-avg n - p =', sp.factor(sp.simplify(n - p)))
-    pv, nv = rows[name]
-    print(f'   at q0: p = {mp.nstr(pv, 15)}, n = {mp.nstr(nv, 15)}, '
-          f'n - p = {mp.nstr(nv - pv, 15)}, log(n/p) = {mp.nstr(mp.log(nv / pv), 15)}')
+    for name, (p, n) in avg.items():
+        print(f'{name}: S3-avg n - p =', sp.factor(sp.simplify(n - p)))
+        pv, nv = rows[name]
+        print(f'   at q0: p = {mp.nstr(pv, 15)}, n = {mp.nstr(nv, 15)}, '
+              f'n - p = {mp.nstr(nv - pv, 15)}, log(n/p) = {mp.nstr(mp.log(nv / pv), 15)}')
 for f in res:
     print(f, 'F =', res[f][0])
     print(f, 'U =', res[f][1])

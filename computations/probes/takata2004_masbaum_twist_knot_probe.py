@@ -185,7 +185,8 @@ def main() -> int:
     ok &= b2_ok
     # C
     import aj_masbaum_crosscheck as AJ
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     tr_ok = all(abs(AJ.corpus_fig8(mp.mpf(2), N)
                     - mp.mpf(sp.N(corpus_fig8_sym(N).subs(q, 2), 70))) < mp.mpf("1e-40")
                 for N in range(1, 7))
@@ -225,7 +226,7 @@ def main() -> int:
     print(f"D  printed A_K_-1 = -(corpus A_4_1): {d1}", flush=True)
     ok &= d_ok
     # E
-    mp.mp.dps = 60
+    set_compute_dps(max(60, mp.mp.dps))
     e_ok = True
     for N in range(5, 10):
         z = mp.expjpi(mp.mpf(2) / N)

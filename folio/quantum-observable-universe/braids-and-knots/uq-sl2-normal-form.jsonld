@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-uq-sl2-normal-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:uq-sl2-normal-form",
+  "kind": "proposition",
+  "title": "Normal form for $\\mathcal{U}_q(\\mathfrak{su}(2))$ over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-centre"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-uq-sl2-normal-form"
+  ],
+  "tags": [
+    "quantum-group",
+    "normal-form",
+    "generalized-weyl-algebra",
+    "pbw-basis"
+  ],
+  "leanRef": "qou:QOU.UqSl2.normalForm_unique",
+  "text": "uq-sl2-normal-form.md",
+  "provenance": "authored"
+}

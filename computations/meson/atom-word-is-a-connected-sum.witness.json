@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:53:03.573293+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:42:06.274268+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "word_factors_strictly_at_every_block_wall",
@@ -60,11 +60,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 1345,
   "computation": "atom-word-is-a-connected-sum",
   "scriptFile": "atom_word_is_a_connected_sum_probe.py",
-  "scriptHash": "1e940f5043da",
-  "scriptCommitSha": "bd89a58629d7360598cb14302b3aec3693a6d245",
+  "scriptHash": "e9bb64786df1",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -74,15 +74,13 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -278,5 +276,7 @@
     "Scope (a). The strand count is NECESSARY, not sufficient: incompressibility is a geometric condition this probe does not test, so it is NOT claimed that a >= 2-strand interface would produce an essential torus -- only that a 1-strand interface cannot.",
     "NOT claimed: that any particular replacement interface is correct or derivable; that conj:jsj-decomposition-linearity is FALSE (it is true and EMPTY as constructed, which is not the same thing); that binding follows from any of this. Nothing here computes a binding contribution.",
     "This EXPLAINS rather than contradicts #5817's 40/40 composite finding: that result is forced by the interface being a single generator used once, so it is structural rather than a property of the particular word measured."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact topological connected-sum decomposition of canonical atom braid words; no q0 dependence"
 }

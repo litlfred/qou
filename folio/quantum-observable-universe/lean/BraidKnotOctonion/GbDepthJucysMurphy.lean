@@ -10,7 +10,7 @@ eigenvector of the Jucys–Murphy elements `L_0, …, L_n`. These have exactly `
 eigenvalues on it, whichever `T` is taken (`card_qJM_eigenvalues_eq_gbDepth`).
 
 The eigenvalue of `L_k` at `T` is `q^{2c}`, with `c` the content of the cell holding `k + 1`
-(`seminormalRepOf_qJM`; Ram 1997, Theorem 4.1). As `k` runs over `0, …, n` the cell runs over all of
+(`seminormalRepOf_qJM`; Ram 1997, Theorem 3.22). As `k` runs over `0, …, n` the cell runs over all of
 `λ`, the contents of `λ` fill an interval of length `gbDepth λ`, and `c ↦ q^{2c}` is injective because
 every `1 - q^m`, `m ≠ 0`, is a unit.
 

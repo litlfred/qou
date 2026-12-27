@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T12:20:47.112230+00:00",
-  "commitSha": "8febf18dd152d0dfff3ecde325a5113d8ccf962e",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T13:12:12.379028+00:00",
+  "commitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "assertions": [
     {
       "name": "T2_independent_rep_hecke_relations_at_q0",
-      "computed": "9.75752e-41",
+      "computed": "4.69269e-61",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -21,29 +21,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 913,
   "computation": "gg-four-strand-pure-threshold",
   "scriptFile": "gg_four_strand_pure_threshold_probe.py",
-  "scriptHash": "701c91c60b5a",
-  "scriptCommitSha": "380f1ed938eaf680febda6988b10e72d831d36ba",
+  "scriptHash": "1f74aaa7125e",
+  "scriptCommitSha": "37039c5d96e09afda967ab0a3982f8ba7f6633d6",
   "precisionMetadata": {
-    "compute_dps": 40,
-    "output_dps": 40,
+    "compute_dps": 60,
+    "output_dps": 60,
     "guard_digits": 0,
-    "truncation_bound": "1e-40",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -58,10 +54,11 @@
     "reproduce": "python3 -u computations/probes/gg_four_strand/gg_four_strand_pure_threshold_probe.py 3 4 5 6 9 12"
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "via h2_one_rule (cf.Q, proton pin)",
   "description": "PROBE (bean qou-a1hh, amendment 3): q-threshold of reading 3 on pure gg words on 4 strands; independent seminormal rep at variable q. Scope (a); nothing wired.",
   "weight_family": "markov_y_lambda_convention_D",
-  "relations_err_q0": "9.7575e-41",
+  "relations_err_q0": "4.6927e-61",
   "results": {
     "3": {
       "mode": "exhaustive",
@@ -108,6 +105,5 @@
       "first_failing_char": "(2, (1, 1))",
       "minimiser": "B0.B0.V0.V0.B0.B0.B1.V1.B1.V0.V0.B0"
     }
-  },
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  }
 }

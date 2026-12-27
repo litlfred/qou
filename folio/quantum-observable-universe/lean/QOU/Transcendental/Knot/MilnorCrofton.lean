@@ -109,11 +109,6 @@ theorem sum_indicator_eq_maxCount (p : Fin n → V) (u : V) :
   simp only [maxCount, Set.indicator_apply, Pi.one_apply]
   rw [Finset.sum_boole]
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-theorem sum_edge (p : Fin n → V) : ∑ i, edge p i = 0 := by
-  simp only [edge, Finset.sum_sub_distrib]
-  rw [Equiv.sum_comp (finRotate n) p, sub_self]
-
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- Every generic height function on a closed polygon has a local maximum: a highest vertex. -/
 theorem one_le_maxCount (p : Fin n → V) (hn : 0 < n) {u : V} (hu : Generic p u) :

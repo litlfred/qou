@@ -33,6 +33,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+if str(ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
 sys.path.insert(0, str(ROOT / "computations"))
 sys.argv = [sys.argv[0], "1", "1"]          # helper module reads (L, A) from argv; A is reset below

@@ -280,6 +280,8 @@ export default chapter({
             "bohr-model-intro",
             "bohr-model-from-scale-balance",
             "bohr-model-from-scale-balance-proof",
+            "excitation-words-do-not-give-inverse-square",
+            "excitation-words-do-not-give-inverse-square-proof",
             "bohr-model-physical-scale",
             "bohr-model-closure",
           ],
@@ -302,6 +304,7 @@ export default chapter({
             "fine-structure-intro",
             "dirac-coulomb-large-component",
             "dirac-coulomb-first-order",
+            "ribbon-twist-spin-orbit-eigenvalue",
             "bohr-kinetic-scale-from-dirac",
           ],
         }),
@@ -355,7 +358,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Skein polynomial zeros and nuclear-chart finiteness",
+      title: "The sign of the nuclear Skein polynomial",
       label: "sec:atomic-shells-foundations-skein-finiteness-bound",
       blocks: [
         "atomic-shells-foundations-skein-finiteness-bound-intro",
@@ -363,7 +366,6 @@ export default chapter({
         "skein-finiteness-bound-table2-data",
         "skein-finiteness-bound-table3-data",
         "skein-finiteness-bound-table4-data",
-        "skein-finiteness-bound-comparison",
         "skein-finiteness-bound-interpretation",
       ],
     }),

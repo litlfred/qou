@@ -59,6 +59,13 @@ from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 95
 OUT_DPS = 85
 SHORT_DPS = 12
@@ -226,7 +233,7 @@ def evaluate_ckm_arm(
     delta_ckm_rad = mp.atan2(sin_delta, cos_delta)
     delta_ckm_deg = delta_ckm_rad * deg_per_rad
 
-    # Exact Buras-Wolfenstein invariants (lambda, A, rho_bar, eta_bar)
+    # Exact Wolfenstein-apex CKM invariants (lambda, A, rho_bar, eta_bar; PRD 50, 3433 (1994))
     lam_w = abs(v_mat[0, 1]) / mp.sqrt(abs(v_mat[0, 0]) ** 2 + abs(v_mat[0, 1]) ** 2)
     a_w = (abs(v_mat[1, 2]) / lam_w**2) * mp.sqrt(one - lam_w**2) / c13
     apex_z = -(v_mat[0, 0] * mp.conj(v_mat[0, 2])) / (v_mat[1, 0] * mp.conj(v_mat[1, 2]))
@@ -434,7 +441,7 @@ def main() -> int:
 
     # 1. Exact closed-form 2-loop QCD common-scale (mu_c = 2 GeV) running via Lambert W_{-1}
     # Empirical PDG 2024 inputs enter ONLY in the mass-anchored comparison arms (never in Arm A).
-    mz_gev = mp.mpf("91.1876")
+    mz_gev = mp.mpf(_QOU_MZ_STR)
     alpha_s_mz = mp.mpf("0.1180")
     mu_2gev = mp.mpf("2")
     m_u_2gev = mp.mpf("0.00216")
@@ -751,6 +758,101 @@ def main() -> int:
             "selected": "none",
             "free_parameters": 0,
             "arms": arms_json,
+        },
+    )
+    _pdg24_cit = (
+        "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+        "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+    )
+    _ckm_units = {
+        "alpha_deg": "deg",
+        "beta_deg": "deg",
+        "gamma_deg": "deg",
+        "delta_CKM_deg": "deg",
+    }
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 CKM global-fit and quark-mass benchmarks are strictly post-derivation comparison targets; zero leakage into QOU zero-fit predictions or Lean Stage-T2 proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                **{
+                    f"ckm_{k}": {
+                        "value": fmt6(v_val),
+                        "uncertainty": fmt6(v_unc),
+                        "units": _ckm_units.get(k, "dimensionless"),
+                        "dataset": "PDG 2024 (global CKM unitarity fit)",
+                        "citation": _pdg24_cit,
+                        "role": "experimental_comparison_target_only",
+                    }
+                    for k, (v_val, v_unc) in pdg_targets.items()
+                },
+                "M_Z_gev": {
+                    "value": "91.1876",
+                    "uncertainty": "0.0021",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "alpha_s_MZ": {
+                    "value": "0.1180",
+                    "uncertainty": "0.0009",
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_u_2gev_gev": {
+                    "value": "0.00216",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_d_2gev_gev": {
+                    "value": "0.00470",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_s_2gev_gev": {
+                    "value": "0.0935",
+                    "uncertainty": "0.0008",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_c_mc_gev": {
+                    "value": "1.273",
+                    "uncertainty": "0.0046",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_b_mb_gev": {
+                    "value": "4.183",
+                    "uncertainty": "0.007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_t_mt_gev": {
+                    "value": "162.5",
+                    "uncertainty": "1.5",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+            },
         },
     )
 

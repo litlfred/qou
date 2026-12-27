@@ -37,11 +37,11 @@ $$
   \frac{m_n - m_p}{m_e \cdot \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2}.
 $$
 
-At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and $\mathrm{Cal}_e$ $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}\ldots\;\mathrm{MeV}$, one evaluates this:
+At the aether deformation parameter $q_0 = 1.109978582751381\ldots$ (proton pin) and $\mathrm{Cal}_e$ $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\ldots\;\mathrm{MeV}$, the values are:
 
 | Quantity | 50-dps value | Source |
 |----------|-------------|--------|
-| $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ at $q_0$ | $746.4179\ldots$ | aether compute |
+| $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ at $q_0$ | $746.4180\ldots$ | aether compute |
 | $(\mathfrak{Q}_\beta + m_e)/m_e$ at $q_0$ | $2.53388\ldots$ | $\mathrm{Cal}_q$ proxy $\mathfrak{Q}_\beta$ + $\mathrm{Cal}_e$ |
 | $\widetilde{\Delta S}_{\mathrm{derived}}$ | $0.0033943\ldots$ | ratio |
 | $\widetilde{\Delta S}_{\mathrm{empirical}}$ | $0.0033908\ldots$ | per-baryon common-term difference implied by CODATA \cite{codata2022} $m_p$, $m_n$ |
@@ -49,7 +49,7 @@ At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and $
 
 **Identity of the residual**
 
-The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$—a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
+The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$, a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
 
 1. the symmetric $(\mathfrak{Q}_\beta+m_e)/m_e$ numerator;
 2. the common-scale conjecture $\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})} - \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})} = 0$.

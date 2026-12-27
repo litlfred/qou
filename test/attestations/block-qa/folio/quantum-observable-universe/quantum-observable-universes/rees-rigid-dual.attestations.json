@@ -39,6 +39,22 @@
         },
         "result": "pass",
         "evidence": "Fourth reading, after item 4 became an equivalence over every commutative ring. Its three sentences are the three clauses of item 4 of QOU.QuantumObservableUniverses.rees_rigid_dual: the equivalence with finite injective dimension of omega over R, the case of finite global dimension, and the passage to A and gr A. Proof checked. From the Rees algebra to R: step 1 of thm:rigid-dualizing-examples, for an algebra flat over R. Back: R to R[t] by the exact sequence of item 3, which exists for every R[t]-module and raises the bound by one, then R[t] to the Rees algebra by step 5 of the same proof with R[t] as base ring. The right side follows from the opposite algebra. Rigidity and the dualizing property use no hypothesis on R. Fibres: 0 -> omega -> omega -> B* -> 0 is exact by item 2 and because t - s is monic, so B* has finite injective dimension over R and item 2 of thm:rigid-dualizing-examples applies. This is the argument of LineDimension.lean. No circular use: thm:rigid-dualizing-examples does not use this theorem. The author notes are accurate. Items 1-3 and their proofs are unchanged from the earlier readings. Compiled here at this sha with default options, whole import closure and the block; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T03:36:19Z",
+        "reviewed_sha": "98d8cfbf09a010bc9e99ece8fece815ac2b02248",
+        "field_hash": {
+          "md": "ace33b51dac5",
+          "ts": "be653c3a77a5",
+          "proof_md": "ac1e763b244c"
+        },
+        "result": "pass",
+        "evidence": "Renewal of the pass verdict rees-rigid-dual-verdict-2026-12-23-fourth.json. The only change in the .md is the last sentence of the last paragraph, which now says that the passage from the Rees algebra to A holds under the hypotheses of thm:rees-dualizing-complex; that is correct. The .ts, the proof and the .lean are unchanged, and the Lean file imports only MathlibExt.RigidDual, which this branch did not change since the last reading; it was not compiled again for this verdict."
       }
     ]
   }

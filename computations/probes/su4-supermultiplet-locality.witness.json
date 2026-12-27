@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-06T10:48:07.807690+00:00",
-  "commitSha": "3ee747564f304a7c53127bfa4a04b7135a94eb7f",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T16:06:45.888059+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "gate_present_for_A_le_4",
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "su4-supermultiplet-locality",
   "scriptFile": "su4_supermultiplet_locality_probe.py",
-  "scriptHash": "eeb9df7baf03",
-  "scriptCommitSha": "4b7351196a0408baf267f8c41dcd30e63259616f",
+  "scriptHash": "a6fc8350fbeb",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,8 +42,19 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/su4_supermultiplet_locality_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/su4_supermultiplet_locality_probe.py"
   },
   "description": "Narrow A=4/A=6 probe: the proved SU(4) [1^A] supermultiplet gate (dim C(4,A), zero for A>4) predicts a connected term local to A≤4; the measured super-pairwise excess peaks at ⁴He (2.093×) and returns to ~pairwise by ⁶Li (0.944×) where C(4,6)=0 — a clean LOCALITY MATCH. Magnitude derivation is follow-on. audit-only, no fit.",
   "tier": "structural (proved gate dims) + measured (committed ceiling witness)",
@@ -63,37 +74,37 @@
     "per_atom": {
       "D": {
         "A": 2,
-        "ame_ratio_over_D": 1.0,
-        "best_pairwise_over_D": 1.0,
-        "super_pairwise": 1.0,
+        "ame_ratio_over_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "best_pairwise_over_D": "1.00000000000000000000000000000000000000000000000000000000000",
+        "super_pairwise": "1.00000000000000000000000000000000000000000000000000000000000",
         "dim_C4A": 6
       },
       "T": {
         "A": 3,
-        "ame_ratio_over_D": 3.812787752757167,
-        "best_pairwise_over_D": 3.3312023249779146,
-        "super_pairwise": 1.1445680510511906,
+        "ame_ratio_over_D": "3.81278660082131968021450654064599201408346490205596039353650",
+        "best_pairwise_over_D": "3.34047476578632753769831010337964028119593629469895975745464",
+        "super_pairwise": "1.14139063101822677465250178870402137514265109527641612207668",
         "dim_C4A": 4
       },
       "3He": {
         "A": 3,
-        "ame_ratio_over_D": 3.469460110421539,
-        "best_pairwise_over_D": 2.747410052742214,
-        "super_pairwise": 1.2628111726382598,
+        "ame_ratio_over_D": "3.46945904329572210528057110640267751977891240098856127545227",
+        "best_pairwise_over_D": "2.72382351533414203040745085849608729359578725656071965041393",
+        "super_pairwise": "1.27374590305279380885708321092712386738856537199323408075274",
         "dim_C4A": 4
       },
       "4He": {
         "A": 4,
-        "ame_ratio_over_D": 12.719637448383192,
-        "best_pairwise_over_D": 6.078612377720129,
-        "super_pairwise": 2.0925232039806225,
+        "ame_ratio_over_D": "12.7196315398480836398575146920779431063908100374805658739218",
+        "best_pairwise_over_D": "6.06429828112046956810576096187572757479172355125967940786857",
+        "super_pairwise": "2.09746139622570510748524601349861682800768264393961673707685",
         "dim_C4A": 1
       },
       "6Li": {
         "A": 6,
-        "ame_ratio_over_D": 14.382384698858116,
-        "best_pairwise_over_D": 15.235837133160386,
-        "super_pairwise": 0.9439838830749409,
+        "ame_ratio_over_D": "14.3821241193002015404171833591645867855045176897859906349382",
+        "best_pairwise_over_D": "15.1928948433614087043172828856271827243751706537790382236057",
+        "super_pairwise": "0.946634875550693591842881081993775575244246631589185137591320",
         "dim_C4A": 0
       }
     },
@@ -107,5 +118,8 @@
     "measured_source": "probes/interface-operator-pairwise-ceiling.witness.json",
     "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md §3"
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads proton-anchored upstream witness probes/interface-operator-pairwise-ceiling.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

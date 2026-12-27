@@ -103,8 +103,7 @@ import mpmath as mp  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = 140
+set_compute_dps(140)
 
 from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402
@@ -156,28 +155,130 @@ def w_planch(shape, q):
     return (dq * dq) / nfact
 
 
+def _to_sparse_rows(M, dim: int):
+    """Row-wise list of (col, value) pairs for nonzero entries of an mp.matrix."""
+    rows = []
+    for r in range(dim):
+        row = []
+        for c in range(dim):
+            v = M[r, c]
+            if v:
+                row.append((c, v))
+        rows.append(row)
+    return rows
+
+
+def _sp_mul(A_rows, B_rows, dim: int):
+    """Exact sparse-by-sparse matrix product returning row-wise (col, val) lists."""
+    out = []
+    for r in range(dim):
+        acc: dict[int, mp.mpf] = {}
+        for k, a_rk in A_rows[r]:
+            for c, b_kc in B_rows[k]:
+                if c in acc:
+                    acc[c] = acc[c] + a_rk * b_kc
+                else:
+                    acc[c] = a_rk * b_kc
+        out.append([(c, v) for c, v in acc.items() if v])
+    return out
+
+
+def _sp_comm(A_rows, B_rows, dim: int):
+    """Exact sparse commutator A*B - B*A returning row-wise (col, val) lists."""
+    AB = _sp_mul(A_rows, B_rows, dim)
+    BA = _sp_mul(B_rows, A_rows, dim)
+    out = []
+    for r in range(dim):
+        acc: dict[int, mp.mpf] = {c: v for c, v in AB[r]}
+        for c, v in BA[r]:
+            if c in acc:
+                acc[c] = acc[c] - v
+            else:
+                acc[c] = -v
+        out.append([(c, v) for c, v in acc.items() if v])
+    return out
+
+
+def _dense_mul_sparse(rho, S_rows, dim: int):
+    """Exact dense-by-sparse matrix product rho * S on list-of-lists rho."""
+    zero = mp.mpf(0)
+    out = [[zero] * dim for _ in range(dim)]
+    for i in range(dim):
+        ri = rho[i]
+        oi = out[i]
+        for k in range(dim):
+            v = ri[k]
+            if v:
+                for c, s_kc in S_rows[k]:
+                    oi[c] = oi[c] + v * s_kc
+    return out
+
+
 def germ_matrices(shape):
-    """(sig, A, dim) at q₀. A_g = q(∂_q σ_g)σ_g⁻¹, central finite difference.
+    """(sig_sp, A_sp, dim) at q₀. A_g = q(∂_q σ_g)σ_g⁻¹, central finite difference.
 
     Validates the differentiated Hecke identity per generator, as the sibling
     Magnus probes do — the germ is the one object here that is not exact
-    arithmetic, so it is checked rather than trusted.
+    arithmetic, so it is checked rather than trusted. Uses the exact Hecke
+    quadratic inverse σ_g⁻¹ = σ_g - H·I and sparse seminormal structure
+    (at most 2 nonzeros per row in Young's seminormal basis).
     """
     sig, dim, _ = build_seminormal_matrices_mp(shape, Q0)
+    sig_sp = [_to_sparse_rows(S, dim) for S in sig]
     if dim == 1:
-        return sig, {}, dim
+        return sig_sp, {}, dim
     sig_p, _, _ = build_seminormal_matrices_mp(shape, Q0 + EPS)
     sig_m, _, _ = build_seminormal_matrices_mp(shape, Q0 - EPS)
     hp = 1 + 1 / Q0 ** 2
+    inv_2eps = 1 / (2 * EPS)
     A = {}
     for g in range(len(sig)):
-        dsig = (sig_p[g] - sig_m[g]) / (2 * EPS)
-        A[g] = Q0 * dsig * mp.inverse(sig[g])
-        lhs = sig[g] * dsig + dsig * sig[g]
-        rhs = hp * sig[g] + H * dsig
-        resid = sum(abs(lhs[r, c] - rhs[r, c]) for r in range(dim) for c in range(dim))
+        S = sig[g]
+        Sp = sig_p[g]
+        Sm = sig_m[g]
+        s_rows = sig_sp[g]
+        # Exact Hecke inverse: σ² = H·σ + I  =>  σ⁻¹ = σ - H·I
+        sinv_rows = []
+        dsig_rows = []
+        for r in range(dim):
+            inv_row = []
+            d_row = []
+            seen_diag = False
+            for c, v in s_rows[r]:
+                if c == r:
+                    seen_diag = True
+                    iv = v - H
+                    if iv:
+                        inv_row.append((c, iv))
+                else:
+                    inv_row.append((c, v))
+            if not seen_diag:
+                inv_row.append((r, -H))
+            sinv_rows.append(inv_row)
+            for c in range(dim):
+                dv = (Sp[r, c] - Sm[r, c]) * inv_2eps
+                if dv:
+                    d_row.append((c, dv))
+            dsig_rows.append(d_row)
+        prod_rows = _sp_mul(dsig_rows, sinv_rows, dim)
+        A[g] = [[(c, Q0 * v) for c, v in row] for row in prod_rows]
+        sd = _sp_mul(s_rows, dsig_rows, dim)
+        ds = _sp_mul(dsig_rows, s_rows, dim)
+        resid = mp.mpf(0)
+        for r in range(dim):
+            diff: dict[int, mp.mpf] = {}
+            for c, v in sd[r]:
+                diff[c] = diff.get(c, mp.mpf(0)) + v
+            for c, v in ds[r]:
+                diff[c] = diff.get(c, mp.mpf(0)) + v
+            for c, v in s_rows[r]:
+                diff[c] = diff.get(c, mp.mpf(0)) - hp * v
+            for c, v in dsig_rows[r]:
+                diff[c] = diff.get(c, mp.mpf(0)) - H * v
+            for v in diff.values():
+                resid += abs(v)
         assert resid < mp.mpf(10) ** -60, f"germ Hecke check failed: {shape} g={g}"
-    return sig, A, dim
+    return sig_sp, A, dim
 
 
 def _net_pairs(gens):
@@ -204,40 +305,56 @@ def evaluate(gens, n, extra_comm=None):
            ("P_y", "P_w", "T_y", "T_w", "one_y", "one_w", "C_y", "C_w")}
     for shape in partitions(n):
         # dps=mp.mp.dps, NOT a literal. `y_lambda_wenzl_bridge_numeric`
-        # assigns `mp.mp.dps = dps` GLOBALLY and never restores it, so a
+        # sets global working precision to `dps` and never restores it, so a
         # literal 50 here silently drops the working precision to 50 and
         # destroys the EPS=1e-50 finite-difference germ computed below.
         # Caught, not guessed: the germ's differentiated-Hecke check
         # asserted on shape (5,1) the first time this was written that way.
         yl = y_lambda_wenzl_bridge_numeric(shape, Q0, dps=mp.mp.dps)
         wl = w_planch(shape, Q0)
-        sig, A, dim = germ_matrices(shape)
+        sig_sp, A, dim = germ_matrices(shape)
         out["one_y"] += yl * dim
         out["one_w"] += wl * dim
 
-        rho = mp.eye(dim)
+        zero = mp.mpf(0)
+        one = mp.mpf(1)
+        rho = [[one if i == j else zero for j in range(dim)] for i in range(dim)]
         for g in gens:
-            rho = rho * sig[g]
-        tr_rho = sum(rho[i, i] for i in range(dim))
+            rho = _dense_mul_sparse(rho, sig_sp[g], dim)
+        tr_rho = mp.fsum(rho[i][i] for i in range(dim))
         out["T_y"] += yl * tr_rho
         out["T_w"] += wl * tr_rho
 
         if dim == 1:
             continue                      # every commutator vanishes on a 1×1
 
-        Om2 = mp.zeros(dim, dim)
+        om2_acc = [{} for _ in range(dim)]
         for (a, b), c in net.items():
-            Om2 += mp.mpf(c) / 2 * (A[a] * A[b] - A[b] * A[a])
-        M = rho * Om2
-        tr_M = sum(M[i, i] for i in range(dim))
+            half_c = mp.mpf(c) / 2
+            comm = _sp_comm(A[a], A[b], dim)
+            for r in range(dim):
+                acc_r = om2_acc[r]
+                for col, v in comm[r]:
+                    acc_r[col] = acc_r.get(col, zero) + half_c * v
+        # tr(rho * Om2) = sum_{r, col} rho[col][r] * Om2[r][col]
+        tr_M = mp.fsum(
+            rho[col][r] * v
+            for r in range(dim)
+            for col, v in om2_acc[r].items()
+            if v
+        )
         out["P_y"] += yl * tr_M
         out["P_w"] += wl * tr_M
 
         if extra_comm is not None:
             a, b = extra_comm
             if a in A and b in A:
-                K = rho * (A[a] * A[b] - A[b] * A[a])
-                tr_K = sum(K[i, i] for i in range(dim))
+                comm_k = _sp_comm(A[a], A[b], dim)
+                tr_K = mp.fsum(
+                    rho[col][r] * v
+                    for r in range(dim)
+                    for col, v in comm_k[r]
+                )
                 out["C_y"] += yl * tr_K
                 out["C_w"] += wl * tr_K
     return out

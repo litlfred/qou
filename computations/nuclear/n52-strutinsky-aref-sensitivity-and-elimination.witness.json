@@ -1,0 +1,449 @@
+{
+  "engine": "flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T12:41:26.223558+00:00",
+  "commitSha": "cd12f1189be77abb623fdd427f20b0bd11acad77",
+  "assertions": [
+    {
+      "name": "sympy_8_stage_t2_n52_ring_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge"
+    },
+    {
+      "name": "cleared_sixth_power_law_hwbm6_A_dhat6_eq_3wtet6_below_1e_95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge.dimensionless_gap_cleared_sixth_power_law"
+    },
+    {
+      "name": "exact_homogeneous_MeV_vs_dimless_LN_cancellation_below_1e_95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge.ln_homogeneous_hw_factorization"
+    },
+    {
+      "name": "rational_plateau_bounds_9_8_15_14_20_21_verified_on_100_to_200",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge.plateau_bounds_around_150"
+    },
+    {
+      "name": "magic_vs_midshell_opposite_sign_elasticities_and_sub_fifth_bound",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge.opposite_sign_elasticity_strict_bracketing"
+    },
+    {
+      "name": "doubly_magic_mean_hierarchy_132_lt_150_lt_harm_lt_geom_lt_170_lt_208",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge.heavy_doubly_magic_mean_hierarchy"
+    },
+    {
+      "name": "parameter_free_local_2m_beats_N52_150_on_1040_AME2020_pairing_gaps",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "AME2020 1,040 A>=40 odd-centered 3-point pairing gaps (Satula-Dobaczewski-Nazarewicz 1998)"
+    },
+    {
+      "name": "dual_flint_115dps_vs_mpmath_110dps_and_ball_radii_below_1e_95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Dual python-flint 115-dps Arb + mpmath 110-dps cross-certification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 450,
+  "computation": "n52-strutinsky-aref-sensitivity-and-elimination",
+  "scriptFile": "n52_strutinsky_aref_sensitivity_and_elimination_probe.py",
+  "scriptHash": "916bcb1f96f8",
+  "scriptCommitSha": "cd12f1189be77abb623fdd427f20b0bd11acad77",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/n52_strutinsky_aref_sensitivity_and_elimination_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/n52_strutinsky_aref_sensitivity_and_elimination_probe.py"
+  },
+  "description": "Dual 115-dps FLINT + 110-dps mpmath (+ SymPy) structural audit & parameter-free elimination test for the final named nuclear Selected/Fit constant N52 (A_ref = 150 in the Strutinsky-smoothed Lipkin-Nogami table), backing QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge. Proves exact homogeneous -1/6 reduction (dhat(A_ref) = kappa_0 * A_ref^(-1/6)), strict rational plateau bounds (9/8, 15/14, 20/21), opposite-sign magic vs mid-shell elasticity cancellation, and demonstrates on 1,040 AME2020 odd-centered 3-point pairing gaps that parameter-free local symmetric mass A_loc(m) = 2m strictly beats A_ref = 150 on both median (214.70 vs 215.95 keV) and MAE (254.48 vs 254.88 keV).",
+  "parameters": {
+    "flint_dps": 200,
+    "mpmath_dps": 115,
+    "output_dps": 85,
+    "duration_ms": 49361,
+    "lean_module": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge"
+  },
+  "data": {
+    "protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "audited_constant": "N52 (A_ref = 150 in Strutinsky-smoothed Lipkin-Nogami table)",
+      "lean_module": "QOU.Nuclear.N52StrutinskyArefSensitivityAndEliminationBridge",
+      "verdict": "HONEST AUDIT VERDICT: (1) N52 (A_ref = 150) is an eliminable lookup-table shortcut whose sole physical entry is dhat(A_ref) = kappa_0 * A_ref^(-1/6), explaining both the < 0.3% full-atlas median plateau across [100, 200] and the opposite-sign magic vs mid-shell elasticity cancellation; (2) the 100% parameter-free symmetric-mass local rule A_loc(m) = 2m uses the exact same 94-entry table with zero free constants and strictly beats A_ref = 150 on 1,040 AME2020 3-point pairing gaps (median 214.70 vs 215.95 keV, MAE 254.48 vs 254.88 keV); (3) production arm_4 remains untouched pending explicit owner authorization (modeled via section-3b-cond N52StrutinskyReferencePremise)."
+    },
+    "sympy_stage_t2_certificates": {
+      "p1_cleared_sixth_power_law": "0",
+      "p2_strutinsky_density_cubic_law": "0",
+      "p3_bulk_tf_bcs_strength_law": "0",
+      "p4_ln_homogeneous_hw_factorization": "0",
+      "p5_ln_ratio_leading_scale_cancellation": "0",
+      "p6_elasticity_one_sixth_suppression": "0",
+      "p7_plateau_integer_margins_positive": "0",
+      "p8_sn132_pb208_mean_hierarchy_positive": "0"
+    },
+    "comparison_boundary_experimental": {
+      "nuclear_masses_and_pairing_staggering": {
+        "source": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+        "indicator": "Odd-centered 3-point pairing gap Delta^(3)(Z, N) = 1/2 [B(m-1) + B(m+1) - 2 B(m)]",
+        "indicator_citation": "Satula, Dobaczewski & Nazarewicz, Phys. Rev. Lett. 81 (1998) 3599",
+        "cut": "All measured non-estimated AME2020 nuclides with A >= 40, 16 <= Z <= 118, 16 <= N <= 176 (N = 1,040 gaps)"
+      },
+      "strutinsky_and_lipkin_nogami_literature": {
+        "strutinsky_1967_1968": "V. M. Strutinsky, Nucl. Phys. A 95 (1967) 420; Nucl. Phys. A 122 (1968) 1",
+        "lipkin_1960": "H. J. Lipkin, Ann. Phys. 9 (1960) 272",
+        "nogami_1964": "Y. Nogami, Phys. Rev. 134 (1964) B313",
+        "moller_nix_1992": "P. Moller & J. R. Nix, Nucl. Phys. A 536 (1992) 20 (Lipkin-Nogami pairing model)"
+      },
+      "historical_full_atlas_arm4_plateau_2026_12_11": {
+        "citation": "docs/audits/2026-12-11-production-nuclear-constants.md (§9 preregistered arm_4 sweep)",
+        "binding_2548_median_pct_100_150_200": [
+          "0.556158",
+          "0.556064",
+          "0.556004"
+        ],
+        "qbeta_1009_median_pct_100_150_200": [
+          "9.64972",
+          "9.63095",
+          "9.61960"
+        ],
+        "qalpha_1051_median_pct_100_150_200": [
+          "18.452",
+          "18.4361",
+          "18.4048"
+        ],
+        "wkb_6_emitter_dex_100_150_200": [
+          "1.02822",
+          "1.00348",
+          "0.994896"
+        ],
+        "max_relative_median_drift_around_150_pct": "0.195",
+        "max_full_span_100_to_200_rel_pct": "0.313"
+      },
+      "note": "AME2020 masses enter strictly post-hoc for benchmarking the 10 fixed A_ref tables and 4 parameter-free alternatives. Zero parameters are fitted to AME2020."
+    },
+    "qou_zero_fit_nuclear_scales_85dps": {
+      "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "hbar_omega_BM_MeV": "43.22663600872617758580124046066361115225143477137701655442399298150036889778352042426",
+      "three_w_tet_MeV": "10.17917671266051392510342707412263028816855399758191189376476679438406097789675192709",
+      "kappa_0_dimless": "0.2354838972573678788939084060786561379407851033979506856755420725523628010003585418624",
+      "C_K_q0": "0.06710737577110122308032156023605603475230229985213533274580148999109248600371709734840",
+      "D_Thomas_q0": "0.02231613239749585850715201508483545277405227220351196828461357875870420345452206618510",
+      "dhat_A100": "0.1093019428005417635388639754332110321689533248368558963609679643274448734983233658528",
+      "dhat_A150": "0.1021596363333741002092805938471064764268245901772304371201076312228020478189128626479",
+      "dhat_A200": "0.09737696073125134550161706319072421638515063640306768458669223865501311174862462791168"
+    },
+    "pillar1_and_2_homogeneity_and_plateau_bounds": {
+      "cleared_sixth_power_max_resid": "0",
+      "homogeneous_MeV_vs_dimless_LN_max_diff": "0",
+      "dhat_100_over_200": "1.1224620483093729814",
+      "dhat_100_over_200_upper_bound": "9/8 = 1.125",
+      "dhat_100_over_150": "1.0699131939336629509",
+      "dhat_100_over_150_upper_bound": "15/14 = 1.07142857...",
+      "dhat_200_over_150": "0.95318429299693657376",
+      "dhat_200_over_150_lower_bound": "20/21 = 0.95238095...",
+      "exact_dhat_elasticity_dln_dhat_dln_Aref": "-1/6",
+      "all_rational_plateau_bounds_verified": true
+    },
+    "pillar3_magic_vs_midshell_elasticity_profile": {
+      "sign_opposition_magic_neg_midshell_pos_verified": true,
+      "max_abs_q_LN_elasticity": "0.172822815716",
+      "fillings": [
+        {
+          "m_even": 28,
+          "regime": "magic_closure",
+          "A_loc_2m": 56,
+          "q_LN_A100_85dps": "0.8116599266353416897146460632601000011521953634036310952875130797513710161310652169171",
+          "q_LN_A132_85dps": "0.7909474859973936138277302394364785391841129035169551123032348557096315389006944981032",
+          "q_LN_A150_85dps": "0.7811338550188180828337309171903143436008770459637187610229878679437996383007428783578",
+          "q_LN_A200_85dps": "0.7585444458320042286021621172002592811895607065649219733497391884645688233815220644037",
+          "q_LN_A208_85dps": "0.7554207042358930989098081721790608958891285020611743773107598497805042748635901157958",
+          "q_LN_local2m_85dps": "0.8515922218557348005013955762672090437361434105435905057128447665355187207675176428797",
+          "elasticity_dln_qLN_dln_Aref": "-0.0976416707598",
+          "span_100_to_200_pct": "-6.799792438",
+          "local2m_vs_150_pct": "9.020011920"
+        },
+        {
+          "m_even": 50,
+          "regime": "magic_closure",
+          "A_loc_2m": 100,
+          "q_LN_A100_85dps": "0.4118282350774588982780332071172596164512584534015518342922054953035755044305557375135",
+          "q_LN_A132_85dps": "0.3940907861295470992125563878535760535088282355594547223169617494539674032767750448922",
+          "q_LN_A150_85dps": "0.3863520251993433916115032307460415779582997945663101088132474373984705653818034029411",
+          "q_LN_A200_85dps": "0.3699257667883078454487273740901380398832317312852927442886706212963685618438790692035",
+          "q_LN_A208_85dps": "0.3677919278893699587279280571891257220286733280498987119167257536631783995088171781893",
+          "q_LN_local2m_85dps": "0.4118282350774588982780332071172596164512584534015518342922054953035755044305557375135",
+          "elasticity_dln_qLN_dln_Aref": "-0.154806951641",
+          "span_100_to_200_pct": "-10.84567067",
+          "local2m_vs_150_pct": "6.594040724"
+        },
+        {
+          "m_even": 66,
+          "regime": "midshell",
+          "A_loc_2m": 132,
+          "q_LN_A100_85dps": "1.357728340885118045521370950867877750114144603420262663239425003080798440524322325479",
+          "q_LN_A132_85dps": "1.373190626225291180000086759654898635295193536337285189341892388573966796195838381542",
+          "q_LN_A150_85dps": "1.380334642296495918473524226690902236295645816322380813543739379147952957887418766528",
+          "q_LN_A200_85dps": "1.396444023117822747924183528212231679438374181497105231996692837077255699713796693406",
+          "q_LN_A208_85dps": "1.398641951711866403553331579699229221810739251252828598970782679571838548421422409157",
+          "q_LN_local2m_85dps": "1.373190626225291180000086759654898635295193536337285189341892388573966796195838381542",
+          "elasticity_dln_qLN_dln_Aref": "0.0405628950062",
+          "span_100_to_200_pct": "2.804804070",
+          "local2m_vs_150_pct": "-0.5175568194"
+        },
+        {
+          "m_even": 82,
+          "regime": "magic_closure",
+          "A_loc_2m": 164,
+          "q_LN_A100_85dps": "0.2397358540004124690044302061222893963973676012126588240320224247257000288073371886371",
+          "q_LN_A132_85dps": "0.2304060491981326261150798569742492912835364915812586665680816955200400124615373988006",
+          "q_LN_A150_85dps": "0.2264755944909673747553844888622943276952454341557346180141898487826626094054652249646",
+          "q_LN_A200_85dps": "0.2184155365912411462028782474493602760723050390992611268998578253384465668373256372036",
+          "q_LN_A208_85dps": "0.2173970166879424346098903789459669197464572471682186578263976352552128588273962471697",
+          "q_LN_local2m_85dps": "0.2238618600482547720777053461109596655788149530932663076519351893254524552301979197898",
+          "elasticity_dln_qLN_dln_Aref": "-0.134370205823",
+          "span_100_to_200_pct": "-9.413958028",
+          "local2m_vs_150_pct": "-1.154090995"
+        },
+        {
+          "m_even": 104,
+          "regime": "midshell",
+          "A_loc_2m": 208,
+          "q_LN_A100_85dps": "1.505187630035438050426986059920554394644472661660579142908487088164041603373868350558",
+          "q_LN_A132_85dps": "1.530376780099523691374496438815241523256799429456629720542710362042214428337928605314",
+          "q_LN_A150_85dps": "1.542254334845446884020351706095357468378175440523968553103793870286253899814652923329",
+          "q_LN_A200_85dps": "1.569634780136194224511189100527057772918942170932833908775959635674517197747944013674",
+          "q_LN_A208_85dps": "1.573437871783762435318616061734058347780322203994523218829725583171464019399536199898",
+          "q_LN_local2m_85dps": "1.573437871783762435318616061734058347780322203994523218829725583171464019399536199898",
+          "elasticity_dln_qLN_dln_Aref": "0.0604855762353",
+          "span_100_to_200_pct": "4.178762779",
+          "local2m_vs_150_pct": "2.021945164"
+        },
+        {
+          "m_even": 126,
+          "regime": "magic_closure",
+          "A_loc_2m": 252,
+          "q_LN_A100_85dps": "0.2785892947946202939131805327074901410840322857191470600574297631271433488689974472812",
+          "q_LN_A132_85dps": "0.2650039867395898059988091988017338545791733638963240745536879905933568072914272453922",
+          "q_LN_A150_85dps": "0.2592018392493659766980919345748700856950728599187404842075098320674904332168642066478",
+          "q_LN_A200_85dps": "0.2471380254778559237056000966376832742761684227059474595146180623977189764947137313815",
+          "q_LN_A208_85dps": "0.2455961255637039858798646027052473426246017595103604272665459556855129982744054218059",
+          "q_LN_local2m_85dps": "0.2383926609679180469239239133059695528033128909474672711233716822369220509609384226885",
+          "elasticity_dln_qLN_dln_Aref": "-0.172822815716",
+          "span_100_to_200_pct": "-12.13389126",
+          "local2m_vs_150_pct": "-8.028175395"
+        },
+        {
+          "m_even": 146,
+          "regime": "midshell",
+          "A_loc_2m": 292,
+          "q_LN_A100_85dps": "1.538585229247617679900992573661463574165385212481289629373080810809257061751613084112",
+          "q_LN_A132_85dps": "1.565229580293724546505723158282006546891584443042403194725518818637871394872730638143",
+          "q_LN_A150_85dps": "1.577792461724773939293802625766127273266076573016878648508884902406531576798237087372",
+          "q_LN_A200_85dps": "1.606752937939002735746590994511310002000083043268061444493510005652334534893009588285",
+          "q_LN_A208_85dps": "1.610775677298639094659013610960679811559155424913182263579516518344072216477128582898",
+          "q_LN_local2m_85dps": "1.646322502189094838734170243202110642528730557960414291423482118112537625214673782216",
+          "elasticity_dln_qLN_dln_Aref": "0.0625437469989",
+          "span_100_to_200_pct": "4.320448370",
+          "local2m_vs_150_pct": "4.343412846"
+        }
+      ]
+    },
+    "pillar4_ame2020_pairing_gap_sweep_and_elimination": {
+      "ame2020_measured_gap_count": 1040,
+      "doubly_magic_mean_hierarchy": {
+        "A_132Sn": "132",
+        "A_N52": "150",
+        "A_harm_Sn132_Pb208": "161.50588235294117647",
+        "A_geom_Sn132_Pb208": "165.69852141766383306",
+        "A_arith_Sn132_Pb208": "170",
+        "A_208Pb": "208",
+        "A_magic7_2x_mean": "90.285714285714285714",
+        "strict_hierarchy_132_lt_150_lt_harm_lt_geom_lt_170_lt_208": true
+      },
+      "plateau_span_100_to_200_ame2020_med_pct": "1.411714573",
+      "local_2m_beats_N52_150_median": true,
+      "local_2m_beats_N52_150_mae": true,
+      "local_2m_median_improvement_keV": "1.247570776",
+      "local_2m_mae_improvement_keV": "0.3960154957",
+      "arms": {
+        "fixed_A80": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "80.0000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "220.7892591859475039890784897500589092435735306742421959498776511502550811107429038887",
+          "mae_keV_85dps": "252.2499237789580563978131075106233238787154145572785068149474342000865830727650616050",
+          "median_abs_err_keV_short": "220.78926",
+          "mae_keV_short": "252.24992"
+        },
+        "fixed_A100": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "100.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.7017734444841265782864619433973960388211153136601291688446001361160195900663807639",
+          "mae_keV_85dps": "253.0363954930388095968990595779849800057993059518852591820036249558542304126084188410",
+          "median_abs_err_keV_short": "218.70177",
+          "mae_keV_short": "253.03640"
+        },
+        "fixed_A120": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "120.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.0126260594905313652214315338155208766916588909414031212262618440329734903571199671",
+          "mae_keV_85dps": "253.7940653902115933237233418907557719930052357622793824353226373874283871557884191133",
+          "median_abs_err_keV_short": "218.01263",
+          "mae_keV_short": "253.79407"
+        },
+        "fixed_A132_132Sn": {
+          "category": "doubly_magic_fixed",
+          "A_ref_rule": "132.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "217.8181299172196060024309761721725453370298280901610215775494318926278889734973423441",
+          "mae_keV_85dps": "254.2397402999772660581794887118877672412718445451356687381303082502405887692514023961",
+          "median_abs_err_keV_short": "217.81813",
+          "mae_keV_short": "254.23974"
+        },
+        "fixed_A150_N52_production": {
+          "category": "n52_production",
+          "A_ref_rule": "150.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "215.9468204892625230761178917109690588907042339027363140780868275155449451786988070325",
+          "mae_keV_85dps": "254.8769427993014534756431758317572655968934979950899912186746780302974187703066657109",
+          "median_abs_err_keV_short": "215.94682",
+          "mae_keV_short": "254.87694"
+        },
+        "fixed_A164": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "164.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.4798574268348112068472475193046116307271109695469383885284760225268651017862132598",
+          "mae_keV_85dps": "255.3928356760644523502697150834314414821754856570637631665440977476772233584237351080",
+          "median_abs_err_keV_short": "218.47986",
+          "mae_keV_short": "255.39284"
+        },
+        "fixed_A180": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "180.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.9953732233944361678959291176761835551668023052885609685742950377576389361845545734",
+          "mae_keV_85dps": "255.9891740173577576077533329558938914678858294900461501347920441253245242046907117323",
+          "median_abs_err_keV_short": "218.99537",
+          "mae_keV_short": "255.98917"
+        },
+        "fixed_A200": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "200.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "217.4159743444844875875862381460804934042952145985072785366065144257142960403350127003",
+          "mae_keV_85dps": "256.6864052444905780146727727726473971127571110288508413651613990466071169053002442620",
+          "median_abs_err_keV_short": "217.41597",
+          "mae_keV_short": "256.68641"
+        },
+        "fixed_A208_208Pb": {
+          "category": "doubly_magic_fixed",
+          "A_ref_rule": "208.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "215.9961306702997499255735479694029691764300236338360051510265148714038206941465577846",
+          "mae_keV_85dps": "256.9640621402024280345386224035455009291129381560274156102545014194574586673839169723",
+          "median_abs_err_keV_short": "215.99613",
+          "mae_keV_short": "256.96406"
+        },
+        "fixed_A240": {
+          "category": "fixed_sweep",
+          "A_ref_rule": "240.000000000000",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "220.0462251099848247152770962048802265006246008397456125372295258280518061817214552275",
+          "mae_keV_85dps": "258.0129692537190653402466422289327376162440209381892006322971797755544009810421462695",
+          "median_abs_err_keV_short": "220.04623",
+          "mae_keV_short": "258.01297"
+        },
+        "param_free_local_2m": {
+          "category": "parameter_free_alternative",
+          "A_ref_rule": "2*m (local symmetric mass)",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "214.6992497129615387558564125584831084443758504058167359394324700194626423915787691532",
+          "mae_keV_85dps": "254.4809273036065759617963815522352451446975082340298197174038229900920196026567037583",
+          "median_abs_err_keV_short": "214.69925",
+          "mae_keV_short": "254.48093"
+        },
+        "param_free_geom_Sn132_Pb208": {
+          "category": "parameter_free_alternative",
+          "A_ref_rule": "165.698521417664",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.3356017551796310872036254852076742980045383495290205329513211346228301088319024650",
+          "mae_keV_85dps": "255.4562651750434814183490263970063943148622767383277523425293017746355276239962209899",
+          "median_abs_err_keV_short": "218.33560",
+          "mae_keV_short": "255.45627"
+        },
+        "param_free_harm_Sn132_Pb208": {
+          "category": "parameter_free_alternative",
+          "A_ref_rule": "161.505882352941",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.1495352700777619968140909313636450102032133276731890194184881408213393278433290641",
+          "mae_keV_85dps": "255.3025207756853918657098052877515077781380623656153529838365393707170106467753047878",
+          "median_abs_err_keV_short": "218.14954",
+          "mae_keV_short": "255.30252"
+        },
+        "param_free_magic7_2x_mean": {
+          "category": "parameter_free_alternative",
+          "A_ref_rule": "90.2857142857143",
+          "ame2020_gap_count": 1040,
+          "median_abs_err_keV_85dps": "218.3846075802062599431134873142360675179311792017544132436221939253729292322848129689",
+          "mae_keV_85dps": "252.6641782649265444927901977335318616550541192938733810335712424936861002124551861961",
+          "median_abs_err_keV_short": "218.38461",
+          "mae_keV_short": "252.66418"
+        }
+      }
+    },
+    "dual_engine_precision_audit": {
+      "flint_dps": 200,
+      "mpmath_dps": 115,
+      "output_dps": 85,
+      "max_flint_vs_mpmath_rel_diff": "3.31950159985e-108",
+      "max_flint_ball_rad": "1.4389993e-107",
+      "dual_engine_ok": true
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357"
+}

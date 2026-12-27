@@ -23,7 +23,8 @@ import math, sys
 import mpmath as mp
 import weaving_kashaev_probe as W
 from galois_conjugate_state_sum_probe import RingA
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(50, mp.mp.dps))
 
 def run(N, a):
     R = RingA(N, a); F = W.f_table(R); n = R.n

@@ -157,7 +157,41 @@ theorem A41_pm_vanishes_of_nz_gluing [IsDomain K] {z0 z1 L M : K} (hL : L ≠ 0)
 
 end CommRing
 
-/-! ## 2. Field-level symmetries and AJ colored-Jones bridge -/
+/-! ## 2. Mirror symmetries over a commutative ring, and the AJ colored-Jones bridge -/
+
+section RingSymmetries
+
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
+
+/-- **Amphichirality of `4₁`** over any commutative ring (contrasting
+`FiveTwoAPolynomialFromFareyWord.A_ne_A_census`): for a unit `L`,
+`L² · A41(L⁻¹, M) = A41(L, M)` identically. -/
+theorem A41_amphichiral_LR (L M : K) (hL : IsUnit L) :
+    L ^ 2 * A41 (ri L) M = A41 L M := by
+  have eL := Ring.mul_inverse_cancel L hL
+  unfold A41
+  linear_combination (-L * M ^ 8 + L * M ^ 6 + L * M ^ 4 * ri L + 2 * L * M ^ 4 + L * M ^ 2 - L
+    + M ^ 4) * eL
+
+/-- Mirror invariance in `M` over any commutative ring: `M⁸ · A41(L, M⁻¹) = A41(L, M)`. -/
+theorem A41_amphichiral_MR (L M : K) (hM : IsUnit M) :
+    M ^ 8 * A41 L (ri M) = A41 L M := by
+  have eM := Ring.mul_inverse_cancel M hM
+  unfold A41
+  linear_combination (-(M * ri M + 1) * (-L ^ 2 * M ^ 6 * ri M ^ 2 - L ^ 2 * M ^ 4
+    + L * M ^ 6 * ri M ^ 6 - L * M ^ 6 * ri M ^ 4 - 2 * L * M ^ 6 * ri M ^ 2 - L * M ^ 6
+    + L * M ^ 4 * ri M ^ 4 - L * M ^ 4 * ri M ^ 2 - 2 * L * M ^ 4 + L * M ^ 2 * ri M ^ 2
+    - L * M ^ 2 + L - M ^ 6 * ri M ^ 2 - M ^ 4)) * eM
+
+/-- Boundary-orientation involution over any commutative ring:
+`L² M⁸ · A41(L⁻¹, M⁻¹) = A41(L, M)` for units `L`, `M`. -/
+theorem A41_involutionR (L M : K) (hL : IsUnit L) (hM : IsUnit M) :
+    L ^ 2 * M ^ 8 * A41 (ri L) (ri M) = A41 L M := by
+  rw [mul_comm (L ^ 2), mul_assoc, A41_amphichiral_LR L (ri M) hL, A41_amphichiral_MR L M hM]
+
+end RingSymmetries
 
 section Field
 
@@ -171,18 +205,18 @@ theorem A41_eq_AJ (L M : F) :
 /-- Boundary-orientation involution: `L² M⁸ · A41(L⁻¹, M⁻¹) = A41(L, M)`. -/
 theorem A41_involution (L M : F) (hL : L ≠ 0) (hM : M ≠ 0) :
     L ^ 2 * M ^ 8 * A41 L⁻¹ M⁻¹ = A41 L M := by
-  unfold A41; field_simp; ring
+  simpa only [Ring.inverse_eq_inv] using
+    A41_involutionR L M (isUnit_iff_ne_zero.mpr hL) (isUnit_iff_ne_zero.mpr hM)
 
-/-- **Amphichirality of `4₁`** (contrasting `FiveTwoAPolynomialFromFareyWord.A_ne_A_census`):
-under the mirror transformation `L ↦ L⁻¹`, `L² · A41(L⁻¹, M) = A41(L, M)` identically. -/
+/-- **Amphichirality of `4₁`**, field form: `L² · A41(L⁻¹, M) = A41(L, M)`. -/
 theorem A41_amphichiral_L (L M : F) (hL : L ≠ 0) :
     L ^ 2 * A41 L⁻¹ M = A41 L M := by
-  unfold A41; field_simp; ring
+  simpa only [Ring.inverse_eq_inv] using A41_amphichiral_LR L M (isUnit_iff_ne_zero.mpr hL)
 
-/-- Mirror invariance in `M` as well: `M⁸ · A41(L, M⁻¹) = A41(L, M)`. -/
+/-- Mirror invariance in `M`, field form: `M⁸ · A41(L, M⁻¹) = A41(L, M)`. -/
 theorem A41_amphichiral_M (L M : F) (hM : M ≠ 0) :
     M ^ 8 * A41 L M⁻¹ = A41 L M := by
-  unfold A41; field_simp; ring
+  simpa only [Ring.inverse_eq_inv] using A41_amphichiral_MR L M (isUnit_iff_ne_zero.mpr hM)
 
 end Field
 

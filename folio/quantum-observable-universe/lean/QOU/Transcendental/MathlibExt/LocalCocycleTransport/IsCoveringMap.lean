@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.LocalCocycleTransport
+import QOU.Transcendental.MathlibExt.LocalCocycleTransport.CoreCoordChange
 import Mathlib.Topology.FiberBundle.Basic
 import Mathlib.Topology.Covering
 import Mathlib.Topology.Homotopy.Lifting
@@ -6,7 +6,7 @@ import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 /-!
-# `LocalCocycleTransport`, step 2 of 22: `isCoveringMap`
+# `LocalCocycleTransport`, step 3 of 23: `isCoveringMap`
 
 Split from `QOU.Transcendental.MathlibExt.LocalCocycleTransport` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which

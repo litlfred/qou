@@ -103,6 +103,22 @@
         "reviewed_at": "2026-12-07T18:40:34.793Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "New sorry-free theorem QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_descartes in bar-t-duality-substrate.lean (ordered field K): zOf s^-1 = -zOf s, r(z)=0 iff z=-1, r(-z)=0 iff z=1, p(z)>0, -4p^3-27r^2<0; plus zOf_eq_neg_one_iff (z=-1 iff s^2+s-1=0) and weierR_factor. Matches proof steps (1) and (3) in the z variable. Not formal: the j=1728 evaluation and the band-maximality sentence. Requires lean.ref repoint from bar_t_duality_substrate."
+      },
+      {
+        "field_hash": {
+          "md": "38e2f647500a",
+          "ts": "dac235418b3a",
+          "lean": "9650d121f1d5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "milnor-amalgamated-flow": [

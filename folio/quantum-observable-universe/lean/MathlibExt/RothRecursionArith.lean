@@ -57,7 +57,9 @@ theorem sum_range_div (r : ℚ) (K : ℕ) :
     | zero => simp
     | succ p ih =>
         rw [Finset.sum_range_succ, ih]
-        field_simp
+        rw [eq_div_iff (mul_ne_zero two_ne_zero hr), add_mul,
+          div_mul_cancel₀ _ (mul_ne_zero two_ne_zero hr), mul_comm 2 r, ← mul_assoc,
+          div_mul_cancel₀ _ hr]
         push_cast
         ring
 

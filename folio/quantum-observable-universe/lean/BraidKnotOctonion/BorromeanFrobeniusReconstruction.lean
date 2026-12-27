@@ -68,7 +68,7 @@ theorem jones_markov_normalization (h : ℚ) :
     yJones_sym h + 2 * yJones_21 h = 1 := by
   have hne : (h ^ 2 + 4 : ℚ) ≠ 0 := (hsq_add_four_pos h).ne'
   unfold yJones_sym yJones_21
-  field_simp [hne]
+  rw [mul_one_div, ← add_div, div_eq_iff hne]
   ring
 
 /-- **Frobenius reconstruction (B).** The per-representation Jones sum
@@ -79,7 +79,8 @@ theorem borromean_frobenius_reconstruction (h : ℚ) :
   have hne : (h ^ 2 + 4 : ℚ) ≠ 0 := (hsq_add_four_pos h).ne'
   unfold yJones_sym yJones_21 chi21_borromean trM_borromean
     trM_borromean_num trM_borromean_den
-  field_simp [hne]
+  rw [one_div_mul_eq_div, ← add_div]
+  congr 1
   ring
 
 end QOU.BraidsAndKnots.BorromeanFrobeniusReconstruction

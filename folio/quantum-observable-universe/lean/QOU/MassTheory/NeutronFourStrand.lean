@@ -80,7 +80,7 @@ macro "block_ext" : tactic => `(tactic| (
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [s1, s2, s3, s3Inv, E, Et, B₁, B₂, A₁, A₂, Matrix.mul_apply, Fintype.sum_sum_type,
       Fin.sum_univ_three, fromBlocks] <;>
-    first | done | ring1 | (field_simp; ring1)))
+    first | done | ring1))
 
 theorem s3_mul_s3Inv (q : R) (hq : q ≠ 0) : s3 q * s3Inv q = 1 := by
   ext i j
@@ -110,7 +110,11 @@ theorem s2_s3_braid (q : R) (hq : q ≠ 0) : s2 q * s3 q * s2 q = s3 q * s2 q * 
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [s2, s3, E, Et, B₂, A₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_three,
       fromBlocks] <;>
-    first | done | ring1 | (field_simp; ring1)
+    first
+    | done
+    | ring1
+    | linear_combination (norm := ring1) (q - q⁻¹) * mul_inv_cancel₀ hq
+    | linear_combination (norm := ring1) (q⁻¹ - q) * mul_inv_cancel₀ hq
 
 /-- Sector traces. -/
 def trN (M : Matrix Ix Ix R) : R := trace (toBlocks₁₁ M)
@@ -155,8 +159,8 @@ theorem twoTerm_connected_zero (h3 : (3 : R) ≠ 0) (M : Matrix Ix Ix R) :
         ((-1 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₁₁ M) = 0 ∧
       QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace
         ((-1 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₂₂ M) = 0 :=
-  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _,
-    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _⟩
+  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _,
+    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _⟩
 
 /-- **Reading L-B** (pre-registered conjecture, not claimed): the neutron's factor is the
 sector-trace ratio of the selected word. -/

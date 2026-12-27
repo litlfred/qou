@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-29T03:21:10.095032+00:00",
-  "commitSha": "cc9494b800ab4d9240c00d915cdd3ab8ee771576",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-23T16:26:47.993748+00:00",
+  "commitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "assertions": [
     {
       "name": "boo_4pt_connected_wick_matches_poissonized_plancherel",
@@ -30,7 +30,7 @@
     },
     {
       "name": "boo_cauchy_contour_depoissonization_95dps_n4_to_n10",
-      "computed": "4.64216128693e-82",
+      "computed": "4.64216128645e-82",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-75",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 17,
   "computation": "boo-bessel-dpp-depoissonization",
   "scriptFile": "boo_bessel_dpp_depoissonization_probe.py",
-  "scriptHash": "f45ce24073ac",
-  "scriptCommitSha": "cc9494b800ab4d9240c00d915cdd3ab8ee771576",
+  "scriptHash": "e61384561189",
+  "scriptCommitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -50,15 +50,13 @@
     "truncation_bound": "1e-75"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -66,20 +64,20 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py"
   },
-  "description": "Advances qou-g0n2 (Deliverables 1b & 2) at 85 dps + exact Fraction (0 float64), paired with HeckeTemperleyLieb/DeterminantalMayaBesselDepoissonization.lean. (1) Connected 4-point Maya particle-hole Wick cumulant of the Borodin\u2013Okounkov\u2013Olshanski discrete-Bessel kernel matches Poissonized Plancherel to < 1e-72 at theta = 1e-3. (2) Deliverable 1b: Gaussian linear-response conditioning on |lambda| at theta = n restores Sigma_v = 0 (< 1e-80) but fails to recover the fixed-n interior sign alternations of nu_v(n) = Cov_{Planch_n}(N_v, omega_3) (5/8 signs at n=8, 8/10 signs -+-----+++ vs -+-+-+-+++ at n=10), due to uncancelled quadratic |lambda|^2 fluctuation bias plus width-sqrt(n) Poisson smearing. (3) Deliverable 2: exact Q[[theta]] Nielsen-Bessel gauge series + binomial Cauchy depoissonization reproduces fixed-n Plancherel nu_v(n) with 0 rational error for n = 3..10 (without touching partitions or hook lengths), and 85-dps complex Cauchy contour quadrature on |theta| = 1/2 recovers n = 4..10 to < 1e-75 (10/10 signs at n=10). Open conjecture Cov_{Planch_n}(ln f^lambda, omega_3) < 0 for all n >= 4 remains open; no fit; nothing wired; q0-independent.",
+  "description": "Advances qou-g0n2 (Deliverables 1b & 2) at 85 dps + exact Fraction (0 float64), paired with HeckeTemperleyLieb/DeterminantalMayaBesselDepoissonization.lean. (1) Connected 4-point Maya particle-hole Wick cumulant of the Borodin–Okounkov–Olshanski discrete-Bessel kernel matches Poissonized Plancherel to < 1e-72 at theta = 1e-3. (2) Deliverable 1b: Gaussian linear-response conditioning on |lambda| at theta = n restores Sigma_v = 0 (< 1e-80) but fails to recover the fixed-n interior sign alternations of nu_v(n) = Cov_{Planch_n}(N_v, omega_3) (5/8 signs at n=8, 8/10 signs -+-----+++ vs -+-+-+-+++ at n=10), due to uncancelled quadratic |lambda|^2 fluctuation bias plus width-sqrt(n) Poisson smearing. (3) Deliverable 2: exact Q[[theta]] Nielsen-Bessel gauge series + binomial Cauchy depoissonization reproduces fixed-n Plancherel nu_v(n) with 0 rational error for n = 3..10 (without touching partitions or hook lengths), and 85-dps complex Cauchy contour quadrature on |theta| = 1/2 recovers n = 4..10 to < 1e-75 (10/10 signs at n=10). Open conjecture Cov_{Planch_n}(ln f^lambda, omega_3) < 0 for all n >= 4 remains open; no fit; nothing wired; q0-independent.",
   "auditOnly": "docs/audits/2026-11-28-covariance-kernel-A1b-bessel-depoissonization.md",
   "parameters": {
     "compute_dps": 95,
     "output_dps": 85
   },
   "data": {
-    "wick_4pt_theta_1e_minus_3_max_err": "5.730477103323609095010188033869679879192110801841295457371240558231590531842777930731e-80",
+    "wick_4pt_theta_1e_minus_3_max_err": "5.730477103323567332994080318619289671779136240615455387264613720743226518060768416781e-80",
     "linear_response_vs_exact_rows": [
       {
         "n": 4,
         "poissonized_all_positive": true,
         "var_L_minus_theta_abs": "1.44829e-12",
-        "sum_cov_lr_abs": "2.52257e-96",
+        "sum_cov_lr_abs": "3.03389e-95",
         "exact_nu_signs": "0-0+",
         "linear_response_signs": "----",
         "sign_matches": "1/4"
@@ -88,7 +86,7 @@
         "n": 6,
         "poissonized_all_positive": true,
         "var_L_minus_theta_abs": "6.30577e-12",
-        "sum_cov_lr_abs": "4.80104e-95",
+        "sum_cov_lr_abs": "7.96126e-95",
         "exact_nu_signs": "-+-+-+",
         "linear_response_signs": "-+---+",
         "sign_matches": "5/6"
@@ -97,7 +95,7 @@
         "n": 8,
         "poissonized_all_positive": true,
         "var_L_minus_theta_abs": "6.89546e-12",
-        "sum_cov_lr_abs": "1.10263e-94",
+        "sum_cov_lr_abs": "4.0527e-95",
         "exact_nu_signs": "--+-+-++",
         "linear_response_signs": "-+----++",
         "sign_matches": "5/8"
@@ -106,7 +104,7 @@
         "n": 10,
         "poissonized_all_positive": true,
         "var_L_minus_theta_abs": "3.59413e-12",
-        "sum_cov_lr_abs": "1.41306e-94",
+        "sum_cov_lr_abs": "4.74298e-95",
         "exact_nu_signs": "-+-+-+-+++",
         "linear_response_signs": "-+-----+++",
         "sign_matches": "8/10"
@@ -222,7 +220,7 @@
         "matches_plancherel_partitions_identically": true
       }
     ],
-    "cauchy_contour_max_err_n4_to_n10": "4.642161286925314538141205800403703542518557146667014898597863580964591301991304145769e-82",
+    "cauchy_contour_max_err_n4_to_n10": "4.642161286450704916007929502789952152339219950715309492604264453087595830700753930713e-82",
     "n10_exact_nu_signs": "-+-+-+-+++",
     "n10_contour_nu_signs": "-+-+-+-+++"
   },

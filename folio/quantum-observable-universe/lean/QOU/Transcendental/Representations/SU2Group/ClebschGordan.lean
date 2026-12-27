@@ -1,4 +1,4 @@
-import QOU.Transcendental.Representations.SU2Group.SpinRepIrreducible
+import QOU.Transcendental.Representations.SU2Group
 
 /-!
 # `SU(2)` itself: its irreducible representations, Clebsch–Gordan, and `Sym²` of the adjoint
@@ -35,6 +35,6 @@ theorem clebsch_gordan (m n : ℕ) :
       ∀ (k : Fin (min m m + 1)) (v : Fin (m + m - 2 * k.val + 1) → ℂ),
         TensorProduct.comm ℂ _ _ (Φ (Pi.single k v)) = (-1 : ℂ) ^ k.val • Φ (Pi.single k v) := by
   obtain ⟨⟨Φ, hΦ⟩, Ψ, hΨ, hs⟩ := SL2.clebsch_gordan (K := ℂ) m n
-  exact ⟨fun _ p hp => spinRep_irreducible p hp, ⟨Φ, fun u => hΦ (toSL2 u)⟩, Ψ, fun u => hΨ (toSL2 u), hs⟩
+  exact ⟨fun _ p hp => isSU2.eq_bot_or_top p hp, ⟨Φ, fun u => hΦ (toSL2 u)⟩, Ψ, fun u => hΨ (toSL2 u), hs⟩
 
 end QOU.SU2

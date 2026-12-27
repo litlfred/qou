@@ -185,7 +185,8 @@ theorem laurentRatio_eq_cleared (Pnum : F[X]) (k₁ : ℕ) (Pden : F[X]) (k₂ :
   unfold laurentRatio evalLaurent
   have hk1 : q ^ k₁ ≠ 0 := pow_ne_zero k₁ hq
   have hk2 : q ^ k₂ ≠ 0 := pow_ne_zero k₂ hq
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **Finite-Jet / Finite-Laurent Pole Obstruction (`no_laurent_trace_ratio_pole_at_one`):**
 for **any** Laurent trace ratio whose reference denominator satisfies `P_den(1) ≠ 0` (such as a
@@ -206,7 +207,8 @@ def hbarInvSq (q : F) : F := ((1 - q⁻¹) ^ 2)⁻¹
 theorem hbarInvSq_eq (q : F) (hq : q ≠ 0) :
     hbarInvSq q = q ^ 2 / (q - 1) ^ 2 := by
   unfold hbarInvSq
-  have e : 1 - q⁻¹ = (q - 1) / q := by field_simp
+  have e : 1 - q⁻¹ = (q - 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hq
   rw [e, div_pow, inv_div]
 
 /-- **Exact Order-2 Denominator Criterion for a Finite-Laurent `ℏ_q⁻²` Double Pole:**
@@ -222,8 +224,9 @@ theorem laurentRatio_order_two_denom (Pnum : F[X]) (k₁ : ℕ) (Qden : F[X]) (k
   have hk1 : q ^ k₁ ≠ 0 := pow_ne_zero k₁ hq
   have hk12 : q ^ (k₁ + 2) ≠ 0 := pow_ne_zero (k₁ + 2) hq
   have hsq : (q - 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq1
-  rw [pow_add]
-  field_simp
+  rw [pow_add, div_mul_div_comm, div_eq_div_iff (mul_ne_zero hk1 (mul_ne_zero hsq hQ))
+    (mul_ne_zero hsq (mul_ne_zero (mul_ne_zero hk1 (pow_ne_zero 2 hq)) hQ))]
+  ring
 
 end LaurentPoleOrder
 

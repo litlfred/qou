@@ -158,7 +158,7 @@ theorem hurwitz_top (hg : genus k E = 4) (hG : Nat.card G = 60)
 
 section conjugates
 
-variable {E' : Type*} [Field E'] [Algebra k E']
+variable {E' : Type*} [CommRing E'] [IsDomain E'] [Algebra k E']
   {G' : Subgroup (E' ≃ₐ[k] E')} (H : Subgroup G')
 
 /-- An `H`-invariant element has one conjugate for each coset of `H`. -/
@@ -186,7 +186,8 @@ section main
 
 /-- The conjugates of an `H`-invariant function that scales under all of `G` are all equal to it,
 or `H` is not normal: the only normal subgroups containing `H` are `H` and `G`. -/
-theorem exists_trans_aux {E' : Type*} [Field E'] [Algebra k E'] {G' : Subgroup (E' ≃ₐ[k] E')}
+theorem exists_trans_aux {E' : Type*} [CommRing E'] [IsDomain E'] [Algebra k E']
+    {G' : Subgroup (E' ≃ₐ[k] E')}
     [Finite G'] (hG : Nat.card G' = 60) (H : Subgroup G') (hH12 : Nat.card H = 12)
     {τ : G'} (hτ2 : τ ^ 2 = 1) (hτH : τ ∉ H) {f : E'}
     (hfix : ∀ h ∈ H, ((h : G') : E' ≃ₐ[k] E') f = f)

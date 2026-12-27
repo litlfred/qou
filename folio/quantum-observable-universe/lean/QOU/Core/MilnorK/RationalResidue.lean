@@ -78,10 +78,11 @@ theorem exists_common {a b : Eˣ} (h : (a : E) + b = 1) :
     have hs : ((pu s : Eˣ) : E) ≠ 0 := (pu s : Eˣ).ne_zero
     have ht : ((pu t : Eˣ) : E) ≠ 0 := (pu t : Eˣ).ne_zero
     simp only [Units.val_mul, Units.val_inv_eq_inv_val] at h
-    field_simp at h
     simp only [Submonoid.coe_mul, map_add, map_mul]
     change ((pu x : Eˣ) : E) * (pu t : Eˣ) + (pu y : Eˣ) * (pu s : Eˣ) = (pu s : Eˣ) * (pu t : Eˣ)
-    linear_combination h
+    linear_combination (((pu s : Eˣ) : E) * (pu t : Eˣ)) * h
+      - (((pu x : Eˣ) : E) * (pu t : Eˣ)) * mul_inv_cancel₀ hs
+      - (((pu y : Eˣ) : E) * (pu s : Eˣ)) * mul_inv_cancel₀ ht
   · rw [pu_mul, pu_mul, mul_inv, mul_mul_mul_comm, mul_inv_cancel, mul_one]
   · rw [pu_mul, pu_mul, mul_inv, mul_comm (pu s)⁻¹, mul_mul_mul_comm, mul_inv_cancel, mul_one]
 

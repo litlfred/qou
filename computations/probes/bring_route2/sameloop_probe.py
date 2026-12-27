@@ -26,14 +26,14 @@ from collections import Counter
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
 
 sys.path.insert(0, str(Path(__file__).parent))
 import bring_route2_probe as R2  # noqa: E402
 import bring_loop_energy_probe as E  # noqa: E402
 import option1_ropelength_probe as O1  # noqa: E402
 
-mp.mp.dps = 30
-R2.mp.mp.dps = 30
+set_compute_dps(30)
 DIGITS = 25
 WORDLEN = 13
 SLACK = mp.mpf(2)

@@ -1,3 +1,4 @@
+-- Refuted (owner card 2026-12-25): `r* ≈ 1.585 ≈ log₂ 3` is the convention-C value at the retired literal c₃ = 0.297 MeV; at the producer's c₃ = 0.1915 MeV (convention D, canonical borromean word) r* ≈ 2.458 (owner ruling 2026-12-22). The coincidence r* ≈ log₂ 3 is recorded as refuted; statements about the literal 0.297 below are unchanged.
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
@@ -7,6 +8,7 @@ import Mathlib.Tactic
 # QOU.QBeta.DTIndexAmplitudeE — the DT-invariant / 3d-index / graded-Euler route is BAR-PARITY excluded from supplying the A=3 anti-self-adjoint amplitude `E`
 
 **Scope (read this first).**  `QOU.QBeta.A3AntiSelfAdjointLift` (merged #4611) bracketed the
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 observed A=3 magnitude lift `r* = μ₃/c₃ ≈ 1.585 > 1` to **exactly one free real degree of
 freedom** — the anti-self-adjoint off-block amplitude `E := C + σ B` (deviation of the off-block
 `C` from its graded-self-adjoint value `−(σ B)`).  It proved `E ↦ factor` is an affine bijection

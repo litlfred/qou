@@ -45,7 +45,6 @@ from hecke_exact import H, KF, ONE, ZERO, reduced_word  # noqa: E402
 from jimbo import apply_gen  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 
-mp.mp.dps = P1.DPS
 Q0 = P1.Q0
 T0 = time.time()
 ASSERTS: list = []
@@ -114,15 +113,36 @@ def components(w, N, lep):
     return out
 
 
+_OP_MEMO: dict[tuple[int, tuple[int, ...]], dict] = {}
+
+
+def _word_op_map(w: tuple[int, ...], N: int) -> dict:
+    key = (N, w)
+    res = _OP_MEMO.get(key)
+    if res is not None:
+        return res
+    if not w:
+        res = {b: {b: ONE} for b in itertools.product((0, 1), repeat=N)}
+    else:
+        prev = _word_op_map(w[1:], N)
+        g = w[0]
+        inv = g < 0
+        gi = g if not inv else -g - 1
+        res = {b: apply_gen(prev[b], gi, inv=inv) for b in prev}
+    _OP_MEMO[key] = res
+    return res
+
+
 def diag_entries(el, N):
     """<b|rho(el)|b> for every basis state b of V^{(x)N} (KF)."""
-    out = {}
-    for b in itertools.product((0, 1), repeat=N):
-        tot = KF.zero
-        for c, w in el:
-            img = rho_on({b: ONE}, w)
-            tot += c * gk(img.get(b, ZERO))
-        out[b] = tot
+    basis = list(itertools.product((0, 1), repeat=N))
+    out = {b: KF.zero for b in basis}
+    for c, w in el:
+        op_map = _word_op_map(tuple(w), N)
+        for b in basis:
+            v = op_map[b].get(b, ZERO)
+            if v != 0:
+                out[b] += c * gk(v)
     return out
 
 
@@ -142,9 +162,8 @@ def allpairs(b, species):
     return s
 
 
-def traces(el, N, species):
-    """one-term tr_D (as the quantum trace) and the connected two-term insertion conn."""
-    d = diag_entries(el, N)
+def traces_from_diag(d, N, species):
+    """one-term tr_D and connected two-term insertion conn from precomputed diagonal entries."""
     norm = TWO ** N
     tr1 = sum((Kw(b) * v for b, v in d.items()), KF.zero) / norm
     conn = KF.zero
@@ -154,6 +173,11 @@ def traces(el, N, species):
         mean = sum(qa.values(), KF.zero) / len(sect)
         conn += sum((Kw(b) * (qa[b] - mean) * d[b] for b in sect), KF.zero)
     return tr1, conn / norm
+
+
+def traces(el, N, species):
+    """one-term tr_D (as the quantum trace) and the connected two-term insertion conn."""
+    return traces_from_diag(diag_entries(el, N), N, species)
 
 
 SPECIES = {"T2cov": (False,) * 4, "T2lep": (False, False, False, True)}
@@ -191,16 +215,18 @@ def full_record(name, el, y, beta_chi, beta_tr):
         out["closure"] = "element (sum of words): no single closure"
     out["chiral"] = r["cc_nonzero"] and not r["reverse_block_nonzero"]
     # one-term via the quantum trace (must equal the Markov route of part 1)
-    trX, _ = traces(el, 4, SPECIES["T2cov"])
-    trW, _ = traces(W, 4, SPECIES["T2cov"])
+    dX = diag_entries(el, 4)
+    dW = diag_entries(W, 4)
+    trX, _ = traces_from_diag(dX, 4, SPECIES["T2cov"])
+    trW, _ = traces_from_diag(dW, 4, SPECIES["T2cov"])
     C1 = trW - beta_tr["tr"] * trX
     out["one_term_cross_term_exact"] = fx(C1) if C1 != 0 else "0"
     out["one_term_cross_term_order_q_to_1"] = order1(C1)
     out["_C1"] = C1
     out["_r"] = r
     for lab, sp in SPECIES.items():
-        trX, cX = traces(el, 4, sp)
-        trW, cW = traces(W, 4, sp)
+        trX, cX = traces_from_diag(dX, 4, sp)
+        trW, cW = traces_from_diag(dW, 4, sp)
         C2 = cW - beta_tr[lab] * trX - beta_tr["tr"] * cX
         C22 = -beta_tr[lab] * cX
         out[lab] = {
@@ -227,14 +253,29 @@ def five_strands():
     y_words = [reduced_word(p) for p in itertools.permutations(range(N))]
     log(f"H5: validating Markov weights on {len(y_words)} T_w")
 
-    def chis(el):
-        d = diag_entries(el, N)
-        tr = [sum((v for b, v in d.items() if sum(b) == k), KF.zero) for k in range(3)]
+    basis_012 = [b for b in itertools.product((0, 1), repeat=N) if sum(b) <= 2]
+    basis_0123 = [b for b in itertools.product((0, 1), repeat=N) if sum(b) <= 3]
+
+    def chis_from_map(op_map):
+        tr = [sum((gk(op_map[b].get(b, ZERO)) for b in basis_012 if sum(b) == k), KF.zero)
+              for k in range(3)]
         return {"5": tr[0], "41": tr[1] - tr[0], "32": tr[2] - tr[1]}
+
+    # Exact RING DP over reduced words of S_5: rho(g + rest) = rho(g) o rho(rest)
+    tw_map: dict[tuple[int, ...], dict] = {(): {b: {b: ONE} for b in basis_012}}
+
+    def get_tw_map(w):
+        res = tw_map.get(w)
+        if res is None:
+            prev = get_tw_map(w[1:])
+            g = w[0]
+            res = {b: apply_gen(prev[b], g, inv=False) for b in basis_012}
+            tw_map[w] = res
+        return res
 
     data = []
     for k, w in enumerate(y_words):
-        data.append((w, chis(word_el(w)), P1.gk(H.one(N).rmul_word(list(w)).trace())))
+        data.append((w, chis_from_map(get_tw_map(w)), P1.gk(H.one(N).rmul_word(list(w)).trace())))
         if k % 30 == 0:
             log(f"  H5 T_w {k}/120")
     from sympy import Matrix
@@ -253,21 +294,22 @@ def five_strands():
     NUC_OUT = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
     QI = 1 / QK
 
-    def cc5(w):
+    def cc5_from_map(w, op_map):
         final, _ = strand_track(w, N)
         cc = [[KF.zero] * 3 for _ in range(3)]
         rev = [[KF.zero] * 6 for _ in range(3)]
         for j, nb in enumerate(NUC_IN):
-            vec = {nb + (0, 1): ONE, nb + (1, 0): ONE * (-QI)}  # n (x) cup
-            img = rho_on(vec, w)
+            img01 = op_map[nb + (0, 1)]
+            img10 = op_map[nb + (1, 0)]
             for i, pb in enumerate(NUC_OUT):
                 st = pb + (1, 1)
                 posv = [0] * N
                 for s in range(N):
                     posv[final[s]] = st[s]
-                cc[i][j] += gk(img.get(tuple(posv), ZERO))
+                key_pos = tuple(posv)
+                cc[i][j] += gk(img01.get(key_pos, ZERO)) - QI * gk(img10.get(key_pos, ZERO))
         for j, pb in enumerate(NUC_OUT):
-            img = rho_on({pb + (1, 1): ONE}, w)
+            img = op_map[pb + (1, 1)]
             for i, nb in enumerate(NUC_IN):
                 for m, lep in enumerate(((0, 1), (1, 0))):
                     st = nb + lep
@@ -285,19 +327,35 @@ def five_strands():
 
     blocks = [("V0", vtx(0)), ("V1", vtx(1)), ("V2", vtx(2))]
     mblocks = blocks + [("Vb0", vbar(0)), ("Vb1", vbar(1)), ("Vb2", vbar(2))]
+    blk_word = dict(mblocks)
+    # Exact RING DP over suffix words W = w + BETA on sectors sum(b) <= 3
+    beta_map = {b: rho_on({b: ONE}, BETA) for b in basis_0123}
+    suffix_memo: dict[tuple[str, ...], dict] = {(): beta_map}
+
+    def get_suffix_map(names_tup):
+        res = suffix_memo.get(names_tup)
+        if res is None:
+            prev = get_suffix_map(names_tup[1:])
+            bw = blk_word[names_tup[0]]
+            res = {b: rho_on(prev[b], bw) for b in basis_0123}
+            suffix_memo[names_tup] = res
+        return res
+
     fams = {"G5_len_le_8": [], "Gbar5_len_le_6": []}
     for fam, bl, kmax in (("G5_len_le_8", blocks, 4), ("Gbar5_len_le_6", mblocks, 3)):
         for k in range(1, kmax + 1):
             for combo in itertools.product(bl, repeat=k):
-                fams[fam].append(("".join(n for n, _ in combo), sum((w for _, w in combo), ())))
+                names_tup = tuple(n for n, _ in combo)
+                fams[fam].append(("".join(names_tup), names_tup, sum((w for _, w in combo), ())))
     out = {"markov_weights_q0": {l: fmt(v) for l, v in yq0.items()},
            "pair_state": "U_q singlet cup ud - q^-1 du on strands 3,4 [L5]; e- = d, nu-bar = d"}
     for fam, words in fams.items():
         recs = []
-        for k, (n, w) in enumerate(words):
+        for k, (n, names_tup, w) in enumerate(words):
             W = w + BETA
-            ccnz, revnz, _ = cc5(W)
-            c = chis(word_el(W))
+            op_map = get_suffix_map(names_tup)
+            ccnz, revnz, _ = cc5_from_map(W, op_map)
+            c = chis_from_map(op_map)
             r3 = all(ev(v) >= 0 for v in c.values())
             final, _ = strand_track(W, N)
             recs.append({"word": n, "length": len(w), "cc5": ccnz, "reverse_nonzero": revnz,
@@ -319,6 +377,11 @@ def five_strands():
 
 
 def main():
+    with mp.workdps(max(P1.DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     out: dict = {}
     y, yok, _ = P1.solve_y()
     check("V4 (part 1): tr_D = sum y chi on all 24 T_w of H_4", yok)

@@ -1,0 +1,15 @@
+PASS H1 K4 kappa = hq^2/2
+PASS H1 K4 m = 1
+PASS H1 K4 Bohm coeff hbar^2/(2m) = hq^2/2
+PASS H2 K4 Nelson D = hq/2
+PASS H3 K1 m = hq
+PASS H3 K1 Bohm coeff = hq/2
+PASS H3 K1 Bohm coeff != Madelung block's hq^2/2
+PASS H4 K1 D = 1/2
+PASS H4 K2 D = 1/(2 - 2/(epsilon + 1))
+PASS H4 K4 D = 1/2 - 1/(2*(epsilon + 1))
+PASS H4 K5 D = 1/2 - 1/(2*(epsilon + 1))
+PASS H5 K2 coefficient 1 only at q = 2
+PASS H5 K5 coefficient 1 for no q > 1
+PASS H5 K4 coefficient 1 for no q > 1
+14/14 checks pass

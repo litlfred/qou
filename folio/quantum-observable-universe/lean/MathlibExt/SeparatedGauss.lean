@@ -183,7 +183,7 @@ theorem den_dvd_of_mul_int {n m : ℤ} {x : ℚ} (h : (n : ℚ) * x = (m : ℚ))
   · exact dvd_zero _
   · have hnQ : ((n : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.mpr hn
     have hx : x = ((m : ℚ) / (n : ℚ)) := by
-      field_simp
+      rw [eq_div_iff hnQ]
       linarith [h]
     rw [hx, ← Rat.divInt_eq_div]
     exact Rat.den_dvd m n

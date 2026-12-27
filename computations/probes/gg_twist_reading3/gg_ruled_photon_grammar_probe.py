@@ -18,9 +18,9 @@ import time
 from collections import Counter
 from pathlib import Path
 
+import flint
 import mpmath as mp
 
-mp.mp.dps = 40
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_gg_atom"))
 import h2_gg_atom_probe as ga  # noqa: E402
@@ -31,8 +31,47 @@ base = ga.base
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 MAXC = 10
-FLOOR = mp.mpf(10) ** -30
+with mp.workdps(max(40, mp.mp.dps)):
+    FLOOR = mp.mpf(10) ** -30
 P0, P1, N1 = (0, 1), (1, 1), (1, -1)
+
+_ARB_DPS = 60
+_H3_ARB = None
+
+
+def _init_h3_arb():
+    global _H3_ARB
+    if _H3_ARB is not None:
+        return _H3_ARB
+    flint.ctx.dps = _ARB_DPS
+    q = flint.arb(mp.nstr(base.Q, 55))
+    qinv = flint.arb(1) / q
+    h = q - qinv
+    q2 = q + qinv
+    def qint(m):
+        return (q**m - q**(-m)) / h
+    def y_arb(lam):
+        lam2 = tuple(lam) + (0,) * (2 - len(lam))
+        return qint(lam2[0] - lam2[1] + 1) / (q2 ** (lam2[0] + lam2[1]))
+    y3, y21 = y_arb((3,)), y_arb((2, 1))
+    y1, y2, y11 = y_arb((1,)), y_arb((2,)), y_arb((1, 1))
+    d1 = h / (1 - q**4)
+    d2 = h / (1 - q**(-4))
+    g0 = flint.arb_mat(2, 2, [q, 0, 0, -qinv])
+    g1 = flint.arb_mat(2, 2, [d1, 1, d1 * d2 + 1, d2])
+    I2 = flint.arb_mat(2, 2, [1, 0, 0, 1])
+    mats = {
+        (0, 1): g0,
+        (0, -1): g0 - h * I2,
+        (1, 1): g1,
+        (1, -1): g1 - h * I2,
+    }
+    _H3_ARB = (
+        I2, mats, q, qinv,
+        y3 / y1, y21 / y1, y3 / y2, y21 / y2, y21 / y11,
+        flint.arb("1e-30"),
+    )
+    return _H3_ARB
 
 
 def reduce(w):
@@ -73,24 +112,95 @@ def components(w):
     return c
 
 
+def _chars_arb(w):
+    I2, mats, q, qinv, r31, r21_1, r32, r21_2, r21_11, _ = _init_h3_arb()
+    flint.ctx.dps = _ARB_DPS
+    M = I2
+    t = flint.arb(1)
+    for g, e in w:
+        M = M * mats[(g, 1 if e > 0 else -1)]
+        t = t * (q if e > 0 else qinv)
+    m00, m11 = M[0, 0], M[1, 1]
+    tr21 = m00 + m11
+    return {
+        (1, (1,)): r31 * t + r21_1 * tr21,
+        (2, (2,)): r32 * t + r21_2 * m00,
+        (2, (1, 1)): r21_11 * m11,
+        (3, (3,)): t,
+        (3, (2, 1)): tr21,
+    }
+
+
 def chars(w):
-    word = [(mp.mpf(1), mp.mpf(0) if e > 0 else -base.H, g) for g, e in w]
-    return ga.level_chars(base.diag_of(word, 3), 3, 1)
+    ca = _chars_arb(w)
+    return {k: mp.mpf(v.mid().str(50, radius=False)) for k, v in ca.items()}
+
+
+_POLY_MATS = None
+
+
+def _exact_is_zero_poly(w):
+    """Exact zero test in Q(q) for all 5 H_3 level characters using flint.fmpz_poly."""
+    global _POLY_MATS
+    if _POLY_MATS is None:
+        P = flint.fmpz_poly
+        q = P([0, 1])
+        q2 = P([0, 0, 1])
+        q4 = P([0, 0, 0, 0, 1])
+        p1 = P([1, 0, 1])          # q^2 + 1
+        p2 = p1 * p1               # (q^2 + 1)^2
+        p421 = P([1, 0, 1, 0, 1])  # q^4 + q^2 + 1
+        zero = P([0])
+        one = P([1])
+        # Common denominator per step: D = q * (q^2 + 1)^2
+        _POLY_MATS = (
+            one, q2, q4 + one,
+            {
+                (0, 1):  ((q2 * p2, zero, zero, -p2), q2 * p2),
+                (0, -1): ((p2, zero, zero, -q2 * p2), p2),
+                (1, 1):  ((-p1, q * p2, q * p421, q4 * p1), q2 * p2),
+                (1, -1): ((-q4 * p1, q * p2, q * p421, p1), p2),
+            },
+        )
+    one, q2, q4p1, pmats = _POLY_MATS
+    a00 = a11 = one
+    a01 = a10 = flint.fmpz_poly([0])
+    t = one
+    for g, e in w:
+        (b00, b01, b10, b11), tf = pmats[(g, 1 if e > 0 else -1)]
+        a00, a01, a10, a11 = (
+            a00 * b00 + a01 * b10,
+            a00 * b01 + a01 * b11,
+            a10 * b00 + a11 * b10,
+            a10 * b01 + a11 * b11,
+        )
+        t = t * tf
+    tr21 = a00 + a11
+    return {
+        (1, (1,)): (q4p1 * t + q2 * tr21) == 0,
+        (2, (2,)): (q4p1 * t + q2 * a00) == 0,
+        (2, (1, 1)): a11 == 0,
+        (3, (3,)): t == 0,
+        (3, (2, 1)): tr21 == 0,
+    }
 
 
 def classify(w):
-    lc = chars(w)
-    exact, verdict = None, {}
-    for k, v in lc.items():
-        if v > FLOOR:
+    _, _, _, _, _, _, _, _, _, fl_arb = _init_h3_arb()
+    ca = _chars_arb(w)
+    exact_z, verdict = None, {}
+    for k, v in ca.items():
+        if v > fl_arb:
             verdict[k] = "+"
-        elif v < -FLOOR:
+        elif v < -fl_arb:
             verdict[k] = "-"
         else:
-            if exact is None:
-                exact = ex.level_chars(list(w))
-            verdict[k] = "0" if exact[k] == 0 else "undecided"
-    return lc, verdict, all(s in "+0" for s in verdict.values())
+            if exact_z is None:
+                exact_z = _exact_is_zero_poly(w)
+            verdict[k] = "0" if exact_z[k] else "undecided"
+    feas = all(s in "+0" for s in verdict.values())
+    lc = {k: mp.mpf(v.mid().str(50, radius=False)) for k, v in ca.items()} if feas else None
+    return lc, verdict, feas
 
 
 def check_exact_engine():
@@ -163,6 +273,11 @@ def run(label, letters):
 
 
 def main() -> int:
+    with mp.workdps(max(40, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     worst = check_exact_engine()
     print("exact vs mpmath engine, max |diff| at q0:", mp.nstr(worst, 5))
     out = {"exact_engine_max_diff": mp.nstr(worst, 10), "max_crossings": MAXC}

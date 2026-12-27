@@ -1,3 +1,4 @@
+import QOU.Core.WhiteheadWindowAlgebra
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma1RootOfUnityKashaev.KpointClaspFactor
 import BraidKnotOctonion.WhiteheadLemma1RootOfUnity
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLinkScaffold
@@ -22,11 +23,4 @@ Names and namespaces are unchanged.
 -/
 
 namespace QOU.Knot.FigureEightVolume
-open Real Complex
-
-theorem sum_range_succ_cast (n : ℕ) :
-    ∑ j ∈ Finset.range n, (((j : ℤ) + 1 : ℤ) : ℝ) = (n : ℝ) * (n + 1) / 2 := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
 end QOU.Knot.FigureEightVolume

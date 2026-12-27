@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abbott2018-gw170817",
+  "type": "article-journal",
+  "title": "GW170817: Measurements of Neutron Star Radii and Equation of State",
+  "author": [
+    {
+      "family": "Abbott",
+      "given": "B. P."
+    },
+    {
+      "literal": "LIGO Scientific Collaboration and Virgo Collaboration"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "volume": "121",
+  "issue": "16",
+  "page": "161101",
+  "DOI": "10.1103/PhysRevLett.121.161101",
+  "URL": "https://doi.org/10.1103/PhysRevLett.121.161101"
+}

@@ -82,10 +82,10 @@ The values predicted by the conjecture:
 | 11 | 4 | 5 | 4 |
 | 13 | 5 | 6 | 5 |
 
-**Generalises Theorem D**
+**Generalises the depth-3 conjecture**
 
-Theorem D ([Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \geq 5$](#conj:cyclotomic-depth3-dimension-synthesis))
-gave $(K - 3)/2$ at $n = 3$.  This proposition extends to:
+The [depth-3 dimension synthesis conjecture](#conj:cyclotomic-depth3-dimension-synthesis)
+predicts $(K - 3)/2$ at $n = 3$.  This conjecture extends the prediction to:
 
 - All odd $n$: same $(K - 3)/2$ formula.
 - All even $n$: $(K - 1)/2$ — one MORE dimension than the odd case.

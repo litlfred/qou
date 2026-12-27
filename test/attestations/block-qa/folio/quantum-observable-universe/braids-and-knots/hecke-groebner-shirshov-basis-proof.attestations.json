@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/hecke-groebner-shirshov-basis-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ff21db3b68c8",
+          "ts": "23675179d648"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18672",
+          "version": "v1"
+        },
+        "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
+        "evidence": "root_sq, split_injective, model_eval, model_independent, defining_irreducible, defining_not_linearIndependent",
+        "notes": "Splitting ring, model and the two irreducible words are the Lean argument."
+      }
+    ]
+  }
+}

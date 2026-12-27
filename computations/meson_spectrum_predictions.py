@@ -229,7 +229,11 @@ def main():
                 "no independent expected value for the prediction itself",
         "has_independent_expected_value": False,
     })
-    print(f"\n  Witness: {w.save()}")
+    _w_out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates CAL-3 meson spectrum predictions at canonical proton anchor q_parameter.Q_MP",
+    })
+    print(f"\n  Witness: {_w_out}")
 
 
 if __name__ == "__main__":

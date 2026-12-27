@@ -2,7 +2,6 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import BraidKnotOctonion.HardWallProjection
@@ -35,12 +34,13 @@ the four remaining assembly steps recorded in `qou-fxym`:
    `RoundedWaterfillExchange.rounded_pythagoras` for every `t ≥ w`.
 4. **Hook-sum / `ε`-valued two-sided `O(1)` excess assembly (`coord_tradeoff_sum_le`,
    `rev_upper_bound_assembly`, `rev_lower_bound_assembly`, `rev_two_sided_excess_bracket`).**
-   Composes `int_tradeoff` across coordinates and `extra_rows_tradeoff` on extra rows to obtain
+   Composes `int_tradeoff_mul` across coordinates and `extra_rows_tradeoff_mul` on extra rows to obtain
    `Ψ ≤ A√(2n) + K₂`, composes the row-deleted staircase hook-sum lower bound (`rowDeleted_hookSum_ge`
    with `rem ≥ 0` and `F(n) ≤ C`) to obtain `Ψ(λ_{k,r}) ≥ A√(2n) − K₃`, and joins both halves into
-   the two-sided bracket `−K₃ ≤ M_n − A√(2n) ≤ K₂`.
+   the two-sided bracket `−K₃ ≤ M_n − A√(2n) ≤ K₂`. The bounds are stated with their
+   denominators cleared.
 
-All statements are over a generic ordered commutative ring / field (§7c).
+All statements are over a generic ordered commutative ring (§7c).
 
 -- Ref: [leitner2026] computations/deltalambda/rev_bounded_excess_upper_bound_probe.py
 -- Ref: [leitner2026] computations/deltalambda/rev_bounded_excess_lower_bound_probe.py
@@ -233,107 +233,88 @@ theorem roundedWaterfill_pythagoras (s : Finset ι) (t w c : ι → R) (a : R)
 
 /-! ## Step (d): Two-sided `O(1)` excess assembly (`−K₃ ≤ M_n − A√(2n) ≤ K₂`) -/
 
-/-- **Summed integer-grid coordinate trade-off (`K₁ = c₁ + c₀ c₁ / (2L)`).**
-Summing `RoundedWaterfillExchange.int_tradeoff` over `i ∈ s` with `0 ≤ ω i ≤ c0` and
-`∑ i ∈ s, ω i ≤ c1` bounds the total coordinate slack by `c1 + c0 * c1 / (2 * L)`. -/
-theorem coord_tradeoff_sum_le {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (s : Finset ι) (ω : ι → F) (d : ι → ℕ) (L c0 c1 : F)
-    (hL : 0 < L) (hc0 : 0 ≤ c0) (hω0 : ∀ i ∈ s, 0 ≤ ω i) (hωc0 : ∀ i ∈ s, ω i ≤ c0)
+/-- **Summed integer-grid coordinate trade-off** (`K₁ = c₁ + c₀ c₁ / (2L)`, multiplied by `2L`).
+Summing `RoundedWaterfillExchange.int_tradeoff_mul` over `i ∈ s` with `0 ≤ ω i ≤ c0` and
+`∑ i ∈ s, ω i ≤ c1` bounds `2L` times the total coordinate slack by `2 L c1 + c0 c1`. -/
+theorem coord_tradeoff_sum_le (s : Finset ι) (ω : ι → R) (d : ι → ℕ) (L c0 c1 : R)
+    (hL : 0 ≤ L) (hc0 : 0 ≤ c0) (hω0 : ∀ i ∈ s, 0 ≤ ω i) (hωc0 : ∀ i ∈ s, ω i ≤ c0)
     (hsum : ∑ i ∈ s, ω i ≤ c1) :
-    ∑ i ∈ s, (ω i * (d i : F) - L / 2 * ((d i : F) ^ 2 - (d i : F)))
-      ≤ c1 + c0 * c1 / (2 * L) := by
-  have hL2 : 0 < 2 * L := by linarith
+    L * ∑ i ∈ s, (2 * (ω i * (d i : R)) - L * ((d i : R) ^ 2 - (d i : R)))
+      ≤ 2 * L * c1 + c0 * c1 := by
   have hterm : ∀ i ∈ s,
-      ω i * (d i : F) - L / 2 * ((d i : F) ^ 2 - (d i : F))
-        ≤ ω i + (c0 / (2 * L)) * ω i := by
+      L * (2 * (ω i * (d i : R)) - L * ((d i : R) ^ 2 - (d i : R))) ≤ (2 * L + c0) * ω i := by
     intro i hi
-    have hint := int_tradeoff (ω i) L (d i) (hω0 i hi) hL
-    have hsq : ω i ^ 2 ≤ c0 * ω i := by
-      have := mul_le_mul_of_nonneg_right (hωc0 i hi) (hω0 i hi)
-      linarith [sq (ω i)]
-    have hdiv : ω i ^ 2 / (2 * L) ≤ c0 * ω i / (2 * L) :=
-      div_le_div_of_nonneg_right hsq hL2.le
-    have hring : c0 * ω i / (2 * L) = (c0 / (2 * L)) * ω i := by ring
-    linarith
+    have hint := int_tradeoff_mul (ω i) L (d i) (hω0 i hi) hL
+    have hsq := mul_le_mul_of_nonneg_right (hωc0 i hi) (hω0 i hi)
+    linarith [sq (ω i)]
   have h1 := sum_le_sum hterm
-  rw [sum_add_distrib, ← mul_sum] at h1
-  have hc0L : 0 ≤ c0 / (2 * L) := div_nonneg hc0 hL2.le
-  have h2 : (c0 / (2 * L)) * (∑ i ∈ s, ω i) ≤ (c0 / (2 * L)) * c1 :=
-    mul_le_mul_of_nonneg_left hsum hc0L
-  have hring : (c0 / (2 * L)) * c1 = c0 * c1 / (2 * L) := by ring
+  rw [← mul_sum, ← mul_sum] at h1
+  have h2 := mul_le_mul_of_nonneg_left hsum (add_nonneg (mul_nonneg zero_le_two hL) hc0)
   linarith
 
-/-- **Upper-bound assembly (`Ψ(λ) ≤ A√(2n) + K₂`).**
-Combining `coord_tradeoff_sum_le` (`≤ K₁`) and `extra_rows_tradeoff` (`≤ J`) with
+/-- **Upper-bound assembly** (`Ψ(λ) ≤ A√(2n) + K₂`, multiplied by `8L`).
+Combining `coord_tradeoff_sum_le` and `extra_rows_tradeoff_mul` with
 `l ≤ k + j`, `k ≤ √(2n)`, and `ε(1) ≤ F(n)` bounds any shape's objective `Ψ` by
-`A√(2n) + (S₂ + K₁ + J − ε(1))`. -/
-theorem rev_upper_bound_assembly {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (s : Finset ι) (ω : ι → F) (d : ι → ℕ)
-    (Psi A L S2 Fn eps1 c0 c1 sqrt2n l k j : F)
-    (hL : 0 < L) (hA : 0 ≤ A) (hc0 : 0 ≤ c0)
+`A√(2n) + K₂`, `K₂ = S₂ + c₁ + c₀ c₁ / (2L) + (2A + L)² / (8L) − ε(1)`. -/
+theorem rev_upper_bound_assembly (s : Finset ι) (ω : ι → R) (d : ι → ℕ)
+    (Psi A L S2 Fn eps1 c0 c1 sqrt2n l k j : R)
+    (hL : 0 ≤ L) (hA : 0 ≤ A) (hc0 : 0 ≤ c0)
     (hω0 : ∀ i ∈ s, 0 ≤ ω i) (hωc0 : ∀ i ∈ s, ω i ≤ c0) (hsum : ∑ i ∈ s, ω i ≤ c1)
     (hlkj : l ≤ k + j) (hk : k ≤ sqrt2n) (hFn : eps1 ≤ Fn)
-    (hPsi : Psi ≤ l * A + S2 - Fn
-      + (∑ i ∈ s, (ω i * (d i : F) - L / 2 * ((d i : F) ^ 2 - (d i : F))))
-      - L / 2 * (j * (j - 1))) :
-    Psi ≤ A * sqrt2n
-      + (S2 + (c1 + c0 * c1 / (2 * L)) + (A + L / 2) ^ 2 / (2 * L) - eps1) := by
+    (hPsi : 2 * Psi ≤ 2 * (l * A + S2 - Fn)
+      + (∑ i ∈ s, (2 * (ω i * (d i : R)) - L * ((d i : R) ^ 2 - (d i : R))))
+      - L * (j * (j - 1))) :
+    8 * L * Psi ≤ 8 * L * (A * sqrt2n + S2 + c1 - eps1) + 4 * (c0 * c1) + (2 * A + L) ^ 2 := by
   have hcoord := coord_tradeoff_sum_le s ω d L c0 c1 hL hc0 hω0 hωc0 hsum
-  have hextra := extra_rows_tradeoff A L j hL
-  have hlkA : l * A ≤ k * A + j * A := by
-    have := mul_le_mul_of_nonneg_right hlkj hA
-    linarith
-  have hkA : k * A ≤ A * sqrt2n := by
-    have := mul_le_mul_of_nonneg_left hk hA
-    linarith
+  have hextra := extra_rows_tradeoff_mul A L j
+  have hlkA := mul_le_mul_of_nonneg_right (hlkj.trans (add_le_add hk le_rfl)) hA
+  have h1 := mul_le_mul_of_nonneg_left hPsi hL
+  have h2 := mul_le_mul_of_nonneg_left hlkA hL
+  have h3 := mul_le_mul_of_nonneg_left hFn hL
   linarith
 
-/-- **Lower-bound assembly (`Ψ(λ_{k,r}) ≥ A√(2n) − K₃`, with `K₃ = 3A/2 + 2B + C`).**
+/-- **Lower-bound assembly** (`Ψ(λ_{k,r}) ≥ A√(2n) − K₃`, `K₃ = 3A/2 + 2B + C`, multiplied by `2`).
 Given the row-deleted staircase hook-sum inequality `staircaseSum (k − r) + staircaseSum r ≤
 shapeHookSum` (`StaircaseRowDeletedHook.rowDeleted_hookSum_ge`), the staircase lower bound
 `A m − B ≤ staircaseSum m` (`rem_m ≥ 0`), the one-body upper bound `Fn ≤ C`, and
-`√(2n) ≤ k + 3/2`, the shape's objective `shapeHookSum − Fn` is at least `A√(2n) − (3A/2 + 2B + C)`. -/
-theorem rev_lower_bound_assembly {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    {k r : ℕ} (hr : r ≤ k)
-    (staircaseSum : ℕ → F) (shapeHookSum Fn A B C sqrt2n : F)
+`2√(2n) ≤ 2k + 3`, twice the shape's objective `shapeHookSum − Fn` is at least
+`2A√(2n) − (3A + 4B + 2C)`. -/
+theorem rev_lower_bound_assembly {k r : ℕ} (hr : r ≤ k)
+    (staircaseSum : ℕ → R) (shapeHookSum Fn A B C sqrt2n : R)
     (hA : 0 ≤ A)
     (hdecomp : staircaseSum (k - r) + staircaseSum r ≤ shapeHookSum)
-    (hstair_kr : A * ((k - r : ℕ) : F) - B ≤ staircaseSum (k - r))
-    (hstair_r : A * (r : F) - B ≤ staircaseSum r)
+    (hstair_kr : A * ((k - r : ℕ) : R) - B ≤ staircaseSum (k - r))
+    (hstair_r : A * (r : R) - B ≤ staircaseSum r)
     (hFn : Fn ≤ C)
-    (hsqrt : sqrt2n ≤ (k : F) + 3 / 2) :
-    A * sqrt2n - (3 * A / 2 + 2 * B + C) ≤ shapeHookSum - Fn := by
-  have hcast : ((k - r : ℕ) : F) + (r : F) = (k : F) := by exact_mod_cast Nat.sub_add_cancel hr
-  have hAsqrt : A * sqrt2n ≤ A * (k : F) + 3 * A / 2 := by
-    have := mul_le_mul_of_nonneg_left hsqrt hA
-    linarith
-  have hsum_stair : A * (k : F) - 2 * B ≤ staircaseSum (k - r) + staircaseSum r := by
-    linarith [hstair_kr, hstair_r, congrArg (A * ·) hcast]
-  linarith
+    (hsqrt : 2 * sqrt2n ≤ 2 * (k : R) + 3) :
+    2 * (A * sqrt2n) - (3 * A + 4 * B + 2 * C) ≤ 2 * (shapeHookSum - Fn) := by
+  have hcast : ((k - r : ℕ) : R) + (r : R) = (k : R) := by exact_mod_cast Nat.sub_add_cancel hr
+  have hAsqrt := mul_le_mul_of_nonneg_left hsqrt hA
+  linarith [congrArg (A * ·) hcast]
 
-/-- **Two-sided `O(1)` excess bracket (`−K₃ ≤ M_n − A√(2n) ≤ K₂`).**
+/-- **Two-sided `O(1)` excess bracket** (`−K₃ ≤ M_n − A√(2n) ≤ K₂`, multiplied by `2` and by `8L`).
 Combining `rev_upper_bound_assembly` (applied to an arbitrary maximiser reaching `Mn`) and
 `rev_lower_bound_assembly` (applied to the candidate shape `λ_{k,r}` with `shapeHookSum − Fn ≤ Mn`)
 places the excess `Mn − A√(2n)` inside the `n`-independent interval `[−K₃, K₂]`. -/
-theorem rev_two_sided_excess_bracket {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    {k r : ℕ} (hr : r ≤ k)
-    (s : Finset ι) (ω : ι → F) (d : ι → ℕ)
-    (staircaseSum : ℕ → F)
-    (Mn shapeHookSum A B C L S2 Fn eps1 c0 c1 sqrt2n l j : F)
-    (hL : 0 < L) (hA : 0 ≤ A) (hc0 : 0 ≤ c0)
+theorem rev_two_sided_excess_bracket {k r : ℕ} (hr : r ≤ k)
+    (s : Finset ι) (ω : ι → R) (d : ι → ℕ)
+    (staircaseSum : ℕ → R)
+    (Mn shapeHookSum A B C L S2 Fn eps1 c0 c1 sqrt2n l j : R)
+    (hL : 0 ≤ L) (hA : 0 ≤ A) (hc0 : 0 ≤ c0)
     (hω0 : ∀ i ∈ s, 0 ≤ ω i) (hωc0 : ∀ i ∈ s, ω i ≤ c0) (hsum : ∑ i ∈ s, ω i ≤ c1)
-    (hlkj : l ≤ (k : F) + j) (hk : (k : F) ≤ sqrt2n) (hFn_low : eps1 ≤ Fn) (hFn_high : Fn ≤ C)
-    (hMn_up : Mn ≤ l * A + S2 - Fn
-      + (∑ i ∈ s, (ω i * (d i : F) - L / 2 * ((d i : F) ^ 2 - (d i : F))))
-      - L / 2 * (j * (j - 1)))
+    (hlkj : l ≤ (k : R) + j) (hk : (k : R) ≤ sqrt2n) (hFn_low : eps1 ≤ Fn) (hFn_high : Fn ≤ C)
+    (hMn_up : 2 * Mn ≤ 2 * (l * A + S2 - Fn)
+      + (∑ i ∈ s, (2 * (ω i * (d i : R)) - L * ((d i : R) ^ 2 - (d i : R))))
+      - L * (j * (j - 1)))
     (hMn_low : shapeHookSum - Fn ≤ Mn)
     (hdecomp : staircaseSum (k - r) + staircaseSum r ≤ shapeHookSum)
-    (hstair_kr : A * ((k - r : ℕ) : F) - B ≤ staircaseSum (k - r))
-    (hstair_r : A * (r : F) - B ≤ staircaseSum r)
-    (hsqrt : sqrt2n ≤ (k : F) + 3 / 2) :
-    -(3 * A / 2 + 2 * B + C) ≤ Mn - A * sqrt2n ∧
-      Mn - A * sqrt2n ≤ S2 + (c1 + c0 * c1 / (2 * L)) + (A + L / 2) ^ 2 / (2 * L) - eps1 := by
-  have hup := rev_upper_bound_assembly s ω d Mn A L S2 Fn eps1 c0 c1 sqrt2n l (k : F) j
+    (hstair_kr : A * ((k - r : ℕ) : R) - B ≤ staircaseSum (k - r))
+    (hstair_r : A * (r : R) - B ≤ staircaseSum r)
+    (hsqrt : 2 * sqrt2n ≤ 2 * (k : R) + 3) :
+    -(3 * A + 4 * B + 2 * C) ≤ 2 * (Mn - A * sqrt2n) ∧
+      8 * L * (Mn - A * sqrt2n) ≤
+        8 * L * (S2 + c1 - eps1) + 4 * (c0 * c1) + (2 * A + L) ^ 2 := by
+  have hup := rev_upper_bound_assembly s ω d Mn A L S2 Fn eps1 c0 c1 sqrt2n l (k : R) j
     hL hA hc0 hω0 hωc0 hsum hlkj hk hFn_low hMn_up
   have hlow := rev_lower_bound_assembly hr staircaseSum shapeHookSum Fn A B C sqrt2n
     hA hdecomp hstair_kr hstair_r hFn_high hsqrt

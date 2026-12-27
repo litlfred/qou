@@ -1,4 +1,4 @@
-Witten \cite{witten1984} conjectured that strange quark matter (SQM)—bulk matter with equal numbers of up, down, and strange quarks—is the absolute ground state of hadronic matter at zero pressure. 
+Witten \cite{witten1984} conjectured that strange quark matter (SQM), bulk matter with equal numbers of up, down and strange quarks, is the absolute ground state of hadronic matter at zero pressure. 
 
 The [strangelet crossing energy](#prop:strangelet-crossing-energy) provides a translation of Witten's hypothesis.
 
@@ -71,7 +71,7 @@ Strangelets require hadrons (confinement) and accessible strange quarks. This li
 | :refterm[Classical limit]{#classical-limit-functor} | $q = 1$ | **Trivial** | All Jones polynomials evaluate to $1$; no mass differences |
 | Physical | $q > 1$ (observed: $q_0$) | **Yes, at high density** | Jones polynomial cost finite; Fermi energy overcomes it at $\rho \gtrsim 2\rho_0$ |
 
-Strangelets are a high-density phenomenon at the physical :refterm[aether parameter]{#aether-parameter}.
+Strangelets are a high-density phenomenon at the physical :refterm[aether deformation parameter]{#aether-parameter}.
 
 **Strange force.**
 Witten posited a "strange force" mediating attraction between strangelets. In QOU, this is the $5$-crossing component of the strong channel. The cinquefoil braiding generates stronger $R$-matrix binding than the trefoil. The "strange force" is the strong force evaluated at higher crossing number.

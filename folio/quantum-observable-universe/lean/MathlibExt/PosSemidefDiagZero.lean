@@ -83,7 +83,10 @@ private theorem quadratic_nonneg_implies_linear_zero
     have h_min := h (-a / b)
     -- Compute: 2·(-a/b)·a + (-a/b)²·b = -2a²/b + a²/b = -a²/b
     have h_compute : 2 * (-a / b) * a + (-a / b) ^ 2 * b = -(a ^ 2 / b) := by
-      field_simp
+      apply mul_right_cancel₀ hb_ne
+      rw [add_mul, mul_right_comm (2 * (-a / b)) a b, mul_assoc 2 (-a / b) b,
+        div_mul_cancel₀ _ hb_ne, div_pow, sq b, mul_assoc ((-a) ^ 2 / (b * b)) b b,
+        div_mul_cancel₀ _ (mul_ne_zero hb_ne hb_ne), neg_mul, div_mul_cancel₀ _ hb_ne]
       ring
     rw [h_compute] at h_min
     -- -a²/b ≥ 0 with b > 0 ⟹ a² ≤ 0 ⟹ a = 0

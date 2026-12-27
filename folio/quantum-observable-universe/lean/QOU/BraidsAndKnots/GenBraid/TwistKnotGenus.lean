@@ -80,7 +80,7 @@ private lemma G_neg {m : ℕ} (b : Braid m) : G (close ⟨m + 1, stab m b * (σl
   congrArg G (Quot.sound (MarkovStep.stabNeg m b))
 
 /-- `x z x⁻¹ = z⁻¹ x z`. -/
-private lemma rel_xz (j : ℕ) : stab (j + 1) (σlast j) * σlast (j + 1) * (stab (j + 1) (σlast j))⁻¹ =
+lemma rel_xz (j : ℕ) : stab (j + 1) (σlast j) * σlast (j + 1) * (stab (j + 1) (σlast j))⁻¹ =
     (σlast (j + 1))⁻¹ * stab (j + 1) (σlast j) * σlast (j + 1) := by
   have h : stab (j + 1) (σlast j) * σlast (j + 1) * stab (j + 1) (σlast j) = σlast (j + 1) * stab (j + 1) (σlast j) * σlast (j + 1) := by
     unfold σlast; rw [stab_σ]; exact σ_braid _ _ (by simp)
@@ -231,10 +231,10 @@ def bandsB (r j : ℕ) : List (Band (j + 3)) :=
   (coreBands r j).map bandUp ++ [⟨j + 1, 0, by omega, false⟩, ⟨j, 0, by omega, true⟩, ⟨j + 1, 0, by omega, false⟩]
 
 /-- The bands `l` are bands of the braid `b`. -/
-private def Reads {m : ℕ} (l : List (Band (m + 1))) (b : Braid m) : Prop :=
+def Reads {m : ℕ} (l : List (Band (m + 1))) (b : Braid m) : Prop :=
   ∃ L : List (Fin m × Bool), toBraidWord L = Band.words l ∧ QOU.LinkCarrier.wordBraid L = b
 
-private lemma Reads.append {m : ℕ} {l l' : List (Band (m + 1))} {b b' : Braid m} (h : Reads l b) (h' : Reads l' b') :
+lemma Reads.append {m : ℕ} {l l' : List (Band (m + 1))} {b b' : Braid m} (h : Reads l b) (h' : Reads l' b') :
     Reads (l ++ l') (b * b') := by
   obtain ⟨L, h1, rfl⟩ := h
   obtain ⟨L', h2, rfl⟩ := h'
@@ -269,7 +269,7 @@ private lemma Reads.up {m : ℕ} {l : List (Band (m + 1))} {b : Braid m} (h : Re
       obtain ⟨i, b⟩ := a
       cases b <;> simp [QOU.LinkCarrier.letterBraid]
 
-private lemma Reads.class {m : ℕ} {l : List (Band (m + 1))} {b : Braid m} (h : Reads l b) :
+lemma Reads.class {m : ℕ} {l : List (Band (m + 1))} {b : Braid m} (h : Reads l b) :
     (⟦closureLink (Band.words l)⟧ : LinkClass) = braidLink m b := by
   obtain ⟨L, h1, rfl⟩ := h
   rw [braidLink_wordBraid, h1]

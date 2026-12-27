@@ -174,7 +174,7 @@ theorem qDim_eq_prod (q : ℝ) (l : List ℕ) :
     qDim q l = qFactorial q (Partition.size l) /
       ∏ i ∈ Finset.range l.length,
         ∏ j ∈ Finset.range (l.getD i 0), qBracket q (Partition.hookLength l i j) := by
-  unfold qDim
+  rw [qDim_eq_div]
   simp only [foldl_mul_range, getQ_getD, Partition.length]
 
 /-- **C2 — the genuine q-version: the q-hook-length dimension is transpose-invariant**,

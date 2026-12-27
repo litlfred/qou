@@ -510,7 +510,10 @@ def main():
             f"numbers, which is a content decision, not a tautology drain."
         )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates Dirac x Yekutieli combinations at canonical proton anchor q_parameter",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

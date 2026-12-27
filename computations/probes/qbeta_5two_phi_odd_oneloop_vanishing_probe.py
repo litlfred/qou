@@ -206,7 +206,10 @@ def main() -> int:
     wb.add_data("classical_phi_odd_1loop", mp.nstr(oneloop_phi_odd, 12))
     wb.add_data("target_phi_odd_2loop", "-0.004144702346")
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 5_2 one-loop phi_odd vanishing probe at canonical proton anchor q_at()",
+    })
     return 0 if all_passed else 1
 
 

@@ -12,7 +12,7 @@ $$
   0,
 $$
 
-which IS the Bloch-Wigner / Rogers Pentagon identity for the
+which is the Bloch-Wigner / Rogers Pentagon identity for the
 dilogarithm \cite[§1.1.4, §2.3.1]{kirillov1995}.  Bloch–Suslin showed $B(\mathbb{C}) \otimes \mathbb{Q}
 \cong K_3^{\text{ind}}(\mathbb{C}) \otimes \mathbb{Q}$. Walter D. Neumann \cite[§1, §14]{neumann2004} lifts the Bloch–Wigner map to an isomorphism $\lambda : H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z}) \xrightarrow{\sim} \widehat{\mathcal{B}}(\mathbb{C})$ onto the extended Bloch group, proves that the Rogers-dilogarithm homomorphism $R : \widehat{\mathcal{B}}(\mathbb{C}) \to \mathbb{C}/\pi^2\mathbb{Z}$ satisfies $(R \circ \lambda)([M]) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr)$ as the universal Cheeger–Chern–Simons class, and constructs the fundamental class $[M] \in H_3(\mathrm{PSL}(2,\mathbb{C})^\delta; \mathbb{Z})$ for every complete finite-volume non-compact hyperbolic $3$-manifold (§14; surveyed in \cite[§3]{arxiv-2304.12545v1}).
 
@@ -36,11 +36,9 @@ $$
 $$
 
 where $\Lambda$ is the **Lobachevsky function**.  So hyperbolic volume
-IS a regulator evaluation, per
+is a regulator evaluation, per
 [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period).  The two
-normalisations differ by both an argument doubling and a factor $2$;
-keeping one function's coefficient while writing the other's name is
-a recurring slip.
+normalisations differ by both an argument doubling and a factor $2$.
 
 **The Borromean Bloch-group element**
 
@@ -67,7 +65,7 @@ $$
 
 with regulator $r_2[\mathcal{B}_3] = 8 \cdot D(i) = 8\,\mathrm{Cl}_2(\pi/2)
 = 8G$ (Catalan's constant; see
-[Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)).  This is
+[Borromean energy scale $\alpha = m_e \times 8G$](#def:binding-scale-catalan)).  This is
 the $\zeta_4$ row of the
 [transcendental-accounting table](../appendix-surreals/transcendental-accounting-table-data.md);
 the figure-eight sits in the $\zeta_6$ row with
@@ -100,69 +98,3 @@ $$
 
 where $r_2^{(2)}$ is the order-$h^2$ correction to the leading
 $r_2$ regulator.  Equivalently: $r_2^{(2)}[\mathcal{B}_3] = -6G$.
-
-**Significance**
-
-Four candidate routes are open for deriving $h^4 = -3/4$
-categorically:
-
-1. **Direct Borromean Markov trace** — already done
-2. **Pachner-Pentagon state-sum** —
-   [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](../mass-habiro-plancherel/pachner-pentagon-borromean.md)
-3. **K-theoretic / Bloch group regulator** (this conjecture)
-4. **DIM-master Pentagon** — research-grade
-
-Closing this conjecture ties $h^4$ to the K-theoretic structure of $K_3(\mathbb{C})$
-— the deepest connection to motivic / arithmetic structure.  It
-also closes the loop:
-
-- $r_2$ at order $h^0$ = $8G$ (the bare hyperbolic volume = production
-  $\mathrm{Vol}(\mathcal{B}_3)$ in the canonical formalism),
-- $r_2^{(2)}$ at order $h^4$ = $-6G$ (the Markov-trace coefficient),
-- $r_2^{(k)}$ at higher orders — the full Markov-trace closed form.
-
-**Structural invariants**
-
-
-- **GB filtration level**: N/A — the Bloch group lives at the
-  decategorified level (image of $K_3(\mathbb{C})$ in $\mathbb{R}$);
-  no Coxeter length attaches naturally.
-- **Jet order**: $h^4$ (the main claim is at the next-order
-  regulator level beyond the $h^0$ volume).
-- **Bar-symmetry status**: bar-symmetric.  The Beilinson regulator
-  $r_2[z] = \mathrm{Im}\,\mathrm{Li}_2(z) + \ldots$ is bar-symmetric
-  under $q \mapsto q^{-1}$ because $\mathrm{Li}_2^q$ is bar-symmetric
-  (per [the bar involution](../braids-and-knots/bar-involution.md), Table 2 — Rogers
-  q-dilog is bar-symmetric, Faddeev's $\Phi_q$ alone is bar-anti-
-  symmetric).
-
-**A topological fact about the Borromean rings (literature).** The Borromean rings are a universal link: every closed orientable $3$-manifold arises as a cover of $\mathbf{S}^3$ branched along them, a result of Hilden, Lozano and Montesinos recorded in the section on covers and branched covers of \cite{kegel2024}, where it is used to bound the degrees of such covers by topological volume. Universality is a statement about branched covers of $\mathbf{S}^3$ along $\mathcal{B}_3$; it says nothing about the class $[\mathcal{B}_3]$ in $K_3(\mathbb{C})$ or about the regulator value above, and no step of this conjecture uses it.
-
-**What remains open**
-
-1. **Compute prototype**: at $q = q_0$, numerically evaluate both
-   sides of the conjectural identity
-   $r_2^{(2)}[\mathcal{B}_3] = -6G$.  The left side requires
-   extending the Bloch-Wigner regulator to order $h^2$ via the
-   $\Phi_q$ formal expansion; the right side is already in
-   [the Borromean Markov-trace closed form](#prop:borromean-markov-trace-closed-form).
-2. With the existence of the extended Bloch class $\widehat{\beta}(M_{\mathcal{B}_3}) \in \widehat{\mathcal{B}}(\mathbb{C})$ and its leading regulator evaluation $r_2[\mathcal{B}_3] = 8G$ established by Walter D. Neumann \cite[§1, §14]{neumann2004} for the complete finite-volume hyperbolic Borromean complement, closing the conjecture reduces solely to proving the next-order regulator identity $r_2^{(2)}[\mathcal{B}_3] = -6G$ and its identification with the $h^4$ Markov-trace coefficient $-3/4$.
-3. **Cross-validation.** The Pachner–Pentagon state-sum
-   and the K-theoretic regulator should both give $h^4 = -3/4$ —
-   a triple cross-validation of the topological coefficient.
-
-**Cross-references**
-
-- The sibling pentagon-validation conjecture:
-  [Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition](../mass-habiro-plancherel/pachner-pentagon-borromean.md)
-- The quantum Bloch group:
-  [Quantum Bloch group and the pentagon identity](#def:quantum-bloch-group)
-- The motivic-period framing:
-  [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
-- The volume = regulator identity:
-  [$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$](#prop:vol-through-tau),
-  [Binding energy scale $\alpha = m_e \times 8G$](#conj:binding-scale-catalan)
-- The archimedean dilog limit:
-  [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)
-- The Kashaev–Murakami–Murakami volume conjecture (upstream):
-  [Kashaev–Murakami–Murakami volume conjecture](kashaev-volume-conjecture.md)

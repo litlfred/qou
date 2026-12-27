@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:45:08.973499+00:00",
-  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "computedAt": "2026-12-23T14:41:53.751961+00:00",
+  "commitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "assertions": [
     {
       "name": "max_dim_q_closes_rho_K_for_any_atom",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 33,
   "computation": "path4-rho-K-at-h3A",
   "scriptFile": "path4_rho_K_at_h3A.py",
-  "scriptHash": "821b3f00db85",
-  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "scriptHash": "6e61c4b0299f",
+  "scriptCommitSha": "10e88b47b6b44da3cf4fe6adfd77548e8bf784a9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

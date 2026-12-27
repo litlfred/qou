@@ -21,6 +21,9 @@ import Mathlib.Algebra.MonoidAlgebra.MapDomain
   coordinates of `QOU.Archimedean.rCheckOp` (eigenvalues `q`, `-q⁻¹`).
   On the plane spanned by `u₁ = e₀₁₀ - q⁻¹e₁₀₀`, `u₂ = qe₀₀₁ - e₀₁₀` it acts by
   `q^{writhe} · burau(q⁻²)` (`rho3_iota`), and on `e₀₀₀` by `q^{writhe}` (`rho3_e000`).
+* `burauQE`: the twisted Burau action `q^{writhe} · burau(t)` as units of
+  `Module.End R (R²)`, so braids act by application; `eq_one_of_burauQE` is the kernel
+  step of `rho3_injective` (the `B₃ → H₃(q)ˣ` case is `GaugeHeckeBraidThreeFaithful`).
 * `rho3_injective`: `ρ₃` is faithful whenever `q⁻²` generates a Laurent polynomial ring in
   `R`; `rho3_generic_injective` is the generic case `R = ℤ[q, q⁻¹]`.
 
@@ -411,6 +414,48 @@ def burauQ (qU t : Rˣ) : B3 →* (Matrix (Fin 2) (Fin 2) R)ˣ where
     rw [mul_assoc, mul_assoc, ← mul_assoc (scalU (chi qU h)), scalU_comm (chi qU h) (burau t g)]
     simp only [mul_assoc]
 
+/-- `q^{writhe} · Burau(t)` as linear automorphisms of the free module `R²`: the matrix
+representation `burauQ` read through `Matrix.toLinAlgEquiv'`, so a braid acts by
+application rather than by `mulVec`. -/
+noncomputable def burauQE (qU t : Rˣ) : B3 →* (Module.End R (Fin 2 → R))ˣ :=
+  (Units.map Matrix.toLinAlgEquiv'.toMonoidHom).comp (burauQ qU t)
+
+/-- `q · σ₁` acting on `R²`. -/
+theorem burauQE_s1 (qU t : Rˣ) (x : Fin 2 → R) :
+    (burauQE qU t s1 : Module.End R (Fin 2 → R)) x =
+      ![(qU : R) * (-(t : R) * x 0 + x 1), (qU : R) * x 1] := by
+  have hc : chi qU s1 = qU := chi_of qU 0
+  funext k
+  fin_cases k <;>
+    simp [burauQE, burauQ, hc, burau_s1, scalU_val, bu1, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two]
+
+/-- `q · σ₂` acting on `R²`. -/
+theorem burauQE_s2 (qU t : Rˣ) (x : Fin 2 → R) :
+    (burauQE qU t s2 : Module.End R (Fin 2 → R)) x =
+      ![(qU : R) * x 0, (qU : R) * ((t : R) * x 0 - (t : R) * x 1)] := by
+  have hc : chi qU s2 = qU := chi_of qU 1
+  funext k
+  fin_cases k <;>
+    simp [burauQE, burauQ, hc, burau_s2, scalU_val, bu2, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_two] <;> ring
+
+/-- **Kernel of the twisted Burau action.** If `burau t` is faithful, a braid with trivial
+writhe character that fixes every vector of `R²` is trivial. -/
+theorem eq_one_of_burauQE {qU t : Rˣ} (hB : Function.Injective (burau t)) {g : B3}
+    (hchi : chi qU g = 1)
+    (hfix : ∀ x : Fin 2 → R, (burauQE qU t g : Module.End R (Fin 2 → R)) x = x) : g = 1 := by
+  have hE : burauQE qU t g = 1 := Units.ext (LinearMap.ext hfix)
+  have hQ : burauQ qU t g = 1 := by
+    apply Units.ext
+    apply Matrix.toLinAlgEquiv'.injective
+    have h := congrArg Units.val hE
+    simpa [burauQE] using h
+  have hQB : burauQ qU t g = burau t g := by
+    show scalU (chi qU g) * burau t g = burau t g
+    rw [hchi, map_one, one_mul]
+  exact (injective_iff_map_eq_one _).mp hB g (hQB ▸ hQ)
+
 /-- A homomorphism out of `B₃` intertwines two actions once it does so on `σ₁, σ₂`. -/
 theorem intertwine {M N G : Type*} [AddCommGroup M] [Module R M] [Group G]
     (ρ : B3 →* (M →ₗ[R] M)ˣ) (τ : B3 →* G)
@@ -443,8 +488,6 @@ section Rho3Faithful
 
 variable {R : Type*} [CommRing R] (qU : Rˣ)
 
-open Matrix
-
 /-- The Burau plane inside `V^{⊗3}`: `x ↦ x₀ u₁ + x₁ u₂` with
 `u₁ = e₀₁₀ - q⁻¹ e₁₀₀` and `u₂ = q e₀₀₁ - e₀₁₀`. -/
 def iota (x : Fin 2 → R) : V3 R := fun a b c =>
@@ -469,29 +512,33 @@ variable {t : Rˣ}
 
 theorem gen_iota (ht : (t : R) = ((qU⁻¹ : Rˣ) : R) ^ 2) (i : Fin 2) (x : Fin 2 → R) :
     (rho3 qU (σ i) : V3 R →ₗ[R] V3 R) (iota qU x) =
-      iota qU ((burauQ qU t (σ i)).val *ᵥ x) := by
+      iota qU ((burauQE qU t (σ i) : Module.End R (Fin 2 → R)) x) := by
   have hq : (qU : R) * ((qU⁻¹ : Rˣ) : R) = 1 := qU.mul_inv
-  have hq2 : (qU : R) * ((qU⁻¹ : Rˣ) : R) ^ 2 = ((qU⁻¹ : Rˣ) : R) := by
-    linear_combination ((qU⁻¹ : Rˣ) : R) * hq
-  have hB : (burauQ qU t (σ i)).val =
-      (scalU qU).val * (burau t (σ i)).val := by
-    simp [burauQ, chi_of]
-  rw [hB]
   fin_cases i
-  · show (rho3 qU s1 : V3 R →ₗ[R] V3 R) (iota qU x) = iota qU (((scalU qU).val * (burau t s1).val) *ᵥ x)
-    rw [rho3_s1, burau_s1, scalU_val]
+  · show (rho3 qU s1 : V3 R →ₗ[R] V3 R) (iota qU x) =
+      iota qU ((burauQE qU t s1 : Module.End R (Fin 2 → R)) x)
+    rw [rho3_s1, burauQE_s1]
     funext a b c
     fin_cases a <;> fin_cases b <;> fin_cases c <;>
-      simp [rOne, rck, iota, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-        Matrix.mul_apply, hq2] <;>
-      first | ring1 | linear_combination (x 1 - x 0) * hq
-  · show (rho3 qU s2 : V3 R →ₗ[R] V3 R) (iota qU x) = iota qU (((scalU qU).val * (burau t s2).val) *ᵥ x)
-    rw [rho3_s2, burau_s2, scalU_val]
+      simp [rOne, rck, iota, ht] <;>
+      first
+        | ring1
+        | linear_combination (x 1 - x 0) * hq
+        | linear_combination (((qU⁻¹ : Rˣ) : R) * x 0) * hq
+        | linear_combination (-x 0) * hq
+  · show (rho3 qU s2 : V3 R →ₗ[R] V3 R) (iota qU x) =
+      iota qU ((burauQE qU t s2 : Module.End R (Fin 2 → R)) x)
+    rw [rho3_s2, burauQE_s2]
     funext a b c
     fin_cases a <;> fin_cases b <;> fin_cases c <;>
-      simp [rTwo, rck, iota, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-        Matrix.mul_apply, hq2] <;>
-      first | ring1 | linear_combination (x 1 - x 0) * hq
+      simp [rTwo, rck, iota, ht] <;>
+      first
+        | ring1
+        | linear_combination (x 1 - x 0) * hq
+        | linear_combination (((qU⁻¹ : Rˣ) : R) * x 0) * hq
+        | linear_combination (-x 0) * hq
+        | linear_combination (-(x 0 - x 1) * (1 + (qU : R) * ((qU⁻¹ : Rˣ) : R))) * hq
+        | linear_combination ((x 0 - x 1) * ((qU⁻¹ : Rˣ) : R)) * hq
 
 theorem gen_e000 (i : Fin 2) (r : R) :
     (rho3 qU (σ i) : V3 R →ₗ[R] V3 R) (r • e000) =
@@ -510,9 +557,11 @@ theorem gen_e000 (i : Fin 2) (r : R) :
 /-- **The Burau subrepresentation.** On the plane spanned by `u₁, u₂`, `ρ₃` acts by
 `q^{writhe} · Burau(t)` with `t = q⁻²`. -/
 theorem rho3_iota (ht : (t : R) = ((qU⁻¹ : Rˣ) : R) ^ 2) (g : B3) (x : Fin 2 → R) :
-    (rho3 qU g : V3 R →ₗ[R] V3 R) (iota qU x) = iota qU ((burauQ qU t g).val *ᵥ x) :=
-  intertwine (rho3 qU) (burauQ qU t) (fun M x => M.val *ᵥ x) (fun x => by simp)
-    (fun a b x => by simp [Matrix.mulVec_mulVec]) (iota qU) (gen_iota qU ht) g x
+    (rho3 qU g : V3 R →ₗ[R] V3 R) (iota qU x) =
+      iota qU ((burauQE qU t g : Module.End R (Fin 2 → R)) x) :=
+  intertwine (rho3 qU) (burauQE qU t) (fun u x => (u : Module.End R (Fin 2 → R)) x)
+    (fun x => by simp) (fun a b x => by simp [Module.End.mul_apply]) (iota qU)
+    (gen_iota qU ht) g x
 
 /-- On the highest-weight line, `ρ₃` acts by `q^{writhe}`. -/
 theorem rho3_e000 (g : B3) (r : R) :
@@ -538,22 +587,11 @@ theorem rho3_injective (φ : LaurentPolynomial ℤ →+* R) (hφ : Function.Inje
     have h0 := congrFun (congrFun (congrFun h 0) 0) 0
     simp [e000] at h0
     exact Units.ext h0.symm
-  -- so `burauQ g = burau g`, which acts trivially on the Burau plane
-  have hfix : ∀ x : Fin 2 → R, (burauQ qU t g).val *ᵥ x = x := by
-    intro x
-    have h := rho3_iota qU ht g x
-    rw [hg, Units.val_one, Module.End.one_apply] at h
-    exact (iota_injective qU h).symm
-  have hQ : burauQ qU t g = burau t g := by
-    show scalU (chi qU g) * burau t g = burau t g
-    rw [hchi, map_one, one_mul]
-  apply (injective_iff_map_eq_one _).mp hB
-  rw [← hQ]
-  apply Units.ext
-  ext i j
-  have h := congrFun (hfix (Pi.single j 1)) i
-  rw [Matrix.mulVec_single_one] at h
-  simpa [Matrix.one_apply, Pi.single_apply, eq_comm] using h
+  -- the twisted Burau action of `g` fixes the Burau plane, so `g = 1`
+  refine eq_one_of_burauQE hB hchi fun x => ?_
+  have h := rho3_iota qU ht g x
+  rw [hg, Units.val_one, Module.End.one_apply] at h
+  exact (iota_injective qU h).symm
 
 /-- **`ρ₃` is faithful for generic `q`** (`R = ℤ[q, q⁻¹]`). -/
 theorem rho3_generic_injective : Function.Injective (rho3 tL) := by

@@ -321,6 +321,91 @@ def extract_primary_beans_from_pr(
     return primary, mention_lines
 
 
+def _split_top_level(text: str, sep: str) -> list[str]:
+    """Split `text` on `sep` only outside balanced parentheses."""
+    parts: list[str] = []
+    depth = 0
+    buf: list[str] = []
+    for ch in text:
+        if ch == "(":
+            depth += 1
+            buf.append(ch)
+        elif ch == ")":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif ch == sep and depth == 0:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    parts.append("".join(buf))
+    return parts
+
+
+def _bean_caveat_segment(line: str, bid: str, known_ids: set[str]) -> str:
+    """Return the clause(s) of `line` whose caveats govern `bid`.
+
+    Conservative scoping rules when multiple known beans share one line:
+    1. If a line-initial prefix before the first bean match carries an open caveat
+       (e.g. ``Partial progress on qou-a (done), qou-b``), it applies to every bean.
+    2. Top-level semicolons ``;`` (outside parentheses) separate independent clauses
+       (e.g. ``Closes qou-a; qou-b stays open``).
+    3. Within a semicolon clause, top-level commas ``,`` (outside parentheses) separate
+       independent clauses for ``bid`` ONLY when ``bid``'s own comma-segment carries
+       post-ID predicate/parenthetical text (e.g. ``qou-fcn8 (can close on merge),
+       qou-jn4w and qou-5zjp (stay open)``). Bare comma-list items (e.g.
+       ``qou-a, qou-b (stay open)``) inherit the full semicolon clause so caveats on
+       conjoined subjects are never dropped.
+    """
+    text = re.sub(r"^(?:TITLE|BODY|COMMIT):\s*", "", line)
+    line_ids = _match_known_beans_in_text(text, known_ids)
+    if len(line_ids) <= 1:
+        return line
+
+    # Check whether a line-initial caveat precedes the very first bean mention.
+    first_pos = len(text)
+    for m in TOKEN_RE.finditer(text):
+        if m.group(0) in line_ids:
+            first_pos = m.start()
+            break
+    prefix = text[:first_pos]
+    prefix_caveat = prefix if OPEN_CAVEAT_RE.search(prefix) else ""
+
+    matched_segments: list[str] = []
+    for semi_clause in _split_top_level(text, ";"):
+        semi_ids = _match_known_beans_in_text(semi_clause, known_ids)
+        if bid not in semi_ids:
+            continue
+        if len(semi_ids) <= 1:
+            matched_segments.append(semi_clause)
+            continue
+
+        comma_parts = _split_top_level(semi_clause, ",")
+        bid_parts = [p for p in comma_parts if bid in _match_known_beans_in_text(p, known_ids)]
+        # A comma segment is self-contained only if it has alphabetic predicate/annotation
+        # text after the last bean ID in that segment (e.g. "(can close on merge)", "done").
+        all_self_contained = True
+        for part in bid_parts:
+            part_ids = _match_known_beans_in_text(part, known_ids)
+            last_end = 0
+            for m in TOKEN_RE.finditer(part):
+                if m.group(0) in part_ids:
+                    last_end = m.end()
+            trailing = part[last_end:]
+            if not re.search(r"[A-Za-z]", trailing):
+                all_self_contained = False
+                break
+        if all_self_contained and bid_parts:
+            matched_segments.extend(bid_parts)
+        else:
+            matched_segments.append(semi_clause)
+
+    if not matched_segments:
+        return line
+    scoped = "; ".join(s.strip() for s in matched_segments if s.strip())
+    return f"{prefix_caveat} {scoped}".strip() if prefix_caveat else scoped
+
+
 def evaluate_pr_beans(
     pr_number: int,
     merge_sha: str,
@@ -416,8 +501,11 @@ def evaluate_pr_beans(
                 )
                 continue
 
-            # Caveats in PR mentions
-            caveat_hits = [ln for ln in mention_lines.get(bid, []) if OPEN_CAVEAT_RE.search(ln)]
+            # Caveats in PR mentions (scoped to each bean's local clause when multiple beans share a line)
+            caveat_hits = [
+                ln for ln in mention_lines.get(bid, [])
+                if OPEN_CAVEAT_RE.search(_bean_caveat_segment(ln, bid, known_ids))
+            ]
             if caveat_hits:
                 decisions.append(
                     BeanDecision(bid, "SKIP_OPEN_CAVEAT", f"caveat in PR: {caveat_hits[0][:120]}", pr_number, merge_sha)
@@ -506,6 +594,59 @@ def detect_uninstantiated_conjecture_classes(main_wt: pathlib.Path, changed_file
             if grep.returncode != 0 or not grep.stdout.strip():
                 uninstantiated.append(cls_name)
     return sorted(set(uninstantiated))
+
+
+def is_github_compare_ancestor(compare_payload: dict[str, object]) -> bool:
+    """Return True iff GitHub compare ``<base>...<head>`` proves ``base`` is an ancestor of ``head``."""
+    status = compare_payload.get("status")
+    behind_by = compare_payload.get("behind_by")
+    return status in ("ahead", "identical") and behind_by == 0
+
+
+def verify_commit_on_origin_main(
+    main_wt: pathlib.Path,
+    repo: str,
+    merge_oid: str,
+) -> tuple[bool, str]:
+    """Verify ``merge_oid`` is an ancestor of ``origin/main`` (local fast path + shallow-clone GitHub fallback)."""
+    anc = subprocess.run(
+        ["git", "-C", str(main_wt), "merge-base", "--is-ancestor", merge_oid, "origin/main"],
+        capture_output=True,
+    )
+    if anc.returncode == 0:
+        return True, "local git merge-base"
+
+    shallow = subprocess.run(
+        ["git", "-C", str(main_wt), "rev-parse", "--is-shallow-repository"],
+        capture_output=True,
+        text=True,
+    )
+    if shallow.returncode != 0 or shallow.stdout.strip() != "true":
+        return False, "not an ancestor of origin/main"
+
+    head_res = subprocess.run(
+        ["git", "-C", str(main_wt), "rev-parse", "origin/main"],
+        capture_output=True,
+        text=True,
+    )
+    main_ref = head_res.stdout.strip() if head_res.returncode == 0 and head_res.stdout.strip() else "main"
+    cmp_res = subprocess.run(
+        ["gh", "api", f"repos/{repo}/compare/{merge_oid}...{main_ref}"],
+        capture_output=True,
+        text=True,
+    )
+    if cmp_res.returncode != 0:
+        return False, f"shallow-clone GitHub compare API failed: {cmp_res.stderr.strip()[:120]}"
+    try:
+        payload = json.loads(cmp_res.stdout)
+    except json.JSONDecodeError as exc:
+        return False, f"shallow-clone GitHub compare API returned invalid JSON: {exc}"
+    if is_github_compare_ancestor(payload):
+        return True, f"GitHub compare API ({payload.get('status')}, ahead_by={payload.get('ahead_by')}, behind_by=0)"
+    return (
+        False,
+        f"GitHub compare API reports status={payload.get('status')!r}, behind_by={payload.get('behind_by')!r}",
+    )
 
 
 def resolve_paths(args: argparse.Namespace) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
@@ -656,6 +797,75 @@ def _selftest() -> int:
     check("sub-deliverable clause closes full bean and skips partial leaf-deliverable bean",
           by_id3["qou-leaf"].action == "CLOSE" and by_id3["qou-open"].action == "SKIP_CONTEXT_ONLY")
 
+    # 7. Shared-line caveat scoping (PR #18352 pattern): independent annotated clause closes while open siblings skip
+    decs_shared = evaluate_pr_beans(
+        pr_number=9994,
+        merge_sha="abcdef1234567890abcdef1234567890abcdef12",
+        pr_title="feat(shell): retire BondExtensiveBinding",
+        pr_body="Beans: qou-leaf (can close on merge), qou-open and qou-aggr (stay open: spin-orbit strength).",
+        commit_subjects=[],
+        uninstantiated_conjecture_classes=[],
+        records=recs,
+    )
+    by_id4 = {d.bean_id: d for d in decs_shared}
+    check(
+        "shared-line annotated clause closes qou-leaf while skipping open siblings",
+        by_id4["qou-leaf"].action == "CLOSE"
+        and by_id4["qou-open"].action == "SKIP_OPEN_CAVEAT"
+        and by_id4["qou-aggr"].action == "SKIP_OPEN_CAVEAT",
+    )
+
+    decs_bare_list = evaluate_pr_beans(
+        pr_number=9993,
+        merge_sha="abcdef1234567890abcdef1234567890abcdef12",
+        pr_title="feat(shell): progress",
+        pr_body="Beans: qou-leaf, qou-open (stay open: more work).",
+        commit_subjects=[],
+        uninstantiated_conjecture_classes=[],
+        records=recs,
+    )
+    by_id5 = {d.bean_id: d for d in decs_bare_list}
+    check(
+        "bare comma-list inherits trailing open caveat for all listed beans",
+        by_id5["qou-leaf"].action == "SKIP_OPEN_CAVEAT" and by_id5["qou-open"].action == "SKIP_OPEN_CAVEAT",
+    )
+
+    decs_prefix_cav = evaluate_pr_beans(
+        pr_number=9992,
+        merge_sha="abcdef1234567890abcdef1234567890abcdef12",
+        pr_title="feat(shell): partial progress",
+        pr_body="Beans: partial progress on qou-leaf (done), qou-open (partial).",
+        commit_subjects=[],
+        uninstantiated_conjecture_classes=[],
+        records=recs,
+    )
+    by_id6 = {d.bean_id: d for d in decs_prefix_cav}
+    check(
+        "line-initial caveat prefix blocks every bean on the line",
+        by_id6["qou-leaf"].action == "SKIP_OPEN_CAVEAT" and by_id6["qou-open"].action == "SKIP_OPEN_CAVEAT",
+    )
+
+    decs_semi = evaluate_pr_beans(
+        pr_number=9991,
+        merge_sha="abcdef1234567890abcdef1234567890abcdef12",
+        pr_title="feat(shell): close leaf",
+        pr_body="Closes qou-leaf; qou-open remains open.",
+        commit_subjects=[],
+        uninstantiated_conjecture_classes=[],
+        records=recs,
+    )
+    by_id7 = {d.bean_id: d for d in decs_semi}
+    check(
+        "semicolon separates closed bean from open sibling",
+        by_id7["qou-leaf"].action == "CLOSE" and by_id7["qou-open"].action == "SKIP_OPEN_CAVEAT",
+    )
+
+    # 8. Shallow-clone GitHub Compare API ancestry classification
+    check("GitHub compare ahead with behind_by=0 is ancestor", is_github_compare_ancestor({"status": "ahead", "ahead_by": 75, "behind_by": 0}))
+    check("GitHub compare identical with behind_by=0 is ancestor", is_github_compare_ancestor({"status": "identical", "ahead_by": 0, "behind_by": 0}))
+    check("GitHub compare diverged is NOT ancestor", not is_github_compare_ancestor({"status": "diverged", "ahead_by": 10, "behind_by": 2}))
+    check("GitHub compare behind is NOT ancestor", not is_github_compare_ancestor({"status": "behind", "ahead_by": 0, "behind_by": 3}))
+
     print(f"\nselftest: {len(fails)} failure(s)")
     return 1 if fails else 0
 
@@ -720,13 +930,10 @@ def main() -> int:
             print(f"ERROR: PR #{pr_num} is {state!r} (not MERGED on GitHub); refusing bean closure.", file=sys.stderr)
             return 1
 
-        anc = subprocess.run(
-            ["git", "-C", str(main_wt), "merge-base", "--is-ancestor", merge_oid, "origin/main"],
-            capture_output=True,
-        )
-        if anc.returncode != 0:
+        is_anc, anc_detail = verify_commit_on_origin_main(main_wt, args.repo, merge_oid)
+        if not is_anc:
             print(
-                f"ERROR: PR #{pr_num} mergeCommit {merge_oid[:11]} is not an ancestor of origin/main!",
+                f"ERROR: PR #{pr_num} mergeCommit {merge_oid[:11]} is not verified on origin/main ({anc_detail})!",
                 file=sys.stderr,
             )
             return 1

@@ -48,6 +48,13 @@ EXPLORATORY — audit + witness only; no fit, nothing wired.
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -63,7 +70,7 @@ with mp.workdps(max(60, mp.mp.dps)):
     Q0 = mp.mpf(str(json.loads(JET_WITNESS.read_text())["parameters"]["q0"]))
 
     RHO4 = mp.mpf("13.0316")         # ρ_strong(4) = B(⁴He)/B(²H), physical (frame-independent)
-    C3 = mp.mpf("0.297")             # derived leading (h⁴) 3-body Borromean cluster, #4364
+    C3 = mp.mpf(c3_cluster_mev_str())             # derived leading (h⁴) 3-body Borromean cluster, #4364
     COEFF_BOUND = mp.mpf(2)          # |a_k| ≤ 2, O(1) physical expectation
     # μ₄ across the three baselines G/Q/C (from mu3_target_frame_robustness_probe.py)
     MU4_BASELINES = [mp.mpf("-4.591"), mp.mpf("-2.554"), mp.mpf("-2.220")]

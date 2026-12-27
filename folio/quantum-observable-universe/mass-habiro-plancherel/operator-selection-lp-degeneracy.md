@@ -1,8 +1,7 @@
 **Degeneracy of the program**
 
 Two properties of the [operator-selection program](#prop:operator-selection-lp)
-show that it is not a *selection principle*, although downstream blocks have read it
-as one. Neither is part of the proposition: the first needs a feasible point with
+show that it is not a *selection principle*. Neither is part of the proposition: the first needs a feasible point with
 objective $0$, whose existence is pending, and the second is a computation.
 
 **The optimal value is zero when the objective can vanish.** The NF basis begins with the empty

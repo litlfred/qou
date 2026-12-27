@@ -1,22 +1,3 @@
-**Conditional on [Seven-term atomic mass formula with $q$-integer coefficients](#conj:q-integer-mass-formula).**
-*The LP dual of the $CH_4$ :refterm[molecular braid]{#benzene-molecular-braid} in $H_{26}(q)$ selects the $S_4$-symmetric strand ordering as the ground state. The four C--H bond energies are equal by symmetry.*
+*Let $\Phi_1$ be a function on the orderings of the 26 strands of the $CH_4$ :refterm[molecular braid]{#benzene-molecular-braid} that treats the four hydrogens alike: it does not change when two hydrogens are exchanged. Then no ordering is fixed by an exchange of two hydrogens, and no ordering is a strict minimum of $\Phi_1$. If the four C--H bond energies are equal to $\mathfrak{E}_{\mathrm{bind}}^{CH}$, their sum is $4\,\mathfrak{E}_{\mathrm{bind}}^{CH}$.*
 
-*The LP dual for $CH_4$ has the structure:*
-
-$$
-  \min_{\pi \in S_{26}} \; \Phi_1(\mathcal{M}(C, H_1, H_2, H_3, H_4; \pi))
-$$
-
-*The $S_4$ symmetry of the optimum means:*
-1. *Each C--H bond has the same traced volume $\hat{V}_b$.*
-2. *Each H--H repulsion has the same $\Phi_1$ penalty.*
-3. *The total binding energy is exactly $4 \times \mathfrak{E}_{\mathrm{bind}}^{CH}$.*
-
-*The LP dual shadow prices:*
-- *$y_{CH}$: marginal value of one C--H bond, the model's counterpart of the single-bond dissociation energy*
-- *$y_{HH}$: repulsion penalty per H--H pair (6 pairs total)*
-- *$y_{\mathrm{sym}}$: symmetry premium — the $S_4$-symmetric arrangement is lower in $\Phi_1$ than any asymmetric alternative*
-
-*The symmetry premium $y_{\mathrm{sym}} > 0$ is the braid-theoretic origin of the **regular tetrahedron**. Breaking $S_4$ symmetry (e.g., compressing one H--C--H angle) costs $\Phi_1$ through increased H--H repulsion.*
-
-**What is proved and what is conjectured.** Once every C--H bond has the same energy, the total binding energy is four times that energy; this step is unconditional. The conjecture is that the $S_4$-symmetric ordering is the minimiser and that the symmetry premium is positive.
+*No three positions on a line are at equal distances. So a single line of strands does not carry the regular tetrahedron, whose four vertices are at equal distances.*

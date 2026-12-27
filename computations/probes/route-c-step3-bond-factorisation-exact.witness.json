@@ -1,8 +1,8 @@
 {
   "engine": "fraction",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T09:57:17.009853+00:00",
-  "commitSha": "68301ad0d6e64b88cd30cf8c71ce3e0e4f1cf199",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T12:12:00.278112+00:00",
+  "commitSha": "7ca7a7f4110ac4a1bf4126bfeda0a4db4ac93b17",
   "assertions": [
     {
       "name": "ppn:_interface_counts_free/12/23/123_=_0/1/1/2",
@@ -617,21 +617,24 @@
   "durationMs": 0,
   "computation": "route-c-step3-bond-factorisation-exact",
   "scriptFile": "route_c_step3_bond_factorisation_exact_probe.py",
-  "scriptHash": "5f4415d974a5",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "6c85fae13e89",
+  "scriptCommitSha": "7ca7a7f4110ac4a1bf4126bfeda0a4db4ac93b17",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -724,7 +727,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.4",
+          "eval_seconds": "1.2",
           "laurent_degree_range": [
             -3,
             69
@@ -749,7 +752,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.7",
+          "eval_seconds": "1.4",
           "laurent_degree_range": [
             1,
             71
@@ -774,7 +777,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.2",
+          "eval_seconds": "1.4",
           "laurent_degree_range": [
             -7,
             73
@@ -799,7 +802,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.7",
+          "eval_seconds": "1.7",
           "laurent_degree_range": [
             -3,
             75
@@ -1158,7 +1161,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.4",
+          "eval_seconds": "1.0",
           "laurent_degree_range": [
             -3,
             69
@@ -1183,7 +1186,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.1",
+          "eval_seconds": "1.5",
           "laurent_degree_range": [
             -7,
             73
@@ -1208,7 +1211,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.7",
+          "eval_seconds": "1.3",
           "laurent_degree_range": [
             -3,
             67
@@ -1233,7 +1236,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.5",
+          "eval_seconds": "1.5",
           "laurent_degree_range": [
             -7,
             71
@@ -1591,7 +1594,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.4",
+          "eval_seconds": "0.9",
           "laurent_degree_range": [
             -3,
             69
@@ -1616,7 +1619,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.7",
+          "eval_seconds": "1.0",
           "laurent_degree_range": [
             1,
             71
@@ -1641,7 +1644,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.7",
+          "eval_seconds": "1.5",
           "laurent_degree_range": [
             1,
             71
@@ -1666,7 +1669,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.2",
+          "eval_seconds": "1.7",
           "laurent_degree_range": [
             5,
             73
@@ -1920,7 +1923,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.4",
+          "eval_seconds": "2.5",
           "laurent_degree_range": [
             -3,
             69
@@ -1945,7 +1948,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "1.7",
+          "eval_seconds": "1.6",
           "laurent_degree_range": [
             -3,
             67
@@ -1995,7 +1998,7 @@
           ],
           "verified_at_extra_points": true,
           "degree_bound_respected": true,
-          "eval_seconds": "2.1",
+          "eval_seconds": "1.8",
           "laurent_degree_range": [
             -3,
             65

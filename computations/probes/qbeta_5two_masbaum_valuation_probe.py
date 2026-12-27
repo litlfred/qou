@@ -225,7 +225,10 @@ def main() -> int:
                   f"coefficients themselves and is worth promoting to a "
                   f"sharper Lean bound.")
                  + " auditOnly.") if ok else "A gate failed — inspect.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact (1-q)-adic valuation floor measurement on 5_2 colored-Jones polynomials; no q0 dependence",
+    })
     print(f"\n  assertions passed: {ok}   ({time.monotonic()-T0:.0f}s)")
     print("  witness -> computations/probes/"
           "qbeta-5two-masbaum-valuation.witness.json")

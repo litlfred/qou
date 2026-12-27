@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-integer-spin-rank-three-levels",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:integer-spin-rank-three-levels",
+  "kind": "proof",
+  "title": "Proof: integer-spin parts of rank three: levels four and five",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
+  ],
+  "text": "integer-spin-rank-three-levels-proof.md",
+  "provenance": "authored"
+}

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T04:28:48.132874+00:00",
-  "commitSha": "396d3678b6ee3e635797d44d92c729cb6bf6f543",
+  "computedAt": "2026-12-24T13:09:46.459732+00:00",
+  "commitSha": "8f587b9949ca000a26ab5f56ec06127407d57eeb",
   "assertions": [
     {
       "name": "proton:computed",
@@ -258,11 +258,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 795,
   "computation": "term6-residues-at-roots",
   "scriptFile": "term6_residues_at_roots.py",
-  "scriptHash": "0b764a004271",
-  "scriptCommitSha": "396d3678b6ee3e635797d44d92c729cb6bf6f543",
+  "scriptHash": "07c4d0e86559",
+  "scriptCommitSha": "8f587b9949ca000a26ab5f56ec06127407d57eeb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -270,15 +270,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -299,7 +297,7 @@
         "Z": 1,
         "N": 0,
         "A": 1,
-        "tr_M_u_symbolic_ops": 196,
+        "tr_M_u_symbolic_ops": 41,
         "denom_pole_order_at_zero": 18,
         "denom_factor_no_zero": "4*(u**4 + 1)**2",
         "closed_form_pole_order": null,
@@ -324,7 +322,7 @@
         "Z": 0,
         "N": 1,
         "A": 1,
-        "tr_M_u_symbolic_ops": 152,
+        "tr_M_u_symbolic_ops": 29,
         "denom_pole_order_at_zero": 18,
         "denom_factor_no_zero": "4",
         "closed_form_pole_order": null,
@@ -349,7 +347,7 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "tr_M_u_symbolic_ops": 6012,
+        "tr_M_u_symbolic_ops": 160,
         "denom_pole_order_at_zero": 46,
         "denom_factor_no_zero": "192*(u**4 + 1)**3",
         "closed_form_pole_order": 40,
@@ -374,7 +372,7 @@
         "Z": 1,
         "N": 2,
         "A": 3,
-        "tr_M_u_symbolic_ops": 59650,
+        "tr_M_u_symbolic_ops": 218,
         "denom_pole_order_at_zero": 66,
         "denom_factor_no_zero": "768*(u**4 + 1)**4",
         "closed_form_pole_order": 61,
@@ -399,7 +397,7 @@
         "Z": 2,
         "N": 1,
         "A": 3,
-        "tr_M_u_symbolic_ops": 29752,
+        "tr_M_u_symbolic_ops": 236,
         "denom_pole_order_at_zero": 58,
         "denom_factor_no_zero": "768*(u**4 + 1)**6",
         "closed_form_pole_order": 58,
@@ -424,7 +422,7 @@
         "Z": 2,
         "N": 2,
         "A": 4,
-        "tr_M_u_symbolic_ops": 273047,
+        "tr_M_u_symbolic_ops": 293,
         "denom_pole_order_at_zero": 78,
         "denom_factor_no_zero": "3072*(u**4 + 1)**7",
         "closed_form_pole_order": 79,

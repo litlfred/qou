@@ -51,7 +51,7 @@ import os
 import sys
 from pathlib import Path
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "95")
+os.environ.setdefault("QOU_COMPUTE_DPS", "110")
 os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
@@ -98,7 +98,18 @@ from unified_bstarstar_joint_probe import (  # noqa: E402
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
-WORK_DPS = 95
+WORK_DPS = 110
+
+COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, str] = {
+    "nuclear_masses_and_qvalues": "AME2020 (Wang et al., Chin. Phys. C 45 (2021) 030003)",
+    "alpha_half_lives": "NUBASE2020 (Kondev et al., Chin. Phys. C 45 (2021) 030001)",
+    "note": (
+        "All AME2020 masses/Q-values and NUBASE2020 half-lives enter strictly at the post-hoc "
+        "experimental comparison boundary. Both Q_alpha_derived_MeV and the WKB reduced mass "
+        "mu_QOU = M_d^QOU M_alpha^QOU / (M_d^QOU + M_alpha^QOU) are computed exclusively from "
+        "QOU's certified nucleon masses (m_p^QOU, m_n^QOU) and arm QOU binding energies (F30 drained)."
+    ),
+}
 AME_JSON = COMP / "data" / "ame2020.json"
 MASS_TABLE_WITNESS = COMP / "mass-table-comprehensive.witness.json"
 MASTER_ATLAS_WITNESS = COMP / "master-atlas-80dps.witness.json"
@@ -175,7 +186,7 @@ def main() -> int:
 
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
-    m_p_pred, _ = proton_neutron_mass_mev()
+    m_p_pred, m_n_pred = proton_neutron_mass_mev()
     set_compute_dps(WORK_DPS)
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
@@ -203,8 +214,6 @@ def main() -> int:
 
     c_m_s = codata("speed of light in vacuum").value
     c_fm_s = c_m_s * mp.mpf("1e15")
-    u_mev = codata("atomic mass constant energy equivalent in mev").value
-    m_e_codata = codata("electron mass energy equivalent in mev").value
 
     # ── 1. Verify exact Stage-T2 Nilsson, GM-pairing, & Strutinsky cliff identities ──
     max_nilsson_partial_resid = mp.mpf(0)
@@ -412,7 +421,6 @@ def main() -> int:
 
     ea_he4 = ame_by_zn[(2, 2)]
     b_alpha_ame = mp.mpf(str(ea_he4["binding_energy_total_keV"])) / thousand
-    m_alpha_nuc = four * u_mev + mp.mpf(str(ea_he4["mass_excess_keV"])) / thousand - two * m_e_codata
 
     nuclides_2542: list[tuple[int, int, int, mp.mpf]] = []
     beta_1009: list[tuple[int, int, int, mp.mpf]] = []
@@ -635,18 +643,16 @@ def main() -> int:
             zd, nd, ad = zp - 2, np_ - 2, ap - 4
             ep_ame = ame_by_zn[(zp, np_)]
             ed_ame = ame_by_zn[(zd, nd)]
-            q_ame = (
+            q_exp = (
                 mp.mpf(str(ep_ame["mass_excess_keV"]))
                 - mp.mpf(str(ed_ame["mass_excess_keV"]))
                 - mp.mpf(str(ea_he4["mass_excess_keV"]))
             ) / thousand
             q_der = bmap[(zd, nd)] + ba4 - bmap[(zp, np_)]
-            m_d_nuc = (
-                mp.mpf(ad) * u_mev
-                + mp.mpf(str(ed_ame["mass_excess_keV"])) / thousand
-                - mp.mpf(zd) * m_e_codata
-            )
-            mu_mev = (m_d_nuc * m_alpha_nuc) / (m_d_nuc + m_alpha_nuc)
+            with mp.workdps(WORK_DPS):
+                m_alpha_qou = two * m_p_pred + two * m_n_pred - ba4
+                m_d_qou = mp.mpf(zd) * m_p_pred + mp.mpf(nd) * m_n_pred - bmap[(zd, nd)]
+                mu_mev = (m_d_qou * m_alpha_qou) / (m_d_qou + m_alpha_qou)
             b2_dau = (
                 cluster_inertia_quadrupole_85dps(polar_by_core[208][:ad])["beta2_FCC"]
                 if ad > 208
@@ -673,9 +679,10 @@ def main() -> int:
                 "Z": zp,
                 "N": np_,
                 "A": ap,
-                "Q_alpha_AME_MeV": fmt(q_ame),
+                "Q_alpha_exp_MeV": fmt(q_exp),
                 "Q_alpha_derived_MeV": fmt(q_der),
-                "Q_alpha_rel_err_pct": fmt((q_der - q_ame) / q_ame * hundred),
+                "Q_alpha_rel_err_pct": fmt((q_der - q_exp) / q_exp * hundred),
+                "mu_reduced_QOU_MeV": fmt(mu_mev),
                 "daughter_beta2_FCC": fmt(b2_dau),
                 "S_BCS_C1": fmt(s_bcs),
                 "T_half_exp_s": fmt(t_exp_s),
@@ -840,6 +847,7 @@ def main() -> int:
         source="Zero-mean 3D Strutinsky cubic skewness (k_skew = 4) + Nilsson prolate damping across 2,542 bindings and 6 trans-lead/actinide WKB benchmarks",
     )
 
+    wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
     out_path = wb.save()
 
     # Write concise companion Markdown summary (`nilsson-oddodd-qbeta-and-translead-qalpha.md`):
@@ -847,7 +855,7 @@ def main() -> int:
         "# Nilsson Anisotropic Shell Damping, Gallagher–Moszkowski Odd-Odd `pn` Pairing, & Trans-Lead `N=126` Cliff Skewness (`qou-w7a2`)",
         "",
         "- **Backing Stage-`T2` Lean module:** `QOU.Nuclear.NilssonDeformedShellAndOddOddPairing` (`0 sorry`, `0` custom axioms, `0 [Field]`, `0 ℝ/ℂ`, `0 Matrix`, `0 ModuleCat`, `0 classical`).",
-        "- **Precision & anti-fit protocol:** `95`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = \"none\"`, proton-pinned `q_0`).",
+        "- **Precision & anti-fit protocol:** `110`-dps working / `85`-dps output (`0` float64), `0` fitted parameters (`selected = \"none\"`, proton-pinned `q_0`).",
         f"- **Exact Gallagher–Moszkowski `Q_alpha` invariance residual (`{non_oo_emitter_count}` non-odd-odd emitters, `arm_1` vs `arm_2`; fixed-`A` across all `1,051`):** `{_s(max_non_oo_qalpha_gm_invariance_resid, 4)}` / `{_s(max_alpha_pair_step_resid, 4)}`.",
         "",
         "## Five-Arm Zero-Fit Ablation (`2,542` Bindings, `1,009` Composite `Q_{beta^-}`, & `6`-Emitter Derived-`Q_alpha` WKB)",
@@ -877,14 +885,14 @@ def main() -> int:
         "",
         "## Canonical 6-Emitter End-to-End Derived-`Q_alpha` Fröman + BCS WKB Half-Lives (`arm_3_nilsson_gm_strutinsky_skew4`)",
         "",
-        "| Nuclide | `Q_alpha` AME (`MeV`) | `Q_alpha` Derived (`MeV`) | `T_{1/2}` Exp (`s`) | `T_{1/2}` Derived Prolate+BCS (`s`) | `log10(T_pred / T_exp)` (`dex`) |",
+        "| Nuclide | `Q_alpha` Exp (`MeV`) | `Q_alpha` Derived (`MeV`) | `T_{1/2}` Exp (`s`) | `T_{1/2}` Derived Prolate+BCS (`s`) | `log10(T_pred / T_exp)` (`dex`) |",
         "|---|---:|---:|---:|---:|---:|",
     ])
     b6_a3 = clean_arms_out["arm_3_nilsson_gm_strutinsky_skew4"]["benchmarks_6_heavy"]
     for nm, _, _, _, _ in canon6_benchmarks:
         r = b6_a3[nm]
         md_lines.append(
-            f"| `{nm}` | `{_s(mp.mpf(r['Q_alpha_AME_MeV']), 5)}` | "
+            f"| `{nm}` | `{_s(mp.mpf(r['Q_alpha_exp_MeV']), 5)}` | "
             f"`{_s(mp.mpf(r['Q_alpha_derived_MeV']), 5)}` | "
             f"`{_s(mp.mpf(r['T_half_exp_s']), 5)}` | "
             f"`{_s(mp.mpf(r['T_half_derived_prolate_BCS_s']), 5)}` | "

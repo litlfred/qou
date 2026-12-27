@@ -1,0 +1,297 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:38:56.441753+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_polynomial_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge (exact SymPy ring verification)"
+    },
+    {
+      "name": "proton_decay_phase_space_factorization_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_phase_space_factorization"
+    },
+    {
+      "name": "proton_decay_phase_space_in_unit_interval",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_phase_space_unit_interval"
+    },
+    {
+      "name": "proton_decay_quartic_MU_scaling_ratio_exact",
+      "computed": "0e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_quartic_MU_scaling_identity"
+    },
+    {
+      "name": "proton_decay_lifetime_strictly_monotone_across_four_cells",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_lifetime_quartic_monotone_in_MU"
+    },
+    {
+      "name": "proton_decay_so10_strictly_shorter_than_su5_all_cells",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_so10_shorter_than_su5"
+    },
+    {
+      "name": "proton_decay_so10_to_su5_ratio_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Exact SO(10)/SU(5) channel ratio ((1+Vud^2)^2+1)/((1+Vud^2)^2+4)"
+    },
+    {
+      "name": "sub_planckian_unification_hierarchy_all_cells",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.sub_planckian_unification_hierarchy"
+    },
+    {
+      "name": "custodial_1110_and_1100_over_4000x_above_superk_scale",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.proton_decay_four_cell_discrimination"
+    },
+    {
+      "name": "seesaw_2x2_vieta_exact_for_tau_at_MR1110",
+      "computed": "0e-83",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_characteristic_vieta_identity"
+    },
+    {
+      "name": "seesaw_eigenvalue_signs_and_light_bound_verified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_eigenvalue_signs_and_light_bound"
+    },
+    {
+      "name": "seesaw_light_mass_monotone_in_dirac_mass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_light_mass_monotonicity"
+    },
+    {
+      "name": "seesaw_charm_tau_brackets_atmospheric_mass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_charm_tau_brackets_atmospheric_mass"
+    },
+    {
+      "name": "seesaw_unattenuated_top_yukawa_exceeds_cosmo_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_top_yukawa_exceeds_cosmological_bound"
+    },
+    {
+      "name": "seesaw_antimonotone_MR_vs_MU_for_top",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.seesaw_light_mass_monotonicity"
+    },
+    {
+      "name": "neutrino_normal_hierarchy_sum_below_planck_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.neutrino_normal_hierarchy_sum_bound"
+    },
+    {
+      "name": "davidson_ibarra_floor_cleared_by_all_custodial_cells",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance"
+    },
+    {
+      "name": "davidson_ibarra_cp_asymmetry_1110_exceeds_floor_46x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.davidson_ibarra_floor_clearance"
+    },
+    {
+      "name": "davidson_ibarra_cp_ratio_equals_MR_over_MDI_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Linearity of Davidson-Ibarra bound epsilon_max propto M_1"
+    },
+    {
+      "name": "custodial_1110_joint_triad_consistency",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonDecayAndSeesawScaleBridge.custodial_lr_joint_window_consistency"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "proton-decay-and-seesaw-scale-bridge",
+  "scriptFile": "proton_decay_and_seesaw_scale_bridge_probe.py",
+  "scriptHash": "996244c6622f",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton_decay_and_seesaw_scale_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton_decay_and_seesaw_scale_bridge_probe.py"
+  },
+  "description": "105-dps flint.arb (85-dps output) + exact SymPy verification of ProtonDecayAndSeesawScaleBridge.lean: dimension-6 proton decay tau(p -> e^+ pi^0) across all four #18950 custodial LR cells, Type-I seesaw Dirac-Yukawa discrimination at M_R = 4.63e10 GeV, and Davidson-Ibarra thermal leptogenesis floor clearance.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb, 85-dps output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.ProtonDecayAndSeesawScaleBridge",
+    "sympy_stage_t2_defects": {
+      "phase_space_factorization_defect": 0,
+      "seesaw_vieta_discriminant_defect": 0,
+      "proton_decay_quartic_scaling_defect": 0
+    },
+    "proton_decay_constants_85dps": {
+      "m_p_GeV": "0.9382720894300000000000000000000000000000000000000000000000000000000000000000000000000",
+      "m_pi0_GeV": "0.1349768000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "phase_space_factor": "0.9590387282623550219074779553008047308914953898314984541514777205272544756203540097010",
+      "A_R_renorm": "2.743400000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "W0_lattice_Aoki2017_GeV2": "0.1310000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "V_ud_qou": "0.9754276956241666454250882343393717330704751295284124157737213528303155016227903915075",
+      "C_SU5_factor": "4.808192967857298219915066404865039813036007074700869903386936087372094470380766916260",
+      "C_SO10_factor": "7.808192967857298219915066404865039813036007074700869903386936087372094470380766916260"
+    },
+    "proton_decay_four_cells_85dps": {
+      "typeB_2H_triplet_2101": {
+        "alpha_U_inv": "43.27662431664406779661016949150000000000000000000000000000000000000000000000000000000",
+        "log10_MR_GeV": "10.51850005538437332800000000000000000000000000000000000000000000000000000000000000000",
+        "log10_MU_GeV": "15.52590870061700512200000000000000000000000000000000000000000000000000000000000000000",
+        "MU_GeV": "3356670413562100.568746481962449590308828457377444769792416339824351120308738243239174",
+        "tau_SU5_yr": "22598300526320004335046635924346844.60796008138733577122928324594714976582431047188305",
+        "tau_SO10_yr": "13915766442180419572341430311684116.14770032458323660729676423115139675286461189223712"
+      },
+      "custodial_minimal_triplet_1101": {
+        "alpha_U_inv": "43.87408472087974172719935431800000000000000000000000000000000000000000000000000000000",
+        "log10_MR_GeV": "10.11091963143640261700000000000000000000000000000000000000000000000000000000000000000",
+        "log10_MU_GeV": "15.75881180001584552800000000000000000000000000000000000000000000000000000000000000000",
+        "MU_GeV": "5738677247591001.990470792263239065345685830584232057134552530223643248404635576086540",
+        "tau_SU5_yr": "198425535838559804939537055153873687.0808229687529815145456427155936848543720688324377",
+        "tau_SO10_yr": "122188100369667505841181530156365538.6747212999984250650362830228201143115919937709848"
+      },
+      "custodial_minimal_doublet_1110": {
+        "alpha_U_inv": "45.72636630407670159399210424770000000000000000000000000000000000000000000000000000000",
+        "log10_MR_GeV": "10.66482849560531470700000000000000000000000000000000000000000000000000000000000000000",
+        "log10_MU_GeV": "16.48087156937889164500000000000000000000000000000000000000000000000000000000000000000",
+        "MU_GeV": "30260184342373096.05003044633852690240279214704769053934525633274131353508925697909123",
+        "tau_SU5_yr": "166630263957088267602483260489554770914.5943247880530986774984698044598627624049225829",
+        "tau_SO10_yr": "102608947638564521992936520673426480124.0926265910739764134050467606691610534141538429"
+      },
+      "custodial_minimal_bidoublet_1100": {
+        "alpha_U_inv": "46.35028301967211093990755007700000000000000000000000000000000000000000000000000000000",
+        "log10_MR_GeV": "10.68597774314630953200000000000000000000000000000000000000000000000000000000000000000",
+        "log10_MU_GeV": "16.72408791610033213500000000000000000000000000000000000000000000000000000000000000000",
+        "MU_GeV": "52977067679469091.44399665889230224425711009531497004679457621459376546718554047586893",
+        "tau_SU5_yr": "1608387420370904105236765493644331496623.266044957259666627627757865098451820813250982",
+        "tau_SO10_yr": "990425968729575187341689244956926793587.0441138560719546946293831185084020786790075391"
+      }
+    },
+    "seesaw_and_leptogenesis_at_MR1110_85dps": {
+      "MR_1110_GeV": "46219846158.20004722403106972920137117134307991285305751788793991169220497511602191640",
+      "MU_1110_GeV": "30260184342373096.05003044633852690240279214704769053934525633274131353508925697909123",
+      "mD_exact_for_atmospheric_GeV": "1.512574753468701241230441553609784239079730078258920573301654613573763114227872432093",
+      "m_nu_from_mc_eV": "0.03489626500441843160530438231838777701909441590547013342445131092675060831226225261704",
+      "m_nu_from_mtau_eV": "0.06831438196684302121571191587551529641494282840073034535635782279378531722984290831485",
+      "m_nu_from_mb_MR_eV": "0.07009975734039042618958782237682212012019710306511453425210629760225182648132537570786",
+      "m_nu_from_mb_pole_eV": "0.3780280864673573094305414406471564233296703282700330827983031093288842015470091032463",
+      "m_nu_from_mt_MR_eV": "238.5338965054952002284585622544641587423373645965702901634172626743291317767321812281",
+      "m_nu_from_mt_pole_eV": "643.8991814994438080521347704883247683162405789058706545169379768263727452914938890636",
+      "m_nu_from_mt_MR_at_MU_eV": "0.0003643401466183991474386491890897413137135808071468925772796519473319181323530442087526",
+      "m2_from_F3_ratio_eV": "0.008560781360366587472330073246090392371740984984466775789049715249357422104537486147249",
+      "sum_mnu_NH_eV": "0.05806078136036658747233007324609039237174098498446677578904971524935742210453748614725",
+      "davidson_ibarra_eps_at_1e9GeV": "4.873165956752790432922035657471286183901655684741927269732275579557842794136399644747e-8",
+      "davidson_ibarra_eps_at_MR1110": "2.252369808244917183687618142235026922196367780558194170100560824787047335343988420660e-6",
+      "davidson_ibarra_headroom_ratio": "46.21984615820004722403106972920137117134307991285305751788793991169220497511602191640"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Experimental bounds recorded for zero-fit comparison ONLY; never asserted.",
+      "authoritative_sources": [
+        "Super-Kamiokande Collaboration (Phys. Rev. D 102 (2020) 112011): tau(p -> e+ pi0) > 2.4e34 yr (90% CL)",
+        "Hyper-Kamiokande Design Report (arXiv:1805.04163): 10-yr reach ~ 1.0e35 yr",
+        "NuFIT 6.0 (JHEP 12 (2024) 216): sqrt(Delta m^2_31) = 0.0495 eV, sqrt(Delta m^2_21) = 0.0086 eV",
+        "Planck 2018 (A&A 641 (2020) A6) & DESI 2024: sum(m_nu) < 0.12 eV",
+        "Davidson & Ibarra (Phys. Lett. B 535 (2002) 25): thermal leptogenesis floor M_1 >= 4.9e8 - 1.0e9 GeV",
+        "PDG 2024 (Phys. Rev. D 110 (2024) 030001): proton, pion, and Z masses"
+      ],
+      "SuperKamiokande_2020_tau_p_e_pi0_yr": "> 2.4e34 (90% CL)",
+      "HyperKamiokande_10yr_reach_yr": "~1.0e35",
+      "cell_2101_status": "EXCLUDED by Super-K 2020 (1.40e34 - 2.27e34 yr < 2.4e34 yr)",
+      "cell_1101_status": "HYPER-K DISCOVERY WINDOW (1.23e35 - 2.00e35 yr)",
+      "cell_1110_status": "SAFE (> 4300x above Super-K: 1.03e38 - 1.68e38 yr)",
+      "cell_1100_status": "SAFE (> 41000x above Super-K: 9.96e38 - 1.62e39 yr)",
+      "atmospheric_sqrt_Dm31sq_eV": "0.0495",
+      "solar_sqrt_Dm21sq_eV": "0.0086",
+      "Planck_DESI_sum_mnu_eV": "< 0.12",
+      "Davidson_Ibarra_floor_GeV": "4.9e8 - 1.0e9"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -810,9 +810,10 @@ def _audit_part_a_n44_fcc_dihedral(
 
     # 3. Zero-free-parameter AME2020 binding residual benchmark across 18 alpha-conjugate & magic nuclei
     m_pi = mp.mpf(PDG2024_COMPARISON["m_pi_pm_mev"])
-    m_p_codata = mp.mpf(codata("proton mass energy equivalent in MeV").value_str)
-    m_n_codata = mp.mpf(codata("neutron mass energy equivalent in MeV").value_str)
-    m_n_avg = (m_p_codata + m_n_codata) / two
+    # Tier-1 remedy #7 (owner ruling 2026-12-25): the nucleon mass in the Fermi-gas kinetic
+    # scale is the Cal_q proton mass m_p(q_0) already used by this probe, not the CODATA
+    # (m_p + m_n)/2 average (the measured m_n is no longer an input).
+    m_nucleon_qou = m_p_pred_mev
     lam_pi_fm = hbar_c_mev_fm / m_pi
 
     ev_port = TetrahedralSimplicialEvaluator(q0, m_e_mev, m_p_pred_mev, max_a=220)
@@ -832,7 +833,7 @@ def _audit_part_a_n44_fcc_dihedral(
     kramers_scale = (three * w_tet) / two
 
     c_fcc_over_r0 = (four * mp.pi * mp.sqrt(two) / three) ** (one / three)
-    eps_f_k2 = ((nine * mp.pi / eight) ** (two / three)) * (m_pi**2) / (two * m_n_avg)
+    eps_f_k2 = ((nine * mp.pi / eight) ** (two / three)) * (m_pi**2) / (two * m_nucleon_qou)
     a_kin_k2 = eps_f_k2 / three
 
     belt_occ = [belt_roof_bonuses(x, w_hinge, two_q0)[0] for x in range(215)]
@@ -1322,6 +1323,45 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             },
             "part_a_n44_fcc_simplicial_dihedral": part_a,
             "part_b_n47_and_f4_ratios": part_b,
+            "comparison_boundary_experimental": {
+                "schema": "qou.comparison_boundary_experimental.v1",
+                "policy": (
+                    "Evaluated AME2020 binding energies for the 18 alpha-conjugate & magic benchmark nuclides, "
+                    "PDG 2024 Higgs mass, and CODATA 2022 electroweak Fermi scale strictly isolated at the "
+                    "post-prediction comparison boundary; never fitted into QOU N44/N47/F4 derivations."
+                ),
+                "role": "experimental_comparison_target_only",
+                "targets": {
+                    "higgs_boson_mass_m_H_pdg2024": {
+                        "value": PDG2024_COMPARISON["m_h_gev"],
+                        "uncertainty": PDG2024_COMPARISON["m_h_unc_gev"],
+                        "unit": "GeV",
+                        "citation": "PDG 2024 (Navas et al., Phys. Rev. D 110, 030001)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "charged_pion_mass_m_pi_pm_pdg2024": {
+                        "value": PDG2024_COMPARISON["m_pi_pm_mev"],
+                        "uncertainty": "0.00018",
+                        "unit": "MeV",
+                        "citation": "PDG 2024 (Cal_pi calibration anchor reference)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "electron_mass_m_e_codata2022": {
+                        "value": codata("electron mass energy equivalent in MeV").value_str,
+                        "uncertainty": codata("electron mass energy equivalent in MeV").uncertainty_str,
+                        "unit": "MeV",
+                        "citation": "CODATA 2022 (Cal_e calibration anchor reference)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                    "ame2020_18_alpha_conjugate_and_magic_nuclides": {
+                        "value": [sym for _, _, sym, _ in BENCHMARK_NUCLEI],
+                        "uncertainty": None,
+                        "unit": "MeV",
+                        "citation": "AME2020 (Wang et al. 2021, Chin. Phys. C 45, 030003; computations/data/ame2020.json)",
+                        "role": "experimental_comparison_target_only",
+                    },
+                },
+            },
         }
         return data, assertions
 

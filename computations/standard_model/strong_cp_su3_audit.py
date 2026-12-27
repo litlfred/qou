@@ -784,6 +784,109 @@ def main() -> int:
         source="StrongCPNearestNeighborSU3.strong_cp_nearest_neighbor_su3_derived",
     )
 
+    _pdg24_cit = (
+        "S. Navas et al. (Particle Data Group), Review of Particle Physics, "
+        "Phys. Rev. D 110, 030001 (2024), DOI:10.1103/PhysRevD.110.030001"
+    )
+    _codata22_cit = (
+        "E. Tiesinga et al., CODATA Recommended Values of the Fundamental Physical Constants: 2022, "
+        "Rev. Mod. Phys. 97, 025002 (2025), DOI:10.1103/RevModPhys.97.025002"
+    )
+    _nedm20_cit = (
+        "C. Abel et al. (nEDM Collaboration), Measurement of the Permanent Electric Dipole Moment of the Neutron, "
+        "Phys. Rev. Lett. 124, 081803 (2020), arXiv:2001.11966, DOI:10.1103/PhysRevLett.124.081803"
+    )
+    wb.add_data(
+        "comparison_boundary_experimental",
+        {
+            "schema": "qou.comparison_boundary_experimental.v1",
+            "policy": "Owner Ruling #23: PDG 2024 CKM/quark-mass benchmarks, CODATA 2022 lepton mass ratio, and nEDM (Abel et al. 2020) upper bounds are strictly post-derivation comparison targets; zero leakage into QOU zero-fit Strong-CP proofs.",
+            "role": "experimental_comparison_target_only",
+            "references": {
+                "J_CP_pdg2024": {
+                    "value": "3.08e-5",
+                    "uncertainty": "0.15e-5",
+                    "units": "dimensionless",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "neutron_edm_upper_bound_e_cm": {
+                    "value": "1.8e-26",
+                    "uncertainty": "90% CL upper bound",
+                    "units": "e cm",
+                    "dataset": "nEDM Collaboration (Abel et al. 2020) / PDG 2024",
+                    "citation": _nedm20_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "theta_bar_qcd_upper_bound": {
+                    "value": "1e-10",
+                    "uncertainty": "inferred upper bound from |d_n| < 1.8e-26 e cm",
+                    "units": "rad",
+                    "dataset": "nEDM Collaboration (Abel et al. 2020) / PDG 2024",
+                    "citation": _nedm20_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "muon_electron_mass_ratio": {
+                    "value": codata("muon-electron mass ratio").value_str,
+                    "uncertainty": "0.0000046",
+                    "units": "dimensionless",
+                    "dataset": "CODATA 2022",
+                    "citation": _codata22_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_u_2gev_gev": {
+                    "value": "0.00216",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_d_2gev_gev": {
+                    "value": "0.00470",
+                    "uncertainty": "0.00007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_s_2gev_gev": {
+                    "value": "0.0935",
+                    "uncertainty": "0.0008",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_c_mc_gev": {
+                    "value": "1.273",
+                    "uncertainty": "0.0046",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_b_mb_gev": {
+                    "value": "4.183",
+                    "uncertainty": "0.007",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+                "m_t_mt_gev": {
+                    "value": "162.5",
+                    "uncertainty": "1.5",
+                    "units": "GeV",
+                    "dataset": "PDG 2024",
+                    "citation": _pdg24_cit,
+                    "role": "experimental_comparison_target_only",
+                },
+            },
+        },
+    )
+
     out_path = wb.save()
     print(f"Wrote 85-dps witness: {out_path} ({duration_ms} ms)")
     print(

@@ -92,7 +92,8 @@ end general
 
 /-- `h f^i`, `i < m`, are linearly independent over `k` when `f` is transcendental and
 `h ≠ 0`. -/
-theorem linearIndependent_mul_pow {k F : Type*} [Field k] [Field F] [Algebra k F] {f h : F}
+theorem linearIndependent_mul_pow {k F : Type*} [CommRing k] [IsDomain k] [CommRing F] [IsDomain F]
+    [Algebra k F] {f h : F}
     (hf : Transcendental k f) (hh : h ≠ 0) (m : ℕ) :
     LinearIndependent k (fun i : Fin m => h * f ^ (i : ℕ)) := by
   have hinj : Function.Injective ((LinearMap.mulLeft k h).comp (aeval f).toLinearMap) := by

@@ -70,11 +70,12 @@ for _p in (str(_R), str(_R / "substrate")):
 import mpmath as mp  # noqa: E402
 
 import canonical_mass as cm  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from substrate.codata_constants import ame_binding_mev as B  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 65
+set_compute_dps()
 
 CHAIN = [(1, 2), (2, 4), (3, 6), (4, 8), (6, 12), (8, 16)]
 
@@ -84,6 +85,11 @@ def fmt(x):
 
 
 def main():
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     wb = WitnessBuilder("saturated-fraction-is-not-monotonic", engine="mpmath")
     wb.set_description(
         "Two negatives. (1) Subtracting the framework's zero-parameter volume "

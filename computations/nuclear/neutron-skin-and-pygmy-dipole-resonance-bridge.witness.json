@@ -1,0 +1,603 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T10:27:20.803639+00:00",
+  "commitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
+  "assertions": [
+    {
+      "name": "stage_t2_skin_polarizability_lock_and_pdr_partition_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "flint_vs_mpmath_95dps_skin_crosscheck_lt_1e80",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "symmetric_40Ca_exact_zero_bulk_skin_zero_PDR_and_negative_Coulomb_skin",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "crex_48Ca_hit_within_0p35sigma_on_both_bulk_and_MSC_arms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "all_6_neutron_rich_skins_hit_within_1p55sigma_on_bulk_arm",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "pb208_bulk_skin_within_1p55sigma_of_RCNP_MAMI_and_PREX2_simultaneously",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "dipole_polarizability_lock_hits_all_4_measured_nuclei_within_1p8sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "prex2_crex_slope_diagnostic_exposes_positive_tension_gt_1sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "pdr_centroids_strictly_below_IVGDR_and_hit_68Ni_120Sn_208Pb_within_0p8sigma",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    },
+    {
+      "name": "pdr_exhaustion_hits_208Pb_within_0p7sigma_and_132Sn_exceeds_120Sn_by_gt_1p8x",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge Wave-15 zero-fit check"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 24,
+  "computation": "neutron-skin-and-pygmy-dipole-resonance-bridge",
+  "scriptFile": "neutron_skin_and_pygmy_dipole_resonance_probe.py",
+  "scriptHash": "a26fe379ccd3",
+  "scriptCommitSha": "4bbf3c70de1a441ee00dcf6a1ea89e3c4a2f0fa0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/neutron_skin_and_pygmy_dipole_resonance_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/neutron_skin_and_pygmy_dipole_resonance_probe.py"
+  },
+  "description": "Zero-fit N43 Wave-15 certification (105-dps python-flint Arb + 95-dps mpmath, 85-dps output, q0Anchor='proton') of neutron skin thickness Delta r_np (40Ca negative Coulomb control, CREX 48Ca, 68Ni, 90Zr, 120Sn, 132Sn, PREX-2/RCNP/MAMI 208Pb), Roca-Maza dipole-polarizability lock alpha_D*J_sym, PREX-2/CREX slope tension diagnostic, and Pygmy Dipole Resonance (PDR) centroids & TRK exhaustion across 40Ca, 68Ni, 120Sn, 132Sn, 208Pb (fitted_parameters = 0, selected = 'none'; backs Stage-T2 Lean QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge).",
+  "parameters": {
+    "work_dps": 95,
+    "flint_dps": 105,
+    "output_dps": 85,
+    "duration_ms": 22,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "lean_module": "QOU.Nuclear.NeutronSkinAndPygmyDipoleResonanceBridge"
+  },
+  "data": {
+    "anti_fit_protocol": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0_anchor": "proton",
+      "calibration_inputs": [
+        "Cal_e (M_E_MEV)",
+        "Cal_q (proton-pinned q_0)",
+        "Cal_pi (M_PI_PM_MEV_VALIDATION)"
+      ],
+      "upstream_zero_fit_sources": [
+        "#18925 (J_sym^QOU = 29.2921 MeV)",
+        "#18936 (r_0^FCC = 1.17206 fm, kappa_sv = 9/(4 q_0), Q_stiff = q_0 J_sym = 32.514 MeV)",
+        "#18975 (unified RMF L_sym = 54.67 / 54.42 MeV vs linear QHD-I 99.03 MeV)",
+        "#18985 (Migdal-Droplet dipole polarizability alpha_D across 48Ca..208Pb)",
+        "#19053 (IVGDR centroids & eta_TV TRK enhancement)"
+      ]
+    },
+    "derived_inputs_and_residuals_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r0_fcc_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "J_sym_QOU_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+      "Q_stiff_QOU_MeV": "32.51364607934042344832267921698879737195729379793867523315035852169295586965531827252",
+      "kappa_sv_QOU": "2.027066138900418357361851485582461356033168659873746906555015917876351895476524517233",
+      "L_sym_unified_h0_MeV": "54.6683716911594375886144968819",
+      "L_sym_unified_1over5_MeV": "54.4246002138110952630303287487",
+      "L_sym_linear_qhd1_MeV": "99.0314997860280834601171826481",
+      "c1_coul_MeV": "0.737145380631258363455002319239",
+      "max_stage_t2_cleared_resid": "0",
+      "flint_vs_mpmath_95dps_max_diff": "9.5631014e-97"
+    },
+    "neutron_skins_and_polarizability_lock": {
+      "max_pull_6_neutron_rich_bulk_sigma": "1.49498977328",
+      "max_pull_4_measured_alpha_D_sigma": "1.73669910324",
+      "pb208_multi_probe_comparison": {
+        "RCNP_alpha_D_2011": {
+          "exp_fm": "0.156",
+          "unc_fm": "0.025",
+          "reference": "Tamii et al. PRL 107 (2011) / Roca-Maza et al. PRC 88 (2013)",
+          "pull_bulk_sigma": "1.49498977328",
+          "pull_MSC_net_sigma": "-1.35049465784"
+        },
+        "MAMI_coherent_pi0_2014": {
+          "exp_fm": "0.150",
+          "unc_fm": "0.030",
+          "reference": "Tarbert et al. PRL 112 (2014) 242502",
+          "pull_bulk_sigma": "1.44582481107",
+          "pull_MSC_net_sigma": "-0.925412214863"
+        },
+        "PREX2_parity_violating_2021": {
+          "exp_fm": "0.283",
+          "unc_fm": "0.071",
+          "reference": "Adhikari et al. (PREX-2) PRL 126 (2021) 172502",
+          "pull_bulk_sigma": "-1.26232754462",
+          "pull_MSC_net_sigma": "-2.26425868234"
+        }
+      },
+      "prex2_crex_slope_diagnostic": {
+        "c_slope_bulk_Pb_over_Ca": "1.47316638879606",
+        "c_slope_MSC_Pb_over_Ca": "1.09831314770829",
+        "exp_residual_bulk_fm": "0.104746866956",
+        "exp_residual_bulk_unc_fm": "0.0877469004075",
+        "exp_tension_bulk_sigma": "1.19373865594",
+        "exp_residual_MSC_fm": "0.150104109127",
+        "exp_residual_MSC_unc_fm": "0.0807385126119",
+        "exp_tension_MSC_sigma": "1.85913889508"
+      },
+      "nuclei": {
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "reference": "Zenihiro et al. (2018) / symmetric N=Z Coulomb push control",
+          "asymmetry_I": "0",
+          "f_skin": "0.3721423587910685359609635",
+          "exp_Delta_r_np_fm": "-0.050",
+          "exp_Delta_r_np_unc_fm": "0.030",
+          "Delta_r_np_bulk_fm": "0",
+          "Delta_r_np_coul_push_fm": "0.02032649031279685394939326",
+          "Delta_r_np_MSC_net_fm": "-0.02032649031279685394939326243711625980962572839006309586572210008383173303260223752847",
+          "pull_bulk_sigma": "1.66666666667",
+          "pull_MSC_net_sigma": "0.989116989573",
+          "alpha_D_QOU_fm3": "1.570098679912339947576167850023300126341485984541722891865527956115390674994396145607",
+          "alpha_D_times_J_MeV_fm3": "45.99154756821448294652943"
+        },
+        "48Ca": {
+          "Z": 20,
+          "N": 28,
+          "A": 48,
+          "reference": "Adhikari et al. (CREX) PRL 129 (2022) 042501 / Birkhan PRL 118 (2017)",
+          "asymmetry_I": "0.16666666666666666667",
+          "f_skin": "0.3580561913861973656237165",
+          "exp_Delta_r_np_fm": "0.121",
+          "exp_Delta_r_np_unc_fm": "0.035",
+          "Delta_r_np_bulk_fm": "0.1312647001741532298687227075571611035113317662050372398705723338244110266242192549113",
+          "Delta_r_np_coul_push_fm": "0.01996890642974336342626764",
+          "Delta_r_np_MSC_net_fm": "0.1112957937444098664424550710262854193073879536192074958990823972667075914967210266350",
+          "pull_bulk_sigma": "0.293277147833",
+          "pull_MSC_net_sigma": "-0.277263035874",
+          "alpha_D_QOU_fm3": "2.065284261763525087209222846611092694134821602655470180931827366424248853626592230761",
+          "alpha_D_times_J_MeV_fm3": "60.49659208176968233804218",
+          "exp_alpha_D_fm3": "2.07",
+          "exp_alpha_D_unc_fm3": "0.22",
+          "pull_alpha_D_sigma": "-0.0214351738022"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "reference": "Rossi et al. PRL 111 (2013) 242503",
+          "asymmetry_I": "0.17647058823529411765",
+          "f_skin": "0.3318315010604506968901698",
+          "exp_Delta_r_np_fm": "0.170",
+          "exp_Delta_r_np_unc_fm": "0.030",
+          "Delta_r_np_bulk_fm": "0.1446640158549546748761016391427604532902653234300026842359684149844848901259605458238",
+          "Delta_r_np_coul_push_fm": "0.02702445272917768869253470",
+          "Delta_r_np_MSC_net_fm": "0.1176395631257769861835669358843585955591197690707713116864837856149728906354484399244",
+          "pull_bulk_sigma": "-0.844532804835",
+          "pull_MSC_net_sigma": "-1.74534789581",
+          "alpha_D_QOU_fm3": "3.495669174195547691132122603102114493434759249688559019121038250716217295396253516150",
+          "alpha_D_times_J_MeV_fm3": "102.3956246601847834307917",
+          "exp_alpha_D_fm3": "3.88",
+          "exp_alpha_D_unc_fm3": "0.31",
+          "pull_alpha_D_sigma": "-1.23977685743"
+        },
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "reference": "Trzcinska et al. PRL 87 (2001) 082501",
+          "asymmetry_I": "0.11111111111111111111",
+          "f_skin": "0.3114504427498724085983609",
+          "exp_Delta_r_np_fm": "0.090",
+          "exp_Delta_r_np_unc_fm": "0.020",
+          "Delta_r_np_bulk_fm": "0.09386309723136372297542800637865378157600736848423967734693935307220899222990907592361",
+          "Delta_r_np_coul_push_fm": "0.03757159583380678558410156",
+          "Delta_r_np_MSC_net_fm": "0.05629150139755693739132644264350401651404013339095329613668908752604758295402507184592",
+          "pull_bulk_sigma": "0.193154861568",
+          "pull_MSC_net_sigma": "-1.68542493012",
+          "alpha_D_QOU_fm3": "5.351941778248592848226927211616071407061069872156460726049649625582381157995127411732",
+          "alpha_D_times_J_MeV_fm3": "156.7698183724203987277711"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "reference": "Hashimoto et al. PRC 92 (2015) 031305(R)",
+          "asymmetry_I": "0.16666666666666666667",
+          "f_skin": "0.2912664656667999791862255",
+          "exp_Delta_r_np_fm": "0.148",
+          "exp_Delta_r_np_unc_fm": "0.034",
+          "Delta_r_np_bulk_fm": "0.1449218664301876271060455161494919692469766487243164729417648410074880165814261018087",
+          "Delta_r_np_coul_push_fm": "0.04568354577799151110137062",
+          "Delta_r_np_MSC_net_fm": "0.09923832065219611600467489693706747078454560260252528982922601087980604170194796061145",
+          "pull_bulk_sigma": "-0.0905333402886",
+          "pull_MSC_net_sigma": "-1.43416703964",
+          "alpha_D_QOU_fm3": "8.304788322835322379107137002718477525436774905386223325574350733093053161253750571773",
+          "alpha_D_times_J_MeV_fm3": "243.2650075312193298654173",
+          "exp_alpha_D_fm3": "8.93",
+          "exp_alpha_D_unc_fm3": "0.36",
+          "pull_alpha_D_sigma": "-1.73669910324"
+        },
+        "132Sn": {
+          "Z": 50,
+          "N": 82,
+          "A": 132,
+          "reference": "Klimkiewicz et al. PRC 76 (2007) 051603(R)",
+          "asymmetry_I": "0.24242424242424242424",
+          "f_skin": "0.2847519113489556527592478",
+          "exp_Delta_r_np_fm": "0.240",
+          "exp_Delta_r_np_unc_fm": "0.040",
+          "Delta_r_np_bulk_fm": "0.2127330368050349253486569797365365161134804811475381102354405458726165675290924948690",
+          "Delta_r_np_coul_push_fm": "0.04527010833216574169039788",
+          "Delta_r_np_MSC_net_fm": "0.1674629284728691836582590995011121357366595906965953527162227260835665242123287473983",
+          "pull_bulk_sigma": "-0.681674079874",
+          "pull_MSC_net_sigma": "-1.81342678818",
+          "alpha_D_QOU_fm3": "9.610817101889744479328700636907779952807567805817067362867084361445894020704818010636",
+          "alpha_D_times_J_MeV_fm3": "281.5213830608720857472002"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "reference": "Tamii PRL 107 (2011) / Roca-Maza PRC 88 (2013); MAMI 0.15(3); PREX-2 0.283(71)",
+          "asymmetry_I": "0.21153846153846153846",
+          "f_skin": "0.2549108757277205007492418",
+          "exp_Delta_r_np_fm": "0.156",
+          "exp_Delta_r_np_unc_fm": "0.025",
+          "Delta_r_np_bulk_fm": "0.1933747443319550287144792410837378307769031596883906081656804459680974664281624509967",
+          "Delta_r_np_coul_push_fm": "0.07113711077783949308322848",
+          "Delta_r_np_MSC_net_fm": "0.1222376335541155356312507622574305182211410471679518014959078923214044729689641530698",
+          "pull_bulk_sigma": "1.49498977328",
+          "pull_MSC_net_sigma": "-1.35049465784",
+          "alpha_D_QOU_fm3": "19.35686450856306801391714613182664049389708201374170796386677706759092356865545536978",
+          "alpha_D_times_J_MeV_fm3": "567.0039509024774158055393",
+          "exp_alpha_D_fm3": "19.60",
+          "exp_alpha_D_unc_fm3": "0.60",
+          "pull_alpha_D_sigma": "-0.405225819062"
+        }
+      }
+    },
+    "pygmy_dipole_resonance_bridge": {
+      "pdr_exhaustion_ratio_132Sn_over_120Sn": "1.94226117874",
+      "nuclei": {
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "reference": "Symmetric N = Z zero-skin control",
+          "E_IVGDR_etaTV_MeV": "20.51189075456820582215012",
+          "E_PDR_1hw0_QOU_MeV": "0",
+          "E_PDR_VNW_E_over_sqrt3_MeV": "0",
+          "exp_E_PDR_MeV": "0.00",
+          "exp_E_PDR_unc_MeV": "0.00",
+          "f_cluster_max_pct": "0",
+          "f_PDR_bulk_TRK_pct": "0",
+          "f_PDR_MSC_TRK_pct": "0",
+          "exp_f_PDR_TRK_pct": "0.00",
+          "exp_f_PDR_TRK_unc_pct": "0.00"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "reference": "Wieland et al. PRL 102 (2009) 092502 / Rossi PRL 111 (2013)",
+          "E_IVGDR_etaTV_MeV": "17.64243644520737597887234",
+          "E_PDR_1hw0_QOU_MeV": "9.541568203627970388978281",
+          "E_PDR_VNW_E_over_sqrt3_MeV": "10.18586543080134278091260",
+          "exp_E_PDR_MeV": "9.55",
+          "exp_E_PDR_unc_MeV": "0.25",
+          "f_cluster_max_pct": "15.0000000000000",
+          "f_PDR_bulk_TRK_pct": "1.3607765760220246002",
+          "f_PDR_MSC_TRK_pct": "1.1065720868382690071",
+          "exp_f_PDR_TRK_pct": "2.80",
+          "exp_f_PDR_TRK_unc_pct": "0.60",
+          "pull_E_PDR_1hw0_sigma": "-0.0337271854881",
+          "pull_E_PDR_VNW_sigma": "2.54346172321",
+          "pull_f_PDR_bulk_sigma": "-2.39870570663"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "reference": "Hashimoto et al. PRC 92 (2015) / Bassauer et al. PLB 810 (2020)",
+          "E_IVGDR_etaTV_MeV": "15.23169674308750442047159",
+          "E_PDR_1hw0_QOU_MeV": "8.148615992170649269102452",
+          "E_PDR_VNW_E_over_sqrt3_MeV": "8.794024214836316707377442",
+          "exp_E_PDR_MeV": "8.30",
+          "exp_E_PDR_unc_MeV": "0.30",
+          "f_cluster_max_pct": "14.2857142857143",
+          "f_PDR_bulk_TRK_pct": "1.0743525436535339882",
+          "f_PDR_MSC_TRK_pct": "0.73568568254640782205",
+          "exp_f_PDR_TRK_pct": "1.80",
+          "exp_f_PDR_TRK_unc_pct": "0.50",
+          "pull_E_PDR_1hw0_sigma": "-0.504613359431",
+          "pull_E_PDR_VNW_sigma": "1.64674738279",
+          "pull_f_PDR_bulk_sigma": "-1.45129491269"
+        },
+        "132Sn": {
+          "Z": 50,
+          "N": 82,
+          "A": 132,
+          "reference": "Adrich et al. PRL 95 (2005) 132501",
+          "E_IVGDR_etaTV_MeV": "14.61147218092846773265742",
+          "E_PDR_1hw0_QOU_MeV": "7.927752932089939411323035",
+          "E_PDR_VNW_E_over_sqrt3_MeV": "8.435937396915779098120301",
+          "exp_E_PDR_MeV": "9.80",
+          "exp_E_PDR_unc_MeV": "0.70",
+          "f_cluster_max_pct": "19.5121951219512",
+          "f_PDR_bulk_TRK_pct": "2.0866732378162632224",
+          "f_PDR_MSC_TRK_pct": "1.6426240908267086144",
+          "exp_f_PDR_TRK_pct": "4.00",
+          "exp_f_PDR_TRK_unc_pct": "1.50",
+          "pull_E_PDR_1hw0_sigma": "-2.67463866844",
+          "pull_E_PDR_VNW_sigma": "-1.94866086155",
+          "pull_f_PDR_bulk_sigma": "-1.27555117479"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "reference": "Tamii et al. PRL 107 (2011) / Poltoratska et al. PRC 85 (2012)",
+          "E_IVGDR_etaTV_MeV": "13.02003630537501409031285",
+          "E_PDR_1hw0_QOU_MeV": "6.931556553032357320936405",
+          "E_PDR_VNW_E_over_sqrt3_MeV": "7.517121465766964869264525",
+          "exp_E_PDR_MeV": "7.37",
+          "exp_E_PDR_unc_MeV": "0.20",
+          "f_cluster_max_pct": "17.4603174603175",
+          "f_PDR_bulk_TRK_pct": "1.4585974939161636621",
+          "f_PDR_MSC_TRK_pct": "0.92202064225205070901",
+          "exp_f_PDR_TRK_pct": "1.70",
+          "exp_f_PDR_TRK_unc_pct": "0.40",
+          "pull_E_PDR_1hw0_sigma": "-2.19221723484",
+          "pull_E_PDR_VNW_sigma": "0.735607328835",
+          "pull_f_PDR_bulk_sigma": "-0.603506265210"
+        }
+      }
+    },
+    "verification_checks": {
+      "stage_t2_skin_polarizability_lock_and_pdr_partition_lt_1e80": true,
+      "flint_vs_mpmath_95dps_skin_crosscheck_lt_1e80": true,
+      "symmetric_40Ca_exact_zero_bulk_skin_zero_PDR_and_negative_Coulomb_skin": true,
+      "crex_48Ca_hit_within_0p35sigma_on_both_bulk_and_MSC_arms": true,
+      "all_6_neutron_rich_skins_hit_within_1p55sigma_on_bulk_arm": true,
+      "pb208_bulk_skin_within_1p55sigma_of_RCNP_MAMI_and_PREX2_simultaneously": true,
+      "dipole_polarizability_lock_hits_all_4_measured_nuclei_within_1p8sigma": true,
+      "prex2_crex_slope_diagnostic_exposes_positive_tension_gt_1sigma": true,
+      "pdr_centroids_strictly_below_IVGDR_and_hit_68Ni_120Sn_208Pb_within_0p8sigma": true,
+      "pdr_exhaustion_hits_208Pb_within_0p7sigma_and_132Sn_exceeds_120Sn_by_gt_1p8x": true
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Authoritative published CREX, PREX-2, RCNP, MAMI, and GSI experimental neutron skin thicknesses, electric dipole polarizabilities alpha_D, and Pygmy Dipole Resonance (PDR) centroids & TRK exhaustions isolated for post-prediction comparison only (Owner Ruling #23); never fitted or consumed inside QOU predictions.",
+      "authoritative_datasets": [
+        "CREX / PREX-2 JLab parity-violating electron scattering (Adhikari et al., PRL 126, 172502, 2021; PRL 129, 042501, 2022)",
+        "RCNP / GSI / MAMI dipole polarizability & neutron-skin evaluations (Tamii et al., PRL 107, 062502, 2011; Rossi et al., PRL 111, 242503, 2013; Tarbert et al., PRL 112, 242502, 2014; Hashimoto et al., PRC 92, 031305(R), 2015; Birkhan et al., PRL 118, 252501, 2017)",
+        "Pygmy Dipole Resonance compilations (Adrich et al., PRL 95, 132501, 2005; Wieland et al., PRL 102, 092502, 2009; Poltoratska et al., PRC 85, 041304, 2012; Savran, Aumann & Zilges, PPNP 70, 210, 2013; Bracco et al., PPNP 106, 360, 2019; Bassauer et al., PLB 810, 135804, 2020)"
+      ],
+      "neutron_skin_and_alpha_D_targets": {
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "Delta_r_np_exp_fm": "-0.050",
+          "Delta_r_np_unc_fm": "0.030",
+          "alpha_D_exp_fm3": null,
+          "alpha_D_unc_fm3": null,
+          "citation": "Zenihiro et al. (2018) / symmetric N=Z Coulomb push control",
+          "role": "experimental_comparison_target_only"
+        },
+        "48Ca": {
+          "Z": 20,
+          "N": 28,
+          "A": 48,
+          "Delta_r_np_exp_fm": "0.121",
+          "Delta_r_np_unc_fm": "0.035",
+          "alpha_D_exp_fm3": "2.07",
+          "alpha_D_unc_fm3": "0.22",
+          "citation": "Adhikari et al. (CREX) PRL 129 (2022) 042501 / Birkhan PRL 118 (2017)",
+          "role": "experimental_comparison_target_only"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "Delta_r_np_exp_fm": "0.170",
+          "Delta_r_np_unc_fm": "0.030",
+          "alpha_D_exp_fm3": "3.88",
+          "alpha_D_unc_fm3": "0.31",
+          "citation": "Rossi et al. PRL 111 (2013) 242503",
+          "role": "experimental_comparison_target_only"
+        },
+        "90Zr": {
+          "Z": 40,
+          "N": 50,
+          "A": 90,
+          "Delta_r_np_exp_fm": "0.090",
+          "Delta_r_np_unc_fm": "0.020",
+          "alpha_D_exp_fm3": null,
+          "alpha_D_unc_fm3": null,
+          "citation": "Trzcinska et al. PRL 87 (2001) 082501",
+          "role": "experimental_comparison_target_only"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "Delta_r_np_exp_fm": "0.148",
+          "Delta_r_np_unc_fm": "0.034",
+          "alpha_D_exp_fm3": "8.93",
+          "alpha_D_unc_fm3": "0.36",
+          "citation": "Hashimoto et al. PRC 92 (2015) 031305(R)",
+          "role": "experimental_comparison_target_only"
+        },
+        "132Sn": {
+          "Z": 50,
+          "N": 82,
+          "A": 132,
+          "Delta_r_np_exp_fm": "0.240",
+          "Delta_r_np_unc_fm": "0.040",
+          "alpha_D_exp_fm3": null,
+          "alpha_D_unc_fm3": null,
+          "citation": "Klimkiewicz et al. PRC 76 (2007) 051603(R)",
+          "role": "experimental_comparison_target_only"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "Delta_r_np_exp_fm": "0.156",
+          "Delta_r_np_unc_fm": "0.025",
+          "alpha_D_exp_fm3": "19.60",
+          "alpha_D_unc_fm3": "0.60",
+          "citation": "Tamii PRL 107 (2011) / Roca-Maza PRC 88 (2013); MAMI 0.15(3); PREX-2 0.283(71)",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "pb208_multi_probe_skin_targets_fm": {
+        "RCNP_alpha_D_2011": {
+          "Delta_r_np_exp_fm": "0.156",
+          "Delta_r_np_unc_fm": "0.025",
+          "citation": "Tamii et al. PRL 107 (2011) / Roca-Maza et al. PRC 88 (2013)",
+          "role": "experimental_comparison_target_only"
+        },
+        "MAMI_coherent_pi0_2014": {
+          "Delta_r_np_exp_fm": "0.150",
+          "Delta_r_np_unc_fm": "0.030",
+          "citation": "Tarbert et al. PRL 112 (2014) 242502",
+          "role": "experimental_comparison_target_only"
+        },
+        "PREX2_parity_violating_2021": {
+          "Delta_r_np_exp_fm": "0.283",
+          "Delta_r_np_unc_fm": "0.071",
+          "citation": "Adhikari et al. (PREX-2) PRL 126 (2021) 172502",
+          "role": "experimental_comparison_target_only"
+        }
+      },
+      "pdr_centroid_and_trk_targets": {
+        "40Ca": {
+          "Z": 20,
+          "N": 20,
+          "A": 40,
+          "E_PDR_exp_MeV": "0.00",
+          "E_PDR_unc_MeV": "0.00",
+          "f_TRK_exp_pct": "0.00",
+          "f_TRK_unc_pct": "0.00",
+          "citation": "Symmetric N = Z zero-skin control",
+          "role": "experimental_comparison_target_only"
+        },
+        "68Ni": {
+          "Z": 28,
+          "N": 40,
+          "A": 68,
+          "E_PDR_exp_MeV": "9.55",
+          "E_PDR_unc_MeV": "0.25",
+          "f_TRK_exp_pct": "2.80",
+          "f_TRK_unc_pct": "0.60",
+          "citation": "Wieland et al. PRL 102 (2009) 092502 / Rossi PRL 111 (2013)",
+          "role": "experimental_comparison_target_only"
+        },
+        "120Sn": {
+          "Z": 50,
+          "N": 70,
+          "A": 120,
+          "E_PDR_exp_MeV": "8.30",
+          "E_PDR_unc_MeV": "0.30",
+          "f_TRK_exp_pct": "1.80",
+          "f_TRK_unc_pct": "0.50",
+          "citation": "Hashimoto et al. PRC 92 (2015) / Bassauer et al. PLB 810 (2020)",
+          "role": "experimental_comparison_target_only"
+        },
+        "132Sn": {
+          "Z": 50,
+          "N": 82,
+          "A": 132,
+          "E_PDR_exp_MeV": "9.80",
+          "E_PDR_unc_MeV": "0.70",
+          "f_TRK_exp_pct": "4.00",
+          "f_TRK_unc_pct": "1.50",
+          "citation": "Adrich et al. PRL 95 (2005) 132501",
+          "role": "experimental_comparison_target_only"
+        },
+        "208Pb": {
+          "Z": 82,
+          "N": 126,
+          "A": 208,
+          "E_PDR_exp_MeV": "7.37",
+          "E_PDR_unc_MeV": "0.20",
+          "f_TRK_exp_pct": "1.70",
+          "f_TRK_unc_pct": "0.40",
+          "citation": "Tamii et al. PRL 107 (2011) / Poltoratska et al. PRC 85 (2012)",
+          "role": "experimental_comparison_target_only"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

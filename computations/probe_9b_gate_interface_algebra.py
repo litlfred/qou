@@ -151,21 +151,23 @@ def main() -> int:
         "docs/audits/2026-07-02-9b-probes-laurent-degree-manybody.md")
     w.add_parameter("compute_dps", mp.mp.dps)
     w.add_parameter("q0", Q_50_DIGIT_STR)
-    w.add_parameter("Q_beta_n_MeV", float(Q_NEUTRON_MEV))
-    w.add_parameter("kappa_log_q0_trn_over_trp", float(kappa))
+    w.add_parameter("Q_beta_n_MeV", mp.nstr(Q_NEUTRON_MEV, 50))
+    w.add_parameter("kappa_log_q0_trn_over_trp", mp.nstr(kappa, 50))
     w.add_parameter("source_witnesses",
                     [PROBE1_WITNESS.name, HPOWER_WITNESS.name])
     w.add_parameter("pn_convention", "bring_color_weighted (proven leading δ)")
 
     # Cross-check recomputed constants vs the PROBE 1 dictionary floats.
+    _const_dev = max(
+        abs(logq(f["positive"]) - mp.mpf(str(ed["log_q0_f_pp"]))),
+        abs(logq(f["averaged"]) - mp.mpf(str(ed["log_q0_f_pn"]))),
+        abs(logq(f["negative"]) - mp.mpf(str(ed["log_q0_f_nn"]))),
+        abs(kappa - mp.mpf(str(ed["log_q0_tr_n_over_tr_p"]))),
+    )
     w.add_assertion(
         name="structural_constants_match_probe1",
-        computed=float(max(
-            abs(float(logq(f["positive"])) - ed["log_q0_f_pp"]),
-            abs(float(logq(f["averaged"])) - ed["log_q0_f_pn"]),
-            abs(float(logq(f["negative"])) - ed["log_q0_f_nn"]),
-            abs(float(kappa) - ed["log_q0_tr_n_over_tr_p"]))),
-        expected=0.0, tolerance=1e-9,
+        computed=mp.nstr(_const_dev, 20),
+        expected="0", tolerance="1e-9",
         source="f_pp/f_pn/f_nn and κ recomputed from exact formulas at "
                "50 dps vs the committed PROBE 1 exponent dictionary",
     )
@@ -211,12 +213,12 @@ def main() -> int:
             "census_p_rich": canonical_interface_kinds(N, Z),
             "B_AME_n_rich_MeV": mp.nstr(B_nr, 12),
             "B_AME_p_rich_MeV": mp.nstr(B_pr, 12),
-            "asym": float(asym), "swap": float(swap),
-            "mirror": float(mirror),
-            "swap_plus_mirror": float(swap + mirror),
-            "gap_log_Delta_n_rich_minus_p_rich": float(gap),
-            "decomposition_identity_residual": float(
-                abs(gap - (asym + swap + mirror))),
+            "asym": mp.nstr(asym, 50), "swap": mp.nstr(swap, 50),
+            "mirror": mp.nstr(mirror, 50),
+            "swap_plus_mirror": mp.nstr(swap + mirror, 50),
+            "gap_log_Delta_n_rich_minus_p_rich": mp.nstr(gap, 50),
+            "decomposition_identity_residual": mp.nstr(
+                abs(gap - (asym + swap + mirror)), 20),
             "note": note,
         }
         table.append(row)
@@ -226,11 +228,12 @@ def main() -> int:
               f"{float(swap + mirror):>12.4f} {float(gap):>9.4f}")
     w.add_data("mirror_decomposition_table", table)
 
+    _id_tol_s = mp.nstr(IDENTITY_TOL, 10)
     # 1. The decomposition is an exact identity (T/³He anchor pair).
     w.add_assertion(
         name="decomposition_identity_T_3He",
         computed=table[0]["decomposition_identity_residual"],
-        expected=0.0, tolerance=float(IDENTITY_TOL),
+        expected="0", tolerance=_id_tol_s,
         source="gap(T−³He) computed directly from Δ_λ equals "
                "asym + swap + mirror — algebraic identity of the "
                "closed-form Δ_λ definition, checked at 50 dps",
@@ -247,7 +250,7 @@ def main() -> int:
                 - (lT - l3))
     w.add_assertion(
         name="outlier_reconciliation_exact",
-        computed=float(recon), expected=0.0, tolerance=float(IDENTITY_TOL),
+        computed=mp.nstr(recon, 20), expected="0", tolerance=_id_tol_s,
         source="res_M0(³He) − res_M0(T) = mirror gap EXACTLY (isobars "
                "share the law value 25): the PROBE-1 '1.404 vs 1.338' "
                "0.066 discrepancy is precisely T's own law residual — "
@@ -266,29 +269,29 @@ def main() -> int:
                  + logq(B_T / B_3He))
     w.add_assertion(
         name="gate_residual_identity",
-        computed=float(abs((res_M3_3 - res_M3_T) - sm3_exact)),
-        expected=0.0, tolerance=float(IDENTITY_TOL),
+        computed=mp.nstr(abs((res_M3_3 - res_M3_T) - sm3_exact), 20),
+        expected="0", tolerance=_id_tol_s,
         source="res_M3(³He) − res_M3(T) = swap + mirror identically: "
                "M3 puts the whole mirror gap into the trace asymmetry, "
                "so 'gate exact' ⟺ 'swap + mirror = 0'",
     )
     w.add_assertion(
         name="gate_near_cancellation_A3",
-        computed=float(sm3_exact), expected=-0.033654, tolerance=1e-4,
+        computed=mp.nstr(sm3_exact, 50), expected="-0.033654", tolerance="1e-4",
         source="A=3 swap+mirror = −0.938014 + 0.904360 = −0.033654: a "
                "near-cancellation with computable residual, NOT an "
                "identity (swap = interface algebra at q₀; mirror = AME "
                "data; no shared structure)",
     )
     # Consistency with the committed h-power witness residuals.
+    _m3_dev = max(
+        abs(res_M3_T - mp.mpf(str(hp_res["T"]["M3_proton_excess_gate"]))),
+        abs(res_M3_3 - mp.mpf(str(hp_res["3He"]["M3_proton_excess_gate"]))),
+    )
     w.add_assertion(
         name="m3_residuals_match_hpower_witness",
-        computed=float(max(
-            abs(float(res_M3_T)
-                - hp_res["T"]["M3_proton_excess_gate"]),
-            abs(float(res_M3_3)
-                - hp_res["3He"]["M3_proton_excess_gate"]))),
-        expected=0.0, tolerance=1e-9,
+        computed=mp.nstr(_m3_dev, 20),
+        expected="0", tolerance="1e-9",
         source="M3 residuals recomputed here (T +0.0665, ³He +0.0329) vs "
                "the committed probe-9b-h-power-asymmetry witness",
     )
@@ -300,8 +303,8 @@ def main() -> int:
     g_ratio = logq((1 - f["positive"]) / (1 - f["negative"]))
     w.add_assertion(
         name="swap_not_naive_g_ratio",
-        computed=float(abs(mp.mpf(str(table[0]["swap"])) - g_ratio)),
-        expected=2.406147, tolerance=1e-3,
+        computed=mp.nstr(abs(mp.mpf(str(table[0]["swap"])) - g_ratio), 50),
+        expected="2.406147", tolerance="1e-3",
         source="candidate 'swap = log g_pp − log g_nn = −3.344 "
                "(A-independent)' REFUTED: actual A=3 swap is −0.938; "
                "1−∏f does not factor over interfaces, so the swap term "
@@ -311,8 +314,8 @@ def main() -> int:
     # 3(ii). Swap decays geometrically with A (derived: 0 < f < 1).
     w.add_assertion(
         name="swap_decays_with_A",
-        computed=float(abs(mp.mpf(str(by_A[7]["swap"])))),
-        expected=0.0, tolerance=0.02,
+        computed=mp.nstr(abs(mp.mpf(str(by_A[7]["swap"]))), 50),
+        expected="0", tolerance="0.02",
         source="|swap| shrinks −0.938 (A=3) → −0.117 (A=5) → −0.0167 "
                "(A=7): geometric decay of the interface product, a "
                "DERIVED property of the closed form (all f ∈ (0,1) at q₀)",
@@ -321,8 +324,8 @@ def main() -> int:
     # 3(iii). The cancellation fails at the clean A=7 AME pair.
     w.add_assertion(
         name="cancellation_fails_A7",
-        computed=float(by_A[7]["swap_plus_mirror"]),
-        expected=0.3935, tolerance=0.005,
+        computed=by_A[7]["swap_plus_mirror"],
+        expected="0.3935", tolerance="0.005",
         source="⁷Li/⁷Be (both bound, vendored AME2020): swap+mirror = "
                "−0.0167 + 0.4102 = +0.394 — an order of magnitude above "
                "the A=3 residual −0.0337; the near-cancellation behind "

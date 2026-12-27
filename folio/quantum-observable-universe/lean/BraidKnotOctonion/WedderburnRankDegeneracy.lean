@@ -135,14 +135,14 @@ prescription has been tried. Two things would additionally have to hold:
    (Closed 2026-12-07, bean `qou-0pe3`: `SpechtDimension` now carries
    `dim_eq : dim = blockDim lam` and has an instance.)
 
-Both are Mathas (1999) Theorem 3.43 — the seminormal form and its indexing by
+Both are Mathas (1999) Corollary 3.40 — the seminormal form and its indexing by
 `Partition n` — and neither is in Mathlib.
 
 ## References
 
 - PR #4857 (`IsHeckeOfFullRank`, `rankOneModel`) — the same degeneracy, one
   class upstream.
-- Mathas (1999), Theorem 3.43 — the mathematics an honest instance needs.
+- Mathas (1999), Corollary 3.40 — the mathematics an honest instance needs.
 -/
 
 namespace QOU.Hecke.RankOneDegeneracy

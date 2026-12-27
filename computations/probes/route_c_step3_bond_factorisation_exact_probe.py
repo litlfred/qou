@@ -88,7 +88,9 @@ try:
 except Exception:  # pragma: no cover
     M_E_MEV_STR = None
 
-mp.mp.dps = 50
+from _precision import set_compute_dps  # noqa: E402
+
+set_compute_dps(50)
 T0 = time.monotonic()
 N_STRANDS = 9
 B3_TARGET_MEV = F(2852445, 2000000)      # QOU/MassTheory/AmeBindingNotPairwise.lean:24 (quoted)
@@ -128,36 +130,224 @@ def _letter_ints(kind: str, q: int) -> tuple[int, int, int, int]:
     return a, s, hh, d
 
 
-def eval_P(args):
-    """P(w)(q) = Σ_b q^{2·popcount(b)} ⟨b| ℓ_0 ℓ_1 … ℓ_{L−1} |b⟩ as an exact integer.
-    The rightmost letter acts first (state passes letters L−1, …, 0), mirroring
-    `c2_diagonal_insertion_expansion_probe.trace_expansion`."""
-    word, q = args
-    n = N_STRANDS
-    lets = [(g, _letter_ints(kind, q)) for g, kind in word]
-    order = list(range(len(lets) - 1, -1, -1))
-    total = 0
-    for b in range(1 << n):
-        vec = {b: 1}
-        for idx in order:
-            g, (a, s, hh, d) = lets[idx]
-            mg, mg1 = 1 << g, 1 << (g + 1)
-            new = {}
-            for st, c in vec.items():
-                bg, bg1 = (st >> g) & 1, (st >> (g + 1)) & 1
-                if bg == bg1:
-                    new[st] = new.get(st, 0) + c * (a + d)
-                else:
-                    sw = st ^ (mg | mg1)
-                    new[sw] = new.get(sw, 0) + c * s
-                    diag = (hh + d) if (bg == 1 and bg1 == 0) else d
-                    if diag:
-                        new[st] = new.get(st, 0) + c * diag
-            vec = new
-        c = vec.get(b, 0)
-        if c:
-            total += c * q ** (2 * bin(b).count("1"))
-    return q, total
+# Precompute 30-bit primes (< 2^30 = 1073741824, so p*p < 2^60 < 2^63 in int64).
+def _gen_30bit_primes(count: int = 32) -> list[int]:
+    import math
+    ps = []
+    n = (1 << 30) - 1
+    if n % 2 == 0:
+        n -= 1
+    while len(ps) < count:
+        ok = True
+        r = math.isqrt(n)
+        d = 3
+        while d <= r:
+            if n % d == 0:
+                ok = False
+                break
+            d += 2
+        if ok:
+            ps.append(n)
+        n -= 2
+    return ps
+
+
+_CRT_PRIMES = _gen_30bit_primes(32)
+
+
+def _coeff_l1_bound(word) -> int:
+    """Provable upper bound on max |c_k| of P(w)(q) via per-letter L1 polynomial-coefficient norm."""
+    # Exact L1 polynomial-coeff row norm bounds of ℓ = 12 q^5 (σ + d):
+    #   sigma:             max(|a+d|_1, |s|_1+|d|_1, |s|_1+|hh+d|_1) = max(12, 12, 36) = 36
+    #   sigma_inv:         max(12, 36, 12) = 36
+    #   averaged:          max(12, 24, 24) = 24
+    #   averaged_weighted: |d|_1 = 21, |a+d|_1 <= 33, |hh+d|_1 <= 45, + |s|_1=12 => <= 57
+    norm_of = {"sigma": 36, "sigma_inv": 36, "averaged": 24, "averaged_weighted": 57}
+    bound = 1 << N_STRANDS
+    for _, kind in word:
+        bound *= norm_of[kind]
+    return bound
+
+
+def _build_3strand_block_mod_p(letters, q: int, p: int):
+    """Exact 8x8 matrix (mod p) for a word of local generators g in {0, 1} on 3 strands."""
+    # M[out_state, in_state] with word applied rightmost-first
+    M = [[1 if r == c else 0 for c in range(8)] for r in range(8)]
+    for g, kind in reversed(letters):
+        a, s, hh, d = _letter_ints(kind, q)
+        ad = (a + d) % p
+        sv = s % p
+        hd = (hh + d) % p
+        dv = d % p
+        mg, mg1 = 1 << g, 1 << (g + 1)
+        new = [None] * 8
+        for st in range(8):
+            bg, bg1 = (st >> g) & 1, (st >> (g + 1)) & 1
+            if bg == bg1:
+                new[st] = [(v * ad) % p for v in M[st]]
+            elif bg == 0 and bg1 == 1:
+                sw = st ^ (mg | mg1)
+                r0, r1 = M[st], M[sw]
+                new[st] = [(dv * u + sv * v) % p for u, v in zip(r0, r1)]
+                new[sw] = [(sv * u + hd * v) % p for u, v in zip(r0, r1)]
+        M = new
+    return M
+
+
+def _interface_4x4_mod_p(kind: str | None, q: int, p: int):
+    """Exact 4x4 matrix I[out_pair, in_pair] mod p on two adjacent strands (pair = b_lo + 2*b_hi)."""
+    if kind is None:
+        return [[1 if r == c else 0 for c in range(4)] for r in range(4)]
+    a, s, hh, d = _letter_ints(kind, q)
+    ad = (a + d) % p
+    sv = s % p
+    hd = (hh + d) % p
+    dv = d % p
+    # states: 0=(0,0), 1=(1,0) [bg=1,bg1=0 -> hd], 2=(0,1) [bg=0,bg1=1 -> d], 3=(1,1)
+    return [
+        [ad, 0,  0,  0],
+        [0,  hd, sv, 0],
+        [0,  sv, dv, 0],
+        [0,  0,  0,  ad],
+    ]
+
+
+def _split_3blocks(word):
+    """Parse canonical 9-strand word into B0 * I23 * B1 * I56 * B2 (returns None if non-standard)."""
+    # Must be: letters in {0,1}*, optional single g=2, letters in {3,4}*, optional single g=5, letters in {6,7}*
+    b0, i23, b1, i56, b2 = [], None, [], None, []
+    stage = 0
+    for g, kind in word:
+        if stage == 0 and g in (0, 1):
+            b0.append((g, kind))
+        elif stage == 0 and g == 2 and i23 is None:
+            i23 = kind
+            stage = 1
+        elif stage in (0, 1) and g in (3, 4):
+            b1.append((g - 3, kind))
+            stage = 1
+        elif stage in (0, 1) and g == 5 and i56 is None:
+            i56 = kind
+            stage = 2
+        elif stage in (0, 1, 2) and g in (6, 7):
+            b2.append((g - 6, kind))
+            stage = 2
+        else:
+            return None
+    return b0, i23, b1, i56, b2
+
+
+def _eval_P_mod_p_batch(word, qs_list: list[int], p: int) -> list[int]:
+    """Exact P(w)(q) mod p for all q in qs_list via 3-block partial-trace contraction."""
+    parsed = _split_3blocks(word)
+    assert parsed is not None, "unexpected non-block word layout"
+    b0, i23_kind, b1, i56_kind, b2 = parsed
+    out = []
+    for q in qs_list:
+        q2 = (q * q) % p
+        q2p = [1, q2, (q2 * q2) % p, (q2 * q2 % p * q2) % p]
+        B0 = _build_3strand_block_mod_p(b0, q, p)
+        B1 = _build_3strand_block_mod_p(b1, q, p)
+        B2 = _build_3strand_block_mod_p(b2, q, p)
+        I23 = _interface_4x4_mod_p(i23_kind, q, p)
+        I56 = _interface_4x4_mod_p(i56_kind, q, p)
+
+        # Partial trace over internal bits with K_3 weights on final (row) states:
+        # R0[s2, s2'] = sum_{x in 0..3} q^{2*(pop(x)+s2)} B0[x + 4*s2, x + 4*s2']
+        R0 = [[0, 0], [0, 0]]
+        for s2 in (0, 1):
+            for s2p in (0, 1):
+                acc = 0
+                for x in range(4):
+                    wt = q2p[x.bit_count() + s2]
+                    acc = (acc + wt * B0[x + 4 * s2][x + 4 * s2p]) % p
+                R0[s2][s2p] = acc
+
+        # M1[s3, s5, s3', s5'] = sum_{y in 0..1} q^{2*(s3+y+s5)} B1[s3 + 2*y + 4*s5, s3' + 2*y + 4*s5']
+        M1 = [[[[0, 0], [0, 0]], [[0, 0], [0, 0]]] for _ in range(2)]
+        for s3 in (0, 1):
+            for s5 in (0, 1):
+                for s3p in (0, 1):
+                    for s5p in (0, 1):
+                        acc = 0
+                        for y in (0, 1):
+                            wt = q2p[s3 + y + s5]
+                            acc = (acc + wt * B1[s3 + 2 * y + 4 * s5][s3p + 2 * y + 4 * s5p]) % p
+                        M1[s3][s5][s3p][s5p] = acc
+
+        # L2[s6', s6] = sum_{z in 0..3} q^{2*(s6+pop(z))} B2[s6' + 2*z, s6 + 2*z]
+        L2 = [[0, 0], [0, 0]]
+        for s6p in (0, 1):
+            for s6 in (0, 1):
+                acc = 0
+                for z in range(4):
+                    wt = q2p[s6 + z.bit_count()]
+                    acc = (acc + wt * B2[s6p + 2 * z][s6 + 2 * z]) % p
+                L2[s6p][s6] = acc
+
+        # Contract left side: T_left[s3, s3'] = sum_{s2, s2'} R0[s2, s2'] * I23[s2' + 2*s3, s2 + 2*s3']
+        T_left = [[0, 0], [0, 0]]
+        for s3 in (0, 1):
+            for s3p in (0, 1):
+                acc = 0
+                for s2 in (0, 1):
+                    for s2p in (0, 1):
+                        acc = (acc + R0[s2][s2p] * I23[s2p + 2 * s3][s2 + 2 * s3p]) % p
+                T_left[s3][s3p] = acc
+
+        # Contract right side: T_right[s5', s5] = sum_{s6, s6'} I56[s5' + 2*s6, s5 + 2*s6'] * L2[s6', s6]
+        T_right = [[0, 0], [0, 0]]
+        for s5p in (0, 1):
+            for s5 in (0, 1):
+                acc = 0
+                for s6 in (0, 1):
+                    for s6p in (0, 1):
+                        acc = (acc + I56[s5p + 2 * s6][s5 + 2 * s6p] * L2[s6p][s6]) % p
+                T_right[s5p][s5] = acc
+
+        # Final contraction: sum_{s3, s3', s5, s5'} T_left[s3, s3'] * M1[s3, s5, s3', s5'] * T_right[s5', s5]
+        # Wait: verify trace index order!
+        # W = B0 * I23 * B1 * I56 * B2 acting on |x, s2, s3, y, s5, s6, z>:
+        #   B2: |s6> -> |s6'>             gives B2[s6', s6]
+        #   I56: |s5, s6'> -> |s5', s6''> gives I56[s5'+2*s6'', s5+2*s6'] with trace s6'' = s6
+        #   B1: |s3, s5'> -> |s3', s5''>  gives B1[s3'+4*s5'', s3+4*s5'] with trace s5'' = s5
+        #   I23: |s2, s3'> -> |s2', s3''> gives I23[s2'+2*s3'', s2+2*s3'] with trace s3'' = s3
+        #   B0: |s2'> -> |s2''>           gives B0[s2'', s2'] with trace s2'' = s2
+        # Note M1 index above was M1[out_s3, out_s5, in_s3, in_s5] = M1[s3', s5, s3, s5']!
+        tot = 0
+        for s3 in (0, 1):
+            for s3p in (0, 1):
+                tl = T_left[s3][s3p]
+                if not tl:
+                    continue
+                for s5 in (0, 1):
+                    for s5p in (0, 1):
+                        tot = (tot + tl * M1[s3p][s5][s3][s5p] % p * T_right[s5p][s5]) % p
+        out.append(tot)
+    return out
+
+
+def _newton_interpolate_mod_p(xs: list[int], ys: list[int], p: int) -> list[int]:
+    """Exact polynomial coefficients c_0..c_{m-1} mod p via Newton divided differences."""
+    m = len(xs)
+    dd = [y % p for y in ys]
+    cn = [dd[0]]
+    for k in range(1, m):
+        dd = [((dd[i + 1] - dd[i]) * pow((xs[i + k] - xs[i]) % p, p - 2, p)) % p
+              for i in range(m - k)]
+        cn.append(dd[0])
+    poly = [0] * m
+    for k in range(m - 1, -1, -1):
+        xk = xs[k] % p
+        new = [0] * m
+        for i in range(m - 1):
+            pi = poly[i]
+            if pi:
+                new[i + 1] = (new[i + 1] + pi) % p
+                new[i] = (new[i] - pi * xk) % p
+        new[0] = (new[0] + cn[k]) % p
+        poly = new
+    return poly
 
 
 def degree_bounds(word):
@@ -171,29 +361,6 @@ def degree_bounds(word):
             lo += 4
             hi += 6
     return lo, hi + 2 * N_STRANDS
-
-
-def newton_interpolate(xs: list[int], ys: list[F]) -> list[F]:
-    """Coefficients c_0..c_m (ascending) of the unique polynomial of degree ≤ m through
-    (xs, ys), exact over Fraction (Newton divided differences, then expansion)."""
-    m = len(xs)
-    dd = [F(y) for y in ys]
-    coef_newton = [dd[0]]
-    for k in range(1, m):
-        dd = [(dd[i + 1] - dd[i]) / (xs[i + k] - xs[i]) for i in range(m - k)]
-        coef_newton.append(dd[0])
-    poly = [F(0)] * m
-    # Horner-style expansion of Σ c_k ∏_{j<k}(x − x_j)
-    for k in range(m - 1, -1, -1):
-        # poly ← poly·(x − x_k) + c_k
-        new = [F(0)] * m
-        for i in range(m - 1):
-            if poly[i]:
-                new[i + 1] += poly[i]
-                new[i] -= poly[i] * xs[k]
-        new[0] += coef_newton[k]
-        poly = new
-    return poly
 
 
 def poly_eval(coefs: list[F], x) -> F:
@@ -210,18 +377,53 @@ def laurent_C(word, pool, extra_points=(121, 125, 128)) -> tuple[dict, dict]:
     span = hi - lo
     npts = span + 3
     xs = list(range(2, 2 + npts))
+    all_xs = xs + list(extra_points)
     t = time.monotonic()
-    vals = dict(pool.map(eval_P, [(word, x) for x in xs + list(extra_points)], chunksize=1))
+
+    # Provably sufficient 30-bit primes so Π p_j > 2 * max |c_k(P)|
+    need = 2 * _coeff_l1_bound(word) + 1
+    ps = []
+    prod_p = 1
+    for p in _CRT_PRIMES:
+        ps.append(p)
+        prod_p *= p
+        if prod_p >= need:
+            break
+    assert prod_p >= need
+
+    coefs_by_p = []
+    verified = True
+    for p in ps:
+        vals_p = _eval_P_mod_p_batch(word, all_xs, p)
+        ys_p = [(vals_p[i] * pow(xs[i] % p, lo * (p - 2), p)) % p for i in range(npts)]
+        cp = _newton_interpolate_mod_p(xs, ys_p, p)
+        coefs_by_p.append(cp)
+        # Verify at all unused extra points mod p
+        for idx, x in enumerate(extra_points):
+            acc = 0
+            xm = x % p
+            for c in reversed(cp):
+                acc = (acc * xm + c) % p
+            if (acc * pow(xm, lo, p)) % p != vals_p[npts + idx]:
+                verified = False
+
+    # Exact symmetric-range CRT for each integer polynomial coefficient
+    # Precompute Garner/CRT multipliers once for the prime list
+    coefs: list[F] = []
+    half_M = prod_p // 2
+    for k in range(npts):
+        x = 0
+        m_acc = 1
+        for p, cp in zip(ps, coefs_by_p):
+            inv = pow(m_acc % p, p - 2, p)
+            delta = ((cp[k] - x % p) * inv) % p
+            x += m_acc * delta
+            m_acc *= p
+        if x > half_M:
+            x -= prod_p
+        coefs.append(F(x))
+
     dt = time.monotonic() - t
-    # divide out the provable minimum power q^lo (exact integer division)
-    ys = []
-    for x in xs:
-        v, rem = divmod(vals[x], x ** lo)
-        assert rem == 0, f"P not divisible by q^{lo} at q={x}"
-        ys.append(F(v))
-    coefs = newton_interpolate(xs, ys)
-    # verification at points NOT used in the interpolation
-    verified = all(poly_eval(coefs, x) * x ** lo == vals[x] for x in extra_points)
     top_zero = all(c == 0 for c in coefs[span + 1:])   # degree bound respected
     # C = P / (12^L q^{4L+9})
     scale = F(1, 12 ** L)

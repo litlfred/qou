@@ -4,11 +4,10 @@ By [spectral sequence collapse](#prop:spectral-sequence-collapse),
 $\mathrm{HH}^k(H_n(R, q)) = 0$ for $k \geq 1$ at generic $q$, so only
 $\mathrm{HH}^0 = Z(H_n(R, q)) = \bigoplus_\lambda R \cdot e_\lambda$
 survives the GB-filtration spectral sequence.
-[Curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-stratifies $H_n(R, q)$ by the :refterm[curvature rank]{#curvature-rank} of **words**; that
-$e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
-*partition* is a further identification, not stated there and assumed
-here.
+The :refterm[curvature rank]{#curvature-rank} of **words** does not
+stratify $H_n(R, q)$: [every standard basis word has rank $\infty$](#prop:curvature-rank-no-gb-stratification).
+That $e_\lambda$ carries a GB-depth $\mathrm{depth}(\lambda)$ indexed by the
+*partition* is therefore an identification of its own, assumed here.
 Granting it, the centre splits as $Z = \bigoplus_{k} Z_k$ with $Z_k$ the
 depth-$k$ direct summand. The block-restricted Frobenius integral
 $\int_{A_\lambda} = \int_A \circ\, e_\lambda$
@@ -23,12 +22,9 @@ partial sum:*
 
 See [Table](#tbl:unified-curvature-rank-mass-formula-table-data).
 
-*The Term 6 / Term 7 split is historical: Term 6 was originally a
-catch-all "jet-prefix at depth $\geq 3$" before stratum-by-stratum
-decomposition was available. In the unified picture, Term 6 $=
+*In the unified picture, Term 6 $=
 \mathfrak{m}^{(3)}$ and Term 7 $= \mathfrak{m}^{\geq 4}$ are two
-adjacent strata of the same tower. Future work should reference
-$\mathfrak{m}^{(k)}$ uniformly.*
+adjacent strata of the same tower.*
 
 **Chirality / non-chirality refinement.**
 

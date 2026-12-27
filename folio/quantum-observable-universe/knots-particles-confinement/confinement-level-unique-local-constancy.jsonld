@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Local constancy of the confinement level in $q$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-confinement-level-unique"
+    "papers/quantum-observable-universe/blocks/prop-confinement-level-unique",
+    "papers/quantum-observable-universe/blocks/prop-confinement-local-constancy"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-level-unique",
   "tags": [

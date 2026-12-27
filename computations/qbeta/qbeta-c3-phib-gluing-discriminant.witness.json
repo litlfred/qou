@@ -1,32 +1,32 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:34:40.189184+00:00",
-  "commitSha": "458f17211f5d1442dc573b3c24685bdcfb3e4f66",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T13:44:05.336303+00:00",
+  "commitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "assertions": [
     {
       "name": "locus_is_O1_far_from_canonical_paths",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.1",
+      "tolerance": 0,
       "source": "min distance 0.35587 >> anchor separation 1.3e-08 => no branch-point graze"
     },
     {
       "name": "complete_structure_not_on_locus",
-      "computed": 1.0,
-      "expected": 1.0,
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "0.1",
+      "tolerance": 0,
       "source": "exact-locus distance from m=1 is 0.660459, at or above the 1e-6 graze bar this probe uses for the other paths"
     }
   ],
   "allPassed": true,
-  "durationMs": 99,
+  "durationMs": 361,
   "computation": "qbeta-c3-phib-gluing-discriminant",
   "scriptFile": "qbeta_c3_phib_gluing_discriminant_probe.py",
-  "scriptHash": "6a17364f5546",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "a8b59e951967",
+  "scriptCommitSha": "af705e68619dea38c673f14dbf083fd43af7c06d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -61,12 +59,12 @@
     ],
     "discriminant_points_m": [
       {
-        "m": "(0.443616396740591785456694 - 0.3558699218176863631231897j)",
+        "m": "(0.443616396740591785456694 + 0.3558699218176863631231897j)",
         "abs_m_minus_1": "0.660459018585",
         "abs_im": "0.355869921818"
       },
       {
-        "m": "(0.443616396740591785456694 + 0.3558699218176863631231897j)",
+        "m": "(0.443616396740591785456694 - 0.3558699218176863631231897j)",
         "abs_m_minus_1": "0.660459018585",
         "abs_im": "0.355869921818"
       },
@@ -91,12 +89,12 @@
         "abs_im": "0.355869921818"
       },
       {
-        "m": "(-1.371561629698997670696452 - 1.100269362258356077893038j)",
+        "m": "(-1.371561629698997670696452 + 1.100269362258356077893038j)",
         "abs_m_minus_1": "2.61436363825",
         "abs_im": "1.10026936226"
       },
       {
-        "m": "(-1.371561629698997670696452 + 1.100269362258356077893038j)",
+        "m": "(-1.371561629698997670696452 - 1.100269362258356077893038j)",
         "abs_m_minus_1": "2.61436363825",
         "abs_im": "1.10026936226"
       }
@@ -106,8 +104,8 @@
       "to_real_axis": "0.355869921817686",
       "m = e^{t/2} (real u = t)": "0.70616482386743",
       "m = e^{t e^{i pi/4}/2} (b-aligned near-match)": "0.672922420349451",
-      "m = e^{u_min(p) i /2} (floor, imaginary dir)": "0.604512904363527",
-      "anchor_separation_dq": 1.2891358239090127e-08
+      "m = e^{u_min(p) i /2} (floor, imaginary dir)": "0.523980242718912",
+      "anchor_separation_dq": "0.0000000128913582390901260337692328728255664391554328209012315298173"
     },
     "verdict": "NO BRANCH-POINT GRAZE: the exact discriminant locus of the m-deformed 4_1 gluing system sits O(1)-far (min 0.3559) from the complete structure, the real-m axis, and every canonical candidate path — 10^5+ times the anchor separation. Combined with the three prior negatives, the u^3-lever hypersensitivity is now excluded from (i) smooth substrate phases, (ii) the pole-seeding stage, (iii) the gluing-variety branch points. Scope-(a): the near-singularity lives in the substrate->m ASSIGNMENT (the archimedean-realization functor of conj:algebraic-geometric-dilog-equivalence) upstream of the geometry — the map itself, not the variety. No ingredient excluded structurally; no fit; nothing wired."
   }

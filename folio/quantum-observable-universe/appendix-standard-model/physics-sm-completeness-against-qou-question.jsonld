@@ -14,18 +14,21 @@
   "kind": "conjecture",
   "title": "Completeness of the Standard Model against the exhausted operator algebra",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/quantum-observable-universe/blocks/thm-qou-operator-exhaustion-vs-physics-sm",
     "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
-    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/prop-balanced-writhe-neutral-state-low-strands"
   ],
   "cites": [
     "references/minkowski1977",
     "references/lohitsiri-tong2020-hypercharge-flt",
-    "references/pdg2024"
+    "references/pdg2024",
+    "references/bharathram-birman-brendle2026-burau4"
   ],
   "tags": [
     "appendix",

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/bergman1978",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "The diamond lemma for ring theory",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "Advances in Mathematics 29 (1978), Elsevier/Academic Press; the journal's open-archive terms were not checked (publisher hosts blocked here). Owner upload kept in litlfred/qou-private (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "Ingest the H2 binding papers thread (Claude)"
+  },
+  "meta": {
+    "doc_id": "bergman1978",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private:library/bergman1978/bergman1978.pdf",
+    "source_sha256": "7b40480f05fce93dac13ab313f73e4ebc7d84404479461778a6f98c763164bd9",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

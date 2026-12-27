@@ -72,7 +72,7 @@ def torus_curve_deriv(t, R, r, n):
 
 
 def gauss_linking(R, r1, r2, n, N=600):
-    t = np.linspace(0.0, 2 * np.pi, N, endpoint=False)
+    t = np.arange(N, dtype=float) * (2.0 * np.pi / N)
     g1, d1 = torus_curve(t, R, r1, n), torus_curve_deriv(t, R, r1, n)
     g2, d2 = torus_curve(t, R, r2, n), torus_curve_deriv(t, R, r2, n)
     diff = g1[:, None, :] - g2[None, :, :]

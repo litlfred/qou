@@ -1,0 +1,232 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T23:20:12.390461+00:00",
+  "commitSha": "98b382fe9a82665de49cbe889c26072e357a2fb2",
+  "assertions": [
+    {
+      "name": "sympy_exact_wave4_identities",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.NTableWave4F16F6F2F19N63Closures (exact Q(q) SymPy check)"
+    },
+    {
+      "name": "f16_all_four_h3_blocks_nonzero_and_ordered",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.NTableWave4F16F6F2F19N63Closures.f16_h3_all_blocks_nonzero_ordered (flint.arb 110 dps)"
+    },
+    {
+      "name": "f6_btest_determinants_exact_and_positive",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.NTableWave4F16F6F2F19N63Closures.f6_btest_eliminates_uv_log_and_determinant_exact"
+    },
+    {
+      "name": "f19_k6_e871_amplification_gt_256_certified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.NTableWave4F16F6F2F19N63Closures.f19_e871_k6_amplification_gt_256 (flint.arb 110 dps)"
+    },
+    {
+      "name": "n63_hilbert_gk4_and_koszul_cutoff_d4",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.StandardModel.NTableWave4F16F6F2F19N63Closures.n63_vac_koszul_dim_four_alignment"
+    },
+    {
+      "name": "precision_residual_below_1e_85",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "95/85-dps mpmath + 110-dps flint.arb ball precision certification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 69,
+  "computation": "ntable-wave4-f16-f6-f2-f19-n63-closures",
+  "scriptFile": "ntable_wave4_f16_f6_f2_f19_n63_probe.py",
+  "scriptHash": "282591de3268",
+  "scriptCommitSha": "98b382fe9a82665de49cbe889c26072e357a2fb2",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_wave4_f16_f6_f2_f19_n63_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_wave4_f16_f6_f2_f19_n63_probe.py"
+  },
+  "description": "85-dps proton-pinned & python-flint (110-dps arb) certified witness for QOU.StandardModel.NTableWave4F16F6F2F19N63Closures (Wave-4 N/F-table closures): F16 H_3(q) covariant-derivative spectrum non-vanishing & N5/N64/q^2 thermal-step lock; F6 B-test elimination of L_UV and strictly positive LR/SM-1 determinant 13860 + 2640 N_Phi + 630 N_chi + 1140 N_Delta; F19 <-> F2 Sweedler geometric-mean collapse & >256x E871 k=6 amplification; N63 non-unit mass scale & GK-dim 4 alignment; and N47 irreducible-root five-ratio lock.",
+  "auditOnly": "docs/audits/2026-12-24-ntable-wave4-f16-f6-f2-f19-n63-closures.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "flint_dps": 110,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "selected": "none"
+  },
+  "data": {
+    "calibration_and_precision_scope": {
+      "q0_anchor": "proton",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "work_dps": 95,
+      "out_dps": 85,
+      "flint_dps": 110,
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "sympy_exact": {
+      "f16_h3_spectrum_n5_n64_exact": true,
+      "f6_lr_sm1_det_and_uv_elim_exact": true,
+      "f2_f19_sweedler_geom_mean_exact": true,
+      "n63_hilbert_gk4_exact": true,
+      "all_symbolic_identities_zero_residual": true
+    },
+    "combinatorial": {
+      "f6_det_no_scalars": 13860,
+      "f6_det_minimal_triplet_101": 17640,
+      "f6_det_minimal_doublet_110": 17130,
+      "n63_hilbert_cubic_0_to_24_exact": true,
+      "n63_koszul_dual_ranks_0_to_7": [
+        1,
+        4,
+        6,
+        4,
+        1,
+        0,
+        0,
+        0
+      ],
+      "n47_mean_over_mode_ratio_num_den": [
+        3,
+        2
+      ]
+    },
+    "local_ambient_proton_q0_summary": {
+      "f16_eig_21_plus_eq_sweedler_s_q0": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+      "f16_tr_21_eq_n64_gap_quad_q0": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "f19_k6_rate_amplification_s_inv4_q0": "344.8699361559053637273846106579139099721698713041829337566565825986694257587157358373",
+      "f19_scale_ratio_s_inv7_q0": "27599.22195512628333677766738116805878912314532042993807986274867258546581337087500247",
+      "f2_scale_ratio_s_inv14_q0": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+      "max_identity_residual": "1.86198e-96",
+      "max_flint_ball_radius": "3.84552e-102"
+    },
+    "patches": [
+      {
+        "label": "patch_101_100",
+        "q": "1.010000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_111": "-0.03901965551718371717595053280642268522490125710739861554060319256313455874535790036020",
+        "f16_eig_21_minus": "-0.01970395059307910989118713851583178119792177237525732771296931673365356337613959415744",
+        "f16_eig_21_plus_eq_sweedler_s": "0.02010000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_3": "0.04060401000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_tr_21_eq_n64_gap_quad": "0.0003960494069208901088128614841682188020782276247426722870306832663464366238604058425645",
+        "f16_det_21": "-0.0003960494069208901088128614841682188020782276247426722870306832663464366238604058425645",
+        "f16_all_blocks_strictly_ordered_certified": true,
+        "f19_k6_rate_amplification_s_inv4": "6126547.010633144931413830035731351626713808632455573569502996390297928840954147916806",
+        "f19_k6_amplification_gt_256_certified": true,
+        "f19_scale_ratio_s_inv7": "754445023297.3082819133497675518538131246454089365520568616776504963030249798195868515",
+        "f2_scale_ratio_s_inv14": "569187293178076036260807.5132696738679903118837977553672658035493595080035227540237928",
+        "max_identity_residual": "9.94365e-97",
+        "max_flint_ball_radius": "3.84552e-102"
+      },
+      {
+        "label": "patch_105_100",
+        "q": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_111": "-0.1772975252081180166700088954705086872239447555288177251248193910973308446583470878903",
+        "f16_eig_21_minus": "-0.09297052154195011337868480725623582766439909297052154195011337868480725623582766439909",
+        "f16_eig_21_plus_eq_sweedler_s": "0.1025000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_3": "0.2155062500000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_tr_21_eq_n64_gap_quad": "0.009529478458049886621315192743764172335600907029478458049886621315192743764172335600907",
+        "f16_det_21": "-0.009529478458049886621315192743764172335600907029478458049886621315192743764172335600907",
+        "f16_all_blocks_strictly_ordered_certified": true,
+        "f19_k6_rate_amplification_s_inv4": "9059.506447997548271067510663499142354926690544600197964371367571425891998650982867978",
+        "f19_k6_amplification_gt_256_certified": true,
+        "f19_scale_ratio_s_inv7": "8412652.350834188264075110379477156609963700393993306390211510636399023344316868640191",
+        "f2_scale_ratio_s_inv14": "70772719575995.99422092366588075643274239281763779612091398968433134839589070695666008",
+        "max_identity_residual": "1.86198e-96",
+        "max_flint_ball_radius": "8.53936e-106"
+      },
+      {
+        "label": "ambient_proton_q0",
+        "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "f16_eig_111": "-0.3412181830239696819886962654597604981565461680035106483633353879505262267391540459461",
+        "f16_eig_21_minus": "-0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700",
+        "f16_eig_21_plus_eq_sweedler_s": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "f16_eig_3": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629966",
+        "f16_tr_21_eq_n64_gap_quad": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+        "f16_det_21": "-0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+        "f16_all_blocks_strictly_ordered_certified": true,
+        "f19_k6_rate_amplification_s_inv4": "344.8699361559053637273846106579139099721698713041829337566565825986694257587157358373",
+        "f19_k6_amplification_gt_256_certified": true,
+        "f19_scale_ratio_s_inv7": "27599.22195512628333677766738116805878912314532042993807986274867258546581337087500247",
+        "f2_scale_ratio_s_inv14": "761717052.5283246657069056605611893851139857936893328836356414953443766433385602752628",
+        "max_identity_residual": "1.31989e-96",
+        "max_flint_ball_radius": "1.43678e-107"
+      },
+      {
+        "label": "patch_1112_1000_e871_upper",
+        "q": "1.112000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_111": "-0.3459953276690701754565961684526885634910404656492774152215664461541107783838191868316",
+        "f16_eig_21_minus": "-0.1912944464572227110398012525231613270534651415558200921277366595931887583458413125615",
+        "f16_eig_21_plus_eq_sweedler_s": "0.2365440000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_3": "0.5290410639360000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_tr_21_eq_n64_gap_quad": "0.04524955354277728896019874747683867294653485844417990787226334040681124165415868743854",
+        "f16_det_21": "-0.04524955354277728896019874747683867294653485844417990787226334040681124165415868743854",
+        "f16_all_blocks_strictly_ordered_certified": true,
+        "f19_k6_rate_amplification_s_inv4": "319.4127544048787291788592089355305449943369509607510657453012843167187613992846765359",
+        "f19_k6_amplification_gt_256_certified": true,
+        "f19_scale_ratio_s_inv7": "24133.28514383270692691084562728723665071558907607589570471752065104921358491173956325",
+        "f2_scale_ratio_s_inv14": "582415451.8335364378650747961512804717140266451939631284853097371443269169445113378665",
+        "max_identity_residual": "2.34084e-97",
+        "max_flint_ball_radius": "1.21205e-107"
+      },
+      {
+        "label": "patch_6_5",
+        "q": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_111": "-0.5177469135802469135802469135802469135802469135802469135802469135802469135802469135802",
+        "f16_eig_21_minus": "-0.3055555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+        "f16_eig_21_plus_eq_sweedler_s": "0.4400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_eig_3": "1.073600000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "f16_tr_21_eq_n64_gap_quad": "0.1344444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "f16_det_21": "-0.1344444444444444444444444444444444444444444444444444444444444444444444444444444444444",
+        "f16_all_blocks_strictly_ordered_certified": true,
+        "f19_k6_rate_amplification_s_inv4": "26.68021310019807390205587050064886278259681715729799877057578034287275459326548733010",
+        "f19_k6_amplification_gt_256_certified": false,
+        "f19_scale_ratio_s_inv7": "313.2068592716716038464485173348147866101241683567101658829801411400351544100475127970",
+        "f2_scale_ratio_s_inv14": "98098.53669482470051428237717579044216094443081324175125589605659091870636281749933579",
+        "max_identity_residual": "1.25106e-96",
+        "max_flint_ball_radius": "6.35661e-109"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "work_dps": 95,
+  "out_dps": 85,
+  "flint_dps": 110,
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)"
+}

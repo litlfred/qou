@@ -10,14 +10,14 @@ $$
 holds, where $\mathrm{Vol}(K)$ is the hyperbolic volume of $S^3 \setminus K$
 and $\hbar_q = 1 - 1/q$ is the quantum Planck constant
 ([quantum Planck constant](#def:quantum-planck-constant)) at the :refterm[aether]{#aether}
-parameter $q$ ([aether parameter](#def:aether-parameter)). The
+parameter $q$ ([aether deformation parameter](#def:aether-parameter)). The
 :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$
 ([descent projection](#def:descent-involution)) induces the idempotent
 splitting $\mathrm{End}_{\mathbf{C}}(A_{n+1}) = \mathcal{A}^{\mathrm{desc}} \oplus \mathcal{A}^{\mathrm{trans}}$
 ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)); under the archimedean
 fibre functor, the descended trace evaluates to the holonomy
-$\mathrm{Hol}_{\nabla_A}$ and each transient trace to the quantum
-dilogarithm $\Phi_q(z_i)$.
+$\mathrm{Hol}_{\nabla_A}$. Each blow-up centre is assigned a quantum
+dilogarithm $\Phi_q(z_i)$, which is [not its transient trace](#prop:transient-trace-not-dilogarithm).
 
 The archimedean-realisation framing of this closed form is described in
 [the topological mass-formula context](#rem:topological-mass-formula-context).
@@ -46,8 +46,8 @@ $$
 $$
 
 **Step 2 — transient dilogarithm sum $\mapsto$ $(1/\hbar_q^{2} - 1)$ correction.**
-The transient eigenspace contributes one quantum-dilogarithm factor
-$\Phi_q(z_i)$ per blow-up exceptional divisor.  In the Briggs–Klein
+One quantum-dilogarithm factor $\Phi_q(z_i)$ is assigned to each
+exceptional divisor. This is a further assumption.  In the Briggs–Klein
 spectral coordinates of the brane tower
 ([mass-endomorphism on the jet tower](#rem:mass-endomorphism-jet-tower)),
 the $z_i$ are the eigenvalues of the per-crossing transfer operator
@@ -78,4 +78,4 @@ $$
   \;=\; \frac{\mathrm{Vol}(K)}{\hbar_q^{2}}.
 $$
 
-Combined with the knot--particle dictionary identifying particles with specific knots (e.g. the figure-eight knot $4_1$ with the Higgs field), this formula determines the aether parameter $q$ from experimental mass ratios (see §6.10).
+Combined with the knot--particle dictionary identifying particles with specific knots (e.g. the figure-eight knot $4_1$ with the Higgs mass mechanism), this formula determines the aether deformation parameter $q$ from experimental mass ratios (see §6.10).

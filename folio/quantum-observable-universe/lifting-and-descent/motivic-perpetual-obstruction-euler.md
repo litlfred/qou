@@ -15,4 +15,3 @@ The step that is not derived is the identification of the trace of the Frobenius
 This conjecture would subsume the arguments listed below for the non-vanishing of $\kappa_n$ at the Kummer levels $n \nmid \chi(A)$; it does not give non-vanishing at every level, and at $n \mid \chi(A)$ the obstruction vanishes (item 3 of the [structural properties of a QOU](#thm:qu-to-qou)). They are:
 - [The Kummer tower and persistence of the obstruction](#rem:kummer-tower) summary item 6
 - [The Hochschild--Kummer connection](#rem:hochschild-kummer-connection) "Motivic-Galois interpretation"
-These would all reduce to corollaries of it.

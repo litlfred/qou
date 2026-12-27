@@ -1,0 +1,67 @@
+{
+  "description": "Comparison column: bond-class split of the strong edge budget vs the beta per-Z-step shortfall; model untouched, nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "b_unlike_MeV": "2.2782802",
+    "b_like_MeV": "1.7955068",
+    "shortfall_MeV": "6.07",
+    "candidates": {
+      "S0 none": {
+        "n": 1009,
+        "mean_d_strong_shift_MeV": "0.0",
+        "recovered_fraction": "0.0",
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909",
+        "parent_binding_mean_rel_err": "0.137016"
+      }
+    },
+    "symmetry": {
+      "lambda=0.25": {
+        "mean_zstep_gain_MeV": "1.60406",
+        "recovered_fraction": "0.26426",
+        "composite_beta_median": "1.53159",
+        "parent_binding_mean_rel_err": "0.146201",
+        "parent_err_A_ge_91": "0.154915",
+        "n91": 643
+      },
+      "lambda=0.5": {
+        "mean_zstep_gain_MeV": "3.20812",
+        "recovered_fraction": "0.52852",
+        "composite_beta_median": "1.24047",
+        "parent_binding_mean_rel_err": "0.155979",
+        "parent_err_A_ge_91": "0.166776",
+        "n91": 643
+      },
+      "lambda=0.75": {
+        "mean_zstep_gain_MeV": "4.81218",
+        "recovered_fraction": "0.79278",
+        "composite_beta_median": "1.01261",
+        "parent_binding_mean_rel_err": "0.166471",
+        "parent_err_A_ge_91": "0.178637",
+        "n91": 643
+      },
+      "lambda=1.0": {
+        "mean_zstep_gain_MeV": "6.41623",
+        "recovered_fraction": "1.057",
+        "composite_beta_median": "0.842868",
+        "parent_binding_mean_rel_err": "0.178418",
+        "parent_err_A_ge_91": "0.190498",
+        "n91": 643
+      }
+    },
+    "a_kin_MeV": "11.6732",
+    "kappa_ss": "2.0270661",
+    "P21_note": "see table"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T16:06:10.092501+00:00",
+  "scriptFile": "beta_symmetry_lambda_akin_probe.py",
+  "scriptHash": "6a3e65949eed",
+  "commitSha": "43d745578d46de90120249280c9393bf916fbc67"
+}

@@ -1,3 +1,4 @@
+import QOU.Core.WhiteheadWindowAlgebra
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMasterErrRate
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadMasterErrRate.NatMulMasterErrLe
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
@@ -17,20 +18,6 @@ namespace QOU.Knot.WhiteheadInner
 `QOU.Transcendental.BraidKnotOctonion.WhiteheadInnerGaussianProof.FinalLe`. Names and namespaces are unchanged. -/
 
 open Real QOU.Knot.FigureEightVolume
-
-theorem quad_out_ge {x y R s : ℝ} (hR : 0 ≤ R) (hs0 : 0 ≤ s)
-    (hout : R < |x| ∨ (|x| ≤ R ∧ R < |y| ∧ 1 / 2 ≤ s)) :
-    R ^ 2 ≤ x ^ 2 + s * (x + 2 * y) ^ 2 := by
-  rcases hout with h | ⟨_, hy, hs⟩
-  · have h1 : R ^ 2 ≤ x ^ 2 := by
-      rw [← sq_abs x]; exact pow_le_pow_left₀ hR h.le 2
-    have : 0 ≤ s * (x + 2 * y) ^ 2 := by positivity
-    linarith
-  · have h1 : R ^ 2 ≤ y ^ 2 := by
-      rw [← sq_abs y]; exact pow_le_pow_left₀ hR hy.le 2
-    have h2 : (1 / 2) * (x + 2 * y) ^ 2 ≤ s * (x + 2 * y) ^ 2 :=
-      mul_le_mul_of_nonneg_right hs (by positivity)
-    nlinarith [sq_nonneg (3 * x + 2 * y)]
 
 /-- **Per-term tail decay (vdV Lemma 2b).** Outside the `R`-window,
 `log S_{n,k} ≤ log S_centre − R²/(2N) + 4 + 4 N·masterErr N`. -/
@@ -77,11 +64,12 @@ theorem log_term_le_tail {N n k : ℕ} {R : ℝ} (hN : 24 ≤ N) (hnk : n + k �
       = π / (N : ℝ) ^ 2 * (x ^ 2 + s * (x + 2 * y) ^ 2) := by
     rw [hx, hy, hh]; field_simp; ring
   have hq : R ^ 2 ≤ x ^ 2 + s * (x + 2 * y) ^ 2 := by
-    apply quad_out_ge hR hs0
+    apply QOU.Core.WhiteheadWindowAlgebra.sq_le_quad_out hR hs0
     rcases hout with hxo | hyo
     · exact Or.inl hxo
     · rcases le_or_gt |x| R with hxR | hxR
-      · refine Or.inr ⟨hxR, hyo, ?_⟩
+      · refine Or.inr ⟨hyo, ?_⟩
+        suffices h : 1 / 2 ≤ s by linarith
         rw [hs]
         have hxh : |x * h| ≤ π / 24 := by
           rw [abs_mul, abs_of_pos hh0]
@@ -124,16 +112,5 @@ theorem log_term_le_tail {N n k : ℕ} {R : ℝ} (hN : 24 ≤ N) (hnk : n + k �
     linarith
   have := le_of_mul_le_mul_left key2 (by positivity)
   linarith
-
-theorem Qf_nonneg (x y : ℝ) : 0 ≤ Qf x y := by
-  unfold Qf; nlinarith [sq_nonneg (x + y), sq_nonneg y]
-
-theorem Qf_ge_out {x y R : ℝ} (hR : 0 ≤ R) (hout : R < |x| ∨ R < |y|) : R ^ 2 / 2 ≤ Qf x y := by
-  unfold Qf
-  rcases hout with h | h
-  · have h1 : R ^ 2 ≤ x ^ 2 := by rw [← sq_abs x]; exact pow_le_pow_left₀ hR h.le 2
-    nlinarith [sq_nonneg (x + 2 * y)]
-  · have h1 : R ^ 2 ≤ y ^ 2 := by rw [← sq_abs y]; exact pow_le_pow_left₀ hR h.le 2
-    nlinarith [sq_nonneg (x + y)]
 
 end QOU.Knot.WhiteheadInner
