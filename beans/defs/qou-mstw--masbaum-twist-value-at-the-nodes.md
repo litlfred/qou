@@ -30,7 +30,7 @@ Read at 689efaa2ce: the page, the new end of its proof, the Lean file, and Masba
 
 Signed on condition of two corrections in the paragraph after part 5.
 
-1. What ω^p is. In the paper ω = ω_+ is the series Σ c_{n,+} R_n with ⟨ω_+, x⟩ = ⟨t(x)⟩ for every even x, and ω^p is by definition its p-th power as a series in the R_n (with ω_- for p = −1). That ω^p has the effect of p twists is then a remark, eq. (20) in the source, because circling with ω^p is circling with p parallel copies. The page gives the effect as the definition. The two agree, but this needs a sentence: the value at a node λ_{2m} is a ring homomorphism on the series, so the p-th power of Σ c_{n,1} R_n takes the value μ_{2m}^p there, and by part 2 it is Σ c_{n,p} R_n.
+1. What ω^p is. In the paper ω = ω_+ is the series Σ c_{n,+} R_n with ⟨ω_+, x⟩ = ⟨t(x)⟩ for every even x, and ω^p is by definition its p-th power as a series in the R_n (with ω_- for p = −1). That ω^p has the effect of p twists is then a remark, eq. (24), because circling with ω^p is circling with p parallel copies. The page gives the effect as the definition. The two agree, but this needs a sentence: the value at a node λ_{2m} is a ring homomorphism on the series, so the p-th power of Σ c_{n,1} R_n takes the value μ_{2m}^p there, and by part 2 it is Σ c_{n,p} R_n.
 2. The source of the values. Masbaum takes the eigenvalues μ_i and the values λ_i from the paper of 1992, "Three-manifold invariants derived from the Kauffman bracket" (Topology 31, 685–699), not from the one of 1995 that `bhmv1995` names. The characterisation by even x is Habiro's.
 
 Advice, not conditions:
