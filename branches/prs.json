@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:56:50Z",
- "generatedBy": "preview-index.yml run 52184326437",
+ "generatedAt": "2026-12-27T22:58:45Z",
+ "generatedBy": "preview-index.yml run 52184358040",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,56 @@
  },
  "prs": [
   {
+   "number": 21061,
+   "title": "No truncated q-product gives the trace of the quantum dilogarithm: replace the conjecture with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "2524174f575e1299248c94766c29c1c000ec1068",
+   "branch": "claude/dilogarithm-truncation-fails",
+   "updatedAt": "2026-12-27T22:58:25Z",
+   "createdAt": "2026-12-27T22:58:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "19342a1f4887a38c9243a77516311f54e06237a0",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-27T22:56:53Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21054,
+   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
+   "stage": "ready",
+   "labels": [],
+   "head": "fa5a5608373c2507e9cbf3a9064cb1e3e8bfb294",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T22:56:51Z",
+   "createdAt": "2026-12-27T22:48:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
    "number": 21059,
    "title": "Descartes theorem: terminal up to gauge equivalence, with the lifts classified in Lean",
    "stage": "draft",
@@ -40,23 +90,6 @@
    "createdAt": "2026-12-27T22:56:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5c2495dcf31ab9b729dee85bed0bdcf7cdefdce4",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T22:56:06Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
   },
   {
    "number": 20817,
@@ -126,18 +159,6 @@
    "branch": "claude/lifting-nine-pages-g0novz",
    "updatedAt": "2026-12-27T22:48:21Z",
    "createdAt": "2026-12-27T22:48:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21054,
-   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
-   "stage": "draft",
-   "labels": [],
-   "head": "fa5a5608373c2507e9cbf3a9064cb1e3e8bfb294",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T22:48:10Z",
-   "createdAt": "2026-12-27T22:48:10Z",
    "author": "litlfred",
    "thread": {}
   },
