@@ -119,7 +119,7 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geou` (high, completed) Match ħ and q on the circle that Bring and the Podleś sphere share
 - `qou-geos` (normal, in progress) Pictures of the covers, their tilings and how they connect
 - `qou-geov` (normal, completed) A varying q is seen only through its average
-- `qou-geow` (normal, in progress) Where a closed braid sits on Bring's surface
+- `qou-geow` (normal, completed) Where a closed braid sits on Bring's surface
 
 ## Tracked elsewhere
 

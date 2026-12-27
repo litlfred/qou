@@ -2,7 +2,7 @@
 # qou-geow
 $schema: bean/1.0.0
 title: "Where a closed braid sits on Bring's surface: a circle that bounds a disc, not a loop round a hole"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,4 +22,4 @@ Not derived: which point the circle surrounds, and what the closure axis is phys
 
 ## Done when
 
-PR #20834 is on main.
+PR #20834 is on main. Done: merged 2026-12-27 15:40Z.
