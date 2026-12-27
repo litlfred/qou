@@ -42,7 +42,7 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2239",
+      "ref": "docs/coordination/owner-rulings.md#L2240",
       "quote": "Open it, merge when checks pass"
     },
     {
@@ -74,7 +74,7 @@
   "createdAt": "2026-12-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2239",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2240",
   "tags": {
     "roles": [
       "adjudicator",
