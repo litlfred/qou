@@ -285,7 +285,7 @@ theorem det_hankelFactor_minor {N : ℕ} (hu : ∀ m, 1 ≤ m → m ≤ N → Is
         = (q⁻¹ ^ (f.1 r).val) ^ 3 * ((q ^ (f.1 r).val) ^ 2) ^ (j : ℕ) := by
       rw [← pow_mul, ← pow_mul, ← pow_mul, inv_pow, ← zpow_natCast, ← zpow_natCast, ← zpow_neg, ← zpow_add]
       congr 1; push_cast; ring
-    simp only [of_apply, hankelFactorEntry, h1, h2, c]
+    simp only [Matrix.of_apply, hankelFactorEntry, h1, h2, c]
     push_cast; ring
   rw [hM, det_colScale_four, det_vandermonde_four, ← qInt_sub_eq q (hle (by decide : (0 : Fin 4) < 1)),
     ← qInt_sub_eq q (hle (by decide : (0 : Fin 4) < 2)), ← qInt_sub_eq q (hle (by decide : (0 : Fin 4) < 3)),
@@ -379,8 +379,8 @@ theorem hankel_det_eq (N : ℕ) : (of fun j k : Fin 4 => hankelSeries q N ((j : 
   let B : Matrix (Fin (N + 1)) (Fin 4) R[X] := of fun s k => C (hankelFactorEntry q k s.val) * X ^ s.val
   have hAB : A * B = of fun j k : Fin 4 => hankelSeries q N ((j : ℕ) + (k : ℕ)) := by
     ext1 j k
-    rw [mul_apply, of_apply, hankelSeries]
-    simp only [A, B, of_apply]
+    rw [Matrix.mul_apply, Matrix.of_apply, hankelSeries]
+    simp only [A, B, Matrix.of_apply]
     rw [Fin.sum_univ_eq_sum_range (fun s => C (hankelFactorEntry q j s) * (C (hankelFactorEntry q k s) * X ^ s))
       (N + 1)]
     refine Finset.sum_congr rfl fun s _ => ?_
