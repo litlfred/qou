@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:topological-mass-formula",
+  interprets: "def:vacuum-volume-scale",
   label: "rem:mass-comparison-table",
   title: "Mass predictions from knot formulas vs. CODATA/PDG values",
   computation: {

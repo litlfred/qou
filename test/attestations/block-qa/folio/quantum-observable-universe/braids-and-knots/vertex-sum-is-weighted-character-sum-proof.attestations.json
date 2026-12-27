@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "fac89cbe32be625b55448704edba5b9e2b8bd262",
         "evidence": "Compared the proof with the Lean after linking the basis theorem: only the first sentence changed; tables and case analysis match wtrace_word and characters_word."
+      },
+      {
+        "field_hash": {
+          "md": "5816f4bfc9ff",
+          "ts": "929590265756",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b1fa9464b47ba4ed747ff2932ae4db2467fa94e0",
+        "evidence": "Re-read after merging main (2026-12-27): the merged text keeps main's wording and this branch's link to the proof; statement, proof and Lean agree."
       }
     ]
   }

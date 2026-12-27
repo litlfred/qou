@@ -615,10 +615,13 @@ export default chapter({
         "categorical-laplace-obstruction",
         "categorical-laplace-obstruction-proof",
         "categorical-laplace-transform-unique",
+        "categorical-laplace-transform-unique-proof",
         "categorical-fourier-transform",
         "categorical-fourier-transform-exists",
+        "categorical-fourier-transform-exists-proof",
         "categorical-fourier-peter-weyl",
         "categorical-fourier-transform-unique",
+        "categorical-fourier-transform-unique-proof",
       ],
     }),
 

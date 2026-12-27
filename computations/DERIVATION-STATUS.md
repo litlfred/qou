@@ -3,10 +3,10 @@
 ## Architecture
 
 All observables derive from the **Hoefsmit scattering pipeline**
-(prop:hoefsmit-scattering-pipeline):
+(rem:hoefsmit-scattering-pipeline):
 
 ```
-braid β  →[Hoefsmit ρ_λ]→  Π R-matrices  →[tr_M]→  J_K(q)  →[ω]→  Geom(K)  →[×m_e]→  𝔪
+braid β  →[Hoefsmit ρ_λ]→  Π R-matrices  →[tr_M]→  tr_M(β)  →  𝔪([β]) = J_K(q)
 ```
 
 Each stage is functorial. The Hecke algebra H_k(q) decomposes via the
@@ -34,8 +34,7 @@ for each crossing.
 | prop:figure-eight-branching-rule | χ(4₁,λ) = (f³+f¹¹¹-f²¹) - f²¹·h² | SymPy symbolic + induction |
 | prop:universal-braid-branching | χ(K,λ) = Σ f^{λ/μ}·χ_K^μ for any K,λ | Induction on k + Pieri |
 | prop:eigenvalue-product-expansion | ln\|Λ_sym\| = ℓ₂A²/4 + ℓTA - ℓT - ℓ₂T² | Direct eigenvalue algebra |
-| prop:geom-yekutieli-alignment | Geom(K) = ⟨ω_A•, S³∖K⟩_Frob | Yekutieli rigidity |
-| prop:geom-universality | Geom(K) is unique (additivity+functoriality+normalisation) | Neumann-Zagier + Yekutieli |
+| prop:braid-trace-never-zero | tr_M(β) ≠ 0 for every braid | at q = e^{iπ/3} the mass of every braid is 1 (Lean) |
 | prop:six-term-mass-formula-complete | B_{4₁} = (1-h²)B_bulk + z²[3]/[2]·B_C + z·B_ex | Wedderburn-Artin channels |
 
 ## BW Mass Formula: 11 terms at k=5
