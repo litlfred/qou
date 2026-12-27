@@ -9,7 +9,7 @@ tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-27T18:10:00Z
 parent: qou-s028
 ---
 
@@ -34,3 +34,6 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 
 ## 2026-12-27T15:30Z — epic-owner triage (thread "Drain swarm handover epics")
 Re-read against main 801f7d798f. Nothing an agent can close here without an owner choice: the open premises VevUnitTwistIsProcessLetter / EwLoopClosedThroughEps are owner-held (2026-12-19). Left in-progress under the epic owner for tracking; no new compute run.
+
+## 2026-12-27 18:10Z — owner chose "One research pass" (card 18:08Z)
+Loop-sign premises are settled (σ = −1 custodial, 2026-12-24). The one premise left is BringZeroModeScaleIdentification (ElectroweakConditionalDischargeReal.lean). Thread "Drain swarm handover epics" runs one pass: literature first, preregistration, then a derivation attempt of the fixed-point form; result (positive or scope-(a) negative) in a PR; no production number moves. Bean stays open until the premise is derived (Rule 13a).
