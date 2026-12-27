@@ -76,7 +76,7 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 -- Ref: [artin1947] E. Artin, Ann. of Math. 48 (1947), 101–126
 -- Ref: [milnor1954] J. Milnor, Ann. of Math. 59 (1954), 177–205
 -- Ref: [magnus1935] W. Magnus, J. Reine Angew. Math. 173 (1935), 165–176
--- Ref: [habeggermasbaum2000] N. Habegger & G. Masbaum, Topology 39 (2000), 1295–1330
+-- Ref: [habegger-masbaum2000] N. Habegger & G. Masbaum, Topology 39 (2000), 1295–1330
 -- Ref: [reshetikhin1991] N. Reshetikhin & V. G. Turaev, Invent. Math. 103 (1991), 547–597
 -- Ref: [wenzl1988] H. Wenzl, Invent. Math. 92 (1988), 349–383
 -/

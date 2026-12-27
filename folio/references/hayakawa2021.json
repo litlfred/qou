@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hayakawa2021",
+  "type": "article-journal",
+  "title": "Observation of Coulomb-assisted nuclear bound state of Ξ−–14N system",
+  "author": [
+    {
+      "family": "Hayakawa",
+      "given": "S. H."
+    },
+    {
+      "family": "Agari",
+      "given": "K."
+    },
+    {
+      "family": "Ahn",
+      "given": "J. K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "126",
+  "page": "062501",
+  "DOI": "10.1103/PhysRevLett.126.062501",
+  "URL": "https://doi.org/10.1103/PhysRevLett.126.062501",
+  "note": "verified 2026-12-27 on the arXiv API record 2010.14317 (title, journal reference Phys. Rev. Lett. 126, 062501 (2021), DOI). First 3 authors transcribed (J-PARC E07)."
+}
