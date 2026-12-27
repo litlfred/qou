@@ -2,13 +2,13 @@
 # qou-geoe
 $schema: bean/1.0.0
 title: 'Which Podleś sphere is Bring attached to: the standard one or the equatorial one?'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:35:00Z
 parent: qou-geoc
 ---
 
@@ -20,3 +20,15 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The two uses are reconciled by a map or kept apart by name on every page, and each symmetry or no-go result says which sphere it is about.
+
+## 2026-12-27, result (thread "Settle which Podleś sphere fits Bring")
+
+**Verdict: neither, for q ≠ 1.** A flat quantization of Bring that receives a Podleś sphere with classical limit the degree-3 map would give a Poisson map. The sphere's bracket would then vanish at all 12 branch points. For every parameter c it vanishes only on one plane section, and the 12 icosahedron vertices are not coplanar. Lean: `PodlesFamilyBring.lean` (`poisson_vanish_at_ramified`, `height_zero_of_bracket_zero`, `icosahedron_not_coplanar`); that the limit is Poisson is by hand.
+
+**Failed route, do not retry:** the equatorial match of `bring_podles_parameter`. It compares structure constants, shared by every one-holed torus. The central value is −2 for the sphere and 648 + 1050φ for Bring.
+
+**Which no-go covers which sphere:** the subgroup and module-category results are about SU_q(2), so they hold for both. The isometry result is stated for c > 0. A₅ by algebra automorphisms is impossible on every Podleś sphere for q² ≠ ±1 (arXiv:1206.4417, Theorem B). Only the equatorial sphere keeps the antipodal map, which Bring's complex conjugation covers.
+
+**Left:** the sentence in `bring-systole-torus-skein.md` that ties Bring to the equatorial sphere needs litlfred's consent to change.
+
+Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (branch `claude/project-thread-tghqa0`, no PR yet).

@@ -2,13 +2,13 @@
 # qou-geog
 $schema: bean/1.0.0
 title: 'Arctan (Cayley) chart: the Bring side, never done'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:35:00Z
 parent: qou-geoc
 ---
 
@@ -21,3 +21,11 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The pullback of the chart to Bring is written near both kinds of pentagon centre, or shown to add nothing.
+
+## 2026-12-27, result (thread "Settle which Podleś sphere fits Bring")
+
+**Verdict: written at both kinds of centre, and it adds something.** At a ramified centre Bring's own angle turns by z; at an unramified one by z², which is t ⊕ t. The order-5 rotation is tan² = 5 + 2√5 at the ramified centres and 5 − 2√5 at the unramified ones, so the chart sees the 12 + 12 split as √5 ↦ −√5. Lean: `arctan_fifth`, `tan_sq_factor`, `tan_sq_double`.
+
+Read as a point of ℙ¹, the chart is the equator, which is the circle of classical points of the equatorial Podleś sphere. One closed curve on Bring covers it three times and cuts Bring into two genus-2 halves (exact, `bring_podles_family/cayley_on_bring.py`). The chart still carries nothing of S₅.
+
+Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (branch `claude/project-thread-tghqa0`, no PR yet).
