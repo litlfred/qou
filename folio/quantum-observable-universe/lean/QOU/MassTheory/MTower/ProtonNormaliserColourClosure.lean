@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.MassTheory.MTower.ColourWeightFromTrace
+import MathlibExt.QStep
 
 /-!
 # The proton's normaliser is the colour closure of the monic colour singlet
@@ -36,6 +37,8 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.ProtonNormaliserColourClosure
 
+open QStep (qIntSym)
+
 open QOU.MathlibExt.OcneanuTrace QOU.MassTheory.MTower.CableSymmetriser QOU.MassTheory.MTower.CableCut QOU.MathlibExt.HeckeSandwichReduces
   QOU.MassTheory.MTower.ColourWeightFromTrace Finset
 
@@ -51,21 +54,21 @@ theorem selfScalar_singlet (qi : R) :
 /-- **The colour closure of the monic singlet is the proton's normaliser.** At the `sl₃` parameter,
 `[3]³ · tr(Alt₂) = (1 + q̄²)(1 + q̄² + q̄⁴)`. -/
 theorem colour_closure_monic_singlet (q qi : R) (hqq : q * qi = 1) [BraidedTower T]
-    (hq : ∀ m, T.g m * T.g m = (q - qi) • T.g m + 1) (hz : qint q qi 3 * T.z = q ^ 3) (b : ℕ) :
-    qint q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = (1 + qi ^ 2) * (1 + qi ^ 2 + qi ^ 4) := by
+    (hq : ∀ m, T.g m * T.g m = (q - qi) • T.g m + 1) (hz : qIntSym q qi 3 * T.z = q ^ 3) (b : ℕ) :
+    qIntSym q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = (1 + qi ^ 2) * (1 + qi ^ 2 + qi ^ 4) := by
   have h := tr_singlet q qi hqq hq hz b
-  have e : qint q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = qint q qi 3 * (qi ^ 3 * qint q qi 2) := by
+  have e : qIntSym q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = qIntSym q qi 3 * (qi ^ 3 * qIntSym q qi 2) := by
     rw [← h]; ring
   rw [e]
-  simp only [qint, sum_range_succ, sum_range_zero]
+  simp only [qIntSym, sum_range_succ, sum_range_zero]
   norm_num
   linear_combination (q ^ 2 * qi ^ 2 + 2 * q * qi ^ 3 + q * qi + 2 * qi ^ 4 + 2 * qi ^ 2 + 1) * hqq
 
 /-- **Monic versus projector.** The colour closure of the monic singlet equals its self-scalar
 `c` in `Alt₂² = c · Alt₂`; the projector `Alt₂ / c` (the labelled trace's singlet, N30) closes to `1`. -/
 theorem colour_closure_eq_selfScalar (q qi : R) (hqq : q * qi = 1) [BraidedTower T]
-    (hq : ∀ m, T.g m * T.g m = (q - qi) • T.g m + 1) (hz : qint q qi 3 * T.z = q ^ 3) (b : ℕ) :
-    qint q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = symScalar (-qi) 2 ∧
+    (hq : ∀ m, T.g m * T.g m = (q - qi) • T.g m + 1) (hz : qIntSym q qi 3 * T.z = q ^ 3) (b : ℕ) :
+    qIntSym q qi 3 ^ 3 * T.tr (Sym T (-qi) b 2) = symScalar (-qi) 2 ∧
       Sym T (-qi) b 2 * Sym T (-qi) b 2 = symScalar (-qi) 2 • Sym T (-qi) b 2 :=
   ⟨(colour_closure_monic_singlet q qi hqq hq hz b).trans (selfScalar_singlet qi).symm,
     sym_mul_sym (-qi) (q - qi) hq (alt_hqh q qi hqq) b 2⟩

@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
+import QOU.LiftingDescent.TransientTraceNotDilog
 
 /-!
 # On a jet level the transient trace is a multiple of the descended trace
@@ -200,5 +201,38 @@ theorem jet_level_mass {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrdered
       |φ (LinearMap.trace R (Jet A d) (leftMul x))|
         = |φ (trDesc (R := R) x)| + ∑ i, |φ (trTrans (R := R) x i)| :=
   ⟨trTrans_eq x, jet_mass_equality φ x⟩
+
+/-- The transient trace at the `i`-th centre, as an additive function of the cycle. -/
+noncomputable def trTransHom (i : ι) : Jet A d →+ R where
+  toFun x := trTrans (R := R) x i
+  map_zero' := by
+    have h : LinearMap.mulLeft R (0 : A) = 0 := LinearMap.ext fun a => zero_mul a
+    rw [trTrans_eq, trDesc_eq, Prod.fst_zero, h, map_zero, mul_zero]
+  map_add' x y := by
+    have h : LinearMap.mulLeft R (x.1 + y.1) = LinearMap.mulLeft R x.1 + LinearMap.mulLeft R y.1 :=
+      LinearMap.ext fun a => add_mul _ _ _
+    simp only [trTrans_eq, trDesc_eq, Prod.fst_add, h, map_add, mul_add]
+
+open TransientTraceNotDilog in
+/-- **`prop:transient-trace-not-dilogarithm`.** Let `F` be a quantum dilogarithm.
+1. No additive readout `f` of the cycle equals `F` of a coordinate in `(0, 1]` at both `ϱ` and
+`-ϱ`.
+2. This applies to the transient trace at every centre of a jet level.
+3. Two centres of the same rank with different coordinates in `(0, 1]` never both have transient
+trace equal to `F` of their coordinate, for any cycle. -/
+theorem transient_trace_not_dilog {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (φ : R →+* K) {F : K → K} (hF : IsQuantumDilog F) :
+    (∀ {M : Type*} [AddGroup M] (f : M →+ K) (x : M), ∀ z ∈ Set.Ioc (0 : K) 1,
+      ∀ z' ∈ Set.Ioc (0 : K) 1, ¬ (f x = F z ∧ f (-x) = F z')) ∧
+    (∀ (x : Jet A d) (i : ι), ∀ z ∈ Set.Ioc (0 : K) 1, ∀ z' ∈ Set.Ioc (0 : K) 1,
+      ¬ (φ (trTrans (R := R) x i) = F z ∧ φ (trTrans (R := R) (-x) i) = F z')) ∧
+    (∀ (x : Jet A d) (i j : ι), d i = d j → ∀ z ∈ Set.Ioc (0 : K) 1, ∀ z' ∈ Set.Ioc (0 : K) 1,
+      z ≠ z' → ¬ (φ (trTrans (R := R) x i) = F z ∧ φ (trTrans (R := R) x j) = F z')) := by
+  refine ⟨fun f x z hz z' hz' => additive_not_dilog f hF x hz hz',
+    fun x i z hz z' hz' =>
+      additive_not_dilog (φ.toAddMonoidHom.comp (trTransHom (R := R) (A := A) (d := d) i)) hF x hz hz', ?_⟩
+  intro x i j hij z hz z' hz' hne
+  rw [trTrans_eq, trTrans_eq]
+  exact equal_multiples_not_dilog φ hF hij _ hz hz' hne
 
 end QOU.Torsion.JetLevelTrace

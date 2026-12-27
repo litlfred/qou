@@ -1,18 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
- * LP dual binding for CO₂: linear geometry emerges from optimization.
+ * CO₂: the bond orders are (2, 2), and the strand order does not separate
+ * O C O from C O O.
  */
-export default conjecture({
-  label: "conj:co2-lp-dual-binding",
-  renamedFrom: ["prop:co2-lp-dual-binding"],
-  lean: { ref: "qou:QOU.Molecular.co2_lp_dual_binding", validation: "not_checked" },
-  title: "LP dual selects linear $O{=}C{=}O$ geometry",
-  uses: [
-    "conj:q-integer-mass-formula",
-    "def:co2-molecular-braid",
-    "prop:co-lp-dual-binding",
-  ],
+export default proposition({
+  label: "prop:co2-lp-dual-binding",
+  proofs: ["prf:co2-lp-dual-binding"],
+  renamedFrom: ["conj:co2-lp-dual-binding"],
+  lean: {
+    ref: "qou:QOU.Molecular.SelectionStatements.co2_bond_orders_and_tie",
+    validation: "not_checked",
+  },
+  title: "$CO_2$ has two double bonds, and its strand order does not fix its shape",
+  uses: ["def:co2-molecular-braid", "prop:co-lp-dual-binding"],
   tags: ["CO2", "LP-dual", "linear", "geometry", "double-bond"],
   computation: {
     engine: "python",
@@ -24,13 +25,12 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
-    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): hypothesis class Co2SymmetricSelection (no instance)" },
     {
       kind: "status",
-      date: "2026-12-07",
+      date: "2026-12-27",
       body:
-        "**Open conjecture, tracked by bean `qou-j1of`.** The selection claim is not proved; "+
-        "the bean records what remains open.",
+        "Replaces the conjecture that the strand order selects the straight molecule (bean `qou-j1of`, `docs/audits/2026-12-27-molecular-ordering-selection.md`). " +
+        "Owner card 2026-12-27: \"Change all five, merge when green\".",
     },
   ],
 });

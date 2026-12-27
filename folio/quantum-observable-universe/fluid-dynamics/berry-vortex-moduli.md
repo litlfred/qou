@@ -41,7 +41,7 @@ $$
 Here $\mathcal{F}_i^{\mathrm{self}}$ derives strictly from the geometry of filament $\varrho_i$ (the writhe contribution), while $\mathcal{F}_{ij}^{\mathrm{mutual}}$ originates from the relative position of filaments $\varrho_i$ and $\varrho_j$ (the linking contribution).
 
 **Categorical interpretation.**
-The [braid--fluid correspondence](#rem:braid-fluid) maps the fundamental group $\pi_1(\mathcal{M}_{j,K})$ to a quotient of the :refterm[braid group]{#braid-group} $B_n$. Traversing a closed loop in moduli space — enacting an adiabatic exchange of two vortex filaments — integrates the Berry phase
+The [braid--fluid correspondence](#rem:braid-fluid) maps the fundamental group $\pi_1(\mathcal{M}_{j,K})$ to a quotient of the :refterm[braid group]{#braid-group} $B_n$. Traversing a closed loop in moduli space, an adiabatic exchange of two vortex filaments, integrates the Berry phase
 
 $$
   \Phi_{\mathrm{Berry}}(\sigma_i)
@@ -59,7 +59,7 @@ $$
   \quad(\text{antisymmetric channel}),
 $$
 
-assuming $q = e^{i\pi/\kappa}$ acts as a root of unity. The differential $\Phi_+ - \Phi_- = 2\pi/\kappa - \pi$ yields the **statistical angle** — the exact phase distinguishing bosonic from fermionic exchange.
+assuming $q = e^{i\pi/\kappa}$ acts as a root of unity. The differential $\Phi_+ - \Phi_- = 2\pi/\kappa - \pi$ yields the **statistical angle**, the phase that distinguishes bosonic from fermionic exchange.
 
 **Connection to helicity.**
 The total Berry phase accumulated by a vortex tangle $L$ executing a closed loop in moduli space equals the [categorical helicity](#conj:helicity-conservation) $\mathcal{H}_q$ of the tangle:
@@ -70,7 +70,7 @@ $$
   2\pi\mathcal{H}_q[L] \pmod{2\pi}.
 $$
 
-This equation maps helicity — a hydrodynamic invariant — directly to a quantum-mechanical phase, completing the structural triad:
+This equation maps helicity, a hydrodynamic invariant, to a quantum-mechanical phase, completing the structural triad:
 
 $$
   \text{Knot topology (Jones polynomial)}
