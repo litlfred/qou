@@ -136,3 +136,7 @@ Owner tapped "Replace it, merge when checks pass" 13:53Z for the mass splitting.
 
 ## 2026-12-27 16:45Z part claimed (session_01Qmmkt6oyMs5hky7zCh9q6w)
 That session has taken the part about the blocks that depend on conj:topological-mass-formula. litlfred/qou#20881 retires the conjecture, defines Vol(K)/ħ_q² as def:vacuum-volume-scale, and proves it is not the braid-class mass. The PR waits for the owner's merge answer. The bean's other parts stay free.
+
+
+## 2026-12-27 16:50Z ("Drain the exposition backlog lane")
+Taken: the part on conj:topological-mass-formula and its dependents. Vol(K)/ħ_q² is not the braid-class mass: a ground-ring element m with m ħ_q² = v forces v = 0 at q = 1. PR litlfred/qou#20881 (issue #20880, branch claude/volume-scale-not-mass) retires the conjecture, adds def:vacuum-volume-scale and prop:vacuum-volume-scale-not-mass, and corrects about 45 texts. The owner chose the definition and the name; the merge waits for the owner's card. Left for later: prop:hoefsmit-scattering-pipeline Stage 4 and rem:geometric-invariant-piecewise still call Vol(K)/ħ_q² a mass scale. Other parts of this bean are free.
