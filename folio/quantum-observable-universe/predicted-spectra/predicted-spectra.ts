@@ -358,7 +358,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Skein polynomial zeros and nuclear-chart finiteness",
+      title: "The sign of the nuclear Skein polynomial",
       label: "sec:atomic-shells-foundations-skein-finiteness-bound",
       blocks: [
         "atomic-shells-foundations-skein-finiteness-bound-intro",
@@ -366,7 +366,6 @@ export default chapter({
         "skein-finiteness-bound-table2-data",
         "skein-finiteness-bound-table3-data",
         "skein-finiteness-bound-table4-data",
-        "skein-finiteness-bound-comparison",
         "skein-finiteness-bound-interpretation",
       ],
     }),
