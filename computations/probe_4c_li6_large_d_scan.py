@@ -5,7 +5,8 @@ Probe (4c): extend the ⁶Li falsification scan to the large-d_λ tail.
 Probe (4b) covered 16 shapes with d_λ ≤ 150k. This script extends to
 several non-rectangular shapes with d_λ ∈ [150k, 1M] that were
 specifically flagged as "near-rectangular" candidates that could
-potentially beat the rectangle's −96.52:
+potentially beat the rectangle's min_eig (read from the live Probe (4)
+witness; the −96.52 used before 2026-12-27 was a pre-2026-09-05 word value):
 
   (5, 5, 5, 3)       d_λ = 875,160  ← near-rect, 3-row + tail
   (4, 4, 4, 3, 3)    d_λ = 875,160  ← near-rect, 3-row + 2-row tail
@@ -36,9 +37,23 @@ from mass_at_3A_proper import atom_braid_word_3A
 from q_parameter import Q as q0
 from probe_4_li6_rectangular_python import build_seminormal_fast, apply_T_w, apply_T_w_T
 
+import json
+
+# The rectangle benchmark is read from the live Probe (4) witness, which is
+# computed on the same braid word. The typed-in -96.52 this probe used before
+# 2026-12-27 came from the pre-2026-09-05 (grouped) intra-nucleon order
+# (bean qou-hu1f) and is not comparable with the current word (bean qou-ad4t).
+_RECT_WITNESS = Path(__file__).resolve().parent / "probe-4-li6-rectangular-python-targeted.witness.json"
+
+
+def rectangular_benchmark():
+    d = json.loads(_RECT_WITNESS.read_text())
+    return float(d["data"]["rectangular_pair_eigvals"]["[6, 6, 6]"]["min_eig_lanczos"])
+
 
 def main():
     word = atom_braid_word_3A(3, 3)
+    bench = rectangular_benchmark()
     print(f"⁶Li T_w: {len(word)} crossings on B_18")
 
     candidates = [
@@ -48,7 +63,7 @@ def main():
         (10, 4, 4),
     ]
 
-    print(f"\n{'shape':>22s}  {'d_λ':>8s}  {'build':>8s}  {'eig':>8s}  {'min_eig':>10s}  {'max_eig':>10s}  beats -96.52?")
+    print(f"\n{'shape':>22s}  {'d_λ':>8s}  {'build':>8s}  {'eig':>8s}  {'min_eig':>10s}  {'max_eig':>10s}  beats {bench:+.4f}?")
 
     results = []
     for shape in candidates:
@@ -67,7 +82,7 @@ def main():
         w_max = eigsh(L, k=1, which="LA", maxiter=2000, tol=1e-6, return_eigenvectors=False)
         t_e = time.time() - t1
 
-        beats = float(w_min[0]) < -96.52
+        beats = float(w_min[0]) < bench
         marker = "  ← FALSIFIES" if beats else ""
         print(f"{str(list(shape)):>22s}  {dim:>8d}  {t_b:>7.1f}s  {t_e:>7.1f}s  {float(w_min[0]):+10.4f}  {float(w_max[0]):+10.4f}  {beats}{marker}")
         results.append({
@@ -88,14 +103,16 @@ def main():
         "Extends Probe (4b) to ⁶Li non-rectangular shapes with d_λ in "
         "[150k, 1M]. Tests whether any near-rectangular shape with a "
         "small defect (extra row or partial-rectangle tail) beats the "
-        "(A,A,A) rectangle's −96.52 min_eig."
+        "(A,A,A) rectangle's min_eig, read from the live Probe (4) "
+        "witness on the same braid word."
     )
     out.set_audit_only(
         "docs/audits/2026-05-25-dominant-partition-nucleon-structure.md"
     )
     out.set_content_block("conj:atom-braid-exterior-algebra")
     out.add_data("scanned_partitions", results)
-    out.add_data("benchmark_rectangular_min_eig", -96.52)
+    out.add_data("benchmark_rectangular_min_eig", bench)
+    out.add_data("benchmark_source", _RECT_WITNESS.name + " data.rectangular_pair_eigvals['[6, 6, 6]'].min_eig_lanczos")
     out.add_assertion(
         name="no_large_d_non_rectangular_beats_rectangular",
         computed=str(int(not any_falsifies)),
