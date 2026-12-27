@@ -6,7 +6,7 @@ $$
   \mathrm{tr}_n\bigl(\mathfrak{d}_{n+1}(\alpha)\bigr).
 $$
 
-*If moreover*
+*If moreover the levels are cut at first order, so that both carry a Frobenius form, and*
 
 - *(D) the descended integrand is the mass integrand $\alpha_0 = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho_0$ of the base-level :refterm[descent]{#descent} $\varrho_0$, that is $\mathfrak{d}_{n+1}(\alpha) = \alpha_0$,*
 

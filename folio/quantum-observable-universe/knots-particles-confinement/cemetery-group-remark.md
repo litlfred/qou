@@ -1,3 +1,3 @@
 The objects of the [cemetery group](#def:cemetery-group) are the graded modules that no residue sequence observes: on each summand $e(\boldsymbol{i}) M$ the graded Euler characteristic cancels. Physically, these are the decoupled or non-observable interaction channels.
 
-The cemetery group is emergent. It is defined through the kernel of $\tau$ rather than postulated. Because it is [closed under induction](#prop:cemetery-group-emergence), one uses $\mathcal{Z}_n$ computationally as a filter: the Gröbner–Shirshov engine drops a branch as soon as its module lies in $\mathcal{Z}_n$, since every induced continuation has $\tau = 0$.
+The cemetery group is defined through the kernel of $\tau$, not postulated. Because it is [closed under induction](#prop:cemetery-group-emergence), $\mathcal{Z}_n$ serves as a filter in a Gröbner–Shirshov reduction: a branch can be dropped as soon as its module lies in $\mathcal{Z}_n$, since every induced continuation has $\tau = 0$.

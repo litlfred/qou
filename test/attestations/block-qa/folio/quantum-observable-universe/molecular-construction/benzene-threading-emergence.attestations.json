@@ -191,6 +191,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "0853b05f8a00",
+          "ts": "2d22ec072f5b",
+          "lean": "ebcd84b172cf",
+          "lean_statement": "ebe768f5586f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "395fb669f0ce3cc76412ba639574d9d80bc009ec",
+        "evidence": "QOU.Molecular.SelectionStatements.benzene_ring_below_pairs",
+        "notes": "Inverse crossing, q>1: conjugation invariance, ring below three pairs and chains m=1..5, one-crossing word below ring."
       }
     ],
     "proof-rater-strategy-clarity": [

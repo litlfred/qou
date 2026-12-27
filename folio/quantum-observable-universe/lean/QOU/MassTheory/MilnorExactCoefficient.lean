@@ -5,7 +5,8 @@ Continues #4471 (`QOU.MassTheory.MilnorOrderLawGeneral`), which proved the all-A
 **order lower bound** `order(D_A) ≥ 2(A−1)` for the A-component Brunnian trace
 deficit `D_A(h) = 1 − τ_A(h)` (`h = q − q⁻¹`), and left the **exact** law
 `order(D_A) = 2(A−1)` — equivalently the length-A Milnor invariant μ̄(12…A) ≠ 0 —
-as the instance-less `MilnorExactOrderConjecture`.
+as an instance-less conjecture class; it is now proved at ring level as
+`MilnorOrderLawGeneral.milnor_exact_order` (A ≥ 3, over `ℤ[q, q⁻¹]`).
 
 The exact law is the statement that the **leading coefficient** of `D_A` is
 nonzero.  This file records the honest outcome of **Route B** (inductive
@@ -63,15 +64,15 @@ does not have.
 | `τ (iterCommTower c (n+1)) = 0` for any cyclic trace `τ` | **PROVED** (`cyclic_trace_kills_iterCommTower`; 0 free params) |
 | #4471's lower-bound witness is `s = 0` for cyclic `τ` (uninformative on the coefficient) | **PROVED** (`leading_coefficient_witness_is_uninformative`) |
 | Group-commutator trace is *not* forced to zero (cyclicity does not kill it) | **PROVED** (`cyclic_trace_group_commutator_not_forced_zero`) |
-| μ̄(12…A) ≠ 0 for all A (⇒ exact order law) | **OPEN** — `MilnorExactOrderConjecture` (#4471), no instance; requires Route-A finite-type theory (cited) |
+| exact order law for all A ≥ 3 | **PROVED** at ring level — `MilnorOrderLawGeneral.milnor_exact_order` (the q = 1 leading coefficient, not Route A) |
 
-No new instance of `MilnorExactOrderConjecture` is fabricated here: the sub-wall
-is a *negative* result about Route B, not a proof of the exact law.
+The sub-wall here is a *negative* result about Route B; the exact law is proved
+elsewhere, by evaluating the leading coefficient at q = 1.
 
 Self-contained: the needed #4471 objects (`HasOrder`, `iterCommTower`) are
 restated as local defs and cited by PR number, matching #4471/#4389 style.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorOrderLawGeneral.lean (#4471; all-A order lower bound + MilnorExactOrderConjecture)
+-- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorOrderLawGeneral.lean (#4471; all-A order lower bound + milnor_exact_order)
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorParitySignLaw.lean (#4389; A=3 proved, A=4 measured)
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/BorromeanTraceConventionSplit.lean (convention D = genuine Jones–Markov trace; A=3 closed form)
 -- Ref: [barnatan1995] https://doi.org/10.1016/0040-9383(95)93237-2
@@ -250,8 +251,8 @@ theorem mubarMeasured_ratio {A : ℕ} (hA : 3 ≤ A) :
 /-- The measured candidate is **nonzero for every A** — the *shape* of the exact
 order law (leading coefficient ≠ 0).  This is a fact about the extracted `μ̄`
 sequence; it becomes the exact law **only if** the candidate is proved to be the
-true leading coefficient (open, Route A).  So this does NOT discharge
-`MilnorExactOrderConjecture`. -/
+true leading coefficient (open, Route A).  It is not the proof of the exact law, which is
+`MilnorOrderLawGeneral.milnor_exact_order`. -/
 theorem mubarMeasured_ne_zero (A : ℕ) : mubarMeasured A ≠ 0 := by
   unfold mubarMeasured
   have : ((-2 : ℚ)) ^ (A - 3) ≠ 0 := pow_ne_zero _ (by norm_num)

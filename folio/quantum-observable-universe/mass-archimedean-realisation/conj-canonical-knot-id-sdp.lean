@@ -3,6 +3,8 @@ import Mathlib.Tactic
 import CompactQuantumMetrics.SDP
 import HeckeTemperleyLieb.Common
 import HeckeTemperleyLieb.CanonicalKnotIdSDPUniqueness
+import QOU.BraidsAndKnots.LightNucleus
+import QOU.BraidsAndKnots.WitnessR5Full
 
 
 /-!
@@ -46,7 +48,6 @@ verified by Lean modulo this single conjectural input.
 - [leitner2026] conj:canonical-knot-id-sdp
 - [leitner2026] prop:confinement-sdp
 - [leitner2026] conj:joint-tower-sdp-confinement
-- [leitner2026] conj:atom-word-mass-derivation
 -/
 
 namespace QOU.BraidKnot
@@ -55,22 +56,8 @@ open QOU.MathlibExt.SDP QOU.HeckeAlgebra
 
 -- Ref: [leitner2026] conj:canonical-knot-id-sdp
 
-/-- Enumeration of the three light nuclei whose canonical knot
-    identification this conjecture addresses. -/
-inductive LightNucleus : Type
-  | deuterium   -- ²H  = 6₂
-  | tritium     -- ³H  = 8₁₁
-  | helium3     -- ³He = L₆ₐ₄
 
-/-- The atomic mass number `A` of a `LightNucleus`. -/
-def LightNucleus.A : LightNucleus → ℕ
-  | .deuterium => 2
-  | .tritium   => 3
-  | .helium3   => 3
 
-/-- The atomic strand count `n₀ = 3 · A`. -/
-def LightNucleus.n₀ : LightNucleus → ℕ
-  | n => 3 * n.A
 
 /-- The number of constituents (nucleons) of a `LightNucleus`. -/
 def LightNucleus.numConstituents : LightNucleus → ℕ
@@ -388,33 +375,6 @@ theorem bindingKWord_nonempty (n : LightNucleus) [h : CanonicalKnotIdSDP n] :
   -- this holds for ANY instance, not just the registered three.
   h.bindingKStructurallyValid.1
 
-/-- **R5FullWitness** — the numerical certificate produced by
-    PR #608's `r5_full_canonical_knot_solver.py`.
-
-    Records the LP/SDP primal–dual data per AGENTS.md "LP / SDP
-    duals — first-class infra" and the per-Wedderburn-block
-    PSD-feasibility check.  An instance asserts that for nucleus
-    `n`, the prototype produced a feasible candidate `T_w` in the
-    R5-full search at depth `L_max`, with the recorded primal
-    objective, dual variables, and Wedderburn-block min-eigenvalues
-    documented in the witness JSON
-    `r5-full-canonical-knot-solver.witness.json`.
-
-    This is a *numerical* certificate; the categorical uniqueness
-    theorem below upgrades it to a structural claim by adding a
-    strict-complementarity hypothesis. -/
--- Ref: [leitner2026] PR #608, witness `r5-full-canonical-knot-solver.witness.json`
-class R5FullWitness (n : LightNucleus) where
-  /-- α-gap from the SDP search (PSD-feasible iff `alpha_gap = 0`). -/
-  alpha_gap : ℝ
-  alpha_gap_nonneg : 0 ≤ alpha_gap
-  /-- Witness records strong duality at the recorded primal/dual. -/
-  primal_obj : ℝ
-  dual_obj : ℝ
-  duality_gap_le : |primal_obj - dual_obj| ≤ (1e-6 : ℝ)
-  /-- The chosen multiplicity ρ at the search winner. -/
-  rho_star : ℕ
-  rho_star_pos : 0 < rho_star
 
 /-- **StrictComplementarity** — categorical hypothesis upgrading
     the numerical R5-full witness to uniqueness.

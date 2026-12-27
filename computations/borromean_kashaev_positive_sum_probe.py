@@ -59,6 +59,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import mpmath as mp
 from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 G8 = 8 * mp.catalan  # 8 * Catalan constant = Vol(Borromean rings), full compute precision
@@ -134,7 +135,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    out.write_text(json.dumps(witness, indent=2, default=_mpf_strict_json_default) + "\n")
     print(f"witness written: {out.name}; all assertions pass")
 
 

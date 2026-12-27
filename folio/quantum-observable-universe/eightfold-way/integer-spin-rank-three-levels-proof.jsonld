@@ -14,6 +14,7 @@
   "kind": "proof",
   "title": "Proof: integer-spin parts of rank three: levels four and five",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-truncated-category-every-root",
     "papers/quantum-observable-universe/blocks/prop-integer-spin-rank-three-levels"
   ],
   "text": "integer-spin-rank-three-levels-proof.md",

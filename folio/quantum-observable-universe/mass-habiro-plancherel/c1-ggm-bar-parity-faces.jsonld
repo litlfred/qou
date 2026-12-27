@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "The binding q-lift module and the resurgent Stokes carrier are bar-parity conjugate faces",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-qdifference-kernel-prolongation-symbol"
+    "papers/quantum-observable-universe/blocks/prop-binding-genfun-qdifference"
   ],
   "cites": [
     "references/mcspirit-rolen2025"

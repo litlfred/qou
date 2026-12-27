@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "Higgs boson",
   "uses": [
-    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet",
+    "papers/quantum-observable-universe/blocks/def-higgs-bidoublet-vacuum",
+    "papers/quantum-observable-universe/blocks/prop-higgs-doublet-one-strand"
   ],
   "tags": [
     "higgs",

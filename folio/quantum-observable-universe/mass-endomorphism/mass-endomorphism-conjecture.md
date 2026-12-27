@@ -1,4 +1,4 @@
-The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ is defined categorically: it is the fibre functor image of the :refterm[mass integrand]{#mass-identity} $(\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$. The open problem consists of computing $\Phi_{\mathrm{mass}}(\beta)$ explicitly—expressing its NF decomposition in the basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ for specific braid words.
+The **:refterm[Hecke mass element]{#hecke-mass-element}** $\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ is defined categorically: it is the fibre functor image of the :refterm[mass integrand]{#mass-identity} $(\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$. The open problem consists of computing $\Phi_{\mathrm{mass}}(\beta)$ explicitly: expressing its NF decomposition in the basis $\{\mathbf{1}, \sigma_0, \sigma_1, L_+, L_-, e^-\}$ for specific braid words.
 
 **Scope: convenience target, not load-bearing**
 
@@ -71,7 +71,7 @@ The Habiro ring partially closes this gap. The colored Jones polynomials for all
 
 **Encoding requirements for $\Phi_{\mathrm{mass}}$**
 
-The brane tower $\{A_n\}$ provides the categorical version of $N \to \infty$. Each brane level $n$ contributes a transient trace $\Phi_q(z_n)$, and the full mass sums over all levels. A mass endomorphism $\Phi_{\mathrm{mass}}$ must encode this sum as a single element of $H_n(R, q)$.
+The brane tower $\{A_n\}$ provides the categorical version of $N \to \infty$. In the series above each brane level $n$ contributes a term $\Phi_q(z_n)$, and the full mass sums over all levels. A mass endomorphism $\Phi_{\mathrm{mass}}$ must encode this sum as a single element of $H_n(R, q)$.
 
 The quantum dilogarithm $\Phi_q(z) = \prod_{k=1}^{\infty}(1 - q^{-k}z)^{-1}$ is an infinite product. It is not a finite element of $H_n(R, q)$ for any $n$. However, the brane tower truncates at finite $N$ (determined by the knot crossing number), so the relevant sum is finite. The open question is whether this finite sum admits a closed-form expression in $H_n(R, q)$.
 

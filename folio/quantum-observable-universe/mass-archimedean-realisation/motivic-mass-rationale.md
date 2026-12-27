@@ -14,7 +14,7 @@ exactly the contribution $[E_i^{\circ}] \mathbb{L}^{-d_i}$ of the
 :refterm[exceptional divisor]{#exceptional-divisor} of that blow-up.
 
 The motivic mass $\mathfrak{m}_{\mathrm{mot}}(\beta)$ is a class in
-$\widehat{\mathcal{M}}$ — a *motive*, not yet a real number. The
+$\widehat{\mathcal{M}}$: a *motive*, not yet a real number. The
 real-valued physical mass is recovered by applying the
 [archimedean realization functor](#def:archimedean-realization-functor),
 constructed later in this chapter once the :refterm[adelic base ring]{#adelic-base-ring} it projects
