@@ -1,29 +1,9 @@
-*Let $V$ be a representation of $\pi_1(S^3 \setminus K)$ that factors through
-$\mathrm{SL}(2, \mathbb{C})$. Assume (a) $V$ is self-dual, through the invariant alternating form;
-(b) $\mathrm{Sym}^2$ commutes with duals, $\mathrm{Sym}^2(V^{*}) \cong (\mathrm{Sym}^2 V)^{*}$, and
-respects isomorphism; (c) if the candidate $\mathrm{Sym}^2 V$ is self-dual, every simple occurring
-in it has real or quaternionic type; and (d) a quaternionic simple has even dimension. Then
-$\mathrm{Sym}^2 V$ is self-dual, and if it passes the symmetric-square gate its dimension is not
-three.*
+*Let $\Gamma$ be a group, $R$ a nonzero commutative ring, and $V$ a free $R$-module of finite rank $r \ge 2$. Say that an $R$-module $W$ with an action of $\Gamma$* fails the symmetric-square gate *if there is a nonzero symmetric bilinear form $B$ on $W$ with $B(gx, gy) = B(x, y)$ for all $g \in \Gamma$, that is, a nonzero invariant map $\mathrm{Sym}^2 W \to R$.*
 
-At dimension three, an object whose symmetric square has no singlet must contain a complex-type
-simple ([the octonionic proposition](#prop:color-su3-from-g2) uses this trichotomy). A hyperbolic
-knot complement has a holonomy $\rho_2 : \pi_1(S^3 \setminus K) \to \mathrm{SL}(2, \mathbb{C})$,
-and the cheapest way to reach three dimensions is $\mathrm{Sym}^2 \circ \rho_2$. The proposition
-says this route never supplies the missing object: by (a) and (b), $V \cong V^{*}$ gives
-$\mathrm{Sym}^2 V \cong (\mathrm{Sym}^2 V)^{*}$, for every knot. This uses neither hyperbolicity
-nor any property of $K$; it is a property of the map $\mathrm{SL}(2) \to \mathrm{SL}(3)$.
+1. *Let $\Gamma$ act linearly on $V$, and suppose that $V$ is self-dual by an invariant form $\omega$ that is symmetric or antisymmetric: $\omega(y, x) = \varepsilon\,\omega(x, y)$ with $\varepsilon^2 = 1$, and every linear form on $V$ is $\omega(\,\cdot\,, y)$ for some $y$. Then $\mathrm{Sym}^2 V$ fails the gate.*
+2. *Let $r = 2$ and let $\Gamma$ act through $\mathrm{SL}(V)$. Then $\mathrm{Sym}^2 V$, which has rank $3$, fails the gate.*
+3. *Let $\Gamma$ act on $V$ by automorphisms up to scalars, that is, through $\mathrm{PGL}(V)$. Then the endomorphisms of $V$ of trace $0$, with the action by conjugation, form a module of rank $r^2 - 1$ that fails the gate.*
 
-Hypothesis (c) is a condition on the candidate, not a consequence of self-duality: a sum
-$U \oplus U^{*}$ of a complex simple and its dual is self-dual and fails it. It holds when
-$\mathrm{Sym}^2 V$ is irreducible, for example when $\rho_2$ has Zariski-dense image, as the
-holonomy of a hyperbolic knot does.
+A hyperbolic knot complement has a holonomy $\rho_2 : \pi_1(S^3 \setminus K) \to \mathrm{SL}(2, \mathbb{C})$, and the cheapest way to reach three dimensions is $\mathrm{Sym}^2 \circ \rho_2$. Item 2 says that this route never supplies the missing object, for any knot. It uses neither hyperbolicity nor any property of $K$: it holds for every representation of every group in $\mathrm{SL}(2)$. Item 3 with $r = 2$ says the same for a representation in $\mathrm{PGL}(2, \mathbb{C})$, with no lift to $\mathrm{SL}(2, \mathbb{C})$ chosen.
 
-A surviving three-dimensional representation must therefore lie in the $\mathrm{PGL}(3, \mathbb{C})$
-character variety away from the image of $\mathrm{PGL}(2, \mathbb{C})$.
-Amphichirality does not prune further: [the remark on the amphichiral
-route](#rem:knot-holonomy-amphichiral-route-fails) shows that the holonomy of the amphichiral knot
-$4_1$ is not isomorphic to its complex conjugate.
-
-> **Scope.** The inputs (a)--(d) are hypotheses, standard for $\mathrm{SL}(2)$ and not formalised;
-> the proposition proves how they compose.
+At dimension three, an object that passes the gate must contain a complex-type simple ([the octonionic proposition](#prop:color-su3-from-g2) uses this trichotomy). A surviving three-dimensional representation must therefore lie in the $\mathrm{PGL}(3, \mathbb{C})$ character variety away from the image of $\mathrm{PGL}(2, \mathbb{C})$. Amphichirality does not prune further: [the remark on the amphichiral route](#rem:knot-holonomy-amphichiral-route-fails) shows that the holonomy of the amphichiral knot $4_1$ is not isomorphic to its complex conjugate.
