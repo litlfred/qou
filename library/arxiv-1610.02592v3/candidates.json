@@ -522,6 +522,78 @@
     "folio/quantum-observable-universe/lean/QOU/Mass/FigureEightGluingFromMonodromy.lean:stallings_monodromy_eq"
    ],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "14.1.6",
+   "name": "Completeness criterion",
+   "claim_id": "arxiv-1610.02592v3#corollary:14.1.6",
+   "statement": "A hyperbolic structure given by a solution of the consistency equations is complete if and only if the holonomy of the moduli is trivial on every boundary torus.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-076-141-cusped-three-manifolds.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompleteIffCurveProd.lean:complete_iff_curveProd"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The holonomy is taken along closed normal curves, which cross the edges of the vertex links, instead of paths along the edges.",
+   "lean_updated": "2026-12-27 qou-mt14 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "14.1.7",
+   "name": "Consistency and completeness equations",
+   "claim_id": "arxiv-1610.02592v3#proposition:14.1.7",
+   "statement": "Shapes with positive imaginary part that solve the consistency equations and the two completeness equations of each boundary torus give a complete hyperbolic metric of finite volume.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-076-141-cusped-three-manifolds.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompleteOfCompletenessEquations.lean:complete_of_completenessEquations"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Complete means a quotient of hyperbolic space by a group of isometries; the theorem of Killing and Hopf is not used.",
+   "lean_updated": "2026-12-27 qou-mt14 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "14.1.8",
+   "name": "Triangulations with edges of valence six",
+   "claim_id": "arxiv-1610.02592v3#proposition:14.1.8",
+   "statement": "If all edges of an oriented ideal triangulation have valence six, regular ideal tetrahedra solve the consistency and the completeness equations.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-076-141-cusped-three-manifolds.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/ValenceSix.lean:valence_six_complete"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "The completeness equations are derived from the critical point of the volume, not from equilateral triangles as in the source.",
+   "lean_updated": "2026-12-27 qou-mt14 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

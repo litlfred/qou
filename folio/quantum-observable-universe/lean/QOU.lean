@@ -1654,6 +1654,7 @@ import MathlibExt.RankMinor
 import MathlibExt.RankTwoCrossing
 import MathlibExt.RationalConvexHull
 import MathlibExt.RationalHomologyDescent
+import MathlibExt.ReebResidue
 import MathlibExt.RationalKIndecomposable
 import MathlibExt.RealRingHom
 import MathlibExt.ReebMachine
@@ -3743,6 +3744,7 @@ import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.JetLevelTrace
 import QOU.LiftingDescent.TransientTraceNotDilog
+import QOU.LiftingDescent.MassNotHolonomyPlusDilog
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
@@ -7651,6 +7653,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.Action
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.AngleFrames
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlas
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasSolves
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCompletenessEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteOfCover
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CoverOfConditions
@@ -7666,6 +7669,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.IsometrySurjective
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.NoShrink
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.PlacedIsIdealTet
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.SimplexIsometry
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.ValenceSix
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.VolumeMaximum
 import QOU.Transcendental.HyperbolicVolume.Angled.NoDevelopment
 import QOU.Transcendental.HyperbolicVolume.Angled.PairingOfEquations
