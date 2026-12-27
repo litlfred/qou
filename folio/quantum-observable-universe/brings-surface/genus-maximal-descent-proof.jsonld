@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of Genus of the one-complex-dimensional descent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent"
+    "papers/quantum-observable-universe/blocks/prop-genus-maximal-descent",
+    "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic",
+    "papers/quantum-observable-universe/blocks/prop-genus-four-large-actions",
+    "papers/quantum-observable-universe/blocks/prop-bring-holomorphic-differentials"
   ],
   "text": "genus-maximal-descent-proof.md",
   "provenance": "authored"
