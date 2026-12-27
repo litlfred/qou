@@ -22,5 +22,3 @@ by the Leibniz rule, the middle law of $M$ and $\sum_i x_i y_i = 0$. Here the ke
 *Item 4.* If $d = 0$ then $r = 0$, and $\mathrm{id} = r \circ \iota = 0$, so $\Omega^1_u(A)$ is a zero object.
 
 Neither a braiding nor exactness of $\otimes$ appears anywhere: the kernel is used only through its universal property and the fact that $\iota$ is a monomorphism. $\blacksquare$
-
-Lean: `QOU.CategoricalConnection.UniversalCalculus.universal_calculus`, assembled from `omegaBimod` (item 1), `isDerivation_d` (item 2), `ι_retraction` (the retraction), `unit_comp_eq_zero`, `lift` and `exists_universal` (item 3) and `d_eq_zero_iff` (item 4).

@@ -16,5 +16,5 @@ Each scaling function counts the number of nucleon pairs the model places at con
 the nuclear ground state. The content is not a magnetic quantum number of the
 $\mathrm{SU}_q(2)$ weight space $V_\lambda$: for a two-row shape $(a,b)$ the number of boxes
 $a+b$ never equals the number of weights $a-b+1$, and for $a+b \geq 3$ the largest content
-$a-1$ exceeds the largest weight $(a-b)/2$, so no box-to-weight assignment realises the older
-reading of this table.
+$a-1$ exceeds the largest weight $(a-b)/2$, so no box-to-weight assignment realises a weight reading of
+this table.

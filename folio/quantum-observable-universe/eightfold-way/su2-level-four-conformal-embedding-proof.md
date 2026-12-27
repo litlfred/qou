@@ -8,4 +8,4 @@ The proof has three parts: why restriction multiplies the level by four, why the
 $$1 + q^2 + q^4 + q^6 + q^8 - 5q^4 = (q^4 - 1)^2 + q^2(q^2 - 1)^2,$$
 and the second square is strictly positive when $q > 1$. So $[5]_q > 5$, and $L_4$ is far from invertible. This argument uses only the order on the ring, not real analysis.
 
-In the Lean, `dynkin_half_and_one` and `dynkin_three_dim` compute the indices, `conformal_iff_level_one` and `central_charge_two` carry out the level-one comparison, and `index_one_never_conformal` excludes index one. `twist_sq_gt_one`, `dim_L4_gt_five` and `no_real_D4_condensation` do the real-$q$ part over any strictly ordered commutative ring. The restriction rule and the criterion that an étale algebra needs a trivial-twist invertible summand are cited, not proved.
+The restriction rule and the criterion that an étale algebra needs a trivial-twist invertible summand are cited, not proved.

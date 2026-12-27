@@ -102,6 +102,10 @@ noncomputable def psiMoment (p : YoungDiagram →₀ ℝ) (l : ℕ) : ℝ :=
 
 /-- **Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`.
 
+The moments are those of `transitionWeight`, Kerov's product formula. That this is the one
+measure solving Biane's equation (1.1) is `equation_iff_eq_transitionMeasure` in
+`BianeConcentration/TransitionMeasureUnique.lean`.
+
 Cited result: arxiv-math-0006111v2#theorem:1 -/
 def BianeTheorem1 : Prop :=
   ∀ (c : ℕ → ℝ) (n : ℕ), (∀ l, 0 < c l) → ∃ K : ℝ, ∀ δ ≥ (0 : ℝ), ∀ q : ℕ, 0 < q → ∀

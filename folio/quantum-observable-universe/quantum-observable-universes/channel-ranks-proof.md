@@ -1,4 +1,4 @@
-One writes $\epsilon$ for $\tau(\epsilon)$ and $w$ for $\tau(\eta)(1)$. The idea is that a nondegenerate form looks like a trace: in a suitable basis it is the sum of the diagonal coordinates. The kernel of such a functional has an obvious basis, and the ranks can be read off.
+We write $\epsilon$ for $\tau(\epsilon)$ and $w$ for $\tau(\eta)(1)$. A nondegenerate form looks like a trace: in a suitable basis it is the sum of the diagonal coordinates. The kernel of such a functional has an explicit basis, and the ranks can be read off.
 
 **Item 1.** Let $b_1, \dots, b_n$ be a basis of $V$, put $\epsilon_{ij} = \epsilon(b_i \otimes b_j)$, and let $w = \sum w_{ij}\, b_i \otimes b_j$. The snake identity, applied to $b_i$, says that $\sum_l w_{ml}\,\epsilon_{li}$ is $1$ for $m = i$ and $0$ otherwise. So the matrices $(w_{ij})$ and $(\epsilon_{ij})$ are inverse to each other. Hence the vectors $b'_j = \sum_k w_{kj}\, b_k$ form a basis of $V$, and
 $$

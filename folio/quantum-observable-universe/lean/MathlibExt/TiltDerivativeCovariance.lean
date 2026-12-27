@@ -37,8 +37,9 @@ could not tell whether the hypothesis was doing any work.
 
 ## Scope
 
-This proves the *reformulation*, not the gap. `M₁ > 0` remains OPEN — nothing here
-bounds `R'(1)` below, and the file makes no claim about the sign.
+This proves the *reformulation* only: nothing here bounds `R'(1)` below, and the file
+makes no claim about the sign. The sign, `M₁ > 0` for every `n ≥ 3`, is proved in
+`BraidKnotOctonion/FirstOddMomentPositive.lean`.
 -/
 
 namespace TiltDerivativeCovariance

@@ -1,11 +1,9 @@
 A nuclear shell at block count $n \in \mathfrak{M} = \{2, 8, 20,
 28, 50, 82, 126\}$ is **saturated** in the QOU framework: the
 algebraic structure of the shell admits no further crossing-energy
-absorption. The proposition names the categorical content of
-saturation directly, replacing matrix-evaluation evidence (Hoefsmit
-seminormal forms at $k = 3, \dots, 10$, blocked at $k \geq 12$ by
-combinatorial growth) with a homological / algebraic-geometry
-statement about a global section.
+absorption. The conjecture states the categorical content of
+saturation directly, as a statement about a global section rather
+than about matrix evaluations.
 
 **Notation**
 

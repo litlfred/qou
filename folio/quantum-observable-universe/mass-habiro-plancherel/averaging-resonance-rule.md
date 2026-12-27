@@ -9,7 +9,7 @@ where the wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ is $1$ when the half-fill 
 
 For the proton typed-$\mathbf{B}_3$ braid the half-fill floor is $4$ and the interface adds $1$, so $k_{\mathrm{res}} = 5$, the rung the proton recipe uses.
 
-What is not established is that this rung is singled out by $\sigma_{\mathrm{avg}}$. "Resonant" has no definition in the corpus, and the two structural claims below are heuristics, not proved:
+What is not established is that this rung is singled out by $\sigma_{\mathrm{avg}}$. "Resonant" is not defined in this paper, and the two structural claims below are heuristics, not proved:
 
 1. **Half-fill cyclicity.** $P_{\mathrm{avg}}$ isolates the half-fill rung in the Markov-trace expansion, and the bar-averaged amplitudes above the floor cancel by the crossing-cyclicity dual.
 2. **Bar-invariant magnitude.** At the selected rung the $P_{\mathrm{avg}}$-fingerprint contributes magnitude $1/2$ to the Markov-trace coefficient.

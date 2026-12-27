@@ -24,7 +24,7 @@ Yet the cohomological constraints annihilate it:
 | Harmonic projection | **Killed** | $\Pi_{\mathrm{harm}} T_{(2,11)} = 0$     |
 | Hodge dual          | **Killed** | $\star[T_{2,11}] = 0$ in $H^*(\Sigma_4)$ |
 
-The bifurcation is severe: the Iwahori--Hecke algebra remains blind to the genus bound, leaving the Chebyshev degree ([genus-filtration ideal](#prop:genus-filtration-ideal)) as the sole polynomial certificate measuring membership within the spectral filter.
+The Iwahori--Hecke algebra is blind to the genus bound, leaving the Chebyshev degree ([genus-filtration ideal](#prop:genus-filtration-ideal)) as the sole polynomial certificate measuring membership within the spectral filter.
 
 ***
 
@@ -79,7 +79,7 @@ $$
   = \mathrm{Aut}(\Sigma_4).
 $$
 
-This acts as a **crystallographic obstruction at the group level**: $11$-fold rotational symmetry is incompatible with the $5$-sheet Bring surface, just as $5$-fold symmetry is incompatible with a lattice ([fivefold symmetry](#rem:fivefold-symmetry)).
+This is a **crystallographic obstruction at the group level**: $11$-fold rotational symmetry is incompatible with the $5$-sheet Bring surface, just as $5$-fold symmetry is incompatible with a lattice ([fivefold symmetry](#rem:fivefold-symmetry)).
 
 | Knot       |       Period      | Embeds in $S_5$? | Genus $\leq 4$? |        Status       |
 | ---------- | :---------------: | :--------------: | :-------------: | :-----------------: |
