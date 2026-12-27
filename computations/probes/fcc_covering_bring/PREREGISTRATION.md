@@ -7,3 +7,5 @@ litlfred's choice, 13:52 UTC: "Work out both". No measured value is used anywher
 3. **Crossings, count.** For FCC balls: lower bound E - (3A + 18); upper bound from the best straight projection to the plane over 2000 random directions. Question: growth of crossings per nucleon. By hand: order A^(4/3), so crossings per nucleon grow like A^(1/3). The data should not contradict this.
 4. **Crossings, first need.** Largest FCC ball for which a search over rotation systems finds genus at most 4. A failure of the search proves nothing.
 5. **Two neutrons.** By hand: two nucleons have one contact, no crossing and no closed walk, so neither construction can separate a neutron pair from a proton-neutron pair unless the bond itself carries labels.
+
+Note added later the same day: "no measured value" above means no nuclear measurement. Tests 1 to 5 use none. `unlike_only.py`, written afterwards and not preregistered, imports today's binding code, whose scale rests on its calibration inputs (particle masses).

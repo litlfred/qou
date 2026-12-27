@@ -1,6 +1,6 @@
 # FCC on a covering of Bring's surface, with a quadratic extension (2026-12-27)
 
-**Scope:** this note, probe scripts, an inventory and one Lean file, `QOU/Nuclear/SixLoopFccCover.lean`. No paper text, number or scorecard row changes. No measured value is used. q is constant.
+**Scope:** this note, probe scripts, an inventory and one Lean file, `QOU/Nuclear/SixLoopFccCover.lean`. No paper text, number or scorecard row changes. No nuclear measurement is used. The MeV figures use today's binding code, whose scale rests on its usual calibration inputs (particle masses). q is constant.
 
 **Owner's words and choices.** 13:47 UTC: *"I didn't want to abandon the fCC. I wanted to combine it"*. Card taps: *"Work out both"* (13:52), *"Covering with quadratic extension"* (14:00), *"Open it, merge when green"* for the Lean file (14:15).
 
