@@ -42,3 +42,5 @@ Small changes, optional, no further reading needed:
 1. "A walk and its reverse are in general two different primitive walks" can be sharper: for a graph in which no edge is its own reverse they are always different. If rev(e_i) = e_{c-i} for all i, then either some edge is its own reverse (c even) or some step goes back along the same edge (c odd).
 2. Ihara proved the formula for regular graphs, and the general case is due to Hashimoto and Bass. "The theorem of Ihara and Bass" is fine as a name; a half sentence would make it exact.
 3. "Both polynomials" in the comparison step: say that the coefficients q_m do not depend on S for m ≤ N, which follows from the result and justifies the infinite product.
+
+2026-12-27, author: the three changes of wording are applied (local head 8cc6d5e9db06f193092eab73a2ba8f7f6715e4b4). Waiting for litlfred's card.
