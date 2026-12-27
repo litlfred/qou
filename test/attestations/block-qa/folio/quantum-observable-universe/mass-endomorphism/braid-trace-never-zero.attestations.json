@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/braid-trace-never-zero",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/braid-trace-never-zero"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "40887fa4a95b",
+          "ts": "7f1eb91c02f1"
+        },
+        "result": "pass",
+        "evidence": "Checked against braidTrace_ne_zero and massClass_ne_zero. Same hypotheses: commutative ring R with q*qi = 1 and (1+q^2)*wi = 1, weights w = (1, q^2), ring hom phi to a characteristic-zero commutative ring with phi q = 1. Same conclusions: the normalised Markov trace of any braid on m+1 strands is not zero, and the mass of any braid class is not zero. The narrative follows the Lean: strandBraid_one (crossing at q = 1 is the swap), hol_one (a word is a permutation of the factors), trace_permOp (the trace counts fixed colourings, the constant one is fixed), then 2^n phi(tr) = N. massClass in Lean carries one more factor [2] per component than the mass in def:mass-identity; both are unit multiples of the trace, which is all the last step uses. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T16:57:53.000Z",
+        "reviewed_sha": "60348f569324ae84f50d056991bdd878d7a7b795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "40887fa4a95b",
+          "ts": "7f1eb91c02f1"
+        },
+        "result": "pass",
+        "evidence": "Checked against braidTrace_ne_zero and massClass_ne_zero. Same hypotheses: commutative ring R with q*qi = 1 and (1+q^2)*wi = 1, weights w = (1, q^2), ring hom phi to a characteristic-zero commutative ring with phi q = 1. Same conclusions: the normalised Markov trace of any braid on m+1 strands is not zero, and the mass of any braid class is not zero. The narrative follows the Lean: strandBraid_one (crossing at q = 1 is the swap), hol_one (a word is a permutation of the factors), trace_permOp (the trace counts fixed colourings, the constant one is fixed), then 2^n phi(tr) = N. massClass in Lean carries one more factor [2] per component than the mass in def:mass-identity; both are unit multiples of the trace, which is all the last step uses. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T16:57:53.000Z",
+        "reviewed_sha": "60348f569324ae84f50d056991bdd878d7a7b795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
