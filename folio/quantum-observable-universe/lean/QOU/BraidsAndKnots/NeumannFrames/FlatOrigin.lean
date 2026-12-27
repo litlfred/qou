@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
 import QOU.BraidsAndKnots.NeumannFrames.Tilt
+import QOU.BraidsAndKnots.NeumannFrames.UnitaryOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.SmulUpper
 
 /-!
@@ -66,5 +67,13 @@ theorem linearFrame_smul (x y : ℝ) {t : ℝ} (ht : 0 < t) {p : Fin 3 → ℝ} 
 theorem linearFrame_origin (x y : ℝ) {t : ℝ} (ht : 0 < t) : linearFrame x y t ht • origin = ![x, y, t] := by
   rw [linearFrame_smul x y ht (by show (0 : ℝ) < 1; exact one_pos)]
   funext i; fin_cases i <;> simp [origin]
+
+theorem isUnitary_flat : IsUnitary flat := by
+  obtain ⟨f0, f1, f2, f3⟩ := flat_entries
+  refine ⟨?_, ?_⟩
+  · rw [f1, f2]; simp; ring
+  · rw [f0, f3]; simp; ring
+
+theorem flat_origin : flat • origin = origin := isUnitary_flat.smul_origin
 
 end QOU.HyperbolicVolume.Neumann
