@@ -13,7 +13,7 @@ all angle structures.
 This is the theorem of Guéritaud and Futer. The proof follows the source: the maximum of the volume is not on the boundary (`pos_of_isBendMax`), and a
 critical point solves the gluing equations. Two steps are proved in another way than in the source: the geometrical lemma, by a recursion with real
 numbers (`fan_bound`), and the closing of the labels after one period (`exists_labels`). That the space is the bundle over the circle with this
-monodromy is not proved here.
+monodromy is proved in `word_bundle`, and that it is the complement of a closed 3-braid with its axis in `word_braid_axis`.
 
 Archimedean step: T3 `word_hyperbolic`
 
