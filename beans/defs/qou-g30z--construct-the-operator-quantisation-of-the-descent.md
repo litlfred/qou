@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T10:22:59Z
+updated_at: 2026-12-27T10:28:11Z
 parent: b9cj
 ---
 
@@ -26,3 +26,14 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-27 10:23Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27: lifts constructed and both readings proved in Lean; waits for the owner card
+
+Branch wip/pentagon-grading, head 01cd322b03, bundle /mnt/project-files/pentagon-grading/branch.bundle; draft /mnt/project-files/pentagon-grading/draft.md. New file MathlibExt/GradedQuantumTorus.lean (any N-graded algebra over a commutative ring; no sorry; axioms propext, Classical.choice, Quot.sound).
+
+- Descent lifts (λ·P from level n, μ·1 at level n+1, P = ℓ∘r): they commute; U V = q V U iff (1 − q)λμ·P = 0, which forces (1 − q)λμ = 0 in B (`scalar_lift`, `scalar_lift_forces`). Both products are descended, so the transient relation is 0 = 0. Refutes the conjecture in that reading for q ≠ 1.
+- Jet-grading lifts (λ·q^deg, μ·m_ω, ω a one-form): U V = q V U exactly, residual 0, both products transient (`volume_lifts`). Derived, not assumed.
+- Not done: the pentagon identity itself on these lifts (needs a completion); the choice of ω.
+- Not yet run: KG check, strangler ratchets, preflight (Lean only so far).
