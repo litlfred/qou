@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.MathlibExt.BraidThreeDimThree.Witness
+import MathlibExt.BraidThreeDimThree.Witness
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 

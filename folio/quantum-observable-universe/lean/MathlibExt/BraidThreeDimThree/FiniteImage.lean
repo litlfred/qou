@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.MathlibExt.BraidThreeDimThree.ReflectionOrbit
+import MathlibExt.BraidThreeDimThree.ReflectionOrbit
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 

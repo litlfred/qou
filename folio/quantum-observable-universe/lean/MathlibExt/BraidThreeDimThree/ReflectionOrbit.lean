@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.MathlibExt.BraidThreeDimThree.IntegerPair
+import MathlibExt.BraidThreeDimThree.IntegerPair
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!

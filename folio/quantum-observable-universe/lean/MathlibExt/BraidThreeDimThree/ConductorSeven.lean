@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import QOU.MathlibExt.BraidThreeDimThree.NormalForm
+import MathlibExt.BraidThreeDimThree.NormalForm
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.Tactic.NormNum.Prime
 
