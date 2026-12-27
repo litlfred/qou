@@ -16,15 +16,18 @@ open QOU.Core.CornerSimplex QOU.Core.StraightPoint QOU.HyperbolicVolume MathlibE
 
 /-- **A straight simplex** is the part of the upper half space in the cone over the vertices, and its barycentric coordinates are unique if the
 vertices are independent. -/
-theorem straightPt_cone {v : Fin 4 → Fin 3 → ℝ} (hr : ∀ q ∈ corner ℝ 3, 0 < rad v q) :
+theorem straightPt_cone (v : Fin 4 → Fin 3 → ℝ) :
     (∀ p : Fin 3 → ℝ, 0 < p 2 → (hermVec p ∈ cone (K := ℝ) (hermVec ∘ v) ↔ p ∈ straightPt v '' corner ℝ 3)) ∧
       (det4 (hermVec ∘ v) ≠ 0 → Set.InjOn (straightPt v) (corner ℝ 3)) := by
+  have hr : ∀ q ∈ corner ℝ 3, 0 ≤ rad v q := fun q hq => by
+    rw [rad_eq]
+    exact Finset.sum_nonneg fun i _ => mul_nonneg (baryCoord_nonneg hq i) (by positivity)
   have hs : ∀ c : Fin 4 → ℝ, ∑ i, c i • hermVec (v i) = (∑ i, c i * (v i 0 ^ 2 + v i 1 ^ 2 + v i 2 ^ 2), ⟨∑ i, c i * v i 0, ∑ i, c i * v i 1⟩, ∑ i, c i) := fun c => by
     simp only [Fin.sum_univ_four, hermVec]
     refine Prod.ext ?_ (Prod.ext (Complex.ext ?_ ?_) ?_) <;> simp
   have hA : ∀ q ∈ corner ℝ 3, ∑ i, baryCoord q i • hermVec (v i) = hermVec (straightPt v q) := fun q hq => by
     rw [hs, sum_baryCoord]
-    have h2 : straightPt v q 2 ^ 2 = rad v q := Real.sq_sqrt (hr q hq).le
+    have h2 : straightPt v q 2 ^ 2 = rad v q := Real.sq_sqrt (hr q hq)
     refine Prod.ext ?_ rfl
     show _ = meanCoord v q 0 ^ 2 + meanCoord v q 1 ^ 2 + straightPt v q 2 ^ 2
     rw [h2, rad]; ring

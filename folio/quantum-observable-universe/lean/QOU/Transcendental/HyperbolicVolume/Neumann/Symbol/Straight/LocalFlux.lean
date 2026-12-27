@@ -46,7 +46,7 @@ theorem LabelSystem.exists_local_flux (L : LabelSystem u A) {W : Set (Fin 3 → 
   -- the integrals over the simplex
   have hi : ∀ F : (Fin 3 → ℝ) → ℂ, -∫ y, (deg Hyperbolic.volForm (hermVec ∘ L.pos ∘ a) (liftH y) : ℂ) * (F (coordPt y) * (coordPt y 2 : ℂ) ^ 3) ∂H3.vol =
       ∫ q in corner ℝ 3, ((fderiv ℝ P q).det : ℂ) * F (P q) := fun F => by
-    rw [integral_det_straightPt hr F, ← (vol_integral_straightPt.2.1 fun p => (deg Hyperbolic.volForm (hermVec ∘ L.pos ∘ a) (hermVec p) : ℂ) * F p).2]
+    rw [(integral_det_straightPt (fun q hq => hr q hq.1) F).2, ← (vol_integral_straightPt.2.1 fun p => (deg Hyperbolic.volForm (hermVec ∘ L.pos ∘ a) (hermVec p) : ℂ) * F p).2]
     simp only [vol_integral_straightPt.1, mul_assoc]
   have hdet : ContinuousOn (fun q => ((fderiv ℝ P q).det : ℂ)) (corner ℝ 3) := by
     have c1 : ContinuousOn (fderiv ℝ P) (corner ℝ 3) := (hP2.continuousOn_fderiv_of_isOpen hVo (by norm_num)).mono hr

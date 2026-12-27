@@ -21,8 +21,8 @@ theorem vol_integral_straightPt : (∀ y : H3, hermVec (coordPt y) = liftH y) �
     (∀ F : (Fin 3 → ℝ) → ℂ, (Integrable (fun y => F (coordPt y) * (coordPt y 2 : ℂ) ^ 3) H3.vol ↔ IntegrableOn F upperHalfSpace) ∧
       ∫ y, F (coordPt y) * (coordPt y 2 : ℂ) ^ 3 ∂H3.vol = ∫ p in upperHalfSpace, F p) ∧
     ∀ {u : (Fin 3 → ℝ) → SL2C} {v : Fin 4 → Fin 3 → ℝ} {β : (Fin 3 → ℝ) → SL2C} {U : Set (Fin 3 → ℝ)} {κ : (Fin 3 → ℝ) → ℂ},
-      (∀ q ∈ corner ℝ 3, 0 < rad v q) → IsSheet u U β → (∀ q ∈ corner ℝ 3, straightPt v q ∈ U) →
-      (∀ q ∈ corner ℝ 3, κ (straightPt v q) = density β (straightPt v q)) →
+      (∀ q ∈ corner ℝ 3 \ {0}, 0 < rad v q) → IsSheet u U β → (∀ q ∈ corner ℝ 3 \ {0}, straightPt v q ∈ U) →
+      (∀ q ∈ corner ℝ 3 \ {0}, κ (straightPt v q) = density β (straightPt v q)) →
       ∫ q in corner ℝ 3, density (fun q => β (straightPt v q)) q =
         -∫ y, (deg Hyperbolic.volForm (hermVec ∘ v) (liftH y) : ℂ) * (κ (coordPt y) * (coordPt y 2 : ℂ) ^ 3) ∂H3.vol := by
   have h1 : ∀ y : H3, hermVec (coordPt y) = liftH y := fun y => by

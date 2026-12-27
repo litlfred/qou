@@ -50,7 +50,7 @@ theorem LabelSystem.exists_local (L : LabelSystem u A) {W : Set (Fin 3 → ℝ)}
     rw [hp.nbhd]
     exact (hU _ (s3 (ha _).2.1) _ hp.good).2 (h r hr).2
   · have h := h3 (L.pos ∘ a) fun j => (ha j).2.1
-    rw [← vol_integral_straightPt.2.2 (fun q hq => (h q hq).1) hs (fun q hq => (h q hq).2) fun q hq => hκ U β hUW hs _ (h q hq).2]
+    rw [← vol_integral_straightPt.2.2 (fun q hq => (h q hq.1).1) hs (fun q hq => (h q hq.1).2) fun q hq => hκ U β hUW hs _ (h q hq.1).2]
     exact L.local_formula hs (fun q hq => (h q hq).1) (fun q hq => (h q hq).2)
       (fun i q hq => by rw [(ha i).1.nbhd]; exact (hU _ (s3 (ha i).2.1) _ (ha i).1.good).2 (h q hq).2)
       fun i j hij => hc _ _ fun e => hij.ne (hinj e)
