@@ -56,3 +56,8 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-27: #20275, #20308, #20312 and #20325 merged. The uniqueness part is on main on the level of Lie algebras for all four spaces. Theorem 1 is not proved. Lemma 5.1 is started on branch claude/project-thread-e5cdx0-nk9 (ThreeSymmetricIsotropy.lean, ThreeSymmetricSubalgebra.lean).
 
 2026-12-27 (2): first part of Lemma 5.1 is PR #20585. Branch claude/project-thread-e5cdx0-nk10 has the possible isotropy algebras (ThreeSymmetricSu3List.lean) and the Einstein property with "no invariant closed one-form" (ThreeSymmetricClosedForm, Ricci, Einstein). Open: the list of pairs (g, h); the manifold part.
+
+2026-12-27 (3): the second part of Lemma 5.1 is in PR #20585 too. For isotropy T2, U(2), SU(3) the Lie algebra is unique (ThreeSymmetricRankTwo). Next cases, from a Groebner basis computation (not a proof yet), with bracket [x,y]_m = J P(x,y) + (S x y - S y x)/2 and S : m -> su(3) equivariant:
+- h = standard su(2): the Jacobi identity forces a^2 + 4 b^2 + 4 = 0 for two real parameters of S, so no such pair exists.
+- h = so(3): a family with two free real parameters; expected reading: the choice of complement m in so(3) + so(3) + so(3).
+- h = u(1) and h = 0: not computed.
