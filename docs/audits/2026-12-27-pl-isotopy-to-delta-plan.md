@@ -45,3 +45,16 @@ points), and by 3a `polyOf (V t i)` traces `H_t` of component `i`, so it is simp
 are disjoint (`H_t` is a homeomorphism): `Realizes (V t) (H_t L)`. Then `deltaEquiv_of_preconnected`
 on the strip. Points to check: coincident refined vertices (a bend point on an original vertex), and
 `Polygon.IsSimple` for a polygon with collinear consecutive vertices.
+
+## Progress, 2026-12-27 20:05Z
+
+- Step 3b(i): `BraidKnotOctonion/PLImageStraight.lean` (`isSimple_image_of_edge`, `imageStraight`).
+- Step 3b(ii): `QOU/Transcendental/BraidKnotOctonion/PLStripDeltaEquiv.lean`
+  (`deltaEquiv_imageStraight_of_preconnected`).
+
+Step 3c, next: the refined vertex lists. Fix the combinatorics on the strip (which edge each refined
+vertex lies on, and its slot), and set `W t j = lineMap (v i) (v (next i)) (s_j t)` with the `s_j`
+affine in `t`, in `[0, 1]` and strictly increasing within an edge. Needed lemma, generic and reusable:
+*a polygon whose vertices are increasing parameter points along a simple polygon, containing all its
+vertices, is simple with the same carrier* (the multi-point form of `isSimple_subdivideLast` /
+`insertCollinear`). Then `g t = H_t`, and the edge condition is step 3a on each refined edge.
