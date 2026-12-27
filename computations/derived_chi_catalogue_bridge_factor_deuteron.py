@@ -325,6 +325,10 @@ def cross_validate_omega(
 
 
 def main() -> int:
+    # The witness records mp.dps as its compute precision; pin it so the
+    # record matches the package default rather than mpmath's 15 (qou-gjkv).
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps()
     t0 = time.monotonic()
     wb = WitnessBuilder(
         "derived-chi-catalogue-bridge-factor-omega",
