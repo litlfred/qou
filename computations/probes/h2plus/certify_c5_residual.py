@@ -39,6 +39,7 @@ from certified_ritz import matrices, xi_moment, eta_moment  # noqa: E402
 import certified_separated as CS  # noqa: E402
 import certified_logint as LI  # noqa: E402
 import certified_exponent as AD  # noqa: E402  (exponent(R) only)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 
 def pmul(P, Q):
@@ -189,8 +190,8 @@ def _write_witness(rows, duration_ms):
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
     (HERE / "h2plus-certified-c5-residual.witness.json").write_text(
         json.dumps(q0_stamped(out, "independent",
-            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+            reason="reads no value of q0: exact rational H2+ C5.1 residual bound in atomic units"), indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":
@@ -203,15 +204,15 @@ if __name__ == "__main__":
         dt_ms = int(1000 * (time.time() - t0))
         cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
         cache[str(idx)] = {"row": row, "durationMs": dt_ms}
-        cache_path.write_text(json.dumps(cache, indent=2) + "\n")
-        print(json.dumps(row, indent=1), dt_ms / 1000.0)
+        cache_path.write_text(json.dumps(cache, indent=2, default=_mpf_strict_json_default) + "\n")
+        print(json.dumps(row, indent=1, default=_mpf_strict_json_default), dt_ms / 1000.0)
     elif len(sys.argv) == 3 and sys.argv[1] == "--assemble":
         cache = json.loads(Path(sys.argv[2]).read_text())
         rows = [cache[str(i)]["row"] for i in range(len(POINTS))]
         total_ms = sum(cache[str(i)]["durationMs"] for i in range(len(POINTS)))
         _write_witness(rows, total_ms)
     elif len(sys.argv) > 1:
-        print(json.dumps(certify(sys.argv[1], beta=sys.argv[2]), indent=1), time.time() - t0)
+        print(json.dumps(certify(sys.argv[1], beta=sys.argv[2]), indent=1, default=_mpf_strict_json_default), time.time() - t0)
     else:
         rows = [certify(R, beta=b) for R, b in POINTS]
         _write_witness(rows, int(1000 * (time.time() - t0)))

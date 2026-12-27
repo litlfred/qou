@@ -41,7 +41,7 @@ supplies no k≥4 values).
 Exploratory probe — audit-only witness, NOT wired into production.
 
 Ref: prop:alpha-k-derivation-procedure
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: docs/audits/2026-06-09-binding-canonical-default-depth-stratified.md
 """
 
