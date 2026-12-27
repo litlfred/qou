@@ -65,3 +65,6 @@ Stage "PL isotopy => Delta" started. Plan in docs/audits/2026-12-27-pl-isotopy-t
 
 ## 2026-12-27 18:40Z step 2a (thread "Drain stability beans, slice 2 of 5")
 BraidKnotOctonion/PLCrossTimes.lean: crossTimes, lt_iff_of_avoid, ne_of_avoid (lines keep their order between crossing times), sorry-free, PR #20817 (2986ab28ab). Next, step 2b: extract the bend lines u t + v s = r from the halfspaces of the IsPL pieces of the edge track (non-vertical: m = -u/v, c = r/v; vertical ones add critical times), and show the slice is affine between consecutive lines on a strip.
+
+## 2026-12-27 18:50Z step 2b (thread "Drain stability beans, slice 2 of 5")
+BraidKnotOctonion/PLBendLines.lean: IsPL.exists_bendLines (finitely many bend lines; f affine on each open slice segment no bend point crosses), sorry-free, PR #20817 (211b6257de). Step 2 done modulo vertical lines adding critical times (trivial). Next: step 3, open strips via deltaEquiv_of_preconnected; needs the slice polygon to realise H_t(L) (continuity of track at the bend points).
