@@ -7,7 +7,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-10-13T00:00:00Z
-updated_at: 2026-12-27T06:26:17Z
+updated_at: 2026-12-27T06:41:04Z
 parent: qou-v2om
 ---
 
@@ -80,3 +80,13 @@ This bean's own note says its numbers sit on the pre-2026-11-15 interface letter
 
 ## 2026-12-27 06:28Z claimed
 Claimed by 'Derive shell closures and magic numbers': exact characters on V(2)³, and the bound or a counterexample in Lean.
+
+
+
+## 2026-12-27 06:41Z the bound is false (checked exactly)
+In rational arithmetic every shape has a nonzero character: 11 of 11 for ²H (bound 6), and 30 of 30 for ³H (bound 9) and for ³He (bound 8). For ⁴He at least 40 of 77 (bound 11), from q = 1 alone.
+In Lean: at q = 1 the word is a permutation with cycles 3,…,3,2,1, and 18, 18 and 40 characters survive for ³H, ³He and ⁴He. For ²H the count at q = 1 is exactly 6, and the seventh shape comes from the reflection representation at q = 2. Two standard facts are used and not proved: that Hecke characters specialise to those of the symmetric group, and the Murnaghan–Nakayama rule.
+The bond choice does not change the verdict: V(2)³ is the identity at q = 1, and the counts there are 10, 26, 26 and 65, still above the bounds. The V(2)³ word was not evaluated away from q = 1.
+Hooks alone cannot survive: that needs one cycle through all strands, and each nucleon core (σ₀σ₁⁻¹)³ is trivial at q = 1.
+The paper dropped the claim on 2026-12-15 (prop:atom-braid-word-commutative), so no text changes. Close when the PR merges; one owner card covers six proofs.
+Leftovers, not touched: computations/atom_braid_active_partitions.py still tests the dropped claim with a float threshold and could go to fsh-guts, and the block's Lean file still carries lp_channel_reduction_verified.
