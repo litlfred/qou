@@ -237,6 +237,38 @@
         "reviewed_at": "2026-12-08T00:27:47.760Z",
         "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
         "evidence": "Sibling fluid-dynamics/core-levi-form.lean core_levi_form: hyps 'ξ ⬝ᵥ ξ = 1', 'ξ ⬝ᵥ v = 0', 'ξ ⬝ᵥ w = 0'; conclusion (a) 'f * (C ⬝ᵥ (v ⨯₃ w)) = (f * leviScalar ξ C) * (ξ ⬝ᵥ (v ⨯₃ w))' and (b) '(f • ξ) ⬝ᵥ (f • C + g ⨯₃ ξ) = f ^ 2 * leviScalar ξ C', exactly the .md (a),(b) over a CommRing. Proof via Binet-Cauchy (cross_dot_cross) as the narrative says. Differential-form identities are in a Remark explicitly marked 'inputs here, not proved'. No sorry/axiom; lean-verify exit 0. (Note: QOU/FluidDynamics/core_levi_form.lean is a docs-only stub; the sibling carries the declaration.)"
+      },
+      {
+        "field_hash": {
+          "md": "2f7688d3b6da",
+          "ts": "5b2b13ff3b36",
+          "lean": "b8bd09c8acee",
+          "lean_statement": "51d5f051c31b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b94ac4788fbfde802cc46600751f33c0e321add",
+        "evidence": "(a), (b): core_levi_form, unchanged. (c) dform_eq_curl with dform defined by Koszul's formula and the bracket as on the page; (d) wedge_dform with the cyclic three-term wedge; (e) curl_smul; all over a commutative ring with three derivations. The bullets on the kernel are wedge_dform_smul, dform_smul_plane (unit field, V and W orthogonal to it) and dot_curl_smul. The page proofs use the product rule and the same expansions."
+      },
+      {
+        "field_hash": {
+          "md": "4856121563a6",
+          "ts": "5b2b13ff3b36",
+          "lean": "b8bd09c8acee",
+          "lean_statement": "51d5f051c31b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0869fa9953f6a6a87c4960152d528184d7b811b",
+        "evidence": "(a), (b): core_levi_form. (c) dform_eq_curl, (d) wedge_dform, (e) curl_smul, over a commutative ring with three derivations; the bullets on the kernel are wedge_dform_smul, dform_smul_plane and dot_curl_smul. Only a sign remark in the proof of (c) changed since the last review."
       }
     ],
     "proof-rater-strategy-clarity": [

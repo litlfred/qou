@@ -5,8 +5,6 @@ import QOU.BringsSurface.DominationTowers
 import QOU.BringsSurface.DominationSqueeze
 import QOU.BringsSurface.TwoFiltrationBridgeGeneral
 import QOU.BringsSurface.TwoFiltrationBridgeSmallCases
-import QOU.BringsSurface.JointGaloisBraidFigure8
-import QOU.BringsSurface.JointGaloisBraidDischarged
 import QOU.BringsSurface.AdelicSubstrate
 import QOU.BringsSurface.MotivicSubstrate
 -- `MotivicSubstrateTrivial` deliberately NOT aggregated here:

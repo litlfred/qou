@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Per-partition contributions $1/\\dim_q(\\lambda)$ to the $n = 3$ inverse-dimension sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-partition-sum-proton-residual"
+    "papers/quantum-observable-universe/blocks/prop-h3-frobenius-casimir-markov-trace"
   ],
   "tags": [
     "extracted-table"

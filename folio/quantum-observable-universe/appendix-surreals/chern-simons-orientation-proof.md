@@ -1,0 +1,15 @@
+The idea is that a frame field can be moved by an isometry of $\mathbb{H}^3$. An isometry that keeps the orientation changes nothing in the complex volume. A reflection conjugates it.
+
+**The reflection.** Let $\rho(x, y, t) = (x, -y, t)$ on the upper half-space. For $g \in \mathrm{SL}(2, \mathbb{C})$ and $p \in \mathbb{H}^3$ we have $\rho(g p) = \bar g\, \rho(p)$. This is clear for $p = (0, 0, 1)$ from the formula for $g p$ in the entries of $g$, and every point is $k (0,0,1)$ for some $k$. So $\rho$ induces an isometry $\mathbb{H}^3/\Gamma \to \mathbb{H}^3/\bar\Gamma$ that reverses the orientation.
+
+**The frame field.** A frame at a point is an element of $\mathrm{SL}(2, \mathbb{C})$ up to sign. If $s$ is a special singular frame field for $\Gamma$, let $s'(p) = \overline{s(\rho(p))}$. This is the image of the frame of $s$ under $\rho$, with the sign of the third vector changed to make the frame positively oriented again. The conditions on $s$ go over to $s'$. The first vector is still tangent to the image of the link. Near the link the frame of $s$ turns once around it in the positive direction. The reflection reverses the direction of the turn, and it also reverses the orientation of the transverse disc, so the frame of $s'$ turns once in the positive direction. In a cusp a linear frame goes to a linear frame.
+
+**The two terms of the complex volume.** The complex volume is
+$$
+  V = \int_{\mathbb{H}^3/\Gamma} i\, s^*(h \wedge e \wedge f) \;-\; \frac{\pi}{2} \sum_j (\text{length} + i \cdot \text{torsion})_j ,
+$$
+where $h, e, f$ are the entries of $s^{-1} ds$, and the sum is over the curves of the link. The forms for $s'$ are the complex conjugates of the forms for $s$, pulled back by $\rho$. The map $\rho$ reverses the orientation, so the integral of $h \wedge e \wedge f$ becomes minus its conjugate. The factor $i$ also changes its sign under conjugation. Thus the first term becomes its conjugate. The length plus $i$ times the torsion of a curve is an integral of $2h$ along the curve, so it becomes its conjugate too. This gives $V' = \overline{V}$.
+
+**The translation.** For $g \in \mathrm{SL}(2, \mathbb{C})$ let $s'(p) = g\, s(g^{-1} p)$. This is a special singular frame field for $g \Gamma g^{-1}$. The form $s^{-1} ds$ is invariant under left multiplication by a constant, and $p \mapsto g^{-1} p$ keeps the hyperbolic volume and the orientation. So both terms stay the same, and item 1 is proved.
+
+**Items 2 and 3.** Let $M = \mathbb{H}^3/\Gamma$ and $M' = \mathbb{H}^3/\Gamma'$. An isometry that reverses the orientation lifts to the composition of $\rho$ with an element $g$ of $\mathrm{SL}(2, \mathbb{C})$, so $\Gamma = g\, \overline{\Gamma'}\, g^{-1}$ for lifts of the groups to $\mathrm{SL}(2, \mathbb{C})$. By item 1 each value $y$ of the invariant for $\Gamma'$ gives the value $-y$ for $\Gamma$. Meyerhoff proved that two values for the same group differ by a multiple of $\pi^2$ if the volume is finite \cite{meyerhoff1986}; this is also proved in Lean. Hence $\mathrm{CS}(M) + \mathrm{CS}(M') = 0$ modulo $\pi^2$. Item 3 is the case $M' = M$. $\qquad \blacksquare$

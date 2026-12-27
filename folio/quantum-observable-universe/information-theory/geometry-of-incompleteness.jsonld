@@ -15,7 +15,8 @@
   "title": "The geometry of incompleteness: inaccessible degree-0 data exist",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-computational-boundary",
-    "papers/quantum-observable-universe/blocks/def-information-bandwidth"
+    "papers/quantum-observable-universe/blocks/def-information-bandwidth",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part"
   ],
   "tags": [
     "incompleteness",

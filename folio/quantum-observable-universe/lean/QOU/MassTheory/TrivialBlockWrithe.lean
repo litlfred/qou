@@ -39,9 +39,8 @@ Base ring (§7c): generic `[DivisionRing R]` — the identities are pure algebra
 eigenvalue is a unit).
 
 This file is **sorry-free** and self-contained: it imports only Mathlib and
-depends on no QOU block. The route it prunes is scoped against
-`conj:complex-mass-constituent-functional`, which is **not yet on `main`** (open
-draft PR #4584) — that is a forward reference for the reader, not a dependency.
+depends on no QOU block. The route it prunes, quark masses as projections of one
+functional onto Hecke blocks, is not a claim of the paper.
 
 -- Ref: [leitner2026] docs/audits/2026-08-02-charm-mass-frobenius-block-projection-negative.md
 -/

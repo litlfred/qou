@@ -1,0 +1,7 @@
+check A=4 r=.736 n=4 V=8 (want -7.5919) E/K=-7.6926 steps 50 [2s]
+check A=5 r=1 n=3 V=8 (want -11.5730) E/K=-11.5730 steps 35 [8s]
+check A=4 r=0 n=4 V=8 (want -3.5648) E/K=-20.2872 steps 75 [10s]
+A=4 B4 n=4 V=9 E/K=-11.4653 steps 80 [13s]
+A=4 B4 n=4 V=10 E/K=-13.0746 steps 80 [16s]
+A=4 B4 n=4 V=12 E/K=-19.2309 steps 80 [18s]
+A=5 B4 n=4 V=8 E/K=-1.6929 steps 80 [417s]
