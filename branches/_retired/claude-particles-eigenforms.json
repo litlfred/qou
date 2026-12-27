@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-particles-eigenforms",
+  "branch": "claude/particles-eigenforms",
+  "pr": 20562,
+  "prClosedAt": "2026-12-27T11:39:32Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:13:14Z",
+    "commit": "3c4ff6307a3584724d8a2efa4c4f5dd0b436e47f",
+    "base": "bc32d1c2065e9b16a5f632e471bc698099817256",
+    "builder": "agent"
+  }
+}
