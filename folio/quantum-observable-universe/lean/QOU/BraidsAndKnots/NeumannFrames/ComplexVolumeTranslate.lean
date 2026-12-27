@@ -1,6 +1,6 @@
 import QOU.BraidsAndKnots.NeumannFrames.FrameFieldTranslate
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DomainTranslate
-import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DensityTranslate
 
 /-!
 # The complex volume for a conjugate group
@@ -30,21 +30,10 @@ theorem FrameField.IsDensity.translate {S : FrameField Γ} {κ : (Fin 3 → ℝ)
       show g * S.s (g⁻¹ • g⁻¹⁻¹ • q) = _
       rw [inv_inv, inv_smul_smul]
     rwa [e, inv_mul_cancel_left] at this
-  obtain ⟨L, hL, hdet⟩ := hasFDerivAt_poincareExt g⁻¹ p hp.1
-  have hφ : HasFDerivAt (fun q => g⁻¹ • q) L p := hL.congr_of_eventuallyEq (by
-    filter_upwards [isOpen_upperHalfSpace.mem_nhds hp.1] with q hq using mobiusSMul_of_mem hq)
-  have h' := density_of_comp (β := β) (β' := fun q => g⁻¹ * β (g⁻¹⁻¹ • q)) g⁻¹ hφ
-    (fun i j => ((hβ.translate g⁻¹ i j).contDiffAt (hV.mem_nhds hm)).differentiableAt (by simp))
-    (fun i j => ((hβ i j).contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)) (.of_forall fun q => by
-      show g⁻¹ * β (g⁻¹⁻¹ • g⁻¹ • q) = _
-      rw [inv_inv, smul_inv_smul])
-  have hdet' : (L.det : ℂ) * (p 2 : ℂ) ^ 3 = ((g⁻¹ • p) 2 : ℂ) ^ 3 := by
-    have : (g⁻¹ • p) 2 = _ := congrFun (mobiusSMul_of_mem (g := g⁻¹) hp.1) 2
-    rw [this]; exact_mod_cast hdet
-  have h0 : (p 2 : ℂ) ≠ 0 := by exact_mod_cast (show 0 < p 2 from hp.1).ne'
   show κ (g⁻¹ • p) * ((g⁻¹ • p) 2 : ℂ) ^ 3 / (p 2 : ℂ) ^ 3 = _
-  rw [h', ← h, ← hdet']
-  field_simp
+  rw [h]
+  exact density_translate g hp.1 (fun i j => ((hβ.translate g⁻¹ i j).contDiffAt (hV.mem_nhds hm)).differentiableAt (by simp))
+    (fun i j => ((hβ i j).contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp))
 
 /-- **The complex volume is the same for a conjugate group.** It holds for every subgroup of `SL(2, ℂ)`. -/
 theorem IsComplexVolume.translate {V : ℂ} (h : IsComplexVolume Γ V) (g : SL2C) : IsComplexVolume (conjGroup g Γ) V := by

@@ -8522,6 +8522,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.NotSameFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.OfChernSimonsPart
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DensityMirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DensityTranslate
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DerivCombination
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DerivStar
 import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DomainMirror

@@ -17,8 +17,8 @@ The modules below `Orientation/` each hold one analytic step. The algebra is in 
    Chern–Simons invariant changes its sign (`IsChernSimons.mirror`).
 5. `ClosedCurveTranslate`, `FrameFieldTranslate`: the translate of a special singular frame field, for the group `g Γ g⁻¹`
    (`FrameField.exists_translate`), with `deriv_combination`.
-6. `ComplexVolumeTranslate`: the complex volume is the same for `g Γ g⁻¹` (`IsComplexVolume.translate`), with `setIntegral_hypVolume` and
-   `setIntegral_translate`.
+6. `ComplexVolumeTranslate`: the complex volume is the same for `g Γ g⁻¹` (`IsComplexVolume.translate`), with `density_translate`,
+   `setIntegral_hypVolume` and `setIntegral_translate`.
 7. `IsChernSimons.exists_add_eq`: an isometry that reverses the orientation. `IsChernSimons.amphichiral` below: an isometry to itself.
 
 Steps 1 to 6 hold for every subgroup. Step 7 uses the theorem of Meyerhoff that the invariant is well defined modulo `π²`
