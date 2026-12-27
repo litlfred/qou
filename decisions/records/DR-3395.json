@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3395",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The pull request with the Lean proof of Theorem 3.3.5 of Ramis, Sauloy and Zhang is opened, and merged when its checks pass.",
+  "decides": "Open and merge the proof of Ramis, Sauloy and Zhang's Theorem 3.3.5?",
+  "statement": "Open one pull request with 32 small new Lean files and three claim records, and merge it when the checks pass. No paper text changes.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Keep it saved",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L33",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgC1pBopdDMiUWeuRg1wtxqj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-bg33"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The pull request with the Lean proof of Theorem 3.3.5 of Ramis, Sauloy and Zhang is opened, and merged when its checks pass.",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L33",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
