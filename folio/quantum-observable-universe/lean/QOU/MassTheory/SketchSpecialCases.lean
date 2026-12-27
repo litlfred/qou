@@ -121,7 +121,7 @@ theorem qInt_le {q : ℝˣ} (hq : 1 ≤ (q : ℝ)) (k : ℕ) :
         sum_le_sum fun i hi => qInt_term_le hq k i (mem_range.mp hi)
     _ = k * (q : ℝ) ^ ((k : ℤ) - 1) := by simp
 
-/-! ### `prf:bar-involution-invariance-sketch` (negative half)
+/-! ### One generator is not bar-fixed (the general case is `prop:bar-fixed-normal-forms`)
 
 In any algebra over a commutative ring, with `q` a unit, an element `T` with
 `T² = (q - q⁻¹) T + 1` is invertible with inverse `T - (q - q⁻¹)`, and when the
