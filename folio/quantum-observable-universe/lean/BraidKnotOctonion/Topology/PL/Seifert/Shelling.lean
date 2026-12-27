@@ -280,85 +280,89 @@ lemma Conn.exists_adj (h : Conn tri X) {C : Finset T} (hC : C ⊆ X) (h0 : C.Non
   exact h1 (h.2 C hC h0 fun u hu v hv huv => by_contra fun hvC => hcon u hu v hv hvC huv)
 
 include hinj hcoh in
+/-- **When a triangle at the boundary separates the set**, each part of the rest contains a triangle at the boundary that does not. -/
+theorem exists_erase_of_part (h : Conn tri X) : ∀ n : ℕ, ∀ t ∈ X, Free tri X t → ∀ C ⊆ X, t ∉ C → C.Nonempty →
+    (∀ u ∈ C, ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ C) → C ≠ X.erase t → C.card = n →
+    ∃ t ∈ C, Free tri X t ∧ Conn tri (X.erase t) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  rintro t ht ⟨a, b, c, hT, hbc⟩ C hC htC hC0 hcl hne hn
+  -- the rest
+  set C' := (X.erase t) \ C with hC'
+  have hC's : C' ⊆ X := sdiff_subset.trans (erase_subset _ _)
+  have htC' : t ∉ C' := fun h => (mem_erase.1 (mem_sdiff.1 h).1).1 rfl
+  have hC'0 : C'.Nonempty := by
+    rw [hC', sdiff_nonempty]
+    exact fun h => hne (Subset.antisymm (fun x hx => mem_erase.2 ⟨fun e => htC (e ▸ hx), hC hx⟩) h)
+  have hcl' : ∀ u ∈ C', ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ C' := fun u hu v hv hvt huv => by
+    refine mem_sdiff.2 ⟨mem_erase.2 ⟨hvt, hv⟩, fun hvC => (mem_sdiff.1 hu).2 ?_⟩
+    exact hcl v hvC u (hC's hu) (fun e => htC' (e ▸ hu)) huv.symm
+  -- both parts are next to `t`, through the edges `ab` and `ca`
+  have side : ∀ D ⊆ X, t ∉ D → D.Nonempty → (∀ u ∈ D, ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ D) →
+      (b, a) ∈ dirs tri D ∨ (a, c) ∈ dirs tri D := by
+    intro D hD htD hD0 hDc
+    obtain ⟨u, hu, v, hv, hvD, huv⟩ := h.exists_adj hD hD0 (fun e => htD (e ▸ ht))
+    obtain rfl : v = t := by_contra fun hvt => hvD (hDc u hu v hv hvt huv)
+    obtain ⟨p, r, s, x, h3, h4⟩ := adj_iff.1 huv
+    rcases hT.cases h4 with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩
+    · exact Or.inl (h3.edge hu)
+    · exact absurd (h3.edge (hD hu)) hbc
+    · exact Or.inr (h3.edge hu)
+  have dis : ∀ {x y : V}, (x, y) ∈ dirs tri C → (x, y) ∉ dirs tri C' := fun h3 h4 => by
+    obtain ⟨u, hu, z, h5⟩ := exists_is h3
+    obtain ⟨u', hu', z', h6⟩ := exists_is h4
+    exact (mem_sdiff.1 hu').2 ((h5.unique hcoh h6).1 ▸ hu)
+  have hu : ∃ u ∈ C, ∃ x y z, Is tri u x y z ∧ (y, x) ∉ dirs tri X := by
+    have ar := exists_bd_around hinj hcoh C htC hT hcl
+    rcases side C hC htC hC0 hcl with h3 | h3 <;> rcases side C' hC's htC' hC'0 hcl' with h4 | h4
+    · exact absurd h4 (dis h3)
+    · exact ar.1 h3 fun h5 => dis h5 h4
+    · exact ar.2 h3 fun h5 => dis h5 h4
+    · exact absurd h4 (dis h3)
+  obtain ⟨u, hu, x, y, z, h3, h4⟩ := hu
+  have htu : t ≠ u := fun e => htC (e ▸ hu)
+  by_cases hcu : Conn tri (X.erase u)
+  · exact ⟨u, hu, free_of h3 h4, hcu⟩
+  have hte : t ∈ X.erase u := mem_erase.2 ⟨htu, ht⟩
+  -- a part of the rest that does not contain `t`
+  obtain ⟨D, hD, htD, hD0, hDc⟩ : ∃ D ⊆ X.erase u, t ∉ D ∧ D.Nonempty ∧
+      ∀ p ∈ D, ∀ r ∈ X.erase u, Adj tri p r → r ∈ D := by
+    unfold Conn at hcu
+    push_neg at hcu
+    obtain ⟨D, hD, hD0, hDc, hDne⟩ := hcu ⟨t, hte⟩
+    by_cases htD : t ∈ D
+    · refine ⟨X.erase u \ D, sdiff_subset, fun h => (mem_sdiff.1 h).2 htD, ?_, fun p hp r hr hpr => ?_⟩
+      · rw [sdiff_nonempty]; exact fun h => hDne (Subset.antisymm hD h)
+      · exact mem_sdiff.2 ⟨hr, fun hrD => (mem_sdiff.1 hp).2 (hDc r hrD p (mem_sdiff.1 hp).1 hpr.symm)⟩
+    · exact ⟨D, hD, htD, hD0, hDc⟩
+  have hDC : D ⊆ C.erase u := by
+    have h5 : D ∩ C' = ∅ := by
+      by_contra hne'
+      have hne' := nonempty_iff_ne_empty.2 hne'
+      have := h.2 (D ∩ C') (inter_subset_right.trans hC's) hne' fun p hp r hr hpr => by
+        have hp' := mem_inter.1 hp
+        have hru : r ≠ u := by
+          rintro rfl
+          exact (mem_sdiff.1 (hcl' p hp'.2 r hr htu.symm hpr)).2 hu
+        have hrD := hDc p hp'.1 r (mem_erase.2 ⟨hru, hr⟩) hpr
+        exact mem_inter.2 ⟨hrD, hcl' p hp'.2 r hr (fun e => htD (e ▸ hrD)) hpr⟩
+      exact htD (mem_inter.1 (this ▸ ht)).1
+    intro p hp
+    have hp' := mem_erase.1 (hD hp)
+    refine mem_erase.2 ⟨hp'.1, by_contra fun hpC => ?_⟩
+    have : p ∈ D ∩ C' := mem_inter.2 ⟨hp, mem_sdiff.2 ⟨mem_erase.2 ⟨fun e => htD (e ▸ hp), hp'.2⟩, hpC⟩⟩
+    rw [h5] at this; exact notMem_empty _ this
+  have hcard : D.card < n := hn ▸ (card_le_card hDC).trans_lt (card_erase_lt_of_mem hu)
+  obtain ⟨w, hw, g⟩ := ih D.card hcard u (hC hu) (free_of h3 h4) D (hD.trans (erase_subset _ _))
+    (fun h => (mem_erase.1 (hD h)).1 rfl) hD0 (fun p hp r hr hru => hDc p hp r (mem_erase.2 ⟨hru, hr⟩))
+    (fun e => htD (e ▸ hte)) rfl
+  exact ⟨w, (mem_erase.1 (hDC hw)).2, g⟩
+
+include hinj hcoh in
 /-- **A triangle at the boundary can be removed**, so that the rest stays connected. -/
 theorem exists_erase (h : Conn tri X) (h2 : 2 ≤ X.card) (hX : ∃ t ∈ X, Free tri X t) :
     ∃ t ∈ X, Free tri X t ∧ Conn tri (X.erase t) := by
-  have main : ∀ n : ℕ, ∀ t ∈ X, Free tri X t → ∀ C ⊆ X, t ∉ C → C.Nonempty →
-      (∀ u ∈ C, ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ C) → C ≠ X.erase t → C.card = n →
-      ∃ t ∈ X, Free tri X t ∧ Conn tri (X.erase t) := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-    rintro t ht ⟨a, b, c, hT, hbc⟩ C hC htC hC0 hcl hne hn
-    -- the rest
-    set C' := (X.erase t) \ C with hC'
-    have hC's : C' ⊆ X := sdiff_subset.trans (erase_subset _ _)
-    have htC' : t ∉ C' := fun h => (mem_erase.1 (mem_sdiff.1 h).1).1 rfl
-    have hC'0 : C'.Nonempty := by
-      rw [hC', sdiff_nonempty]
-      exact fun h => hne (Subset.antisymm (fun x hx => mem_erase.2 ⟨fun e => htC (e ▸ hx), hC hx⟩) h)
-    have hcl' : ∀ u ∈ C', ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ C' := fun u hu v hv hvt huv => by
-      refine mem_sdiff.2 ⟨mem_erase.2 ⟨hvt, hv⟩, fun hvC => (mem_sdiff.1 hu).2 ?_⟩
-      exact hcl v hvC u (hC's hu) (fun e => htC' (e ▸ hu)) huv.symm
-    -- both parts are next to `t`, through the edges `ab` and `ca`
-    have side : ∀ D ⊆ X, t ∉ D → D.Nonempty → (∀ u ∈ D, ∀ v ∈ X, v ≠ t → Adj tri u v → v ∈ D) →
-        (b, a) ∈ dirs tri D ∨ (a, c) ∈ dirs tri D := by
-      intro D hD htD hD0 hDc
-      obtain ⟨u, hu, v, hv, hvD, huv⟩ := h.exists_adj hD hD0 (fun e => htD (e ▸ ht))
-      obtain rfl : v = t := by_contra fun hvt => hvD (hDc u hu v hv hvt huv)
-      obtain ⟨p, r, s, x, h3, h4⟩ := adj_iff.1 huv
-      rcases hT.cases h4 with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩
-      · exact Or.inl (h3.edge hu)
-      · exact absurd (h3.edge (hD hu)) hbc
-      · exact Or.inr (h3.edge hu)
-    have dis : ∀ {x y : V}, (x, y) ∈ dirs tri C → (x, y) ∉ dirs tri C' := fun h3 h4 => by
-      obtain ⟨u, hu, z, h5⟩ := exists_is h3
-      obtain ⟨u', hu', z', h6⟩ := exists_is h4
-      exact (mem_sdiff.1 hu').2 ((h5.unique hcoh h6).1 ▸ hu)
-    have hu : ∃ u ∈ C, ∃ x y z, Is tri u x y z ∧ (y, x) ∉ dirs tri X := by
-      have ar := exists_bd_around hinj hcoh C htC hT hcl
-      rcases side C hC htC hC0 hcl with h3 | h3 <;> rcases side C' hC's htC' hC'0 hcl' with h4 | h4
-      · exact absurd h4 (dis h3)
-      · exact ar.1 h3 fun h5 => dis h5 h4
-      · exact ar.2 h3 fun h5 => dis h5 h4
-      · exact absurd h4 (dis h3)
-    obtain ⟨u, hu, x, y, z, h3, h4⟩ := hu
-    have htu : t ≠ u := fun e => htC (e ▸ hu)
-    by_cases hcu : Conn tri (X.erase u)
-    · exact ⟨u, hC hu, free_of h3 h4, hcu⟩
-    have hte : t ∈ X.erase u := mem_erase.2 ⟨htu, ht⟩
-    -- a part of the rest that does not contain `t`
-    obtain ⟨D, hD, htD, hD0, hDc⟩ : ∃ D ⊆ X.erase u, t ∉ D ∧ D.Nonempty ∧
-        ∀ p ∈ D, ∀ r ∈ X.erase u, Adj tri p r → r ∈ D := by
-      unfold Conn at hcu
-      push_neg at hcu
-      obtain ⟨D, hD, hD0, hDc, hDne⟩ := hcu ⟨t, hte⟩
-      by_cases htD : t ∈ D
-      · refine ⟨X.erase u \ D, sdiff_subset, fun h => (mem_sdiff.1 h).2 htD, ?_, fun p hp r hr hpr => ?_⟩
-        · rw [sdiff_nonempty]; exact fun h => hDne (Subset.antisymm hD h)
-        · exact mem_sdiff.2 ⟨hr, fun hrD => (mem_sdiff.1 hp).2 (hDc r hrD p (mem_sdiff.1 hp).1 hpr.symm)⟩
-      · exact ⟨D, hD, htD, hD0, hDc⟩
-    have hDC : D ⊆ C.erase u := by
-      have h5 : D ∩ C' = ∅ := by
-        by_contra hne'
-        have hne' := nonempty_iff_ne_empty.2 hne'
-        have := h.2 (D ∩ C') (inter_subset_right.trans hC's) hne' fun p hp r hr hpr => by
-          have hp' := mem_inter.1 hp
-          have hru : r ≠ u := by
-            rintro rfl
-            exact (mem_sdiff.1 (hcl' p hp'.2 r hr htu.symm hpr)).2 hu
-          have hrD := hDc p hp'.1 r (mem_erase.2 ⟨hru, hr⟩) hpr
-          exact mem_inter.2 ⟨hrD, hcl' p hp'.2 r hr (fun e => htD (e ▸ hrD)) hpr⟩
-        exact htD (mem_inter.1 (this ▸ ht)).1
-      intro p hp
-      have hp' := mem_erase.1 (hD hp)
-      refine mem_erase.2 ⟨hp'.1, by_contra fun hpC => ?_⟩
-      have : p ∈ D ∩ C' := mem_inter.2 ⟨hp, mem_sdiff.2 ⟨mem_erase.2 ⟨fun e => htD (e ▸ hp), hp'.2⟩, hpC⟩⟩
-      rw [h5] at this; exact notMem_empty _ this
-    have hcard : D.card < n := hn ▸ (card_le_card hDC).trans_lt (card_erase_lt_of_mem hu)
-    exact ih D.card hcard u (hC hu) (free_of h3 h4) D (hD.trans (erase_subset _ _))
-      (fun h => (mem_erase.1 (hD h)).1 rfl) hD0 (fun p hp r hr hru => hDc p hp r (mem_erase.2 ⟨hru, hr⟩))
-      (fun e => htD (e ▸ hte)) rfl
   obtain ⟨t, ht, hf⟩ := hX
   by_cases hct : Conn tri (X.erase t)
   · exact ⟨t, ht, hf, hct⟩
@@ -367,8 +371,37 @@ theorem exists_erase (h : Conn tri X) (h2 : 2 ≤ X.card) (hX : ∃ t ∈ X, Fre
   have : (X.erase t).Nonempty := by
     rw [← card_pos, card_erase_of_mem ht]; omega
   obtain ⟨D, hD, hD0, hDc, hDne⟩ := hct this
-  exact main D.card t ht hf D (hD.trans (erase_subset _ _)) (fun h => (mem_erase.1 (hD h)).1 rfl) hD0
+  obtain ⟨w, hw, g⟩ := exists_erase_of_part hinj hcoh h D.card t ht hf D (hD.trans (erase_subset _ _)) (fun h => (mem_erase.1 (hD h)).1 rfl) hD0
     (fun p hp r hr hrt => hDc p hp r (mem_erase.2 ⟨hrt, hr⟩)) hDne rfl
+  exact ⟨w, mem_of_mem_erase (hD hw), g⟩
+
+include hinj hcoh in
+/-- **A triangle at the boundary outside a connected part can be removed**, so that the rest stays connected. -/
+theorem exists_erase_rel {X₀ : Finset T} (h : Conn tri X) (h₀ : Conn tri X₀) (hsub : X₀ ⊆ X) (hX : ∃ t ∈ X, t ∉ X₀ ∧ Free tri X t) :
+    ∃ t ∈ X, t ∉ X₀ ∧ Free tri X t ∧ Conn tri (X.erase t) := by
+  obtain ⟨t, ht, ht₀, hf⟩ := hX
+  by_cases hct : Conn tri (X.erase t)
+  · exact ⟨t, ht, ht₀, hf, hct⟩
+  have hsub' : X₀ ⊆ X.erase t := fun x hx => mem_erase.2 ⟨fun e => ht₀ (e ▸ hx), hsub hx⟩
+  unfold Conn at hct
+  push_neg at hct
+  obtain ⟨D, hD, hD0, hDc, hDne⟩ := hct (h₀.1.mono hsub')
+  -- a part of the rest that does not meet `X₀`
+  obtain ⟨C, hC, hC0, hCc, hCne, hdis⟩ : ∃ C ⊆ X.erase t, C.Nonempty ∧ (∀ u ∈ C, ∀ v ∈ X.erase t, Adj tri u v → v ∈ C) ∧ C ≠ X.erase t ∧
+      ∀ x ∈ C, x ∉ X₀ := by
+    by_cases hi : (D ∩ X₀).Nonempty
+    · have h1 := h₀.2 (D ∩ X₀) inter_subset_right hi fun u hu v hv huv =>
+        mem_inter.2 ⟨hDc u (mem_inter.1 hu).1 v (hsub' hv) huv, hv⟩
+      refine ⟨X.erase t \ D, sdiff_subset, ?_, fun u hu v hv huv => mem_sdiff.2 ⟨hv, fun hvD => (mem_sdiff.1 hu).2 ?_⟩, fun e => ?_, fun x hx hx₀ => ?_⟩
+      · rw [sdiff_nonempty]; exact fun h => hDne (Subset.antisymm hD h)
+      · exact hDc v hvD u (mem_sdiff.1 hu).1 huv.symm
+      · obtain ⟨x, hx⟩ := hD0
+        exact (mem_sdiff.1 (e ▸ hD hx)).2 hx
+      · exact (mem_sdiff.1 hx).2 (mem_inter.1 (h1 ▸ hx₀)).1
+    · exact ⟨D, hD, hD0, hDc, hDne, fun x hx hx₀ => hi ⟨x, mem_inter.2 ⟨hx, hx₀⟩⟩⟩
+  obtain ⟨w, hw, g⟩ := exists_erase_of_part hinj hcoh h C.card t ht hf C (hC.trans (erase_subset _ _)) (fun h => (mem_erase.1 (hC h)).1 rfl) hC0
+    (fun p hp r hr hrt => hCc p hp r (mem_erase.2 ⟨hrt, hr⟩)) hCne rfl
+  exact ⟨w, mem_of_mem_erase (hC hw), hdis w hw, g⟩
 
 /-! ### Adding a triangle -/
 
@@ -448,6 +481,99 @@ lemma bd_fill (ht : Is tri t a b c) (h1 : (b, a) ∈ dirs tri X) (h2 : (c, b) �
       rintro (⟨h, h'⟩ | ⟨h, h'⟩ | ⟨rfl, rfl⟩ | h)
       exacts [h4' ⟨h', h⟩, h4 ⟨h', h⟩, h3 h5, h6 h]
 
+include hcoh in
+/-- After removing a triangle there is a boundary. -/
+lemma Conn.free_erase (h : Conn tri X) (ht : t ∈ X) (hc : (X.erase t).Nonempty) : ∃ u ∈ X.erase t, Free tri (X.erase t) u := by
+  obtain ⟨u, hu, v, hv, hvY, huv⟩ := h.exists_adj (erase_subset _ _) hc (fun e => (erase_eq_self.1 e) ht)
+  obtain rfl : v = t := by_contra fun hvt => hvY (mem_erase.2 ⟨hvt, hv⟩)
+  obtain ⟨p, r, s, x, h3, h4⟩ := adj_iff.1 huv
+  exact free_of_bd ⟨_, mem_bd.2 ⟨h3.edge hu, h4.not_mem hcoh hvY⟩⟩
+
+variable (tri) in
+/-- Adding `t` to `Y` adds an ear or fills a corner. -/
+inductive Step (Y : Finset T) (t : T) : Prop
+  | ear (a b c : V) (ht : Is tri t a b c) (htY : t ∉ Y) (hba : (b, a) ∈ bd tri Y) (hc : c ∉ verts tri Y)
+      (hbd : bd tri (insert t Y) = insert (b, c) (insert (c, a) ((bd tri Y).erase (b, a)))) : Step Y t
+  | fill (a b c : V) (ht : Is tri t a b c) (htY : t ∉ Y) (hba : (b, a) ∈ bd tri Y) (hcb : (c, b) ∈ bd tri Y)
+      (hbd : bd tri (insert t Y) = insert (c, a) (((bd tri Y).erase (b, a)).erase (c, b))) : Step Y t
+
+include hinj hcoh in
+/-- **Removing a triangle at the boundary does not decrease the Euler characteristic, and when it does not change it, the triangle is an
+ear or fills a corner.** -/
+theorem eul_le_erase (h : Conn tri X) (ht : t ∈ X) (hf : Free tri X t) (hc : (X.erase t).Nonempty) :
+    eul tri X ≤ eul tri (X.erase t) ∧ (eul tri X = eul tri (X.erase t) → Step tri (X.erase t) t) := by
+  obtain ⟨a, b, c, hT, hbc⟩ := hf
+  set Y := X.erase t with hY
+  have htY : t ∉ Y := notMem_erase _ _
+  have hXY : X = insert t Y := (insert_erase ht).symm
+  -- `Y` is next to `t`
+  have hadj : (b, a) ∈ dirs tri Y ∨ (a, c) ∈ dirs tri Y := by
+    obtain ⟨u, hu, v, hv, hvY, huv⟩ := h.exists_adj (erase_subset _ _) hc (fun e => (erase_eq_self.1 e) ht)
+    obtain rfl : v = t := by_contra fun hvt => hvY (mem_erase.2 ⟨hvt, hv⟩)
+    obtain ⟨p, r, s, x, h3, h4⟩ := adj_iff.1 huv
+    rcases hT.cases h4 with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩
+    · exact Or.inl (h3.edge hu)
+    · exact absurd (h3.edge (erase_subset _ _ hu)) hbc
+    · exact Or.inr (h3.edge hu)
+  have hbc' : (c, b) ∉ dirs tri Y := fun h3 => by
+    obtain ⟨u, hu, z, h4⟩ := exists_is h3
+    exact hbc (h4.edge (erase_subset _ _ hu))
+  have inbd : ∀ {x y z : V}, Is tri t x y z → (y, x) ∈ dirs tri Y → (y, x) ∈ bd tri Y := fun h3 h4 =>
+    mem_bd.2 ⟨h4, h3.not_mem hcoh htY⟩
+  have hcY : Y.card + 1 = X.card := card_erase_add_one ht
+  unfold eul
+  have hcX : (X.card : ℤ) = Y.card + 1 := by exact_mod_cast hcY.symm
+  -- one common edge
+  have ear : ∀ {a b c : V}, Is tri t a b c → (b, a) ∈ dirs tri Y → (c, b) ∉ dirs tri Y → (a, c) ∉ dirs tri Y →
+      2 * ((verts tri X).card : ℤ) - X.card - (bd tri X).card ≤ 2 * ((verts tri Y).card : ℤ) - Y.card - (bd tri Y).card ∧
+      (2 * ((verts tri X).card : ℤ) - X.card - (bd tri X).card = 2 * ((verts tri Y).card : ℤ) - Y.card - (bd tri Y).card → Step tri Y t) := by
+    intro a b c hT h3 h4 h5
+    have hb := bd_ear hinj hcoh hT htY h3 h4 h5
+    have hba := inbd hT h3
+    have n2 := hT.rot.not_mem hcoh htY
+    have n3 := hT.rot.rot.not_mem hcoh htY
+    have c1 : (bd tri X).card = (bd tri Y).card + 1 := by
+      rw [hXY, hb, card_insert_of_notMem, card_insert_of_notMem, card_erase_of_mem hba]
+      · have := card_pos.2 ⟨_, hba⟩; omega
+      · exact fun h => n3 (mem_bd.1 (mem_of_mem_erase h)).1
+      · rw [mem_insert]
+        rintro (h | h)
+        · exact hT.rot.ne hinj (congrArg Prod.fst h)
+        · exact n2 (mem_bd.1 (mem_of_mem_erase h)).1
+    have hv : verts tri X = insert c (verts tri Y) := by
+      rw [hXY, verts_insert hT, insert_comm b c, insert_comm a c, insert_eq_of_mem (fst_mem_verts h3),
+        insert_eq_of_mem (snd_mem_verts h3)]
+    by_cases hcv : c ∈ verts tri Y
+    · rw [hv, insert_eq_of_mem hcv, c1, hcX]
+      push_cast
+      exact ⟨by linarith, fun h => absurd h (by linarith)⟩
+    · rw [hv, card_insert_of_notMem hcv, c1, hcX]
+      push_cast
+      refine ⟨by linarith, fun h => ?_⟩
+      exact .ear a b c hT htY hba hcv hb
+  by_cases h3 : (b, a) ∈ dirs tri Y <;> by_cases h4 : (a, c) ∈ dirs tri Y
+  · -- two common edges
+    have hb := bd_fill hinj hcoh hT.rot.rot h4 h3 hbc'
+    have hac := inbd hT.rot.rot h4
+    have hba := inbd hT h3
+    have n2 := hT.rot.not_mem hcoh htY
+    have hba' : (b, a) ∈ (bd tri Y).erase (a, c) := mem_erase.2 ⟨fun h => hT.ne hinj (congrArg Prod.fst h).symm, hba⟩
+    have c1 : (bd tri X).card + 1 = (bd tri Y).card := by
+      rw [hXY, hb, card_insert_of_notMem, card_erase_of_mem hba', card_erase_of_mem hac]
+      · have := card_pos.2 ⟨_, hba'⟩
+        rw [card_erase_of_mem hac] at this; omega
+      · exact fun h => n2 (mem_bd.1 (mem_of_mem_erase (mem_of_mem_erase h))).1
+    have hv : verts tri X = verts tri Y := by
+      rw [hXY, verts_insert hT, insert_eq_of_mem (snd_mem_verts h4), insert_eq_of_mem (fst_mem_verts h3),
+        insert_eq_of_mem (snd_mem_verts h3)]
+    have c1' : ((bd tri X).card : ℤ) + 1 = (bd tri Y).card := by exact_mod_cast c1
+    rw [hv, hcX]
+    refine ⟨by linarith, fun h => ?_⟩
+    exact .fill c a b hT.rot.rot htY hac hba hb
+  · exact ear hT h3 hbc' h4
+  · exact ear hT.rot.rot h4 h3 hbc'
+  · exact absurd hadj (by tauto)
+
 include hinj hcoh in
 /-- **The Euler characteristic of a connected set with a boundary is at most one, and if it is one the set is built by adding
 ears and filling corners.** -/
@@ -455,84 +581,15 @@ theorem eul_le_two (h : Conn tri X) (hX : ∃ t ∈ X, Free tri X t) : eul tri X
   induction hn : X.card using Nat.strong_induction_on generalizing X with
   | _ n ih =>
   by_cases h2 : 2 ≤ X.card
-  · obtain ⟨t, ht, ⟨a, b, c, hT, hbc⟩, hc⟩ := exists_erase hinj hcoh h h2 hX
-    set Y := X.erase t with hY
-    have htY : t ∉ Y := notMem_erase _ _
-    have hXY : X = insert t Y := (insert_erase ht).symm
-    -- `Y` is next to `t`
-    have hadj : (b, a) ∈ dirs tri Y ∨ (a, c) ∈ dirs tri Y := by
-      obtain ⟨u, hu, v, hv, hvY, huv⟩ := h.exists_adj (erase_subset _ _) hc.1 (fun e => (erase_eq_self.1 e) ht)
-      obtain rfl : v = t := by_contra fun hvt => hvY (mem_erase.2 ⟨hvt, hv⟩)
-      obtain ⟨p, r, s, x, h3, h4⟩ := adj_iff.1 huv
-      rcases hT.cases h4 with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩
-      · exact Or.inl (h3.edge hu)
-      · exact absurd (h3.edge (erase_subset _ _ hu)) hbc
-      · exact Or.inr (h3.edge hu)
-    have hbc' : (c, b) ∉ dirs tri Y := fun h3 => by
-      obtain ⟨u, hu, z, h4⟩ := exists_is h3
-      exact hbc (h4.edge (erase_subset _ _ hu))
-    have inbd : ∀ {x y z : V}, Is tri t x y z → (y, x) ∈ dirs tri Y → (y, x) ∈ bd tri Y := fun h3 h4 =>
-      mem_bd.2 ⟨h4, h3.not_mem hcoh htY⟩
-    have hYf : ∃ t ∈ Y, Free tri Y t := by
-      refine free_of_bd ?_
-      rcases hadj with h3 | h3
-      exacts [⟨_, inbd hT h3⟩, ⟨_, inbd hT.rot.rot h3⟩]
-    have hcY : Y.card + 1 = X.card := card_erase_add_one ht
-    obtain ⟨i1, i2⟩ := ih Y.card (by omega) hc hYf rfl
-    unfold eul at i1 i2 ⊢
-    have hcX : (X.card : ℤ) = Y.card + 1 := by exact_mod_cast hcY.symm
-    -- one common edge
-    have ear : ∀ {a b c : V}, Is tri t a b c → (b, a) ∈ dirs tri Y → (c, b) ∉ dirs tri Y → (a, c) ∉ dirs tri Y →
-        2 * ((verts tri X).card : ℤ) - X.card - (bd tri X).card ≤ 2 ∧
-        (2 * ((verts tri X).card : ℤ) - X.card - (bd tri X).card = 2 → Shell tri X) := by
-      intro a b c hT h3 h4 h5
-      have hb := bd_ear hinj hcoh hT htY h3 h4 h5
-      have hba := inbd hT h3
-      have n2 := hT.rot.not_mem hcoh htY
-      have n3 := hT.rot.rot.not_mem hcoh htY
-      have c1 : (bd tri X).card = (bd tri Y).card + 1 := by
-        rw [hXY, hb, card_insert_of_notMem, card_insert_of_notMem, card_erase_of_mem hba]
-        · have := card_pos.2 ⟨_, hba⟩; omega
-        · exact fun h => n3 (mem_bd.1 (mem_of_mem_erase h)).1
-        · rw [mem_insert]
-          rintro (h | h)
-          · exact hT.rot.ne hinj (congrArg Prod.fst h)
-          · exact n2 (mem_bd.1 (mem_of_mem_erase h)).1
-      have hv : verts tri X = insert c (verts tri Y) := by
-        rw [hXY, verts_insert hT, insert_comm b c, insert_comm a c, insert_eq_of_mem (fst_mem_verts h3),
-          insert_eq_of_mem (snd_mem_verts h3)]
-      by_cases hcv : c ∈ verts tri Y
-      · rw [hv, insert_eq_of_mem hcv, c1, hcX]
-        push_cast
-        exact ⟨by linarith, fun h => absurd h (by linarith)⟩
-      · rw [hv, card_insert_of_notMem hcv, c1, hcX]
-        push_cast
-        refine ⟨by linarith, fun h => ?_⟩
-        rw [hXY]
-        exact Shell.ear Y t a b c (i2 (by linarith)) hT htY hba hcv hb
-    by_cases h3 : (b, a) ∈ dirs tri Y <;> by_cases h4 : (a, c) ∈ dirs tri Y
-    · -- two common edges
-      have hb := bd_fill hinj hcoh hT.rot.rot h4 h3 hbc'
-      have hac := inbd hT.rot.rot h4
-      have hba := inbd hT h3
-      have n2 := hT.rot.not_mem hcoh htY
-      have hba' : (b, a) ∈ (bd tri Y).erase (a, c) := mem_erase.2 ⟨fun h => hT.ne hinj (congrArg Prod.fst h).symm, hba⟩
-      have c1 : (bd tri X).card + 1 = (bd tri Y).card := by
-        rw [hXY, hb, card_insert_of_notMem, card_erase_of_mem hba', card_erase_of_mem hac]
-        · have := card_pos.2 ⟨_, hba'⟩
-          rw [card_erase_of_mem hac] at this; omega
-        · exact fun h => n2 (mem_bd.1 (mem_of_mem_erase (mem_of_mem_erase h))).1
-      have hv : verts tri X = verts tri Y := by
-        rw [hXY, verts_insert hT, insert_eq_of_mem (snd_mem_verts h4), insert_eq_of_mem (fst_mem_verts h3),
-          insert_eq_of_mem (snd_mem_verts h3)]
-      have c1' : ((bd tri X).card : ℤ) + 1 = (bd tri Y).card := by exact_mod_cast c1
-      rw [hv, hcX]
-      refine ⟨by linarith, fun h => ?_⟩
-      rw [hXY]
-      exact Shell.fill Y t c a b (i2 (by linarith)) hT.rot.rot htY hac hba hb
-    · exact ear hT h3 hbc' h4
-    · exact ear hT.rot.rot h4 h3 hbc'
-    · exact absurd hadj (by tauto)
+  · obtain ⟨t, ht, hf, hc⟩ := exists_erase hinj hcoh h h2 hX
+    obtain ⟨i1, i2⟩ := ih _ (hn ▸ card_erase_lt_of_mem ht) hc (h.free_erase hcoh ht hc.1) rfl
+    obtain ⟨i3, i4⟩ := eul_le_erase hinj hcoh h ht hf hc.1
+    refine ⟨i3.trans i1, fun e => ?_⟩
+    have hY := i2 (by linarith)
+    rw [← insert_erase ht]
+    cases i4 (by linarith) with
+    | ear a b c h1 h2 h3 h4 h5 => exact .ear _ t a b c hY h1 h2 h3 h4 h5
+    | fill a b c h1 h2 h3 h4 h5 => exact .fill _ t a b c hY h1 h2 h3 h4 h5
   · have h1 : X.card = 1 := by have := card_pos.2 h.1; omega
     obtain ⟨t, rfl⟩ := card_eq_one.1 h1
     have hT : Is tri t (tri t 0) (tri t 1) (tri t 2) := ⟨0, rfl, rfl, rfl⟩
@@ -555,6 +612,30 @@ theorem eul_le_two (h : Conn tri X) (hX : ∃ t ∈ X, Free tri X t) : eul tri X
       rw [hb, hd, hv]
       simp [card_insert_of_notMem, e1, e2, e3, e1.symm, e3.symm]
     exact ⟨this.le, fun _ => Shell.one t⟩
+
+variable (tri) in
+/-- **Sets of triangles built from `X₀`** by adding ears and filling corners. -/
+inductive RelShell (X₀ : Finset T) : Finset T → Prop
+  | base : RelShell X₀ X₀
+  | step (X : Finset T) (t : T) (hX : RelShell X₀ X) (ht : Step tri X t) : RelShell X₀ (insert t X)
+
+include hinj hcoh in
+/-- **A connected set is built from a connected part of the same Euler characteristic** by adding ears and filling corners, when no
+intermediate set has all of its boundary at the part. -/
+theorem relShell_of_eul {X₀ : Finset T} (h₀ : Conn tri X₀) (h : Conn tri X) (hsub : X₀ ⊆ X)
+    (hX : ∀ Y ⊆ X, X₀ ⊆ Y → Y ≠ X₀ → Conn tri Y → ∃ t ∈ Y, t ∉ X₀ ∧ Free tri Y t) :
+    eul tri X ≤ eul tri X₀ ∧ (eul tri X = eul tri X₀ → RelShell tri X₀ X) := by
+  induction hn : X.card using Nat.strong_induction_on generalizing X with
+  | _ n ih =>
+  by_cases h2 : X = X₀
+  · subst h2; exact ⟨le_rfl, fun _ => .base⟩
+  · obtain ⟨t, ht, ht₀, hf, hc⟩ := exists_erase_rel hinj hcoh h h₀ hsub (hX X subset_rfl hsub h2 h)
+    obtain ⟨i1, i2⟩ := ih _ (hn ▸ card_erase_lt_of_mem ht) hc (fun x hx => mem_erase.2 ⟨fun e => ht₀ (e ▸ hx), hsub hx⟩)
+      (fun Y hY => hX Y (hY.trans (erase_subset _ _))) rfl
+    obtain ⟨i3, i4⟩ := eul_le_erase hinj hcoh h ht hf hc.1
+    refine ⟨i3.trans i1, fun e => ?_⟩
+    rw [← insert_erase ht]
+    exact .step _ t (i2 (by linarith)) (i4 (by linarith))
 
 end coherent
 
