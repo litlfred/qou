@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/brings-coordinate-ring-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db674d625b07",
+          "ts": "cae2bb090706",
+          "lean": "93553491bf30",
+          "lean_statement": "34797da2b968"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-20445-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "9198a79aca92f7f6883dfa1f25621ff7552b903e",
+        "evidence": "Head b9bc811fe7. brings-coordinate-ring-collapse.md matches QOU.QuantumPowerSum.oqBring_collapse. Hypotheses: k any commutative ring; q, 1 - q, 1 + q invertible are hq, hu, hv with explicit inverses. Ring: OqBring is RingQuot of the free algebra on five generators by x_i x_j = q x_j x_i (i < j) and the power sums n = 1, 2, 3, so the quotient by the two-sided ideal, as in def:brings-coordinate-ring. Items 1, 2, 3 are the three conjuncts, in order; item 3 is stated for ring homs to any ring with no nonzero nilpotents. The proof text was rederived by hand line by line and follows partial_sums, mul_mul_eq_zero, triple_eq_zero and finite_of_adjoin. No dimension is claimed anywhere in the block or in the other changed pages: \"finite k-module\" is all that is said and all that is proved. The closing sentence (the vertex is the only point) follows from item 3 and the absence of constant terms, as the text says. Compiled with Lean 4.24.0 at f93915eb08, Lean files unchanged since: no errors, no sorry, axioms propext, Classical.choice, Quot.sound. Independent linear algebra mod 1000003 at q = 2, 777, 12345 gives graded dimensions 1, 4, 5, 0, consistent with the statement; that is a computation, not a proof.",
+        "notes": "Round 2. Fixed since f93915eb08: the title now states the full hypotheses (q, 1 - q, 1 + q invertible) instead of q != +-1; the vertex is justified as a point; lean.ref of def:brings-coordinate-ring is QOU.QuantumPowerSum.OqBring. That the vertex exists is argued in the text, not in the Lean."
+      }
+    ]
+  }
+}
