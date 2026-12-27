@@ -203039,5 +203039,97 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3466",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor.",
+    "decides": "Replace the area premise in the paper by \"one swap factor\"?",
+    "statement": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor. The area stays as a second reading. The merge is a separate question.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:mixing-angle-thread",
+        "name": "Derive the W–Z mixing angle thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Yes, open a draft PR",
+        "chosen": true
+      },
+      {
+        "label": "Add the label-trading crossing",
+        "chosen": false
+      },
+      {
+        "label": "Leave the paper as it is",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2464",
+        "quote": "Yes, open a draft PR"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJFURjKPSH3AZw8wmdNz5mH"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2464",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "mixing-angle-thread",
+          "displayName": "Derive the W–Z mixing angle thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]
