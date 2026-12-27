@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-intrinsic-photon-directions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:intrinsic-photon-directions",
+  "kind": "remark",
+  "title": "Directions that do not depend on the representative include the electron word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wave-step-photon-directions",
+    "papers/quantum-observable-universe/blocks/prop-photon-lie-closure-trace-kernel",
+    "papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout"
+  ],
+  "tags": [
+    "photon",
+    "electron",
+    "conjugation",
+    "tangent-space"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PhotonWaveTangent.inG_least",
+  "text": "intrinsic-photon-directions.md",
+  "provenance": "authored"
+}

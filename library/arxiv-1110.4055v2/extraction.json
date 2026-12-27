@@ -1,0 +1,59 @@
+{
+  "$schema": "folio-library-extraction/v1",
+  "doc_id": "arxiv-1110.4055v2",
+  "kinds": {
+    "contents": {
+      "state": "partial",
+      "note": "contents refused, page granularity instead: 5 inferred entries, 80% of them starting on page(s) 1, 2 of 5 — a list found ON a page, not the document's structure",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "sections": {
+      "state": "found",
+      "count": 5,
+      "note": "one section per page",
+      "tool": "pdf-structure.py",
+      "version": "7e5ef1ef77a8",
+      "at": "2026-12-27"
+    },
+    "figures": {
+      "state": "none",
+      "count": 0,
+      "note": "0 caption(s) read off the pages",
+      "tool": "pdf-images.py+pdf-vector-figures.py",
+      "at": "2026-12-27"
+    },
+    "tables": {
+      "state": "found",
+      "count": 1,
+      "note": "drafts; backend pdfplumber 0.11.11; 3 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)",
+      "tool": "pdf-tables.py",
+      "version": "b3b9e4012c21",
+      "at": "2026-12-27"
+    },
+    "references": {
+      "state": "none",
+      "count": 0,
+      "note": "no reference list in the entry's sections",
+      "tool": "references-extract",
+      "version": "5ba2d9d9e337",
+      "at": "2026-12-27"
+    },
+    "glossary": {
+      "state": "none",
+      "count": 0,
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "tool": "glossary-from-source",
+      "version": "2c92a3ea4670",
+      "at": "2026-12-27"
+    },
+    "footnotes": {
+      "state": "found",
+      "count": 3,
+      "note": "called from the text; also kept: 2 foot-of-page line(s) no mark calls, 66 mark(s) with no note found",
+      "tool": "pdf-footnotes.py",
+      "at": "2026-12-27"
+    }
+  }
+}

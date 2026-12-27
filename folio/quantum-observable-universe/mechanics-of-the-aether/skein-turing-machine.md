@@ -1,4 +1,4 @@
-A Turing machine computation of $N$ gates encodes as a braid $\beta$ on $n$ strands with $c = 3N$ crossings. Closing the braid yields a link $L = \hat{\beta}$. The Skein polynomial $P_L(q)$ forms the output of the computation.
+A schedule of $N$ three-crossing gates is a braid $\beta$ on $n$ strands with $c = 3N$ crossings. Closing the braid yields a link $L = \hat{\beta}$. The Skein polynomial $P_L(q)$ forms the output of the computation.
 
 **The Skein decomposition is the discrete path integral.**
 At each crossing of $L$, the Skein relation resolves the link into three branches:
@@ -26,4 +26,4 @@ After the trace, the Skein polynomial $P_L(q)$ compresses from $3^c$ paths to $O
 Starting from the output state $E \in \Gamma(M, \mathcal{S})$, one resolves each crossing backward through the jet tower. After $3N$ resolutions, one unwinds completely to the Big Bang initial conditions $\mathcal{S}_0$. By descent, all branches flow back to $\mathcal{S}_0$. The initial conditions are the program; the braid is the computation; the Skein polynomial is the output.
 
 **Quantum computations.**
-A section $E$ that factors through a finite braid word is computable: it is reachable from $\mathcal{S}_0$ by a finite sequence of Toffoli gates. These sections form the computable fragment of the QOU. Sections requiring infinite crossing number are non-computable. They correspond to states of the universe unattainable from the Big Bang by any finite logic sequence. This distinction represents a topological property encoded by the finite degree of the Skein polynomial.
+A section $E$ that factors through a finite braid word is computable: it is reachable from $\mathcal{S}_0$ by a finite sequence of crossings. These sections form the computable fragment of the QOU. Sections requiring infinite crossing number are non-computable. They correspond to states of the universe unattainable from the Big Bang by any finite logic sequence. This distinction represents a topological property encoded by the finite degree of the Skein polynomial.

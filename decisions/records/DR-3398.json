@@ -2,13 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-3398",
   "status": "decided",
-  "kind": "change-set",
-  "title": "Third part of Butruille's Lemma 5.1 goes to main",
-  "decides": "Open and merge the third part of Lemma 5.1?",
-  "statement": "Three new Lean files for the third part of Butruille's Lemma 5.1 go to main (isotropy su(2) does not occur, and isotropy so(3) determines the Lie algebra); no paper text changes and the lemma stays cited.",
+  "kind": "ruling",
+  "title": "Open and merge the correction of Murakami and Yokota's limit theorem for the figure-eight knot, with its Lean proof.",
+  "decides": "Open and merge the correction of Murakami and Yokota's limit theorem?",
+  "statement": "The cited limit theorem is false as printed for some imaginary u near 0. The corrected version is proved for u = 0 and small real u.",
   "topics": [
     "decision-cards",
-    "lean"
+    "citations"
   ],
   "participants": [
     {
@@ -18,30 +18,44 @@
       "role": "decider"
     },
     {
-      "id": "agent:mass-theory-i-p-thread",
-      "name": "Mass theory I–P thread agent",
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open and merge it",
+      "label": "Open it, merge when checks pass",
       "chosen": true
     },
     {
-      "label": "Do not merge",
+      "label": "Open it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Keep it saved",
       "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L56",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVQcj1R1Etae4wNARm6Cdym"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEMUikE9oYkdPZGpTr6Z8W4"
     }
   ],
-  "effects": [],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-my12"
+    }
+  ],
   "decidedAt": "2026-12-27",
   "raisedAt": "2026-12-27",
   "history": [
@@ -52,10 +66,11 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Third part of Butruille's Lemma 5.1 goes to main",
+  "summary": "Open and merge the correction of Murakami and Yokota's limit theorem for the figure-eight knot, with its Lean proof.",
   "createdAt": "2026-12-27",
   "priority": "high",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L56",
   "tags": {
     "roles": [
       "adjudicator",
@@ -73,8 +88,8 @@
       },
       {
         "provider": "agent",
-        "id": "mass-theory-i-p-thread",
-        "displayName": "Mass theory I–P thread agent"
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
       }
     ],
     "references": [],

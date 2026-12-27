@@ -21,5 +21,5 @@ export default definition({
   // topological one of a curve); the link stays in the .md. Through that
   // remark's mention of conj:wigner-axiom, this one edge put 92 provable
   // blocks downstream of the Wigner axiom, thm:descartes among them.
-  uses: ["thm:qu-to-qou"],
+  uses: ["thm:qu-to-qou", "thm:riemann-surface-euler-characteristic"],
 });

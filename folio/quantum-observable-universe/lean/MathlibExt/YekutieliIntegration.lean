@@ -23,17 +23,13 @@ holonomy* / discrete curvature of a square loop.
 * **NOT formalised (the continuum, genuinely not in Mathlib).** The
   path-ordered *exponential* `P exp ∫_γ A` as the mesh→0 limit of these
   ordered products, the smooth curvature 2-form `F = dA + A ∧ A`, and the
-  continuum non-abelian Stokes theorem on surfaces. These are the analytic
-  statements the [`yekutieli_leading_coefficient`](../Archimedean/yekutieli_leading_coefficient.lean)
-  lemma still carries as the axiomatised `YekutieliStokesNormalisation`
-  class. This file is the foundational algebraic layer *below* that class,
-  not a discharge of it (AGENTS.md "Axiomatization is NOT a Proof").
+  continuum non-abelian Stokes theorem on surfaces. This file is the
+  discrete algebraic layer below those statements, not a proof of them.
 
 ## References
 
 - Ref: [yekutieli2015] https://doi.org/10.1142/9537 — non-abelian
   multiplicative integration and Stokes' theorem on surfaces.
-- Ref: [leitner2026] quantum-observable-universe/brings-surface/yekutieli-leading-coefficient.md
 
 **Base ring (§7c).** Purely algebraic: a generic non-commutative `Monoid` /
 `Group` `G`. No `ℝ`, no ordering, no `Real.*` — the discrete holonomy is an

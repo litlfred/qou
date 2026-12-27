@@ -50,6 +50,10 @@ export default chapter({
         "local-substrate-q",
         "local-substrate-q-proof",
         "toffoli-transfer-matrix-interpretation",
+        "flip-amplitude-and-part",
+        "flip-amplitude-and-part-proof",
+        "controlled-flip-inactive-pairs",
+        "controlled-flip-inactive-pairs-proof",
         "toffoli-q-and",
         "toffoli-lp-stability",
         "toffoli-lp-stability-proof",
@@ -64,6 +68,8 @@ export default chapter({
       renamedFrom: ["sec:toffoli-automata-reeb-turing-universality"],
       blocks: [
         "toffoli-automata-reeb-turing-intro",
+        "toffoli-circuits-reversible-functions",
+        "toffoli-circuits-reversible-functions-proof",
         "q-game-of-life",
         "q-game-of-life-proof",
         "q-game-of-life-interpretation",
@@ -163,7 +169,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Legendre mass--energy equivalence and photon threading",
+      title: "Legendre mass--energy equivalence",
       label: "sec:speed-of-light",
       blocks: [
         "speed-of-light-intro",
@@ -174,8 +180,6 @@ export default chapter({
         "mass-energy-equivalence-interpretation",
         "mass-energy-electron-check",
         "mass-energy-pair-creation",
-        "photon-threading-mass",
-        "photon-threading-mass-interpretation",
       ],
     }),
     section({

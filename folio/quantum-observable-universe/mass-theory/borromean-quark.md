@@ -9,7 +9,7 @@ $$
    \oplus  \mathcal{L}_H,
 $$
 
-where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $T_3 = \pm\tfrac12$ within the Borromean structure.
+where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) lie in the red, green, and blue color tubes, respectively. A **Borromean quark** is one of these three unknots, and its flavour, up or down, is its strand weight $I_3 = \pm\tfrac12$, the [nuclear isospin](#def:nuclear-isospin), within the Borromean structure.
 
 **Borromean rather than Hopf.**
 
@@ -21,8 +21,8 @@ The Hopf link $\mathcal{L}_H$, by contrast, links any two components pairwise. A
 
 Within $\mathcal{B}_3$, the cyclic symmetry of the color tubes relates the three components. The $S_3$ permutation symmetry acts on the color assignment $(r, g, b)$. Breaking this symmetry into a $2 + 1$ partition yields two components with one strand weight (up quarks) and one with the other (:refterm[down quark]{#down-quark}):
 
-- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with strand weight $T_3 = +\tfrac12$ within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
-- **Down quark** ($d$): Unknot in a color tube with strand weight $T_3 = -\tfrac12$ within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
+- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with strand weight $I_3 = +\tfrac12$ within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
+- **Down quark** ($d$): Unknot in a color tube with strand weight $I_3 = -\tfrac12$ within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
 
 The proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ exhibits the $2 + 1$ partition: two up-weight unknots and one down-weight. The :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ exhibits the $1 + 2$ partition.
 
@@ -42,7 +42,7 @@ The torus knot/link family $T(2,n)$ on the Bring's surface splits into two paral
 - **Odd $n$:** Knots (1 component) yield fermions (matter).
 - **Even $n$:** Links (2 components) yield bosons (force carriers).
 
-The gluon is $T(2,2)$, the Hopf link, not $T(2,7)$. The Hopf link has two components that mediate the color interaction between two of the three Borromean unknots. There are $\binom{3}{2} = 3$ such pairs, yielding eight gluons from the $\mathrm{SU}(3)$ color algebra acting on the three Borromean components.
+The first even case is $T(2,2)$, the Hopf link. It links two of the three Borromean unknots, and there are $\binom{3}{2} = 3$ such pairs. The [gluon](#def:gluon) is not a member of this family: it is not a braid word.
 
 **Consistency with the Skein mass relation.**
 

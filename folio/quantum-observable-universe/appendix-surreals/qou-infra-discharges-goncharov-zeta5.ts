@@ -6,8 +6,9 @@ export default conjecture({
     "QOU's Hecke-NF + Bring-$S_5$ infrastructure discharges Goncharov's depth-3 conjecture at $F = \\mathbb{Q}(\\zeta_5)$",
   lean: { ref: "qou:QOU.AppendixSurreals.QouInfraDischargesGoncharovZeta5", validation: "stub" },
   uses: [
-    "conj:depth-2-identification-bloch-suslin",
+    "prop:depth-2-identification-bloch-suslin",
     "rem:conway-kt-vol-injectivity-test",
+    "thm:complex-volume-rogers",
   ],
   cites: ["deligne-goncharov2005", "bloch2000", "kontsevich1995", "zagier1986", "malkin2021", "neumann2004"],
   tags: [

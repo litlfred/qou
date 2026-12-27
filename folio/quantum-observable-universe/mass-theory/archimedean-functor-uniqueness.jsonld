@@ -15,7 +15,7 @@
   "title": "Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid"
   ],
   "proofs": [

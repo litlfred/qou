@@ -102,6 +102,22 @@
         },
         "reviewed_tree": "395f8f7ca12f4c6599703c96b08fff677c113d66",
         "evidence": "Only change since the last pass: the citation of Artin's theorem on the group of a closed braid is replaced by the note that Lean proves it; statement, proof and the block's Lean are unchanged. Checked that nonempty_fundamentalGroup_equiv_borromean identifies BorromeanGroup, the presentation used in the theorem, with the fundamental group of the complement of the closure of borromeanSignedWord = (s0 s1^-1)^3. The homeomorphism of the quotient with the complement stays cited and unused."
+      },
+      {
+        "field_hash": {
+          "md": "7aa04ca44def",
+          "ts": "074ca154632f",
+          "lean": "11c0eccdbcd7",
+          "lean_statement": "a5b1384f08d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c311a25a1bcba44a449c9cd9204a167aa54fbb76",
+        "evidence": "Page, proof and Lean written together and compared item by item: Artin word of the rhombi, face table, matrices and edge relations recomputed by program. borromean_quotient compiles; standard axioms only."
       }
     ]
   }

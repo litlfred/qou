@@ -42,6 +42,22 @@
         "reviewed_at": "2026-12-14T21:12:27.877Z",
         "reviewed_sha": "141202c7d38dac6f8bc8c60ff6376c31dbb8f5f7",
         "notes": "Re-review after PR #14401 (jargon and one-voice fixes, group A, #14394; owner card 2026-12-14). Only change: 'cited and carried in Lean as the class OhtsukiAsymptotic, whose instance is pending' became 'cited and carried as a hypothesis' (five-two-ohtsuki-growth-rate.md:39), original in a .ts authorNote. The scope paragraph (neither input proved, not a proof of the volume conjecture for 5_2) is unchanged. Lean volume_conjecture_five_two_cLiTwoExt (lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge/VolumeConjectureFiveTwoCLiTwoExt.lean:38) takes [OhtsukiAsymptotic ...] and [FiveTwoTriangulation ...] as instance hypotheses, exactly hypotheses (1) and (2) of the statement, so 'carried as a hypothesis' is accurate."
+      },
+      {
+        "field_hash": {
+          "md": "d567958e7d1e",
+          "ts": "5067287ec543",
+          "lean": "e9846cbea921",
+          "lean_statement": "3c99e62d6b0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
+        "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
       }
     ]
   }
