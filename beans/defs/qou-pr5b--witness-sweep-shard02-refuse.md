@@ -9,7 +9,7 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-27T22:40:00Z
+updated_at: 2026-12-27T22:55:00Z
 parent: qou-5glq
 ---
 
@@ -27,3 +27,7 @@ Claimed by thread "Drain stability beans, slice 4 of 5" (PR #20785). Starting wi
 ## 2026-12-27 22:40Z progress
 - qbeta_constant_residue_character_doubling_probe: re-run on the live Q_beta cell (0.349879 MeV), 7/7 pass; stale typed muon c_3 replaced by c3_muon_extracted; PR #20785 commit 61e0c4df10.
 - Card raised on the other four (recommend: retire braid_nf_sdp_offset and closed_form_wiring_n4_to_n10 to fsh-guts; keep the two c_k recurrence probes waiting on qou-cds1).
+
+## 2026-12-27 22:55Z retire 2, keep 2 (swarm manager pick under owner rule 2026-12-06)
+- Retired to fsh-guts (bin aabba7d35d; PR #20785 commit 72344334d8): qbeta_braid_nf_sdp_offset_probe, qbeta_closed_form_wiring_n4_to_n10. Witnesses kept as records. braid_nf helper copied into qbeta_lorentzian_gram_offset_probe (payload identical).
+- Remaining open: qbeta_ck_q_difference_kernel_on_corrected_probe and qbeta_ck_recurrence_first_cut, waiting on qou-cds1 (c_2..c_10 rungs). Bean stays open until they run.
