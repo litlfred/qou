@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-maps-between-strands-basis",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:maps-between-strands-basis",
+  "kind": "theorem",
+  "title": "The noncrossing diagrams are a basis of the maps between strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
+    "papers/quantum-observable-universe/blocks/thm-strands-are-planar",
+    "papers/quantum-observable-universe/blocks/prop-planar-bounds-sharp",
+    "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-maps-between-strands-basis"
+  ],
+  "cites": [
+    "references/bichon2003"
+  ],
+  "tags": [
+    "fundamental-object",
+    "braiding",
+    "temperley-lieb",
+    "loop-value",
+    "fusion"
+  ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.maps_between_strands_basis",
+  "text": "maps-between-strands-basis.md",
+  "leanSource": "maps-between-strands-basis.lean",
+  "provenance": "authored"
+}
