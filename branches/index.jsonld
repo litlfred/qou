@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-elq49c/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-elq49c/_build-record.json"
+      },
+      "slug": "claude-project-thread-elq49c",
+      "branch": "claude/project-thread-elq49c",
+      "commit": "32c8473185d1466568bab582178577313627834f",
+      "builtAt": "2026-12-27T17:17:37Z",
+      "pr": 20895,
+      "title": "Prove the categorical Laplace and Fourier transforms exist and are unique"
+    },
+    {
+      "@id": "./claude-project-thread-l02lr3/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-l02lr3/_build-record.json"
+      },
+      "slug": "claude-project-thread-l02lr3",
+      "branch": "claude/project-thread-l02lr3",
+      "commit": "ce3889ade30fefbd013b7ee2c222026b9069cb10",
+      "builtAt": "2026-12-27T17:14:45Z",
+      "pr": 20052,
+      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
       "@id": "./claude-project-thread-h3wejl/",
       "@type": [
         "prov:Entity",
@@ -36,22 +68,6 @@
       "builtAt": "2026-12-27T16:45:40Z",
       "pr": 20808,
       "title": "The nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
-    },
-    {
-      "@id": "./claude-project-thread-l02lr3/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-l02lr3/_build-record.json"
-      },
-      "slug": "claude-project-thread-l02lr3",
-      "branch": "claude/project-thread-l02lr3",
-      "commit": "d55b8d1c4586832ace5f59a2927ad37a4bcb9845",
-      "builtAt": "2026-12-27T15:52:41Z",
-      "pr": 20052,
-      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
       "@id": "./claude-project-thread-rordpb/",

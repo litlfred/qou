@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-atom-word-readout",
+  "branch": "claude/atom-word-readout",
+  "pr": 20863,
+  "prClosedAt": "2026-12-27T17:13:11Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T17:14:31Z",
+    "commit": "a5f3bbc9533124e85c08a3867941cf762cf989d7",
+    "base": "c619f61f645206db5eeddb62b4a4df7a0891d4bb",
+    "builder": "agent"
+  }
+}
