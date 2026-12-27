@@ -442,6 +442,7 @@ import BraidKnotOctonion.Topology.PL.FanDrop
 import BraidKnotOctonion.Topology.PL.GenBraid.Basic
 import BraidKnotOctonion.Topology.PL.GenBraid.BraidedLevel
 import BraidKnotOctonion.Topology.PL.GenBraid.Closure
+import BraidKnotOctonion.Topology.PL.GenBraid.CycleEdges
 import BraidKnotOctonion.Topology.PL.GenBraid.LevelClosure
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedBasic
 import BraidKnotOctonion.Topology.PL.GenBraid.LiftedClosure
@@ -1511,6 +1512,7 @@ import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
 import MathlibExt.Mean
 import MathlibExt.MeasurableProducts
+import MathlibExt.MeridianCount
 import MathlibExt.MilnorMooreFree
 import MathlibExt.MirrorComplex
 import MathlibExt.MisraMiwa.BasicSerre
@@ -1870,6 +1872,7 @@ import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.CompactQuantum.FusionAmenable
 import MathlibExt.CorepresentationDirection
 import MathlibExt.ChannelExclusion
 import MathlibExt.CoveringCompHomeomorph
@@ -2064,6 +2067,7 @@ import QOU.BraidsAndKnots.GenBraid.ConjMoves
 import QOU.BraidsAndKnots.GenBraid.AnnulusIndexTwo
 import QOU.BraidsAndKnots.GenBraid.AnnulusLinks
 import QOU.BraidsAndKnots.GenBraid.Conjugation
+import QOU.BraidsAndKnots.GenBraid.HadronTrefoil
 import QOU.BraidsAndKnots.GenBraid.ConwayGenus
 import QOU.BraidsAndKnots.GenBraid.CrossingNumber
 import QOU.BraidsAndKnots.GenBraid.DiagramConway
@@ -2196,6 +2200,7 @@ import QOU.BraidsAndKnots.IsospinClassSingleton
 import QOU.BraidsAndKnots.IsospinMurphyOctet
 import QOU.BraidsAndKnots.IsotopeWord
 import QOU.BraidsAndKnots.KLRAlgebraBasic
+import QOU.BraidsAndKnots.KauffmanTLReduction
 import QOU.BraidsAndKnots.KZGroupLikeFormal
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
@@ -2325,6 +2330,8 @@ import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.BraidsAndKnots.WedderburnTrace
 import QOU.BraidsAndKnots.WedderburnUnconditional
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
+import QOU.BraidsAndKnots.WindingEigenforms
+import QOU.BraidsAndKnots.WindingForm
 import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
@@ -4118,6 +4125,7 @@ import QOU.MassTheory.NaStokesKeystone
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.NonAbelianLatticeStokes
 import QOU.MassTheory.NucleonAetherLink
+import QOU.MassTheory.NucleonChain
 import QOU.MassTheory.NucleonOrderingSymmetry
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.OcneanuCoherentTower
@@ -4539,6 +4547,8 @@ import QOU.Nuclear.CKMWebPortCapAndModeSum
 import QOU.Nuclear.CantedIsovectorRmfBindingCollapse
 import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Nuclear.ChargePlacementMirrorLaw
+import QOU.Nuclear.LevelAverageCharge
+import QOU.Nuclear.ChargePerSiteNumbering
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence
@@ -5512,6 +5522,7 @@ import QOU.StandardModel.HiggsCPReadings
 import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
 import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
+import QOU.StandardModel.AdamsLucasVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
@@ -6950,6 +6961,7 @@ import QOU.Transcendental.BraidsAndKnots.WeakVertexCouplingNormalisationArchimed
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealRefutable
 import QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal.WignerSU4FromSpinIsospinRealSatisfiable
+import QOU.Transcendental.BraidsAndKnots.WindingParticles
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramKernelA2MomentSkeleton.MomentsDoNotImplyA2
 import QOU.Transcendental.BraidsAndKnots.YoungDiagramPincerRemainderBounds
@@ -9770,6 +9782,9 @@ import QOU.Transcendental.MassTheory.MassComputationChainRoadmap
 import QOU.Transcendental.MassTheory.MassEndomorphism
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.Corollary16
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.EichlerQMF
+import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence.Theorem15
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiAbsLkLeEnergy
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiBoundHypothesesSatisfiable
 import QOU.Transcendental.MassTheory.MobiusMutualChannel.FourPiIsTheLargestConstant
@@ -10705,6 +10720,7 @@ import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolCommute
 import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolScalar
 import QOU.Transcendental.MathlibExt.Kesten.Banica
 import QOU.Transcendental.MathlibExt.Kesten.CompactQuantumGroup
+import QOU.Transcendental.MathlibExt.Kesten.FusionInvariance
 import QOU.Transcendental.MathlibExt.Kesten.Group
 import QOU.Transcendental.MathlibExt.Kesten.HalfLine
 import QOU.Transcendental.MathlibExt.Kesten.Mean

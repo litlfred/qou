@@ -12,11 +12,13 @@
   ],
   "label": "conj:wenzl-bridge-applicability-qou",
   "kind": "conjecture",
-  "title": "Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
+  "title": "Applicability of the Wenzl bridge in QOU: Temperley--Lieb fullness",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-y-lambda-closed-form-wenzl-bridge",
     "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-jimbo-model",
-    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-ribbon-trace"
+    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-ribbon-trace",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-wenzl-bridge-applicability-qou-sketch"
@@ -24,7 +26,10 @@
   "cites": [
     "references/chlouveraki2016",
     "references/wenzl1988",
-    "references/juyumaya2004"
+    "references/juyumaya2004",
+    "references/kauffman1987",
+    "references/bichon2003",
+    "references/goodman-delaharpe-jones1989"
   ],
   "tags": [
     "wenzl-bridge",
