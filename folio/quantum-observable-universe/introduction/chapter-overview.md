@@ -30,7 +30,7 @@ and its trace is a [categorical action](#def:categorical-action). The [canonical
 
 [*The Mass Endomorphism*](#chap:mass-endomorphism) defines mass as a trace: the Jones–Markov trace of the :refterm[Hecke mass element]{#hecke-mass-element}, paired with a complex volume whose real part gives binding energy and whose imaginary part gives $\beta$-decay energy.
 
-[*$q$-Hyperbolic Geometry*](#chap:climax-volume-mass) connects that trace to the geometry of the knot's complement, where the volume over $\hbar_q^2$ enters the [topological mass formula](#conj:topological-mass-formula).
+[*$q$-Hyperbolic Geometry*](#chap:climax-volume-mass) sets that trace beside the geometry of the knot's complement, whose volume over $\hbar_q^2$ is the [vacuum volume scale](#def:vacuum-volume-scale).
 
 [*Mass Analysis*](#chap:mass-theory) puts it together into one exact pipeline over $\mathbb{Q}(q)$, calibrated by three measurements and nothing else. The proton relation $m_{\mathfrak{p}}/m_e = 2\,\mathrm{Vol}(4_1)F_{\mathrm{Bor}}(q)/\hbar_q^{2} - 12$ fixes $q_0$.
 
