@@ -9,10 +9,11 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 ## 1. Summary
 
 1. The postulates and the frame coaction give an operator and its levels. They do not give a rest energy, a position, a distance or a force.
-2. With the adopted rules, a pair of nucleons of isospin 0 is one word, and it is bound with no strength put in. A pair of isospin 1 needs an additional pull.
-3. The energy rule "-κ log(trace)" cannot give a positive rest energy to both electron and nucleon at real q > 1 (§4).
-4. The rule now adopted repairs this: the energy is the **spread of the logarithm of the braid** (§5). It is positive, additive, unchanged by framing and equal for mirror images at every real q > 1. It is an assumption, not a result.
-5. Under the spread, as under the log rule, joining nucleons does not release word energy near q = 1 while each nucleon keeps its own word (§6). So the third nucleon is still not held firmly. **The plain attraction between touching nucleons is the main missing piece.**
+2. **By the owner's ruling of 12:20 UTC the energy of a state is what the q-ILP minimises** (§5): crossings first, then the full-trace action, on a fixed number of strands with inactive pairs.
+3. It gives a rest cost that is positive, additive and equal for mirror images at every q: the number of crossings.
+4. **It gives no attraction between nucleons.** Two nucleons together cost exactly as much as two apart, for pn, nn and pp, and any braid that really joins them costs more.
+5. **One number from its two levels needs a new constant,** the energy of a crossing measured against κ. The length of an edge stays free.
+6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5.
 
 ## 2. The chain, step by step
 
@@ -21,10 +22,10 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 | Fibre of rank two; crossing σ = q - e; one Markov trace | proved in the paper, with the hypotheses named there | `prop:transcription-fibre-rank-two`, `prop:fusion-rule-semisimple`, `thm:jones-markov-trace` |
 | Operator D = q⁻¹N + (1 - q⁻¹)P | follows from the universal frame coaction and the least calculus (postulate and cited classification) | issue #20051 |
 | Which state a braid word gives | open | the operator commutes with every braid, so it cannot tell two words on the same strands and isospin apart |
-| Rest energy of a word | does not follow; a rule is adopted | §3 to §5 |
+| Rest energy of a word | does not follow; the q-ILP is adopted as its source | §3 to §5 |
 | Position and distance | adopted reading: strands are links of a network; three dimensions for the nucleon only | that a loop is a place; the unit of length |
-| Isospin energy of a nucleus | adopted: one word per cluster of touching nucleons | §6 |
-| Plain pull between touching nucleons | adopted as a form; strength u open | §6, §7 |
+| Isospin energy of a nucleus | adopted earlier: one word per cluster of touching nucleons; not given by the q-ILP | §5.4, §7 |
+| Plain pull between touching nucleons | adopted as a form; strength u open | §5.5, §7, §8 |
 | Motion | K = 1/(4Mℓ²), by hand | the rest energy M and the length ℓ in edges; how a hop acts on the word |
 | Four labels per place, and exclusion | one statement gives the count 4, 6, 4, 1 for nucleons in one place (Lean) | why the full twist of the whole nucleus is 1; several places |
 | Coulomb energy per site for q² ≠ 1 | open; the owner adopted neither averaging nor a correction at q = 1 | which state of an isospin level carries the charge |
@@ -34,9 +35,9 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 
 *Lean, `ConeFormExcluded.lean`.* If P is the closure of N, then tr(NP + PN) = 2 tr(P²) for every word and every state that closes the spinor strand. The paper's route to a rest energy needs the traced square to be a multiple of the cone form, which has no mixed term. That forces the form to vanish. So the rest energy needs a further statement.
 
-*Lean, `RestEnergyLog.lean`.* If the energy is a continuous function of the trace, and separate words add, then it is -κ log(trace). It cannot be the trace itself: two separate copies would not add. The logarithm was already found in `2026-11-28-charge-sector-log-energy.md`. The premise that the energy is a function of the trace was adopted at 11:29 UTC and dropped at 12:13 UTC (§5). κ is the unit of energy and cannot be derived from postulates without a unit.
+*Lean, `RestEnergyLog.lean`.* If the energy is a continuous function of the trace, and separate words add, then it is -κ log(trace). It cannot be the trace itself: two separate copies would not add. The logarithm was already found in `2026-11-28-charge-sector-log-energy.md`. The premise that the energy is a function of the trace was adopted at 11:29 UTC and dropped at 12:13 UTC (§6). κ is the unit of energy and cannot be derived from postulates without a unit.
 
-## 4. The sign problem
+## 4. The sign problem of the log rule
 
 Let b be a pure braid with linking numbers l_ij, and z = log q. Correct the trace m(b) by the linking numbers, so that mirror images agree.
 
@@ -49,9 +50,80 @@ Let b be a pure braid with linking numbers l_ij, and z = log q. Correct the trac
 
 So with one κ > 0, at real q near 1, **the electron comes out negative and the nucleon positive.** Both are positive only when z lies within 22.5 degrees of the imaginary axis. On the unit circle itself every pure braid has rest energy zero or more, because the crossing is unitary. The owner's correction, "we cant limit q to unit circle", rules that out as a repair.
 
-## 5. The adopted rule: the spread of the logarithm
+## 5. The q-ILP as the source of energy
 
-Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only. It replaces -κ log(trace).
+**Setup** (`def:confinement-ilp`, `def:confined-particle`, and the extension with inactive pairs in the thread "Review the classified vertex operators"). The variable is a braid word on a fixed number of strands. Constraints: every live block character is nonnegative, particles are neutral (all pairwise linking numbers of their strands are 0; for a nucleon), and the active strands contain a colourless state. Objective: fewest crossings, then least full-trace action.
+
+### 5.1 One number
+
+- The two levels are an order, not a number. Any energy that keeps the order has the form E = ε·(crossings) + κ·log(action), with ε large enough against κ. The logarithm is needed because crossings add over separate words and the action multiplies.
+- **So one new constant is needed, the ratio ε/κ,** and nothing in the setup fixes it. One of the two is the unit of energy.
+- With the crossing clock a word of c crossings lasts c ticks. That makes c a duration, not an energy. It does not fix ε, and it does not fix the length of an edge.
+
+### 5.2 Signs, mirror images, separate words
+
+| Word | Crossings | Full trace at q = 1.11 |
+|---|---|---|
+| one free strand | 0 | 2.011 |
+| electron σ₀σ₁σ₀ | 3 | 5.621 |
+| its mirror image | 3 | 3.005 |
+| muon σ₀⁴σ₁⁻¹ | 5 | 4.285 |
+| nucleon (σ₀σ₁⁻¹)³ | 6 | 8.120 |
+| its mirror image | 6 | 8.120 |
+
+- **Crossings:** never negative, equal for mirror images, additive. They do not depend on q. Proton and neutron tie.
+- **Action:** the electron and its mirror image differ for q ≠ 1, because the trace of the mirror word is the trace at 1/q. The nucleon and its mirror image agree.
+- The number of crossings belongs to a word on a given number of strands. The Hopf link costs 3 as σ₀σ₁σ₀ and 2 as σ₀².
+
+### 5.3 Two nucleons cost at least as much together as apart
+
+**(a) If each nucleon keeps its own word.** Deleting the strands of B removes crossings and adds none. If what is left is allowed for A, and the same for B, then c(joint) ≥ c(A) + c(B), and the two words side by side reach it. So the joint minimum is the sum. This is the owner's ruling of 2026-11-15 that each particle passes the test alone. *Lean, `NoCrossingRelease.lean`: `crossings_split` and `min_adds`, for the count and the minimum; that deletion acts this way on braids is by hand.*
+
+**(b) If the nucleons may rearrange completely.** Ask only that the whole is neutral and that no strand can be pulled free.
+
+*Claim (by hand).* A neutral braid in which none of n strands can be pulled free has at least 2n crossings on those strands. *Proof.* A strand meets every other strand as often with + as with -, so its number of crossing ends is even. With none it is free. With two it meets one strand only, once + and once -. A strand that crosses to the other side and back with opposite signs stays on the same side of the one it meets (always in front, or always behind), and it meets nothing else, so it can be lifted off. So each strand has at least four ends, and a crossing has two (`two_mul_le`, Lean). Inactive or active pairs do not help: their ends only add. ∎
+
+A nucleon reaches this bound: 6 for 3 strands. So A nucleons cost at least 6A crossings however they rearrange, and A separate nucleons cost exactly 6A.
+
+*Computed.* At exactly 2n crossings the pairs that meet form cycles. All single cycles on n = 4, 5 and 6 strands were listed; none gives a non-trivial braid. Only n = 3 does. So on six strands, 12 crossings means two separate nucleons, and any joined neutral word costs more. The paper's own two-nucleon program agrees: its cheapest bonded word costs 16 with the character test and 20 with the matrix test (`knots-particles-confinement/collision-lagrangian-height.md`).
+
+**(c) The second level does not help.** Among the words that tie at 12 crossings all are two separate words, and the action of separate words is the product. So the energy together is the energy apart.
+
+The proof uses nothing about isospin, so pn, nn and pp agree, and many neutrons do not bind either. Nothing binds.
+
+### 5.4 Every energy rule in use, against the q-ILP
+
+| Rule | With the q-ILP |
+|---|---|
+| Rest energy: -κ log(trace), then the spread | replaced by crossings, then action. Mirror images agree at the first level only |
+| Isospin energy of one word | **gap.** The program picks a word, and a word commutes with isospin, so it cannot see the total isospin |
+| Pressure, and the plain pull u | **gap.** There is no attraction (§5.3) and no distance |
+| Coulomb energy | **gap.** The nucleon words carry no term for charge, and there is no distance |
+| Motion of nucleons | **gap.** Words have no places |
+| Binding, beta and alpha energies | follow from the rows above, so gaps |
+| `def:q-energy` (rest value = trace) and its held rewording | would need new wording. The paper stays as it is until the owner has seen it |
+
+### 5.5 What could be added to the q-ILP
+
+| Addition | Kind | Derived or chosen | What it gives |
+|---|---|---|---|
+| Total isospin T as a block variable, like the colour block | variable | derived in form: the full trace over one block is [2T+1] times the character | κ log[2T+1]. If joined nucleons are one block and separate ones are not, two release 2 log[2] at T = 0 and log([2]²/[3]) at T = 1. **It fails:** T = 1 binds too, and the release of many neutrons, A log[2] - log[A+1], grows with A. It also stays below the cost of joining |
+| -u for each touching pair | objective | chosen, with a free constant | the pull by hand. This is the added pull that the q-ILP was meant to avoid |
+| Superpositions of words instead of one word | variable: amplitudes | chosen; the amplitude of the emitting braid σ² is derived, proportional to h = q - q⁻¹ | see below |
+| Charge, as the ruled term QPair·hol | objective | chosen | no fall-off with distance |
+| Places | variable | chosen ("links are strands") | needed for motion, range and Coulomb |
+
+**Superpositions.** A program that picks one word only sees diagonal values. In quantum mechanics a pull from exchange comes from mixing: the ground state is lowered by (amplitude)²/(cost of the excited state). Here the excited state is an active pair, 2 crossings above, and the amplitude is proportional to h.
+
+- *One isospin pair shared by two nucleons, second order, near q = 1 (by hand):* the lowering is proportional to T(T+1). The part that needs both nucleons is attractive for T = 1 and repulsive for T = 0. **That is the wrong way round for a bound pn pair and unbound nn.**
+- *One colour pair:* no effect between two nucleons at second order, because each is colourless.
+- *Two exchanges of colour pairs:* both nucleons can end colourless. Such a lowering does not depend on isospin and is expected to be attractive, as between neutral atoms. That would be the form of the plain pull, with a size set by h and ε. **Expected, not computed.**
+
+So the additions that come from the setup do not yet give a deuteron. The two-exchange term is the one worth computing.
+
+## 6. The spread of the logarithm (superseded at 12:20 UTC)
+
+Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
 
 Take a word on n strands. Its blocks J have trace weights [2J+1]/[2]ⁿ for each eigenvalue, and the weights add up to 1. Let λ_i be its eigenvalues, with logarithms followed continuously from q = 1. Define
 
@@ -95,7 +167,7 @@ which tends to (κ/2) n(n+2) z² as q → 1. With -κ log(trace) on the unit cir
 5. Following the logarithm from q = 1 is a choice when eigenvalues pass through -1 or meet.
 6. Repetition gives σ², σ⁴, σ⁶ the exact ratios 1 : 4 : 9 at every q. That is a consequence, not a fit, and it was not compared with any mass.
 
-## 6. Light nuclei
+## 7. Light nuclei, with the rules used before the q-ILP
 
 Adopted: each connected cluster of touching nucleons is one word with one spinor strand; its isospin energy is E(2T); plus u for each touching pair. A nucleons of isospin T, at rest, release A·E(1) - E(2T) + u·(touching pairs).
 
@@ -107,7 +179,7 @@ Adopted: each connected cluster of touching nucleons is one word with one spinor
 6. **With motion** (computed at given K and u, which are not derived, with the operator's isospin energy near q = 1): the third nucleon is held weakly or not at all at u = 0, and firmly at K = 0.3, u = 2. The lowest three-nucleon level has spin 1/2, given ordinary spin at q = 1.
 7. **The isospin energy and the cell weights of the binding model exclude each other for nucleons at rest:** matching them needs ρ = -2, and ρ² = [2][3]/[4] is positive with ρ > 0 in the model.
 
-## 7. The pressure as the source of the pull
+## 8. The pressure as the source of the pull
 
 The paper forces a shunt q + 1/q - 2 on the graph of colour levels (`prop:aether-shunt-forced`). If the same shunt holds in space, which is an assumption:
 
@@ -121,17 +193,17 @@ So real q is the better setting for the pull too. Equal sources attract in the G
 
 **The strength does not follow from the rest energy:** in that form a source's own energy and the energy of a pair have the same sign, so sources that attract have negative own energy.
 
-## 8. Open statements, in order of effect
+## 9. Open statements, in order of effect
 
-1. **The strength u** of the pull between touching nucleons, or a proof that motion and the isospin energy do without it.
-2. **Why the spread:** a statement that forces this rule and no other.
-3. **Which braid joins two touching nucleons,** and what a rearrangement conserves.
-4. **How a hop acts on the word.** The computations took the overlap to be 1.
-5. **The number κτ, and the distance between touching nucleons in edges.** With M they give K (§7).
+1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The candidate is the two-exchange term (§5.5).
+2. **The constant ε/κ,** the energy of one crossing against the action.
+3. **Isospin in the q-ILP,** in a form that does not bind neutrons.
+4. **Places and distance in the q-ILP,** for range, motion and Coulomb.
+5. **The length of an edge,** κτ (§8).
 6. **Why the full twist of a whole nucleus should be 1,** and exclusion over several places.
 7. **Which state of an isospin level carries the charge,** from five nucleons on, for q² ≠ 1.
 
-## 9. Literature and corpus
+## 10. Literature and corpus
 
 - V. Jones, *Index for subfactors* (1983): the trace is positive for every number of strands at q = exp(iπ/k). Cited from memory.
 - S. Majid, arXiv:math/9810038, Prop. 2.4: the braided adjoint coaction. In the bibliography.

@@ -14,12 +14,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Status | Meaning | Rules |
 |---|---|---|
 | Derived | follows from other rows or rulings; the row says which | 2 |
-| Ruled | litlfred chose it; it is an assumption, not a result | 14 |
+| Ruled | litlfred chose it; it is an assumption, not a result | 15 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 4 |
 | Open | used without a derivation and without a ruling | 32 |
-| Total | | 56 |
+| Total | | 57 |
 
 ## Mass laws
 
@@ -72,7 +72,8 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 53 | The isospin energy is the rest-energy rule applied to the spinor strand linked once round the nucleus | first-principles derivation only | Ruled | Adopted 2026-12-27 11:46Z. Kept with the energy of row 56, which gives its size with no free number. | qou-imr0 | first principles |
 | 54 | Rest energy = −κ · log(trace); the trace is a weight that multiplies | first-principles derivation; planned for `def:q-energy`, wording held | Ruled | **Replaced in the derivation by row 56, 2026-12-27 12:13Z.** Adopted 2026-12-27 11:29Z. The logarithm is forced by additivity and continuity; that the rest energy is read from this trace is the premise. | qou-imr0 | first principles |
 | 55 | q lies on the unit circle | first-principles derivation only | Ruled | **Withdrawn 2026-12-27 11:59Z: "we cant limit q to unit circle".** Had been adopted at 11:40Z, to be tried. The paper has q real and above 1. A positive trace for every number of strands then asks for q = exp(iπ/k) (Jones 1983, cited). | qou-imr0 | first principles |
-| 56 | The energy of a word is the spread of its logarithm: (κ/2) times the trace-weighted mean squared distance of log(eigenvalue) from its mean | first-principles derivation only | Ruled | Adopted 2026-12-27 12:13Z. Positive, additive, equal for mirror images at every real q above 1. Not shown to be the only such rule. | qou-imr0 | first principles |
+| 56 | The energy of a word is the spread of its logarithm: (κ/2) times the trace-weighted mean squared distance of log(eigenvalue) from its mean | first-principles derivation only | Ruled | **Superseded by row 57, 2026-12-27 12:20Z.** Adopted 2026-12-27 12:13Z. Positive, additive, equal for mirror images at every real q above 1. Not shown to be the only such rule. | qou-imr0 | first principles |
+| 57 | The energy of a state is what the q-ILP minimises: crossings first, then the full-trace action, on a fixed number of strands with inactive pairs | first-principles derivation only | Ruled | Adopted 2026-12-27 12:20Z. As it stands it gives no attraction between nucleons, and one number from its two levels needs a new constant. | qou-imr0 | first principles |
 
 ## Fine-structure constant
 
