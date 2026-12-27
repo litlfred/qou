@@ -8,6 +8,6 @@ export default proposition({
   tags: ["hecke-algebra", "involution", "pmns", "reactor-angle"],
   proofs: ["prf:q-hyperbolic-klein-reflection-reactor-zero"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers QHyperbolicKleinReactorZero (namespace QHyperbolicKlein). Commutative ring, any algebra over it; integral domain with 2 nonzero for the orthogonality. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers QHyperbolicKleinReactorZero (namespace QHyperbolicKlein). Commutative ring, any algebra over it; integral domain with 2 nonzero for the orthogonality. Sorry-free, no measured value." },
   ],
 });

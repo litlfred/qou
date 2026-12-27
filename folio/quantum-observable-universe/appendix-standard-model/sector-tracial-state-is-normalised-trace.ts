@@ -8,6 +8,6 @@ export default proposition({
   tags: ["tracial-state", "sector-mass", "named-choice", "normalisation"],
   proofs: ["prf:sector-tracial-state-is-normalised-trace"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers SectorTracialStateUniqueness. Any commutative ring, any finite index type. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers SectorTracialStateUniqueness. Any commutative ring, any finite index type. Sorry-free, no measured value." },
   ],
 });

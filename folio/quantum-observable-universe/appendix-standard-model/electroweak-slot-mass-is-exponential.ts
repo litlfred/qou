@@ -8,6 +8,6 @@ export default proposition({
   tags: ["electroweak", "mass-slot", "laurent-polynomial", "recurrence"],
   proofs: ["prf:electroweak-slot-mass-is-exponential"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers WZMassLaurent. Commutative ring; ordered commutative ring for the ratio bound. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers WZMassLaurent. Commutative ring; ordered commutative ring for the ratio bound. Sorry-free, no measured value." },
   ],
 });

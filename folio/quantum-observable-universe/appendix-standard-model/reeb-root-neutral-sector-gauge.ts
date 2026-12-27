@@ -9,6 +9,6 @@ export default proposition({
   tags: ["reeb", "charge-step", "root-of-unity", "gauge"],
   proofs: ["prf:reeb-root-neutral-sector-gauge"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers ReebRootNeutralSectorGauge. Commutative ring, Z-graded algebra without zero smul divisors. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers ReebRootNeutralSectorGauge. Commutative ring, Z-graded algebra without zero smul divisors. Sorry-free, no measured value." },
   ],
 });

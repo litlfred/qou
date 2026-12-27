@@ -9,6 +9,6 @@ export default proposition({
   tags: ["quaternion", "complex-structure", "su2-times-u1", "chirality"],
   proofs: ["prf:quaternion-right-complex-structure-breaks-to-su2-u1"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers QuaternionSidedSymmetry. Any commutative ring; 2 cancellable where stated. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers QuaternionSidedSymmetry. Any commutative ring; 2 cancellable where stated. Sorry-free, no measured value." },
   ],
 });

@@ -8,6 +8,6 @@ export default proposition({
   tags: ["hypercharge", "neutral-line", "dirac-neutrino", "schur"],
   proofs: ["prf:neutral-v-line-is-a-dirac-pairing"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers NeutralVLineSearch and NeutralVLineCoev. Commutative ring; integral domain where stated. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers NeutralVLineSearch and NeutralVLineCoev. Commutative ring; integral domain where stated. Sorry-free, no measured value." },
   ],
 });

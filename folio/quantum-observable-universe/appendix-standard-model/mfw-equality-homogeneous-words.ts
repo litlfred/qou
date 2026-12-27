@@ -9,6 +9,6 @@ export default proposition({
   tags: ["morton-franks-williams", "markov-trace", "homogeneous-braid", "hecke-algebra"],
   proofs: ["prf:mfw-equality-homogeneous-words"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers MFWHomogeneousColumns (namespace MFWBraidedTraceDegree). Commutative ring, filtered, with a leading-coefficient map to any commutative ring. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers MFWHomogeneousColumns (namespace MFWBraidedTraceDegree). Commutative ring, filtered, with a leading-coefficient map to any commutative ring. Sorry-free, no measured value." },
   ],
 });

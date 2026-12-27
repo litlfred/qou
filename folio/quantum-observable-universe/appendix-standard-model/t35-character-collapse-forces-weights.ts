@@ -8,6 +8,6 @@ export default proposition({
   tags: ["torus-knot", "hecke-algebra", "character", "alpha-em"],
   proofs: ["prf:t35-character-collapse-forces-weights"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers T35TenLinchpinFromH3 (namespace QOU.AlphaEM.T35Linchpin). Commutative ring with q a unit; the weight statement over Q. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers T35TenLinchpinFromH3 (namespace QOU.AlphaEM.T35Linchpin). Commutative ring with q a unit; the weight statement over Q. Sorry-free, no measured value." },
   ],
 });

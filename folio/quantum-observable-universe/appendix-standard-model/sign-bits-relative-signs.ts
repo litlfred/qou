@@ -8,6 +8,6 @@ export default proposition({
   tags: ["sign-bits", "hypercharge", "witt-class", "orientation"],
   proofs: ["prf:sign-bits-relative-signs"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers SignBitsRelativeSigns. Integer, ZMod and complex algebra. . Sorry-free, no measured value." },
+    { kind: "status", date: "2026-12-27", body: "KG backfill (bean qou-oz1r cluster M part 2). Covers SignBitsRelativeSigns. Integer, ZMod and complex algebra. Sorry-free, no measured value." },
   ],
 });
