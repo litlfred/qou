@@ -24,6 +24,11 @@ def braidOf (w : ℕ → Bool) : ℕ → List (Fin 2 × Bool)
   | 0 => []
   | m + 1 => (bif w m then (0, true) else (1, false)) :: braidOf w m
 
+/-- The entries of the image of a word with one more letter. -/
+theorem img_cons (a : Fin 2 × Bool) (l : List (Fin 2 × Bool)) (i j : Fin 2) :
+    imgZ (a :: l) i j = genZ a.1 a.2 i 0 * imgZ l 0 j + genZ a.1 a.2 i 1 * imgZ l 1 j :=
+  Fin.sum_univ_two fun k => genZ a.1 a.2 i k * imgZ l k j
+
 /-- **The end of the half twists of a word is the image of its braid word** in `SL(2, ℤ)`. -/
 theorem word_symm_eq_img {R : Type*} [CommRing R] (w : ℕ → Bool) (m : ℕ) (x : R × R) :
     (wordEquiv w m).symm x = ((imgZ (braidOf w m) 0 0 : R) * x.1 + (imgZ (braidOf w m) 0 1 : R) * x.2,
@@ -35,10 +40,10 @@ theorem word_symm_eq_img {R : Type*} [CommRing R] (w : ℕ → Bool) (m : ℕ) (
     rw [ih]
     cases h : w m
     · change (_, _ + _) = _
-      simp [braidOf, imgZ, h, genZ, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [braidOf, img_cons, h, genZ]
       ring
     · change (_ + _, _) = _
-      simp [braidOf, imgZ, h, genZ, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [braidOf, img_cons, h, genZ]
       ring
 
 end QOU.Core.LayeredGluing
