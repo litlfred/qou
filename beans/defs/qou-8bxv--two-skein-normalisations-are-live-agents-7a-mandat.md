@@ -133,3 +133,5 @@ Open:
 
 ## 2026-12-27 04:1xZ
 Carl tapped: shell-threading in Hecke form (0.661) and retire the Mirror section (bin 75d457f3ba). Both on PR 20395. Remaining: beta-rate s² vs h₁² recompute decision, pair skein mass S_ab, KZLevelFromHeckeNormalisation docstring.
+
+Assessment 04:2xZ: under the strangelet ruling (s² is the single-crossing decay coupling), the β-rate chain needs no recompute: s² stays the coupling, and (H) only fixed the relation wording. The pair skein mass weights q, q⁻¹ are the symmetric-channel weights under (H), so they are consistent as written. Only a card if Carl wants either changed. Left: KZLevelFromHeckeNormalisation.lean:25 docstring (docs pass).
