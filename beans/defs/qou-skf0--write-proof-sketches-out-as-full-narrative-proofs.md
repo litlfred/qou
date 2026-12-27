@@ -154,3 +154,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: owner chose "Move all to the bin", then "Merge it": PR #20378 (issue #20377) retires the fitted closed forms c_4..c_10; with the merge thread. Still on fitted c_3..c_5, for a separate owner card: rem:q-beta-categorical-precision-ladder, its context and tables, rem:ck-extraction-from-algebraic-rules and the pages that use them.
 
 - 2026-12-27: the 21 blocks of the fitted Q_beta ladder are in the bin (retired-blocks/qbeta-fitted-ladder); PR #20411 (issue #20410), head 8f4630ca713, stacked on #20378, waits for the owner's answer on the wording card. #20365 merged. Still using a fitted c_3: rem-qstar-decay-sector-q0, epistemic-status-of-calibrations, and the shadow gate prop:q-beta-q-eq-one-shadow-gate (c_3 -> -2).
+
+- 2026-12-27, correction: c_3 = 1/2 of def:qbeta-d-frame-ck-ladder (variable hbar_q) does not contradict the fitted c_3 = -2 (variable b hbar_q^2). #20378 and #20411 (head ae1f38fd7cc) are on hold until the owner confirms with the corrected reason. Shallow clone: run strangler-ratchet-diff with --base, or its fetch fills the disk.
