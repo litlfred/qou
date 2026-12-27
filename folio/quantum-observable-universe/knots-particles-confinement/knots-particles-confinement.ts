@@ -216,6 +216,8 @@ export default chapter({
         "proton-normaliser-colour-closure",
         "three-scalings-of-the-singlet",
         "three-scalings-of-the-singlet-proof",
+        "colour-factor-per-baryon",
+        "colour-factor-per-baryon-proof",
         "cp-violation-spectral-form",
         "cp-violation-spectral-form-proof",
         "proton-borromean-assembly-pre-archimedean",

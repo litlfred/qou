@@ -37,7 +37,7 @@ Let $\zeta_n$ denote a primitive $n$-th root of unity.
 | $\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(\zeta_3,\zeta_4)$ — figure-8 + Borromean compositum | 4 | 0 | 2 | 2 |
 | $\mathbb{Q}(\zeta_{60}) = \mathbb{Q}(\zeta_3,\zeta_4,\zeta_5)$ — full compositum | 16 | 0 | 8 | 8 |
 
-By Borel's theorem, $\mathrm{rk}\,K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q} = \mathrm{rk}\,B(F)\otimes\mathbb{Q} = r_2(F)$ for any number field $F$. The indecomposable part of $K_3$ is $K_3^{\mathrm{ind}}$. The Bloch-Wigner regulator $D \colon B(F)\otimes\mathbb{Q} \xrightarrow{\sim} \mathbb{R}^{r_2(F)}$ is an isomorphism after tensoring with $\mathbb{Q}$.
+By Borel's theorem, $\mathrm{rk}\,K_3^{\mathrm{ind}}(F)\otimes\mathbb{Q} = \mathrm{rk}\,B(F)\otimes\mathbb{Q} = r_2(F)$ for any number field $F$. The indecomposable part of $K_3$ is $K_3^{\mathrm{ind}}$. The [Bloch-Wigner regulator](#thm:borel-regulator-bloch-wigner) $D \colon B(F)\otimes\mathbb{Q} \to \mathbb{R}^{r_2(F)}$ is injective, and it becomes an isomorphism $B(F)\otimes\mathbb{R} \cong \mathbb{R}^{r_2(F)}$ after tensoring with $\mathbb{R}$.
 
 **Observation 1.** The figure-8 trace field $\mathbb{Q}(\zeta_3)$ is not a subfield of $\mathbb{Q}(\zeta_5)$. The field $\mathbb{Q}(\zeta_5)$ contains no real quadratic imaginary subfield other than $\mathbb{Q}$. A decomposition inside $B(\mathbb{Q}(\zeta_5))$ cannot include the figure-8 knot.
 
@@ -126,7 +126,7 @@ The conjecture partitions into two claims:
 
 **(C-Hodge).** *The geometric class $[Z]_{\mathrm{Hodge}}$ on Bring's surface coincides with $[Z]_{\mathrm{Bring}}$ in $B(\mathbb{Q}(\zeta_{15})) \otimes \mathbb{Q}$. The Bloch-Wigner evaluation is $D([Z]_{\mathrm{Hodge}}) = 2/(3\pi)$.*
 
-Both claims evaluate in the 4-dimensional space $B(\mathbb{Q}(\zeta_{15}))\otimes\mathbb{Q}$. Borel's regulator provides an isomorphism with $\mathbb{R}^4$. The functional equation of the Dedekind zeta function restricts the line containing $2/(3\pi)$ to $\zeta_{\mathbb{Q}(\zeta_{15})}^*(2)$:
+Both claims evaluate in the 4-dimensional space $B(\mathbb{Q}(\zeta_{15}))\otimes\mathbb{Q}$. Borel's regulator embeds it in $\mathbb{R}^4$ and is an isomorphism after tensoring with $\mathbb{R}$. The functional equation of the Dedekind zeta function restricts the line containing $2/(3\pi)$ to $\zeta_{\mathbb{Q}(\zeta_{15})}^*(2)$:
 
 $$
   \zeta_{\mathbb{Q}(\zeta_{15})}^*(2)

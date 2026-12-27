@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
     "papers/quantum-observable-universe/blocks/def-antiparticle",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",
-    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/thm-hyperbolic-volume-topological-invariant"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
   "tags": [
