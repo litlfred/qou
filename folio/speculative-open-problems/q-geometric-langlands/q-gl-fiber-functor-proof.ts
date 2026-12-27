@@ -5,7 +5,7 @@ export default proof({
   renamedFrom: ["rem:q-gl-fiber-functor-sketch"],
   sketch: true,
   of: "conj:q-gl-fiber-functor",
-  title: "Fibre-functor mediation",
+  title: "Sketch: the normalisation determines the equivalence",
   uses: [],
   tags: ["geometric-langlands", "proof-sketch"],
   authorNotes: [

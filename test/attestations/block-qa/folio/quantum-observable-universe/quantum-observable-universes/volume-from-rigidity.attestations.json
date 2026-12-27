@@ -300,6 +300,22 @@
         "reviewed_at": "2026-12-16T21:52:06.295Z",
         "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
         "notes": "Independent subagent re-review (session 5a1c37cc, #15279): edit strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-6) untouched, prior agreement with volume-from-rigidity.lean preserved."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:36:51Z",
+        "reviewed_sha": "f7981fe678e30547aa69a9cf930fe5199853d824",
+        "field_hash": {
+          "md": "ce563745a1ef",
+          "ts": "43dbfa71caee",
+          "proof_md": "e4df9f182484"
+        },
+        "result": "pass",
+        "evidence": "Items 1 and 2 and the proof were compared with volume_from_rigidity_conditional and checked by hand. The factorisation through the exterior square and the identification of n with the rank of V are marked as not part of the proved statement. The opening and the end of the rank paragraph now say that the condition on the ranks holds for two fundamental strands if the fibre is free of finite rank and delta and delta^2 - 4 are not zero divisors, which is what thm:channel-ranks proves; a first reading at 7849b9ed61 had found these conditions missing. The Lean was compiled at 7849b9ed61 (no error, no sorry; only propext, Classical.choice and Quot.sound) and no Lean file changed up to this commit."
       }
     ],
     "proof-rater-strategy-clarity": [

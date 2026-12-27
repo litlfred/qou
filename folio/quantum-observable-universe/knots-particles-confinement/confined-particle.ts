@@ -5,7 +5,7 @@ export default definition({
   defines: ["confined-particle"],
   title: "Confined particle",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.ConfinedParticle",
+    ref: "qou:QOU.BraidKnot.ConfinedParticle",
     validation: "not_checked",
   },
   cites: ["kawauchi1996", "bokut2001", "kangleeleeoh2002"],
