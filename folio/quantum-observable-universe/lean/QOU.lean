@@ -2263,6 +2263,7 @@ import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.BraidsAndKnots.WedderburnTrace
 import QOU.BraidsAndKnots.WedderburnUnconditional
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
+import QOU.BraidsAndKnots.WindingEigenforms
 import QOU.BraidsAndKnots.WindingForm
 import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra

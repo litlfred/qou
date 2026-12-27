@@ -31,6 +31,13 @@ the classical fact that a connected group of isometries fixes every harmonic for
 `T = a + (1 - a) θι`. This `T` is positive, so `d α = 0` and `L α = d ι α`, and
 `⟨T L α, L α⟩ = ⟨D ι α, L α⟩ = 0`, so `L α = 0`.
 
+**An eigenform with a part of non-zero weight has a positive eigenvalue** (`eigenvalue_pos`). If
+`Δ α = μ α`, then `μ ⟨α, α⟩ = |δ α|² + |D α|²`, so `μ ≥ 0`, and `μ = 0` makes `α` harmonic.
+
+**A connection only shifts the weight** (`mem_of_harmonic_connection`). The proof never uses
+`d² = 0`, so `d` can be a covariant derivative. If `L` is then `n + k` on weight `n`, every harmonic
+form has weight `-k`.
+
 The maps are only additive, and `R` is any commutative ordered ring. The hypotheses hold on a circle
 with any weight (`circle_example`).
 -/
@@ -132,13 +139,13 @@ theorem lie_eq_zero_of_harmonic' (hB : IsPositivePairing B) (hc : IsContactPair 
   nth_rw 1 [← hcartan]
   rw [hadj, h3, map_zero]
 
-/-- **An element that the Lie derivative kills has weight zero**, if `L` is multiplication by `n`
-on the weight space `𝒜 n`. -/
-theorem mem_zero_of_lie_eq_zero [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
-    [DirectSum.Decomposition 𝒜] {L : M →+ M} (hw : ∀ n, ∀ x ∈ 𝒜 n, L x = n • x) {α : M}
-    (hα : L α = 0) : α ∈ 𝒜 0 := by
+/-- **An element that `L` kills has weight `-k`**, if `L` is multiplication by `n + k` on the weight
+space `𝒜 n`. -/
+theorem mem_of_lie_eq_zero [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
+    [DirectSum.Decomposition 𝒜] {L : M →+ M} (k : ℤ) (hw : ∀ n, ∀ x ∈ 𝒜 n, L x = (n + k) • x)
+    {α : M} (hα : L α = 0) : α ∈ 𝒜 (-k) := by
   have h : ∀ (x : M) (n : ℤ), (DirectSum.decompose 𝒜 (L x) n : M) =
-      n • (DirectSum.decompose 𝒜 x n : M) := by
+      (n + k) • (DirectSum.decompose 𝒜 x n : M) := by
     intro x n
     induction x using DirectSum.Decomposition.inductionOn 𝒜 with
     | zero => simp
@@ -147,21 +154,22 @@ theorem mem_zero_of_lie_eq_zero [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup
       by_cases hi : i = n
       · subst hi
         rw [DirectSum.decompose_of_mem_same 𝒜 y.2,
-          DirectSum.decompose_of_mem_same 𝒜 ((𝒜 i).zsmul_mem y.2 i)]
+          DirectSum.decompose_of_mem_same 𝒜 ((𝒜 i).zsmul_mem y.2 (i + k))]
       · rw [DirectSum.decompose_of_mem_ne 𝒜 y.2 hi,
-          DirectSum.decompose_of_mem_ne 𝒜 ((𝒜 i).zsmul_mem y.2 i) hi, smul_zero]
+          DirectSum.decompose_of_mem_ne 𝒜 ((𝒜 i).zsmul_mem y.2 (i + k)) hi, smul_zero]
     | add x y hx hy =>
       simp only [map_add, DirectSum.decompose_add, DirectSum.add_apply, AddSubgroup.coe_add,
         smul_add, hx, hy]
-  have h0 : DirectSum.decompose 𝒜 α =
-      DirectSum.of (fun n => 𝒜 n) 0 (DirectSum.decompose 𝒜 α 0) := by
+  have h0 : DirectSum.decompose 𝒜 α = DirectSum.of (fun n => 𝒜 n) (-k)
+      (DirectSum.decompose 𝒜 α (-k)) := by
     refine DFinsupp.ext fun n => ?_
-    by_cases hn : n = 0
+    by_cases hn : n = -k
     · subst hn; rw [DirectSum.of_eq_same]
     · have h1 := h α n
       rw [hα, DirectSum.decompose_zero, DirectSum.zero_apply, ZeroMemClass.coe_zero] at h1
-      rw [DirectSum.of_eq_of_ne 0 n _ hn]
-      exact Subtype.ext (zsmul_right_injective hn (h1.symm.trans (smul_zero n).symm))
+      rw [DirectSum.of_eq_of_ne (-k) n _ hn]
+      exact Subtype.ext (zsmul_right_injective (show n + k ≠ 0 by omega)
+        (h1.symm.trans (smul_zero _).symm))
   have h2 := congrArg (DirectSum.decompose 𝒜).symm h0
   rw [Equiv.symm_apply_apply, DirectSum.decompose_symm_of] at h2
   exact h2 ▸ SetLike.coe_mem _
@@ -175,7 +183,41 @@ theorem mem_zero_of_harmonic [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
     (hL : ∀ x, δ (d (ι x) + ι (d x)) = d (ι (δ x)) + ι (d (δ x)))
     (hw : ∀ n, ∀ x ∈ 𝒜 n, d (ι x) + ι (d x) = n • x) {α : M}
     (hα : D (δ α) + δ (D α) = 0) : α ∈ 𝒜 0 :=
-  mem_zero_of_lie_eq_zero 𝒜 (L := d.comp ι + ι.comp d) hw
+  neg_zero (G := ℤ) ▸ mem_of_lie_eq_zero 𝒜 (L := d.comp ι + ι.comp d) 0
+    (fun n x hx => by rw [add_zero]; exact hw n x hx)
+    (lie_eq_zero_of_harmonic hB hc hP ha hD hadj hL hα)
+
+/-- **An eigenform with a part of non-zero weight has a positive eigenvalue.** -/
+theorem eigenvalue_pos [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
+    [DirectSum.Decomposition 𝒜] (hB : IsPositivePairing B) (hc : IsContactPair ι θ)
+    (hP : ∀ x y, B (θ (ι x)) y = B x (θ (ι y))) (ha : 0 < a)
+    (hD : ∀ x, D x = a • d x + (1 - a) • θ (ι (d x))) (hadj : ∀ x y, B (D x) y = B x (δ y))
+    (hL : ∀ x, δ (d (ι x) + ι (d x)) = d (ι (δ x)) + ι (d (δ x)))
+    (hw : ∀ n, ∀ x ∈ 𝒜 n, d (ι x) + ι (d x) = n • x) {α : M} {μ : R}
+    (hα : D (δ α) + δ (D α) = μ • α) (h0 : α ∉ 𝒜 0) : 0 < μ := by
+  have hne : α ≠ 0 := fun h => h0 (h ▸ zero_mem _)
+  have hpos : 0 < B α α := (hB.nonneg α).lt_of_ne fun h => hne (hB.definite α h.symm)
+  have h1 : B (δ α) (δ α) + B (D α) (D α) = μ * B α α := by
+    have h3 : B (D (δ α)) α = B (δ α) (δ α) := hadj _ _
+    have h4 : B (δ (D α)) α = B (D α) (D α) := by rw [hB.symm, ← hadj]
+    rw [← hB.smul, ← hα, map_add, AddMonoidHom.add_apply, h3, h4]
+  have h2 : 0 ≤ μ := by
+    refine le_of_not_gt fun h => ?_
+    have := mul_neg_of_neg_of_pos h hpos
+    linarith [hB.nonneg (δ α), hB.nonneg (D α)]
+  refine h2.lt_of_ne fun h => h0 (mem_zero_of_harmonic 𝒜 hB hc hP ha hD hadj hL hw ?_)
+  rw [hα, ← h, zero_smul]
+
+/-- **A connection only shifts the weight.** Replace `d` by a covariant derivative `d` for which
+`dι + ιd` is `n + k` on the weight space `𝒜 n`. Then every harmonic form has the one weight `-k`. -/
+theorem mem_of_harmonic_connection [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
+    [DirectSum.Decomposition 𝒜] (hB : IsPositivePairing B) (hc : IsContactPair ι θ)
+    (hP : ∀ x y, B (θ (ι x)) y = B x (θ (ι y))) (ha : 0 < a)
+    (hD : ∀ x, D x = a • d x + (1 - a) • θ (ι (d x))) (hadj : ∀ x y, B (D x) y = B x (δ y))
+    (hL : ∀ x, δ (d (ι x) + ι (d x)) = d (ι (δ x)) + ι (d (δ x))) (k : ℤ)
+    (hw : ∀ n, ∀ x ∈ 𝒜 n, d (ι x) + ι (d x) = (n + k) • x) {α : M}
+    (hα : D (δ α) + δ (D α) = 0) : α ∈ 𝒜 (-k) := by
+  exact mem_of_lie_eq_zero 𝒜 (L := d.comp ι + ι.comp d) k hw
     (lie_eq_zero_of_harmonic hB hc hP ha hD hadj hL hα)
 
 /-- The hypotheses hold on the circle: the forms `f + g θ` of weight `n`, with `d f = n f θ`. Every
