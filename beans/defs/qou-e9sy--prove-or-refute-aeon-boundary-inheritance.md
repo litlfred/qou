@@ -1,16 +1,15 @@
 ---
 # qou-e9sy
-$schema: bean/1.0.0
-title: 'Prove or refute boundary-data inheritance across adjacent aeons, CCC-2 (conj:aeon-boundary-inheritance)'
-status: todo
+title: Prove or refute boundary-data inheritance across adjacent aeons, CCC-2 (conj:aeon-boundary-inheritance)
+status: in-progress
 type: task
-parent: b9cj
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-27T08:44:00Z
+parent: b9cj
 ---
 
 Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner standing rule 1, verbatim "Yes, standing rule (Recommended)"). Claim: for a chain of adjacent aeons in an affine chart of a QOU, the initial boundary datum CMB(S_0^(k+1)) of each aeon equals the terminal degree >= 1 boundary datum of its predecessor on the shared aeon boundary. The proposition now proves only CCC-1 and CCC-3 (QOU.qou_is_ccc_statement); adjacency gives the shared boundary, but no construction of the CMB datum of an aeon from its predecessor exists, in prose or in Lean.
@@ -26,3 +25,8 @@ RESEARCH: no construction of the CMB datum of an aeon from its predecessor; prov
 ## Filed 2026-12-15
 
 Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+
+## 2026-12-27 08:46Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations'.
