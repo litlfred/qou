@@ -5,7 +5,7 @@ export default definition({
   uses: ["def:confinement-category"],
   defines: ["dressed-particle"],
   title: "Dressed particle via shell-attachment morphism",
-  lean: { ref: "qou:QOU.BraidsAndKnots.DressedParticle",
+  lean: { ref: "qou:QOU.BraidKnot.DressedParticle",
     validation: "not_checked",
   },
   tags: [
