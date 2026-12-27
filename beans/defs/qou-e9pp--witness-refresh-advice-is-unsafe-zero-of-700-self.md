@@ -180,3 +180,9 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 15:00Z — SIXTH run, thread "Drain stability beans, slice 2 of 5"
+`python3 computations/witness_staleness_triage.py` on main 801f7d798f, SHALLOW clone (5m22s):
+decided 531; substantive 43 (8.1 %); cosmetic 0; cosmetic_env_differs 0; cosmetic_import_cone_drift 4; cosmetic_import_infra_only 0; cosmetic_strips_provenance 0; rewritten 484 (91.1 %); unresolvable 0; unparseable 0.
+Headline unchanged across six runs: cosmetic = 0, no self-stale witness is safe to refresh.
+Caveat: rewritten jumped 55 % -> 91 % because this clone is shallow, so most commitSha values cannot resolve; that split is a property of the checkout, not the corpus. Do not compare substantive % to runs 4-5 without a full-history clone. Witness not written (--witness not passed). Bean stays open as the standing re-measure record.
