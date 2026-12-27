@@ -6,13 +6,17 @@ Bean `qou-wkcd`. It continues `2026-12-27-chirality-strand-parity.md`, which ass
 
 1. **Not every strand, but all or none along a crossing.** If a crossing, or any power `σ^k` with `k ≥ 1` and `q > 1`, commutes with isospin, then isospin acts on both strands it joins or on neither. So `S` is a union of connected pieces of the braid.
 2. **The parity rule stays, for the acted strands.** A doublet has an odd number of acted strands and a singlet an even number. The number of all strands does not matter.
-3. **No rearrangement turns the doublet into the singlet.** Products, sums and multiples of letters that commute with isospin commute with it too. The paper's rule for the minimum, the q-ILP (fewest crossings among the confined braids), returns a word in the same crossings. So it keeps `2T³`, and a doublet stays a doublet.
+3. **No rearrangement turns the doublet into the singlet.** Products, sums and multiples of letters that commute with isospin commute with it too. The paper's rule for the minimum, the q-ILP (fewest crossings among the confined braids), returns a braid on the same strands. So it keeps the total `2T³`, and a doublet stays a doublet as a whole.
+
+   The word need not stay connected. For example, a gluon pair inserted on an inverse crossing of the nucleon core gives `σ₀σ₁⁻¹σ₀·σ₁²·σ₁⁻¹σ₀σ₁⁻¹ = σ₀²`, which leaves the third strand loose (found in the review of the vertex operators). Point 1 then holds on each piece, and the parity rule too. If all three strands are acted on, the loose strand is a doublet and the other two strands can be a singlet. The doublet has moved to the loose strand; it has not gone.
 4. **The insertion itself must bring an odd number of acted strands.** The smallest case is one acted Higgs strand. Matter with one strand plus one Higgs strand gives two strands, where a singlet exists.
 5. **On those two strands the least value is the singlet.** An even power of the crossing, such as the Higgs word `σ⁸`, has the value `q⁻⁸` on the singlet and `q⁸` on the triplet.
 
 So there are two ways to have a singlet on a connected word with three strands, such as the electron. Either isospin acts on none of its strands, or an odd number of acted strands is attached to it. It can't act on some of the three.
 
 Points 4 and 5 agree with the ruling of 21 November that the right-handed field is matter and Higgs together.
+
+So a braid that falls apart gives a third way to a singlet: two strands can be one while the loose strand carries the doublet away.
 
 ## A conflict with the paper
 
