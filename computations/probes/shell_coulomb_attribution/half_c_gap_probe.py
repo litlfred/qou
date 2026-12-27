@@ -36,6 +36,30 @@ def shell_dB_C(rows, gamma_rel, rng, C):
     return [mp.mpf(repr(-(dE(r["A"], r["Z"]) + dE(r["A"], r["N"])))) for r in rows]
 
 
+
+_FREE_MP = {}
+
+
+def shell_dB_C_mp(rows, gamma_rel, rng, C):
+    """`shell_dB_C` on the mpmath twins (owner ruling 2026-12-27); the free box is shared across C arms."""
+    cache, dcache = {}, {}
+
+    def dE(A, n):
+        if (A, n) not in dcache:
+            if A not in cache:
+                if A not in _FREE_MP:
+                    _FREE_MP[A] = K.box_levels_mp(A, P.ce.LAMBDA_BAR_PI_FM, 0, True)
+                cache[A] = K.box_levels_mp(A, P.ce.LAMBDA_BAR_PI_FM, C, False, rng)
+            dcache[(A, n)] = K.kruppa_dE_mp(cache[A], _FREE_MP[A], n, mp.mpf(gamma_rel) * P.hbar_omega(A))[0]
+        return dcache[(A, n)]
+
+    out = []
+    for i, r in enumerate(rows):
+        if i % 50 == 0:
+            print(f"    shell_dB_C_mp row {i}/{len(rows)}", flush=True)
+        out.append(-(dE(r["A"], r["Z"]) + dE(r["A"], r["N"])))
+    return out
+
 def main():
     f1 = S.rows_at(S.F1_SHA)
     acc = defaultdict(list)

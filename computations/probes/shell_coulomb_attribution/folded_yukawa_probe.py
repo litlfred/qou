@@ -67,6 +67,90 @@ def radial_levels(V, h, l):
     return np.linalg.eigvalsh(M)
 
 
+
+# ── mpmath twins (owner ruling 2026-12-27: port the shell solver to mpmath) ──
+# The float64 functions above stay for the sibling probes that have not been
+# switched yet. The twins below solve the SAME discretised problem (same grid,
+# same potential, same boundary conditions) in mpf arithmetic: each eigenvalue
+# of the tridiagonal radial matrix is seeded from LAPACK and then refined by
+# Newton iteration on log det(T - lam I) to working precision, and the index of
+# every refined root is certified by a Sturm count, so a seed can neither be
+# lost nor land on the wrong root. The float64 seed is only a starting point;
+# it does not enter any returned value.
+from qou_substrate.precision import COMPUTE_DPS as _MP_DPS  # noqa: E402
+
+
+def fold_shape_mp(r, R, lam=None):
+    """`fold_shape` for one point, in mpf."""
+    lam = mp.mpf(P.ce.LAMBDA_BAR_PI_FM) if lam is None else mp.mpf(lam)
+    mu = 1 / lam
+    r = mp.mpf(r)
+    R = mp.mpf(R)
+    if r <= 0:  # limit r -> 0 of the interior branch: sinh(mu r)/(mu r) -> 1
+        return 1 - (1 + mu * R) * mp.exp(-mu * R)
+    if r <= R:
+        return 1 - (1 + mu * R) * mp.exp(-mu * R) * mp.sinh(mu * r) / (mu * r)
+    return ((mu * R - 1) * mp.exp(mu * (R - r)) + (mu * R + 1) * mp.exp(-mu * (R + r))) / (2 * mu * r)
+
+
+def _sturm_count(diag, e2, lam):
+    """Number of eigenvalues of the tridiagonal (diag, off^2 = e2) strictly below lam."""
+    cnt = 0
+    p = diag[0] - lam
+    tiny = mp.mpf(10) ** (-2 * mp.dps)
+    for i in range(len(diag)):
+        if i:
+            p = diag[i] - lam - e2 / p
+        if p == 0:
+            p = tiny
+        if p < 0:
+            cnt += 1
+    return cnt
+
+
+def _newton_step(diag, e2, lam):
+    """One Newton step on log det(T - lam I) via the pivot recurrence."""
+    p = diag[0] - lam
+    if p == 0:  # lam is an exact root of the working-precision problem
+        return lam
+    dp = mp.mpf(-1)
+    s = dp / p
+    for i in range(1, len(diag)):
+        p_prev, dp_prev = p, dp
+        p = diag[i] - lam - e2 / p_prev
+        if p == 0:
+            return lam
+        dp = -1 + e2 * dp_prev / (p_prev * p_prev)
+        s += dp / p
+    return lam - 1 / s
+
+
+def radial_levels_mp(V, h, l, k=40):
+    """The lowest k eigenvalues of `radial_levels`' matrix, in mpf, Sturm-certified."""
+    n = len(V)
+    h = mp.mpf(h)
+    hb2m = mp.mpf(P.ce.HBAR_C_MEV_FM) ** 2 / mp.mpf(P.M_NUCLEON_MEV)
+    diag = [hb2m / h ** 2 + V[i] + hb2m * l * (l + 1) / (2 * (h * (i + 1)) ** 2) for i in range(n)]
+    e2 = (hb2m / (2 * h ** 2)) ** 2
+    seed = radial_levels(np.array([float(v) for v in V]), float(h), l)[:k]
+    tol = mp.mpf(10) ** (-(mp.dps - 8))
+    out = []
+    for j, s0 in enumerate(seed):
+        lam = mp.mpf(repr(float(s0)))
+        for _ in range(60):
+            nxt = _newton_step(diag, e2, lam)
+            done = abs(nxt - lam) <= tol * (1 + abs(nxt))
+            lam = nxt
+            if done:
+                break
+        else:
+            raise ArithmeticError(f"radial_levels_mp: Newton did not converge (l={l}, j={j})")
+        eps = tol * 1000 * (1 + abs(lam))
+        if _sturm_count(diag, e2, lam - eps) != j or _sturm_count(diag, e2, lam + eps) != j + 1:
+            raise ArithmeticError(f"radial_levels_mp: refined root has the wrong index (l={l}, j={j})")
+        out.append(lam)
+    return out
+
 def well_levels(A, C, Sbar):
     R = LAM * A ** (1.0 / 3.0)
     Rb = R + 8 * LAM

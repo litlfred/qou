@@ -19,7 +19,7 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-set_compute_dps(30)
+set_compute_dps()  # canonical (was 30); shell solver ported to mpmath, owner ruling 2026-12-27
 MAGIC = (8, 20, 28, 50, 82, 126)
 
 
@@ -68,17 +68,27 @@ def score(rows, dB):
     return dict(rms_M=P.rms(M), rms_O=P.rms(O), rms_all=P.rms(e), n_M=len(M), n_O=len(O), s_star_DIAGNOSTIC=s)
 
 
+
+def _arm(rows, rng, c):
+    set_compute_dps()
+    return H.shell_dB_C_mp(rows, mp.mpf("1.2"), rng, c)
+
 def main():
     rows = load()
     acc = defaultdict(list)
     for r in rows:
-        acc[r["A"]].append(float(r["Bp"]) / r["A"])
-    K.SBAR.update({A: sum(v) / len(v) for A, v in acc.items()})
-    C = float(-(P.Q0 - 1))
-    rng = F.LAM / 2
+        acc[r["A"]].append(r["Bp"] / r["A"])
+    K.SBAR.update({A: mp.fsum(v) / len(v) for A, v in acc.items()})
+    C = -(P.Q0 - 1)
+    rng = mp.mpf(P.ce.LAMBDA_BAR_PI_FM) / 2
     arms = {"ZERO": [mp.mpf(0)] * len(rows), "PROD": [r["shell"] for r in rows]}
-    for name, c in (("KR(C)", C), ("KR(C/2)", C / 2), ("KR(0)", 0.0)):
-        arms[name] = H.shell_dB_C(rows, 1.2, rng, c)
+    kr = (("KR(C)", C), ("KR(C/2)", C / 2), ("KR(0)", mp.mpf(0)))
+    # The three C arms are independent mpf solves; run them in parallel.
+    import multiprocessing as _mpc
+    with _mpc.get_context("fork").Pool(len(kr)) as pool:
+        done = pool.starmap(_arm, [(rows, rng, c) for _, c in kr])
+    for (name, _), dB in zip(kr, done):
+        arms[name] = dB
         print(name, "done", flush=True)
     res = {k: score(rows, v) for k, v in arms.items()}
     z = res["ZERO"]["rms_M"]
