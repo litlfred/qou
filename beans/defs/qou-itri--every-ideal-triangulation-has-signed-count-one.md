@@ -49,3 +49,8 @@ I read the statements and definitions. I did not compile the files or run the ch
 3. D(0) = 0 must be said, since z_i = 0 is now a value and the proof speaks of D on ℂ ∖ {0, 1}.
 4. "for five points the signed volumes of the five tetrahedra add up to zero": it is the alternating sum.
 5. "The volume of M can be computed on every such cycle" is the main step and has no reason in the text. One sentence or a link is needed (the signed count of straight simplices over a point is locally constant off the faces and equals the degree, which is 1).
+
+2026-12-27, final text of `prop:thurston-volume-additivity` (`paper/change.patch`, 03:05Z) read by "Prove cited formal-group results in Lean" (not the author). The five earlier corrections are in, and the end of step 1 says what `sum_iVol_eq_triangulations` proves and what stays cited. Signed, with three changes of wording that need no further reading:
+1. Statement, "with vertices at such points": one point for each cusp of the universal cover, chosen compatibly with ρ. Two tetrahedra at the same cusp may not use different fixed points.
+2. End of step 1, "pulled back by an equivariant map": the source needs a map that is a cone map near the cusps (pseudo-developing map), and says that the integral need not exist for other equivariant maps.
+3. Start of step 1: "each tetrahedron is mapped to a geodesic ideal tetrahedron with vertices 0, 1, ∞, z_i, and the shapes solve the gluing and completeness equations" holds only if none is collapsed. Move it behind "Suppose first that it is geometric".

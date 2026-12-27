@@ -34,3 +34,5 @@ Signed for the statement as it stands: the same `pt'` for both triangulations. B
 1. The source (Theorem on two pseudo-developing maps) also proves independence of the ideal points. Take `pt'` for the first and `pt''` for the second triangulation, both equivariant for φ'; `sum_iVol_eq_of_homologous` on main already takes two maps, and the proof passes `hpt` twice.
 2. An equivariant `pt'` exists only if the image of each cusp group fixes a point at infinity. The source excludes the dihedral image (ℤ/2 × ℤ/2, half-turns about orthogonal axes). The text says "any representation" and needs this condition.
 3. The theorem is about the sum of the straight volumes. That this equals the integral of the pulled-back volume form is not proved here; define the volume of ρ as the sum, or cite that part.
+
+2026-12-27: the statement with two equivariant maps `pt₁`, `pt₂` (litlfred/qou#20400, head 2eb59a5798) is read by the same second reader; nothing else in it changed. The signature covers it.
