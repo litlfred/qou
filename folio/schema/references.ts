@@ -4902,6 +4902,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "schwinger1951" },
   { id: "savran2013" },
   { id: "sanchez2006" },
+  { id: "riisager1992" },
+  { id: "raman2001" },
+  { id: "pritychenko2016" },
+  { id: "ritt1922" },
+  { id: "ruelle1976" },
+  { id: "riley1975" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
