@@ -506,3 +506,6 @@ Slice 3 takes the top-level computations/*.witness.json reds (72 on the 17:30Z c
   - 6 are real value moves: atom-vhyp-bar-trace-test, b3-charge-decomposition-a3, binding-observe-last, delta-lambda-z4N-phase4, vol-density-per-block-wiring, and li2q-fbor (a CODATA reference change).
   - he4-rho-F-cpt now passes; refreshed on PR 20910.
   - The probe-4e flip is not from probe-4 (1e-13 noise); its source (1b, 4b or 4c) is still untraced.
+
+
+2026-12-27 (thread Drain stability epic, third sibling): probes/ group re-run, measured only, nothing committed. 21 honest reds, 1 refusal by design, 6 whose numbers move (owner call), 3 at low compute precision. Table: /mnt/project-files/ad4t-probes-2026-12-27/probes-group.md
