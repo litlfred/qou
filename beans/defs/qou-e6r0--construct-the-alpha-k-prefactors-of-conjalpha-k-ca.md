@@ -1,7 +1,7 @@
 ---
 # qou-e6r0
 title: Construct the alpha_k prefactors of conj:alpha-k-categorical-closure and decide which closure they satisfy
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -32,3 +32,6 @@ Claimed by 'Drain the exposition backlog lane' (from the 10:55Z free list).
 
 ## 2026-12-27 11:44Z
 The owner approved it; it is litlfred/qou#20616.
+
+## 2026-12-27 completed
+PR litlfred/qou#20616 merged: prop:markov-prefactor-resummation replaces conj:alpha-k-categorical-closure. That the mass tower uses these representatives stays open in conj:alpha-k-derivation-procedure.

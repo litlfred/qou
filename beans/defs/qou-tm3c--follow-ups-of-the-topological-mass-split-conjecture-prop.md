@@ -116,3 +116,5 @@ qou-mfv6 refutes conj:quantum-dilogarithm-binding-energy, so dependents of this 
 
 ## 2026-12-27 11:55Z ("Drain the exposition backlog lane")
 First part taken. conj:quantum-dilogarithm (transient trace = Φ_q(z_i)) is false: a trace is additive in the cycle, and both dilogarithms are positive and strictly increasing on (0, 1]. Lean: QOU/LiftingDescent/TransientTraceNotDilog.lean and JetLevelTrace.transient_trace_not_dilog, ordered commutative rings, standard axioms. Branch claude/transient-trace-dilog; owner card pending. Still open here: conj:topological-decomposition-mass (needs a non-additive source for its dilogarithm terms) and the other parts.
+
+Owner tapped "Replace it, merge when checks pass" 12:13Z. PR litlfred/qou#20711, handed to the merge manager.
