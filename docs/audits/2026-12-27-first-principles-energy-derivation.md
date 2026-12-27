@@ -925,11 +925,19 @@ At q = 1.1 these are 5 and 13 steps of the N64 lattice, as the other thread foun
 - **When x is small** only the cheapest word matters, and the sum becomes the q-ILP: crossings first.
 - **At a contact** both "nothing" and "one pass" are allowed. The sum is 1 + x⁹ρ, which is above 1 when ρ > 0. **So there is a pull even though the pass costs nine crossings.** The conflict was between a cheapest word and a sum.
 
+**Status: a labelled probe, not an energy rule.** The ruling of 2026-12-04 keeps the cheapest word as the ground state, and allows averages over the partition function Z = Σ q^(-cost) only as a labelled probe. The sum above is of that kind, so nothing in this section replaces the q-ILP. (Added at 15:35 UTC; the thread on alpha and beta decay pointed it out.)
+
 **What it says about the ruled bond.** For one contact of two strands the sum is 1 + s·x·σ, with s the sign from exchanging two strands. It is a multiple of e = q - σ exactly when s = -1 and x = 1/q:
 
 > 1 - σ/q = e/q.
 
 So **if** the ruled bond is this sum, then x = 1/q, that is **ετ = log q**. This is the equal clock that §5.37 had to assume, and it fixes the ratio κ/ε of §5.1. That φ = -1/q makes 1 + φσ reproduce itself is from the thread on alpha and beta decay. New here is reading its size as the cost of one crossing.
+
+*Extra inputs in this reading* (from the same thread, `contact-strength.md`):
+
+- The q-ILP as written leaves x free. The paper has x = 1/q only in the definition of Z (`q-ilp-crystal-limit`), without the weight ρ and without the sign s.
+- σ⁻¹ is left out. With σ⁻¹ allowed at the same x and sign, the contact is 1 - (σ + σ⁻¹)/q. That is -q⁻² on isospin 1 and 2 + q⁻² on isospin 0, which is not a multiple of e.
+- With isospin alone, x = 1/q is the break-even point: a word of n crossings has size at most qⁿ. For smaller x no word pays for its crossings. For larger x the gain has no limit. With colour and spin the bound is different.
 
 **What it gives for two nucleons** (`one_rule.py`). The weight of a pass with its exchange signs is q⁵ for the deuteron and q for two neutrons, by the same thread. Let light take k rounds to cross a contact, l = kτ. Then, with x = 1/q:
 
