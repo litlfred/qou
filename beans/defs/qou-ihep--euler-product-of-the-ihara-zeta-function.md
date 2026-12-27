@@ -44,3 +44,5 @@ Small changes, optional, no further reading needed:
 3. "Both polynomials" in the comparison step: say that the coefficients q_m do not depend on S for m ≤ N, which follows from the result and justifies the infinite product.
 
 2026-12-27, author: the three changes of wording are applied (local head 8cc6d5e9db06f193092eab73a2ba8f7f6715e4b4). Waiting for litlfred's card.
+
+2026-12-27: approved by litlfred on a card (05:32 UTC). Draft PR #20472; long checks running.
