@@ -2,13 +2,13 @@
 # qou-gjkv
 $schema: bean/1.0.0
 title: 'wave5: post-C-to-D corpus-wide witness regen (162 producers)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:14:24Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:05:00Z
 parent: qou-5vkl
 ---
 
@@ -310,3 +310,9 @@ Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl bea
 
 ## 2026-12-27 (thread "Drain stability beans, slice 3 of 5"; no change made)
 Not enacted: regenerating 162 producers' witnesses is a bulk sweep, which waits on the owner under the 2026-09-07 ask-first rule; nothing on main since 12-15 settles it. Claim released.
+
+## 2026-12-27 15:05Z owner card + review attempt (thread "Drain stability beans, slice 3 of 5")
+Owner chose "Review the August results" (card 2026-12-27 14:53Z). Claimed for that.
+**The August per-witness report cannot be reviewed: it was never committed.** `scratchpad/wave5.json` was a local scratch file; branch `claude/anchor-followups-2026-08-08` (c4c1e27984) holds only the driver `computations/witness_regen_wave.py` and this bean, and the 57 VALUES diffs were reverted. All that survives is the summary above.
+Every witness that summary names was checked on origin/main 527b0f187b: all 14 (the 3 sign flips, the bucket-C top movers, and the three largest string movers) were regenerated after the wave, with computedAt between 2026-08-29 and 2026-12-26. So for those 14 the August classification is superseded by values already on main.
+Corpus-wide, 136 live witnesses still carry computedAt before 2026-08-10, i.e. older than the C-to-D landing; 547 have no computedAt. List: /mnt/project-files/slice3/witnesses-computed-before-2026-08-10.txt. Whether a given one depends on the Markov convention is not measured here.
