@@ -19,3 +19,5 @@ On main: `CompactQuantumGroup.amenable_iff_mem_spectrum` (Banica 6.1) for a comp
 - [ ] Owner card, PR.
 
 2026-12-27T20:40Z: Theorems 4.3 and 4.4 compile (`coamenable_tfae`, `isCoamenable_iff_mem_spectrum`; axioms propext, Classical.choice, Quot.sound). Next: library entry, repository checks, owner card.
+
+2026-12-27T21:00Z: the branch `claude/cited-results-kyed-coamenable` (local, commit b7b7505802) also proves Banica and Vergnioux 2009, Proposition 2.1 (polynomial growth implies amenability; `banicavergnioux2009`, new library entry arxiv-math-0611232v3). Their Theorem 4.1 (exponential growth of A_o, A_u, A_s) is not in Lean: it needs the classification of the irreducible corepresentations. Checks running, then the owner card.
