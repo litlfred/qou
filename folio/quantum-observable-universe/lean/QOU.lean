@@ -1198,6 +1198,7 @@ import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DolbeaultTwist
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.FibonacciCurvature
 import MathlibExt.FibredChains
 import MathlibExt.FibredContraction
 import MathlibExt.FibredValue
