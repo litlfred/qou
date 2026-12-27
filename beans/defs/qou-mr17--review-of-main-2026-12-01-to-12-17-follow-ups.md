@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-27T22:44:51Z
 parent: qou-xip2
 ---
 
@@ -87,3 +87,7 @@ Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics 
 ## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
 
 Item 4 re-measured on main 801f7d798f. The nine-strand witness it named is no longer reported. --check is now red on two other SELF-stale witnesses: weinberg-two-stage-chiral-threshold (re-run gives an identical payload; refreshed in PR #20804) and dn2m-stage20-ln-fp (producer gained only an env-gated DN2M_GAP=surface arm; regeneration needs the stage-19 precompute, left to the dn2m arc), plus the routine ACCURACY.md --write. Issue #20803. Once #20804 merges, every item of this digest is settled; the check going red for new witnesses is ongoing hygiene, not this bean.
+
+## 2026-12-27T22:44:51Z — thread "Drain stability epic, fourth sibling"
+
+Item 4 re-measured after merging main: --check red on three SELF-stale witnesses (k4-colour-tower-slots-k2, dn2m-stage8, dn2m-stage20). All three producers changed only in d512712e70 (strict mpf JSON encoder), which cannot change the output. k4 was re-run with the full environment, payload identical (PR #20804, 1c94239a65). The two dn2m witnesses need the stage-19 precompute, so they are left to the dn2m arc. The digest items are settled once #20804 merges. A red --check from new witnesses is ongoing hygiene, not this bean.
