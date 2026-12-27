@@ -17,7 +17,8 @@ Let `V` be a free module of rank three over an integral domain `K`.
 
 The last two are the facts about centralizers that `finrank_subalgebra_le` uses.
 
-The base is an integral domain, and `V` is a free module. Over a ring with zero divisors the rank of a kernel can be too large, and the bounds fail.
+The base is an integral domain, and `V` is a free module. Over a ring with zero divisors the rank of a
+kernel can be too large, and the bounds fail.
 -/
 
 namespace MathlibExt.ThreeSymmetric.Commutant
