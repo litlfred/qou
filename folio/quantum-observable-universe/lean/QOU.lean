@@ -10119,6 +10119,8 @@ import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology.FinrankUnitaryInvariantsBasic
 import QOU.Transcendental.MathlibExt.GeneralLinearComparison
+import QOU.Transcendental.MathlibExt.GenericLabels.AvoidQuadratic
+import QOU.Transcendental.MathlibExt.GenericLabels.Equivariant
 import QOU.Transcendental.MathlibExt.GermStabiliserCyclicReal
 import QOU.Transcendental.MathlibExt.GibbsRatioMonotonicity
 import QOU.Transcendental.MathlibExt.GramCoordinates
