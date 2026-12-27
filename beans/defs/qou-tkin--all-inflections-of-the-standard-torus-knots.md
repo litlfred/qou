@@ -1,7 +1,7 @@
 ---
 # qou-tkin
 title: "All inflections of the standard torus knots, and the differentiation behind them"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

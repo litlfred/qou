@@ -1,7 +1,7 @@
 ---
 # qou-whld
 title: "Casimir homotopy over commutative rings, Whitehead's lemmas and Weyl's theorem"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

@@ -2,7 +2,7 @@
 # qou-cnd7
 $schema: bean/1.0.0
 title: "A primitive, not self-dual, three-dimensional representation of B3 has conductor seven"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
