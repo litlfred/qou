@@ -57,6 +57,15 @@ decided, so N44 shrinks from one real number to a binary choice inside this clas
 under the pair, and a classical rule where both lower the share at first order is incompatible with
 it in both orientations. The orientation stays open.
 
+## Result 6 (2026-12-27): bar invariance orients the pair, given one premise
+
+Turaev–Viro local weights in the symmetric normalisation (edge weights, the Kirillov–Reshetikhin
+6j symbols) are ratios of quantum integers and so are fixed by `q ↦ q⁻¹` (Turaev–Viro 1992;
+Kirillov–Reshetikhin 1989). Of the T4 pair, `[2]²/[4]` is fixed and `[4]/(q[2]²)` is not: its bar
+image is `q²` times itself (exact, `bar_orientation_probe.py`; Lean section BarOrientation). So if
+the tetrahedron's factor is a Turaev–Viro weight, it is `[2]²/[4]`. Neither member is a single 6j
+symbol with spins up to 3/2. Preregistered as Addendum T6; prediction held.
+
 ## What is not derived
-The energy reading (binding proportional to a trace weight). Why the cell factors should be single trace weights; which of the two T4 orientations N44 takes. A Turaev–Viro cell
+The energy reading (binding proportional to a trace weight). Why the cell factors should be single trace weights; which of the two T4 orientations N44 takes, beyond Result 6 (that settles it only if the tetrahedron factor must be a Turaev–Viro weight). A Turaev–Viro cell
 amplitude with mixed bonded and unbonded labels. Nothing is wired; no measured value is used.
