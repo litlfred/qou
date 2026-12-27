@@ -2370,6 +2370,7 @@ import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
 import QOU.Core.CategoricalHamiltonianLegendre
 import QOU.Core.CategoricalLagrangianTwoTermBridge
+import QOU.Core.CategoricalWickRotation
 import QOU.Core.CausalGlideAndSpiroidOpening
 import QOU.Core.Cech.BringTriSurface
 import QOU.Core.Cech.CoefficientChange
@@ -3182,6 +3183,7 @@ import QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals
 import QOU.EightfoldWay.QGaussianWedderburnJucysAndQuantumWeights
 import QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing
 import QOU.EightfoldWay.RadiativeRemainders
+import QOU.EightfoldWay.SelfDualProjectiveLift
 import QOU.EightfoldWay.SelfDualSectorConfinement
 import QOU.EightfoldWay.SlotFromEvenShape
 import QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting
