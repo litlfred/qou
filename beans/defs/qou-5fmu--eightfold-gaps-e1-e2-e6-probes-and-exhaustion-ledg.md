@@ -2,7 +2,7 @@
 # qou-5fmu
 $schema: bean/1.0.0
 title: 'Eightfold gaps E1, E2, E6: probes and exhaustion ledger'
-status: in-progress
+status: todo
 type: task
 tags:
     - github-issue
@@ -17,3 +17,4 @@ Mirrors GitHub issue https://github.com/litlfred/qou/issues/14051 (#14051). File
 - 2026-12-22 triage: PR #14052 merged 2026-12-18 with the probes and exhaustion ledger. E6: anomaly cancellation cannot exclude mirror generations (scope b). E1/E2: no object with dim V = 3 is produced. The gaps themselves stay open.
 
 - 2026-12-27T12:30Z claimed by thread "Finish eightfold SU(3) and GMO" (session_0151ZZK1HSqbAdAbgME3jr3v). Next step (2) of the audit: P-E1b in Lean. Branch claude/e1-diquark-antiquark-qdim-2026-12-27 (093c6606656): `diquark_qdim_eq_antiquark_iff`, u_{N+1}u_N = u_2 u_{N+1} ↔ N = 2 over an ordered comm ring with δ ≥ 2; lean-direct clean, standard axioms. Restates E1, does not close it. PR waits on the owner's card (math PR).
+- 2026-12-27T12:40Z PR #20654 merged (P-E1b in Lean). E1, E2, E6 stay open; released back to todo. Next per audit: braid-side test of Λ²V ≅ V* (step 1), preregistered first.
