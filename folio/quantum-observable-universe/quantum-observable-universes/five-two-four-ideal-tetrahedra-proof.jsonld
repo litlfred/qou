@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that the four ideal tetrahedra triangulate the quotient by Riley's group of $5_2$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra"
+    "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra",
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement"
   ],
   "text": "five-two-four-ideal-tetrahedra-proof.md",
   "provenance": "authored"

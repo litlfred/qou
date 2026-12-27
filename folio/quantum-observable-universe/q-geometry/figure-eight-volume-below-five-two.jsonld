@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron",
     "papers/quantum-observable-universe/blocks/lem-five-two-angles-exceed-two-ninths-pi",
     "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation",
-    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement"
   ],
   "cites": [
     "references/rivin1994",
