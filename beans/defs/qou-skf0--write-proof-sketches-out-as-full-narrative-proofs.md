@@ -158,3 +158,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 - 2026-12-27, correction: c_3 = 1/2 of def:qbeta-d-frame-ck-ladder (variable hbar_q) does not contradict the fitted c_3 = -2 (variable b hbar_q^2). #20378 and #20411 (head ae1f38fd7cc) are on hold until the owner confirms with the corrected reason. Shallow clone: run strangler-ratchet-diff with --base, or its fetch fills the disk.
 
 - 2026-12-27: owner confirmed merging #20378 and #20411. The last seven pages on the fitted c_3 are retired in PR #20431 (issue #20429, head 5e77d774212, stacked on #20411); wording card pending.
+
+- 2026-12-27: owner approved PR #20431; with the merge thread.
