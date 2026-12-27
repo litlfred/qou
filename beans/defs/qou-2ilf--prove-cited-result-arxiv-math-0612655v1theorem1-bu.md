@@ -52,3 +52,5 @@ First piece: the algebra of 3-symmetric spaces. For a Lie algebra over a commuta
 2026-12-26: PR #20275 (approved by litlfred, DR-2931) is labelled ready-to-merge.
 
 2026-12-27: the algebra part is written and handed to the merge manager, in this order: #20275, #20308 (uniqueness on S⁶, Sp(2)/U(1)Sp(1), S³ × S³ under SU(2)³; the Lie algebra G₂ as derivations of the octonions), #20312 (Proposition 2.5, S³ × S³ under SU(2)² only), #20325 (the concrete algebras of SU(3)/T² and Sp(2)/U(1)Sp(1) as linear maps). Owner approvals DR-2931, DR-2987, DR-2988, DR-2989. Theorem 1 is not proved. Left: Lemma 5.1 (the list of pairs; the source uses Myers' theorem and the homotopy sequence), the four spaces as manifolds (Nonempty ButruilleTheory), isometry groups, coverings.
+
+2026-12-27: #20275, #20308, #20312 and #20325 merged. The uniqueness part is on main on the level of Lie algebras for all four spaces. Theorem 1 is not proved. Lemma 5.1 is started on branch claude/project-thread-e5cdx0-nk9 (ThreeSymmetricIsotropy.lean, ThreeSymmetricSubalgebra.lean).
