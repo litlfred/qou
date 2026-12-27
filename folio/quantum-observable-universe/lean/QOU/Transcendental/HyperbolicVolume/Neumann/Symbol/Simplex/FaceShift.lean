@@ -39,7 +39,7 @@ theorem faceTerm_shift {x : A → Fin 2 → ℂ} {c : A → A → ℂ} {s : A �
   have h1 : faceInt B (fun r => l a r + k a * (Real.pi * Complex.I)) = faceInt B (l a) := by simp only [faceInt, fderiv_add_const]
   have h2 := coneTerm_shift h.cone k
   have h3 : coneTerm x c (col (B ![0, 1])) (fun i => l i ![0, 1] + k i * (Real.pi * Complex.I)) a b d = _ := h2
-  simp only [faceTerm, h1, edgeInt_add_const hV hS ha hb, h3, shiftEdge, ← map_add, ← map_sub]
+  simp only [faceTerm, h1, edgeInt_add_const hV (fun t ht => hS ⟨fun j => by fin_cases j <;> [exact sub_nonneg.2 ht.2; exact ht.1], by simp [Fin.sum_univ_two]⟩) ha hb, h3, shiftEdge, ← map_add, ← map_sub]
   have h4 : ∀ (u v w : ℂ) (T : CModPiSq), cls u + (T + cls v) = cls w + T + cls (u + v - w) := fun u v w T => by
     rw [map_sub, map_add]; abel
   rw [h4 _ _ (faceInt B (l a) - edgeInt (l a) (l b))]

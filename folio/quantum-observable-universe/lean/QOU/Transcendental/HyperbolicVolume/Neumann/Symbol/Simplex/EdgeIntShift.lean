@@ -14,7 +14,7 @@ open QOU.Core.CornerSimplex
 open MeasureTheory Set
 
 /-- **The integral of `½ (f dg - g df)`** when `f` and `g` change by constants. -/
-theorem edgeInt_add_const {f g : (Fin 2 → ℝ) → ℂ} {V : Set (Fin 2 → ℝ)} (hV : IsOpen V) (hS : corner ℝ 2 ⊆ V) (hf : ContDiffOn ℝ 1 f V)
+theorem edgeInt_add_const {f g : (Fin 2 → ℝ) → ℂ} {V : Set (Fin 2 → ℝ)} (hV : IsOpen V) (hS : ∀ t ∈ Icc (0 : ℝ) 1, ![1 - t, t] ∈ V) (hf : ContDiffOn ℝ 1 f V)
     (hg : ContDiffOn ℝ 1 g V) (α β : ℂ) :
     edgeInt (fun r => f r + α) (fun r => g r + β) =
       edgeInt f g + (α * (g ![0, 1] - g ![1, 0]) - β * (f ![0, 1] - f ![1, 0])) / 2 := by
@@ -22,8 +22,7 @@ theorem edgeInt_add_const {f g : (Fin 2 → ℝ) → ℂ} {V : Set (Fin 2 → �
   have hφ : ContDiff ℝ 1 φ := contDiff_pi.2 fun j => by
     fin_cases j
     exacts [contDiff_const.sub contDiff_id, contDiff_id]
-  have hφS : ∀ t ∈ Icc (0 : ℝ) 1, φ t ∈ V := fun t ht => hS
-    ⟨fun j => by fin_cases j <;> [exact sub_nonneg.2 ht.2; exact ht.1], by simp [φ, Fin.sum_univ_two]⟩
+  have hφS : ∀ t ∈ Icc (0 : ℝ) 1, φ t ∈ V := hS
   have hW : IsOpen (φ ⁻¹' V) := hV.preimage hφ.continuous
   have hc : ∀ {k : (Fin 2 → ℝ) → ℂ}, ContDiffOn ℝ 1 k V → ContDiffOn ℝ 1 (fun t => k (φ t)) (φ ⁻¹' V) := fun hk => hk.comp hφ.contDiffOn fun t ht => ht
   have hd : ∀ {k : (Fin 2 → ℝ) → ℂ}, ContDiffOn ℝ 1 k V → ∀ t ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun t => k (φ t)) (deriv (fun t => k (φ t)) t) t :=

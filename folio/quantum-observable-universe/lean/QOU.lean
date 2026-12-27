@@ -8095,6 +8095,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.SignedIntegra
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.SignedIntegralDet
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.SimplexIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmul
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmulScale
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.VolCoordPt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv

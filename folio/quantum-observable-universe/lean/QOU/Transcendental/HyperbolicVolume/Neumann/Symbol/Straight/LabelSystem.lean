@@ -49,18 +49,18 @@ noncomputable def LabelSystem.triTerm (L : LabelSystem u A) (β : (Fin 3 → ℝ
 
 /-- **The term of a triangle does not depend on the sign of the frame.** -/
 theorem LabelSystem.triTerm_congr (L : LabelSystem u A) {β β' : (Fin 3 → ℝ) → SL2C} {U U' : Set (Fin 3 → ℝ)} (h : IsSheet u U β)
-    (h' : IsSheet u U' β') {a : Fin 3 → A} (hr : ∀ r ∈ corner ℝ 2, 0 < rad (L.pos ∘ a) r)
-    (hU : ∀ r ∈ corner ℝ 2, straightPt (L.pos ∘ a) r ∈ U ∩ U') : L.triTerm β' a = L.triTerm β a := by
+    (h' : IsSheet u U' β') {a : Fin 3 → A} (hr : ∀ r ∈ corner ℝ 2 \ {0}, 0 < rad (L.pos ∘ a) r)
+    (hU : ∀ r ∈ corner ℝ 2 \ {0}, straightPt (L.pos ∘ a) r ∈ U ∩ U') : L.triTerm β' a = L.triTerm β a := by
   let P := straightPt (L.pos ∘ a)
   obtain ⟨hVo, hP, -⟩ := contDiffOn_straightPt (L.pos ∘ a)
-  have key : ∀ r ∈ corner ℝ 2, (∀ᶠ q in 𝓝 r, β' (P q) = β (P q)) ∨ ∀ᶠ q in 𝓝 r, β' (P q) = -β (P q) := fun r hrr => by
+  have key : ∀ r ∈ corner ℝ 2 \ {0}, (∀ᶠ q in 𝓝 r, β' (P q) = β (P q)) ∨ ∀ᶠ q in 𝓝 r, β' (P q) = -β (P q) := fun r hrr => by
     have hc : ContinuousAt P r := hP.continuousOn.continuousAt (hVo.mem_nhds (hr r hrr))
     have h1 : ∀ i j, ContinuousAt (fun q => β q i j) (P r) := fun i j => (h.smooth i j).continuousOn.continuousAt (h.isOpen.mem_nhds (hU r hrr).1)
     have h2 : ∀ i j, ContinuousAt (fun q => β' q i j) (P r) := fun i j => (h'.smooth i j).continuousOn.continuousAt (h'.isOpen.mem_nhds (hU r hrr).2)
     refine (eventually_eq_or_neg h2 h1 ?_).imp (fun h => hc.eventually h) fun h => hc.eventually h
     filter_upwards [h.isOpen.mem_nhds (hU r hrr).1, h'.isOpen.mem_nhds (hU r hrr).2] with q q1 q2
     exact (h'.same q q2).symm.trans (h.same q q1)
-  have e1 : ∀ r ∈ corner ℝ 2, ∀ v, diagAt (fun r => β' (P r)) r v = diagAt (fun r => β (P r)) r v := fun r hrr v => by
+  have e1 : ∀ r ∈ corner ℝ 2 \ {0}, ∀ v, diagAt (fun r => β' (P r)) r v = diagAt (fun r => β (P r)) r v := fun r hrr v => by
     rcases key r hrr with h | h
     · have : ∀ i j, fderiv ℝ (fun q => β' (P q) i j) r = fderiv ℝ (fun q => β (P q) i j) r := fun i j =>
         EventuallyEq.fderiv_eq (h.mono fun q hq => by show (β' (P q)) i j = _; rw [hq])
@@ -70,9 +70,11 @@ theorem LabelSystem.triTerm_congr (L : LabelSystem u A) {β β' : (Fin 3 → ℝ
         exact EventuallyEq.fderiv_eq (h.mono fun q hq => by show (β' (P q)) i j = _; rw [hq]; rfl)
       simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]
       ring
-  have h1 : faceInt (fun r => β' (P r)) (fun r => L.l (a 0) (P r)) = faceInt (fun r => β (P r)) fun r => L.l (a 0) (P r) :=
-    setIntegral_congr_fun (isCompact_corner 2).isClosed.measurableSet fun r hrr => by simp only [e1 r hrr]
-  have hmem : (![0, 1] : Fin 2 → ℝ) ∈ corner ℝ 2 := ⟨fun j => by fin_cases j <;> simp, by simp [Fin.sum_univ_two]⟩
+  have h1 : faceInt (fun r => β' (P r)) (fun r => L.l (a 0) (P r)) = faceInt (fun r => β (P r)) fun r => L.l (a 0) (P r) := by
+    have hae : corner ℝ 2 =ᵐ[volume] (corner ℝ 2 \ {0} : Set (Fin 2 → ℝ)) := (diff_null_ae_eq_self (measure_singleton _)).symm
+    rw [faceInt, faceInt, setIntegral_congr_set hae, setIntegral_congr_set hae]
+    exact setIntegral_congr_fun ((isCompact_corner 2).isClosed.measurableSet.diff (measurableSet_singleton 0)) fun r hrr => by simp only [e1 r hrr]
+  have hmem : (![0, 1] : Fin 2 → ℝ) ∈ corner ℝ 2 \ {0} := ⟨⟨fun j => by fin_cases j <;> simp, by simp [Fin.sum_univ_two]⟩, fun e => one_ne_zero (congrFun e 1)⟩
   have h2 : coneZ L.x (col (β' (P ![0, 1]))) (a 0) (a 1) (a 2) = coneZ L.x (col (β (P ![0, 1]))) (a 0) (a 1) (a 2) := by
     rcases key _ hmem with h | h
     · rw [h.self_of_nhds]

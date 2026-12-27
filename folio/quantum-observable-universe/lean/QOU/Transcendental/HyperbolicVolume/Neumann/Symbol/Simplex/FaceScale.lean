@@ -24,9 +24,9 @@ variable {A : Type u} {A' : Type v}
 
 /-- **The change of the term of a face with the scale of the first label.** -/
 theorem faceTerm_scale {x : A → Fin 2 → ℂ} {c : A → A → ℂ} {x' : A' → Fin 2 → ℂ} {c' : A' → A' → ℂ} {B : (Fin 2 → ℝ) → SL2C}
-    {l : A → (Fin 2 → ℝ) → ℂ} {l' : A' → (Fin 2 → ℝ) → ℂ} {a b d : A} {a' b' d' : A'} {m : ℂ} (xa : x' a' = Complex.exp m • x a)
+    {l : A → (Fin 2 → ℝ) → ℂ} {l' : A' → (Fin 2 → ℝ) → ℂ} {a b d : A} {a' b' d' : A'} {m e : ℂ} (he : e ≠ 0) (xa : x' a' = e • x a)
     (xb : x' b' = x b) (xd : x' d' = x d) (cab : c' a' b' = c a b + m) (cad : c' a' d' = c a d + m) (cbd : c' b' d' = c b d)
-    (la : ∀ r, l' a' r = l a r + m) (lb : l' b' = l b) (ld : l' d' = l d) {V : Set (Fin 2 → ℝ)} (hV : IsOpen V) (hS : corner ℝ 2 ⊆ V)
+    (la : ∀ r, l' a' r = l a r + m) (lb : l' b' = l b) (ld : l' d' = l d) {V : Set (Fin 2 → ℝ)} (hV : IsOpen V) (hS : ∀ t ∈ Set.Icc (0 : ℝ) 1, ![1 - t, t] ∈ V)
     (ha : ContDiffOn ℝ 1 (l a) V) (hb : ContDiffOn ℝ 1 (l b) V) :
     faceTerm x' c' B l' a' b' d' = faceTerm x c B l a b d +
       cls (m / 2 * ((l b ![1, 0] - c a b) - (l d ![0, 1] - c a d))) := by
@@ -35,11 +35,11 @@ theorem faceTerm_scale {x : A → Fin 2 → ℂ} {c : A → A → ℂ} {x' : A' 
   have h2 : edgeInt (fun r => l a r + m) (l b) = edgeInt (l a) (l b) + m * (l b ![0, 1] - l b ![1, 0]) / 2 := by
     have := edgeInt_add_const hV hS ha hb m 0
     simpa using this
-  have hz : ∀ e, coneZ x' e a' b' d' = coneZ x e a b d := fun e => by
+  have hz : ∀ v, coneZ x' v a' b' d' = coneZ x v a b d := fun v => by
     simp only [coneZ, coneP, xa, xb, xd, Pi.smul_apply, smul_eq_mul]
-    rw [show Complex.exp m * x a 0 * x b 1 - Complex.exp m * x a 1 * x b 0 = Complex.exp m * (x a 0 * x b 1 - x a 1 * x b 0) by ring,
-      show Complex.exp m * x a 0 * x d 1 - Complex.exp m * x a 1 * x d 0 = Complex.exp m * (x a 0 * x d 1 - x a 1 * x d 0) by ring,
-      mul_left_comm, mul_left_comm (x b 0 * _ + _), mul_div_mul_left _ _ (Complex.exp_ne_zero m)]
+    rw [show e * x a 0 * x b 1 - e * x a 1 * x b 0 = e * (x a 0 * x b 1 - x a 1 * x b 0) by ring,
+      show e * x a 0 * x d 1 - e * x a 1 * x d 0 = e * (x a 0 * x d 1 - x a 1 * x d 0) by ring,
+      mul_left_comm, mul_left_comm (x b 0 * _ + _), mul_div_mul_left _ _ he]
   have e : ∀ (x : A → Fin 2 → ℂ) (c : A → A → ℂ) (e : Fin 2 → ℂ) (L : A → ℂ) (a b d : A), coneTerm x c e L a b d =
     rog (coneZ x e a b d, coneA c L a b d, coneB c L a b d) + cls (pairSum c L a b d) := fun _ _ _ _ _ _ _ => rfl
   have h3 : coneA c' (fun i => l' i ![0, 1]) a' b' d' = coneA c (fun i => l i ![0, 1]) a b d := by

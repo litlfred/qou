@@ -142,7 +142,9 @@ theorem triTerm_turn (L : LabelSystem u A) (L' : LabelSystem u' A) (hp : L'.pos 
     have h1 : ∀ i, ∀ r ∈ corner ℝ 2, (fun r => L'.l (a i) (P r)) =ᶠ[𝓝 r] fun r => (L.l (a i) (P r) - φ (P r)) + k (a i) * (Real.pi * Complex.I) := fun i r hrr => by
       filter_upwards [hT.mem_nhds (hST hrr)] with q hq
       rw [hk, ← hK i q hq]; ring
-    exact faceTerm_congr (fun r _ => EventuallyEq.rfl) (h1 0) (h1 1) (h1 2)
+    have h2 : ∀ t ∈ Set.Icc (0 : ℝ) 1, (![1 - t, t] : Fin 2 → ℝ) ∈ corner ℝ 2 := fun t ht =>
+      ⟨fun j => by fin_cases j <;> [exact sub_nonneg.2 ht.2; exact ht.1], by simp [Fin.sum_univ_two]⟩
+    exact faceTerm_congr (fun r _ => EventuallyEq.rfl) (fun r hr => h1 0 r hr.1) (fun t ht => h1 1 _ (h2 t ht)) fun t ht => h1 2 _ (h2 t ht)
   have hm1 : (![0, 1] : Fin 2 → ℝ) ∈ corner ℝ 2 := hc1 1 ⟨zero_le_one, le_rfl⟩
   have t2 := faceTerm_shift (x := L.x) (c := L.c) (s := s) (B := fun r => β' (P r)) (l := fun i r => L.l i (P r) - φ (P r)) (a := a 0) (b := a 1) (d := a 2)
     { cone := by
