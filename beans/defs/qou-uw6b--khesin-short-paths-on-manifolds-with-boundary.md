@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:32:50Z
+updated_at: 2026-12-27T23:35:45Z
 parent: qou-5vkl
 ---
 
@@ -138,3 +138,6 @@ Of the 155 KhesinClosed files (outside Boundary/) that mention CompactSpace, onl
 - WindingBound/IntegrableOnInBall.lean
 - DiscExists/ExistsDiscMap.lean
 Slice 4 is on the converse of link_val (a disc pushed off the boundary).
+
+## 2026-12-27 23:45Z: converse landed modulo a push-off
+InteriorLinkRestrict.lean (link_restrict) and InteriorLinkPushOff.lean (link_iff_of_pushOff, hypothesis: a C1 injective push-off into the interior fixing one loop, identity near the other). Items 2 and 3 now rest on ONE open geometric fact: a collar push into the interior (Brown 1962 plus a cut-off near the loops). OPEN.
