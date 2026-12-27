@@ -4036,8 +4036,11 @@ import QOU.MathlibExt.Plucker.Weight
 import QOU.MathlibExt.Plucker.Wronskian
 import QOU.MathlibExt.ProjectiveZeros.FiniteSets
 import QOU.MathlibExt.ProjectiveZeros.Points
+import QOU.MathlibExt.RiemannHurwitz.BringContact
 import QOU.MathlibExt.RiemannHurwitz.BringOrbits
 import QOU.MathlibExt.RiemannHurwitz.BringOrbitsAndQuotients
+import QOU.MathlibExt.RiemannHurwitz.BringOsculatingDivisor
+import QOU.MathlibExt.RiemannHurwitz.BringPlaneSections
 import QOU.MathlibExt.RiemannHurwitz.BringPoints
 import QOU.MathlibExt.RiemannHurwitz.BringQuotients
 import QOU.MathlibExt.RiemannHurwitz.BringRulings
