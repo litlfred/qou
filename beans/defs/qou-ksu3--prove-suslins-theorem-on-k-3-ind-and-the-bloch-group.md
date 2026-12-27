@@ -2,14 +2,14 @@
 # qou-ksu3
 $schema: bean/1.0.0
 title: "Prove Suslin's theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
     - surreals
 created_at: 2026-12-26T00:00:00Z
-updated_at: 2026-12-26T00:00:00Z
+updated_at: 2026-12-27T05:45:00Z
 parent: qou-c6tz
 ---
 
@@ -69,3 +69,7 @@ ratchet against main `2ae30659f3` is clean. 39 new files in `MathlibExt`, with c
 `/mnt/project-files/bloch-group-drafts/`. They go up as four pull requests in order, after #20267 and after an owner card:
 1. lines in general position and their homology; 2. the Bloch map on `GL₂` and its kernel; 3. `K_3^ind` comes from `GL₂`;
 4. the Bloch map on all `GL_N`, additivity, and the equivalence.
+
+## 2026-12-27, done
+On main in four pull requests: #20380, #20414, #20442, #20457 (merge `f643c3b666`). Issue #20328 closed.
+`KTheory.RationalKInd R 3` is by definition `H_3(GL(R); ℚ)` modulo block sums and the classes of `GL_1(R)`.
