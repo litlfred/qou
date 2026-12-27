@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.Electrical.Pushforward
+import MathlibExt.Electrical.RingKirchhoff
 
 /-!
 # Topological Folding, Network Pleating, and Two-Stage Fold-Then-Rebound Mechanics
@@ -46,18 +47,6 @@ set_option linter.unusedSectionVars false
 namespace MathlibExt.Electrical
 
 open Finset
-
-/-- Symmetric conductance network over an arbitrary commutative ring `R`. -/
-structure RNetwork (V R : Type*) [CommRing R] where
-  /-- Symmetric edge conductance between `x` and `y`. -/
-  c : V → V → R
-  /-- Symmetry `c x y = c y x`. -/
-  symm : ∀ x y, c x y = c y x
-
-/-- Graph Laplacian `(Δ φ)(x) = ∑_y c(x, y) (φ x - φ y)` over `[CommRing R]`. -/
-def RNetwork.lap {V R : Type*} [Fintype V] [CommRing R]
-    (N : RNetwork V R) (φ : V → R) (x : V) : R :=
-  ∑ y : V, N.c x y * (φ x - φ y)
 
 section RingPleating
 

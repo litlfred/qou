@@ -40,7 +40,7 @@ variable {A : Type u} [CommRing A]
 def Colourless (q : Aˣ) : ℕ → ∀ {M : Type u} [AddCommGroup M] [Module A M],
     QWt q (cartanA 2) (fun _ => 1) (Module.End A M) → Prop
   | 0, M, _, _, ρ => ∃ φ : M →ₗ[A] A, Intertwines ρ (triv 2 q) φ ∧ φ ≠ 0
-  | k + 1, _, _, _, ρ => Colourless q k (tens ρ (octet 2 q))
+  | k + 1, _, _, _, ρ => Colourless q k (tensPair ρ (octet 2 q))
 
 
 variable (q : Aˣ)
@@ -438,7 +438,7 @@ noncomputable def absorbR (q : Aˣ) : Vn 2 A ⊗[A] Oct 2 q →ₗ[A] Vn 2 A :=
       (TensorProduct.assoc A (Vn 2 A) (Vn 2 A) (Module.Dual A (Vn 2 A))).symm.toLinearMap ∘ₗ
         TensorProduct.map LinearMap.id (Oct 2 q).subtype
 
-lemma intertwines_absorbR : Intertwines (tens (vec 2 q) (octet 2 q)) (vec (A := A) 2 q) (absorbR q) := by
+lemma intertwines_absorbR : Intertwines (tensPair (vec 2 q) (octet 2 q)) (vec (A := A) 2 q) (absorbR q) := by
   have h2 := Intertwines.map cartanA_symm cartanA_diag cartanA_off (Intertwines.id (ρ := vec (A := A) 2 q))
     (intertwines_octet (n := 2) (A := A) q)
   have h3 := (intertwines_assoc (ρ := vec (A := A) 2 q) (σ := vec 2 q) (τ := vecDual 2 q) cartanA_symm cartanA_diag
@@ -461,8 +461,8 @@ noncomputable def absorb3 (q : Aˣ) : V3 A ⊗[A] Oct 2 q →ₗ[A] V3 A :=
   TensorProduct.map LinearMap.id (absorbR q) ∘ₗ
     (TensorProduct.assoc A (Vn 2 A ⊗[A] Vn 2 A) (Vn 2 A) (Oct 2 q)).toLinearMap
 
-lemma intertwines_absorb3 : Intertwines (tens (act3 q) (octet 2 q)) (act3 (A := A) q) (absorb3 q) :=
-  (intertwines_assoc (ρ := tens (vec (A := A) 2 q) (vec 2 q)) (σ := vec 2 q) (τ := octet 2 q) cartanA_symm cartanA_diag
+lemma intertwines_absorb3 : Intertwines (tensPair (act3 q) (octet 2 q)) (act3 (A := A) q) (absorb3 q) :=
+  (intertwines_assoc (ρ := tensPair (vec (A := A) 2 q) (vec 2 q)) (σ := vec 2 q) (τ := octet 2 q) cartanA_symm cartanA_diag
     cartanA_off).comp (Intertwines.map cartanA_symm cartanA_diag cartanA_off Intertwines.id intertwines_absorbR)
 
 lemma absorb3_oct (a b : Fin 3) {c d : Fin 3} (h : c < d) :
