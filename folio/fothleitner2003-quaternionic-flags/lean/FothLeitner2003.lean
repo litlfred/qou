@@ -36,3 +36,5 @@ import FothLeitner2003.QuotientManifold
 import FothLeitner2003.UnitarySlice
 import FothLeitner2003.SpLieGroup
 import FothLeitner2003.FlagManifold
+import FothLeitner2003.RelatedFields
+import FothLeitner2003.FlagBracket
