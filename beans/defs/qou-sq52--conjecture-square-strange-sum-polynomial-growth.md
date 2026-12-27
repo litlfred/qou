@@ -1,11 +1,11 @@
 ---
 # qou-sq52
 title: 'Conjecture: Σ_{n<N} (ζ;ζ)_n² grows polynomially (5₂ boundary value F(1))'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-27T10:07:46Z
+updated_at: 2026-12-27T10:13:34Z
 parent: b9cj
 ---
 
@@ -116,3 +116,17 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-27 10:08Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27: Galois-uniform size, the K²/N term explained, more first-order ansätze ruled out (floating point and mod-p tests; not proofs)
+
+- **S is small at every primitive root, not only at e^{2πi/N}.** max over a coprime to N of |S_N(ζ^a)| is about 1.6–1.7·N² (N = 13, 29, 50, 61, 97, 128; e.g. 2.75e4 at N = 128, a = 81). The same holds for K (house about 1.1·N^{3/2}). So S_N is an algebraic integer of Z[ζ_N] whose house is O(N²). This points to a finite identity valid at every primitive root (as `two_mul_sum_prod` is for K), i.e. an algebraic, Lean-able route, rather than an analytic one tied to one embedding.
+- **The relation N·S ≈ K² is Parseval.** Exactly, S = (1/N)·Σ_{m<N} W(m)·W(−m), where W(m) = Σ_{n<N} ζ^{mn}(ζ;ζ)_n, and W(0) = K. So N·S − K² = Σ_{m≠0} W(m)W(−m). W satisfies (1−x)H(x) = 1 − q x H(qx) for H(x) = Σ xⁿ(q;q)_n, so W(1) = q⁻¹ and W(m+1) = q^{−m−1}(1 − (1−q^m)W(m)). |W(m)| ≈ 1 for 1 ≤ m ≲ N/2, but it grows exponentially for m near 5N/6 (2e16 at N = 200), so the triangle inequality on the Parseval sum fails; the large terms cancel.
+- **The bean's sharper relation holds only at a = 1**: R = 2NS − 2K² − N·K̄ is ≈ 3.5·N^{3/2} at a = 1 but its house grows like N^{3.3}. It is not an algebraic identity.
+- **No first-order q-difference equation** D·U(x) = A + B·U(qx) with polynomial A, B, D of degree ≤ 10 for U = Σ c^n x^{an} times (x;q)_{n+1}², (x;q)_{n+1}(x;q)_n, (x;q)_{n+1}(qx;q)_n, (x;q)_{n+1}(qx;q)_{n+1}, (x;q)_{n+2}(x;q)_{n+1}, a = 1..4, c = ±1 (random q mod 2³¹−1).
+- **No two-variable first-order equation** D·U(x,y) = A + B·U(q^α x, q^β y), (α,β) ∈ {(1,1),(1,0),(1,−1),(0,1)}, total degree ≤ 4, for U = Σ c^n x^{an} y^{bn} (x;q)_{n+ε}(y;q)_{n+δ}, (a,b) up to (3,3), ε,δ ∈ {0,1}, c = ±1.
+- Scripts: /tmp/w/sq/{conj.py,w.py,r.py,a1.py,ans.py} in the session container (not kept).
+
+## 2026-12-27 10:14Z claim released
+Released by 'Prove so(N) and sp(N) braid relations': no proof of a bound C·N^k was found.
