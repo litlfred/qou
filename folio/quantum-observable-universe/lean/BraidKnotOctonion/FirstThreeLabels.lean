@@ -195,7 +195,8 @@ private theorem sum_last (i : PartitionIndex (m + 3)) :
         χ i 1 + (m + 1) * χ i (swap f0 f1 * swap f0 f2) := by
     intro a ha
     rw [map_sum, map_sum, ← add_sum_erase _ _ ha, single_mul, swap_mul_self]
-    refine congrArg₂ _ rfl ((sum_congr rfl (g := fun _ => χ i (swap f0 f1 * swap f0 f2)) fun b hb => ?_).trans ?_)
+    refine congrArg₂ _ rfl ((sum_congr rfl
+      (g := fun _ => χ i (swap f0 f1 * swap f0 f2)) fun b hb => ?_).trans ?_)
     · obtain ⟨hba, hb⟩ := mem_erase.1 hb
       have hal := (mem_erase.1 ha).1
       have hbl := (mem_erase.1 hb).1
