@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "def:derived-atom",
     "def:categorical-meson",
-    "conj:topological-mass-formula",
+    "prop:vacuum-volume-scale-not-mass",
     "rem:pion-mass-hyperbolic-threshold",
   ],
   authorNotes: [
