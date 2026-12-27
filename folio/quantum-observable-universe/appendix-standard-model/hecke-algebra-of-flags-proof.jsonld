@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-algebra-of-flags",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-algebra-of-flags",
+  "kind": "proof",
+  "title": "Proof: the relative position changes by one exchange at a time",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-algebra-of-flags"
+  ],
+  "text": "hecke-algebra-of-flags-proof.md",
+  "provenance": "authored"
+}

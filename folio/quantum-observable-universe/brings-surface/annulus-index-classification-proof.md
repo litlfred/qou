@@ -6,7 +6,7 @@ Three facts give the result. The twisted band shows that $T(2,2k)$ bounds an ann
 
 **Step 3: an annulus with an unknotted boundary circle.** Let $L = K_1 \cup K_2$, in some orientation, bound an annulus $A$, and let $K_1$ be unknotted.
 
-*Make $K_1$ a triangle.* An isotopy of $K_1$ to a triangle can be extended to the surface, one triangle move at a time, so we may assume that $K_1$ is a plane triangle. Near a corner the annulus may still wind around $K_1$. Folding space along planes removes this: afterwards, at each corner, some plane that separates the two sides at this corner meets the nearby part of $A$ in a single ray.
+*Make $K_1$ a triangle.* An isotopy of $K_1$ to a triangle can be extended to the surface, one triangle move at a time, so one may assume that $K_1$ is a plane triangle. Near a corner the annulus may still wind around $K_1$. Folding space along planes removes this: afterwards, at each corner, some plane that separates the two sides at this corner meets the nearby part of $A$ in a single ray.
 
 *Bring $K_2$ close to $K_1$.* The annulus is a union of triangles with $\chi = 0$. Removing triangles from the side of $K_2$, one at a time, moves $K_2$ by an isotopy across the removed triangle, and it never crosses $K_1$. The count of vertices, edges and triangles shows that this can go on until only the triangles that touch $K_1$ are left. Now $K_2$ lies in a thin collar of $K_1$, and it runs once along $K_1$, side by side with it.
 

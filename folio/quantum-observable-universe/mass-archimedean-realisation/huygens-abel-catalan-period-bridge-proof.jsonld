@@ -15,7 +15,8 @@
   "title": "Proof of the Huygens–Abel–Catalan period bridge",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge",
-    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation"
   ],
   "cites": [
     "references/huygens1673",
