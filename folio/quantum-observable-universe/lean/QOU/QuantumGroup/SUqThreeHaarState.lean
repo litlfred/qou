@@ -12,7 +12,8 @@ set_option autoImplicit false
 # States of `SU_q(3)` invariant under the centre, and the Haar state
 
 `IsCentral h` says that `h` is a state on the `*`-algebra `Alg E` and is invariant under the centre
-`ℤ/3`. `IsHaarState h` says that `h` is a state invariant under the comultiplication, and
+`ℤ/3`. `IsHaarState h` says that `h` is a state invariant under the comultiplication, written on words
+through its structure constants (`conv`), and
 `IsHaarState.isCentral` that such a state is central. For `SU_q(3)` a Haar state exists and is
 unique (Woronowicz 1987). That theorem is not proved here: `h` is an argument.
 
@@ -31,23 +32,37 @@ Neither uses that `h` is a trace. For `q ≠ 1` the Haar state is not one.
 namespace QOU.QuantumGroup.SUqThree
 
 open Finset StateOnWords
-open scoped TensorProduct
 
 variable {E : Fin 3 → Fin 3 → Fin 3 → ℝ}
-
-/-- A state invariant under the comultiplication on both sides. -/
-structure IsHaarState (h : Alg E →ₗ[ℂ] ℂ) : Prop extends IsState h where
-  left : ∀ a, TensorProduct.rid ℂ (Alg E) (LinearMap.lTensor (Alg E) h (Alg.comul a)) = h a • 1
-  right : ∀ a, TensorProduct.lid ℂ (Alg E) (LinearMap.rTensor (Alg E) h (Alg.comul a)) = h a • 1
-
-/-- A state invariant under the centre `ℤ/3`. -/
-structure IsCentral (h : Alg E →ₗ[ℂ] ℂ) : Prop extends IsState h where
-  rot : ∀ {ω ω' : ℂ} (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (a : Alg E),
-    h (Alg.rot h1 h3 h3' a) = h a
 
 /-- The value of a word in the generators. -/
 noncomputable def wordVal (E : Fin 3 → Fin 3 → Fin 3 → ℝ) : FreeMonoid Gen →* Alg E :=
   FreeMonoid.lift (Alg.x E)
+
+/-- The value of a list of generators. -/
+noncomputable def val (E : Fin 3 → Fin 3 → Fin 3 → ℝ) (w : List Gen) : Alg E :=
+  (w.map (Alg.x E)).prod
+
+theorem val_cons (g : Gen) (w : List Gen) : val E (g :: w) = Alg.x E g * val E w := by
+  rw [val, List.map_cons, List.prod_cons]; rfl
+
+/-- The comultiplication on words, through its structure constants. It sends a letter `u i j` to
+`∑ₖ u i k ⊗ u k j`, a letter `(u i j)*` to `∑ₖ (u i k)* ⊗ (u k j)*`, and a product to the product.
+If it sends the word `w` to `∑ a ⊗ b`, then `conv f w = ∑ f a b`. -/
+def conv {B : Type*} [AddCommMonoid B] : (List Gen → List Gen → B) → List Gen → B
+  | f, [] => f [] []
+  | f, g :: w => ∑ k, conv (fun a b => f ((g.1, k, g.2.2) :: a) ((k, g.2.1, g.2.2) :: b)) w
+
+/-- A state invariant under the comultiplication on both sides. The two equations are stated on
+words, which span the algebra: `∑ h(b) a = h(w) 1` and `∑ h(a) b = h(w) 1`. -/
+structure IsHaarState (h : Alg E → ℂ) : Prop extends IsState h where
+  left : ∀ w, conv (fun a b => h (val E b) • val E a) w = h (val E w) • 1
+  right : ∀ w, conv (fun a b => h (val E a) • val E b) w = h (val E w) • 1
+
+/-- A state invariant under the centre `ℤ/3`, stated on words, which span the algebra. -/
+structure IsCentral (h : Alg E → ℂ) : Prop extends IsState h where
+  rot : ∀ {ω ω' : ℂ} (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (w : FreeMonoid Gen),
+    h (Alg.rot h1 h3 h3' (wordVal E w)) = h (wordVal E w)
 
 /-- The degree of a word in `ℤ/3`: `u` counts `1` and `u*` counts `-1`. -/
 def wordDeg : FreeMonoid Gen →* Multiplicative (ZMod 3) :=
@@ -65,7 +80,7 @@ theorem inPartition (g : Gen) : IsState.InPartition (Alg.x E g) := by
     rw [(Alg.rels E).vu j j, if_pos rfl]
 
 /-- **The size bound.** -/
-theorem norm_word_le {h : Alg E →ₗ[ℂ] ℂ} (hs : IsState h) (w : FreeMonoid Gen) :
+theorem norm_word_le {h : Alg E → ℂ} (hs : IsState h) (w : FreeMonoid Gen) :
     ‖h (wordVal E w)‖ ≤ 1 := by
   rw [wordVal, FreeMonoid.lift_apply]
   refine hs.norm_word_le _ fun g hg => ?_
@@ -73,24 +88,6 @@ theorem norm_word_le {h : Alg E →ₗ[ℂ] ℂ} (hs : IsState h) (w : FreeMonoi
   exact inPartition g'
 
 variable {ω ω' : ℂ}
-
-/-- A Haar state is invariant under the centre. -/
-theorem IsHaarState.rot_eq {h : Alg E →ₗ[ℂ] ℂ} (hh : IsHaarState h) (h1 : ω * ω' = 1)
-    (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (a : Alg E) : h (Alg.rot h1 h3 h3' a) = h a := by
-  have key : ∀ t : Alg E ⊗[ℂ] Alg E,
-      h (Algebra.TensorProduct.lid ℂ (Alg E)
-        (Algebra.TensorProduct.map (Alg.centre h1 h3 h3') (AlgHom.id ℂ _) t)) =
-      Alg.centre h1 h3 h3' (TensorProduct.rid ℂ (Alg E) (LinearMap.lTensor (Alg E) h t)) := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | tmul x y => simp [mul_comm]
-    | add x y hx hy => simp only [map_add, hx, hy]
-  rw [Alg.rot_eq, key, hh.left, map_smul, map_one, smul_eq_mul, mul_one]
-
-/-- The Haar state is central. -/
-theorem IsHaarState.isCentral {h : Alg E →ₗ[ℂ] ℂ} (hh : IsHaarState h) : IsCentral h :=
-  { hh.toIsState with rot := hh.rot_eq }
 
 /-- The character of `ℤ/3` with `1 ↦ ω`. -/
 def char3 (h3 : ω ^ 3 = 1) : AddChar (ZMod 3) ℂ where
@@ -128,14 +125,70 @@ theorem rot_wordVal (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (w
     rw [map_mul, map_mul, ih, map_mul, toAdd_mul, AddChar.map_add_eq_mul, hg, hd, rot_x,
       smul_mul_smul_comm, toAdd_ofAdd]
 
+theorem map_conv {B C : Type*} [AddCommMonoid B] [AddCommMonoid C] (φ : B →+ C)
+    (f : List Gen → List Gen → B) (w : List Gen) :
+    φ (conv f w) = conv (fun a b => φ (f a b)) w := by
+  induction w generalizing f with
+  | nil => rfl
+  | cons g w ih => simp only [conv, map_sum, ih]
+
+theorem centre_x (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (g : Gen) :
+    Alg.centre h1 h3 h3' (Alg.x E g) =
+      char3 h3 (if g.2.2 then 1 else -1) * if g.1 = g.2.1 then 1 else 0 := by
+  obtain ⟨i, j, s⟩ := g
+  rw [Alg.centre, Alg.lift_x]
+  cases s
+  · simp only [Bool.false_eq_true, if_false, char3_neg_one h1 h3]; rfl
+  · simp only [if_true, char3_one h3]; rfl
+
+/-- The centre applied to the first factor of the comultiplication gives the character of the
+degree. -/
+theorem conv_centre (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (w : List Gen) (c : ℂ)
+    (F : List Gen → ℂ) :
+    conv (fun a b => c * Alg.centre h1 h3 h3' (val E a) * F b) w =
+      c * char3 h3 (wordDeg (FreeMonoid.ofList w)).toAdd * F w := by
+  induction w generalizing c F with
+  | nil => simp [conv, val]
+  | cons g w ih =>
+    have hd : wordDeg (FreeMonoid.ofList (g :: w)) =
+        Multiplicative.ofAdd (if g.2.2 then 1 else -1) * wordDeg (FreeMonoid.ofList w) := by
+      rw [FreeMonoid.ofList_cons, map_mul]
+      exact congrArg (· * _) (FreeMonoid.lift_eval_of _ _)
+    have hk : ∀ k, conv (fun a b => c * Alg.centre h1 h3 h3' (val E ((g.1, k, g.2.2) :: a)) *
+        F ((k, g.2.1, g.2.2) :: b)) w =
+        if g.1 = k then c * char3 h3 (wordDeg (FreeMonoid.ofList (g :: w))).toAdd *
+          F ((k, g.2.1, g.2.2) :: w) else 0 := fun k => by
+      simp only [val_cons, map_mul, centre_x, ← mul_assoc]
+      rw [ih _ fun b => F ((k, g.2.1, g.2.2) :: b), hd, toAdd_mul, AddChar.map_add_eq_mul,
+        toAdd_ofAdd]
+      split_ifs <;> ring
+    rw [conv, sum_congr rfl fun k _ => hk k, sum_ite_eq, if_pos (mem_univ _)]
+
+/-- **The Haar state is central.** Apply the character `u i j ↦ ω δ i j` to the invariance. -/
+theorem IsHaarState.isCentral {h : Alg E → ℂ} (hh : IsHaarState h) : IsCentral h :=
+  { hh.toIsState with
+    rot := fun h1 h3 h3' w => by
+      have hw : wordVal E w = val E w.toList := FreeMonoid.lift_apply _ _
+      have e := congrArg (Alg.centre h1 h3 h3') (hh.left w.toList)
+      have e1 := map_conv (Alg.centre (E := E) h1 h3 h3' : Alg E →+ ℂ)
+        (fun a b => h (val E b) • val E a) w.toList
+      have e2 := conv_centre (E := E) h1 h3 h3' w.toList 1 fun b => h (val E b)
+      rw [map_smul, map_one, smul_eq_mul, mul_one] at e
+      simp only [one_mul, FreeMonoid.ofList_toList] at e2
+      rw [rot_wordVal, hh.smul, hw, ← e2]
+      refine Eq.trans ?_ (e1.symm.trans e)
+      congr 1
+      funext a b
+      exact (mul_comm _ _).trans (map_smul (Alg.centre (E := E) h1 h3 h3') _ _).symm }
+
 /-- **Triality.** A central state vanishes on words of nonzero degree. -/
-theorem deg_eq_one {h : Alg E →ₗ[ℂ] ℂ} (hh : IsCentral h) (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1)
+theorem deg_eq_one {h : Alg E → ℂ} (hh : IsCentral h) (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1)
     (hω : ω ≠ 1) (w : FreeMonoid Gen) (hw : h (wordVal E w) ≠ 0) : wordDeg w = 1 := by
   have h3' : ω' ^ 3 = 1 := by
     have : (ω * ω') ^ 3 = 1 := by rw [h1, one_pow]
     rwa [mul_pow, h3, one_mul] at this
-  have e := hh.rot h1 h3 h3' (wordVal E w)
-  rw [rot_wordVal, map_smul, smul_eq_mul] at e
+  have e := hh.rot h1 h3 h3' w
+  rw [rot_wordVal, hh.smul] at e
   have hc : char3 h3 (wordDeg w).toAdd = 1 := mul_right_cancel₀ hw (by rw [e, one_mul])
   have key : ∀ a : ZMod 3, char3 h3 a = 1 → a = 0 := by
     intro a ha
@@ -226,12 +279,11 @@ theorem point_rot (g k : rootsOfUnity 3 ℂ) (h1 : ((k : ℂˣ) : ℂ) * ω' = 1
   exact congrArg (fun f : Alg E →ₐ[ℂ] ℂ => f a) h
 
 /-- The mean of the characters of the centre. -/
-noncomputable def average (E : Fin 3 → Fin 3 → Fin 3 → ℝ) : Alg E →ₗ[ℂ] ℂ :=
-  (((Fintype.card (rootsOfUnity 3 ℂ) : ℝ)⁻¹ : ℝ) : ℂ) • ∑ g, (point E g).toLinearMap
+noncomputable def average (E : Fin 3 → Fin 3 → Fin 3 → ℝ)  (a : Alg E) : ℂ :=
+  (((Fintype.card (rootsOfUnity 3 ℂ) : ℝ)⁻¹ : ℝ) : ℂ) * ∑ g, point E g a
 
 theorem average_apply (a : Alg E) : average E a =
-    (((Fintype.card (rootsOfUnity 3 ℂ) : ℝ)⁻¹ : ℝ) : ℂ) * ∑ g, point E g a := by
-  simp [average]
+    (((Fintype.card (rootsOfUnity 3 ℂ) : ℝ)⁻¹ : ℝ) : ℂ) * ∑ g, point E g a := rfl
 
 /-- **Central states exist**, for every tensor `E`. -/
 theorem isCentral_average : IsCentral (average E) := by
@@ -242,7 +294,9 @@ theorem isCentral_average : IsCentral (average E) := by
     congr 1
     refine sum_congr rfl fun g _ => ?_
     rw [map_mul, point_star, Complex.star_def, mul_comm, Complex.mul_conj]
-  refine { one := ?_, im_eq := fun a => ?_, nonneg := fun a => ?_, rot := ?_ }
+  refine { add := fun a b => ?_, smul := fun c a => ?_, one := ?_, im_eq := fun a => ?_, nonneg := fun a => ?_, rot := ?_ }
+  · simp only [average_apply, map_add, sum_add_distrib, mul_add]
+  · simp only [average_apply, map_smul, smul_eq_mul, ← mul_sum]; ring
   · have hc : (Fintype.card (rootsOfUnity 3 ℂ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
     rw [average_apply]
     simp [hc]
@@ -250,13 +304,13 @@ theorem isCentral_average : IsCentral (average E) := by
   · rw [hsq, Complex.ofReal_re]
     exact mul_nonneg (inv_nonneg.2 (Nat.cast_nonneg _))
       (sum_nonneg fun g _ => Complex.normSq_nonneg _)
-  · intro ω ω' h1 h3 h3' a
+  · intro ω ω' h1 h3 h3' w
     obtain ⟨k, rfl⟩ : ∃ k : rootsOfUnity 3 ℂ, ((k : ℂˣ) : ℂ) = ω :=
       ⟨⟨⟨ω, ω', h1, by rw [mul_comm, h1]⟩, (mem_rootsOfUnity 3 _).2 (Units.ext (by simpa using h3))⟩,
         rfl⟩
     rw [average_apply, average_apply]
     congr 1
-    rw [sum_congr rfl fun g _ => point_rot g k h1 h3 h3' a]
+    rw [sum_congr rfl fun g _ => point_rot g k h1 h3 h3' (wordVal E w)]
     exact Fintype.sum_equiv (Equiv.mulLeft k) _ _ fun g => rfl
 
 end QOU.QuantumGroup.SUqThree

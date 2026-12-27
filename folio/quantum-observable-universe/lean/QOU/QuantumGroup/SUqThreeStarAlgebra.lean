@@ -2,8 +2,6 @@ import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.RingQuot
 import Mathlib.Algebra.Star.Module
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Tactic.NoncommRing
 
 set_option autoImplicit false
@@ -27,7 +25,6 @@ generators do not commute.
 
 * `Alg.lift`: the universal property.
 * The `*`-structure, with `star (u i j) = v i j`.
-* `Alg.comul`: the comultiplication `u i j ↦ ∑ₖ u i k ⊗ u k j`.
 * `Alg.centre`: for `ω³ = 1`, `ω ω̄ = 1`, the character `u i j ↦ ω δ i j`, and `Alg.rot`, the
   automorphism `u i j ↦ ω u i j`. This is the centre `ℤ/3`.
 -/
@@ -35,7 +32,6 @@ generators do not commute.
 namespace QOU.QuantumGroup.SUqThree
 
 open Finset
-open scoped TensorProduct
 
 /-- Labels of the generators: `(i, j, true)` is `u i j` and `(i, j, false)` its adjoint. -/
 abbrev Gen := Fin 3 × Fin 3 × Bool
@@ -230,93 +226,7 @@ theorem star_u (i j : Fin 3) : star (u E i j) = v E i j := star_x i j true
 
 theorem star_v (i j : Fin 3) : star (v E i j) = u E i j := star_x i j false
 
-/-! ### Comultiplication and centre -/
-
-theorem sum_reverse {M : Type*} [AddCommMonoid M] (F : Fin 3 → Fin 3 → Fin 3 → M) :
-    ∑ a, ∑ b, ∑ c, F a b c = ∑ c, ∑ b, ∑ a, F a b c := by
-  rw [sum_comm, sum_congr rfl fun b _ => sum_comm, sum_comm]
-
-theorem sum_swap {M : Type*} [AddCommMonoid M]
-    (F : Fin 3 × Fin 3 × Fin 3 → Fin 3 × Fin 3 × Fin 3 → M) :
-    ∑ a, ∑ b, ∑ c, ∑ a', ∑ b', ∑ c', F (a, b, c) (a', b', c') =
-      ∑ a', ∑ b', ∑ c', ∑ a, ∑ b, ∑ c, F (a, b, c) (a', b', c') := by
-  simpa only [Fintype.sum_prod_type] using
-    sum_comm (s := (univ : Finset (Fin 3 × Fin 3 × Fin 3))) (t := univ) (f := F)
-
-/-- A triple product of sums of tensors, contracted with coefficients on the right factor. -/
-theorem sum_triple {A : Type*} [Ring A] [Algebra ℂ A] (e : Fin 3 → Fin 3 → Fin 3 → ℂ)
-    (X Y Z : Fin 3 → A) (P Q S : Fin 3 → Fin 3 → A) :
-    ∑ a, ∑ b, ∑ c, e a b c • ((∑ k, X k ⊗ₜ[ℂ] P k a) * (∑ k, Y k ⊗ₜ[ℂ] Q k b) *
-        (∑ k, Z k ⊗ₜ[ℂ] S k c)) =
-      ∑ a', ∑ b', ∑ c', (X a' * Y b' * Z c') ⊗ₜ[ℂ]
-        ∑ a, ∑ b, ∑ c, e a b c • (P a' a * Q b' b * S c' c) := by
-  have key : ∀ a b c, (∑ k, X k ⊗ₜ[ℂ] P k a) * (∑ k, Y k ⊗ₜ[ℂ] Q k b) * (∑ k, Z k ⊗ₜ[ℂ] S k c) =
-      ∑ a', ∑ b', ∑ c', (X a' * Y b' * Z c') ⊗ₜ[ℂ] (P a' a * Q b' b * S c' c) := fun a b c => by
-    rw [sum_mul_sum, sum_mul]
-    refine sum_congr rfl fun a' _ => ?_
-    rw [sum_mul_sum]
-    refine sum_congr rfl fun b' _ => sum_congr rfl fun c' _ => ?_
-    rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul]
-  simp only [key, smul_sum, TensorProduct.tmul_sum, TensorProduct.tmul_smul]
-  exact sum_swap fun x y => e x.1 x.2.1 x.2.2 •
-    ((X y.1 * Y y.2.1 * Z y.2.2) ⊗ₜ[ℂ] (P y.1 x.1 * Q y.2.1 x.2.1 * S y.2.2 x.2.2))
-
-theorem rels_comul : Rels E (fun i j => ∑ k, u E i k ⊗ₜ[ℂ] u E k j)
-    (fun i j => ∑ k, v E i k ⊗ₜ[ℂ] v E k j) where
-  uv i j := by
-    simp only [sum_mul_sum, Algebra.TensorProduct.tmul_mul_tmul]
-    calc _ = ∑ a, ∑ b, (u E i a * v E j b) ⊗ₜ[ℂ] (∑ k, u E a k * v E b k) := by
-          rw [sum_comm]
-          refine sum_congr rfl fun a _ => ?_
-          rw [sum_comm]
-          exact sum_congr rfl fun b _ => by rw [TensorProduct.tmul_sum]
-      _ = ∑ a, (u E i a * v E j a) ⊗ₜ[ℂ] (1 : Alg E) := by
-          refine sum_congr rfl fun a _ => ?_
-          rw [sum_eq_single a (fun b _ hb => by
-            rw [(rels E).uv a b, if_neg (Ne.symm hb), TensorProduct.tmul_zero]) (by simp),
-            (rels E).uv a a, if_pos rfl]
-      _ = _ := by
-          rw [← TensorProduct.sum_tmul, (rels E).uv i j]
-          split_ifs
-          · rfl
-          · exact TensorProduct.zero_tmul _ _
-  vu i j := by
-    simp only [sum_mul_sum, Algebra.TensorProduct.tmul_mul_tmul]
-    calc _ = ∑ a, ∑ b, (∑ k, v E k a * u E k b) ⊗ₜ[ℂ] (v E a i * u E b j) := by
-          rw [sum_comm]
-          refine sum_congr rfl fun a _ => ?_
-          rw [sum_comm]
-          exact sum_congr rfl fun b _ => by rw [TensorProduct.sum_tmul]
-      _ = ∑ a, (1 : Alg E) ⊗ₜ[ℂ] (v E a i * u E a j) := by
-          refine sum_congr rfl fun a _ => ?_
-          rw [sum_eq_single a (fun b _ hb => by
-            rw [(rels E).vu a b, if_neg (Ne.symm hb), TensorProduct.zero_tmul]) (by simp),
-            (rels E).vu a a, if_pos rfl]
-      _ = _ := by
-          rw [← TensorProduct.tmul_sum, (rels E).vu i j]
-          split_ifs
-          · rfl
-          · exact TensorProduct.tmul_zero _ _
-  det i j k := by
-    rw [sum_triple (fun a b c => (E a b c : ℂ)) (u E i) (u E j) (u E k) (u E) (u E) (u E)]
-    simp only [(rels E).det, TensorProduct.tmul_smul]
-    simp only [TensorProduct.smul_tmul', ← TensorProduct.sum_tmul, (rels E).det]
-    rfl
-  det' i j k := by
-    rw [sum_reverse, sum_triple (fun c b a => (E a b c : ℂ)) (v E k) (v E j) (v E i) (v E) (v E)
-      (v E), sum_reverse]
-    have h : ∀ a b c, ∑ x, ∑ y, ∑ z, (E z y x : ℂ) • (v E c x * v E b y * v E a z) =
-        (E a b c : ℂ) • 1 := fun a b c => by rw [sum_reverse, (rels E).det']
-    simp only [h, TensorProduct.tmul_smul]
-    simp only [TensorProduct.smul_tmul', ← TensorProduct.sum_tmul, (rels E).det']
-    rfl
-
-/-- **Comultiplication.** -/
-noncomputable def comul : Alg E →ₐ[ℂ] Alg E ⊗[ℂ] Alg E := lift rels_comul
-
-theorem comul_u (i j : Fin 3) : comul (u E i j) = ∑ k, u E i k ⊗ₜ[ℂ] u E k j := lift_u _ i j
-
-theorem comul_v (i j : Fin 3) : comul (v E i j) = ∑ k, v E i k ⊗ₜ[ℂ] v E k j := lift_v _ i j
+/-! ### The centre -/
 
 /-- Multiplying `u` by `ω` and `v` by `ω'` keeps the relations. -/
 theorem rels_scale {B : Type*} [Ring B] [Algebra ℂ B] {u' v' : Fin 3 → Fin 3 → B}
@@ -350,24 +260,6 @@ noncomputable def rot (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) 
 /-- The character `u ↦ ω · 1`: a point of the centre. -/
 noncomputable def centre (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) :
     Alg E →ₐ[ℂ] ℂ := lift (rels_scale rels_one h1 h3 h3')
-
-/-- `rot` is the comultiplication followed by `centre` on the first factor. -/
-theorem rot_eq (h1 : ω * ω' = 1) (h3 : ω ^ 3 = 1) (h3' : ω' ^ 3 = 1) (a : Alg E) :
-    rot h1 h3 h3' a = Algebra.TensorProduct.lid ℂ (Alg E)
-      (Algebra.TensorProduct.map (centre h1 h3 h3') (AlgHom.id ℂ _) (comul a)) := by
-  have h : rot (E := E) h1 h3 h3' = ((Algebra.TensorProduct.lid ℂ (Alg E)).toAlgHom.comp
-      (Algebra.TensorProduct.map (centre h1 h3 h3') (AlgHom.id ℂ _))).comp comul := by
-    refine hom_ext fun ⟨i, j, s⟩ => ?_
-    cases s
-    · change rot h1 h3 h3' (v E i j) = Algebra.TensorProduct.lid ℂ (Alg E)
-        (Algebra.TensorProduct.map (centre h1 h3 h3') (AlgHom.id ℂ _) (comul (v E i j)))
-      rw [comul_v, rot, lift_v]
-      simp [centre, lift_v]
-    · change rot h1 h3 h3' (u E i j) = Algebra.TensorProduct.lid ℂ (Alg E)
-        (Algebra.TensorProduct.map (centre h1 h3 h3') (AlgHom.id ℂ _) (comul (u E i j)))
-      rw [comul_u, rot, lift_u]
-      simp [centre, lift_u]
-  exact congrArg (fun f : Alg E →ₐ[ℂ] Alg E => f a) h
 
 end Alg
 

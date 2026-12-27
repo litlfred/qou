@@ -316,7 +316,7 @@ noncomputable def wilson (n : ℕ) (β : ℝ) (ε : Fin 2 → T) (Λ : Finset (C
   1 + expTail n β (pword ε q.1)
 
 /-- **`SU_q(3)` meets the hypotheses of the area law.** -/
-noncomputable def model {q : ℝ} {h : SUq3 q →ₗ[ℂ] ℂ} (hh : IsCentral h) (n : ℕ) {β ρ : ℝ}
+noncomputable def model {q : ℝ} {h : SUq3 q → ℂ} (hh : IsCentral h) (n : ℕ) {β ρ : ℝ}
     (hβ : 0 ≤ β) (hρ1 : ρ ≤ 1) (hβρ : 27 * β ≤ ρ / 110) (ε : Fin 2 → T)
     (Λ : Finset (Cell T (Fin 2))) (Rt Rx : ℕ) {Y₀ : Finset (Edge T (Fin 2))}
     (hY : ∀ p, site ε Λ p ⊆ Y₀) (hYs : sides T (Fin 2) Rt Rx ⊆ Y₀) :
@@ -346,7 +346,7 @@ noncomputable def model {q : ℝ} {h : SUq3 q →ₗ[ℂ] ℂ} (hh : IsCentral h
 
 /-- **Area law for `SU_q(3)` at strong coupling**, uniform in `q`, in the lattice and in the cutoff
 `n` of the exponential. -/
-theorem suq3_area_law {q : ℝ} {h : SUq3 q →ₗ[ℂ] ℂ} (hh : IsCentral h) (n : ℕ) {β ρ : ℝ}
+theorem suq3_area_law {q : ℝ} {h : SUq3 q → ℂ} (hh : IsCentral h) (n : ℕ) {β ρ : ℝ}
     (hβ : 0 ≤ β) (hρ1 : ρ ≤ 1) (hβρ : 27 * β ≤ ρ / 110) (ε : Fin 2 → T)
     (Λ : Finset (Cell T (Fin 2))) (Rt Rx : ℕ) {Y₀ : Finset (Edge T (Fin 2))}
     (hY : ∀ p, site ε Λ p ⊆ Y₀) (hYs : sides T (Fin 2) Rt Rx ⊆ Y₀) {L : List (cells Λ)}
@@ -369,7 +369,7 @@ theorem suq3_area_law {q : ℝ} {h : SUq3 q →ₗ[ℂ] ℂ} (hh : IsCentral h) 
       hρ1 (model hh n hβ hρ1 hβρ ε Λ Rt Rx hY hYs) hL hall
 
 /-- The area law for the Haar state of `SU_q(3)`. -/
-theorem suq3_haar_area_law {q : ℝ} {h : SUq3 q →ₗ[ℂ] ℂ} (hh : IsHaarState h) (n : ℕ) {β ρ : ℝ}
+theorem suq3_haar_area_law {q : ℝ} {h : SUq3 q → ℂ} (hh : IsHaarState h) (n : ℕ) {β ρ : ℝ}
     (hβ : 0 ≤ β) (hρ1 : ρ ≤ 1) (hβρ : 27 * β ≤ ρ / 110) (ε : Fin 2 → T)
     (Λ : Finset (Cell T (Fin 2))) (Rt Rx : ℕ) {Y₀ : Finset (Edge T (Fin 2))}
     (hY : ∀ p, site ε Λ p ⊆ Y₀) (hYs : sides T (Fin 2) Rt Rx ⊆ Y₀) {L : List (cells Λ)}

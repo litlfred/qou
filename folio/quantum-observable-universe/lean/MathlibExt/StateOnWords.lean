@@ -25,14 +25,27 @@ open Finset
 variable {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
 
 /-- A state on a complex `*`-algebra. -/
-structure IsState (h : A →ₗ[ℂ] ℂ) : Prop where
+structure IsState (h : A → ℂ) : Prop where
+  add : ∀ a b, h (a + b) = h a + h b
+  smul : ∀ (c : ℂ) a, h (c • a) = c * h a
   one : h 1 = 1
   im_eq : ∀ a, (h (star a * a)).im = 0
   nonneg : ∀ a, 0 ≤ (h (star a * a)).re
 
 namespace IsState
 
-variable {h : A →ₗ[ℂ] ℂ}
+variable {h : A → ℂ}
+
+omit [StarModule ℂ A] in
+theorem sub (hs : IsState h) (a b : A) : h (a - b) = h a - h b := by
+  have e : a - b = a + (-1 : ℂ) • b := by rw [neg_smul, one_smul, sub_eq_add_neg]
+  rw [e, hs.add, hs.smul]; ring
+
+omit [StarModule ℂ A] in
+theorem sum (hs : IsState h) {ι : Type*} (s : Finset ι) (f : ι → A) :
+    h (∑ i ∈ s, f i) = ∑ i ∈ s, h (f i) := by
+  have h0 : h 0 = 0 := by simpa using hs.smul 0 0
+  exact map_sum (AddMonoidHom.mk ⟨h, h0⟩ hs.add) f s
 
 /-- A state takes adjoints to conjugates. -/
 theorem map_star (hs : IsState h) (a : A) : h (star a) = star (h a) := by
@@ -48,7 +61,7 @@ theorem map_star (hs : IsState h) (a : A) : h (star a) = star (h a) := by
     abel
   rw [x1] at e1
   rw [x2] at e2
-  simp only [map_add, map_smul, hs.one, smul_eq_mul, Complex.add_im, Complex.mul_im, Complex.one_im,
+  simp only [hs.add, hs.smul, hs.one, Complex.add_im, Complex.mul_im, Complex.one_im,
     Complex.I_re, Complex.I_im, Complex.neg_re, Complex.neg_im, e0] at e1 e2
   refine Complex.ext ?_ ?_
   · rw [Complex.star_def, Complex.conj_re]; linarith
@@ -63,7 +76,7 @@ theorem norm_sq_le (hs : IsState h) (a : A) : ‖h a‖ ^ 2 ≤ (h (star a * a))
       smul_mul_assoc, one_mul, smul_mul_smul_comm, one_mul]
     abel
   rw [x1] at h1
-  simp only [map_add, map_sub, map_smul, hs.one, hs.map_star, smul_eq_mul, mul_one] at h1
+  simp only [hs.add, hs.sub, hs.smul, hs.one, hs.map_star, mul_one] at h1
   rw [mul_comm (h a) (star (h a)), sub_add_cancel, Complex.sub_re] at h1
   have h2 : (star (h a) * h a).re = ‖h a‖ ^ 2 := by
     rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re,
@@ -90,7 +103,7 @@ theorem sq_le_of_partition (hs : IsState h) {g : A} (hg : InPartition g) (y : A)
       rw [star_mul]; noncomm_ring
     simp only [this]
     rw [← sum_mul, ← mul_sum, hf, mul_one]
-  rw [h1, map_sum, Complex.re_sum]
+  rw [h1, hs.sum, Complex.re_sum]
   exact single_le_sum (f := fun i => (h (star (f i * y) * (f i * y))).re)
     (fun i _ => hs.nonneg _) (mem_univ k)
 
