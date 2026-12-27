@@ -30,7 +30,7 @@
     "open-problem",
     "empirically-supported"
   ],
-  "leanRef": "qou:BraidKnotOctonion.JetTowerUniformDeltaMax",
+  "leanRef": "qou:QOU.BraidKnot.JetTowerUniformDeltaMax",
   "text": "jet-tower-uniform-delta-max.md",
   "leanSource": "jet-tower-uniform-delta-max.lean",
   "provenance": "authored"

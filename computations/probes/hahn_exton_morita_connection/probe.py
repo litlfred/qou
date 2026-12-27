@@ -7,6 +7,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps(60)
 from mpmath import mp, mpf, mpc, qp
 import flint
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 
 def theta(b, z):
     """Morita's theta_p(z) = sum_n b^{n(n-1)/2} z^n = (b, -z, -b/z; b)_inf (Jacobi triple product, arXiv 1105.1998 Def 1)."""
@@ -83,7 +84,7 @@ def laplace_check(b, mu, t):
     return f_int, f_res
 
 def run():
-    for b, mu, x in [(mpf('0.9'), mpf('0.37'), mpf('1.3')), (mpf('0.8'), mpf('0.5'), mpf('2.1')), (1/mpf('1.10997858275138'), mpf('0.21'), mpf('0.7'))]:
+    for b, mu, x in [(mpf('0.9'), mpf('0.37'), mpf('1.3')), (mpf('0.8'), mpf('0.5'), mpf('2.1')), (1/q_at(mp.dps), mpf('0.21'), mpf('0.7'))]:
         A0, B0 = AB(b, mu, x); A1, B1 = AB(b, mu, b * x)
         pA = A1 * (b*x)**(-mu/2) / (A0 * x**(-mu/2)) - 1
         pB = B1 * (b*x)**(mu/2) / (B0 * x**(mu/2)) - 1
@@ -101,7 +102,7 @@ def run():
             A = theta(b, -b**(mu + 2) / x) / theta(b, -b**(nu + 2) / x) / qp(b**(-mu), b) / qp(b, b)
             B = theta(b, -b**2 / x) / theta(b, -b**(nu + 2) / x) / qp(b**mu, b) / qp(b, b)
             print("Q2 b=%s x=%s |b^mu+1|=%s  A/B - theta(b^2/x)/theta(-b^2/x)=%s" % (mp.nstr(b, 4), mp.nstr(x, 4), mp.nstr(abs(b**mu + 1), 3), mp.nstr(abs(A / B - theta(b, b**2 / x) / theta(b, -b**2 / x)), 5)))
-    q = mpf('1.10997858275138')
+    q = q_at(mp.dps)
     mu = mpf('0.3'); c = q**(1 + mu)
     t = mpf(1); mx = mpf(0)
     for k in range(60):

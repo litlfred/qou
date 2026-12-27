@@ -26,7 +26,7 @@
     "aromatic",
     "emergence"
   ],
-  "leanRef": "qou:QOU.Observations.benzene_threading_emergence",
+  "leanRef": "qou:QOU.Molecular.benzene_threading_emergence",
   "text": "benzene-threading-emergence.md",
   "provenance": "authored"
 }

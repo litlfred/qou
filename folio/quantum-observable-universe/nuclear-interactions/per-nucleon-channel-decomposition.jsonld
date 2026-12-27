@@ -31,7 +31,7 @@
   "defines": [
     "per-nucleon-channel-decomposition"
   ],
-  "leanRef": "qou:QOU.Confinement.PerNucleonChannelDecomposition",
+  "leanRef": "qou:QOU.ParticleInteractions.PerNucleonChannelDecomposition",
   "text": "per-nucleon-channel-decomposition.md",
   "leanSource": "per-nucleon-channel-decomposition.lean",
   "provenance": "authored"
