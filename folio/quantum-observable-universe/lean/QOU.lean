@@ -8025,6 +8025,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.EdgeIntShift
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.EdgeTerm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.Face
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceContinuous
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceGauge
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceIntProj
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceLeft
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceProj
