@@ -1,0 +1,14 @@
+# Retired to the Recycle Bin: retired-blocks/lean-mirrors-2026-12-27-batch1
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-27 | `folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete-proof.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/dynamics-of-the-vacuum/q-logarithm.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/knots-particles-confinement/localized-hadron.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/knots-particles-confinement/quark-antiquark-production.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lifting-and-descent/weak-equiv-invariance.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/nuclear-interactions/typed-garside-element.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/observations/skein-mass-relation-proof.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/quantum-observable-universes/observation.lean` | 1ae4da1760 | Pre-edit copy: the block's .lean restated a drifted library class/structure; the restatement is dropped and the library imported (bean qou-6f4w batch 1). | One definition, best form wins | kept |
