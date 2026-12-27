@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T10:28:11Z
+updated_at: 2026-12-27T11:03:34Z
 parent: b9cj
 ---
 
@@ -37,3 +37,8 @@ Branch wip/pentagon-grading, head 01cd322b03, bundle /mnt/project-files/pentagon
 - Jet-grading lifts (λ·q^deg, μ·m_ω, ω a one-form): U V = q V U exactly, residual 0, both products transient (`volume_lifts`). Derived, not assumed.
 - Not done: the pentagon identity itself on these lifts (needs a completion); the choice of ω.
 - Not yet run: KG check, strangler ratchets, preflight (Lean only so far).
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.

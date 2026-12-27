@@ -1,13 +1,12 @@
 ---
 # qcz9
-$schema: bean/1.0.0
 title: 'Chip: scope contact-boundary to a QOU with 2|χ(A) (Descartes), map is χ-independent'
 status: completed
 type: task
 priority: high
-parent: qcz6
 created_at: 2026-07-24T16:46:17Z
-updated_at: 2026-07-24T17:33:11Z
+updated_at: 2026-12-27T11:03:36Z
+parent: qcz6
 ---
 
 Corpus-verified: χ(A)=-6 is NOT implied by a general QOU — it is the
@@ -24,3 +23,8 @@ hypothesis; make the narrative banner match, don't imply general QOU).
 Cheap, do first. Render-QA + lean-direct verify.
 
 DONE: contact-boundary banner (md+lean) scoped to 'QOU with 2|χ(A), e.g. Descartes χ=-6'; noted core Skein-Collatz results are χ-independent. lean-direct exit 0; render-QA clean.
+
+
+
+## 2026-12-27 11:03Z
+conj:collatz-contact-boundary is becoming a remark (owner approval, 12-27), so this bean no longer tracks that block.

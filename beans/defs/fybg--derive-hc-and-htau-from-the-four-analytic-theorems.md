@@ -13,7 +13,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-09T00:00:00Z
-updated_at: 2026-12-27T08:21:39Z
+updated_at: 2026-12-27T11:03:35Z
 parent: qou-n4nr
 ---
 
@@ -1802,3 +1802,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations': the short hτ theorem.
 
 ## 2026-12-27 08:21Z proved locally, stronger than asked
 For every triangulation joined to the two-tetrahedron one by 2-3 and 0-2 moves, 4τ² = −3 over any commutative ring with 2 invertible. Over ℂ, |τ| = |cot(5π/6)|/2, and the leading constant of the figure-eight Kashaev invariant is (2|τ|)^(−1/2). A new proposition with proof. Ratchets, KG, preflight and axioms are clean. Local branch wip/htau at 3e66243a44; diff in /mnt/project-files/figure-eight-one-loop/. An owner card for the PR is up; keep this bean open until it merges.
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.

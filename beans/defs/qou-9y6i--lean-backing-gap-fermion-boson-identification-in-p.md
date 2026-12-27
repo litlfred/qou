@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-27T06:29:21Z
+updated_at: 2026-12-27T11:03:33Z
 parent: qou-j79y
 ---
 
@@ -57,3 +57,8 @@ Conflict: when the inner product is positive, q > 0, and the torus preserves the
 
 ## 2026-12-27 06:29Z
 The winding form is proved to be a sum of eigenforms of its own weight, a single one for knots, and a fermion has a positive eigenvalue. The new wording is finished and waits on a second owner card.
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it; it is litlfred/qou#20562 (particles as eigenforms), with the merge manager.

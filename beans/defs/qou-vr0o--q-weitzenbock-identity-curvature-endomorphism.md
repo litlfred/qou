@@ -8,7 +8,7 @@ tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-27T08:43:45Z
+updated_at: 2026-12-27T11:03:35Z
 parent: qou-u3jb
 ---
 
@@ -39,3 +39,8 @@ Both inputs are proved for these frames and (already on main) for the standard P
 Open: connections whose coefficients do not commute with the Clifford elements over a noncommutative algebra with a Reeb direction, for example O_q(SU(2)).
 The bean stays open for that case.
 Summary: as written the conjecture is false for q ≠ 1, and the Clifford-Reeb form is proved. The owner card for the PR is pending.
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.

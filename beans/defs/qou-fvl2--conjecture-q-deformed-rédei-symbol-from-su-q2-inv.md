@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-27T10:22:46Z
+updated_at: 2026-12-27T11:03:34Z
 parent: b9cj
 ---
 
@@ -44,3 +44,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations'.
 - Rational tangles of odd/odd fractions have single-crossing connectivity, so Montesinos / tangle-sum closures of the three CF tangles are knots, not 3-component links.
 - Exact Rédei calculator, symmetric on all 802 admissible triples < 400 (Rédei reciprocity): /mnt/project-files/q-redei/redei_symbol_check.py.
 - Draft restatement and options: /mnt/project-files/q-redei/draft.md. Two-prime Lean not started (reciprocity from the plumbing needs Gauss-sum reciprocity; Mathlib already has QR).
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.

@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-27T09:11:37Z
+updated_at: 2026-12-27T11:03:35Z
 parent: b9cj
 ---
 
@@ -48,3 +48,8 @@ Result (local branch wip/aeon, head d28b404493d610f837884c88fa700634f6b46fb2; bu
 Two side findings, not fixed here:
 - folio-assistant-sci/pipeline/generate-index.ts still writes to index-of-definitions/ (the folder is now notation/), so it stops with ENOENT.
 - notation/definition-index.md on main is stale: 2027 entries listed, 2342 generated, with shifted chapter numbers.
+
+
+
+## 2026-12-27 11:03Z
+The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
