@@ -39,3 +39,5 @@ Read at 21080b57bf: the page and its proof, `ThreeStrandCharacters.lean`, the de
 Independent program with rational numbers, matrices built from the page: the action and the two-dimensional representation satisfy the relations; the diagonal entries of all six words and item 2 hold for N = 0, …, 5 with random k and q; item 1 at four values of z for each; item 3 for both N at three values of q.
 
 Advice, not a condition: "let tr_z be the linear functional with" needs the six words to be a basis, while the proof only says that they span. A link to `prop:hecke-standard-basis` would settle that tr_z exists.
+
+- 2026-12-27: second reader's advice taken in (link to `prop:hecke-standard-basis`), `vsch-head` 2f283b2b38. Owner card posted.
