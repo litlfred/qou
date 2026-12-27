@@ -69,6 +69,22 @@
         },
         "reviewed_tree": "efa88172dd30b7511489b05dacfd43f9ce181b44",
         "evidence": "After taking in main: the proof is main's; the angle formula for the Bloch-Wigner function is now a link to the paper's own theorem on ideal tetrahedra, whose items 1 and 2 state it; Lean depth_two_regulator_ne_zero is unchanged"
+      },
+      {
+        "field_hash": {
+          "md": "9fe74b6db979",
+          "ts": "6a5e04228e31",
+          "lean": "5a25a7b3eb7a",
+          "lean_statement": "82e792d2c4b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca9945540b191085c92a71e9846b689ced477e4d",
+        "notes": "Items 1 to 4 match depth_two_regulator_ne_zero. The pass was given on condition of one correction, applied here word for word: the dilogarithm is taken at the shape, or at its inverse if |z_K| > 1"
       }
     ],
     "proof-statement-integrity": [
