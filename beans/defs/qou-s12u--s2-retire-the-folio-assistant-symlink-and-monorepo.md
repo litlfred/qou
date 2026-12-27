@@ -7,7 +7,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-22T21:44:54Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-n4r9
 ---
 
@@ -43,3 +43,7 @@ Working: skills, docs and scripts that still name `folio-assistant/<layer>/...` 
 
 ## 2026-12-22 — PR #17535 merged (85ab5dc3e1; thread "Clear the stabilization platform chores", lane R5-N4)
 Skills, docs and scripts on main name the root-mounted platform. Left: stop creating the folio-assistant/ link, once the swarm's handoffs no longer use the old path.
+
+## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
+
+Working what can be done without an owner call; re-measured on main 801f7d798f.

@@ -2,14 +2,14 @@
 # qou-6u3n
 $schema: bean/1.0.0
 title: '[TOOLS T13] Retire renderers and deploy into fsh-guts/ (deploy/, paper-builder-image, build-lean-mcp, docs-site.yml,…'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-k3er
 ---
 
@@ -149,3 +149,7 @@ Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Conflicts with
 ## Round-3 note 2026-12-15
 
 Touches deploy/, which is owner-gated; already noted. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".
+
+## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
+
+Working what can be done without an owner call; re-measured on main 801f7d798f.

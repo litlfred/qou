@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-24T07:32:19Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-k3er
 targets:
     - 'prop:cup-eigenspace-vacuum-algebra'
@@ -48,3 +48,7 @@ block-manifest-audit.ts needs no port: the platform validator has the check no-u
 2026-12-24: PR https://github.com/litlfred/qou/pull/18601 (issue 18554) carries the retirement and guidance changes; draft until the ratchets finish, then to the merge steward.
 
 2026-12-24 07:35Z: PR 18601 merged 07:25Z, so the replaced library scripts are off main and in the Recycle Bin. The tool part of this bean is done. Left: the blocks that are on disk and in no chapter list (4 of the 18 proofs were listed by #18551); recount before closing.
+
+## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
+
+Working what can be done without an owner call; re-measured on main 801f7d798f.
