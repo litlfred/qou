@@ -12,7 +12,7 @@
   ],
   "label": "rem:knot-operator-energy-consumers",
   "kind": "remark",
-  "title": "Consumers: gluon-channel selection by energy minimisation",
+  "title": "Consumers: stabiliser-channel selection by energy minimisation",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-knot-operator-energy",
     "papers/quantum-observable-universe/blocks/def-categorical-proton",

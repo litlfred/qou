@@ -29,7 +29,7 @@ $$
 
 *Computing the normal form at exactly this depth fully specifies the atom's categorical structure. Deeper computation is redundant; shallower computation leaves ambiguity.*
 
-**Example (proton gluon derivation).**
+**Example (proton stabiliser word).**
 *The proton's 9-crossing element $\mathcal{B}_3 \times \Delta_3(\mathfrak{u}\mathfrak{u}\mathfrak{d})$ admits $N_\ell = 84$ feasible ILP solutions at the baryon level. Minimizing $|\mathrm{tr}_M|$ selects the unique $\sigma_0 \to \sigma_0$ solution. If a tie occurs, the framework demands unwrapping to the quark level, where the ILP separates them.*
 
 **Computational shortcut.**
