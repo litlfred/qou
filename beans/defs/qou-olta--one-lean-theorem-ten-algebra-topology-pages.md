@@ -18,4 +18,17 @@ New results, not only bundles: the second twist of the modular category (Mathlib
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items. Head 701357b1e27400b0b1f494cdfb30906aaebb421c.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-27); owner card; merged.
+
+## Second reading, 2026-12-27 (thread "Prove cited formal-group results in Lean")
+
+Read at 701357b1e2 and signed without conditions. I compared every item of the ten pages with its conjunct, looked up the definitions that the statements use, and compiled the ten theorems and what they import from source, the block file of the writhe page included. All depend on at most propext, Classical.choice and Quot.sound.
+
+- `writhe_normalised_markov_invariance`: the relations a b = z and b⁻¹ a = z − h, the two squares, conjugation by any unit, both stabilisations, and one function on link types with these values, which is unique because every link type is a closure. The strands are m + 1, the exponent of a is −m, the exponent of b is minus the exponent sum, and σ_i counts +1, as on the page.
+- `observable_mtc_modular`, signs: with A = −ι t one gets A² = −t², so q = −A² = t² and δ = −(q + q⁻¹), and ι A³ = −t³. So the first twist is −t³ on V_1 and the second is t³, as on the page. The dimensions (−1)^i [i+1] and the Hopf links (−1)^{i+j} [(i+1)(j+1)] belong to the first twist, and the second has them without signs. (A² − A⁻²)² = (q − q⁻¹)², so the formula for S² is that of the page.
+- The new paragraph "The other twist" in the proof is correct: parity is additive on tensor products and constant along nonzero morphisms, and the closing of a strand passes the twist once.
+
+Notes, no change asked:
+- `observable_mtc_modular` states S² for the first twist only. For the second twist it follows at once, since the signs form a diagonal matrix with square 1.
+- The twist and the double braiding of V_1 are stated for `strand`, the object of one strand, which is V_1 because the first Jones–Wenzl projection is the identity.
+- `jones_trace_form_nondegenerate`: `qd q t i` is [i + 1] and M = n + 1, so the ranges of r and of the primes case are those of the page. The remark about zero divisors is included.

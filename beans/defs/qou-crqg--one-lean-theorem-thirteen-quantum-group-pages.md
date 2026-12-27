@@ -34,3 +34,5 @@ Notes, no change asked:
 ## Clause settled
 
 `Integrable` for the module of the empty partition is now the first conjunct of item 2 of `basic_module_crystal_base`. Head e323d1466e7279a91a7cd07df9e3d60347661be3, PR #21062.
+
+**Condition settled, read at e323d1466e.** The structure `Integrable` for the module of the empty partition is now the first conjunct of item 2 of `basic_module_crystal_base`: the weight shifts, E_i F_i − F_i E_i = [⟨h_i, μ⟩] on the weight space μ, and local nilpotency. Recompiled; the axioms are still propext, Classical.choice and Quot.sound.
