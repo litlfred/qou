@@ -3953,6 +3953,7 @@ import QOU.MassTheory.CanonicalNuclearWordComponents
 import QOU.MassTheory.CanonicalOrderingSaddle
 import QOU.MassTheory.CanonicalTitsIso
 import QOU.MassTheory.CategoricalMassMarkov
+import QOU.MassTheory.FigureEightConeCurve
 import QOU.MassTheory.MarkovRadicalSharp
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.CentreFusionDataProcessing
@@ -9459,6 +9460,12 @@ import QOU.Transcendental.MassTheory.Fig8Shadow
 import QOU.Transcendental.MassTheory.Fig8SmallStatements
 import QOU.Transcendental.MassTheory.Fig8TowerCuts
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
+import QOU.Transcendental.MassTheory.FigureEightConeVolume
+import QOU.Transcendental.MassTheory.FigureEightConeVolume.ConeLength
+import QOU.Transcendental.MassTheory.FigureEightConeVolume.ConeVolumeDeriv
+import QOU.Transcendental.MassTheory.FigureEightConeVolume.ConeVolumeIntegral
+import QOU.Transcendental.MassTheory.FigureEightConeVolume.CriticalGap
+import QOU.Transcendental.MassTheory.FigureEightConeVolume.OnCurve
 import QOU.Transcendental.MassTheory.FigureEightTraceEvaluation
 import QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.ImLi2qCConvergesTo
 import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
