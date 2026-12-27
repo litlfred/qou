@@ -1,0 +1,74 @@
+# The braided exterior cube of a Verma slot: every depth, all but finitely many weights (2026-12-27)
+
+Context: N18's level premise. With the braiding of the slot module, the braided exclusion algebra
+Λ_σ M(λ) = T(M)/⟨S²_σ M⟩ of the Verma slot has Λ³_σ = 0, so it keeps at most two occupied levels.
+Until now this was checked at depth ≤ 18 (PR 19932). This note proves it at every depth for all but
+finitely many highest weights per depth. It also records what is known at λ = −1.
+
+Here S²_σ M is the sum of the components M(2λ − 2j), j even, of M ⊗ M. These are the generalised
+eigenspaces of the braiding σ with eigenvalue of sign (−1)^j = +1. The depth-n weight space of M^{⊗3}
+is the one of weight 3λ − 2n. Throughout, q is generic (transcendental, or real q > 1 avoiding
+finitely many values per depth), and t = q^λ.
+
+## Literature
+
+A. Berenstein and S. Zwicknagl, "Braided symmetric and exterior algebras", Trans. Amer. Math. Soc. 360
+(2008) 3429–3472, arXiv:math/0504155, Main Theorem 2.35, eq. (2.16). For the simple module V_ℓ of
+U_q(sl₂):
+Λ³_σ V_ℓ = 0 if ℓ is odd, and Λ³_σ V_ℓ ≅ ⊕_{ℓ/2 ≤ i ≤ (3ℓ−2)/4} V_{3ℓ−4i−2} if ℓ is even.
+Main Theorem 2.34 gives Λⁿ_σ V_ℓ = 0 for ℓ ≥ 3, n ≥ 4. The proof uses braided triple products and
+quantum Howe duality, not q-6j symbols. S. Zwicknagl (arXiv:1009.2931, Thm 1.2) restates it.
+
+So the highest weights of Λ³_σ V_ℓ are at most ℓ − 2. In particular **Λ³_σ V_ℓ has no nonzero
+vector of weight 3ℓ − 2n for n ≤ ℓ**, because 3ℓ − 2n ≥ ℓ > ℓ − 2.
+
+## Theorem
+
+For each depth n, Λ³_σ M(λ) has zero weight space at depth n for every t = q^λ outside a finite set.
+
+**Proof.**
+
+1. *Families.* Fix n. The depth-n weight space W_n of M(λ)^{⊗3} has the PBW basis
+   F^a v ⊗ F^b v ⊗ F^c v, a + b + c = n, of constant dimension C(n+2, 2). The universal R-matrix acts
+   on it by matrices rational in t.
+2. *Projectors.* On M ⊗ M the braiding has eigenvalue ±q^{e_j}(t) on the component j, with sign
+   (−1)^j. For real q > 0 and real t > 0 an even and an odd eigenvalue never coincide, because they
+   have opposite signs. So the projector P_even onto the even generalised eigenspaces (a Riesz
+   projector) is a rational function of t with no pole there. Its rank is locally constant, hence
+   constant. A(t) = (P_even ⊗ 1)W_n and B(t) = (1 ⊗ P_even)W_n are families of constant dimension.
+   The depth-n part of Λ³_σ vanishes iff the matrix [P_even ⊗ 1 | 1 ⊗ P_even] on W_n has full rank
+   C(n+2, 2). That holds off the common zeros of its maximal minors, which are rational in t. So it
+   holds either nowhere or for all but finitely many t.
+3. *Specialisation to V_ℓ.* Take t = q^ℓ with ℓ ≥ n an integer. The quotient map M(ℓ) → V_ℓ is a
+   module map, and it is injective on the weight spaces of depth ≤ ℓ. In W_n every tensor factor has
+   depth ≤ n ≤ ℓ, so W_n(M(ℓ)^{⊗3}) maps isomorphically onto the weight-(3ℓ−2n) space of V_ℓ^{⊗3}.
+   R acts on the first two factors and keeps their total depth, so this isomorphism intertwines
+   R ⊗ 1 and 1 ⊗ R, and with them the even projectors. So the depth-n part of Λ³_σ M(ℓ) is
+   isomorphic to the weight-(3ℓ−2n) space of Λ³_σ V_ℓ, which is zero by Main Theorem 2.35.
+4. So full rank holds at t = q^ℓ for every ℓ ≥ n, and by step 2 for all but finitely many t. ∎
+
+The same argument, with S²_σ in place of Λ², relates the braided symmetric cube of M(λ) to S³_σ V_ℓ
+(eq. (2.15) of the same theorem).
+
+## Exceptions exist, so λ = −1 needs its own argument
+
+Another thread computed the depth-5 block determinant at q = 2 (`det2.py`, `rootsmodp.py`, copied into
+`computations/probes/n18_braided_fock_levels/`). It has the factor t⁴ − 17t³ − 68t² − 272t + 256,
+whose real roots t ≈ 0.7671 and t ≈ 20.857 give Λ³_σ ≠ 0 at depth 5. That was checked modulo five
+primes. None of the factors vanishes at t = 2^ℓ with ℓ ≥ n, as step 3 requires. So "every depth, all
+but finitely many weights" is the right form of the statement, and the generic result does not by
+itself give the slot weight λ = −1 (t = q⁻¹).
+
+At λ = −1 and q = 2, the same thread found the deficit is 0 at every depth n ≤ 40. That was computed
+modulo p = 1000003, and rank can only drop mod p, so it is exact over ℚ at q = 2, hence over ℚ(q)
+(`modp.py`, `deep.py`). These runs were not preregistered. They extend a preregistered check and are
+reported as such.
+
+## Status
+
+- Every depth, all λ outside a finite set per depth: **proved**, citing Berenstein–Zwicknagl 2.35.
+- λ = −1: exact to depth 40. Every depth is open. What is needed is a closed form of det_n(q⁻¹, q), or
+  a reason the accidental factors never vanish at t = q⁻¹.
+- Consequence for N18: the level premise is not supplied by the slot's own braiding. Now that holds
+  at every depth for almost every weight, not only up to a checked depth. N18's register sentence
+  ("exact to depth 12") understates this. Changing it is the owner's decision.
