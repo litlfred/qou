@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-27T11:34:38Z
+updated_at: 2026-12-27T11:58:43Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -130,3 +130,7 @@ Remaining:
 2026-12-27 11:15Z: Pushed to PR #20427 at 0162a9bf90. It adds the edge lifts (card_edgeLifts_regular), the vertex count (card_fibre_mul_card_stabilizer) and the holomorphic case (exists_triangulation_cellLifts): every face and edge lifts in |G| ways for a finite holomorphic action, which is Bring's case with G = S5. PR #20552 proves the BranchTriangulable field at v4.32. Still open: gluing the lifts into a homeomorphism realization(T~) -> M, and the alternating Euler count.
 
 2026-12-27 11:34Z: PR #20427 merged: face and edge lifts, the vertex count, and the holomorphic case. Still open: glue the lifts into a homeomorphism realization(T~) -> M, then the alternating Euler count.
+
+
+## 2026-12-27 gluing step, PR #20619
+This PR proves that a lift of a face minus its corners extends to the closed face (`exists_extend_lift`). It rests on slice neighbourhoods, the corner limit of a lift, convex corner neighbourhoods, and the fact that a face is the closure of the face minus its corners. All are sorry-free. Still open: glue the extended face lifts into a homeomorphism onto M, and the Euler count.
