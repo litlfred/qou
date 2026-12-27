@@ -481,3 +481,12 @@ Left: 10 forward (reorg), 10 split verdicts (need a third reading).
 A second pair of blind readers read the same 138 (docs/audits/2026-12-19-prune-damage-two-reader-verdicts/). On the batch above's 10 split edges they decide three as restore by both (crossing-graded-mass-expansion -> thurston-volume-additivity, delta-max-uniform-bound -> mass-endomorphism-jet-tower, transfer-matrix-operator -> building-block-knots); the rest stay split, unsure or drop. A duplicate 21-edge restore on PR 15798 was reverted (8db069c140) so the citation/exposition thread's PR owns the restore.
 
 - 2026-12-22 21:14Z: closed. PR #17381 restored 19 agreed edges, the third reading settled the 24 split edges (none restored), and PR #17540 recorded the four forward links as foreshadows and kept the loop direction (owner card 18:06Z). Issue #16016 closed. The remaining lost edges are reader-agreed drops or ledger rejections.
+
+## 2026-12-27 — batch shipped, remainder re-measured (thread "Drain citation and exposition beans")
+- PR #20178 merged: the last 8 two-reader-agreed edges still missing on main (issue #16016). Main had restored the rest of the 34 agreed edges meanwhile.
+- Re-measured the agreed list on main after the reorg. What is still missing, and why:
+  - 7 still point forward in the current reading order: archimedean-stpart → standard-part-functor, infinitesimal-frobenius, infinitesimal-observability, vacuum-epsilon; classical-limit-stpart → standard-part-functor; infinitesimal-observability → standard-part-functor; knot-particle-dictionary → fermion-boson-knot-link. These need block moves, not uses[] edits.
+  - 3 are settled rejections in uses-edge-rejections.json (q-metric-contact-deformation → ns-obstruction, core-levi-form; hecke-charge-mass-duality → vertex-operator).
+  - 1 closes a cycle (level-sufficiency → confinement-category).
+- Split verdicts: with readers C and D, the remaining splits are tied 2-2 or unsure. No restore.
+- Nothing left that a uses[] edit can safely restore. The bean stays open for the forward-pointing set, which needs block moves.
