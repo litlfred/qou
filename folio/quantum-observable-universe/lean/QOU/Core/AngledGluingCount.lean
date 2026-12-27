@@ -30,6 +30,27 @@ variable {n : ℕ} {G : Gluing n}
 def OnDifferentEdges {ι : Type*} (G : Gluing n) (e : ι → Flag n) : Prop :=
   ∀ a b, a ≠ b → e b ∉ cycleFlags G (e a) ∧ flip (e b) ∉ cycleFlags G (e a)
 
+/-- **No edge is glued to itself with its direction reversed**, because the faces are glued by maps that reverse the
+orientation: a walk around an edge that ended at the edge reversed could be shortened by one step at each end. -/
+theorem noReversedEdge_of_wellFormed (h : G.WellFormed) : NoReversedEdge G := by
+  have key : ∀ (m : ℕ) (φ : Flag n), φ.2.1 ≠ φ.2.2 → G.next^[m] φ ≠ flip φ := by
+    intro m
+    induction m using Nat.strong_induction_on with
+    | _ m ih =>
+      intro φ hφ e
+      match m, ih, e with
+      | 0, _, e => exact hφ (congrArg (fun x : Flag n => x.2.1) e)
+      | 1, _, e =>
+        exact h.1 φ.1 φ.2.1 (Prod.ext (congrArg (fun x : Flag n => x.1) e)
+          ((h.2.2.1 _ _).symm.trans (congrArg (fun x : Flag n => x.2.2) e)))
+      | m + 2, ih, e =>
+        refine ih m (by omega) (G.next φ) (fun e' => hφ ?_) (Gluing.next_injective _ h ?_)
+        · have := congrArg (G.perm (G.partner φ.1 φ.2.1).1 (G.partner φ.1 φ.2.1).2) e'
+          simpa only [Gluing.next, h.2.2.2.1] using this.symm
+        · rw [next_flip_next h, ← Function.iterate_succ_apply' G.next, ← Function.iterate_succ_apply G.next]
+          exact e
+  exact fun i k l hkl m => key m (i, k, l) hkl
+
 theorem flip_mem_cycleFlags (h : G.WellFormed) {φ ψ : Flag n} (hψ : ψ ∈ cycleFlags G φ) :
     flip ψ ∈ cycleFlags G (flip φ) := by
   obtain ⟨m, rfl⟩ := (mem_cycleFlags h).1 hψ
@@ -56,7 +77,7 @@ theorem sum_edgeKey {π : R} {p : Fin n × Fin 3 → R} (ht : ∀ i, ∑ c, p (i
   simp
 
 /-- **As many edges as tetrahedra.** If the angles around every edge add up to at least `2 π`, they add up to `2 π`. -/
-theorem edgeSum_eq_of_le [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed) (hr : NoReversedEdge G) {π : R}
+theorem edgeSum_eq_of_le [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellFormed) {π : R}
     {p : Fin n × Fin 3 → R} (hp : ∀ i c, 0 < p (i, c)) (ht : ∀ i, ∑ c, p (i, c) = π)
     {e : Fin n → Flag n} (he : ∀ a, (e a).2.1 ≠ (e a).2.2) (hd : OnDifferentEdges G e)
     (hle : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → 2 * π ≤ edgeSum G p φ) (φ : Flag n) (hφ : φ.2.1 ≠ φ.2.2) :
@@ -70,7 +91,7 @@ theorem edgeSum_eq_of_le [LinearOrder R] [IsStrictOrderedRing R] (h : G.WellForm
     · exact he a
   have hself : ∀ a, flip (e a) ∉ cycleFlags G (e a) := fun a hm => by
     obtain ⟨m, hm⟩ := (mem_cycleFlags h).1 hm
-    exact hr _ _ _ (he a) m hm
+    exact noReversedEdge_of_wellFormed h _ _ _ (he a) m hm
   have hne : ∀ a b, a ≠ b → f b ∉ cycleFlags G (f a) := by
     rintro ⟨a, s⟩ ⟨b, t⟩ hab hm
     have h1 : ∀ x y, flip (e y) ∈ cycleFlags G (e x) → False := fun x y hm => by

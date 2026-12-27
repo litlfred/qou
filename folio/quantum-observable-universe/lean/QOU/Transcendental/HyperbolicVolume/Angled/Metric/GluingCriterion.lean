@@ -1,4 +1,4 @@
-import QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic
+import QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompleteAtlasVolume
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric
 import QOU.Transcendental.HyperbolicVolume.Angled.ProductEquations
 
@@ -38,7 +38,7 @@ spanning simple closed curves that are not zero in the homology, the sums are `0
 complete, its volume is finite. -/
 theorem gluing_criterion {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
     (hc : ∀ i j : Fin n, Relation.ReflTransGen (fun a b => ∃ k, (G.partner a k).1 = b) i j)
-    (hr : NoReversedEdge G) {e : Fin n → Flag n} (he : ∀ a, (e a).2.1 ≠ (e a).2.2) (hd : OnDifferentEdges G e)
+    {e : Fin n → Flag n} (he : ∀ a, (e a).2.1 ≠ (e a).2.2) (hd : OnDifferentEdges G e)
     {z : Fin n × Fin 3 → ℂ} (hz : IsShape z) (hE : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeProd G z φ = 1) :
     EdgeEquations G z ∧
     ∃ A : Set (OpenPartialHomeomorph (Glue.Space (Glue.ofGluing G) ℝ 2) H3), IsHyperbolicAtlas A ∧
@@ -54,8 +54,9 @@ theorem gluing_criterion {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
       (∀ S : Set ((ℕ → Seg n) × ℕ), Spans G S → (∀ c ∈ S, IsClosedCurve G c.1 c.2 ∧
           (∃ e w, IsSimpleCurve G c.1 c.2 e w) ∧ crossings c.1 c.2 ∉ boundaries G) →
         (IsCompleteAtlas A ↔ ∀ c ∈ S, holonomy (fun x => Complex.log (z x)) c.1 c.2 = 0)) ∧
-      (IsCompleteAtlas A → IsHyperbolicOfFiniteVolume (Glue.Space (Glue.ofGluing G) ℝ 2)) := by
-  have hE' := edgeEquations_of_prod h hr hz he hd hE
+      (IsCompleteAtlas A → IsCompleteAtlasOfFiniteVolume A) := by
+  have hr := noReversedEdge_of_wellFormed h
+  have hE' := edgeEquations_of_prod h hz he hd hE
   obtain ⟨hp, hzp⟩ := isAngled_arg hz hE'
   obtain ⟨A, hA, hφ, hiff, hsimple, hback⟩ := futer_gueritaud_proposition_2_5 h hc hr hz hE'
   have hcomplete : IsCompleteAtlas A ↔ CompletenessEquations G z := by
@@ -71,10 +72,8 @@ theorem gluing_criterion {n : ℕ} [NeZero n] {G : Gluing n} (h : G.WellFormed)
       obtain ⟨T, -, hT, hs⟩ := (completenessEquations_iff_exists_spans h hp (hzp.symm ▸ hE')).1 (hzp.symm ▸ hC)
       rw [hzp] at hT
       exact hback T hs hT
-  refine ⟨hE', A, hA, hφ, fun S hS hcl => hcomplete.trans (completenessEquations_iff_prod h hz hE' hS hcl), hiff, hsimple,
-    fun hA' => ?_⟩
-  have hC : CompletenessEquations G (shape fun x => Complex.arg (z x)) := hzp.symm ▸ hcomplete.1 hA'
-  obtain ⟨D, rfl, hD, hcond⟩ := (gluingEquations n G h hc hr _ hp (hzp.symm ▸ hE')).2 hC
-  exact gluedSimplices_isHyperbolic D hcond
+  refine ⟨hE', A, hA, hφ, fun S hS hcl => hcomplete.trans (completenessEquations_iff_prod h hz hE' hS hcl), hiff, hsimple, ?_⟩
+  obtain ⟨φ, hφ, hφA⟩ := hφ
+  exact finiteVolume_of_completeAtlas (fun i j => hp.pos i j) (fun i => (Fin.sum_univ_three _).symm.trans (hp.tet i)) hA.cover hφ hφA
 
 end QOU.HyperbolicVolume.Angled

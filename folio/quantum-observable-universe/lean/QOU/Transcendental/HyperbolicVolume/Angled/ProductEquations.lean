@@ -62,7 +62,7 @@ theorem exp_holonomy_log (hz : IsShape z) (s : ℕ → Seg n) (N : ℕ) :
   rw [zsmul_eq_mul, Complex.exp_int_mul, Complex.exp_log (hz.ne_zero _)]
 
 /-- **Products are enough for the edge equations**, if the glued space has as many edges as tetrahedra. -/
-theorem edgeEquations_of_prod (h : G.WellFormed) (hr : NoReversedEdge G) (hz : IsShape z) {e : Fin n → Flag n}
+theorem edgeEquations_of_prod (h : G.WellFormed) (hz : IsShape z) {e : Fin n → Flag n}
     (he : ∀ a, (e a).2.1 ≠ (e a).2.2) (hd : OnDifferentEdges G e)
     (hE : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeProd G z φ = 1) : EdgeEquations G z := by
   have hpos : ∀ x, 0 < Complex.arg (z x) := fun x =>
@@ -80,7 +80,7 @@ theorem edgeEquations_of_prod (h : G.WellFormed) (hr : NoReversedEdge G) (hz : I
     rw [edgeSum_eq_sum] at h1 ⊢
     rw [Complex.im_sum] at h1
     simpa [Complex.log_im] using h1
-  have key := edgeSum_eq_of_le h hr (π := Real.pi) (p := fun x => Complex.arg (z x)) (fun i c => hpos _) ht he hd
+  have key := edgeSum_eq_of_le h (π := Real.pi) (p := fun x => Complex.arg (z x)) (fun i c => hpos _) ht he hd
     fun φ hφ => by
       obtain ⟨m, -, hm⟩ := hm φ hφ
       have h0 : 0 < edgeSum G (fun x => Complex.arg (z x)) φ := by

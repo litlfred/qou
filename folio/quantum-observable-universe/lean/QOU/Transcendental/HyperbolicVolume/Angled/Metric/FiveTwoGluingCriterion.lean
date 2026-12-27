@@ -6,7 +6,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluingCriterion
 
 The complement of `5₂` is glued from three ideal tetrahedra. Give all three the shape `y` with `y ^ 3 - 2 y ^ 2 + 3 y - 1 = 0` and
 positive imaginary part. The products around the edges are `1` by this equation, so the glued space has a hyperbolic
-structure, and it is complete.
+structure, and it is complete, with finite volume.
 
 Archimedean step: T3 fiveTwo_complete
 
@@ -78,11 +78,11 @@ theorem edgeProd_fiveTwo {y : ℂ} (h0 : y ≠ 0) (h1 : 1 - y ≠ 0) (hy : y ^ 3
   · change (-1 : ℂ) * -1 = 1
     ring
 
-/-- **The glued space of the triangulation `ftGluing` has a complete hyperbolic structure** in which the three simplices are ideal tetrahedra of the
+/-- **The glued space of the triangulation `ftGluing` has a complete hyperbolic structure of finite volume** in which the three simplices are ideal tetrahedra of the
 shape `y`. -/
 theorem fiveTwo_complete :
     ∃ A : Set (OpenPartialHomeomorph (Glue.Space (Glue.ofGluing ftGluing) ℝ 2) H3), IsHyperbolicAtlas A ∧
-      IsCompleteAtlas A ∧ ∃ φ : Fin 3 → Point (Fin 4) ℝ 2 → H3,
+      IsCompleteAtlasOfFiniteVolume A ∧ ∃ φ : Fin 3 → Point (Fin 4) ℝ 2 → H3,
         (∀ i, IsIdealTet (fun j => Complex.arg (sameShape 3 fiveTwoShape (i, j))) (φ i)) ∧
         ∀ e ∈ A, ∀ i x, Glue.pt _ i x ∈ e.source →
           ∃ g : H3 → H3, Isometry g ∧ ∀ᶠ y in 𝓝 x, e (Glue.pt _ i y) = g (φ i y) := by
@@ -102,8 +102,8 @@ theorem fiveTwo_complete :
     · exact .single h
     · exact .tail (.single h) h'
   have he : ∀ a, (ftEdges a).2.1 ≠ (ftEdges a).2.2 := by decide
-  obtain ⟨hE', A, hA, hφ, hiff, -⟩ := gluing_criterion ftGluing_wellFormed hc noReversedEdge_ftGluing he onDifferentEdges_ftEdges hz hE
-  refine ⟨A, hA, (hiff {c | IsClosedCurve ftGluing c.1 c.2} (fun s N hs => ?_) fun c hc => hc).2 ?_, hφ⟩
+  obtain ⟨hE', A, hA, hφ, hiff, -, -, hvol⟩ := gluing_criterion ftGluing_wellFormed hc he onDifferentEdges_ftEdges hz hE
+  refine ⟨A, hA, hvol ((hiff {c | IsClosedCurve ftGluing c.1 c.2} (fun s N hs => ?_) fun c hc => hc).2 ?_), hφ⟩
   · exact AddSubgroup.mem_sup_left (AddSubgroup.subset_closure ⟨(s, N), hs, rfl⟩)
   · intro c hcl
     have hang : D52.angleOf = fun x => Complex.arg (sameShape 3 fiveTwoShape x) := by
