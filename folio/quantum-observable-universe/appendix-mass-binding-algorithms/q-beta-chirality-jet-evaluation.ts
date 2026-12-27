@@ -27,7 +27,6 @@ export default algorithm({
       "computations/probes/qbeta_chirality_and_compton_polarizability/qbeta_chirality_and_compton_probe.py",
     witness: [
       "computations/probes/qbeta_chirality_and_compton_polarizability/qbeta-chirality-and-compton.witness.json",
-      "computations/q-beta-predicted.witness.json",
     ],
     status: "verified",
   },
