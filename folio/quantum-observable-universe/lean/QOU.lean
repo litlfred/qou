@@ -1600,6 +1600,10 @@ import MathlibExt.QHolonomic.Summation
 import MathlibExt.QPairWord
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumAdjointModule
+import MathlibExt.QuantumOctetVertex
+import MathlibExt.QuantumOctetExchange
+import MathlibExt.QuantumThreeStrands
+import MathlibExt.QuantumColourCount
 import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumDilogLemmas
 import MathlibExt.QuantumKoszul.Bimodule
@@ -4542,6 +4546,7 @@ import QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay
 import QOU.Nuclear.AomegaM2BPSCohomology
 import QOU.Nuclear.ArrangementComplementSymmetry
 import QOU.Nuclear.AsymmetricFissionSn132PinningAndFm258Bridge
+import QOU.Nuclear.AtomWordAdditiveReadout
 import QOU.Nuclear.BagRadiusUndetermined
 import QOU.Nuclear.BarEvenJet
 import QOU.Nuclear.BarOddAntisymOffDiagonal
@@ -8157,6 +8162,11 @@ import QOU.Core.LayeredGluing.Draw
 import QOU.Core.LayeredGluing.Bend
 import QOU.Core.LayeredGluing.Fan
 import QOU.Core.LayeredGluing.FlatLayers
+import QOU.Core.LayeredGluing.Folded
+import QOU.Core.LayeredGluing.FoldedBend
+import QOU.Core.LayeredGluing.FoldedCyclic
+import QOU.Core.LayeredGluing.FoldedEdges
+import QOU.Core.LayeredGluing.FoldedShapes
 import QOU.Core.LayeredGluing.PositiveAngles
 import QOU.Core.LayeredGluing.Shapes
 import QOU.Core.LayeredGluing.Slope
@@ -15492,6 +15502,7 @@ import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
 import ToricConicOpt.OperatorSelectionStrongDuality
 import ToricConicOpt.OrderedRingFarkas
+import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
@@ -15526,6 +15537,8 @@ import QOU.Transcendental.LayeredGluing.FanBound
 import QOU.Transcendental.LayeredGluing.FanHyperbolic
 import QOU.Transcendental.LayeredGluing.FanSolution
 import QOU.Transcendental.LayeredGluing.FlatLayer
+import QOU.Transcendental.LayeredGluing.FoldedCritical
+import QOU.Transcendental.LayeredGluing.FoldedHyperbolic
 import QOU.Transcendental.LayeredGluing.HyperbolicStructure
 import QOU.Transcendental.LayeredGluing.LabelsOfCritical
 import QOU.Transcendental.LayeredGluing.LongFan
@@ -15544,6 +15557,11 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import MathlibExt.QuantumTensorSquare.Basic
+import MathlibExt.QuantumTensorSquare.Classification
+import MathlibExt.QuantumTensorSquare.Coefficients
+import MathlibExt.QuantumTensorSquare.Paths
+import MathlibExt.QuantumTensorSquare.StablePieces
 import QOU.Transcendental.PolygonMoves.Run
 import QOU.Transcendental.PolygonMoves.Triangle
 import MathlibExt.CurvePieces.Bent

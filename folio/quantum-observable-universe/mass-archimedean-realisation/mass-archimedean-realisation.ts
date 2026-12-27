@@ -168,6 +168,8 @@ export default chapter({
         "centre-cocentre-descent-proof",
         "mass-categorical-descent",
         "mass-categorical-descent-proof",
+        "atom-word-additive-readout",
+        "atom-word-additive-readout-proof",
         "wedderburn-trace-identity-context",
         "descended-counted-once",
         "descended-level-zero",
