@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19417,
+ "pages": 19402,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -83,6 +83,38 @@
    "href": "index.json"
   },
   {
+   "page": "en/beans/qou-52cp/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-52cp/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
+   "page": "en/beans/qou-bg33/index.html",
+   "href": "../qou-sfms/"
+  },
+  {
    "page": "en/beans/qou-dv13/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -115,100 +147,28 @@
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../qou-geoc/"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../qou-geoc/"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../qou-geoc/"
   },
   {
-   "page": "en/beans/qou-geov/index.html",
+   "page": "en/beans/qou-geow/index.html",
    "href": "../qou-geoc/"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gpsr/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-gtor/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-hbf5/index.html",
-   "href": "../qou-sfms/"
   },
   {
    "page": "en/beans/qou-hvti/index.html",
@@ -219,124 +179,28 @@
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-k3dz/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-k3dz/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-k3dz/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-k3dz/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-k3dz/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-k3dz/index.html",
-   "href": "../qou-pcit/"
-  },
-  {
-   "page": "en/beans/qou-mt14/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-mt14/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-mt14/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mt14/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mt14/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-mt14/index.html",
+   "page": "en/beans/qou-mu14/index.html",
    "href": "../qou-sfms/"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-mtun/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-pf8c/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-revu/index.html",
-   "href": "../qou-5vkl/"
   },
   {
    "page": "en/beans/qou-tfnb/index.html",
@@ -369,78 +233,6 @@
   {
    "page": "en/beans/qou-vidt/index.html",
    "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-vrtx/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-w2sm/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../assets/bean-page.css"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../assets/bean-page.js"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../qou-5vkl/"
-  },
-  {
-   "page": "en/beans/qou-whld/index.html",
-   "href": "../qou-5vkl/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -8648,6 +8440,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-tritangent-planes.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan.attestations/"
   },
   {
@@ -9073,6 +8869,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-qcd-from-qou.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-weight-cut.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -10353,6 +10153,14 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-generates-chart.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -12960,6 +12768,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-one-loop-asymptotics.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations/"
   },
   {
@@ -15012,6 +14824,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/transient-trace-not-dilogarithm.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.attestations/"
   },
   {
@@ -15193,6 +15009,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-resolvent-not-average-weight.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -28712,6 +28532,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-tritangent-planes.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan.attestations/"
   },
   {
@@ -29137,6 +28961,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-qcd-from-qou.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-weight-cut.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -30417,6 +30245,14 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-generates-chart.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -33024,6 +32860,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-one-loop-asymptotics.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations/"
   },
   {
@@ -35076,6 +34916,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/transient-trace-not-dilogarithm.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.attestations/"
   },
   {
@@ -35257,6 +35101,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-resolvent-not-average-weight.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -48776,6 +48624,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-tritangent-planes.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/bring-vertex-graph-ramanujan.attestations/"
   },
   {
@@ -49201,6 +49053,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-qcd-from-qou.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/lattice-weight-cut.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -50481,6 +50337,14 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-generates-chart.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance-proof.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/information-theory/aeon-boundary-inheritance.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -53088,6 +52952,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-one-loop-asymptotics.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/finite-volume-relative-simplicial-volume.attestations/"
   },
   {
@@ -55140,6 +55008,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/transient-trace-not-dilogarithm.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/type-b-folded-crystal-combinatorics.attestations/"
   },
   {
@@ -55321,6 +55193,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-residue-resolvent.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/bring-resolvent-not-average-weight.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -70785,32 +70661,8 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/"
   },
   {
-   "page": "en/folio-assistant-core/bibliography/references/cochran1985/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/cochran1985/"
-  },
-  {
-   "page": "en/folio-assistant-core/bibliography/references/giedt2007/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/giedt2007/"
-  },
-  {
-   "page": "en/folio-assistant-core/bibliography/references/hoste1984/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/hoste1984/"
-  },
-  {
-   "page": "en/folio-assistant-core/bibliography/references/morishita2002/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/morishita2002/"
-  },
-  {
-   "page": "en/folio-assistant-core/bibliography/references/murakami1986/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/murakami1986/"
-  },
-  {
    "page": "en/folio-assistant-core/bibliography/references/suarez-alvarez-vivas2015/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/suarez-alvarez-vivas2015/"
-  },
-  {
-   "page": "en/folio-assistant-core/bibliography/references/weisz2010/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-1j1da5/en/folio-assistant-core/bibliography/references/weisz2010/"
   },
   {
    "page": "en/folio-assistant-core/glossary/index.html",

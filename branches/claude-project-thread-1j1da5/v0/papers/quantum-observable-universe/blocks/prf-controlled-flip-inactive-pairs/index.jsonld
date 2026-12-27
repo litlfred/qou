@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-controlled-flip-inactive-pairs",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:controlled-flip-inactive-pairs",
+  "kind": "proof",
+  "title": "Proof that inactive pairs do not give a controlled flip",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-controlled-flip-inactive-pairs",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.ExtraStrands.no_controlled_flip_inactive",
+  "text": "controlled-flip-inactive-pairs-proof.md",
+  "provenance": "authored"
+}
