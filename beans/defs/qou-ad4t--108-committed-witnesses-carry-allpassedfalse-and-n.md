@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T17:55:00Z
+updated_at: 2026-12-27T17:50:50Z
 parent: qou-5vkl
 ---
 
@@ -469,3 +469,11 @@ Helping slice 1 at the coordinator's request. This thread takes the a-K / LP-dua
 
 ## 2026-12-27 18:00Z group claimed (thread "Drain stability epic, third sibling")
 Takes the rest of computations/probes/: every red witness there except probes/shell_coulomb_attribution/ (slice 4) and the a-K / LP-dual probes (thread "Drain swarm handover epics"). Measure-only first: re-run each, classify honest red / stale / bug. Plain bugs go to a PR; value changes go to the owner. Top-level (72) and audits/ (16) stay open.
+
+## 2026-12-27 18:10Z qbeta group re-run (thread "Drain stability beans, slice 3 of 5")
+All 29 qbeta reds re-run at main bc5eac34446, measure-only, nothing committed. 20 are honest reds that reproduce. 8 move on re-run. 1 refuses by design (decay-sdp-full-ck, needs qou-cds1). Of the movers:
+- 2 carry the old c_3 of about -2.069 (c3-barodd-hs-matrix-resolvent, c3-boost-factor-normalization, both from August). On re-run A_measured goes 2.13 to 67.6 and the "A = 2" check fails.
+- qlommel moved because today's qou-jq13 refresh of delta-lambda-canonical-residual changed its input.
+- symbolic-sdp moved about 8 %; not traced.
+- The rest are a reference switch (CODATA 2022), noise, or a deliberate pin change.
+No plain bugs found. Table: /mnt/project-files/slice3/ad4t-qbeta-reds.md. Refresh is an owner call.
