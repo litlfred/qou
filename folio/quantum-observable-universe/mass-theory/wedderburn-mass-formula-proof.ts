@@ -19,4 +19,5 @@ export default proof({
       body: "The nuclide-table cross-check has no certifying witness: atom-mass-complete-wedderburn.witness.json is not in computations/ and needs to be regenerated.",
     },
   ],
+  citedSteps: [{ cite: "geckpfeiffer2000", locator: "Ch. 7–8" }],
 });

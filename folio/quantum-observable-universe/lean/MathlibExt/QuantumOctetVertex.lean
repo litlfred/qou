@@ -64,7 +64,7 @@ section Cyclic
 variable {M N : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
 
 /-- The tensor product of weight modules of `U_q(𝔰𝔩_{n+1})`. -/
-noncomputable abbrev tens (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End A M))
+noncomputable abbrev tensPair (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End A M))
     (σ : QWt q (cartanA n) (fun _ => 1) (Module.End A N)) :
     QWt q (cartanA n) (fun _ => 1) (Module.End A (M ⊗[A] N)) :=
   ρ.tensor σ cartanA_symm cartanA_diag cartanA_off
@@ -78,7 +78,7 @@ lemma Kz_neg_apply (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End A M)) (i : F
 
 /-- `P_{μ+κ} (x ⊗ y) = P_μ x ⊗ y` if `y` has weight `κ`. -/
 lemma tens_P_right (μ κ : Fin n → ℤ) (x : M) {y : N} (hy : σ.P κ y = y) :
-    (tens ρ σ).P (μ + κ) (x ⊗ₜ y) = ρ.P μ x ⊗ₜ y := by
+    (tensPair ρ σ).P (μ + κ) (x ⊗ₜ y) = ρ.P μ x ⊗ₜ y := by
   induction x using weight_induction (ρ := ρ) with
   | h0 => simp
   | hadd x x' h h' => rw [add_tmul, map_add, map_add, add_tmul, h, h']
@@ -98,7 +98,7 @@ def leftIdeal (S : Submodule A (M ⊗[A] N)) : Submodule A M where
   zero_mem' := fun y => by rw [zero_tmul]; exact S.zero_mem
   smul_mem' := fun r x h y => by rw [← smul_tmul']; exact S.smul_mem r (h y)
 
-lemma stable_leftIdeal {S : Submodule A (M ⊗[A] N)} (hS : (tens ρ σ).Stable S) : ρ.Stable (leftIdeal S) := by
+lemma stable_leftIdeal {S : Submodule A (M ⊗[A] N)} (hS : (tensPair ρ σ).Stable S) : ρ.Stable (leftIdeal S) := by
   have hP : ∀ μ, ∀ x ∈ leftIdeal S, ρ.P μ x ∈ leftIdeal S := fun μ x hx y => by
     induction y using weight_induction (ρ := σ) with
     | h0 => simp
@@ -117,7 +117,7 @@ lemma stable_leftIdeal {S : Submodule A (M ⊗[A] N)} (hS : (tens ρ σ).Stable 
 `x₀ ⊗ y₀` contains `x₀ ⊗ N`. -/
 lemma mem_leftIdeal {x₀ : M} {y₀ : N} (hx : ∀ i, ρ.E i x₀ = 0)
     (hN : ∀ T : Submodule A N, (∀ i, ∀ y ∈ T, σ.E i y ∈ T) → y₀ ∈ T → T = ⊤)
-    {S : Submodule A (M ⊗[A] N)} (hS : (tens ρ σ).Stable S) (h : x₀ ⊗ₜ y₀ ∈ S) : x₀ ∈ leftIdeal S := by
+    {S : Submodule A (M ⊗[A] N)} (hS : (tensPair ρ σ).Stable S) (h : x₀ ⊗ₜ y₀ ∈ S) : x₀ ∈ leftIdeal S := by
   have h2 := hN (S.comap (TensorProduct.mk A M N x₀)) (fun i y hy => by
     have h3 := hS.E i _ hy
     rw [TensorProduct.mk_apply, tensor_E, hx, zero_tmul, zero_add] at h3
@@ -129,7 +129,7 @@ lemma mem_leftIdeal {x₀ : M} {y₀ : N} (hx : ∀ i, ρ.E i x₀ = 0)
 theorem cyclic {x₀ : M} {y₀ : N} (hx : ∀ i, ρ.E i x₀ = 0)
     (hM : ∀ T : Submodule A M, ρ.Stable T → x₀ ∈ T → T = ⊤)
     (hN : ∀ T : Submodule A N, (∀ i, ∀ y ∈ T, σ.E i y ∈ T) → y₀ ∈ T → T = ⊤)
-    {S : Submodule A (M ⊗[A] N)} (hS : (tens ρ σ).Stable S) (h : x₀ ⊗ₜ y₀ ∈ S) : S = ⊤ := by
+    {S : Submodule A (M ⊗[A] N)} (hS : (tensPair ρ σ).Stable S) (h : x₀ ⊗ₜ y₀ ∈ S) : S = ⊤ := by
   have hT := hM _ (stable_leftIdeal hS) (mem_leftIdeal hx hN hS h)
   refine eq_top_iff.2 fun t _ => ?_
   induction t using TensorProduct.induction_on with
@@ -142,7 +142,7 @@ theorem ext_cyclic {Q : Type*} [AddCommGroup Q] [Module A Q]
     {τ : QWt q (cartanA n) (fun _ => 1) (Module.End A Q)} {x₀ : M} {y₀ : N} (hx : ∀ i, ρ.E i x₀ = 0)
     (hM : ∀ T : Submodule A M, ρ.Stable T → x₀ ∈ T → T = ⊤)
     (hN : ∀ T : Submodule A N, (∀ i, ∀ y ∈ T, σ.E i y ∈ T) → y₀ ∈ T → T = ⊤)
-    {f g : M ⊗[A] N →ₗ[A] Q} (hf : Intertwines (tens ρ σ) τ f) (hg : Intertwines (tens ρ σ) τ g)
+    {f g : M ⊗[A] N →ₗ[A] Q} (hf : Intertwines (tensPair ρ σ) τ f) (hg : Intertwines (tensPair ρ σ) τ g)
     (h : f (x₀ ⊗ₜ y₀) = g (x₀ ⊗ₜ y₀)) : f = g := by
   have h1 : LinearMap.ker (f - g) = ⊤ := cyclic hx hM hN
     ⟨fun i t ht => ?_, fun i t ht => ?_, fun i t ht => ?_⟩ (by simp [h])
@@ -316,7 +316,7 @@ lemma intertwines_octet : Intertwines (octet n q) (vecVecDual n q) (Oct n q).sub
   (intertwines_qtr q).stable_ker.intertwines
 
 /-- The evaluation `f ⊗ v ↦ f(v)`. -/
-lemma intertwines_ev : Intertwines (tens (vecDual n q) (vec n q)) (triv n q)
+lemma intertwines_ev : Intertwines (tensPair (vecDual n q) (vec n q)) (triv n q)
     (contractLeft A (Vn n A)) := by
   refine intertwines_of_tmul _ _ _ (fun i f v => ?_) (fun i f v => ?_) fun ν κ f v hf hv => ?_
   · rw [tensor_E, map_add, contractLeft_apply, contractLeft_apply, vecDual, dual_E, ← Module.End.mul_apply,
@@ -350,7 +350,7 @@ variable {M : Type*} [AddCommGroup M] [Module A M]
 
 /-- `M ⊗ A = M`. -/
 lemma intertwines_rid' (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End A M)) :
-    Intertwines (tens ρ (triv n q)) ρ (TensorProduct.rid A M).toLinearMap := by
+    Intertwines (tensPair ρ (triv n q)) ρ (TensorProduct.rid A M).toLinearMap := by
   have hK : ∀ i z (x : A), (triv n q).Kz i z x = x :=
     fun i z x => by
       rw [Kz_weight _ i z (ν := 0) (by change (if (0 : Fin n → ℤ) = 0 then (1 : Module.End A A) else 0) x = x; simp)]
@@ -370,14 +370,14 @@ lemma intertwines_rid' (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End A M)) :
 
 end Unit
 
-lemma intertwines_pairing : Intertwines (tens (vecVecDual n q) (vec n q)) (vec (A := A) n q) (pairing n A) :=
+lemma intertwines_pairing : Intertwines (tensPair (vecVecDual n q) (vec n q)) (vec (A := A) n q) (pairing n A) :=
   ((intertwines_assoc _ _ _).comp (Intertwines.map _ _ _ Intertwines.id (intertwines_ev q))).comp (intertwines_rid' q _)
 
 /-- **The vertex** `octet ⊗ V → V`: a strand absorbs an octet. -/
 noncomputable def absorb (n : ℕ) (q : Aˣ) : Oct n q ⊗[A] Vn n A →ₗ[A] Vn n A :=
   pairing n A ∘ₗ TensorProduct.map (Oct n q).subtype LinearMap.id
 
-lemma intertwines_absorb : Intertwines (tens (octet n q) (vec n q)) (vec (A := A) n q) (absorb n q) :=
+lemma intertwines_absorb : Intertwines (tensPair (octet n q) (vec n q)) (vec (A := A) n q) (absorb n q) :=
   (Intertwines.map _ _ _ (intertwines_octet q) Intertwines.id).comp (intertwines_pairing q)
 
 lemma zero_ne_last (hn : n ≠ 0) : (0 : Fin (n + 1)) ≠ Fin.last n := fun h => hn (by simpa using (congrArg Fin.val h).symm)
@@ -405,7 +405,7 @@ lemma octet_gen (hn : n ≠ 0) (hu : n = 1 → IsUnit ((q : A) + ((q⁻¹ : Aˣ)
 
 /-- **The octet vertex is unique up to scale.** Every map `octet ⊗ V → V` is `r • absorb`, for one `r`. -/
 theorem absorb_unique (hn : n ≠ 0) (hu : n = 1 → IsUnit ((q : A) + ((q⁻¹ : Aˣ) : A)))
-    {g : Oct n q ⊗[A] Vn n A →ₗ[A] Vn n A} (hg : Intertwines (tens (octet n q) (vec n q)) (vec n q) g) :
+    {g : Oct n q ⊗[A] Vn n A →ₗ[A] Vn n A} (hg : Intertwines (tensPair (octet n q) (vec n q)) (vec n q) g) :
     ∃! r : A, g = r • absorb n q := by
   have h1 : absorb n q (top q hn ⊗ₜ ve (Fin.last n)) = ve (A := A) 0 := by
     change pairing n A ((ve 0 ⊗ₜ vf (Fin.last n)) ⊗ₜ ve (Fin.last n)) = _

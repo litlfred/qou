@@ -20,11 +20,11 @@ variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
 variable [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 /-- The real part of the complex trace. -/
-noncomputable def reTrace : Module.End ℂ V →ₗ[ℝ] ℝ :=
+noncomputable def complexReTrace : Module.End ℂ V →ₗ[ℝ] ℝ :=
   Complex.reLm ∘ₗ (LinearMap.trace ℂ V).restrictScalars ℝ
 
 open scoped InnerProductSpace in
-theorem isTraceForm_unitary : IsTraceForm (skewAdjointEnd V) (unitaryConj V) (reTrace V) where
+theorem isTraceForm_unitary : IsTraceForm (skewAdjointEnd V) (unitaryConj V) (complexReTrace V) where
   map_lie X Y := congrArg Complex.re (trace_lie X Y)
   map_K X hX := by
     let b := stdOrthonormalBasis ℂ V
