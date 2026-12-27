@@ -2,7 +2,7 @@
 # qou-glcr
 $schema: bean/1.0.0
 title: "Gluing criterion (Martelli 14.1.7, Futer-Gueritaud 2.5): a page, and the form with products equal to 1"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -52,3 +52,5 @@ Changes:
 2026-12-27T10:31Z, author: the owner approved the card at 10:30 UTC. PR #20503, head 0caeec4704, handed over for merging.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20503 opened.
+
+- 2026-12-27: merged to main as #20503.

@@ -2,7 +2,7 @@
 # qou-lkfr
 $schema: bean/1.0.0
 title: "Left-invariant fields on Gamma\\PSL2(R): descent to the quotient and the Lie-algebra formulas"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -42,3 +42,5 @@ Issue #20487. Proved in Lean on ref a1e600a917 (patch in project files, round5/l
 Optional: (a) the page says that the descent "is proved with the proposition". The identification of C^∞(M) with the invariant functions is in the prose proof and in the author's note only; one sentence on the page would be honest: "In Lean the smooth functions on M are, by definition, the invariant smooth functions on U." (b) `quotient_flow` is for any normed algebra; a corollary for M₂(ℝ), det > 0 and the given X, Y, V would make the case of the page visible in Lean. (c) The loose copy Sl2FrameCalculus.lean in the shared folder is older than the patch (no `fibre_rotation`).
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20512 opened.
+
+- 2026-12-27: merged to main as #20512.

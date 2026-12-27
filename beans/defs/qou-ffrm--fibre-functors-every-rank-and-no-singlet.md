@@ -2,7 +2,7 @@
 # qou-ffrm
 $schema: bean/1.0.0
 title: "Fibre functors of the Temperley-Lieb category: every rank, and no baryon singlet, without cited inputs"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -47,3 +47,5 @@ Advice, not a condition:
 3. Three Lean comments still call the functors of rank n ≥ 3 "non-unitary" with no condition: QOU/Core/FunctorialQOUModelsAndNaturality.lean (lines 68 and 1233) and QOU/StandardModel/KoideQVersion.lean (line 34).
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20506 opened.
+
+- 2026-12-27: merged to main as #20506.

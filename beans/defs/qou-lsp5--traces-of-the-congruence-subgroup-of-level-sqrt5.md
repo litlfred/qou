@@ -2,7 +2,7 @@
 # qou-lsp5
 $schema: bean/1.0.0
 title: "Traces of the level sqrt5 congruence subgroup: prove the two cited steps"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Two small corrections of wording, no further reading needed:
 2. The paragraph after the statement: the groups are identified after dividing by ±1. The even subgroup of the triangle group is 𝒪¹/{±1}, and Bring's surface group is the congruence subgroup modulo ±1. Say "modulo ±1" once.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20518 opened.
+
+- 2026-12-27: merged to main as #20518.

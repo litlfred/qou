@@ -2,7 +2,7 @@
 # qou-barw
 $schema: bean/1.0.0
 title: "Bar involution of the Hecke algebra over k(q), and the comparison of the algebras at q and 1/q"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -36,3 +36,5 @@ Proved in Lean on ref cf274fbf2d (patch in project files, round5/bar-involution)
 - Cascades, parts 5 and 6: `cascade_length_le`, `exists_potential_iff`, `exists_potential_of_strictOrder` agree with the page; the proof by counting reachable states and the counterexample on ℕ ∪ {∞} are right.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20513 opened.
+
+- 2026-12-27: merged to main as #20513.

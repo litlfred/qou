@@ -2,7 +2,7 @@
 # qou-iwfl
 $schema: bean/1.0.0
 title: "Iwahori's theorem: the Hecke algebra is the algebra of operators on complete flags"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -53,3 +53,5 @@ Two small changes to the text, no further reading needed:
 2. Page: "suppose that the lattice Λ of its submodules is finite" follows from q being finite, because the submodules of S^{n+1} correspond to the subspaces of a space of dimension n+1 over the finite division ring End(S). Either say so, or keep it as a hypothesis, as Lean does.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20517 opened.
+
+- 2026-12-27: merged to main as #20517.

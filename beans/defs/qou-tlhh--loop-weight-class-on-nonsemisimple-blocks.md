@@ -2,7 +2,7 @@
 # qou-tlhh
 $schema: bean/1.0.0
 title: "The loop-weight class does not vanish on a nonsemisimple Temperley-Lieb block"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -59,3 +59,5 @@ Optional:
 - *Comment in TLLoopWeightCocycle.lean*, "When the class vanishes": it leaves out the condition n! ≠ 0.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20509 opened.
+
+- 2026-12-27: merged to main as #20509.

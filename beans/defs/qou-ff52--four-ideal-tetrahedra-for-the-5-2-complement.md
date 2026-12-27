@@ -2,7 +2,7 @@
 # qou-ff52
 $schema: bean/1.0.0
 title: "Four ideal tetrahedra for the 5_2 complement: tiling of H^3 under Riley's group"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -55,3 +55,5 @@ Optional:
 3. `four_tetrahedra_tile` has `F : Type`; `edge_equations` holds in every universe. A universe variable would match "a commutative ring".
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20511 opened.
+
+- 2026-12-27: merged to main as #20511.

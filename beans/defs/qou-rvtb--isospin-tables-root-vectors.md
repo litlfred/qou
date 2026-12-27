@@ -2,7 +2,7 @@
 # qou-rvtb
 $schema: bean/1.0.0
 title: "Isospin tables of the baryon octet as root vectors of U_q(sl3)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -39,3 +39,5 @@ Checked with my own program (exact, polynomials in q and 1/q, all 27 words, oper
 2026-12-27, author: the wording change of the second reading is made. Card for the owner posted.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20514 opened.
+
+- 2026-12-27: merged to main as #20514.

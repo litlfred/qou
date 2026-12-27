@@ -2,7 +2,7 @@
 # qou-ctpv
 $schema: bean/1.0.0
 title: "Pages that cite a theorem this paper already proves: link to the proof"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -44,3 +44,5 @@ Changes:
 4. *Optional.* In the period bridge the link goes to `prop:figure-eight-ideal-triangulation`, but the volume of ℍ³/Γ is in the closing remark of that page, not in the proposition. "See the remark after ..." is more exact.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20508 opened.
+
+- 2026-12-27: merged to main as #20508.
