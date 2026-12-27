@@ -10,7 +10,7 @@ tags:
     - mass-theory
     - knot-theory
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-27T09:25:48Z
+updated_at: 2026-12-27T10:07:32Z
 parent: qou-pcit
 ---
 
@@ -30,3 +30,16 @@ Precise checked locators (or a replacement source) for the two topological input
 
 ## 2026-12-27 09:30Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations': formalise the chain form for every A, and the connected-sum fact.
+
+
+
+## 2026-12-27: chain and meridian count proved; bridge number still open
+
+Branch wip/torus-chain, head f2c81c37d49ae9811d1089dadeddb12672a043c7, bundle /mnt/project-files/nucleon-chain/branch.bundle. Waits for the owner's card.
+
+- The torus-chain form and its exponent table (item 1 as handed over) fail at A = 1 on the live word: the generators of a block interleave (blockGens_interleaves). They held for the superseded grouped word only.
+- Proved instead, for every A, both branches, every flavour sequence: the closure is the iterated connected sum of its A nucleon links (QOU.MassTheory.NucleonChain.isChain).
+- Proved: the group of the complement needs exactly 2A+1 meridians on the sigma branch (every flavour sequence) and on the inverse branch for neutrons only (meridians, canonical_closure_chain). General part over any nontrivial commutative ring with 2 invertible: MathlibExt/MeridianCount.lean.
+- Item 2 (shared strand) was already proved for links in space (qou-yhwl). Milnor's theorem is also proved for links (milnor_bridge_three). No separate source is needed for links.
+- Open, so conj:canonical-closure-torus-chain stays: b(L) meridians generate the group of a smooth link; b(L1 # L2) <= b(L1) + b(L2) - 1; polygonal closure isotopic to a smooth link; protons on the inverse branch (no three independent reflections found over F_p, p <= 23, or F_4, 8, 9, 16, 25, 27); SnapPy identifications (left out).
+- Found on the way, not changed: rem torus-chain-pages-on-bring says that every knotted component of the conjectured chain is a (2,2g+1) torus knot, and canonical-trace-factorises-over-chain writes the word as a product of one polynomial per generator. Both describe the superseded grouped word.
