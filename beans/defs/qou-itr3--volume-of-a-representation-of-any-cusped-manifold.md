@@ -22,3 +22,15 @@ Goal: the same theorem for a cusped manifold with no hyperbolic metric. The cove
 - [ ] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27T03:32:06Z (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+2026-12-27, second reading by "Prove cited formal-group results in Lean" (not the author), against math/0305275, sections "General definitions" and "Volume of representations". Statements read; the author's files not compiled again by me.
+
+**`sum_iVol_eq_triangulations`: right, signed.** It holds for every (S, B) with `CuspNbhds`, so in particular for the boundary components of the universal cover with collars, which is the case of the source. Connected, Hausdorff, charts to a 3-dimensional space, and odd face pairings say "connected oriented 3-manifold"; every ideal triangulation of an oriented M can be numbered this way. It is more general than the source: the links of the ideal vertices need not be tori, Y any regular cover, φ' any map. ε before φ' is right.
+
+**`exists_cusps_sum_iVol_eq` and `exists_cuspNbhds`: true, but the statements say almost nothing. Not signed.** `CuspNbhds` allows one cusp with B = the whole of Y (A empty). Then all four cusps of each tetrahedron are equal, every `iVol` is 0, and the conclusion is 0 = 0. Lean proof: `/mnt/project-files/milestone-drain-2026-12-22/round5/volume-any-cusped/review/TrivialWitness.lean` (standard axioms; abstract `iVol` with the vanishing of `iVol_symmetry`, part 1). The set S constructed in the proof is the right one, but the statement hides it behind ∃. Repair, one of:
+- (a) quantify over the cusps: for every S, B with `CuspNbhds Γ B` there are lifts and cusps for both triangulations and one ε. This is `exists_lifts_cusps` twice with `sum_iVol_eq_triangulations`, and nothing is lost, because the true cusps are one case.
+- (b) also keep a version that starts from the triangulation, with S and B defined and not only asserted to exist: the components of the set where a barycentric coordinate exceeds 1/2.
+
+**The sign.** Lean gives ε = ±1 depending on the two triangulations. The text says "the same for every ideal triangulation with the same orientation". For hyperbolic M that follows from the nonzero volume of the holonomy. For other M nothing in the statement fixes ε. Add to the theorem: ε = 1 when the two gluings give the same orientation of M (the classes `o.μ` of `exists_orientation_tileCycle` agree at one point), or say "up to one sign" in the text.
+
+**Paper text** (`paper/change.patch`): the mathematics of the new part of step 1 is right, and the integral is no longer used. Signed once the sign is settled and the author note no longer rests on `exists_cusps_sum_iVol_eq` as it stands.
