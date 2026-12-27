@@ -19,3 +19,5 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 ## 2026-12-27 20:45Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+2026-12-27: resolved by counterexample and theorem. The factorisation fails on every cell of dimension two or more; `thm:joint-galois-braid-cells` gives the exact law for both braid actions over a commutative ring. PR #21028, issue #21027. Close when it merges.
