@@ -3453,6 +3453,7 @@ import QOU.InformationTheory.q_gl_obstruction_calc
 import QOU.Interactions
 import QOU.Leptons.CoendGenerationSplitting
 import QOU.Lichnerowicz.DolbeaultDiracSquare
+import QOU.LiftingDescent.AcyclicClasses
 import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
 import QOU.LiftingDescent.DeformationClasses
