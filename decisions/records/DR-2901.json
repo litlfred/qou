@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2003",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2003",
+      "ref": "docs/coordination/owner-rulings.md#L2009",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2009",
       "quote": "Open it, merge when green"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:ledger-keeper",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 2003"
+      "note": "from owner-rulings.md line 2009"
     }
   ],
   "summary": "Prove Kesten's and Banica's amenability theorems over commutative rings",
   "createdAt": "2026-12-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2003",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2009",
   "tags": {
     "roles": [
       "adjudicator",

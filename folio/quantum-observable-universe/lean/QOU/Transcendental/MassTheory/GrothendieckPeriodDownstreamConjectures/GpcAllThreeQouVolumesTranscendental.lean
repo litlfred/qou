@@ -10,12 +10,17 @@ import BraidKnotOctonion.BringTrilogDepth3Witness
 import QOU.Observations.QouInfraDischargesGoncharovZeta5
 import QOU.Observations.Conjectures
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
+import QOU.Transcendental.MassTheory.VolumeTriple.Irrational
+import QOU.Transcendental.MassTheory.VolumeTriple.LinIndep
 
 /-!
 # `GrothendieckPeriodDownstreamConjectures`, step 1 of 5: `gpc_all_three_qou_volumes_transcendental`
 
 Split from `QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `GrothendieckPeriodDownstreamConjectures.lean`.
+
+The volumes are the numbers `2 Cl₂(π/3)`, `3 D(z)` and `8 G` themselves. (For decimal
+approximations of them the hypothesis would be false, since a decimal is rational.)
 
 Archimedean step: T1 gpc_all_three_qou_volumes_transcendental
 -/
@@ -26,81 +31,58 @@ open MotivicPeriodFiltration
 open QOU.Core.GrothendieckPeriod
 open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 open QOU.BraidKnot
+open QOU.Transcendental
 open QOU.AppendixSurreals
 open scoped BigOperators
 
-/-- **Conditional Discharge of `HyperbolicVolumeIndependence` (`conj:hyperbolic-volume-transcendence`, `0 sorry`):**
-Under `[GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)]`,
-the three QOU volumes `(vol_4_1, vol_5_2, vol_B3 = 8 * catalan_G)` have zero non-trivial polynomial
-relations over `ℚ`. -/
+/-- **The Period Conjecture implies the algebraic independence of the three knot volumes.**
+If `π`, `2 Cl₂(π/3)`, Catalan's constant `G` and `3 D(z)` are algebraically independent over `ℚ`,
+then so are `2 Cl₂(π/3)`, `3 D(z)` and `8 G`: leave out `π`, and apply to each number a polynomial
+in one variable that is not constant (`X`, `X`, `8 X`). -/
 def hyperbolicVolumeIndependenceOfGPC
-    [h : GrothendieckPeriodConjecture ℝ
-      (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)] :
-    HyperbolicVolumeIndependence where
-  no_relation S f hsupp hsum ijk := by
-    by_cases hmem : ijk ∈ S
-    · let P : MvPolynomial (Fin 4) ℚ :=
-        ∑ u ∈ S, MvPolynomial.monomial (expTripleToFin4 u) (f u * (8 : ℚ) ^ u.2.2)
-      have hP_eval : MvPolynomial.aeval ![Real.pi, vol_4_1, catalan_G, vol_5_2] P = 0 := by
-        simp only [P, map_sum, MvPolynomial.aeval_monomial, Algebra.algebraMap_eq_smul_one]
-        rw [← hsum]
-        refine Finset.sum_congr rfl fun u _ => ?_
-        rw [Finsupp.prod_pow]
-        unfold vol_B3
-        simp only [Fin.prod_univ_four, expTripleToFin4, Finsupp.equivFunOnFinite_symm_apply_toFun,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-          Matrix.head_cons, Matrix.tail_cons, Rat.smul_def, mul_one, pow_zero, one_mul]
-        push_cast
-        ring
-      have hP0 : P = 0 :=
-        (algebraicIndependent_iff.mp h.periods_algebraically_independent) P hP_eval
-      have hc := congrArg (MvPolynomial.coeff (expTripleToFin4 ijk)) hP0
-      simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-        MvPolynomial.coeff_zero] at hc
-      rw [Finset.sum_eq_single ijk] at hc
-      · simp only [if_true] at hc
-        have h8_ne : (8 : ℚ) ^ ijk.2.2 ≠ 0 := pow_ne_zero _ (by norm_num)
-        exact (mul_eq_zero.mp hc).resolve_right h8_ne
-      · intro u _ hu_ne
-        exact if_neg (fun heq => hu_ne (expTripleToFin4_injective heq))
-      · intro habs
-        exact False.elim (habs hmem)
-    · exact hsupp ijk hmem
+    [h : GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi
+      Volumes.volFigureEightSeries Volumes.catalanConstant Volumes.volFiveTwoBloch)] :
+    VolumeTripleAlgebraicallyIndependent := by
+  have h4 : AlgebraicIndependent ℚ ![Real.pi, Volumes.volFigureEightSeries,
+      Volumes.catalanConstant, Volumes.volFiveTwoBloch] := h.periods_algebraically_independent
+  have h3 := h4.comp ![1, 3, 2] (by decide)
+  have hp : ∀ i, Transcendental ℚ
+      ((![Polynomial.X, Polynomial.X, Polynomial.C 8 * Polynomial.X] : Fin 3 → Polynomial ℚ) i) := by
+    have h8 : Transcendental ℚ (Polynomial.C 8 * Polynomial.X : Polynomial ℚ) :=
+      Polynomial.transcendental _ (by
+        rw [Polynomial.natDegree_C_mul_X _ (by norm_num)]; exact one_ne_zero)
+        (by simp)
+    intro i
+    fin_cases i
+    · exact Polynomial.transcendental_X ℚ
+    · exact Polynomial.transcendental_X ℚ
+    · exact h8
+  refine VolumeTriple.volumeTriple_iff.mpr ?_
+  convert h3.polynomial_aeval_of_transcendental hp using 1
+  funext i
+  fin_cases i <;> simp [Volumes.volBorromeanSeries]
 
-/-- **Conditional Discharge of `SingleVolumeIrrational` (`0 sorry`):** -/
+/-- **The Period Conjecture implies the irrationality of the three knot volumes.** -/
 def singleVolumeIrrationalOfGPC
-    [GrothendieckPeriodConjecture ℝ
-      (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)] :
-    QOU.Archimedean.SingleVolumeIrrational := by
-  letI : HyperbolicVolumeIndependence := hyperbolicVolumeIndependenceOfGPC
-  exact implies_single_irrational
+    [GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi
+      Volumes.volFigureEightSeries Volumes.catalanConstant Volumes.volFiveTwoBloch)] :
+    Volumes.QOUVolumesIrrational :=
+  VolumeTriple.qouVolumesIrrational hyperbolicVolumeIndependenceOfGPC
 
-/-- **Conditional Discharge of `BorelZagierQOU` (`0 sorry`):** -/
+/-- **The Period Conjecture implies the linear independence of the three knot volumes over
+`ℚ`.** -/
 def borelZagierQOUOfGPC
-    [GrothendieckPeriodConjecture ℝ
-      (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)] :
-    BorelZagierQOU := by
-  letI : HyperbolicVolumeIndependence := hyperbolicVolumeIndependenceOfGPC
-  exact implies_borel_zagier
+    [GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi
+      Volumes.volFigureEightSeries Volumes.catalanConstant Volumes.volFiveTwoBloch)] :
+    Volumes.QOUVolumesLinIndep :=
+  VolumeTriple.qouVolumesLinIndep hyperbolicVolumeIndependenceOfGPC
 
-/-- **All Three QOU Volumes (`vol_4_1`, `vol_5_2`, `vol_B3 = 8 * catalan_G`) Are Transcendental under GPC:** -/
+/-- **The Period Conjecture implies that each of the three knot volumes is transcendental.** -/
 theorem gpc_all_three_qou_volumes_transcendental
-    [GrothendieckPeriodConjecture ℝ
-      (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)] :
-    Transcendental ℚ vol_4_1 ∧
-    Transcendental ℚ vol_5_2 ∧
-    Transcendental ℚ vol_B3 := by
-  obtain ⟨_, _, h41, hG, h52⟩ :=
-    gpc_four_knot_periods_independent_and_transcendental Real.pi vol_4_1 catalan_G vol_5_2
-  refine ⟨h41, h52, ?_⟩
-  intro halg
-  apply hG
-  have hmul : IsAlgebraic ℚ (algebraMap ℚ ℝ (1 / 8) * vol_B3) :=
-    (isAlgebraic_algebraMap (1 / 8)).mul halg
-  have heq : algebraMap ℚ ℝ (1 / 8) * vol_B3 = catalan_G := by
-    unfold vol_B3
-    rw [map_div₀, map_one, map_ofNat]
-    ring
-  rwa [heq] at hmul
+    [GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi
+      Volumes.volFigureEightSeries Volumes.catalanConstant Volumes.volFiveTwoBloch)] :
+    Transcendental ℚ Volumes.volFigureEightSeries ∧ Transcendental ℚ Volumes.volFiveTwoBloch ∧
+      Transcendental ℚ Volumes.volBorromeanSeries :=
+  VolumeTriple.transcendental_volumes hyperbolicVolumeIndependenceOfGPC
 
 end QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures

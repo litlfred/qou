@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2002",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2002",
+      "ref": "docs/coordination/owner-rulings.md#L2008",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2008",
       "quote": "Merge when green"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:ledger-keeper",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 2002"
+      "note": "from owner-rulings.md line 2008"
     }
   ],
   "summary": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
   "createdAt": "2026-12-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2002",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2008",
   "tags": {
     "roles": [
       "adjudicator",
