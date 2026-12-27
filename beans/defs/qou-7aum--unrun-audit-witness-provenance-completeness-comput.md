@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-27T16:30:00Z
+updated_at: 2026-12-27T22:47:44Z
 parent: qou-trd0
 ---
 
@@ -182,3 +182,6 @@ Not tried: no producer on disk for 4he-binding-full-pipeline, codata-2022-valida
 - Also reproduced and stamped: rev-e-infinity-xbot-relaxation (~52 min; exits 1 by design, check R6 recorded negative), m1-kappa-site-distribution, m1-edge-ratio-decomposition, light-nuclei-a3-all-pairs. witness-staleness-triage reproduces unchanged.
 - Provenance missing: 23 (baseline).
 - Need > 40 min, re-running with 10000 s budget: one-density-three-radii, leray-dss-galerkin-search, binding-scale-tl, gg-ntower. Runner: /tmp/provrun/run2.py <tsv> <timeout>, one worktree per runner.
+
+### 2026-12-27 22:50Z — claimed slice (thread "Drain public release and backlog epics", PR #20804)
+By agreement with the epic owner thread: 4he-binding-full-pipeline, dense-permutahedron-sweep, the chi-*-h3/h6/h9 caches, alpha-cluster-recursion. Producer fixes only; witnesses never hand-edited.
