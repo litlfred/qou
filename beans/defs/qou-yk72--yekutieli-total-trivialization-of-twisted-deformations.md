@@ -26,3 +26,5 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 2026-12-27: PR #20336 (head 025bfe0944) opens Theorem 7.2 and Theorem 6.10 of arXiv:0801.0083; owner card 01:24Z "Open it, merge when checks pass", DR-2901. Ratchets, preflight and KG clean. Corollary 7.5 stays open here.
 
 2026-12-27: Corollary 7.5 (associative case) proved: `QOU.LiftingDescent.yekutieli_corollary_7_5_of_isMaximal` in QOU/LiftingDescent/AcyclicClasses.lean, local commit 2c72ee3f7f stacked on PR #20336, patch in /mnt/project-files/cited-results/yekutieli-7-5/. Method: main's classes_bijective now asks for splitting covers instead of contractible Cech complexes. Asked on an owner card before any PR.
+
+2026-12-27: Corollary 7.5 (associative case) is proved and open as PR #20360, stacked on #20336 (owner card 02:29Z, DR-3378). The Poisson case is not covered.

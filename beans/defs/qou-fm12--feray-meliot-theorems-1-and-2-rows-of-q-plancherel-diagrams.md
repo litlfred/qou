@@ -21,3 +21,5 @@ On main: `QOU.QPlancherelRowLaw.prob_row_le` gives the rate behind Theorem 1. Th
 - Theorem 1 is stated in the form of the source and carries its claim id.
 - Theorem 2: the finite-dimensional laws of the rescaled rows converge to the Gaussian laws of the source.
 - The cited-result audit lists both as proved.
+
+2026-12-27: Theorem 2 is already on main: `QOU.QPlancherelProcess.tendsto_jointLaw` (QOU/Transcendental/Probability/QPlancherelJointLimit.lean), merged by another thread, without the claim id. Left: Theorem 1 in the form of the source, the two claim ids and the library entries.
