@@ -2,7 +2,7 @@
 # qou-bxeb
 $schema: bean/1.0.0
 title: 'Issue #8902: Knot theory from PL topology in Lean: Reidemeister, Alexander, Markov without citation'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -57,3 +57,5 @@ Not worked: remaining stages (PL isotopy converse via Moise-Bing, Reidemeister t
 
 ## 2026-12-27 15:00Z re-measure (thread "Drain stability beans, slice 2 of 5")
 GenBraid/ReidemeisterOfDelta.lean is now on main (stage 5, space to diagrams). Open items unchanged: (1) PL isotopy => Delta, (2) Moise-Bing, (3) planarity of the R-move chains and closure codes, (4) converse of Reidemeister. Each is a multi-session Lean programme; not started here (no Lean toolchain in this container).
+
+## 2026-12-27 17:05Z claimed (thread "Drain stability beans, slice 2 of 5", coordinator ask): first stage, PL ambient isotopy => Delta-equivalence.
