@@ -37,20 +37,20 @@ open QOU.BringsSurface.QRHExplicitFormulaAndReebPeriodicity
 open QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
 
 /-- **Refutation of the periodic reading for algebraic Weil data** (`qou-rsid`, option A).
-If `q > 1` is algebraic and the eigenvalue `α_0` is algebraic, no
+If `q > 1` is algebraic and one eigenvalue `α_i` is algebraic, no
 periodic Reeb spectrum (`Ω ≠ 0`, `R.op ^ Ω = id`) realises `Z`.  An integer `q ≥ 2` is
 algebraic (`isAlgebraic_nat`), and every Frobenius eigenvalue of a curve over `𝔽_q` is algebraic,
 so this covers every finite-field Weil datum. -/
 theorem not_periodic_hasReebSpectralCoords_of_algebraic
     (Z : LocalQZetaFunction) (hq : Z.q > 1) [IsWeilZeta Z]
-    (hqalg : IsAlgebraic ℚ ((Z.q : ℝ) : ℂ)) (halg : IsAlgebraic ℚ (Z.eigenvalues 0))
+    (hqalg : IsAlgebraic ℚ ((Z.q : ℝ) : ℂ)) {i : Fin 8} (halg : IsAlgebraic ℚ (Z.eigenvalues i))
     {H : Type*} [AddCommGroup H] [Module ℂ H] (R : ReebSpectrum H)
     {Ω : ℕ} (hΩ : Ω ≠ 0) (hper : R.op ^ Ω = LinearMap.id) :
     ¬ HasReebSpectralCoords Z R := by
   intro hcoord
   haveI : HasReebSpectralCoords Z R := hcoord
-  obtain ⟨_, him, hcyc⟩ := reeb_periodic_spec_cyclotomic6 Z hq R hΩ hper 0
-  have him0 : (R.spec 0).im ≠ 0 := by
+  obtain ⟨_, him, hcyc⟩ := reeb_periodic_spec_cyclotomic6 Z hq R hΩ hper i
+  have him0 : (R.spec i).im ≠ 0 := by
     intro h0
     rw [h0] at him
     norm_num at him
@@ -58,13 +58,13 @@ theorem not_periodic_hasReebSpectralCoords_of_algebraic
     exact_mod_cast (show (Z.q : ℝ) ≠ 0 by linarith)
   have hq1 : ((Z.q : ℝ) : ℂ) ≠ 1 := by
     exact_mod_cast (show (Z.q : ℝ) ≠ 1 by linarith)
-  have hρalg : IsAlgebraic ℚ (R.spec 0) := by
+  have hρalg : IsAlgebraic ℚ (R.spec i) := by
     refine ⟨Polynomial.X ^ 2 - Polynomial.X + 1, fun h0 => ?_, by simp [hcyc]⟩
     have := congr_arg (Polynomial.coeff · 2) h0
     simp [Polynomial.coeff_X, Polynomial.coeff_one] at this
-  have hρirr : ∀ r : ℚ, R.spec 0 ≠ (r : ℂ) := fun r hr => him0 (by rw [hr]; simp)
+  have hρirr : ∀ r : ℚ, R.spec i ≠ (r : ℂ) := fun r hr => him0 (by rw [hr]; simp)
   have htr := MathlibExt.GelfondSchneider.transcendental_cpow hqalg hq0 hq1 hρalg hρirr
-  rw [← HasReebSpectralCoords.coords (Z := Z) (R := R) 0] at htr
+  rw [← HasReebSpectralCoords.coords (Z := Z) (R := R) i] at htr
   exact htr halg
 
 end QOU.Transcendental.BringsSurface.ReebPeriodicGelfondSchneider

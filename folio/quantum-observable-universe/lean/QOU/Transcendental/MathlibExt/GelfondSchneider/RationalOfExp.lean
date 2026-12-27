@@ -72,11 +72,13 @@ theorem exists_rat_of_exp {K : Type*} [Field K] [NumberField K] (σ : K →+* �
   rw [hcard, hexp] at key
   have hfac : (r.factorial : ℝ) ≤ (r : ℝ) ^ r := by exact_mod_cast r.factorial_le_pow
   have fin := PowerGrowth.mul_le_bound (h := h) (m := m) (q := q) (n := n) (r := r) (d := |(D : ℝ)|) (E := E) (c := c)
-    (w := Real.exp (W * (2 * m + 1))) (y := ‖L‖) rfl (by exact_mod_cast Int.one_le_abs hD) hE hc (Real.one_le_exp (by positivity)) hL0 hq
+    (w := Real.exp (W * (2 * m + 1))) (y := ‖L‖) rfl (by exact_mod_cast Int.one_le_abs hD) hE hc (Real.one_le_exp (by positivity)) hq
     hqq hqn hnr (by
       set A := (q * q : ℝ) * (X * (E ^ (r + 2 * (q * m)) * (q : ℝ) ^ r)) with hAdef
       have hA0 : 0 ≤ A := by positivity
       set e := ‖σ (∑ i, (ξ i : K) * term α β γ r l₀ i)‖
+      have hq0 : (0 : ℝ) < (q : ℝ) ^ (r * m) := by positivity
+      rw [← div_le_iff₀' hq0, mul_div_assoc, ← div_pow]
       calc ‖L‖ ^ r * ((r : ℝ) / q) ^ (r * m) ≤ ‖L‖ ^ r * ((r : ℝ) / q) ^ (r * m) * (|(D : ℝ)| ^ (r + 2 * (q * m)) * e * A ^ h) :=
             le_mul_of_one_le_right (by positivity) low
         _ = |(D : ℝ)| ^ (r + 2 * (q * m)) * (‖L‖ ^ r * e * ((r : ℝ) / q) ^ (r * m)) * A ^ h := by ring

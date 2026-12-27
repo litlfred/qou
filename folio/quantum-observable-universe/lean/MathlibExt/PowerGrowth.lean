@@ -1,9 +1,8 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Pow
+import Mathlib.Data.Nat.Cast.Order.Ring
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import Mathlib.Data.Nat.Cast.Order.Field
 
 /-!
 # The growth estimate of the Gelfond–Schneider method
@@ -15,7 +14,7 @@ set_option autoImplicit false
 
 namespace MathlibExt.PowerGrowth
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- The constant of the estimate. -/
 def bound (h m : ℕ) (d E c w : F) : F :=
@@ -33,11 +32,11 @@ private theorem combine {r h m : ℕ} {D d₁ R M Q P X Y w A B : F} (hD : 0 ≤
           (by positivity)) (by positivity) p1) (pow_le_pow_left₀ hA h4 h) (by positivity) (by positivity)
     _ = _ := by rw [mul_comm r m, pow_mul, ← pow_mul B, mul_comm r h, pow_mul B]; simp only [← mul_pow]
 
-theorem mul_le_bound {h m q n r : ℕ} (hm : m = 2 * (2 * (h + 1) + 1)) {d E c w y : F} (hd : 1 ≤ d) (hE : 1 ≤ E) (hc : 1 ≤ c) (hw : 1 ≤ w) (hy : 0 < y)
+theorem mul_le_bound {h m q n r : ℕ} (hm : m = 2 * (2 * (h + 1) + 1)) {d E c w y : F} (hd : 1 ≤ d) (hE : 1 ≤ E) (hc : 1 ≤ c) (hw : 1 ≤ w)
     (hq : 0 < q) (hqq : q * q = 2 * (m * n)) (hqn : q ≤ n) (hnr : n ≤ r)
-    (H : y ^ r * ((r : F) / q) ^ (r * m) ≤ d ^ (r + 2 * (q * m)) * ((r : F) ^ r * (m : F) ^ (r * m) * ((q * q : F) * (c * ((q * q : F) *
+    (H : y ^ r * (r : F) ^ (r * m) ≤ (q : F) ^ (r * m) * (d ^ (r + 2 * (q * m)) * ((r : F) ^ r * (m : F) ^ (r * m) * ((q * q : F) * (c * ((q * q : F) *
       (E ^ (n + 2 * (q * m)) * (q : F) ^ n)) * w ^ r))) * ((q * q : F) * (c * ((q * q : F) * (E ^ (n + 2 * (q * m)) * (q : F) ^ n)) *
-      (E ^ (r + 2 * (q * m)) * (q : F) ^ r))) ^ h) : y * r ≤ bound h m d E c w := by
+      (E ^ (r + 2 * (q * m)) * (q : F) ^ r))) ^ h)) : y * r ≤ bound h m d E c w := by
   have hr : 1 ≤ r := hq.trans_le (hqn.trans hnr)
   have hr0 : r ≠ 0 := by omega
   have r1 : (1 : F) ≤ r := by exact_mod_cast hr
@@ -85,22 +84,16 @@ theorem mul_le_bound {h m q n r : ℕ} (hm : m = 2 * (2 * (h + 1) + 1)) {d E c w
           refine mul_le_mul e2 (mul_le_mul eX (mul_le_mul (e1 hE le_rfl) e4 (by positivity) (by positivity)) (by positivity) (by positivity))
             (by positivity) (by positivity)
       _ = _ := by simp only [← mul_pow]; ring
-  have hL : (y * ((r : F) / (2 * m)) ^ (2 * (h + 1) + 1)) ^ r ≤ y ^ r * ((r : F) / q) ^ (r * m) := by
-    rw [mul_pow]
-    refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-    rw [← pow_mul, show r * m = 2 * ((2 * (h + 1) + 1) * r) by rw [hm]; ring, pow_mul ((r : F) / q)]
-    refine pow_le_pow_left₀ (by positivity) ?_ _
-    rw [div_pow, div_le_div_iff₀ (by positivity) (by positivity)]
-    calc (r : F) * q ^ 2 = r * (q * q) := by ring
-      _ ≤ r * (2 * m * r) := mul_le_mul_of_nonneg_left hqqF r0.le
-      _ = _ := by ring
-  have key := hL.trans (H.trans (combine (h := h) (m := m) (by positivity) (e1 hd le_rfl) r0.le m0.le (by positivity) e2 hX0.le eX w0.le
-    (by positivity) eA))
+  have hQ : (q : F) ^ (r * m) ≤ ((2 * m * r) ^ (2 * (h + 1) + 1)) ^ r := by
+    rw [← pow_mul, show r * m = 2 * ((2 * (h + 1) + 1) * r) by rw [hm]; ring, pow_mul (q : F), pow_two]
+    exact pow_le_pow_left₀ (by positivity) hqqF _
+  have key := H.trans (mul_le_mul hQ (combine (h := h) (m := m) (by positivity) (e1 hd le_rfl) r0.le m0.le (by positivity) e2 hX0.le eX w0.le
+    (by positivity) eA) (by positivity) (by positivity))
+  rw [mul_comm r m, pow_mul, ← mul_pow, ← mul_pow] at key
   have k2 := le_of_pow_le_pow_left₀ hr0 (by positivity) key
-  have hrp : (0 : F) < r ^ (2 * (h + 1)) := by positivity
+  have hrp : (0 : F) < r ^ (2 * (h + 1) + 1 + 2 * (h + 1)) := by positivity
   refine le_of_mul_le_mul_right ?_ hrp
-  rw [div_pow, ← mul_div_assoc, div_le_iff₀ (by positivity)] at k2
-  calc y * r * r ^ (2 * (h + 1)) = y * (r : F) ^ (2 * (h + 1) + 1) := by ring
+  calc y * r * r ^ (2 * (h + 1) + 1 + 2 * (h + 1)) = y * (r : F) ^ m := by rw [hm]; ring
     _ ≤ _ := k2
     _ = _ := by rw [bound, ← he]; ring
 
