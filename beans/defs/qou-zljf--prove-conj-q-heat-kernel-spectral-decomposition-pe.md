@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-27T08:18:00Z
+updated_at: 2026-12-27T08:42:14Z
 parent: b9cj
 ---
 
@@ -35,3 +35,12 @@ Still open: the archimedean part of the conjecture.
 
 ## 2026-12-27 08:18Z claimed
 Claimed by 'Derive shell closures and magic numbers': the archimedean part (convergence, the q-Gaussian identification, the Fourier transform).
+
+
+
+## 2026-12-27 08:42Z settled: false as written; a corrected form is proved in Lean
+1. Weights: at t = 0 the sum with d_λ(q) does not return u₀. Without the weights it solves the heat equation on every H_n(q), uniquely. For fixed n the sum is finite.
+2. Convergence: over all partitions of all sizes, for real q > 1 and t > 0, the sum converges absolutely in any Banach space, for blocks up to D^(n²). At t = 0 the blocks of u₀ must themselves be summable. The rate bounds are over ordered commutative rings; only the series use the reals.
+3. q-Gaussian: a finite block sum is never C·t^(−n/2). The infinite-tower case is not in Lean.
+4. Fourier transform: the empty partition and (2,2) both have spin 0 but different rates, so Rep SU_q(2) is the wrong index.
+Two sentences of the interpretation remark are also wrong: the polynomial growth of d_λ, and (1,1) and (2) giving the Gaussian. Paper text is unchanged; the proposed wording (section 5 of docs/audits/2026-12-27-q-heat-kernel-tower.md) goes on the text-fix owner card. Files: QOU/Core/HeckeTowerRates.lean and six modules in QOU/Transcendental/Core/HeckeTowerHeat/. Local commit 21efac3a03; bundle /mnt/project-files/heat-kernel-tower-2026-12-27/batch2.bundle.
