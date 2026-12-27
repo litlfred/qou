@@ -23,13 +23,13 @@
   var SORTS = [["updated", "Last activity, newest"], ["updated-asc", "Last activity, oldest"],
                ["age", "Age, oldest first"], ["age-asc", "Age, newest first"],
                ["number", "PR number, high to low"], ["number-asc", "PR number, low to high"],
-               ["checks", "Checks, failing first"], ["title", "Title, A to Z"]];
-  var table = document.querySelector("table");
+               ["checks", "Checks, failing first"], ["train", "Merge train order"], ["title", "Title, A to Z"]];
+  var table = document.getElementById("prs");
   var controls = document.getElementById("controls");
   var shown = document.getElementById("shown");
-  var snap = null, rows = [], repoUrl = "";
+  var snap = null, rows = [], repoUrl = "", trainPos = {};
   var state = { sort: "updated", group: "1", stage: "", label: "", author: "", thread: "",
-                checks: "", preview: "", q: "" };
+                checks: "", preview: "", train: "", q: "" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -134,6 +134,7 @@
                                     ["behind", "Preview behind PR head"], ["none", "No preview"]]) +
       select("thread", "Thread", [["", "Any"], ["thread", "Project thread"], ["session", "Session only"],
                                   ["none", "No thread"]]) +
+      select("train", "Merge train", [["", "Any"], ["in", "In the train"], ["out", "Not in the train"]]) +
       select("label", "Label", [["", "Any"], ["(none)", "No label"]].concat(labels)) +
       select("author", "Author", [["", "Any"]].concat(authors)) +
       '<label>&nbsp;<button type="button" data-reset style="font:inherit;min-height:44px;border:1px solid #999;' +
@@ -165,6 +166,7 @@
     if (state.thread && (r.thread ? r.thread.kind : "none") !== state.thread) return false;
     if (state.label && (state.label === "(none)" ? r.labels.length : r.labels.indexOf(state.label) < 0)) return false;
     if (state.author && r.author !== state.author) return false;
+    if (state.train && (state.train === "in") !== !!trainPos[r.number]) return false;
     return true;
   }
 
@@ -177,6 +179,7 @@
     if (s === "number") return b.number - a.number;
     if (s === "number-asc") return a.number - b.number;
     if (s === "title") return a.title.localeCompare(b.title);
+    if (s === "train") return (trainPos[a.number] || 1e9) - (trainPos[b.number] || 1e9);
     if (s === "checks") {
       d = CHECK_RANK[checkSummary(a.checks)] - CHECK_RANK[checkSummary(b.checks)];
       return d || (a.updatedAt < b.updatedAt ? 1 : -1);
@@ -207,9 +210,11 @@
     }
     var th = r.thread ? '<a href="' + esc(r.thread.url) + '">' + r.thread.kind + "</a>"
                       : '<span class="miss">no thread</span>';
+    var tp = trainPos[r.number];
+    var tb = tp ? ' <a class="b ok" href="#train-' + tp + '">train #' + tp + "</a>" : "";
     var meta = (r.author ? esc(r.author) + " · " : "") + "opened " + age(r.createdAt) + " ago" +
                (r.labels.length ? " · " + r.labels.map(esc).join(", ") : "");
-    return "<tr><td><a href=\"" + repoUrl + "/pull/" + r.number + '">#' + r.number + "</a> " + esc(r.title) +
+    return "<tr><td><a href=\"" + repoUrl + "/pull/" + r.number + '">#' + r.number + "</a> " + esc(r.title) + tb +
            '<br><span class="sub">' + meta + "</span></td><td>" + th + "</td><td>" + badges + "</td><td>" + pv +
            '</td><td class="sub">' + age(r.updatedAt) + " ago</td></tr>";
   }
@@ -280,6 +285,9 @@
     .then(function (s) {
       snap = s;
       repoUrl = "https://github.com/" + s.repo;
+      ((s.mergeTrain || {}).entries || []).forEach(function (t) {
+        if (t.repo === s.repo) trainPos[t.pr] = t.position;
+      });
       rows = fromSnapshot();
       draw();
       // Say so when the claimed merge manager has stopped refreshing.
