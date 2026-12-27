@@ -7324,6 +7324,7 @@ import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HeckeTowerHeat.BanachSeries
 import QOU.Transcendental.Core.HeckeTowerHeat.Convergence
+import QOU.Transcendental.Core.HeckeTowerHeat.ExistsUnique
 import QOU.Transcendental.Core.HeckeTowerHeat.NotGaussian
 import QOU.Transcendental.Core.HeckeTowerHeat.Solution
 import QOU.Transcendental.Core.HeckeTowerHeat.TailBound
