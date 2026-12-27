@@ -2,7 +2,7 @@
 # qou-bg33
 $schema: bean/1.0.0
 title: 'Ramis, Sauloy and Zhang, Theorem 3.3.5: the isoformal classes with integral slopes form an affine space'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,5 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 2026-12-27: all 16 ratchets, KG check and paper preflight pass on base f70490f3bc; card posted. The same branch links two claims already proved on main (cspaper#theorem:1, DeTurck and co-authors remark 1).
 
 2026-12-27: Opened as PR 20877 (head 434ede1984), handed to the merge thread.
+
+2026-12-27: PR 20877 merged into main at 17:13Z (head 434ede1984). The audit reports theorem 3.3.5 as proved.

@@ -2,7 +2,7 @@
 # qou-dv13
 $schema: bean/1.0.0
 title: 'Di Vizio, Ramis, Sauloy and Zhang, Remark 4.12 and Theorem 4.13: the square of the q-Euler series'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -23,3 +23,5 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 2026-12-27: the ratchets first found one local `classical` and four infinite sums with no rate; repaired (`phi_convergesTo`, `realTheta_convergesTo`, `integral_inv_theta`). All 16 ratchets, KG check, preflight pass on base d569c86276. Card posted to litlfred.
 
 2026-12-27: Opened as PR 20873 (head 7ec70f9341), handed to the merge thread.
+
+2026-12-27: PR 20873 merged into main at 17:13Z (head 7ec70f9341). The audit reports remark 4.12 and theorem 4.13 as proved.

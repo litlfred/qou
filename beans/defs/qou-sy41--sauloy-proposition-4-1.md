@@ -13,3 +13,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-math-0409
 **Goal.** Ring-first where algebraic: sections of the sheaf are the holomorphic sections of the bundle of End^{>0}(M_0), and the flatness filtration is the one given by the grading by slopes.
 
 **Done when.** The audit reports the claim as proved and the pull request is merged.
+
+2026-12-27: Proved: sauloy_proposition_4_1 (standard axioms). Installing on branch claude/cited-results-sauloy-4-1 (local) and running the checks; then a decision card.
