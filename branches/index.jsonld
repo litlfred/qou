@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-elq49c/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-elq49c/_build-record.json"
-      },
-      "slug": "claude-project-thread-elq49c",
-      "branch": "claude/project-thread-elq49c",
-      "commit": "32c8473185d1466568bab582178577313627834f",
-      "builtAt": "2026-12-27T17:17:37Z",
-      "pr": 20895,
-      "title": "Prove the categorical Laplace and Fourier transforms exist and are unique"
-    },
-    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
