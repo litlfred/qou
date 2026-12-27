@@ -13,7 +13,7 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 3. It gives a rest cost that is positive, additive and equal for mirror images at every q: the number of crossings.
 4. **It gives no attraction between nucleons.** Two nucleons together cost exactly as much as two apart, for pn, nn and pp, and any braid that really joins them costs more.
 5. **One number from its two levels needs a new constant,** the energy of a crossing measured against κ. The length of an edge stays free.
-6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5. The pull is to be weighted by quantum pressure on the nucleon graph (§5.6).
+6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5. The pull is to be weighted by quantum pressure on the nucleon graph (§5.6), which has to lie on Bring's surface (§5.8).
 
 ## 2. The chain, step by step
 
@@ -161,6 +161,8 @@ Closed loops help, and the tetrahedron is best. Near q = 1 the differences are s
 
 ### 5.7 The program chooses the arrangement, and what opposes the pull
 
+*Computed before the ruling that nucleon graphs lie on Bring's surface; §5.8 says what survives.*
+
 All computed on the face-centred network; scripts `arrangement.py` and `motion_shape.py` in the thread's folder. No measured value was used.
 
 **Pull alone.** With the arrangement free and one nucleon per site, a search at q = 1.1 and 2.5 gives compact clusters at both: 1, 3, 6, 8, 12, 18 and 36 touching pairs for A = 2, 3, 4, 5, 6, 8 and 13. Three nucleons form a triangle, four a tetrahedron, six an octahedron, thirteen a centre with its twelve neighbours. The search is random with three starts, so these are the best found, not proved least.
@@ -180,6 +182,35 @@ So in these cases the repulsion pulls the cluster apart before it changes its sh
 Assumed for motion: the hop is the network's own (one unit per edge, as in the owner's network view), four nucleons per level, and walls at the edge of the region. The four per level is tied to the exclusion statement that is still open.
 
 **What the program then is.** Variables: the braid of each nucleon and the arrangement. Objective: crossings, minus the pressure pull on the graph, plus motion on the graph. Two constants are open: the strength of the pull and the energy of a hop, each against the energy of a crossing. A result of the thread "Prove so(N) and sp(N) braid relations" fits this: if bonds treat like nucleons alike, an additive readout of the atom trace is only quadratic in Z and N (reported as proved in Lean there, not checked here), so surface and shell effects need the graph or its levels.
+
+### 5.8 Nucleon graphs on Bring's surface
+
+The owner, 12:34 UTC: *"all of these graphs need to lie on brings surface...."* The paper does not name a nucleon graph there. Its nucleon lattice is face-centred in three dimensions (N47, a choice). The words fit two readings.
+
+**Reading A: the graph is drawn on the surface without crossing bonds.** Any number of nucleons is allowed. Bring's surface has Euler number -6, and each region has at least three sides, so for A ≥ 3 nucleons (standard, by hand)
+
+> **bonds ≤ 3A + 18.**
+
+- The triangle, the tetrahedron and the octahedron fit; they can already be drawn on a sphere.
+- At most 45 bonds for 10 nucleons (all pairs), 51 for 11, and close to 3 per nucleon for large A. The bound per nucleon is highest at A = 11 (4.64), then falls towards 3. **So with a fixed energy per bond the energy per nucleon is bounded, with no range put in.**
+- A large ball of the three-dimensional face-centred lattice does not fit with all its contacts. Adding sites outwards, the bound is first broken at 39 nucleons (136 bonds, 135 allowed). So this reading conflicts with N47 for larger nuclei.
+
+**Reading B: nucleons sit on the sites of a regular tiling of the surface.** Three graphs are natural. All three are vertex-transitive (computed from the symmetry group, `bring_graphs.py`; the first two spectra agree with the paper).
+
+| Sites | Neighbours | Triangles | Tetrahedra | Levels of the Laplacian (multiplicity) | Filled at, four per level |
+|---|---|---|---|---|---|
+| 30 corners of the {5,4} tiling | 4 | 0 | 0 | 0 (1), 2 (11), 4 (5), 5 (4), 6 (5), 7 (4) | 4, 48, 68, 84, 104, 120 |
+| 24 pentagons of the {5,4} tiling | 5 | 0 | 0 | 0 (1), 5-√5 (6), 4 (5), 6 (5), 5+√5 (6), 10 (1) | 4, 28, 48, 68, 92, 96 |
+| 12 vertices of Kepler's polyhedron | 5 | 20 | 0 | 0 (1), 5-√5 (3), 6 (5), 5+√5 (3) | 4, 16, 36, 48 |
+
+- The tetrahedron and the octahedron never occur. The triangle occurs only on the 12-site graph. The tightest clusters are a pentagon on 30 sites and a square on 24.
+- **Size.** With four per site at most 120, 96 or 48 nucleons fit. Larger nuclei need more per site, or a covering surface with more sites. Neither is given. The four per level is still assumed; the tiling does not supply it.
+- **Pressure.** Near q = 1 the field is almost even over the whole surface. At q = 1.1 the farthest site still feels 98 to 99 percent of the pull between neighbours, so the graph's topology hardly matters. At q = 2.5 it is 27, 39 and 56 percent.
+- **Motion.** The surface is finite, so "far apart" does not exist on it. The threshold 7.80 of §7 for two nucleons came from infinite space and does not carry over. What a separated pair is has to be said first.
+- **Length.** The tiling fixes an edge against the curvature radius of the surface: 1.0613 radii for {5,4}. The radius itself stays free, so the length of an edge against κ is not fixed.
+- The strengths of the pull and of the hop stay open.
+
+**What survives of §5.7.** Under reading A the compact clusters up to thirteen nucleons satisfy the bond bound, and for A up to 6 they are planar, so they fit. The stretched and flattened shapes there were cut from the three-dimensional lattice, so they need redoing under either reading.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
@@ -255,7 +286,7 @@ So real q is the better setting for the pull too. Equal sources attract in the G
 
 ## 9. Open statements, in order of effect
 
-1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The direction is a pull weighted by quantum pressure on the nucleon graph (§5.6), with motion on the same graph (§5.7). The strength of each is open.
+1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The direction is a pull weighted by quantum pressure on the nucleon graph (§5.6), with motion on the same graph (§5.7). The strength of each is open. The graph lies on Bring's surface; how is to be settled (§5.8).
 2. **The constant ε/κ,** the energy of one crossing against the action.
 3. **Isospin in the q-ILP,** in a form that does not bind neutrons.
 4. **Places and distance in the q-ILP,** for range, motion and Coulomb.
