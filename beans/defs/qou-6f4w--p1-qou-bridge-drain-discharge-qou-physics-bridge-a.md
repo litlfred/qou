@@ -180,3 +180,8 @@ trivially-inhabiting-instance-census: 7 actionable. Same 5 forced constants as t
 ## 2026-12-27 owner ruled (11:34Z) "One definition, best form wins" -> PR #20639 (issue #20637)
 - 12 block copies retired to fsh-guts (bin 5acd41797a); library keeps the fuller form except HigherForms (block's d_squared_zero merged in). Block-only lemmas moved to the library. Lean cones green.
 - Left: `dynamics-of-the-vacuum/q-logarithm.lean` still repeats QExponential (its block points at QLogarithm.inverse); 18 other drifted class/structure pairs whose block does not name them; mirror-drift-audit.py should learn class/structure (it checks defs only).
+
+## 2026-12-27 batches (owner card 12:31Z "Fix all, in batches")
+- PR 20660: mirror-drift-audit now compares structure/class/inductive bodies (tooling).
+- PR 20714 batch 1 (7 blocks, 2 clashing claims renamed), PR 20728 batch 2 (10 blocks, 5 block files binned), PR 20742 batch 3 (last 9; SpinLabels.cat_dim made a function in QOU.Core.Structures; 4 same-name different objects renamed in the blocks). Stacked: 20639 -> 20714 -> 20728 -> 20742.
+- Follow-up not done: library QOU.FluidDynamics.VorticityLowerBoundContext still has a Prop field plus witness (`vorticity_bounded_below`/`bound_active`).
