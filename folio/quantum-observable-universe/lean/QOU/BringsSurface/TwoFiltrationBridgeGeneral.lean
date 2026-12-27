@@ -36,7 +36,7 @@ attribute [instance] TwoFiltrationBridgeContext.decEq
     The class field `depth_formula` *is* this statement, and the proof
     only unfolds it, so this is a self-assuming projection: it holds for
     any context whatsoever and carries no evidence for the bridge. The
-    claim rests on `conj:two-filtration-bridge` and on matching the
+    claim rests on the bridge conjecture and on matching the
     transposing involution on `H_n(q)` with orientation reversal on
     periods; neither is formalised. (The bar involution fixes every
     `e_λ`, so it cannot be the separating involution.) Queued for

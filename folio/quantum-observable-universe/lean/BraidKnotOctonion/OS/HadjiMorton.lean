@@ -129,7 +129,9 @@ variable {H : ∀ n, Hecke R (s : R) ((s⁻¹ : Rˣ) : R) n}
 
 include hH
 
-/-- **Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ̄`. -/
+/-- **Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ̄`.
+
+Cited result: arxiv-math-0408078v2#theorem:3.1 -/
 theorem merE_A {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     merE hδ (A hδ H star w) = value s v δ star w • A hδ H star w := by
   letI := Letters.braided (good hδ)
@@ -137,7 +139,9 @@ theorem merE_A {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     (loopE (dim_loop (good hδ))) (loopE_E (cup_frame (good hδ)))
     (loopE_F (cup_frame (good hδ)) (cap_frame (good hδ))) star w
 
-/-- **Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ`. -/
+/-- **Hadji–Morton, Theorem 3.1**, in the Homfly skein of the annulus, for `φ`.
+
+Cited result: arxiv-math-0408078v2#theorem:3.1 -/
 theorem merF_A {N : ℕ} (star : Fin N → Bool) (w : Fin N → ℤ) :
     merF hδ (A hδ H star w) = value s⁻¹ v⁻¹ δ star w • A hδ H star w := by
   letI := Letters.braided (good hδ)

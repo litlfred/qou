@@ -25,7 +25,7 @@ import Mathlib.Tactic
      satisfies `IsToddSeq bernoulli'`, deduced from `bernoulli'PowerSeries ℚ * (1 - e^{-X}) = X`
      by clearing `n!` via `Nat.choose_mul_factorial_mul_factorial`;
    * `algebraMap_bernoulli'_isToddSeq`: transports `IsToddSeq` to any `[CommRing A] [Algebra ℚ A]`;
-   * `dyadicToddInt`, `dyadicToddInt_eq_dyadicCayleyKummer_bernoulli'`,
+   * `dyadicToddInt`, `dyadicToddInt_eq_dyadicCayleyKummer`,
      `dyadicCayleyKummer_bernoulli'_mem_int`, & `bernoulli'_eq_dyadicToddInt_div`:
      defines the pure-integer division-free recurrence `d_0 = 0`,
      `d_{m+1} = [m = 0] + ∑_{i=0}^m C(m+1, i) (-2)^{m-i} d_i ∈ ℤ`, and proves for **all `n : ℕ`**
@@ -36,7 +36,7 @@ import Mathlib.Tactic
    field this is the former `[Field A] [CharZero A]` statement):**
    Retains the normalized series `hbarLogPochCoeff A m = m⁻² · Todd(mħ)` (with `m⁻¹` the image of
    `(m : ℚ)⁻¹`) and double-series expansion
-   `ħ · log (x; e^{−ħ})_∞ = Σ_{n ≥ 0} (B'_n / n!) · ħⁿ · Li_{2−n}(x)` (`hbarLogPoch_eq_todd_expansion`).
+   `−ħ · log (x; e^{−ħ})_∞ = Σ_{n ≥ 0} (B'_n / n!) · ħⁿ · Li_{2−n}(x)` (`hbarLogPoch_eq_todd_expansion`).
 
 Audit: `/mnt/project-files/qou-categorify-audit/analytic-steps-ranked-2026-11-15.md`, item 11; bean `qou-vipn`.
 -/
@@ -67,7 +67,7 @@ theorem isToddSeq_zero {R : Type*} [CommRing R] {b : ℕ → R} (hb : IsToddSeq 
 
 variable {R : Type*} [CommRing R] {I : Ideal R} (hI : DividedPowers I)
 
-/-- **`m²`-cleared divided-power `xᵐ` coefficient** of `ħ · log (x; e^{−ħ})_∞` over `[CommRing R]`:
+/-- **`m²`-cleared divided-power `xᵐ` coefficient** of `−ħ · log (x; e^{−ħ})_∞` over `[CommRing R]`:
 `toddPochClearedDP hI b ħ m = ∑_{n ≥ 0} b_n γ_n(m ħ) Xⁿ`, with zero `1/n!` and zero `1/m²`. -/
 noncomputable def toddPochClearedDP (b : ℕ → R) (ħ : R) (m : ℕ) : PowerSeries R :=
   DividedPowers.dpSeries hI b ((m : R) * ħ)
@@ -159,7 +159,7 @@ theorem todd_mul_one_sub_exp_neg : todd A * (1 - evalNegHom (exp A)) = X := by
 /-- `1 − e^{−mħ}`, i.e. `1 − qᵐ` at `q = e^{−ħ}`. -/
 noncomputable def oneSubQPow (m : ℕ) : PowerSeries A := 1 - rescale (m : A) (evalNegHom (exp A))
 
-/-- **The `xᵐ` coefficient of `ħ · log (x; e^{−ħ})_∞`**, i.e. `ħ/(m(1 − e^{−mħ}))`, as
+/-- **The `xᵐ` coefficient of `−ħ · log (x; e^{−ħ})_∞`**, i.e. `ħ/(m(1 − e^{−mħ}))`, as
 `m⁻² · Todd(mħ)` (`m⁻¹ := algebraMap ℚ A (m⁻¹)`). -/
 noncomputable def hbarLogPochCoeff (m : ℕ) : PowerSeries A :=
   C (algebraMap ℚ A ((m : ℚ)⁻¹) ^ 2) * rescale (m : A) (todd A)
@@ -234,11 +234,11 @@ theorem coeff_hbarLogPochCoeff (m n : ℕ) :
   congr 1
   ring
 
-/-- `ħ · log (x; e^{−ħ})_∞` as a power series in `x` with coefficients in `A⟦ħ⟧`. -/
+/-- `−ħ · log (x; e^{−ħ})_∞` as a power series in `x` with coefficients in `A⟦ħ⟧`. -/
 noncomputable def hbarLogPoch : PowerSeries (PowerSeries A) := mk (hbarLogPochCoeff A)
 
 /-- **The Todd expansion**, coefficient by coefficient:
-`ħ · log (x; e^{−ħ})_∞ = Σ_n (B'_n/n!) ħⁿ Li_{2−n}(x)`. -/
+`−ħ · log (x; e^{−ħ})_∞ = Σ_n (B'_n/n!) ħⁿ Li_{2−n}(x)`. -/
 theorem hbarLogPoch_eq_todd_expansion :
     hbarLogPoch A = mk fun m => mk fun n =>
       algebraMap ℚ A (bernoulli' n / n.factorial) * coeff m (polylogNeg A n) := by
@@ -425,7 +425,7 @@ theorem dyadicToddDiff_mul_one_add_exp_neg_two :
 
 /-- **All-Orders Integrality & Recurrence Theorem (`qou-vipn`, `0 sorry`):**
 for **every** `n : ℕ`, `2ⁿ (2ⁿ - 1) B'_n` in `ℚ` equals the integer `(dyadicToddInt n : ℚ)`. -/
-theorem dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' (n : ℕ) :
+theorem dyadicToddInt_eq_dyadicCayleyKummer (n : ℕ) :
     (dyadicToddInt n : ℚ) = dyadicCayleyKummerTodd (bernoulli' : ℕ → ℚ) n := by
   induction n using Nat.strong_induction_on with
   | h k ih =>
@@ -517,7 +517,7 @@ theorem dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' (n : ℕ) :
 for **every** `n : ℕ`, `2ⁿ (2ⁿ - 1) B'_n` is an integer. -/
 theorem dyadicCayleyKummer_bernoulli'_mem_int (n : ℕ) :
     ∃ z : ℤ, dyadicCayleyKummerTodd (bernoulli' : ℕ → ℚ) n = (z : ℚ) :=
-  ⟨dyadicToddInt n, (dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' n).symm⟩
+  ⟨dyadicToddInt n, (dyadicToddInt_eq_dyadicCayleyKummer n).symm⟩
 
 /-- **Single-Division Bernoulli Formula (`qou-vipn`):**
 for every `n ≥ 1`, `bernoulli' n` is recovered from the pure-integer sequence `dyadicToddInt n`
@@ -528,7 +528,7 @@ theorem bernoulli'_eq_dyadicToddInt_div {n : ℕ} (hn : 1 ≤ n) :
     exact one_lt_pow₀ (by norm_num) (by omega)
   have hden : (2 : ℚ) ^ n * ((2 : ℚ) ^ n - 1) ≠ 0 :=
     mul_ne_zero (by positivity) (sub_ne_zero.mpr hpow_gt.ne')
-  rw [dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' n, dyadicCayleyKummerTodd,
+  rw [dyadicToddInt_eq_dyadicCayleyKummer n, dyadicCayleyKummerTodd,
     mul_div_cancel_left₀ _ hden]
 
 /-- Explicit pure-integer values of `dyadicToddInt n = 2ⁿ (2ⁿ - 1) B'_n ∈ ℤ` for `0 ≤ n ≤ 12`. -/
@@ -573,7 +573,7 @@ theorem dyadicCayleyKummer_bernoulli'_int_through_12 :
   have d12 : dyadicToddInt 12 = -4245504 := by
     rw [dyadicToddInt_succ 11]; simp only [Finset.sum_range_succ, Finset.sum_range_zero, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11]; norm_num [Nat.choose]
   intro n hn
-  rw [← dyadicToddInt_eq_dyadicCayleyKummer_bernoulli' n]
+  rw [← dyadicToddInt_eq_dyadicCayleyKummer n]
   norm_cast
   interval_cases n <;> simp [dyadicCayleyKummerIntTable, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12]
 

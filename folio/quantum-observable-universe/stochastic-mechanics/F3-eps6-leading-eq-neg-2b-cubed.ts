@@ -4,9 +4,8 @@ export default remark({
   label: "rem:F3-eps6-leading-eq-neg-2b-cubed",
   title:
     "The $\\varepsilon^6$ leading coefficient of $F_3 - 1$ at $q = 1 + \\varepsilon$ equals $-2\\,b(1)^3 = -3\\sqrt{3}/4$",
-  interprets: "rem:q-beta-c3-hopf-three-fold-markov",
-  uses: ["rem:q-beta-c3-hopf-three-fold-markov"],
-  cites: ["jones1985"],
+  uses: [],
+  cites: [],
   tags: [
     "lean-infrastructure",
     "exact-arithmetic",

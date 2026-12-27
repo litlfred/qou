@@ -5,6 +5,8 @@
 > ("per-isotope Borromean-tower extension + operator-valued branching
 > combiner") that unlocks the 100× targets above the CAL-2 floor.
 
+> **🟥 r* ≈ log₂3 refuted (owner card, 2026-12-25).** Every `r* ≈ 1.585` below is the convention-C value at the retired literal `c₃ = 0.297 MeV`. At the producer's `c₃ = 0.1915 MeV` (convention D, canonical `borromean` word; `computations/a3_cluster_c3.py`) `r* ≈ 2.458` (owner ruling 2026-12-22, `rem:delta-lambda-value-vs-magnitude`). The coincidence `r* ≈ log₂3` is recorded as refuted; the rows below are kept as the record of the convention-C search.
+
 > **🟩 Value/magnitude split (2026-08-02, PR #4590).** The per-partition
 > **VALUE** `Δ_λ = (-1)^{n(λ)}·dim V_λ` is now **PROVED** sorry-free,
 > general-n (`dtEuler_eq_deltaLambda_unconditional`, PR #4580) and wired to
@@ -779,7 +781,7 @@ level already sums*; the near-miss `c₃ = 0.297` IS the full finite-type sum, s
 exceeds it — the `1.585×` lives OUTSIDE the finite-type filtration of the single Borromean
 deficit. **Length-A Milnor reading (`A−1=2`):** μ̄(123) is an INTEGER Vassiliev invariant `±1`
 (#4479 `BrunnianVassilievBridge.muBar_realized`, `val:K→ℤ`), measured ratio `−2`; no integer =
-`r* ∈ (3/2,2)` (`no_integer_weight_eq_rStar`). **Numerology dismissed:** `r* ≈ log₂3` is an
+`r* ∈ (3/2,2)` (`no_integer_weight_eq_rStar`). **Numerology dismissed** (and the coincidence itself refuted 2026-12-25, see the banner above): `r* ≈ log₂3` is an
 irrational coincidence (`two_pow_ne_three_pow`: `2^a` even ≠ `3^b` odd). **Verdict
 REFUTE(scope-b)** of the bare-weight-as-magnitude claim (cites two proved invariants: the ≤-bound
 + integrality); explicitly NOT a general exclusion of the Vassiliev ingredient from a larger
@@ -907,7 +909,7 @@ sorry-free, lean-direct exit 0, generic `[Field R]`):** the even-face correction
 while block-diagonal/single-trace data gives correction `≡1` (`evenFaceCorrection_no_mixing` —
 *why* single-trace is bracketed: `t=0` can't move the coefficient). So `r*` is reachable **only**
 by pinning `B` to the target = a **FIT**; the off-block magnitude is a **hidden DOF (Rule 14)**.
-Empirical companion `a3_magnitude_berezinian_crossterm_probe.py` (0 fit): `r*=1.5852≈log₂3`
+Empirical companion `a3_magnitude_berezinian_crossterm_probe.py` (0 fit): `r*=1.5852≈log₂3` (convention C; refuted 2026-12-25, `r* ≈ 2.458` at the producer `c₃`)
 (flagged coincidence); **0/13** natural parameter-free substrate readings of `ρ=t/A`
 (`ℏ_q,h,h²,(1+q)/2,±sector-ratio,±1,±2`) land `r*` (scatter `0.0..3.0`); fit witness
 `B*=−0.585` hits `r*` exactly. **VERDICT scope-(a):** the cross-term does NOT derive `r*` — it

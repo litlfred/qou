@@ -24,7 +24,9 @@ open Finset Filter Topology MeasureTheory QOU.Mathlib
 namespace QOU.QPlancherelProcess
 
 /-- **Second order asymptotics of the q-Plancherel measure**: the rescaled rows converge jointly in
-law to a Gaussian vector. -/
+law to a Gaussian vector.
+
+Cited result: arxiv-1001.2180v2#theorem:2 -/
 -- Ref: [feray-meliot2012] Theorem 2
 theorem tendsto_jointLaw {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (k : ℕ) :
     Tendsto (jointLaw h0 k) atTop (𝓝 (rowGaussian q k)) := by
