@@ -336,6 +336,7 @@ import BraidKnotOctonion.Topology.ClosedBraidGroup.Regions
 import BraidKnotOctonion.Topology.ClosedBraidGroup.UniversalColouring
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalChart
 import BraidKnotOctonion.Topology.ClosedBraidGroup.VerticalCover
+import BraidKnotOctonion.Topology.ClosedBraidGroup.VolumeGroup
 import BraidKnotOctonion.Topology.OneLoop.ArcHessian
 import BraidKnotOctonion.Topology.OneLoop.FigureEightInvariant
 import BraidKnotOctonion.Topology.OneLoop.FlatteningIndependence
@@ -2628,6 +2629,13 @@ import QOU.Core.BondLengthSumTail
 import QOU.Core.BondRuleGeneralN
 import QOU.Core.BoostCovarianceRigidity
 import QOU.Core.BoostShareIdentity
+import QOU.Core.BorromeanComplement.BraidIsotopy
+import QOU.Core.BorromeanComplement.Chart
+import QOU.Core.BorromeanComplement.Cube
+import QOU.Core.BorromeanComplement.Gluing
+import QOU.Core.BorromeanComplement.Octant
+import QOU.Core.BorromeanComplement.Shapes
+import QOU.Core.BorromeanComplement.Solve
 import QOU.Core.BorromeanFidelityAlgebra
 import QOU.Core.BorromeanGluing
 import QOU.Core.BorromeanGluingPresentation
@@ -5256,6 +5264,7 @@ import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
+import QOU.QuantumGroup.PodlesFamilyBring
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.QuantumGroup.HaarConsecutiveDegrees
@@ -5927,6 +5936,15 @@ import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem1
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem2
 import QOU.Transcendental.Analysis.BlitvicTwoParameterClt.Theorem3
 import QOU.Transcendental.BirthdayAxiomAudit
+import QOU.Transcendental.BorromeanComplement.BraidCarrier
+import QOU.Transcendental.BorromeanComplement.ClosedBraid
+import QOU.Transcendental.BorromeanComplement.CollapseInverse
+import QOU.Transcendental.BorromeanComplement.HyperbolicStructure
+import QOU.Transcendental.BorromeanComplement.OctahedraComplement
+import QOU.Transcendental.BorromeanComplement.OctantContinuous
+import QOU.Transcendental.BorromeanComplement.OctantSurjective
+import QOU.Transcendental.BorromeanComplement.RhombiCarrier
+import QOU.Transcendental.BorromeanComplement.SideArc
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerPositive
@@ -8103,6 +8121,8 @@ import QOU.Core.SignOf
 import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.Core.VectorAction
+import QOU.Core.PolygonMoves.Check
+import QOU.Core.PolygonMoves.Sound
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
 import QOU.Core.QHarmonicFlowAction
@@ -9534,6 +9554,7 @@ import QOU.Transcendental.MassTheory.IdealGluingQuotient.PlacedFree
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.PlacedWandering
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.VecHomeo
 import QOU.Transcendental.MassTheory.IdealGluingQuotient.VolPreimageVecHomeo
+import QOU.Transcendental.MassTheory.IdealGluingQuotient.VolPreimageVecHomeoEq
 import QOU.Transcendental.MassTheory.IdealPoincareCuspStep.CuspParabolic
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep
 import QOU.Transcendental.MassTheory.IdealPoincareEdgeStep.ChimneyCrossRatio
@@ -11807,6 +11828,7 @@ import QOU.Transcendental.MathlibExt.LieCohomologyPlaces.Vanishing
 import QOU.Transcendental.MathlibExt.LinearSimplexContinuity
 import QOU.Transcendental.MathlibExt.LinkVolume
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanBlock
+import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanCovolume
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanCusps
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanExact
 import QOU.Transcendental.MathlibExt.LinkVolume.BorromeanFree
@@ -15448,6 +15470,8 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import QOU.Transcendental.PolygonMoves.Run
+import QOU.Transcendental.PolygonMoves.Triangle
 import MathlibExt.CurvePieces.Bent
 import MathlibExt.CurvePieces.Grid
 import MathlibExt.CurvePieces.Joined

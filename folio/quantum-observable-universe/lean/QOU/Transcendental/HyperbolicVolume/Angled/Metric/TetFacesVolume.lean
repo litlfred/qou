@@ -7,10 +7,10 @@ import QOU.Transcendental.MassTheory.IdealTetFromVertices.SareaCirclePointUnit
 import QOU.Core.EdgeWedge
 
 /-!
-# An ideal tetrahedron with its faces is a closed set of finite volume
+# The volume of an ideal tetrahedron with its faces
 
 The open tetrahedron with the angles `a` has the volume `Λ(a₀) + Λ(a₁) + Λ(a₂)`. Its four faces lie on geodesic planes, and a
-plane has volume `0`. So the tetrahedron with its faces has finite volume, and so has every image under an isometry.
+plane has volume `0`. So the tetrahedron with its faces has the same volume, and so has every image under an isometry.
 
 Archimedean step: T3 vol_range_of_isIdealTet
 -/
@@ -24,9 +24,10 @@ open QOU.Core.QuaternionPoincare QOU.Core.UnitSphereInversion QOU.Core.GeodesicH
 open QOU.Core.IdealTetHermitianFaces QOU.Core.SimplexGluing QOU.FluidDynamics QOU.Core.GeodesicHermitianMobius
 open QOU.Archimedean QOU.Archimedean.HyperbolicVolume QOU.Archimedean.IdealPoincareGlobalStep
 
-/-- **The image of an ideal tetrahedron in `ℍ³` is a closed set of finite volume.** -/
+/-- **The image of an ideal tetrahedron in `ℍ³` is a closed set of the volume `Λ(a₀) + Λ(a₁) + Λ(a₂)`.** -/
 theorem vol_range_of_isIdealTet {a : Fin 3 → ℝ} (ha : ∀ j, 0 < a j) (hsum : a 0 + a 1 + a 2 = Real.pi)
-    {φ : Point (Fin 4) ℝ 2 → H3} (hφ : IsIdealTet a φ) : IsClosed (range φ) ∧ H3.vol (range φ) < ⊤ := by
+    {φ : Point (Fin 4) ℝ 2 → H3} (hφ : IsIdealTet a φ) : IsClosed (range φ) ∧
+      H3.vol (range φ) = ENNReal.ofReal (BlochWignerLobachevsky.Lob (a 0) + BlochWignerLobachevsky.Lob (a 1) + BlochWignerLobachevsky.Lob (a 2)) := by
   have hcp : ∀ x : ℝ, ((Complex.exp (x * Complex.I)).re, (Complex.exp (x * Complex.I)).im) = circlePoint 1 x := fun x => by
     simp [circlePoint, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
   set P₁ := circlePoint 1 0 with h₁
@@ -88,7 +89,7 @@ theorem vol_range_of_isIdealTet {a : Fin 3 → ℝ} (ha : ∀ j, 0 < a j) (hsum 
     rw [e]
     exact (isOpen_lt continuous_const (continuous_apply 2)).inter
       (isOpen_iInter_of_finite fun k => isOpen_lt continuous_const (hev _))
-  have hOv : hypVolume (halfSpaces T) < ⊤ := by
+  have hOv : hypVolume (halfSpaces T) = ENNReal.ofReal (BlochWignerLobachevsky.Lob (a 0) + BlochWignerLobachevsky.Lob (a 1) + BlochWignerLobachevsky.Lob (a 2)) := by
     have e : halfSpaces T = QOU.Archimedean.idealTetrahedron P₁ P₂ P₃ := by
       rw [hT, halfSpaces_tetForms]
       ext p
@@ -102,7 +103,6 @@ theorem vol_range_of_isIdealTet {a : Fin 3 → ℝ} (ha : ∀ j, 0 < a j) (hsum 
         have := (Real.sqrt_lt' hz).mp h
         exact ⟨hz, by nlinarith⟩
     rw [e, h₁, h₂, h₃, idealTetVolume_of_vertices_unconditional (ha 0) (ha 1) (ha 2) hsum]
-    exact ENNReal.ofReal_lt_top
   obtain ⟨f, e, hf⟩ := hφ
   have hr : range φ = f '' {y : H3 | ∀ k, 0 ≤ tetFace a k y} := by
     ext w
@@ -123,10 +123,12 @@ theorem vol_range_of_isIdealTet {a : Fin 3 → ℝ} (ha : ∀ j, 0 < a j) (hsum 
       · obtain ⟨k, hk⟩ := h
         exact Or.inr (mem_iUnion.2 ⟨k, hk⟩)
       · refine Or.inl ⟨(vecHomeo y).2, fun k => lt_of_le_of_ne ((hface k y).symm ▸ hy k) fun h0 => h ⟨k, h0.symm⟩⟩
-    refine (measure_mono hsub).trans_lt ((vol_preimage_vecHomeo
-      (hO.measurableSet.union (MeasurableSet.iUnion fun k => (hZ k).measurableSet))).trans_lt ?_)
-    refine (measure_union_le _ _).trans_lt ?_
-    rw [measure_iUnion_null hZ0, add_zero]
-    exact hOv
+    refine le_antisymm ?_ ?_
+    · refine (measure_mono hsub).trans ((vol_preimage_vecHomeo
+        (hO.measurableSet.union (MeasurableSet.iUnion fun k => (hZ k).measurableSet))).trans ?_)
+      refine (measure_union_le _ _).trans ?_
+      rw [measure_iUnion_null hZ0, add_zero, hOv]
+    · rw [← hOv, ← vol_preimage_vecHomeo_eq hO.measurableSet fun p hp => hp.1]
+      exact measure_mono fun y hy k => ((hface k y).symm ▸ (hy.2 k).le)
 
 end QOU.HyperbolicVolume.Angled

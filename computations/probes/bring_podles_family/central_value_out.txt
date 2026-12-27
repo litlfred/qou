@@ -1,0 +1,6 @@
+(X,Y) relations hold; Omega = (h**4 + r**2)*(r**2 + 1)/(h**2*r**2) ; only shift 0: True
+  M + 1/M = [2] - Omega = -(t/q + q/t): True
+(Y,X) relations hold; Omega = (h**4 + r**2)*(r**2 + 1)/(h**2*r**2) ; only shift 0: True
+  M + 1/M = [2] - Omega = -(t/q + q/t): True
+B,D0,D1 = [0, 0, 0]
+sphere (t = q): M + 1/M = -2 ; Bring: M + 1/M = 1173 + 525*sqrt(5)

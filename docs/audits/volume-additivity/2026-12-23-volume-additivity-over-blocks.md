@@ -73,14 +73,29 @@ two ideal octahedra (`rho_injective`, `borromean_free`), for which Poincaré's t
 of Gromov and Thurston for a quotient with cusps (`CuspSystem.isGLB_l1`), which gives the upper bound.
 No measured number and no predicted value enters.
 
+## The volume and the complement (2026-12-27)
+
+| Statement | Lean |
+|---|---|
+| For every closed braid word, `LinkGroup` is the fundamental group of the complement in space of the polygonal closure (Artin's theorem, with its topological half) | `ClosedBraidPlane.nonempty_fundamentalGroup_equiv_linkGroup` |
+| For the nucleon block, the fundamental group of the complement has a faithful representation in `SL₂(ℂ)` that acts freely on `ℍ³`, and the volume of the quotient is `v₃ · linkVol = 8 G` | `LinkVolume.borromean_linkVol_eq_covolume` |
+| A homeomorphism of space carries the closed braid `(σ₀σ₁⁻¹)³` onto three rhombi in the coordinate planes, and the complement in the 3-sphere is homeomorphic to the space glued from two ideal octahedra. This space has a complete hyperbolic structure of finite volume in which the eight ideal tetrahedra have the volume `8 G` together | `BorromeanComplement.closedBraid_hyperbolic` |
+
+The last row has four parts. An octant of space is a cube with the rings on three edges, and the cube without
+these edges is a bipyramid without three vertices (`exists_octahedra`). The gluing equations hold for the shape `i`
+(`edgeProd_octGluing`, `curve_octGluing`). The closed braid is changed into the rhombi by 83 moves of polygons, which the
+kernel checks with integers (`run_moves`). A checked list of moves gives a homeomorphism of space
+(`exists_homeomorph_of_run`).
+
+The conjecture `conj:jsj-decomposition-linearity` is now the proved proposition
+`prop:branch-mean-volume-linearity`, stated for the simplicial volume. It makes no claim about a torus
+decomposition.
+
 ## What stays cited
 
-* That the signed ideal volume of the crossings is the hyperbolic volume of the complement (Inoue and
-  Kabaya, arXiv:1012.2923, Theorem 7.5). For the nucleon block both numbers are `8 G`, the second one
-  cited.
-* That `⟨x | β(x_k) = x_k⟩` is the fundamental group of the complement (Artin; the topological half).
-* The conjecture `conj:jsj-decomposition-linearity` also claims a JSJ decomposition into `Z` and `N`
-  pieces. That claim is not proved here, and the volume law does not need it.
+* For a hyperbolic link other than the nucleon block: that the signed ideal volume of the crossings is
+  the volume of the complement (Inoue and Kabaya, arXiv:1012.2923, Theorem 7.5). The volume law does
+  not use it.
 
 ## Literature
 
