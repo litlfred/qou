@@ -12,6 +12,9 @@
   ],
   "label": "sec:pilot-wave-scope-prose",
   "kind": "prose",
+  "cites": [
+    "references/jones1985"
+  ],
   "text": "pilot-wave-scope.md",
   "provenance": "authored"
 }

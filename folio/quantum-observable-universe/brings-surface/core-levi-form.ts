@@ -16,6 +16,7 @@ export default proposition({
     "integrability",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Parts (c), (d), (e) and the consequences for $\\varTheta$ are proved in `lean/QOU/FluidDynamics/PlaneFieldCalculus.lean`, sorry-free (bean qou-stpe): `dform_eq_curl` (c), `wedge_dform` (d), `curl_smul` (e), `wedge_dform_smul` ($\\varTheta\\wedge d\\varTheta$), `dform_smul_plane` (the restriction to the kernel), `dot_curl_smul` ($\\omega\\cdot\\mathrm{curl}\\,\\omega$). They replace the cited inputs named in the caveat of 2026-12-08." },
     { kind: "caveat", date: "2026-12-08", body: "The statement is the two pointwise identities (a), (b), proved by `core_levi_form` over a commutative ring for vectors in $R^3$ (from `levi_restriction_rank_one` and `helicity_rescale`). The differential-form identities ($d\\xi^\\flat(v,w) = \\mathrm{curl}\\,\\xi\\cdot(v\\times w)$, $\\xi^\\flat\\wedge d\\xi^\\flat = (\\xi\\cdot\\mathrm{curl}\\,\\xi)\\,\\mathrm{vol}$, the product rule for curl) are cited inputs in the remark, not formalised; the contact criterion, the rank-one Levi datum and the contact locus are drawn from them there." },
     {
       kind: "note",

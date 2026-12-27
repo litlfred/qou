@@ -20,6 +20,7 @@ of the classes of the units in `K_1(R)`, an element of `K_{n+1}(R)`.
   usual group `K_3^ind(R)`, the quotient of `K_3(R)` by the symbols, tensored with `ℚ`.
 * `MilnorSymbol.suslinEquivSymbols`: **Suslin's theorem for `K_3(R)_ℚ` modulo the symbols `{a, b, c}`**: if `R` has many
   units, this quotient is `ℚ ⊗ B(R)`, with `B(R)` the Bloch group.
+* `MilnorSymbol.exists_suslinEquiv`: the same with the value on the classes of `GL₂(R)`, the Bloch map.
 
 Reference: A. A. Suslin (1991), *K_3 of a field, and the Bloch group*, Proc. Steklov Inst. Math. 183,
 217-239.
@@ -184,6 +185,19 @@ def suslinEquivSymbols [ManyUnits R] [DecidableEq R] :
     (RationalK R 3 ⧸ Submodule.span ℚ (Set.range (symbol (R := R) ℚ 2))) ≃ₗ[ℚ]
       ℚ ⊗[ℤ] MathlibExt.BlochSuslinAndGoncharovB3.BlochGroup₂ R :=
   (rationalKIndEquiv R 2).trans (SuslinTheorem.suslinEquiv R)
+
+/-- **Suslin's theorem, with the value on `GL₂(R)`**: if `R` has many units, there is an isomorphism of `K_3(R)_ℚ`
+modulo the Milnor symbols of three units with `ℚ ⊗ B(R)`. It takes every element whose class in `K_3^ind(R)_ℚ` is that of
+`x ∈ H_3(GL₂(R); ℤ)` to the Bloch map of `x`, given by the cross-ratio of four vectors. -/
+theorem exists_suslinEquiv [ManyUnits R] [DecidableEq R] :
+    ∃ e : (RationalK R 3 ⧸ Submodule.span ℚ (Set.range (symbol (R := R) ℚ 2))) ≃ₗ[ℚ]
+        ℚ ⊗[ℤ] MathlibExt.BlochSuslinAndGoncharovB3.BlochGroup₂ R,
+      ∀ (y) (x : groupHomology (Rep.trivial ℤ (GL R (Fin 2 → R)) ℤ) 3),
+        rationalKIndEquiv R 2 y = levelToInd R 3 2 (homologyMap ℚ (levelGLEquiv R 2).symm.toMonoidHom 3
+          (ConfigurationComparison.Comparison.scalarMap ℤ ℚ (GL R (Fin 2 → R)) 3 x)) →
+        e y = 1 ⊗ₜ ⟨MathlibExt.PlaneConfiguration.blochMap x, MathlibExt.PlaneConfiguration.blochMap_mem x⟩ :=
+  ⟨suslinEquivSymbols R, fun _ x hy =>
+    (congrArg (SuslinTheorem.suslinEquiv R) hy).trans (SuslinTheorem.suslinEquiv_levelToInd x)⟩
 
 end Rational
 
