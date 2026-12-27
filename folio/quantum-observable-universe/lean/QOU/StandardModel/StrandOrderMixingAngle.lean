@@ -1,5 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Regular.Basic
 import Mathlib.Tactic.FinCases
@@ -37,12 +37,12 @@ variable {R : Type*} [CommRing R]
 
 /-- **One factor.** If `s` and `t` satisfy the braid relation and both multiply `S` by a unit, the
 two units agree. -/
-theorem one_factor {M : Type*} [AddCommGroup M] [Module R M] (s t : M →ₗ[R] M)
-    (hb : ∀ x, s (t (s x)) = t (s (t x))) (S : M) (hS : ∀ r : R, r • S = 0 → r = 0) (c c' : Rˣ)
-    (h : s S = (c : R) • S) (h' : t S = (c' : R) • S) : c = c' := by
-  have e := hb S
-  simp only [h, h', map_smul, smul_smul] at e
-  have z := hS ((c : R) * c' * c - c' * c * c') (by rw [sub_smul, e, sub_self])
+theorem one_factor {E : Type*} [Ring E] [Algebra R E] (s t S : E) (hb : s * t * s = t * s * t)
+    (hS : ∀ r : R, r • S = 0 → r = 0) (c c' : Rˣ) (h : s * S = (c : R) • S)
+    (h' : t * S = (c' : R) • S) : c = c' := by
+  have e : s * t * s * S = t * s * t * S := by rw [hb]
+  simp only [mul_assoc, h, h', mul_smul_comm, smul_smul] at e
+  have z := hS ((c : R) * (c' * c) - c' * (c * c')) (by rw [sub_smul, e, sub_self])
   refine Units.ext (((c * c' : Rˣ).isUnit.mul_right_inj).1 ?_)
   push_cast
   linear_combination z
@@ -127,9 +127,9 @@ theorem label_sum {n : ℕ} (m f : Fin n → R) (w : Equiv.Perm (Fin n)) :
 
 /-- `prop:strand-order-coupling-ratio`: the items of the proposition together. -/
 theorem strand_order_coupling_ratio :
-    (∀ (M : Type) [AddCommGroup M] [Module R M] (s t : M →ₗ[R] M),
-      (∀ x, s (t (s x)) = t (s (t x))) → ∀ S : M, (∀ r : R, r • S = 0 → r = 0) → ∀ c c' : Rˣ,
-        s S = (c : R) • S → t S = (c' : R) • S → c = c') ∧
+    (∀ (E : Type) [Ring E] [Algebra R E] (s t S : E), s * t * s = t * s * t →
+      (∀ r : R, r • S = 0 → r = 0) → ∀ c c' : Rˣ,
+        s * S = (c : R) • S → t * S = (c' : R) • S → c = c') ∧
     (∀ a b β γ c : R, IsRegular a → γ * b = c * a → β * a = c * b → c ^ 2 = β * γ) ∧
     (∀ r : R, (isoAnti r = colAnti r ↔ 5 * r = 3) ∧ (isoSymm r = colSymm r ↔ 5 * r = 3)) ∧
     (∀ r : R, 5 * r = 3 → 2 * mixed r = isoSymm r + isoAnti r ∧
@@ -140,7 +140,7 @@ theorem strand_order_coupling_ratio :
     (∀ r : R, exch 3 3 3 r = isoSymm r ∧ exch (-9) 3 3 r = isoAnti r ∧
       exch 4 (-2) (-2) r = colSymm r ∧ exch (-8) (-2) (-2) r = colAnti r ∧
       exch 0 (-2) 3 r = mixed r) :=
-  ⟨fun _ _ _ s t hb S hS c c' h h' => one_factor s t hb S hS c c' h h',
+  ⟨fun _ _ _ s t S hb hS c c' h h' => one_factor s t S hb hS c c' h h',
     fun _ _ _ _ _ ha h1 h2 => flip_factor ha h1 h2, like_pairs_iff, fun _ h => mean_of_ratio h,
     no_ratio, volume_form_every_ratio, table⟩
 
