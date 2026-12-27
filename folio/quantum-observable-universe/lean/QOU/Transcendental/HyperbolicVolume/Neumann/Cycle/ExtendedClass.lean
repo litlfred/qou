@@ -19,8 +19,8 @@ The files of the folder `Cycle` prove this in these steps.
 1. `sum_wint_of_degree`: the integrals of an invariant density over the simplices add up to `d` times the integral over a fundamental domain.
 2. `exists_vertexSystem_of_stabilizers`: the vertices, edges and faces of the gluing, developed with `Γ`.
 3. `DevelopedGluing.exists_labelData`: `d` times the complex volume is a sum of Rogers dilogarithms of labels.
-4. `exists_generator_or_sq_eq_one`, `LabelData.exists_dep_of_cyclic`: the logarithms of the two curves at a cusp are integral multiples of one number, so
-   the extended Dehn invariant vanishes.
+4. `exists_generator_or_sq_eq_one`, `LabelData.exists_dep_of_cyclic`: the logarithms of any two curves at a cusp are integral multiples of one
+   number, so the extended Dehn invariant vanishes (`sum_alternating_eq_zero_of_dep`).
 5. `im_rog`, `LabelData.im_value`, `wint_eq_blochD`: the imaginary part of the sum is the volume.
 
 Archimedean step: T3 DevelopedGluing.exists_extendedClass
@@ -49,9 +49,8 @@ set_option synthInstance.maxHeartbeats 100000 in
 /-- **The complex volume is a value of the Rogers dilogarithm on the extended Bloch group**, exactly, modulo `π²`, for every gluing of ideal simplices that
 covers the manifold `d` times. -/
 theorem DevelopedGluing.exists_extendedClass (T : DevelopedGluing G Γ) (h : G.WellFormed) [Countable Γ] {D : Set (Fin 3 → ℝ)} (hDU : D ⊆ upperHalfSpace)
-    (hf : IsFundamentalDomain Γ D hypVolume) (hvol : hypVolume D ≠ ⊤) (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1)
-    {ι : Type*} [Fintype ι] {l m : ι → (linkSides h).Curve} (hB : Sides.IsSymplecticBasis ℤ l m) {d : ℤ} (hd : T.HasDegree d)
-    {x : ℝ} (hx : IsChernSimons Γ x) :
+    (hf : IsFundamentalDomain Γ D hypVolume) (hvol : hypVolume D ≠ ⊤) (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1) {d : ℤ}
+    (hd : T.HasDegree d) {x : ℝ} (hx : IsChernSimons Γ x) :
     (∃ β ∈ extendedBloch, PreBloch.rogers β = cls (I * (d * ((hypVolume D).toReal + x * I)))) ∧ d * (hypVolume D).toReal = ∑ i, blochD (T.shape i) := by
   obtain ⟨ψ, hψ, hdeg⟩ := hd
   obtain ⟨V, hV, rfl⟩ := hx
@@ -60,7 +59,7 @@ theorem DevelopedGluing.exists_extendedClass (T : DevelopedGluing G Γ) (h : G.W
       ∑ i, wint κ (lift ∘ fun a => .inr (idealOf (T.U i a))) = d * ∫ p in D, κ p := fun κ hc ⟨C, hC⟩ hi =>
     sum_wint_of_degree hDU hf hψ hc.aestronglyMeasurable hC hi (fun i a => .inr (idealOf (T.U i a))) hdeg
   obtain ⟨E, X, k, hVX, hX, hcyc⟩ := T.exists_labelData h hDU hf hvol hfree hψ (fun κ _ => hsum κ) hV
-  have hdep := fun j => E.exists_dep_of_cyclic hcyc (l := l j) (m := m j) (by rw [hB.self]; decide)
+  have hdep := E.exists_dep_of_cyclic hcyc
   -- the volume
   have h1 : (d : ℝ) * (hypVolume D).toReal = ∑ i, blochD (T.shape i) := by
     let κ : (Fin 3 → ℝ) → ℂ := fun p => ((1 / p 2 ^ 3 : ℝ) : ℂ)
@@ -85,7 +84,7 @@ theorem DevelopedGluing.exists_extendedClass (T : DevelopedGluing G Γ) (h : G.W
     rw [h4] at h3
     exact_mod_cast h3.symm
   refine ⟨?_, h1⟩
-  have him := E.im_value (fun i => (T.shape_eq i).1.1) (E.sum_edgeLog_form_of_dep hB hdep reIm fun v => by rw [reIm_apply]; ring) hX
+  have him := E.im_value (fun i => (T.shape_eq i).1.1) (E.sum_edgeLog_form_of_dep hdep reIm fun v => by rw [reIm_apply]; ring) hX
   have hre : (d : ℂ) * ((hypVolume D).toReal + V.im * I) = d * V := by
     have h2 := congrArg re hVX
     have h5 : ((k : ℂ) * (Real.pi ^ 2 * I)).re = 0 := by
@@ -95,7 +94,7 @@ theorem DevelopedGluing.exists_extendedClass (T : DevelopedGluing G Γ) (h : G.W
     rw [h6] at h2
     have h7 : (d : ℂ) * V.re = d * (hypVolume D).toReal := by exact_mod_cast h2
     rw [mul_add, ← h7, ← mul_add, re_add_im]
-  obtain ⟨β, hβ, hr⟩ := E.exists_extendedClass (E.sum_edgeLog_form_of_dep hB hdep exteriorPower.wedge exteriorPower.wedge_self)
+  obtain ⟨β, hβ, hr⟩ := E.exists_extendedClass (E.sum_edgeLog_form_of_dep hdep exteriorPower.wedge exteriorPower.wedge_self)
   refine ⟨β, hβ, ?_⟩
   rw [hr, ← hX, ← map_neg, hre, hVX]
   refine cls_eq k ?_

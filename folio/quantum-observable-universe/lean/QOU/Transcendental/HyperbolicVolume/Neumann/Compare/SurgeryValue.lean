@@ -30,7 +30,7 @@ theorem Surgery.exists_value {C : ℤ} (hC : ∀ L : TileLabels G, ∑ i, ∑ σ
       x = (n * (Real.pi ^ 2 / 6) + C * (Real.pi ^ 2 / 3) + Real.pi ^ 2 / 2 * (∑ i, (N (i, 1) * c' i + N (i, 0) * c'' i) + E.L.total N) : ℂ).re -
         Real.pi / 2 * ∑ j, (M.lam j).im - (simplicialSum c' c'' M.tiling.shape).re + j * Real.pi ^ 2 := by
   obtain ⟨V, hV, rfl⟩ := hx
-  obtain ⟨E, X, k, rfl, hX⟩ := M.exists_labelData hV
+  obtain ⟨E, X, k, rfl, hX, -⟩ := M.exists_labelData hV
   obtain ⟨N, h1, h2, h3⟩ := E.exists_branch M.mem.1
   rw [hC] at hX
   obtain ⟨j, hj⟩ := E.value M.mem.1 B.basis M.mem.2 hc M.filling h1 hX

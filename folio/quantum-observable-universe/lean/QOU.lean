@@ -8415,7 +8415,6 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ExistsIntegralS
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.IntegralSolution
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ReComplexVolume
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.RogersExtendedClass
-import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumEdgeLogForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumFlagsForm
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronClass
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.TetrahedronValue
@@ -8750,12 +8749,10 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint.AxisPointScale
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint.AxisPointSwap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsIdealPoints
-import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.ExistsVertexSystem
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.FiniteVertex.EqOneOfUpper
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.IdealPointOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.StabilizerRow
-import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.SurgeryVertices
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross.ExpLogParam
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross.ShapeArg

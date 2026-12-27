@@ -1,5 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ReComplexVolume
-import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumEdgeLogForm
+import QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.CuspDependence
+import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.SumEdgeLogFormOfDep
 import QOU.Transcendental.HyperbolicVolume.Neumann.ExtendedClass.ClassOfLabels
 
 /-!
@@ -25,8 +26,8 @@ theorem Surgery.exists_extendedClass (M : Surgery B) {x : ℝ} (hx : IsChernSimo
     ∃ β ∈ extendedBloch, PreBloch.rogers β = cls (I * (M.vol + x * I)) := by
   obtain ⟨V, hV, rfl⟩ := hx
   have hre := M.re_complexVolume hV
-  obtain ⟨E, X, k, hVX, hX⟩ := M.exists_labelData hV
-  obtain ⟨β, hβ, hr⟩ := E.exists_extendedClass (E.sum_edgeLog_form B.basis.int M.filling exteriorPower.wedge exteriorPower.wedge_self)
+  obtain ⟨E, X, k, hVX, hX, hcyc⟩ := M.exists_labelData hV
+  obtain ⟨β, hβ, hr⟩ := E.exists_extendedClass (E.sum_edgeLog_form_of_dep (E.exists_dep_of_cyclic hcyc) exteriorPower.wedge exteriorPower.wedge_self)
   refine ⟨β, hβ, ?_⟩
   rw [hr, ← hX, ← map_neg]
   refine cls_eq k ?_
