@@ -13,6 +13,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.RingInverse
 
 /-!
 # Higher-Order GPMT `(z - z_D)^m` Ideal Filtration, `H_{12}(q)` Cabled `(3^4)` Singlet Bridge, and General-`K` Mayer–Ursell Cluster Recursions (`qou-ozdk`, `qou-xsmr`)
@@ -351,12 +352,6 @@ section RingBridge
 
 variable {K : Type*} [CommRing K]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
-
 /-- Symmetric quantum integer `[2]_q = q + q⁻¹`. -/
 noncomputable def qInt2 (q : K) : K := q + Ring.inverse q
 
@@ -376,7 +371,7 @@ noncomputable def qInt6 (q : K) : K :=
 
 private theorem inverse_inverse_of_isUnit (q : K) (hq : IsUnit q) :
     Ring.inverse (Ring.inverse q) = q :=
-  inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel q hq)
+  QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel q hq)
 
 private theorem qInt2_clear (q : K) (hq : IsUnit q) :
     qInt2 q = (q ^ 2 + 1) * Ring.inverse q := by

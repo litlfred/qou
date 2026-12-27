@@ -12,13 +12,13 @@ $n$-nucleon cluster sub-word at jet vertical degree $n$. A fixed increment of wo
 
 *Step 2 — the graded component is the cluster term.* The :refterm[standard basis]{#su2-basis}
 splits the length filtration, so the associated graded $\mathrm{gr}_n$ is
-spanned by exactly the normal forms of filtration degree $n$, i.e. the $n$-nucleon cluster contributions. No
+spanned by exactly the normal forms of filtration degree $n$, i.e. the $n$-nucleon cluster contributions to the trace. No
 contribution escapes a finite cluster degree (every sub-word has finite GS
 length), so the filtration is exhaustive.
 
-*What would follow.* Granting both steps, summing the graded components reconstructs the binding, and by
-Steps 1--2 the degree-$n$ component equals the $n$-body term:
-$\sum_n(\text{$n$-body term})=\sum_n\mathrm{gr}_n$. In
+*What would follow.* Granting both steps, summing the graded components reconstructs the trace, and by
+Steps 1--2 the degree-$n$ component equals the trace cluster term $W_n$:
+$\sum_n W_n=\sum_n\mathrm{gr}_n$. In
 [Body order equals jet degree](#conj:bond-order-eq-jet-degree) the
 graded match (Steps 1--2) and exhaustiveness are the hypotheses, and
 the body-order = jet-graded sum identity follows from them.
