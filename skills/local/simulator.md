@@ -81,6 +81,12 @@ the output hash, the date and the `generatedWith` line.
    view, Lean refs, caption) and `node scripts/figure-from-simulator.mjs --check`
    (re-renders in Chromium and compares the output hash).
 
+**On the web paper.** `scripts/site-extras.py --figures` (the site's `relink`
+step) puts each figure's picture on the page and an "Open the simulator" button
+on every `sim:` block and every figure whose record names a simulator. The
+button opens a side panel and loads the page only then
+(`simulators/lib/sim-side-panel.js`). Nothing to write by hand.
+
 **Live panel outside the viewer.** `<qou-sim-panel record="figures/<slug>.provenance.json">`
 (`simulators/lib/qou-sim-panel.js`) shows the static figure with its line, and
 loads the simulator in place at the same parameters only when the reader asks.
