@@ -35,15 +35,15 @@ theorem integral_div_corner_cusp {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Se
     have := (tendsto_one_div_add_atTop_nhds_zero_nat).comp (tendsto_add_atTop_nat 1)
     refine this.congr fun n => ?_
     simp only [Function.comp, ε]; push_cast; ring_nf
-  let χ : ℕ → (Fin 3 → ℝ) → ℝ := fun n => cutoff (ε n)
+  let χ : ℕ → (Fin 3 → ℝ) → ℝ := fun n => vertexCutoff (ε n)
   have hχ : ∀ n, ContDiff ℝ 1 (χ n) := fun n => Real.smoothTransition.contDiff.comp ((hσc.div_const _).sub contDiff_const)
   have χ0 : ∀ n q, σ q ≤ ε n → χ n q = 0 := fun n q h => Real.smoothTransition.zero_of_nonpos (by
     rw [sub_nonpos, div_le_one (hε n)]; exact h)
   have χ1 : ∀ n q, 2 * ε n ≤ σ q → χ n q = 1 := fun n q h => Real.smoothTransition.one_of_one_le (by
     rw [le_sub_iff_add_le, le_div_iff₀ (hε n)]; linarith)
   have χb : ∀ n q, ‖(χ n q : ℂ)‖ ≤ 1 := fun n q => by
-    show ‖((cutoff (ε n) q : ℝ) : ℂ)‖ ≤ 1
-    rw [cutoff, Complex.norm_real, Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
+    show ‖((vertexCutoff (ε n) q : ℝ) : ℂ)‖ ≤ 1
+    rw [vertexCutoff, Complex.norm_real, Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
   have χl : ∀ q, 0 < σ q → ∀ᶠ n in atTop, χ n q = 1 := fun q hq => by
     have : ∀ᶠ n in atTop, ε n < σ q / 2 := hεl.eventually (gt_mem_nhds (by linarith))
     exact this.mono fun n hn => χ1 n q (by linarith)

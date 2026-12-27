@@ -21,13 +21,13 @@ open QOU.Core.CornerSimplex
 open MeasureTheory Set Filter Topology
 
 /-- The cut-off: `0` where the sum of the coordinates is at most `ε`, and `1` where it is at least `2 ε`. -/
-noncomputable def cutoff (ε : ℝ) (q : Fin 3 → ℝ) : ℝ := Real.smoothTransition ((∑ j, q j) / ε - 1)
+noncomputable def vertexCutoff (ε : ℝ) (q : Fin 3 → ℝ) : ℝ := Real.smoothTransition ((∑ j, q j) / ε - 1)
 
 /-- **The remainder of the cut-off.** -/
 theorem cutoff_remainder {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Set (Fin 3 → ℝ)} (hU : IsOpen U) (hS : corner ℝ 3 \ {0} ⊆ U)
     (hW : ∀ i, ContDiffOn ℝ 1 (fun q => W q i) U) {C δ : ℝ} (hδ2 : δ ≤ 2)
     (hC : ∀ q ∈ corner ℝ 3 \ {0}, ∀ i, ‖W q i‖ ≤ C * (∑ j, q j) ^ (-2 + δ : ℝ)) (hd : IntegrableOn (div W) (corner ℝ 3)) :
-    ∃ K : ℝ, ∀ ε : ℝ, 0 < ε → ‖(∫ q in corner ℝ 3, div (fun q i => (cutoff ε q : ℂ) * W q i) q) - ∫ q in corner ℝ 3, (cutoff ε q : ℂ) * div W q‖ ≤
+    ∃ K : ℝ, ∀ ε : ℝ, 0 < ε → ‖(∫ q in corner ℝ 3, div (fun q i => (vertexCutoff ε q : ℂ) * W q i) q) - ∫ q in corner ℝ 3, (vertexCutoff ε q : ℂ) * div W q‖ ≤
       K * ε ^ δ := by
   let ρ := Real.smoothTransition
   have hm : ∀ n, MeasurableSet (corner ℝ n) := fun n => (isCompact_corner n).isClosed.measurableSet
@@ -53,11 +53,11 @@ theorem cutoff_remainder {W : (Fin 3 → ℝ) → Fin 3 → ℂ} {U : Set (Fin 3
     · rw [hd0 t ht, norm_zero]; exact le_max_right _ _
   have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
   refine ⟨24 * M * |C|, fun ε hε => ?_⟩
-  let χ : (Fin 3 → ℝ) → ℝ := cutoff ε
+  let χ : (Fin 3 → ℝ) → ℝ := vertexCutoff ε
   have hχ : ContDiff ℝ 1 χ := Real.smoothTransition.contDiff.comp ((hσc.div_const _).sub contDiff_const)
   have χb : ∀ q, ‖(χ q : ℂ)‖ ≤ 1 := fun q => by
-    show ‖((cutoff ε q : ℝ) : ℂ)‖ ≤ 1
-    rw [cutoff, Complex.norm_real, Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
+    show ‖((vertexCutoff ε q : ℝ) : ℂ)‖ ≤ 1
+    rw [vertexCutoff, Complex.norm_real, Real.norm_of_nonneg (Real.smoothTransition.nonneg _)]; exact Real.smoothTransition.le_one _
   have χ0 : ∀ q, σ q ≤ ε → χ q = 0 := fun q h => Real.smoothTransition.zero_of_nonpos (by
     rw [sub_nonpos, div_le_one hε]; exact h)
   have hdχ : ∀ q (i : Fin 3), fderiv ℝ (χ) q (Pi.single i 1) = deriv ρ (σ q / ε - 1) / ε := fun q i => by
