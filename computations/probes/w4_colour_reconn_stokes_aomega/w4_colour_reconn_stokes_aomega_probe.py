@@ -44,15 +44,18 @@ set_compute_dps(WORK_DPS)
 # ---------------------------------------------------------------------------
 # Part A helpers: Figure-eight (4_1) Eisenstein, A-polynomial, and GGM A_omega = 3
 # ---------------------------------------------------------------------------
+from flint import fmpz_poly as _fmpz_poly
+
+
 def smul_int(a: list[int], b: list[int], order: int) -> list[int]:
-    out = [0] * (order + 1)
-    for i, ca in enumerate(a):
-        if ca == 0 or i > order:
-            continue
-        lim = order - i
-        for j, cb in enumerate(b[: lim + 1]):
-            if cb:
-                out[i + j] += ca * cb
+    if not a or not b:
+        return [0] * (order + 1)
+    p = _fmpz_poly(a[: order + 1]) * _fmpz_poly(b[: order + 1])
+    coeffs = p.coeffs()
+    n = min(len(coeffs), order + 1)
+    out = [int(coeffs[i]) for i in range(n)]
+    if n < order + 1:
+        out.extend([0] * (order + 1 - n))
     return out
 
 
@@ -101,19 +104,30 @@ def ggm_g_series_int(m: int, order: int) -> tuple[list[int], list[int]]:
     e1 = eisenstein_e1_int(order)
     g0 = [0] * (order + 1)
     g1 = [0] * (order + 1)
+    ip_cur = [0] * (order + 1)
+    ip_cur[0] = 1
+    h_cur = [0] * (order + 1)
     n = 0
     while True:
+        if n > 0:
+            for _ in range(2):
+                for d in range(n, order + 1):
+                    ip_cur[d] += ip_cur[d - n]
+            h_cur[0] = 2 * n
+            for k in range(n, order + 1, n):
+                h_cur[k] += 4
         expo = n * (n + 1) // 2 + m * n
         if n > abs(m) + 1 and expo > order:
             break
         if expo <= order:
             rem = order - expo
-            ip = inv_pochhammer_sq_int(n, rem)
+            ip = ip_cur[: rem + 1]
             sgn = -1 if (n % 2 == 1) else 1
             for d, c in enumerate(ip):
                 g0[d + expo] += sgn * c
-            w = sadd_int(sadd_int([2 * m], e1), harmonic_h_int(n, rem))
-            tw = smul_int(ip, w[: rem + 1], rem)
+            w = [e1[d] + h_cur[d] for d in range(rem + 1)]
+            w[0] += 2 * m
+            tw = smul_int(ip, w, rem)
             for d, c in enumerate(tw):
                 g1[d + expo] += sgn * c
         n += 1
@@ -305,7 +319,7 @@ def evaluate_part_a_stokes_and_apoly(q0: mp.mpf) -> dict:
     s11_sub_3q = mp.fsum(
         (stilde_deep[0][0][k] // 2) * q_pows[k] for k in range((ord_sub * 3) // 4)
     )
-    trunc_diff_s11 = abs(s11_sub - s11_sub_3q)
+    tail_diff_s11 = abs(s11_sub - s11_sub_3q)
     r1_raw = s12_sub
     r2_ratio = s12_sub / s11_sub
     r3_sym = (s12_sub + s21_sub) / s11_sub
@@ -338,7 +352,7 @@ def evaluate_part_a_stokes_and_apoly(q0: mp.mpf) -> dict:
         ),
         "r3_sym_err": r3_sym_err,
         "det_sub_err": det_sub_err,
-        "trunc_diff_s11": trunc_diff_s11,
+        "trunc_diff_s11": tail_diff_s11,
         "pure_boost_cap_a3_exceeds_s_mu": bool(pure_boost_cap_a3 > s_mu_anchor > pure_boost_cap_a1),
         "serialized": {
             "omega_re": fmt(omega.real, dps=OUT_DPS),
@@ -360,7 +374,7 @@ def evaluate_part_a_stokes_and_apoly(q0: mp.mpf) -> dict:
             "ggm_s21_first_8_coeffs": splus[1][0][:8],
             "ggm_substrate_q_sub": fmt(q_sub, dps=OUT_DPS),
             "ggm_substrate_S11": fmt(s11_sub, dps=25),
-            "ggm_substrate_trunc_diff_1200_vs_1600": fmt(trunc_diff_s11, dps=15),
+            "ggm_substrate_trunc_diff_1200_vs_1600": fmt(tail_diff_s11, dps=15),
             "reading_R1_raw_S12": fmt(r1_raw, dps=25),
             "reading_R2_ratio_S12_over_S11": fmt(r2_ratio, dps=25),
             "reading_R3_symmetry_constant": fmt(r3_sym, dps=OUT_DPS),
@@ -501,16 +515,40 @@ class SparseHoefsmitGenerators:
             cur = self.apply_gen(k, cur, inverse=inv)
         return cur
 
+    def apply_word_sparse(self, word: list[tuple[int, bool]], j0: int) -> dict[int, mp.mpf]:
+        """Exact sparse propagation of e_{j0} through 2-sparse Hoefsmit generators."""
+        if not hasattr(self, "_col_adj"):
+            self._col_adj: dict[tuple[int, bool], list[list[tuple[int, mp.mpf]]]] = {}
+        cur: dict[int, mp.mpf] = {j0: mp.mpf(1)}
+        for k, inv in reversed(word):
+            key = (k, inv)
+            cols = self._col_adj.get(key)
+            if cols is None:
+                rows = self.inv_gen_rows[k] if inv else self.gen_rows[k]
+                cols = [[] for _ in range(self.dim)]
+                for i, entries in enumerate(rows):
+                    for j, val in entries:
+                        cols[j].append((i, val))
+                self._col_adj[key] = cols
+            nxt: dict[int, mp.mpf] = {}
+            for j, vj in cur.items():
+                if not vj:
+                    continue
+                for i, val in cols[j]:
+                    prev = nxt.get(i)
+                    nxt[i] = val * vj if prev is None else prev + val * vj
+            cur = nxt
+        return cur
+
     def build_dense_from_word(self, word: list[tuple[int, bool]]) -> list[list[mp.mpf]]:
-        """Build full dim x dim matrix of a braid word by applying to unit vectors."""
+        """Build full dim x dim matrix of a braid word via exact sparse column propagation."""
         zero = mp.mpf(0)
-        one = mp.mpf(1)
-        cols: list[list[mp.mpf]] = []
+        mat = [[zero] * self.dim for _ in range(self.dim)]
         for j in range(self.dim):
-            ej = [zero] * self.dim
-            ej[j] = one
-            cols.append(self.apply_word(word, ej))
-        return [[cols[j][i] for j in range(self.dim)] for i in range(self.dim)]
+            col = self.apply_word_sparse(word, j)
+            for i, val in col.items():
+                mat[i][j] = val
+        return mat
 
     def verify_relations_max_residual(self) -> mp.mpf:
         """Check Hecke quadratic and Artin braid relations on deterministic test vectors."""
@@ -533,6 +571,14 @@ def matvec_dense(mat: list[list[mp.mpf]], vec: list[mp.mpf]) -> list[mp.mpf]:
     return [mp.fsum(row[j] * vec[j] for j in range(len(vec))) for row in mat]
 
 
+def _to_sparse(mat: list[list[mp.mpf]]) -> list[list[tuple[int, mp.mpf]]]:
+    return [[(j, v) for j, v in enumerate(row) if v] for row in mat]
+
+
+def _matvec_sparse(sp_mat: list[list[tuple[int, mp.mpf]]], vec: list[mp.mpf]) -> list[mp.mpf]:
+    return [mp.fsum(v * vec[j] for j, v in row) if row else mp.mpf(0) for row in sp_mat]
+
+
 def dot_mp(u: list[mp.mpf], v: list[mp.mpf]) -> mp.mpf:
     return mp.fsum(u[i] * v[i] for i in range(len(u)))
 
@@ -540,108 +586,240 @@ def dot_mp(u: list[mp.mpf], v: list[mp.mpf]) -> mp.mpf:
 def cg_solve_spd(
     mat: list[list[mp.mpf]], rhs: list[mp.mpf], tol: mp.mpf, max_iter: int = 300
 ) -> tuple[list[mp.mpf], mp.mpf]:
-    """80-dps Conjugate Gradient solver on SPD hidden-colour block, returning (x, inf_residual)."""
+    """80-dps Conjugate Gradient solver on sparse SPD hidden-colour block, returning (x, inf_residual)."""
     n = len(rhs)
     zero = mp.mpf(0)
+    if dot_mp(rhs, rhs) == zero:
+        return [zero] * n, zero
+    sp_mat = _to_sparse(mat)
     x = [zero] * n
     r = list(rhs)
-    p = list(r)
+    p = list(rhs)
     rs_old = dot_mp(r, r)
-    if rs_old == zero:
-        return x, zero
     for _ in range(max_iter):
-        ap = matvec_dense(mat, p)
+        ap = _matvec_sparse(sp_mat, p)
         pap = dot_mp(p, ap)
         alpha = rs_old / pap
-        for i in range(n):
-            x[i] += alpha * p[i]
-            r[i] -= alpha * ap[i]
+        x = [x[i] + alpha * p[i] for i in range(n)]
+        r = [r[i] - alpha * ap[i] for i in range(n)]
         rs_new = dot_mp(r, r)
         if mp.sqrt(rs_new) < tol:
             break
         beta = rs_new / rs_old
-        for i in range(n):
-            p[i] = r[i] + beta * p[i]
+        p = [r[i] + beta * p[i] for i in range(n)]
         rs_old = rs_new
-    ax = matvec_dense(mat, x)
+    ax = _matvec_sparse(sp_mat, x)
     inf_res = max(abs(ax[i] - rhs[i]) for i in range(n))
     return x, inf_res
+
+
+def _tridiag_lowest_eigenpair(
+    alphas: list[mp.mpf], betas: list[mp.mpf]
+) -> tuple[mp.mpf, list[mp.mpf]]:
+    """Exact 80-dps lowest eigenpair of symmetric tridiagonal matrix via Sturm
+    sequence eigenvalue isolation + O(k) Thomas shifted inverse iteration."""
+    k = len(alphas)
+    if k == 1:
+        return alphas[0], [mp.mpf(1)]
+
+    lo = alphas[0] - abs(betas[0])
+    hi = alphas[0] + abs(betas[0])
+    for i in range(k):
+        rad = (abs(betas[i - 1]) if i > 0 else mp.mpf(0)) + (
+            abs(betas[i]) if i < k - 1 else mp.mpf(0)
+        )
+        if alphas[i] - rad < lo:
+            lo = alphas[i] - rad
+        if alphas[i] + rad > hi:
+            hi = alphas[i] + rad
+    lo -= mp.mpf(1)
+    hi += mp.mpf(1)
+
+    b_sq = [b * b for b in betas]
+
+    def _sturm_count_lt(shift: mp.mpf) -> int:
+        cnt = 0
+        d = alphas[0] - shift
+        if d < 0:
+            cnt += 1
+        eps = mp.mpf("1e-90")
+        for i in range(1, k):
+            if d == 0:
+                d = eps
+            d = (alphas[i] - shift) - b_sq[i - 1] / d
+            if d < 0:
+                cnt += 1
+        return cnt
+
+    half = mp.mpf("0.5")
+    for _ in range(85):
+        mid = (lo + hi) * half
+        if _sturm_count_lt(mid) >= 1:
+            hi = mid
+        else:
+            lo = mid
+    lam = (lo + hi) * half
+
+    u = [mp.mpf(1) / mp.mpf(i + 2) for i in range(k)]
+    un = mp.sqrt(dot_mp(u, u))
+    u = [x / un for x in u]
+
+    def _tridiag_solve(shift: mp.mpf, rhs: list[mp.mpf]) -> list[mp.mpf]:
+        diag = [alphas[i] - shift for i in range(k)]
+        sup1 = [betas[i] for i in range(k - 1)] + [mp.mpf(0)]
+        sup2 = [mp.mpf(0)] * k
+        sub = [mp.mpf(0)] + [betas[i] for i in range(k - 1)]
+        bvec = list(rhs)
+        for i in range(k - 1):
+            if abs(sub[i + 1]) > abs(diag[i]):
+                diag[i], sub[i + 1] = sub[i + 1], diag[i]
+                sup1[i], diag[i + 1] = diag[i + 1], sup1[i]
+                sup2[i], sup1[i + 1] = sup1[i + 1], sup2[i]
+                bvec[i], bvec[i + 1] = bvec[i + 1], bvec[i]
+            piv = diag[i]
+            if piv == 0:
+                piv = mp.mpf("1e-95")
+            fac = sub[i + 1] / piv
+            diag[i + 1] -= fac * sup1[i]
+            sup1[i + 1] -= fac * sup2[i]
+            bvec[i + 1] -= fac * bvec[i]
+        sol = [mp.mpf(0)] * k
+        for i in range(k - 1, -1, -1):
+            s = bvec[i]
+            if i + 1 < k:
+                s -= sup1[i] * sol[i + 1]
+            if i + 2 < k:
+                s -= sup2[i] * sol[i + 2]
+            piv = diag[i]
+            if piv == 0:
+                piv = mp.mpf("1e-95")
+            sol[i] = s / piv
+        return sol
+
+    shift = lam - mp.mpf("1e-18")
+    for it in range(6):
+        y = _tridiag_solve(shift, u)
+        yn = mp.sqrt(dot_mp(y, y))
+        u = [x / yn for x in y]
+        tu = [
+            alphas[i] * u[i]
+            + (betas[i - 1] * u[i - 1] if i > 0 else mp.mpf(0))
+            + (betas[i] * u[i + 1] if i < k - 1 else mp.mpf(0))
+            for i in range(k)
+        ]
+        lam = dot_mp(u, tu)
+        res = max(abs(tu[i] - lam * u[i]) for i in range(k))
+        if res < mp.mpf("1e-76"):
+            break
+        if it >= 1:
+            shift = lam
+    return lam, u
 
 
 def lowest_eigenpair_sym(
     mat: list[list[mp.mpf]], start_idx: int
 ) -> tuple[mp.mpf, list[mp.mpf], mp.mpf]:
-    """Exact 80-dps lowest eigenpair of real-symmetric matrix:
-    uses `mp.eigsy` for dim <= 60, and full-reorthogonalized Lanczos + `mp.eigsy` on the
-    invariant Krylov subspace for dim = 462, certified by exact L_inf eigen-residual!"""
+    """Exact 80-dps lowest eigenpair of real-symmetric matrix using 2-stage FLINT
+    arb_mat Lanczos (32-dps warm-start + 100-dps refinement with O(n) Q^T buffer,
+    zero-radius midpoint recentering, and Ritz-residual early stopping), certified
+    by exact L_inf eigen-residual."""
     n = len(mat)
-    if n <= 60:
+    sp_mat = _to_sparse(mat)
+    if n <= 10:
         m_mp = mp.matrix(mat)
         evals, evecs = mp.eigsy(m_mp)
         min_idx = min(range(n), key=lambda idx: evals[idx])
         lam = evals[min_idx]
         vec = [evecs[i, min_idx] for i in range(n)]
-        mv = matvec_dense(mat, vec)
+        mv = _matvec_sparse(sp_mat, vec)
         res = max(abs(mv[i] - lam * vec[i]) for i in range(n))
         return lam, vec, res
 
-    # Full-reorthogonalized Lanczos from |T_fac> (with deterministic perturbation so no invariant block is missed)
-    zero = mp.mpf(0)
-    v0 = [mp.mpf(1) / mp.mpf(1000 * (i + 3)) for i in range(n)]
-    v0[start_idx] = mp.mpf(1)
-    nrm0 = mp.sqrt(dot_mp(v0, v0))
-    v0 = [x / nrm0 for x in v0]
+    import flint as _flint
+    dps_hi = WORK_DPS + 20
+    old_dps = _flint.ctx.dps
+    try:
+        def _run_lanczos(a_mat, v0_flat, max_steps, tol_ritz_exp, cur_dps, check_every=15):
+            _flint.ctx.dps = cur_dps
+            _arb = _flint.arb
+            _arb_mat = _flint.arb_mat
+            v0 = _arb_mat(n, 1, v0_flat)
+            nrm = (v0.transpose() * v0)[0, 0].sqrt().mid()
+            inv_n = (_arb(1) / nrm).mid()
+            v0_flat = [(x * inv_n).mid() for x in v0_flat]
+            v_cur = _arb_mat(n, 1, v0_flat)
+            v_prev = None
+            b_prev = None
+            qt_flat = list(v0_flat)
+            alphas_mp: list[mp.mpf] = []
+            betas_mp: list[mp.mpf] = []
+            tol_b = _arb(10) ** (-(cur_dps - 12))
+            tol_ritz = mp.mpf(10) ** (-tol_ritz_exp)
+            lam_best: mp.mpf | None = None
+            u_best: list[mp.mpf] | None = None
+            for step in range(max_steps):
+                w = a_mat * v_cur
+                if step > 0:
+                    w = w - v_prev * b_prev
+                a_arb = (v_cur.transpose() * w)[0, 0].mid()
+                alphas_mp.append(mp.mpf(a_arb.str(cur_dps, radius=False)))
+                w = w - v_cur * a_arb
+                k_now = step + 1
+                qt = _arb_mat(k_now, n, qt_flat)
+                qm = qt.transpose()
+                for _ in range(2):
+                    w = w - qm * (qt * w)
+                w_flat = [w[i, 0].mid() for i in range(n)]
+                w = _arb_mat(n, 1, w_flat)
+                b_arb = (w.transpose() * w)[0, 0].sqrt().mid()
+                if b_arb < tol_b:
+                    lam_best, u_best = _tridiag_lowest_eigenpair(alphas_mp, betas_mp)
+                    break
+                if step >= 10 and (step % check_every == 0 or step + 1 == max_steps):
+                    lt, ut = _tridiag_lowest_eigenpair(alphas_mp, betas_mp)
+                    b_mp = mp.mpf(b_arb.str(cur_dps, radius=False))
+                    if abs(b_mp * ut[-1]) < tol_ritz:
+                        lam_best, u_best = lt, ut
+                        break
+                if step + 1 < max_steps:
+                    betas_mp.append(mp.mpf(b_arb.str(cur_dps, radius=False)))
+                    b_prev = b_arb
+                    v_prev = v_cur
+                    inv_b = (_arb(1) / b_arb).mid()
+                    v_next_flat = [(x * inv_b).mid() for x in w_flat]
+                    qt_flat.extend(v_next_flat)
+                    v_cur = _arb_mat(n, 1, v_next_flat)
+            if lam_best is None or u_best is None:
+                lam_best, u_best = _tridiag_lowest_eigenpair(
+                    alphas_mp, betas_mp[: max(0, len(alphas_mp) - 1)]
+                )
+            k_dim = len(u_best)
+            qt_all = _arb_mat(k_dim, n, qt_flat[: k_dim * n])
+            u_col = _arb_mat(k_dim, 1, [_arb(mp.nstr(c, cur_dps)).mid() for c in u_best])
+            v_fin = qt_all.transpose() * u_col
+            vn = (v_fin.transpose() * v_fin)[0, 0].sqrt().mid()
+            inv_vn = (_arb(1) / vn).mid()
+            v_fin_flat = [(v_fin[i, 0] * inv_vn).mid() for i in range(n)]
+            return lam_best, v_fin_flat
 
-    basis: list[list[mp.mpf]] = [v0]
-    m_steps = min(200, n)
-    alphas: list[mp.mpf] = []
-    betas: list[mp.mpf] = []
+        _flint.ctx.dps = 32
+        _arb = _flint.arb
+        _arb_mat = _flint.arb_mat
+        a32 = _arb_mat(n, n, [_arb(mp.nstr(mat[i][j], 32)).mid() if mat[i][j] else _arb(0) for i in range(n) for j in range(n)])
+        v0_32 = [(_arb(1) / _arb(1000 * (i + 3))).mid() for i in range(n)]
+        v0_32[start_idx] = _arb(1)
+        _, v_warm_32 = _run_lanczos(a32, v0_32, min(140, n), 20, 32, check_every=20)
 
-    for step in range(m_steps):
-        w = matvec_dense(mat, basis[step])
-        if step > 0:
-            b_prev = betas[step - 1]
-            prev_vec = basis[step - 1]
-            for i in range(n):
-                w[i] -= b_prev * prev_vec[i]
-        a_cur = dot_mp(basis[step], w)
-        alphas.append(a_cur)
-        for i in range(n):
-            w[i] -= a_cur * basis[step][i]
-        # Double classical Gram-Schmidt reorthogonalization at 80 dps
-        for _ in range(2):
-            for qv in basis:
-                ov = dot_mp(qv, w)
-                for i in range(n):
-                    w[i] -= ov * qv[i]
-        b_next = mp.sqrt(dot_mp(w, w))
-        if b_next < mp.mpf("1e-72"):
-            break
-        if step + 1 < m_steps:
-            betas.append(b_next)
-            basis.append([x / b_next for x in w])
-
-    k_dim = len(alphas)
-    tri = mp.matrix(k_dim, k_dim)
-    for i in range(k_dim):
-        tri[i, i] = alphas[i]
-        if i < len(betas) and i + 1 < k_dim:
-            tri[i, i + 1] = betas[i]
-            tri[i + 1, i] = betas[i]
-    t_evals, t_evecs = mp.eigsy(tri)
-    min_idx = min(range(k_dim), key=lambda idx: t_evals[idx])
-    lam = t_evals[min_idx]
-    vec = [zero] * n
-    for s_idx in range(k_dim):
-        coeff = t_evecs[s_idx, min_idx]
-        bs = basis[s_idx]
-        for i in range(n):
-            vec[i] += coeff * bs[i]
-    vn = mp.sqrt(dot_mp(vec, vec))
-    vec = [x / vn for x in vec]
-    mv = matvec_dense(mat, vec)
-    res = max(abs(mv[i] - lam * vec[i]) for i in range(n))
-    return lam, vec, res
+        _flint.ctx.dps = dps_hi
+        a_hi = _arb_mat(n, n, [_arb(mp.nstr(mat[i][j], dps_hi)).mid() if mat[i][j] else _arb(0) for i in range(n) for j in range(n)])
+        v0_hi = [_arb(x.str(32, radius=False)).mid() for x in v_warm_32]
+        lam_best, v_hi_flat = _run_lanczos(a_hi, v0_hi, min(200, n), 76, dps_hi, check_every=15)
+        vec = [mp.mpf(x.str(dps_hi, radius=False)) for x in v_hi_flat]
+    finally:
+        _flint.ctx.dps = old_dps
+    mv = _matvec_sparse(sp_mat, vec)
+    res = max(abs(mv[i] - lam_best * vec[i]) for i in range(n))
+    return lam_best, vec, res
 
 
 def verify_sympy_6q_identities() -> dict:
@@ -719,22 +897,24 @@ def build_gap_and_coupling_matrices(
     q3_bal = q_bracket_mp(q, 3)
     diag_shift_r = (q**3) / q3_bal
 
-    # Dense matrices for single generators R_k and R_k^{-1}
-    r_mats = [hoef.build_dense_from_word([(k, False)]) for k in range(hoef.n_strands - 1)]
+    inv_h = mp.mpf(1) / h
 
     # Gap G1: sum_{k=0}^{A-1} (R_{3k} + R_{3k+1} + 2 q^{-1} I)
     g1 = [[zero] * dim for _ in range(dim)]
     for k in range(a_nuc):
-        m0 = r_mats[3 * k]
-        m1 = r_mats[3 * k + 1]
+        for g_idx in (3 * k, 3 * k + 1):
+            for i, entries in enumerate(hoef.gen_rows[g_idx]):
+                row = g1[i]
+                for j, val in entries:
+                    row[j] += val
         for i in range(dim):
-            for j in range(dim):
-                g1[i][j] += m0[i][j] + m1[i][j]
             g1[i][i] += 2 * q_inv
 
     # Gap G2: sum_{k=0}^{A-1} ((R_{3k} R_{3k+1} R_{3k})^2 - q^{-6} I) / (q - q^{-1})
     g2 = [[zero] * dim for _ in range(dim)]
     q_m6 = q ** (-6)
+    half_inv_h = half * inv_h
+    q_m6_inv_h = q_m6 * inv_h
     for k in range(a_nuc):
         g0, g1_idx = 3 * k, 3 * k + 1
         ft_word = [
@@ -745,28 +925,29 @@ def build_gap_and_coupling_matrices(
             (g1_idx, False),
             (g0, False),
         ]
-        ft_mat = hoef.build_dense_from_word(ft_word)
+        for j in range(dim):
+            col = hoef.apply_word_sparse(ft_word, j)
+            for i, val in col.items():
+                scaled = val * half_inv_h
+                g2[i][j] += scaled
+                g2[j][i] += scaled
         for i in range(dim):
-            for j in range(dim):
-                # Symmetrize numerically (exact symmetric in theory)
-                val = half * (ft_mat[i][j] + ft_mat[j][i])
-                if i == j:
-                    val -= q_m6
-                g2[i][j] += val / h
+            g2[i][i] -= q_m6_inv_h
 
     # Coupling V1: chain q-Fierz sum_{k=0}^{A-2} 1/2 * (R_{3k+2} - (q^3/[3]_q) I)
     v1 = [[zero] * dim for _ in range(dim)]
+    half_diag_shift = half * diag_shift_r
     for k in range(a_nuc - 1):
-        mb = r_mats[3 * k + 2]
+        for i, entries in enumerate(hoef.gen_rows[3 * k + 2]):
+            row = v1[i]
+            for j, val in entries:
+                row[j] += half * val
         for i in range(dim):
-            for j in range(dim):
-                v1[i][j] += half * mb[i][j]
-            v1[i][i] -= half * diag_shift_r
+            v1[i][i] -= half_diag_shift
 
     # Coupling V2: complete-graph K_A symmetrized pair-exchange sum_{0 <= a < b < A}
-    # Transport strand s = 3a + 2 to t - 1 = 3b - 1 via positive braid R_{3b-2}...R_{3a+2},
-    # cross with R_{3b-1}, and return via inverses.
     v2 = [[zero] * dim for _ in range(dim)]
+    quarter = half * half
     for a_idx in range(a_nuc):
         for b_idx in range(a_idx + 1, a_nuc):
             s_strand = 3 * a_idx + 2
@@ -774,12 +955,18 @@ def build_gap_and_coupling_matrices(
             prefix = [(g_idx, False) for g_idx in range(target_gen - 1, s_strand - 1, -1)]
             suffix = [(g_idx, True) for g_idx in range(s_strand, target_gen)]
             pair_word = prefix + [(target_gen, False)] + suffix
-            p_mat = hoef.build_dense_from_word(pair_word)
-            fac_diag = p_mat[hoef.fac_idx][hoef.fac_idx]
+            fac_diag = zero
+            for j in range(dim):
+                col = hoef.apply_word_sparse(pair_word, j)
+                if j == hoef.fac_idx:
+                    fac_diag = col.get(hoef.fac_idx, zero)
+                for i, val in col.items():
+                    scaled = val * quarter
+                    v2[i][j] += scaled
+                    v2[j][i] += scaled
+            half_fac = half * fac_diag
             for i in range(dim):
-                for j in range(dim):
-                    v2[i][j] += half * (half * (p_mat[i][j] + p_mat[j][i]))
-                v2[i][i] -= half * fac_diag
+                v2[i][i] -= half_fac
 
     # Coupling V3: adjacent-interface gamma-gamma bond V_k^3 = (R_{3k+2} R_{3k+3}^{-1})^3 (symmetrized, zeroed on |T_fac>)
     v3 = [[zero] * dim for _ in range(dim)]
@@ -794,11 +981,16 @@ def build_gap_and_coupling_matrices(
             (g_inter, False),
             (g_next, True),
         ]
-        gg_mat = hoef.build_dense_from_word(gg_word)
-        fac_diag = gg_mat[hoef.fac_idx][hoef.fac_idx]
+        fac_diag = zero
+        for j in range(dim):
+            col = hoef.apply_word_sparse(gg_word, j)
+            if j == hoef.fac_idx:
+                fac_diag = col.get(hoef.fac_idx, zero)
+            for i, val in col.items():
+                scaled = val * half
+                v3[i][j] += scaled
+                v3[j][i] += scaled
         for i in range(dim):
-            for j in range(dim):
-                v3[i][j] += half * (gg_mat[i][j] + gg_mat[j][i])
             v3[i][i] -= fac_diag
 
     return {"G1_intra_gen": g1, "G2_intra_casimir": g2}, {

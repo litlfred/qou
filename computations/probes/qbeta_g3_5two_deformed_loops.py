@@ -58,6 +58,7 @@ sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
@@ -73,7 +74,7 @@ _g = _load("qbeta_g3_formal_gaussian_loops_41gate")   # certified engine
 _st = _load("qbeta_g3_5two_classical_strip")          # saddles + (238) transcription
 
 _g.EPS_ORD = 18
-mp.mp.dps = 60
+set_compute_dps(max(60, mp.mp.dps))
 
 NU_52 = mp.mpf(-1) / 8      # 5₂ normalization (derived + verified at u=0)
 
@@ -90,6 +91,30 @@ def _normalize(ce, nu):
             ce[2] + nu * ce[1] + nu ** 2 / 2 * ce[0] + nu ** 3 / 6]
 
 
+def _polylog_neg_table(kmax: int, y):
+    """Exact Li_{-k}(y) for k = 0..kmax via integer Eulerian polynomials."""
+    inv = 1 / (1 - y)
+    out = [y * inv]
+    if kmax <= 0:
+        return out
+    row = [1]
+    ypows = [y]
+    inv_pow = inv * inv
+    for k in range(1, kmax + 1):
+        ypows.append(ypows[-1] * y)
+        s = mp.mpc(0)
+        for m, c in enumerate(row):
+            s += c * ypows[m]
+        out.append(s * inv_pow)
+        inv_pow *= inv
+        nxt = [1]
+        for m in range(1, k):
+            nxt.append((m + 1) * row[m] + (k + 1 - m) * row[m - 1])
+        nxt.append(1)
+        row = nxt
+    return out
+
+
 def engine_52(u, y):
     """Deformed 5₂ loop ratios c₁..c₃ at the _st saddle y (x = e^u
     fixed frame); u = 0 allowed (y = ξ)."""
@@ -100,13 +125,14 @@ def engine_52(u, y):
     d2 = [mp.mpc(0)] * (E + 1)
     d4 = [mp.mpc(0)] * (E + 1)
     for arg in args:
+        li_neg = _polylog_neg_table(E + 2, arg)
         d0[0] += mp.polylog(2, arg)
         d0[1] += -mp.log(1 - arg)
         for j in range(2, E + 1):
-            d0[j] += mp.polylog(2 - j, arg)
+            d0[j] += li_neg[j - 2]
         for j in range(E + 1):
-            d2[j] += _g.B2_HALF_OVER_2F * mp.polylog(-j, arg)
-            d4[j] += _g.B4_HALF_OVER_4F * mp.polylog(-j - 2, arg)
+            d2[j] += _g.B2_HALF_OVER_2F * li_neg[j]
+            d4[j] += _g.B4_HALF_OVER_4F * li_neg[j + 2]
     d0[2] += 2
     d0[1] = mp.mpc(0)     # saddle (2πi-lattice residue killed exactly)
     return _normalize(_g.loop_ratios(d0, d2, d4)[0], NU_52)

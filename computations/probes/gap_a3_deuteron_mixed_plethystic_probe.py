@@ -47,6 +47,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_symbolic  # noqa: E402
@@ -66,7 +67,7 @@ COMPUTE_DIR = HERE.parent
 # ideal CAL-1/2/3 layer) this producer takes the PROTON default. The pin moves
 # by −11.537 ppb, so the numbers below move at that scale.
 Q_0_50DPS = Q_50_DIGIT_STR
-VOL_HYP_D = mp.mpf("12.776")   # Phase-4 deuteron hyperbolic volume
+VOL_HYP_D = atom_volume(1, 1)  # mean closure volume (bean qou-a3lh)
 M_E_MEV = mp.mpf(str(M_E_MEV_RAW))
 B_D_MEV = mp.mpf("2.2245")
 CHI_WITNESS = COMPUTE_DIR / "chi-deuteron-h6-at-q0-50dps.witness.json"

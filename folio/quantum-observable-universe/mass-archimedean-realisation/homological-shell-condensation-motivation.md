@@ -4,7 +4,7 @@ The Białynicki-Birula stratification of the :refterm[brane]{#brane} tower
 $\hat\tau$
 ([:refterm[descent]{#descent}-involution](#def:descent-involution)) yields a spectral
 sequence whose $E_\infty$ page records the failure of categorical
-neutrality at each level. The proposition names the **homological
-condensation** at saturated $n$. The higher pages collapse to zero,
+neutrality at each level. The conjecture names the **homological
+condensation** at saturated $n$. The higher pages are conjectured to collapse to zero,
 encoding shell closure as an algebraic-geometry condition on the
 brane-tower stratification.

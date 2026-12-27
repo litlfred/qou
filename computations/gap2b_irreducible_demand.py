@@ -50,7 +50,7 @@ for p in (str(HERE / "substrate"), str(HERE)):
 
 import mpmath as mp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps
+from _precision import fmt, set_compute_dps
 set_compute_dps()
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,
@@ -90,35 +90,41 @@ def main() -> int:
     e3 = bs["T"] - e2 * max_contacts(3)                  # T: M₃=1 ⇒ e₃ = residual
 
     print("=== GAP-2b: does the demanded many-body count track a nucleon deltahedral invariant? ===\n")
-    print(f"  e₂ = {float(e2):.4f} MeV (D bond)   e₃ = {float(e3):.4f} MeV (T 3-body)\n")
+    print(f"  e₂ = {mp.nstr(e2, 6)} MeV (D bond)   e₃ = {mp.nstr(e3, 6)} MeV (T 3-body)\n")
     print(f"  {'iso':<5}{'cluster':<9}{'A':>2}{'B_strong':>9}{'2body':>8}{'residual':>10}"
           f"{'dem_M3':>8}{'3-clique':>9}{'#faces':>8}")
     rows = {}
+    rows_mp = {}
     for K, (B, Z, A, cl) in ISO.items():
         b = bs[K]
         two = e2 * max_contacts(A)
-        resid = float(b - two)
-        dem = float((b - two) / e3)
+        resid = b - two
+        dem = resid / e3
         faces = 0 if A < 4 else 2 * A - 4          # closed-deltahedron triangular faces
-        rows[K] = dict(A=A, cluster=cl, B_strong=float(b), two_body=float(two),
-                       residual=resid, demanded_M3=dem,
+        rows_mp[K] = dict(A=A, cluster=cl, B_strong=b, two_body=two,
+                          residual=resid, demanded_M3=dem,
+                          three_clique=THREE_CLIQUES[K], faces=faces)
+        rows[K] = dict(A=A, cluster=cl, B_strong=fmt(b), two_body=fmt(two),
+                       residual=fmt(resid), demanded_M3=fmt(dem),
                        three_clique=THREE_CLIQUES[K], faces=faces)
-        print(f"  {K:<5}{cl:<9}{A:>2}{float(b):>9.3f}{float(two):>8.3f}{resid:>10.3f}"
-              f"{dem:>8.2f}{THREE_CLIQUES[K]:>9}{faces:>8}")
+        print(f"  {K:<5}{cl:<9}{A:>2}{mp.nstr(b, 6):>9}{mp.nstr(two, 6):>8}{mp.nstr(resid, 6):>10}"
+              f"{mp.nstr(dem, 5):>8}{THREE_CLIQUES[K]:>9}{faces:>8}")
 
     li = ["5Li", "6Li", "7Li"]
-    resid_li = [rows[K]["residual"] for K in li]
-    clique_li = [rows[K]["three_clique"] for K in li]
-    resid_cv = pstdev(resid_li) / mean(resid_li)
-    clique_growth = clique_li[-1] / clique_li[0] - 1.0
+    resid_li = [rows_mp[K]["residual"] for K in li]
+    clique_li = [rows_mp[K]["three_clique"] for K in li]
+    resid_mean = mp.fsum(resid_li) / len(resid_li)
+    resid_pstdev = mp.sqrt(mp.fsum((r - resid_mean) ** 2 for r in resid_li) / len(resid_li))
+    resid_cv = resid_pstdev / resid_mean
+    clique_growth = mp.mpf(clique_li[-1]) / mp.mpf(clique_li[0]) - 1
 
     print(f"\n### Finding (scope-(a) — DECOUPLING ⇒ α-cluster level, not nucleon μ̄ count)")
-    print(f"  • Li many-body residual: {', '.join(f'{r:.2f}' for r in resid_li)} MeV — "
-          f"mean {mean(resid_li):.2f}, CV {100*resid_cv:.1f}% (roughly CONSTANT).")
-    print(f"  • Li nucleon 3-clique count: {clique_li} — grows +{100*clique_growth:.0f}%.")
-    print(f"  • demanded_M₃ ~{min(rows[k]['demanded_M3'] for k in li):.1f}–"
-          f"{max(rows[k]['demanded_M3'] for k in li):.1f} matches NO nucleon invariant "
-          f"(3-clique {clique_li}, faces {[rows[k]['faces'] for k in li]}).")
+    print(f"  • Li many-body residual: {', '.join(mp.nstr(r, 4) for r in resid_li)} MeV — "
+          f"mean {mp.nstr(resid_mean, 4)}, CV {mp.nstr(100*resid_cv, 3)}% (roughly CONSTANT).")
+    print(f"  • Li nucleon 3-clique count: {clique_li} — grows +{mp.nstr(100*clique_growth, 3)}%.")
+    print(f"  • demanded_M₃ ~{mp.nstr(min(rows_mp[k]['demanded_M3'] for k in li), 3)}–"
+          f"{mp.nstr(max(rows_mp[k]['demanded_M3'] for k in li), 3)} matches NO nucleon invariant "
+          f"(3-clique {clique_li}, faces {[rows_mp[k]['faces'] for k in li]}).")
     print(f"  ⇒ the residual DECOUPLES from any nucleon-level deltahedral count: a universal-e₃ ×")
     print(f"    nucleon count cannot supply it. The near-constant residual is the α-CLUSTER")
     print(f"    signature — ⁵Li=α+p, ⁶Li=α+d, ⁷Li=α+t share a ~constant α-core many-body binding.")
@@ -128,7 +134,7 @@ def main() -> int:
     print(f"  nucleon-level graph→link promotion is the WRONG level; GAP-4's Brink-deltahedra of α's")
     print(f"  is where the constant many-body residual is built. No fit; no wiring.")
 
-    decoupled = (resid_cv < 0.10) and (clique_growth > 0.30)
+    decoupled = (resid_cv < mp.mpf("0.10")) and (clique_growth > mp.mpf("0.30"))
     if _HAVE_WB:
         try:
             wb = WitnessBuilder("gap2b-irreducible-demand", engine="mpmath")
@@ -143,19 +149,19 @@ def main() -> int:
                 "(GAP-4 / #3551 Brink deltahedra), NOT the nucleon-level μ̄-irreducible count — this "
                 "prunes the nucleon-link-promotion route. Diagnostic (inverts residual, à la Part 6), "
                 "not a fit; scope-(a); no wiring.")
-            wb.add_data("per_order_energies_MeV", {"e2": float(e2), "e3": float(e3)})
+            wb.add_data("per_order_energies_MeV", {"e2": fmt(e2), "e3": fmt(e3)})
             wb.add_data("per_isotope", rows)
-            wb.add_data("li_residual_MeV", resid_li)
-            wb.add_data("li_residual_cv", resid_cv)
-            wb.add_data("li_three_clique_growth", clique_growth)
+            wb.add_data("li_residual_MeV", [fmt(r) for r in resid_li])
+            wb.add_data("li_residual_cv", fmt(resid_cv))
+            wb.add_data("li_three_clique_growth", fmt(clique_growth))
             wb.add_assertion(
                 name="manybody_residual_decouples_from_nucleon_count",
                 computed=str(int(decoupled)), expected="1", tolerance=0,
-                source=("the Li many-body residual is roughly constant (%s MeV, CV %.1f%% < 10%%) "
-                        "while the nucleon 3-clique count grows +%.0f%% (>30%%) — decoupled ⇒ the "
+                source=("the Li many-body residual is roughly constant (%s MeV, CV %s%% < 10%%) "
+                        "while the nucleon 3-clique count grows +%s%% (>30%%) — decoupled ⇒ the "
                         "many-body term is not a nucleon-level count but the α-cluster structure "
                         "(GAP-4), so the nucleon graph→link promotion is the wrong level."
-                        % (", ".join(f"{r:.2f}" for r in resid_li), 100 * resid_cv, 100 * clique_growth)))
+                        % (", ".join(mp.nstr(r, 4) for r in resid_li), mp.nstr(100 * resid_cv, 3), mp.nstr(100 * clique_growth, 3))))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

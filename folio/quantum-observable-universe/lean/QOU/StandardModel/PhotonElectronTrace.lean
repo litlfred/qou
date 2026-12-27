@@ -21,7 +21,7 @@ namespace QOU.AlphaEM.PhotonElectron
 
 open QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The photon's chiral vertex `σ₀σ₁⁻¹`. -/
 def chiralVertex : List Letter := [(0, true), (1, false)]
@@ -35,33 +35,51 @@ def t35 : List Letter :=
 def electronCubeTimesS1 : List Letter := electron ++ electron ++ electron ++ [(1, true)]
 
 /-- **`τ` vanishes on the chiral vertex** (writhe 0). -/
-theorem chiralVertex_tau (q : K) (hq : q ≠ 0) :
+theorem chiralVertex_tau (q : K) (hq : IsUnit q) :
     symWord q chiralVertex - altWord q chiralVertex = 0 := by
+  have e := Ring.mul_inverse_cancel q hq
   simp [symWord, altWord, chiralVertex, symLetter, altLetter]
-  field_simp
-  ring
+  · ring
 
 /-- **`τ` on a single photon letter is `q + q⁻¹`.** -/
 theorem letter_tau (q : K) (i : Fin 2) :
-    symWord q [(i, true)] - altWord q [(i, true)] = q + q⁻¹ := by
+    symWord q [(i, true)] - altWord q [(i, true)] = q + Ring.inverse q := by
   simp [symWord, altWord, symLetter, altLetter]
 
 /-- **The full twist `Δ² = electron²` acts as `1` on the hook block.** -/
-theorem electron_sq_hook (q : K) (hq : q ≠ 0) :
+theorem electron_sq_hook (q : K) (hq : IsUnit q) :
     hookWord q (electron ++ electron) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [hookWord, electron, hookLetter, hookGen, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> (try ring_nf) <;> simp
+    simp [hookWord, electron, hookLetter, hookGen, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (q^3*Ring.inverse q - q^2 + 2*q*Ring.inverse q + 1) * e
+  · linear_combination ((q - Ring.inverse q)*(2*q*Ring.inverse q - 1)) * e
+  · linear_combination (-q*Ring.inverse q*(q - Ring.inverse q)) * e
+  · linear_combination (q*Ring.inverse q^3 + 2*q*Ring.inverse q - Ring.inverse q^2 + 1) * e
 
 /-- **`T(3,5) = electron³ · σ₁` on the hook block.** -/
-theorem t35_hook (q : K) (hq : q ≠ 0) :
+theorem t35_hook (q : K) (hq : IsUnit q) :
     hookWord q t35 = hookWord q electronCubeTimesS1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext a b
   fin_cases a <;> fin_cases b <;>
     simp [hookWord, t35, electronCubeTimesS1, electron, hookLetter, hookGen,
-      Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> (try ring_nf) <;> simp
+      Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q^5*Ring.inverse q^3 - q^4*Ring.inverse q^4 + 4*q^4*Ring.inverse q^2
+      + 8*q^3*Ring.inverse q^3 - 4*q^3*Ring.inverse q
+      + 4*q^2*Ring.inverse q^4 - 12*q^2*Ring.inverse q^2 + q^2 - 4*q*Ring.inverse q^3
+      + 6*q*Ring.inverse q + Ring.inverse q^2 - 1) * e
+  · linear_combination (q*(2*q^4*Ring.inverse q^2 + 3*q^3*Ring.inverse q^3 - 3*q^3*Ring.inverse q
+      + 2*q^2*Ring.inverse q^4 - 8*q^2*Ring.inverse q^2 + q^2 - 3*q*Ring.inverse q^3
+      + 5*q*Ring.inverse q + Ring.inverse q^2 - 1)) * e
+  · linear_combination (Ring.inverse q*(q^4*Ring.inverse q^2
+      + 4*q^3*Ring.inverse q^3 - 3*q^3*Ring.inverse q
+      + 2*q^2*Ring.inverse q^4 - 8*q^2*Ring.inverse q^2 + q^2 - 3*q*Ring.inverse q^3
+      + 5*q*Ring.inverse q + Ring.inverse q^2 - 1)) * e
+  · linear_combination (q*Ring.inverse q*(q^3*Ring.inverse q^3 - 2*q^3*Ring.inverse q
+      + q^2*Ring.inverse q^4 - 5*q^2*Ring.inverse q^2 + q^2 - 2*q*Ring.inverse q^3
+      + 4*q*Ring.inverse q + Ring.inverse q^2 - 1)) * e
 
 /-- **`T(3,5) = electron³ · σ₁` on the two one-dimensional blocks.** -/
 theorem t35_sym_alt (q : K) :

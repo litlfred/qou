@@ -128,7 +128,10 @@ def main() -> int:
             tolerance=0,
             source="H_3 has 3 partitions: (3), (2,1), (1,1,1)",
         )
-        .save())
+        .save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates crystal-limit observable transport using canonical proton anchor q_parameter",
+        }))
     print(f"\n  Witness: {out}")
     return 0
 

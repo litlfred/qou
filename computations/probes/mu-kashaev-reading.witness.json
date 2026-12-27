@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:29:02.007133+00:00",
-  "commitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "computedAt": "2026-12-23T15:19:56.777956+00:00",
+  "commitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "assertions": [
     {
       "name": "leading_term_equals_carrier",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 34,
   "computation": "mu-kashaev-reading",
   "scriptFile": "mu_kashaev_reading_probe.py",
-  "scriptHash": "c65dd22041f1",
-  "scriptCommitSha": "01e6a5de85064fbb9f3896a7ce1dbeaa0d8b63b0",
+  "scriptHash": "a2770f5fb613",
+  "scriptCommitSha": "24b8426ba1740346597af70dba4977df3bb70534",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,7 +55,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

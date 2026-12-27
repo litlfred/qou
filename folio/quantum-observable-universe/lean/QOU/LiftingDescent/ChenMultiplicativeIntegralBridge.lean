@@ -1,6 +1,7 @@
 import QOU.LiftingDescent.MassTraceIdentity
 import MathlibExt.YekutieliIntegration
 import QOU.Core.CategoricalLagrangianTwoTermBridge
+import QOU.Core.CategoricalConnectionLeibniz
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 
@@ -382,16 +383,24 @@ theorem shuffleEval_wordProd (x : α → R) :
     push_cast
     ring
 
-/-- Exponential Chen signature of a linear segment `x : α → K`:
-    `segmentSig x w = wordProd x w / |w|!`. -/
-def segmentSig {K : Type*} [Field K] (x : α → K) (w : List α) : K :=
-  wordProd x w / (Nat.factorial w.length : K)
+/-- Exponential Chen signature of a linear segment `x : α → R`:
+    `segmentSig x w = wordProd x w · (|w|!)⁻¹`, with `Ring.inverse` (over a field this is
+    `wordProd x w / |w|!`; the factorials are units over any `ℚ`-algebra). -/
+noncomputable def segmentSig (x : α → R) (w : List α) : R :=
+  wordProd x w * Ring.inverse (Nat.factorial w.length : R)
+
+/-- Factorials are units in a `ℚ`-algebra. -/
+theorem isUnit_factorial_cast [Algebra ℚ R] (n : ℕ) : IsUnit (Nat.factorial n : R) := by
+  have h : IsUnit (Nat.factorial n : ℚ) :=
+    (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)).isUnit
+  simpa using h.map (algebraMap ℚ R)
 
 /-- **Every linear segment signature is shuffle-group-like (`Δ_sh(S_x) = S_x ⊗ S_x`):**
-    over `[Field K] [CharZero K]`, `segmentSig x` satisfies `IsShuffleGroupLike`. -/
-theorem isShuffleGroupLike_segmentSig {K : Type*} [Field K] [CharZero K] (x : α → K) :
+    over any `ℚ`-algebra `R` (so over every characteristic-zero field), `segmentSig x`
+    satisfies `IsShuffleGroupLike`. -/
+theorem isShuffleGroupLike_segmentSig [Algebra ℚ R] (x : α → R) :
     IsShuffleGroupLike (segmentSig x) := by
-  refine ⟨by simp [segmentSig, wordProd], fun u v => ?_⟩
+  refine ⟨by simp [segmentSig, wordProd, Ring.inverse_one], fun u v => ?_⟩
   have hlen_sh : ∀ w ∈ shuffles u v, w.length = u.length + v.length := by
     intro w hw
     have aux : ∀ (p q : List α) (z : List α), z ∈ shuffles p q → z.length = p.length + q.length := by
@@ -410,24 +419,32 @@ theorem isShuffleGroupLike_segmentSig {K : Type*} [Field K] [CharZero K] (x : α
           · have := ihq z' hz'; simp at this ⊢; omega
     exact aux u v w hw
   have hmap : (shuffles u v).map (segmentSig x) =
-      (shuffles u v).map (fun w => (Nat.factorial (u.length + v.length) : K)⁻¹ * wordProd x w) := by
+      (shuffles u v).map (fun w =>
+        Ring.inverse (Nat.factorial (u.length + v.length) : R) * wordProd x w) := by
     refine List.map_congr_left fun w hw => ?_
-    rw [segmentSig, hlen_sh w hw, div_eq_inv_mul]
+    rw [segmentSig, hlen_sh w hw, mul_comm]
   unfold shuffleEval
   rw [hmap, list_map_sum_const_mul]
-  change (Nat.factorial (u.length + v.length) : K)⁻¹ * shuffleEval (wordProd x) u v = _
+  change Ring.inverse (Nat.factorial (u.length + v.length) : R) * shuffleEval (wordProd x) u v = _
   rw [shuffleEval_wordProd x u v, segmentSig, segmentSig]
-  have hfu : (Nat.factorial u.length : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfv : (Nat.factorial v.length : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfuv : (Nat.factorial (u.length + v.length) : K) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
+  have hfu := isUnit_factorial_cast (R := R) u.length
+  have hfv := isUnit_factorial_cast (R := R) v.length
+  have hfuv := isUnit_factorial_cast (R := R) (u.length + v.length)
   have hcho := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right u.length v.length)
   rw [Nat.add_sub_cancel_left] at hcho
-  have hchoK : (Nat.choose (u.length + v.length) u.length : K) *
-      (Nat.factorial u.length : K) * (Nat.factorial v.length : K) =
-      (Nat.factorial (u.length + v.length) : K) := by exact_mod_cast hcho
-  field_simp
-  linear_combination wordProd x u * wordProd x v * hchoK
+  have hchoK : (Nat.choose (u.length + v.length) u.length : R) *
+      (Nat.factorial u.length : R) * (Nat.factorial v.length : R) =
+      (Nat.factorial (u.length + v.length) : R) := by
+    rw [← Nat.cast_mul, ← Nat.cast_mul, hcho]
+  set F : R := ((u.length + v.length).factorial : R)
+  set a : R := (u.length.factorial : R)
+  set b : R := (v.length.factorial : R)
+  set C : R := ((u.length + v.length).choose u.length : R)
+  set P : R := wordProd x u * wordProd x v with hP
+  linear_combination (-Ring.inverse F * C * P * b * Ring.inverse b) * Ring.mul_inverse_cancel a hfu
+    + (-Ring.inverse F * C * P) * Ring.mul_inverse_cancel b hfv
+    + (Ring.inverse F * P * Ring.inverse a * Ring.inverse b) * hchoK
+    + (P * Ring.inverse a * Ring.inverse b) * Ring.inverse_mul_cancel F hfuv
 
 /-- **Shuffle–Deconcatenation Hopf Bialgebra Theorem over `[CommRing R]`:**
     `⟨F ⋆ G, u ⊔⊔ v⟩ = ∑_{i=0}^{|u|} ∑_{j=0}^{|v|} ⟨F, u_{<i} ⊔⊔ v_{<j}⟩ · ⟨G, u_{≥i} ⊔⊔ v_{≥j}⟩`. -/
@@ -542,12 +559,12 @@ theorem IsShuffleGroupLike.chenSigMul {S₂ S₁ : List α → R}
   refine Finset.sum_congr rfl fun j _ => by ring
 
 /-- Time-ordered Chen signature of a piecewise-linear path `[x₁, …, x_N]` of segment covectors. -/
-def piecewiseLinearSig {K : Type*} [Field K] : List (α → K) → (List α → K)
+noncomputable def piecewiseLinearSig : List (α → R) → (List α → R)
   | [] => chenSigOne
   | x :: xs => chenSigMul (piecewiseLinearSig xs) (segmentSig x)
 
 /-- Path-concatenation homomorphism `J(γ₁ ++ γ₂) = J(γ₂) ⋆ J(γ₁)` for piecewise-linear Chen signatures. -/
-theorem piecewiseLinearSig_append {K : Type*} [Field K] (xs₁ xs₂ : List (α → K)) :
+theorem piecewiseLinearSig_append (xs₁ xs₂ : List (α → R)) :
     piecewiseLinearSig (xs₁ ++ xs₂) =
       chenSigMul (piecewiseLinearSig xs₂) (piecewiseLinearSig xs₁) := by
   induction xs₁ with
@@ -560,8 +577,8 @@ theorem piecewiseLinearSig_append {K : Type*} [Field K] (xs₁ xs₂ : List (α 
     exact chenSigMul_assoc (piecewiseLinearSig xs₂) (piecewiseLinearSig xs) (segmentSig x) w
 
 /-- **Every piecewise-linear path Chen signature is group-like (`Δ_sh(J(γ)) = J(γ) ⊗ J(γ)`).** -/
-theorem isShuffleGroupLike_piecewiseLinear {K : Type*} [Field K] [CharZero K]
-    (xs : List (α → K)) : IsShuffleGroupLike (piecewiseLinearSig xs) := by
+theorem isShuffleGroupLike_piecewiseLinear [Algebra ℚ R]
+    (xs : List (α → R)) : IsShuffleGroupLike (piecewiseLinearSig xs) := by
   induction xs with
   | nil => exact isShuffleGroupLike_one
   | cons x xs ih => exact ih.chenSigMul (isShuffleGroupLike_segmentSig x)
@@ -1586,6 +1603,20 @@ def matConnection {d : ℕ} (Ω : Matrix (Fin d) (Fin d) R) :
       (matObj R d ◁ adEndo Ω) ≫ (matFrobHopf d).mul) ≫ (ρ_ (matObj R d)).inv
   leibniz := by rw [← Category.assoc, adEndo_leibniz]
 
+/-- **`matConnection Ω` satisfies the Leibniz rule** `∇(ab) = ∇(a)·b + a·∇(b)`
+(`QOU.CategoricalConnection.IsLeibniz`): its `leibniz_rhs` is the Leibniz sum, by
+`leibnizSum_mk_unit`, since `Ω¹ = 𝟙` and the braiding with `𝟙` is trivial. Bean qou-dmte. -/
+theorem matConnection_isLeibniz {d : ℕ} (Ω) :
+    (matConnection (R := R) (d := d) Ω).IsLeibniz := by
+  unfold QOU.CategoricalConnection.IsLeibniz matConnection
+  rw [QOU.CategoricalConnection.leibnizSum_mk_unit]
+
+/-- `matConnection Ω` as a `QOU.LeibnizConnection`, an instance of
+`def:categorical-connection` with its Leibniz rule proved. -/
+def matLeibnizConnection (d : ℕ) :=
+  fun Ω => (⟨matConnection (R := R) (d := d) Ω, matConnection_isLeibniz Ω⟩ :
+    QOU.LeibnizConnection (matFrobHopf (R := R) d))
+
 /-- Linear evaluation trace functional `τ_eval(f) = Tr(f(I_d))` on `End(matObj R d)`. -/
 def evalTraceLin (d : ℕ) : (matObj R d ⟶ matObj R d) →ₗ[R] R where
   toFun f := toScalar ((matFrobHopf (R := R) d).unit ≫ f ≫ (matFrobHopf (R := R) d).frobeniusForm)
@@ -2068,7 +2099,11 @@ theorem conventionD_twoRow_generator_synthesis {K : Type*} [Field K]
     simp [heckeB4_31_T0, Matrix.trace_fin_three]; ring
   rw [(heckeB3_21_trace_gen q q⁻¹).1, (heckeB4_22_trace_gen q q⁻¹).1, htr31]
   dsimp [y3, y21, y4, y31, y22, zD]
-  refine ⟨by field_simp; ring, by field_simp; ring, by field_simp; ring, by field_simp; ring⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+  · linear_combination ((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
+  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ - q^2)) * mul_inv_cancel₀ hq
+  · linear_combination (((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + 1)) * mul_inv_cancel₀ hq2
+  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹^3*q^8 + 3*(q ^ 2 + 1)⁻¹^3*q^6 + 4*(q ^ 2 + 1)⁻¹^3*q^4 + 3*(q ^ 2 + 1)⁻¹^3*q^2 + (q ^ 2 + 1)⁻¹^3 - q^2)) * mul_inv_cancel₀ hq
 
 end TwoRowKZAndHecke
 

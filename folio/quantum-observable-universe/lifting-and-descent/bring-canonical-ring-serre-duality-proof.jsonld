@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-canonical-ring-serre-duality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-canonical-ring-serre-duality",
+  "kind": "proof",
+  "title": "Proof of the canonical ring and Serre duality of Bring's curve",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-canonical-ring-serre-duality",
+    "papers/quantum-observable-universe/blocks/prop-aether-classical-limit-canonical-ring"
+  ],
+  "text": "bring-canonical-ring-serre-duality-proof.md",
+  "provenance": "authored"
+}

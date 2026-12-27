@@ -343,3 +343,39 @@ Diagnostic only, not scored: reading D (5.867 MeV, the other corpus reading). Th
 is the one the corpus already used; this choice is made before seeing any result.
 Caveat: the tensor term and the central cells are treated as additive; no cell weight is known to contain a
 tensor piece, but that is a reading, not a proof. Scope (a). Nothing is wired.
+
+## Preregistration 2026-12-25, FCC site-sum Coulomb rerun of Addendum 7 (written and committed before the rerun)
+
+Why: PR #12890 moved the production `coulomb_energy_mev(Z, A)` (A >= 5) to the FCC site sum
+(docs/audits/2026-12-07-coulomb-production-site-sum.md). `coulomb_shape_probe.py` calls it live but reads B and
+the shell term from witnesses computed with the old ball Coulomb, so a plain rerun is inconsistent: E_C moves
+(e.g. 160Ho 404.01 -> 561.03 MeV) while dB does not, and the shell control becomes B_old - (S - E_C_new). The
+Addendum 7 text and result are not rewritten; they stand as the result on the old Coulomb.
+
+Known before this preregistration (stated so it can be discounted): the coordinator reported that the plain,
+inconsistent rerun gives E_C 404.01 -> 561.03 MeV for 160Ho, flips the condition "|r_C| exceeds |r_shell| by 0.02"
+to false, and leaves the verdict NOT SUPPORTED. No number of the consistent rerun defined below has been seen.
+
+Ground-state input (chosen now, not by outcome): the strong parts S do not depend on the Coulomb term (the swap
+ascent and the integer program maximise S alone), so they are reused exactly as committed:
+- arm G: S_gs_MeV from `ground-state-readout.witness.json`;
+- arm IP: S_best = max(S_swap_MeV, S_ip_exact_MeV) from `ground-state-exact-maximum.witness.json` as committed
+  (HiGHS 1.16.1, 300 s limit; where HiGHS stopped on the limit this is a lower bound, as before). The integer
+  program is NOT re-solved.
+Recomputed with the current production code, same formula as ground_state_readout.py / rescore_exact_maximum.py:
+E_C = coulomb_energy_mev(Z, A) (no shape argument), B = S - E_C + ShellTerm.delta_b(Z, N, S - E_C), shell = B - (S - E_C),
+dB = B_AME - B, B_AME from the committed ground-state-readout witness. Sample: the same 14 nuclides with A 151 to 300.
+Output: new witness `coulomb-shape-fcc.witness.json` from a new producer `coulomb_shape_fcc_probe.py`; the old
+producer and `coulomb-shape.witness.json` are left untouched.
+
+Reproduction check (structural, not numeric): valid iff (R1) for each of the 14, E_C equals `E_C_corpus_MeV` of
+`computations/mass-table-comprehensive.witness.json` at its 6 printed decimals (both on the FCC site sum), and
+(R2) the IP-arm S_best taken from the exact-maximum witness equals S_best_MeV of the committed
+`ground-state-exact-maximum-rescore.witness.json` for each of the 14 (the inputs are the committed ones). If either
+fails the run is void and reported as void.
+
+Test, per arm, unchanged from Addendum 7: Pearson r_C = r(dB, E_C), controls r_A, r_S = r(dB, A^(2/3)), r_sh =
+r(dB, shell). SUPPORTED iff r_C <= -0.9 AND |r_C| >= |r_ctl| + 0.02 for each control; otherwise NOT SUPPORTED with
+the failing conditions named. The least-squares slope of dB on E_C is reported as a diagnostic only. No condition
+or threshold is dropped. Scope (a) as before. Numerics: mpmath at the probe's compute precision (correlations are
+irrational; no value is claimed exact), no float64.

@@ -310,7 +310,7 @@ def _run_main() -> int:
         "note": verdict,
     })
 
-    out_path = builder.save()
+    out_path = builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "compares topological adjoint torsion and rhoF invariants of hyperbolic knots; no physical q0 pin"})
     print(f"\nWitness: {out_path}")
     print("\nVERDICT:", verdict)
     return 0

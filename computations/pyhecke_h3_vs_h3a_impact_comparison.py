@@ -50,6 +50,10 @@ def main():
     print("=" * 80)
     print()
 
+    import mpmath as mp
+    from _precision import fmt, set_compute_dps
+    set_compute_dps()
+
     # Try to import both — gracefully report if either is unavailable
     legacy_avail = True
     proper_avail = True
@@ -59,7 +63,6 @@ def main():
             warnings.simplefilter("ignore", DeprecationWarning)
             # Use hecke_core wrapper which sets q_int in the proper namespace
             from hecke_core import atom_per_generator_volumes
-            from q_parameter import Q as Q0_FLOAT, Q_MP
     except Exception as e:
         print(f"  ⚠ Legacy import failed: {e}")
         legacy_avail = False
@@ -93,6 +96,9 @@ def main():
     print(f"  {'-'*8} {'-'*3} {'-'*4} {'-'*6} {'-'*14}  {'-'*10}  ----")
 
     results = []
+    eps_floor = mp.mpf("1e-30")
+    tol_small = mp.mpf("1e-6")
+    tol_mod = mp.mpf("0.01")
     for sym, Z, N in test_atoms:
         A = Z + N
         try:
@@ -111,13 +117,13 @@ def main():
             print(f"  {sym:<8} length mismatch: legacy={len(legacy_vols)}, proper={len(proper_vols)}")
             continue
 
-        delta_max = 0.0
-        rel_max = 0.0
+        delta_max = mp.mpf(0)
+        rel_max = mp.mpf(0)
         for i, (leg, pro) in enumerate(zip(legacy_vols, proper_vols)):
-            v_leg = float(leg.get("full", 0))
-            v_pro = float(pro.get("full", 0))
+            v_leg = mp.mpf(leg.get("full", 0))
+            v_pro = mp.mpf(pro.get("full", 0))
             d = abs(v_leg - v_pro)
-            r = d / max(abs(v_leg), 1e-30) * 100
+            r = d / max(abs(v_leg), eps_floor) * 100
             if d > delta_max:
                 delta_max = d
                 rel_max = r
@@ -125,9 +131,9 @@ def main():
         flag = ""
         if A == 1:
             flag = "(H_3 correct ✓)"
-        elif delta_max < 1e-6:
+        elif delta_max < tol_small:
             flag = "(small)"
-        elif delta_max < 0.01:
+        elif delta_max < tol_mod:
             flag = "(moderate)"
         else:
             flag = "(LARGE)"
@@ -135,12 +141,12 @@ def main():
         results.append({
             "sym": sym, "Z": Z, "N": N, "A": A,
             "n_gens": len(legacy_vols),
-            "max_abs_delta": delta_max,
-            "max_rel_pct": rel_max,
+            "max_abs_delta": fmt(delta_max),
+            "max_rel_pct": fmt(rel_max),
             "flag": flag,
         })
 
-        print(f"  {sym:<8} {A:>3} {3*A:>4} {len(legacy_vols):>6} {delta_max:>14.6e}  {rel_max:>9.4f}%  {flag}")
+        print(f"  {sym:<8} {A:>3} {3*A:>4} {len(legacy_vols):>6} {mp.nstr(delta_max, 7):>14}  {mp.nstr(rel_max, 6):>9}%  {flag}")
 
     print()
     print("=" * 80)

@@ -12,7 +12,7 @@
   ],
   "label": "rem:regime-table",
   "kind": "remark",
-  "title": "Master regime table for the aether parameter $q$",
+  "title": "Master regime table for the aether deformation parameter $q$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/def-information-speed-of-light",

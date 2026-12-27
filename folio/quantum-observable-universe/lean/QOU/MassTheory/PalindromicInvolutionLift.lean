@@ -29,7 +29,7 @@ palindromic symmetry `z ↦ 1/z` is not of that form and is not covered by it."*
 **(1) The involution lifts — a POSITIVE result** (`colorCubic_inv_lift`). The exact
 identity
 
-  `z³ · P(X/z, 1/z) = P(X, z)`   for every `z ≠ 0`
+  `z³ · P(X/z, 1/z) = P(X, z)`   for every unit `z`
 
 says the map `ι̃ : (X, z) ↦ (X/z, 1/z)` carries `Σ` to itself, covering the base
 involution `ι : z ↦ 1/z`. `ι̃ ∘ ι̃ = id` (`invLift_involutive`). So `Σ` carries a
@@ -94,9 +94,9 @@ only the monomial case.
 anything built from the monodromy representation rather than an automorphism.
 `D_q` is **not constructed** here. No fit, nothing wired.
 
-Ground ring: `[Field K]` for the lift (it divides), `[CharZero K]` for the rigidity
-(it inverts `16` and `24`). Nothing archimedean appears except in the explicitly
-real-valued `dilation_gt_one_not_involutive`, which is about an ordering.
+Ground ring: `[CommRing K]` throughout, with `z` a unit for the lift, and with `16` and `24`
+not zero divisors for the rigidity. An order enters only in `dilation_gt_one_not_involutive`,
+which is about one.
 
 -- Ref: [leitner2026] docs/audits/2026-09-07-w1-route2-fibre-monodromy-is-order-two.md (W1 routes 1-2)
 -/
@@ -162,45 +162,43 @@ end CommRing
 
 section Lift
 
-variable [Field K]
+variable [CommRing K]
 
-/-- **The lift identity.** `z³ · P(X/z, 1/z) = P(X, z)` for every `z ≠ 0`.
-
+/-- **The lift identity.** `z³ · P(X/z, 1/z) = P(X, z)` for every unit `z`.
 This is the palindromy of the *cubic's* coefficient list — `a_k(1/z) = z^{k−3} a_k(z)` —
 rather than of the branch sextic, and it is what makes the base involution lift. -/
-theorem colorCubic_inv_lift (X z : K) (hz : z ≠ 0) :
-    z ^ 3 * colorCubic (X / z) z⁻¹ = colorCubic X z := by
+theorem colorCubic_inv_lift (X : K) (z : Kˣ) :
+    (z : K) ^ 3 * colorCubic (X * ↑z⁻¹) ↑z⁻¹ = colorCubic X z := by
+  have h : (z : K) * ↑z⁻¹ = 1 := z.mul_inv
   unfold colorCubic
-  field_simp
-  ring
+  generalize (↑z⁻¹ : K) = s at h
+  linear_combination ((1 + z * s + z ^ 2 * s ^ 2) * (X ^ 3 + X ^ 2 + X + 1)
+    + z * (1 + z * s) * (X ^ 2 + X + 1) + z ^ 2 * (X + 1)) * h
 
-/-- **`ι̃` maps `Σ` to `Σ`.** If `(X, z)` is a point of the curve with `z ≠ 0`, so is
+/-- **`ι̃` maps `Σ` to `Σ`.** If `(X, z)` is a point of the curve with `z` a unit, so is
 `(X/z, 1/z)`. -/
-theorem mem_sigma_of_mem_sigma (X z : K) (hz : z ≠ 0) (h : colorCubic X z = 0) :
-    colorCubic (X / z) z⁻¹ = 0 := by
-  have h3 : (z : K) ^ 3 ≠ 0 := pow_ne_zero 3 hz
-  have := colorCubic_inv_lift X z hz
-  rw [h] at this
-  exact (mul_eq_zero.mp this).resolve_left h3
+theorem mem_sigma_of_mem_sigma (X : K) (z : Kˣ) (h : colorCubic X (z : K) = 0) :
+    colorCubic (X * ↑z⁻¹) (↑z⁻¹ : K) = 0 := by
+  have h1 := colorCubic_inv_lift X z
+  rw [h] at h1
+  exact (z.isUnit.pow 3).mul_right_eq_zero.mp h1
 
 /-- **`ι̃` is an involution.** Applying `(X, z) ↦ (X/z, 1/z)` twice returns `(X, z)`. -/
-theorem invLift_involutive (X z : K) (hz : z ≠ 0) :
-    (X / z) / z⁻¹ = X ∧ (z⁻¹)⁻¹ = z := by
+theorem invLift_involutive (X : K) (z : Kˣ) :
+    X * ↑z⁻¹ * ↑(z⁻¹)⁻¹ = X ∧ (z⁻¹)⁻¹ = z := by
   refine ⟨?_, inv_inv z⟩
-  field_simp
+  rw [inv_inv, mul_assoc, z.inv_mul, mul_one]
 
-/-- The base involution is **not** the identity: `ι` genuinely has order `2`.
-
-Characteristic zero is not decoration here — the statement is **false** in characteristic
-`2`, where `𝔽₂`'s only unit is `1` and `1⁻¹ = 1`, so `ι` *is* the identity on `𝔽₂ˣ`. The
-witness `z = 2` works exactly because `2⁻¹ = 2` would force `1 = 4`. -/
-theorem base_involution_ne_id [CharZero K] : ∃ z : K, z ≠ 0 ∧ z⁻¹ ≠ z := by
-  have h2 : (2 : K) ≠ 0 := by norm_num
-  refine ⟨2, h2, ?_⟩
-  intro h
-  have hmul : (2 : K) * 2⁻¹ = 2 * 2 := by rw [h]
-  rw [mul_inv_cancel₀ h2] at hmul
-  norm_num at hmul
+/-- The base involution is **not** the identity: `ι` genuinely has order `2`, as soon as `2`
+is a unit and `3 ≠ 0`. Neither hypothesis is decoration: over `ℤ` the units are `±1` and over
+`𝔽₃` they are `1, 2`, and `ι` *is* the identity on both. The witness `z = 2` works exactly
+because `2⁻¹ = 2` would force `1 = 4`. -/
+theorem base_involution_ne_id (h2 : IsUnit (2 : K)) (h3 : (3 : K) ≠ 0) : ∃ z : Kˣ, z⁻¹ ≠ z := by
+  obtain ⟨u, hu⟩ := h2
+  refine ⟨u, fun h => h3 ?_⟩
+  have hm : (u : K) * ↑u⁻¹ = 1 := u.mul_inv
+  rw [h, hu] at hm
+  linear_combination hm
 
 end Lift
 
@@ -219,34 +217,26 @@ noncomputable def invSexticPoly (l : K) : K[X] :=
   C (16 * l ^ 6) + C (24 * l ^ 5) * X + C (35 * l ^ 4) * X ^ 2 + C (50 * l ^ 3) * X ^ 3
     + C (35 * l ^ 2) * X ^ 4 + C (24 * l) * X ^ 5 + C 16 * X ^ 6
 
-end Rigidity
-
-section RigidityField
-
-open QOU.Mass.DilationBranchLocusRigidity
-
-variable [Field K]
-
 /-- `invSexticPoly l` really does evaluate to `z⁶ · D(l/z)`, so the hypothesis of
 `inversion_rigid` below is the honest "`z ↦ l/z` sends `D` to a multiple of itself". -/
-theorem eval_invSexticPoly_eq (l z : K) (hz : z ≠ 0) :
-    (invSexticPoly l : K[X]).eval z
-      = z ^ 6 * ColorSpectralCubicGeometry.branchSextic (l / z) := by
+theorem eval_invSexticPoly_eq (l : K) (z : Kˣ) :
+    (invSexticPoly l : K[X]).eval (z : K)
+      = (z : K) ^ 6 * ColorSpectralCubicGeometry.branchSextic (l * ↑z⁻¹) := by
+  have h (k : ℕ) : (z : K) ^ k * (↑z⁻¹ : K) ^ k = 1 := by rw [← mul_pow, z.mul_inv, one_pow]
   unfold invSexticPoly ColorSpectralCubicGeometry.branchSextic
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X]
-  field_simp
-
-variable [CharZero K]
+  linear_combination -16 * l ^ 6 * h 6 - 24 * l ^ 5 * z * h 5 - 35 * l ^ 4 * z ^ 2 * h 4
+    - 50 * l ^ 3 * z ^ 3 * h 3 - 35 * l ^ 2 * z ^ 4 * h 2 - 24 * l * z ^ 5 * h 1
 
 /-- **Inversion rigidity of the branch locus.** If `z ↦ l/z` sends the branch sextic to a
 constant multiple of itself, then `l = 1` and the constant is `1` — i.e. the only
 inversion preserving the branch locus is the palindromic `ι : z ↦ 1/z` itself.
 
 The `z⁶` coefficient gives `16 = c·16`, hence `c = 1`; the `z⁵` coefficient then gives
-`24·l = 24`, hence `l = 1`. Characteristic zero is used only to invert those two
-integers — the same two that carry `DilationBranchLocusRigidity.dilation_scaling_rigid`,
-one coefficient-index apart. -/
-theorem inversion_rigid (l c : K)
+`24·l = 24`, hence `l = 1`. The two hypotheses say that these two integers cancel in `K` — the
+same two that carry `DilationBranchLocusRigidity.dilation_scaling_rigid`, one coefficient-index
+apart. -/
+theorem inversion_rigid (h16 : IsLeftRegular (16 : K)) (h24 : IsLeftRegular (24 : K)) (l c : K)
     (h : (invSexticPoly l : K[X]) = C c * branchSexticPoly) :
     l = 1 ∧ c = 1 := by
   rw [C_mul_branchSexticPoly] at h
@@ -256,17 +246,22 @@ theorem inversion_rigid (l c : K)
   simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C] at h6 h5
   norm_num at h6 h5
   -- `h6` is the `z⁶` coefficient `16 = c·16`; `h5` is the `z⁵` coefficient `24·l = c·24`.
-  refine ⟨?_, h6⟩
-  linear_combination (1 / 24 : K) * h5 + h6
+  have hc : c = 1 := h16 (show 16 * c = 16 * 1 by linear_combination -h6)
+  exact ⟨h24 (show 24 * l = 24 * 1 by linear_combination h5 + 24 * hc), hc⟩
 
 /-- **No inversion other than `ι` preserves the branch locus.** Contrapositive form. -/
-theorem no_inversion_of_ne_one (l c : K) (hl : l ≠ 1) :
+theorem no_inversion_of_ne_one (h16 : IsLeftRegular (16 : K)) (h24 : IsLeftRegular (24 : K))
+    (l c : K) (hl : l ≠ 1) :
     (invSexticPoly l : K[X]) ≠ C c * branchSexticPoly :=
-  fun h => hl (inversion_rigid l c h).1
+  fun h => hl (inversion_rigid h16 h24 l c h).1
 
-end RigidityField
+end Rigidity
 
 /-! ### Part 3 — neither survivor can be the substrate q-shift -/
+
+section Ordered
+
+variable [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **A dilation by a factor `> 1` is not an involution.** Combined with
 `DilationBranchLocusRigidity.dilation_scaling_rigid` and `inversion_rigid` above, the
@@ -274,9 +269,9 @@ monomial maps preserving the branch locus are exactly `id` and `ι`, both of ord
 `2`; a substrate shift `z ↦ l·z` with `l = q₀² > 1` squares to `z ↦ l²·z`, which moves
 every nonzero point. So no monomial base automorphism supplies the W1 q-shift.
 
-Stated for any real `l > 1` so that no numerical value enters the Lean, exactly as in
+Stated for any `l > 1` of an ordered ring so that no numerical value enters the Lean, exactly as in
 `DilationBranchLocusRigidity.no_scaling_of_one_lt`. -/
-theorem dilation_gt_one_not_involutive (l z : ℝ) (hl : 1 < l) (hz : z ≠ 0) :
+theorem dilation_gt_one_not_involutive (l z : K) (hl : 1 < l) (hz : z ≠ 0) :
     l * (l * z) ≠ z := by
   intro h
   have hfac : (l * l - 1) * z = 0 := by linear_combination h
@@ -286,9 +281,11 @@ theorem dilation_gt_one_not_involutive (l z : ℝ) (hl : 1 < l) (hz : z ≠ 0) :
 
 /-- The same statement for the shift the W1 route actually asks for, `l = q²` with
 `q > 1`: the substrate shift is not of order `2`, at any nonzero point. -/
-theorem qsquare_shift_not_involutive (q z : ℝ) (hq : 1 < q) (hz : z ≠ 0) :
+theorem qsquare_shift_not_involutive (q z : K) (hq : 1 < q) (hz : z ≠ 0) :
     q ^ 2 * (q ^ 2 * z) ≠ z := by
   refine dilation_gt_one_not_involutive (q ^ 2) z ?_ hz
   nlinarith
+
+end Ordered
 
 end QOU.Mass.PalindromicInvolutionLift

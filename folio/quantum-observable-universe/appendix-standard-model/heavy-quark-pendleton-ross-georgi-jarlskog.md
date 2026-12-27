@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universe](#def:quantum-observable-universe)) with [aether parameter](#def:aether-parameter), without matrix coordinates or field inversion.
+Let $R$ be a commutative ring in a :refterm[quantum observable universe]{#quantum-observable-universe} ([Quantum Observable Universe](#def:quantum-observable-universe)) with [aether deformation parameter](#def:aether-parameter), without matrix coordinates or field inversion.
 
 1. **Exterior generation dimension and cleared hypercharge Yukawa coefficients.** For [the five-strand even exterior generation module](#prop:even-strand-generation) $\Lambda^{\mathrm{even}} K^5 = \Lambda^0 K^5 \oplus \Lambda^2 K^5 \oplus \Lambda^4 K^5$ \cite{baez-huerta2010}, the binomial rank sum satisfies $\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16$. With sixfold-cleared chiral hypercharges $(s_Q, s_u, s_d, s_L, s_e) := (1, 4, -2, -3, -6)$ in $R$ and twelvefold-cleared one-loop hypercharge Yukawa bilinear $\mathcal{H}(a, b) := a^2 + b^2$,
    $$

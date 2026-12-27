@@ -205,12 +205,14 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "f027dce201a1",
-  "scriptCommitSha": "4022d4a027871931901c8bb5fa063479a18a100d",
-  "commitSha": "4022d4a027871931901c8bb5fa063479a18a100d",
+  "scriptFile": "qbeta_h4_screen_calibration_verify.py",
+  "scriptHash": "e2d5cc68e042",
+  "scriptCommitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
+  "commitSha": "e7023caf922cf10fef0137054dd0e6f8c0e0668e",
   "engine": "sympy",
-  "computedAt": "2026-07-17T20:42:35.201162+00:00",
-  "durationMs": 585825,
+  "computedAt": "2026-12-23T13:27:18.462763+00:00",
+  "durationMs": 134157,
   "engineVersion": "sympy 1.14.0",
-  "scriptFile": "qbeta_h4_screen_calibration_verify.py"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -12,7 +12,7 @@
   ],
   "label": "rem:complex-aether-interpretation",
   "kind": "remark",
-  "title": "Complex aether parameter and the observability constraint",
+  "title": "Complex aether deformation parameter and the observability constraint",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-interpretation"

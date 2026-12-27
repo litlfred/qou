@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-modular-level-weight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:modular-level-weight",
+  "kind": "proposition",
+  "title": "The level weight q² is the KMS modular factor of the hole–particle fibre",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
+    "papers/quantum-observable-universe/blocks/prop-pauli-ladder-vacuum-scalar"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "pauli",
+    "kms"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ModularLevelWeight.kms_density",
+  "text": "modular-level-weight.md",
+  "provenance": "authored"
+}

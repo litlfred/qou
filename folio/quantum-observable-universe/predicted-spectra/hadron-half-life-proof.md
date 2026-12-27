@@ -57,6 +57,18 @@ Each factor of the rate is evaluated in sequence.
 2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation, a function of $q$ alone. At $q = 1$ it is the classical factor $2$.
 3. **Nuclear matrix element** $|\mathcal{M}_q|^2$. This is an input. No factor of the model computed here gives it: the squared [ratio of parent and daughter Markov traces](#prop:trace-ratio-observable) depends only on $q$ and the two nuclei, but it inverts when parent and daughter are exchanged, while a squared matrix element does not.
 4. **Phase-space integral** $f(Q)$. The $Q$-value ([transition energy](#def:Q-value-transition)) is the categorical action difference $Q = \mathfrak{S}_q(\mathrm{par}) - \mathfrak{S}_q(\mathrm{dau}) - \mathfrak{S}_q(e)$. At $q = 1$ it reduces to the classical energy balance $M_{\mathrm{par}} - M_{\mathrm{dau}} - m_e$. The action of each nucleus is evaluated at $q$ via the skein resolution of its composite link ([skein generation](#prop:skein-generation)) and the pair Skein mass formula ([pair Skein mass formula](#lem:pair-skein-mass-formula)), $\mathcal{S}_{ab}(q) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$. The dependence of $f$ on $Q$ is not derived: the classical fifth-power Sargent law $f(Q) \propto Q^5$ is an empirical rule, and the proposition takes $f(Q)$ as an input.
-5. **Dimensional scale** $\mu_0$. This single free parameter converts Skein units to physical units of energy and time. It is a choice of units, so it fixes the scale of $\Gamma_\beta$ and leaves every ratio of rates unchanged.
+5. **Dimensional scale** $\mu_0$. This energy converts Skein units to physical units of energy and time; it fixes the scale of $\Gamma_\beta$ and leaves every ratio of rates unchanged. It is not a free unit: once $\hbar$ and $c$ are fixed, one unit of scale survives and $\mathrm{Cal}_e$ fixes it ([no free scale](#prop:no-free-scale)), so $\mu_0$ is $m_e c^2$ times a pure number depending on $q$. The number follows from factor 4. There the $Q$-value is a difference of categorical actions, one of which is the electron's $\mathfrak{S}_q(e)$, and $\mu_0$ converts these Skein units to energy; so the electron's action converts to the electron mass, $\mathfrak{S}_q(e)\,\mu_0 = m_e c^2$, and
+
+$$
+  \mu_0 \;=\; \frac{m_e c^2}{\mathfrak{S}_q(e)}.
+$$
+
+   The pure number is therefore $1/\mathfrak{S}_q(e)$, the inverse action of the electron word $\sigma_0\sigma_1\sigma_0$. The action is taken in the normalisation of the mass tower, $\mathfrak{S}_q(e) = q(q-1)$, so $\mu_0$ is the mass-tower energy unit of the [energy-scale remark](#rem:energy-scale-planck),
+
+$$
+  \mu_0 \;=\; E_0 \;=\; \frac{m_e c^2}{q(q-1)},
+$$
+
+   and the pure number is $1/(q(q-1))$. The crossing energy $3\mathfrak{E}_\times$ of the three crossings of $\sigma_0\sigma_1\sigma_0$ is not this action.
 
 **Conclusion.** Collecting the factors, $[2]_q$ and, for a uniform charge assignment, $\mathcal{W}_2 = t_1$ are functions of $q$; $\mu_0$ sets the units; $|\mathcal{M}_q|^2$ is an input; and $f(Q)$ is an input evaluated at a $Q$-value that is itself computed at $q$. For mixed strands the only further dependence enters through $c_{\mathrm{em}}\,t_2$, which is the dependence the definition states. The rate formula itself is the defining model and is not derived from the categorical action.

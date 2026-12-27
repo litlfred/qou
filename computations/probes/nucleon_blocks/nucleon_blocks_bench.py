@@ -21,7 +21,8 @@ import sys
 import time
 from pathlib import Path
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
-from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.precision import f64_repr_strings, set_compute_dps  # noqa: E402
+set_compute_dps()
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent

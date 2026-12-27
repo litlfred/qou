@@ -356,7 +356,7 @@ def _main():
     (_save_silent_witness(WitnessBuilder.wrap_legacy(
         "s5-so3-su2-u1-fiber-action", out,
         script_path=__file__, engine="mpmath", start_time=START)
-        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md")))
+        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md"), extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"}))
 
     print(f"[s5-so3-su2-u1] done in {time.monotonic()-START:.1f}s", flush=True)
 

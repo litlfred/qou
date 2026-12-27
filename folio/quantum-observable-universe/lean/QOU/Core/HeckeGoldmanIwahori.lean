@@ -35,7 +35,6 @@
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.RingQuot
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
@@ -268,10 +267,10 @@ theorem trace_theta_invariant_iff (t : Hecke R m q q' →ₗ[R] R) (i : Fin m) {
   constructor <;> intro e <;> linear_combination -e
 
 /-- With the convention-D Markov parameter `z = q³/(q² + 1)`, `2z = q − q⁻¹` forces
-`q⁴ = −1`. So `θ` does not preserve `tr_D` at any generic `q`, already in `H_2`. -/
-theorem convD_theta_forces {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (e : 2 * (q ^ 3 / (q ^ 2 + 1)) = q - q⁻¹) : q ^ 4 = -1 := by
-  field_simp at e
-  linear_combination e
+`q⁴ = −1`, over any commutative ring in which `q` and `q² + 1` are units. So `θ` does not preserve `tr_D` at any generic `q`, already in `H_2`. -/
+theorem convD_theta_forces (hq : q * q' = 1) (hq2 : IsUnit (q ^ 2 + 1))
+    (e : 2 * (q ^ 3 * Ring.inverse (q ^ 2 + 1)) = q - q') : q ^ 4 = -1 := by
+  linear_combination q * (q ^ 2 + 1) * e - 2 * q ^ 4 * Ring.mul_inverse_cancel _ hq2
+    - (q ^ 2 + 1) * hq
 
 end QOU.GoldmanIwahori

@@ -275,7 +275,7 @@ def main() -> int:
                       "layout (one block touching three or more others) is not excluded by this "
                       "invariant, merely not derived anywhere in the corpus.")
         wb.save({"q0Anchor": "independent",
-                 "q0AnchorNote": "letter values never read; graph depends on generator indices only"})
+                 "q0AnchorReason": "letter values never read; graph depends on generator indices only"})
     except Exception as exc:  # pragma: no cover
         print(f"  (witness not written: {type(exc).__name__}: {exc})")
     return 0 if ok == total else 1

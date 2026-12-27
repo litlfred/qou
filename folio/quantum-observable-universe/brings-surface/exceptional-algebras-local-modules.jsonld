@@ -29,7 +29,7 @@
     "temperley-lieb",
     "braided-category"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.TLPathPresheaf.modules_eight",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLPathPresheaf.modules_eight",
   "text": "exceptional-algebras-local-modules.md",
   "provenance": "authored"
 }

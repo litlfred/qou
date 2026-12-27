@@ -95,7 +95,7 @@ theorem qInt_one (qs : QuantumSu2) : qs.qIntGeo 1 = 1 := by
 theorem qInt_two (qs : QuantumSu2) : qs.qIntGeo 2 = qs.q + 1 := by
   unfold QuantumSu2.qIntGeo
   have h : qs.q - 1 ≠ 0 := sub_ne_zero.mpr qs.q_ne_one
-  field_simp; ring
+  rw [div_eq_iff h]; ring
 
 /-- **Step recurrence for classical q-integers (`xbz0`).** For any `qs : QuantumSu2`
 and `n : ℕ`, `[n + 1]_q = q · [n]_q + 1`. -/
@@ -103,8 +103,7 @@ theorem qInt_succ (qs : QuantumSu2) (n : ℕ) :
     qs.qIntGeo (n + 1) = qs.q * qs.qIntGeo n + 1 := by
   dsimp [QuantumSu2.qIntGeo]
   have h : qs.q - 1 ≠ 0 := sub_ne_zero.mpr qs.q_ne_one
-  rw [pow_add, pow_one]
-  field_simp
+  rw [pow_add, pow_one, div_eq_iff h, add_mul, mul_assoc, div_mul_cancel₀ _ h]
   ring
 
 /-! ## Casimir cluster — the parameter bundle and the q-Casimir element -/

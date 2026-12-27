@@ -140,7 +140,17 @@ theorem markovZ_mul_mirror (q : K) (hq : q ≠ 0) :
   rw [markovZ_sub_heckeH q hq]
   unfold markovZ
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
-  field_simp
+  have hc : q + q⁻¹ ≠ 0 := fun h => h1 (by linear_combination q * h - mul_inv_cancel₀ hq)
+  have ec : (q + q⁻¹) * (q + q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ hc
+  have ev : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have ea : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ h1
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow, one_mul]
+  generalize (q + q⁻¹)⁻¹ = c at ec ⊢
+  generalize q⁻¹ = v at ev ec ⊢
+  generalize (q ^ 2 + 1)⁻¹ = a at ea ⊢
+  linear_combination (-a^2*c*q^4*v - a^2*c*q^3*v^2 - a^2*q^3*v) * ec
+    + (-a^2*c^2*q^6*v^2 - a^2*c^2*q^5*v - 2*a^2*c^2*q^4*v^2 + c^2*q^2*v^2 + c^2*q*v + c^2) * ev
+    + (a*c^2*q^5*v^3 + a*c^2*q^3*v^3 + c^2*q^3*v^3) * ea
 
 theorem markovZ_pos {q : K} (hq : 0 < q) : 0 < markovZ q := by
   unfold markovZ

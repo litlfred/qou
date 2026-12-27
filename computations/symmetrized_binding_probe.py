@@ -230,7 +230,7 @@ def main() -> int:
             "must not be used to shortcut it."),
         "S_free_bosonic_4He": mp.nstr(s_free_bos_4he, 30),
     })
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates symmetrized binding probe at canonical proton-anchored q_parameter.Q_MP"})
     print(" STRUCTURAL: free & bound share the same identical-particle factor → it "
           "CANCELS in the log-ratio binding.")
     print(" ⇒ symmetrizing tr_free alone is inconsistent; the binding signal is the "

@@ -25,7 +25,6 @@ from multiprocessing import Pool
 from pathlib import Path
 
 import mpmath as mp
-mp.mp.dps = max(mp.mp.dps, 40)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2_ruled_electron"))
@@ -35,8 +34,9 @@ ga, base, kct, log, TOL, N = re_.ga, re_.base, re_.kct, re_.log, re_.TOL, re_.N
 ONE, ZERO, H, Q, y = re_.ONE, re_.ZERO, re_.H, re_.Q, re_.y
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-h = Q - 1 / Q
-A_PLUS, A_MINUS = Q * h, -h / Q          # the two photons of the factorisation
+with mp.workdps(max(70, mp.mp.dps)):
+    h = Q - 1 / Q
+    A_PLUS, A_MINUS = Q * h, -h / Q          # the two photons of the factorisation
 V = re_.V
 
 MONOMIALS = {
@@ -62,58 +62,60 @@ def elements():
 
 
 def cell(args):
-    m, atom2 = args
-    kct.proton_block = ga.vm(m)
-    kct.ELECTRON = re_.ELECTRON
-    w1, _ = kct.atom("pe", False)
-    w2, _ = kct.atom(atom2, False)
-    x = w1 + kct.shift(w2, 6)
-    prefix = {}
-    for lam in ga.two_row(N):
-        dim = kct.cols(list(lam))[1]
-        I = [[ONE if i == j else ZERO for j in range(dim)] for i in range(dim)]
-        prefix[lam] = kct.right_apply(I, x, list(lam))
-    mons = dict(MONOMIALS)
-    mons["V4.V4"] = V(4) * 2
-    mons["V5.V5"] = V(5) * 2
-    diag = {}
-    for name, word in mons.items():
-        if not word:
-            diag[name] = {lam: [prefix[lam][i][i] for i in range(len(prefix[lam]))] for lam in prefix}
-        else:
-            diag[name] = base.diag_of(word, N, prefix)
-    lc = {name: ga.level_chars(d, N, 1) for name, d in diag.items()}
-    trx = mp.fsum(y(l) * lc["1"][(N, l)] for l in ga.two_row(N))
-    rows = []
-    for name, comb in elements().items():
-        d = {lam: [mp.fsum(c * diag[mon][lam][i] for mon, c in comb.items())
-                   for i in range(len(diag["1"][lam]))] for lam in diag["1"]}
-        lce = ga.level_chars(d, N, 1)
-        tr = mp.fsum(y(l) * lce[(N, l)] for l in ga.two_row(N))
-        fails = sorted({k for (k, mu), v in lce.items() if v < -TOL})
-        rows.append({"element": name, "expansion": {k: mp.nstr(v, 25) for k, v in comb.items()},
-                     "reading3_every_level": not fails, "failing_levels": fails,
-                     "negative": [f"{k}:{mu}={mp.nstr(v, 8)}" for (k, mu), v in sorted(lce.items()) if v < -TOL][:6],
-                     "ratio": mp.nstr(tr / trx, 20),
-                     "_lc": lce})
-    # C1: one-window two-photon element vs V_s^3; C2 values for the witness comparison
-    c1 = mp.mpf(0)
-    for s in (4, 5):
-        e = next(r for r in rows if r["element"] == f"g{s}+.g{s}-")["_lc"]
-        v3 = lc[f"V{s}.V{s}.V{s}"]
-        scale = max(abs(v) for v in v3.values())
-        c1 = max(c1, max(abs(e[k] - v3[k]) for k in v3) / scale)
-    v3chars = {s: {f"{k}:{mu}": mp.nstr(v, 20) for (k, mu), v in sorted(lc[f"V{s}.V{s}.V{s}"].items())}
-               for s in (4, 5)}
-    for r in rows:
-        r["chars"] = {f"{k}:{mu}": mp.nstr(v, 20) for (k, mu), v in sorted(r.pop("_lc").items())}
-    npass = sum(r["reading3_every_level"] for r in rows)
-    log(f"done V^{m} atom2={atom2}: {npass}/{len(rows)} elements pass; C1 rel diff {mp.nstr(c1, 5)}")
-    return {"m": m, "atom2": atom2, "tr_x": mp.nstr(trx, 30), "c1_rel_diff": mp.nstr(c1, 5),
-            "v3_chars": v3chars, "rows": rows}
+    with mp.workdps(max(70, mp.mp.dps)):
+        m, atom2 = args
+        kct.proton_block = ga.vm(m)
+        kct.ELECTRON = re_.ELECTRON
+        w1, _ = kct.atom("pe", False)
+        w2, _ = kct.atom(atom2, False)
+        x = w1 + kct.shift(w2, 6)
+        prefix = base.build_prefix(x, N)
+        mons = dict(MONOMIALS)
+        mons["V4.V4"] = V(4) * 2
+        mons["V5.V5"] = V(5) * 2
+        diag = {}
+        for name, word in mons.items():
+            if not word:
+                diag[name] = base.prefix_diag(prefix)
+            else:
+                diag[name] = base.diag_of(word, N, prefix)
+        lc = {name: ga.level_chars(d, N, 1) for name, d in diag.items()}
+        trx = mp.fsum(y(l) * lc["1"][(N, l)] for l in ga.two_row(N))
+        rows = []
+        for name, comb in elements().items():
+            d = {lam: [mp.fsum(c * diag[mon][lam][i] for mon, c in comb.items())
+                       for i in range(len(diag["1"][lam]))] for lam in diag["1"]}
+            lce = ga.level_chars(d, N, 1)
+            tr = mp.fsum(y(l) * lce[(N, l)] for l in ga.two_row(N))
+            fails = sorted({k for (k, mu), v in lce.items() if v < -TOL})
+            rows.append({"element": name, "expansion": {k: mp.nstr(v, 25) for k, v in comb.items()},
+                         "reading3_every_level": not fails, "failing_levels": fails,
+                         "negative": [f"{k}:{mu}={mp.nstr(v, 8)}" for (k, mu), v in sorted(lce.items()) if v < -TOL][:6],
+                         "ratio": mp.nstr(tr / trx, 20),
+                         "_lc": lce})
+        # C1: one-window two-photon element vs V_s^3; C2 values for the witness comparison
+        c1 = mp.mpf(0)
+        for s in (4, 5):
+            e = next(r for r in rows if r["element"] == f"g{s}+.g{s}-")["_lc"]
+            v3 = lc[f"V{s}.V{s}.V{s}"]
+            scale = max(abs(v) for v in v3.values())
+            c1 = max(c1, max(abs(e[k] - v3[k]) for k in v3) / scale)
+        v3chars = {s: {f"{k}:{mu}": mp.nstr(v, 20) for (k, mu), v in sorted(lc[f"V{s}.V{s}.V{s}"].items())}
+                   for s in (4, 5)}
+        for r in rows:
+            r["chars"] = {f"{k}:{mu}": mp.nstr(v, 20) for (k, mu), v in sorted(r.pop("_lc").items())}
+        npass = sum(r["reading3_every_level"] for r in rows)
+        log(f"done V^{m} atom2={atom2}: {npass}/{len(rows)} elements pass; C1 rel diff {mp.nstr(c1, 5)}")
+        return {"m": m, "atom2": atom2, "tr_x": mp.nstr(trx, 30), "c1_rel_diff": mp.nstr(c1, 5),
+                "v3_chars": v3chars, "rows": rows}
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks = []
 
     def check(name, ok, src):
@@ -121,8 +123,7 @@ def main() -> int:
         log(f"[{'PASS' if ok else 'FAIL'}] {name} — {src}")
 
     jobs = [(m, a) for m in (3, 6) for a in ("pe", "ep")]
-    with Pool(len(jobs)) as pool:
-        res = pool.map(cell, jobs)
+    res = [cell(j) for j in jobs]
     results = {f"nucleon=V^{r['m']},atom2={r['atom2']}": r for r in res}
 
     worst = max(mp.mpf(r["c1_rel_diff"]) for r in res)

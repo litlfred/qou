@@ -33,12 +33,13 @@ from pathlib import Path
 from datetime import datetime, timezone
 import mpmath as mp
 
-from q_parameter import q_at
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 
 def main():
     DPS = 1100
-    mp.mp.dps = DPS
+    set_compute_dps(DPS)
 
     # --- substrate parameter ---------------------------------------------------
     q = q_at(DPS - 50)

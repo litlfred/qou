@@ -53,6 +53,7 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -78,8 +79,6 @@ from codata_constants import (  # noqa: E402
 )
 
 VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
-VOL_PHASE4_Z1 = mp.mpf("12.776")
-VOL_PHASE4_Z2 = mp.mpf("12.554")
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -131,10 +130,10 @@ def lambda_empirical(m_K: mp.mpf, vol_K: mp.mpf, q_0: mp.mpf) -> mp.mpf:
 LIGHT_SERIES = [
     ("p",   1, 0, M_P_MEV,    VOL_BORROMEAN_8G),
     ("n",   0, 1, m_n_derived_3input,    VOL_BORROMEAN_8G),
-    ("D",   1, 1, M_D_MEV,    VOL_PHASE4_Z1),
-    ("T",   1, 2, M_T_MEV,    VOL_PHASE4_Z1),
-    ("3He", 2, 1, M_HE3_MEV,  VOL_PHASE4_Z2),
-    ("4He", 2, 2, M_HE4_MEV,  VOL_PHASE4_Z2),
+    ("D",   1, 1, M_D_MEV,    atom_volume(1, 1)),
+    ("T",   1, 2, M_T_MEV,    atom_volume(1, 2)),
+    ("3He", 2, 1, M_HE3_MEV,  atom_volume(2, 1)),
+    ("4He", 2, 2, M_HE4_MEV,  atom_volume(2, 2)),
 ]
 
 
@@ -319,16 +318,16 @@ def main() -> int:
         # does NOT fit ³He.  Earlier name "He3_under_R5_close_to_PR1882"
         # was misleading (suggested fit, not mismatch); renamed per
         # Copilot review on PR #1883.
-        "negative_control_He3_under_R5_mismatch_24pct",
+        "negative_control_He3_under_R5_mismatch",
         computed=he3_R5_rel,
         # ³He has Z·N = 2 so R5 gives sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q
-        # ≈ 1.514, not 1.222 → expected to be off by ~24 %
-        expected="0.24",
+        # ≈ 1.514, not 0.0643 on the closure volume (bean qou-a3lh)
+        expected="22.526",
         tolerance=5e-2,
         source=(
             "³He has Z·N = 2 under R5, so the predicted residual is "
-            "sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q ≈ 1.514 vs actual 1.222 "
-            "→ +24 %.  This is an assertion that ³He doesn't satisfy "
+            "sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q ≈ 1.514 vs actual 0.0643 "
+            "on the closure volume (+24 % on the old one).  This is an assertion that ³He doesn't satisfy "
             "R5 (the categorical Schur-Weyl rule), confirming we're "
             "in the numerology regime."
         ),

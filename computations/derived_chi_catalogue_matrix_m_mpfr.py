@@ -24,7 +24,7 @@ arithmetic changes.
   the denominator quickly exceeds 50-digit precision needed for
   ppQ correctness, yet computation continues at full precision.
   Wasted work.
-- `mpmath.mpf` truncates to the precision dial (`mp.dps = 50`).
+- `mpmath.mpf` truncates to the precision dial (`50 dps`).
   Each multiply costs ~constant time regardless of expression
   history. The substrate q_0 has 50-digit precision; matching
   arithmetic precision is the right answer.
@@ -34,7 +34,7 @@ arithmetic changes.
 `mpmath.mpf` is arbitrary-precision binary floating point — the
 "controlled precision" the AGENTS.md precision discipline
 explicitly approves. NOT f64. The mpmath backend defaults to
-`mp.dps = 50` (matches Q_50_DIGIT_STR); higher precision (e.g.
+`50 dps` (matches Q_50_DIGIT_STR); higher precision (e.g.
 `dps = 65`) is a config parameter.
 
 ## Δ_λ-gate
@@ -54,6 +54,7 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 
 import mpmath  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 
 # `pyhecke_native` (the PyO3 wheel) is only needed by the Rust
 # reference path `chi_rust_at_q_mpf`/`main`. The (μ_p, μ_n) math and
@@ -534,7 +535,7 @@ def chi_rust_at_q_mpf_batch(
 
 
 def main(dps: int = 50) -> int:
-    mpmath.mp.dps = dps
+    set_compute_dps(dps)
 
     wb = WitnessBuilder(
         "derived-chi-catalogue-matrix-m-mpfr",
@@ -551,7 +552,7 @@ def main(dps: int = 50) -> int:
 
     print("=" * 78)
     print(f" mpmath/mpfr backend vs Rust chi_q_via_gp")
-    print(f"  precision: mp.dps = {dps}")
+    print(f"  precision: dps = {dps}")
     print("=" * 78)
 
     from q_parameter import Q_50_DIGIT_STR
@@ -706,7 +707,7 @@ def validate_mu_n_blocks(dps: int = 50) -> int:
     correctness gate for wiring the q-Young symmetrizers into the mpfr
     backend (audit §4 step 2).
     """
-    mpmath.mp.dps = dps
+    set_compute_dps(dps)
     wb = WitnessBuilder(
         "derived-chi-catalogue-matrix-m-mu-n-mpfr",
         engine="python",
@@ -730,7 +731,7 @@ def validate_mu_n_blocks(dps: int = 50) -> int:
 
     print("=" * 78)
     print(" Phase 1.3 — two-level (μ_p, μ_n) vs one-level μ_p mpfr χ")
-    print(f"  precision: mp.dps = {dps}    q_0 = {mpmath.nstr(q_mpf, 22)}")
+    print(f"  precision: dps = {dps}    q_0 = {mpmath.nstr(q_mpf, 22)}")
     print("=" * 78)
 
     isotopes = [

@@ -36,7 +36,7 @@ where `y_λ = tr_M(π_λ) / f^λ` is the *central coefficient*, and
 
 - [thm:wedderburn-mass-formula]
 - [prop:y-lambda-recipe-from-partition]
-- Mathas (1999), Theorem 3.43.
+- Mathas (1999), Corollary 3.40.
 -/
 
 namespace QOU.Hecke
@@ -173,7 +173,7 @@ class WedderburnDecomp
   /-- **Resolution of identity (completeness).** The central idempotents
   sum to `1`: `Σ_{λ ∈ all_parts} π_λ = 1`.  This is the machine-checked
   "we account for everything" — by Wedderburn–Artin the partitions of `n`
-  index ALL irreducibles (Mathas 1999 §3.43), so the blocks exhaust the
+  index ALL irreducibles (Mathas 1999 Cor. 3.40), so the blocks exhaust the
   algebra with no residue.  `trace_exhaustive` below is the *derived*
   unweighted decomposition that rests on this partition of unity; the `y_λ`
   enter one level down, through `block_scaling`. -/
@@ -363,7 +363,7 @@ elements in *distinct* simple blocks vanishes:
 theorem frobPairing_block_orthogonal (lam mu : Partition n) (h : lam ≠ mu)
     (a b : A) :
     frobPairing n q (a * WD.pi_lambda lam) (b * WD.pi_lambda mu) = (0 : R) := by
-  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) §3.43.
+  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) Cor. 3.40.
   unfold frobPairing
   rw [pi_mul_shift, pi_mul_pi, if_neg h, mul_zero, map_zero]
 
@@ -377,7 +377,7 @@ theorem frobPairing_block_decomp (a b : A) :
     frobPairing n q a b
       = WD.all_parts.sum (fun lam =>
           frobPairing n q (a * WD.pi_lambda lam) (b * WD.pi_lambda lam)) := by
-  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) §3.43.
+  -- Ref: [leitner2026] def:frobenius-hopf-aether; Mathas (1999) Cor. 3.40.
   unfold frobPairing
   have h : ∀ lam : Partition n,
       (a * WD.pi_lambda lam) * (b * WD.pi_lambda lam)

@@ -1,0 +1,215 @@
+{
+ "electron s0 s1 s0 | W (k=4)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**3*z + h**2 + 2*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "electron s0 s1 s0 | Z (k=6)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**5*z + h**4 + 4*h**3*z + 3*h**2 + 3*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "electron s0 s1 s0 | H (k=8)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**7*z + h**6 + 6*h**5*z + 5*h**4 + 10*h**3*z + 6*h**2 + 4*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "photon V = s0 s1^-1 | W (k=4)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**3*z + h**2 + 2*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "photon V = s0 s1^-1 | Z (k=6)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**5*z + h**4 + 4*h**3*z + 3*h**2 + 3*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "photon V = s0 s1^-1 | H (k=8)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**7*z + h**6 + 6*h**5*z + 5*h**4 + 10*h**3*z + 6*h**2 + 4*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    2
+   ],
+   [
+    3
+   ]
+  ]
+ },
+ "bare strand | W (k=4)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**3*z + h**2 + 2*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "bare strand | Z (k=6)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**5*z + h**4 + 4*h**3*z + 3*h**2 + 3*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "bare strand | H (k=8)": {
+  "T1_diagonal_scalar": true,
+  "tau_k": "h**7*z + h**6 + 6*h**5*z + 5*h**4 + 10*h**3*z + 6*h**2 + 4*h*z + 1",
+  "T2_matches_prediction": true,
+  "T2_classes": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "f_classes": [
+   [
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "J2 = s1 s0^2 s1": {
+  "expansion": {
+   "(0, 1, 2)": "1",
+   "(0, 2, 1)": "h",
+   "(2, 1, 0)": "h"
+  },
+  "equals_1_plus_h_s1_plus_s1s0s1": true
+ },
+ "E_2(J2)": {
+  "(0, 1)": "2*h*z + 1",
+  "(1, 0)": "h**2*z"
+ },
+ "P-A3 electron s0 s1 s0: T2 class set independent of k": true,
+ "P-A3 photon V = s0 s1^-1: T2 class set independent of k": true,
+ "P-A3 bare strand: T2 class set independent of k": true
+}

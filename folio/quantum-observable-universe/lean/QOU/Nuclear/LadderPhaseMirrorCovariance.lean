@@ -175,10 +175,19 @@ theorem zD_sub_bar_eq_h (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
   have hdi : q⁻¹ ^ 2 + 1 ≠ 0 := by
     intro hc
     apply hd
-    have hx : (q⁻¹ ^ 2 + 1) * q ^ 2 = q ^ 2 + 1 := by field_simp; ring
+    have hx : (q⁻¹ ^ 2 + 1) * q ^ 2 = q ^ 2 + 1 := by
+      linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
     rw [← hx, hc, zero_mul]
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eq0 := mul_inv_cancel₀ hq
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination (q^3*q⁻¹^3*(q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ + q^3*(q ^ 2
+      + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ - q^3*(q ^ 2 + 1)⁻¹ + q + q⁻¹^3*(q⁻¹ ^ 2
+      + 1)⁻¹ - q⁻¹)) * (mul_inv_cancel₀ hd') + (-q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q^2 + 1)*(q^3*(q ^ 2
+      + 1)⁻¹ - q + q⁻¹)) * (mul_inv_cancel₀ hdi) + (-q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^3*(q ^ 2
+      + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q⁻¹ ^ 2 + 1)⁻¹
+      + q^3*q⁻¹^2 - q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*(q⁻¹ ^ 2 + 1)⁻¹ - q^2*q⁻¹^3 + q^2*q⁻¹
+      + q*q⁻¹^4*(q⁻¹ ^ 2 + 1)⁻¹ - q*q⁻¹^2 + q + q⁻¹^3*(q⁻¹ ^ 2 + 1)⁻¹ - q⁻¹) * eq0
 
 /-- **The D-frame phase bar-anomaly is exactly `h²`** (for the doubled phase;
     equivalently `bar(alpha_D) + alpha_D = h²/2`). Immediate from §1 and

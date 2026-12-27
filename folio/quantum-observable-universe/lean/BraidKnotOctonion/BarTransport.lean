@@ -16,7 +16,7 @@
   relation at `q⁻¹` from one at `q`. This covers the most common case:
   recurrence relations with q-rational coefficients.
 
-  Pre-archimedean: generic `Field K`. No analysis, no ordering.
+  Pre-archimedean: generic `CommRing K`, `q` a unit. No analysis, no ordering.
 
   -- Ref: [leitner2026] braids-and-knots, bar-involution transport
 -/
@@ -28,7 +28,7 @@ namespace QOU.BraidKnot.BarTransport
 open Finset
 open QOU.BraidKnot.AJFigureEight
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-! ### §1  Bar-symmetric tower transport (the amphichiral case) -/
 
@@ -36,12 +36,12 @@ variable {K : Type*} [Field K]
     bar-symmetric at `q` if its values at `q` and `q⁻¹` coincide pointwise.
     This holds for amphichiral knots (like `4₁`) where the colored Jones
     polynomial is invariant under `q ↦ q⁻¹`. -/
-def IsBarSymmetric (J : K → ℕ → K) (q : K) : Prop :=
-  ∀ n, J q n = J q⁻¹ n
+def IsBarSymmetric (J : K → ℕ → K) (q : Kˣ) : Prop :=
+  ∀ n, J q n = J ↑q⁻¹ n
 
 /-- Bar symmetry gives function-level equality. -/
-theorem IsBarSymmetric.eq_fun {J : K → ℕ → K} {q : K}
-    (hsym : IsBarSymmetric J q) : J q = J q⁻¹ :=
+theorem IsBarSymmetric.eq_fun {J : K → ℕ → K} {q : Kˣ}
+    (hsym : IsBarSymmetric J q) : J q = J ↑q⁻¹ :=
   _root_.funext hsym
 
 /-- **Annihilation transports for symmetric towers.** If `op` annihilates
@@ -50,10 +50,10 @@ theorem IsBarSymmetric.eq_fun {J : K → ℕ → K} {q : K}
     substitutes `J q = J q⁻¹` as functions. -/
 theorem annihilates_bar_of_symmetric
     (op : QDifferenceOperator K)
-    (J : K → ℕ → K) (q : K)
+    (J : K → ℕ → K) (q : Kˣ)
     (hsym : IsBarSymmetric J q)
-    (h : Annihilates op q⁻¹ (J q⁻¹)) :
-    Annihilates op q⁻¹ (J q) := by
+    (h : Annihilates op ↑q⁻¹ (J ↑q⁻¹)) :
+    Annihilates op ↑q⁻¹ (J q) := by
   rw [IsBarSymmetric.eq_fun hsym]
   exact h
 
@@ -62,10 +62,10 @@ theorem annihilates_bar_of_symmetric
     q-holonomic at `q⁻¹` and `J` is bar-symmetric at `q`, then `J(q, ·)` is
     also q-holonomic at `q⁻¹`. Generalizes `coloredJones41_qholonomic_bar`. -/
 theorem of_bar_symmetric
-    {J : K → ℕ → K} {q : K}
+    {J : K → ℕ → K} {q : Kˣ}
     (hsym : IsBarSymmetric J q)
-    (hJ : IsQHolonomic q⁻¹ (J q⁻¹)) :
-    IsQHolonomic q⁻¹ (J q) := by
+    (hJ : IsQHolonomic (↑q⁻¹ : K) (J ↑q⁻¹)) :
+    IsQHolonomic (↑q⁻¹ : K) (J q) := by
   obtain ⟨op, hnt, hann⟩ := hJ
   exact ⟨op, hnt, annihilates_bar_of_symmetric op J q hsym hann⟩
 
@@ -79,7 +79,7 @@ theorem of_bar_symmetric
     `q` alone, not on the lattice variable `m`. The `Annihilates` relation
     for such an operator uses `q^N` in the m-slot, but since the coefficients
     ignore m, the annihilation condition simplifies. -/
-structure MFreeQDiffOp (K : Type*) [Field K] where
+structure MFreeQDiffOp (K : Type*) [CommRing K] where
   /-- The order (shift-degree) of the operator. -/
   order : ℕ
   /-- Coefficient of the `j`-th shift, depending only on `q`. -/
@@ -103,11 +103,12 @@ theorem MFreeQDiffOp.annihilates_iff (op : MFreeQDiffOp K) (q : K) (J : ℕ → 
     MFreeAnnihilates op q J ↔ Annihilates op.toOp q J := by
   simp only [MFreeAnnihilates, Annihilates, MFreeQDiffOp.toOp]
 
-/-- The bar involution of an m-free operator: replace `q` by `q⁻¹`. -/
-def MFreeQDiffOp.bar (op : MFreeQDiffOp K) : MFreeQDiffOp K where
+/-- The bar involution of an m-free operator: replace `q` by `q⁻¹` (`Ring.inverse`, the
+inverse of a unit). -/
+noncomputable def MFreeQDiffOp.bar (op : MFreeQDiffOp K) : MFreeQDiffOp K where
   order := op.order
-  coeff j q := op.coeff j q⁻¹
-  rhs q := op.rhs q⁻¹
+  coeff j q := op.coeff j (Ring.inverse q)
+  rhs q := op.rhs (Ring.inverse q)
 
 /-- **m-free bar duality.** If an m-free operator annihilates `J` at `q`, then
     its bar annihilates `J` at `q⁻¹`. This is the clean algebraic bar
@@ -117,31 +118,31 @@ def MFreeQDiffOp.bar (op : MFreeQDiffOp K) : MFreeQDiffOp K where
     Tower values `J(N+j)` don't change, this is the barred operator acting
     on the SAME tower. Sorry-free. -/
 theorem MFreeQDiffOp.bar_annihilates_of_annihilates
-    (op : MFreeQDiffOp K) (q : K) (J : ℕ → K)
+    (op : MFreeQDiffOp K) (q : Kˣ) (J : ℕ → K)
     (h : MFreeAnnihilates op q J) :
-    MFreeAnnihilates op.bar q⁻¹ J := by
+    MFreeAnnihilates op.bar ↑q⁻¹ J := by
   intro N
   -- op.bar.coeff j q⁻¹ = op.coeff j (q⁻¹)⁻¹ = op.coeff j q
   -- op.bar.rhs q⁻¹ = op.rhs (q⁻¹)⁻¹ = op.rhs q
-  simp only [MFreeQDiffOp.bar, inv_inv]
+  simp only [MFreeQDiffOp.bar, Ring.inverse_unit, inv_inv]
   exact h N
 
 /-- **m-free q-holonomicity transports across bar.** If `J` is q-holonomic at
     `q` (via an m-free operator), then `J` is q-holonomic at `q⁻¹`. Sorry-free.
     This is the general bar-transport lemma for the common case. -/
 theorem IsQHolonomic_bar_of_mfree
-    {q : K}
+    {q : Kˣ}
     {J : ℕ → K}
     (op : MFreeQDiffOp K)
     (hnt : ∃ m : K, op.toOp.coeff op.order q m ≠ 0)
     (hann : MFreeAnnihilates op q J) :
-    IsQHolonomic q⁻¹ J := by
-  refine ⟨op.bar.toOp, ?_, (op.bar.annihilates_iff q⁻¹ J).mp
+    IsQHolonomic (↑q⁻¹ : K) J := by
+  refine ⟨op.bar.toOp, ?_, (op.bar.annihilates_iff _ J).mp
     (op.bar_annihilates_of_annihilates q J hann)⟩
   -- Nontriviality: op.bar.toOp at q⁻¹ evaluates coeff at (q⁻¹)⁻¹ = q
   obtain ⟨m, hm⟩ := hnt
   refine ⟨m, ?_⟩
-  simp only [MFreeQDiffOp.bar, MFreeQDiffOp.toOp, inv_inv]
+  simp only [MFreeQDiffOp.bar, MFreeQDiffOp.toOp, Ring.inverse_unit, inv_inv]
   exact hm
 
 /-! ### §3  The specialization tower: q ↦ 1 and IsQHolonomic ↦ IsHolonomic

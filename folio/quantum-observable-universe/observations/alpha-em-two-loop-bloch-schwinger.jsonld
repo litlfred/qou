@@ -19,7 +19,7 @@
     "bloch-group",
     "key-result"
   ],
-  "leanRef": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+  "leanRef": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
   "text": "alpha-em-two-loop-bloch-schwinger.md",
   "provenance": "authored"
 }

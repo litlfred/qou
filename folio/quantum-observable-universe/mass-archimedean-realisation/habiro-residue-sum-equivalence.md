@@ -36,7 +36,7 @@ decomposition into entire, origin-polar and cyclotomic parts on the residue-sum 
 
 **Numerical cross-validation.** Under the level-$2$ Wenzl Markov parameter
 $z_0 = q_0^3 / (q_0^2 + 1)$ evaluated at the calibrated
-:refterm[aether parameter]{#aether-parameter} $q_0$ ($u_0 = q_0^{1/2}$),
+:refterm[aether deformation parameter]{#aether-parameter} $q_0$ ($u_0 = q_0^{1/2}$),
 three independent evaluations of $\mathrm{tr}_M(T_w, q_0)$ --- the Habiro
 cyclotomic series, the exact $\mathbb{Q}(u)$ Mittag-Leffler polar residue
 decomposition, and the direct Hoefsmit seminormal matrix trace --- agree

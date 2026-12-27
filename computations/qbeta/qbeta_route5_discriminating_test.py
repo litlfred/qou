@@ -330,8 +330,9 @@ def main() -> int:
         "tier 2 (D5 non-circular, D6 fewer than 9 free parameters), which are "
         "checks on the DEFINITION and are read, not run.")
     w.set_content_block("prop:q-beta-cos-resummation")
+    import mpmath as mp  # noqa: E402
     w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_parameter("q0_value", str(q_at()))
+    w.add_parameter("q0_value", mp.nstr(q_at(85), 85))
     w.add_parameter("convention", "D (canonical, owner ruling 2026-08-15)")
     w.add_parameter("nf_builder", "single-wrap (owner ruling 2026-08-30)")
     w.add_data("assertions_passed", npass)

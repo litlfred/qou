@@ -66,8 +66,7 @@ if str(_HERE) not in sys.path:
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(set_compute_dps(), 80))
 
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,

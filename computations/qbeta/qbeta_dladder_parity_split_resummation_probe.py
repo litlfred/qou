@@ -39,29 +39,197 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from fractions import Fraction  # noqa: E402
+from math import comb  # noqa: E402
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+from q_parameter import Q_MP  # noqa: E402
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 
 ORD = 63
-core.ORD = ORD
-sys.argv = [sys.argv[0], str(ORD)]
-import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
+WORK_DPS = 60
 
-mp.mp.dps = 60
+_F0 = Fraction(0)
+_F1 = Fraction(1)
+_Q3_ZERO = (_F0, _F0)
+_Q3_ONE = (_F1, _F0)
+
+
+def _q3_add(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def _q3_sub(x, y):
+    return (x[0] - y[0], x[1] - y[1])
+
+
+def _q3_mul(x, y):
+    return (x[0] * y[0] + 3 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def _q3_scale(c, x):
+    return (c * x[0], c * x[1])
+
+
+def _q3_inv(x):
+    den = x[0] * x[0] - 3 * x[1] * x[1]
+    return (x[0] / den, -x[1] / den)
+
+
+def _q3_div(x, y):
+    return _q3_mul(x, _q3_inv(y))
+
+
+def _ser_add(a, b):
+    return [_q3_add(x, y) for x, y in zip(a, b)]
+
+
+def _ser_mul(a, b, order):
+    out = [_Q3_ZERO] * (order + 1)
+    for i, ai in enumerate(a):
+        if ai == _Q3_ZERO:
+            continue
+        for j in range(order + 1 - i):
+            bj = b[j]
+            if bj == _Q3_ZERO:
+                continue
+            out[i + j] = _q3_add(out[i + j], _q3_mul(ai, bj))
+    return out
+
+
+def _ser_scale_q3(c, a):
+    return [_q3_mul(c, x) for x in a]
+
+
+def _ser_scale_rat(c, a):
+    return [_q3_scale(c, x) for x in a]
+
+
+def _ser_inv(a, order):
+    inv0 = _q3_inv(a[0])
+    out = [_Q3_ZERO] * (order + 1)
+    out[0] = inv0
+    for n in range(1, order + 1):
+        acc = _Q3_ZERO
+        for k in range(1, n + 1):
+            ak = a[k]
+            if ak != _Q3_ZERO:
+                acc = _q3_add(acc, _q3_mul(ak, out[n - k]))
+        out[n] = _q3_mul((-inv0[0], -inv0[1]), acc)
+    return out
+
+
+def _ser_sqrt(a, c0, order):
+    out = [_Q3_ZERO] * (order + 1)
+    out[0] = c0
+    inv2c0 = _q3_inv(_q3_scale(Fraction(2), c0))
+    for n in range(1, order + 1):
+        acc = _Q3_ZERO
+        for k in range(1, n):
+            if out[k] != _Q3_ZERO and out[n - k] != _Q3_ZERO:
+                acc = _q3_add(acc, _q3_mul(out[k], out[n - k]))
+        out[n] = _q3_mul(_q3_sub(a[n], acc), inv2c0)
+    return out
+
+
+def _ser_cos0(alpha, order):
+    out = [_Q3_ZERO] * (order + 1)
+    out[0] = _Q3_ONE
+    a2 = _ser_mul(alpha, alpha, order)
+    term = [_Q3_ZERO] * (order + 1)
+    term[0] = _Q3_ONE
+    fact = 1
+    sgn = 1
+    for m in range(1, order // 2 + 1):
+        term = _ser_mul(term, a2, order)
+        fact *= (2 * m - 1) * (2 * m)
+        sgn = -sgn
+        coeff = Fraction(sgn, fact)
+        for i in range(order + 1):
+            if term[i] != _Q3_ZERO:
+                out[i] = _q3_add(out[i], _q3_scale(coeff, term[i]))
+    return out
+
+
+def _ser_log1(R, order):
+    r_deriv = [_q3_scale(Fraction(n + 1), R[n + 1]) for n in range(order)] + [_Q3_ZERO]
+    q_ser = _ser_mul(r_deriv, _ser_inv(R, order), order)
+    out = [_Q3_ZERO] * (order + 1)
+    for n in range(1, order + 1):
+        out[n] = _q3_scale(Fraction(1, n), q_ser[n - 1])
+    return out
+
+
+def _rat_series_q(expr, order):
+    s_sym = sp.Symbol("s")
+    num, den = sp.fraction(sp.together(expr.subs(core.q, 1 + s_sym)))
+    p_num = sp.Poly(sp.expand(num), s_sym, domain="QQ")
+    p_den = sp.Poly(sp.expand(den), s_sym, domain="QQ")
+    a = [_Q3_ZERO] * (order + 1)
+    b = [_Q3_ZERO] * (order + 1)
+    for (deg,), c in p_num.terms():
+        if deg <= order:
+            a[deg] = (Fraction(int(c.p), int(c.q)), _F0)
+    for (deg,), c in p_den.terms():
+        if deg <= order:
+            b[deg] = (Fraction(int(c.p), int(c.q)), _F0)
+    return _ser_mul(a, _ser_inv(b, order), order)
 
 
 def d_coeffs():
-    dk, KMAX, _vt, _ok = dlad.build_d_ladder()
+    """Exact Q(sqrt(3))[[s]] D-ladder coefficients d_k through KMAX = (ORD - 1) // 2."""
+    order = ORD
+    q_sym = core.q
+    dnet = sp.cancel(core.load_net_symbolic("neutron") - core.load_net_symbolic("proton"))
+    dnet_reg = sp.cancel(dnet / (q_sym - 1))
+    sgn = int(mp.sign(sp.lambdify(q_sym, dnet, "mpmath")(Q_MP)))
+    Qb = _rat_series_q(sp.Integer(sgn) * dnet_reg / q_sym, order)
+    QA = _rat_series_q((2 * q_sym + 1 - q_sym**2) * (q_sym + 1) / (2 * q_sym**3), order)
+    hbar2 = _rat_series_q(((q_sym - 1) / q_sym) ** 2, order)
+    b_ser = _ser_mul(
+        _ser_sqrt(_rat_series_q(q_sym**4 + q_sym**2 + 1, order), (_F0, _F1), order),
+        _ser_inv(_rat_series_q(q_sym**2 + 1, order), order),
+        order,
+    )
+    u_ser = _ser_mul(_rat_series_q(q_sym, order), _ser_mul(b_ser, hbar2, order), order)
+    sqrt_q = _ser_sqrt(_rat_series_q(q_sym, order), _Q3_ONE, order)
+    z_ser = _ser_mul(sqrt_q, _ser_inv(_rat_series_q(q_sym + 1, order), order), order)
+    h_ser = _rat_series_q(q_sym - 1 / q_sym, order)
+    zm1 = list(z_ser)
+    zm1[0] = _q3_sub(zm1[0], _Q3_ONE)
+    alpha = _ser_add(
+        _ser_scale_rat(Fraction(1, 2), _ser_mul(zm1, h_ser, order)),
+        _ser_scale_rat(Fraction(-1, 2), u_ser),
+    )
+    R = _ser_mul(Qb, _ser_inv(_ser_mul(QA, _ser_cos0(alpha, order), order), order), order)
+    logR = _ser_log1(R, order)
+    comp = [_Q3_ZERO] * (order + 1)
+    comp[0] = logR[0]
+    for n in range(1, order + 1):
+        acc = _Q3_ZERO
+        for k in range(1, n + 1):
+            if logR[k] != _Q3_ZERO:
+                acc = _q3_add(acc, _q3_scale(Fraction(comb(n - 1, k - 1)), logR[k]))
+        comp[n] = acc if (n % 2 == 0) else (-acc[0], -acc[1])
+    O_ser = [_q3_scale(Fraction(1, 2), _q3_sub(x, y)) for x, y in zip(logR, comp)]
+    vb = next(i for i, v in enumerate(h_ser) if v != _Q3_ZERO)
+    valid_top = order - vb
+    G_quo = _ser_mul(O_ser[vb:], _ser_inv(h_ser[vb:], valid_top), valid_top)
+    G = G_quo + [_Q3_ZERO] * vb
+    KMAX = valid_top // 2
+    upow = [None, list(u_ser)]
+    for k in range(2, KMAX + 1):
+        upow.append(_ser_mul(upow[k - 1], u_ser, order))
     s3 = mp.sqrt(3)
     d = [mp.mpf(0)]
+    model = [_Q3_ZERO] * (order + 1)
     for k in range(1, KMAX + 1):
-        e = sp.expand(dk[k])
-        bb = sp.Rational(sp.nsimplify(e.coeff(sp.sqrt(3), 1)))
-        aa = sp.Rational(sp.nsimplify(e - bb * sp.sqrt(3)))
-        d.append(mp.mpf(int(aa.p)) / int(aa.q) + (mp.mpf(int(bb.p)) / int(bb.q)) * s3)
+        ek = _q3_div(_q3_sub(G[2 * k], model[2 * k]), upow[k][2 * k])
+        model = _ser_add(model, _ser_scale_q3(ek, upow[k]))
+        aa, bb = ek
+        d.append(mp.mpf(aa.numerator) / aa.denominator + (mp.mpf(bb.numerator) / bb.denominator) * s3)
     return d, KMAX
 
 
@@ -103,6 +271,11 @@ def s_star_stability(sub):
 
 
 def main():
+    with mp.workdps(max(WORK_DPS, mp.mp.dps)):
+        return _run_main()
+
+
+def _run_main():
     print(f"building exact D-ladder (ORD={ORD}) ...", flush=True)
     d, KMAX = d_coeffs()
     print(f"  KMAX = {KMAX}", flush=True)
@@ -188,7 +361,10 @@ def main():
     wb.add_data("odd_clean_even_drifts", odd_clean_even_drifts)
     wb.add_data("interleave_hypothesis_confirmed", both_confirmed)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates D-ladder parity-split resummation at canonical proton anchor q_parameter.Q_MP",
+    })
     return 0
 
 

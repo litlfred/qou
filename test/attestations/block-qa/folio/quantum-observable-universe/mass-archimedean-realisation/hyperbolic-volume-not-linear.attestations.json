@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-volume-not-linear",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/hyperbolic-volume-not-linear"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "beaeaa051003",
+          "ts": "3d2fe140b2d6",
+          "lean": "4fb15a789109"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c01331b984a5699f98f4e1cd5d2494e6badf6820",
+        "severity": "info",
+        "evidence": "Both directions, the base ring and the module of values compared with lean.ref (volume_linear_iff; Hecke m is on m + 1 strands); the factor v3 is part of the map from the reals to the module; proof steps compared with closed_three_eq_zero and braidVol_two_strands",
+        "notes": "Read by the session that wrote the block and the Lean proof, not by an independent reviewer."
+      }
+    ]
+  }
+}

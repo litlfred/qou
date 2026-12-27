@@ -28,8 +28,20 @@ set_compute_dps(DPS)
 def run():
     q0 = q_at(DPS)
     qs = {"q0": q0, "q=1.5": mp.mpf(3) / 2, "q=2": mp.mpf(2), "q=0.8": mp.mpf(4) / 5}
-    out = {"preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
-           "q0": mp.nstr(q0, 30), "rows": []}
+    out = {
+        "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P11",
+        "q0": mp.nstr(q0, 30),
+        "comparison_boundary_experimental": {
+            "provenance_note": (
+                "Pure algebraic Hecke bar-involution test on the seminormal (3,1) module; "
+                "experimental leptonic CP benchmarks from NuFIT 6.0 and PDG 2024 recorded strictly "
+                "for comparison context and NEVER used inside the algebraic computation."
+            ),
+            "NuFIT60_delta_CP_NO_deg": "177 (+19 / -20) deg (NuFIT 6.0, IC24 w/ SK-atm)",
+            "PDG2024_J_CP_max": "0.0332 +/- 0.0008 (PDG 2024 PMNS Jarlskog upper scale)",
+        },
+        "rows": [],
+    }
     for name, q in qs.items():
         h = q - 1 / q
         for i in (1, 2, 3):

@@ -1,14 +1,14 @@
 import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Basis
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.Regular.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-!
 # Frobenius–Schur Block Norm Action and Expectation Framing Cancellation
 
-Over an arbitrary commutative ring `R` and field `K` (§7c generic base-ring discipline,
+Over an arbitrary commutative ring `R` (§7c generic base-ring discipline,
 no `ℝ`), this module proves two foundational results connecting Geck–Pfeiffer's Schur-element
 Frobenius structure on matrix blocks to normalized quantum-state expectation values:
 
@@ -21,10 +21,11 @@ Frobenius structure on matrix blocks to normalized quantum-state expectation val
    scalar multiplication by `c_λ * card(n)` (`schurWeightedNorm_one_eq_schur_mul_dim`),
    vanishing when `c_λ = 0` or `char(R) ∣ card(n)`.
 2. **Expectation Framing Cancellation (`expectation_framing_invariant`):** Rescaling a
-   linear trace `τ ↦ τ_u = u • τ` by a nonzero framing unit `u` (such as `u = q₀^{±3}`)
+   linear trace `τ ↦ τ_u = u • τ` by a framing factor `u` that is not a zero divisor (such as `u = q₀^{±3}`)
    scales unconditioned traces `τ_u(e * x) = u * τ(e * x)` (`framedTrace_ne_of_ne_one`),
    while leaving every conditioned Rayleigh–Schrödinger / Hellmann–Feynman expectation
-   `τ_u(e * x) / τ_u(e) = τ(e * x) / τ(e)` **strictly invariant** (`expectation_qPower_framing_invariant`).
+   `τ(e * x) / τ(e)` **strictly invariant** (`expectation_qPower_framing_invariant`); the expectation `w` is given
+   by `w * τ(e) = τ(e * x)`, without division.
 
 References: Meinolf Geck & Götz Pfeiffer (2000) §7.2; Donald G. Higman (1955), Canad. J. Math. 7, 490–508.
 -- Ref: [manuscript]
@@ -255,42 +256,48 @@ theorem framedTrace_cross_invariant {R A : Type*} [CommRing R] [Ring A] [Algebra
   simp only [framedTrace_apply]
   ring
 
-/-- Normalized quantum-state expectation `⟨x⟩_e = τ(e * x) / τ(e)` conditioned on an
-idempotent `e ∈ A` over a field `K`. -/
-def stateExpectation {K A : Type*} [Field K] [Ring A] [Algebra K A]
-    (τ : A →ₗ[K] K) (e x : A) : K :=
-  τ (e * x) / τ e
+/-- `w` is the normalized quantum-state expectation of `x` conditioned on `e`: `w * τ(e) = τ(e * x)`, which is
+`w = τ(e * x) / τ(e)` without the denominator. -/
+def IsStateExpectation {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (τ : A →ₗ[R] R) (e x : A) (w : R) : Prop :=
+  w * τ e = τ (e * x)
 
-/-- **Expectation Framing Cancellation Theorem:** For any nonzero framing factor `u ≠ 0`
-over a field `K`, the conditioned state expectation `⟨x⟩_e = τ(e * x) / τ(e)` is strictly
-invariant under `τ ↦ τ_u = u • τ`:
-`τ_u(e * x) / τ_u(e) = τ(e * x) / τ(e)`. -/
-theorem expectation_framing_invariant {K A : Type*} [Field K] [Ring A] [Algebra K A]
-    (τ : A →ₗ[K] K) {u : K} (hu : u ≠ 0) (e x : A) :
-    stateExpectation (framedTrace τ u) e x = stateExpectation τ e x := by
-  simp only [stateExpectation, framedTrace_apply]
-  exact mul_div_mul_left (τ (e * x)) (τ e) hu
+/-- When `τ(e)` is a unit, there is exactly one expectation of `x` conditioned on `e`. -/
+theorem existsUnique_isStateExpectation {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (τ : A →ₗ[R] R) {e : A} (he : IsUnit (τ e)) (x : A) : ∃! w, IsStateExpectation τ e x w := by
+  obtain ⟨c, hc⟩ := he.exists_right_inv
+  refine ⟨τ (e * x) * c, ?_, fun w hw => ?_⟩
+  · unfold IsStateExpectation
+    linear_combination τ (e * x) * hc
+  · unfold IsStateExpectation at hw
+    linear_combination c * hw - w * hc
 
-/-- Joint normalization and framing invariance on a genuine idempotent `e * e = e` with
-nonzero quantum dimension `τ(e) ≠ 0`: the framed state remains normalized (`⟨e⟩_e = 1`)
-and preserves all observable expectations (`⟨x⟩_{e, u} = ⟨x⟩_e`). -/
+/-- **Expectation Framing Cancellation Theorem:** for a framing factor `u` that is not a zero divisor (over a field:
+`u ≠ 0`), the expectations conditioned on `e` for `τ_u = u • τ` are exactly those for `τ`, over every commutative
+ring. -/
+theorem expectation_framing_invariant {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (τ : A →ₗ[R] R) {u : R} (hu : IsLeftRegular u) (e x : A) (w : R) :
+    IsStateExpectation (framedTrace τ u) e x w ↔ IsStateExpectation τ e x w := by
+  unfold IsStateExpectation
+  rw [framedTrace_apply, framedTrace_apply, mul_left_comm]
+  exact hu.eq_iff
+
+/-- Joint normalization and framing invariance on a genuine idempotent `e * e = e`: the framed state is normalized
+(`⟨e⟩_e = 1`) and preserves all observable expectations (`⟨x⟩_{e, u} = ⟨x⟩_e`). -/
 theorem stateExpectation_idempotent_normalized_and_invariant
-    {K A : Type*} [Field K] [Ring A] [Algebra K A]
-    (τ : A →ₗ[K] K) {u : K} {e : A} (hu : u ≠ 0) (he_idem : e * e = e) (he_nz : τ e ≠ 0)
-    (x : A) :
-    stateExpectation (framedTrace τ u) e e = 1 ∧
-      stateExpectation (framedTrace τ u) e x = stateExpectation τ e x := by
-  refine ⟨?_, expectation_framing_invariant τ hu e x⟩
-  rw [expectation_framing_invariant τ hu e e, stateExpectation, he_idem]
-  exact div_self he_nz
+    {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (τ : A →ₗ[R] R) {u : R} {e : A} (hu : IsLeftRegular u) (he_idem : e * e = e) (x : A) :
+    IsStateExpectation (framedTrace τ u) e e 1 ∧
+      ∀ w, IsStateExpectation (framedTrace τ u) e x w ↔ IsStateExpectation τ e x w :=
+  ⟨by rw [IsStateExpectation, he_idem, one_mul], expectation_framing_invariant τ hu e x⟩
 
 /-- **Integer `q₀^m` Writhe Framing Cancellation (`m = ±3` Case A Corollary):**
-For every unit `q₀ : Kˣ` and every integer framing power `m : ℤ` (in particular `m = 3`
+For every unit `q₀ : Rˣ` and every integer framing power `m : ℤ` (in particular `m = 3`
 and `m = -3`), rescaling `τ` by `q₀^m` cancels identically out of `⟨x⟩_e`. -/
-theorem expectation_qPower_framing_invariant {K A : Type*} [Field K] [Ring A] [Algebra K A]
-    (τ : A →ₗ[K] K) (q₀ : Kˣ) (m : ℤ) (e x : A) :
-    stateExpectation (framedTrace τ ((q₀ ^ m : Kˣ) : K)) e x = stateExpectation τ e x :=
-  expectation_framing_invariant τ (Units.ne_zero (q₀ ^ m)) e x
+theorem expectation_qPower_framing_invariant {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (τ : A →ₗ[R] R) (q₀ : Rˣ) (m : ℤ) (e x : A) (w : R) :
+    IsStateExpectation (framedTrace τ ((q₀ ^ m : Rˣ) : R)) e x w ↔ IsStateExpectation τ e x w :=
+  expectation_framing_invariant τ (q₀ ^ m).isUnit.isRegular.left e x w
 
 end FramingCancellation
 

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kimura2003",
+  "type": "article-journal",
+  "title": "Classification of automorphism groups, up to topological equivalence, of compact Riemann surfaces of genus 4",
+  "author": [
+    {
+      "family": "Kimura",
+      "given": "Hideyuki"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "DOI": "10.1016/S0021-8693(03)00138-8"
+}

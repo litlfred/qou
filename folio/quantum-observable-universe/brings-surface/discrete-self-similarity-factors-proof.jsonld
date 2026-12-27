@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-discrete-self-similarity-factors",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:discrete-self-similarity-factors",
+  "kind": "proof",
+  "title": "Proof: The scaling factors of a discretely self-similar field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-self-similarity-factors"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.IsBackwardDSS.of_mul_eq_one",
+  "text": "discrete-self-similarity-factors-proof.md",
+  "provenance": "authored"
+}

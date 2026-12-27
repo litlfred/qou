@@ -1,0 +1,5 @@
+The nuclear binding models of this chapter place nucleons on the face-centred cubic lattice and count bonds, triangles and tetrahedra. This section proves some of these counts for all sizes.
+
+A finite set of sites contains [at most as many tetrahedra of one orientation as it has points](#prop:fcc-up-tetrahedra-count). The lattice is tiled by tetrahedra and octahedra together, and [counting only the tetrahedra](#prop:fcc-octahedral-holes) leaves one hole for each site. For the closed layers around a tetrahedron, [every bond is classified](#prop:closed-layer-edge-classes) by the cells of the layer that meet at it.
+
+The last two results are about sizes. For filled oscillator shells, [the mean energy](#prop:closed-shell-mean-index), which is the mean shell index plus $\tfrac32$ in units of the oscillator quantum, has no correction of relative order $A^{-1/3}$ as a function of the number $A$ of nucleons. For a ball with the volume of at most ten sites, [the energy of a uniform charge](#prop:uniform-ball-against-separated-charges) is larger than that of the same number, at least two, of point charges on sites, however they are arranged.

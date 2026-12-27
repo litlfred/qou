@@ -33,7 +33,7 @@ theorem energySlope_convex_le {bpp bnn w : ℝ} (hnn : 0 < bnn) (h : bnn ≤ bpp
   have hmem := interface_mem h hw0 hw1
   have hlog : Real.log bnn ≤ Real.log (interface bpp bnn w) :=
     Real.log_le_log hnn hmem.1
-  unfold energySlope
+  simp only [energySlope_eq_div]
   linarith
 
 

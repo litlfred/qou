@@ -105,7 +105,8 @@ def _idcheck(lam, n_inner, n_block, q_str, h, rho_in, rho_bl, p_in, p_bl,
 
 def main() -> int:
     dps = 50
-    mp.mp.dps = dps + 10
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(dps + 10, mp.mp.dps))
     q = aoa.q0_mp(dps)
     q_str = mp.nstr(q, dps)
     h = q - 1 / q

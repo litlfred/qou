@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "majid-markl1996-glueing",
+  "type": "article-journal",
+  "title": "Glueing operation for R-matrices, quantum groups and link-invariants of Hecke type",
+  "author": [
+    {
+      "family": "Majid",
+      "given": "Shahn"
+    },
+    {
+      "family": "Markl",
+      "given": "Martin"
+    }
+  ],
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "volume": "119",
+  "issue": "1",
+  "page": "139-166",
+  "DOI": "10.1017/S0305004100074041",
+  "URL": "https://arxiv.org/abs/hep-th/9308072"
+}

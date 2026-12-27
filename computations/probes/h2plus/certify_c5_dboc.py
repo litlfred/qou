@@ -77,6 +77,77 @@ def theta_op(a, P):
 S2 = {(2, 0): F(1), (0, 0): F(-1), (2, 2): F(-1), (0, 2): F(1)}           # (xi^2-1)(1-eta^2)
 
 
+def _arb_linear_solve(rows_mat, rhs_vec, prec=300):
+    """Solve a symmetric rational linear system in FLINT Arb at `prec` bits (choice of trial/response vector only;
+    all downstream enclosures remain 100% exact/certified)."""
+    import flint
+    n = len(rhs_vec)
+    old_prec = flint.ctx.prec
+    flint.ctx.prec = prec
+    try:
+        A_a = flint.arb_mat(n, n)
+        b_a = flint.arb_mat(n, 1)
+        for r in range(n):
+            rv = rhs_vec[r]
+            b_a[r, 0] = flint.arb(rv.numerator) / flint.arb(rv.denominator)
+            row = rows_mat[r]
+            for c, val in row.items():
+                va = flint.arb(val.numerator) / flint.arb(val.denominator)
+                A_a[r, c] = va
+                if c != r:
+                    A_a[c, r] = va
+        x_a = A_a.solve(b_a)
+        out = []
+        for r in range(n):
+            m_mid, e_mid = x_a[r, 0].mid().man_exp()
+            im, ie = int(m_mid), int(e_mid)
+            out.append(F(im) * (F(1 << ie) if ie >= 0 else F(1, 1 << (-ie))))
+        return out
+    finally:
+        flint.ctx.prec = old_prec
+
+
+def _fast_trial(R, a, I_, J_, shift):
+    """Choose the same 2^-80-rounded rational trial vector as C5.trial via 300-bit FLINT Arb inverse iteration."""
+    try:
+        import flint
+    except ImportError:
+        return C5.trial(R, a, I_, J_, shift)
+    H, S = matrices(R, a, I_, J_)
+    n = len(H)
+    old_prec = flint.ctx.prec
+    flint.ctx.prec = 300
+    try:
+        M = flint.arb_mat(n, n)
+        Sa = flint.arb_mat(n, n)
+        for i in range(n):
+            for j in range(i, n):
+                s_ij = S[i][j]
+                m_ij = H[i][j] - shift * s_ij
+                sa_ij = flint.arb(s_ij.numerator) / flint.arb(s_ij.denominator)
+                ma_ij = flint.arb(m_ij.numerator) / flint.arb(m_ij.denominator)
+                Sa[i, j] = sa_ij
+                Sa[j, i] = sa_ij
+                M[i, j] = ma_ij
+                M[j, i] = ma_ij
+        x = flint.arb_mat(n, 1)
+        x[0, 0] = flint.arb(1)
+        for _ in range(5):
+            y = M.solve(Sa * x)
+            nrm = (y.transpose() * (Sa * y))[0, 0].sqrt()
+            x = y / nrm
+        vals = []
+        for k in range(n):
+            m_mid, e_mid = x[k, 0].mid().man_exp()
+            im, ie = int(m_mid), int(e_mid)
+            fk = F(im) * (F(1 << ie) if ie >= 0 else F(1, 1 << (-ie)))
+            vals.append(F(round(fk * (1 << 80)), 1 << 80))
+    finally:
+        flint.ctx.prec = old_prec
+    idx = [(i, j) for i in range(I_ + 1) for j in range(J_ + 1)]
+    return {(i, 2 * j): vals[k] for k, (i, j) in enumerate(idx)}
+
+
 def response(R, a, psi, e, I_, J_, Fw=None):
     """Galerkin g~ for (H - e) g = f off psi~, made exactly S-orthogonal to psi~; f = e^{-a xi} Fw / w,
     by default f = V psi~."""
@@ -93,17 +164,184 @@ def response(R, a, psi, e, I_, J_, Fw=None):
     xb = sum(x[r] * b[r] for r in range(n))
     b = [b[r] - Sx[r] * xb / xSx for r in range(n)]
     kap = 1 / xSx
-    Md = [{c: C3L._g(H[r][c] - e * S[r][c] + kap * Sx[r] * Sx[c]) for c in range(r, n)} for r in range(n)]
-    L, D = C3L.ldl(Md, [dict() for _ in range(n)], n, F(0))
-    g = C3L.ldl_solve(L, D, n, [C3L._g(t) for t in b])
+    try:
+        Md_exact = [{c: H[r][c] - e * S[r][c] + kap * Sx[r] * Sx[c] for c in range(r, n)} for r in range(n)]
+        g = _arb_linear_solve(Md_exact, b)
+    except ImportError:
+        Md = [{c: C3L._g(H[r][c] - e * S[r][c] + kap * Sx[r] * Sx[c]) for c in range(r, n)} for r in range(n)]
+        L, D = C3L.ldl(Md, [dict() for _ in range(n)], n, F(0))
+        g = C3L.ldl_solve(L, D, n, [C3L._g(t) for t in b])
     g = [F(round(t * 2 ** 80), 2 ** 80) for t in g]
     gS = sum(g[r] * Sx[r] for r in range(n))
     g = [g[r] - x[r] * gS / xSx for r in range(n)]
     return {(i, 2 * j): g[k] for k, (i, j) in enumerate(idx)}
 
 
+def _arb_to_I(x):
+    """Convert a certified FLINT Arb ball [mid +/- rad] into an exact dyadic rational interval LI.I(lo, hi)."""
+    m_mid, e_mid = x.mid().man_exp()
+    im, ie = int(m_mid), int(e_mid)
+    mid_f = F(im) * (F(1 << ie) if ie >= 0 else F(1, 1 << (-ie)))
+    r = x.rad()
+    if r == 0:
+        return C5.LI.I(mid_f, mid_f)
+    m_rad, e_rad = r.man_exp()
+    ir, ier = int(m_rad), int(e_rad)
+    rad_f = F(ir) * (F(1 << ier) if ier >= 0 else F(1, 1 << (-ier)))
+    return C5.LI.I(mid_f - rad_f, mid_f + rad_f)
+
+
+def _arb_logint(A, b, tol=F(1, 10 ** 30)):
+    """Certified rational enclosure of int_1^inf e^{-b(x-1)} A(x) ln((x+1)/(x-1))/x dx using the
+    same [0,d], [d,U], [U,inf) Taylor-model + Cauchy-remainder proof as certified_logint.logint,
+    evaluated in 450-bit FLINT Arb ball arithmetic and returned as exact dyadic rational LI.I."""
+    import flint
+    b = F(b)
+    A = [F(x) for x in A]
+    old_prec = flint.ctx.prec
+    flint.ctx.prec = 450
+    try:
+        K = C5.LI.K
+        HU = C5.LI.HU
+        b_a = flint.arb(b.numerator) / flint.arb(b.denominator)
+        inv_b_a = 1 / b_a
+        A_arb = [flint.arb(x.numerator) / flint.arb(x.denominator) for x in A]
+        A_abs = [abs(x) for x in A_arb]
+        A_poly = flint.arb_poly(A_arb)
+        tol_a = flint.arb(tol.numerator) / flint.arb(tol.denominator)
+        exp_t_coeffs = [flint.arb(1)]
+        for k in range(1, K + 1):
+            exp_t_coeffs.append(exp_t_coeffs[-1] * (-b_a) / k)
+        exp_t_poly = flint.arb_poly(exp_t_coeffs)
+
+        def g_series(c_a):
+            u1 = 1 + c_a
+            A_sh = A_poly(flint.arb_poly([u1, flint.arb(1)]))
+            if A_sh.degree() > K:
+                A_sh = flint.arb_poly([A_sh[k] for k in range(K + 1)])
+            inv_u1 = 1 / u1
+            inv_coeffs = [inv_u1]
+            for k in range(1, K + 1):
+                inv_coeffs.append(inv_coeffs[-1] * (-inv_u1))
+            p1 = A_sh * flint.arb_poly(inv_coeffs)
+            if p1.degree() > K:
+                p1 = flint.arb_poly([p1[k] for k in range(K + 1)])
+            p2 = p1 * exp_t_poly
+            ec = (-b_a * c_a).exp()
+            return flint.arb_poly([p2[k] * ec for k in range(K + 1)])
+
+        def g_bound(c_a, r_a):
+            u1_hi = 1 + c_a + r_a
+            a_sum = flint.arb(0)
+            p = flint.arb(1)
+            for ak in A_abs:
+                if ak:
+                    a_sum += ak * p
+                p *= u1_hi
+            return (-b_a * (c_a - r_a)).exp() * a_sum / (1 + c_a - r_a)
+
+        def tail_upper(U_a):
+            if not A_abs:
+                return flint.arb(0)
+            u1 = 1 + U_a
+            Ik = inv_b_a
+            u1_pow = flint.arb(1)
+            tot_t = A_abs[0] * Ik if A_abs[0] else flint.arb(0)
+            for k in range(1, len(A_abs)):
+                u1_pow *= u1
+                Ik = (u1_pow + k * Ik) * inv_b_a
+                if A_abs[k]:
+                    tot_t += A_abs[k] * Ik
+            return (-b_a * U_a).exp() * tot_t * 2 / U_a
+
+        # Near zero [0, 1/8], r = 1/2
+        d_f = F(1, 8)
+        d_a = flint.arb(1) / 8
+        gs0 = g_series(flint.arb(0))
+        ln2 = flint.arb(2).log()
+        l2_coeffs = [ln2]
+        p2 = flint.arb(1)
+        for k in range(1, K + 1):
+            p2 /= 2
+            l2_coeffs.append((flint.arb(1) if (k & 1) else flint.arb(-1)) * p2 / k)
+        prod0 = gs0 * flint.arb_poly(l2_coeffs)
+        part1 = flint.arb(0)
+        dp = d_a
+        for m in range(K + 1):
+            part1 += prod0[m] * dp / (m + 1)
+            dp *= d_a
+        lnd = -3 * ln2
+        part2 = flint.arb(0)
+        dp = d_a
+        for m in range(K + 1):
+            part2 += gs0[m] * dp * (flint.arb(1) / ((m + 1) ** 2) - lnd / (m + 1))
+            dp *= d_a
+        M0 = g_bound(flint.arb(0), flint.arb(1) / 2)
+        q0 = flint.arb(1) / 4
+        rem0 = M0 * (q0 ** (K + 1)) / (1 - q0) * d_a * (flint.arb(11) / 2)
+        tot = part1 + part2 + flint.arb(0, rem0.abs_upper())
+
+        # Cells [d, U] with r = 4h <= 1/4
+        rem_fac = (flint.arb(1) / 4) ** (K + 1) / (flint.arb(3) / 4)
+        pi_a = flint.arb.pi()
+        x = d_f
+        while True:
+            h_f = x / 4 if x < 1 else HU
+            c_f = x + h_f
+            c_a = flint.arb(c_f.numerator) / flint.arb(c_f.denominator)
+            h_a = flint.arb(h_f.numerator) / flint.arb(h_f.denominator)
+            r_a = 4 * h_a
+            gs = g_series(c_a)
+            c2_a = 2 + c_a
+            inv_c2 = 1 / c2_a
+            inv_c = 1 / c_a
+            L_coeffs = [(c2_a / c_a).log()]
+            p_c2 = inv_c2
+            p_c = inv_c
+            for k in range(1, K + 1):
+                sgn = flint.arb(1) if (k & 1) else flint.arb(-1)
+                L_coeffs.append(sgn * (p_c2 - p_c) / k)
+                p_c2 *= inv_c2
+                p_c *= inv_c
+            f_poly = gs * flint.arb_poly(L_coeffs)
+            cell_val = flint.arb(0)
+            hp = h_a
+            h2 = h_a * h_a
+            for m in range(0, K + 1, 2):
+                cell_val += f_poly[m] * hp / (m + 1)
+                hp *= h2
+            cell_val *= 2
+            M_L = ((2 + c_a + r_a) / (c_a - r_a)).log() + pi_a
+            rem = g_bound(c_a, r_a) * M_L * rem_fac * (2 * h_a)
+            tot += cell_val + flint.arb(0, rem.abs_upper())
+            x = x + 2 * h_f
+            x_a = flint.arb(x.numerator) / flint.arb(x.denominator)
+            tb = tail_upper(x_a)
+            if tb < tol_a:
+                tot += flint.arb(0, tb.abs_upper())
+                return _arb_to_I(tot)
+    finally:
+        flint.ctx.prec = old_prec
+
+
 def _inv_w(args):
-    return C5.inv_w(*args)
+    P, a = args
+    try:
+        import flint  # noqa: F401
+    except ImportError:
+        return C5.inv_w(P, a)
+    A, B = {}, {}
+    for (p, r), v in P.items():
+        if not v:
+            continue
+        k = r // 2
+        A[p + 2 * k] = A.get(p + 2 * k, 0) + v
+        for m in range(k):
+            B[p + 2 * (k - 1 - m)] = B.get(p + 2 * (k - 1 - m), 0) - v * F(2, 2 * m + 1)
+    Avec = [A.get(i, F(0)) for i in range(max(A) + 1)]
+    poly_part = sum(v * xi_moment(p, a) for p, v in B.items())
+    iv = _arb_logint(Avec, 2 * a)
+    return C5.LI.I(iv.lo + poly_part, iv.hi + poly_part)
 
 
 def _gap(args):
@@ -117,7 +355,7 @@ def certify(R, beta, I_=13, J_=6, pool=None, internals=False):
     pts = {json.loads(l)["R"]: json.loads(l) for l in (HERE / "c2-points.jsonl").read_text().splitlines() if l.strip()}
     row = pts[f"{R.numerator}/{R.denominator}"]
     E_lo = F(row["U_lo"]) - 1 / R
-    psi = C5.trial(R, a, I_, J_, E_lo - F(1, 10 ** 6))
+    psi = _fast_trial(R, a, I_, J_, E_lo - F(1, 10 ** 6))
     PW = pmul(pmul(psi, psi), W)
     nrm = ii(PW, a)
     Hpsi = h_apply(R, a, psi)
@@ -203,17 +441,38 @@ def certify(R, beta, I_=13, J_=6, pool=None, internals=False):
 
 
 if __name__ == "__main__":
+    import os
+    from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-9f1c / qou-3f7a)
     t0 = time.time()
-    from multiprocessing import Pool
-    with Pool(4) as pool:
-        if len(sys.argv) > 1:
-            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
-            sys.exit(0)
-        rows = [certify(R, b, pool=pool) for R, b in C5.POINTS]
-    if True:
-        out = {"computation": "h2plus-certified-c5-dboc", "issue": 14736, "arithmetic": "exact rationals",
-               "mu": "M/2 (CAL-2)",
-               "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
-               "points": rows, "durationMs": int(1000 * (time.time() - t0))}
-        (HERE / "h2plus-certified-c5-dboc.witness.json").write_text(json.dumps(out, indent=2) + "\n")
-        print(json.dumps(out, indent=1))
+    if len(sys.argv) > 1:
+        workers = min(4, os.cpu_count() or 1)
+        if workers <= 1:
+            print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=None), indent=1), time.time() - t0)
+        else:
+            from multiprocessing import Pool
+            with Pool(workers) as pool:
+                print(json.dumps(certify(sys.argv[1], sys.argv[2], pool=pool), indent=1), time.time() - t0)
+        sys.exit(0)
+    workers = min(len(C5.POINTS), os.cpu_count() or 1)
+    if workers <= 1:
+        rows = [certify(R, b, pool=None) for R, b in C5.POINTS]
+    else:
+        from multiprocessing import Pool
+        with Pool(workers) as pool:
+            rows = pool.starmap(certify, C5.POINTS)
+    out = {"computation": "h2plus-certified-c5-dboc", "issue": 14736, "arithmetic": "exact rationals",
+           "mu": "M/2 (CAL-2)",
+           "cited": ["Hardy inequality 1/r^2 <= 4|grad|^2", "hydrogen ground energy", "Temple inequality"],
+           "points": rows, "durationMs": int(1000 * (time.time() - t0))}
+    (HERE / "h2plus-certified-c5-dboc.witness.json").write_text(
+        json.dumps(
+            q0_stamped(
+                out,
+                "independent",
+                reason="reads no value of q0: exact rational H2+ C5.3a DBOC derivative intervals in atomic units",
+            ),
+            indent=2,
+        )
+        + "\n"
+    )
+    print(json.dumps(out, indent=1))

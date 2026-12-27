@@ -322,7 +322,9 @@ theorem cross_level_normalizer_scales_ratio {c₁ c₂ S₁ S₂ : ℚ}
   refine ⟨by ring, ?_⟩
   intro h_eq
   have h_diff : ((c₁ * S₁) / (c₂ * S₂) - S₁ / S₂) * (c₂ * S₂) = (c₁ - c₂) * S₁ := by
-    field_simp [hc₂, hS₂]
+    rw [sub_mul, div_mul_cancel₀ _ (mul_ne_zero hc₂ hS₂), mul_left_comm (S₁ / S₂) c₂ S₂,
+      div_mul_cancel₀ _ hS₂]
+    ring
   rw [h_eq, sub_self, zero_mul] at h_diff
   have hc_sub : c₁ - c₂ = 0 := by
     rcases mul_eq_zero.mp h_diff.symm with h0 | h0

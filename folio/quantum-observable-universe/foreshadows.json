@@ -2997,7 +2997,6 @@
     "sec:introduction-named-choices": {
       "derived": [
         "ident:electroweak-higgs-torus-link-triplet",
-        "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",
         "def:antiparticle",
@@ -3031,7 +3030,6 @@
       "declared": [],
       "effective": [
         "ident:electroweak-higgs-torus-link-triplet",
-        "conj:one-sided-vertex-normalisation",
         "def:annular-particle-label",
         "def:antineutrino-knot",
         "def:antiparticle",

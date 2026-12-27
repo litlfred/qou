@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-coherent-pair-overlap",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coherent-pair-overlap",
+  "kind": "proof",
+  "title": "Proof: Adding a pair to a shell of $\\Omega$ pair orbitals: the squared overlap is $k(\\Omega - k + 1)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-coherent-pair-overlap"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_overlap_sq_commRing",
+  "text": "coherent-pair-overlap-proof.md",
+  "provenance": "authored"
+}

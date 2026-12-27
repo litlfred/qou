@@ -66,7 +66,8 @@ theorem nonResonant_smul_intMatrix (M : Matrix ι ι ℤ) (c : ℂ) (hc : Transc
   · apply hc
     have hd : a i - a j ≠ 0 := sub_ne_zero.2 hij
     have hc' : c = (k : ℂ) * (a i - a j)⁻¹ := by
-      field_simp
+      apply mul_right_cancel₀ hd
+      rw [mul_assoc, inv_mul_cancel₀ hd, mul_one]
       linear_combination -h
     have := (isAlgebraic_algebraMap (R := ℚ) (A := ℂ) (k : ℚ)).mul
       (IsAlgebraic.inv_iff.mpr ((halg i).sub (halg j)))

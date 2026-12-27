@@ -23,6 +23,13 @@ leg 2x is NOT the branching slope; the A=3 magnitude needs a genuinely transvers
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import datetime as _dt
 import os
 import sys
@@ -55,7 +62,7 @@ from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402 -
 Q0_STR = _Q0_RESOLVED
 Q0 = mp.mpf(Q0_STR)
 LNQ = mp.log(Q0)
-MU3_STR, C3_STR = "0.4708", "0.297"
+MU3_STR, C3_STR = "0.4708", c3_cluster_mev_str()
 MU3 = mp.mpf(MU3_STR)
 C3 = mp.mpf(C3_STR)
 R_STAR = MU3 / C3

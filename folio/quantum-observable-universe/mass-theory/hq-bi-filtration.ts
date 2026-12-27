@@ -6,12 +6,11 @@ export default definition({
   title:
     "Knot-indexed bi-filtration $\\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra",
   lean: {
-    ref: "qou:QOU.BringsSurface.HqBiFiltration.BiFiltration",
+    ref: "qou:QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
     validation: "not_checked",
   },
   uses: [
     "rem:bring-embeddable-knots",
-    "rem:chirality-period-pairing",
   ],
   cites: ["kontsevich1995", "bloch2000"],
   tags: [

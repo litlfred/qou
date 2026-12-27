@@ -1,4 +1,4 @@
-Let $\varepsilon \in \mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **:defterm[aether parameter associated to $\varepsilon$]{#q-from-epsilon}** is
+Let $\varepsilon \in \mathrm{Der}(A)$ be the [Reeb infinitesimal](#def:reeb-epsilon). The **:defterm[aether deformation parameter associated to $\varepsilon$]{#q-from-epsilon}** is
 
 $$
 q := 1 + \varepsilon,

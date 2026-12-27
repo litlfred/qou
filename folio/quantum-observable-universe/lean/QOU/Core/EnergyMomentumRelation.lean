@@ -54,7 +54,7 @@ theorem energy_rest (m c : R) : energy 1 m c = m * c ^ 2 := by
 theorem lorentz_condition_rest (c : R) : (1 : R) ^ 2 * (c ^ 2 - 0 ^ 2) = c ^ 2 := by
   ring
 
-/-- **Rest energy in the aether parameter.** If `c (q − 1) = 1` then `(q − 1)² · m c² = m`. -/
+/-- **Rest energy in the aether deformation parameter.** If `c (q − 1) = 1` then `(q − 1)² · m c² = m`. -/
 theorem rest_energy_mul_sq (q c m : R) (hc : c * (q - 1) = 1) :
     (q - 1) ^ 2 * (m * c ^ 2) = m := by
   linear_combination (m * (c * (q - 1) + 1)) * hc

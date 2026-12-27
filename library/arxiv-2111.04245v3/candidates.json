@@ -1,0 +1,86 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-2111.04245v3",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "a54e4e7c40c4051275a8586f3c05cd08b757c0fdc94ef3cec0a676d41cdeb070",
+    "file": "arxiv-2111.04245v3.pdf"
+  },
+  "provenance": {
+    "title": "Twisted Segre products",
+    "authors": "Ji-Wei He, Kenta Ueyama",
+    "document_number": "arXiv:2111.04245v3",
+    "url": "https://arxiv.org/abs/2111.04245"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "core",
+    "group": "colours",
+    "rationale": "Twisted Segre product A o_psi B of graded algebras by a twisting map. If A and B are noetherian Koszul AS-regular and the product is noetherian, it is a noncommutative graded isolated singularity; for k[u,v] and k[x,y] with a diagonal twist it is a noncommutative quadric surface. This is the source behind PR 15650, which proved the coloured strand ring (a twisted Segre product) noetherian."
+  },
+  "summary": {
+    "candidates": 3,
+    "by_kind": {
+      "theorem": 3
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "Noetherian Koszul AS-regular A, B and a twisting map psi with A o_psi B noetherian give a noncommutative graded isolated singularity.",
+      "section_file": null,
+      "section_title": "Thm. 1.2 (Thm. 4.16)",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Already used by PR 15650; cite this key.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "For A = k[u,v], B = k[x,y] and a diagonal twisting map, A o_psi B is a noncommutative quadric surface, hence noetherian.",
+      "section_file": null,
+      "section_title": "Thm. 1.4 (Thm. 6.4(ii))",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": true,
+      "formalization_note": "Algebraic; the case closest to QOU's coloured strand ring.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": null,
+      "name": null,
+      "statement": "The stable category of graded maximal Cohen-Macaulay modules over that quadric is computed explicitly.",
+      "section_file": null,
+      "section_title": "Thm. 1.5 (Cor. 6.12)",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "deductive-proof",
+      "claim_domain": "math",
+      "formalization_candidate": false,
+      "formalization_note": "Background.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

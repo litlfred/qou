@@ -32,6 +32,10 @@
     "markov-moves",
     "link-invariant"
   ],
+  "defines": [
+    "milnor-longitude",
+    "milnor-triple-number"
+  ],
   "leanRef": "qou:BraidKnotOctonion.MilnorTriple.milnor_triple_number",
   "text": "milnor-triple-number.md",
   "provenance": "authored"

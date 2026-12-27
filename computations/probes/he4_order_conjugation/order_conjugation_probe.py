@@ -82,7 +82,94 @@ def conj(k, word):
 
 
 def chis(word, n):
-    return chi_all_lambda_any(word, n, dps=DPS)
+    return _chis_flint(word, n)
+
+
+_H9_FLINT_STATE: dict = {}
+
+
+def _get_h9_flint(n: int, guard_dps: int):
+    key = (n, guard_dps)
+    res = _H9_FLINT_STATE.get(key)
+    if res is not None:
+        return res
+    import hoefsmit_mpmath as hm  # noqa: PLC0415
+    if not hm._HAS_FLINT_ARB:
+        return None
+    from hecke_characters import partitions_of  # noqa: PLC0415
+    old_flint_dps = hm._flint.ctx.dps
+    try:
+        hm._flint.ctx.dps = guard_dps
+        with mp.workdps(max(guard_dps, mp.mp.dps)):
+            q_hi = mp.mpf(Q_50_DIGIT_STR)
+            cache = hm.BlockCacheMP(q_hi)
+            parts = [tuple(p) for p in partitions_of(n)]
+            prepped = {}
+            for p in parts:
+                sigs, dim, _ = hm.seminormal_matrices_mp(list(p), cache=cache)
+                prepped[p] = (hm._prepare_flint_generators(sigs, dim), dim)
+        res = (hm, parts, prepped)
+        _H9_FLINT_STATE[key] = res
+        return res
+    finally:
+        hm._flint.ctx.dps = old_flint_dps
+
+
+_COLS_PREFIX_CACHE: dict = {}
+_CHIS_RESULT_CACHE: dict = {}
+
+
+def _chis_flint(word, n: int):
+    target_dps = max(DPS, 60)
+    guard_dps = max(target_dps + 25, 95)
+    state = _get_h9_flint(n, guard_dps)
+    if state is None:
+        return chi_all_lambda_any(word, n, dps=DPS)
+    hm, parts, prepped = state
+    flint = hm._flint
+    old_flint_dps = flint.ctx.dps
+    try:
+        flint.ctx.dps = guard_dps
+        tol_arb = flint.arb(10) ** (-(target_dps + 5))
+        w_key = tuple((mp.nstr(mp.mpf(c), guard_dps), mp.nstr(mp.mpf(d), guard_dps), int(g)) for c, d, g in word)
+        cached = _CHIS_RESULT_CACHE.get((n, w_key))
+        if cached is not None:
+            return cached
+        w_arb = [(flint.arb(cs), flint.arb(ds), g) for cs, ds, g in w_key]
+        out = {}
+        for p in parts:
+            gens_p, dim = prepped[p]
+            # Reuse longest cached prefix of length >= 9 (e.g. swap_word(k) or conj(k, [pos(g)]))
+            start_idx = 0
+            cols = None
+            for plen in range(len(w_key), 8, -1):
+                c_hit = _COLS_PREFIX_CACHE.get((n, p, w_key[:plen]))
+                if c_hit is not None:
+                    cols = [col * 1 for col in c_hit]
+                    start_idx = plen
+                    break
+            if cols is None:
+                cols = []
+                for j in range(dim):
+                    col = flint.arb_mat(dim, 1)
+                    col[j, 0] = 1
+                    cols.append(col)
+            for idx in range(start_idx, len(w_arb)):
+                c_a, d_a, g = w_arb[idx]
+                hm._step_columns_flint(cols, gens_p[g], c_a, d_a, dim)
+                if idx + 1 in (9, 19) and len(_COLS_PREFIX_CACHE) < 1200:
+                    _COLS_PREFIX_CACHE[(n, p, w_key[:idx + 1])] = [col * 1 for col in cols]
+            tr_a = flint.arb(0)
+            for j in range(dim):
+                tr_a = tr_a + cols[j][j, 0]
+            val = hm._arb_to_mpf_checked(tr_a, target_dps, tol_arb)
+            if val is None:
+                return chi_all_lambda_any(word, n, dps=DPS)
+            out[p] = val
+        _CHIS_RESULT_CACHE[(n, w_key)] = out
+        return out
+    finally:
+        flint.ctx.dps = old_flint_dps
 
 
 def worst_gap(a, b):
@@ -110,7 +197,11 @@ def shift(word, d):
 
 
 def main():
-    mp.mp.dps = DPS + 10
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     n = 9
     y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q0).items()}
     out = {"braid_identity": [], "atoms": []}
@@ -130,7 +221,8 @@ def main():
     for (Z, N, name) in [(1, 2, "3H"), (2, 1, "3He")]:
         blocks, bonds, W = split_atom(Z, N)
         kinds = ["p"] * Z + ["n"] * N
-        tW = _trM(chis(W, n), y)
+        cW = chis(W, n)
+        tW = _trM(cW, y)
         for k in (0, 1):
             new_kinds = kinds[:]
             new_kinds[k], new_kinds[k + 1] = kinds[k + 1], kinds[k]
@@ -140,7 +232,7 @@ def main():
                 d = 3 if m == k else (-3 if m == k + 1 else 0)
                 moved += shift(blocks[m], d)
             Wp = moved + [w for L in bonds for w in conj(k, [L])]
-            cW, cWp, cPWP = chis(W, n), chis(Wp, n), chis(conj(k, W), n)
+            cWp, cPWP = chis(Wp, n), chis(conj(k, W), n)
             g_rel = worst_gap(cW, cWp)
             g_conj = worst_gap(cW, cPWP)
             # 3. naive chain: new order, bond letters re-attached to new neighbours

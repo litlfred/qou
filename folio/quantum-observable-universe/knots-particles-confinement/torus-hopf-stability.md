@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$, and let $q > 0$. Let $\mathfrak{H}$ be a composite formed from :refterm[torus knot generators]{#torus-knot-generators} $\mathcal{G}$ linked by the Hopf link $\mathcal{L}_H$, whose braid word has $n_+$ positive and $n_-$ negative crossings. Then $\mathfrak{H}$ satisfies the stability condition
+Let $(\mathbf{C}, A, \tau)$ be the Descartes universe with $\chi_{\mathrm{eu}}(M_0) = -6$, and let $q > 0$. Let $\mathfrak{H}$ be a composite formed from :refterm[torus knot generators]{#torus-knot-generators} $\mathcal{G}$ linked by the Hopf link $\mathcal{L}_H$, whose braid word has $n_+$ positive and $n_-$ negative crossings. Then $\mathfrak{H}$ satisfies the crossing-stability condition
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}) < 0

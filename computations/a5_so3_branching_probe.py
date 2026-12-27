@@ -116,7 +116,10 @@ def main() -> None:
         computed=int(claims["l3_fractures_3p_plus_4"]), expected=1,
         tolerance=0, unit="bool",
         source="l=3 restriction to A5 decomposes as 3' + 4 (7 = 3+4).")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "exact SO(3) -> A_5 character-theoretic branching multiplicities for l=0..6; no q0 dependence",
+    })
 
     for k, v in table.items():
         print(f"{k}: {v}")

@@ -74,7 +74,6 @@ import _path_bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
 T0 = time.monotonic()
 
 
@@ -150,6 +149,11 @@ def compose(p, q):  # (p∘q)(i) = p[q[i]]
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print(" Step-2 B — Picard–Lefschetz monodromy of the colour cubic (classical shadow)")
     print("=" * 76)

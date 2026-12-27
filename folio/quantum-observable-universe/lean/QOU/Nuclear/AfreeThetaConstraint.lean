@@ -57,8 +57,9 @@ that any independent determination must land on, with no conditioning on `A`. -/
 theorem afree_invariant {A κ lnq S₁ S₂ : ℝ} (hA : A ≠ 0) (hκ : κ ≠ 0) :
     (lnq ^ 2 - thetaSq A κ lnq S₁) * S₂
       = (lnq ^ 2 - thetaSq A κ lnq S₂) * S₁ := by
+  have _ : A * κ ≠ 0 := mul_ne_zero hA hκ
   rw [lnq_sq_sub_thetaSq, lnq_sq_sub_thetaSq]
-  field_simp
+  ring
 
 /-- The same relation in quotient form, when the second leak is nonzero. -/
 theorem afree_invariant_div {A κ lnq S₁ S₂ : ℝ} (hA : A ≠ 0) (hκ : κ ≠ 0)
@@ -76,9 +77,7 @@ theorem A_determined_of_theta {A κ lnq S : ℝ} (hA : A ≠ 0) (hκ : κ ≠ 0)
     (h : lnq ^ 2 - thetaSq A κ lnq S ≠ 0) :
     A = S / (κ * (lnq ^ 2 - thetaSq A κ lnq S)) := by
   rw [lnq_sq_sub_thetaSq] at h ⊢
-  have hS : S ≠ 0 := by
-    intro hs; apply h; rw [hs]; simp
-  field_simp
+  rw [eq_div_iff (mul_ne_zero hκ h), ← mul_assoc, mul_div_cancel₀ _ (mul_ne_zero hA hκ)]
 
 /-- The channel evaluated at the `A` that realises a prescribed ratio.
 Factored out so `ratio_attained` can use it at both leaks. -/
@@ -87,7 +86,12 @@ private theorem thetaSq_at_ratio_A {κ lnq S₁ S₂ y : ℝ} (hκ : κ ≠ 0)
     thetaSq ((y * S₁ - S₂) / (κ * lnq ^ 2 * (y - 1))) κ lnq S
       = lnq ^ 2 * (y * S₁ - S₂ - S * (y - 1)) / (y * S₁ - S₂) := by
   unfold thetaSq
-  field_simp
+  rw [div_mul_eq_mul_div, div_div_eq_mul_div]
+  apply mul_right_cancel₀ (mul_ne_zero hden hκ)
+  rw [sub_mul, div_mul_cancel₀ _ (mul_ne_zero hden hκ),
+    ← mul_assoc (lnq ^ 2 * (y * S₁ - S₂ - S * (y - 1)) / (y * S₁ - S₂)),
+    div_mul_cancel₀ _ hden]
+  ring
 
 /-- **Every ratio is attainable — the unfalsifiability of ratio-shaped
 candidates.**
@@ -121,7 +125,6 @@ theorem ratio_attained {κ lnq S₁ S₂ y : ℝ} (hκ : 0 < κ) (hlnq : 0 < lnq
     rw [key S₁, show y * S₁ - S₂ - S₁ * (y - 1) = S₁ - S₂ by ring]
     exact div_pos (mul_pos hlnq h12) hden
   · rw [key S₁, key S₂]
-    field_simp
     ring
 
 /-- Restated as the design constraint: the channel places **no** restriction on

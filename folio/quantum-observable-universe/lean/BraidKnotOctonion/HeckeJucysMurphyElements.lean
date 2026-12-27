@@ -60,7 +60,7 @@ open QOU.BraidKnot.Keystone QOU.MathlibExt.QPartitionCombinatorics
 
 /-- **The type-A Hecke presentation.**  Generators indexed by `ℕ` (the stable algebra `H_∞(q)`),
 invertible, satisfying the braid relations and the corpus's Hecke relation (§7a). -/
-class HeckeGenerators (R : Type*) [Field R] (A : Type*) [Ring A] [Algebra R A] (q : R) where
+class HeckeGenerators (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A] (q : R) where
   /-- The braid generators. -/
   σ : ℕ → A
   /-- Their inverses. -/
@@ -68,13 +68,13 @@ class HeckeGenerators (R : Type*) [Field R] (A : Type*) [Ring A] [Algebra R A] (
   mul_σinv : ∀ i, σ i * σinv i = 1
   σinv_mul : ∀ i, σinv i * σ i = 1
   /-- **The Hecke relation** `σᵢ² = (q − q⁻¹)σᵢ + 1` (§7a). -/
-  hecke : ∀ i, σ i * σ i = algebraMap R A (q - q⁻¹) * σ i + 1
+  hecke : ∀ i, σ i * σ i = algebraMap R A (q - Ring.inverse q) * σ i + 1
   /-- **Braid relation**, adjacent generators. -/
   braid : ∀ i, σ i * σ (i + 1) * σ i = σ (i + 1) * σ i * σ (i + 1)
   /-- **Far commutation**, `|i − j| ≥ 2`. -/
   far : ∀ i j, i + 1 < j → σ i * σ j = σ j * σ i
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R}
 
 /-! ## The Jucys–Murphy recursion -/
 
@@ -87,7 +87,7 @@ def jmRaw (H : HeckeGenerators R A q) : ℕ → A
 /-- **`q`-normalized JM elements**: `L_{i+1} = q⁻¹ σᵢ Lᵢ σᵢ`. -/
 noncomputable def jm (H : HeckeGenerators R A q) : ℕ → A
   | 0 => 1
-  | (i + 1) => q⁻¹ • (H.σ i * jm H i * H.σ i)
+  | (i + 1) => (Ring.inverse q) • (H.σ i * jm H i * H.σ i)
 
 @[simp] theorem jmRaw_zero (H : HeckeGenerators R A q) : jmRaw H 0 = 1 := rfl
 
@@ -97,11 +97,11 @@ theorem jmRaw_succ (H : HeckeGenerators R A q) (i : ℕ) :
 @[simp] theorem jm_zero (H : HeckeGenerators R A q) : jm H 0 = 1 := rfl
 
 theorem jm_succ (H : HeckeGenerators R A q) (i : ℕ) :
-    jm H (i + 1) = q⁻¹ • (H.σ i * jm H i * H.σ i) := rfl
+    jm H (i + 1) = Ring.inverse q • (H.σ i * jm H i * H.σ i) := rfl
 
 /-- **`L₂` in closed form**, by the Hecke relation: `L₂ = (q − q⁻¹)σ₀ + 1`. -/
 theorem jmRaw_closed_two (H : HeckeGenerators R A q) :
-    jmRaw H 1 = algebraMap R A (q - q⁻¹) * H.σ 0 + 1 := by
+    jmRaw H 1 = algebraMap R A (q - Ring.inverse q) * H.σ 0 + 1 := by
   rw [jmRaw_succ, jmRaw_zero, mul_one, H.hecke 0]
 
 /-! ## The full twist, and `∏ Lᵢ = Δ²` -/
@@ -139,12 +139,12 @@ theorem jmRaw_prod_three (H : HeckeGenerators R A q) :
 `i(i−1)/2` is `c([i])`, the same triangular number `two_mul_contentSum_single_row` feeds to the
 twist — so the `q⁻¹` in the arc's convention is not free bookkeeping. -/
 theorem jm_eq_smul_jmRaw_two (H : HeckeGenerators R A q) :
-    jm H 1 = q⁻¹ • jmRaw H 1 := by
+    jm H 1 = Ring.inverse q • jmRaw H 1 := by
   rw [jm_succ, jm_zero, jmRaw_succ, jmRaw_zero]
 
 /-- **`∏Lᵢ = q^{-3}·Δ²` at `n = 3`** in the `q`-normalized convention, and `3 = c([3])`. -/
 theorem jm_prod_three (H : HeckeGenerators R A q) :
-    jm H 0 * jm H 1 * jm H 2 = (q⁻¹) ^ 3 • fullTwist3 H := by
+    jm H 0 * jm H 1 * jm H 2 = (Ring.inverse q) ^ 3 • fullTwist3 H := by
   have h3 := jmRaw_prod_three H
   simp only [jmRaw_succ, jmRaw_zero, one_mul, mul_one] at h3
   simp only [jm_succ, jm_zero, one_mul, mul_one, smul_mul_assoc, mul_smul_comm, smul_smul]

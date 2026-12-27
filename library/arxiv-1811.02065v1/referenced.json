@@ -1,0 +1,90 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "SU_q(3) corepresentations and bivariate q-Krawtchouk polynomials",
+    "version": "v1",
+    "document_number": "arXiv:1811.02065v1",
+    "date": "2018-11-05",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1811.02065v1.pdf",
+    "sha256": "2aaa09149e16d7ab7083767401c0c303115f870b08e88bc1bce9b35c433009b9",
+    "bytes": 257438,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 The SUq(3) Hopf algebra and its representations",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "1.1 The coordinate ring A(SUq(3))",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "1.2 SUq(3) representations",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2 Unitary SUq(3) corepresentations",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.1 Matrix elements",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "2.2 Unitarity",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "3 Matrix elements in SUq(3) representations",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "3.1 Elementary representations",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "3.2 Product representations",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "3.3 Representation corresponding to the longest Weyl group element",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "4 Reducible tensor products",
+      "page": 11
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1811.02065"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'). Licence not established: export.arxiv.org is blocked by this session's network policy, and the PDF carries no licence notice. Copy held in litlfred/qou-private."
+  }
+}

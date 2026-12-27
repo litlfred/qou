@@ -1,5 +1,6 @@
 import QOU.MassTheory.BridgeAAetherInstance
 import QOU.BraidsAndKnots.NucleonWeightSpaceEnd
+import QOU.MassTheory.TensorPowerCompression
 
 /-!
 # The nucleon weight-space braid operators are the aether tower's monodromy, read in a TL fibre
@@ -19,6 +20,8 @@ Here:
 * `ePfam`, `eNfam`: `eᵢ ↦ q − Aᵢ` and `eᵢ ↦ q − Bᵢ` satisfy the Temperley–Lieb relations at
   loop value `q + q⁻¹` (no `q ↦ −q` is needed: the Jimbo `Ř` already has eigenvalues `q, −q⁻¹`).
 * `rhoP`, `rhoN : TL₃(q + q⁻¹) →ₐ[K] End_K(K³)`: the two TL fibre representations.
+* `Afam_eq_compress`, `Bfam_eq_compress`, and the inverse versions: the crossing operators are the
+  braid generators of `V^{⊗3}` restricted to the span of the proton and neutron words.
 * `rhoP_heckeGen`, `rhoN_heckeGen`, and the inverse versions: the aether's `gᵢ`, `gᵢ⁻¹` go to
   the nucleon's `Aᵢ`, `Aᵢ⁻¹` (resp. `Bᵢ`, `Bᵢ⁻¹`) **on the nose**.
 * `nucleon_on_aether`: for every signed braid word `w` in `σ₀, σ₁`, there is one `x ∈ TL₃`
@@ -104,6 +107,58 @@ def Afam : Fin 2 → Module.End K (Fin 3 → K) := ![R₁ q, R₂ q]
 def AInvfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₁Inv q, R₂Inv q]
 def Bfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₂ q, R₁ q]
 def BInvfam : Fin 2 → Module.End K (Fin 3 → K) := ![R₂Inv q, R₁Inv q]
+
+section TensorPower
+
+open QOU.MassTheory.FlipSymmetryAtOne QOU.MassTheory.FlipSymmetryFirstOrder
+open QOU.MassTheory.TensorPowerCompression
+
+/-- The proton words `uud, udu, duu` of `V^{⊗3}` (`false = u`, `true = d`). -/
+def protonWords : Fin 3 → St 3 :=
+  ![![false, false, true], ![false, true, false], ![true, false, false]]
+
+/-- The neutron words `udd, dud, ddu` of `V^{⊗3}`. -/
+def neutronWords : Fin 3 → St 3 :=
+  ![![false, true, true], ![true, false, true], ![true, true, false]]
+
+theorem protonWords_injective : Function.Injective protonWords := by decide
+theorem neutronWords_injective : Function.Injective neutronWords := by decide
+
+/-- The generator `σ_{i+1}` of the braid group on `V^{⊗3}`, on strands `i, i + 1`. -/
+def sigma3 (i : Fin 2) : Module.End K (St 3 → K) :=
+  genEnd (q : K) ((q : K) - ↑q⁻¹) i.castSucc i.succ
+
+/-- The proton operators are the braid generators of `V^{⊗3}` restricted to the span of
+`uud, udu, duu`. -/
+theorem Afam_eq_compress (i : Fin 2) : Afam q i = compress protonWords (sigma3 q i) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [sigma3, compress_genEnd_apply protonWords_injective (![![0, 2, 1], ![1, 0, 2]] i)
+    (by revert i; decide)]
+  fin_cases i <;> fin_cases a <;> simp [Afam, R₁, R₂, protonWords] <;> ring
+
+/-- The neutron operators are the braid generators of `V^{⊗3}` restricted to the span of
+`udd, dud, ddu`. -/
+theorem Bfam_eq_compress (i : Fin 2) : Bfam q i = compress neutronWords (sigma3 q i) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [sigma3, compress_genEnd_apply neutronWords_injective (![![1, 0, 2], ![0, 2, 1]] i)
+    (by revert i; decide)]
+  fin_cases i <;> fin_cases a <;> simp [Bfam, R₁, R₂, neutronWords] <;> ring
+
+theorem AInvfam_eq_compress (i : Fin 2) : AInvfam q i =
+    compress protonWords (sigma3 q i - ((q : K) - ↑q⁻¹) • 1) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [sigma3, compress_invLetter_apply protonWords_injective (![![0, 2, 1], ![1, 0, 2]] i)
+    (by revert i; decide)]
+  fin_cases i <;> fin_cases a <;> simp [AInvfam, R₁Inv, R₂Inv, protonWords] <;> ring
+
+theorem BInvfam_eq_compress (i : Fin 2) : BInvfam q i =
+    compress neutronWords (sigma3 q i - ((q : K) - ↑q⁻¹) • 1) := by
+  refine LinearMap.ext fun v => funext fun a => ?_
+  rw [sigma3, compress_invLetter_apply neutronWords_injective (![![1, 0, 2], ![0, 2, 1]] i)
+    (by revert i; decide)]
+  fin_cases i <;> fin_cases a <;> simp [BInvfam, R₁Inv, R₂Inv, neutronWords] <;> ring
+
+end TensorPower
 
 theorem rhoP_heckeGen (i : Fin 2) : rhoP q (heckeGen (q : K) ↑q⁻¹ i) = Afam q i := by
   have h := q.mul_inv

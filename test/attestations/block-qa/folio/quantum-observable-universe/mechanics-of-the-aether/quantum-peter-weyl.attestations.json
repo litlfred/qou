@@ -7,6 +7,71 @@
     "path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-peter-weyl"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "65e0fc07d9f9",
+          "ts": "1dd60516cace",
+          "lean": "8e18a0d26f8f",
+          "lean_statement": "486c27b08cbf"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-review-A-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:12.090Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "quantum_peter_weyl.lean:39 proves 'ctx.dim_V n = n + 1' from 'peter_weyl_holds : Prop', 'peter_weyl_active : peter_weyl_holds', 'impl_quantum_peter_weyl : peter_weyl_holds → ∀ n, dim_V n = n + 1'. Placeholder Prop + implication field; conclusion is assumed. Nothing of (a) twisted orthogonality, (b) completeness, (c) Delta_q eigenvalue [j]_q[j+1]_q is stated. Docstring admits 'substantive mathematical content is carried by the context-class axioms'.",
+        "notes": "Either formalise the j=1/2 twisted Haar values and Casimir eigenvalue identity concretely, or mark the theorem as cited (Woronowicz/Klimyk-Schmudgen) with no Lean claim."
+      },
+      {
+        "field_hash": {
+          "md": "34704a1587a5",
+          "ts": "da56daa5a887",
+          "lean": "176e041f116a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:39:53.036Z",
+        "reviewed_sha": "98a9e64c6ce5a6a3ad1e1fccb0d887705144c2f1",
+        "evidence": "Compared with quantum_peter_weyl clause by clause. Corepresentation and unitarity: clause 1. Spin 1/2 is the fundamental matrix: clause 2. (a): clause 3, with row i = j - m, and rowWeight = q^{2(n-i)}/(1+...+q^{2n}) = q^{2m}/[2j+1]. (b): clause 4, a Module.Basis. (c): clause 5, for every Hilbert completion; the inner product itself is haarCore. Lean is over R for real q other than 0, 1, -1, which contains the case q > 1 of the text. No vacuous hypothesis: GenericReal.ofOneLt gives an instance for every q > 1."
+      },
+      {
+        "field_hash": {
+          "md": "1a661ce52f8f",
+          "ts": "da56daa5a887"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      }
+    ],
     "voice-scholarly-default": [
       {
         "field_hash": {
@@ -59,40 +124,6 @@
           "md": "3cfca786d81b",
           "ts": "3dca94a9de29"
         }
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "65e0fc07d9f9",
-          "ts": "1dd60516cace",
-          "lean": "8e18a0d26f8f",
-          "lean_statement": "486c27b08cbf"
-        },
-        "result": "fail",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:rc-review-A-2026-12-07",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-07T23:46:12.090Z",
-        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
-        "severity": "major",
-        "evidence": "quantum_peter_weyl.lean:39 proves 'ctx.dim_V n = n + 1' from 'peter_weyl_holds : Prop', 'peter_weyl_active : peter_weyl_holds', 'impl_quantum_peter_weyl : peter_weyl_holds → ∀ n, dim_V n = n + 1'. Placeholder Prop + implication field; conclusion is assumed. Nothing of (a) twisted orthogonality, (b) completeness, (c) Delta_q eigenvalue [j]_q[j+1]_q is stated. Docstring admits 'substantive mathematical content is carried by the context-class axioms'.",
-        "notes": "Either formalise the j=1/2 twisted Haar values and Casimir eigenvalue identity concretely, or mark the theorem as cited (Woronowicz/Klimyk-Schmudgen) with no Lean claim."
       }
     ],
     "proof-statement-integrity": [

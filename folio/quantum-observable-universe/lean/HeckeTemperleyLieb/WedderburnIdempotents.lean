@@ -47,7 +47,7 @@ supplied here.
 `WedderburnDecomp` indexes its idempotents by `Partition n`, while
 Artin–Wedderburn produces an index of unconstrained size. Matching the two —
 that the blocks of `H_n(q)` are indexed by the partitions of `n`, and there are
-no others — is Mathas (1999) §3.43, which is not in Mathlib and not in this
+no others — is Mathas (1999) Cor. 3.40, which is not in Mathlib and not in this
 tree. So this closes the *construction* of the idempotents and leaves the
 *indexing* open. -/
 theorem exists_central_completeOrthogonalIdempotents (e : A ≃ₐ[R₀] Π i, M i) :

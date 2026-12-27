@@ -2,11 +2,12 @@
 import json, random
 from mpmath import mpf, sqrt, exp, log
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
 set_compute_dps()
 from qou_substrate.constants import q_at
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 q = q_at(); P = q + 1 / q - 2
-hc = mpf("197.3269804"); me = mpf("0.51099895")
+hc = mpf("197.3269804"); me = mpf(M_E_MEV_STR)
 M = mpf(_codata_value("proton-electron mass ratio")) * me
 units = {"hbarc/Mp": hc / M, "lpi": hc / mpf("139.57039"), "lamC": hc / me,
          "lamC*q(q-1)": hc / me * q * (q - 1)}

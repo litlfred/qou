@@ -39,31 +39,51 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
+
+_QPOCH_CACHE: dict = {}
+_IDELTA_CACHE: dict = {}
+
+
+def _q_poch_table(q, max_n):
+    key = (mp.mp.dps, q)
+    tbl = _QPOCH_CACHE.get(key)
+    if tbl is None:
+        tbl = [mp.mpf(1)]
+        _QPOCH_CACHE[key] = tbl
+    if len(tbl) <= max_n:
+        qj = q ** (len(tbl) - 1)
+        for _ in range(len(tbl), max_n + 1):
+            qj *= q
+            tbl.append(tbl[-1] * (1 - qj))
+    return tbl
 
 
 def q_poch(q, n):
     """(q;q)_n = ∏_{j=1}^n (1 − q^j); n<0 → ∞ so 1/(q;q)_{n<0}=0."""
     if n < 0:
         return mp.inf
-    p = mp.mpf(1)
-    for j in range(1, n + 1):
-        p *= (1 - q ** j)
-    return p
+    return _q_poch_table(q, n)[n]
 
 
 def I_Delta(m, e, q, nmax=220):
     """Tetrahedron index I_Δ(m,e)(q), canonical DGG sum, truncated at nmax."""
+    key = (mp.mp.dps, m, e, q, nmax)
+    cached = _IDELTA_CACHE.get(key)
+    if cached is not None:
+        return cached
     lo = max(0, -e)
+    tbl = _q_poch_table(q, max(nmax, nmax + e))
     tot = mp.mpf(0)
     for n in range(lo, nmax + 1):
-        den = q_poch(q, n) * q_poch(q, n + e)
+        den = tbl[n] * tbl[n + e]
         if den == 0 or den == mp.inf:
             continue
         expo = mp.mpf(n * (n + 1)) / 2 - (mp.mpf(n) + mp.mpf(e) / 2) * m
         tot += (-1) ** n * q ** expo / den
+    _IDELTA_CACHE[key] = tot
     return tot
 
 
@@ -201,15 +221,18 @@ def main() -> int:
     wb.add_data("reflection_relation", "I_Delta(m,e) = I_Delta(-e, -m)")
     wb.add_data("cyclic_greens", [gc, tc])
     wb.add_data("reflect_greens", [gr, tr])
-    wb.add_data("cyclic_order3_residual", float(c3_worst))
+    wb.add_data("cyclic_order3_residual", fmt(c3_worst))
     wb.add_data("corrects_3805_convention", "prefactor is (-q^(1/2))^m, not (+-q^?)^e")
-    wb.add_assertion("cyclic_generator_greens_all", computed=float(gc), expected=float(tc),
-                     tolerance=0.5, source="(-q^½)^m·I_Δ(-e-m,m) reproduces I_Δ on grid")
-    wb.add_assertion("reflection_generator_greens_all", computed=float(gr), expected=float(tr),
-                     tolerance=0.5, source="I_Δ(-e,-m) reproduces I_Δ on grid (no prefactor)")
-    wb.add_assertion("cyclic_order3_identity", computed=float(c3_worst), expected=0.0,
-                     tolerance=1e-25, source="C³ prefactors multiply to 1, returns I_Δ(m,e)")
-    wb.save()
+    wb.add_assertion("cyclic_generator_greens_all", computed=int(gc), expected=int(tc),
+                     tolerance=0, source="(-q^½)^m·I_Δ(-e-m,m) reproduces I_Δ on grid")
+    wb.add_assertion("reflection_generator_greens_all", computed=int(gr), expected=int(tr),
+                     tolerance=0, source="I_Δ(-e,-m) reproduces I_Δ on grid (no prefactor)")
+    wb.add_assertion("cyclic_order3_identity", computed=fmt(c3_worst), expected="0",
+                     tolerance="1e-25", source="C³ prefactors multiply to 1, returns I_Δ(m,e)")
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "3d tetrahedron-index triality identity probe; no q0 parameter dependence",
+    })
 
     print(f"\n  RESULT: {'ALL OK — full S₃ triality pinned' if ok else 'CHECK'}")
     return 0 if ok else 1

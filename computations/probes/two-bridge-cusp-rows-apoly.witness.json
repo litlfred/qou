@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-07T07:15:04.415662+00:00",
-  "commitSha": "1bb66bf322105c97417cb7a3d023d750a0c895aa",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-23T16:37:21.908816+00:00",
+  "commitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "assertions": [
     {
       "name": "fourone_mu0_lambda_is_a_lattice_basis",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 444539,
+  "durationMs": 292993,
   "computation": "two-bridge-cusp-rows-apoly",
   "scriptFile": "two_bridge_cusp_rows_apoly_probe.py",
-  "scriptHash": "5a2ef6020ced",
-  "scriptCommitSha": "1bb66bf322105c97417cb7a3d023d750a0c895aa",
+  "scriptHash": "16b29229350e",
+  "scriptCommitSha": "62854d24fb74396491f0319bd6df6237a2729aba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -178,11 +178,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -299,7 +301,7 @@
       -1,
       1
     ],
-    "fourone_cusp_shape_lambda_over_mu": "(-6.568606938198496399231554027789887895897e-46 + 3.464101615137754587054892683011744733886j)",
+    "fourone_cusp_shape_lambda_over_mu": "(-6.568607726132856706320674039314344030439e-46 + 3.464101615137754587054892683011744733886j)",
     "fourone_apoly": "L**2*M**4 - L*M**8 + L*M**6 + 2*L*M**4 + L*M**2 - L + M**4",
     "fourone_apoly_fit_method": "direct",
     "fourone_newton_hull": [

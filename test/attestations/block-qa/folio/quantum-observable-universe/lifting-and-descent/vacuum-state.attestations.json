@@ -229,6 +229,22 @@
         "reviewed_at": "2026-12-11T14:31:50.463Z",
         "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
         "evidence": "UnitCounitTower.vacuum_state_exists_unique: with hypothesis (H) as fields (unit_ascent, counit_retraction) and End_R(M 0) spanned by id, the functional alpha -> eps_n(alpha eta_n) is normalised and descent compatible, and every normalised descent-compatible family equals it. The Lean models each level End_C(A_n) by End_R(M n); the existence and uniqueness arguments in the narrative use only composition with l, r, eta, eps and so carry over. G_q-invariance is in the narrative only (naturality makes G_q act trivially), as the .ts note says. Compiled rc=0, axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "35b4318f0eec",
+          "ts": "2fa7770b0227",
+          "lean": "4b2f851c826a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

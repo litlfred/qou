@@ -322,6 +322,22 @@
         "reviewed_sha": "7624e7eebdec663522c4ea2f26d93431854ae675",
         "evidence": "Read statement, narrative proof and the block Lean file side by side.",
         "notes": "Reviewed by the agent that edited the block. braiding_hecke_extraction: nonzero commutative ring, basis 1, beta; unique coefficients, items 1 to 3, mem_spectrum_iff for item 2. Field remarks: exists_basis_of_finrank, braiding_spectrum_field. The closing paragraph on S^2 V + Lambda^2 V refers to prop:braiding-hecke-relation."
+      },
+      {
+        "field_hash": {
+          "md": "2e0eed378800",
+          "ts": "47bc265eb755",
+          "lean": "7b322cf519eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -36,13 +36,11 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 80
 set_compute_dps(DPS)
-mp.mp.dps = DPS
 
 
 def main() -> int:
     t0 = time.time()
     set_compute_dps(DPS)
-    mp.mp.dps = DPS
 
     q0 = mp.mpf(Q_50_DIGIT_STR)
     q0_inv = mp.mpf(1) / q0

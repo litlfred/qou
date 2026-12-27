@@ -1,95 +1,94 @@
 {
   "engine": "Temperley-Lieb quotient over Q(q) (tl_exact.py)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-22T11:19:12.446032+00:00",
-  "commitSha": "353232fd83b767bff9c279520738d386eef4cc26",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T14:24:52.923448+00:00",
+  "commitSha": "c82329e8b22549b275084c76c9d558950bebbbfc",
   "assertions": [
     {
       "name": "D+D pairing a_over_ratio_gap",
-      "computed": "8.8552340862342340816978472343445599003589681525078867496676972220958346342477903e-31",
+      "computed": "8.85523408623423408169784723434455990035896815250788674966770e-31",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "D+D pairing a_under_ratio_gap",
-      "computed": "1.3372693044524382859637653344623819197073045740015924889712072477835184996900504e-30",
+      "computed": "1.33726930445243828596376533446238191970730457400159248897121e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "D+D pairing b_over_ratio_gap",
-      "computed": "3.1115058858795491742255678836908086015561753503229910628123539451127512072091361e-30",
+      "computed": "3.11150588587954917422556788369080860155617535032299106281235e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "D+D pairing b_under_ratio_gap",
-      "computed": "2.165152927864252957741588410910784534609615311131047410102165751979577541944258e-30",
+      "computed": "2.16515292786425295774158841091078453460961531113104741010217e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "3H+p_over_ratio_gap",
-      "computed": "5.8007648901858758420182168909158757701619529936506843326770194116108746297823945e-31",
+      "computed": "5.80076489018587584201821689091587577016195299365068433267702e-31",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "3H+p_under_ratio_gap",
-      "computed": "4.9262161577594529273764181688819780323094540492430333992754045927932965706751072e-30",
+      "computed": "4.92621615775945292737641816888197803230945404924303339927540e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "3He+n_over_ratio_gap",
-      "computed": "1.0982953116464744837337778706736017527456511965626784596471511133419196768024139e-30",
+      "computed": "1.09829531164647448373377787067360175274565119656267845964715e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     },
     {
       "name": "3He+n_under_ratio_gap",
-      "computed": "4.1836528743430131000949464011203273240197521167456300744998745672079093112501602e-30",
+      "computed": "4.18365287434301310009494640112032732401975211674563007449987e-30",
       "expected": 0,
       "passed": true,
-      "tolerance": "1.0e-28",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-28",
       "source": "witness ratios stored to 30 significant digits"
     }
   ],
   "allPassed": true,
-  "durationMs": 39,
+  "durationMs": 870,
   "computation": "he4-crossing-remainder",
   "scriptFile": "he4_crossing_remainder_probe.py",
-  "scriptHash": "3c48e5d11b7b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "81d712c70d8a",
+  "scriptCommitSha": "c82329e8b22549b275084c76c9d558950bebbbfc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "db052d35b0334597"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [

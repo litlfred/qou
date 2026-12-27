@@ -40,7 +40,7 @@
 //!
 //! # Design note — argv, not modelled parameters
 //!
-//! [`Generation`] stores the raw `argv` rather than typed fields per
+//! `Generation` stores the raw `argv` rather than typed fields per
 //! generator. Modelling each binary's flags would need updating every time one
 //! gains an option, and would silently drop anything not yet modelled — which
 //! is exactly the failure being fixed. `argv` cannot go stale that way.
@@ -54,7 +54,7 @@ use serde::Serialize;
 pub struct Generation {
     /// Binary name as invoked, e.g. `"hecke-crt"`.
     pub binary: String,
-    /// Full argument vector, argv[0] normalised to the binary's file name.
+    /// Full argument vector, argv\[0\] normalised to the binary's file name.
     pub argv: Vec<String>,
     /// Ready-to-run command that reproduces this certificate.
     pub reproduce: String,

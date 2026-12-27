@@ -2,6 +2,7 @@
 # QOU.QBeta.BirkhoffBarOddPythagorasBridge — the bar-odd unit-modulus carrier is a √−1, and the A=3 lift's modulus is a Pythagorean quadrature
 
 The A=3 Δ_λ magnitude program (`A3AntiSelfAdjointLift`, merged #4611) reduced the lift
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
 `r* = μ₃/c₃ ≈ 1.585` to **one** free anti-self-adjoint amplitude `E`, with the even-face
 factor **affine** in `E`:
 

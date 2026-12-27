@@ -126,6 +126,21 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "evidence": "Items 1-3 against calibration_lengths_statement, which now has a further conjunct, 25 f - (20 - 66(q-1)) = 2(q-1)^2 N(q-1)/((q+1)S16) cleared; coefficients of N compared term by term with the display. The strict inequality for q>1 is argued in the proof (positive coefficients, S16>0) and is not in Lean. Reviewed by the thread that made the edit, not independently."
+      },
+      {
+        "field_hash": {
+          "md": "05dd3d80b619",
+          "ts": "c7f632c0d960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-substantive": [

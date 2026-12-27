@@ -69,7 +69,6 @@ from y_lambda_wenzl_bridge import y_lambda_wenzl_bridge_numeric  # noqa: E402
 WORK_DPS: int = 105
 OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
 
 HABIRO_WITNESS = _pb.witness_path("habiro-coefficients-atomic.witness.json", HERE)
 REALIZER_WITNESS = _pb.witness_path("markov-substrate-realization.witness.json", HERE)
@@ -242,7 +241,6 @@ def compare_value(label: str, x: mp.mpf, y: mp.mpf, rtol: str) -> dict[str, Any]
 
 def main() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
     upstream_records: list[dict[str, Any]] = []
 
     if not HABIRO_WITNESS.exists():
@@ -472,7 +470,6 @@ def main() -> int:
 
 def _selftest() -> int:
     set_compute_dps(WORK_DPS)
-    mp.mp.dps = WORK_DPS
     c = compare_value("test", mp.mpf("1.5"), mp.mpf("1.5"), AGREEMENT_RTOL)
     assert c["agree"] is True and c["rel_diff"] == fmt(mp.mpf(0))
     print("self-test: ok (compare_value and 85-dps formatting verified)")

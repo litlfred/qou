@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-23T08:03:22.028327+00:00",
-  "commitSha": "f35f7e03f142bde5bfdf58a0c4cc4573959341a1",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-24T16:07:26.598010+00:00",
+  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "assertions": [
     {
       "name": "frobenius_pairing_closure_at_50dps",
@@ -29,11 +29,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 111,
   "computation": "rho-k-h3a-frobenius-pairing",
   "scriptFile": "rho_k_h3a_frobenius_pairing.py",
-  "scriptHash": "974367058185",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "90950af7f560",
+  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,15 +41,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -258,5 +256,8 @@
       "task": "Extend Option G to T (n=9, p(9)=30), ³He (n=9), ⁴He (n=12, p(12)=77).  Mechanically the same formula; needs full per-λ χ^λ data which is not yet in the canonical witness (chi-tritium-h9.witness.json and chi-helium-3-h9 are partial; ⁴He has no chi cache).",
       "status": "deferred to follow-up PR"
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "loads y_lambda(q0) and chi^lambda(beta_D) from proton-anchored rho-k-h3a-refinement.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -58,7 +58,7 @@ theorem and shows the all-`λ` sum is not a trace.
 
 * That `H_n(q)` at generic `q` is the product of matrix blocks indexed by partitions, with
   the Markov trace given by block weights (Wedderburn + Ocneanu). The corpus carries this as
-  the seminormal-basis input (Ram Thm 4.1), listed as an open assumption of the mass
+  the seminormal-basis input (Ram Thm 3.22), listed as an open assumption of the mass
   pipeline. Statement 7 needs only the weights, which are proved in
   `SchurWeyl.OcneanuWeightWenzl`.
 * `dim_q` is taken as given block data (the production hook formula). The theorems need
@@ -200,7 +200,9 @@ theorem tr_coCasimirSurv (w dq : Λ → K) (hd : ∀ μ, (d μ : K) ≠ 0)
   · simp only [hw, if_false, ne_eq, not_false_eq_true, if_true]
     have h1 := hd μ
     have h2 := hdq μ hw
-    field_simp
+    rw [one_div, one_div, mul_inv, mul_inv]
+    linear_combination (dq μ)⁻¹ * ((d μ : K) * (d μ : K)⁻¹) * mul_inv_cancel₀ hw
+      + (dq μ)⁻¹ * mul_inv_cancel₀ h1
 
 /-- **Well-defined on the quotient.** Any `x` with `x ≡ C° (mod rad τ)` has
 `τ(x) = Σ_{surviving} 1/dim_q`. -/
@@ -227,15 +229,17 @@ theorem coCasimirSurv_unique_mod_radical (w dq : Λ → K) (hd : ∀ μ, (d μ :
     rw [hμ]
     have h1 := hd μ
     have h2 := hdq μ hw
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((dq μ)⁻¹) * (mul_inv_cancel₀ hw)
+        + ((w μ)*(dq μ)⁻¹*(w μ)⁻¹) * (mul_inv_cancel₀ h1)
   · intro h μ hw
     have hc := h μ hw
     have h1 := hd μ
     have h2 := hdq μ hw
     have : c μ = 1 / (dq μ * (w μ * (d μ : K))) := by
-      field_simp
-      field_simp at hc
-      linear_combination hc
+      rw [eq_div_iff (mul_ne_zero h2 (mul_ne_zero hw h1))]
+      rw [one_div] at hc
+      linear_combination dq μ * hc + mul_inv_cancel₀ h2
     simp [coCasimirSurv, coeff, hw, this]
 
 /-- **The formal sum is not a trace.** If some block dies, no central element `c` has

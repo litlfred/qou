@@ -426,7 +426,7 @@ def main() -> int:
             source="‖δ^G‖² should be ≤ ‖δ^F‖² (min-norm property)",
         )
     )
-    out_path = builder.save()
+    out_path = builder.save(extra={"q0Anchor": "proton", "q0AnchorReason": "loads y_lambda(q0) and chi^lambda(beta_D) from proton-anchored rho-k-h3a-refinement.witness.json"})
     print(f"\n  Wrote {out_path.name} ({out_path.stat().st_size} bytes).")
     print("=" * 96)
     print(f"  OUTCOME: derived (no fit, no calibration); residual = {mp.nstr(residual, 6)}")

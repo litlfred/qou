@@ -220,7 +220,7 @@ def determinations(r_mu, r_p, me, qb) -> dict:
         "c2_at_zC": c2_at(z_C), "c2_at_zD": c2_at(z_cap),
         "K_ratio": g_of(z_decay) / g_of(z_c2_lo),
         "sens_mass": D_TR(q0, z_cap) * z_cap / F_TR(q0, z_cap),
-        "q_muon_minus_q_proton": q0 - mp.mpf(str(q_at(50))),
+        "q_muon_minus_q_proton": q0 - q_at(mp.mp.dps),
     }
 
 

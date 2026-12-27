@@ -6,7 +6,7 @@ $$
   \mathcal{N}_{Z,N} = \prod_j \bigl(\mathfrak{w}^+_j \sigma_j + \mathfrak{w}^0_j\bigr),
 $$
 
-a product of factors in distinct generators taken in increasing order. Expanding it gives words $\sigma_{j_1}\sigma_{j_2}\cdots$ with $j_1 < j_2 < \cdots$. Such a word has no square, no far-commuting pair out of order and no braid pattern $\sigma_i\sigma_{i+1}\sigma_i$, so it is already in Gröbner--Shirshov normal form. This is why no Hecke or Yang--Baxter reduction is needed, and why each chain value $\hat{V}_j = z\,M_j[0][0] + M_j[1][0]$ and their product $P(q)$ are well defined.
+a product of factors in distinct generators taken in increasing order. Expanding it gives words $\sigma_{j_1}\sigma_{j_2}\cdots$ with $j_1 < j_2 < \cdots$. Such a word has no square, no far-commuting pair out of order and no braid pattern $\sigma_i\sigma_{i+1}\sigma_i$, so it is already in Gröbner--Shirshov normal form. This is why no Hecke or Yang--Baxter reduction is needed, and why each chain value $\hat{V}_j = z\,M_j[1][0] + M_j[1][1]$ and their product $P(q)$ are well defined.
 
 **Step 2: untouched shells cancel.** In $\beta^-$ decay one neutron becomes a proton. Every chain that does not pass through the converting nucleon has the same crossing matrices in parent and daughter, so its factor $\hat{V}_j$ is the same in both. Taking the logarithm of the ratio,
 

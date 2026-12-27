@@ -191,7 +191,8 @@ REF = {
 def part1(use_snappy):
     import mpmath as mp
     from _precision import COMPUTE_DPS
-    mp.mp.dps = COMPUTE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(COMPUTE_DPS, mp.mp.dps))
     print("=" * 96)
     print("PART 1  closures of (σ₀σ₁⁻¹)^k ⊂ B₃: exact Jones polynomial, three methods vs KnotInfo")
     print("=" * 96)
@@ -308,7 +309,8 @@ def cut_structure(letters, A):
 def part3(use_snappy, full_max=512, n_sample=64, seed=20261130):
     import mpmath as mp
     from _precision import COMPUTE_DPS
-    mp.mp.dps = COMPUTE_DPS
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(COMPUTE_DPS, mp.mp.dps))
     import mass_at_3A_proper as M
     from q_parameter import Q_MP as q
     hval = q - 1 / q

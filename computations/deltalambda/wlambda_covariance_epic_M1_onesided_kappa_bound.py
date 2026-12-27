@@ -26,7 +26,8 @@ from functools import lru_cache
 import sys
 import mpmath as mp
 
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(max(60, mp.mp.dps))
 
 
 def partitions(n):

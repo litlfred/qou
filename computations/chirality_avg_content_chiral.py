@@ -265,6 +265,7 @@ def main():
     print()
 
     rows = []
+    avg_c_mps = []
     h_val = Q0 - 1 / Q0
     # The actual numeric precision of `chi_lambda_braid` depends on
     # whether the Rust mpfr kernel is available.  The witness records
@@ -274,14 +275,12 @@ def main():
     # review #r3213243720 / #r3213426355).
     chi_precision = (
         PRECISION_MPFR_50DPS if _RUST_CHI_AVAILABLE
-        else PRECISION_F64_FALLBACK
+        else "symbolic_q"
     )
-    chi_kwargs = {"precision": "mpfr_50dps"} if _RUST_CHI_AVAILABLE else {}
     # When the MPFR kernel is selected, `chi_lambdas_braid` needs the
     # substrate parameter as a decimal string — float(Q0) would
     # truncate to ~16 digits and defeat the mpfr_50dps fidelity
     # (Copilot review r3291263540).
-    q_value_for_chi = Q_50_DIGIT_STR if _RUST_CHI_AVAILABLE else Q0
     # Batch character evaluation across partitions per case — F-A
     # of ffi-roundtrip-audit (single PyO3 crossing, rayon-parallel
     # on the Rust side).  Import here to avoid module-load reorder.
@@ -305,7 +304,17 @@ def main():
         num = mpf(0)
         den = mpf(0)
         per_lam = []
-        chi_raw_values = chi_lambdas_braid(parts, word, q_value_for_chi, **chi_kwargs)
+        if _RUST_CHI_AVAILABLE:
+            chi_raw_values = chi_lambdas_braid(
+                parts, word, Q_50_DIGIT_STR, precision="mpfr_50dps"
+            )
+        else:
+            import sympy as _sp
+            _qs = _sp.Symbol("q")
+            chi_raw_values = [
+                _sp.lambdify(_qs, chi_lambda_braid(shape, word, precision="symbolic_q"), "mpmath")(Q0)
+                for shape in parts
+            ]
         for shape, chi_raw in zip(parts, chi_raw_values):
             c_lam = content_sum(shape)
             w_lam = dim_q(shape, Q0, n_fac_q) ** 2 / n_fac_q
@@ -334,24 +343,18 @@ def main():
         if abs(den) < zero_tol:
             avg_c_mp = None
             a_K_first_mp = None
-            avg_c = None
-            a_K_first = None
             note = "denominator ~ 0 (degenerate Markov trace at q_0)"
         else:
-            # Keep full mpmath precision for the witness; convert to
-            # float only at the final report-emission stage so 50-dps
-            # results survive in the witness's `avg_content_c_beta_mp`
-            # string field.
+            # Keep full mpmath precision for the witness (serialized via fmt).
             avg_c_mp = num / den
             a_K_first_mp = 1 + w * avg_c_mp * h_val
-            avg_c = float(avg_c_mp)
-            a_K_first = float(a_K_first_mp)
             note = ""
+        avg_c_mps.append(avg_c_mp)
         at_braid_index = (case["braid_index_of_closure"] == n)
         print(f"  {case['name']:<52}  w={w:>+3} (computed), "
               f"comps={comps}, det={case['determinant']}, "
-              f"⟨c⟩_β={avg_c if avg_c is None else f'{avg_c:+.6f}':>12}, "
-              f"a_K(1st)={a_K_first if a_K_first is None else f'{a_K_first:+.4f}':>9}"
+              f"⟨c⟩_β={avg_c_mp if avg_c_mp is None else f'{float(avg_c_mp):+.6f}':>12}, "
+              f"a_K(1st)={a_K_first_mp if a_K_first_mp is None else f'{float(a_K_first_mp):+.4f}':>9}"
               f"  {note}")
         rows.append({
             "name": case["name"],
@@ -379,13 +382,11 @@ def main():
             "rows": per_lam,
             "numerator": str(num),
             "denominator": str(den),
-            # Full-precision (50-dps) string is the canonical witness
-            # value; the float fields are convenience truncations for
-            # downstream comparison at 53-bit precision.
+            # Full-precision strings via _precision.fmt / str.
             "avg_content_c_beta_mp": (None if avg_c_mp is None else str(avg_c_mp)),
             "a_K_first_order_mp": (None if a_K_first_mp is None else str(a_K_first_mp)),
-            "avg_content_c_beta": (None if avg_c is None else avg_c),
-            "a_K_first_order": (None if a_K_first is None else a_K_first),
+            "avg_content_c_beta": (None if avg_c_mp is None else fmt(avg_c_mp)),
+            "a_K_first_order": (None if a_K_first_mp is None else fmt(a_K_first_mp)),
             "note": note,
         })
     print()
@@ -441,7 +442,7 @@ def main():
 
     builder = (
         builder
-        .add_parameter("q_0", float(Q0))
+        .add_parameter("q_0", fmt(Q0))
         .add_parameter("q0_anchor", "proton")
         .add_parameter(
             "q0_anchor_note",
@@ -477,19 +478,18 @@ def main():
             # is a property of the two braid words.
             name="sigma1_cubed_B3_avg_c_nonzero_and_mirror_antisymmetric",
             computed=int(
-                rows[0]["avg_content_c_beta"] is not None
-                and rows[1]["avg_content_c_beta"] is not None
-                and abs(rows[0]["avg_content_c_beta"]
-                        + rows[1]["avg_content_c_beta"]) < 1e-6
-                and abs(rows[0]["avg_content_c_beta"]) > 0.1
+                avg_c_mps[0] is not None
+                and avg_c_mps[1] is not None
+                and abs(avg_c_mps[0] + avg_c_mps[1]) < mpf("1e-6")
+                and abs(avg_c_mps[0]) > mpf("0.1")
             ),
             expected=1,
         )
         .add_assertion(
             name="chiral_avg_c_not_universal_1",
             computed=int(
-                rows[0]["avg_content_c_beta"] is None
-                or abs(rows[0]["avg_content_c_beta"] - 1.0) > 0.1
+                avg_c_mps[0] is None
+                or abs(avg_c_mps[0] - 1) > mpf("0.1")
             ),
             expected=1,
         )

@@ -1,5 +1,6 @@
 import QOU.Core.KohnoAssemblyGL
 import BraidKnotOctonion.TensorEmbeddingGL
+import BraidKnotOctonion.KohnoUqCommute
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.LinearAlgebra.Pi
@@ -27,8 +28,12 @@ follow from the basis-free ones:
 * `kohnoT` (`toLin'_kohnoT`), `K0`–`K2`, `kohnoT_lin`, `kohnoT_apply` (the entries of (1.2.9));
 * `kohnoT_eq_rCheckN`: `T(q) = q · Ř^{rev}(q⁻¹)`, against the corpus's Jimbo matrix;
 * `kohnoT_sq` (from `kohnoTEnd_sq`, for every `q`) and `kohnoT_one`: `T(1)` is the flip;
-* `siteProd`, `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`: the `U_q(sl_d)` diagonal action on
-  `(ℂ^d)^{⊗n}` and `T(q)` at the sites `j, j+1`.
+* `siteProd` (`siteProd_apply`), `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`: the `U_q(sl_d)`
+  diagonal action on `(ℂ^d)^{⊗n}` and `T(q)` at the sites `j, j+1`;
+* `embedPair_kohnoT`: `T(q)` at the sites `i, j` is the word-basis table of the operator
+  `kohnoAtE` of `BraidKnotOctonion.KohnoUqCommute`, and (`commute_toMatrix'`) commuting operators
+  have commuting tables. The tables `siteProd` and `multiDiag` of `cartanK` are read off the
+  entries `cartanE_δ_apply`, `coprodE_δ_apply` proved there on `Module.End`.
 
 The tables stay in this module under the matrix-use exception of the owner card 2026-12-22
 ("Move them, grant the exception"; issue #13939).
@@ -165,9 +170,8 @@ theorem toLin'_kohnoT (q : ℂ) : toLin' (kohnoT (d := d) q) = kohnoTEnd q :=
 `kohnoTEnd_sq` read in the standard basis. -/
 theorem kohnoT_sq (q : ℂ) :
     kohnoT (d := d) q * kohnoT q = (1 - q ^ 2) • kohnoT q + q ^ 2 • 1 := by
-  apply Matrix.toLin'.injective
-  rw [toLin'_mul, map_add, map_smul, map_smul, toLin'_one, toLin'_kohnoT, ← Module.End.mul_eq_comp]
-  exact kohnoTEnd_sq q
+  have h := congrArg LinearMap.toMatrix' (kohnoTEnd_sq (R := ℂ) (ι := Fin d) q)
+  rwa [LinearMap.toMatrix'_mul, map_add, map_smul, map_smul, LinearMap.toMatrix'_one] at h
 
 /-- `T(1)` is the flip, i.e. the corpus's `Ř(1)`. -/
 theorem kohnoT_one : kohnoT (d := d) 1 = rCheckN 1 1 := by
@@ -182,6 +186,10 @@ theorem kohnoT_one : kohnoT (d := d) 1 = rCheckN 1 1 := by
 def siteProd {n : ℕ} (A : Fin n → Matrix (Fin d) (Fin d) ℂ) :
     Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
   Matrix.of fun a b => ∏ k, A k (a k) (b k)
+
+/-- The entries of `A_0 ⊗ ⋯ ⊗ A_{n−1}`: the product over the sites of the letter entries. -/
+theorem siteProd_apply {n : ℕ} (A : Fin n → Matrix (Fin d) (Fin d) ℂ) (a b : Fin n → Fin d) :
+    siteProd A a b = ∏ k, A k (a k) (b k) := rfl
 
 /-- Kohno's multi-diagonal map, `Δ^{(n)}(X) = Σ_k K ⊗ ⋯ ⊗ K ⊗ X ⊗ K⁻¹ ⊗ ⋯ ⊗ K⁻¹`
 (`X` at site `k`), from `Δ(X) = X ⊗ K⁻¹ + K ⊗ X`, `K = q^{h/2}`. -/
@@ -203,6 +211,72 @@ lemma Tsite_lin (q : ℂ) :
       q • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K1 +
       (1 - q ^ 2) • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K2 := by
   rw [Tsite, kohnoT_lin, embedPair_add, embedPair_add, embedPair_smul, embedPair_smul]
+
+/-! ## The tables as operators -/
+
+open QOU.SchurWeyl.KohnoUq (kohnoAtE kohnoAtE_δ)
+
+theorem toMatrix'_apply_δ {n : ℕ} (f : Module.End ℂ ((Fin n → Fin d) → ℂ))
+    (a b : Fin n → Fin d) : LinearMap.toMatrix' f a b = f (Pi.single b 1) a := by
+  rw [LinearMap.toMatrix'_apply, show (fun x => if x = b then (1 : ℂ) else 0) = Pi.single b 1
+    from by funext x; simp [Pi.single_apply]]
+
+/-- Commuting operators have commuting word-basis tables. -/
+theorem commute_toMatrix' {n : ℕ} {f g : Module.End ℂ ((Fin n → Fin d) → ℂ)}
+    (h : Commute f g) : Commute (LinearMap.toMatrix' f) (LinearMap.toMatrix' g) := by
+  show _ * _ = _ * _
+  rw [← LinearMap.toMatrix'_mul, ← LinearMap.toMatrix'_mul, h.eq]
+
+/-- **`T(q)` at the sites `i, j` is the table of `kohnoAtE q q⁻¹ i j`.** -/
+theorem embedPair_kohnoT {n : ℕ} {i j : Fin n} (hij : i ≠ j) {q : ℂ} (hq : q ≠ 0) :
+    embedPair i j (kohnoT (d := d) q) = LinearMap.toMatrix' (kohnoAtE q q⁻¹ i j) := by
+  ext a b
+  rw [toMatrix'_apply_δ, kohnoAtE_δ (mul_inv_cancel₀ hq), embedPair_apply, kohnoT_apply]
+  by_cases h1 : a = b
+  · subst h1
+    have hoff : ∀ k, k ≠ i → k ≠ j → a k = a k := fun _ _ _ => rfl
+    rw [if_pos hoff]
+    by_cases hb : a i = a j
+    · simp [hb]
+    · have hne : a ≠ a ∘ Equiv.swap i j := fun e => hb (by
+        have := congrFun e i; simpa using this)
+      by_cases hlt : a j < a i
+      · simp [hb, hlt, Ne.symm hne, Prod.ext_iff, Ne.symm hb]
+      · simp [hb, hlt, Ne.symm hne, Prod.ext_iff, Ne.symm hb]
+  · by_cases h2 : a = b ∘ Equiv.swap i j
+    · subst h2
+      have hb : b i ≠ b j := fun e => h1 (by
+        funext k
+        by_cases ki : k = i
+        · subst ki; simp [e]
+        · by_cases kj : k = j
+          · subst kj; simp [e]
+          · simp [Equiv.swap_apply_of_ne_of_ne ki kj])
+      have hoff : ∀ k, k ≠ i → k ≠ j → (b ∘ Equiv.swap i j) k = b k := fun k hi hj => by
+        simp [Equiv.swap_apply_of_ne_of_ne hi hj]
+      rw [if_pos hoff]
+      simp [hb, Ne.symm hb]
+      split_ifs <;> simp [h1]
+    · by_cases hoff : ∀ k, k ≠ i → k ≠ j → a k = b k
+      · have hA : ¬ (a i = b i ∧ a j = b j) := fun ⟨e1, e2⟩ => h1 (by
+          funext k
+          by_cases ki : k = i
+          · subst ki; exact e1
+          · by_cases kj : k = j
+            · subst kj; exact e2
+            · exact hoff k ki kj)
+        have hB : ¬ (b i = a j ∧ b j = a i) := fun ⟨e1, e2⟩ => h2 (by
+          funext k
+          by_cases ki : k = i
+          · subst ki; simp [e2]
+          · by_cases kj : k = j
+            · subst kj; simp [e1]
+            · simp [Equiv.swap_apply_of_ne_of_ne ki kj, hoff k ki kj])
+        rw [if_pos hoff]
+        simp only [Prod.mk.injEq, hA, hB, false_and, and_false, if_false, add_zero]
+        split_ifs <;> simp [h1, h2]
+      · rw [if_neg hoff]
+        split_ifs <;> simp [h1, h2]
 
 end Tq
 

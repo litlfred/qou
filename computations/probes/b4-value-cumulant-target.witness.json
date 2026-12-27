@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-05T18:00:41.962139+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:48:50.822225+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "cumulant_reconstruction_exact",
@@ -22,8 +22,8 @@
   "durationMs": 0,
   "computation": "b4-value-cumulant-target",
   "scriptFile": "b4_value_cumulant_target_probe.py",
-  "scriptHash": "0afdc8de75bc",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "3a452028e1c7",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,14 +31,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -73,5 +72,7 @@
     "gates_cleared": "I-par (#3395), I-conn (#3398), I-ceil (#3400)",
     "remaining": "b₄^even value = [1^4]-projected 4-nucleon Markov trace (branching combiner + 77-partition ⁴He χ)"
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "computes connected 4-body cumulant target b4 directly from AME 3He/4He binding energies; no q0 dependence"
 }

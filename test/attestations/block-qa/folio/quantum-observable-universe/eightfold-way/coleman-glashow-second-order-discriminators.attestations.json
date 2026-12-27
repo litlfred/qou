@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/coleman-glashow-second-order-discriminators",
+    "path": "folio/quantum-observable-universe/eightfold-way/coleman-glashow-second-order-discriminators"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25c75efe657a",
+          "ts": "7f1b4674c774"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:23:56.963538Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-4 = lean/QOU/EightfoldWay/GammaGammaQuarkHookAndColemanGlashow.lean coleman_glashow_first_order_and_su3_27plet_freedom, coleman_glashow_two_body_blind_and_borromean_vandermonde (+borromean_vandermonde_cg_neg_of_ordered), coleman_glashow_qCheb_second_order_zero_parameter_law (lean.ref), coleman_glashow_twoStep_qCheb_companion_law; hypotheses match (1<q, q*qi=1, model laws stated as definitions in Scope). Hand-checked: 3-body Vandermonde sign, CG=-kI d(d-2), item 4 reduces to [6]+[2]=(d^2-2)[4]. Proof .md explains each ring identity. Compiled exit 0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

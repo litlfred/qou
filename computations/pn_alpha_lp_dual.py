@@ -70,7 +70,8 @@ from mass_tower_operator_valued import mass_from_tower
 from pyhecke.gram import atom_per_generator_volumes
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p for E_0 anchor
 
-E_0_CAL_MEV = float(M_P_MEV_VALIDATION) / 1178995.5254  # proton tower → m_p MeV
+from decimal import Decimal
+E_0_CAL_MEV = float(M_P_MEV_VALIDATION) / float(Decimal("1178995.5254"))  # proton tower → m_p MeV
 B_AME_D_MEV = _NI.AME2020_B_H2_MEV  # deuteron AME2020
 
 

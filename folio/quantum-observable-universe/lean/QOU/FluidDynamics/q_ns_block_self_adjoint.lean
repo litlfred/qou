@@ -100,7 +100,8 @@ theorem fieldPlus_betaDelta_pow (r : ℕ) :
     have hq0 : (q : K) ≠ 0 := q.ne_zero
     have h : ((q : K) * q) ^ (r + 1) * (((q : K)⁻¹ * (q : K)⁻¹) * ((q : K)⁻¹ * (q : K)⁻¹)) ^ (r + 1)
         = ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) := by
-      rw [← mul_pow]; congr 1; field_simp
+      rw [← mul_pow]; congr 1
+      linear_combination ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * (q : K)⁻¹ + 1)) * mul_inv_cancel₀ hq0
     match_scalars <;> first | ring1 | linear_combination (-((q : K) * q + 1)) * h
 
 /-- `X₊(ζ^k) βδ = q⁻¹[k]_{q²} (q² ζ^k + q³ ζ^{k+1})`, including `k = 0`. -/
@@ -211,8 +212,9 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
       smul_zero, zero_add, smul_smul, smul_mul_assoc, one_mul, pow_zero, one_mul, smul_smul]
     congr 1
     simp only [qi_eq_inv, jk_zero, jk_one, mul_zero, zero_mul, zero_add]
-    field_simp
-    ring
+    linear_combination (-(((q : K) * q) ^ r * ((q : K) * q) ^ r) *
+      jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) *
+        ((q : K) * q + 1 + (q : K) * (q : K)⁻¹)) * mul_inv_cancel₀ hq0
   | succ k =>
     rw [fieldPlus_zeta_pow_betaDelta_pow, map_add, map_smul, map_smul,
       fieldMinus_zeta_pow_betaDelta_pow q k r, fieldMinus_zeta_pow_betaDelta_pow q (k + 1) r, blapX,
@@ -221,7 +223,15 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
     simp only [Units.val_inv_eq_inv_val] at hr hk
-    match_scalars <;> simp only [← hr, ← hk] <;> field_simp <;> ring
+    have e : (q : K) * (q : K)⁻¹ = 1 := mul_inv_cancel₀ hq0
+    have e2 : ((q : K) * q) ^ (2 * r + 1) = ((q : K) * q) ^ r * ((q : K) * q) ^ r * ((q : K) * q) := by
+      ring
+    have e1 : ((q : K) * q) ^ (r + 1) = ((q : K) * q) ^ r * ((q : K) * q) := pow_succ _ _
+    match_scalars <;> simp only [← hr, ← hk]
+    · simp only [e2, e1]
+      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1))*(jk ((q : K)⁻¹ * (q : K)⁻¹) (r + 1))*(((q : K) * q) ^ r)^2*((q : K))) * e
+    · simp only [e2, e1]
+      linear_combination (-(jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2))*(jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1))*(((q : K) * q) ^ r)^2*(((q : K))^2 + ((q : K))*((q : K)⁻¹) + 1)) * e
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :
     fieldMinus q (fieldPlus q (ev q P * (β q * δ q) ^ (r + 1))) =
@@ -283,7 +293,8 @@ theorem haarState_mul_lap_block (a : OqSU2 K q) (r : ℕ) (Q : K[X]) :
   have key : (q : K) * q * (((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1) * ((q : K)⁻¹ * (q : K)⁻¹) ^ (r + 1))
       = ((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) := by
     rw [← pow_add, show r + 1 + (r + 1) = 2 * r + 1 + 1 by ring, pow_succ]
-    field_simp
+    linear_combination (((q : K)⁻¹ * (q : K)⁻¹) ^ (2 * r + 1) * ((q : K) * (q : K)⁻¹ + 1)) *
+      mul_inv_cancel₀ hq0
   linear_combination
     (haarState q (fieldMinus q (fieldPlus q a) * ((α q * γ q) ^ (r + 1) * ev q Q))) * key
 
@@ -298,7 +309,8 @@ theorem lap_block_self_adjoint (r : ℕ) (P Q : K[X]) :
     fieldMinus_fieldPlus_ev_betaDelta_pow, smul_mul_assoc, map_smul, smul_eq_mul, ← mul_assoc]
   have key : (qi * qi) ^ (2 * r + 1) * (((q : K) * q) ^ (2 * r + 1)) = 1 := by
     rw [← mul_pow, Units.val_inv_eq_inv_val,
-      show (q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * q) = 1 by field_simp, one_pow]
+      show (q : K)⁻¹ * (q : K)⁻¹ * ((q : K) * q) = 1 by
+        linear_combination ((q : K) * (q : K)⁻¹ + 1) * mul_inv_cancel₀ hq0, one_pow]
   linear_combination
     (-haarState q (ev q (Lb q r P) * (β q * δ q) ^ (r + 1) * (α q * γ q) ^ (r + 1) * ev q Q)) * key
 
@@ -351,33 +363,23 @@ theorem bdiag_mul_eq (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (r n : �
     bdiag q r n * ((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ (n + 2 * r + 1) =
       (((q : K) * q) ^ (n + 1) - 1) * (((q : K) * q) ^ (n + 2 * r + 2) - 1) := by
   have hq0 : (q : K) ≠ 0 := q.ne_zero
-  have h1 : (q : K) * q ≠ 1 := by simpa using hp 0
-  have h2 : (q : K) * q * ((q : K) * q) ≠ 1 := by simpa [pow_two] using hp 1
-  have hi1 : (q : K)⁻¹ * (q : K)⁻¹ ≠ 1 := by
-    intro h; apply h1
-    rw [← inv_inv ((q : K) * q), mul_inv, h, inv_one]
-  have hi2 : (q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹) ≠ 1 := by
-    intro h; apply h2
-    simpa [mul_inv] using congrArg Inv.inv h
-  have hs1 : ((q : K) * q - 1) ≠ 0 := sub_ne_zero.mpr h1
-  have hs2 : ((q : K) ^ 2 - 1) ≠ 0 := by rwa [pow_two]
-  have ht2 : (1 : K) - (q : K) ^ 2 ≠ 0 := by
-    intro h; apply h1; rw [← pow_two]; linear_combination -h
-  have ht4 : (1 : K) - (q : K) ^ 4 ≠ 0 := by
-    intro h; apply h2; linear_combination -h
+  have e : (q : K) * (q : K)⁻¹ = 1 := mul_inv_cancel₀ hq0
+  have hr : (q : K) ^ r * (q : K)⁻¹ ^ r = 1 := by rw [← mul_pow, e, one_pow]
+  have hJ := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1)
   cases n with
   | zero =>
     simp only [bdiag, qi_eq_inv]
-    simp only [jk_eq_div hi2]
-    simp only [← mul_inv, inv_pow]
-    field_simp
-    ring
+    generalize jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) = J at hJ ⊢
+    linear_combination (-((q : K))^4*((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)) * hJ + (((q : K) ^ r)^4*(((q : K)) - 1)*(((q : K)) + 1)*((J)*((q : K))^4 + (J)*((q : K))^3*((q : K)⁻¹)^3 + (J)*((q : K))^3*((q : K)⁻¹) + (J)*((q : K))^2*((q : K)⁻¹)^2 - ((q : K))^3*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 - ((q : K))^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 - ((q : K))*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) - ((q : K)⁻¹ ^ r)^4)) * e + (-(((q : K)) - 1)*(((q : K)) + 1)*(((q : K) ^ r)*((q : K)⁻¹ ^ r) + 1)*(((q : K) ^ r)^2*((q : K)⁻¹ ^ r)^2 + 1)) * hr
   | succ k =>
     simp only [bdiag, qi_eq_inv]
-    simp only [jk_eq_div hi1, jk_eq_div hi2]
-    simp only [← mul_inv, inv_pow]
-    field_simp
-    ring
+    have hk : (q : K) ^ k * (q : K)⁻¹ ^ k = 1 := by rw [← mul_pow, e, one_pow]
+    have hA := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹) (k + 1)
+    have hB := jk_mul_sub_one ((q : K)⁻¹ * (q : K)⁻¹) (k + 2)
+    generalize jk ((q : K)⁻¹ * (q : K)⁻¹ * ((q : K)⁻¹ * (q : K)⁻¹)) (r + 1) = J at hJ ⊢
+    generalize jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 1) = A at hA ⊢
+    generalize jk ((q : K)⁻¹ * (q : K)⁻¹) (k + 2) = B at hB ⊢
+    linear_combination ((B)*((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*(((q : K)⁻¹) - 1)*(((q : K)⁻¹) + 1)) * hJ + ((B)*((q : K) ^ k)^4*((q : K))^10*((q : K) ^ r)^4*(((q : K)⁻¹) - 1)*(((q : K)⁻¹) + 1)) * hA + (((q : K) ^ k)^2*((q : K))^8*((q : K) ^ r)^4*(((q : K) ^ k)^2*((q : K))^2*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^2 + ((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^4 - 1)) * hB + (((q : K) ^ k)^2*((q : K) ^ r)^4*((A)*(B)*((q : K) ^ k)^2*((q : K))^10 - (A)*(B)*((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹)^3 + 2*(A)*(B)*((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹) - (A)*(B)*((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹)^2 - (A)*(B)*((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹) + (B)*(J)*((q : K))^8 - (B)*(J)*((q : K))^7*((q : K)⁻¹)^5 + (B)*(J)*((q : K))^7*((q : K)⁻¹)^3 + 2*(B)*(J)*((q : K))^7*((q : K)⁻¹) - (B)*(J)*((q : K))^6*((q : K)⁻¹)^4 + (B)*(J)*((q : K))^6*((q : K)⁻¹)^2 - (B)*(J)*((q : K))^5*((q : K)⁻¹)^3 - (B)*(J)*((q : K))^5*((q : K)⁻¹) - (B)*(J)*((q : K))^4*((q : K)⁻¹)^2 + ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^5 - ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^3 - ((q : K) ^ k)^2*((q : K))^9*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^4 - ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^8*((q : K)⁻¹ ^ k)^2 + ((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^3 - ((q : K) ^ k)^2*((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^6*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹)^2 - ((q : K) ^ k)^2*((q : K))^6*((q : K)⁻¹ ^ k)^2 + ((q : K) ^ k)^2*((q : K))^5*((q : K)⁻¹ ^ k)^4*((q : K)⁻¹) + ((q : K) ^ k)^2*((q : K))^4*((q : K)⁻¹ ^ k)^4 + ((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^7 - ((q : K))^7*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^3 - ((q : K))^7*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 + ((q : K))^6*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^6 - ((q : K))^6*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹)^2 - ((q : K))^6*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 + ((q : K))^5*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^5 - ((q : K))^5*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹) - ((q : K))^5*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) + ((q : K))^4*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^4 - ((q : K))^4*((q : K)⁻¹ ^ k)^2 - ((q : K))^4*((q : K)⁻¹ ^ r)^4 + ((q : K))^3*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^3 + ((q : K))^2*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹)^2 + ((q : K))*((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4*((q : K)⁻¹) + ((q : K)⁻¹ ^ k)^2*((q : K)⁻¹ ^ r)^4)) * e + (-((q : K) ^ r)^4*(((q : K) ^ k)*((q : K)⁻¹ ^ k) + 1)*(((q : K) ^ k)^2*((q : K))^8 + ((q : K) ^ k)^2*((q : K))^6 - ((q : K) ^ k)^2*((q : K))^4*((q : K)⁻¹ ^ k)^2 - ((q : K)⁻¹ ^ r)^4)) * hk + (-(((q : K) ^ k)*((q : K))^2 - 1)*(((q : K) ^ k)*((q : K))^2 + 1)*(((q : K) ^ r)*((q : K)⁻¹ ^ r) + 1)*(((q : K) ^ r)^2*((q : K)⁻¹ ^ r)^2 + 1)) * hr
 
 /-! ### Triangularity of `Lb r` -/
 

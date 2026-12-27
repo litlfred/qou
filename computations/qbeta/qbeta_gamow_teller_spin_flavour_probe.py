@@ -181,7 +181,7 @@ def _main() -> int:
     import sys
     sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
     from qou_substrate.constants import q_at
-    q0 = mp.mpf(str(q_at()))
+    q0 = q_at(mp.mp.dps)
     R, cg, extra = g1_ratio()
     q3 = q**2 + 1 + q**-2
     closed = {"R_plus": 2 + q**-2, "R_minus": 2 + q**2,

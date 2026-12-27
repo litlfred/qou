@@ -46,10 +46,12 @@ theorem HasPoint.comp {k F : Type*} [Field k] [Field F] [Algebra k F] {ν : F �
   refine ⟨z 0 / σ.symm (z (π 0) / y), div_ne_zero (hz 0) hu, fun i => ?_⟩
   have e : σ (z i / (z 0 / σ.symm (z (π 0) / y)) - algebraMap k F (P (π i))) =
       z (π i) / y - algebraMap k F (P (π i)) := by
-    rw [show z i / (z 0 / σ.symm (z (π 0) / y)) = z i / z 0 * σ.symm (z (π 0) / y) by field_simp,
+    rw [show z i / (z 0 / σ.symm (z (π 0) / y)) = z i / z 0 * σ.symm (z (π 0) / y) by
+      rw [div_div_eq_mul_div, mul_div_right_comm],
       map_sub, map_mul, hσ, σ.apply_symm_apply, σ.commutes]
     have := hz (π 0)
-    field_simp
+    simp only [div_eq_mul_inv]
+    linear_combination (z (π i) * y⁻¹) * mul_inv_cancel₀ this
   rcases hP (π i) with h0 | h0
   · exact .inl ((map_eq_zero σ).1 (e.trans h0))
   · exact .inr (by change 1 ≤ ν (σ _); rw [e]; exact h0)
@@ -58,8 +60,8 @@ theorem HasPoint.comp {k F : Type*} [Field k] [Field F] [Algebra k F] {ν : F �
 transitively** (Braden and Disney-Hogg, Proposition 3.3). The points are listed in
 `IsBring.weierstrass_points`, and the automorphism group is `S₅` by `IsBring.autEquivPerm`.
 
-Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: that the meromorphic functions on
-the Riemann surface of Bring's curve are this function field) -/
+Cited result: s40879-023-00706-0#proposition:3.3 (part; missing: the statement for
+the Riemann surface, which is `RiemannSurfaceField.bring_weierstrass`) -/
 theorem IsBring.weierstrass_transitive {k : Type*} [Field k] [IsAlgClosed k] {F : Type*} [Field F]
     [Algebra k F] {z : Fin 5 → F} (h : IsBring k z) (h30 : (30 : k) ≠ 0) {α β γ : k}
     (hR : IsRoots 1 α β γ) {ν ν' : F → ℤ} (hν : ν ∈ curvePoints k F) (hν' : ν' ∈ curvePoints k F)

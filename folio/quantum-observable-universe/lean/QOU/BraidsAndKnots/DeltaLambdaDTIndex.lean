@@ -46,6 +46,7 @@
 
   Scope / discipline (STRICT).  This is the per-partition `Δ_λ` factor.  It is
   NOT a binding-energy closure: the many-body A=3 magnitude scalar
+  -- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
   `r* = μ₃/c₃ ≈ 1.585` is a distinct, still-open cluster-integral object,
   walled from every route (Hecke level / geometric `W_λ` / coordination edge /
   Milnor / Vassiliev; see `docs/coordination/option-e.md`).  Nothing here is

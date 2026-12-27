@@ -69,7 +69,11 @@ lemma marked_iff (hS : ∀ φ : X₀.X ≃ₜ X₀.X, IsBiholomorphism φ → �
 
 variable (X₀ S)
 
-open Classical in
+/- Which surfaces are biholomorphic to `X₀`, and which points are marked, are taken as decidable
+hypotheses rather than decided by classical logic. -/
+variable [∀ X : CompactRiemannSurface, Decidable (Biholomorphic X X₀)]
+  [∀ (X : CompactRiemannSurface) (P : X.X), Decidable (Marked X₀ S X P)]
+
 /-- The new dimensions: changed only on surfaces biholomorphic to `X₀`. -/
 noncomputable def newEll (X : CompactRiemannSurface) (P : X.X) (n : ℕ) : ℕ :=
   if Biholomorphic X X₀ then (if Marked X₀ S X P then ellSimple n else ellPlain n)
@@ -107,6 +111,7 @@ lemma newWeight_ne_zero (hg : T.genus X₀ = 3) {X : CompactRiemannSurface}
   · simp [newEll_marked T h hP, weight_simple, hP]
   · simp [newEll_unmarked T h hP, weight_plain, hP]
 
+omit [∀ X : CompactRiemannSurface, Decidable (Biholomorphic X X₀)] in
 lemma biholomorphic_congr {X Y : CompactRiemannSurface} {φ : X.X ≃ₜ Y.X}
     (h : IsBiholomorphism φ) : Biholomorphic Y X₀ ↔ Biholomorphic X X₀ :=
   ⟨fun ⟨ψ, hψ⟩ => ⟨φ.trans ψ, h.trans hψ⟩, fun ⟨ψ, hψ⟩ => ⟨φ.symm.trans ψ, h.symm.trans hψ⟩⟩

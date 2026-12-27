@@ -12,12 +12,15 @@
   ],
   "label": "prf:hadron-exists",
   "kind": "proof",
-  "title": "Proof of existence of hadrons",
+  "title": "Proof that a crossing-stable hadron exists",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+    "papers/quantum-observable-universe/blocks/prop-positive-braid-genus",
+    "papers/quantum-observable-universe/blocks/def-hadron"
   ],
   "cites": [
-    "references/rolfsen"
+    "references/alexander1924",
+    "references/reidemeister1932"
   ],
   "leanRef": "qou:QOU.HadronExists.hadron_exists_stable",
   "text": "hadron-exists-proof.md",

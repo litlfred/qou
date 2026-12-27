@@ -11,9 +11,12 @@ reading needs.
   `σ ↦ σ⁻¹` and `q ↦ q⁻¹`. Using the Hecke relation in the form `σ⁻¹ = σ - (q - q⁻¹)`,
   `q⁻¹ - σ⁻¹ = q - σ`. So the singlet channel lies in the mirror-even sector, as a CP-even
   scalar should.
-* `cupcap_sq`: `e² = -(d) e` with `d = -(q + q⁻¹)` the loop value, i.e. `e² = [2]_q e`.
+* `cupcap_sq`: `e² = [2]_q e`, so the loop value of `e` is `+[2]_q = q + q⁻¹` (the ev
+  closure). The value `d = -(q + q⁻¹)` is the loop of `U = -e`, the straight-snake ε cup–cap
+  (`VevDoubletLoopClosure.hecke_cupcap_eq_neg`), for which `U² = d U`; it is not the loop of `e`.
 * `complement_qdim`: the complement of the singlet in `V ⊗ V*` has quantum dimension
-  `d² - 1 = q² + 1 + q⁻²`, which is mirror-invariant and equals `3` at `q = 1`
+  `[2]_q² - 1 = q² + 1 + q⁻²` (written below with `d = -[2]_q`, which has the same square),
+  which is mirror-invariant and equals `3` at `q = 1`
   (`complement_qdim_one`): three Goldstone modes.
 
 Ring-first, no division, no `sorry`.

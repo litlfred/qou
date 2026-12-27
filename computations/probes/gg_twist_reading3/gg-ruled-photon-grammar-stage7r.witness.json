@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-21T12:08:56.719398+00:00",
-  "commitSha": "2ae54ab401071cea1ddab17b6fc54465011fa29d",
+  "computedAt": "2026-12-23T16:03:52.433947+00:00",
+  "commitSha": "0038042636a93a32762d2707b86bdb66969f2308",
   "assertions": [
     {
       "name": "exact_engine_agrees",
@@ -20,24 +20,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 66,
   "computation": "gg-ruled-photon-grammar-stage7r",
   "scriptFile": "gg_ruled_photon_grammar_probe.py",
-  "scriptHash": "eef48f01cb7a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "34082c9b4c61",
+  "scriptCommitSha": "0038042636a93a32762d2707b86bdb66969f2308",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -48,7 +51,7 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "reading 3 at the proton pin, convention D",
   "description": "PROBE stage 7R: gamma-gamma grammar on the ruled photon (fourth term s0 s1^-1); FrobeniusSelected over arms V / A (bilinear terms) / B (all terms), cost = crossing count of the free-reduced word, all ties reported.",
-  "exact_engine_max_diff": "1.056108206e-39",
+  "exact_engine_max_diff": "1.010190458e-39",
   "max_crossings": 10,
   "arm_V": {
     "letters": {

@@ -47,14 +47,14 @@ open Finset
 /-- The **quantum integer** `[n]_q = ∑_{i<n} qⁱ = 1 + q + ⋯ + q^{n-1}`.  Mirrors
 the corpus `QOU.MathlibExt.qInt` (`QIntegerFactorial.lean`); reproduced locally
 so this refutation verifies against Mathlib alone. -/
-abbrev qIntGeo {K : Type*} [Field K] (q : K) (n : ℕ) : K :=
+abbrev qIntGeo {K : Type*} [CommRing K] (q : K) (n : ℕ) : K :=
   QOU.QInteger.qIntGeo q n
 
 /-! ## 1. The `q = 1` vacuity engine — every integer is a `q=1` quantum integer -/
 
 section Vacuity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **`q = 1` quantum-integer spectrum is all of `ℕ`.**  `[n]_q|_{q=1} = n`.
 This is the vacuity engine: since *every* natural number `n` equals `[n]_1`, a

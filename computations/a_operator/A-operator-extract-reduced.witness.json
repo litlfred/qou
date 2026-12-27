@@ -466,5 +466,7 @@
     "total_ambient": 17250,
     "total_rank": 2328,
     "compression_factor": 0.13495652173913045
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lopatkin2026",
+  "type": "article",
+  "title": "Hochschild cohomology of Temperley–Lieb algebras: a Kauffman diagram perspective",
+  "author": [
+    {
+      "family": "Lopatkin",
+      "given": "Viktor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "note": "arXiv:2611.04022v1 [math.RA], 2 Nov 2026. Preprint, not refereed; declares AI-assisted research and manuscript preparation. Uses: Proposition 18.1 (formalised), Theorems 1.2 and 19.4 (cited).",
+  "URL": "https://arxiv.org/abs/2611.04022"
+}

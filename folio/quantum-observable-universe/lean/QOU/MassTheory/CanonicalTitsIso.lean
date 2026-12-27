@@ -57,7 +57,7 @@ theorem smul_eq_self_pins_one {R V : Type*} [Ring R] [AddCommGroup V] [Module R 
   · exact sub_eq_zero.mp hc
   · exact absurd hg hG
 
-variable {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [Field k]
+variable {n : Type*} [Fintype n] [DecidableEq n] {k : Type*} [CommRing k] [IsDomain k]
 
 omit [DecidableEq n] in
 /-- **The canonical (`*`-isometric) frame pins `c = 1`.** If the τ-intertwiner `T`

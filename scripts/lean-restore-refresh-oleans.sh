@@ -42,11 +42,14 @@ if ! $FORCE && [ -f "$MARK" ] && [ "$(cat "$MARK")" = "$HEAD" ]; then
   exit 0
 fi
 
-T=$(mktemp -d)
-trap 'rm -rf "$T"' EXIT INT TERM
+# Reclaim stale temp repos left by previously SIGKILLed / timed-out runs (>60m old).
+find /tmp -maxdepth 1 -type d -name 'lean-refresh-tmp.*' -mmin +60 -exec rm -rf {} + 2>/dev/null || true
+
+T=$(mktemp -d /tmp/lean-refresh-tmp.XXXXXX)
+trap 'rm -rf "$T"' EXIT INT TERM HUP
 git init -q "$T"
 git -C "$T" remote add origin "$URL"
-git -C "$T" fetch --depth=1 -q origin "$BRANCH"
+git -C "$T" fetch --no-tags --depth=1 -q origin "$BRANCH"
 C=$(git -C "$T" rev-parse FETCH_HEAD)
 parts=$(git -C "$T" ls-tree --name-only "$C" | grep '^lake-oleans\.tgz\.part' | sort)
 [ -n "$parts" ] || { echo "lean-restore-refresh: no lake-oleans.tgz.part* on $BRANCH" >&2; exit 1; }

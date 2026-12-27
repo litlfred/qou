@@ -1,0 +1,41 @@
+{
+ "id": "alpha-formation-polonium-equal-level",
+ "bean": "qou-o6v0",
+ "prereg": "PREREGISTRATION-polonium.md",
+ "pair_places": {
+  "shell5": 15,
+  "shell6": 21
+ },
+ "share": {
+  "10+10": "21/121",
+  "10+12": "23/143"
+ },
+ "rows": {
+  "210Po": {
+   "S": "0.0700394451108",
+   "needed": "91/10000",
+   "dex": "0.886301"
+  },
+  "212Po": {
+   "S": "0.0586213426526",
+   "needed": "59/500",
+   "dex": "-0.303826"
+  },
+  "214Po": {
+   "S": "0.111659700291",
+   "needed": "43/250",
+   "dex": "-0.187632"
+  }
+ },
+ "checks": {
+  "D1_212_and_214_within_0.5_dex": true,
+  "D2_210_too_large_by_0.5_dex": true
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-24T01:50:35.939330+00:00",
+ "scriptFile": "polonium_equal_level_probe.py",
+ "scriptHash": "e4ccba8bd7c5",
+ "commitSha": "2dfed9c0dab5c842f4ff22f08183f29b92c9b64a"
+}

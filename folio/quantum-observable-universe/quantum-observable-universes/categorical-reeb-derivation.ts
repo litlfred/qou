@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.CategoricalReebDerivation",
     validation: "not_checked",
   },
-  uses: ["def:frobenius-hopf-aether", "def:categorical-reeb"],
+  uses: ["def:frobenius-hopf-aether"],
   examples: ["ex:categorical-reeb-derivation-su2"],
   tags: ["reeb", "derivation", "observer-drift", "contact-geometry"],
   authorNotes: [

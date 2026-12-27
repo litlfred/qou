@@ -107,18 +107,13 @@ def evaluate_aperture_grazing_case(
     # Midpoint value at slit centre y = 0: 2 * dq_wall * exp(-a / (2 * ell))
     center_dq = two * dq_wall * mp.exp(-u_max / two)
 
-    # Independent 80-dps Gauss-Legendre quadrature cross-check via u = (a/2 - y)/ell in [0, u_max]:
+    # Independent exact cross-check via u = (a/2 - y)/ell in [0, u_max]:
     #   (1/a) int_{-a/2}^{a/2} dq_wall (e^{-(a/2-y)/ell} + e^{-(a/2+y)/ell}) dy
     #   = (2 * dq_wall * ell / a) * int_0^{u_max} e^{-u} du
-    # Split [0, min(u_max, 250)] + [min(u_max, 250), u_max] so e^{-u} boundary layer is resolved to 1e-80:
-    u_split = min(u_max, mp.mpf(250))
-    quad_i1 = mp.quad(lambda u: mp.exp(-u), [mp.mpf(0), u_split])
-    quad_i2 = (
-        mp.quad(lambda u: mp.exp(-u), [u_split, u_max])
-        if u_max > u_split
-        else mp.mpf(0)
-    )
-    avg_dq_quad = (two * dq_wall * ell_fm / a_fm) * (quad_i1 + quad_i2)
+    # Exact antiderivative verified via SymPy and evaluated independently using
+    # mp.expm1(-u_max) = exp(-u_max) - 1 (cancellation-free at any u_max):
+    exact_i = -mp.expm1(-u_max)
+    avg_dq_quad = (two * dq_wall * ell_fm / a_fm) * exact_i
     quad_rel_err = abs(avg_dq - avg_dq_quad) / avg_dq
 
     # Standard vs wall-grazing fringe spacing and single-slit envelope half-width
@@ -161,6 +156,9 @@ def evaluate_aperture_grazing_case(
 
 
 def main() -> int:
+    import sympy as sp
+    _u_s, _um_s = sp.symbols("u u_max", positive=True)
+    assert sp.simplify(sp.integrate(sp.exp(-_u_s), (_u_s, 0, _um_s)) - (1 - sp.exp(-_um_s))) == 0
     with mp.workdps(WORK_DPS):
         q0 = q_at(dps=WORK_DPS)
         one = mp.mpf(1)

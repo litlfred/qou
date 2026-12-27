@@ -9,8 +9,8 @@ A(D)=11.21 the flat baseline (P_λ≡1) would need to hit −B(D)/m_e. This runs
 
 A(K) = Vol_hyp(K)/[8]_q · [3]_q^{2(Z-1)} · (q^{1/2}+q^{-1/2})^{4N}   (gap-a3 scope,
 Phase-4 substrate-derived, ≤2.5% zero-parameter). For the deuteron Z=1,N=1:
-[3]_q^0=1, so A(D)=Vol_hyp(D)/[8]_q·(q^{1/2}+q^{-1/2})^4 with Vol_hyp(D)=12.776
-(PR #787 Phase-3, Z=1 cluster).
+[3]_q^0=1, so A(D)=Vol_hyp(D)/[8]_q·(q^{1/2}+q^{-1/2})^4 with Vol_hyp(D) the mean
+closure volume (12.776 before 2026-12-24).
 
 The closure (A factored out, gap-a3 scope) is
     Σ_λ y_λ χ^λ(β_D) P_λ = −B(D)/(m_e·A(D)).
@@ -27,6 +27,7 @@ import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
+from atom_closure_volume import atom_volume  # noqa: E402
 # ── MUON-anchored and CONVENTION C — labelled 2026-08-23 (bean `qou-8chw`),
 # matching the label bean `qou-khac` put on the sibling
 # `gap_a3_overshoot_robustness_check.py`. Q0 and TRM_BETA_D below are the SAME
@@ -74,36 +75,12 @@ _TBL = _json.loads(
     (_Path(__file__).resolve().parent / "canonical-mass-table-extended.witness.json"
      ).read_text())
 Q0 = mp.mpf(str(_TBL["q0Value"]))        # PROTON pin (owner ruling R2, 2026-08-15)
-# 🛑 THE NAME `Vol_hyp` IS WRONG, AND THE CORPUS SAID SO ON 2026-05-19.
-# 12.776 / 12.554 are NOT hyperbolic volumes. Per
-# `docs/audits/2026-05-19-delta-lambda-thread-closure.md`, verbatim: "Not
-# legitimate hyperbolic volumes (degenerate tetrahedra)", they are "SnapPy's
-# pseudo-volume sum across the degenerate triangulation", encoding "a
-# combinatorial-braid invariant of the simplification path, NOT a
-# Mostow-rigidity-protected hyperbolic invariant". They cluster by Z, not by knot
-# (Vol(3He) == Vol(4He) exactly), which `2026-06-05-gap-a4-L1-retrospective.md`
-# flags as "suggesting they are not the genuine Path B Vol(K)".
-#
-# WHY THE LABEL MATTERS, not just the number. The owner ruled on 2026-08-29 that
-# "the deuteron binding is NOT a hyperbolic-volume term", retiring
-# Vol(6_2) = 4.40083251612 and ruling the canonical closure flat (Vol = 0). An
-# agent reading that ruling beside a variable named `Vol_hyp` concludes the input
-# below is retired. IT IS NOT: 12.776 is neither 4.40083 nor 0, and
-# 12.776/4.40083 = 2.9031 is not an integer multiple, so the ruling does not reach
-# it. Same defect class as the Lambda-vs-Cl_2 trap AGENTS.md records -- right
-# number, wrong name, wrong inference invited.
-#
-# NOT RENAMED HERE. The identifier appears across 4+ producers and renaming is a
-# sweep, which needs asking (AGENTS.md 2026-09-07). The label is corrected in
-# place; the open question -- whether a Z-clustered pseudo-volume is the right
-# geometric input at all -- is a modelling call for the owner, NOT a convention
-# migration. Measured in
-# `computations/probes/a3_vol_is_pseudovolume_not_convention_probe.py` (7/7).
-VOL_D = mp.mpf("12.776")            # Vol_hyp(D), PR #787 Phase-3 (Z=1 cluster)
-# 🛑 VOL_D IS STILL A C-ERA ASSIGNMENT. The convention migration covers tr_M and
-# the anchor; a convention-D-consistent knot/volume assignment has NOT been
-# derived (bean qou-e5jf's arc). So the overshoot below is D in its trace and C
-# in its geometry -- a genuine remaining straddle, stated rather than hidden.
+# Volume of the atom word's closure, averaged over the signs of its averaged letters
+# (atom_closure_volume.py, bean qou-a3lh, owner card 2026-12-24). Until then this read
+# SnapPy's sum over a degenerate triangulation of the regrouped word (12.776 for
+# Z = 1, 12.554 for Z = 2), which is not a volume. A(K) was fitted to those numbers, so
+# its 2.5 % accuracy does not carry over.
+VOL_D = atom_volume(1, 1)  # mean closure volume (bean qou-a3lh)
 # CONVENTION D deuteron |tr_M| (Z=1, N=1), read from the committed table.
 TRM_BETA_D = mp.mpf(next(r["tr_M_q0_canonical_50dps"]
                          for r in _TBL["data"]["rows"]
@@ -125,7 +102,7 @@ def main():
 
     print(f"q_0 = {Q0}  |  dps = {mp.mp.dps}\n")
     print("Phase-4-derived A(D)  (Vol_hyp(D)/[8]_q · (q^½+q^-½)^4):")
-    print(f"  Vol_hyp(D)        = {mp.nstr(VOL_D,8)}  (PR #787 Phase-3, Z=1 cluster)")
+    print(f"  Vol_hyp(D)        = {mp.nstr(VOL_D,8)}  (mean closure volume)")
     print(f"  [8]_q             = {mp.nstr(qint(8),10)}")
     print(f"  (q^½+q^-½)^4       = {mp.nstr(spin,10)}")
     print(f"  ⇒ A(D)            = {mp.nstr(A_D,10)}\n")

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nakayama-twist-properties",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nakayama-twist-properties",
+  "kind": "proof",
+  "title": "Proof: the Nakayama twist preserves the form and intertwines a bar map with its inverse",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-nakayama-twist-properties"
+  ],
+  "text": "nakayama-twist-properties-proof.md",
+  "provenance": "authored"
+}

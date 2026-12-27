@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -42,8 +41,8 @@ former ~1% machine-evidence to exact.  The full colored `α ≥ 2` amplitude and
 ## Base ring (§7c)
 
 Generic: the fold lemmas need only `[CommRing R]` with a golden element
-`φ² = φ + 1`; the normalization identity needs only `[Field K]` with `s² = 5`
-(rational literals, no `ℝ`, no `Real.sqrt`, no ordering).
+`φ² = φ + 1`; the normalization section needs a commutative ring with `s² = 5` in which the integers it
+divides by are units (no `ℝ`, no `Real.sqrt`, no ordering).
 
 Refs:
 - [hikami2005brieskorn] https://doi.org/10.1142/S0129167X05003004 (eqs. 2.11–2.12, 3.1, 3.8, Thm. 10)
@@ -178,10 +177,10 @@ end Fold
 
 section Normalization
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Core normalization identity**: for `s² = 5` (a square root of 5 in any
-characteristic-zero field), `(10 − 2s)(10 + 2s) = 80`.  Under `s = √5` this is
+commutative ring), `(10 − 2s)(10 + 2s) = 80`.  Under `s = √5` this is
 exactly `((2/√5)·sin(π/5))² · D_Ê₈(ζ)² = 4` — i.e. the vacuum-node case of the
 factor-2-corrected modulus identity `|A_m(mark)|·D_Ê₈(ζ^m) = 2·|[mark]_{ζ^m}|` —
 since `sin²(π/5) = (10−2√5)/16` and `D_Ê₈(ζ)² = 10+2√5` (and Galois-symmetrically
@@ -191,26 +190,23 @@ theorem core_normalization (s : K) (hs : s ^ 2 = 5) :
   linear_combination (-4 : K) * hs
 
 /-- The vacuum-node modulus identity, first flat connection, written out:
-`(4/5)·((10−2s)/16)·(10+2s) = 4` — `|A₁(1)|² · D_Ê₈(ζ)² = 4·[1]²`. -/
-theorem vacuum_modulus_identity_first [CharZero K] (s : K) (hs : s ^ 2 = 5) :
-    (4 / 5 : K) * ((10 - 2 * s) / 16) * (10 + 2 * s) = 4 := by
-  field_simp
-  linear_combination (-4 : K) * hs
+`(4/5)·((10−2s)/16)·(10+2s) = 4`, with `a = 1/5` and `b = 1/16` — `|A₁(1)|² · D_Ê₈(ζ)² = 4·[1]²`. -/
+theorem vacuum_modulus_identity_first (s a b : K) (hs : s ^ 2 = 5) (ha : 5 * a = 1)
+    (hb : 16 * b = 1) : 4 * a * ((10 - 2 * s) * b) * (10 + 2 * s) = 4 := by
+  linear_combination -16 * a * b * hs + 4 * ha + 20 * a * hb
 
 /-- The vacuum-node modulus identity, second flat connection (Galois conjugate):
-`(4/5)·((10+2s)/16)·(10−2s) = 4`. -/
-theorem vacuum_modulus_identity_second [CharZero K] (s : K) (hs : s ^ 2 = 5) :
-    (4 / 5 : K) * ((10 + 2 * s) / 16) * (10 - 2 * s) = 4 := by
-  field_simp
-  linear_combination (-4 : K) * hs
+`(4/5)·((10+2s)/16)·(10−2s) = 4`, with `a = 1/5` and `b = 1/16`. -/
+theorem vacuum_modulus_identity_second (s a b : K) (hs : s ^ 2 = 5) (ha : 5 * a = 1)
+    (hb : 16 * b = 1) : 4 * a * ((10 + 2 * s) * b) * (10 - 2 * s) = 4 := by
+  linear_combination -16 * a * b * hs + 4 * ha + 20 * a * hb
 
-/-- The golden element `(1+s)/2` satisfies the fold relation `φ² = φ + 1`, tying
+/-- The golden element `(1+s)/2` (with `h = 1/2`) satisfies the fold relation `φ² = φ + 1`, tying
 the two sections: the fold parameter of `qi` at the first flat connection is the
 golden ratio of the same `√5` that carries the normalization identity. -/
-theorem golden_of_sqrt5 [CharZero K] (s : K) (hs : s ^ 2 = 5) :
-    ((1 + s) / 2) ^ 2 = (1 + s) / 2 + 1 := by
-  field_simp
-  linear_combination hs
+theorem golden_of_sqrt5 (s h : K) (hs : s ^ 2 = 5) (hh : 2 * h = 1) :
+    ((1 + s) * h) ^ 2 = (1 + s) * h + 1 := by
+  linear_combination h ^ 2 * hs + ((3 + s) * h + 1) * hh
 
 end Normalization
 

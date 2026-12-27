@@ -44,6 +44,15 @@ Exit codes: 0 clean, 1 crossing found, 3 merge base unavailable (UNKNOWN, never
 PASS). In a shallow clone it deepens the fetch (`--no-tags`) to find the merge base; it never
 compares against an origin/main that is ahead of HEAD.
 
+Speed (2026-12-26). The ratchets run in a pool of `-j/--jobs` workers (default 4;
+`--jobs 1` is serial), with the same output. `--fast` is **opt-in** until the
+owner approves it as the default. It gives the same verdict in a few minutes: per-file ratchets run on
+small base/head trees (scripts/, docs/audits/, the changed files), and cross-file
+ratchets are skipped when no path they scan changed. Any ratchet whose script,
+helper, `lean-qa.py` or config file changed falls back to the full trees.
+The merge gate uses the default (`--full`) until then; a full run on main stays
+the backstop either way.
+
 ### Scratch & refspec hygiene (`2026-12-16` — STRICT)
 
 - **Automatic & manual `$TMPDIR` base-archive pruning:** Each extracted merge-base tree (`strangler-ratchet-base-v4-<sha>`) occupies `~587 MB`. `scripts/strangler-ratchet-diff.py` automatically garbage-collects stale `strangler-ratchet-base-*` directories untouched for `> 30` minutes before extracting a new base archive. During rapid swarm waves, coordinators/stewards may also sweep stale caches older than 20 minutes via `find "${TMPDIR:-/tmp}" /tmp -maxdepth 1 -name 'strangler-ratchet-base-*' -mmin +20 -exec rm -rf {} + 2>/dev/null || true` — **never** run an age-unbounded `rm -rf $TMPDIR/strangler-ratchet-base-*` while sibling workers are active, or an in-flight sibling ratchet run will lose its `.findings-*.json` memos mid-check. To isolate a single worker's run completely, set `TMPDIR=/tmp/w<slot>-ratchet-tmp` with an `EXIT` trap removing `/tmp/w<slot>-ratchet-tmp`.
@@ -147,6 +156,17 @@ compares against an origin/main that is ahead of HEAD.
   `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
   counts over modules reachable from `QOU.lean`, import-cycle check, directory
   cut points), not by hand. Report the ranking method in the PR body.
+- **external-formulas (`F22`–`F30`, owner 2026-12-25):** run
+  `python3 scripts/external-formula-ratchet.py --check` (baseline
+  `docs/audits/external-formula-baseline.json`, registered in `compute-qa.py`
+  and `docs/coordination/strangler-instances.json`). Comparing predictions
+  against cited external experimental datasets (CODATA 2022, PDG 2024, AME2020,
+  NuFIT, Planck, FLAG, LIGO/NICER) on the target side is always permitted with
+  explicit citation and provenance. Adding a new probe that feeds an outside
+  continuum formula, published empirical/universal fit, or external numerical
+  input into the prediction itself fails the ratchet unless derived from QOU.
+  Drain each `F22`–`F30` dependency by replacing it with a QOU derivation and
+  shrinking `docs/audits/external-formula-baseline.json`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git

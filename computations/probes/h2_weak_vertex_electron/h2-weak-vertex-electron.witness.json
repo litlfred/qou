@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T14:23:01.284172+00:00",
-  "commitSha": "9f452f5d1f441b023f5f6dcd06243bf5c6ef9d7f",
+  "computedAt": "2026-12-23T15:26:28.983541+00:00",
+  "commitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "assertions": [
     {
       "name": "K1_W_eigenvalues",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 26,
   "computation": "h2-weak-vertex-electron",
   "scriptFile": "h2_weak_vertex_electron_probe.py",
-  "scriptHash": "6fad171dd8b2",
-  "scriptCommitSha": "67bfe8edb8ee29f00d75de06d748786b19686a75",
+  "scriptHash": "e5fb87cce703",
+  "scriptCommitSha": "a4ce00b57407df14a8d4646a676bac823a38e063",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,11 +32,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -7474,5 +7476,6 @@
       "V^3",
       "5"
     ]
-  ]
+  ],
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/noncommutative-jet",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/noncommutative-jet"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c3fb224c687e",
+          "ts": "8037d733c067"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:23:12.449427Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. lean/QOU/LiftingDescent/NoncommJet.lean: item 1 = TrivSqZeroExt A M (Mathlib product (a,m)(b,n)=(ab, a•n + m•b) for an A-bimodule): ncJet_section_mul, ncJet_retract_mul, ncJet_retract_section, ncJet_inr_sq; item 2 = skewPrimitive_sq (gx=-xg, x²=0 ⇒ (x⊗1+g⊗x)²=0 in B⊗_k B); item 3 = involution_anticommutes_d (g²=1 ⇒ (g⊗1)dg + dg(1⊗g) = 0). The Sweedler sentence is descriptive and the author note says the identification is not stated as a result. Proof md shows each expansion. Compiled lean-direct; #print axioms propext, Quot.sound."
+      }
+    ]
+  }
+}

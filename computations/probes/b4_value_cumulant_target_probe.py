@@ -118,7 +118,11 @@ def main() -> int:
     )
     wb.add_assertion("cumulant_reconstruction_exact", computed=mp.nstr(recon, 8), expected=mp.nstr(B["4He"], 8), tolerance=1e-6)
     wb.add_assertion("b4_target_within_iceil_room", computed=str(bool(b4 < i_ceil_room)), expected="True")
-    out = wb.save(extra={"auditOnly": True})
+    out = wb.save(extra={
+        "auditOnly": True,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "computes connected 4-body cumulant target b4 directly from AME 3He/4He binding energies; no q0 dependence",
+    })
 
     print("=== Value leg step 1 — connected 4-body cumulant target ===")
     print(f"  b2 (pair)             = {float(b2):.4f} MeV")

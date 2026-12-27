@@ -51,7 +51,7 @@ for p in (str(HERE / "substrate"), str(HERE)):
 
 import mpmath as mp  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps
+from _precision import fmt, set_compute_dps
 set_compute_dps()
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION,
@@ -139,42 +139,45 @@ def main() -> int:
     m2_He, m3_He, m4_He = counts["4He"]
     e4 = (bs["4He"] - e2 * m2_He - e3 * m3_He) / m4_He        # ⁴He: M4=1 ⇒ e4 = residual
     print(f"\n  per-order energies (pinned on D/T/⁴He, 3 anchors):")
-    print(f"    e₂ = {float(e2):.4f} MeV (deuteron bond)")
-    print(f"    e₃ = {float(e3):.4f} MeV (triton 3-body)")
-    print(f"    e₄ = {float(e4):.4f} MeV (⁴He 4-body — doubly-magic)")
+    print(f"    e₂ = {mp.nstr(e2, 6)} MeV (deuteron bond)")
+    print(f"    e₃ = {mp.nstr(e3, 6)} MeV (triton 3-body)")
+    print(f"    e₄ = {mp.nstr(e4, 6)} MeV (⁴He 4-body — doubly-magic)")
 
     # PREDICT A≥5 two ways: (i) e2·M2+e3·M3 (3-body only), (ii) +e4·M4 (with 4-clique)
     print(f"\n### Forward predictions at A≥5 (B_pred / B_strong)")
     print(f"  {'iso':<5}{'B_strong':>9}{'2+3body':>9}{'ratio':>7}{'+4body':>9}{'ratio':>7}")
     a5 = [K for K in GRAPHS if GRAPHS[K][2] >= 5]
     rows = {}
+    rows_mp = {}
     over3, over4 = [], []
     for K in a5:
         B, Z, A, _ = GRAPHS[K]
         m2, m3, m4 = counts[K]
         b3 = e2 * m2 + e3 * m3
         b34 = b3 + e4 * m4
-        r3, r34 = float(b3 / bs[K]), float(b34 / bs[K])
+        r3, r34 = b3 / bs[K], b34 / bs[K]
         over3.append(r3); over4.append(r34)
-        rows[K] = dict(A=A, m2=m2, m3=m3, m4=m4, B_strong=float(bs[K]),
-                       B_2plus3=float(b3), ratio_2plus3=r3, B_plus4=float(b34), ratio_plus4=r34)
-        print(f"  {K:<5}{float(bs[K]):>9.3f}{float(b3):>9.3f}{r3:>7.3f}"
-              f"{float(b34):>9.3f}{r34:>7.3f}")
+        rows_mp[K] = dict(A=A, m2=m2, m3=m3, m4=m4, B_strong=bs[K],
+                          B_2plus3=b3, ratio_2plus3=r3, B_plus4=b34, ratio_plus4=r34)
+        rows[K] = dict(A=A, m2=m2, m3=m3, m4=m4, B_strong=fmt(bs[K]),
+                       B_2plus3=fmt(b3), ratio_2plus3=fmt(r3), B_plus4=fmt(b34), ratio_plus4=fmt(r34))
+        print(f"  {K:<5}{mp.nstr(bs[K], 6):>9}{mp.nstr(b3, 6):>9}{mp.nstr(r3, 5):>7}"
+              f"{mp.nstr(b34, 6):>9}{mp.nstr(r34, 5):>7}")
 
-    triple_overshoots = all(r > 1.05 for r in over3)          # 3-clique OVERSHOOTS
-    triple_grows = over3 == sorted(over3)                      # miss grows with A
+    triple_overshoots = all(r > mp.mpf("1.05") for r in over3)  # 3-clique OVERSHOOTS
+    triple_grows = over3 == sorted(over3)                       # miss grows with A
     # 4-clique reading is worse ONLY where a tetrahedron exists (M4>0, i.e. ⁵Li);
     # octahedron/pentagonal-bipyramid have no K₄ so +4body ≡ 3body there.
-    quad_worse = all(rows[K]["ratio_plus4"] > rows[K]["ratio_2plus3"]
-                     for K in a5 if rows[K]["m4"] > 0)
+    quad_worse = all(rows_mp[K]["ratio_plus4"] > rows_mp[K]["ratio_2plus3"]
+                     for K in a5 if rows_mp[K]["m4"] > 0)
 
     grows_txt = "monotonically GROWING" if triple_grows else "non-monotone"
-    m4_isos = [K for K in a5 if rows[K]["m4"] > 0]
+    m4_isos = [K for K in a5 if rows_mp[K]["m4"] > 0]
     m4_detail = "; ".join(
-        f"{K} {rows[K]['ratio_2plus3']:.3f}→{rows[K]['ratio_plus4']:.3f}" for K in m4_isos)
+        f"{K} {mp.nstr(rows_mp[K]['ratio_2plus3'], 4)}→{mp.nstr(rows_mp[K]['ratio_plus4'], 4)}" for K in m4_isos)
     print(f"\n### Finding (scope-(a) — REFUTATION + redirect)")
     print(f"  • Bonded-triple (3-clique) count OVERSHOOTS: ratios "
-          f"{', '.join(f'{r:.3f}' for r in over3)} (all >1, {grows_txt} miss).")
+          f"{', '.join(mp.nstr(r, 4) for r in over3)} (all >1, {grows_txt} miss).")
     print(f"  • Where a tetrahedron exists (M₄>0: {', '.join(m4_isos) or 'none'}), adding the "
           f"4-clique×e₄(⁴He) reading is WORSE ({m4_detail}) — ⁴He 4-body magic is "
           f"non-transferable. (For M₄=0 isotopes +4body ≡ 3body.)")
@@ -201,7 +204,7 @@ def main() -> int:
                 "measures the reducible-triple double-count. OPEN: the μ̄-irreducible count (needs "
                 "graph→framed-link promotion). Scope-(a), per-order pinning, no fit, no wiring.")
             wb.add_data("clique_counts", {K: dict(zip(("M2", "M3", "M4"), counts[K])) for K in GRAPHS})
-            wb.add_data("per_order_energies_MeV", {"e2": float(e2), "e3": float(e3), "e4": float(e4)})
+            wb.add_data("per_order_energies_MeV", {"e2": fmt(e2), "e3": fmt(e3), "e4": fmt(e4)})
             wb.add_data("predictions", rows)
             wb.add_assertion(
                 name="three_clique_overshoots_irreducible_needed",
@@ -213,7 +216,7 @@ def main() -> int:
                         "bonded triple is a 3-body term; only the Milnor-irreducible (Borromean μ̄≠0) "
                         "subset counts (reducible triples are carried by the 2-body edges). The "
                         "overshoot measures the reducible over-count."
-                        % ", ".join(f"{r:.3f}" for r in over3)))
+                        % ", ".join(mp.nstr(r, 4) for r in over3)))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

@@ -16,13 +16,12 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-meson",
     "papers/quantum-observable-universe/blocks/prop-frobenius-lepton-meson-bridge",
-    "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude"
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-binding-amplitude",
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume"
   ],
   "cites": [
     "references/jones1987",
-    "references/wenzl1988c",
-    "references/gromov1982",
-    "references/thurston1978"
+    "references/wenzl1988c"
   ],
   "tags": [
     "meson",

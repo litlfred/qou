@@ -30,6 +30,8 @@ scale at which binding enters the atomic mass formula; no argument on
 record derives $\lvert\alpha_{q_0}\rvert = m_e \cdot \mathrm{Vol}(\mathcal{B}_3)$
 from the algebraic scale $\alpha_q$.
 
+**Reading $\alpha$ as the tail prefactor.** When $\alpha$ is read as the prefactor of the universal curvature-rank tail, $\mathfrak{m}^{\geq 4} = \alpha\sum_{k\geq 4}\Phi_k$, with the high-tower mass part the [log of the deep-block trace](#def:deep-block-trace-mass), rescaling forces the prefactor to be $1/W_{\geq 4}$, the inverse Molien mass of the deep strata, and no constant exists for $n \geq 5$ ([rescaling proposition](#prop:plancherel-term-7-rescaling)). The value $m_e \cdot 8G$ conjectured here does not supply that prefactor under this definition.
+
 **Comparison boundary.** With $m_e$ set to its CODATA \cite{codata2022} value (the
 $\mathrm{Cal}_e$ unit), $\alpha \approx 3.7445\;\mathrm{MeV}$. This numerical
 value is where the statement meets measurement; it is not part of the

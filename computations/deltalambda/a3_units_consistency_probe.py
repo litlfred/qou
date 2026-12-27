@@ -55,6 +55,13 @@ three-walls, borromean_h9_magnitude_lift_probe.py:188) carry the pun — flagged
 """
 from __future__ import annotations
 
+import sys as _c3_sys  # noqa: E402
+from pathlib import Path as _C3Path  # noqa: E402
+_C3_DIR = str(_C3Path(__file__).resolve().parents[1])  # computations/
+if _C3_DIR not in _c3_sys.path:
+    _c3_sys.path.insert(0, _C3_DIR)
+from a3_cluster_c3 import c3_cluster_mev_str  # noqa: E402  c3 read from its producer's witness
+
 import hashlib
 import json
 import subprocess
@@ -89,7 +96,7 @@ BCAT = mp.mpf(
         )["data"]["B_D_pred_MeV"]
     )
 )  # categorical deuteron, master formula m_e·|Σ y_λ χ^λ sgn f^λ|
-C3_MEV = mp.mpf("0.297")         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
+C3_MEV = mp.mpf(c3_cluster_mev_str())         # 3-body Borromean cluster, MeV (E₀·deficit, #4364)
 MU3 = mp.mpf("0.4708")           # dimensionless 3-body simplex coefficient (AME ratio units)
 
 
@@ -98,10 +105,10 @@ def main() -> int:
     punned_gap = MU3 / C3_MEV                        # corpus: 0.297 MeV vs 0.4708 dimensionless
     # normalization A: divide c₃ by the AME deuteron
     c3_ratio_A = C3_MEV / BH2
-    gap_A = MU3 / c3_ratio_A                          # 3.53× UNDERshoot
+    gap_A = MU3 / c3_ratio_A                          # 5.47× UNDERshoot at convention D (3.53× at C)
     # normalization B: divide c₃ by the CATEGORICAL deuteron (E₀/m_e cancels — scale-consistent)
     c3_ratio_B = C3_MEV / BCAT
-    gap_B = c3_ratio_B / MU3                          # 1.66× OVERshoot
+    gap_B = c3_ratio_B / MU3                          # 1.07× OVERshoot at convention D (1.66× at C)
     norm_ratio = c3_ratio_B / c3_ratio_A             # = C_knot exactly
 
     result = {
@@ -214,13 +221,13 @@ def main() -> int:
     print(f"  the two normalizations differ by EXACTLY C_knot = {mp.nstr(norm_ratio,5)}")
     print()
     print("VERDICT (scope-a, SELF-CORRECTION of an earlier 3.53× over-claim): the near-miss is NOT "
-          "robust — repairing the pun leaves a scale-ambiguous range (1.66× overshoot .. 3.53× "
+          "robust — repairing the pun leaves a scale-ambiguous range (1.07× overshoot .. 5.47× "
           "undershoot) spanning the unpinned C_knot=5.85. The real open object is C_knot itself — "
           "deriving it (the Δ_λ magnitude) is 'how to improve binding', currently a FIT. Nothing wired.")
     print(f"witness -> {out.name}")
 
     assert result["scale_ambiguity"]["normalizations_differ_by_C_knot"], "norms must differ by C_knot"
-    assert gap_A > 3 and gap_A < 4, "AME-normalized gap must be ~3.5× undershoot"
+    assert gap_A > 5 and gap_A < 6, "AME-normalized gap must be ~5.5× undershoot (c3 at convention D)"
     assert gap_B > 1 and gap_B < 2, "categorical-normalized gap must be ~1.66× overshoot"
     assert c_knot > 5 and c_knot < 6, "C_knot must be ~5.85"
     return 0

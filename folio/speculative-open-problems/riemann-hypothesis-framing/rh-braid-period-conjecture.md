@@ -22,6 +22,6 @@ With Deligne–Goncharov's upper bound $\dim Z_k \le d_k$ \cite{deligne-goncharo
 - Brown's quotient;
 - Furusho's inclusion.
 
-Each is a hypothesis of the theorems, never an axiom. The degree-$\ge 6$ pentagon on the QOU tower is not assumed: here the pentagon is a defining relation of the formal algebra.
+Each is a hypothesis of the theorems, never an axiom. Nothing about the QOU tower is assumed: here the pentagon is a defining relation of the formal algebra. The tower itself holds in every degree, by Drinfeld's theorem through the KZ associator over $\mathbb{C}$; an algebraic proof (Bar-Natan's Conjecture 1) is still open.
 
 **What it does not cover.** It does not give the Rohrlich–Lang conjecture on relations among $\Gamma(a/N)$. Those numbers are periods of Fermat curves, CM motives that are pure of weight one, not mixed Tate. Both statements are instances of Grothendieck's period conjecture \cite{andre2004-motifs}, and neither implies the other. It says nothing about the zeros of $\zeta(s)$: the [classical Riemann hypothesis](#conj:classical-riemann-hypothesis) concerns the analytic continuation, not the $\mathbb{Q}$-algebra of special values. It says nothing about Selberg's eigenvalue bound $\lambda_1 \ge 1/4$ either. It is a statement about periods, not about Galois groups. Whether $\mathrm{Gal}(\bar{\mathbb{Q}}/\mathbb{Q}) \to \widehat{GT}$ is onto (Ihara's question) is separate. So is Drinfeld's conjecture that $\mathfrak{grt}$ is free on generators in degrees $3, 5, 7, \dots$, which would identify the formal algebra with Brown's.

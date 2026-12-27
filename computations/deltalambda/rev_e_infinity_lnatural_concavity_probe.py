@@ -26,7 +26,7 @@ discharged by citation and has to be measured here.
   changes shape, rather than silently passing on a stale reading.
 - **C2 univariate concavity.**  The form is only the L-natural shape if each piece is concave:
   `-R(b+u)` needs `R` convex, `-W(c-u)` needs `W` convex, `-epsx(g+d)` needs `epsx` convex.
-  Measured by second difference at `mp.dps = 60`.  A single violation refutes the lead.
+  Measured by second difference at 60 dps.  A single violation refutes the lead.
 - **C3 Hessian off-diagonal sign — the continuous shadow.**  For this form the Hessian is
   `diag(phi_j'') + sum psi''*(e_j - e_jp)(e_j - e_jp)^T`; with `psi'' <= 0` the off-diagonal
   entries are `-psi'' >= 0`.  So **every off-diagonal of `H_G` must be non-negative**.  This is
@@ -120,7 +120,8 @@ def main() -> int:
         return 0
 
     ns = _load_defs(RELAX)
-    mp.mp.dps = 60
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(60, mp.mp.dps))
     for k in ("_DC", "_GAMMA"):
         if isinstance(ns.get(k), dict):
             ns[k].clear()
@@ -136,7 +137,7 @@ def main() -> int:
     text = ns["_full_text"]
 
     print("Xbot objective G: is it L-natural-concave?  (verifying a sibling's lead)")
-    print(f"  mp.dps = {mp.mp.dps}; PEMAX = {PEMAX}, JPAD = {JPAD}")
+    print(f"  dps = {mp.mp.dps}; PEMAX = {PEMAX}, JPAD = {JPAD}")
     print()
 
     results: list[tuple[str, bool, str]] = []

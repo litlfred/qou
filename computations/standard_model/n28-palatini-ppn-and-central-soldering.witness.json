@@ -1,0 +1,212 @@
+{
+  "engine": "flint.arb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T15:51:51.495349+00:00",
+  "commitSha": "395a5fbf29962835b2e4e7618514918d1c33cbdc",
+  "assertions": [
+    {
+      "name": "sympy_18_exact_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 18 Schwarzschild/PPN, Brans-Dicke/DEF, and SO(3) quadrupole identities"
+    },
+    {
+      "name": "so3_quadrupole_frobenius_norm_identity_3_Qsq_eq_2H_Hplus3",
+      "computed": "4.75864094497e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Theorem 4A: exact N32-deck-even quadrupole identity ||Q_sp||_F^2 = 2 H (H + 3) / 3"
+    },
+    {
+      "name": "triad_isotropic_normalization_strict_contraction_0_lt_normFac_lt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 4B: 0 < 3 / (3 + H_0) < 1 on q_0 > 1 (absorbing isotropic +H_0/3 trace excess)"
+    },
+    {
+      "name": "def_scalar_charge_ppn_identity_residual",
+      "computed": "6.82350695396e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Theorem 2: exact Damour-Esposito-Farese dictionary (1 + alpha_0^2)(1 - gamma) = 2 alpha_0^2"
+    },
+    {
+      "name": "f26_independent_minimal_viscosity_ratio_4pi_eta_over_s_eq_1",
+      "computed": "1.26897091866e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Theorem 4A: exact G_N-free horizon minimal-viscosity-to-entropy identity 4*pi*(eta/s)_dimless = 1"
+    },
+    {
+      "name": "a4star_uv_potential_strict_scale_hierarchy_au_lt_sun_lt_em_lt_ew",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Theorem 3: strict O((a_nuc/r)^2) monotonicity across AU, solar, lunar, and sub-mm scales"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_100",
+      "computed": "8.16506244377e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent 115-dps python-flint arb vs 115-dps mpmath cross-check across all 17 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 104,
+  "computation": "n28-palatini-ppn-and-central-soldering",
+  "scriptFile": "n28_palatini_ppn_and_central_soldering_probe.py",
+  "scriptHash": "f3334258e2d4",
+  "scriptCommitSha": "395a5fbf29962835b2e4e7618514918d1c33cbdc",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_palatini_ppn_and_central_soldering_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_palatini_ppn_and_central_soldering_probe.py"
+  },
+  "description": "115/85-dps dual FLINT/mpmath + exact 18/18 SymPy certification of Active Root N28 + F26 Part 2: central-metric Palatini Schwarzschild PPN (gamma_PPN = beta_PPN = 1), unscreened Brans-Dicke scalar-tensor Cassini threshold algebra (omega_BD > 43,476), N64 A4* O((a/r)^2) Newtonian UV potential hierarchy, exact C3/SO(3) quadrupole annihilation of K_sp, and G_N-free eta/s = 1/(4*pi).",
+  "parameters": {
+    "flint_dps": "115",
+    "mpmath_dps": "115",
+    "output_dps": "85",
+    "q0_anchor": "proton",
+    "fitted_parameters": "0",
+    "selected": "none",
+    "fake_retirements": "0",
+    "measurement_gates": "0",
+    "lean_module": "QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge"
+  },
+  "data": {
+    "sympy_exact_stage_t2_defects": {
+      "palatini_trace_reversal_defect": "0",
+      "schwarzschild_areal_lapse_defect": "0",
+      "schwarzschild_radial_line_element_defect": "0",
+      "ppn_beta_expansion_defect": "0",
+      "ppn_gamma_expansion_defect": "0",
+      "schwarzschild_horizon_zero_defect": "0",
+      "schwarzschild_photon_sphere_extremum_defect": "0",
+      "schwarzschild_shadow_27_over_4_defect": "0",
+      "brans_dicke_1_minus_gamma_defect": "0",
+      "def_scalar_charge_dictionary_defect": "0",
+      "nordtvedt_sep_identity_defect": "0",
+      "shapiro_suppression_identity_defect": "0",
+      "ksp_trace_equals_3_plus_H_defect": "0",
+      "ksp_quadrupole_traceless_defect": "0",
+      "ksp_quadrupole_norm_sq_6H_Hplus3_defect": "0",
+      "ksp_c3_quadrupole_annihilation_defect": "0",
+      "ksp_c3_isotropic_projection_and_triad_norm_defect": "0",
+      "ksp_log_sensitivity_dq_defect": "0"
+    },
+    "q0_and_reeb_screening_scales": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "H0_eq_h0_sq": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "Q_gap0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "reeb_correlation_length_xi_over_a": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+      "log_sensitivity_q_dln_3q_dq": "0.2762413130560947926717642539500306833896764449134279386751956250508962919146280982593",
+      "log_sensitivity_q_dln_2q2_dq": "0.2079274201048202913533057170727802711323972083235820716941771333122765085338725825172"
+    },
+    "part_a_central_palatini_ppn_and_g_free_horizon_ratios": {
+      "gamma_PPN_central_palatini": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "beta_PPN_central_palatini": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "photon_sphere_r_ph_over_r_s": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "isco_r_isco_over_r_s": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "critical_shadow_b_crit_over_r_s": "2.598076211353315940291169512258808550414207880715570942083710469177899525363200055622",
+      "dimless_eta_over_s_central_1_over_4pi": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+      "unscreened_pivotal_conformal_excess_H0_over_3": "0.01456873617750732980067311189246276992273798690450203634531693228509676012297930078798"
+    },
+    "part_a_brans_dicke_varying_q_diagnostics_vs_cassini": {
+      "cassini_implied_min_omega_BD": "43476.26086956521739130434782608695652173913043478260869565217391304347826086956521739",
+      "cassini_implied_max_alpha0_sq": "1.150013225152089249026363803183736612971049167065421252344401960622547159292331861816e-5",
+      "cassini_implied_max_abs_alpha0": "0.003391184490929517755225348234380223255684781686688787310235472904919290763193751778776",
+      "unscreened_omega_BD_0_excess_factor_vs_cassini": "21739.13043478260869565217391304347826086956521739130434782608695652173913043478260870",
+      "unscreened_omega_BD_10_excess_factor_vs_cassini": "3623.188405797101449275362318840579710144927536231884057971014492753623188405797101449",
+      "qou_reeb_gap_screening_mechanism": "Massive N64 Reeb tower gap |Q_0| = 0.010896 pins xi = 9.59 a (Yukawa-screened, NOT massless Brans-Dicke)"
+    },
+    "part_a_a4star_newtonian_uv_potential_diagnostics": {
+      "a4star_coeff_min_7_over_180": "0.03888888888888888888888888888888888888888888888888888888888888888888888888888888888889",
+      "a4star_coeff_max_13_over_120": "0.1083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "pure_qou_n47_nuclear_spacing_a_nuc_m": "7.069084655395118757898848729247307929153782512328794788857551474291526773667481663253e-16",
+      "nuclear_n47_dV_over_V_eotwash_52um": "2.002081645238089940780726843790878100927565822652970216586430508231463323882912456266e-23",
+      "nuclear_n47_dV_over_V_earth_moon_llr": "3.663715259807164103381978716246391788132144521113780483639319039752396553367083207735e-49",
+      "nuclear_n47_dV_over_V_solar_limb": "1.118521830248642965780964602928933597480466929649642391580541520751000034685933685815e-49",
+      "nuclear_n47_dV_over_V_1au": "2.419009908551663765624820151053281056904936006507356919430473564179419535933595900879e-54",
+      "diagnostic_margin_nuc_solar_vs_cassini": "205628530244127566460566392847285705975620423.2202712501703563712988616036324222484437",
+      "diagnostic_margin_nuc_1au_vs_cassini": "9508022236159757246250843089242912315686142740060.324571548927929292010878795160672910",
+      "diagnostic_margin_nuc_em_vs_llr": "218357580562116931497301358075077090461887521.2832876546448113726141896576557674896073",
+      "planck_boundary_dV_over_V_eotwash_52um": "1.046586628615785256410256410256410256410256410256410256410256410256410256410256410256e-62",
+      "planck_boundary_dV_over_V_solar_limb": "5.847064200090961716292406890222598284001533420761980751909646109295368531693835105422e-89",
+      "planck_boundary_dV_over_V_1au": "1.264535555181213194531475476428144917270776145473619977642781000034025090937085129827e-93",
+      "diagnostic_margin_pl_solar_vs_cassini": "393359799258612436227226642967599793778913241238735822090432385128519706743448660548.8"
+    },
+    "part_b_central_metric_soldering_so3_quadrupole": {
+      "tr_K_sp_eq_3_plus_H0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "isotropic_mean_tr_K_sp_over_3": "1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+      "triad_normalization_factor_3_over_3_plus_H0": "0.9856404641124695498914913902855240912231128988002877326217000865857297339377860833488",
+      "quadrupole_frobenius_norm_sq_2H_Hplus3_over_3": "0.08868590550790284410426305442608322113068025386409230381422015248615016314822027645765",
+      "quadrupole_rms_over_isotropic_mean": "0.2935254934842673944789809942187789132513024243702455875611393827158941261852679635676",
+      "c3_subset_so3_quadrupole_average": "0"
+    },
+    "precision_and_honesty_audit": {
+      "max_flint_vs_mpmath_rel_diff": "8.16506244377113e-114",
+      "max_flint_arb_rel_radius": "5.15166136042862e-114",
+      "mpmath_omega_bd_cassini_min": "43476.26086956521739130434782608695652173913043478260869565217391304347826086956521739",
+      "mpmath_quad_norm_sq": "0.08868590550790284410426305442608322113068025386409230381422015248615016314822027645765",
+      "mpmath_dV_nuc_sun_max": "1.118521830248642965780964602928933597480466929649642391580541520751000034685933685815e-49",
+      "mpmath_eta_over_s_dimless": "0.07957747154594766788444188168625718101722982287022822437383367202944839881711326754506",
+      "n28_status": "HONESTLY_OPEN_DYNAMICAL_COARSE_GRAINING_SOLDERING_ISOLATED",
+      "f26_status": "HONESTLY_OPEN_HORIZON_AND_VISCOSITY_RATIOS_G_INDEPENDENT",
+      "runtime_seconds": "1.248"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "cassini2003_gamma_minus_1_central": "2.1e-5",
+      "cassini2003_gamma_minus_1_unc": "2.3e-5",
+      "cassini2003_abs_gamma_minus_1_1sigma_bound": "2.3e-5",
+      "llr2004_abs_beta_minus_1_bound": "8.0e-5",
+      "llr2004_abs_nordtvedt_eta_bound": "4.4e-4",
+      "eotwash2020_test_separation_m": "5.2e-5",
+      "solar_radius_m": "6.957e8",
+      "earth_moon_mean_distance_m": "3.844e8",
+      "astronomical_unit_m": "1.495978707e11",
+      "codata2022_planck_length_m": "1.616255e-35",
+      "codata2022_planck_length_unc_m": "0.000018e-35",
+      "citations": [
+        "Cassini 2003 (B. Bertotti, L. Iess, and P. Tortora, Nature 425 (2003) 374-376): gamma_PPN - 1 = (2.1 +/- 2.3)e-5 from Shapiro time-delay Doppler tracking.",
+        "Lunar Laser Ranging (J. G. Williams, S. G. Turyshev, and D. H. Boggs, Phys. Rev. Lett. 93 (2004) 261101; C. M. Will, Living Rev. Relativ. 17 (2014) 4): |beta_PPN - 1| < 8e-5, |eta_N| < 4.4e-4.",
+        "Eot-Wash 2020 (J. G. Lee et al., Phys. Rev. Lett. 124 (2020) 101101): sub-millimeter inverse-square-law test down to 52 micrometers.",
+        "CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97 (2025) 025002): Planck length ell_Pl = 1.616255(18)e-35 m (comparison boundary only; F26 gravitational coupling remains open).",
+        "PDG 2024 (Navas et al., Phys. Rev. D 110 (2024) 030001): standard astrophysical unit definitions (1 AU = 1.495978707e11 m, R_sun = 6.957e8 m)."
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/graded-trace-block-sum",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/graded-trace-block-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "560dbc113826",
+          "ts": "76156b5d4214",
+          "lean": "824ac969a168",
+          "lean_statement": "2f7290ca5d45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5-lane1",
+          "version": "v1"
+        },
+        "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
+        "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
+        "notes": "Parts 1 and 2 match the two conjuncts of graded_trace_block_sum (gradedTrace_eq_zero, sum_gradedTrace)."
+      }
+    ]
+  }
+}

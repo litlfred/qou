@@ -44,7 +44,7 @@ theorem catalanDirichletSeries_leibniz_12_13 :
     all_goals first | positivity | nlinarith [hk]
   have hfl := hfs.tendsto_alternating_series_tsum
   have hGeq : (∑' k : ℕ, (-1 : ℝ) ^ k * f k) = catalanDirichletSeries := by
-    unfold catalanDirichletSeries
+    unfold catalanDirichletSeries QOU.Transcendental.Volumes.catalanConstant
     congr 1
   rw [hGeq] at hfl
   have hf_anti : Antitone f := by
@@ -59,13 +59,15 @@ theorem catalanDirichletSeries_leibniz_12_13 :
     have h12 : ∑ i ∈ Finset.range 12, (-1 : ℝ) ^ i * f i =
         (102476291858462752 / 111983464450883025 : ℝ) := by
       norm_num [hf_def, Finset.sum_range_succ]
-    linarith
+    rw [h12] at hlow
+    exact hlow
   · have hup := hf_anti.tendsto_le_alternating_series hfl 6
     rw [show 2 * 6 + 1 = 13 from rfl] at hup
     have h13 : ∑ i ∈ Finset.range 13, (-1 : ℝ) ^ i * f i =
         (102476291858462752 / 111983464450883025 : ℝ) + 1 / 625 := by
       norm_num [hf_def, Finset.sum_range_succ]
-    linarith
+    rw [h13] at hup
+    exact hup
 
 
 end QOU.Interactions.WedderburnCatalanBridge

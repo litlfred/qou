@@ -15,7 +15,8 @@
   "title": "Atom word via Gröbner normal form, and its branch links",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-confinement-level",
-    "papers/quantum-observable-universe/blocks/lem-pn-crossing-trace-average"
+    "papers/quantum-observable-universe/blocks/lem-pn-crossing-trace-average",
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
   ],
   "tags": [
     "atom",

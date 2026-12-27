@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-quadratic-action-pairings",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:quadratic-action-pairings",
+  "kind": "lemma",
+  "title": "Quadratic actions on the module of pairings, and what a scalar contraction forgets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-variational-equations",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quadratic-action-pairings"
+  ],
+  "tags": [
+    "variational-derivative",
+    "quadratic-action",
+    "pairing",
+    "contraction"
+  ],
+  "leanRef": "qou:QOU.Variational.QuadraticAction.value_add",
+  "text": "quadratic-action-pairings.md",
+  "provenance": "authored"
+}

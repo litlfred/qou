@@ -1,5 +1,6 @@
 import BraidKnotOctonion.HeckeSchurOrthogonality
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes
+import BraidKnotOctonion.ObservationTraceEveryN
 
 /-!
 # QOU.SchurWeyl.HeckeCharacterTable — the Hecke character table is invertible for every `n`
@@ -240,5 +241,20 @@ theorem sum_numSYT_mul_weight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
   rw [LinearMap.smul_apply, heckeChar_apply, map_one, Pi.one_apply, smul_eq_mul, mul_comm]
   congr 1
   simp
+
+/-- **The trace law for every `n`**: `tr_M = Σ_λ y_λ χ_λ` for exactly one family `y`, and the
+observable is the same sum after evaluation. Field form of
+`ObservationTrace.observation_eq_sum_heckeCharOf`. -/
+theorem ObservationTrace.observation_eq_sum_heckeChar {S : Type*} [CommRing S] (q z : K)
+    (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) (ev : K →+* S) (m : ℕ) :
+    ∃! y : Nat.Partition (m + 1) → K,
+      OcneanuTraceAnyRing.tr q q⁻¹ z m = ∑ lam, y lam • heckeChar q hq0 hq2 m lam ∧
+      ∀ x, ObservationTrace.observation q q⁻¹ z ev m x =
+        ∑ lam, ev (y lam) * ev (heckeChar q hq0 hq2 m lam x) := by
+  obtain ⟨y, hy, huniq⟩ := trace_eq_sum_heckeChar q hq0 hq2 m (OcneanuTraceAnyRing.tr q q⁻¹ z m)
+    (OcneanuTraceAnyRing.cyc_sym q q⁻¹ z m).1
+  refine ⟨y, ⟨hy, fun x => ?_⟩, fun y' h => huniq y' h.1⟩
+  rw [ObservationTrace.observation, hy]
+  simp [LinearMap.sum_apply, map_sum]
 
 end QOU.SchurWeyl

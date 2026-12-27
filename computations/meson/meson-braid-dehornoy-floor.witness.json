@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T19:27:24.192449+00:00",
-  "commitSha": "5442cf6d08d942e9b783650de4910b84db86a5cb",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-24T13:41:00.259271+00:00",
+  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "assertions": [
     {
       "name": "reproduces_all_three_ito_stated_floors",
@@ -33,26 +33,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 64,
   "computation": "meson-braid-dehornoy-floor",
   "scriptFile": "meson_braid_dehornoy_floor_probe.py",
-  "scriptHash": "d325f5df387a",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "0efdfd78a0a3",
+  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
   },
   "invocation": {
     "argv": [
@@ -163,5 +164,7 @@
       "NOT_claimed": "That a candidate cannot exist, that longer braids work, or anything about the mass law. Obstruction A is untouched. The floor is also NOT a conjugacy invariant (Ito's own example, reproduced in the validation above), so these are statements about these WORDS, not about the link types they close to."
     },
     "verdict": "Computed rather than estimated. Corpus floors: meson 1, muon 0, proton 0, trefoil 0, T(2,5) 0 -- maximum 1 against Ito's required 3. The threshold is first reached at Delta^6 = (s1 s2)^9, 18 crossings, which CORRECTS the prior audit's estimate of 24. [M]_D = 1 also turns the audit's inferred resolution of the pseudo-Anosov/T(2,5) contradiction into a computed one. Nothing derived; Obstruction A open."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure braid-group Dehornoy floor computation by handle reduction; no q0 dependence"
 }

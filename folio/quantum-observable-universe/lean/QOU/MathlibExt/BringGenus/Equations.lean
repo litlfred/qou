@@ -19,24 +19,24 @@ set_option linter.unusedSectionVars false
 namespace RiemannRoch
 
 /-- The second elementary symmetric function of five elements. -/
-def bringE2 {F : Type*} [Field F] (z : Fin 5 → F) : F :=
+def bringE2 {F : Type*} [CommRing F] (z : Fin 5 → F) : F :=
   z 0 * z 1 + z 0 * z 2 + z 0 * z 3 + z 0 * z 4 + z 1 * z 2 + z 1 * z 3 + z 1 * z 4 + z 2 * z 3 +
     z 2 * z 4 + z 3 * z 4
 
 /-- The third elementary symmetric function of five elements. -/
-def bringE3 {F : Type*} [Field F] (z : Fin 5 → F) : F :=
+def bringE3 {F : Type*} [CommRing F] (z : Fin 5 → F) : F :=
   z 0 * z 1 * z 2 + z 0 * z 1 * z 3 + z 0 * z 1 * z 4 + z 0 * z 2 * z 3 + z 0 * z 2 * z 4 +
     z 0 * z 3 * z 4 + z 1 * z 2 * z 3 + z 1 * z 2 * z 4 + z 1 * z 3 * z 4 + z 2 * z 3 * z 4
 
 /-- **Bring's equations** `e₁ = e₂ = e₃ = 0`. -/
-structure BringEq {F : Type*} [Field F] (z : Fin 5 → F) : Prop where
+structure BringEq {F : Type*} [CommRing F] (z : Fin 5 → F) : Prop where
   e1 : ∑ i, z i = 0
   e2 : bringE2 z = 0
   e3 : bringE3 z = 0
 
 /-- When `6 ≠ 0`, Bring's equations are `∑ zᵢ = ∑ zᵢ² = ∑ zᵢ³ = 0`. -/
-theorem bringEq_iff_powerSum {F : Type*} [Field F] (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0)
-    (z : Fin 5 → F) :
+theorem bringEq_iff_powerSum {F : Type*} [CommRing F] [IsDomain F] (h2 : (2 : F) ≠ 0)
+    (h3 : (3 : F) ≠ 0) (z : Fin 5 → F) :
     BringEq z ↔ ∑ i, z i = 0 ∧ ∑ i, z i ^ 2 = 0 ∧ ∑ i, z i ^ 3 = 0 := by
   have n2 : ∑ i, z i ^ 2 = (∑ i, z i) ^ 2 - 2 * bringE2 z := by
     simp only [Fin.sum_univ_five, bringE2]; ring
@@ -61,7 +61,7 @@ structure IsBring (k : Type*) {F : Type*} [Field k] [Field F] [Algebra k F] (z :
 
 section eigen
 
-variable {F : Type*} [Field F] (s : F) (z : Fin 5 → F)
+variable {F : Type*} [CommRing F] (s : F) (z : Fin 5 → F)
 
 /-- The eigen-coordinates of the 5-cycle. -/
 def bringU1 : F := z 0 + s * z 1 + s ^ 2 * z 2 + s ^ 3 * z 3 + s ^ 4 * z 4
@@ -109,15 +109,15 @@ theorem bring_cubic (h : BringEq z) :
 end eigen
 
 /-- The coordinates in terms of the Kummer model, up to a common factor. -/
-def bringLin {F : Type*} [Field F] (s x t : F) (i : Fin 5) : F :=
+def bringLin {F : Type*} [CommRing F] (s x t : F) (i : Fin 5) : F :=
   s ^ (4 * (i : ℕ)) * (t * (x * t ^ 2)) + s ^ (3 * (i : ℕ)) * (x * t ^ 2) -
     s ^ (2 * (i : ℕ)) * t + s ^ (i : ℕ)
 
-theorem root_pow_five {F : Type*} [Field F] {s : F} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0) :
+theorem root_pow_five {F : Type*} [CommRing F] {s : F} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0) :
     s ^ 5 = 1 := by linear_combination (s - 1) * hs
 
 /-- Inverting the eigen-coordinates. -/
-theorem bring_invert {F : Type*} [Field F] {s : F} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0)
+theorem bring_invert {F : Type*} [CommRing F] {s : F} (hs : 1 + s + s ^ 2 + s ^ 3 + s ^ 4 = 0)
     {z : Fin 5 → F} (h1 : ∑ i, z i = 0) (i : Fin 5) :
     5 * z i = s ^ (4 * (i : ℕ)) * bringU1 s z + s ^ (3 * (i : ℕ)) * bringU2 s z +
       s ^ (2 * (i : ℕ)) * bringU3 s z + s ^ (i : ℕ) * bringU4 s z := by
@@ -137,7 +137,8 @@ theorem bring_invert {F : Type*} [Field F] {s : F} (hs : 1 + s + s ^ 2 + s ^ 3 +
     linear_combination (-s^16*z 4 + s^15*(-z 3 + z 4) + s^14*(-z 2 + z 3) + s^13*(-z 1 + z 2) + s^12*(-z 0 + z 1 - z 2) + s^11*(z 0 + z 2 - 2*z 4) + s^10*(-z 1 - z 3 + 2*z 4) + s^9*(z 1 - z 2) + s^8*(-z 0 - z 1 + z 2) + s^7*(-z 2 + z 3) + s^6*(z 0 + z 1 + z 2 - 3*z 4) + s^5*(-z 1 - z 2 - z 3 + 3*z 4) - s^4*z 0 + s*(z 0 + z 1 + z 2 + z 3 - 4*z 4) - z 0 - z 1 - z 2 - z 3 + 4*z 4) * hs + h1
 
 /-- If one eigen-coordinate vanishes, three do. -/
-theorem bring_degenerate {F : Type*} [Field F] {a b c d : F} (hq : a * d + b * c = 0)
+theorem bring_degenerate {F : Type*} [CommRing F] [IsDomain F] {a b c d : F}
+    (hq : a * d + b * c = 0)
     (hc : a ^ 2 * c + b ^ 2 * a + d ^ 2 * b + c ^ 2 * d = 0) (h : a * b * c * d = 0) :
     (b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 0 ∧ b = 0 ∧ d = 0) ∨
       (a = 0 ∧ b = 0 ∧ c = 0) := by

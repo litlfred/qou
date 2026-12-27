@@ -16,6 +16,6 @@ By item 5, the complex $\omega[3]$, which is $\omega$ in degree $-3$, has a rigi
 $$
 \omega[3] \;\simeq\; R\mathrm{Hom}_{A^e}\bigl(A,\ \omega[3] \otimes_R \omega[3]\bigr).
 $$
-If $R$ is a field, item 1 applies to all modules, so every left and every right $A$-module has injective dimension at most $3$. Then $\omega[3]$ satisfies conditions 1 and 2 of the definition of a [rigid dualizing complex](#def:rigid-dualizing-complex).
+If $R$ is a field, item 1 applies to all modules, so every left and every right $A$-module has injective dimension at most $3$. The algebra $A$ is Noetherian on the left and on the right, because it is a quotient of $\mathcal{O}_q(\mathrm{M}_2)$ by the quantum determinant relation \cite{klimyk-schmudgen1997}, so the definition applies to it. Then $\omega[3]$ satisfies conditions 1 and 2 of the definition of a [rigid dualizing complex](#def:rigid-dualizing-complex).
 
 For noetherian Hopf algebras over an algebraically closed field that satisfy a Gorenstein condition, a rigid dualizing complex of this shape is found in \cite{brown-zhang-2008}, with $\nu$ described by the square of the antipode and the left integral. The proof below does not use that result.

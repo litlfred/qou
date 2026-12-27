@@ -23,7 +23,8 @@ namespace RiemannRoch
 variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E] {ν : E → ℤ}
 
 /-- The values of functions at a point. -/
-def HasValues (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] (ν : E → ℤ) : Prop :=
+def HasValues (k : Type*) {E : Type*} [CommRing k] [IsDomain k] [Field E] [Algebra k E]
+    (ν : E → ℤ) : Prop :=
   ∀ f : E, Near ν 0 f → ∃ c : k, Near ν 1 (f - algebraMap k E c)
 
 section fix
@@ -53,8 +54,7 @@ theorem eq_one_of_fixes_uniformizer {σ : E ≃ₐ[k] E} (hσ : ∀ x, ν (σ x)
       have e : t * (σ (t⁻¹ * (f - algebraMap k E c)) - t⁻¹ * (f - algebraMap k E c)) =
           σ f - f := by
         rw [map_mul, map_inv₀, hσt, map_sub, σ.commutes]
-        field_simp
-        ring
+        linear_combination (σ f - f) * mul_inv_cancel₀ ht0
       rw [e] at h2
       rw [Nat.cast_succ, add_comm]
       exact h2
@@ -99,8 +99,7 @@ theorem isCyclic_of_fixes : IsCyclic H := by
       have : σ.1 π ≠ 0 := (_root_.map_ne_zero _).2 hπ
       rw [map_sub, map_mul σ.1, map_inv₀, σ.1.commutes, map_mul]
       change σ.1 (τ.1 π) * π⁻¹ - _ = _
-      field_simp
-      ring
+      linear_combination (-(σ.1 (τ.1 π) * π⁻¹)) * mul_inv_cancel₀ this
     rw [e]
     refine Near.add h ?_ (Near.mul_left h (Near.const h hk _) (hχ σ))
     rw [mul_comm]

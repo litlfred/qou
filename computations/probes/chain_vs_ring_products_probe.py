@@ -41,6 +41,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import flint  # noqa: E402
 import chain_reaction_cascade_probe as P  # noqa: E402
 import mpmath as mp  # noqa: E402
 from _precision import fmt  # noqa: E402
@@ -55,18 +56,37 @@ A, N = 3, 9
 KVALS = (3, 6)
 NAMES = ["k0", "k1", "k2", "m0", "m1", "m2"]
 _G = {}
+_ARB_DPS = P.DPS + 20
+
+
+def _mp_to_arb(x):
+    return flint.arb(mp.nstr(x, _ARB_DPS))
+
+
+def _arb_to_mp(a):
+    return mp.mpf(a.mid().str(P.DPS + 10, radius=False))
+
+
+def _eval_word_arb(sigs, eye, word):
+    cur = eye
+    for c_coef, d_coef, g_idx in word:
+        step = sigs[g_idx] if c_coef == 1 else _mp_to_arb(c_coef) * sigs[g_idx]
+        if d_coef != 0:
+            step = step + _mp_to_arb(d_coef) * eye
+        cur = cur * step
+    return cur
 
 
 def _init():
-    mp.mp.dps = P.DPS
-    q = mp.mpf(P.Q_50_DIGIT_STR)
-    h = q - 1 / q
-    _G["h"] = h
-    _G["C9"] = P.Chars(N, q)
-    _G["C3"] = P.Chars(3, q)
-    one, zero = mp.mpf(1), mp.mpf(0)
-    _G["delta"] = [(one, zero, g) for g in range(N - 1)]
-    _G["deltai"] = [(one, -h, g) for g in reversed(range(N - 1))]
+    with mp.workdps(max(P.DPS, mp.mp.dps)):
+        q = mp.mpf(P.Q_50_DIGIT_STR)
+        h = q - 1 / q
+        _G["h"] = h
+        _G["C9"] = P.Chars(N, q)
+        _G["C3"] = P.Chars(3, q)
+        one, zero = mp.mpf(1), mp.mpf(0)
+        _G["delta"] = [(one, zero, g) for g in range(N - 1)]
+        _G["deltai"] = [(one, -h, g) for g in reversed(range(N - 1))]
 
 
 def bond_word(b, m):
@@ -82,6 +102,50 @@ def viol(ch):
     return mp.mpf(0) if v < P.TOL else v
 
 
+def _precompute_arb_factors():
+    """Precompute the 8 joint(k), 9 bond(b)^m, and generator H_9 block matrices in certified flint.arb_mat."""
+    flint.ctx.dps = _ARB_DPS
+    h = _G["h"]
+    C9 = _G["C9"]
+    delta_w, deltai_w = _G["delta"], _G["deltai"]
+    blocks_j = []
+    blocks_bm = []
+    blocks_rot = []
+    for _, sig, dim in C9.blocks:
+        eye = flint.arb_mat(dim, dim, [1 if r == c else 0 for r in range(dim) for c in range(dim)])
+        sigs_a = [
+            flint.arb_mat(dim, dim, [_mp_to_arb(M[r, c]) for r in range(dim) for c in range(dim)])
+            for M in sig
+        ]
+        vs = [_eval_word_arb(sigs_a, eye, P.V(3 * i, h)) for i in range(A)]
+        vp = []
+        for Mv in vs:
+            m3 = Mv * Mv * Mv
+            vp.append({3: m3, 6: m3 * m3})
+        j_map = {}
+        for k in product(KVALS, repeat=A):
+            j_map[k] = vp[0][k[0]] * vp[1][k[1]] * vp[2][k[2]]
+        b0 = _eval_word_arb(sigs_a, eye, P.bond(0, h))
+        b1 = _eval_word_arb(sigs_a, eye, P.bond(1, h))
+        d1 = _eval_word_arb(sigs_a, eye, delta_w)
+        d1i = _eval_word_arb(sigs_a, eye, deltai_w)
+        d3 = d1 * d1 * d1
+        d3i = d1i * d1i * d1i
+        b2 = d3 * b1 * d3i
+        bm_map = {}
+        for b_idx, Mb in enumerate((b0, b1, b2)):
+            cur = Mb
+            bm_map[(b_idx, 1)] = cur
+            for mpw in range(2, P.MMAX + 1):
+                cur = cur * Mb
+                bm_map[(b_idx, mpw)] = cur
+        blocks_j.append(j_map)
+        blocks_bm.append(bm_map)
+        blocks_rot.append((sigs_a, eye, d1, d1i))
+    alone_v = {ki: viol(_G["C3"].chi(P.V(0, h) * ki, ("a", ki))) for ki in KVALS}
+    return blocks_j, blocks_bm, alone_v, blocks_rot
+
+
 def energy_job(args):
     k, bonds, m = args
     h = _G["h"]
@@ -95,11 +159,21 @@ def energy_job(args):
     return (k, tuple(bonds), m), (v, cost)
 
 
-def check_rotation():
+def check_rotation(blocks_rot=None):
     """delta sigma_i delta^{-1} = sigma_{i+1}, i = 0..6, on every y>0 block."""
     h, C = _G["h"], _G["C9"]
     one, zero = mp.mpf(1), mp.mpf(0)
     X = [(one, zero, 0), (one, -h, 3), (one, zero, 5), (one, zero, 7)]
+    if blocks_rot is not None:
+        flint.ctx.dps = _ARB_DPS
+        worst = mp.mpf(0)
+        for sigs_a, eye, d1, d1i in blocks_rot:
+            Xm = _eval_word_arb(sigs_a, eye, X)
+            for i in range(N - 2):
+                ta = _arb_to_mp((d1 * sigs_a[i] * d1i * Xm).trace())
+                tb = _arb_to_mp((sigs_a[i + 1] * Xm).trace())
+                worst = max(worst, abs(ta - tb))
+        return worst
     worst = mp.mpf(0)
     for i in range(N - 2):
         a = C.chi(_G["delta"] + [(one, zero, i)] + _G["deltai"] + X, ("rotA", i))
@@ -109,9 +183,15 @@ def check_rotation():
 
 
 def main() -> int:
+    with mp.workdps(max(P.DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
     _init()
-    rot = check_rotation()
+    blocks_j, blocks_bm, alone_v, blocks_rot = _precompute_arb_factors()
+    rot = check_rotation(blocks_rot)
     print(f"rotation check max |chi diff| = {mp.nstr(rot, 3)}", flush=True)
 
     stages = {"ring": [0, 1, 2], "chain01": [0, 1], "chain12": [1, 2], "chain20": [2, 0]}
@@ -123,12 +203,20 @@ def main() -> int:
                 for b, x in zip(bonds, mm):
                     m[b] = x
                 jobs.append((k, sorted(bonds), tuple(m)))
-    with Pool(4, initializer=_init) as pool:
-        E = {}
-        for i, (key, e) in enumerate(pool.imap_unordered(energy_job, jobs, chunksize=8)):
-            E[key] = e
-            if i % 500 == 0:
-                print(f"  {i}/{len(jobs)} energies, wall {time.time() - t0:.0f} s", flush=True)
+    flint.ctx.dps = _ARB_DPS
+    E = {}
+    for i, (k, bonds, m) in enumerate(jobs):
+        ch = []
+        for j_map, bm_map in zip(blocks_j, blocks_bm):
+            M = j_map[k]
+            for b in bonds:
+                M = M * bm_map[(b, m[b])]
+            ch.append(_arb_to_mp(M.trace()))
+        v = viol(ch) + mp.fsum(alone_v[ki] for ki in k)
+        cost = 2 * sum(k) + 4 * sum(m[b] for b in bonds)
+        E[(k, tuple(bonds), m)] = (v, cost)
+        if i % 500 == 0:
+            print(f"  {i}/{len(jobs)} energies, wall {time.time() - t0:.0f} s", flush=True)
 
     def en(st, bonds):
         k = tuple(st[:A])

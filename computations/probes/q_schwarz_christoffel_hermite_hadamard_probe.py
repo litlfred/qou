@@ -40,13 +40,14 @@ sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS_REPORT = 85
 DPS_WORK = 115
-mp.mp.dps = DPS_WORK
+set_compute_dps(max(DPS_WORK, mp.mp.dps))
 
 
 def _nstr(val: mp.mpf, digits: int = DPS_REPORT) -> str:

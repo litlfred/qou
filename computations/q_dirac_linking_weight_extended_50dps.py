@@ -334,7 +334,10 @@ def main():
                f"{_errored} errored; {len(within_1pct)} within 1%.",
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates extended H_4 q-Dirac linking-weight variants at canonical proton anchor q_parameter",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

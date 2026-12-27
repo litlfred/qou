@@ -52,15 +52,10 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 def _default_q0() -> sp.Rational:
     """Return q_0 as an sp.Rational (50-digit precision)."""
-    try:
-        from q_parameter import Q as Q0_FLOAT  # type: ignore
-        return sp.Rational(str(Q0_FLOAT))
-    except ImportError:
-        # Fallback to the canonical 50-digit pinning. Per
-        # `def:three-calibration-discipline`, q_0 is the H^1
-        # calibration; this value is not a fit but the resolution
-        # of the lepton-ratio constraint at 50dp.
-        return sp.Rational(Q_50_DIGIT_STR)
+    # Canonical 50-digit pinning (per `def:three-calibration-discipline`).
+    # Previously imported `q_parameter.Q` (Python float64, 17 digits) first,
+    # truncating the 50-digit rational evaluation; use Q_50_DIGIT_STR directly.
+    return sp.Rational(Q_50_DIGIT_STR)
 
 
 def expose_polynomial(

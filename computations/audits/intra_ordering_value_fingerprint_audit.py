@@ -69,7 +69,8 @@ sys.path[:0] = [str(_COMPUTATIONS), str(_COMPUTATIONS / "substrate"),
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(70, mp.mp.dps))  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 import mass_at_3A_proper as M  # noqa: E402
 import tr_m_wenzl_bridge_mpfr as B  # noqa: E402
@@ -320,11 +321,20 @@ def scan_source(fps):
     keying on the answer rather than on a symptom.
     """
     out: dict[str, list] = {}
+    grouped_needles = tuple({
+        sig[-7:]
+        for p, meta in fps.items()
+        if meta[2] == "grouped"
+        for sig in (p.lstrip("-").replace(".", "").lstrip("0"),)
+        if len(sig) >= SIG_DIGITS - 1
+    })
     for f in sorted(_COMPUTATIONS.rglob("*.py")):
         if any(s in f.parts for s in ("_deprecated", "fsh-guts", "__pycache__", ".git")):
             continue
         try:
             src = f.read_text(encoding="utf-8", errors="replace")
+            if not any(n in src for n in grouped_needles):
+                continue
             tree = ast.parse(src)
         except (OSError, SyntaxError):
             continue

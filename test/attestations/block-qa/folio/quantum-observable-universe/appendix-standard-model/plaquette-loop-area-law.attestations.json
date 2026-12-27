@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/plaquette-loop-area-law",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/plaquette-loop-area-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7f5b40f286c8",
+          "ts": "f68429faabf7",
+          "lean": "645c09417411",
+          "lean_statement": "1e12ff722d27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Items 1-4 match wilsonRectAreaExpectation_eq_pow_area, creutz_ratio_cleared_isolates_uPlaq, creutz_ratio_strict_area_decay, hecke_loop_plaquette_strict_unit_interval, casimir_resolvent_plaquette_ordering."
+      }
+    ]
+  }
+}

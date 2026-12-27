@@ -1,0 +1,9 @@
+PASS G1 spatial E_q has no dependence on the time scale
+PASS G1 spatial E_q fixes the horizontal conductance q^-2
+PASS G2 wave speed of the space-time form is q^-1 edges per step
+PASS G2 equals the light speed a/c of K3'
+PASS G2 nu(K3') = q^-2/2
+PASS G3 nu(K3') / speed^2 = 1/2
+PASS G4 nu(K3)/nu(K3') = 1/hq = t_P
+PASS G5 q^-1 = 1/(q-1) has no solution with eps > 0
+8/8 checks pass

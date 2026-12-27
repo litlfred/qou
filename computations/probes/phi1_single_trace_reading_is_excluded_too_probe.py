@@ -126,19 +126,21 @@ def build():
     built, and it is right not to try -- so no `mpf` is built at module scope.
     """
     from mpmath import mp, mpf, matrix
-    mp.dps = 40
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps()
     # `q_at(dps)` RE-SOLVES the proton pin at that precision.  `constants.Q` is
     # `_solve_q_proton_f64`, so `mpf(str(Q))` would be float64 wearing an mpf
     # costume -- the f64-into-mpmath tier names that spelling a laundering
     # defect and caught exactly that line in two sibling probes.
     from qou_substrate.constants import q_at
-    q = q_at(40)
-    h = q - 1 / q
-    cr = {}
-    for k, (c, dh) in RAW.items():
-        d = dh * h + DCONST[k]
-        cr[k] = (mpf(c), d)
-        cr[(k[1], k[0])] = (mpf(c), d)
+    with mp.workdps(max(40, mp.dps)):
+        q = q_at(max(40, mp.dps))
+        h = q - 1 / q
+        cr = {}
+        for k, (c, dh) in RAW.items():
+            d = dh * h + DCONST[k]
+            cr[k] = (mpf(c), d)
+            cr[(k[1], k[0])] = (mpf(c), d)
     return mp, mpf, matrix, q, h, cr
 
 
@@ -167,12 +169,17 @@ def prod_allpairs(matrix, cr, h, w):
 
 def main():
     mp, mpf, matrix, q, h, cr = build()
+    with mp.workdps(max(40, mp.dps)):
+        _run_main(mp, mpf, matrix, q, h, cr)
+
+
+def _run_main(mp, mpf, matrix, q, h, cr):
     rec = [mpf(p) for _, _, p in WITNESS]
     words = [w for _, w, _ in WITNESS]
     rms_col = mp.sqrt(sum(r ** 2 for r in rec) / len(rec))
 
     print("PROBE -- the single-trace reading of Phi_1 is excluded too")
-    print("         (13 rows; proton pin q0 = %s..., mp.dps = 40)" % mp.nstr(q, 12))
+    print("         (13 rows; proton pin q0 = %s..., >= 40 dps)" % mp.nstr(q, 12))
     print()
 
     print("CHECK 1 -- the theorem states Phi_1 twice, and the two differ")

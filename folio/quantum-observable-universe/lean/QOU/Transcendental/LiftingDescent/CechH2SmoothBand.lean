@@ -16,7 +16,8 @@ This is the smooth case of the vanishing used in `prf:yekutieli-lifting`; the co
 `CechBand.class_eq_one`. Both are instances of `CentralExtension.Cech.class_eq_one`. A continuous
 logarithm of a `Cⁿ` function is `Cⁿ`, so the hypothesis on logarithms is the topological one.
 
-The band of holomorphic functions is not of this kind: it has no partitions of unity.
+The band of holomorphic functions has no partitions of unity; on a complex curve it is treated in
+`CechH2HolomorphicBand`, with the equation `∂̄u = t` in their place.
 
 Archimedean step: T3 smooth_class_eq_one
 

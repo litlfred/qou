@@ -435,14 +435,23 @@ theorem hoefsmit_vtx_pow_not_isHermitian {q b : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 
   have h4 := one_sub_pow_four_ne_zero hq hqne
   have hh : hOf q = q - q⁻¹ := rfl
   have ha : hoefsmitA q * (1 - q ^ 4) = hOf q := by
-    unfold hoefsmitA; field_simp
+    unfold hoefsmitA
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q - q⁻¹)*(q^4*(1 - q ^ 4)⁻¹ - (1 - q ^ 4)⁻¹
+        + 1)) * (mul_inv_cancel₀ hq0) + (q*q⁻¹*(q - q⁻¹)) * (mul_inv_cancel₀ h4)
+        + (-q^4*(1 - q ^ 4)⁻¹ + (1 - q ^ 4)⁻¹ - 1) * hh
   have ha' : hoefsmitA' q = -q ^ 4 * hoefsmitA q := by
     have h4m : q ^ 4 - 1 ≠ 0 := by intro h; apply h4; linarith
     unfold hoefsmitA' hoefsmitA
-    rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by field_simp]
+    rw [show (1 : ℝ) - (q ^ 4)⁻¹ = (q ^ 4 - 1) / q ^ 4 by
+      rw [sub_div, div_self (pow_ne_zero 4 hq0), one_div]]
     rw [div_div_eq_mul_div]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q^4*(q - q⁻¹)*((1 - q ^ 4)⁻¹ + (q ^ 4 - 1)⁻¹)) * (mul_inv_cancel₀ hq0)
+        + (q^5*q⁻¹*(q - q⁻¹)*(q^4*(1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - (1 - q ^ 4)⁻¹*(q ^ 4 - 1)⁻¹ - (1
+        - q ^ 4)⁻¹ - (q ^ 4 - 1)⁻¹)) * (mul_inv_cancel₀ h4) + (q^4*((1 - q ^ 4)⁻¹
+        + (q ^ 4 - 1)⁻¹)) * hh + (q^5*q⁻¹*(1 - q ^ 4)⁻¹^2*(q - 1)*(q + 1)*(q - q⁻¹)*(q^2
+        + 1)) * (mul_inv_cancel₀ h4m)
   have hbb : b ^ 2 = hoefsmitA q * hoefsmitA' q + 1 := hbr
   have hb : b ≠ 0 := hbr.ne_zero hq hqne
   have hq21 : q ^ 2 ≠ 1 := by

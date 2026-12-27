@@ -1,4 +1,4 @@
-The Kashaev volume--density reading introduces the :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^{2}$. In these terms, the temperature and its inverse square are
+The Kashaev volume--density reading introduces the :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^{2}$. In these terms, the temperature and the square of its inverse are
 $$
   T_q = \rho_q^{-1/2}, \qquad \beta_q^{2} = \rho_q.
 $$

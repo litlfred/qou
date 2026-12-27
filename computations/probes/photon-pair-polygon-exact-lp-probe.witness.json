@@ -1,13 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-23T03:41:49.490315+00:00",
-  "commitSha": "ac7da6de7367f6ac153a2124073741bd35a12044",
+  "computedAt": "2026-12-25T14:16:38.317749+00:00",
+  "commitSha": "1a4b5f4b447b2b18955bdc380084a662eb76350f",
   "assertions": [
     {
       "name": "hecke_relations_exact_in_every_seminormal_block",
-      "computed": true,
-      "expected": true,
+      "computed": 0,
+      "expected": 0,
       "passed": true
     },
     {
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 214958,
+  "durationMs": 18796,
   "computation": "photon-pair-polygon-exact-lp-probe",
   "scriptFile": "photon_pair_polygon_exact_lp_probe.py",
-  "scriptHash": "26c78c18d7f2",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "f95430724db3",
+  "scriptCommitSha": "1a4b5f4b447b2b18955bdc380084a662eb76350f",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,

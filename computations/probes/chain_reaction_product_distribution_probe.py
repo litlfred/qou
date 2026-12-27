@@ -45,7 +45,11 @@ ALONE = "--alone" in sys.argv
 
 def main() -> int:
     t0 = time.time()
-    mp.mp.dps = P.DPS
+    with mp.workdps(max(P.DPS, mp.mp.dps)):
+        return _run_main(t0)
+
+
+def _run_main(t0: float) -> int:
     q = mp.mpf(P.Q_50_DIGIT_STR)
     h = q - 1 / q
     Cs = {s: P.Chars(3 * s, q) for s in (1, 2, 3)}

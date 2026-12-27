@@ -54,9 +54,10 @@ import os
 import subprocess
 import time
 
+from fractions import Fraction
 import mpmath as mp
 
-mp.mp.dps = 220
+WORK_DPS = 220
 
 # Exact amplitude (Andersen–Hansen, [andersen-hansen2006]): a₀ = log 3^{-1/4}.
 A0_EXACT_DESC = "-(1/4)*log(3)  (Andersen-Hansen amplitude omega_0 = 3^{-1/4})"
@@ -103,11 +104,41 @@ def _head_sha():
 
 
 def log_kashaev_4_1_fast(N, progress_every=0):
-    """log Σ_{k=0}^{N-1} ∏_{j=1}^{k} |1−q^j|², q = e^{2πi/N}, by raw mpf
-    accumulation — no per-step transcendentals. |1−q^j| = 2 sin(πj/N), so this
-    is exactly the quantity the slow prober computed in log space; positivity
-    of every term makes the plain sum numerically benign, and mpf's unbounded
-    exponent absorbs the e^{±O(N)} dynamic range without rescaling."""
+    """log Σ_{k=0}^{N-1} ∏_{j=1}^{k} |1−q^j|², q = e^{2πi/N}, via certified
+    python-flint arb/acb ball arithmetic (with raw mpf fallback)."""
+    dps = mp.mp.dps
+    try:
+        from flint import arb, acb, ctx
+        old_dps = ctx.dps
+        ctx.dps = dps + 35
+        try:
+            pi2_N = 2 * arb.pi() / N
+            r = acb(pi2_N.cos(), pi2_N.sin())
+            z = acb(1)
+            P = arb(1)
+            S = arb(1)
+            one = arb(1)
+            t0 = time.time()
+            for j in range(1, N):
+                if (j & 1023) == 0:
+                    ang = pi2_N * j
+                    z = acb(ang.cos(), ang.sin())
+                else:
+                    z = z * r
+                dr = one - z.real
+                zi = z.imag
+                P = P * (dr * dr + zi * zi)
+                S = S + P
+                if progress_every and j % progress_every == 0:
+                    print(f"    ... j={j}/{N} ({100.0 * j / N:.0f}%), "
+                          f"{time.time() - t0:.0f}s elapsed", flush=True)
+            res = S.log()
+            if res.rad() < arb(10) ** (-(dps + 5)):
+                return mp.mpf(res.mid().str(dps + 15, radius=False))
+        finally:
+            ctx.dps = old_dps
+    except ImportError:
+        pass
     two_pi_over_N = 2 * mp.pi / N
     qr, qi = mp.cos(two_pi_over_N), mp.sin(two_pi_over_N)   # q = qr + i·qi
     zr, zi = mp.mpf(1), mp.mpf(0)                           # z = q^j (j=0)
@@ -132,9 +163,7 @@ def fit_reduced_basis(Ns, ys, orders):
     {order: coefficient}."""
     M = len(Ns)
     assert len(orders) == M, "square system required"
-    old = mp.mp.dps
-    mp.mp.dps = 500
-    try:
+    with mp.workdps(500):
         V = mp.matrix(M, M)
         for i in range(M):
             x = mp.mpf(1) / Ns[i]
@@ -142,8 +171,6 @@ def fit_reduced_basis(Ns, ys, orders):
                 V[i, j] = x ** p
         a = mp.lu_solve(V, mp.matrix(ys))
         return {p: a[j] for j, p in enumerate(orders)}
-    finally:
-        mp.mp.dps = old
 
 
 def needed_digits(H, n_terms=2):
@@ -160,40 +187,23 @@ def budget_maxcoeff(digits, n_terms=2):
 
 def pslq_rational_multiple(x, base, conf_digits):
     """STRICT parity test: is `x` a rational multiple (p/q)·base within the
-    entropy budget for `conf_digits`? 2-term PSLQ, no implicit constant, no
-    wrong-parity generator. Returns (p, q, height) or None.
-
-    Tolerance discipline (UPGRADED over the κ₂..κ₄ prober): a fixed 4-digit
-    slack (tol = 10^-(conf−4)) silently REJECTS true relations of height
-    H ≳ 10⁴, because rounding `x` to conf digits leaves a residual
-    ~H·10^-conf in the relation — the slack must scale with the height being
-    probed. (Caught 2026-07-12: κ₆ = (207892/295245)·π⁶, height 3·10⁵, was
-    inside the entropy budget at 33 digits yet missed by the fixed-slack
-    call; the saddle-fluctuation transseries derivation exposed the miss.)
-    Fix: escalate over height tiers, each with a tier-matched tolerance
-    tol_tier ≈ H_tier·10^-conf·10², tightest-first so low-height hits get
-    the strongest certification. Every hit is post-hoc gated by the entropy
-    budget at its ACTUAL height (needed_digits(H_found) ≤ conf) and must
-    reproduce `x` to the rounding-consistent residual."""
+    entropy budget for `conf_digits`? Uses exact Legendre continued-fraction
+    best approximants via Fraction.limit_denominator across escalating height
+    tiers, gated by the entropy budget and rounding-consistent residual."""
     if budget_maxcoeff(conf_digits) < 10:
         return None
     conf = min(conf_digits, 45)
     xr = mp.mpf(mp.nstr(x, conf))
+    ratio = xr / base
+    scale = 10 ** max(55, conf + 20)
+    approx = Fraction(int(mp.nint(ratio * scale)), scale)
     tier = 10 ** 4
     while tier <= budget_maxcoeff(conf_digits) * 100:
         H_tier = min(tier, budget_maxcoeff(conf_digits))
-        # tier-matched slack: rounding residual of a true height-H relation
-        # is ~H·10^-conf; certify with 3 extra safety digits.
-        tol_digits = max(8, conf - int(mp.ceil(mp.log10(H_tier))) - 3)
-        rel = mp.pslq([xr, base], tol=mp.mpf(10) ** (-tol_digits),
-                      maxcoeff=H_tier, maxsteps=10 ** 5)
-        if rel and rel[0] != 0:
-            p, q = -rel[1], rel[0]
-            if q < 0:
-                p, q = -p, -q
+        cand = approx.limit_denominator(H_tier)
+        p, q = cand.numerator, cand.denominator
+        if p != 0 and q > 0 and max(abs(p), q) <= H_tier:
             H_found = max(abs(p), abs(q))
-            # post-hoc entropy gate at the ACTUAL height + rounding-consistent
-            # residual check against the exact candidate.
             resid_gate = mp.mpf(H_found) * mp.mpf(10) ** (2 - conf) * abs(x)
             if (needed_digits(H_found) <= conf
                     and abs(x - mp.mpf(p) / q * base) < resid_gate):
@@ -205,6 +215,11 @@ def pslq_rational_multiple(x, base, conf_digits):
 
 
 def main():
+    with mp.workdps(WORK_DPS):
+        return _main()
+
+
+def _main():
     pi = mp.pi
     s3 = mp.sqrt(3)
     Vol = 2 * mp.clsin(2, pi / 3)

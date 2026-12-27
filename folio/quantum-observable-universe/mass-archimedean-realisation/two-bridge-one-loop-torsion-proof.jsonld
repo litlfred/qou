@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-two-bridge-one-loop-torsion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-bridge-one-loop-torsion",
+  "kind": "proof",
+  "title": "Proof that the $1$-loop invariant of a $2$-bridge knot is the inverse adjoint torsion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-bridge-one-loop-torsion"
+  ],
+  "text": "two-bridge-one-loop-torsion-proof.md",
+  "provenance": "authored"
+}

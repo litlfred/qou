@@ -26,6 +26,7 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevWindowSum.lean
   -- Ref: [leitner2026] QOU/MathlibExt/GaussianWindowSum.lean
 -/
+import QOU.Core.WhiteheadWindowAlgebra
 import BraidKnotOctonion.KashaevWindowIndex
 import QOU.Transcendental.MathlibExt.GaussianWindowSumReal
 import QOU.Transcendental.BraidKnotOctonion.KashaevWindowSum
@@ -53,21 +54,6 @@ noncomputable def gaussWindowErr (a L : ℝ) (W : ℕ) : ℝ :=
          * Real.exp (-a * ((W : ℝ) + 1) ^ 2 / 4)
          * (1 + 2 * Real.exp (-a / 4) / (1 - Real.exp (-a / 4))))
 
-/-- Inside a symmetric window that does not run off the bottom of `ℕ`, the
-shifted index casts back to the offset.  Without `W ≤ k` this is false —
-`Int.toNat` clamps — which is exactly what `sum_Icc_shift_int` needs it for. -/
-theorem cast_toNat_shift_sub {W k : ℕ} (hW : W ≤ k) {n : ℤ}
-    (hn : n ∈ Finset.Icc (-(W : ℤ)) (W : ℤ)) :
-    ((((k : ℤ) + n).toNat : ℕ) : ℝ) - (k : ℝ) = (n : ℝ) := by
-  rw [Finset.mem_Icc] at hn
-  have hnn : (0 : ℤ) ≤ (k : ℤ) + n := by omega
-  have htn : ((((k : ℤ) + n).toNat : ℕ) : ℤ) = (k : ℤ) + n := Int.toNat_of_nonneg hnn
-  have hcast : ((((k : ℤ) + n).toNat : ℕ) : ℝ)
-      = (((((k : ℤ) + n).toNat : ℕ) : ℤ) : ℝ) := by push_cast; ring
-  rw [hcast, htn]
-  push_cast
-  ring
-
 /-- **The model sum, reindexed.**  Both `∑ e^{T}` over the `ℕ`-window and
 `∑ e^{−an²+2Ln}` over the `ℤ`-window are the same number. -/
 theorem sum_window_model_eq {W k : ℕ} (hW : W ≤ k) (a L : ℝ) :
@@ -78,7 +64,7 @@ theorem sum_window_model_eq {W k : ℕ} (hW : W ≤ k) (a L : ℝ) :
   rw [sum_Icc_shift_int hW
     (fun j => Real.exp (-a * ((j : ℝ) - (k : ℝ)) ^ 2 + 2 * L * ((j : ℝ) - (k : ℝ))))]
   refine Finset.sum_congr rfl fun n hn => ?_
-  rw [cast_toNat_shift_sub hW hn]
+  rw [QOU.Core.WhiteheadWindowAlgebra.cast_toNat_shift_sub hW hn]
 
 
 end QOU.Knot.FigureEightVolume

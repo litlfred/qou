@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T04:06:36.049992+00:00",
-  "commitSha": "09d973f80dadb801f5a58e1a6fef9bee19b4fca5",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T10:50:14.646957+00:00",
+  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "assertions": [
     {
       "name": "dj_braiding_hecke_volume_and_yang_baxter_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 330,
+  "durationMs": 56672,
   "computation": "ntable-tier2-n68-braiding-n20-euler",
   "scriptFile": "ntable_tier2_n68_braiding_n20_euler_probe.py",
-  "scriptHash": "48962cf0af9a",
-  "scriptCommitSha": "09d973f80dadb801f5a58e1a6fef9bee19b4fca5",
+  "scriptHash": "80790dda97e3",
+  "scriptCommitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -58,15 +58,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -115,6 +112,22 @@
       "slot_f_log_product_at_x1_85dps": "0.8230513145803342988987928131949641199745203617167966915185453211332146584359534240557",
       "slot_f_at_x1_agreement_residual_85dps": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
       "slot_cleared_qdiff_max_residual_85dps": "4.120450148395036112760381824457125626145056096836181782840324765289583328044025068612e-96"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+      "benchmarks": {
+        "m_p_over_m_e": {
+          "value": "1836.152673426",
+          "uncertainty": "0.000000032",
+          "citation": "CODATA 2022 / PDG 2024"
+        },
+        "alpha_em_inv_0": {
+          "value": "137.035999177",
+          "uncertainty": "0.000000021",
+          "citation": "CODATA 2022 (NIST)"
+        }
+      }
     }
   },
   "q0Anchor": "proton",

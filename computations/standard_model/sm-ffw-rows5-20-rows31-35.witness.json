@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T15:23:06.081050+00:00",
-  "commitSha": "97519f565f18373421378c2ebac3c9a85d37c512",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-25T12:02:18.911014+00:00",
+  "commitSha": "8d653fde24e57c4d90cb9c6cafa464e5fecc15f1",
   "assertions": [
     {
       "name": "qou_seko_ffw_hilbert_minus_product_eq_quantum_pressure_mul_odd_85dps",
@@ -30,8 +30,8 @@
     },
     {
       "name": "qou_50aa_row31_patisalam_k7_geometric_mean_mz_mr_85dps",
-      "computed": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
-      "expected": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
+      "computed": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+      "expected": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
       "passed": true,
       "tolerance": "1e-75",
       "source": "QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales.row31_patisalam_scale_hierarchy_patch_variation_and_selection"
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 338,
+  "durationMs": 574,
   "computation": "sm-ffw-rows5-20-rows31-35",
   "scriptFile": "sm_ffw_rows5_20_rows31_35_probe.py",
   "scriptHash": "4c8a60306471",
-  "scriptCommitSha": "97519f565f18373421378c2ebac3c9a85d37c512",
+  "scriptCommitSha": "4319e9a73d022aaa35fb8091b0d7c1f88568b5d1",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -58,15 +58,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -136,8 +133,8 @@
         "max_95dps_vertex_identity_residual": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
       },
       "derived_w_contact_screening_range_at_local_patch_q0_85dps": {
-        "mw_q0_gev_85dps": "80.23967233988481572601314608409684799048133640208079604129406564312610896911532346069",
-        "rw_contact_range_fm_eq_hbarc_over_mw_85dps": "0.002459219669086521712521892513061834127184222784865316682956253291578812599567958859864"
+        "mw_q0_gev_85dps": "80.23967239742224331597797875564438998434211255725862849998498094123724171854962756965",
+        "rw_contact_range_fm_eq_hbarc_over_mw_85dps": "0.002459219667323090115530119178263013999805759440911916940421663755957149320241619703886"
       },
       "isolated_qou_7kxf_premises": [
         "Single-vertex handedness: why one individual f f' W vertex replaces symmetric (q + q^-1) by right-handed 2*q (once k = 1 holds per vertex, 1-boson Kron tree exchange forces k = 1 + 1 = 2 automatically).",
@@ -158,13 +155,13 @@
     },
     "qou_50aa_rows31_32_35_scale_origins_and_chiral_observables": {
       "row31_patisalam_d6_scale_and_selection": {
-        "mz_q0_gev_85dps": "91.05654175318418378326600972469717319175354492725181444263348641944844504478248944788",
+        "mz_q0_gev_85dps": "91.05654181847805930563912661745209272321689098626978484037884043350332618784375659974",
         "sweedler_step_u0_eq_q0_sq_minus_1_85dps": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
-        "m4c_k6_three_hop_gev_85dps": "583168.6338910137645937812368326612042378030084605747202950220944683295252498449355785",
-        "m4c_k7_geometric_mean_gev_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
-        "sqrt_mz_mul_mr_k14_gev_85dps": "2513089.706312354040157897306913112405525861469966644368126519977294489704846471514557",
-        "mr_k14_seesaw_gev_85dps": "69359320597.65778506659352323634429676598967883692005571340919924342564468377544899297",
-        "geometric_mean_relative_residual_85dps": "0.0",
+        "m4c_k6_three_hop_gev_85dps": "583168.6343091862479398302897918457031237449185420765865643306807577579475781698795029",
+        "m4c_k7_geometric_mean_gev_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+        "sqrt_mz_mul_mr_k14_gev_85dps": "2513089.708114414203010260056833526298114615127641543590570934686669722577136353864287",
+        "mr_k14_seesaw_gev_85dps": "69359320647.39324347764689883801106142410698665105313444989723331680798067053615663400",
+        "geometric_mean_relative_residual_85dps": "1.562727649378198402120436312628675175938476114460795920756197971526361599340595770246e-96",
         "delta_3B": "0",
         "delta_L": "0",
         "delta_3B_minus_3L": "0",

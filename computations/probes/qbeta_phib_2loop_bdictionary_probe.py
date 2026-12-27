@@ -66,9 +66,10 @@ for _p_qp in (_Path_qp(__file__).resolve().parent.parent,
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 from qou_substrate.witness import apply_q0_comparison  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 import sympy as sp
 
-mp.mp.dps = 60
+set_compute_dps()
 
 # proton pin (package layer); muon pin for the second anchor.
 # Both pins read BY NAME from `q_parameter` (bean qou-9ugp, 2026-09-03). The
@@ -161,7 +162,7 @@ def local_gevrey(ks, vals):
             continue
         num = mp.log(abs(v2)) - mp.log(abs(v1))
         den = mp.log(mp.factorial(k2)) - mp.log(mp.factorial(k1))
-        out[k2] = float(num / den)
+        out[k2] = num / den
     return out
 
 
@@ -265,11 +266,11 @@ def main() -> int:
     raw = [(k, mp.mpf(str(a)) + mp.mpf(str(b)) * mp.sqrt(3)) for k, (a, b, _) in odd]
     gev_raw = local_gevrey([k for k, _ in raw], [v for _, v in raw])
     raw_tail = [v for k, v in gev_raw.items() if k >= 11]
-    raw_med = sorted(raw_tail)[len(raw_tail) // 2] if raw_tail else float("nan")
+    raw_med = sorted(raw_tail)[len(raw_tail) // 2] if raw_tail else mp.nan
     decreasing = (len(raw_tail) >= 3 and raw_tail[-1] < raw_tail[0])
-    tail_list = [round(v, 3) for k, v in sorted(gev_raw.items()) if k >= 11]
+    tail_list = [round(float(v), 3) for k, v in sorted(gev_raw.items()) if k >= 11]
     print(f"  raw odd-k |d_k| local Gevrey (k≥11): {tail_list}  "
-          f"median {round(raw_med,4)}")
+          f"median {round(float(raw_med),4)}")
     print(f"  (decreasing in k: {decreasing} — the direction of #3861's mild "
           f"q-Gevrey extraction; not reproduced as a specific band here)")
 
@@ -329,7 +330,7 @@ def main() -> int:
         "result": {
             "kappa_odd_subladder": {str(n): str(KAPPA[n]) for n in (1, 3, 5, 7)},
             "dladder_rungs": len(ks),
-            "dladder_odd_raw_gevrey_median_tail": round(float(raw_med), 5),
+            "dladder_odd_raw_gevrey_median_tail": fmt(raw_med),
             "dladder_odd_raw_gevrey_decreasing": bool(decreasing),
             "A_prime_qstar_over_kappa1": mp.nstr(ratio, 10),
             "verdict": verdict,

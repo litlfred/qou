@@ -153,13 +153,13 @@
     "corrects": "the standing reading that mass 'essentially confirms' the cap and so localises the anomaly to decay: mass-vs-cap is 9.49 sigma. Both channels disagree with the derived cap; decay disagrees 5.8e4 times harder.",
     "scope": "Scope-(a). Nothing derived, proposed, wired or readmitted; no convention adjudicated; no c_k value changed. A z landing near an inadmissible point is TENSION, not permission -- one_not_root stands, as does the derived two-row cap."
   },
-  "gitCommit": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
+  "gitCommit": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "durationMs": 0,
   "scriptFile": "qbeta_d_frame_z_determinations_experimental_budget_probe.py",
-  "scriptHash": "d9eb4117d7aa",
-  "scriptCommitSha": "1bc2558e4627e77333cf92b0e9db6e0abf7e26a9",
-  "commitSha": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
-  "computedAt": "2026-11-20T17:25:31.156741+00:00",
+  "scriptHash": "38285711cb59",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
+  "computedAt": "2026-12-25T13:21:04.578825+00:00",
   "q0Anchor": "muon",
   "q0Value": "1.10997859564273904668179512938"
 }

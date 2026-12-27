@@ -57,8 +57,7 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 # does mpf arithmetic on 50-digit inputs.  Without it the `max_rel_delta`
 # reduction would silently round to float64 precision -- the defect this
 # module was just fixed for, one layer down.
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(set_compute_dps(), 80))
 from witness_base import WitnessBuilder  # noqa: E402
 
 

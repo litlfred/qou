@@ -35,6 +35,7 @@ export default introduction({
     witness: "computations/accuracy/accuracy-headlines.witness.json",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-24", body: "Plain-voice external-audience refresh syncing intro-key-results.md with ACCURACY.md Refresh #4 (accuracy-headlines.witness.json Liquid keys: EW dashboard m_H/M_W/sin^2 theta_W/1/alpha, 9.87 ppm 2,542-nuclide relativistic lattice rest-mass atlas, 4/4 dipole polarizabilities, solar r-process peaks A=80/130/196, hypernuclei + 2.06 M_sun neutron stars, BBN Y_p / CMB r_s(z_*) / EWPT T_c / GW150914 ringdown) and the 10-choice N-table (all existing links, Liquid keys, and epistemic caveats preserved verbatim)." },
     { kind: "status", date: "2026-12-23", body: "computation.status verified -> experimental: the witness records no check that could fail (work item qou-vfy1). Owner card tap 07:11:21Z 2026-12-23, verbatim option \"Relabel both as experimental\" on \"Relabel two 'verified' compute results whose witness checks nothing?\"." },
   ],
 });

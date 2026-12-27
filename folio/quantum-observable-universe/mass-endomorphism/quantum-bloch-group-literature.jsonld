@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-quantum-bloch-group-literature",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-bloch-group-literature",
+  "kind": "remark",
+  "title": "The quantum Bloch group: pentagon and Yang–Baxter, framework connection, extended Bloch group",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-quantum-bloch-group",
+  "cites": [
+    "references/baseilhac-benedetti2007",
+    "references/arxiv-2304.12545v1",
+    "references/neumann2004",
+    "references/kashaev1996-heisenberg-double"
+  ],
+  "text": "quantum-bloch-group-literature.md",
+  "provenance": "authored"
+}

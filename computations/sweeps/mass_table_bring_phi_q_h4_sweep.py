@@ -59,7 +59,8 @@ from _li_2_q_util import (  # noqa: E402
     flavor_split_leading,
 )
 
-mp.mp.dps = 80
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(80, mp.mp.dps))
 
 
 def linking_weight_bring_plus_phi_q_h4(q: mp.mpf, q_inv: mp.mpf | None = None) -> mp.mpf:

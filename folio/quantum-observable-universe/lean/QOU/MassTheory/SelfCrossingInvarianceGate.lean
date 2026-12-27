@@ -42,8 +42,8 @@ mass=self / binding=mutual assignment, and it excludes no ingredient. It says th
 on the `selfDefect = 0` slice and identifies the invariant (`SL = Wr + Tw`, not `Wr`) under which a
 self-energy functional lands on that slice.
 
-Ground ring: §1 is over `ℝ` (it interoperates with `SelfMutualPartition`'s archimedean energy);
-§2 is generic over `[AddCommGroup R]` — the Călugăreanu exchange is pure algebra and needs no
+Ground ring: energies in §1 and quantities in §2 lie in any additive commutative group; the
+example `gate_has_content` is over any nontrivial commutative ring. The Călugăreanu exchange is pure algebra and needs no
 ordering, no `Real.sqrt`, no archimedean construct. No fit; `energy`, `isInter`, `isolatedMassTotal`
 are free data throughout.
 
@@ -52,7 +52,6 @@ are free data throughout.
 --      §1 on inflexional passage, type-I Reidemeister moves and regular vs ambient isotopy.
 -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import QOU.MassTheory.SelfMutualPartition
 
@@ -66,54 +65,51 @@ open QOU.Mass.SelfMutualPartition
 `SelfMutualPartition.binding` hard-codes `selfEnergy` as the total isolated mass. Here that total is
 free data, so the substitution becomes a stated hypothesis rather than a definitional choice. -/
 
-variable {C : Type*}
+variable {C M : Type*} [AddCommGroup M]
 
 /-- **Binding by the mass deficit, with the isolated masses as free data.** `isolatedMassTotal` is
 the sum of the component masses measured *in isolation*; nothing here presumes it equals the
 assembled diagram's self-crossing energy. -/
-noncomputable def bindingOfIsolated (E : Finset C) (energy : C → ℝ) (isolatedMassTotal : ℝ) : ℝ :=
+noncomputable def bindingOfIsolated (E : Finset C) (energy : C → M) (isolatedMassTotal : M) : M :=
   isolatedMassTotal - assemblyEnergy E energy
 
 /-- **The self-crossing reorganisation defect** — the amount by which assembling the components
 changes their own (intra-component) energy. Zero exactly when "the self crossings are the ones
 present in isolation", the sentence `SelfMutualPartition` argues from. -/
-noncomputable def selfDefect (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] (isolatedMassTotal : ℝ) : ℝ :=
+noncomputable def selfDefect (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] (isolatedMassTotal : M) : M :=
   isolatedMassTotal - selfEnergy E energy isInter
 
 /-- **The general mass-deficit identity.** Binding is minus the mutual energy *plus the self
 reorganisation defect*. `SelfMutualPartition.binding_eq_neg_mutualEnergy` is the `selfDefect = 0`
 slice of this. -/
-theorem binding_eq_neg_mutual_add_selfDefect (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] (isolatedMassTotal : ℝ) :
+theorem binding_eq_neg_mutual_add_selfDefect (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] (isolatedMassTotal : M) :
     bindingOfIsolated E energy isolatedMassTotal
       = - mutualEnergy E energy isInter + selfDefect E energy isInter isolatedMassTotal := by
   unfold bindingOfIsolated selfDefect
   rw [assemblyEnergy_partition E energy isInter]
-  ring
+  abel
 
 /-- **The gate, sharp.** Binding equals minus the mutual pairing **if and only if** the self
 reorganisation defect vanishes. This is the hypothesis the mass=self / binding=mutual assignment
 rests on, now visible in the type. -/
-theorem binding_eq_neg_mutualEnergy_iff_selfDefect_zero (E : Finset C) (energy : C → ℝ)
-    (isInter : C → Prop) [DecidablePred isInter] (isolatedMassTotal : ℝ) :
+theorem binding_eq_neg_mutualEnergy_iff_selfDefect_zero (E : Finset C) (energy : C → M)
+    (isInter : C → Prop) [DecidablePred isInter] (isolatedMassTotal : M) :
     bindingOfIsolated E energy isolatedMassTotal = - mutualEnergy E energy isInter
       ↔ selfDefect E energy isInter isolatedMassTotal = 0 := by
   rw [binding_eq_neg_mutual_add_selfDefect E energy isInter isolatedMassTotal]
-  constructor
-  · intro h; linarith
-  · intro h; rw [h]; ring
+  exact add_eq_left
 
 /-- **Recovering the landed result.** Under the gate, this file's binding agrees with
 `SelfMutualPartition.binding`, and both equal minus the mutual energy. Nothing is retracted. -/
-theorem binding_eq_neg_mutualEnergy_of_gate (E : Finset C) (energy : C → ℝ) (isInter : C → Prop)
-    [DecidablePred isInter] (isolatedMassTotal : ℝ)
+theorem binding_eq_neg_mutualEnergy_of_gate (E : Finset C) (energy : C → M) (isInter : C → Prop)
+    [DecidablePred isInter] (isolatedMassTotal : M)
     (hgate : isolatedMassTotal = selfEnergy E energy isInter) :
     bindingOfIsolated E energy isolatedMassTotal = - mutualEnergy E energy isInter := by
   rw [binding_eq_neg_mutualEnergy_iff_selfDefect_zero]
   unfold selfDefect
-  rw [hgate]
-  ring
+  rw [hgate, sub_self]
 
 /-- **The gate has falsifiable content: drop it and binding is no longer a function of the mutual
 part.** One fixed assembly — a single inter-component crossing and a single self-crossing, each of
@@ -122,17 +118,19 @@ unit energy — read two ways: the self-crossing was already present in isolatio
 (`isolatedMassTotal = 0`, a type-I move, the gate fails). The mutual energy is `1` in both readings,
 and the two bindings differ. So `binding_indep_of_self` is a consequence of the gate, not of the
 partition. -/
-theorem gate_has_content :
-    mutualEnergy (Finset.univ : Finset (Fin 2)) (fun _ => (1 : ℝ)) (fun c => c = 0) = 1
-      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : ℝ)) 1 = -1
-      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : ℝ)) 0 = -2
-      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : ℝ)) 1
-          ≠ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : ℝ)) 0 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp [mutualEnergy, bindingOfIsolated, assemblyEnergy] <;>
-    first
-      | decide
-      | norm_num
+theorem gate_has_content {R : Type*} [CommRing R] [Nontrivial R] :
+    mutualEnergy (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) (fun c => c = 0) = 1
+      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 1 = -1
+      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 0 = -2
+      ∧ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 1
+          ≠ bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 0 := by
+  have h1 : bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 1 = -1 := by
+    simp only [bindingOfIsolated, assemblyEnergy, Fin.sum_univ_two]; ring
+  have h2 : bindingOfIsolated (Finset.univ : Finset (Fin 2)) (fun _ => (1 : R)) 0 = -2 := by
+    simp only [bindingOfIsolated, assemblyEnergy, Fin.sum_univ_two]; ring
+  refine ⟨by simp [mutualEnergy, Finset.filter_eq'], h1, h2, ?_⟩
+  rw [h1, h2]
+  exact fun h => one_ne_zero (α := R) (by linear_combination h)
 
 /-! ## §2 — the Călugăreanu reason the gate is not automatic
 
@@ -175,29 +173,30 @@ theorem writhe_inflexionMove_ne {d : R} (hd : d ≠ 0) (F : Framed R) :
 
 /-! ### Carrying §2 into the gate of §1
 
-A self-energy functional on framed components is a map `Framed R → ℝ`. Whether the §1 gate holds for
+A self-energy functional on framed components is a map `Framed R → S`. Whether the §1 gate holds for
 it is decided by which invariant it factors through. -/
 
 /-- **A self-energy that factors through the Călugăreanu self-linking passes the gate**: assembly
 may reorganise writhe into twist, and the energy does not move. -/
-theorem selfEnergy_invariant_of_factorsThroughSelfLinking (f : R → ℝ) (d : R) (F : Framed R) :
+theorem selfEnergy_invariant_of_factorsThroughSelfLinking {S : Type*} (f : R → S) (d : R) (F : Framed R) :
     (f ∘ selfLinking) (inflexionMove d F) = (f ∘ selfLinking) F := by
   simp
 
 /-- **A self-energy read off the writhe alone can fail the gate.** For a faithful reading of the
 self-crossing count, an inflexional (type-I) move strictly changes the self-energy, so
-`selfDefect ≠ 0` and `binding = −mutual` fails. Concretely over `ℝ` with a single created
-self-crossing. -/
-theorem selfEnergy_not_invariant_of_writhe_valued (F : Framed ℝ) :
-    (inflexionMove (1 : ℝ) F).writhe ≠ F.writhe :=
+`selfDefect ≠ 0` and `binding = −mutual` fails. Concretely with a single created self-crossing, over any
+nontrivial ring. -/
+theorem selfEnergy_not_invariant_of_writhe_valued {R : Type*} [Ring R] [Nontrivial R]
+    (F : Framed R) :
+    (inflexionMove (1 : R) F).writhe ≠ F.writhe :=
   writhe_inflexionMove_ne one_ne_zero F
 
 /-- **The two facts side by side** — the falsifiable statement of §2. Under one and the same
 inflexional move the Călugăreanu self-linking is fixed while the writhe is not, so the two candidate
 self-energies disagree about whether the §1 gate holds. -/
-theorem selfLinking_fixed_writhe_moved (F : Framed ℝ) :
-    selfLinking (inflexionMove (1 : ℝ) F) = selfLinking F
-      ∧ (inflexionMove (1 : ℝ) F).writhe ≠ F.writhe :=
+theorem selfLinking_fixed_writhe_moved {R : Type*} [Ring R] [Nontrivial R] (F : Framed R) :
+    selfLinking (inflexionMove (1 : R) F) = selfLinking F
+      ∧ (inflexionMove (1 : R) F).writhe ≠ F.writhe :=
   ⟨selfLinking_inflexionMove 1 F, selfEnergy_not_invariant_of_writhe_valued F⟩
 
 end QOU.Mass.SelfCrossingInvarianceGate

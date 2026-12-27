@@ -1,0 +1,14 @@
+{
+  "$schema": "folio-private-copy/v1",
+  "store": "litlfred/qou-private",
+  "path": "library/bergman1978/bergman1978.pdf",
+  "sha256": "7b40480f05fce93dac13ab313f73e4ebc7d84404479461778a6f98c763164bd9",
+  "bytes": 2739705,
+  "from": "https://doi.org/10.1016/0001-8708(78)90010-5",
+  "retrieved": "2026-12-25T16:05:41Z",
+  "licence": {
+    "status": "unknown"
+  },
+  "by": "owner upload; filed by Claude",
+  "ingested": []
+}

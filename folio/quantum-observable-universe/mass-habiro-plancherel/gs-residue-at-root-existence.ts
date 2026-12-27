@@ -5,12 +5,12 @@ export default conjecture({
   title:
     "Existence of the cyclotomic residue at each filtration level",
   lean: {
-    ref: "qou:BraidKnotOctonion.ResidueAtRoot",
+    ref: "qou:QOU.BraidKnot.ResidueAtRoot",
     validation: "leanok",
   },
   cites: ["habiro2004cyclotomic"],
   uses: [
-    "conj:gs-graded-markov-trace-existence",
+    "prop:graded-trace-block-sum",
     "def:habiro-ring",
   ],
   computation: {

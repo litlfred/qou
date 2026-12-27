@@ -33,6 +33,10 @@ The derivatives are built as one algebra map `P → End(P × P × P)`,
 `x ↦ ((f, a, b) ↦ (x f, ∂_u(x f), ∂_v(x f)))` written on the generators, so only the one
 relation `u v = q v u` is checked. Ring arithmetic only; no division, no measured value.
 
+The last section builds the Wess–Zumino first-order calculus itself (forms `du f + dv g`, the
+bimodule relations, the Leibniz rule) and shows that at `q² = −1` the two-form `du ∧ du` survives
+in the maximal prolongation (`wedge_prolongation`, `wedge_du_du`).
+
 -- Ref: [wesszumino1991] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18 (1991) 302–312
 -/
 
@@ -267,5 +271,236 @@ theorem casimir_sq (hqi : q * qi = 1) (x : P) :
   have h1 : (q * qi) ^ (a + b + 1) = 1 := by rw [hqi, one_pow]
   rw [mul_pow] at h1
   linear_combination (2 : R) * h1
+
+/-! ## Second-order forms at `q² = −1`: `du ∧ du` survives in the maximal prolongation
+
+The forms `du f + dv g` are pairs `(f, g)` (coefficients on the right, matching
+`df = du ∂_u f + dv ∂_v f`). The right action multiplies both coefficients on the right; the
+left action of `x` (`lact`) is the derivative part of `derivRep x`, so it is an action for free
+and gives the Wess–Zumino relations `u du = q² du u`, `u dv = q dv u + (q² − 1) du v`,
+`v du = q du v`, `v dv = q² dv v` (`lact_u_du`, …). The differential `dd x = (∂_u x, ∂_v x)`
+satisfies the Leibniz rule (`dd_mul`).
+
+In the maximal prolongation, `Ω²` is `Ω¹ ⊗_A Ω¹` modulo the relations `Σ daᵢ ⊗ dbᵢ` with
+`Σ aᵢ dbᵢ = 0`. These relations already form a sub-bimodule (Leibniz gives
+`Σ daᵢ bᵢ = d(Σ aᵢ bᵢ) − Σ aᵢ dbᵢ`), so to see that `du ⊗ du` survives it is enough to give one
+biadditive, balanced map out of `Ω¹ × Ω¹` that kills those relations and not `du ⊗ du`. The
+map `wedge` sends `ω ⊗ η` to `A³`, read as the coordinates on `du∧du, du∧dv, dv∧dv`, with
+`dv ∧ du = −q du∧dv`. It is biadditive (`wedge_add_left`, `wedge_add_right`) and balanced by
+construction (`wedge_balanced`). At `q² = −1` the second derivatives `∂_u²` and `∂_v²` vanish
+(`du_du`, `dv_dv`), and with `∂_v ∂_u = q ∂_u ∂_v` this gives `da ∧ db = D(a db)` for one
+additive map `D` (`wedge_dd`). So the relations are killed (`wedge_prolongation`), while
+`du ∧ du = (1, 0, 0)` is nonzero over any nontrivial ring (`wedge_du_du`). The forms are
+spanned by `A · dA` (`form_decomp`, `dd_rmul`), so this is a first-order calculus.
+
+For a general `q` the relation `d(u²) = (1 + q²) du u` forces `(1 + q²) du∧du = 0`, so
+`du ∧ du` dies whenever `1 + q²` is a unit. Over a field, `q² = −1` is exactly the case where
+it can live, and it does.
+-/
+
+/-! ### The first-order calculus in right coordinates
+
+A one-form `du f + dv g` is the pair `(f, g)`. The right action is right multiplication of both
+coefficients; the left action of `x` is the derivative part of `derivRep x`. -/
+
+/-- Right multiplication of all three coordinates by `y`. -/
+def rmul3 (z : P × (P × P)) (y : P) : P × (P × P) := (z.1 * y, (z.2.1 * y, z.2.2 * y))
+
+theorem derivRep_rmul3 (x : P) (z : P × (P × P)) (y : P) :
+    derivRep q x (rmul3 z y) = rmul3 (derivRep q x z) y := by
+  refine induction (C := fun x => ∀ z : P × (P × P), derivRep q x (rmul3 z y) = rmul3 (derivRep q x z) y) x
+    (fun r z => ?_) (fun z => ?_) (fun z => ?_) (fun a b ha hb z => ?_) (fun a b ha hb z => ?_) z
+  · simp only [AlgHom.commutes, Module.algebraMap_end_apply, rmul3, Prod.smul_mk, Prod.smul_fst,
+      Prod.smul_snd, smul_mul_assoc]
+  · simp only [derivRep, liftP_u, opU, LinearMap.coe_mk, AddHom.coe_mk, rmul3, mul_assoc,
+      add_mul, smul_mul_assoc]
+  · simp only [derivRep, liftP_v, opV, LinearMap.coe_mk, AddHom.coe_mk, rmul3, mul_assoc,
+      add_mul, smul_mul_assoc]
+  · rw [map_add, LinearMap.add_apply, LinearMap.add_apply, ha, hb]
+    simp only [rmul3, Prod.fst_add, Prod.snd_add, add_mul, Prod.mk_add_mk]
+  · rw [map_mul, Module.End.mul_apply, Module.End.mul_apply, hb, ha]
+
+/-- The left action of `x` on one-forms `(f, g) = du f + dv g`. -/
+noncomputable def lact (x : P) (η : P × P) : P × P := (derivRep q x (0, η)).2
+
+theorem derivRep_zero_fst (x : P) (η : P × P) : derivRep q x (0, η) = (0, lact x η) := by
+  refine Prod.ext ?_ rfl
+  rw [derivRep_fst, mul_zero]
+
+theorem lact_mul (x y : P) (η : P × P) : lact (x * y) η = lact x (lact y η) := by
+  show (derivRep q (x * y) (0, η)).2 = (derivRep q x (0, lact y η)).2
+  rw [map_mul, Module.End.mul_apply, derivRep_zero_fst]
+
+theorem lact_one (η : P × P) : lact (1 : P) η = η := by
+  simp only [lact, map_one, Module.End.one_apply]
+
+theorem lact_add_left (x y : P) (η : P × P) : lact (x + y) η = lact x η + lact y η := by
+  simp only [lact, map_add, LinearMap.add_apply, Prod.snd_add]
+
+theorem lact_add (x : P) (η θ : P × P) : lact x (η + θ) = lact x η + lact x θ := by
+  have : ((0 : P), η + θ) = (0, η) + (0, θ) := by simp
+  simp only [lact, this, map_add, Prod.snd_add]
+
+theorem lact_zero (x : P) : lact x (0 : P × P) = 0 := by
+  simp only [lact, Prod.mk_zero_zero, map_zero, Prod.snd_zero]
+
+theorem lact_zero_left (η : P × P) : lact (0 : P) η = 0 := by
+  simp only [lact, map_zero, LinearMap.zero_apply, Prod.snd_zero]
+
+theorem lact_smul (r : R) (x : P) (η : P × P) : lact (r • x) η = r • lact x η := by
+  simp only [lact, map_smul, LinearMap.smul_apply, Prod.smul_snd]
+
+/-- The left action commutes with the right action. -/
+theorem lact_rmul (x : P) (η : P × P) (y : P) :
+    lact x (η.1 * y, η.2 * y) = ((lact x η).1 * y, (lact x η).2 * y) := by
+  have h := derivRep_rmul3 (q := q) x (0, η) y
+  simp only [rmul3, zero_mul] at h
+  show (derivRep q x (0, (η.1 * y, η.2 * y))).2 = _
+  rw [h, derivRep_zero_fst]
+
+/-- The differential `d x = du ∂_u x + dv ∂_v x`. -/
+noncomputable def dd (x : P) : P × P := (du q x, dv q x)
+
+/-- `derivRep x (y, η) = (x y, (∂_u x) y + (x·η)₁, (∂_v x) y + (x·η)₂)`. -/
+theorem derivRep_pair (x y : P) (η : P × P) :
+    derivRep q x (y, η) = (x * y, (du q x * y + (lact x η).1, dv q x * y + (lact x η).2)) := by
+  have hsplit : (y, η) = rmul3 (1, (0, 0)) y + (0, η) := by
+    simp [rmul3]
+  rw [hsplit, map_add, derivRep_rmul3, derivRep_one, derivRep_zero_fst]
+  refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp [rmul3]
+
+/-- **Leibniz rule**: `d(x y) = (d x) y + x · d y`. -/
+theorem dd_mul (x y : P) :
+    dd (x * y) = (du q x * y + (lact x (dd y)).1, dv q x * y + (lact x (dd y)).2) := by
+  have h1 : derivRep q x (derivRep q y (1, (0, 0))) = derivRep q (x * y) (1, (0, 0)) := by
+    rw [map_mul, Module.End.mul_apply]
+  rw [derivRep_one, derivRep_one, derivRep_pair] at h1
+  have h2 := congrArg (fun z => z.2) h1
+  simp only at h2
+  exact h2.symm
+
+/-- `(d x) y = d(x y) − x · d y`. -/
+theorem dd_rmul (x y : P) : ((dd x).1 * y, (dd x).2 * y) = dd (x * y) - lact x (dd y) := by
+  rw [dd_mul]
+  refine Prod.ext ?_ ?_ <;> simp [dd]
+
+/-- Every form is `du f + dv g`, and `du f = d(u f) − u · d f`, so the forms are spanned by
+`A · dA`: this is a first-order calculus. -/
+theorem form_decomp (ω : P × P) :
+    ω = ((dd (u : P)).1 * ω.1, (dd (u : P)).2 * ω.1) + ((dd (v : P)).1 * ω.2, (dd (v : P)).2 * ω.2) := by
+  simp [dd]
+
+/-! ### Second derivatives at `q² = −1` -/
+
+theorem du_du (hq : q ^ 2 = -1) (x : P) : du q (du q x) = 0 := by
+  refine left_induction (C := fun x => du q (du q x) = 0)
+    (by dsimp only; rw [du_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
+    (fun a b ha hb => ?_) (fun r a ha => ?_) x
+  · dsimp only at ih ⊢
+    rw [du_u_mul, map_add, map_add, LinearMap.map_smul, LinearMap.map_smul, du_u_mul, du_v_mul,
+      ih, dv_du, hq]
+    simp only [mul_zero, smul_zero, add_zero, smul_add, mul_smul_comm, smul_smul]
+    linear_combination (norm := module)
+  · dsimp only at ih ⊢
+    rw [du_v_mul, LinearMap.map_smul, du_v_mul, ih, mul_zero, smul_zero, smul_zero]
+  · dsimp only at ha hb ⊢
+    rw [map_add, map_add, ha, hb, add_zero]
+  · dsimp only at ha ⊢
+    rw [LinearMap.map_smul, LinearMap.map_smul, ha, smul_zero]
+
+theorem dv_dv (hq : q ^ 2 = -1) (x : P) : dv q (dv q x) = 0 := by
+  refine left_induction (C := fun x => dv q (dv q x) = 0)
+    (by dsimp only; rw [dv_one, map_zero]) (fun h ih => ?_) (fun h ih => ?_)
+    (fun a b ha hb => ?_) (fun r a ha => ?_) x
+  · dsimp only at ih ⊢
+    rw [dv_u_mul, LinearMap.map_smul, dv_u_mul, ih, mul_zero, smul_zero, smul_zero]
+  · dsimp only at ih ⊢
+    rw [dv_v_mul, map_add, LinearMap.map_smul, dv_v_mul, ih, hq]
+    simp only [mul_zero, smul_zero, add_zero]
+    linear_combination (norm := module)
+  · dsimp only at ha hb ⊢
+    rw [map_add, map_add, ha, hb, add_zero]
+  · dsimp only at ha ⊢
+    rw [LinearMap.map_smul, LinearMap.map_smul, ha, smul_zero]
+
+/-! ### The bimodule relations of the Wess–Zumino calculus -/
+
+theorem lact_u_du : lact (u : P) (1, 0) = (q ^ 2 • u, 0) := by
+  simp [lact, derivRep, opU]
+
+theorem lact_u_dv : lact (u : P) (0, 1) = ((q ^ 2 - 1) • v, q • u) := by
+  simp [lact, derivRep, opU]
+
+theorem lact_v_du : lact (v : P) (1, 0) = (q • v, 0) := by
+  simp [lact, derivRep, opV]
+
+theorem lact_v_dv : lact (v : P) (0, 1) = (0, q ^ 2 • v) := by
+  simp [lact, derivRep, opV]
+
+/-! ### The wedge product into `Ω² = du∧du A ⊕ du∧dv A ⊕ dv∧dv A`, with `dv∧du = −q du∧dv` -/
+
+/-- `(du f + dv g) ∧ η = du ∧ (f·η) + dv ∧ (g·η)`, written in the coordinates
+`(du∧du, du∧dv, dv∧dv)`, with `dv ∧ du = −q du∧dv`. -/
+noncomputable def wedge (ω η : P × P) : P × (P × P) :=
+  ((lact ω.1 η).1, ((lact ω.1 η).2 - q • (lact ω.2 η).1, (lact ω.2 η).2))
+
+theorem wedge_add_left (ω θ η : P × P) : wedge (ω + θ) η = wedge ω η + wedge θ η := by
+  simp only [wedge, Prod.fst_add, Prod.snd_add, lact_add_left, smul_add, Prod.mk_add_mk]
+  congr 2; abel
+
+theorem wedge_add_right (ω η θ : P × P) : wedge ω (η + θ) = wedge ω η + wedge ω θ := by
+  simp only [wedge, lact_add, Prod.fst_add, Prod.snd_add, smul_add, Prod.mk_add_mk]
+  congr 2; abel
+
+/-- The wedge is balanced: `(ω·a) ∧ η = ω ∧ (a·η)`. -/
+theorem wedge_balanced (ω : P × P) (a : P) (η : P × P) :
+    wedge (ω.1 * a, ω.2 * a) η = wedge ω (lact a η) := by
+  simp only [wedge, lact_mul]
+
+/-- The candidate second differential `D(du f + dv g) = −du∧df − dv∧dg`. -/
+noncomputable def D2 (ω : P × P) : P × (P × P) :=
+  (-du q ω.1, (-(dv q ω.1) + q • du q ω.2, -dv q ω.2))
+
+theorem D2_add (ω θ : P × P) : D2 (ω + θ) = D2 ω + D2 θ := by
+  simp only [D2, Prod.fst_add, Prod.snd_add, map_add, neg_add, smul_add, Prod.mk_add_mk]
+  congr 2; abel
+
+theorem D2_zero : D2 (0 : P × P) = 0 := by
+  simp [D2]
+
+/-- **`da ∧ db = D(a db)`** at `q² = −1`. -/
+theorem wedge_dd (hq : q ^ 2 = -1) (a b : P) : wedge (dd a) (dd b) = D2 (lact a (dd b)) := by
+  have hL : ∀ x : P, lact x (du q b, dv q b) =
+      (du q (x * b) - du q x * b, dv q (x * b) - dv q x * b) := by
+    intro x
+    have h := dd_mul (q := q) x b
+    simp only [dd, Prod.mk.injEq] at h
+    ext <;> simp only [h.1, h.2] <;> abel
+  simp only [wedge, D2, dd, hL, map_sub, du_du hq, dv_dv hq, dv_du]
+  refine Prod.ext (by simp) (Prod.ext ?_ (by simp))
+  simp only [smul_sub, smul_mul_assoc]
+  abel
+
+/-- **The prolongation relations are killed**: `Σ aᵢ dbᵢ = 0 ⇒ Σ daᵢ ∧ dbᵢ = 0`. -/
+theorem wedge_prolongation (hq : q ^ 2 = -1) {ι : Type*} (s : Finset ι) (a b : ι → P)
+    (h : ∑ i ∈ s, lact (a i) (dd (b i)) = 0) : ∑ i ∈ s, wedge (dd (a i)) (dd (b i)) = 0 := by
+  have hD : ∀ t : Finset ι, D2 (∑ i ∈ t, lact (a i) (dd (b i))) = ∑ i ∈ t, D2 (lact (a i) (dd (b i))) := by
+    intro t
+    induction t using Finset.cons_induction with
+    | empty => simp [D2_zero]
+    | cons j t hj ih => rw [Finset.sum_cons, Finset.sum_cons, D2_add, ih]
+  simp only [wedge_dd hq]
+  rw [← hD, h, D2_zero]
+
+theorem qplane_one_ne_zero [Nontrivial R] : (1 : P) ≠ 0 := by
+  intro h
+  have := congrArg (liftP (q := q) (0 : R) 0 (by simp)) h
+  simp at this
+
+/-- **`du ∧ du ≠ 0`**. -/
+theorem wedge_du_du [Nontrivial R] : wedge (dd (u : P)) (dd u) ≠ 0 := by
+  simp only [dd, du_u, dv_u, wedge, lact_one, lact_zero_left]
+  intro h
+  exact qplane_one_ne_zero (congrArg Prod.fst h)
 
 end QOU.QuantumGroup.QuantumPlaneWZ

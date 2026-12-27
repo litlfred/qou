@@ -37,7 +37,7 @@ exactly), and `trM4_eq_blocks` re-verifies them **in Lean** by
 numerators factor into the Jones degeneracy linear forms in `z` (see each
 weight's docstring); the five non-zero-divisor hypotheses of (ii) are exactly
 the rank-4 analogue of the factor-by-factor hypotheses of
-`HeckeH3GramNondegeneracy.gramMatrix_det_ne_zero`.
+`HeckeH3GramNondegeneracy.gramMatrix_det_mem_nonZeroDivisors`.
 
 HONESTY (STRICT, §"Axiomatization is NOT a Proof"): every lemma is
 discharged by computation — no axiom, no `sorry`, no conditional class, no

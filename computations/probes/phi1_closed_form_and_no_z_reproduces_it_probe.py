@@ -163,7 +163,8 @@ def engine(dps: int):
     """
     from mpmath import mp, mpf
 
-    mp.dps = dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(max(dps, mp.dps))
     q0 = mpf("1.10998")          # the producer's own recorded q0
     h = q0 - 1 / q0
     # tbl:atomic-braid-table1-data, (c, d) per unordered pair type

@@ -27,6 +27,7 @@ export default chapter({
         "bundle-initial-conditions-remark",
         "observation-braid",
         "double-slit-q-phase",
+        "double-slit-aharonov-bohm",
         "crystal-photon-collision-invariant",
         "crystal-photon-collision-invariant-proof",
       ],

@@ -229,7 +229,10 @@ def main() -> int:
         "'cosimplicial/Yekutieli triple structure'."
     )
 
-    out = builder.save()
+    out = builder.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Bring's curve zero-mode Bloch-Wigner dilogarithm hunt; no q0 dependence",
+    })
     print(f"Witness emitted: {out}")
     print(
         f"unit-circle canonical-basis hypothesis: "

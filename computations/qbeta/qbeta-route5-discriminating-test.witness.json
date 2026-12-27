@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T05:00:14.257164+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-25T13:22:13.203535+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "verdict_correct__alpha_D",
@@ -123,23 +123,23 @@
   "durationMs": 10,
   "computation": "qbeta-route5-discriminating-test",
   "scriptFile": "qbeta_route5_discriminating_test.py",
-  "scriptHash": "efb15fd6428b",
-  "scriptCommitSha": "1c7c1476a92adc78a7345bfb39fef4e3dbd76713",
+  "scriptHash": "1bbb7a9e69af",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -151,7 +151,7 @@
   "contentBlock": "prop:q-beta-cos-resummation",
   "parameters": {
     "q0_anchor": "proton (physical_proton pin)",
-    "q0_value": "1.10997858275138",
+    "q0_value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
     "convention": "D (canonical, owner ruling 2026-08-15)",
     "nf_builder": "single-wrap (owner ruling 2026-08-30)"
   },
@@ -352,8 +352,8 @@
     },
     "correction": "This file's first draft presented the supergolden zero as a rigid fingerprint. It is not: z_D - 1 = (q^3-q^2-1)/(q^2+1), so psi is exactly z_D = 1, and the corpus already records psi in two places (centered_hecke_variance_positive, spectrahedral-phase-collapse). The correction forces the two-tier split: tier 1 is necessary but nearly free for z-built candidates.",
     "prior_art": [
-      "content/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean — names psi as the z<1 threshold",
-      "content/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.md — psi as convention-C Gram degeneracy at u = 1/psi, multiplicity 5"
+      "folio/quantum-observable-universe/lean/QOU/Observations/centered_hecke_variance_positive.lean — names psi as the z<1 threshold",
+      "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.md — psi as convention-C Gram degeneracy at u = 1/psi, multiplicity 5"
     ]
   },
   "q0Anchor": "proton",

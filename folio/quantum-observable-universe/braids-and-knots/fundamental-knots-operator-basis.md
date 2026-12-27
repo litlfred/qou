@@ -22,4 +22,4 @@ The six Gröbner--Shirshov normal-form words span $H_3(q)$:
 | $L_-$ | $(1,0)$ | $(1\;3\;2)$ | $0.375$ |
 | $\Delta$ | $(0,1,0)$ | $(1\;3)$ | $0.691$ |
 
-The word $\Delta = \sigma_0\sigma_1\sigma_0$ is the half twist, and $L_\pm$ are the two three-cycles. Their Markov traces at the :refterm[aether parameter]{#aether-parameter} $q_0$ provide the weights used for mass and binding computations. Evaluating at the Markov parameter $z = q^3/(q^2+1)$ ([notation register](../notation/notation-register-table3-data.md)) gives $\mathrm{tr}_M(\sigma_i) = z$, $\mathrm{tr}_M(L_\pm) = z^2$, and $\mathrm{tr}_M(\Delta) = z + (q - q^{-1})z^2$.
+The word $\Delta = \sigma_0\sigma_1\sigma_0$ is the half twist, and $L_\pm$ are the two three-cycles. Their Markov traces at the :refterm[aether deformation parameter]{#aether-parameter} $q_0$ provide the weights used for mass and binding computations. Evaluating at the Markov parameter $z = q^3/(q^2+1)$ ([notation register](../notation/notation-register-table3-data.md)) gives $\mathrm{tr}_M(\sigma_i) = z$, $\mathrm{tr}_M(L_\pm) = z^2$, and $\mathrm{tr}_M(\Delta) = z + (q - q^{-1})z^2$.

@@ -12,7 +12,7 @@
   ],
   "label": "prf:aether-radial-coordinate",
   "kind": "proof",
-  "title": "Proof of Aether parameter as the radial coordinate",
+  "title": "Proof of Aether deformation parameter as the radial coordinate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-aether-radial-coordinate"
   ],

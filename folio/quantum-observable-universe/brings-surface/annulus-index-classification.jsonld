@@ -12,7 +12,7 @@
   ],
   "label": "prop:annulus-index-classification",
   "kind": "proposition",
-  "title": "Classification of two-component three-braid closures by the orientation-annulus index (conditional on hypotheses H1–H3)",
+  "title": "Classification of two-component links with an unknotted component by the orientation-annulus index",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-orientation-annulus-index"
   ],
@@ -23,7 +23,7 @@
     "torus-link",
     "three-braid"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.AnnulusHypotheses.classification",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.annulusIndex_classification",
   "text": "annulus-index-classification.md",
   "provenance": "authored"
 }

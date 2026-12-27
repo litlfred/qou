@@ -246,7 +246,10 @@ def main():
         tolerance=0,
         source="δX should be non-zero (formula is approximate)"
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates higher-order flavor-split corrections at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 

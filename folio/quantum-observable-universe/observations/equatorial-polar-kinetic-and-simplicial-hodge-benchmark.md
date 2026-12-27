@@ -1,4 +1,4 @@
-Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants of [the equatorial polar kinetic and simplicial Hodge theorem](#thm:equatorial-polar-kinetic-and-simplicial-hodge) at the proton-calibrated aether parameter $q_0 = 1.10997858275\dots$ ($m_e$, $m_{\mathfrak{p}}/m_e$ [@codata2022], and $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative comparisons:
+Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants of [the equatorial polar kinetic and simplicial Hodge theorem](#thm:equatorial-polar-kinetic-and-simplicial-hodge) at the proton-calibrated aether deformation parameter $q_0 = 1.10997858275\dots$ ($m_e$, $m_{\mathfrak{p}}/m_e$ [@codata2022], and $m_{\pi^\pm}$ [@pdg2024]) yields three quantitative comparisons:
 
 1. *Equatorial polar diffusivity lock and kinetic symmetry cube ratio.* The ratio of the Stokes-transport diffusivity $(q_0 + q_0^{-1})(\ln q_0)^2 / 2$ to the Jackson-step kinetic factor $q_0(1 - q_0^{-1})^2$ evaluates to
    $$
@@ -14,7 +14,7 @@ Evaluating the dimensionless diffusivity ratio and simplicial kinetic invariants
 
 | Self-consistent $3\mathrm{D}$ $\Lambda_{\mathrm{FCC}}$ formulation ($0$ fitted parameters) | $2{,}542$-nuclide binding mean / median / weighted error | $1{,}009$ composite $Q_{\beta^-}$ exothermic count | $1{,}009$ composite $Q_{\beta^-}$ median / mean error |
 |---|---:|---:|---:|
-| Three-strand port-capped contact network (corpus Coulomb baseline) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
+| Three-strand port-capped contact network (ball-Coulomb baseline, $c = q_0^2$) | $5.84\%$ / $5.41\%$ / $4.50\%$ | $455 / 1{,}009$ ($45.1\%$) | $121.6\%$ / $381.4\%$ |
 | Discrete site-by-site one-cell edge share + shell term | $2.71\%$ / $1.75\%$ / $2.09\%$ | $463 / 1{,}009$ ($45.9\%$) | $122.2\%$ / $376.8\%$ |
 | $O_h$ vertex-star one-cell + $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)$ + Kramers pairing (no shell) | $3.34\%$ / $2.93\%$ / $2.51\%$ | $979 / 1{,}009$ ($97.0\%$) | $38.0\%$ / $231.0\%$ |
 | $O_h$ vertex-star one-cell + $a_{\mathrm{kin}}^{\mathrm{sphere}}(\bar\lambda_\pi)$ + Kramers pairing + shell term | $3.52\%$ / $2.86\%$ / $2.66\%$ | $975 / 1{,}009$ ($96.6\%$) | $41.2\%$ / $238.9\%$ |

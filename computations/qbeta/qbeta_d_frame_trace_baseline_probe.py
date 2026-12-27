@@ -211,7 +211,10 @@ def main() -> int:
 
     ok = all(p for _, p in A)
     print(f"\n  {sum(p for _, p in A)}/{len(A)} checks passed")
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates D-frame trace baseline at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"  witness: {out}")
     return 0 if ok else 1
 

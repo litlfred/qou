@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The linking coefficient $Q(q)$ and the scope of linearity in the skein-mass lemma",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking"
+    "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking",
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-skein-mass-from-linking",
   "tags": [

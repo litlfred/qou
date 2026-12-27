@@ -96,7 +96,8 @@ if _COMP_DIR not in sys.path:
     sys.path.insert(0, _COMP_DIR)
 from exact_algebraic import all_roots_mp  # noqa: E402
 
-mp.mp.dps = 60  # 50 target + 10 guard
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(max(60, mp.mp.dps))  # 50 target + 10 guard
 
 J_A = Fraction(-121945, 32)   # j(tau0)   — Braden-Disney-Hogg, class 50a
 J_B = Fraction(-25, 2)        # j(5*tau0)

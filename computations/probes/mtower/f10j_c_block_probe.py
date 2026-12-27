@@ -68,7 +68,7 @@ def main():
             rel = abs(be / tl - 1)
             worst = max(worst, rel)
             print(f"  {nm} {T}: TL {e(tl, 25)}  block {e(be, 25)}  rel diff {e(rel, 3)}")
-    print(f"  worst relative difference {e(worst, 3)} (TL route runs at mp.dps = {mp.mp.dps})")
+    print(f"  worst relative difference {e(worst, 3)} (TL route runs at dps = {mp.mp.dps})")
 
     # ---- R^_k tables
     KM = max(KT.values())

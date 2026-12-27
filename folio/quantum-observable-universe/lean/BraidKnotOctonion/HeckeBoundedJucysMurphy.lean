@@ -40,7 +40,7 @@ Refs:
 
 namespace QOU.BraidKnot.Hecke
 
-variable {R : Type*} [Field R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] {q : R} {n : ℕ}
 
 /-! ## §1  The unbounded presentation is a bounded one at every `n` -/
 
@@ -67,12 +67,12 @@ def HeckeGenerators.toBelow (H : HeckeGenerators R A q) (n : ℕ) :
 /-- **`q`-normalized JM elements** on the bounded presentation: `L_{i+1} = q⁻¹ σᵢ Lᵢ σᵢ`. -/
 noncomputable def jmB (H : HeckeGeneratorsBelow R A q n) : ℕ → A
   | 0 => 1
-  | (i + 1) => q⁻¹ • (H.σ i * jmB H i * H.σ i)
+  | (i + 1) => (Ring.inverse q) • (H.σ i * jmB H i * H.σ i)
 
 @[simp] theorem jmB_zero (H : HeckeGeneratorsBelow R A q n) : jmB H 0 = 1 := rfl
 
 theorem jmB_succ (H : HeckeGeneratorsBelow R A q n) (i : ℕ) :
-    jmB H (i + 1) = q⁻¹ • (H.σ i * jmB H i * H.σ i) := rfl
+    jmB H (i + 1) = Ring.inverse q • (H.σ i * jmB H i * H.σ i) := rfl
 
 @[simp] theorem jmB_toBelow (H : HeckeGenerators R A q) (n : ℕ) :
     ∀ k, jmB (H.toBelow n) k = jm H k
@@ -83,12 +83,12 @@ theorem jmB_succ (H : HeckeGeneratorsBelow R A q n) (i : ℕ) :
 
 /-- **`L₂ = (q − q⁻¹)σ₀ + 1`.**  Needs `σ₀` to be a generator of `H_n(q)`, i.e. `1 < n`. -/
 theorem jmRawB_closed_two (H : HeckeGeneratorsBelow R A q n) (hn : 1 < n) :
-    jmRawB H 1 = algebraMap R A (q - q⁻¹) * H.σ 0 + 1 := by
+    jmRawB H 1 = algebraMap R A (q - Ring.inverse q) * H.σ 0 + 1 := by
   rw [jmRawB_succ, jmRawB_zero, mul_one, H.hecke 0 hn]
 
 /-- Recovers `jmRaw_closed_two` from the bounded form. -/
 theorem jmRaw_closed_two_of_below (H : HeckeGenerators R A q) :
-    jmRaw H 1 = algebraMap R A (q - q⁻¹) * H.σ 0 + 1 := by
+    jmRaw H 1 = algebraMap R A (q - Ring.inverse q) * H.σ 0 + 1 := by
   have := jmRawB_closed_two (H.toBelow 2) (by omega)
   rwa [jmRawB_toBelow, toBelow_σ] at this
 

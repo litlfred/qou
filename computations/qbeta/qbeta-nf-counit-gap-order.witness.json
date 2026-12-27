@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:06:00.784491+00:00",
-  "commitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
+  "computedAt": "2026-12-25T13:21:38.787577+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "gap_closed_form",
@@ -123,8 +123,8 @@
   "durationMs": 0,
   "computation": "qbeta-nf-counit-gap-order",
   "scriptFile": "qbeta_nf_counit_gap_order_probe.py",
-  "scriptHash": "f114667b5c0a",
-  "scriptCommitSha": "d441a3772d495fc98d366ee46559f7b070f63e5d",
+  "scriptHash": "788209a3e37e",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,

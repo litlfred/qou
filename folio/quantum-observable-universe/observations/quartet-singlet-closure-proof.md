@@ -1,0 +1,3 @@
+The only relation among the four weights is that all four add to zero. So a sum of some of them vanishes only if it is a multiple of that relation, and a sum of distinct weights can only be no copies or one copy of it.
+
+In coordinates, $\sum_{i\in S}\varepsilon_i$ is the indicator vector of $S$ in $\mathbb Z^4$, read modulo the line spanned by $(1,1,1,1)$. It vanishes exactly when the indicator is $c\,(1,1,1,1)$ for some integer $c$. An indicator takes only the values $0$ and $1$, so it is constant, and $S$ is either empty ($c = 0$) or all four states ($c = 1$). Lean checks the sixteen subsets directly. Under the singlet premise, closing is the same as weight zero, so a nonempty cell closes exactly when it is all four states, which is a complete quartet.

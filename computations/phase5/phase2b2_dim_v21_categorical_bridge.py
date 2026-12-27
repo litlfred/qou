@@ -212,7 +212,10 @@ def main():
         expected=1, tolerance=0,
         source="|Orb|·(m_μF−|S₃|m_e) = 2m_μF−12m_e exactly"
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates dim_q V_(2,1) categorical bridge at canonical proton anchor q_parameter.Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 

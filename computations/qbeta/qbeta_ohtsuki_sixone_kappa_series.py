@@ -161,7 +161,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
-# Raise precision BEFORE the module-scope constants below. `mp.mp.dps = 200`
+# Raise precision BEFORE the module-scope constants below. Raising to 200 dps
 # in main() runs too late for them: an mpf literal is rounded at CONSTRUCTION,
 # so VOL_6_1's 46 written digits were being truncated to the default 15 and the
 # later raise only padded the loss back out with zeros. Measured: the dps-15
@@ -208,6 +208,84 @@ def pochhammers(N):
     return P, [mp.conj(z) for z in P]
 
 
+def _conv_mpf(a, b):
+    """Exact fixed-point polynomial convolution of length-N mpf lists via Kronecker packing."""
+    n = len(a)
+    if n == 0:
+        return []
+    guard = mp.mp.prec + 64
+
+    def min_exp(xs):
+        me = None
+        for x in xs:
+            if x != 0:
+                _, _, e, bc = x._mpf_
+                top = e + bc
+                if me is None or top < me:
+                    me = top
+        return 0 if me is None else me
+
+    sa = guard - min_exp(a)
+    sb = guard - min_exp(b)
+
+    def to_ints(xs, s):
+        out = []
+        for x in xs:
+            if x == 0:
+                out.append(0)
+                continue
+            sign, man, e, _ = x._mpf_
+            sh = e + s
+            v = (man << sh) if sh >= 0 else (man >> (-sh))
+            out.append(-v if sign else v)
+        return out
+
+    ia = to_ints(a, sa)
+    ib = to_ints(b, sb)
+    max_a = max((abs(v) for v in ia), default=0)
+    max_b = max((abs(v) for v in ib), default=0)
+    if max_a == 0 or max_b == 0:
+        return [mp.mpf(0)] * n
+    w_bits = (n * max_a * max_b).bit_length() + 4
+
+    def pack(xs, lo, hi):
+        if hi - lo == 1:
+            return xs[lo]
+        mid = (lo + hi) // 2
+        return pack(xs, lo, mid) + (pack(xs, mid, hi) << ((mid - lo) * w_bits))
+
+    prod = pack(ia, 0, n) * pack(ib, 0, n)
+    mask = (1 << w_bits) - 1
+    half = 1 << (w_bits - 1)
+    base = 1 << w_bits
+    out_ints = []
+    cur = prod
+    for _ in range(n):
+        c = cur & mask
+        if c >= half:
+            c -= base
+        out_ints.append(c)
+        cur = (cur - c) >> w_bits
+    shift = -(sa + sb)
+    return [mp.ldexp(mp.mpf(v), shift) for v in out_ints]
+
+
+def _conv_mpc(a, b, a_is_real: bool = False):
+    """Exact polynomial convolution of length-N mpf/mpc lists via Karatsuba on real/imag parts."""
+    br = [mp.re(z) for z in b]
+    bi = [mp.im(z) for z in b]
+    if a_is_real:
+        cr = _conv_mpf(a, br)
+        ci = _conv_mpf(a, bi)
+        return [mp.mpc(r, im) for r, im in zip(cr, ci)]
+    ar = [mp.re(z) for z in a]
+    ai = [mp.im(z) for z in a]
+    p1 = _conv_mpf(ar, br)
+    p2 = _conv_mpf(ai, bi)
+    p3 = _conv_mpf([r + im for r, im in zip(ar, ai)], [r + im for r, im in zip(br, bi)])
+    return [mp.mpc(r1 - r2, r3 - r1 - r2) for r1, r2, r3 in zip(p1, p2, p3)]
+
+
 def kashaev_5_2(N):
     """⟨5₂⟩_N from Ohtsuki 5₂ eq.(7) — the VALIDATION knot (published ς, ω):
 
@@ -218,12 +296,8 @@ def kashaev_5_2(N):
     A = [1 / (P[i] * P[N - i - 1]) for i in range(N)]
     B = [1 / mp.re(P[j] * Pb[j]) for j in range(N)]      # 1/|(q)_j|²
     C = [1 / Pb[m] for m in range(N)]
-    tot = mp.mpc(0)
-    for i in range(N):
-        s = mp.mpc(0)
-        for j in range(i + 1):
-            s += B[j] * C[i - j]
-        tot += A[i] * s
+    conv = _conv_mpc(B, C, a_is_real=True)
+    tot = mp.fsum(A[i] * conv[i] for i in range(N))
     return mp.mpf(N) ** 3 * mp.e ** (2j * mp.pi / N) * tot
 
 
@@ -242,19 +316,10 @@ def kashaev_6_1(N):
     A = [1 / mp.re(P[i] * Pb[i]) for i in range(N)]      # 1/|(q)_i|²
     D = [1 / Pb[m] for m in range(N)]                     # 1/(q̄)_m
     C = [1 / (P[j] * P[N - j - 1]) for j in range(N)]
-    Pc = [mp.mpc(0)] * N
-    for j in range(N):
-        s = mp.mpc(0)
-        for i in range(j + 1):
-            s += A[i] * D[j - i]
-        Pc[j] = s
+    Pc = _conv_mpc(A, D, a_is_real=True)
     R = [Pc[j] * C[j] for j in range(N)]
-    tot = mp.mpc(0)
-    for k in range(N):
-        s = mp.mpc(0)
-        for j in range(k + 1):
-            s += R[j] * D[k - j]
-        tot += s * C[k]
+    Q = _conv_mpc(R, D, a_is_real=False)
+    tot = mp.fsum(Q[k] * C[k] for k in range(N))
     return mp.mpf(N) ** 4 * mp.e ** (-2j * mp.pi / N) * tot
 
 
@@ -298,7 +363,11 @@ def logseries_to_kappa(lams):
 
 
 def main() -> int:
-    mp.mp.dps = 200
+    with mp.workdps(max(200, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 78)
     print(" The 6₁ Ohtsuki κ-series — third-knot rung (qou-6ort)")
     print("=" * 78)
@@ -347,11 +416,12 @@ def main() -> int:
     # paper works with 6̄₁; eq.(29) is printed for the unbarred symbol). RESOLVE
     # IT BY MEASUREMENT: run the branch guide in both conjugations and keep the
     # SELF-CONSISTENT one — the fit must return the Im(ς) its own guide assumed.
+    z61_by_n = {N: kashaev_6_1(N) for N in Ns}
     best = None
     for guide in (KI6C_SIGMA_BAR, mp.conj(KI6C_SIGMA_BAR)):
         ys_g = []
         for N in Ns:
-            ys_g.append(unwrapped_log(kashaev_6_1(N), N, guide)
+            ys_g.append(unwrapped_log(z61_by_n[N], N, guide)
                         - mp.mpf(3) / 2 * mp.log(N))
         c_g = fit_series(Ns, ys_g, n_inv)
         selfcons = mp.fabs(mp.im(c_g[0]) - mp.im(guide))

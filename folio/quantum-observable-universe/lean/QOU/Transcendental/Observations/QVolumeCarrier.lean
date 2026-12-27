@@ -24,6 +24,7 @@ either family produces the coefficient `c`, and it must not be set to `1/2` beca
 the carrier come out. The limit `ℏ_q² G → Vol` is taken as a hypothesis here (Euler–Maclaurin;
 the probe measures it). It is not formalised.
 -/
+import QOU.Observations.QVolumeCarrierAlgebra
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic
@@ -34,11 +35,6 @@ namespace QOU.Observations.QVolumeCarrier
 
 open Filter Topology
 
-/-- **`1 − xⁿ = (1 − x) · Σ_{k<n} xᵏ`** in any ring. At `x = q⁻¹` the q-volume's denominator
-factors through `ℏ_q = 1 − q⁻¹`. -/
-theorem one_sub_pow_eq {R : Type*} [Ring R] (x : R) (n : ℕ) :
-    1 - x ^ n = (1 - x) * ∑ k ∈ Finset.range n, x ^ k :=
-  (mul_neg_geom_sum x n).symm
 
 /-- **Leading carrier of the sum family `W = T + c·G`.** Over any topological ring `R` and
 filter `l` (such as `𝓝[>] (1 : ℝ)`), suppose the muon trace has a finite limit along `l`,

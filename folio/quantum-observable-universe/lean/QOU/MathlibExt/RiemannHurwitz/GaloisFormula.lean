@@ -76,7 +76,8 @@ theorem deg₁_divOfIdeal_differentIdeal_galois {R S : Type*} [CommRing R] [IsDe
       (1 - 1 / (ramificationIdxIn v.asIdeal S : ℚ)) * (Module.finrank F E * primeDeg k v) by ring,
     ← hq]
   push_cast
-  field_simp
+  rw [one_sub_div he, div_mul_eq_mul_div, eq_div_iff he]
+  ring
 
 /-- **The Riemann–Hurwitz formula for a tame Galois extension.** -/
 theorem riemannHurwitz_galois [IsGalois F E] (cF : ℤ) (hχF : ∀ D : Divisor R₁ R₂, EulerChar k F cF D)

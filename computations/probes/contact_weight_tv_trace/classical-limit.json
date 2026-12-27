@@ -1,0 +1,12 @@
+{
+ "[2]^2/[4]": {
+  "one_minus": "(q - 1)**2*(q**2 + q + 1)/(q**4 + 1)",
+  "series_in_q_minus_1": "3*e**2/2",
+  "order_at_q_eq_1": 2
+ },
+ "[4]/(q[2]^2)": {
+  "one_minus": "(q - 1)*(q + 1)/(q**2*(q**2 + 1))",
+  "series_in_q_minus_1": "-5*e**2/2 + e",
+  "order_at_q_eq_1": 1
+ }
+}

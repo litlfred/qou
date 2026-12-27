@@ -310,7 +310,7 @@ def main() -> int:
     out = w.save(
         {
             "q0Anchor": "independent",
-            "q0_anchor_reason": "q-independent: S_5 representation theory over Q; no substrate parameter enters",
+            "q0AnchorReason": "q-independent: S_5 representation theory over Q; no substrate parameter enters",
             "description": (
                 "H^1(T) of Bring's curve = [4,1] + [3,2] as an S_5-module, derived by the "
                 "complete-intersection route (H^0(N_C) - sl(V_4)) and shown to agree with the "

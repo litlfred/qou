@@ -85,10 +85,8 @@ Robinson–Schensted layer, whose oleans are not in the restored `lake-cache` (a
 is otherwise routine and touches none of the mathematical content (`normalizedSum n q = 1`, now closed
 in `NormalizedSumUnconditional`).
 
-Base ring: the `hookProd` / `qDim_eq_qFactorial_div` layer is generic `{R : Type*} [Field R]`
-(§7c — purely algebraic). The `molienSum`/`normalizedSum` statements are over `ℝ` because `qDim` and
-`contentSum`-weighting inherit the `ℝ` specialisation of `QPartitionCombinatorics` (and `1 < q` is
-archimedean).
+Base ring: the hook product and the `qDim` split are over a commutative ring. `molienSum` and
+`normalizedSum` are stated over `ℝ`, where the telescope route proves them for `1 < q`.
 -/
 
 namespace QOU.MathlibExt.MolienFakeDegreeGeneralN
@@ -97,15 +95,14 @@ open QOU.MathlibExt.QPartitionCombinatorics
 open QOU.Mathlib (dimSYT)
 open QOU.Mathlib.PartitionListBridge (toList)
 
--- Base ring for the algebraic `hookProd` / `qDim` split (§7c): a generic field, no ordering.
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ### `qDim` as `[n]_q! / ∏_x [h_x]_q` -/
 
 /-- The **hook-length product** `∏_{x ∈ λ} [h_x]_q`, i.e. the denominator of `qDim`.
 
     This is the exact `foldl` appearing in `QPartitionCombinatorics.qDim`, named so the
-    numerator/denominator split can be reasoned about. Generic `[Field R]` (§7c). -/
+    numerator/denominator split can be reasoned about. -/
 noncomputable def hookProd (q : R) (lam : Partition) : R :=
   (List.range lam.length).foldl
     (fun acc i =>
@@ -114,11 +111,15 @@ noncomputable def hookProd (q : R) (lam : Partition) : R :=
         1)
     1
 
-/-- **`qDim q λ = [|λ|]_q! / ∏_x [h_x]_q`, definitionally.** `qDim` is *defined* as the q-factorial of
-    the size over this very hook product, so the split holds by `rfl`. This is the structural fact the
+/-- **`qDim q λ = [|λ|]_q! · (∏_x [h_x]_q)⁻¹` over a commutative ring, definitionally.** -/
+theorem qDim_eq_qFactorial_mul_inverse (q : R) (lam : Partition) :
+    qDim q lam = qFactorial q lam.size * Ring.inverse (hookProd q lam) := rfl
+
+/-- **`qDim q λ = [|λ|]_q! / ∏_x [h_x]_q` over a field.** `qDim` is *defined* as the q-factorial of
+    the size over this very hook product, so the split is the definition. This is the structural fact the
     reduction below turns on. -/
-theorem qDim_eq_qFactorial_div (q : R) (lam : Partition) :
-    qDim q lam = qFactorial q lam.size / hookProd q lam := rfl
+theorem qDim_eq_qFactorial_div {F : Type*} [Field F] (q : F) (lam : Partition) :
+    qDim q lam = qFactorial q lam.size / hookProd q lam := qDim_eq_div q lam
 
 /-! ### The general-`n` Molien sum and its normalised form -/
 

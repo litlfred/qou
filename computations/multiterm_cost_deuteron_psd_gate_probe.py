@@ -135,7 +135,10 @@ def main() -> int:
         source="6_2 cost floor 0.89 > winner max 0.25, independent of binding formula",
     )
     w.add_data("lean_uniqueness_ref", lean_uniqueness_ref("deuteron (²H)"))
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates multiterm deuteron PSD gate at canonical proton anchor Q_MP",
+    })
     print(f"\n  Witness: {out.name}")
     return 0
 

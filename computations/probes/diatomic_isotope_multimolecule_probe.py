@@ -39,7 +39,7 @@ for n, m in C.items():
 hc = mp.mpf("1.986445857e-23")  # placeholder replaced below
 out["III"] = {}
 amu_over_me = mp.mpf("1822.888486")      # unit conversion, not a model input
-Eh_cm = mp.mpf("219474.6313632")         # hartree in cm^-1, unit conversion
+Eh_cm = mp.mpf(_codata_value("hartree-inverse meter relationship")) / 100         # hartree in cm^-1, unit conversion
 a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10)            # angstrom
 out["III"]["units"] = "kappa in E_h/a0^2, rho in a0, via standard unit conversions"
 for n, m in C.items():

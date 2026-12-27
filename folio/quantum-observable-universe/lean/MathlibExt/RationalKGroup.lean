@@ -23,12 +23,12 @@ The rational K-group `K_n(R)_ℚ` of a ring is defined here as the primitive par
 * `KTheory.rationalKOneEquiv`: `K_1(R)_ℚ ≃ K_1(R) ⊗ ℚ`, with `K_1(R) = GL(R) / E(R)`.
 * `KTheory.rationalKOneEquivUnits`: `K_1(E)_ℚ ≃ Eˣ ⊗ ℚ` for a Euclidean domain `E`.
 
-## What is cited, not proved
+## Quillen's groups
 
 For `n ≥ 2`, Quillen defines `K_n(R)` as `π_n(BGL(R)⁺)`.  The isomorphism between
 `K_n(R) ⊗ ℚ` and the primitive part of `H_n(GL(R); ℚ)` is the theorem of Milnor and Moore on
-rational H-spaces, applied to `BGL(R)⁺`, which has the homology of `GL(R)`.  Neither the plus
-construction nor that theorem is formalised here.
+rational H-spaces, applied to `BGL(R)⁺`, which has the homology of `GL(R)`.  It is
+`KTheory.rationalKEquiv` in `QOU.Transcendental.MathlibExt.RationalPlus`.
 
 References:
 - Milnor, Moore (1965), *On the structure of Hopf algebras*, Ann. of Math. 81, 211-264.
@@ -162,7 +162,7 @@ noncomputable def primitiveKOneEquiv (R : Type u) [Ring R] :
 variable (R : Type) [Ring R]
 
 /-- The rational K-group `K_n(R)_ℚ` for `n ≥ 1`: the primitive part of `H_n(GL(R); ℚ)`.
-Its identification with `π_n(BGL(R)⁺) ⊗ ℚ` is cited (Milnor and Moore), not proved. -/
+For `n ≥ 2` it is `π_n(BGL(R)⁺) ⊗ ℚ` (`KTheory.rationalKEquiv`). -/
 abbrev RationalK (n : ℕ) : Type := primitiveHomology ℚ (stableGL R) n
 
 /-- In degree 1 the definition agrees with `K_1(R) = GL(R) / E(R)`, tensored with `ℚ`. -/

@@ -81,6 +81,39 @@ def weightTraceFunctional (q : R) :
     Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R :=
   fun Mp Mn => epsN q Mn - epsP q Mp
 
+/-- **The β-decay functional** (`def:decay-functional-weight-trace`), with the down quark on the line
+`K = q` (label of 2026-12-05): `K^{⊗3}` is `q` on the neutron weight space `udd` and `q⁻¹` on the
+proton weight space `uud`. `epsP` and `epsN` are named after the earlier label: `epsP` is the
+component `q · tr / [2]³` and `epsN` the component `q⁻¹ · tr / [2]³`. -/
+def decayFunctional (q : R) := fun Mp Mn => epsP q Mn - epsN q Mp
+
+/-- Exchanging the two labels changes the sign and exchanges the two elements. -/
+theorem decayFunctional_eq_neg (q : R) : ∀ Mp Mn,
+    decayFunctional q Mp Mn = -weightTraceFunctional q Mn Mp := fun _ _ => (neg_sub _ _).symm
+
+/-- On the γγ base `V³` the functional is `−(q² − 1)P(q)/(q⁴(q² + 1)³)`, stated without division over
+any commutative ring in which `q` and `q² + 1` are units. The matrices `V3A` act on the `(2,1)` weight
+space, two strands on the line `K = q`, which is the neutron `udd` under this label; `V3B` act on the
+`(1,2)` weight space, the proton `uud`. -/
+theorem decayFunctional_V3 (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    q ^ 4 * (q ^ 2 + 1) ^ 3 * decayFunctional q (borromeanV3B q) (borromeanV3A q) =
+      -((q ^ 2 - 1) * polyP q) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have e : q * qd2 q = q ^ 2 + 1 := by unfold qd2; linear_combination h
+  have hD := Ring.mul_inverse_cancel (qd2 q ^ 3)
+    ((isUnit_of_mul_isUnit_right (e ▸ hq2 : IsUnit (q * qd2 q))).pow 3)
+  unfold decayFunctional epsP epsN polyP
+  rw [trace_borromeanV3A q hq, trace_borromeanV3B q hq, ← e]
+  generalize Ring.inverse (qd2 q ^ 3) = D at hD ⊢
+  generalize qd2 q = d at hD ⊢
+  generalize Ring.inverse q = r at h ⊢
+  have h6 : q ^ 6 * r ^ 6 = 1 := by rw [← mul_pow, h, one_pow]
+  linear_combination (-(q ^ 7 * r ^ 6 * (q - r) *
+      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1))) * hD
+    - (q * (q - r) *
+      (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1)) * h6
+    + (q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) * h
+
 /-- **C1 is a definition.** The functional it names satisfies it. The class has content only once
 the β-decay functional is defined independently of the weight trace; the corpus has no such
 definition (`docs/audits/2026-11-15-one-sided-weak-vertex.md`: vertex placement open). -/
@@ -168,11 +201,11 @@ variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 open QOU.StandardModel in
 /-- **The electroweak fixed point is unique in the window `[0, 2/T_EW]`.** Write `T = T_EW`,
 `H = ewHabiroNormP p q`, `c = h²`. When `12·c·H + 4·H·T < T³`, two nonnegative fixed points with
-`α·T ≤ 2` coincide, for either loop sign. With the ruled sign `σ = +1` (owner, 2026-12-19) the
-cubic `−c·H·α³ + H·α² + T·α − 1` has leading coefficient `−cH < 0` and a second positive root far
-outside the window (near `α ≈ 1/h`), so uniqueness holds in the window and not globally; the
-global statement `cubic_root_unique` applies only to `σ = −1`. Over an ordered commutative ring
-the fixed points are taken to be units, as `1 / α_v` asks. -/
+`α·T ≤ 2` coincide, for either loop sign. With the promoted custodial sign `ewLoopSign = -1`
+(owner ruling 2026-12-24 22:35Z; `QOU.StandardModel.ElectroweakVevCustodialClosure`), global
+uniqueness (`ew_fixed_point_unique_global` via `cubic_root_unique`) also holds with no window
+restriction. Over an ordered commutative ring the fixed points are taken to be units, as `1 / α_v`
+asks. -/
 theorem ew_fixed_point_unique_in_window (p q α β : K)
     (hT : 0 < ewFixedPointConstP p q) (hH : 0 ≤ ewHabiroNormP p q) (hc : 0 ≤ ewLoopContraction q)
     (hHT : 12 * ewLoopContraction q * ewHabiroNormP p q +
@@ -192,6 +225,23 @@ theorem ew_fixed_point_unique_in_window (p q α β : K)
   rcases mul_eq_zero.mp hprod with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hg.ne'
+
+open QOU.StandardModel in
+/-- **Global uniqueness of the custodial `σ = -1` electroweak fixed point.**
+At `ewLoopSign = -1` (owner ruling 2026-12-24 22:35Z), the characteristic cubic is
+`(c·H)·α³ − H·α² + T·α − 1`, which is strictly increasing on all of `K` whenever `0 < c·H` and
+`H² < 3·(c·H)·T`, so any two unit fixed points coincide globally (no window bound needed). -/
+theorem ew_fixed_point_unique_global (p q α β : K)
+    (ha : 0 < ewLoopContraction q * ewHabiroNormP p q)
+    (hdisc : ewHabiroNormP p q ^ 2 < 3 * (ewLoopContraction q * ewHabiroNormP p q) * ewFixedPointConstP p q)
+    (hαu : IsUnit α) (hβu : IsUnit β)
+    [hα : ElectroweakVevFixedPointClassP p q α] [hβ : ElectroweakVevFixedPointClassP p q β] :
+    α = β := by
+  have hpα := (ewFixedPoint_iff_cubicP p q α hαu).mp hα.fixed_point
+  have hpβ := (ewFixedPoint_iff_cubicP p q β hβu).mp hβ.fixed_point
+  unfold ewFixedPointCubicP ewLoopSign at hpα hpβ
+  exact cubic_root_unique (ewLoopContraction q * ewHabiroNormP p q) (ewHabiroNormP p q)
+    (ewFixedPointConstP p q) α β ha hdisc (by linear_combination hpα) (by linear_combination hpβ)
 
 end ElectroweakUnique
 

@@ -206,8 +206,8 @@ theorem nonResonant_of_int_roots {K E : Type*} [Field K] [Ring E] [Algebra K E] 
   · apply hc ((k : ℚ) / ((m i - m j : ℤ) : ℚ))
     have hm' : ((m i - m j : ℤ) : K) ≠ 0 := by exact_mod_cast hm
     push_cast at hm' ⊢
-    field_simp
-    linear_combination h
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (((↑(m i) : K) - (↑(m j) : K))⁻¹) * h + (c) * (mul_inv_cancel₀ hm')
 
 end FieldAnnihilator
 

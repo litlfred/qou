@@ -904,6 +904,20 @@ def main() -> int:
             )
         for k, v in data.items():
             wb.add_data(k, v)
+        wb.add_data(
+            "comparison_boundary_experimental",
+            {
+                "role": "experimental_comparison_target_only",
+                "owner_ruling": "#23 (2026-12-25): published PDG 2024 & LEP/SLD Z-pole neutral-current benchmarks recorded strictly for zero-fit comparison; NEVER fitted.",
+                "benchmarks": {
+                    "sin2_theta_eff_lept": {"value": "0.23153", "uncertainty": "0.00016", "unit": "dimensionless", "citation": "LEP/SLD Electroweak Working Group & PDG 2024"},
+                    "A_l_SLD_LEP": {"value": "0.1499", "uncertainty": "0.0018", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "A_b_LEP_SLD": {"value": "0.923", "uncertainty": "0.020", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "A_c_LEP_SLD": {"value": "0.670", "uncertainty": "0.027", "unit": "dimensionless", "citation": "LEP/SLD & PDG 2024"},
+                    "N_nu_invisible_Z": {"value": "2.9840", "uncertainty": "0.0082", "unit": "generations", "citation": "LEP-1 & PDG 2024"},
+                },
+            },
+        )
         out_path = wb.save({"q0Anchor": "proton", "q0Value": q0_50_str})
         print(f"Wrote witness: {Path(out_path).relative_to(_ROOT)} ({elapsed_ms} ms)")
     return 0

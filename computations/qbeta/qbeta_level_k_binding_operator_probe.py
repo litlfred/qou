@@ -158,8 +158,7 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate"),
                 str(HERE.parent / "hecke"), str(HERE.parent / "markov")]
 import _path_bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+set_compute_dps(max(80, mp.mp.dps))
 
 import qou_substrate.constants as CONST  # noqa: E402
 from q_parameter import q_at  # noqa: E402

@@ -388,6 +388,23 @@
         "reviewed_at": "2026-12-18T14:36:57.603838Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "lean-direct exit 0 on meson-scale-independence.lean; meson_scale_independence axioms [propext, Classical.choice, Quot.sound]. Statement (ratio conditions b m_i = a m_j over ordered comm ring; c>0 rescaling keeps positivity and all conditions; another assignment with different m_π) = Lean conjunction exactly (RatioConstraint.Holds, ratio_rescale, witness c=2 with m_π≠0 from positivity). Hecke-ratio applicability is stated as pending and volume vanishing as cited, both outside the Lean. prf:meson-scale-independence explains the scale-invariance mechanism and the c=2 witness."
+      },
+      {
+        "field_hash": {
+          "md": "fdc4e601f4bf",
+          "ts": "19673d1f708e",
+          "lean": "a83d414de067"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba28244cdaf2ad339c89f3d2141f44b7299ed4fe",
+        "severity": "info",
+        "evidence": "Statement and three proof steps compared with lean.ref (meson_scale_independence): ratio conditions as b m_i = a m_j, rescaling by every c > 0, and the factor 2 for a different pion mass. The paragraphs after the statement are commentary; the Hopf-link volume there is volume_values, part 2",
+        "notes": "Re-read after the volume paragraph changed; read by a session, not by an independent reviewer."
       }
     ],
     "proof-rater-strategy-clarity": [

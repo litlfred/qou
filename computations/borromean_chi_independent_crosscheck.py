@@ -117,10 +117,11 @@ def main() -> int:
 
     w = WitnessBuilder("borromean-chi-independent-crosscheck", engine="mpmath")
     w.set_content_block("prop:borromean-markov-trace-closed-form")
-    # NOTE: this script sets mp.mp.dps = 50 for the comparison arithmetic. The
-    # `precisionMetadata` block (compute_dps/output_dps) is a WitnessBuilder
-    # default and is DISTINCT from the script-controlled mp.mp.dps below; the
-    # gate (TOL=1e-45) is what governs reproducibility, not those fields.
+    # NOTE: this script sets compute precision to 50 dps via `set_compute_dps()`
+    # for the comparison arithmetic. The `precisionMetadata` block
+    # (compute_dps/output_dps) is a WitnessBuilder default and is DISTINCT from
+    # the script-controlled compute dps below; the gate (TOL=1e-45) is what
+    # governs reproducibility, not those fields.
     w.add_parameter("script_mp_dps", 50)
     w.add_parameter("beta_bor", "(sigma1^-1 sigma2)^3")
     w.add_parameter("tolerance", mp.nstr(TOL, 2))

@@ -19,9 +19,10 @@ for p in (COMP / "substrate", COMP, COMP / "probes"):
 with contextlib.redirect_stdout(io.StringIO()):
     from watson_cserti_fcc_greens_coulomb_probe import FCC_NN_12  # noqa: E402
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(30)
 NN = set(FCC_NN_12)
 sites = build_fcc_shell_ordering(60)
 AMAX = 40

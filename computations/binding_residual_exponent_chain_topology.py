@@ -100,7 +100,10 @@ def main() -> int:
         w.add_assertion("law_eq_five_times_units",
                         computed=1 if all(r["law_10A_minus_5"] == r["five_times_units"] for r in rows) else 0,
                         expected=1, source="10A−5 = 5·(2A−1) over the chain units")
-        out = w.save()
+        out = w.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact integer chain-topology crossing count 10A-5 = 5*(2A-1) on atom_braid_word_3A; no q0 dependence",
+        })
         print(f"Witness: {out.name}")
     except Exception as e:  # pragma: no cover
         print(f"(witness emit skipped: {e})")

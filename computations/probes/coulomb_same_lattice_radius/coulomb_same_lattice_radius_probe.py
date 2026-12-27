@@ -17,9 +17,10 @@ from coulomb_shape_factor_qbessel_probe import (  # noqa: E402
 from types import SimpleNamespace  # noqa: E402
 
 from coulomb_energy import alpha_em_hbar_c_mev_fm, LAMBDA_BAR_PI_FM  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
+from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 q0 = Q_MP
 p = 1 / q0
 aHc = alpha_em_hbar_c_mev_fm()

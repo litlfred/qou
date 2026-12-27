@@ -68,7 +68,7 @@ exclude any ingredient from a corrected closure.
 
 `raw_total_MeV` and `gated_total_DISPROVED_SELECTION_MeV` (named
 `gated_total_MeV` when this probe was written) are `mpmath.mpf` **containers**, but they
-carry only ~17 significant digits: `repr` at `mp.dps = 50` returns
+carry only ~17 significant digits: `repr` at 50 dps returns
 `mpf('-0.73665972744972374')`. The information was narrowed to float64 upstream
 by the `math.log(abs(tr_run))` inside the step loop — pre-existing, recorded in
 PR #6427, not introduced here, and **not** by `cumul_total = 0.0`, which is

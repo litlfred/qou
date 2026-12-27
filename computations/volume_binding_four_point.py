@@ -205,7 +205,10 @@ def main() -> None:
                  "missing volumes, and deliberately does NOT use the Vol_4 "
                  "~ 8.046 bond-count back-out as a fourth point (that would "
                  "assume the law under test).")
-    path = w.save()
+    path = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates four-point volume-binding test from proton-anchored binding-k-solver witness",
+    })
     print(f"\nwitness -> {path}")
 
 

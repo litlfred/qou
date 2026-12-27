@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-legendre-picard-fuchs",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-legendre-picard-fuchs",
+  "kind": "proposition",
+  "title": "The twisted Legendre period satisfies Gauss's hypergeometric equation with parameters $(\\alpha, 3\\alpha - 1, 2\\alpha)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-burau-cusp-elliptic-monodromy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-legendre-picard-fuchs"
+  ],
+  "leanRef": "qou:QOU.GaussManin.TwistedLegendrePicardFuchs.picardFuchs_twisted",
+  "text": "twisted-legendre-picard-fuchs.md",
+  "provenance": "authored"
+}

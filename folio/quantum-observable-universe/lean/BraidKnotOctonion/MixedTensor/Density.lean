@@ -1,5 +1,7 @@
 import BraidKnotOctonion.MixedTensor.TraceFormula
 import BraidKnotOctonion.QuantumGLHWDensity
+import BraidKnotOctonion.QuantumGLHWDimEq
+import HeckeTemperleyLieb.NumSYTPos
 
 /-!
 # Density on the highest-weight spaces of a summand
@@ -199,5 +201,26 @@ theorem mem_of_isMU [NeZero d] [Finite A] {N : ℕ} (e : Summand S (word q q⁻�
       · exact (hE μ i).2 ν hν
     rw [sum_eq_zero fun i _ => h2 i]; exact zero_mem _
   · exact sum_mem fun i _ => hB μ hμ h0 _ _ _ (hE μ i)
+
+include hq hgen in
+/-- Over a field, `V^{⊗n}` has highest-weight vectors of every dominant weight of size `n`: the
+dimension count `finrank_hwSpace_eq_numSYT`. The field input of
+`MixedTensor.hw_word_ne_bot`, which holds over a domain. -/
+theorem hw_word_ne_bot_field [NeZero d] (n : ℕ) {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ x, μ x = n) :
+    hw (word q q⁻¹ n) μ ≠ ⊥ := by
+  cases n with
+  | zero =>
+    have h0 : μ = 0 := funext fun x => (sum_eq_zero_iff.1 hs) x (mem_univ x)
+    subst h0
+    rw [hw_word_zero (Summand.refl _)]
+    intro h
+    have h1 : (fun _ => 1 : (Fin 0 → Fin d) → K) ∈ (⊥ : Submodule K _) := h ▸ Submodule.mem_top
+    exact one_ne_zero (congrFun ((Submodule.mem_bot K).1 h1) Fin.elim0)
+  | succ M =>
+    rw [hw_word_of hq hgen]
+    intro h
+    have h1 := finrank_hwSpace_eq_numSYT q hq hgen M μ hμ hs
+    rw [h, finrank_bot] at h1
+    exact (QOU.Mathlib.numStandardYoungTableaux_pos _).ne h1
 
 end QOU.SchurWeyl.MixedTensor

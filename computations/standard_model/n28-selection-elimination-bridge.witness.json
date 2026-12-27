@@ -1,0 +1,258 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:59.520519+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
+  "assertions": [
+    {
+      "name": "sympy_4d_calculus_all_five_defects_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 16x16/64x64/256x256 Woronowicz 4D calculus verification at q=2,3 and over Q(q)"
+    },
+    {
+      "name": "operator_second_bianchi_holds_for_both_hs_and_bm",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Universal DGA cancellation [d^nabla, R_nabla] = 0 in Omega^3 x V for both raw & lifted curvature"
+    },
+    {
+      "name": "beggs_majid_star_compat_nogo_both_hs_and_bm_fail",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Both HS and BM violate mu_00^2 = 1 for every H > 0 (disjoint from the 4 *-compatible points)"
+    },
+    {
+      "name": "star_defect_ratio_universal_2H3_over_H2_on_3x3_and_1x1",
+      "computed": "0e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact universal identity (mu00_BM-1)/(mu00_HS-1) = (1-mu11_BM)/(1-mu11_HS) = 2(H+3)/(H+2) = 2.97861x at q_0"
+    },
+    {
+      "name": "star_defect_bm_nearly_3x_hs_at_q0",
+      "computed": "2.9786142409559419401",
+      "expected": "2.97861424",
+      "passed": true,
+      "tolerance": "1e-6",
+      "source": "At q_0, universal BM/HS *-defect ratio = 2.97861424x (3x asymptotic)"
+    },
+    {
+      "name": "both_hs_and_bm_invertible_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At H_0 = 0.04371, mu11_HS = 0.9335 > 0 and mu11_BM = 0.8047 > 0 (det S != 0)"
+    },
+    {
+      "name": "hs_braiding_singularity_root_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact root of H^2 + 3 H - 2 = 0: H_sing_HS = 0.5615528128 (q = 1.44257)"
+    },
+    {
+      "name": "bm_braiding_singularity_root_exact",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact positive root of H^3 + 6 H^2 + 8 H - 2 = 0: H_sing_BM = 0.2143197434 (q = 1.25874)"
+    },
+    {
+      "name": "bm_singularity_precedes_hs_by_2p62x",
+      "computed": "2.6201637047484994398",
+      "expected": "2.6201637",
+      "passed": true,
+      "tolerance": "1e-5",
+      "source": "H_sing_HS / H_sing_BM = 2.6201637x"
+    },
+    {
+      "name": "hs_metric_divergence_vanishes_at_Oh2",
+      "computed": "0.004424169282613128011748524",
+      "expected": "0.0044241693",
+      "passed": true,
+      "tolerance": "1e-7",
+      "source": "div_1(g^-1)_HS = H_0^2 (H_0 + 3)^2 / 4 = 0.0044241693 (0 * H + 9/4 H^2)"
+    },
+    {
+      "name": "bm_metric_divergence_nonzero_at_Oh2",
+      "computed": "0.09144775483576264221185487",
+      "expected": "0.091447755",
+      "passed": true,
+      "tolerance": "1e-7",
+      "source": "div_1(g^-1)_BM = H_0(H_0+3)(H_0^3+6H_0^2+9H_0+1)/(H_0+2) = 0.091447755 (3/2 H + O(H^2))"
+    },
+    {
+      "name": "bm_metric_divergence_20p67x_hs_at_q0",
+      "computed": "20.670039728169981415",
+      "expected": "20.67004",
+      "passed": true,
+      "tolerance": "1e-4",
+      "source": "At q_0, div_1(g^-1)_BM / div_1(g^-1)_HS = 20.67004x (diverges as 2/(3 H) -> inf as q -> 1)"
+    },
+    {
+      "name": "axiom_div2_uniquely_selects_hs_on_interpolation",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "On (1-lam) nabla_HS + lam nabla_BM, O(H) metric divergence is (3/2) lam -> vanishes iff lam = 0 (HS)"
+    },
+    {
+      "name": "both_hs_and_bm_preserve_classical_curvature_sign_at_q0",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "At q_0, R_phys_HS = -2.9325 < R_phys_BM = -2.5337 < 0 (classical limit = -3)"
+    },
+    {
+      "name": "scalar_curvature_difference_identity_exact",
+      "computed": "0e-104",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact identity R_phys_BM - R_phys_HS = H (6 H^2 + 29 H + 36) / (2 (H + 2))"
+    },
+    {
+      "name": "bm_curvature_shift_nearly_7x_hs_at_q0",
+      "computed": "6.9081356903692161396",
+      "expected": "6.911",
+      "passed": true,
+      "tolerance": "0.01",
+      "source": "At q_0, (R_phys_BM - (-3))/(R_phys_HS - (-3)) = 6.911x (7x asymptotic)"
+    },
+    {
+      "name": "hs_curvature_sign_flip_root_exact",
+      "computed": "1.137458608817687424309171",
+      "expected": "1.13745860881769",
+      "passed": true,
+      "tolerance": "1e-12",
+      "source": "Exact root of 2 H^2 + 3 H - 6 = 0: H_Rcrit_HS = 1.1374586 (q = 1.66656)"
+    },
+    {
+      "name": "bm_curvature_sign_flip_root_exact",
+      "computed": "0.2611666966796562484258476",
+      "expected": "0.261166697",
+      "passed": true,
+      "tolerance": "1e-6",
+      "source": "Exact positive root of 2 H^3 + 9 H^2 + 9 H - 3 = 0: H_Rcrit_BM = 0.261167 (q = 1.28765)"
+    },
+    {
+      "name": "bm_curvature_sign_flip_precedes_hs_by_4p36x",
+      "computed": "4.3552972996893233310",
+      "expected": "4.3553",
+      "passed": true,
+      "tolerance": "0.001",
+      "source": "H_Rcrit_HS / H_Rcrit_BM = 4.3553x"
+    },
+    {
+      "name": "timelike_ricci_bm_exactly_4x_hs",
+      "computed": "0e-103",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Exact 4:1 ratio Ric_{theta,theta}^BM / Ric_{theta,theta}^HS = 4 for ALL H > 0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16,
+  "computation": "n28-selection-elimination-bridge",
+  "scriptFile": "n28_selection_elimination_bridge_probe.py",
+  "scriptHash": "cad55dfb5ee4",
+  "scriptCommitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n28_selection_elimination_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n28_selection_elimination_bridge_probe.py"
+  },
+  "description": "Hard-Root Attack #4 (N28): Exact 4D Woronowicz calculus certification of HS vs BM torsion, Operator Second Quantum Bianchi, Beggs-Majid *-compatibility no-go, braiding singularity det(S)=0, physical scalar curvature R_phys, 4:1 timelike Ricci contamination, and sharp O(h^2) metric divergence selection axiom Div_2.",
+  "data": {
+    "q0Anchor": "proton-pinned q_0 (105-dps internal flint.arb; 85-dps witness output)",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "lean_module": "QOU.StandardModel.N28SelectionEliminationBridge",
+    "honest_verdict": "N28 remains an active O(h^2) structural choice under the four existing axioms (both HS and BM are torsion-free, satisfy exact Operator Second Quantum Bianchi, are invertible with R_phys < 0 at q_0, and both fail strict Beggs-Majid *-compatibility for all H > 0). The exact single extra axiom separating them is Div_2 (zero O(h^2) covariant metric divergence, div_1(g^-1) = O(h^4)), which uniquely selects nabla_HS (lam = 0) and eliminates nabla_BM (lam = 1).",
+    "sympy_exact_4d_calculus_defects": {
+      "calculus_4d_q2_q3_exact_defect": 0,
+      "operator_second_bianchi_defect": 0,
+      "beggs_majid_star_locus_defect": 0,
+      "braiding_eigenvalue_H_defect": 0,
+      "hs_bm_interpolation_div2_defect": 0
+    },
+    "q0_and_braiding_spectrum_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_proton_pin": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "H0_h0_squared": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "mu00_HS_q0": "1.021853104266260994701009667838694154884106980356753054517975398427645140184468951182",
+      "mu11_HS_q0": "0.9334855708690728669218027091804375841519898096019307721393348856353873776388347926568",
+      "mu00_BM_q0": "1.065091967576580049263334446173304953219723589876460094382152187023921618539154716327",
+      "mu11_BM_q0": "0.8018791741615656845802709721875702150842560293274014498965175842468531367385148689864",
+      "star_defect_3x3_HS_q0": "0.02185310426626099470100966783869415488410698035675305451797539842764514018446895118197",
+      "star_defect_3x3_BM_q0": "0.06509196757658004926333444617330495321972358987646009438215218702392161853915471632709",
+      "star_defect_3x3_BM_over_HS": "2.978614240955941940138684889504083356548490370837046014653798609831368661829783186037",
+      "star_defect_1x1_HS_q0": "0.06651442913092713307819729081956241584801019039806922786066511436461262236116520734324",
+      "star_defect_1x1_BM_q0": "0.1981208258384343154197290278124297849157439706725985501034824157531468632614851310136",
+      "star_defect_1x1_BM_over_HS": "2.978614240955941940138684889504083356548490370837046014653798609831368661829783186037"
+    },
+    "divergence_curvature_and_thresholds_85dps": {
+      "div1_ginv_HS_q0": "0.004424169282613128011748524472496255436841768335604411236470179796657881154659923230941",
+      "div1_ginv_BM_q0": "0.09144775483576264221185486533708820013452428175028117160222981239525863655906827854270",
+      "div1_BM_over_HS_q0": "20.67003972816998141495594638465378156733909860264412109952657935602087411503220584216",
+      "R_phys_HS_q0": "-2.932530454536928717946634421876957632956300560274120707832595966553710175831076438859",
+      "R_phys_BM_q0": "-2.533911224973568854317145234302360649300836769079504409840379288625048243678337332019",
+      "R_phys_BM_minus_HS_q0": "0.3986192295633598636294891875745969836554637911946162979922166779286619321527391068406",
+      "dR_from_GR_BM_over_HS_q0": "6.908135690369216139592613819056006556433789602079299237093116224145349269521710406170",
+      "ric_thetatheta_HS_q0": "0.01621267951179240956267610972141682698105359324942808795616894261394878194288723918975",
+      "ric_thetatheta_BM_q0": "0.06485071804716963825070443888566730792421437299771235182467577045579512777154895675901",
+      "ric_thetatheta_BM_over_HS": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "H_sing_HS": "0.5615528128088302749107049279870385125735996126868102171993167865474771731688107967939",
+      "q_sing_HS": "1.442573740446059678174681402508318327108159234384216379759800395948420011870800339876",
+      "H_sing_BM": "0.2143197433775351874154977008485804889079196372194994343313823165091280464332662747960",
+      "q_sing_BM": "1.257913822040468007339635861428427019522541488818864695954738387463238863422082706171",
+      "H_sing_HS_over_BM": "2.620163704748499439826201213916899837288966765183033104438714756297454479438947756812",
+      "H_Rcrit_HS": "1.137458608817687424309171201736529264555548676155845034574656726427680488479452798896",
+      "q_Rcrit_HS": "1.666556653189264569518047822140960711728628507994744053335188913589555282408229618958",
+      "H_Rcrit_BM": "0.2611666966796562484258475675689974873648372969363063436220036373708969541136330567304",
+      "q_Rcrit_BM": "1.287652034469108899614605582023244047694973476278333151851767998995747176397747761423",
+      "H_Rcrit_HS_over_BM": "4.355297299689323330962158283165649571262352309627154385903525786132264814676956915611"
+    },
+    "comparison_boundary_experimental": {
+      "role": "experimental_comparison_target_only",
+      "note": "Pure algebraic/differential-calculus N28 selection probe; external experimental reference listed strictly for anchor/classical-GR boundary provenance and never fitted.",
+      "authoritative_sources": [
+        "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): m_p/m_e = 1836.152673426(32) defining the proton-pinned anchor q_0",
+        "Classical General Relativity round-S^3 scalar curvature reference: R_GR = -3 (exact geometric limit as q -> 1)"
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

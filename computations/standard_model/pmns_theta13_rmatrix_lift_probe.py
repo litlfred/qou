@@ -110,6 +110,22 @@ def run():
                  "'smallest entries' are eigenvectors of zero matrices, i.e. rounding noise, and carry no "
                  "information. Outcome rule 1 fails structurally; N57 stays."),
     }
+    out["comparison_boundary_experimental"] = {
+        "role": "experimental_comparison_target_only",
+        "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
+        "benchmarks": {
+            "NuFIT60_sin2_theta13": {
+                "value": "0.02195",
+                "uncertainty": "0.00058",
+                "citation": "NuFIT 6.0 / Daya Bay / RENO / Double Chooz / PDG 2024",
+            },
+            "Daya_Bay_sin2_2theta13": {
+                "value": "0.0851",
+                "uncertainty": "0.0024",
+                "citation": "Daya Bay (PRL 130, 2023) & PDG 2024",
+            },
+        },
+    }
     with open(_HERE / "pmns-theta13-rmatrix-lift.witness.json", "w") as f:
         json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")

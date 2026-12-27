@@ -72,8 +72,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
 # q₀ anchors read BY NAME (bean qou-9ugp, 2026-09-03). The muon leg was the
 # literal 1.1099785955573… — the RETIRED self-certified muon pin A, superseded
 # 2026-08-22 by the live CODATA-2022 lepton-ratio derivation q_muon_at()
@@ -95,67 +97,119 @@ D_M = sp.diag(1, -1, 1)
 # q→0 limit of the assembled S⁺ (GGM eq 100a product):
 SP0 = sp.Matrix([[1, 4, 0], [0, 1, 0], [-3, -9, 1]])
 
-# ---------------- exact sympy series (gates) ----------------
+# ---------------- exact truncated Q[[q]] / (q^ORD) arithmetic (gates) ----------------
+
+
+def _s_add(a, b):
+    return [a[i] + b[i] for i in range(ORD)]
+
+
+def _s_mul(a, b):
+    out = [Fraction(0)] * ORD
+    for i, ai in enumerate(a):
+        if ai:
+            for j in range(ORD - i):
+                bj = b[j]
+                if bj:
+                    out[i + j] += ai * bj
+    return out
+
+
+def _s_inv(a):
+    """Exact power-series inverse mod q^ORD (requires a[0] != 0)."""
+    inv0 = Fraction(1) / a[0]
+    out = [Fraction(0)] * ORD
+    out[0] = inv0
+    for k in range(1, ORD):
+        s = Fraction(0)
+        for j in range(1, k + 1):
+            if a[j] and out[k - j]:
+                s += a[j] * out[k - j]
+        out[k] = -s * inv0
+    return out
+
+
+def _s_to_sympy(a):
+    return sum(sp.Rational(c.numerator, c.denominator) * qs ** k for k, c in enumerate(a) if c)
 
 
 def ser(e):
-    return sp.expand(sp.series(e, qs, 0, ORD).removeO())
+    p = sp.Poly(sp.expand(e), qs)
+    return sum(p.nth(k) * qs ** k for k in range(ORD))
 
 
-def qpoch_n(n):
-    p = sp.Integer(1)
-    for k in range(n):
-        p *= (1 - qs ** (k + 1))
-    return p
+def _qpoch_inv3_coeffs(n):
+    p = [Fraction(1)] + [Fraction(0)] * (ORD - 1)
+    for k in range(1, n + 1):
+        if k < ORD:
+            nxt = list(p)
+            for i in range(ORD - k):
+                nxt[i + k] -= p[i]
+            p = nxt
+    p3 = _s_mul(_s_mul(p, p), p)
+    return _s_inv(p3)
 
 
-def E1n_ser(n):
-    s_ = sp.Integer(0)
+def _En_coeffs(power_s, n):
+    out = [Fraction(0)] * ORD
     for s in range(1, ORD + 1):
-        if s * (n + 1) < ORD:
-            s_ += qs ** (s * (n + 1)) / (1 - qs ** s)
-    return ser(s_)
-
-
-def E2n_ser(n):
-    s_ = sp.Integer(0)
-    for s in range(1, ORD + 1):
-        if s * (n + 1) < ORD:
-            s_ += s * qs ** (s * (n + 1)) / (1 - qs ** s)
-    return ser(s_)
+        start = s * (n + 1)
+        if start < ORD:
+            w = Fraction(s if power_s == 2 else 1)
+            for e in range(start, ORD, s):
+                out[e] += w
+    return out
 
 
 def H_series(sign, j, lam):
     """H±_{j,λ}(q) as an exact series to O(q^ORD)."""
-    total = sp.Integer(0)
+    total = [Fraction(0)] * ORD
+    E2_0 = _En_coeffs(2, 0)
     n = 0
     while True:
-        expo = n * (n + 1) + n * lam if sign > 0 else sp.Rational(n * (n + 1), 2) + n * lam
+        expo = n * (n + 1) + n * lam if sign > 0 else (n * (n + 1)) // 2 + n * lam
         if expo >= ORD and n > 0:
             break
+        inv_qp3 = _qpoch_inv3_coeffs(n)
+        t = [Fraction(0)] * ORD
+        sgn_n = Fraction(1) if (sign > 0 or n % 2 == 0) else Fraction(-1)
+        for k in range(ORD):
+            if 0 <= k + expo < ORD:
+                t[k + expo] = sgn_n * inv_qp3[k]
+        E1_n = _En_coeffs(1, n)
         if sign > 0:
-            t = qs ** (n * (n + 1) + n * lam) / qpoch_n(n) ** 3
-            p1 = 1 + 2 * n - 3 * E1n_ser(n) + lam
+            p1 = [Fraction(1 + 2 * n + lam)] + [Fraction(0)] * (ORD - 1)
+            for k in range(ORD):
+                p1[k] -= 3 * E1_n[k]
             if j == 0:
-                pj = sp.Integer(1)
+                pj = [Fraction(1)] + [Fraction(0)] * (ORD - 1)
             elif j == 1:
                 pj = p1
             else:
-                pj = p1 ** 2 - sp.Rational(1, 6) - 3 * E2n_ser(n) + 4 * E2n_ser(0)
+                E2_n = _En_coeffs(2, n)
+                pj = _s_mul(p1, p1)
+                pj[0] -= Fraction(1, 6)
+                for k in range(ORD):
+                    pj[k] += -3 * E2_n[k] + 4 * E2_0[k]
         else:
-            t = sp.Integer(-1) ** n * qs ** (sp.Rational(n * (n + 1), 2) + n * lam) / qpoch_n(n) ** 3
-            p1 = sp.Rational(1, 2) + n - 3 * E1n_ser(n) + lam
+            p1 = [Fraction(1, 2) + n + lam] + [Fraction(0)] * (ORD - 1)
+            for k in range(ORD):
+                p1[k] -= 3 * E1_n[k]
             if j == 0:
-                pj = sp.Integer(1)
+                pj = [Fraction(1)] + [Fraction(0)] * (ORD - 1)
             elif j == 1:
                 pj = p1
             else:
-                pj = p1 ** 2 - sp.Rational(1, 12) - 3 * E2n_ser(n) + 2 * E2n_ser(0)
-        total += pj * t
+                E2_n = _En_coeffs(2, n)
+                pj = _s_mul(p1, p1)
+                pj[0] -= Fraction(1, 12)
+                for k in range(ORD):
+                    pj[k] += -3 * E2_n[k] + 2 * E2_0[k]
+        total = _s_add(total, _s_mul(pj, t))
         n += 1
         if n > 2 * ORD:
             break
-    return ser(total)
+    return _s_to_sympy(total)
 
 
 # printed tables (GGM eqs 121-123), coefficients q^0..q^5
