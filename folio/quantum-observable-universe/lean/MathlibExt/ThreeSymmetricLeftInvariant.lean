@@ -13,7 +13,7 @@ contrast to `ThreeSymmetricLedgerObataUnique`.
 
 The proof has four steps.
 
-1. `bracketForm_eq`, `nijenhuis_eq`: the nearly Kähler identity expresses the differential of the
+1. `bracketForm_eq`, `nijenhuis_eq_smul`: the nearly Kähler identity expresses the differential of the
    Kähler form `w` and the Nijenhuis tensor of `J` by `P x y = (∇_x J) y`.
 2. `IsCompactBracket.exists_pair`: the two copies of `𝔰𝔬(3)` have orthogonal bases `e i`, `f i` with
    `w (e i) (f j) = 0` for `i ≠ j` (singular vectors of a matrix).
@@ -68,7 +68,7 @@ theorem bracketForm_eq (x y z : M) :
 
 include hJ hbr hdJ hP in
 /-- The Nijenhuis tensor is `J P`, up to a factor. -/
-theorem nijenhuis_eq (x y : M) : nijenhuis br J x y = (4 : R) • J (P y x) := by
+theorem nijenhuis_eq_smul (x y : M) : nijenhuis br J x y = (4 : R) • J (P y x) := by
   have a1 := P_J_right hJ hdJ
   have a2 := apply_J_left hP a1
   have e1 : Λ (J x) (J y) = P (J x) y + J (Λ (J x) y) := by rw [← hdJ]; abel
@@ -93,7 +93,7 @@ theorem kaehlerForm_equations :
     rw [hgJ, hsymm]
   · exact hgJ _ _
   · rw [c, c, a1, a2]
-  · rw [nijenhuis_eq hJ hbr hdJ hP, nijenhuis_eq hJ hbr hdJ hP]
+  · rw [nijenhuis_eq_smul hJ hbr hdJ hP, nijenhuis_eq_smul hJ hbr hdJ hP]
     simp only [LinearMap.comp_apply, map_smul, LinearMap.smul_apply, hJ, map_neg,
       LinearMap.neg_apply, smul_eq_mul]
     have : g (P y x) (J z) = g (P z y) (J x) := by
