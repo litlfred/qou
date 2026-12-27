@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-sn2q",
   "dcterms:title": "Derive kappa(T_{2,p}) = c_{(p-1)/2} (lem:yekutieli-leading-coefficient)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:33:49Z",
-  "dcterms:modified": "2026-11-29T16:33:49Z",
+  "dcterms:modified": "2026-12-27T16:28:02Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sn2q--derive-kappat-2p-c-p-12-lemyekutieli-leading-coeff.md"
   },
-  "dcterms:description": "lem:yekutieli-leading-coefficient (brings-surface) now states: g = 4 the genus of Sigma_4, p >= 11 prime, the level-5 obstruction kappa(T_{2,p}) in H^2(S,B) equals the leading Chebyshev coefficient c_{(p-1)/2} = 1. The proof is a sketch: the nonvanishing at level 5 is computed, the identification with c_{(p-1)/2} is asserted. Derive it, or weaken the lemma to the nonvanishing (and update genus-filtration-ideal-proof, which cites it).\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "lem:yekutieli-leading-coefficient (brings-surface) now states: g = 4 the genus of Sigma_4, p >= 11 prime, the level-5 obstruction kappa(T_{2,p}) in H^2(S,B) equals the leading Chebyshev coefficient c_{(p-1)/2} = 1. The proof is a sketch: the nonvanishing at level 5 is computed, the identification with c_{(p-1)/2} is asserted. Derive it, or weaken the lemma to the nonvanishing (and update genus-filtration-ideal-proof, which cites it).\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n\n\n## 2026-12-27 15:40Z claimed\nClaimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).\n\n## 2026-12-27T16:28Z\nSettled in Lean, branch not pushed yet (bundle /mnt/project-files/bloch-group-drafts/sn2q/draft.bundle). The coefficient of a_p at level k is C(m+k, 2k), m = (p-1)/2 (`FibonacciCurvature.genus_curvature`, over any commutative ring), so at level 5 it is C((p+9)/2, 10), equal to the leading coefficient 1 only for p = 11. The old lemma is replaced by lem:hecke-genus-curvature, with no assumed Stokes expansion. Owner card for the pull request is open (cmsg_01H9cBvdoT3vcjHkS7QAyTqg4dbzqw7SaMJeGy8KuVHFkq)."
 }

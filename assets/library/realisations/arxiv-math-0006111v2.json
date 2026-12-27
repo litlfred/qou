@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
-      "line": 106
+      "line": 110
      },
      "package": "qou",
      "module": "QOU.Transcendental.Observations.BianeConcentration",
      "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem1",
      "description": {
       "layer": "L2",
-      "text": "**Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`."
+      "text": "**Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`.\n\nThe moments are those of `transitionWeight`, Kerov's product formula. That this is the one\nmeasure solving Biane's equation (1.1) is `equation_iff_eq_transitionMeasure` in\n`BianeConcentration/TransitionMeasureUnique.lean`."
      },
      "usedBy": [
       {
@@ -90,7 +90,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
-      "line": 118
+      "line": 122
      },
      "package": "qou",
      "module": "QOU.Transcendental.Observations.BianeConcentration",
@@ -224,7 +224,7 @@
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e619e6705e7418254ce057ed874d4e6982b8be2c/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/observations"
     }
    ]
   }

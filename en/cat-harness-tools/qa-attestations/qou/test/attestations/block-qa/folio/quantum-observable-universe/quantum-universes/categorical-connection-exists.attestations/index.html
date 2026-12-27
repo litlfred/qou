@@ -441,6 +441,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T15:22:19.392Z&quot;,
       &quot;reviewed_sha&quot;: &quot;e48d33dc1507d1c1ab010c17d8e77f413c134b75&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.CategoricalConnection.exists_kaehler_universal (quantum-universes/categorical-connection-exists.lean:78-91, built via the blocks-shadow lean_lib): for CommRing R, CommRing A, Algebra R A it proves (1) KaehlerDifferential.D R A (a*b) = a • D b + b • D a, (2) for every M with Module R M, Module A M, IsScalarTower R A M and every Derivation R A M there is a unique A-linear phi with phi.compDer D = delta (liftKaehlerDifferential_comp / _unique), (3) span A (range D) = top. These are exactly items 1-3 of the italic statement with the same hypotheses (&#39;compatibly an R-module&#39; = IsScalarTower). Not vacuous: unlike the superseded CategoricalConnection.exists (:34-56, leibniz := rfl, now correctly labelled), items 2-3 pin d down and the statement says so explicitly. The narrative proof explains the Mathlib construction Omega = I/I^2 with da = 1⊗a - a⊗1, derives Leibniz, generation of I by 1⊗a - a⊗1 (using sum x_i y_i = 0), and the lift x⊗y -&gt; x delta(y) killing I^2, with uniqueness from item 3; this is the argument behind the cited Mathlib lemmas. Item 1&#39;s &#39;module-model form of a categorical connection&#39; is clearly marked as interpretation.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9e109ff03408&quot;,
+        &quot;ts&quot;: &quot;db616b1430fc&quot;,
+        &quot;lean&quot;: &quot;24f2f60ff016&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-27T14:08:23.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;801f7d798f36cf1c93a8c46d1d0e15833b9c37bf&quot;,
+      &quot;evidence&quot;: &quot;Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.CategoricalConnection.exists_kaehler_universal (read from folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.lean). Lean: for comm R-algebra A, KaehlerDifferential.D satisfies Leibniz, is universal among R-derivations, and its image spans Omega^1 over A. The edit only rewrites the motivating first sentence (&#39;A categorical connection is a covariant derivative on the observable algebra A, as for a bundle with connection&#39;); items 1 to 3 are untouched.&quot;,
+      &quot;notes&quot;: &quot;expo-milnor result-block wording, re-review against Lean (issue #20567)&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

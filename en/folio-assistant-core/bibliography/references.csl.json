@@ -62269,6 +62269,30 @@
     "note": "arXiv:1012.4090"
   },
   {
+    "id": "loday1976",
+    "type": "article-journal",
+    "title": "$K$-théorie algébrique et représentations de groupes",
+    "author": [
+      {
+        "family": "Loday",
+        "given": "Jean-Louis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "container-title": "Annales scientifiques de l'École Normale Supérieure (4)",
+    "volume": "9",
+    "issue": "3",
+    "page": "309-377",
+    "DOI": "10.24033/asens.1312",
+    "note": "Defines the product on the higher algebraic $K$-groups of a ring by the tensor product of matrices."
+  },
+  {
     "id": "loday-1998",
     "type": "book",
     "title": "Cyclic Homology",
@@ -75463,6 +75487,30 @@
     "id": "arxiv-1704.05621v2",
     "type": "document",
     "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials"
+  },
+  {
+    "id": "przytycki1999",
+    "type": "article-journal",
+    "title": "Fundamentals of Kauffman bracket skein modules",
+    "author": [
+      {
+        "family": "Przytycki",
+        "given": "Józef H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Kobe Journal of Mathematics",
+    "volume": "16",
+    "issue": "1",
+    "page": "45-66",
+    "URL": "https://arxiv.org/abs/math/9809113",
+    "note": "arXiv:math/9809113. Theorem 3.1: for an oriented surface F the Kauffman bracket skein module of F x I is free, with basis the links in F without contractible components, together with the empty link."
   },
   {
     "id": "przytycki2007knothistory",

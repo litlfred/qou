@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-suslin-bloch-group",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:suslin-bloch-group",
+  "kind": "theorem",
+  "title": "Suslin's theorem on $K_3$ and the Bloch group, for rings with many units",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-suslin-bloch-group"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/loday1976"
+  ],
+  "tags": [
+    "bloch-group",
+    "k-theory",
+    "suslin",
+    "milnor-symbol"
+  ],
+  "leanRef": "qou:MilnorSymbol.exists_suslinEquiv",
+  "text": "suslin-bloch-group-theorem.md",
+  "provenance": "authored"
+}

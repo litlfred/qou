@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lkpv",
+  "dcterms:title": "Link five more pages to results that the paper now proves",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T17:15:00Z",
+  "dcterms:modified": "2026-12-27T17:15:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lkpv--link-four-more-pages-to-results-the-paper-now-proves.md"
+  },
+  "dcterms:description": "Pages that still cite a fact which is proved in the paper:\n\n- `def:observable-mtc` and `prop:hecke-relations-from-braiding`: the endomorphisms of the tensor powers are Temperley-Lieb (`prop:tilting-modules-tensor-powers`, item 4).\n- `prf:brunnian-property-of-borromean`: the rings are not the unlink, by the triple linking number (`prop:milnor-triple-number`, items 4 and 5).\n- `prop:pre-archimedean-figure-eight-bloch-class`: the two regular tetrahedra (`thm:figure-eight-complement`).\n- `prop:habiro-cyclotomic-series`: the figure-eight values (`prop:figure-eight-kashaev-habiro-reading`).\n\n## Done when\n- The five pages link to the proofs, and no proved fact is called cited there.\n- An agent other than the author reads and signs here; the owner's yes on a card before the PR."
+}

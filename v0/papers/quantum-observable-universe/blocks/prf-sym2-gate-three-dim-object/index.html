@@ -82,12 +82,7 @@ In the diagonal piece, <code class="language-math math-inline">\mathrm{Sym}^2(M 
 <p>The count is a sum of natural numbers, so it is zero exactly when each term is: <code class="language-math math-inline">m_j = 0</code> whenever
 <code class="language-math math-inline">2j</code> is even, and <code class="language-math math-inline">m_j \le 1</code> whenever <code class="language-math math-inline">2j</code> is odd. Then <code class="language-math math-inline">W</code> is a sum of distinct <code class="language-math math-inline">V_j</code> with <code class="language-math math-inline">2j</code> odd,
 each of even dimension <code class="language-math math-inline">2j+1</code>, and <code class="language-math math-inline">\dim W</code> is even, so it is not <code class="language-math math-inline">3</code>.</p>
-<p>The Clebsch--Gordan rule and the Frobenius--Schur types are the cited input, encoded in the index
-model <code>sym2Indices</code>; the counting is formalised. The single-simple criterion is
-<code>Sym2GateParity.gate_fails_iff_odd_dim</code> (with <code>self_duality_does_not_decide_gate</code>); the vanishing
-criterion is <code>Sym2GateMultiplicity.sym2SingletCount_eq_zero_iff</code>, the parity is
-<code>even_dimOfMult_of_gate</code>, and <code>dimOfMult_ne_three_of_gate</code> excludes <code class="language-math math-inline">3</code>. The Lean, like this
-proof, uses the classical fusion and Frobenius--Schur data, which the quantisation keeps at
+<p>The Clebsch--Gordan rule and the Frobenius--Schur types are the cited input. The proof uses the classical fusion and Frobenius--Schur data, which the quantisation keeps at
 generic <code class="language-math math-inline">q</code>; it does not treat a root of unity.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">

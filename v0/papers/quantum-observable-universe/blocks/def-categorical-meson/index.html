@@ -24,6 +24,9 @@
   "kind": "definition",
   "title": "Meson (categorical)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
@@ -40,7 +43,7 @@
   "defines": [
     "categorical-meson"
   ],
-  "leanRef": "qou:QOU.Torsion.CategoricalMeson",
+  "leanRef": "qou:QOU.StandardModel.Particles.MesonPairState.state",
   "text": "categorical-meson.md",
   "leanSource": "categorical-meson.lean",
   "provenance": "authored"
@@ -77,10 +80,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-categorical-meson</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:categorical-meson">en/quantum-observable-universe/#def:categorical-meson</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.58</span> <strong>Meson (categorical).</strong> A <strong><dfn class="defterm" id="term-categorical-meson">meson</dfn></strong> is a valence-2 <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a>: a quark and an antiquark. Its braid word is the Hopf class</p>
+<p><span class="fa-block-kind">Definition II.1.59</span> <strong>Meson (categorical).</strong> A <strong><dfn class="defterm" id="term-categorical-meson">meson</dfn></strong> is a state of a <a href="../../../../../en/quantum-observable-universe/#def:quark">quark</a> strand and an antiquark strand that is in the singlet for colour. The strands are <a href="../../../../../en/quantum-observable-universe/#def:labelled-mass-trace">labelled</a> <code class="language-math math-inline">W \boxtimes V</code> and <code class="language-math math-inline">\overline W \boxtimes V</code>. The colour singlet is the image of the coevaluation in <code class="language-math math-inline">W \otimes \overline W</code>, one of the two parts of the <a href="../../../../../en/quantum-observable-universe/#prop:meson-octet-decomposition">splitting into singlet and octet</a>. So the state lies in <code class="language-math math-inline">\mathbf 1 \boxtimes (V \otimes V)</code>, with <code class="language-math math-inline">V^* \cong V</code>. Each strand keeps its generation. That these states are the mesons of physics is an identification, not a theorem.</p>
+<p><strong>Mass word.</strong> The <em>mass word</em> of a charged meson is the Hopf class</p>
 <pre><code class="language-math math-display">  \mathfrak{M}_\pm = \sigma_0^{\pm 2} \in B_2 ,</code></pre>
-<p>equivalently <code class="language-math math-inline">\sigma_0^{\pm 2}\sigma_1 \in B_3</code> by one Markov stabilisation. The closure is the Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> (<a href="../../../../../en/quantum-observable-universe/#sec:knot-notation-convention">knot notation</a>). The charged pions are <code class="language-math math-inline">\pi^+ = \sigma_0^{2}</code> with the weights <code class="language-math math-inline">(u, \bar d)</code> and <code class="language-math math-inline">\pi^- = \overline{\pi^+} = \sigma_0^{-2}</code>, the mirror word with the dual weights <code class="language-math math-inline">(d, \bar u)</code> (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>).</p>
-<p><strong>Why this word.</strong> A quark and an antiquark are two constituents, so the closure has two components, and they are linked, so the components do not split. Among such closures the Hopf link has the fewest crossings, namely two, and <code class="language-math math-inline">\sigma_0^{\pm 2}</code> is the shortest pure braid on two strands with linking number <code class="language-math math-inline">\pm 1</code>. Read with the pure-braid constituent rule (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>, N26), the meson word is unique up to chirality. The word does not carry colour: every braid word is invertible in the Hecke algebra, <code class="language-math math-inline">\sigma(\sigma - h) = 1</code>, so it has a nonzero image in every Wedderburn block. Whether the pair is a colour singlet is therefore a property of the module, not of the word.</p>
+<p>with <code class="language-math math-inline">\sigma_0^{2}</code> for charge <code class="language-math math-inline">+1</code> and the mirror word <code class="language-math math-inline">\sigma_0^{-2}</code> for its <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>. Equivalently it is <code class="language-math math-inline">\sigma_0^{\pm 2}\sigma_1 \in B_3</code> by one Markov stabilisation. Its closure is the Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> (<a href="../../../../../en/quantum-observable-universe/#sec:knot-notation-convention">knot notation</a>), a <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a> with two constituents. The word is a scalar on the isospin triplet, where the charged mesons lie, so <a href="../../../../../en/quantum-observable-universe/#prop:meson-pair-state">it does not tell one of them from another</a>. No mass word is assigned here to a neutral meson.</p>
+<p><strong>Why this word.</strong> A quark and an antiquark are two constituents, so the closure has two components, and they are linked, so the components do not split. Among such closures the Hopf link has the fewest crossings, namely two, and <code class="language-math math-inline">\sigma_0^{\pm 2}</code> is the shortest pure braid on two strands with linking number <code class="language-math math-inline">\pm 1</code>. Read with the pure-braid constituent rule (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>, N26), the mass word is unique up to chirality. The word does not carry colour: every braid word is invertible in the Hecke algebra, <code class="language-math math-inline">\sigma(\sigma - h) = 1</code>, so it has a nonzero image in every Wedderburn block. This is why the definition states the colour singlet separately.</p>
 <p><strong>Normal form.</strong> With <code class="language-math math-inline">h = q - q^{-1}</code> and the Hecke relation <code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + \mathbf{1}</code>,</p>
 <pre><code class="language-math math-display">  \mathfrak{M}_+ = \mathbf{1} + h\,\sigma_0 ,
   \qquad
@@ -95,10 +99,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:categorical-meson</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Meson (categorical)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hadron</li><li>papers/quantum-observable-universe/blocks/def-quark-antiquark-production</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quark</li><li>papers/quantum-observable-universe/blocks/def-labelled-mass-trace</li><li>papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition</li><li>papers/quantum-observable-universe/blocks/def-hadron</li><li>papers/quantum-observable-universe/blocks/def-quark-antiquark-production</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li></ul></dd>
 <dt>tags</dt><dd><ul><li>meson</li><li>hadron</li><li>knot</li><li>categorical</li><li>quark-antiquark</li></ul></dd>
 <dt>defines</dt><dd>categorical-meson</dd>
-<dt>leanRef</dt><dd>qou:QOU.Torsion.CategoricalMeson</dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.Particles.MesonPairState.state</dd>
 <dt>text</dt><dd>categorical-meson.md</dd>
 <dt>leanSource</dt><dd>categorical-meson.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

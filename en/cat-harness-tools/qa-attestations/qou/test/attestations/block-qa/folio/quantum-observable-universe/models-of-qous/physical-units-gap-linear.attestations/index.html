@@ -327,6 +327,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-09T23:25:40.002Z&quot;,
       &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
       &quot;notes&quot;: &quot;Verified 1-to-1 against QOU.physical_units_gap_linear and gap_bound_vanishes_at_one (physical-units-gap-linear.lean:16,27, sorry-free): exact identity Delta_q / hbar_q^2 = q(q-1)(q+1)/2 for q != 0, 1 and vanishing at q = 1.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;48e11a10aa04&quot;,
+        &quot;ts&quot;: &quot;91ca2068a882&quot;,
+        &quot;lean&quot;: &quot;2cc29789b4d2&quot;,
+        &quot;lean_statement&quot;: &quot;0d7e188e8e16&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-5&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-27T14:08:23.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;801f7d798f36cf1c93a8c46d1d0e15833b9c37bf&quot;,
+      &quot;evidence&quot;: &quot;Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.physical_units_gap_linear (read from folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.lean). Lean: for real q != 0, 1, (crossingEnergyGap q (q-1)^2)/((q-1)/q)^2 = q(q-1)(q+1)/2, stated over R. The edit rewords the archimedean-specialisation note (&#39;The proposition treats q as a real physical scale&#39;; &#39;The categorical identities it draws on&#39;); the real specialisation is what the Lean states, and nothing else changes.&quot;,
+      &quot;notes&quot;: &quot;expo-milnor result-block wording, re-review against Lean (issue #20567)&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

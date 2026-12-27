@@ -70,9 +70,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Remark II.8.43</span> <strong>The parity bound holds only in the self-dual sector.</strong> The proposition does not say that the gate excludes dimension <code class="language-math math-inline">3</code>. Its proof uses that every
 simple of the single-fibre category is self-dual, which is why the cross terms drop out. A
 complex-type simple <code class="language-math math-inline">X</code>, with <code class="language-math math-inline">X \not\cong X^{*}</code>, pairs to a singlet only with its conjugate. So
-an object containing <code class="language-math math-inline">X</code> but not <code class="language-math math-inline">X^{*}</code> passes the gate at any dimension, odd included. The Lean
-exhibits such an object of dimension exactly <code class="language-math math-inline">3</code> (<code>complex_three_passes_gate</code>), and shows that it
-fails once the conjugate is added (<code>witness_fails_once_conjugate_present</code>).</p>
+an object containing <code class="language-math math-inline">X</code> but not <code class="language-math math-inline">X^{*}</code> passes the gate at any dimension, odd included. Such an
+object exists in dimension exactly <code class="language-math math-inline">3</code>, and it fails once the conjugate is added.</p>
 <p>So the gate rules out every three-dimensional object built from <code class="language-math math-inline">V</code> alone, and it is silent on a
 complex-type triple. That is the room the postulated <code class="language-math math-inline">W</code> occupies.</p>
 </div>

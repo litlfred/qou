@@ -51072,6 +51072,30 @@
     "note": "arXiv:1012.4090 [hep-th]. Crossref-verified DOI 10.1016/j.physletb.2010.12.037. Held at library/arxiv-1012.4090v1/. Rated supporting in the bean qou-jl8h library relevance triage (Skyrme crystals on squashed 3-sphere)."
   },
   {
+    "id": "loday1976",
+    "type": "article-journal",
+    "title": "$K$-théorie algébrique et représentations de groupes",
+    "author": [
+      {
+        "family": "Loday",
+        "given": "Jean-Louis"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "container-title": "Annales scientifiques de l'École Normale Supérieure (4)",
+    "volume": "9",
+    "issue": "3",
+    "page": "309-377",
+    "DOI": "10.24033/asens.1312",
+    "note": "Defines the product on the higher algebraic $K$-groups of a ring by the tensor product of matrices."
+  },
+  {
     "id": "loday-1998",
     "type": "book",
     "title": "Cyclic Homology",
@@ -61510,6 +61534,30 @@
     "page": "307-332",
     "DOI": "10.1007/BF01404455",
     "note": "Journal, volume, pages and year as printed on page 1 of the GDZ scan of Invent. Math. 92 (index: Fasc. 2 = pp. 217-440). Held in full: library/proctor1988/. No DOI recorded: none is printed and Crossref was unreachable from the ingest session, so none is guessed. HUMAN-REVIEW: unreviewed. Held at library/proctor1988/."
+  },
+  {
+    "id": "przytycki1999",
+    "type": "article-journal",
+    "title": "Fundamentals of Kauffman bracket skein modules",
+    "author": [
+      {
+        "family": "Przytycki",
+        "given": "Józef H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Kobe Journal of Mathematics",
+    "volume": "16",
+    "issue": "1",
+    "page": "45-66",
+    "URL": "https://arxiv.org/abs/math/9809113",
+    "note": "arXiv:math/9809113. Theorem 3.1: for an oriented surface F the Kauffman bracket skein module of F x I is free, with basis the links in F without contractible components, together with the empty link."
   },
   {
     "id": "przytycki2007knothistory",

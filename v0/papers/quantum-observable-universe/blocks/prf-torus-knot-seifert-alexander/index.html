@@ -24,7 +24,8 @@
   "kind": "proof",
   "title": "Proof that the Seifert form of $T(2, 2g+1)$ is unimodular and its continuant divides $X^{2n}-1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander",
+    "papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links"
   ],
   "text": "torus-knot-seifert-alexander-proof.md",
   "provenance": "authored"
@@ -67,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  (X + 1)\,D_{m+2} = (X - 1)\bigl(X^{m+2} + (-1)^{m+1}\bigr) + X\bigl(X^{m+1} + (-1)^m\bigr) = X^{m+3} + (-1)^{m+2},</code></pre>
 <p>where the terms <code class="language-math math-inline">\pm X^{m+2}</code> cancel, the terms <code class="language-math math-inline">(-1)^{m+1}X</code> and <code class="language-math math-inline">(-1)^m X</code> cancel, and the constant left over is <code class="language-math math-inline">-(-1)^{m+1} = (-1)^{m+2}</code>. Setting <code class="language-math math-inline">m = 2g</code> makes <code class="language-math math-inline">(-1)^m = 1</code>, which gives <code class="language-math math-inline">(X + 1)\,D_{2g} = X^{n} + 1</code>.</p>
 <p><em>Item 3.</em> <code class="language-math math-inline">X^{2n} - 1 = (X^n + 1)(X^n - 1)</code>, and by item 2 the first factor is <code class="language-math math-inline">D_{2g}\,(X + 1)</code>. So <code class="language-math math-inline">X^{2n} - 1 = D_{2g}\cdot (X + 1)(X^n - 1)</code>. <code class="language-math math-inline">\square</code></p>
-<p>The continuant is the expansion of <code class="language-math math-inline">\det(V - X V^{\mathsf T})</code> along its last row, which would make <code class="language-math math-inline">D_{2g}</code> the Alexander polynomial of <code class="language-math math-inline">T(2, n)</code> and item 3 the statement that its monodromy has order dividing <code class="language-math math-inline">2n</code>; that expansion is not part of this proposition.</p>
+<p>By item 2, <code class="language-math math-inline">D_{2g}</code> is the sum <code class="language-math math-inline">1 - X + X^2 - \cdots + X^{n-1}</code>, which is <a href="../../../../../en/quantum-observable-universe/#prop:one-variable-alexander-torus-links">the Alexander polynomial of <code class="language-math math-inline">T(2, n)</code></a>. The continuant is also the expansion of <code class="language-math math-inline">\det(V - X V^{\mathsf T})</code> along its last row, and with it item 3 says that the monodromy has order dividing <code class="language-math math-inline">2n</code>; that expansion is not part of this proposition.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -78,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:torus-knot-seifert-alexander</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the Seifert form of $T(2, 2g+1)$ is unimodular and its continuant divides $X^{2n}-1$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander</li><li>papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links</li></ul></dd>
 <dt>text</dt><dd>torus-knot-seifert-alexander-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

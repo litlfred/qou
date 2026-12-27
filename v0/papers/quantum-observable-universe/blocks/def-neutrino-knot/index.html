@@ -29,7 +29,8 @@
     "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
     "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
     "papers/quantum-observable-universe/blocks/conj-helicity-conservation",
-    "papers/quantum-observable-universe/blocks/def-antineutrino-knot"
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
   ],
   "tags": [
     "neutrino",
@@ -81,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  \nu =  K_{0_1} \qquad \text{(unknot, circle ○)}</code></pre>
 <p>The unknot has Seifert genus <code class="language-math math-inline">0</code>, crossing number <code class="language-math math-inline">0</code>, and a trivial Skein polynomial <code class="language-math math-inline">J_\nu(q) = 1</code>. It contributes no hyperbolic volume and thus carries no topological mass, and it carries no tree-level ring mass either (below).</p>
 <p>The neutrino is drawn as a simple circle.</p>
-<p>As a framed braid word the neutrino is the closure of <code class="language-math math-inline">\sigma_0 \in B_2</code>: the unknot with writhe <code class="language-math math-inline">\mathrm{Wr} = +1</code>, twist <code class="language-math math-inline">\mathrm{Tw} = 0</code> and framing <code class="language-math math-inline">\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr} = +1</code>. The antineutrino is the mirror <code class="language-math math-inline">\sigma_0^{-1}</code>, with framing <code class="language-math math-inline">-1</code>. Framing, not knot type, distinguishes the two. The charge-carrying strand twist is <code class="language-math math-inline">\mathrm{Tw} = 0</code>.</p>
+<p>The neutrino is counted as one strand: its coarse strand count is <code class="language-math math-inline">n_0 = 1</code> (<a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confined particle</a>). The strand carries one full twist, so its closure is the unknot with framing <code class="language-math math-inline">+1</code>. The antineutrino is the mirror, with framing <code class="language-math math-inline">-1</code>. Framing, not knot type, distinguishes the two. The closure of <code class="language-math math-inline">\sigma_0 \in B_2</code> is another diagram of the same framed unknot, with a curl in place of the twist: there the writhe is <code class="language-math math-inline">\mathrm{Wr} = +1</code> and the twist <code class="language-math math-inline">\mathrm{Tw} = 0</code>, while on one strand <code class="language-math math-inline">\mathrm{Wr} = 0</code> and <code class="language-math math-inline">\mathrm{Tw} = +1</code>. Only the framing <code class="language-math math-inline">\mathrm{Lk} = \mathrm{Tw} + \mathrm{Wr}</code> is an invariant, so the geometric twist does not carry the charge.</p>
 <p>The unknot dictates the neutrino's physical properties:</p>
 <ul>
 <li><strong>Electrical neutrality:</strong> <code class="language-math math-inline">Q(\nu) = 0</code>. The charge lives on the module, not on the word (<a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">what a lepton word carries</a>), so neutrality is not read off the empty word. Anomaly cancellation and the Higgs doublet fix it (<a href="../../../../../en/quantum-observable-universe/#rem:neutrino-neutrality">why the neutrino is neutral</a>).</li>
@@ -98,7 +99,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:neutrino-knot</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Neutrino</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/sec-particle-knot-notation</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges</li><li>papers/quantum-observable-universe/blocks/conj-helicity-conservation</li><li>papers/quantum-observable-universe/blocks/def-antineutrino-knot</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-torus-knot-generators</li><li>papers/quantum-observable-universe/blocks/sec-particle-knot-notation</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges</li><li>papers/quantum-observable-universe/blocks/conj-helicity-conservation</li><li>papers/quantum-observable-universe/blocks/def-antineutrino-knot</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li></ul></dd>
 <dt>tags</dt><dd><ul><li>neutrino</li><li>unknot</li><li>lepton</li><li>fermion</li><li>vacuum-drag</li></ul></dd>
 <dt>defines</dt><dd>neutrino-knot</dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.Particles.neutrinoWord</dd>

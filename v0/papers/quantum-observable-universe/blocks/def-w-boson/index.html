@@ -24,6 +24,7 @@
   "kind": "definition",
   "title": "W boson",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-triplet-vertex",
     "papers/quantum-observable-universe/blocks/def-antiparticle",
     "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
@@ -31,12 +32,13 @@
     "w-boson",
     "boson",
     "torus-link",
-    "braid-word"
+    "braid-word",
+    "charged-current"
   ],
   "defines": [
     "w-boson"
   ],
-  "leanRef": "qou:QOU.StandardModel.Particles.wBosonWord",
+  "leanRef": "qou:QOU.StandardModel.WeakTripletVertex.vertex",
   "text": "w-boson.md",
   "provenance": "authored"
 }
@@ -72,9 +74,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-w-boson</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:w-boson">en/quantum-observable-universe/#def:w-boson</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.51</span> <strong>W boson.</strong> The <strong><dfn class="defterm" id="term-w-boson">W boson</dfn></strong> <code class="language-math math-inline">W^+</code> is the braid word</p>
-<pre><code class="language-math math-display">  W^+ = \sigma_0^4 \in B_2 ,</code></pre>
-<p>whose closure is the two-component torus link <code class="language-math math-inline">T(2,4)</code> with linking number <code class="language-math math-inline">2</code>. <code class="language-math math-inline">W^-</code> is its <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>: the mirror word <code class="language-math math-inline">\sigma_0^{-4}</code> with dual strand weights, whose closure is the mirror of <code class="language-math math-inline">T(2,4)</code>. This identification of the word with the particle is <strong>conditional on the <a href="../../../../../en/quantum-observable-universe/#ident:electroweak-higgs-torus-link-triplet">electroweak torus-link identification</a></strong>; the word and its closure are defined here without it.</p>
+<p><span class="fa-block-kind">Definition II.1.52</span> <strong>W boson.</strong> The <strong><dfn class="defterm" id="term-w-boson">W boson</dfn></strong> is the charged part of the weak triplet, the part of <code class="language-math math-inline">V \otimes V^{*}</code> on which <a href="../../../../../en/quantum-observable-universe/#prop:weak-triplet-vertex">the crossing</a> is <code class="language-math math-inline">q</code>. <code class="language-math math-inline">W^+</code> is its piece of charge <code class="language-math math-inline">+1</code> and <code class="language-math math-inline">W^-</code> its piece of charge <code class="language-math math-inline">-1</code>. The neutral piece is <code class="language-math math-inline">W^3</code>. Pairing <code class="language-math math-inline">V</code> with <code class="language-math math-inline">V^{*}</code> makes the hypercharge zero.</p>
+<p>A strand absorbs or emits a <code class="language-math math-inline">W</code> through <a href="../../../../../en/quantum-observable-universe/#prop:weak-triplet-vertex">the vertex of the triplet</a>, which is unique up to scale. It takes <code class="language-math math-inline">W^+ \otimes d</code> to <code class="language-math math-inline">u</code> and <code class="language-math math-inline">W^- \otimes u</code> to <code class="language-math math-inline">d</code>. Its scale is the weak coupling, which this definition does not fix. The number of strands does not change: emitting a <code class="language-math math-inline">W</code> moves a pair that was already present, inactive in the singlet, to the triplet, and absorbing it returns the pair to the singlet. The two charged pieces are dual to each other, so <code class="language-math math-inline">W^-</code> is the <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> of <code class="language-math math-inline">W^+</code>. The vertex acts on the weak factor <code class="language-math math-inline">V</code> of a strand and leaves colour alone. A weak singlet does not absorb a <code class="language-math math-inline">W</code>. That this triplet is the <code class="language-math math-inline">W</code> boson of physics is an identification, not a theorem.</p>
+<p><strong>Mass word.</strong> The <em>mass word</em> of the <code class="language-math math-inline">W</code> is</p>
+<pre><code class="language-math math-display">  \sigma_0^4 \in B_2 ,</code></pre>
+<p>whose closure is the two-component torus link <code class="language-math math-inline">T(2,4)</code> with linking number <code class="language-math math-inline">2</code>. It enters <a href="../../../../../en/quantum-observable-universe/#conj:wz-carrier-fibre-surface-mass">the conjectured ratio of the <code class="language-math math-inline">W</code> and <code class="language-math math-inline">Z</code> masses</a>. It commutes with charge and is a scalar on the triplet, so it neither changes a letter nor tells <code class="language-math math-inline">W^+</code> from <code class="language-math math-inline">W^-</code>. Its use for the mass is <strong>conditional on the <a href="../../../../../en/quantum-observable-universe/#ident:electroweak-higgs-torus-link-triplet">electroweak torus-link identification</a></strong>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -85,10 +89,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:w-boson</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>W boson</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-antiparticle</li><li>papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet</li></ul></dd>
-<dt>tags</dt><dd><ul><li>w-boson</li><li>boson</li><li>torus-link</li><li>braid-word</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-weak-triplet-vertex</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li><li>papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet</li></ul></dd>
+<dt>tags</dt><dd><ul><li>w-boson</li><li>boson</li><li>torus-link</li><li>braid-word</li><li>charged-current</li></ul></dd>
 <dt>defines</dt><dd>w-boson</dd>
-<dt>leanRef</dt><dd>qou:QOU.StandardModel.Particles.wBosonWord</dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.WeakTripletVertex.vertex</dd>
 <dt>text</dt><dd>w-boson.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

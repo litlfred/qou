@@ -24,7 +24,8 @@
   "kind": "example",
   "title": "Alexander and reduced Alexander polynomial of the threading link $T(2,N)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-threading-link"
+    "papers/quantum-observable-universe/blocks/def-threading-link",
+    "papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-threading-link",
   "tags": [
@@ -73,7 +74,7 @@ For even <code class="language-math math-inline">N = 2m</code> the torus link <c
 <pre><code class="language-math math-display">  \Delta_{T(2,2m)}(t)
   = 
   \bigl(t^{1/2} - t^{-1/2}\bigr) \, \frac{t^m - t^{-m}}{t - t^{-1}}.</code></pre>
-<p>Like every link with two or more components, it vanishes at <code class="language-math math-inline">t = 1</code>.</p>
+<p>This is <a href="../../../../../en/quantum-observable-universe/#prop:one-variable-alexander-torus-links">the Alexander polynomial of <code class="language-math math-inline">T(2, 2m)</code></a>, <code class="language-math math-inline">(1 - t)(1 + t^2 + \cdots + t^{2m-2})</code>, times <code class="language-math math-inline">-t^{1/2 - m}</code>. Like every link with two or more components, it vanishes at <code class="language-math math-inline">t = 1</code>.</p>
 <p><strong>Reduced Alexander polynomial.</strong>
 Dividing out the factor <code class="language-math math-inline">t^{1/2} - t^{-1/2}</code> gives the reduced polynomial</p>
 <pre><code class="language-math math-display">  \tilde\Delta_{T(2,2m)}(t)
@@ -129,7 +130,7 @@ Dividing out the factor <code class="language-math math-inline">t^{1/2} - t^{-1/
 <dt>label</dt><dd>ex:threading-link-alexander</dd>
 <dt>kind</dt><dd>example</dd>
 <dt>title</dt><dd>Alexander and reduced Alexander polynomial of the threading link $T(2,N)$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-threading-link</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-threading-link</li><li>papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-threading-link</dd>
 <dt>tags</dt><dd><ul><li>threading</li><li>torus-link</li><li>alexander-polynomial</li><li>molecular</li></ul></dd>
 <dt>text</dt><dd>threading-link-alexander.md</dd>
