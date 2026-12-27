@@ -58,3 +58,5 @@ Read at head 2e773b19c07db54d814335717aa2f17c20e436ff, the difference from b4bb6
 Compiled here with `-DautoImplicit=false`: the 52 files that changed or import a changed file. `futer_gueritaud_proposition_2_5` and `exists_simple_pairs` use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
 
 2026-12-27, author: head 2e773b19c07d on the local branch claude/futer-gueritaud-metric-g0novz (bundle round5/bundles/futer-gueritaud.bundle). A pull request waits for the owner's card.
+
+The signature above also holds for head 865a9f3049ae46726dbc086c8b2206f9404e7116 (2026-12-27, "Prove cited formal-group results in Lean"). I read the difference: only the proof of `exists_simple_pair` and its helper files changed, and no signed statement did. The 10 affected files compile here, with the three standard axioms.
