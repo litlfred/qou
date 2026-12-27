@@ -150,11 +150,9 @@ theorem map_dimFun {S : Type*} [CommRing S] (φ : R →+* S) (n : ℕ) :
   induction n with
   | zero =>
     funext l
-    show φ (Matrix.det _) = Matrix.det _
-    rw [RingHom.map_det]
-    congr 1
-    ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply]
+    show φ (vac l) = vac l
+    simp only [vac, map_sum]
+    refine sum_congr rfl fun σ _ => ?_
     split_ifs <;> simp
   | succ n ih => rw [dimFun_succ, map_power, ih, ← dimFun_succ]
 

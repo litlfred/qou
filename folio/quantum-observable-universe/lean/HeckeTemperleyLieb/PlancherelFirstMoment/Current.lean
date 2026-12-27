@@ -1,5 +1,7 @@
 import HeckeTemperleyLieb.PlancherelFirstMoment.OneBody
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Algebra.Algebra.Pi
+import Mathlib.Algebra.Module.BigOperators
+import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.LinearCombination
@@ -25,12 +27,15 @@ variable {R : Type*} [CommRing R] {N : ℕ}
 
 /-- The alternating function of the empty partition: `±1` on the arrangements of
 `0, 1, …, N-1`, and zero elsewhere. -/
-def vac : (Fin N → ℕ) → R := fun l => Matrix.det fun i j => if l i = (j : ℕ) then (1 : R) else 0
+def vac : (Fin N → ℕ) → R := fun l =>
+  ∑ σ : Equiv.Perm (Fin N), if ∀ i, l i = σ i then ((σ.sign : ℤ) : R) else 0
 
 theorem vac_exists {l : Fin N → ℕ} (h : (vac l : R) ≠ 0) (j : Fin N) : ∃ i, l i = j := by
-  by_contra hne
-  push_neg at hne
-  exact h (Matrix.det_eq_zero_of_column_eq_zero j fun i => if_neg (hne i))
+  obtain ⟨σ, _, hσ⟩ := exists_ne_zero_of_sum_ne_zero h
+  have hl : ∀ i, l i = σ i := by
+    by_contra hne
+    exact hσ (if_neg hne)
+  exact ⟨σ.symm j, by rw [hl, Equiv.apply_symm_apply]⟩
 
 theorem vac_sum {l : Fin N → ℕ} (h : (vac l : R) ≠ 0) (g : ℕ → R) :
     ∑ i, g (l i) = ∑ r ∈ range N, g r := by
@@ -43,11 +48,22 @@ theorem vac_sum {l : Fin N → ℕ} (h : (vac l : R) ≠ 0) (g : ℕ → R) :
 
 theorem vac_homog : Homog 0 (vac : (Fin N → ℕ) → R) where
   swap l a b hab := by
-    have := Matrix.det_permute (Equiv.swap a b)
-      (fun i j : Fin N => if l i = (j : ℕ) then (1 : R) else 0)
-    rw [Equiv.Perm.sign_swap hab] at this
-    simpa [vac] using this
-  tie l a b hab h := Matrix.det_zero_of_row_eq hab (by funext j; simp [h])
+    simp only [vac, ← sum_neg_distrib]
+    refine Fintype.sum_equiv (Equiv.mulRight (Equiv.swap a b)) _ _ fun σ => ?_
+    have e : (∀ i, (l ∘ Equiv.swap a b) i = σ i) ↔
+        ∀ i, l i = (Equiv.mulRight (Equiv.swap a b) σ) i := by
+      constructor
+      · intro h i
+        simpa using h (Equiv.swap a b i)
+      · intro h i
+        simpa using h (Equiv.swap a b i)
+    by_cases h : ∀ i, (l ∘ Equiv.swap a b) i = σ i
+    · rw [if_pos h, if_pos (e.1 h)]
+      simp [Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hab]
+    · rw [if_neg h, if_neg fun h' => h (e.2 h'), neg_zero]
+  tie l a b hab h := by
+    refine sum_eq_zero fun σ _ => if_neg fun hσ => hab (σ.injective (Fin.ext ?_))
+    rw [← hσ a, ← hσ b, h]
   deg l h := by
     choose s hs using vac_exists h
     have hinj : Injective s :=
@@ -61,13 +77,13 @@ theorem vac_homog : Homog 0 (vac : (Fin N → ℕ) → R) where
 def ground (g : (Fin N → ℕ) → R) : R := g fun i => i
 
 theorem ground_vac : ground (vac : (Fin N → ℕ) → R) = 1 := by
-  have : (fun i j : Fin N => if (i : ℕ) = (j : ℕ) then (1 : R) else 0) =
-      (1 : Matrix (Fin N) (Fin N) R) := by
-    funext i j
-    rw [Matrix.one_apply]
-    exact if_congr Fin.ext_iff.symm rfl rfl
   unfold ground vac
-  rw [this, Matrix.det_one]
+  rw [sum_eq_single (1 : Equiv.Perm (Fin N))]
+  · simp
+  · intro σ _ hσ
+    exact if_neg fun h => hσ (Equiv.ext fun i => (Fin.ext (h i)).symm)
+  · intro h
+    exact absurd (mem_univ _) h
 
 theorem ground_raise {g : (Fin N → ℕ) → R} (hg : Alt g) (w : ℕ → R) (k : ℕ) :
     ground (raise w (k + 1) g) = 0 := by
@@ -106,17 +122,11 @@ theorem corr_zero_fun (n : ℕ) : corr n (0 : (Fin N → ℕ) → R) = 0 := by
 
 theorem corr_sum {ι : Type*} (n : ℕ) (s : Finset ι) (g : ι → (Fin N → ℕ) → R) :
     corr n (∑ i ∈ s, g i) = ∑ i ∈ s, corr n (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [corr_zero_fun]
-  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, corr_add, ih]
+  exact map_sum (AddMonoidHom.mk' (corr n) (corr_add n)) g s
 
 theorem raise_sum {ι : Type*} (w : ℕ → R) (k : ℕ) (s : Finset ι) (g : ι → (Fin N → ℕ) → R) :
     raise w k (∑ i ∈ s, g i) = ∑ i ∈ s, raise w k (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using raise_smul w k (0 : R) (0 : (Fin N → ℕ) → R)
-  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, raise_add, ih]
+  exact map_sum (AddMonoidHom.mk' (raise w k) (raise_add w k)) g s
 
 theorem raise_zero_fun (w : ℕ → R) (k : ℕ) : raise w k (0 : (Fin N → ℕ) → R) = 0 := by
   simpa using raise_smul w k (0 : R) (0 : (Fin N → ℕ) → R)

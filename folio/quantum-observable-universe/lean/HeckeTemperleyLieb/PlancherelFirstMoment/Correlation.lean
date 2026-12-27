@@ -49,10 +49,7 @@ theorem cur_iterate (h : q * q' = 1) (k m : ℕ) (f : (Fin N → ℕ) → R) :
 
 theorem cur_sum {ι : Type*} (k : ℕ) (s : Finset ι) (g : ι → (Fin N → ℕ) → R) :
     cur q q' k (∑ i ∈ s, g i) = ∑ i ∈ s, cur q q' k (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [cur_zero_fun]
-  | insert a s ha ih => rw [sum_insert ha, sum_insert ha, cur_add, ih]
+  exact map_sum (AddMonoidHom.mk' (cur q q' k) (cur_add k)) g s
 
 theorem corr_nsmul (n a : ℕ) (g : (Fin N → ℕ) → R) : corr n (a • g) = a * corr n g := by
   rw [← Nat.cast_smul_eq_nsmul R, corr_smul]

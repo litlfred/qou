@@ -113,25 +113,16 @@ theorem choose_central_eq (i : ℕ) :
     have q1 : ((i : ℚ) + 1) ≠ 0 := by positivity
     have q2 : ((i : ℚ) + 4) ≠ 0 := by positivity
     have q3 : ((i : ℚ) + 3) ≠ 0 := by positivity
-    have eA : ((2 * (i + 1) + 3).choose (i + 1) : ℚ) =
-        (2 * i + 5) * (2 * i + 4) * (2 * i + 3).choose i / ((i + 1) * (i + 4)) := by
-      rw [eq_div_iff (by positivity)]; exact hA'
-    have eC : ((i + 1).centralBinom : ℚ) = 2 * (2 * i + 1) * i.centralBinom / (i + 1) := by
-      rw [eq_div_iff q1]; linear_combination hc
-    rw [eA, eC, hyp, hi, pow_succ]
-    have ih' : ((2 * i + 3).choose i : ℚ) * i.centralBinom * (-1) ^ i * 6 =
-        hyp i * i.factorial * ((2 * i + 3) * (i + 1) ^ 2 * (i + 2)) := by
-      rw [ih]; ring
+    have hr : hyp (i + 1) * ((i + 3) * (i + 1) * (i + 4)) =
+        hyp i * (-4 * (2 * i + 1) * (2 * i + 3)) :=
+      div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero q3 q1) q2)
+    refine mul_right_cancel₀ (mul_ne_zero (pow_ne_zero 2 q1) q2) ?_
+    rw [hi, pow_succ]
     push_cast
-    have e : (2 * (i : ℚ) + 5) * (2 * i + 4) * (2 * i + 3).choose i / ((i + 1) * (i + 4)) *
-        (2 * (2 * i + 1) * i.centralBinom / (i + 1)) * ((-1) ^ i * -1) =
-        ((2 * i + 3).choose i * i.centralBinom * (-1) ^ i * 6) *
-          ((2 * i + 5) * (2 * i + 4) / ((i + 1) * (i + 4)) *
-            (2 * (2 * i + 1) / (i + 1)) * -1 / 6) := by
-      ring
-    rw [e, ih']
-    field_simp
-    ring
+    linear_combination (-(-1) ^ i * (i + 1) * (i + 1).centralBinom : ℚ) * hA' -
+      ((-1) ^ i * (2 * i + 5) * (2 * i + 4) * (2 * i + 3).choose i : ℚ) * hc -
+      ((2 * i + 5) * (2 * i + 4) * (2 * (2 * i + 1)) : ℚ) * ih -
+      ((i + 1) ^ 2 * i.factorial * (2 * i + 5) * (i + 2) ^ 2 / 6 : ℚ) * hr
 
 theorem choose_two_eq (i : ℕ) :
     (((if i = 0 then 0 else (2 * i + 1).choose (i - 1) : ℕ)) : ℚ) * ((2 * i + 3) * (2 * i + 2)) =
@@ -175,18 +166,12 @@ theorem summand_eq (i : ℕ) :
   have q1 : ((i : ℚ) + 1) ≠ 0 := by positivity
   have q2 : ((i : ℚ) + 2) ≠ 0 := by positivity
   have q3 : (2 * (i : ℚ) + 3) ≠ 0 := by positivity
-  have eC : ((i + 1).centralBinom : ℚ) = 2 * (2 * i + 1) * c / (i + 1) := by
-    rw [eq_div_iff q1]; linear_combination hc
-  have eD : ((i + 2).centralBinom : ℚ) = 2 * (2 * i + 3) * (2 * (2 * i + 1) * c / (i + 1)) /
-      (i + 2) := by
-    rw [eq_div_iff q2, ← eC]; linear_combination hd
-  have eB : b = a * (i * (i + 3)) / ((2 * i + 3) * (2 * i + 2)) := by
-    rw [eq_div_iff (by positivity)]; exact h2
-  have eH : hyp i * i.factorial = a * c * (-1) ^ i * 6 / ((2 * i + 3) * (i + 1) ^ 2 * (i + 2)) := by
-    rw [eq_div_iff (by positivity), h1]; ring
-  rw [eC, eD, eB, eH]
-  field_simp
-  ring
+  refine mul_right_cancel₀ (mul_ne_zero two_ne_zero
+    (mul_ne_zero (mul_ne_zero q3 (pow_ne_zero 2 q1)) q2)) ?_
+  linear_combination (-(2 * i ^ 2 - 14 * i - 12) : ℚ) * h1 -
+    ((-1) ^ i * (i + 1) * (i + 2) * (3 * (i + 1).centralBinom - (i + 2).centralBinom) : ℚ) * h2 +
+    (-(-1) ^ i * a * (2 * (2 * i + 3) * (i + 1) * (i + 2)) + (-1) ^ i * a * i ^ 2 * (i + 3)) * hc +
+    ((-1) ^ i * a * i * (i + 3) * (i + 1)) * hd
 
 theorem moment_eq (m : ℕ) :
     moment (m + 3) * (3 * (m + 3).factorial) = (m + 3) * (m + 2) * (m + 1) * momentSum m := by
