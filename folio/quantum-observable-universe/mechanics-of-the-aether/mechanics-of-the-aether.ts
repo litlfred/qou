@@ -94,6 +94,8 @@ export default chapter({
         "kelvin-dispersion-derivation-proof",
         "kelvin-dispersion-derivation-steps",
         "kelvin-classical-limit",
+        "vortex-lines-move-with-the-fluid",
+        "vortex-lines-move-with-the-fluid-proof",
         "helicity-conservation",
         "madelung-acoustic-metric",
         "geodesic-vortices",

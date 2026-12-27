@@ -12,7 +12,7 @@ export default conjecture({
     "conj:vacuum-epsilon",
     "conj:archimedean-stpart",
     "def:standard-part-functor",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",
     "conj:root-of-unity-truncation",
     "prop:discrete-quantum-pressure",
