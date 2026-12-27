@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-binding-not-prolonged-periods",
+  "branch": "claude/binding-not-prolonged-periods",
+  "pr": 20769,
+  "prClosedAt": "2026-12-27T14:53:07Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T15:01:45Z",
+    "commit": "12a3938530fa2469dadab881a6d2929483f655cf",
+    "base": "a2f236694eb0da5d129a4251d82255904507051c",
+    "builder": "agent"
+  }
+}
