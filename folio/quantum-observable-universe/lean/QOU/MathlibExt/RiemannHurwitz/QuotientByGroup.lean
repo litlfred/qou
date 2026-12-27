@@ -13,6 +13,8 @@ the fixed field, with
 * `g' = ⌊g / |H|⌋` if `H` fixes a point that is not a Weierstrass point;
 * if `|H| = 2` and `g' = 0`, then `H` fixes every Weierstrass point.
 
+`exists_quotient_field`: the points of the quotient are the orbits, and the order at `ν` is `|Stab ν|` times the order below.
+
 The statement mentions no coordinate. The proof gives `E` and the fixed field a common one.
 -/
 
@@ -214,34 +216,76 @@ theorem isQuotientGenus_galois {H : Subgroup (E ≃ₐ[k] E)}
     refine (IntermediateField.mem_adjoin_simple_iff k _).2 ⟨r, s, (algebraMap F E).injective ?_⟩
     rw [hf, map_div₀, aeval_algebraMap_apply, aeval_algebraMap_apply]
 
-end galois
+/-- A point `ν` of the curve lies over one point `β ν` of the quotient, and `ν = |Stab ν| (β ν)` on `F`. The points over one point are one
+orbit. -/
+theorem quotient_points_galois {H : Subgroup (E ≃ₐ[k] E)}
+    (hH : ∀ σ : E ≃ₐ[k] E, σ ∈ H ↔ ∀ x : F, σ (algebraMap F E x) = algebraMap F E x) :
+    ∃ β : curvePoints k E → curvePoints k F, Function.Surjective β ∧ (∀ ν ν', β ν = β ν' ↔ ν ∈ orbit H ν') ∧
+      ∀ ν, ∀ x : F, x ≠ 0 → ν.1 (algebraMap F E x) = Nat.card (stabilizer H ν) * (β ν).1 x := by
+  let P : curvePoints k E → Place (chart₁ k E) (chart₂ k E) := (Equiv.ofBijective _ toPoint_bijective).symm
+  have hP : ∀ ν, toPoint (P ν) = ν := (Equiv.ofBijective _ toPoint_bijective).apply_symm_apply
+  let β : curvePoints k E → curvePoints k F := fun ν => toPoint (under k F (P ν))
+  have b1 : Function.Surjective β := fun μ => by
+    obtain ⟨p, rfl⟩ := toPoint_bijective.2 μ
+    have h2 : {Q : Place (chart₁ k E) (chart₂ k E) | under k F Q = p}.ncard ≠ 0 := by
+      rw [ncard_fibre]
+      intro h
+      have := placeIdx_mul_fibreCard k F E p
+      have : 0 < Module.finrank F E := Module.finrank_pos
+      rw [h, mul_zero] at *
+      omega
+    obtain ⟨Q, hQ⟩ := Set.nonempty_of_ncard_ne_zero h2
+    refine ⟨toPoint Q, ?_⟩
+    have : P (toPoint Q) = Q := (Equiv.ofBijective _ toPoint_bijective).symm_apply_apply Q
+    exact congrArg toPoint ((congrArg _ this).trans hQ)
+  have b2 : ∀ ν ν' : curvePoints k E, β ν = β ν' ↔ ν ∈ orbit H ν' := fun ν ν' => by
+    refine toPoint_bijective.1.eq_iff.trans ?_
+    have := mem_orbit_iff_under (k := k) (F := F) (E := E) (H := H) hH (P ν') (P ν)
+    rw [hP, hP] at this
+    exact this.symm
+  have b3 : ∀ ν : curvePoints k E, ∀ x : F, x ≠ 0 → ν.1 (algebraMap F E x) = Nat.card (stabilizer H ν) * (β ν).1 x := fun ν x hx => by
+    have h3 := pord_algebraMap (k := k) (F := F) (E := E) (P ν) hx
+    rw [← card_stabilizer (k := k) (F := F) (E := E) (H := H) hH, hP] at h3
+    have h4 : pord (P ν) (algebraMap F E x) = ν.1 (algebraMap F E x) := congrFun (congrArg Subtype.val (hP ν)) _
+    exact h4.symm.trans h3
+  exact ⟨β, b1, b2, b3⟩
 
-section group
-
-variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
-
-/-- **The quotient by a finite group.** -/
-theorem exists_quotient [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
-    [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E]
-    [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
-    [Algebra.IsSeparable (RatFunc k) E] (H : Subgroup (E ≃ₐ[k] E)) [Finite H] :
-    ∃ g', IsQuotientGenus k H (genus k E) g' := by
+omit [Algebra k[X] F] [Algebra (RatFunc k) F] [IsScalarTower k[X] (RatFunc k) F] [IsScalarTower k k[X] F]
+  [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F] [Algebra.IsSeparable (RatFunc k) F] [IsScalarTower k[X] F E]
+  [IsScalarTower (RatFunc k) F E] [FiniteDimensional F E] [Algebra.IsSeparable F E] [IsGalois F E] in
+/-- **The quotient of a curve by a finite group `H`, for a field `F` that is isomorphic to the field of invariant functions.** There is a
+coordinate of `F` for which the genus of `F` is the genus of the quotient, and the points of `F` are the orbits: a point `ν` of the curve
+lies over one point `β ν`, and `ν = |Stab ν| (β ν)` on `F`. -/
+theorem exists_quotient_field (H : Subgroup (E ≃ₐ[k] E)) [Finite H]
+    (hF : ∀ f : E, f ∈ Set.range (algebraMap F E) ↔ ∀ σ ∈ H, σ f = f) :
+    ∃ (_ : Algebra k[X] F) (_ : Algebra (RatFunc k) F) (_ : IsScalarTower k[X] (RatFunc k) F) (_ : IsScalarTower k k[X] F)
+      (_ : IsScalarTower k (RatFunc k) F) (_ : FiniteDimensional (RatFunc k) F) (_ : Algebra.IsSeparable (RatFunc k) F),
+      IsQuotientGenus k H (genus k E) (genus k F) ∧
+      ∃ β : curvePoints k E → curvePoints k F, Function.Surjective β ∧ (∀ ν ν', β ν = β ν' ↔ ν ∈ orbit H ν') ∧
+        ∀ ν, ∀ x : F, x ≠ 0 → ν.1 (algebraMap F E x) = Nat.card (stabilizer H ν) * (β ν).1 x := by
   haveI : CharZero (RatFunc k) := charZero_of_injective_algebraMap (algebraMap k _).injective
-  let F : IntermediateField k E := FixedPoints.intermediateField H
-  haveI : Module.Finite F E := inferInstanceAs (Module.Finite (FixedPoints.subfield H E) E)
-  haveI : IsGalois F E := inferInstanceAs (IsGalois (FixedPoints.subfield H E) E)
+  let K : IntermediateField k E := FixedPoints.intermediateField H
+  haveI : Module.Finite K E := inferInstanceAs (Module.Finite (FixedPoints.subfield H E) E)
+  haveI : IsGalois K E := inferInstanceAs (IsGalois (FixedPoints.subfield H E) E)
+  have hK : ∀ x : F, algebraMap F E x ∈ K := fun x σ => (hF _).1 ⟨x, rfl⟩ σ.1 σ.2
+  let e : F ≃+* K := RingEquiv.ofBijective ((algebraMap F E).codRestrict K.toSubfield hK) ⟨fun a b h => (algebraMap F E).injective (congrArg Subtype.val h),
+    fun y => by
+      obtain ⟨x, hx⟩ := (hF y.1).2 fun σ hσ => y.2 ⟨σ, hσ⟩
+      exact ⟨x, Subtype.ext hx⟩⟩
+  have he : (algebraMap F E).comp (e.symm : K →+* F) = RingHom.comp (RingEquiv.refl E : E →+* E) (algebraMap K E) := RingHom.ext fun y =>
+    congrArg Subtype.val (e.apply_symm_apply y)
+  haveI : Module.Finite F E := Module.Finite.of_equiv_equiv e.symm (RingEquiv.refl E) he
+  haveI : IsGalois F E := IsGalois.of_equiv_equiv (f := e.symm) (g := RingEquiv.refl E) he
   have hH : ∀ σ : E ≃ₐ[k] E, σ ∈ H ↔ ∀ x : F, σ (algebraMap F E x) = algebraMap F E x := by
     intro σ
-    constructor
-    · intro hσ x
-      exact x.2 ⟨σ, hσ⟩
-    · intro h
-      obtain ⟨τ, hτ⟩ := (FixedPoints.toAlgAut_bijective H E).2
-        (AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) h)
-      have : σ = τ.1 := AlgEquiv.ext fun x => (DFunLike.congr_fun hτ x).symm
-      rw [this]
-      exact τ.2
-  -- a coordinate in the fixed field
+    refine ⟨fun hσ x => (hF _).1 ⟨x, rfl⟩ σ hσ, fun h => ?_⟩
+    obtain ⟨τ, hτ⟩ := (FixedPoints.toAlgAut_bijective H E).2
+      (AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) fun y => by
+        obtain ⟨x, hx⟩ := e.surjective y
+        rw [← hx]; exact h x)
+    have : σ = τ.1 := AlgEquiv.ext fun x => (DFunLike.congr_fun hτ x).symm
+    rw [this]
+    exact τ.2
   obtain ⟨x, hx⟩ : ∃ x : F, Transcendental k x := by
     by_contra h
     push_neg at h
@@ -255,18 +299,45 @@ theorem exists_quotient [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
     exact (transcendental_algebraMap_iff hinj).2 (transcendental_X k)
       (Algebra.IsAlgebraic.isAlgebraic _)
   haveI : Fact (Transcendental k x) := ⟨hx⟩
-  haveI hxE : Fact (Transcendental k (x : E)) :=
+  haveI hxE : Fact (Transcendental k (algebraMap F E x)) :=
     ⟨(transcendental_algebraMap_iff (algebraMap F E).injective).2 hx⟩
   let F' := Rebase k F x
-  let E' := Rebase k E (x : E)
-  haveI : FiniteDimensional (RatFunc k) E' := finiteDimensional_rebase (k := k) (x : E)
+  let E' := Rebase k E (algebraMap F E x)
+  letI : Algebra F' E' := inferInstanceAs (Algebra F E)
+  haveI : FiniteDimensional (RatFunc k) E' := finiteDimensional_rebase (k := k) (algebraMap F E x)
+  haveI : IsScalarTower k F' E' := inferInstanceAs (IsScalarTower k F E)
+  haveI : IsScalarTower k[X] F' E' := IsScalarTower.of_algebraMap_eq fun p => (aeval_algebraMap_apply E x p)
+  haveI : IsScalarTower (RatFunc k) F' E' := IsScalarTower.of_algebraMap_eq fun u => by
+    refine DFunLike.congr_fun (algHom_ext_X (Rebase.lift (k := k) (algebraMap F E x))
+      ((IsScalarTower.toAlgHom k F' E').comp (Rebase.lift (k := k) x)) ?_) u
+    rw [Rebase.lift_X, AlgHom.comp_apply, Rebase.lift_X]
+    rfl
   haveI : FiniteDimensional (RatFunc k) F' := FiniteDimensional.left (RatFunc k) F' E'
   haveI : FiniteDimensional F' E' := inferInstanceAs (Module.Finite F E)
   haveI : IsGalois F' E' := inferInstanceAs (IsGalois F E)
-  have hgen : genus k E = genus k E' := genus_congr (Rebase.equiv (k := k) (x : E))
-  refine ⟨genus k F', ?_⟩
+  have hgen : genus k E = genus k E' := genus_congr (Rebase.equiv (k := k) (algebraMap F E x))
+  refine ⟨inferInstanceAs (Algebra k[X] F'), inferInstanceAs (Algebra (RatFunc k) F'), inferInstanceAs (IsScalarTower k[X] (RatFunc k) F'),
+    inferInstanceAs (IsScalarTower k k[X] F'), inferInstanceAs (IsScalarTower k (RatFunc k) F'),
+    inferInstanceAs (FiniteDimensional (RatFunc k) F'), inferInstanceAs (Algebra.IsSeparable (RatFunc k) F'), ?_,
+    quotient_points_galois (k := k) (F := F') (E := E') (H := H) hH⟩
   rw [hgen]
   exact isQuotientGenus_galois (k := k) (F := F') (E := E') (H := H) hH
+
+end galois
+
+section group
+
+variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
+
+/-- **The quotient by a finite group.** -/
+theorem exists_quotient [IsAlgClosed k] [CharZero k] [Algebra k[X] E]
+    [Algebra (RatFunc k) E] [IsScalarTower k[X] (RatFunc k) E] [IsScalarTower k k[X] E]
+    [IsScalarTower k (RatFunc k) E] [FiniteDimensional (RatFunc k) E]
+    [Algebra.IsSeparable (RatFunc k) E] (H : Subgroup (E ≃ₐ[k] E)) [Finite H] :
+    ∃ g', IsQuotientGenus k H (genus k E) g' := by
+  obtain ⟨_, _, _, _, _, _, _, h, -⟩ := exists_quotient_field (k := k) (F := (FixedPoints.intermediateField H : IntermediateField k E)) H
+    fun f => ⟨fun ⟨x, hx⟩ σ hσ => hx ▸ x.2 ⟨σ, hσ⟩, fun h => ⟨⟨f, fun σ => h σ.1 σ.2⟩, rfl⟩⟩
+  exact ⟨_, h⟩
 
 end group
 
