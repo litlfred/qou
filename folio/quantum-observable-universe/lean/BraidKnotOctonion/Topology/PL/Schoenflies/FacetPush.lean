@@ -65,12 +65,11 @@ lemma exists_upper_bound_family (V : Finset E) (L : J → E →ᵃ[𝕜] 𝕜) :
 /-- **Thin wedges miss a polytope.** Suppose a polytope meets the cone `{0 ≤ s, 0 ≤ Lᵢ}` only where
 `s = 0` and some `Lᵢ = 0`. Then for all small `κ > 0` it misses the open set on which every
 `Lᵢ + κ s` and every `Lᵢ + κ⁻¹ s` is positive. -/
-theorem exists_wedge (V : Finset E) (s : E →ᵃ[𝕜] 𝕜) (L : J → E →ᵃ[𝕜] 𝕜)
+theorem exists_wedge [DecidableEq E] (V : Finset E) (s : E →ᵃ[𝕜] 𝕜) (L : J → E →ᵃ[𝕜] 𝕜)
     (H : ∀ x ∈ convexHull 𝕜 (V : Set E), 0 ≤ s x → (∀ i, 0 ≤ L i x) →
       s x = 0 ∧ ∃ i, L i x = 0) :
     ∃ κ₀ : 𝕜, 0 < κ₀ ∧ ∀ κ : 𝕜, 0 < κ → κ ≤ κ₀ → ∀ x ∈ convexHull 𝕜 (V : Set E),
       ∃ i, L i x + κ * s x ≤ 0 ∨ L i x + κ⁻¹ * s x ≤ 0 := by
-  classical
   obtain ⟨M₁, hM₁, hs⟩ := exists_upper_bound V s
   obtain ⟨M₂, hM₂, hL⟩ := exists_upper_bound_family V L
   set M := M₁ + M₂ with hM
@@ -132,12 +131,12 @@ theorem exists_wedge (V : Finset E) (s : E →ᵃ[𝕜] 𝕜) (L : J → E →�
   have hκK₁ : K₁ * κ < 1 := by
     have h := hκ₀.trans ((min_le_right _ _).trans (min_le_left _ _))
     calc K₁ * κ ≤ K₁ * (K₁⁻¹ / 2) := mul_le_mul_of_nonneg_left h hK₁.le
-      _ = 1 / 2 := by field_simp
+      _ = 1 / 2 := by linear_combination (1 / 2 : 𝕜) * mul_inv_cancel₀ hK₁.ne'
       _ < 1 := by norm_num
   have hκK₂ : K₂ * κ < 1 := by
     have h := hκ₀.trans ((min_le_right _ _).trans (min_le_right _ _))
     calc K₂ * κ ≤ K₂ * (K₂⁻¹ / 2) := mul_le_mul_of_nonneg_left h hK₂.le
-      _ = 1 / 2 := by field_simp
+      _ = 1 / 2 := by linear_combination (1 / 2 : 𝕜) * mul_inv_cancel₀ hK₂.ne'
       _ < 1 := by norm_num
   by_contra hcon
   push_neg at hcon
@@ -152,7 +151,7 @@ theorem exists_wedge (V : Finset E) (s : E →ᵃ[𝕜] 𝕜) (L : J → E →�
     have htM : t ≤ M := by linarith [htL i₀, hL x hx i₀]
     have := hb₂ (x, t) ((hm₂ x t).mpr ⟨hWm x t hx ht0.le htM, hneg.le, htL⟩)
     have h2 : t ≤ K₂ * (-s x) := by simpa [hπ₁, hπ₂] using this
-    have h3 : -s x = κ * t := by rw [ht]; field_simp
+    have h3 : -s x = κ * t := by rw [ht, mul_inv_cancel_left₀ hκ.ne']
     rw [h3, ← mul_assoc] at h2
     nlinarith
   · -- above the facet
@@ -175,7 +174,7 @@ end Wedge
 
 section Facet
 
-variable {ι : Type*} [Fintype ι] (b : AffineBasis ι 𝕜 E)
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] (b : AffineBasis ι 𝕜 E)
 
 /-- The facet of the simplex on `b` opposite the vertex `b i`. -/
 def facet (i : ι) : Set E := convexHull 𝕜 (b '' {i}ᶜ)
@@ -183,7 +182,6 @@ def facet (i : ι) : Set E := convexHull 𝕜 (b '' {i}ᶜ)
 /-- The facet opposite `b i` in barycentric coordinates. -/
 lemma mem_facet_iff (i : ι) (x : E) :
     x ∈ facet b i ↔ b.coord i x = 0 ∧ ∀ j, 0 ≤ b.coord j x := by
-  classical
   constructor
   · intro hx
     refine convexHull_min (t := {x | b.coord i x = 0 ∧ ∀ j, 0 ≤ b.coord j x}) ?_ ?_ hx
@@ -206,7 +204,7 @@ lemma mem_facet_iff (i : ι) (x : E) :
 variable {b}
 
 /-- A sum over all indices, with the term at `o` split off. -/
-lemma sum_eq_add_sum_ne [DecidableEq ι] {M : Type*} [AddCommMonoid M] (o : ι)
+lemma sum_eq_add_sum_ne {M : Type*} [AddCommMonoid M] (o : ι)
     (g : ι → M) : ∑ i, g i = g o + ∑ i : {i : ι // i ≠ o}, g i := by
   rw [← Finset.add_sum_erase _ g (Finset.mem_univ o)]
   congr 1
@@ -217,12 +215,11 @@ full-dimensional simplex, and let `X` be a finite family of polytopes meeting th
 points that lie both on `F` and on another facet. Then a compactly supported PL homeomorphism of the
 whole space fixes every polytope of the family pointwise and carries `F` onto the union of the other
 facets. -/
-theorem exists_facetPush [Nontrivial ι] (o : ι) (X : Finset (Finset E))
+theorem exists_facetPush [DecidableEq E] [Nontrivial ι] (o : ι) (X : Finset (Finset E))
     (hX : ∀ V ∈ X, convexHull 𝕜 (V : Set E) ∩ convexHull 𝕜 (range b) ⊆
       facet b o ∩ ⋃ i ∈ ({o}ᶜ : Set ι), facet b i) :
     ∃ h : E ≃ E, IsCompactPL 𝕜 h ∧ (∀ V ∈ X, ∀ x ∈ convexHull 𝕜 (V : Set E), h x = x) ∧
       h '' facet b o = ⋃ i ∈ ({o}ᶜ : Set ι), facet b i := by
-  classical
   let J := {i : ι // i ≠ o}
   haveI : Nonempty J := let ⟨i, hi⟩ := exists_ne o; ⟨⟨i, hi⟩⟩
   set n : 𝕜 := (Fintype.card J : 𝕜) with hn
@@ -329,11 +326,11 @@ theorem exists_facetPush [Nontrivial ι] (o : ι) (X : Finset (Finset E))
     simpa [hcx] using this
   refine ⟨shiftEquiv hβw, ⟨isPL_shiftEquiv hβw, isPL_shiftEquiv_symm hβw, ?_⟩, ?_, ?_⟩
   · -- the support is the bipyramid
-    refine ⟨insert p (insert q (Finset.univ.image b)), fun x hx => shiftEquiv_eq_self hβw ?_⟩
+    refine ⟨insert p (insert q (range b)), ((finite_range b).insert q).insert p, fun x hx => shiftEquiv_eq_self hβw ?_⟩
     by_contra hcon
     push_neg at hcon
     apply hx
-    set S := convexHull 𝕜 ((insert p (insert q (Finset.univ.image b)) : Finset E) : Set E)
+    set S := convexHull 𝕜 (insert p (insert q (range b)))
     have hbS : ∀ i : J, b i ∈ S := fun i => subset_convexHull 𝕜 _ (by simp)
     have hpS : p ∈ S := subset_convexHull 𝕜 _ (by simp)
     have hqS : q ∈ S := subset_convexHull 𝕜 _ (by simp)
@@ -344,7 +341,7 @@ theorem exists_facetPush [Nontrivial ι] (o : ι) (X : Finset (Finset E))
         have : (1 - κ) ≠ 0 := by linarith
         rw [hp, smul_add, smul_smul]
         congr 2
-        field_simp
+        linear_combination s x * mul_inv_cancel₀ this
       rw [h2, hw] at h1
       convert h1 using 1
       module
@@ -428,7 +425,7 @@ theorem exists_facetPush [Nontrivial ι] (o : ι) (X : Finset (Finset E))
 
 /-- The same move as an ambient equivalence of the two surfaces: `X ∪ F` is ambient PL equivalent
 to `X` together with the other facets. -/
-theorem ambientPL_facetPush [Nontrivial ι] (o : ι) (X : Finset (Finset E))
+theorem ambientPL_facetPush [DecidableEq E] [Nontrivial ι] (o : ι) (X : Finset (Finset E))
     (hX : ∀ V ∈ X, convexHull 𝕜 (V : Set E) ∩ convexHull 𝕜 (range b) ⊆
       facet b o ∩ ⋃ i ∈ ({o}ᶜ : Set ι), facet b i) :
     AmbientPL 𝕜 ((⋃ V ∈ X, convexHull 𝕜 (V : Set E)) ∪ facet b o)

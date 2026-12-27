@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLMaps
 import Mathlib.Analysis.Convex.Hull
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
@@ -30,39 +30,39 @@ open Set
 variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
 variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
+variable (𝕜) in
 /-- `h` is a **compactly supported PL homeomorphism**: piecewise linear both ways and the identity
 outside a polytope. -/
-structure IsCompactPL (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-    {E : Type*} [AddCommGroup E] [Module 𝕜 E] (h : E ≃ E) : Prop where
+structure IsCompactPL (h : E ≃ E) : Prop where
   isPL : IsPL 𝕜 h
   isPL_symm : IsPL 𝕜 h.symm
-  support : ∃ V : Finset E, ∀ x, x ∉ convexHull 𝕜 (V : Set E) → h x = x
+  support : ∃ V : Set E, V.Finite ∧ ∀ x, x ∉ convexHull 𝕜 V → h x = x
 
 namespace IsCompactPL
 
+omit [IsStrictOrderedRing 𝕜] in
 lemma refl : IsCompactPL 𝕜 (Equiv.refl E) :=
-  ⟨IsPL.id 𝕜, IsPL.id 𝕜, ∅, fun _ _ => rfl⟩
+  ⟨IsPL.id 𝕜, IsPL.id 𝕜, ∅, finite_empty, fun _ _ => rfl⟩
 
 lemma symm {h : E ≃ E} (hh : IsCompactPL 𝕜 h) : IsCompactPL 𝕜 h.symm := by
-  obtain ⟨V, hV⟩ := hh.support
-  exact ⟨hh.isPL_symm, hh.isPL, V, fun x hx => by rw [Equiv.symm_apply_eq, hV x hx]⟩
+  obtain ⟨V, hVf, hV⟩ := hh.support
+  exact ⟨hh.isPL_symm, hh.isPL, V, hVf, fun x hx => by rw [Equiv.symm_apply_eq, hV x hx]⟩
 
 lemma trans {h k : E ≃ E} (hh : IsCompactPL 𝕜 h) (hk : IsCompactPL 𝕜 k) :
     IsCompactPL 𝕜 (h.trans k) := by
-  classical
-  obtain ⟨V, hV⟩ := hh.support
-  obtain ⟨W, hW⟩ := hk.support
-  refine ⟨hk.isPL.comp hh.isPL, hh.isPL_symm.comp hk.isPL_symm, V ∪ W, fun x hx => ?_⟩
-  have h1 : x ∉ convexHull 𝕜 (V : Set E) := fun h => hx (convexHull_mono (by simp) h)
-  have h2 : x ∉ convexHull 𝕜 (W : Set E) := fun h => hx (convexHull_mono (by simp) h)
+  obtain ⟨V, hVf, hV⟩ := hh.support
+  obtain ⟨W, hWf, hW⟩ := hk.support
+  refine ⟨hk.isPL.comp hh.isPL, hh.isPL_symm.comp hk.isPL_symm, V ∪ W, hVf.union hWf, fun x hx => ?_⟩
+  have h1 : x ∉ convexHull 𝕜 V := fun h => hx (convexHull_mono subset_union_left h)
+  have h2 : x ∉ convexHull 𝕜 W := fun h => hx (convexHull_mono subset_union_right h)
   rw [Equiv.trans_apply, hV x h1, hW x h2]
 
 end IsCompactPL
 
+variable (𝕜) in
 /-- `A` and `B` are **ambient PL equivalent**: a compactly supported PL homeomorphism of the whole
 space carries `A` onto `B`. -/
-def AmbientPL (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
-    {E : Type*} [AddCommGroup E] [Module 𝕜 E] (A B : Set E) : Prop :=
+def AmbientPL (A B : Set E) : Prop :=
   ∃ h : E ≃ E, IsCompactPL 𝕜 h ∧ h '' A = B
 
 namespace AmbientPL
@@ -122,7 +122,6 @@ lemma shiftAmount_pos_iff (b : ι → E →ᵃ[𝕜] 𝕜) (x : E) :
   simp
 
 lemma isPL_shiftAmount (b : ι → E →ᵃ[𝕜] 𝕜) : IsPL 𝕜 (shiftAmount b) := by
-  classical
   refine (IsPL.const 𝕜 0).max ?_
   suffices h : ∀ (s : Finset ι) (hs : s.Nonempty), IsPL 𝕜 fun x => s.inf' hs fun i => b i x from
     h _ _

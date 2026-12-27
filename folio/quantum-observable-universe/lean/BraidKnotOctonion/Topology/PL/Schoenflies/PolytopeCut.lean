@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.AffineSpace.AffineMap
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 
@@ -39,9 +39,8 @@ lemma affine_sum {κ : Type*} (f : E →ᵃ[𝕜] 𝕜) (s : Finset κ) (w : κ 
     smul_eq_mul]
 
 /-- **A polytope cut by a half-space is a polytope.** -/
-theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[𝕜] 𝕜) :
+theorem exists_finset_convexHull_inter_halfspace [DecidableEq E] (V : Finset E) (f : E →ᵃ[𝕜] 𝕜) :
     ∃ W : Finset E, convexHull 𝕜 (V : Set E) ∩ {x | 0 ≤ f x} = convexHull 𝕜 (W : Set E) := by
-  classical
   set P := V.filter fun v => 0 ≤ f v with hP
   set N := V.filter fun v => ¬ 0 ≤ f v with hN
   -- the point of the segment from `u` to `n` at which `f` vanishes
@@ -101,9 +100,11 @@ theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[�
         have e : ∀ p ∈ P ×ˢ N, (w p.1 * w p.2 * (f p.1 - f p.2) / a) • c p =
             (w p.2 * (-f p.2)) • ((w p.1 / a) • p.1) + (w p.1 * f p.1) • ((w p.2 / a) • p.2) := by
           intro p hp
-          have := (hd p hp).ne'
+          have hi := mul_inv_cancel₀ (hd p hp).ne'
           simp only [hc, smul_smul, smul_add]
-          congr 2 <;> field_simp
+          congr 2
+          · linear_combination (w p.1 * w p.2 / a * (-f p.2)) * hi
+          · linear_combination (w p.1 * w p.2 / a * f p.1) * hi
         rw [Finset.sum_congr rfl e, Finset.sum_add_distrib, Finset.sum_product,
           Finset.sum_product]
         simp_rw [← Finset.sum_smul]
@@ -115,19 +116,17 @@ theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[�
         · refine Finset.sum_congr rfl fun u _ => ?_
           rw [smul_smul, ← add_smul]
           congr 1
-          field_simp
           ring
         · refine Finset.sum_congr rfl fun u _ => ?_
           rw [smul_smul]
           congr 1
-          field_simp
+          linear_combination w u * mul_inv_cancel₀ ha0.ne'
       have hone : ∑ i ∈ P.disjSum (P ×ˢ N), ω i = 1 := by
         rw [Finset.sum_disjSum]
         simp only [hω, Sum.elim_inl, Sum.elim_inr]
         have e : ∀ p ∈ P ×ˢ N, w p.1 * w p.2 * (f p.1 - f p.2) / a =
             (w p.2 * (-f p.2)) * (w p.1 / a) + (w p.1 * f p.1) * (w p.2 / a) := by
           intro p _
-          field_simp
           ring
         rw [Finset.sum_congr rfl e, Finset.sum_add_distrib, Finset.sum_product,
           Finset.sum_product]
@@ -137,10 +136,10 @@ theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[�
         have e1 : (∑ u ∈ P, w u) * (1 - b / a) + ∑ u ∈ P, b * (w u / a) = ∑ u ∈ P, w u := by
           rw [Finset.sum_mul, ← Finset.sum_add_distrib]
           refine Finset.sum_congr rfl fun u _ => ?_
-          field_simp
           ring
         have e2 : ∑ n ∈ N, a * (w n / a) = ∑ n ∈ N, w n :=
-          Finset.sum_congr rfl fun u _ => by field_simp
+          Finset.sum_congr rfl fun u _ => by
+            linear_combination w u * mul_inv_cancel₀ ha0.ne'
         rw [← ha, ← add_assoc, e1, e2, ← hsplit w, hw1]
       rw [← key]
       refine (convex_convexHull 𝕜 _).sum_mem ?_ hone ?_
@@ -167,8 +166,7 @@ theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[�
           ((f p.1 - f p.2)⁻¹ * f p.1) • p.2 := by
         simp only [hc, smul_add, smul_smul]
       have hs : (f p.1 - f p.2)⁻¹ * (-f p.2) + (f p.1 - f p.2)⁻¹ * f p.1 = 1 := by
-        field_simp
-        ring
+        linear_combination mul_inv_cancel₀ hd.ne'
       refine ⟨?_, ?_⟩
       · rw [hcp]
         exact convex_convexHull 𝕜 _ (subset_convexHull 𝕜 _ h1V) (subset_convexHull 𝕜 _ h2V)
@@ -182,19 +180,18 @@ theorem exists_finset_convexHull_inter_halfspace (V : Finset E) (f : E →ᵃ[�
         ring
 
 /-- **A polytope cut by finitely many half-spaces is a polytope.** -/
-theorem exists_finset_convexHull_inter {ι : Type*} (s : Finset ι) (V : Finset E)
+theorem exists_finset_convexHull_inter [DecidableEq E] {ι : Type*} (s : Finset ι) (V : Finset E)
     (f : ι → E →ᵃ[𝕜] 𝕜) : ∃ W : Finset E,
       convexHull 𝕜 (V : Set E) ∩ {x | ∀ i ∈ s, 0 ≤ f i x} = convexHull 𝕜 (W : Set E) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨V, by simp⟩
-  | insert i s _ ih =>
+  | cons i s _ ih =>
     obtain ⟨W, hW⟩ := ih
     obtain ⟨W', hW'⟩ := exists_finset_convexHull_inter_halfspace W (f i)
     refine ⟨W', ?_⟩
     rw [← hW', ← hW]
     ext x
-    simp only [Finset.forall_mem_insert, mem_inter_iff, mem_setOf_eq]
+    simp only [Finset.forall_mem_cons, mem_inter_iff, mem_setOf_eq]
     tauto
 
 /-- **Linear bound on a polytope.** If `0 ≤ f` on a polytope and `g ≤ 0` wherever `f` vanishes
