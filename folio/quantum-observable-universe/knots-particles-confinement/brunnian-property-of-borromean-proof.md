@@ -36,7 +36,8 @@ theorem give equivalence of the closed links. Following the strand matters:
 a strand changes column as it passes through the word, and deleting a fixed
 column instead leaves $(\sigma_0^{-1})^3$, which is not the sub-link.
 
-The link itself is non-trivial. The triple linking number is an invariant of the link with ordered
-components, and [it is $\pm 1$ here](#prop:milnor-triple-number), while for the three-component unlink,
-the closure of the identity braid, every longitude is $1$ and the number is $0$. So $\mathcal{B}_3$ is Brunnian.
+The link itself is non-trivial. Up to sign, the [triple linking number](#prop:milnor-triple-number) does not
+depend on the order of the components, and braids whose closures have the same link type have the same value
+up to sign. It is $\pm 1$ here, while for the three-component unlink, the closure of the identity braid, every
+longitude is $1$ and the number is $0$. So $\mathcal{B}_3$ is Brunnian.
 $\square$
