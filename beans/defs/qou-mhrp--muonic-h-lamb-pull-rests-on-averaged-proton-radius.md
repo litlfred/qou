@@ -62,3 +62,29 @@ The same `rE_p_mid` enters the finite-size term (+0.138 MHz) of the new "H Lamb 
 **Bearing on the card.** This supports option 1 (report the bracket, label the midpoint). The honest headline for the route is r_E^p ≈ 0.850 fm (+1.1 %) at the calibrated f_π.
 
 **Still open.** Which term of the bag route carries the +1.1 %: the VMD term 6(ħc/m_ρ)² is 0.342 fm² of r² ≈ 0.72 fm², and the cloud fraction depends on 1/f_π². A derivation, not a sweep, is needed. Literature first: Théberge–Thomas–Miller cloudy bag charge radii; Lu, Thomas, Williams 1998 (CBM form factors).
+
+## 2026-12-27 17:55Z — where the +1.1 % sits (diagnostic, throwaway copy of the producer, nothing committed)
+
+Decomposition of r_E^p² (fm²) on the producer's route (R_Bor, m_q = M_p/3, N + Δ effective-mass cloud, KSRF VMD):
+
+| f_π (MeV) | bag core | pion cloud (−r²_n) | KSRF VMD 6(ħc/m_ρ)² | total | r_E^p |
+|---|---|---|---|---|---|
+| 92.97 (ħ_q M_p) | 0.2723 | 0.0999 | 0.3424 | 0.7145 | 0.84528 |
+| 94.50 (GT) | 0.2723 | 0.0979 | 0.3314 | 0.7016 | 0.83758 |
+| 92.07 (CAL-3) | 0.2723 | 0.1010 | 0.3491 | 0.7224 | 0.84992 |
+
+CREMA r² = 0.70706 fm². At the calibrated f_π the excess is +0.0153 fm² (2.2 % of r²).
+
+**Literature (now ingested: library/arxiv-nucl-th-9706019v2, Lu–Thomas–Williams 1998; library/arxiv-nucl-th-0501044v2, Matevosyan–Miller–Thomas 2005).**
+- The standard cloudy bag gets the proton radius from bag + pion cloud only. Lu–Thomas–Williams name vector mesons as missing physics; they do not add them. Our route adds a full KSRF VMD term on top. That term is 48 % of r² and the largest single term.
+- The cloud already contains the ππ P-wave continuum whose resonance is the ρ, so a full 6/m_ρ² term on top risks double counting. That is a known issue in hybrid chiral models, a statement from the literature that I have not yet traced to a page.
+- Lu–Thomas–Williams: the centre-of-mass (Peierls–Yoccoz) projection reduces the rms radius. Our bag core is the static one, with no centre-of-mass correction.
+
+**Sizes against the 0.0153 fm² excess.**
+- The independent-quark centre-of-mass estimate (bag × 2/3) is −0.091 fm², 6× too large; it would give r_E = 0.795 fm (−5.5 %).
+- Physical m_ρ = 775 MeV in place of KSRF 818 MeV makes the VMD term +0.040 fm², the wrong sign.
+- Removing VMD gives r_E = 0.61 fm.
+
+**Reading, scope (a).** No single literature correction is the +1.1 %. Each structural choice on the route (VMD on or off, which m_ρ, centre-of-mass projection) moves r² by 0.04 to 0.35 fm², 3 to 23 times the excess. The route's structural uncertainty is therefore several percent in r_E, about 100 times CREMA's 0.05 %. The μH row cannot be scored at the 2.3 μeV level on this route; agreement at the midpoint is a cancellation among those choices. This is not a refutation of any term, only of using the route at μH precision.
+
+**Next honest step (not started).** Derive the ρ/ππ split, so that the VMD term and the cloud do not double count, and the centre-of-mass projection, from the model's own premises. Preregister the result before running.
