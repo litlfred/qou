@@ -1,5 +1,6 @@
 import QOU.MassTheory.MTower.NucleonColourTowerRecurrence
 import HeckeTemperleyLieb.OcneanuTraceThreeStrand
+import QOU.MassTheory.MTower.NucleonColouredJones
 
 /-!
 # `prop:mtower-nucleon-colour-recurrence-and-jtp` — bundled statement
@@ -19,7 +20,15 @@ together, over any commutative ring `R` and unit `q`, from the lemmas of
 
 `nucleon_colour_one_from_ocneanu_trace` (2026-12-26) states item (3): the five colour-one polynomials are
 the rank-2 Ocneanu–Turaev trace of the lift words, computed in `H₃` by the normal-form lemmas of
-`HeckeTemperleyLieb.OcneanuTraceThreeStrand`. `nucleon_colour_tower_statement` bundles items (1)–(3).
+`HeckeTemperleyLieb.OcneanuTraceThreeStrand`.
+
+`nucleon_colour_k_extreme_degrees` (2026-12-27, bean `qou-faxu` item 2) defines nothing new here: it
+reads the colour-`k` coloured Jones polynomials `colouredJones3 k w` of
+`QOU.MassTheory.MTower.NucleonColouredJones` (the `U_q(sl₂)` `R`-matrix quantum trace of the closure)
+and states that the extreme-degree laws `pnMinDeg`, `pMaxDeg`, `nMaxDeg` of item (2) hold for the
+colours `1 ≤ k ≤ 2`; `colouredJones_one_eq_ocneanu_trace` checks at colour one that this
+`R`-matrix definition agrees with the Ocneanu trace of item (3). For `k ≥ 3` the laws stay a
+hypothesis. `nucleon_colour_tower_statement` bundles items (1)–(3) and these two facts.
 
 No `sorry`, no axiom beyond the standard three.
 -/
@@ -267,15 +276,91 @@ theorem nucleon_colour_one_from_ocneanu_trace {q qi : R} (hqi : q * qi = 1) :
 
 end ColourOneFromOcneanuTrace
 
+section ColourKDegreeLaws
+
+open QOU.MassTheory.MTower.NucleonColouredJones
+
+/-- **The `R`-matrix colour-one polynomials are the cleared colour-one polynomials.** The quantum
+trace `colouredJones3 1 w` of each lift word, multiplied by `q^{18}`, is `clearedJ1Word_w q`. -/
+theorem colouredJones_one_cleared {R : Type*} [CommRing R] (q : R) :
+    (colouredJones3 1 liftWordA).evalCleared q 18 = clearedJ1WordA q ∧
+    (colouredJones3 1 liftWordB).evalCleared q 18 = clearedJ1WordB q ∧
+    (colouredJones3 1 liftWordC).evalCleared q 18 = clearedJ1WordC q ∧
+    (colouredJones3 1 liftWordD).evalCleared q 18 = clearedJ1WordD q ∧
+    (colouredJones3 1 liftWordF).evalCleared q 18 = clearedJ1WordF q := by
+  have hA : colouredJones3 1 liftWordA =
+      ⟨-18, [-1, 0, 2, 0, -1, 0, 1, 0, 0, 0, 0, 0, 2, 0, -1, 0, 2]⟩ := by decide +kernel
+  have hB : colouredJones3 1 liftWordB =
+      ⟨-18, [-1, 0, 3, 0, -4, 0, 5, 0, -4, 0, 3, 0, 1, 0, -2, 0, 5, 0, -4, 0, 4, 0, -3, 0, 1]⟩ := by
+    decide +kernel
+  have hC : colouredJones3 1 liftWordC =
+      ⟨-14, [-1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]⟩ := by decide +kernel
+  have hD : colouredJones3 1 liftWordD =
+      ⟨-12, [-1, 0, 2, 0, -2, 0, 3, 0, 0, 0, 1, 0, 2, 0, -2, 0, 2, 0, -2, 0, 1]⟩ := by
+    decide +kernel
+  have hF : colouredJones3 1 liftWordF =
+      ⟨-8, [-1, 0, 1, 0, 0, 0, 2, 0, 1, 0, 1, 0, 1, 0, -1, 0, 0, 0, -1, 0, 1]⟩ := by
+    decide +kernel
+  rw [hA, hB, hC, hD, hF]
+  simp only [ZLaurent.evalCleared, ZLaurent.clearAux, clearedJ1WordA, clearedJ1WordB,
+    clearedJ1WordC, clearedJ1WordD, clearedJ1WordF]
+  norm_num
+  simp only [show Int.toNat 4 = 4 from rfl, show Int.toNat 6 = 6 from rfl,
+    show Int.toNat 10 = 10 from rfl]
+  refine ⟨by ring, by ring, by ring, by ring, by ring⟩
+
+/-- **The `R`-matrix definition agrees with the Ocneanu trace at colour one.** With `q qi = 1`, the
+quantum trace `colouredJones3 1 w` evaluated at `q` and multiplied by `q^{18}` equals
+`q^{15 - 2e(w)} τ₂(w)`, `τ₂` the rank-2 Ocneanu–Turaev trace of item (3). -/
+theorem colouredJones_one_eq_ocneanu_trace {R : Type*} [CommRing R] {q qi : R}
+    (hqi : q * qi = 1) :
+    (colouredJones3 1 liftWordA).eval q qi * q ^ 18 =
+      ocneanuRankTrace R hqi 2 2 (closureWordA R q qi) * q ^ 5 ∧
+    (colouredJones3 1 liftWordB).eval q qi * q ^ 18 =
+      ocneanuRankTrace R hqi 2 2 (closureWordB R q qi) * q ^ 9 ∧
+    (colouredJones3 1 liftWordC).eval q qi * q ^ 18 =
+      ocneanuRankTrace R hqi 2 2 (closureWordC R q qi) * q ^ 9 ∧
+    (colouredJones3 1 liftWordD).eval q qi * q ^ 18 =
+      ocneanuRankTrace R hqi 2 2 (closureWordD R q qi) * q ^ 13 ∧
+    (colouredJones3 1 liftWordF).eval q qi * q ^ 18 =
+      ocneanuRankTrace R hqi 2 2 (closureWordF R q qi) * q ^ 17 := by
+  obtain ⟨cA, cB, cC, cD, cF⟩ := colouredJones_one_cleared q
+  obtain ⟨tA, tB, tC, tD, tF, -⟩ := nucleon_colour_one_from_ocneanu_trace R hqi
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [ZLaurent.eval_mul_pow hqi 18 _ (by decide +kernel), cA, tA]
+  · rw [ZLaurent.eval_mul_pow hqi 18 _ (by decide +kernel), cB, tB]
+  · rw [ZLaurent.eval_mul_pow hqi 18 _ (by decide +kernel), cC, tC]
+  · rw [ZLaurent.eval_mul_pow hqi 18 _ (by decide +kernel), cD, tD]
+  · rw [ZLaurent.eval_mul_pow hqi 18 _ (by decide +kernel), cF, tF]
+
+/-- **The extreme-degree laws of item (2) for the colours `1 ≤ k ≤ 2`.** For the `R`-matrix
+coloured Jones polynomials `4 J_k(p)` and `4 J_k(n)` of the lift words: the lowest term of both
+is in degree `pnMinDeg k = -7k² - 11k` (coefficients `2(-1)^k` and `(-1)^k`), and the highest
+terms are `q^{pMaxDeg k}` and `q^{nMaxDeg k}`. -/
+theorem nucleon_colour_k_extreme_degrees (k : ℕ) (h1 : 1 ≤ k) (h2 : k ≤ 2) :
+    (fourJonesProton k).IsLowestTerm (pnMinDeg k) (2 * (-1) ^ k) ∧
+    (fourJonesProton k).IsHighestTerm (pMaxDeg k) 1 ∧
+    (fourJonesNeutron k).IsLowestTerm (pnMinDeg k) ((-1) ^ k) ∧
+    (fourJonesNeutron k).IsHighestTerm (nMaxDeg k) 1 :=
+  nucleon_extreme_degrees_le_two k h1 h2
+
+end ColourKDegreeLaws
+
 
 /-- **`prop:mtower-nucleon-colour-recurrence-and-jtp`, complete statement** (resolving declaration):
 items (1) and (2) (`nucleon_colour_recurrence_items`, at every unit `q` of every commutative ring) and
 item (3), the colour-one polynomials as Ocneanu traces of the closures
-(`nucleon_colour_one_from_ocneanu_trace`, at every `q, qi` with `q qi = 1`). Item (2) is conditional on
-the extreme-degree laws `pMaxDeg`, `nMaxDeg`, `pnMinDeg`, which are not proved here. -/
+(`nucleon_colour_one_from_ocneanu_trace`, at every `q, qi` with `q qi = 1`); the agreement of the
+`R`-matrix coloured Jones polynomials with that trace at colour one
+(`colouredJones_one_eq_ocneanu_trace`); and the extreme-degree laws `pMaxDeg`, `nMaxDeg`, `pnMinDeg`
+for the colours `1 ≤ k ≤ 2` (`nucleon_colour_k_extreme_degrees`). For `k ≥ 3` item (2) remains
+conditional on those laws. -/
 theorem nucleon_colour_tower_statement {R : Type*} [CommRing R] (q : Rˣ) :
     type_of% (nucleon_colour_recurrence_items q) ∧
-    type_of% (nucleon_colour_one_from_ocneanu_trace R (Units.mul_inv q)) :=
-  ⟨nucleon_colour_recurrence_items q, nucleon_colour_one_from_ocneanu_trace R (Units.mul_inv q)⟩
+    type_of% (nucleon_colour_one_from_ocneanu_trace R (Units.mul_inv q)) ∧
+    type_of% (colouredJones_one_eq_ocneanu_trace (Units.mul_inv q)) ∧
+    (∀ k : ℕ, type_of% (nucleon_colour_k_extreme_degrees k)) :=
+  ⟨nucleon_colour_recurrence_items q, nucleon_colour_one_from_ocneanu_trace R (Units.mul_inv q),
+    colouredJones_one_eq_ocneanu_trace (Units.mul_inv q), nucleon_colour_k_extreme_degrees⟩
 
 end QOU.MassTheory.MTower.NucleonColourTowerRecurrence
