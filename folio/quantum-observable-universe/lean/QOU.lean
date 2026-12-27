@@ -3676,7 +3676,9 @@ import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
+import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
+import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.StarPlaquetteField
