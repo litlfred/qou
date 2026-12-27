@@ -25,11 +25,8 @@
   "title": "Proof that the writhe-normalised Markov trace is unchanged by the Markov moves",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance",
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
-  ],
-  "cites": [
-    "references/markov1936",
-    "references/birman1974"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "text": "writhe-normalised-markov-invariance-proof.md",
   "provenance": "authored"
@@ -78,7 +75,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><em>Conjugation.</em> The trace is cyclic, <code class="language-math math-inline">\mathrm{tr}_M(XY) = \mathrm{tr}_M(YX)</code>, so <code class="language-math math-inline">\mathrm{tr}_M(uXu^{-1}) = \mathrm{tr}_M(Xu^{-1}u) = \mathrm{tr}_M(X)</code>. Conjugation by any unit <code class="language-math math-inline">u</code>, in particular by the image of a braid on the same strands, changes neither <code class="language-math math-inline">m</code> nor <code class="language-math math-inline">e</code>, so the factor is unchanged.</p>
 <p><em>Positive stabilisation.</em> For <code class="language-math math-inline">X \in H_m</code> the Markov rule gives <code class="language-math math-inline">\mathrm{tr}_M(X\sigma_m) = z\,\mathrm{tr}_M(X)</code>. The new element sits on one more strand with one more positive crossing, so the factor becomes <code class="language-math math-inline">a^{-(m+1)}b^{-(e+1)} = a^{-m}b^{-e}\,(ab)^{-1} = a^{-m}b^{-e}\,z^{-1}</code>, which cancels the <code class="language-math math-inline">z</code>.</p>
 <p><em>Negative stabilisation.</em> The quadratic relation gives <code class="language-math math-inline">\sigma_m^{-1} = \sigma_m - h</code>, so <code class="language-math math-inline">\mathrm{tr}_M(X\sigma_m^{-1}) = z\,\mathrm{tr}_M(X) - h\,\mathrm{tr}_M(X) = z_-\,\mathrm{tr}_M(X)</code>. Now the crossing is negative, and the factor becomes <code class="language-math math-inline">a^{-(m+1)}b^{-(e-1)} = a^{-m}b^{-e}\,(b^{-1}a)^{-1} = a^{-m}b^{-e}\,z_-^{-1}</code>, which cancels the <code class="language-math math-inline">z_-</code>.</p>
-<p><em>Isotopy invariance.</em> Markov's theorem <span class="cite" data-keys="markov1936">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/markov1936/">Markov 1936</a>]</span> (with a detailed proof in <span class="cite" data-keys="birman1974">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>, Thm. 2.3]</span>) says that two braids have isotopic closures exactly when a finite sequence of conjugations, stabilisations and their inverses joins them. Each move keeps <code class="language-math math-inline">\widehat{\mathrm{tr}}</code>, so isotopic closures give equal values. <code class="language-math math-inline">\square</code></p>
+<p><em>Isotopy invariance.</em> <a href="../../../../../en/quantum-observable-universe/#prop:markov-theorem">Markov's theorem</a> says that two braids have isotopic closures exactly when a finite sequence of conjugations, stabilisations and their inverses joins them. Each move keeps <code class="language-math math-inline">\widehat{\mathrm{tr}}</code>, so isotopic closures give equal values. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -89,8 +86,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>prf:writhe-normalised-markov-invariance</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that the writhe-normalised Markov trace is unchanged by the Markov moves</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/markov1936</li><li>references/birman1974</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li></ul></dd>
 <dt>text</dt><dd>writhe-normalised-markov-invariance-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
