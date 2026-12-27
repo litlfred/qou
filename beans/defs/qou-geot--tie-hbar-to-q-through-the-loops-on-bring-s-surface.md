@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:30:00Z
+updated_at: 2026-12-27T05:35:00Z
 parent: qou-geoc
 ---
 
@@ -66,3 +66,11 @@ Source: `/mnt/project-files/hbar-q-loops-2026-12-27/pressure-network.md`, with `
 - Reader's note (thread "Nail down Bring's geometric connections"): those doublets are the sections of the two rulings, O(1,0) and O(0,1) on Bring. Each has degree 3, but neither is a spin structure, since the two are different and only their product is K.
 
 Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/circle-match.md`, with `ReebMatch.lean` there.
+
+## The quantum quadric route, 2026-12-27
+
+**Failed for real q ≠ 1.** With V and V′ as strands the ring is the quantum 2×2 matrices of determinant zero, where a normal Bring cubic is already excluded (qou-geod). In the axis of a 5-cycle, the two-sided ideal of the cubic contains each of its four monomials times powers of a generator (Lean, `piece_mem_of_isUnit`). The quotient has constant dimension 8 from degree 6 on, at the four values of q computed, where Bring's own ring grows by 6 a degree. So it is a finite set of points, not a curve. The same holds with 1/q on the second strand.
+
+The by-hand steps for q = 1 in `circle-match.md` (§2 and §4) have had their second reading, with no error found.
+
+Source: `/mnt/project-files/hbar-q-loops-2026-12-27/quantum-quadric.md`, with `quantum_quadric.py` and `QuantumQuadric.lean`.
