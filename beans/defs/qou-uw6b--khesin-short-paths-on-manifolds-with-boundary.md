@@ -40,3 +40,17 @@ The slice beans this thread could still act on are drained:
 - y48h is a standing triage bean.
 
 This thread now starts here, from the ingredients that `short_limit` calls directly.
+
+## 2026-12-27 measured cone (thread "Drain stability beans, slice 5 of 5")
+`ShortPathsClosed` imports 979 modules. 930 of them are KhesinClosed files, and 138 of those state `interior (range I)`. The list covers every layer: charts, cones, legs, gauge, Link and Link.unique, the random polygon and leg arguments, traces, and the finite measure.
+
+The route I propose is not yet checked in Lean:
+1. ∂M is ν-null.
+2. ∂M is invariant under the flow, because a flow defined for all times forces ξ to be tangent to ∂M.
+3. So almost every pair of orbits stays in the interior, and that suffices for the L¹ statement.
+
+The obstacle: the interior is an open manifold without boundary, but it is NOT compact. The closed proof uses compactness for uniform bounds: the gauge length, the kernel cover, the finite measure, and the bounded paths. Two ways forward:
+- (a) Redo those bounds for a compact manifold with boundary, using half-space charts.
+- (b) Exhaust the interior by compact sets and control what is lost near ∂M.
+
+Either is a long arc, comparable in size to the closed proof.
