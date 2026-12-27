@@ -703,6 +703,22 @@
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Read block in full; no non-speakable noun-chain syntax present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3598277e9fc2",
+          "ts": "6e25454feecb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59596cc2d5275b59fa5a9f16ced7477fff19a2d",
+        "evidence": "Isotypic step read against biproductUnits, postComp, homBasis, MatrixUnits.powEquiv and dvd_rankAtStalk; same argument in the same order."
+      }
     ]
   }
 }
