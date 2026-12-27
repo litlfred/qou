@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fibre-functor-cube-no-singlet"
   ],
-  "leanRef": "qou:QOU.Eightfold.FibreFunctorDimension.dimSeq_succ_ge_n",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.rank_summand",
   "text": "fibre-functor-cube-no-singlet-proof.md",
   "provenance": "authored"
 }

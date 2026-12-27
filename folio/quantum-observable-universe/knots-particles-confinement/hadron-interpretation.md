@@ -2,7 +2,7 @@ Arbitrary knot composites are not stable. Only composites whose $R$-matrix braid
 
 The integer $n$ counts the constituent knots and defines the *valence*. A valence of $3$ yields a **baryon**; a valence of $2$ yields a **:refterm[meson]{#categorical-meson}**.
 
-This definition remains abstract. The Euler characteristic $\chi(A)$ in the Descartes universe dictates the specific torus knots serving as generators.
+The definition is abstract. The Euler characteristic $\chi(A)$ in the Descartes universe dictates the specific torus knots serving as generators.
 
 **Stability as binding.** A :refterm[crossing-stable]{#crossing-stable-hadron} [hadron](#def:hadron) is a composite of fundamental knots whose :refterm[crossing energy]{#crossing-energy} is strictly negative, so topological binding dominates repulsion.
 

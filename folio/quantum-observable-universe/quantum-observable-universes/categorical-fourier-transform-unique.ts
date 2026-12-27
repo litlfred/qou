@@ -6,7 +6,7 @@ export default conjecture({
   uses: [
     "conj:categorical-fourier-exists",
     "conj:categorical-laplace-unique",
-    "conj:categorical-laplace-monoidal",
+    "prop:categorical-laplace-dual",
   ],
   tracking: ["qou-wmcj"],
   tags: ["uniqueness", "fourier", "conditional"],

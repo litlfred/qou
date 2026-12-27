@@ -35,5 +35,11 @@ export default proposition({
       body:
         "Wording updated on the owner's card 'Merge PRs 13013, 13069 and 13126, and update the volume wording?', choice 'Merge all three, update wording' (2026-12-07T21:42:34Z, milestone qou-rtxm). The named fundamental-domain class is now derived from the one shared hypothesis `QOU.Archimedean.IdealPoincare.IdealPoincarePolyhedron` (Poincaré's polyhedron theorem, ideal form; no instance; lean/QOU/Transcendental/MassTheory/IdealPoincarePolyhedron.lean). Lean: `QOU.Archimedean.KnotComplementPoincare.figureEightFundamentalDomain_of_poincare` (instance) and `quotientVolume_figureEight_of_poincare` (lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/FigureEightVolume.lean). Proved without hypothesis: the triangulation in Riley's coordinates (`QOU.Core.RileyIdealTriangulations`), face pairings as words in X, Y with edge holonomies 1 and pairing group equal to Riley's image (`QOU.Core.RileyPoincareWords`, `pairGroup₄₁`), and the angle, edge, cusp and consistency conditions `D41_conditions`. Cited, not formalised: Poincaré's polyhedron theorem (Ratcliffe §11.2), Riley's faithfulness theorem, Thurston's hyperbolisation, Mostow rigidity.",
     },
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "The earlier notes that call Poincaré's polyhedron theorem a hypothesis are out of date: `QOU.Archimedean.IdealPoincareGlobalStep.idealPoincarePolyhedron` proves it for every placed gluing of ideal tetrahedra that satisfies the edge and cusp conditions. The volumes therefore hold with no hypothesis: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` (standard three axioms). Still cited: the identification of the quotient with the knot complement.",
+    },
   ],
 });

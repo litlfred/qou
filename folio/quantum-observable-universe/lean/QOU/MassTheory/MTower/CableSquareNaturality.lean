@@ -1,5 +1,6 @@
 import QOU.MassTheory.MTower.CableStabilisationWeightGeneral
 import QOU.MassTheory.MTower.CableSymmetriserEq
+import MathlibExt.QStep
 
 /-!
 # Square naturality, symmetriser lift, the scalar of `S * S`, and the word link (every `k`)
@@ -39,6 +40,8 @@ division, no measured value.  Follows `CableStabilisationWeightGeneral.lean` (th
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.CableStabilisation
+
+open QStep (qIntSym)
 
 open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.HeckeSandwichReduces
   QOU.MassTheory.MTower.CableSymmetriser QOU.MathlibExt.DisjointBlockTrace Finset
@@ -227,22 +230,22 @@ theorem sym_mul_self_scalar [BraidedTower T] (q h : R)
 
 /-- `Σ_{j ≤ n} q^(2j) = q^n [n+1]` (balanced `q`-integer, `q qi = 1`). -/
 theorem sigmaQ_eq_qint (q qi : R) (hqq : q * qi = 1) :
-    ∀ n, sigmaQ q n = q ^ n * qint q qi (n + 1) := by
+    ∀ n, sigmaQ q n = q ^ n * qIntSym q qi (n + 1) := by
   intro n
   induction n with
-  | zero => simp [sigmaQ, qint]
+  | zero => simp [sigmaQ, qIntSym]
   | succ n ih =>
     have e : sigmaQ q (n + 1) = sigmaQ q n + q ^ (2 * (n + 1)) := by
       unfold sigmaQ; rw [sum_range_succ _ (n + 1)]
     rw [e, ih, qint_succ q qi (n + 1)]
-    have : q ^ (n + 1) * (q ^ (n + 1) + qi * qint q qi (n + 1))
-        = q ^ (2 * (n + 1)) + q ^ n * (q * qi) * qint q qi (n + 1) := by ring
+    have : q ^ (n + 1) * (q ^ (n + 1) + qi * qIntSym q qi (n + 1))
+        = q ^ (2 * (n + 1)) + q ^ n * (q * qi) * qIntSym q qi (n + 1) := by ring
     rw [this, hqq]; ring
 
 /-- `symScalar q n = q^C(n+1,2) · Π_{i<n} [i+2]`: for `k = n + 1` strands,
 `q^{k(k-1)/2} [k]!` in balanced integers. -/
 theorem symScalar_eq_qint (q qi : R) (hqq : q * qi = 1) :
-    ∀ n, symScalar q n = q ^ ((n + 1).choose 2) * ∏ i ∈ range n, qint q qi (i + 2) := by
+    ∀ n, symScalar q n = q ^ ((n + 1).choose 2) * ∏ i ∈ range n, qIntSym q qi (i + 2) := by
   intro n
   induction n with
   | zero => simp [symScalar]

@@ -24,7 +24,7 @@ arrangement: a :refterm[monoidal category]{#monoidal-category}. The
 things are its *objects*, the processes are its *morphisms*, putting
 processes one after the other is *composition*, putting them side by
 side is the *monoidal product*, and the sliding rule comes built in.
-Category theory is, quite literally, the mathematics of processes.
+Category theory is the mathematics of processes.
 
 Now picture each thing as a string stretched out along the direction of
 time. A particle is a strand; two particles side by side are two
@@ -145,7 +145,7 @@ no probabilities. In particular, no ontological assumption can or should
 be made about the ultimate nature of reality or of the aether itself,
 whether continuous, discrete, or finite. In *Physics and Philosophy* \cite{heisenberg1958}, Heisenberg stated the
 boundary plainly:
-"What we observe is not nature itself, but nature exposed to our method of questioning."
+"What one observes is not nature itself, but nature exposed to our method of questioning."
 To get numbers, the categorical universe and its aether must be written
 down, the way a lab notebook turns an experiment into a table. This
 paper calls that observational interface **transcription**: a *functor*,

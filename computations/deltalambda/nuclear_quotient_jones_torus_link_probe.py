@@ -40,6 +40,7 @@ import platform
 import subprocess
 
 import sympy as sp
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -170,7 +171,7 @@ def main() -> int:
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(_HERE, "nuclear-quotient-jones-torus-link.witness.json")
     with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+        json.dump(witness, f, indent=2, default=_mpf_strict_json_default)
     print("witness ->", out)
     return 0 if all_ok else 1
 

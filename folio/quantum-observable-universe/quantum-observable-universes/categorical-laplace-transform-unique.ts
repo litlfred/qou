@@ -6,8 +6,8 @@ export default conjecture({
   uses: [
     "prop:categorical-laplace-exists",
     "prop:q-exponential-unique",
-    "conj:categorical-laplace-monoidal",
-    "def:frobenius-pairing",
+    "prop:categorical-laplace-dual",
+    "prop:categorical-laplace-obstruction",
   ],
   tracking: ["qou-gm4q"],
   tags: ["uniqueness", "laplace", "conditional"],

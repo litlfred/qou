@@ -57,7 +57,7 @@ theorem setIntegral_div_of_poles {Γ : Subgroup SL2C} [Countable Γ] {D : Set (F
   have hAN : ∀ p : t, closedBall (q p) (3 * r p / 4) ⊆ ball (q p) (r p) := fun p => closedBall_subset_ball (by linarith [hrp p])
   have hNU : ∀ p : t, ball (q p) (r p) ⊆ upperHalfSpace := fun p => hqU p (hKU (htK p p.2))
   have hdis' : ∀ p : t, ∀ γ : Γ, ∀ x ∈ ball (q p) (r p), γ • x ∈ ball (q p) (r p) → γ = 1 := fun p => hdis p (hKU (htK p p.2))
-  choose F hF hFΓ hF0 hFe hFA using fun p : t => exists_invariant_extension h (isCompact_closedBall (q p) (3 * r p / 4)) (hAN p) isOpen_ball
+  choose F hF hFΓ hF0 hFe hFA using fun p : t => exists_invariant_extension (m := 1) h (isCompact_closedBall (q p) (3 * r p / 4)) (hAN p) isOpen_ball
     (hNU p) (hdis' p) (f := b p) (b p).contDiff
     (fun x hx => by
       have : x ∈ support (b p) := hx

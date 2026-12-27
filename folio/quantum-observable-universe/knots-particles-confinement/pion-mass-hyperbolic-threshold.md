@@ -1,4 +1,4 @@
-The scale-independence proof attributes the missing pion scale to the :refterm[meson]{#categorical-meson}'s binding topology: the Hopf link complement is $T^2 \times I$, Seifert-fibred rather than hyperbolic, so $\mathrm{Vol} = 0$ and there is no geometric invariant to set $m_\pi$ from $(m_\mathfrak{e}, q_0)$. That is correct, but it reads as a fact about one link. It is a fact about where the pion sits in a ladder, and stating it that way explains the calibration structure rather than merely reporting it.
+The [scale-independence proposition](#prop:meson-scale-independence) attributes the missing pion scale to the :refterm[meson]{#categorical-meson}'s binding topology: the Hopf link complement is $T^2 \times I$, Seifert-fibred rather than hyperbolic, so $\mathrm{Vol} = 0$ and there is no geometric invariant to set $m_\pi$ from $(m_\mathfrak{e}, q_0)$. That is correct, but it reads as a fact about one link. It is a fact about where the pion sits relative to a ladder, and stating it that way explains the calibration structure rather than merely reporting it.
 
 **The ladder.** The [particle catalogue](#particle-knot-catalogue) assigns the same braid word to three particles at successive powers:
 
@@ -8,7 +8,7 @@ The scale-independence proof attributes the missing pion scale to the :refterm[m
 | $2$ | figure-eight $4_1$ | hyperbolic | hyperbolic | $\approx 2.0299$ |
 | $3$ | Borromean rings $L6a4$ | hyperbolic | hyperbolic | $\approx 7.328 = 8G$ |
 
-The pion is not on this ladder. Its word is the Hopf class $\sigma_1^{\pm 2}$ ([meson](#def:categorical-meson)), the $n = 2$ member of the torus family $\sigma_1^n$, whose closures $T(2,n)$ are all torus knots or links.
+The pion is not on this ladder. Its mass word is the Hopf class $\sigma_1^{\pm 2}$ ([meson](#def:categorical-meson)), the $n = 2$ member of the torus family $\sigma_1^n$, whose closures $T(2,n)$ are all torus knots or links.
 
 **Hyperbolic volume switches on at $n = 2$ of the ladder, and never on the torus family.** The operator basis states the rule directly: torus knots and links carry zero hyperbolic volume, and hyperbolic knots carry positive volume, which translates to mass via $\mathrm{Vol}(K)/\hbar_q^2$. The pion has no volume-derived mass because its word lies in the torus family, where the volume is zero at every rung.
 

@@ -18,6 +18,6 @@ $\operatorname{tr} \rho(ab) = 2 - \omega$, which is not real. Isomorphic represe
 traces, and $\operatorname{tr} \bar\rho(ab) = 2 - \bar\omega \neq 2 - \omega$, so
 $\bar\rho \not\cong \rho$. The traces generate $\mathbb{Q}(\sqrt{-3})$.
 
-Complex conjugation is also a different operation from taking duals: for $\mathrm{SL}(2,
-\mathbb{C})$ every representation is already self-dual, whatever the knot, so amphichirality adds
-nothing to the self-duality used in [the holonomy proposition](#prop:knot-holonomy-self-dual-routes).
+Complex conjugation is also a different operation from taking duals: every representation
+in $\mathrm{SL}(2, \mathbb{C})$ is already self-dual, whatever the knot, so amphichirality adds
+nothing to [the holonomy proposition](#prop:knot-holonomy-self-dual-routes).

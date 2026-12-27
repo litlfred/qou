@@ -12,7 +12,7 @@
   ],
   "label": "rem:gluon-stabiliser-ledger",
   "kind": "remark",
-  "title": "The gluon ledger: what step 4 enumerates, and why the trefoil loses",
+  "title": "The stabiliser ledger: what step 4 enumerates, and why the trefoil loses",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
     "papers/quantum-observable-universe/blocks/rem-confinement-layer-operator-selection",

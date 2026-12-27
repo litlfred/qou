@@ -42,7 +42,7 @@ The torus knot/link family $T(2,n)$ on the Bring's surface splits into two paral
 - **Odd $n$:** Knots (1 component) yield fermions (matter).
 - **Even $n$:** Links (2 components) yield bosons (force carriers).
 
-The gluon is $T(2,2)$, the Hopf link, not $T(2,7)$. The Hopf link has two components that mediate the color interaction between two of the three Borromean unknots. There are $\binom{3}{2} = 3$ such pairs, yielding eight gluons from the $\mathrm{SU}(3)$ color algebra acting on the three Borromean components.
+The first even case is $T(2,2)$, the Hopf link. It links two of the three Borromean unknots, and there are $\binom{3}{2} = 3$ such pairs. The [gluon](#def:gluon) is not a member of this family: it is not a braid word.
 
 **Consistency with the Skein mass relation.**
 

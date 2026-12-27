@@ -78,8 +78,9 @@ theorem qIntU_succ_succ_sub (q : Rˣ) (N : ℕ) :
 theorem qIntU_two_mul_succ (q : Rˣ) (N : ℕ) :
     qIntU q (2 * N + 2) =
       qIntU q (N + 1) * ((q : R) ^ (N + 1) + ((q⁻¹ : Rˣ) : R) ^ (N + 1)) := by
-  unfold qIntU
-  rw [show 2 * N + 2 = (N + 1) + (N + 1) by omega, sum_range_add, mul_add, sum_mul, sum_mul]
+  unfold qIntU QStep.qIntSym
+  rw [show 2 * N + 2 = (N + 1) + (N + 1) by omega, add_comm ((q : R) ^ (N + 1)), sum_range_add,
+    mul_add, sum_mul, sum_mul]
   congr 1
   · refine sum_congr rfl fun j hj => ?_
     have hj : j < N + 1 := mem_range.mp hj

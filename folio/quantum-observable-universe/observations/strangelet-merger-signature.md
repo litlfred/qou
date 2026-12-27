@@ -18,7 +18,7 @@ $$
   \delta E_{\mathrm{conv}}^{\mathrm{phys}}
    \approx 
   \frac{168}{749} \times 938
-   \approx  210  \mathrm{MeVperbaryon}.
+   \approx  210  \text{MeV per baryon}.
 $$
 
 **Energy budget.**

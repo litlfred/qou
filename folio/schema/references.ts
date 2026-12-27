@@ -473,6 +473,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Suslin 1991 ───────────────────────────────────────────────
   { id: "suslin1991" },
+  { id: "loday1976" },
 
   // ── Bloch 2000 ────────────────────────────────────────────────
   { id: "bloch2000" },
@@ -2889,6 +2890,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "machleidt2001" },
   { id: "kraemer-dissertation" },
   { id: "springer1976" },
+  { id: "garsia-procesi1992" },
+  { id: "deconcini-procesi1981" },
+  { id: "tanisaki1982" },
   { id: "xi2005" },
 
   // ═══════════════════════════════════════════════════════════════
@@ -3202,6 +3206,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pati2017" },
   { id: "rosso1988" },
   { id: "milnor1950" },
+  { id: "baader-blair-kjuchukova2021" },
   // 2026-11-18: owner uploads Batch A ingested into library/ (commit 521b87dca7, epic qou-s4ws).
   { id: "morton-2001-skein-murphy" },
   { id: "morton-lukac-2001" },
@@ -4497,6 +4502,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  { id: "morishita2002" },
+  { id: "cochran1985" },
+  { id: "hoste1984" },
+  { id: "murakami1986" },
   { id: "carpi-gaudio-giorgetti-hillier2023" },
   { id: "giorgetti-yuan-zhao2024" },
   { id: "bohr1913" },
@@ -4832,10 +4841,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ree1958" },
   { id: "atiyah1971" },
   { id: "johnson1980" },
+  // 2026-12-26: lattice power counting and Symanzik effective action, cited by thm:lattice-weight-cut.
+  { id: "giedt2007" },
+  { id: "weisz2010" },
   { id: "bloch-nordsieck1937" },
   { id: "glauber1951" },
   { id: "pusz-woronowicz1989" },
   { id: "bozejko-speicher1994" },
+  { id: "gross-nesme-vogts-werner2012" },
+  { id: "jones-lim2023" },
+  { id: "suarez-alvarez-vivas2015" },
+  { id: "przytycki1999" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

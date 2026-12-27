@@ -109,8 +109,8 @@ theorem geom_yekutieli_per_block_alignment {R : Type*} [CommRing R]
 and
 [`rem:baryon-period-ratio`](#rem:baryon-period-ratio)).**
 *The piecewise geometric invariant
-$\mathrm{Geom}(K)$
-([topological mass formula](#conj:topological-mass-formula))
+$\mathrm{Geom}(K)$,
+equal to the [vacuum volume scale](#def:vacuum-volume-scale) on hyperbolic knots,
 is the evaluation of the Yekutieli rigid dualizing complex
 $\omega_A^\bullet$ on the algebraic stratification of the braid
 $\beta$ with closure $K = \widehat\beta$ (per

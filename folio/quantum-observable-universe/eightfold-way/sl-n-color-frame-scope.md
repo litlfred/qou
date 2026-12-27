@@ -14,7 +14,7 @@ ratio is $1$, against the group-theoretic $|c_{\bar 3}/c_6| = 2$. In the
 $\mathrm{SU}(3)$ frame the log-exponents are $-\tfrac43$ and $\tfrac23$, so the
 ratio is $2$ with both signs correct.
 
-**What the factor $2$ was.** The identity
+**Where the factor $2$ comes from.** The identity
 $\log|\lambda_{\mathrm{S}}| + \log|\lambda_{\mathrm{A}}| = 0$ for the Hecke
 eigenvalues, i.e. $|\det \sigma_i| = 1$ on $V \otimes V$, is the statement that
 the $\mathfrak{u}_1$ summand of $\mathfrak{gl}_N = \mathfrak{sl}_N \oplus

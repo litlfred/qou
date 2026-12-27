@@ -1,6 +1,6 @@
 Interactive visualization of the knot structure for light atoms ($Z \leq 4$): hydrogen, helium, lithium, and beryllium.
 
-Rendering atoms as knots explicitly details their particle content and internal linkage. A composite knot diagram depicts the nuclear sub-link (protons, neutrons) joined to the electronic sub-link (electrons) via Hopf links:
+Drawing an atom as a knot shows its particles and how they link. A composite knot diagram depicts the nuclear sub-link (protons, neutrons) joined to the electronic sub-link (electrons) via Hopf links:
 
 - **Protons and neutrons**: the Borromean rings, the closure of $(\sigma_0\sigma_1^{-1})^3$, labelled by their strand weights ($uud$, $udd$).
 - **Electrons**: the word $\sigma_0\sigma_1\sigma_0$, whose closure is the Hopf link.

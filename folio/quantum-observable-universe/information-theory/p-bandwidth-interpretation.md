@@ -15,4 +15,4 @@ Polynomial-bandwidth extraction succeeds when $I(\mathrm{poly}(c))$ suffices to 
 
 In the sub-horizon regime, the Markov trace funnels the $3^c$ paths through the degree-$0$ bottleneck in polynomial time. The computation avoids any computational horizon; the answer remains accessible from a polynomial-depth subtree.
 
-In the super-horizon regime, the resolution tree retains irreducible exponential weight. The uncancelled paths carry independent information requiring full aggregation. Because the bandwidth $\mathfrak{B}(q)$ per Planck step is finite, this demands exponentially many steps. A computational horizon strictly separates the answer from the observer.
+In the super-horizon regime, the resolution tree retains irreducible exponential weight. The uncancelled paths carry independent information requiring full aggregation. Because the bandwidth $\mathfrak{B}(q)$ per Planck step is finite, this demands exponentially many steps. A computational horizon separates the answer from the observer.

@@ -108,9 +108,9 @@ period theory:
 
 1. **Inclusion $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$:**
    reduces to showing $\tau_{\mathrm{arch}}$ commutes with iterated
-   integration; for the categorical Laplace transform this is the
-   [monoidality conjecture](#conj:categorical-laplace-monoidal)
-   (with the [uniqueness conjecture](#conj:categorical-laplace-unique)).
+   integration; the product rule of the categorical Laplace
+   transform holds [on sequences of moments](#prop:categorical-laplace-dual),
+   but not on endomorphisms of finite rank.
 2. **Sharpness ($\mathcal{P}_n / \mathcal{P}_{n-1}$ non-trivial in
    image):** depth-2 case is the Bloch–Wigner regulator
    \cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.

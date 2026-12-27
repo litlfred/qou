@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:47:33.088921+00:00",
-  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
+  "computedAt": "2026-12-27T12:37:49.512063+00:00",
+  "commitSha": "79d098609ee46b9f824b0bd26a6e1498540dc2a2",
   "assertions": [
     {
       "name": "skein_quadratic_identity_two_q_sq_minus_hq_sq_eq_4",
@@ -62,7 +62,7 @@
     },
     {
       "name": "thomas_dirac_spin_orbit_improves_2542_binding_and_magic_slope",
-      "computed": "3.85275321000362",
+      "computed": "3.85275324042433",
       "expected": "0",
       "passed": true,
       "tolerance": "4.000000000",
@@ -70,10 +70,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 4,
   "computation": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
   "scriptFile": "spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py",
-  "scriptHash": "f3157d4ce60a",
+  "scriptHash": "2730bda67b53",
   "scriptCommitSha": "4c794e61c5a41edee6f37dc694c2daf99f89b985",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -82,15 +82,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -749,33 +749,33 @@
     "nuclide_2542_magic_shell_and_mirror_audit": {
       "n_nuclides_measured_A_ge_2": 2542,
       "a10_ar40_ti40_strong_asymmetry_check": {
-        "unmirrored_cap_rule_ar40_strong_MeV": "320.884090000000",
-        "unmirrored_cap_rule_ti40_strong_MeV": "289.856317000000",
-        "unmirrored_asymmetry_gap_MeV": "31.0277730000000",
+        "unmirrored_cap_rule_ar40_strong_MeV": "320.617872000000",
+        "unmirrored_cap_rule_ti40_strong_MeV": "289.632146000000",
+        "unmirrored_asymmetry_gap_MeV": "30.9857260000000",
         "a10_mirror_ar40_strong_MeV": "353.898337000000",
-        "a10_mirror_ti40_strong_MeV": "353.898338000000",
+        "a10_mirror_ti40_strong_MeV": "353.898336000000",
         "a10_mirror_asymmetry_gap_MeV": "1.00000000000000e-6"
       },
       "cohort_summary": {
         "unmirrored_capped_no_shell": {
-          "mean_abs_rel_pct": "23.7814403767361",
-          "median_abs_rel_pct": "24.7915965013988",
-          "magic_distance_slope_MeV_per_step": "-0.287548948068287"
+          "mean_abs_rel_pct": "23.8056829282906",
+          "median_abs_rel_pct": "24.7943857147938",
+          "magic_distance_slope_MeV_per_step": "-0.297230976617416"
         },
         "a10_mirror_contact_no_shell": {
-          "mean_abs_rel_pct": "5.68860690305273",
-          "median_abs_rel_pct": "5.08779517975851",
-          "magic_distance_slope_MeV_per_step": "-0.761679435588025"
+          "mean_abs_rel_pct": "5.68860690073573",
+          "median_abs_rel_pct": "5.08779507216432",
+          "magic_distance_slope_MeV_per_step": "-0.761679434435013"
         },
         "production_float64_folded_yukawa_shell": {
-          "mean_abs_rel_pct": "5.84332522467534",
-          "median_abs_rel_pct": "5.41479351778729",
-          "magic_distance_slope_MeV_per_step": "-0.460782647076001"
+          "mean_abs_rel_pct": "5.87621670920906",
+          "median_abs_rel_pct": "5.44821034277263",
+          "magic_distance_slope_MeV_per_step": "-0.468278056258268"
         },
         "a10_mirror_plus_85dps_thomas_dirac_spin_orbit": {
-          "mean_abs_rel_pct": "4.53309573250478",
-          "median_abs_rel_pct": "3.85275321000362",
-          "magic_distance_slope_MeV_per_step": "-0.503846489876260"
+          "mean_abs_rel_pct": "4.53309573042389",
+          "median_abs_rel_pct": "3.85275324042433",
+          "magic_distance_slope_MeV_per_step": "-0.503846488723248"
         },
         "reference_accuracy_md_frontier_slope_MeV_per_step": "-0.58"
       },
@@ -785,65 +785,65 @@
           "N": 8,
           "A": 16,
           "B_AME_MeV": "127.6193152000000000000000",
-          "B_pre_mirror_no_shell_MeV": "106.5266870000000000000000",
-          "err_pre_pct": "-16.5277710251",
-          "B_prod_fy_shell_MeV": "117.6854070000000000000000",
-          "err_prod_pct": "-7.78401622390",
+          "B_pre_mirror_no_shell_MeV": "106.5266868135635068437065",
+          "err_pre_pct": "-16.5277711711",
+          "B_prod_fy_shell_MeV": "117.5909298135635068437065",
+          "err_prod_pct": "-7.85804669984",
           "delta_B_thomas_dirac_SO_MeV": "0.0",
-          "B_thomas_dirac_SO_MeV": "106.5266870000000000000000",
-          "err_thomas_dirac_SO_pct": "-16.5277710251"
+          "B_thomas_dirac_SO_MeV": "106.5266868135635068437065",
+          "err_thomas_dirac_SO_pct": "-16.5277711711"
         },
         "40Ca": {
           "Z": 20,
           "N": 20,
           "A": 40,
           "B_AME_MeV": "342.0521840000000000000000",
-          "B_pre_mirror_no_shell_MeV": "305.2871940000000000000000",
-          "err_pre_pct": "-10.7483570402",
-          "B_prod_fy_shell_MeV": "315.8910650000000000000000",
-          "err_prod_pct": "-7.64828298831",
+          "B_pre_mirror_no_shell_MeV": "305.2871931709505722723091",
+          "err_pre_pct": "-10.7483572825",
+          "B_prod_fy_shell_MeV": "315.5116021709505722723091",
+          "err_prod_pct": "-7.75922010457",
           "delta_B_thomas_dirac_SO_MeV": "0.0",
-          "B_thomas_dirac_SO_MeV": "305.2871940000000000000000",
-          "err_thomas_dirac_SO_pct": "-10.7483570402"
+          "B_thomas_dirac_SO_MeV": "305.2871931709505722723091",
+          "err_thomas_dirac_SO_pct": "-10.7483572825"
         },
         "56Fe": {
           "Z": 26,
           "N": 30,
           "A": 56,
-          "B_AME_MeV": "492.2599527999999700000000",
-          "B_pre_mirror_no_shell_MeV": "437.6164960000000000000000",
-          "err_pre_pct": "-11.1005285905",
-          "B_prod_fy_shell_MeV": "433.1837010000000000000000",
-          "err_prod_pct": "-12.0010273970",
+          "B_AME_MeV": "492.2599528000000000000000",
+          "B_pre_mirror_no_shell_MeV": "437.6164962770799069984775",
+          "err_pre_pct": "-11.1005285342",
+          "B_prod_fy_shell_MeV": "433.1071332770799069984775",
+          "err_prod_pct": "-12.0165817240",
           "delta_B_thomas_dirac_SO_MeV": "9.981449299558793698991824",
-          "B_thomas_dirac_SO_MeV": "447.5979452995587936989918",
-          "err_thomas_dirac_SO_pct": "-9.07285007574"
+          "B_thomas_dirac_SO_MeV": "447.5979455766387006974693",
+          "err_thomas_dirac_SO_pct": "-9.07285001945"
         },
         "120Sn": {
           "Z": 50,
           "N": 70,
           "A": 120,
-          "B_AME_MeV": "1020.538559999999900000000",
-          "B_pre_mirror_no_shell_MeV": "955.7546620000000000000000",
-          "err_pre_pct": "-6.34801079932",
-          "B_prod_fy_shell_MeV": "957.5336240000000000000000",
-          "err_prod_pct": "-6.17369479895",
+          "B_AME_MeV": "1020.538560000000000000000",
+          "B_pre_mirror_no_shell_MeV": "955.7546629105820127061616",
+          "err_pre_pct": "-6.34801071009",
+          "B_prod_fy_shell_MeV": "957.4600709105820127061616",
+          "err_prod_pct": "-6.18090208070",
           "delta_B_thomas_dirac_SO_MeV": "9.074044817780721544538022",
-          "B_thomas_dirac_SO_MeV": "964.8287068177807215445380",
-          "err_thomas_dirac_SO_pct": "-5.45886802966"
+          "B_thomas_dirac_SO_MeV": "964.8287077283627342506996",
+          "err_thomas_dirac_SO_pct": "-5.45886794044"
         },
         "208Pb": {
           "Z": 82,
           "N": 126,
           "A": 208,
-          "B_AME_MeV": "1636.430224000000200000000",
-          "B_pre_mirror_no_shell_MeV": "1577.668959000000000000000",
-          "err_pre_pct": "-3.59082007520",
-          "B_prod_fy_shell_MeV": "1588.165065000000000000000",
-          "err_prod_pct": "-2.94941747544",
+          "B_AME_MeV": "1636.430224000000000000000",
+          "B_pre_mirror_no_shell_MeV": "1577.668958649745899823944",
+          "err_pre_pct": "-3.59082009660",
+          "B_prod_fy_shell_MeV": "1587.918336649745899823944",
+          "err_prod_pct": "-2.96449470553",
           "delta_B_thomas_dirac_SO_MeV": "32.66656134401059756033688",
-          "B_thomas_dirac_SO_MeV": "1610.335520344010597560337",
-          "err_thomas_dirac_SO_pct": "-1.59461144590"
+          "B_thomas_dirac_SO_MeV": "1610.335519993756497384281",
+          "err_thomas_dirac_SO_pct": "-1.59461146730"
         }
       }
     }

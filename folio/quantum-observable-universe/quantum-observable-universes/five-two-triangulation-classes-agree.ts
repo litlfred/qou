@@ -7,7 +7,7 @@ export default corollary({
     ref: "qou:QOU.Archimedean.FiveTwoTriangulationDifference.five_two_comparison_statement",
     validation: "not_checked",
   },
-  uses: ["prop:pre-archimedean-five-two-bloch-class"],
+  uses: ["prop:pre-archimedean-five-two-bloch-class", "prop:five-two-four-ideal-tetrahedra"],
   cites: ["suslin1991", "dupont-sah1982"],
   tags: ["bloch-group", "five-two-knot", "pre-archimedean", "five-term-relation"],
   authorNotes: [

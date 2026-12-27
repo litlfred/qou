@@ -11,7 +11,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "conj:topological-mass-formula",
+    "def:vacuum-volume-scale",
     "prop:yekutieli-lifting",
     "conj:hyperbolic-volume-transcendence",
   ],

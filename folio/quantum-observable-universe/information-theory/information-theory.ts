@@ -64,6 +64,8 @@ export default chapter({
       renamedFrom: ["sec:toffoli-automata-reeb-turing-universality"],
       blocks: [
         "toffoli-automata-reeb-turing-intro",
+        "toffoli-circuits-reversible-functions",
+        "toffoli-circuits-reversible-functions-proof",
         "q-game-of-life",
         "q-game-of-life-proof",
         "q-game-of-life-interpretation",
@@ -245,6 +247,7 @@ export default chapter({
         "qou-is-ccc",
         "qou-is-ccc-proof",
         "aeon-boundary-inheritance",
+        "aeon-boundary-inheritance-proof",
         "penrose-ccc",
         "penrose-ccc-table-data",
         "schwinger-measure-unit",
