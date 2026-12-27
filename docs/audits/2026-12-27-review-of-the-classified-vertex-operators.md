@@ -115,7 +115,8 @@ weak vertex does not satisfy the crossing relation.
 
 ## 6. Checks and limits
 
-- New Lean: `QOU/StandardModel/VertexInsertion.lean`, no `sorry`, standard axioms only.
+- New Lean: `QOU/StandardModel/VertexInsertion.lean`, and `label_commute` and `pair_operator_on_kernel` in
+  `QOU/EightfoldWay/MesonOctetTracelessSplit.lean`. No `sorry`, standard axioms only.
 - Compiled again today without `sorry`: the photon class, weak vertex projector, `ChargedCurrentW`, ff′W, ffZ, Yukawa, HWW and
   Higgs self-coupling words, gauge brackets and values, vertex-graph completeness, meson files.
 - Not compiled: `VertexGraphHigherActions`. A file it depends on, `Nuclear/WeightSpaceMarkov`, failed in this container on an
