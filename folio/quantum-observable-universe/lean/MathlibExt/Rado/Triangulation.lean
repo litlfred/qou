@@ -16,8 +16,10 @@ is retired to fsh-guts and the import of `Rado.Triangulation` takes its place.
 The one statement QOU does not yet have is carried by the class `BranchTriangulable X`: for
 every finite set `B` of points of `X` there is a finite triangulation with `B` among its
 vertices. It is a real proposition (false for any space that is not a compact surface), and
-it is the Radó theorem together with stellar subdivision at the points of `B`, which the Radó
-package does not yet prove. No instance is given here.
+it is the Radó theorem together with stellar subdivision at the points of `B`. The standalone
+package proves exactly this field, for every compact connected Riemann surface, as
+`MathlibExt.Rado.exists_finiteTriangulation_hasVertices` (qou PR #20552, standard axioms only);
+the instance waits only for the QOU toolchain bump to v4.32. No instance is given here.
 
 No axiom, no `sorry`.
 
