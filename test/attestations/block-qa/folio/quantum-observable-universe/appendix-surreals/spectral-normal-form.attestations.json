@@ -663,6 +663,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4de834c2c845",
+          "ts": "b52cb1128247",
+          "lean": "bb112194389b",
+          "lean_statement": "bdde8d2f7da1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
+        "notes": "spectral_exponents states the three parts in order: signs of exponents, exponent m/n with n at most the degree for roots of polynomials with coefficients rational in the infinitesimal, and the square-root example. The narrative proof uses the same steps: a unique largest term cannot cancel, and 2m-1 is not zero."
       }
     ],
     "proof-no-trivial-true": [
