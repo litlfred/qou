@@ -5,6 +5,7 @@ export default remark({
   label: "rem:least-action-families",
   title: "Which minimisations in the paper the least-action principle covers",
   uses: [
+    "prop:positive-word-degree",
     "conj:least-action-principle",
     "def:dequantised-action",
     "prop:max-plus-composition",
