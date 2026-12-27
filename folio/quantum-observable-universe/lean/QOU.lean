@@ -1798,6 +1798,7 @@ import QOU.BraidsAndKnots.CFromColorFlavorSwap
 import QOU.BraidsAndKnots.CemeteryGroupInduction
 import QOU.BraidsAndKnots.ChiralTwistTransfer
 import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
+import QOU.BraidsAndKnots.ClosureReebWeight
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
 import QOU.BraidsAndKnots.ColourRingNoetherian
