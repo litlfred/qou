@@ -17,10 +17,11 @@ and the seven multiplication triples $e_ie_j = \pm e_k$ form the points and
 lines of the Fano plane $\mathbb{P}^2(\mathbb{F}_2)$. A permutation of the units
 that sends triples to triples is a collineation, and the collineation group of
 $\mathbb{P}^2(\mathbb{F}_2)$ is $\mathrm{GL}(3, \mathbb{F}_2) \cong
-\mathrm{PSL}(2,7)$, of order $168$. That every collineation lifts, after sign
-changes of the units, to an automorphism of $\mathbb{O}$, so that
-$\mathrm{PSL}(2,7)$ is a quotient of a finite subgroup of $G_2$, is the standard
-input, cited.
+\mathrm{PSL}(2,7)$, of order $168$.
+[Every collineation lifts, after sign changes of the units, to an automorphism of
+$\mathbb{O}$](#prop:fano-symmetries-lift-to-octonions), in eight ways. So
+$\mathrm{PSL}(2,7)$ is a quotient of a subgroup of $G_2$ of order $1344$; no choice of the signs
+makes the lifts themselves a copy of $\mathrm{PSL}(2,7)$.
 
 *The $S_4$ bridge.* $\mathrm{GL}(3,\mathbb{F}_2)$ acts transitively on the $7$
 points, so the stabiliser of a point $p$ has order $168/7 = 24$; it is the
@@ -35,15 +36,15 @@ the four complements, so the four lines not through $p$ form one orbit. Each lin
 through $p$ contains exactly two further points, so the three lines partition
 the six points into three pairs. In $S_5$, $S_4$ is the stabiliser of a letter.
 
-*Competitors.* The $S_4$-invariant ternary quartics in the standard
+*Competitors.* [The $S_4$-invariant ternary quartics](#prop:octahedral-quartic-pencil) in the standard
 three-dimensional representation are spanned by $x^4 + y^4 + z^4$ and
 $x^2y^2 + y^2z^2 + z^2x^2$, which gives the pencil $C_t$. Its singular members
-are found from the discriminant, $t \in \{2, -2, -1\}$, and each other $C_t$ is a
+are $t \in \{2, -2, -1\}$, and each other $C_t$ is a
 smooth plane quartic, hence of genus $3$, with a faithful $S_4$ action. The map
 $t \mapsto [C_t]$ to the moduli space has finite fibres (an argument that uses
 only finiteness of automorphism groups of curves of genus at least $2$), so
 infinitely many pairwise non-isomorphic curves of genus $3$ carry a faithful
-$S_4$. The singular parameters, the finiteness of the fibres and the Fermat
+$S_4$. The finiteness of the fibres and the Fermat
 element-order profile follow by exact algebraic computation.
 
 *Exclusion of the degeneration.* Suppose $S_4$ acts faithfully on a smooth plane
@@ -58,7 +59,7 @@ irreducible and so is its restriction to $A_4$: the character values
 $(3, -1, 0)$ on the identity, the three double transpositions and the
 eight $3$-cycles (two classes of four in $A_4$) give
 $\langle\chi,\chi\rangle = (9 + 3)/12 = 1$. Hence there is no invariant line,
-and no such pair. A pinch of one non-separating $S_4$-invariant cycle on a
+and no such pair; [the same follows directly from the matrices](#prop:octahedral-quartic-pencil), over every field in which $2 \neq 0$. A pinch of one non-separating $S_4$-invariant cycle on a
 genus-$4$ curve produces exactly such a pair on the normalisation, so under the
 three premises named in the statement the degeneration cannot end at the Klein
 quartic, which is not hyperelliptic.

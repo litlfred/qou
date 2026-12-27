@@ -24,4 +24,4 @@ For ${}^{3}\mathrm{H}$ ($A = 3$), the shift $\Delta q_{\mathrm{eff}} = (2/9) \ti
 
 **Universality**
 
-The self-deformation applies whenever $q$ acts on a specific hadron configuration. This extends beyond half-lives: the beta-stability line ([beta-stability](#prop:beta-stability)) and the topological mass formula receive identical structural corrections when $q_{\mathrm{eff}}$ replaces $q_0$.
+The self-deformation applies whenever $q$ acts on a specific hadron configuration. This extends beyond half-lives: the beta-stability line ([beta-stability](#prop:beta-stability)) and the [vacuum volume scale](#def:vacuum-volume-scale) receive identical structural corrections when $q_{\mathrm{eff}}$ replaces $q_0$.

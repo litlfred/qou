@@ -214,6 +214,8 @@ export default chapter({
         "shell-transition-knot-table3-data",
         "proton-borromean-assembly",
         "proton-normaliser-colour-closure",
+        "three-scalings-of-the-singlet",
+        "three-scalings-of-the-singlet-proof",
         "cp-violation-spectral-form",
         "cp-violation-spectral-form-proof",
         "proton-borromean-assembly-pre-archimedean",

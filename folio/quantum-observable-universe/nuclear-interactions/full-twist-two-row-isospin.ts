@@ -5,7 +5,7 @@ export default proposition({
   title: "Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$",
   lean: { ref: "qou:QOU.SchurWeyl.SeminormalFullTwistRing.rep_fullTwist" },
   proofs: ["prf:full-twist-two-row-isospin"],
-  uses: ["prop:uqsu4-casimir-from-full-twist", "prop:hoefsmit-seminormal-form"],
+  uses: ["prop:quantum-schur-weyl-duality", "prop:uqsu4-casimir-from-full-twist", "prop:hoefsmit-seminormal-form"],
   cites: ["ram1997"],
   tags: ["full-twist", "isospin", "jucys-murphy", "two-row"],
   authorNotes: [

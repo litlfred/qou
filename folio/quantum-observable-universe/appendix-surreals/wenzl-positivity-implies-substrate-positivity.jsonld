@@ -15,7 +15,7 @@
   "title": "A haploid aether in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
-    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
+    "papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar"
   ],
   "cites": [
     "references/carpi-gaudio-giorgetti-hillier2023",
