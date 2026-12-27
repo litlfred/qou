@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/symmetric-antisymmetric-weight-gap",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/symmetric-antisymmetric-weight-gap"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "06128282fae1",
+          "ts": "ee8e219395ec",
+          "lean": "fbb185790d25",
+          "lean_statement": "2a28d61f7636"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "470641b13caa1c3471aa7f7653d9ea0964b5ecad",
+        "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and commentary correct, also symbolically; Lean names match. No error found. One clause added afterwards (N is an integer), not re-reviewed."
+      }
+    ]
+  }
+}

@@ -552,6 +552,22 @@ export default chapter({
     }),
 
     section({
+      title: "What Braids and Chains Allow in the Nuclear Energy",
+      label: "sec:limits-from-braids-and-chains",
+      blocks: [
+        "intro-limits-from-braids-and-chains",
+        "charge-phase-breaks-braid-relation",
+        "charge-phase-breaks-braid-relation-proof",
+        "chain-cumulants-no-surface-term",
+        "chain-cumulants-no-surface-term-proof",
+        "odd-even-difference-misses-parity-term",
+        "odd-even-difference-misses-parity-term-proof",
+        "symmetric-antisymmetric-weight-gap",
+        "symmetric-antisymmetric-weight-gap-proof",
+      ],
+    }),
+
+    section({
       title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
       label: "sec:coulomb-isospin-tensor",
       blocks: [
