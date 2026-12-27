@@ -11,10 +11,10 @@ typeclass.  Any downstream theorem that depends on KVC takes
 verified by Lean — the only unproved input is the class instance.
 
 **Formal-chain version.**  This file lives under `lean/QOU/` and is
-compiled by `lake build`.  The co-located documentation stub at
-`folio/quantum-observable-universe/braids-and-knots/kashaev-volume-conjecture.lean`
-mirrors this content for `.md`-rendering / sibling-resolution purposes
-(per `QOU.GroundRingAnnotations`).
+compiled by `lake build`.  It is the only declaration of
+`QOU.Kashaev.VolumeConjecture`: the drifted content-block copy
+`mass-archimedean-realisation/kashaev-volume-conjecture.lean` was moved to
+the Recycle Bin on 2026-12-27 (owner card, one definition per name).
 
 LaTeX label: `conj:kashaev-volume-conjecture`
 
@@ -32,6 +32,7 @@ etc.) where the conjecture is actually proved.
   https://doi.org/10.1007/BF02392716
 - [leitner2026] Ch 3 §sec:calibration-algebraic-mass /
   kashaev-volume-conjecture
+- [thurston1978] https://library.slmath.org/books/gt3m/
 
 Archimedean step: T2 kashaevLimit_fourOne (the 4₁ anchor: the Kashaev limit field equals the proved 4₁ volume limit).
 
@@ -108,6 +109,7 @@ class VolumeConjecture (q : ℝ) where
     kashaevInvariant borromeanBraid = QOU.Knot.FigureEightVolume.borromeanKashaev
   /-- **Anchor (4₁).** The hyperbolic volume of the figure-eight complement is
       `VOL_4_1 = 2·Cl₂(π/3)` (Thurston; corpus definition). -/
+  -- Ref: [thurston1978] §3.1, §4.3, and Ch. 7 (two-tetrahedra hyperbolic structure and Lobachevsky volume 2·Cl₂(π/3) of the figure-eight knot complement) — held copy, library/thurston
   hypVolume_fourOne : hypVolume fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1
   /-- **Anchor (𝓑₃).** The hyperbolic volume of the Borromean complement is
       `Vol_Borromean = 8·Cl₂(π/2)` (corpus definition). -/

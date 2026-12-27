@@ -31,6 +31,7 @@ _PATHS: dict = {}
 _CUR: dict = {}
 WORKERS = 4
 import multiprocessing  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mp_ctx = multiprocessing.get_context("fork")
 
 
@@ -135,7 +136,7 @@ def main():
                     for k in dEC:
                         row[f"Q_{k}_{arm}"] = mp.nstr(dm + dB - dEC[k], 12)
                 out["rows"][f"{g}_{lift}_{var}"] = row
-                print(g, lift, var, json.dumps({k: v for k, v in row.items() if k.startswith(("dB", "Q_"))}),
+                print(g, lift, var, json.dumps({k: v for k, v in row.items() if k.startswith(("dB", "Q_"))}, default=_mpf_strict_json_default),
                       "neg:", He["n_negative_ratio"], Li["n_negative_ratio"], f"({time.time()-t:.0f}s)", flush=True)
                 atomic_write_json(HERE / "qvalue_cupcap_a6.out.json", out)
 

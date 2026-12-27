@@ -42,7 +42,7 @@ Classical Big-O has three pathologies:
 3. It cannot distinguish sub-polynomial behaviours: $e^{-1/\varepsilon}$ and $\varepsilon^\omega$ are both $o(\varepsilon^n)$ for all $n \in \mathbb{N}$.
 
 The surreal valuation replaces these with:
-1. A strict inequality $\ordw(f) \leq \ordw(g)$ in the ordered group $(\mathbf{No}, +)$.
+1. An inequality $\ordw(f) \leq \ordw(g)$ in the ordered group $(\mathbf{No}, +)$.
 2. Algebraic laws: $\ordw(f \cdot g) = \ordw(f) + \ordw(g)$ and $\ordw(f + g) \leq \max(\ordw(f), \ordw(g))$.
 3. Strict refinement by birthday. When leading exponents match, the birthday of the exponent gives an ordinal-valued depth gauge. $\ordw(e^{-1/\varepsilon})$ and $\ordw(\varepsilon^\omega)$ are both negative infinite, but at different birthdays.
 
@@ -55,7 +55,7 @@ Example translations:
 | $\int_0^1 e^{-x/\varepsilon} dx \sim \varepsilon$ as $\varepsilon \to 0^+$ | $\int_0^1 e^{-x/\varepsilon} dx \simeq \varepsilon$ |
 
 The surreal valuation serves three specific purposes in QOU:
-1. **Experimental fits**: Writing predictions as $\mathfrak{m}_{\mathfrak{H}} = \hat{\mathfrak{m}}_{\mathfrak{H}} + r$ with $r \prec 1$ makes the order of the residual an explicit surreal exponent rather than a hidden Big-O.
+1. **Experimental comparison**: Writing predictions as $\mathfrak{m}_{\mathfrak{H}} = \hat{\mathfrak{m}}_{\mathfrak{H}} + r$ with $r \prec 1$ makes the order of the residual an explicit surreal exponent rather than a hidden Big-O.
 2. **Spectral gaps and singularity formation**: The leading exponent determines whether a $q$-deformed spectral gap closes algebraically or transcendentally as $q \to 1$.
 3. **Renormalisation counterterms**: Each counterterm in the blow-up calculus has a specific leading exponent. Matching counterterms to divergences means matching leading exponents.
 

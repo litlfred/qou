@@ -43,8 +43,8 @@ content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.
 
-Against the **binding energy** $B$ — the extensive quantity the framework
-does predict — the residuals read:
+Against the **binding energy** $B$, the extensive quantity the framework
+does predict, the residuals read:
 
 | Atom | $\Delta$ (MeV) | $\Delta/M$ | $B_{\mathrm{AME}}$ (MeV) | $|\Delta|/B$ |
 |:-----|---------------:|-----------:|-------------------------:|-------------:|
@@ -56,15 +56,14 @@ does predict — the residuals read:
 | ${}^{12}$C | $+0.618$ | $0.006\%$ | $92.162$ | $0.67\%$ |
 
 So ${}^6$Li, at $|\Delta/M| = 0.039\%$, is $6.85\%$ of the binding it is
-meant to reproduce — a factor of $176$ between the two normalisations. A small
+meant to reproduce; the two normalisations differ by a factor of $176$. A small
 $|\Delta/M|$ is a statement about the choice of denominator at least as much
 as about the accuracy of the formula.
 
 ${}^1$H is not an accuracy result at all. Hydrogen is a free
 nucleon: it has no binding energy, and Table 1 classifies it as such. Its
 agreement to $10^{-6}\%$ is the $m_e$ scale returning the value that was put
-in, the same round-trip for which the per-observable dashboard excludes
-$m_p$ from scoring.
+in.
 
 **Q-value table**
 
@@ -72,7 +71,7 @@ See [Table 6](#tbl:mass-formula-validation-table6-data).
 
 **Hecke-engine certificate validation**
 
-Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$ and $\mathrm{tr\_alt}(q_0)$ of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.
+Exact Gröbner--Shirshov certificates are computed for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$ and $\mathrm{tr\_alt}(q_0)$ of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.
 
 **Certificate fields and the $6 \times 6$ transfer matrix**
 

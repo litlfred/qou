@@ -1,0 +1,93 @@
+[
+ {
+  "nucleus": "2H",
+  "A": 2,
+  "T_max": 0,
+  "M_min": "0",
+  "M_min_dec": "0",
+  "P_dec": "0",
+  "U": "0",
+  "U_dec": "0",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": false
+ },
+ {
+  "nucleus": "4He",
+  "A": 4,
+  "T_max": 4,
+  "M_min": "4",
+  "M_min_dec": "4.000000000",
+  "P_dec": "4.00000000000",
+  "U": "4",
+  "U_dec": "4.000000000",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": false
+ },
+ {
+  "nucleus": "8Be",
+  "A": 8,
+  "T_max": 5,
+  "M_min": "36/5",
+  "M_min_dec": "7.200000000",
+  "P_dec": "8.82566886772",
+  "U": "10",
+  "U_dec": "10.00000000",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": true
+ },
+ {
+  "nucleus": "12C",
+  "A": 12,
+  "T_max": 8,
+  "M_min": "377/35",
+  "M_min_dec": "10.77142857",
+  "P_dec": "14.1712350476",
+  "U": "50/3",
+  "U_dec": "16.66666667",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": true
+ },
+ {
+  "nucleus": "16O",
+  "A": 16,
+  "T_max": 9,
+  "M_min": "236/15",
+  "M_min_dec": "15.73333333",
+  "P_dec": "20.4369128866",
+  "U": "24",
+  "U_dec": "24.00000000",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": true
+ },
+ {
+  "nucleus": "20Ne",
+  "A": 20,
+  "T_max": 14,
+  "M_min": "4001/210",
+  "M_min_dec": "19.05238095",
+  "P_dec": "26.0202225346",
+  "U": "63/2",
+  "U_dec": "31.50000000",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": true
+ },
+ {
+  "nucleus": "40Ca",
+  "A": 40,
+  "T_max": 40,
+  "M_min": "991/21",
+  "M_min_dec": "47.19047619",
+  "P_dec": "58.2880630583",
+  "U": "68",
+  "U_dec": "68.00000000",
+  "F1_Mmin_le_P": true,
+  "F2_P_le_U": true,
+  "F3_Mmin_gt_Tmax": true
+ }
+]

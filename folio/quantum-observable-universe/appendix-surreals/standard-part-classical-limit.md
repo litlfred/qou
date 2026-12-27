@@ -1,6 +1,4 @@
-**Archimedean specialisation.** ## Example: Jackson derivative
-
-The Jackson derivative
+**Archimedean specialisation: the Jackson derivative.** The Jackson derivative
 
 $$
   d_q f(x) = \frac{f(qx) - f(x)}{(q - 1) x}
@@ -15,8 +13,8 @@ $$
   \qquad (x_0 \in \mathbb{R}).
 $$
 
-This is the exact substitute for the (broken) classical-limit functor
-([classical limit functor](#def:classical-limit-functor)): instead of
+This replaces the classical-limit functor
+([classical limit functor](#def:classical-limit-functor)), which carries an obstruction: instead of
 taking $q \to 1$ as a topological limit in $\mathbb{R}$, evaluate at
 a specific infinitesimal-shifted surreal and take the standard-part.
 Unlike the topological limit, this construction makes sense in pure

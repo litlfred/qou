@@ -77,8 +77,7 @@ schemes.
 
 This result is downstream of
 ([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)), so it is
-necessarily a **conjecture** — propagation of conjectural backing
-forbids promotion to `proposition`/`theorem`.
+stated as a **conjecture**.
 
 The conjecture is stated conditionally on its open inputs — the matched shape
 parameter $z(x)$, the volume-conjecture saddle asymptotic (a theorem for $4_1$
@@ -155,7 +154,7 @@ defined object unconditionally. By the rigidity clause of
 fibre-branch $\Phi_b$ is an intrinsically bar-odd carrier.
 
 Of the two analytic identifications behind the construction, the
-**integrability** of the Faddeev kernel is now a fully unconditional
+**integrability** of the Faddeev kernel is an unconditional
 theorem: the near-$0$ piece (the
 $-2z/t^2$ subtraction cancels the pole, via the two-sided cubic $\sinh$
 estimates and a global $\lvert \sin y - y \rvert \le 2\lvert y \rvert^3$

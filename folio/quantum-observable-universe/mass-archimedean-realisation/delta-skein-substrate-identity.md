@@ -37,7 +37,7 @@ $$
   \frac{m_n - m_p}{m_e \cdot \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2}.
 $$
 
-At the aether deformation parameter $q_0 = 1.109978582751381\ldots$ (proton pin) and $\mathrm{Cal}_e$ $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\;\text{MeV}\ldots\;\mathrm{MeV}$, one evaluates this:
+At the aether deformation parameter $q_0 = 1.109978582751381\ldots$ (proton pin) and $\mathrm{Cal}_e$ $m_e = {{ folio-assistant-sci.library.codata-2022.electron-mass-energy-equivalent-in-mev | precision: 6 }}\ldots\;\mathrm{MeV}$, the values are:
 
 | Quantity | 50-dps value | Source |
 |----------|-------------|--------|
@@ -49,7 +49,7 @@ At the aether deformation parameter $q_0 = 1.109978582751381\ldots$ (proton pin)
 
 **Identity of the residual**
 
-The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$—a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
+The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$, a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
 
 1. the symmetric $(\mathfrak{Q}_\beta+m_e)/m_e$ numerator;
 2. the common-scale conjecture $\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})} - \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})} = 0$.

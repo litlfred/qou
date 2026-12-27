@@ -134,8 +134,7 @@ levels are also strictly negative (per `per-wedderburn-block-ck.witness.json`:
 **Magnitude closure remains open** — formalisation of the
 $1.49\times$ ($k=5$) and $95.3\times$ ($k=6$) ratios as derived
 from cross-block coupling or q-deformed character evaluations is
-the next refinement step, recorded under
-`conj:alpha-k-categorical-closure` (PR #675).
+the next refinement step.
 -/
 
 -- Ref: [leitner2026] prop:chi-lambda-w0-sign-weighting

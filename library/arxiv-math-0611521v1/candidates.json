@@ -21,11 +21,12 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 2,
   "by_kind": {
-   "proposition": 1
+   "proposition": 1,
+   "theorem": 1
   },
-  "formalization_candidates": 1
+  "formalization_candidates": 2
  },
  "candidates": [
   {
@@ -44,6 +45,27 @@
    "route_to": "formalizer",
    "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
    "added_by_hand": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "thm",
+   "number": "3.5",
+   "name": "The q-alien derivations lie in the Stokes Lie algebra",
+   "statement": "Let |q| > 1, a in C*, and let A be a q-difference module with integral slopes. For a generic base direction c_0 put LS_{d,a}(A) = log(S_{c_0}F_A(a)^{-1} S_d F_A(a)), a meromorphic function of the direction d on the elliptic curve C*/q^Z. The residue of LS_{d,a}(A) at d = c, the q-alien derivation at c, lies in the Stokes Lie algebra st(A): it is functorial, satisfies the Leibniz rule for tensor products, and vanishes on pure modules.",
+   "section_file": "sections/sec-005-31-stokes-operators-are-galois.md",
+   "section_title": "Stokes operators are galois",
+   "pages": "14-16",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QAlien/RamisSauloyAlien.lean:ramis_sauloy_theorem_3_5"
+   ]
   }
  ]
 }

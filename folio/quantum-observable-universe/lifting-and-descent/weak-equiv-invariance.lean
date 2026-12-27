@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.LinearMap.Basic
+import QOU.LiftingDescent.YekutieliTriple
 
 
 /-!
@@ -76,22 +77,6 @@ structure LinearVacuumState (R : Type*) [CommRing R] (DL : Type*) [AddCommGroup 
   /-- The vacuum state as a linear functional. -/
   tau : DL →ₗ[R] R
 
-/-- **Weak equivalence invariance**: the expectation value
-    `τ(ιₙ(a|ₙ))` is independent of the brane level `n`.
-
-    This ensures that physical predictions do not depend on which
-    level of the brane tower we compute them at. -/
--- Ref: [yekutieli2010] §3, [leitner2026] §3
-structure WeakEquivInvariance (R : Type*) [CommRing R] where
-  /-- The weak equivalence data. -/
-  weq : WeakEquivalence R
-  /-- The vacuum state on A_∞. -/
-  vac : LinearVacuumState R weq.DirectLimit
-  /-- **Invariance**: for all elements a ∈ A_∞,
-      `τ(ιₙ(a|ₙ)) = τ(ιₘ(a|ₘ))`. -/
-  invariance : ∀ (a : weq.DirectLimit),
-    vac.tau (weq.embed weq.srcLevel (weq.restrict weq.srcLevel a)) =
-    vac.tau (weq.embed weq.tgtLevel (weq.restrict weq.tgtLevel a))
 
 /-- Weak equivalence invariance is transitive: if levels n ∼ m and
     m ∼ k share the same direct limit algebra and vacuum state,

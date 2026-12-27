@@ -17,8 +17,8 @@ $0.01861$ measured). The NF-trace $Q$-values are not confirmed: their
 recorded tolerances were set just above each discrepancy, and a bound
 sized to its own miss is a fit.
 
-The unified path uses **one** symbolic algorithm with **zero**
-fitted parameters and **no special-case branches**.  The
+The unified path uses one symbolic algorithm, with no
+fitted parameters and no special-case branches. The
 discrepancy between the unified and the dedicated paths quantifies the residual that
 the LP-dual accumulator over $k \leq K_{\max}$ does not absorb;
 extending $K_{\max}$ above $6$ adds further partitions, with

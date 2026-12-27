@@ -12,7 +12,7 @@
   ],
   "label": "rem:garside-amphichirality-and-strong-cp-vanishing-scope",
   "kind": "remark",
-  "title": "Tree-level strong-CP vanishing $\\theta_{\\mathrm{QCD}}^{\\mathrm{tree}} = 0$ on the amphichiral gluon-unit subalgebra and isolation of the electroweak quark-mass determinant phase",
+  "title": "Tree-level strong-CP vanishing $\\theta_{\\mathrm{QCD}}^{\\mathrm{tree}} = 0$ on the amphichiral Borromean-step subalgebra and isolation of the electroweak quark-mass determinant phase",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",

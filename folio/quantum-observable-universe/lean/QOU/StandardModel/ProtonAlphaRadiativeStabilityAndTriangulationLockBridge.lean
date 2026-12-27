@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Proton-Side & `α`-Side Radiative Stability Check — Closing the Final Loophole in the 3-Way `(q_α, q_p, q_μ)` Triangulation
@@ -76,65 +77,61 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.ProtonAlphaRadiativeStabilityAndTriangulationLockBridge
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Core Constructive Definitions & Ordered-Ring Helpers -/
 
 section CoreDefs
 
 variable {R : Type*} [CommRing R]
 
-/-- Division-free balanced quantum integer `[k]_q` over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
-
 /-- Numerator of `|tr_M(β_Bor, q)| = (4 + h^2 - 3 h^4 - h^6) / (h^2 + 4)`. -/
 def borrTrNum (h : R) : R := 4 + h ^ 2 - 3 * h ^ 4 - h ^ 6
 
 /-- Leading Form-C tree fine-structure term `T_em_tree(q) = q * [9]_q * [10]_q`. -/
-def formCTree (q qi : R) : R := q * qInt q qi 9 * qInt q qi 10
+def formCTree (q qi : R) : R := q * qInt (q + qi) 9 * qInt (q + qi) 10
 
 /-- Exact Chebyshev power expansion of `[n]_q` in terms of `c_k = q^k + qi^k`. -/
 theorem qInt_even_odd_power_sums (q qi : R) (hinv : q * qi = 1) :
-    (qInt q qi 2 = q + qi) ∧
-    (qInt q qi 3 = (q ^ 2 + qi ^ 2) + 1) ∧
-    (qInt q qi 4 = (q ^ 3 + qi ^ 3) + (q + qi)) ∧
-    (qInt q qi 5 = (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
-    (qInt q qi 6 = (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) ∧
-    (qInt q qi 7 = (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
-    (qInt q qi 8 = (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) ∧
-    (qInt q qi 9 = (q ^ 8 + qi ^ 8) + (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
-    (qInt q qi 10 = (q ^ 9 + qi ^ 9) + (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) := by
-  have h2 : qInt q qi 2 = q + qi := by simp [qInt]
-  have h3 : qInt q qi 3 = (q ^ 2 + qi ^ 2) + 1 := by
-    change (q + qi) * qInt q qi 2 - 1 = _
+    (qInt (q + qi) 2 = q + qi) ∧
+    (qInt (q + qi) 3 = (q ^ 2 + qi ^ 2) + 1) ∧
+    (qInt (q + qi) 4 = (q ^ 3 + qi ^ 3) + (q + qi)) ∧
+    (qInt (q + qi) 5 = (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
+    (qInt (q + qi) 6 = (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) ∧
+    (qInt (q + qi) 7 = (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
+    (qInt (q + qi) 8 = (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) ∧
+    (qInt (q + qi) 9 = (q ^ 8 + qi ^ 8) + (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) ∧
+    (qInt (q + qi) 10 = (q ^ 9 + qi ^ 9) + (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) := by
+  have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
+  have h3 : qInt (q + qi) 3 = (q ^ 2 + qi ^ 2) + 1 := by
+    change (q + qi) * qInt (q + qi) 2 - 1 = _
     rw [h2]
     calc
       (q + qi) * (q + qi) - 1 = q ^ 2 + qi ^ 2 + 2 * (q * qi) - 1 := by ring
       _ = (q ^ 2 + qi ^ 2) + 1 := by rw [hinv]; ring
-  have h4 : qInt q qi 4 = (q ^ 3 + qi ^ 3) + (q + qi) := by
-    change (q + qi) * qInt q qi 3 - qInt q qi 2 = _
+  have h4 : qInt (q + qi) 4 = (q ^ 3 + qi ^ 3) + (q + qi) := by
+    change (q + qi) * qInt (q + qi) 3 - qInt (q + qi) 2 = _
     rw [h3, h2]
     calc
       (q + qi) * ((q ^ 2 + qi ^ 2) + 1) - (q + qi)
           = (q ^ 3 + qi ^ 3) + (q * qi) * (q + qi) := by ring
       _ = (q ^ 3 + qi ^ 3) + (q + qi) := by rw [hinv]; ring
-  have h5 : qInt q qi 5 = (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
-    change (q + qi) * qInt q qi 4 - qInt q qi 3 = _
+  have h5 : qInt (q + qi) 5 = (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
+    change (q + qi) * qInt (q + qi) 4 - qInt (q + qi) 3 = _
     rw [h4, h3]
     calc
       (q + qi) * ((q ^ 3 + qi ^ 3) + (q + qi)) - ((q ^ 2 + qi ^ 2) + 1)
           = (q ^ 4 + qi ^ 4) + (q * qi) * (q ^ 2 + qi ^ 2) + 2 * (q * qi) - 1 := by ring
       _ = (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by rw [hinv]; ring
-  have h6 : qInt q qi 6 = (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by
-    change (q + qi) * qInt q qi 5 - qInt q qi 4 = _
+  have h6 : qInt (q + qi) 6 = (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by
+    change (q + qi) * qInt (q + qi) 5 - qInt (q + qi) 4 = _
     rw [h5, h4]
     calc
       (q + qi) * ((q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) - ((q ^ 3 + qi ^ 3) + (q + qi))
           = (q ^ 5 + qi ^ 5) + (q * qi) * (q ^ 3 + qi ^ 3) + (q * qi) * (q + qi) := by ring
       _ = (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by rw [hinv]; ring
-  have h7 : qInt q qi 7 = (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
-    change (q + qi) * qInt q qi 6 - qInt q qi 5 = _
+  have h7 : qInt (q + qi) 7 = (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
+    change (q + qi) * qInt (q + qi) 6 - qInt (q + qi) 5 = _
     rw [h6, h5]
     calc
       (q + qi) * ((q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) -
@@ -142,8 +139,8 @@ theorem qInt_even_odd_power_sums (q qi : R) (hinv : q * qi = 1) :
           = (q ^ 6 + qi ^ 6) + (q * qi) * (q ^ 4 + qi ^ 4) +
             (q * qi) * (q ^ 2 + qi ^ 2) + 2 * (q * qi) - 1 := by ring
       _ = (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by rw [hinv]; ring
-  have h8 : qInt q qi 8 = (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by
-    change (q + qi) * qInt q qi 7 - qInt q qi 6 = _
+  have h8 : qInt (q + qi) 8 = (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by
+    change (q + qi) * qInt (q + qi) 7 - qInt (q + qi) 6 = _
     rw [h7, h6]
     calc
       (q + qi) * ((q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) -
@@ -151,9 +148,9 @@ theorem qInt_even_odd_power_sums (q qi : R) (hinv : q * qi = 1) :
           = (q ^ 7 + qi ^ 7) + (q * qi) * (q ^ 5 + qi ^ 5) +
             (q * qi) * (q ^ 3 + qi ^ 3) + (q * qi) * (q + qi) := by ring
       _ = (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by rw [hinv]; ring
-  have h9 : qInt q qi 9 =
+  have h9 : qInt (q + qi) 9 =
       (q ^ 8 + qi ^ 8) + (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
-    change (q + qi) * qInt q qi 8 - qInt q qi 7 = _
+    change (q + qi) * qInt (q + qi) 8 - qInt (q + qi) 7 = _
     rw [h8, h7]
     calc
       (q + qi) * ((q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi)) -
@@ -162,9 +159,9 @@ theorem qInt_even_odd_power_sums (q qi : R) (hinv : q * qi = 1) :
             (q * qi) * (q ^ 4 + qi ^ 4) + (q * qi) * (q ^ 2 + qi ^ 2) + 2 * (q * qi) - 1 := by ring
       _ = (q ^ 8 + qi ^ 8) + (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1 := by
             rw [hinv]; ring
-  have h10 : qInt q qi 10 =
+  have h10 : qInt (q + qi) 10 =
       (q ^ 9 + qi ^ 9) + (q ^ 7 + qi ^ 7) + (q ^ 5 + qi ^ 5) + (q ^ 3 + qi ^ 3) + (q + qi) := by
-    change (q + qi) * qInt q qi 9 - qInt q qi 8 = _
+    change (q + qi) * qInt (q + qi) 9 - qInt (q + qi) 8 = _
     rw [h9, h8]
     calc
       (q + qi) * ((q ^ 8 + qi ^ 8) + (q ^ 6 + qi ^ 6) + (q ^ 4 + qi ^ 4) + (q ^ 2 + qi ^ 2) + 1) -
@@ -281,7 +278,7 @@ theorem exact_muon_elasticity_and_cleared_borromean_identity
     (hdRmu : (q - 1) ^ 3 * dRmu = -2 * q * V)
     (hEp : Rp * Ep = (Rp + 12) * (Emu + EF)) :
     ((q - 1) ^ 3 * (q * dRmu) = -2 * (q - 1) ^ 2 * Rmu) ∧
-    ((q - qi) ^ 2 + 4 = qInt q qi 2 ^ 2) ∧
+    ((q - qi) ^ 2 + 4 = qInt (q + qi) 2 ^ 2) ∧
     (Rp * (Ep - Emu) = 12 * Emu + (Rp + 12) * EF) := by
   refine ⟨?_, ?_, ?_⟩
   · calc
@@ -290,7 +287,7 @@ theorem exact_muon_elasticity_and_cleared_borromean_identity
       _ = -2 * (q ^ 2 * V) := by ring
       _ = -2 * ((q - 1) ^ 2 * Rmu) := by rw [← hRmu]
       _ = -2 * (q - 1) ^ 2 * Rmu := by ring
-  · have h2 : qInt q qi 2 = q + qi := by simp [qInt]
+  · have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
     rw [h2]
     calc
       (q - qi) ^ 2 + 4 = (q - qi) ^ 2 + 4 * (q * qi) := by rw [hinv]; ring
@@ -445,13 +442,13 @@ theorem nonlinear_opposite_monotonicity_alpha_tree_vs_muon
   have hs6 : q1 ^ 7 + qi1 ^ 7 < q2 ^ 7 + qi2 ^ 7 := sum_recip_strict_mono h1 h2 hq1 hlt 6
   have hs7 : q1 ^ 8 + qi1 ^ 8 < q2 ^ 8 + qi2 ^ 8 := sum_recip_strict_mono h1 h2 hq1 hlt 7
   have hs8 : q1 ^ 9 + qi1 ^ 9 < q2 ^ 9 + qi2 ^ 9 := sum_recip_strict_mono h1 h2 hq1 hlt 8
-  have hq9_lt : qInt q1 qi1 9 < qInt q2 qi2 9 := by
+  have hq9_lt : qInt (q1 + qi1) 9 < qInt (q2 + qi2) 9 := by
     rw [hp1.2.2.2.2.2.2.2.1, hp2.2.2.2.2.2.2.2.1]
     linarith
-  have hq10_lt : qInt q1 qi1 10 < qInt q2 qi2 10 := by
+  have hq10_lt : qInt (q1 + qi1) 10 < qInt (q2 + qi2) 10 := by
     rw [hp1.2.2.2.2.2.2.2.2, hp2.2.2.2.2.2.2.2.2]
     linarith
-  have hq9_pos : 0 < qInt q1 qi1 9 := by
+  have hq9_pos : 0 < qInt (q1 + qi1) 9 := by
     rw [hp1.2.2.2.2.2.2.2.1]
     have a2 := pow_pos_of_pos hq1_pos 2
     have a4 := pow_pos_of_pos hq1_pos 4
@@ -462,7 +459,7 @@ theorem nonlinear_opposite_monotonicity_alpha_tree_vs_muon
     have b6 := pow_pos_of_pos hqi1_pos 6
     have b8 := pow_pos_of_pos hqi1_pos 8
     linarith
-  have hq10_pos : 0 < qInt q1 qi1 10 := by
+  have hq10_pos : 0 < qInt (q1 + qi1) 10 := by
     rw [hp1.2.2.2.2.2.2.2.2]
     have a3 := pow_pos_of_pos hq1_pos 3
     have a5 := pow_pos_of_pos hq1_pos 5
@@ -473,17 +470,17 @@ theorem nonlinear_opposite_monotonicity_alpha_tree_vs_muon
     have b7 := pow_pos_of_pos hqi1_pos 7
     have b9 := pow_pos_of_pos hqi1_pos 9
     linarith
-  have hq9_2_pos : 0 < qInt q2 qi2 9 := by linarith
+  have hq9_2_pos : 0 < qInt (q2 + qi2) 9 := by linarith
   have hT_lt : formCTree q1 qi1 < formCTree q2 qi2 := by
     unfold formCTree
-    have hstep1 : q1 * qInt q1 qi1 9 < q2 * qInt q1 qi1 9 :=
+    have hstep1 : q1 * qInt (q1 + qi1) 9 < q2 * qInt (q1 + qi1) 9 :=
       mul_lt_mul_of_pos_right hlt hq9_pos
-    have hstep2 : q2 * qInt q1 qi1 9 < q2 * qInt q2 qi2 9 :=
+    have hstep2 : q2 * qInt (q1 + qi1) 9 < q2 * qInt (q2 + qi2) 9 :=
       mul_lt_mul_of_pos_left hq9_lt hq2_pos
-    have hstep12 : q1 * qInt q1 qi1 9 < q2 * qInt q2 qi2 9 := by linarith
-    have hstep3 : (q1 * qInt q1 qi1 9) * qInt q1 qi1 10 < (q2 * qInt q2 qi2 9) * qInt q1 qi1 10 :=
+    have hstep12 : q1 * qInt (q1 + qi1) 9 < q2 * qInt (q2 + qi2) 9 := by linarith
+    have hstep3 : (q1 * qInt (q1 + qi1) 9) * qInt (q1 + qi1) 10 < (q2 * qInt (q2 + qi2) 9) * qInt (q1 + qi1) 10 :=
       mul_lt_mul_of_pos_right hstep12 hq10_pos
-    have hstep4 : (q2 * qInt q2 qi2 9) * qInt q1 qi1 10 < (q2 * qInt q2 qi2 9) * qInt q2 qi2 10 :=
+    have hstep4 : (q2 * qInt (q2 + qi2) 9) * qInt (q1 + qi1) 10 < (q2 * qInt (q2 + qi2) 9) * qInt (q2 + qi2) 10 :=
       mul_lt_mul_of_pos_left hq10_lt (mul_pos hq2_pos hq9_2_pos)
     linarith
   have hquad_eq :
