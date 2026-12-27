@@ -7,6 +7,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # `QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge`
@@ -77,6 +78,8 @@ extending `QOU.StandardModel.N18N32VermaShiftUniquenessAndConvergenceLock`,
 set_option autoImplicit false
 
 namespace QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge
+
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
 
 /-! ## §0. Constructive Ordered-Ring Helpers -/
 
@@ -415,36 +418,11 @@ section Pillar2N18VermaLock
 
 variable {R : Type*} [CommRing R]
 
-/-- Quantum integer `[n]_q` defined division-freely over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
-
-/-- Exact cleared identity `(q - qᵢ) * [n]_q = q^n - qᵢ^n` for all `n : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hq : q * qi = 1) :
-    ∀ n : ℕ, (q - qi) * qInt q qi n = q ^ n - qi ^ n
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hq (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hq n
-      simp only [qInt]
-      linear_combination (q + qi) * ih1 - ih0 + (q ^ n - qi ^ n) * hq
-
-/-- Every quantum integer `[n]_q` is strictly invariant under the `N32` deck swap `q ↔ qᵢ`. -/
-theorem qInt_deck_invariant (q qi : R) : ∀ n : ℕ, qInt qi q n = qInt q qi n
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-      simp only [qInt, qInt_deck_invariant q qi (n + 1), qInt_deck_invariant q qi n]
-      ring
-
 /-- Cleared `N18` shift-denominator factorization for general balanced Verma step `s = 2 a`:
 `q^(2 a k) - 1 = q^(a k) * (q - qᵢ) * [a k]_q`. -/
 theorem verma_balanced_shift_denom_factor (q qi : R) (hq : q * qi = 1) (a k : ℕ) :
-    q ^ (2 * a * k) - 1 = q ^ (a * k) * (q - qi) * qInt q qi (a * k) := by
-  have hid := h_mul_qInt_eq q qi hq (a * k)
+    q ^ (2 * a * k) - 1 = q ^ (a * k) * (q - qi) * qInt (q + qi) (a * k) := by
+  have hid := sub_mul_qInt q qi hq (a * k)
   have hpow : q ^ (a * k) * qi ^ (a * k) = 1 := by
     rw [← mul_pow, hq, one_pow]
   have h2 : q ^ (2 * a * k) = q ^ (a * k) * q ^ (a * k) := by
@@ -453,8 +431,8 @@ theorem verma_balanced_shift_denom_factor (q qi : R) (hq : q * qi = 1) (a k : �
     q ^ (2 * a * k) - 1 = q ^ (a * k) * q ^ (a * k) - q ^ (a * k) * qi ^ (a * k) := by
       rw [h2, hpow]
     _ = q ^ (a * k) * (q ^ (a * k) - qi ^ (a * k)) := by ring
-    _ = q ^ (a * k) * ((q - qi) * qInt q qi (a * k)) := by rw [← hid]
-    _ = q ^ (a * k) * (q - qi) * qInt q qi (a * k) := by ring
+    _ = q ^ (a * k) * ((q - qi) * qInt (q + qi) (a * k)) := by rw [← hid]
+    _ = q ^ (a * k) * (q - qi) * qInt (q + qi) (a * k) := by ring
 
 /-- **Simultaneous `(s = 2, a = 1)` Verma Shift Uniqueness (`n18_simultaneous_s2_a1_unique_from_deck_and_unit_slope`):**
 For a generalized Verma shift law `F(x) - F(q⁻ˢ x) = h · ln(1 + x q⁻ᵃ)` (`s ≥ 1, a ≥ 1`), the

@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Active N-Table Attack (`N18` & `N32`) — Verma Shift-Invariance Uniqueness, Convergence-Side Dichotomy, & Finite-Level Passivity
@@ -50,18 +51,13 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.N18N32VermaShiftUniquenessAndConvergenceLock
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Constructive Helpers & Recursive Verma Sequences -/
 
 section Definitions
 
 variable {R : Type*} [CommRing R]
-
-/-- Quantum integer `[k]_q = ∑_{j=0}^{k-1} q^{k - 1 - 2j}` defined recursively so that
-`(q - qi) * qInt q qi k = q^k - qi^k` over every `[CommRing R]` with `q * qi = 1`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
 
 /-- Positive-side (`q > 1`) finite `N18` Verma slot geometric sum:
 `vermaGeomSum qi M = ∑_{m=0}^{M-1} qi^(2m + 1)`. -/
@@ -90,43 +86,18 @@ def vermaMirrorProd (x q : R) : ℕ → R
 /-- Deck involution on an inverse pair `(q, qi)` (`q * qi = 1`): exchanges `q ↔ qi`. -/
 def deckSwap (p : R × R) : R × R := (p.2, p.1)
 
-/-- Exact cleared identity `(q - qi) * qInt q qi k = q^k - qi^k` for every `k : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hinv : q * qi = 1) :
-    ∀ k : ℕ, (q - qi) * qInt q qi k = q ^ k - qi ^ k
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hinv (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hinv n
-      simp only [qInt]
-      calc
-        (q - qi) * ((q + qi) * qInt q qi (n + 1) - qInt q qi n)
-            = (q + qi) * ((q - qi) * qInt q qi (n + 1)) - (q - qi) * qInt q qi n := by ring
-        _ = (q + qi) * (q ^ (n + 1) - qi ^ (n + 1)) - (q ^ n - qi ^ n) := by rw [ih1, ih0]
-        _ = q ^ (n + 2) - qi ^ (n + 2) + (q * qi - 1) * (q ^ n - qi ^ n) := by ring
-        _ = q ^ (n + 2) - qi ^ (n + 2) := by rw [hinv]; ring
-
-/-- Quantum integers are strictly invariant under the `N32` deck involution `q ↔ qi`. -/
-theorem qInt_deck_invariant (q qi : R) :
-    ∀ k : ℕ, qInt qi q k = qInt q qi k
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-      simp only [qInt, qInt_deck_invariant q qi (n + 1), qInt_deck_invariant q qi n]
-      ring
-
 /-- Exact cleared factorization of the `N18` shift denominator:
-`q^(2k) - 1 = q^k * (q - qi) * qInt q qi k` for every `k : ℕ`. -/
+`q^(2k) - 1 = q^k * (q - qi) * qInt (q + qi) k` for every `k : ℕ`. -/
 theorem shift_denom_factor_qInt (q qi : R) (hinv : q * qi = 1) (k : ℕ) :
-    q ^ (2 * k) - 1 = q ^ k * (q - qi) * qInt q qi k := by
+    q ^ (2 * k) - 1 = q ^ k * (q - qi) * qInt (q + qi) k := by
   have hqqi : (q * qi) ^ k = 1 := by rw [hinv, one_pow]
   have hmul : q ^ k * qi ^ k = 1 := by rw [← mul_pow, hinv, one_pow]
   calc
     q ^ (2 * k) - 1 = q ^ k * q ^ k - q ^ k * qi ^ k := by
       rw [hmul, ← pow_add, two_mul]
     _ = q ^ k * (q ^ k - qi ^ k) := by ring
-    _ = q ^ k * ((q - qi) * qInt q qi k) := by rw [h_mul_qInt_eq q qi hinv k]
-    _ = q ^ k * (q - qi) * qInt q qi k := by ring
+    _ = q ^ k * ((q - qi) * qInt (q + qi) k) := by rw [sub_mul_qInt q qi hinv k]
+    _ = q ^ k * (q - qi) * qInt (q + qi) k := by ring
 
 /-- Exact finite-truncation Verma shift telescope identity over every `[CommRing R]`:
 `P_M(x; q) * (1 + x * qi^(2M + 1)) = (1 + x * qi) * P_M(x * qi^2; q)`. -/
@@ -314,7 +285,7 @@ theorem bernoulli_pow_ge_linear {q : R} (hq1 : 1 < q) :
 
 /-- Strict positivity of quantum integers `[k]_q > 0` for all `k ≥ 1` and `q > 1`. -/
 theorem qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
-    (k : ℕ) (hk : 0 < k) : 0 < qInt q qi k := by
+    (k : ℕ) (hk : 0 < k) : 0 < qInt (q + qi) k := by
   have hh : 0 < q - qi := h_pos_of_gt_one hinv hq1
   have hqk : 1 < q ^ k := pow_gt_one_of_gt_one hq1 k hk
   have hqik_pos : 0 < qi ^ k := pow_pos_of_pos (inv_pos_of_gt_one hinv hq1) k
@@ -324,7 +295,7 @@ theorem qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
     rw [mul_one, mul_comm, hmul] at hlt
     exact hlt
   have hdiff : 0 < q ^ k - qi ^ k := by linarith
-  rw [← h_mul_qInt_eq q qi hinv k] at hdiff
+  rw [← sub_mul_qInt q qi hinv k] at hdiff
   exact pos_of_mul_pos_right hdiff hh.le
 
 /-! ## §2. Theorem 1 — `N18` Single-Step Verma Shift-Invariance Uniqueness -/
@@ -347,7 +318,7 @@ theorem n18_verma_shift_additive_uniqueness
     (hshift' : ∀ k : ℕ, 0 < k →
       (k : R) * (q ^ (2 * k) - 1) * c' k = (-1 : R) ^ (k - 1) * q ^ k * (q - qi)) :
     (∀ k : ℕ, c k = c' k) ∧
-    (∀ k : ℕ, 0 < k → (k : R) * qInt q qi k * c k = (-1 : R) ^ (k - 1)) ∧
+    (∀ k : ℕ, 0 < k → (k : R) * qInt (q + qi) k * c k = (-1 : R) ^ (k - 1)) ∧
     c 1 = 1 ∧
     2 * (q + qi) * c 2 = -1 ∧
     3 * (q ^ 2 + 1 + qi ^ 2) * c 3 = 1 := by
@@ -366,15 +337,15 @@ theorem n18_verma_shift_additive_uniqueness
           linarith
         apply mul_left_cancel_of_pos hden
         rw [hshift (m + 1) hk, hshift' (m + 1) hk]
-  have hqint_id : ∀ k : ℕ, 0 < k → (k : R) * qInt q qi k * c k = (-1 : R) ^ (k - 1) := by
+  have hqint_id : ∀ k : ℕ, 0 < k → (k : R) * qInt (q + qi) k * c k = (-1 : R) ^ (k - 1) := by
     intro k hk
     have hfac : 0 < q ^ k * (q - qi) := mul_pos (pow_pos_of_pos hqpos k) hhpos
     apply mul_left_cancel_of_pos hfac
     have h1 := hshift k hk
     have h2 := shift_denom_factor_qInt q qi hinv k
     calc
-      (q ^ k * (q - qi)) * ((k : R) * qInt q qi k * c k)
-          = (k : R) * (q ^ k * (q - qi) * qInt q qi k) * c k := by ring
+      (q ^ k * (q - qi)) * ((k : R) * qInt (q + qi) k * c k)
+          = (k : R) * (q ^ k * (q - qi) * qInt (q + qi) k) * c k := by ring
       _ = (k : R) * (q ^ (2 * k) - 1) * c k := by rw [← h2]
       _ = (-1 : R) ^ (k - 1) * q ^ k * (q - qi) := h1
       _ = (q ^ k * (q - qi)) * (-1 : R) ^ (k - 1) := by ring
@@ -383,12 +354,12 @@ theorem n18_verma_shift_additive_uniqueness
     simpa [qInt] using h1
   have hc2 : 2 * (q + qi) * c 2 = -1 := by
     have h2 := hqint_id 2 (by decide)
-    have hq2 : qInt q qi 2 = q + qi := by simp [qInt]
+    have hq2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
     rw [hq2] at h2
     simpa using h2
   have hc3 : 3 * (q ^ 2 + 1 + qi ^ 2) * c 3 = 1 := by
     have h3 := hqint_id 3 (by decide)
-    have hq3 : qInt q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+    have hq3 : qInt (q + qi) 3 = q ^ 2 + 1 + qi ^ 2 := by
       simp only [qInt]
       linear_combination 2 * hinv
     rw [hq3] at h3
@@ -474,7 +445,7 @@ theorem n18_shift_invariance_eliminates_non_verma_alternatives
     -- (1) Pure linear (c_2 = 0) fails
     (2 * (q + qi) * (0 : R) ≠ -1) ∧
     -- (2) Pure quadratic / power-law α ≥ 2 (c_1 = 0) fails
-    ((1 : R) * qInt q qi 1 * (0 : R) ≠ 1) ∧
+    ((1 : R) * qInt (q + qi) 1 * (0 : R) ≠ 1) ∧
     -- (3) Saturating x/(1+x) (c_2 = -1) fails strictly: 2(q+qi)(-1) < -1
     (2 * (q + qi) * (-1 : R) < -1) ∧
     -- (4) Rescaled weight r ≠ 1 fails unit linear slope
