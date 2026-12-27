@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-27T11:09:20Z
+updated_at: 2026-12-27T20:23:29Z
 parent: qou-2tzh
 targets:
     - 'prop:fold-level-ladder-scaling'
@@ -222,3 +222,6 @@ The channel-split Wigner energy, contact-counted exactly, leaves only the odd-od
 
 ## 2026-12-27 — backup: contacts on the odd pair (no new PR; algebra only)
 If the odd pn pair carries its own contacts instead of an even share of the nucleus's contacts, its isospin part is that pair's force alone. In the channel split, 4F = Σ(1 − st) + Δ(s − t). For S = 1, T = 0 (s = +1, t = −1) the Δ part is Δ/2 per contact, with Δ = (4/3)(b_pair − b_like) = 0.644 MeV. Over z = 12 contacts that is 3.86 MeV, and it does not depend on A. Any A-independent term has D(10)/D(58) = 1 against the measured 3.10; this is the same failure as the constant P0 of 2026-12-19. So uneven counting fixes the size at light A only by losing the fall with A. Scope (a). What remains open: a pair term whose count per nucleus falls with A, somewhere between the even-share dilution (too steep, too small) and one undiluted pair (flat).
+
+## 2026-12-27 21:00Z — surface-shared pair term (PR https://github.com/litlfred/qou/pull/20999)
+Shape test, preregistered (0c8397a331): CV of D_AME x count over A = 10-58 is 0.230 for production's surface sites S, 0.249 for the open folding layer, 0.257 for A. Surface share fails (S1, S2): production's cluster is almost all surface below A ~ 60 (S = A to A = 18, 48 at A = 58), so it behaves like the even share. Open-layer share jumps at 16 and 40 (S3 held). Scope (a). Still open: a count tied to the odd pair's own neighbourhood that is not a site count, a larger pn/like edge gap, a term outside contact counting.
