@@ -159,7 +159,7 @@ theorem mass_split (q g g' ap am Z P : R) :
 
 /-- **The weights are determined,** when `g² + g'²` is a unit and `q² + 1` is not a zero divisor. If
 the mass form is `-q` times the charged, `Z` and photon parts of the kinetic form with weights
-`mW`, `mZ`, `mP`, then `mW (g² + g'²) = mZ g²` and `mP = 0`. -/
+`mW`, `mZ`, `mP`, then these are `g²`, `g² + g'²` and `0`. So `mW (g² + g'²) = mZ g²`. -/
 theorem mass_relation (q qi g g' mW mZ mP : R) (hq : q * qi = 1) (hr : IsRegular (q ^ 2 + 1))
     (hN : IsUnit (g ^ 2 + g' ^ 2))
     (h : ∀ ap am Z P : R,
@@ -167,7 +167,8 @@ theorem mass_relation (q qi g g' mW mZ mP : R) (hq : q * qi = 1) (hr : IsRegular
         = -q * (mW * ((q ^ 2 + 1) * (ap * am))
           + mZ * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * Z ^ 2)
           + mP * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * P ^ 2))) :
-    mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2 ∧ mP = 0 := by
+    (mW = g ^ 2 ∧ mZ = g ^ 2 + g' ^ 2 ∧ mP = 0) ∧
+      mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2 := by
   obtain ⟨n, hn⟩ := hN.exists_right_inv
   have a := (h 1 1 0 0).symm.trans (mass_split q g g' 1 1 0 0).2
   have b := (h 0 0 1 0).symm.trans (mass_split q g g' 0 0 1 0).2
@@ -183,7 +184,7 @@ theorem mass_relation (q qi g g' mW mZ mP : R) (hq : q * qi = 1) (hr : IsRegular
     simp only
     linear_combination qi ^ 2 * n * c
       - (q ^ 2 + 1) * mP * ((q * qi + 1) * hq + q ^ 2 * qi ^ 2 * hn))
-  exact ⟨by rw [hW, hZ]; ring, hP⟩
+  exact ⟨⟨hW, hZ, hP⟩, by rw [hW, hZ]; ring⟩
 
 /-- **The photon is massless:** the gauge word kills the vacuum when `g a₀ = g' b` and there is no
 charged part. -/
@@ -248,7 +249,8 @@ theorem weak_mixing_bidoublet (q qi g g' : R) (hq : q * qi = 1) :
         = -q * (mW * ((q ^ 2 + 1) * (ap * am))
           + mZ * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * Z ^ 2)
           + mP * (-q * (q ^ 2 + 1) * (g ^ 2 + g' ^ 2) * P ^ 2))) →
-      mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2 ∧ mP = 0) ∧
+      (mW = g ^ 2 ∧ mZ = g ^ 2 + g' ^ 2 ∧ mP = 0) ∧
+      mW * (g ^ 2 + g' ^ 2) = mZ * g ^ 2) ∧
     (∀ A B : Triplet R,
       invForm q (A.up q qi) B + invForm q ⟨qi ^ 2 * A.ap, A.a0, q ^ 2 * A.am⟩ (B.up q qi) = 0 ∧
       invForm q (A.down q qi) ⟨q ^ 2 * B.ap, B.a0, qi ^ 2 * B.am⟩

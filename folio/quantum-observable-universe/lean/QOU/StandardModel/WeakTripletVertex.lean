@@ -19,8 +19,10 @@ import Mathlib.Tactic.Ring
 `q⁴` and on the singlet channel `q⁻⁴` (`word_on_triplet`, `word_on_singlet`), and `σ⁴ = 1` when
 `q² = 1` (`word_at_one`).
 
-**A crossing contains one triplet exchange.** With `e = q - σ` and `X = (q + q⁻¹) e - 1`, both
-crossings are a scalar minus the same `X` (`crossing_exchange`, `crossing_inv_exchange`).
+**The two crossings contain the same `X`.** With `e = q - σ` and `X = (q + q⁻¹) e - 1`, both
+crossings are a scalar minus `X` (`crossing_exchange`, `crossing_inv_exchange`). `X` is `-1` on the
+triplet and `[2]² - 1` on the singlet (`exchange_values`). That it is the exchange of one triplet
+between the strands is a reading, not a theorem here.
 
 **The two strands.** `cross` is the crossing on the states of two strands. The triplet is the kernel
 of `q - σ` (`triplet_iff`) and the singlet is the eigenvector for `-q⁻¹` (`cross_cup`).
@@ -77,17 +79,17 @@ theorem word_at_one (q qi : R) (h : q = qi) (σ : A) (hecke : σ * σ = (q - qi)
   have h2 : σ * σ = 1 := by rw [hecke, h, sub_self, zero_smul, zero_add]
   rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, pow_two, h2, one_mul]
 
-/-- The triplet exchange between two strands, times `q + q⁻¹`. -/
+/-- The element `X = [2] e - 1`, with `e = q - σ`. It is read as a triplet exchange. -/
 def exchange (q qi : R) (σ : A) : A := (q + qi) • (q • 1 - σ) - 1
 
-/-- A crossing is a scalar minus one triplet exchange. -/
+/-- A crossing, times `[2]`, is a scalar minus `X`. -/
 theorem crossing_exchange (q qi : R) (hq : q * qi = 1) (σ : A) :
     (q + qi) • σ = q ^ 2 • (1 : A) - exchange q qi σ := by
   have h : (q + qi) * q = q ^ 2 + 1 := by linear_combination hq
   rw [exchange, smul_sub, smul_smul, h]
   module
 
-/-- The inverse crossing `σ - (q - q⁻¹)` is a scalar minus the same exchange. -/
+/-- The inverse crossing `σ - (q - q⁻¹)` is a scalar minus the same `X`. -/
 theorem crossing_inv_exchange (q qi : R) (hq : q * qi = 1) (σ : A) :
     (q + qi) • (σ - (q - qi) • 1) = qi ^ 2 • (1 : A) - exchange q qi σ := by
   have h : (q + qi) * (q - qi) = q ^ 2 - qi ^ 2 := by ring
@@ -203,6 +205,47 @@ theorem cross_word (q qi : R) (hq : q * qi = 1) :
       cross_smul, smul_smul]
     congr 1
     ring
+
+/-- The total charge operator `K ⊗ K` of two strands. -/
+def charge2 (q qi : R) (f : V2 R) : V2 R := fun i j => kk q qi i * kk q qi j * f i j
+
+/-- The crossing commutes with the total charge. -/
+theorem cross_charge (q qi : R) (f : V2 R) :
+    cross q qi (charge2 q qi f) = charge2 q qi (cross q qi f) := by
+  funext i j
+  fin_cases i <;> fin_cases j <;> simp [cross, charge2, kk] <;> ring
+
+/-- So the word `σ⁴` commutes with the total charge. -/
+theorem cross_word_charge (q qi : R) (f : V2 R) :
+    (cross q qi)^[4] (charge2 q qi f) = charge2 q qi ((cross q qi)^[4] f) := by
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp, id, cross_charge]
+
+/-- `X = [2] (q - σ) - 1` is `-1` on the triplet and `[2]² - 1` on the singlet. -/
+theorem exchange_values (q qi : R) (hq : q * qi = 1) :
+    (∀ f : V2 R, cross q qi f = q • f → (q + qi) • (q • f - cross q qi f) - f = -f) ∧
+      (q + qi) • (q • cup q - cross q qi (cup q)) - cup q = ((q + qi) ^ 2 - 1) • cup q := by
+  constructor
+  · intro f h
+    rw [h]; simp
+  · rw [cross_cup q qi hq]; module
+
+/-- When `q + q⁻¹` is a unit, two strands are the sum of the triplet and the singlet: every state is
+in one way a state of the triplet plus a multiple of the singlet. -/
+theorem triplet_add_singlet (q qi : R) (hq : q * qi = 1) (h2 : IsUnit (q + qi)) (f : V2 R) :
+    ∃! c : R, cross q qi (f - c • cup q) = q • (f - c • cup q) := by
+  obtain ⟨n, hn⟩ := h2.exists_right_inv
+  have key : ∀ c : R, cross q qi (f - c • cup q) = q • (f - c • cup q) ↔
+      q * (q + qi) * c = q * f 0 1 - f 1 0 := by
+    intro c
+    rw [triplet_iff q qi hq]
+    simp [cup, b2]
+    constructor <;> intro h
+    · linear_combination h + c * hq
+    · linear_combination h - c * hq
+  refine ⟨qi * n * (q * f 0 1 - f 1 0), (key _).2 ?_, fun c hc => ?_⟩
+  · linear_combination (q * f 0 1 - f 1 0) * ((q + qi) * n * hq + hn)
+  · have := (key c).1 hc
+    linear_combination qi * n * this - c * ((q + qi) * n * hq + hn)
 
 /-- The vertex: two strands in the triplet are absorbed by a third. -/
 def vertex (q : R) : V3 R →+ V1 R where
@@ -372,14 +415,20 @@ theorem weak_triplet_vertex {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algeb
       (∀ f : V2 R, cross q qi (raise2 q qi f) = raise2 q qi (cross q qi f)) ∧
       (∀ f : V2 R, cross q qi (lower2 q qi f) = lower2 q qi (cross q qi f)) ∧
       (∀ f : V2 R, cross q qi f = q • f → (cross q qi)^[4] f = q ^ 4 • f) ∧
-      (cross q qi)^[4] (cup q) = qi ^ 4 • cup q) := by
+      (cross q qi)^[4] (cup q) = qi ^ 4 • cup q ∧
+      (∀ f : V2 R, (cross q qi)^[4] (charge2 q qi f) = charge2 q qi ((cross q qi)^[4] f)) ∧
+      ((∀ f : V2 R, cross q qi f = q • f → (q + qi) • (q • f - cross q qi f) - f = -f) ∧
+        (q + qi) • (q • cup q - cross q qi (cup q)) - cup q = ((q + qi) ^ 2 - 1) • cup q) ∧
+      (IsUnit (q + qi) → ∀ f : V2 R,
+        ∃! c : R, cross q qi (f - c • cup q) = q • (f - c • cup q))) := by
   refine ⟨⟨vertex_smul q, vertex_raise q qi hq, vertex_lower q qi hq, vertex_neutral q, vertex_cup q,
     absorb_plus q, absorb_minus q⟩, vertex_unique q qi hq, no_singlet_vertex q qi,
     ⟨crossing_exchange q qi hq σ, crossing_inv_exchange q qi hq σ⟩,
     ⟨charge_commutes_word σ, word_on_triplet q qi hq σ hecke, word_on_singlet q qi hq σ hecke,
       fun h => word_at_one q qi ?_ σ hecke⟩,
     cross_hecke q qi hq, triplet_iff q qi hq, cross_cup q qi hq, cross_raise q qi hq,
-    cross_lower q qi hq, cross_word q qi hq⟩
+    cross_lower q qi hq, (cross_word q qi hq).1, (cross_word q qi hq).2,
+    cross_word_charge q qi, exchange_values q qi hq, triplet_add_singlet q qi hq⟩
   linear_combination -q * hq + qi * h
 
 end QOU.StandardModel.WeakTripletVertex

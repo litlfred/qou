@@ -1,6 +1,6 @@
 The idea is that charge conservation leaves six numbers to choose, and symmetry ties all six to one of them.
 
-*The crossing.* Substitution gives $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma s = -q^{-1}s$, and $\sigma$ commutes with raising and lowering. For a state $f$ with coefficients $f_{ud}$ and $f_{du}$, the equation $\sigma f = qf$ says $f_{du} = q f_{ud}$ and nothing else. So the kernel of $q - \sigma$ has the three spanning states given.
+*The crossing.* Substitution gives $\sigma^2 = (q - q^{-1})\sigma + 1$ and $\sigma s = -q^{-1}s$, and $\sigma$ commutes with raising and lowering. For a state $f$ with coefficients $f_{ud}$ and $f_{du}$, the equation $\sigma f = qf$ says $f_{du} = q f_{ud}$ and nothing else. So the kernel of $q - \sigma$ has the three spanning states given. The state $f - c\,s$ lies in this kernel exactly when $q\,[2]\,c = q f_{ud} - f_{du}$. When $[2]$ is a unit there is one such $c$, so $V \otimes V$ is the sum of the triplet and the singlet.
 
 *Items 1 and 2.* A map that conserves charge sends $uud, udu, duu$ to multiples of $u$, sends $ddu, dud, udd$ to multiples of $d$, and kills $uuu$ and $ddd$. Let $c$ be the coefficient at $udu$.
 
