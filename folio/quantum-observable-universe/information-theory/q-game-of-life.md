@@ -53,7 +53,7 @@ $$
   \frac{q \eta_q}{3  (q - 1)^2  |\mathcal{L}|}.
 $$
 
-**Well-definedness condition.** The evolution is well-defined only when the Toffoli diagonal $P_{7,7}(q)$ is positive and the flip amplitude $P_{7,6}(q)$ is **non-zero**. With Markov parameter $z = q^3/(q^2+1)$, the two amplitudes are
+**Well-definedness condition.** The evolution by braids is well-defined only when the Toffoli diagonal $P_{7,7}(q)$ is positive and the flip amplitude $P_{7,6}(q)$ is **non-zero**. With Markov parameter $z = q^3/(q^2+1)$, the two amplitudes are
 
 $$
   P_{7,7}(q) \,=\, \frac{q^{3}\bigl(q^{4}+1\bigr)}{\bigl(q^{2}+1\bigr)^{2}},
