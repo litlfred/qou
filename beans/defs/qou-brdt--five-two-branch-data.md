@@ -19,3 +19,4 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). `prop:five-tw
 - [ ] Page; second reading; owner card.
 
 2026-12-27: `QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum`; head 24ffd058641fbb50d5281613cfba6a78cd4c8ac2 on claude/project-thread-g0novz.
+Issue #21019.

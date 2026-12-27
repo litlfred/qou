@@ -35,4 +35,4 @@ Read at 0356e9a0f9: the six pages, their proofs and the Lean statements. All six
 
 **Condition (one clause).** discrete-self-similarity-factors says "an ordered commutative ring". The proof uses λ²(T - t) > 0, and that a product of factors is positive. Lean assumes this (`IsStrictOrderedRing`). Add "in which the product of two positive elements is positive", as on the other pages of this change. If only this clause changes, the condition is settled without another reading.
 
-2026-12-27: condition of the second reading settled (clause in prop:discrete-self-similarity-factors); head 87a29832b2d8dc8cb23b1b2fa239bd1a0b216070.
+2026-12-27: condition of the second reading settled (clause in prop:discrete-self-similarity-factors); head f6314a010c3ab212e661c8bb5ec7e25007c9fe0d.
