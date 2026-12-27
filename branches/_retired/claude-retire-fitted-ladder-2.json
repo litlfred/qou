@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-retire-fitted-ladder-2",
+  "branch": "claude/retire-fitted-ladder-2",
+  "pr": 20411,
+  "prClosedAt": "2026-12-27T04:29:57Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T05:54:59Z",
+    "commit": "ae1f38fd7cc956b7b5d611299ad1d2335464f04d",
+    "base": "4f03196b926f918061150ac671b41117448338a5",
+    "builder": "agent"
+  }
+}

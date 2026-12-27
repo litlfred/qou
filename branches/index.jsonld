@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-rordpb/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-rordpb/_build-record.json"
+      },
+      "slug": "claude-project-thread-rordpb",
+      "branch": "claude/project-thread-rordpb",
+      "commit": "f93915eb08ba3c4bf61f0333f7cb6fc7e764e044",
+      "builtAt": "2026-12-27T05:52:59Z",
+      "pr": 20445,
+      "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
