@@ -1520,6 +1520,16 @@
    "pr": "qou-aq30 second half",
    "reason": "Hand-reviewed 2026-12-23 (every sentence that names a field): the sentence reports the hypothesis of a cited theorem on Poisson structures."
   },
+  "folio/quantum-observable-universe/mechanics-of-the-aether/oq-su2-little-q-jacobi-basis.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-27 (every sentence that names a field): the statement is over an integral domain in which the elements 1 - q^(2(m+1)) are units; the one remark that names a field says what this condition means there.",
+   "pr": "qou-aq30, DR-2903"
+  },
+  "folio/quantum-observable-universe/nuclear-interactions/casimir-polynomial-n-strands.md": {
+   "field_on_ring_algebra": 1,
+   "reason": "Hand-reviewed 2026-12-27 (every sentence that names a field): the statement is over a commutative ring in which q^a - 1 is a unit for every integer a other than 0; the one sentence that names a field says what this condition means there.",
+   "pr": "qou-aq30, DR-2903"
+  },
   "folio/quantum-observable-universe/observations/double-slit-intro.md": {
    "overbundled_qou_axiom": 1,
    "pr": "qou-aq30 second half",
