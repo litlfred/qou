@@ -13,7 +13,7 @@ $$
 $$
 No limit $q \to 1$ is used. The ranks come from the form, and $n = 2$ comes from the Noetherian condition and from chirality.
 
-**Condition (N) is special.** For a self-dual object as in item 1 the ranks are $n^2 - 1$ and $1$. They satisfy (N) only for $n = 2$. Every rank $n \ge 2$ occurs: a nondegenerate bilinear form on a space of dimension $n$ over an algebraically closed field gives a crossing as in item 2 \cite{bichon2003}. Condition (N) also fails for symmetries, as the next example shows.
+**Condition (N) is special.** For a self-dual object as in item 1 the ranks are $n^2 - 1$ and $1$. They satisfy (N) only for $n = 2$. Every rank $n \ge 2$ occurs over an algebraically closed field: there the Temperley–Lieb category with loop value $\delta = -(a^2 + a^{-2})$, whose crossing is $a \cdot \mathrm{id} + a^{-1} \cdot \eta \circ \epsilon$, has [fibre functors of every such rank](#prop:fibre-functors-from-forms). Condition (N) also fails for symmetries, as the next example shows.
 
 **Example.** Let $R \neq 0$, and let $2$ be a unit in $R$. Take the $\mathbb{Z}$-graded free $R$-modules of finite rank with the braiding $x \otimes y \mapsto (-1)^{\deg x \deg y}\, y \otimes x$, and let $\tau$ forget the grading. Let $V_0$ have a basis $e_0, e_1$ with $e_0$ in degree $0$ and $e_1$ in degree $1$. The square of the crossing is the identity, and the eigenspaces for $1$ and $-1$ are
 $$

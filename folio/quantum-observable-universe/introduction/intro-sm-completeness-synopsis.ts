@@ -7,6 +7,7 @@ export default prose({
     "gqou-operator-multi-index",
   ],
   uses: [
+    "prop:gauge-hecke-braid-three-faithful",
     "tbl:intro-sm-26-parameters",
     "app:standard-model",
     "prop:qou-flat-d4-operator-exhaustion",
@@ -27,7 +28,6 @@ export default prose({
     "prose:sm-operator-comparison-tables",
   ],
   cites: [
-    "magnus-peluso1969",
   ],
   tags: [
     "introduction",

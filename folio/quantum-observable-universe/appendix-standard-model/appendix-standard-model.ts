@@ -60,6 +60,8 @@ export default chapter({
         "sm-colour-triplet-identification",
         "sm-colour-homfly-level-three",
         "sm-colour-product-crossing-not-hecke",
+        "hecke-algebra-of-flags",
+        "hecke-algebra-of-flags-proof",
         "hecke-algebra-at-two-counts-flags",
         "hecke-algebra-at-two-counts-flags-proof",
         "su5-hypercharge-n3-gate",

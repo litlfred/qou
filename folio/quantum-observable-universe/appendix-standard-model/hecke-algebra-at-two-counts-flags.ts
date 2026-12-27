@@ -5,7 +5,7 @@ export default proposition({
   title: "At parameter 2 the three-strand Hecke algebra counts the flags of the Fano plane",
   lean: { ref: "qou:QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27.s3_bruhat_poincare_and_gl3_order_identity" },
   proofs: ["prf:hecke-algebra-at-two-counts-flags"],
-  uses: ["def:hecke-normal-form"],
+  uses: ["def:hecke-normal-form", "prop:hecke-algebra-of-flags"],
   cites: ["iwahori1964"],
   tags: ["standard-model", "hecke-algebra", "bruhat-decomposition", "finite-group", "fano-plane"],
   authorNotes: [
