@@ -2,14 +2,14 @@
 # qou-ch2g
 $schema: bean/1.0.0
 title: 'GAP: Euler characteristic of a triangulation equals 2 - 2g (split from qou-0nr6)'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-12-27T11:05:00Z
-updated_at: 2026-12-27T11:05:00Z
+updated_at: 2026-12-27T11:20:00Z
 parent: qou-6qbv
 ---
 
@@ -22,3 +22,5 @@ Split out of qou-0nr6 on 2026-12-27 (thread "Prove Radó triangulation in Lean";
 **Route.** Simplicial homology of the realization equals singular homology (the comparison theorem), which with Mathlib's homology API gives independence of the triangulation. Several sessions. `MathlibExt/AffineSimplicialEmbedding.lean` and `MayerVietorisEuler` in the corpus already compute homological Euler characteristics; check them first.
 
 No axiom or class may stand in for it.
+
+2026-12-27 claimed (thread "Prove Radó triangulation in Lean"; coordinator relay of owner "keep draining"). Literature and corpus check first.
