@@ -114,4 +114,40 @@ theorem torusRestrict_slx (i j : Fin n) :
   · rfl
   · rw [single_zero]
 
+section StrandProduct
+
+open Finset
+
+variable {m : ℕ}
+
+variable (R q) in
+/-- The product of the matrix coefficients `x_{c(k), d(k)}` over the strands. -/
+noncomputable def strandProd (c d : Fin m → Fin n) : OqSL R q n :=
+  (List.ofFn fun k => slx R q n (c k) (d k)).prod
+
+theorem strandProd_mem (c d : Fin m → Fin n) : strandProd R q c d ∈
+    torusWeight R q ρ κ hρ hκ (∑ k, ρ (c k) + ∑ k, κ (d k)) := by
+  have h := SetLike.list_prod_ofFn_mem_graded (A := torusWeight R q ρ κ hρ hκ) _
+    (fun k => slx R q n (c k) (d k)) fun k => slx_mem (c k) (d k)
+  rwa [List.sum_ofFn, sum_add_distrib] at h
+
+theorem smul_strandProd_mem (a : R) (c d : Fin m → Fin n) : a • strandProd R q c d ∈
+    torusWeight R q ρ κ hρ hκ (∑ k, ρ (c k) + ∑ k, κ (d k)) :=
+  Submodule.smul_mem _ a (strandProd_mem c d)
+
+theorem torusRestrict_strandProd (c d : Fin m → Fin n) :
+    torusRestrict R q ρ hρ (strandProd R q c d) =
+      if c = d then single (∑ k, ρ (c k)) 1 else 0 := by
+  rw [strandProd, map_list_prod, List.map_ofFn]
+  simp only [Function.comp_def, torusRestrict_slx]
+  split_ifs with h
+  · subst h
+    simp only [if_true]
+    rw [prod_ofFn_single]
+    simp [List.ofFn_const]
+  · obtain ⟨k, hk⟩ := Function.ne_iff.1 h
+    exact List.prod_eq_zero (List.mem_ofFn.2 ⟨k, if_neg hk⟩)
+
+end StrandProduct
+
 end QOU.AlgebraicSubstrate.OqMat

@@ -26,8 +26,8 @@ their component.
   orientation; for even `n` it is a boson exactly for the antiparallel orientations.
 * `parallel_neZeroPart`, `unoriented_neZeroPart`: the antiparallel hypothesis cannot be dropped.
   The parallel orientations have a part of non-zero weight, and so has the trace over all labels.
-* `weight_eq_zero`, `braid_weight_eq_zero`: no weight on the objects of the category, and no additive
-  weight of braids, gives the rule. The orientation is needed.
+* `weight_eq_zero`, `braid_weight_eq_zero`: no weight on the objects of the category, and no
+  additive weight of braids, gives the rule. The orientation is needed.
 -/
 
 set_option autoImplicit false
@@ -41,30 +41,6 @@ variable {R : Type*} [CommRing R] {q : Rˣ}
 section General
 
 variable {n m : ℕ} {ρ κ : Fin n → ℤ} {hρ : ∑ i, ρ i = 0} {hκ : ∑ i, κ i = 0}
-
-variable (R q) in
-/-- The product of the matrix coefficients `x_{c(k), d(k)}` over the strands. -/
-noncomputable def strandProd (c d : Fin m → Fin n) : OqSL R q n :=
-  (List.ofFn fun k => slx R q n (c k) (d k)).prod
-
-theorem strandProd_mem (c d : Fin m → Fin n) : strandProd R q c d ∈
-    torusWeight R q ρ κ hρ hκ (∑ k, ρ (c k) + ∑ k, κ (d k)) := by
-  have h := SetLike.list_prod_ofFn_mem_graded (A := torusWeight R q ρ κ hρ hκ) _
-    (fun k => slx R q n (c k) (d k)) fun k => slx_mem (c k) (d k)
-  rwa [List.sum_ofFn, sum_add_distrib] at h
-
-theorem torusRestrict_strandProd (c d : Fin m → Fin n) :
-    torusRestrict R q ρ hρ (strandProd R q c d) =
-      if c = d then single (∑ k, ρ (c k)) 1 else 0 := by
-  rw [strandProd, map_list_prod, List.map_ofFn]
-  simp only [Function.comp_def, torusRestrict_slx]
-  split_ifs with h
-  · subst h
-    simp only [if_true]
-    rw [prod_ofFn_single]
-    simp [List.ofFn_const]
-  · obtain ⟨k, hk⟩ := Function.ne_iff.1 h
-    exact List.prod_eq_zero (List.mem_ofFn.2 ⟨k, if_neg hk⟩)
 
 variable (R q) in
 /-- The form of a closed braid with strand permutation `π`, for a label on each component. -/
@@ -119,8 +95,7 @@ theorem fullTrace_neZeroPart (B : (Fin m → Fin n) → (Fin m → Fin n) → R)
     intro c d
     by_cases hz : B c d = 0
     · simp [neZeroPart, hz]
-    have hm := Submodule.smul_mem _ (B c d)
-      (strandProd_mem (R := R) (q := q) (hρ := hρ) (hκ := hκ) c d)
+    have hm := smul_strandProd_mem (R := R) (q := q) (hρ := hρ) (hκ := hκ) (B c d) c d
     rw [← hB c d hz, ← sum_add_distrib] at hm
     simp only [Pi.add_apply]
     split_ifs with h

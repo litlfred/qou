@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib.Algebra.DirectSum.Decomposition
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Module.Defs
@@ -7,7 +11,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# QOU.Core.HarmonicFormsHaveWeightZero — a `q`-harmonic form is invariant under the Reeb flow
+# A harmonic form of a contact pair is invariant under the Reeb flow
 
 Let `ξ` be the Reeb generator, `ι` the contraction with it, `θ` the exterior product with the
 contact form, and `L = dι + ιd` the Lie derivative. The `q`-Laplacian is `Δ = Dδ + δD`, where `δ` is
@@ -33,7 +37,7 @@ with any weight (`circle_example`).
 
 set_option autoImplicit false
 
-namespace QOU.Core.HarmonicWeight
+namespace HarmonicOfContactPair
 
 variable {R M : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   [AddCommGroup M] [Module R M]
@@ -162,9 +166,8 @@ theorem mem_zero_of_lie_eq_zero [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup
   rw [Equiv.symm_apply_apply, DirectSum.decompose_symm_of] at h2
   exact h2 ▸ SetLike.coe_mem _
 
--- Ref: [leitner2026]
-/-- **There is no harmonic form of non-zero weight.** So every `q`-harmonic form is a boson in the
-sense of `def:fermion-boson-decomposition`. -/
+/-- **There is no harmonic form of non-zero weight.** Every `q`-harmonic form has weight
+zero. -/
 theorem mem_zero_of_harmonic [IsAddTorsionFree M] (𝒜 : ℤ → AddSubgroup M)
     [DirectSum.Decomposition 𝒜] (hB : IsPositivePairing B) (hc : IsContactPair ι θ)
     (hP : ∀ x y, B (θ (ι x)) y = B x (θ (ι y))) (ha : 0 < a)
@@ -211,4 +214,4 @@ theorem circle_example (n a : R) : ∃ (B : R × R →+ R × R →+ R) (d ι θ 
   · intro x; simp [i₁, i₂, p₁, p₂, μ]
   · intro x; simp [i₁, i₂, p₁, p₂, μ]; rfl
 
-end QOU.Core.HarmonicWeight
+end HarmonicOfContactPair

@@ -2833,7 +2833,6 @@ import QOU.Core.HabiroPrimeCyclotomicIdeal
 import QOU.Core.HahnExtonExponents
 import QOU.Core.HalfSpaceGroup
 import QOU.Core.HalfTwistPositions
-import QOU.Core.HarmonicFormsHaveWeightZero
 import QOU.Core.HasseDeltaNegNat
 import QOU.Core.HeatKernelDividedPower
 import QOU.Core.HeckeBlockBondCubicY2111
