@@ -12,7 +12,7 @@ export default conjecture({
     "prop:q-beta-bar-even-kernel-invariant",
     "conj:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:q-beta-c-2-eq-neg-one-structural",
-    "conj:qbeta-c-k-closed-forms",
+    "def:qbeta-d-frame-ck-ladder",
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004", "codata2022"],
   computation: {
