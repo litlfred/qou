@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:48Z
-updated_at: 2026-12-27T04:25:48Z
+updated_at: 2026-12-27T04:52:04Z
 parent: qou-uisz
 ---
 
@@ -19,3 +19,8 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 ## 2026-12-27 04:26Z claimed
 Claimed by 'Derive shell closures and magic numbers'.
+
+
+
+## 2026-12-27 04:52Z settled in Lean
+A clean ladder in u together with bar-evenness forces a constant kernel, so the claim is false in both readings. A kernel is bar-even exactly when its ladder is clean in q·u. The gates that cite it keep their content. KC7 and KC10 in the kernel constraints list conflict for a q-independent ladder in u. An owner card for the PR and the paper wording is pending; keep this bean open.
