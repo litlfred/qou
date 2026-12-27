@@ -12,7 +12,7 @@
   ],
   "label": "rem:curvature-rank-remark",
   "kind": "remark",
-  "title": "Curvature-rank as a reduction count",
+  "title": "Curvature-rank as cup-cap depth",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-curvature-rank",
     "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle"

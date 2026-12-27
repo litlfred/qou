@@ -122,11 +122,9 @@ period theory:
 - *Cellular vs iterated-integral depth.* Defining cellular depth on
   $Z(H_n(q))$ directly by the partition maximum hook length
   $\max_{\square \in \lambda} h(\square)$ gives a filtration on central
-  idempotents that is separate both from the word-level curvature-rank
-  filtration of
-  [curvature-rank stratification of the GB spectral sequence](#conj:curvature-rank-gb-stratification)
-  (which mentions no partition, leaving the word-to-partition bridge
-  unestablished) and from the iterated-integral depth $G^{(n)}$ used
+  idempotents that is separate both from the word-level curvature rank,
+  which [gives every standard basis word rank $\infty$](#prop:curvature-rank-no-gb-stratification)
+  and so indexes no filtration of $H_n(q)$, and from the iterated-integral depth $G^{(n)}$ used
   here. Their precise relationship — e.g. whether amphichiral
   self-conjugate cells correspond to *even* iterated-integral depths —
   remains open.

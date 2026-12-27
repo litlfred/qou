@@ -1,0 +1,3 @@
+The curvature of an element measures how far it is from the lift of its own Hecke image, $C(x) = x - s(\pi x)$. A lifted element is already its own lift: since $\pi \circ s$ is the identity, $\pi(s(h)) = h$, so $s(\pi(s(h))) = s(h)$ and the curvature $C(s(h))$ is zero. The trace of zero is zero on every block, so no block $\mu = (k, \lambda)$ has a nonzero term $y_\mu \chi^\mu(C(s(h)))$, and the least cup-cap count over an empty set of blocks is $\infty$. Hence $r(s(h)) = \infty$, which differs from every finite $r$.
+
+The strata statement is the case $h = T_w$, and the trivial braid is the case $h = 1$ when the section sends $1$ to $1$. A filtration of $H_n(R, q)$ by curvature rank would need some basis element in some finite stratum, and there is none. $\square$

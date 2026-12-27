@@ -11,7 +11,7 @@ export default remark({
     "thm:jones-markov-trace",
     "prop:q-hecke-seminormal-character-closure",
     "conj:unified-curvature-rank-mass-formula",
-    "conj:curvature-rank-gb-stratification",
+    "prop:curvature-rank-no-gb-stratification",
   ],
   authorNotes: [
     {

@@ -12,8 +12,9 @@
   ],
   "label": "def:hecke-curvature-2-cocycle",
   "kind": "definition",
-  "title": "Hecke curvature 2-cocycle $F$",
+  "title": "Hecke curvature $F$ on the BMW algebra",
   "cites": [
+    "references/wenzl1990",
     "references/kassel1995"
   ],
   "tags": [
@@ -27,7 +28,7 @@
   "defines": [
     "hecke-curvature-2-cocycle"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.heckeResidue",
+  "leanRef": "qou:QOU.KohnoBCD.BMW.heckeDefect_eq",
   "text": "hecke-curvature-2-cocycle.md",
   "leanSource": "hecke-curvature-2-cocycle.lean",
   "provenance": "authored"

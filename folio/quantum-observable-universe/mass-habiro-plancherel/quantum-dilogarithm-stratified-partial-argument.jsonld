@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Partial argument for the stratified quantum dilogarithm",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
