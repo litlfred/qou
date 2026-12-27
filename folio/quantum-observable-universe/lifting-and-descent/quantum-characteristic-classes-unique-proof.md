@@ -6,12 +6,12 @@ $$
 $$
 This is the cocycle identity.
 
-*Item 2, for one family of local lifts.* Let $\xi$ and $\xi'$ be two choices of isomorphisms between the same $y_\alpha$. They have the same images, so $\xi'_{\alpha\beta} = \beta_{\alpha\beta}\,\xi_{\alpha\beta}$ for sections $\beta_{\alpha\beta}$ of $\mathcal{B}$, and
+*Item 2.* Let $\xi$ and $\xi'$ be two choices of isomorphisms between the same $y_\alpha$. They have the same images, so $\xi'_{\alpha\beta} = \beta_{\alpha\beta}\,\xi_{\alpha\beta}$ for sections $\beta_{\alpha\beta}$ of $\mathcal{B}$, and
 $$
   c'_{\alpha\beta\gamma} = c_{\alpha\beta\gamma}\;\beta_{\alpha\beta}\,\beta_{\beta\gamma}\,\beta_{\alpha\gamma}^{-1} .
 $$
 So $c$ and $c'$ are cohomologous.
 
-*Item 2, for a refinement.* Let $V_j \to U_{\rho(j)}$ be a refinement with local lifts $z_j$ over $V_j$, and let $p_j \colon z_j \to y_{\rho(j)}|_{V_j}$ be isomorphisms compatible with the maps to $x$. Then $p_k^{-1}\,\xi_{\rho(j)\rho(k)}\,p_j$ are isomorphisms on the overlaps for the $z_j$. In the product of two of them the inner $p$ cancel, and a central section passes through the outer ones, so their cocycle is the restriction of $c$.
+*Item 3, for a refinement.* Let $V_j \to U_{\rho(j)}$ be a refinement with local lifts $z_j$ over $V_j$, and let $p_j \colon z_j \to y_{\rho(j)}|_{V_j}$ be isomorphisms compatible with the maps to $x$. Then $p_k^{-1}\,\xi_{\rho(j)\rho(k)}\,p_j$ are isomorphisms on the overlaps for the $z_j$. In the product of two of them the inner $p$ cancel, and a central section passes through the outer ones, so their cocycle is the restriction of $c$.
 
-*Item 2, in general.* Take two covers with local lifts $y_\alpha$ and $y'_\mu$. Where both are defined, $\pi(y_\alpha)$ and $\pi(y'_\mu)$ are isomorphic, through $x$. Isomorphisms lift locally from $\mathfrak{G}$ to $\mathfrak{G}'$, so there is a common refinement $\{V_j\}$ on which $y_{\rho(j)}$ and $y'_{\rho'(j)}$ are both isomorphic to one object $z_j$, compatibly with the maps to $x$. By the preceding step the restrictions of $c$ and $c'$ to $\{V_j\}$ are cocycles of isomorphisms between the same local lifts $z_j$, and by the step before it they are cohomologous. So $c$ and $c'$ have the same class in the direct limit. This is the argument of \cite[Lemma 4.12]{yekutieli2010}. $\square$
+*Item 3, in general.* Take two covers with local lifts $y_\alpha$ and $y'_\mu$. Where both are defined, $\pi(y_\alpha)$ and $\pi(y'_\mu)$ are isomorphic, through $x$. Isomorphisms lift locally from $\mathfrak{G}$ to $\mathfrak{G}'$, so there is a common refinement $\{V_j\}$ on which $y_{\rho(j)}$ and $y'_{\rho'(j)}$ are both isomorphic to one object $z_j$, compatibly with the maps to $x$. By the preceding step the restrictions of $c$ and $c'$ to $\{V_j\}$ are cocycles of isomorphisms between the same local lifts $z_j$, and by item 2 they are cohomologous. So $c$ and $c'$ have the same class in the direct limit. This is the argument of \cite[Lemma 4.12]{yekutieli2010}. $\square$

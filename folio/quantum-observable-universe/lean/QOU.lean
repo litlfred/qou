@@ -3848,6 +3848,7 @@ import QOU.LiftingDescent.UqSl2Casimir
 import QOU.LiftingDescent.UqSl2Center
 import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
+import QOU.LiftingDescent.GerbeLiftingCriterion
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
