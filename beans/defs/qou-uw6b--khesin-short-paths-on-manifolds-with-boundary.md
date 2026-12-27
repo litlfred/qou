@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:31:57Z
+updated_at: 2026-12-27T23:32:50Z
 parent: qou-5vkl
 ---
 
@@ -111,3 +111,30 @@ Items 2 (the interior is simply connected) and 3 (linking numbers in the interio
 - InwardDeformation.lean: the interior is simply connected, given an inward deformation. The deformation's existence (collar, Brown 1962, ref brown1962-collar) is a hypothesis D, still open in Lean.
 - InteriorLink.lean: link_val, a linking number in an open U carries over to M. The converse (a spanning disc avoiding the boundary) is OPEN.
 - Next: item 1 (compactness replaced by a compactly supported measure), and assembly.
+
+## 2026-12-27 23:40Z: item 1 measured
+Of the 155 KhesinClosed files (outside Boundary/) that mention CompactSpace, only 23 USE compactness directly (isCompact_univ x15, Metric.isCompact_of_isClosed_isBounded x6, isClosedMap_snd_of_compactSpace, HasCompactSupport.of_compactSpace, isCompact_iff_compactSpace). The other 132 only pass the instance on. So the replacement is 23 local proofs (compact set K in place of univ) plus threading a hypothesis; the _on lemmas already proved (ChartBallOn, ChartRadiusOn) cover ExistsChartRadius, ExistsNetChart and ExistsInChartBall. The 23 files:
+- Legs.lean
+- Families.lean
+- GeodesicUniform.lean
+- LinkLe.lean
+- TwoFamilies.lean
+- SmoothApproximation.lean
+- MeanHelicity.lean
+- BrokenChords/IsClosedMeet.lean
+- Gauge/IsGaugeChart.lean
+- Gauge/IsGaugeField.lean
+- Gauge/IsGaugeOnBall.lean
+- EdgePieces/ExistsChartRadius.lean
+- GeodesicUniform/ExistsGaugeLeLen.lean
+- CircleMap/EventuallyFar.lean
+- Cones/IsCompactNrmLe.lean
+- LinkLe/ExistsNetChart.lean
+- Punctures/ExistsFill.lean
+- KernelSpread/ExistsDensityLe.lean
+- ManifoldLiouville/ExistsUniformBox.lean
+- MeanHelicity/ExistsInChartBall.lean
+- ShortPaths/KernelCover.lean
+- WindingBound/IntegrableOnInBall.lean
+- DiscExists/ExistsDiscMap.lean
+Slice 4 is on the converse of link_val (a disc pushed off the boundary).
