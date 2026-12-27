@@ -1,4 +1,4 @@
-**Bar-parity decomposition: sinh/cosh interpretation and the $c_k$ ladder**
+**Bar-parity decomposition: sinh/cosh interpretation**
 
 This is the algebraic core of the **sinh/cosh split** under the bar
 involution $\sigma$: any element — in particular $\log\Phi_b$ for the
@@ -22,14 +22,3 @@ $\mathfrak V=\mathrm{Vol}+i\,\mathrm{CS}$:
 The mathematical statement of the [bar-parity (sinh/cosh) decomposition](#prop:phi-b-bar-parity-decomposition) is
 **unconditional**; only this physical identification of the two parts invokes
 the conjecture.
-
-**Consequence for the $c_k$ ladder**
-
-Because the two parts live on the two archimedean saddles, a coefficient's
-**bar-parity predicts its anchor-behaviour**: bar-even coefficients are
-real-$q$ and **anchor-stable**, bar-odd coefficients are root-of-unity and
-**anchor-dependent**. This is confirmed on both available rungs —
-$c_2=-1$ (bar-even) is Taylor-exact, $c_3$ (bar-odd) swings $\approx 2.375\%$
-between the proton and muon anchors — so the ladder element factors as
-$F(q)=F_{\text{even}}(q)\cdot F_{\text{odd}}(q)$ with $F_{\text{odd}}$ the
-modular-double ($\Phi_b$) factor.

@@ -28,15 +28,7 @@ One extracts the leading-order $\varepsilon^1 = 2\hbar_q\big|_{q=1}$ coefficient
 
 The one-dimensional representations ($V_{(3)}$ trivial, $V_{(1,1,1)}$ sign) absorb the full Hopf-Jones value $-2$. The two-dimensional standard representation $V_{(2,1)}$ absorbs half, $-1$. The character-formula scaling by $\dim(V_\lambda)$ accounts for this halving.
 
-**Connection to $c_3 = -2$**
-
-Both one-dimensional representations absorb $-2$ in full. The two-dimensional representation absorbs $-1$, but carries a character-formula multiplicity $\dim V_{(2,1)} = 2$ in the Wedderburn sum. The dimension-weighted sum reproduces the global $c_3$ before Wenzl-bridge re-weighting via $y_\lambda$:
-
-$$
-\dim_q^2(V_{(3)}) (-2) + \dim_q^2(V_{(2,1)}) (-1/2) + \dim_q^2(V_{(1,1,1)}) (-2)
-$$
-
-Evaluating at $q = 1$ yields $1 (-2) + 4 (-1/2) + 1 (-2) = -6$. 
+**Weighted by the Markov trace**
 
 Under the Markov-bridge $y_\lambda$ weighting, $y_\lambda$ at $q=1$ satisfies $\mathrm{tr}_M(1)=1$, $\mathrm{tr}_M(\sigma)=z=1/2$, and $\mathrm{tr}_M(\sigma_1\sigma_2)=z^2=1/4$. This yields $y_{(3)}(1)=1/2$, $y_{(2,1)}(1)=1/4$, and $y_{(1,1,1)}(1)=0$. The sum evaluates to:
 
@@ -48,4 +40,4 @@ This provides the Markov-trace leading-order coefficient $\mathrm{tr}_M(\mathcal
 
 **Significance**
 
-This per-block absorption pattern establishes the foundation for extending the coefficient sequence beyond $c_3$. Higher precision-ladder coefficients $c_k$ for $k \geq 4$ arise from products of the per-block linear-in-$\hbar_q$ factors, producing $\hbar_q^k$ at order $k$. Each block's contribution carries the leading-order Hopf-Jones absorption, modulated by the block's cyclotomic-factor structure ($\Phi_4^2$ for one-dimensional representations; $\Phi_8$ for two-dimensional representations).
+Each block's contribution carries the leading-order Hopf-Jones absorption, modulated by the block's cyclotomic-factor structure ($\Phi_4^2$ for one-dimensional representations; $\Phi_8$ for two-dimensional representations).
