@@ -1,0 +1,27 @@
+{
+  "branch": "claude/figure-eight-one-loop",
+  "sha": "efb005a",
+  "built": "2026-12-27T13:08:00Z (built locally by an agent)",
+  "pr": "20635",
+  "prUrl": "https://github.com/litlfred/qou/pull/20635",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/figure-eight-one-loop",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/efb005aee6f30bad943fba4e4e26aeb08238d040",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-one-loop-asymptotics.html",
+    "en/beans/qou-ct15/index.html",
+    "en/beans/qou-flgf/index.html",
+    "en/beans/qou-hbk3/index.html",
+    "en/beans/qou-mstw/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/figure-eight-one-loop-asymptotics.attestations/index.html",
+    "en/lean/qou/d/QOU.Eightfold.FibreFunctorDimension.dimSeq_succ_ge_n/index.html",
+    "en/lean/qou/d/QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-figure-eight-one-loop-asymptotics/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-figure-eight-one-loop-asymptotics/index.html"
+  ]
+}
