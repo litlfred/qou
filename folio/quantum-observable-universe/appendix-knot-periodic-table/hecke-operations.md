@@ -16,6 +16,6 @@ This replaces every inverse crossing with a positive crossing minus a multiple o
 
 See [Table 1](#tbl:hecke-operations-table1-data).
 
-**Borromean operations** (confinement/gluon field):
+**Borromean operations** (confinement):
 
 See [Table 2](#tbl:hecke-operations-table2-data).

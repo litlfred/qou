@@ -29,6 +29,7 @@ export default proposition({
       date: "2026-12-03",
       body: "The open antecedent `MassTraceIsFibreCategorical` now has an instance: `QOU.BraidsAndKnots.FibreQuantumDimension.fibreQuantumDimensionTrace` (lean/BraidKnotOctonion/FibreQuantumDimensionTrace.lean, sorry-free, axioms propext/Classical.choice/Quot.sound) builds it from the quantum dimensions [dim V_λ]_q/[2]_q^3, checks the three Markov equations at z = q^3/(q^2+1), and composes with the forcing theorem. What remains assumed: the mass channel is read on the closed-diagram layer (named choice N13), and closure = quantum trace is cited (Turaev), not formalised.",
     },
+    { kind: "note", date: "2026-12-27", body: "Closure = quantum trace is now proved in Lean, over every commutative ring and for every rank (thm:braid-closure-quantum-trace, `BraidClosureQuantumTrace.braid_closure_is_quantum_trace`); the text links it in place of the citation of Turaev. The remaining premise is the choice of the closed-diagram layer (N13)." },
     { kind: "status", date: "2026-12-08", body: "Narrowed to the level-3 selection that Lean `markovWeights_eq_jones_of_fibre_categorical` proves (row cap and faithfulness from the two-dimensional fibre, with M1 and M3, force $[2]_q^2 y_{(2,1)} = 1$, $y_{(3)} = 1 - 2y_{(2,1)}$, $z[2]_q = q^2$). Uniqueness at fixed $z$, the general-$n$ weights and the Temperley–Lieb radical are now cited context, not claims; their formalisation is tracked by bean qou-ryeb. Owner card answer \"Apply all 9\" (2026-12-08)." },
     {
       kind: "note",

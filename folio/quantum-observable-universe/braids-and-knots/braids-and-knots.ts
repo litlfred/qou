@@ -445,6 +445,8 @@ export default chapter({
         "topological-vs-pl-link-type",
         "markov-trace-ambient-s3",
         "braid-closure-physical-reading",
+        "removable-curls-force-a-disc",
+        "removable-curls-force-a-disc-proof",
         "exclusion-forces-convention-d",
         "convention-d-is-hecke-twist",
         "stationary-measure-is-pivotal-trace",
