@@ -7864,6 +7864,7 @@ import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.GeneralPosition.VolumeBadVectors
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.GlobalLog
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidDirections
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AvoidIdeal
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.AxisAngle.AxisCoordApply
