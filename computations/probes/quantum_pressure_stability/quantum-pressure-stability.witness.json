@@ -105,8 +105,8 @@
   "q0Anchor": "proton",
   "q0AnchorReason": "S2/S3 evaluate at the proton-pinned q0; S5 reads the proton-pinned production mass table",
   "engine": "python",
-  "computedAt": "2026-12-27T12:26:58.139074+00:00",
+  "computedAt": "2026-12-27T14:12:11.993705+00:00",
   "scriptFile": "quantum_pressure_stability_probe.py",
   "scriptHash": "6f64c059e45d",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
 }

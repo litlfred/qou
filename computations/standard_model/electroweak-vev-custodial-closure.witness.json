@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:13:55.785385+00:00",
-  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:45:55.957519+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_cartan_hypercharge_eps_defect",
@@ -142,7 +142,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 281,
+  "durationMs": 11,
   "computation": "electroweak-vev-custodial-closure",
   "scriptFile": "electroweak_vev_custodial_closure_probe.py",
   "scriptHash": "ccd9e4ef7058",
@@ -154,7 +154,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

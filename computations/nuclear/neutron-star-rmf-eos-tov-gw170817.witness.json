@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:54:08.359289+00:00",
-  "commitSha": "7bf36f35aa3922aff93fcf6f702a941cc8f53c6e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:23:53.861443+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "hvh_saturation_all_5_arms_lt_1e80",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 101,
+  "durationMs": 8,
   "computation": "neutron-star-rmf-eos-tov-gw170817",
   "scriptFile": "neutron_star_rmf_eos_tov_probe.py",
   "scriptHash": "6163bfe9b54a",
@@ -116,7 +116,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -135,7 +135,7 @@
     "flint_dps": 105,
     "tov_dps": 35,
     "output_dps": 85,
-    "duration_ms": 94805,
+    "duration_ms": 13970,
     "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
     "lean_module": "QOU.Nuclear.NeutronStarRMFEosAndCausality"
   },

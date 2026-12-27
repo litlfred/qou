@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:15:15.014217+00:00",
-  "commitSha": "8904cbcd001959525e072f0b1e7de666e37cad40",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:45:53.928168+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_custodial_bidoublet_dim_split_1",
@@ -222,7 +222,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 157,
+  "durationMs": 11,
   "computation": "electroweak-f1-f4-f5-custodial-bridge",
   "scriptFile": "electroweak_f1_f4_f5_custodial_bridge_probe.py",
   "scriptHash": "f332e3914778",
@@ -234,7 +234,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

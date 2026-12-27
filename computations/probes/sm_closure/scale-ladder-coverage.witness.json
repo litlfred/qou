@@ -4,7 +4,7 @@
  "scriptFile": "computations/probes/sm_closure/scale_ladder_coverage_probe.py",
  "scriptHash": "c3630136cfca",
  "inputs": {
-  "weinberg-two-stage-chiral-threshold.witness.json": "b88c57dbe772",
+  "weinberg-two-stage-chiral-threshold.witness.json": "64afc6a6ac9f",
   "seesaw-pmns-weinberg-lock.witness.json": "4dcb9535dc07"
  },
  "ladder": {
@@ -104,6 +104,6 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T12:37:44.229492+00:00",
- "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5"
+ "computedAt": "2026-12-27T14:12:11.786057+00:00",
+ "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T12:39:48.049505+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-27T14:11:28.022841+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "Stage-T2 Strong-CP NN determinant, NNN leakage law, CDVW, FKS hyperbola, and Leutwyler residuals",

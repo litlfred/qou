@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:19:49.234930+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-27T13:13:53.628058+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "stage_t2_symbolic_two_stage_rg_and_discriminator_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "weinberg-two-stage-chiral-threshold",
   "scriptFile": "weinberg_two_stage_chiral_threshold_probe.py",
-  "scriptHash": "d8af34e34f0c",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "0187f2f1f959",
+  "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,

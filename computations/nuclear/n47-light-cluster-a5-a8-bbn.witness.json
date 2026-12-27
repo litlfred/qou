@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T12:26:19.806959+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-27T14:11:34.442186+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_all_9_stage_t2_identities_zero_defect",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 11,
   "computation": "n47-light-cluster-a5-a8-bbn",
   "scriptFile": "n47_light_cluster_a5_a8_bbn_probe.py",
   "scriptHash": "325a66a0b4c9",

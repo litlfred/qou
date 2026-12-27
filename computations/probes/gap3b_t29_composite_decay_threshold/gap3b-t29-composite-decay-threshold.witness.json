@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (80 dps)",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T20:01:26.287408+00:00",
-  "commitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T14:32:04.825803+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "q0_proton_anchor_80dps_matches_Q_MP_and_95dps",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 88,
+  "durationMs": 11,
   "computation": "gap3b-t29-composite-decay-threshold",
   "scriptFile": "gap3b_t29_composite_decay_threshold_probe.py",
   "scriptHash": "df1dd8ccf375",
-  "scriptCommitSha": "4f6ea5f98b79c823b7edfd7e208f8acc3df63fce",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

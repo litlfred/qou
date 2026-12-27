@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T12:39:39.800401+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-27T13:40:53.529175+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_10_polynomial_defects_zero",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 11,
   "computation": "qou-fcc-delta-c-and-nuclear-weak-structure",
   "scriptFile": "qou_fcc_delta_c_and_nuclear_weak_structure_probe.py",
   "scriptHash": "606b33deae17",
@@ -120,7 +120,7 @@
       "uses_external_delta_ns_table": false,
       "uses_external_double_beta_nme": false,
       "lean_module": "QOU.StandardModel.QOUFccDeltaCAndNuclearWeakStructure",
-      "elapsed_ms": 135
+      "elapsed_ms": 92
     },
     "symbolic_verification": {
       "damgaard_fcc_prefactor_cancellation": 0,
