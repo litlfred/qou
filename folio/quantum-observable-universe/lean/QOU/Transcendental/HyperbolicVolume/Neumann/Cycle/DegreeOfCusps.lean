@@ -1,4 +1,5 @@
 import MathlibExt.OrbitChainsRel
+import QOU.Transcendental.HyperbolicVolume.Cusped.VolNeZero
 import QOU.Transcendental.HyperbolicVolume.Cusped.VolumeDegree
 
 /-!
@@ -30,13 +31,7 @@ theorem CuspSystem.exists_degree {Γ S : Type} [Group Γ] [Countable Γ] [MulAct
   rw [hsum] at h2
   simp only [hsum] at h1
   -- the count is an integer
-  haveI : (ae H3.vol).NeBot := ae_neBot.2 fun e => by
-    have h3 := H3.vol_ball basePt one_pos
-    rw [e, Measure.coe_zero, Pi.zero_apply, eq_comm, ENNReal.ofReal_eq_zero] at h3
-    have h4 := Real.self_lt_sinh_iff.2 one_pos
-    have h5 := Real.one_lt_cosh.2 one_ne_zero
-    have h6 : 0 < Real.sinh 1 * Real.cosh 1 - 1 := by nlinarith
-    exact h3.not_gt (mul_pos (mul_pos two_pos Real.pi_pos) h6)
+  haveI : (ae H3.vol).NeBot := ae_neBot.2 vol_ne_zero
   obtain ⟨y₀, hy₀⟩ := h1.exists
   refine ⟨∑ i, orbitDeg Γ Hyperbolic.geom.ω h.ideal.b (c i) (Hyperbolic.geom.L y₀), ?_, ?_⟩
   · filter_upwards [h1] with y hy
