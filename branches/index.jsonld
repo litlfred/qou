@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-qwng9t/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-qwng9t/_build-record.json"
+      },
+      "slug": "claude-project-thread-qwng9t",
+      "branch": "claude/project-thread-qwng9t",
+      "commit": "d1a94b533b81020e88b132b481bc3ef1782066c8",
+      "builtAt": "2026-12-27T16:12:33Z",
+      "pr": 20845,
+      "title": "Strand deletion for signed braid words, and the synergy of alpha emission and beta decay"
+    },
+    {
+      "@id": "./claude-project-thread-elq49c/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-elq49c/_build-record.json"
+      },
+      "slug": "claude-project-thread-elq49c",
+      "branch": "claude/project-thread-elq49c",
+      "commit": "7d416389c76daaf34a4d2e55e82cf1acb3aae082",
+      "builtAt": "2026-12-27T16:11:24Z",
+      "pr": 20835,
+      "title": "Replace five statements with what is proved, retire seven contradicted conjectures"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
