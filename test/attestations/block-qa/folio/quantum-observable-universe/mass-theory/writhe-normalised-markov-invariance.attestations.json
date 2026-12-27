@@ -45,13 +45,14 @@
       {
         "field_hash": {
           "md": "015a6d06b6de",
-          "ts": "5b9a8ee41adf"
+          "ts": "5b9a8ee41adf",
+          "lean": "271a0461b9cc"
         },
         "result": "pass",
         "evidence": "Re-read after a change of one link label (conj: to prop: for transfer-matrix level independence); statement and proof are unchanged. Narrative: with a b = z and b^-1 a = z - h, the trace normalised by a^-m b^-e is unchanged by conjugation and by positive and negative stabilisation. Lean: normTr_conj, normTr_stab_pos, normTr_stab_neg prove the three moves over any commutative ring.",
         "notes": "The author's own reading, not an independent one.",
-        "reviewed_at": "2026-12-27T01:40:16.000Z",
-        "reviewed_sha": "aaa63fd1ebfd025158ad8ca3845f1f6ddca91993",
+        "reviewed_at": "2026-12-27T01:41:46.000Z",
+        "reviewed_sha": "0baee86b23d0458bad5c5812cebfd60870ccb4ea",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
@@ -63,13 +64,14 @@
       {
         "field_hash": {
           "md": "015a6d06b6de",
-          "ts": "5b9a8ee41adf"
+          "ts": "5b9a8ee41adf",
+          "lean": "271a0461b9cc"
         },
         "result": "pass",
         "evidence": "Re-read after a change of one link label (conj: to prop: for transfer-matrix level independence); statement and proof are unchanged. Narrative: with a b = z and b^-1 a = z - h, the trace normalised by a^-m b^-e is unchanged by conjugation and by positive and negative stabilisation. Lean: normTr_conj, normTr_stab_pos, normTr_stab_neg prove the three moves over any commutative ring.",
         "notes": "The author's own reading, not an independent one.",
-        "reviewed_at": "2026-12-27T01:40:16.000Z",
-        "reviewed_sha": "aaa63fd1ebfd025158ad8ca3845f1f6ddca91993",
+        "reviewed_at": "2026-12-27T01:41:46.000Z",
+        "reviewed_sha": "0baee86b23d0458bad5c5812cebfd60870ccb4ea",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
