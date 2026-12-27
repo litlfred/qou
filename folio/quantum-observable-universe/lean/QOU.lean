@@ -8081,6 +8081,7 @@ import QOU.Core.SlTwoColumnSymbol
 import QOU.Core.StraightPoint
 import QOU.Core.VectorAction
 import QOU.Core.HeckeTowerRates
+import QOU.Core.LaplaceProductObstruction
 import QOU.Core.QHarmonicFlowAction
 import QOU.Core.QuantumPlaneYangMills
 import QOU.Core.TwistedYangMills
