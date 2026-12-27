@@ -8,7 +8,7 @@ priority: high
 tags:
     - implicit-rules
 created_at: 2026-12-27T04:35:00Z
-updated_at: 2026-12-27T04:35:00Z
+updated_at: 2026-12-27T20:43:17Z
 parent: qou-imr0
 ---
 
@@ -27,3 +27,5 @@ Since a distance-dependent weight makes the pair sum depend on the word (qou-imr
 c and the fall-off follow from the postulates, or are ruled named choices.
 
 Index of all rules: `docs/audits/2026-12-27-implicit-rules-ledger.md` on branch claude/project-thread-bivb08.
+
+- 2026-12-27T20:43Z: F37 narrowed, not derived (PR #20983, merged 20:42Z; issue #20978; owner tap "Add proof and wording"). prop:bond-fall-off-along-a-line, Lean T2BondFallOff.bond_fall_off: the amplitude multiplies at a site that every route meets, so on a line the fall-off is exponential; it does not when a positive route avoids the site (three touching sites). Still assumed: a strand responds by a nearest-step operator and runs along a line. Second premise, now named in the row: the shell term folds with e^(-r/a)/r, which is never multiplicative. Open: which kernel follows from the model.
