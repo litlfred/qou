@@ -17,5 +17,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21078.
 New results: the number of walks (QOU/FluidDynamics/JonesTraceLinkStates.lean), the bases of the global sections and the consequences of Serre duality (CompactQuantumMetrics/BringCanonicalRing/Statement.lean), the field case of the knot eigenbasis (BraidKnotOctonion/TensorTowerGeneral.lean).
 
 ## Done when
-- [ ] Each page has one Lean theorem that states all of its items.
+- [x] Each page has one Lean theorem that states all of its items. Head 3198ac682715e576558e0c47618166c8de58193d.
 - [ ] Second reading; owner card; merged.
