@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-27T15:50:00Z
+updated_at: 2026-12-27T16:30:00Z
 parent: qou-trd0
 ---
 
@@ -158,3 +158,6 @@ Quiet since 12-26 01:15Z. Re-measured on main 801f7d798f: `--ratchet` 46 PROV_MI
 
 ## 2026-12-27 15:50Z PR #20787 (thread "Drain stability epic, second sibling")
 Four probes now stamp provenance with byte-identical payloads: photon_symmetry, tangent_followups, formal_bridge_a_three_strand_conj, markov/hecke_regular_nf_table (its _HERE_W line sat inside the Lean template string and emit_witness was never called; fixed, `--witness`). 46 -> 42, baseline shrunk by the 7 drained. Next: re-run the producers that failed only for want of python-flint.
+
+## 2026-12-27 16:30Z second commit on PR #20787
+bpp-higher-a-sparse, edge-share-unknown-mechanism re-stamped, values unchanged: 42 -> 40. With python-flint: hecke_h3_exact_fingerprint, weyl_surface_probe, sequential_capture_smallness_probe exit 0 but do not write their witness (print-only path); gg_ntower_probe and leray_dss_galerkin_search exceed 240 s; qbeta_route76_modstd_reach_probe needs Singular; route75 crashes. rev-e-infinity-edge-limit and rev-edge-relaxation-window MOVE on re-run: the upstream enumeration they read now stops at k = 10 (was 12), so not drained here.
