@@ -8,7 +8,7 @@ tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-27T17:14:03Z
+updated_at: 2026-12-27T19:33:55Z
 parent: qou-u3jb
 ---
 
@@ -54,3 +54,19 @@ litlfred/qou#20612 is merged (the restated Lichnerowicz conjecture for the corre
 
 ## 2026-12-27 17:14Z claimed: the O_q(SU(2)) case
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-vr0o: note for 2026-12-27 (the O_q(SU(2)) case)
+
+Status: in progress. A card is posted asking to add the result to the paper. The draft is in /mnt/project-files/suq2-weitzenbock/.
+
+Proved in Lean (`SUq2Weitzenbock.lean`, over a commutative ring, no division):
+- `diagonal_iff`: D^2 mixes the two chiralities unless u(phi+psi) = 0, so a spin shift psi = -phi is forced.
+- `casimir_raise` and `casimir_lower`: Omega = q^n X-X+ + b(n) commutes with both fields.
+- `weitzenbock`: on a charge-m sector, D^2 = u^2 q^(1-m) Omega + scalar, and the scalar is the same on both chiralities.
+
+Still open: a spinor curvature R_q on SU_q(2), defined from a connection, with c(R_q) equal to that scalar. Keep the bean open for it.
+
+## 2026-12-27 19:33Z
+litlfred/qou#20920 merged. The bean stays open for the independent spinor curvature. Claim released.
