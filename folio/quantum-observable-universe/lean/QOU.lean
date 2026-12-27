@@ -4540,6 +4540,8 @@ import QOU.Molecular.SigmaPiMixingBraid
 import QOU.Molecular.VibrationalLadder
 import QOU.Nuclear.A3AntiSelfAdjointLift
 import QOU.Nuclear.A3OffBlockDerivation
+import QOU.Nuclear.ActivationCost
+import QOU.Nuclear.ActivePairOrder
 import QOU.Nuclear.AdmissibleAgreementDeterminesClass
 import QOU.Nuclear.AfreeThetaConstraint
 import QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry
@@ -4890,6 +4892,7 @@ import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
 import QOU.Nuclear.BondGraphUndetermined
 import QOU.Nuclear.CountEnergyMaps
+import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
@@ -4906,6 +4909,7 @@ import QOU.Nuclear.OptionELevelAcceptanceTest
 import QOU.Nuclear.OrientationProjector
 import QOU.Nuclear.OrientedCyclePortUse
 import QOU.Nuclear.OtsukaMonopoleTensor
+import QOU.Nuclear.PairActivation
 import QOU.Nuclear.PairClassEnergyRing
 import QOU.Nuclear.PairClosure27
 import QOU.Nuclear.PairReadoutTensorReduction
@@ -8481,6 +8485,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
+import QOU.BraidsAndKnots.StrandDeletion
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.ColumnForm
