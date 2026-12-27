@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 targets:
     - 'conj:schwinger-measure-computational-time'
@@ -597,3 +597,6 @@ Batch 3 (PR #15754) merged Dec 19. Batch 4 is PR #19242 (open, ready): 7 sites, 
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
+Re-measured on main 801f7d798f: census 5 (ratchet --max 11, so green). Left: phi_k_weight_family_discriminator.py:699 (molien_sum_is_identically_one True/True; the check at line ~409 computes it, so pass that), symbolic_nf_q_degree_magic_probe.py:536 (exact_agreement "True"/"True"; pass the cross-check result), two standard_model probes asserting fitted_parameters "0"/"0" (no check behind it; drop or read the parameter), and witness_reproducibility_check.py (by design). Each fix needs its probe re-run, so its witness changes.

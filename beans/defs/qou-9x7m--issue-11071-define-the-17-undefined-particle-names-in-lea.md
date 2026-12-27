@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 ---
 
@@ -57,3 +57,6 @@ Bonded light nuclei are defined as elements of the Hecke tower with the ruled cu
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
+Re-read: only owner-ruled-open items remain (graviton, neutrino flavour) plus nuclei whose bonds close a cycle. Nothing doable without a new owner ruling.

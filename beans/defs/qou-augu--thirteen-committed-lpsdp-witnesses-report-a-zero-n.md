@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T12:19:51Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 targets:
     - 'prop:operator-selection-lp'
@@ -451,3 +451,6 @@ Audit: docs/audits/2026-12-26-zero-net-dual-witnesses.md. No printed number chan
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
+Open PR https://github.com/litlfred/qou/pull/20270 carries the result (Lean ZeroNetDualH3 + exact audit). Nothing more to do until it merges; then complete. Follow-up named there: float64 inputs in the aK-full and habiro LPs.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 ---
 
@@ -165,3 +165,6 @@ On origin/main 25f7442672: both root copies are gone; only computations/alpha/al
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
+Last open item done on PR https://github.com/litlfred/qou/pull/20783 (commit b6b0ee8e1a): alpha-k-h3-{0..3}.derivation.json re-evaluated on convention D at the proton q0 and cite alpha/alpha-k-jones-markov-h3.witness.json. alpha_2 0.2493 -> 0.3754, alpha_3 0.5514 -> 0.6912; closed forms unchanged; agreement with the witness <= 8.4e-60. derivation_chain_validator PASS. Needs-owner-merge (recorded numbers change). Complete when it merges.

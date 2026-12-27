@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 targets:
     - 'rem:transcendental-accounting'
@@ -48,3 +48,6 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Co
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 15:10Z (thread "Drain stability beans, slice 1 of 5")
+Re-read: library row and Lean for the cases Mathlib reaches are on main (PRs 18586, 18601). The rest needs mixed Tate motives, which Mathlib does not have. Nothing further doable now; stays open (open conjecture rule 13a).
