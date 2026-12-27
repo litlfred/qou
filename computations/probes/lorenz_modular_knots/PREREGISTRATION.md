@@ -76,3 +76,19 @@ reported as such ("to SnapPy precision"); no float enters any claim of identity.
   family is not term-wise positive in general, cf. 8₁₈ in
   `docs/audits/2026-11-27-knot-volume-conjecture.md`).
 - The link K ∪ trefoil (the actual canonical-lift complement) and the Bring analogue.
+
+## Addendum 1 (2026-12-27, after the n ≤ 9 run, before any n ≥ 10 run)
+
+**Deviation, route (b).** spherogram's `jones_polynomial()` needs Sage and cannot run
+here. Route (b) is replaced by (b1) a separate Kauffman state sum over the closed-braid
+diagram, for braids of at most 18 crossings, and (b2) matching against Jones's closed
+form for torus knots T(p,q).
+
+**What the n ≤ 9 run showed.** Of the 125 Lorenz knots, exactly one knot type is
+hyperbolic, at n = 9. It is 12n242 (SnapPy volume 2.82812208833), reached by two words.
+That makes P4 and P5 untestable: they need at least three hyperbolic knots, and at least
+two lengths that each contain one.
+
+**Extension.** The same code and the same predictions P1 to P5, unchanged, are run for
+n = 10 and 11. Nothing else changes. Results for n ≤ 9 are reported as they stand,
+whatever the extension shows.
