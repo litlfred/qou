@@ -15,7 +15,7 @@
   "title": "Block-local binding correction $\\Delta_\\lambda$ as categorical shell structure",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-rho-k-h3a-refinement",
-    "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline"
+    "papers/quantum-observable-universe/blocks/rem-hoefsmit-scattering-pipeline"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-rho-k-h3a-refinement",
   "text": "rho-k-h3a-refinement-interpretation.md",

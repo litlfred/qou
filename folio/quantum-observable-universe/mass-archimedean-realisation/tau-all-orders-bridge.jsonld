@@ -15,7 +15,6 @@
   "title": "Order-mixing map versus distinct invariants for the fibre functor $\\tau$ across the $h$-expansion",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crossed-module-euler-characteristic",
-    "papers/quantum-observable-universe/blocks/conj-geom-universality",
     "papers/quantum-observable-universe/blocks/rem-geom-bridge-status"
   ],
   "cites": [

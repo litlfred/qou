@@ -15,7 +15,7 @@
   "title": "Catalog: body-paper analytic bounds in surreal $\\ordw$-form",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hecke-convergence-bound",
-    "papers/quantum-observable-universe/blocks/conj-hoefsmit-scattering-pipeline",
+    "papers/quantum-observable-universe/blocks/rem-hoefsmit-scattering-pipeline",
     "papers/quantum-observable-universe/blocks/prop-jet-tower-convergence",
     "papers/quantum-observable-universe/blocks/rem-unified-iterative-correction",
     "papers/quantum-observable-universe/blocks/conj-feynman-classical-limit",
