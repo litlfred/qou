@@ -4,12 +4,12 @@ import QOU.Transcendental.SolovayKitaev.WedgeRotation
 /-!
 # Every coordinate plane is tangent to the closed Toffoli–Hadamard group on three wires
 
-Aharonov's circuit acts as a rotation with cosine `-3/4` in the plane of `|111⟩` and `w₃`, and as the
+A variant of Shi's circuit acts as a rotation with cosine `-3/4` in the plane of `|111⟩` and `w₃`, and as the
 identity on the complement. It has infinite order, so its plane is a tangent direction of the closed
 group. Conjugation by circuits then gives the planes of all pairs of basis states
 (`wedge_ket_mem`).
 
-D. Aharonov, arXiv:quant-ph/0301040; Y. Shi, arXiv:quant-ph/0205115.
+Y. Shi, arXiv:quant-ph/0205115.
 
 Archimedean step: T3 `wedgeOp_basis_mem_tangentSpace`
 -/

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-torus-knot-coloured-jones",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-knot-coloured-jones",
+  "kind": "proof",
+  "title": "Proof of the formulas for the coloured Jones polynomials of the torus knots",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-torus-knot-coloured-jones",
+    "papers/quantum-observable-universe/blocks/prop-habiro-trefoil-cyclotomic-expansion"
+  ],
+  "leanVerified": true,
+  "text": "torus-knot-coloured-jones-proof.md",
+  "provenance": "authored"
+}
