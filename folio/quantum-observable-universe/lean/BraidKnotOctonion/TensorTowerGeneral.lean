@@ -288,8 +288,27 @@ theorem proj_eq_zero (h : SeparatedUpTo (R := R) q (m + 1)) {lam : Nat.Partition
   rw [proj_isotypic h h3, Subsingleton.elim (f lam) 0, Pi.single_zero, map_zero]
   rfl
 
+/-- **The direct limit is spanned by the two-row summands**, for any transition maps. -/
+theorem directLimit_eq_sum_proj (h : ∀ i, SeparatedUpTo (R := R) q (i + 1))
+    (f : ∀ i j : ℕ, i ≤ j → Tensor R 2 (i + 1) →ₗ[R] Tensor R 2 (j + 1))
+    (z : Module.DirectLimit (fun i => Tensor R 2 (i + 1)) f) :
+    ∃ (k : ℕ) (w : Nat.Partition (k + 1) → Tensor R 2 (k + 1)),
+      z = ∑ lam, Module.DirectLimit.of R ℕ (fun i => Tensor R 2 (i + 1)) f k (w lam) ∧
+      (∀ lam, proj (h k) lam (w lam) = w lam) ∧
+      ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0 := by
+  obtain ⟨k, v, rfl⟩ := Module.DirectLimit.exists_of z
+  refine ⟨k, fun lam => proj (h k) lam v, ?_, fun lam => ?_, fun lam hl => ?_⟩
+  · rw [← map_sum, sum_proj]
+  · obtain ⟨Φ, h3, -⟩ := exists_isotypic (h k)
+    obtain ⟨g, rfl⟩ := Φ.surjective v
+    show proj (h k) lam (proj (h k) lam (Φ g)) = proj (h k) lam (Φ g)
+    rw [proj_isotypic (h k) h3, proj_isotypic (h k) h3, Pi.single_eq_same]
+  · show proj (h k) lam v = 0
+    rw [proj_eq_zero (h k) hl]; rfl
+
 /-- **The knot eigenbasis at general `q`.** `R` is a commutative ring, `q` a unit of `R` such that
-`q^{2k} - 1` is a unit for `1 ≤ k ≤ n + 1`, and `n = m + 1`. -/
+`q^{2k} - 1` is a unit for `1 ≤ k ≤ n + 1`, and `n = m + 1`. The last two parts: the direct limit, when the hypothesis holds for
+every `n`, and the case of a field. -/
 theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
       IsUnit ((q : R) ^ (2 * k) - 1)) :
     ∃ (h : SeparatedUpTo (R := R) q (m + 1)) (u : Rˣ) (_ : (u : R) = (q : R) + ((q⁻¹ : Rˣ) : R)),
@@ -332,7 +351,29 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
         ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1) = 0)) ∧
     -- the summands with at most two rows span
     (∀ v : Tensor R 2 (m + 1), ∑ lam, proj h lam v = v) ∧
-    ∀ lam : Nat.Partition (m + 1), 2 < (partitionShape lam).colLen 0 → proj h lam = 0 := by
+    (∀ lam : Nat.Partition (m + 1), 2 < (partitionShape lam).colLen 0 → proj h lam = 0) ∧
+    -- so a component of the trace at the identity is nonzero exactly for two rows and `f^λ ≠ 0`
+    (∀ lam : Nat.Partition (m + 1), ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1) ≠ 0 ↔
+      (partitionShape lam).colLen 0 ≤ 2 ∧
+        (Fintype.card (SeminormalGeneral.SYT (partitionShape lam) (m + 1)) : R) ≠ 0) ∧
+    -- if the hypothesis holds for every `n`, the summands span the direct limit
+    ((∀ k : ℕ, 0 < k → IsUnit ((q : R) ^ (2 * k) - 1)) →
+      ∃ h' : ∀ i, SeparatedUpTo (R := R) q (i + 1),
+        ∀ (f : ∀ i j : ℕ, i ≤ j → Tensor R 2 (i + 1) →ₗ[R] Tensor R 2 (j + 1))
+          (z : Module.DirectLimit (fun i => Tensor R 2 (i + 1)) f),
+          ∃ (k : ℕ) (w : Nat.Partition (k + 1) → Tensor R 2 (k + 1)),
+            z = ∑ lam, Module.DirectLimit.of R ℕ (fun i => Tensor R 2 (i + 1)) f k (w lam) ∧
+            (∀ lam, proj (h' k) lam (w lam) = w lam) ∧
+            ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0) ∧
+    -- over a field: the hypothesis, simplicity, no maps between different summands, detection
+    (IsField R →
+      ((∀ k : ℕ, 0 < k → q ^ k ≠ 1) → ∀ k : ℕ, 0 < k → IsUnit ((q : R) ^ (2 * k) - 1)) ∧
+      (∀ (lam : Nat.Partition (m + 1)) (x y : mult (R := R) q lam), x ≠ 0 →
+        ∃ u ∈ slAlg (R := R) q m, u x = y) ∧
+      (∀ lam mu : Nat.Partition (m + 1), lam ≠ mu → ∀ φ : mult (R := R) q lam →ₗ[R] mult (R := R) q mu,
+        (∀ u ∈ slAlg (R := R) q m, ∀ x x' : mult (R := R) q lam, u x = x' → u (φ x) = φ x') → φ = 0) ∧
+      (CharZero R → ∀ lam : Nat.Partition (m + 1), (partitionShape lam).colLen 0 ≤ 2 →
+        ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1) ≠ 0)) := by
   obtain ⟨h, -, -, -, -, hB, hU⟩ := tensor_tower_decomposition (R := R) (q := q) (m := m)
     fun k hk hk' => hq k hk (by omega)
   have h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R)) := by
@@ -345,9 +386,27 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
   have hT : ∀ T : MarkovTraceFamily R (q : R) ((q⁻¹ : Rˣ) : R) (((u⁻¹ : Rˣ) : R) * (q : R) ^ 2),
       ∀ x, T.tr m x = ((u⁻¹ : Rˣ) : R) ^ (m + 1) * qtr q m x := fun T x =>
     HeckeCoset.markovTrace_unique T (markovFamily q u hu) m x
+  have h1 : ∀ lam : Nat.Partition (m + 1), (partitionShape lam).colLen 0 ≤ 2 → ∃ w : Rˣ,
+      ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1)
+        = w * (Fintype.card (SeminormalGeneral.SYT (partitionShape lam) (m + 1)) : R) := fun lam hl => by
+    obtain ⟨w, hw⟩ := weight_isUnit hq hl
+    refine ⟨u⁻¹ ^ (m + 1) * w, ?_⟩
+    rw [character_one, ← hw, Units.val_mul, Units.val_pow_eq_pow_val, mul_assoc]
+  have h0 : ∀ lam : Nat.Partition (m + 1), 2 < (partitionShape lam).colLen 0 →
+      ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1) = 0 := fun lam hl => by
+    rw [weight_eq_zero hl, zero_mul, mul_zero]
+  have hne : ∀ lam : Nat.Partition (m + 1),
+      ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam 1) ≠ 0 ↔
+        (partitionShape lam).colLen 0 ≤ 2 ∧
+          (Fintype.card (SeminormalGeneral.SYT (partitionShape lam) (m + 1)) : R) ≠ 0 := fun lam => by
+    by_cases hl : (partitionShape lam).colLen 0 ≤ 2
+    · obtain ⟨w, hw⟩ := h1 lam hl
+      rw [hw, ne_eq, Units.mul_right_eq_zero]
+      exact ⟨fun h => ⟨hl, h⟩, And.right⟩
+    · exact ⟨fun h => absurd (h0 lam (not_le.1 hl)) h, fun h => absurd h.1 hl⟩
   refine ⟨h, u, hu, ?_, fun _ lam => ⟨fun h0 => ?_, mult_eq_bot⟩, adjoin_gl_eq_sl h, hU,
-    fun lam hl => ?_, fun T x => ⟨?_, ?_⟩, ⟨markovFamily q u hu⟩, fun lam => ⟨fun hl => ?_, fun hl => ?_⟩,
-    sum_proj h, fun lam hl => proj_eq_zero h hl⟩
+    fun lam hl => ?_, fun T x => ⟨?_, ?_⟩, ⟨markovFamily q u hu⟩, fun lam => ⟨h1 lam, h0 lam⟩,
+    sum_proj h, fun lam hl => proj_eq_zero h hl, hne, fun hq' => ?_, fun hF => ⟨?_, ?_, ?_, ?_⟩⟩
   · obtain ⟨Φ, h3, h4⟩ := exists_isotypic h
     exact ⟨Φ, h3, fun u hu => h4 u (comm_sl hu), proj_isotypic h h3⟩
   · by_contra hl
@@ -358,28 +417,36 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
     exact ⟨B, h3, fun k => (h4 k).2⟩
   · rw [hT, qtr_apply, tra_eq_trace]; rfl
   · rw [hT, qtr_eq_sum h ⟨u, hu⟩, Finset.mul_sum]
-  · obtain ⟨w, hw⟩ := weight_isUnit hq hl
-    refine ⟨u⁻¹ ^ (m + 1) * w, ?_⟩
-    rw [character_one, ← hw, Units.val_mul, Units.val_pow_eq_pow_val, mul_assoc]
-  · rw [weight_eq_zero hl, zero_mul, mul_zero]
-
-/-- **The direct limit is spanned by the two-row summands**, for any transition maps. -/
-theorem directLimit_eq_sum_proj (h : ∀ i, SeparatedUpTo (R := R) q (i + 1))
-    (f : ∀ i j : ℕ, i ≤ j → Tensor R 2 (i + 1) →ₗ[R] Tensor R 2 (j + 1))
-    (z : Module.DirectLimit (fun i => Tensor R 2 (i + 1)) f) :
-    ∃ (k : ℕ) (w : Nat.Partition (k + 1) → Tensor R 2 (k + 1)),
-      z = ∑ lam, Module.DirectLimit.of R ℕ (fun i => Tensor R 2 (i + 1)) f k (w lam) ∧
-      (∀ lam, proj (h k) lam (w lam) = w lam) ∧
-      ∀ lam, 2 < (partitionShape lam).colLen 0 → w lam = 0 := by
-  obtain ⟨k, v, rfl⟩ := Module.DirectLimit.exists_of z
-  refine ⟨k, fun lam => proj (h k) lam v, ?_, fun lam => ?_, fun lam hl => ?_⟩
-  · rw [← map_sum, sum_proj]
-  · obtain ⟨Φ, h3, -⟩ := exists_isotypic (h k)
-    obtain ⟨g, rfl⟩ := Φ.surjective v
-    show proj (h k) lam (proj (h k) lam (Φ g)) = proj (h k) lam (Φ g)
-    rw [proj_isotypic (h k) h3, proj_isotypic (h k) h3, Pi.single_eq_same]
-  · show proj (h k) lam v = 0
-    rw [proj_eq_zero (h k) hl]; rfl
+  · have h' : ∀ i, SeparatedUpTo (R := R) q (i + 1) := fun i =>
+      (tensor_tower_decomposition (R := R) (q := q) (m := i) fun k hk _ => hq' k hk).choose
+    exact ⟨h', fun f z => directLimit_eq_sum_proj h' f z⟩
+  · intro hr k hk
+    have h3 : (q : R) ^ (2 * k) - 1 ≠ 0 := sub_ne_zero.2 fun e =>
+      hr (2 * k) (by omega) (Units.ext (by rw [Units.val_pow_eq_pow_val]; exact e))
+    obtain ⟨b, hb⟩ := hF.mul_inv_cancel h3
+    exact isUnit_of_mul_eq_one _ b hb
+  · intro lam x y hx
+    by_cases hl : (partitionShape lam).colLen 0 ≤ 2
+    · obtain ⟨B, -⟩ := hB lam hl
+      obtain ⟨i, hi⟩ : ∃ i, B.repr x i ≠ 0 := by
+        by_contra hc
+        push_neg at hc
+        exact hx (B.repr.map_eq_zero_iff.1 (Finsupp.ext hc))
+      obtain ⟨c, hc⟩ := hF.mul_inv_cancel hi
+      obtain ⟨u, hu, h3, -⟩ := hU lam ((c • B.coord i).smulRight y)
+      refine ⟨u, hu, (h3 x).trans (congrArg Subtype.val ?_)⟩
+      rw [LinearMap.smulRight_apply, LinearMap.smul_apply, Module.Basis.coord_apply, smul_eq_mul, mul_comm, hc,
+        one_smul]
+    · haveI : Subsingleton (mult (R := R) q lam) := by rw [mult_eq_bot (not_le.1 hl)]; infer_instance
+      exact absurd (Subsingleton.elim _ _) hx
+  · intro lam mu hne φ hφ
+    obtain ⟨u, hu, h3, h4⟩ := hU lam LinearMap.id
+    refine LinearMap.ext fun x => Subtype.ext ?_
+    rw [← hφ u hu x x (h3 x), h4 mu hne.symm _ (φ x).2]
+    rfl
+  · intro _ lam hl
+    haveI := nonempty_SYT lam
+    exact (hne lam).2 ⟨hl, Nat.cast_ne_zero.2 Fintype.card_ne_zero⟩
 
 end
 

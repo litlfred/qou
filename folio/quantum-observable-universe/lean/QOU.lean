@@ -3642,6 +3642,7 @@ import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.AetherJonesTrace
 import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherTLCellMarkovJW
+import QOU.FluidDynamics.JonesTraceLinkStates
 import QOU.FluidDynamics.AetherTLCellMarkovTower
 import QOU.FluidDynamics.AetherTLCellTower
 import QOU.FluidDynamics.BackwardDSS
@@ -16014,3 +16015,7 @@ import MathlibExt.EndCocycleTransfer
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
+import QCalculus.QIntegerAlexanderTorus
+import QOU.Core.DiracPowerExpansion
+import MathlibExt.Electrical.ElectricalBraidStatements
+import CompactQuantumMetrics.BringCanonicalRing.Statement
