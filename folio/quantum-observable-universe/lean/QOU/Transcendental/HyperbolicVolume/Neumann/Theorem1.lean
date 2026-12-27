@@ -17,7 +17,9 @@ open QOU.Core.IdealGluingCombinatorics
 
 variable {n : ℕ} {G : Gluing n} {h : G.WellFormed} {ι : Type*} [Fintype ι] {B : Cusps h ι}
 
-/-- **Neumann, Theorem 1.** -/
+/-- **Neumann, Theorem 1.**
+
+Cited result: cspaper#theorem:1 -/
 theorem neumannTheorem1 (M : Surgery B) : NeumannTheorem1 M :=
   neumannTheorem1_of M fun _ _ _ hc => by
     obtain ⟨a, h1, h2⟩ := chernSimons_formula B hc

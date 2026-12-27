@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Knot–particle dictionary",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/def-localized-knot",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/def-antiparticle"

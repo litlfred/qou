@@ -15,11 +15,12 @@ export default proposition({
   title:
     "Partial formal proof of $\\mathrm{conj}:\\mathrm{confinement\\text{-}nf\\text{-}structure\\text{-}forcing}$: $T_1$ and $T_3$ from standard LP duality; $T_2$ reduces to Sub-lemma 2.1",
   uses: [
+    "thm:lp-duality-ordered-ring",
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],
   proofs: ["prf:confinement-nf-partial-proof"],
-  cites: ["schrijver1986theory", "goldman-tucker1956", "macdonald1995"],
+  cites: ["goldman-tucker1956", "macdonald1995"],
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof" },
   tags: [
     "lp-duality",
