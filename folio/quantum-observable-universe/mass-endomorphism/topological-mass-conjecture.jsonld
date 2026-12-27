@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "Conjectural Topological Decomposition of Mass",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
+    "papers/quantum-observable-universe/blocks/prop-transient-trace-not-dilogarithm"
   ],
   "tags": [
     "mass",
