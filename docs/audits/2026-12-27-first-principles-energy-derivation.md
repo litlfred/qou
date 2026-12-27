@@ -1217,7 +1217,17 @@ So **the premise for 3/8 needs isospin to cross with colour.** Its set-up alread
 
 **The frame and spin.** `spin-not-from-so3-frame` shows that spin one half does not come from the colour sheets, and `eightfold-open-problems` lists the spin factor as not derived. `nucleon-q-tensor-element` gives spin and isospin the same coproduct as separate factors and says nothing about their crossings with colour. No block was found that ties the direction of the spin crossing to colour. *The search covered the blocks on spin, frame, twist and the five strands; it was not a full reading of the paper.*
 
-**Status.** One route decides, and it picks isospin, conditionally on the points above. No route found picks spin. The choice stays open, as ruled, and both cases are carried. If the five-strand route is accepted, the strand-order sum as it stands cannot be what binds the deuteron and not two neutrons.
+**Is nuclear isospin the isospin of the five strands? In the paper as written, yes.**
+
+- `neutron-proton-mass-splitting` defines the flavour of a quark as its weight on the fibre V of the *weak* doublet, and the proton and the neutron as weight spaces of V⊗V⊗V.
+- `neutral-lepton-fixes-charges` takes the same fibre V as the two isospin labels among the five.
+- `two-hypercharges-note` limits this: the two isospins agree for left-handed up and down quarks, while a right-handed quark has weak isospin 0. So the identification is a definition that the paper uses for the nucleon, and not a theorem about both hands.
+
+**A second route agrees on spin.** `computations/probes/independent_spin/RESULT.md` finds a two-state label on each strand beside isospin, the other leg of the frame coaction. It shows that the label must cross with the inverse of isospin's crossing. This supports Fermi's rule of §5.17 from another side. That the label is ordinary spin is not adopted (owner, 2026-12-27).
+
+**Status.** With the paper's own definitions, isospin crosses with colour and spin against it. This is conditional on the points above. No route found picks spin. The ruling to leave the choice open stands until the owner changes it, and both cases are carried.
+
+**Consequence.** If isospin crosses with colour, neither the strand-order sum nor the exchange of quarks in §5.17 can be what binds the deuteron and not two neutrons, since both favour two neutrons. The ruled bond e = q - σ is not affected: it acts on isospin alone, and its preference for isospin 0 does not use this choice.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
