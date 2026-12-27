@@ -63,10 +63,9 @@ reported as such ("to SnapPy precision"); no float enters any claim of identity.
 - **P3:** at least one hyperbolic Lorenz knot appears by length 9; the smallest-volume
   one found is reported. (Expectation, not derivation: the (−2,3,7) pretzel 12n242,
   Vol ≈ 2.8281, is Lorenz.)
-- **P4 (bound shape):** among hyperbolic ones, Vol / ℓ stays bounded; report max Vol/ℓ
-  and max Vol/n. Prediction: max Vol/n < 2·v_oct·… is NOT predicted numerically; we only
-  predict that Vol grows no faster than linearly in n over this range (checked by the
-  ratio not increasing across the last two lengths).
+- **P4 (bound shape):** among hyperbolic ones, report max Vol/ℓ and max Vol/n per
+  length. No numerical bound is predicted. Prediction: Vol grows no faster than linearly
+  in n over this range, checked by max Vol/n at n = 9 not exceeding max Vol/n at n = 8.
 - **P5 (exploratory, may fail):** Spearman ρ between log|V_K(−1)| and Vol over the
   hyperbolic knots is positive. Null: ρ ≤ 0. Reported either way; a negative is a
   scope-(a) result (this statistic, this family, this range).
