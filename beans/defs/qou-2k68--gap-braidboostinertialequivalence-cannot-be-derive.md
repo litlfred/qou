@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T00:38:04Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-s028
 targets:
     - 'prop:mass-energy'
@@ -133,6 +133,6 @@ Inertial mass has an independent definition on main (`kinematicInertia`, second 
 ## 2026-12-27 a covariant datum exists for every element (PR #20404, issue #20372)
 `MathlibExt/DoubledDirac.lean`: on two copies of the algebra, for every element x and every cone speed. It works for every multiple of x, so covariance does not single out the mass. Open: whether the categorical Dirac operator of a braid gives such a datum. The conjecture stays open.
 
-## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

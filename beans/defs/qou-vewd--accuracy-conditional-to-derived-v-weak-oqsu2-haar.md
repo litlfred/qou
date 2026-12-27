@@ -9,7 +9,7 @@ tags:
     - accuracy
     - gap-closure
 created_at: 2026-11-28T15:38:39Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-s028
 ---
 
@@ -28,6 +28,6 @@ Category: math/content. Verdict: open; math or content, owned elsewhere or too l
 ## 2026-12-19 claim and read-through (SM-36 thread, session https://claude.ai/code/session_0151ZZK1EjsxsfvJ5kncY1e4)
 Claimed by the SM-36 thread at the sibling follow-on request, then read against main 07510cc4c6. Not derived. The third-pass audit (docs/audits/2026-12-19-ew-vev-continue.md, merged) already renames the open premises: `VevUnitTwistIsProcessLetter` (beta-minus crossing does not fix chi, negative), `EwLoopClosedThroughEps` (a circular premise equal to sigma = -1, kept by the owner as a named premise 2026-12-19; a Higgs-doublet loop would give sigma = +1, a new tension). So Conditional -> Derived needs a hypercharge-blind loop content or an owner change to the premise, not more compute. Left `todo` (Rule 13a). No PR opened; this is a math-premise decision for the owner.
 
-## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

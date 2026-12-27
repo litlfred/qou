@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-17T17:47:49Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-swm2
 ---
 
@@ -38,10 +38,10 @@ Open:
 - 13:30Z: census done (no non-scalar mixed-cable use; JM hyperfine sums scalar on hook). .pot stale
   chapter-wide (85/253 cells), needs one translation pass; only remaining item.
 
-## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
 
-## 2026-12-27T14:45:00Z completed (thread "Drain swarm handover epics")
+## 2026-12-27T14:15:00Z completed (thread "Drain swarm handover epics")
 
 Last open item (translation catalogues for the N18 row) is done on main 801f7d798f: translations/introduction.pot carries the new mixed-cable N18 text, and the old wording survives in the five introduction.po catalogues only as obsolete '#~' entries. PRs 15412 and 15918 merged. Translating the new msgids is the normal translation pass, not this bean.

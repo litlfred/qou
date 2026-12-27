@@ -11,7 +11,7 @@ tags:
     - accuracy
     - lean
 created_at: 2026-12-24T19:24:00Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-s028
 ---
 
@@ -103,6 +103,6 @@ parent: qou-s028
 - **Confirmed Superseded (awaiting close OK):** `#16069`, `#15936`, `#15908`, `#15900`, `#15854`, `#15825`, `#15768`, `#14851`, `#14000`, `#13758`, `#18823`.
 
 
-## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.

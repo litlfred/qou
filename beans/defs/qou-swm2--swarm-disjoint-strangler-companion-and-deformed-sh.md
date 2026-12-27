@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-27T14:50:00Z
+updated_at: 2026-12-27T14:17:00Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -165,10 +165,10 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 
 - **Heartbeat #79 — End of `+12h` Standing Merge Grant (2026-12-17T23:10:33Z):** Guarded & merged `#15418` (`f737f99ed4c`), `#15415` (`279a9b966d2`), `#15410` (`b8d10fb0e1b`), `#15424` (`1e584e77720`), `#15422` (`65e360800c8`), `#15426` (`9dd07c3c407`), `#15420` (`851377e2e4b`, `qou-vspd` completed), and `#15425` (`fb28835194b`, `qou-fst2` completed) strictly inside the `10:55:54Z -> 22:55:54Z` standing grant (`227` PRs merged total); marked `qou-64k5`, `qou-vspd`, `qou-fst2` completed; stopped `10`-min watch cron after `22:55:54Z` grant expiry (`20G` free).
 
-## 2026-12-27T14:20:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
+## 2026-12-27T14:12:00Z claimed (thread "Drain swarm handover epics", epic owner for qou-swrm and qou-s028)
 
 Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). Lanes already live on this bean keep their work; this thread tracks it, closes it when done, and works what is left.
 
-## 2026-12-27T14:50:00Z completed (thread "Drain swarm handover epics")
+## 2026-12-27T14:17:00Z completed (thread "Drain swarm handover epics")
 
 The swarm this bean tracked stopped at heartbeat #79 (2026-12-17 23:10Z, end of the +12h merge grant; 227 PRs merged). Its two open children are now completed (qou-n18r, qou-nt68: the catalogue and block follow-ups are on main 801f7d798f). The seven milestone backlogs it drained keep their own beans. Finished as a record; reopen if that swarm restarts.
