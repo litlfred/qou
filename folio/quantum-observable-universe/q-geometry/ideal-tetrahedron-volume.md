@@ -14,7 +14,7 @@ and let $D(\bar z) = -D(z)$ and $D = 0$ on $\mathbb{R}$. By [Kummer's identity](
 
 1. *(angles) Let three points divide a circle in $\mathbb{C}$ into arcs of the angles $2\alpha$, $2\beta$, $2\gamma$, all positive, so $\alpha + \beta + \gamma = \pi$. The ideal tetrahedron with these three vertices and $\infty$ has the volume $\Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)$.*
 2. *(shape) For distinct $u_1, u_2, u_3 \in \mathbb{C}$ the volume of the tetrahedron with the vertices $\infty, u_1, u_2, u_3$ is $\lvert D(z)\rvert$ with $z = \dfrac{u_3 - u_1}{u_2 - u_1}$. For distinct $a, b, c, d \in \mathbb{C}$ the volume of the tetrahedron with these vertices is $\lvert D(z)\rvert$ with $z = \dfrac{(a-c)(b-d)}{(a-b)(c-d)}$. If $\operatorname{Im} z > 0$, then $D(z) > 0$.*
-3. *(flat tetrahedra) If the vectors of the four vertices are linearly dependent, the volume is $0$. This is the case when two vertices coincide, or when all four lie on one circle or line.*
+3. *(flat tetrahedra) If the vectors of the four vertices are linearly dependent, the volume is $0$. This is the case when two vertices coincide, or when all four lie on one circle or on one line, where $\infty$ counts as a point of every line.*
 4. *(the maximum) Every ideal tetrahedron has at most the volume*
 $$
   v_3 = 3\Lambda(\pi/3) = \mathrm{Cl}_2(\pi/3) = D(e^{i\pi/3}).
