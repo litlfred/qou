@@ -13,11 +13,11 @@ In the Descartes universe, the Skein module $\mathrm{Sk}_q(\mathbf{C})$ constitu
 The Skein relation
 
 $$
-  q  [L_+] - q^{-1} [L_-]
-  = (q^{1/2} - q^{-1/2}) [L_0]
+  [L_+] - [L_-]
+  = (q - q^{-1}) [L_0],
 $$
 
-enforces **negative coefficients** into the expansion. The term $-q^{-1}[L_-]$ introduces unavoidable negativity. This provides the $q$-deformed analogue of chromaticity negativity. At $q = 1$, the relation evaluates to $[L_+] - [L_-] = 0$ and the negativity vanishes. For physical values $q \neq 1$, negative Skein coefficients remain mandatory.
+with $L_+ = \sigma_i$ and $L_- = \sigma_i^{-1}$, enforces **negative coefficients** into the expansion. Solving for the negative crossing gives $[L_-] = [L_+] - (q - q^{-1})[L_0]$, whose smoothing coefficient $-(q - q^{-1})$ is negative for $q > 1$; this is the unavoidable negativity, and it provides the $q$-deformed analogue of chromaticity negativity. At $q = 1$ the smoothing coefficient vanishes, the relation reduces to $[L_+] = [L_-]$, and the negativity vanishes. For $q \neq 1$ a negative Skein coefficient remains mandatory: for $q < 1$ it appears instead in $[L_+] = [L_-] + (q - q^{-1})[L_0]$.
 
 **Three primaries, three trefoils, three $S_3$ subgroups.**
 
@@ -35,7 +35,7 @@ Each $S_3$ acts on one color fiber. Elements of $S_5$ outside all three $S_3$ su
 
 Just as spectral colors require negative primary coefficients, some Skein elements carry negative coefficients in the color-tube basis.
 
-An individual quark is an unknot strand carrying one crossing letter within a single :refterm[color tube]{#color-tube-fibers}; the trefoil $T_{2,3}$ is the lepton partner of $\mathfrak{u}$ and $\mathfrak{d}$, not their knot type. This primary color fails to span the full Skein module with positive coefficients. Generic physical processes resolve into Skein sums containing $-q^{-1}$ factors. These terms hold physical meaning only upon evaluation of the complete Skein sum. Isolated evaluation of a single color component yields a meaningless negative probability.
+An individual quark is an unknot strand carrying one crossing letter within a single :refterm[color tube]{#color-tube-fibers}; the trefoil $T_{2,3}$ is the lepton partner of $\mathfrak{u}$ and $\mathfrak{d}$, not their knot type. This primary color fails to span the full Skein module with positive coefficients. Generic physical processes resolve into Skein sums containing $-(q - q^{-1})$ factors. These terms hold physical meaning only upon evaluation of the complete Skein sum. Isolated evaluation of a single color component yields a meaningless negative probability.
 
 Confinement resolves this negativity. Combinations invariant under all three $S_3$ subgroups remain invariant under the full $S_5$ color permutation. Only these color-neutral combinations guarantee positive evaluations under the fibre functor:
 

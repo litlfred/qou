@@ -5,9 +5,9 @@ The shell energy scale $\lambda_{\mathrm{shell}}$ ([Skein shell correction](#rem
 The Skein relation at a single crossing change is
 
 $$
-  q  [L_+] -  q^{-1} [L_-]
+  [L_+] - [L_-]
   = 
-  (q^{1/2} - q^{-1/2})  [L_0].
+  (q - q^{-1})  [L_0].
 $$
 
 In :refterm[beta decay]{#beta-decay-skein} $\mathcal{N}(Z, N) \to \mathcal{N}(p\!+\!1, n\!-\!1)$, a :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ becomes a :refterm[proton]{#categorical-proton} $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$. This operates as a Skein crossing change on the $\mathfrak{d} \to \mathfrak{u}$ quark strand inside one nucleon. The terms in the Skein relation evaluate as follows.

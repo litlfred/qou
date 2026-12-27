@@ -10,8 +10,8 @@ import Mathlib.Tactic.FieldSimp
 /-!
 # QOU.Archimedean.parity_violation_skein — Parity non-conservation from q ≠ 1
 
-The Skein relation q[L₊] - q⁻¹[L₋] = (q^½ - q^⁻½)[L₀] is invariant
-under parity (L₊ ↔ L₋) if and only if q = 1.  For any q ≠ 1, the weak
+The Skein relation [L₊] - [L₋] = (q - q⁻¹)[L₀] (L₊ = σᵢ, L₋ = σᵢ⁻¹) is
+invariant under parity (L₊ ↔ L₋) if and only if q = 1.  For any q ≠ 1, the weak
 interaction violates parity.
 
 LaTeX label: `prop:parity-violation-skein`
@@ -38,7 +38,9 @@ namespace QOU.Archimedean
    pre-evaluation home of the *coefficients*; the parity-invariance claim
    itself is an order/field fact about the evaluation `q ↦ q₀ ∈ ℝ`. -/
 
-/-- The Skein relation coefficients for L₊ and L₋.
+/-- The crossing weights of L₊ and L₋: the eigenvalues q of σᵢ and q⁻¹
+    of σᵢ⁻¹ on the symmetric channel, whose difference q − q⁻¹ is the
+    coefficient of L₀ in the Skein relation.
     Parity exchanges these: (q, q⁻¹) ↔ (q⁻¹, q).
     The relation is parity-invariant iff q = q⁻¹, i.e., q = 1. -/
 -- Ref: [leitner2026] §6/parity-violation-skein
@@ -47,12 +49,12 @@ structure SkeinCoefficients where
   q : ℝ
   /-- The parameter is positive. -/
   q_pos : 0 < q
-  /-- Coefficient of [L₊]. -/
+  /-- Weight of [L₊]. -/
   coeff_plus : ℝ := q
-  /-- Coefficient of [L₋]. -/
+  /-- Weight of [L₋]. -/
   coeff_minus : ℝ := 1 / q
 
-/-- Parity invariance means the coefficients are equal. -/
+/-- Parity invariance means the two crossing weights are equal (q = q⁻¹, equivalently q − q⁻¹ = q⁻¹ − q). -/
 -- Ref: [leitner2026] §6/parity-violation-skein
 def SkeinCoefficients.parityInvariant (s : SkeinCoefficients) : Prop :=
   s.coeff_plus = s.coeff_minus
@@ -103,20 +105,21 @@ theorem cp_conservation (q : ℝ) (hq : 0 < q) :
   show q = 1 / (1 / q) ∧ 1 / q = 1 / q
   exact ⟨(one_div_one_div q).symm, rfl⟩
 
-/-! ## Mirror image of the Skein relation
+/-! ## Mirror image of a relation in the square-root variable
 
-With `s = √q > 0`, the Skein relation `q[L₊] − q⁻¹[L₋] = (s − s⁻¹)[L₀]` has
-coefficient vector `(q, −q⁻¹, s − s⁻¹)`; the mirror `L₊ ↔ L₋` gives
-`(−q⁻¹, q, s − s⁻¹)`.  The relation is parity invariant when the mirrored
-relation is a multiple of the original. -/
+This section treats the relation `q[L₊] − q⁻¹[L₋] = (s − s⁻¹)[L₀]` with
+`s = √q > 0`, which is not the paper's Skein relation `[L₊] − [L₋] =
+(q − q⁻¹)[L₀]`.  Its coefficient vector `(q, −q⁻¹, s − s⁻¹)` and the
+mirror `(−q⁻¹, q, s − s⁻¹)` are proportional iff `s = 1`. -/
 
 section Mirror
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Parity invariance of the Skein relation holds iff `q = 1`.** The
-    mirrored coefficient vector is proportional to the original exactly
-    when `s = 1` (so `q = s² = 1`). -/
+/-- **Mirror proportionality for the relation of this section holds iff
+    `s = 1`.** The mirrored coefficient vector `(−q⁻¹, q, s − s⁻¹)` with
+    `q = s²` is a multiple of `(q, −q⁻¹, s − s⁻¹)` exactly when `s = 1`
+    (so `q = s² = 1`). -/
 theorem skein_mirror_proportional_iff (s : K) (hs : 0 < s) :
     (∃ c : K, -(s ^ 2)⁻¹ = c * s ^ 2 ∧ s ^ 2 = c * (-(s ^ 2)⁻¹) ∧
         s - s⁻¹ = c * (s - s⁻¹)) ↔ s = 1 := by

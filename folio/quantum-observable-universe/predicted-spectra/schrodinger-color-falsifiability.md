@@ -12,7 +12,7 @@ This diminishing-returns principle contradicts the assumptions of Riemann, Helmh
 
 **The categorical prediction.**
 
-The Skein relation $q[L_+] - q^{-1}[L_-] = (q^{1/2} - q^{-1/2})[L_0]$ deforms the distance on the $q$-chromaticity simplex. The distance inherits a non-Riemannian correction matching the quantum-integer arc-length:
+The Skein relation $[L_+] - [L_-] = (q - q^{-1})[L_0]$ deforms the distance on the $q$-chromaticity simplex. The distance inherits a non-Riemannian correction matching the quantum-integer arc-length:
 
 $$
   \Delta E_{\mathrm{perc}}(d)
