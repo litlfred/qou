@@ -2,7 +2,7 @@
 # qou-sgcr
 $schema: bean/1.0.0
 title: "Singlet criterion: a vectors and b covectors have an invariant form iff a = b mod N"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -39,3 +39,5 @@ Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27
 One thing to watch when merging: this patch and the patch of qou-ffrm change the same paragraph of `baryon-multiplets-intro.md`. This one keeps "since the fusion rules exclude it at every dimension", which qou-ffrm replaces. The later of the two must keep both changes.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20507 opened.
+
+Merged 2026-12-27 as PR #20507.

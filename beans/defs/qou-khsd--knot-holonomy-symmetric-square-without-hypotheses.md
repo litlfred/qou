@@ -2,7 +2,7 @@
 # qou-khsd
 $schema: bean/1.0.0
 title: "Symmetric square of an SL(2) representation fails the gate, with no assumed input"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -48,3 +48,5 @@ To correct:
 - The basis e_ij (i ≠ j), e_ii - e_11 in the proof of item 3 is right over every ring.
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20519 opened.
+
+Merged 2026-12-27 as PR #20519.

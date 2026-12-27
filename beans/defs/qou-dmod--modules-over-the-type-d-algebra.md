@@ -2,7 +2,7 @@
 # qou-dmod
 $schema: bean/1.0.0
 title: "Modules over the type D algebra at every level, and which are local"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -48,3 +48,5 @@ Checked and right:
 Advice, not a condition: the theorem of Kirillov and Ostrik is over the complex numbers, so the scope note could say that the table is known to exist there; the comment of `local_module_modular_data` still says "Given the cited input".
 
 2026-12-27: approved by the owner on a card; PR https://github.com/litlfred/qou/pull/20520 opened.
+
+Merged 2026-12-27 as PR #20520.
