@@ -21,11 +21,12 @@ the framework's real `q₀ > 1` this makes `ħ` **purely imaginary** — the pre
 
 **Scope (corrected 2026-09-07 after the `qou-99qc` review on PR #7088).** The ratio `−q²` is read
 off the §7a Skein normalisation (H) `L₊ − L₋ = (q − q⁻¹)L₀`, which AGENTS.md makes STRICT; the
-relation is **conditional on that normalisation**, not normalisation-free. The corpus also carries
-the normalisation (J) `q[L₊] − q⁻¹[L₋] = (q^{1/2} − q^{−1/2})[L₀]` (bean `qou-8bxv`, 8 content
-blocks), which is *not* a rescaling of (H): its generator eigenvalues are `{q^{−1/2}, −q^{−3/2}}`,
-ratio `−q`, so under (J) the same matching gives `e^{iπħ} = q` and `ħ` halves. `ratio_invariant`
-covers rescaling and `ħ`-vs-`k` bookkeeping; it does not cover a change of Skein normalisation.
+relation is **conditional on that normalisation**, not normalisation-free. The paper uses (H)
+throughout (owner ruling 2026-12-26, bean `qou-8bxv`). A relation `q[L₊] − q⁻¹[L₋] =
+(q^{1/2} − q^{−1/2})[L₀]` is *not* a rescaling of (H): its generator eigenvalues are
+`{q^{−1/2}, −q^{−3/2}}`, ratio `−q`, so under it the same matching would give `e^{iπħ} = q` and
+`ħ` would halve. `ratio_invariant` covers rescaling and `ħ`-vs-`k` bookkeeping; it does not cover a
+change of Skein normalisation.
 
 **Level bookkeeping, corrected.** With `ħ = (2/iπ)·ln q₀` (`|ħ| = 0.0664` at the proton pin):
 `ħ = 1/(k+2)` gives `k+2 = iπ/(2 ln q₀) ≈ 15.05 i`; `ħ = 2/(k+2)` gives `k+2 = iπ/ln q₀ ≈ 30.1 i`
