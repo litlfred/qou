@@ -1870,6 +1870,7 @@ import QOU.BraidsAndKnots.CupCongruence
 import QOU.BraidsAndKnots.CupNormalWordEnum
 import QOU.BraidsAndKnots.CupRingPiece
 import QOU.BraidsAndKnots.CupRingKoszulTail
+import QOU.BraidsAndKnots.CupRingDetUnit
 import QOU.BraidsAndKnots.DeltaLambdaDTIndex
 import QOU.BraidsAndKnots.DeltaLambdaDTIndexGeneralN
 import QOU.BraidsAndKnots.DeltaLambdaDTModuliUnderdetermined

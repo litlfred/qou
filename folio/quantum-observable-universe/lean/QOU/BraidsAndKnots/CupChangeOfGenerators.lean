@@ -370,6 +370,45 @@ theorem cupHilbert_hilb_field {m : ℕ} [DecidableEq (AlgebraicClosure k)] (B : 
   have h := cupHilbert_hilb (extForm (coef B)) (extForm_separatingLeft B hB)
   simpa only [coef_extForm, hilb_map] using h
 
+/-- The bilinear form on `k^n` with coefficient table `E`. -/
+noncomputable def tableForm (E : Fin n → Fin n → k) : LinearMap.BilinForm k (Fin n → k) :=
+  ∑ p : Fin n × Fin n, (LinearMap.proj p.1).smulRight
+    (E p.1 p.2 • LinearMap.proj (R := k) (φ := fun _ : Fin n => k) p.2)
+
+theorem tableForm_apply (E : Fin n → Fin n → k) (x y : Fin n → k) :
+    tableForm E x y = ∑ p : Fin n × Fin n, x p.1 * (E p.1 p.2 * y p.2) := by
+  simp only [tableForm, LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.smul_apply,
+    LinearMap.proj_apply, smul_eq_mul]
+
+theorem coef_tableForm (E : Fin n → Fin n → k) : coef (tableForm E) = E := by
+  funext i j
+  rw [coef, tableForm_apply, Fintype.sum_prod_type]
+  simp [Pi.single_apply]
+
+/-- A coefficient table with a right inverse gives a left-separating form. -/
+theorem tableForm_separatingLeft (E F : Fin n → Fin n → k)
+    (hEF : ∀ i l, ∑ j, E i j * F j l = if i = l then 1 else 0) :
+    (tableForm E).SeparatingLeft := by
+  intro x hx
+  have hj : ∀ j, ∑ i, x i * E i j = 0 := fun j => by
+    have := hx (e j)
+    rw [tableForm_apply, Fintype.sum_prod_type] at this
+    simpa [Pi.single_apply] using this
+  funext l
+  calc x l = ∑ i, x i * (if i = l then 1 else 0) := by simp
+    _ = ∑ j, (∑ i, x i * E i j) * F j l := by
+        simp only [← hEF, Finset.mul_sum, Finset.sum_mul, mul_assoc]
+        exact Finset.sum_comm
+    _ = 0 := by simp [hj]
+
+/-- **Zhang's Hilbert series for an invertible coefficient table over a field.** -/
+theorem cupHilbert_hilb_of_rightInv {m : ℕ} [DecidableEq (AlgebraicClosure k)]
+    (E F : Fin (m + 2) → Fin (m + 2) → k)
+    (hEF : ∀ i l, ∑ j, E i j * F j l = if i = l then 1 else 0) :
+    CupHilbert ((m + 2 : ℕ) : ℤ) (fun d => (hilb E d : ℤ)) := by
+  simpa only [coef_tableForm] using
+    cupHilbert_hilb_field (tableForm E) (tableForm_separatingLeft E F hEF)
+
 end BaseChange
 
 end QOU.BraidsAndKnots.CupChangeOfGenerators

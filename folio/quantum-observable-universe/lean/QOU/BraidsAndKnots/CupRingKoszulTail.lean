@@ -2,7 +2,8 @@ import Mathlib.LinearAlgebra.Finsupp.LSum
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Algebra.Exact
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.Algebra.Module.FinitePresentation
 import QOU.BraidsAndKnots.CupRingPiece
 
 /-!
@@ -194,11 +195,25 @@ theorem φ_surjective (E : Fin n → Fin n → R) (d : ℕ) : Function.Surjectiv
   refine ⟨fun j => Submodule.Quotient.mk ((splitEquiv (d + 1)).symm t j), ?_⟩
   rw [φ_mk, LinearEquiv.apply_symm_apply]
 
+/-- The ideal is finitely generated in each degree. -/
+theorem I_fg (E : Fin n → Fin n → R) : ∀ d, (I E d).FG
+  | 0 => by rw [I]; exact Submodule.fg_bot
+  | 1 => by rw [I]; exact Submodule.fg_bot
+  | d + 2 => by
+    rw [I_succ_succ, LinearMap.range_eq_map]
+    exact (Submodule.fg_iSup _ fun j => (I_fg E (d + 1)).map _).sup
+      ((Module.Finite.fg_top).map _)
+
+/-- Each piece is finitely presented. -/
+instance (E : Fin n → Fin n → R) (d : ℕ) : Module.FinitePresentation R (Q E d) :=
+  Module.finitePresentation_of_free_of_surjective (I E d).mkQ (Submodule.mkQ_surjective _)
+    (by rw [Submodule.ker_mkQ]; exact I_fg E d)
+
 /-! ## The bridge to the cup algebra
 
 `toMA d` sends a word `w : Fin d → Fin n` to `ofW (List.ofFn w)` in the free algebra. It is
 injective with image `degW d`, and it carries `I E d` onto `degW d ⊓ cupIdeal E`. So
-`Q E d` is the degree-`d` piece `CupRingPiece.piece E d` of the cup algebra. -/
+`Q E d` is the degree-`d` piece `CupRingPiece.piece E d` (`qEquivPiece`) of the cup algebra. -/
 
 section Bridge
 
@@ -331,7 +346,7 @@ theorem ker_toPiece (E : Fin n → Fin n → R) (d : ℕ) : LinearMap.ker (toPie
   rw [toPiece, LinearMap.ker_codRestrict, LinearMap.ker_comp, Submodule.ker_mkQ, comap_cupIdeal]
 
 /-- **`Q E d` is the degree-`d` piece of the cup algebra.** -/
-noncomputable def pieceEquiv (E : Fin n → Fin n → R) (d : ℕ) : Q E d ≃ₗ[R] piece E d :=
+noncomputable def qEquivPiece (E : Fin n → Fin n → R) (d : ℕ) : Q E d ≃ₗ[R] piece E d :=
   (Submodule.quotEquivOfEq _ _ (ker_toPiece E d).symm).trans
     ((toPiece E d).quotKerEquivOfSurjective (toPiece_surjective E d))
 
@@ -339,8 +354,8 @@ end Bridge
 
 /-! ## Base change
 
-For an `R`-algebra `S`, the pieces over `S` of the pushed-forward relation map onto
-`S ⊗[R] Q E d`. -/
+For an `R`-algebra `S`, the pieces over `S` of the pushed-forward relation are
+`S ⊗[R] Q E d` (`baseChangeEquiv`). -/
 
 section BaseChange
 
@@ -458,6 +473,48 @@ theorem baseChange_surjective (E : Fin n → Fin n → R) (d : ℕ) :
     obtain ⟨a, rfl⟩ := hx
     obtain ⟨b, rfl⟩ := hy
     exact ⟨a + b, map_add _ _ _⟩
+
+/-- `Q_R → Q_S`, `[t] ↦ [push t]`. -/
+noncomputable def pushQ (E : Fin n → Fin n → R) (d : ℕ) :
+    Q E d →ₗ[R] Q (fun i j => algebraMap R S (E i j)) d :=
+  (I E d).liftQ ((I _ d).mkQ.restrictScalars R ∘ₗ push d) fun _ ht =>
+    (Submodule.Quotient.mk_eq_zero _).2 (push_I E d ht)
+
+/-- The inverse of `baseChange`, `s ⊗ [t] ↦ s • [push t]`. -/
+noncomputable def baseChangeInv (E : Fin n → Fin n → R) (d : ℕ) :
+    S ⊗[R] Q E d →ₗ[S] Q (fun i j => algebraMap R S (E i j)) d :=
+  (pushQ E d).liftBaseChange S
+
+theorem baseChange_baseChangeInv (E : Fin n → Fin n → R) (d : ℕ) (x : S ⊗[R] Q E d) :
+    baseChange E d (baseChangeInv E d x) = x := by
+  induction x using TensorProduct.induction_on with
+  | zero => simp
+  | tmul s x =>
+    obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+    rw [baseChangeInv, LinearMap.liftBaseChange_tmul, map_smul]
+    change s • cmp E d (push d t) = _
+    rw [cmp_push, smul_tmul', smul_eq_mul, mul_one]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+theorem baseChangeInv_baseChange (E : Fin n → Fin n → R) (d : ℕ)
+    (x : Q (fun i j => algebraMap R S (E i j)) d) :
+    baseChangeInv E d (baseChange E d x) = x := by
+  obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+  induction t using Finsupp.induction_linear with
+  | zero => simp
+  | add x y hx hy => rw [Submodule.Quotient.mk_add, map_add, map_add, hx, hy]
+  | single w c =>
+    rw [baseChange, Submodule.liftQ_apply, cmp, Finsupp.linearCombination_single, map_smul,
+      baseChangeInv, LinearMap.liftBaseChange_tmul, one_smul]
+    change c • Submodule.Quotient.mk (push d (Finsupp.single w (1 : R))) = _
+    rw [push_single, map_one, ← Submodule.Quotient.mk_smul, Finsupp.smul_single, smul_eq_mul,
+      mul_one]
+
+/-- **Base change.** The pieces over an `R`-algebra `S` are `S ⊗[R]` the pieces over `R`. -/
+noncomputable def baseChangeEquiv (E : Fin n → Fin n → R) (d : ℕ) :
+    Q (fun i j => algebraMap R S (E i j)) d ≃ₗ[S] S ⊗[R] Q E d :=
+  LinearEquiv.ofLinear (baseChange E d) (baseChangeInv E d)
+    (LinearMap.ext (baseChange_baseChangeInv E d)) (LinearMap.ext (baseChangeInv_baseChange E d))
 
 end BaseChange
 
