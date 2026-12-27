@@ -1,7 +1,11 @@
-Let $1 \to \mathcal{B} \to \mathfrak{G}' \to \mathfrak{G} \to 1$ be a central extension as in the definition of the [quantum characteristic classes](#def:quantum-characteristic-classes), read on Čech data: $\mathcal{B} \to \mathcal{E} \to \mathcal{G}$ is a central extension of sheaves of groups, and an object of $\mathfrak{G}$ is given on a cover $\{U_\alpha\}$ by a $1$-cocycle $g_{\alpha\beta}$ of $\mathcal{G}$, with lifts $\xi_{\alpha\beta}$ of the $g_{\alpha\beta}$ to $\mathcal{E}$ on overlaps. Let $c_{\alpha\beta\gamma} = \xi_{\alpha\beta}\,\xi_{\beta\gamma}\,\xi_{\alpha\gamma}^{-1}$ be the [$\mathcal{B}$-valued $2$-cocycle](#prop:quantum-characteristic-classes-exists) of these lifts. Then the class of $c$ depends only on the object:
+Let $\mathcal{S}$ be a site with a final object $X$, for instance the open sets of a space $X$, let $1 \to \mathcal{B} \to \mathfrak{G}' \xrightarrow{\pi} \mathfrak{G} \to 1$ be a central extension of gerbes on $\mathcal{S}$ as in the definition of the [quantum characteristic classes](#def:quantum-characteristic-classes), and let $x$ be an object of $\mathfrak{G}$ over $X$. On a cover $\{U_\alpha\}$ of $X$ choose
 
-1. *(Lifts.)* two choices of lifts on the same cover give cohomologous cocycles;
-2. *(Refinement maps.)* if a cover refines $\{U_\alpha\}$ through two different maps of index sets, the two restrictions of $c$ are cohomologous;
-3. *(Covers and representatives.)* let two cocycles $g$ and $g'$, on two covers and with chosen lifts, represent isomorphic objects, and let the isomorphism lift to $\mathcal{E}$ locally on a common refinement. Then the restrictions of $c$ and $c'$ to that refinement are cohomologous.
+- *local lifts*: objects $y_\alpha$ of $\mathfrak{G}'$ over $U_\alpha$ with isomorphisms $\theta_\alpha \colon \pi(y_\alpha) \to x|_{U_\alpha}$;
+- *isomorphisms on overlaps*: $\xi_{\alpha\beta} \colon y_\alpha \to y_\beta$ over $U_\alpha \cap U_\beta$ with $\pi(\xi_{\alpha\beta}) = \theta_\beta^{-1}\theta_\alpha$, compatible with restriction.
 
-An isomorphism always lifts locally after a further refinement, because $\mathcal{E} \to \mathcal{G}$ is an epimorphism of sheaves. So each quantum characteristic class $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$ is uniquely determined by the object $x_n$ of $\mathfrak{G}_n$: it is the image of the Čech class of $c$.
+Then:
+
+1. There is exactly one Čech $2$-cocycle $c$ of $\mathcal{B}$ on the cover with $\xi_{\beta\gamma}\,\xi_{\alpha\beta} = c_{\alpha\beta\gamma}\;\xi_{\alpha\gamma}$ on triple overlaps.
+2. The class of $c$ in $\check{H}^2(X, \mathcal{B})$, the direct limit over the covers of $X$, depends only on $x$: any two covers, with any local lifts and any isomorphisms on their overlaps, give the same class.
+
+So if $x_n$ has such data on some cover, its quantum characteristic class $\kappa_n$ is uniquely determined: it is the image of the class of $c$ in $H^2(\mathcal{S}, \mathcal{B}_n)$. Local lifts always exist after a refinement of the cover. The isomorphisms $\xi_{\alpha\beta}$ exist locally on each overlap, but not always on a whole overlap of some cover; that they do is the assumption.
