@@ -22,6 +22,8 @@ open Module TensorProduct
 
 namespace LieAlgebra
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable (R A L : Type*) [CommRing R] [CommRing A] [Algebra R A]
   [LieRing L] [LieAlgebra R L] [Module.Free R L] [Module.Finite R L]
 

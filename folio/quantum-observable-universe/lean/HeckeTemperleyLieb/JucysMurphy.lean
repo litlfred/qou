@@ -516,7 +516,7 @@ theorem end_involution_eigenvector_neOf {k : Type} [CommRing k] {V : Type*}
       _ = v := hSS
   have hz : (r * r - 1) • v = 0 := by
     rw [sub_smul, one_smul, hv2, sub_self]
-  rcases smul_eq_zero.mp hz with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero hz with h | h
   · exact hrr (sub_eq_zero.mp h)
   · exact hv h
 
@@ -849,6 +849,7 @@ theorem seminormalVector_data_step {k : Type} [CommRing k] [IsDomain k] [CharZer
     rw [hSv_eq]
     exact rep_mem_spechtSubmodule _ hmem
   · -- non-vanishing
+    haveI : NoZeroSMulDivisors k (Specht.Mtab (k := k) μ) := ⟨fun h => smul_eq_zero.mp h⟩
     exact end_involution_eigenvector_neOf _ hS2 hnz hrr
   · -- the swapped eigen equations
     intro s

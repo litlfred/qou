@@ -3,6 +3,7 @@ import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # Bridge A: a simple fundamental fibre does not force the Hecke relation
@@ -104,12 +105,8 @@ theorem scalar_of_commute [IsDomain K] (h2 : (q : K) ^ 2 ≠ 1) (T : V1 K → V1
   simp only [Function.comp_apply, d0, d1, w0, hsmul, hneg] at h0 h1 hj
   simp [diag] at h0 h1
   simp [weyl] at hj
-  have t01 : T e0 1 = 0 := by
-    refine (mul_eq_zero.mp (?_ : ((q : K) - ↑q⁻¹) * T e0 1 = 0)).resolve_left hne
-    linear_combination h0
-  have t10 : T e1 0 = 0 := by
-    refine (mul_eq_zero.mp (?_ : ((q : K) - ↑q⁻¹) * T e1 0 = 0)).resolve_left hne
-    linear_combination -h1
+  have t01 : T e0 1 = 0 := h0.resolve_left fun h => hne (sub_eq_zero.2 h)
+  have t10 : T e1 0 = 0 := h1.resolve_left fun h => hne (sub_eq_zero.2 h.symm)
   refine ⟨T e0 0, fun f => ?_⟩
   have hf : f = f 0 • e0 + f 1 • e1 := by funext a; fin_cases a <;> simp [e0, e1]
   rw [hf, hadd, hsmul, hsmul]
