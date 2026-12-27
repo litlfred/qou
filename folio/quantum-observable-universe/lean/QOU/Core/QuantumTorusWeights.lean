@@ -3,7 +3,7 @@ import Mathlib.RingTheory.GradedAlgebra.Basic
 /-!
 # QOU.Core.QuantumTorusWeights — the torus weights of the contact chart are forced by the q-determinant
 
-`conj:reeb-u1-chart-swap` uses the torus weights `x : +½`, `y : −½` of the fundamental coordinates
+`prop:reeb-u1-chart-swap` uses the torus weights `x : +½`, `y : −½` of the fundamental coordinates
 "without deriving them for the quantum group", and `QOU.Core.ReebStepReadings.chart_coordinate_thermal`
 takes the resulting weight `−1` of the chart coordinate `Z = y x⁻¹` as a premise.  This file derives
 the weights from the q-determinant, for any `ℤ`-grading of an algebra carrying the generators of
