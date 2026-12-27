@@ -23,3 +23,7 @@ Goal: prove it, over every commutative ring. For any closed braid with all stran
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+## Notes
+
+- 2026-12-27: proved, commit 964dd5ef4b (merged into `claude/project-thread-g0novz`), issue #20553. `MathlibExt/AlexanderOneVariable.lean`: `minorIdeal_const`, `isAlexander_const`, `isAlexander_torus` (both signs), `cyc_mul`, `cyc_mul_of_dvd`, `isAlexander_three_four`, `isAlexander_three_five`. Page `knots-particles-confinement/one-variable-alexander-torus-links`. Second reading requested.
