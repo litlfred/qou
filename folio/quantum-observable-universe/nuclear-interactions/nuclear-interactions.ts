@@ -552,6 +552,20 @@ export default chapter({
     }),
 
     section({
+      title: "Mean Crossings, Mirror Traces and Colour",
+      label: "sec:crossings-mirrors-and-colour",
+      blocks: [
+        "intro-crossings-mirrors-and-colour",
+        "averaged-crossing-is-not-a-braid",
+        "averaged-crossing-is-not-a-braid-proof",
+        "two-nucleon-trace-mirror",
+        "two-nucleon-trace-mirror-proof",
+        "colour-factor-of-borromean-core",
+        "colour-factor-of-borromean-core-proof",
+      ],
+    }),
+
+    section({
       title: "What Braids and Chains Allow in the Nuclear Energy",
       label: "sec:limits-from-braids-and-chains",
       blocks: [
