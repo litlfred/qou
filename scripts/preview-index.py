@@ -259,6 +259,35 @@ STAGES = [("owner", "Needs your tap"), ("merge", "Ready to merge"),
           ("ready", "Ready, not yet checked"), ("draft", "Draft")]
 
 
+RAIL_SOURCE = "simulators/index.html"  # a folder page the site build gives the shared rail
+
+
+def rail_chrome(repo: str) -> tuple[str, str]:
+    """The site's left rail and page bar, copied from a railed gh-pages page.
+
+    branches/ is written straight onto gh-pages after the site build, so the
+    platform's rail pass never sees it. Reading the tags from a page that
+    pass did see keeps the hashed rail file names (rail-<hash>.js,
+    row-<hash>.js) right after every Site publish. Both pages sit one folder
+    deep, so their ../ prefixes carry over unchanged. Returns (head, body)
+    fragments, or two empty strings when the source page has no rail."""
+    try:
+        out = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw",
+                              f"repos/{repo}/contents/{RAIL_SOURCE}?ref=gh-pages"],
+                             capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return "", ""
+    src = out.stdout if out.returncode == 0 else ""
+    head = re.search(r'(<link rel="stylesheet" href="\.\./assets/css/navbar\.css">.*?)</head>', src, re.S)
+    body = re.search(r'<body[^>]*>(.*?)<main>', src, re.S)
+    if not head or not body or 'data-fa-rail="pending"' not in body.group(1):
+        print(f"preview-index: no rail found in gh-pages {RAIL_SOURCE}; board has no left rail",
+              file=sys.stderr)
+        return "", ""
+    here = "/" + RAIL_SOURCE.rsplit("/", 1)[0] + "/"
+    return head.group(1), body.group(1).replace(f'"here":"{here}"', '"here":"/branches/"')
+
+
 def train_html(train: dict | None) -> str:
     """The merge train section: merge order, what each PR waits on, blockers."""
     if not train or not train.get("entries"):
@@ -291,7 +320,8 @@ def train_html(train: dict | None) -> str:
 
 
 def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str, by: str,
-                   claim: dict | None = None, train: dict | None = None) -> str:
+                   claim: dict | None = None, train: dict | None = None,
+                   chrome: tuple[str, str] = ("", "")) -> str:
     e = html.escape
     gh_url = f"https://github.com/{repo}"
     previews = {n["slug"]: n for n in live}
@@ -350,7 +380,8 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
 <title>Pull requests and previews</title>
 <link rel="alternate" type="application/ld+json" href="index.jsonld">
 <link rel="alternate" type="application/json" href="prs.json">
-<style>body{{font:15px/1.45 system-ui,sans-serif;max-width:76rem;margin:1rem auto;padding:0 1rem;color:#1a1a1a}}
+<style>body{{font:15px/1.45 system-ui,sans-serif;color:#1a1a1a}}
+main.fa-board{{max-width:76rem;margin:1rem auto;padding:0 1rem}}
 h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
 .tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
 .tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-color:#d33}} .tile.merge{{border-color:#2a8}} .tile.ready{{border-color:#d90}}
@@ -371,7 +402,7 @@ td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wr
 @media (max-width:760px){{thead{{display:none}} tr,td{{display:block}} td{{border:0;padding:.15rem .4rem}} tr{{border-bottom:1px solid #ddd;padding:.4rem 0}} .train td:first-child{{display:inline-block;font-weight:600}} .train td:nth-child(2){{display:inline}} .train td:empty{{display:none}}}}
 @media (prefers-color-scheme: dark){{body{{background:#111;color:#eee}} .sub,.n{{color:#aaa}} a{{color:#8bf}}
  .gh td{{background:#222}} td{{border-color:#333}} th{{border-color:#ccc}} .chips button[aria-pressed=true]{{background:#eee;color:#111}} .miss{{color:#f88}}}}</style>
-</head><body>
+{chrome[0]}</head><body>{chrome[1]}<main class="fa-board">
 <p><a href="../">← Main site</a> · <a href="../en/review/">Review page</a> · <a href="prs.json">data</a></p>
 <h1>Pull requests and previews</h1>
 <p class="sub"><span id="live">{len(rows)} open</span> · snapshot {e(generated[:16].replace("T", " "))} UTC{by_txt}.
@@ -385,7 +416,7 @@ A preview is built when its pull request has the <code>preview</code> label.</p>
 {"".join(body)}
 </table>
 <script src="dashboard.js" defer></script>
-</body></html>
+</main></body></html>
 """
 
 
@@ -550,7 +581,7 @@ def main() -> int:
     }, indent=1) + "\n", encoding="utf-8")
     js = pathlib.Path(__file__).with_name("preview-dashboard.js")
     (b / "dashboard.js").write_text(js.read_text(encoding="utf-8"), encoding="utf-8")
-    (b / "index.html").write_text(dashboard_html(a.repo, rows, live, generated, a.by, claim, train), encoding="utf-8")
+    (b / "index.html").write_text(dashboard_html(a.repo, rows, live, generated, a.by, claim, train, rail_chrome(a.repo)), encoding="utf-8")
 
     a.retired.write_text("".join(s + "\n" for s in retired), encoding="utf-8")
     print(f"preview-index: {len(live)} live, {len(retired)} retired: {' '.join(retired) or 'none'}")
