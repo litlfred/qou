@@ -2,13 +2,13 @@
 # cj1b7
 $schema: bean/1.0.0
 title: 'Conjecture carrier: DiophantineBirthday (DiophantineBirthday.lean) — §3b, famous-open (aspirational §3b encoding)'
-status: todo
+status: scrapped
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-28T14:35:24Z
+updated_at: 2026-12-27T03:10:00Z
 parent: qou-3kkl
 ---
 
@@ -42,3 +42,5 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 ## 2026-12-26 — carrier retired
 
 The owner chose to retire conj:diophantine-birthday, false as stated (card tap 23:21:47Z, "Retire it, add the bound"). PR #20278 moves the block and `DiophantineBirthday.lean` to fsh-guts/retired-blocks/diophantine-birthday. Scrap this bean when it merges.
+
+2026-12-27: conj:diophantine-birthday was false as stated; the owner approved retiring it (card tap 2026-12-26 23:21:47Z). Its files are in the Recycle Bin (fsh-guts/retired-blocks/diophantine-birthday), and the exact birthday bound replaces it (PR #20278).
