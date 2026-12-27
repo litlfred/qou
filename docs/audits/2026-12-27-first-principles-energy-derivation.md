@@ -11,8 +11,8 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 1. The postulates and the frame coaction give an operator and its levels. They do not give a rest energy, a position, a distance or a force.
 2. With the adopted rules, a pair of nucleons of isospin 0 is one word, and it is bound with no strength put in. A pair of isospin 1 needs an additional pull.
 3. The energy rule "-κ log(trace)" cannot give a positive rest energy to both electron and nucleon at real q > 1 (§4).
-4. A candidate repairs this: the energy is the **spread of the logarithm of the braid** (§5). It is positive, additive, unchanged by framing and equal for mirror images at every real q > 1. It is not adopted.
-5. Under any of these rules, joining nucleons does not release word energy near q = 1 while each nucleon keeps its own word (§6). So the third nucleon is still not held firmly. **The plain attraction between touching nucleons is the main missing piece.**
+4. The rule now adopted repairs this: the energy is the **spread of the logarithm of the braid** (§5). It is positive, additive, unchanged by framing and equal for mirror images at every real q > 1. It is an assumption, not a result.
+5. Under the spread, as under the log rule, joining nucleons does not release word energy near q = 1 while each nucleon keeps its own word (§6). So the third nucleon is still not held firmly. **The plain attraction between touching nucleons is the main missing piece.**
 
 ## 2. The chain, step by step
 
@@ -21,7 +21,7 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 | Fibre of rank two; crossing σ = q - e; one Markov trace | proved in the paper, with the hypotheses named there | `prop:transcription-fibre-rank-two`, `prop:fusion-rule-semisimple`, `thm:jones-markov-trace` |
 | Operator D = q⁻¹N + (1 - q⁻¹)P | follows from the universal frame coaction and the least calculus (postulate and cited classification) | issue #20051 |
 | Which state a braid word gives | open | the operator commutes with every braid, so it cannot tell two words on the same strands and isospin apart |
-| Rest energy of a word | does not follow; one rule adopted, one candidate | §3 to §5 |
+| Rest energy of a word | does not follow; a rule is adopted | §3 to §5 |
 | Position and distance | adopted reading: strands are links of a network; three dimensions for the nucleon only | that a loop is a place; the unit of length |
 | Isospin energy of a nucleus | adopted: one word per cluster of touching nucleons | §6 |
 | Plain pull between touching nucleons | adopted as a form; strength u open | §6, §7 |
@@ -34,7 +34,7 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 
 *Lean, `ConeFormExcluded.lean`.* If P is the closure of N, then tr(NP + PN) = 2 tr(P²) for every word and every state that closes the spinor strand. The paper's route to a rest energy needs the traced square to be a multiple of the cone form, which has no mixed term. That forces the form to vanish. So the rest energy needs a further statement.
 
-*Lean, `RestEnergyLog.lean`.* If the energy is a continuous function of the trace, and separate words add, then it is -κ log(trace). It cannot be the trace itself: two separate copies would not add. The logarithm was already found in `2026-11-28-charge-sector-log-energy.md`. The premise that the energy is a function of the trace is adopted, not derived. κ is the unit of energy and cannot be derived from postulates without a unit.
+*Lean, `RestEnergyLog.lean`.* If the energy is a continuous function of the trace, and separate words add, then it is -κ log(trace). It cannot be the trace itself: two separate copies would not add. The logarithm was already found in `2026-11-28-charge-sector-log-energy.md`. The premise that the energy is a function of the trace was adopted at 11:29 UTC and dropped at 12:13 UTC (§5). κ is the unit of energy and cannot be derived from postulates without a unit.
 
 ## 4. The sign problem
 
@@ -49,7 +49,9 @@ Let b be a pure braid with linking numbers l_ij, and z = log q. Correct the trac
 
 So with one κ > 0, at real q near 1, **the electron comes out negative and the nucleon positive.** Both are positive only when z lies within 22.5 degrees of the imaginary axis. On the unit circle itself every pure braid has rest energy zero or more, because the crossing is unitary. The owner's correction, "we cant limit q to unit circle", rules that out as a repair.
 
-## 5. A candidate for every real q: the spread of the logarithm (not adopted)
+## 5. The adopted rule: the spread of the logarithm
+
+Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only. It replaces -κ log(trace).
 
 Take a word on n strands. Its blocks J have trace weights [2J+1]/[2]ⁿ for each eigenvalue, and the weights add up to 1. Let λ_i be its eigenvalues, with logarithms followed continuously from q = 1. Define
 
@@ -99,7 +101,7 @@ Adopted: each connected cluster of touching nucleons is one word with one spinor
 
 1. **Two, three and four nucleons release 2, 2 and 4 times E(1) at u = 0,** for any rule E with E(0) = 0. The third nucleon adds nothing.
 2. **E₄ = 2E₃ for every u at rest** (Lean, `OneWordRatios.lean`, for the operator's form of E). Only motion can change this.
-3. **The word energy does not supply an attraction near q = 1 (by hand).** Suppose that deleting the other nucleons' strands gives back each nucleon's word. Then its l and μ are among those of the joined word, and squares only add. So joining costs or gains nothing at leading order. If the nucleons may rearrange but the total Σμ is conserved, the same holds, because the μ are whole numbers and Σμ² ≥ Σμ. Whether rearrangement conserves that total is open.
+3. **The word energy does not supply an attraction near q = 1 (by hand).** Suppose that deleting the other nucleons' strands gives back each nucleon's word. Then its l and μ are among those of the joined word, and squares only add. So at leading order joining costs energy or changes nothing; it never releases any. If the nucleons may rearrange but the total Σμ is conserved, the same holds, because the μ are whole numbers and Σμ² ≥ Σμ. Whether rearrangement conserves that total is open.
 4. **Two neutrons.** At rest, isospin 1 costs E(2) - 2E(1), and joining can release at most the word energies of both. With the spread rule the cost is larger at q = 1.05, 1.1, 1.15 and 1.2, so the pair is not bound there whatever the joined word is. At q = 1.25 and 1.3 the bound does not decide. (Computed; u = 0.)
 5. **A strand linked round whole nucleons cannot supply u either.** Its weight is 1 on isospin 0, for any colour, but the deuteron and the alpha have 1 and 6 touching pairs.
 6. **With motion** (computed at given K and u, which are not derived, with the operator's isospin energy near q = 1): the third nucleon is held weakly or not at all at u = 0, and firmly at K = 0.3, u = 2. The lowest three-nucleon level has spin 1/2, given ordinary spin at q = 1.
@@ -112,15 +114,20 @@ The paper forces a shunt q + 1/q - 2 on the graph of colour levels (`prop:aether
 - at real q > 1 the pressure of a source falls by 1/q per edge, so a pull with a range follows, and the energy per nucleon stays finite in a large nucleus;
 - on the unit circle the shunt is negative, the field is a wave that starts as 1/r, and the energy per nucleon keeps growing with size until the nucleus reaches about k/2 edges, for q = exp(iπ/k).
 
-So real q is the better setting for the pull too. Equal sources attract in the Gaussian form, which the paper states as a hypothesis. **The strength does not follow from the rest energy:** in that form a source's own energy and the energy of a pair have the same sign, so sources that attract have negative own energy.
+So real q is the better setting for the pull too. Equal sources attract in the Gaussian form, which the paper states as a hypothesis. **The unit of length comes first.** κ is an energy, and the crossing clock gives a tick τ, with one edge crossed by light in one tick. Among the adopted statements, those with κ do not contain τ and those with τ do not contain κ. So the number κτ is free: any value satisfies all of them (by hand). It fixes how many edges apart two nucleons must be to be held.
+
+- A pair of isospin 0, held only when touching at m edges, needs 2E(1) > 7.80 K, with K = 1/(4Mℓ²). Near q = 1, E(1) and M are both of order κz², so m stays finite as q → 1 only if κτ grows like 1/z².
+- *One statement that does this, not adopted:* the turn of the nucleon word per tick is its word energy. Its turn W, over 6 ticks, satisfies 2 sin(W/2) = h²√[3] with h = q - 1/q (Lean, `NucleonClock.lean`), and its word energy is κW²/[2]². Then κτ = [2]²/(6W), and the needed distance is m = 6.8 edges as q → 1, 6.6 at q = 1.1 and 5.2 at q = 1.4, with u = 0 (computed). The pressure reaches 1/log q edges, 10.5 at q = 1.1, so it reaches a neighbour. With touching nucleons two edges apart the pair is not held at these q. On 2026-12-27, 11:24 UTC, the owner chose to keep looking rather than take the turn as the rest energy.
+
+**The strength does not follow from the rest energy:** in that form a source's own energy and the energy of a pair have the same sign, so sources that attract have negative own energy.
 
 ## 8. Open statements, in order of effect
 
 1. **The strength u** of the pull between touching nucleons, or a proof that motion and the isospin energy do without it.
-2. **The rest energy rule:** adopt the spread, or find a statement that forces one rule.
+2. **Why the spread:** a statement that forces this rule and no other.
 3. **Which braid joins two touching nucleons,** and what a rearrangement conserves.
 4. **How a hop acts on the word.** The computations took the overlap to be 1.
-5. **The length ℓ of a step in edges.** With M from item 2 it gives K.
+5. **The number κτ, and the distance between touching nucleons in edges.** With M they give K (§7).
 6. **Why the full twist of a whole nucleus should be 1,** and exclusion over several places.
 7. **Which state of an isospin level carries the charge,** from five nucleons on, for q² ≠ 1.
 
