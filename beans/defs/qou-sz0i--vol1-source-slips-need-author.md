@@ -8,7 +8,7 @@ priority: normal
 tags:
     - source-slip
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-27T02:09:51Z
+updated_at: 2026-12-27T03:06:42Z
 related: [qou-4jgs]
 parent: qou-q4oa
 ---
@@ -67,3 +67,5 @@ Branch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting 
 2026-12-27T00:33Z: the SU(2) corrections are up to date with main 602bf34abb and open as PR #20307 (issue #18647), labelled ready-to-merge. KG check, preflight, deletion guard, result-completeness, decision records and the 16 strangler ratchets pass. Close when it merges.
 
 PR #20307 is at eb1154a3c1 on main 5097262c3c. Independent reading finished 2026-12-27: three passages (Lusztig basis, vacuum vector, categorical trace) corrected and re-read, no objection left. Five older mistakes on main are on an owner card posted 2026-12-27: (1) prop:vacuum-state uniqueness assumes End(A0) spanned by id, which with eps0 eta0 = 1 forces A0 = unit object; restate as unique given the level 0 part, text and Lean; (2) GNS remark closing claim; (3) U_q(su2) called SU_q(2) in the Lusztig remark; (4) left against right Frobenius relation in def:frobenius-hopf-aether; (5) four Lean docstrings. Do not edit them before the owner answers.
+
+Owner answered 2026-12-27 02:15Z "Yes, correct all five" (DR-3017). Commit 3ac59316fd on local/vac, stacked on PR #20307, is written, read independently (no objection left) and passes the KG check, preflight and the 16 ratchets. It opens as its own PR once #20307 is on main (merge train 457). Copy: /mnt/project-files/milestone-drain-2026-12-22/lane-R5-N4-pending/vac.bundle and vac.md.
