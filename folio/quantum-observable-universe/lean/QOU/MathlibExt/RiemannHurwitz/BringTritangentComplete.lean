@@ -220,6 +220,8 @@ open RiemannRoch
 characteristic zero. A plane that contains the tangent line of the curve at three different points is one of the 120 planes `β xᵢ = γ xⱼ`,
 `γ xᵢ = α xⱼ`, `α xᵢ = β xⱼ` and `h(α) xᵢ + h(β) xⱼ + h(γ) xₖ = 0` with `h(X) = (X - 1)(X + 4)`.
 
+The orbits of these planes, and which points of contact are Weierstrass points, are in `tritangent_planes`.
+
 Cited result: s40879-023-00706-0#proposition:5.6 -/
 theorem tritangent_complete {F : Type*} [Field F] [CharZero F] {α β γ : F} (hR : IsRoots 1 α β γ) {l : Fin 5 → F} {w : Fin 3 → Fin 5 → F}
     (h : Touches l w) : plane l ∈ knownPlanes α β γ := by
