@@ -12,9 +12,8 @@ cyclotomic-completion diagram, carrying both the colored-Jones
 universality (in q) of the Habiro ring and the brane-tower
 universality (in z) of the z-Habiro ring.
 
-This file defines the algebraic skeleton; the conjecture that the
-mass element lifts to this bicompletion is stated separately in
-conj:mass-endomorphism.
+This file defines the algebraic skeleton. It does not claim that the
+mass element lifts to this bicompletion.
 
 -- Ref: [leitner2026] def:qz-bicompletion
 -- Ref: [habiro2004cyclotomic] Habiro, "Cyclotomic completions of polynomial rings," arXiv:math/0209324
