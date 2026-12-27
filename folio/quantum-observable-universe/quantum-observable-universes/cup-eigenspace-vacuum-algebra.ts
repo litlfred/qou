@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "def:quantum-observable-universe",
     "def:fundamental-object",
-    "conj:fibre-rank-naturality",
     "prop:transcription-fibre-rank-two",
   ],
   tags: ["vacuum-algebra", "braiding", "eigenspace", "noetherian"],
