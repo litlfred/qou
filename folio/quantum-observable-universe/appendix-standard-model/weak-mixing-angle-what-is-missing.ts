@@ -8,6 +8,8 @@ export default remark({
     "prop:weak-mixing-bidoublet",
     "prop:joint-volume-form-charges",
     "prop:strand-charges-are-holomorphic-differentials",
+    "prop:strand-order-coupling-ratio",
+    "prop:jimbo-braiding-commutes-with-coproducts",
     "prop:weak-charge-lengths",
     "prop:stokes-area-on-bring",
     "prop:weak-triplet-quadratic-extension",

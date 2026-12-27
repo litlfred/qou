@@ -39,6 +39,8 @@ export default chapter({
         "mass-identity-C",
         "braid-trace-never-zero",
         "braid-trace-never-zero-proof",
+        "log-mass-slope-not-volume",
+        "log-mass-slope-not-volume-proof",
         "trace-energy-rule",
         "trace-energy-rule-proof",
       ],
