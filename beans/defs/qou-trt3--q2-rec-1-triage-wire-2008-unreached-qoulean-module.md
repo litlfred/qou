@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-27T14:09:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-aajn
 ---
 
@@ -23,3 +23,7 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 ## 2026-12-27 14:09Z — claimed by thread "Drain the stability epic" (session https://claude.ai/code/session_0151ZZJxkGoRHFMVuZf5E8hd)
 
 Re-measured on main 801f7d798f with a static import walk: 23,827 modules, 20,844 in the root closure, 2,983 outside (13%; `scripts/lean-root-coverage-audit.py` gives 2,991). Of the 2,983: 131 are `lean.ref` targets of paper blocks that the root does not import; 1,208 are imported by nothing (cluster heads; 244 carry a `sorry`, 4 an `axiom`); 1,644 are imported only by other unreached modules. Classifying next; siblings please leave this bean to this thread.
+
+## 2026-12-27 14:45Z — PR #20776: 2,991 -> 47 outside the root
+
+PR #20776 (issue #20775), branch claude/project-thread-rx1xkx, head 6ace289ab6. Root imports added for 1,329 modules (131 named by paper lean.ref, 1,198 orphans); closure 20,836 -> 23,778 of 23,827. Two superseded MassTheory copies of Core modules retired to fsh-guts (c84d3a5c84). Static clash check clean; not compiled (needs the Lean lane on the root). The 240 "sorry" orphans were false positives: the word is in docstrings only. Left: 47 modules behind four real duplicate names (hasSubst_F in LiftingDescent; sin_sub_mul_cos_pos in the LogSine chain; reweight_is_coefficient_ratio in S5So3; Archimedean.NuclearConfig in skein_finiteness_bound), each needing a compiled Lean rename. Ledger /mnt/project-files/stability-epic-trt3/orphan-classification.tsv. Attaching each library module to the paper (part (a)) is the job of epic qou-qm2d, not this bean. Close once #20776 merges and the four clashes are fixed.
