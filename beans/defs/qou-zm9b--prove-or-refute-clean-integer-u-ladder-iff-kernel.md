@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:48Z
-updated_at: 2026-12-27T05:03:53Z
+updated_at: 2026-12-27T05:24:58Z
 parent: qou-uisz
 ---
 
@@ -29,3 +29,8 @@ A clean ladder in u together with bar-evenness forces a constant kernel, so the 
 
 ## 2026-12-27 05:03Z
 Approved on its owner card. The PR opens after litlfred/qou#20448 merges, because both use one branch.
+
+
+
+## 2026-12-27 05:25Z
+The owner approved it ('Open it, merge when green'); issue 20465. It goes in one PR after litlfred/qou#20448 lands.

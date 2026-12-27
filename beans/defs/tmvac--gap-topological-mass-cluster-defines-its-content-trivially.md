@@ -9,7 +9,7 @@ tags:
     - lean
     - vacuity
 created_at: 2026-08-08T12:00:00Z
-updated_at: 2026-12-27T05:03:53Z
+updated_at: 2026-12-27T05:24:58Z
 parent: qou-d8c7
 ---
 
@@ -133,3 +133,8 @@ On main the three modules have been parametric since 2026-10-10, so the opening 
 (2) On a finite-rank jet level, each transient trace is the rank times the descended trace, so equality holds there.
 (3) It fails for a general projection: the two-strand Hecke algebra, T + T⁻¹.
 Still open: infinite rank, and TransientLocalisationNormEquality, which has no instance and gets none. The owner card for the PR is pending.
+
+
+
+## 2026-12-27 05:25Z
+The owner approved it ('Open it, merge when green'); issue 20466. It goes in one PR after litlfred/qou#20448 lands. Keep the conjecture open for infinite rank.

@@ -1,15 +1,13 @@
 ---
 # qou-h7mh
-$schema: bean/1.0.0
 title: 'binding: the gap is coordination geometry, not a missing force term — derive the bond count from the SU(4) partition shape'
-status: todo
-pr: 8284
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T20:51:00Z
-updated_at: 2026-12-22T10:52:55Z
+updated_at: 2026-12-27T05:25:15Z
 parent: qou-v2om
 ---
 
@@ -157,3 +155,8 @@ _2026-12-22T10:44:04Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open, released, and its headline is already corrected in place.** The 2026-08-08 correction (bean qou-c6gx) says the original headline is stale (the deuteron over-binds by 74.85% with the trace value) and that the bond multiset is not well defined. Deriving the bond count from the SU(4) partition shape is still owed and is mathematics; listed on this lane's research card.
 Checked against qou `main` at `9f00384e0b`.
+
+
+
+## 2026-12-27 05:27Z claimed
+Claimed by 'Derive shell closures and magic numbers': derive the bond count from the SU(4) partition and prove it in Lean. It checks first that 'Derive the energies from first principles' is not already doing this; the fallback is G2 of qou-8d6i.
