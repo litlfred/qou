@@ -8,7 +8,7 @@ It remains to see that the minors have no common zero. A division with remainder
 $$
 \sum_a c_a\, m_a = 50 .
 $$
-Put $\eta = \tfrac{1}{50} \sum_a c_a\, dx_a$. Then $m_b\, \eta = \tfrac{1}{50} \sum_a c_a m_a\, dx_b = dx_b$, so $\eta$ generates the differentials. The derivation above sends $\eta$ to $1$, so $f \eta = 0$ only for $f = 0$. The number $50$ is natural here: the curve becomes singular modulo $2$ and modulo $5$.
+Since $10w = 1$ for some $w$, the number $50$ is invertible, with inverse $2w^2$. Put $\eta = \tfrac{1}{50} \sum_a c_a\, dx_a$. Then $m_b\, \eta = \tfrac{1}{50} \sum_a c_a m_a\, dx_b = dx_b$, so $\eta$ generates the differentials. The derivation above sends $\eta$ to $1$, so $f \eta = 0$ only for $f = 0$. The number $50$ is natural here: the curve becomes singular modulo $2$ and modulo $5$.
 
 *The transition.* On the chart $x_3 = 1$ let $\eta'$ be the generator given by the same formula. In the coordinates of the first chart, its functions are $x_a/u$ for $a \le 2$ and $1/u$. The rule $d(x_a/u) = u^{-2}(u\, dx_a - x_a\, du)$ and the equations of the curve, for example
 $$

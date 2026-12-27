@@ -84,5 +84,5 @@ physical observables, real-analytic bounds, transcendental constants, or numeric
 evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At $q_0$ for $z = q^3/(q^2+1)$
-the star-form spectrum is $0,\, 0.752702^{\times 3},\, 4.230339$: exactly one null
-direction, and it is the braid-symmetric one.
+the star-form spectrum is $0,\, 0.752702^{\times 4},\, 4.230339$: exactly one null
+direction, and it is the $q$-antisymmetriser.
