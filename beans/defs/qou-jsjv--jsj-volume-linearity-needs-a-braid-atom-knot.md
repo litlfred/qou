@@ -2,7 +2,7 @@
 # qou-jsjv
 $schema: bean/1.0.0
 title: 'Settle conj:jsj-decomposition-linearity: volume claim needs the atom knot to be a braid'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -37,3 +37,9 @@ Owner card (CKM thread): restate the volume claim as a proposition about the bra
 ## 2026-12-23 — thread "Close derivation gaps in mass and atomic work"
 The Lean lemma for the branch mean is written (`BranchMeanAdditive.branch_mean_two_species`). Additivity of the volume over blocks is its hypothesis (Gromov, Soma, cited). The restatement of the claim is still the owner's decision.
 Branch claude/project-thread-g6o3hm, commit 28da9cc4f6 (PR #18304, issue #18302). Note: docs/audits/hydrogen-spectral-algebra/2026-12-23-coulomb-derivation-gaps.md.
+## 2026-12-27 — additivity is now proved in the paper
+
+PR 20155 (thm:closed-braid-simplicial-volume part 3, Lean `MathlibExt.LinkVolume.linkVol_join`) proves simplicial volume additive under joining by one crossing σ_n, which is how branch links are built. The branch-mean restatement no longer needs Gromov/Soma citations or a Soma ingest; it is provable in Lean from linkVol_join plus linearity. New owner card posted in the CKM CP sign thread (replacing the 2026-12-19 card).
+## 2026-12-27 — restated and proved (owner card "Restate and prove it", 02:35:01Z)
+
+The block is now `prop:branch-mean-volume-linearity`: the uniform mean simplicial volume over the branch links is `Z·v̄_p + N·v̄_n`, proved by `QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol` (lean-direct exit 0, standard axioms). Commit eaf3c128e2 on PR 19805. Still open, not part of this bean's claim: identification with hyperbolic volume (cited, unused) and whether a single branch (rather than the mean) carries the linear law.
