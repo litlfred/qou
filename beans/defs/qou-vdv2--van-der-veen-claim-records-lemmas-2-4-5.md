@@ -21,3 +21,5 @@ The main theorem and Lemmas 1 and 3 are on main (bean qou-vdwc, `WhiteheadChains
 - [ ] tags; audit shows the claims as proved
 
 2026-12-27: Lemmas 2, 4, 5 proved, seven claims linked, commit b117ed4fd1 saved as cited-results/van-der-veen/0001.patch in the project files; paper-preflight pass; ratchets running, then the owner card.
+
+2026-12-27: owner card 23:06:01Z; PR #21064 opened, head a8ec17523d58831910cf5b0ce71f4e5c81243842, DR-3406, handed to the merge steward.
