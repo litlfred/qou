@@ -1600,6 +1600,10 @@ import MathlibExt.QHolonomic.Summation
 import MathlibExt.QPairWord
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumAdjointModule
+import MathlibExt.QuantumOctetVertex
+import MathlibExt.QuantumOctetExchange
+import MathlibExt.QuantumThreeStrands
+import MathlibExt.QuantumColourCount
 import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumDilogLemmas
 import MathlibExt.QuantumKoszul.Bimodule
