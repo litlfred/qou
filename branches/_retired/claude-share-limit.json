@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-share-limit",
+  "branch": "claude/share-limit",
+  "pr": 20443,
+  "prClosedAt": "2026-12-27T05:05:34Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T05:35:03Z",
+    "commit": "bfe2fe2504b7babe54ccf2dd71519802a370b59d",
+    "base": "5d7a27640510efa72337776871ee61d688a5255d",
+    "builder": "agent"
+  }
+}
