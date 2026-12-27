@@ -1,6 +1,6 @@
 The first two items say what one rule for all swaps would require: one factor for all neighbours, whose square is the double crossing where strands only change places. The other items test this on the exponents. Hypercharge adds a different amount to a colour pair and to an isospin pair, because the two charges differ. The simple factors also give different amounts. Equal totals leave one possible weight for hypercharge.
 
-*Item 1.* Multiply $S$ from the left by both sides of $\sigma\tau\sigma = \tau\sigma\tau$. Scalars commute with everything, so $c_1 c_2 c_1 S = c_2 c_1 c_2 S$. By the assumption on $S$ the two scalars agree, and cancelling the unit $c_1 c_2$ gives $c_1 = c_2$. So on a state that every swap multiplies by a unit, all neighbouring swaps have the same factor.
+*Item 1.* Multiply $S$ from the left by both sides of $\sigma\tau\sigma = \tau\sigma\tau$. Scalars commute with everything, so $c_1 c_2 c_1 S = c_2 c_1 c_2 S$. By the assumption on $S$ the two scalars agree, and cancelling the unit $c_1 c_2$ gives $c_1 = c_2$. So on a state that every swap multiplies by a unit, all neighbouring swaps have the same factor. A state enters here as the algebra element that projects onto it, such as the $q$-antisymmetriser of a Hecke algebra.
 
 *Item 2.* The two equations are $\gamma b = c a$ and $\beta a = c b$. Hence $c^2 a = c\gamma b = \gamma\beta a$, and $a$ can be cancelled. Crossing twice returns each order to itself, multiplied by $\beta\gamma$.
 
