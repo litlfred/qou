@@ -34,7 +34,7 @@ the per-derivation reading above:
   At $z = q^3/(q^2+1)$ this is not $m_e \cdot \tau(C_{\dim_q})$, since
   $\tau(p_\lambda) = 0$ on every block with three or more rows.  Empirically the bound–free differential vanishes for
   the atomic-braid $\tau$, so $T_4$ contributes no binding at
-  this stage (open question — see remarks).
+  this stage (open question; see item 1 below).
 - *$T_5$ binding (chirality):* per
   [chirality dual-space derivation](#prop:chirality-dual-space-derivation),
   $T_5 = (a_K - 1) \cdot T_1$ as a multiplicative correction on

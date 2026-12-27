@@ -86,9 +86,9 @@ requires each generator's letters to be **contiguous**. That is a property of
 how the word is assembled, not of the chain topology. The canonical atom
 word is assembled that way (all of the $\sigma_0$ chain,
 then all of the $\sigma_1$ chain), which is why the identity measures exact
-above. In contrast, the alternating Borromean builder lays each nucleon's six
-**confinement letters** down alternating, as the $(\sigma_0\sigma_1^{-1})^3$ its
-own source comment always named — the Borromean braid $\beta_{\mathrm{Bor}}$,
+above. In contrast, the alternating assembly lays each nucleon's six
+**confinement letters** down alternating, as $(\sigma_0\sigma_1^{-1})^3$, the
+Borromean braid $\beta_{\mathrm{Bor}}$,
 identified against its closed form to $5\times10^{-60}$. Same letter
 multiset, different order, and it does **not** satisfy the per-generator form:
 that fails by $2.8\times$ at $A = 2$, rising to $13.3\times$ at $A = 4$.
@@ -139,15 +139,14 @@ The split is proved. Given the
 connected-sum input — $\mathrm{tr}_M(W_{\text{atom}}) = F \prod_i (z + d_i)$ and
 $\mathrm{tr}_M(W_{\text{free}}) = F$ — the ratio is
 $\prod_i (z+d_i)$ for **any** intra factor $F \neq 0$, so two orderings with
-factors $F_1, F_2$ give the same ratio with *no hypothesis relating them*
-, and hence the same $L$
-. The invariance is
+factors $F_1, F_2$ give the same ratio with *no hypothesis relating them*,
+and hence the same $L$. The invariance is
 cancellation, not coincidence. The difference route instead satisfies
 $F_1(1-P) = (F_1/F_2)\,F_2(1-P)$ and genuinely differs
 whenever $F_1 \neq F_2$ and $P \neq 1$. And the two
 confinement words are different objects: at $q = 1$, where both are elementary,
-the per-generator product is $1/4$ and the Borromean closed form is $1$
-, so the $82\,\%$ gap at $q_0$ is not a deformation
+the per-generator product is $1/4$ and the Borromean closed form is $1$,
+so the $82\,\%$ gap at $q_0$ is not a deformation
 artefact. The connected-sum multiplicativity itself is the classical
 [multiplicativity of the normalised invariants](#prop:connected-sum-multiplicativity),
 taken as input. The effect of the reordering on the

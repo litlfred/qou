@@ -52,6 +52,17 @@ structure QHeatEquation (S : Type*) where
   /-- The evolution equation `∂ₜ u(t,x) = -Δ_q u(t,x)`. -/
   evolves : ∀ (t : ℝ) (x : S), dt_u t x = -dq_u t x
 
+/-- Classical heat equation is the `q = 1` specialisation.  Over
+    `R_q = ℤ[T; T⁻¹]`, evaluating at `q = 1` sends each monomial
+    `T^n ↦ 1`, so the value is the sum of all Laurent coefficients
+    (`LaurentPolynomial ℤ = ℤ →₀ ℤ`).  Moved here 2026-12-27 from the
+    content-block copy `quantum-observable-universes/q-heat-equation.lean`
+    (owner card 2026-12-27, one definition per name). -/
+-- Ref: [leitner2026] §2
+def QHeatEquation.classicalLimit {S : Type*} (H : QHeatEquation S)
+    (t : ℝ) (x : S) : ℤ :=
+  (H.u t x).sum (fun _ c => c)
+
 /-- **q-Dilogarithm data**: a level-2 iterated primitive of `H_q`
     characterised by the pentagon identity.  The pentagon relation is
     additive, so the carrier `H` is required to support `+`. -/

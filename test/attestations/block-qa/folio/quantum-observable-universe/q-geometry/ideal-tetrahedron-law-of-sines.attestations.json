@@ -45,6 +45,23 @@
           "reviewed_at": "2026-12-07T19:13:44.092Z",
           "md": "d5398b757fb8"
         }
+      },
+      {
+        "field_hash": {
+          "md": "29f6e9613f82",
+          "ts": "688bdec2fe8e",
+          "lean": "2dae25405f72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Knot.IdealTet.norm_eq_sin_div_sin (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTetLawOfSines/NormEqSinDivSin.lean). Lean: for Im z > 0, |z| = sin(theta_2)/sin(theta_3). The edit is stylistic (dashes to commas, headings, 'exactly |z|', 'corpus' to 'paper'); 'paper' is accurate since both 5_2 cubics appear in paper blocks (this block and mass-theory/hyperbolic-volume-transcendence). No equation, number or hypothesis changes.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

@@ -29,6 +29,5 @@
   ],
   "leanRef": "qou:QOU.CMBFunctor",
   "text": "cmb-functor.md",
-  "leanSource": "cmb-functor.lean",
   "provenance": "authored"
 }
