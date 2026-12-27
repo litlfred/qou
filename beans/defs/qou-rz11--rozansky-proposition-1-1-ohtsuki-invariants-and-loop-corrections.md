@@ -21,3 +21,5 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 
 - [ ] A Lean theorem states relation (1.20) in the form of the source, with no `sorry` and no new axioms.
 - [ ] The cited-result audit lists the claim as proved.
+
+2026-12-27: PR https://github.com/litlfred/qou/pull/20458 open, head d8eaed262f, owner card 04:54Z (open and merge). Audit rung proved; 16 ratchets clean; preflight, KG and deletion guard pass. The binomial polynomials use `Ring.choose` in Q[X] instead of dividing by k!. Close when merged.

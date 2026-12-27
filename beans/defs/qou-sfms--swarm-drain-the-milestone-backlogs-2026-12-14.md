@@ -821,3 +821,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-27: field exception of #20369 rejected by owner; ring-level route in PR #20376 (step 1 MurphyPoincareYoung done).
 
 2026-12-27: ring-level Specht form proved in PR #20376 (exists_rep_equiv_cellModule, no Field); supersedes field PR #20369.
+
+2026-12-27: R5-N1: PR https://github.com/litlfred/qou/pull/20458 (Rozansky Prop. 1.1) and PR https://github.com/litlfred/qou/pull/20459 (claim ids on five Morton and Hadji-Morton theorems already proved on main; comments only) are open.

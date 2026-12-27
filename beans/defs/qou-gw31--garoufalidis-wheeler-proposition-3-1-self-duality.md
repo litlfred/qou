@@ -27,3 +27,5 @@ Claim modularqholonomicmodules#proposition:3.1 (also Beukers-Jouhet, Thm 1.3). O
 2026-12-27: local commit c8ba7b5fa1 on main f3e3eb75fd: 16 ratchets clean, paper preflight pass, KG-UPDATE pass, audit lists the claim as proved. Patch in /mnt/project-files/cited-results/garoufalidis-wheeler-3-1/. Owner card posted; no PR before the answer.
 
 2026-12-27: owner card tap 03:51:11Z, "Open it, merge when checks pass". PR https://github.com/litlfred/qou/pull/20416 opened at 459c06807a (DR-3380).
+
+2026-12-27: PR https://github.com/litlfred/qou/pull/20416, main merged in, new head a51b098b07, GitHub preflight passes, labelled ready-to-merge.
