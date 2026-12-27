@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lipkin1978",
+  "type": "article-journal",
+  "title": "A unified description of mesons, baryons and baryonium",
+  "author": [
+    {
+      "family": "Lipkin",
+      "given": "Harry J."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "74",
+  "issue": "4-5",
+  "page": "399-403",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(78)90689-5",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(78)90689-5) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. The Lean comment also cites H. J. Lipkin, \"Magnetic Moments, Hadron Masses, and Quark Masses\", Phys. Rev. Lett. 41 (1978) 1629-1631, doi:10.1103/PhysRevLett.41.1629 (checked against Crossref)."
+}

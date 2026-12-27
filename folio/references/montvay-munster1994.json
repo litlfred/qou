@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "montvay-munster1994",
+  "type": "book",
+  "title": "Quantum Fields on a Lattice",
+  "author": [
+    {
+      "family": "Montvay",
+      "given": "Istvan"
+    },
+    {
+      "family": "Münster",
+      "given": "Gernot"
+    }
+  ],
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1017/cbo9780511470783",
+  "note": "Checked against Crossref (doi:10.1017/cbo9780511470783) on 2026-12-27: title, authors and year. Not ingested into library/."
+}

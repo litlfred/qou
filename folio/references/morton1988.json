@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morton1988",
+  "type": "article-journal",
+  "title": "Seifert circles and knot polynomials",
+  "author": [
+    {
+      "family": "Morton",
+      "given": "H. R."
+    }
+  ],
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "volume": "99",
+  "issue": "1",
+  "page": "107-109",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "DOI": "10.1017/s0305004100063982",
+  "note": "Checked against Crossref (doi:10.1017/s0305004100063982) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. The Lean comment gives doi:10.1017/S0305004100064057, which Crossref resolves to Galambos and Kátai, \"A note on random walks in multidimensional time\" (same volume, pp. 163-170). This entry records Morton's paper, Math. Proc. Cambridge Philos. Soc. 99 (1986) 107-109; the key year 1988 does not match the 1986 issue. The Lean DOI is flagged for the author."
+}

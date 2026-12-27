@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "myers1977",
+  "type": "article-journal",
+  "title": "Droplet model of the giant dipole resonance",
+  "author": [
+    {
+      "family": "Myers",
+      "given": "W. D."
+    },
+    {
+      "family": "Swiatecki",
+      "given": "W. J."
+    },
+    {
+      "family": "Kodama",
+      "given": "T."
+    },
+    {
+      "family": "El-Jaick",
+      "given": "L. J."
+    },
+    {
+      "family": "Hilf",
+      "given": "E. R."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "15",
+  "issue": "6",
+  "page": "2032-2043",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.15.2032",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.15.2032) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

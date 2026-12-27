@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ring1996",
+  "type": "article-journal",
+  "title": "Relativistic mean field theory in finite nuclei",
+  "author": [
+    {
+      "family": "Ring",
+      "given": "P."
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "volume": "37",
+  "page": "193-263",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "DOI": "10.1016/0146-6410(96)00054-3",
+  "note": "Checked against Crossref (doi:10.1016/0146-6410(96)00054-3) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nielsen1981",
+  "type": "article-journal",
+  "title": "Asymptotic freedom as a spin effect",
+  "author": [
+    {
+      "family": "Nielsen",
+      "given": "N. K."
+    }
+  ],
+  "container-title": "American Journal of Physics",
+  "volume": "49",
+  "issue": "12",
+  "page": "1171-1178",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "DOI": "10.1119/1.12565",
+  "note": "Checked against Crossref (doi:10.1119/1.12565) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

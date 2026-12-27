@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sachs1947",
+  "type": "article-journal",
+  "title": "On the Magnetic Moment of the Deuteron",
+  "author": [
+    {
+      "family": "Sachs",
+      "given": "R. G."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "72",
+  "issue": "2",
+  "page": "91-98",
+  "issued": {
+    "date-parts": [
+      [
+        1947
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrev.72.91",
+  "note": "Checked against Crossref (doi:10.1103/physrev.72.91) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Phys. Rev. 72 (1947) 91 is \"On the Magnetic Moment of the Deuteron\"; the Lean comment gives the title \"Magnetic moments of light nuclei\", which is Sachs, Phys. Rev. 69 (1946) 611 (doi:10.1103/PhysRev.69.611). The entry follows the volume and page the Lean cites; the title mismatch is flagged for the author."
+}

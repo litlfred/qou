@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "leclerc-thibon1996",
+  "type": "article-journal",
+  "title": "Canonical bases of q-deformed Fock spaces",
+  "author": [
+    {
+      "family": "Leclerc",
+      "given": "Bernard"
+    },
+    {
+      "family": "Thibon",
+      "given": "Jean-Yves"
+    }
+  ],
+  "container-title": "International Mathematics Research Notices",
+  "volume": "1996",
+  "issue": "9",
+  "page": "447-456",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 0863.17013): title, authors, journal, issue, pages and year on 2026-12-27. Not ingested into library/."
+}

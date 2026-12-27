@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "noble1980",
+  "type": "article-journal",
+  "title": "Nuclear Dirac phenomenology and the Λ-nucleus potential",
+  "author": [
+    {
+      "family": "Noble",
+      "given": "J.V."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "89",
+  "issue": "3-4",
+  "page": "325-326",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(80)90134-3",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(80)90134-3) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

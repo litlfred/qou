@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hashimoto2006",
+  "type": "article-journal",
+  "title": "Spectroscopy of Λ hypernuclei",
+  "author": [
+    {
+      "family": "Hashimoto",
+      "given": "O."
+    },
+    {
+      "family": "Tamura",
+      "given": "H."
+    }
+  ],
+  "container-title": "Progress in Particle and Nuclear Physics",
+  "volume": "57",
+  "issue": "2",
+  "page": "564-653",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.ppnp.2005.07.001",
+  "note": "Checked against Crossref (doi:10.1016/j.ppnp.2005.07.001) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

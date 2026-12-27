@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sobiczewski-litvinov2014",
+  "type": "article-journal",
+  "title": "Accuracy of theoretical descriptions of nuclear masses",
+  "author": [
+    {
+      "family": "Sobiczewski",
+      "given": "Adam"
+    },
+    {
+      "family": "Litvinov",
+      "given": "Yuri A."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "89",
+  "issue": "2",
+  "page": "024311",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.89.024311",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.89.024311) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

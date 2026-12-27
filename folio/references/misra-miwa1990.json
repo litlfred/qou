@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "misra-miwa1990",
+  "type": "article-journal",
+  "title": "Crystal base for the basic representation of U_q(sl^(n))",
+  "author": [
+    {
+      "family": "Misra",
+      "given": "Kailash C."
+    },
+    {
+      "family": "Miwa",
+      "given": "Tetsuji"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "134",
+  "issue": "1",
+  "page": "79-88",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf02102090",
+  "note": "Checked against Crossref (doi:10.1007/bf02102090) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kuribayashi-kimura1990",
+  "type": "article-journal",
+  "title": "Automorphism groups of compact riemann surfaces of genus five",
+  "author": [
+    {
+      "family": "Kuribayashi",
+      "given": "Akikazu"
+    },
+    {
+      "family": "Kimura",
+      "given": "Hideyuki"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "134",
+  "issue": "1",
+  "page": "80-103",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1016/0021-8693(90)90212-7",
+  "note": "Checked against Crossref (doi:10.1016/0021-8693(90)90212-7) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

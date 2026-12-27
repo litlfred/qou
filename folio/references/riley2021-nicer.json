@@ -1,0 +1,141 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riley2021-nicer",
+  "type": "article-journal",
+  "title": "A NICER View of the Massive Pulsar PSR J0740+6620 Informed by Radio Timing and XMM-Newton Spectroscopy",
+  "author": [
+    {
+      "family": "Riley",
+      "given": "Thomas E."
+    },
+    {
+      "family": "Watts",
+      "given": "Anna L."
+    },
+    {
+      "family": "Ray",
+      "given": "Paul S."
+    },
+    {
+      "family": "Bogdanov",
+      "given": "Slavko"
+    },
+    {
+      "family": "Guillot",
+      "given": "Sebastien"
+    },
+    {
+      "family": "Morsink",
+      "given": "Sharon M."
+    },
+    {
+      "family": "Bilous",
+      "given": "Anna V."
+    },
+    {
+      "family": "Arzoumanian",
+      "given": "Zaven"
+    },
+    {
+      "family": "Choudhury",
+      "given": "Devarshi"
+    },
+    {
+      "family": "Deneva",
+      "given": "Julia S."
+    },
+    {
+      "family": "Gendreau",
+      "given": "Keith C."
+    },
+    {
+      "family": "Harding",
+      "given": "Alice K."
+    },
+    {
+      "family": "Ho",
+      "given": "Wynn C. G."
+    },
+    {
+      "family": "Lattimer",
+      "given": "James M."
+    },
+    {
+      "family": "Loewenstein",
+      "given": "Michael"
+    },
+    {
+      "family": "Ludlam",
+      "given": "Renee M."
+    },
+    {
+      "family": "Markwardt",
+      "given": "Craig B."
+    },
+    {
+      "family": "Okajima",
+      "given": "Takashi"
+    },
+    {
+      "family": "Prescod-Weinstein",
+      "given": "Chanda"
+    },
+    {
+      "family": "Remillard",
+      "given": "Ronald A."
+    },
+    {
+      "family": "Wolff",
+      "given": "Michael T."
+    },
+    {
+      "family": "Fonseca",
+      "given": "Emmanuel"
+    },
+    {
+      "family": "Cromartie",
+      "given": "H. Thankful"
+    },
+    {
+      "family": "Kerr",
+      "given": "Matthew"
+    },
+    {
+      "family": "Pennucci",
+      "given": "Timothy T."
+    },
+    {
+      "family": "Parthasarathy",
+      "given": "Aditya"
+    },
+    {
+      "family": "Ransom",
+      "given": "Scott"
+    },
+    {
+      "family": "Stairs",
+      "given": "Ingrid"
+    },
+    {
+      "family": "Guillemot",
+      "given": "Lucas"
+    },
+    {
+      "family": "Cognard",
+      "given": "Ismael"
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "volume": "918",
+  "issue": "2",
+  "page": "L27",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.3847/2041-8213/ac0a81",
+  "note": "Checked against Crossref (doi:10.3847/2041-8213/ac0a81) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. The Lean comment also cites the companion paper M. C. Miller et al., Astrophys. J. Lett. 918 (2021) L28, doi:10.3847/2041-8213/ac089b (checked against Crossref)."
+}

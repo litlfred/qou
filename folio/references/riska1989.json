@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riska1989",
+  "type": "article-journal",
+  "title": "Exchange currents",
+  "author": [
+    {
+      "family": "Riska",
+      "given": "Dan Olof"
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "181",
+  "issue": "4",
+  "page": "207-268",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-1573(89)90129-4",
+  "note": "Checked against Crossref (doi:10.1016/0370-1573(89)90129-4) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rocamaza2013",
+  "type": "article-journal",
+  "title": "Electric dipole polarizability in 208Pb: Insights from the droplet model",
+  "author": [
+    {
+      "family": "Roca-Maza",
+      "given": "X."
+    },
+    {
+      "family": "Brenna",
+      "given": "M."
+    },
+    {
+      "family": "Colò",
+      "given": "G."
+    },
+    {
+      "family": "Centelles",
+      "given": "M."
+    },
+    {
+      "family": "Viñas",
+      "given": "X."
+    },
+    {
+      "family": "Agrawal",
+      "given": "B. K."
+    },
+    {
+      "family": "Paar",
+      "given": "N."
+    },
+    {
+      "family": "Vretenar",
+      "given": "D."
+    },
+    {
+      "family": "Piekarewicz",
+      "given": "J."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "volume": "88",
+  "issue": "2",
+  "page": "024316",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevc.88.024316",
+  "note": "Checked against Crossref (doi:10.1103/physrevc.88.024316) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Phys. Rev. C 88 (2013) 024316, the citation in the Lean comment."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sumino2009",
+  "type": "article-journal",
+  "title": "Family gauge symmetry and Koide's mass formula",
+  "author": [
+    {
+      "family": "Sumino",
+      "given": "Yukinari"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "671",
+  "issue": "4-5",
+  "page": "477-480",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.physletb.2008.12.060",
+  "note": "Checked against Crossref (doi:10.1016/j.physletb.2008.12.060) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}
