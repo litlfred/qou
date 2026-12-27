@@ -627,14 +627,26 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       }
       const w = word();
       if (!w) return null;
-      const comp = components(w),
-        colour = strandColour(w, comp),
-        st = strands(w),
-        n = w.strands;
+      // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
+      const box = S.where === "box",
+        shown = box && w.given ? { ...w.given, title: w.title } : w,
+        comp = components(shown),
+        colour = strandColour(shown, comp),
+        st = strands(shown),
+        n = shown.strands;
       let at, step, colLen;
       const sp = S.space / 100,
         sh = S.slide / 100;
-      if (S.where === "tile") {
+      // the braid runs left to right across the middle of the tile; each strand closes round a stadium,
+      // inner strands on small ones, the last strand on the outside
+      const Lb = 0.3,
+        r00 = 0.07,
+        E = (x, y) => B.polar(Math.hypot(x, y), Math.atan2(y, x));
+      if (box) {
+        step = Math.min(0.12 * sp, 0.26 / Math.max(1, n - 1));
+        colLen = (2 * Lb) / st.n;
+        at = (u, j) => E(-Lb + 2 * Lb * u, r00 + j * step);
+      } else if (S.where === "tile") {
         const r0 = 0.14,
           r1 = 0.56;
         step = Math.min(0.15 * sp, (r1 - r0) / Math.max(1, n - 1));
@@ -654,7 +666,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         };
       }
       const hw = (step * S.thick) / 200,
-        len = Math.max(0.12, S.cross / 100),
+        // across a tile a word of one or two letters would stretch its crossing over the whole width
+        len = Math.max(0.12, S.cross / 100) * (box ? Math.min(1, st.n / 3) : 1),
         fine = n > 60 ? 0.06 : 0.022,
         M = Math.max(12, Math.min(n > 60 ? 16 : 64, Math.ceil((len * colLen) / fine)));
       const paths = [],
@@ -671,7 +684,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         seamJ = made.flatMap((r) => r.pts.filter((p) => p[0] === 0).map((p) => p[1])),
         topJ = Math.max(...seamJ),
         botJ = Math.min(...seamJ),
-        gaps = (w.moves || []).map((mv) => (mv.side === "top" ? topJ : botJ)),
+        gaps = (box ? [] : w.moves || []).map((mv) => (mv.side === "top" ? topJ : botJ)),
         cut = (p) =>
           gaps.some((j0) => Math.abs(p[1] - j0) < 1e-6) && Math.min(p[0], 1 - p[0]) < 0.703 * kinkA - 1e-9;
       for (const r of made) {
@@ -711,7 +724,48 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       }
       // Each strand the Markov moves removed is drawn as what it became: a small loop on the strand next to it,
       // a cap and a cup joined by the one crossing it had, at the seam where the word closes up.
-      if (w.moves && w.moves.length) {
+      if (box) {
+        // the return arcs: down round the right end (a cap on its side), back along the bottom, up round the left
+        // end (a cup). The strands the Markov moves take away are marked, so their cap and cup show.
+        const ends = [...new Set(seamJ.map((j) => +j.toFixed(6)))].sort((a, b) => a - b),
+          moves = w.given ? simplest(w.given, 1).moves : [],
+          tops = moves.filter((m) => m.side === "top").length,
+          bots = moves.length - tops,
+          mark = COL.pink;
+        for (const [k, j] of ends.entries()) {
+          const d = r00 + j * step,
+            from = made.find((r) => r.pts.some((p) => Math.abs(p[0] - 1) < 1e-9 && Math.abs(p[1] - j) < 1e-6)),
+            c = from ? colour(from.s) : [0.3, 0.3, 0.3],
+            gone = k >= ends.length - tops || k < bots,
+            part = (pts, cc) => {
+              const l = [],
+                q = [],
+                col = [];
+              pts.forEach((p, i) => {
+                const a = pts[Math.max(0, i - 1)],
+                  b2 = pts[Math.min(pts.length - 1, i + 1)],
+                  dx = b2[0] - a[0],
+                  dy = b2[1] - a[1],
+                  m = Math.hypot(dx, dy) || 1;
+                l.push(E(p[0] + (dy / m) * hw, p[1] - (dx / m) * hw));
+                q.push(E(p[0] - (dy / m) * hw, p[1] + (dx / m) * hw));
+                col.push(cc);
+              });
+              paths.push({ l, r: q, col });
+            },
+            arc = (cx, a0, a1) =>
+              Array.from({ length: 41 }, (_, i) => {
+                const a = a0 + ((a1 - a0) * i) / 40;
+                return [cx + d * Math.cos(a), d * Math.sin(a)];
+              });
+          part(arc(Lb, PI / 2, -PI / 2), gone ? mark : c);
+          part(
+            Array.from({ length: 21 }, (_, i) => [Lb - (2 * Lb * i) / 20, -d]),
+            c,
+          );
+          part(arc(-Lb, -PI / 2, -1.5 * PI), gone ? mark : c);
+        }
+      } else if (w.moves && w.moves.length) {
         let top = 0,
           bot = 0;
         for (const mv of w.moves) {
@@ -783,7 +837,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           line([B.polar(0.585, th), B.polar(0.62, th)], COL.pink, 0.005);
         }
       }
-      if (S.guide && S.where !== "tile") {
+      if (S.guide && loopById(S.where)) {
         const L = loopById(S.where),
           l = [],
           q = [],
@@ -855,7 +909,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     function home() {
       cam.x = cam.y = 0;
-      cam.z = plane() && S.where === "tile" ? 1.7 : 1;
+      cam.z = plane() && (S.where === "tile" || S.where === "box") ? 1.7 : 1;
       view.V = B.I3;
       view.G = B.id5;
       cam.R =
@@ -1171,6 +1225,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     ]);
     fill($("where"), [
       ["tile", "Round the middle of one tile"],
+      ["box", "Across one tile, closed round the outside"],
       ...bring.loops.map((l) => [l.id, `${l.name}, length ${l.length.toFixed(2)}`]),
     ]);
     const els = [...new Set(words.nuclides.map((u) => u.z))].sort((a, b) => a - b);
@@ -1265,7 +1320,9 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       const b = braid();
       tell(b);
       const inTile = S.where === "tile";
-      $("whereNote").textContent = S.dict === "fcc"
+      $("whereNote").textContent = S.where === "box"
+        ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept and their cap and cup are drawn in pink: remove that strand with its one crossing and the rest is the smaller braid."
+        : S.dict === "fcc"
         ? "The loops follow sides of the tiling, so this setting does not move them."
         : inTile
         ? `The circle can shrink to a point, so this is the closed diagram of the braid closure. Time runs round the circle: one crossing per tick, the thermal circle of the Wick rotation. Strands sit on rings, from the inside out. Show the ticks to see the tile cut into its 10 flag triangles and one tick for each crossing. The length of a tick is set by the word, so that the ticks fill the circle: the paper does not fix it in this picture's units. The tile is ${tileName(0)}, which holds the middle of the view; the value is the same round any other point.`
@@ -1437,7 +1494,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
         }
       if (["cube", "one", "free"].includes(q.bond)) S.bond = q.bond;
-      if (loopById(q.loop)) S.where = q.loop;
+      if (loopById(q.loop) || q.loop === "box") S.where = q.loop;
       for (const k of Object.keys(PATH)) {
         const el = $("r-" + k),
           n = Number(q[k]);

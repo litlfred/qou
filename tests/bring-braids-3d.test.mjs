@@ -219,6 +219,10 @@ test("the simplest form of a word closes up to a link with the same components a
   }
   const e = D.simplest(PARTICLES.find((p) => p.id === "electron").word);
   assert.deepEqual([e.strands, e.letters], [2, [1, 1]]); // the Hopf link
+  // down to one strand, the neutrino's lone crossing goes with its strand: one cap and one cup, the unknot
+  const nu = D.simplest(PARTICLES.find((p) => p.id === "neutrino").word, 1);
+  assert.deepEqual([nu.strands, nu.letters, nu.moves.length], [1, [], 1]);
+  for (const w of words.filter((w) => w.strands <= 12)) assert.equal(D.components(D.simplest(w, 1)).n, D.components(w).n);
 });
 
 test("the six loops of the FCC covering close up through one corner along sides of the tiling", () => {
