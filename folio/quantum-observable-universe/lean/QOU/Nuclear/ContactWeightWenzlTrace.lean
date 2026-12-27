@@ -345,4 +345,53 @@ theorem pair_second_numerator (q : R) :
 
 end ClassicalLimit
 
+section BarOrientation
+
+/-! ### Bar invariance picks `[2]²/[4]` as the only Turaev–Viro weight in the pair
+
+Every local weight of the Turaev–Viro state sum in its symmetric normalisation is a signed ratio of
+products of quantum integers, and each quantum integer is fixed by the bar involution, which swaps
+`q` and `q⁻¹` (premise from the literature, preregistered as Addendum T6). Of the pair
+`{[2]²/[4], [4]/(q[2]²)}`, the first is fixed: its numerator and denominator are symmetric in
+`(q, q⁻¹)`. The second is not: the bar swap sends its denominator `q[2]²` to `q⁻¹[2]²`, which is
+`q⁻²` times the original, and for `q > 1` the two denominators differ. So, if the tetrahedron's
+factor is a Turaev–Viro weight, it is `[2]²/[4]`. Division-free statements. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- `[4] = q³ + q + q⁻¹ + q⁻³`, written with `qi` for `q⁻¹`. -/
+def qFour (q qi : R) : R := q ^ 3 + q + qi + qi ^ 3
+
+/-- `[2]` is symmetric under the bar swap. -/
+theorem qTwo_bar (q qi : R) : qTwo qi q = qTwo q qi := by unfold qTwo; ring
+
+/-- `[4]` is symmetric under the bar swap. -/
+theorem qFour_bar (q qi : R) : qFour qi q = qFour q qi := by unfold qFour; ring
+
+/-- The bar swap fixes `[2]²/[4]`: numerator and denominator are both symmetric. -/
+theorem tetraCandidate_bar (q qi : R) :
+    qTwo qi q ^ 2 = qTwo q qi ^ 2 ∧ qFour qi q = qFour q qi :=
+  ⟨by rw [qTwo_bar], qFour_bar q qi⟩
+
+/-- The bar swap multiplies the denominator `q[2]²` of `[4]/(q[2]²)` by `q⁻²`:
+`q² · (q⁻¹[2]²) = q[2]²`. -/
+theorem octaCandidate_bar_denom {q qi : R} (hq : q * qi = 1) :
+    q ^ 2 * (qi * qTwo qi q ^ 2) = q * qTwo q qi ^ 2 := by
+  rw [qTwo_bar]
+  linear_combination q * qTwo q qi ^ 2 * hq
+
+/-- For `q > 1` the bar swap changes the denominator of `[4]/(q[2]²)`, so that member is not
+bar-invariant. -/
+theorem octaCandidate_not_bar_invariant {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q qi : K} (hq : q * qi = 1) (h1 : 1 < q) :
+    qi * qTwo qi q ^ 2 ≠ q * qTwo q qi ^ 2 := by
+  intro h
+  rw [qTwo_bar] at h
+  have hqi : 0 < qi := by nlinarith
+  have hqi1 : qi < 1 := by nlinarith
+  have ht : 0 < qTwo q qi ^ 2 := by unfold qTwo; positivity
+  nlinarith
+
+end BarOrientation
+
 end QOU.Nuclear.ContactWeightWenzlTrace

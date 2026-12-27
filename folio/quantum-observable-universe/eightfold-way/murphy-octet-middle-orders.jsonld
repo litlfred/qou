@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo"
   ],
   "cites": [
-    "references/jimbo1986"
+    "references/jimbo1986",
+    "references/lusztig1993"
   ],
   "tags": [
     "eightfold-way",

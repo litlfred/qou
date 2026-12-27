@@ -2,7 +2,7 @@ Everything rests on one observation: $g$ is the minimum of the finitely many aff
 
 *Part 1.* A minimum over a finite set is at most each of its members, which is the inequality, and it is attained by some member because $\iota$ is finite and nonempty; that member is active.
 
-*Part 2.* Fix $i$. Because $a + b = 1$ we may write $c_i = a c_i + b c_i$, and the dot product is linear, so
+*Part 2.* Fix $i$. Because $a + b = 1$ one may write $c_i = a c_i + b c_i$, and the dot product is linear, so
 $$
   \ell_i(a \mu + b \nu) = a\, \ell_i(\mu) + b\, \ell_i(\nu) .
 $$
@@ -20,4 +20,4 @@ $$
 $$
 It suffices to show $2 s (e \cdot d) + s^2 (d \cdot d) = s\,\bigl(2 (e \cdot d) + s (d \cdot d)\bigr) < 0$, and since $s > 0$ it suffices that the bracket is negative. By the first consequence in part 3, $g(\mu^\star) - g(\mu) \le (\mu^\star - \mu) \cdot d = -(e \cdot d)$, so $2 (e \cdot d) \le -2\,(g(\mu^\star) - g(\mu))$. Adding the step hypothesis $s (d \cdot d) < 2\,(g(\mu^\star) - g(\mu))$ gives $2 (e \cdot d) + s (d \cdot d) < 0$. Geometrically, part 3 makes $d$ point into the half-space towards $\mu^\star$, and the bound on $s$ keeps the step short enough not to overshoot.
 
-*Part 5.* For $\nu \in \mathcal{C}_i$ we have $\ell_i(\nu) < \ell_j(\nu)$ for every $j \ne i$, and trivially $\ell_i(\nu) \le \ell_i(\nu)$, so $\ell_i(\nu)$ is at most every $\ell_j(\nu)$ and hence at most their minimum $g(\nu)$. Together with $g(\nu) \le \ell_i(\nu)$ from part 1 this gives equality, so $i$ is active at $\nu$.
+*Part 5.* For $\nu \in \mathcal{C}_i$ one has $\ell_i(\nu) < \ell_j(\nu)$ for every $j \ne i$, and trivially $\ell_i(\nu) \le \ell_i(\nu)$, so $\ell_i(\nu)$ is at most every $\ell_j(\nu)$ and hence at most their minimum $g(\nu)$. Together with $g(\nu) \le \ell_i(\nu)$ from part 1 this gives equality, so $i$ is active at $\nu$.
