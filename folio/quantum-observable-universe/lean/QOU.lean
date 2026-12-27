@@ -963,6 +963,7 @@ import HeckeTemperleyLieb.YoungLatticeExchange
 import HeckeTemperleyLieb.YoungLatticeUpOperator
 import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
+import MathlibExt.AbelianHomologyGenerators
 import MathlibExt.AbelianSecondHomology
 import MathlibExt.AcyclicResolution
 import MathlibExt.AdaptedMetric
@@ -1216,6 +1217,10 @@ import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
 import MathlibExt.StableBlochMap
 import MathlibExt.SuslinTheorem
+import MathlibExt.PrimitiveDecomposable
+import MathlibExt.TensorGL
+import MathlibExt.RationalKProduct
+import MathlibExt.MilnorSymbolQuotient
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
