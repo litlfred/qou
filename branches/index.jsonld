@@ -38,22 +38,6 @@
       "title": "Bring's surface in 3D with closed braids: simulator and figure"
     },
     {
-      "@id": "./claude-project-thread-1j1da5/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-1j1da5/_build-record.json"
-      },
-      "slug": "claude-project-thread-1j1da5",
-      "branch": "claude/project-thread-1j1da5",
-      "commit": "c9f00aef71bff83dcfbd3e2c01e0d37372317b79",
-      "builtAt": "2026-12-27T16:45:40Z",
-      "pr": 20808,
-      "title": "The nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
-    },
-    {
       "@id": "./claude-project-thread-rordpb/",
       "@type": [
         "prov:Entity",

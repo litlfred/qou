@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-volume-scale-not-mass",
+  "branch": "claude/volume-scale-not-mass",
+  "pr": 20881,
+  "prClosedAt": "2026-12-27T17:37:40Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T18:02:05Z",
+    "commit": "70eb011ae2b9be5c946b7712fdc242e4e0e57028",
+    "base": "d7efb3c30b31ccd62bc2750e8b987c136f45462e",
+    "builder": "agent"
+  }
+}
