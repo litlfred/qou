@@ -12,7 +12,7 @@ A strand's state has two indices, called legs here: isospin and the second label
 1. The technique reduces two gaps (charge, and directions in space) to one reading.
 2. It also has a limit nobody had stated: **strands multiplied in one aether always have second label equal to isospin.** That
    is right for the nucleon and wrong for the deuteron and the pion, if the label is spin.
-3. So the missing piece is one aether factor per particle. That also supplies a relative position, which was thought absent.
+3. One aether factor per particle removes the limit. It is an added statement, not derived. It does not supply a position in space (corrected, section 3).
 4. The paper uses one name, the weight grading, for four different gradings. One definition contradicts itself because of it.
 
 ## 1. The limit: both legs lie in the same channel
@@ -66,7 +66,7 @@ is the label and the sphere turns with isospin. The paper's sphere uses the righ
 A caution: if space were the aether itself (the three-sphere) with rotations about a point, they would act on both legs, and `-1` would act as the identity. That gives no spin 1/2. So the reading must be the two-sphere.
 The photon ruling of 2026-12-07 (invariant shells on the q-sphere) must then be read with the strands' second label, not isospin. Not checked further.
 
-## 3. One aether factor per particle: relative position
+## 3. One aether factor per particle: a relative frame, not a distance
 
 Set `r = u_12^-1 u_13` for two particles.
 
@@ -75,16 +75,17 @@ Set `r = u_12^-1 u_13` for two particles.
 | The two directions differ by `r`: `n_2(t) = r^-1 n_1(t) r` | `direction_relative` |
 | `r` does not change under a common step of both first legs | `relative_leftStep` (steps by characters; at q not 1 these are the torus) |
 
-So a function of `r`, such as its trace, is a relative position built from the coproduct and antipode alone. `chain.md` says that no postulate contains a distance. No postulate says that an energy uses it, but the quantity exists.
+**Correction, 2026-12-27.** An earlier version called `r` a relative position and offered a 1/r force between particles. That reading was wrong. The factor carries the particle's isospin,
+so turning the isospin of one particle changes `r`. A distance in space cannot do that. So `r` is a relative isospin frame. A pair with both nucleons in the lowest level also has no
+freedom left for a separation, beyond its isospin and label. A position needs something on which isospin does not act, and this note does not supply it. That `chain.md` finds no distance in the postulates stands.
 
-**A candidate for range (by hand, q = 1 only).** The energy operator on the aether has levels proportional to `n(n+2)`. The kernel of its inverse, without the lowest level, is
+The formula itself is right, at q = 1 only (by hand, checked numerically at four angles):
 
-sum over n >= 1 of (n+1) chi_n(theta) / (n(n+2)) = (pi - theta) cot(theta) / 2 - 1/4,
+sum over n >= 1 of (n+1) chi_n(theta) / (n(n+2)) = (pi - theta) cot(theta) / 2 - 1/4.
 
-checked numerically at four angles. It goes as `1/theta` at short distance: a 1/r law on a three-sphere, with total charge zero. This is the known Coulomb potential there. It needs one added statement, that a field on the aether has
-this operator as its energy. It does not use Bring's lattice. The unit of length and the strength stay free, and q not 1 is not done.
+It is the kernel of the inverse of the energy operator, as a function of an isospin angle. It is not a force between particles in space.
 
-The deuteron, the pion and the isospin 0 photon are also no longer excluded, since with two factors the labels need not match the isospins. That allows them; it does not derive them.
+The deuteron, the pion and the isospin 0 photon are no longer excluded with one factor each, since with two factors the labels need not match the isospins. That allows them; it does not derive them.
 With one factor each, every particle can also turn its own T3 phase without changing its direction or its free energy (by hand). That is the local symmetry 5h asked for, but only without hopping or bonds.
 
 ## 4. The second grading
@@ -110,7 +111,8 @@ With both gradings the conflict goes: temperature is the sum of the two weights,
 | Gap | Why |
 |---|---|
 | Size of the bond energy | The energy operator reads isospin only, and the label equals it in one aether |
-| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0) |
+| Exclusion between nucleons at q not 1 | One aether gives (0,0) and (1,1) for two nucleons; exclusion in one level needs (0,1) and (1,0). With one factor each it can be stated, see the two-nucleon note |
+| Position in space, and range | Section 3: the relative frame is an isospin angle |
 | State of a braid word | By `coeff_dinat` a braid on one leg is the same braid on the other, so the second leg adds no information about the word |
 | Lepton masses | Same reason: no new operator that tells words apart |
 
