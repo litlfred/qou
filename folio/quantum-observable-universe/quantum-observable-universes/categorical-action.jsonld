@@ -32,6 +32,5 @@
   ],
   "leanRef": "qou:QOU.CategoricalAction",
   "text": "categorical-action.md",
-  "leanSource": "categorical-action.lean",
   "provenance": "authored"
 }

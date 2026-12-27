@@ -13,7 +13,7 @@
 *Every computational pipeline executes the following steps:*
 
 1. *Identify the confined particle $P$ at its natural level $\ell$.*
-2. *Read $k_{\max}(P, q, n_0)$ from the witness data.*
+2. *Read $k_{\max}(P, q, n_0)$ from the computed partition truncation.*
 3. *If $k_{\max}(P, q, n_0) \le n_0$, compute $\mathrm{tr}_M$ at the coarse level and halt.*
 4. *If $k_{\max}(P, q, n_0) > n_0$, apply the unfolding morphism $\uparrow_\ell$ and repeat at $\ell - 1$.*
 
@@ -25,7 +25,7 @@
 *Non-magic atoms and molecules without SDP cross-channel demand evaluate at their natural coarse level. This is the minimal exact representation.*
 
 **Dressing preserves computational minimality.**
-*Under the dressing morphism $\mathrm{dress}_S: P_{\mathrm{bare}} \to P_{\mathrm{dressed}}$, the witnessed truncation updates to*
+*Under the dressing morphism $\mathrm{dress}_S: P_{\mathrm{bare}} \to P_{\mathrm{dressed}}$, the partition truncation updates to*
 
 $$
   k_{\max}(P_{\mathrm{dressed}}, q)

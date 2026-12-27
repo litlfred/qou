@@ -21,10 +21,9 @@ $\lvert g_k\rvert$ once $\lvert g_k\rvert$ is small, so the series
 $\sum_k \log(1 + g_k)$ converges. The product is the exponential of its
 sum, and an exponential is never $0$. $\square$
 
-*This is the **convergence half** of the brane-tower programme — the
-claim of [brane tower in $z$-Habiro](#conj:brane-tower-z-habiro) that
-survives the refutation of the level-selection rule $n_\star$. It
-establishes that $\Phi_q$ is a genuine analytic object on $\lvert z\rvert
+*This is the **convergence half** of the claim of
+[brane tower in $z$-Habiro](#conj:brane-tower-z-habiro). It
+establishes that $\Phi_q$ is an analytic object on $\lvert z\rvert
 < q$, so the $z$-Habiro Cauchy-limit construction has a well-defined
 target.*
 
