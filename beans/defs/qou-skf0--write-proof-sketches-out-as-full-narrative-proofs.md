@@ -142,3 +142,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: PR #20301 is merged. `prop:transfer-matrix-level-independence` is proved in full on branch `claude/level-independence`, waiting for the owner card.
 
 2026-12-27: PRs #20319 and #20330 are merged.
+
+2026-12-27: #20343 (issue #20342) corrects the two index rows that #20301 and #20319 left under the old conj: labels. When a block is renamed, change its row in notation/definition-index.md too: the generator refreshes only the Lean column.
