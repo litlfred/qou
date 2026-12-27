@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T16:40:00Z
+updated_at: 2026-12-27T17:30:00Z
 parent: qou-5vkl
 ---
 
@@ -79,3 +79,13 @@ On main as merge commit 55f7ae51fb: `MathlibExt.KhesinClosed.khesin_theorem_2_5`
 
 ## 2026-12-27T16:40:00Z (thread "Drain stability beans, slice 5 of 5")
 Claimed: the remaining case, compact simply connected 3-manifolds with boundary (`KhesinCorrected.ShortPathsTheoremCompact`).
+
+
+## 2026-12-27T17:30Z scoping (thread "Drain stability beans, slice 5 of 5")
+What `KhesinCorrected.ShortPathsTheoremCompact` asks, measured on main:
+- It is NOT the boundary case of the proved theorem. It asks `ShortPathsTheorem ∧ LimitsAgree` (a given linking form `K`, given short paths) on every compact simply connected 3-manifold, closed ones included. No file in `KhesinClosed/` mentions `ShortPathsTheorem`, `LimitsAgree` or `IsShortPaths`, so even the closed case of this statement is unproved. `khesin_theorem_2_5` (PR 20393) proves `KhesinTheorem25Closed`, a different statement (one chosen path system, plus geodesics under a linking-number hypothesis).
+- The 2026-12-26 counterexample does not refute it: both halves take "almost all pairs have a linking number" as a hypothesis.
+- With boundary: `IsSetting` asks for a global flow `g : ℝ → M → M`, which forces the field to be tangent to the boundary (Khesin, library/helicity03mmj, says the same). Nothing else in the statement changes.
+- Reuse: 134 files in `KhesinClosed/` take `hI : ∀ x, extChartAt I x x ∈ interior (range I)`. Each lemma that uses it for a chart ball around a point needs a half-ball version at boundary points.
+- Literature: Vogel math/0011159 (read 2026-12-27) treats closed M with H¹ = H² = 0 only. No held source proves the boundary case. Not held, worth ingesting before deriving: Cantarella, DeTurck and Gluck on the Biot–Savart operator for domains with boundary (J. Math. Phys. 2001), and Arnold 1974 (domains in R³).
+Next honest step: prove `ShortPathsTheorem` on closed M first (the proof of Theorem25 should carry most of it), then the half-ball chart lemmas. Multi-week; it is a math change, so a pull request waits for litlfred's card.
