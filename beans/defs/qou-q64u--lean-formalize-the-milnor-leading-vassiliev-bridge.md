@@ -1,7 +1,7 @@
 ---
 # qou-q64u
 title: Lean-formalize the Milnor = leading-Vassiliev bridge (Habegger–Masbaum 2000; Bar-Natan 1995; Meilhan–Yasuhara)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -54,3 +54,6 @@ Claimed by 'Update the shape-of-a-drum work for the vacuum ring'.
 - Proved, Lean only, over commutative rings, no sorry, standard axioms: the Jones quantum-trace deficit tr(K W) − tr(K) of the (A−1)-fold nested commutator of pure-braid generators g² on A distinct strands is (q − q⁻¹)^(2(A−1)) · L over ℤ[q, q⁻¹], with L not divisible by q − q⁻¹ and 2L(q=1) = (−1)^A · N, N ≥ 1 (`MathlibExt.FlipCommutator.exact_order_jones`; the general-ring form `exact_order_qtr`). This is the exact order and the parity sign at ring level.
 - BrunnianVassilievBridge fixed to compare with the unlink (Habiro 2006, Thms 1.1–1.2); it stays a cited, instance-less class (the knot-theory proof needs claspers, not in the scaffold).
 - Not done: discharging `MilnorExactOrderConjecture` / `MilnorParitySignLaw` classes, which are stated over ℝ-valued D; restating them at ring level changes content, so it needs the owner.
+
+## 2026-12-27 merged, claim released
+PR #20621 merged (exact order and parity sign at ring level; bridge class fixed). Still open: a Lean proof of Habiro's theorem itself (needs claspers), and restating MilnorExactOrderConjecture / MilnorParitySignLaw at ring level (content change: ask the owner).
