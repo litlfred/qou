@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/figure-eight-chern-simons-zero",
+    "path": "folio/quantum-observable-universe/appendix-surreals/figure-eight-chern-simons-zero"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "38005896967a",
+          "ts": "ad926ff9a480"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "b071751867cc1f6bd80a1d2e877a0a79f14c864c",
+        "evidence": "Lean figureEight_chernSimons: every Chern-Simons value of Riley's group is an integer multiple of pi^2, which is the statement CS = 0 in R/pi^2 Z."
+      }
+    ]
+  }
+}
