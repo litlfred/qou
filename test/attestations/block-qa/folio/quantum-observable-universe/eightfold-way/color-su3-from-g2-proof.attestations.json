@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/color-su3-from-g2-proof",
+    "path": "folio/quantum-observable-universe/eightfold-way/color-su3-from-g2-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0f7649a6aa26",
+          "ts": "1523ded4af2c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8fa26cde0f76d39b536f7b846d9d9889e29e72a3",
+        "evidence": "Read after the change: the cited lift is replaced by the proposition that proves it; the singular parameters and the missing invariant line point to their proof; the other arguments are unchanged."
+      }
+    ]
+  }
+}
