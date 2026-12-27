@@ -13,7 +13,7 @@ Let `C` be a braided category with right duals.
   inverse twist of the dual object, `(ptr_V (β_{V,V}⁻¹))ᘁ = θ_{Vᘁ}⁻¹`.
 * `ptrRight_braiding_inv_iff` — so the negative curl is `θ_V⁻¹` exactly when `θ_{Vᘁ} = (θ_V)ᘁ`,
   the ribbon condition at `V`.
-* `curl_is_twist` — the statement of the page, with Markov II.
+* `curl_is_twist` — the statements about the curls together, with Markov II.
 
 No ground ring, no `q`, no `sorry`, no axioms beyond the standard three.
 
@@ -249,7 +249,7 @@ theorem ptrRight_braiding_inv_iff (V : C) :
   · intro h
     exact ptrRight_braiding_inv V (pivotalTwist V) h.symm
 
-/-- **The curl is the twist** (page statement).  Let `C` be a braided category with right duals and
+/-- **The curl is the twist** (items 2 to 4 of the page).  Let `C` be a braided category with right duals and
 a pivotal structure, and `θ` its twist.  The positive curl is `θ_V`; the dual of the negative curl
 is `θ_{Vᘁ}⁻¹`; the negative curl is `θ_V⁻¹` exactly when `θ_{Vᘁ} = (θ_V)ᘁ`; and closing a strand
 stabilised by one positive crossing puts one twist on it. -/
