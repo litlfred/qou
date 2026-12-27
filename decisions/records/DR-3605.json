@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-3400",
+  "id": "DR-3605",
   "status": "decided",
   "kind": "change-set",
   "title": "Merge the proof of Lemma 5.1 for isotropy 0 without compactness",
