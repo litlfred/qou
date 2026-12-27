@@ -944,6 +944,7 @@ import HeckeTemperleyLieb.SkeinModuleSpanning
 import HeckeTemperleyLieb.SkeinTraceValues
 import HeckeTemperleyLieb.Sl3AltFirstColumn
 import HeckeTemperleyLieb.Sl3JimboTower
+import HeckeTemperleyLieb.StochasticCarrierObstructions
 import HeckeTemperleyLieb.ThreeStrandCharacters
 import HeckeTemperleyLieb.Sl3MarkovUniqueness
 import HeckeTemperleyLieb.Sl3ThreeBoxWeights
