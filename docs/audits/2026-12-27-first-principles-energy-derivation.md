@@ -793,6 +793,19 @@ The owner, 14:43 UTC: *"Try all"*. This is the fourth idea of §5.31. The other 
 
 **The missing statement.** *Which strands carry the direction of a contact, and does the least word of two touching nucleons cross them twice?* The vertex follows only if it does.
 
+### 5.33 Where the four ideas stand
+
+The thread on joint alpha and beta decay worked out the second and third ideas of §5.31 (`joint-alpha-beta-2026-12-27/binding-hints.md` in the project files). One of its statements was checked here on six strands at q = 1.1 and 1.3 (`nucleon_nine.py`): **nine crossings of one nucleon over another act on spin, or on isospin, as q⁴ times one crossing of two doublets.** This explains the powers 10 and 6 of §5.29. It holds when both nucleons have the same inner word, and was checked for two such words. With different inner words the crossing exchanges the words.
+
+| Idea | Gives a pull? | Tells the deuteron from two neutrons? | Still chosen |
+|---|---|---|---|
+| Crowding (§5.31) | yes, every version tried | no | summing over pairs, where they sit, whether they exclude each other, a nucleon's effect on them |
+| Channels | one pair pulled, the other pushed | yes, which one depends on the loop direction and §5.18 | one number λ: its sign is the direction of the loops, its size their duration |
+| Strings | on a line for every q ≠ 1; on this lattice only for q above 7.67 | not tested | the energy itself |
+| Spin tied to direction (§5.32) | yes, above 8 K | yes, the deuteron | the vertex and its strength |
+
+**Crowding does not supply the missing λ.** It gives the same factor for every pair of nucleons, so it can only add a common pull. λ is what separates the pairs.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
