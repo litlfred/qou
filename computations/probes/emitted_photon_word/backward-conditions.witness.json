@@ -1,0 +1,93 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T00:53:32.340942+00:00",
+  "commitSha": "3d37ed082e0f48e32d95b61cbbc60f0786db8440",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 8,
+  "computation": "backward-conditions",
+  "scriptFile": "backward_probe.py",
+  "scriptHash": "fa64e413099a",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/emitted_photon_word/backward_probe.py",
+      "conditions"
+    ],
+    "reproduce": "python3 -u computations/probes/emitted_photon_word/backward_probe.py conditions"
+  },
+  "description": "Backward test for an emitted photon: PREREGISTRATION-backward.md, part B. Exact modulo a prime.",
+  "data": {
+    "results": {
+      "T-paper": [
+        "+2 l04 -1 c03,04 +1 c03,34 +1 c04,03 -1 c04,34 -1 c34,03 +1 c34,04 = 0",
+        "+2 l05 -1 c03,05 +1 c03,35 +1 c05,03 -1 c05,35 -1 c35,03 +1 c35,05 = 0",
+        "+2 l06 -1 c03,06 +1 c03,36 +1 c06,03 -1 c06,36 -1 c36,03 +1 c36,06 = 0",
+        "+2 l14 -1 c13,14 +1 c13,34 +1 c14,13 -1 c14,34 -1 c34,13 +1 c34,14 = 0",
+        "+2 l15 -1 c13,15 +1 c13,35 +1 c15,13 -1 c15,35 -1 c35,13 +1 c35,15 = 0",
+        "+2 l16 -1 c13,16 +1 c13,36 +1 c16,13 -1 c16,36 -1 c36,13 +1 c36,16 = 0",
+        "+2 l24 -1 c23,24 +1 c23,34 +1 c24,23 -1 c24,34 -1 c34,23 +1 c34,24 = 0",
+        "+2 l25 -1 c23,25 +1 c23,35 +1 c25,23 -1 c25,35 -1 c35,23 +1 c35,25 = 0",
+        "+2 l26 -1 c23,26 +1 c23,36 +1 c26,23 -1 c26,36 -1 c36,23 +1 c36,26 = 0",
+        "+1 c03,14 -1 c03,24 +1 c14,03 -1 c24,03 = 0",
+        "+1 c03,15 -1 c03,25 +1 c15,03 -1 c25,03 = 0",
+        "+1 c03,16 -1 c03,26 +1 c16,03 -1 c26,03 = 0",
+        "+1 c04,13 +1 c13,04 -1 c13,24 -1 c24,13 = 0",
+        "+1 c04,23 -1 c14,23 +1 c23,04 -1 c23,14 = 0",
+        "+1 c04,35 +1 c35,04 = 0",
+        "+1 c04,36 +1 c36,04 = 0",
+        "+1 c05,13 +1 c13,05 -1 c13,25 -1 c25,13 = 0",
+        "+1 c05,23 -1 c15,23 +1 c23,05 -1 c23,15 = 0",
+        "+1 c05,34 +1 c34,05 = 0",
+        "+1 c05,36 +1 c36,05 = 0",
+        "+1 c06,13 +1 c13,06 -1 c13,26 -1 c26,13 = 0",
+        "+1 c06,23 -1 c16,23 +1 c23,06 -1 c23,16 = 0",
+        "+1 c06,34 +1 c34,06 = 0",
+        "+1 c06,35 +1 c35,06 = 0",
+        "+1 c14,35 +1 c35,14 = 0",
+        "+1 c14,36 +1 c36,14 = 0",
+        "+1 c15,34 +1 c34,15 = 0",
+        "+1 c15,36 +1 c36,15 = 0",
+        "+1 c16,34 +1 c34,16 = 0",
+        "+1 c16,35 +1 c35,16 = 0",
+        "+1 c24,35 +1 c35,24 = 0",
+        "+1 c24,36 +1 c36,24 = 0",
+        "+1 c25,34 +1 c34,25 = 0",
+        "+1 c25,36 +1 c36,25 = 0",
+        "+1 c26,34 +1 c34,26 = 0",
+        "+1 c26,35 +1 c35,26 = 0"
+      ],
+      "T-phys": [
+        "+1 c04,35 +1 c05,34 +1 c34,05 +1 c35,04 = 0",
+        "+1 c04,36 +1 c06,34 +1 c34,06 +1 c36,04 = 0",
+        "+1 c05,36 +1 c06,35 +1 c35,06 +1 c36,05 = 0",
+        "+1 c14,35 +1 c15,34 +1 c34,15 +1 c35,14 = 0",
+        "+1 c14,36 +1 c16,34 +1 c34,16 +1 c36,14 = 0",
+        "+1 c15,36 +1 c16,35 +1 c35,16 +1 c36,15 = 0",
+        "+1 c24,35 +1 c25,34 +1 c34,25 +1 c35,24 = 0",
+        "+1 c24,36 +1 c26,34 +1 c34,26 +1 c36,24 = 0",
+        "+1 c25,36 +1 c26,35 +1 c35,26 +1 c36,25 = 0"
+      ]
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "arithmetic modulo a prime at random q; q0 is not read"
+}
