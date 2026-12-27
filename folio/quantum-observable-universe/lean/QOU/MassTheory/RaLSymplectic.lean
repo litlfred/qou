@@ -105,9 +105,9 @@ theorem evA_rowB_symm {a : ℕ} (h3 : 3 ≤ a) {k l : ℕ} (hk : k ≤ a) (hl : 
   split_ifs <;> iz_tac
 
 /-- **The symplectic property of the `RᵃL` rows, for every `a ≥ 3`.** -/
-theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).Std.Symm := by
+theorem ra_isSymm_all {a : ℕ} (h3 : 3 ≤ a) : (raA a * (raB a)ᵀ).IsSymm := by
   have h2 : 2 ≤ a := by omega
-  refine Matrix.Std.Symm.ext fun k l => ?_
+  refine Matrix.IsSymm.ext fun k l => ?_
   simp only [Matrix.mul_apply, Matrix.transpose_apply, raA_apply h2, raB_apply h2]
   rw [sum_rowA_mul h2 (Nat.lt_succ_iff.1 l.isLt) (rowB a k),
     sum_rowA_mul h2 (Nat.lt_succ_iff.1 k.isLt) (rowB a l)]

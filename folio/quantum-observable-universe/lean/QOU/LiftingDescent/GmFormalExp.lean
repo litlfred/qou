@@ -182,7 +182,7 @@ theorem gmExp_formalLog {f : K⟦X⟧} (hf : constantCoeff f = 1) : gmExp (forma
 for `h` with constant term `0`. (Its logarithm has constant term `0` and derivative `h′`, so it is
 `h`; then `E = exp (log E) = exp h`.) -/
 theorem eq_gmExp_of_derivative {h E : K⟦X⟧} (h0 : constantCoeff h = 0)
-    (hE0 : constantCoeff E = 1) (hE : d⁄dX K E = d⁄dX K h * E) : E = gmExp h := by
+    (hE0 : constantCoeff E = 1) (hE : d⁄dX E = d⁄dX h * E) : E = gmExp h := by
   have hlog : formalLog E = h := by
     apply derivative.ext
     · rw [derivative_formalLog, hE, mul_assoc,
@@ -262,10 +262,10 @@ containing `a`, by the uniqueness in (2): both sides have constant term `1` and 
 theorem gm_formal_exponential {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I) :
     ((∀ a ∈ I, constantCoeff (gmExpDP hI a) = 1) ∧
       (∀ a ∈ I, ∀ b ∈ I, gmExpDP hI (a + b) = gmExpDP hI a * gmExpDP hI b) ∧
-      (∀ a ∈ I, d⁄dX A (gmExpDP hI a) = C a * gmExpDP hI a)) ∧
+      (∀ a ∈ I, d⁄dX (gmExpDP hI a) = C a * gmExpDP hI a)) ∧
     ((∀ h : K⟦X⟧, constantCoeff h = 0 →
-        constantCoeff (gmExp h) = 1 ∧ d⁄dX K (gmExp h) = d⁄dX K h * gmExp h ∧
-        (∀ E : K⟦X⟧, constantCoeff E = 1 → d⁄dX K E = d⁄dX K h * E → E = gmExp h) ∧
+        constantCoeff (gmExp h) = 1 ∧ d⁄dX (gmExp h) = d⁄dX h * gmExp h ∧
+        (∀ E : K⟦X⟧, constantCoeff E = 1 → d⁄dX E = d⁄dX h * E → E = gmExp h) ∧
         formalLog (gmExp h) = h) ∧
       (∀ f : K⟦X⟧, constantCoeff f = 1 → gmExp (formalLog f) = f)) ∧
     (∀ {J : Ideal K} (hJ : DividedPowers J) {a : K}, a ∈ J → gmExp (C a * X) = gmExpDP hJ a) :=

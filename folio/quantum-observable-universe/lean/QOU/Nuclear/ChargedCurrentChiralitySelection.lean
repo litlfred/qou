@@ -542,7 +542,7 @@ theorem plainRatioBareNeg_one (h3 : (3 : F) ≠ 0) : plainRatioBareNeg (1 : F) =
   unfold plainRatioBareNeg
   norm_num
   try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (1) * (mul_inv_cancel₀ h3)
+  first | exact h3 | linear_combination (1) * (mul_inv_cancel₀ h3)
 
 theorem plainRatioBareNeg_sub_one_factor (q : F)
     (hden : q ^ 14 - 3 * q ^ 12 + 5 * q ^ 10 - 8 * q ^ 8 + 4 * q ^ 6 - q ^ 4 - 2 * q ^ 2 + 1 ≠ 0) :

@@ -307,7 +307,7 @@ theorem normalForm_unique (u : Uq q c) :
       normalForm q c f = f.sum fun j x => cartan q c x * word (E q c) (F q c) j := by
     intro f
     conv_lhs => rw [← f.sum_single]
-    rw [map_finsupp_sum]
+    rw [map_finsuppSum]
     simp only [normalForm_single]
   refine ⟨(normalForm q c).symm u, ?_, fun g hg => ?_⟩
   · exact (key _).symm.trans ((normalForm q c).apply_symm_apply u)
