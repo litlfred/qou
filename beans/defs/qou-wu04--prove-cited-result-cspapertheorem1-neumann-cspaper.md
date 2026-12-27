@@ -9,7 +9,7 @@ tags:
     - statement-to-correct
     - stabilization
 created_at: 2026-12-23T17:29:33Z
-updated_at: 2026-12-27T05:22:46Z
+updated_at: 2026-12-27T10:09:38Z
 parent: qou-5vkl
 ---
 
@@ -73,3 +73,5 @@ Claimed by thread "Clear stalled milestone items, part 1": `ChernSimonsPart`, re
 2026-12-27: #20358 merged (CS well defined mod pi^2). Branch claude/chern-simons-tiling-2026-12-27, no PR yet, all in Neumann/Tiling: mixedField_turnFrame, curl_turnPotential, potential_arc, mixedField_three, frameAt_mul, mixedField_unitary. Next: (1) descent for an IdealTiling: on each tetrahedron compare s with frameAt of an ideal vertex, use mixedField_three on the faces; (2) integrality of the real face terms; (3) edge sums, cusps, added geodesics; (4) comparison with simplicialSum; (5) rationality.
 
 2026-12-27, session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE: the plan above is replaced for the Chern-Simons part. No degree of cycles and no deformation of incomplete structures is used. Branch claude/chern-simons-tiling-2026-12-27 (head 624aba6fa2, no PR yet), issue #20118. Proved there: the local formula for one labelled simplex, also with an ideal vertex (integral_density_simplex, integral_density_cusp); the changes of a face term (faceTerm_shift, _scale, _left, _proj, _gauge); generic equivariant labels (exists_equivariant_labels); the global step, that the sum over the flags of a triangulation of an invariant cocycle that is locally a coboundary is a sum over pairs of glued faces at the ideal points (sum_flags_straight, over MathlibExt/FlagCycle, FlagValue, FlagScale). Open: (A) the face terms of the frame as invariant functions of points; (B) the torsion term at the singular curves; (C) the bounds at the ideal points and the scale terms there; (D) comparison with Neumann's formula, the constant and its rationality.
+
+2026-12-27: Neumann's Theorem 1 is proved in Lean with no cited hypothesis (neumannTheorem1, chernSimons_formula) on claude/chern-simons-tiling-2026-12-27, head 2a12e49597; axioms propext, Classical.choice, Quot.sound; all 16 ratchets, KG check and preflight pass. litlfred has a card before the pull request (issue #20118). Not proved: that every cusped manifold has a special singular frame field; the theorem holds for every value that one gives.
