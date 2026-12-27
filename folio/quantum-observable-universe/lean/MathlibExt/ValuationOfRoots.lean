@@ -9,24 +9,21 @@ import Mathlib.RingTheory.Valuation.Basic
 /-!
 # The value of a root of a polynomial
 
-Let `v` be an additive valuation on a field `K`, with values in a linearly ordered group with a
-top element. If `x ≠ 0` is a root of a non-zero polynomial `p`, then two different terms of `p`
-have the same value at `x` (`AddValuation.exists_slope_of_isRoot`). This is the first step of the
-Newton polygon. It is a statement about a valuation alone: no completeness, no algebraic closure
-and no Puiseux series are used.
+Let `v` be an additive valuation on a commutative ring `K`, with values in a linearly ordered
+group with a top element, and suppose that only `0` has the value `⊤`. If `x ≠ 0` is a root of a
+non-zero polynomial `p`, then two different terms of `p` have the same value at `x`
+(`AddValuation.exists_slope_of_isRoot`). This is the first step of the Newton polygon. It is a
+statement about a valuation alone: no completeness, no algebraic closure and no Puiseux series are
+used.
 
 The consequence is `AddValuation.exists_nsmul_eq_zsmul_of_isRoot`. If every non-zero coefficient
 of `p` has a value in `ℤ • γ`, then `n • v x = m • γ` for some integers with
 `1 ≤ n ≤ natDegree p`. So the value of a root is a rational multiple of `γ`, with denominator at
 most the degree.
 
-`AddValuation.map_aeval_eq` and `AddValuation.exists_zsmul_of_div_aeval` supply the hypothesis:
-if the non-zero scalars have value `0` and `v e > 0`, then a non-zero rational expression in `e`
-has a value in `ℤ • v e`.
-
-## References
-
-* [Neukirch, *Algebraic number theory*], II.6 (Newton polygons).
+`AddValuation.map_aeval_eq` and `AddValuation.exists_zsmul_of_mul_aeval_eq` supply the
+hypothesis: if the non-zero scalars have value `0` and `v e > 0`, then a non-zero rational
+expression in `e` has a value in `ℤ • v e`.
 -/
 
 namespace AddValuation
@@ -47,13 +44,31 @@ theorem map_sum_eq_of_unique_min (v : AddValuation R Γ) [DecidableEq ι] {s : F
 
 end Sum
 
-variable {K Γ : Type*} [Field K] [LinearOrderedAddCommGroupWithTop Γ] (v : AddValuation K Γ)
+/-- A value different from `⊤` comes from an additive unit. -/
+theorem _root_.LinearOrderedAddCommGroupWithTop.exists_addUnits {Γ : Type*}
+    [LinearOrderedAddCommGroupWithTop Γ] {g : Γ} (hg : g ≠ ⊤) : ∃ u : AddUnits Γ, (u : Γ) = g :=
+  ⟨⟨g, -g, LinearOrderedAddCommGroupWithTop.add_neg_cancel_of_ne_top hg, by
+    rw [add_comm]; exact LinearOrderedAddCommGroupWithTop.add_neg_cancel_of_ne_top hg⟩, rfl⟩
 
--- Ref: [neukirch1999] II.6 (Newton polygons)
-/-- **Two terms of least value.** At a non-zero root `x` of a non-zero polynomial, two terms of
-different degree have the same value. -/
-theorem exists_slope_of_isRoot {p : K[X]} (hp : p ≠ 0) {x : K} (hx : x ≠ 0)
-    (hroot : p.IsRoot x) :
+/-- Sums of values different from `⊤` are different from `⊤`. -/
+theorem _root_.LinearOrderedAddCommGroupWithTop.add_nsmul_ne_top {Γ : Type*}
+    [LinearOrderedAddCommGroupWithTop Γ] {a b : Γ} (ha : a ≠ ⊤) (hb : b ≠ ⊤) (n : ℕ) :
+    a + n • b ≠ ⊤ := by
+  obtain ⟨u, rfl⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits ha
+  obtain ⟨w, rfl⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits hb
+  intro h
+  have h1 : ((u + n • w : AddUnits Γ) : Γ) + ((-(u + n • w) : AddUnits Γ) : Γ) = 0 :=
+    AddUnits.add_neg _
+  rw [AddUnits.val_add, AddUnits.val_nsmul_eq_nsmul_val, h, top_add] at h1
+  exact LinearOrderedAddCommGroupWithTop.top_ne_zero h1
+
+variable {K Γ : Type*} [CommRing K] [LinearOrderedAddCommGroupWithTop Γ] (v : AddValuation K Γ)
+
+-- Ref: [gonshor1986] (leading exponents)
+/-- **Two terms of least value.** At a root `x` of finite value of a non-zero polynomial, two
+terms of different degree have the same value. -/
+theorem exists_slope_of_isRoot (hv : ∀ a : K, v a = ⊤ → a = 0) {p : K[X]} (hp : p ≠ 0) {x : K}
+    (hx : v x ≠ ⊤) (hroot : p.IsRoot x) :
     ∃ i j : ℕ, i < j ∧ j ≤ p.natDegree ∧ p.coeff i ≠ 0 ∧ p.coeff j ≠ 0 ∧
       v (p.coeff i) + i • v x = v (p.coeff j) + j • v x := by
   have hval : ∀ i, v (p.coeff i * x ^ i) = v (p.coeff i) + i • v x := fun i => by
@@ -64,8 +79,9 @@ theorem exists_slope_of_isRoot {p : K[X]} (hp : p ≠ 0) {x : K} (hx : x ≠ 0)
   have key : ∃ j ∈ p.support, j ≠ i ∧ v (p.coeff j * x ^ j) = v (p.coeff i * x ^ i) := by
     by_contra hcon
     push_neg at hcon
-    have htop : v (p.coeff i * x ^ i) ≠ ⊤ :=
-      (v.ne_top_iff).mpr (mul_ne_zero hi0 (pow_ne_zero i hx))
+    have htop : v (p.coeff i * x ^ i) ≠ ⊤ := by
+      rw [hval]
+      exact LinearOrderedAddCommGroupWithTop.add_nsmul_ne_top (fun h => hi0 (hv _ h)) hx i
     have hs := v.map_sum_eq_of_unique_min
       (f := fun i => p.coeff i * x ^ i) hi htop fun j hj hne =>
       lt_of_le_of_ne (hmin j hj) (Ne.symm (hcon j hj hne))
@@ -81,26 +97,19 @@ theorem exists_slope_of_isRoot {p : K[X]} (hp : p ≠ 0) {x : K} (hx : x ≠ 0)
   · exact ⟨j, i, h, le_natDegree_of_ne_zero hi0, hj0, hi0, hEq⟩
   · exact ⟨i, j, h, le_natDegree_of_ne_zero hj0, hi0, hj0, hEq.symm⟩
 
-/-- A value different from `⊤` comes from an additive unit. -/
-theorem _root_.LinearOrderedAddCommGroupWithTop.exists_addUnits {Γ : Type*}
-    [LinearOrderedAddCommGroupWithTop Γ] {g : Γ} (hg : g ≠ ⊤) : ∃ u : AddUnits Γ, (u : Γ) = g :=
-  ⟨⟨g, -g, LinearOrderedAddCommGroupWithTop.add_neg_cancel_of_ne_top hg, by
-    rw [add_comm]; exact LinearOrderedAddCommGroupWithTop.add_neg_cancel_of_ne_top hg⟩, rfl⟩
-
--- Ref: [neukirch1999] II.6 (Newton polygons)
+-- Ref: [gonshor1986] (leading exponents)
 /-- **The value of a root is a rational multiple of `γ`.** If the non-zero coefficients of `p`
 have values in `ℤ • γ`, then `n • v x = m • γ` with `1 ≤ n ≤ natDegree p`. -/
-theorem exists_nsmul_eq_zsmul_of_isRoot {p : K[X]} (hp : p ≠ 0) {x : K} (hx : x ≠ 0)
-    (hroot : p.IsRoot x) {γ : Γ} (hγ : γ ≠ ⊤)
+theorem exists_nsmul_eq_zsmul_of_isRoot (hv : ∀ a : K, v a = ⊤ → a = 0) {p : K[X]}
+    (hp : p ≠ 0) {x : K} (hx : v x ≠ ⊤) (hroot : p.IsRoot x) {γ : Γ} (hγ : γ ≠ ⊤)
     (hcoeff : ∀ i, p.coeff i ≠ 0 → ∃ m : ℤ, v (p.coeff i) = m • γ) :
     ∃ (n : ℕ) (m : ℤ), 0 < n ∧ n ≤ p.natDegree ∧ n • v x = m • γ := by
-  obtain ⟨i, j, hij, hj, hi0, hj0, h⟩ := v.exists_slope_of_isRoot hp hx hroot
+  obtain ⟨i, j, hij, hj, hi0, hj0, h⟩ := v.exists_slope_of_isRoot hv hp hx hroot
   obtain ⟨a, ha⟩ := hcoeff i hi0
   obtain ⟨b, hb⟩ := hcoeff j hj0
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_lt hij
-  have hxt : v x ≠ ⊤ := (v.ne_top_iff).mpr hx
   refine ⟨n + 1, a - b, Nat.succ_pos n, by omega, ?_⟩
-  obtain ⟨u, hu⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits hxt
+  obtain ⟨u, hu⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits hx
   obtain ⟨g, hg⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits hγ
   rw [ha, hb, ← hu, ← hg] at h
   rw [← hu, ← hg]
@@ -122,16 +131,16 @@ variable {S : Type*} [CommRing S] [Algebra S K]
 
 /-- If the non-zero scalars have value `0` and `0 < v e`, then the value of `r(e)` is the least
 degree in `r` times `v e`. -/
-theorem map_aeval_eq (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K} (he : e ≠ 0)
+theorem map_aeval_eq (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K} (he : v e ≠ ⊤)
     (hpos : 0 < v e) {r : S[X]} (hr : r ≠ 0) :
     v (aeval e r) = r.natTrailingDegree • v e := by
-  have het : v e ≠ ⊤ := (v.ne_top_iff).mpr he
   have hval : ∀ i ∈ r.support, v (algebraMap S K (r.coeff i) * e ^ i) = i • v e := fun i hi => by
     rw [v.map_mul, v.map_pow, hS _ (mem_support_iff.mp hi), zero_add]
   have hj := natTrailingDegree_mem_support_of_nonzero hr
   have hjt : r.natTrailingDegree • v e ≠ ⊤ := by
-    rw [← v.map_pow]
-    exact (v.ne_top_iff).mpr (pow_ne_zero _ he)
+    have := LinearOrderedAddCommGroupWithTop.add_nsmul_ne_top
+      (LinearOrderedAddCommGroupWithTop.top_ne_zero (α := Γ)).symm he r.natTrailingDegree
+    rwa [zero_add] at this
   rw [aeval_eq_sum_range, ← hval _ hj]
   simp only [Algebra.smul_def]
   rw [← Finset.sum_subset (supp_subset_range (Nat.lt_succ_self _)) fun i _ hi => by
@@ -146,19 +155,24 @@ theorem map_aeval_eq (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e :
     _ < _ := LinearOrderedAddCommGroupWithTop.strictMono_add_right_of_ne_top _ hjt
         (nsmul_pos hpos (Nat.succ_ne_zero k))
 
-/-- A non-zero quotient `r(e) / s(e)` has a value in `ℤ • v e`. -/
-theorem exists_zsmul_of_div_aeval (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K}
-    (he : e ≠ 0) (hpos : 0 < v e) {r s : S[X]} (h : aeval e r / aeval e s ≠ 0) :
-    ∃ m : ℤ, v (aeval e r / aeval e s) = m • v e := by
-  have hr : r ≠ 0 := by rintro rfl; simp at h
-  have hs : s ≠ 0 := by rintro rfl; simp at h
-  have hs0 : aeval e s ≠ 0 := fun h0 => h (by rw [h0, div_zero])
+/-- If `c * s(e) = r(e)` with `s(e) ≠ 0`, so that `c` is the quotient `r(e) / s(e)`, and `c` is not
+zero, then `c` has a value in `ℤ • v e`. -/
+theorem exists_zsmul_of_mul_aeval_eq (hv : ∀ a : K, v a = ⊤ → a = 0)
+    (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K} (he : v e ≠ ⊤) (hpos : 0 < v e)
+    {c : K} (hc : c ≠ 0) {r s : S[X]} (hs0 : aeval e s ≠ 0) (h : c * aeval e s = aeval e r) :
+    ∃ m : ℤ, v c = m • v e := by
+  have hs : s ≠ 0 := by rintro rfl; simp at hs0
+  have h1 := congrArg v h
+  rw [v.map_mul, v.map_aeval_eq hS he hpos hs] at h1
+  have hct : v c ≠ ⊤ := fun h => hc (hv _ h)
+  have hr : r ≠ 0 := by
+    rintro rfl
+    rw [_root_.map_zero, v.map_zero] at h1
+    exact LinearOrderedAddCommGroupWithTop.add_nsmul_ne_top hct he _ h1
   refine ⟨(r.natTrailingDegree : ℤ) - s.natTrailingDegree, ?_⟩
-  obtain ⟨u, hu⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits ((v.ne_top_iff).mpr he)
-  obtain ⟨w, hw⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits ((v.ne_top_iff).mpr h)
-  have h1 : v (aeval e r / aeval e s) + v (aeval e s) = v (aeval e r) := by
-    rw [← v.map_mul, div_mul_cancel₀ _ hs0]
-  rw [v.map_aeval_eq hS he hpos hr, v.map_aeval_eq hS he hpos hs, ← hu, ← hw] at h1
+  obtain ⟨u, hu⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits he
+  obtain ⟨w, hw⟩ := LinearOrderedAddCommGroupWithTop.exists_addUnits hct
+  rw [v.map_aeval_eq hS he hpos hr, ← hu, ← hw] at h1
   have h2 : w + s.natTrailingDegree • u = r.natTrailingDegree • u := by
     apply AddUnits.ext
     push_cast
@@ -171,19 +185,19 @@ theorem exists_zsmul_of_div_aeval (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K
   push_cast
   rfl
 
--- Ref: [neukirch1999] II.6 (Newton polygons)
-/-- **Roots of polynomials over the rational expressions in `e`.** If every coefficient of `p` is
-a quotient `r(e) / s(e)`, then the value of a non-zero root is a rational multiple of `v e`, with
+-- Ref: [gonshor1986] (leading exponents)
+/-- **Roots of polynomials over the rational expressions in `e`.** If every coefficient `c` of `p`
+is a quotient `r(e) / s(e)`, then the value of a root is a rational multiple of `v e`, with
 denominator at most the degree of `p`. -/
-theorem exists_nsmul_eq_zsmul_of_isRoot_of_rational
-    (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K} (he : e ≠ 0) (hpos : 0 < v e)
-    {p : K[X]} (hp : p ≠ 0) (hrat : ∀ i, ∃ r s : S[X], p.coeff i = aeval e r / aeval e s)
-    {x : K} (hx : x ≠ 0) (hroot : p.IsRoot x) :
+theorem exists_nsmul_eq_zsmul_of_isRoot_of_rational (hv : ∀ a : K, v a = ⊤ → a = 0)
+    (hS : ∀ s : S, s ≠ 0 → v (algebraMap S K s) = 0) {e : K} (he : v e ≠ ⊤) (hpos : 0 < v e)
+    {p : K[X]} (hp : p ≠ 0)
+    (hrat : ∀ i, ∃ r s : S[X], aeval e s ≠ 0 ∧ p.coeff i * aeval e s = aeval e r)
+    {x : K} (hx : v x ≠ ⊤) (hroot : p.IsRoot x) :
     ∃ (n : ℕ) (m : ℤ), 0 < n ∧ n ≤ p.natDegree ∧ n • v x = m • v e := by
-  refine v.exists_nsmul_eq_zsmul_of_isRoot hp hx hroot ((v.ne_top_iff).mpr he) fun i hi => ?_
-  obtain ⟨r, s, h⟩ := hrat i
-  rw [h] at hi ⊢
-  exact v.exists_zsmul_of_div_aeval hS he hpos hi
+  refine v.exists_nsmul_eq_zsmul_of_isRoot hv hp hx hroot he fun i hi => ?_
+  obtain ⟨r, s, hs, h⟩ := hrat i
+  exact v.exists_zsmul_of_mul_aeval_eq hv hS he hpos hi hs h
 
 end RationalExpressions
 

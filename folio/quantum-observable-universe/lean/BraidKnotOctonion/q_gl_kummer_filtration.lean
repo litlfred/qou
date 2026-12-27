@@ -318,6 +318,22 @@ theorem bring_liftsThroughTower_iff [c : q_gl_kummer_filtration]
   rw [c.lifts_iff_divides n hn, hchi]
   exact bring_kummer_levels_iff hn
 
+/-- **The class carries no content.** It has an instance on one-point types, for every value of
+`χ(A)`, because its types and predicates are fields. The theorem for systems of rank one is
+`QOU.QGeometricLanglands.RankOne.twistDegree`. -/
+theorem exists_chiA_eq (χ : ℤ) : ∃ c : q_gl_kummer_filtration, c.chiA = χ :=
+  ⟨{ LocSys := Unit
+     DMod := Unit
+     inLevel := fun _ _ => True
+     dmodInLevel := fun _ _ => True
+     langlandsMap := id
+     liftsThroughTower := fun n => (n : ℤ) ∣ χ
+     chiA := χ
+     level1_all := fun _ => trivial
+     inLevel_antitone_dvd := fun _ _ _ _ => trivial
+     langlands_preserves_level := fun _ _ _ => Iff.rfl
+     lifts_iff_divides := fun _ _ => Iff.rfl }, rfl⟩
+
 end q_gl_kummer_filtration
 
 end QOU.QGeometricLanglands

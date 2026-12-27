@@ -6567,7 +6567,6 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianParam.WeightedLeOfInitial
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
 import QOU.Transcendental.BraidsAndKnots.InterNucleonChannelColorTubeReal
-import QOU.Transcendental.BraidsAndKnots.JonesValueAgreement
 import QOU.Transcendental.BraidsAndKnots.KZ4
 import QOU.Transcendental.BraidsAndKnots.KZ4.ContinuousOnFderivOmegax
 import QOU.Transcendental.BraidsAndKnots.KZ4.ContinuousOnFderivOmegay
@@ -8147,7 +8146,7 @@ import QOU.Transcendental.InformationTheory.QCollatz
 import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.InformationTheory.QCollatz.Definitions
 import QOU.Transcendental.InformationTheory.QCollatz.GeometricMeanContraction
-import QOU.Transcendental.InformationTheory.RankOneKummerFiltration
+import QOU.Transcendental.InformationTheory.RankOneKummer.LevelSublocus
 import QOU.Transcendental.InformationTheory.ReebTuringCompleteness
 import QOU.Transcendental.InformationTheory.ReebTuringUndecidable
 import QOU.Transcendental.InformationTheory.SuspensionTopology

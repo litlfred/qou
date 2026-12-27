@@ -86,4 +86,11 @@ theorem specialises {Braid : Type*} {habiroTraceEval gbMass : Braid → ℝ} {ε
     archimedean_agreement (habiroTraceEval proton) (gbMass proton) ε :=
   ⟨h.tolerance_nonneg, h.agree proton⟩
 
+/-- **The tolerance has to be fixed.** For any two numbers some tolerance makes the class true, so
+the class is a statement only for a given tolerance. For the Jones polynomial no tolerance is
+needed: the value at `s` of the polynomial over `ℤ[T;T⁻¹]` is the invariant computed at `s`, over
+every commutative ring (`QOU.LinkCarrier.IsJones.eq_eval`). -/
+theorem exists_tolerance (a b : ℝ) : ∃ ε, archimedean_agreement a b ε :=
+  ⟨|a - b|, abs_nonneg _, le_rfl⟩
+
 end QOU.BraidKnot.HabiroResidueSumEquivalence.protonExample

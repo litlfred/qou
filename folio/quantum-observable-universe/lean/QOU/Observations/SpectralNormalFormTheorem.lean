@@ -184,13 +184,16 @@ theorem archimedeanOw_nsmul_eq_zsmul_iff {x : K} (hx : x ≠ 0) (he : e ≠ 0) (
 coefficient of `p` be a quotient `r(e) / s(e)` of real polynomials. For a non-zero root `x` of
 `p`, there are `m` and `1 ≤ n ≤ natDegree p` with `n • class x = m • class e`. -/
 theorem exists_nsmul_archimedeanOw_eq (he : e ≠ 0) (hinf : IsInfinitesimal e) {p : K[X]}
-    (hp : p ≠ 0) (hrat : ∀ i, ∃ r s : ℝ[X], p.coeff i = aeval e r / aeval e s)
+    (hp : p ≠ 0)
+    (hrat : ∀ i, ∃ r s : ℝ[X], aeval e s ≠ 0 ∧ p.coeff i * aeval e s = aeval e r)
     {x : K} (hx : x ≠ 0) (hroot : p.IsRoot x) :
     ∃ (n : ℕ) (m : ℤ), 0 < n ∧ n ≤ p.natDegree ∧
       n • classUnit x hx = m • classUnit e he := by
   obtain ⟨n, m, hn, hle, h⟩ :=
     (ArchimedeanClass.addValuation K).exists_nsmul_eq_zsmul_of_isRoot_of_rational (S := ℝ)
-      (fun s hs => mk_ofReal hs) he (isInfinitesimal_iff.mp hinf) hp hrat hx hroot
+      (fun _ h => ArchimedeanClass.mk_eq_top_iff.mp h) (fun s hs => mk_ofReal hs)
+      (fun h => he (ArchimedeanClass.mk_eq_top_iff.mp h)) (isInfinitesimal_iff.mp hinf) hp hrat
+      (fun h => hx (ArchimedeanClass.mk_eq_top_iff.mp h)) hroot
   exact ⟨n, m, hn, hle, (archimedeanOw_nsmul_eq_zsmul_iff hx he n m).mpr h⟩
 
 /-- If `x ^ 2 = e`, then twice the exponent of `x` is the exponent of `e`. -/
