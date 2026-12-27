@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-27T08:07:34Z
+updated_at: 2026-12-27T08:11:22Z
 parent: qou-qdpz
 ---
 
@@ -33,3 +33,14 @@ Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.
 
 ## 2026-12-27 08:08Z claimed
 Claimed by 'Derive shell closures and magic numbers': derive FlavourCountEnergy and the shell energy map, or record each route as closed.
+
+
+
+## 2026-12-27 08:11Z result (Lean, no data)
+Isospin map (FlavourCountEnergy): the route is closed for the energy laws in the corpus.
+- In a normalised state the count cancels (already proved).
+- In the ruled law E0 log(tr_free/tr_bound), a count that appears a times in the free trace and b times in the bound trace gives E0 (a − b) log(count). Free and bound have the same isospin sector, so it cancels. If only the bound trace carries it, the sign is the opposite of what the class asks.
+- The isospin energy of one braid word, which does not depend on A, is not a count energy for any fixed unit.
+- A lowest energy does not see how many states a level has: the log of a count is an entropy and would need a temperature.
+Shell map: the counts carry no energy information, since the closures are the same for every increasing list of levels. If the energy is additive over quanta (a hypothesis), it is N·ω, and closed shells have 4E = ω n(n+1)(n+2)(n+3). ω stays free; it needs the energy of motion (the energy thread's boundary).
+Status: the isospin half is 'route recorded as closed'; retracting FlavourCountEnergy goes on the text-fix owner card. The shell half stays open with one named number, ω. Local in batch 2 at 16d7e8ac61; bundle and note in /mnt/project-files/count-energy-2026-12-27/.
