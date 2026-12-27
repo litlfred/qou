@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "notes": "Fresh referee 2026-12-25: phi_cocycle over every CommRing and delta matches; proof = dual-number epsilon-part of compLin_assoc_all."
+      },
+      {
+        "field_hash": {
+          "md": "ce6d9bc97685",
+          "ts": "4d8e9efdd3bd",
+          "lean": "f0aed10d3841",
+          "lean_statement": "29f2bed5ad9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "loop_weight_class states item 1 (cocycle identity, every commutative ring, composable morphisms) and item 2 (field as IsField, n! nonzero, delta nonzero, delta^2 not 4, beta primitive central idempotent, corner ring not semisimple, no linear primitive on the block). The proof page follows CellChain, CellDeformation, CentralCornerRadical, TLFullTwistScalar, TLCoefficientFunctional, TLLoopWeightCells and TLLoopWeightBlocks step by step. The spanning statement is cited outside the items."
       }
     ]
   }
