@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-conjecture-carriers",
+  "branch": "claude/conjecture-carriers",
+  "pr": 20531,
+  "prClosedAt": "2026-12-27T11:16:31Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T11:50:12Z",
+    "commit": "7824a04fb5e77f0e62fc9f160824d37d0644bfb6",
+    "base": "3c12f9a249dbad0281d6902d5085973f77fe04cc",
+    "builder": "agent"
+  }
+}
