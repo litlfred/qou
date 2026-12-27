@@ -13,7 +13,7 @@ export default conjecture({
   ],
   label: "conj:palindromicity-orbital-type",
   title: "Palindromicity and orbital type",
-  lean: { ref: "qou:QOU.Observations.PalindromicityOrbitalType",
+  lean: { ref: "qou:QOU.Molecular.PalindromicityOrbitalType",
     validation: "not_checked",
   },
   uses: ["conj:shell-closure-nf-term-count"],

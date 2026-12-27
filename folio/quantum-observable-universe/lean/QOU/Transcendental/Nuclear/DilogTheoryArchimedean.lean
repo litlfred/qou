@@ -37,10 +37,10 @@ example {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0) (hlo : 1 / 2 < x) (hhi : 
 open QOU.Archimedean in
 /-- **The Bloch–Wigner instance.** The analysis is `blochD_inv` and the five-term relation
 `blochWignerFiveTerm_blochD` (PR #7946). -/
-noncomputable def blochWigner : SuslinDilogTheory ℂ ℝ where
-  D := FiveTermProof.blochD
-  inv_odd z _ := by rw [one_div]; exact FiveTermProof.blochD_inv
-  five := blochWignerFiveTerm_blochD.five_term
+noncomputable def blochWigner : SuslinDilogTheory ℂ ℝ :=
+  SuslinDilogTheory.ofField FiveTermProof.blochD
+    (fun z _ => by rw [one_div]; exact FiveTermProof.blochD_inv)
+    blochWignerFiveTerm_blochD.five_term
 
 open QOU.Archimedean in
 /-- **Rigidity of the archimedean instances.** A `SuslinDilogTheory ℂ ℝ` that is continuous

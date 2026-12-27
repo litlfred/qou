@@ -861,7 +861,12 @@ theorem capL_S (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     FplusL (wordB q capL) + FminusL (wordA q capL)
       = -((q ^ 2 - 1) ^ 2 * (q ^ 4 + q ^ 2 + 1)) / q ^ 6 := by
   rw [S_eq_entry_diff q hq h3, capL_WA33 q hq, capL_WB00 q hq]
-  field_simp; ring
+  try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  first
+    | ring1
+    | linear_combination (-(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
+    | linear_combination (q⁻¹^4*(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)*(q^6 - 3*q^4 + 3*q^2 - 3)) * mul_inv_cancel₀ hq
+    | linear_combination ((q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
 
 /-- `S` in terms of `h = q − q⁻¹` and `[3]_q = q² + 1 + q⁻²`. -/
 theorem capL_S_h (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
@@ -880,7 +885,12 @@ theorem capL_Fplus (q : R) (hq : q ≠ 0) :
   rw [ent, ent,
     ent, capLB1_col q hq, capLB2_col q hq, capLB3_col q hq]
   simp [capLB1_v11, capLB2_v11, capLB3_v11]
-  field_simp; ring
+  try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  first
+    | ring1
+    | linear_combination (-(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
+    | linear_combination (q⁻¹^4*(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)*(q^6 - 3*q^4 + 3*q^2 - 3)) * mul_inv_cancel₀ hq
+    | linear_combination ((q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
 
 /-- **Placement mirror, proton right: `S = +(q² − 1)²(q⁴ + q² + 1)/q⁶`.** -/
 theorem capR_S (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
@@ -890,7 +900,12 @@ theorem capR_S (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
   rw [S_eq_entry_diff_right q hq h3, ent,
     ent, capRA0_col q hq, capRB3_col q hq]
   simp [capRA0_v11, capRB3_v11]
-  field_simp; ring
+  try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  first
+    | ring1
+    | linear_combination (-(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
+    | linear_combination (q⁻¹^4*(q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)*(q^6 - 3*q^4 + 3*q^2 - 3)) * mul_inv_cancel₀ hq
+    | linear_combination ((q⁻¹*q + 1)*(q⁻¹^2*q^2 - q⁻¹*q + 1)*(q⁻¹^2*q^2 + q⁻¹*q + 1)) * mul_inv_cancel₀ hq
 
 /-- **Chirality × placement sign:** the two placements give opposite `S`. -/
 theorem capL_S_add_capR_S (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :

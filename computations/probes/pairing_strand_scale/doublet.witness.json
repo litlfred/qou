@@ -11,8 +11,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-22T18:56:28.442842+00:00",
+ "computedAt": "2026-12-26T16:56:01.187407+00:00",
  "scriptFile": "doublet_probe.py",
- "scriptHash": "51825c086c32",
- "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+ "scriptHash": "9697f94c5a96",
+ "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
 }

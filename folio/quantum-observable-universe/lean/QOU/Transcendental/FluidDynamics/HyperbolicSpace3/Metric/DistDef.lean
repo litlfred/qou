@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.HyperbolicSpace3.Metric`.
 
 Archimedean step: T3 `dist_def`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space*.
 -/
 

@@ -138,6 +138,23 @@ theorem kop_eq_symm (M : n → n → R) : kop M = LinearMap.toMatrixAlgEquiv'.sy
 
 end Kernel
 
+section Diagonal
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Diagonal operators multiply entrywise. -/
+theorem kop_diag_mul (d e : n → R) :
+    kop (fun i j => if i = j then d i else 0) * kop (fun i j => if i = j then e i else 0) =
+      kop (fun i j => if i = j then d i * e i else 0) :=
+  ext_ent fun i j => by
+    simp only [ent_mul, ent_kop, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    split_ifs <;> simp_all
+
+/-- The diagonal operator with all entries `1` is the identity. -/
+theorem kop_diag_one : kop (fun i j : n => if i = j then (1 : R) else 0) = 1 :=
+  ext_ent fun i j => by rw [ent_kop, ent_one]
+
+end Diagonal
+
 end QOU.KernelOperator
 
 namespace QOU.Mass.YoungTL6

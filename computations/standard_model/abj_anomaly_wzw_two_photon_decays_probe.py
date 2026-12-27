@@ -182,7 +182,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     g_A_bor_str = nuc_w["data"]["zero_fit_cavity_and_pion_cloud_arms"]["R_Bor"]["mass_partitions"]["mq_Mp_over_3"][
         "fpi_arms"
     ]["fpi_GT_cav"]["arm_A_two_body_pion_inflight_surface_cbm"]["g_parity_protected_beta"]["g_A_bare_85dps"]
-    fks_item = eta_w["data"]["witten_veneziano_and_eta_etap_nonet"]["zero_fit_fks_grid"][1]
+    fks_item = eta_w["data"]["u1a_topological_anomaly_and_eta_etap_nonet"]["zero_fit_fks_grid"][1]
     phi_P_deg_str = fks_item["phi_P_deg"]
     y_qou_str = fks_item["y_fq_over_fs_85dps"]
     fK_over_fpi_qou_str = kaon_w["data"]["headline_summary"]["fK_over_fpi_GL85_Lambda_chi_85dps"]

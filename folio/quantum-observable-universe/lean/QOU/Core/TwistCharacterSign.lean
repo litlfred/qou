@@ -147,12 +147,12 @@ open QOU.QFaithfulWitness QOU.QFaithfulWitness.CartanCat
 
 variable {R : Type w} [CommRing R] {u : Rˣ}
 
-/-- The parity endomorphism: `(-1)^(a₁)` on the weight space of weight `(a₁, a₂)`. -/
+/-- The parity endomorphism: `(-1)^(a₁)` on the weight space of weight `((a₁, a₂), c)`. -/
 noncomputable def parityRaw (X : CartanCat R u) : X.V ⟶ X.V :=
-  ∑ a ∈ X.supp, (((-1 : Rˣ) ^ a.1 : Rˣ) : R) • X.wtProj a
+  ∑ a ∈ X.supp, (((-1 : Rˣ) ^ a.1.1 : Rˣ) : R) • X.wtProj a
 
 theorem parityRaw_on_proj (X : CartanCat R u) (a : Wt) :
-    X.wtProj a ≫ parityRaw X = (((-1 : Rˣ) ^ a.1 : Rˣ) : R) • X.wtProj a := by
+    X.wtProj a ≫ parityRaw X = (((-1 : Rˣ) ^ a.1.1 : Rˣ) : R) • X.wtProj a := by
   by_cases ha : a ∈ X.supp
   · unfold parityRaw
     rw [Preadditive.comp_sum, Finset.sum_eq_single a
@@ -189,8 +189,8 @@ noncomputable def parity (R : Type w) [CommRing R] (u : Rˣ) : TensorCharacter (
   app_unit := by
     apply Hom.ext
     change ∑ a ∈ ({(0 : Wt)} : Finset Wt),
-      (((-1 : Rˣ) ^ a.1 : Rˣ) : R) • (if a = 0 then 𝟙 _ else 0) = 𝟙 _
-    rw [Finset.sum_singleton, if_pos rfl, Prod.fst_zero, zpow_zero, Units.val_one, one_smul]
+      (((-1 : Rˣ) ^ a.1.1 : Rˣ) : R) • (if a = 0 then 𝟙 _ else 0) = 𝟙 _
+    rw [Finset.sum_singleton, if_pos rfl, Prod.fst_zero, Prod.fst_zero, zpow_zero, Units.val_one, one_smul]
   app_tensor X Y := by
     apply Hom.ext; simp only [tensorHom_hom]
     apply eq_of_pair_proj; intro a _ b _
@@ -198,12 +198,12 @@ noncomputable def parity (R : Type w) [CommRing R] (u : Rˣ) : TensorCharacter (
         (X.wtProj a ⊗ₘ Y.wtProj b) ≫ (X ⊗ Y).wtProj (a + b) := by
       rw [proj_pair_comp_tensorProj, if_pos rfl]
     have hl : (X.wtProj a ⊗ₘ Y.wtProj b) ≫ parityRaw (X ⊗ Y) =
-        (((-1 : Rˣ) ^ (a + b).1 : Rˣ) : R) • (X.wtProj a ⊗ₘ Y.wtProj b) := by
+        (((-1 : Rˣ) ^ (a + b).1.1 : Rˣ) : R) • (X.wtProj a ⊗ₘ Y.wtProj b) := by
       rw [hab, Category.assoc, parityRaw_on_proj, Linear.comp_smul, ← hab]
     rw [hl, tensorHom_comp_tensorHom, parityRaw_on_proj, parityRaw_on_proj, tensorHom_smul_left,
-      tensorHom_smul_right, smul_smul, ← Units.val_mul, ← zpow_add, Prod.fst_add]
+      tensorHom_smul_right, smul_smul, ← Units.val_mul, ← zpow_add, Prod.fst_add, Prod.fst_add]
 
-/-- **Parity is `-1` on the fundamental object**, whose weights are `(1, 0)` and `(-1, 0)`. -/
+/-- **Parity is `-1` on the fundamental object**, whose weights are `((1, 0), 0)` and `((-1, 0), 0)`. -/
 theorem parity_objVf (u : Rˣ) :
     (parity R u).app (objVf u) = (-1 : R) • 𝟙 (objVf (R := R) u) := by
   apply Hom.ext

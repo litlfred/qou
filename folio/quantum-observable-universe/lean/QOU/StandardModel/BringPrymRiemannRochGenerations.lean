@@ -1549,17 +1549,15 @@ def kleinVec3 (F : Type*) [CommRing F] : BringStdSubmodule F :=
     change ∑ i : Fin 5, (![1, -1, -1, 1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
 
-/-- Exact Hadamard decomposition of any `x ∈ BringStdSubmodule F` (`(2 : F) ≠ 0`) into the
+/-- Exact Hadamard decomposition of any `x ∈ BringStdSubmodule F` (`2` invertible) into the
     $A_4$-singlet `(1,1,1,1,-4)` and the three Klein-four vectors `kleinVec1..3`. -/
-theorem eq_hadamard_decomp_bringStd {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
+theorem eq_hadamard_decomp_bringStdR {F : Type*} [CommRing F] [Invertible (2 : F)]
     (x : BringStdSubmodule F) :
-    x = (-(x.1 4 / 4)) • singletStd F +
-        ((x.1 0 + x.1 1 - x.1 2 - x.1 3) / 4) • kleinVec1 F +
-        ((x.1 0 - x.1 1 + x.1 2 - x.1 3) / 4) • kleinVec2 F +
-        ((x.1 0 - x.1 1 - x.1 2 + x.1 3) / 4) • kleinVec3 F := by
-  have h4 : (4 : F) ≠ 0 := by
-    have : (4 : F) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
+    x = (-(x.1 4 * (⅟2 * ⅟2))) • singletStd F +
+        ((x.1 0 + x.1 1 - x.1 2 - x.1 3) * (⅟2 * ⅟2)) • kleinVec1 F +
+        ((x.1 0 - x.1 1 + x.1 2 - x.1 3) * (⅟2 * ⅟2)) • kleinVec2 F +
+        ((x.1 0 - x.1 1 - x.1 2 + x.1 3) * (⅟2 * ⅟2)) • kleinVec3 F := by
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self _
   have hsum := x.2
   change ∑ i : Fin 5, x.1 i = 0 at hsum
   rw [Fin.sum_univ_five] at hsum
@@ -1568,13 +1566,13 @@ theorem eq_hadamard_decomp_bringStd {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
   simp only [Submodule.coe_add, Submodule.coe_smul_of_tower, Pi.add_apply, Pi.smul_apply,
     smul_eq_mul, singletStd, kleinVec1, kleinVec2, kleinVec3]
   fin_cases k
-  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 0 * mul_inv_cancel₀ h4
-  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 1 * mul_inv_cancel₀ h4
-  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 2 * mul_inv_cancel₀ h4
-  · dsimp; linear_combination (4 : F)⁻¹ * hsum - x.1 3 * mul_inv_cancel₀ h4
-  · dsimp; linear_combination (-x.1 4) * mul_inv_cancel₀ h4
+  · dsimp; linear_combination (⅟2 * ⅟2) * hsum - x.1 0 * (2 * ⅟(2 : F) + 1) * e2
+  · dsimp; linear_combination (⅟2 * ⅟2) * hsum - x.1 1 * (2 * ⅟(2 : F) + 1) * e2
+  · dsimp; linear_combination (⅟2 * ⅟2) * hsum - x.1 2 * (2 * ⅟(2 : F) + 1) * e2
+  · dsimp; linear_combination (⅟2 * ⅟2) * hsum - x.1 3 * (2 * ⅟(2 : F) + 1) * e2
+  · dsimp; linear_combination (-x.1 4) * (2 * ⅟(2 : F) + 1) * e2
 
-private theorem kleinVecs_zero_of_v4_inv {F : Type*} [Field F] (h2 : (2 : F) ≠ 0)
+private theorem kleinVecs_zero_of_v4_inv {F : Type*} [CommRing F] [Invertible (2 : F)]
     (Φ : BringStdSubmodule F →ₗ[F] F)
     (hv4 : ∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
       σ 4 = 4 → Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) :
@@ -1621,22 +1619,14 @@ private theorem kleinVecs_zero_of_v4_inv {F : Type*} [Field F] (h2 : (2 : F) ≠
   rw [hneg2, map_neg] at eq2
   have eq3 := hv4 g01_23 (kleinVec3 F) (by decide) (by decide)
   rw [hneg3, map_neg] at eq3
-  exact ⟨(mul_eq_zero.mp (by linear_combination -eq1 : 2 * Φ (kleinVec1 F) = 0)).resolve_left h2,
-         (mul_eq_zero.mp (by linear_combination -eq2 : 2 * Φ (kleinVec2 F) = 0)).resolve_left h2,
-         (mul_eq_zero.mp (by linear_combination -eq3 : 2 * Φ (kleinVec3 F) = 0)).resolve_left h2⟩
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self _
+  exact ⟨by linear_combination (-⅟(2 : F)) * eq1 - Φ (kleinVec1 F) * e2,
+    by linear_combination (-⅟(2 : F)) * eq2 - Φ (kleinVec2 F) * e2,
+    by linear_combination (-⅟(2 : F)) * eq3 - Φ (kleinVec3 F) * e2⟩
 
-/-- **Sign-Twisted $S_4$ Pairing Obstruction Theorem (`qou-efxy`)**:
-    Over any `[Field F]` with `(2 : F) ≠ 0`, when $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
-    (`permActH0K`) and $H^1(\mathcal{B}, K_{\mathcal{B}}) \cong F_{\mathrm{triv}}$:
-    1. **$\mathrm{Hom}_{S_4}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_4$-invariant linear pairing
-       $\Phi : H^0(K) \toₗ[F] F$ vanishes identically ($S_4$ does **not** unlock an $S_4$-trivial
-       Dirac pairing once the sign twist is included);
-    2. **$\mathrm{Hom}_{A_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $A_5$-invariant linear pairing
-       vanishes identically;
-    3. **$\mathrm{Hom}_{S_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_5$-invariant linear pairing
-       vanishes identically. -/
-theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
-    (h2 : (2 : F) ≠ 0) :
+/-- Ring form of `h0K_s5_a5_and_s4_forbid_trivial_pairing`, over a commutative ring with `2`
+    invertible. -/
+theorem h0K_s5_a5_and_s4_forbid_trivial_pairingR {F : Type*} [CommRing F] [Invertible (2 : F)] :
     (∀ Φ : BringStdSubmodule F →ₗ[F] F,
       (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
         σ 4 = 4 → Φ (permActH0K σ x) = Φ x) → Φ = 0) ∧
@@ -1646,11 +1636,12 @@ theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
     (∀ Φ : BringStdSubmodule F →ₗ[F] F,
       (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
         Φ (permActH0K σ x) = Φ x) → Φ = 0) := by
+  have e2 : (2 : F) * ⅟2 = 1 := mul_invOf_self _
   have hs4_zero : ∀ Φ : BringStdSubmodule F →ₗ[F] F,
       (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
         σ 4 = 4 → Φ (permActH0K σ x) = Φ x) → Φ = 0 := by
     intro Φ hΦ
-    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ (fun σ x hσ4 _ => hΦ σ x hσ4)
+    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv Φ (fun σ x hσ4 _ => hΦ σ x hσ4)
     have hneg_sing : permActH0K (Equiv.swap 0 1) (singletStd F) = -singletStd F := by
       have hs01 : permSignField F (Equiv.swap 0 1) = -1 := by
         have : Equiv.Perm.sign (Equiv.swap (0 : Fin 5) 1) = -1 := by decide
@@ -1667,14 +1658,14 @@ theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
     have eqs := hΦ (Equiv.swap 0 1) (singletStd F) (by decide)
     rw [hneg_sing, map_neg] at eqs
     have hsing : Φ (singletStd F) = 0 :=
-      (mul_eq_zero.mp (by linear_combination -eqs : 2 * Φ (singletStd F) = 0)).resolve_left h2
+      by linear_combination (-⅟(2 : F)) * eqs - Φ (singletStd F) * e2
     ext x
-    rw [eq_hadamard_decomp_bringStd h2 x]
+    rw [eq_hadamard_decomp_bringStdR x]
     simp [hsing, hk1, hk2, hk3]
   refine ⟨hs4_zero, ?_, fun Φ hΦ => hs4_zero Φ (fun σ x _ => hΦ σ x)⟩
   · -- Part 2: Hom_{A_5}(H^0(K), F_triv) = 0
     intro Φ hΦ
-    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ (fun σ x _ hsign => hΦ σ x hsign)
+    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv Φ (fun σ x _ hsign => hΦ σ x hsign)
     let g01_34 : Equiv.Perm (Fin 5) := Equiv.swap 0 1 * Equiv.swap 3 4
     have j0 : g01_34⁻¹ 0 = 1 := by decide
     have j1 : g01_34⁻¹ 1 = 0 := by decide
@@ -1692,7 +1683,7 @@ theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
     have eqb3 := hΦ g01_34 (stdBasisVec F 3) (by decide)
     rw [hneg_b3, map_neg] at eqb3
     have hb3 : Φ (stdBasisVec F 3) = 0 :=
-      (mul_eq_zero.mp (by linear_combination -eqb3 : 2 * Φ (stdBasisVec F 3) = 0)).resolve_left h2
+      by linear_combination (-⅟(2 : F)) * eqb3 - Φ (stdBasisVec F 3) * e2
     have hsing_rel : singletStd F =
         (4 : F) • stdBasisVec F 3 + kleinVec1 F + kleinVec2 F - kleinVec3 F := by
       apply Subtype.ext; funext k
@@ -1703,8 +1694,53 @@ theorem h0K_s5_a5_and_s4_forbid_trivial_pairing {F : Type*} [Field F]
     have hsing : Φ (singletStd F) = 0 := by
       rw [hsing_rel]; simp [hb3, hk1, hk2, hk3]
     ext x
-    rw [eq_hadamard_decomp_bringStd h2 x]
+    rw [eq_hadamard_decomp_bringStdR x]
     simp [hsing, hk1, hk2, hk3]
+
+section FieldForm
+
+/-! Field forms of the two results above, corollaries of the ring forms. -/
+
+variable {F : Type*} [Field F]
+
+/-- Exact Hadamard decomposition of any `x ∈ BringStdSubmodule F` (`(2 : F) ≠ 0`) into the
+    $A_4$-singlet `(1,1,1,1,-4)` and the three Klein-four vectors `kleinVec1..3`. -/
+theorem eq_hadamard_decomp_bringStd (h2 : (2 : F) ≠ 0)
+    (x : BringStdSubmodule F) :
+    x = (-(x.1 4 / 4)) • singletStd F +
+        ((x.1 0 + x.1 1 - x.1 2 - x.1 3) / 4) • kleinVec1 F +
+        ((x.1 0 - x.1 1 + x.1 2 - x.1 3) / 4) • kleinVec2 F +
+        ((x.1 0 - x.1 1 - x.1 2 + x.1 3) / 4) • kleinVec3 F := by
+  letI := invertibleOfNonzero h2
+  have h4 : ((⅟2 * ⅟2) : F) = 4⁻¹ := by rw [invOf_eq_inv, ← mul_inv]; norm_num
+  simp only [div_eq_mul_inv]
+  rw [← h4]
+  exact eq_hadamard_decomp_bringStdR x
+
+/-- **Sign-Twisted $S_4$ Pairing Obstruction Theorem (`qou-efxy`)**:
+    Over any `[Field F]` with `(2 : F) ≠ 0`, when $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
+    (`permActH0K`) and $H^1(\mathcal{B}, K_{\mathcal{B}}) \cong F_{\mathrm{triv}}$:
+    1. **$\mathrm{Hom}_{S_4}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_4$-invariant linear pairing
+       $\Phi : H^0(K) \toₗ[F] F$ vanishes identically ($S_4$ does **not** unlock an $S_4$-trivial
+       Dirac pairing once the sign twist is included);
+    2. **$\mathrm{Hom}_{A_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $A_5$-invariant linear pairing
+       vanishes identically;
+    3. **$\mathrm{Hom}_{S_5}(H^0(K), F_{\mathrm{triv}}) = 0$**: every $S_5$-invariant linear pairing
+       vanishes identically. -/
+theorem h0K_s5_a5_and_s4_forbid_trivial_pairing (h2 : (2 : F) ≠ 0) :
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        σ 4 = 4 → Φ (permActH0K σ x) = Φ x) → Φ = 0) ∧
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        Equiv.Perm.sign σ = 1 → Φ (permActH0K σ x) = Φ x) → Φ = 0) ∧
+    (∀ Φ : BringStdSubmodule F →ₗ[F] F,
+      (∀ (σ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F),
+        Φ (permActH0K σ x) = Φ x) → Φ = 0) := by
+  letI := invertibleOfNonzero h2
+  exact h0K_s5_a5_and_s4_forbid_trivial_pairingR
+
+end FieldForm
 
 /-- **$A_4$ Pairing Unlock & $S_4$ Sign-Equivariant Three-Generation Kernel on $H^0(\mathcal{B}, K_{\mathcal{B}})$ (`qou-efxy`)**:
     Over any `[Field F]` with `(2 : F) ≠ 0`, on $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn}$
@@ -1748,7 +1784,7 @@ theorem h0K_a4_unlocks_pairing_and_s4_sign_equivariance {F : Type*} [Field F]
     have hs1 : permSignField F σ = 1 := by simp [permSignField, hsign]
     rw [hs1, one_mul]
   · intro Φ hΦ
-    obtain ⟨hk1, hk2, hk3⟩ := kleinVecs_zero_of_v4_inv h2 Φ hΦ
+    obtain ⟨hk1, hk2, hk3⟩ := (letI := invertibleOfNonzero h2; kleinVecs_zero_of_v4_inv Φ hΦ)
     have hformula : ∀ x : BringStdSubmodule F, Φ x = -(x.1 4 / 4) * Φ (singletStd F) := by
       intro x
       conv_lhs => rw [eq_hadamard_decomp_bringStd h2 x]

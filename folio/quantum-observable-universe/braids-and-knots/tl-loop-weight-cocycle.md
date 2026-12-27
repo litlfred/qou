@@ -10,6 +10,11 @@ $$
 $$
 The same identity holds for composable morphisms of the Temperley–Lieb category.
 
-2. (Cited, from an unrefereed preprint.) Let $K = \mathbb{C}$, $\delta = q + q^{-1} \neq 0$, and let $q^2$ have finite order $e \geq 3$. Then on every nonsemisimple block $B$ of $TL_n(\delta)$ the class of $\Phi_\delta$ is not zero, and it spans $HH^2(B)$ \cite{lopatkin2026}.
+2. Let $K$ be a field in which $n! \neq 0$, and let $\delta \neq 0$ and $\delta^2 \neq 4$. Let $B = \beta\,TL_n(\delta)$ be a block, where $\beta$ is a primitive idempotent of the centre, and suppose that $B$ is not a semisimple ring. Then the class of $\Phi_\delta$ in $HH^2(B)$ is not zero: there is no linear map $\psi \colon B \to B$ with
+$$
+\beta\,\Phi_\delta(f, g) = f\,\psi(g) - \psi(fg) + \psi(f)\,g \qquad \text{for all } f, g \in B.
+$$
 
-Item 2 is the root-of-unity counterpart of the generic case, in which every Hochschild 2-cocycle of $TL_n(\delta)$ is a coboundary. Its source is a 2026 arXiv preprint that has not been refereed, and item 2 is not formalised here.
+For $K = \mathbb{C}$ and $\delta = q + q^{-1}$ the conditions of item 2 say that $q^2 \neq \pm 1$. If $q$ is not a root of unity, $TL_n(\delta)$ is semisimple, and every Hochschild 2-cocycle is a coboundary. So item 2 is about the roots of unity with $q^2$ of order at least $3$. The smallest example is $TL_3(1)$, which is one block and not semisimple.
+
+A preprint that has not been refereed reports more for $K = \mathbb{C}$: the class of $\Phi_\delta$ spans $HH^2(B)$ \cite{lopatkin2026}. This is not proved here.

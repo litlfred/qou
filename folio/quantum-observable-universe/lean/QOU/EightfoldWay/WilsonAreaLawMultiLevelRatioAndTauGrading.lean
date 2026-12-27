@@ -61,16 +61,6 @@ enforcing `NO FITTING, EXCEPT CAL-1/2/3`:
 
 namespace QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 
-/-- Helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered commutative ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hb_le : b ≤ 0 := le_of_not_gt hnb
-  have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-  rw [mul_zero] at hmul_le
-  exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-1jqd` — Discrete Plaquette Wilson Loop & Area-Law String Tension -/
 
 /-- Number of elementary plaquettes tiling a rectangular `R_t × R_x` Wilson contour. -/
@@ -266,20 +256,20 @@ theorem hecke_loop_plaquette_strict_unit_interval
       uPlaq < 1 := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hd_pos : 0 < q + qi := add_pos hq_pos hqi_pos
   have hids := qPressure_algebraic_identities q qi hq
   have hbridge : (q + qi) * (1 - uPlaq) = qPressure q qi := by
     rw [hids.1]
     linear_combination -hu
   have hpress_pos : 0 < qPressure q qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hids.2.1]
     exact pow_pos (sub_pos.mpr hq_gt1) 2
   have hu_pos : 0 < uPlaq :=
-    pos_of_pos_mul_pos hd_pos (by rw [hu]; linarith)
+    pos_of_mul_pos_right (by rw [hu]; linarith) hd_pos.le
   have h1_sub_pos : 0 < 1 - uPlaq :=
-    pos_of_pos_mul_pos hd_pos (by rw [hbridge]; exact hpress_pos)
+    pos_of_mul_pos_right (by rw [hbridge]; exact hpress_pos) hd_pos.le
   exact ⟨hbridge, hpress_pos, hu_pos, sub_pos.mp h1_sub_pos⟩
 
 /-- **Casimir-Resolvent Plaquette Ordering (`qou-1jqd`).**
@@ -298,19 +288,19 @@ theorem casimir_resolvent_plaquette_ordering
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hpress_pos : 0 < qPressure q qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [(qPressure_algebraic_identities q qi hq).2.1]
     exact pow_pos (sub_pos.mpr hq_gt1) 2
   have hcAdj : 0 < cAdj := lt_trans hcFund hc_lt
   have hdenF : 0 < 1 + cFund * qPressure q qi := add_pos h1 (mul_pos hcFund hpress_pos)
   have hdenA : 0 < 1 + cAdj * qPressure q qi := add_pos h1 (mul_pos hcAdj hpress_pos)
-  have huF_pos : 0 < uFund := pos_of_pos_mul_pos hdenF (by rw [huFund]; exact h1)
-  have huA_pos : 0 < uAdj := pos_of_pos_mul_pos hdenA (by rw [huAdj]; exact h1)
+  have huF_pos : 0 < uFund := pos_of_mul_pos_right (by rw [huFund]; exact h1) hdenF.le
+  have huA_pos : 0 < uAdj := pos_of_mul_pos_right (by rw [huAdj]; exact h1) hdenA.le
   have huF_lt1 : uFund < 1 := by
     have hsub : (1 + cFund * qPressure q qi) * (1 - uFund) = cFund * qPressure q qi := by
       linear_combination -huFund
     have hpos : 0 < 1 - uFund :=
-      pos_of_pos_mul_pos hdenF (by rw [hsub]; exact mul_pos hcFund hpress_pos)
+      pos_of_mul_pos_right (by rw [hsub]; exact mul_pos hcFund hpress_pos) hdenF.le
     exact sub_pos.mp hpos
   have hdiff :
       (1 + cFund * qPressure q qi) * (1 + cAdj * qPressure q qi) * (uFund - uAdj) =
@@ -319,8 +309,7 @@ theorem casimir_resolvent_plaquette_ordering
       (1 + cFund * qPressure q qi) * huAdj
   have huA_lt_uF : uAdj < uFund := by
     have hpos : 0 < uFund - uAdj :=
-      pos_of_pos_mul_pos (mul_pos hdenF hdenA)
-        (by rw [hdiff]; exact mul_pos (sub_pos.mpr hc_lt) hpress_pos)
+      pos_of_mul_pos_right (by rw [hdiff]; exact mul_pos (sub_pos.mpr hc_lt) hpress_pos) (le_of_lt (mul_pos hdenF hdenA))
     exact sub_pos.mp hpos
   exact ⟨huA_pos, huA_lt_uF, huF_lt1⟩
 
@@ -539,10 +528,10 @@ theorem borromean_quark_markov_ratio_strict_unit_interval
       borromeanMarkovClearedD2 q qi < (q + qi) ^ 2 := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hh_fac : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
   have hh_pos : 0 < q - qi := by
-    apply pos_of_pos_mul_pos hq_pos
+    refine pos_of_mul_pos_right ?_ hq_pos.le
     rw [hh_fac]
     have hq2 : 1 < q ^ 2 := by
       have hm : 1 * 1 < q * q := mul_lt_mul hq_gt1 (le_of_lt hq_gt1) h1 (le_of_lt hq_pos)
@@ -551,7 +540,7 @@ theorem borromean_quark_markov_ratio_strict_unit_interval
   have hh_lt1 : q - qi < 1 := by
     have hsub : q * (1 - (q - qi)) = q + 1 - q ^ 2 := by linear_combination hq
     have hpos : 0 < 1 - (q - qi) :=
-      pos_of_pos_mul_pos hq_pos (by rw [hsub]; linarith)
+      pos_of_mul_pos_right (by rw [hsub]; linarith) hq_pos.le
     exact sub_pos.mp hpos
   have hh2_lt1 : (q - qi) ^ 2 < 1 := by
     have hm : (q - qi) * (q - qi) < 1 * 1 :=

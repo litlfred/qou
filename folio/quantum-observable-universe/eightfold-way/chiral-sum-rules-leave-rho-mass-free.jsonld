@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-chiral-sum-rules-leave-rho-mass-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:chiral-sum-rules-leave-rho-mass-free",
+  "kind": "proposition",
+  "title": "The chiral sum rules leave the $\\rho$ mass free",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-vector-meson-nonet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-chiral-sum-rules-leave-rho-mass-free"
+  ],
+  "cites": [
+    "references/weinberg1967-sum-rules",
+    "references/kawarabayashi-suzuki1966",
+    "references/riazuddin-fayyazuddin1966",
+    "references/golterman-peris2000"
+  ],
+  "tags": [
+    "eightfold-way",
+    "vector-mesons",
+    "mass-formula",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.StandardModel.RhoMassUndetermined.rho_mass_not_function_of_decay_constant",
+  "text": "chiral-sum-rules-leave-rho-mass-free.md",
+  "provenance": "authored"
+}

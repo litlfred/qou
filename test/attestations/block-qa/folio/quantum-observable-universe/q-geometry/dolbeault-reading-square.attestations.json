@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/q-geometry/dolbeault-reading-square",
+    "path": "folio/quantum-observable-universe/q-geometry/dolbeault-reading-square"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "78630af468e0",
+          "ts": "d6d4b02c189f",
+          "lean": "b7c29ac05bfe",
+          "lean_statement": "30aab0cdc348"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21e3f9d3ce04e2d411db4c089da02416281a6f41",
+        "evidence": "Part (1) and the Kahler ring identity match dolbeault_reading exactly and are non-vacuous; the closing Laplace-Beltrami sentence and the 'formal adjoint' gloss go beyond the Lean (two uncoupled conjuncts, no instantiation A = dbar).",
+        "notes": "Part 1: statement, proof and scaled_dirac_sq_fst + snd=0 agree word for word; hypotheses c*c=2 satisfiable, not vacuous. Part 2: kahler_identity_dim_one is a ring identity in an arbitrary CommRing E; the narrative defines dbar*dbar := -2 rho^-1 d_z d_zbar, which the Lean takes as a definition too, but the clause 'where dbar* is the formal adjoint against rho dx dy' asserts an unproved, convention-dependent fact (Lean docstring lists it as not proved). The final 'So for A = dbar, A^dagger = dbar* ... degree-0 block is Laplace-Beltrami' is not in Lean: the conjuncts share no variables (E vs V0, V1), so A'∘A = dbar*dbar is never formalised. Minor: the proof says the computation is in a commutative ring, but rho^-1 is a non-constant multiplier that does not commute with d_x; the identity holds because r stays leftmost, and the Lean CommRing E that contains r models this slightly unfaithfully. Fixes: state dbar*dbar by definition and give the adjoint as a cited gloss; label the closing sentence as a reading (identification not formalised); say only d_x, d_y, i, 1/2 must commute, with rho^-1 kept on the left."
+      },
+      {
+        "field_hash": {
+          "md": "65a522111e8e",
+          "ts": "d6d4b02c189f",
+          "lean": "b7c29ac05bfe",
+          "lean_statement": "30aab0cdc348"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21e3f9d3ce04e2d411db4c089da02416281a6f41",
+        "evidence": "Part 1 matches exactly (c•dirac squared on (x,0) = (2•A'Ax,0)); part 2 Lean models r=ρ⁻¹ inside a CommRing with dx,dy, but ρ⁻¹ does not commute with ∂x,∂y",
+        "notes": "Statement, proof and dolbeault_reading agree: (1) D(x,y)=c(A†y,Ax) is c•dirac A A', conclusion identical, hypothesis c*c=2; non-vacuous (generic modules, no degenerate witness). (2) Kähler identity: dz,dzbar,Δ_d,Δ_∂̄ definitions match; proof via four_dz_dzbar mirrors the narrative 4∂z∂z̄=∂x²+∂y² using i²=-1, 2h=1. Narrative proof is explanatory. Interpretive sentences (A=∂̄ reading, formal adjoint, Chern connection) are marked not part of the formal statement. Gap (warn, not fail): kahler_identity_dim_one quantifies over a commutative ring E containing r=ρ⁻¹ together with dx,dy, so it does not literally instantiate on the real operator algebra (multiplication by ρ⁻¹ does not commute with ∂x). The narrative proof correctly says ρ⁻¹ stays on the left; the Lean does not model that. Identity still follows (apply with r=1 in the constant-coefficient algebra, then left-multiply). Suggested fix: drop r from the commutative ring (state 4∂z∂z̄ = ∂x²+∂y² and left-multiply in an arbitrary Ring), or take r in a Ring S with dx,dy,i,h commuting pairwise; also the docstring calling r part of the commutative algebra should be corrected."
+      },
+      {
+        "field_hash": {
+          "md": "65a522111e8e",
+          "ts": "d6d4b02c189f",
+          "lean": "c50e1c26fdb5",
+          "lean_statement": "7d33b266e846"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "21e3f9d3ce04e2d411db4c089da02416281a6f41",
+        "evidence": "Both conjuncts of dolbeault_reading match the .md statement and proof step for step; no sorry/axiom; hypotheses satisfiable (e.g. E=C[dx,dy]).",
+        "notes": "Part 1: c•dirac A A' with dirac(x,y)=(A'y,Ax) is exactly 𝔇(x,y)=c(A†y,Ax); conclusion ((2)•A'(Ax),0) equals 𝔇²(x,0)=(2A†Ax,0); proof via map_smul/smul_smul/hc mirrors the narrative's c·c=2 step and the oddness argument (snd = 0 by simp). Part 2: ∂x,∂y,i,½ live in a commutative ring E (narrative: only these need commute), mapped by a ring hom φ into an arbitrary noncommutative ring S; ρ⁻¹ is an arbitrary r∈S kept on the left, so the non-commuting conformal factor is modelled faithfully, not by a commutativity shortcut. Statement -(rφ(dx²+dy²)) = 2(-(2rφ(dz·dzbar))) is Δ_d=2Δ_∂̄ with the narrative's definitions; proof is 4∂z∂z̄=∂x²+∂y² (i²=-1, 2h=1) then left multiplication, as narrated. Δ_∂̄ is defined as -2ρ⁻¹∂z∂z̄ in both; its identification with ∂̄*∂̄ is a cited parenthetical. The A=∂̄, A†=∂̄* reading, the L² adjoint and the Chern-connection hypothesis are explicitly marked not part of the formal statement, matching the Lean docstring's 'not proved' list. The two conjuncts are logically independent; the narrative does not claim a formal link. Narrative proof is explanatory. No overclaim found."
+      }
+    ]
+  }
+}

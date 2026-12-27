@@ -74,7 +74,7 @@ $$
 the $n = 3$ instance of the two-row closed form
 $y_{(n-k,k)} = [n-2k+1]_q/[2]_q^{\,n}$.
 
-**What the characterisation replaces**
+**Replaced characterisation**
 
 The selection criterion for the Markov trace is not non-degeneracy. The trace at $z = q^{3}/(q^{2}+1)$
 violates non-degeneracy by construction --- the pairing has a radical, and the radical

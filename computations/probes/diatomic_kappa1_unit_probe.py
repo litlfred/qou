@@ -3,7 +3,8 @@ import itertools, random
 from mpmath import mp, mpf, sqrt, log, exp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-q = mpf("1.10997858275"); hq = (q-1)/q; P = q+1/q-2; r2 = q+1+1/q
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q = q_at(mp.dps); hq = (q-1)/q; P = q+1/q-2; r2 = q+1+1/q
 base = {"P":P,"q":q,"hq":hq,"[2]":q+1/q,"[3]":q*q+1+1/q/q,"r2":r2,"1/2":mpf(1)/2,"1/4":mpf(1)/4,"1/3":mpf(1)/3,"2/3":mpf(2)/3}
 names = list(base)
 vals = {}

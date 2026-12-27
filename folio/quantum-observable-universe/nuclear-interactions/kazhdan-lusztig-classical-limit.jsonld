@@ -33,7 +33,7 @@
     "bose-einstein",
     "decategorification"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.KazhdanLusztigClassicalLimit",
+  "leanRef": "qou:QOU.BraidKnot.KazhdanLusztigClassicalLimit",
   "text": "kazhdan-lusztig-classical-limit.md",
   "provenance": "authored"
 }

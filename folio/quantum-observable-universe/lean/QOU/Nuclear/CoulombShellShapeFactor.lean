@@ -92,7 +92,9 @@ theorem shapeFactorSq_dilate (s : Finset ι) (P r : ι → K) {l : K} (hl : 0 < 
   rw [div_pow]
   by_cases hQ : shellCharge s P ^ 5 = 0
   · simp [hQ]
-  · field_simp
+  · rw [div_eq_div_iff hQ hQ, div_eq_mul_inv]
+    linear_combination (shellEnergy s P r ^ 2 * shellMoment s P r * shellCharge s P ^ 5) *
+      mul_inv_cancel₀ (pow_ne_zero 2 hl0)
 
 theorem shapeFactorSq_charge_scale (s : Finset ι) (P r : ι → K) {c : K} (hc : c ≠ 0) :
     shapeFactorSq s (fun i => c * P i) r = shapeFactorSq s P r := by
@@ -103,7 +105,8 @@ theorem shapeFactorSq_charge_scale (s : Finset ι) (P r : ι → K) {c : K} (hc 
   simp_rw [e1, e2, ← Finset.mul_sum]
   by_cases hQ : (∑ i ∈ s, P i) = 0
   · simp [hQ]
-  · field_simp
+  · rw [div_eq_div_iff (pow_ne_zero 5 (mul_ne_zero hc hQ)) (pow_ne_zero 5 hQ)]
+    ring
 
 /-- On the Jackson lattice `r k = p ^ k`, shifting every radius by `p ^ n` (the `n`-th dilate
 of the state) leaves `f²` unchanged. -/

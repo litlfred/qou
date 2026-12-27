@@ -42,9 +42,9 @@ The lepton relation m_μ/m_e = Vol(4_1) / ħ_q² has **no** constant, and it alr
 
 - **Tetrahedra:** the complement of 4_1 is 2 regular ideal tetrahedra, giving −2.
 - **Classical trace:** a single-word trace with value 1 at q = 1 gives −1 or −2.
-- **Word length:** the figure-eight is the closure of σ₁σ₂⁻¹ (2 crossings), giving −4.
+- **Word length:** the figure-eight is the closure of (σ₁σ₂⁻¹)² (4 crossings), giving −8. (The closure of σ₁σ₂⁻¹ alone is the unknot.)
 
-Each of these is a shift of 0.5 % to 2 % in m_μ/m_e, about 10⁴ times the measured miss. So every reading needs a rule for which words get the constant. The only such rule on record ("braid words with an axis") is stated without derivation.
+Each of these is a shift of 0.5 % to 4 % in m_μ/m_e, about 10⁴ times the measured miss. So every reading needs a rule for which words get the constant. The only such rule on record ("braid words with an axis") is stated without derivation.
 
 ## 4. What a derivation would need
 

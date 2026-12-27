@@ -1,3 +1,4 @@
+import QOU.Core.CategoricalInstanton
 import QOU.Core.QuantumObservableUniverse
 import QOU.LiftingDescent.Torsion
 import QOU.Observations.CODATAChain
@@ -129,9 +130,11 @@ theorem lightning_path_synthesis :
         (g : emg.gaugeGroupType),
         emg.ext_sq_action g = CategoryTheory.CategoryStruct.id exteriorSquare)
     -- Pillar 2: Self-dual instantons
-    ∧ (∀ {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+    ∧ (∀ {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C]
+        [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C]
+        [CategoryTheory.BraidedCategory C]
         (fh : FrobeniusHopfData C) (inst : CategoricalInstanton fh),
-        inst.hodge.IsSelfDual inst.curvature)
+        inst.formHodge.IsSelfDual inst.curvature)
     -- Pillar 3: Topological mass decomposition
     ∧ (∀ {M : Type*} (tmd : TopologicalMassDecomposition M),
         tmd.totalMass = tmd.baselineHolonomy +

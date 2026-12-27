@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import QOU.Nuclear.IsospinCasimirTwist
 import QOU.MassTheory.GammaGammaWordSelection
 
@@ -217,8 +218,8 @@ theorem perLetter_twoRow (N t c : ℚ) (hN : N * (N - 1) ≠ 0) (hN1 : N - 1 ≠
     intro h; apply hN; simp [h]
   have hc' : c = (t * (t + 2) + N * (N - 4)) / 4 := by linarith
   subst hc'
-  field_simp
-  ring
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination ((N - 4) / 2 * (N - 1)⁻¹) * mul_inv_cancel₀ hN0
 
 /-- **`T(T+1)` coefficient of a word of writhe `e`**, in powers of `q` per block dimension. -/
 def ttCoeff (N e : ℚ) : ℚ := 2 * e / (N * (N - 1))
@@ -245,7 +246,8 @@ theorem chain_coeff_mul_A (A : ℚ) (hA : 2 ≤ A) :
   unfold ttCoeff
   have hA0 : A ≠ 0 := by intro h; linarith
   have h3 : 3 * A - 1 ≠ 0 := by intro h; linarith
-  field_simp
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination (2 * (A - 1) * 3⁻¹ * (3 * A - 1)⁻¹) * mul_inv_cancel₀ hA0
 
 /-- Non-vacuity at `A = 2` (`²H`, `N = 6`, one bond): coefficient `2/30 = 1/15`. -/
 example : ttCoeff (3 * 2) (2 - 1) = 1 / 15 := by norm_num [ttCoeff]

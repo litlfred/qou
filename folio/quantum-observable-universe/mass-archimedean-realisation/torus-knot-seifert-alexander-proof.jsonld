@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that the Seifert form of $T(2, 2g+1)$ is unimodular and its continuant divides $X^{2n}-1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-seifert-alexander",
+    "papers/quantum-observable-universe/blocks/prop-one-variable-alexander-torus-links"
   ],
   "text": "torus-knot-seifert-alexander-proof.md",
   "provenance": "authored"

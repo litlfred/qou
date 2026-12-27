@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T06:33:08.144745+00:00",
-  "commitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T15:48:26.537972+00:00",
+  "commitSha": "2f00c11b8fcbbe155d75d15ab97810a14b8c5d3b",
   "assertions": [
     {
       "name": "hopf_bond_wplane_annihilated",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 120,
+  "durationMs": 11,
   "computation": "pion-radius-and-cusp-volume-gaps",
   "scriptFile": "pion_radius_and_cusp_volume_gap_probe.py",
-  "scriptHash": "f3b397584ecf",
+  "scriptHash": "b65ec4e4a070",
   "scriptCommitSha": "7a4d7d5fb4129100f778f6537ac8373fb4ab3e26",
   "precisionMetadata": {
     "compute_dps": 85,
@@ -98,12 +98,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

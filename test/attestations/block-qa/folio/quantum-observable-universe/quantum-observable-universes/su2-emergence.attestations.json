@@ -224,6 +224,22 @@
         },
         "reviewed_tree": "6aba06f654fcffdff4cd089b16ed7ad921fd7d09",
         "evidence": "Only change since the last verdict: the unit object is written \\mathbf{1} instead of \\mathbb{1}. Compared the statement with the Lean statement again: su2_emergence_of_rankNaturality has RankNaturality N s 1, g g* = 1 and det g = 1 on a set G, and concludes N = 2 and G inside the special unitary group, as stated; the rest of the block is a remark."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:46:42Z",
+        "reviewed_sha": "f412104be6dd7034a59f3b0301e796bc07e86f8c",
+        "field_hash": {
+          "md": "b0fdbd758a9e",
+          "ts": "47d4afbcebd5",
+          "proof_md": "cb07f2be4ad8"
+        },
+        "result": "pass",
+        "evidence": "Full reading of statement and proof against QOU.su2_emergence_of_chiral. Lean proves N = 2 from fibreRank_eq_two_of_chiral (Noetherian vacuum algebra, volume form, two-strand chirality) and that every matrix of a set G with g g* = 1 and det g = 1 is in the special unitary group, over any commutative ring with an involution. In Lean G is a set of matrices and chirality is a hypothesis; the text says that the theorem is about such a set and that the realisation is assumed. Compiled at 7849b9ed61 (93 modules, no error, no sorry; only propext, Classical.choice and Quot.sound); none of these 93 modules changed up to this commit, which includes a merge of main. Two readings found wrong sentences in the remarks, now corrected: the group of points is not a torus in every chiral universe (over the complex numbers with a^2 = -1 it is O(2)); the text now claims the torus only for delta^2 != 4 over an algebraically closed field, which was checked by hand (the group commutes with E^-1 E^T, which has two different eigenvalues). The remarks are marked as not part of the proved statement."
       }
     ],
     "voice-branch-jargon": [

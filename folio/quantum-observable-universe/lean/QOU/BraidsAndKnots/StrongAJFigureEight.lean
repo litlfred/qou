@@ -223,7 +223,7 @@ theorem strong_aj_figure_eight_of_transfer
 
 /-- Non-vacuity of the restated class: the unit ideal with generator `1`. -/
 example : TransferLemmas (⊤ : Ideal (QuantumTorus A)) (monomial 0 1) where
-  aj_mem := Submodule.mem_top
+  aj_mem := trivial
   division := fun P => ⟨P, 0, by
     show P = P * (1 : QuantumTorus A) + 0
     rw [mul_one, add_zero], Or.inl rfl⟩

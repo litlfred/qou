@@ -53,7 +53,7 @@ but no such interpretation is needed for the algebra.
   `i, j` are group elements, not base directions.
 * §8: the surviving gauge-invariant linear functional of the germ is
   `τ(α(u)) = D log det ρ(u)`, which sees only the abelianisation — i.e. exactly
-  the writhe/framing datum already walled by `no_writhe_only_framing`.
+  the writhe/framing datum already walled by `writhe_only_framing_forces_equal`.
 
 ## What is NOT proved — read before citing
 
@@ -465,7 +465,7 @@ theorem trace_adAct {A : Type*} [AddCommGroup A] (τ : R →+ A)
     Substrate reading: `τ(δq(w)) = q ∂_q log det ρ(w)`, which sees only
     `det ρ` — i.e. the abelianisation of the braid group, i.e. the writhe /
     framing. That is precisely the datum already walled by
-    `no_writhe_only_framing`, so the surviving invariant linear functional of
+    `writhe_only_framing_forces_equal`, so the surviving invariant linear functional of
     the germ carries no new information. -/
 theorem trace_germ_conj {A : Type*} [AddCommGroup A] (τ : R →+ A)
     (hcyc : ∀ x y : R, τ (x * y) = τ (y * x)) {D : R → R} (hD : IsDeriv D)

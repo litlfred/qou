@@ -17,7 +17,7 @@ export default definition({
     "per-nucleon",
     "torus-knot",
   ],
-  lean: { ref: "qou:QOU.Confinement.PerNucleonChannelDecomposition",
+  lean: { ref: "qou:QOU.ParticleInteractions.PerNucleonChannelDecomposition",
     validation: "leanok",
   },
   uses: ["def:typed-crossing-operator", "thm:markov-trace-ring-level"],

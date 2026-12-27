@@ -14,14 +14,14 @@ whose elements `a = σ₁` and `b = σ₂` satisfy the `H₃(q)` relations (`Hec
 The proof is the braid identity `σ₂σ₁σ₂⁻¹ = σ₁⁻¹σ₂σ₁` followed by one cyclic move. It shows that
 `ββ* = σ₁σ₂⁻¹σ₁⁻¹σ₂` is conjugate to `σ₁⁻¹σ₂`, whose closure is an unknot diagram. So the
 self-pairing is `z(z − h)` for every Markov trace, and in particular it is not `1 − h²` at the
-Jones values of `z`. That refutes the 4₁ value claimed in
-`conj:chirality-from-frobenius-self-pairing`, item 2, for the Ocneanu trace.
+Jones values of `z`, for the Ocneanu trace. The self-pairing values under each reading of
+the star are collected in `prop:chirality-self-pairing-values`.
 
 Only the ring axioms, `HeckeH3Rel` and the stated properties of `τ` are used.
 
 -- Ref: [jones1987] V. F. R. Jones, Hecke algebra representations of braid groups and link
 --      polynomials, Ann. Math. 126 (1987) (Ocneanu trace, Markov property)
--- Ref: [leitner2026] conj:chirality-from-frobenius-self-pairing
+-- Ref: [leitner2026] prop:chirality-self-pairing-values
 -/
 
 set_option autoImplicit false

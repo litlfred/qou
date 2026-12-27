@@ -1,9 +1,10 @@
 import { remark } from "../../schema/builders";
 
 /**
- * The Milnor fibres of the torus-knot components embed on Bring's surface by
- * the corpus's own genus criterion, and the component complements carry the
- * same global PSL(2,R) frame as the Bring cone link. Keeps the proved
+ * The Milnor fibres of the torus knots T(2, 2g+1), g <= 3, embed on Bring's
+ * surface by the corpus's own genus criterion, and their complements carry the
+ * same global PSL(2,R) frame as the Bring cone link. The canonical closure is a
+ * connected sum of hyperbolic nucleon links, not of such torus knots. Keeps the proved
  * embeddability (Lean, `decide`) apart from the real-form question that the
  * cone-link Reeb triad raises.
  */
@@ -11,9 +12,9 @@ export default remark({
   interprets: "conj:canonical-closure-torus-chain",
   label: "rem:torus-chain-pages-on-bring",
   title:
-    "The pages of the torus-knot components embed on Bring's surface, and their complements carry the Bring frame",
+    "The pages of the torus knots $T(2, 2g+1)$ embed on Bring's surface, and their complements carry the Bring frame",
   lean: {
-    ref: "qou:BraidKnotOctonion.TorusKnotPages.pages_embed_on_bring",
+    ref: "qou:QOU.Mass.TorusKnotPages.pages_embed_on_bring",
     sorryFree: true,
     validation: "not_checked",
   },

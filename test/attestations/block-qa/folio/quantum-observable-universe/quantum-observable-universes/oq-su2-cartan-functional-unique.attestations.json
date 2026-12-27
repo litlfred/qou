@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-cartan-functional-unique",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/oq-su2-cartan-functional-unique"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "41e3433c5e59",
+          "ts": "7545e1c6b380",
+          "lean": "e2aca66a7f91",
+          "lean_statement": "a2d7d489d54a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d7dbeb6bbe5a1f4b9ffd2dab2ba8752bac7f51e",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against the lean.ref in CompactQuantumMetrics/OqSU2TwistedDerivations.lean (with char_offdiag_zero, exists_nondiag_char_at_one); computations checked by hand. Review fixes applied: field-only consequences marked, u != 1 hypothesis stated in context, Tannaka-Krein reading marked as dictionary, limit claim softened, surreals replaced by hyperreals/R((t))."
+      },
+      {
+        "field_hash": {
+          "md": "c5241c888c96",
+          "ts": "b0bea88bfd55",
+          "lean": "8fa0875f9b17",
+          "lean_statement": "b50cf3529e62"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.AlgebraicSubstrate.OqSU2.twistedDerivation_cartan_unique) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "41e3433c5e59",
+          "ts": "7545e1c6b380",
+          "lean": "e2aca66a7f91",
+          "lean_statement": "a2d7d489d54a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d7dbeb6bbe5a1f4b9ffd2dab2ba8752bac7f51e",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against the lean.ref in CompactQuantumMetrics/OqSU2TwistedDerivations.lean (with char_offdiag_zero, exists_nondiag_char_at_one); computations checked by hand. Review fixes applied: field-only consequences marked, u != 1 hypothesis stated in context, Tannaka-Krein reading marked as dictionary, limit claim softened, surreals replaced by hyperreals/R((t))."
+      }
+    ]
+  }
+}

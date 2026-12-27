@@ -82,7 +82,6 @@ theorem trace_lmul_σ (i : Fin n) :
     LinearMap.trace K _ (Algebra.lmul K (QOU.Hecke.IwahoriHecke K q n) (σ K q n i))
       = (q - 1) * (Finset.univ.filter
           (fun w : Equiv.Perm (Fin (n + 1)) => ¬ w i.castSucc < w i.succ)).card := by
-  classical
   rw [trace_lmul_eq_sum]
   simp only [repr_σ_mul_Tw_diag]
   rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const,
@@ -94,7 +93,6 @@ theorem card_descent_eq_card_ascent (i : Fin n) :
         (fun w : Equiv.Perm (Fin (n + 1)) => ¬ w i.castSucc < w i.succ)).card
       = (Finset.univ.filter
           (fun w : Equiv.Perm (Fin (n + 1)) => w i.castSucc < w i.succ)).card := by
-  classical
   refine Finset.card_nbij' (fun w => w * Equiv.swap i.castSucc i.succ)
     (fun w => w * Equiv.swap i.castSucc i.succ) ?_ ?_ ?_ ?_
   · intro w hw
@@ -113,7 +111,6 @@ theorem two_mul_card_descent (i : Fin n) :
     2 * (Finset.univ.filter
         (fun w : Equiv.Perm (Fin (n + 1)) => ¬ w i.castSucc < w i.succ)).card
       = Nat.factorial (n + 1) := by
-  classical
   have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
     (s := (Finset.univ : Finset (Equiv.Perm (Fin (n + 1)))))
     (p := fun w => w i.castSucc < w i.succ)
@@ -129,7 +126,6 @@ theorem two_mul_trace_lmul_σ (i : Fin n) :
     2 * LinearMap.trace K _
         (Algebra.lmul K (QOU.Hecke.IwahoriHecke K q n) (σ K q n i))
       = (q - 1) * (Nat.factorial (n + 1) : K) := by
-  classical
   rw [trace_lmul_σ, ← two_mul_card_descent n i]
   push_cast
   ring

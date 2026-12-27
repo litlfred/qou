@@ -353,3 +353,16 @@ nuclides it moves are those whose minimum runs into the unconverged large-deform
 properly needs a larger oscillator basis (N_max ≳ 26) and a wider β₄ grid, a multi-hour build; given that
 β₄ does not move the Q median at all here, I do not recommend it. This closes the derived-deformation line
 at reading V.
+
+## Addendum: all nine probes re-run on the current pairing solver, 2026-12-28
+
+`main` replaced the Lipkin–Nogami pairing solver (#19636), which the production baseline uses, after the
+runs above. The nine probes were re-run on the merged tree with the scripts unchanged. The tables above keep
+the original numbers; the witnesses hold the re-run. **No preregistered verdict changes.**
+
+- Production, all 1009 nuclides: Q median 11.983 % → 11.966 %, rms 1.120 → 1.119 MeV.
+- Largest move in a Q median: reading F on all nuclides, 13.155 % → 13.208 %.
+- Largest move in the O→F residual: reading F, +3.74 → +3.70 MeV. Reading D moves from −1.12 to −1.14 MeV
+  and reading H from −0.69 to −0.73 MeV.
+- Binding medians move by at most 0.001 percentage points, and proton-magic residuals by at most 0.003 MeV.
+- Reading V: Q median on all nuclides 12.720 % → 12.721 %. Reading W is still void on its own validity check.

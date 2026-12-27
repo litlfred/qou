@@ -82,6 +82,13 @@ for _p in (
 
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 110
 OUT_DPS = 85
 LAGUERRE_N = 18
@@ -423,7 +430,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         M_Ds = arb(MESON_MASSES_GEV["M_Ds"])
         M_B = arb(MESON_MASSES_GEV["M_B"])
         M_Bs = arb(MESON_MASSES_GEV["M_Bs"])
-        M_Z = arb(MESON_MASSES_GEV["M_Z"])
+        M_Z = arb(_QOU_MZ_STR)
 
         bar_Lam_W9 = track(M_B - mb_p2)
 

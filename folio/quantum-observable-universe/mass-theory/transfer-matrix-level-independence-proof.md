@@ -1,13 +1,21 @@
-All three parts rest on the fact that the categorical transfer matrix is computed from a single element of the Hecke algebra, $\rho(\beta_{\mathfrak{H}})$, through a trace. Part (1) identifies that trace with the product of constituent factors; parts (2) and (3) show that, once the trace is normalised for writhe and strand number, it depends only on the link obtained by closing the braid, so neither the route by which the braid was built nor the representative chosen can change it.
+A Markov trace treats the last generator as a scalar and does not see the order of two factors. The first property computes the trace of an ordered word one generator at a time, and the two together are the algebraic form of the two Markov moves. Markov's theorem then turns invariance under the moves into dependence on the link only.
 
-**(1) Constituent-composite agreement.** Under the generator-monotone hypothesis (or a cyclic rotation of it), [constituent-composite agreement](#lem:tmli-constituent-composite-agreement) gives $\prod \hat{V}_i^{\mathrm{const}} = \mathrm{tr}_M(\rho(\beta_{\mathfrak{H}})) = P_{K_{\mathfrak{H}}}(q)$ as exact elements of the coefficient ring. A cyclic rotation is a conjugation, which does not change the trace, so the rotated case reduces to the monotone one.
+**Part 1.** Let $x = X_0 \cdots X_{k-2}$. It involves only $\sigma_0, \dots, \sigma_{k-2}$, so $\sigma_{k-1}$ is a new generator for it, and the Markov property gives
 
-**(2) Path independence on $\mathcal{S}_p$.** All braiding takes place within the :refterm[exceptional divisor]{#exceptional-divisor} ([vertex operators factor through $\mathcal{S}_p$](#conj:vertex-is-exceptional-divisor), a conjecture, so this step is conditional on it), so a braiding operation is recorded by the braid word it produces. If $T_1$ and $T_2$ give isotopy-equivalent configurations, their words $\beta_1, \beta_2$ have ambient-isotopic closures, and by Markov's theorem they are related by a finite sequence of conjugations and stabilisations. It suffices to check that $\widehat{\mathrm{tr}}_M$ is unchanged by each move, which is [the writhe-normalised Markov invariance](#prop:writhe-normalised-markov-invariance); the three checks are recalled here.
+$$
+  \mathrm{tr}_M\bigl(x\,(a_{k-1}\sigma_{k-1} + b_{k-1})\bigr) = (z\,a_{k-1} + b_{k-1})\,\mathrm{tr}_M(x).
+$$
 
-- Conjugation leaves $\mathrm{tr}_M$ unchanged ([Jones--Markov trace](#thm:markov-trace-ring-level)), and it changes neither $N$ nor the exponent sum $e$, so the normalising factor is unchanged too.
-- A positive stabilisation $\beta \mapsto \beta\sigma_N$ multiplies $\mathrm{tr}_M$ by $z$ and raises both $N$ and $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{-1/2} = z^{-1}$.
-- A negative stabilisation $\beta \mapsto \beta\sigma_N^{-1}$ multiplies $\mathrm{tr}_M$ by $z_-$, raises $N$ by one and lowers $e$ by one, which multiplies the normalising factor by $(z z_-)^{-1/2}(z/z_-)^{1/2} = z_-^{-1}$.
+Repeating this for $k - 1, k - 2, \dots, 0$ and using $\mathrm{tr}_M(1) = 1$ gives the product. A cyclic rotation of the word has the form $vu$, where $uv$ is the word itself, and $\mathrm{tr}_M(vu) = \mathrm{tr}_M(uv)$.
 
-In each case the two changes cancel, so $\widehat{\mathrm{tr}}_M(\rho(\beta_1)) = \widehat{\mathrm{tr}}_M(\rho(\beta_2))$ and $\widehat{\mathcal{T}}(T_1) = \widehat{\mathcal{T}}(T_2)$. In particular the sequence of crossing changes inside $\mathcal{S}_p$ enters only through the isotopy class of the final configuration; the blow-down $\pi \colon \mathcal{S}_p \to p$ keeps that class and nothing else.
+**Part 2.** Since $\rho$ respects products, $\rho(\gamma\beta\gamma^{-1}) = \rho(\gamma)\rho(\beta)\rho(\gamma)^{-1}$, and $\mathrm{tr}_M(uv) = \mathrm{tr}_M(vu)$ removes $\rho(\gamma)$.
 
-**(3) Well-definedness.** Independence from the braid representative is the computation in part (2), applied to any two braids with isotopic closures. Independence from the order in which the crossings of a fixed word are evaluated holds because $\rho$ is a homomorphism into an associative algebra: $\rho(\beta_{\mathfrak{H}})$ is the product of the generator images in the order of the word, whatever bracketing is used to compute it, and the trace is a function of that one element. The [Markov trace product](#thm:markov-trace-product) is one such evaluation order. Two different words for the same configuration are again covered by part (2).
+**Part 3.** First, $\widehat{\mathrm{tr}}_M$ is unchanged by each Markov move.
+
+- *Conjugation* changes neither $N$ nor $e$, and by part 2 it does not change the trace.
+- *Positive stabilisation* $\beta \mapsto \beta\sigma_{N-1}$, from $B_N$ to $B_{N+1}$, multiplies the trace by $z = s^2$. It raises $N$ and $e$ by one, so $N - 1 + e$ grows by $2$ and $N - 1 - e$ stays the same. The normalising factor changes by $s^{-2}$, which cancels $z$.
+- *Negative stabilisation* $\beta \mapsto \beta\sigma_{N-1}^{-1}$ multiplies the trace by $z_- = t^2$. It raises $N$ by one and lowers $e$ by one, so $N - 1 + e$ stays the same and $N - 1 - e$ grows by $2$. The normalising factor changes by $t^{-2}$, which cancels $z_-$.
+
+This is why the exponents $N - 1 \pm e$ are used: each of them records one of the two stabilisations and ignores the other. For the Hecke tower the same computation is [the writhe-normalised Markov invariance](#prop:writhe-normalised-markov-invariance).
+
+Now let two braids have closures of the same link type. By [Markov's theorem](#prop:markov-theorem) a finite sequence of these moves and their inverses leads from one to the other, so their normalised traces are equal. By [Alexander's theorem](#prop:alexander-theorem) every link type is the closure of some braid. So $F(\hat\beta) = \widehat{\mathrm{tr}}_M(\beta)$ defines $F$ on every link type, the value does not depend on the braid chosen, and no other function has these values. $\square$

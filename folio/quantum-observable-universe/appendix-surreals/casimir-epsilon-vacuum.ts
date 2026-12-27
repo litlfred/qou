@@ -5,14 +5,14 @@ export default conjecture({
   title:
     "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient",
   lean: {
-    ref: "qou:QOU.Observations.CasimirEpsilonVacuum",
+    ref: "qou:QOU.AppendixSurreals.CasimirEpsilonVacuum",
     validation: "stub",
   },
   uses: [
     "conj:vacuum-epsilon",
     "conj:archimedean-stpart",
     "def:standard-part-functor",
-    "conj:hoefsmit-scattering-pipeline",
+    "rem:hoefsmit-scattering-pipeline",
     "def:quantum-planck-constant",
     "conj:root-of-unity-truncation",
     "prop:discrete-quantum-pressure",

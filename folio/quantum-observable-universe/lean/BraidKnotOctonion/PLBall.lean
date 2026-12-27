@@ -93,7 +93,7 @@ theorem simplexBoundarySet_subset (τ : Finset E) :
   iUnion₂_subset fun _ hs => convexHull_mono (Finset.coe_subset.mpr hs.2.subset)
 
 /-- Coordinates over `τ` of a point of the hull of `s ⊆ τ`, vanishing off `s`. -/
-theorem exists_coords [DecidableEq E] {τ s : Finset E} (hs : s ⊆ τ) {x : E}
+theorem exists_coords_on [DecidableEq E] {τ s : Finset E} (hs : s ⊆ τ) {x : E}
     (hx : x ∈ convexHull 𝕜 (s : Set E)) :
     ∃ α : E → 𝕜, (∀ v ∈ τ, 0 ≤ α v) ∧ (∀ v ∈ τ, v ∉ s → α v = 0) ∧ ∑ v ∈ τ, α v = 1 ∧
       x = ∑ v ∈ τ, α v • v := by
@@ -128,8 +128,8 @@ theorem notMem_boundary_aux [DecidableEq E] (hτ : AffineIndependent 𝕜 ((↑)
   obtain ⟨s, ⟨hsne, hsτ⟩, hxs⟩ := mem_iUnion₂.mp hx
   obtain ⟨w, hwτ, hws⟩ := Finset.exists_of_ssubset hsτ
   have hne : τ.Nonempty := hsne.mono hsτ.subset
-  obtain ⟨α, -, hα0, hα1, hαx⟩ := exists_coords hsτ.subset hxs
-  obtain ⟨μ, hμ0, -, hμ1, hμy⟩ := exists_coords (subset_refl τ) hy
+  obtain ⟨α, -, hα0, hα1, hαx⟩ := exists_coords_on hsτ.subset hxs
+  obtain ⟨μ, hμ0, -, hμ1, hμy⟩ := exists_coords_on (subset_refl τ) hy
   set c : 𝕜 := ((τ.card : 𝕜))⁻¹ with hc
   have hcpos : 0 < c := inv_pos.mpr (Nat.cast_pos.mpr hne.card_pos)
   have hβ1 : ∑ v ∈ τ, ((1 - t) * c + t * μ v) = 1 := by
@@ -179,7 +179,7 @@ theorem pointCone_bary_simplexBoundarySet [DecidableEq E]
   by_cases hzb : z = bary 𝕜 τ
   · exact Or.inl hzb
   right
-  obtain ⟨μ, hμ0, -, hμ1, hμz⟩ := exists_coords (subset_refl τ) hz
+  obtain ⟨μ, hμ0, -, hμ1, hμz⟩ := exists_coords_on (subset_refl τ) hz
   set c : 𝕜 := ((τ.card : 𝕜))⁻¹ with hc
   have hm : (0 : 𝕜) < τ.card := Nat.cast_pos.mpr hne.card_pos
   obtain ⟨w0, hw0τ, hw0⟩ := τ.exists_min_image μ hne

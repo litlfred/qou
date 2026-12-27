@@ -57,7 +57,12 @@ theorem X_Y_brackets {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
       Y t = t ^ 16 * (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 := by
   intro q
   have hq : q ≠ 0 := pow_ne_zero 3 ht
-  refine ⟨?_, ?_⟩ <;> (simp only [X, Y, q]; field_simp; ring)
+  have e : t ^ 3 * (t ^ 3)⁻¹ = 1 := mul_inv_cancel₀ hq
+  refine ⟨?_, ?_⟩ <;> simp only [X, Y, q]
+  · linear_combination (-t ^ 6 * (t ^ 18 + t ^ 12 * (t ^ 3)⁻¹ ^ 2 + 2 * t ^ 12 + t ^ 9 * (t ^ 3)⁻¹ ^ 3
+      + 2 * t ^ 9 * (t ^ 3)⁻¹ + t ^ 6 * (t ^ 3)⁻¹ ^ 2 + 2 * t ^ 6 + t ^ 3 * (t ^ 3)⁻¹ + 1)) * e
+  · linear_combination (-t ^ 4 * (t ^ 3 * (t ^ 3)⁻¹ + 1) * (2 * t ^ 12 + t ^ 6 * (t ^ 3)⁻¹ ^ 2
+      + 2 * t ^ 6 + 1)) * e
 
 /-- **The meson's colour excess factors.** -/
 theorem meson_colour_excess {R : Type*} [CommRing R] (t : R) :
@@ -102,12 +107,12 @@ theorem meson_colour_excess_double_zero {R : Type*} [CommRing R] (t : R) :
 `(−q⁻¹)³ (−q)³ = 1`: three positive and three negative letters. -/
 theorem borromean_singlet_factor {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
     (-q⁻¹) ^ 3 * (-q) ^ 3 = 1 := by
-  field_simp
+  linear_combination ((q * q⁻¹) ^ 2 + q * q⁻¹ + 1) * mul_inv_cancel₀ hq
 
 /-- On `Λ³W` a word with `n₊` positive and `n₋` negative letters acts by
 `(−q⁻¹)^{n₊} (−q)^{n₋}`, which is `1` whenever the writhe `n₊ − n₋` is `0`. -/
 theorem singlet_factor_writhe_zero {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
     (-q⁻¹) ^ n * (-q) ^ n = 1 := by
-  rw [← mul_pow]; field_simp; simp
+  rw [← mul_pow, neg_mul_neg, inv_mul_cancel₀ hq, one_pow]
 
 end QOU.StandardModel.ColourContentMesonProbe

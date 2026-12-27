@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-26T08:11:25.582361Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Lean content agrees in substance: UqSl3DrinfeldU.lean braid0_comm_dK1..dF2 (117-138), braid0_hecke (143), braid_hecke_eigen (276: (R - t^2)(R + ti^4) = 0), braid0_braid_relation (188), qdim_is_q3 (213), ribbon_twist (297, t*ti=1, q=t^3). Failures: (a) the proof block (uqsl3-colour-ribbon-twist-proof.md) is a list of Lean names with one sentence of mechanism, failing req-narrative-proof-exposition: it never says why R0 has minimal polynomial (x-q)(x+q^-1) (q on e_aa, the 2x2 block on {e_ab, e_ba}) or how the K_2rho-weighted partial trace of R0 sums to q^3; (b) the .md claims 'the quantum Serre relations' but UqSl3FundamentalGenerators.lean:83-91 proves only E1^2E2 - [2]E1E2E1 + E2E1^2 = 0 and the F analogue; the (i,j) = (2,1) relations are absent; (c) lean.ref ribbon_twist carries a supplied PartialTrace T as hypothesis; the unconditional form is UqSl3ConcreteInstance.concrete_ribbon_twist:70."
+      },
+      {
+        "field_hash": {
+          "md": "18d661e029a2",
+          "ts": "ef26ddf1868f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:57:23.567930Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "UqSl3ConcreteInstance.lean:91 colour_ribbon_twist states all five parts on End(R^3) with only t*ti=1: all generator relations incl. (2,1) Serre and K_i F_j, K1K2; R0 commutes with the six coproducts; Hecke and braid relations; K_2rho and [3]_q; concrete ptr2 twist = t^8. Compiled, axioms propext/Classical.choice/Quot.sound. Proof checked by hand (weight ratios, 2x2 block char poly, partial-trace entries q^3) and is explanatory. r4 fail resolved."
       }
     ]
   }

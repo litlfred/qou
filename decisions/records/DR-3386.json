@@ -1,0 +1,106 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3386",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The Lean proofs of McSpirit–Rolen's Theorem 1.5 and Corollary 1.6 are opened and merged when the checks pass.",
+  "decides": "Open and merge McSpirit–Rolen's Theorem 1.5 and Corollary 1.6?",
+  "statement": "A pull request with the Lean proofs of McSpirit–Rolen's Theorem 1.5 and Corollary 1.6 is opened, and merged when its checks pass. The Lean definition of a Maass waveform now asks for a nonzero coefficient with n ≠ 0, as the source does. No paper text and no computed value changes.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it, merge when checks pass",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Keep it saved",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2287",
+      "quote": "Open it, merge when checks pass"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPHupM9FWrasvz2Fg9xsso8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mr15"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ub28"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dewl"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The Lean proofs of McSpirit–Rolen's Theorem 1.5 and Corollary 1.6 are opened and merged when the checks pass.",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2287",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

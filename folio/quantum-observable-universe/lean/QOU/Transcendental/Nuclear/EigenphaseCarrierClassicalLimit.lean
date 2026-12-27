@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import QOU.Core.EigenphaseCarrierClassicalLimit
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -61,10 +62,8 @@ Archimedean step: T3 `carrier_trace_at_classical_point`. The remaining 3 stateme
 
 namespace QOU.QBeta
 
-/-- With `tr M = 2` and `det M = 1` the characteristic polynomial is `(x−1)²`,
-so both eigenvalues are `1` and `M` is **unipotent**. -/
-theorem charpoly_of_trace_two_det_one (x : ℝ) :
-    x ^ 2 - 2 * x + 1 = (x - 1) ^ 2 := by ring
+/-! `charpoly_of_trace_two_det_one` (`x² − 2x + 1 = (x − 1)²`, any commutative ring) is in
+`QOU.Core.EigenphaseCarrierClassicalLimit`. -/
 
 /-- The carrier's trace at the classical point. `α(1) = 0` because `α`'s `t¹`
 coefficient is `z(1) − 1 = −1/2` in both conventions, so `tr M(1) = 2 cos 0`. -/

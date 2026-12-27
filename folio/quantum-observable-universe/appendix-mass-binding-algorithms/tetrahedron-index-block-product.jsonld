@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-block-product",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tetrahedron-index-block-product",
+  "kind": "proposition",
+  "title": "The tetrahedron index is the product of two infinite products",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-triality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-tetrahedron-index-block-product"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2013",
+    "references/andrews1976"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "q-series",
+    "q-pochhammer",
+    "stokes"
+  ],
+  "leanRef": "qou:QOU.QBeta.TetBlockFactorisation.tet_block",
+  "text": "tetrahedron-index-block-product.md",
+  "provenance": "authored"
+}

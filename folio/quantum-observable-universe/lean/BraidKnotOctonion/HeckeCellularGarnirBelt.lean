@@ -37,7 +37,7 @@ namespace QOU.BraidKnot.HeckeCellularGarnirBelt
 
 open Equiv Finset
 open QOU.BraidKnot.TableauPerm QOU.BraidKnot.GarnirTableau QOU.BraidKnot.IntervalRotate
-open QOU.BraidKnot.SpechtDominanceCore (domRel domCount)
+open QOU.BraidKnot.SpechtDominanceCore (domRel domCount domCount_marginal)
 
 /-! ## 1. Counting on an interval of `Fin N` -/
 
@@ -263,5 +263,125 @@ theorem domRel_garnirTab_of_belt (h : (i + 1, j) ∈ μ) (t : Specht.Tableau μ)
   · intro l hl
     exact rowPattern_garnirTab_mem h hl
   · simpa [InBelt] using hcnt
+
+/-! ### The converse: every tableau that dominates `g_{ij}` -/
+
+/-- No tableau has more labels `< m` in the rows `≤ r` than `t^λ`. -/
+theorem domCount_le_refTab (t : Specht.Tableau μ) (r m : ℕ) :
+    domCount (Specht.rowPattern t) r m ≤ domCount (Specht.rowPattern (refTab μ)) r m := by
+  have hall : (univ.filter fun l => Specht.rowPattern t l ≤ r).card
+      = (univ.filter fun l => Specht.rowPattern (refTab μ) l ≤ r).card :=
+    card_equiv (t.trans (refTab μ).symm) fun l => by simp [Specht.rowPattern]
+  unfold domCount
+  by_cases hm : m ≤ QOU.BraidKnot.rowPrefix μ (r + 1)
+  · refine card_le_card fun l hl => ?_
+    rw [mem_filter] at hl ⊢
+    exact ⟨hl.1, hl.2.1, (QOU.BraidKnot.DominanceIsBruhat.rowPattern_refTab_le_iff r l).2 (by omega)⟩
+  · calc _ ≤ (univ.filter fun l => Specht.rowPattern t l ≤ r).card :=
+          card_le_card fun l hl => by rw [mem_filter] at hl ⊢; exact ⟨hl.1, hl.2.2⟩
+      _ = _ := hall
+      _ ≤ _ := card_le_card fun l hl => by
+          rw [mem_filter] at hl ⊢
+          exact ⟨hl.1, by have := (QOU.BraidKnot.DominanceIsBruhat.rowPattern_refTab_le_iff r l).1 hl.2; omega, hl.2⟩
+
+/-- The labels `< m` in the rows `≤ r`, split at the start of the belt. -/
+theorem domCount_add (f : Fin (Specht.nOf μ) → ℕ) (r : ℕ) {a b : ℕ} (hab : a ≤ b) :
+    domCount f r b = domCount f r a + (univ.filter fun l : Fin (Specht.nOf μ) => (a ≤ (l : ℕ) ∧ (l : ℕ) < b) ∧ f l ≤ r).card := by
+  unfold domCount
+  rw [← card_union_of_disjoint]
+  · congr 1; ext l; simp only [mem_filter, mem_univ, true_and, mem_union]; omega
+  · refine disjoint_left.2 fun l h1 h2 => ?_
+    simp only [mem_filter, mem_univ, true_and] at h1 h2; omega
+
+/-- **A tableau that dominates `g_{ij}` agrees with `t^λ` off the belt**, and has the same number of belt labels in the rows `≤ r`. -/
+theorem belt_of_domRel (h : (i + 1, j) ∈ μ) {t : Specht.Tableau μ}
+    (ht : domRel (Specht.Tabloid.mk (garnirTab i j h)) (Specht.Tabloid.mk t)) :
+    (∀ l, ¬ InBelt i j l → Specht.rowPattern t l = Specht.rowPattern (refTab μ) l) ∧
+      ∀ r, (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern t l ≤ r).card =
+        (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern (refTab μ) l ≤ r).card := by
+  set a := QOU.BraidKnot.rowPrefix μ i + j with ha
+  set b := a + (μ.rowLen i + 1) with hb
+  have hG : ∀ l, ¬ InBelt i j l → Specht.rowPattern (garnirTab i j h) l = Specht.rowPattern (refTab μ) l :=
+    fun l hl => rowPattern_garnirTab_not_mem h hl
+  have hbelt : ∀ l : Fin (Specht.nOf μ), InBelt i j l ↔ a ≤ (l : ℕ) ∧ (l : ℕ) < b := fun l => Iff.rfl
+  -- before the belt
+  have h1 : ∀ r m, m ≤ a → domCount (Specht.rowPattern (garnirTab i j h)) r m = domCount (Specht.rowPattern (refTab μ)) r m := fun r m hm => by
+    unfold domCount
+    congr 1; ext l
+    simp only [mem_filter, mem_univ, true_and]
+    refine and_congr_right fun hl => ?_
+    rw [hG l fun h => by have := (hbelt l).1 h; omega]
+  -- after the belt
+  have h2 : ∀ r m, b ≤ m → domCount (Specht.rowPattern (garnirTab i j h)) r m = domCount (Specht.rowPattern (refTab μ)) r m := fun r m hm => by
+    have e1 := domCount_add (Specht.rowPattern (garnirTab i j h)) r (Nat.le_add_right m (Specht.nOf μ))
+    have e2 := domCount_add (Specht.rowPattern (refTab μ)) r (Nat.le_add_right m (Specht.nOf μ))
+    have e3 : (univ.filter fun l : Fin (Specht.nOf μ) => (m ≤ (l : ℕ) ∧ (l : ℕ) < m + Specht.nOf μ) ∧ Specht.rowPattern (garnirTab i j h) l ≤ r) =
+        univ.filter fun l : Fin (Specht.nOf μ) => (m ≤ (l : ℕ) ∧ (l : ℕ) < m + Specht.nOf μ) ∧ Specht.rowPattern (refTab μ) l ≤ r := by
+      ext l
+      simp only [mem_filter, mem_univ, true_and]
+      refine and_congr_right fun hl => ?_
+      rw [hG l fun h => by have := (hbelt l).1 h; omega]
+    have e4 : domCount (Specht.rowPattern (garnirTab i j h)) r (m + Specht.nOf μ) = domCount (Specht.rowPattern (refTab μ)) r (m + Specht.nOf μ) := by
+      unfold domCount
+      refine card_equiv ((garnirTab i j h).trans (refTab μ).symm) fun l => ?_
+      simp only [mem_filter, mem_univ, true_and, Specht.rowPattern, Equiv.trans_apply, Equiv.apply_symm_apply]
+      omega
+    rw [e3] at e1
+    omega
+  have hT : ∀ r m, m ≤ a ∨ b ≤ m → domCount (Specht.rowPattern t) r m = domCount (Specht.rowPattern (refTab μ)) r m := fun r m hm =>
+    le_antisymm (domCount_le_refTab t r m) ((hm.elim (h1 r m) (h2 r m)).symm.le.trans (ht r m))
+  constructor
+  · intro l hl
+    have hiff : ∀ r, Specht.rowPattern t l ≤ r ↔ Specht.rowPattern (refTab μ) l ≤ r := fun r => by
+      have hl' : ¬ (a ≤ (l : ℕ) ∧ (l : ℕ) < b) := hl
+      have e1 := domCount_marginal (Specht.rowPattern t) r l
+      have e2 := domCount_marginal (Specht.rowPattern (refTab μ)) r l
+      rw [hT r _ (by omega), hT r _ (by omega), e2] at e1
+      split_ifs at e1 <;> omega
+    exact le_antisymm ((hiff _).2 le_rfl) ((hiff _).1 le_rfl)
+  · intro r
+    have e1 := domCount_add (Specht.rowPattern t) r (Nat.le_add_right a (μ.rowLen i + 1))
+    have e2 := domCount_add (Specht.rowPattern (refTab μ)) r (Nat.le_add_right a (μ.rowLen i + 1))
+    rw [hT r _ (Or.inl le_rfl), hT r _ (Or.inr le_rfl), e2] at e1
+    exact (Nat.add_left_cancel e1).symm
+
+/-- The rows of a tableau that dominates `g_{ij}` are the rows of `t^λ`, moved by a permutation of the belt. -/
+theorem exists_perm_of_domRel (h : (i + 1, j) ∈ μ) {t : Specht.Tableau μ}
+    (ht : domRel (Specht.Tabloid.mk (garnirTab i j h)) (Specht.Tabloid.mk t)) :
+    ∃ σ : Perm (Fin (Specht.nOf μ)), (∀ l, InBelt i j (σ l) ↔ InBelt i j l) ∧
+      ∀ l, Specht.rowPattern (refTab μ) (σ l) = Specht.rowPattern t l := by
+  obtain ⟨h1, h2⟩ := belt_of_domRel h ht
+  have h3 : ∀ r, (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern t l = r).card =
+      (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern (refTab μ) l = r).card := fun r => by
+    have key : ∀ f : Fin (Specht.nOf μ) → ℕ, (univ.filter fun l => InBelt i j l ∧ f l ≤ r).card =
+        (univ.filter fun l => InBelt i j l ∧ f l < r).card + (univ.filter fun l => InBelt i j l ∧ f l = r).card := fun f => by
+      rw [← card_union_of_disjoint]
+      · congr 1; ext l; simp only [mem_filter, mem_univ, true_and, mem_union, ← and_or_left, le_iff_lt_or_eq]
+      · refine disjoint_left.2 fun l h1 h2 => ?_
+        simp only [mem_filter, mem_univ, true_and] at h1 h2; omega
+    have e : (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern t l < r).card =
+        (univ.filter fun l : Fin (Specht.nOf μ) => InBelt i j l ∧ Specht.rowPattern (refTab μ) l < r).card := by
+      cases r with
+      | zero => simp
+      | succ r => simpa only [Nat.lt_succ_iff] using h2 r
+    have e1 := key (Specht.rowPattern t)
+    have e2 := key (Specht.rowPattern (refTab μ))
+    rw [h2 r, e2, e] at e1
+    exact (Nat.add_left_cancel e1).symm
+  let F : (Fin (Specht.nOf μ) → ℕ) → Fin (Specht.nOf μ) → Bool × ℕ := fun f l => (decide (InBelt i j l), f l)
+  have hc : ∀ c : Bool × ℕ, Fintype.card {l // F (Specht.rowPattern t) l = c} = Fintype.card {l // F (Specht.rowPattern (refTab μ)) l = c} := by
+    rintro ⟨b, r⟩
+    rw [Fintype.card_subtype, Fintype.card_subtype]
+    cases b with
+    | true => simpa only [F, Prod.mk.injEq, decide_eq_true_eq] using h3 r
+    | false =>
+      congr 1; ext l
+      simp only [F, Prod.mk.injEq, decide_eq_false_iff_not, mem_filter, mem_univ, true_and]
+      exact and_congr_right fun hl => by rw [h1 l hl]
+  let σ : Perm (Fin (Specht.nOf μ)) := Equiv.ofFiberEquiv fun c => Fintype.equivOfCardEq (hc c)
+  have hσ : ∀ l, F (Specht.rowPattern (refTab μ)) (σ l) = F (Specht.rowPattern t) l := fun l => Equiv.ofFiberEquiv_map _ l
+  refine ⟨σ, fun l => ?_, fun l => congrArg Prod.snd (hσ l)⟩
+  have := congrArg Prod.fst (hσ l)
+  simpa only [F, decide_eq_decide] using this
 
 end QOU.BraidKnot.HeckeCellularGarnirBelt

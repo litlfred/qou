@@ -10,7 +10,7 @@ zero float64, zero math-module usage, zero global-precision mutation, zero fitte
     n=1 -> xi_1 = pi, omega_1^0 = pi to < 10^-95), certifying xi_1^(3), omega_3^0, xi_1^(3/2),
     and omega_{3/2}^0 to > 85 decimal digits,
   - Pillar 2 (Zero-Fit Chandrasekhar Mass Limit & Non-Relativistic Mass-Radius Law): exact
-    M_Ch(Y_e) = (omega_3^0 sqrt(3 pi) / 2) (M_Pl^3 / m_u^2) Y_e^2 at QOU `#18974` G_N & M_Pl
+    M_Ch(Y_e) = (omega_3^0 sqrt(3 pi) / 2) (M_Pl^3 / m_u^2) Y_e^2 at CODATA 2022 G_N & M_Pl (`#18974` witness)
     for C/O white dwarfs (Y_e = 1/2 -> 1.456 M_sun, or 1.435 M_sun using m_p) and 56Fe cores
     (Y_e = 26/56 -> 1.256 M_sun, exact 169/196 ratio), micro-macro nucleon count ~ 1.74e57,
     and n = 3/2 non-relativistic white-dwarf mass-radius cube law R^3 M = const,
@@ -506,7 +506,7 @@ def main() -> None:
         ),
         expected="1",
         tolerance="0",
-        source="Zero-fit Chandrasekhar limit M_Ch(C/O, Y_e=1/2) at QOU G_N, M_Pl",
+        source="Zero-fit Chandrasekhar limit M_Ch(C/O, Y_e=1/2) at CODATA 2022 G_N, M_Pl",
     )
     wb.add_assertion(
         name="chandrasekhar_Fe_to_CO_exact_169_over_196_ratio",

@@ -26,7 +26,8 @@ theorem Near.inv_value {f : F} {c : k} (hc : c ≠ 0) (hf : Near ν 1 (f - algeb
   have hc' : algebraMap k F c ≠ 0 := (_root_.map_ne_zero _).2 hc
   have e : f⁻¹ - algebraMap k F c⁻¹ =
       algebraMap k F (-c⁻¹) * (f⁻¹ * (f - algebraMap k F c)) := by
-    rw [map_neg, map_inv₀]; field_simp; ring
+    rw [map_neg, map_inv₀]
+    linear_combination (algebraMap k F c)⁻¹ * mul_inv_cancel₀ h0 - f⁻¹ * mul_inv_cancel₀ hc'
   rw [e]
   exact Near.mul_left h (Near.const h hk _)
     (Near.mul_left h (.inr (by rw [h.inv h0, h1, neg_zero])) hf)
@@ -116,8 +117,9 @@ theorem HasPoint.unique {z : Fin 5 → F} {P Q : Fin 5 → k} (hP : HasPoint ν 
   refine ⟨Q i * (P i)⁻¹, mul_ne_zero hQi (inv_ne_zero hi), fun j => ?_⟩
   have := hcross i j
   have hi' : P i ≠ 0 := hi
-  field_simp
-  linear_combination this
+  first
+    | linear_combination (P i)⁻¹ * this - Q j * mul_inv_cancel₀ hi'
+    | linear_combination -(P i)⁻¹ * this + Q j * mul_inv_cancel₀ hi'
 
 include h in
 /-- A scalar multiple of the point is the same point. -/
@@ -129,7 +131,7 @@ theorem HasPoint.smul {z : Fin 5 → F} {P Q : Fin 5 → k} (hP : HasPoint ν z 
   refine ⟨y / algebraMap k F c, div_ne_zero hy hc', fun i => ?_⟩
   have e : z i / (y / algebraMap k F c) - algebraMap k F (Q i) =
       algebraMap k F c * (z i / y - algebraMap k F (P i)) := by
-    rw [hQ, map_mul]; field_simp
+    rw [hQ, map_mul]; simp only [div_eq_mul_inv, mul_inv, inv_inv]; ring
   rw [e]
   exact Near.mul_left h (Near.const h hk c) (hyP i)
 
@@ -181,14 +183,16 @@ theorem values_of_hasPoint (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0) (h5 : (
   have hval' : ∀ j, Near ν 1 (eig x t j - algebraMap k F (eig c b j)) := fun j => by
     have := Near.mul_value h hk (hval j) hinv
     rwa [mul_assoc, mul_inv_cancel₀ (div_ne_zero hl hy), mul_one,
-      show d * eig c b j * d⁻¹ = eig c b j by field_simp] at this
+      show d * eig c b j * d⁻¹ = eig c b j by rw [mul_right_comm, mul_inv_cancel₀ hd, one_mul]] at this
   have ht : Near ν 1 (t - algebraMap k F b) := hval' 1
   refine ⟨?_, ht⟩
   have hti := Near.inv_value h hk hb ht
   have h2 : Near ν 1 (x * t ^ 2 - algebraMap k F (c * b ^ 2)) := hval' 2
   have := Near.mul_value h hk (Near.mul_value h hk h2 hti) hti
-  rwa [show x * t ^ 2 * t⁻¹ * t⁻¹ = x by field_simp,
-    show c * b ^ 2 * b⁻¹ * b⁻¹ = c by field_simp] at this
+  rwa [show x * t ^ 2 * t⁻¹ * t⁻¹ = x by
+      linear_combination x * (t * t⁻¹ + 1) * mul_inv_cancel₀ ht0,
+    show c * b ^ 2 * b⁻¹ * b⁻¹ = c by
+      linear_combination c * (b * b⁻¹ + 1) * mul_inv_cancel₀ hb] at this
 
 end places
 

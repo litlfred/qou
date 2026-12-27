@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-euclidean-cole-hopf-viscosity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:euclidean-cole-hopf-viscosity",
+  "kind": "proposition",
+  "title": "With the Euclidean sign, a quantum pressure is a viscosity",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-madelung-fluid",
+    "papers/quantum-observable-universe/blocks/rem-q-navier-stokes-viscosity"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-euclidean-cole-hopf-viscosity"
+  ],
+  "cites": [
+    "references/garbaczewski-kondrat-olkiewicz1997"
+  ],
+  "tags": [
+    "cole-hopf",
+    "burgers",
+    "quantum-pressure",
+    "viscosity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung",
+  "text": "euclidean-cole-hopf-viscosity.md",
+  "provenance": "authored"
+}

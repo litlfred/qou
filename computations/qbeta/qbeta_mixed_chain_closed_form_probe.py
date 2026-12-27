@@ -119,8 +119,12 @@ Z_MARKOV = Q0**3 / (Q0**2 + 1)                     # convention D
 # parameters"). Whether these should move to the canonical values, or the atom
 # witnesses should be read in the grouped frame instead, is a call for whoever
 # owns that derivation. Flagged rather than changed.
-T_P = mp.mpf("1.1457596924573008697")
-T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text(encoding="utf-8"))["rows"][7]["value_a"])
+T_P = mp.mpf({c["name"]: c["measured"] for c in json.loads((HERE / "qbeta-bond-factors-derived.witness.json").read_text(encoding="utf-8"))["data"]["constants"]}["t_p"])  # read from the bond-factors witness, not retyped
+# t_n is read by label from the same witness as t_p, so both carry one normalisation.
+# It was read by position (row 7) from cross-check-trM-wenzl-lr-1ppb, which since its
+# 2026-12-20 re-run holds the current peel trace (0.4751), not this frame's 0.9877.
+_BOND = {c["name"]: c["measured"] for c in json.loads((HERE / "qbeta-bond-factors-derived.witness.json").read_text(encoding="utf-8"))["data"]["constants"]}
+T_N = mp.mpf(_BOND["t_n"])
 R_HOMOG = mp.mpf(str(json.loads((HERE / "qbeta-chain-closed-form.witness.json").read_text(encoding="utf-8"))["parameters"]["r_at_q0"]))  # derived symbolically earlier
 
 PURE_P = {2: "0.804315578262543954", 3: "0.56462411245097933",

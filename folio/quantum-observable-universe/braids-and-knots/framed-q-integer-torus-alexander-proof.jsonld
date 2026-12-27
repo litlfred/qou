@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-framed-q-integer-torus-alexander",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:framed-q-integer-torus-alexander",
+  "kind": "proof",
+  "title": "Proof: differences of framed $q$-integers and torus-knot Alexander polynomials",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-framed-q-integer-torus-alexander"
+  ],
+  "text": "framed-q-integer-torus-alexander-proof.md",
+  "provenance": "authored"
+}

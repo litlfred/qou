@@ -1,0 +1,65 @@
+{
+ "R_obs": "-2.49748",
+ "sigma_R_obs": "0.0660871",
+ "g_v": "-0.987230",
+ "g_s": "2.46559",
+ "classes": {
+  "b_pair": {
+   "v_k": "4.48858",
+   "s_k": "-4.68511",
+   "R_k": "-1.04378",
+   "sigma_R_k": "0.0476708",
+   "z": "17.8398",
+   "x_k_required": "0.219942",
+   "x_k_surface_implied": "0.526261"
+  },
+  "b_like": {
+   "v_k": "1.76872",
+   "s_k": "-1.84616",
+   "R_k": "-1.04378",
+   "sigma_R_k": "0.0476708",
+   "z": "17.8398",
+   "x_k_required": "0.558160",
+   "x_k_surface_implied": "1.33552"
+  },
+  "w_face": {
+   "v_k": "5.32601",
+   "s_k": "-4.37508",
+   "R_k": "-0.821454",
+   "sigma_R_k": "0.0985290",
+   "z": "14.1270",
+   "x_k_required": "0.185360",
+   "x_k_surface_implied": "0.563554"
+  },
+  "w_tet": {
+   "v_k": "1.57743",
+   "s_k": "-1.90632",
+   "R_k": "-1.20850",
+   "sigma_R_k": "0.186439",
+   "z": "6.51645",
+   "x_k_required": "0.625847",
+   "x_k_surface_implied": "1.29338"
+  },
+  "w_hinge": {
+   "v_k": "0.484072",
+   "s_k": "-1.08969",
+   "R_k": "-2.25109",
+   "sigma_R_k": "0.135002",
+   "z": "1.63921",
+   "x_k_required": "2.03943",
+   "x_k_surface_implied": "2.26265"
+  },
+  "oct": {
+   "v_k": "1.11523",
+   "s_k": "-2.02423",
+   "R_k": "-1.81508",
+   "sigma_R_k": "0.223853",
+   "z": "2.92369",
+   "x_k_required": "0.885224",
+   "x_k_surface_implied": "1.21804"
+  }
+ },
+ "B1a_pass": false,
+ "B1d_note": "absolute weights not in witness; per-unit-scale volume/surface parts are v_k, s_k above",
+ "arithmetic": "exact: rationals from witness decimals, A^(-1/3) algebraic; decimals at display only"
+}

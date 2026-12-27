@@ -131,6 +131,32 @@ theorem mor_ext₃ {M : ModuleCat.{w} R} {f f' : (Ob R G ⊗ Ob R G) ⊗ Ob R G 
     (h : ∀ g k l, f.hom ((e g ⊗ₜ[R] e k) ⊗ₜ[R] e l) = f'.hom ((e g ⊗ₜ[R] e k) ⊗ₜ[R] e l)) :
     f = f' := ModuleCat.hom_ext (hom_ext₃ h)
 
+omit [DecidableEq G] in
+/-- The commutator `a ↦ x a - a x`, as an endomorphism of the object `R[G]`. -/
+noncomputable def adM (x : A R G) : Ob R G ⟶ Ob R G :=
+  ModuleCat.ofHom (LinearMap.mulLeft R x - LinearMap.mulRight R x)
+
+omit [DecidableEq G] in
+theorem adM_apply (x a : A R G) : (adM x).hom a = x * a - a * x := rfl
+
+omit [DecidableEq G] in
+/-- A commutator is a derivation: `[x, a b] = [x, a] b + a [x, b]`. -/
+theorem mulM_adM (x : A R G) :
+    mulM R G ≫ adM x = adM x ▷ Ob R G ≫ mulM R G + Ob R G ◁ adM x ≫ mulM R G := by
+  refine mor_ext₂ fun g k => ?_
+  change x * (e g * e k : A R G) - e g * e k * x =
+    (x * e g - e g * x) * e k + e g * (x * e k - e k * x)
+  noncomm_ring
+
+omit [DecidableEq G] in
+/-- The commutator of two commutators: `[x, [y, a]] - [y, [x, a]] = [x y - y x, a]`. -/
+theorem adM_comp_sub (x y : A R G) :
+    adM y ≫ adM x - adM x ≫ adM y = adM (x * y - y * x) := by
+  refine mor_ext₁ fun g => ?_
+  change x * (y * (e g : A R G) - e g * y) - (y * e g - e g * y) * x -
+    (y * (x * e g - e g * x) - (x * e g - e g * x) * y) = (x * y - y * x) * e g - e g * (x * y - y * x)
+  noncomm_ring
+
 /-- `R[G]` as a Hopf object with Haar integral the coefficient of `1`. -/
 noncomputable def hopfHaar : HopfHaarData (ModuleCat.{w} R) where
   obj := Ob R G

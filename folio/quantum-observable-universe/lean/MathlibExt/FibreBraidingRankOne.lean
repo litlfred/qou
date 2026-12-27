@@ -120,4 +120,11 @@ theorem map_braiding_hom_eq_inv_of_rank_one {V : C} (η : 𝟙_ C ⟶ V ⊗ V) (
         rw [hi, Category.comp_id]
     _ = F.map (β_ V V).inv := by rw [← Category.assoc, h2, Category.id_comp]
 
+omit [MonoidalCategory C] in
+/-- Over the zero ring a functor to modules identifies all parallel morphisms. -/
+theorem map_eq_map_of_subsingleton [Subsingleton R] (G : C ⥤ ModuleCat.{w} R) {X Y : C} (f g : X ⟶ Y) :
+    G.map f = G.map g := by
+  haveI := Module.subsingleton R (G.obj Y)
+  exact ModuleCat.hom_ext (LinearMap.ext fun x => Subsingleton.elim _ _)
+
 end MathlibExt.FibreLoopScalar

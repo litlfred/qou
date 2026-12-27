@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/enstrophy-band-and-tail",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/enstrophy-band-and-tail"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "44f4734f02c8",
+          "ts": "f5fcb2345224",
+          "lean": "526c018a39e7",
+          "lean_statement": "cf3edead6499"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `low_mode_block_global` (`energy_le_initial`, `block_global_enstrophy_bound`, `cumulative_enstrophy_bound`), `low_mode_block_uniformity` (`enstrophy_split`, `banded_enstrophy_le`, `uniformity_reduction`, `tail_le_total`, `leray_bound_scaling`)."
+      }
+    ]
+  }
+}

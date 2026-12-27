@@ -1,1 +1,1 @@
-The :refterm[curvature-rank]{#curvature-rank} counts the minimal number of reduction steps required to drive $T_w$ into normal form.
+The :refterm[curvature-rank]{#curvature-rank} says how deep into the cup-cap filtration of the BMW algebra the curvature of a braid word reaches, as seen by the Kauffman trace: rank $k$ means the trace of the curvature lives on blocks with at least $k$ cup-caps and has a nonzero term on one with exactly $k$.

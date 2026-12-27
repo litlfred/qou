@@ -1144,7 +1144,7 @@ def main() -> int:
                 "mu_n_MeV": mu_n_int,
                 "rho_over_rho0": _fmt_arb(st6["rho_b"] / rho0, 10),
                 "Y_p": _fmt_arb(st6["y_p"], 10),
-                "Y_Lambda": _fmt_arb(st6["y_l"], 10),
+                "Y_Lambda_hyperon": _fmt_arb(st6["y_l"], 10),
                 "Y_Xi_minus": _fmt_arb(st6["y_xi"], 10),
                 "Y_leptons": _fmt_arb(st6["y_lep"], 10),
                 "mu_e_with_Xi_MeV": _fmt_arb(st6["mu_e"], 10),

@@ -62,6 +62,13 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 FLINT_DPS = 115
 OUT_DPS = 85
@@ -235,8 +242,8 @@ def main() -> int:
         m_p_GeV_m = mp.mpf(mp_entry.value_str) / mp.mpf(1000)
         m_p_GeV_a = flint.arb(mp_entry.value_str) / flint.arb(1000)
 
-        MZ_a = flint.arb(f18_spec["M_Z_GeV"])
-        MZ_m = mp.mpf(f18_spec["M_Z_GeV"])
+        MZ_a = flint.arb(_QOU_MZ_STR)
+        MZ_m = mp.mpf(_QOU_MZ_STR)
         vEW_a = flint.arb(f18_spec["v_EW_GeV"])
         vEW_m = mp.mpf(f18_spec["v_EW_GeV"])
         lam_Pl_a = flint.arb(ew_f4["lambda_Pl"])

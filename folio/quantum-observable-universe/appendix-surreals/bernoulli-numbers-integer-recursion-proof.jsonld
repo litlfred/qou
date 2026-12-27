@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bernoulli-numbers-integer-recursion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bernoulli-numbers-integer-recursion",
+  "kind": "proof",
+  "title": "Proof: An integer recursion for the Bernoulli numbers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bernoulli-numbers-integer-recursion",
+    "papers/quantum-observable-universe/blocks/thm-divided-power-generating-functions"
+  ],
+  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.dyadicToddInt_eq_dyadicCayleyKummer",
+  "text": "bernoulli-numbers-integer-recursion-proof.md",
+  "provenance": "authored"
+}

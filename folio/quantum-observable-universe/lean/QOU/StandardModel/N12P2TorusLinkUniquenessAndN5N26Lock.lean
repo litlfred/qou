@@ -79,12 +79,6 @@ private lemma inv_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) 
     linarith
   · linarith
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma inv_strict_anti {q1 qi1 q2 qi2 : R}
     (h1 : q1 * qi1 = 1) (h2 : q2 * qi2 = 1) (hq1 : 1 < q1) (hlt : q1 < q2) :
     qi2 < qi1 := by
@@ -95,7 +89,7 @@ private lemma inv_strict_anti {q1 qi1 q2 qi2 : R}
       _ = q2 * 1 - q1 * 1 := by rw [h1, h2]
       _ = q2 - q1 := by ring
   have hpos : 0 < (q1 * q2) * (qi1 - qi2) := by rw [hmul]; linarith
-  have hdiff := pos_of_mul_pos_left (mul_pos hq1pos hq2pos) hpos
+  have hdiff := pos_of_mul_pos_right hpos (le_of_lt (mul_pos hq1pos hq2pos))
   linarith
 
 end Helpers
@@ -751,7 +745,7 @@ theorem n5_koide_two_rule_obstruction_and_sharp_algebraic_bracket
       have : (c - 4 * a) * (c - 4 * b) = (c - 4 * b) * (c - 4 * a) := by ring
       rw [this, hdiff]; linarith
     have hc4a : 0 < c - 4 * a := by linarith
-    have hsub := pos_of_mul_pos_left hc4a hprod_pos
+    have hsub := pos_of_mul_pos_right hprod_pos hc4a.le
     linarith
   have hf_ub : 0 < b ^ 2 - 12 * a * b - 3 * a ^ 2 := by
     have hid : b ^ 2 - 12 * a * b - 3 * a ^ 2 =
@@ -768,7 +762,7 @@ theorem n5_koide_two_rule_obstruction_and_sharp_algebraic_bracket
         (c ^ 2 - 4 * (a + b) * c + (a ^ 2 + b ^ 2 - 4 * a * b)) := by ring
     rw [hf0, sub_zero] at hdiff
     have hc2a : 0 < c - 2 * a := by linarith
-    have hsub := pos_of_mul_pos_left hc2a (by rw [hdiff]; exact hf_ub)
+    have hsub := pos_of_mul_pos_right (by rw [hdiff]; exact hf_ub) hc2a.le
     linarith
   have h16 : 16 * b ^ 2 < c ^ 2 := by
     have hdiff : c ^ 2 - 16 * b ^ 2 = (c - 4 * b) * (c + 4 * b) := by ring

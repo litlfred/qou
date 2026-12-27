@@ -89,7 +89,9 @@ theorem mul_basis_mem {G : Set A} {x : A} (hx : x ∈ idealOf b G) (v : ι) :
 If `h` lies in that ideal and `λ · LT(u · h · v) = LT(f)` for some `u, v ∈ 𝓑` and nonzero
 `λ ∈ R`, with `f ≠ 0`, then there are a generator `g ∈ 𝒢`, `u', v' ∈ 𝓑` and a nonzero `λ' ∈ R`
 with `λ' · LT(u' · g · v') = LT(f)`: in the division algorithm the divisor `hᵢ` may be taken to
-be a generator. -/
+be a generator.
+
+Cited result: arxiv-math-0409565v2#lemma:6 -/
 theorem generator_choice (G : Set A) (hG : IsGroebnerBasis b G) (hU : IsUnital b G)
     {h f : A} (hh : h ∈ idealOf b G) (hf : f ≠ 0) (u v : ι) (l : R)
     (hdiv : l • LT b (b u * h * b v) = LT b f) :

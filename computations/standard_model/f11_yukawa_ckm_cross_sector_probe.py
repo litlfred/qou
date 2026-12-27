@@ -165,7 +165,7 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
     t5_inc4 = mod_pq((q5 - q4) - (Q**4 + 7 * Q**3 + 15 * Q**2 + 10 * Q + 1))
     t5_skew = sp.expand((ad * cu) ** 2 - (au * cd) ** 2 - (ad * cu - au * cd) * (ad * cu + au * cd))
 
-    # Theorem 6: Sharp proton-pin rational enclosure check at bracket endpoints
+    # Evaluation at the input q_0 (no Lean): enclosure of [3]_q and c_10 from a bracket of q_0
     q_lo = sp.Rational(11099785, 10000000)
     q_hi = sp.Rational(11099786, 10000000)
     q3_lo = q_lo**2 + 1 + q_lo ** (-2)
@@ -191,7 +191,7 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
         (220 - 2 * NHp) * (110 + 5 * NH) - (220 - 2 * NH) * (110 + 5 * NHp) - 1320 * (NH - NHp)
     )
 
-    # Theorem 8 & 9: F19 <-> F2 <-> N70 Sweedler link, 256 s^4 < 1, D_14 > 0, D_16 < 0
+    # Theorem 8: Sweedler link. Evaluation at q_0 (no Lean): 256 s^4 < 1, D_14 > 0, D_16 < 0
     s_sym = q**2 - 1
     t8_sweedler_n64 = mod_pq(s_sym**2 - q**2 * Q * (Q + 4))
     q_1109 = sp.Rational(1109, 1000)
@@ -223,14 +223,14 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
         "thm5_f16_inc3_poly_in_Q": t5_inc3 == 0,
         "thm5_f16_inc4_poly_in_Q": t5_inc4 == 0,
         "thm5_f9_skew_cayley_step_det_identity": t5_skew == 0,
-        "thm6_proton_pin_sharp_rational_enclosure": bool(t6_enclosure),
+        "q0_evaluation_colour_norm_enclosure": bool(t6_enclosure),
         "thm7_f18_parametric_weights_kill_111": f18_sum == 0,
         "thm7_f18_parametric_circularity_1320_nh_minus_nhstar": t7_circ == 0,
         "thm7_f18_recovers_115_333_218_at_nhstar_1": t7_at1 == 0,
         "thm7_f18_noncircular_weinberg_ratio_monotonicity": t7_mono == 0,
         "thm8_f19_f2_n64_sweedler_bulk_gap_lock": t8_sweedler_n64 == 0,
-        "thm8_f19_256_s4_lt_1_at_q_1110": bool(t8_256s4),
-        "thm9_n70_bring_pole_bracket_D14_pos_D16_neg": bool(t9_pole_bracket),
+        "q0_evaluation_256_s4_lt_1_at_q_1110": bool(t8_256s4),
+        "q0_evaluation_bring_pole_D14_pos_D16_neg": bool(t9_pole_bracket),
         "thm10_f21_hyperbolic_square_identity": t10_hyp == 0,
     }
     return {
@@ -541,7 +541,7 @@ def main(argv: list[str] | None = None) -> int:
                 "1" if enclosure_ok else "0",
                 "1",
                 "0",
-                "Theorem 6: 3.0437 < [3]_q < 3.0438 and 9.2641 < c_10 < 9.2643",
+                "Evaluation at the input q_0 (no Lean): 3.0437 < [3]_q < 3.0438 and 9.2641 < c_10 < 9.2643",
             ),
             (
                 "f16_jucys_murphy_axial_increments_strictly_increasing",
@@ -557,7 +557,7 @@ def main(argv: list[str] | None = None) -> int:
                 "1" if pole_rung_ok else "0",
                 "1",
                 "0",
-                "Theorems 8-9: D_14(q_0) > 0, D_16(q_0) < 0, and 256 s_0^4 < 1",
+                "Evaluation at the input q_0 of the hypotheses of Theorems 8-9: D_14(q_0) > 0, D_16(q_0) < 0, and 256 s_0^4 < 1",
             ),
             (
                 "f21_hyperbolic_square_and_nakayama_exclusion",

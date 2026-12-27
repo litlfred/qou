@@ -24,9 +24,12 @@ export default theorem({
   // conj:fibre-rank-naturality", so the ref is the rank-naturality route
   // `QOU.su2_emergence_of_rankNaturality` (same file); the classical-count
   // variant `QOU.su2_emergence_rank_forced` is kept as its companion.
-  lean: { ref: "qou:QOU.su2_emergence_of_rankNaturality", validation: "not_checked" },
+  // REPOINTED 2026-12-27: the rank comes from the axioms (thm:channel-ranks),
+  // so the ref is `QOU.su2_emergence_of_chiral` (same file).
+  lean: { ref: "qou:QOU.su2_emergence_of_chiral", validation: "not_checked" },
   title: "Emergence of the gauge group",
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "The rank is no longer a hypothesis. Owner card tap 2026-12-27 01:02Z, verbatim \"Replace the conjecture\" on \"Replace the conjecture on channel ranks by a proved theorem?\". The former hypotheses (1) volume and (3) rank naturality are replaced by the axioms of the universe and a free fibre of finite rank; the matrices are over any commutative ring with an involution, and G is any group of tensor automorphisms that satisfies (2), because the full group of points is not unitary away from the symmetric braiding. Lean: QOU.su2_emergence_of_chiral, with two-strand chirality as a hypothesis, since the Lean structure does not carry it. The realisation hypothesis (2) stays. Supersedes the notes below on conj:fibre-rank-naturality, which is retired." },
     { kind: "note", date: "2026-12-19", body: "Named choice N46 (`conj:fibre-polynomial-growth`) now has the carrier class `FibrePolynomialGrowth N d` (owner card answer 2026-12-19, \"Yes, add the carrier class\"). `FibrePolynomialGrowth.rankNaturality` turns an instance into the `RankNaturality N s 1` hypothesis this theorem takes, and `FibrePolynomialGrowth.eq_two` gives `N = 2` directly. lean.ref is unchanged." },
     { kind: "note", date: "2026-12-08", body: "lean.ref now names `QOU.su2_emergence_of_rankNaturality` (class hypothesis `RankNaturality N s 1`, the route the statement and proof take); `QOU.su2_emergence_rank_forced` is the companion stated with the classical count. The split real form SL(2,ℝ) moved from the statement to a marked remark, since it is not formalised." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
@@ -108,7 +111,7 @@ export default theorem({
       see: "docs/audits/2026-09-06-q-analysis-uniqueness-axioms-are-false.md",
     },
   ],
-  uses: ["conj:fibre-rank-naturality", "conj:fibre-polynomial-growth", "def:quantum-observable-universe"],
+  uses: ["thm:channel-ranks", "def:quantum-observable-universe"],
   proofs: ["prf:su2-emergence"],
   examples: ["ex:su2-emergence"],
   tags: ["emergence", "gauge-group", "su2"],

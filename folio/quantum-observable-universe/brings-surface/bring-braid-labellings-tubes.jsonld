@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bring-braid-labellings-tubes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-braid-labellings-tubes",
+  "kind": "proposition",
+  "title": "Symmetric braid labellings of Bring's surface from ten strands on",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-brings-surface",
+    "papers/quantum-observable-universe/blocks/def-braid-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bring-braid-labellings-tubes"
+  ],
+  "tags": [
+    "bring-surface",
+    "braid-group",
+    "equivariance",
+    "orbifold",
+    "cabling"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.BringBraidLabellings.exists_nonabelian",
+  "text": "bring-braid-labellings-tubes.md",
+  "provenance": "authored"
+}

@@ -12,6 +12,7 @@ ctx.prec = 200
 # (mass_at_3A_proper.atom_braid_word_3A), not a closed form; arb balls at 200 bits.
 mp.mp.dps = 50
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = q_at(); h = q - 1/q
 
 def letters(A):
@@ -103,4 +104,4 @@ if __name__ == '__main__':
             avg = None if not vals or len(vals)!=len(r) else sum(vals, arb(0))/len(vals)
             print(A, mode, 'single', f(r.get(mid)), 'bondavg', f(avg), 'nbonds', len(r), flush=True)
             out[f'{A}{mode}'] = {'single': f(r.get(mid)), 'bondavg': f(avg)}
-    json.dump(out, open('computations/probes/sm36_tait_pair_conductance/probe.out.json','w'), indent=1)
+    json.dump(out, open('computations/probes/sm36_tait_pair_conductance/probe.out.json','w'), indent=1, default=_mpf_strict_json_default)

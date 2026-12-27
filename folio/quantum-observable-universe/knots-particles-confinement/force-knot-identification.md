@@ -38,7 +38,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 | Winding | $9 = 3 \times 3$ | Interpolates 3 color copies of $T_{2,3}$ |
 | Genus | $4$ (saturating) | Maximal topological complexity |
 | Crossings | $9$ (all same sign) | Three crossing triples, one per :refterm[color tube]{#color-tube-fibers} |
-| Hyperbolic volume | $0$ | Massless carrier (gluon) |
+| Hyperbolic volume | $0$ | Massless carrier |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
 The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. The three $S_3$ subgroups of the automorphism group $S_5$ of Bring's surface are the subgroups that leave one of the three $T_{2,3}$ periods of $T_{2,9}$ invariant.
@@ -55,7 +55,7 @@ The knot $T_{3,5}$ carries the weak interaction. It is the cross-family generato
 | Winding | $(3, 5)$ | Bridges $m = 3$ (quark) and $n = 5$ (second generation) |
 | Genus | $4$ (saturating) | Near-boundary of embeddability |
 | Crossings | $10$ | High complexity $\to$ weak coupling |
-| Hyperbolic volume | $0$ | Zero topological mass from volume; mass from crossings |
+| Hyperbolic volume | $0$ | Vacuum volume scale $0$; mass from crossings |
 | Knot group | $\langle x, y \mid x^3 = y^5 \rangle$ | Intertwines 3-color and 5-fold winding |
 
 The torus knot $T_{3,5}$ uniquely combines winding numbers from both families: $m = 3$ from the quark sector, and $n = 5$ from the $T_{2,5}$ column. This cross-link drives flavor-changing processes. The weak interaction transmutes quarks between generations and converts quarks to leptons because $T_{3,5}$ topologically connects both sectors.

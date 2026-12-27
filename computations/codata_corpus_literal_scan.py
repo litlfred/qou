@@ -300,6 +300,20 @@ SELF_ARTIFACTS = {
 # So each site is classified, and only `code` can compute anything.
 
 
+# Since Python 3.12 an f-string is no longer one STRING token: tokenize emits
+# FSTRING_START / FSTRING_MIDDLE / FSTRING_END, with the expressions inside
+# `{...}` as ordinary tokens. Checking only STRING therefore classified the
+# literal text of every f-string as `code` -- a value quoted in a `print(f"...")`
+# line or in generated markdown read as executable, while the same text in a
+# plain string read as `string`. FSTRING_MIDDLE is exactly the literal text;
+# the `{...}` expressions stay `code`. (2026-12-26, five false CODE sites.)
+_STRING_TOKEN_TYPES = frozenset(
+    t for t in (tokenize.STRING, getattr(tokenize, "FSTRING_MIDDLE", None),
+                getattr(tokenize, "TSTRING_MIDDLE", None))
+    if t is not None
+)
+
+
 def _nonexec_spans_py(path: Path) -> list[tuple[int, int, int, int, str]]:
     """(start_line, start_col, end_line, end_col, kind) for comments/strings.
 
@@ -313,7 +327,7 @@ def _nonexec_spans_py(path: Path) -> list[tuple[int, int, int, int, str]]:
             for tok in tokenize.tokenize(fh.readline):
                 if tok.type == tokenize.COMMENT:
                     spans.append((*tok.start, *tok.end, "comment"))
-                elif tok.type == tokenize.STRING:
+                elif tok.type in _STRING_TOKEN_TYPES:
                     spans.append((*tok.start, *tok.end, "string"))
     except (tokenize.TokenError, IndentationError, SyntaxError, OSError, UnicodeDecodeError):
         # An unparseable file yields no spans, so every hit in it stays
@@ -525,6 +539,10 @@ def self_test() -> int:
         # Both on one line: the comment must not tar the code.
         (".py", 'X = 938.27208816  # was 939.56542052\n', {1: "code"}),
         (".py", 'S = "938.27208816"\n', {1: "string"}),
+        # Literal text of an f-string is a string; an expression inside its
+        # braces is code (Python >= 3.12 tokenises f-strings piecewise).
+        (".py", 'print(f"was 938.27208816 MeV: {x}")\n', {1: "string"}),
+        (".py", 'print(f"{x + 938.27208816}")\n', {1: "code"}),
         (".lean", 'def p : Float := 938.27208816\n', {1: "code"}),
         (".lean", '-- CODATA 2018 was 938.27208816\n', {1: "comment"}),
         (".lean", '/- block: 938.27208816 -/\n', {1: "comment"}),

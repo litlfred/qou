@@ -6,7 +6,7 @@ export default definition({
   title:
     "Six-term mass expression",
   lean: {
-    ref: "qou:BraidKnotOctonion.six_term_mass_formula_complete",
+    ref: "qou:QOU.BraidKnot.six_term_mass_formula_complete",
     validation: "not_checked",
   },
   uses: [

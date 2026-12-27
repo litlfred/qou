@@ -39,7 +39,7 @@ classically trivial nucleon words the free nucleus has `n` cycles.
 So the strand-pair rule can reach at most half the classical merge ceiling, and everything above
 that half is carried by cycles of length at least three. This does **not** say which routings
 the nucleus uses at `q₀` (measured light-nucleus bond words stay within the pair bound, see the
-audit), and it does not instantiate `BondUsesOneFundamentalPort`.
+audit).
 -/
 
 set_option autoImplicit false

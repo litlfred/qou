@@ -17,8 +17,8 @@ construction. Several routes are excluded, each against a named invariant —
 among them Frobenius–Schur parity, which rules out every odd-dimensional summand
 of a tensor power of the two-dimensional fibre.
 
-**A caution about how the surviving question is posed.** It has been recorded as
-asking whether a certain non-abelian cohomology class is non-trivial, and
+**A caution about how the surviving question is posed.** One formulation asks
+whether a certain non-abelian cohomology class is non-trivial, and
 whether the resulting gerbe's band can be $\mathrm{SU}(3)$. That formulation
 belongs to *symmetric* Tannakian duality \cite{deligne1990}, and this
 framework's category is not symmetric — a fact that follows from the Hecke relation together with
@@ -49,13 +49,12 @@ components are exchanged — while a Coulomb self-energy between identical charg
 cannot. Any account odd in that invariant is therefore zero, which removes the
 linear ansatz before it is attempted.
 
-**This object gates one front, not two.** It has been recorded as also owning
-part of the mirror-nucleus splitting. It does not: that splitting is a
+**This object gates one front, not two.** It does not own part of the
+mirror-nucleus splitting: that splitting is a
 *binding-energy* difference, and a single nucleon's electromagnetic self-energy
 cancels identically in binding energy, since it already sits inside the free
 nucleon masses. The mirror front needs an inter-nucleon pair term; this front
-needs an intra-nucleon self-energy. They are different objects that happened to
-share a description.
+needs an intra-nucleon self-energy. They are different objects.
 
 **The content-to-braid map**
 

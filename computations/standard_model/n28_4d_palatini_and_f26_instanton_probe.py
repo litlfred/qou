@@ -22,8 +22,8 @@ Part II — `F26` Strictly Pre-Registered 7-Action Non-Perturbative Instanton Cl
   Pre-registered fixed catalog:
     S_1 = 1/|Q|, S_2 = 1/S_cell, S_3 = 2*pi/alpha_EM(0), S_4 = 2*pi/alpha_U^(1110),
     S_5 = 4*pi/g_2^2(M_Z) [= 1/alpha_2(M_Z)], S_6 = 8*pi^2/g_3^2(M_U) [= S_4], S_7 = 2*pi/(q^2 - 1).
-  Proves exact division-free ring brackets over `110/100 <= q <= 111/100` (and tight patch
-  `1109/1000 <= q <= 1110/1000`):
+  The Lean module proves the exact relations between these actions for every `q > 1`. The numbers
+  below are evaluations at the input `q_0` (and at external coupling inputs), with no Lean:
     - Unique `[75, 105]` band survivor: `S_1 = 1/|Q| = 91.7695` (`42.30x` / `1.626 dex` gap to
       `alpha_G = 5.90615e-39`, with NO derived QOU instanton saddle!),
     - `S_2 = 1/S_cell = 113.0648` excluded above `105` (`1/S_cell - 1/|Q| = 21.295 > 21`, `-10.87 dex`),
@@ -474,7 +474,7 @@ def main() -> None:
                 }
             )
 
-        # Ring brackets check matching Lean Theorems 6-8
+        # Evaluation at the input q_0 (no Lean); the exact relations are Lean Theorems 6-8
         ring_brackets_ok = bool(
             flint.arb(91) < S1
             and S1 < flint.arb(94)
@@ -619,7 +619,7 @@ def main() -> None:
                 else "0",
                 "expected": "1",
                 "tolerance": "0",
-                "source": "N28FourDPalatiniAndF26InstantonBridge.proton_patch_instanton_ring_brackets",
+                "source": "Evaluation at the input q_0 (no Lean); exact thresholds: N28FourDPalatiniAndF26InstantonBridge.curvature_and_cell_gap_thresholds",
             },
             {
                 "name": "f26_preregistered_7_action_ring_brackets_and_unification_id",
@@ -628,7 +628,7 @@ def main() -> None:
                 else "0",
                 "expected": "1",
                 "tolerance": "0",
-                "source": "N28FourDPalatiniAndF26InstantonBridge.gauge_instanton_actions_20_decade_exclusion",
+                "source": "Evaluation at the input q_0 and external couplings (no Lean); exact identity: N28FourDPalatiniAndF26InstantonBridge.gauge_instanton_unification_identity",
             },
             {
                 "name": "f26_unique_75_105_survivor_and_5_actions_excluded_gt_20_dex",
@@ -643,7 +643,7 @@ def main() -> None:
                 else "0",
                 "expected": "1",
                 "tolerance": "0",
-                "source": "N28FourDPalatiniAndF26InstantonBridge.gauge_instanton_actions_20_decade_exclusion",
+                "source": "Evaluation at the input q_0 and external couplings (no Lean); exact identity: N28FourDPalatiniAndF26InstantonBridge.gauge_instanton_unification_identity",
             },
             {
                 "name": "f26_cell_vs_curvature_separation_gt_21_and_prefactor_gap",

@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/twisted-transport-energy-budget",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/twisted-transport-energy-budget"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d4405ea512d6",
+          "ts": "2a8e09e60872",
+          "lean": "fbaa8f52d8af",
+          "lean_statement": "82885e25812f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_twisted_transport` (`twisted_energy_budget`, `qDiff_leibniz`, `qDiff_div_free`, `qDiff_energy_budget`, `qDiff_neg`, `qCen_energy_conserving`, `theta3D_energy`), `q_ns_cartan_transport_budget` (`haarState_cartan_div_free`, `haarState_cartan_transport_energy`, `haarState_cartan_transport_dissipates`)."
+      },
+      {
+        "field_hash": {
+          "md": "eaf183fb43fc",
+          "ts": "2a8e09e60872",
+          "lean": "41e8d583acd7",
+          "lean_statement": "91b5dbe8a32a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.ModalTriad.twisted_energy_budget) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      }
+    ]
+  }
+}

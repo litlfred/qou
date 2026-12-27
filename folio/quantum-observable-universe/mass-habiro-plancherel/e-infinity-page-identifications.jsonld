@@ -25,7 +25,7 @@
     "mass-formula",
     "derivation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.e_infinity_identifications",
+  "leanRef": "qou:QOU.BraidKnot.e_infinity_identifications",
   "text": "e-infinity-page-identifications.md",
   "provenance": "authored"
 }

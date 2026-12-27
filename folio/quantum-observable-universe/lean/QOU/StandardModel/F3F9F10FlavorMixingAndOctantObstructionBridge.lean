@@ -115,13 +115,6 @@ private lemma inv_unit_pos_lt_one {x xi : R} (hx : x * xi = 1) (hx1 : 1 < x) :
     linarith
   exact ⟨hxi_pos, by linarith, by linarith⟩
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exfalso
-    have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact not_lt_of_ge h1 hax
-  · exact hpos
-
 private lemma sq_pos_of_ne_zero {x : R} (hx : x ≠ 0) : 0 < x ^ 2 := by
   rcases lt_or_gt_of_ne hx with hlt | hgt
   · have : 0 < (-x) * (-x) := mul_pos (by linarith) (by linarith)
@@ -269,7 +262,7 @@ theorem f3_unnormalized_trace_obstruction_and_state_selector
     unfold dimPhi q2 hSkein
     linear_combination 4 * hq
   have hdP_pos : 0 < dP := by linarith
-  have hrInv_pos : 0 < rInv := pos_of_mul_pos_left hdP_pos (by rw [hrInv]; linarith)
+  have hrInv_pos : 0 < rInv := pos_of_mul_pos_right (by rw [hrInv]; linarith) hdP_pos.le
   have ht1 := f3_custodial_casimir_uniqueness_and_variance (c0 := 0) (c1 := 0)
     (tauO := sNorm * h ^ 2) hq
     (by
@@ -281,7 +274,7 @@ theorem f3_unnormalized_trace_obstruction_and_state_selector
         _ = h ^ 2 := by ring)
     hrInv
   have hrInv_lt_r0 : rInv < r0 := by
-    have hdiff_pos : 0 < r0 - rInv := pos_of_mul_pos_left hdP_pos (by rw [ht1.2.2.1]; linarith)
+    have hdiff_pos : 0 < r0 - rInv := pos_of_mul_pos_right (by rw [ht1.2.2.1]; linarith) hdP_pos.le
     linarith
   have hr0_lt_rMul : r0 < rMul := by
     have hdiff : rMul - r0 = h ^ 4 := ht1.2.2.2.1
@@ -308,7 +301,7 @@ theorem f3_unnormalized_trace_obstruction_and_state_selector
       calc dP * (16 - rInv) = 16 * dP - dP * rInv := by ring
         _ = 16 * dP - 16 * h ^ 2 := by rw [hrInv]
         _ = 64 := hhead
-    have : 0 < 16 - rInv := pos_of_mul_pos_left hdP_pos (by rw [hdiff]; norm_num)
+    have : 0 < 16 - rInv := pos_of_mul_pos_right (by rw [hdiff]; norm_num) hdP_pos.le
     linarith
   have hq3_pos : 0 < 16 * q3 q qi := by
     have hq3_eq : q3 q qi = 3 + h ^ 2 := by dsimp only [h]; unfold q3 hSkein; linear_combination 2 * hq
@@ -470,7 +463,7 @@ theorem f9_general_phase_pythagorean_cabibbo_and_hodge_sign_obstruction
           (ad * cu - au * cd) := by linarith
       have hco16 : 0 < 16 * (ad * cu * (1 - au ^ 2 - cd ^ 2) + au * cd * (1 - ad ^ 2 - cu ^ 2)) := by
         linarith
-      exact sub_pos.mp (pos_of_mul_pos_left hco16 hre)
+      exact sub_pos.mp (pos_of_mul_pos_right hre hco16.le)
     · intro hlt
       have hpos : 0 < (v20.1 ^ 2 + v20.2 ^ 2) - (v02.1 ^ 2 + v02.2 ^ 2) := by
         rw [hfac]

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import sympy as sp
 from sympy.physics.wigner import wigner_9j
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -123,9 +124,9 @@ def main() -> int:
     checks = {"F0": sp.simplify(b0 - 1) == 0 or sp.simplify(b0 + 1) == 0, "F1": bool(f1),
               "F2_in_literature_band": -2 <= d <= -1, "F3_kappa_derived": abs(d) <= mp.mpf("0.3")}
     print(json.dumps(out, indent=1), json.dumps(checks))
-    (_HERE / "alpha-formation-amplitude.witness.json").write_text(json.dumps(
+    atomic_write_json(_HERE / "alpha-formation-amplitude.witness.json",
         q0_stamped({"id": "alpha-formation-amplitude-212Po", "prereg": "PREREGISTRATION.md", "exact": res, "data": out,
-         "checks": {k: bool(v) for k, v in checks.items()}}, "proton"), indent=1) + "\n")
+         "checks": {k: bool(v) for k, v in checks.items()}}, "proton"), indent=1, ensure_ascii=True)
     return 0
 
 

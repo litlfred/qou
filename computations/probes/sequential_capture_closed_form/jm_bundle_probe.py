@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "light_nuclei_a2_a3"))
 import flint  # noqa: E402
 
 import hecke_tl as T  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 R = T.Ring(flint.fmpq(3, 2), flint.fmpq)
 
@@ -122,9 +123,8 @@ def main():
                        "commutes with no generator e_k, for j = 1..4, both variants, all three orders. It is "
                        "not central and not a JM-type element on the sender strands, so this construction "
                        "does not give a two-row-partition reduction. Other closed forms are not excluded.")}
-    with open(os.path.join(HERE, "jm-bundle.witness.json"), "w") as f:
-        json.dump(out, f, indent=1, default=lambda o: (_ for _ in ()).throw(TypeError(type(o).__name__)))
-        f.write("\n")
+    atomic_write_json(os.path.join(HERE, "jm-bundle.witness.json"), out, indent=1, ensure_ascii=True,
+                      default=lambda o: (_ for _ in ()).throw(TypeError(type(o).__name__)))
     print(out["summary"])
 
 

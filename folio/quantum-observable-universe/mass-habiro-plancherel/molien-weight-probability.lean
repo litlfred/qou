@@ -11,7 +11,7 @@ and the weights sum to one. The normalisation is the general-`n` fake-degree ide
 `dimSYT_pos` together with positivity of the hook product `∏_x [h_x]_q`.
 
 The file also defines the curvature-rank residue functional `Φ_k` with this weight
-(`molienPhi`, the definition used by `conj:plancherel-term-7-formulation`) and proves that the
+(`molienPhi`, the `Φ_k` of the high-tower residue identity in `prop:plancherel-term-7-rescaling`) and proves that the
 strata of any grading split both the unit mass and the functional.
 
 Base ring: `ℝ`, because the statement is an order statement (`1 < q`, `0 < w_λ`) and `Φ_k`

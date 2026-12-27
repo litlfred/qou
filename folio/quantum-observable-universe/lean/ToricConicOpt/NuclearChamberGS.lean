@@ -43,17 +43,19 @@ the two Deliverable-3 bootstrap derivation-gap theorems consuming
      forbidding simultaneous particle-and-hole vanishing (`u_s = 0 ∧ w_s = 0`).
 
 5. **§5 — Bootstrap Derivation-Gap Theorems (64D `(D,Q)` Axial Coherence & `a+b=7` Meson Uniqueness):**
-   * `dq_positivity_symmetric_pure_pins_unit_cross_coherence`: over any linearly ordered
-     field `R`, Verstichel–van Aggelen `(D,Q)` positivity on the exchange-symmetric
+   * `dq_positivity_symmetric_pure_pins_unit_cross_coherence`: over any strictly ordered
+     commutative ring `R` with `2` invertible (e.g. any linearly ordered field), Verstichel–van Aggelen `(D,Q)` positivity on the exchange-symmetric
      2×2 spin–isospin state `Γ(c)` is equivalent to `-1 ≤ c ≤ 1`, rank-1 purity
      `Γ(c)² = Γ(c)` forces `c = ±1`, and symmetric-channel positivity `0 < 1 + c`
      uniquely pins `c = 1` without candidate-shopping.
    * `wsymD_mul_gACross_eq_one`: proves the exact rational identity
-     `(1 + w_{(3)}(z_D)) * g_A^{cross}(q) = 1` over any field `R`.
-   * `meson_stratum_7_unique_optimal_at_3_4`: applies
-     `simplex_unique_optimal_of_strict_dual_slack` to prove that `(3,4)` (`[3]_q [4]_q`)
+     `(1 + w_{(3)}(z_D)) * g_A^{cross}(q) = 1` over any commutative ring `R` in which
+     `2`, `q² + 1` and `q⁴ + q² + 1` are units.
+   * `meson_stratum_7_unique_optimal_at_3_4`: by the strict-dual-slack argument of
+     `simplex_unique_optimal_of_strict_dual_slack`, `(3,4)` (`[3]_q [4]_q`)
      is the algebraically unique optimal primal state on the `a + b = 7` meson stratum
-     for every `q > 0` with `q ≠ 1`.
+     for every unit `q > 0` with `q ≠ 1` and `q - q⁻¹` a unit, over any strictly ordered
+     commutative ring (over a linearly ordered field: every `q > 0`, `q ≠ 1`).
 
 -- Ref: [sturmfels-thomas1997] Bernd Sturmfels and Rekha R. Thomas, Math. Programming 77 (1997) 357–387.
 -- Ref: [conti-traverso1991] Pasqualina Conti and Carlo Traverso, LNCS 539 (1991) 130–139.
@@ -294,16 +296,19 @@ theorem capacitated_shell_occupancy_or_hole_pos
 section BootstrapGapClosures
 
 /-- Exchange-symmetric `2 × 2` spin–isospin reduced Gram matrix
-`Γ(c) = 1/2 * !![1, c; c, 1]` on the `(I = 1/2, S = 1/2)` doublet. -/
-def symDoubletGram {R : Type*} [Field R] (c : R) : Matrix (Fin 2) (Fin 2) R :=
+`Γ(c) = ½ * !![1, c; c, 1]` on the `(I = 1/2, S = 1/2)` doublet, over any commutative ring
+in which `2` is invertible (over a field of characteristic `≠ 2`, `⅟2 = 2⁻¹`). -/
+def symDoubletGram {R : Type*} [CommRing R] [Invertible (2 : R)] (c : R) :
+    Matrix (Fin 2) (Fin 2) R :=
   fun i j =>
     match i.val, j.val with
-    | 0, 0 | 1, 1 => (2 : R)⁻¹
-    | _, _ => (2 : R)⁻¹ * c
+    | 0, 0 | 1, 1 => ⅟(2 : R)
+    | _, _ => ⅟(2 : R) * c
 
 /-- **Verstichel–van Aggelen `(D,Q)` Positivity + Pure-State Extremality Uniquely Pins `c = 1`
 (`dq_positivity_symmetric_pure_pins_unit_cross_coherence`).**
-Over any linearly ordered field `R`:
+Over any strictly ordered commutative ring `R` in which `2` is invertible (in particular any
+linearly ordered field):
 1. Quadratic `(D,Q)` particle-hole positivity (`0 ≤ vᵀ Γ(c) v` and `0 ≤ vᵀ (1 - Γ(c)) v`
    for all `v : Fin 2 → R`) holds **if and only if** `-1 ≤ c ∧ c ≤ 1`.
 2. Rank-1 pure-state idempotence `Γ(c) * Γ(c) = Γ(c)` holds **if and only if** `c = 1 ∨ c = -1`.
@@ -311,7 +316,8 @@ Over any linearly ordered field `R`:
    `0 < 1 + c` uniquely pins `c = 1` (`(w_diag, w_cross) = (1, 1)`), eliminating
    candidate-shopping on the 64D space. -/
 theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
-    {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] (c : R) :
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Invertible (2 : R)]
+    (c : R) :
     ((∀ v : Fin 2 → R,
         0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, v i * symDoubletGram c i j * v j ∧
         0 ≤ ∑ i : Fin 2, ∑ j : Fin 2, v i * ((1 : Matrix (Fin 2) (Fin 2) R) - symDoubletGram c) i j * v j) ↔
@@ -319,7 +325,27 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
     ((symDoubletGram c * symDoubletGram c = symDoubletGram c) ↔ (c = 1 ∨ c = -1)) ∧
     ((symDoubletGram c * symDoubletGram c = symDoubletGram c ∧ 0 < 1 + c) ↔ c = 1) := by
   have h2pos : (0 : R) < 2 := two_pos
-  have h2ne : (2 : R) ≠ 0 := ne_of_gt h2pos
+  have e : (2 : R) * ⅟(2 : R) = 1 := mul_invOf_self _
+  have hhalf : (0 : R) ≤ ⅟(2 : R) := by
+    by_contra h
+    push_neg at h
+    have : (2 : R) * ⅟(2 : R) < 0 := mul_neg_of_pos_of_neg h2pos h
+    linarith
+  -- idempotence of `Γ(c)` read off at the `(0,0)` entry forces `c ^ 2 = 1`
+  have hidem00 : symDoubletGram c * symDoubletGram c = symDoubletGram c → c ^ 2 = 1 := by
+    intro hidem
+    have h00 := congr_fun (congr_fun hidem 0) 0
+    simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
+      Fin.val_zero] at h00
+    linear_combination 4 * h00 - ((1 + c ^ 2) * (1 + 2 * ⅟(2 : R)) - 2) * e
+  have hidem_of : c = 1 ∨ c = -1 → symDoubletGram c * symDoubletGram c = symDoubletGram c := by
+    rintro (rfl | rfl) <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
+        Fin.val_zero, Fin.val_one, Fin.mk_one, Fin.zero_eta] <;>
+      first
+        | linear_combination (⅟(2 : R)) * e
+        | linear_combination (-⅟(2 : R)) * e)
   refine ⟨?_, ?_, ?_⟩
   · constructor
     · intro hcone
@@ -327,33 +353,35 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       have hminus := (hcone ![1, -1]).1
       simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one,
         Matrix.cons_val_zero, Matrix.cons_val_one] at hplus hminus
-      have hp' : 0 ≤ 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * 1 +
-          (1 * (2⁻¹ * c) * 1 + 1 * 2⁻¹ * 1)) := mul_nonneg (le_of_lt h2pos) hplus
-      have hm' : 0 ≤ 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * -1 +
-          (-1 * (2⁻¹ * c) * 1 + -1 * 2⁻¹ * -1)) := mul_nonneg (le_of_lt h2pos) hminus
-      have hp_eq : 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * 1 +
-          (1 * (2⁻¹ * c) * 1 + 1 * 2⁻¹ * 1)) = 2 * (1 + c) := by
-        ring
-      have hm_eq : 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * -1 +
-          (-1 * (2⁻¹ * c) * 1 + -1 * 2⁻¹ * -1)) = 2 * (1 - c) := by
-        ring
+      have hp' : 0 ≤ 2 * (1 * ⅟(2 : R) * 1 + 1 * (⅟(2 : R) * c) * 1 +
+          (1 * (⅟(2 : R) * c) * 1 + 1 * ⅟(2 : R) * 1)) := mul_nonneg (le_of_lt h2pos) hplus
+      have hm' : 0 ≤ 2 * (1 * ⅟(2 : R) * 1 + 1 * (⅟(2 : R) * c) * -1 +
+          (-1 * (⅟(2 : R) * c) * 1 + -1 * ⅟(2 : R) * -1)) := mul_nonneg (le_of_lt h2pos) hminus
+      have hp_eq : 2 * (1 * ⅟(2 : R) * 1 + 1 * (⅟(2 : R) * c) * 1 +
+          (1 * (⅟(2 : R) * c) * 1 + 1 * ⅟(2 : R) * 1)) = 2 * (1 + c) := by
+        linear_combination (2 + 2 * c) * e
+      have hm_eq : 2 * (1 * ⅟(2 : R) * 1 + 1 * (⅟(2 : R) * c) * -1 +
+          (-1 * (⅟(2 : R) * c) * 1 + -1 * ⅟(2 : R) * -1)) = 2 * (1 - c) := by
+        linear_combination (2 - 2 * c) * e
       rw [hp_eq] at hp'
       rw [hm_eq] at hm'
       constructor <;> linarith
     · rintro ⟨hc_low, hc_high⟩ v
       have hquadD : ∑ i : Fin 2, ∑ j : Fin 2, v i * symDoubletGram c i j * v j =
-          (4 : R)⁻¹ * ((1 + c) * (v 0 + v 1) ^ 2 + (1 - c) * (v 0 - v 1) ^ 2) := by
+          (⅟(2 : R) * ⅟(2 : R)) * ((1 + c) * (v 0 + v 1) ^ 2 + (1 - c) * (v 0 - v 1) ^ 2) := by
         simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one]
-        ring
+        linear_combination
+          (-⅟(2 : R) * (v 0 ^ 2 + v 1 ^ 2 + 2 * c * v 0 * v 1)) * e
       have hquadQ : ∑ i : Fin 2, ∑ j : Fin 2,
             v i * ((1 : Matrix (Fin 2) (Fin 2) R) - symDoubletGram c) i j * v j =
-          (4 : R)⁻¹ * ((1 - c) * (v 0 + v 1) ^ 2 + (1 + c) * (v 0 - v 1) ^ 2) := by
+          (⅟(2 : R) * ⅟(2 : R)) * ((1 - c) * (v 0 + v 1) ^ 2 + (1 + c) * (v 0 - v 1) ^ 2) := by
         have h10 : ((1 : Matrix (Fin 2) (Fin 2) R) 0 1) = 0 := Matrix.one_apply_ne (by decide)
         have h01 : ((1 : Matrix (Fin 2) (Fin 2) R) 1 0) = 0 := Matrix.one_apply_ne (by decide)
         simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Matrix.sub_apply,
           Matrix.one_apply_eq, h10, h01, Fin.val_zero, Fin.val_one]
-        ring
-      have h4inv : (0 : R) ≤ 4⁻¹ := inv_nonneg.mpr (by norm_num)
+        linear_combination
+          (-⅟(2 : R) * (v 0 ^ 2 + v 1 ^ 2 - 2 * c * v 0 * v 1) - (v 0 ^ 2 + v 1 ^ 2)) * e
+      have h4inv : (0 : R) ≤ ⅟(2 : R) * ⅟(2 : R) := mul_nonneg hhalf hhalf
       have h1p : 0 ≤ 1 + c := by linarith
       have h1m : 0 ≤ 1 - c := by linarith
       refine ⟨?_, ?_⟩
@@ -363,119 +391,114 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       · rw [hquadQ]
         exact mul_nonneg h4inv (add_nonneg
           (mul_nonneg h1m (sq_nonneg _)) (mul_nonneg h1p (sq_nonneg _)))
-  · constructor
-    · intro hidem
-      have h00 := congr_fun (congr_fun hidem 0) 0
-      simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
-        Fin.val_zero] at h00
-      have hc2 : c ^ 2 = 1 := by
-        linarith
-      exact sq_eq_one_iff.mp hc2
-    · rintro (rfl | rfl) <;>
-      (ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        ring)
+  · exact ⟨fun h => sq_eq_one_iff.mp (hidem00 h), hidem_of⟩
   · constructor
     · rintro ⟨hidem, hpos⟩
-      have h00 := congr_fun (congr_fun hidem 0) 0
-      simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
-        Fin.val_zero] at h00
-      have hc2 : c ^ 2 = 1 := by linarith
-      rcases sq_eq_one_iff.mp hc2 with rfl | rfl
+      rcases sq_eq_one_iff.mp (hidem00 hidem) with rfl | rfl
       · rfl
       · exfalso; norm_num at hpos
     · rintro rfl
-      refine ⟨?_, by norm_num⟩
-      ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        ring
+      exact ⟨hidem_of (Or.inl rfl), by norm_num⟩
 
 /-- **Exact Convention-D Axial Cross-Weight Identity (`wsymD_mul_gACross_eq_one`).**
-Over any field `R` with `2 ≠ 0`, `q² + 1 ≠ 0`, and `q⁴ + q² + 1 ≠ 0`,
-`(1 + w_{(3)}(z_D)) * g_A^{cross}(q) = 1` identically. -/
-theorem wsymD_mul_gACross_eq_one {R : Type*} [Field R] (q : R)
-    (h2 : (2 : R) ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hq4 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
-    (1 + (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) * ((q ^ 2 + 1) ^ 2 / (2 * (q ^ 4 + q ^ 2 + 1))) = 1 := by
-  have hq2sq : (q ^ 2 + 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq2
-  have hden : 2 * (q ^ 4 + q ^ 2 + 1) ≠ 0 := mul_ne_zero h2 hq4
-  rw [one_add_div hq2sq, div_mul_div_comm, div_eq_one_iff_eq (mul_ne_zero hq2sq hden)]
-  ring
+Over any commutative ring `R` in which `2`, `q² + 1` and `q⁴ + q² + 1` are units,
+`(1 + w_{(3)}(z_D)) * g_A^{cross}(q) = 1` identically (division written with `Ring.inverse`;
+over a field the hypotheses are `≠ 0` and `Ring.inverse = (·)⁻¹`). -/
+theorem wsymD_mul_gACross_eq_one {R : Type*} [CommRing R] (q : R)
+    (h2 : IsUnit (2 : R)) (hq2 : IsUnit (q ^ 2 + 1)) (hq4 : IsUnit (q ^ 4 + q ^ 2 + 1)) :
+    (1 + (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)) *
+      ((q ^ 2 + 1) ^ 2 * Ring.inverse (2 * (q ^ 4 + q ^ 2 + 1))) = 1 := by
+  have e1 : (q ^ 2 + 1) ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2) = 1 :=
+    Ring.mul_inverse_cancel _ (hq2.pow 2)
+  have e2 : (2 * (q ^ 4 + q ^ 2 + 1)) * Ring.inverse (2 * (q ^ 4 + q ^ 2 + 1)) = 1 :=
+    Ring.mul_inverse_cancel _ (h2.mul hq4)
+  linear_combination (q ^ 4 + 1) * Ring.inverse (2 * (q ^ 4 + q ^ 2 + 1)) * e1 + e2
 
-/-- Balanced quantum integer `[k]_q = (q^k - q^{-k}) / (q - q⁻¹)` for natural `k`. -/
-def qBalNat {R : Type*} [Field R] (q : R) (k : ℕ) : R :=
-  (q ^ k - (q⁻¹) ^ k) / (q - q⁻¹)
+/-- Balanced quantum integer `[k]_q = (q^k - q^{-k}) / (q - q⁻¹)` for natural `k`, written
+with `Ring.inverse` over any commutative ring (over a field it is the usual quotient). -/
+noncomputable def qBalNat {R : Type*} [CommRing R] (q : R) (k : ℕ) : R :=
+  (q ^ k - (Ring.inverse q) ^ k) * Ring.inverse (q - Ring.inverse q)
 
 /-- Negative-product cost vector `c(i) = -[aᵢ]_q [bᵢ]_q` on the 3-element `a + b = 7`
 meson stratum `Fin 3` (`0 ↔ (1,6)`, `1 ↔ (2,5)`, `2 ↔ (3,4)`). -/
-def mesonNegProdCost {R : Type*} [Field R] (q : R) : Fin 3 → R :=
+noncomputable def mesonNegProdCost {R : Type*} [CommRing R] (q : R) : Fin 3 → R :=
   ![-(qBalNat q 1 * qBalNat q 6),
     -(qBalNat q 2 * qBalNat q 5),
     -(qBalNat q 3 * qBalNat q 4)]
 
 /-- **Extremal-Functional Dual-Slack Uniqueness of `[3]_q [4]_q` on the `a + b = 7`
 Meson Stratum (`meson_stratum_7_unique_optimal_at_3_4`).**
-For any linearly ordered field `R` and any `q > 0` with `q ≠ 1`, `[3]_q [4]_q` strictly
+For any strictly ordered commutative ring `R` and any unit `q > 0` with `q ≠ 1` and
+`q - q⁻¹` a unit (automatic over a linearly ordered field), `[3]_q [4]_q` strictly
 dominates `[2]_q [5]_q` and `[1]_q [6]_q` with strictly positive dual slacks
-`(q - q⁻¹)⁻² * (q + q⁻¹) * (q - q⁻¹)² > 0`, so by `simplex_unique_optimal_of_strict_dual_slack`,
-the pure vertex `Pi.single 2 1` (`(3,4)`) is the **algebraically unique** optimal primal
-state on the `a + b = 7` simplex! -/
+`q + q⁻¹` and `(q + q⁻¹) * ((q - q⁻¹)² + 3)`, so by
+`simplex_unique_optimal_of_strict_dual_slack`, the pure vertex `Pi.single 2 1` (`(3,4)`)
+is the **algebraically unique** optimal primal state on the `a + b = 7` simplex! -/
 theorem meson_stratum_7_unique_optimal_at_3_4
-    {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q : R} (hq_pos : 0 < q) (hq_ne : q ≠ 1)
+    (hq_unit : IsUnit q) (hd_unit : IsUnit (q - Ring.inverse q))
     {x : Fin 3 → R}
     (hsum : ∑ i : Fin 3, x i = 1)
     (hnonneg : ∀ i : Fin 3, 0 ≤ x i)
     (hopt : ∑ i : Fin 3, mesonNegProdCost q i * x i ≤ mesonNegProdCost q 2) :
     x = Pi.single 2 1 := by
-  have hq0 : q ≠ 0 := ne_of_gt hq_pos
-  have hsub_ne : q - q⁻¹ ≠ 0 := by
-    intro hsub
-    have hq_eq_inv : q = q⁻¹ := sub_eq_zero.mp hsub
-    have hq2 : q ^ 2 = 1 := by
-      calc q ^ 2 = q * q := sq q
-      _ = q * q⁻¹ := by rw [← hq_eq_inv]
-      _ = 1 := mul_inv_cancel₀ hq0
-    rcases sq_eq_one_iff.mp hq2 with h1 | hm1
-    · exact hq_ne h1
-    · linarith
-  have hden_pos : 0 < (q - q⁻¹) ^ 2 := sq_pos_of_ne_zero hsub_ne
-  have hsum_pos : 0 < q + q⁻¹ := add_pos hq_pos (inv_pos.mpr hq_pos)
-  -- Exact algebraic dual-slack factorisations over a common denominator `(q - q⁻¹)²`!
-  have hslack_1 : mesonNegProdCost q 2 < mesonNegProdCost q 1 := by
-    have hnum1 : (q ^ 3 - (q⁻¹) ^ 3) * (q ^ 4 - (q⁻¹) ^ 4) -
-        (q ^ 2 - (q⁻¹) ^ 2) * (q ^ 5 - (q⁻¹) ^ 5) =
-          (q + q⁻¹) * (q - q⁻¹) ^ 2 := by
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination ((q - q⁻¹)^2*(q + q⁻¹)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq0)
-    have hdiff : mesonNegProdCost q 1 - mesonNegProdCost q 2 =
-        ((q + q⁻¹) * (q - q⁻¹) ^ 2) / (q - q⁻¹) ^ 2 := by
-      simp only [mesonNegProdCost, qBalNat, Matrix.cons_val_one, Matrix.cons_val]
-      rw [sub_neg_eq_add, add_comm, ← sub_eq_add_neg, div_mul_div_comm, div_mul_div_comm,
-        ← sub_div, ← sq, hnum1]
-    have hpos : 0 < mesonNegProdCost q 1 - mesonNegProdCost q 2 := by
-      rw [hdiff]
-      exact div_pos (mul_pos hsum_pos hden_pos) hden_pos
+  have _ := hq_ne
+  have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq_unit
+  have e2 : (q - Ring.inverse q) * Ring.inverse (q - Ring.inverse q) = 1 :=
+    Ring.mul_inverse_cancel _ hd_unit
+  have hs_pos : 0 < Ring.inverse q := by
+    by_contra h
+    push_neg at h
+    have : q * Ring.inverse q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq_pos.le h
     linarith
+  have hsum_pos : 0 < q + Ring.inverse q := add_pos hq_pos hs_pos
+  -- Exact algebraic dual slacks: the common denominator `(q - q⁻¹)²` cancels.
+  have hdiff1 : mesonNegProdCost q 1 - mesonNegProdCost q 2 = q + Ring.inverse q := by
+    simp only [mesonNegProdCost, qBalNat, Matrix.cons_val_one, Matrix.cons_val,
+      Matrix.cons_val_zero]
+    generalize Ring.inverse (q - Ring.inverse q) = D at e2 ⊢
+    generalize Ring.inverse q = s at e1 e2 ⊢
+    linear_combination D ^ 2 * ((q - s) ^ 2 * (q + s) * (q * s + 1)) * e1 +
+      (q + s) * ((q - s) * D + 1) * e2
+  have hdiff0 : mesonNegProdCost q 0 - mesonNegProdCost q 2 =
+      (q + Ring.inverse q) * ((q - Ring.inverse q) ^ 2 + 3) := by
+    simp only [mesonNegProdCost, qBalNat, Matrix.cons_val, Matrix.cons_val_zero]
+    generalize Ring.inverse (q - Ring.inverse q) = D at e2 ⊢
+    generalize Ring.inverse q = s at e1 e2 ⊢
+    linear_combination
+      D ^ 2 * ((q - s) ^ 2 * (q + s) * (q ^ 2 + q * s + s ^ 2 + 3)) * e1 +
+      (q + s) * ((q - s) ^ 2 + 3) * ((q - s) * D + 1) * e2
+  have hslack_1 : mesonNegProdCost q 2 < mesonNegProdCost q 1 := by linarith
   have hslack_0 : mesonNegProdCost q 2 < mesonNegProdCost q 0 := by
-    have hnum0 : (q ^ 3 - (q⁻¹) ^ 3) * (q ^ 4 - (q⁻¹) ^ 4) -
-        (q ^ 1 - (q⁻¹) ^ 1) * (q ^ 6 - (q⁻¹) ^ 6) =
-          (q + q⁻¹) * (q - q⁻¹) ^ 2 * ((q - q⁻¹) ^ 2 + 3) := by
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination ((q - q⁻¹)^2*(q + q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2 + 3)) * (mul_inv_cancel₀ hq0)
-    have hdiff : mesonNegProdCost q 0 - mesonNegProdCost q 2 =
-        ((q + q⁻¹) * (q - q⁻¹) ^ 2 * ((q - q⁻¹) ^ 2 + 3)) / (q - q⁻¹) ^ 2 := by
-      simp only [mesonNegProdCost, qBalNat, Matrix.cons_val_zero, Matrix.cons_val]
-      rw [sub_neg_eq_add, add_comm, ← sub_eq_add_neg, div_mul_div_comm, div_mul_div_comm,
-        ← sub_div, ← sq, hnum0]
-    have hpos : 0 < mesonNegProdCost q 0 - mesonNegProdCost q 2 := by
-      rw [hdiff]
-      exact div_pos (mul_pos (mul_pos hsum_pos hden_pos) (by linarith)) hden_pos
+    have hpos : 0 < (q + Ring.inverse q) * ((q - Ring.inverse q) ^ 2 + 3) :=
+      mul_pos hsum_pos (add_pos_of_nonneg_of_pos (sq_nonneg _) three_pos)
     linarith
-  refine simplex_unique_optimal_of_strict_dual_slack 2 (fun i hi => ?_) hsum hnonneg hopt
+  -- Strict dual slack on the simplex (the argument of
+  -- `simplex_unique_optimal_of_strict_dual_slack`, done here over a ring):
+  -- `∑ (cᵢ - c₂) xᵢ ≤ 0` with every term `≥ 0` forces `x₀ = x₁ = 0`.
+  rw [Fin.sum_univ_three] at hsum hopt
+  have key : (mesonNegProdCost q 0 - mesonNegProdCost q 2) * x 0 +
+      (mesonNegProdCost q 1 - mesonNegProdCost q 2) * x 1 =
+      (mesonNegProdCost q 0 * x 0 + mesonNegProdCost q 1 * x 1 +
+        mesonNegProdCost q 2 * x 2) - mesonNegProdCost q 2 := by
+    linear_combination (-mesonNegProdCost q 2) * hsum
+  have a0 : 0 ≤ (mesonNegProdCost q 0 - mesonNegProdCost q 2) * x 0 :=
+    mul_nonneg (sub_nonneg.mpr hslack_0.le) (hnonneg 0)
+  have a1 : 0 ≤ (mesonNegProdCost q 1 - mesonNegProdCost q 2) * x 1 :=
+    mul_nonneg (sub_nonneg.mpr hslack_1.le) (hnonneg 1)
+  have hx0 : x 0 = 0 := by
+    have h : (mesonNegProdCost q 0 - mesonNegProdCost q 2) * x 0 = 0 := by linarith
+    exact (mul_eq_zero.mp h).resolve_left (sub_pos.mpr hslack_0).ne'
+  have hx1 : x 1 = 0 := by
+    have h : (mesonNegProdCost q 1 - mesonNegProdCost q 2) * x 1 = 0 := by linarith
+    exact (mul_eq_zero.mp h).resolve_left (sub_pos.mpr hslack_1).ne'
+  funext i
   fin_cases i
-  · exact hslack_0
-  · exact hslack_1
-  · exact absurd rfl hi
+  · simp [hx0]
+  · simp [hx1]
+  · simp only [Fin.reduceFinMk, Fin.isValue, Pi.single_eq_same]
+    linarith
 
 end BootstrapGapClosures
 

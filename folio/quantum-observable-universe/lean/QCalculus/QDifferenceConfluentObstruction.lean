@@ -227,7 +227,7 @@ theorem binding_period_is_carrier_stripped (f : ℕ → ℕ) (m : ℕ) :
   have hm1 : ((m : ℚ) + 1) ≠ 0 := by positivity
   rw [Nat.factorial_succ]
   push_cast
-  field_simp
+  rw [← div_div, div_mul_cancel₀ _ hm]
 
 /-- **The stripped binding period satisfies the C1 kernel.** For the binding
     period `p_n = f_n/n` (any `f` with the involution recurrence), its

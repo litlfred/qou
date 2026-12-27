@@ -4,6 +4,7 @@ import json, sys, os
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from mpmath import mp, mpf, sqrt
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 with mp.workdps(50):  # scoped precision, no global mp.dps assignment
     def load():
         w = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../master-atlas-80dps.witness.json")))
@@ -35,7 +36,9 @@ with mp.workdps(50):  # scoped precision, no global mp.dps assignment
             num += wgt * (dirac(n, j) + shift(n, l)); den += wgt
         return num / den
     # arm L scale from sourced 1S-2S
-    NU_EXP = mpf("2466061413187.035") * 1000   # Hz; CODATA table value is in kHz
+    # MPQ 2011 1S-2S (kHz), read from the bound-state QED bridge witness rather than retyped.
+    _bq = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../standard_model/qou-substrate-boundstate-qed-and-crossing-bridge.witness.json")))
+    NU_EXP = mpf(_bq["data"]["comparison_boundary_experimental"]["MPQ2011_H_1S2S_kHz"].split("+-")[0].strip()) * 1000   # Hz
     def nu_D(): return (dirac(2, mpf(1) / 2) - dirac(1, mpf(1) / 2)) * EV_J / H
     resid_hz = NU_EXP - nu_D()
     K_eV = -resid_hz * H / EV_J * 8 / 7           # exp-D = -(7/8)K
@@ -66,4 +69,4 @@ with mp.workdps(50):  # scoped precision, no global mp.dps assignment
                resid_rel=mp.nstr(resid_hz / NU_EXP, 4), rows=rows,
                status="diagnostic, scope (a), Conditional on Form C Rydberg row, nothing wired; arms D and L out-of-model")
     print({k: v for k, v in out.items() if k != "rows"})
-    json.dump(q0_stamped(out, "proton"), open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-lines-v3.witness.json"), "w"), indent=1)
+    json.dump(q0_stamped(out, "proton"), open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-lines-v3.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

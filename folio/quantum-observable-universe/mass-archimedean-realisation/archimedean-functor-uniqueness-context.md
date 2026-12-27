@@ -27,7 +27,7 @@ $\tau_{\text{arch}}$-image of aether pentagon data via $D$ (or
 its multivariate generalisations), and is therefore not an external
 import.
 
-The algebraic / archimedean dichotomy establishes a clean separation between categorical structure and continuum measurement. The mass formula evaluates a closed cycle on the Frobenius-Hopf aether. The non-degenerate Frobenius pairing $\int_A \circ \mu$ identifies $A \cong A^\vee$, making the aether algebra self-dual. This self-duality drives the descent projection $\hat{\tau}_n$ on the endomorphism algebra, which splits the categorical mass endomorphism into a descended baseline component and a transient component localized at the exceptional divisors of the brane tower.
+The algebraic / archimedean dichotomy separates categorical structure from continuum measurement. The mass formula evaluates a closed cycle on the Frobenius-Hopf aether. The non-degenerate Frobenius pairing $\int_A \circ \mu$ identifies $A \cong A^\vee$, making the aether algebra self-dual. This self-duality drives the descent projection $\hat{\tau}_n$ on the endomorphism algebra, which splits the categorical mass endomorphism into a descended baseline component and a transient component localized at the exceptional divisors of the brane tower.
 
 Within this purely algebraic layer, the mass evaluation yields the algebraic quantum volume:
 
@@ -83,9 +83,10 @@ transcendental continuum required for geometric measurement. See
    $D_n$ at $n \geq 3$ is open in the literature (Goncharov 1995
    conjectures); the QOU framework can take it as input where
    needed.
-3. **Suslin's theorem as a cited input.** The result of
-   \cite{suslin1991} is used as a cited input and is not proved
-   here.
+3. **Torsion in the Bloch group.** [Suslin's theorem](#thm:suslin-bloch-group)
+   is proved here with rational coefficients. The integral
+   statement \cite{suslin1991}, which also sees torsion, is not
+   proved here.
 
 **Witness**
 

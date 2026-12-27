@@ -59,17 +59,6 @@ Way (`qou-8lxd`) derivation-gap beans (`qou-ha6c`, `qou-qneo`, `qou-5iaz`) under
 
 namespace QOU.EightfoldWay.QuarkMassExtractionGatesAndStrongCouplingScaleReframing
 
-/-- Constructive helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-ha6c` — Light Quark `4-B` Gate, Four `E_EM` Exclusions, & `M6` Orientation -/
 
 /-- **Rank-`1` Shift Underdetermination & `CAL-3` Condensate Circularity (`qou-ha6c`).**
@@ -159,7 +148,7 @@ theorem m6_np_sign_bit_and_pivotal_ratio
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hqi_lt1 : qi < 1 := by
     have hs : q * (1 - qi) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro o
     cases o <;> simp [pivotalUp, pivotalDown]
@@ -229,10 +218,10 @@ theorem ordered_content_injective_and_hyperfine_gate
       0 < 2 * (q - qi) ^ 2 * (q + qi) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     have hs : q * (1 - qi) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   refine ⟨?_, by decide, by decide, by decide, ⟨by ring, by ring⟩, by ring, ?_⟩
   · intro b1 q1 b2 q2 hEq
     simp only [orderedMesonContent, Prod.mk.injEq, neg_inj] at hEq
@@ -308,7 +297,7 @@ theorem three_strand_wedderburn_unity_and_free_exponent_antifit
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
   have hqi_lt1 : qi < 1 := by
     have hs : q * (1 - qi) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   refine ⟨?_, ?_, ?_, ?_⟩
   · linear_combination (-3 * q - 3 * qi) * hq
   · linear_combination (-2 * q ^ 3 * qi - 2 * q * qi ^ 3 - 4 * q * qi) * hq

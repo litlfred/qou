@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
     "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
-    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators"
+    "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-lepton-number-categorical",
   "tags": [

@@ -1,0 +1,3 @@
+Items 1 and 2 use Mathlib: the support of a swap $(i\,j)$ is $\{i, j\}$, a permutation with support of size two is a swap (`Perm.card_support_eq_two`), and a swap has sign $-1$. The double exchange is checked by `decide` and by multiplicativity of sign. Item 3 is checked by `decide`.
+
+For item 4, $q\,q^{-1} = 1$ gives $q\,(q + q^{-1} - 2) = q^2 - 2q + 1$. If $[2]_q = 2$ the left side is $0$. Conversely, if $(q-1)^2 = 0$, multiply $q\,([2]_q - 2) = 0$ by $q^{-1}$. In a domain $(q-1)^2 = 0$ forces $q = 1$. For item 5, write the norm as $[2]_q\,2^{-1} p^{-1}$ (`quotientHabiroNorm_one_factor`). If it equals $p^{-1}$, multiply both sides by $p$ and by $2$. Conversely $[2]_q = 2$ gives $2 \cdot 2^{-1} = 1$. $\square$

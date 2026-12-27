@@ -7,7 +7,7 @@ If $h_3(c) = 0$, the reduced cubic factors as
 \end{equation}
 ```
 
-Either $z = 0$ (the spacetime origin), or $p_1(c)$ satisfies the quadratic $p_1(c)^2 + 5zp_1(c) + 8z^2 = 0$. The discriminant of this quadratic (in $p_1(c)$) is $25z^2 - 32z^2 = -7z^2$, which is negative for real $z \ne 0$. Over $\mathbb{C}$, the two solutions are
+Either $z = 0$ (the weak origin), or $p_1(c)$ satisfies the quadratic $p_1(c)^2 + 5zp_1(c) + 8z^2 = 0$. The discriminant of this quadratic (in $p_1(c)$) is $25z^2 - 32z^2 = -7z^2$, which is negative for real $z \ne 0$. Over $\mathbb{C}$, the two solutions are
 
 $$
   p_1(c) =  z\frac{-5 \pm \sqrt{-7}}{2}.

@@ -102,7 +102,9 @@ DEBT = {
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bM?Differentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
         r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\["
-        r"|\bgaussianReal\b|\bgaussianPDF\w*|\bMeromorphic\w*|∀ᵐ",
+        r"|\bgaussianReal\b|\bgaussianPDF\w*|\bMeromorphic\w*|∀ᵐ"
+        # maps of class C^n, and derivatives of maps between manifolds
+        r"|\bContM?Diff\w*|\bmfderiv\w*|\bIsManifold\b",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
     "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
@@ -597,6 +599,9 @@ def write_table(path: str, inv: dict) -> None:
 # casts `(n : ℝ)` of a natural number, and a floor or a ℕ-valued function in the exponent.
 SELFTEST = [
     ("theorem t (f : ℂ → ℂ) (h : MeromorphicAt f 0) : MeromorphicAt f 0 := h", "archimedean"),
+    ("theorem t (hf : ContMDiff I J n f) : ContMDiff I J n f := hf", "archimedean"),
+    ("theorem t (hf : ContDiff ℝ n f) : ContDiff ℝ n f := hf", "archimedean"),
+    ("theorem t : mfderiv I J f x v = w := sorry", "archimedean"),
     ("theorem t (P : ℂ → Prop) (h : ∀ᶠ y in 𝓝 0, P y) : P 0 := h.self_of_nhds", "archimedean"),
     ("theorem t (A θ : ℝ) (h : 0 < A) : A ^ θ = A ^ θ := rfl", "archimedean"),
     ("theorem t {t c : ℝ} : (2 : ℝ) ^ ((c - 1) / 2) * t = t := sorry", "archimedean"),

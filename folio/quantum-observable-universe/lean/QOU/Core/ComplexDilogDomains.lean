@@ -94,6 +94,10 @@ theorem mem_invDomain_iff {w : ℂ} : w ∈ invDomain ↔ (w.re < 0 ∨ w.im ≠
   simp only [invDomain, Set.mem_neg, Complex.mem_slitPlane_iff, Complex.neg_re,
     Complex.neg_im, neg_pos, neg_ne_zero]
 
+/-- A point off the real axis is in `invDomain`. -/
+theorem mem_invDomain_of_im_ne_zero {z : ℂ} (h : z.im ≠ 0) : z ∈ invDomain :=
+  mem_invDomain_iff.mpr (Or.inr h)
+
 theorem neg_mem_slitPlane_of_mem_invDomain {w : ℂ} (hw : w ∈ invDomain) :
     -w ∈ Complex.slitPlane := hw
 
@@ -188,6 +192,32 @@ theorem one_sub_ofReal_mem_slitPlane {s : ℝ} (hs : s ≤ 0) :
   refine Or.inl ?_
   simp only [Complex.sub_re, Complex.one_re, Complex.ofReal_re]
   linarith
+
+/-- **`1 − y·z` stays in the slit plane for every `y` off the cut `[1,∞)`.**
+
+`y.im ≠ 0 ∨ y.re < 1` *is* `ℂ ∖ [1,∞)`, since the cut is `{y : y.im = 0 ∧ 1 ≤ y.re}`.
+
+Off the real axis the imaginary part does the work — `Im(1 − yz) = −z·(Im y)`,
+which is non-zero for `z > 0`, and at `z = 0` the point is `1`. On the real axis
+below `1` the real part does it: `Re(1 − yz) = 1 − z·(Re y) ≥ 1 − max(Re y, 0) > 0`
+for `z ∈ [0,1]`. -/
+theorem mem_slitPlane_one_sub_mul {y : ℂ} (hy : y.im ≠ 0 ∨ y.re < 1)
+    {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) : 1 - y * (z : ℂ) ∈ slitPlane := by
+  have hre : (1 - y * (z : ℂ)).re = 1 - z * y.re := by simp; ring
+  have him : (1 - y * (z : ℂ)).im = -(z * y.im) := by simp; ring
+  rcases hy with him0 | hre1
+  · -- off the real axis: only `z = 0` can put us on the axis, and that point is `1`
+    rcases eq_or_lt_of_le hz0 with rfl | hzpos
+    · exact mem_slitPlane_iff.2 (Or.inl (by simp))
+    · refine mem_slitPlane_iff.2 (Or.inr ?_)
+      rw [him]
+      exact neg_ne_zero.mpr (mul_ne_zero (ne_of_gt hzpos) him0)
+  · -- on or off the axis, `Re y < 1` keeps the real part positive on `[0,1]`
+    refine mem_slitPlane_iff.2 (Or.inl ?_)
+    rw [hre]
+    rcases le_or_gt y.re 0 with h | h
+    · nlinarith
+    · nlinarith
 
 end QOU.MathlibExt
 

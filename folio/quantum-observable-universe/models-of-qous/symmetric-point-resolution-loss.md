@@ -20,4 +20,4 @@ which is bar-invariant, as $w_\lambda(q) = w_\lambda(q^{-1})$ requires, and posi
 | $\varepsilon^2$ | degeneracy resolution (the $n = 6$ channel splitting between two three-strand blocks, coefficient $5/18$) |
 | $\varepsilon^3$ | categorical gap bound $\tfrac{1}{2}(q - q^{-1})(q-1)^2$ |
 
-Every structure survives the limit surreally—as a positive infinitesimal of definite order—while only the standard parts of the gap quantities vanish. The classical point is not an impoverished theory but an unresolved one. This is verified numerically to fifty digits.
+Every structure survives the limit surreally, as a positive infinitesimal of definite order, while only the standard parts of the gap quantities vanish. The classical point is not an impoverished theory but an unresolved one. This is verified numerically to fifty digits.

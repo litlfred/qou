@@ -8,4 +8,7 @@ $$
   F^{t}(x)_i = F^{t}(y)_i .
 $$
 
-Nothing is assumed about $S$, $I$ or $A$: no finiteness, order or ring structure. If $\to$ is contained in a strict order on a finite set $S$, ranking the elements of $S$ gives a potential (standard; not formalised here). In part 4, $R_t(D)$ is the set of indices joined to $D$ by a walk of exactly $t$ steps of $\sim$; when $\sim$ is reflexive it is the set of indices within $t$ steps of $D$. The argument of part 3 applied to a finite cascade $s_0 \to \cdots \to s_k$ gives $E(s_k) + k \le E(s_0)$, so every cascade from $s$ has at most $E(s)$ moves; this remark is an immediate consequence of the same induction and is not a separate formal statement.
+5. *(Length.)* Every cascade $s = s_0 \to \cdots \to s_k$ has $E(s_k) + k \le E(s)$, so at most $E(s)$ moves.
+6. *(When a potential exists.)* Let $S$ be finite, and forget $E$. There is a potential $S \to \mathbb{N}$ for $\to$ if and only if no cascade with at least one move returns to its start. In particular there is one if every move goes down in some strict order on $S$.
+
+In parts 1 to 5 nothing is assumed about $S$, $I$ or $A$: no finiteness, order or ring structure. In part 4, $R_t(D)$ is the set of indices joined to $D$ by a walk of exactly $t$ steps of $\sim$; when $\sim$ is reflexive it is the set of indices within $t$ steps of $D$. In part 6 finiteness is needed: on $\mathbb{N} \cup \{\infty\}$ with the moves $\infty \to n$ and $n + 1 \to n$ no cascade returns, but $E(\infty)$ would have to be larger than every $E(n) \ge n$.

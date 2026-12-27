@@ -100,7 +100,10 @@ section Kahler
 /-! The operators `∂ₓ, ∂ᵧ` commute with each other and with the scalars, so together with the
 scalars they generate a commutative algebra. We work in an arbitrary commutative ring `E`
 standing for that algebra: `dx, dy` are the two coordinate derivatives, `i` and `h = ½` are
-scalars, and `r = ρ⁻¹` is the multiplication operator by the inverse conformal factor. -/
+scalars, and `r = ρ⁻¹` is the multiplication operator by the inverse conformal factor. That
+operator does not commute with `∂ₓ, ∂ᵧ`; placing it in `E` is harmless here because it only ever
+stands on the left, and `kahler_identity_left` below states the identity with `r` in an
+arbitrary noncommutative operator ring. -/
 
 variable {E : Type*} [CommRing E]
 
@@ -155,6 +158,33 @@ theorem skew_adjoint_of_closed (τ : A →ₗ[K] K) (δ : A →ₗ[K] A)
   rw [trace_ibp τ δ hleib hclosed]; ring
 
 end TraceDuality
+
+/-! ### The Dolbeault reading, bundled (`prop:dolbeault-reading-square`) -/
+
+/-- **The Kähler identity with the conformal factor on the left.** `E` is the commutative
+algebra of the coordinate derivatives and scalars; `φ : E → S` places it in an arbitrary operator
+ring `S`, where the multiplication operator `r = ρ⁻¹` need not commute with `∂ₓ, ∂ᵧ`. With `r`
+kept on the left, `-r(∂ₓ² + ∂ᵧ²) = 2 · (-2 r ∂_z ∂_z̄)`. -/
+theorem kahler_identity_left {E S : Type*} [CommRing E] [Ring S] (φ : E →+* S)
+    (h i dx dy : E) (hh : 2 * h = 1) (hi : i * i = -1) (r : S) :
+    -(r * φ (dx * dx + dy * dy)) = 2 * (-(2 * r * φ (dz h i dx dy * dzbar h i dx dy))) := by
+  have h4 := congrArg φ (four_dz_dzbar h i dx dy hh hi)
+  rw [map_mul, map_ofNat] at h4
+  rw [← h4]
+  noncomm_ring
+
+/-- **The degree-zero block of the scaled Dolbeault–Dirac square is the Laplacian.**
+(1) For linear `A : V₀ → V₁`, `A' : V₁ → V₀` and `c` with `c² = 2`, the odd operator
+`c · D` squares, on degree `0`, to `(2 A' A x, 0)`: no cross terms and no degree mixing.
+(2) In complex dimension one, `Δ_d = -ρ⁻¹(∂ₓ² + ∂ᵧ²)` equals `2 Δ_∂̄ = 2(-2ρ⁻¹ ∂_z ∂_z̄)`, with
+`ρ⁻¹` an operator on the left that need not commute with the derivatives. -/
+theorem dolbeault_reading {E S : Type*} [CommRing E] [Ring S] (A : V₀ →ₗ[R] V₁)
+    (A' : V₁ →ₗ[R] V₀) (c : R) (hc : c * c = 2) (x : V₀) (φ : E →+* S) (h i dx dy : E)
+    (hh : 2 * h = 1) (hi : i * i = -1) (r : S) :
+    (c • dirac A A') ((c • dirac A A') (x, 0)) = ((2 : R) • A' (A x), 0) ∧
+      -(r * φ (dx * dx + dy * dy)) = 2 * (-(2 * r * φ (dz h i dx dy * dzbar h i dx dy))) := by
+  refine ⟨Prod.ext (scaled_dirac_sq_fst A A' c hc x) ?_, kahler_identity_left φ h i dx dy hh hi r⟩
+  simp
 
 export QOU.PreTranscription.T2BraidedPreFibre
   (biprodOddDirac biprodOddDirac_sq biprodOddDirac_sq_degree_zero

@@ -15,7 +15,7 @@
   "title": "Parity at $q = -1$, odd-step outputs, and real-$q$ polynomial margins",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/speculative-open-problems/blocks/conj-collatz-contact-boundary",
+    "papers/speculative-open-problems/blocks/rem-collatz-contact-boundary",
     "papers/quantum-observable-universe/blocks/def-two-q-adic-valuation",
     "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift"
   ],

@@ -162,16 +162,7 @@ theorem single_inj (i : ι) : Function.Injective (LinearMap.single R B i) := by
   have h2 := congrFun (congrArg (fun f => f) h) i
   simpa [LinearMap.single_apply] using h2
 
-section Field
-
-variable {R : Type} [Field R] {ι : Type} [Fintype ι] [DecidableEq ι]
-  {B : ι → Type} [∀ i, AddCommGroup (B i)] [∀ i, Module R (B i)]
-  [∀ i, Module.Finite R (B i)] [∀ i, Module.Free R (B i)]
-  {A : Type} [AddCommGroup A] [Module R A]
-
-theorem finrank_range_coordProj (i : ι) :
-    Module.finrank R (LinearMap.range (coordProj (R := R) (B := B) i)) = Module.finrank R (B i) := by
-  rw [range_coordProj, LinearMap.finrank_range_of_inj (single_inj i)]
+variable {A : Type} [AddCommGroup A] [Module R A]
 
 /-- **The pulled-back idempotent** `e.symm ∘ coordProj i ∘ e : A →ₗ[R] A`. -/
 noncomputable def transProj (e : A ≃ₗ[R] (∀ j, B j)) (i : ι) : A →ₗ[R] A :=
@@ -203,6 +194,17 @@ theorem transProj_sum (e : A ≃ₗ[R] (∀ j, B j)) :
     rw [LinearMap.coeFn_sum, Finset.sum_apply]
   rw [this, hsum]
   simp
+
+section Field
+
+variable {R : Type} [Field R] {ι : Type} [Fintype ι] [DecidableEq ι]
+  {B : ι → Type} [∀ i, AddCommGroup (B i)] [∀ i, Module R (B i)]
+  [∀ i, Module.Finite R (B i)] [∀ i, Module.Free R (B i)]
+  {A : Type} [AddCommGroup A] [Module R A]
+
+theorem finrank_range_coordProj (i : ι) :
+    Module.finrank R (LinearMap.range (coordProj (R := R) (B := B) i)) = Module.finrank R (B i) := by
+  rw [range_coordProj, LinearMap.finrank_range_of_inj (single_inj i)]
 
 /-- **The `R`-dimension of the `i`-th pulled-back block** equals `finrank R (B i)`: conjugation by a
 linear equiv preserves rank, and the coordinate-block range is `≃ₗ B i`. -/
@@ -414,8 +416,8 @@ theorem mulLeft_blockScalar (γ : ι → R) :
 
 end C2Decomp
 
-section C2DecompField
-variable {R : Type} [Field R] {ι : Type} [Fintype ι] [DecidableEq ι]
+section C2DecompRing
+variable {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
   {B : ι → Type} [∀ i, Ring (B i)] [∀ i, Algebra R (B i)]
   {A : Type} [Ring A] [Algebra R A]
 
@@ -444,7 +446,7 @@ theorem mulLeft_eq_sum_transProj
   simp only [transProj, LinearMap.comp_apply, LinearEquiv.coe_coe]
   rfl
 
-end C2DecompField
+end C2DecompRing
 
 /-! The single named core `sn_isotypic_specht_split` is stated in §2 above (with the rational
 Wedderburn split `sn_rational_specht_split` derived from it as a corollary).  §5 here consumes it

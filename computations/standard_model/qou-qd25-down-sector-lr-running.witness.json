@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:18:37.944780+00:00",
-  "commitSha": "5c6f9e182608aeaaf4978dcdbc55d752146d1802",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:53.076312+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_identities_zero_defect",
@@ -110,10 +110,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 72,
+  "durationMs": 13,
   "computation": "qou-qd25-down-sector-lr-running",
   "scriptFile": "qou_qd25_down_sector_lr_running_probe.py",
-  "scriptHash": "5ae026cf2976",
+  "scriptHash": "11ece2174940",
   "scriptCommitSha": "5c6f9e182608aeaaf4978dcdbc55d752146d1802",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -124,7 +124,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -2982,8 +2982,11 @@
         "Flavor-blind RG invariance of m_s/m_d (Lean Theorem 2) holds to < 1e-100 across SM, Doublet LR, Triplet LR, and Pati-Salam; hence no choice of UV scale or LR beta function changes m_s/m_d for fixed c_GJ (c_GJ = 3 gives ~22.9, c_GJ = [3]_{q_0} gives ~22.7, vs FLAG 19.9(3)), cleanly isolating the ~14% m_s/m_d offset as a genuine UV/threshold matching premise (DownSectorLRUVMatchingPremise)."
       ]
     },
-    "runtime_seconds": "24.175"
+    "runtime_seconds": "7.241"
   },
+  "caveats": [
+    "Measured inputs: none in the model arms beyond m_e (CAL-1) and the q_0 pin. The Buttazzo diagnostic arm runs the couplings of Buttazzo et al. (2013) and is an external cross- check, not a prediction."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

@@ -10,78 +10,78 @@
   "readings": {
     "baseline": {
       "main_excluding_28_29": {
-        "qbeta_1009_median_pct": "11.7496695686",
-        "qbeta_1009_rms_MeV": "1.10116535049",
+        "qbeta_1009_median_pct": "11.7498986082",
+        "qbeta_1009_rms_MeV": "1.10087723527",
         "n_transitions": 951,
-        "proton_magic_mean_abs_resid_MeV": "1.64728272616",
+        "proton_magic_mean_abs_resid_MeV": "1.64585110497",
         "n_proton_magic": 82,
-        "oxygen_to_fluorine_mean_resid_MeV": "5.71246468007",
+        "oxygen_to_fluorine_mean_resid_MeV": "5.70900688103",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.568232916016",
+        "binding_median_pct": "0.56823449835",
         "n_nuclides": 2476
       },
       "all": {
-        "qbeta_1009_median_pct": "11.9825238564",
-        "qbeta_1009_rms_MeV": "1.11973274784",
+        "qbeta_1009_median_pct": "11.9663541431",
+        "qbeta_1009_rms_MeV": "1.11943202254",
         "n_transitions": 1009,
-        "proton_magic_mean_abs_resid_MeV": "1.62560871763",
+        "proton_magic_mean_abs_resid_MeV": "1.62434401284",
         "n_proton_magic": 111,
-        "oxygen_to_fluorine_mean_resid_MeV": "5.71246468007",
+        "oxygen_to_fluorine_mean_resid_MeV": "5.70900688103",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.557105062061",
+        "binding_median_pct": "0.557108202727",
         "n_nuclides": 2548
       }
     },
     "L": {
       "main_excluding_28_29": {
-        "qbeta_1009_median_pct": "11.8944414662",
-        "qbeta_1009_rms_MeV": "0.960842402211",
+        "qbeta_1009_median_pct": "11.8928342223",
+        "qbeta_1009_rms_MeV": "0.960780829837",
         "n_transitions": 951,
-        "proton_magic_mean_abs_resid_MeV": "1.04336568501",
+        "proton_magic_mean_abs_resid_MeV": "1.04215036519",
         "n_proton_magic": 82,
-        "oxygen_to_fluorine_mean_resid_MeV": "2.69441854727",
+        "oxygen_to_fluorine_mean_resid_MeV": "2.69440335711",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.611308875727",
+        "binding_median_pct": "0.611381253347",
         "n_nuclides": 2476
       },
       "all": {
-        "qbeta_1009_median_pct": "12.2148306502",
-        "qbeta_1009_rms_MeV": "1.09331319084",
+        "qbeta_1009_median_pct": "12.2210640325",
+        "qbeta_1009_rms_MeV": "1.09308197822",
         "n_transitions": 1009,
-        "proton_magic_mean_abs_resid_MeV": "1.52356519576",
+        "proton_magic_mean_abs_resid_MeV": "1.52235952254",
         "n_proton_magic": 111,
-        "oxygen_to_fluorine_mean_resid_MeV": "2.69441854727",
+        "oxygen_to_fluorine_mean_resid_MeV": "2.69440335711",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.611308875727",
+        "binding_median_pct": "0.611381253347",
         "n_nuclides": 2548
       }
     },
     "D": {
       "main_excluding_28_29": {
-        "qbeta_1009_median_pct": "12.2148306502",
-        "qbeta_1009_rms_MeV": "1.28729086348",
+        "qbeta_1009_median_pct": "12.2210640325",
+        "qbeta_1009_rms_MeV": "1.2877420387",
         "n_transitions": 951,
-        "proton_magic_mean_abs_resid_MeV": "1.32151408715",
+        "proton_magic_mean_abs_resid_MeV": "1.32506274752",
         "n_proton_magic": 82,
-        "oxygen_to_fluorine_mean_resid_MeV": "-1.11834168417",
+        "oxygen_to_fluorine_mean_resid_MeV": "-1.14199119486",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.681283576346",
+        "binding_median_pct": "0.681282020558",
         "n_nuclides": 2476
       },
       "all": {
-        "qbeta_1009_median_pct": "12.6233879331",
-        "qbeta_1009_rms_MeV": "1.37269215096",
+        "qbeta_1009_median_pct": "12.6193764948",
+        "qbeta_1009_rms_MeV": "1.3728430129",
         "n_transitions": 1009,
-        "proton_magic_mean_abs_resid_MeV": "1.71636979745",
+        "proton_magic_mean_abs_resid_MeV": "1.71903766481",
         "n_proton_magic": 111,
-        "oxygen_to_fluorine_mean_resid_MeV": "-1.11834168417",
+        "oxygen_to_fluorine_mean_resid_MeV": "-1.14199119486",
         "n_oxygen_to_fluorine": 7,
-        "binding_median_pct": "0.677361738136",
+        "binding_median_pct": "0.677362259919",
         "n_nuclides": 2548
       }
     }
   },
-  "oxygen_to_fluorine_drop_MeV": "6.83080636425",
+  "oxygen_to_fluorine_drop_MeV": "6.85099807589",
   "verdict": {
     "q_median_lower": false,
     "proton_magic_lower": true,
@@ -96,7 +96,7 @@
   },
   "scope": "a: tests this one light-band replacement (spherical and first-order deformed Strutinsky) of the production shell table only",
   "engine": "python",
-  "computedAt": "2026-12-26T13:05:47.075819+00:00",
+  "computedAt": "2026-12-28T00:00:57.524971+00:00",
   "scriptHash": "b341317f7175",
-  "commitSha": "41f9fd871cc11add0a8d1efe5f14c0e3901772b2"
+  "commitSha": "3bf117a742b956a56cf6be553cc0f7033b75a8bc"
 }

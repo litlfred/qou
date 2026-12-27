@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:50:41.783742+00:00",
-  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T11:28:37.808529+00:00",
+  "commitSha": "464bb4c16c505c1246d1d39fb170de4925d6afac",
   "assertions": [
     {
       "name": "lean_stage_t2_ring_identities_zero_resid",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 7,
   "computation": "double-lambda-xi-hypernuclei-and-octet-ns",
   "scriptFile": "double_lambda_xi_hypernuclei_and_octet_ns_probe.py",
-  "scriptHash": "afceb5b6510d",
+  "scriptHash": "32e556bfe40c",
   "scriptCommitSha": "1c192174e0be30d0d66268d83a1a1d6c835e1614",
   "precisionMetadata": {
     "compute_dps": 95,
@@ -98,12 +98,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -118,8 +121,8 @@
     "eos_dps": 35,
     "spec_dps": 35,
     "output_dps": 85,
-    "duration_ms": 741630,
-    "engine_version": "python-flint 0.9.0 + mpmath 1.3.0",
+    "duration_ms": 59733,
+    "engine_version": "python-flint 0.9.0 + mpmath 1.4.1",
     "lean_module": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS"
   },
   "data": {
@@ -454,7 +457,7 @@
           "mu_n_MeV": 1400,
           "rho_over_rho0": "4.668589736",
           "Y_p": "0.1278409577",
-          "Y_Lambda": "0.2312876079",
+          "Y_Lambda_hyperon": "0.2312876079",
           "Y_Xi_minus": "0.05823017937",
           "Y_leptons": "0.06961077834",
           "mu_e_with_Xi_MeV": "190.8314957",
@@ -468,7 +471,7 @@
           "mu_n_MeV": 1500,
           "rho_over_rho0": "5.700935880",
           "Y_p": "0.1300913195",
-          "Y_Lambda": "0.2620287315",
+          "Y_Lambda_hyperon": "0.2620287315",
           "Y_Xi_minus": "0.07193081364",
           "Y_leptons": "0.05816050583",
           "mu_e_with_Xi_MeV": "191.9338742",
@@ -482,7 +485,7 @@
           "mu_n_MeV": 1600,
           "rho_over_rho0": "6.769697831",
           "Y_p": "0.1326602169",
-          "Y_Lambda": "0.2753747851",
+          "Y_Lambda_hyperon": "0.2753747851",
           "Y_Xi_minus": "0.08241762020",
           "Y_leptons": "0.05024259666",
           "mu_e_with_Xi_MeV": "193.3460255",

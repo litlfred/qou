@@ -12,10 +12,12 @@ export default conjecture({
   uses: [
     "def:categorical-action",
     "def:q-yang-mills-levi",
-    "conj:variational-einstein-yang-mills",
+    "prop:einstein-equation-frame-variation",
     "def:gravitational-constant",
     "prose:cr-structure-lorentzian-lift",
     "rem:gravitational-coupling-routes",
+    "prop:gravitational-coupling-scale",
+    "prop:scalar-curvature-coupling-no-source",
   ],
   cites: ["fefferman1976", "lee1986", "graham1987", "cap-gover2006"],
   authorNotes: [

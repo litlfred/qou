@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:37:07.226998+00:00",
-  "commitSha": "df29271eaaf3f2159a2ee5bf5f8de24685fe84d4",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:45.532193+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_all_12_stage_t2_identities_zero_defect",
@@ -94,10 +94,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 149,
+  "durationMs": 13,
   "computation": "down-sector-optionA-threshold-ckm",
   "scriptFile": "down_sector_optionA_threshold_ckm_probe.py",
-  "scriptHash": "2f3a510bd499",
+  "scriptHash": "cee4098a2201",
   "scriptCommitSha": "df29271eaaf3f2159a2ee5bf5f8de24685fe84d4",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -108,7 +108,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -627,8 +627,11 @@
       "global_instances": 0,
       "fake_retirements": 0
     },
-    "runtime_seconds": "35.353"
+    "runtime_seconds": "5.602"
   },
+  "caveats": [
+    "Measured inputs: none beyond m_e (CAL-1) and the q_0 pin; PDG, FLAG and CODATA values other than m_e are compared only."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "comparison_boundary_experimental": {

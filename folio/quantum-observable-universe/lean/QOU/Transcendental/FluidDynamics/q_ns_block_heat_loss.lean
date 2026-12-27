@@ -1,4 +1,5 @@
 import CompactQuantumMetrics.OqSU2BudgetLittleQJacobi
+import QOU.FluidDynamics.q_ns_block_weight_lap
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Exp
 
@@ -71,11 +72,11 @@ noncomputable def blockEig (q : ℝ) (n : ℕ) : ℝ := jk (q⁻¹ * q⁻¹) n *
 noncomputable def blockLoss (e : ℕ → ℝ) (T q : ℝ) : ℝ :=
   ∑' n, e n * (1 - Real.exp (-(2 * nuQ q * blockEig q n * T)))
 
-theorem jk_nonneg {x : ℝ} (hx : 0 ≤ x) (n : ℕ) : 0 ≤ jk x n :=
-  Finset.sum_nonneg fun i _ => pow_nonneg hx i
+/-! `jk x n ≥ 0` for `x ≥ 0` is `QOU.FluidDynamics.BlockLadder.jk_nonneg` (any strictly ordered
+commutative ring). -/
 
 theorem blockEig_nonneg {q : ℝ} (hq : 0 < q) (n : ℕ) : 0 ≤ blockEig q n :=
-  mul_nonneg (jk_nonneg (by positivity) n) (jk_nonneg (by positivity) _)
+  mul_nonneg (BlockLadder.jk_nonneg (by positivity) n) (BlockLadder.jk_nonneg (by positivity) _)
 
 theorem nuQ_nonneg {q : ℝ} (hq : 1 ≤ q) : 0 ≤ nuQ q := by
   unfold nuQ

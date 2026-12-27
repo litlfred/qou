@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nucleon-word-sector-trace",
+  "kind": "proposition",
+  "title": "The trace of the nucleon word on each nucleon sector is $3 - (q - q^{-1})^4\\,[3]_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
+    "papers/quantum-observable-universe/blocks/prop-hecke-weight-trace-charge-symmetric"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nucleon-word-sector-trace"
+  ],
+  "tags": [
+    "nucleon",
+    "borromean-word",
+    "weight-space",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NucleonSectorCount.three_sub_trace",
+  "text": "nucleon-word-sector-trace.md",
+  "provenance": "authored"
+}

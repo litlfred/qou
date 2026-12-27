@@ -73,12 +73,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -98,7 +92,7 @@ private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y)
   have hpos : 0 < a * (y - x) := by
     calc a * (y - x) = a * y - a * x := by ring
       _ > 0 := sub_pos.mpr h
-  have hyx : 0 < y - x := pos_of_mul_pos_left ha hpos
+  have hyx : 0 < y - x := pos_of_mul_pos_right hpos ha.le
   linarith
 
 end Helpers
@@ -254,7 +248,7 @@ theorem f7_prefactor_five_way_strict_separation
       _ = q2 * Delta := hanat.2.2.1
       _ = (8 * piR * H1L) * Delta := by rw [hH1L]
       _ = 8 * piR * (H1L * Delta) := by ring
-  have hkapQED2_pos : 0 < kapQED2 := pos_of_mul_pos_left h256pi4_pos (by rw [hQED2]; norm_num)
+  have hkapQED2_pos : 0 < kapQED2 := pos_of_mul_pos_right (by rw [hQED2]; norm_num) h256pi4_pos.le
   have hF7_eq_QED2 : kapF7 = 4 * piR ^ 2 * kapQED2 := by
     apply pos_mul_cancel_left h64pi2_pos
     calc 64 * piR ^ 2 * kapF7 = 1 := hF7
@@ -469,7 +463,7 @@ theorem f7_cubic_root_uniqueness_injectivity_and_monotonicity
         calc S * (A2 - A1) = (A2 - A1) * S := by ring
           _ = c2_2 - c2_1 := hsec
           _ > 0 := sub_pos.mpr hlt
-      have hd := pos_of_mul_pos_left hS_pos hp
+      have hd := pos_of_mul_pos_right hp hS_pos.le
       linarith
   have hlift : 0 < c1 → 0 ≤ c2_1 → h2 < A1 → A0 < A1 := by
     intro hc1pos hc2nn hh2lt
@@ -481,7 +475,7 @@ theorem f7_cubic_root_uniqueness_injectivity_and_monotonicity
     have hrhs : 0 < c1 * (A1 - h2) + c2_1 := by
       have h1 : 0 < c1 * (A1 - h2) := mul_pos hc1pos (sub_pos.mpr hh2lt)
       linarith
-    have hdiff_pos : 0 < A1 - A0 := pos_of_mul_pos_left hA1sq (by rw [hbal]; exact hrhs)
+    have hdiff_pos : 0 < A1 - A0 := pos_of_mul_pos_right (by rw [hbal]; exact hrhs) hA1sq.le
     linarith
   have hbrack : c2_1 < c2_2 → A2 ≤ Amax →
       (A0 ^ 2 - c1) * (A2 - A1) ≤ c2_2 - c2_1 ∧
@@ -618,7 +612,7 @@ theorem f7_three_loop_truncation_hierarchy_and_sub_ppb_bound
       calc (A3 * cubicSecantFactor A0 c1 A2 A3) * (A3 - A2)
           = A3 * (A3 - A2) * cubicSecantFactor A0 c1 A2 A3 := by ring
         _ = c3 := hjump
-    have hpos := pos_of_mul_pos_left hcoef_pos (by rw [hmul]; exact hc3_pos)
+    have hpos := pos_of_mul_pos_right (by rw [hmul]; exact hc3_pos) hcoef_pos.le
     linarith
   have hscale_bound : ∀ K : R, 0 < K → K * c3 < A0 ^ 2 * (A0 ^ 2 - c1) → K * (A3 - A2) < A2 := by
     intro K hK hKc3
@@ -773,9 +767,9 @@ theorem f7_conditional_two_loop_master_theorem
       _ = (8 * P.piR * P.H1L) * P.DeltaB3 := by rw [P.habiro_one_loop_norm]
       _ = 8 * P.piR * (P.H1L * P.DeltaB3) := by ring
   have hc2_pos : 0 < P.c2 :=
-    pos_of_mul_pos_left h64_pos (by rw [hanat.2.2.1]; exact mul_pos hq2_0 hD3_pos)
+    pos_of_mul_pos_right (by rw [hanat.2.2.1]; exact mul_pos hq2_0 hD3_pos) h64_pos.le
   have hc3_pos : 0 < c3 :=
-    pos_of_mul_pos_left h512_pos (by rw [hc3_eq]; exact mul_pos hq2_0 hD4_0)
+    pos_of_mul_pos_right (by rw [hc3_eq]; exact mul_pos hq2_0 hD4_0) h512_pos.le
   have h3loop := f7_three_loop_truncation_hierarchy_and_sub_ppb_bound
     A0 P.H1L h2 P.c2 c3 A1 A2 A3 hA0_pos hc1_lt hc2_pos hc3_pos hA1_ge hA2_ge hA3_ge hr1 hr2 hr3
   have hbring := h3loop.2.2.2 P.piR P.q2 P.DeltaB3 DeltaB4

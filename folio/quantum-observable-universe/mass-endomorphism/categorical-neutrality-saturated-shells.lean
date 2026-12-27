@@ -10,8 +10,12 @@ import MathlibExt.MagicNumbers
 The conjecture asserts that the categorical mass endomorphism `Φ_n`
 at level `n ∈ {8, 20, 28, 50, 82, 126}` is a fixed point of the
 full-twist action on `H_n(q)`. For generic `q` this says that `Φ_n` is
-supported on partitions `λ ⊢ n` of content sum zero. The magic number `2`
-is excluded: neither partition of `2` has content sum zero.
+supported on partitions `λ ⊢ n` of content sum zero
+(`QOU.BraidKnot.FullTwistBlockSupport.fullTwist_fixed_iff`). Every
+self-conjugate `λ` has content sum zero, but not conversely from `n = 15` on
+(at `n = 20`, `(6,4,4,3,3)` has content sum zero). The magic number `2`
+is excluded: neither partition of `2` has content sum zero, so a fixed point
+at `n = 2` is zero (`QOU.BraidKnot.FullTwistBlockSupport.twoStrand_fixed_eq_zero`).
 
 We axiomatise the conjecture as a `class` per AGENTS.md §3b: the
 typeclass instance is the conjectural input; downstream results
@@ -72,8 +76,7 @@ attribute [instance] MassEndoModule.endoMonoid
     `q^{2κ_λ}`), a free `phi` can be taken to be `0`, or the block idempotent
     of any self-conjugate `λ ⊢ n`, and the class holds.  The claim is about one
     specific element, the categorical mass endomorphism `Φ_n`, and `Φ_n` is not
-    defined anywhere in the corpus: `conj:mass-endomorphism-conjecture` is itself
-    a conjecture and lists only candidate constructions.  Encoding this
+    defined anywhere in the corpus.  Encoding this
     conjecture therefore needs (i) a definition of `Φ_n` in a concrete Hecke
     algebra, and (ii) `fullTwist` as the genuine `Δ_n²` there; both fields would
     then become definitions and only `neutrality_left/right` would remain as

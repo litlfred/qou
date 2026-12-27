@@ -5,7 +5,7 @@ This remark records the shape and the cost of the ground-state ordering of the [
 **Combinatorial complexity of clause 1.** Clause 1 quantifies over all $\binom{A}{Z}$ distinct nucleon arrangements, so its full enumeration grows exponentially in $A$ ($\binom{12}{6} = 924$ for ${}^{12}\mathrm{C}$, whereas $\binom{40}{20} \approx 1.4 \times 10^{11}$ for ${}^{40}\mathrm{Ca}$). Clause 2 is greedy and therefore polynomial in $Z$, whereas clause 1 is not. No heuristic polynomial restriction is substituted into the definition itself; any computation evaluating a ground-state ordering for $A \gtrsim 14$ restricts the search space of clause 1 and specifies the chosen restriction explicitly.
 
 *The atomic braid carries the electron shell: the three electronic rows of
-Table 1 — $\mathfrak{p}e$, $\mathfrak{n}e$, $ee$ — are part of the definition,
+Table 1, $\mathfrak{p}e$, $\mathfrak{n}e$ and $ee$, are part of the definition,
 not an optional dressing. It is therefore a different object from the
 electron-free nuclear core $\mathcal{B}_K \in H_{3A}(q)$, which places three
 quark strands on each nucleon and carries no electron content

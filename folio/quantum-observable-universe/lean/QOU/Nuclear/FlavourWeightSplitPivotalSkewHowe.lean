@@ -144,7 +144,8 @@ theorem epsFlavourV3_skewHowe_mirror (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠
   have hq2' : (-q⁻¹) ^ 2 + 1 ≠ 0 := by
     intro h
     apply hq2
-    have e : q ^ 2 * ((-q⁻¹) ^ 2 + 1) = 1 + q ^ 2 := by field_simp
+    have e : q ^ 2 * ((-q⁻¹) ^ 2 + 1) = 1 + q ^ 2 := by
+      linear_combination (q * q⁻¹ + 1) * mul_inv_cancel₀ hq
     rw [h, mul_zero] at e
     linear_combination -e
   rw [epsFlavour_V3_eq (-q⁻¹) hq' hq2', epsFlavour_V3_eq q hq hq2, fV3_skewHowe_mirror q hq hq2]

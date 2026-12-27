@@ -128,11 +128,17 @@ used to say it "would need Möbius machinery Mathlib does not carry in usable fo
 Mathlib now carries the `GL (Fin 2) K` action on `OnePoint K` and the fixed-point
 polynomial (`Mathlib.Topology.Compactification.OnePoint.ProjectiveLine`).
 [`QOU/MassTheory/BranchStabiliserFiniteOrder.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/BranchStabiliserFiniteOrder.lean),
-sorry-free, axioms `propext / Classical.choice / Quot.sound`, over any field `K`:
-`isScalar_of_three_fixed` (three fixed finite points force a scalar matrix),
+sorry-free, axioms `propext / Classical.choice / Quot.sound`. Restated 2026-12-26
+over any integral domain `R` (owner card "Restate over a domain"): the projective
+line is nonzero pairs of `R` up to proportionality, Möbius maps are coefficient
+four-tuples with unit determinant, and no matrix type is used; over a field this is
+the earlier `GL (Fin 2) K` / `OnePoint K` statement:
+`isScalar_of_three_fixed` (three fixed finite points force a scalar map),
 `exists_pow_eq_id_of_mapsTo` (a Möbius map preserving a finite set with three
-finite points has finite order), and `no_finite_invariant_set_of_one_lt` (for
-`q > 1`, `z ↦ q·z` preserves no such set). The bound "order ≤ 6" is not
+finite points has finite order; the group-action step is the stage-`T0` lemma
+`QOU.PreTranscription.T0FiniteOrbitPower.exists_pow_fix_of_mapsTo`), and
+`no_finite_invariant_set_of_one_lt` (for a unit `q > 1`, `z ↦ q·z` preserves no
+such set). The bound "order ≤ 6" is not
 formalised; finiteness is, and finiteness is what the prune uses.
 
 ## One error worth recording

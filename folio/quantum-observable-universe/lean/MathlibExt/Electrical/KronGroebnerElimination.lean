@@ -6,6 +6,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -283,7 +284,7 @@ theorem buchberger_kcl_elimination_eq_kron_schur {n : ℕ} (c0 ci0 : Fin n → K
   congr 1
   have hscalar : (internalDeg c0)⁻¹ * (internalDeg c0 * c i j + ci0 i * c0 j) =
       c i j + ci0 i * c0 j / internalDeg c0 := by
-    field_simp [hd0]
+    linear_combination (c i j) * inv_mul_cancel₀ hd0
   rw [hscalar]
 
 /-- **Degree-2 specialization = Series conductance & additive resistance law:**
@@ -299,8 +300,7 @@ theorem buchberger_degree2_series_resistance {c1 c2 : K}
   refine ⟨?_, ?_⟩
   · simp [kronConductance, hd]
   · rw [inv_div]
-    field_simp [hc1, hc2]
-    ring
+    linear_combination c2⁻¹ * mul_inv_cancel₀ hc1 + c1⁻¹ * mul_inv_cancel₀ hc2
 
 /-- **Degree-3 specialization = Kennelly `Y`–`Δ` transform (both directions):**
 Eliminating a degree-3 star `(y_a, y_b, y_c)` with no direct boundary edges yields
@@ -318,14 +318,19 @@ theorem kennelly_delta_to_star_exact {x y z : K}
     simp [internalDeg, yVec, Fin.sum_univ_three]
   have hden : s / y + s / z + s / x = s ^ 2 / (x * y * z) := by
     have hexpand : s / y + s / z + s / x = s * (x * z + x * y + y * z) / (x * y * z) := by
-      field_simp [hx, hy, hz]
+      linear_combination (-y⁻¹ * s - z⁻¹ * s) * mul_inv_cancel₀ hx
+        + (-x⁻¹ * z⁻¹ * s * x - x⁻¹ * s) * mul_inv_cancel₀ hy
+        + (-x⁻¹ * y⁻¹ * s * x - x⁻¹ * y⁻¹ * s * y) * mul_inv_cancel₀ hz
     rw [hexpand]
     congr 1
     dsimp [s]
     ring
   simp only [kronConductance, yVec, Matrix.cons_val_zero, Matrix.cons_val_one,
     zero_add, hd, hden]
-  field_simp [hx, hy, hz, hs']
+  clear_value yVec s
+  simp only [div_eq_mul_inv, mul_inv, inv_inv]
+  linear_combination (s⁻¹ * s * x + x) * mul_inv_cancel₀ hs' + (s⁻¹ ^ 2 * s ^ 2 * x) * mul_inv_cancel₀ hy
+    + (y⁻¹ * s⁻¹ ^ 2 * s ^ 2 * x * y) * mul_inv_cancel₀ hz
 
 /-- **Master package for `prop:kron-groebner-elimination`:**
 Combines (1) exact `φ₀`-elimination and cleared Kron equality in `MvPolynomial`, (2) normalized

@@ -19,7 +19,7 @@ to a multiple of every other `w^j`.
 * `endo_scalar`: every endomorphism commuting with `Φ` is a constant of `K`;
 * `cyclic`: `1, Φ1, …, Φ^{n−1}1` is a basis and `Φⁿ1 = a z^t`.
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718, Prop. 1.3 (§1.4, p. 670).
 -/
 

@@ -11,7 +11,7 @@ central idempotents gives all six off-diagonal entries identically $0$, the
 diagonal entries $\tau(e_\lambda)$ nonzero, and
 $\sum_\lambda \tau(e_\lambda) = 1$.
 So each stratum is **self**-dual and the annihilator of a stratum
-within $Z$ is the span of the *complementary* idempotents — a set
+within $Z$ is the span of the *complementary* idempotents: a set
 complement, not a rank-reindexed stratum. The asserted pairing is
 identically zero exactly where it claims to be perfect, whenever
 $\ell \neq N - \ell$.
@@ -39,6 +39,6 @@ the Coxeter-length reading fails a dimension count at $n \leq 3$; and the
 rewrite-depth reading is identically zero once the
 [Hecke normal form](#def:hecke-normal-form) fixes $T_w$ as the unique
 normal-form basis indexed by $S_n$.
-**Not claimed:** that the proposition's conclusion is false — only that the step
+**Not claimed:** that the proposition's conclusion is false, only that the step
 it rests on is unestablished, and that the obvious ways to establish it do
 not work.

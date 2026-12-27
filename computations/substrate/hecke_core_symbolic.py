@@ -650,22 +650,21 @@ def _alternating_ordering_sym(Z: int, N: int) -> list[str]:
     return ordering
 
 
-def compute_phi1_full_sym(Z: int, N: int, dps: int = 50) -> mp.mpf:
-    """Symbolic mirror of ``hecke_core.compute_phi1_full`` (no Rust path).
+def _phi1_nuclear_sym(Z: int, N: int, dps: int = 50) -> mp.mpf:
+    """Symbolic mirror of ``hecke_core._phi1_nuclear`` (no ordering cache, no Rust path).
 
     A==2 dedicated formula (``B(D) = α × V̂_e``) is reproduced with
     α = M_E_MEV × 8·G  (where G is Catalan).  The trefoil's V̂_e
     stays symbolic until the final magnitude.
     """
     A = Z + N
-    if A <= 1 and Z == 0:
+    if A <= 1:
         return mp.mpf(0)
 
     if A == 2:
         # Trefoil σ_1^3 on 2 strands → 3 crossings (c=1,d=0) on gen 0.
         chain = [(ONE, sp.Integer(0))] * 3
-        # V_e = w_sym q^3 + w_std (z·M00+M10) + w_alt (-q^{-1})^3
-        # but we route through _chain_V_full_sym for the std block.
+        # Convention D: V_e = tr(σ_1^3) = z·a + b with σ_1^3 = a σ_1 + b.
         V_e_sym = _chain_V_full_sym(chain)
         # Catalan + Borromean scale (numerical at the end). Both M_E_MEV
         # and CATALAN imported from experimental_constants per Gemini review
@@ -674,6 +673,23 @@ def compute_phi1_full_sym(Z: int, N: int, dps: int = 50) -> mp.mpf:
         alpha = mp.mpf(M_E_MEV) * 8 * mp.mpf(CATALAN)
         V_num = evalf_at_q0(V_e_sym, dps=dps)
         return alpha * abs(V_num)
+
+    return _phi1_from_ordering_sym(_alternating_ordering_sym(Z, N), dps=dps)
+
+
+def compute_phi1_full_sym(Z: int, N: int, dps: int = 50) -> mp.mpf:
+    """Symbolic mirror of ``hecke_core.compute_phi1_full`` (no Rust path).
+
+    Like the legacy routine it has no A==2 branch: the deuteron formula
+    B(D) = α·|V̂_e| is a binding energy in MeV and belongs to
+    ``_phi1_nuclear`` (mirrored by ``_phi1_nuclear_sym``), not to the
+    dimensionless Φ₁ = Σ ln|V̂_i|.  Until 2026-12-26 this function carried
+    that branch, so at (Z, N) = (1, 1) it returned 3.177 MeV where the legacy
+    Φ₁ is −0.0431.
+    """
+    A = Z + N
+    if A <= 1 and Z == 0:
+        return mp.mpf(0)
 
     ordering = _alternating_ordering_sym(Z, N) + ["e"] * Z
     return _phi1_from_ordering_sym(ordering, dps=dps)

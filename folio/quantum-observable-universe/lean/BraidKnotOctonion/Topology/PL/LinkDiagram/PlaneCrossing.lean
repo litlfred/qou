@@ -11,7 +11,7 @@ set_option autoImplicit false
 # Two edges in the plane with a common inner point
 
 * `crosses_or_overlap`: they cross, or they lie on one line and share two of their ends.
-* `Crosses.hull_line`: the hull of the four ends of a crossing meets the line of an edge in this edge.
+* `PlaneCrosses.hull_line`: the hull of the four ends of a crossing meets the line of an edge in this edge.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -50,7 +50,7 @@ lemma exists_param {p x y : ℝ × ℝ} (hxy : x ≠ y) (h : side x y p = 0) : �
 /-- **Two edges with a common inner point** cross, or share two of their ends. -/
 theorem crosses_or_overlap (hab : a ≠ b) (hcd : c ≠ d) (h1 : q ∈ segment ℝ a b) (h2 : q ∈ segment ℝ c d)
     (ha : q ≠ a) (hb : q ≠ b) (hc : q ≠ c) (hd : q ≠ d) :
-    Crosses a b c d ∨ Crosses c d a b ∨ ∃ u v, u ≠ v ∧ u ∈ segment ℝ a b ∧ u ∈ segment ℝ c d ∧ v ∈ segment ℝ a b ∧
+    PlaneCrosses a b c d ∨ PlaneCrosses c d a b ∨ ∃ u v, u ≠ v ∧ u ∈ segment ℝ a b ∧ u ∈ segment ℝ c d ∧ v ∈ segment ℝ a b ∧
       v ∈ segment ℝ c d ∧ (u = a ∨ u = b ∨ u = c ∨ u = d) ∧ (v = a ∨ v = b ∨ v = c ∨ v = d) := by
   obtain ⟨s', s, hs', hs, hss, rfl⟩ := h1
   obtain ⟨t', t, ht', ht, htt, e⟩ := h2

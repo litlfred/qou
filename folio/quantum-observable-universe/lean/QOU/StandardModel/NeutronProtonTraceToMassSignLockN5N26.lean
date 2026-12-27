@@ -81,17 +81,6 @@ namespace QOU.StandardModel.NeutronProtonTraceToMassSignLockN5N26
 
 open QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 
-/-- Constructive strict-ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 /-- Constructive unit-interval power bound: if `0 ≤ v` and `v ≤ 1`, then `v ^ (k + 1) ≤ v`. -/
 private lemma pow_succ_le_self_of_unit_interval
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -291,7 +280,7 @@ theorem cleared_fidelity_ordering_trichotomy
     · intro hlt
       have hsub : 0 < clearedXUUD q - clearedXUDD q := sub_pos.mpr hlt
       rw [hfac, mul_comm] at hsub
-      have hqm1 : 0 < q ^ 2 - 1 := pos_of_pos_mul_pos hsos_pos hsub
+      have hqm1 : 0 < q ^ 2 - 1 := pos_of_mul_pos_right hsub hsos_pos.le
       exact hsq_iff_gt.mp (by linarith)
     · intro h1
       have hqm1 : 0 < q ^ 2 - 1 := sub_pos.mpr (hsq_iff_gt.mpr h1)
@@ -302,7 +291,7 @@ theorem cleared_fidelity_ordering_trichotomy
     · intro hlt
       have hsub : 0 < clearedXUUD q - clearedXUDDSuffix q := sub_pos.mpr hlt
       rw [hfac_suf, mul_comm] at hsub
-      have hqm1 : 0 < q ^ 2 - 1 := pos_of_pos_mul_pos hsos_suf_pos hsub
+      have hqm1 : 0 < q ^ 2 - 1 := pos_of_mul_pos_right hsub hsos_suf_pos.le
       exact hsq_iff_gt.mp (by linarith)
     · intro h1
       have hqm1 : 0 < q ^ 2 - 1 := sub_pos.mpr (hsq_iff_gt.mpr h1)
@@ -319,7 +308,7 @@ theorem cleared_fidelity_ordering_trichotomy
           _ = -((q ^ 2 - 1) * ((q ^ 4 + q ^ 2 + 1) ^ 2 + q ^ 4)) := by rw [hfac]
           _ = ((q ^ 4 + q ^ 2 + 1) ^ 2 + q ^ 4) * (1 - q ^ 2) := by ring
       rw [hneg] at hsub
-      have h1m : 0 < 1 - q ^ 2 := pos_of_pos_mul_pos hsos_pos hsub
+      have h1m : 0 < 1 - q ^ 2 := pos_of_mul_pos_right hsub hsos_pos.le
       exact hsq_iff_lt.mp (by linarith)
     · intro h1
       have h1m : 0 < 1 - q ^ 2 := sub_pos.mpr (hsq_iff_lt.mpr h1)
@@ -374,7 +363,7 @@ theorem sub_vacuum_fidelity_ordering_on_cone
     rw [hpoly]
     linarith
   have hfactor_pos : 0 < 4 * q * (q ^ 2 + 1) ^ 2 - (q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1) :=
-    pos_of_pos_mul_pos (by norm_num : (0 : R) < 256) h256_pos
+    pos_of_mul_pos_right h256_pos (le_of_lt (by norm_num : (0 : R) < 256))
   have hmul : 0 < q ^ 2 * (4 * q * (q ^ 2 + 1) ^ 2 - (q ^ 4 + q ^ 2 + 2) * (q ^ 4 + 1)) :=
     mul_pos hq2_pos hfactor_pos
   have hdiff_eq :
@@ -477,9 +466,9 @@ theorem six_uud_gt_seven_udd_on_patch_cone
     ring
   have h3125 : (0 : R) < 3125 := by norm_num
   have hp_all : 0 < 6 * clearedXUUD q - 7 * clearedXUDD q :=
-    pos_of_pos_mul_pos h3125 (by rw [hid_all]; linarith)
+    pos_of_mul_pos_right (by rw [hid_all]; linarith) h3125.le
   have hp_suf : 0 < 6 * clearedXUUD q - 7 * clearedXUDDSuffix q :=
-    pos_of_pos_mul_pos h3125 (by rw [hid_suf]; linarith)
+    pos_of_mul_pos_right (by rw [hid_suf]; linarith) h3125.le
   exact ⟨by linarith, by linarith⟩
 
 /-- **Scale-Free Transcendental-Free Algebraic Certificate `Δm_vol > m_e` (`Q_{β⁻}^vol(n) > 0`):**
@@ -518,7 +507,7 @@ theorem algebraic_volume_split_exceeds_electron_mass
     linarith
   have h3 : clearedXUUD q * me < clearedXUUD q * dmVol := lt_of_lt_of_le h2 (le_trans h1 hlog_lb)
   have h4 : 0 < clearedXUUD q * (dmVol - me) := by linarith
-  have h5 : 0 < dmVol - me := pos_of_pos_mul_pos huud_pos h4
+  have h5 : 0 < dmVol - me := pos_of_mul_pos_right h4 huud_pos.le
   exact ⟨by linarith, h5⟩
 
 /-! ## Section 3: Intra-Nucleon Coulomb Split, Two-Channel Mirror Impossibility, & Zero-Instance `N5TraceOnlyNucleonMassPremise` -/

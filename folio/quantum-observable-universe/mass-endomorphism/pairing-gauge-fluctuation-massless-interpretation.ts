@@ -14,7 +14,7 @@ export default remark({
   ],
   uses: [
     "prop:pairing-gauge-fluctuation-massless",
-    "conj:mass-endomorphism",
+    "def:mass-identity",
     "def:frobenius-pairing",
   ],
 });

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-forward-chain-cut-flux",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:forward-chain-cut-flux",
+  "kind": "proposition",
+  "title": "Energy flux across a cut in a chain of transfers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-one-link-transfer-dissipation-scales"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-forward-chain-cut-flux"
+  ],
+  "tags": [
+    "energy-flux",
+    "cascade",
+    "model",
+    "infinitesimal"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ChainCutFlux.flux_not_infinitesimal_window",
+  "text": "forward-chain-cut-flux.md",
+  "provenance": "authored"
+}

@@ -67,7 +67,7 @@ both:
 * half-integer grid — `c₃ = 7` gives `0.5` (22.01 % low), `c₃ = 8` gives `1.0` (55.98 % high);
 * quarter-integer grid — `c(³H)+c(³He) = 15` gives `0.75`, 16.98 % high.
 
-`no_quarter_lattice_point_is_measured` and `quarter_lattice_gap` prove the finer of the
+`quarter_lattice_ne_of_mem_gap` and `quarter_lattice_gap` prove the finer of the
 two: every integer `m` keeps `m/4 - 3` at least `161468/1483044 ≈ 0.10887` from the
 measured ratio.
 
@@ -242,24 +242,17 @@ theorem muOfCrossings_halving_immaterial (c₂ c₃ : R) :
   unfold muOfCrossings
   rw [div_eq_inv_mul, div_eq_inv_mul, bRatio_scale_invariant _ _ _ (by norm_num)]
 
-/-! ## 3. The lattice obstruction -/
+/-! ## 3. The lattice obstruction
 
-/-- The measured `b₃/b₂` from AME2020, exactly:
-`b₂ = 2.224566`, `B̄(3) = 8.0999205`, `b₃ = B̄(3) - 3b₂ = 1.4262225`. -/
-def rMeasured : ℚ := 950815 / 1483044
+Stated for every real target `r` in the gap. The measured `b₃/b₂ ≈ 0.6411` lies in it; that is a
+comparison with data and is made in the header only. -/
 
-/-- The measured ratio sits strictly inside the gap `(1/2, 3/4)` of the
-quarter-integer lattice. -/
-theorem rMeasured_mem_gap : (1:ℚ)/2 < rMeasured ∧ rMeasured < 3/4 := by
-  constructor <;> · unfold rMeasured; norm_num
-
-/-- **No integer carrier assignment reproduces the measured `b₃`.** With `c₂ = 2` and
+/-- **No integer carrier assignment lands inside a lattice gap.** With `c₂ = 2` and
 `μ_triple` the isospin average of two integer crossing counts, `b₃/b₂` lands on the
-quarter-integer lattice `m/4 - 3`, which misses `rMeasured` for every `m`. -/
-theorem no_quarter_lattice_point_is_measured (m : ℤ) :
-    (m : ℚ) / 4 - 3 ≠ rMeasured := by
+quarter-integer lattice `m/4 - 3`, which misses every `r` in the open gap `(1/2, 3/4)`. -/
+theorem quarter_lattice_ne_of_mem_gap {r : ℚ} (hlo : 1 / 2 < r) (hhi : r < 3 / 4) (m : ℤ) :
+    (m : ℚ) / 4 - 3 ≠ r := by
   intro hEq
-  obtain ⟨hlo, hhi⟩ := rMeasured_mem_gap
   rw [← hEq] at hlo hhi
   -- `1/2 < m/4 - 3 < 3/4` forces `14 < m < 15`
   have h14 : (14 : ℚ) < (m : ℚ) := by linarith
@@ -268,22 +261,19 @@ theorem no_quarter_lattice_point_is_measured (m : ℤ) :
   have h15' : m < (15 : ℤ) := by exact_mod_cast h15
   omega
 
-/-- **And it misses by a fixed amount.** Every quarter-integer lattice point stays at
-least `161468/1483044 ≈ 0.10887` from the measured ratio — `16.98 %` of it. The nearest
-is `m = 15`, i.e. `c(³H) + c(³He) = 15`; the half-integer grid of a *single* `A = 3`
-carrier is a sublattice, so it misses by at least as much (in fact `c₃ = 7`, `22.01 %`). -/
-theorem quarter_lattice_gap (m : ℤ) :
-    161468 / 1483044 ≤ |(m : ℚ) / 4 - 3 - rMeasured| := by
-  obtain ⟨hlo, hhi⟩ := rMeasured_mem_gap
+/-- **And it misses by the distance to the nearer endpoint.** Every quarter-integer lattice
+point stays at least `min (r - 1/2) (3/4 - r)` from `r`. The two candidates are `m = 14` and
+`m = 15`; the half-integer grid of a *single* `A = 3` carrier is a sublattice, so it misses by
+at least as much. -/
+theorem quarter_lattice_gap {r : ℚ} (hlo : 1 / 2 < r) (hhi : r < 3 / 4) (m : ℤ) :
+    min (r - 1 / 2) (3 / 4 - r) ≤ |(m : ℚ) / 4 - 3 - r| := by
   rcases le_or_gt m 14 with h | h
   · have hm : (m : ℚ) ≤ 14 := by exact_mod_cast h
     rw [abs_of_nonpos (by linarith)]
-    unfold rMeasured at hlo ⊢
-    linarith
+    exact (min_le_left _ _).trans (by linarith)
   · have hm : (15 : ℚ) ≤ (m : ℚ) := by exact_mod_cast h
     rw [abs_of_nonneg (by linarith)]
-    unfold rMeasured at hhi ⊢
-    linarith
+    exact (min_le_right _ _).trans (by linarith)
 
 /-! ## 3b. A Brunnian carrier has an EVEN crossing count, which widens the gap -/
 
@@ -296,25 +286,20 @@ theorem brunnian_crossings_even (np nn : ℕ) (h : np = nn) : Even (np + nn) := 
 
 /-- **Under parity the grid coarsens to the half-integers, and the gap widens.** With
 `c(³H)` and `c(³He)` both even their sum is even, so `μ_triple = (c_H + c_He)/4` is a
-*half*-integer, not a quarter-integer: the lattice is `k/2 - 3`. Every point stays at
-least `209293/1483044 ≈ 0.14112` from the measured ratio — **22.01 %** of it, up from the
-16.98 % that ignoring parity allows.
+*half*-integer, not a quarter-integer: the lattice is `k/2 - 3`. For `1/2 < r < 1` every
+point stays at least `min (r - 1/2) (1 - r)` from `r`.
 
 This is what excludes the two nearest points of `quarter_lattice_gap`: `c₃ = 7` and
 `c(³H)+c(³He) = 15` are both **odd**, hence unreachable by Brunnian carriers. -/
-theorem even_lattice_gap (k : ℤ) :
-    209293 / 1483044 ≤ |(k : ℚ) / 2 - 3 - rMeasured| := by
-  obtain ⟨hlo, hhi⟩ := rMeasured_mem_gap
-  have hr1 : rMeasured < 1 := by unfold rMeasured; norm_num
+theorem even_lattice_gap {r : ℚ} (hlo : 1 / 2 < r) (hhi : r < 1) (k : ℤ) :
+    min (r - 1 / 2) (1 - r) ≤ |(k : ℚ) / 2 - 3 - r| := by
   rcases le_or_gt k 7 with h | h
   · have hk : (k : ℚ) ≤ 7 := by exact_mod_cast h
     rw [abs_of_nonpos (by linarith)]
-    unfold rMeasured at hlo ⊢
-    linarith
+    exact (min_le_left _ _).trans (by linarith)
   · have hk : (8 : ℚ) ≤ (k : ℚ) := by exact_mod_cast h
     rw [abs_of_nonneg (by linarith)]
-    unfold rMeasured at hr1 ⊢
-    linarith
+    exact (min_le_right _ _).trans (by linarith)
 
 /-- **A single Brunnian `A = 3` carrier does worse still.** Then `μ_triple = c₃/2` with `c₃`
 even, so `b₃/b₂` is an *integer*: the nearest positive value is `1` at `c₃ = 8`, **55.98 %**

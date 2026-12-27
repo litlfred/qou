@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gmo-epsilon-from-rung-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gmo-epsilon-from-rung-law",
+  "kind": "proposition",
+  "title": "The second-order Gell-Mann–Okubo coefficient is a second difference, and a rung law fixes only its sign",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-second-order-discriminators",
+    "papers/quantum-observable-universe/blocks/rem-meson-mass-splitting"
+  ],
+  "cites": [
+    "references/okubo1962"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson",
+    "mass-formula",
+    "second-order",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.GmoEpsilonFromRungLaw.epsilon_sign_of_rung_law",
+  "text": "gmo-epsilon-from-rung-law.md",
+  "provenance": "authored"
+}

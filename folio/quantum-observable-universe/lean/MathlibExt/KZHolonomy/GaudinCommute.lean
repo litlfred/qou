@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -66,8 +67,11 @@ lemma arnold_triple {z : Fin n → k} (hz : Function.Injective z) (u v : Fin n �
   have h2' : z d - z b ≠ 0 := sub_ne_zero.2 (hz.ne hbd.symm)
   have h3' : z d - z a ≠ 0 := sub_ne_zero.2 (hz.ne had.symm)
   unfold dlogPair
-  field_simp
-  ring
+  have r1 : (z b - z a)⁻¹ = -(z a - z b)⁻¹ := by rw [← neg_sub, inv_neg]
+  have r2 : (z d - z b)⁻¹ = -(z b - z d)⁻¹ := by rw [← neg_sub, inv_neg]
+  have r3 : (z d - z a)⁻¹ = -(z a - z d)⁻¹ := by rw [← neg_sub, inv_neg]
+  simp only [div_eq_mul_inv, r1, r2, r3]
+  linear_combination ((z a - z d)⁻¹*(z b - z d)⁻¹*((u a)*(v b) - (u a)*(v d) - (u b)*(v a) + (u b)*(v d) + (u d)*(v a) - (u d)*(v b))) * mul_inv_cancel₀ h1 + ((z a - z b)⁻¹*(z a - z d)⁻¹*((u a)*(v b) - (u a)*(v d) - (u b)*(v a) + (u b)*(v d) + (u d)*(v a) - (u d)*(v b))) * mul_inv_cancel₀ h2 + (-(z a - z b)⁻¹*(z b - z d)⁻¹*((u a)*(v b) - (u a)*(v d) - (u b)*(v a) + (u b)*(v d) + (u d)*(v a) - (u d)*(v b))) * mul_inv_cancel₀ h3
 
 /-- A single term of the commutator `[gaudinOp u, gaudinOp v]`. -/
 noncomputable def commTerm (ρ : Equiv.Perm (Fin n) →* R) (z u v : Fin n → k) (a b c d : Fin n) :

@@ -41,9 +41,8 @@ in QCD:*
 | (2) | every trace $\tau$ factors through $\pi_Z$ | All observables are gauge-invariant |
 | (3) | $\pi_Z$ fixes every central $x$ | Colour-singlet states are unchanged by the projection |
 
-*The curvature 2-cocycle $F$ encoding the Hecke + Yang–Baxter
-relations
-([curvature-rank stratification](#conj:curvature-rank-gb-stratification))
+*The :refterm[Hecke curvature]{#hecke-curvature-2-cocycle} $F$, the
+defect of the Hecke relations in the BMW algebra,
 plays the role of the **string tension** categorically: $F$ is the
 obstruction to extracting a non-central element through the GB
 filtration, just as the QCD string tension is the obstruction to

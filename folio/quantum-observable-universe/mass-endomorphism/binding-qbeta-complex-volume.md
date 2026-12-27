@@ -131,7 +131,7 @@ The holomorphic tie hypothesis demands that a **single** Askey-Wilson three-term
 
 **The S channel through $\Phi_b$ (conditional wiring)**
 
-For the bar-odd S observable ($S = c_3 + \mathrm{Vol}(4_1)$), the
+For a bar-odd decay observable $S(q_0)$, the
 conjecture's decay side takes the concrete form
 $S(q_0) = \mathrm{Im}\,\mathfrak{V}\bigl(u(q_0)\bigr)$: the Chern–Simons
 part of the **deformed** complex volume at the aether deformation
@@ -140,18 +140,14 @@ theorem for $4_1$ and explicitly computable via Neumann–Zagier; the two
 open inputs — the map $u(q_0)$ and the channel identity — are taken as a
 hypothesis, the deformed-volume channel hypothesis.
 Composed with the argument identification of
-([algebraic-geometric dilogarithm equivalence](../mass-archimedean-realisation/algebraic-geometric-dilog-equivalence.md)),
+([Faddeev's function and the phase of a decay](../mass-archimedean-realisation/faddeev-function-decay-phase.md)),
 three statements are derived from these two hypotheses: the fibre-branch $\Phi_b$ phase at the
 identified argument **is** the deformed Chern–Simons part; the $\Phi_b$
 readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
 sign between the anchors, that forces an aether point $q^{*}$
 where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
-volume purely real. This last is **conditional on a sign flip the data
-does not establish**: each anchor value carries a $\mathrm{Cal}_\pi$ propagated
-uncertainty of $\pm 1.26$ ($130\times$ / $32\times$ the value); only the swing
-of $S$ between the two anchors is resolved (the cross-anchor $c_3$
-difference, with $\mathrm{Vol}(4_1)$ cancelled). So it is a conditional
-structural statement, not an established prediction. This makes precise that $\Phi_b$ touches binding **only**
+volume purely real. This last is **conditional on a sign change that is
+not established**. This makes precise that $\Phi_b$ touches binding **only**
 through this channel: remove the deformed-volume channel hypothesis and
 no binding statement about $\Phi_b$ survives. On the open map $u(q_0)$
 itself, the Neumann–Zagier leading-form family laws are proved
@@ -167,8 +163,7 @@ sign on both sides of $q^{*}$, so none can produce a sign flip
 of $S$ between the two anchors *were one present*. The surviving
 necessary condition is that $u(q_0)$ must cross the diagonal
 $|\mathrm{Re}\,u| = |\mathrm{Im}\,u|$ between the anchors; $u(q_0)$ itself
-stays open. The measured values enter none of these derivations, and the individual anchor signs are not resolved by the data; the resolved
-target is the swing of $S$ between the two anchors, and the onward
+stays open. The measured values enter none of these derivations, and the onward
 identification of this channel with the resurgent monodromy datum
 $A_\omega$ is unsupported (no literature; integrality) and not carried.
 
@@ -257,6 +252,4 @@ $W$-sign test: two solutions of one three-term step transport their Casoratian
 by $W' = -B\,W$, and along a bar-even constant-multiplier
 ladder the channel Casoratian is *invariant* — so
 a measured drift of the physical channel Casoratian reads directly as the
-$k$-dependence of the Askey–Wilson coefficient $B_k$. With $c_3^{\text{even}}$
-now measured exactly, the decisive
-$W_3$ sign test awaits only the $c_4$ rung pair.
+$k$-dependence of the Askey–Wilson coefficient $B_k$.

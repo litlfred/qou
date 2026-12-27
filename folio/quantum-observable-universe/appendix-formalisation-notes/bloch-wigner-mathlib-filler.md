@@ -6,14 +6,14 @@ $$
   D(e^{i\theta}) \;=\; \mathrm{Cl}_2(\theta).
 $$
 
-The logarithm $\log|z|$ vanishes on the unit circle. This restriction covers hyperbolic-knot contributions in the framework. Their shape parameters are roots of unity. 
+The logarithm $\log|z|$ vanishes on the unit circle. This restriction covers the figure-eight knot, the Whitehead link and the Borromean rings, whose shape parameters are roots of unity.
 
 See [Table 1](#tbl:bloch-wigner-mathlib-filler-table1-data).
 
 See [Table 2](#tbl:bloch-wigner-mathlib-filler-table2-data) for added Lean carriers.
 
-The unit-circle restriction supports the hyperbolic-knot Bloch-Wigner chain. Every hyperbolic knot embeddable in :refterm[Bring's surface]{#brings-surface} has unit-circle shape parameters. The general extension $D : \mathbb{C} \setminus \{0,1\} \to \mathbb{R}$ remains an open Mathlib gap.
+The figure-eight knot, the Whitehead link and the Borromean rings have ideal triangulations whose shapes are roots of unity. The general extension $D : \mathbb{C} \setminus \{0,1\} \to \mathbb{R}$ remains an open Mathlib gap.
 
 See [Table 3](#tbl:bloch-wigner-mathlib-filler-table3-data) for remaining blocked components.
 
-This filler assigns every Bloch-Wigner value in the $\alpha_{\text{EM}}$ chain an explicit Lean carrier. The mathematical hierarchy $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ is completely populated. The substantive mathematical content awaits formalization.
+This filler assigns every Bloch-Wigner value in the $\alpha_{\text{EM}}$ chain an explicit Lean carrier. Each level of the hierarchy $\mathrm{Cl}_2 \hookrightarrow D \hookrightarrow \text{hyperbolic volumes}$ has a Lean carrier. The substantive theorems relating the levels are not yet formalised.

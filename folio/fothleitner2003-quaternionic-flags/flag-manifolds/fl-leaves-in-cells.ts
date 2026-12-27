@@ -1,10 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:fl-leaves-in-cells",
-  title: "Proposition 5.6 (Tetraplectic leaves of $\\mathrm{Sp}(n)$)",
-  provedIn: { cite: "fothleitner2003", locator: "§5, Prop. 5.6" },
-  proofs: ["prf:fl-leaves-in-cells"],
-  uses: ["def:fl-tetraplectic-leaf", "fl-bruhat-decomposition", "lem:fl-kappa-multiplicative", "lem:fl-embeddings-respect", "prop:fl-action-multiplicative"],
+export default conjecture({
+  label: "conj:fl-leaves-in-cells",
+  title: "Conjecture (Proposition 5.6 of the source: tetraplectic leaves of $\\mathrm{Sp}(n)$)",
+  tracking: ["qou-3saf"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Stated in the source as Proposition 5.6, whose proof rests on Lemma 5.5, false for n >= 3 (erratum E5.2). What is proved is in `rem:fl-leaves-in-cells-known`." },
+  ],
+  uses: ["def:fl-tetraplectic-leaf", "fl-bruhat-decomposition"],
   cites: ["fothleitner2003"],
 });

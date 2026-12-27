@@ -12,11 +12,12 @@
   ],
   "label": "rem:co2-linear-geometry-and-d0",
   "kind": "remark",
-  "title": "Linear vs bent $CO_2$ geometry and observed dissociation energy",
+  "title": "The straight shape of $CO_2$ and its observed dissociation energy",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-co2-molecular-braid"
+    "papers/quantum-observable-universe/blocks/def-co2-molecular-braid",
+    "papers/quantum-observable-universe/blocks/prop-co2-lp-dual-binding"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-co2-molecular-braid",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-co2-lp-dual-binding",
   "tags": [
     "CO2",
     "linear",

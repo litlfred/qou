@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-garoufalidis-wheeler-modularity-on-generators",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:garoufalidis-wheeler-modularity-on-generators",
+  "kind": "proof",
+  "title": "Proof: modularity on $S$ and $T$, and extension of a cocycle trivial at $T$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-garoufalidis-wheeler-modularity-on-generators"
+  ],
+  "text": "garoufalidis-wheeler-modularity-on-generators-proof.md",
+  "provenance": "authored"
+}

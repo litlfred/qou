@@ -1,7 +1,7 @@
 **Archimedean specialisation.** A first pass at a surreal lift of QOU would catalogue the
 general-purpose obstructions — Lebesgue measure, Hilbert-space
-completion, hyperbolic geometry — that surreal numbers famously
-lack \cite{alling1987}. An honest audit of the **actual** QOU
+completion, hyperbolic geometry — that surreal numbers
+lack \cite{alling1987}. An audit of the QOU
 content, however, finds that most of these obstructions are
 *not triggered* by the main paper. The list below separates the
 obstructions that genuinely bite from those that are only apparent.
@@ -130,7 +130,7 @@ obstructions after audit:
   used only in knot-complement discussion and Möbius energy
   setup; not needed for the mass formula.
 
-**5. Revised summary**
+**5. Summary**
 
 See [Table 2](#tbl:analytic-obstructions-table2-data).
 

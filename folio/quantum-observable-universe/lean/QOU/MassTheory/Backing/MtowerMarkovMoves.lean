@@ -29,6 +29,8 @@ coefficient `1` (`TowerUrsellConnected`, `MassTowerExact`).
 
 set_option autoImplicit false
 
+universe u
+
 namespace QOU.MassTheory.Backing.MtowerMarkovMoves
 
 open QOU.MTowerF3e
@@ -107,18 +109,28 @@ theorem convD_appended (q : ℝ) (hq : 0 < q) :
   · rw [hzb]; unfold ratioNeg; simp only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul]
     ring
 
-/-- The closed forms and the `[4]` duality (item 1, second sentence). -/
+/-- For `q > 0`, `[4]_q = q³ + q + q⁻¹ + q⁻³` is positive, hence a unit. -/
+theorem qInt4_pos (q : ℝ) (hq : 0 < q) : 0 < qInt4 q := by
+  unfold qInt4
+  rw [Ring.inverse_eq_inv']
+  positivity
+
+theorem isUnit_qInt4 (q : ℝ) (hq : 0 < q) : IsUnit (qInt4 q) :=
+  isUnit_iff_ne_zero.mpr (qInt4_pos q hq).ne'
+
+/-- The closed forms and the `[4]` duality (item 1, second sentence). The duality needs
+`[4]_q` to be a unit, which holds since `[4]_q > 0` for `q > 0` (`isUnit_qInt4`). -/
 theorem convD_closed_forms (q : ℝ) (hq : 0 < q) :
     ratioPos q = qInt4 q * Ring.inverse (q ^ 3) ∧ ratioNeg q = qInt4 q * q ^ 3 ∧
     ratioPos q = massE q ∧ ratioPos q * ratioNeg q = qInt4 q ^ 2 ∧
-    (IsUnit (qInt4 q) →
-      ratioPos q * Ring.inverse (qInt4 q) = Ring.inverse (ratioNeg q * Ring.inverse (qInt4 q)) ∧
-      ∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
-        g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q))) := by
+    ratioPos q * Ring.inverse (qInt4 q) = Ring.inverse (ratioNeg q * Ring.inverse (qInt4 q)) ∧
+    ∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
+      g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q)) := by
   have hu : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
   have h2 : IsUnit (q ^ 2 + 1) := isUnit_iff_ne_zero.mpr (by positivity)
+  have h4 : IsUnit (qInt4 q) := isUnit_qInt4 q hq
   exact ⟨ratio_pos q hu h2, ratio_neg q hu h2, ratio_pos_eq_massE q hu h2, ratio_mul q hu h2,
-    fun h4 => ⟨ratio_dual q hu h2 h4, fun g hg => symm_invariant g hg q hu h2 h4⟩⟩
+    ratio_dual q hu h2 h4, fun g hg => symm_invariant g hg q hu h2 h4⟩
 
 end ConventionD
 
@@ -174,8 +186,9 @@ open QOU.SchurWeyl QOU.SchurWeyl.Hecke QOU.SchurWeyl.MTowerF2 QOU.SchurWeyl.MTow
 self-adjoint letter `s` with `s² = 1 + h s` and Markov rule `E_n(a s) = z a`, and `x ∈ S_n`
 with `N x ≠ 0`: both moves `x ↦ x s`, `x ↦ x (s − h)` leave `R_k`, `k < n`, unchanged and append
 `ratioPos q = [4] q⁻³` and `ratioNeg q = [4] q³` respectively; `R₊ = massE q`, `R₊R₋ = [4]²`,
-`R₊/[4]` and `R₋/[4]` are mutually inverse; (2) the two-slot cumulant vanishes; (3) the Ursell
-identities hold. -/
+`R₊/[4]` and `R₋/[4]` are mutually inverse (unconditionally: `[4]_q > 0` for `q > 0`, so it is a
+unit, `isUnit_qInt4`), and every inversion-symmetric `g` takes the same value on them; (2) the
+two-slot cumulant vanishes; (3) the Ursell identities hold for lists in any commutative ring. -/
 theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [StarModule ℝ A]
     {n : ℕ} (T : MarkovTower A (n + 1)) (htower : ∀ k ≤ n, ∀ y, T.E k (T.E n y) = T.E k y)
     (q : ℝ) (hq : 0 < q) (s : A) (hstar : star s = s) (hsq : s * s = 1 + (q - q⁻¹) • s)
@@ -187,10 +200,9 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
     T.ratio n (x * (s - (q - q⁻¹) • 1)) = ratioNeg q ∧
     ratioPos q = qInt4 q * Ring.inverse (q ^ 3) ∧ ratioNeg q = qInt4 q * q ^ 3 ∧
     ratioPos q = massE q ∧ ratioPos q * ratioNeg q = qInt4 q ^ 2 ∧
-    (IsUnit (qInt4 q) →
-      ratioPos q * Ring.inverse (qInt4 q) = Ring.inverse (ratioNeg q * Ring.inverse (qInt4 q)) ∧
-      ∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
-        g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q))) ∧
+    ratioPos q * Ring.inverse (qInt4 q) = Ring.inverse (ratioNeg q * Ring.inverse (qInt4 q)) ∧
+    (∀ g : ℝ → ℝ, (∀ t, g t = g (Ring.inverse t)) →
+      g (ratioPos q * Ring.inverse (qInt4 q)) = g (ratioNeg q * Ring.inverse (qInt4 q))) ∧
     (∀ (hq' : q ≠ 0) (z a b c d : ℝ),
       markovTrace3 q q⁻¹ (mul_inv_cancel₀ hq') (isUnit_sq_add_one q)
             (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
@@ -201,17 +213,18 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
           markovTrace3 q q⁻¹ (mul_inv_cancel₀ hq') (isUnit_sq_add_one q)
             (markovWeight0 q z) (markovWeight1 q z) (markovWeight2 q z)
             (c • (1 : Hecke ℝ q q⁻¹ 2) + d • σ ℝ q q⁻¹ 2 1)) ∧
-    ((∀ (g : ℝ → ℝ) (V : List ℝ),
+    (∀ (R : Type u) [CommRing R],
+    (∀ (g : R → R) (V : List R),
       TowerUrsellConnected.pairSum (fun x y => g (x * y)) V
-        = ((V.length : ℝ) - 1) * (V.map g).sum + TowerUrsellConnected.pairSum
+        = ((V.length : R) - 1) * (V.map g).sum + TowerUrsellConnected.pairSum
           (TowerUrsellConnected.ursell g) V) ∧
-    (∀ (f : ℝ → ℝ) (w : ℝ) (V : List ℝ),
+    (∀ (f : R → R) (w : R) (V : List R),
       TowerUrsellConnected.towerConn f w (1 :: V) = TowerUrsellConnected.towerConn f w V) ∧
-    (∀ (f : ℝ → ℝ) (w c : ℝ) (Vf Va : List ℝ), Vf.length = Va.length →
+    (∀ (f : R → R) (w c : R) (Vf Va : List R), Vf.length = Va.length →
       TowerUrsellConnected.tower (fun x => f x - c) w Vf
           - TowerUrsellConnected.tower (fun x => f x - c) w Va
         = TowerUrsellConnected.tower f w Vf - TowerUrsellConnected.tower f w Va) ∧
-    (∀ {ι : Type} [DecidableEq ι] (G : Finset ι → ℝ) (i j : ι),
+    (∀ {ι : Type} [DecidableEq ι] (G : Finset ι → R) (i j : ι),
       G {i, j} = G ∅ + (G {i} - G ∅) + (G {j} - G ∅)
         + 1 * (G {i, j} - G {i} - G {j} + G ∅))) := by
   have hz : q ^ 3 / (q ^ 2 + 1) ≠ 0 := by positivity
@@ -221,8 +234,8 @@ theorem mtower_markov_moves {A : Type*} [Ring A] [StarRing A] [Algebra ℝ A] [S
   obtain ⟨_, hN1, hN2⟩ := move_neg T htower s _ _ hstar hsq hmark hx
   refine ⟨fun k hk => ⟨hP1 hz k hk, hN1 hzb0 k hk⟩, by rw [hP2 hz hNx, hpos],
     by rw [hN2 hzb0 hNx, hneg], ?_⟩
-  exact (convD_closed_forms q hq).imp_right fun h => h.imp_right fun h => h.imp_right
-    fun h => h.imp_right fun h => ⟨h, fun hq' => two_slot_cumulant q q⁻¹ (mul_inv_cancel₀ hq')
-      (isUnit_sq_add_one q) (isUnit_pow_four_add q), ursell_regrouping⟩
+  obtain ⟨c1, c2, c3, c4, c5, c6⟩ := convD_closed_forms q hq
+  exact ⟨c1, c2, c3, c4, c5, c6, fun hq' => two_slot_cumulant q q⁻¹ (mul_inv_cancel₀ hq')
+      (isUnit_sq_add_one q) (isUnit_pow_four_add q), fun _ _ => ursell_regrouping⟩
 
 end QOU.MassTheory.Backing.MtowerMarkovMoves

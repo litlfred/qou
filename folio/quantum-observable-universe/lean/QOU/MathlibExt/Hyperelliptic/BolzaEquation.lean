@@ -127,7 +127,10 @@ theorem bolza_equation (h2 : (2 : k) ≠ 0) (h5k : (5 : k) ≠ 0)
       have : y = algebraMap k F e * y / (c' * x + d') ^ 3 * (c' * x + d') ^ 3 /
           algebraMap k F e := by
         have he' : algebraMap k F e ≠ 0 := (_root_.map_ne_zero _).2 he
-        field_simp
+        simp only [div_eq_mul_inv]
+        have eQ := mul_inv_cancel₀ (pow_ne_zero 3 hQ)
+        have eE := mul_inv_cancel₀ he'
+        linear_combination (-y * (algebraMap k F e * (algebraMap k F e)⁻¹)) * eQ - y * eE
       rw [this]
       exact div_mem (mul_mem hy' (pow_mem hQE 3)) (E.algebraMap_mem e)
     exact mem_adjoin_of_x_y hd hyL E hxE hyE z

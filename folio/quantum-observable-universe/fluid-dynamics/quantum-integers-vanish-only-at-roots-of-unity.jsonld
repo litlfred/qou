@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quantum-integers-vanish-only-at-roots-of-unity",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-integers-vanish-only-at-roots-of-unity",
+  "kind": "proposition",
+  "title": "A quantum integer vanishes at a root of unity and never at real q > 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-tv-rt-string-net-root-of-unity-only"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-integers-vanish-only-at-roots-of-unity"
+  ],
+  "tags": [
+    "root-of-unity",
+    "quantum-integer",
+    "truncation",
+    "scope"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.real_saddle_clearedQInt_strictly_positive_and_increasing",
+  "text": "quantum-integers-vanish-only-at-roots-of-unity.md",
+  "provenance": "authored"
+}

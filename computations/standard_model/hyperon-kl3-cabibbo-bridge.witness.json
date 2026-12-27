@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-25T09:50:13.363168+00:00",
-  "commitSha": "bc6d5a491cff5fcac9ef100eefbf660fc9384d73",
+  "computedAt": "2026-12-26T14:07:27.716135+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "symbolic_verification_zero_defects",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 97,
+  "durationMs": 12,
   "computation": "hyperon-kl3-cabibbo-bridge",
   "scriptFile": "hyperon_kl3_cabibbo_bridge_probe.py",
   "scriptHash": "3e7afea02b9f",
@@ -100,7 +100,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
