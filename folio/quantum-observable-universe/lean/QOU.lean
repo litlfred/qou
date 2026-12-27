@@ -176,6 +176,7 @@ import BraidKnotOctonion.MurphyLemma312
 import BraidKnotOctonion.MurphyLemma39
 import BraidKnotOctonion.MurphySimpleAnyRing
 import BraidKnotOctonion.NeumannZagierParity
+import BraidKnotOctonion.NoVolumeMassElement
 import BraidKnotOctonion.OS.Braiding
 import BraidKnotOctonion.OS.Category
 import BraidKnotOctonion.OS.Datum
@@ -5345,6 +5346,7 @@ import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
+import QOU.QuantumGroup.SUq2Weitzenbock
 import QOU.QuantumGroup.Woronowicz3DKostantSpinor
 import QOU.QuantumObservableUniverses.HilbertSeriesDerivation
 import QOU.QuantumObservableUniverses.HilbertSeriesSymmetricPowers
@@ -10155,7 +10157,6 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IntegralDxR
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.IsCompactSQ
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.SetIntegralSQEq
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.ZagierCOde
-import QOU.Transcendental.MassTheory.eos_borromean_cfl
 import QOU.Transcendental.MathlibExt.AbsExpSecondOrderLe
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwo
 import QOU.Transcendental.MathlibExt.AlternatingZetaTwoReal
