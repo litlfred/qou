@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T03:41:38Z
-updated_at: 2026-12-27T00:51:11Z
+updated_at: 2026-12-27T01:21:11Z
 parent: b9cj
 ---
 
@@ -37,3 +37,8 @@ Checked at main 2afd6a8a13 with Lean 4.24.0 run directly. ObstructionClassForces
 
 ## 2026-12-27 00:51Z
 The missing step is proved as QOU.Eightfold.exists_lift_of_selfDual. For any surjection G → Q with central kernel of exponent 3 and an endomorphism of G inverting the kernel, a self-dual representation into Q lifts to G. It waits on the owner's card; no PR yet. Close this bean when it merges.
+
+
+
+## 2026-12-27 01:21Z
+The lift is in litlfred/qou#20327. Close this bean when it merges.
