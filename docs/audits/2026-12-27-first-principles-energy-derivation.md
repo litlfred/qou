@@ -848,7 +848,7 @@ which does not vanish at rest (`turning_mass.py`). So the shape, the isospin and
 
 **The missing statement.** *What does it cost to change a field from one place to the next?* The changing q and the turning angle both wait for it. The action's tr(𝒟²) gives no positive answer for q (§5.30).
 
-**Lean.** The statement of §5.34 that braid words with vacuum pairs see no direction is checked in Lean (`QOU/Nuclear/BraidWordsNoDirection.lean`; no `sorry`, standard axioms). It has two parts. What a word leaves on the nucleons commutes with the symmetry. On a three-state block with raising and lowering steps, only multiples of the identity do that. That total spin 1 of the quantum group is such a block is standard and is not part of the file.
+**Lean.** The statement of §5.34 that braid words with vacuum pairs see no direction is checked in Lean (`QOU/Nuclear/BraidWordsNoDirection.lean`; no `sorry`, standard axioms). It has two parts. What a word leaves on the nucleons commutes with the symmetry. On a block with one top state, which lowering spans, only multiples of the identity do that. So this covers every total spin, over any commutative ring. That one total spin of the quantum group forms such a block is standard and is not part of the file.
 
 ### 5.36 The ruled bond already separates the deuteron from two neutrons
 

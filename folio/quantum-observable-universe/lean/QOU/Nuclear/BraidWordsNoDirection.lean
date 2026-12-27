@@ -1,8 +1,5 @@
-import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
+import Mathlib.LinearAlgebra.Span.Basic
 
 /-!
 # Braid words with vacuum pairs do not see a direction
@@ -12,10 +9,11 @@ Two nucleons `N` and any extra strands `W` that start as vacuum (`i : N → W`) 
 end commute with it.
 
 * `word_commutes`, `reduced_commutes`: what a word leaves on the nucleons commutes with the symmetry.
-* `scalar_of_commute`: on a three-dimensional block with raising steps `x, y` and lowering steps `z, w`, a
-  matrix commuting with both is a multiple of the identity. Total spin 1 is such a block.
+* `scalar_of_commute`: take a block with a raising map `E`, a lowering map `F` and a top state `v`. Suppose
+  every state killed by `E` is a multiple of `v`, and lowering `v` repeatedly spans the block. Then a map
+  that commutes with `E` and `F` is a multiple of the identity. A block of one total spin is of this kind.
 
-So a word gives one number on total spin 1, and no direction in space can be singled out.
+So a word gives one number on each total spin, and no direction in space can be singled out.
 -/
 
 set_option autoImplicit false
@@ -54,37 +52,27 @@ end Reduced
 
 section Block
 
-variable {R : Type*} [CommRing R] [IsDomain R]
+variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- Raising map of a three-state block. -/
-def up (x y : R) : Matrix (Fin 3) (Fin 3) R := !![0, x, 0; 0, 0, y; 0, 0, 0]
-/-- Lowering map of a three-state block. -/
-def down (z w : R) : Matrix (Fin 3) (Fin 3) R := !![0, 0, 0; z, 0, 0; 0, w, 0]
-
-/-- A matrix that commutes with raising and lowering is a multiple of the identity. -/
-theorem scalar_of_commute {x y z w : R} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hw : w ≠ 0)
-    (M : Matrix (Fin 3) (Fin 3) R) (hu : M * up x y = up x y * M) (hd : M * down z w = down z w * M) :
-    M = M 0 0 • (1 : Matrix (Fin 3) (Fin 3) R) := by
-  have u := fun i j => congrFun (congrFun hu i) j
-  have d := fun i j => congrFun (congrFun hd i) j
-  simp only [Matrix.mul_apply, Fin.sum_univ_three, up, down] at u d
-  have u00 := u 0 0; have u01 := u 0 1; have u10 := u 1 0; have u12 := u 1 2; have u11 := u 1 1
-  have d00 := d 0 0; have d01 := d 0 1; have d22 := d 2 2; have d12 := d 1 2; have d11 := d 1 1
-  simp at u00 u01 u10 u12 u11 d00 d01 d22 d12 d11
-  have m10 : M 1 0 = 0 := by simpa [hx] using u00
-  have m20 : M 2 0 = 0 := by simpa [hy] using u10
-  have m01 : M 0 1 = 0 := by simpa [hz] using d00
-  have m02 : M 0 2 = 0 := by simpa [hw] using d01
-  have m21 : M 2 1 = 0 := by
-    have := u11; rw [m10] at this; simpa [hy] using this
-  have m12 : M 1 2 = 0 := by
-    have := d22; simpa [hw] using this
-  have m11 : M 1 1 = M 0 0 := by
-    apply mul_left_cancel₀ hx; linear_combination -u01
-  have m22 : M 2 2 = M 1 1 := by
-    apply mul_left_cancel₀ hy; linear_combination -u12
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [m10, m20, m01, m02, m21, m12, m11, m22]
+/-- A map that commutes with raising and lowering is a multiple of the identity on a block with one top
+state. -/
+theorem scalar_of_commute (E F T : M →ₗ[R] M) (v : M) (hv : E v = 0)
+    (htop : ∀ m, E m = 0 → ∃ c : R, m = c • v)
+    (hspan : Submodule.span R (Set.range fun n : ℕ => (F ^ n) v) = ⊤)
+    (hE : T ∘ₗ E = E ∘ₗ T) (hF : T ∘ₗ F = F ∘ₗ T) :
+    ∃ c : R, T = c • LinearMap.id := by
+  obtain ⟨c, hc⟩ := htop (T v) (by
+    have h := LinearMap.congr_fun hE v
+    simp only [LinearMap.comp_apply, hv, map_zero] at h
+    exact h.symm)
+  refine ⟨c, LinearMap.ext_on_range hspan fun n => ?_⟩
+  induction n with
+  | zero => simpa using hc
+  | succ n ih =>
+    have h := LinearMap.congr_fun hF ((F ^ n) v)
+    simp only [LinearMap.comp_apply] at h
+    rw [pow_succ', Module.End.mul_apply, h, ih]
+    simp
 
 end Block
 
