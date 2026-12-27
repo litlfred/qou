@@ -35,3 +35,11 @@ The same `rE_p_mid` enters the finite-size term (+0.138 MHz) of the new "H Lamb 
 
 - The owner has chosen how the μH row is scored: the bracket with per-reading pulls, or the midpoint with a label.
 - A derivation picks the f_π reading (or a combination), with its Lean statement; or this bean records that no derivation exists.
+
+## 2026-12-27 17:25Z — sensitivity (estimate, linear in f_π between the two readings; mpmath, not a producer run)
+
+- dr_E/df_π ≈ −0.00503 fm/MeV between the two readings (f_π^GT = g_A⁽⁰⁾M_p/4π = 94.498 MeV).
+- The f_π that would reproduce CREMA's r_E = 0.84087 fm is ≈ 93.84 MeV. That is neither model reading, and it is not the measured 92.07 MeV.
+- At the measured f_π = 92.07 MeV the same line gives r_E ≈ 0.8498 fm and μH ≈ 202.292 meV (−34σ). So the midpoint's −2.1σ agreement is a coincidence of averaging, not evidence for either reading.
+- If half the reading spread is treated as a theory uncertainty (±0.0339 meV), the pull becomes −0.14σ_comb. This is a third way to score the row, alongside the two on the owner's card (decision cmsg_011bkBLBMGfXd4kzKFRJBWKuTKhSmidhAnLZZhXKKZrntB).
+- No open bean owns the choice of f_π reading. The corpus carries at least three: ħ_q m_p = 92.966, m_p/[9]_q = 90.536 and GT 94.498 MeV (few-body-tensor-hall-post-comparison.md). Deriving one is a framework question; bean qou-377n (Λ/f_π option B) is the closest.
