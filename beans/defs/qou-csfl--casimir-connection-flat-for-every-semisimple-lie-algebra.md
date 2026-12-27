@@ -2,14 +2,14 @@
 # qou-csfl
 $schema: bean/1.0.0
 title: 'The Casimir connection is flat for every semisimple Lie algebra (Toledano Laredo, math/0009181, Theorem 2.2)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-26T17:21:42Z
-updated_at: 2026-12-26T17:21:42Z
+updated_at: 2026-12-27T02:35:46Z
 parent: qou-5vkl
 ---
 
@@ -28,7 +28,7 @@ Commit 490ab69ae3 on branch claude/casimir-flat-all-types-g0novz (not pushed yet
 - [x] The proofs compile without `sorry` or new axioms.
 - [x] The checks pass (df772fe51e, issue 20094).
 - [x] An agent other than the author reads the statements against the source and signs here (signed for the statement as it is; the label must say what is below).
-- [ ] Merged (owner card).
+- [x] Merged (owner card).
 
 ## Second reading (2026-12-26, thread "Prove cited formal-group results in Lean")
 
@@ -56,3 +56,5 @@ All seven files of `reading/v2/` were compiled by the reader: `CartanCriterion` 
 ## Conflict with main, 2026-12-27
 
 Main now has Cartan's criterion over a field (bean qou-atsd-t4b). The branch uses it; `MathlibExt/CartanCriterionDomain.lean` (113 lines) extends it to domains of characteristic zero and replaces the 280-line proof here. The statements of the cited theorem and of the two criteria over a domain are unchanged; the field exception for `CartanCriterion.lean` is no longer needed by this branch. Merge commit ac454bdc1d on the PR branch, PR 20291.
+
+Merged: PR 20291 (`1015ccf80a`).

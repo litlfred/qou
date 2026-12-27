@@ -2,13 +2,13 @@
 # qou-fgsc
 $schema: bean/1.0.0
 title: 'Futer–Guéritaud 2.5: holonomy exactly zero on every simple curve'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-26T23:20:00Z
-updated_at: 2026-12-26T23:20:00Z
+updated_at: 2026-12-27T02:35:46Z
 parent: qou-pcit
 ---
 
@@ -60,3 +60,5 @@ Compiled here with `-DautoImplicit=false`: the 52 files that changed or import a
 2026-12-27, author: head 2e773b19c07d on the local branch claude/futer-gueritaud-metric-g0novz (bundle round5/bundles/futer-gueritaud.bundle). A pull request waits for the owner's card.
 
 The signature above also holds for head 865a9f3049ae46726dbc086c8b2206f9404e7116 (2026-12-27, "Prove cited formal-group results in Lean"). I read the difference: only the proof of `exists_simple_pair` and its helper files changed, and no signed statement did. The 10 affected files compile here, with the three standard axioms.
+
+Merged: PR 20313 (`26089ffbd7`).

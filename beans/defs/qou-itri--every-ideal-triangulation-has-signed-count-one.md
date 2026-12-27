@@ -8,7 +8,7 @@ priority: normal
 tags:
     - cited-result
 created_at: 2026-12-27T02:20:00Z
-updated_at: 2026-12-27T02:20:00Z
+updated_at: 2026-12-27T02:35:46Z
 parent: qou-pcit
 ---
 
@@ -23,6 +23,6 @@ Not claimed: existence of a geometric ideal triangulation (open in general) and 
 The straightened map of the universal cover and the lift of the homeomorphism are both equivariant maps into H³, which is convex, so they are homotopic along geodesics. The local degree at a point does not change if the homotopy stays away from that point near the ends. Near a cusp both maps lie in a horoball. The homeomorphism has local degree ±1.
 
 ## Done when
-- [ ] The theorem compiles without `sorry` or new axioms.
+- [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statement against the source and signs here.
