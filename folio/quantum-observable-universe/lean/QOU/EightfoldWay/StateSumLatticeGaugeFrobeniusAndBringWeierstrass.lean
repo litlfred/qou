@@ -73,7 +73,7 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 -- Ref: [migdal1975] A. A. Migdal, Sov. Phys. JETP 42 (1975), 413–418
 -- Ref: [rusakov1990] B. Ye. Rusakov, Mod. Phys. Lett. A 5 (1990), 693–703
 -- Ref: [turaev-viro1992] V. G. Turaev & O. Ya. Viro, Topology 31 (1992), 865–902
--- Ref: [fukumahosonokawai1994] M. Fukuma, S. Hosono & H. Kawai, Commun. Math. Phys. 161 (1994), 157–175
+-- Ref: [fukuma-hosono-kawai1994] M. Fukuma, S. Hosono & H. Kawai, Commun. Math. Phys. 161 (1994), 157–175
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987), 335–388
 -- Ref: [edge1978] W. L. Edge, Math. Ann. 232 (1978), 221–236
 -- Ref: [reyescarocca2022] S. Reyes-Carocca, arXiv:2211.08164v2, Theorem 2

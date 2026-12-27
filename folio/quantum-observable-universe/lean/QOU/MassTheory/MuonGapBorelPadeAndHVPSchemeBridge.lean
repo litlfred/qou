@@ -62,7 +62,7 @@ muon/electron ratio is made outside the proofs, in
    Capstone `muon_gap_borel_pade_and_hvp_scheme_master_certificate`, zero global Lean instances).**
 
 -- Ref: [dglz2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, CNTP 3 (2009) 363–443
--- Ref: [ggm2020] S. Garoufalidis, J. Gu, M. Mariño, Commun. Math. Phys. 386 (2021) 469, arXiv:2007.10190
+-- Ref: [garoufalidis-gu-marino2021] S. Garoufalidis, J. Gu, M. Mariño, Commun. Math. Phys. 386 (2021) 469, arXiv:2007.10190
 -- Ref: [bekavac2007] S. Bekavac, A. Grozin, D. Seidel, M. Steinhauser, JHEP 10 (2007) 006
 -/
 

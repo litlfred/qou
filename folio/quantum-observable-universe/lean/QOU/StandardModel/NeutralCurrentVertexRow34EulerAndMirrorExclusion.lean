@@ -70,8 +70,8 @@ Standard Model operator and vertex derivation gaps under Epic `qou-4iop`:
 
 -- Ref: [glashow1961] S. L. Glashow, Nucl. Phys. 22 (1961) 579
 -- Ref: [weinberg1967] S. Weinberg, Phys. Rev. Lett. 19 (1967) 1264
--- Ref: [georgi1974] H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32 (1974) 438
--- Ref: [georgi_quinn_weinberg1974] H. Georgi, H. R. Quinn, and S. Weinberg, Phys. Rev. Lett. 33 (1974) 451
+-- Ref: [georgi-glashow1974] H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32 (1974) 438
+-- Ref: [georgi-quinn-weinberg1974] H. Georgi, H. R. Quinn, and S. Weinberg, Phys. Rev. Lett. 33 (1974) 451
 -- Ref: [lep-ewg2006] ALEPH, DELPHI, L3, OPAL, SLD Collaborations, Phys. Rept. 427 (2006) 257
 -- Ref: [leitner2026] QOU Standard Model derivation-gap drain, beans qou-faa1, qou-cedi, qou-cdjm
 -/

@@ -34,7 +34,7 @@ PR `#18439` (*Two-loop `1/α` independence*):
      `T, H, h2, c₁, c₂ : R`, if `α` solves `twoLoopCubic T H h2 c₁ α = 0` and
      `twoLoopCubic T H h2 c₂ α = 0`, then `c₁ = c₂`.
 
--- Ref: [faddeev-kashaev1994] L. D. Faddeev and R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994) 427–434.
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev and R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994) 427–434.
 -- Ref: [fock-goncharov2009] V. V. Fock and A. B. Goncharov, The quantum dilogarithm and representations of quantum cluster varieties, Invent. Math. 175 (2009) 223–286.
 -/
 

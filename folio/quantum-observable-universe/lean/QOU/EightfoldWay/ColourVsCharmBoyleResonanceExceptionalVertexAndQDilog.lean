@@ -66,7 +66,7 @@ hypotheses, `0` `Classical` openings, `0` `noncomputable`, `0` empirical decimal
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
--- Ref: [faddeev-kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994), 427–434
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994), 427–434
 -- Ref: [schutzenberger1953] M. P. Schützenberger, C. R. Acad. Sci. Paris 236 (1953), 352–353
 -- Ref: [hartshorne-1977] R. Hartshorne, Algebraic Geometry, GTM 52 (1977), Ch. V §3 (Blow-up E² = -1)
 -- Ref: [kassel1995] C. Kassel, Quantum Groups, GTM 155, Springer (1995)

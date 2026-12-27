@@ -71,7 +71,7 @@ axioms) algebraic closure theorems for the two remaining algebraically tractable
 
 -- Ref: [kazhdanwenzl1993] D. Kazhdan and H. Wenzl, Reconstructing monoidal categories, Adv. Sov. Math. 16 (1993) 111–136.
 -- Ref: [feng-rowell-ming2022] S. Feng, E. C. Rowell, and S. Ming, Braided SU(N)_k categories and Z/N-twists (2022).
--- Ref: [geck-pfeiffer2000] M. Geck and G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras, Oxford (2000).
+-- Ref: [geckpfeiffer2000] M. Geck and G. Pfeiffer, Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras, Oxford (2000).
 -- Ref: [jones1987] V. F. R. Jones, Hecke algebra representations of braid groups and link polynomials, Ann. of Math. 126 (1987) 335–388.
 -- Ref: [wenzl1988] H. Wenzl, Hecke algebras of type A_n and subfactors, Invent. Math. 92 (1988) 349–383.
 -/

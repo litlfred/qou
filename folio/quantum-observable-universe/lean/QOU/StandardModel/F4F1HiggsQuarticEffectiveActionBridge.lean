@@ -53,7 +53,7 @@ parameters (`selected = "none"`, `fake_retirements = 0`):
 
 -- Ref: [buttazzo2013] D. Buttazzo et al., JHEP 12 (2013) 089
 -- Ref: [eliasmiro2012] J. Elias-Miro et al., JHEP 06 (2012) 031
--- Ref: [coleman1973] S. Coleman, E. Weinberg, Phys. Rev. D 7 (1973) 1888–1910
+-- Ref: [coleman-weinberg1973] S. Coleman, E. Weinberg, Phys. Rev. D 7 (1973) 1888–1910
 -/
 
 set_option autoImplicit false
