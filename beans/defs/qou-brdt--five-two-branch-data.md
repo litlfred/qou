@@ -31,3 +31,5 @@ Read at 24ffd05864: statement, proof, closing remarks, the changed sentence of t
 4. **Closing remarks: right.** (2πi/3)(log a - log ā) = -(4π/3) arg a; |a|² = 1/t > 1. In Garoufalidis, Gu and Mariño (arXiv 2012.00062v4) the critical points for 5_2 satisfy y² = (1-y)(1-xy)(1-x^{-1}y), which is y² = (1-y)³ at x = 1.
 
 Suggestion, not a condition: write "at x = 1" (that is u = 0) in the last sentence, because the cited equation has the parameter x.
+
+2026-12-27: second reading signed at 24ffd05864, no condition.
