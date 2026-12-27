@@ -4,4 +4,4 @@ Cardona–Miranda–Peralta-Salas–Presas prove that on any closed 3-manifold e
 
 Because $\xi_q$ is the Reeb derivation of a contact form $\varTheta$ on the state bundle, every fibre $\mathcal{S}_p$ inherits the structural capacity to embed a Turing-complete Reeb flow. Universal computation is a property the :refterm[quantum observable universe]{#quantum-observable-universe} inherits from the contact geometry that the Frobenius–Hopf :refterm[aether]{#aether} forces on $\mathcal{S}$.
 
-The same Reeb flow that replaces the prime-counting logarithm by a periodic-orbit spectrum acts metrically as a universal computer. The discrete roots-of-unity specialisations are the quantum-mechanical shadow of this classical universal computer. The contact geometry on $\mathcal{S}$ generates universal computation natively.
+The same Reeb flow that replaces the prime-counting logarithm by a periodic-orbit spectrum acts metrically as a universal computer. The discrete roots-of-unity specialisations are the quantum-mechanical shadow of this classical universal computer.

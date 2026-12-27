@@ -1,6 +1,6 @@
 The Kashaev–Murakami–Murakami volume conjecture
 ([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture))
-admits a clean structural reading inside the graded-Mikusiński
+admits a structural reading inside the graded-Mikusiński
 framework
 ([GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence)):
 *it is the depth-2 case.*

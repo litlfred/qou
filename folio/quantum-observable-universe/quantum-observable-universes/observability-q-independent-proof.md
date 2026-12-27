@@ -33,4 +33,4 @@ $\mathbb{G}_m$, including at the torsion point $q = 1$, for the fixed
 base category. When the category itself varies with $q$, as the root-of-unity
 truncation does, this argument does not apply.
 
-In Lean, `QOU.ObservabilitySection.observable_section_independent` states this for a fixed preadditive monoidal category $\mathbf{C}$. A section is a square-zero differential on a fixed object, the morphisms of $\mathbf{C}_q$ are those of $\mathbf{C}$, and $\mathrm{Ad}(A)$ is one object of $\mathbf{C}$. Observability over two sections is then the same statement. $\square$
+Formally, for a fixed preadditive monoidal category $\mathbf{C}$, a section is a square-zero differential on a fixed object, the morphisms of $\mathbf{C}_q$ are those of $\mathbf{C}$, and $\mathrm{Ad}(A)$ is one object of $\mathbf{C}$. Observability over two sections is then the same statement. $\square$
