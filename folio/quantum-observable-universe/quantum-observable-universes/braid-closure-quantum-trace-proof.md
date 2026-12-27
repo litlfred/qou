@@ -8,7 +8,7 @@ Summing the products of these coefficients over $s_1, \dots, s_{\ell - 1}$ is mu
 $$
   \operatorname{Tr}(K^{\otimes n}\rho(x)\rho(y)) = \operatorname{Tr}(\rho(y)K^{\otimes n}\rho(x)) = \operatorname{Tr}(K^{\otimes n}\rho(y)\rho(x)).
 $$
-On $n + 1$ strands an element $x$ of $H_n(R, q)$ acts as $\rho(x) \otimes 1$, and the trace of $K$ over the last factor is $[d]$. For $x\sigma_n$, sum over the last letter first. Given the letter $u$ at place $n$, a last letter $b$ contributes the diagonal coefficient of $\check R$ at $e_u \otimes e_b$, which is $q$ for $b = u$, $q - q^{-1}$ for $b > u$ and $0$ for $b < u$. With the weights of $K$ the sum is
+On $n + 1$ strands an element $x$ of $H_n(R, q)$ acts as $\rho(x) \otimes 1$, and the trace of $K$ over the last factor is $[d]$. For $x\sigma_n$, sum over the last letter first. The element $x$ acts on the first $n$ places only, and $\check R$ keeps its two letters up to their order. So in a diagonal coefficient, where the last letter is the same before and after, the letter at place $n$ is unchanged by $\check R$ too, and only the diagonal coefficients of $\check R$ count. Given the letter $u$ at place $n$, a last letter $b$ contributes the diagonal coefficient of $\check R$ at $e_u \otimes e_b$, which is $q$ for $b = u$, $q - q^{-1}$ for $b > u$ and $0$ for $b < u$. With the weights of $K$ the sum is
 $$
   q \cdot q^{2u - 1 - d} + (q - q^{-1}) \sum_{b = u + 1}^{d} q^{2b - 1 - d}
   = q^{2u - d} + \bigl(q^{d} - q^{2u - d}\bigr) = q^{d},
