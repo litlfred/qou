@@ -3588,6 +3588,7 @@ import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.PairEnergy
 import QOU.Electromagnetism.StarPlaquetteField
+import QOU.FluidDynamics.FrozenVorticityAlgebra
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.AetherJonesTrace
@@ -7622,6 +7623,18 @@ import QOU.Transcendental.FluidDynamics.q_ns_energy_and_decay
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.CanonicalQTurbulenceSpectrum
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.FiniteCascadeDepthUnconstrainedFalse
+import QOU.Transcendental.FluidDynamics.FrozenVortex.AmbientIsotopy
+import QOU.Transcendental.FluidDynamics.FrozenVortex.BoundedFlow
+import QOU.Transcendental.FluidDynamics.FrozenVortex.CauchyInvariant
+import QOU.Transcendental.FluidDynamics.FrozenVortex.HelmholtzTransport
+import QOU.Transcendental.FluidDynamics.FrozenVortex.Jacobian
+import QOU.Transcendental.FluidDynamics.FrozenVortex.LinkIsotopy
+import QOU.Transcendental.FluidDynamics.FrozenVortex.MassTransport
+import QOU.Transcendental.FluidDynamics.FrozenVortex.MixedDerivative
+import QOU.Transcendental.FluidDynamics.FrozenVortex.ParticlesDistinct
+import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
+import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
+import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
