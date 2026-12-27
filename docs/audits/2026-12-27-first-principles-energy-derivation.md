@@ -1069,6 +1069,28 @@ With the third version the count ties at 12 and the action decides. The joined w
 - **So the ruled bond does not follow from either.** Its shape needs a crossing of whole nucleons. One photon letter overshoots, because it pushes two neutrons apart. Neutral words undershoot, because they pull two neutrons 0.81 times as strongly.
 - **What does follow, given free crossings between nucleons and the action read separately for each isospin:** the pull is attractive in both channels and larger for the deuteron. That supplies the missing sign and the preference for T = 0. Reading the action for each isospin is a further choice, because the q-ILP uses the full trace. A deuteron would then bind and two neutrons not for 7.80 < v/K < 9.6, if spin plays no part. The number of photons is still not limited, and the size is still κ times a small number with κ unfixed.
 
+### 5.43 Free photons have no cheapest word
+
+*Question left by §5.41: what limits the number of photons?* If they are free, nothing does.
+
+Take the two free commutators X and Y of §5.41 and H = X^m Y^n. All their crossings are between the two nucleons, so N·H^k costs 12 for every k, with N the two nucleons side by side. X alone only turns: its eigenvalues have size 1. Some products do more: the largest eigenvalue of H is complex and larger than 1 in size. The full trace of N·H^k then grows in size and keeps changing sign as k grows, so it has no lower bound.
+
+| q | m, n | Largest eigenvalue of H | Full trace over the separate value at k = 9, 25, 41 |
+|---|---|---|---|
+| 1.05 | 60, 105 | -0.050 ± 1.051i | 0.25, -0.84, -2.5 |
+| 1.1 | 9, 27 | -0.016 ± 1.059i | 0.28, -0.16, -1.9 |
+| 1.2 | 2, 8 | -0.205 ± 1.078i | -0.55, 3.8, -15.5 |
+| 1.3 | 1, 4 | -0.327 ± 1.129i | -0.41, -13.1, 207 |
+
+*Computed, `no_minimum.py`; the step from the eigenvalue to the missing bound is by hand. At q = 1.02 the search was too short to find such a product.*
+
+Consequences:
+
+- **With free crossings between nucleons the q-ILP has no ground state** at these q.
+- **Charging them at the first level brings back 12 against 16, and no bond.** The same holds if photons are counted at a second level before the action: no photon is then always the cheapest.
+- **So an ordered cost gives either no bond or no ground state.** A bond with a ground state needs a finite price for a photon against the action, which is the unfixed constant ε/κ of §5.1, or a cap on the number of photons in one tick.
+- **The logarithm is not defined on every neutral word,** because the full trace takes negative values. E = ε·(crossings) + κ·log(action) therefore needs a rule for those words, even with a finite price.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
