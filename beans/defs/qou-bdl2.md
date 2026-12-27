@@ -22,3 +22,5 @@ What main has: `UGB.GrobnerShirshov.Diamond.diamond_lemma`, for a total admissib
 2026-12-27T20:20Z: proved on local branch `claude/cited-results-diamond-lemma` (commit 7301534773), `BergmanDiamond.diamond_lemma` and `irreducibleBasis`; axioms propext, Classical.choice, Quot.sound; audit: `bergman1978#theorem:1.2` proved. Same branch links 24 references to their library entries. Patch in project files `cited-results/diamond-lemma/`. Next: owner card.
 
 2026-12-27T20:25Z: all checks pass on commit 7301534773; owner card posted, no answer yet.
+
+2026-12-27: owner card tap 21:02:55Z, "Open it, merge when checks pass" (DR-3402). PR 21013 opened, head 722bd0a48a, handed to the merge steward. Close on merge.
