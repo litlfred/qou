@@ -22,3 +22,5 @@ Issue #20802. About a dozen pages cite `thurston1978` (some with Mostow) for thi
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+2026-12-27 14:45Z: Lean done, `QOU.Core.FigureEightComplement.figureEight_complement` (standard axioms only). Page `q-geometry/figure-eight-complement` and its proof; thirteen pages link to it. Head f961de4f61 on claude/project-thread-g0novz, on top of qou-vidt. Waiting for a second reader.
