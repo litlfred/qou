@@ -13,7 +13,7 @@ For the four knots of [the shape-field proposition](#prop:hyperbolic-knot-shape-
 - $x^4 - 3x^3 + 6x^2 - 5x + 2 \equiv x^4 + x + 2$ is irreducible modulo $3$;
 - $x^5 - 2x^4 + x^3 + 3x^2 - 5x + 3 \equiv x^5 + x^3 + x^2 + x + 1$ is irreducible modulo $2$.
 
-The discriminants $-3, -23, 257, 4409$ come from the resultant formula. In particular $7_2$ has four tetrahedra and a shape field of degree $5$.
+The discriminants $-3, -23, 257, 4409$ come from the resultant formula.
 
 **The degree is not bounded by the tetrahedron count.**
 $7_2$ is triangulated by four tetrahedra and has a **quintic** shape field. Nothing forces the degree below the number of simplices, and no bound of the degree by the tetrahedron count holds for it. The examples above run from degree $2$ to degree $5$ on triangulations of two to four tetrahedra.

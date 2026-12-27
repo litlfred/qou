@@ -1,4 +1,4 @@
-One writes out the functional of the [vacuum state](#prop:vacuum-state) for $G = \mathrm{SU}(2)$ and shows why its uniqueness clause fixes the level $0$ part. The levels are $A_n = \mathcal{O}(T^n\,\mathrm{SU}(2))$ ([brane tower for SU(2)](#ex:recursive-brane-tower-su2)), and $\mathrm{End}$ means all linear endomorphisms, as in the [direct limit algebra for SU(2)](#ex:direct-limit-algebra-su2).
+This example writes out the functional of the [vacuum state](#prop:vacuum-state) for $G = \mathrm{SU}(2)$ and shows why its uniqueness clause fixes the level $0$ part. The levels are $A_n = \mathcal{O}(T^n\,\mathrm{SU}(2))$ ([brane tower for SU(2)](#ex:recursive-brane-tower-su2)), and $\mathrm{End}$ means all linear endomorphisms, as in the [direct limit algebra for SU(2)](#ex:direct-limit-algebra-su2).
 
 **The functional.** The unit $\eta_n$ of $A_n$ is the constant function $1$, and the counit $\varepsilon_n$ is evaluation at the identity element $o_n$ of the group $T^n\,\mathrm{SU}(2)$. So
 $$
