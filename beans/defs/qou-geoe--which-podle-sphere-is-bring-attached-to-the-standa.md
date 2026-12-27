@@ -2,13 +2,13 @@
 # qou-geoe
 $schema: bean/1.0.0
 title: 'Which Podleś sphere is Bring attached to: the standard one or the equatorial one?'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T11:50:00Z
+updated_at: 2026-12-27T13:20:00Z
 parent: qou-geoc
 ---
 
@@ -29,6 +29,6 @@ The two uses are reconciled by a map or kept apart by name on every page, and ea
 
 **Which no-go covers which sphere:** the subgroup and module-category results are about SU_q(2), so they hold for both. The isometry result is stated for c > 0. A₅ by algebra automorphisms is impossible on every Podleś sphere for q² ≠ ±1 (arXiv:1206.4417, Theorem B). Only the equatorial sphere keeps the antipodal map, which Bring's complex conjugation covers.
 
-**Left:** the sentence in `bring-systole-torus-skein.md` that ties Bring to the equatorial sphere is corrected in PR #20624 (card 2026-12-27 11:29Z).
+**Done:** the one page that tied Bring to the equatorial sphere, `bring-systole-torus-skein`, is corrected in text and title, and a search of the paper on main finds no other. Merged in PR #20624 (4fffd42dfa, 2026-12-27 13:16Z; cards of 11:29Z and 12:24Z).
 
-Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/claude/project-thread-tghqa0/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (branch `claude/project-thread-tghqa0`, PR #20624, issue #20623).
+Full note: [2026-12-27-podles-family-bring-cayley-closed-traces.md](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-podles-family-bring-cayley-closed-traces.md) (PR #20624, issue #20623).
