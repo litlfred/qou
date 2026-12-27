@@ -24,7 +24,8 @@
     "invariant-trace-field",
     "ideal-triangulation",
     "cross-ratio",
-    "figure-eight-knot"
+    "figure-eight-knot",
+    "five-two"
   ],
   "leanRef": "qou:InvariantTraceField.Triangulation.shapeField_eq_traceField",
   "text": "shape-field-is-invariant-trace-field.md",
