@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -31,3 +31,7 @@ The 12 + 12 split, the 30-over-30 statement and the swap by odd permutations are
 ## Verdict, 2026-12-27
 
 **Proved in Lean** (`BringPentagonsFiveCycles`): the pentagons are the 24 five-cycles of S₅, split 12 + 12 by A₅, with the map x ↦ x or x². The comparison with `BringLiftedTriangulation` is included. The 30-over-30 statement is covered by the four-cycles. §2 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.
+
+## Pull request, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.

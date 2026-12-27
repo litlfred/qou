@@ -8,7 +8,7 @@ priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -25,3 +25,7 @@ The operators are compared as defined today, and the twisted A₅-invariants are
 ## Verdict, 2026-12-27
 
 At q = 1 **no Dirac eigenspace of S³ has an A₅-invariant**, because −1 in 2I acts as −1. The eigenvalues +3/2 and −3/2 carry the two 2-dimensional representations, exchanged by odd permutations. §4 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Left: whether `PodlesSpinorDirac` is the Dąbrowski–Sitarz operator up to a factor.
+
+## Pull request, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.

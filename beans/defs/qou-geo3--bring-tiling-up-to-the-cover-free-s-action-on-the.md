@@ -8,7 +8,7 @@ priority: normal
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -29,3 +29,7 @@ Milnor's paper is read and cited; freeness is proved in Lean from the stabiliser
 ## Verdict, 2026-12-27
 
 **Proved in Lean** (`BringCoverSide`, `BringCoverSideReal`): the free action, h central, h of infinite order. The proof does not need Milnor 1975, which was not read (the host is blocked here). §3 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Lean and note are written; the pull request waits for litlfred.
+
+## Pull request, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.

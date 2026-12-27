@@ -2,14 +2,14 @@
 # qou-geoq
 $schema: bean/1.0.0
 title: 'Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
     - needs-owner
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:40:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -35,3 +35,7 @@ The same claim is still in `spacetime-aw3-unimodular-td-pachner` (item 2 and its
 ## The theorem page, 2026-12-27
 
 litlfred chose "Replace with the true count" for item 2 of `spacetime-aw3-unimodular-td-pachner`. The count is proved in Lean (`bring_branch_points_fold_to_three`) and added to PR 20437.
+
+## Merged, 2026-12-27
+
+[PR 20437](https://github.com/litlfred/qou/pull/20437) is on main. The remark, the theorem page, its proof and the Lean comments agree.

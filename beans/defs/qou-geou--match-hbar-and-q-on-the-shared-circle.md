@@ -2,13 +2,13 @@
 # qou-geou
 $schema: bean/1.0.0
 title: 'Match ħ and q on the circle that Bring and the Podleś sphere share'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -30,3 +30,7 @@ Files: `/mnt/project-files/hbar-q-circle-2026-12-27/`. Being worked by the threa
 ## Verdict, 2026-12-27
 
 **Failed: the shared circle does not tie ħ to q.** For every number of states n and every q with 1 + q^(2n) invertible there are operators satisfying the Podleś relations. Matching both poles gives ħ = 0. Asking also for equal numbers of states would fix the Podleś parameter c, but that is a new postulate with no solution at c = 0 or c = ∞. Source: `/mnt/project-files/hbar-q-circle-2026-12-27/results.md` and `SharedCircle.lean`.
+
+## Merged, 2026-12-27
+
+[PR 20455](https://github.com/litlfred/qou/pull/20455) is on main: `docs/audits/2026-12-27-hbar-and-q-on-the-shared-circle.md` and `QOU/QuantumGroup/BringSharedCircle.lean`. Closed with the verdict above: the route fails.

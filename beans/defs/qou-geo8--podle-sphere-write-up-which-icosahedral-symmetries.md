@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:55:00Z
 parent: qou-geoc
 ---
 
@@ -33,3 +33,7 @@ Which result covers which sphere is tabulated in §2 of [the audit note](https:/
 ## Verdict, 2026-12-27
 
 Sources read. The table with sphere and range of q is §5 of `/mnt/project-files/bring-geometry-2026-12-27/how-cover-and-sphere-meet.md`. Bhowmick–Goswami covers every finite c ≥ 0, the standard sphere included. Lean and note are written; the pull request waits for litlfred.
+
+## Pull request, 2026-12-27
+
+[PR 20477](https://github.com/litlfred/qou/pull/20477) carries the Lean, the scripts and the note `docs/audits/2026-12-27-bring-cover-meets-sphere.md`.
