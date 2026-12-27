@@ -152,3 +152,4 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 - Done: KernelCoverOn (exists_kernel_cover_on), UniformBoxOn (exists_uniform_box_on). IsClosedMeet and ExistsDensityLe need no change (compactness only in R3).
 - Split: slice 4 has Gauge x3, GeodesicUniform x2, CircleMap/EventuallyFar, Cones/IsCompactNrmLe, Punctures/ExistsFill, DiscExists/ExistsDiscMap, WindingBound/IntegrableOnInBall.
 - BLOCKER (design, not math): Legs, Families, TwoFamilies, LinkLe, SmoothApproximation and MeanHelicity feed the Fam structure, whose fields quantify over EVERY point (rho x 0 = x, rho x 1 in W, ...). An on-K lemma cannot produce a Fam. The fix is to make Fam (and exists_legs / exists_moves) quantify over a set S, then instantiate S = orbitsIn g K with nu restricted to S. That touches the Fam chain; it is a refactor, not new mathematics. Next step: measure how many files consume Fam fields.
+- Measured: 21 KhesinClosed files mention Fam.
