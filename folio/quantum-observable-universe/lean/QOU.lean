@@ -18,6 +18,7 @@ import BraidKnotOctonion.BorromeanThreeCuspNZHessian
 import BraidKnotOctonion.BorromeanTowerConvergence
 import BraidKnotOctonion.BorromeanTraceConventionSplit
 import BraidKnotOctonion.BraidActionSemisimple
+import BraidKnotOctonion.BraidClosureQuantumTrace
 import BraidKnotOctonion.BraidedClosure
 import BraidKnotOctonion.BraidedQuantumDimension
 import BraidKnotOctonion.BraidedSlide
@@ -5808,7 +5809,6 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
-import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
