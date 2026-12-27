@@ -2,7 +2,7 @@
 # qou-shi2
 $schema: bean/1.0.0
 title: 'Prove Theorems 1.1 and 1.2 of Shi (quant-ph/0205115) for every real gate, and correct the theorem numbers'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -26,3 +26,5 @@ Lean theorems state both results for every real gate the source allows, on every
 2026-12-27: Theorems 1.1 and 1.2 of Shi proved (shi_theorem_1_1, shi_theorem_1_2; axioms propext, Classical.choice, Quot.sound; 34 modules). Library entries arxiv-quant-ph-0205115v2 and arxiv-quant-ph-0301040v1 added; Aharonov Theorem 2 linked to toffoli_hadamard_universality. Theorem numbers and one credit corrected in the block prop:toffoli-hadamard-universality. Local branch claude/cited-results-shi-universal, patch in the project files (cited-results/shi-universal). Waits for the owner's card.
 
 2026-12-27T20:00Z: owner card tapped, PR 20992 open (head 01d156369c, DR-3401), handed to the merge steward.
+
+2026-12-27: done. PR 20992 (head 01d156369c, DR-3401) merged to main at 20:43Z as 6523b42016; the tagged proofs of Shi, Theorems 1.1 and 1.2, and the corrected theorem numbers are on main.
