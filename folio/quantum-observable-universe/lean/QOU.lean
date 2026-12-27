@@ -15373,6 +15373,7 @@ import QOU.MassTheory.LeptonEquipartitionIndependence
 import QOU.MassTheory.Backing.KoideHecke
 import QOU.MassTheory.Backing.KoideRationalNoGo
 import QOU.MassTheory.BorromeanVolumeScale
+import QOU.MassTheory.DescendedIntegrand
 import QOU.MassTheory.DilogVolumeNotBinding
 import QOU.MassTheory.IsospinCasimirTraceFive
 import QOU.MassTheory.TraceLinearNotAdditive
