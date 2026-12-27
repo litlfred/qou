@@ -71,6 +71,10 @@ between nucleons and an attractive bond energy between orbits, both assumed, an 
 3. **Exclusion for pairs does not extend freely to three coloured strands at `q` not 1.** Imposed on each pair of `W ⊗ V ⊗ V*`, it leaves 188 of the
    classical 220 states. The colour-neutral part is complete: exactly the 20 states above. Modulo a prime, both directions of the colour crossing.
 4. Exclusion between nucleons at `q` not 1 stays open.
+5. **Strands multiplied in one aether always have second leg equal to isospin**, since each channel contributes the same representation on both legs. That suits
+   the nucleon. A pair (0,1) or (1,0), as in the middle row of C, therefore needs one aether factor per nucleon, which is a further assumption.
+6. Which leg is called isospin is a convention here; the results are symmetric in the two. It has to be matched with the leg used by the paper's Hopf fibration
+   before the label is tied to directions in space.
 
 A first run used a prime too large for 64-bit sums, and its counts with colour differed between the two values of `q`. It was discarded.
 The `End` form and the part before transcription in B were added after the plan.
