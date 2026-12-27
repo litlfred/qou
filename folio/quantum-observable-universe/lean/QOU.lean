@@ -8586,6 +8586,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.RegionPathMem
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge.KzGaugeOfBraidConj
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.SymCorner
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.SymBraid
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
