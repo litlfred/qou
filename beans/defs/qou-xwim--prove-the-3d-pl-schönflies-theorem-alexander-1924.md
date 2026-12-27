@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T11:56:49Z
+updated_at: 2026-12-27T12:01:56Z
 parent: qou-5vkl
 ---
 
@@ -37,3 +37,8 @@ No sign-off against Alexander 1924 yet. The second reader found the statement so
 
 ## 2026-12-27 11:57Z source search
 The Edinburgh scan alex11.pdf (PNAS 10, 1924) does not contain 'On the subdivision of 3-space by a polyhedron'. It holds the end of an untitled Alexander article, 'An Example of a Simply Connected Surface…' and 'Remarks on a Point Set Constructed by Antoine'. A candidate substitute is Hatcher, Notes on Basic 3-Manifold Topology, Theorem 1.1, but it treats smooth spheres, so its hypotheses differ from the polyhedral statement. Whether a substitute meets 'done when' is the owner's call.
+
+
+
+## 2026-12-27 12:02Z owner ruling
+On the card asking 'Choose what signs off the 3D Schönflies proof', litlfred chose 'Accept Hatcher's notes'. The second reader of 'Prove volume additivity over blocks' signs against Hatcher Theorem 1.1, with a note on smooth versus polyhedral. Close after that sign-off.
