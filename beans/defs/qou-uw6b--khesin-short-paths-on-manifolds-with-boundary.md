@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T18:49:44Z
+updated_at: 2026-12-27T18:55:52Z
 parent: qou-5vkl
 ---
 
@@ -73,3 +73,11 @@ Finding (measured on the closed proof, not a refutation):
 - The uniform chart radius `exists_inChart_ball` (a Lebesgue number for the chart cover) is what makes every error bound uniform. Near the boundary no chart radius exists.
 - Compact pieces do not avoid this. The interior and the boundary are flow-invariant, but an orbit in the interior can come arbitrarily close to the boundary. So no compact piece of the interior is invariant, and the error bounds lose uniformity there. Controlling that loss needs charts at boundary points, which is the half-space route.
 - Scope (a): this says the existing closed lemmas cannot be reused unchanged. It does not exclude the theorem.
+
+## 2026-12-27 18:54Z owner: "orbits away" first, then half-space charts. What the first route reduces (measured)
+
+- Read literally, the uniform version is vacuous. If every orbit stays in a compact K inside the interior, then x = g 0 x lies in K, so the boundary is empty. The non-vacuous version is per orbit: W_ε = {x : the orbit of x stays at distance ≥ ε from ∂M}. It is flow-invariant, and its orbits live in the compact set K_ε = {dist(·, ∂M) ≥ ε} inside the interior. The theorem is then about ν restricted to W_ε. The union over ε leaves out exactly the orbits that accumulate on ∂M.
+- Uses of the global interior hypothesis `hI`: 133 KhesinClosed files. Of these, 105 also use `CompactSpace M`; 156 files use `CompactSpace M` in all. Running the closed proof on the open interior with ν|W_ε means replacing compactness by "the measure lives on the compact set K_ε" in those files. That is smaller than the half-space rewrite (342 files), but still large.
+- Shared prerequisite for both routes: the flow group law g(s+t) = g s ∘ g t. The present `flow_add_manifold` takes `IsFieldOn`, which includes `hI`. A boundary version needs ODE uniqueness inside a half-space chart.
+- Also needed for the interior route: the interior of a simply connected manifold with boundary is simply connected (a collar argument; not in Mathlib).
+- Next step: the flow group law with boundary.
