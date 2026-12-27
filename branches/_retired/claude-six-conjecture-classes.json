@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-six-conjecture-classes",
+  "branch": "claude/six-conjecture-classes",
+  "pr": 20438,
+  "prClosedAt": "2026-12-27T04:47:20Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T05:42:54Z",
+    "commit": "b0a965db422ee176e76a472a410c603c917bdca4",
+    "base": "698cdee755d8476ad054430f2a4ec81e5622e780",
+    "builder": "agent"
+  }
+}
