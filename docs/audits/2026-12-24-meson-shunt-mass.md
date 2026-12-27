@@ -217,7 +217,11 @@ missing. Each candidate and why it does not give it:
 | `rem` on the three calibrations | Names the pion the pseudo-Goldstone boson of broken chiral SU(2) and quotes a condensate of 240 MeV | A description with an outside number. The pion mass is a calibration there |
 | Higgs and `B - L` condensates | Break the electroweak and `B - L` symmetries | They act on other charges; not on the isospin-1 quark pair |
 | The gap `h = q - q⁻¹` of the photon-letter wave, zero at `q = 1` | A light wave near `q = 1`, given the crossing clock (`chain.md`, 5k) | The nucleon word is lighter still: `(2 sin(W/2))² = h⁴(h² + 3)`, below `h²` while `h²(h² + 3) < 1` (`nucleon_clock_below`; `h² ≈ 0.044` at `q₀`) |
+| The Yukawa word `Π_L(σ_0) σ_1⁸ Π_R(σ_0)` (ruling of 2026-12-13; review of the classified vertex operators, 2026-12-27) | Couples left to right through the Higgs | An explicit coupling, as a quark mass is. It breaks the symmetry by hand and not by the vacuum, any even power works as well, and the word is the same for all generations |
 | Isospin 0 pair, energy 0 for every `q` | A massless pair | Isospin 0, not 1 |
+
+The same review finds that no classified vertex word changes strangeness, and that every operator `a + b·(cup after cap)` on the pair is the one scalar
+`a` on the whole flavour octet, so none separates the kaon from the pion.
 
 By hand: a finite number of strands has a finite-dimensional state space, and there a symmetry is not broken spontaneously. So B needs an infinite
 system, that is, a statement about the vacuum of the aether and not about the meson's word.
