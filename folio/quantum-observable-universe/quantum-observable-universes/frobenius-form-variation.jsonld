@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-frobenius-form-variation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:frobenius-form-variation",
+  "kind": "proposition",
+  "title": "Varying the Frobenius form gives no Einstein equation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/prop-variational-equations",
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-frobenius-form-variation"
+  ],
+  "tags": [
+    "variational",
+    "einstein",
+    "frobenius-form"
+  ],
+  "leanRef": "qou:QOU.Gravity.FrobeniusFormVariation.einstein_iff",
+  "text": "frobenius-form-variation.md",
+  "provenance": "authored"
+}

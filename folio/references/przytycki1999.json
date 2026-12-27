@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "przytycki1999",
+  "type": "article-journal",
+  "title": "Fundamentals of Kauffman bracket skein modules",
+  "author": [
+    {
+      "family": "Przytycki",
+      "given": "Józef H."
+    }
+  ],
+  "container-title": "Kobe Journal of Mathematics",
+  "volume": "16",
+  "issue": "1",
+  "page": "45-66",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/9809113",
+  "note": "arXiv:math/9809113. Theorem 3.1: for an oriented surface F the Kauffman bracket skein module of F x I is free, with basis the links in F without contractible components, together with the empty link."
+}

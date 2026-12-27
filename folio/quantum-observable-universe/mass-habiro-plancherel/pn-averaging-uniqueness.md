@@ -43,7 +43,7 @@ The QOU mass identity at $A \geq 2$ contracts a per-interface averaging function
 
 **The coefficient in use**
 
-The Bring resolvent $F_n$ [is not a normalised weight for $q > 1$, for any $n$](#prop:bring-resolvent-not-average-weight), and does not enter the averaging. The coefficient in use is $\tfrac12 - \delta/4$, which is chosen, not derived. It is bar-invariant exactly when $\delta\,h^2 = 0$. Whether the averaging must be bar-invariant is an assumption, not a theorem.
+The Bring resolvent $F_n$ [is not a normalised weight for $q > 1$, for any $n$](#prop:bring-resolvent-not-average-weight), and does not enter the averaging. The coefficient in use is $\tfrac12 - \delta/4$. It [has least action](#prop:pn-weight-least-action) for a half turn of the pair, under a stated averaging rule that is assumed, not derived. It is bar-invariant exactly when $\delta\,h^2 = 0$. Whether the averaging must be bar-invariant is an assumption, not a theorem.
 
 The following are proved: $\overline{z} = z - h$ for $z = q^{3}/(q^{2}+1)$,
 the bar-invariance criterion, the uniqueness among constant coefficients,
