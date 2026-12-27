@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "2fb436367170827557ad063fa5e411c4030107a1",
         "evidence": "The Lean theorem named by lean.ref (bean qou-swcp) states every item of the page, conjunct by conjunct; compiled with the standard axioms. The narrative proof establishes the same items."
+      },
+      {
+        "field_hash": {
+          "md": "c3fb224c687e",
+          "ts": "031e3e768a5a",
+          "lean": "10738fb591db",
+          "lean_statement": "a418e7818fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c256443a1a2db6c88836dbd20eeb5efab7033d7c",
+        "evidence": "noncommutative_jet states all three items of the page: the split square-zero extension, the square of a skew-primitive, and the relation between an involution and its differential."
       }
     ]
   }
