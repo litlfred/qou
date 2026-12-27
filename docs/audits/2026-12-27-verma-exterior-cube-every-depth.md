@@ -90,10 +90,14 @@ The evidence supports a stronger and more natural statement:
 What is proved: (V) and (V′) hold for all but finitely many t at each depth (the theorem above), and
 (V) holds at depths ≤ 40 at q = 2. A proof at every depth needs one of these:
 1. a closed product formula for det_n;
-2. a positivity argument valid exactly for λ ≤ −1. Note that the contravariant form of M(λ) is
-   definite on each weight space up to the sign (−1)^depth for every real λ < 0. The exceptional
-   λ ≈ −0.38 shows that definiteness alone is not enough;
+2. a positivity argument valid exactly for λ ≤ −1. For real q > 1 the braiding is self-adjoint for
+   the tensor Shapovalov form, so Λ³_σ = 0 iff the two orthogonal projections onto Λ²⊗M and M⊗Λ²
+   have no common vector. That form is definite on each weight space, up to the sign (−1)^depth, for
+   **every** real λ < 0. The exceptional λ ≈ −0.38 is also negative, so definiteness alone cannot give
+   (V′). What is needed is a bound on the angle between the two ranges that holds exactly for λ ≤ −1;
 3. a limit argument at t → 0 together with control of the roots on (0, q⁻¹].
+
+Tracked in bean `qou-vm1x`.
 
 ## Status
 
