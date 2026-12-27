@@ -551,3 +551,13 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
 - probe-9b-laurent-degree-10a5: 315 s, honest red, only wall times move.
 - probe-4c-li6-large-d-scan: 330 s, flips red to PASS. Every large-d non-rectangular eigenvalue spread shrinks about 20x (min_eig -110.3 to -5.06, etc.), and beats_rectangular goes True to False on all 4. Cause not traced; not refreshed. Output kept at /tmp/to3out (container-local).
 - atom-vhyp-bar-trace-test refreshed to today's native build on PR #20969 (owner card 19:20Z).
+
+## 2026-12-27 21:30Z — slice 1 (thread "Drain stability beans, slice 1 of 5")
+
+Owner card 18:56Z: preregistered probes that read live inputs are **pinned to the inputs of their registered run**, not re-scored (row in docs/coordination/owner-rulings.md). New `computations/probes/pinned_inputs.py` reads files and modules from git at a commit; `shell_coulomb_attribution_probe.pin_inputs(sha, coulomb=True)`. Expected negatives are recorded under `data.preregistered_outcome` (helper `computations/probes/preregistered_outcome.py`), not as failed assertions.
+
+Green on PR #20831 so far, data byte-identical to the committed run, outcomes unchanged: budget_baseline, shell_energy_scale, light-band OES ×4, coulomb_nodeless_shape, dirac_point, folded_yukawa, shell_sign_test, main shell_coulomb_attribution, kruppa_radius (plus batch 1: frdm_refit, gap_attribution, half_c_gap, oes_level_spacing).
+
+Still re-running: deformed_well (~2 h on 4 shared cores), two_strand_range, tensor_arm, square_well, redetrend_shell, radial_plus_shell, depth_and_deformation, surface_gap, thomas_profile. shell-sign-test-extended was already green and is not re-run.
+
+agvb leftovers (not in this bean): 11 witnesses whose traced producer does not mention them or lives outside computations/ — need hand-reading.
