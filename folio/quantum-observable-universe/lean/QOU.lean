@@ -2380,6 +2380,7 @@ import QOU.BringsSurface.RealQNotRootOfUnity
 import QOU.BringsSurface.SpectralNeutralityTanhChart
 import QOU.BringsSurface.SubstrateClockUniqueness
 import QOU.BringsSurface.TanhChartGroupLaw
+import QOU.BringsSurface.TileHolonomy
 import QOU.BringsSurface.TorusEvaluationBlockRank
 import QOU.BringsSurface.TraceCochainObstructions
 import QOU.BringsSurface.TwistSignTorsor
