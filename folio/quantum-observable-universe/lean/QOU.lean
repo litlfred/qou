@@ -1210,6 +1210,7 @@ import MathlibExt.LineInjectivity
 import MathlibExt.LineInjectivityTwo
 import MathlibExt.LinePlanes
 import MathlibExt.LineTower
+import MathlibExt.OnePointInversion
 import MathlibExt.PlaneBloch
 import MathlibExt.PlaneBlochImage
 import MathlibExt.PlaneBlochMap
@@ -12407,12 +12408,19 @@ import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PowerForm
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.PreimagePieces
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.RootPieces
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.SmallSet
+import QOU.Transcendental.MathlibExt.RiemannSphere.Charts
 import QOU.Transcendental.MathlibExt.RiemannSphere.ContinuousInv
 import QOU.Transcendental.MathlibExt.RiemannSphere.EulerGenus
 import QOU.Transcendental.MathlibExt.RiemannSphere.IsManifold
 import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMap
+import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMapEq
+import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMapEventually
 import QOU.Transcendental.MathlibExt.RiemannSphere.MultPole
 import QOU.Transcendental.MathlibExt.RiemannSphere.MultValue
+import QOU.Transcendental.MathlibExt.RiemannSphere.NatOrder
+import QOU.Transcendental.MathlibExt.RiemannSphere.OrdInv
+import QOU.Transcendental.MathlibExt.RiemannSphere.OrderRegularSub
+import QOU.Transcendental.MathlibExt.RiemannSphere.RegularInv
 import QOU.Transcendental.MathlibExt.RiemannSphere.SumMult
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField
 import QOU.Transcendental.MathlibExt.RiemannSurfaceField.BiholoEquiv

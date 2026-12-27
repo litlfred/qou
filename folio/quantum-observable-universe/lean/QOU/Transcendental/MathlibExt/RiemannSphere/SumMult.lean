@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.MathlibExt.CompactSurface.Genus
 import QOU.Transcendental.MathlibExt.RiemannSphere.MultPole
+import QOU.Transcendental.MathlibExt.RiemannSphere.MultValue
 
 /-!
 # The genus from the multiplicities of a meromorphic function
@@ -61,11 +62,11 @@ theorem sum_mult (hfin : (Function.support fun x : X.X => mult
     have h1 := Nat.pos_of_ne_zero (hm (pt p))
     rw [Nat.cast_sub h1]
     rcases lt_or_ge (ord (pt p) F) 0 with h | h
-    · rw [indicator_of_mem (show pt p ∈ meroMap F ⁻¹' {infinity} from meroMap_pole h),
+    · rw [indicator_of_mem (show pt p ∈ meroMap F ⁻¹' {infinity} from (meroMap_eq _ _).1 h),
         h3 p (by rw [hpt p]; exact h), hpt p, mult_pole h]
       push_cast; ring
     · have hn : pt p ∉ meroMap F ⁻¹' {infinity} := fun hh =>
-        infinity_ne_ofPlane _ ((meroMap_value h).symm.trans hh)
+        OnePoint.coe_ne_infty _ (((meroMap_eq _ _).2 h).symm.trans hh)
       rw [indicator_of_notMem hn,
         h2 p (regular F (pt p)) (by rw [hpt p]; exact val_regular h), hpt p,
         mult_value h fun hz => hF ⟨_, (sub_eq_zero.1 hz).symm⟩]
