@@ -367,6 +367,23 @@
           "reviewed_at": "2026-12-07T19:17:27.175Z",
           "md": "f90f5589bc38"
         }
+      },
+      {
+        "field_hash": {
+          "md": "2ca4eb9051ea",
+          "ts": "fe8804b9fdc3",
+          "lean": "2915dad3b49f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Knot.FlatTet.BlochWigner_lob_ofReal (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FlatTetrahedra/BlochWignerLobOfReal.lean). Lean: BlochWigner_lob (x : C) = 0 for every real x, with no restriction on x. The edit retitles the paragraph and rephrases 'the range in which the three edge parameters have the most obvious signs' as 'the signs of the three edge parameters are easiest to read'; the point that the statement is unrestricted on R, which the Lean states, is kept.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

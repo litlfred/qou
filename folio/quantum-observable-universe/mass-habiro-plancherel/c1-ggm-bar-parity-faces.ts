@@ -10,7 +10,7 @@ export default conjecture({
     "The binding q-lift module and the resurgent Stokes carrier are bar-parity " +
     "conjugate faces",
   uses: [
-    "conj:qdifference-kernel-prolongation-symbol",
+    "prop:binding-genfun-qdifference",
   ],
   cites: ["mcspirit-rolen2025"],
   authorNotes: [

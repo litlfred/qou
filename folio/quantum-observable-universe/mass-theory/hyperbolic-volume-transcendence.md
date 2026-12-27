@@ -47,9 +47,9 @@ This conjecture remains external to the framework. Its three forms
 $$
   \text{irrationality}
   \;\Longleftarrow\;
-  \mathbb{Q}\text{-linear independence}
-  \;\Longleftarrow\;
   \text{algebraic independence}
+  \;\Longrightarrow\;
+  \mathbb{Q}\text{-linear independence}
 $$
 
 represent recognised open problems in transcendental

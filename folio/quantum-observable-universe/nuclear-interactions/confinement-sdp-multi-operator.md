@@ -17,4 +17,4 @@ $$
   \Phi^* \cdot \bigl(y_0^* I + \textstyle\sum_\lambda y_\lambda^* \pi_\lambda - T\bigr) \;=\; 0
 $$
 
-is a matrix equation. Its rank counts the **active dual support**—the number of Wedderburn blocks simultaneously coupled at the optimum. When the rank exceeds one, the confined state is a sum of operators from distinct blocks.
+is a matrix equation. Its rank counts the **active dual support**: the number of Wedderburn blocks simultaneously coupled at the optimum. When the rank exceeds one, the confined state is a sum of operators from distinct blocks.

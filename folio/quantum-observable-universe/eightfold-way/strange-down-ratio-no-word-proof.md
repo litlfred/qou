@@ -20,7 +20,3 @@ from the target; the cleared numerators are integer polynomials with values $3 +
 at $q = 1$. An identity $\mathrm{ring}_a \cdot q^b = \mathrm{target} \cdot \mathrm{ring}_c \cdot q^d$
 would give $3 + (-1)^a = 23\,(3 + (-1)^c)$, and the left side is at most $4$ while the right is at
 least $46$. A jet weight on either side again makes that side vanish while the other does not.
-
-The Lean theorem `StrangeDownRatioAnyWord.no_word_gives_strange_down_ratio` states all of this at
-once; it bundles the word, jet and colour cases above with
-`StrangeDownRatioFromGenerationWords.no_ring_ratio_eq_target` and its two jet variants.

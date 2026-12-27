@@ -8,7 +8,7 @@ $$
   \bigg|_\Sigma,
 $$
 
-where $n$ points strictly outward from $\Sigma$. Tracking Unruh's acoustic black hole mapping, the horizon radiates at the Hawking temperature
+where $n$ points strictly outward from $\Sigma$. By Unruh's acoustic black-hole analogue, the horizon radiates at the Hawking temperature
 
 $$
   T_H
@@ -25,7 +25,7 @@ $$
   \frac{\kappa_H}{c_s}.
 $$
 
-As $q \to 1$, $T_H \to 0$: the :refterm[classical limit]{#classical-limit-functor} eliminates Hawking radiation entirely, matching the collapse of $\hbar_q$. At the physical value $q \approx 1.110$, the geometric factor $(q-1)/q \approx 0.099$ heavily suppresses $T_H$ compared to the generic estimate $\kappa_H / (2\pi c_s)$.
+As $q \to 1$, $T_H \to 0$: the :refterm[classical limit]{#classical-limit-functor} eliminates Hawking radiation entirely, matching the collapse of $\hbar_q$. At the physical value $q \approx 1.110$, the geometric factor $(q-1)/q \approx 0.099$ suppresses $T_H$ compared to the generic estimate $\kappa_H / (2\pi c_s)$.
 
 **Types of acoustic horizon in the brane fluid.**
 
@@ -37,7 +37,7 @@ As $q \to 1$, $T_H \to 0$: the :refterm[classical limit]{#classical-limit-functo
 | **Vortex core** | Concentrated circulation $\lvert v\rvert \to \infty$ as $r \to 0$ | Naked singularity (requires $\lvert v\rvert > c_s$ exclusively for $r < r_0$) |
 
 **$q$-dependent horizon radius.**
-Evaluated for spherically symmetric inflow operating at velocity $v_r = -\Gamma_q / (4\pi r^2)$, the horizon nucleates at
+For spherically symmetric inflow with velocity $v_r = -\Gamma_q / (4\pi r^2)$, the horizon sits at
 
 $$
   r_H

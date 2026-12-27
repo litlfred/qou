@@ -8,4 +8,4 @@ The parameter $q$ is read off from the braiding $c_{V,V}$ of the fundamental obj
 
 *Step 4: the archimedean clause.* Replacing the braiding $c$ by its inverse $c^{-1}$, which is also a braiding, inverts both eigenvalues; after Hecke normalisation of $c^{-1}$ the new parameter is $q^{-1}$. A positive element $q \neq 1$ of an ordered field satisfies exactly one of $q > 1$ and $q^{-1} > 1$, so one of the two braidings gives $q > 1$. The inequality is therefore a choice of braiding and not a consequence of the braided structure. The further identification of this $q$ with the interpolation parameter of $d_q$ is not part of the theorem.
 
-Steps 2 to 4 are the content of the theorem and of its formal counterpart, which works with the braiding as a unit of an algebra over $\mathrm{End}(\mathbf{1})$ and with the archimedean realisation as an injective ring map into an ordered field; Step 1 is the reason the quadratic relation is a reasonable hypothesis, and it stays a hypothesis. $\square$
+Steps 2 to 4 are the content of the theorem; Step 1 is the reason the quadratic relation is a reasonable hypothesis, and it stays a hypothesis. $\square$

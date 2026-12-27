@@ -1,6 +1,6 @@
 A value the model computes and sets beside a measured value carries two statuses: how the value was made, and how well it agrees with the measurement. The two are independent. A close agreement says nothing about how a value was made, and a value made from the inputs alone may still disagree with measurement.
 
-*How the value was made.* Exactly one of the following holds, checked in this order; the short words calibration, selected, unclassified, conditional, identification and derived name them in tables.
+*How the value was made.* Exactly one of the following holds, checked in this order. Tables name them by the short words calibration, selected, unclassified, conditional, identification and derived.
 
 - :defterm[Calibration estimate]{#estimate-status-calibration}: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction.
 - :defterm[Selected estimate]{#estimate-status-selected}: something in the computation (a pair, a grid cell, a chart, a branch, a truncation order) was chosen from alternatives because it lands near the measured value. A selected value is a fit, whatever its agreement. One selected ingredient makes the whole estimate selected.
@@ -11,7 +11,7 @@ A value the model computes and sets beside a measured value carries two statuses
 
 *How well it agrees.* Write $r = f - y$ for the residual of the model value $f$ against the measured value $y$, and $u$ for the combined standard uncertainty, the root sum of squares of the measurement's standard uncertainty, the uncertainty propagated from the inputs, and any model uncertainty. The pull is $r/u$.
 
-The short forms by construction, within 1σ, within 3σ, discrepant and not compared name these in tables.
+Tables name these by the short forms by construction, within 1σ, within 3σ, discrepant and not compared.
 
 - :defterm[Agreement by construction]{#estimate-status-by-construction}: the measurement was one of the inputs.
 - :defterm[Agreement within 1σ]{#estimate-status-within-1-sigma}: $|r/u| \le 1$.

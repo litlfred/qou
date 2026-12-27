@@ -6,7 +6,7 @@ From the [quotient atom model](#conj:shell-closure-nf-term-count), the palindrom
 
 See [Table 1](#tbl:palindromicity-orbital-type-table1-data).
 
-**Transition at $Z = 5$**: the first $p$-electron breaks palindromicity. Through $Z = 4$ (pure $s$-shells), the histogram is perfectly symmetric.
+**Transition at $Z = 5$**: the first $p$-electron breaks palindromicity. Through $Z = 4$ (pure $s$-shells), the histogram is symmetric.
 
 **Physical interpretation**
 
@@ -20,4 +20,4 @@ The degree of palindromic defect is the minimum number of histogram entries that
 
 See [Table 2](#tbl:palindromicity-orbital-type-table2-data).
 
-This provides a purely algebraic definition of orbital angular momentum: $\ell$ is half the palindromic defect of the Hecke algebra NF histogram.
+If the grading holds, it gives an algebraic definition of orbital angular momentum: $\ell$ is half the palindromic defect of the Hecke algebra NF histogram.

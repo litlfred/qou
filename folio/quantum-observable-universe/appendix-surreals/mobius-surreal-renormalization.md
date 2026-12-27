@@ -10,6 +10,6 @@ $$
 $$
 The analytic Hadamard finite part becomes the standard part of a difference of two infinite surreals of equal leading $\omega$-order. The finiteness bound reduces to an algebraic leading-coefficient match $[\omega^{+1}]I_1 = [\omega^{+1}]I_2$.
 
-This applies generally. For the Frostman/Riesz $s$-energy $I_s = \iint |x-y|^{-s}$, the Hausdorff dimension is the $\mathrm{ord}_\omega$ boundary at which $I_s$ flips from infinite to finite.
+The same reading applies to the Frostman/Riesz $s$-energy $I_s = \iint |x-y|^{-s}$, the Hausdorff dimension is the $\mathrm{ord}_\omega$ boundary at which $I_s$ flips from infinite to finite.
 
-This provides surreal language for a classical renormalization. It adds no archimedean obligation: $E(\varrho)$ is the same real number. However, while $\mathbf{No}$ carries no Lebesgue measure, Hausdorff dimension (an exponent) and renormalized energies (a difference of infinite surreals) are surreal-native.
+The surreal reading adds no archimedean obligation: $E(\varrho)$ is the same real number. Although $\mathbf{No}$ carries no Lebesgue measure, Hausdorff dimension (an exponent) and renormalized energies (a difference of infinite surreals) are surreal-native.

@@ -2,8 +2,8 @@ The knot--particle dictionary of [the knots-particles
 chapter](#chap:knots-particles-confinement)
 maps each particle to a specific braid configuration: the charged lepton
 of generation $g$ to a torus link $T(2, 2g)$ of linking number $g$, the
-$W$ and $Z$ bosons and the Higgs doublet to the torus links $T(2,4)$, $T(2,6)$, $T(2,8)$
-(the Higgs boson $h$ is the bar-even part $A_+$ of the $T(2,8)$ word),
+$W$, $Z$ and Higgs bosons to the torus links $T(2,4)$, $T(2,6)$, $T(2,8)$
+(for the Higgs boson the link gives the mass; the doublet is one strand),
 quarks to unknot strands in the Borromean braid, and composite hadrons to
 products under $\bowtie_K$.  This chapter adds the *flavor layer*:
 each dictionary entry now carries the $A_2$ quantum numbers $(I_3, Y_s)$
@@ -72,8 +72,7 @@ $\bar D^0$ ($((4,2), -\tfrac{2}{3}, +\tfrac{2}{3})$) from $K^0$
 clasp invariant injective across all five dictionary meson families
 without fitted parameters.
 
-No entry in this table is a *fit* --- nothing here was tuned to
-match data --- but neither is the table a derivation of the flavour
-quantum numbers.  It is a consistency ledger, and will be updated as the
-open problems of [the open-problems
-section](#sec:eightfold-open-problems) are resolved.
+No entry in this table is a *fit*: nothing here was tuned to
+match data.  Neither is the table a derivation of the flavour
+quantum numbers.  It is a consistency ledger, and [the open-problems
+section](#sec:eightfold-open-problems) records what it still lacks.

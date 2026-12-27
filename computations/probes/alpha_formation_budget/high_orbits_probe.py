@@ -12,6 +12,7 @@ from math import comb, factorial, prod
 
 import mpmath as mp
 from arm_levels_probe import _HERE, DPS, arm_scale, q0_stamped, solve_bcs_fermi_pair_amplitude, twice_nilsson_centroid
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 NEEDED = {"212Po": (128, "0.118"), "214Po": (130, "0.172")}
 CUTOFFS = (6, 7, 8, 10, 12)
@@ -113,8 +114,8 @@ def main() -> int:
                "earlier_part_p5_n6_212Po": old["part_p5_n6_212Po"], "rows": rows, "rise_212Po": mp.nstr(last / first, 8),
                "checks": {k: bool(v) for k, v in checks.items()}}
         (_HERE / "high-orbits.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1))
+            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
+        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
         return 0
 
 if __name__ == "__main__":
