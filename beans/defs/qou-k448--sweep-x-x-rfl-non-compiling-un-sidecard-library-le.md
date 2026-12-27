@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T08:35:57Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2026-12-27T15:40:00Z
 parent: qou-5vkl
 ---
 
@@ -107,3 +107,6 @@ Still a multi-hour compile sweep with no scheduled build behind it: `lean-axiom-
 
 ## 2026-12-27 15:30Z claim
 Claimed by thread "Drain stability beans, slice 3 of 5" on the coordinator's assignment; waits on lake-cache-refresh run 52125081979. Session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
+
+## 2026-12-27 15:40Z part (1) measured on origin/main 527b0f187b (thread "Drain stability beans, slice 3 of 5")
+Literal reflexive statements: **0**. A scan of every `theorem`/`lemma` in `folio/**/*.lean` (fsh-guts excluded) parsed the proposition after the binders and flagged it when the left side of a top-level `=` equals the right side textually. The scanner was checked on a synthetic file: it flags both `cartanMatrix_A2 = cartanMatrix_A2 := rfl` and `f x = f x := by rfl`. The original `WeylInvarianceQDeformation` case survives only as a docstring mention. Not covered: `A ↔ A`, `True`-valued props (already in lean-vacuity-axiom-audit.ts), and statements equal only up to notation. Part (2), the compile sweep, waits on lake-cache-refresh run 52125081979.
