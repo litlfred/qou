@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:35:05Z",
- "generatedBy": "preview-index.yml run 52181900568",
+ "generatedAt": "2026-12-27T22:37:11Z",
+ "generatedBy": "preview-index.yml run 52181943067",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,56 @@
   }
  },
  "prs": [
+  {
+   "number": 21018,
+   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "bdb2a614cb53f0c1c3caae30ceebfd8f53c5b7e1",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-27T22:36:44Z",
+   "createdAt": "2026-12-27T21:16:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21037,
+   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
+   "branch": "claude/q-product-zeros-not-cusps",
+   "updatedAt": "2026-12-27T22:36:13Z",
+   "createdAt": "2026-12-27T22:06:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21024,
+   "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8d4aa726b3c5b1109392ff79af4de11b6f8f8977",
+   "branch": "claude/six-pages-complete-lean-g0novz",
+   "updatedAt": "2026-12-27T22:35:42Z",
+   "createdAt": "2026-12-27T21:40:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 21032,
    "title": "references(qou-m8gh): add 199 citation keys checked against Crossref, zbMATH, OpenAlex and arXiv",
@@ -154,24 +204,6 @@
    }
   },
   {
-   "number": 21037,
-   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
-   "branch": "claude/q-product-zeros-not-cusps",
-   "updatedAt": "2026-12-27T22:13:17Z",
-   "createdAt": "2026-12-27T22:06:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21040,
    "title": "Fix two library records that stop the site publish job",
    "stage": "merge",
@@ -247,33 +279,6 @@
    "branch": "claude/connections-and-jets-g0novz",
    "updatedAt": "2026-12-27T21:42:00Z",
    "createdAt": "2026-12-27T21:41:59Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21018,
-   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "525b0b2acfa5423360389a78c09745be6a00cf7b",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-27T21:41:58Z",
-   "createdAt": "2026-12-27T21:16:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21024,
-   "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
-   "stage": "draft",
-   "labels": [],
-   "head": "8d4aa726b3c5b1109392ff79af4de11b6f8f8977",
-   "branch": "claude/six-pages-complete-lean-g0novz",
-   "updatedAt": "2026-12-27T21:40:44Z",
-   "createdAt": "2026-12-27T21:40:43Z",
    "author": "litlfred",
    "thread": {}
   },
