@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fano-symmetries-lift-to-octonions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fano-symmetries-lift-to-octonions",
+  "kind": "proposition",
+  "title": "Every symmetry of the Fano plane lifts to the octonions with signs, but the group does not lift",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra"
+  ],
+  "cites": [
+    "references/baez2002"
+  ],
+  "tags": [
+    "octonion",
+    "fano-plane",
+    "G2",
+    "color",
+    "eightfold"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.FanoOctonionLift.exists_octLift",
+  "text": "fano-symmetries-lift-to-octonions.md",
+  "provenance": "authored"
+}
