@@ -2,14 +2,14 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-23T11:37:00Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -55,3 +55,6 @@ Lean `BraidKnotOctonion/MarkovTraceIsJimboTrace.lean`, sorry-free, over a commut
 Branch claude/project-thread-qwibc2, commit c534adc1dd (no PR yet: needs the owner's OK). Parts with no Lean statement are in fsh-guts/deprecated/docs/2026-12-23-unstatable-parts-of-five-investigations.md.
 
 2026-12-23 11:36Z: merged as PR #18223 (issue #18222). Claim released (in-progress → todo); the open parts are in the result note above.
+
+## 2026-12-27 14:15Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.

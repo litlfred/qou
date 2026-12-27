@@ -2,13 +2,13 @@
 # qou-k448
 $schema: bean/1.0.0
 title: 'Sweep: ''X = X := rfl'' + non-compiling un-sidecar''d library Lean files'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T08:35:57Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -98,3 +98,6 @@ Sizing the compile sweep, measured on origin/main 2026-12-19:
 - The newer addon `lake-cache/qou-v4-24-0-lean-direct-refresh` (2026-12-15, 7561 oleans with `.srcsha` stamps, built at 12921188384, 32 parts) is the right baseline: 1197 library files changed since it.
 - So the sweep needs that addon restored (about 3 GB of parts; this container had 14 GB free) and then the dirty closure of the 1197 files compiled lean-direct. Several hours at --jobs 2. It belongs with whoever next refreshes the lean-direct cache, because the same build reseeds it.
 Claim released.
+
+## 2026-12-27 14:15Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.

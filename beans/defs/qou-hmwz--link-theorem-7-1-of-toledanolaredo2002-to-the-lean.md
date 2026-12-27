@@ -2,13 +2,13 @@
 # qou-hmwz
 $schema: bean/1.0.0
 title: Link Theorem 7.1 of toledanolaredo2002 to the Lean that carries it, after a second reader compares them
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-23T17:49:28Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 targets:
     - 'prop:colour-tube-monodromy-quantum-weyl'
@@ -50,3 +50,6 @@ Claimed by lane 3 (session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23T17:45Z.
 Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-23. Does not match, not tagged. Theorem 7.1 of Toledano Laredo 2002 is Kohno–Drinfeld: the KZ monodromy on V^⊗n[[h]] is equivalent to the R-matrix action of B_n. casimir_quantumWeyl proves the paper's own Casimir-connection / quantum Weyl group theorem, a different result. The Kohno–Drinfeld theorem is not in the Lean.
 
 R5-N1, 2026-12-24: the mismatch came from the citation key, not from the proof. The Lean files cited the wrong paper: they prove Theorem 7.1 of "A Kohno-Drinfeld theorem for quantum Weyl groups" (arXiv math/0009181, key toledano-laredo2000), and PR 18606, merged 2026-12-24, corrected the key and proved that theorem in full (`toledano_laredo_orbit`, `arxiv-math-0009181v3#theorem:7.1`). The claim `arxiv-math-0205185v1#theorem:7.1` is a different result, and no Lean file on main cites it any more.
+
+## 2026-12-27 14:15Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.

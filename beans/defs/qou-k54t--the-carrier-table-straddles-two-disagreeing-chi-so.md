@@ -2,13 +2,13 @@
 # qou-k54t
 $schema: bean/1.0.0
 title: The carrier table straddles TWO disagreeing chi sources — A<=4 reads a rust chain whose witness records 8ms for a 15-minute computation
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:14:56Z
-updated_at: 2026-12-24T07:48:16Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -596,3 +596,6 @@ Claimed by 'Prove the photon–electron spectral duality' (refill after litlfred
 
 ## 2026-12-24 07:45Z claim released
 Released to the first-principles chain ('Derive the energies from first principles'). Owner, 07:39Z: "Rather this all should be derived. You are not starting from first principles." Resolve this inside that chain, not as a separate fix.
+
+## 2026-12-27 14:15Z claim
+Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl beans, third fifth by id), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk.
