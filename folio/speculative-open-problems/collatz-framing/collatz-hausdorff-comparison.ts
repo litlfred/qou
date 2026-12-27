@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "sec:collatz-intro",
     "conj:q-collatz",
-    "conj:collatz-contact-boundary",
+    "rem:collatz-contact-boundary",
     "quantum-observable-universe:rem:hausdorff-dimension-recurrence",
     "quantum-observable-universe:def:operational-entropy",
   ],

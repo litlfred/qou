@@ -9,6 +9,6 @@ If $c$ is cohomologous to $-c$, then its class in $H^2(\Gamma; \mathbb Z/3)$ is 
 The intended application is a boundary-unipotent $\mathrm{PGL}(3, \mathbb C)$ representation $\rho$ of a knot group. Lifting each
 generator to $\mathrm{SL}(3, \mathbb C)$, the failure of the relations is a $2$-cocycle valued in the centre $\mu_3$, and its class is
 the obstruction to lifting. Inverse-transpose $\rho \mapsto {}^t\rho^{-1}$ is a homomorphism, so if it inverts the centre the dual lift's cocycle is
-inverted; and because the cocycle is central, conjugating the lift leaves it unchanged. So a search for a complex-type representation, which [the holonomy proposition](#prop:knot-holonomy-self-dual-routes)
-leaves open off the geometric locus, reduces, granted the two hypotheses and the computational step in [the scope remark](#rem:obstruction-class-scope), to finding any point of the Ptolemy variety in a non-trivial class. No
+inverted; and because the cocycle is central, conjugating the lift leaves it unchanged. So a search for a complex-type representation, beyond the twisted symmetric squares of [the holonomy proposition](#prop:knot-holonomy-self-dual-routes),
+reduces, granted the two hypotheses and the computational step in [the scope remark](#rem:obstruction-class-scope), to finding any point of the Ptolemy variety in a non-trivial class. No
 decomposition of the variety is needed.

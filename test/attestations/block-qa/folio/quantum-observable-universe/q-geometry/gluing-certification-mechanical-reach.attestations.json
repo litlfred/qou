@@ -382,6 +382,23 @@
           "reviewed_at": "2026-12-07T19:02:00.519Z",
           "md": "5a528b697b65"
         }
+      },
+      {
+        "field_hash": {
+          "md": "598fa1ef94c4",
+          "ts": "9c498c823f67",
+          "lean": "5920c3e6876a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.MassTheory.Backing.GluingCertificationMechanicalReach.gluing_certification_mechanical_reach (read from folio/quantum-observable-universe/lean/QOU/MassTheory/Backing/GluingCertificationMechanicalReach.lean). Lean: for each listed knot, every root t of the minimal polynomial gives a triangulation satisfying the edge equations. The edit removes 'actually', 'entirely', 'genuinely', retitles the cusp paragraph and drops the sentence on what cusp equations were expected to need, and changes 'None of the underlying mathematics is new' to 'is classical'; the claims (identities at an arbitrary root, hyperbolicity not established, cusp case reduces to the edge case) are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

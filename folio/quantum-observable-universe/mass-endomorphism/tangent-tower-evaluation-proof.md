@@ -1,0 +1,3 @@
+The zero section adds no new information: the lifted connection has all its coefficients in $S$, so its value cannot involve any $\varepsilon_i$.
+
+In coordinates, the zero section $G(S) \to T^nG(S) = G(S[\varepsilon_1, \ldots, \varepsilon_n])$ is the map induced by the inclusion of constants $c_n \colon S \to S[\varepsilon_1, \ldots, \varepsilon_n]$. So the lift of $\rho$ is the image of $\rho$ under $c_n$. Since $E$ is natural in the coefficients, the value of $E$ on the lift is $c_n(E(\rho))$, the element $E(\rho)$ of $S$ regarded as a constant. For $n = 0$ this is $E(\rho)$ itself. For $n \ge 1$ a constant has coefficient $0$ at $\varepsilon_1 \cdots \varepsilon_n$, so $\Phi_n(\rho) = 0$. $\square$

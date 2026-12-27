@@ -1,4 +1,4 @@
-The Temperley–Lieb category has a strand with the right loop value, but it has no Hopf–Haar object of the kind we need. The model $Q$ has one, but its fundamental object may have the wrong loop value. So we put the two categories next to each other and take each object from the category that has it. Almost every condition of the definition involves only one member of the pair, and there it is known. Two points need an argument: the functor to the $R$-modules must be faithful, and the kernels and monomorphisms of $\mathcal{D}$ must stay what they are.
+The Temperley–Lieb category has a strand with the right loop value, but it has no Hopf–Haar object of the kind one needs. The model $Q$ has one, but its fundamental object may have the wrong loop value. So one puts the two categories next to each other and takes each object from the category that has it. Almost every condition of the definition involves only one member of the pair, and there it is known. Two points need an argument: the functor to the $R$-modules must be faithful, and the kernels and monomorphisms of $\mathcal{D}$ must stay what they are.
 
 Write $f \boxtimes g$ for the morphism of $\mathcal{T} \boxtimes \mathcal{D}$ given by a morphism $f$ of $\mathcal{T}$ and a morphism $g$ of $\mathcal{D}$. Every morphism is a sum of such morphisms.
 
@@ -8,7 +8,7 @@ $$
 $$
 The product of the two is $\mathrm{id} + (a^2 + a^{-2} + \delta)\,\cup \circ \cap = \mathrm{id}$, by the choice of $\delta$. The crossing of $n$ strands with $m$ strands is built from it, and the diagrams slide through it, so $\mathcal{T}$ is braided. One strand is its own dual by the cup and the cap, so $n$ strands are their own dual.
 
-*There is a balancing twist $\theta$ with $\theta_1 = a^3$.* It has to satisfy $\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. We define $\theta_n$ by this rule, one strand at a time, starting with $\theta_0 = 1$ and $\theta_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $\theta$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap we compute with (1):
+*There is a balancing twist $\theta$ with $\theta_1 = a^3$.* It has to satisfy $\theta_{X \otimes Y} = (\theta_X \otimes \theta_Y) \circ \beta_{Y,X} \circ \beta_{X,Y}$. One defines $\theta_n$ by this rule, one strand at a time, starting with $\theta_0 = 1$ and $\theta_1 = a^3$. The rule then holds for all $X$ and $Y$. This is an induction on the number of strands in $Y$. In the step both sides are the same product of two double crossings, by the hexagon identities. It remains to see that $\theta$ is natural. The naturality passes to tensor products and compositions, and all diagrams are built from identities, cups and caps. For the cap one computes with (1):
 $$
   \cap \circ \beta = (a + a^{-1}\delta)\,\cap = -a^{-3}\,\cap . \tag{2}
 $$
@@ -42,7 +42,7 @@ The $i \circ D$ are again a basis of a module of morphisms of $\mathcal{T}$. So 
 
 The inclusion of $(0, \mathrm{Ad}(A))$ into $(0, A)$ is a monomorphism by Step 4. It is not zero, and its composition with the counit is zero, by Step 5. The maps from the unit object to $(0, \mathrm{Ad}(A))$ are those from $\mathbf{1}$ to $\mathrm{Ad}(A)$, so they are zero. This is observability (a).
 
-**Step 7: item 1, the fundamental object.** The cap gives a morphism $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and the cup a morphism $\eta$ in the other direction, and they satisfy both snake identities. We take $\Lambda^2 V_{\mathrm f} = \mathbf{1}$ with the quotient map $\epsilon$. By (2) and Step 1,
+**Step 7: item 1, the fundamental object.** The cap gives a morphism $\epsilon \colon V_{\mathrm f} \otimes V_{\mathrm f} \to \mathbf{1}$ and the cup a morphism $\eta$ in the other direction, and they satisfy both snake identities. One takes $\Lambda^2 V_{\mathrm f} = \mathbf{1}$ with the quotient map $\epsilon$. By (2) and Step 1,
 $$
   \epsilon \circ \beta_{V_{\mathrm f},V_{\mathrm f}} = -s^{-1}\,\epsilon, \qquad \theta_{V_{\mathrm f}} = s \cdot \mathrm{id}, \qquad s = a^3 .
 $$
@@ -60,4 +60,4 @@ By (1), the difference of the two crossings of a strand in $\mathcal{T}$ is $(a 
 
 Finally $\delta^2 - 4 = (a^2 + a^{-2})^2 - 4 = (a^2 - a^{-2})^2 = a^{-4}(a^4 - 1)^2$. A product is not a zero divisor exactly if none of its factors is one. This is item 4.
 
-**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $2^k \neq 1$ for $k \ge 2$, and $2 - \frac12$ and $6$ are invertible. For $a = 2$ we have $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.
+**The example.** For $R = \mathbb{Q}$ and $q = 2$ the conditions of the [existence proposition](#prop:quantum-observable-universe-exists) hold: $2^k \neq 1$ for $k \ge 2$, and $2 - \frac12$ and $6$ are invertible. For $a = 2$ one has $\delta = -(4 + \frac14) = -\frac{17}{4}$ and $\delta^2 - 4 = \frac{289}{16} - 4 = \frac{225}{16}$.

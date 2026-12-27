@@ -7,6 +7,7 @@ import qou_substrate.precision as _P
 _P.set_compute_dps()
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 T = []
@@ -51,6 +52,6 @@ out = dict(n_light=len(L), total_sq_err_MeV2=mp.nstr(tot, 6), median_dqn_MeV=mp.
            LB5_median_e_diff_near_vs_far_MeV=mp.nstr(LB5, 4) if LB5 is not None else None, LB5_holds=bool(LB5 is not None and abs(LB5) < 2),
            n_near_NZ=len(near), n_far=len(far), bands=bands,
            top5=[dict(A=t["A"], Z=t["Z"], N=t["N"], e_MeV=mp.nstr(t["e"], 4), dP_MeV=mp.nstr(t["dP"], 4), dD_MeV=mp.nstr(t["dD"], 4)) for t in top5])
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(HERE, "beta-light-band.witness.json"),
     q0_stamped(dict(description="Diagnostic: beta Q error in A<40; nothing wired.", allPassed=True, checks=dict(n=len(T) == 1009), data=out), "proton"))

@@ -1,4 +1,5 @@
 import QOU.Core.FramingGrading
+import MathlibExt.QStep
 
 /-!
 # The Kauffman–Lins quantum 6j evaluation is bar-even (generic commutative ring)
@@ -25,6 +26,8 @@ colouring.  (The natural-number halves are exact on admissible colourings.)
 
 namespace QOU.Core.QTetBarEven
 
+open QStep (qIntSym)
+
 open QOU.Core.FramingGrading
 
 variable {R : Type*} [CommRing R]
@@ -32,7 +35,7 @@ variable {R : Type*} [CommRing R]
 /-- Quantum factorial. -/
 def qfact (q : Rˣ) : ℕ → R
   | 0 => 1
-  | n + 1 => qfact q n * qint q (n + 1)
+  | n + 1 => qfact q n * qIntSym (q : R) ((q⁻¹ : Rˣ) : R) (n + 1)
 
 theorem qfact_bar (q : Rˣ) (n : ℕ) : qfact q⁻¹ n = qfact q n := by
   induction n with

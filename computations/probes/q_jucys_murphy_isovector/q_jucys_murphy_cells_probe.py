@@ -18,6 +18,7 @@ from pathlib import Path
 import mpmath as mp
 from qou_substrate.constants import q_at
 from qou_substrate.precision import set_compute_dps, fmt
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -137,8 +138,8 @@ def main():
                                        "PARTLY CLOSES" if a_sym >= 1 else "NO GAIN")
             res["replacement_arm_target_MeV"] = "13.88"
         out[mode] = res
-        print(mode, json.dumps(res, indent=1), flush=True)
-    (HERE / "q-jucys-murphy-cells.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(mode, json.dumps(res, indent=1, default=_mpf_strict_json_default), flush=True)
+    (HERE / "q-jucys-murphy-cells.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

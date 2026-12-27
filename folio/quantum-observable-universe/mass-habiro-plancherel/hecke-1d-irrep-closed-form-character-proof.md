@@ -5,7 +5,7 @@ generator-image scalar $\rho_\lambda(\sigma_i) = \lambda_\sigma$,
 which by the Iwahori-Hecke relation
 $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ must satisfy
 $\lambda_\sigma \in \{+q,\, -q^{-1}\}$.  The two choices give the
-trivial and sign 1-d irreps respectively (per the
+trivial and sign 1-d irreps respectively (see the
 [Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)).
 
 For a typed braid $\beta = c_1 c_2 \cdots c_L$ with crossings
@@ -71,7 +71,7 @@ $$
 where the one-dimensional part
 $y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}$ is given in closed form for any $n$ by the formulas above, and the
 $\dim \geq 2$ middle terms require the Hoefsmit seminormal matrix
-characters (per the [Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)).
+characters (see the [Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)).
 
 **Recursion to higher $n$**
 

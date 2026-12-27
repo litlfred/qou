@@ -12,8 +12,8 @@ Let `R` be a commutative ring. The rational K-group `K_n(R)_ℚ` is the primitiv
 * the classes of `GL_1(R)` in the upper left corner, the image of `H_n(Rˣ; ℚ)`.
 
 The quotient by both is `KTheory.RationalKInd R n`. For `n = 3` it is the indecomposable K-group
-`K_3^ind(R)` tensored with `ℚ`: the second kind of class is the contribution of the symbols
-`{a, b, c}` of three units.
+`K_3^ind(R)` tensored with `ℚ`, the quotient of `K_3(R)_ℚ` by the symbols `{a, b, c}` of three units; the proof is
+`MilnorSymbol.ker_toRationalKInd` in `MathlibExt.MilnorSymbolQuotient`.
 
 * `KTheory.BlockGroup.additivity_sup_primitive`: the additivity relations and the primitive classes
   span the homology. So a class modulo the additivity relations is the class of a primitive element.

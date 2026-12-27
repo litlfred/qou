@@ -3,6 +3,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.AlgebraMap
+import MathlibExt.QStep
 
 /-!
 # QOU.FluidDynamics.kelvin_dispersion_derivation — Kelvin dispersion from the q-Laplacian
@@ -29,6 +30,8 @@ needs `ℝ` (the real realisation is behind the cut).
 -/
 
 namespace QOU.FluidDynamics
+
+open QStep (qIntSym)
 
 /-- Data of the linearised Kelvin-wave problem on a filament: the
     `q`-integer `[k]_q`, the operator `zD_q` and the `q`-Laplacian `Δ_q`
@@ -103,23 +106,19 @@ commutative ring with `u` in the slot of `q⁻¹`: the coefficient `[k]_q` is th
 `∑_{j<k} q^j u^{k−1−j}`, which is `(q^k − q^{−k})/(q − q^{−1})` when `u = q⁻¹` and
 `q − q⁻¹` is invertible. -/
 
-/-- The `q`-integer as a polynomial in `q` and `u = q⁻¹`: `[k]_q = ∑_{j<k} q^j u^{k−1−j}`. -/
-def qIntPoly {R : Type*} [CommRing R] (q u : R) (k : ℕ) : R :=
-  ∑ j ∈ Finset.range k, q ^ j * u ^ (k - 1 - j)
-
 /-- **`z D_q (zᵏ) = [k]_q zᵏ`, division-free.** `(qz)ᵏ − (uz)ᵏ = (q − u)·[k]_q·zᵏ`: dividing
 by `(q − u)·z` and multiplying by `z` is the ladder `z D_q (zᵏ) = [k]_q zᵏ`. -/
 theorem zDq_monomial {R : Type*} [CommRing R] (q u z : R) (k : ℕ) :
-    (q * z) ^ k - (u * z) ^ k = (q - u) * (qIntPoly q u k * z ^ k) := by
-  rw [mul_pow, mul_pow, ← sub_mul, ← geom_sum₂_mul, qIntPoly]
+    (q * z) ^ k - (u * z) ^ k = (q - u) * (qIntSym q u k * z ^ k) := by
+  rw [mul_pow, mul_pow, ← sub_mul, ← geom_sum₂_mul, qIntSym]
   ring
 
 /-- **`Δ_q (zᵏ) = −[k]_q² zᵏ` from the ladder.** Applying `z D_q` twice to `zᵏ` multiplies
 by `[k]_q` each time, so `−(z D_q)²` has coefficient `−[k]_q²`: with `c = [k]_q`, the
 step `(qz)ᵏ − (uz)ᵏ = (q − u)·c·zᵏ` applied to `c·zᵏ` gives `(q − u)·c²·zᵏ`. -/
 theorem zDq_monomial_twice {R : Type*} [CommRing R] (q u z : R) (k : ℕ) :
-    qIntPoly q u k * ((q * z) ^ k - (u * z) ^ k)
-      = (q - u) * ((qIntPoly q u k) ^ 2 * z ^ k) := by
+    qIntSym q u k * ((q * z) ^ k - (u * z) ^ k)
+      = (q - u) * ((qIntSym q u k) ^ 2 * z ^ k) := by
   rw [zDq_monomial]; ring
 
 /-! ### The ladder and the Laplacian as operators on polynomials
@@ -134,11 +133,11 @@ eigenvector with eigenvalue `−[k]_q²` (`qLaplacianPoly_X_pow`): this is the f
 open Polynomial in
 /-- `z D_q` on `R[X]`: `zᵏ ↦ [k]_q zᵏ`, extended additively. -/
 noncomputable def zDqPoly {R : Type*} [CommRing R] (q u : R) (p : R[X]) : R[X] :=
-  p.sum fun k a => monomial k (qIntPoly q u k * a)
+  p.sum fun k a => monomial k (qIntSym q u k * a)
 
 open Polynomial in
 theorem zDqPoly_monomial {R : Type*} [CommRing R] (q u : R) (k : ℕ) (a : R) :
-    zDqPoly q u (monomial k a) = monomial k (qIntPoly q u k * a) := by
+    zDqPoly q u (monomial k a) = monomial k (qIntSym q u k * a) := by
   rw [zDqPoly, sum_monomial_index]; simp
 
 open Polynomial in
@@ -156,11 +155,11 @@ theorem zDqPoly_ladder {R : Type*} [CommRing R] (q u : R) (p : R[X]) :
   | monomial k a =>
     rw [zDqPoly_monomial, ← C_mul_X_pow_eq_monomial, ← C_mul_X_pow_eq_monomial]
     simp only [mul_comp, C_comp, X_pow_comp, mul_pow, ← C_pow]
-    have h : q ^ k - u ^ k = (q - u) * qIntPoly q u k := by
-      rw [← geom_sum₂_mul, qIntPoly]; ring
+    have h : q ^ k - u ^ k = (q - u) * qIntSym q u k := by
+      rw [← geom_sum₂_mul, qIntSym]; ring
     calc C a * (C (q ^ k) * X ^ k) - C a * (C (u ^ k) * X ^ k)
         = C (a * (q ^ k - u ^ k)) * X ^ k := by simp only [C_mul, C_sub]; ring
-      _ = C (q - u) * (C (qIntPoly q u k * a) * X ^ k) := by
+      _ = C (q - u) * (C (qIntSym q u k * a) * X ^ k) := by
         rw [h]; simp only [C_mul]; ring
 
 open Polynomial in
@@ -170,7 +169,7 @@ noncomputable def qLaplacianPoly {R : Type*} [CommRing R] (q u : R) (p : R[X]) :
 
 open Polynomial in
 theorem qLaplacianPoly_monomial {R : Type*} [CommRing R] (q u : R) (k : ℕ) (a : R) :
-    qLaplacianPoly q u (monomial k a) = monomial k (-(qIntPoly q u k) ^ 2 * a) := by
+    qLaplacianPoly q u (monomial k a) = monomial k (-(qIntSym q u k) ^ 2 * a) := by
   simp only [qLaplacianPoly, zDqPoly_monomial]
   rw [← monomial_neg]; congr 1; ring
 
@@ -179,7 +178,7 @@ open Polynomial in
 an eigenvector of the `q`-Laplacian with eigenvalue `−[k]_q²`, over any commutative ring. -/
 -- Ref: [leitner2026] prop:kelvin-dispersion-derivation
 theorem qLaplacianPoly_X_pow {R : Type*} [CommRing R] (q u : R) (k : ℕ) :
-    qLaplacianPoly q u (X ^ k) = C (-(qIntPoly q u k) ^ 2) * X ^ k := by
+    qLaplacianPoly q u (X ^ k) = C (-(qIntSym q u k) ^ 2) * X ^ k := by
   rw [← monomial_one_right_eq_X_pow, qLaplacianPoly_monomial, C_mul_monomial]
 
 end QOU.FluidDynamics

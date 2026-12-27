@@ -19,7 +19,7 @@ matched shape has $\mathrm{Im}\, z_k > 0$, so $z_k$ is not real and in
 particular is not the bare algebraic seed $q_0^{-k}$. The SnapPy evaluation
 below reaches the same conclusion numerically.
 
-**Empirical scope of the seeding pipeline**
+**Empirical scope of the seeding procedure**
 
 Two numerical evaluations bracket the conjecture's strong form:
 
@@ -54,11 +54,11 @@ because the requirement $\mathrm{Im}\, z_k > 0$ excludes every real shape and th
 real. So the identity fails for a reason internal to the conjecture.
 
 **The stronger statement is that the shapes do not separate the
-indices at all.** An ideal tetrahedron carries three shape parameters —
+indices at all.** An ideal tetrahedron carries three shape parameters, related by
 the relabelling orbit $z \mapsto 1/(1-z) \mapsto 1 - 1/z$, which
 leaves the
-tetrahedron unchanged — so two distinct recorded values may be one
-tetrahedron. Reading the committed witness through that orbit:
+tetrahedron unchanged. So two distinct recorded values may be one
+tetrahedron. Reading the recorded shape parameters through that orbit:
 
 | manifold | $n$ roots $q_0^{-k}$, pairwise distinct | distinct recorded values | tetrahedra up to isometry |
 |---|---|---|---|
@@ -75,7 +75,7 @@ since $q_0 \neq 1$. So on each of these triangulations an assignment
 constant map cannot recover $k$.
 
 This excludes every candidate function of the seed value — injective or
-not — on the three triangulations the corpus probes. It is a counting
+not — on the three triangulations above. It is a counting
 argument, and its invariant is the pigeonhole principle on a finite set;
 it does **not** exclude the conjecture.
 
@@ -84,10 +84,10 @@ right-hand side is the pair of holonomies
 $\mathrm{Hol}_{\mu_k}, \mathrm{Hol}_{\lambda_k}$, each a product of
 shape parameters along a meridian or longitude path. A holonomy is
 path-dependent, hence index-dependent even where the shapes are all
-equal — exactly the property the shapes lack. The quantity that tests
+equal. That is exactly the property the shapes lack. The quantity that tests
 the conjecture is therefore the gluing residual
 $\lvert \mathrm{Hol}_{\mu_k} - 1 \rvert$ evaluated at the algebraic
-seeds, which neither witness computes.
+seeds, which neither evaluation computes.
 
 **Two indexings remain in tension and the resolution is open.** The left
 side has $n$ roots with $n$ the partial-product order; the right side is
