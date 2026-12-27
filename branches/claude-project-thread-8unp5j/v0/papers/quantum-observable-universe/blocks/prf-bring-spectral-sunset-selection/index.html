@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-spectral-sunset-selection</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-spectral-sunset-selection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-spectral-sunset-selection",
+  "kind": "proof",
+  "title": "Proof of the selection rule for the typed spectral sunset",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection",
+    "papers/quantum-observable-universe/blocks/prop-bring-reflection-parity"
+  ],
+  "cites": [
+    "references/serre1977"
+  ],
+  "text": "bring-spectral-sunset-selection-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-spectral-sunset-selection/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-spectral-sunset-selection</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-spectral-sunset-selection</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-spectral-sunset-selection">en/quantum-observable-universe/#prf:bring-spectral-sunset-selection</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the selection rule for the typed spectral sunset.</strong> The statement has three parts that do different work: the selection rule (S), which comes from symmetry; a finite computation of which typed triples are allowed; and a bookkeeping identity that sorts the sunset by type.</p>
+<p><em>The selection rule.</em> Write <code class="language-math math-inline">T(u,v,w) = \int_{\mathcal{B}} uvw</code>, a trilinear form on continuous functions. It is invariant under <code class="language-math math-inline">S_5</code> and <code class="language-math math-inline">c</code>: an isometry preserves the area, so replacing <code class="language-math math-inline">x</code> by its image under the isometry does not change the integral. The formal version takes for the area the two-dimensional Hausdorff measure of the hyperbolic distance, which is a constant multiple of the area and is finite because <code class="language-math math-inline">\mathcal{B}</code> is a compact smooth surface; it is defined from the distance alone, so every isometry preserves it. The formal version takes four facts as given: this measure is finite; <code class="language-math math-inline">S_5</code> and <code class="language-math math-inline">c</code> act on <code class="language-math math-inline">\mathcal{B}</code> by isometries; a basis of typed modes exists (both from <a href="../../../../../en/quantum-observable-universe/#prop:bring-reflection-parity">the reflection parity</a>); and the seven rows of the character table are the characters of representations of <code class="language-math math-inline">S_5</code> <span class="cite" data-keys="serre1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/serre1977/">Serre 1977</a>]</span>. The seven representations of <code class="language-math math-inline">S_5</code> are defined over <code class="language-math math-inline">\mathbb{Q}</code>, so real modes and real types suffice. Two separate mechanisms kill <code class="language-math math-inline">C_{abc} = T(\varphi_a,\varphi_b,\varphi_c)</code>.</p>
+<p>First, Schur's lemma in its averaging form. Suppose a representation <code class="language-math math-inline">W</code> of a finite group has no nonzero invariant vectors, and <code class="language-math math-inline">f</code> is an invariant linear functional on <code class="language-math math-inline">W</code>. For any <code class="language-math math-inline">w</code>, the sum <code class="language-math math-inline">s = \sum_g g\cdot w</code> is invariant, so <code class="language-math math-inline">s = 0</code>, and <code class="language-math math-inline">|G|\, f(w) = \sum_g f(g\cdot w) = f(s) = 0</code>. With <code class="language-math math-inline">|G| = 120</code> a unit, <code class="language-math math-inline">f = 0</code>. Apply this to <code class="language-math math-inline">W = \rho_a\otimes\rho_b\otimes\rho_c</code>: an invariant trilinear form on <code class="language-math math-inline">\rho_a\times\rho_b\times\rho_c</code> is an invariant functional on <code class="language-math math-inline">W</code>, and <code class="language-math math-inline">W</code> has no invariants when <code class="language-math math-inline">N(\rho_a,\rho_b,\rho_c) = 0</code> <span class="cite" data-keys="serre1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/serre1977/">Serre 1977</a>]</span>. To see this, let <code class="language-math math-inline">P = \tfrac{1}{120}\sum_g g</code> act on <code class="language-math math-inline">W</code>. It fixes every invariant vector and its values are invariant, so <code class="language-math math-inline">P^2 = P</code> and <code class="language-math math-inline">P</code> projects onto the invariants. The trace of a projection is the dimension of its image, and the trace of a tensor product is the product of the traces, so <code class="language-math math-inline">\dim W^{S_5} = \operatorname{tr} P = \tfrac{1}{120}\sum_g \chi_a(g)\chi_b(g)\chi_c(g) = N(\rho_a,\rho_b,\rho_c)</code>. A vector of the isotypic piece of type <code class="language-math math-inline">\rho_a</code> is a sum of images of <code class="language-math math-inline">S_5</code>-maps <code class="language-math math-inline">\rho_a \to C(\mathcal{B})</code>: an eigenfunction is smooth and its translates under <code class="language-math math-inline">S_5</code> span a finite-dimensional space of smooth functions, so nothing is lost by working with continuous functions. Pulling <code class="language-math math-inline">T</code> back along three such maps gives an invariant form on <code class="language-math math-inline">\rho_a\times\rho_b\times\rho_c</code>. So when <code class="language-math math-inline">N = 0</code>, <code class="language-math math-inline">T</code> vanishes on the three isotypic pieces, and <code class="language-math math-inline">C_{abc} = 0</code>.</p>
+<p>Second, the reflection. Since <code class="language-math math-inline">\varphi \circ c = \varepsilon\varphi</code> with <code class="language-math math-inline">\varepsilon = \pm 1</code> for each basis function, invariance under <code class="language-math math-inline">c</code> gives <code class="language-math math-inline">C_{abc} = \varepsilon_a\varepsilon_b\varepsilon_c\, C_{abc}</code>. If an odd number of the modes are odd, the product of signs is <code class="language-math math-inline">-1</code>, so <code class="language-math math-inline">2C_{abc} = 0</code> and <code class="language-math math-inline">C_{abc} = 0</code> because <code class="language-math math-inline">2</code> is a unit. A typed triple is forbidden exactly when one of these two cases occurs, which is (S).</p>
+<p><em>The table.</em> <code class="language-math math-inline">N(\rho,\sigma,\tau) = \tfrac{1}{120}\sum_g \chi_\rho(g)\chi_\sigma(g)\chi_\tau(g)</code> (the characters of <code class="language-math math-inline">S_5</code> are real) is computed exactly from the character table, class by class with the class sizes. The sum is divisible by <code class="language-math math-inline">120</code> in every case, the values lie between <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code>, and enumeration gives <code class="language-math math-inline">200</code> triples with <code class="language-math math-inline">N = 0</code> and <code class="language-math math-inline">143</code> with <code class="language-math math-inline">N \ne 0</code> out of <code class="language-math math-inline">343</code>. Adding the parities, a typed triple is allowed when <code class="language-math math-inline">N \ne 0</code> and the number of odd parities is even; enumerating the <code class="language-math math-inline">2744</code> typed triples gives <code class="language-math math-inline">572</code> allowed. The entry <code class="language-math math-inline">N([2,1^3],[2,1^3],[2,1^3])</code> is one of the zeros.</p>
+<p><em>The expansion.</em> For <code class="language-math math-inline">t > 0</code> put <code class="language-math math-inline">G_t = \sum_{\lambda\ne0} e^{-t\lambda}\,\varphi_\lambda\otimes\varphi_\lambda/\lambda</code>. This converges uniformly, because <code class="language-math math-inline">e^{-t\lambda}</code> outweighs the polynomial growth of <code class="language-math math-inline">\|\varphi_\lambda\|_\infty</code> and of the number of eigenvalues, so integrating the cube term by term gives <code class="language-math math-inline">\iint G_t^3 = \sum_{a,b,c} e^{-t(\lambda_a+\lambda_b+\lambda_c)}\, w_aw_bw_c\,C_{abc}^2</code>. Let <code class="language-math math-inline">t\to0</code>. On the left, <code class="language-math math-inline">G</code> has only a logarithmic singularity on the diagonal, so it lies in <code class="language-math math-inline">L^3</code>, and <code class="language-math math-inline">G_t</code> is the heat semigroup applied to <code class="language-math math-inline">G</code> in one variable, so <code class="language-math math-inline">G_t\to G</code> in <code class="language-math math-inline">L^3</code>. On the right every term is non-negative and increases, so the sum converges to <code class="language-math math-inline">\sum w_aw_bw_c\,C_{abc}^2</code>. This is the displayed identity; it is not formalised, and the rest concerns finite cuts only.</p>
+<p><em>The sunset.</em> Fix a finite cut and sort each of the three summation indices by its type and parity. The triple sum over the cut then splits, fibre by fibre, into the <code class="language-math math-inline">2744</code> partial sunsets, one for each typed triple; this regrouping holds for any assignment of types. By (S), each term <code class="language-math math-inline">w_aw_bw_cC_{abc}^2</code> with a forbidden typed triple is <code class="language-math math-inline">0</code>. So every forbidden partial sunset vanishes term by term, and the sunset equals its restriction to allowed triples. Nothing about the values of the weights is used, so the identity holds for weights and triple products in any commutative ring, once (S) is known there. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-spectral-sunset-selection-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-spectral-sunset-selection-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-spectral-sunset-selection</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the selection rule for the typed spectral sunset</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bring-spectral-sunset-selection</li><li>papers/quantum-observable-universe/blocks/prop-bring-reflection-parity</li></ul></dd>
+<dt>cites</dt><dd>references/serre1977</dd>
+<dt>text</dt><dd>bring-spectral-sunset-selection-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
