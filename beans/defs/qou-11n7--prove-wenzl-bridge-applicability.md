@@ -2,7 +2,7 @@
 # qou-11n7
 $schema: bean/1.0.0
 title: 'Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)'
-status: todo
+status: in-progress
 type: task
 parent: b9cj
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-19T10:40:00Z
+updated_at: 2026-12-27T11:30:00Z
 ---
 
 Restated from prop:wenzl-bridge-applicability-qou under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only re-applies the unique field of an assumed class MarkovTraceFamilyOneDim; SchurWeylSetup and FibreFunctorMarkovTrace have no instance. Argument: rem:wenzl-bridge-applicability-qou-argument (Schur–Weyl surjection H_n → End_H(V^⊗n), Tannaka–Krein, uniqueness of a Markov trace with given parameter, Wenzl's formula). Dependents that list it in uses: cor:lr-tensor-character-bridge, prop:hecke-branching-trace-decomposition (their text does not use it).
@@ -40,3 +40,7 @@ trace pulled back to H_n is the Jimbo trace (Tannaka–Krein step). This bean st
 ## Fill-lean 2026-12-25 (qou PR #19390, branch claude/fill-lean-W6-2026-12-25)
 
 New prop:wenzl-bridge-ribbon-trace (Lean wenzl_bridge_ribbon_trace, standard axioms): in any R-linear ribbon category, a Hecke-relation self-braiding with scalar twist θ and unit dimension δ gives a Hecke action, and the normalised ribbon trace is the unique Markov trace with parameter θ/δ. Conjecture narrowed to: the QOU aether meets these hypotheses with θ/δ = z_d. R12 pass. Remaining open: that narrowed claim.
+
+## 2026-12-27: literature-first reduction (session_0151ZZJy2Nfyep3iiqnRkKve)
+
+Audit `docs/audits/2026-12-27-wenzl-bridge-applicability-tl-fullness.md` (branch `claude/wenzl-bridge-tl-fullness-2026-12-27`). Of the five hypotheses, H1, H3 and H4 are given by the axioms. H2 (Hecke) and H5 (theta*delta' = z_2) follow from ONE remaining hypothesis, TL-fullness: End(V⊗V) is spanned by id and coev∘ev. It holds if the transcribed category is Comod(B(E)) (Bichon 2003 Thm 1.1 with Kauffman 1987 / GHJ 1989). Condition 5 is the Kauffman normalisation a^2 = ±q. Two bookkeeping points: the Lean prop wenzl_bridge_ribbon_trace assumes the braiding itself is Hecke (needs a rescaling c), and the twist-curl convention. Proposed independence test (not run): the torus O(T) braided category with V = L ⊕ L^-1. The conjecture stays OPEN.
