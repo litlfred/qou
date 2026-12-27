@@ -1,15 +1,14 @@
 ---
 # qou-pc7n
-$schema: bean/1.0.0
 title: 'Constructive: per-N positivity certificates for the volume conjecture in Q(zeta_N)+'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-11-29T15:38:06Z
+updated_at: 2026-12-27T12:15:23Z
 parent: qou-dk7p
 ---
 
@@ -84,3 +83,8 @@ Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-
 
 
 2026-11-29 round 3: N=3 unit-part reduction PROVED sorry-free (QOU.BraidsAndKnots.two_add_two_sq_le_lucas5, strict for m>=1, bridge over generic Field). Merged #10354 (22c9561a97). Full 8_18/10_123 positivity still OPEN; next: lift beyond N=3 (dominance bound) or Habiro regrouping.
+
+
+
+## 2026-12-27 12:16Z claimed
+Claimed by 'Build knot-theory Lean layer': lift beyond N = 3, and full positivity for 8₁₈ and 10₁₂₃.
