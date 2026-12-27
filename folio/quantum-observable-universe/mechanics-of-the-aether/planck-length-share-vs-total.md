@@ -1,5 +1,5 @@
 The symbol $\ell_P$ appears twice in this chapter with two different referents, and
-read carelessly the two look like a disagreement by a factor of $t_P \approx 10.1$.
+the two can look like a disagreement by a factor of $t_P \approx 10.1$.
 They are not in disagreement. One is a share and the other is the total.
 
 **The share.** At a point $p$ of the :refterm[brane]{#brane},

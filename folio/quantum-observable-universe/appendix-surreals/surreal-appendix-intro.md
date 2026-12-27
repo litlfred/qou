@@ -35,7 +35,7 @@ Four distinct uses motivate the lift:
 
 3. **Named values for blow-ups and singularities.** The Möbius
    energy integral, renormalisation scales, and hyperbolic-volume
-   divergences become honest elements of $\mathbf{No}$
+   divergences become elements of $\mathbf{No}$
    (infinite surreals like $\omega$, $\omega^2$) rather than
    informal symbols $\infty$. Counterterms become named negative
    surreals.
