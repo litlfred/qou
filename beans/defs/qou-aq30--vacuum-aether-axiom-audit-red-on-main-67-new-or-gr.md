@@ -2,10 +2,10 @@
 # qou-aq30
 $schema: bean/1.0.0
 title: 'vacuum-aether axiom audit red on main: 67 new or grown over-hypothesis findings'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-22T17:20:28Z
-updated_at: 2026-12-23T01:25:00Z
+updated_at: 2026-12-27T02:55:00Z
 parent: qou-trd0
 ---
 
@@ -47,3 +47,5 @@ After the merge of #20311, repeat the text and Lean agreement review of the 23 p
 2026-12-27 00:55Z: the owner accepted the two remarks (DR-2903); the reasons are in litlfred/qou#20085. With #20085, #20311, #20310 and #20320 merged onto main of about 01:00Z, three later findings remain: `QOU/QuantumGroup/PodlesStrongGrading.lean` (21 -> 37), `QOU/StandardModel/HeckeH3Model.lean` (49 -> 61, 4 excepted), `maps-between-strands-basis.md` (0 -> 2). Not read yet.
 
 2026-12-27, about 02:30Z: litlfred/qou#20085 is merged; #20311 (14c148c2c9) and #20320 (fe8efcf5f2) wait for the merge thread, with the text and Lean of their 24 pages read again. On main d213ceefd3 with both, six findings are left: `PodlesStrongGrading`, `HeckeH3Model`, `StrandSumQuantisation`, `BringContact`, `BringOsculatingDivisor` and `maps-between-strands-basis.md`. All six are read and none needs a restatement. The entries with their reasons are in `/mnt/project-files/field-statements-2026-12-26/record-six-reasons.py`; with them `--check` is clean. They wait for the owner's card.
+
+2026-12-27, closed: litlfred/qou#20311 (02:45:47Z) and #20347 (02:45:50Z, six reviewed reasons, DR-2904) are merged. On main 24f936ec4d `python3 scripts/vacuum-aether-axiom-audit.py --check` is clean. A finding from a later pull request needs a new bean, and a new exception needs the owner's card.
