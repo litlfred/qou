@@ -34,24 +34,24 @@
    "claim": "arxiv-math-0009181v3#theorem:2.2",
    "kind": "theorem",
    "number": "2.2",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.BraidsAndKnots.CasimirFlatness.nabla_commute",
+     "name": "CasimirRoots.casimir_connection_flat",
      "keyword": "theorem",
-     "status": "partial",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CasimirConnectionFlat.lean",
-      "line": 160
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots/SemisimpleConnection.lean",
+      "line": 134
      },
      "package": "qou",
-     "module": "QOU.BraidsAndKnots.CasimirConnectionFlat",
-     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.CasimirConnectionFlat/QOU.BraidsAndKnots.CasimirFlatness.nabla_commute",
+     "module": "MathlibExt.CasimirRoots.SemisimpleConnection",
+     "href": "en/lean/qou/#/m/MathlibExt.CasimirRoots.SemisimpleConnection/CasimirRoots.casimir_connection_flat",
      "description": {
       "layer": "L2",
-      "text": "**The Casimir connection is flat**, for every number of strands: `[∇_i, ∇_j] = 0`.\n\nProved in part. Missing: the simple Lie algebras other than `𝔰𝔩_n`."
+      "text": "**The Casimir connection of a semisimple Lie algebra is flat.** Let `L` have trivial radical, for example let `L` be simple, `H` a\nCartan subalgebra with coordinates, `Φ` the roots, `P` a choice of positive roots, and `x v` root vectors with `(x v, x (-v)) = 1`. On the functions on\nthe regular part of `H` with values in any `L`-module `M`, the operators\n`∇ᵢ = ∂ᵢ - h ∑ (∂ᵢ v / v) (x v x (-v) + x (-v) x v)`, the sum over `v ∈ P`, commute with each other, for every `h`.\n\nThe source takes a simple complex Lie algebra with any invariant form. Such a form is a multiple of the Killing form, so another choice\nonly changes `h`. Root vectors and positive roots as in the hypotheses exist: `exists_rootVectors`. So do the `∂ᵢ`: `exists_partial`.\nThe second form of the connection in the source, with `h / 2` and the sum over all roots, is `casimirOp_roots`. For other rings of\nfunctions, such as the holomorphic ones, use `casimirOp_commute`."
      },
      "usedBy": []
     }

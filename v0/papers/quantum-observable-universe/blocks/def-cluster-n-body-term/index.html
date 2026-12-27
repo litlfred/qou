@@ -22,21 +22,25 @@
   ],
   "label": "def:cluster-n-body-term",
   "kind": "definition",
-  "title": "The $n$-body term of the atomic braid, by cluster (Möbius) expansion",
+  "title": "The $n$-body term of a nucleus, by cluster (Möbius) expansion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/def-cell-term",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected"
   ],
   "tags": [
     "cluster-expansion",
     "body-order",
     "mobius-inversion",
-    "atomic-braid"
+    "nuclear-core"
   ],
   "defines": [
     "cluster-n-body-term"
   ],
-  "leanRef": "qou:QOU.ClusterNBodyTerm",
+  "leanRef": "qou:QOU.Core.CellExpansion.cellTerm",
   "text": "cluster-n-body-term.md",
   "provenance": "authored"
 }
@@ -72,11 +76,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-cluster-n-body-term</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:cluster-n-body-term">en/quantum-observable-universe/#def:cluster-n-body-term</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.10.38</span> <strong>The <code class="language-math math-inline">n</code>-body term of the atomic braid, by cluster (Möbius) expansion.</strong> Let <code class="language-math math-inline">\mathcal{B}</code> be the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-atomic-braid">atomic braid</a> of a nucleus with nucleon set <code class="language-math math-inline">N</code>, <code class="language-math math-inline">|N| = A</code>, each nucleon a block of three strands. The <strong><dfn class="defterm" id="term-cluster-n-body-term"><code class="language-math math-inline">n</code>-body term</dfn></strong> of the nucleus is</p>
-<pre><code class="language-math math-display">V_n \;=\; \sum_{\substack{S \subseteq N \\ |S| = n}} \;\sum_{T \subseteq S} (-1)^{|S| - |T|}\, E(T),
+<p><span class="fa-block-kind">Definition II.10.38</span> <strong>The <code class="language-math math-inline">n</code>-body term of a nucleus, by cluster (Möbius) expansion.</strong> Let <code class="language-math math-inline">\mathcal{B}_K</code> be the nuclear core of a nucleus with nucleon set <code class="language-math math-inline">N</code>, <code class="language-math math-inline">|N| = A</code>, each nucleon a block of three strands. For <code class="language-math math-inline">T \subseteq N</code>, let <code class="language-math math-inline">\mathcal{B}_T</code> be the braid on <code class="language-math math-inline">3|T|</code> strands obtained from <code class="language-math math-inline">\mathcal{B}_K</code> by deleting the strands of the nucleons outside <code class="language-math math-inline">T</code> (deleting strands of a geometric braid gives a braid, well defined up to isotopy). Write <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_T)</code> for the normalised <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> of the image of <code class="language-math math-inline">\mathcal{B}_T</code> in <code class="language-math math-inline">H_{3|T|}(q)</code>, with <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_\varnothing) = 1</code>. Take <code class="language-math math-inline">q</code> real and positive with <code class="language-math math-inline">\mathrm{tr}_M(\mathcal{B}_T) > 0</code> for every <code class="language-math math-inline">T \subseteq N</code>. The <strong><dfn class="defterm" id="term-cluster-n-body-term"><code class="language-math math-inline">n</code>-body term</dfn></strong> of the nucleus is the sum, over the clusters of <code class="language-math math-inline">n</code> nucleons, of the <a href="../../../../../en/quantum-observable-universe/#def:cell-term">cell terms</a> of <code class="language-math math-inline">\log \mathrm{tr}_M</code>:</p>
+<pre><code class="language-math math-display">V_n \;=\; \sum_{\substack{S \subseteq N \\ |S| = n}} \;\sum_{T \subseteq S} (-1)^{|S| - |T|}\, \log \mathrm{tr}_M(\mathcal{B}_T),
   \qquad 1 \le n \le A .</code></pre>
-<p>Here, for <code class="language-math math-inline">T \subseteq N</code>, <code class="language-math math-inline">\mathcal{B}_T</code> is the braid on <code class="language-math math-inline">3|T|</code> strands obtained from <code class="language-math math-inline">\mathcal{B}</code> by deleting the strands of the nucleons outside <code class="language-math math-inline">T</code> (deleting strands of a geometric braid gives a braid, well defined up to isotopy); <code class="language-math math-inline">E(\varnothing) = 0</code>, and for <code class="language-math math-inline">T \neq \varnothing</code>, <code class="language-math math-inline">E(T) = \mathrm{tr}_M(\mathcal{B}_T)</code> is the normalised <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Markov trace</a> of the image of <code class="language-math math-inline">\mathcal{B}_T</code> in <code class="language-math math-inline">H_{3|T|}(q)</code>.</p>
-<p>The inner sum is the Möbius inversion of <code class="language-math math-inline">E</code> on the lattice of subsets. Möbius inversion gives back <code class="language-math math-inline">E</code> from these parts, <code class="language-math math-inline">E(N) = \sum_{\varnothing \neq S \subseteq N} \sum_{T \subseteq S} (-1)^{|S|-|T|} E(T)</code>, so the decomposition is exhaustive: <code class="language-math math-inline">\sum_{n=1}^{A} V_n = E(N)</code>.</p>
+<p>The terms add up to the logarithm of the whole trace, <code class="language-math math-inline">\sum_{n=1}^{A} V_n = \log \mathrm{tr}_M(\mathcal{B}_K)</code>, because <a href="../../../../../en/quantum-observable-universe/#thm:cell-expansion-exhaustive">the cell expansion is exhaustive</a>. The trace multiplies over split unions, so its logarithm adds over them. By <a href="../../../../../en/quantum-observable-universe/#thm:cell-expansion-connected">the cell expansion theorem</a>, a cluster of nucleons that splits into two unlinked parts therefore contributes zero. This is why the logarithm is expanded and not the trace itself, whose cell terms do not vanish on unlinked nucleons.</p>
+<p>Without a logarithm, the same data are the cell factors <code class="language-math math-inline">\prod_{T \subseteq S} \mathrm{tr}_M(\mathcal{B}_T)^{(-1)^{|S| - |T|}}</code>, which are defined wherever the traces are units.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -86,11 +90,12 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>def:cluster-n-body-term</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>The $n$-body term of the atomic braid, by cluster (Möbius) expansion</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
-<dt>tags</dt><dd><ul><li>cluster-expansion</li><li>body-order</li><li>mobius-inversion</li><li>atomic-braid</li></ul></dd>
+<dt>title</dt><dd>The $n$-body term of a nucleus, by cluster (Möbius) expansion</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</dd>
+<dt>foreshadows</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-cell-term</li><li>papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive</li><li>papers/quantum-observable-universe/blocks/thm-cell-expansion-connected</li></ul></dd>
+<dt>tags</dt><dd><ul><li>cluster-expansion</li><li>body-order</li><li>mobius-inversion</li><li>nuclear-core</li></ul></dd>
 <dt>defines</dt><dd>cluster-n-body-term</dd>
-<dt>leanRef</dt><dd>qou:QOU.ClusterNBodyTerm</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.CellExpansion.cellTerm</dd>
 <dt>text</dt><dd>cluster-n-body-term.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

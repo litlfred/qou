@@ -22,20 +22,13 @@
   ],
   "label": "prop:skein-finiteness-bound",
   "kind": "proposition",
-  "title": "Finiteness of the nuclear chart: the Skein polynomial zero as stability boundary",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
-  ],
+  "title": "The $q$-factorial exceeds the power of $[2]_q$ from $A = 5$ on",
   "tags": [
-    "finiteness",
-    "stability",
-    "skein-polynomial",
-    "transfer-matrix",
-    "eigenvalue",
-    "drip-line",
-    "nuclear-chart"
+    "q-factorial",
+    "quantum-integers",
+    "inequality"
   ],
-  "leanRef": "qou:QOU.Archimedean.skein_finiteness_bound_statement",
+  "leanRef": "qou:QOU.Archimedean.q_factorial_exceeds_iff",
   "text": "skein-finiteness-bound.md",
   "leanSource": "skein-finiteness-bound.lean",
   "provenance": "authored"
@@ -72,24 +65,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:skein-finiteness-bound">en/quantum-observable-universe/#prop:skein-finiteness-bound</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.11.359</span> <strong>Finiteness of the nuclear chart: the Skein polynomial zero as stability boundary.</strong> <strong>The finiteness inequality</strong></p>
-<p><em>The Skein polynomial of a nuclear configuration <code class="language-math math-inline">\mathcal{N}(p, n)</code> is positive,</em></p>
-<pre><code class="language-math math-display">  P_{\mathcal{N}(p,n)}(q)  >  0,</code></pre>
-<p><em>when, for each generator <code class="language-math math-inline">i = 0, \ldots, A-2</code>, the traced volume is positive,</em></p>
-<pre><code class="language-math math-display">  \hat{V}_i(q)  >  0
-  \qquad (i = 0, \ldots, A-2),</code></pre>
-<p><em>where <code class="language-math math-inline">\hat{V}_i = z \cdot M_{21}^{(i)} + M_{22}^{(i)}</code> is the traced volume of generator <code class="language-math math-inline">\sigma_i</code> (<a href="../../../../../en/quantum-observable-universe/#prop:skein-polynomial-transfer-matrix">transfer matrix</a>), <code class="language-math math-inline">P = \prod_i \hat{V}_i</code>, and <code class="language-math math-inline">k_i = A-1-i</code>. For a chain of one crossing type, <code class="language-math math-inline">M^{(i)} = T^{k_i}</code> is a power of a single crossing matrix <code class="language-math math-inline">T</code>, whose eigenvalues <code class="language-math math-inline">\lambda_\pm</code> are real and opposite in sign (<code class="language-math math-inline">\det T &#x3C; 0</code>), and the traced volume is a sum of two eigenvalue powers,</em></p>
-<pre><code class="language-math math-display">  \hat{V}_i(q) = 
-  c_+^{(i)}\lambda_+^{k_i}
-  + 
-  c_-^{(i)}\lambda_-^{k_i}.</code></pre>
-<p>Positivity of every <code class="language-math math-inline">\hat{V}_i</code> is sufficient for <code class="language-math math-inline">P > 0</code> but not necessary, and it is not automatic: for a chain of one crossing type it is a condition on the coefficients <code class="language-math math-inline">c_\pm^{(i)}</code>. Separately from <code class="language-math math-inline">P</code>, the trace of the full nuclear normal form, a sum over reduced words, can change sign through Yang--Baxter cross-terms. That sign flip is compared, heuristically, with the <code class="language-math math-inline">q</code>-deformed finiteness inequality</p>
-<pre><code class="language-math math-display">  \boxed{[A-1]_q!  >  [2]_q^{A-1}},
-  \qquad
-  [n]_q! = \prod_{k=1}^{n} [k]_q,
-  \quad
-  [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}},</code></pre>
-<p>the <code class="language-math math-inline">q</code>-analogue of the classical comparison <code class="language-math math-inline">(A-1)! > 2^{A-1}</code>; it is not derived from the Markov trace, whose own estimate at <code class="language-math math-inline">z = q^3/(q^2+1)</code> reads <code class="language-math math-inline">(A-1)! > ([2]_q\,q^{-2})^{A-1}</code>. The boxed inequality holds exactly when <code class="language-math math-inline">A \geq 5</code>, for every <code class="language-math math-inline">q > 1</code>. In the sequential build of <a href="../../../../../en/quantum-observable-universe/#prop:shell-closure-normal-form">shell closure</a>, the trace of the full normal form changes sign at <code class="language-math math-inline">A = 6</code>, one step later, and shell closures re-stabilise it; these are observations of the build, not consequences of the inequality.</p>
+<p><span class="fa-block-kind">Proposition II.11.359</span> <strong>The <code class="language-math math-inline">q</code>-factorial exceeds the power of <code class="language-math math-inline">[2]_q</code> from <code class="language-math math-inline">A = 5</code> on.</strong> <em>Let <code class="language-math math-inline">q > 1</code>, let <code class="language-math math-inline">[k]_q = (q^k - q^{-k})/(q - q^{-1})</code> and <code class="language-math math-inline">[n]_q! = \prod_{k=1}^{n} [k]_q</code>. For every integer <code class="language-math math-inline">A \geq 2</code>,</em></p>
+<pre><code class="language-math math-display">  \boxed{[A-1]_q! > [2]_q^{A-1}} \iff A \geq 5.</code></pre>
+<p>This is the <code class="language-math math-inline">q</code>-analogue of the comparison <code class="language-math math-inline">(A-1)! > 2^{A-1}</code>, which also first holds at <code class="language-math math-inline">A = 5</code>. The threshold does not depend on <code class="language-math math-inline">q</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -99,10 +77,9 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:skein-finiteness-bound</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Finiteness of the nuclear chart: the Skein polynomial zero as stability boundary</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form</dd>
-<dt>tags</dt><dd><ul><li>finiteness</li><li>stability</li><li>skein-polynomial</li><li>transfer-matrix</li><li>eigenvalue</li><li>drip-line</li><li>nuclear-chart</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.skein_finiteness_bound_statement</dd>
+<dt>title</dt><dd>The $q$-factorial exceeds the power of $[2]_q$ from $A = 5$ on</dd>
+<dt>tags</dt><dd><ul><li>q-factorial</li><li>quantum-integers</li><li>inequality</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.q_factorial_exceeds_iff</dd>
 <dt>text</dt><dd>skein-finiteness-bound.md</dd>
 <dt>leanSource</dt><dd>skein-finiteness-bound.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

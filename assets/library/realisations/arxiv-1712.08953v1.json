@@ -19,8 +19,14 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/db2e9b722ad1421b593e8aa7153bf2e7070a8786/folio/quantum-observable-universe/lean/BraidKnotOctonion/OS"
+    }
+   ]
   }
  },
  "source": {

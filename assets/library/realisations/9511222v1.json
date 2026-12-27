@@ -4,6 +4,152 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "9511222v1#proposition:2.12",
+   "kind": "proposition",
+   "number": "2.12",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "ArikiKoike.elt_coeff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ArikiKoike/StandardElements.lean",
+      "line": 233
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ArikiKoike.StandardElements",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.StandardElements/ArikiKoike.elt_coeff",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Proposition 2.12**: the coefficient of `v_L` in `T v_L` for a standard element `T` is\nthe product over the blocks of the scalars (2.11)."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "5-5",
+   "section": "Page 5",
+   "sectionFile": "sections/page-005.md",
+   "block": "prop-page-005-01",
+   "excerpt": {
+    "text": "Let f= (41,...,m) be an Sy-sequence and i= (415... 5%m)",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "9511222v1#theorem:2.15",
+   "kind": "theorem",
+   "number": "2.15",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "ArikiKoike.halverson_ram_theorem_2_15",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ArikiKoike/Characters.lean",
+      "line": 105
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ArikiKoike.Characters",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.Characters/ArikiKoike.halverson_ram_theorem_2_15",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.15** (the analogue of the Murnaghan–Nakayama rule), over every commutative\nring in which the parameters are separated. Let `T` be the standard element (2.10) of the\nAriki–Koike algebra on `n + 1` strands for blocks of `a j + 1` strands, `j < m`, and exponents `e j`. Its\ncharacter on the seminormal module of the `r`-partition `s` is the sum over the chains\n`∅ = v 0 ⊆ v 1 ⊆ … ⊆ v m = s`, with `a j + 1` boxes in `v (j + 1) / v j`, of the products of the scalars (2.14) of"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "5-5",
+   "section": "Page 5",
+   "sectionFile": "sections/page-005.md",
+   "block": "thm-page-005-02",
+   "excerpt": {
+    "text": "Let f = (41,.-.,lm) be an S,-sequence, _ (t1,.-.,%m) bea Z,-sequence, and suppose that \\ is an r-partition of size n. Then (T= ae WEDV AL WILD) AGED Jl\"),",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "9511222v1#theorem:2.17",
+   "kind": "theorem",
+   "number": "2.17",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "ArikiKoike.halverson_ram_theorem_2_17_block",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ArikiKoike/SkewDeltaFormula.lean",
+      "line": 83
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ArikiKoike.SkewDeltaFormula",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_block",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.17 (a)**: the scalar of a skew shape with a `2 × 2` block is zero."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "ArikiKoike.halverson_ram_theorem_2_17_zero",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ArikiKoike/SkewDeltaFormula.lean",
+      "line": 216
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ArikiKoike.SkewDeltaFormula",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_zero",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.17 (b), for `k = 0`.** Let the skew shape `t / s` be a broken border strip with\n`cc` components: it is not empty and contains no `2 × 2` block. Then its scalar is `(q - q⁻¹) ^ (cc - 1)` times the product"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "ArikiKoike.halverson_ram_theorem_2_17_pos",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ArikiKoike/SkewDeltaFormula.lean",
+      "line": 255
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ArikiKoike.SkewDeltaFormula",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_pos",
+     "description": {
+      "layer": "L2",
+      "text": "**Halverson–Ram, Theorem 2.17 (b), for `k > 0`.** Let the skew shape `t / s` be a broken border strip with\n`cc` components, sharp corners `S` and dull corners `D`. Then its scalar is\n`(-q + q⁻¹) ^ (cc - 1) * ∏_S ct * ∏_D ct⁻¹ * ∑_m (-1) ^ m * e_m(ct D) * h_{k - m - cc}(ct S)` times the product over the"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "6-6",
+   "section": "Page 6",
+   "sectionFile": "sections/page-006.md",
+   "block": "thm-page-006-01",
+   "excerpt": {
+    "text": "Let \\ be any shape (possibly skew) with n boxes. Let CC be the set of connected components of \\, and let ce = |CC| be the number of connected components of X.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "9511222v1#theorem:2.4",
    "kind": "theorem",
    "number": "2.4",
@@ -250,26 +396,57 @@
    {
     "claim": "9511222v1#proposition:2.12",
     "kind": "proposition",
-    "status": "none",
+    "status": "proved",
     "number": "2.12",
     "pages": "5-5",
-    "block": "prop-page-005-01"
+    "block": "prop-page-005-01",
+    "lean": [
+     {
+      "name": "ArikiKoike.elt_coeff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.StandardElements/ArikiKoike.elt_coeff"
+     }
+    ]
    },
    {
     "claim": "9511222v1#theorem:2.15",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "2.15",
     "pages": "5-5",
-    "block": "thm-page-005-02"
+    "block": "thm-page-005-02",
+    "lean": [
+     {
+      "name": "ArikiKoike.halverson_ram_theorem_2_15",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.Characters/ArikiKoike.halverson_ram_theorem_2_15"
+     }
+    ]
    },
    {
     "claim": "9511222v1#theorem:2.17",
     "kind": "theorem",
-    "status": "none",
+    "status": "proved",
     "number": "2.17",
     "pages": "6-6",
-    "block": "thm-page-006-01"
+    "block": "thm-page-006-01",
+    "lean": [
+     {
+      "name": "ArikiKoike.halverson_ram_theorem_2_17_block",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_block"
+     },
+     {
+      "name": "ArikiKoike.halverson_ram_theorem_2_17_zero",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_zero"
+     },
+     {
+      "name": "ArikiKoike.halverson_ram_theorem_2_17_pos",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ArikiKoike.SkewDeltaFormula/ArikiKoike.halverson_ram_theorem_2_17_pos"
+     }
+    ]
    },
    {
     "claim": "9511222v1#example:3.1",
@@ -369,8 +546,8 @@
    }
   ],
   "tally": {
-   "proved": 1,
-   "none": 17
+   "proved": 4,
+   "none": 14
   },
   "notListed": {
    "remark": 3
@@ -381,22 +558,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/db2e9b722ad1421b593e8aa7153bf2e7070a8786/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/db2e9b722ad1421b593e8aa7153bf2e7070a8786/folio/quantum-observable-universe/lean/QOU/Confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/db2e9b722ad1421b593e8aa7153bf2e7070a8786/folio/quantum-observable-universe/mass-endomorphism"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/db2e9b722ad1421b593e8aa7153bf2e7070a8786/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

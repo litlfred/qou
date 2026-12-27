@@ -7,7 +7,7 @@
    "claim": "arxiv-2505.22900v2#theorem:2",
    "kind": "theorem",
    "number": "2",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -25,6 +25,25 @@
      "description": {
       "layer": "L2",
       "text": "**Beck–Kunze Thm 2, segment case, denominators cleared.** With `y = 1 + (q − 1)x`,\n`(1 − q) L(x) = y^a − q · y^(a+c)`: the Brion vertex form `ρ_a y^a + ρ_b y^b` with\n`ρ_a = 1/(1−q)`, `ρ_b = −q/(1−q)`. The leading term in `x` comes from the `λ`-maximal vertex\n`b = a + c` (Beck–Kunze Cor. 5).\n\nProved in part. Missing: polytopes other than a segment."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QEhrhartPolynomial.beckKunze",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/QEhrhartPolynomial.lean",
+      "line": 222
+     },
+     "package": "qou",
+     "module": "MathlibExt.QEhrhartPolynomial",
+     "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.beckKunze",
+     "description": {
+      "layer": "L2",
+      "text": "**Beck and Kunze, Theorem 2.** The weighted count of the lattice points of `t P` is\n`Σᵢ ρᵢ ((q - 1)[t] + 1)^ℓ(sᵢ)`. Over `ℚ(q)` and for a generic form the `ρᵢ` exist\n(`exists_value`)."
      },
      "usedBy": []
     }
@@ -69,7 +88,7 @@
    {
     "claim": "arxiv-2505.22900v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "2-2",
     "lean": [
@@ -77,13 +96,18 @@
       "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     },
+     {
+      "name": "MathlibExt.QEhrhartPolynomial.beckKunze",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.beckKunze"
      }
     ]
    },
    {
     "claim": "arxiv-2505.22900v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "3-3",
     "lean": [
@@ -91,6 +115,11 @@
       "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     },
+     {
+      "name": "MathlibExt.QEhrhartPolynomial.beckKunze",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.beckKunze"
      }
     ]
    },
@@ -153,7 +182,7 @@
    {
     "claim": "arxiv-2505.22900v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "3-3",
     "lean": [
@@ -161,6 +190,11 @@
       "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     },
+     {
+      "name": "MathlibExt.QEhrhartPolynomial.beckKunze",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.beckKunze"
      }
     ]
    },
@@ -231,7 +265,7 @@
    {
     "claim": "arxiv-2505.22900v2#theorem:2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "2",
     "pages": "5-5",
     "lean": [
@@ -239,6 +273,11 @@
       "name": "QOU.MassTheory.QEhrhart.beckKunze_segment_cleared",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.MassTheory.QEhrhartSegment/QOU.MassTheory.QEhrhart.beckKunze_segment_cleared"
+     },
+     {
+      "name": "MathlibExt.QEhrhartPolynomial.beckKunze",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.QEhrhartPolynomial/MathlibExt.QEhrhartPolynomial.beckKunze"
      }
     ]
    },
@@ -278,7 +317,7 @@
    }
   ],
   "tally": {
-   "stated": 4,
+   "proved": 4,
    "ingest-linked": 11
   },
   "notListed": {},
