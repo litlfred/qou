@@ -17,7 +17,6 @@ import QOU.LiftingDescent.GlobalGluing
 import QOU.LiftingDescent.TopologicalMass
 import QOU.LiftingDescent.TopologicalMassEquality
 import QOU.LiftingDescent.MassGap
-import QOU.LiftingDescent.quantum_dilogarithm
 import QOU.LiftingDescent.skein_generation
 import QOU.LiftingDescent.brane_boundary_structure
 -- Sibling-import cluster wire-in (2026-06-01): content-tree extract
