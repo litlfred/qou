@@ -7,8 +7,9 @@ import Mathlib.Tactic.Ring
 /-!
 # QOU.BraidsAndKnots.M1DescentDPPConvergence — the cited external inputs to `M₁ > 0`, as a Lean class
 
-`M₁ = Cov_Planch(Σ_□ h, Σ_□ c²) > 0` for **all n** is the sole open input of the Δ_λ
-super-exponential growth bound (bean `qou-k5r5`, epic `qou-x631`). The Cauchy–Schwarz reduction
+`M₁ = Cov_Planch(Σ_□ h, Σ_□ c²) > 0` for **all n** is a step towards the sign of the
+covariance kernel (bean `qou-k5r5`, epic `qou-x631`). The growth of the Δ_λ tower weight is proved
+without it (`QOU.Mass.WStd.wStd_sq_lower`). The Cauchy–Schwarz reduction
 (`YoungDiagramKernelCSMargin.lean`, PR #5896) makes it sufficient that the **(CS) margin**
 `m(n) = ρ_P(n) − σ_D(n)/σ_A(n)` is positive, and the leading order is settled:
 

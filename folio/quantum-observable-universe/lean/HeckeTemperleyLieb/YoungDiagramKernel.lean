@@ -381,20 +381,22 @@ theorem M6_pos (n : ℤ) (hn : 3 ≤ n) : 0 < M6 n := by
   exact mul_pos (mul_pos h7 (mul_pos (mul_pos h1 h2) h3)) (pow_pos h4 2)
 
 /-- **CONJECTURE (OPEN).** The covariance kernel `Cov_Planch(f^λ, Σ_□ c(□)²) ≤ 0`, in its
-elementary content form: for every `k`, `Σ_{λ⊢k} (f^λ)³ (Σ_□c(□)² − C(k,2)) ≤ 0`. This is the sole
-open input of the Δ_λ super-exponential growth bound (`WstdSuperExpBound.lean`, via the reduction
-`DeltaLambdaDReduction.D_of_T3_nonpos`). It is a Biane–Śniady / Kerov-CLT character-ratio
-anti-correlation; verified `k ≤ 30` computationally. Not proved.
+elementary content form: for every `k`, `Σ_{λ⊢k} (f^λ)³ (Σ_□c(□)² − C(k,2)) ≤ 0`. It would
+give the growth of the Δ_λ tower weight through `DeltaLambdaDReduction.D_of_T3_nonpos`, but that
+growth does not depend on it: `k!/(81·2^k) ≤ w_std(k)²` for `k ≥ 3` is proved without it in
+`QOU/MassTheory/WStdSuperExponential.lean` (`QOU.Mass.WStd.wStd_sq_lower`). It is a
+Biane–Śniady / Kerov-CLT character-ratio anti-correlation; verified `k ≤ 30` computationally. Not proved.
 -- Ref: [leitner2026] docs/audits/2026-07-18-deltalambda-covariance-kernel-frontier.md -/
 class CovarianceKernelConjecture : Prop where
   /-- The covariance kernel value is non-positive for all k. -/
   nonpos : ∀ k : ℕ, kernelValue k ≤ 0
 
 /-- **CONJECTURE (OPEN).** The covariance kernel `Cov_Planch(f^λ, Σ_□ c(□)²) ≤ 0`, in its
-elementary content form: for every `k`, `Σ_{λ⊢k} (f^λ)³ (Σ_□c(□)² − C(k,2)) ≤ 0`. This is the sole
-open input of the Δ_λ super-exponential growth bound (`WstdSuperExpBound.lean`, via the reduction
-`DeltaLambdaDReduction.D_of_T3_nonpos`). It is a Biane–Śniady / Kerov-CLT character-ratio
-anti-correlation; verified `k ≤ 30` computationally. Not proved.
+elementary content form: for every `k`, `Σ_{λ⊢k} (f^λ)³ (Σ_□c(□)² − C(k,2)) ≤ 0`. It would
+give the growth of the Δ_λ tower weight through `DeltaLambdaDReduction.D_of_T3_nonpos`, but that
+growth does not depend on it: `k!/(81·2^k) ≤ w_std(k)²` for `k ≥ 3` is proved without it in
+`QOU/MassTheory/WStdSuperExponential.lean` (`QOU.Mass.WStd.wStd_sq_lower`). It is a
+Biane–Śniady / Kerov-CLT character-ratio anti-correlation; verified `k ≤ 30` computationally. Not proved.
 -- Ref: [leitner2026] docs/audits/2026-07-18-deltalambda-covariance-kernel-frontier.md -/
 theorem covariance_kernel_conjecture (k : ℕ) [hi : CovarianceKernelConjecture] : kernelValue k ≤ 0 :=
   hi.nonpos k

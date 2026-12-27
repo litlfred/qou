@@ -18,7 +18,11 @@ This file formalizes the **algebraic reduction step**: from those three facts, (
 from `T₃ ≤ 0`. Combined with `WstdSuperExpBound.wstd_ge_quarter_lower_bound` (#3939), the entire
 chain from the covariance kernel `T₃ ≤ 0` to the super-exponential growth bound on `w_std` is now
 Lean-proved — leaving **only** `T₃ ≤ 0` (the Biane–Śniady / Kerov-CLT anti-correlation, open) as the
-single unproved input.
+single unproved input of this route.
+
+The growth of `w_std` itself does not need this route. `QOU.Mass.WStd.wStd_sq_lower`
+(`QOU/MassTheory/WStdSuperExponential.lean`) proves `k!/(81·2^k) ≤ w_std(k)²` for every `k ≥ 3`,
+with no use of (D) or of the sign of `T₃`.
 
 The character identities themselves (`f^{λ/(2,1)}=(f^λ−χ₃)/3`, `T₂=0`, the Jucys–Murphy content
 formula) are verified computationally (`computations/deltalambda/wlambda_D_reduction_content_covariance.py`)
@@ -31,7 +35,7 @@ namespace QOU.BraidsAndKnots.DeltaLambdaDReduction
 
 /-- **Character reduction of (D).** Given the exact moment identity `6(W − E) = T₁ − 4T₃ − 3T₂`,
 the conjugation vanishing `T₂ = 0`, and `0 ≤ T₁ = Σ(f^λ)³`, the sub-lemma (D) `E ≤ W` follows from
-the covariance kernel `T₃ ≤ 0`. So the last open input of the #3939 growth bound is exactly
+the covariance kernel `T₃ ≤ 0`. So the last open input of this route to the growth bound is exactly
 `T₃ ≤ 0` (`Cov_Planch(f^λ, Σ_□ c(□)²) ≤ 0`). -/
 theorem D_of_T3_nonpos {T1 T2 T3 W E : ℝ}
     (hid : 6 * (W - E) = T1 - 4 * T3 - 3 * T2) (hT1 : 0 ≤ T1) (hT2 : T2 = 0) (hT3 : T3 ≤ 0) :

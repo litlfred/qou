@@ -18,6 +18,10 @@ whence `Σ(f^λ)³/k! ≥ √(k!)/p(k)^{3/2} → ∞` super-exponentially (Stirl
 Proof: pigeonhole (some square `aⱼ²` is ≥ the mean `S/N`), then `∑ aᵢ³ ≥ aⱼ³` (single
 nonneg term ≤ sum) and cube/square monotonicity give `S³ ≤ (N·aⱼ²)³ = N³(aⱼ³)² ≤ N³(∑aᵢ³)²`.
 
+This is one of two routes to the growth of `w_std`. The transfer from the cube sum to `w_std` below
+takes the dominance `e ≤ w_std` as a hypothesis. The growth is proved without that hypothesis in
+`QOU/MassTheory/WStdSuperExponential.lean` (`QOU.Mass.WStd.wStd_sq_lower`).
+
 Base ring: `ℝ` (archimedean — ordering, a real square-sum bound; genuinely post-wall).
 Sorry-free.
 -/
