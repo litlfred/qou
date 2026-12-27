@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
         "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "8e4bd7565bfc",
+          "ts": "c90e57828418",
+          "lean": "483a683735b3",
+          "lean_statement": "3950198c978a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "27954f4dd7416e8fe5c1093e72ee68671a31c5f5",
+        "evidence": "Reread after the second reading: the statement is unchanged; the proof now says that the decomposition into irreducible summands is over Q(u), which is where the Lean proof decomposes."
       }
     ]
   }
