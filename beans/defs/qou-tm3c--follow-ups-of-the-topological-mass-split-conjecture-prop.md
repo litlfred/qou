@@ -125,3 +125,6 @@ Claim to prove or refute: m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i). The mass is additive
 
 ## 2026-12-27 ("Drain the exposition backlog lane"): conj:topological-decomposition-mass refuted
 #20711 merged 13:10Z. m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i) is false. Reversal: an additive mass gives a positive total at ϱ and -ϱ. Trefoils: mass t + t³ - t⁴ = 1 - (1-t)(1-t³) < 1 = mass of the unknot, for t = q^{±2}, while dilogarithms only add mass. Lean: QOU/LiftingDescent/MassNotHolonomyPlusDilog.lean (reversal_not_split, trefoil_not_split), standard axioms. Assumption: the unknot is its own core with no dilogarithm terms. Not excluded: signed coefficients. Branch claude/mass-holonomy-dilog; owner card pending; after the tap: retire topological-mass-conjecture{,-proof} and open the PR. The remaining parts of this bean stay free.
+
+## 2026-12-27 14:36Z
+Owner tapped "Replace it, merge when checks pass" 13:53Z for the mass splitting. PR litlfred/qou#20782, handed to the merge manager. The first part is then settled; the other parts stay free.
