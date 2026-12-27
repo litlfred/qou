@@ -1,12 +1,11 @@
 ---
 # qou-tm3c
-$schema: bean/1.0.0
 title: 'Follow-ups of the topological-mass split: provable blocks now depending on conj:topological-mass, stale labels in Lean/compute/generated files'
 status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-12-11T20:49:32Z
+updated_at: 2026-12-27T07:34:02Z
 parent: qou-ncxf
 ---
 
@@ -103,3 +102,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-11 (owner card "Apply all", worker R1): conj:force-carrier-intertwining-correspondence now defines 'dominant non-trivial channel' (channel weight W_lambda(x) = |w_lambda chi_lambda(x)| for the Markov trace at q_0; strict maximiser over lambda != (n)). Its Lean still proves only the partition-sum fact; evidence is n = 4 only.
+
+
+
+## 2026-12-27 07:34Z
+qou-mfv6 refutes conj:quantum-dilogarithm-binding-energy, so dependents of this item should not rely on it. None of tm3c's own items were done.

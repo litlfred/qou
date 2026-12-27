@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:05Z
-updated_at: 2026-12-27T07:30:18Z
+updated_at: 2026-12-27T07:34:01Z
 parent: b9cj
 ---
 
@@ -22,3 +22,13 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-27 07:31Z claimed
 Claimed by 'Derive shell closures and magic numbers': derive or refute E_bind = Φ_q/ħ_q², as for qou-asae.
+
+
+
+## 2026-12-27 07:34Z refuted
+Lean: QOU/MassTheory/DilogVolumeNotBinding.lean, over a commutative ring (ordered where needed), standard axioms only.
+1. By its definition Φ_q is the log of the Markov trace of the nuclear word. It is not the dilogarithm of conj:quantum-dilogarithm, which only shares the symbol.
+2. At q = 1 the last generator always has one crossing, with factor 1/2. So Φ_1 ≤ −log 2 for every nucleus with A ≥ 2, and Φ_q/ħ_q² has no finite limit. The block expected V̂_i(1) = 1 and Φ_1 = 0; both are false.
+3. The mixed crossing is averaged, so its factor is the mean of the nn and pp factors. For q > 1 the deuteron lies strictly between nn and pp under every strictly monotone reading, with either sign, so no such reading binds the deuteron alone. (That only the deuteron is bound is observed, and it stays outside the Lean.)
+4. Outside the proofs, ratios to the deuteron: tritium 1.32 (measured 3.81), helium-3 0.91 (3.47), helium-4 2.23 (12.72).
+Proposal: retire the conjecture and prf:quantum-dilogarithm-volume to fsh-guts and keep the definition; this goes on the text-fix owner card. Commit 81832c0e79, in the next batch: /mnt/project-files/dilogarithm-volume-2026-12-27/batch2.bundle.
