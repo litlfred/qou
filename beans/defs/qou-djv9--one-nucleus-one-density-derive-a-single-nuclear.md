@@ -9,7 +9,7 @@ tags:
     - structural-gap-audit-2026-12-07
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-27T11:12:15Z
+updated_at: 2026-12-27T11:36:06Z
 targets:
     - 'conj:one-nuclear-density'
 ---
@@ -49,3 +49,7 @@ Seven preregistered principles for the site spacing from the one density. Only t
 
 ## 2026-12-27 — item 4 (ordinary spin) answered in form (PR https://github.com/litlfred/qou/pull/20574)
 With spin and isospin channels, B(⁴He)/B(²H) = 3 + 3V₀₁/V₁₀ (Lean QOU/Nuclear/SpinIsospinPairRatio.lean, no sorry); isospin alone gives 2. The channel-split weights give V₀₁/V₁₀ = 0.736, so the ratio is 5.21 against AME 12.72. Pair counting would need V₀₁/V₁₀ = 3.24, the wrong order. Since every pair touches up to A = 4, item 1 cannot help there; the gap points to item 3 (a kinetic or state term). Scope (a). Audit docs/audits/2026-12-27-spin-isospin-pair-ratio.md (a derivation, not blind). Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
+
+
+## 2026-12-27 — item 3 (state of the nucleus) answered negatively within pair counting
+Preregistered, exact arithmetic: at A = 4 with S = T = 0 the states split [1111] + [22] + [4], with channel counts (3,3), (3/2,3/2), (0,0). The forced state is the maximum, ratio 5.21 vs AME 12.72. Lean QOU/Nuclear/NuclearStatePairBound.lean. Audit docs/audits/2026-12-27-nuclear-state-pair-bound.md. With items 1 and 4 closed in form at A ≤ 4, the open lever is a non-pair term (kinetic, range, three-body). Bean stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
