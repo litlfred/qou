@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T20:45:54Z",
+  "prov:generatedAtTime": "2026-12-27T21:04:16Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,23 +36,6 @@
       "newPages": 175,
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
-    },
-    {
-      "@id": "./claude-project-thread-rx1cfx/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-rx1cfx/_build-record.json"
-      },
-      "slug": "claude-project-thread-rx1cfx",
-      "branch": "claude/project-thread-rx1cfx",
-      "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
-      "builtAt": "2026-12-27T19:31:46Z",
-      "newPages": 236,
-      "pr": 20936,
-      "title": "PR board: merge train in the KG and on the board"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
