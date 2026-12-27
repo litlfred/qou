@@ -16,5 +16,3 @@ the double time average of $G\in L^1(D\times D)$ for two commuting measure-prese
  - *Segment against segment.* For two straight lines $x+su$ and $y+tv$ the integral of $|K\cdot(u\times v)|$ over the whole plane of $(s,t)$ is at most $\tfrac12$: seen from one line, the other sweeps out at most half of the sphere of directions.
 
 Together the parts with a segment are at most $k(S+T)+c$ in $L^1(D\times D)$, and after division by $ST$ they tend to zero. The same bounds show that the linking integral converges absolutely for almost all pairs $(x,y)$. $\square$
-
-In Lean: `MathlibExt.AsymptoticLinking.asymptotic_linking`. The steps are `exists_flow`, `volume_preserving_flow`, `helicity_eq_gauss`, `exists_tendsto_avg₂`, and `lintegral_lines_le` for the two segments.

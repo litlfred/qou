@@ -37,13 +37,13 @@ $$
 
 The universally-quantified family collapses to one non-vanishing
 graded coefficient. The surreal field thereby gives an obstruction
-*beyond every finite order* — a non-perturbative datum invisible to
-each $\varepsilon^{n}$ truncation, in the manner of a transseries
-beyond-all-orders term — an explicit home as a single element of the
-value group.
+*beyond every finite order* an explicit home as a single element of the
+value group: a non-perturbative datum, invisible to each
+$\varepsilon^{n}$ truncation, like a beyond-all-orders term of a
+transseries.
 
 **Scope.** The equivalence is a re-grading, not a new theorem. It says
 nothing about hyperbolic volumes: a volume has [no contributions above
 level 0](#rem:tangent-tower-evaluation) of the brane tower. The depth-$\omega$ statement is a single graded
-witness for perpetuity — the narrowing — not an archimedean
+witness for perpetuity, not an archimedean
 obligation.
