@@ -6,7 +6,7 @@
 - *Two coordinates.* In $xy\,(2x^2 + ty^2 + tz^2) = 0$ and $xy\,(tx^2 + 2y^2 + tz^2) = 0$, multiplied by $x^2$, the terms with $z^2$ are covered by the first step. The two remaining equations have determinant $4 - t^2$, so $xy \cdot x^4$ and $xy \cdot x^2y^2$ are covered.
 - *One coordinate.* In $x^5\,(2x^2 + ty^2 + tz^2) = 0$ the last two terms are $x^5y \cdot y$ and $x^5z \cdot z$, which are covered by the second step.
 
-Collecting the factors gives $8(t+1)(t+2)(t-2)^2x^7$ as an explicit combination of the three derivatives. The cyclic permutation gives $y$ and $z$. Over a field in which $2 \ne 0$, and $t \notin \{-1,-2,2\}$, all three coordinates are then $0$, so the curve has no singular point; the same argument applies over every extension of the field. The three singular points are checked by substitution.
+Collecting the factors gives $8(t+1)(t+2)(t-2)^2x^7$ as an explicit combination of the three derivatives. The cyclic permutation gives $y$ and $z$. Over a field in which $2 \ne 0$, and $t \notin \{-1,-2,2\}$, all three coordinates are then $0$, so the curve has no singular point; the same argument applies over every extension of the field. The singular point $(1:1:1)$ and the two factorisations are checked by substitution and by multiplying out. The four lines meet in the six points $(1:\pm1:0)$, $(1:0:\pm1)$, $(0:1:\pm1)$.
 
 *Item 3.* Whether a map fixes the two lines or exchanges them, its square multiplies $v$ by a scalar. The square of the quarter turn is $(x,y,z) \mapsto (-x,-y,z)$, and the square of the cyclic permutation is a cyclic permutation. So for $v = (x,y,z)$ there are scalars $l, m$ with
 $$
