@@ -8,7 +8,7 @@ tags:
     - 8f-ew
     - reorg-2026-10-04
 created_at: 2026-08-02T18:14:05Z
-updated_at: 2026-12-27T00:51:11Z
+updated_at: 2026-12-27T02:36:02Z
 parent: qou-20sx
 ---
 
@@ -143,3 +143,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations'.
 
 ## 2026-12-27 00:51Z items 1 and 2 done
 QOU.WickRotation.categorical_wick_rotation: conjugation i ↦ −i fixes every Temperley–Lieb braiding at a real parameter and sends it to its inverse at an imaginary one, together with the Laplace and Fourier transforms. It needs exponentials additive in the parameter, so it does not cover exp_q for q ≠ 1 (exp_q being entire is already proved). It waits on the owner's card. Items 3 and 4 (interpretation and cross-references) stay open here.
+
+
+
+## 2026-12-27 02:36Z
+Items 1 and 2 are merged in litlfred/qou#20327 (Core/CategoricalWickRotation.lean). Items 3 and 4 remain open.

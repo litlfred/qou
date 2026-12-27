@@ -1,13 +1,13 @@
 ---
 # qou-tbmr
 title: 'Prove the two GGZ obstruction hypotheses in Lean (blocked: Mathlib unimportable)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T03:41:38Z
-updated_at: 2026-12-27T01:21:11Z
+updated_at: 2026-12-27T02:36:01Z
 parent: b9cj
 ---
 
@@ -42,3 +42,8 @@ The missing step is proved as QOU.Eightfold.exists_lift_of_selfDual. For any sur
 
 ## 2026-12-27 01:21Z
 The lift is in litlfred/qou#20327. Close this bean when it merges.
+
+
+
+## 2026-12-27 02:36Z closed
+litlfred/qou#20327 is merged. It contains EightfoldWay/SelfDualProjectiveLift.lean (exists_lift_of_selfDual).

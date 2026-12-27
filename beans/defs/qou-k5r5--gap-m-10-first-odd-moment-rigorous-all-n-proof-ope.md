@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:10:21Z
-updated_at: 2026-12-27T01:42:17Z
+updated_at: 2026-12-27T02:36:02Z
 parent: b9cj
 ---
 
@@ -1880,3 +1880,8 @@ Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
 
 ## 2026-12-27 01:44Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations', which built the q-Plancherel LLN and CLT (qou-ltwg). PR #20235 (qou-fu12, Kerov CLT rate) is nearby.
+
+
+
+## 2026-12-27 02:36Z
+Proved in Lean for every n ≥ 3 (m1_pos, by an exact formula, standard axioms only). The PR waits on the owner's card in 'Prove so(N) and sp(N) braid relations'. Keep this bean open until it merges.

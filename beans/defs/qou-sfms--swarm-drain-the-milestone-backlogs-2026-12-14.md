@@ -813,3 +813,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-27 01:35Z (R5-N1): PR #20336 opened (qou-yk72, qou-tr22) for the merge manager.
 
 2026-12-27 (R5-N1): #20314 merged, qou-sw44 closed; Yekutieli Cor 7.5 proved, waiting for the owner card (qou-yk72).
+
+2026-12-27: PR #20360 opened (Yekutieli Corollary 7.5).
