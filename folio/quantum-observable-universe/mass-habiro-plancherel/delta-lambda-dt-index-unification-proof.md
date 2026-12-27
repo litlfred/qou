@@ -5,7 +5,7 @@ $$
 n(\lambda) = \sum_{i \ge 1} (i-1)\,\lambda_i .
 $$
 
-**Value leg.** The graded object in question is the Springer shadow $G_\lambda$ of $\lambda$: the Wedderburn module $V_\lambda$ placed in cohomological degree $n(\lambda)$, with every other graded piece zero. This placement is the definition of $G_\lambda$. It is modelled on the graded ring of [Garsia and Procesi](#thm:garsia-procesi-springer) of $\lambda$. The highest non-zero degree of that ring is $n(\lambda)$, and in this degree the symmetric group acts by the dual of the Specht module of $\lambda$, which has the dimension of $V_\lambda$. By the definition of $G_\lambda$,
+**Value leg.** The graded object in question is the Springer shadow $G_\lambda$ of $\lambda$: the Wedderburn module $V_\lambda$ placed in degree $n(\lambda)$, with every other graded piece zero. This placement is the definition of $G_\lambda$. It is modelled on the graded ring of [Garsia and Procesi](#thm:garsia-procesi-springer) of $\lambda$. The highest non-zero degree of that ring is $n(\lambda)$, and in this degree the symmetric group acts by the dual of the Specht module of $\lambda$, which has the dimension of $V_\lambda$. By the definition of $G_\lambda$,
 $$
 \dim \mathrm{gr}_k = \begin{cases} \dim V_\lambda, & k = n(\lambda),\\ 0, & 0 \le k < n(\lambda),\end{cases}
 $$
