@@ -109,6 +109,8 @@ export default chapter({
         "unit-tangent-euler-number-proof",
         "riemann-hurwitz",
         "riemann-hurwitz-proof",
+        "riemann-surface-euler-characteristic",
+        "riemann-surface-euler-characteristic-proof",
         "qu-to-qou",
         "qu-to-qou-terminal-fibre",
         "jet-tower-splitting-bring",

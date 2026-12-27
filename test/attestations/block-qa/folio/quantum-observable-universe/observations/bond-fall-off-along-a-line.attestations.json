@@ -10,7 +10,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "dbe70868bd0e",
+          "md": "13e5348c8517",
           "ts": "2f206d2b1689",
           "lean": "2b6875d42778"
         },
@@ -20,8 +20,8 @@
           "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-27T19:40:16Z",
-        "reviewed_tree": "80f21c29ce18b96f191031c78f1cf47abb3bb7f4",
+        "reviewed_at": "2026-12-27T21:04:58Z",
+        "reviewed_tree": "fd873444f1a57bc2ce595d484746a3da69f46b6b",
         "evidence": "Items 1 and 2 are the first conjunct of bond_fall_off, items 4 and 5 the second and third, items 3 and 6 the fourth. Delta is defect G x y z. Routes are given by the set S, as in the Lean. In item 5 the Lean takes the sites 0, 1, 2 with y = 1; the other choices follow by symmetry. The proof uses the same steps as the Lean. The reading for bonds stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
       }
     ]

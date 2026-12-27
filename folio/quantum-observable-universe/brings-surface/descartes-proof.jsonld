@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-descartes",
     "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
     "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz",
+    "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic",
     "papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus"
   ],
   "cites": [
