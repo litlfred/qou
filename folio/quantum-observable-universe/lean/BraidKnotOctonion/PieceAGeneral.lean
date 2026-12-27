@@ -37,6 +37,7 @@ def legZ (μ : YoungDiagram) (c : ℕ × ℕ) : ℤ := (μ.colLen c.2 : ℤ) - (
 def hookZ (μ : YoungDiagram) (c : ℕ × ℕ) : ℤ := armZ μ c + legZ μ c + 1
 
 /-- Content `= j − i`. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def contentZ (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - (c.1 : ℤ)
 
 theorem hookZ_eq (μ : YoungDiagram) (c : ℕ × ℕ) :

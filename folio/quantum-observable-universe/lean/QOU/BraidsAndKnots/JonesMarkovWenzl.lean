@@ -145,6 +145,7 @@ def colLen {n : ℕ} (lam : Nat.Partition n) (j : ℕ) : ℕ :=
     Independent of `λ`; the partition argument is kept for call-site symmetry
     with `cellHookLength`. -/
 -- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §1 (cell content c=j−i on Young diagrams)
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def cellContent {n : ℕ} (_lam : Nat.Partition n) (i j : ℕ) : ℤ :=
   (j : ℤ) - (i : ℤ)
 

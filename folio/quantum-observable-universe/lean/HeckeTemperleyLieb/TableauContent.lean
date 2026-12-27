@@ -37,11 +37,13 @@ namespace QOU.BraidKnot.TableauContent
     extract this pair primitive here and have `Hoefsmit` depend on it, not to pull
     the heavy cone into the combinatorial base; tracked as a follow-up, not done in
     this PR to avoid coupling the brick to `Hoefsmit`'s dependencies. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def content (cell : ℕ × ℕ) : ℤ := (cell.2 : ℤ) - (cell.1 : ℤ)
 
 /-- **Axial distance** between two cells: the difference of their contents. For the
     boxes holding `i` and `i+1` in a standard tableau this is the `ρ` of the
     seminormal weight `a_ρ`. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.axialDistance; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def axialDistance (a b : ℕ × ℕ) : ℤ := content b - content a
 
 @[simp] theorem content_row_step (i j : ℕ) :

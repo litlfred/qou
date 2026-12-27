@@ -70,6 +70,7 @@ def arm (μ : YoungDiagram) (c : ℕ × ℕ) : ℤ := (μ.rowLen c.1 : ℤ) - (c
 def leg (μ : YoungDiagram) (c : ℕ × ℕ) : ℤ := (μ.colLen c.2 : ℤ) - (c.1 : ℤ) - 1
 
 /-- Content of cell `(i, j)` is `j − i`. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def content (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - (c.1 : ℤ)
 
 /-- Hook length of `c` is `arm + leg + 1` — the number of cells in the hook of `c`. -/

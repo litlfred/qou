@@ -37,6 +37,7 @@ open QOU.MathlibExt.QPartitionCombinatorics
 /-! ## Content of a partition cell -/
 
 /-- Per-cell content `c(i, j) = j − i` for cell `(i, j)`. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- The **content sum** `n(λ) = Σ_x c(x)` for partition `λ`.

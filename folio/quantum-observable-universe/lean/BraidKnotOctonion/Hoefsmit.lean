@@ -77,6 +77,7 @@ structure StandardYoungTableau {n : ℕ} (lam : Partition n) where
 
 /-- Content of a cell in a Young diagram: `c(i, j) = j − i` (with
 1-indexed coordinates). -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def content (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Axial distance between integers `k` and `k+1` in a tableau:

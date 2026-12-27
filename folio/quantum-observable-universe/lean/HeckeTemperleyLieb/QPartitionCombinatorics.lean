@@ -299,6 +299,7 @@ theorem qDim_nil (q : R) : qDim q [] = 1 := by
   simp
 
 /-- Content of a cell at position (i, j) in a Young diagram: j - i. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def cellContent (i j : ℕ) : ℤ := (j : ℤ) - (i : ℤ)
 
 /-- Content sum c(lam) = Σ_{(i,j)∈lam} (j - i).

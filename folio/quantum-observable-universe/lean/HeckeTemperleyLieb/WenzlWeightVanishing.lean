@@ -80,6 +80,7 @@ open Finset
 0-indexed, matching `YoungDiagram`). Contents in the first column are
 `0, −1, −2, …`, so a cell of content `−r` exists exactly when the diagram has
 more than `r` rows — the fact the whole file turns on. -/
+@[deprecated "Use QOU.MathlibExt.YoungDiagramCells.content; equal by rfl, see QOU.Core.YoungDiagramCellsBridges" (since := "2026-12-27")]
 def content (x : ℕ × ℕ) : ℤ := (x.2 : ℤ) - (x.1 : ℤ)
 
 /-- The **hook length** `h(i, j) = arm + leg + 1` of a cell of `μ`. Matches
