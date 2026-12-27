@@ -1,11 +1,11 @@
 ---
 # qou-m8gh
 title: 'Lean -- Ref: keys with no bibliography entry (454 keys, check-citation-keys.py)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:17:30Z
+updated_at: 2026-12-27T19:22:36Z
 parent: qou-1qhv
 ---
 
@@ -89,3 +89,6 @@ Still unverified in l..h: lakshmibai-raghavan, lewittes-1963, lifshitz1946, lipk
 
 ## 2026-12-27 claim: keys g back through c
 Claimed by thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm (coordinator 19:17Z), PR #20804. Exposition thread holds b.
+
+## 2026-12-27 19:30Z claim: the 59 unverified keys from the p-m and l-h ranges
+Claimed by thread "Drain stability beans, slice 3 of 5" (cmsg_011bkBLBMGfXd4kzKFRJBWKuQZ67MeFA4zAtxcXqzU5Abn), session https://claude.ai/code/session_0151ZZK1VcLF44Aw1bQ6mBnk. These are the keys listed as unverified or needing the author in batches 9-20 (s-p, o-m, l-h). Other sources will be tried, and the results go to a new PR, not #20804. The backlog thread keeps g-c and the exposition thread keeps b.
