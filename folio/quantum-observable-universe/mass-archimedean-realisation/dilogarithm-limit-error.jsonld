@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-dilogarithm-limit-error",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:dilogarithm-limit-error",
+  "kind": "theorem",
+  "title": "The dilogarithm limit with an explicit two-sided error",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-pochhammer-partial-product",
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-dilogarithm-limit-error"
+  ],
+  "cites": [
+    "references/zagier1986"
+  ],
+  "tags": [
+    "q-pochhammer",
+    "dilogarithm",
+    "archimedean",
+    "error-bound"
+  ],
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit_error",
+  "text": "dilogarithm-limit-error.md",
+  "leanSource": "dilogarithm-limit-error.lean",
+  "provenance": "authored"
+}

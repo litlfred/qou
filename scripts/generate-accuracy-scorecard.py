@@ -143,7 +143,8 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.2% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s; tau_n* uses the literature Wilkinson f_C (F25 External input), conditional)"),
-    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
+    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running, k_H = 0 configuration with N_H = 2 down to M_Z: kept for the tau_n discriminator and as the k_H = 0 comparison; the sin^2 theta_W row reads the three-stage witness)"),
+    ("computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json", "§3.3a, §4 (three-stage Left-Right Weinberg running, N_H = 2 only above M_H2 = M_Z (q_0^2-1)^{-k_H}, k_H a free named integer scanned over 1..k_R (owner tap 2026-12-26 22:48Z): one-loop sin^2 theta_W(M_Z) spread 0.22470-0.24427 over the 16 admissible (M_R, M_U) rows at the k_H = 2 display row, selected = none)"),
     ("computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json", "§3.3a (MS-bar sin^2 theta_W(M_Z) from on-shell M_W/M_Z + full-SM kappa-hat, DGG 2015; conditional on conj:wz-carrier-fibre-surface-mass)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running, published arm dressed_pure_q0_thresholds: alpha_s(M_Z) 2L/4L bracket; midpoint = 0.11586 & alpha_s(m_tau) = 0.3149, no measured threshold, selected)"),
@@ -164,9 +165,10 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json", "§3.2c, §3.4b, §4 (cutoff-free 3-regime simplicial weld across all 2,548 measured A = 2..270 nuclides: 0.5604% med / 1.131% mean binding, A = 2..11 2.64% med, 1,013-transition Q_beta 9.745% med, & restored 3H -> 3He = 24.64 keV, conditional)"),
     ("computations/standard_model/sm-completeness-and-obstructions.witness.json", "§3.7c, §4 (35+1-operator QOU exhaustion vs 25/27-term Physics SM completeness, exact d <= 4 flat 1H bijection with O_SM^(27), & 85-dps Rows 28-36 beyond-SM suppression scales)"),
     ("computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json", "§3.3a, §3.4b, §3.5b, §4 (coupled 3-stage M_H2 + M_4C + M_R RG sin^2 theta_W = 0.230992, m_b = 4.17581 GeV, sqrt(Delta m^2_31) = 51.25 meV, & zero-fit Hartree-TFS neutral-atomic Q_beta 9.721%, heavy-actinide Q_alpha 6.236%, 6-emitter WKB 0.789 dex, 238U +0.428% / -0.137 dex, conditional)"),
-    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.931% med, 1,009 Q_beta 11.98% med from the binding table (production row) and 9.586% med / 1,013 Q_beta 9.631% med from the separate isobaric-difference formula, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, conditional)"),
-    ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core; conj:deformed-level-pairing-shell; production unchanged)"),
-    ("computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json", "§3.4b (c1bP two-mass Q_beta- on Z, N >= 49, arm_4 elsewhere; Selected; production unchanged)"),
+    ("computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json", "§3.2c, §3.4b, §3.5b, §4 (Lipkin-Nogami number projection on zero-fit N43(b)+(d) raw Thomas D_Thomas(q_0) = (q_0-1)/(4 q_0^2), shared-A-core quadratic shape relaxation + spherical variational floor, & Pauli 4N-core blocking: 2,548 binding 0.5571% med, 1,051 Q_alpha 17.934% med, 1,009 Q_beta 11.97% med from the binding table (production row) and 9.716% med / 1,013 Q_beta 9.802% med from the separate isobaric-difference formula, & 6-emitter derived-Q_alpha WKB 0.8939 dex DN / 1.3476 dex Y1, LN at its fixed point, conditional)"),
+    ("computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json", "§3.2c, §3.5b (conditional c1bP arm: shell and LN pairing on the Delta N <= 2 deformed oscillator levels at D_Thomas, on main's arm_4 core, LN at its fixed point; conj:deformed-level-pairing-shell; production unchanged)"),
+    ("computations/probes/he4_pairing_double_count/he4-pairing-dropped-row.witness.json", "§3.5b (labelled He-4-dropped Q_alpha row beside production: the (3/4) w_tet pairing term removed from He-4 only, issue 18788; production unchanged)"),
+    ("computations/nuclear/dn2m-stage20-ln-fp.witness.json", "§3.4b (c1bP two-mass Q_beta- on Z, N >= 49, arm_4 elsewhere, LN at its fixed point; Selected; production unchanged)"),
     ("computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json", "§3.4b, §3.5b, §4 (two-channel symmetry-skin, Fock-Slater / 37-mirror Nolen-Schiffer audit, Strutinsky k^2 = 4 harmonic damping, & K_4 surface quartet: 1,051 Q_alpha 15.591% med, 544 mid-mass 150..209 Q_alpha 19.451% med, & A >= 210 Q_alpha 7.476% med, conditional)"),
     ("computations/probes/color-tube-extensive-channel-binding-mass.witness.json", "§3.1b (inter-nucleon colour tube, four-hinge channel, on T_d radial stars: 2,542-nuclide rest mass 0.0158 % median, selected channel)"),
     ("computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json", "§3.1a, §4 (second-order q-Chebyshev Coleman-Glashow baryon-octet isospin relation 0.0211 sigma, gamma-gamma (2,1) hook quark projection, & (q-1)^3 valuation)"),
@@ -1362,6 +1364,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cbhq = loaded["computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"]["data"]
     ewut = loaded["computations/standard_model/electroweak-unitarity-triangle.witness.json"]["data"]
     w2st = loaded["computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"]["data"]
+    w3st = loaded["computations/standard_model/weinberg-three-stage-chiral-threshold.witness.json"]["data"]
     wkh = loaded["computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json"]["data"]
     scps = loaded["computations/standard_model/strong-cp-su3-audit.witness.json"]["data"]
     scur = loaded["computations/standard_model/strong-coupling-upward-rg-audit.witness.json"]["data"]
@@ -1383,8 +1386,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     smco = loaded["computations/standard_model/sm-completeness-and-obstructions.witness.json"]["data"]
     cbsp = loaded["computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"]["data"]
     lnsc = loaded["computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"]["data"]
-    dlps = loaded["computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json"]["data"]["arms"]["c1bP_thomas"]
-    dlqb = loaded["computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json"]["data"]["arms"]
+    dlps = loaded["computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json"]["data"]["arms"]["c1bP_thomas"]
+    h4d = loaded["computations/probes/he4_pairing_double_count/he4-pairing-dropped-row.witness.json"]["data"]
+    dlqb = loaded["computations/nuclear/dn2m-stage20-ln-fp.witness.json"]["data"]["arms"]
     ctx = loaded["computations/probes/color-tube-extensive-channel-binding-mass.witness.json"]["data"]["zero_fit_2542_nuclide_arms"]
     ssaq = loaded["computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"]["data"]
     ewcg = loaded["computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json"]["data"]
@@ -2802,7 +2806,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # Left-right stage family (owner card 2026-12-25, "Producer PR, k_R free, no arm picked"): implements P2 as
     # restated in PR #15476 (b-tau at M_U = Lambda_EWB, G_3221 running to M_R(k_R), SM below); k_R free (F2)
     # over {12..16}; GJ arms and Yukawa conventions listed, selected = none. Values only, no PDG comparison.
-    lr_br_all = hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"]
+    # Owner decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA (2026-12-26): BD-III is excluded (N12
+    # one-electroweak-doublet count) and is not in the producer's brackets; the three-stage arm BD-3stage (k_H
+    # scanned, none picked) is added to the unions.
+    lr_br_all = dict(hqur["lr_stage_bottom_tau_at_MU_family"]["bracket_k_R_12_16"])
+    lr_br_all.update(hqur["lr_three_stage_bidoublet_family"]["bracket_over_k_H_and_k_R_12_16"])
     fp_hq = hqur["alpha_s_threshold_fixed_point"]
 
     def _lr_union(arm_prefix: str, gj_keys: Any, field: str, places: int) -> str:
@@ -2819,16 +2827,18 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         return f"[{_fmt_fixed(min(vals), places)},\\;{_fmt_fixed(max(vals), places)}]"
 
     _gj_all = ("GJ_classical_3", "GJ_norm_qdim3", "GJ_minus_q_minus4_qdim3", "GJ_minus_q_plus4_qdim3")
-    _as_rng = fp_hq["alpha_s_MZ_star_range_all_fixed_points"]
+    _as_rng = fp_hq["alpha_s_MZ_star_range_admissible_fixed_points"]
     lr_clause = (
         "left–right stage implementing the restated P2 ($y_b = y_\\tau$, Georgi–Jarlskog and the premise-B charm lock at "
         "$M_U = \\Lambda_{\\mathrm{EWB}}$, $G_{3221}$ running to $M_R(k_R)$, SM below; $k_R \\in \\{12,\\dots,16\\}$ free, F2) with the "
         "left–right Yukawa $\\beta$-functions derived from QOU content (complex bidoublet, $\\chi$ doublets, $s = 0$, $y_\\nu = 0$: "
         "$(c_{\\mathrm{self}}, c_{b\\tau}, c_{ct}) = (5, 4, 2)$ plus the $\\Phi$–$\\tilde\\Phi$ strange term; conventions $Y_{\\mathrm{SM}}$, "
         "$Y_{\\mathrm{BD}}$ dropped), both gauge contents ($\\chi$; $\\Delta$ at $f = 0$), every arm at its own "
-        "self-consistent $\\alpha_s$ thresholds $m_c(m_c)$, $m_b(m_b)$, `selected = none`: "
+        "self-consistent $\\alpha_s$ thresholds $m_c(m_c)$, $m_b(m_b)$, `selected = none`; BD-III (both doublets light to $M_Z$) "
+        "excluded by the N12 one-electroweak-doublet count and left out of every range: "
         f"$\\overline{{m}}_b(\\overline{{m}}_b) \\in {_lr_union('BD1', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-1, one doublet light) and "
-        f"${_lr_union('BD3', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-III, both light); "
+        f"${_lr_union('BD3stage', _gj_all, 'mb_msbar_mb_gev', 3)}\\;\\mathrm{{GeV}}$ (BD-3stage, both light on $M_{{H_2}} \\to M_R$, "
+        "$M_{H_2} = M_Z(q_0^2-1)^{-k_H}$, every rung $1 \\le k_H \\le k_R$, none picked); "
         f"$\\overline{{m}}_c(\\overline{{m}}_c)$ GJ classical $3$: ${_lr_union('', ('GJ_classical_3',), 'mc_msbar_mc_gev', 3)}$, "
         f"norm $[3]_q$: ${_lr_union('', ('GJ_norm_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
         f"$-q^{{-4}}[3]_q$: ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'mc_msbar_mc_gev', 3)}$, "
@@ -2836,7 +2846,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$\\overline{{m}}_s(2\\;\\mathrm{{GeV}})$ (same order) ${_lr_union('', ('GJ_classical_3',), 'ms_msbar_2gev_mev', 1)}$, "
         f"${_lr_union('', ('GJ_norm_qdim3',), 'ms_msbar_2gev_mev', 1)}$, ${_lr_union('', ('GJ_minus_q_minus4_qdim3',), 'ms_msbar_2gev_mev', 1)}$, "
         f"${_lr_union('', ('GJ_minus_q_plus4_qdim3',), 'ms_msbar_2gev_mev', 1)}\\;\\mathrm{{MeV}}$; "
-        f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all fixed-point arms; "
+        f"$\\alpha_s(M_Z)^* \\in [{_fmt_fixed(_m(_as_rng[0]), 4)},\\;{_fmt_fixed(_m(_as_rng[1]), 4)}]$ over all admissible fixed-point arms; "
         "the $k \\in [6, 8]$ values earlier in this cell are legacy arms (SM-only running, no left–right stage) shown at the retired "
         "$\\alpha_s$ threshold seeds $(3/4, 12/5)\\,m_\\tau(q_0)$, kept for downstream witnesses"
     )
@@ -3980,15 +3990,24 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # 2026-12-18 "Yes, plus Lean and prior art"). The row shows the one-loop spread over the 16 rows
     # admitted by the structural content rules: B-L breaking with a renormalizable Majorana mass
     # (Delta_R, Delta_L by D-parity) and N_H,IR = 2. It is a spread, so it is not scored as one value.
-    w2st_rows = w2st["two_stage_chiral_threshold_running"]["all_pre_existing_pairs"]
+    # Owner card 2026-12-26 21:41:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMLfpqu8mWkiRDD9891qEM2F, "Recompute with
+    # three stages"): one electroweak doublet below M_H2, so the row reads the three-stage witness (N_H = 2 on
+    # [M_H2, M_R], N_H = 1 on [M_Z, M_H2], M_H2 at the k_H = 2 display row; owner tap 2026-12-26 22:48Z
+    # cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe "Free integer, scan 1 to k_R": k_H is free, the scan
+    # range at (k_R = 14, Lambda_EWB) is shown alongside). The 16 admissible rows are the
+    # triplet-seesaw rows of that run; it has 48 rows (3 LR contents x 16 scale pairs, one Higgs configuration).
+    w3st_rows = w3st["three_stage_chiral_threshold_running"]["all_pre_existing_pairs"]
     s2w_2st_adm = sorted(
-        _m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values()
-        if r["lr_model"] == "LR_Triplet_Seesaw_DParity" and int(r["N_H_IR"]) == 2
+        _m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w3st_rows.values()
+        if r["lr_model"] == "LR_Triplet_Seesaw_DParity"
     )
-    s2w_2st_all = sorted(_m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values())
-    if len(s2w_2st_adm) != 16 or len(s2w_2st_all) != 96:
-        errors.append(f"two-stage sin2 theta_W: expected 16 admissible of 96 rows, got {len(s2w_2st_adm)} of {len(s2w_2st_all)}")
+    s2w_2st_all = sorted(_m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w3st_rows.values())
+    if len(s2w_2st_adm) != 16 or len(s2w_2st_all) != 48:
+        errors.append(f"three-stage sin2 theta_W: expected 16 admissible of 48 rows, got {len(s2w_2st_adm)} of {len(s2w_2st_all)}")
     s2w_2st_lo, s2w_2st_hi = s2w_2st_adm[0], s2w_2st_adm[-1]
+    _khs = w3st["three_stage_chiral_threshold_running"]["kH_scan"]["pairs"]["triplet_seesaw_three_stage_kH_scan"]
+    s2w_khs_lo = _m(_khs["range_over_kH"]["sin2_thetaW_MZ_1loop"]["min"])
+    s2w_khs_hi = _m(_khs["range_over_kH"]["sin2_thetaW_MZ_1loop"]["max"])
     _n_adm = len(s2w_2st_adm)
     s2w_2st_med = (s2w_2st_adm[(_n_adm - 1) // 2] + s2w_2st_adm[_n_adm // 2]) / 2
     # B-test with M_U eliminated (Giveon-Hall-Sarid B-test, two-stage form): for this content
@@ -4038,10 +4057,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     kh_mt_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["m_t_plus_1_GeV"])
     charge_rows.extend([
         (
-            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
+            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (three-stage Left–Right RG, $N_H = 2$ above $M_{{H_2}}$) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
             f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | — | — | — | "
-            f"**[Unclassified]({gl_rel})** (open, `selected = none`: no intrinsic rule selects among the {len(s2w_2st_all)} computed (content, $M_R$, $M_U$) rows; the value shown is the one-loop spread over the {_n_adm} rows admitted by the structural content rules, $B-L$ breaking with a renormalizable Majorana mass ($\\Delta_R$, with $\\Delta_L$ by $D$-parity) and $N_{{H,\\mathrm{{IR}}}}=2$ (named choice F18 open), median `{_fmt_fixed(s2w_2st_med, 5)}`, not compared as one value; all {len(s2w_2st_all)} rows span `{_fmt_fixed(s2w_2st_all[0], 4)}–{_fmt_fixed(s2w_2st_all[-1], 4)}`. "
-            f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
+            f"**[Unclassified]({gl_rel})** (open, `selected = none`: no intrinsic rule selects among the {len(s2w_2st_all)} computed (content, $M_R$, $M_U$) rows; the value shown is the one-loop spread over the {_n_adm} rows admitted by the structural content rules, $B-L$ breaking with a renormalizable Majorana mass ($\\Delta_R$, with $\\Delta_L$ by $D$-parity), with two Higgs doublets on $[M_{{H_2}}, M_R]$ and the one $T(2,8)$ electroweak doublet on $[M_Z, M_{{H_2}}]$, at the $k_H = 2$ display row ($M_{{H_2}} = M_Z(q_0^2-1)^{{-k_H}}$, $k_H$ a free named integer, owner tap 2026-12-26 22:48Z; over the scan $k_H = 1..14$ at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ the one-loop value runs `{_fmt_fixed(s2w_khs_lo, 5)}–{_fmt_fixed(s2w_khs_hi, 5)}`), median `{_fmt_fixed(s2w_2st_med, 5)}`, not compared as one value; all {len(s2w_2st_all)} rows span `{_fmt_fixed(s2w_2st_all[0], 4)}–{_fmt_fixed(s2w_2st_all[-1], 4)}`. "
+            f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the 96 two-stage rows (two doublets down to $M_Z$) to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
             f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
             f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
             f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, the midpoint of the strong-coupling bracket below), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
@@ -5417,7 +5436,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _dq_c, _dq_a = dlqb["c1bP_thomas"], dlqb["arm_4_production_reference"]
     beta_band_rows.append(
         "| **Deformed-level pairing arm `c1bP`** two-mass composite $Q_{\\beta^-}$ (c1bP where both nuclei have $Z, N \\ge 49$, production elsewhere; "
-        "[witness](computations/nuclear/dn2m-stage19-c1bp-qbeta-mmin49.witness.json)) | `1009` | — | `—` | "
+        "[witness](computations/nuclear/dn2m-stage20-ln-fp.witness.json)) | `1009` | — | `—` | "
         f"**`{_fmt_fixed(_m(_dq_c['qbeta_1009_two_mass_median_pct']), 3)}%`** (production rescored `{_fmt_fixed(_m(_dq_a['qbeta_1009_two_mass_median_pct']), 3)}%`) | "
         f"`{_fmt_ppq(_m(_dq_c['qbeta_1009_two_mass_median_pct']) / HUNDRED)}` | "
         f"{_st('q_beta_deformed_level_pairing')}: on the `{int(_dq_c['qbeta_c1bp_domain_count_1009'])}` transitions in the domain, "
@@ -5803,6 +5822,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**Med `{_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}%`** | "
         f"`{_fmt_ppq(_m(prod_arm['qalpha_1051_median_pct']) / HUNDRED)}` | "
         f"{ln_cond_link}: 6-emitter WKB median `{_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)} dex` |"
+    )
+    alpha_derived_rows.append(
+        f"| **He-4 pairing term dropped** (production arm_4 with the $(3/4)\\,w_{{\\mathrm{{tet}}}}$ pairing term removed from ${{}}^4\\mathrm{{He}}$ only, labelled premise of [issue 18788](https://github.com/litlfred/qou/issues/18788); production unchanged; [witness](computations/probes/he4_pairing_double_count/he4-pairing-dropped-row.witness.json)) derived $Q_\\alpha$ | `N = 1051` | "
+        f"`208Pb` `{_fmt_fixed(_m(h4d['he4_dropped_arm']['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)} MeV` vs `+0.517` | "
+        f"$A\\ge 150$ med `{_fmt_fixed(_m(h4d['he4_dropped_arm']['qalpha_heavy_A_ge_150_median_pct']), 2)}%`; $150\\le A\\le 209$ med `{_fmt_fixed(_m(h4d['he4_dropped_arm']['qalpha_midheavy_150_to_209_median_pct']), 2)}%` | "
+        f"**Med `{_fmt_fixed(_m(h4d['he4_dropped_arm']['qalpha_1051_median_pct']), 2)}%`** | "
+        f"`{_fmt_ppq(_m(h4d['he4_dropped_arm']['qalpha_1051_median_pct']) / HUNDRED)}` | {_st('q_alpha_he4_pairing_dropped')} |"
     )
     alpha_derived_rows.append(
         f"{_DLP_LABEL} derived $Q_\\alpha$ | `N = 1051` | — | "
@@ -6926,9 +6952,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$, two-stage Sweedler $M_{{H_2}}^{{(k_H=2)}}$ running (GeV) | ${_fmt_fixed(mb2_pred, 4)}$ | "
             f"${_fmt_fixed(mb2_exp, 3)} \\pm {_fmt_fixed(mb2_unc, 3)}${_src('pdg2024')} | {_pct(mb2_rel, 2)}{_sig(mb2_pull)} | "
-            # Owner card 2026-12-26 21:09:35Z ("UV hook state, flag its mass"): the rung k_H = 2 is
-            # selected against this comparison, not derived; the label says so, the numbers are unchanged.
-            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
+            # Owner card 2026-12-26 22:48Z ("Free integer, scan 1 to k_R"; refines the 21:09:35Z
+            # "selected rung" label): k_H = 2 is one display row of the free integer; numbers unchanged.
+            f"display row $k_H = 2$ of the free named integer $1 \\le k_H \\le k_R$, not selected ([second-doublet rung remark](#rem:second-doublet-rung-not-fixed)); {_ref('conditional', 'conditional')} on [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, mb2_pull)} |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$, two-pion $G$-parity Miyazawa exchange | ${_fmt_fixed(mm_mu_pred, 5)}$ | "
@@ -6954,8 +6980,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Coupled 3-stage $M_{{H_2}}^{{(k_H=2)}} + M_{{4C}}^{{(k_U=7)}} + M_R^{{(k_R=14)}}$ $\\sin^2\\theta_W$, $\\overline{{m}}_b$ & $\\sqrt{{\\Delta m_{{31}}^2}}$ | ${_fmt_fixed(cb_s2w, 6)}$; ${_fmt_fixed(cb_mb, 4)}\\;\\mathrm{{GeV}}$; ${_fmt_fixed(cb_dm, 2)}\\;\\mathrm{{meV}}$ | "
             f"$0.23122$; $4.183\\;\\mathrm{{GeV}}$; $50.13\\;\\mathrm{{meV}}${_src('pdg2024')} | $-0.13\\%$; $-0.17\\%$ ($1.0\\sigma$); $+2.24\\%$ | "
-            # Owner card 2026-12-26 21:09:35Z: k_H = 2 is a selected rung (label only, numbers unchanged).
-            f"{_ref('selected', 'selected')} rung $k_H = 2$; {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
+            # Owner card 2026-12-26 22:48Z ("Free integer, scan 1 to k_R"): k_H = 2 is a display row, not
+            # a selected rung (label only, numbers unchanged).
+            f"display row $k_H = 2$ of the free named integer $1 \\le k_H \\le k_R$, not selected ([second-doublet rung remark](#rem:second-doublet-rung-not-fixed)); {_ref('conditional', 'conditional')} on [two-stage-weinberg-chiral-threshold-rg](#ident:two-stage-weinberg-chiral-threshold-rg), [miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture](#conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture) | {_agree(None, cb_mb_pull)} |"
         ),
         # Owner card 2026-12-14 ("Make the counit-skein value the headline deuteron row?" ->
         # "Yes, headline it as conditional"): the counit skein leads, marked conditional on its
