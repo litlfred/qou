@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:37:11Z",
- "generatedBy": "preview-index.yml run 52181943067",
+ "generatedAt": "2026-12-27T22:45:11Z",
+ "generatedBy": "preview-index.yml run 52183054812",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,64 @@
   }
  },
  "prs": [
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1c94239a652c119441bdb8495963165f2f007d3b",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T22:44:46Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 21047,
+   "title": "Prove that the Chern-Simons invariant of a hyperbolic manifold of finite volume exists",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4e14f4d16922bcecb2b0972be4261526385fe31",
+   "branch": "claude/chern-simons-existence-2026-12-27",
+   "updatedAt": "2026-12-27T22:44:28Z",
+   "createdAt": "2026-12-27T22:44:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21032,
+   "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
+   "stage": "ready",
+   "labels": [],
+   "head": "8f668a993517aca7b3e141bee52244f3475caebd",
+   "branch": "claude/m8gh-unverified-keys-2026-12-27",
+   "updatedAt": "2026-12-27T22:43:11Z",
+   "createdAt": "2026-12-27T21:54:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21044,
+   "title": "lean refs: point dangling citation keys at existing entries (comment-only, for author review)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d150d6cc576c589b9e0c64f86595cab2be89971e",
+   "branch": "claude/lean-ref-citation-keys-2026-12-27",
+   "updatedAt": "2026-12-27T22:37:20Z",
+   "createdAt": "2026-12-27T22:37:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21018,
    "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
@@ -78,18 +136,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21032,
-   "title": "references(qou-m8gh): add 199 citation keys checked against Crossref, zbMATH, OpenAlex and arXiv",
-   "stage": "ready",
-   "labels": [],
-   "head": "71c23bafc2a44f4236df40b42b0940e2a2e994a6",
-   "branch": "claude/m8gh-unverified-keys-2026-12-27",
-   "updatedAt": "2026-12-27T22:34:52Z",
-   "createdAt": "2026-12-27T21:54:54Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21005,
@@ -234,23 +280,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4b6e66dc1763e182f437cd7bc23cc3a7184e849e",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T22:04:57Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
