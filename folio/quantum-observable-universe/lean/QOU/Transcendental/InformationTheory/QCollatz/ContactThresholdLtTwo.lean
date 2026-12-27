@@ -38,15 +38,15 @@ namespace QOU.Substrate
 theorem contact_threshold_lt_two (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
     Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) < 2 := by
   -- Strategy: [3] < [2]² and [2] > 1, so log[3] < log([2]²) = 2·log[2]
-  have h2pos : qIntGeo q 2 > 0 := qInt_two_pos q hq hq1
-  have h3pos : qIntGeo q 3 > 0 := qInt_three_pos q hq hq1
-  have h2gt1 : qIntGeo q 2 > 1 := by rw [qInt_two q hq1]; linarith
-  have hlog2pos : Real.log (qIntGeo q 2) > 0 := Real.log_pos h2gt1
+  rw [qInt_eq_canonical q 3 hq1, qInt_eq_canonical q 2 hq1]
+  have h3pos := qInt_three_pos q hq
+  have h2gt1 : QOU.QInteger.qIntGeo q 2 > 1 := by rw [qInt_two]; linarith
+  have hlog2pos : Real.log (QOU.QInteger.qIntGeo q 2) > 0 := Real.log_pos h2gt1
   rw [div_lt_iff₀ hlog2pos]
-  have h2cast : (2 : ℝ) * Real.log (qIntGeo q 2) = Real.log ((qIntGeo q 2) ^ 2) := by
+  have h2cast : (2 : ℝ) * Real.log (QOU.QInteger.qIntGeo q 2) =
+      Real.log ((QOU.QInteger.qIntGeo q 2) ^ 2) := by
     rw [Real.log_pow]; push_cast; ring
   rw [h2cast]
-  have hsq : qIntGeo q 3 < (qIntGeo q 2) ^ 2 := qInt3_lt_qInt2_sq q hq hq1
-  exact Real.log_lt_log h3pos hsq
+  exact Real.log_lt_log h3pos (qInt3_lt_qInt2_sq q hq)
 
 end QOU.Substrate
