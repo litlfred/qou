@@ -49,3 +49,6 @@ Owner tapped "Replace it, merge when checks pass" 13:53Z. PR litlfred/qou#20769,
 
 ## 2026-12-27: #20769 merged; follow-on
 With finite-rank periods and a polynomial kernel in G(qx) = R(x) G(x), at most one body order is non-zero (Lean QCalculus/PolynomialKernelMonomial.lean, periods_monomial). So conj:binding-manybody-eq-jet-filtration cannot keep its q-difference clause next to its anchors at n = 2 and n = 4. Branch claude/binding-periods-qdifference; owner card pending.
+
+## 2026-12-27 15:15Z
+Owner tapped "Remove it, merge when checks pass" 15:06Z. PR litlfred/qou#20837, handed to the merge manager.
