@@ -28,7 +28,7 @@ theorem tendsto_mul_exp_sub (v : ℝ) :
       (𝓝 (-(v ^ 2 / 2 : ℝ))) := by
   have hs : Tendsto (fun n : ℕ => (√n)⁻¹) atTop (𝓝 0) := by
     simpa [Real.sqrt_inv, Function.comp_def] using
-      (Real.continuous_sqrt.tendsto 0).comp (tendsto_inverse_atTop_nhds_zero_nat)
+      (Real.continuous_sqrt.tendsto 0).comp (tendsto_inv_atTop_nhds_zero_nat)
   have hv : Tendsto (fun n : ℕ => |v| * (√n)⁻¹) atTop (𝓝 0) := by simpa using hs.const_mul |v|
   rw [tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero' (Eventually.of_forall fun n => norm_nonneg _) ?_

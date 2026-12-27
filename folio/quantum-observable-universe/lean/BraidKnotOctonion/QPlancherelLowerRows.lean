@@ -35,12 +35,16 @@ noncomputable def dropRows (k : ℕ) (ν : YoungDiagram) : YoungDiagram where
     simpa using h)
   isLowerSet := by
     rintro ⟨a, b⟩ ⟨c, d⟩ h hx
-    simp only [coe_preimage, Set.mem_preimage, mem_coe, YoungDiagram.mem_cells] at hx ⊢
-    exact ν.up_left_mem (Nat.add_le_add_right h.1 k) h.2 hx
+    simp only [coe_preimage, Set.mem_preimage, mem_coe, Finset.mem_preimage, YoungDiagram.mem_cells] at hx ⊢
+    exact (Finset.mem_preimage (f := fun x : ℕ × ℕ => (x.1 + k, x.2))).2
+      (ν.up_left_mem (Nat.add_le_add_right h.1 k) h.2
+        ((Finset.mem_preimage (f := fun x : ℕ × ℕ => (x.1 + k, x.2))).1 hx))
 
 theorem mem_dropRows {k : ℕ} {ν : YoungDiagram} {x : ℕ × ℕ} :
     x ∈ dropRows k ν ↔ (x.1 + k, x.2) ∈ ν := by
-  rw [← YoungDiagram.mem_cells, dropRows, mem_preimage, YoungDiagram.mem_cells]
+  rw [← YoungDiagram.mem_cells, ← YoungDiagram.mem_cells]
+  simp only [dropRows]
+  exact Finset.mem_preimage
 
 theorem rowLen_dropRows (k : ℕ) (ν : YoungDiagram) (i : ℕ) :
     (dropRows k ν).rowLen i = ν.rowLen (i + k) :=
@@ -140,7 +144,7 @@ theorem upperProd_le (h0 : 0 < q) {k : ℕ} {ν : YoungDiagram} {s : ℕ × ℕ}
     refine ⟨fun h => ⟨h.1.resolve_left fun e => ?_, h.2⟩, fun h => ⟨Or.inr h.1, h.2⟩⟩
     exact absurd h.2 (by rw [e]; omega)
   rw [upperProd, upperProd, e]
-  refine prod_le_prod (fun c hc => (qnum_pos h0 (hookLength_pos (mem_filter.mp hc).1)).le)
+  refine prod_le_prod₀ (fun c hc => (qnum_pos h0 (hookLength_pos (mem_filter.mp hc).1)).le)
     fun c hc => qnum_mono h0 ?_
   rw [hookLength_addCell_of_mem ν s hs c ((YoungDiagram.mem_cells c).mp (mem_filter.mp hc).1)]
   exact Nat.le_add_right _ _
@@ -279,7 +283,7 @@ theorem mean_lowerCells_le (h0 : 0 < q) (hq : ∀ n, 0 < n → IsUnit (qnum q n)
                 split_ifs <;> push_cast <;> ring
             _ ≤ _ := by
                 rw [e, one_mul]
-                exact add_le_add_left (sum_lower_transition_le h0 hq k μ.1) _
+                exact add_le_add_right (sum_lower_transition_le h0 hq k μ.1) _
       _ = mean q n (fun μ => (lowerCells k μ : A)) + q ^ k := by
           have := mean_one hq n
           simp only [mean, mul_one] at this

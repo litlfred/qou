@@ -173,7 +173,7 @@ theorem eq_sum (x : M) : ∑ i, rot i • proj ((rot i)⁻¹ • x) = x := by
 
 /-- An element of `W` moved by a permutation depends only on the image of `4`. -/
 theorem smul_eq {w : M} (hw : w ∈ fixedPart M) {σ τ : S5} (h : σ 4 = τ 4) : σ • w = τ • w := by
-  have h1 := hw (τ⁻¹ * σ) (by rw [Perm.mul_apply, h, Perm.inv_apply_self])
+  have h1 := hw (τ⁻¹ * σ) (by rw [Perm.mul_apply, h, Perm.inv_def, Equiv.symm_apply_apply])
   rw [mul_smul, inv_smul_eq_iff] at h1
   exact h1
 
@@ -207,7 +207,7 @@ theorem proj_smul_of_ne {w : M} (hw : w ∈ fixedPart M) {σ : S5} (h : σ 4 ≠
 def coord (x : M) (i : Fin 5) : fixedPart M := ⟨proj ((rot i)⁻¹ • x), hM.proj_mem _⟩
 
 theorem coord_eq (x : M) {i : Fin 5} {τ : S5} (h : τ 4 = i) : (hM.coord x i : M) = proj (τ⁻¹ • x) := by
-  have h1 : (τ⁻¹ * rot i) 4 = 4 := by rw [Perm.mul_apply, rot_four, ← h, Perm.inv_apply_self]
+  have h1 : (τ⁻¹ * rot i) 4 = 4 := by rw [Perm.mul_apply, rot_four, ← h, Perm.inv_def, Equiv.symm_apply_apply]
   change proj _ = _
   rw [← hM.proj_smul h1, smul_smul, mul_assoc, mul_inv_cancel, mul_one]
 
