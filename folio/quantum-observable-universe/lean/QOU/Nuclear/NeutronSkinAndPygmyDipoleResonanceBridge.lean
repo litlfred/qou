@@ -44,7 +44,7 @@ Pure Stage-T2 ring-first formalization (`[CommRing R]` and `[CommRing R] [Linear
 -- Ref: [adrich2005] P. Adrich et al., Phys. Rev. Lett. 95 (2005) 132501
 -- Ref: [centelles2009] M. Centelles, X. Roca-Maza, X. Viñas, M. Warda, Phys. Rev. Lett. 102 (2009) 122502
 -- Ref: [tamii2011] A. Tamii et al., Phys. Rev. Lett. 107 (2011) 062502
--- Ref: [rocamaza2013] X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316
+-- Ref: [roca-maza2013] X. Roca-Maza et al., Phys. Rev. C 88 (2013) 024316
 -- Ref: [savran2013] D. Savran, T. Aumann, A. Zilges, Prog. Part. Nucl. Phys. 70 (2013) 210–245
 -- Ref: [adhikari2021] D. Adhikari et al. (PREX-2), Phys. Rev. Lett. 126 (2021) 172502
 -- Ref: [adhikari2022] D. Adhikari et al. (CREX), Phys. Rev. Lett. 129 (2022) 042501
