@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/5097262c3cbc10442425d199f6baee5791e920da}{\texttt{5097262c3}})}
+\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/13ae0988e644b5323da6c6ece2933528c27832b4}{\texttt{13ae0988e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/5097262c3cbc10442425d199f6baee5791e920da}{\texttt{5097262c3}})}
+{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/13ae0988e644b5323da6c6ece2933528c27832b4}{\texttt{13ae0988e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -5634,7 +5634,7 @@ A block that uses a step names it from this list. In the notation used later, $\
   \label{prop:jackson-q-calculus-geometric-grid}
   \blockannot[compiled]{prop:jackson-q-calculus-geometric-grid}{QOU.MathlibInfra.ThomaeJacksonCalculus.qIntegral_fwd_qDeriv_fwd}{quantum-observable-universe/dynamics-of-the-vacuum/jackson-q-calculus-geometric-grid.md}
   \uses{def:q-step}
-Let $K$ be a field, let $r, t_0 \in K$, and let $t_k = t_0 r^k$ for $k \ge 0$ be the geometric grid with ratio $r$. For functions $F, G, f \colon K \to K$, a point $x \in K$ and $N \ge 0$, define the forward and backward Jackson derivatives and the forward and backward Thomae–Jackson sums
+Let $R$ be a commutative ring, let $r \in R^\times$ and $t_0 \in R$, and let $t_k = t_0 r^k$ for $k \ge 0$ be the geometric grid with ratio $r$. For functions $F, G, f \colon R \to R$, a point $x \in R$ for which $(r-1)\,x$ is a unit, and $N \ge 0$, define the forward and backward Jackson derivatives and the forward and backward Thomae–Jackson sums
 
 \[
   D_r^{+}F(x) = \frac{F(rx) - F(x)}{(r-1)\,x}, \qquad
@@ -5649,7 +5649,7 @@ Let $K$ be a field, let $r, t_0 \in K$, and let $t_k = t_0 r^k$ for $k \ge 0$ be
 In the names of Definition \textbackslash\{\}ref\{def\}, with $r$ in place of $q$, the forward weight $(r-1)\,t_k$ is $\Delta_+ t_k$ and the backward weight $(1-r^{-1})\,t_k$ is $\Delta_- t_k$; and $D_r^{+}$ is the Jackson derivative $D_q$ of Definition \textbackslash\{\}ref\{def\} with $r = q$.
 
 \begin{enumerate}
-  \item \emph{(Fundamental theorem.)} If $t_0 \ne 0$, $r \ne 0$ and $r \ne 1$, then for every $F$ and $N$
+  \item \emph{(Fundamental theorem.)} If $t_0$ and $r - 1$ are units, then for every $F$ and $N$
 \end{enumerate}
 
 \[
@@ -5659,8 +5659,8 @@ In the names of Definition \textbackslash\{\}ref\{def\}, with $r$ in place of $q
 \]
 
 \begin{enumerate}
-  \item \emph{(Backward and forward sums.)} If $r \ne 0$, then $I^{-}_{t_0,N}(f) =\allowbreak{} r^{-1}\, I^{+}_{t_0,N}(f)$ for every $f$ and $N$. That is, $\Delta_- = r^{-1}\Delta_+$, the relation $\Delta_+ = q\,\Delta_-$ of Definition \textbackslash\{\}ref\{def\}.
-  \item \emph{($q$-Leibniz rules.)} If $r \ne 0$, $r \ne 1$ and $x \ne 0$, then
+  \item \emph{(Backward and forward sums.)} $I^{-}_{t_0,N}(f) =\allowbreak{} r^{-1}\, I^{+}_{t_0,N}(f)$ for every $f$ and $N$. That is, $\Delta_- = r^{-1}\Delta_+$, the relation $\Delta_+ = q\,\Delta_-$ of Definition \textbackslash\{\}ref\{def\}.
+  \item \emph{($q$-Leibniz rules.)} If $(r-1)\,x$ is a unit, then
 \end{enumerate}
 
 \[
@@ -5672,7 +5672,7 @@ In the names of Definition \textbackslash\{\}ref\{def\}, with $r$ in place of $q
 \]
 
 \begin{enumerate}
-  \item \emph{(Numerator form over a ring.)} Let $R$ be a commutative ring, $q \in R$, and for $f \colon R \to R$ put $\delta_q f(x) = f(qx) - f(x)$. Then $\delta_q$ is additive and commutes with multiplication by constants, and for all $f, g$, $x \in R$ and $m, n \ge 0$
+  \item \emph{(Numerator form.)} Let $q \in R$, not necessarily a unit, and for $f \colon R \to R$ put $\delta_q f(x) = f(qx) - f(x)$. Then $\delta_q$ is additive and commutes with multiplication by constants, and for all $f, g$, $x \in R$ and $m, n \ge 0$
 \end{enumerate}
 
 \[
@@ -5689,7 +5689,7 @@ In the names of Definition \textbackslash\{\}ref\{def\}, with $r$ in place of $q
   \delta_2(f \circ g)(1) = 15 \ne 9 = \delta_2 f\bigl(g(1)\bigr)\cdot\delta_2 g(1).
 \]
 
-The sums $I^{\pm}$ are finite Jackson integrals over the grid points $t_0, \ldots, t_{N-1}$, and part 1 is the discrete form of $\int_a^b F' = F(b) - F(a)$ \cite[§1.11]{gasper-rahman-2004}. Part 4 is division-free. Over a field, $\delta_q f(x) =\allowbreak{} (q-\allowbreak{}1)\,x\,D_q^{+}f(x)$ for $q \ne 1$ and $x \ne 0$, and dividing the product rule of part 4 by $(q-1)x$ gives the first rule of part 3. The composition rule of part 4 holds because $(qx)^m = q^m x^m$; it rescales $q$ to $q^m$. Part 5 shows that the product of the two differences is not the difference of the composite, even for monomials. As an immediate consequence, the same numbers refute the naive chain rule for the Jackson derivative: at $q = 2$, $x = 1$ and $g(1) = 1$ the denominators $(q-1)x$ equal $1$, so $D_2^{+}(f \circ g)(1) = 15$ while $D_2^{+}f(g(1))\,D_2^{+}g(1) = 9$.
+The sums $I^{\pm}$ are finite Jackson integrals over the grid points $t_0, \ldots, t_{N-1}$, and part 1 is the discrete form of $\int_a^b F' = F(b) - F(a)$ \cite[§1.11]{gasper-rahman-2004}. Part 4 is division-free. Where $(q-1)x$ is a unit, $\delta_q f(x) =\allowbreak{} (q-\allowbreak{}1)\,x\,D_q^{+}f(x)$, and dividing the product rule of part 4 by $(q-1)x$ gives the first rule of part 3. The composition rule of part 4 holds because $(qx)^m = q^m x^m$; it rescales $q$ to $q^m$. Part 5 shows that the product of the two differences is not the difference of the composite, even for monomials. As an immediate consequence, the same numbers refute the naive chain rule for the Jackson derivative: at $q = 2$, $x = 1$ and $g(1) = 1$ the denominators $(q-1)x$ equal $1$, so $D_2^{+}(f \circ g)(1) = 15$ while $D_2^{+}f(g(1))\,D_2^{+}g(1) = 9$.
 \end{proposition}
 
 \begin{proof}[{Proof: Jackson $q$-calculus on a geometric grid}]
@@ -5702,17 +5702,17 @@ The whole proposition rests on one observation: the Jackson weight at a grid poi
   (r-1)\,t_k = t_{k+1} - t_k .
 \]
 
-\emph{Part 1.} Suppose $t_0 \ne 0$, $r \ne 0$ and $r \ne 1$. Then every $t_k = t_0 r^k$ is nonzero, so the denominator $(r-1)t_k$ of $D_r^{+}F(t_k)$ is nonzero and it cancels against the weight:
+\emph{Part 1.} Suppose $t_0$ and $r - 1$ are units. Then every $t_k = t_0 r^k$ is a unit, so the denominator $(r-1)t_k$ of $D_r^{+}F(t_k)$ is a unit and it cancels against the weight:
 
 \[
   D_r^{+}F(t_k)\,(r-1)\,t_k = F(r t_k) - F(t_k) = F(t_{k+1}) - F(t_k).
 \]
 
-Summing over $k < N$ telescopes to $F(t_N) - F(t_0)$; formally this is an induction on $N$ that adds one such term at each step. The backward rule works the same way on the shifted grid $r t_0, r^2 t_0, \ldots, r^N t_0$. There $(1 - r^{-1}) \ne 0$ because $r \ne 1$, and the backward neighbour of $r^{k+1}t_0$ is $r^{-1} \cdot r^{k+1} t_0 = t_k$, so the term at $r^{k+1}t_0$ is $F(t_{k+1}) - F(t_k)$, and the sum is again $F(t_N) - F(t_0)$. The third identity is the second one applied with starting point $r^{-1}t_0$ and $N+1$ terms: the shifted grid then starts at $t_0$ and ends at $r^{-1}t_0 \cdot r^{N+1} = t_N$, and the lower endpoint is $r^{-1}t_0$.
+Summing over $k < N$ telescopes to $F(t_N) - F(t_0)$; formally this is an induction on $N$ that adds one such term at each step. The backward rule works the same way on the shifted grid $r t_0, r^2 t_0, \ldots, r^N t_0$. There $1 - r^{-1} = r^{-1}(r-1)$ is a unit, and the backward neighbour of $r^{k+1}t_0$ is $r^{-1} \cdot r^{k+1} t_0 = t_k$, so the term at $r^{k+1}t_0$ is $F(t_{k+1}) - F(t_k)$, and the sum is again $F(t_N) - F(t_0)$. The third identity is the second one applied with starting point $r^{-1}t_0$ and $N+1$ terms: the shifted grid then starts at $t_0$ and ends at $r^{-1}t_0 \cdot r^{N+1} = t_N$, and the lower endpoint is $r^{-1}t_0$.
 
-\emph{Part 2.} For $r \ne 0$ the backward weight is a fixed multiple of the forward one, $(1 -\allowbreak{} r^{-1})\,t_k =\allowbreak{} r^{-1}(r-\allowbreak{}1)\,t_k$, that is $\Delta_- = r^{-1}\Delta_+$. Pulling the constant $r^{-1}$ out of the finite sum gives $I^{-}_{t_0,N}(f) =\allowbreak{} r^{-1} I^{+}_{t_0,N}(f)$, whatever $f$ is.
+\emph{Part 2.} The backward weight is a fixed multiple of the forward one, $(1 -\allowbreak{} r^{-1})\,t_k =\allowbreak{} r^{-1}(r-\allowbreak{}1)\,t_k$, that is $\Delta_- = r^{-1}\Delta_+$. Pulling the constant $r^{-1}$ out of the finite sum gives $I^{-}_{t_0,N}(f) =\allowbreak{} r^{-1} I^{+}_{t_0,N}(f)$, whatever $f$ is.
 
-\emph{Part 3.} With $r \ne 0, 1$ and $x \ne 0$, in each rule the three derivatives share one nonzero denominator, $(r-1)x$ for $D_r^+$ and $(1-r^{-1})x$ for $D_r^-$, so it suffices to compare numerators. Adding and subtracting $F(rx)G(x)$,
+\emph{Part 3.} In each rule the three derivatives share one denominator, a unit, $(r-1)x$ for $D_r^+$ and $(1-r^{-1})x$ for $D_r^-$, so it suffices to compare numerators. Adding and subtracting $F(rx)G(x)$,
 
 \[
   F(rx)G(rx) - F(x)G(x) = \bigl(F(rx) - F(x)\bigr)G(x) + F(rx)\bigl(G(rx) - G(x)\bigr),
@@ -6101,7 +6101,7 @@ These rules determine $\partial_u, \partial_v$ on all of $\mathcal{O}_q$, and th
   \Lambda = 1 + (q^2 - 1)\,(u\,\partial_u + v\,\partial_v).
 \]
 
-With $df =\allowbreak{} du\,\partial_u f +\allowbreak{} dv\,\partial_v f$, these derivatives form a first-order calculus with relations $u\,du = q^2\,du\,u$, $u\,dv = q\,dv\,u + (q^2-1)\,du\,v$, $v\,du = q\,du\,v$ and $v\,dv = q^2\,dv\,v$. In its maximal prolongation, $d(u^2) = (1+q^2)\,du\,u$ forces $(1+q^2)\,du \wedge du = 0$ and $dv \wedge du = -q\,du \wedge dv$. So $du \wedge du$ vanishes whenever $1+q^2$ is a unit. At $q^2 = -1$ both second derivatives $\partial_u^2$ and $\partial_v^2$ vanish, and $du \wedge du \neq 0$, so $q^2 = -1$ is the one place where this form can survive over a field.
+With $df =\allowbreak{} du\,\partial_u f +\allowbreak{} dv\,\partial_v f$, these derivatives form a first-order calculus with relations $u\,du = q^2\,du\,u$, $u\,dv = q\,dv\,u + (q^2-1)\,du\,v$, $v\,du = q\,du\,v$ and $v\,dv = q^2\,dv\,v$. In its maximal prolongation, $d(u^2) = (1+q^2)\,du\,u$ forces $(1+q^2)\,du \wedge du = 0$ and $dv \wedge du = -q\,du \wedge dv$. So $du \wedge du$ vanishes whenever $1+q^2$ is a unit. At $q^2 = -1$ both second derivatives $\partial_u^2$ and $\partial_v^2$ vanish, and $du \wedge du \neq 0$, so if $R$ is a field, $q^2 = -1$ is the one place where this form can survive.
 \end{definition}
 
 \begin{proposition}[{The second-order Wess–Zumino Laplacian vanishes on the quantum plane}]
@@ -15922,7 +15922,7 @@ These notes supply the interpretation and context that the statements of the fir
 
 \emph{Then $\varphi(1) = 0$, $\varphi(\delta) =\allowbreak{} -u^{-1}\varphi(\alpha)$, and $(1 -\allowbreak{} qu)\,\varphi(\beta) =\allowbreak{} 0 =\allowbreak{} (1 -\allowbreak{} qu)\,\varphi(\gamma)$.}
 
-A left-invariant vector field of a covariant differential calculus on $A$ has the form $(\mathrm{id} \otimes \varphi)\Delta$ for a functional $\varphi$ with this twisted Leibniz rule, and the twist must be a character. When $q^2 - 1$ is a unit every character is some $\chi_u$ (\hyperref[prop:quantum-gauge-group-maximal-torus]{the maximal torus}), so the lemma covers every twist. Over a field, it follows that a twisted derivation that does not vanish on $\beta$ or $\gamma$ has twist $u = q^{-1}$, the point whose two-sided action is the Haar modular automorphism.
+A left-invariant vector field of a covariant differential calculus on $A$ has the form $(\mathrm{id} \otimes \varphi)\Delta$ for a functional $\varphi$ with this twisted Leibniz rule, and the twist must be a character. When $q^2 - 1$ is a unit every character is some $\chi_u$ (\hyperref[prop:quantum-gauge-group-maximal-torus]{the maximal torus}), so the lemma covers every twist. If $R$ is an integral domain, it follows that a twisted derivation that does not vanish on $\beta$ or $\gamma$ has twist $u = q^{-1}$, the point whose two-sided action is the Haar modular automorphism.
 \end{lemma}
 
 \begin{proof}[{Proof: Relations of a twisted derivation of O\_q(SU(2))}]
@@ -15937,20 +15937,20 @@ Each relation comes from applying $\varphi$ to one defining relation of $A$ and 
 
 \emph{The off-diagonal generators.} Apply $\varphi$ to $\alpha\beta = q\beta\alpha$. The left side is $\varphi(\alpha)\chi_u(\beta) +\allowbreak{} \varepsilon(\alpha)\varphi(\beta) =\allowbreak{} \varphi(\beta)$. The right side is $q(\varphi(\beta)\chi_u(\alpha) +\allowbreak{} \varepsilon(\beta)\varphi(\alpha)) =\allowbreak{} qu\,\varphi(\beta)$. So $(1 - qu)\varphi(\beta) = 0$. The relation $\alpha\gamma = q\gamma\alpha$ gives $(1 - qu)\varphi(\gamma) = 0$ in the same way.
 
-The asymmetry between the two sides of the rule is what makes the twist visible. On the left, $\alpha$ meets the counit and contributes $1$. On the right, it meets $\chi_u$ and contributes $u$. Over a field, the relation then forces $qu = 1$ unless $\varphi$ kills $\beta$.
+The asymmetry between the two sides of the rule is what makes the twist visible. On the left, $\alpha$ meets the counit and contributes $1$. On the right, it meets $\chi_u$ and contributes $u$. In an integral domain, the relation then forces $qu = 1$ unless $\varphi$ kills $\beta$.
 \end{proof}
 
 \begin{proposition}[{The Cartan functional of O\_q(SU(2)) is unique up to scale}]
   \label{prop:oq-su2-cartan-functional-unique}
   \blockannot[compiled]{prop:oq-su2-cartan-functional-unique}{QOU.AlgebraicSubstrate.OqSU2.twistedDerivation_cartan_unique}{quantum-observable-universe/quantum-observable-universes/oq-su2-cartan-functional-unique.md}
   \uses{def:quantum-gauge-group, prop:quantum-gauge-group-maximal-torus}
-\emph{Let $K$ be a field, $q, u \in K^\times$ with $u \neq q^{-1}$ and $u \neq 1$, and let $\varphi \colon \mathcal{O}_q(\mathrm{SU}(2)) \to\allowbreak{} K$ be a $K$-linear map with the twisted Leibniz rule $\varphi(xy) =\allowbreak{} \varphi(x)\chi_u(y) +\allowbreak{} \varepsilon(x)\varphi(y)$ of \hyperref[lem:oq-su2-twisted-derivation-relations]{the twisted-derivation relations}. Then}
+\emph{Let $K$ be a commutative ring and let $q, u \in K^\times$ be such that $1 - qu$ is not a zero divisor and $1 - u$ is a unit; if $K$ is a field, this means $u \neq q^{-1}$ and $u \neq 1$. Let $\varphi \colon \mathcal{O}_q(\mathrm{SU}(2)) \to\allowbreak{} K$ be a $K$-linear map with the twisted Leibniz rule $\varphi(xy) =\allowbreak{} \varphi(x)\chi_u(y) +\allowbreak{} \varepsilon(x)\varphi(y)$ of \hyperref[lem:oq-su2-twisted-derivation-relations]{the twisted-derivation relations}. Then}
 
 \[
   \varphi = \frac{\varphi(\alpha)}{1 - u}\,(\varepsilon - \chi_u).
 \]
 
-The functional $\varepsilon - \chi_u$ always satisfies the twisted Leibniz rule, since $\varepsilon(xy) -\allowbreak{} \chi_u(xy) =\allowbreak{} (\varepsilon(x) -\allowbreak{} \chi_u(x))\chi_u(y) +\allowbreak{} \varepsilon(x)(\varepsilon(y) -\allowbreak{} \chi_u(y))$. The proposition says that for $u \neq q^{-1}, 1$ it is the only one, up to a scalar. So when its twist avoids $q^{-1}$ and $1$, the Cartan field of a covariant calculus on the \hyperref[def:quantum-gauge-group]{quantum gauge group} is $(\varepsilon - \chi_u)/c$, and only the twist $u$ and the scale $c$ are left to choose. At the pivotal twist $u = q^{-1}$ uniqueness fails: there a twisted derivation is determined by its three values on $\alpha$, $\beta$, $\gamma$.
+The functional $\varepsilon - \chi_u$ always satisfies the twisted Leibniz rule, since $\varepsilon(xy) -\allowbreak{} \chi_u(xy) =\allowbreak{} (\varepsilon(x) -\allowbreak{} \chi_u(x))\chi_u(y) +\allowbreak{} \varepsilon(x)(\varepsilon(y) -\allowbreak{} \chi_u(y))$. The proposition says that under its two conditions on $u$ it is the only one, up to a scalar. So when its twist avoids $q^{-1}$ and $1$, the Cartan field of a covariant calculus on the \hyperref[def:quantum-gauge-group]{quantum gauge group} is $(\varepsilon - \chi_u)/c$, and only the twist $u$ and the scale $c$ are left to choose. At the pivotal twist $u = q^{-1}$ uniqueness fails: there a twisted derivation is determined by its three values on $\alpha$, $\beta$, $\gamma$.
 \end{proposition}
 
 \begin{proof}[{Proof: The Cartan functional of O\_q(SU(2)) is unique up to scale}]
@@ -15959,7 +15959,7 @@ The functional $\varepsilon - \chi_u$ always satisfies the twisted Leibniz rule,
   \uses{prop:oq-su2-cartan-functional-unique}
 Two steps: the relations pin down $\varphi$ on the generators, and a twisted derivation is determined by its values on the generators.
 
-\emph{Values on generators.} By \hyperref[lem:oq-su2-twisted-derivation-relations]{the twisted-derivation relations}, $(1 - qu)\varphi(\beta) = 0$. Since $u \neq q^{-1}$, the factor $1 - qu$ is non-zero in the field $K$, so $\varphi(\beta) = 0$, and likewise $\varphi(\gamma) = 0$. Also $\varphi(\delta) =\allowbreak{} -u^{-1}\varphi(\alpha)$. Now put $c = \varphi(\alpha)/(1 - u)$, which makes sense because $u \neq 1$, and $\psi = c(\varepsilon - \chi_u)$. Then
+\emph{Values on generators.} By \hyperref[lem:oq-su2-twisted-derivation-relations]{the twisted-derivation relations}, $(1 - qu)\varphi(\beta) = 0$. The factor $1 - qu$ is not a zero divisor, so $\varphi(\beta) = 0$, and likewise $\varphi(\gamma) = 0$. Also $\varphi(\delta) =\allowbreak{} -u^{-1}\varphi(\alpha)$. Now put $c = \varphi(\alpha)/(1 - u)$, which makes sense because $1 - u$ is a unit, and $\psi = c(\varepsilon - \chi_u)$. Then
 
 \begin{itemize}
   \item $\psi(\alpha) =\allowbreak{} c(1 -\allowbreak{} u) =\allowbreak{} \varphi(\alpha)$;
@@ -15976,16 +15976,16 @@ So $\varphi$ and $\psi$ agree on all four generators.
   \label{prop:oq-su2-points-jump-at-one}
   \blockannot[compiled]{prop:oq-su2-points-jump-at-one}{QOU.AlgebraicSubstrate.OqSU2.points_jump_at_one}{quantum-observable-universe/quantum-observable-universes/oq-su2-points-jump-at-one.md}
   \uses{def:quantum-gauge-group, prop:quantum-gauge-group-maximal-torus}
-\emph{Let $K$ be a field. If $q \in K^\times$ and $q \neq \pm 1$, then every $K$-algebra character $\chi$ of $\mathcal{O}_q(\mathrm{SU}(2))$ has $\chi(\beta) = 0$. For $q = 1$ there is a character with $\chi(\beta) \neq 0$.}
+\emph{Let $K$ be a commutative ring with $1 \neq 0$. If $q \in K^\times$ and $q^2 - 1$ is a unit, which means, if $K$ is a field, $q \neq \pm 1$, then every $K$-algebra character $\chi$ of $\mathcal{O}_q(\mathrm{SU}(2))$ has $\chi(\beta) = 0$. For $q = 1$ there is a character with $\chi(\beta) \neq 0$.}
 
-Under the Tannaka–Krein dictionary the characters are the $K$-points of the tensor-automorphism group of the fibre functor. For $q \neq \pm 1$ the characters form the diagonal torus (\hyperref[prop:quantum-gauge-group-maximal-torus]{the maximal torus}); at $q = 1$ the algebra is commutative and has the unipotent point $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (1, 1, 0, 1)$ of $\mathrm{SL}_2$. Writing $q = 1 + \epsilon$, the torus persists for every $\epsilon \neq 0, -2$, however small. Over a non-archimedean field, such as a field of hyperreals or $\mathbb{R}((t))$, this includes infinitesimal $\epsilon$. So no standard part of the points of the \hyperref[def:quantum-gauge-group]{quantum gauge group} at $q = 1 + \epsilon$ recovers the unipotent point. This suggests that the classical limit passes through the Hopf algebra rather than through its points.
+Under the Tannaka–Krein dictionary the characters are the $K$-points of the tensor-automorphism group of the fibre functor. If $K$ is a field and $q \neq \pm 1$, the characters form the diagonal torus (\hyperref[prop:quantum-gauge-group-maximal-torus]{the maximal torus}); at $q = 1$ the algebra is commutative and has the unipotent point $(\alpha, \beta, \gamma, \delta) \mapsto\allowbreak{} (1, 1, 0, 1)$ of $\mathrm{SL}_2$. Writing $q = 1 + \epsilon$, the torus persists for every $\epsilon \neq 0, -2$, however small. Over a non-archimedean field, such as a field of hyperreals or $\mathbb{R}((t))$, this includes infinitesimal $\epsilon$. So no standard part of the points of the \hyperref[def:quantum-gauge-group]{quantum gauge group} at $q = 1 + \epsilon$ recovers the unipotent point. This suggests that the classical limit passes through the Hopf algebra rather than through its points.
 \end{proposition}
 
 \begin{proof}[{Proof: The points of the quantum gauge group jump at q = 1}]
   \label{prf:oq-su2-points-jump-at-one}
   \blockannot[drafted]{prf:oq-su2-points-jump-at-one}{}{quantum-observable-universe/quantum-observable-universes/oq-su2-points-jump-at-one-proof.md}
   \uses{prop:oq-su2-points-jump-at-one}
-\emph{For $q \neq \pm 1$.} In a field, $q^2 - 1 = (q - 1)(q + 1)$ is a product of two non-zero elements, hence a unit, and so is $q - 1$. Let $\chi$ be a character and write $a, b, c, d$ for its values on $\alpha, \beta, \gamma, \delta$. Since $K$ is commutative, the relations of $\mathcal{O}_q(\mathrm{SU}(2))$ become scalar equations.
+\emph{For $q^2 - 1$ a unit.} Since $q^2 - 1 = (q - 1)(q + 1)$, also $q - 1$ is a unit. Let $\chi$ be a character and write $a, b, c, d$ for its values on $\alpha, \beta, \gamma, \delta$. Since $K$ is commutative, the relations of $\mathcal{O}_q(\mathrm{SU}(2))$ become scalar equations.
 
 \begin{itemize}
   \item The two determinant relations give $ad - qbc = 1 = ad - q^{-1}bc$. Subtracting, $(q - q^{-1})bc = 0$. Multiplying by $q$ gives $(q^2 - 1)bc = 0$, so $bc = 0$, and then $ad = 1$.
@@ -17035,7 +17035,7 @@ So a Frobenius–Hopf structure on $A$ is not inherited by the \refterm{categori
 
 \begin{proposition}[{A primitive element obstructs a bialgebra structure on the jet object}]
   \label{prop:jet-no-bialgebra-primitive}
-  \blockannot[compiled]{prop:jet-no-bialgebra-primitive}{QOU.LiftingDescent.jet_polynomial_no_bialgebra}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-primitive.md}
+  \blockannot[compiled]{prop:jet-no-bialgebra-primitive}{QOU.LiftingDescent.jet_polynomial_no_bialgebra_ring}{quantum-observable-universe/lifting-and-descent/jet-no-bialgebra-primitive.md}
   \uses{lem:jet-prolongation-categorical-jet, def:categorical-jet, prop:jet-prolongation}
 Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, $I =\allowbreak{} \ker(m \colon S \otimes_k S \to\allowbreak{} S)$, and $J^1(S) = (S \otimes_k S)/I^2$ the \hyperref[def:categorical-jet]{jet object}, with its two sections $\ell(a) = [a \otimes 1]$ and $\ell'(a) = [1 \otimes a]$. Call $y$ \emph{primitive} for a linear map $\Delta$ if $\Delta y =\allowbreak{} y \otimes 1 +\allowbreak{} 1 \otimes y$.
 
@@ -17043,10 +17043,10 @@ Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, $I =\allowbreak{} 
   \item Let $B$ be a $k$-algebra that is projective as a $k$-module, where $k$ is reduced and $2$ is not a zero divisor in $k$. Let $\Delta \colon B \to B \otimes_k B$ be $k$-linear and $y \in B$ primitive with $\Delta(y^2) = \Delta(y)^2$ and $y^2 = 0$. Then $y = 0$.
   \item Let $k$ be reduced with $2$ not a zero divisor, and let $J^1(S)$ be projective over $k$. Let $\Delta$ be a $k$-linear, multiplicative map $J^1(S) \to J^1(S) \otimes_k J^1(S)$ and $\Delta_S \colon S \to S \otimes_k S$ a $k$-linear map such that both sections intertwine them: $\Delta \circ \ell =\allowbreak{} (\ell \otimes \ell) \circ \Delta_S$ and $\Delta \circ \ell' =\allowbreak{} (\ell' \otimes \ell') \circ \Delta_S$. Then $x \otimes 1 - 1 \otimes x \in I^2$ for every $x \in S$ that is primitive for $\Delta_S$.
   \item If $k$ is nontrivial, then $X \otimes 1 -\allowbreak{} 1 \otimes X \notin I^2$ in $k[X] \otimes_k k[X]$.
-  \item Hence, over a field $k$ of characteristic zero, no $k$-linear multiplicative $\Delta$ on $J^1(k[X])$ is intertwined by both sections with a linear $\Delta_S$ for which $X$ is primitive.
+  \item If $2 \ne 0$ in $k$, no $k$-linear multiplicative $\Delta$ on $J^1(k[X])$ is intertwined by both sections with a linear $\Delta_S$ for which $X$ is primitive.
 \end{enumerate}
 
-So, over a field of characteristic zero, the commutative jet object of the additive group carries no bialgebra structure compatible with both ways of including the base (\hyperref[prop:jet-no-bialgebra-group-like]{the group-like obstruction} extends this to rings). Since only the multiplicativity of $\Delta$ is used, even a structure without coassociativity, counit or antipode is excluded; this is why the \hyperref[prop:jet-prolongation]{prolongation} puts the Hopf structure on the tangent algebra and not on $J^1$.
+So, over every commutative ring with $2 \ne 0$, the commutative jet object of the additive group carries no bialgebra structure compatible with both ways of including the base (\hyperref[prop:jet-no-bialgebra-group-like]{the group-like obstruction} does the same for the multiplicative group). Since only the multiplicativity of $\Delta$ is used, even a structure without coassociativity, counit or antipode is excluded; this is why the \hyperref[prop:jet-prolongation]{prolongation} puts the Hopf structure on the tangent algebra and not on $J^1$.
 \end{proposition}
 
 \begin{proof}[{Proof: a primitive element obstructs a bialgebra structure on the jet object}]
@@ -17075,7 +17075,7 @@ so $e$ is primitive. The element $x \otimes 1 - 1 \otimes x$ lies in $I$, becaus
 \]
 and $I^2$ is spanned by such products. For $S = k[X]$ and $D = d/dX$, $f_D(X \otimes 1 -\allowbreak{} 1 \otimes X) =\allowbreak{} X \cdot 0 -\allowbreak{} 1 \cdot 1 =\allowbreak{} -1$, which is nonzero because $k$ is nontrivial, so the element is not in $I^2$.
 
-\emph{Part 4.} A field of characteristic zero is reduced, $2$ is a non-zero-divisor in it, and every vector space is projective. If such a $\Delta$ existed, part 2 with $x = X$ would put $X \otimes 1 - 1 \otimes X$ in $I^2$, contradicting part 3.
+\emph{Part 4.} Suppose such a $\Delta$ exists and put $e = [X \otimes 1 - 1 \otimes X]$. As in part 2, $e$ is primitive for $\Delta$ and $e^2 = 0$, so as in part 1, $2\,(e \otimes e) = 0$. By part 3, $f_D$ with $D = d/dX$ defines a $k$-linear map on $J^1(k[X])$. Let $\psi$ be this map followed by the constant coefficient $k[X] \to k$; then $\psi(e) = -1$. Applying $\psi \otimes \psi$ to $2\,(e \otimes e) = 0$ gives $2 = 0$ in $k$. Here $k$ need not be reduced, and $2$ may be a zero divisor, because $\psi(e)$ is a unit.
 \end{proof}
 
 \begin{proposition}[{Group-like and primitive elements obstruct a bialgebra on the jet object over any ring with 2 ≠ 0}]
@@ -17091,7 +17091,7 @@ Let $k$ be a commutative ring, $S$ a commutative $k$-algebra, and $J^1(S)$, $\el
   \item \emph{Integrals.} The coefficient of $t^0$ is a $k$-linear form $\int$ on $k[t, t^{-1}]$ with $\int 1 = 1$ and $(\mathrm{id} \otimes \int)\Delta(a) =\allowbreak{} (\int \otimes \mathrm{id})\Delta(a) =\allowbreak{} (\int a)\,1$ for every $a$. In contrast, let $S$ be any $k$-algebra with a $k$-linear $\Delta_S$ and a primitive $x$ such that $r x = 0$ implies $r = 0$ for $r \in k$. Then every $k$-linear $\varphi \colon S \to k$ with $(\mathrm{id} \otimes \varphi)\Delta_S(a) =\allowbreak{} \varphi(a)\,1$ for all $a$ has $\varphi(1) = 0$.
 \end{enumerate}
 
-Part 3 extends part 4 of \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction} from fields of characteristic zero to every ring with $2 \neq 0$, and adds the multiplicative group. Part 4 records the difference between the two base Hopf algebras: the multiplicative group has a normalised invariant integral, while on the additive group (with $k$ nontrivial, where $r X = 0$ forces $r = 0$) every right-invariant form vanishes at $1$.
+Part 3 contains part 4 of \hyperref[prop:jet-no-bialgebra-primitive]{the primitive obstruction} and adds the multiplicative group. Part 4 records the difference between the two base Hopf algebras: the multiplicative group has a normalised invariant integral, while on the additive group (with $k$ nontrivial, where $r X = 0$ forces $r = 0$) every right-invariant form vanishes at $1$.
 \end{proposition}
 
 \begin{proof}[{Proof: group-like and primitive elements obstruct a bialgebra on the jet object}]
@@ -17524,7 +17524,7 @@ where $w_{<k}$ is the prefix of length $k$ and $w_{\ge k}$ the rest. For $x \col
 \begin{enumerate}
   \item $\langle P_x, u \mathbin{\sqcup\!\sqcup} v \rangle =\allowbreak{} \binom{\vert u\vert +\vert v\vert }{\vert u\vert }\,P_x(u)\,P_x(v)$.
   \item If $S$ and $T$ are shuffle group-like, so is $S \star T$.
-  \item Over a field of characteristic $0$, the signature $S_x(w) = P_x(w)/\vert w\vert !$ of the linear segment with increment $x$ is shuffle group-like. By part 3, so is the signature of every piecewise linear path, the Chen product of the signatures of its segments.
+  \item If $R$ is a $\mathbb{Q}$-algebra, the signature $S_x(w) = P_x(w)/\vert w\vert !$ of the linear segment with increment $x$ is shuffle group-like. By part 3, so is the signature of every piecewise linear path, the Chen product of the signatures of its segments.
 \end{enumerate}
 
 Part 1 says that deconcatenation and shuffle make the words a bialgebra. Part 4 needs division by $\vert w\vert !$; the \hyperref[prop:chen-signature-divided-powers]{divided-power form} removes it.
@@ -17545,7 +17545,7 @@ Part 1 says that deconcatenation and shuffle make the words a bialgebra. Part 4 
 \]
 where the last step regroups the commuting factors.
 
-\emph{Part 4.} $S_x(\varnothing) = 1$. Every shuffle of $u$ and $v$ has length $m + n$, where $m = \vert u\vert $ and $n = \vert v\vert $. So by part 2,
+\emph{Part 4.} In a $\mathbb{Q}$-algebra every $n!$ is a unit. $S_x(\varnothing) = 1$. Every shuffle of $u$ and $v$ has length $m + n$, where $m = \vert u\vert $ and $n = \vert v\vert $. So by part 2,
 
 \[
   \langle S_x, u \mathbin{\sqcup\!\sqcup} v \rangle = \frac{1}{(m+n)!}\binom{m+n}{m}P_x(u)P_x(v) = \frac{P_x(u)}{m!}\cdot\frac{P_x(v)}{n!} = S_x(u)\,S_x(v).
@@ -43416,7 +43416,7 @@ The constraint $\delta_q v = 0$ ($v \in \ker(\delta_q\vert _{\Omega^1})$) stands
   \label{prop:euclidean-cole-hopf-viscosity}
   \blockannot[compiled]{prop:euclidean-cole-hopf-viscosity}{QOU.FluidDynamics.EuclideanColeHopf.burgers_of_euclidean_madelung}{quantum-observable-universe/mechanics-of-the-aether/euclidean-cole-hopf-viscosity.md}
   \uses{rem:madelung-fluid, rem:q-navier-stokes-viscosity}
-\emph{Let $K$ be a field with $2 \neq 0$ and $\mu \in K$. Let $\rho$ and $u$ have formal derivatives $\rho_x, \rho_{xx}, \rho_{xxx}, u_x, u_{xx}$ at a point with $\rho \ne 0$, let their time derivatives be given by}
+\emph{Let $K$ be a commutative ring in which $2$ is a unit, and $\mu \in K$. Let $\rho$ and $u$ have formal derivatives $\rho_x, \rho_{xx}, \rho_{xxx}, u_x, u_{xx}$ at a point where $\rho$ is a unit, let their time derivatives be given by}
 
 \[
   \rho_t = -(\rho u)_x, \qquad u_t + u\,u_x = -2\mu^2\,\partial_x\!\left(\frac{(\sqrt\rho)_{xx}}{\sqrt\rho}\right),
@@ -43462,7 +43462,7 @@ For the density, $\rho w = \rho u - \mu\rho_x$, so $\rho_t + (\rho w)_x = -\mu\r
 
 \emph{(c) (Backward differences.) In a commutative ring, for every $h$ and $n \ge 0$ there is an $r$ with $\sum_{k<n}(1-\allowbreak{}h)^k =\allowbreak{} n -\allowbreak{} \binom n2h +\allowbreak{} h^2r$.}
 
-\emph{(d) (Nelson's constant.) Let $K$ be a field with $2 \ne 0$, $\hbar_q \ne 0$, and $c, \kappa, \hbar, m, D \in K$ with $c, m \ne 0$, $\kappa = \tfrac12\hbar_q$, $\hbar = c\,\hbar_q$, $2\kappa m = \hbar^2$ and $2mD = \hbar$. Then $D = 1/(2c)$. So $D = \tfrac12\hbar_q$ exactly when $c\,\hbar_q = 1$, and $D = \tfrac12$ when $c = 1$.}
+\emph{(d) (Nelson's constant.) Let $K$ be a commutative ring, $q \in K^\times$, and $c, \kappa, \hbar, m, D \in K$ with $2\kappa = \hbar_q$, $\hbar = c\,\hbar_q$, $2\kappa m = \hbar^2$ and $2mD = \hbar$, where $2$, $m$ and $\hbar_q$ are not zero divisors. Then $2cD = 1$, so $2$ and $c$ are units and $D = 1/(2c)$. So $D = \tfrac12\hbar_q$ exactly when $c\,\hbar_q = 1$, and $D = \tfrac12$ when $c = 1$.}
 
 \emph{(e) (The other half.) For $q > 1$ in an ordered field, $\dfrac{\hbar_q}{1+q^2} -\allowbreak{} \dfrac{\hbar_q}2 =\allowbreak{} -\dfrac{(q-1)^2(q+1)}{2q(1+q^2)} \ne 0$.}
 
@@ -43483,7 +43483,7 @@ So none of these conditions derives the factor by itself. This does not show tha
 
 \emph{(c)} $(1-h)^k = 1 - kh + h^2r_k$ by induction on $k$. Sum over $k < n$ and use $\sum_{k<n}k = \binom n2$.
 
-\emph{(d)} From $2mD = \hbar$ and $2m\kappa = \hbar^2$ one gets $2m\,\hbar D = 2m\kappa$, so $\hbar D = \kappa$, that is $c\,\hbar_qD = \tfrac12\hbar_q$. Cancel $\hbar_q$.
+\emph{(d)} From $2mD = \hbar$ and $2m\kappa = \hbar^2$ one gets $2m\,\hbar D = 2m\kappa$, so $\hbar D = \kappa$ after cancelling $2m$, that is $2c\,\hbar_qD = 2\kappa = \hbar_q$. Cancel $\hbar_q$. Since $2c$ is a unit, $D = \tfrac12\hbar_q$ means $1 = 2cD = c\,\hbar_q$.
 
 \emph{(e)} $\dfrac1{1+q^2} -\allowbreak{} \dfrac12 =\allowbreak{} \dfrac{1-q^2}{2(1+q^2)}$. Multiply by $\hbar_q = (q-1)/q$. $\square$
 \end{proof}
@@ -43492,7 +43492,7 @@ So none of these conditions derives the factor by itself. This does not show tha
   \label{prop:hecke-crossing-stochastic-tick}
   \blockannot[compiled]{prop:hecke-crossing-stochastic-tick}{QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic}{quantum-observable-universe/mechanics-of-the-aether/hecke-crossing-stochastic-tick.md}
   \uses{rem:glossary-hecke-algebra}
-\emph{Let $K$ be a field and $q \in K^\times$. On two neighbouring sites, each empty or holding one particle, let $T$ fix the states with $0$ or $2$ particles, move a particle on the left site to the right with weight $1$, and move a particle on the right site to the left with weight $q^{-2}$, leaving it with weight $1 - q^{-2}$. In the order (left occupied, right occupied) and with columns as initial states,}
+\emph{Let $K$ be a commutative ring and $q \in K^\times$. On two neighbouring sites, each empty or holding one particle, let $T$ fix the states with $0$ or $2$ particles, move a particle on the left site to the right with weight $1$, and move a particle on the right site to the left with weight $q^{-2}$, leaving it with weight $1 - q^{-2}$. In the order (left occupied, right occupied) and with columns as initial states,}
 
 \[
   T = \begin{pmatrix} 0 & q^{-2} \\ 1 & 1 - q^{-2} \end{pmatrix} .
@@ -43510,7 +43510,7 @@ So none of these conditions derives the factor by itself. This does not show tha
 
 \emph{For $s = 1$ and $s = 2$ the map that sends a state $a$ to $1$ if $a \ge s$ and to $0$ otherwise carries $T_3$ to $T$.}
 
-\emph{(d) If $q \neq 1$ is a positive element of an ordered field, then $\dfrac1{1+q^{-2}} -\allowbreak{} \dfrac12 =\allowbreak{} \dfrac{q^2-1}{2(q^2+1)}$ differs from $\dfrac{q-1}{2q}$; the difference is $\dfrac{(q-1)^2}{2q\,(q^2+1)}$.}
+\emph{(d) If $2$ and $q^2+1$ are units in $K$, then $\dfrac1{1+q^{-2}} -\allowbreak{} \dfrac12 =\allowbreak{} \dfrac{q^2-1}{2(q^2+1)}$, and this minus $\dfrac{q-1}{2q}$ is $\dfrac{(q-1)^2}{2q\,(q^2+1)}$. So the two agree only if $(q-1)^2 = 0$, and they differ for every positive $q \neq 1$ in an ordered field.}
 
 For $q \ge 1$ in an ordered field the entries of $T$ are nonnegative, so $T$ is a stochastic matrix, and one crossing of the \refterm{hecke-algebra}{Hecke algebra} is $q$ times one step of an asymmetric exclusion process. Its determinant is negative, while $\det\exp(tG) =\allowbreak{} \exp(t\operatorname{tr}G)$ is positive. So over the real numbers $T$ is not the time-$t$ map of a continuous-time process with constant rates: the step is discrete.
 
@@ -43535,7 +43535,7 @@ and both triple products are computed directly. With two particles use the site 
 
 \emph{(c)} $T_3$ fixes the states $(a,a)$, and on each pair $\{(a,b),(b,a)\}$ with $a > b$ it is the matrix $T$, so (a) applies. On such a pair $PT_3P$ is $T$ with the two states exchanged, and $T + PTP$ has diagonal entries $1 - q^{-2}$ and off-diagonal entries $1 + q^{-2}$. On $(a,a)$ both sides are $2$. For the threshold maps: if both states lie on the same side of $s$, exchanging them does nothing after the map, and the weights of moving and staying add to $1$. If they lie on different sides, the larger one is the particle.
 
-\emph{(d)} $\dfrac{q^2-1}{2(q^2+1)} -\allowbreak{} \dfrac{q-1}{2q} =\allowbreak{} \dfrac{(q-1)\bigl(q(q+1) - (q^2+1)\bigr)}{2q(q^2+1)} =\allowbreak{} \dfrac{(q-1)^2}{2q(q^2+1)}$. $\square$
+\emph{(d)} $\dfrac{q^2-1}{2(q^2+1)} -\allowbreak{} \dfrac{q-1}{2q} =\allowbreak{} \dfrac{(q-1)\bigl(q(q+1) - (q^2+1)\bigr)}{2q(q^2+1)} =\allowbreak{} \dfrac{(q-1)^2}{2q(q^2+1)}$. A unit times $(q-1)^2$ is $0$ only if $(q-1)^2$ is, and in an ordered field $2$ and $q^2+1$ are positive, hence units. $\square$
 \end{proof}
 
 \begin{proposition}[{Two carriers of the crossing that cannot be made stochastic}]
@@ -43641,7 +43641,7 @@ For a non-abelian $G$ the ordered product is the discrete form of a path-ordered
   \label{prop:harmonic-modes-flat-twist}
   \blockannot[compiled]{prop:harmonic-modes-flat-twist}{QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos}{quantum-observable-universe/mechanics-of-the-aether/harmonic-modes-flat-twist.md}
   \uses{prop:discrete-energy-circulation, def:brings-surface}
-\emph{Let $K$ be a field and $C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2$ linear maps of finite-dimensional spaces. Then}
+\emph{Let $K$ be an integral domain and $C^0 \xrightarrow{d_0} C^1 \xrightarrow{d_1} C^2$ linear maps of finitely generated $K$-modules, and write $\dim$ for the rank of a module, the dimension after extension to the field of fractions. Then}
 
 \[
   \dim\ker d_1 - \dim\operatorname{im}d_0 \;\ge\; \dim C^1 - \dim C^0 - \dim C^2 .
@@ -43658,7 +43658,7 @@ A connection with curvature does not satisfy $d_1d_0 = 0$, and nothing is said a
   \label{prf:harmonic-modes-flat-twist}
   \blockannot[compiled]{prf:harmonic-modes-flat-twist}{QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos}{quantum-observable-universe/mechanics-of-the-aether/harmonic-modes-flat-twist-proof.md}
   \uses{prop:harmonic-modes-flat-twist}
-By rank and nullity $\dim\ker d_1 =\allowbreak{} \dim C^1 -\allowbreak{} \dim\operatorname{im}d_1 \ge\allowbreak{} \dim C^1 -\allowbreak{} \dim C^2$, and $\dim\operatorname{im}d_0 \le\allowbreak{} \dim C^0$. Subtract. In the second case the bound is $60r - 30r - 24r = 6r$. $\square$
+Extension to the field of fractions is exact, so ranks add up along $0 \to\allowbreak{} \ker d \to\allowbreak{} C \to\allowbreak{} \operatorname{im}d \to\allowbreak{} 0$ and a submodule has at most the rank of the module. By rank and nullity $\dim\ker d_1 =\allowbreak{} \dim C^1 -\allowbreak{} \dim\operatorname{im}d_1 \ge\allowbreak{} \dim C^1 -\allowbreak{} \dim C^2$, and $\dim\operatorname{im}d_0 \le\allowbreak{} \dim C^0$. Subtract. In the second case the bound is $60r - 30r - 24r = 6r$. $\square$
 \end{proof}
 
 \phantomsection\label{rem:braid-fluid}\begin{table}[htbp]
@@ -51199,10 +51199,37 @@ Equivalently, $T(2,n)$ is a knot if and only if $n$ is odd, and a two-component 
 The braid $\sigma_0^n \in B_2$ permutes its two strands by the transposition $(0\,1)^n$, and the components of its closure are the orbits of that permutation on the strands. For odd $n$, $(0\,1)^n = (0\,1)$ has a single orbit, so $T(2,n)$ is a knot. For even $n$, $(0\,1)^n$ is the identity, with two orbits, so $T(2,n)$ is a two-component link. In both cases the number of components is $\gcd(2,n)$. $\square$
 \end{proof}
 
+\begin{proposition}[{The torus weight of a closed braid}]
+  \label{prop:closure-winding-weight}
+  \blockannot[compiled]{prop:closure-winding-weight}{QOU.BraidsAndKnots.ClosureReebWeight.closure_winding_weight}{quantum-observable-universe/knots-particles-confinement/closure-winding-weight.md}
+  \uses{prop:fermion-boson-knot-link, def:weight-decomposition}
+Let $\beta$ be a braid on $m$ strands, orient each component of its closure, and give each strand the sign $\pm 1$ of its component. The \emph{total winding} of the closure around the braid axis is the sum $w$ of these signs. Let $\mathcal{A} =\allowbreak{} \bigoplus_{k \in \mathbb{Z}} \mathcal{A}_k$ be a ring graded by torus weight, and let $\alpha_{\neq 0}$ be the part of $\alpha$ of non-zero weight, as in the \refterm{weight-decomposition}{weight decomposition}.
+
+\begin{enumerate}
+  \item The winding $w$ has the parity of $m$. So for odd $m$ it is non-zero, for every braid and every orientation.
+  \item Attach to each strand an element of $\mathcal{A}$ whose weight is the sign of the strand, and let $\alpha$ be their product. If $\alpha \neq 0$, then $\alpha_{\neq 0} = 0$ if and only if $w = 0$.
+  \item For the closure $T(2,n)$ of $\sigma_0^n \in B_2$, an orientation with $w = 0$ exists if and only if $n$ is even, that is, if and only if $T(2,n)$ is a \hyperref[prop:fermion-boson-knot-link]{link and not a knot}. It is then one of the two antiparallel orientations.
+  \item Let $\pi$ be the permutation of the strands, and let $t_{ij} \in \mathcal{A}$ have weight $w_i - w_j$, as matrix coefficients have under the adjoint action of the torus. Then for every labelling $c$ of the strands the product of the $t_{c(k)\,c(\pi k)}$ over all strands $k$ has weight zero.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof of the torus weight of a closed braid}]
+  \label{prf:closure-winding-weight}
+  \blockannot[drafted]{prf:closure-winding-weight}{}{quantum-observable-universe/knots-particles-confinement/closure-winding-weight-proof.md}
+  \uses{prop:closure-winding-weight}
+\emph{Parity.} Each sign is odd, so a sum of $m$ of them has the parity of $m$. An odd number is not zero.
+
+\emph{The product.} Weights add under multiplication, so $\alpha$ is homogeneous of weight $w$. Its weight-zero part is $\alpha$ itself if $w = 0$, and $0$ otherwise. In the first case $\alpha_{\neq 0} = 0$, and in the second $\alpha_{\neq 0} = \alpha \neq 0$.
+
+\emph{Two strands.} The winding is the sum of two signs, and it vanishes exactly when they differ. If the closure has one component, both strands carry its sign, so they never differ. If it has two, the signs can be chosen independently, and two of the four choices differ. The closure of $\sigma_0^n$ has two components exactly when $n$ is even.
+
+\emph{The adjoint action.} The weight of the product is $\sum_k \bigl(w_{c(k)} -\allowbreak{} w_{c(\pi k)}\bigr)$. As $k$ runs over the strands so does $\pi k$, so the two sums are equal and the weight is zero. $\square$
+\end{proof}
+
 \begin{conjecture}[{Fermions are knots, bosons are links in the $T(2,n)$ family}]
   \label{conj:fermion-boson-weight}
   \blockannot[drafted]{conj:fermion-boson-weight}{}{quantum-observable-universe/knots-particles-confinement/fermion-boson-weight.md}
-  \uses{prop:fermion-boson-knot-link, def:fermion-boson-decomposition, def:weight-decomposition, def:categorical-reeb}
+  \uses{prop:fermion-boson-knot-link, prop:closure-winding-weight, def:fermion-boson-decomposition, def:weight-decomposition, def:categorical-reeb}
 The \refterm{fermion-boson-decomposition}{fermion--boson decomposition} coincides with the knot--link decomposition of the $T(2,n)$ torus family on \refterm{brings-surface}{Bring's surface} (\hyperref[prop:fermion-boson-knot-link]{component count}):
 
 \begin{itemize}
@@ -51214,11 +51241,11 @@ For even $n$ the two components of $T(2,n)$ are oriented antiparallel, so that t
 
 The conjecture concerns the two-strand torus family $T(2,n)$ only. In the primary model the \refterm{electron-knot}{electron} is the three-strand braid $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component positive Hopf link $T(2,2)$; its fermionic statistics are not decided by this component-parity rule and are pending (whereas the single-component trefoil alternative $T(2,3) = 3_1$ sits at odd $n = 3$). The resulting two-strand torus assignments cover $2 \le n \le 9$.
 
-\textbf{Supporting argument.} For odd $n$, $T(2,n)$ has one component, which winds around the Reeb direction with non-zero winding number. Since the \hyperref[def:categorical-reeb]{categorical Reeb generator} $\xi$ generates the action of the maximal torus $T$, a winding number around the Reeb direction is a torus weight, and in the \refterm{weight-decomposition}{weight decomposition} the projection $\mathrm{wt}_{\neq 0}$ would detect it, giving $\mathrm{wt}_{\neq 0}(\alpha) \neq 0$. For even $n$, each of the two components winds once around the meridian and $n/2$ times around the longitude; with the antiparallel orientation one winds $+1$ and the other $-1$ around the Reeb direction, and they are exchanged by the fiber adjoint involution. If the torus weight of a two-component configuration is the sum of the weights of its components, the weights cancel, the configuration is $T$-invariant and $\alpha_{\neq 0} = 0$.
+\textbf{What is proved.} Suppose that the torus weight of a configuration is the total winding of its strands. Then the rule holds: by the \hyperref[prop:closure-winding-weight]{torus weight of a closed braid}, a knot $T(2,n)$ has non-zero weight for either orientation, and a link has weight zero exactly for the antiparallel orientations. The same proposition gives every closed braid on an odd number of strands a non-zero weight. So the three-strand braid $\sigma_0\sigma_1\sigma_0$ is a fermion in this reading, although its closure is the link $T(2,2)$. The weight belongs to the braid and not to the link type.
 
-Read through spin--statistics, the rule becomes topological: a knot (one component) returns to its configuration only after a $4\pi$ rotation, its single strand winding through the Reeb flow with odd winding number, so the fiber adjoint involution has monodromy of order $2$ (half-integer spin); a link (two components) returns after a $2\pi$ rotation, its two strands exchanged by the fiber adjoint involution without changing the \refterm{link-type}{link type} (integer spin).
+\textbf{What is pending.} The identification of the torus weight with the winding is an assumption, and it depends on how a form is attached to the braid. The \hyperref[def:categorical-reeb]{categorical Reeb generator} acts by the adjoint coaction, and if the form is a trace of matrix coefficients around the closure, its weight is zero for every braid. In that reading every $T(2,n)$ is a boson and the rule fails for knots. What remains is to derive from the axioms a form whose weight is the winding, and the antiparallel orientation of links.
 
-\textbf{What is pending.} The non-vanishing of $\mathrm{wt}_{\neq 0}(\alpha)$ for odd $n$ is not derived from the winding; the cancellation for even $n$ rests on the antiparallel orientation and on the additivity of torus weights over components; and the spin statements are a reading of the topology, not a derivation.
+\textbf{Spin.} Finkelstein labels a knot with $N$ crossings by the representation of $\mathrm{SU}_q(2)$ of spin $N/2$ \cite{finkelstein2007}. A full turn then acts by the sign $(-1)^N$, which for $T(2,n)$ is $-1$ exactly when $n$ is odd, that is, for knots. This gives the same division of the family by spin instead of weight, and it too rests on the choice of label.
 \end{conjecture}
 
 \begin{proposition}[{Nuclear spin is integral for even $A$ and half-integral for odd $A$}]
@@ -54852,9 +54879,9 @@ same multiple of $4e - 3f$. Neither depends on $g$.}
   \item \emph{The two second differences of the decuplet are each $\tfrac12(4e + 9f + 6g)$, so they stay equal to each other.}
   \item \emph{These two constraints are independent: some coefficients give zero Gell-Mann–Okubo deviation and a nonzero
 decuplet deviation, and others give the reverse.}
-  \item \emph{Over a field of characteristic $0$, $g$ is absorbed exactly by the lower-order coefficients, on the octet and on the
+  \item \emph{If $2$ is a unit in the commutative ring of coefficients, $g$ is absorbed exactly by the lower-order coefficients, on the octet and on the
 decuplet.}
-  \item \emph{Over a field of characteristic $0$, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
+  \item \emph{If $2$ is a unit in the commutative ring of coefficients, any three meson-octet masses $(m_\pi, m_\eta, m_K)$ and any four baryon-octet masses
 $(m_N, m_\Lambda, m_\Sigma, m_\Xi)$ are attained. So each Gell-Mann–Okubo combination takes every value.}
 \end{enumerate}
 
@@ -54880,14 +54907,14 @@ Parts 1 and 2 are polynomial identities in the coefficients (\texttt{gmo\_\allow
 (\texttt{gmo\_\allowbreak{}blind\_\allowbreak{}to\_\allowbreak{}Yd}). Part 3 is two integer witnesses, $(e, f, g) = (3, 4, 0)$ and $(3, -4, 4)$
 (\texttt{gmo\_\allowbreak{}zero\_\allowbreak{}decuplet\_\allowbreak{}nonzero}, \texttt{decuplet\_\allowbreak{}zero\_\allowbreak{}gmo\_\allowbreak{}nonzero}). For part 4, $Y \cdot 4d = 2Y$ on every octet state, so
 $b \mapsto b + g/2$ removes $g$; on the decuplet $Y \cdot 4d = 8Y + 6Y^2$, so $b \mapsto b + 2g$, $e \mapsto e + 3g/2$
-removes it (\texttt{meson\_\allowbreak{}octet\_\allowbreak{}g\_\allowbreak{}absorbed}, \texttt{decuplet\_\allowbreak{}g\_\allowbreak{}absorbed}).
+removes it (\texttt{meson\_\allowbreak{}octet\_\allowbreak{}g\_\allowbreak{}absorbed\allowbreak{}R}, \texttt{decuplet\_\allowbreak{}g\_\allowbreak{}absorbed\allowbreak{}R}).
 
-For part 5 the coefficients are written explicitly. For targets $p, h, k$ take $b = c = g = 0$,
+For part 5 the coefficients are written explicitly; the only denominators are powers of $2$. For targets $p, h, k$ take $b = c = g = 0$,
 $a = h/16$, $f = (p - h)/64$ and $e = (k - h)/16 - (p - h)/256$; these reproduce the pion, eta and both kaons
-(\texttt{meson\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective}). The baryon octet has a fourth independent mass because $N$ and $\Xi$ are not
+(\texttt{meson\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective\allowbreak{}R}). The baryon octet has a fourth independent mass because $N$ and $\Xi$ are not
 charge-conjugate, and the odd coefficient $b$ supplies the matching fourth parameter
-(\texttt{baryon\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective}). Surjectivity of each combination follows (\texttt{gmo\_\allowbreak{}combination\_\allowbreak{}surjective},
-\texttt{gmo\_\allowbreak{}baryon\_\allowbreak{}surjective}).
+(\texttt{baryon\_\allowbreak{}octet\_\allowbreak{}second\_\allowbreak{}order\_\allowbreak{}surjective\allowbreak{}R}). Surjectivity of each combination follows (\texttt{gmo\_\allowbreak{}combination\_\allowbreak{}surjective\allowbreak{}R},
+\texttt{gmo\_\allowbreak{}baryon\_\allowbreak{}surjective\allowbreak{}R}).
 \end{proof}
 
 \begin{proposition}[{An ansatz that cannot be refuted predicts nothing}]
@@ -69425,19 +69452,19 @@ Let $A$ be a commutative ring, $u \in A$ a unit and $N \ge 1$. Put $n = N - 1$, 
 \]
 
 \begin{enumerate}
-  \item Let $K$ be a field and $w \in K$ with $w \ne 0$, $w^4 \ne 1$ and $w^{4N} \ne 1$. With $u = w$ as above and $[k]_v = (v^k - v^{-k})/(v - v^{-1})$, the Rosso–Jones sum
+  \item For $k \ge 0$ let $[k]_v = \sum_{i=0}^{k-1} v^{k-1-2i}$ be the balanced quantum integer, so that $(v - v^{-1})\,[k]_v = v^k - v^{-k}$. If $[N]_v$ is a unit in $A$, the Rosso–Jones sum
 \end{enumerate}
 
 \[
-  J_N(w) \;=\; \frac{w^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v}{[N]_v}
+  J_N(u) \;=\; \frac{u^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v}{[N]_v}
 \]
 satisfies
 
 \[
-  J_N(w) \;=\; \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m , \qquad q = w^4 .
+  J_N(u) \;=\; \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m .
 \]
 
-$J_N(w)$ is the twist-eigenvalue formula of Rosso and Jones \cite{rosso-jones1993} for the colour-$N$ Jones polynomial of the right-handed trefoil, the closure of $\sigma_1^3 \in B_2$ (three positive crossings), at $q = w^4$, normalised so that $J_1 = 1$. Part 2 therefore exhibits, in this normalisation, the cyclotomic coefficients $C_m = q^{-m(m+2)}$ of the trefoil, whose existence for every knot is Habiro's theorem \cite{habiro2008}. Replacing $q$ by $q^{-1}$ multiplies $(q^{1+N};q)_m(q^{1-N};q)_m$ by $q^{-m(m+1)}$, so these coefficients are the image of the coefficients $q^m$ of $K_{(1,1)}$ in Proposition \textbackslash\{\}ref\{prop\} and of $K_1$ in Theorem \textbackslash\{\}ref\{thm\}. That is as it should be: $K_1$ is the left-handed trefoil, the mirror image of the closure of $\sigma_1^3$, and mirroring a knot replaces $q$ by $q^{-1}$ in its coloured Jones polynomials. Part 1 has no hypothesis on $u$: it is part 2 with the denominator $(v - v^{-1})[N]_v = v^N - v^{-N}$ multiplied out, and it holds also when $q$ is a root of unity, where both sides are $0$ if $v^{2N} = 1$. Taking $C_m = q^{-m(m+2)}$ in the Habiro ring, Proposition \textbackslash\{\}ref\{prop\} identifies $\mathrm{ev}_\zeta(J_N(C))$ with the value at $\zeta$ of the single element $\sum_m q^{-m(m+2)}(q;q)_m^2$.
+$J_N(u)$ is the twist-eigenvalue formula of Rosso and Jones \cite{rosso-jones1993} for the colour-$N$ Jones polynomial of the right-handed trefoil, the closure of $\sigma_1^3 \in B_2$ (three positive crossings), at $q = u^4$, normalised so that $J_1 = 1$. Part 2 therefore exhibits, in this normalisation, the cyclotomic coefficients $C_m = q^{-m(m+2)}$ of the trefoil, whose existence for every knot is Habiro's theorem \cite{habiro2008}. Replacing $q$ by $q^{-1}$ multiplies $(q^{1+N};q)_m(q^{1-N};q)_m$ by $q^{-m(m+1)}$, so these coefficients are the image of the coefficients $q^m$ of $K_{(1,1)}$ in Proposition \textbackslash\{\}ref\{prop\} and of $K_1$ in Theorem \textbackslash\{\}ref\{thm\}. That is as it should be: $K_1$ is the left-handed trefoil, the mirror image of the closure of $\sigma_1^3$, and mirroring a knot replaces $q$ by $q^{-1}$ in its coloured Jones polynomials. If the ring is a field, $[N]_v$ is a unit when $u^4 \ne 1$ and $u^{4N} \ne 1$. Part 1 has no hypothesis on $u$: it is part 2 with the denominator $(v - v^{-1})[N]_v = v^N - v^{-N}$ multiplied out, and it holds also when $q$ is a root of unity, where both sides are $0$ if $v^{2N} = 1$. Taking $C_m = q^{-m(m+2)}$ in the Habiro ring, Proposition \textbackslash\{\}ref\{prop\} identifies $\mathrm{ev}_\zeta(J_N(C))$ with the value at $\zeta$ of the single element $\sum_m q^{-m(m+2)}(q;q)_m^2$.
 \end{proposition}
 
 \begin{proof}[{Proof: the Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum}]
@@ -69478,13 +69505,18 @@ Both sequences start at $1$: $J_1 = 1$ because $[1]_v = 1$ once $v - v^{-1} \ne 
 
 \emph{Step 5: every unit.} For a unit $u$ of a commutative ring $A$ there is a ring homomorphism $L \to A$ with $X \mapsto u$. By Step 3 it carries the identity of Step 4 to part 1 for $u$.
 
-\emph{Part 2.} Apply part 1 to $u = w$. The left side is $(v - v^{-1})$ times the numerator of $J_N(w)$, and the right side is $(v - v^{-1})[N]_v H_N$. The factor $v - v^{-1}$ is nonzero because $v^2 = w^4 \ne 1$, and $[N]_v$ is nonzero because $v^{2N} = w^{4N} \ne 1$. Cancelling the first and dividing by the second gives $J_N(w) = H_N$. Only these two denominators are ever divided by, which is why part 2 needs only $w^4 \ne 1$ and $w^{4N} \ne 1$, whereas Step 1 needed $w^4$ to be no root of unity at all.
+\emph{Part 2.} First take $u = X$ in $L$. By part 1 and $(v - v^{-1})[k]_v = v^k - v^{-k}$, both sides of
+
+\[
+  X^{-3n(n+2)} \sum_{j=0}^{n} T_j^{3}\,[2j+1]_v = [N]_v \sum_{m=0}^{N-1} q^{-m(m+2)}\,(q^{1+N};q)_m\,(q^{1-N};q)_m
+\]
+become equal after multiplication by $v - v^{-1} = X^2 - X^{-2}$. This element is not $0$, since $X^2$ and $X^{-2}$ are different monomials, and $L$ is a domain, so it can be cancelled and the identity holds in $L$. Its two sides are again built from $u$ and $u^{-1}$ by sums, products and integer constants, so as in Step 5 it holds for every unit $u$ of every commutative ring. If $[N]_v$ is a unit, dividing by it gives $J_N(u) =\allowbreak{} \sum_m q^{-m(m+2)}(q^{1+N};q)_m(q^{1-N};q)_m$. So $[N]_v$ is the only denominator, whereas Step 1 needed $w^4$ to be no root of unity at all.
 \end{proof}
 
 \begin{proposition}[{Masbaum's twist coefficients solve the node evaluation system, uniquely}]
   \label{prop:masbaum-twist-coefficients}
   \blockannot[compiled]{prop:masbaum-twist-coefficients}{QCalculus.MasbaumTwist.masbaum_theorem_3_2}{quantum-observable-universe/mass-habiro-plancherel/masbaum-twist-coefficients.md}
-Let $K$ be a field and $A \in K$ with $A \ne 0$ and $A^n \ne 1$ for every $n \ge 1$; for instance $K = \mathbb{Q}(A)$. Following \cite{masbaum2003}, §1–§2, put $a = A^2$, $\{n\} = a^n - a^{-n}$, $[n] = \{n\}/\{1\}$ and $[n]! = [1][2]\cdots[n]$, and
+Let $K$ be a commutative ring and $A \in K^\times$. Following \cite{masbaum2003}, §1–§2, put $a = A^2$ and $\{n\} = a^n - a^{-n}$, and suppose that $\{n\}$ is a unit for every $n \ge 1$. If $K$ is a field, this holds when $A$ is not a root of unity, for instance in $K = \mathbb{Q}(A)$. Put $[n] = \{n\}/\{1\}$ and $[n]! = [1][2]\cdots[n]$, and
 
 \[
   \mu_i = (-1)^i A^{i^2 + 2i}, \qquad \lambda_i = -a^{i+1} - a^{-i-1}, \qquad R_n(z) = \prod_{i=0}^{n-1} \bigl(z - \lambda_{2i}\bigr).
@@ -69515,9 +69547,9 @@ Since $R_n(\lambda_{2m}) = 0$ for $n > m$, the sums over $n \le m$ are the value
   \label{prf:masbaum-twist-coefficients}
   \blockannot[drafted]{prf:masbaum-twist-coefficients}{}{quantum-observable-universe/mass-habiro-plancherel/masbaum-twist-coefficients-proof.md}
   \uses{prop:masbaum-twist-coefficients}
-The system in part 1 is triangular: the $m$-th equation involves only $d_0, \ldots, d_m$, and $d_m$ enters with the factor $R_m(\lambda_{2m})$. Such a system is solved by Newton interpolation on the nodes $x_i = \lambda_{2i}$, and its solution is the sequence of divided differences of $k \mapsto \mu_{2k}^p$. The proof does this for arbitrary distinct nodes, and then computes the node products for Masbaum's nodes, which turns the divided differences into the formula for $c_{n,p}$. It does not use Masbaum's graphical calculus.
+The system in part 1 is triangular: the $m$-th equation involves only $d_0, \ldots, d_m$, and $d_m$ enters with the factor $R_m(\lambda_{2m})$. Such a system is solved by Newton interpolation on the nodes $x_i = \lambda_{2i}$, and its solution is the sequence of divided differences of $k \mapsto \mu_{2k}^p$. The proof does this for any nodes whose differences are units, and then computes the node products for Masbaum's nodes, which turns the divided differences into the formula for $c_{n,p}$. It does not use Masbaum's graphical calculus.
 
-\emph{Newton interpolation.} Let $x_0, x_1, \ldots$ be pairwise distinct elements of $K$, and put $P_n(z) = \prod_{i<n}(z - x_i)$, $Q_{n,k} =\allowbreak{} \prod_{j \le n,\, j \ne k}(x_k -\allowbreak{} x_j)$ and $L_{N,k}(z) =\allowbreak{} \prod_{j \le N,\, j \ne k}(z -\allowbreak{} x_j)$. The key identity is that, for $N \ge k$, the Newton basis telescopes to the Lagrange basis:
+\emph{Newton interpolation.} Let $x_0, x_1, \ldots$ be elements of $K$ such that $x_i - x_j$ is a unit for $i \ne j$, and put $P_n(z) = \prod_{i<n}(z - x_i)$, $Q_{n,k} =\allowbreak{} \prod_{j \le n,\, j \ne k}(x_k -\allowbreak{} x_j)$ and $L_{N,k}(z) =\allowbreak{} \prod_{j \le N,\, j \ne k}(z -\allowbreak{} x_j)$. The key identity is that, for $N \ge k$, the Newton basis telescopes to the Lagrange basis:
 
 \[
   \sum_{n=k}^{N} \frac{P_n(z)}{Q_{n,k}} = \frac{L_{N,k}(z)}{Q_{N,k}} .
@@ -69531,7 +69563,7 @@ For $N = k$ both sides are $P_k(z)/Q_{k,k}$, since $L_{k,k} = P_k$. Passing from
   = \frac{L_{N+1,k}(z)}{Q_{N+1,k}} .
 \]
 
-The divisions are allowed because the nodes are distinct. At $z = x_m$ with $k \le m$ the right side is $1$ if $k = m$ and $0$ otherwise, since $L_{m,k}$ contains the factor $x_m - x_m$ when $k \ne m$.
+The divisions are allowed because the node differences are units. At $z = x_m$ with $k \le m$ the right side is $1$ if $k = m$ and $0$ otherwise, since $L_{m,k}$ contains the factor $x_m - x_m$ when $k \ne m$.
 
 Now let $f_0, f_1, \ldots \in K$ and define the divided differences $\delta_n =\allowbreak{} \sum_{k \le n} f_k / Q_{n,k}$. Exchanging the order of summation,
 
@@ -69539,14 +69571,14 @@ Now let $f_0, f_1, \ldots \in K$ and define the divided differences $\delta_n =\
   \sum_{n=0}^{m} \delta_n P_n(x_m) = \sum_{k=0}^{m} f_k \sum_{n=k}^{m} \frac{P_n(x_m)}{Q_{n,k}} = f_m .
 \]
 
-Conversely, if $(d_n)$ satisfies $\sum_{n \le m} d_n P_n(x_m) = f_m$ for all $m$, then $d_n = \delta_n$, by strong induction on $n$: subtracting the two equations with index $m = n$, and using $d_j = \delta_j$ for $j < n$, leaves $(d_n - \delta_n) P_n(x_n) = 0$, and $P_n(x_n) =\allowbreak{} \prod_{i<n}(x_n -\allowbreak{} x_i) \ne 0$.
+Conversely, if $(d_n)$ satisfies $\sum_{n \le m} d_n P_n(x_m) = f_m$ for all $m$, then $d_n = \delta_n$, by strong induction on $n$: subtracting the two equations with index $m = n$, and using $d_j = \delta_j$ for $j < n$, leaves $(d_n - \delta_n) P_n(x_n) = 0$, and $P_n(x_n) = \prod_{i<n}(x_n - x_i)$ is a unit.
 
 \emph{Masbaum's nodes.} With $x_i =\allowbreak{} \lambda_{2i} =\allowbreak{} -(a^{2i+1} +\allowbreak{} a^{-2i-1})$, a direct expansion gives
 
 \[
   \lambda_{2(j+d)} - \lambda_{2j} = -\{d\}\,\{2j+d+1\},
 \]
-since $\{d\}\{2j+\allowbreak{}d+\allowbreak{}1\} =\allowbreak{} a^{2j+2d+1} -\allowbreak{} a^{-2j-1} -\allowbreak{} a^{2j+1} +\allowbreak{} a^{-2j-2d-1}$. Each $\{n\}$ with $n \ge 1$ is nonzero, because $\{n\} = 0$ would give $a^{2n} = A^{4n} = 1$. Hence the nodes are pairwise distinct, and Newton interpolation applies with $f_k = \mu_{2k}^p$: part 1 holds with $\delta_n$ in place of $c_{n,p}$, and part 2 says that every solution equals $\delta_n$. It remains to show $c_{n,p} = \delta_n$.
+since $\{d\}\{2j+\allowbreak{}d+\allowbreak{}1\} =\allowbreak{} a^{2j+2d+1} -\allowbreak{} a^{-2j-1} -\allowbreak{} a^{2j+1} +\allowbreak{} a^{-2j-2d-1}$. Each $\{n\}$ with $n \ge 1$ is a unit by hypothesis. (Over a field it is enough that $A$ is not a root of unity, because $\{n\} = 0$ would give $a^{2n} = A^{4n} = 1$.) Hence the node differences are units, and Newton interpolation applies with $f_k = \mu_{2k}^p$: part 1 holds with $\delta_n$ in place of $c_{n,p}$, and part 2 says that every solution equals $\delta_n$. It remains to show $c_{n,p} = \delta_n$.
 
 \emph{The node products.} Write $\{n\}! = \{1\}\cdots\{n\}$. For $k \le n$,
 
@@ -76547,7 +76579,7 @@ Then:
   \uses{thm:closed-braid-simplicial-volume, thm:cusped-ideal-simplicial-norm, prop:markov-theorem}
 Write $c \equiv c'$ if $c - c' \in R_3 + \partial C_4$. If $c \equiv c'$ over the integers, then the same representatives serve for both, so the norms agree. The first part of the proof therefore compares cycles, and only the last step uses hyperbolic geometry.
 
-\textbf{The base points.} For any points $p, r \in S$ in place of $x_1$ the cycle changes by an element of $R_3 + \partial C_4$. To see this, add a second point to the front of each simplex and take the boundary. When $r$ changes, the simplices that keep both moving points cancel in pairs at each crossing, up to translation by the inverse of the meridian $b$. When $p$ changes, the simplices that keep both fixed points do not depend on the region, so the four at each crossing cancel. In both cases there remain the simplices in which $a$ or $b$ is left out. Their sums telescope from crossing to crossing, and since $w$ is closed the two ends agree and cancel.
+\textbf{The base points.} If the two occurrences of $x_1$, in $p = x_1$ and in $r = g^{-1} \cdot x_1$, are replaced by any points $\xi, \eta \in S$, the cycle changes by an element of $R_3 + \partial C_4$. To see this, add a second point to the front of each simplex and take the boundary. When $\eta$ changes, the simplices that keep both moving points cancel in pairs at each crossing, up to translation by the inverse of the meridian $b$. When $\xi$ changes, the simplices that keep both fixed points do not depend on the region, so the four at each crossing cancel. In both cases there remain the simplices in which $a$ or $b$ is left out. Their sums telescope from crossing to crossing, and since $w$ is closed the two ends agree and cancel.
 
 \textbf{Step 1: the braid relations.} Two words are \emph{alike} if they change every colouring in the same way and their chains are equivalent, for every group and every colouring. This is compatible with putting words one after another. A letter followed by its inverse is like the empty word, and letters far apart can be exchanged, because the chains are equal term by term. For $\sigma_i \sigma_{i+1} \sigma_i$ and $\sigma_{i+1} \sigma_i \sigma_{i+1}$ let $a, b, e$ be the colours of the three strands. Take the chain of the crossing of $a$ and $b$, before and after the strand $e$ has passed over both, and add the vertex $e$ to each simplex. The boundary of the difference consists of the six chains of the two words, and of terms in which $p$ or $r$ is left out. The first kind of term is moved by the group, so it cancels against its translate. The second does not depend on the place in the braid, and its four simplices cancel. So the two words are alike, and words of the same braid have equivalent cycles.
 
@@ -89529,9 +89561,9 @@ The content of the proposition is in item 2. The difference law of item 3 holds 
 
 \begin{proposition}[{Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$}]
   \label{prop:full-twist-two-row-isospin}
-  \blockannot[compiled]{prop:full-twist-two-row-isospin}{QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow}{quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin.md}
+  \blockannot[compiled]{prop:full-twist-two-row-isospin}{QOU.SchurWeyl.SeminormalFullTwistRing.rep_fullTwist}{quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin.md}
   \uses{prop:uqsu4-casimir-from-full-twist, prop:hoefsmit-seminormal-form}
-\emph{Let $K$ be a field and let $q \in K$ be nonzero and not a root of unity. Let $\lambda = (m, k)$, $m \ge k \ge 0$, be a shape with at most two rows and $n = m + k \ge 1$ boxes, and put $T = (m - k)/2$. The product $\Phi$ of the Jucys–Murphy elements of the Hecke algebra $H_n(q)$ acts on the seminormal module of $\lambda$ by a scalar $s_\lambda$ with}
+\emph{Let $K$ be a commutative ring and $q \in K^\times$ a unit for which every $q^m - 1$, $m \ge 1$, is a unit. Let $\lambda = (m, k)$, $m \ge k \ge 0$, be a shape with at most two rows and $n = m + k \ge 1$ boxes, and put $T = (m - k)/2$. The product $\Phi$ of the Jucys–Murphy elements of the Hecke algebra $H_n(q)$ acts on the seminormal module of $\lambda$ by a scalar $s_\lambda$ with}
 
 \[
   s_\lambda = q^{2c(\lambda)}, \qquad 4\,c(\lambda) = 4T(T+1) + n(n-4), \qquad s_\lambda^2 = q^{4T(T+1)}\,q^{n(n-4)},
@@ -89539,16 +89571,16 @@ The content of the proposition is in item 2. The difference law of item 3 holds 
 
 \emph{where $c(\lambda)$ is the content sum. So for two such shapes with the same $n$, $s_\lambda / s_\mu =\allowbreak{} q^{2T_\lambda(T_\lambda+1) - 2T_\mu(T_\mu+1)}$. The exponent is an integer.}
 
-\emph{If $K$ is an ordered field, $q > 1$ and $n \ge 4$, then the scalar $s_\lambda + s_\lambda^{-1}$ by which $\Phi + \Phi^{-1}$ acts is strictly increasing in $T$ at fixed $n$.}
+\emph{If $K$ is ordered, $q > 1$ and $n \ge 4$, then the scalar $s_\lambda + s_\lambda^{-1}$ by which $\Phi + \Phi^{-1}$ acts is strictly increasing in $T$ at fixed $n$.}
 
-Here $\Phi$ is the full twist, whose scalar on every shape appears in \hyperref[prop:uqsu4-casimir-from-full-twist]{the full-twist proposition}. By Schur–Weyl duality the shape $(m,k)$ is paired with the representation of $U_q(\mathfrak{sl}_2)$ of spin $T$, which is a representation of $\mathrm{SU}(2)$ at $q = 1$. So the full twist contains the isospin Casimir $T(T+1)$, with a coefficient that does not depend on the number of strands. The last statement is about the combination that is symmetric under $q \mapsto q^{-1}$. It can fail for few strands: for $n = 2$ the shapes $(2)$ and $(1,1)$ have contents $1$ and $-1$, and $s + s^{-1}$ takes the same value on both. The proposition does not say that a nuclear energy is given by the full twist.
+If $K$ is a field, the hypothesis says that $q$ is not a root of unity. Here $\Phi$ is the full twist, whose scalar on every shape appears in \hyperref[prop:uqsu4-casimir-from-full-twist]{the full-twist proposition}. By Schur–Weyl duality the shape $(m,k)$ is paired with the representation of $U_q(\mathfrak{sl}_2)$ of spin $T$, which is a representation of $\mathrm{SU}(2)$ at $q = 1$. So the full twist contains the isospin Casimir $T(T+1)$, with a coefficient that does not depend on the number of strands. The last statement is about the combination that is symmetric under $q \mapsto q^{-1}$. It can fail for few strands: for $n = 2$ the shapes $(2)$ and $(1,1)$ have contents $1$ and $-1$, and $s + s^{-1}$ takes the same value on both. The proposition does not say that a nuclear energy is given by the full twist.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: Among two-row blocks with the same number of boxes the full twist varies as $q^{2T(T+1)}$ with the isospin $T$}]
   \label{prf:full-twist-two-row-isospin}
   \blockannot[compiled]{prf:full-twist-two-row-isospin}{QOU.Nuclear.IsospinCasimirTwist.seminormalRep_murphyProd_twoRow}{quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin-proof.md}
   \uses{prop:full-twist-two-row-isospin}
-\emph{The scalar.} On the seminormal module the $j$-th Jucys–Murphy element is diagonal, with entry $q^{2c}$ at a standard tableau whose $j$-th box has content $c$ [@ram1997]. The product over all $j$ is $q^{2c(\lambda)}$ at every tableau.
+\emph{The scalar.} Under the hypothesis on $q$ the denominators of the seminormal form are units, so the module is defined over $K$. On it the $j$-th Jucys–Murphy element is diagonal, with entry $q^{2c}$ at a standard tableau whose $j$-th box has content $c$ [@ram1997]. The product over all $j$ is $q^{2c(\lambda)}$ at every tableau.
 
 \emph{The content.} The first row has contents $0, \dots, m-1$ and the second $-1, \dots, k-2$. So $2c(\lambda) = m(m-1) + k(k-3)$, and
 
@@ -89558,7 +89590,7 @@ Here $\Phi$ is the full twist, whose scalar on every shape appears in \hyperref[
 
 Here $(m-k)(m-k+2) = 4T(T+1)$. The formula for $s_\lambda^2$ follows. At fixed $n$ the second term cancels in $2c(\lambda) - 2c(\mu)$, which gives the quotient. The exponent $2c(\lambda) - 2c(\mu)$ is an integer.
 
-\emph{The symmetric combination.} For $n \ge 4$ both terms of $4c(\lambda)$ are nonnegative, so $c(\lambda) \ge 0$, and at fixed $n$ the content sum increases strictly with $T$. For $q > 1$ and integers $0 \le c < c'$ put $x = q^{2c}$ and $y = q^{2c'}$, so $1 \le x < y$. Then $(y +\allowbreak{} y^{-1}) -\allowbreak{} (x +\allowbreak{} x^{-1}) =\allowbreak{} (y -\allowbreak{} x)(1 -\allowbreak{} x^{-1}y^{-1}) >\allowbreak{} 0$. $\square$
+\emph{The symmetric combination.} For $n \ge 4$ both terms of $4c(\lambda)$ are nonnegative, so $c(\lambda) \ge 0$, and at fixed $n$ the content sum increases strictly with $T$. For $q > 1$ and integers $0 \le c < c'$ put $x = q^{2c}$ and $y = q^{2c'}$, so $1 \le x < y$. Then $xy > 1$, so $x^{-1}y^{-1} < 1$, and $(y +\allowbreak{} y^{-1}) -\allowbreak{} (x +\allowbreak{} x^{-1}) =\allowbreak{} (y -\allowbreak{} x)(1 -\allowbreak{} x^{-1}y^{-1}) >\allowbreak{} 0$. $\square$
 \end{proof}
 
 \begin{proposition}[{A state with $Z \le N$ and lowest isospin contains $\tfrac12 Z(N+1)$ pairs of isospin zero}]
@@ -89611,7 +89643,7 @@ If $i$ and $j$ are both in $s$ or both outside, then $P_{ij}$ does not move $s$ 
 
 \emph{(c) If $R$ is an integral domain and $q$ is not a root of unity, then $J(\lambda) \ne J(\mu)$ for any two different shapes $\lambda, \mu$ with at most two rows and the same number of boxes.}
 
-The number $J(\lambda)$ is the scalar by which the sum of the multiplicative Jucys–Murphy elements acts on the Hecke block of $\lambda$. In quantum Schur–Weyl duality this block is paired with the module $L(a-b)$ of $U_q(\mathfrak{sl}_2)$ [@jimbo1986]. If $q^2 - 1$ is invertible, then by (b) each of the two scalars determines the other, through a factor and a shift that depend only on $q$ and on the number of strands $n = a + b$. So over a field, with $q$ not a root of unity, the two central operators on $(R^2)^{\otimes n}$, one from the braids and one from isospin, carry the same information, and by (c) each of them separates the isospins. The proposition proves the relation between the scalars. The duality itself is cited. \hyperref[prop:full-twist-two-row-isospin]{The full twist} is another central element with this property: at fixed $n$ its scalars vary as $q^{2T(T+1)}$, where $2T = a - b$.
+The number $J(\lambda)$ is the scalar by which the sum of the multiplicative Jucys–Murphy elements acts on the Hecke block of $\lambda$. In quantum Schur–Weyl duality this block is paired with the module $L(a-b)$ of $U_q(\mathfrak{sl}_2)$ [@jimbo1986]. If $q^2 - 1$ is invertible, then by (b) each of the two scalars determines the other, through a factor and a shift that depend only on $q$ and on the number of strands $n = a + b$. So if $R$ is an integral domain in which $q^2 - 1$ is invertible and $q$ is not a root of unity, the two central operators on $(R^2)^{\otimes n}$, one from the braids and one from isospin, carry the same information, and by (c) each of them separates the isospins. The proposition proves the relation between the scalars. The duality itself is cited. \hyperref[prop:full-twist-two-row-isospin]{The full twist} is another central element with this property: at fixed $n$ its scalars vary as $q^{2T(T+1)}$, where $2T = a - b$.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: The content sum of a two-row shape is the quantum Casimir of the paired spin module}]
@@ -89706,56 +89738,60 @@ Multiply by $q - 1$. The first sum becomes $q^{l-i} - q^{-i}$. The second become
   \label{prop:four-row-plancherel-hankel}
   \blockannot[compiled]{prop:four-row-plancherel-hankel}{QOU.Nuclear.SU4FourRowHankelNormalization.z4_eq_hankel_det_coeff}{quantum-observable-universe/nuclear-interactions/four-row-plancherel-hankel.md}
   \uses{prop:jucys-murphy-four-row-wigner-cusp}
-\emph{Let $K$ be a field and $q \in K$ with $q \ne 0$ and $q \ne q^{-1}$. For $n \ge 0$ and a partition $\lambda$ of $n$ put}
+\emph{Let $K$ be a commutative ring and $q \in K^\times$ a unit. Put $[m]_q =\allowbreak{} q^{m-1} +\allowbreak{} q^{m-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-m}$ and $[m]_q! = [1]_q \cdots [m]_q$. Let $n \ge 0$, and suppose that $[m]_q$ is a unit for $1 \le m \le n + 3$. For a partition $\lambda$ of $n$ put}
 
 \[
   W_\lambda = \frac{[n]_q!}{\prod_{x \in \lambda}[h(x)]_q^2}, \qquad Z_n = \sum_{\lambda \vdash n,\ \ell(\lambda) \le 4} W_\lambda,
 \]
 
-\emph{where $h(x)$ is the hook length, $\ell(\lambda)$ the number of rows, $[m]_q = (q^m - q^{-m})/(q - q^{-1})$ and $[m]_q! = [1]_q \cdots [m]_q$. Suppose $[m]_q! \ne 0$ for $m \le n + 6$. Then}
+\emph{where $h(x)$ is the hook length and $\ell(\lambda)$ the number of rows. Then}
 
 \[
-  Z_n = \frac{[n]_q!}{(q - q^{-1})^{12}}\;\bigl[X^{n+6}\bigr]\,\det\bigl(F_{j+k}(X)\bigr)_{0 \le j,k \le 3}, \qquad F_m(X) = \sum_{s=0}^{n+6}\frac{q^{(2m-6)s}}{([s]_q!)^2}\,X^s .
+  (q - q^{-1})^{12}\,Z_n = [n]_q!\;\bigl[X^{n+6}\bigr]\,\det\bigl(F_{j+k}(X)\bigr)_{0 \le j,k \le 3}, \qquad F_m(X) = \sum_{s=0}^{n+3}\frac{q^{(2m-6)s}}{([s]_q!)^2}\,X^s .
 \]
 
-\emph{If $K$ is an ordered field and $q > 1$, the condition on $[m]_q!$ holds. For the shapes with at most four rows, every $W_\lambda$ is positive and the numbers $W_\lambda / Z_n$ add up to $1$. For $n \ge 2$ each of these numbers lies strictly between $0$ and $1$.}
+\emph{If $K$ is ordered and $q > 0$, every $W_\lambda$ is positive. If also $n \ge 2$, then $W_\lambda < Z_n$ for each shape with at most four rows. If moreover $Z_n$ is a unit, the numbers $W_\lambda / Z_n$ of these shapes add up to $1$, and for $n \ge 2$ each lies strictly between $0$ and $1$. If $K$ is an ordered field and $q > 0$, all these conditions hold.}
 
-Four rows are what the spin and isospin of a nucleon allow: the shapes with at most four rows are the ones that occur in $(K^4)^{\otimes n}$, as in \hyperref[prop:jucys-murphy-four-row-wigner-cusp]{the four-row proposition}. The sum has more and more terms as $n$ grows, but the right side is always one coefficient of a determinant of fixed size, whose entries are polynomials of degree $n + 6$. The last statement makes $W_\lambda/Z_n$ a probability distribution on the four-row shapes. The single weights $W_\lambda$ are not probabilities: for $n = 2$ the two weights are both $1/[2]_q$ and their sum is $2/[2]_q$, which is not $1$.
+Where $q - q^{-1}$ is a unit, as when $K$ is a field and $q^2 \ne 1$, the first formula gives $Z_n$ itself. At $q = 1$ both of its sides are $0$, while the statements on the weights still hold.
+
+Four rows are what the spin and isospin of a nucleon allow: the shapes with at most four rows are the ones that occur in $(K^4)^{\otimes n}$, as in \hyperref[prop:jucys-murphy-four-row-wigner-cusp]{the four-row proposition}. The sum has more and more terms as $n$ grows, but the right side is always one coefficient of a determinant of fixed size, whose entries are polynomials of degree at most $n + 3$. The last statement makes $W_\lambda/Z_n$ a probability distribution on the four-row shapes. The single weights $W_\lambda$ are not probabilities: for $n = 2$ the two weights are both $1/[2]_q$ and their sum is $2/[2]_q$, which is not $1$.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: The sum of the $q$-Plancherel weights over shapes with at most four rows is, up to an explicit factor, a coefficient of a $4 \times 4$ Hankel determinant}]
   \label{prf:four-row-plancherel-hankel}
   \blockannot[compiled]{prf:four-row-plancherel-hankel}{QOU.Nuclear.SU4FourRowHankelNormalization.z4_eq_hankel_det_coeff}{quantum-observable-universe/nuclear-interactions/four-row-plancherel-hankel-proof.md}
   \uses{prop:four-row-plancherel-hankel}
-Write $h = q - q^{-1}$. Let $\lambda =\allowbreak{} (\lambda_1 \ge\allowbreak{} \lambda_2 \ge\allowbreak{} \lambda_3 \ge\allowbreak{} \lambda_4 \ge\allowbreak{} 0)$ and $\ell_i = \lambda_i + 4 - i$. Then $\ell_1 >\allowbreak{} \ell_2 >\allowbreak{} \ell_3 >\allowbreak{} \ell_4 \ge\allowbreak{} 0$ and $\sum\ell_i = n + 6$. This is a bijection between the shapes in $Z_n$ and the four-element sets of nonnegative integers with sum $n + 6$. Frobenius's form of the hook product is
+Write $h = q - q^{-1}$. Let $\lambda =\allowbreak{} (\lambda_1 \ge\allowbreak{} \lambda_2 \ge\allowbreak{} \lambda_3 \ge\allowbreak{} \lambda_4 \ge\allowbreak{} 0)$ and $\ell_i = \lambda_i + 4 - i$. Then $\ell_1 >\allowbreak{} \ell_2 >\allowbreak{} \ell_3 >\allowbreak{} \ell_4 \ge\allowbreak{} 0$ and $\sum\ell_i = n + 6$. This is a bijection between the shapes in $Z_n$ and the four-element sets of nonnegative integers with sum $n + 6$. The three numbers other than $\ell_i$ are distinct, so their sum is at least $3$ and $\ell_i \le n + 3$. By hypothesis every $[\ell_i]_q!$ is a unit. Frobenius's form of the hook product is
 
 \[
   \prod_{x \in \lambda}[h(x)]_q\ \prod_{i<j}[\ell_i - \ell_j]_q = \prod_i [\ell_i]_q! .
 \]
 
-\emph{The weight as a square.} We have $[a -\allowbreak{} b]_q =\allowbreak{} (q^{2a} -\allowbreak{} q^{2b})/(h\,q^{a+b})$. In the product over the six pairs each $\ell_i$ occurs three times. So by Vandermonde's determinant
+So the hook product is a unit, and $W_\lambda$ is defined.
+
+\emph{The weight as a square.} We have $h\,[a -\allowbreak{} b]_q =\allowbreak{} q^{-a-b}(q^{2a} -\allowbreak{} q^{2b})$. In the product over the six pairs each $\ell_i$ occurs three times. So by Vandermonde's determinant
 
 \[
-  \prod_{i<j}[\ell_i - \ell_j]_q = \pm\,h^{-6}\det\bigl(q^{2j\ell_i}\,q^{-3\ell_i}\bigr)_{0 \le j \le 3,\ 1 \le i \le 4} .
+  h^6\prod_{i<j}[\ell_i - \ell_j]_q = \pm\det\bigl(q^{2j\ell_i}\,q^{-3\ell_i}\bigr)_{0 \le j \le 3,\ 1 \le i \le 4} .
 \]
 
-With $u_j(s) = q^{(2j-3)s}/[s]_q!$ this gives $W_\lambda =\allowbreak{} [n]_q!\,h^{-12}\,\det\bigl(u_j(\ell_i)\bigr)^2$.
+Put $u_j(s) = q^{(2j-3)s}/[s]_q!$. Dividing by $\prod_i[\ell_i]_q!$ and using Frobenius's form gives $\det\bigl(u_j(\ell_i)\bigr)\prod_{x\in\lambda}[h(x)]_q =\allowbreak{} \pm h^6$. So $h^{12}\,W_\lambda =\allowbreak{} [n]_q!\,\det\bigl(u_j(\ell_i)\bigr)^2$.
 
 \emph{The sum.} By the Cauchy–Binet formula,
 
 \[
-  \det\Bigl(\sum_{s=0}^{n+6}u_j(s)\,u_k(s)\,X^s\Bigr)_{j,k} = \sum_{\ell_1 > \ell_2 > \ell_3 > \ell_4}\det\bigl(u_j(\ell_i)\bigr)^2\,X^{\ell_1+\ell_2+\ell_3+\ell_4},
+  \det\Bigl(\sum_{s=0}^{n+3}u_j(s)\,u_k(s)\,X^s\Bigr)_{j,k} = \sum_{\ell_1 > \ell_2 > \ell_3 > \ell_4}\det\bigl(u_j(\ell_i)\bigr)^2\,X^{\ell_1+\ell_2+\ell_3+\ell_4},
 \]
-where the $\ell_i$ run over $0, \dots, n+6$. The entry on the left is $F_{j+k}(X)$. The coefficient of $X^{n+6}$ is the sum over the shapes in $Z_n$, because no $\ell_i$ can exceed $n + 6$.
+where the $\ell_i$ run over $0, \dots, n+3$. The entry on the left is $F_{j+k}(X)$. The coefficient of $X^{n+6}$ is the sum over all shapes in $Z_n$, because no $\ell_i$ exceeds $n + 3$. Multiply it by $[n]_q!$.
 
-\emph{Positivity.} For $q > 1$ all $[m]_q$ with $m \ge 1$ are positive, so each $W_\lambda$ in the sum and $Z_n$ itself are positive, and the quotients add up to $1$. For $n \ge 2$ there are at least two shapes, $(n)$ and $(n-1, 1)$, so each quotient is less than $1$. $\square$
+\emph{Positivity.} For $q > 0$ all $[m]_q$ with $m \ge 1$ are sums of positive terms. So $[n]_q!$ is positive, and $W_\lambda$ is its product with the square of a unit, hence positive. For $n \ge 2$ there are at least two shapes, $(n)$ and $(n-1, 1)$, so $W_\lambda < Z_n$. If the positive element $Z_n$ is a unit, its inverse is positive, and multiplying by it gives the statements on the quotients. In a field positive elements are units. $\square$
 \end{proof}
 
 \begin{proposition}[{An energy that counts like and unlike pairs cannot give the linear term of the Wigner supermultiplet energy}]
   \label{prop:pair-counts-miss-supermultiplet-term}
-  \blockannot[compiled]{prop:pair-counts-miss-supermultiplet-term}{QOU.Nuclear.NucleonSU4.pairClass_not_su4_even}{quantum-observable-universe/nuclear-interactions/pair-counts-miss-supermultiplet-term.md}
+  \blockannot[compiled]{prop:pair-counts-miss-supermultiplet-term}{QOU.Nuclear.PairClassEnergyRing.pairClass_not_su4_even}{quantum-observable-universe/nuclear-interactions/pair-counts-miss-supermultiplet-term.md}
   \uses{prop:jucys-murphy-four-row-wigner-cusp, prop:isospin-zero-pairs-exchange-count}
-\emph{Let $a, b$ be integers. For $Z$ protons and $N$ neutrons let}
+\emph{Let $R$ be a commutative ring in which $2$ is not a zero divisor, and let $a, b \in R$. For $Z$ protons and $N$ neutrons let}
 
 \[
   E(Z, N) = a\bigl(Z(Z-1) + N(N-1)\bigr) + 2b\,ZN, \qquad A = Z + N,\quad t = N - Z .
@@ -89763,20 +89799,20 @@ where the $\ell_i$ run over $0, \dots, n+6$. The entry on the left is $F_{j+k}(X
 
 \emph{(a) $2E =\allowbreak{} (a -\allowbreak{} b)\,t^2 +\allowbreak{} (a +\allowbreak{} b)\,A^2 -\allowbreak{} 2aA$. So at fixed $A$ the energy depends on $t$ only through $t^2$.}
 
-\emph{(b) Let $\alpha, \beta, \kappa$ be integers with $\alpha +\allowbreak{} \beta t^2 =\allowbreak{} \kappa\,(t^2 +\allowbreak{} 8t)$ for all even $t \ge 0$, or for all odd $t \ge 0$. Then $\alpha = \beta = \kappa = 0$.}
+\emph{(b) Let $\alpha, \beta, \kappa \in R$ with $\alpha +\allowbreak{} \beta t^2 =\allowbreak{} \kappa\,(t^2 +\allowbreak{} 8t)$ for all even integers $t \ge 0$, or for all odd $t \ge 0$, or for all $t \ge 0$ divisible by $4$. Then $\alpha = \beta = \kappa = 0$.}
 
-In \hyperref[prop:jucys-murphy-four-row-wigner-cusp]{the four-row proposition}, at $q = 1$ and $A = 4k$, the content sum of the shape $(k+\allowbreak{}\delta, k+\allowbreak{}\delta, k-\allowbreak{}\delta, k-\allowbreak{}\delta)$ exceeds that of $(k,k,k,k)$ by $\tfrac18(t^2 + 8t)$, where $t = 4\delta \ge 0$ is the neutron excess. For either sign of $t$ the form is $t^2 + 8\vert t\vert $, and the linear part gives the cusp at $N = Z$. By (a) and (b) no energy that gives one value to every like pair and another to every unlike pair has this form, whatever constant is added. The parity of $t$ is that of $A$, so (b) treats the two parities separately. If the form is asked for only when $t$ is divisible by $4$, the values $t = 0, 4, 8$ give $\alpha = 0$, $16\beta = 48\kappa$ and $64\beta = 128\kappa$, and again all three numbers are $0$. The argument divides only by powers of $2$, so it also holds with coefficients in a field of characteristic other than $2$.
+In \hyperref[prop:jucys-murphy-four-row-wigner-cusp]{the four-row proposition}, at $q = 1$ and $A = 4k$, the content sum of the shape $(k+\allowbreak{}\delta, k+\allowbreak{}\delta, k-\allowbreak{}\delta, k-\allowbreak{}\delta)$ exceeds that of $(k,k,k,k)$ by $\tfrac18(t^2 + 8t)$, where $t = 4\delta \ge 0$ is the neutron excess. For either sign of $t$ the form is $t^2 + 8\vert t\vert $, and the linear part gives the cusp at $N = Z$. By (a) and (b) no energy that gives one value to every like pair and another to every unlike pair has this form, whatever constant is added. The parity of $t$ is that of $A$, so (b) treats the two parities separately. The last case of (b) is the one that the four-row shapes use. The hypothesis on $2$ is needed: where $2 = 0$ in $R$ the form $t^2 + 8t$ is $t^2$, and $\alpha = 0$, $\beta = \kappa = 1$ solves the equation.
 
 So the cusp cannot come from counting like and unlike pairs. An operator that exchanges two nucleons can give a term linear in $t$. In \hyperref[prop:isospin-zero-pairs-exchange-count]{the count of isospin-zero pairs}, for example, $\tfrac12 Z(N+\allowbreak{}1) =\allowbreak{} \tfrac18(A^2 +\allowbreak{} 2A) -\allowbreak{} \tfrac18(t^2 +\allowbreak{} 2t)$.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: An energy that counts like and unlike pairs cannot give the linear term of the Wigner supermultiplet energy}]
   \label{prf:pair-counts-miss-supermultiplet-term}
-  \blockannot[compiled]{prf:pair-counts-miss-supermultiplet-term}{QOU.Nuclear.NucleonSU4.pairClass_not_su4_even}{quantum-observable-universe/nuclear-interactions/pair-counts-miss-supermultiplet-term-proof.md}
+  \blockannot[compiled]{prf:pair-counts-miss-supermultiplet-term}{QOU.Nuclear.PairClassEnergyRing.pairClass_not_su4_even}{quantum-observable-universe/nuclear-interactions/pair-counts-miss-supermultiplet-term-proof.md}
   \uses{prop:pair-counts-miss-supermultiplet-term}
 \emph{(a)} We have $2(Z^2 + N^2) = A^2 + t^2$ and $4ZN = A^2 - t^2$. So $2E =\allowbreak{} a(A^2 +\allowbreak{} t^2) -\allowbreak{} 2aA +\allowbreak{} b(A^2 -\allowbreak{} t^2)$.
 
-\emph{(b)} For even $t$ the value $t = 0$ gives $\alpha = 0$. The values $t = 2$ and $t = 4$ give $4\beta = 20\kappa$ and $16\beta = 48\kappa$. So $80\kappa = 48\kappa$, and $\kappa = 0$ and $\beta = 0$. For odd $t$ the values $1, 3, 5$ give $\alpha + \beta = 9\kappa$, $\alpha + 9\beta = 33\kappa$ and $\alpha + 25\beta = 65\kappa$. The differences are $8\beta = 24\kappa$ and $16\beta = 32\kappa$. So $48\kappa = 32\kappa$, and all three numbers are $0$. Only three values of $t$ are used, so it is enough to have the equation for $t \le 4$ or for $t \le 5$. $\square$
+\emph{(b)} For even $t$ the value $t = 0$ gives $\alpha = 0$. The values $t = 2$ and $t = 4$ give $4\beta = 20\kappa$ and $16\beta = 48\kappa$. So $32\kappa = 0$ and $4\beta = 20\kappa$, and since $2$ is not a zero divisor, $\kappa = 0$ and $\beta = 0$. For odd $t$ the values $1, 3, 5$ give $\alpha + \beta = 9\kappa$, $\alpha + 9\beta = 33\kappa$ and $\alpha + 25\beta = 65\kappa$. The differences are $8\beta = 24\kappa$ and $16\beta = 32\kappa$. So $16\kappa = 0$, and $\kappa = 0$, $\beta = 0$ and $\alpha = 0$ in turn. For $t$ divisible by $4$ the values $0, 4, 8$ give $\alpha = 0$, $16\beta = 48\kappa$ and $64\beta = 128\kappa$. So $64\kappa = 0$, and again all three are $0$. Only three values of $t$ are used, so it is enough to have the equation for $t \le 4$, for $t \le 5$ or for $t \le 8$. $\square$
 \end{proof}
 
 \begin{proposition}[{Pre-fibre Otsuka monopole tensor spin-saturation cancellation, $2 \times 2$ doublet matrix factorisation, and cleared Wigner $T = 0$ quasideuteron pair decomposition across $A = 17\dots 56$}]
@@ -90232,7 +90268,7 @@ The missing terms are zero: let $n - 2k < m$ and $w = p_kv$. Then $w$ has weight
   = |B|\,f\,\bigl(n(n-1)(q - q^{-1}) + 2(q + q^{-1})\,c(\lambda)\bigr) .
 \]
 
-\emph{(c) If $\lambda = (a, b)$ has at most two rows and $T = (a - b)/2$, then $4c(\lambda) = 4T(T+1) + n(n-4)$. So over a field of characteristic zero the mean of the operator in (b) over $S_\lambda$ is}
+\emph{(c) If $\lambda = (a, b)$ has at most two rows and $T = (a - b)/2$, then $4c(\lambda) = 4T(T+1) + n(n-4)$. So if $2$, $n(n-1)$ and $f$ are units in $R$, the mean of the operator in (b) over $S_\lambda$, its trace divided by $f$, is}
 
 \[
   \frac{|B|}{2}\,(q - q^{-1}) + \frac{|B|\,(q + q^{-1})}{n(n-1)}\Bigl(T(T+1) + \frac{n(n-4)}{4}\Bigr).
@@ -90255,7 +90291,7 @@ Part (a) is Frobenius's formula for the character of a transposition [@fulton-ha
 
 Multiply by $n(n-1)$, insert (a), and sum over $B$.
 
-\emph{(c)} The first row has contents $0, \dots, a - 1$, the second $-1, \dots, b - 2$. So $2c(\lambda) = a(a-1) + b(b-3)$, and with $a = n/2 + T$, $b = n/2 - T$ this is $2T(T+1) + n(n-4)/2$. Divide (b) by $2n(n-1)f$. $\square$
+\emph{(c)} The first row has contents $0, \dots, a - 1$, the second $-1, \dots, b - 2$. So $2c(\lambda) = a(a-1) + b(b-3)$, and with $a = n/2 + T$, $b = n/2 - T$ this is $2T(T+1) + n(n-4)/2$. If $2$, $n(n-1)$ and $f$ are units, divide (b) by $2n(n-1)f$ and insert this value of $c(\lambda)$. $\square$
 \end{proof}
 
 \section{Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding}
@@ -99756,7 +99792,7 @@ Then come triads. \hyperref[prop:triad-weight-selection-twisted-skew]{Weights de
   \label{prop:twisted-transport-energy-budget}
   \blockannot[compiled]{prop:twisted-transport-energy-budget}{QOU.FluidDynamics.ModalTriad.twisted_energy_budget}{quantum-observable-universe/fluid-dynamics/twisted-transport-energy-budget.md}
   \uses{prop:oq-su2-haar-functional}
-\emph{Let $K$ be a field, $\mathcal{A}$ an associative $K$-algebra and $\varphi : \mathcal{A} \to K$ a linear functional. For a linear map $X$ call}
+\emph{Let $K$ be a commutative ring, $\mathcal{A}$ an associative $K$-algebra and $\varphi : \mathcal{A} \to K$ a linear functional. For a linear map $X$ call}
 
 \[
   \mathcal{E}_X(u) = \varphi(X u \cdot u) + \varphi(u \cdot X u)
@@ -99766,11 +99802,11 @@ Then come triads. \hyperref[prop:triad-weight-selection-twisted-skew]{Weights de
 
 \emph{(a) If $X(fg) = X(f)\,\theta(g) + f\,X(g)$ for a linear map $\theta$ and $\varphi \circ X = 0$, then $\mathcal{E}_X(u) =\allowbreak{} \varphi\bigl(X u \cdot (u -\allowbreak{} \theta u)\bigr)$ for every $u$.}
 
-\emph{(b) Let $\theta$ be an algebra endomorphism with $\varphi \circ \theta = \varphi$ and $0 \ne c \in K$. Then $D = c^{-1}(\theta - \mathrm{id})$ satisfies the hypotheses of (a), and $\mathcal{E}_D(u) =\allowbreak{} -c\,\varphi(Du \cdot Du)$.}
+\emph{(b) Let $\theta$ be an algebra endomorphism with $\varphi \circ \theta = \varphi$ and $c \in K^\times$. Then $D = c^{-1}(\theta - \mathrm{id})$ satisfies the hypotheses of (a), and $\mathcal{E}_D(u) =\allowbreak{} -c\,\varphi(Du \cdot Du)$.}
 
 \emph{(c) If $\theta$ is an automorphism with $\varphi \circ \theta = \varphi$, then $C = c^{-1}(\theta - \theta^{-1})$ has $\mathcal{E}_C(u) = 0$ for every $u$ and every $c \in K^\times$.}
 
-\emph{(d) Let $K$ be ordered, $0 < q \neq 1$, $\mathcal{A} =\allowbreak{} \mathcal{O}_q(\mathrm{SU}(2))$ and $\varphi = h$ \hyperref[prop:oq-su2-haar-functional]{the Haar functional}. For $s \in K^\times$ and $c > 0$ the field $X =\allowbreak{} c^{-1}(\mathrm{id} -\allowbreak{} \theta_{s^2, s^{-2}})$ has $h \circ X = 0$ and $\mathcal{E}_X(u) =\allowbreak{} c\,h(Xu \cdot Xu)$, and $\mathcal{E}_X(u) \le 0$ when $u^* = u$.}
+\emph{(d) Let $K$ be an ordered field, $0 < q \neq 1$, $\mathcal{A} =\allowbreak{} \mathcal{O}_q(\mathrm{SU}(2))$ and $\varphi = h$ \hyperref[prop:oq-su2-haar-functional]{the Haar functional}. For $s \in K^\times$ and $c > 0$ the field $X =\allowbreak{} c^{-1}(\mathrm{id} -\allowbreak{} \theta_{s^2, s^{-2}})$ has $h \circ X = 0$ and $\mathcal{E}_X(u) =\allowbreak{} c\,h(Xu \cdot Xu)$, and $\mathcal{E}_X(u) \le 0$ when $u^* = u$.}
 
 The vector fields of a covariant calculus on $\mathcal{O}_q(\mathrm{SU}(2))$ obey a twisted Leibniz rule \cite{woronowicz1987-twisted-su2}, so their transport does not conserve $\varphi(u^2)$ by itself. Part (b) says how much is lost for a one-sided $q$-difference: an exact identity, first order in the step $c$. The sign belongs to the direction of the difference and not to the algebra, since replacing $c$ by $-c$ replaces $D$ by $-D$; this is the difference between upwind and downwind schemes. Part (c) says that the balanced difference, the one behind the balanced $q$-integers, loses nothing. The \hyperref[def:q-navier-stokes]{$q$-Navier–Stokes equation} is written with a $q$-connection that has not been computed on $\mathcal{O}_q(\mathrm{SU}(2))$, so these are budgets of the named fields and not yet of its advection term.
 \end{proposition}
@@ -99864,7 +99900,7 @@ The relations give $A\zeta = q^2\zeta A$, $\zeta D = q^2 D\zeta$, $AD = q^2\zeta
   \label{prop:oq-su2-q-laplacian-eigenbasis}
   \blockannot[compiled]{prop:oq-su2-q-laplacian-eigenbasis}{QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply}{quantum-observable-universe/fluid-dynamics/oq-su2-q-laplacian-eigenbasis.md}
   \uses{prop:weight-block-ladder-q-laplacian, prop:oq-su2-haar-functional}
-\emph{Let $K$ be a field and $q \in K^\times$ not a root of unity, $\zeta = \beta\gamma$, $L = X_+X_-$ as in \hyperref[prop:weight-block-ladder-q-laplacian]{the ladder result}, and $[n]_x = 1 + \cdots + x^{n-1}$. For $(w_1, w_2, n) \in \mathbb{Z}\times\mathbb{Z}\times\mathbb{N}$ put $a = \vert w_1\vert $, $m = \vert w_2\vert $ and let $f$ be the product of $\alpha^a$ (if $w_1 \ge 0$) or $\delta^a$ (if $w_1 < 0$) with $\beta^m$ (if $w_2 \ge 0$) or $\gamma^m$ (if $w_2 < 0$). There is a polynomial $p$ of degree $n$ over $K$ such that $v_{(w_1,w_2,n)} = f\,p(\zeta)$ satisfies $Lv = \lambda v$ with}
+\emph{Let $K$ be a commutative ring and $q \in K^\times$ a unit for which every $q^n - 1$, $n \ge 1$, is a unit, $\zeta = \beta\gamma$, $L = X_+X_-$ as in \hyperref[prop:weight-block-ladder-q-laplacian]{the ladder result}, and $[n]_x = 1 + \cdots + x^{n-1}$. For $(w_1, w_2, n) \in \mathbb{Z}\times\mathbb{Z}\times\mathbb{N}$ put $a = \vert w_1\vert $, $m = \vert w_2\vert $ and let $f$ be the product of $\alpha^a$ (if $w_1 \ge 0$) or $\delta^a$ (if $w_1 < 0$) with $\beta^m$ (if $w_2 \ge 0$) or $\gamma^m$ (if $w_2 < 0$). There is a polynomial $p$ of degree $n$ over $K$, with a unit as leading coefficient, such that $v_{(w_1,w_2,n)} = f\,p(\zeta)$ satisfies $Lv = \lambda v$ with}
 
 \[
 \lambda = \begin{cases}
@@ -99878,11 +99914,11 @@ The relations give $A\zeta = q^2\zeta A$, $\zeta D = q^2 D\zeta$, $AD = q^2\zeta
 \emph{and $\theta_{u,v}$ multiplies it by $u^{w_1}v^{w_2}$. These vectors form a basis of $\mathcal{O}_q(\mathrm{SU}(2))$. With $\iota^* = (-w_1, -w_2, n)$ for $\iota = (w_1, w_2, n)$ and $h$ the Haar functional,}
 
 \[
-  h(v_\iota\, v_{\kappa}) = 0 \ \text{ for } \kappa \ne \iota^*, \qquad h(v_\iota\, v_{\iota^*}) \ne 0, \qquad
+  h(v_\iota\, v_{\kappa}) = 0 \ \text{ for } \kappa \ne \iota^*, \qquad h(v_\iota\, v_{\iota^*}) \in K^\times, \qquad
   x = \sum_{\iota} \frac{h(x\,v_{\iota^*})}{h(v_\iota\,v_{\iota^*})}\,v_\iota \quad \text{for every } x .
 \]
 
-This is the quantum \hyperref[prop:quantum-peter-weyl]{Peter–Weyl} decomposition seen from the operator $L$, over any field and without a star, a completion or an inner product. The polynomials are of little $q$-Jacobi type \cite{klimyk-schmudgen1997}; they are fixed here up to scale by the eigenvalue equation, and matching them with a named family or with the matrix coefficients $D^j_{mn}$ is not part of the statement. The basis is biorthogonal and not orthogonal for $h$, since $h$ pairs weight $(w_1, w_2)$ with $(-w_1, -w_2)$. On the self-dual weight $(0,0)$ it is orthogonal, and that block carries the triads of \hyperref[prop:triad-coupling-spectral-sign-law]{the sign law}. In a similar way, let $L_s$ be the operator on $K[\zeta]$ with $L\bigl((\alpha\gamma)^sQ(\zeta)\bigr) =\allowbreak{} (\alpha\gamma)^s(L_sQ)(\zeta)$. For each $s \ge 1$, $L_s$ is symmetric for the pairing $(P, Q) \mapsto\allowbreak{} h\bigl(P(\zeta)(\beta\delta)^s \cdot (\alpha\gamma)^sQ(\zeta)\bigr)$, and its eigenpolynomials are orthogonal for it with nonzero norms.
+If $K$ is a field, the hypothesis says that $q$ is not a root of unity. This is the quantum \hyperref[prop:quantum-peter-weyl]{Peter–Weyl} decomposition seen from the operator $L$, over a commutative ring and without a star, a completion or an inner product. The polynomials are of little $q$-Jacobi type \cite{klimyk-schmudgen1997}; they are fixed here up to a unit by the eigenvalue equation, and matching them with a named family or with the matrix coefficients $D^j_{mn}$ is not part of the statement. The basis is biorthogonal and not orthogonal for $h$, since $h$ pairs weight $(w_1, w_2)$ with $(-w_1, -w_2)$. On the self-dual weight $(0,0)$ it is orthogonal, and that block carries the triads of \hyperref[prop:triad-coupling-spectral-sign-law]{the sign law}. In a similar way, let $L_s$ be the operator on $K[\zeta]$ with $L\bigl((\alpha\gamma)^sQ(\zeta)\bigr) =\allowbreak{} (\alpha\gamma)^s(L_sQ)(\zeta)$. For each $s \ge 1$, $L_s$ is symmetric for the pairing $(P, Q) \mapsto\allowbreak{} h\bigl(P(\zeta)(\beta\delta)^s \cdot (\alpha\gamma)^sQ(\zeta)\bigr)$, and its eigenpolynomials are orthogonal for it, with units as norms.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: A biorthogonal eigenbasis of the q-Laplacian on O\_q(SU(2))}]
@@ -99894,13 +99930,15 @@ This is the quantum \hyperref[prop:quantum-peter-weyl]{Peter–Weyl} decompositi
 \[
   L(f\zeta^{k}) = [a+k]_{q^{-2}}[m+k+1]_{q^2}\,f\zeta^{k} + q\,[k]_{q^{-2}}[m+k]_{q^2}\,f\zeta^{k-1},
 \]
-and the other three are alike, with the diagonal entries of the table at $n = k$. With $x = q^2$ the diagonal entry for $\alpha^a\beta^m$ is $x\,(x^{a+k}-\allowbreak{}1)(x^{m+k+1}-\allowbreak{}1)/\bigl((x-\allowbreak{}1)^2x^{a+k}\bigr)$. Entries for $k < n$ differ by a nonzero multiple of $(x^{n-k}-1)(x^{a+m+n+k+1}-1)$, so they are pairwise distinct as $x$ is not a root of unity. A lower triangular operator with distinct diagonal has exactly one eigenvector of each degree, up to scale, and these span the component. Each $\zeta^k$ is torus invariant, so the weight is that of $f$.
+and the other three are alike, with the diagonal entries of the table at $n = k$. With $x = q^2$ the diagonal entry for $\alpha^a\beta^m$ is $x\,(x^{a+k}-\allowbreak{}1)(x^{m+k+1}-\allowbreak{}1)/\bigl((x-\allowbreak{}1)^2x^{a+k}\bigr)$. The entry for $n$ minus the one for $k < n$ is a power of $x$ times $[n-k]_x\,[a+m+n+k+1]_x$, a unit, because $[j]_x(x-1) = x^j - 1$ is a unit for $j \ge 1$. When all differences of the diagonal entries are units, the equations for the coefficients can be solved from the top down: there is exactly one monic eigenvector of each degree, and these form a basis of the component. The other three components are alike. Each $\zeta^k$ is torus invariant, so the weight is that of $f$.
 
 \emph{Basis.} Every ordered monomial $\alpha^{a}\beta^b\gamma^c$ or $\delta^{a}\beta^b\gamma^c$ equals $f\zeta^{\min(b,c)}$ for one $f$, so the components span, and the $f\zeta^k$ are the ordered monomials, which are \hyperref[prop:oq-su2-pbw-basis]{a basis}.
 
-\emph{Pairings.} $h$ vanishes off weight $(0,0)$, so only $\kappa$ of weight $(-w_1,-w_2)$ can pair with $\iota$. Integration by parts gives $h(y \cdot Lz) =\allowbreak{} h\bigl((Ly -\allowbreak{} Sy)\cdot T^2z\bigr)$ with $S = X_+X_- - q^2X_-X_+$. On an eigenvector $S$ and $T$ act by scalars that depend only on the prefix $f$, so if both $y$ and $z$ are eigenvectors and $h(yz) \neq 0$, their eigenvalues satisfy one equation. That equation matches the eigenvalue of degree $n$ on one component with that of degree $n$ on its dual, and by distinctness with no other degree.
+\emph{Pairings.} $h$ vanishes off weight $(0,0)$, so only $\kappa$ of weight $(-w_1,-w_2)$ can pair with $\iota$. Integration by parts gives $h(y \cdot Lz) =\allowbreak{} h\bigl((Ly -\allowbreak{} Sy)\cdot T^2z\bigr)$ with $S = X_+X_- - q^2X_-X_+$. On an eigenvector $S$ and $T$ act by scalars that depend only on the prefix $f$, so for two eigenvectors $y, z$ it reads $c\,h(yz) = 0$, where $c$ is, up to a unit, the difference of the eigenvalue of $z$ and the one that corresponds to $y$ on the component of $z$. The eigenvalue of degree $n$ on a component corresponds to the one of degree $n$ on its dual. So for different degrees $c$ is a unit, and $h(yz) = 0$.
 
-\emph{Nonvanishing.} $\alpha^a\delta^a =\allowbreak{} \prod_{i<a}(1 +\allowbreak{} q^{2i+1}\zeta)$, so the pairing of two dual components is, up to a unit, $h\bigl((W\,P(q^{2a}\,\cdot)\,Q)(\zeta)\bigr)$ with $W =\allowbreak{} \zeta^m\prod_{i<a}(1+\allowbreak{}q^{2i+1}\zeta) \ne 0$. The form $(P,Q) \mapsto h((PQ)(\zeta))$ on $K[\zeta]$ is nondegenerate: its Gram matrix on $1, \dots, \zeta^{N}$ has entries $(-q)^{i+j}(1-q^2)/(1-q^{2(i+j+1)})$, up to the factors $(-q)^i(-q)^j(1-q^2)$ a Cauchy matrix $1/(1-x_iy_j)$ with $x_i = q^{2i}$, $y_j = q^{2j+2}$, and its determinant is nonzero because the $x_i$ are distinct, the $y_j$ are distinct and no $x_iy_j$ is $1$. Also $K[\zeta]$ is a domain, so the pairing of dual components is nondegenerate. As $v_\iota$ is orthogonal to all of the dual component except the line of $v_{\iota^*}$, $h(v_\iota v_{\iota^*}) \ne 0$. The expansion follows by pairing the given element with $v_{\iota^*}$. $\square$
+\emph{The pairing of dual vectors is a unit.} $\alpha^a\delta^a =\allowbreak{} \prod_{i<a}(1 +\allowbreak{} q^{2i+1}\zeta)$, so the pairing of $f\,P(\zeta)$ with the vector of polynomial $Q$ in the dual component is, up to a unit, $h\bigl((W\,P(q^{2a}\,\cdot)\,Q)(\zeta)\bigr)$ with $W =\allowbreak{} \zeta^m\prod_{i<a}(1+\allowbreak{}q^{2i+1}\zeta)$. The Gram matrix of the form $(P,Q) \mapsto h((PQ)(\zeta))$ on $1, \dots, \zeta^{N}$ has entries $(-q)^{i+j}(1-q^2)/(1-q^{2(i+j+1)})$, up to the factors $(-q)^i(-q)^j(1-q^2)$ a Cauchy matrix $1/(1-x_iy_j)$ with $x_i = q^{2i}$, $y_j = q^{2j+2}$, and its determinant is a unit, because the differences $x_i - x_j$ and $y_i - y_j$ for $i \ne j$ and all $1 - x_iy_j$ are units. So if $I$ is an ideal of $K$ and $h((FQ)(\zeta)) \in I$ for every $Q$, then all coefficients of $F$ lie in $I$.
+
+Now let $I$ be the ideal generated by $h(v_\iota v_{\iota^*})$, and $v_\iota = f\,P(\zeta)$. The $v_\kappa$ of the dual component span it, and $h(v_\iota v_\kappa) = 0$ for $\kappa \ne \iota^*$. So $v_\iota$ pairs with the whole dual component into $I$, and all coefficients of $W\,P(q^{2a}\,\cdot)$ lie in $I$. The lowest coefficient of $W$ is $1$, so all coefficients of $P$ lie in $I$, one after the other from the lowest. One of them is a unit. So $I = K$, and $h(v_\iota v_{\iota^*})$ is a unit. The expansion follows by pairing the given element with $v_{\iota^*}$. $\square$
 \end{proof}
 
 \begin{proposition}[{Selection rule and twisted skew symmetry of transfer between weight blocks}]
@@ -99933,7 +99971,7 @@ $D_X(x,y)$ is the transfer from the block of $y$ into the block of $x$ by transp
   \label{prop:derivation-transport-triad-conservation}
   \blockannot[compiled]{prop:derivation-transport-triad-conservation}{QOU.FluidDynamics.ModalTriad.transfer_eq_advection_nc}{quantum-observable-universe/fluid-dynamics/derivation-transport-triad-conservation.md}
   \uses{prop:twisted-transport-energy-budget}
-\emph{Let $K$ be a field with $2 \ne 0$, $\mathcal{A}$ an associative $K$-algebra, $\varphi : \mathcal{A} \to K$ a linear functional and $B(f,g) =\allowbreak{} \tfrac12\bigl(\varphi(fg) +\allowbreak{} \varphi(gf)\bigr)$. Let $X_0, X_1, \dots$ be linear maps on $\mathcal{A}$ with $X_p(fg) = X_p(f)\,g + f\,X_p(g)$ and $\varphi \circ X_p = 0$. Let $e_0, e_1, \dots \in \mathcal{A}$ have $w_n = \varphi(e_n^2) \ne 0$. Then:}
+\emph{Let $K$ be a commutative ring in which $2$ is a unit, $\mathcal{A}$ an associative $K$-algebra, $\varphi : \mathcal{A} \to K$ a linear functional and $B(f,g) =\allowbreak{} \tfrac12\bigl(\varphi(fg) +\allowbreak{} \varphi(gf)\bigr)$. Let $X_0, X_1, \dots$ be linear maps on $\mathcal{A}$ with $X_p(fg) = X_p(f)\,g + f\,X_p(g)$ and $\varphi \circ X_p = 0$. Let $e_0, e_1, \dots \in \mathcal{A}$ be such that every $w_n = \varphi(e_n^2)$ is a unit. Then:}
 
 \emph{(a) $\varphi(u \cdot X_pu) +\allowbreak{} \varphi(X_pu \cdot u) =\allowbreak{} 0$ for every $u \in \mathcal{A}$.}
 
@@ -99948,7 +99986,7 @@ $D_X(x,y)$ is the transfer from the block of $y$ into the block of $x$ by transp
 \emph{For a finite set $S$ of modes and amplitudes $a_n$, the $n$-th coordinate of the advection of $u = \sum_{r \in S}a_re_r$ by $X = \sum_{p\in S}a_pX_p$ is the Galerkin transfer,}
 
 \[
-  \frac{B(e_n, Xu)}{w_n} = \sum_{p,r \in S} C_{npr}\,a_p\,a_r, \qquad\text{and, if } 3 \ne 0 \text{ in } K, \qquad \sum_{n \in S}w_na_n\sum_{p,r\in S}C_{npr}\,a_pa_r = 0 .
+  \frac{B(e_n, Xu)}{w_n} = \sum_{p,r \in S} C_{npr}\,a_p\,a_r, \qquad\text{and, if } 3 \text{ is not a zero divisor in } K, \qquad \sum_{n \in S}w_na_n\sum_{p,r\in S}C_{npr}\,a_pa_r = 0 .
 \]
 
 The cyclic identity in (c) is Kraichnan's detailed conservation: energy is conserved within each triad. Models of the cascade usually assume it; here it follows from the Leibniz rule and $\varphi \circ X_p = 0$, which stands for incompressibility. Neither commutativity nor $\varphi(fg) = \varphi(gf)$ is needed, because the energy $\varphi(u^2)$ sees only the symmetric form $B$. The Clebsch–Gordan selection rule in (c) is a hypothesis.
@@ -99962,14 +100000,14 @@ The hypothesis that fails on $\mathcal{O}_q(\mathrm{SU}(2))$ is the untwisted Le
   \uses{prop:derivation-transport-triad-conservation}
 \emph{(a)} The sum is $\varphi(X_p(u^2)) = 0$.
 
-\emph{(b)} Polarise (a): $0 =\allowbreak{} \varphi(X_p(e_ne_r)) +\allowbreak{} \varphi(X_p(e_re_n)) =\allowbreak{} 2B(e_n, X_pe_r) +\allowbreak{} 2B(e_r, X_pe_n)$.
+\emph{(b)} Polarise (a) and use that $2$ is a unit: $0 =\allowbreak{} \varphi(X_p(e_ne_r)) +\allowbreak{} \varphi(X_p(e_re_n)) =\allowbreak{} 2B(e_n, X_pe_r) +\allowbreak{} 2B(e_r, X_pe_n)$.
 
 \emph{(c)} Symmetry and support are immediate, as the condition for a fusion triad is symmetric in its three entries. Twice the cyclic sum is
 
 \[
   \bigl(w_nD_{npr} + w_rD_{rpn}\bigr) + \bigl(w_nD_{nrp} + w_pD_{prn}\bigr) + \bigl(w_pD_{pnr} + w_rD_{rnp}\bigr),
 \]
-and each bracket is $0$ by (b). Expanding $B(e_n, Xu)$ in $a_pa_r$ gives $\sum_{p,r}D_{npr}a_pa_r$, and only the part symmetric in $p, r$ survives the sum. In the last sum rename the indices cyclically: three times it equals $\sum_{n,p,r}(w_nC_{npr} +\allowbreak{} w_pC_{prn} +\allowbreak{} w_rC_{rnp})\,a_na_pa_r =\allowbreak{} 0$.
+and each bracket is $0$ by (b). Expanding $B(e_n, Xu)$ in $a_pa_r$ gives $\sum_{p,r}D_{npr}a_pa_r$, and only the part symmetric in $p, r$ survives the sum. In the last sum rename the indices cyclically: three times it equals $\sum_{n,p,r}(w_nC_{npr} +\allowbreak{} w_pC_{prn} +\allowbreak{} w_rC_{rnp})\,a_na_pa_r =\allowbreak{} 0$, and $3$ can be cancelled when it is not a zero divisor.
 
 \emph{The commutators.} If $\varphi(fg) = \varphi(g\,\sigma f)$ and $\sigma c = c$, then $\varphi(cf -\allowbreak{} fc) =\allowbreak{} \varphi(f\,\sigma c) -\allowbreak{} \varphi(fc) =\allowbreak{} 0$. $\square$
 \end{proof}
@@ -100014,15 +100052,15 @@ On the weight-zero block of $\mathcal{O}_q(\mathrm{SU}(2))$ the eigenvectors of 
   \label{prop:little-q-legendre-norm-recurrence}
   \blockannot[compiled]{prop:little-q-legendre-norm-recurrence}{QOU.FluidDynamics.QLegendreNorm.H_eq_prod}{quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence.md}
   \uses{prop:oq-su2-q-laplacian-eigenbasis, prop:haar-energy-budget-q-laplacian}
-\emph{Let $K$ be a field, $q \in K^\times$ and $x = q^2$ not a root of unity. In $\mathcal{O}_q(\mathrm{SU}(2))$ let $\zeta = \beta\gamma$, $L = X_+X_-$ and $h$ the Haar functional. For $n \ge 0$ let $P_n \in K[\zeta]$ be the monic polynomial of degree $n$ with $LP_n = \lambda_nP_n$, where $\lambda_n = [n]_{x^{-1}}[n+1]_{x}$ and $[n]_y = 1 + y + \cdots + y^{n-1}$; it is the weight-zero eigenvector of \hyperref[prop:oq-su2-q-laplacian-eigenbasis]{the eigenbasis}. Put $H_n = h(P_n^2)$ and}
+\emph{Let $K$ be a commutative ring, $q \in K^\times$ a unit, $x = q^2$ and $[n]_y = 1 + y + \cdots + y^{n-1}$. Suppose that every $[n]_x$, $n \ge 1$, is a unit. In $\mathcal{O}_q(\mathrm{SU}(2))$ let $\zeta = \beta\gamma$, $L = X_+X_-$ and $h$ the Haar functional. For $n \ge 0$ let $P_n \in K[\zeta]$ be the monic polynomial of degree $n$ with $LP_n = \lambda_nP_n$, where $\lambda_n = [n]_{x^{-1}}[n+1]_{x}$. If every $q^n - 1$ is a unit too, it is the weight-zero eigenvector of \hyperref[prop:oq-su2-q-laplacian-eigenbasis]{the eigenbasis}. Put $H_n = h(P_n^2)$ and}
 
 \[
-  N_k = \frac{x^{2k+2}\,(x^{k+1} - 1)^4}{(x^{2k+1} - 1)(x^{2k+2} - 1)^2(x^{2k+3} - 1)} .
+  N_k = \frac{x^{2k+2}\,[k+1]_x^4}{[2k+1]_x\,[2k+2]_x^2\,[2k+3]_x} .
 \]
 
-\emph{(a) $h(P_mP_n) = 0$ for $m \ne n$, and $H_n = N_0N_1\cdots N_{n-1}$. If $K$ is ordered and $q > 0$, every $H_n$ is positive.}
+\emph{(a) $h(P_mP_n) = 0$ for $m \ne n$, and $H_n = N_0N_1\cdots N_{n-1}$. These are units. If $K$ is ordered and $q > 0$, every $H_n$ is positive.}
 
-\emph{(b) $\zeta P_n =\allowbreak{} P_{n+1} +\allowbreak{} b_nP_n +\allowbreak{} N_{n-1}P_{n-1}$ for $n \ge 1$ and $\zeta P_0 = P_1 + b_0P_0$, where $b_n = t_n - t_{n+1}$ with $t_n =\allowbreak{} \dfrac{q\,(x^n - 1)}{(x-1)(x^n+1)}$ for $n \geq 1$ and $t_0 = 0$. If $2 \ne 0$ in $K$, $b_n =\allowbreak{} \dfrac{-2q\,x^n}{(x^n+1)(x^{n+1}+1)}$ for every $n \ge 0$.}
+\emph{(b) $\zeta P_n =\allowbreak{} P_{n+1} +\allowbreak{} b_nP_n +\allowbreak{} N_{n-1}P_{n-1}$ for $n \ge 1$ and $\zeta P_0 = P_1 + b_0P_0$, where $b_n = t_n - t_{n+1}$ with $t_n = \dfrac{q\,[n]_x}{x^n+1}$ for $n \geq 1$ and $t_0 = 0$. For $n \ge 1$, $b_n =\allowbreak{} \dfrac{-2q\,x^n}{(x^n+1)(x^{n+1}+1)}$, and this holds for $n = 0$ if $2$ is a unit in $K$.}
 
 \emph{(c) $h\bigl(P_n \cdot \beta\delta \cdot X_+\allowbreak{}P_r\bigr) =\allowbreak{} 0$ for $n \ge r + 2$, and for $s \ge 0$, with $\kappa_s = q^{-1}x^{-s}[s+1]_x$,}
 
@@ -100030,20 +100068,20 @@ On the weight-zero block of $\mathcal{O}_q(\mathrm{SU}(2))$ the eigenvectors of 
   h\bigl(P_{s+2}\cdot\beta\delta\cdot X_+P_{s+1}\bigr)^2 = q^{-2}\kappa_s^2\,N_{s+1}\,H_{s+2}\,H_{s+1} .
 \]
 
-The $P_n$ are the little $q$-Legendre polynomials, the zonal spherical functions of quantum $\mathrm{SU}(2)$ \cite{koornwinder1990}, \cite{gasper-rahman-2004}; the formulas here are for the Haar functional over any field. Part (c) is a triad: the velocity mode $\beta\delta$ has spin one and moves energy from the mode $P_r$ to $P_n$ along $X_+$. It raises the degree by at most one, and the size of the one raising coupling is given by the norms and the explicit factor $q^{-1}\kappa_s$. The weights satisfy the condition $a + m = 0$ of \hyperref[prop:triad-weight-selection-twisted-skew]{the selection rule}, so $h(P_n\,\beta\delta\cdot X_+\allowbreak{}P_r) =\allowbreak{} -h\bigl(P_r\cdot X_+\allowbreak{}(P_n\,\beta\delta)\bigr)$ with no power of $q$. This is not skewness between $P_n$ and $P_r$, because $X_+$ also acts on $\beta\delta$: for instance $h(P_1\,\beta\delta\cdot X_+P_0) = 0$ while $h(P_0\,\beta\delta\cdot X_+\allowbreak{}P_1) \ne 0$. How the coupling behaves as $q \to 1$ is \hyperref[prop:raising-coupling-range-near-one]{a separate result}.
+The $P_n$ are the little $q$-Legendre polynomials, the zonal spherical functions of quantum $\mathrm{SU}(2)$ \cite{koornwinder1990}, \cite{gasper-rahman-2004}; the formulas here are for the Haar functional over a commutative ring. If $K$ is a field, the hypothesis holds when $x$ is not a root of unity. It also holds for $q = \pm 1$ in a ring that contains $\mathbb{Q}$. There $[n]_x = n$, and $P_n$ is, up to a sign, the monic shifted Legendre polynomial in $-q\zeta$. Part (c) is a triad: the velocity mode $\beta\delta$ has spin one and moves energy from the mode $P_r$ to $P_n$ along $X_+$. It raises the degree by at most one, and the size of the one raising coupling is given by the norms and the explicit factor $q^{-1}\kappa_s$. The weights satisfy the condition $a + m = 0$ of \hyperref[prop:triad-weight-selection-twisted-skew]{the selection rule}, so $h(P_n\,\beta\delta\cdot X_+\allowbreak{}P_r) =\allowbreak{} -h\bigl(P_r\cdot X_+\allowbreak{}(P_n\,\beta\delta)\bigr)$ with no power of $q$. This is not skewness between $P_n$ and $P_r$, because $X_+$ also acts on $\beta\delta$: for instance $h(P_1\,\beta\delta\cdot X_+P_0) = 0$ while $h(P_0\,\beta\delta\cdot X_+\allowbreak{}P_1) \ne 0$. How the coupling behaves as $q \to 1$ is \hyperref[prop:raising-coupling-range-near-one]{a separate result}.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof: Haar norms, recurrence and raising coupling of the little q-Legendre modes}]
   \label{prf:little-q-legendre-norm-recurrence}
   \blockannot[compiled]{prf:little-q-legendre-norm-recurrence}{QOU.FluidDynamics.QLegendreNorm.H_eq_prod}{quantum-observable-universe/fluid-dynamics/little-q-legendre-norm-recurrence-proof.md}
   \uses{prop:little-q-legendre-norm-recurrence, prop:weight-block-ladder-q-laplacian}
-\emph{Orthogonality.} On $K[\zeta]$ part (b) of \hyperref[prop:haar-energy-budget-q-laplacian]{the $q$-Laplacian budget} gives $h(a\cdot Lb) =\allowbreak{} -q^2h(X_+\allowbreak{}a\cdot X_-\allowbreak{}b)$, and by part (d) of \hyperref[prop:weight-block-ladder-q-laplacian]{the ladder} $X_+a\cdot X_-b$ is symmetric in $a, b \in K[\zeta]$. So $L$ is symmetric for $h$. The eigenvalues are distinct: $\lambda_n - \lambda_k$ is a nonzero multiple of $(x^{n-k}-1)(x^{n+k+1}-1)$.
+\emph{Orthogonality.} On $K[\zeta]$ part (b) of \hyperref[prop:haar-energy-budget-q-laplacian]{the $q$-Laplacian budget} gives $h(a\cdot Lb) =\allowbreak{} -q^2h(X_+\allowbreak{}a\cdot X_-\allowbreak{}b)$, and by part (d) of \hyperref[prop:weight-block-ladder-q-laplacian]{the ladder} $X_+a\cdot X_-b$ is symmetric in $a, b \in K[\zeta]$. So $L$ is symmetric for $h$, and $(\lambda_n -\allowbreak{} \lambda_k)\,h(P_nP_k) =\allowbreak{} 0$. For $k < n$ we have $x^n(\lambda_n -\allowbreak{} \lambda_k) =\allowbreak{} x\,[n-\allowbreak{}k]_x\,[n+\allowbreak{}k+\allowbreak{}1]_x$, a unit. So $h(P_nP_k) = 0$, and $h(P_nQ) = 0$ for every $Q$ of degree less than $n$, since $Q$ is a combination of $P_0, \dots, P_{n-1}$.
 
-\emph{Coefficients.} From $L\zeta^{k+1} =\allowbreak{} q\,[k+\allowbreak{}1]_{x^{-1}}[k+\allowbreak{}1]_x\,\zeta^k +\allowbreak{} \lambda_{k+1}\zeta^{k+1}$, the coefficients $a_j$ of $P_n$ satisfy $(\lambda_n -\allowbreak{} \lambda_j)\,a_j =\allowbreak{} q\,[j+\allowbreak{}1]_{x^{-1}}[j+\allowbreak{}1]_x\,a_{j+1}$. With $a_n = 1$ this gives $a_{n-1} = t_n$ and $a_{n-2}$ in closed form.
+\emph{Coefficients.} From $L\zeta^{k+1} =\allowbreak{} q\,[k+\allowbreak{}1]_{x^{-1}}[k+\allowbreak{}1]_x\,\zeta^k +\allowbreak{} \lambda_{k+1}\zeta^{k+1}$, the coefficients $a_j$ of $P_n$ satisfy $(\lambda_n -\allowbreak{} \lambda_j)\,a_j =\allowbreak{} q\,[j+\allowbreak{}1]_{x^{-1}}[j+\allowbreak{}1]_x\,a_{j+1}$. As the $\lambda_n - \lambda_j$ are units, there is exactly one solution with $a_n = 1$. It has $a_{n-1} = t_n$, where $x^n + 1$ is a unit because $[2n]_x = [n]_x(x^n + 1)$, and it gives $a_{n-2}$ in closed form.
 
-\emph{(b)} $\zeta P_n -\allowbreak{} P_{n+1} -\allowbreak{} (t_n -\allowbreak{} t_{n+1})P_n$ has degree less than $n$. For $j \le n-2$ it is orthogonal to $P_j$, because $h(\zeta P_nP_j) =\allowbreak{} h(P_n\cdot\zeta P_j) =\allowbreak{} 0$. As $h(P_j^2) \ne 0$ by \hyperref[prop:oq-su2-q-laplacian-eigenbasis]{the eigenbasis}, it is a multiple $c\,P_{n-1}$. Comparing the coefficients of $\zeta^{n-1}$ gives $c$ from $t_n$, $t_{n+1}$ and the $a_{n-2}$ of $P_n$ and $P_{n+1}$, and the rational function obtained is $N_{n-1}$. The closed form of $b_n$ is a subtraction of fractions; $x^n + 1 \ne 0$ for $n \ge 1$ since otherwise $x^{2n} = 1$.
+\emph{(a)} Put $R = \zeta P_n - P_{n+1} - b_nP_n$ for $n \ge 1$. It has degree less than $n$, and its coefficient $c$ of $\zeta^{n-1}$ is given by $t_n$, $t_{n+1}$ and the $a_{n-2}$ of $P_n$ and $P_{n+1}$. Clearing denominators shows $c = N_{n-1}$; the denominators are products of units $[j]_x$. Now $h(P_{n-1}\cdot\zeta P_n) =\allowbreak{} h(\zeta P_{n-1}\cdot P_n) =\allowbreak{} H_n$, because $\zeta P_{n-1} - P_n$ has degree less than $n$. The left side is also $h(P_{n-1}R) = c\,H_{n-1}$, by orthogonality. So $H_n = N_{n-1}H_{n-1}$, and $H_0 = 1$. Every $N_k$ is a unit, and for $q > 0$ it is positive, since all $[j]_x$ with $j \ge 1$ are.
 
-\emph{(a)} $H_n =\allowbreak{} h(\zeta P_{n-1}\cdot P_n) =\allowbreak{} h(P_{n-1}\cdot\zeta P_n) =\allowbreak{} N_{n-1}H_{n-1}$ and $H_0 = 1$. If $q > 0$ and $x \ne 1$, the numerator of $N_k$ is positive, and in the denominator the factors $x^{2k+1}-1$ and $x^{2k+3}-1$ have the same sign.
+\emph{(b)} The polynomial $S = R - N_{n-1}P_{n-1}$ has degree less than $n - 1$. For $j \le n-2$ it is orthogonal to $P_j$, because $h(\zeta P_nP_j) =\allowbreak{} h(P_n\cdot\zeta P_j) =\allowbreak{} 0$. The $H_j$ are units, so all coefficients of $S$ in the basis $P_0, \dots, P_{n-2}$ are $0$, and $S = 0$. The case of $P_0$ is $P_1 = \zeta + t_1$. For the closed form of $b_n$, $(x-\allowbreak{}1)\bigl([n]_x(x^{n+1}+\allowbreak{}1) -\allowbreak{} [n+\allowbreak{}1]_x(x^n+\allowbreak{}1)\bigr) =\allowbreak{} -2(x-\allowbreak{}1)x^n$, and the factor $x - 1$ can be cancelled because this is an identity of polynomials in $x$. For $n = 0$ the denominator $x^0 + 1$ is $2$.
 
 \emph{(c)} By \hyperref[prop:weight-block-ladder-q-laplacian]{the ladder}, $X_+\allowbreak{}\zeta^{k+1} =\allowbreak{} q^{-1}[k+\allowbreak{}1]_{x^{-1}}\,\alpha\gamma\,\zeta^k$ and $\beta\delta\,\alpha\gamma =\allowbreak{} \zeta +\allowbreak{} q^{-1}\zeta^2$. So $\beta\delta\cdot X_+\allowbreak{}\zeta^{k+1} =\allowbreak{} \kappa_k\,(\zeta^{k+1} +\allowbreak{} q^{-1}\zeta^{k+2})$, using $[k+1]_{x^{-1}} = x^{-k}[k+1]_x$. The product $\beta\delta\cdot X_+P_r$ has degree at most $r+1$, so it is orthogonal to $P_n$ for $n \ge r+2$. For $r = s+1$ its coefficient of $\zeta^{s+2}$ is $q^{-1}\kappa_s$, so the coupling is $q^{-1}\kappa_sH_{s+2}$. Square it and use $H_{s+2} = N_{s+1}H_{s+1}$. $\square$
 \end{proof}
@@ -100098,15 +100136,15 @@ The counit $\epsilon$ vanishes on $u_i$ for $i \ne 0$, by torus weight, and henc
   \label{prop:raising-coupling-range-near-one}
   \blockannot[compiled]{prop:raising-coupling-range-near-one}{QOU.FluidDynamics.QLegendreClassical.Rcz_bounds}{quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one.md}
   \uses{prop:little-q-legendre-norm-recurrence}
-\emph{Let $K$ be a field and $q \in K^\times$. For $s \ge 0$, $x = q^2$ and $[n]_x = 1 + \cdots + x^{n-1}$ put}
+\emph{Let $K$ be a commutative ring and $q \in K^\times$ a unit, $x = q^2$ and $[n]_x = 1 + \cdots + x^{n-1}$. Suppose that every $[n]_x$, $n \ge 1$, is a unit. For $s \ge 0$ put}
 
 \[
   R_s(q) = q^{-4}x^{-2s}\,[s+1]_x^2\cdot\frac{x^{2s+4}\,[s+2]_x^4}{[2s+3]_x\,[2s+4]_x^2\,[2s+5]_x} .
 \]
 
-\emph{(a) If $x$ is not a root of unity, $R_s(q)$ is the normalised square $h(P_{s+2}\cdot\beta\delta\cdot X_+\allowbreak{}P_{s+1})^2/\bigl(h(P_{s+2}^2)\,h(P_{s+1}^2)\bigr)$ of the raising coupling of \hyperref[prop:little-q-legendre-norm-recurrence]{the little $q$-Legendre modes}. At $q = 1$ in characteristic $0$, $R_s(1) =\allowbreak{} \dfrac{(s+1)^2(s+2)^4}{(2s+3)(2s+4)^2(2s+5)}$.}
+\emph{(a) $R_s(q)$ is the normalised square $h(P_{s+2}\cdot\beta\delta\cdot X_+\allowbreak{}P_{s+1})^2/\bigl(h(P_{s+2}^2)\,h(P_{s+1}^2)\bigr)$ of the raising coupling of \hyperref[prop:little-q-legendre-norm-recurrence]{the little $q$-Legendre modes}. If $K$ contains $\mathbb{Q}$, the hypothesis holds at $q = 1$, and $R_s(1) =\allowbreak{} \dfrac{(s+1)^2(s+2)^4}{(2s+3)(2s+4)^2(2s+5)}$.}
 
-\emph{Let $K$ moreover be ordered and $q > 0$. Then:}
+\emph{Let $K$ be an ordered field and $q > 0$. Then every $[n]_x$ is a unit, and:}
 
 \emph{(b) $R_s(1) \ge (s+1)^2/16$. If $q \ge 1$, $R_s(q)\,x^{10s+14} \ge (s+1)^2/16$. If $q > 1$, $R_s(q)\,x^{2s}\,(x-\allowbreak{}1)^3(x^2-\allowbreak{}1)^2(x^3-\allowbreak{}1) \le\allowbreak{} x^4$.}
 
@@ -100127,7 +100165,7 @@ This is a statement about one family of couplings. It does not say how much ener
   \label{prf:raising-coupling-range-near-one}
   \blockannot[compiled]{prf:raising-coupling-range-near-one}{QOU.FluidDynamics.QLegendreClassical.Rcz_bounds}{quantum-observable-universe/fluid-dynamics/raising-coupling-range-near-one-proof.md}
   \uses{prop:raising-coupling-range-near-one}
-\emph{(a)} By part (c) of \hyperref[prop:little-q-legendre-norm-recurrence]{the norm result} the normalised square is $q^{-2}\kappa_s^2N_{s+1}$ with $\kappa_s^2 = q^{-2}x^{-2s}[s+1]_x^2$. In $N_{s+1}$ each factor $x^n - 1$ is $(x-1)[n]_x$, and the four powers of $x - 1$ above and below cancel. The result has no pole at $x = 1$, where $[n]_1 = n$.
+\emph{(a)} By part (c) of \hyperref[prop:little-q-legendre-norm-recurrence]{the norm result} the normalised square is $q^{-2}\kappa_s^2N_{s+1}$ with $\kappa_s^2 = q^{-2}x^{-2s}[s+1]_x^2$. The denominators are products of units $[n]_x$, and $h(P_{s+2}^2)$, $h(P_{s+1}^2)$ are units. At $x = 1$, $[n]_1 = n$.
 
 \emph{(b)} At $q = 1$, $(s+\allowbreak{}2)^4/\bigl((2s+\allowbreak{}3)(2s+\allowbreak{}4)^2(2s+\allowbreak{}5)\bigr) =\allowbreak{} (s+\allowbreak{}2)^2/\bigl(4(2s+\allowbreak{}3)(2s+\allowbreak{}5)\bigr) \ge\allowbreak{} 1/16$, since $4(s+2)^2 \geq (2s+3)(2s+5)$. For $x \ge 1$ use $n \le [n]_x \le n\,x^{n-1}$ in the numerator and the denominator; the powers of $x$ in the denominator are absorbed by $x^{10s+14}$. For $x > 1$ use $[n]_x \le x^n/(x-1)$ in the numerator, and $[2s+j]_x \ge x^{2s}[j]_x$ for $j = 3, 4, 5$ in the denominator. This gives $R_s(q)\,x^{2s}(x-\allowbreak{}1)^6 \le\allowbreak{} x^{12}/([3]_x[4]_x^2[5]_x)$. Multiply by $[2]_x^2[3]_x$ and use $[4]_x = (1+x^2)[2]_x$, $(1+x^2)^2 \ge x^4$ and $[5]_x \ge x^4$.
 
@@ -104877,7 +104915,7 @@ The molecular-binding framework uses the Hartree energy $E_h = m_e c_q^{2}\,\alp
   C(q) \;=\; h\,\bigl(\dim_q V_{(2,2)}\bigr)^{2},
 \]
 
-\emph{Here $\alpha_{EM} =\allowbreak{} 1/(q\,[9]_q\,[10]_q) \in R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$. The categorical coefficient $C(q)$ is the EM-block Plancherel-square, not a free parameter. The archimedean evaluation of $\rho_{(2,2)}$ up to the $\mathrm{Cal}_e$ energy unit $m_e c^{2}$ is $E_h = m_e c_q^{2}\,\alpha_{EM}^{2}$.}
+\emph{Here $\alpha_{EM} =\allowbreak{} 1/(q\,[9]_q\,[10]_q) \in \mathrm{Frac}(R)$, with $R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$. The categorical coefficient $C(q)$ is the EM-block Plancherel-square, not a free parameter. The archimedean evaluation of $\rho_{(2,2)}$ up to the $\mathrm{Cal}_e$ energy unit $m_e c^{2}$ is $E_h = m_e c_q^{2}\,\alpha_{EM}^{2}$.}
 
 \begin{quote}
 \textbf{Historical framing.} The investigation opened from a weaker $J^{1}$-vanishing claim about the Markov-layer LP dual $y_{\mathrm{cov}} =\allowbreak{} c_2\,\alpha^{2} +\allowbreak{} O(\alpha^{4})$. The separated-atom point is a kink. Therefore $y_{\mathrm{cov}}$ is $O(\alpha)$, not $O(\alpha^{2})$. The $\alpha^{2}$ scaling is real but lives in the q-dimension layer, not the Markov layer. The trace-ratio above is the live statement; the $y_{\mathrm{cov}}$ form is superseded.
@@ -104885,7 +104923,7 @@ The molecular-binding framework uses the Hartree energy $E_h = m_e c_q^{2}\,\alp
 
 \textbf{A conditional theorem.}
 
-Every mechanism question is resolved. The coupling-parity routes are refuted. The $\alpha_{EM}^{2}$ scaling is exact in $R$. The archimedean realisation is the known $q_0$-evaluation / Bloch–Suslin pairing. The $(2,2) = \mathrm{EM}$ channel is grounded in the covalent-pair structure. The statement is not closed. By the framework's three-calibration design, the statement cannot be unconditional. The energy unit $m_e c^{2}$ is $\mathrm{Cal}_e$. The residual contains exactly three named items:
+Every mechanism question is resolved. The coupling-parity routes are refuted. The $\alpha_{EM}^{2}$ scaling is exact in $\mathrm{Frac}(R)$. The archimedean realisation is the known $q_0$-evaluation / Bloch–Suslin pairing. The $(2,2) = \mathrm{EM}$ channel is grounded in the covalent-pair structure. The statement is not closed. By the framework's three-calibration design, the statement cannot be unconditional. The energy unit $m_e c^{2}$ is $\mathrm{Cal}_e$. The residual contains exactly three named items:
 
 \begin{enumerate}
   \item \textbf{The $(2,2) = \mathrm{EM}$ identification.} The channel $(2,2)$ is the unique self-transpose summand of $\mathrm{Ind}_{S_2\times S_2}^{S_4}(\mathrm{sgn}\boxtimes\mathrm{sgn})$. This rests on the physical input that a covalent bond equals two EM singlets.
@@ -128331,6 +128369,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:photon-augmentation-jet]{prop} & The augmentation jet of $H_n(q)$ vanishes, and a photon is not augmentation-normalised & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonAugmentationStatement/QOU.PhotonJet.photon_augmentation_jet_statement}{\texttt{QOU.\allowbreak{}Photon\allowbreak{}Jet.\allowbreak{}photon\_\allowbreak{}augmentation\_\allowbreak{}jet\_\allowbreak{}statement}} \\
 \hyperref[prop:binding-period-involution-statistic]{prop} & The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} +\allowbreak{} \mathrm{content} \circ \mathrm{RSK}$ & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.InvolutionStatisticGeneral/QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Involution\allowbreak{}Statistic\allowbreak{}General.\allowbreak{}binding\_\allowbreak{}period\_\allowbreak{}involution\_\allowbreak{}statistic\_\allowbreak{}general}} \\
 \hyperref[prop:kl-bar-hecke-anti-involution]{prop} & The bar anti-involution $\sigma_i \mapsto \sigma_i^{-1}$ of the Hecke algebra & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.KLBarMarkovRingFirst/QOU.MassTheory.KLBarMarkovRingFirst.kl_bar_hecke_anti_involution}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}KLBar\allowbreak{}Markov\allowbreak{}Ring\allowbreak{}First.\allowbreak{}kl\_\allowbreak{}bar\_\allowbreak{}hecke\_\allowbreak{}anti\_\allowbreak{}involution}} \\
+\hyperref[prop:bar-fixed-normal-forms]{prop} & The bar involution fixes no standard basis element except $1$ & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BarFixedNormalForms/HeckeTemperleyLieb.BarFixedNormalForms.bar_fixed_normal_forms}{\texttt{Hecke\allowbreak{}Temperley\allowbreak{}Lieb.\allowbreak{}Bar\allowbreak{}Fixed\allowbreak{}Normal\allowbreak{}Forms.\allowbreak{}bar\_\allowbreak{}fixed\_\allowbreak{}normal\_\allowbreak{}forms}} \\
 \hyperref[prop:borromean-decuplet]{prop} & The baryon decuplet as symmetric Borromean channel & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit/QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Hyperbolic\allowbreak{}Meson\allowbreak{}Clasp\allowbreak{}And\allowbreak{}Diquark\allowbreak{}Split.\allowbreak{}quantum\_\allowbreak{}cube\_\allowbreak{}3x3x3\_\allowbreak{}and\_\allowbreak{}decuplet\_\allowbreak{}10}} \\
 \hyperref[prop:baryon-octet-decomposition]{prop} & The baryon octet and the degeneracy of its weight diagram & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.BaryonOctetDecomposition/QOU.Eightfold.BaryonOctet.baryon_octet_decomposition}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Baryon\allowbreak{}Octet.\allowbreak{}baryon\_\allowbreak{}octet\_\allowbreak{}decomposition}} \\
 \hyperref[prop:baxterised-hecke-ybe]{prop} & The Baxterised Hecke generator: Yang-Baxter equation, commuting transfer matrices, Hamiltonian & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.BaxterisedChain/QOU.BaxterisedTransfer.baxterised_hecke_chain}{\texttt{QOU.\allowbreak{}Baxterised\allowbreak{}Transfer.\allowbreak{}baxterised\_\allowbreak{}hecke\_\allowbreak{}chain}} \\
@@ -128355,6 +128394,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:sw-classical-jet-exactness]{prop} & The classical-jet prolongation of $\lambda_{\mathrm{SW}}$ is exact for $n \ge 1$ & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.SwClassicalJetExactness/QOU.Brings.sw_classical_jet_exactness_statement}{\texttt{QOU.\allowbreak{}Brings.\allowbreak{}sw\_\allowbreak{}classical\_\allowbreak{}jet\_\allowbreak{}exactness\_\allowbreak{}statement}} \\
 \hyperref[prop:su2-clebsch-gordan]{prop} & The Clebsch--Gordan decomposition for $\mathrm{SU}(2)$ and its symmetric and alternating parts & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Representations.SU2Group.ClebschGordan/QOU.SU2.clebsch_gordan}{\texttt{QOU.\allowbreak{}SU2.\allowbreak{}clebsch\_\allowbreak{}gordan}} \\
 \hyperref[prop:fermion-boson-knot-link]{prop} & The closure of $\sigma_0^n \in B_2$ is a knot for odd $n$ and a two-component link for even $n$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.FermionBosonKnotLink/QOU.BraidsAndKnots.FermionBosonKnotLink.t2_knot_iff_odd_link_iff_even}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Fermion\allowbreak{}Boson\allowbreak{}Knot\allowbreak{}Link.\allowbreak{}t2\_\allowbreak{}knot\_\allowbreak{}iff\_\allowbreak{}odd\_\allowbreak{}link\_\allowbreak{}iff\_\allowbreak{}even}} \\
+\hyperref[prop:closure-winding-weight]{prop} & The torus weight of a closed braid & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.ClosureReebWeight/QOU.BraidsAndKnots.ClosureReebWeight.closure_winding_weight}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Closure\allowbreak{}Reeb\allowbreak{}Weight.\allowbreak{}closure\_\allowbreak{}winding\_\allowbreak{}weight}} \\
 \hyperref[prop:five-two-saddle-pair-collision]{prop} & The collision of the complex pair of deformed $5_2$ saddles, in closed form & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Nuclear.FiveTwoCollisionExact/QOU.QBeta.FiveTwoDeformedSaddle.collision_eq_arccos}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Five\allowbreak{}Two\allowbreak{}Deformed\allowbreak{}Saddle.\allowbreak{}collision\_\allowbreak{}eq\_\allowbreak{}arccos}} \\
 \hyperref[prop:sm-colour-three-strand-action]{prop} & The colour action on the tensor cube of the colour triplet commutes with the crossings & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.FureyIdealTowerTest/QOU.Eightfold.FureyIdeal.colour_three_strand}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Furey\allowbreak{}Ideal.\allowbreak{}colour\_\allowbreak{}three\_\allowbreak{}strand}} \\
 \hyperref[prop:colour-ladder-massive-kenyon-chain]{prop} & The colour ladder is a massive one-dimensional Kenyon chain & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.MTower.TriangularStrip/QOU.MassTheory.MTower.KenyonChainKron.colour_ladder_massive_kenyon_chain}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}MTower.\allowbreak{}Kenyon\allowbreak{}Chain\allowbreak{}Kron.\allowbreak{}colour\_\allowbreak{}ladder\_\allowbreak{}massive\_\allowbreak{}kenyon\_\allowbreak{}chain}} \\
@@ -128556,6 +128596,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:he4-two-row-dominance]{prop} & The two-row stratum carries the whole Markov trace $\mathrm{tr}_M(\beta_{^4\mathrm{He}})$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.He4TwoRowDominance/QOU.BraidKnot.He4TwoRowDominance.he4_trace_eq_two_row_sum}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}He4\allowbreak{}Two\allowbreak{}Row\allowbreak{}Dominance.\allowbreak{}he4\_\allowbreak{}trace\_\allowbreak{}eq\_\allowbreak{}two\_\allowbreak{}row\_\allowbreak{}sum}} \\
 \hyperref[prop:universal-calculus-karoubi]{prop} & The universal one-forms split off in the Karoubi envelope & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/DynamicsOfTheVacuum.UniversalCalculusKaroubi/QOU.DynamicsOfTheVacuum.OmegaOne.omega_one_karoubi}{\texttt{QOU.\allowbreak{}Dynamics\allowbreak{}Of\allowbreak{}The\allowbreak{}Vacuum.\allowbreak{}Omega\allowbreak{}One.\allowbreak{}omega\_\allowbreak{}one\_\allowbreak{}karoubi}} \\
 \hyperref[prop:vacuum-loop-extension]{prop} & The vacuum extension of a loop value & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.VacuumLoopExtension/QOU.Core.VacuumLoopExtension.vacuum_loop_extension}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Vacuum\allowbreak{}Loop\allowbreak{}Extension.\allowbreak{}vacuum\_\allowbreak{}loop\_\allowbreak{}extension}} \\
+\hyperref[prop:baryon-product-from-alt]{prop} & The Vandermonde of the colour-sheet velocities & Ch 32 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.BaryonIntegrand/QOU.BringsSurface.BaryonIntegrand.baryon_integrand}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}Baryon\allowbreak{}Integrand.\allowbreak{}baryon\_\allowbreak{}integrand}} \\
 \hyperref[prop:higgs-vacuum-residual-idempotent]{prop} & The vacuum idempotent $e = t^{-1}\varrho\varrho^{*}$, its residual, and the symmetric split of $\mathrm{id} - e \otimes e$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.HiggsVacuumResidual/QOU.QuantumObservableUniverses.PointCopoint.higgs_vacuum_residual_idempotent}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}Point\allowbreak{}Copoint.\allowbreak{}higgs\_\allowbreak{}vacuum\_\allowbreak{}residual\_\allowbreak{}idempotent}} \\
 \hyperref[prop:vertex-operator-tower-graph]{prop} & The vertex operator acts on the tower graph: given matrix units on each block, the Bratteli path action and the Kron tower agree on commuting new-strand pivots & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.QuantumObservableUniverses.VertexOperatorTowerStar/QOU.QuantumObservableUniverses.VertexOperatorTowerStar.star_formula}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}Vertex\allowbreak{}Operator\allowbreak{}Tower\allowbreak{}Star.\allowbreak{}star\_\allowbreak{}formula}} \\
 \hyperref[prop:vertex-operator-path-action]{prop} & The vertex operator on the Bratteli graph: modes act level by level, with Markov weights on the edges & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.QuantumObservableUniverses.VertexOperatorTowerGraph/QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.mode_eq_left_mul}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}Vertex\allowbreak{}Operator\allowbreak{}Tower\allowbreak{}Graph.\allowbreak{}mode\_\allowbreak{}eq\_\allowbreak{}left\_\allowbreak{}mul}} \\
@@ -128804,7 +128845,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:q-plancherel-asymptotic-skeleton]{conj} & Asymptotic skeleton of the q-Plancherel measure $\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space & Ch 33 & — \\
 \hyperref[conj:root-of-unity-mtc-truncation]{conj} & At a root of unity, the truncated $U_q(\mathfrak{sl}_2)$ category gives the non-abelian anyons & Ch 24 & — \\
 \hyperref[conj:averaging-resonance-rule]{conj} & Averaging-resonant rung selection: $k_{\mathrm{res}}(n_{\mathrm{total}}) =\allowbreak{} \lfloor n_{\mathrm{total}}/2 \rfloor +\allowbreak{} \mathbb{1}_{\mathrm{wrap}}$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.AveragingResonanceRule/QOU.BraidKnot.AveragingResonanceRule.AveragingResonanceRule}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Averaging\allowbreak{}Resonance\allowbreak{}Rule.\allowbreak{}Averaging\allowbreak{}Resonance\allowbreak{}Rule}} \\
-\hyperref[conj:bar-involution-invariance]{conj} & Bar-involution invariance of Type-B-folded normal forms & Ch 24 & — \\
 \hyperref[conj:baryon-number-superselection]{conj} & Baryon number modulo three and the proton ground state & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.BaryonNumberSuperselection/QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Baryon\allowbreak{}Sector.\allowbreak{}Baryon\allowbreak{}Number\allowbreak{}Mod\allowbreak{}Superselection}} \\
 \hyperref[conj:fcc-gamow-teller-halflife-selection]{conj} & Behrens--Bühring composite nuclear beta half-life law on $\Lambda_{\mathrm{FCC}}$ sector matrix elements & Ch 33 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.FccGamowTellerSelection/QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Fcc\allowbreak{}Gamow\allowbreak{}Teller\allowbreak{}Selection.\allowbreak{}Fcc\allowbreak{}Gamow\allowbreak{}Teller\allowbreak{}Selection\allowbreak{}Class}} \\
 \hyperref[conj:bigbang-heatdeath]{conj} & Big Bang and heat-death functors as evaluations at named surreal endpoints & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.Conjectures/QOU.AppendixSurreals.BigBangHeatDeath}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}Big\allowbreak{}Bang\allowbreak{}Heat\allowbreak{}Death}} \\
@@ -129047,7 +129087,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:q-harmonic-flow]{conj} & The aether field $q(p)$ evolves by the $q$-harmonic-map heat flow $\partial_t q = -\Delta_q q$ & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QHarmonicFlow/QOU.LocalQ.QHarmonicFlow}{\texttt{QOU.\allowbreak{}Local\allowbreak{}Q.\allowbreak{}QHarmonic\allowbreak{}Flow}} \\
 \hyperref[conj:substrate-parameter-locality]{conj} & The aether deformation parameter is a local value, and the constants it fixes drift together & Ch 33 & — \\
 \hyperref[conj:shared-g-within-large-nc-band]{conj} & The axial and magnetic spin-isospin elements agree within the large-$N_c$ band & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.NucleonMagneticMoment/QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Nucleon\allowbreak{}Magnetic\allowbreak{}Moment.\allowbreak{}Shared\allowbreak{}GWithin\allowbreak{}Large\allowbreak{}Nc\allowbreak{}Band}} \\
-\hyperref[conj:baryon-product-from-alt]{conj} & The baryon integrand is the $\mathrm{Alt}^3$ Vandermonde of the color-sheet velocities & Ch 32 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.BaryonProductFromAlt/QOU.Archimedean.baryonProductFromAlt}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}baryon\allowbreak{}Product\allowbreak{}From\allowbreak{}Alt}} \\
 \hyperref[conj:c1-ggm-bar-parity-faces]{conj} & The binding q-lift module and the resurgent Stokes carrier are bar-parity conjugate faces & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.DoorVParityNoIdentity/QOU.Mass.DoorVParityNoIdentity.doorV_parity_no_identity}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Door\allowbreak{}VParity\allowbreak{}No\allowbreak{}Identity.\allowbreak{}door\allowbreak{}V\_\allowbreak{}parity\_\allowbreak{}no\_\allowbreak{}identity}} \\
 \hyperref[conj:bar-parity-split]{conj} & The binding trace and the $\mathfrak{Q}_\beta$ residue are the bar-even and bar-odd parts of one fibre element & Ch 22 & — \\
 \hyperref[conj:proton-normaliser-kl-coordinate]{conj} & The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate & Ch 7 & — \\
