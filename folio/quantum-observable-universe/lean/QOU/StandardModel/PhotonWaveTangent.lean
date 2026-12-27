@@ -4,24 +4,26 @@ import QOU.StandardModel.HeckeH3Model
 # The photon and the tangent of the pilot wave
 
 `a = σ₀`, `b = σ₁` satisfy the `H₃(q)` relations over a commutative ring `R`, `h = q - q⁻¹`,
-`V = σ₀σ₁⁻¹ = σ₀(σ₁ - h)`, `W = span{σ₀, σ₁, V}`.
+`V = σ₀σ₁⁻¹ = σ₀(σ₁ - h)`. The photon directions are the combinations of `σ₀, σ₁, V` (`InW`).
 
-An *ordered step* of the wave acts once on each pair of neighbouring strands, in a fixed order:
-`step f g = (1 + f σ₀)(1 + g σ₁)`. It is the definition of `def:wave-step`: a choice, not a consequence of the photon's definition.
+An *ordered step* of the wave acts at most once on each pair of neighbouring strands, in a fixed
+order: `step a b f g = (1 + f σ₀)(1 + g σ₁)`. It is the definition of `def:wave-step`: a choice, not
+a consequence of the photon's definition.
 
-* `step_eq_photon`: every ordered step is a photon, `γ(f + h f g, g, f g)`.
-* `span_steps`: `W` is the span of the differences `step f g - 1`.
-* `step_first_order`, `V_not_first_order`: to first order at `1` a step reaches only
-  `span{σ₀, σ₁}`, and `V` is not there. `V` enters with the product `f g`.
-* `photon_is_step_iff`: a photon is one ordered step iff `φ₀₁ = (φ₀ - h φ₀₁) φ₁`.
-* `wave_step_photon_directions`: these four statements together, in the regular model of `H₃(q)`.
+`IsH3 h a b` says that `a, b` satisfy the relations and that the six normal forms
+`1, a, b, ab, ba, aba` are linearly independent. This holds in `H₃(q)`, which is free on them; the
+regular model satisfies it (`isH3_model`). Spaces of directions are given by predicates closed
+under sums and multiples (`IsSpace`), and `InSpan P` is membership in every space containing `P`.
+
+* `wave_step_photon_directions`: every ordered step is the photon `γ(f + h f g, g, f g)`; the
+  differences `step f g - 1` span the photon directions; to first order at `1` a step reaches only
+  combinations of `σ₀, σ₁`, and `V` is not one; a photon is one ordered step iff
+  `φ₀₁ = (φ₀ - h φ₀₁) φ₁`.
 * `reversed_step_not_photon`: with the other order and `f g ≠ 0`, a step is not in `span{1} + W`.
-* `gW_conj_stable`, `W_le_gW`, `gW_least`: the least submodule that contains `W` and is stable under
-  conjugation by `σ₀^{±1}`, `σ₁^{±1}` is `𝔤_W`. It contains `σ₀σ₁σ₀` (`electron_mem_of_stable`).
-* `skew_part`, `sym_part_eq_zero`: for the anti-involution fixing `σ₀, σ₁`, the skew part of a
-  photon direction is `φ₀₁ [σ₀, σ₁]`, and its symmetric part vanishes only for zero weights
-  (up to 2-torsion).
-* `readout_variation`: the first variation of a cyclic readout sees only the symmetric part.
+* `inG_isSpace`, `inG_of_inW`, `inG_conjStable`, `inG_least`: the elements with zero coefficient on
+  `1` are the least space that contains the photon directions and is stable under conjugation by
+  `σ₀^{±1}`, `σ₁^{±1}`. It contains `σ₀σ₁σ₀` (`electron_of_stable`), which is not in
+  `span{1} + W` (`electron_not_photon`).
 
 -- Ref: [leitner2026] def:wave-step, prop:wave-step-photon-directions,
 -- rem:intrinsic-photon-directions
@@ -31,19 +33,48 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.PhotonWaveTangent
 
-open QOU.HeckeH3Model
 open QOU.Mass.BorromeanPhotonFactorisation
-open QOU.StandardModel.PhotonLieClosure (gW gens cC dD elem_mem_gW_iff)
-
-section Abstract
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {h : R} {a b : A}
 
-/-- One ordered step: first index `1` on the right, then index `0`. -/
+/-- One ordered step of the wave. -/
 def step (a b : A) (f g : R) : A := (1 + f • a) * (1 + g • b)
 
-/-- The photon directions `W`. -/
-def W (h : R) (a b : A) : Submodule R A := Submodule.span R {a, b, vertex h a b}
+/-- The combination of the six normal forms with the given coefficients. -/
+def nf (a b : A) (c₀ c₁ c₂ c₃ c₄ c₅ : R) : A :=
+  c₀ • (1 : A) + c₁ • a + c₂ • b + c₃ • (a * b) + c₄ • (b * a) + c₅ • (a * b * a)
+
+/-- `a, b` satisfy the `H₃(q)` relations and the six normal forms are linearly independent. -/
+structure IsH3 (h : R) (a b : A) : Prop where
+  rel : HeckeH3Rel h a b
+  ind : ∀ c₀ c₁ c₂ c₃ c₄ c₅ : R, nf a b c₀ c₁ c₂ c₃ c₄ c₅ = 0 →
+    c₀ = 0 ∧ c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 ∧ c₄ = 0 ∧ c₅ = 0
+
+/-- A space of directions: a predicate closed under sums and multiples. -/
+structure IsSpace (R : Type*) {A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (Q : A → Prop) : Prop where
+  zero : Q 0
+  add : ∀ x y, Q x → Q y → Q (x + y)
+  smul : ∀ (r : R) x, Q x → Q (r • x)
+
+theorem IsSpace.sub {Q : A → Prop} (hQ : IsSpace R Q) {x y : A} (hx : Q x) (hy : Q y) :
+    Q (x - y) := by
+  have := hQ.add _ _ hx (hQ.smul (-1 : R) _ hy)
+  rwa [neg_one_smul, ← sub_eq_add_neg] at this
+
+/-- Membership in the span of `P`: in every space of directions that contains `P`. -/
+def InSpan (R : Type*) {A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (P : A → Prop) (x : A) : Prop :=
+  ∀ Q : A → Prop, IsSpace R Q → (∀ y, P y → Q y) → Q x
+
+/-- The photon directions: combinations of `σ₀, σ₁, V`. -/
+def InW (h : R) (a b x : A) : Prop := ∃ u v w : R, x = u • a + v • b + w • vertex h a b
+
+/-- The combinations of normal forms with zero coefficient on `1`. -/
+def InG (R : Type*) {A : Type*} [CommRing R] [Ring A] [Algebra R A] (a b x : A) : Prop :=
+  ∃ c₁ c₂ c₃ c₄ c₅ : R, x = nf a b 0 c₁ c₂ c₃ c₄ c₅
+
+/-! ### Ordered steps -/
 
 theorem step_expand (a b : A) (f g : R) :
     step a b f g = 1 + f • a + g • b + (f * g) • (a * b) := by
@@ -52,32 +83,34 @@ theorem step_expand (a b : A) (f g : R) :
 /-- **Every ordered step is a photon.** No relation of the algebra is used. -/
 theorem step_eq_photon (h : R) (a b : A) (f g : R) :
     step a b f g = 1 + (f + h * (f * g)) • a + g • b + (f * g) • vertex h a b := by
-  rw [step_expand, vertex, mul_sub, mul_smul_comm, mul_one]; module
+  rw [step_expand, vertex_eq]; module
 
-/-- **`W` is the span of the ordered steps, measured from `1`.** -/
-theorem span_steps (h : R) (a b : A) :
-    Submodule.span R {x | ∃ f g : R, x = step a b f g - 1} = W h a b := by
-  apply le_antisymm
-  · rw [Submodule.span_le]
+theorem inW_isSpace (h : R) (a b : A) : IsSpace R (InW h a b) where
+  zero := ⟨0, 0, 0, by module⟩
+  add := by
+    rintro _ _ ⟨u, v, w, rfl⟩ ⟨u', v', w', rfl⟩
+    exact ⟨u + u', v + v', w + w', by module⟩
+  smul := by
+    rintro r _ ⟨u, v, w, rfl⟩
+    exact ⟨r * u, r * v, r * w, by module⟩
+
+/-- **The ordered steps, measured from `1`, span the photon directions.** -/
+theorem span_steps (h : R) (a b x : A) :
+    InSpan R (fun y => ∃ f g : R, y = step a b f g - 1) x ↔ InW h a b x := by
+  constructor
+  · intro hx
+    refine hx _ (inW_isSpace h a b) ?_
     rintro _ ⟨f, g, rfl⟩
-    have e : step a b f g - 1
-        = (f + h * (f * g)) • a + g • b + (f * g) • vertex h a b := by
-      rw [step_eq_photon h]; abel
-    rw [e]
-    exact add_mem (add_mem (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
-      (Submodule.smul_mem _ _ (Submodule.subset_span (by simp))))
-      (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
-  · set S := Submodule.span R {x | ∃ f g : R, x = step a b f g - 1}
-    have ha : a ∈ S := Submodule.subset_span ⟨1, 0, by simp [step]⟩
-    have hb : b ∈ S := Submodule.subset_span ⟨0, 1, by simp [step]⟩
-    have h1 : step a b (1 : R) 1 - 1 ∈ S := Submodule.subset_span ⟨1, 1, rfl⟩
+    exact ⟨f + h * (f * g), g, f * g, by rw [step_eq_photon h]; abel⟩
+  · rintro ⟨u, v, w, rfl⟩ Q hQ hP
+    have ha : Q a := by simpa [step] using hP _ ⟨1, 0, rfl⟩
+    have hb : Q b := by simpa [step] using hP _ ⟨0, 1, rfl⟩
+    have h1 : Q (step a b (1 : R) 1 - 1) := hP _ ⟨1, 1, rfl⟩
     have hV : vertex h a b = (step a b (1 : R) 1 - 1) - b - (1 + h) • a := by
       rw [step_eq_photon h]; module
-    rw [W, Submodule.span_le]
-    rintro x (rfl | rfl | rfl)
-    · exact ha
-    · exact hb
-    · rw [hV]; exact sub_mem (sub_mem h1 hb) (Submodule.smul_mem _ _ ha)
+    have hv : Q (vertex h a b) := by
+      rw [hV]; exact hQ.sub (hQ.sub h1 hb) (hQ.smul _ _ ha)
+    exact hQ.add _ _ (hQ.add _ _ (hQ.smul _ _ ha) (hQ.smul _ _ hb)) (hQ.smul _ _ hv)
 
 /-- **First order.** If `f g = 0`, for instance `f, g` multiples of one `ε` with `ε² = 0`, the
 step has no `V` term. -/
@@ -85,206 +118,186 @@ theorem step_first_order (a b : A) {f g : R} (hfg : f * g = 0) :
     step a b f g = 1 + f • a + g • b := by
   rw [step_expand, hfg, zero_smul, add_zero]
 
-/-- **The mixed difference of the step is the two-crossing term.** -/
-theorem step_mixed (a b : A) (f g : R) :
-    step a b f g - step a b f 0 - step a b 0 g + 1 = (f * g) • (a * b) := by
-  simp only [step_expand, mul_zero, zero_mul, zero_smul]; abel
-
-/-- **Skew part of a photon direction.** For an anti-multiplicative linear `d` fixing `a, b`,
-the skew part of `φ₀σ₀ + φ₁σ₁ + φ₀₁V` is `φ₀₁[σ₀, σ₁]`: only the vertex contributes. -/
-theorem skew_part (d : A →ₗ[R] A) (hd : ∀ x y, d (x * y) = d y * d x)
-    (ha : d a = a) (hb : d b = b) (x y z : R) :
-    (x • a + y • b + z • vertex h a b) - d (x • a + y • b + z • vertex h a b)
-      = z • (a * b - b * a) := by
-  simp only [vertex, map_add, map_smul, hd, map_sub, ha, hb, mul_sub, mul_smul_comm, mul_one]
-  module
-
-/-- **First variation of a cyclic readout.** The first-order change of `τ(ψ† x ψ)` at `ψ = 1` in
-the direction `w` is `τ((w + w†) x)`, so a skew `w` changes nothing at first order. -/
-theorem readout_variation (τ : A →ₗ[R] R) (hτ : ∀ x y, τ (x * y) = τ (y * x)) (w w' x : A) :
-    τ (w' * x) + τ (x * w) = τ ((w + w') * x) := by
-  rw [hτ x w, ← map_add, ← add_mul, add_comm]
-
-end Abstract
-
-section Model
-
-variable {R : Type*} [CommRing R]
+/-- `1, σ₀, σ₁, V` are linearly independent. -/
+theorem photon_independent (H : IsH3 h a b) {c₀ c₁ c₂ c₃ : R}
+    (e : c₀ • (1 : A) + c₁ • a + c₂ • b + c₃ • vertex h a b = 0) :
+    c₀ = 0 ∧ c₁ = 0 ∧ c₂ = 0 ∧ c₃ = 0 := by
+  obtain ⟨e0, e1, e2, e3, -, -⟩ := H.ind c₀ (c₁ - h * c₃) c₂ c₃ 0 0 (by
+    rw [← e, nf, vertex_eq]; module)
+  exact ⟨e0, by rw [e3, mul_zero, sub_zero] at e1; exact e1, e2, e3⟩
 
 /-- **`V` is not a first-order direction of the ordered step.** -/
-theorem V_not_first_order [Nontrivial R] (h : R) :
-    modelV h ∉ Submodule.span R {heckeL0 h, heckeL1 h} := by
-  rw [Submodule.mem_span_pair]
-  rintro ⟨x, y, e⟩
-  have := (F1_independent h (c₀ := 0) (c₁ := x) (c₂ := y) (c₃ := -1) (by
-    rw [← e]; module)).2.2.2
+theorem V_not_first_order [Nontrivial R] (H : IsH3 h a b) (u v : R) :
+    vertex h a b ≠ u • a + v • b := by
+  intro e
+  have := (photon_independent H (c₀ := 0) (c₁ := u) (c₂ := v) (c₃ := -1) (by
+    rw [e]; module)).2.2.2
   exact one_ne_zero (neg_eq_zero.mp this)
 
 /-- **Which photons are one ordered step.** -/
-theorem photon_is_step_iff (h x y z : R) :
-    (∃ f g : R, step (heckeL0 h) (heckeL1 h) f g
-        = 1 + x • heckeL0 h + y • heckeL1 h + z • modelV h)
+theorem photon_is_step_iff (H : IsH3 h a b) (x y z : R) :
+    (∃ f g : R, step a b f g = 1 + x • a + y • b + z • vertex h a b)
       ↔ z = (x - h * z) * y := by
   constructor
   · rintro ⟨f, g, e⟩
     rw [step_eq_photon h] at e
-    obtain ⟨-, e1, e2, e3⟩ := F1_independent h (c₀ := 0) (c₁ := f + h * (f * g) - x)
-      (c₂ := g - y) (c₃ := f * g - z) (by
-        linear_combination (norm := module) e)
-    have e2' : g = y := sub_eq_zero.mp e2
-    have e3' : f * g = z := sub_eq_zero.mp e3
-    rw [e3'] at e1
-    have e1' : f = x - h * z := by linear_combination e1
-    rw [← e2', ← e1', e3']
+    obtain ⟨-, e1, e2, e3⟩ := photon_independent H (c₀ := 0) (c₁ := f + h * (f * g) - x)
+      (c₂ := g - y) (c₃ := f * g - z) (by linear_combination (norm := module) e)
+    linear_combination (-1 - h * y) * e3 + y * e1 + f * e2
   · intro hz
     refine ⟨x - h * z, y, ?_⟩
     rw [step_eq_photon h, ← hz]
     module
 
-/-- **The ordered steps and the photon directions**, in the regular model of `H₃(q)`: every step is
-a photon; the steps measured from `1` span `W`; a step with `f g = 0` has no `V` term, and `V` is
-not in `span{σ₀, σ₁}`; and a photon is one step exactly when `φ₀₁ = (φ₀ - h φ₀₁) φ₁`. -/
-theorem wave_step_photon_directions [Nontrivial R] (h : R) :
-    (∀ f g : R, step (heckeL0 h) (heckeL1 h) f g
-      = 1 + (f + h * (f * g)) • heckeL0 h + g • heckeL1 h + (f * g) • modelV h) ∧
-    Submodule.span R {x | ∃ f g : R, x = step (heckeL0 h) (heckeL1 h) f g - 1}
-      = W h (heckeL0 h) (heckeL1 h) ∧
-    ((∀ f g : R, f * g = 0 →
-        step (heckeL0 h) (heckeL1 h) f g = 1 + f • heckeL0 h + g • heckeL1 h) ∧
-      modelV h ∉ Submodule.span R {heckeL0 h, heckeL1 h}) ∧
-    (∀ x y z : R, (∃ f g : R, step (heckeL0 h) (heckeL1 h) f g
-        = 1 + x • heckeL0 h + y • heckeL1 h + z • modelV h) ↔ z = (x - h * z) * y) :=
-  ⟨step_eq_photon h _ _, span_steps h _ _,
-    ⟨fun _ _ hfg => step_first_order _ _ hfg, V_not_first_order h⟩, photon_is_step_iff h⟩
+/-- **The ordered steps and the photon directions in `H₃(q)`.** Every step is a photon; the steps
+measured from `1` span the photon directions; a step with `f g = 0` has no `V` term, and `V` is not
+a combination of `σ₀` and `σ₁`; and a photon is one step exactly when `φ₀₁ = (φ₀ - h φ₀₁) φ₁`. -/
+theorem wave_step_photon_directions [Nontrivial R] (H : IsH3 h a b) :
+    (∀ f g : R, step a b f g
+      = 1 + (f + h * (f * g)) • a + g • b + (f * g) • vertex h a b) ∧
+    (∀ x : A, InSpan R (fun y => ∃ f g : R, y = step a b f g - 1) x ↔ InW h a b x) ∧
+    ((∀ f g : R, f * g = 0 → step a b f g = 1 + f • a + g • b) ∧
+      ∀ u v : R, vertex h a b ≠ u • a + v • b) ∧
+    (∀ x y z : R, (∃ f g : R, step a b f g = 1 + x • a + y • b + z • vertex h a b)
+      ↔ z = (x - h * z) * y) :=
+  ⟨step_eq_photon h a b, span_steps h a b,
+    ⟨fun _ _ hfg => step_first_order a b hfg, V_not_first_order H⟩, photon_is_step_iff H⟩
 
 /-- **The other order leaves the photon plane.** -/
-theorem reversed_step_not_photon (h : R) {f g : R} (hfg : f * g ≠ 0) (c₀ c₁ c₂ c₃ : R) :
-    step (heckeL1 h) (heckeL0 h) g f
-      ≠ c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h := by
-  intro hc
-  have e := coord_F1 h c₀ c₁ c₂ c₃ 4
-  rw [← hc, step_expand] at e
-  simp [coord, te, Module.End.mul_apply] at e
-  exact hfg (by rw [mul_comm]; exact e)
+theorem reversed_step_not_photon (H : IsH3 h a b) {f g : R} (hfg : f * g ≠ 0)
+    (c₀ c₁ c₂ c₃ : R) :
+    step b a g f ≠ c₀ • (1 : A) + c₁ • a + c₂ • b + c₃ • vertex h a b := by
+  intro e
+  have := (H.ind (1 - c₀) (f - c₁ + h * c₃) (g - c₂) (-c₃) (g * f) 0 (by
+    rw [step_expand, vertex_eq] at e
+    rw [nf]; linear_combination (norm := module) e)).2.2.2.2.1
+  exact hfg (by rw [mul_comm]; exact this)
 
-/-- Every element of `𝔤_W` is `Σ cᵢTᵢ` with `c₀ = 0`. -/
-theorem exists_elem_of_mem_gW (h : R) {x : M6 R} (hx : x ∈ gW h) :
-    ∃ c : Fin 6 → R, c 0 = 0 ∧ x = elem h c := by
-  induction hx using Submodule.span_induction with
-  | mem y hy =>
-    simp only [gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
-    rcases hy with rfl | rfl | rfl | rfl | rfl
-    · exact ⟨![0, 1, 0, 0, 0, 0], rfl, by simp [elem]⟩
-    · exact ⟨![0, 0, 1, 0, 0, 0], rfl, by simp [elem]⟩
-    · exact ⟨![0, -h, 0, 1, 0, 0], rfl, by
-        simp [elem, vertex_eq]; module⟩
-    · exact ⟨![0, 0, 0, 1, -1, 0], rfl, by simp [elem, cC]; module⟩
-    · exact ⟨![0, 0, 0, 0, 0, 1], rfl, by simp [elem, dD]⟩
-  | zero => exact ⟨0, rfl, by simp [elem]⟩
-  | add y z _ _ hy hz =>
-    obtain ⟨c, c0, rfl⟩ := hy
-    obtain ⟨d, d0, rfl⟩ := hz
-    exact ⟨c + d, by simp [c0, d0], by simp only [elem, Pi.add_apply]; module⟩
-  | smul r y _ hy =>
-    obtain ⟨c, c0, rfl⟩ := hy
-    exact ⟨r • c, by simp [c0], by simp only [elem, Pi.smul_apply, smul_eq_mul]; module⟩
+/-! ### Directions preserved by conjugation -/
+
+theorem inG_isSpace (a b : A) : IsSpace R (InG R a b) where
+  zero := ⟨0, 0, 0, 0, 0, by rw [nf]; module⟩
+  add := by
+    rintro _ _ ⟨c₁, c₂, c₃, c₄, c₅, rfl⟩ ⟨d₁, d₂, d₃, d₄, d₅, rfl⟩
+    exact ⟨c₁ + d₁, c₂ + d₂, c₃ + d₃, c₄ + d₄, c₅ + d₅, by simp only [nf]; module⟩
+  smul := by
+    rintro r _ ⟨c₁, c₂, c₃, c₄, c₅, rfl⟩
+    exact ⟨r * c₁, r * c₂, r * c₃, r * c₄, r * c₅, by simp only [nf]; module⟩
+
+/-- The photon directions have zero coefficient on `1`. -/
+theorem inG_of_inW {x : A} (hx : InW h a b x) : InG R a b x := by
+  obtain ⟨u, v, w, rfl⟩ := hx
+  exact ⟨u - h * w, v, w, 0, 0, by rw [nf, vertex_eq]; module⟩
 
 /-- Stability under conjugation by `σ₀^{±1}` and `σ₁^{±1}`. -/
-def ConjStable (h : R) (S : Submodule R (M6 R)) : Prop :=
-  ∀ x ∈ S, heckeL0 h * x * (heckeL0 h - h • 1) ∈ S ∧ (heckeL0 h - h • 1) * x * heckeL0 h ∈ S ∧
-    heckeL1 h * x * (heckeL1 h - h • 1) ∈ S ∧ (heckeL1 h - h • 1) * x * heckeL1 h ∈ S
+def ConjStable (h : R) (a b : A) (Q : A → Prop) : Prop :=
+  ∀ x, Q x → Q (a * x * (a - h • 1)) ∧ Q ((a - h • 1) * x * a) ∧
+    Q (b * x * (b - h • 1)) ∧ Q ((b - h • 1) * x * b)
 
-theorem s0_mul_elem (h : R) (c : Fin 6 → R) : heckeL0 h * elem h c
-    = elem h ![c 1, c 0 + h * c 1, c 3, c 2 + h * c 3, c 5, c 4 + h * c 5] := by
-  ext v i; fin_cases i <;> simp [elem, Module.End.mul_apply] <;> ring
+section Products
 
-theorem s1_mul_elem (h : R) (c : Fin 6 → R) : heckeL1 h * elem h c
-    = elem h ![c 2, c 4, c 0 + h * c 2, c 5, c 1 + h * c 4, c 3 + h * c 5] := by
-  ext v i; fin_cases i <;> simp [elem, Module.End.mul_apply] <;> ring
+variable (H : HeckeH3Rel h a b) (c₀ c₁ c₂ c₃ c₄ c₅ : R)
+include H
 
-theorem elem_mul_s0 (h : R) (c : Fin 6 → R) : elem h c * heckeL0 h
-    = elem h ![c 1, c 0 + h * c 1, c 4, c 5, c 2 + h * c 4, c 3 + h * c 5] := by
-  ext v i; fin_cases i <;> simp [elem, Module.End.mul_apply] <;> ring
+theorem mul_nf_a : a * nf a b c₀ c₁ c₂ c₃ c₄ c₅
+    = nf a b c₁ (c₀ + h * c₁) c₃ (c₂ + h * c₃) c₅ (c₄ + h * c₅) := by
+  have e1 : a * (a * b) = h • (a * b) + b := by
+    rw [← mul_assoc, H.quad_a, add_mul, smul_mul_assoc, one_mul]
+  have e2 : a * (b * a) = a * b * a := (mul_assoc _ _ _).symm
+  have e3 : a * (a * b * a) = h • (a * b * a) + b * a := by
+    rw [← mul_assoc, e1, add_mul, smul_mul_assoc]
+  simp only [nf, mul_add, mul_smul_comm, mul_one, H.quad_a, e1, e2, e3]; module
 
-theorem elem_mul_s1 (h : R) (c : Fin 6 → R) : elem h c * heckeL1 h
-    = elem h ![c 2, c 3, c 0 + h * c 2, c 1 + h * c 3, c 5, c 4 + h * c 5] := by
-  ext v i; fin_cases i <;> simp [elem, Module.End.mul_apply] <;> ring
+theorem nf_mul_a : nf a b c₀ c₁ c₂ c₃ c₄ c₅ * a
+    = nf a b c₁ (c₀ + h * c₁) c₄ c₅ (c₂ + h * c₄) (c₃ + h * c₅) := by
+  have e1 : b * a * a = h • (b * a) + b := by
+    rw [mul_assoc, H.quad_a, mul_add, mul_smul_comm, mul_one]
+  have e2 : a * b * a * a = h • (a * b * a) + a * b := by
+    rw [mul_assoc (a * b), H.quad_a, mul_add, mul_smul_comm, mul_one]
+  simp only [nf, add_mul, smul_mul_assoc, one_mul, H.quad_a, e1, e2]; module
 
-theorem elem_sub_smul (h : R) (c d : Fin 6 → R) :
-    elem h c - h • elem h d = elem h (c - h • d) := by
-  simp only [elem, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; module
+theorem mul_nf_b : b * nf a b c₀ c₁ c₂ c₃ c₄ c₅
+    = nf a b c₂ c₄ (c₀ + h * c₂) c₅ (c₁ + h * c₄) (c₃ + h * c₅) := by
+  have e1 : b * (a * b) = a * b * a := by rw [← mul_assoc, H.braid]
+  have e2 : b * (b * a) = h • (b * a) + a := by
+    rw [← mul_assoc, H.quad_b, add_mul, smul_mul_assoc, one_mul]
+  have e3 : b * (a * b * a) = h • (a * b * a) + a * b := by
+    rw [H.braid, mul_assoc b a b, ← mul_assoc b b, H.quad_b, add_mul, smul_mul_assoc, one_mul]
+  simp only [nf, mul_add, mul_smul_comm, mul_one, H.quad_b, e1, e2, e3]; module
 
-/-- **`𝔤_W` is stable under conjugation.** -/
-theorem gW_conj_stable (h : R) : ConjStable h (gW h) := by
-  intro x hx
-  obtain ⟨c, c0, rfl⟩ := exists_elem_of_mem_gW h hx
-  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, s0_mul_elem,
-    s1_mul_elem, elem_mul_s0, elem_mul_s1, elem_sub_smul, elem_mem_gW_iff]
-  simp [c0]
+theorem nf_mul_b : nf a b c₀ c₁ c₂ c₃ c₄ c₅ * b
+    = nf a b c₂ c₃ (c₀ + h * c₂) (c₁ + h * c₃) c₅ (c₄ + h * c₅) := by
+  have e1 : a * b * b = h • (a * b) + a := by
+    rw [mul_assoc, H.quad_b, mul_add, mul_smul_comm, mul_one]
+  have e2 : a * b * a * b = h • (a * b * a) + b * a := by
+    rw [H.braid, mul_assoc (b * a), H.quad_b, mul_add, mul_smul_comm, mul_one]
+  simp only [nf, add_mul, smul_mul_assoc, one_mul, H.quad_b, e1, e2, ← H.braid]; module
 
-/-- `W ⊆ 𝔤_W`. -/
-theorem W_le_gW (h : R) : W h (heckeL0 h) (heckeL1 h) ≤ gW h := by
-  refine Submodule.span_mono ?_
-  rintro x (rfl | rfl | rfl) <;> simp [gens]
+end Products
 
-/-- **`𝔤_W` is the least conjugation-stable submodule containing `W`.** -/
-theorem gW_least (h : R) (S : Submodule R (M6 R)) (hS : ConjStable h S)
-    (hW : W h (heckeL0 h) (heckeL1 h) ≤ S) : gW h ≤ S := by
-  have h0 : heckeL0 h ∈ S := hW (Submodule.subset_span (by simp))
-  have h1 : heckeL1 h ∈ S := hW (Submodule.subset_span (by simp))
-  have hV : modelV h ∈ S := hW (Submodule.subset_span (by simp))
-  -- `σ₀σ₁σ₀⁻¹ = σ₀σ₁σ₀ - hσ₀σ₁`
-  have hD : dD h ∈ S := by
-    have e : dD h = heckeL0 h * heckeL1 h * (heckeL0 h - h • 1)
-        + h • (modelV h + h • heckeL0 h) := by
-      simp only [dD, vertex, mul_sub, mul_smul_comm, mul_one]; module
-    rw [e]
-    exact add_mem (hS _ h1).1 (S.smul_mem _ (add_mem hV (S.smul_mem _ h0)))
-  -- `σ₁⁻¹σ₀σ₁ = σ₀σ₁σ₀⁻¹`; the mirror vertex comes from `σ₁⁻¹Vσ₁ = σ₁⁻¹σ₀`
-  have hba : heckeL1 h * heckeL0 h ∈ S := by
-    have e : heckeL1 h * heckeL0 h
-        = (heckeL1 h - h • 1) * modelV h * heckeL1 h + h • heckeL0 h := by
-      ext v i; fin_cases i <;> simp [vertex, Module.End.mul_apply]
-    rw [e]; exact add_mem (hS _ hV).2.2.2 (S.smul_mem _ h0)
-  have hC : cC h ∈ S := by
-    have e : cC h = modelV h + h • heckeL0 h - heckeL1 h * heckeL0 h := by
-      simp only [cC, vertex, mul_sub, mul_smul_comm, mul_one]; abel
-    rw [e]; exact sub_mem (add_mem hV (S.smul_mem _ h0)) hba
-  rw [gW, Submodule.span_le]
-  intro x hx
-  simp only [gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-  rcases hx with rfl | rfl | rfl | rfl | rfl <;> assumption
+theorem nf_sub_smul (a b : A) (c₀ c₁ c₂ c₃ c₄ c₅ d₀ d₁ d₂ d₃ d₄ d₅ r : R) :
+    nf a b c₀ c₁ c₂ c₃ c₄ c₅ - r • nf a b d₀ d₁ d₂ d₃ d₄ d₅
+      = nf a b (c₀ - r * d₀) (c₁ - r * d₁) (c₂ - r * d₂) (c₃ - r * d₃) (c₄ - r * d₄)
+        (c₅ - r * d₅) := by
+  simp only [nf]; module
 
-/-- **A conjugation-stable space of directions that contains the photon directions contains the
-electron word.** -/
-theorem electron_mem_of_stable (h : R) (S : Submodule R (M6 R)) (hS : ConjStable h S)
-    (hW : W h (heckeL0 h) (heckeL1 h) ≤ S) : heckeL0 h * heckeL1 h * heckeL0 h ∈ S :=
-  gW_least h S hS hW (Submodule.subset_span (by simp [gens]))
+theorem inG_of_eq {c₀ c₁ c₂ c₃ c₄ c₅ : R} (h0 : c₀ = 0) :
+    InG R a b (nf a b c₀ c₁ c₂ c₃ c₄ c₅) := ⟨c₁, c₂, c₃, c₄, c₅, by rw [h0]⟩
 
-/-- **The electron word is not a photon direction.** -/
-theorem electron_not_mem_W [Nontrivial R] (h c₀ c₁ c₂ c₃ : R) :
-    heckeL0 h * heckeL1 h * heckeL0 h
-      ≠ c₀ • (1 : M6 R) + c₁ • heckeL0 h + c₂ • heckeL1 h + c₃ • modelV h := by
-  intro hc
-  have e := coord_F1 h c₀ c₁ c₂ c₃ 5
-  rw [← hc] at e
-  simp [coord, te, Module.End.mul_apply] at e
+/-- **The directions with zero coefficient on `1` are stable under conjugation.** -/
+theorem inG_conjStable (H : HeckeH3Rel h a b) : ConjStable h a b (InG R a b) := by
+  rintro _ ⟨c₁, c₂, c₃, c₄, c₅, rfl⟩
+  simp only [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul, mul_nf_a H,
+    mul_nf_b H, nf_mul_a H, nf_mul_b H, nf_sub_smul]
+  refine ⟨inG_of_eq ?_, inG_of_eq ?_, inG_of_eq ?_, inG_of_eq ?_⟩ <;> ring
 
-/-- **No photon direction is purely skew.** The symmetric part
-`2φ₀σ₀ + 2φ₁σ₁ + φ₀₁(V + V†)`, `V† = σ₁⁻¹σ₀`, vanishes only if `φ₀₁ = 0` and
-`2φ₀ = 2φ₁ = 0`. -/
-theorem sym_part_eq_zero (h x y z : R)
-    (e : (2 * x) • heckeL0 h + (2 * y) • heckeL1 h
-      + z • (modelV h + (heckeL1 h - h • 1) * heckeL0 h) = 0) :
-    z = 0 ∧ 2 * x = 0 ∧ 2 * y = 0 := by
-  have k : ∀ i, coord ((2 * x) • heckeL0 h + (2 * y) • heckeL1 h
-      + z • (modelV h + (heckeL1 h - h • 1) * heckeL0 h)) i = 0 := fun i => by rw [e]; rfl
-  have k1 := k 1; have k2 := k 2; have k4 := k 4
-  simp [coord, te, vertex, Module.End.mul_apply] at k1 k2 k4
-  refine ⟨k4, ?_, ?_⟩
-  · rw [k4] at k1; simpa using k1
-  · simpa using k2
+/-- **They are the least such space that contains the photon directions.** -/
+theorem inG_least (H : HeckeH3Rel h a b) {Q : A → Prop} (hQ : IsSpace R Q)
+    (hS : ConjStable h a b Q) (hW : ∀ x, InW h a b x → Q x) {x : A} (hx : InG R a b x) : Q x := by
+  have ha : Q a := hW _ ⟨1, 0, 0, by module⟩
+  have hb : Q b := hW _ ⟨0, 1, 0, by module⟩
+  have hab : Q (a * b) := hW _ ⟨h, 0, 1, by rw [vertex_eq]; module⟩
+  have hD : Q (a * b * a) := by
+    have e : a * b * a = a * b * (a - h • 1) + h • (a * b) := by
+      rw [mul_sub, mul_smul_comm, mul_one]; abel
+    rw [e]; exact hQ.add _ _ (hS _ hb).1 (hQ.smul _ _ hab)
+  have hba : Q (b * a) := by
+    have e : b * a = (b - h • 1) * vertex h a b * b + h • a := by
+      rw [mul_assoc, vertex, mul_assoc a, H.inv_mul, mul_one, sub_mul, smul_mul_assoc, one_mul]
+      abel
+    rw [e]; exact hQ.add _ _ (hS _ (hW _ ⟨0, 0, 1, by module⟩)).2.2.2 (hQ.smul _ _ ha)
+  obtain ⟨c₁, c₂, c₃, c₄, c₅, rfl⟩ := hx
+  have h1 : Q ((0 : R) • (1 : A)) := by rw [zero_smul]; exact hQ.zero
+  exact hQ.add _ _ (hQ.add _ _ (hQ.add _ _ (hQ.add _ _ (hQ.add _ _ h1 (hQ.smul _ _ ha))
+    (hQ.smul _ _ hb)) (hQ.smul _ _ hab)) (hQ.smul _ _ hba)) (hQ.smul _ _ hD)
 
-end Model
+/-- **A conjugation-stable space that contains the photon directions contains the electron
+word.** -/
+theorem electron_of_stable (H : HeckeH3Rel h a b) {Q : A → Prop} (hQ : IsSpace R Q)
+    (hS : ConjStable h a b Q) (hW : ∀ x, InW h a b x → Q x) : Q (a * b * a) :=
+  inG_least H hQ hS hW ⟨0, 0, 0, 0, 1, by rw [nf]; module⟩
+
+/-- **The electron word is not in `span{1} + W`.** -/
+theorem electron_not_photon [Nontrivial R] (H : IsH3 h a b) (c₀ c₁ c₂ c₃ : R) :
+    a * b * a ≠ c₀ • (1 : A) + c₁ • a + c₂ • b + c₃ • vertex h a b := by
+  intro e
+  have := (H.ind (-c₀) (-c₁ + h * c₃) (-c₂) (-c₃) 0 1 (by
+    rw [vertex_eq] at e
+    rw [nf]; linear_combination (norm := module) e)).2.2.2.2.2
+  exact one_ne_zero this
+
+/-! ### The hypothesis holds -/
+
+open QOU.HeckeH3Model in
+/-- **The regular model satisfies `IsH3`**, for every commutative ring and every `h`. -/
+theorem isH3_model (h : R) : IsH3 h (heckeL0 h) (heckeL1 h) where
+  rel := model_rel h
+  ind c₀ c₁ c₂ c₃ c₄ c₅ e := by
+    have k : ∀ i, coord (nf (heckeL0 h) (heckeL1 h) c₀ c₁ c₂ c₃ c₄ c₅) i = 0 := fun i => by
+      rw [e]; rfl
+    have k0 := k 0; have k1 := k 1; have k2 := k 2; have k3 := k 3; have k4 := k 4
+    have k5 := k 5
+    simp [nf, coord, te] at k0 k1 k2 k3 k4 k5
+    exact ⟨k0, k1, k2, k3, k4, k5⟩
 
 end QOU.StandardModel.PhotonWaveTangent

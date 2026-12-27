@@ -11,4 +11,4 @@ $$
 
 4. *The element $\gamma(\varphi_0, \varphi_1, \varphi_{01})$ is a single ordered wave step exactly when $\varphi_{01} = (\varphi_0 - h\varphi_{01})\,\varphi_1$.*
 
-So the two crossings of a photon are tangent to the wave step at $\mathbf{1}$, and its vertex is not. The space $W$ is the second-order, or osculating, space of the step at $\mathbf{1}$. By item 4 a photon that carries only a vertex weight is never a single step.
+So the two crossings of a photon are tangent to the wave step at $\mathbf{1}$, and its vertex is not. The space $W$ is the second-order, or osculating, space of the step at $\mathbf{1}$. By item 4 the representative $\gamma(0, 0, \varphi_{01})$ with $\varphi_{01} \neq 0$ is never a single ordered step.

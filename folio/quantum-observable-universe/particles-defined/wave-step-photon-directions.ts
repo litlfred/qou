@@ -10,7 +10,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-27",
-      body: "Owner card 2026-12-27, option \"Open the pull request\" (issue #20882). Lean `wave_step_photon_directions`, from `step_eq_photon`, `span_steps`, `step_first_order`, `V_not_first_order` and `photon_is_step_iff`; the first three hold in any algebra.",
+      body: "Owner card 2026-12-27, option \"Open the pull request\" (issue #20882). Lean `wave_step_photon_directions`, from `step_eq_photon`, `span_steps`, `step_first_order`, `V_not_first_order` and `photon_is_step_iff`; the first three hold in any algebra, the other two where the six normal forms are independent (`isH3_model`).",
       see: "https://github.com/litlfred/qou/issues/20882",
     },
   ],

@@ -24,7 +24,7 @@
     "conjugation",
     "tangent-space"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonWaveTangent.gW_least",
+  "leanRef": "qou:QOU.StandardModel.PhotonWaveTangent.inG_least",
   "text": "intrinsic-photon-directions.md",
   "provenance": "authored"
 }
