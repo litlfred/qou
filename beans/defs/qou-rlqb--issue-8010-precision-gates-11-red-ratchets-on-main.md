@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T15:50:00Z
+updated_at: 2026-12-27T17:04:19Z
 parent: qou-5vkl
 ---
 
@@ -68,3 +68,8 @@ Claimed by thread "Drain stability beans, slice 4 of 5" (https://claude.ai/code/
 `bash scripts/precision-gates.sh` on main 801f7d798f (qou_substrate + pyhecke installed): EXIT 1, 8 red: q0-anchor refill (2 NEW), never-raises-dps (3 NEW: probes/bond_motion_share/probe.py 9 sites, probes/he4_pairing_double_count/he4_dropped_row_probe.py 2, delta_lambda_exponent_from_crossings.py 1), raw-float64 (top: qns-backscatter-sustainment-probe 19, qns-tail-pileup-probe 17, cable_cut_rank 17, large-a-trace-network-extension 13, rev-excess-scaling-exponent 11), reference-literal (TRUNCATED/DIVERGENT q0 and m_e literals in alpha_k_jones_markov_h12, peel_anchor_identification_probe, complex_q0_alpha_test, three qbeta_5two_*_qstar probes), witness shape guard (2 payloads collapsed 195->125 and 1958->1095; may be the run's own audit rewrites, check on a clean tree), mpf json encoder (116 NEW bare json.dump sites vs 5-file baseline), docstring label carriers (7 dead labels, bound 0), y_lambda conflation (1 NEW: nuclear/double-lambda-xi-hypernuclei-and-octet-ns::coupled_npeulxi_deleptonization_eta_zm).
 Fixed: q0-anchor refill 2 -> 0 (PR #20785, commit 97a858fe13: f18 Higgs probe stamped independent; He-4 dropped row declared proton and re-run with full libraries; ACCURACY figures unchanged at shown digits).
 Not touched, and why: never-raises-dps on he4_dropped_row_probe and the dps-15 producers would move published numbers (ACCURACY row 3.5b cites the He-4 row), so that needs the owner's accuracy card. The rest are per-site producer fixes for later passes.
+
+## 2026-12-27 slice-4 thread, second pass (PR #20785)
+- docstring label carriers: was 1 dead (5 citations, conj:qdifference-kernel-prolongation-symbol retired in PR 20769). Five docstrings reworded to the record (docs/audits/2026-10-11-retired-label-records.md §E). Now 0 at bound. No value moves.
+- witness shape guard and y_lambda conflation: green on main now (earlier reds were my dirty tree / fixed by a sibling).
+- never-raises-dps: 1 NEW left, computations/probes/bond_motion_share/probe.py. It cannot run on main at all: its inputs (model_pairing_force/exclusion.py, finer_spacing, isospin_symmetric_symmetry_term) were retired to fsh-guts in ff19042607 (owner tap 2026-12-26 21:07Z). cells.py, medium.py, pairing.py, score.py depend on the same retired code; only contact.py does not. Raising dps is moot until the owner decides whether this family follows its inputs to the bin. Asked on a card in the slice-4 thread.
