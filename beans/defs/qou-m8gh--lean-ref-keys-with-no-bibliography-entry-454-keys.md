@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T18:41:34Z
+updated_at: 2026-12-27T18:46:58Z
 parent: qou-1qhv
 ---
 
@@ -58,3 +58,9 @@ Still unverified in s-p: sumino2009, sobiczewski-litvinov2014, schwinger1980, sc
 Added rufa1990, ring2001, riera-rodriguez1992. Dangling 365 -> 362.
 p-s range done as far as reachable pages allow. 19 left that could not be verified: polyak1997, rayleigh1879, reyes-carocca-2022 (which paper is unclear), riley2021-nicer, ring1996, riska1989, rocamaza2013 (PRC 87 site), sachs1947, sagawa2007, sakharov1966, scheerbaum1976, schubert1949, schutzenberger1953, schwinger1980, seifert1950, sobiczewski-litvinov2014, stallings1978, sumino2009, suzuki1990.
 CLAIM: this thread now takes keys o back through m (7 o, 14 n, 32 m dangling at eb76caeb49). Exposition thread is still in b.
+
+## 2026-12-27 batches 11-14, range o-m (thread fourth sibling, PR #20804, head b8ede1b0d7)
+Added 32 entries and 5 comment-only retargets in o, n and m. Dangling 362 -> 329.
+Not verified, left dangling: nakazawa2015, nielsen1981, noble1980, ma-et-al2024, magnus1935 (search found Math. Ann. 109 (1934), not J. Reine 173), maskit1971, mayer1940, melnikov2000, meyerhoff1986, milne2017, milnor1994, misra-miwa1990, montvay-munster1994, morpurgo1989, moshinsky-szczepaniak1989, mottelson-valatin1960, mumford1983, myers1977.
+Needs the author: morton1988 (Lean DOI S0305004100064057 vs Scilit DOI S0305004100063982 for Math. Proc. 99 (1986) 107); mohapatra-senjanovic1975 (one key, two papers: PRL 34 962 and PRD 12 1502).
+Next: l back through k unless the exposition thread has reached them.
