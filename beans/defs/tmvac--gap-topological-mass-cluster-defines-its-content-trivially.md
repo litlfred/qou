@@ -9,7 +9,7 @@ tags:
     - lean
     - vacuity
 created_at: 2026-08-08T12:00:00Z
-updated_at: 2026-12-27T04:52:47Z
+updated_at: 2026-12-27T05:03:53Z
 parent: qou-d8c7
 ---
 
@@ -124,3 +124,12 @@ Checked against main 129211883. Status unchanged (todo). No change since 2026-11
 Claimed by 'Derive shell closures and magic numbers': replace the trivial definitions with real ones derived from the postulates, or propose retiring the modules, on a card.
 
 Also noted: qou-vs2i is stale. The file moved to QOU/Observations/shell_filling_rule.lean and was restructured in qsb2 (2026-07-03).
+
+
+
+## 2026-12-27 05:03Z result
+On main the three modules have been parametric since 2026-10-10, so the opening table above is out of date and no module needs a new definition or retiring. Took the part still open, the exact splitting in conj:topological-mass. Proved in Lean over commutative rings:
+(1) Equality for every cycle forces the pieces to be proportional.
+(2) On a finite-rank jet level, each transient trace is the rank times the descended trace, so equality holds there.
+(3) It fails for a general projection: the two-strand Hecke algebra, T + T⁻¹.
+Still open: infinite rank, and TransientLocalisationNormEquality, which has no instance and gets none. The owner card for the PR is pending.
