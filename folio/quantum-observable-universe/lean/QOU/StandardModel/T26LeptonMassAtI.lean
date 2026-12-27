@@ -2,6 +2,7 @@ import QOU.StandardModel.NeutrinoKnotWordRingMass
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.RingInverse
 
 /-!
 # The lepton ladder at `q = i` with the ruled τ word `σ₀⁶σ₁⁻¹`
@@ -49,9 +50,6 @@ theorem traces_tau6 :
 
 variable {F : Type*} [CommRing F]
 
-theorem inverse_eq_of_mul_eq_one {a b : F} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
-
 /-- Reduced masses `J = m/(q² + 1)`; `Je`, `Jmu` as in the source module. -/
 noncomputable def Je (q : F) : F := (q ^ 4 + 1) * Ring.inverse (q ^ 6)
 noncomputable def Jmu (q : F) : F := (q ^ 8 + q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 12)
@@ -65,7 +63,7 @@ theorem reduced_at_i_tau6 {i : F} (hi : i * i = -1) :
   have h8 : i ^ 8 = 1 := by rw [show (8 : ℕ) = 4 * 2 from rfl, pow_mul, h4]; norm_num
   have h12 : i ^ 12 = 1 := by rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, h4]; norm_num
   have h18 : i ^ 18 = -1 := by rw [show (18 : ℕ) = 12 + 6 from rfl, pow_add, h12, h6]; ring
-  have hm : Ring.inverse (-1 : F) = -1 := inverse_eq_of_mul_eq_one (by ring)
+  have hm : Ring.inverse (-1 : F) = -1 := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by ring)
   refine ⟨?_, ?_, ?_⟩ <;>
     simp only [Je, Jmu, Jtau6, h2, h4, h6, h8, h12, h18, hm, Ring.inverse_one] <;> norm_num
 

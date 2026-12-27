@@ -75,12 +75,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -98,13 +92,13 @@ private lemma pos_mul_cancel_left {a x y : R} (ha : 0 < a) (h : a * x = a * y) :
 
 private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  exact pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  exact pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
 
 private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y) : x < y := by
   have hpos : 0 < a * (y - x) := by
     calc a * (y - x) = a * y - a * x := by ring
       _ > 0 := sub_pos.mpr h
-  have hyx : 0 < y - x := pos_of_mul_pos_left ha hpos
+  have hyx : 0 < y - x := pos_of_mul_pos_right hpos ha.le
   linarith
 
 end Helpers
@@ -385,7 +379,7 @@ theorem ms_md_threshold_bracket_and_four_arm_gj_ordering
         have hmul : q * (1 - qi) = q - 1 := by
           calc q * (1 - qi) = q - q * qi := by ring
             _ = q - 1 := by rw [hq]
-        have hp := pos_of_mul_pos_left hq0 (by rw [hmul]; linarith)
+        have hp := pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
         linarith
       linarith
     have hsq : 0 < (q - qi) ^ 2 := pow_pos (sub_pos.mpr hq_gt_qi) 2
@@ -411,7 +405,7 @@ theorem ms_md_threshold_bracket_and_four_arm_gj_ordering
         _ = (q ^ 2 - 1) * (3 * q ^ 4 + 2 * q ^ 2 + 1) := by ring
     have hrhs_pos : 0 < (q ^ 2 - 1) * (3 * q ^ 4 + 2 * q ^ 2 + 1) :=
       mul_pos (sub_pos.mpr hq2_gt1) (by linarith [pow_pos hq0 4, pow_pos hq0 2])
-    have hpos := pos_of_mul_pos_left hq6_pos (by rw [hscale]; exact hrhs_pos)
+    have hpos := pos_of_mul_pos_right (by rw [hscale]; exact hrhs_pos) hq6_pos.le
     linarith
   have harm4_gt : qInt3 q qi < q ^ 4 * qInt3 q qi := by
     have hm := mul_lt_mul_of_pos_right hq4_gt1 hq3_pos
@@ -449,7 +443,7 @@ theorem lr_gauge_beta_hierarchy_and_sweedler_threshold_ladder
     (M7 ^ 2 = MZ * M14) := by
   have hstep : ∀ (a b : R) (k : ℕ), 0 < w ^ k → w ^ k * a = MZ → w ^ (k + 1) * b = MZ → a < b := by
     intro a b k hwk ha hb
-    have ha_pos : 0 < a := pos_of_mul_pos_left hwk (by rw [ha]; exact hMZ)
+    have ha_pos : 0 < a := pos_of_mul_pos_right (by rw [ha]; exact hMZ) hwk.le
     have hwa_lt : w * a < a := by
       have hm := mul_lt_mul_of_pos_right hw1 ha_pos; linarith
     have hwk1_pos : 0 < w ^ (k + 1) := pow_pos hw0 (k + 1)
