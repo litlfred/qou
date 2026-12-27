@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:00:00Z
+updated_at: 2026-12-27T05:05:00Z
 parent: b9cj
 ---
 
@@ -27,8 +27,8 @@ This epic is the one place that lists every connection, its status, the routes t
 | Tiling on the sphere: 24 pentagon centres split 12 + 12 | Lean, not on main yet: the pentagons are the 24 five-cycles of S₅, the map is x ↦ x on one half and x ↦ x² on the other, and this matches `BringLiftedTriangulation` | yes | qou-geo2: the page |
 | Genus-5 resolvent and genus-13 Galois closure | Lean for the group theory (`BringResolventWeyl`); Riemann existence not formalised | yes | qou-geo4, qou-mdod |
 | Cone Σxᵢ² = ε, from Bring at ε = 0 to SL(2,ℂ) ⊃ SU(2) | Lean and by hand (audit 2026-12-04-bring-su2-weyl-deformation-duality; `BringConeTwoIAction`, `BringA4ChevalleySlice`) | yes | qou-geo1, qou-geoo |
-| One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited | yes | qou-geo1, qou-geo7 |
-| Bring at the prime 2: the graph of Frobenius and its transpose, meeting in five points | Lean, not on main yet; the uniformisation is with qou-geo6 | yes | qou-geo5, qou-geo6 |
+| One quaternion algebra over ℚ(√5) behind both sides | By hand; traces in Lean (`BringLengthSpectrum`); Takeuchi cited; icosian Hecke operators at 8 primes match Jac(Bring) ~ E⁴, E = 50.a (computed) | yes | qou-geo1, qou-geo7 |
+| Bring at the prime 2: the graph of Frobenius and its transpose, meeting in five points | Explicit equations in Lean, not on main yet; uniformised by the level-√5 icosian group (Boutot–Zink 2022, Thm 1.1, hypotheses checked) | yes | qou-geo5; library intake, qou-geo6 |
 | Bring quantized with ħ, keeping all of S₅ | Constructed from cited theorems; no relation between ħ and q | no q in it | qou-geob |
 | Podleś sphere as quotient of SU_q(2) | Lean for every unit q (`PodlesStrongGrading`), standard sphere | no | none |
 | Square joining Bring's map to the Podleś sphere | Commutes at q = 1. For q ≠ 1 the degree-3 map is not the limit of a flat map onto any Podleś sphere (algebra in Lean, not on main yet; that the limit is Poisson is by hand) | yes | none (qou-geoe) |
@@ -36,7 +36,8 @@ This epic is the one place that lists every connection, its status, the routes t
 | Arctan (Cayley) chart | Lean on the U(1) fibre; on Bring it sees the 12 + 12 split as √5 ↦ −√5 (Lean and exact computation, not on main yet) | at q ≠ 1 only on the equator | none (qou-geog) |
 | **Smoothing X = {Σxᵢ² = 1, Σxᵢ³ = 0} of Bring's cone: its boundary is UT(Σ₄), it lies in SL(2,ℂ), and X/± is the Clebsch cubic surface without Bring's curve** | By hand, with exact checks. It gives an S₅-map UT(Σ₄) → SU(2), of degree 0 | yes | qou-geo1: the page |
 | Closed surface with vertices at the 24 pentagon centres | Exact: every side has shear ζ₅ and every diagonal has shear 1; no Laurent-polynomial trace formula at generic q by this route | the values are classical | none (qou-geoh) |
-| ε = 5 twist: arctan, tanh and Bring's rulings as one family | Lean for the family; ε = 5 from real q₀ is open | mixed | qou-geoi |
+| ε = 5 twist: arctan, tanh and Bring's rulings as one family | ε = 5 from a real q₀ is impossible for generic q (Lean) and says nothing over ℝ, where 5 is a square; ε = 5 comes from the A₄ discriminant | mixed | none (qou-geoi) |
+| Figure-eight knot and Bring's unit tangent bundle: UT(Bring) minus 20 closed geodesics is the S₅-cover of the figure-eight complement | Dehornoy 2024 cited; representation in (−1, φ) in Lean; homology checked exactly; image Δ(2,4,5) by hand | yes | the orientation step, and Lean for the image (`/mnt/project-files/bring-primes-2026-12-27/results.md`) |
 | Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
 | ℙ¹ or the Podleś sphere as directions in space | Reading only; not in the paper | open | qou-geok |
 | Exceptional divisor and Reeb flow | The divisor is not constructed; the pages disagree on wording | open | qou-geol, qou-geom, qou-y2ko |
@@ -53,7 +54,7 @@ This epic is the one place that lists every connection, its status, the routes t
 | A continuous symmetry of Bring from the Hopf circle | Aut(Bring) = S₅ is finite | audit 2026-12-06-bring-su2-hidden-u1-search |
 | A₅ acting on the cone through one-sided unit quaternions | no nontrivial homomorphism exists | `BringConeA5Obstruction` |
 | A hyperbolic volume from Bring's own field | ℚ(√5) has no complex place | `pre-archimedean.md` |
-| Bring's group commensurable with the figure-eight | different trace fields | `pre-archimedean.md` |
+| Bring's group commensurable with the figure-eight | different trace fields; the bridge that works is Dehn filling (table above). The CRS character curve has conductor 40, not isogenous to 50.a | `pre-archimedean.md`; `/mnt/project-files/bring-primes-2026-12-27/results.md` |
 | z ↦ 1/z on ℙ¹ as an odd element of S₅ | odd elements swap the rulings | already corrected in conj:klein-bring-icosahedral-bridge |
 | Braid mirror as Bring's reflection | fails for the walk construction tested, and is vacuous on the Hurwitz cover | audit 2026-12-13-braid-mirror-vs-bring-reflection |
 | A₅ by algebra automorphisms of any Podleś sphere | the automorphism group is abelian (q² ≠ ±1, characteristic 0) | arXiv:1206.4417, Theorem B; qou-geo9 |
