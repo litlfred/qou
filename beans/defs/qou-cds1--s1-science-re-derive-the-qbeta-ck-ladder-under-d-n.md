@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-22T17:50:52Z
+updated_at: 2026-12-27T23:05:00Z
 parent: qou-wxhi
 targets:
     - 'conj:binding-qbeta-complex-volume'
@@ -9000,3 +9000,6 @@ Owner card "Preregister and run both". Preregistration e975a8f0588, results in P
 - P1 symmetrising trace tau_0 (Schur elements of H_3): y = -h/[2] = -0.104 at q0; Q_beta -111.8 % (production E0). Scope-(a) negative.
 - P2 U_q(sl2) CG path n -> 3/2 -> p: W_{3/2} = q^4(q^2+1)/(q^4+q^2+1)^2 = 0.2409; Q_beta -72.6 %. The 1/2 path gives the same W. Scope-(a) negative.
 Needed y: 0.8804 (production E0), 0.8891 (order zero). Question stays open; no Lean (no hit).
+
+## 2026-12-27 23:05Z stalled-claim takeover (thread "Drain stability beans, slice 4 of 5", https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX)
+The 2026-12-22 claim (claude/project-thread-y44opg) has had no activity for 5 days; its PR #17349 merged 2026-12-22. Taken over on the coordinator's relay. Context changed since: the scored Q_beta cell is now the conditional zero-rung base of QOU.QBeta.DecayConjectures (0.349879 MeV, -55.3 %), so the needed block weight from 12-22 (0.8804 production E0) must be re-read before any new probe. Next: a card to the owner on the next round (no compute before preregistration).
