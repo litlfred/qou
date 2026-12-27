@@ -10,6 +10,7 @@ import Mathlib.Tactic.Positivity
 
 `b` is the norm of a charge in the action (one over the squared coupling), `c` its inverse,
 `K` the kinetic kernel and `G` its inverse. Finite sums over a commutative ring.
+The weights `y` (isospin strands) and `x` (colour strands) are `μ` and `ν` in the text.
 -/
 
 namespace QOU.StandardModel.ExchangeFromTraceAction
