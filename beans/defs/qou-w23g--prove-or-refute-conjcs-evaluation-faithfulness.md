@@ -1,14 +1,14 @@
 ---
 # qou-w23g
 title: Prove or refute conj:cs-evaluation-faithfulness
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - predicted-spectra
 created_at: 2026-12-07T23:46:36Z
-updated_at: 2026-12-27T12:19:39Z
+updated_at: 2026-12-27T15:04:32Z
 parent: qou-ga2i
 ---
 
@@ -20,3 +20,6 @@ Tracking bean for conj:cs-evaluation-faithfulness (folio/quantum-observable-univ
 
 ## 2026-12-27 12:19Z
 Two natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending.
+
+## 2026-12-27T15:04Z closed
+Merged in litlfred/qou#20716 (9b56265c17): both conjectures are replaced by prop:tangent-tower-evaluation and rem:tangent-tower-evaluation and retired to fsh-guts. Neither was proved as stated, because the level terms were never defined.

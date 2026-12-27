@@ -1,11 +1,11 @@
 ---
 # qou-s4xp
 title: Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T12:19:39Z
+updated_at: 2026-12-27T15:04:32Z
 parent: b9cj
 ---
 
@@ -46,3 +46,6 @@ Neither classes are functions of K, so the conjecture links two unrelated sequen
 
 ## 2026-12-27 12:19Z
 Two natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending.
+
+## 2026-12-27T15:04Z closed
+Merged in litlfred/qou#20716 (9b56265c17): both conjectures are replaced by prop:tangent-tower-evaluation and rem:tangent-tower-evaluation and retired to fsh-guts. Neither was proved as stated, because the level terms were never defined.

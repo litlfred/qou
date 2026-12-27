@@ -1,7 +1,7 @@
 ---
 # qou-12ge
 title: Prove or refute conj:volume-tower-decomposition (Vol(K) = sum_n Phi_n(K), tower-level Chern-Simons integrals, absolutely convergent)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - mass-endomorphism
     - hyperbolic-volume
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-27T12:19:40Z
+updated_at: 2026-12-27T15:04:32Z
 parent: b9cj
 ---
 
@@ -47,3 +47,6 @@ PR #17196 removes the made-up split; the conjecture itself needs Phi_n(K) define
 
 ## 2026-12-27 12:19Z
 Two natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending.
+
+## 2026-12-27T15:04Z closed
+Merged in litlfred/qou#20716 (9b56265c17): both conjectures are replaced by prop:tangent-tower-evaluation and rem:tangent-tower-evaluation and retired to fsh-guts. Neither was proved as stated, because the level terms were never defined.
