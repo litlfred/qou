@@ -2492,7 +2492,8 @@
     "zero_point_channel_energy_probe",
     "zero_point_spread_probe",
     "zeropoint_unit_candidate_gate_probe",
-    "zeta4_complex_volume_moderator_probe"
+    "zeta4_complex_volume_moderator_probe",
+    "t1_t2_t3"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",
