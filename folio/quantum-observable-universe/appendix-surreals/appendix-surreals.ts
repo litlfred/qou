@@ -38,6 +38,8 @@ export default chapter({
             "chern-simons-exact-constant-proof",
             "figure-eight-chern-simons-zero",
             "figure-eight-chern-simons-zero-proof",
+            "chern-simons-orientation",
+            "chern-simons-orientation-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",

@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "c49c28b30341ea7e70f5cdddb02d2707faf0f478",
         "evidence": "Item 2 of the proof now rests on the proposition proved as figureEight_chernSimons; the symmetry argument that leaves 0 and half a period is cs_mod_period_zero_or_half. Cited inputs are named in the last paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "efb920398254",
+          "ts": "a939b3eefdba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "72de19d60b1355690dc7b2552b1095318a5a615f",
+        "evidence": "One sentence links to the proposition on the orientation; the argument is unchanged and agrees with cs_mod_period_zero_or_half and figureEight_chernSimons."
       }
     ]
   }
