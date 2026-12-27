@@ -2,14 +2,14 @@
 # qou-hbnd
 $schema: bean/1.0.0
 title: 'Automorphisms and Weierstrass points of every compact Riemann surface: 84(g - 1), Bring in genus 4, Theorem 3.4 of Braden and Disney-Hogg'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-26T17:00:18Z
-updated_at: 2026-12-26T19:53:05Z
+updated_at: 2026-12-27T03:27:10Z
 parent: qou-5vkl
 ---
 
@@ -28,7 +28,7 @@ Branch claude/surface-automorphisms-g0novz, on top of PR 18825. Held by "Prove c
 - [x] The modules that depend on the changed files compile.
 - [x] The checks pass (0d3b02c54d).
 - [x] An agent other than the author reads the statements against the source and signs here.
-- [ ] Merged (owner card).
+- [x] Merged (owner card).
 
 ## Second reading (2026-12-26, thread "Prove cited formal-group results in Lean")
 
@@ -70,3 +70,5 @@ Session https://claude.ai/code/session_01Qmmkt822gyrRKyTarTKy9o
 Ratchets at cf143c1007 against its merge base 5eab06f5c2: clean (16 ratchets). All checks pass at this head. Both new statements are signed by the second reader. The bound 2g+2 is classical and the Lean docstring does not credit it to the Bring paper.
 
 2026-12-27: the owner approved the merge on a card (00:10 to 00:13 UTC); pull request #20292.
+
+Merged: PR 20292 (`5b7f93ae5d`).

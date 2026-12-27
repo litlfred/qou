@@ -2,13 +2,13 @@
 # qou-thch
 $schema: bean/1.0.0
 title: 'Bring''s curve, Corollary 5.7 and Theorem 5.9 on the curve itself: 120 odd and 136 even theta characteristics and their orbits'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-27T00:55:00Z
-updated_at: 2026-12-27T00:55:00Z
+updated_at: 2026-12-27T03:27:10Z
 parent: qou-pcit
 ---
 
@@ -48,3 +48,5 @@ Read against sections 5.2 and 5.3 of the source: `SurfaceBringThetaOrbits.lean` 
 I read the statements and definitions. I did not compile the files or run the checks.
 
 2026-12-27 02:06 UTC: the owner approved the merge and the nine field entries on a card. Pull request #20344, head 522865d9f7, labelled ready-to-merge.
+
+Merged: PR 20344 (`27b3c56813`).
