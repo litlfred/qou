@@ -25,3 +25,5 @@ On main: `QOU.QPlancherelRowLaw.prob_row_le` gives the rate behind Theorem 1. Th
 2026-12-27: Theorem 2 is already on main: `QOU.QPlancherelProcess.tendsto_jointLaw` (QOU/Transcendental/Probability/QPlancherelJointLimit.lean), merged by another thread, without the claim id. Left: Theorem 1 in the form of the source, the two claim ids and the library entries.
 
 2026-12-27: Theorem 1 is proved in the form of the source over every archimedean ordered commutative ring with unit q-integers (`QOU.QPlancherelRowLaw.feray_meliot_theorem_1`); both claim ids and library entries are on the local branch `claude/cited-results-feray-meliot-wenzl`, patch in /mnt/project-files/cited-results/feray-meliot/. The same branch proves wenzl1988#remark:1 (`QOU.WenzlPath.remark_1`). Waiting for the checks and an owner card.
+
+2026-12-27 02:55Z: owner card tap 02:48:54Z "Open it, merge when checks pass". PR #20375 opened at head 97b86e5cc3 (DR-3379). KG-UPDATE pass; strangler ratchets and paper preflight still running.
