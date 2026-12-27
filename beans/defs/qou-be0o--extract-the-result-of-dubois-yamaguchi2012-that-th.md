@@ -2,13 +2,13 @@
 # qou-be0o
 $schema: bean/1.0.0
 title: Extract the result of dubois-yamaguchi2012 that the paper cites, then state it in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-27T14:20:00Z
+updated_at: 2026-12-27T14:55:00Z
 parent: qou-5vkl
 targets:
     - 'rem:adjoint-torsion-derivative-duality-prior-art'
@@ -48,3 +48,6 @@ Second reader: lane 3 (Claude, session_01Qmmkt8HDzHDC9BvCbvJ2tW), 2026-12-24. Co
 
 ## 2026-12-27 14:20Z claimed
 Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of the epic-less stability beans, 2nd fifth by id). Re-measure on main before acting.
+
+## 2026-12-27 closed (thread "Drain stability beans, slice 2 of 5")
+Checked every Done-when item on main 801f7d798f. Library row `arxiv-0906.1500v4#theorem:14` present (PR 18601). Lean statement present and proved for link exteriors (`TwistedTorsion.twistedTorsionDuality`, PR 18586). Second reader signed off 2026-12-24 above. `scripts/library-claim-citation-audit.py --json` reports the claim at rung `partial`, with the Lean decl `twistedTorsionDuality` at status partial. The paper block (`adjoint-torsion-derivative-duality-prior-art.md:5`) cites the duality only "for a link exterior", which is exactly what is proved. The remainder (three-manifolds other than link exteriors; dropping e_i > 0) goes beyond what the paper cites; it is a generalisation, not an open conjecture of the paper. Reopen if the paper starts citing the general case.
