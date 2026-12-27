@@ -196,6 +196,24 @@
         },
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "notes": "Fresh referee 2026-12-25: dimQ hook formula sum /3 = (q+1)^2/(3q) over ordered field, hooks by decide; narrative explains."
+      },
+      {
+        "field_hash": {
+          "md": "422bd3751074",
+          "ts": "defc07e4900a",
+          "lean": "cd02128d0902",
+          "lean_statement": "40a6d7d6aa25"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Mass.selection_rule_c2_prediction_derived (read from folio/quantum-observable-universe/climax-volume-mass/selection-rule-c2-prediction.lean). Lean: for 0 < q, (dimQ q [3] + dimQ q [2,1] + dimQ q [1,1,1])/3 = (q+1)^2/(3q). The edit changes 'provides the first testable prediction' to 'is the first prediction', writes 'linking weight' in words, glosses 'standard representation of $H_3$' and retitles the range note; the closed form, the hook multiset {3,1,1} and the range q > 0 are unchanged.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "proof-statement-integrity": [
