@@ -1,17 +1,14 @@
 ---
 # qou-x631
 title: Prove the Δ_λ covariance kernel Cov_Planch(f^λ,Σc²)≤0
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-18T19:55:42Z
-updated_at: 2026-12-27T11:03:36Z
+updated_at: 2026-12-27T12:26:46Z
 parent: b9cj
-targets:
-    - 'prop:jet-prolongation'
-    - 'prop:tower-geometric-lower-bound'
 ---
 
 ## Goal                                                                     
@@ -190,3 +187,21 @@ Not proved and not refuted: T₃(k) is negative for every k from 3 to 46 (exact 
 
 ## 2026-12-27 11:03Z
 The owner picked the logarithm route for the T₃ sign. 'Prove so(N) and sp(N) braid relations' takes it after opening today's approved PRs.
+
+
+
+## 2026-12-27 12:27Z logarithm route (owner's pick): no proof; parked
+# T₃(k) ≤ 0, logarithm route (owner picked "Try the logarithm version first", 2026-12-27)
+
+Plancherel measure P on partitions λ of n, x(λ) = 2Σc² − n(n−1) (proportional to the 3-cycle character ratio, E_P[x] = 0).
+T₃ is n!·Cov_P(f^λ, x); the log version asks Cov_P(log f^λ, x) ≤ 0.
+
+Findings (exploration only, not proof):
+- Cov_P(log f, x) < 0 for 3 ≤ n ≤ 40 (floating point), roughly −0.87 n. Script: /mnt/project-files/first-odd-moment/logcov.py.
+- log f = log n! − Σ_k N_k log k, N_k = number of boxes with hook length k. Exact values of Cov_P(N_k, x)
+  (script nk.py, n ≤ 22) have mixed signs in k, so no termwise argument.
+- Abel summation: Cov(log f, x) = −Σ_j log(j/(j−1)) Cov(N_{≥j}, x). The tails Cov(N_{≥j}, x) are also negative
+  for some j at n = 6, 8 and every n from 10 to 22, so that route fails too.
+- The exact method that proved M₁ (operators U, D and content generating functions) needs a polynomial in the
+  contents; log of hook lengths is not one, so it does not apply.
+Conclusion: no proof by this route; even a proof would not give the sign of T₃ itself. Recommend parking.
