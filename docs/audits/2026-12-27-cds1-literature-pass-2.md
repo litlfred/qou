@@ -62,8 +62,8 @@ matrix element q-deformation".
 
 | Work | In library? | In corpus? | What it gives | Bearing on cds1 |
 |---|---|---|---|---|
-| González-Alonso and Martín Camalich, *Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics*, [arXiv:1309.4434](https://arxiv.org/abs/1309.4434) | no | no | CVC Ward identity: the isovector scalar charge g_S relates the QCD part of m_n − m_p to the quark-mass difference, (m_n − m_p)^QCD = g_S (m_d − m_u) | **structural.** It names the missing input as a quark-mass splitting times a scalar charge. It derives neither number. |
-| *Isospin breaking in neutron β-decay and SU(3) violation in semi-leptonic hyperon decays*, [arXiv:nucl-th/0105043](https://arxiv.org/abs/nucl-th/0105043) | no | no | isospin breaking in ⟨p\|V⁺₀\|n⟩ is δg_V ≈ −4 × 10⁻⁵ | the vector charge is 1 to 4 × 10⁻⁵, so the vector vertex cannot supply a factor of 2.24 |
+| González-Alonso and Martín Camalich, *Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics*, [arXiv:1309.4434](https://arxiv.org/abs/1309.4434) | yes, `library/arxiv-1309.4434v1/` (ingested 2026-12-27) | no | CVC Ward identity: the isovector scalar charge g_S relates the QCD part of m_n − m_p to the quark-mass difference, (m_n − m_p)^QCD = g_S (m_d − m_u) | **structural.** It names the missing input as a quark-mass splitting times a scalar charge. It derives neither number. |
+| *Isospin breaking in neutron β-decay and SU(3) violation in semi-leptonic hyperon decays*, [arXiv:nucl-th/0105043](https://arxiv.org/abs/nucl-th/0105043) | yes, `library/arxiv-nucl-th-0105043v1/` (ingested 2026-12-27) | no | isospin breaking in ⟨p\|V⁺₀\|n⟩ is δg_V ≈ −4 × 10⁻⁵ | the vector charge is 1 to 4 × 10⁻⁵, so the vector vertex cannot supply a factor of 2.24 |
 | Klein-Kreisler and Ruiz-Altaba, [hep-ph/9612303](https://arxiv.org/abs/hep-ph/9612303) | yes | yes (not in a Q_β audit) | q drops out of additive nucleon masses | already recorded (§2) |
 | Gresnigt and Gillard, [arXiv:1703.08499](https://arxiv.org/abs/1703.08499) | no | yes (3) | octet moments with deformed flavour | magnetic moments; not a Q_β functional |
 | SU_q(2) and sp(4)_q nuclear pairing papers ([nucl-th/0009048](https://arxiv.org/abs/nucl-th/0009048), [nucl-th/0304044](https://arxiv.org/abs/nucl-th/0304044)) | no | no | q-deformed pairing in shell models | pairing, not the free-neutron decay; a fitted q per shell |
@@ -95,5 +95,23 @@ close it.
   this network), read them in full, then decide.
 
 Nothing changes if the owner does not answer: the bean stays open and nothing is wired.
+
+## Owner choice and reading in full (2026-12-27)
+
+The owner chose **Ingest first**. Both papers are now in `library/` and were read in full.
+
+- **arXiv:1309.4434** (González-Alonso, Martin Camalich, Phys. Rev. Lett. 112, 042501). The
+  identity is the CVC Ward identity, page 2 of the ingested text:
+  g_S(q²) = δM_N^QCD / (m_d − m_u), with δM_N^QCD = (M_n − M_p)^QCD. With lattice inputs the
+  paper gets g_S = 1.02(11) in MS-bar at 2 GeV. Both factors on the right are inputs (lattice
+  QCD and the quark-mass ratio); neither is derived. The full text confirms the reading above:
+  the identity moves the question to a quark-mass splitting and derives no number qou can use.
+- **arXiv:nucl-th/0105043** (Kaiser, Phys. Rev. C 64, 028201). The one-loop chiral estimate is
+  δg_V ≃ −4·10⁻⁵ (diagram terms −3.2, −0.7 and +0.4 in units of 10⁻⁵). The full text confirms
+  the vector charge stays within 10⁻⁴ of 1, so it cannot supply the needed factor 2.236.
+
+So reading both in full does not change the verdict: scope-(a), no closing input in either
+paper. The two remaining options are unchanged: keep cds1 open and stop probing, or
+preregister the CVC reading as a Lean conjecture class with no instance.
 
 Prepared in https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX (bean `qou-cds1`).
