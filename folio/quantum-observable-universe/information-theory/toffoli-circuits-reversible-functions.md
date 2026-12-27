@@ -2,13 +2,14 @@ Let $W$ be a finite set of $n$ wires. A state gives each wire a bit, so it is an
 
 1. **Without further wires.** For $n \le 3$ the circuits of NOT, CNOT and Toffoli gates are all permutations of $\{0,1\}^n$. For $n \ge 4$ they are exactly the even permutations.
 2. **With one further wire.** For every $n$ and every permutation $f$ of $\{0,1\}^n$, the permutation $(x, b) \mapsto (f(x), b)$ of $\{0,1\}^{n+1}$ is a circuit of NOT, CNOT and Toffoli gates.
-3. **The Toffoli gate alone.** For every permutation $f$ of $\{0,1\}^n$ there is a circuit $G$ of Toffoli gates on $n + 3$ wires with
+3. **The Toffoli gate alone.** For every permutation $f$ of $\{0,1\}^n$ there is a circuit $G$ of Toffoli gates on $n + 2$ wires with
 $$
-  G(x, b, 1, 1) = (f(x), b, 1, 1) \qquad \text{for all } x \in \{0,1\}^n,\ b \in \{0,1\}.
+  G(x, 1, 1) = (f(x), 1, 1) \qquad \text{for all } x \in \{0,1\}^n .
 $$
-4. **Every function.** For every function $h \colon \{0,1\}^n \to \{0,1\}^m$ there is a circuit $G$ of Toffoli gates on $n + m + 3$ wires with
+One further wire is not enough: if a circuit of Toffoli gates on $n + 1$ wires satisfies $G(x, b) = (f(x), b)$ for a constant $b$ and all $x$, then $f(0) = 0$.
+4. **Every function.** For every function $h \colon \{0,1\}^n \to \{0,1\}^m$ there is a circuit $G$ of Toffoli gates on $n + m + 2$ wires with
 $$
-  G(x, 0, b, 1, 1) = (x, h(x), b, 1, 1) \qquad \text{for all } x \in \{0,1\}^n,\ b \in \{0,1\}.
+  G(x, 0, 1, 1) = (x, h(x), 1, 1) \qquad \text{for all } x \in \{0,1\}^n .
 $$
 
-The further wires are returned as they came, so they can be used again. The wire that holds $b$ is needed: by item 1, an odd permutation of $\{0,1\}^n$ with $n \ge 4$ is not a circuit on its own $n$ wires. The result goes back to Toffoli \cite{toffoli1980}.
+The further wires are returned as they came, so they can be used again. In item 2 the further wire is needed: by item 1, an odd permutation of $\{0,1\}^n$ with $n \ge 4$ is not a circuit on its own $n$ wires. The result goes back to Toffoli \cite{toffoli1980}.
