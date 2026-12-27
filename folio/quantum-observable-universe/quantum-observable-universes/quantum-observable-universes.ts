@@ -258,6 +258,8 @@ export default chapter({
         "kauffman-fusion-proof",
         "crossing-from-loop-value",
         "crossing-from-loop-value-proof",
+        "channel-ranks",
+        "channel-ranks-proof",
         "strands-are-planar",
         "strands-are-planar-proof",
         "planar-bounds-sharp",

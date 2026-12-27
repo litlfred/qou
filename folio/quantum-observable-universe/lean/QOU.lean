@@ -12171,9 +12171,11 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
+import MathlibExt.FormChannels
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
 import MathlibExt.LinearTensorUnit
+import MathlibExt.QuantumSL2.CrossingChannels
 import MathlibExt.StrandCategory
 import MathlibExt.VacuumSnake
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
