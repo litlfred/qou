@@ -15,14 +15,15 @@
   "title": "Borel's dimensions at the depth-2 and depth-3 rows",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
-    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin"
+    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution",
   "cites": [
     "references/suslin1991",
-    "references/bloch2000",
-    "references/thurston1978",
-    "references/milnor1982"
+    "references/bloch2000"
   ],
   "tags": [
     "borel-theorem",

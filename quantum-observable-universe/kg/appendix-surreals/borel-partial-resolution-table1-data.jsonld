@@ -12,7 +12,7 @@
   ],
   "label": "tbl:borel-partial-resolution-table1-data",
   "kind": "table",
-  "title": "Shape fields and algebraic $K$-group ranks of low-complexity knots",
+  "title": "Signatures and $K$-group ranks of the Bring-natural fields",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-borel-partial-resolution"
   ],

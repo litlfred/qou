@@ -26,7 +26,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-body-asymptotics-catalog"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
   "cites": [
     "references/kashaev1997",
     "references/murakami-murakami2001"
@@ -79,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <blockquote>
 <p><strong>Superseded.</strong> The scalar <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> density <code class="language-math math-inline">\rho_q = 1/\hbar_q^2</code> used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it (<a href="../../../../../en/quantum-observable-universe/#ident:mass-endomorphism-tower"><code>mass-endomorphism-tower</code></a>).</p>
 </blockquote>
-<p>The topological mass formula <code class="language-math math-inline">\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2</code> is exactly a volume <code class="language-math math-inline">\times</code> density product.</p>
+<p>The <a href="../../../../../en/quantum-observable-universe/#def:vacuum-volume-scale">vacuum volume scale</a> <code class="language-math math-inline">\mathfrak{v}_q(K) = \mathrm{Vol}(K)/\hbar_q^2</code> is a volume <code class="language-math math-inline">\times</code> density product.</p>
 <p><strong>Aether density <code class="language-math math-inline">\rho_q</code></strong></p>
 <p><em>Define the <strong>aether density</strong> to be the inverse squared quantum Planck constant:</em></p>
 <pre><code class="language-math math-display">  \rho_q
@@ -87,21 +87,21 @@ addEventListener("DOMContentLoaded", () => {
   \frac{1}{\hbar_q^{2}}
   \;=\;
   \frac{q^{2}}{(q-1)^{2}}.</code></pre>
-<p>Physically, <code class="language-math math-inline">\rho_q</code> measures the categorical drag cost of transporting a closed vortex through the Frobenius-Hopf structure. Mass is topological volume weighted by aether drag.</p>
+<p>It depends on <code class="language-math math-inline">q</code> alone, and the volume on the knot alone.</p>
 <p><strong>The Kashaev bridge</strong></p>
 <p>The <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a> bridges the archimedean continuous volume and the algebraic discrete Markov trace: it identifies the continuous hyperbolic volume <code class="language-math math-inline">\mathrm{Vol}(K)</code> with the Kashaev limit <code class="language-math math-inline">2\pi \lim_{N \to \infty} \log\lvert J_{N}(K;\,e^{2\pi i/N})\rvert / N</code>, an asymptotic limit of colored Markov traces evaluated within the Hecke algebra.</p>
 <p><strong>Inverting the ontology</strong></p>
 <p>The QOU framework reverses the classical priority: the discrete trace is fundamental, while the continuous volume is emergent. The colored Jones polynomials are finite algebraic evaluations of Markov traces. The hyperbolic volume describes the asymptotic scaling of these exact categorical evaluations. The macroscopic continuum shadow emerges from the accumulated algebraic drag of discrete crossing resolutions.</p>
-<p><strong>Consequences for the mass formula</strong></p>
-<p>Substituting the Kashaev identity yields a fully algebraic derived mass:</p>
-<pre><code class="language-math math-display">  \mathfrak{m}(K)
-  \;\approx\;
+<p><strong>Consequences for the vacuum volume scale</strong></p>
+<p>If the volume conjecture holds for <code class="language-math math-inline">K</code>, substituting it gives</p>
+<pre><code class="language-math math-display">  \mathfrak{v}_q(K)
+  \;=\;
   \rho_{q}\;\cdot\;
   \Bigl[
     2\pi\,\lim_{N \to \infty}
     \frac{\log\lvert J_{N}(K;\,e^{2\pi i/N})\rvert}{N}
   \Bigr].</code></pre>
-<p>No continuous inputs remain. Every constituent is a discrete Hecke trace evaluated at roots of unity. The finite categorical evaluation operates precisely at the non-asymptotic aether value <code class="language-math math-inline">q_0 \approx 1.11</code>, avoiding the <code class="language-math math-inline">N \to \infty</code> continuum idealization entirely.</p>
+<p>Every constituent of the bracket is a Hecke trace evaluated at a root of unity, and the volume is their limit. The vacuum volume scale is not a mass: the mass of the knot is a single trace at generic <code class="language-math math-inline">q</code>, and <a href="../../../../../en/quantum-observable-universe/#prop:vacuum-volume-scale-not-mass">the two differ</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -113,7 +113,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Topological mass as volume $\times$ density, via the Kashaev limit</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-body-asymptotics-catalog</dd>
-<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-topological-mass-formula</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-vacuum-volume-scale</dd>
 <dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li></ul></dd>
 <dt>tags</dt><dd><ul><li>mass</li><li>kashaev</li><li>volume-conjecture</li><li>hecke</li><li>markov-trace</li><li>quantum-planck</li><li>non-archimedean</li></ul></dd>
 <dt>text</dt><dd>kashaev-volume-density.md</dd>

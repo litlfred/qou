@@ -12,24 +12,19 @@
   ],
   "label": "rem:toffoli-q-and",
   "kind": "remark",
-  "title": "The q-AND as a Toffoli gate at the Planck scale",
+  "title": "The flip amplitude with two proton controls, read against the Toffoli gate",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
-  "cites": [
-    "references/bennett1973",
-    "references/fredkin1982",
-    "references/toffoli1980"
-  ],
   "tags": [
     "toffoli",
-    "q-AND",
     "planck-time",
-    "reversible-computation",
     "CCNOT",
-    "braiding",
-    "universality"
+    "braiding"
   ],
   "text": "toffoli-q-and.md",
   "provenance": "authored"

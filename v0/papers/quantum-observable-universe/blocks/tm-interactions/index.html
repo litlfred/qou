@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
     "papers/quantum-observable-universe/blocks/def-photon",
-    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part"
   ],
   "tags": [
     "transfer-matrix",
@@ -93,8 +94,8 @@ addEventListener("DOMContentLoaded", () => {
 <p>At a generator <code class="language-math math-inline">\sigma_i</code> affected by converting nucleons at positions <code class="language-math math-inline">p_1</code> and <code class="language-math math-inline">p_2</code>:</p>
 <pre><code class="language-math math-display">  \Delta M_i^{(2\beta)} = L_i \cdot \Delta_\beta \cdot C_i \cdot \Delta_\beta \cdot R_i + L_i \cdot \Delta_\beta \cdot R_i' + L_i' \cdot \Delta_\beta \cdot R_i</code></pre>
 <p>where <code class="language-math math-inline">C_i</code> is the product of unchanged transfer matrices between the converting positions, and <code class="language-math math-inline">L_i, R_i</code> are the products to the left and right. The quadratic term is the nuclear matrix element.</p>
-<p><strong>6. Toffoli transfer matrix (information-theoretic)</strong></p>
-<p>On <code class="language-math math-inline">3</code> strands with nucleon types <code class="language-math math-inline">[\mathfrak{p}, \mathfrak{p}, \mathfrak{n}]</code>, the Toffoli gate selects the target strand whose control--control pair has unit crossing coefficient (<code class="language-math math-inline">c = 1</code>). At the Markov trace weight <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the target-flip amplitude is</p>
+<p><strong>6. Three-strand transfer matrix with two controls (Toffoli labels)</strong></p>
+<p>On <code class="language-math math-inline">3</code> strands with nucleon types <code class="language-math math-inline">[\mathfrak{p}, \mathfrak{p}, \mathfrak{n}]</code>, label strands <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2</code> as controls and strand <code class="language-math math-inline">3</code> as target, as in the Toffoli gate. The braid is <a href="../../../../../en/quantum-observable-universe/#prop:flip-amplitude-and-part">not a Toffoli gate</a>: its target flips for every pair of controls. At the Markov trace weight <code class="language-math math-inline">z = q^3/(q^2+1)</code>, the target-flip amplitude is</p>
 <pre><code class="language-math math-display">  P_{7,6}(q) = -\frac{(q-1)(q+1)(q^6+q^4+2q^2+1)}{2q(q^2+1)^2}</code></pre>
 <p>The full <code class="language-math math-inline">2 \times 2</code> Toffoli transfer matrix <code class="language-math math-inline">\mathbf{M}(q)</code> is in <a href="../../../../../en/quantum-observable-universe/#tbl:tm-interactions-table2-data">Table 2</a>.</p>
 <p><strong>Two cautions.</strong> The factorisation <code class="language-math math-inline">P_{\mathrm{flip}} = c_{k_1k_2}(q)\cdot\Phi(q)</code> with the universal <code class="language-math math-inline">\Phi(q) = (q-1)(q^{3/2}+q^{1/2}-1)(q^{3/2}+q+1)/2(q+1)^2</code> does not hold: <code class="language-math math-inline">\Phi</code> is not in the image of the Toffoli construction under any indexing or convention (<a href="../../../../../en/quantum-observable-universe/#prop:toffoli-transfer-matrix">Toffoli transfer matrix</a>). And <code class="language-math math-inline">\hat V_1 = z</code> <em>does</em> depend on crossing type. The traced volume at <code class="language-math math-inline">\sigma_1</code> is <code class="language-math math-inline">\hat V_1(k_1,k_2) = z(q)\,c_{k_1k_2} + d_{k_1k_2}</code>, which reduces to <code class="language-math math-inline">z</code> only for the crossings with <code class="language-math math-inline">(c,d) = (1,0)</code>.</p>
@@ -108,7 +109,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>tm-interactions</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Interaction and decay matrices</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-transfer-matrix-operator</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-transfer-matrix-operator</li><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production</li><li>papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part</li></ul></dd>
 <dt>tags</dt><dd><ul><li>transfer-matrix</li><li>beta-decay</li><li>interaction</li><li>delta-operator</li><li>toffoli</li><li>appendix</li></ul></dd>
 <dt>text</dt><dd>tm-interactions.md</dd>
 <dt>provenance</dt><dd>authored</dd>

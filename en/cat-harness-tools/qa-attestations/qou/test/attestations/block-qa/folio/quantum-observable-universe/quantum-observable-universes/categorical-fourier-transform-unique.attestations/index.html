@@ -282,6 +282,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;categorical-fourier-transform-unique.md:1 &#39;F, once it exists, is unique up to natural monoidal isomorphism: any two functors F and F&#39; that intertwine the q-convolution ... and preserve the Peter-Weyl projections are equivalent&#39;; categorical-fourier-transform-unique.lean:48-50 &#39;theorem CategoricalFourier.unique (F₁ F₂ : CategoricalFourier A Irreps) (hproj : F₁.project = F₂.project) : F₁ = F₂&#39; (cases; subst; rfl) and :63-65 &#39;theorem CategoricalFourier.project_const ... : F.project j f = F.project j g&#39;&quot;,
       &quot;notes&quot;: &quot;Class A/C: the Lean is structure extensionality (equal projection fields give equal structures, closed by cases/subst/rfl), which assumes the conclusion as a hypothesis; the .md claims uniqueness up to natural monoidal isomorphism of any two transforms with the stated intertwining property. The file itself proves project_const, i.e. the structure is degenerate (every projection constant in its argument). The narrative proof argues via Wick rotation and uniqueness of the Laplace transform plus Peter-Weyl uniqueness, none of which the Lean does. Smallest fix: first repair the CategoricalFourier/CategoricalLaplace structures (fix one q-convolution), then prove F determined by L (F.project j = L.transform . (-i xi_j)) and import prop:categorical-laplace-unique; or narrow the .md to a conjecture with a bean until that exists.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;727e14629df4&quot;,
+        &quot;ts&quot;: &quot;0001cc7c4373&quot;,
+        &quot;lean&quot;: &quot;367373fbdd2b&quot;,
+        &quot;lean_statement&quot;: &quot;7cb309755a4c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ea477cc78dd0c47d3586587af8a00c067227d73c&quot;,
+      &quot;evidence&quot;: &quot;categorical-fourier-transform-unique.md vs fourier_characterisation&quot;,
+      &quot;notes&quot;: &quot;Same conditions; Lean states an iff. Proof: the same induction with the unit i in place of -1.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

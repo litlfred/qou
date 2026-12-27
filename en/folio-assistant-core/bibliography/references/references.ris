@@ -9559,6 +9559,20 @@ UR  - https://doi.org/10.1051/anphys/192510030022
 ER  - 
 
 TY  - JOUR
+ID  - deconcini-procesi1981
+AU  - De Concini, C.
+AU  - Procesi, C.
+TI  - Symmetric functions, conjugacy classes and the flag variety
+T2  - Inventiones Mathematicae
+PY  - 1981
+DA  - 1981
+VL  - 64
+IS  - 2
+SP  - 203
+EP  - 219
+ER  - 
+
+TY  - JOUR
 ID  - deloera-etal2006
 AU  - De Loera, Jesús A.
 AU  - Hemmecke, Raymond
@@ -14824,6 +14838,20 @@ T2  - Communications in Mathematical Physics
 PY  - 2025
 DA  - 2025
 VL  - 406
+ER  - 
+
+TY  - JOUR
+ID  - garsia-procesi1992
+AU  - Garsia, A. M.
+AU  - Procesi, C.
+TI  - On certain graded $S_n$-modules and the $q$-Kostka polynomials
+T2  - Advances in Mathematics
+PY  - 1992
+DA  - 1992
+VL  - 94
+IS  - 1
+SP  - 82
+EP  - 138
 ER  - 
 
 TY  - JOUR
@@ -32590,6 +32618,19 @@ DA  - 1975
 PB  - Kinokuniya Book-Store Co.
 VL  - 9
 UR  - https://zbmath.org/?q=an:0331.53025
+ER  - 
+
+TY  - JOUR
+ID  - tanisaki1982
+AU  - Tanisaki, T.
+TI  - Defining ideals of the closures of the conjugacy classes and representations of the Weyl groups
+T2  - Tôhoku Mathematical Journal
+PY  - 1982
+DA  - 1982
+VL  - 34
+IS  - 4
+SP  - 575
+EP  - 585
 ER  - 
 
 TY  - JOUR

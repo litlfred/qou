@@ -24,9 +24,7 @@
   "kind": "remark",
   "title": "Strangelet deconversion energy in neutron star mergers",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability",
-    "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl",
-    "papers/quantum-observable-universe/blocks/rem-cfl-neutron-star-observables"
+    "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability",
   "tags": [
@@ -74,20 +72,19 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-strangelet-merger-signature</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:strangelet-merger-signature">en/quantum-observable-universe/#rem:strangelet-merger-signature</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.2.136</span> <strong>Strangelet deconversion energy in neutron star mergers.</strong> Strangelets cannot radiate from a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> star surface. The strangelet core resides at <code class="language-math math-inline">\rho \gtrsim 2\rho_0</code>. Strange quark matter decompressing below this density converts back to ordinary hadrons. The Fermi energy no longer covers the Skein polynomial cost. An isolated neutron star keeps its strangelet core locked away.</p>
+<p><span class="fa-block-kind">Remark III.2.132</span> <strong>Strangelet deconversion energy in neutron star mergers.</strong> Strangelets cannot radiate from a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> star surface. The strangelet core resides at <code class="language-math math-inline">\rho \gtrsim 2\rho_0</code>. Strange quark matter decompressing below this density converts back to ordinary hadrons. The Fermi energy no longer covers the Skein polynomial cost. An isolated neutron star keeps its strangelet core locked away.</p>
 <p><strong>Mergers.</strong>
 When two neutron stars collide, tidal forces decompress the strangelet cores. As density drops below the hyperon threshold, each strange quark (lepton partner <code class="language-math math-inline">T_{2,5}^{\sigma}</code>, <code class="language-math math-inline">|J| = 1.176</code>) must convert to a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-down-quark">down quark</a> (lepton partner <code class="language-math math-inline">T_{2,3}^{\sigma}</code>, <code class="language-math math-inline">|J| = 0.960</code>); the Jones values are those of the partners. The Skein polynomial cost formerly paid by compression releases as conversion energy:</p>
 <pre><code class="language-math math-display">  \delta E_{\mathrm{conv}}
    \approx 
   \frac{|J_{\mathfrak{s}}| - |J_{\mathfrak{d}}|}{|J_{\mathfrak{d}}|}
-   \times 
-  \frac{V_B}{\hbar_q^2}
-   \approx  168  \text{Skein units per strange quark}.</code></pre>
-<p>Scaling by <code class="language-math math-inline">m_p c^2 \approx 938</code> MeV and <code class="language-math math-inline">V_B/\hbar_q^2 = 749</code>, this yields:</p>
+   \times  M
+   \approx  0.225\, M \quad\text{per strange quark},</code></pre>
+<p>where <code class="language-math math-inline">M</code> is the mass of the baryon. With <code class="language-math math-inline">M \approx 938</code> MeV this is:</p>
 <pre><code class="language-math math-display">  \delta E_{\mathrm{conv}}^{\mathrm{phys}}
    \approx 
-  \frac{168}{749} \times 938
-   \approx  210  \text{MeV per baryon}.</code></pre>
+  0.225 \times 938
+   \approx  211  \text{MeV per baryon}.</code></pre>
 <p><strong>Energy budget.</strong>
 For a half-solar-mass strangelet core (<code class="language-math math-inline">N_B \approx 6 \times 10^{56}</code> baryons):</p>
 <table>
@@ -102,15 +99,9 @@ For a half-solar-mass strangelet core (<code class="language-math math-inline">N
 <tbody>
 <tr>
 <td>Strangelet deconversion</td>
-<td><code class="language-math math-inline">210</code> MeV</td>
+<td><code class="language-math math-inline">211</code> MeV</td>
 <td><code class="language-math math-inline">\sim 2 \times 10^{53}</code> erg</td>
 <td><code class="language-math math-inline">200\times</code> kilonova</td>
-</tr>
-<tr>
-<td>CFL gap breaking</td>
-<td><code class="language-math math-inline">2.5</code> MeV</td>
-<td><code class="language-math math-inline">\sim 2.4 \times 10^{51}</code> erg</td>
-<td><code class="language-math math-inline">2\times</code> kilonova</td>
 </tr>
 <tr>
 <td>Standard kilonova (GW170817)</td>
@@ -124,7 +115,7 @@ For a half-solar-mass strangelet core (<code class="language-math math-inline">N
 <p><strong>Three signatures.</strong></p>
 <ol>
 <li><strong>Post-merger thermal excess.</strong> The deconversion energy heats the merger remnant beyond gravitational and <code class="language-math math-inline">r</code>-process expectations. This thermal energy produces a brighter, longer-lasting kilonova. The luminosity excess scales with the strangelet core mass.</li>
-<li><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">Neutrino</a> burst from CFL gap breaking.</strong> The CFL superconductor (<a href="../../../../../en/quantum-observable-universe/#conj:color-superconductivity-borromean">color superconductivity</a>) stores gap energy <code class="language-math math-inline">\Delta_{\mathrm{CFL}} \approx 2.5</code> MeV per baryon. When the merger disrupts the condensate, this energy releases as a prompt neutrino burst. The burst (<code class="language-math math-inline">\sim 2.4 \times 10^{51}</code> erg) arrives on the dynamical timescale (<code class="language-math math-inline">\sim</code> milliseconds) before the kilonova.</li>
+<li><strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-neutrino-knot">Neutrino</a> burst from CFL gap breaking.</strong> The CFL superconductor (<a href="../../../../../en/quantum-observable-universe/#conj:color-superconductivity-borromean">color superconductivity</a>) stores the gap energy <code class="language-math math-inline">\Delta_{\mathrm{CFL}}</code>. When the merger disrupts the condensate, this energy releases as a prompt neutrino burst. The burst arrives on the dynamical timescale (<code class="language-math math-inline">\sim</code> milliseconds) before the kilonova.</li>
 <li><strong>Anomalous cosmic ray nuclei.</strong> If any strangelet fragments survive decompression (lumps large enough to be self-gravitating, <code class="language-math math-inline">A \gtrsim 10^{40}</code>), they propagate as cosmic rays with anomalous charge-to-mass ratio <code class="language-math math-inline">Z/A \approx 0</code>. No conventional <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> shares this property.</li>
 </ol>
 <p><strong>Absence of surface emission.</strong>
@@ -142,7 +133,7 @@ A neutron star merger is the only event that exposes a strangelet core to decomp
 <dt>label</dt><dd>rem:strangelet-merger-signature</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Strangelet deconversion energy in neutron star mergers</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability</li><li>papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl</li><li>papers/quantum-observable-universe/blocks/rem-cfl-neutron-star-observables</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/rem-strangelet-witten-stability</dd>
 <dt>tags</dt><dd><ul><li>strangelet</li><li>neutron-star</li><li>merger</li><li>kilonova</li><li>gravitational-waves</li><li>neutrino-burst</li><li>phase-transition</li><li>falsifiability</li></ul></dd>
 <dt>text</dt><dd>strangelet-merger-signature.md</dd>

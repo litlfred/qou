@@ -24,10 +24,10 @@
   "kind": "proof",
   "title": "Proof that $\\Delta_\\lambda$ is a DT/3d-index Euler characteristic with geometric chirality",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
+    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification",
+    "papers/quantum-observable-universe/blocks/thm-garsia-procesi-springer"
   ],
   "cites": [
-    "references/springer1976",
     "references/macdonald1995"
   ],
   "text": "delta-lambda-dt-index-unification-proof.md",
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Proof</span> <strong>Proof that <code class="language-math math-inline">\Delta_\lambda</code> is a DT/3d-index Euler characteristic with geometric chirality.</strong> The two legs are independent, and each reduces to one fact. The value leg holds because the graded object attached to <code class="language-math math-inline">\lambda</code> has a single non-zero piece, so its alternating sum has a single term. The chirality leg holds because <code class="language-math math-inline">n(\lambda)</code> and <code class="language-math math-inline">\sum_i \binom{\lambda'_i}{2}</code> count the same set of cell pairs in the Young diagram, once by rows and once by columns. Neither leg uses the size of <code class="language-math math-inline">\lambda</code>, so both hold for every <code class="language-math math-inline">n</code>.</p>
 <p>Throughout, <code class="language-math math-inline">\lambda = (\lambda_1 \ge \lambda_2 \ge \cdots)</code>, <code class="language-math math-inline">\lambda'</code> is its conjugate, and</p>
 <pre><code class="language-math math-display">n(\lambda) = \sum_{i \ge 1} (i-1)\,\lambda_i .</code></pre>
-<p><strong>Value leg.</strong> The graded object in question is the Springer shadow <code class="language-math math-inline">G_\lambda</code> of <code class="language-math math-inline">\lambda</code>: the Wedderburn module <code class="language-math math-inline">V_\lambda</code> placed in cohomological degree <code class="language-math math-inline">n(\lambda)</code>, with every other graded piece zero. This placement is where the grade <code class="language-math math-inline">n(\lambda)</code> comes from. For a unipotent element of Jordan type <code class="language-math math-inline">\lambda</code>, the Springer fibre has dimension <code class="language-math math-inline">n(\lambda)</code>, and <code class="language-math math-inline">V_\lambda</code> is the representation of the symmetric group carried by its top cohomology, up to the usual twist by the sign character, which does not change the dimension. This geometric input is cited from <span class="cite" data-keys="springer1976">[<a href="../../../../../en/folio-assistant-core/bibliography/references/springer1976/">Springer 1976</a>]</span>. Given it,</p>
+<p><strong>Value leg.</strong> The graded object in question is the Springer shadow <code class="language-math math-inline">G_\lambda</code> of <code class="language-math math-inline">\lambda</code>: the Wedderburn module <code class="language-math math-inline">V_\lambda</code> placed in degree <code class="language-math math-inline">n(\lambda)</code>, with every other graded piece zero. This placement is the definition of <code class="language-math math-inline">G_\lambda</code>. It is modelled on the graded ring of <a href="../../../../../en/quantum-observable-universe/#thm:garsia-procesi-springer">Garsia and Procesi</a> of <code class="language-math math-inline">\lambda</code>. The highest non-zero degree of that ring is <code class="language-math math-inline">n(\lambda)</code>, and in this degree the symmetric group acts by the dual of the Specht module of <code class="language-math math-inline">\lambda</code>, which has the dimension of <code class="language-math math-inline">V_\lambda</code>. By the definition of <code class="language-math math-inline">G_\lambda</code>,</p>
 <pre><code class="language-math math-display">\dim \mathrm{gr}_k = \begin{cases} \dim V_\lambda, &#x26; k = n(\lambda),\\ 0, &#x26; 0 \le k &#x3C; n(\lambda),\end{cases}</code></pre>
 <p>and the alternating sum over <code class="language-math math-inline">0 \le k \le n(\lambda)</code> has exactly one non-zero term:</p>
 <pre><code class="language-math math-display">\sum_{k=0}^{n(\lambda)} (-1)^k \dim \mathrm{gr}_k = (-1)^{n(\lambda)} \dim V_\lambda = \Delta_\lambda .</code></pre>
@@ -88,8 +88,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prf:delta-lambda-dt-index-unification</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof that $\Delta_\lambda$ is a DT/3d-index Euler characteristic with geometric chirality</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification</dd>
-<dt>cites</dt><dd><ul><li>references/springer1976</li><li>references/macdonald1995</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification</li><li>papers/quantum-observable-universe/blocks/thm-garsia-procesi-springer</li></ul></dd>
+<dt>cites</dt><dd>references/macdonald1995</dd>
 <dt>text</dt><dd>delta-lambda-dt-index-unification-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

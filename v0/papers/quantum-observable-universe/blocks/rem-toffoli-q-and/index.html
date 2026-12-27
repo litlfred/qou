@@ -22,24 +22,19 @@
   ],
   "label": "rem:toffoli-q-and",
   "kind": "remark",
-  "title": "The q-AND as a Toffoli gate at the Planck scale",
+  "title": "The flip amplitude with two proton controls, read against the Toffoli gate",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix"
+    "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
-  "cites": [
-    "references/bennett1973",
-    "references/fredkin1982",
-    "references/toffoli1980"
-  ],
   "tags": [
     "toffoli",
-    "q-AND",
     "planck-time",
-    "reversible-computation",
     "CCNOT",
-    "braiding",
-    "universality"
+    "braiding"
   ],
   "text": "toffoli-q-and.md",
   "provenance": "authored"
@@ -76,16 +71,18 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-toffoli-q-and</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:toffoli-q-and">en/quantum-observable-universe/#rem:toffoli-q-and</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.18.9</span> <strong>The q-AND as a Toffoli gate at the Planck scale.</strong> The polynomial <code class="language-math math-inline">P_{7,6}(q)</code> defines the <strong>q-AND</strong>: the <code class="language-math math-inline">q</code>-deformed AND gate realized by braiding. In the classical Toffoli gate (CCNOT), the target bit flips if and only if both control bits are <code class="language-math math-inline">1</code>. The <code class="language-math math-inline">3</code>-strand nuclear braid replaces this Boolean AND with a topological amplitude: two control particles braid around the target to flip its phase.</p>
+<p><span class="fa-block-kind">Remark II.18.11</span> <strong>The flip amplitude with two proton controls, read against the Toffoli gate.</strong> The amplitude <code class="language-math math-inline">P_{7,6}(q)</code> is the target flip from neutron to proton when both control strands are protons. It is read here against the classical Toffoli gate (CCNOT), in which the target bit flips if and only if both control bits are <code class="language-math math-inline">1</code>.</p>
+<p><strong>What matches and what does not.</strong>
+The labels match: two control strands, one target strand, and the states <code class="language-math math-inline">6 = \mathfrak{p}\mathfrak{p}\mathfrak{n}</code> and <code class="language-math math-inline">7 = \mathfrak{p}\mathfrak{p}\mathfrak{p}</code>. The gate does not. By <a href="../../../../../en/quantum-observable-universe/#prop:flip-amplitude-and-part">the flip amplitude and its two-control part</a> the target also flips when one or both controls are neutrons. The part of the flip that needs both controls is <code class="language-math math-inline">-\hbar_\times^3/4</code>, with <code class="language-math math-inline">\hbar_\times = q - q^{-1}</code>, and at <code class="language-math math-inline">q = 1</code> the braid is the exchange of two strands. The name <em><code class="language-math math-inline">q</code>-Toffoli braid</em> refers to the labels only.</p>
 <p><strong>Three Planck steps.</strong>
-The <code class="language-math math-inline">3</code>-strand Toffoli braid contains <code class="language-math math-inline">\binom{3}{2} = 3</code> crossings. A single crossing is not a complete topological operation; one must close the full braid loop. The complete Toffoli gate therefore executes in exactly <strong><code class="language-math math-inline">3</code> Planck steps</strong>, allocating one step per crossing.</p>
+The <code class="language-math math-inline">3</code>-strand braid contains <code class="language-math math-inline">\binom{3}{2} = 3</code> crossings, one for each pair of strands. With one crossing per step it takes exactly <strong><code class="language-math math-inline">3</code> Planck steps</strong>.</p>
 <table>
 <thead>
 <tr>
 <th>Epoch</th>
 <th align="center"><code class="language-math math-inline">q</code></th>
 <th align="center"><code class="language-math math-inline">t_P(q)</code></th>
-<th align="center">Toffoli (<code class="language-math math-inline">3</code> steps)</th>
+<th align="center">Braid (<code class="language-math math-inline">3</code> steps)</th>
 <th align="center"><code class="language-math math-inline">P_{7,6}</code></th>
 </tr>
 </thead>
@@ -113,15 +110,15 @@ The <code class="language-math math-inline">3</code>-strand Toffoli braid contai
 </tr>
 </tbody>
 </table>
-<p>At the Big Bang, each Planck step equals one unit of time and the Toffoli gate executes in the shortest possible time. Near the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> the Planck step diverges and the gate freezes: braiding ceases to operate, and the q-AND amplitude vanishes as <code class="language-math math-inline">(q - 1) \to 0</code>.</p>
+<p>At the Big Bang, each Planck step equals one unit of time and the braid takes the shortest possible time. Near the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">classical limit</a> the Planck step diverges, and all flip amplitudes vanish with <code class="language-math math-inline">q - 1</code>.</p>
 <p><strong>Factor anatomy.</strong>
 With Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</p>
 <pre><code class="language-math math-display">  P_{7,6}(q) = -\,\frac{(q-1)(q+1)\bigl(q^{6} + q^{4} + 2q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}} .</code></pre>
-<p>The factor <code class="language-math math-inline">(q - 1)</code> measures the departure from classicality: the q-AND magnitude is proportional to the quantum deformation, and vanishes with it. The sextic <code class="language-math math-inline">q^{6} + q^{4} + 2q^{2} + 1</code> has <strong>no positive real root</strong>, and neither does <code class="language-math math-inline">(q+1)</code> for <code class="language-math math-inline">q > 0</code>. The q-AND therefore has a <strong>single</strong> sign change on <code class="language-math math-inline">q > 0</code>, at <code class="language-math math-inline">q = 1</code>, carried entirely by <code class="language-math math-inline">(q-1)</code>: it is negative throughout the quantum regime <code class="language-math math-inline">q > 1</code>, and in particular at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> anchor.</p>
+<p>The factor <code class="language-math math-inline">(q - 1)</code> measures the departure from classicality. The sextic <code class="language-math math-inline">q^{6} + q^{4} + 2q^{2} + 1</code> has <strong>no positive real root</strong>, and neither does <code class="language-math math-inline">(q+1)</code> for <code class="language-math math-inline">q > 0</code>. The amplitude therefore has a <strong>single</strong> sign change on <code class="language-math math-inline">q > 0</code>, at <code class="language-math math-inline">q = 1</code>, carried entirely by <code class="language-math math-inline">(q-1)</code>: it is negative throughout the quantum regime <code class="language-math math-inline">q > 1</code>, and in particular at the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> anchor.</p>
 <p><strong>Orientation.</strong>
-<code class="language-math math-inline">P_{6,7}</code> and <code class="language-math math-inline">P_{7,6}</code> are the forward and reverse Toffoli transitions. They are <strong>not</strong> related by a sign: taken each from its own input column, <code class="language-math math-inline">P_{6,7}(q_0) = +0.1572</code> against <code class="language-math math-inline">P_{7,6}(q_0) = -0.1438</code>. Creating a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> from a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> and annihilating one are distinct amplitudes, not a signed pair.</p>
+<code class="language-math math-inline">P_{7,6}</code> belongs to the flip from neutron to proton and <code class="language-math math-inline">P_{6,7}</code> to the flip from proton to neutron. They are <strong>not</strong> related by a sign: taken each from its own input column, <code class="language-math math-inline">P_{6,7}(q_0) = +0.1572</code> against <code class="language-math math-inline">P_{7,6}(q_0) = -0.1438</code>. Each is a difference of traces for two choices of strand types. It is not an amplitude for a decay: the two choices differ by one unit of charge, and no strand here carries that unit away.</p>
 <p><strong>Universality.</strong>
-The Toffoli gate is universal for reversible classical computation. Any irreversible Turing machine can be simulated by a reversible one relying entirely on Toffoli gates, with at most polynomial overhead in time and space. Combined with a single-qubit gate outside the Clifford group, the Toffoli gate achieves quantum computational universality. Since <code class="language-math math-inline">P_{7,6}(q) \neq 0</code> for every <code class="language-math math-inline">q \neq 1</code>, the aether's braiding dynamics, operating in discrete Planck steps, is computationally universal away from the classical limit.</p>
+<a href="../../../../../en/quantum-observable-universe/#prop:toffoli-circuits-reversible-functions">Circuits of Toffoli gates compute every reversible function</a> of finitely many bits. This does not pass to the braid. That <code class="language-math math-inline">P_{7,6}(q) \neq 0</code> for <code class="language-math math-inline">q \neq 1</code> gives no gate, and braids of the strand types conserve the number of protons, so they cannot even compute NOT on a type. Computation with braids at roots of unity uses other states, the multiplicity spaces of <a href="../../../../../en/quantum-observable-universe/#prop:flw-jones-wenzl-density">Freedman–Larsen–Wang density</a>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -131,11 +128,10 @@ The Toffoli gate is universal for reversible classical computation. Any irrevers
 <dl>
 <dt>label</dt><dd>rem:toffoli-q-and</dd>
 <dt>kind</dt><dd>remark</dd>
-<dt>title</dt><dd>The q-AND as a Toffoli gate at the Planck scale</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</dd>
+<dt>title</dt><dd>The flip amplitude with two proton controls, read against the Toffoli gate</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part</li><li>papers/quantum-observable-universe/blocks/prop-toffoli-circuits-reversible-functions</li><li>papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</dd>
-<dt>cites</dt><dd><ul><li>references/bennett1973</li><li>references/fredkin1982</li><li>references/toffoli1980</li></ul></dd>
-<dt>tags</dt><dd><ul><li>toffoli</li><li>q-AND</li><li>planck-time</li><li>reversible-computation</li><li>CCNOT</li><li>braiding</li><li>universality</li></ul></dd>
+<dt>tags</dt><dd><ul><li>toffoli</li><li>planck-time</li><li>CCNOT</li><li>braiding</li></ul></dd>
 <dt>text</dt><dd>toffoli-q-and.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

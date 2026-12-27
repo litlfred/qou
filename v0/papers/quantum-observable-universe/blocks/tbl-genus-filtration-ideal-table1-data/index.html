@@ -22,9 +22,10 @@
   ],
   "label": "tbl:genus-filtration-ideal-table1-data",
   "kind": "table",
-  "title": "Admitted torus knots and period-matrix rank by ambient surface genus",
+  "title": "Admitted torus knots and evaluation-matrix rank by ambient surface genus",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal"
+    "papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal",
+    "papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank"
   ],
   "tags": [
     "extracted-table"
@@ -65,15 +66,15 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:genus-filtration-ideal-table1-data">en/quantum-observable-universe/#tbl:genus-filtration-ideal-table1-data</a>.</p>
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
-<p><strong>Table 21.</strong> <em>Admitted torus knots and period-matrix rank by ambient surface genus</em> <a href="../../../../../en/quantum-observable-universe/#tbl:genus-filtration-ideal-table1-data" class="block-anchor" aria-label="Link to Table 21" title="Link to Table 21"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<p><strong>Table 21.</strong> <em>Admitted torus knots and evaluation-matrix rank by ambient surface genus</em> <a href="../../../../../en/quantum-observable-universe/#tbl:genus-filtration-ideal-table1-data" class="block-anchor" aria-label="Link to Table 21" title="Link to Table 21"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
 <table>
 <thead>
 <tr>
 <th align="center"><code class="language-math math-inline">g</code></th>
-<th align="left">Embeddable torus knots</th>
+<th align="left">Available torus knots <code class="language-math math-inline">T_{r,s}</code>, <code class="language-math math-inline">r \in \{2,3\}</code></th>
 <th align="center">Count</th>
 <th align="center">Rank of <code class="language-math math-inline">M</code></th>
-<th align="center">Complete?</th>
+<th align="center">Rank <code class="language-math math-inline">5</code>?</th>
 </tr>
 </thead>
 <tbody>
@@ -81,29 +82,29 @@ addEventListener("DOMContentLoaded", () => {
 <td align="center"><code class="language-math math-inline">2</code></td>
 <td align="left"><code class="language-math math-inline">T_{2,3}</code>, <code class="language-math math-inline">T_{2,5}</code></td>
 <td align="center"><code class="language-math math-inline">2</code></td>
-<td align="center"><code class="language-math math-inline">\leq 2</code></td>
+<td align="center"><code class="language-math math-inline">2</code></td>
 <td align="center">No</td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">3</code></td>
 <td align="left"><code class="language-math math-inline">T_{2,3}</code>, <code class="language-math math-inline">T_{2,5}</code>, <code class="language-math math-inline">T_{2,7}</code>, <code class="language-math math-inline">T_{3,4}</code></td>
 <td align="center"><code class="language-math math-inline">4</code></td>
-<td align="center"><code class="language-math math-inline">\leq 4</code></td>
-<td align="center"><strong>No</strong></td>
+<td align="center"><code class="language-math math-inline">3</code></td>
+<td align="center">No</td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">4</code></td>
 <td align="left"><code class="language-math math-inline">T_{2,3}</code>, <code class="language-math math-inline">T_{2,5}</code>, <code class="language-math math-inline">T_{2,7}</code>, <code class="language-math math-inline">T_{2,9}</code>, <code class="language-math math-inline">T_{3,4}</code>, <code class="language-math math-inline">T_{3,5}</code></td>
 <td align="center"><code class="language-math math-inline">6</code></td>
-<td align="center"><code class="language-math math-inline">5</code></td>
-<td align="center"><strong>Yes</strong></td>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="center">No</td>
 </tr>
 <tr>
 <td align="center"><code class="language-math math-inline">5</code></td>
 <td align="left"><code class="language-math math-inline">+ T_{2,11}</code></td>
 <td align="center"><code class="language-math math-inline">7</code></td>
-<td align="center"><code class="language-math math-inline">5</code></td>
-<td align="center">Yes (redundant)</td>
+<td align="center"><code class="language-math math-inline">4</code></td>
+<td align="center">No</td>
 </tr>
 </tbody>
 </table>
@@ -115,8 +116,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>tbl:genus-filtration-ideal-table1-data</dd>
 <dt>kind</dt><dd>table</dd>
-<dt>title</dt><dd>Admitted torus knots and period-matrix rank by ambient surface genus</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal</dd>
+<dt>title</dt><dd>Admitted torus knots and evaluation-matrix rank by ambient surface genus</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-genus-filtration-ideal</li><li>papers/quantum-observable-universe/blocks/rem-torus-evaluation-block-rank</li></ul></dd>
 <dt>tags</dt><dd>extracted-table</dd>
 <dt>text</dt><dd>genus-filtration-ideal-table1-data.md</dd>
 <dt>provenance</dt><dd>authored</dd>

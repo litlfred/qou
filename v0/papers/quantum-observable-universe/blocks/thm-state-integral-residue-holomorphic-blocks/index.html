@@ -24,7 +24,8 @@
   "kind": "theorem",
   "title": "State-integral $q$-Pochhammer pole residues, Hahn–Exton $q$-Bessel blocks for $4_1$, and unimodular Stokes bilinear invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines"
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-state-integral-residue-holomorphic-blocks"
@@ -33,8 +34,7 @@
     "references/andersen-kashaev2014",
     "references/garoufalidis-kashaev2015",
     "references/garoufalidis-kashaev2017",
-    "references/beem-dimofte-pasquetti2014",
-    "references/thurston1978"
+    "references/beem-dimofte-pasquetti2014"
   ],
   "tags": [
     "hyperbolic-volume",
@@ -82,7 +82,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:state-integral-residue-holomorphic-blocks">en/quantum-observable-universe/#thm:state-integral-residue-holomorphic-blocks</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Theorem II.11.60</span> <strong>State-integral <code class="language-math math-inline">q</code>-Pochhammer pole residues, Hahn–Exton <code class="language-math math-inline">q</code>-Bessel blocks for <code class="language-math math-inline">4_1</code>, and unimodular Stokes bilinear invariance.</strong> <strong>From tetrahedron state integrals to formal <code class="language-math math-inline">q</code>-series blocks</strong></p>
-<p>On Thurston's canonical ideal triangulation of the figure-eight complement <code class="language-math math-inline">S^3 \setminus 4_1</code> into two regular ideal tetrahedra <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>, the dihedral angle structure examined in <a href="../../../../../en/quantum-observable-universe/#thm:ideal-tetrahedron-law-of-sines">the ideal-tetrahedron law of sines</a> acquires a quantum counterpart in the Andersen–Kashaev state integral <span class="cite" data-keys="andersen-kashaev2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-kashaev2014/">Andersen and Kashaev 2014</a>]</span>. Closing the integration contour in the upper half-plane replaces Faddeev's quantum dilogarithm by a sum of simple-pole residues at <code class="language-math math-inline">X = q^{-m}</code> (<code class="language-math math-inline">m \ge 0</code>), factoring the partition function into a bilinear pairing of holomorphic blocks <span class="cite" data-keys="beem-dimofte-pasquetti2014 garoufalidis-kashaev2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beem-dimofte-pasquetti2014/">Beem et al. 2014</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2015/">Garoufalidis and Kashaev 2015</a>]</span>.</p>
+<p>On Thurston's ideal triangulation of the figure-eight complement <code class="language-math math-inline">S^3 \setminus 4_1</code> into <a href="../../../../../en/quantum-observable-universe/#thm:figure-eight-complement">two regular ideal tetrahedra</a>, the dihedral angle structure examined in <a href="../../../../../en/quantum-observable-universe/#thm:ideal-tetrahedron-law-of-sines">the ideal-tetrahedron law of sines</a> acquires a quantum counterpart in the Andersen–Kashaev state integral <span class="cite" data-keys="andersen-kashaev2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-kashaev2014/">Andersen and Kashaev 2014</a>]</span>. Closing the integration contour in the upper half-plane replaces Faddeev's quantum dilogarithm by a sum of simple-pole residues at <code class="language-math math-inline">X = q^{-m}</code> (<code class="language-math math-inline">m \ge 0</code>), factoring the partition function into a bilinear pairing of holomorphic blocks <span class="cite" data-keys="beem-dimofte-pasquetti2014 garoufalidis-kashaev2015">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beem-dimofte-pasquetti2014/">Beem et al. 2014</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2015/">Garoufalidis and Kashaev 2015</a>]</span>.</p>
 <p>Both the pole-residue factorization of a single ideal tetrahedron and the Stokes ray-crossing invariance of the two-vacuum block pairing are purely ring-theoretic identities: neither requires analytic continuation, contour estimates, or division in a field.</p>
 <p><em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">q \in R^\times</code> be a unit, and write <code class="language-math math-inline">(a;q)_n = \prod_{k=0}^{n-1}(1 - a q^k)</code> and <code class="language-math math-inline">(q;q)_n = \prod_{k=1}^n (1 - q^k)</code>. Then:</em></p>
 <ol>
@@ -114,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>At the figure-eight Stokes constant <code class="language-math math-inline">3</code>, the upper shear <code class="language-math math-inline">S^+(0) = \begin{pmatrix} 1 &#x26; 3 \\ 0 &#x26; 1 \end{pmatrix}</code> shifts <code class="language-math math-inline">B_1 \mapsto 3 B_0 + B_1</code> while its inverse shifts <code class="language-math math-inline">\widetilde{B}_0 \mapsto \widetilde{B}_0 - 3\widetilde{B}_1</code>, so the cross-terms <code class="language-math math-inline">+3 B_0 \widetilde{B}_1</code> and <code class="language-math math-inline">-3 B_0 \widetilde{B}_1</code> cancel identically in <code class="language-math math-inline">B_0 \widetilde{B}_0 + B_1 \widetilde{B}_1</code>.</p>
 <p><strong>Scope</strong></p>
 <p>The state-integral decomposition of hyperbolic knot complements is due to Andersen and Kashaev <span class="cite" data-keys="andersen-kashaev2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/andersen-kashaev2014/">Andersen and Kashaev 2014</a>]</span>, the <code class="language-math math-inline">q</code>-series blocks of <code class="language-math math-inline">4_1</code> to Garoufalidis and Kashaev <span class="cite" data-keys="garoufalidis-kashaev2015 garoufalidis-kashaev2017">[<a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2015/">Garoufalidis and Kashaev 2015</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/garoufalidis-kashaev2017/">Garoufalidis and Kashaev 2017</a>]</span>, and the general holomorphic-block factorization of three-dimensional gauge theories to Beem, Dimofte, and Pasquetti <span class="cite" data-keys="beem-dimofte-pasquetti2014">[<a href="../../../../../en/folio-assistant-core/bibliography/references/beem-dimofte-pasquetti2014/">Beem et al. 2014</a>]</span>. What is isolated here is the exact commutative-ring content of those constructions: finite punctured-product factorization at <code class="language-math math-inline">X = q^{-m}</code>, cancellation of sign and half-integer triangular parity across two tetrahedra, and <code class="language-math math-inline">\mathrm{SL}_2(R[[q]])</code> invariance of the bilinear block pairing.</p>
-<p>Nothing in this algebraic identity establishes analytic convergence of Faddeev's contour integral, Borel summability of asymptotic saddle expansions, or Thurston hyperbolisation and Mostow rigidity for <code class="language-math math-inline">S^3 \setminus 4_1</code> <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>; nor does it address Kashaev's volume conjecture for general knots.</p>
+<p>Nothing in this algebraic identity establishes analytic convergence of Faddeev's contour integral, or Borel summability of asymptotic saddle expansions; nor does it address Kashaev's volume conjecture for general knots.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -125,9 +125,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>thm:state-integral-residue-holomorphic-blocks</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>State-integral $q$-Pochhammer pole residues, Hahn–Exton $q$-Bessel blocks for $4_1$, and unimodular Stokes bilinear invariance</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-law-of-sines</li><li>papers/quantum-observable-universe/blocks/thm-figure-eight-complement</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-state-integral-residue-holomorphic-blocks</dd>
-<dt>cites</dt><dd><ul><li>references/andersen-kashaev2014</li><li>references/garoufalidis-kashaev2015</li><li>references/garoufalidis-kashaev2017</li><li>references/beem-dimofte-pasquetti2014</li><li>references/thurston1978</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/andersen-kashaev2014</li><li>references/garoufalidis-kashaev2015</li><li>references/garoufalidis-kashaev2017</li><li>references/beem-dimofte-pasquetti2014</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hyperbolic-volume</li><li>ideal-tetrahedron</li><li>state-integral</li><li>holomorphic-blocks</li><li>stokes-phenomenon</li><li>figure-eight-knot</li><li>q-pochhammer</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks</dd>
 <dt>text</dt><dd>state-integral-residue-holomorphic-blocks.md</dd>

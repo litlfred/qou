@@ -22,7 +22,7 @@
   ],
   "label": "prop:toffoli-transfer-matrix",
   "kind": "proposition",
-  "title": "The massive Toffoli transfer matrix $M(q)$ and the q-AND polynomial $P_{7,6}(q)$",
+  "title": "The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix",
     "papers/quantum-observable-universe/blocks/rem-discrete-planck-step"
@@ -30,7 +30,6 @@
   "tags": [
     "toffoli",
     "transfer-matrix",
-    "q-AND",
     "hecke-algebra",
     "destructive-interference",
     "planck-computation",
@@ -73,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-transfer-matrix">en/quantum-observable-universe/#prop:toffoli-transfer-matrix</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.18.5</span> <strong>The massive Toffoli transfer matrix <code class="language-math math-inline">M(q)</code> and the q-AND polynomial <code class="language-math math-inline">P_{7,6}(q)</code>.</strong> Let <code class="language-math math-inline">P_{\mathrm{flip}}(q; k_1, k_2)</code> be the target-flip amplitude on a <code class="language-math math-inline">3</code>-strand nuclear braid with control types <code class="language-math math-inline">(k_1, k_2) \in \{0,1\}^2</code> and target strand <code class="language-math math-inline">3</code>, constructed from the Hecke <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a>. Write <code class="language-math math-inline">\hat{V}_i = z(q)\,a_i + b_i</code> for the traced volume at generator <code class="language-math math-inline">\sigma_i</code>, with <code class="language-math math-inline">(a_i, b_i)</code> rational in <code class="language-math math-inline">q</code>, and</p>
+<p><span class="fa-block-kind">Proposition II.18.5</span> <strong>The massive Toffoli transfer matrix <code class="language-math math-inline">M(q)</code> and the flip amplitude <code class="language-math math-inline">P_{7,6}(q)</code>.</strong> Let <code class="language-math math-inline">P_{\mathrm{flip}}(q; k_1, k_2)</code> be the target-flip amplitude on a <code class="language-math math-inline">3</code>-strand nuclear braid with control types <code class="language-math math-inline">(k_1, k_2) \in \{0,1\}^2</code> and target strand <code class="language-math math-inline">3</code>, constructed from the Hecke <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chebyshev-torus-coefficients">crossing coefficients</a>. Write <code class="language-math math-inline">\hat{V}_i = z(q)\,a_i + b_i</code> for the traced volume at generator <code class="language-math math-inline">\sigma_i</code>, with <code class="language-math math-inline">(a_i, b_i)</code> rational in <code class="language-math math-inline">q</code>, and</p>
 <pre><code class="language-math math-display">  P_{\mathrm{flip}} = \sum_i \Bigl[\prod_{j \neq i} \hat{V}_j^{\,\mathrm{par}}\Bigr] \bigl(\hat{V}_i^{\,\mathrm{par}} - \hat{V}_i^{\,\mathrm{dau}}\bigr),</code></pre>
 <p>the parent context being the input state. Then:</p>
 <ol>
@@ -113,7 +112,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  P_{\mathrm{flip}}(\mathfrak{p}\mathfrak{p}) = -\tfrac{\hbar_\times}{2}\bigl(z^2 + 1\bigr), \qquad P_{\mathrm{flip}}(\text{mixed}) = -\tfrac{\hbar_\times}{8}\bigl(3\hbar_\times^2 - 6\hbar_\times z + 4z^2 + 4\bigr), \qquad P_{\mathrm{flip}}(\mathfrak{n}\mathfrak{n}) = -\tfrac{\hbar_\times}{2}\bigl(2\hbar_\times^2 - 3\hbar_\times z + z^2 + 1\bigr) .</code></pre>
 <p>There is no factorisation <code class="language-math math-inline">P_{\mathrm{flip}} = c\,\Phi</code> with <code class="language-math math-inline">c</code> a crossing coefficient and <code class="language-math math-inline">\Phi</code> a control-independent core: since <code class="language-math math-inline">c = 1</code> for every crossing type, such a factorisation would force the three to coincide, and the type-dependence resides in <code class="language-math math-inline">d</code>.</p>
 <ol start="3">
-<li><strong>(The q-AND.)</strong> For the all-proton control pair, with Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</li>
+<li><strong>(Two proton controls.)</strong> For the all-proton control pair, with Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code>,</li>
 </ol>
 <pre><code class="language-math math-display">  P_{7,6}(q) = -\,\frac{(q-1)(q+1)\bigl(q^{6} + q^{4} + 2q^{2} + 1\bigr)}{2q\,(q^{2}+1)^{2}}.</code></pre>
 <ol start="4">
@@ -141,9 +140,9 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:toffoli-transfer-matrix</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The massive Toffoli transfer matrix $M(q)$ and the q-AND polynomial $P_{7,6}(q)$</dd>
+<dt>title</dt><dd>The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/rem-discrete-planck-step</li></ul></dd>
-<dt>tags</dt><dd><ul><li>toffoli</li><li>transfer-matrix</li><li>q-AND</li><li>hecke-algebra</li><li>destructive-interference</li><li>planck-computation</li><li>braiding</li></ul></dd>
+<dt>tags</dt><dd><ul><li>toffoli</li><li>transfer-matrix</li><li>hecke-algebra</li><li>destructive-interference</li><li>planck-computation</li><li>braiding</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs</dd>
 <dt>text</dt><dd>toffoli-transfer-matrix.md</dd>
 <dt>leanSource</dt><dd>toffoli-transfer-matrix.lean</dd>

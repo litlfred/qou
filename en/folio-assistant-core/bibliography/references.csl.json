@@ -24893,6 +24893,32 @@
     "note": "Annales de Physique, 10e série, Tome 3 (1925), pp. 22-128 (published journal edition of the November 1924 Paris doctoral thesis). Derives the relativistic matter-wave wavelength lambda = h / p and phase-harmony relation from Lorentz-boosted rest-frame internal clock ticks omega_0 = m c^2 / hbar. Verified via Crossref & OpenAlex APIs (2026-11-28)."
   },
   {
+    "id": "deconcini-procesi1981",
+    "type": "article-journal",
+    "title": "Symmetric functions, conjugacy classes and the flag variety",
+    "author": [
+      {
+        "family": "De Concini",
+        "given": "C."
+      },
+      {
+        "family": "Procesi",
+        "given": "C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "volume": "64",
+    "issue": "2",
+    "page": "203-219"
+  },
+  {
     "id": "deloera-etal2006",
     "type": "article-journal",
     "title": "Integer Polynomial Optimization in Fixed Dimension",
@@ -38407,6 +38433,32 @@
     "container-title": "Communications in Mathematical Physics",
     "volume": "406",
     "note": "Cited in QOU/QBeta/HabiroClassicalLimit.lean (eq 161). Identity CONFIRMED from the held PDF library/arxiv-2111.04763v2 -- authors Garoufalidis, Gu, Marino, Wheeler (GGMW), title exact. The citing key 'ggmw2020' and its inline expansion 'Gukov-Garoufalidis-Marino-Wheeler (2020)' were BOTH wrong: it is Garoufalidis-Gu-Marino-Wheeler, arXiv:2111.04763 (2021), CMP 406 (2025). Entry carries the true authors/year; the 'eq (161)' anchor is the citing author's and was not re-verified against the PDF this session."
+  },
+  {
+    "id": "garsia-procesi1992",
+    "type": "article-journal",
+    "title": "On certain graded $S_n$-modules and the $q$-Kostka polynomials",
+    "author": [
+      {
+        "family": "Garsia",
+        "given": "A. M."
+      },
+      {
+        "family": "Procesi",
+        "given": "C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "container-title": "Advances in Mathematics",
+    "volume": "94",
+    "issue": "1",
+    "page": "82-138"
   },
   {
     "id": "garside1969",
@@ -84883,6 +84935,28 @@
     "publisher-place": "Tokyo",
     "number-of-pages": "158",
     "note": "Verified via zbMATH 0331.53025 (158 pp., Kinokuniya 1975); companion announcement with DOI in tanaka1974 (10.3792/pja/1195518896)."
+  },
+  {
+    "id": "tanisaki1982",
+    "type": "article-journal",
+    "title": "Defining ideals of the closures of the conjugacy classes and representations of the Weyl groups",
+    "author": [
+      {
+        "family": "Tanisaki",
+        "given": "T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1982
+        ]
+      ]
+    },
+    "container-title": "Tôhoku Mathematical Journal",
+    "volume": "34",
+    "issue": "4",
+    "page": "575-585"
   },
   {
     "id": "tannaka1939",

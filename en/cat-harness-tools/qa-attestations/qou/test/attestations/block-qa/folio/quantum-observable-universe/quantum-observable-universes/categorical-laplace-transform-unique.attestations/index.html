@@ -282,6 +282,23 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;categorical-laplace-transform-unique.md: &#39;The categorical Laplace transform is uniquely characterised as the mate of the coproduct Δ_q on H_q under the Frobenius pairing.&#39; categorical-laplace-transform-unique.lean: theorem CategoricalLaplace.unique {A : Type*} (L₁ L₂ : CategoricalLaplace A) (h : L₁.transform = L₂.transform) : L₁ = L₂. categorical-laplace-transform-unique-proof.md: &#39;Proof sketch. ... the characterisation is conditional on it [the monoidality conjecture]. The argument below proves only that two monoidal functors with the same intertwining property are isomorphic.&#39;&quot;,
       &quot;notes&quot;: &quot;Class A: the Lean is structure extensionality on the transform field (QIntegralTransforms.lean:42, a structure whose monoidal_mul quantifies over every q_conv, near-degenerate); it never mentions Δ_q, H_q or the Frobenius pairing. The narrative proof is a sketch that itself says the characterisation rests on conj:categorical-laplace-monoidal. Fix (narrow the .md): restate as a conjecture tracked by a bean (or make it conditional on the monoidality conjecture), since neither proof establishes the mate characterisation; formalising it needs the Frobenius pairing and Δ_q in the structure.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ab4501b06f13&quot;,
+        &quot;ts&quot;: &quot;b9ba33c84fdb&quot;,
+        &quot;lean&quot;: &quot;283f82652e88&quot;,
+        &quot;lean_statement&quot;: &quot;e8b8c6ee1dca&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;ea477cc78dd0c47d3586587af8a00c067227d73c&quot;,
+      &quot;evidence&quot;: &quot;categorical-laplace-transform-unique.md vs QOU.Core.MomentTransformUnique.laplace_characterisation&quot;,
+      &quot;notes&quot;: &quot;Same hypotheses (commutative ring, invertible Jackson integers through e, grouplike relation) and same two conditions; Lean states an iff, so it also gives that L has them. Linearity is additivity plus homogeneity. Proof: same shift decomposition (seq_decomp) and induction on the order (momentTransform_unique).&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

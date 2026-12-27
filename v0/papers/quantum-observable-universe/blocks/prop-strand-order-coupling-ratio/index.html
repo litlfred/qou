@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:strand-order-coupling-ratio</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strand-order-coupling-ratio",
+  "kind": "proposition",
+  "title": "One factor for swapping like strands fixes the ratio of the couplings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges",
+    "papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "hypercharge",
+    "braid-group"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio",
+  "text": "strand-order-coupling-ratio.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:strand-order-coupling-ratio</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:strand-order-coupling-ratio">en/quantum-observable-universe/#prop:strand-order-coupling-ratio</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.92</span> <strong>One factor for swapping like strands fixes the ratio of the couplings.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring, and let <code class="language-math math-inline">a, b, \beta, \gamma, c, r</code> be elements of <code class="language-math math-inline">R</code>.</p>
+<ol>
+<li><strong>The braid relation leaves one factor.</strong> Let <code class="language-math math-inline">\sigma</code>, <code class="language-math math-inline">\tau</code> and <code class="language-math math-inline">S</code> be elements of an associative <code class="language-math math-inline">R</code>-algebra, for instance a Hecke algebra, with <code class="language-math math-inline">\sigma\tau\sigma = \tau\sigma\tau</code>, and suppose that no nonzero element of <code class="language-math math-inline">R</code> multiplies <code class="language-math math-inline">S</code> to zero. If <code class="language-math math-inline">\sigma S = c_1 S</code> and <code class="language-math math-inline">\tau S = c_2 S</code> with units <code class="language-math math-inline">c_1, c_2</code>, then <code class="language-math math-inline">c_1 = c_2</code>.</li>
+<li><strong>Strands that only change places.</strong> Let a crossing act on the two orders of a pair of strands by <code class="language-math math-inline">(a, b) \mapsto (\gamma b, \beta a)</code>, and suppose <code class="language-math math-inline">a</code> is not a zero divisor. If it multiplies <code class="language-math math-inline">(a, b)</code> by <code class="language-math math-inline">c</code>, then <code class="language-math math-inline">c^2 = \beta\gamma</code>, which is the double crossing.</li>
+</ol>
+<p>When a double crossing is read as the exchange of the gauge fields, the exponent of <code class="language-math math-inline">q</code> is <code class="language-math math-inline">4(t + r\,y y')</code>. Here <code class="language-math math-inline">y, y'</code> are the hypercharges, <code class="language-math math-inline">\tfrac12</code> on a weak isospin strand and <code class="language-math math-inline">-\tfrac13</code> on a colour strand. The number <code class="language-math math-inline">t</code> is the value of <code class="language-math math-inline">T \cdot T'</code> for the simple factor: <code class="language-math math-inline">\tfrac14, -\tfrac34</code> for two isospin strands, <code class="language-math math-inline">\tfrac13, -\tfrac23</code> for two colour strands, and <code class="language-math math-inline">0</code> for one of each. Nine times the exponent has no fractions:</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Symmetric</th>
+<th>Antisymmetric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two isospin strands</td>
+<td><code class="language-math math-inline">9(1 + r)</code></td>
+<td><code class="language-math math-inline">9(r - 3)</code></td>
+</tr>
+<tr>
+<td>Two colour strands</td>
+<td><code class="language-math math-inline">12 + 4r</code></td>
+<td><code class="language-math math-inline">4r - 24</code></td>
+</tr>
+<tr>
+<td>One of each</td>
+<td><code class="language-math math-inline">m = -6r</code></td>
+<td><code class="language-math math-inline">m = -6r</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><strong>Like pairs.</strong> The two antisymmetric entries of like pairs agree if and only if <code class="language-math math-inline">5r = 3</code>. The same holds for the two symmetric ones.</li>
+<li><strong>At this ratio</strong> <code class="language-math math-inline">2m</code> is the sum of the symmetric and the antisymmetric entry, for isospin pairs and for colour pairs, and <code class="language-math math-inline">8r = 3(1 + r)</code>.</li>
+<li><strong>All pairs at once.</strong> If <code class="language-math math-inline">18 \ne 0</code> in <code class="language-math math-inline">R</code>, no <code class="language-math math-inline">r</code> makes the three antisymmetric entries agree, and no <code class="language-math math-inline">r</code> makes the three symmetric ones agree.</li>
+<li><strong>Hypercharge against all five strands.</strong> Take a strand of either kind. For every <code class="language-math math-inline">r</code>, the hypercharge parts of its entries with the five strands add up to zero.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/strand-order-coupling-ratio.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/strand-order-coupling-ratio.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:strand-order-coupling-ratio</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>One factor for swapping like strands fixes the ratio of the couplings</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-joint-volume-form-charges</li><li>papers/quantum-observable-universe/blocks/prop-weak-mixing-bidoublet</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>weinberg-angle</li><li>hypercharge</li><li>braid-group</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio</dd>
+<dt>text</dt><dd>strand-order-coupling-ratio.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -312,6 +312,36 @@
       &quot;reviewed_tree&quot;: &quot;9ce39985504ebdd289dac555e5336846feb08157&quot;,
       &quot;evidence&quot;: &quot;The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename &#39;aether parameter&#39; -&gt; &#39;aether deformation parameter&#39; (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.&quot;,
       &quot;notes&quot;: &quot;Rename-only re-review after #13530 merged (Dec 25).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b43c1f8e4498&quot;,
+        &quot;ts&quot;: &quot;a69b5c904c9f&quot;,
+        &quot;lean&quot;: &quot;eabd0e91b6b0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6&quot;,
+      &quot;evidence&quot;: &quot;Only item 2 changed: universality at q = 1 is now stated for finite bit functions, which is reversible_toffoli. Lean ref qGameOfLife_reversible_and_well_defined still proves item 4 and the well-definedness condition as written.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;9548137c3ac5&quot;,
+        &quot;ts&quot;: &quot;248802dc86bd&quot;,
+        &quot;lean&quot;: &quot;eabd0e91b6b0&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6aa6a2a843306b9f57516260f2887a54db443237&quot;,
+      &quot;evidence&quot;: &quot;Items 1 to 3 now take the ordinary Toffoli gate at q = 1 by definition and the braid for q != 1. qGameOfLife_reversible_and_well_defined proves item 4 for any gates with g^2 = (q - 1/q) g + 1, which covers the crossings and, at q = 1, the Toffoli gate (g^2 = 1), and the zero and sign facts of the well-definedness condition. The limit statement in item 1 is braid_at_one and toffoli_not_braided.&quot;
     }
   ],
   &quot;proof-statement-integrity&quot;: [

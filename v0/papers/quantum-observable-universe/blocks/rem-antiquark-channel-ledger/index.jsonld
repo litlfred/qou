@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
     "papers/quantum-observable-universe/blocks/def-categorical-meson",
-    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-volume-scale-not-mass",
     "papers/quantum-observable-universe/blocks/rem-pion-mass-hyperbolic-threshold"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-derived-atom",

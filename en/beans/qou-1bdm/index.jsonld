@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-1bdm",
   "dcterms:title": "Prove that the Bloch–Wigner regulator is injective on K₃^ind(F)⊗ℝ, by comparison with Borel's regulator",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-27T16:27:04Z",
-  "dcterms:modified": "2026-12-27T18:33:09Z",
+  "dcterms:modified": "2026-12-27T19:56:28Z",
   "dcterms:isPartOf": {
     "@id": "../qou-rtxm/",
     "dcterms:identifier": "qou-rtxm",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1bdm--prove-that-the-blochwigner-regulator-is-injective.md"
   },
-  "dcterms:description": "The depth-2 text (qou-d61q, PR 20866) leaves out this comparison. The Borel regulator ⊗ℝ isomorphism is already on main (qou-c6tz, PR 20267), and Suslin's theorem is in qou-ksu3 (PR 20821). The remaining step is to identify the Bloch–Wigner values at the r₂ complex places with Borel's regulator, up to a nonzero constant, and derive injectivity from that.\n\n## 2026-12-27 16:28Z claimed\nClaimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).\n\n2026-12-27 18:35Z: PROVED in Lean with no hypothesis left, `IsNumberOrder.borel_regulator_eq_blochWigner` (issue #20923), branch claude/bloch-wigner-borel-regulator-2026-12-27 at 6a2e3b7432. All 16 ratchets, KG and preflight pass. The card on the paper text is open; the PR opens on the owner's answer."
+  "dcterms:description": "The depth-2 text (qou-d61q, PR 20866) leaves out this comparison. The Borel regulator ⊗ℝ isomorphism is already on main (qou-c6tz, PR 20267), and Suslin's theorem is in qou-ksu3 (PR 20821). The remaining step is to identify the Bloch–Wigner values at the r₂ complex places with Borel's regulator, up to a nonzero constant, and derive injectivity from that.\n\n## 2026-12-27 16:28Z claimed\nClaimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE).\n\n2026-12-27 18:35Z: PROVED in Lean with no hypothesis left, `IsNumberOrder.borel_regulator_eq_blochWigner` (issue #20923), branch claude/bloch-wigner-borel-regulator-2026-12-27 at 6a2e3b7432. All 16 ratchets, KG and preflight pass. The card on the paper text is open; the PR opens on the owner's answer.\n\n2026-12-27: litlfred tapped Open and merge (18:40Z). PR #20948 is ready at 6a2e3b7432 and with the merge thread. Complete this bean when it merges.\n\n2026-12-27: PR #20948 merged into main. Lean proof with no hypothesis left, theorem and written proof in the paper."
 }

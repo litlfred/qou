@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-genus-curvature</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-genus-curvature",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-genus-curvature",
+  "kind": "proof",
+  "title": "Proof of the level-by-level curvature of the Hecke coefficient",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-hecke-genus-curvature",
+    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared-curvature",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus"
+  ],
+  "leanVerified": true,
+  "text": "hecke-genus-curvature-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-genus-curvature/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-genus-curvature</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-genus-curvature</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-genus-curvature">en/quantum-observable-universe/#prf:hecke-genus-curvature</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof of the level-by-level curvature of the Hecke coefficient.</strong> The recurrence of the Hecke coefficients is Pascal's rule in disguise, and this gives the coefficients. The curvature then follows by linearity, because <code class="language-math math-inline">\iota_\xi d</code> multiplies a form of weight <code class="language-math math-inline">k</code> by <code class="language-math math-inline">k</code>.</p>
+<p><em>Coefficients.</em> The recurrence <code class="language-math math-inline">a_{n+1} = s\,a_n + a_{n-1}</code> with <code class="language-math math-inline">a_0 = 0</code>, <code class="language-math math-inline">a_1 = 1</code> makes <code class="language-math math-inline">a_{2m+1}</code> a polynomial <code class="language-math math-inline">E_m(u)</code> and <code class="language-math math-inline">a_{2m}</code> a product <code class="language-math math-inline">s\,O_m(u)</code>. Two steps of the recurrence read</p>
+<pre><code class="language-math math-display">  O_{m+1} = E_m + O_m, \qquad E_{m+1} = u\,O_{m+1} + E_m, \qquad E_0 = 1,\ O_0 = 0 .</code></pre>
+<p>We show by induction on <code class="language-math math-inline">m</code> that the coefficients of <code class="language-math math-inline">u^k</code> in <code class="language-math math-inline">E_m</code> and in <code class="language-math math-inline">O_m</code> are <code class="language-math math-inline">\binom{m+k}{2k}</code> and <code class="language-math math-inline">\binom{m+k}{2k+1}</code>. This is clear for <code class="language-math math-inline">m = 0</code>. The first equation then asks for</p>
+<pre><code class="language-math math-display">  \binom{m+1+k}{2k+1} = \binom{m+k}{2k} + \binom{m+k}{2k+1},</code></pre>
+<p>and the second, at <code class="language-math math-inline">u^{k+1}</code>, for</p>
+<pre><code class="language-math math-display">  \binom{m+k+2}{2k+2} = \binom{m+1+k}{2k+1} + \binom{m+1+k}{2k+2} .</code></pre>
+<p>Both are Pascal's rule. At <code class="language-math math-inline">u^0</code> both sides of the second equation are <code class="language-math math-inline">1</code>.</p>
+<p><em>When a coefficient is <code class="language-math math-inline">1</code>.</em> For <code class="language-math math-inline">k = m</code> the coefficient is <code class="language-math math-inline">\binom{2m}{2m} = 1</code>. For <code class="language-math math-inline">1 \le k &#x3C; m</code> we have <code class="language-math math-inline">0 &#x3C; 2k &#x3C; m + k</code>. Pascal's rule writes such a binomial coefficient as a sum of two positive ones, so it is at least <code class="language-math math-inline">2</code>.</p>
+<p><em>Curvature.</em> By <a href="../../../../../en/quantum-observable-universe/#prop:categorical-dq-squared-curvature">the components of <code class="language-math math-inline">d_q^2</code></a> the horizontal component of <code class="language-math math-inline">d_q^2\alpha</code> is <code class="language-math math-inline">q^{-1}(1 - q^{-1})\,\omega_V \wedge \iota_\xi d\alpha</code>. This expression is linear in <code class="language-math math-inline">\alpha</code>, and <code class="language-math math-inline">\iota_\xi d\beta_k = k\,\beta_k</code>. So the term <code class="language-math math-inline">c_k\beta_k</code> of <code class="language-math math-inline">\alpha_p</code> contributes <code class="language-math math-inline">q^{-1}(1 - q^{-1})\,k\,c_k\,\omega_V \wedge \beta_k</code>. The Lean theorem is about the Fibonacci polynomials, which satisfy the recurrence of the <code class="language-math math-inline">a_n</code>. It starts from this expression, with <code class="language-math math-inline">\omega_V \wedge (-)</code> and <code class="language-math math-inline">\iota_\xi d</code> replaced by arbitrary linear maps; that the expression is the horizontal component is the cited proposition.</p>
+<p><em>Non-vanishing.</em> Since <code class="language-math math-inline">q</code> is a unit, <code class="language-math math-inline">-q^2 \cdot q^{-1}(1 - q^{-1}) = 1 - q</code>. So if <code class="language-math math-inline">\kappa_k(T_{2,p}) = 0</code>, then <code class="language-math math-inline">(1 - q)\,k\,c_k\,\omega_V \wedge \beta_k = 0</code>. As <code class="language-math math-inline">1 - q</code> and <code class="language-math math-inline">k\,c_k</code> act injectively, <code class="language-math math-inline">\omega_V \wedge \beta_k = 0</code>. This contradicts the hypothesis.</p>
+<p><em>Level <code class="language-math math-inline">5</code>.</em> If <code class="language-math math-inline">m \le 4</code>, then <code class="language-math math-inline">m + 5 &#x3C; 10</code> and <code class="language-math math-inline">\binom{m+5}{10} = 0</code>. For <code class="language-math math-inline">m \ge 5</code> the first part applies with <code class="language-math math-inline">k = 5</code>: the coefficient is <code class="language-math math-inline">1</code> exactly for <code class="language-math math-inline">m = 5</code>, that is, for <code class="language-math math-inline">p = 11</code>. For <code class="language-math math-inline">p = 13</code> it is <code class="language-math math-inline">\binom{11}{10} = 11</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/hecke-genus-curvature-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/hecke-genus-curvature-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-genus-curvature</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the level-by-level curvature of the Hecke coefficient</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-hecke-genus-curvature</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared-curvature</li><li>papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus</li></ul></dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>hecke-genus-curvature-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

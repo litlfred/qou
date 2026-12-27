@@ -123,32 +123,27 @@
    "remark": 2
   },
   "citedBy": {
-   "files": 8,
+   "files": 7,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
+     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/appendix-formalisation-notes"
-    },
-    {
-     "path": "folio/quantum-observable-universe/appendix-surreals",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/appendix-surreals"
+     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/appendix-formalisation-notes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
+     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

@@ -12190,6 +12190,23 @@
       "dcterms:identifier": "https://doi.org/10.1051/anphys/192510030022"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/deconcini-procesi1981",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Symmetric functions, conjugacy classes and the flag variety",
+      "dcterms:creator": [
+        "De Concini, C.",
+        "Procesi, C."
+      ],
+      "dcterms:issued": "1981",
+      "dcterms:isPartOf": "Inventiones Mathematicae",
+      "bibo:volume": "64",
+      "bibo:issue": "2",
+      "bibo:pages": "203-219"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/deloera-etal2006",
       "@type": [
         "fabio:Work",
@@ -18900,6 +18917,23 @@
       "dcterms:issued": "2025",
       "dcterms:isPartOf": "Communications in Mathematical Physics",
       "bibo:volume": "406"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/garsia-procesi1992",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On certain graded $S_n$-modules and the $q$-Kostka polynomials",
+      "dcterms:creator": [
+        "Garsia, A. M.",
+        "Procesi, C."
+      ],
+      "dcterms:issued": "1992",
+      "dcterms:isPartOf": "Advances in Mathematics",
+      "bibo:volume": "94",
+      "bibo:issue": "1",
+      "bibo:pages": "82-138"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/garside1969",
@@ -41748,6 +41782,22 @@
       "dcterms:publisher": "Kinokuniya Book-Store Co.",
       "bibo:volume": "9",
       "dcterms:identifier": "https://zbmath.org/?q=an:0331.53025"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/tanisaki1982",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Defining ideals of the closures of the conjugacy classes and representations of the Weyl groups",
+      "dcterms:creator": [
+        "Tanisaki, T."
+      ],
+      "dcterms:issued": "1982",
+      "dcterms:isPartOf": "Tôhoku Mathematical Journal",
+      "bibo:volume": "34",
+      "bibo:issue": "4",
+      "bibo:pages": "575-585"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/tannaka1939",

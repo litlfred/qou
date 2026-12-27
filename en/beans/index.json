@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1505,
+      "count": 1510,
       "unit": "open beans"
     }
   },
@@ -9728,6 +9728,21 @@
       "page": "qou-0hnz/"
     },
     {
+      "id": "qou-0ho8",
+      "title": "conj:four-term-pair-nucleon: derive the proton and neutron words from three photon pair productions",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:55:54Z",
+      "updatedAt": "2026-12-27T19:55:54Z",
+      "preview": "This is the tracking bean for `conj:four-term-pair-nucleon` (`folio/quantum-observable-universe/knots-particles-confinement/four-term-pair-nucleon.md`). It was created at the coordinator's request on 2026-12-27, after the split on PR #20785 (bean qou-prop3b).\n\n**Proved.** The character values of the two words are proved in `prop:nucleon-word-characters`, Lean `QOU.Confinement.four_term_pair_nucleo",
+      "file": "beans/defs/qou-0ho8--four-term-pair-nucleon-derive-nucleon-words-from-pair.md",
+      "page": "qou-0ho8/"
+    },
+    {
       "id": "qou-0hu2",
       "title": "15 stalled PRs carry live unlanded work — needs per-PR disposition (not supersession)",
       "status": "scrapped",
@@ -12035,14 +12050,14 @@
     {
       "id": "qou-1bdm",
       "title": "Prove that the Bloch–Wigner regulator is injective on K₃^ind(F)⊗ℝ, by comparison with Borel's regulator",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T16:27:04Z",
-      "updatedAt": "2026-12-27T18:33:09Z",
+      "updatedAt": "2026-12-27T19:56:28Z",
       "preview": "The depth-2 text (qou-d61q, PR 20866) leaves out this comparison. The Borel regulator ⊗ℝ isomorphism is already on main (qou-c6tz, PR 20267), and Suslin's theorem is in qou-ksu3 (PR 20821). The remaining step is to identify the Bloch–Wigner values at the r₂ complex places with Borel's regulator, up to a nonzero constant, and derive injectivity from that.\n\n## 2026-12-27 16:28Z claimed\nClaimed by 'C",
       "file": "beans/defs/qou-1bdm--prove-that-the-blochwigner-regulator-is-injective.md",
       "page": "qou-1bdm/"
@@ -25189,7 +25204,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:55Z",
-      "updatedAt": "2026-12-27T17:13:21Z",
+      "updatedAt": "2026-12-27T19:33:07Z",
       "preview": "constants._solve_q_proton_f64 solves m_p/m_e = 2(Vol41/hbar^2)F_Bor - 12; 12 called fitted in partition-sum-proton-residual.md. Vol41/hbar^2 is postulated (CAL-2 def). AGENTS vs ACCURACY disagree on what CAL-2 is (owner card). Reports B, E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n2026-12-04: no derivation of 2, [3]_q!/q^3 or -12 (readings/ru",
       "file": "beans/defs/qou-694w--gap-q0-proton-pin-carries-factor-2-f-bor-normalisa.md",
       "page": "qou-694w/"
@@ -25874,14 +25889,14 @@
     {
       "id": "qou-6irj",
       "title": "wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-04T03:21:09Z",
-      "updatedAt": "2026-12-27T14:15:00Z",
+      "updatedAt": "2026-12-27T19:34:12Z",
       "preview": "## Measured 2026-09-04 (branch claude/standard-model-terms-status-ftoejr)\n\n    witnesses                        3477\n      no q0Anchor key                1924  (55.3%)\n      ...and carry a q0 value         384\n    producers using wrap_legacy       282\n\nReproduce (both numbers, from the repo root):\n\n    grep -rl \"wrap_legacy\" --include=*.py computations/ | wc -l\n    python3 - <<'PY'\n    import json",
       "file": "beans/defs/qou-6irj--wrap-legacy-never-stamps-q0anchor-1924-of-3477-wit.md",
       "page": "qou-6irj/"
@@ -26061,7 +26076,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:45:35Z",
-      "updatedAt": "2026-12-27T18:07:18Z",
+      "updatedAt": "2026-12-27T18:44:01Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/three-strand-port-cap.ts` (conj:three-strand-port-cap, \"Three-strand port cap of the production binding\"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved re",
       "file": "beans/defs/qou-6ldx--settle-conjthree-strand-port-cap-three-strand-port.md",
       "page": "qou-6ldx/"
@@ -36927,7 +36942,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:08:23Z",
-      "updatedAt": "2026-12-27T18:31:50Z",
+      "updatedAt": "2026-12-27T19:19:43Z",
       "preview": "Found while fixing `qou-4e5k`: the witness whose assertion named that defect had\nbeen sitting on main, failing, for twelve days. It is not alone.\n\n## Measured on origin/main, 2026-08-21\n\nScanned every `*.witness.json` under `computations/` excluding `_deprecated/`:\n\n    2681 dict-shaped witnesses scanned\n     108 carry allPassed == false   (4.0%)\n\nBy month of `computedAt`:\n\n    2026-05:  1      20",
       "file": "beans/defs/qou-ad4t--108-committed-witnesses-carry-allpassedfalse-and-n.md",
       "page": "qou-ad4t/"
@@ -37459,7 +37474,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-30T13:03:01Z",
-      "updatedAt": "2026-12-27T17:42:50Z",
+      "updatedAt": "2026-12-27T18:46:08Z",
       "preview": "Found while cross-checking PR #6215 against sibling commit 6f39734ea3 (qou-bake), which landed on main minutes earlier and corrects ITS OWN orphan claim: 'The qou-tekx triage put these in a \"producer not found\" bucket on the strength of scriptFile: None. That read the WRONG FIELD -- the provenance was in `computation` all along.'\n\nTHAT CORRECTION IS ITSELF INCOMPLETE. There is a THIRD spelling, `p",
       "file": "beans/defs/qou-agvb--witness-provenance-is-spelled-three-ways-scriptfil.md",
       "page": "qou-agvb/"
@@ -41096,6 +41111,21 @@
       "preview": "Split out of qou-p8lx after re-measuring the `q0 constant staleness` gate on\nmain (2026-08-23). The gate flags 6 witnesses in the muon basin; they are NOT\none backlog.\n\nCONSISTENT — valid as recorded, part of the GATED bulk migration (qou-1c4y,\nneeds scoped sign-off). Do not drain these here:\n\n  lever1-binding-core-characterization        q0Anchor=muon,  .q0Value muon\n  lever1-binding-habiro-singl",
       "file": "beans/defs/qou-bdkx--4-witnesses-declare-one-q0-anchor-and-carry-anothe.md",
       "page": "qou-bdkx/"
+    },
+    {
+      "id": "qou-bdl2",
+      "title": "Bergman's Diamond Lemma (Theorem 1.2) in the source's generality: partial orders, all four conditions",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T20:10:00Z",
+      "updatedAt": "2026-12-27T20:10:00Z",
+      "preview": "Cited as Bergman 1978, Theorem 1.2 at about 50 sites. Claimed by the thread \"Prove cited quantum-group results in Lean\" (R5-N1).\n\nWhat main has: `UGB.GrobnerShirshov.Diamond.diamond_lemma`, for a total admissible order, with (a), (a') and \"implies (b)\". The source allows any semigroup partial order with the descending chain condition, and states the equivalence of (a) ambiguities resolve, (a') the",
+      "file": "beans/defs/qou-bdl2.md",
+      "page": "qou-bdl2/"
     },
     {
       "id": "qou-bdlp",
@@ -46570,6 +46600,21 @@
       "page": "qou-cvoq/"
     },
     {
+      "id": "qou-cvrd",
+      "title": "The complex volume of a hyperbolic 3-manifold is a value of the Rogers dilogarithm on the extended Bloch group",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-rtxm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T18:36:11Z",
+      "updatedAt": "2026-12-27T19:28:16Z",
+      "preview": "Seven pages cite neumann2004 for the statement that CS(M) + i Vol(M) is one value of the Rogers dilogarithm on the extended Bloch group. Lean on main already has: the well-defined Rogers dilogarithm on the extended pre-Bloch group (Neumann, Proposition 2.5, QOU/Transcendental/QCalculus/ExtendedBloch), and the complex volume of every hyperbolic Dehn surgery as i times a sum of Rogers dilogarithms o",
+      "file": "beans/defs/qou-cvrd--the-complex-volume-is-a-value-of-the-rogers-dilogarithm.md",
+      "page": "qou-cvrd/"
+    },
+    {
       "id": "qou-cvru",
       "title": "C-5a: does the R-matrix obstruction share the Kummer zero set? (open)",
       "status": "todo",
@@ -48877,6 +48922,21 @@
       "preview": "## Body added 2026-10-10 — bean was TITLE-ONLY\n\nPhase 5: detangler validation across the three new chapters. **Not verified\neither way here** — I did not run the detangler, and a clean run is the only\nthing that closes this.\n\n**Read #5023's measurement first, because the expected finding is inverted.**\nIts detangler pass found **20 of 21 sections already BELOW the 3-18 complexity\nband**, and that ",
       "file": "beans/defs/qou-dlet--phase-5-detangler-validation-on-all-3-new-chapters.md",
       "page": "qou-dlet/"
+    },
+    {
+      "id": "qou-dlzr",
+      "title": "prop:descended-level-zero in Lean: the regularised colour sums vanish at every jet level, for knots and links",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:51:48Z",
+      "updatedAt": "2026-12-27T19:51:48Z",
+      "preview": "The Lean reference of `prop:descended-level-zero` proves only the pairing identity (even sums regularise to -f(0)/2). The page treats A and A ⊗ A; level n needs the tensor power 2^n, and \"each component of a link is treated the same way\" is not argued. Claimed by the thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\nPlan: the regularisation as a linear functional on Laurent polyn",
+      "file": "beans/defs/qou-dlzr--descended-level-zero-colour-sums.md",
+      "page": "qou-dlzr/"
     },
     {
       "id": "qou-dm00",
@@ -53526,17 +53586,32 @@
     {
       "id": "qou-f8cp",
       "title": "The figure-eight knot complement is two regular ideal tetrahedra, of volume 2 Cl_2(pi/3)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T14:30:00Z",
-      "updatedAt": "2026-12-27T15:10:00Z",
+      "updatedAt": "2026-12-27T18:49:47Z",
       "preview": "Issue #20802. About a dozen pages cite `thurston1978` (some with Mostow) for this. Lean on main has the parts: `Word.exists_drawn_complement`, `Word.figureEight_table`, `gluing_criterion`. Join them.\n\n## Done when\n\n- One Lean theorem: homeomorphism of the complement of the drawn knot to two glued tetrahedra, complete hyperbolic structure, angles pi/3, volume 2 Cl_2(pi/3).\n- One page, and links ins",
       "file": "beans/defs/qou-f8cp--figure-eight-complement-hyperbolic.md",
       "page": "qou-f8cp/"
+    },
+    {
+      "id": "qou-f8cs",
+      "title": "The Chern-Simons invariant of the figure-eight knot is 0",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-rtxm",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:37:06Z",
+      "updatedAt": "2026-12-27T19:37:06Z",
+      "preview": "The page prop:self-dual-higgs-real-volume (knots-particles-confinement/self-dual-higgs-real-volume.md) cites neumann-zagier1985 and neumann2004 for CS(4_1) = 0. Lean on main proves only that an amphichiral value is 0 or half the period.\n\nTo do:\n1. General: the constant in the formula for the Chern-Simons invariant (chernSimons_formula) modulo pi^2, for a triangulation whose vertices are ordered, a",
+      "file": "beans/defs/qou-f8cs--chern-simons-invariant-of-the-figure-eight-knot-is-0.md",
+      "page": "qou-f8cs/"
     },
     {
       "id": "qou-f8lit",
@@ -60708,6 +60783,21 @@
       "page": "qou-hb5v/"
     },
     {
+      "id": "qou-hbcy",
+      "title": "Habiro's theorem: the coloured Jones polynomials of every knot have a cyclotomic expansion with integral coefficients",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:05:53Z",
+      "updatedAt": "2026-12-27T19:05:53Z",
+      "preview": "Cited to habiro2008 in `prop:cyclotomic-expansion-criterion`, `prop:habiro-trefoil-cyclotomic-expansion`, `descended-level-zero-proof`. Claimed by the thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\nStatement: for every braid whose closure is a knot, J_N = Σ_{i<N} a_i ∏_{j≤i} (q^N + q^{-N} - q^j - q^{-j}) with a_i in Z[q^{±1}].\n\nRoute: `QCalculus.CyclotomicInterpolation.exists_",
+      "file": "beans/defs/qou-hbcy--habiro-cyclotomic-expansion-every-knot.md",
+      "page": "qou-hbcy/"
+    },
+    {
       "id": "qou-hbf5",
       "title": "McPhail-Snyder and Reshetikhin, Theorem 4.5: the holonomy braiding factors into four quantum dilogarithms",
       "status": "completed",
@@ -62106,7 +62196,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T23:00:00Z",
-      "updatedAt": "2026-12-27T18:24:02Z",
+      "updatedAt": "2026-12-27T20:00:47Z",
       "preview": "User, 2026-12-13 22:51Z, verbatim: \"update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes\".\n\n**Purpose.** When the QOU coordinator (or any thread) is recycled, read THIS bean first. It supersedes **qou-cohd** (2026-12-04, last section refresh 2026-12-06, 1476 lines), which stays as history and holds the standing user rules (its section 0); those rules still ap",
       "file": "beans/defs/qou-ho13--handover-qou-swarm-state-2026-12-13.md",
       "page": "qou-ho13/"
@@ -67027,7 +67117,7 @@
     {
       "id": "qou-j9b5",
       "title": "Prove or refute that the categorical mass equals the photon-threading Hecke reduction cost (conj:photon-threading-mass)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "b9cj",
@@ -70378,6 +70468,21 @@
       "page": "qou-kb98/"
     },
     {
+      "id": "qou-kbar",
+      "title": "prop:kl-bar-hecke-anti-involution in Lean: existence, uniqueness and the trace of the bar anti-involution",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T20:10:00Z",
+      "updatedAt": "2026-12-27T20:10:00Z",
+      "preview": "The existence of the anti-involution S on H_n (item 1) is cited; the Lean reference proves only scalar identities for one generator. Claimed by the thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\nPlan: S = bar map composed with word reversal, on the Hecke algebra over any commutative ring with an involution exchanging q and q^-1; uniqueness; the no-go of item 2 through the char",
+      "file": "beans/defs/qou-kbar--bar-anti-involution-hecke-algebra.md",
+      "page": "qou-kbar/"
+    },
+    {
       "id": "qou-kbeq",
       "title": "Tau mass: derive the equipartition of the lepton root-mass vector (Koide K-b), or keep it as a named conjecture",
       "status": "in-progress",
@@ -72352,6 +72457,21 @@
       "preview": "reidemeister-mass-invariance.lean:169 [_inst:BorromeanQuark]:True:=trivial and hoefsmit-scattering-pipeline.lean:145 [_inst:HyperbolicVolumeIndependence]:True:=trivial — §3b-cond item 5 degenerate: a class-conditional theorem must DERIVE a real conclusion, not conclude True. Needs the real downstream claim.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-07-18 and no m",
       "file": "beans/defs/qou-kx92--mass-theory-conditional-class-theorems-conclude-tr.md",
       "page": "qou-kx92/"
+    },
+    {
+      "id": "qou-ky44",
+      "title": "Kyed, L2-Betti numbers of coamenable quantum groups: Theorems 4.3 and 4.4 in Lean",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T20:25:00Z",
+      "updatedAt": "2026-12-27T20:25:00Z",
+      "preview": "Cited as `kyed2008` and `kyed2008-l2-betti-coamenable` (arXiv 0704.1582) Theorems 4.3, 4.4 in the coamenability files. Claimed by the thread \"Prove cited quantum-group results in Lean\" (R5-N1).\n\nOn main: `CompactQuantumGroup.amenable_iff_mem_spectrum` (Banica 6.1) for a compact matrix quantum group. Missing: Theorem 4.4 for a general compact quantum group (coamenable iff the dimension is in the sp",
+      "file": "beans/defs/qou-ky44.md",
+      "page": "qou-ky44/"
     },
     {
       "id": "qou-ky5e",
@@ -76547,14 +76667,14 @@
     {
       "id": "qou-m8gh",
       "title": "Lean -- Ref: keys with no bibliography entry (454 keys, check-citation-keys.py)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1qhv",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T17:52:04Z",
-      "updatedAt": "2026-12-27T19:35:00Z",
+      "updatedAt": "2026-12-27T20:14:10Z",
       "preview": "check-citation-keys.py on origin/main bc5eac3444 (2026-12-27) reports 454 distinct lean-ref keys over 1423 sites that resolve to no folio/references entry; md and ts paths are clean. Most are in the Nuclear/ and StandardModel/ bridge modules, and most sites already carry author, journal, volume and page beside the key. Register entries a batch at a time, each verified against a publisher or index ",
       "file": "beans/defs/qou-m8gh--lean-ref-keys-with-no-bibliography-entry-454-keys.md",
       "page": "qou-m8gh/"
@@ -79332,7 +79452,7 @@
     {
       "id": "qou-my12",
       "title": "Cited result in Lean: Murakami 1102.3530, Theorem 1.2 (Murakami-Yokota limit for the figure-eight knot near u = 0)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "",
@@ -79343,6 +79463,21 @@
       "preview": "Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1102.3530v1#theorem:1.2`, cited in `InhomogeneousLeptonLoopResolvent.lean`, rung not-extracted.\n\n**Finding so far (exact formula, 120 digits).** As printed the theorem takes every u near 0 that is not a rational multiple of pi i. For u = 2 pi i (b - 1) with b = 1/(1 + a) and a extremely well approximated by rationals (closer th",
       "file": "beans/defs/qou-my12--murakami-yokota-theorem-1-2-limit.md",
       "page": "qou-my12/"
+    },
+    {
+      "id": "qou-my13",
+      "title": "Cited result in Lean: Murakami-Yokota limit for the figure-eight knot at complex u near 0 (real and imaginary part non-zero)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:55:00Z",
+      "updatedAt": "2026-12-27T19:55:00Z",
+      "preview": "Claim `arxiv-1102.3530v1#theorem:1.2`, the part left open by `murakami_yokota_corrected` (bean qou-my12, PR 20951).\n\nProved: false as printed for some purely imaginary u; the limit for u = 0; the modulus for real u. Open: u with non-zero real and imaginary part. The exponent on the contour is then complex, so the proof needs a steepest descent path instead of the real growth function used for Theo",
+      "file": "beans/defs/qou-my13--murakami-yokota-limit-complex-u.md",
+      "page": "qou-my13/"
     },
     {
       "id": "qou-my68",
@@ -88521,14 +88656,14 @@
     {
       "id": "qou-prop3b",
       "title": "CORRECTED: 34 propagation violators, not ~150 — my screen inverted the answer; 9 platform scripts unrunnable",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T19:05:00Z",
-      "updatedAt": "2026-12-15T13:00:00Z",
+      "updatedAt": "2026-12-27T19:55:13Z",
       "preview": "Reached from `qou-hprp`'s revised order, which put\n`prop:crystal-basis-resolves-mass-tower-open-problems` first because its *kind*\nover-claims. Fixing that one block turned out to be the wrong unit of work.\n\n## The one block, first — it is a textbook §3b-cond item-5 defect\n\n```lean\nclass CrystalBasisCorrespondence where\n  reduction_holds : Prop\n  reduction_holds_proof : reduction_holds\n\ntheorem cr",
       "file": "beans/defs/qou-prop3b--157-provable-blocks-sit-downstream-of-a-conjecture.md",
       "page": "qou-prop3b/"
@@ -96837,7 +96972,7 @@
     {
       "id": "qou-s39m",
       "title": "conj:crossing-graded-mass-expansion: xi -> +inf in the classical limit; the block is wrong as written",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "medium",
       "parent": "qou-wp3h",
@@ -98421,6 +98556,21 @@
       "preview": "AGENTS.md §0a bans shadowing stubs, and gives the shape as\n`theorem foo : True := trivial`. Found live in a subtler shape the vacuity\ndetectors do not catch, because the statement is not `True` — it is an\nexistential that any function inhabits.\n\n**Confirmed instance.** `thm:optimal-normal-form-valley`.\n\nSibling, `predicted-spectra/optimal-normal-form-valley.lean:46`:\n\n```lean\ntheorem optimal_nf_is",
       "file": "beans/defs/qou-shdw--a-lean-ref-resolves-to-a-trivially-inhabited-sibl.md",
       "page": "qou-shdw/"
+    },
+    {
+      "id": "qou-shi2",
+      "title": "Prove Theorems 1.1 and 1.2 of Shi (quant-ph/0205115) for every real gate, and correct the theorem numbers",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T19:00:00Z",
+      "updatedAt": "2026-12-27T19:00:00Z",
+      "preview": "Claimed 2026-12-27 by lane R5-N1, session https://claude.ai/code/session_01Qmmkt7GhxfXaiusooQkKNJ.\n\nRead in the source (arXiv v2): Theorem 1.1 says that the Toffoli gate and any basis-changing single-qubit real gate are universal; Theorem 1.2 says that CNOT and a real gate T are universal if T^2 does not preserve the computational basis. The Lean files and block notes cite \"Shi Thm. 1.2\" for Toffo",
+      "file": "beans/defs/qou-shi2--prove-shi-theorems-1-1-and-1-2-on-universal-gates.md",
+      "page": "qou-shi2/"
     },
     {
       "id": "qou-sho7",
@@ -107280,6 +107430,21 @@
       "page": "qou-uvqk/"
     },
     {
+      "id": "qou-uw6b",
+      "title": "Khesin short-paths theorem on manifolds with boundary (ShortPathsTheoremCompact)",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-5vkl",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-27T18:41:59Z",
+      "updatedAt": "2026-12-27T18:55:52Z",
+      "preview": "This bean splits off from qou-uw6v, whose closed case is proved: `short_paths_closed : OnClosed (ShortPathsTheorem ∧ LimitsAgree)` in `KhesinClosed/ShortPaths/ShortPathsClosed.lean` on PR 20814.\n\n`ShortPathsTheoremCompact` (KhesinCorrected.lean) drops the hypothesis that every point is an interior point, so it also covers compact simply connected manifolds with boundary.\n\nWhat is needed: half-spac",
+      "file": "beans/defs/qou-uw6b--khesin-short-paths-on-manifolds-with-boundary.md",
+      "page": "qou-uw6b/"
+    },
+    {
       "id": "qou-uw6v",
       "title": "Prove cited result helicity03mmj#theorem:2.5 (khesin2003) in Lean",
       "status": "in-progress",
@@ -107289,7 +107454,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-23T17:29:18Z",
-      "updatedAt": "2026-12-27T18:30:00Z",
+      "updatedAt": "2026-12-27T18:41:20Z",
       "preview": "Cited result `helicity03mmj#theorem:2.5` (khesin2003) is stated in Lean but not proved: `cited-result-audit.py` puts it on the rung **stated**, i.e. the linked declarations are named hypotheses with no proof (origin/main 25f7442672, 2026-12-23).\n\nLean: `QOU/Transcendental/MathlibExt/KhesinAsymptoticLinking.lean`\nDeclarations: `MathlibExt.KhesinAsymptoticLinking.KhesinTheorem25`\n\nStatement as extra",
       "file": "beans/defs/qou-uw6v--prove-cited-result-helicity03mmjtheorem25-khesin20.md",
       "page": "qou-uw6v/"
@@ -109193,14 +109358,14 @@
     {
       "id": "qou-vidt",
       "title": "Page: the volume of an ideal tetrahedron is the Bloch-Wigner function of its shape",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-27T14:25:00Z",
-      "updatedAt": "2026-12-27T15:10:00Z",
+      "updatedAt": "2026-12-27T18:49:47Z",
       "preview": "Milnor's volume formula is cited on about ten pages (`milnor1982`), and Lean on main proves it (`QOU.HyperbolicVolume.vol_idealTetrahedron`, `vol_idealTet`, `vol_idealTet_infty`, `vol_idealTet_le`, `vol_idealTet_eq_iff`, `vol_idealTet_eq_zero_of_det`). No page states it.\n\n## Done when\n\n- One page states and proves it: sum of Lobachevsky values, |D(cross-ratio)| for all vertices, zero for flat ones",
       "file": "beans/defs/qou-vidt--volume-of-an-ideal-tetrahedron.md",
       "page": "qou-vidt/"
@@ -109881,7 +110046,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-14T20:00:00Z",
-      "updatedAt": "2026-12-27T17:14:03Z",
+      "updatedAt": "2026-12-27T19:33:55Z",
       "preview": "Tracking work item for conj:categorical-lichnerowicz, restated 2026-12-14 (owner card \"Curvature endomorphism form\") as Delta_q = D^2 - c(R_q), with c(R_q) -> R/4 as q -> 1.\n\nOpen inputs: (1) the q-Weitzenbock identity Delta_q = D^2 + C for the categorical Dirac operator; (2) an independent definition of the spinor curvature R_q and its Clifford image c, with C = -c(R_q) on the instanton saddle. M",
       "file": "beans/defs/qou-vr0o--q-weitzenbock-identity-curvature-endomorphism.md",
       "page": "qou-vr0o/"
@@ -120797,14 +120962,14 @@
     {
       "id": "qou-zavw",
       "title": "Settle star^2 on Omega^k(A) for the categorical Hodge star",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:33:50Z",
-      "updatedAt": "2026-11-29T16:33:50Z",
+      "updatedAt": "2026-12-27T19:33:55Z",
       "preview": "prop:categorical-hodge-star-exists no longer claims star^2 = id (classical value (-1)^{k(n-k)}). def:categorical-hodge-star, rem:categorical-hodge-star-remark and vertex-algebra-relations still assert star^2 = id, and self-duality of instantons uses it. Compute star o star from the defining identity alpha ^ star beta = int(alpha* beta) vol, fix the sign, and propagate; also justify non-degeneracy ",
       "file": "beans/defs/qou-zavw--settle-star2-on-omegaka-for-the-categorical-hodge.md",
       "page": "qou-zavw/"
@@ -129453,13 +129618,13 @@
         "status": "in-progress",
         "epics": 33,
         "total": 1055,
-        "closed": 586,
-        "open": 469,
+        "closed": 587,
+        "open": 468,
         "inProgress": 55,
-        "todo": 413,
+        "todo": 412,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5554502369668246,
+        "share": 0.5563981042654028,
         "page": "qou-10v9/"
       },
       {
@@ -129471,8 +129636,8 @@
         "total": 1010,
         "closed": 852,
         "open": 158,
-        "inProgress": 33,
-        "todo": 125,
+        "inProgress": 35,
+        "todo": 123,
         "draft": 0,
         "unclassified": 0,
         "share": 0.8435643564356435,
@@ -129484,14 +129649,14 @@
         "file": "beans/defs/qou-rtxm--lean-mathlib-foundations.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 875,
-        "closed": 744,
-        "open": 131,
-        "inProgress": 54,
+        "total": 877,
+        "closed": 745,
+        "open": 132,
+        "inProgress": 55,
         "todo": 76,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.8502857142857143,
+        "share": 0.8494868871151653,
         "page": "qou-rtxm/"
       },
       {
@@ -129501,13 +129666,13 @@
         "status": "in-progress",
         "epics": 32,
         "total": 720,
-        "closed": 396,
-        "open": 324,
+        "closed": 397,
+        "open": 323,
         "inProgress": 35,
-        "todo": 288,
+        "todo": 287,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.55,
+        "share": 0.5513888888888889,
         "page": "b9cj/"
       },
       {
@@ -129532,14 +129697,14 @@
         "file": "beans/defs/qou-5vkl--platform-tooling-and-hygiene.md",
         "status": "in-progress",
         "epics": 19,
-        "total": 842,
+        "total": 846,
         "closed": 728,
-        "open": 114,
-        "inProgress": 83,
+        "open": 118,
+        "inProgress": 87,
         "todo": 25,
         "draft": 6,
         "unclassified": 0,
-        "share": 0.8646080760095012,
+        "share": 0.8605200945626478,
         "page": "qou-5vkl/"
       },
       {
@@ -129559,9 +129724,9 @@
         "page": "qou-stm0/"
       }
     ],
-    "orphanOpen": 30,
-    "openTotal": 1505,
-    "coveredOpen": 1468,
+    "orphanOpen": 32,
+    "openTotal": 1510,
+    "coveredOpen": 1471,
     "duplicateIds": 1
   }
 }

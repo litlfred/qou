@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-zavw",
   "dcterms:title": "Settle star^2 on Omega^k(A) for the categorical Hodge star",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:33:50Z",
-  "dcterms:modified": "2026-11-29T16:33:50Z",
+  "dcterms:modified": "2026-12-27T19:33:55Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zavw--settle-star2-on-omegaka-for-the-categorical-hodge.md"
   },
-  "dcterms:description": "prop:categorical-hodge-star-exists no longer claims star^2 = id (classical value (-1)^{k(n-k)}). def:categorical-hodge-star, rem:categorical-hodge-star-remark and vertex-algebra-relations still assert star^2 = id, and self-duality of instantons uses it. Compute star o star from the defining identity alpha ^ star beta = int(alpha* beta) vol, fix the sign, and propagate; also justify non-degeneracy of the wedge pairing Omega^k x Omega^{n-k} -> Omega^n.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "prop:categorical-hodge-star-exists no longer claims star^2 = id (classical value (-1)^{k(n-k)}). def:categorical-hodge-star, rem:categorical-hodge-star-remark and vertex-algebra-relations still assert star^2 = id, and self-duality of instantons uses it. Compute star o star from the defining identity alpha ^ star beta = int(alpha* beta) vol, fix the sign, and propagate; also justify non-degeneracy of the wedge pairing Omega^k x Omega^{n-k} -> Omega^n.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n\n\n## 2026-12-27 19:33Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
 }

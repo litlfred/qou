@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 108081,
+ "pages": 108218,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -444,6 +444,10 @@
   }
  ],
  "selfAddress": [
+  {
+   "page": "index.html",
+   "href": "https://litlfred.github.io/qou/branches/"
+  },
   {
    "page": "skill/math-citation.html",
    "href": "https://litlfred.github.io/qou/schema/skills/math-citation/input.schema.json"
