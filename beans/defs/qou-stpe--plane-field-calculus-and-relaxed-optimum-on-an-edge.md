@@ -1,14 +1,14 @@
 ---
 # qou-stpe
 title: 'Two steps left out: exterior derivative as a curl, and the relaxed optimum on an edge'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T11:48:00Z
-updated_at: 2026-12-27T11:48:00Z
+updated_at: 2026-12-27T16:20:00Z
 parent: qou-5vkl
 targets:
     - 'prop:core-levi-form'
@@ -47,3 +47,5 @@ Advice, not conditions:
 - `relaxed-vertex-rounding`: say once that in the ordered ring a product of two positive elements is positive, as the Lean assumes. Part 3 is false without it: in Z[ε]/(ε²) with 0 < ε < 1/n, take x_a = −ε, x_b = x_j = 1, c_a = c_b = 0, c_j = −ε.
 - Same page, last paragraph: add "if the relaxation has a feasible point" to the sentence on the optimum.
 - `core-levi-form`, proof of (c): for the pair (1, 3) both factors are minus the second component, so write "up to a common sign".
+
+## 2026-12-27: merged as PR 20636. Done.
