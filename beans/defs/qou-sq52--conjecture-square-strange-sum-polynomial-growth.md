@@ -1,12 +1,11 @@
 ---
 # qou-sq52
-$schema: bean/1.0.0
 title: 'Conjecture: Σ_{n<N} (ζ;ζ)_n² grows polynomially (5₂ boundary value F(1))'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-27T10:07:46Z
 parent: b9cj
 ---
 
@@ -112,3 +111,8 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
   rational right factor with numerator degree ≤ 3 and denominator degree ≤ 2.
 - Next: look for cancellation in the monodromy sum (the small monodromy suggests a conserved bilinear form),
   or the analytic route (quantum modularity of the sum of tails).
+
+
+
+## 2026-12-27 10:08Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations'.
