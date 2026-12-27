@@ -11,7 +11,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-22T22:28:45Z
+updated_at: 2026-12-27T11:40:00Z
 parent: qou-dxbw
 ---
 
@@ -159,3 +159,11 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22 slice merged, claim released
 PR #17637 is on main: the one real defect found on 2026-12-22, the unproved Mostow volume gap, is removed. PR #17502 proved when HasFiniteLPDuality is inhabited.
 Still open: the uninstantiated and toy bridge carriers in the list above.
+
+## 2026-12-27 re-measure + producer split (thread 'Re-scope Navier-Stokes singularity chain', PR #20554)
+Owner 2026-12-27 10:44Z: "pick up the follow on work and keep draining". Re-measured on main db2e9b722a with scripts/lean-axiom-field-audit.py (merged in #16042), refined in PR #20554:
+- 3,973 carriers: inhabited 2,141, conditional_only 74, toy_only 41, uninhabited 1,717 = 781 assumptions (class, or `: Prop` structure with no explicit data) + 936 records (ordinary structures passed as arguments, e.g. HeckeParams 385 users; no global builder expected). The drain list is the 781.
+- Toy pattern fixed: "trivial"/"vacuum" inside real names (compositionsTrivial_iff, toVerlindeVacuumRow) made 10 real classes read toy-only; 51 -> 41.
+- Toy triage: none of the 41 has a result leaning on its toy instance; uses are only "the class has a model" conjuncts (e.g. weak-kms-passivity-and-neutron-lifetime-proof.lean, annular-blob-coulomb-and-sylvester-decay.lean).
+- Mostow: the gap was removed on the owner ruling of 2026-12-22 (PR #17637); PRs #20193/#20313/#20262 (angle-structure volume max, Futer-Gueritaud metrics, Neumann CS half) do not supply Mostow content (volume as a pi_1 invariant).
+Next: work the top-consumer assumptions (Kashaev VolumeConjecture 22, FlavorDressingFunctor 16, HyperbolicVolumeBridge 16, DyadicBirthdayLowerBound 11, TypeBFoldingCpt 11) one at a time: build, or confirm labelled conjecture. Bean stays open (rule 13a).
