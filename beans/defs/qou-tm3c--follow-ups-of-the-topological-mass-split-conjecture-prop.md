@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-20T09:10:00Z
-updated_at: 2026-12-27T11:44:09Z
+updated_at: 2026-12-27T16:44:35Z
 parent: qou-ncxf
 ---
 
@@ -131,3 +131,8 @@ Owner tapped "Replace it, merge when checks pass" 13:53Z for the mass splitting.
 
 ## 2026-12-27 15:18Z
 #20782 merged. First part settled. "Drain the exposition backlog lane" holds no other part.
+
+
+
+## 2026-12-27 16:45Z part claimed (session_01Qmmkt6oyMs5hky7zCh9q6w)
+That session has taken the part about the blocks that depend on conj:topological-mass-formula. litlfred/qou#20881 retires the conjecture, defines Vol(K)/ħ_q² as def:vacuum-volume-scale, and proves it is not the braid-class mass. The PR waits for the owner's merge answer. The bean's other parts stay free.
