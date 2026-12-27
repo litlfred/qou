@@ -9,7 +9,7 @@ tags:
     - structural-gap-audit-2026-12-07
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-27T11:36:06Z
+updated_at: 2026-12-27T11:41:44Z
 targets:
     - 'conj:one-nuclear-density'
 ---
@@ -53,3 +53,6 @@ With spin and isospin channels, B(⁴He)/B(²H) = 3 + 3V₀₁/V₁₀ (Lean QOU
 
 ## 2026-12-27 — item 3 (state of the nucleus) answered negatively within pair counting
 Preregistered, exact arithmetic: at A = 4 with S = T = 0 the states split [1111] + [22] + [4], with channel counts (3,3), (3/2,3/2), (0,0). The forced state is the maximum, ratio 5.21 vs AME 12.72. Lean QOU/Nuclear/NuclearStatePairBound.lean. Audit docs/audits/2026-12-27-nuclear-state-pair-bound.md. With items 1 and 4 closed in form at A ≤ 4, the open lever is a non-pair term (kinetic, range, three-body). Bean stays open. Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
+
+## 2026-12-27 — where production gets the factor (pointer, no new claim)
+Read from computations/binding_block_multiplicative.py on main (run 2026-12-27; numbers are in its dimensionless units, times U_N21 = 4.5004 MeV). Pair part T2: D 0.5895, ⁴He 2.7138, ratio 4.60. ⁴He also has a cell part T_cell = 3.7556 (faces, tetrahedra), so the strong total is 6.4694, a ratio of 10.97 to the deuteron. So production already supplies the missing factor through non-pair cell terms, consistent with items 1, 3 and 4 above. Deriving those cell weights is tracked by qou-6ldx (conj:three-strand-port-cap) and docs/audits/2026-12-13-g4-production-binding-identification-vs-choice.md; not duplicated here.
