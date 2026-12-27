@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mr15",
+  "dcterms:title": "McSpirit–Rolen, Theorem 1.5: modular obstructions are Borel–Laplace sums (six types)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T09:35:00Z",
+  "dcterms:modified": "2026-12-27T09:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mr15--mcspirit-rolen-theorem-1-5.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited quantum-group results in Lean\" (lane R5-N1). Claim id\n`arxiv-2505.00799v2#theorem:1.5`, cited by `mass-habiro-plancherel/c1-ggm-bar-parity-faces.md`.\nBuilds on the saved proof of Corollary 1.6 (qou-ub28, branch claude/cited-results-mcspirit-rolen-1-6-bc, not merged).\n\n## Done when\n\n- [ ] Types 1, 2 (cusp forms): zero asymptotic series, zero obstruction\n- [ ] Type 3 (Eichler integral, integral weight): the obstruction is a polynomial, the Borel–Laplace sum of a finite series\n- [ ] Type 4 (Eichler integral, half-integral weight): obstruction = Borel–Laplace sum, continued to C_γ\n- [ ] Type 5 (Maass waveforms, s = 1/2): empty class\n- [ ] Type 6 (E_{1/2}): obstruction = Borel–Laplace sum plus the singular part\n- [ ] No sorry, standard axioms only, ratchets clean, merged"
+}

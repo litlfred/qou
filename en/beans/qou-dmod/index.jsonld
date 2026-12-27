@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dmod",
+  "dcterms:title": "Modules over the type D algebra at every level, and which are local",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T09:58:00Z",
+  "dcterms:modified": "2026-12-27T09:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dmod--modules-over-the-type-d-algebra.md"
+  },
+  "dcterms:description": "`prop:su2-level-four-local-modules` takes as input, from Kirillov and Ostrik, the list of local modules of L_0 + L_4 at level 4, and from Fuchs, Schellekens and Schweigert the resolved S-matrix. The lists for E_6 and E_8 are already proved (`prop:exceptional-algebras-local-modules`). Prove the list for type D at every level k with 4 | k, over every commutative ring with the hypotheses of the modular category: one module for every vertex of D_{k/2+2}; the local ones are V_j + V_{k-j} for even j < k/2 and the two modules on V_{k/2}. Then derive the resolved S-matrix from the modular relation.\n\n## Done when\n\n- Lean without `sorry`; page changed.\n- An agent other than the author reads the statement and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}
