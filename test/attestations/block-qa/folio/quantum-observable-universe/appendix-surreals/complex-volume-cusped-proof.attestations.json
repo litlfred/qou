@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped-proof",
+    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fd3f560c99e4",
+          "ts": "a4db589efba8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
+        "evidence": "Read against Lean. Statement: exists_rogers_eq_complexVolume (free action, fundamental domain of finite volume, no compact set meets every orbit, any value x of IsChernSimons). Proof steps 1 to 5 agree with Kleinian.exists_integral_cycle, exists_sum_sub_mem_rel, CuspSystem.exists_developed, CuspSystem.exists_degree, sum_wint_of_degree, DevelopedGluing.exists_extendedClass. Axioms: propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

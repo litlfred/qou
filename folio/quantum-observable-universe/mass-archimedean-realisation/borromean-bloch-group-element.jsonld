@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/prop-vol-through-tau",
     "papers/quantum-observable-universe/blocks/rem-vol-as-motivic-period",
     "papers/quantum-observable-universe/blocks/def-binding-scale-catalan",
-    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit"
+    "papers/quantum-observable-universe/blocks/thm-dilogarithm-archimedean-limit",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-cusped"
   ],
   "cites": [
     "references/neumann2004",

@@ -15,7 +15,7 @@ export default conjecture({
   uses: [
     "conj:gb-depth-period-correspondence",
     "def:brings-coordinate-ring",
-    "thm:complex-volume-rogers",
+    "thm:complex-volume-cusped",
   ],
   cites: [
     "thurston1978",
@@ -23,7 +23,6 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "kashaev1997",
-    "neumann2004",
   ],
   tags: [
     "depth-2",

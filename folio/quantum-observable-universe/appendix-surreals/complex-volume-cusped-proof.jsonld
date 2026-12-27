@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-complex-volume-cusped",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:complex-volume-cusped",
+  "kind": "proof",
+  "title": "Proof: the complex volume of every hyperbolic manifold with cusps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-cusped",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers",
+    "papers/quantum-observable-universe/blocks/prf-complex-volume-rogers"
+  ],
+  "text": "complex-volume-cusped-proof.md",
+  "provenance": "authored"
+}

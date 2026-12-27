@@ -35,6 +35,20 @@
         },
         "reviewed_tree": "70a5b558c6f1a8e2ef5629c547fca49dfebabf9d",
         "evidence": "Only a link to the definition of the invariant and to the existence theorem was added (Surgery.exists_isChernSimons covers all manifolds of the theorem); the three items still match complexVolume_eq_rogers."
+      },
+      {
+        "field_hash": {
+          "md": "b7138fbca16e",
+          "ts": "b265a2d10693"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
+        "evidence": "Only the status note changed. Statement and Lean statement are unchanged."
       }
     ]
   }

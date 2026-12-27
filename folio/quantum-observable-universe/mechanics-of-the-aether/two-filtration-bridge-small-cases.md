@@ -26,7 +26,7 @@ The figure-8 knot $4_1$ is amphichiral, and $\mathrm{CS}(4_1) = 0 \pmod{\pi^2 \m
 
 **Chiral pair $(3) + (1, 1, 1)$, $n = 3$ (trefoil row)**
 
-Trefoil $T(2, 3) = 3_1$ is chiral. Its volume is 0 and $\mathrm{CS}(3_1) = -\pi^2/6$. That value has depth 2, not 3: it is a rational multiple of $\pi^2 = -(i\pi)^2$, a product of two depth-1 periods. The same holds for hyperbolic knots, where the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}. The trefoil therefore gives no evidence for the predicted value $d_{\mathrm{II}} = 3$ on a chiral pair.
+Trefoil $T(2, 3) = 3_1$ is chiral. Its volume is 0 and $\mathrm{CS}(3_1) = -\pi^2/6$. That value has depth 2, not 3: it is a rational multiple of $\pi^2 = -(i\pi)^2$, a product of two depth-1 periods. The same holds for hyperbolic knots, where the complexified volume $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-cusped). The trefoil therefore gives no evidence for the predicted value $d_{\mathrm{II}} = 3$ on a chiral pair.
 
 **Self-conjugate $\lambda = (2, 1)$, $n = 3$**
 

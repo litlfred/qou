@@ -8,9 +8,9 @@ export default remark({
   lean: { ref: "qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization", validation: "stub" },
   uses: [
     "rem:transcendental-accounting",
-    "thm:complex-volume-rogers",
+    "thm:complex-volume-cusped",
   ],
-  cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations", "neumann2004"],
+  cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations"],
   tags: [
     "tier:S",
     "depth-3",
