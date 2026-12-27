@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-27T15:50:00Z
 parent: qou-trd0
 ---
 
@@ -155,3 +155,6 @@ PR #16039 (batch 8) and PR #16043 (batch 9, baseline 81 -> 69) merged 2026-12-21
 
 ## 2026-12-27 14:45Z re-claimed (thread "Drain stability epic, second sibling", epic qou-trd0 owner)
 Quiet since 12-26 01:15Z. Re-measured on main 801f7d798f: `--ratchet` 46 PROV_MISSING, 49 baselined, 0 NEW, 3 drained (green). Re-running the 21 producers whose script is unambiguous, 150 s cap, payload compared with provenance and timing keys masked. Only producers whose payload is unchanged get committed.
+
+## 2026-12-27 15:50Z PR #20787 (thread "Drain stability epic, second sibling")
+Four probes now stamp provenance with byte-identical payloads: photon_symmetry, tangent_followups, formal_bridge_a_three_strand_conj, markov/hecke_regular_nf_table (its _HERE_W line sat inside the Lean template string and emit_witness was never called; fixed, `--witness`). 46 -> 42, baseline shrunk by the 7 drained. Next: re-run the producers that failed only for want of python-flint.
