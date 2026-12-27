@@ -2,7 +2,7 @@
 # qou-fu12
 $schema: bean/1.0.0
 title: 'Fulman math/0305423 Theorem 1.2: Berry-Esseen bound for Kerov central limit theorem under Plancherel measure'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -24,12 +24,14 @@ character ratio. No scored value uses the theorem.
 
 ## Done when
 
-- [ ] First, second and averaged fourth moments of the transition measure
-- [ ] Bound for the characteristic function
-- [ ] The theorem with the cited constant, for the character of the Specht module
-- [ ] No sorry, standard axioms only, ratchets clean, merged
+- [x] First, second and averaged fourth moments of the transition measure
+- [x] Bound for the characteristic function
+- [x] The theorem with the cited constant, for the character of the Specht module
+- [x] No sorry, standard axioms only, ratchets clean, merged
 
 2026-12-26: proved (`fulman_theorem_1_2`, `kerov_clt_rate`), rebased onto main 5eab06f5c2, repository checks running. The pull
 request needs a new owner answer, because the window for proof-only pull requests ended on 2026-12-24 at 15:59 UTC.
 
 2026-12-26: PR #20235 open on main f29045c232, all checks clean, labelled ready-to-merge (owner card 22:12Z, 'Open this one only').
+
+2026-12-27: closed. PR https://github.com/litlfred/qou/pull/20235 is merged on main; the cited-result audit listed the claim as proved at its head 68d989a960.
