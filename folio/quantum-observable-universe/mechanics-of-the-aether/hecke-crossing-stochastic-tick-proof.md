@@ -9,4 +9,4 @@ and both triple products are computed directly. With two particles use the site 
 
 *(c)* $T_3$ fixes the states $(a,a)$, and on each pair $\{(a,b),(b,a)\}$ with $a > b$ it is the matrix $T$, so (a) applies. On such a pair $PT_3P$ is $T$ with the two states exchanged, and $T + PTP$ has diagonal entries $1 - q^{-2}$ and off-diagonal entries $1 + q^{-2}$. On $(a,a)$ both sides are $2$. For the threshold maps: if both states lie on the same side of $s$, exchanging them does nothing after the map, and the weights of moving and staying add to $1$. If they lie on different sides, the larger one is the particle.
 
-*(d)* $\dfrac{q^2-1}{2(q^2+1)} - \dfrac{q-1}{2q} = \dfrac{(q-1)\bigl(q(q+1) - (q^2+1)\bigr)}{2q(q^2+1)} = \dfrac{(q-1)^2}{2q(q^2+1)}$. $\square$
+*(d)* $\dfrac{q^2-1}{2(q^2+1)} - \dfrac{q-1}{2q} = \dfrac{(q-1)\bigl(q(q+1) - (q^2+1)\bigr)}{2q(q^2+1)} = \dfrac{(q-1)^2}{2q(q^2+1)}$. A unit times $(q-1)^2$ is $0$ only if $(q-1)^2$ is, and in an ordered field $2$ and $q^2+1$ are positive, hence units. $\square$
