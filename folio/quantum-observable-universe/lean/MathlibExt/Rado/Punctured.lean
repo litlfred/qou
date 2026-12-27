@@ -104,4 +104,16 @@ theorem FiniteTriangulation.punctured_subset_realization {X : Type*} [Topologica
     punctured t ⊆ realization T.faces :=
   fun _ hx => Set.mem_biUnion ht hx.1
 
+/-- A cell `s` of a face `t` (here an edge) lies, minus its corners, in the realization. -/
+theorem FiniteTriangulation.punctured_subset_realization_of_subset {X : Type*}
+    [TopologicalSpace X] (T : FiniteTriangulation X) {s t : Finset T.V} (ht : t ∈ T.faces)
+    (hst : s ⊆ t) : punctured s ⊆ realization T.faces :=
+  fun _ hx => Set.mem_biUnion ht (convexHull_mono (Set.image_mono (by exact_mod_cast hst)) hx.1)
+
+/-- Every edge lies in a triangle. -/
+theorem FiniteTriangulation.exists_face_of_mem_edges {X : Type*} [TopologicalSpace X]
+    (T : FiniteTriangulation X) {e : Finset T.V} (he : e ∈ T.edges) : ∃ t ∈ T.faces, e ⊆ t := by
+  obtain ⟨t, ht, he⟩ := Finset.mem_biUnion.1 he
+  exact ⟨t, ht, (Finset.mem_powersetCard.1 he).1⟩
+
 end MathlibExt.Rado
