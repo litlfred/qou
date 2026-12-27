@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
         "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
+      },
+      {
+        "field_hash": {
+          "md": "552591240651",
+          "ts": "ce0c51aa278f",
+          "lean": "f2e6cee02153",
+          "lean_statement": "1e317125446d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c59c3e5ef138fa218168f5d6537f280426f40bcb",
+        "evidence": "The page names the order hypothesis that the Lean theorem assumes as IsStrictOrderedRing"
       }
     ]
   }
