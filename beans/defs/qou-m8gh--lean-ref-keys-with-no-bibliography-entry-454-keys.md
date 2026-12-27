@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:10:00Z
+updated_at: 2026-12-27T18:55:00Z
 parent: qou-1qhv
 ---
 
@@ -27,3 +27,7 @@ Registered zimanyi-moszkowski1990, ziegler1990, zhukov1993, zagier2007, youngblo
 ## 2026-12-27T19:10Z — batch t-z/2 on PR #20804 (159fe43f26)
 
 16 new entries and 3 Lean keys retargeted to existing entries (wang2021-ame2020 -> ame2020tables, turaevviro1992 -> turaev-viro1992, thurston1979 -> thurston1978). Left in t-z: vanisacker1992 (Phys. Rev. C 45 R13; title not yet verified), villars1947, wall1948, walsh1975, waterhouse1979, wesszumino1990/1991 (two keys, one work?), wigner1957, wilf-zeilberger-1992, theberge-thomas1983, thomas-theberge-miller1981, tilley2002.
+
+## 2026-12-27 batch 3 (thread "Drain stability epic, fourth sibling", PR #20804 @ b5961b491f)
+Added wilf-zeilberger-1992, theberge-thomas1983, thomas-theberge-miller1981, tilley2002, walsh1975, wall1948, waterhouse1979, vanisacker1992. wesszumino1990/1991 retargeted to the existing wess-zumino1991 (comment-only). Dangling 425 -> 415.
+t-z range is done except: 7 keys registered by PR #20913 (ward1950, weinberg-treiman1959, weinberg1979, whitney1937, wigner1934, witten1982, yukawa1935); villars1947 (Lean cites Helv. Phys. Acta 20 (1947) 476; only Phys. Rev. 72 (1947) 256, DOI 10.1103/PhysRev.72.256.2, was verified, so it is a different paper; not registered); wigner1957 (Welch Foundation proceedings 1957; source page on netlib, unreachable here). Range claim released for those two.
