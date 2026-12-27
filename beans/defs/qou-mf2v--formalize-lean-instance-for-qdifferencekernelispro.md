@@ -40,3 +40,6 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-27 claimed by "Drain the exposition backlog lane"
 Looks refutable as stated. prop:prolonged-periods-fixed-depth gives the prolonged periods φ(M^n v_0) a recurrence with constant coefficients. The binding carrier [m+2]_q b_{m+2} = b_{m+1} + b_m has b_{m+1}/b_m → 0 for q > 1, and no nowhere-zero sequence with that property satisfies such a recurrence. Checking prior work, then Lean.
+
+## 2026-12-27: refuted, owner card pending
+The class cannot get a contentful instance. The binding terms (normalised, unnormalised, and I(n)/n at q = 1) satisfy no constant-coefficient recurrence, so they are not periods φ(M^n v_0) of a finite-rank operator; without finite rank every sequence is of that form. Lean: QOU/MassTheory/Backing/BindingRecurrenceNotConstant.lean and ProlongedPeriodsFixedDepth.binding_terms_not_periods, standard axioms. Branch claude/binding-not-prolonged-periods. After the tap: retire qdifference-kernel-prolongation-symbol. Its proved side remarks (parity of the scalar kernel, shift operators on the ramified chart, only the identity dilation lifts to Bring's surface) keep their Lean in QOU/MassTheory and BraidKnotOctonion; giving them their own blocks is a possible follow-up.
