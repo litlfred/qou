@@ -27,7 +27,8 @@ variable (X : CompactRiemannSurface) (hX : IsCurve X bringEqs)
 include hX
 
 /-- **The orbits of the theta characteristics on the Riemann surface of Bring's curve.** Let `X` be a Riemann surface of Bring's curve and `K` a
-canonical divisor. The group of biholomorphic maps has order 120. There are fourteen divisors `R i` with the following properties.
+canonical divisor. (`IsCanonical` states the Riemann-Roch equation, which determines the class; `bring_unique_theta` shows that one exists.)
+The group of biholomorphic maps has order 120. There are fourteen divisors `R i` with the following properties.
 
 * A divisor `D` has `2 D ~ K` exactly when `D ~ φ (R i)` for some `i` and some biholomorphic map `φ`.
 * The classes of the divisors `R i` are in different orbits.
