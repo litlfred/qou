@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:35:45Z
+updated_at: 2026-12-27T23:48:00Z
 parent: qou-5vkl
 ---
 
@@ -141,3 +141,6 @@ Slice 4 is on the converse of link_val (a disc pushed off the boundary).
 
 ## 2026-12-27 23:45Z: converse landed modulo a push-off
 InteriorLinkRestrict.lean (link_restrict) and InteriorLinkPushOff.lean (link_iff_of_pushOff, hypothesis: a C1 injective push-off into the interior fixing one loop, identity near the other). Items 2 and 3 now rest on ONE open geometric fact: a collar push into the interior (Brown 1962 plus a cut-off near the loops). OPEN.
+
+## 2026-12-27 23:50Z: item 3 closed for half-space models
+HalfSpacePush, HalfSpacePushBump, PushOnCompose, ChartPush, ChartCover (slice-4 drafts). link_interiorOpens_iff_of_halfSpace: linking in the interior iff in M, hypothesis only range I = {x2 >= 0}. Still open: item 2's InwardDeformation hypothesis D (a homotopy, not just a push on compacts); item 1 (compactness, 23 files); assembly.
