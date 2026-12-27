@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/rem-mass-from-generators",
     "papers/quantum-observable-universe/blocks/rem-knot-formula-table"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
+  "interprets": "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
   "tags": [
     "mass",
     "prediction",

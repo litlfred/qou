@@ -160,6 +160,8 @@ export default chapter({
         "coleman-glashow-second-order-discriminators",
         "coleman-glashow-second-order-discriminators-proof",
         "hecke-hook-idempotent-photon-pair",
+        "hook-block-of-three-strands",
+        "hook-block-of-three-strands-proof",
         "baryon-decuplet-pointer",
       ],
     }),
