@@ -9,6 +9,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.RingTheory.Real.Irrational
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.SummableInvSuccSq
 
 /-!
 # Hyperbolic Volume Transcendence: Conjectures and Propositions
@@ -73,12 +74,12 @@ remains on the Catalan side). -/
     Functions", North-Holland, eq. 1.7.8.
 
     Not yet in Mathlib (verified via `lean_loogle`, `lean_leansearch`
-    queries on 2026-05-25); introduced here as a noncomputable def
-    pending upstream contribution. -/
+    queries on 2026-05-25). A definitional alias of the one series
+    definition `QOU.Transcendental.Volumes.catalanConstant`. -/
 -- Ref: [lewin1981] Lewin, "Polylogarithms and Associated Functions",
 --        North-Holland (1981), §1.7.8.
 noncomputable def catalan_G : ℝ :=
-  ∑' (k : ℕ), ((-1 : ℝ) ^ k) / ((2 * k + 1 : ℝ) ^ 2)
+  QOU.Transcendental.Volumes.catalanConstant
 
 set_option maxHeartbeats 4000000 in
 /-- Numerical bounds on Catalan's constant: `0.915 < G < 0.916`.
@@ -116,7 +117,7 @@ theorem catalan_G_numerical_bounds :
     all_goals first | positivity | nlinarith [hk]
   have hfl := hfs.tendsto_alternating_series_tsum
   have hGeq : (∑' k : ℕ, (-1 : ℝ) ^ k * f k) = catalan_G := by
-    unfold catalan_G
+    unfold catalan_G QOU.Transcendental.Volumes.catalanConstant
     congr 1
   rw [hGeq] at hfl
   have hf_anti : Antitone f := by

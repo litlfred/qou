@@ -8114,6 +8114,7 @@ import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.U
 import QOU.Transcendental.MassTheory.BringTwoAdicVanishingPeriods
 import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
+import QOU.Transcendental.MassTheory.CatalanConstantFold
 import QOU.Transcendental.MassTheory.CatalanConstantPos
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
