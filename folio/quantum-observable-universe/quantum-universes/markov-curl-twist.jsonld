@@ -14,14 +14,10 @@
   "kind": "remark",
   "title": "The curl is the twist in a ribbon category",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities"
+    "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
+    "papers/quantum-observable-universe/blocks/thm-curl-is-twist"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-markov-moves-trace-identities",
-  "cites": [
-    "references/turaev1994",
-    "references/kassel1995",
-    "references/egno2015"
-  ],
   "tags": [
     "category-theory",
     "braid",

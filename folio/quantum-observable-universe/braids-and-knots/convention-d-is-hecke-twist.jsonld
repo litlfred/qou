@@ -16,11 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
     "papers/quantum-observable-universe/blocks/thm-vacuum-ring-sqrt-q",
-    "papers/quantum-observable-universe/blocks/prop-temperley-lieb-sum-open-xxz-chain"
+    "papers/quantum-observable-universe/blocks/prop-temperley-lieb-sum-open-xxz-chain",
+    "papers/quantum-observable-universe/blocks/thm-curl-is-twist"
   ],
   "cites": [
-    "references/turaev1994",
-    "references/kassel1995",
     "references/jones1985",
     "references/goodman-delaharpe-jones1989"
   ],
