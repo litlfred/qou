@@ -528,3 +528,5 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
 2026-12-27 (third sibling): six value-moving probe witnesses refreshed under recorded libs, PR litlfred/qou#20957 (issue #20956). Verdict change: h1-exponent-location predicted slopes turn negative, assertion 7 (H1 forbidden) now fails; owner call whether to rewrite its conclusion. Next: precision fixes for frobenius_repose, shell_sign_test, binding_color_vs_charge.
 
 2026-12-27: precision PR litlfred/qou#20959 (issue #20958) fixes binding_color_vs_charge (parent + perknot) to canonical dps; values agree on shared prefix. Open: frobenius_repose (needs mpf NF route) and shell_sign_test (float64 grid-solver chain in shell_coulomb_attribution) need rewrites. Raw-float64 ratchet reports 7 NEW dirty witnesses on main: bond_motion_share x6, pair_word_two_nucleon_states.
+
+2026-12-27: frobenius_repose blocked on infra: solve_frobenius_dual_lp is float64-only, no mpf LP solver in corpus (G, t, NF have exact routes). Recorded on issue #20958.
