@@ -29,6 +29,5 @@
   ],
   "leanRef": "qou:QOU.AlgebraicSubstrate.QFromEpsilon",
   "text": "q-from-epsilon.md",
-  "leanSource": "q-from-epsilon.lean",
   "provenance": "authored"
 }

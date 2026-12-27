@@ -55520,6 +55520,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1811.02065v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/suarez-alvarez-vivas2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Automorphisms and isomorphisms of quantum generalized Weyl algebras",
+      "dcterms:creator": [
+        "Suárez-Alvarez, Mariano",
+        "Vivas, Quimey"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "424",
+      "bibo:pages": "540-552",
+      "bibo:doi": "10.1016/j.jalgebra.2014.08.045",
+      "dcterms:identifier": "https://arxiv.org/abs/1206.4417"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/habbestad-neshveyev2021-subproduct",
       "@type": [
         "fabio:Work",

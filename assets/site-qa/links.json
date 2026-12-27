@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 107884,
+ "pages": 107912,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -8662,6 +8662,6 @@
   }
  ],
  "content": [],
- "diagrams": 174,
+ "diagrams": 184,
  "inDiagrams": []
 }

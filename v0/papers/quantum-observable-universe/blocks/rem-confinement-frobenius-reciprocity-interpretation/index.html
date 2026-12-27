@@ -86,8 +86,8 @@ addEventListener("DOMContentLoaded", () => {
 <li><strong>Corollary (g_A as an instance).</strong> The axial coupling <code class="language-math math-inline">g_A = \langle \sigma_A\rangle_{\mathfrak{p}} / \langle \sigma_V\rangle_{\mathfrak{p}}</code> of the proton bound state is the ratio of two instances of the master formula at the LP-active set <code class="language-math math-inline">A^*(\mathcal{B}_3)</code>.</li>
 <li><strong>Corollary (raw conjugation traces are zero-information).</strong> The pattern <code class="language-math math-inline">\mathrm{tr}_M(\beta \cdot X \cdot \beta^{-1})</code> is cyclically equal to <code class="language-math math-inline">\mathrm{tr}_M(X)</code> and independent of <code class="language-math math-inline">\beta</code>. The conjugation pattern must be replaced with the master formula.</li>
 </ul>
-<p><strong>Evaluation Protocol</strong></p>
-<p>The rigorous evaluation of the master formula requires:</p>
+<p><strong>Evaluation</strong></p>
+<p>Evaluating the master formula takes four steps:</p>
 <ol>
 <li><strong><code class="language-math math-inline">G</code>, <code class="language-math math-inline">G^{-1}</code></strong>: Evaluate the Frobenius Gram matrix and its inverse on the NF basis, restricted to the surviving two-row blocks (at <code class="language-math math-inline">z = q^3/(q^2+1)</code>, <code class="language-math math-inline">G</code> is singular on all of <code class="language-math math-inline">H_n</code> with <code class="language-math math-inline">\det G = 0</code>, so the inverse exists only on <code class="language-math math-inline">H_n/\mathrm{rad} \cong \mathrm{TL}_n</code>).</li>
 <li><strong>Active set and shadow prices</strong>: Solve the operator-selection linear program to obtain <code class="language-math math-inline">A^*</code> and <code class="language-math math-inline">u_i^* = y_i^*</code>.</li>

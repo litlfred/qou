@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-vva9",
   "dcterms:title": "Remark-interpreting queue (P5.CITE)",
   "schema:additionalType": "feature",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-10-04T15:23:25Z",
-  "dcterms:modified": "2026-10-04T15:23:25Z",
+  "dcterms:modified": "2026-12-27T14:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-1qhv/",
     "dcterms:identifier": "qou-1qhv",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vva9--remark-interpreting-queue-p5cite.md"
   },
-  "dcterms:description": "Groups the machine-generated 'Remark-interpreting queue' beans for P5.CITE (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item."
+  "dcterms:description": "Groups the machine-generated 'Remark-interpreting queue' beans for P5.CITE (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n\n## 2026-12-27T14:45:00Z — thread \"Drain stability epic, fourth sibling\"\n\nCompleted: group bean, all 40 children are completed (counted on the mount). The 12-23 comment on issue 8814 said the same."
 }

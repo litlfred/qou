@@ -67970,6 +67970,34 @@
     "URL": "https://doi.org/10.1007/BF02614622"
   },
   {
+    "id": "suarez-alvarez-vivas2015",
+    "type": "article-journal",
+    "title": "Automorphisms and isomorphisms of quantum generalized Weyl algebras",
+    "author": [
+      {
+        "family": "Suárez-Alvarez",
+        "given": "Mariano"
+      },
+      {
+        "family": "Vivas",
+        "given": "Quimey"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebra",
+    "volume": "424",
+    "page": "540-552",
+    "DOI": "10.1016/j.jalgebra.2014.08.045",
+    "URL": "https://arxiv.org/abs/1206.4417",
+    "note": "arXiv:1206.4417"
+  },
+  {
     "id": "sugic2021",
     "type": "article-journal",
     "title": "Particle-like topologies in light",

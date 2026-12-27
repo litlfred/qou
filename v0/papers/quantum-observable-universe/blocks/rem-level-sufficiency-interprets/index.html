@@ -110,7 +110,7 @@ addEventListener("DOMContentLoaded", () => {
 <em>Every computational pipeline executes the following steps:</em></p>
 <ol>
 <li><em>Identify the confined particle <code class="language-math math-inline">P</code> at its natural level <code class="language-math math-inline">\ell</code>.</em></li>
-<li><em>Read <code class="language-math math-inline">k_{\max}(P, q, n_0)</code> from the witness data.</em></li>
+<li><em>Read <code class="language-math math-inline">k_{\max}(P, q, n_0)</code> from the computed partition truncation.</em></li>
 <li><em>If <code class="language-math math-inline">k_{\max}(P, q, n_0) \le n_0</code>, compute <code class="language-math math-inline">\mathrm{tr}_M</code> at the coarse level and halt.</em></li>
 <li><em>If <code class="language-math math-inline">k_{\max}(P, q, n_0) > n_0</code>, apply the unfolding morphism <code class="language-math math-inline">\uparrow_\ell</code> and repeat at <code class="language-math math-inline">\ell - 1</code>.</em></li>
 </ol>
@@ -121,7 +121,7 @@ addEventListener("DOMContentLoaded", () => {
 </ul>
 <p><em>Non-magic atoms and molecules without SDP cross-channel demand evaluate at their natural coarse level. This is the minimal exact representation.</em></p>
 <p><strong>Dressing preserves computational minimality.</strong>
-<em>Under the dressing morphism <code class="language-math math-inline">\mathrm{dress}_S: P_{\mathrm{bare}} \to P_{\mathrm{dressed}}</code>, the witnessed truncation updates to</em></p>
+<em>Under the dressing morphism <code class="language-math math-inline">\mathrm{dress}_S: P_{\mathrm{bare}} \to P_{\mathrm{dressed}}</code>, the partition truncation updates to</em></p>
 <pre><code class="language-math math-display">  k_{\max}(P_{\mathrm{dressed}}, q)
   \;=\;
   \max\bigl(k_{\max}(P_{\mathrm{bare}}, q),\;

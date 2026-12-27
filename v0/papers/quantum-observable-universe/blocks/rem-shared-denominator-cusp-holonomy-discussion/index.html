@@ -80,7 +80,7 @@ data supplied to it.</p>
 matched shape has <code class="language-math math-inline">\mathrm{Im}\, z_k > 0</code>, so <code class="language-math math-inline">z_k</code> is not real and in
 particular is not the bare algebraic seed <code class="language-math math-inline">q_0^{-k}</code>. The SnapPy evaluation
 below reaches the same conclusion numerically.</p>
-<p><strong>Empirical scope of the seeding pipeline</strong></p>
+<p><strong>Empirical scope of the seeding procedure</strong></p>
 <p>Two numerical evaluations bracket the conjecture's strong form:</p>
 <ul>
 <li>
@@ -113,11 +113,11 @@ exclusion needs the distances above.</p>
 because the requirement <code class="language-math math-inline">\mathrm{Im}\, z_k > 0</code> excludes every real shape and the seeds <code class="language-math math-inline">q_0^{-k}</code> are
 real. So the identity fails for a reason internal to the conjecture.</p>
 <p><strong>The stronger statement is that the shapes do not separate the
-indices at all.</strong> An ideal tetrahedron carries three shape parameters —
+indices at all.</strong> An ideal tetrahedron carries three shape parameters, related by
 the relabelling orbit <code class="language-math math-inline">z \mapsto 1/(1-z) \mapsto 1 - 1/z</code>, which
 leaves the
-tetrahedron unchanged — so two distinct recorded values may be one
-tetrahedron. Reading the committed witness through that orbit:</p>
+tetrahedron unchanged. So two distinct recorded values may be one
+tetrahedron. Reading the recorded shape parameters through that orbit:</p>
 <table>
 <thead>
 <tr>
@@ -156,7 +156,7 @@ since <code class="language-math math-inline">q_0 \neq 1</code>. So on each of t
 <em>seed value</em> <code class="language-math math-inline">\mapsto</code> <em>shape</em> is <strong>constant up to isometry</strong>, and a
 constant map cannot recover <code class="language-math math-inline">k</code>.</p>
 <p>This excludes every candidate function of the seed value — injective or
-not — on the three triangulations the corpus probes. It is a counting
+not — on the three triangulations above. It is a counting
 argument, and its invariant is the pigeonhole principle on a finite set;
 it does <strong>not</strong> exclude the conjecture.</p>
 <p><strong>The conjecture does not assert the shape.</strong> Its displayed
@@ -164,10 +164,10 @@ right-hand side is the pair of holonomies
 <code class="language-math math-inline">\mathrm{Hol}_{\mu_k}, \mathrm{Hol}_{\lambda_k}</code>, each a product of
 shape parameters along a meridian or longitude path. A holonomy is
 path-dependent, hence index-dependent even where the shapes are all
-equal — exactly the property the shapes lack. The quantity that tests
+equal. That is exactly the property the shapes lack. The quantity that tests
 the conjecture is therefore the gluing residual
 <code class="language-math math-inline">\lvert \mathrm{Hol}_{\mu_k} - 1 \rvert</code> evaluated at the algebraic
-seeds, which neither witness computes.</p>
+seeds, which neither evaluation computes.</p>
 <p><strong>Two indexings remain in tension and the resolution is open.</strong> The left
 side has <code class="language-math math-inline">n</code> roots with <code class="language-math math-inline">n</code> the partial-product order; the right side is
 indexed by cusps, and the two counts differ on every manifold probed

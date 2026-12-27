@@ -176,30 +176,30 @@ the corresponding shape parameter.</p>
 <a href="../../../../../en/quantum-observable-universe/#conj:algebraic-geometric-dilog-equivalence">algebraic-geometric equivalence</a>'s
 pole-to-cusp bijection, the algebraic root <code class="language-math math-inline">x = q_0^{-k}</code> matches
 cusp <code class="language-math math-inline">k</code>, and Step 2 identifies the singularity of the algebraic
-<code class="language-math math-inline">\Phi_n</code> with the singularity of <code class="language-math math-inline">\mathrm{Li}_2</code> at <code class="language-math math-inline">z_k</code> — which
-by Step 3 is the cusp-completeness condition. <code class="language-math math-inline">\square</code></p>
+<code class="language-math math-inline">\Phi_n</code> with the singularity of <code class="language-math math-inline">\mathrm{Li}_2</code> at <code class="language-math math-inline">z_k</code>. By
+Step 3 this is the cusp-completeness condition. <code class="language-math math-inline">\square</code></p>
 </li>
 </ol>
 <p><strong>Implication for the Newton–Raphson solver</strong></p>
 <p>The conjecture has a <strong>direct computational consequence</strong>: the zeros
 <code class="language-math math-inline">\{q_0^{-k}\}</code> of the algebraic denominator are the <strong>exact initial
 seed values</strong> for the Newton–Raphson solver of the Thurston gluing
-equations on the active JSJ piece. The pipeline is:</p>
+equations on the active JSJ piece. The procedure is:</p>
 <ol>
 <li>The algebraic engine computes <code class="language-math math-inline">\Phi_n(x; q_0)</code> as a rational
 function.</li>
 <li>Extract the <code class="language-math math-inline">n</code> roots of its denominator <code class="language-math math-inline">(x; q_0)_n</code>:
 <code class="language-math math-inline">\{q_0^{-k} : k = 0, \dots, n-1\}</code>.</li>
-<li>Pass the roots across the WASM boundary to the SnapPy kernel.</li>
+<li>Pass the roots to SnapPy.</li>
 <li>Use the roots not as a universal constant but as the <strong>initial
 guesses</strong> for the Newton–Raphson solver.</li>
 </ol>
 <p>By Steps 1–4 of the proof sketch above, the algebraic seeds sit
 <strong>near</strong> the cusp-completeness solution of the Thurston gluing
-equations — only the gluing residuals from the active transient
+equations; only the gluing residuals from the active transient
 crossings differ from zero. The solver converges in <code class="language-math math-inline">O(1)</code> Newton
 steps per cusp (empirically <code class="language-math math-inline">\approx 10</code> steps to machine precision
-across depths <code class="language-math math-inline">n = 1, \dots, 3</code>, see witness below), instead of the
+across depths <code class="language-math math-inline">n = 1, \dots, 3</code>, as reported below), instead of the
 <code class="language-math math-inline">O(\log\epsilon^{-1})</code> steps needed when starting from a generic
 universal <code class="language-math math-inline">z_q</code>. The Newton step also avoids local-minimum traps,
 because the algebraic poles are <strong>isolated</strong> in the cusp variety.</p>
@@ -208,9 +208,8 @@ from each algebraic seed (perturbed by <code class="language-math math-inline">0
 converges at depths <code class="language-math math-inline">n = 1, 2, 3</code> to a complex critical
 point with residual <code class="language-math math-inline">\lesssim 10^{-13}</code> in 9–11 iterations,
 empirically supporting the <code class="language-math math-inline">O(1)</code> claim.</p>
-<p><strong>Relation to existing PL/JSJ infrastructure</strong></p>
+<p><strong>Relation to the JSJ bridge</strong></p>
 <p>This conjecture is the <strong>shared-denominator</strong> statement that the
-existing
 (<a href="../../../../../en/quantum-observable-universe/#rem:phi-q-tower-jsj-bridge">Φ<code class="language-math math-inline">_q</code>-tower JSJ bridge</a>) already
 asserts implicitly: the JSJ piecewise sum
 <code class="language-math math-inline">\sum_S \mathrm{Vol}(K_S)</code> is computed from the algebraic

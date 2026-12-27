@@ -104,8 +104,8 @@ and <code class="language-math math-inline">m_e</code> fixes the MeV scale by fi
 content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.</p>
-<p>Against the <strong>binding energy</strong> <code class="language-math math-inline">B</code> — the extensive quantity the framework
-does predict — the residuals read:</p>
+<p>Against the <strong>binding energy</strong> <code class="language-math math-inline">B</code>, the extensive quantity the framework
+does predict, the residuals read:</p>
 <table>
 <thead>
 <tr>
@@ -162,18 +162,17 @@ does predict — the residuals read:</p>
 </tbody>
 </table>
 <p>So <code class="language-math math-inline">{}^6</code>Li, at <code class="language-math math-inline">|\Delta/M| = 0.039\%</code>, is <code class="language-math math-inline">6.85\%</code> of the binding it is
-meant to reproduce — a factor of <code class="language-math math-inline">176</code> between the two normalisations. A small
+meant to reproduce; the two normalisations differ by a factor of <code class="language-math math-inline">176</code>. A small
 <code class="language-math math-inline">|\Delta/M|</code> is a statement about the choice of denominator at least as much
 as about the accuracy of the formula.</p>
 <p><code class="language-math math-inline">{}^1</code>H is not an accuracy result at all. Hydrogen is a free
 nucleon: it has no binding energy, and Table 1 classifies it as such. Its
 agreement to <code class="language-math math-inline">10^{-6}\%</code> is the <code class="language-math math-inline">m_e</code> scale returning the value that was put
-in, the same round-trip for which the per-observable dashboard excludes
-<code class="language-math math-inline">m_p</code> from scoring.</p>
+in.</p>
 <p><strong>Q-value table</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:mass-formula-validation-table6-data">Table 6</a>.</p>
 <p><strong>Hecke-engine certificate validation</strong></p>
-<p>Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains <code class="language-math math-inline">\mathrm{net}(q_0)</code> and <code class="language-math math-inline">\mathrm{tr\_alt}(q_0)</code> of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.</p>
+<p>Exact Gröbner--Shirshov certificates are computed for 47 isotopes. Each certificate contains <code class="language-math math-inline">\mathrm{net}(q_0)</code> and <code class="language-math math-inline">\mathrm{tr\_alt}(q_0)</code> of the projected normal form. The fields encode combinatorial crossing structure, not direct mass.</p>
 <p><strong>Certificate fields and the <code class="language-math math-inline">6 \times 6</code> transfer matrix</strong></p>
 <p>The Pauli factor is not a certificate field. It is the ratio <code class="language-math math-inline">\chi_{(1^A)}/\chi_{(A)}</code> of the two one-dimensional characters, which factor over the crossings of the nucleus element, so <code class="language-math math-inline">F_\mathrm{Pauli} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}</code> without any normal form. The <code class="language-math math-inline">6 \times 6</code> transfer matrix of <code class="language-math math-inline">H_3(q)</code> carries all three irreps; only the standard block <code class="language-math math-inline">\chi_{(2,1)}</code> needs more than the per-crossing eigenvalues.</p>
 <p><strong>Nucleon NF structure and binding receptivity</strong></p>
