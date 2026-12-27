@@ -1,5 +1,5 @@
 import MathlibExt.KashaevJones.KashaevInvariant
-import QOU.BraidsAndKnots.LinkCarrierLibraryBridge
+import QOU.BraidsAndKnots.LinkCarrierMarkovBridge
 
 /-!
 # From braids to links: the coloured Jones polynomial and Kashaev's invariant
@@ -26,29 +26,10 @@ open _root_.MathlibExt.KashaevJones QOU.MathlibExt QOU.MathlibExt.Braid QOU.Link
 /-- A braid of the link carrier as a braid of the library. -/
 def lib (a : AnyBraid) : Σ n, BraidGroup n := ⟨a.1, libraryEquiv a.1 a.2⟩
 
-theorem libraryEquiv_stab (m : ℕ) (b : Braid m) :
-    libraryEquiv (m + 1) (stab m b) = MarkovMoveInvariance.incl m (libraryEquiv m b) := by
-  have h : (libraryEquiv (m + 1)).toMonoidHom.comp (stab m) =
-      (MarkovMoveInvariance.incl m).comp (libraryEquiv m).toMonoidHom := hom_ext fun i => by
-    change libraryEquiv (m + 1) (stab m (σ i)) = MarkovMoveInvariance.incl m (libraryEquiv m (σ i))
-    rw [stab_σ, libraryEquiv_σ, libraryEquiv_σ, MarkovMoveInvariance.incl_σ]
-  exact DFunLike.congr_fun h b
-
 /-- Markov equivalence in the carrier gives Markov equivalence in the library. -/
 theorem lib_markov {a b : AnyBraid} (h : MarkovEquiv a b) : MarkovMoveInvariance.MarkovEquiv (lib a) (lib b) := by
   induction h with
-  | rel a b h =>
-    refine .symm _ _ (.rel _ _ ?_)
-    cases h with
-    | conj m g b =>
-      have := MarkovMoveInvariance.MarkovStep.conj m (libraryEquiv m b) (libraryEquiv m g)
-      rwa [← map_inv, ← map_mul, ← map_mul] at this
-    | stabPos m b =>
-      have := MarkovMoveInvariance.MarkovStep.stab m (libraryEquiv m b)
-      rwa [← libraryEquiv_stab, ← libraryEquiv_σ, ← map_mul] at this
-    | stabNeg m b =>
-      have := MarkovMoveInvariance.MarkovStep.stabInv m (libraryEquiv m b)
-      rwa [← libraryEquiv_stab, ← libraryEquiv_σ, ← map_inv, ← map_mul] at this
+  | rel a b h => exact .symm _ _ (.rel _ _ ((markovStep_iff a b).1 h))
   | refl a => exact .refl _
   | symm a b _ ih => exact .symm _ _ ih
   | trans a b c _ _ h1 h2 => exact .trans _ _ _ h1 h2
