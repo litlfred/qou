@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d7bcf4f341f0",
+          "ts": "58371e499e73",
+          "lean": "d1c2ebb9dc9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14626",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T12:40:49.372Z",
+        "reviewed_sha": "dad10205282a97ac97663ea613d784beaa80b93b",
+        "evidence": "Checked against QOU/Nuclear/FCCMissingBondStiffness.lean and QOU/Transcendental/Nuclear/FCCMissingBondStiffness.lean; no sorry or axiom. Item 1: shadow_jet, shadow_b0/b1/b2, shadow_P2_content, shadow_P4_content, six_axis_linear/quadratic/P4, stiffness_closed_form; conventions agree (b = alpha/2, c = -4/5, e4 = 2e, so (39-70e)/64 = (39-35 e4)/64); circle moments 1, 1/2, 3/8 proved by circle_quartic_integral / realCircleMean. Item 2 (now narrowed to the Lebedev-26 average, for every e4): stiffness_axes, lebedev26_average, lebedev26_average_P4_free (the narrative e4-term check -840*240*36 + 840*384*9 + 5040*216*4 = 0 is the Lean one); spheroid e4 = 27/35 = 2 * 27/70 via spheroid_P4_content, spheroid_coefficient; isotropy at e4 = 39/35 is read off the closed form. Item 3: wulff_sphere_value 96, wulff_smooth_part 0, wulff_cusp 72/96/144; T^-1 g_d = g_d + (alpha/2n) M g_d and slopes 3/8, 1/4, 1/4 check. Cited premises (i)-(v), including the Wulff shape of a support function, the zonotope shadow formula [schneider2014] and the one-sided slope of |.|, are hypotheses in the statement, invoked as such in the proof, and listed as cited in the Lean docstring and the .ts note; none is claimed proved.",
+        "notes": "Independent review, head dad10205282a97ac97663ea613d784beaa80b93b. First pass at 0926765c found two unmarked premises (Wulff/zonotope facts; general degree-4 average claim); both fixed at this head."
+      },
+      {
+        "field_hash": {
+          "md": "5e1376502ce9",
+          "ts": "58371e499e73",
+          "lean": "d1c2ebb9dc9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "06f3cab2bd9a9aca50aaf47633ce7f493915c665",
+        "evidence": "Only assumed fact (ii) changed: the covariogram identity now has its exact remainder, the integral of S(t) over [0,|e|], instead of O(|e|^3/R). Its use is the same (relative error O(R^-2)). Items 1-3, the narrative proof and the Lean target stiffness_closed_form (item 1's closed form, with the other items in the companion theorems the author note lists) are unchanged and still agree. The identity itself is proved in volume_diff_translate_eq_lintegral_min and lintegral_min_eq_lintegral_layers, the ball value in volume_ball_diff_translate.",
+        "notes": "Compared by the authoring agent."
+      }
+    ]
+  }
+}
