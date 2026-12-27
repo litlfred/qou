@@ -6,4 +6,4 @@
 
 The quantum dilogarithm is built from the infinite product $(x; q)_\infty$. It is characterised by its shift equation and satisfies a pentagon relation for a pair with $UV = q\,VU$ \cite{faddeev_kashaev1994}. Item 1 is the finite form of the shift equation. Item 3 is elementary: it is the first power at which $UV = q\,VU$ enters the $q$-binomial theorem, and the commutator of the first factors $1 - U$ and $1 - V$. It is not a truncation of the pentagon relation, whose coefficients contain powers of $(1 - q)^{-1}$.
 
-No depth at which the product is cut gives [the trace of the full product](#prop:dilogarithm-truncation-fails).
+For real $q > 1$, $z \neq 0$ and $z < q$, [no truncation of the product $\prod_{j \geq 1}(1 - q^{-j}z)^{-1}$](#prop:dilogarithm-truncation-fails) gives the trace of the full product.
