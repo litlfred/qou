@@ -44,3 +44,5 @@ Main 8149dbf: volumeTowerDecomp_4_1/5_2/B3 are now `geometricDecomposition` (Φ_
 
 ## 2026-12-22 — claim released (lane B2)
 PR #17196 removes the made-up split; the conjecture itself needs Phi_n(K) defined from the Chern-Simons form (qou-s4xp). Research, not drained here.
+
+## 2026-12-27 — see qou-s4xp: both natural definitions of Phi_n are settled in Lean drafts (collapse at n >= 1; failure at n = 9 for the winding split). Owner card pending. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD

@@ -36,3 +36,8 @@ PR #17196 removes the made-up split; the conjecture itself needs Phi_n(K) define
 
 ## 2026-12-27 11:40Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results'.
+
+## 2026-12-27 — claimed, two definitions of Phi_n tested in Lean (thread "Prove Bloch group and Borel regulator results", https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD)
+1. Brane tower. A point of T^nG over S is a point of G over S[e1..en], ei^2 = 0. Phi_n := coefficient at e1...en of an evaluation natural in the coefficients. On the lift that all cofaces preserve (unique: TangentAlgebra.existsUnique_const) Phi_0 = the value and Phi_n = 0 for n >= 1 (`TangentTower.contribution_const`, compiled, not on main). By prop:tangent-torsor-lifting item 2 this tower has no obstruction classes, so faithfulness holds with nothing to detect.
+2. Winding of the dilogarithm. Vol(4_1) = sum 2 sin(n pi/3)/n^2, and the terms at 3 | n vanish; with the Kummer classes of Bring's surface (chi = -6, non-zero for n not dividing 6) faithfulness is false, first at n = 9 (`figureEight_windingSectors`, compiled, not on main).
+Neither classes are functions of K, so the conjecture links two unrelated sequences. Drafts: /mnt/project-files/bloch-group-drafts/s4xp/. Owner card on what to do with the two conjectures follows.
