@@ -60,3 +60,12 @@ Claimed by the thread "Prove Bloch group and Borel regulator results", assigned 
 https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
 Slices, one PR each: (a) alternating chains on lines and the vanishing of their homology; (b) N = 2, the kernel and
 image of the Bloch map; (c) surjectivity from GL_2; (d) the extension to GL_N and the theorem.
+
+## 2026-12-27, all four steps proved in Lean, not yet on main
+`SuslinTheorem.suslinEquiv R : RationalKInd R 3 ≃ₗ[ℚ] ℚ ⊗ BlochGroup₂ R` and `SuslinTheorem.suslinEquiv_levelToInd` (integral
+classes of `GL₂(R)` go to `1 ⊗ blochMap x`), for `[CommRing R] [ManyUnits R] [DecidableEq R]`; `ManyUnits` holds for finitely
+many maximal ideals with infinite residue fields. Axioms: `propext`, `Classical.choice`, `Quot.sound`. The strangler
+ratchet against main `2ae30659f3` is clean. 39 new files in `MathlibExt`, with copies in
+`/mnt/project-files/bloch-group-drafts/`. They go up as four pull requests in order, after #20267 and after an owner card:
+1. lines in general position and their homology; 2. the Bloch map on `GL₂` and its kernel; 3. `K_3^ind` comes from `GL₂`;
+4. the Bloch map on all `GL_N`, additivity, and the equivalence.
