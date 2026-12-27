@@ -4080,15 +4080,6 @@
       "lean": "qou:QOU.Archimedean.QAngularMomentum"
     },
     {
-      "slug": "q-beta-bar-even-kernel-typeclass",
-      "chapter": "appendix-formalisation-notes",
-      "chapterTitle": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
-      "section": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
-      "block": "def:q-beta-bar-even-kernel-typeclass",
-      "kind": "definition",
-      "lean": "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel"
-    },
-    {
       "slug": "q-bit",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
