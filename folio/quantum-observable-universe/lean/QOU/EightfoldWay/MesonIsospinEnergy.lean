@@ -27,6 +27,10 @@ antiquark. No measured value appears here. Write `d = q + q⁻¹`.
 * `gap_at_one`: at `q = 1` every gap is `0`, and `pion_gap`: for every `q` the gap of isospin 1 is
   `d + 2` times the gap of isospin 1/2. So the limit `q → 1` does not single out the pion.
 
+* `nucleon_clock_below`: read as a clock, the photon letter gives a wave of square mass `h²`, and the
+  nucleon word an angle with `(2 sin (W/2))² = h⁴ (h² + 3)`. The nucleon lies below the wave while
+  `h² (h² + 3) < 1`, so near `q = 1`.
+
 That the rule, or the gap, is the mass of a meson is an assumption of this file.
 -/
 
@@ -132,6 +136,13 @@ theorem twist_trace_gt (h : q * p = 1) (hq : 0 < q) (h1 : q ≠ 1) {g : ℕ} (hg
     2 < q ^ (2 * g) + p ^ (2 * g) :=
   two_lt_add (by rw [← mul_pow, h, one_pow]) (by positivity)
     (by rwa [Ne, pow_eq_one_iff_of_nonneg hq.le (by omega)])
+
+/-- **Near `q = 1` the nucleon's square frequency lies below that of the wave.** -/
+theorem nucleon_clock_below {h : K} (h0 : h ≠ 0) (h1 : h ^ 2 * (h ^ 2 + 3) < 1) :
+    h ^ 4 * (h ^ 2 + 3) < h ^ 2 := by
+  have h2 : 0 < h ^ 2 := by positivity
+  linarith [mul_lt_mul_of_pos_left h1 h2,
+    show h ^ 2 * (h ^ 2 * (h ^ 2 + 3)) = h ^ 4 * (h ^ 2 + 3) by ring]
 
 end Order
 

@@ -206,6 +206,25 @@ them?"* Lean: `QOU/EightfoldWay/MesonIsospinEnergy.lean`, sorry-free. Write `d =
 A is also the finding of `2026-12-26-meson-generation-readout-no-go.md` (on main). litlfred's tap there (2026-12-26 22:48 UTC) keeps the labelled
 trace without a generation slot, so no definition is changed here.
 
+## 0g. Is there a broken symmetry that makes the pion light? (2026-12-27)
+
+A text search of the paper and the rulings for a chiral symmetry, a condensate and a Goldstone mode. Statement B of section 0f stays
+missing. Each candidate and why it does not give it:
+
+| Candidate | What it gives | Why it is not B |
+|---|---|---|
+| N66, the domain wall | One massless chiral mode per fermion, so a separate left and right symmetry (`MathlibExt/DomainWallZeroMode.lean`). Conditional on the choice that the hopping has an extra direction with a boundary | It is the symmetry, not its breaking. Nothing couples left to right or fixes a vacuum |
+| `rem` on the three calibrations | Names the pion the pseudo-Goldstone boson of broken chiral SU(2) and quotes a condensate of 240 MeV | A description with an outside number. The pion mass is a calibration there |
+| Higgs and `B - L` condensates | Break the electroweak and `B - L` symmetries | They act on other charges; not on the isospin-1 quark pair |
+| The gap `h = q - q⁻¹` of the photon-letter wave, zero at `q = 1` | A light wave near `q = 1`, given the crossing clock (`chain.md`, 5k) | The nucleon word is lighter still: `(2 sin(W/2))² = h⁴(h² + 3)`, below `h²` while `h²(h² + 3) < 1` (`nucleon_clock_below`; `h² ≈ 0.044` at `q₀`) |
+| Isospin 0 pair, energy 0 for every `q` | A massless pair | Isospin 0, not 1 |
+
+By hand: a finite number of strands has a finite-dimensional state space, and there a symmetry is not broken spontaneously. So B needs an infinite
+system, that is, a statement about the vacuum of the aether and not about the meson's word.
+
+**What would close it.** The size of the condensate, with the light quark masses. `2026-12-26-pion-decay-constant-not-derived.md` (on main) reaches the same
+number from the decay constant: the leading-order chiral relations hold for every value of `f_π`, and the condensate goes with it.
+
 ## Literature
 
 - Gell-Mann, Oakes, Renner 1968: the squared meson mass is linear in the quark masses at leading order.
