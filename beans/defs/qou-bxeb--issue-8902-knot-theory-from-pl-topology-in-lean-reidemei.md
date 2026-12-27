@@ -59,3 +59,6 @@ Not worked: remaining stages (PL isotopy converse via Moise-Bing, Reidemeister t
 GenBraid/ReidemeisterOfDelta.lean is now on main (stage 5, space to diagrams). Open items unchanged: (1) PL isotopy => Delta, (2) Moise-Bing, (3) planarity of the R-move chains and closure codes, (4) converse of Reidemeister. Each is a multi-session Lean programme; not started here (no Lean toolchain in this container).
 
 ## 2026-12-27 17:05Z claimed (thread "Drain stability beans, slice 2 of 5", coordinator ask): first stage, PL ambient isotopy => Delta-equivalence.
+
+## 2026-12-27 18:05Z progress (thread "Drain stability beans, slice 2 of 5")
+Stage "PL isotopy => Delta" started. Plan in docs/audits/2026-12-27-pl-isotopy-to-delta-plan.md (5 steps: edge track PL; critical times of the cell arrangement; open strips via deltaEquiv_of_preconnected; gluing at critical times by dropping merged vertices; assembly). Step 1 done: BraidKnotOctonion/PLEdgeTrack.lean (IsPL.edgeTrack, IsPL.edgeSlice), sorry-free, PR #20817. Next: step 2, the finite line-arrangement lemma. Claim kept.
