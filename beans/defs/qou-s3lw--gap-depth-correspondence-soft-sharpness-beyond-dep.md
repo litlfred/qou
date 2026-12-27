@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-27T17:40:52Z
+updated_at: 2026-12-27T18:02:32Z
 parent: qou-uisz
 ---
 
@@ -19,3 +19,6 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 ## 2026-12-27 17:42Z claimed: part (a) and the figure-8 row re-check
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD). Part (b) is of period-conjecture type and stays open.
+
+## 2026-12-27T18:02Z
+(a) Proved in Lean, not pushed (bundle /mnt/project-files/bloch-group-drafts/polylog-sign/draft.bundle): `Polylog.polylog_sign`, new prop:single-valued-polylog-sign. Even n: D_n(z) != 0 exactly for z not real. Odd n >= 3: on the unit circle exactly one zero in (0, pi), in [arccos(1/4), pi/2), so D_n != 0 at zeta_6, zeta_5, i; for other shapes at odd n the question is open and false for some non-real z. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgPSmDYchkgrZdT6VN3bpyHK. Figure-8 re-check: prop:b1-figure-8-row-theorem was restated on 2026-12-22 (bean qou-me6g) and claims only the trace evaluation and its limit; the period-class reading is rem:b1-figure-8-row-depth-reading, conditional on the depth-2 identification. (b) stays open (period-conjecture type).
