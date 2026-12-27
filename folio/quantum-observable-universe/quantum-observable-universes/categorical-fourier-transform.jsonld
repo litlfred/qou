@@ -32,6 +32,5 @@
   ],
   "leanRef": "qou:QOU.Core.MomentTransformUnique.fourier",
   "text": "categorical-fourier-transform.md",
-  "leanSource": "categorical-fourier-transform.lean",
   "provenance": "authored"
 }

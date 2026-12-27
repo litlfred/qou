@@ -27,6 +27,5 @@
   ],
   "leanRef": "qou:QOU.Core.MomentTransformUnique.fourier_characterisation",
   "text": "categorical-fourier-transform-unique.md",
-  "leanSource": "categorical-fourier-transform-unique.lean",
   "provenance": "authored"
 }

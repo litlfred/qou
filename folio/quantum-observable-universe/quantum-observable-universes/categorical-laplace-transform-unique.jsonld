@@ -28,6 +28,5 @@
   ],
   "leanRef": "qou:QOU.Core.MomentTransformUnique.laplace_characterisation",
   "text": "categorical-laplace-transform-unique.md",
-  "leanSource": "categorical-laplace-transform-unique.lean",
   "provenance": "authored"
 }
