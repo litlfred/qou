@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "suq2-weitzenbock",
+        "suq2-weitzenbock-proof",
         "podles-surviving-axis-figure",
         "reeb-clifford-weitzenbock",
         "reeb-clifford-weitzenbock-proof",

@@ -21,13 +21,40 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 1,
+  "candidates": 2,
   "by_kind": {
-   "theorem": 1
+   "theorem": 2
   },
-  "formalization_candidates": 1
+  "formalization_candidates": 2
  },
  "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": "Limit of the colored Jones polynomials of the figure-eight knot near 2 pi i (Murakami and Yokota)",
+   "claim_id": "arxiv-1102.3530v1#theorem:1.2",
+   "statement": "For the figure-eight knot E there is a neighbourhood U of 0 in the complex plane such that for every u in U that is 0 or not a rational multiple of pi i, the limit of log J_N(E; exp((u + 2 pi i)/N))/N exists as N tends to infinity, and it determines the SL(2, C) Chern-Simons invariant of a representation of the knot group given by u.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "elsewhere",
+   "external_refs": [
+    "math/0401084"
+   ],
+   "section_file": "sections/sec-000-1-introduction.md",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota/Corrected.lean:murakami_yokota_corrected",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota/NoLimit.lean:limit_fails"
+   ],
+   "needs_lean_proof": true,
+   "lean_note": "The theorem is false as printed: every neighbourhood of 0 contains a purely imaginary u, not a rational multiple of pi i, for which there is no limit (limit_fails). Proved in corrected form for u = 0, with limit Vol(E)/(2 pi), and for real u with 0 < |u| < log((3 + sqrt 5)/2), where the real part of the limit is that of S(|u|)/(|u| + 2 pi i) with S as in Theorem 1.4. Missing: u that are neither real nor purely imaginary, and the imaginary u that are not extremely close to rational multiples of pi i.",
+   "lean_updated": "2026-12-27 qou-my12 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
+  },
   {
    "kind": "theorem",
    "source_kind": "theorem",

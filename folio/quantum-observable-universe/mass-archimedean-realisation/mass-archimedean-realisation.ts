@@ -746,7 +746,6 @@ export default chapter({
         "crystal-basis-resolves-mass-tower-open-problems",
         "crystal-basis-resolves-mass-tower-open-problems-context",
         "chern-simons-as-knot-invariant",
-        "complex-mass-constituent-functional",
         "outro-mass-theory",
       ],
     }),
