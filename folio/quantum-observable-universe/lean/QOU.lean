@@ -12843,6 +12843,7 @@ import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import MathlibExt.BoseFromQSymmetric
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
+import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
