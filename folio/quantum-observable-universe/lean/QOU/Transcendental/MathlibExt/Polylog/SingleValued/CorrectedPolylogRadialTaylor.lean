@@ -1,5 +1,5 @@
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.PolylogRadialTaylor
-import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SvPartIsLittleO
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormSvPartLe
 
 /-!
 # `SingleValued`, `correctedPolylog_radial_taylor`
@@ -57,7 +57,9 @@ theorem correctedPolylog_radial_taylor (n : ℕ) (c : ℕ → ℝ) {u : ℂ} (hu
     rw [h2, correctedPolylog, norm_exp_mul_of_norm_one hu, Real.log_exp, map_add, add_sub_add_right_eq_sub, ← map_sub, ← Finset.sum_sub_distrib]
     simp only [mul_sub]
   simp only [key]
-  refine svPart_isLittleO n (IsLittleO.sum fun r hr => ?_)
+  have ho : ∀ {G : ℝ → ℂ} {g : ℝ → ℝ}, G =o[𝓝[<] 0] g → (fun t => svPart n (G t)) =o[𝓝[<] 0] g := fun h =>
+    (IsBigO.of_bound 1 (Eventually.of_forall fun t => by rw [one_mul]; exact norm_svPart_le n _)).trans_isLittleO h
+  refine ho (IsLittleO.sum fun r hr => ?_)
   have hr := Finset.mem_range.1 hr
   have h2 : (fun t : ℝ => ((c r * t ^ r : ℝ) : ℂ)) =O[𝓝[<] 0] fun t : ℝ => t ^ r := by
     refine IsBigO.of_bound |c r| (Eventually.of_forall fun t => ?_)

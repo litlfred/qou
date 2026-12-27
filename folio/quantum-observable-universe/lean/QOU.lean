@@ -12417,6 +12417,7 @@ import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ExistsSvPartNeZero
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.IsLittleOPowSucc
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.IsLittleOPuncturedOfEven
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormExpMul
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormSvPartLe
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.OneSubMemSlitPlane
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.PolylogRadialTaylor
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogEqSum
@@ -12427,7 +12428,6 @@ import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogThreeG
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SingleValuedEqBlochRamakrishnan
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SingleValuedRadialTaylor
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SvPartBoundaryPolylogZero
-import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SvPartIsLittleO
 import QOU.Transcendental.MathlibExt.Polylog.SingleValued.TendstoPolylogBoundary
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
