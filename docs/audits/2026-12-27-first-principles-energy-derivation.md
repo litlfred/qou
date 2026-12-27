@@ -639,7 +639,7 @@ At q = 1.1 that factor is 0.004. Two nucleons on the face-centred lattice would 
 - N47 sets it to 3/2 pion lengths. That is a choice, and the pion length is calibrated. It cannot be used in this derivation.
 - N64 gives a lattice spacing, but the number of its steps in one contact is not derived (`2026-12-27-nucleon-motion-from-n64.md`, section 5).
 
-*If the crossing tick is also the tick of the N64 lattice* (an assumption, from the thread on alpha and beta decay), then l = 2√10·k ticks, with k the number of lattice contacts in one contact of nucleons. The pull passes 17.85 K when k·h is above 0.58, so from k = 4 at q = 1.1. This replaces the length by the whole number k, which is still free. It also joins two clocks that do not agree yet: a strand at rest costs 2 log q per tick when the nucleon is counted as 6 crossings, and (log q)/√10 per tick on the lattice.
+*In steps of the N64 lattice* (from the thread on alpha and beta decay, `joint-alpha-beta.md`, section 11; the arithmetic was checked here). Let one crossing take the time light needs for one lattice contact l₁. With the lattice relation m·l₁ = 2 log q for a strand and M = 3m (an assumption), this agrees with M = 6ε. For l = k·l₁ it gives M·l = 6k·log q, so pull/K = (4/3)k²h² to leading order. At q = 1.1 binding then needs k of about 20 if one loop direction wins, and about 300 if both occur equally often. The whole number k is still free. This replaces an earlier version of this paragraph, which took the crossing tick to be the lattice tick and gave k = 4.
 
 **So the pair pull is conditional on two open statements:** which loops count, and the length of a contact.
 
