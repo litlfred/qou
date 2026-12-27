@@ -10,8 +10,8 @@ helicity. There is a system of paths for which almost all pairs of closed orbits
 number. Shortest geodesics of every Riemannian metric give the same limit, if almost all pairs of
 the orbits that they close have a linking number.
 
-Source: B. Khesin, *Geometry of higher helicities*, Theorem 2.5. The condition for geodesics is not in
-the source; `KhesinCorrected` says why it is needed.
+Source: B. Khesin, *Geometry of higher helicities*, Theorem 2.5. The condition for geodesics is
+not in the source; `KhesinCorrected` says why it is needed.
 
 Archimedean step: T3 the mean ergodic theorem
 -/
