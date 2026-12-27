@@ -332,6 +332,8 @@ export default chapter({
         "exceptional-algebras-level-k-proof",
         "exceptional-algebras-local-modules",
         "exceptional-algebras-local-modules-proof",
+        "commutative-algebras-away-from-roots",
+        "commutative-algebras-away-from-roots-proof",
         "kirillov-ostrik-ade-bring",
         "kirillov-ostrik-ade-bring-proof",
         "kirillov-ostrik-ade-bring-icosahedral-reading",
