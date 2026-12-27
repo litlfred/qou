@@ -24,3 +24,6 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-27 16:55Z claimed ("Drain the exposition backlog lane")
 Working on it. The text says Vol_q(β) = tr_M(β) vanishes identically for torus braids. That looks false: at q = 1 the normalised trace of a braid whose closure has c components is (1/2)^(n-c), never zero.
+
+## 2026-12-27 refuted, PR #20903 (awaiting merge)
+Refuted in Lean: `QOU.Torsion.BraidTraceNeverZero.massClass_eq_one` (every braid class has mass 1 when q^2 - q + 1 = 0), so `braidTrace_ne_zero`: no braid has trace zero, and the torus and unknot cases of the conjecture fail. Owner card tap 16:49:43Z "Replace it, merge when checks pass": conj:geom-yekutieli-alignment, conj:geom-universality and rem:geometric-invariant-piecewise go to fsh-guts `retired-blocks/geom-invariant`. Close this bean when the PR merges. Left over: docstrings in computations/ (_li_2_q_util.py and others) still cite the retired labels.
