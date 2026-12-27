@@ -4,7 +4,7 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 505280,
+  "indexed_literals": 505290,
   "total": 101,
   "narrow_total": 10,
   "narrow_files": 5,
@@ -894,7 +894,7 @@
     },
     {
       "file": "computations/probes/quadratic_extension_readout/probe.py",
-      "line": 19,
+      "line": 20,
       "literal": "1836.152673426",
       "sig_digits": 13,
       "spread": "SHARED",
@@ -1206,7 +1206,7 @@
     },
     {
       "file": "computations/standard_model/higgs_prefactor_ew_tree/probe.py",
-      "line": 28,
+      "line": 29,
       "literal": "0.93827208943",
       "sig_digits": 11,
       "spread": "SHARED",

@@ -1,6 +1,6 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-27T14:45:16.493135+00:00",
+  "computedAt": "2026-12-27T23:48:56.689231+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
@@ -52,7 +52,7 @@
     },
     {
       "file": "computations/probes/complex_q0_alpha_test/probe.py",
-      "line": 70,
+      "line": 71,
       "constant": "q0",
       "literal": "1.1099784885775101918162658580993237620911422619654",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -97,7 +97,7 @@
     },
     {
       "file": "computations/probes/spin_isospin_pair_ratio/probe.py",
-      "line": 27,
+      "line": 28,
       "constant": "B_2H",
       "literal": "2.224566",
       "canonical": "2.2245662",
@@ -106,7 +106,7 @@
     },
     {
       "file": "computations/probes/spin_isospin_pair_ratio/probe.py",
-      "line": 27,
+      "line": 28,
       "constant": "B_4He",
       "literal": "28.295674",
       "canonical": "28.2956624",
@@ -151,8 +151,8 @@
     }
   ],
   "scriptHash": "168eff124f97",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

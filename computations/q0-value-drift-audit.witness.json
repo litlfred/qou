@@ -4,7 +4,7 @@
   "description": "Substrate-anchor drift across witness JSONs. proton-pin is legitimate (documented layer); STALE matches no documented pin.",
   "data": {
     "counts": {
-      "proton-pin": 4744,
+      "proton-pin": 4748,
       "canonical": 74,
       "unknown": 15,
       "labelled-retired": 3
@@ -7078,9 +7078,9 @@
       {
         "file": "computations/derivation-chain-audit.witness.json",
         "field": "q0Value",
-        "value": "1.1099785827513808075916690956107688798744991218736",
+        "value": "1.1099785827513808",
         "class": "proton-pin",
-        "ppb_vs_canonical": -11.61406020773339
+        "ppb_vs_canonical": -11.614060214572863
       },
       {
         "file": "computations/derived-bond-graph-binding.witness.json",
@@ -18451,6 +18451,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/he4_pairing_double_count/he4-pairing-dropped-row.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/heavy_asymmetry_a_shape/heavy-asymmetry-a-shape.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -18613,6 +18620,20 @@
       },
       {
         "file": "computations/probes/hook-even-power-content-and-a2-bounds-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/horizon_corpus_area/horizon-corpus-area.witness.json",
+        "field": "parameters.q0",
+        "value": "1.109978582751380807591669095610768879874499121873578736072814240181799",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/horizon_corpus_area/horizon-corpus-area.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -20195,6 +20216,13 @@
       },
       {
         "file": "computations/probes/mtower/f6b-colour-tower-probe.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
+        "file": "computations/probes/mtower_closed_web/closed-web-qilp.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
         "class": "proton-pin",
@@ -33868,10 +33896,10 @@
   },
   "scriptFile": "q0_value_drift_audit.py",
   "scriptHash": "02b6353d7cba",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+  "scriptCommitSha": "unknown",
+  "commitSha": "3bf117a742b956a56cf6be553cc0f7033b75a8bc",
   "engine": "python",
-  "computedAt": "2026-12-27T14:46:41.395476+00:00",
+  "computedAt": "2026-12-27T23:51:30.346904+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

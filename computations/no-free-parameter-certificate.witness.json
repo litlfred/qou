@@ -196,10 +196,10 @@
   },
   "scriptFile": "no_free_parameter_certificate.py",
   "scriptHash": "6f926bb1a47c",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+  "scriptCommitSha": "unknown",
+  "commitSha": "3bf117a742b956a56cf6be553cc0f7033b75a8bc",
   "engine": "python",
-  "computedAt": "2026-12-27T14:55:00.267872+00:00",
+  "computedAt": "2026-12-27T23:51:25.930162+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

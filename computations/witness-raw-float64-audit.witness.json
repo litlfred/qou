@@ -102,18 +102,18 @@
       "computations/qns-tail-pileup-probe.witness.json": 17
     },
     "f64_integrator_declared_tier": "float64-integrator",
-    "baseline_files": 746,
-    "baseline_fields": 14247,
+    "baseline_files": 740,
+    "baseline_fields": 14145,
     "new_not_baselined": 7,
     "regressed": 0,
-    "drained_files": 456
+    "drained_files": 450
   },
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "27cd9764a027",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
-  "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+  "scriptCommitSha": "f3e4033e7585bb020380bce36203320a2d629f56",
+  "commitSha": "e6496f58a40c1e8a86b12bbae210912eb7252643",
   "engine": "python",
-  "computedAt": "2026-12-27T14:44:25.097483+00:00",
+  "computedAt": "2026-12-27T23:52:59.676754+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
