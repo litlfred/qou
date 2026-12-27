@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/readability-editing.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/colour-velocity-vandermonde",
+    "sha": "7555990917031382e67ce1cb5d0b11ef58ca2cc2",
+    "pr": "claude/colour-velocity-vandermonde",
+    "run": "52039911816"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/readability-editing",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "readability-editing",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/readability-editing.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}
