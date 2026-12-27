@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reeb-root-neutral-sector-gauge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reeb-root-neutral-sector-gauge",
+  "kind": "proposition",
+  "title": "On a graded algebra the charge step at a primitive root fixes exactly the weights divisible by its order, and every primitive root of the same order fixes the same elements",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb-derivation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-root-neutral-sector-gauge"
+  ],
+  "cites": [
+    "references/washington1997"
+  ],
+  "tags": [
+    "reeb",
+    "charge-step",
+    "root-of-unity",
+    "gauge"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ReebRootNeutralSectorGauge.chargeStep_fixed_iff",
+  "text": "reeb-root-neutral-sector-gauge.md",
+  "provenance": "authored"
+}

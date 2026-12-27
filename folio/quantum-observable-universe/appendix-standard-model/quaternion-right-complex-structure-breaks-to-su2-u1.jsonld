@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quaternion-right-complex-structure-breaks-to-su2-u1",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quaternion-right-complex-structure-breaks-to-su2-u1",
+  "kind": "proposition",
+  "title": "Fixing a complex structure on the right of the quaternions keeps all left multiplications but only complex right multiplications, and the left factor moves the chirality label",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-bring-cone-reeb-quaternionic-twist",
+    "papers/quantum-observable-universe/blocks/prop-quaternion-conjugation-orientation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quaternion-right-complex-structure-breaks-to-su2-u1"
+  ],
+  "cites": [
+    "references/chamseddine-connes-1997"
+  ],
+  "tags": [
+    "quaternion",
+    "complex-structure",
+    "su2-times-u1",
+    "chirality"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuaternionSidedSymmetry.rightMul_complexLinear_iff",
+  "text": "quaternion-right-complex-structure-breaks-to-su2-u1.md",
+  "provenance": "authored"
+}

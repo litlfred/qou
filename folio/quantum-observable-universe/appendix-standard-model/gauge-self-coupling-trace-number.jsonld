@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gauge-self-coupling-trace-number",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gauge-self-coupling-trace-number",
+  "kind": "proposition",
+  "title": "On a three-strand Hecke pair every listed gauge self-coupling word has trace an explicit multiple of one trace number",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-gauge-hecke-realization",
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gauge-self-coupling-trace-number"
+  ],
+  "tags": [
+    "gauge-self-coupling",
+    "hecke-algebra",
+    "cyclic-trace",
+    "three-strand"
+  ],
+  "leanRef": "qou:QOU.StandardModel.GaugeSelfCouplingBracket.generator_triple",
+  "text": "gauge-self-coupling-trace-number.md",
+  "provenance": "authored"
+}

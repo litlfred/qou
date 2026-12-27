@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/quaternion-right-complex-structure-breaks-to-su2-u1",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/quaternion-right-complex-structure-breaks-to-su2-u1"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cc5a551d5386",
+          "ts": "1b2b0d0e06d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b708d636bb3071efa139fda3f15a5d91ae216587",
+        "evidence": "Independent review agent read prop:quaternion-right-complex-structure-breaks-to-su2-u1 and prf:quaternion-right-complex-structure-breaks-to-su2-u1 against the cited Lean on 2026-12-27; 17 findings across the batch (3 errors: a proof sketch case split invalid over a non-domain, a sign-classification overclaim, a 2P_m notation clash; 14 minor) were all fixed before this verdict; Lean refs checked with #check."
+      }
+    ]
+  }
+}

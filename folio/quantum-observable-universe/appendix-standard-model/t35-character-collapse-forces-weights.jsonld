@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-t35-character-collapse-forces-weights",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:t35-character-collapse-forces-weights",
+  "kind": "proposition",
+  "title": "On the three-strand Hecke algebra the weighted character sum of the torus word T(3,5) equals q to the 10 minus q to the minus 10 only for the weights 1, 0, minus 1",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-t35-character-collapse-forces-weights"
+  ],
+  "tags": [
+    "torus-knot",
+    "hecke-algebra",
+    "character",
+    "alpha-em"
+  ],
+  "leanRef": "qou:QOU.AlphaEM.T35Linchpin.t35_weights_unique",
+  "text": "t35-character-collapse-forces-weights.md",
+  "provenance": "authored"
+}

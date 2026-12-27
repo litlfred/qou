@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mfw-equality-homogeneous-words",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mfw-equality-homogeneous-words",
+  "kind": "proposition",
+  "title": "For a homogeneous braid word the top z-coefficient of a Markov trace on a Hecke tower is Cromwell's product of column factors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-keeps-both-channels"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-mfw-equality-homogeneous-words"
+  ],
+  "cites": [
+    "references/cromwell1989",
+    "references/morton1986",
+    "references/franks1987"
+  ],
+  "tags": [
+    "morton-franks-williams",
+    "markov-trace",
+    "homogeneous-braid",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MFWBraidedTraceDegree.homogeneous_top",
+  "text": "mfw-equality-homogeneous-words.md",
+  "provenance": "authored"
+}

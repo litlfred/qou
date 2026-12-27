@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-baryon-pairs-share-the-volume-channel",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:baryon-pairs-share-the-volume-channel",
+  "kind": "proposition",
+  "title": "In a torsion-free three-strand state, the antisymmetric channel on one adjacent pair forces it on every pair, and mixed channels need the quantum integer two to be a torsion element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-sign-channel-is-fermi"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-baryon-pairs-share-the-volume-channel"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "baryon",
+    "pair-channel",
+    "antisymmetriser"
+  ],
+  "leanRef": "qou:QOU.StandardModel.MatterPairChannelClasses.baryon_pairs_forced",
+  "text": "baryon-pairs-share-the-volume-channel.md",
+  "provenance": "authored"
+}

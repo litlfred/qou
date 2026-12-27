@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sector-tracial-state-is-normalised-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sector-tracial-state-is-normalised-trace",
+  "kind": "proposition",
+  "title": "A tracial functional on a matrix algebra is a multiple of the trace, so a tracial state is the trace divided by the number of states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
+    "papers/quantum-observable-universe/blocks/def-neutron-proton-mass-splitting"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sector-tracial-state-is-normalised-trace"
+  ],
+  "tags": [
+    "tracial-state",
+    "sector-mass",
+    "named-choice",
+    "normalisation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SectorTracialStateUniqueness.tracial_state_eq",
+  "text": "sector-tracial-state-is-normalised-trace.md",
+  "provenance": "authored"
+}

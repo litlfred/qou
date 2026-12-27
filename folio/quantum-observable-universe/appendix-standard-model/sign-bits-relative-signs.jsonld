@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sign-bits-relative-signs",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sign-bits-relative-signs",
+  "kind": "proposition",
+  "title": "Every open sign is a fixed relative sign times a character of the time and complex bits, and the Witt glue fixes its relative orientations but not the sign of the hypercharge",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-aligns-orientations"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sign-bits-relative-signs"
+  ],
+  "tags": [
+    "sign-bits",
+    "hypercharge",
+    "witt-class",
+    "orientation"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SignBitsRelativeSigns.witt_relative_bits_derived",
+  "text": "sign-bits-relative-signs.md",
+  "provenance": "authored"
+}

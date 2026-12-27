@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-complex-bit-is-convention-up-to-weyl",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:complex-bit-is-convention-up-to-weyl",
+  "kind": "proposition",
+  "title": "The complex bit is the charge-sign convention composed with the weak Weyl reflection, an inner gauge element, and the time bit is a naming of the root up to one relative bit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chirality-sign-is-hypercharge-sign",
+    "papers/quantum-observable-universe/blocks/def-antiparticle-mass-readout"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-complex-bit-is-convention-up-to-weyl"
+  ],
+  "tags": [
+    "sign-bits",
+    "convention",
+    "weyl-reflection",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.SignBitsAreConventions.cBit_eq_n37_comp_weyl",
+  "text": "complex-bit-is-convention-up-to-weyl.md",
+  "provenance": "authored"
+}

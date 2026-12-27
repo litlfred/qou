@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-hyperbolic-klein-reflection-reactor-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-hyperbolic-klein-reflection-reactor-zero",
+  "kind": "proposition",
+  "title": "The q-hyperbolic normalisation of a Hecke generator is a bar-invariant involution, and a vector fixed by such a reflection and by the rest of a lift is orthogonal to the reflection's odd vector",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-hyperbolic-klein-reflection-reactor-zero"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "involution",
+    "pmns",
+    "reactor-angle"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QHyperbolicKlein.reactor_entry_vanishes",
+  "text": "q-hyperbolic-klein-reflection-reactor-zero.md",
+  "provenance": "authored"
+}

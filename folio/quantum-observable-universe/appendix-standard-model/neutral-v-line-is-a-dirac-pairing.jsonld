@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutral-v-line-is-a-dirac-pairing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-v-line-is-a-dirac-pairing",
+  "kind": "proposition",
+  "title": "A neutral weak line is the same as a Dirac pairing of the vacuum with a lepton, integrality on colour singlets does not give it, and no doublet-equivariant datum fixes it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/rem-weak-isospin-sign-scope"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutral-v-line-is-a-dirac-pairing"
+  ],
+  "tags": [
+    "hypercharge",
+    "neutral-line",
+    "dirac-neutrino",
+    "schur"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutralVLineSearch.dirac_nu_iff_neutral_vLine",
+  "text": "neutral-v-line-is-a-dirac-pairing.md",
+  "provenance": "authored"
+}

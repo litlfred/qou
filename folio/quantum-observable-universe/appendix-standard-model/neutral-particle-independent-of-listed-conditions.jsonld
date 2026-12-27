@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-neutral-particle-independent-of-listed-conditions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:neutral-particle-independent-of-listed-conditions",
+  "kind": "proposition",
+  "title": "The integrality, isospin and volume conditions on the five line charges neither prove nor refute that a nucleon or a doublet lepton is neutral",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/rem-weak-isospin-sign-scope"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutral-particle-independent-of-listed-conditions"
+  ],
+  "tags": [
+    "hypercharge",
+    "charge-quantisation",
+    "neutral-particle",
+    "independence"
+  ],
+  "leanRef": "qou:QOU.StandardModel.NeutralParticleIndependence.neutral_particle_independent",
+  "text": "neutral-particle-independent-of-listed-conditions.md",
+  "provenance": "authored"
+}
