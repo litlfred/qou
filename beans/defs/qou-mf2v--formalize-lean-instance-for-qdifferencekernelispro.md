@@ -2,7 +2,7 @@
 # qou-mf2v
 $schema: bean/1.0.0
 title: Formalize Lean instance for QDifferenceKernelIsProlongationSymbol (Unconditional Closure)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -36,3 +36,7 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+
+## 2026-12-27 claimed by "Drain the exposition backlog lane"
+Looks refutable as stated. prop:prolonged-periods-fixed-depth gives the prolonged periods φ(M^n v_0) a recurrence with constant coefficients. The binding carrier [m+2]_q b_{m+2} = b_{m+1} + b_m has b_{m+1}/b_m → 0 for q > 1, and no nowhere-zero sequence with that property satisfies such a recurrence. Checking prior work, then Lean.
