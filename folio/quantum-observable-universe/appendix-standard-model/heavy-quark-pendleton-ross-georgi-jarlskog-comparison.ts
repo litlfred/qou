@@ -97,5 +97,11 @@ export default remark({
       body:
         "Owner card decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKkvGmvtkgLCsnoRqnCGQ27 (21:09Z 2026-12-26), verbatim \"Both fixes, one PR\": (1) the alpha_s heavy-flavour thresholds of every arm are that arm's own m_c(m_c), m_b(m_b), the fixed point of G(alpha) = alpha_up(m_c(alpha), m_b(alpha)) to residual <= 1e-12 with sampled |G'| < 0.13; the seeds (3/4, 12/5) m_tau(q_0) are retired as model thresholds and kept only as a labelled legacy display for items 1-2 and the downstream witnesses; (2) the Left-Right Yukawa conventions Y_SM and Y_BD are replaced by the content-derived bidoublet betas (complex bidoublet, chi doublets, s = 0, y_nu = 0: (5, 4, 2) plus the Phi-Phi~ strange term), matchings BD-1 and BD-III, gauge contents chi (1,1,0) and Delta (1,0,1) at f = 0; open choices labelled in the witness; selected = none. Item 3 rewritten. Sources: F2-as-seeds, F1-lr-betas (2026-12-26).",
     },
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body:
+        "Owner card decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA (21:41Z 2026-12-26), verbatim \"Exclude it, add scanned 3-stage arm\": BD-III (both bidoublet doublets light from M_R down to M_Z) is excluded by the N12 one-electroweak-doublet count (F18 audit, Lean no_fourth_carrier; PR #20158) and kept in the witness only as a display arm outside every bracket. New arm BD-3stage: LR stage above M_R(k_R), both doublets light on M_H2 -> M_R (BD-III running), one doublet below M_H2 = M_Z (q_0^2 - 1)^(-k_H) (BD-1 running); every rung 1 <= k_H <= k_R for k_R in 12..16, both gauge contents and four GJ arms, each at its own alpha_s fixed point (560 rows, all fixed points); k_H = 0 excluded with BD-III; k_H = k_R reproduces BD-1 exactly; no rung is picked. Item 3 ranges now cover BD-1 and BD-3stage only.",
+    },
   ],
 });

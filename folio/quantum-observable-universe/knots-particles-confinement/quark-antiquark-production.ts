@@ -13,7 +13,7 @@ export default definition({
     "hecke-algebra",
     "colored-photon",
   ],
-  lean: { ref: "qou:QOU.MassTheory.QuarkAntiquarkProduction",
+  lean: { ref: "qou:QOU.Archimedean.QuarkAntiquarkProduction",
     validation: "leanok",
   },
   // Detangler forward-ref demote (bean foxn): def:breit-wheeler-pair-production

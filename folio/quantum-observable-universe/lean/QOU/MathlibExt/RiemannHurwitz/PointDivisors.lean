@@ -1,3 +1,4 @@
+import QOU.MathlibExt.Plucker.Places
 import QOU.MathlibExt.RiemannHurwitz.CyclicCoverOrders
 
 /-!
@@ -166,6 +167,16 @@ theorem isCanonicalDivisor_of_places {g : ℕ} {W : curvePoints k E →₀ ℤ}
       rfl
     exact Prod.ext (Finsupp.ext fun v => h1 (Sum.inl v)) (Finsupp.ext fun v => h1 (Sum.inr v))
   rw [riemannSpace_eq, riemannSpace_eq, e, h, deg_toPlaces]
+
+variable (k E) in
+/-- A curve has a canonical divisor. -/
+theorem exists_isCanonicalDivisor : ∃ W : curvePoints k E →₀ ℤ, IsCanonicalDivisor k (genus k E) W := by
+  obtain ⟨W, hRR, -, -⟩ := riemannRoch k E closed_of_isAlgClosed'
+  refine ⟨((divEquiv k E).symm W).equivMapDomain (Equiv.ofBijective _ toPoint_bijective),
+    isCanonicalDivisor_of_places (fun P => ?_) hRR⟩
+  conv_lhs => rw [← (divEquiv k E).apply_symm_apply W]
+  rw [dcoeff_divEquiv, Finsupp.equivMapDomain_apply]
+  exact congrArg _ ((Equiv.ofBijective _ toPoint_bijective).symm_apply_apply P).symm
 
 /-! ## Classes that are invariant under a cyclic group -/
 

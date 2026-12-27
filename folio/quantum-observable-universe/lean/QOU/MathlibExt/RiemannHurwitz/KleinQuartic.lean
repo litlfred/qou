@@ -29,10 +29,45 @@ open IntermediateField
 
 variable {k : Type*} [Field k] {E : Type*} [Field E] [Algebra k E]
 
-/-- **The change of coordinates.** With `w` a primitive seventh root of unity, `a = 1 + w + w³ + w⁴`
- and `b = w² + w³`, the substitution `x = a v + b u + 1`, `y = a u + b + v`, `z = a + b v + u`
-    carries
-the quartic `𝒞_t`, `t = 3 (w + w² + w⁴) = (3/2)(-1 ± √-7)`, to a multiple of Klein's quartic. -/
+/-- **The change of coordinates.** With `w` a primitive seventh root of unity, `a = 1 + w + w³ + w⁴` and `b = w² + w³`, the
+substitution `x = a v + b u + s`, `y = a u + b s + v`, `z = a s + b v + u` carries the quartic `𝒞_t`,
+`t = 3 (w + w² + w⁴) = (3/2)(-1 ± √-7)`, to a multiple of Klein's quartic `u³ v + v³ s + s³ u`. -/
+theorem klein_identity_hom {R : Type*} [CommRing R] {w : R} (hw : 1 + w + w ^ 2 + w ^ 3 + w ^ 4 + w ^ 5 + w ^ 6 = 0) (u v s : R)
+    {x y z : R} (hx : x = (1 + w + w ^ 3 + w ^ 4) * v + (w ^ 2 + w ^ 3) * u + s)
+    (hy : y = (1 + w + w ^ 3 + w ^ 4) * u + (w ^ 2 + w ^ 3) * s + v)
+    (hz : z = (1 + w + w ^ 3 + w ^ 4) * s + (w ^ 2 + w ^ 3) * v + u) :
+    x ^ 4 + y ^ 4 + z ^ 4 + 3 * (w + w ^ 2 + w ^ 4) * (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2) =
+      16 * (6 * w ^ 5 + 10 * w ^ 4 + 5 * w ^ 3 + 5 * w ^ 2 + 10 * w + 6) * (u ^ 3 * v + v ^ 3 * s + s ^ 3 * u) := by
+  subst hx hy hz
+  linear_combination (3*s^4*w^12 + 9*s^4*w^11 + 10*s^4*w^10 + 15*s^4*w^9 + 26*s^4*w^8 + 17*s^4*w^7 + 13*s^4*w^6 + 25*s^4*w^5 + 12*s^4*w^4 +
+      2*s^4*w^3 + 8*s^4*w^2 + 5*s^4*w + 2*s^4 + 6*s^3*u*w^13 + 18*s^3*u*w^12 + 18*s^3*u*w^11 + 30*s^3*u*w^10 + 72*s^3*u*w^9 +
+      66*s^3*u*w^8 + 52*s^3*u*w^7 + 124*s^3*u*w^6 + 118*s^3*u*w^5 - 4*s^3*u*w^4 + 16*s^3*u*w^3 + 90*s^3*u*w^2 - 50*s^3*u*w -
+      92*s^3*u + 6*s^3*v*w^11 + 24*s^3*v*w^10 + 40*s^3*v*w^9 + 54*s^3*v*w^8 + 80*s^3*v*w^7 + 82*s^3*v*w^6 + 60*s^3*v*w^5 +
+      56*s^3*v*w^4 + 46*s^3*v*w^3 + 18*s^3*v*w^2 + 6*s^3*v*w + 4*s^3*v + 3*s^2*u^2*w^14 + 9*s^2*u^2*w^13 + 12*s^2*u^2*w^12 +
+      27*s^2*u^2*w^11 + 54*s^2*u^2*w^10 + 66*s^2*u^2*w^9 + 102*s^2*u^2*w^8 + 144*s^2*u^2*w^7 + 117*s^2*u^2*w^6 +
+      105*s^2*u^2*w^5 + 105*s^2*u^2*w^4 + 42*s^2*u^2*w^3 + 12*s^2*u^2*w^2 + 15*s^2*u^2*w + 6*s^2*u^2 + 6*s^2*u*v*w^13 +
+      30*s^2*u*v*w^12 + 60*s^2*u*v*w^11 + 90*s^2*u*v*w^10 + 156*s^2*u*v*w^9 + 204*s^2*u*v*w^8 + 180*s^2*u*v*w^7 +
+      198*s^2*u*v*w^6 + 210*s^2*u*v*w^5 + 120*s^2*u*v*w^4 + 78*s^2*u*v*w^3 + 72*s^2*u*v*w^2 + 24*s^2*u*v*w + 3*s^2*v^2*w^14 +
+      9*s^2*v^2*w^13 + 12*s^2*v^2*w^12 + 27*s^2*v^2*w^11 + 54*s^2*v^2*w^10 + 66*s^2*v^2*w^9 + 102*s^2*v^2*w^8 +
+      144*s^2*v^2*w^7 + 117*s^2*v^2*w^6 + 105*s^2*v^2*w^5 + 105*s^2*v^2*w^4 + 42*s^2*v^2*w^3 + 12*s^2*v^2*w^2 + 15*s^2*v^2*w +
+      6*s^2*v^2 + 6*s*u^3*w^11 + 24*s*u^3*w^10 + 40*s*u^3*w^9 + 54*s*u^3*w^8 + 80*s*u^3*w^7 + 82*s*u^3*w^6 + 60*s*u^3*w^5 +
+      56*s*u^3*w^4 + 46*s*u^3*w^3 + 18*s*u^3*w^2 + 6*s*u^3*w + 4*s*u^3 + 6*s*u^2*v*w^13 + 30*s*u^2*v*w^12 + 60*s*u^2*v*w^11 +
+      90*s*u^2*v*w^10 + 156*s*u^2*v*w^9 + 204*s*u^2*v*w^8 + 180*s*u^2*v*w^7 + 198*s*u^2*v*w^6 + 210*s*u^2*v*w^5 +
+      120*s*u^2*v*w^4 + 78*s*u^2*v*w^3 + 72*s*u^2*v*w^2 + 24*s*u^2*v*w + 6*s*u*v^2*w^13 + 30*s*u*v^2*w^12 + 60*s*u*v^2*w^11 +
+      90*s*u*v^2*w^10 + 156*s*u*v^2*w^9 + 204*s*u*v^2*w^8 + 180*s*u*v^2*w^7 + 198*s*u*v^2*w^6 + 210*s*u*v^2*w^5 +
+      120*s*u*v^2*w^4 + 78*s*u*v^2*w^3 + 72*s*u*v^2*w^2 + 24*s*u*v^2*w + 6*s*v^3*w^13 + 18*s*v^3*w^12 + 18*s*v^3*w^11 +
+      30*s*v^3*w^10 + 72*s*v^3*w^9 + 66*s*v^3*w^8 + 52*s*v^3*w^7 + 124*s*v^3*w^6 + 118*s*v^3*w^5 - 4*s*v^3*w^4 + 16*s*v^3*w^3
+      + 90*s*v^3*w^2 - 50*s*v^3*w - 92*s*v^3 + 3*u^4*w^12 + 9*u^4*w^11 + 10*u^4*w^10 + 15*u^4*w^9 + 26*u^4*w^8 + 17*u^4*w^7 +
+      13*u^4*w^6 + 25*u^4*w^5 + 12*u^4*w^4 + 2*u^4*w^3 + 8*u^4*w^2 + 5*u^4*w + 2*u^4 + 6*u^3*v*w^13 + 18*u^3*v*w^12 +
+      18*u^3*v*w^11 + 30*u^3*v*w^10 + 72*u^3*v*w^9 + 66*u^3*v*w^8 + 52*u^3*v*w^7 + 124*u^3*v*w^6 + 118*u^3*v*w^5 - 4*u^3*v*w^4
+      + 16*u^3*v*w^3 + 90*u^3*v*w^2 - 50*u^3*v*w - 92*u^3*v + 3*u^2*v^2*w^14 + 9*u^2*v^2*w^13 + 12*u^2*v^2*w^12 +
+      27*u^2*v^2*w^11 + 54*u^2*v^2*w^10 + 66*u^2*v^2*w^9 + 102*u^2*v^2*w^8 + 144*u^2*v^2*w^7 + 117*u^2*v^2*w^6 +
+      105*u^2*v^2*w^5 + 105*u^2*v^2*w^4 + 42*u^2*v^2*w^3 + 12*u^2*v^2*w^2 + 15*u^2*v^2*w + 6*u^2*v^2 + 6*u*v^3*w^11 +
+      24*u*v^3*w^10 + 40*u*v^3*w^9 + 54*u*v^3*w^8 + 80*u*v^3*w^7 + 82*u*v^3*w^6 + 60*u*v^3*w^5 + 56*u*v^3*w^4 + 46*u*v^3*w^3 +
+      18*u*v^3*w^2 + 6*u*v^3*w + 4*u*v^3 + 3*v^4*w^12 + 9*v^4*w^11 + 10*v^4*w^10 + 15*v^4*w^9 + 26*v^4*w^8 + 17*v^4*w^7 +
+      13*v^4*w^6 + 25*v^4*w^5 + 12*v^4*w^4 + 2*v^4*w^3 + 8*v^4*w^2 + 5*v^4*w + 2*v^4) * hw
+
+/-- The change of coordinates in the affine chart `s = 1`. -/
 theorem klein_identity {R : Type*} [CommRing R] {w u v : R}
     (hw : 1 + w + w ^ 2 + w ^ 3 + w ^ 4 + w ^ 5 + w ^ 6 = 0)
     (h : u ^ 3 * v + v ^ 3 + u = 0) {x y z : R}
@@ -41,40 +76,8 @@ theorem klein_identity {R : Type*} [CommRing R] {w u v : R}
     (hz : z = (1 + w + w ^ 3 + w ^ 4) + (w ^ 2 + w ^ 3) * v + u) :
     x ^ 4 + y ^ 4 + z ^ 4 + 3 * (w + w ^ 2 + w ^ 4) *
       (x ^ 2 * y ^ 2 + y ^ 2 * z ^ 2 + z ^ 2 * x ^ 2) = 0 := by
-  subst hx hy hz
-  linear_combination (96 * w ^ 5 + 160 * w ^ 4 + 80 * w ^ 3 + 80 * w ^ 2 + 160 * w + 96) * h +
-    (3*u^4*w^12 + 9*u^4*w^11 + 10*u^4*w^10 + 15*u^4*w^9 + 26*u^4*w^8 + 17*u^4*w^7 + 13*u^4*w^6 +
-        25*u^4*w^5 + 12*u^4*w^4 + 2*u^4*w^3 + 8*u^4*w^2 + 5*u^4*w + 2*u^4 + 6*u^3*v*w^13 +
-        18*u^3*v*w^12 + 18*u^3*v*w^11 + 30*u^3*v*w^10 + 72*u^3*v*w^9 + 66*u^3*v*w^8 +
-        52*u^3*v*w^7 + 124*u^3*v*w^6 + 118*u^3*v*w^5 - 4*u^3*v*w^4 + 16*u^3*v*w^3 + 90*u^3*v*w^2
-        - 50*u^3*v*w - 92*u^3*v + 6*u^3*w^11 + 24*u^3*w^10 + 40*u^3*w^9 + 54*u^3*w^8 +
-        80*u^3*w^7 + 82*u^3*w^6 + 60*u^3*w^5 + 56*u^3*w^4 + 46*u^3*w^3 + 18*u^3*w^2 + 6*u^3*w +
-        4*u^3 + 3*u^2*v^2*w^14 + 9*u^2*v^2*w^13 + 12*u^2*v^2*w^12 + 27*u^2*v^2*w^11 +
-        54*u^2*v^2*w^10 + 66*u^2*v^2*w^9 + 102*u^2*v^2*w^8 + 144*u^2*v^2*w^7 + 117*u^2*v^2*w^6 +
-        105*u^2*v^2*w^5 + 105*u^2*v^2*w^4 + 42*u^2*v^2*w^3 + 12*u^2*v^2*w^2 + 15*u^2*v^2*w +
-        6*u^2*v^2 + 6*u^2*v*w^13 + 30*u^2*v*w^12 + 60*u^2*v*w^11 + 90*u^2*v*w^10 + 156*u^2*v*w^9
-        + 204*u^2*v*w^8 + 180*u^2*v*w^7 + 198*u^2*v*w^6 + 210*u^2*v*w^5 + 120*u^2*v*w^4 +
-        78*u^2*v*w^3 + 72*u^2*v*w^2 + 24*u^2*v*w + 3*u^2*w^14 + 9*u^2*w^13 + 12*u^2*w^12 +
-        27*u^2*w^11 + 54*u^2*w^10 + 66*u^2*w^9 + 102*u^2*w^8 + 144*u^2*w^7 + 117*u^2*w^6 +
-        105*u^2*w^5 + 105*u^2*w^4 + 42*u^2*w^3 + 12*u^2*w^2 + 15*u^2*w + 6*u^2 + 6*u*v^3*w^11 +
-        24*u*v^3*w^10 + 40*u*v^3*w^9 + 54*u*v^3*w^8 + 80*u*v^3*w^7 + 82*u*v^3*w^6 + 60*u*v^3*w^5
-        + 56*u*v^3*w^4 + 46*u*v^3*w^3 + 18*u*v^3*w^2 + 6*u*v^3*w + 4*u*v^3 + 6*u*v^2*w^13 +
-        30*u*v^2*w^12 + 60*u*v^2*w^11 + 90*u*v^2*w^10 + 156*u*v^2*w^9 + 204*u*v^2*w^8 +
-        180*u*v^2*w^7 + 198*u*v^2*w^6 + 210*u*v^2*w^5 + 120*u*v^2*w^4 + 78*u*v^2*w^3 +
-        72*u*v^2*w^2 + 24*u*v^2*w + 6*u*v*w^13 + 30*u*v*w^12 + 60*u*v*w^11 + 90*u*v*w^10 +
-        156*u*v*w^9 + 204*u*v*w^8 + 180*u*v*w^7 + 198*u*v*w^6 + 210*u*v*w^5 + 120*u*v*w^4 +
-        78*u*v*w^3 + 72*u*v*w^2 + 24*u*v*w + 6*u*w^13 + 18*u*w^12 + 18*u*w^11 + 30*u*w^10 +
-        72*u*w^9 + 66*u*w^8 + 52*u*w^7 + 124*u*w^6 + 118*u*w^5 - 4*u*w^4 + 16*u*w^3 + 90*u*w^2 -
-        50*u*w - 92*u + 3*v^4*w^12 + 9*v^4*w^11 + 10*v^4*w^10 + 15*v^4*w^9 + 26*v^4*w^8 +
-        17*v^4*w^7 + 13*v^4*w^6 + 25*v^4*w^5 + 12*v^4*w^4 + 2*v^4*w^3 + 8*v^4*w^2 + 5*v^4*w +
-        2*v^4 + 6*v^3*w^13 + 18*v^3*w^12 + 18*v^3*w^11 + 30*v^3*w^10 + 72*v^3*w^9 + 66*v^3*w^8 +
-        52*v^3*w^7 + 124*v^3*w^6 + 118*v^3*w^5 - 4*v^3*w^4 + 16*v^3*w^3 + 90*v^3*w^2 - 50*v^3*w
-        - 92*v^3 + 3*v^2*w^14 + 9*v^2*w^13 + 12*v^2*w^12 + 27*v^2*w^11 + 54*v^2*w^10 +
-        66*v^2*w^9 + 102*v^2*w^8 + 144*v^2*w^7 + 117*v^2*w^6 + 105*v^2*w^5 + 105*v^2*w^4 +
-        42*v^2*w^3 + 12*v^2*w^2 + 15*v^2*w + 6*v^2 + 6*v*w^11 + 24*v*w^10 + 40*v*w^9 + 54*v*w^8
-        + 80*v*w^7 + 82*v*w^6 + 60*v*w^5 + 56*v*w^4 + 46*v*w^3 + 18*v*w^2 + 6*v*w + 4*v + 3*w^12
-        + 9*w^11 + 10*w^10 + 15*w^9 + 26*w^8 + 17*w^7 + 13*w^6 + 25*w^5 + 12*w^4 + 2*w^3 + 8*w^2
-        + 5*w + 2) * hw
+  rw [klein_identity_hom hw u v 1 hx (by rw [hy, mul_one]) (by rw [hz, mul_one])]
+  linear_combination 16 * (6 * w ^ 5 + 10 * w ^ 4 + 5 * w ^ 3 + 5 * w ^ 2 + 10 * w + 6) * h
 
 variable [IsAlgClosed k] [CharZero k]
 
@@ -83,7 +86,8 @@ set_option maxHeartbeats 1000000 in
 theorem _root_.RiemannRoch.IsKlein.exists_quartic {u v : E} (h : IsKlein k u v) :
     ∃ (t : k) (x y : E), Transcendental k x ∧ adjoin k {x, y} = ⊤ ∧
       x ^ 4 + y ^ 4 + 1 + algebraMap k E t * (x ^ 2 * y ^ 2 + y ^ 2 + x ^ 2) = 0 ∧
-      t ≠ -1 ∧ t ≠ 2 ∧ t ≠ -2 ∧ t ≠ 0 ∧ t ≠ 3 := by
+      t ≠ -1 ∧ t ≠ 2 ∧ t ≠ -2 ∧ t ≠ 0 ∧ t ≠ 3 ∧
+      ∃ w : k, 1 + w + w ^ 2 + w ^ 3 + w ^ 4 + w ^ 5 + w ^ 6 = 0 ∧ t = 3 * (w + w ^ 2 + w ^ 4) := by
   obtain ⟨w, hw⟩ := exists_primitiveRoot (k := k) (n := 7) (by norm_num)
   have hw0 : 1 + w + w ^ 2 + w ^ 3 + w ^ 4 + w ^ 5 + w ^ 6 = 0 := by
     have := hw.geom_sum_eq_zero (by norm_num)
@@ -191,7 +195,7 @@ theorem _root_.RiemannRoch.IsKlein.exists_quartic {u v : E} (h : IsKlein k u v) 
       w ^ 5 + w ^ 6) * r = 1 → t ≠ c := fun c s r hc h1 => by
     rw [hw0, zero_mul, add_zero, ← ht, h1, sub_self, zero_mul] at hc
     exact zero_ne_one hc
-  refine ⟨t, x / z, y / z, fun hal => ?_, htop, hrel, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨t, x / z, y / z, fun hal => ?_, htop, hrel, ?_, ?_, ?_, ?_, ?_, w, hw0, ht⟩
   · -- an algebraic `x / z` would make `y / z`, and so everything, algebraic
     haveI : Algebra.IsAlgebraic k k⟮x / z⟯ := isAlgebraic_adjoin_simple hal.isIntegral
     have hy' : IsAlgebraic k⟮x / z⟯ (y / z) := by
