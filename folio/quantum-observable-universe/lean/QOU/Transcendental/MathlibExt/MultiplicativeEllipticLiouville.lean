@@ -6,6 +6,7 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
+import QOU.Core.MulPeriodicZpow
 
 /-!
 # Multiplicative Elliptic Liouville and Theta-Multiplier Rigidity on `ℂ*`
@@ -57,21 +58,8 @@ open EllipticAnnulusWinding
 
 namespace MultiplicativeEllipticLiouville
 
-/-- Multiplicative `p`-periodicity on `ℂ \ {0}` propagates to all integer powers `p ^ k`. -/
-theorem mul_periodic_zpow {f : ℂ → ℂ} {p : ℂ} (hp : p ≠ 0)
-    (hper : ∀ z : ℂ, z ≠ 0 → f (p * z) = f z) (k : ℤ) {z : ℂ} (hz : z ≠ 0) :
-    f (p ^ k * z) = f z := by
-  induction k using Int.induction_on with
-  | zero => simp
-  | succ n ih =>
-    have hpow : p ^ ((n : ℤ) + 1) * z = p * (p ^ (n : ℤ) * z) := by
-      rw [zpow_add_one₀ hp, mul_comm (p ^ (n : ℤ)) p, mul_assoc]
-    rw [hpow, hper _ (mul_ne_zero (zpow_ne_zero _ hp) hz), ih]
-  | pred n ih =>
-    have hne : p ^ (-(n : ℤ) - 1) * z ≠ 0 := mul_ne_zero (zpow_ne_zero _ hp) hz
-    have hstep : p * (p ^ (-(n : ℤ) - 1) * z) = p ^ (-(n : ℤ)) * z := by
-      rw [← mul_assoc, mul_comm p _, ← zpow_add_one₀ hp]
-      congr 2
-      omega
-    rw [← hper _ hne, hstep, ih]
+/-! `mul_periodic_zpow` (multiplicative `p`-periodicity propagates to all integer powers
+`p ^ k`) is in `QOU.Core.MulPeriodicZpow`, over any commutative group with zero (strangler
+ratchet `transcendental-per-theorem`). -/
+
 end MultiplicativeEllipticLiouville

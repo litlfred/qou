@@ -37,10 +37,12 @@ theorem sum_re_deformedV_at_neg_one {x : ℝ}
       + (deformedV (-1, ((((-(1 / (1 - x))) : ℝ)) : ℂ))).re
       + (deformedV (-1, (((-x : ℝ)) : ℂ))).re
       = -Real.pi ^ 2 / 2 := by
-  obtain ⟨hr₁, hr₂, hr₃, hp0, hp1, hn₂, hn₃, hne₂, hne₃⟩ :=
-    levelSeven_orbit_data hx hlo hhi
   have hx0 : (0 : ℝ) < x := by linarith
   have h1x : (0 : ℝ) < 1 - x := by linarith
+  obtain ⟨hr₁, hr₂, hr₃, hp0, hp1, hn₂, hn₃, hne₂, hne₃⟩ :=
+    levelSeven_orbit_data hx (by linarith) hhi (mul_one_div_cancel hx0.ne')
+      (mul_one_div_cancel h1x.ne')
+  rw [mul_one_div] at hr₁ hp0 hp1
   -- the correction sums to −π²
   have hcorr := corr_sum_eq_neg_pi_sq hr₁ hr₂ hr₃ hp0 hp1 hn₂ hn₃ hne₂ hne₃
   -- the cyclotomic identity, transported to the analytic `L` by item 4

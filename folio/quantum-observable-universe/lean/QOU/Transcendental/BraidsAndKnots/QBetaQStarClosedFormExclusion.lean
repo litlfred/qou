@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Order.Monotone.Basic
+import QOU.BraidsAndKnots.QBetaQStarRootAnchor
 
 /-!
 # QOU.BraidKnot.QBetaQStarClosedFormExclusion
@@ -80,32 +81,11 @@ noncomputable def qstarShape (vol41 q : ℝ) : ℝ :=
   let QA : ℝ := |q ^ 2 - 2 * q - 1| * (q + 1) / (2 * q ^ 3)
   QA * Real.cos (alpha - b * hbar ^ 2 / 2) * (1 - u ^ 2) * (1 - vol41 * u ^ 3)
 
-/-- **Exclusion invariant (scope-(b)).** If the closed-form shape `Φ` is
-strictly decreasing on a set `I` containing the roots, then the
-S-channel-zero landmark strictly tracks the experimental anchor:
-a strictly larger measured anchor `Φ q₂` gives a strictly smaller root
-`q₂`. Hence `q*` is a non-constant function of the measured input
-`R = Q_codata/m_e`, i.e. NOT an experiment-independent closed-form
-mathematical constant.
-
-The `StrictAntiOn Φ I` hypothesis is the numerically-verified fact
-`Φ' < 0` near `q*` (`Φ'(q*) = -3.63`, 50 dps); the implication is
-sorry-free. -/
-theorem qstarRootStrictAntiInAnchor
-    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictAntiOn Φ I)
-    {q₁ q₂ : ℝ} (h1 : q₁ ∈ I) (h2 : q₂ ∈ I)
-    (hanchor : Φ q₁ < Φ q₂) : q₂ < q₁ :=
-  not_le.mp fun hle => not_le.mpr hanchor (hΦ.antitoneOn h1 h2 hle)
-
-/-- Corollary: the landmark is *uniquely* determined by the anchor — two
-roots of the same measured anchor coincide. This is the non-trivial
-direction (it uses the injectivity of a strictly decreasing function, `StrictAntiOn.injOn`,
-so `q*` is a well-defined single-valued function of `Q_codata/m_e`, and by
-`qstarRootStrictAntiInAnchor` a genuinely varying one). -/
-theorem qstarRootUniqueInAnchor
-    {Φ : ℝ → ℝ} {I : Set ℝ} (hΦ : StrictAntiOn Φ I)
-    {q₁ q₂ : ℝ} (h1 : q₁ ∈ I) (h2 : q₂ ∈ I)
-    (he : Φ q₁ = Φ q₂) : q₁ = q₂ :=
-  hΦ.injOn h1 h2 he
+/-! The two theorems about the roots, `qstarRootStrictAntiInAnchor` (a strictly decreasing
+`Φ` makes the root strictly decreasing in the anchor) and `qstarRootUniqueInAnchor` (the root is
+unique), are order theory and hold for any `Φ` from a linear order to a preorder. They are in
+`QOU.BraidsAndKnots.QBetaQStarRootAnchor` (strangler ratchet `transcendental-per-theorem`).
+The `StrictAntiOn qstarShape I` hypothesis they need here is the numerically verified fact
+`Φ' < 0` near `q*` (`Φ'(q*) = -3.63`, 50 dps). -/
 
 end QOU.BraidKnot.QBetaQStarClosedFormExclusion

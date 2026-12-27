@@ -21,18 +21,7 @@ hypothesis, not an axiom of the framework; no measured value enters.
 
 namespace QOU.Transcendental.MassTheory.LevelWeightSign
 
-/-- **For `j > 0` the level pole is unbounded below as `q → 1⁺`.** -/
-theorem levelPole_unbounded_below {j : ℝ} (hj : 0 < j) (M : ℝ) :
-    ∃ q : ℝ, 1 < q ∧ q < 2 ∧ levelPole j q < M := by
-  have hden : 0 < |M| + 1 + j := by positivity
-  have ht0 : 0 < j / (|M| + 1 + j) := div_pos hj hden
-  have ht1 : j / (|M| + 1 + j) < 1 := (div_lt_one hden).mpr (by linarith [abs_nonneg M])
-  refine ⟨1 + j / (|M| + 1 + j), by linarith, by linarith, ?_⟩
-  have hval : levelPole j (1 + j / (|M| + 1 + j)) = -(|M| + 1 + j) := by
-    unfold levelPole
-    rw [add_sub_cancel_left]
-    field_simp
-  rw [hval]
-  linarith [neg_abs_le M]
+/-! `levelPole_unbounded_below` is in `QOU.Core.LevelWeightSignAlgebra` (strangler ratchet
+`transcendental-per-theorem`). -/
 
 end QOU.Transcendental.MassTheory.LevelWeightSign

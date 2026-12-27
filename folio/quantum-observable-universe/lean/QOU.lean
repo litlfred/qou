@@ -2125,6 +2125,7 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
+import QOU.BraidsAndKnots.QBetaQStarRootAnchor
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
@@ -2913,6 +2914,7 @@ import QOU.Core.ModularSlotWeight
 import QOU.Core.MonomialAlgebraicCut
 import QOU.Core.MuCubicRootComplex
 import QOU.Core.MuCubicRootRealPart
+import QOU.Core.MulPeriodicZpow
 import QOU.Core.MultiplicativeFormalGroupDomain
 import QOU.Core.MultiplicityNotExtensiveCuts
 import QOU.Core.N18N32KmsModularPositivityBridge
@@ -2963,6 +2965,7 @@ import QOU.Core.PLParamGeneric
 import QOU.Core.PLSampleGeneric
 import QOU.Core.PLSampleTimes
 import QOU.Core.PadicNatDensity
+import QOU.Core.PascalReindex
 import QOU.Core.PauliRadialSplit
 import QOU.Core.PeriodConjectureCuts
 import QOU.Core.PeriodPhaseAlgebra
@@ -3699,6 +3702,7 @@ import QOU.MassTheory.BridgeAP1FromAether
 import QOU.MassTheory.BridgeASimpleFibreNotHecke
 import QOU.MassTheory.BridgeASl3Tower
 import QOU.MassTheory.BringMaximalDegeneration
+import QOU.MassTheory.BringResidueEnergyWeights
 import QOU.MassTheory.BringS4LegendreFamily
 import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import QOU.MassTheory.BringTwoAdicReduction
@@ -3750,6 +3754,7 @@ import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.DeuteronNaiveZMagnitude
 import QOU.MassTheory.DiagonalInsertionExpansionCommRing
 import QOU.MassTheory.DoorVParityNoIdentity
+import QOU.MassTheory.ElectronMassChartReading
 import QOU.MassTheory.ElectronPhaseTest
 import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
@@ -4907,6 +4912,7 @@ import QOU.Observations.QBirchSwinnertonDyer
 import QOU.Observations.QCltCut
 import QOU.Observations.QCltMarkovCumulantsAllOrders
 import QOU.Observations.QCltMarkovFourthMoment
+import QOU.Observations.QCltMarkovJonesVariance
 import QOU.Observations.QCltMarkovSecondMoment
 import QOU.Observations.QCltMarkovTopWindowCumulant
 import QOU.Observations.QCltTouchardRiordanMarkovTower

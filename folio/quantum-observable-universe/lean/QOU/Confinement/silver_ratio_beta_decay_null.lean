@@ -18,9 +18,11 @@ point for the `c_k` closed forms:
 * `hbarQ_eq_zero_iff`: `ℏ_q = 1 - q⁻¹` vanishes iff `q = 1`.
 
 The `Real.sqrt 2` and `Filter.Tendsto` specializations (`silver_ratio_polynomial_root`,
-`hoefsmit_b_squared_at_silver_ratio`, `crossing_energy_eq_one_iff`,
-`crossing_energy_one_not_on_unit_circle`, `tendsto_hbarQ_atTop`, `tendsto_volTerm_atTop`) live in
-`QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal` (`epic qou-dk7p`).
+`hoefsmit_b_squared_at_silver_ratio`, `crossing_energy_eq_one_iff`, `tendsto_hbarQ_atTop`,
+`tendsto_volTerm_atTop`) live in `QOU.Transcendental.Confinement.SilverRatioBetaDecayNullReal`
+(`epic qou-dk7p`). `crossing_energy_one_not_on_unit_circle` (`E_×(q) = 1` with `q > 0` forces
+`q ≠ 1`) uses neither and is here, moved from that module (strangler ratchet
+`transcendental-per-theorem`).
 
 -- Ref: [leitner2026] prop:neutron-qvalue-symbolic
 -- Ref: [wenzl1988] doi:10.1007/BF01404457 (Hecke Markov trace)
@@ -101,5 +103,13 @@ theorem hbarQ_eq_zero_iff (q : ℝ) (_hq : q ≠ 0) : hbarQ q = 0 ↔ q = 1 := b
     have h1 : q⁻¹ = 1 := by linarith
     exact inv_eq_one.mp h1
   · intro h; subst h; norm_num
+
+/-- **The unit-crossing-energy point is not on the unit circle.** -/
+theorem crossing_energy_one_not_on_unit_circle (q : ℝ) (hq : 0 < q)
+    (h : crossingEnergy q = 1) : |q| ≠ 1 := by
+  rw [abs_of_pos hq]
+  rintro rfl
+  unfold crossingEnergy heckeSkein at h
+  norm_num at h
 
 end QOU.ParticleInteractions.SilverRatioBetaDecayNull
