@@ -215,9 +215,9 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1596 | 1578 | **1578 sorry-free (98.9%)** |
-| | Conjectures (open) | 299 | 260 | **194 class-axiomatised (64.9%)** |
-| | Definitions | 366 | 360 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1612 | 1594 | **1594 sorry-free (98.9%)** |
+| | Conjectures (open) | 291 | 252 | **189 class-axiomatised (64.9%)** |
+| | Definitions | 368 | 362 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 12 | 12 | — |
@@ -510,6 +510,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.DedekindStability` | `DedekindStability.lean` |
 | `MathlibExt.DeligneGoncharovNumbers` | `DeligneGoncharovNumbers.lean` |
 | `MathlibExt.DemazureOperator` | `DemazureOperator.lean` |
+| `MathlibExt.DepthTwoModel` | `DepthTwoModel.lean` |
+| `MathlibExt.DepthTwoPrimitive` | `DepthTwoPrimitive.lean` |
+| `MathlibExt.DepthTwoRationalK` | `DepthTwoRationalK.lean` |
 | `MathlibExt.DerivationConnection` | `DerivationConnection.lean` |
 | `MathlibExt.DerivationFunctions` | `DerivationFunctions.lean` |
 | `MathlibExt.DetFin` | `DetFin.lean` |
@@ -904,6 +907,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.MatrixSemisimple` | `MatrixSemisimple.lean` |
 | `MathlibExt.MatrixSemisimpleGeneral` | `MatrixSemisimpleGeneral.lean` |
 | `MathlibExt.MatrixSpecialization` | `MatrixSpecialization.lean` |
+| `MathlibExt.MatrixUnitsDivide` | `MatrixUnitsDivide.lean` |
 | `MathlibExt.MatrixUnitsOfCoordinates` | `MatrixUnitsOfCoordinates.lean` |
 | `MathlibExt.MayerVietorisChains` | `MayerVietorisChains.lean` |
 | `MathlibExt.MayerVietorisEuler` | `MayerVietorisEuler.lean` |
@@ -1051,6 +1055,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.Polylogarithm` | `Polylogarithm.lean` |
 | `MathlibExt.PolylogWords` | `PolylogWords.lean` |
 | `MathlibExt.PolynomialCompCMulX` | `PolynomialCompCMulX.lean` |
+| `MathlibExt.PolynomialLtTwoPow` | `PolynomialLtTwoPow.lean` |
 | `MathlibExt.PolytopeEdges` | `PolytopeEdges.lean` |
 | `MathlibExt.PolytopeFaces` | `PolytopeFaces.lean` |
 | `MathlibExt.PositiveBraidWord` | `PositiveBraidWord.lean` |
@@ -1538,8 +1543,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AlgebraicComplexity.*` | `2 files` |
 | `MathlibExt.AmenableCollapse.*` | `7 files` |
 | `MathlibExt.AngleStructure.*` | `3 files` |
+| `MathlibExt.AnnularSkein.*` | `4 files` |
 | `MathlibExt.BirkhoffGuenther.*` | `3 files` |
 | `MathlibExt.BostConnes.*` | `12 files` |
+| `MathlibExt.BraidThreeDimThree.*` | `10 files` |
 | `MathlibExt.BringResidueForm.*` | `2 files` |
 | `MathlibExt.CasimirRoots.*` | `5 files` |
 | `MathlibExt.CategoryTheory.*` | `10 files` |
@@ -1569,7 +1576,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.KleinIcosahedral.*` | `10 files` |
 | `MathlibExt.KLR.*` | `19 files` |
 | `MathlibExt.KZHolonomy.*` | `17 files` |
-| `MathlibExt.LieCohomology.*` | `37 files` |
+| `MathlibExt.LieCohomology.*` | `41 files` |
 | `MathlibExt.LinearAlgebra.*` | `3 files` |
 | `MathlibExt.LinkDiagram.*` | `6 files` |
 | `MathlibExt.LRSymmetry.*` | `10 files` |
