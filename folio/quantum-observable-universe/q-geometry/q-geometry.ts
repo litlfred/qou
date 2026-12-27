@@ -175,6 +175,8 @@ export default chapter({
       label: "sec:q-geometry-knot-volumes",
       renamedFrom: ["sec:ideal-sines-five-two-saddle-collision"],
       blocks: [
+        "gluing-criterion",
+        "gluing-criterion-proof",
         "gluing-equations-do-not-detect-hyperbolicity",
         "gluing-equations-do-not-detect-hyperbolicity-proof",
         "gluing-certification-mechanical-reach",
