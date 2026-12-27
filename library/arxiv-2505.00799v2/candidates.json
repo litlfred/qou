@@ -66,13 +66,14 @@
    "block_id": "cor-sec-002-01",
    "block_iri": "library/arxiv-2505.00799v2/blocks/cor-sec-002-01",
    "claim_id": "arxiv-2505.00799v2#corollary:1.6",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence/Corollary16.lean:mcSpirit_rolen_corollary_1_6",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/McSpiritRolenModularResurgence.lean:McSpiritRolenCor16"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "Named hypothesis; no Lean proof.",
-   "lean_updated": "2026-12-23 qou-lrbl (session_01Qmmkt7PMZNBmBucEeLrTrE)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved for Fantini–Rella's notions without the Euler product (mcSpirit_rolen_corollary_1_6), under errata (a) to (g) of McSpiritRolenModularResurgence.lean. Clause (a): cusp forms vanishing at every cusp. Clause (b): there is no such Maass waveform on SL_2(Z), which is proved, so the clause is empty. Clause (c): the singular part of the expansion at 0 is split off. McSpiritRolenCor16 is the earlier statement for an abstract resurgence theory; it stays a named hypothesis.",
+   "lean_updated": "2026-12-27 qou-dewl (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "definition",

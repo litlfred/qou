@@ -138,9 +138,9 @@ lemma isPL_shiftAmount (b : ι → E →ᵃ[𝕜] 𝕜) : IsPL 𝕜 (shiftAmount
 variable (b : ι → E →ᵃ[𝕜] 𝕜) (w : E)
 
 /-- `x ↦ x + max 0 (minᵢ b i x) • w`. -/
-def shift (x : E) : E := x + shiftAmount b x • w
+def shiftMap (x : E) : E := x + shiftAmount b x • w
 
-/-- The affine functions whose shift amount undoes `shift b w`. -/
+/-- The affine functions whose shift amount undoes `shiftMap b w`. -/
 def unshiftFun (i : ι) : E →ᵃ[𝕜] 𝕜 := (1 + (b i).linear w)⁻¹ • b i
 
 omit [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Fintype ι] [Nonempty ι] in
@@ -154,11 +154,11 @@ variable {b w} (hw : ∀ i, -1 < (b i).linear w)
 include hw
 
 lemma shiftAmount_unshiftFun_shift (x : E) :
-    shiftAmount (unshiftFun b w) (shift b w x) = shiftAmount b x := by
+    shiftAmount (unshiftFun b w) (shiftMap b w x) = shiftAmount b x := by
   obtain ⟨h0, h1, i, hi⟩ := (shiftAmount_eq_iff b x _).mp rfl
   set t := shiftAmount b x with ht
   have hp : ∀ i, 0 < 1 + (b i).linear w := fun i => by linarith [hw i]
-  have e : ∀ i, unshiftFun b w i (shift b w x) =
+  have e : ∀ i, unshiftFun b w i (shiftMap b w x) =
       (b i x + t * (b i).linear w) / (1 + (b i).linear w) := fun i => by
     change (1 + (b i).linear w)⁻¹ * b i (x + t • w) = _
     rw [apply_add_smul, div_eq_inv_mul]
@@ -188,13 +188,13 @@ lemma shiftAmount_sub (y : E) :
 
 /-- **The shift is a bijection**, with an explicit piecewise-linear inverse. -/
 def shiftEquiv : E ≃ E where
-  toFun := shift b w
+  toFun := shiftMap b w
   invFun y := y - shiftAmount (unshiftFun b w) y • w
   left_inv x := by
     simp only [shiftAmount_unshiftFun_shift hw]
-    simp [shift]
+    simp [shiftMap]
   right_inv y := by
-    simp only [shift, shiftAmount_sub hw, sub_add_cancel]
+    simp only [shiftMap, shiftAmount_sub hw, sub_add_cancel]
 
 lemma shiftEquiv_apply (x : E) : shiftEquiv hw x = x + shiftAmount b x • w := rfl
 
