@@ -17,6 +17,10 @@ Neither assumption is derived.
    its space with spacetime. Reason for the choice: the symmetry group S4 of a coordinate direction acts irreducibly on the three directions left over, so motion is the same in every direction of space (by hand).
    With time across a root wall instead, the energy of motion depends on direction, by a relative amount of about (ln q)^2/2 (by hand, agrees with a numerical check).
 
+**Relation to the ruling of 04:22Z the same day ("One coordinate for all four").** That ruling makes the x5 of N64, the coordinate the proton match singles out, and two others one coordinate, and assigns the proton's three strands and
+its axis to the other four. It also says that N64 as written does not call this coordinate time. If the time coordinate here is taken to be that same x5, the four links of section 1 are the three strands and the axis. That
+identification has not been ruled on, and nothing below uses it.
+
 ## 1. Space and time on this lattice: histories on four links
 
 A point of A4* is five whole numbers, up to adding the same number to all. Set the fifth to zero. Then **every point is exactly one count of how often each of four links was used** (`exists_unique_history`).
