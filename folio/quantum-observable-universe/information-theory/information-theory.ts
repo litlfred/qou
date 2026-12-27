@@ -169,7 +169,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Legendre mass--energy equivalence and photon threading",
+      title: "Legendre mass--energy equivalence",
       label: "sec:speed-of-light",
       blocks: [
         "speed-of-light-intro",
@@ -180,8 +180,6 @@ export default chapter({
         "mass-energy-equivalence-interpretation",
         "mass-energy-electron-check",
         "mass-energy-pair-creation",
-        "photon-threading-mass",
-        "photon-threading-mass-interpretation",
       ],
     }),
     section({

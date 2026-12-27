@@ -1,0 +1,526 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-gr-qc-0005017v3",
+ "status": "determined",
+ "body_size": 12.0,
+ "footnotes": [
+  {
+   "id": "fn-p011-1",
+   "page": 11,
+   "mark": "2",
+   "text": "n",
+   "marks": [
+    {
+     "page": 11,
+     "context": "p(n)e"
+    },
+    {
+     "page": 11,
+     "context": "1 −e"
+    }
+   ],
+   "block": "library/arxiv-gr-qc-0005017v3/blocks/prose-sec-006"
+  }
+ ],
+ "uncalled_notes": [
+  {
+   "id": "fn-p011-2",
+   "page": 11,
+   "mark": "2",
+   "text": "πiτ \u0011N",
+   "block": "library/arxiv-gr-qc-0005017v3/blocks/prose-sec-006"
+  }
+ ],
+ "unlinked_marks": [
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "[L"
+  },
+  {
+   "page": 3,
+   "mark": "n",
+   "context": "[Lm, L"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "[Lm, Ln] = (m −n)L"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "12"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "12m(m"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "12m(m2 −1)δ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "12m(m2 −1)δm+n,"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "= (m −n)¯L"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "12"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "12m(m"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "12m(m2 −1)δ"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "12m(m2 −1)δm+n,"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "Z(τ, ¯τ) = Tre"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "Z(τ, ¯τ) = Tre2πiτL"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "Z(τ, ¯τ) = Tre2πiτL0e−2πi¯τ ¯L"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "ρ(∆,¯∆)e"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "necessary,butitsimpliﬁesthecomputation),andletq= e"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "cessary,butitsimpliﬁesthecomputation),andletq= e2πiτand¯q= e"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "(2πi)"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "Tre"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "Tre2πi(L"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "24)τe−2πi(¯L"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "6τ"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "ρ(∆)e"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "ρ(∆)e2πi(∆−∆0)τ= ρ(∆0) + ρ(∆1)e"
+  },
+  {
+   "page": 4,
+   "mark": "1",
+   "context": "dτ e−2πi∆τe−2πi∆0"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "Byconstruction,˜Z(−1/τ)approachesaconstant,ρ(∆0),forlargeτ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "dτ e"
+  },
+  {
+   "page": 4,
+   "mark": "0",
+   "context": "(τ−τ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "(τ−τ0)"
+  },
+  {
+   "page": 4,
+   "mark": "3",
+   "context": "τ"
+  },
+  {
+   "page": 4,
+   "mark": "4",
+   "context": "e"
+  },
+  {
+   "page": 4,
+   "mark": "3",
+   "context": "4a"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ds"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ds2= −N"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ds2= −N2dt"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ds2= −N2dt2+ N−2dr"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ds2= −N2dt2+ N−2dr2+ r"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "−8GM+r"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ℓ2+16G"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "ℓ2+16G2J"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "r"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "r"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "hevacuumEinsteinﬁeldequationswithacosmologicalconstantΛ=−1/ℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "2= 4GMℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "8Gℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "∆=(r+ + r−)"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "¯∆=(r+ −r−)"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "8Gℓ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "(r"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "(r2+ −r"
+  },
+  {
+   "page": 5,
+   "mark": "3",
+   "context": "(r2+ −r2−)"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "+−r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "G"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "κ =r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "+−r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "ℓ"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "N−k"
+  },
+  {
+   "page": 6,
+   "mark": "r",
+   "context": "N−k2"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "N−k2r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "ℓ"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "ρ"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "ρ0(N)ρ"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "ρ(N) ∼N−3/4e"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "condition∆= 0,thatis,N= k"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "condition∆= 0,thatis,N= k2r"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "+/ℓ"
+  },
+  {
+   "page": 6,
+   "mark": "a",
+   "context": "+/ℓ2.Wethusobtain"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "topology M×S"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "andconsideringacollectionofD-braneswrappedaroundcyclesofM× S"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "Tocountstates,onetakestheradiusoftheS"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "thelow-energyexcitationsoftheD-branesintermsofﬁeldsmovingonS"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "ThesigmamodeldescribingtheexcitationsonS"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "c ≈3Q"
+  },
+  {
+   "page": 8,
+   "mark": "1",
+   "context": "reQFisthe Ramond-Ramond chargeandQHis themomentumaroundthe S"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "QHQ"
+  },
+  {
+   "page": 9,
+   "mark": "i",
+   "context": "2 sinh 2δ"
+  },
+  {
+   "page": 9,
+   "mark": "3",
+   "context": "4µ"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "−J"
+  },
+  {
+   "page": 9,
+   "mark": "i",
+   "context": "cosh δ"
+  },
+  {
+   "page": 10,
+   "mark": "0",
+   "context": "ln ρ(∆) = S"
+  },
+  {
+   "page": 10,
+   "mark": "0",
+   "context": "2 ln S"
+  },
+  {
+   "page": 10,
+   "mark": "c",
+   "context": "2 ln S0 + ln"
+  },
+  {
+   "page": 10,
+   "mark": "c",
+   "context": "2 ln(SLSR) + ln(cL"
+  },
+  {
+   "page": 10,
+   "mark": "a",
+   "context": "2ln SB−H,butrathertakes"
+  },
+  {
+   "page": 11,
+   "mark": "1",
+   "context": "theintegral(2.6),however:onemustsimplyreplace˜Z(−1/τ)by(−iτ)"
+  },
+  {
+   "page": 11,
+   "mark": "0",
+   "context": "Thistranslatesintoatermf(τ"
+  },
+  {
+   "page": 11,
+   "mark": "0",
+   "context": "Thistranslatesintoatermf(τ0) = (−iτ"
+  },
+  {
+   "page": 11,
+   "mark": "1",
+   "context": "Thistranslatesintoatermf(τ0) = (−iτ0)"
+  },
+  {
+   "page": 11,
+   "mark": "1",
+   "context": "Thistranslatesintoatermf(τ0) = (−iτ0)1/2= (−b/a)"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "givingafactorof(−iτ"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "τ"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "τ2→τ"
+  },
+  {
+   "page": 13,
+   "mark": "n",
+   "context": "ofthecurvaturewillhaveacouplingconstantofdimension[L]2"
+  },
+  {
+   "page": 13,
+   "mark": "2",
+   "context": "atmostafactorofA"
+  },
+  {
+   "page": 14,
+   "mark": "0",
+   "context": "Thenexttermsintheexpansion,thoseoforderA"
+  }
+ ]
+}

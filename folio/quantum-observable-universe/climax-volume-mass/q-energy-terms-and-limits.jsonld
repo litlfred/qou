@@ -17,8 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-q-energy",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
-    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism"
+    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-q-energy",
   "tags": [

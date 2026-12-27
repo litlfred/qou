@@ -1,22 +1,10 @@
 import Mathlib.Tactic
 
 /-!
-# The algebraic pole half of `conj:algebraic-geometric-dilog-equivalence`
+# The zeros of `(x; q)_n`
 
-`conj:algebraic-geometric-dilog-equivalence` (mass-theory) is **downstream of
-the Kashaev–Murakami–Murakami volume conjecture** and is therefore, per
-AGENTS.md §3b and the anti-laundering rule, a genuine **conjecture** — not
-provable by axiomatisation. Its *asymptotic/geometric* content (partial product
-→ Bloch–Wigner volume; poles ↔ ideal-tetrahedron cusps) is the volume
-conjecture and stays open in general (the **figure-eight** case is the known
-theorem of Andersen–Hansen 2006 / Ohtsuki).
-
-Its **algebraic half is unconditionally a theorem**, and this file proves it
-sorry-free: the q-Pochhammer partial denominator `(x;q)_n = ∏_{k<n}(1 − x qᵏ)`
-vanishes **exactly** at the poles `x = q^{-k}`, `k < n`. This is the rigorous
-"pole" side of the pole-to-cusp bijection — the seed data that
-`thurston-relaxation.md` feeds to the Newton solve. It does **not** establish
-the cusp correspondence (geometric, conjectural).
+The q-Pochhammer partial denominator `(x;q)_n = ∏_{k<n}(1 − x qᵏ)` vanishes **exactly** at
+`x = q^{-k}`, `k < n`. These zeros are not cusp conditions (`prop:q-product-zeros-not-cusps`).
 
 Base ring: a generic `[CommRing K]` (with `q : Kˣ` supplying negative powers
 `q^{-k}` and `[NoZeroDivisors K]` for the exact zero-locus converse). No `ℝ` —
@@ -37,8 +25,7 @@ theorem qPochDenom_succ {K : Type*} [CommRing K] (q x : K) (n : ℕ) :
     qPochDenom q x (n + 1) = (1 - x * q ^ n) * qPochDenom q x n := Eq.refl _
 
 /-- **The pole vanishing.** `(x; q)_n` vanishes at each pole `x = q^{-j}`,
-    `j < n` — the algebraic, unconditional half of the pole-to-cusp bijection
-    (`conj:algebraic-geometric-dilog-equivalence §1`). -/
+    `j < n` . -/
 theorem qPochDenom_eq_zero_at_pole {K : Type*} [CommRing K] (q : Kˣ)
     (n j : ℕ) (hj : j < n) :
     qPochDenom (q : K) ((q ^ (-(j : ℤ)) : Kˣ) : K) n = 0 := by

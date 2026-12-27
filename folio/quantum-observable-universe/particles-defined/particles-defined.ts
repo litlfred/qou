@@ -89,7 +89,13 @@ export default chapter({
     section({
       title: "Pilot waves",
       label: "sec:particles-defined-pilot-waves",
-      blocks: ["pilot-wave-scope"],
+      blocks: [
+        "pilot-wave-scope",
+        "wave-step",
+        "wave-step-photon-directions",
+        "wave-step-photon-directions-proof",
+        "intrinsic-photon-directions",
+      ],
     }),
     section({
       title: "Leptons",
@@ -135,6 +141,7 @@ export default chapter({
       blocks: [
         "pd-quarks-guide",
         "quark",
+        "nuclear-isospin",
         "up-quark",
         "down-quark",
         "strange-quark",

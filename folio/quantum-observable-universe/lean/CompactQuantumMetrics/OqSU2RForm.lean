@@ -23,12 +23,12 @@ Write `t₀₀ = α, t₀₁ = β, t₁₀ = γ, t₁₁ = δ` and `Δx = x₁ �
 
 ## How it is built
 
-* `lam : O → M₂(R)` sends `t_{ij}` to the matrix `L_{ij}` with `(L_{ij})_{kl} = r(t_{ij}, t_{kl})`;
+* `lamHom : O → M₂(R)` sends `t_{ij}` to the matrix `L_{ij}` with `(L_{ij})_{kl} = r(t_{ij}, t_{kl})`;
   it respects the seven relations (`lQuad`).
 * The second slot: `G : O → (End O)ᵐᵒᵖ` sends `t_{kl}` to the left-invariant operator
-  `X_{kl} = (id ⊗ f_{kl})Δ`, `f_{kl}(x) = lam(x)_{kl}`. Its relations reduce, through
+  `X_{kl} = (id ⊗ f_{kl})Δ`, `f_{kl}(x) = lamHom(x)_{kl}`. Its relations reduce, through
   `X_φ ∘ X_ψ = X_{φ ⋆ ψ}` (coassociativity), to two invariance statements for the
-  Kronecker matrix `Λ(x) = (lam ⊗ lam)Δx` and the `q`-antisymmetric vector
+  Kronecker matrix `Λ(x) = (lamHom ⊗ lamHom)Δx` and the `q`-antisymmetric vector
   `w = e₁ ⊗ e₀ - q e₀ ⊗ e₁`: `Λ(x) w = ε(x) w` (`wcol_all`) and `wᵀ Λ(x) = ε(x) wᵀ`
   (`wrow_all`). Each defines a subalgebra, so it is checked on generators.
 * `r(x, y) = ε(G(y) x)`. CQ2 holds by construction (`G_unop`). CQ1 is the statement that `O`
@@ -268,21 +268,21 @@ theorem lQuad : IsOqSU2Quadruple (R := R) (s ^ 2) (Lα s) (0 : Matrix (Fin 2) (F
 
 /-- The algebra map `λ : O_q(SU(2)) → M₂(R)`, `t_{ij} ↦ L_{ij}`: the matrix coefficients
 of the form against the generators in the second slot. -/
-noncomputable def lam : A →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
+noncomputable def lamHom : A →ₐ[R] Matrix (Fin 2) (Fin 2) R :=
   liftQuadruple (s ^ 2) _ _ _ _ (lQuad s)
 
-@[simp] theorem lam_alpha : lam s (α (s ^ 2)) = Lα s := liftQuadruple_alpha ..
-@[simp] theorem lam_beta : lam s (β (s ^ 2)) = 0 := liftQuadruple_beta ..
-@[simp] theorem lam_gamma : lam s (γ (s ^ 2)) = Lγ s := liftQuadruple_gamma ..
-@[simp] theorem lam_delta : lam s (δ (s ^ 2)) = Lδ s := liftQuadruple_delta ..
+@[simp] theorem lam_alpha : lamHom s (α (s ^ 2)) = Lα s := liftQuadruple_alpha ..
+@[simp] theorem lam_beta : lamHom s (β (s ^ 2)) = 0 := liftQuadruple_beta ..
+@[simp] theorem lam_gamma : lamHom s (γ (s ^ 2)) = Lγ s := liftQuadruple_gamma ..
+@[simp] theorem lam_delta : lamHom s (δ (s ^ 2)) = Lδ s := liftQuadruple_delta ..
 
 /-- The matrix-coefficient functional `x ↦ λ(x)_{kl}`. -/
 noncomputable def fc (k l : Fin 2) : A →ₗ[R] R where
-  toFun x := lam s x k l
+  toFun x := lamHom s x k l
   map_add' x y := by simp
   map_smul' c x := by simp
 
-@[simp] theorem fc_apply (k l : Fin 2) (x : A) : fc s k l x = lam s x k l := rfl
+@[simp] theorem fc_apply (k l : Fin 2) (x : A) : fc s k l x = lamHom s x k l := rfl
 
 /-- `Λ(xy) = Λ(x) Λ(y)` for the Kronecker matrix `Λ(x)_{(k₁,k₂),(l₁,l₂)} = (f_{k₁l₁} ⋆ f_{k₂l₂})(x)`. -/
 theorem cv_fc_mul (k₁ l₁ k₂ l₂ : Fin 2) (x y : A) :
@@ -322,7 +322,7 @@ theorem cv_algebraMap (φ ψ : A →ₗ[R] R) (c : R) :
     LinearMap.mul'_apply, Algebra.algebraMap_eq_smul_one, map_smul, smul_eq_mul, mul_assoc]
 
 theorem lam_algebraMap (c : R) (k l : Fin 2) :
-    lam s (algebraMap R A c) k l = if k = l then c else 0 := by
+    lamHom s (algebraMap R A c) k l = if k = l then c else 0 := by
   rw [AlgHom.commutes, Matrix.algebraMap_matrix_apply]; simp
 
 theorem counit_algebraMap' (c : R) : counit (s ^ 2) (algebraMap R A c) = c := AlgHom.commutes _ _
@@ -538,13 +538,13 @@ theorem G_unop_apply (y x : A) :
     (G s y).unop x = leftInvOp (s ^ 2) ((rForm s).flip y) x := by rw [G_unop]
 
 /-- `r(x, t_{kl}) = λ(x)_{kl}`. -/
-theorem rForm_alpha (x : A) : rForm s x (α (s ^ 2)) = lam s x 0 0 := by
+theorem rForm_alpha (x : A) : rForm s x (α (s ^ 2)) = lamHom s x 0 0 := by
   simp [rForm_apply, counit_leftInvOp]
-theorem rForm_beta (x : A) : rForm s x (β (s ^ 2)) = lam s x 0 1 := by
+theorem rForm_beta (x : A) : rForm s x (β (s ^ 2)) = lamHom s x 0 1 := by
   simp [rForm_apply, counit_leftInvOp]
-theorem rForm_gamma (x : A) : rForm s x (γ (s ^ 2)) = lam s x 1 0 := by
+theorem rForm_gamma (x : A) : rForm s x (γ (s ^ 2)) = lamHom s x 1 0 := by
   simp [rForm_apply, counit_leftInvOp]
-theorem rForm_delta (x : A) : rForm s x (δ (s ^ 2)) = lam s x 1 1 := by
+theorem rForm_delta (x : A) : rForm s x (δ (s ^ 2)) = lamHom s x 1 1 := by
   simp [rForm_apply, counit_leftInvOp]
 
 /-- **Generator values.** With `t₀₀ = α, t₀₁ = β, t₁₀ = γ, t₁₁ = δ`:

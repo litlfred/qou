@@ -17,5 +17,10 @@
     ]
   },
   "note": "arXiv:2611.04022v1 [math.RA], 2 Nov 2026. Preprint, not refereed; declares AI-assisted research and manuscript preparation. Uses: Proposition 18.1 (formalised), Theorems 1.2 and 19.4 (cited).",
-  "URL": "https://arxiv.org/abs/2611.04022"
+  "URL": "https://arxiv.org/abs/2611.04022",
+  "library": {
+    "docId": "arxiv-2611.04022v1",
+    "dir": "library/arxiv-2611.04022v1",
+    "stage": "candidates"
+  }
 }

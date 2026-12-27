@@ -5,9 +5,8 @@ export default proposition({
   title:
     "$S_3$-trivial share of the half-symmetric part of $H_4$ under $S_4 \\downarrow S_3$ branching",
   lean: { ref: "qou:QOU.BraidsAndKnots.s4_s3_half_symmetric_projection" },
-  uses: [],
+  uses: ["thm:borromean-complement"],
   cites: [
-    "adams1985hyperbolic",
     "wenzl1988",
     "james1984representation",
   ],

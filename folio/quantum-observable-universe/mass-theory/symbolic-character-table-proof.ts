@@ -13,4 +13,5 @@ export default proof({
     { kind: "status", date: "2026-12-11", body: "Was the proof of the former proposition. The block is now conj:symbolic-character-table (bean qou-d7kc) because no Lean proves the character values, so this text is the argument towards it, not a proof." },
   ],
   cites: ["hoefsmit1974", "sagan2001", "geckpfeiffer2000"],
+  citedSteps: [{ cite: "hoefsmit1974" }, { cite: "sagan2001" }],
 });

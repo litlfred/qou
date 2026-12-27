@@ -77,7 +77,7 @@ Write the summand as `exp(V(z)/ħ' + g(z, ħ'))` and expand at the geometric poi
 | Piece | Status |
 |---|---|
 | Critical equation `x² − x + 1 = 0`; the two points are Galois conjugates | algebraic, provable in Core |
-| Gap `= V(x₋) − V(x₊) = 2i Vol` | algebraic up to the naming bridge `Vol = 2 Im Li₂(e^{iπ/3})` (T3, Bridges/Periods) |
+| Gap `= V(x₋) − V(x₊) = 2i Vol` | proved in Lean, and equal to a period of the A-polynomial (§5) |
 | `B` is the Lagrange-inverse sum `G(z(w)) dz/dζ` | formal, provable in Core once the all-k series is defined |
 | Holomorphic until (a), (b) or (c) | one analytic step: continuation of an inverse function (T2) |
 | (c) lies beyond (a) | estimate; exact positions still to check |
@@ -92,3 +92,65 @@ GGM put singularities at `±ι`, and a pair at `±A` would explain the even/odd
 oscillation that sank P2.
 
 No measured value is used anywhere in this note.
+
+## 5. The gap is a period of the A-polynomial (2026-12-27, bean `qou-3jgd`)
+
+The critical gap of §1 is `2i Vol(4₁)`. This section proves that it is also an integral of the
+regulator form `log |L| d arg M − log |M| d arg L` along a path on the curve `A(L, M) = 0` of
+`4₁`. Lean: `QOU/Transcendental/MassTheory/FigureEightConeVolume.lean` and its submodules, with
+the ring identity in `QOU/MassTheory/FigureEightConeCurve.lean`.
+
+**Literature.** Murakami (arXiv math/0308002, Theorem 1.2) finds
+`2Λ(πr + θ/2) − 2Λ(πr − θ/2)`, `cos θ = cos 2πr − 1/2`, as `r` times a limit of the coloured
+Jones polynomials of `4₁`, and his Remark 1.4 identifies it with the volume of the cone-manifold
+of cone angle `2π|1 − r|`. Tran and Yadav (arXiv 2510.02095) give integral formulas for two-bridge
+knot cone-manifolds. The formula below is therefore known. What is new here is the proof in Lean
+and the statement on the A-polynomial curve that the corpus uses.
+
+**The path.** Divide `A(L, M) = M⁴L² − (M⁸ − M⁶ − 2M⁴ − M² + 1)L + M⁴` by `M⁴L`. The curve becomes
+`L + L⁻¹ = M⁴ + M⁻⁴ − M² − M⁻² − 2`, over any commutative ring in which `L` and `M` are units
+(`A41_neg_eq_zero_iff`). Put `M = e^{iθ/2}`, the holonomy of a meridian of a cone structure of
+angle `θ`. The right side is then `−2(1 + cos θ − cos 2θ)`. For `0 ≤ θ ≤ 2π/3` the bracket is at
+least `1`, because it equals `1 + (1 − cos θ)(1 + 2 cos θ)`. So the two solutions are
+`L = −e^{±ℓ(θ)}` with `cosh ℓ(θ) = 1 + cos θ − cos 2θ` (`A41_cone_path`). The path starts at the
+complete structure `(L, M) = (−1, 1)` and ends at `θ = 2π/3`, where `ℓ` is `0` again. On it
+`log |M| = 0`, so the regulator form is `½ ℓ(θ) dθ`.
+
+**The primitive.** The summand of the coloured Jones polynomial with `M² = e^{iθ}` is a product of
+factors `2 cos θ − 2 cos φ`. Its size stops changing where such a factor has absolute value `1`,
+which gives the critical angle `ψ` with `cos ψ = cos θ − 1/2`. The value there is
+
+    W(θ) = Cl₂(ψ + θ) + Cl₂(ψ − θ).
+
+Since `Cl₂′(t) = −log(2 sin(t/2))`, put `a = 2 sin((ψ+θ)/2)` and `b = 2 sin((ψ−θ)/2)`. Both are
+positive for `0 < θ < 2π/3`, because `θ < ψ < π` there. Then
+
+    W′(θ) = −ψ′(θ) · log(ab) − (log a − log b).
+
+The first term vanishes, because `ab = 2 cos θ − 2 cos ψ = 1`. That is the critical equation, and
+it is why the derivative of `ψ` never has to be computed. For the second term,
+`a² + b² = 4(1 − cos θ cos ψ) = 2(1 + cos θ − cos 2θ)`, so `a/b + b/a = 2 cosh ℓ(θ)`. As `a ≥ b`,
+`log a − log b = ℓ(θ)`. Hence `W′ = −ℓ` (`hasDerivAt_coneVolume`), which is the Schläfli formula
+on this path.
+
+**The endpoints.** At `θ = 2π/3` one has `ψ = π`, and
+`W = Cl₂(5π/3) + Cl₂(π/3) = 0`, because `Cl₂(2π − t) = −Cl₂(t)`. `W` is continuous on the closed
+interval, so for every `0 ≤ α ≤ 2π/3`
+
+    ∫_α^{2π/3} ℓ(θ) dθ = Cl₂(ψ + α) + Cl₂(ψ − α)        (`integral_coneLength`).
+
+At `α = 0` the critical angle is `ψ = π/3`, the critical point `x₊ = e^{iπ/3}` of §1, and the right
+side is `2 Cl₂(π/3) = Vol(4₁)`.
+
+**The gap.** On the unit circle the two dilogarithm series of `V` converge absolutely, and
+subtracting them term by term gives `V(iθ) = −2i Cl₂(θ)` (`potential_on_circle`; the potential is
+defined only where both series converge). So
+(`volume_eq_period`)
+
+    V(−iπ/3) − V(iπ/3) = 4i Cl₂(π/3) = 2i ∫₀^{2π/3} log |L| dθ.
+
+**What this settles and what it does not.** The number expected as the position of the first
+Borel singularity is a period of the A-polynomial. The table of §4 is otherwise unchanged: that the
+Borel transform continues holomorphically up to that position, that it is singular there, that (b)
+is not reached, and the value 3 of the Stokes constant are not proved here. The identification of
+the integral from `α` with the volume of a cone-manifold is cited, not proved in Lean.
