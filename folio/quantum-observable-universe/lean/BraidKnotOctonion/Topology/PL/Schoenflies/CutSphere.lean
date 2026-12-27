@@ -131,7 +131,8 @@ theorem TriSphere.exists_subdivision (hQ : Q.TriSphere) {e : Fin 3 → ℝ} (he 
     obtain ⟨a, b, h, -⟩ := r.sub.edge x hx
     rw [hL] at h; simp at h
   have hhull : ∀ i, ∃ j, ∀ k, R'.triangles.P i k ∈ convexHull ℝ (Set.range (Q.P j)) := r.hull
-  refine ⟨R'.T, D.T, R'.fT, Classical.decEq _, D.fT, Classical.decEq _, R'.triangles, D.triangles,
+  refine ⟨R'.T, D.T, R'.fT, (Fintype.equivFin R'.T).decidableEq, D.fT,
+    (Fintype.equivFin D.T).decidableEq, R'.triangles, D.triangles,
     ⟨?_, ?_, ?_, R'.fanOn_triangles, ?_⟩, ⟨?_, o, ?_⟩, mesh, ?_, ?_⟩
   · exact R'.conn_triangles (r.conn (Q.connected_surface _ _ hQ.conn))
   · refine eq_empty_of_forall_notMem fun x hx => hK x ?_
@@ -233,15 +234,16 @@ lemma collar (hf : ∀ v, FanOn Q.P univ v) (L : S → Prop)
     (hL : ∀ i j, L i → ¬ L j → ∀ w ∈ Set.range (Q.P i), w ∈ Set.range (Q.P j) → φ w = c)
     (h0 : ∀ e ∈ C, ∃ t ∈ X, L t ∧ e.1 ∈ Set.range (Q.P t)) {x : Fin 3 → ℝ} (hx : x ∈ C.image Prod.fst)
     {t : S} (ht : t ∈ X) (hxt : x ∈ Set.range (Q.P t)) : L t := by
-  haveI := Classical.decPred L
+  have hm : ∀ {t}, t ∈ (Set.toFinite {t | t ∈ X ∧ L t}).toFinset ↔ t ∈ X ∧ L t := fun {t} => by
+    rw [Set.Finite.mem_toFinset]; rfl
   have hfan : FanOn Q.P X x := (hf x).sub Q.injective Q.coh (subset_univ _) fun a a' h h' =>
     hC.out (hb ▸ h) (hb ▸ h')
-  have := hfan (X.filter L) (filter_subset _ _) (by
+  have := hfan _ (fun t ht => (hm.1 ht).1) (by
       obtain ⟨e, he, rfl⟩ := mem_image.1 hx
       obtain ⟨t, h1, h2, h3⟩ := h0 e he
-      exact ⟨t, mem_filter.2 ⟨h1, h2⟩, h3⟩) (fun i hi j hj ⟨w, h1, h2, h3, h4, h5⟩ => by
-    obtain ⟨hiX, hiL⟩ := mem_filter.1 hi
-    refine mem_filter.2 ⟨hj, ?_⟩
+      exact ⟨t, hm.2 ⟨h1, h2⟩, h3⟩) (fun i hi j hj ⟨w, h1, h2, h3, h4, h5⟩ => by
+    obtain ⟨hiX, hiL⟩ := hm.1 hi
+    refine hm.2 ⟨hj, ?_⟩
     by_contra hjL
     have hw := hL i j hiL hjL w h3 h5
     have hij : i ≠ j := fun h => hjL (h ▸ hiL)
@@ -260,7 +262,7 @@ lemma collar (hf : ∀ v, FanOn Q.P univ v) (L : S → Prop)
     rcases H.nb_loop hC hl hb hx ⟨h1, hw, i, h2, h3⟩ with h | h
     · exact key h h1.symm h2 h3 h4 h5
     · exact key h h1 h3 h2 h5 h4) t ht hxt
-  exact (mem_filter.1 this).2
+  exact (hm.1 this).2
 
 end side
 
@@ -268,14 +270,15 @@ end side
 lemma mem_edges (hf : ∀ v, FanOn Q.P univ v) {v : Fin 3 → ℝ} {i j : S} (hi : i ∈ Q.low φ c)
     (hiv : v ∈ Set.range (Q.P i)) (hj : j ∉ Q.low φ c) (hjv : v ∈ Set.range (Q.P j)) :
     v ∈ (edges Q φ c).image Prod.fst := by
-  haveI : DecidablePred fun t => ∃ k, Q.P t k = v := Classical.decPred _
-  obtain ⟨a, ha⟩ := exists_bd_at Q.coh (hf v) (Y := (Q.low φ c).filter fun t => ∃ k, Q.P t k = v)
-    (subset_univ _) (fun t ht => (mem_filter.1 ht).2) ⟨i, mem_filter.2 ⟨hi, hiv⟩⟩
-    ⟨j, mem_univ _, hjv, fun h => hj (mem_filter.1 h).1⟩
+  have hm : ∀ {t}, t ∈ (Set.toFinite {t | t ∈ Q.low φ c ∧ ∃ k, Q.P t k = v}).toFinset ↔
+      t ∈ Q.low φ c ∧ ∃ k, Q.P t k = v := fun {t} => by rw [Set.Finite.mem_toFinset]; rfl
+  obtain ⟨a, ha⟩ := exists_bd_at Q.coh (hf v) (Y := (Set.toFinite {t | t ∈ Q.low φ c ∧ ∃ k, Q.P t k = v}).toFinset)
+    (subset_univ _) (fun t ht => (hm.1 ht).2) ⟨i, hm.2 ⟨hi, hiv⟩⟩
+    ⟨j, mem_univ _, hjv, fun h => hj (hm.1 h).1⟩
   obtain ⟨h1, h2⟩ := mem_bd.1 ha
-  refine mem_image.2 ⟨(v, a), mem_bd.2 ⟨PlaneCrossing.dirs_mono (filter_subset _ _) h1, fun h => ?_⟩, rfl⟩
+  refine mem_image.2 ⟨(v, a), mem_bd.2 ⟨PlaneCrossing.dirs_mono (fun t ht => (hm.1 ht).1) h1, fun h => ?_⟩, rfl⟩
   obtain ⟨t, ht, k, hk⟩ := mem_dirs.1 h
-  exact h2 (mem_dirs.2 ⟨t, mem_filter.2 ⟨ht, k + 1, (Prod.ext_iff.1 hk).2⟩, k, hk⟩)
+  exact h2 (mem_dirs.2 ⟨t, hm.2 ⟨ht, k + 1, (Prod.ext_iff.1 hk).2⟩, k, hk⟩)
 
 end ClosedCrossing
 

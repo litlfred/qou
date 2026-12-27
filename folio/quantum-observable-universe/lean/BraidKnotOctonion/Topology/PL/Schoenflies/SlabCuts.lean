@@ -59,15 +59,18 @@ lemma part (h : Strips A φ K J a b) (hA : A = X ∪ Y) (hX : IsClosed X) (hY : 
     (hXY : ∀ x ∈ X, x ∈ Y → φ x = c) (hD : ∀ x ∈ D, φ x = c) (hl : a ≤ l) (hr : r ≤ b)
     (hc : c ≤ l ∨ r ≤ c) :
     ∃ J' ⊆ J, Strips (X ∪ D) φ K J' l r ∧ ∀ j ∈ J', ∀ x ∈ K j, l < φ x → φ x < r → x ∈ X := by
-  haveI : DecidablePred fun j => ∀ x ∈ K j, l < φ x → φ x < r → x ∈ X := Classical.decPred _
+  have hfin : {j | j ∈ J ∧ ∀ x ∈ K j, l < φ x → φ x < r → x ∈ X}.Finite :=
+    J.finite_toSet.subset fun j hj => hj.1
+  have hm : ∀ {j}, j ∈ hfin.toFinset ↔ j ∈ J ∧ ∀ x ∈ K j, l < φ x → φ x < r → x ∈ X := fun {j} => by
+    rw [Set.Finite.mem_toFinset]; rfl
   have hne : ∀ x, l < φ x → φ x < r → φ x ≠ c := fun x h1 h2 h3 => by
     rcases hc with h | h <;> linarith
-  refine ⟨J.filter fun j => ∀ x ∈ K j, l < φ x → φ x < r → x ∈ X, filter_subset _ _,
-    ⟨fun j hj => h.convex j (mem_filter.1 hj).1, fun j hj x hx h1 h2 => Or.inl ((mem_filter.1 hj).2 x hx h1 h2),
-      fun x hx h1 h2 => ?_, fun j hj => ?_, fun j hj => ?_⟩, fun j hj => (mem_filter.1 hj).2⟩
+  refine ⟨hfin.toFinset, fun j hj => (hm.1 hj).1,
+    ⟨fun j hj => h.convex j (hm.1 hj).1, fun j hj x hx h1 h2 => Or.inl ((hm.1 hj).2 x hx h1 h2),
+      fun x hx h1 h2 => ?_, fun j hj => ?_, fun j hj => ?_⟩, fun j hj => (hm.1 hj).2⟩
   · have hxX : x ∈ X := hx.resolve_right fun hD' => hne x h1 h2 (hD x hD')
     obtain ⟨j, hj, hxj⟩ := h.cover x (hA ▸ Or.inl hxX) (hl.trans_lt h1) (h2.trans_le hr)
-    refine ⟨j, mem_filter.2 ⟨hj, fun y hy h3 h4 => ?_⟩, hxj⟩
+    refine ⟨j, hm.2 ⟨hj, fun y hy h3 h4 => ?_⟩, hxj⟩
     -- the part of the strip in the slab is connected
     have hcv : Convex ℝ (K j ∩ ({x | l < φ x} ∩ {x | φ x < r})) := (h.convex j hj).inter
       ((convex_halfSpace_gt φ.isLinear l).inter (convex_halfSpace_lt φ.isLinear r))
@@ -76,8 +79,8 @@ lemma part (h : Strips A φ K J a b) (hA : A = X ∪ Y) (hX : IsClosed X) (hY : 
       (Set.eq_empty_of_forall_notMem fun z hz => hne z hz.1.2.1 hz.1.2.2 (hXY z hz.2.1 hz.2.2)) with g | g
     · exact g ⟨hy, h3, h4⟩
     · exact absurd (hXY x hxX (g ⟨hxj, h1, h2⟩)) (hne x h1 h2)
-  · obtain ⟨y, hy, h1⟩ := h.low j (mem_filter.1 hj).1; exact ⟨y, hy, h1.trans hl⟩
-  · obtain ⟨y, hy, h1⟩ := h.high j (mem_filter.1 hj).1; exact ⟨y, hy, hr.trans h1⟩
+  · obtain ⟨y, hy, h1⟩ := h.low j (hm.1 hj).1; exact ⟨y, hy, h1.trans hl⟩
+  · obtain ⟨y, hy, h1⟩ := h.high j (hm.1 hj).1; exact ⟨y, hy, hr.trans h1⟩
 
 end Strips
 
@@ -110,7 +113,7 @@ theorem Triangles.TriSphere.isStandard_of_slab {b : AffineBasis (Option (Option 
     intro S _ Q hQ hQI J a' b' hn ha hab hb hJ
     rcases J.eq_empty_or_nonempty with rfl | ⟨j₀, hj₀⟩
     · exact ih S _ Q hQ hQI ∅ a' b' (by simp) ha hab hb hJ
-    haveI := Classical.decEq S
+    haveI := (Fintype.equivFin S).decidableEq
     -- a level without a vertex
     obtain ⟨c, ⟨hac, hcb⟩, hc⟩ : ∃ c ∈ Set.Ioo a' b', c ∉ Set.range fun x : S × Fin 3 => φ (Q.P x.1 x.2) :=
       ((Set.Ioo_infinite hab).diff (Set.finite_range _)).nonempty
