@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-fibre-functor-not-normalisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fibre-functor-not-normalisation",
+  "kind": "proof",
+  "title": "Proof that the fibre functor does not determine a linear equivalence",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-fibre-functor-not-normalisation"
+  ],
+  "text": "fibre-functor-not-normalisation-proof.md",
+  "provenance": "authored"
+}
