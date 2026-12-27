@@ -10,7 +10,7 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-k3er
 targets:
     - 'prop:cup-eigenspace-vacuum-algebra'
@@ -52,3 +52,5 @@ block-manifest-audit.ts needs no port: the platform validator has the check no-u
 ## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
 
 Working what can be done without an owner call; re-measured on main 801f7d798f.
+
+2026-12-27 recount (thread "Drain stability epic, third sibling"): run-validate on main 801f7d798f reports 5 unlisted blocks (was 18): prop/prf cup-eigenspace-vacuum-algebra (quantum-observable-universes), sim:torus-at-q (brings-surface), tbl:forces-as-double-braid-channels-table-data (knots-particles-confinement), sim:lrd-throat (predicted-spectra). Placing them is an owner call, asked on a card.

@@ -9,7 +9,7 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-k3er
 ---
 
@@ -153,3 +153,5 @@ Touches deploy/, which is owner-gated; already noted. Not drained in the round-3
 ## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
 
 Working what can be done without an owner call; re-measured on main 801f7d798f.
+
+2026-12-27 re-measured (thread "Drain stability epic, third sibling"): computations/_deprecated now holds 3 files and a probes/ dir; 1 content file names the path (a historical author note in recursive-atom-atlas-interpretation.ts). But hadron_knot_table and alpha_cluster_recursion are still named by live producers (e.g. computations/alpha/alpha_k_jones_markov_h4.py, magic_A_formula.py), so moving them breaks imports. deploy/ holds only the two protected whitelist files (owner-only). paper-builder-image.yml is still used by build.yml. Nothing left that an agent can move without the owner.

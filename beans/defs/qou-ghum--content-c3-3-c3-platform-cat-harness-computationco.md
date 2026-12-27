@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-5lsb
 ---
 
@@ -47,3 +47,5 @@ cat-harness-tools #2730 and folio-assistant-sci #350 merged (owner card 2026-12-
 ## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
 
 Working what can be done without an owner call; re-measured on main 801f7d798f.
+
+2026-12-27 (thread "Drain stability epic, third sibling"): tsc -p folio on main 801f7d798f gives 3 TS2353. PR https://github.com/litlfred/qou/pull/20778 (issue 20777) fixes one: generatedFigure() dropped authorNotes on fig:collision-network-class. Left, both owner calls asked on a card: lean on the prose block prose:intro-worked-miniature (ProseBlock has no lean field), and interprets on conj:optimal-normal-form-valley-coefficients (conjectures have no interprets; the .jsonld still carries the edge, so removing it deletes a KG edge).

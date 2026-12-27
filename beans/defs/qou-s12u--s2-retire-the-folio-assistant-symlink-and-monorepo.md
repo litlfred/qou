@@ -7,7 +7,7 @@ type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-n4r9
 ---
 
@@ -47,3 +47,5 @@ Skills, docs and scripts on main name the root-mounted platform. Left: stop crea
 ## 2026-12-27 claimed (thread "Drain stability epic, third sibling", owner of the migration epics in qou-5vkl)
 
 Working what can be done without an owner call; re-measured on main 801f7d798f.
+
+2026-12-27 measured (thread "Drain stability epic, third sibling"): skills/ and .claude/ no longer name folio-assistant/<layer>/ paths that exist at the root (0 to rewrite; the remaining hits are github.com/litlfred/folio-assistant URLs). Scripts name folio-assistant/ only as a fallback after the root mount. In this container folio-assistant/ is an empty real directory and every hook ran through the root mounts, so the shim is not used here. Left: stop creating it, once the running swarm's handoffs stop naming the old path.
