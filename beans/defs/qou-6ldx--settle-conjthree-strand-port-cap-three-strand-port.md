@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T12:15:25Z
+updated_at: 2026-12-27T12:32:33Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -69,3 +69,12 @@ can carry by 1.46-2.27x (8Be 8.83/5, 12C 14.17/8, 16O 20.44/9, 20Ne 26.02/14, 40
 Lean FacePortSharing.card_triangles_le_card (max degree 3 => triangles <= vertices). Scope (a).
 Still open: saturation for d > 3, split among bonds, edge rule, what carries production's
 excess faces beyond 4He.
+
+## 2026-12-27 13:10Z — extra faces are fractional placements (PR 20703, stacked on 20695)
+Preregistered probe computations/probes/fractional_face_capacity/. Production's face mass P
+lies between the uniform fractional share with least-corner faces (M_min) and a fractional
+upper bound U at every nucleus (e.g. 12C: T_max 8, M_min 10.77, P 14.17, U 16.67; 40Ca: 40,
+47.19, 58.29, 68). M_min > T_max from 8Be up. The M_min -> P gap is the geometric-mean face
+weight, the face version of the open edge rule. U is an upper bound only and is not in Lean.
+Still open: fractional optimum vs P, least-corner vs geometric-mean rule, saturation d > 3,
+split among bonds.
