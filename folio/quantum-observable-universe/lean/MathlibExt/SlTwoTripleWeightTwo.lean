@@ -55,13 +55,15 @@ theorem exists_triple_basis {v : Fin 3 → L} (hv : LinearIndependent ℂ v)
     fun i => by rw [coe_basisOfLinearIndependentOfCardEqFinrank]; rfl,
     fun i => by rw [coe_basisOfLinearIndependentOfCardEqFinrank]; rfl⟩
 
+omit [Module.Finite ℂ L] h6 in
 /-- If `e` acts by zero on the complement, then the complement is an ideal that commutes with the
-triple, and it contains a second triple. -/
-theorem second_triple_of_weight_zero
+triple, and it is spanned by its brackets. -/
+theorem exists_perfect_complement
     (hL : Submodule.span ℂ {z : L | ∃ x y : L, ⁅x, y⁆ = z} = ⊤)
     (hE : ∀ x ∈ tripleCompl h e f, ⁅e, x⁆ = 0) :
-    ∃ h' e' f' : L, IsSl2Triple h' e' f' ∧ ⁅e, e'⁆ = 0 ∧ ⁅e, f'⁆ = 0 ∧ ⁅f, e'⁆ = 0 ∧
-      ⁅f, f'⁆ = 0 := by
+    ∃ N : LieSubalgebra ℂ L, N.toSubmodule = tripleCompl h e f ∧
+      Submodule.span ℂ {z : N | ∃ x y : N, ⁅x, y⁆ = z} = ⊤ ∧
+      ∀ x ∈ tripleCompl h e f, ⁅f, x⁆ = 0 := by
   have he := t.lie_h_e_smul ℂ
   have hf := t.lie_lie_smul_f ℂ
   have ef := t.lie_e_f
@@ -122,12 +124,24 @@ theorem second_triple_of_weight_zero
     obtain ⟨y, hy, hy'⟩ := hq
     have : y = x := Subtype.ext (hy'.trans e1)
     rwa [← this]
-  have d : finrank ℂ N = 3 := finrank_tripleCompl t hκ h6
+  exact ⟨N, rfl, perf, hF⟩
+
+/-- If `e` acts by zero on the complement, then the complement contains a second triple, and the two
+triples commute. -/
+theorem second_triple_of_weight_zero
+    (hL : Submodule.span ℂ {z : L | ∃ x y : L, ⁅x, y⁆ = z} = ⊤)
+    (hE : ∀ x ∈ tripleCompl h e f, ⁅e, x⁆ = 0) :
+    ∃ h' e' f' : L, IsSl2Triple h' e' f' ∧ ⁅e, e'⁆ = 0 ∧ ⁅e, f'⁆ = 0 ∧ ⁅f, e'⁆ = 0 ∧
+      ⁅f, f'⁆ = 0 := by
+  obtain ⟨N, eN, perf, hF⟩ := exists_perfect_complement t hκ hL hE
+  have m : ∀ x : N, (x : L) ∈ tripleCompl h e f := fun x => eN ▸ x.2
+  have d : finrank ℂ N = 3 := (congrArg (fun S : Submodule ℂ L => finrank ℂ S) eN).trans
+    (finrank_tripleCompl t hκ h6)
   have nt : Nontrivial N := nontrivial_of_finrank_pos (R := ℂ) (by omega)
   obtain ⟨h', e', f', t', -⟩ := exists_triple (L := N) (by omega) perf
   refine ⟨h', e', f', ⟨fun k => t'.h_ne_zero (Subtype.ext k), congrArg Subtype.val t'.lie_e_f,
-    congrArg Subtype.val t'.lie_h_e_nsmul, congrArg Subtype.val t'.lie_h_f_nsmul⟩, hE _ e'.2,
-    hE _ f'.2, hF _ e'.2, hF _ f'.2⟩
+    congrArg Subtype.val t'.lie_h_e_nsmul, congrArg Subtype.val t'.lie_h_f_nsmul⟩, hE _ (m e'),
+    hE _ (m f'), hF _ (m e'), hF _ (m f')⟩
 
 /-- A primitive vector of weight 2 in the complement generates a copy of the triple. -/
 theorem exists_copy {z : L} (hz : z ∈ tripleCompl h e f)

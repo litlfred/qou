@@ -91,7 +91,7 @@ theorem trace_derivation_of_perfect (h : IsAdapted g J (nablaJ Λ J) μ b)
       rw [LieAlgebra.ad_apply, ← ht, map_sub, hΛ]; ring
     rw [map_sum, LinearMap.sum_apply, LinearMap.zero_apply, Finset.sum_congr rfl fun s _ => e s,
       Finset.sum_sub_distrib, t1, t2, sub_zero])
-  exact trace_derivation h hμ h2 h3 hsymm hΛ (bianchi_of_lie ht) hJ hgJ (fun _ _ => rfl) hP hu δ
+  exact trace_derivation h hμ h2 h3 hsymm hΛ hJ hgJ (fun _ _ => rfl) hP (bianchi_of_lie ht) hu δ
     fun x y => by rw [ht, ht, ht, hδ]
 
 end Ring

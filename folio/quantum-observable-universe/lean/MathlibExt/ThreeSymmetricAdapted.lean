@@ -72,7 +72,8 @@ theorem isAdapted_of_frame [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6) {e
     (h1 : ∀ i, g (e i) (e i) = 1) (h01 : g (e 0) (e 1) = 0) (h01' : g (J (e 0)) (e 1) = 0)
     (h02 : g (e 0) (e 2) = 0) (h02' : g (J (e 0)) (e 2) = 0) (h12 : g (e 1) (e 2) = 0)
     (h12' : g (J (e 1)) (e 2) = 0) (h0 : g (P (e 0) (e 1)) (J (e 2)) = 0) :
-    ∃ b : Basis (Fin 3 ⊕ Fin 3) ℝ V, IsAdapted g J P (g (P (e 0) (e 1)) (e 2)) b := by
+    ∃ b : Basis (Fin 3 ⊕ Fin 3) ℝ V, IsAdapted g J P (g (P (e 0) (e 1)) (e 2)) b ∧
+      ∀ i, b (Sum.inl i) = e i := by
   have s0 : ∀ x, g x (J x) = 0 := fun x => by have := hgJ x x; rw [hsymm] at this; linarith
   have ee : ∀ i j, g (e i) (e j) = if i = j then 1 else 0 := fun i j => by
     fin_cases i <;> fin_cases j <;>
@@ -140,7 +141,7 @@ theorem isAdapted_of_frame [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6) {e
   have n1 : g (P (e 1) (e 2)) (J (e 0)) = 0 := by rw [tJ, ← cyc, h0]
   have n2 : g (P (e 2) (e 0)) (J (e 1)) = 0 := by rw [tJ, ← cyc, n1]
   have bl : ∀ i, b (Sum.inl i) = e i := fun i => hb _
-  refine ⟨b, fun i => ?_, fun s t => ?_, ?_, ?_, ?_⟩
+  refine ⟨b, ⟨fun i => ?_, fun s t => ?_, ?_, ?_, ?_⟩, bl⟩
   · rw [hb, hb]; rfl
   · rw [hb, hb, orth]
   · rw [bl, bl, bl, hμ]
@@ -166,7 +167,7 @@ theorem exists_isAdapted [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6)
   by_cases h0 : P x y = 0
   · -- then `P` is zero
     obtain ⟨z, hz, hz'⟩ := exists_unit_orth hsymm hpos ![x, J x, y, J y] (by omega)
-    obtain ⟨b, hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, z])
+    obtain ⟨b, hb, -⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, z])
       (fun i => by fin_cases i <;> assumption) y0 y1 (hz' 0) (hz' 1) (hz' 2) (hz' 3)
       (by change g (P x y) (J z) = 0; rw [h0]; simp)
     refine (hP0 ?_).elim
@@ -191,7 +192,7 @@ theorem exists_isAdapted [FiniteDimensional ℝ V] (h6 : finrank ℝ V = 6)
       rw [hPJ, map_neg, LinearMap.neg_apply] at h1
       rw [hsymm]; linarith
     have z1' : ∀ x y, g (J x) (P x y) = 0 := fun x y => by rw [hP, map_neg, z2', neg_zero]
-    obtain ⟨b, hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, c • P x y])
+    obtain ⟨b, hb, -⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, c • P x y])
       (fun i => by
         fin_cases i
         · exact hx

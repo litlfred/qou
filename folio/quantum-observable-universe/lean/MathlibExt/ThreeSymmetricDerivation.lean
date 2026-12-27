@@ -5,7 +5,8 @@ import MathlibExt.ThreeSymmetricEinstein
 
 Let `J` and `P = ∇J` be the tensors of a nearly Kähler structure of dimension 6 in an adapted basis,
 and let `Λ` be the connection of a Lie algebra with this structure. If `∑ Λ(b_s) b_s = 0`, that is,
-if the Lie algebra is unimodular, then every derivation has trace zero (`trace_derivation`).
+if the Lie algebra is unimodular, then every derivation has trace zero (`trace_derivation`). The same
+is true for a homogeneous space, given by a pair `𝔤 = 𝔥 ⊕ 𝔪` (`trace_derivation_of_pair`).
 
 The proof pairs the derivation with the three-form `g(J P(x, y), z)`. The scalars are a commutative
 ring in which 2 and 3 are units.
@@ -25,7 +26,6 @@ variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   (h : IsAdapted g J P μ b) (hμ : ∀ r : R, r * μ = 0 → r = 0)
   (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) (hsymm : ∀ x y, g x y = g y x)
   (hΛ : ∀ x y z, g (Λ x y) z = -g y (Λ x z))
-  (hjacobi : ∀ x y z, curvature Λ 0 x y z + curvature Λ 0 y z x + curvature Λ 0 z x y = 0)
   (hJ : ∀ x, J (J x) = -x) (hgJ : ∀ x y, g (J x) y = -g x (J y))
   (hdJ : ∀ x y, Λ x (J y) - J (Λ x y) = P x y) (hP : ∀ x y, P x y = -P y x)
 
@@ -65,19 +65,26 @@ theorem IsAdapted.sum_P_P (z : M) : ∑ s, P (b s) (P (b s) z) = -(4 * μ ^ 2) �
   simp only [Fintype.card_sum, Fintype.card_fin]
   module
 
-include h hμ h2 h3 hsymm hΛ hjacobi hJ hgJ hdJ hP in
-/-- **Every derivation of a nearly Kähler Lie algebra of dimension 6 has trace zero**, if the Lie
-algebra is unimodular (`hu`). -/
-theorem trace_derivation (hu : ∑ s, Λ (b s) (b s) = 0) (δ : Module.End R M)
-    (hδ : ∀ x y, δ (Λ x y - Λ y x) = (Λ (δ x) y - Λ y (δ x)) + (Λ x (δ y) - Λ (δ y) x)) :
+include h hμ h2 h3 hsymm hΛ hJ hgJ hdJ hP in
+/-- **A derivation of a homogeneous nearly Kähler pair of dimension 6 has trace zero** on `𝔪`, if
+the Lie algebra is unimodular (`hu`). The tensor `D` is the part of the curvature that comes from the
+isotropy algebra. The derivation need not preserve `𝔪`: `Ξ x` is the action on `𝔪` of the component
+in the isotropy algebra of the image of `x`. -/
+theorem trace_derivation_of_pair {D : M →ₗ[R] M →ₗ[R] Module.End R M}
+    (hjacobi : ∀ x y z, curvature Λ D x y z + curvature Λ D y z x + curvature Λ D z x y = 0)
+    (hDanti : ∀ x y, D x y = -D y x) (hD : ∀ x y z t, g (D x y z) t = -g z (D x y t))
+    (hDJ : ∀ x y z, D x y (J z) = J (D x y z))
+    (hu : ∑ s, Λ (b s) (b s) = 0) (δ : Module.End R M) {Ξ : M →ₗ[R] Module.End R M}
+    (hΞ : ∀ x y, Ξ x (J y) = J (Ξ x y))
+    (hδ : ∀ x y, δ (Λ x y - Λ y x) = (Λ (δ x) y - Λ y (δ x)) + (Λ x (δ y) - Λ (δ y) x) +
+      (Ξ x y - Ξ y x)) :
     LinearMap.trace R M δ = 0 := by
   have hPJ := P_J_right hJ hdJ
   have hPself : ∀ x, P x x = 0 := fun x => by
     have : (2 : R) • P x x = 0 := by
       rw [two_smul]; nth_rewrite 1 [hP x x]; exact neg_add_cancel _
     exact (h2.smul_eq_zero).1 this
-  have hcov := covariantP_formula (D := 0) h hμ h2 h3 hsymm hΛ hjacobi (fun _ _ => by simp)
-    (fun _ _ _ _ => by simp) hJ hgJ (fun _ _ _ => by simp) hdJ hP
+  have hcov := covariantP_formula h hμ h2 h3 hsymm hΛ hjacobi hDanti hD hJ hgJ hDJ hdJ hP
   have a : ∀ x y, Λ x (J y) = J (Λ x y) + P x y := fun x y => by rw [← hdJ]; abel
   let T : M →ₗ[R] M →ₗ[R] M := P.compr₂ J
   have hT : ∀ x y, T x y = J (P x y) := fun _ _ => rfl
@@ -107,13 +114,25 @@ theorem trace_derivation (hu : ∑ s, Λ (b s) (b s) = 0) (δ : Module.End R M)
   let Q1 : M →ₗ[R] Module.End R M := Λ.compr₂ δ
   let Q2 : M →ₗ[R] Module.End R M := Λ.compl₂ δ
   let Q3 : M →ₗ[R] Module.End R M := Λ ∘ₗ δ
+  have e0 : F Ξ = 0 := by
+    rw [F1, neg_eq_zero]
+    refine Finset.sum_eq_zero fun s _ => ?_
+    have : J * (T (b s) * Ξ (b s)) * J = T (b s) * Ξ (b s) := LinearMap.ext fun z => by
+      change J (J (P (b s) (Ξ (b s) (J z)))) = J (P (b s) (Ξ (b s) z))
+      rw [hΞ, hPJ, hJ, neg_neg]
+    have t1 := congrArg (LinearMap.trace R M) this
+    rw [LinearMap.trace_mul_comm, ← mul_assoc, show J * J = -1 from LinearMap.ext hJ, neg_one_mul,
+      map_neg] at t1
+    exact h2.mul_right_eq_zero.1 (by linear_combination -t1)
   have e1 : F Q1 = F Q2 + F Q3 := by
-    have : Q1 + -Q1.flip = (Q3 + -Q2.flip) + (Q2 + -Q3.flip) := LinearMap.ext₂ fun x y => by
+    have : Q1 + -Q1.flip = (Q3 + -Q2.flip) + (Q2 + -Q3.flip) + (Ξ + -Ξ.flip) :=
+        LinearMap.ext₂ fun x y => by
       have := hδ x y
-      change δ (Λ x y) + -δ (Λ y x) = (Λ (δ x) y + -Λ y (δ x)) + (Λ x (δ y) + -Λ (δ y) x)
+      change δ (Λ x y) + -δ (Λ y x) = (Λ (δ x) y + -Λ y (δ x)) + (Λ x (δ y) + -Λ (δ y) x) +
+        (Ξ x y + -Ξ y x)
       rw [← sub_eq_add_neg, ← map_sub, this]; abel
     have := congrArg F this
-    simp only [Fadd, Fneg, F2] at this
+    simp only [Fadd, Fneg, F2, e0] at this
     exact h2.mul_left_cancel (by linear_combination this)
   -- the divergence of `T`
   have e2 : F Q1 = F Q2 := by
@@ -180,5 +199,17 @@ theorem trace_derivation (hu : ∑ s, Λ (b s) (b s) = 0) (δ : Module.End R M)
     rw [e4]; ring
   refine hμ _ (hμ _ (h2.mul_right_eq_zero.1 ?_))
   linear_combination e5
+
+include h hμ h2 h3 hsymm hΛ hJ hgJ hdJ hP in
+/-- **Every derivation of a nearly Kähler Lie algebra of dimension 6 has trace zero**, if the Lie
+algebra is unimodular (`hu`). -/
+theorem trace_derivation
+    (hjacobi : ∀ x y z, curvature Λ 0 x y z + curvature Λ 0 y z x + curvature Λ 0 z x y = 0)
+    (hu : ∑ s, Λ (b s) (b s) = 0) (δ : Module.End R M)
+    (hδ : ∀ x y, δ (Λ x y - Λ y x) = (Λ (δ x) y - Λ y (δ x)) + (Λ x (δ y) - Λ (δ y) x)) :
+    LinearMap.trace R M δ = 0 :=
+  trace_derivation_of_pair h hμ h2 h3 hsymm hΛ hJ hgJ hdJ hP hjacobi (fun _ _ => by simp)
+    (fun _ _ _ _ => by simp) (fun _ _ _ => by simp) hu δ (Ξ := 0) (fun _ _ => by simp)
+    fun x y => by rw [hδ]; simp
 
 end MathlibExt.ThreeSymmetric

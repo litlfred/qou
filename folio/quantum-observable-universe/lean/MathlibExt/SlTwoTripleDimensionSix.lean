@@ -262,7 +262,7 @@ theorem exists_equiv_of_trace_derivation
       LinearMap.trace ℂ L D = 0) :
     ∃ φ : L ≃ₗ[ℂ] So3 ℂ × So3 ℂ, ∀ x y, φ ⁅x, y⁆ = prodLie ℂ (φ x) (φ y) := by
   have : Nontrivial L := nontrivial_of_finrank_pos (R := ℂ) (by omega)
-  obtain ⟨h, e, f, t, hκ, hn⟩ := exists_triple h6.le hL
+  obtain ⟨h, e, f, t, hκ, hn⟩ := exists_triple (by omega) hL
   have hκ : LieModule.traceForm ℂ L L h h ≠ (0 : ℂ) := hκ
   obtain ⟨n, z, hn2, hz, P, h0⟩ := exists_primitive t hκ h6 hn
   interval_cases n
