@@ -807,3 +807,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-26 (R5-N1): merge approved by owner cards and PRs open: #20221 (citations, DR-2878), #20235 (Fulman), #20281 (Besser), #20282 (Coleman, after #20281), #20284 (Ramis-Sauloy 2.5). Next candidate: arxiv-math-0411505v2 theorem 2 (Garoufalidis-Loebl).
 
 2026-12-27T00:33Z: R5-N4: site and PDF publish repair. Merged on owner cards of 2026-12-26 21:17Z and 2026-12-27 00:16Z: cat-harness-tools #2743 (LaTeX fractions) and #2745 (shared translation catalogue), folio-assistant-core #1024 (untranslated blocks in one pass), qou #20035 and #20299 (re-pin, private-store.json). Paper PDF run 52030984381 published 2,462 pages. The document step peaked at 13.3 GB before and 8.5 GB after. First site publish with the repair starts 01:13Z.
+
+2026-12-27 01:20Z (R5-N1): PRs 20314 and 20235 wait for the merge manager. Yekutieli Theorem 7.2 and the Tran links are ready, owner card posted.
