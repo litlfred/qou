@@ -143,21 +143,45 @@ def checks_of(repo: str, sha: str) -> dict:
     }
 
 
-def previous_checks(repo: str) -> dict:
-    """{(number, head): checks} from the board already on gh-pages, for --no-checks."""
+def previous_board(repo: str) -> dict:
+    """The prs.json already on gh-pages, or {} when there is none."""
     try:
-        old = gh(f"repos/{repo}/contents/branches/prs.json?ref=gh-pages", raw=True)
+        return gh(f"repos/{repo}/contents/branches/prs.json?ref=gh-pages", raw=True)
     except (RuntimeError, json.JSONDecodeError):
         return {}
+
+
+def previous_checks(old: dict) -> dict:
+    """{(number, head): checks} from the board already on gh-pages, for --no-checks."""
     return {(r["number"], r["head"]): r["checks"] for r in old.get("prs", []) if r.get("checks")}
 
 
-def dashboard_rows(repo: str, prs: list[dict], live: list[dict], with_checks: bool) -> list[dict]:
+def manager_claim(old: dict, name: str, session: str, since: str, now: str) -> dict | None:
+    """The active merge manager's claim shown on the board.
+
+    A run with --manager-session is the active merge manager refreshing: it
+    claims the board. activeSince is kept from the previous claim while the
+    same session holds it, and restarts when a new session takes over (or
+    is given with --active-since). A run without it (the workflow) keeps
+    the previous claim untouched, so the board still names the manager."""
+    prev = old.get("mergeManager") or None
+    if not session:
+        return prev
+    same = prev and prev.get("session") == session
+    return {
+        "name": name or (prev or {}).get("name", ""),
+        "session": session,
+        "activeSince": since or (prev["activeSince"] if same else now),
+        "lastRefresh": now,
+    }
+
+
+def dashboard_rows(repo: str, prs: list[dict], live: list[dict], with_checks: bool, old: dict) -> list[dict]:
     """One row per open PR. Without checks, a PR whose head has not moved keeps
     the badges of the board already published, so a --no-checks run (the
     workflow's) does not wipe the merge manager's snapshot."""
     by_pr = {n["pr"]: n for n in live if "pr" in n}
-    carried = {} if with_checks else previous_checks(repo)
+    carried = {} if with_checks else previous_checks(old)
     rows = []
     for p in prs:
         st = stage_of(p)
@@ -189,7 +213,8 @@ STAGES = [("owner", "Needs your tap"), ("merge", "Ready to merge"),
           ("ready", "Ready, not yet checked"), ("draft", "Draft")]
 
 
-def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str, by: str) -> str:
+def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str, by: str,
+                   claim: dict | None = None) -> str:
     e = html.escape
     gh_url = f"https://github.com/{repo}"
     previews = {n["slug"]: n for n in live}
@@ -234,6 +259,13 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
     tiles = "".join(f'<div class="tile {k}"><b>{counts[k]}</b>{e(l)}</div>' for k, l in STAGES)
     tiles += f'<div class="tile"><b>{len(live)}</b>Previews live</div>'
     by_txt = f" by {e(by)}" if by else ""
+    if claim:
+        mm = (f'<p class="mm" id="mm">Active merge manager: <a href="{e(claim["session"])}">'
+              f'{e(claim.get("name") or "session")}</a>, active since '
+              f'{e(claim["activeSince"][:16].replace("T", " "))} UTC, last refresh '
+              f'{e(claim["lastRefresh"][:16].replace("T", " "))} UTC.</p>')
+    else:
+        mm = '<p class="mm" id="mm">No merge manager has claimed this board yet.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -244,6 +276,7 @@ def dashboard_html(repo: str, rows: list[dict], live: list[dict], generated: str
 h1{{font-size:1.4rem;margin:.2rem 0}} .sub{{color:#555;font-size:.85rem}}
 .tiles{{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}} .tile{{flex:1 1 9rem;border:1px solid #ccc;border-radius:8px;padding:.6rem .8rem}}
 .tile b{{font-size:1.6rem;display:block}} .tile.owner{{border-color:#d33}} .tile.merge{{border-color:#2a8}} .tile.ready{{border-color:#d90}}
+.mm{{border-left:4px solid #2a8;padding:.3rem .7rem;margin:.6rem 0}}
 #filters summary{{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}}
 .controls{{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.5rem 0}} .controls label{{display:flex;flex-direction:column;font-size:.8rem;color:inherit}}
 .controls select,.controls input{{font:inherit;min-height:44px;padding:0 .4rem;border:1px solid #999;border-radius:6px;background:none;color:inherit;max-width:14rem}}
@@ -266,6 +299,7 @@ td{{border-bottom:1px solid #e4e4e4;padding:.4rem;vertical-align:top;overflow-wr
 <p class="sub"><span id="live">{len(rows)} open</span> · snapshot {e(generated[:16].replace("T", " "))} UTC{by_txt}.
 Stage, labels and titles refresh from GitHub when the page opens; check badges are from the snapshot.
 A preview is built when its pull request has the <code>preview</code> label.</p>
+{mm}
 <div class="tiles">{tiles}</div>
 <details id="filters" open><summary>Filters and sort <span id="nactive"></span></summary><div id="controls" class="controls"></div></details>
 <p class="sub" id="shown"></p>
@@ -286,6 +320,12 @@ def main() -> int:
                     help="skip the per-PR check-runs calls (one gh api call per ready PR)")
     ap.add_argument("--by", default="",
                     help="who generated the page, shown on it (e.g. the active merge manager's thread)")
+    ap.add_argument("--manager-session", default="",
+                    help="link to the active merge manager's session or thread; claims the board")
+    ap.add_argument("--manager-name", default="",
+                    help="name shown for the claim (defaults to --by)")
+    ap.add_argument("--active-since", default="",
+                    help="ISO time the merge manager became active (default: kept, or now on takeover)")
     a = ap.parse_args()
 
     try:
@@ -365,21 +405,24 @@ def main() -> int:
         "@graph": live,
     }, indent=2) + "\n", encoding="utf-8")
 
-    rows = dashboard_rows(a.repo, all_open, live, with_checks=not a.no_checks)
+    old = previous_board(a.repo)
+    rows = dashboard_rows(a.repo, all_open, live, with_checks=not a.no_checks, old=old)
     generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    claim = manager_claim(old, a.manager_name or a.by, a.manager_session, a.active_since, generated)
     (b / "prs.json").write_text(json.dumps({
         "$schema": "qou-pr-dashboard/v1",
         "repo": a.repo,
         "generatedAt": generated,
         "generatedBy": a.by,
         "checksIncluded": not a.no_checks,
+        "mergeManager": claim,
         "previews": {n["slug"]: {"commit": n["commit"], "builtAt": n["builtAt"],
                                  "newPages": n.get("newPages")} for n in live},
         "prs": rows,
     }, indent=1) + "\n", encoding="utf-8")
     js = pathlib.Path(__file__).with_name("preview-dashboard.js")
     (b / "dashboard.js").write_text(js.read_text(encoding="utf-8"), encoding="utf-8")
-    (b / "index.html").write_text(dashboard_html(a.repo, rows, live, generated, a.by), encoding="utf-8")
+    (b / "index.html").write_text(dashboard_html(a.repo, rows, live, generated, a.by, claim), encoding="utf-8")
 
     a.retired.write_text("".join(s + "\n" for s in retired), encoding="utf-8")
     print(f"preview-index: {len(live)} live, {len(retired)} retired: {' '.join(retired) or 'none'}")

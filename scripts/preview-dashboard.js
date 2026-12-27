@@ -282,6 +282,11 @@
       repoUrl = "https://github.com/" + s.repo;
       rows = fromSnapshot();
       draw();
+      // Say so when the claimed merge manager has stopped refreshing.
+      var mm = document.getElementById("mm"), c = s.mergeManager;
+      if (mm && c && c.lastRefresh && Date.now() - Date.parse(c.lastRefresh) > 6 * 36e5)
+        mm.insertAdjacentHTML("beforeend", ' <span class="miss">No refresh for ' + age(c.lastRefresh) +
+          "; the claim may be stale.</span>");
       return pages(s.repo, 1, []).then(function (pulls) {
         rows = fromLive(pulls);
         draw();

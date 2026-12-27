@@ -2,7 +2,13 @@
 # preview-index-publish.sh — rebuild the PR and previews board on gh-pages
 # (https://litlfred.github.io/qou/branches/) and retire closed previews.
 #
-#   bash scripts/preview-index-publish.sh [--by "<who>"] [--no-checks] [--dry-run]
+#   bash scripts/preview-index-publish.sh [--by "<who>"] [--session <url>] [--active-since <iso>]
+#                                         [--no-checks] [--dry-run]
+#
+# --session claims the board for the active merge manager: the page shows
+# "Active merge manager: <by>, active since <time>, last refresh <time>"
+# with a link to the session. Give it on every refresh; activeSince is kept
+# while the same session holds the claim and restarts on takeover.
 #
 # Run LOCALLY by the ACTIVE merge manager on every sweep and after each PR
 # event it handles (owner, 2026-12-27: "the active merge manager only handles
@@ -21,6 +27,8 @@ BY=""; EXTRA=(); DRY=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --by) BY="$2"; shift 2 ;;
+    --session) EXTRA+=(--manager-session "$2"); shift 2 ;;
+    --active-since) EXTRA+=(--active-since "$2"); shift 2 ;;
     --no-checks) EXTRA+=(--no-checks); shift ;;
     --dry-run) DRY=true; shift ;;
     *) echo "preview-index-publish: bad argument: $1" >&2; exit 2 ;;
