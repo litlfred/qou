@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-eos-borromean-cfl",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:eos-borromean-cfl",
+  "kind": "proof",
+  "title": "Proof of Equation of state: Borromean hadronic matter vs CFL quark matter",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-eos-borromean-cfl"
+  ],
+  "text": "eos-borromean-cfl-proof.md",
+  "provenance": "authored"
+}
