@@ -1,12 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:baryon-product-from-alt",
-  proofs: ["prf:baryon-product-from-alt-sketch"],
-  title:
-    "The baryon integrand is the $\\mathrm{Alt}^3$ Vandermonde of the color-sheet velocities",
-  cites: ["fulton1997", "macdonald1995"],
-  uses: ["conj:atom-word-mass-derivation"],
+export default proposition({
+  label: "prop:baryon-product-from-alt",
+  renamedFrom: ["conj:baryon-product-from-alt"],
+  proofs: ["prf:baryon-product-from-alt"],
+  title: "The Vandermonde of the colour-sheet velocities",
+  uses: ["rem:color-tube-cubic"],
   defines: [],
   tags: [
     "schur-weyl",
@@ -17,31 +16,14 @@ export default conjecture({
     "vandermonde",
     "baryon",
     "categorical",
-    // Was `chapter: "archimedean-universe"`, a PRE-SPLIT declaration that the
-    // restructure made stale. `archimedean-universe` was a real chapter: the
-    // top manifest still records the plan -- "Phase 4+5 (TBD) will split
-    // braids-and-knots and archimedean-universe into focused destination
-    // chapters" -- and `e32d978dbf` (2026-05-25) carried it out, "split
-    // archimedean-universe into brings-surface + predicted-spectra".
-    //
-    // So this block is already IN one of the two destinations, and
-    // `predicted-spectra` is annotated in the manifest as "split from
-    // archimedean-universe". The placement is the outcome of the split; the
-    // declaration is what the split left behind. It survived because
-    // `chapter:` is on no schema -- the key was stripped before anything
-    // downstream saw it, so no rename pass and no validator ever touched it.
-    //
-    // The archimedean provenance is real and worth keeping, so it moves to
-    // the field that carries it here (cf. particles-defined/archimedean-leptons.ts,
-    // which tags it the same way). `lean.ref` still points at
-    // QOU.Archimedean.baryonProductFromAlt. qou #5115 / beans `qou-j3m4`.
     "archimedean-universe",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.baryonProductFromAlt",
+    ref: "qou:QOU.BringsSurface.BaryonIntegrand.baryon_integrand",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Promoted from conjecture to proposition (bean qou-skf0). The statement now gives the explicit formula E^2 lambda = s V(a,b,c), proved over every commutative ring, and replaces the monodromy computation by the Galois group over K(z), proved for every unique factorisation domain K of characteristic 0. That the baryon has sign type is stated as the definition of the integrand. Nothing here uses `conj:atom-word-mass-derivation`, which was the reason for the cascade demotion of 2026-11-20. The notes below describe the earlier versions." },
     {
       kind: "caveat",
       date: "2026-11-28",

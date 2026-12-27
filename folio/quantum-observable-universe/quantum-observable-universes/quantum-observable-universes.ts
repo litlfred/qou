@@ -617,6 +617,8 @@ export default chapter({
         "spectral-duality-and-cleared-clark-saddles",
         "spectral-duality-and-cleared-clark-saddles-proof",
         "laplace-fourier-wick-rotation",
+        "categorical-wick-rotation",
+        "categorical-wick-rotation-proof",
         "q-exp-entire",
         "q-exp-entire-proof",
         "beta-eq-ln-q-dictionary",

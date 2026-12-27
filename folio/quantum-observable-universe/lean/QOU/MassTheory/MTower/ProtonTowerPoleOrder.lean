@@ -186,7 +186,7 @@ theorem identity_ne_tower_mass {q qi t v me C U : K} (hqi : q * qi = 1) (hq : 1 
       me * (2 * v * (|t| * (q ^ 2 + 1 + qi ^ 2) * (q + qi) * qi ^ 3) - 12 * (1 - qi) ^ 2) := by
   intro heq
   have hu : IsUnit q := ⟨⟨q, qi, hqi, by rw [mul_comm]; exact hqi⟩, rfl⟩
-  have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
+  have hinv : Ring.inverse q = qi := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one hqi
   have hb := mass_ratio_le hq hu hm hp hC s hlo hhi n hU0 hU rfl
   rw [hinv] at hb
   have hE := identity_exceeds_tower_bound hqi hq hq21 hv hqv ht
