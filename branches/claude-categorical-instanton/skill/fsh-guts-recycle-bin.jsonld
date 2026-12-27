@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/fsh-guts-recycle-bin.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/categorical-instanton",
+    "sha": "5ad7354c648035e0d5c7afbeac104708536ab3a2",
+    "pr": "claude/categorical-instanton",
+    "run": "52034726572"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/fsh-guts-recycle-bin",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "fsh-guts-recycle-bin",
+      "title": "fsh-guts is the Recycle Bin",
+      "description": "\"fsh-guts is the Recycle Bin: the default way to get rid of old content. Never delete; never delete anything from a KG without the owner's explicit consent. How to retire content (scripts/retire-to-fsh-guts.sh), how the deletion guard checks it, and how to record consent.\"",
+      "instructionsPath": "skills/local/fsh-guts-recycle-bin.md",
+      "instructionLines": 160,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

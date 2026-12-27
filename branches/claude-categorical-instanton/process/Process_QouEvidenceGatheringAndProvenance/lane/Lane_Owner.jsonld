@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Owner.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/categorical-instanton",
+    "sha": "5ad7354c648035e0d5c7afbeac104708536ab3a2",
+    "pr": "claude/categorical-instanton",
+    "run": "52034726572"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance/lane/Lane_Owner",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Owner (the paper's author)",
+      "partOf": "https://litlfred.github.io/qou/process/Process_QouEvidenceGatheringAndProvenance",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}
