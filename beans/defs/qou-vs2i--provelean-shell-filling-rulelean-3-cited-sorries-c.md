@@ -1,6 +1,5 @@
 ---
 # qou-vs2i
-$schema: bean/1.0.0
 title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
 status: todo
 type: task
@@ -14,7 +13,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2026-12-27T04:52:48Z
 parent: qou-wp6m
 ---
 
@@ -68,3 +67,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a proof of the two site-cost inequalities (cost separation and pairing gap) from a braid-level definition of the cost Phi_1.
+
+
+
+## 2026-12-27 04:55Z stale pointer
+The file is now QOU/Observations/shell_filling_rule.lean on main. It was restructured in bean qsb2: inner shells and Hund's rule are now assumed class fields, as the statement says, and strong duality is derived. The cited-sorry list here is out of date. Reconcile or close it.

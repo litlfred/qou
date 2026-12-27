@@ -1,8 +1,7 @@
 ---
 # tmvac
-$schema: bean/1.0.0
 title: 'GAP: the topological-mass cluster defines its content trivially (0, 1, identity)'
-status: todo
+status: in-progress
 type: task
 priority: medium
 tags:
@@ -10,7 +9,7 @@ tags:
     - lean
     - vacuity
 created_at: 2026-08-08T12:00:00Z
-updated_at: 2026-11-24T00:28:34Z
+updated_at: 2026-12-27T04:52:47Z
 parent: qou-d8c7
 ---
 
@@ -118,3 +117,10 @@ No change. The vacuity fix and the owner picks landed 2026-10-10. The open subje
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). No change since 2026-11-23 audit: TransientLocalisationNormEquality still has 0 instances on main. Grouped under Theme G (geometry, spectra and owner calls).
+
+
+
+## 2026-12-27 04:55Z claimed
+Claimed by 'Derive shell closures and magic numbers': replace the trivial definitions with real ones derived from the postulates, or propose retiring the modules, on a card.
+
+Also noted: qou-vs2i is stale. The file moved to QOU/Observations/shell_filling_rule.lean and was restructured in qsb2 (2026-07-03).
