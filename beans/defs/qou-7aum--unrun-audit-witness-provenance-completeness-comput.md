@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-26T01:15:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-trd0
 ---
 
@@ -152,3 +152,6 @@ computations/codata-masses.witness.json still stores the neutron mass 939.565421
 
 ## 2026-12-26 batches 8 and 9 merged
 PR #16039 (batch 8) and PR #16043 (batch 9, baseline 81 -> 69) merged 2026-12-21. Open leftovers unchanged: xbot-lnatural (rounding noise at dps 25, needs dps 50 and the relaxation probe) and ground-state-ordering-argmin-sweep (import-cone drift, owning thread to decide).
+
+## 2026-12-27 14:45Z re-claimed (thread "Drain stability epic, second sibling", epic qou-trd0 owner)
+Quiet since 12-26 01:15Z. Re-measured on main 801f7d798f: `--ratchet` 46 PROV_MISSING, 49 baselined, 0 NEW, 3 drained (green). Re-running the 21 producers whose script is unambiguous, 150 s cap, payload compared with provenance and timing keys masked. Only producers whose payload is unchanged get committed.
