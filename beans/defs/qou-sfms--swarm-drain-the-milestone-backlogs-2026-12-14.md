@@ -825,3 +825,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-27: R5-N1: PR https://github.com/litlfred/qou/pull/20458 (Rozansky Prop. 1.1) and PR https://github.com/litlfred/qou/pull/20459 (claim ids on five Morton and Hadji-Morton theorems already proved on main; comments only) are open.
 
 2026-12-27: PRs #20375, #20416, #20458 and #20459 merged; beans qou-fm12, qou-gw31, qou-rz11 closed. Brundan Theorem 1.1 (qou-bos1): 16 ratchets clean, preflight pass, owner card open. Ramis-Sauloy Theorem 3.5 (qou-rs35): proved in Lean out of tree, axioms propext, Classical.choice, Quot.sound; repository checks next.
+
+- 2026-12-27: McSpirit–Rolen Corollary 1.6 (a), commit 72f8508943 (local, patch in /mnt/project-files/cited-results/mcspirit-rolen-1-6): 16 of 16 ratchets clean vs 636d864766, KG-UPDATE PASS; decision card posted, waiting for the owner. Clause (b) and the quantum-modular half of (c) proved in scratch; the median-sum half of (c) in progress.
