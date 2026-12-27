@@ -17,6 +17,7 @@ export default remark({
   ],
   foreshadows: ["prop:fermion-boson-knot-link"],
   uses: [
+    "prop:quantum-schur-weyl-duality",
     "def:localized-knot",
     "prop:knot-eigenbasis-complete",
     "def:antiparticle",

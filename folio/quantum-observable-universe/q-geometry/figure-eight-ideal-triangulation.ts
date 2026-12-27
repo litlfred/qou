@@ -19,8 +19,10 @@ export default proposition({
     "prop:ideal-gluing-presentation",
     "thm:kummer-bloch-wigner-identity",
     "prop:figure-eight-kashaev-habiro-reading",
+    "thm:ideal-tetrahedron-volume",
+    "thm:figure-eight-complement",
   ],
-  cites: ["thurston1978", "milnor1982", "riley1972", "ratcliffe"],
+  cites: ["thurston1978", "riley1972", "ratcliffe"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"that is a one-line computation and not stated in the formalisation.\". Not stated in the formalisation." },
     {
@@ -40,6 +42,12 @@ export default proposition({
       date: "2026-12-27",
       body:
         "The earlier notes that call Poincaré's polyhedron theorem a hypothesis are out of date: `QOU.Archimedean.IdealPoincareGlobalStep.idealPoincarePolyhedron` proves it for every placed gluing of ideal tetrahedra that satisfies the edge and cusp conditions. The volumes therefore hold with no hypothesis: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` (standard three axioms). Still cited: the identification of the quotient with the knot complement.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-27",
+      body:
+        "The identification of the quotient with the knot complement is now proved too (issue #20802): `QOU.Core.FigureEightComplement.figureEight_complement`, stated in thm:figure-eight-complement.",
     },
   ],
 });

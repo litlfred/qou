@@ -63,7 +63,7 @@ $\gamma$ and form $\omega$.
 
 **Not a candidate: Chern–Simons invariants of knots**
 
-For a hyperbolic knot $K$ the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
+For a hyperbolic knot $K$ the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, [proved when the complement has a geometric ideal triangulation](#thm:complex-volume-rogers).
 Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
 the volume, whatever the shape parameters are; for torus knots it is a rational
 multiple of $\pi^2$. Since periods of different weights are expected to be
@@ -93,11 +93,10 @@ Identifying *either* of the two candidates explicitly would:
    canonical witness at depth 3, but no geometric image for the
    trilog value. Identification would make the depth-3 prediction
    *as concrete as the depth-2 prediction*.
-2. **Test joint-action commutativity at depth 3.** The Galois action
+2. **Compare the Galois actions at depth 3.** The Galois action
    on $\mathrm{Cl}_3(2\pi/5)$ via $\zeta_5 \mapsto \zeta_5^a$ should
    match the action on the geometric side (4-manifold cusps
-   or marked-point permutations) — a sharp test of
-   [Joint motivic-Galois $\times$ braid-group action on the bi-filtration $\mathcal{H}_q^{(n, K)}$](#conj:joint-galois-braid-action).
+   or marked-point permutations).
 3. **Provide the Bring-natural depth-3 witness target.** The witness
    formalism
    currently records the algebraic value; geometric identification

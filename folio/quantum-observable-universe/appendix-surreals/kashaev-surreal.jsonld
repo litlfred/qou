@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
     "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus",
     "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
-    "papers/quantum-observable-universe/blocks/prop-one-loop-prefactor-provenance"
+    "papers/quantum-observable-universe/blocks/prop-one-loop-prefactor-provenance",
+    "papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-resurgence"
   ],
   "cites": [
     "references/kashaev-tirkkonen2014",

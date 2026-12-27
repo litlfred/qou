@@ -265,6 +265,23 @@ theorem counit_rotation_form_alpha :
   rw [ha, map_smul, map_mul, map_smul]
   simp
 
+section Statement
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **`prop:thermal-reflection-positivity-haar`.** The Haar state is reflection positive on the half circle, the form
+vanishes exactly on the lists of value `0`, and no rotation can replace the reflection. -/
+theorem reflection_positivity_haar (hq1 : 1 < (q : K)) (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) :
+    (reebFlow q).ReflectionPositive (haarAdd q) (HalfCircle q) ∧
+    (∀ F : List (List (Kˣ × OqSU2 K q)),
+      (reebFlow q).form (haarAdd q) F F = 0 ↔ (reebFlow q).value F = 0) ∧
+    (∀ a : OqSU2 K q, HalfCircle q [(1, a)]) ∧
+    α (R := K) q ≠ 0 ∧ ∀ v : Kˣ, haarState q (torusScaleAlgHom q v 1 (α q) * α q) = 0 :=
+  ⟨reflectionPositive_haar q hq, reflectionForm_haar_eq_zero_iff q hq, halfCircle_one q hq1,
+    alpha_ne_zero q, haar_rotation_form_alpha q (hq 2 two_pos)⟩
+
+end Statement
+
 end SU2
 
 end QOU.Core.ThermalReflectionPositivity
