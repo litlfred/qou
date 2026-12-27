@@ -536,6 +536,8 @@ export default chapter({
         "instanton-intro",
         "categorical-instanton",
         "categorical-instanton-exists",
+        "categorical-instanton-exists-proof",
+        "categorical-instanton-bpst",
         "categorical-irreducible",
         "categorical-irreducible-proof",
         "categorical-self-duality",

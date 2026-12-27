@@ -2370,6 +2370,7 @@ import QOU.Core.CategoricalDiracOddPair
 import QOU.Core.CategoricalDqSquared
 import QOU.Core.CategoricalDynamics
 import QOU.Core.CategoricalHamiltonianLegendre
+import QOU.Core.CategoricalInstanton
 import QOU.Core.CategoricalLagrangianTwoTermBridge
 import QOU.Core.CausalGlideAndSpiroidOpening
 import QOU.Core.Cech.BringTriSurface
@@ -2464,6 +2465,7 @@ import QOU.Core.CutSheaf
 import QOU.Core.DEigenphaseRealOrImaginary
 import QOU.Core.DLadderRadiusAlgebraicity
 import QOU.Core.DenominatorFreeCommRingFormulations
+import QOU.Core.DerivationInstanton
 import QOU.Core.DevelopedTets
 import QOU.Core.DigitTower
 import QOU.Core.DilogArgumentMaps
@@ -2903,6 +2905,7 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
 import QOU.Core.QuantumTorusWeights
+import QOU.Core.QuaternionInstanton
 import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.ReebWorldlineSignature
