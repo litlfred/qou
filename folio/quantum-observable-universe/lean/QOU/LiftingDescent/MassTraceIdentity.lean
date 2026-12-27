@@ -42,8 +42,10 @@ A cycle enters through its left-multiplication endomorphism
 ## What this does not say
 
 The functional `x ↦ ∫_A(u · x · c)` is the categorical trace of `A` acting on
-itself. Under a fibre functor to free `R`-modules it is the regular trace
-`x ↦ Tr_A(L_{u x})`, not the Jones–Markov trace: for `A = H_n(q)` the
+itself, for `Δ` a map of right `A`-modules. If a fibre functor sends `A` to a free
+`R`-module of finite rank and `∫_A (a · b) = ∫_A (b · a)` for all elements `a, b` of
+that module, it is the regular trace `x ↦ Tr_A(L_{u x})`, which is not the
+Jones–Markov trace: for `A = H_n(q)` the
 normalised regular trace fails the Markov property at `n = 3`
 (`tr(σ₁σ₂) = h²/6` against `(tr σ₁)² = h²/4`, `h = q − q⁻¹`). The Markov trace is
 the quantum trace of the module `V^{⊗n}`, not of `A`

@@ -3595,6 +3595,7 @@ import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.KnotParticleGeneration
+import QOU.LiftingDescent.LieSeriesExponential
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MagicLadder
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
@@ -4631,6 +4632,7 @@ import QOU.Nuclear.NPElectronCountHabiro
 import QOU.Nuclear.NPElectronStabilisation
 import QOU.Nuclear.NPFramingFreeUnit
 import QOU.Nuclear.NPHookProjection
+import QOU.Nuclear.NPLoopValueRing
 import QOU.Nuclear.NPPremiseNSuperselection
 import QOU.Nuclear.NPPremiseNTwoStrand
 import QOU.Nuclear.NPSecondOrderClassification
