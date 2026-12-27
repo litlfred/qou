@@ -105,9 +105,8 @@ own role as the $q$-Pochhammer state variable.
 
 The equivalence above is the **bar-even** face of the correspondence:
 the asymptotic recovers the real volume $D(z) = \mathrm{Vol}_{\mathrm{hyp}}$,
-which for the amphichiral $4_1$ supplies the $-\mathrm{Vol}(4_1)$ part of
-the $Q_\beta$ coefficient $c_3$. Its **bar-odd** companion is the
-anchor-dependent leak $S = c_3 + \mathrm{Vol}(4_1)$, carried not by the
+which for the amphichiral $4_1$ is $\mathrm{Vol}(4_1)$. Its **bar-odd**
+companion would be a real decay-side function $S(q_0)$, carried not by the
 compact $\Phi_q$ but by the Faddeev non-compact $\Phi_b$
 (modular double). The open item is the
 **argument-identification map**: the structural map $q_0 \mapsto z(q_0)$
@@ -133,20 +132,12 @@ hypothesis:
    a $\sigma$-unitary
    ([unitary phases are bar-odd](#prop:phi-b-unitary-bar-odd)).
 
-2. (**Zero crossing — conditional on a sign flip the data does not
-   establish.**) *If* $S$ changes sign between the anchors, continuity of
-   $S$ on $q_0 > 1$ forces by the intermediate value theorem an aether
-   $q^{*}$ where $S(q^{*}) = 0$: there $c_3 = -\mathrm{Vol}(4_1)$ and the
-   $\Phi_b$ readout is $1$ (the flip enters as an explicit hypothesis).
-   The premise is **not established by the data**: the anchor values
-   $S(\text{muon}) \approx +0.319$ and $S(\text{proton}) \approx +0.269$
-   have the same sign, and each carries an uncertainty of $\pm 0.79$ propagated
-   from the neutron $Q$-value ($2.5\times$ / $2.9\times$ the value); only the swing $S(\text{muon}) - S(\text{proton})$ is resolved,
-   and it is the cross-anchor $c_3$ difference with $\mathrm{Vol}(4_1)$
-   cancelled. So the zero-crossing is a conditional structural statement,
-   not an established prediction. (The onward identification of this
-   $S$-channel with the resurgent monodromy datum $A_\omega$ has no
-   literature support and is not derivable.)
+2. (**Zero crossing, conditional on a sign change.**) *If* $S$ is
+   continuous on $q_0 > 1$ and changes sign there, the intermediate value
+   theorem gives a $q^{*}$ with $S(q^{*}) = 0$, and there the $\Phi_b$
+   readout is $1$. No such sign change is established. (The onward
+   identification of this $S$-channel with the resurgent monodromy datum
+   $A_\omega$ has no literature support and is not derivable.)
 
 **The fibre branch ($\lvert q \rvert = 1$, real $b$) and construction status**
 
