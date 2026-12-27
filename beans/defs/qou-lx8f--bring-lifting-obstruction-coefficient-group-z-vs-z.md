@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-10-12T19:14:41Z
-updated_at: 2026-12-22T17:26:00Z
+updated_at: 2026-12-27T03:39:40Z
 parent: qou-vo9t
 ---
 
@@ -140,3 +140,5 @@ This is nerve Čech cohomology, not integer arithmetic. It shows both corpus rea
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Screened by lane B1, not claimed: what is left is the owner's choice of band, plus the follow-up file already agreed with the thread that owns PR 16031.
+
+2026-12-27: PR #20366 merged. It proves the degree-χ class on Bring is nonzero over ℤ and zero over ℤ/2. Which band the class lives in is still the owner's choice, so this bean stays open.
