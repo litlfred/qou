@@ -15888,6 +15888,7 @@ import QOU.MassTheory.DescendedIntegrand
 import QOU.MassTheory.DilogVolumeNotBinding
 import QOU.MassTheory.IsospinCasimirTraceFive
 import QOU.MassTheory.ProtonResidualPartitionSum
+import QOU.MassTheory.StaircaseShellWeight
 import QOU.MassTheory.TraceLinearNotAdditive
 import QOU.MassTheory.ThirdLepton
 import QOU.Transcendental.HyperbolicVolume.Turning.Adjacent
