@@ -2,7 +2,7 @@
 # qou-cxac
 $schema: bean/1.0.0
 title: 'Define the rigid dualizing evaluation Geom(K) on knot complements for conj:geom-yekutieli-alignment'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -20,3 +20,7 @@ Owner card 2026-12-11 ("Apply all"). The placeholder class GeomYekutieliAlignmen
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: structural carriers and constructions (card G2).
+
+
+## 2026-12-27 16:55Z claimed ("Drain the exposition backlog lane")
+Working on it. The text says Vol_q(β) = tr_M(β) vanishes identically for torus braids. That looks false: at q = 1 the normalised trace of a braid whose closure has c components is (1/2)^(n-c), never zero.
