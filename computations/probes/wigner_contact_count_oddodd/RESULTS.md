@@ -2,7 +2,7 @@
 
 Preregistration: `PREREGISTRATION.md` (commit faf00a9b13, written before any number). Run 2026-12-27, mpmath 30 dps, proton q₀.
 
-Derived: b_pair = 4.8945 MeV, b_like = 4.4118 MeV, so **κ_W = (32/3)(b_pair − b_like) = 5.1496 MeV**.
+Derived: b_pair = 2.2783 MeV, b_like = 1.7955 MeV (gap 0.4828 MeV), so **κ_W = (32/3)(b_pair − b_like) = 5.1496 MeV**.
 
 ## Failures first
 * **W2 failed.** 0 of 13 nuclei have |D_W − D_AME| < 1 MeV. The derived term is 13 to 18 times too small at every A.
