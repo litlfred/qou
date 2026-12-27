@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lh8o",
+  "dcterms:title": "Conjecture conj:lamb-higher-order-terms: derive (or replace) the cited closed-form and tabulated higher-order Lamb coefficients",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T17:05:00Z",
+  "dcterms:modified": "2026-12-27T17:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lh8o--lamb-higher-order-cited-coefficients.md"
+  },
+  "dcterms:description": "Tracks the open conjecture `conj:lamb-higher-order-terms`\n(Lean classes `QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients` and\n`TabulatedLambCoefficients`, no instance). Do not close while either class is unproved\n(AGENTS rule 13a).\n\nOwner: card 2026-12-27 16:51Z, \"A. Full math PR\" (thread \"Close the Lamb shift and Balmer\naccuracy gap\"). Row: \"H Lamb shift, all orders\", 1057.838 MHz vs 1057.845(9), -0.77 sigma.\n\nContributions beyond alpha(Z alpha)^5 (MHz): closed-form +0.212 (Salpeter recoil +0.358,\nA62/A61 self-energy logs -0.232, B40 +0.101), tabulated -0.200 (G_SE -0.163, B50 -0.037),\nmodel proton size +0.138 (Cloudy Bag r_E^p = 0.8414 fm), empirical -0.0004.\n\nOpen items, largest first:\n1. G_SE(2S) - G_SE(2P1/2) = -30.21165 (all-order self energy constant): no derivation in the model.\n2. Salpeter recoil and the A62/A61 logs: closed forms are cited, not derived.\n3. B50 = -21.55447 and B40: two-loop, cited.\nProducer: computations/standard_model/lamb_higher_order_terms_probe.py."
+}

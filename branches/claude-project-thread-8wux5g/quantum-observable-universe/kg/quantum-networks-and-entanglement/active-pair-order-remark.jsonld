@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-active-pair-order",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:active-pair-order",
+  "kind": "remark",
+  "title": "What the order says about the nucleon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp",
+    "papers/quantum-observable-universe/blocks/def-gluon",
+    "papers/quantum-observable-universe/blocks/prop-pair-activation",
+    "papers/quantum-observable-universe/blocks/prop-active-pair-crossings",
+    "papers/quantum-observable-universe/blocks/prop-active-pair-emission-test",
+    "papers/quantum-observable-universe/blocks/prop-active-pair-order"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-active-pair-order",
+  "tags": [
+    "inactive-pair",
+    "gluon",
+    "excited-state"
+  ],
+  "text": "active-pair-order-remark.md",
+  "provenance": "authored"
+}
