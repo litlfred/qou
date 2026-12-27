@@ -29,7 +29,7 @@ export default remark({
     "def:categorical-instanton",
     "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
   ],
   cites: [
     "lichnerowicz1963",

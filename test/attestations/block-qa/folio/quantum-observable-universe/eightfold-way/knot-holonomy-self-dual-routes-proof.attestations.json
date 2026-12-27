@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes-proof",
+    "path": "folio/quantum-observable-universe/eightfold-way/knot-holonomy-self-dual-routes-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fb1fcff8c6a6",
+          "ts": "26f17200a0a3",
+          "lean": "3c643cd6246c",
+          "lean_statement": "01e70f5e608d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2187845384841b06c1cfcb2a8595dc4942e99304",
+        "evidence": "The form is SymSq.form_mk, its symmetry form_symm, invariance form_map, the value 1 on e1e2, f1f2 is the end of exists_symm_invariant_form; the determinant form is detForm, detForm_eq_det and Basis.det_comp; the trace part follows traceForm_symm_invariant_ne_zero and finrank_ker_trace. Read in full."
+      },
+      {
+        "field_hash": {
+          "md": "9b73acdbf352",
+          "ts": "26f17200a0a3",
+          "lean": "5429463c7ef3",
+          "lean_statement": "4661f2eb66b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2a6cc3bacea6e535c23ed59ceda9bc06ac98f65",
+        "evidence": "Proof follows the Lean: the form omega omega + omega omega, value 1 on e1e2 and f1f2, det form in rank two, trace form with elementary endomorphisms, descending induction on powers of u-1 for the twist (eq_zero_of_unipotent_twist, isNilpotent_map_sub_one), determinant expansion in e1^2,e1e2,e2^2 (det_map)."
+      }
+    ]
+  }
+}

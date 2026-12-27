@@ -8,6 +8,6 @@ export default proposition({
   uses: ["prop:jucys-murphy-four-row-wigner-cusp"],
   tags: ["q-plancherel", "hook-length", "hankel-determinant", "wigner-su4"],
   authorNotes: [
-    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-v1a8, spin-isospin cluster). Lean, sorry-free: `SU4FourRowHankelNormalization.z4_eq_hankel_det_coeff`, `z4_eq_hankel_det_coeff_of_one_lt`, `w4_pos_of_one_lt`, `sum_w4Norm_eq_one`, `w4Norm_mem_Ioo`; the hook identity is `fourRow_hook_shiftedPart_identity` and the weight as a square `w4_eq_minor_sq`. The value at n = 2 in the text is a hand computation." },
+    { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-v1a8, spin-isospin cluster). Restated over a commutative ring (bean qou-aq30). Lean, sorry-free: `SU4FourRowHankelNormalization.z4_eq_hankel_det_coeff`, `z4_eq_hankel_det_coeff_of_isUnit`, `w4_pos`, `w4_lt_z4`, `sum_w4Norm_eq_one`, `w4Norm_mem_Ioo`, and `w4Norm_mem_Ioo_field` for an ordered field; the hook identity is `fourRow_hook_shiftedPart_identity`, its determinant form `det_minor_mul_hooks`, and the weight as a square `w4_eq_minor_sq`. The value at n = 2 in the text is a hand computation." },
   ],
 });

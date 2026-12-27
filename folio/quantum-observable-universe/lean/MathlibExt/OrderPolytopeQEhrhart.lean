@@ -118,7 +118,8 @@ theorem eval_numerator (r : Fin m → Fin m → Prop) [DecidableRel r] (hr : ∀
 
 /-- **Kim and Song, Proposition 2.2.** If `E([n])` is the weighted count of the lattice points of
 the `n`-fold order polytope for every `n`, then
-`[m]! E = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`. -/
+`[m]! E = Σ_π q^(maj π) ∏ᵢ ([i - des π] + q^(i - des π) x)`.
+Cited result: arxiv-1704.05621v2#proposition:2.2 -/
 theorem kimSong [IsDomain R] (r : Fin m → Fin m → Prop) [DecidableRel r]
     (hr : ∀ i j, r i j → j ≤ i) (q : Rˣ) (hq : Function.Injective fun n : ℕ => qz q n) (E : R[X])
     (hE : ∀ n : ℕ, E.eval (qz q n) = weight r q n) : C (qfact q m) * E = numerator r q := by

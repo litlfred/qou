@@ -2,6 +2,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Nat.Prime.Basic
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Hard-Root Attack #5 (`N64`): Global 4D Lattice Uniqueness of Bring's `A₄*` & Quantum `U_q(sl₂)` Casimir `α = 1` Lock
@@ -52,6 +53,8 @@ PR `#18998`) and `T2ReebMassGap.lean`:
 -/
 
 namespace QOU.StandardModel.N64A4StarUniquenessAndCasimirLockAttack
+
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
 
 section LatticeClassification
 
@@ -125,13 +128,6 @@ section QuantumCasimirAndContinuumLock
 
 variable {R : Type*} [CommRing R]
 
-/-- Quantum integer `[n]_q` over any `[CommRing R]` defined by the Chebyshev recurrence
-`[0]_q = 0`, `[1]_q = 1`, `[n+2]_q = (q + qi)[n+1]_q - [n]_q`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
-
 /-- Exact `Q`-factored Chebyshev-Reeb polynomial `P_n(Q)` satisfying
 `q^n + qi^n - 2 = Q · P_n(Q)` where `Q = q + qi - 2 = (q - 1)² qi`, with `P_n(0) = n²`. -/
 def reebPoly (Q : R) : ℕ → R
@@ -139,43 +135,17 @@ def reebPoly (Q : R) : ℕ → R
   | 1 => 1
   | n + 2 => (Q + 2) * reebPoly Q (n + 1) - reebPoly Q n + 2
 
-/-- Closed-form identity `(q - qi) [n]_q = q^n - qi^n` for all `n : ℕ`. -/
-theorem qInt_closed_form (q qi : R) (hinv : q * qi = 1) :
-    ∀ n : ℕ, (q - qi) * qInt q qi n = q ^ n - qi ^ n := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    match n with
-    | 0 => simp [qInt]
-    | 1 => simp [qInt]
-    | m + 2 =>
-      have ih1 := ih (m + 1) (by omega)
-      have ih0 := ih m (by omega)
-      simp only [qInt]
-      have hstep : q ^ (m + 2) - qi ^ (m + 2) =
-          (q + qi) * (q ^ (m + 1) - qi ^ (m + 1)) - (q ^ m - qi ^ m) := by
-        linear_combination -(q ^ m - qi ^ m) * hinv
-      linear_combination (q + qi) * ih1 - ih0 - hstep
-
 /-- **Theorem 5 (`U_q(sl₂)` Quantum-Integer Cassini Identity & Reeb Second-Difference Eigenfunction):**
 Over ANY `[CommRing R]` (without even requiring `q * qi = 1` for the recurrence!):
 1. Exact Cassini identity: `[n+2]_q [n]_q - [n+1]_q² = -1` for all `n : ℕ` (i.e. `[n+1]_q [n-1]_q - [n]_q² = -1` for all `n ≥ 1`);
 2. Exact Reeb second-difference eigenfunction:
    `[n+2]_q + [n]_q - 2 [n+1]_q = (q + qi - 2) [n+1]_q`. -/
 theorem uq_sl2_quantum_integer_cassini_and_second_diff_identity (q qi : R) (n : ℕ) :
-    (qInt q qi (n + 2) * qInt q qi n - (qInt q qi (n + 1)) ^ 2 = -1) ∧
-    (qInt q qi (n + 2) + qInt q qi n - 2 * qInt q qi (n + 1) =
-      (q + qi - 2) * qInt q qi (n + 1)) := by
-  have hcass : ∀ k : ℕ, qInt q qi (k + 2) * qInt q qi k - (qInt q qi (k + 1)) ^ 2 = -1 := by
-    intro k
-    induction k with
-    | zero =>
-      simp only [qInt]
-      ring
-    | succ m ihm =>
-      have hrec : qInt q qi (m + 3) = (q + qi) * qInt q qi (m + 2) - qInt q qi (m + 1) := rfl
-      have hrec2 : qInt q qi (m + 2) = (q + qi) * qInt q qi (m + 1) - qInt q qi m := rfl
-      linear_combination ihm + qInt q qi (m + 1) * hrec - qInt q qi (m + 2) * hrec2
+    (qInt (q + qi) (n + 2) * qInt (q + qi) n - (qInt (q + qi) (n + 1)) ^ 2 = -1) ∧
+    (qInt (q + qi) (n + 2) + qInt (q + qi) n - 2 * qInt (q + qi) (n + 1) =
+      (q + qi - 2) * qInt (q + qi) (n + 1)) := by
+  have hcass : ∀ k : ℕ, qInt (q + qi) (k + 2) * qInt (q + qi) k - (qInt (q + qi) (k + 1)) ^ 2 = -1 := by
+    intro k; linear_combination -MathlibExt.QuantumSixJ.qInt_cassini (q + qi) k
   refine ⟨hcass n, ?_⟩
   simp only [qInt]
   ring
@@ -241,7 +211,7 @@ Over ANY `[CommRing R]` with `[NoZeroDivisors R]` and `q * qi = 1`:
    at any `q ≠ 1` forces `α = 1`. -/
 theorem casimir_cassini_and_green_impulse_kill_nonreeb_countermodel
     [NoZeroDivisors R] {q qi α : R} (hinv : q * qi = 1) :
-    (∀ n : ℕ, α * (qInt q qi (n + 2) * qInt q qi n - (qInt q qi (n + 1)) ^ 2) = -1 → α = 1) ∧
+    (∀ n : ℕ, α * (qInt (q + qi) (n + 2) * qInt (q + qi) n - (qInt (q + qi) (n + 1)) ^ 2) = -1 → α = 1) ∧
     (∀ k : ℕ, qi ^ (k + 2) + qi ^ k - (q + qi) * qi ^ (k + 1) = 0) ∧
     (α * ((q + qi) * 1 - qi - qi) = α * (q - qi)) ∧
     (q ≠ qi → α * (q - qi) = q - qi → α = 1) ∧

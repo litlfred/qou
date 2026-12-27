@@ -508,6 +508,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Witten 2011 ───────────────────────────────────────────────
   { id: "witten2011" },
 
+  // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
+  { id: "baranovsky-ginzburg1996" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -3199,6 +3202,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pati2017" },
   { id: "rosso1988" },
   { id: "milnor1950" },
+  { id: "baader-blair-kjuchukova2021" },
   // 2026-11-18: owner uploads Batch A ingested into library/ (commit 521b87dca7, epic qou-s4ws).
   { id: "morton-2001-skein-murphy" },
   { id: "morton-lukac-2001" },
@@ -4750,6 +4754,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mingo-sniady-speicher2007" },
   { id: "deloera-etal2006" },
   { id: "fulman2005-inductive" },
+
+  { id: "shao-su2006" },
   { id: "granger-schulze2006" },
   { id: "deloera-etal2008" },
   { id: "borcea-branden2009" },
@@ -4827,6 +4833,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ree1958" },
   { id: "atiyah1971" },
   { id: "johnson1980" },
+  { id: "bloch-nordsieck1937" },
+  { id: "glauber1951" },
+  { id: "pusz-woronowicz1989" },
+  { id: "bozejko-speicher1994" },
+  { id: "gross-nesme-vogts-werner2012" },
+  { id: "jones-lim2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

@@ -236,6 +236,24 @@ export default chapter({
     }),
 
     section({
+      title: "The Isospin Casimir on n Strands",
+      label: "sec:casimir-on-n-strands",
+      blocks: [
+        "intro-casimir-on-n-strands",
+        "jucys-murphy-sum-is-casimir",
+        "jucys-murphy-sum-is-casimir-proof",
+        "casimir-quadratic-one-more-strand",
+        "casimir-quadratic-one-more-strand-proof",
+        "casimir-polynomial-n-strands",
+        "casimir-polynomial-n-strands-proof",
+        "lowering-inverse-opposite-weights",
+        "lowering-inverse-opposite-weights-proof",
+        "bond-sum-trace-isospin",
+        "bond-sum-trace-isospin-proof",
+      ],
+    }),
+
+    section({
       title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
       label: "sec:kirchhoff-port-few-body-bbn",
       blocks: [
@@ -476,9 +494,8 @@ export default chapter({
         "type-b-folding-half-twist-proof",
         "bar-involution-plancherel",
         "bar-involution-plancherel-proof",
-        "bar-involution-invariance",
-        "bar-involution-invariance-proof",
-        "bar-involution-invariance-significance",
+        "bar-fixed-normal-forms",
+        "bar-fixed-normal-forms-proof",
         "mirror-baseline-cancellation",
         "mirror-baseline-cancellation-proof",
         "isovector-chiral-residue",
@@ -531,6 +548,34 @@ export default chapter({
         "most-frequent-isospin-proof",
         "log-count-of-isospin-states",
         "log-count-of-isospin-states-proof",
+      ],
+    }),
+
+    section({
+      title: "Traces of Braid Operators and Isospin",
+      label: "sec:traces-and-isospin-weights",
+      blocks: [
+        "intro-traces-and-isospin-weights",
+        "jucys-murphy-power-sums-casimir",
+        "jucys-murphy-power-sums-casimir-proof",
+        "tower-trace-weights-quantum-dimensions",
+        "tower-trace-weights-quantum-dimensions-proof",
+        "two-block-full-twist-mirror",
+        "two-block-full-twist-mirror-proof",
+      ],
+    }),
+
+    section({
+      title: "The q-Hankel Transform on a Lattice",
+      label: "sec:q-hankel-lattice-transform",
+      blocks: [
+        "intro-q-hankel-lattice-transform",
+        "lattice-jacobi-window-identity",
+        "lattice-jacobi-window-identity-proof",
+        "q-hankel-kernel-orthogonality",
+        "q-hankel-kernel-orthogonality-proof",
+        "q-hankel-inversion-plancherel",
+        "q-hankel-inversion-plancherel-proof",
       ],
     }),
 

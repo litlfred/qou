@@ -13,11 +13,10 @@ export default proposition({
   ],
   cites: ["ebin-marsden1970", "etnyre-ghrist2000"],
   authorNotes: [
-    { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): which are cited inputs, with Lean statements pending:" },
     {
-      kind: "caveat",
-      date: "2026-12-08",
-      body: "The Lean declaration reeb_beltrami_regular_flow (module QOU/Transcendental/FluidDynamics/ReebBeltramiRegularFlow.lean) proves items 1 and 2 (with V_killing, nab_VV, curl_V, curl_curl_V, ric_V, rough_V of BeltramiSteadyEuler.L3, plus div V = 0 and curl(V/s) = -s V/s) and item 3 (the three flows annihilate the Navier--Stokes residual with constant pressure) on the left-invariant Lie algebra, which is how the statement scopes items 1-3. The descent of left-invariant data to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the identification of the manifold operators with the Lie-algebra formulas (including $\\Delta_H = \\mathrm{curl}\\,\\mathrm{curl}$, which the Lean takes as the definition of $L_H$) are stated in the block as cited standard facts and are not formalised.",
+      kind: "status",
+      date: "2026-12-27",
+      body: "Bean qou-lkfr: the two former cited inputs are proved. Items 1 and 2 on the Lie algebra and the three flows there: reeb_beltrami_regular_flow; on the manifold: Sl2Frame.fibre_rotation. Item 3 on the quotient: QOU.FluidDynamics.RightFields.quotient_flow (QuotientFlow.lean), for the functions on an open set of a normed algebra that are invariant under a set of left multiplications (smoothInv), with the derivations rightField of m ↦ m x (rightDeriv_mem: descent; rightField_comm: brackets) and the domain det > 0 from isActionDomain_pos. Item 4: QOU/Core/Sl2FrameCalculus.lean over a commutative ring, conn_isLeviCivita, conn_unique, operators_of_const, codiff_dFlat, weitzenbock, divDef_eq, divDef_eq_of_divF_eq_zero, curvF_eq. The Koszul formula and the transfer along a map of Lie algebras: MathlibExt/KoszulTransfer.lean. The identification of the smooth functions on Γ\\PSL₂(ℝ) with the invariant smooth functions on det > 0 is the definition of the quotient manifold structure and is not a Lean statement.",
     },
     {
       kind: "note",

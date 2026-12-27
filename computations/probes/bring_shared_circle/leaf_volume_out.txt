@@ -1,0 +1,5 @@
+[x,A]/x  : 2*lambda * A
+[x,y]    : -2*A*lambda*(2*A - 1)
+with Z=A-1/2: [x,A] -> g*x, [x,y] -> -2 g Z, g = 2 lam A; check: 0
+area = pi*log((-2*R - 1)/(2*R - 1))/lambda
+c(n) + 1/(q^n+q^-n)^2 = 0
