@@ -1,7 +1,7 @@
-The [topological mass formula](#conj:topological-mass-formula) assigns mass
-$\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$. Here $q$ denotes the
+The [vacuum volume scale](#def:vacuum-volume-scale) of a hyperbolic knot or link $K$ is
+$\mathfrak{v}_q(K) = \mathrm{Vol}(K)/\hbar_q^2$. Here $q$ denotes the
 [aether deformation parameter](#def:aether-parameter). Three non-zero
-hyperbolic volumes drive the Descartes universe mass spectrum:
+hyperbolic volumes occur in the Descartes universe:
 
 | Knot/Link | Volume | QOU identity |
 |-----------|--------|-------------|
@@ -10,7 +10,7 @@ hyperbolic volumes drive the Descartes universe mass spectrum:
 | Borromean rings $\mathcal{B}_3$ | $\mathrm{Vol}(\mathcal{B}_3) \approx 7.32772$ | Nucleon |
 
 All torus knots (trefoil, cinquefoil, septafoil) possess zero hyperbolic
-volume. They contribute no topological mass from this channel.
+volume, and their vacuum volume scale is $0$.
 
 The set $\{\mathrm{Vol}(4_1),\; \mathrm{Vol}(5_2),\;
 \mathrm{Vol}(\mathcal{B}_3)\}$ is algebraically independent over

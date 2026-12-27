@@ -15,6 +15,7 @@
   "title": "The diquark projectors span the commutant of σ₁, and the Borromean splitting is a fixed multiple of the one-crossing splitting",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-hook-block-of-three-strands",
     "papers/quantum-observable-universe/blocks/prf-baryon-octet-decomposition"
   ],
   "cites": [
