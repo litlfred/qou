@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:09:57Z
+updated_at: 2026-12-27T19:11:48Z
 parent: qou-1qhv
 ---
 
@@ -73,3 +73,6 @@ da3be41aa1: 6 l entries + 4 retargets (lampylyavskyy2015, lusztig1993introductio
 
 ## 2026-12-27 batch 16 (fourth sibling)
 12 l entries. Dangling 319 -> 307. l still open: lakshmibai-raghavan, lewittes-1963, lifshitz1946, lipkin1978, lima2006, loiudice1978, lowdin1950, leclerc-thibon1996 (arXiv only, no journal ref), livingston-moore-knotinfo.
+
+## 2026-12-27 batch 17 (fourth sibling)
+c04eb5bdd7: 13 i-k entries + 7 retargets. Dangling 307 -> 288. kattan-singerman2024 title differs between Lean and arXiv (flagged on PR).
