@@ -37,7 +37,7 @@ export default definition({
   uses: ["prop:flavor-split-aether"],
   cites: [],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.InterfaceComposition",
+    ref: "qou:QOU.BraidKnot.InterfaceComposition",
     validation: "stub",
   },
   tags: [
