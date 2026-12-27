@@ -17,12 +17,11 @@ Multiplying $e$ by a normal form $x$ and comparing the six coefficients with tho
 
 *Item 3.* If $e\,x = [3]_q x$, then $x = [3]_q^{-1}\beta(\rho(x))$ by item 2, so $x$ is determined by $\rho(x)$. Conversely, given $M$, put $x = [3]_q^{-1}\beta(M)$. Then $\rho(x) = M$ by item 2, and $e\,x = \beta(\rho(x)) = \beta(M) = [3]_q x$. The solutions of $e\,x = [3]_q x$ are the elements of $eH_3$, because $e^2 = [3]_q e$ and $x = e\,([3]_q^{-1}x)$. Since $\rho$ is multiplicative, the bijection is one of algebras.
 
-*Item 4.* Let $u = [2]_q^{-1}$. In the diagonal model the generators are
-$$
-D_0 = \begin{pmatrix} -q^{-1} & 0 \\ 0 & q \end{pmatrix}, \qquad
-D_1 = \begin{pmatrix} q^2u & 1 \\ [3]_q u^2 & -q^{-2}u \end{pmatrix},
-$$
-which are the matrices of [the octet proof](#prf:baryon-octet-decomposition), since $q^2 u = q^3/(q^2+1)$. The matrix
+*Item 4.* The vectors $(1,0)$ and $(1,-[2]_q)$ are eigenvectors of $\rho(\sigma_0)$ with eigenvalues $-q^{-1}$ and $q$. The matrix with these columns has determinant $-[2]_q$, so they form a basis. Applying $\rho(\sigma_1)$ to them gives the second matrix of the statement: for example $\rho(\sigma_1)(1,0) = (q,-1) = q^2u\,(1,0) + u\,(1,-[2]_q)$, because $(q^2+1)u = q$.
+
+The matrix $D_1$ is the one of [the octet proof](#prf:baryon-octet-decomposition), since $q^2 u = q^3/(q^2+1)$. It has the same diagonal as the matrix just found, and the same product of the two off-diagonal entries. The trace of a word in the two generators depends only on these data, since $D_0$ is diagonal. So the traces agree. For the six basis elements they are $2$, $q - q^{-1}$, $q - q^{-1}$, $-1$, $-1$ and $0$ in both models.
+
+The matrix
 $$
 P = \begin{pmatrix} -[2]_q^2 & -[2]_q \\ 0 & [3]_q \end{pmatrix}
 $$
