@@ -1,5 +1,8 @@
 # Wave-21 Audit: Gell-Mann–Oakes–Renner (`GMOR`) Relation, $SU(3)$ Pseudoscalar Octet GMO Formula, $\eta\text{–}\eta'$ Level Repulsion, and Banks–Casher Chiral Condensate Bridge
 
+> **Relabel note (2026-12-25).** The value `m_s/m̂ = 27.1965` used below is the **retired** chiral premise P7, `3(q₀ + 1 + q₀⁻¹)²`, i.e. `3[3]²` in the half-step convention `[n]_{q^{1/2}}`; with the balanced `[3]_{q₀}` of N40 it would be 27.79. The owner retired it on 2026-12-18; the paper now uses the leading-order meson-scheme ratio `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173` ([strange ratio from the kaon–pion core](#prop:strange-ratio-from-kaon-pion-core)), itself resting on the Selected core N40. It is not a zero-fit QOU value. The original numbers are kept; rows with the current ρ are added beside them. No production value or paper statement changes. Audit: `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`.
+
+
 - **Date:** 2026-12-25
 - **Branch:** `antigravity/gap8-wave21-gmor-condensate-gmo-octet-and-banks-casher`
 - **Lean Module:** [`QOU.StandardModel.GMORCondensateGMOOctetAndBanksCasherBridge`](file:///home/antigravity/wt/w8/folio/quantum-observable-universe/lean/QOU/StandardModel/GMORCondensateGMOOctetAndBanksCasherBridge.lean) (registered in `QOU.lean`)
@@ -17,7 +20,8 @@
 | $q_0$ (proton pin), $\hbar_{q_0} = 1 - 1/q_0$ | `q_at(105)` | `1.1099640...`, `0.0990699...` |
 | $f_\pi^{\hbar} = \hbar_{q_0} M_p$, $f_\pi^{\mathrm{GT}} = g_A^{\mathrm{Bor}} M_p / (4\pi)$ | `#18924` / `#18955` / `#19079` | `92.966`, `94.498 MeV` |
 | $f_K / f_\pi$ (GL85 at $\Lambda_\chi$) | `#18968` (`kaon-decays-vector-meson-ksrf`) | `1.166342` |
-| $m_s / \hat m$ (QOU Stage-3F) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `27.1965` (`-0.95σ` vs FLAG `27.33 ± 0.14`) |
+| $m_s / \hat m$ (current: N40 LO, $2[3]_{q_0}[4]_{q_0} - 1$) | `prop:strange-ratio-from-kaon-pion-core` | `24.0173` (LO meson-scheme ratio, rests on Selected N40) |
+| $m_s / \hat m$ (retired P7, Stage-3F) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `27.1965` (`-0.95σ` vs FLAG `27.33 ± 0.14`) |
 | $m_\pi^{\mathrm{Cal}_3},\; m_K^{\mathrm{QOU}}$ | `#18955` (`hadron-octet-decuplet-spectrum-bridge`) | `139.570`, `493.677 MeV` |
 
 ---
@@ -48,7 +52,7 @@ All six theorems in `GMORCondensateGMOOctetAndBanksCasherBridge.lean` compile ov
 | Pure QOU (`m_π^Cal3 = 139.57, m_K^QOU = 493.68`) | `564.33` | `948.17` | `-9.92°` / `-23.25°` | `24.02` | `33.04` (`> LO`) |
 
 - **Strict Four-Point Level Repulsion:** $547.86 < 566.74 < 946.73 < 957.78\;\mathrm{MeV}$ (`-18.88 MeV` downward push on $\eta$, `+11.05 MeV` upward push on $\eta'$) holds strictly across all 3 regimes!
-- **Quark-Mass Ratio Closure:** Upstream QOU Stage-3F $m_s / \hat m = \mathbf{27.1965}$ (`-0.49%` / **`-0.95σ`** vs FLAG 2024 `27.33 ± 0.14`), cleanly bridged between LO GMOR (`25.97`) and $f_K^2/f_\pi^2$-weighted GMOR (`34.08–35.69`).
+- **Quark-Mass Ratio Closure:** Upstream retired-P7 (Stage-3F) $m_s / \hat m = \mathbf{27.1965}$ (`-0.49%` / **`-0.95σ`** vs FLAG 2024 `27.33 ± 0.14`), cleanly bridged between LO GMOR (`25.97`) and $f_K^2/f_\pi^2$-weighted GMOR (`34.08–35.69`).
 
 ### 3.2 GMOR Chiral Condensate & Banks–Casher Dirac Eigenvalue Density (`μ = 2 GeV`)
 

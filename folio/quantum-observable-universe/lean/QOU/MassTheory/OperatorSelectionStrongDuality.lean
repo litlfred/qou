@@ -93,8 +93,7 @@ theorem exists_linearIndepOn_rep [DecidableEq ι] (a : ι → E) (x : E) (T : Fi
     · simp only [u', if_neg hiT]; exact hu i
   have hu'0 : u' i₀ = 0 := by
     simp only [u', if_pos hi₀T, θ]
-    field_simp
-    ring
+    rw [div_mul_cancel₀ _ hi₀pos.ne', sub_self]
   have hx' : x = ∑ i ∈ T.erase i₀, u' i • a i := by
     rw [Finset.sum_erase _ (by rw [hu'0, zero_smul])]
     have hsum : ∑ i ∈ T, u' i • a i = ∑ i ∈ T, (u i • a i - θ • (ν i • a i)) :=
@@ -208,7 +207,7 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
     · -- `z.1 / t` is feasible
       have hne : z.2 ≠ 0 := ht.ne'
       have := hopt (z.2⁻¹ • z.1)
-        (by rw [inner_smul_right, heq]; field_simp)
+        (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
       have := mul_le_mul_of_nonneg_left this ht.le
@@ -286,11 +285,11 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
       rw [inner_add_right, inner_smul_right] at this
       have hsd : s * d = -(⟪c, x⟫_ℝ - β + 1) := by
         have hd : d ≠ 0 := hneg.ne
-        simp only [s]; field_simp
+        simp only [s]; rw [div_neg, neg_mul, div_mul_cancel₀ _ hd]
       linarith
     · have hne : z.2 ≠ 0 := ht.ne'
       have := hlow (z.2⁻¹ • z.1)
-        (by rw [inner_smul_right, heq]; field_simp)
+        (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
       have := mul_le_mul_of_nonneg_left this ht.le

@@ -87,3 +87,28 @@ the usual designed admit.
 
 Never weaken a statement, add `sorry`, an `axiom`, a trivial `True`, or hand-edit
 the baseline to get past the ratchet.
+
+## Axiom-clean Lean (companion ratchet)
+
+A resolving `lean.ref` is not yet a proof. [`scripts/proved-result-axiom-audit.py`](../../scripts/proved-result-axiom-audit.py)
+(baseline [`docs/audits/proved-result-axiom-baseline.json`](../../docs/audits/proved-result-axiom-baseline.json),
+keys `<paper>|<label>`, drain-only) checks every block this ratchet classes
+(a) proved here. It runs in the same places: `lean-qa.py --fast` (gate
+`proved-result-axiom`, strict), the commit hook and the merge queue through
+`strangler-ratchet-diff.py`. Its Lean tier, `--print-axioms` (gate
+`proved-result-print-axioms`, warn, needs `LEAN_PATH`), runs `#print axioms` on
+each declaration and allows only `propext`, `Classical.choice` and `Quot.sound`.
+The one non-constructive axiom, `Coev`, is a hypothesis class (owner
+2026-11-27), so it never shows in `#print axioms`; a global Lean `axiom` always
+does.
+
+| Finding | Fix |
+|---|---|
+| `ref-is-module` | point `lean.ref` at the theorem that states the result, not the module |
+| `ref-not-proof` | the ref names a `def`/`structure`/`class`: point it at the theorem that proves the statement, or restate the block as a conjecture with a bean when the Lean only states it |
+| `ref-is-axiom` | prove it, or make the block a conjecture with a bean |
+| `ref-sorry` / `cone-sorry` | close the `sorry`; a cited `sorry` means the block is `provedIn` that paper, not proved here |
+| `cone-axiom` / `cone-native-decide` | screen only: confirm with `--print-axioms`; if the declaration really depends on it, remove the dependency |
+| `ref-unresolved-decl` | the ref names no declaration (wrong namespace): correct it to the fully qualified name |
+| `axioms:<names>` (Lean tier) | the proof depends on `sorryAx`, `Lean.ofReduceBool` or a global axiom: remove the dependency |
+

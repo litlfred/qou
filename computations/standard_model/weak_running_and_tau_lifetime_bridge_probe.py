@@ -39,6 +39,13 @@ from q_parameter import q_at  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 ctx.dps = 105
 OUT_DPS = 85
 
@@ -189,7 +196,7 @@ def main() -> None:
     w_ckm = json.loads((REPO_ROOT / "computations/standard_model/ckm-full-3gen-jarlskog.witness.json").read_text())["data"]
     w_s2 = json.loads((REPO_ROOT / "computations/standard_model/sin2-thetaw-kappa-hat-dgg.witness.json").read_text())["data"]
 
-    M_Z = arb("91.1876")
+    M_Z = arb(_QOU_MZ_STR)
     M_W = arb(w4["sirlin_mw_bridge_85dps"]["M_W_plancherel_torus_link_GeV"])
     s2_MZ = arb(w_s2["result"]["s2hat_Z_MSbar_decoupled"])
     alpha_s_2gev = arb(w_ckm["common_scale_2loop_qcd_lambertw"]["alpha_s_2gev"])
@@ -626,7 +633,7 @@ def main() -> None:
     print(f"  Q_W(p) / Q_W(Cs) / Q_W(e)   : {fmt_arb(QW_p_full, 8)} / {fmt_arb(QW_Cs_full, 8)} / {fmt_arb(QW_e_tree_016, 8)} (Qweak 0.0719(45), APV -72.82(42), E158 -0.0403(53))")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

@@ -25,5 +25,5 @@ $$
 
 Murphy found this basis \cite{murphy1992,murphy1995}; it is the cellular basis behind the
 Specht modules of $H_n$, and the statement here follows Mathas's account
-\cite[Thm. 3.20]{mathas1999}. No hypothesis on $R$ beyond commutativity is needed, and $q$
+\cite[Prop. 3.20]{mathas1999}. No hypothesis on $R$ beyond commutativity is needed, and $q$
 need only be a unit: the basis exists at roots of unity and over $\mathbb Z[q, q^{-1}]$.

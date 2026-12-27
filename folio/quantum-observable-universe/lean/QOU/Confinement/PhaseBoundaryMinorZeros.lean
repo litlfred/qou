@@ -1,7 +1,5 @@
-import Mathlib.Algebra.Polynomial.Laurent
-import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Topology.Connected.Clopen
-import MathlibExt.EndMap
+import MathlibExt.EndPrincipalBlock
 
 /-!
 # Phase boundaries from principal minors: finitely many zeros and constant active support
@@ -17,14 +15,15 @@ Over any commutative integral domain `R` (the real `q`-line is the case `R = ℝ
 * `laurent_unitZeros_finite`: a nonzero Laurent polynomial over `R` vanishes at finitely many
   units `u ∈ Rˣ`. Clear denominators with `exists_T_pow` (`p · T^n` is a polynomial `f`), so
   every zero of `p` is a root of `f`, and `f ≠ 0` has finitely many roots.
-* `end_det_unitZeros_finite`: for a basis-free endomorphism `G : Module.End R[T;T⁻¹] (Fin n → R[T;T⁻¹])`
+* `LaurentPolynomial.end_det_unitZeros_finite` (in `MathlibExt.EndPrincipalBlock`): for a basis-free endomorphism `G : Module.End R[T;T⁻¹] (Fin n → R[T;T⁻¹])`
   with `LinearMap.det G ≠ 0`, `Module.End.det_mapEnd` commutes evaluation `evalAt u` with
   `LinearMap.det`, so `LinearMap.det (Module.End.mapEnd (evalAt u) G) = 0` for only finitely
   many units `u ∈ Rˣ`.
-* `principalBlock`: the principal sub-endomorphism on a subset `s : Finset (Fin n)` of indices,
+* `Module.End.principalBlock` (in `MathlibExt.EndPrincipalBlock`): the principal sub-endomorphism on a subset `s : Finset (Fin n)` of indices,
   ordered via `s.orderEmbOfFin rfl`, as an element of `Module.End A (Fin s.card → A)` (no
   coordinate `Matrix` type required).
-* `principalMinor_unitZeros_finite` / `principalMinor_zeros_finite`: any principal minor
+* `LaurentPolynomial.principalMinor_unitZeros_finite` / `principalMinor_zeros_finite` (in
+  `MathlibExt.EndPrincipalBlock`): any principal minor
   `LinearMap.det (principalBlock G s)` that is not identically zero vanishes at finitely many
   units `u ∈ Rˣ` (hence at finitely many `q ∈ S` on any subset `S` of the `q`-line).
 
@@ -61,85 +60,26 @@ section Laurent
 variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- Evaluation of a Laurent polynomial over `R` at a unit `u`, as a ring homomorphism. -/
-noncomputable abbrev evalAt (u : Rˣ) : R[T;T⁻¹] →+* R := LaurentPolynomial.eval₂ (RingHom.id R) u
+noncomputable abbrev evalAt (u : Rˣ) : R[T;T⁻¹] →+* R := LaurentPolynomial.evalUnit u
 
 /-- **A nonzero Laurent polynomial has finitely many zeros among the units of `R`.** -/
 theorem laurent_unitZeros_finite (p : R[T;T⁻¹]) (hp : p ≠ 0) :
-    {u : Rˣ | evalAt u p = 0}.Finite := by
-  obtain ⟨n, f, hf⟩ := LaurentPolynomial.exists_T_pow p
-  have hf0 : f ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hf
-    exact hp ((isUnit_T (n : ℤ)).mul_left_eq_zero.mp hf.symm)
-  have hsub : {u : Rˣ | evalAt u p = 0} ⊆ Units.val ⁻¹' {x : R | x ∈ f.roots} := by
-    intro u hu
-    simp only [Set.mem_setOf_eq] at hu
-    have h := congrArg (evalAt u) hf
-    rw [evalAt, eval₂_toLaurent, map_mul, ← evalAt, hu, zero_mul] at h
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
-    rw [Polynomial.mem_roots hf0, Polynomial.IsRoot.def, Polynomial.eval]
-    exact h
-  exact ((Multiset.finite_toSet f.roots).preimage Units.val_injective.injOn).subset hsub
+    {u : Rˣ | evalAt u p = 0}.Finite :=
+  LaurentPolynomial.unitZeros_finite p hp
 
 end Laurent
 
-section Minors
+/-! ## Principal minors
 
-/-- The principal sub-endomorphism of `G : Module.End A (Fin n → A)` on a subset
-`s : Finset (Fin n)`, indexed by `Fin s.card` via `s.orderEmbOfFin rfl`. -/
-def principalBlock {A : Type*} [CommRing A] {n : ℕ}
-    (G : Module.End A (Fin n → A)) (s : Finset (Fin n)) :
-    Module.End A (Fin s.card → A) :=
-  Module.End.ofEntries fun i j =>
-    Module.End.entry G (s.orderEmbOfFin rfl i) (s.orderEmbOfFin rfl j)
-
-theorem entry_principalBlock {A : Type*} [CommRing A] {n : ℕ}
-    (G : Module.End A (Fin n → A)) (s : Finset (Fin n)) (i j : Fin s.card) :
-    Module.End.entry (principalBlock G s) i j =
-      Module.End.entry G (s.orderEmbOfFin rfl i) (s.orderEmbOfFin rfl j) :=
-  Module.End.entry_ofEntries _ i j
-
-theorem mapEnd_principalBlock {A B : Type*} [CommRing A] [CommRing B] {n : ℕ}
-    (φ : A →+* B) (G : Module.End A (Fin n → A)) (s : Finset (Fin n)) :
-    Module.End.mapEnd φ (principalBlock G s) = principalBlock (Module.End.mapEnd φ G) s := by
-  refine Module.End.ext_entry fun i j => ?_
-  rw [Module.End.entry_mapEnd, entry_principalBlock, entry_principalBlock, Module.End.entry_mapEnd]
-
-theorem det_principalBlock_mapEnd {A B : Type*} [CommRing A] [CommRing B] {n : ℕ}
-    (φ : A →+* B) (G : Module.End A (Fin n → A)) (s : Finset (Fin n)) :
-    LinearMap.det (principalBlock (Module.End.mapEnd φ G) s) =
-      φ (LinearMap.det (principalBlock G s)) := by
-  rw [← mapEnd_principalBlock, Module.End.det_mapEnd]
-
-variable {R : Type*} [CommRing R] [IsDomain R]
-
-/-- **An endomorphism over `R[T;T⁻¹]` whose determinant is not identically zero has singular
-evaluation at finitely many units.** -/
-theorem end_det_unitZeros_finite {n : ℕ} (G : Module.End R[T;T⁻¹] (Fin n → R[T;T⁻¹]))
-    (hG : LinearMap.det G ≠ 0) :
-    {u : Rˣ | LinearMap.det (Module.End.mapEnd (evalAt u) G) = 0}.Finite := by
-  simp_rw [Module.End.det_mapEnd]
-  exact laurent_unitZeros_finite _ hG
-
-/-- **A principal minor that is not identically zero vanishes at finitely many units.** -/
-theorem principalMinor_unitZeros_finite {n : ℕ} (G : Module.End R[T;T⁻¹] (Fin n → R[T;T⁻¹]))
-    (s : Finset (Fin n)) (hs : LinearMap.det (principalBlock G s) ≠ 0) :
-    {u : Rˣ | LinearMap.det (principalBlock (Module.End.mapEnd (evalAt u) G) s) = 0}.Finite := by
-  simp_rw [det_principalBlock_mapEnd]
-  exact laurent_unitZeros_finite _ hs
-
-/-- **On any subset `S` of the `q`-line** (for `R = ℝ`, the generic line `q > 1`): the `q ∈ S`
-at which a principal minor that is not identically zero vanishes form a finite set, so its
-phase boundaries are isolated points. -/
-theorem principalMinor_zeros_finite {n : ℕ} (G : Module.End R[T;T⁻¹] (Fin n → R[T;T⁻¹]))
-    (s : Finset (Fin n)) (hs : LinearMap.det (principalBlock G s) ≠ 0) (S : Set R) :
-    {q : R | q ∈ S ∧ ∃ u : Rˣ, (u : R) = q ∧
-      LinearMap.det (principalBlock (Module.End.mapEnd (evalAt u) G) s) = 0}.Finite := by
-  refine ((principalMinor_unitZeros_finite G s hs).image Units.val).subset ?_
-  rintro q ⟨-, u, rfl, hu⟩
-  exact ⟨u, hu, rfl⟩
-
-end Minors
+The principal sub-endomorphism `principalBlock` of the Gram operator and the finiteness of the
+zeros of its determinant are generic statements about endomorphisms over `R[T;T⁻¹]`; they live in
+`MathlibExt.EndPrincipalBlock`, under the same short names: `Module.End.principalBlock`,
+`Module.End.entry_principalBlock`, `Module.End.mapEnd_principalBlock`,
+`Module.End.det_principalBlock_mapEnd`, `LaurentPolynomial.end_det_unitZeros_finite`,
+`LaurentPolynomial.principalMinor_unitZeros_finite`, `LaurentPolynomial.principalMinor_zeros_finite`
+(evaluation `LaurentPolynomial.evalUnit u`, which is `evalAt u`). For the confinement Gram operator
+these say: a principal minor that is not identically zero vanishes at finitely many `q`, so its phase
+boundaries are isolated points of the `q`-line. -/
 
 section ActiveSupport
 

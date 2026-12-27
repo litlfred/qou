@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fixed-occupation-no-hopping",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fixed-occupation-no-hopping",
+  "kind": "proposition",
+  "title": "If one site has a fixed number of nucleons, a hop to it has no component between such states",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fixed-occupation-no-hopping"
+  ],
+  "tags": [
+    "bond-network",
+    "fermion",
+    "hopping",
+    "exchange"
+  ],
+  "leanRef": "qou:CAR.hop_compression",
+  "text": "fixed-occupation-no-hopping.md",
+  "provenance": "authored"
+}

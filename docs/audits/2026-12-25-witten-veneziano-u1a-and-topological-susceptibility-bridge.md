@@ -1,5 +1,8 @@
 # Wave-22 Audit: Witten–Veneziano $U(1)_A$ Resolution, Weinberg Bound Falsification, Pure Yang–Mills $\chi_{\mathrm{top}}^{1/4}$, Large-$N_c$ Scaling, and Leutwyler–Smilga Full-QCD Screening Bridge
 
+> **Relabel note (2026-12-25).** The value `m_s/m̂ = 27.1965` used below is the **retired** chiral premise P7, `3(q₀ + 1 + q₀⁻¹)²`, i.e. `3[3]²` in the half-step convention `[n]_{q^{1/2}}`; with the balanced `[3]_{q₀}` of N40 it would be 27.79. The owner retired it on 2026-12-18; the paper now uses the leading-order meson-scheme ratio `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173` ([strange ratio from the kaon–pion core](#prop:strange-ratio-from-kaon-pion-core)), itself resting on the Selected core N40. It is not a zero-fit QOU value. The original numbers are kept; rows with the current ρ are added beside them. No production value or paper statement changes. Audit: `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`.
+
+
 - **Date:** 2026-12-25
 - **Branch:** `antigravity/gap8-wave22-witten-veneziano-u1a-and-topological-susceptibility`
 - **Lean Module:** [`QOU.StandardModel.WittenVenezianoU1AAndTopologicalSusceptibilityBridge`](file:///home/antigravity/wt/w8/folio/quantum-observable-universe/lean/QOU/StandardModel/WittenVenezianoU1AAndTopologicalSusceptibilityBridge.lean) (registered in `QOU.lean`)
@@ -17,7 +20,7 @@
 | $q_0$ (proton pin), $\hbar_{q_0} = 1 - 1/q_0$ | `q_at(105)` | `1.1099640...`, `0.0990699...` |
 | $f_\pi^{\hbar} = \hbar_{q_0} M_p$, $f_\pi^{\mathrm{GT}} = g_A^{\mathrm{Bor}} M_p / (4\pi)$ | `#18924` / `#18955` / `#19079` | `92.966`, `94.498 MeV` |
 | $m_\pi^{\mathrm{Cal}_3},\; m_K^{\mathrm{QOU}}$ | `#18955` (`hadron-octet-decuplet-spectrum-bridge`) | `139.570`, `493.677 MeV` |
-| $(m_u / m_d,\; m_s / \hat m)$ (Stage-3F, Doublet, Type-B) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `(0.500, 27.196)`, `(0.478, 25.829)`, `(0.516, 25.863)` |
+| $(m_u / m_d,\; m_s / \hat m)$ (retired-P7 Stage-3F, Doublet, Type-B) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `(0.500, 27.196)`, `(0.478, 25.829)`, `(0.516, 25.863)` |
 
 ---
 
@@ -54,6 +57,8 @@ All six theorems in `WittenVenezianoU1AAndTopologicalSusceptibilityBridge.lean` 
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **Stage-3F ($z = 1/2, r_s = 27.20$)** | $f_\pi^{\hbar} + m_{\pi^0}$ | `76.91` | **`76.60`** | **`+0.56σ`** | **`30.38×`** |
 | **Stage-3F ($z = 1/2, r_s = 27.20$)** | 1L chiral $F_0 + m_{\pi^0}$ | `74.79` | **`74.48`** | **`-0.62σ`** | **`30.38×`** |
+| Current ρ ($z = 1/2, r_s = 24.02$, relabel note) | $f_\pi^{\hbar} + m_{\pi^0}$ | `76.91` | `76.56` | `+0.53σ` | `30.45×` |
+| Current ρ ($z = 1/2, r_s = 24.02$, relabel note) | 1L chiral $F_0 + m_{\pi^0}$ | `74.79` | `74.44` | `-0.64σ` | `30.45×` |
 | **Doublet ($z = 0.478, r_s = 25.83$)** | $f_\pi^{\hbar} + m_{\pi^0}$ | `76.61` | **`76.29`** | **`+0.38σ`** | **`30.88×`** |
 | **Doublet ($z = 0.478, r_s = 25.83$)** | 1L chiral $F_0 + m_{\pi^0}$ | `74.50` | **`74.18`** | **`-0.79σ`** | **`30.88×`** |
 | Type-B ($z = 0.516, r_s = 25.86$) | $f_\pi^{\hbar} + m_{\pi^0}$ | `77.11` | `76.78` | `+0.65σ` | `30.10×` |

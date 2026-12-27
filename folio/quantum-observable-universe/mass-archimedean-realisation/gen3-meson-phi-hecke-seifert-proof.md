@@ -18,4 +18,4 @@ $$
 $$
 This step divides by $2$, $3$ and $7$, which is why they must be invertible. The same computation at $n = 5$ gives the kaon's $\tfrac{3}{10}\cdot 6 = \tfrac95$.
 
-**Assembly.** Squaring the Seifert ratio gives $\tfrac{225}{49}$, and multiplying by the Hecke factor gives the closed form stated above. The character identity holds over any field and the Seifert ratio over any field of characteristic other than $2$, $3$ and $7$. So the closed form is an identity in $q$, and nothing in it depends on a particular value of the aether parameter. ∎
+**Assembly.** Squaring the Seifert ratio gives $\tfrac{225}{49}$, and multiplying by the Hecke factor gives the closed form stated above. The character identity holds over any field and the Seifert ratio over any field of characteristic other than $2$, $3$ and $7$. So the closed form is an identity in $q$, and nothing in it depends on a particular value of the aether deformation parameter. ∎

@@ -1,4 +1,4 @@
-*Let $\hbar$, $c$, $m_e$ ($\mathrm{Cal}_e$) and $m_\pi$ ($\mathrm{Cal}_\pi$) carry their dimensions, and let $q > 1$ be the aether parameter fixed by $\mathrm{Cal}_q$, with $h = q - q^{-1}$ and the two-row Markov parameter $z_0 = q^3/(q^2+1)$. Write $\lambda_C = \hbar/(m_e c)$ and $\bar\lambda_\pi = \hbar/(m_\pi c)$, and define the **:defterm[width length]{#width-length}**
+*Let $\hbar$, $c$, $m_e$ ($\mathrm{Cal}_e$) and $m_\pi$ ($\mathrm{Cal}_\pi$) carry their dimensions, and let $q > 1$ be the aether deformation parameter fixed by $\mathrm{Cal}_q$, with $h = q - q^{-1}$ and the two-row Markov parameter $z_0 = q^3/(q^2+1)$. Write $\lambda_C = \hbar/(m_e c)$ and $\bar\lambda_\pi = \hbar/(m_\pi c)$, and define the **:defterm[width length]{#width-length}**
 $$
   L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_0}(\Delta)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},
 $$

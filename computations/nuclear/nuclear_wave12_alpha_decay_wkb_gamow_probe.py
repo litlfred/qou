@@ -1252,7 +1252,7 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Saved witness: {out_path}")
     print(f"Dynamic range (16 flagship): {_fmt_arb(dynamic_range_16_decades, 6)} decades; (17 w/ 148Sm): {_fmt_arb(dynamic_range_17_decades, 6)} decades")
     print(f"c_TF^cusp = {_fmt_arb(c_tf_cusp_a, 12)} (variational crosscheck resid = {_fmt_arb(c_tf_cusp_resid_a, 6)})")

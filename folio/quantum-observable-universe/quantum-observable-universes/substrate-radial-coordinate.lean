@@ -132,9 +132,9 @@ theorem affineCoord_tendsto_zero {ι : Type*} {l : Filter ι} {h r : ι → 𝕜
   rw [affineCoord, norm_div, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_left ((inv_le_inv₀ hpos hc).mpr hx) (norm_nonneg _)
 
-/-- **The aether parameter as the radial coordinate** (the conditional part).
+/-- **The aether deformation parameter as the radial coordinate** (the conditional part).
 Let `h q = α_H(q)` and `r q = ι_ξ α(q)` be the components of the states as
-functions of the real aether parameter. If, as `q → ∞`, `h → 0` while
+functions of the real aether deformation parameter. If, as `q → ∞`, `h → 0` while
 `‖r‖ ≥ c`, and, as `q → 1` (`q ≠ 1`), `r → 0` through nonzero values while
 `‖h‖ ≥ d > 0`, then `Z → 0` as `q → ∞` and `|Z| → ∞` as `q → 1`. -/
 theorem aether_radial_limits {h r : ℝ → 𝕜} {c d : ℝ} (hc : 0 < c) (hd : 0 < d)

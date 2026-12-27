@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: Three-mechanism 115/85-dps non-circular N47 nuclear spacing derivation on close-packed FCC D_3 (touching Borromean Cloudy-Bag, multi-shell two-Yukawa, and two-pion + K_4 simplex).
+# polynomial_q_not_applicable: Three-mechanism 115/85-dps N47 nuclear spacing derivation on close-packed FCC D_3 (touching Borromean Cloudy-Bag, multi-shell two-Yukawa, and two-pion + K_4 simplex).
 """
 Zero-Fit Three-Mechanism Attack on Active N-Table Choice N47 (d / bar_lambda_pi = 3/2, a / d = 1/3
 on Close-Packed FCC D_3 ~= Q(A_3), Retired N48).
@@ -7,7 +7,7 @@ on Close-Packed FCC D_3 ~= Q(A_3), Retired N48).
 Formal Lean 4 certificate:
     `folio/quantum-observable-universe/lean/QOU/Nuclear/N47FccTwoPionAndTouchingBagDerivation.lean`
 
-Evaluates three strictly non-circular QOU-native mechanisms at 115-dps internal (`flint.arb` +
+Evaluates three mechanisms at 115-dps internal (`flint.arb` +
 independent `mpmath` `with mp.workdps(115):`, 85-dps output, `fitted_parameters = 0`,
 `selected = "none"`, ZERO continuum RMF rho_0-circularity):
 
@@ -18,18 +18,24 @@ independent `mpmath` `with mp.workdps(115):`, 85-dps output, `fitted_parameters 
     `R_bag^MIT(R_Bor) = 1.05790 fm` and touching diameter `2 R_bag^MIT / bar_lambda_pi = 1.49652`
     (`-0.232%` vs N47 = 3/2; `99.31%` of the Kepler FCC close-packing ceiling `pi / (3 sqrt(2))`),
     while quark RMS cores stay strictly separated (`eta_core = 0.28485 < eta_Kepler = 0.74048`).
-  - Mechanism B (Strictly Non-Circular Multi-Shell D_3 FCC Two-Yukawa Equilibrium):
-    Uses ONLY non-circular QOU hadron witnesses (`f_pi^QOU = 92.9656 MeV`, KSRF1 `g_rho = 5.89671`,
-    Sakurai `g_omega = 3 g_rho`, Cloudy-Bag `g_A = 1.26562`, Goldberger-Treiman OPE `pi`, and
-    F20 MEC `(1 + delta_G_MEC)`) on the exact D_3 FCC coordination shells `(12, 6, 24, 12)`
-    (and convergent `m = 1..200` theta series), enclosing `3/2` between NN pair (`1.5764`, F20 `1.5479`)
-    and 4-shell static FCC (`1.4208`, F20 `1.3903`) and demonstrating that two-pion screening (`x = 3`)
+  - Mechanism B (Multi-Shell D_3 FCC Two-Yukawa Equilibrium):
+    Uses the hadron witnesses (`f_pi^QOU = 92.9656 MeV`, KSRF1 `g_rho = 5.89671` from the PDG rho mass,
+    Sakurai `g_omega = 3 g_rho`, Cloudy-Bag `g_A = 1.26562`, Goldberger-Treiman OPE `pi`)
+    on the exact D_3 FCC coordination shells `(12, 6, 24, 12)`
+    (and convergent `m = 1..200` theta series), enclosing `3/2` between the pure-OPE NN pair (`1.5764`)
+    and 4-shell static FCC (`1.4208`) arms. (Tier-1 remedy #2, owner ruling 2026-12-25: the former
+    F20-MEC-dressed arms used the CODATA-*required* delta_G and were removed; demonstrating that two-pion screening (`x = 3`)
     reaches `96.72%` convergence by shell 4 vs only `76.50%` for unscreened single-pion (`x = 3/2`).
   - Mechanism C (Two-Pion Scalar Threshold `a_{2pi} = bar_lambda_pi / 2` + Regular K_4 Simplex):
     Connects the lowest scalar-isoscalar (`0^{++}, I=0`) exchange threshold `m_{2pi} = 2 m_pi`
     (`a_{2pi} = hbar c / (2 m_pi) = bar_lambda_pi / 2`) with the exact regular K_4 alpha-tetrahedron
     simplex aspect ratio `R_circ / r_in = 3` (`8 R_circ^2 = 3 d^2`, `24 r_in^2 = d^2`), yielding
     `d = 3 a_{2pi} = (3/2) bar_lambda_pi`, `a / d = 1/3`, and `729 n_FCC^2 bar_lambda_pi^6 = 128`.
+
+Measured inputs: mechanism B takes g_rho from the KSRF relation with the PDG rho mass (row
+F30), and lambda_pi comes from Cal_pi. Its range around 3/2 comes from cutting the lattice
+sum at one and at four shells; the converged 200-shell sum gives a spacing of about 1.27
+pion Compton lengths, so mechanism B does not support 3/2.
 """
 
 from __future__ import annotations
@@ -267,7 +273,7 @@ def main() -> None:
 
     sympy_defects = verify_sympy_stage_t2()
 
-    # Load strictly NON-CIRCULAR upstream QOU zero-fit witnesses (ZERO RMF #18928/#18975 inputs!)
+    # Load upstream QOU zero-fit witnesses (ZERO RMF #18928/#18975 inputs!)
     atlas = json.loads((REPO_ROOT / "computations/master-atlas-80dps.witness.json").read_text(encoding="utf-8"))["data"]
     cb_w = json.loads(
         (REPO_ROOT / "computations/standard_model/nucleon-cloudy-bag-radii.witness.json").read_text(encoding="utf-8")
@@ -286,9 +292,6 @@ def main() -> None:
         (REPO_ROOT / "computations/standard_model/nucleon-two-body-pion-cloud-moments.witness.json").read_text(
             encoding="utf-8"
         )
-    )["data"]
-    f20_w = json.loads(
-        (REPO_ROOT / "computations/standard_model/few-nucleon-pion-mec-and-f20.witness.json").read_text(encoding="utf-8")
     )["data"]
 
     pi = arb.pi()
@@ -318,7 +321,6 @@ def main() -> None:
     f_pi_qou_MeV = arb(scp_w["u1a_topological_anomaly_and_eta_etap_nonet"]["f_pi_qou_hbar_q_Mp_MeV_85dps"])
     g_rho_ksrf1 = arb(vm_w["ksrf_and_sakurai_vmd_sector"]["g_rho_KSRF1_85dps"])
     g_A_cb = arb(gA_w["headline_before_after_summary"]["protected_g_A_borromean_m3"])
-    delta_G_mec = arb(f20_w["part1_f20_narrowing"]["codata_delta_G_req_from_G_cov_85dps"])
 
     # =========================================================================
     # MECHANISM A: Touching Borromean Cloudy-Bag Packing on Close-Packed D_3 FCC
@@ -354,7 +356,7 @@ def main() -> None:
     ) / (eta_kepler * arb(8) * (R_bag_MIT_Bor_fm**3))
 
     # =========================================================================
-    # MECHANISM B: Strictly Non-Circular Multi-Shell D_3 FCC Two-Yukawa Equilibrium
+    # MECHANISM B: Multi-Shell D_3 FCC Two-Yukawa Equilibrium
     # =========================================================================
     shells_200 = generate_fcc_shells_exact(200)
     first_4_z = [z for m, z in shells_200 if m <= 4]
@@ -362,7 +364,7 @@ def main() -> None:
     shells_4_arb = shells_200_arb[:4]
     shells_1_arb = shells_200_arb[:1]
 
-    # Strictly non-circular QOU hadron couplings (zero RMF C_S^2 / C_V^2!)
+    # Hadron couplings; g_rho comes from KSRF with the PDG rho mass (no RMF C_S^2 / C_V^2)
     g_omega_ksrf1 = arb(3) * g_rho_ksrf1
     m_v_ksrf1_MeV = sqrt2 * g_rho_ksrf1 * f_pi_qou_MeV
     alpha_omega_ksrf1 = (g_omega_ksrf1**2) / four_pi
@@ -373,33 +375,23 @@ def main() -> None:
 
     Cw_ksrf = alpha_omega_ksrf1 * hbar_c_MeV_fm
     Cpi_qou = f_piNN_sq_4pi * hbar_c_MeV_fm
-    Cpi_f20 = (arb(1) + delta_G_mec) * Cpi_qou
     mu_w = m_v_ksrf1_MeV / hbar_c_MeV_fm
     mu_pi = m_pi_MeV / hbar_c_MeV_fm
 
     # Solve NN pair (z_1=12), 4-shell FCC (12,6,24,12), and 200-shell FCC equilibria
     eq_pair_ope = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_qou, mu_w, mu_pi, shells_1_arb, arb("1.0"), arb("3.5"))
-    eq_pair_f20 = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_f20, mu_w, mu_pi, shells_1_arb, arb("1.0"), arb("3.5"))
     eq_4sh_ope = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_qou, mu_w, mu_pi, shells_4_arb, arb("1.0"), arb("3.5"))
-    eq_4sh_f20 = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_f20, mu_w, mu_pi, shells_4_arb, arb("1.0"), arb("3.5"))
     eq_200sh_ope = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_qou, mu_w, mu_pi, shells_200_arb, arb("0.9"), arb("3.5"))
-    eq_200sh_f20 = solve_fcc_equilibrium_arb(Cw_ksrf, Cpi_f20, mu_w, mu_pi, shells_200_arb, arb("0.9"), arb("3.5"))
 
     assert (
         eq_pair_ope is not None
-        and eq_pair_f20 is not None
         and eq_4sh_ope is not None
-        and eq_4sh_f20 is not None
         and eq_200sh_ope is not None
-        and eq_200sh_f20 is not None
     )
 
     u_pair_ope = eq_pair_ope["d_star_fm"] / lam_pi_fm
-    u_pair_f20 = eq_pair_f20["d_star_fm"] / lam_pi_fm
     u_4sh_ope = eq_4sh_ope["d_star_fm"] / lam_pi_fm
-    u_4sh_f20 = eq_4sh_f20["d_star_fm"] / lam_pi_fm
     u_200sh_ope = eq_200sh_ope["d_star_fm"] / lam_pi_fm
-    u_200sh_f20 = eq_200sh_f20["d_star_fm"] / lam_pi_fm
 
     # Check FCC Fermi-gas kinetic energy T_F(d) = TF_pref / d^2 honestly
     kF_pref = (arb(3) * pi * pi * sqrt2 / arb(2)) ** (arb(1) / arb(3))
@@ -491,7 +483,6 @@ def main() -> None:
         f_piNN_sq_4pi,
         u_pair_ope,
         u_4sh_ope,
-        u_4sh_f20,
         a_2pi_fm,
         R_circ_K4_fm,
         r_in_K4_fm,
@@ -506,9 +497,9 @@ def main() -> None:
         engine="python-flint",
         output_dir=THIS.parent,
     ).set_description(
-        "Zero-fit 115/85-dps three-mechanism non-circular attack on N47 (d = (3/2) bar_lambda_pi, "
+        "Zero-fit 115/85-dps three-mechanism attack on N47 (d = (3/2) bar_lambda_pi, "
         "a/d = 1/3 on close-packed FCC D_3): (A) touching Borromean MIT/Cloudy-Bag packing "
-        "(2 R_bag/bar_lambda_pi = 1.49652, -0.232%, 99.31% Kepler), (B) strictly non-circular "
+        "(2 R_bag/bar_lambda_pi = 1.49652, -0.232%, 99.31% Kepler), (B) KSRF-coupled "
         "multi-shell D_3 FCC two-Yukawa equilibrium & 2-pion screening (96.72% by shell 4), "
         "and (C) two-pion threshold a_{2pi} = bar_lambda_pi/2 + regular K_4 simplex ratio 3."
     )
@@ -590,14 +581,11 @@ def main() -> None:
         computed=_flag(
             bool(eq_pair_ope["dE_resid"] < arb("1e-100"))
             and bool(eq_4sh_ope["dE_resid"] < arb("1e-100"))
-            and bool(eq_4sh_f20["dE_resid"] < arb("1e-100"))
             and bool(eq_pair_ope["ddE_star"] > arb(0))
             and bool(eq_4sh_ope["ddE_star"] > arb(0))
             and bool(eq_4sh_ope["E_star_MeV"] < arb(0))
             and bool(u_4sh_ope < arb("1.5"))
             and bool(arb("1.5") < u_pair_ope)
-            and bool(u_4sh_f20 < arb("1.5"))
-            and bool(arb("1.5") < u_pair_f20)
         ),
         expected="1",
         tolerance="0",
@@ -657,7 +645,6 @@ def main() -> None:
             "f_pi_qou_MeV_from_hbar_q_Mp": fmt_arb(f_pi_qou_MeV, OUT_DPS),
             "g_rho_KSRF1_from_vmd_bridge": fmt_arb(g_rho_ksrf1, OUT_DPS),
             "g_A_borromean_m3": fmt_arb(g_A_cb, OUT_DPS),
-            "delta_G_MEC_F20": fmt_arb(delta_G_mec, OUT_DPS),
         },
         "mechanismA_touching_borromean_cloudy_bag_85dps": {
             "mit_1s12_eigenvalue_x0": fmt_arb(x0_mit, OUT_DPS),
@@ -684,13 +671,9 @@ def main() -> None:
             "f_piNN_sq_over_4pi_qou": fmt_arb(f_piNN_sq_4pi, OUT_DPS),
             "TF_fermi_kinetic_at_N47_MeV": fmt_arb(TF_at_N47_MeV, OUT_DPS),
             "nn_pair_ksrf1_ope_u_star": fmt_arb(u_pair_ope, OUT_DPS),
-            "nn_pair_ksrf1_f20_ope_u_star": fmt_arb(u_pair_f20, OUT_DPS),
             "fcc_4shell_static_ksrf1_ope_u_star": fmt_arb(u_4sh_ope, OUT_DPS),
             "fcc_4shell_static_ksrf1_ope_E_MeV": fmt_arb(eq_4sh_ope["E_star_MeV"], 20),
-            "fcc_4shell_static_ksrf1_f20_u_star": fmt_arb(u_4sh_f20, OUT_DPS),
-            "fcc_4shell_static_ksrf1_f20_E_MeV": fmt_arb(eq_4sh_f20["E_star_MeV"], 20),
             "fcc_200shell_static_ksrf1_ope_u_star": fmt_arb(u_200sh_ope, OUT_DPS),
-            "fcc_200shell_static_ksrf1_f20_u_star": fmt_arb(u_200sh_f20, OUT_DPS),
             "fcc_4shell_plus_TF_1x_OPE_bound": eq_4sh_kin_1x is not None,
             "fcc_4shell_plus_TF_3x_OPE_u_star": fmt_arb(eq_4sh_kin_3x["d_star_fm"] / lam_pi_fm, 20),
             "fcc_4shell_plus_TF_3x_OPE_E_MeV": fmt_arb(eq_4sh_kin_3x["E_star_MeV"], 20),
@@ -713,13 +696,14 @@ def main() -> None:
         "honest_n47_verdict": {
             "status": "NARROWED_AND_STRUCTURALLY_EXPLAINED_NOT_UNCONDITIONALLY_RETIRED",
             "mechanismA_finding": (
-                "Non-circular QOU Borromean MIT/Cloudy-Bag touching diameter lands at "
+                "QOU Borromean MIT/Cloudy-Bag touching diameter lands at "
                 "2 R_bag^MIT(R_Bor) / bar_lambda_pi = 1.49652 (-0.232% vs 3/2, 99.31% of Kepler FCC "
                 "close-packing), tightly bracketed above by uniform-sphere R_4 (1.5363) and rE_p (1.5437)."
             ),
             "mechanismB_finding": (
-                "Strictly non-circular QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between "
-                "NN pair (1.5764, F20 1.5479) and 4-shell FCC static (1.4208, F20 1.3903, E = -12.1 to -14.5 MeV). "
+                "QOU Sakurai chiral-VMD omega + Cloudy-Bag OPE pi encloses 3/2 between "
+                "NN pair (1.5764) and 4-shell FCC static (1.4208, E = -12.1 MeV) pure-OPE arms. "
+                "The former F20-dressed arms (CODATA-required delta_G) were removed by tier-1 remedy #2 (2026-12-25). "
                 "Honestly: bare 1x 1S0 OPE + Fermi T_F does not bind without 2-pion/spin-isospin attraction, "
                 "and unscreened 1-pion 200-shell sum pulls inward to 1.271 (-15.3%), whereas 2-pion (x=3) "
                 "is 96.72% converged by shell 4."
@@ -730,8 +714,8 @@ def main() -> None:
             ),
             "what_remains_conditional": (
                 "Exact rational 3/2 is NOT claimed unconditionally derived: Mechanism A depends on the MIT "
-                "1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B spans a ~5% "
-                "hadronic coupling band, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a "
+                "1s_{1/2} cavity profile relation (giving 1.4965, -0.232% from 3/2), Mechanism B's range is a "
+                "truncation effect (one and four shells) whose converged sum misses 3/2, and Mechanism C's identification d/a_{2pi} = R_circ/r_in = 3 is a "
                 "structural postulate connecting N48 simplex geometry to the two-pion threshold."
             ),
         },
@@ -802,14 +786,14 @@ def main() -> None:
     for k, v in data.items():
         wb.add_data(k, v)
 
-    print("N47 Three-Mechanism Non-Circular FCC Derivation (10 assertions):")
+    print("N47 Three-Mechanism FCC Derivation (10 assertions):")
     print(
         f"  Mech A (Bag) : 2 R_bag^MIT(R_Bor)/lam_pi = {fmt_arb(u_touch_MIT_Bor, 7)} ({fmt_arb(rel_pct_MIT_Bor, 4)}% vs 3/2), "
         f"eta_bag/Kepler = {fmt_arb(eta_bag_over_kepler * arb(100), 5)}%, eta_core = {fmt_arb(eta_core_Bor_at_N47, 5)}"
     )
     print(
-        f"  Mech B (FCC) : NN pair={fmt_arb(u_pair_ope, 6)} (F20 {fmt_arb(u_pair_f20, 6)}), "
-        f"4-shell={fmt_arb(u_4sh_ope, 6)} (F20 {fmt_arb(u_4sh_f20, 6)}), "
+        f"  Mech B (FCC) : NN pair={fmt_arb(u_pair_ope, 6)}, "
+        f"4-shell={fmt_arb(u_4sh_ope, 6)}, "
         f"2pi 4sh/200sh={fmt_arb(conv_2pi['sh4_over_200'] * arb(100), 4)}%"
     )
     print(
@@ -822,7 +806,13 @@ def main() -> None:
     )
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        wb.add_caveat(
+            "Measured inputs: mechanism B takes g_rho from the KSRF relation with the PDG rho mass "
+            "(row F30), and lambda_pi comes from Cal_pi. Its range around 3/2 comes from cutting the "
+            "lattice sum at one and at four shells; the converged 200-shell sum gives a spacing of "
+            "about 1.27 pion Compton lengths, so mechanism B does not support 3/2."
+        )
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

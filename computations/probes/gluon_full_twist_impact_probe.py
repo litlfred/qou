@@ -114,6 +114,10 @@ def main():
         out = {"probe": "gluon_full_twist_impact", "dps": DPS, "convention": "D",
                "preregistered": "bean qou-hpwf, 2026-12-22", "nucleon": nuc,
                "atoms": rows, "verdict": {k: bool(v) for k, v in verdict.items()}}
+        from qou_substrate.witness import q0_stamped
+        out = q0_stamped(out, "proton")
+        out["q0AnchorReason"] = ("q = pyhecke.gram._q0_50dps_str(), i.e. q_parameter.Q_50_DIGIT_STR, "
+                                 "the proton pin (stem not under ideal_muon, QOU_Q0_ANCHOR unset)")
         path = os.path.join(os.path.dirname(__file__), "gluon-full-twist-impact.witness.json")
         with open(path, "w") as f:
             json.dump(out, f, indent=2)

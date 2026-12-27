@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) anchored at :refterm[aether parameter]{#aether-parameter} $q > 1$. Let $v$ represent a divergence-free solution to the [q-NS system](#def:q-navier-stokes) spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q = (1 + 2\sum_{k \geq 1}(1+[k]_q^2)^{-1})^{1/2}$ be the categorical [Sobolev constant](#conj:q-spectral-sobolev).
+Let $(\mathbf{C}, A, \tau)$ define a [QOU](#def:quantum-observable-universe) anchored at :refterm[aether deformation parameter]{#aether-parameter} $q > 1$. Let $v$ represent a divergence-free solution to the [q-NS system](#def:q-navier-stokes) spanning initial energy $E_0 = \lVert v_0 \rVert_A^2$, and let $C_q = (1 + 2\sum_{k \geq 1}(1+[k]_q^2)^{-1})^{1/2}$ be the categorical [Sobolev constant](#conj:q-spectral-sobolev).
 
 *(a) $q$-Ladyzhenskaya inequality.* The advection operator $B(v) = \mu \circ (v \otimes \nabla_q v)$ obeys
 

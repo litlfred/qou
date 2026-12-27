@@ -21,7 +21,8 @@ These are identities between real numbers, proved from `ζ(2) = π²/6`, `ζ(4) 
 Le–Murakami formula assigns to the coefficients of the KZ associator in degrees `2` and `4`
 (cited result: `le-murakami-1996-universal-vassiliev-kontsevich#prop-sec-front-matter-01`),
 but they do not derive the rational associator from the KZ connection: that derivation is the
-cited hypothesis `KZAssociatorExists`, proved here only through level `5`.
+class `KZAssociatorExists`, now proved in every degree (`AllLevelsTower.lean`) by descent of the
+KZ associator, without identifying its coefficients with these numbers.
 
 Archimedean step: T3 `coeff_two`. The remaining 3 statement(s) of this file are one per module in the `ZetaCoefficients/` chain; import `QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffThreeOne` for all of them.
 

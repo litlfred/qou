@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-predictions-falsification-summary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:predictions-falsification-summary",
+  "kind": "remark",
+  "title": "Epistemic boundary between pre-registered predictions and post-dictions",
+  "text": "predictions-falsification-summary.md",
+  "provenance": "authored"
+}

@@ -176,19 +176,24 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
     a_asym_0 = mp.mpf(3) * q2_0 * q7_0
     lam_v_0 = mp.mpf(2) * q2_0 * q7_0
     c_ratio_0 = lam_c_0 / (mp.mpf(2) * a_asym_0)
-    c_prime_0 = lam_c_0 / a_asym_0
+    c_prime_0 = mp.mpf(4) * lam_c_0 / (mp.mpf(2) * a_asym_0)
 
     telescoping_res = abs(lam_c_0 - lam_c_pow_0)
     cheb_27_res = abs(q2_0 * q7_0 - (q8_0 + q6_0))
-    c_double_res = abs(c_prime_0 - mp.mpf(2) * c_ratio_0)
+    # Largest slope of the cleared energy d*lam*s*Z^2 + a*(A-2Z)^2, s = A^(2/3), at the tabulated
+    # Z*: zero only if the valley ratio is right for that denominator d*A.
+    valley_slope_res = mp.mpf(0)
 
-    # Diagnostic valley-of-stability Z*(A) under (N-Z)^2/A (c) vs (N-Z)^2/(4A) (c' = 2c)
+    # Diagnostic valley-of-stability Z*(A) under (N-Z)^2/A (c) vs (N-Z)^2/(4A) (c' = 4c)
     valley_table: dict[str, dict[str, str]] = {}
     for a_num in (56, 64, 120, 125, 208, 216, 238):
         a_mp = mp.mpf(a_num)
         a_two_thirds = mp.cbrt(a_mp * a_mp)
         z_star_c = a_mp / (mp.mpf(2) + c_ratio_0 * a_two_thirds)
         z_star_cp = a_mp / (mp.mpf(2) + c_prime_0 * a_two_thirds)
+        for den, z_star in ((1, z_star_c), (4, z_star_cp)):
+            slope = 2 * den * lam_c_0 * a_two_thirds * z_star - 4 * a_asym_0 * (a_mp - 2 * z_star)
+            valley_slope_res = max(valley_slope_res, abs(slope))
         valley_table[f"A_{a_num}"] = {
             "Z_star_under_c_norm1": fmt(z_star_c, OUT_DPS),
             "Z_star_under_cprime_norm4": fmt(z_star_cp, OUT_DPS),
@@ -231,7 +236,7 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
         and min_seven_divisible_hook_prod == 252
         and telescoping_res < mp.mpf("1e-85")
         and cheb_27_res < mp.mpf("1e-85")
-        and c_double_res < mp.mpf("1e-85")
+        and valley_slope_res < mp.mpf("1e-85")
         and coul_monotone
         and asym_monotone
     )
@@ -266,7 +271,7 @@ def _audit_coulomb_and_asymmetry_qintegers(q0: mp.mpf) -> dict[str, Any]:
             "valley_cprime_norm4_at_q0": fmt(c_prime_0, OUT_DPS),
             "telescoping_residual": fmt(telescoping_res, OUT_DPS),
             "chebyshev_27_residual": fmt(cheb_27_res, OUT_DPS),
-            "cprime_minus_2c_residual": fmt(c_double_res, OUT_DPS),
+            "valley_stationarity_max_residual": fmt(valley_slope_res, OUT_DPS),
         },
         "valley_of_stability_dual_normalisation_diagnostic": valley_table,
         "cosmic_patch_monotonicity_85dps": patch_records,
@@ -499,8 +504,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "passed": bool(nxvg["all_exact"]),
         },
         {
-            "name": "qou_nxvg_cprime_equals_2c_dual_normalisation_exact",
-            "computed": nxvg["local_ambient_patch_q0_85dps"]["cprime_minus_2c_residual"],
+            "name": "qou_nxvg_valley_ratios_are_stationary_for_both_denominators",
+            "computed": nxvg["local_ambient_patch_q0_85dps"]["valley_stationarity_max_residual"],
             "expected": fmt(mp.mpf(0), OUT_DPS),
             "tolerance": "1e-85",
             "source": "CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank.channel_product_ratio_obstruction_and_dual_normalisation",

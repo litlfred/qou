@@ -102,7 +102,9 @@ DEBT = {
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bM?Differentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
         r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\["
-        r"|\bgaussianReal\b|\bgaussianPDF\w*|\bMeromorphic\w*|∀ᵐ",
+        r"|\bgaussianReal\b|\bgaussianPDF\w*|\bMeromorphic\w*|∀ᵐ"
+        # maps of class C^n, and derivatives of maps between manifolds
+        r"|\bContM?Diff\w*|\bmfderiv\w*|\bIsManifold\b",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
     "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
@@ -372,8 +374,22 @@ def analytic_full_names(defrx: re.Pattern | None) -> set[str]:
     return out
 
 
+def qualified_short(full: set[str]) -> set[str]:
+    """`H3.vol` for the analytic definition `QOU.FluidDynamics.H3.vol`: a short, lowercase
+    analytic name written with its namespace qualifier. `_nameable` leaves the bare `vol` out
+    because it looks like a bound variable, but `H3.vol` cannot be one, so the qualified
+    spelling counts in every module."""
+    out: set[str] = set()
+    for f in full:
+        parts = f.split(".")
+        if len(parts) >= 2 and 2 <= len(parts[-1]) < 4 and not _nameable(parts[-1]):
+            out.add(".".join(parts[-2:]))
+    return out
+
+
 def short_rx(rel: str, raw: str, short: dict[str, set[str]], full: set[str] = frozenset()) -> re.Pattern | None:
     names = set(short.get(rel, ())) | {tok for tok, target in NOTATION.findall(raw) if target in full}
+    names |= {q for q in qualified_short(full) if q in raw}
     for m in IMPORT_T.findall(raw):
         names |= short.get(m.replace(".", "/") + ".lean", set())
     if not names:
@@ -583,6 +599,9 @@ def write_table(path: str, inv: dict) -> None:
 # casts `(n : ℝ)` of a natural number, and a floor or a ℕ-valued function in the exponent.
 SELFTEST = [
     ("theorem t (f : ℂ → ℂ) (h : MeromorphicAt f 0) : MeromorphicAt f 0 := h", "archimedean"),
+    ("theorem t (hf : ContMDiff I J n f) : ContMDiff I J n f := hf", "archimedean"),
+    ("theorem t (hf : ContDiff ℝ n f) : ContDiff ℝ n f := hf", "archimedean"),
+    ("theorem t : mfderiv I J f x v = w := sorry", "archimedean"),
     ("theorem t (P : ℂ → Prop) (h : ∀ᶠ y in 𝓝 0, P y) : P 0 := h.self_of_nhds", "archimedean"),
     ("theorem t (A θ : ℝ) (h : 0 < A) : A ^ θ = A ^ θ := rfl", "archimedean"),
     ("theorem t {t c : ℝ} : (2 : ℝ) ^ ((c - 1) / 2) * t = t := sorry", "archimedean"),
@@ -635,7 +654,17 @@ def selftest() -> int:
         got = [scan_module(p, None, short_rx("", p.read_text(), {}, full))["decls"][-1]["side"] for full in ({"X.e"}, set())]
         if got != ["archimedean", "algebraic"]:
             bad.append(f"  notation: archimedean, algebraic expected, got {got}")
-    print("\n".join(bad) if bad else f"selftest ok ({len(SELFTEST) + 2} fixtures)")
+        # A short analytic definition written with its namespace (`H3.vol`) names it in any
+        # module; the bare short name `vol` bound as a variable does not.
+        p = Path(d) / "Qualified.lean"
+        p.write_text("theorem t (S : Set X) : H3.vol S = H3.vol S := rfl\n")
+        q = Path(d) / "Bound.lean"
+        q.write_text("theorem t (vol : ℕ) : vol = vol := rfl\n")
+        full = {"QOU.FluidDynamics.H3.vol"}
+        got = [scan_module(f, None, short_rx("", f.read_text(), {}, full))["decls"][-1]["side"] for f in (p, q)]
+        if got != ["archimedean", "algebraic"]:
+            bad.append(f"  qualified short name: archimedean, algebraic expected, got {got}")
+    print("\n".join(bad) if bad else f"selftest ok ({len(SELFTEST) + 3} fixtures)")
     return 1 if bad else 0
 
 

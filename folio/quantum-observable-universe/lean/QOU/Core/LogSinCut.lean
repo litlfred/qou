@@ -26,7 +26,7 @@ namespace QOU.Core.LogSinCut
 open QOU.Core.LawvereCut QOU.Core.CutApply QOU.Core.SinPiCut QOU.Core.TrigStep
 open QOU.Core.ExpStep QOU.Core.PeriodTranscendenceCuts QOU.Core.LogCutOrder QOU.Core.OddModulus
 
-theorem dpow_zero_val (a : ℚ) : γ.dpow 0 a = 1 := γ.dpow_zero Submodule.mem_top
+theorem dpow_zero_val (a : ℚ) : γ.dpow 0 a = 1 := γ.dpow_zero trivial
 
 theorem dpow_two_val (a : ℚ) : γ.dpow 2 a = a ^ 2 / 2 := by
   have h1 := succ_mul_γ 0 a

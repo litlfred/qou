@@ -228,6 +228,22 @@
         },
         "result": "pass",
         "evidence": "QOU.Torsion.descent_condition_of_sections has one central extension, one cocycle gamma, lifts xi n with xi (n+1) = a n * xi n, sections over overlaps; its conjuncts are items 1 (cocycle, independence of the lifts), 2 and 3 of the statement. Reading kappa_n on the cover, and the closing sentence on acyclic covers, are correct. The proof establishes each item; the patching formula is now A_j = g_ij^-1 A_i g_ij + g_ij^-1 dg_ij, consistent with g_ij g_jk = g_ik, and item 3 says that the corrected functions define a torsor for the sheaf E. Only the proof text changed since af8fda85060c, where the Lean was recompiled with axioms propext, Classical.choice, Quot.sound. Limitation: MathlibExt/PresheafLiftTwist.lean, on which the theorem rests, was written by this reviewer; its independent reading is the authoring thread's."
+      },
+      {
+        "field_hash": {
+          "md": "cc4e017950c6",
+          "ts": "b9e70e740257",
+          "lean": "88a24e2646f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -604,7 +604,7 @@ def main() -> int:
                 "F29 Wave-2 QOU Discrete-Substrate Thermo, Slab, QED-Vacuum & QInfo Bridge)"
             )
         else:
-            out_path = wb.save()
+            out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
             print(f"Wrote certified 85-dps witness: {out_path}")
 
         print(

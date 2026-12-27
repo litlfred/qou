@@ -138,18 +138,12 @@ section StrongSectorOrdered
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_pos_mul_pos {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left (le_of_not_gt hnb) (le_of_lt ha)
-  rw [mul_zero] at hmul
-  exact not_lt_of_ge hmul hab
-
 /-- **Strict bar-asymmetry ordering for `q > 1`:**
 `(q⁻² - 1)⁴ < (q - q⁻¹)⁴ < (q² - 1)⁴` whenever `1 < q` and `q * q⁻¹ = 1`. -/
 theorem typeB_strong_bar_asymmetry_pos {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) :
     (qi ^ 2 - 1) ^ 4 < (q - qi) ^ 4 ∧ (q - qi) ^ 4 < (q ^ 2 - 1) ^ 4 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     by_contra hge
     have h1 : 1 ≤ qi := le_of_not_gt hge
@@ -182,7 +176,7 @@ theorem typeB_strictly_dominates_borromean {q qi : R} (hq1 : 1 < q) (hq : q * qi
     (q - qi) ^ 4 * (q ^ 2 + qi ^ 2) * qInt3 q qi <
       typeBChar31 q qi * (qInt2 q qi) ^ 3 := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq_pos.le
   have hqi_lt1 : qi < 1 := by
     by_contra hge
     have hmul : q * 1 ≤ q * qi := mul_le_mul_of_nonneg_left (le_of_not_gt hge) (le_of_lt hq_pos)
@@ -207,7 +201,7 @@ theorem typeB_strictly_dominates_borromean {q qi : R} (hq1 : 1 < q) (hq : q * qi
     have hp11 : 0 ≤ (q - 1) ^ 11 := pow_nonneg hu 11
     linarith
   have hfac_pos : 0 < q ^ 4 * (qInt2 q qi) ^ 3 - (q ^ 2 + qi ^ 2) * qInt3 q qi :=
-    pos_of_pos_mul_pos hq4_pos hpoly_pos
+    pos_of_mul_pos_right hpoly_pos hq4_pos.le
   have hmul_pos :
       0 < (q - qi) ^ 4 * (q ^ 4 * (qInt2 q qi) ^ 3 - (q ^ 2 + qi ^ 2) * qInt3 q qi) :=
     mul_pos hh4_pos hfac_pos
@@ -504,18 +498,18 @@ theorem pathwayA1_physical_window_bounds {R : Type*} [CommRing R] [LinearOrder R
   have h96_pos : 0 < 96 * q ^ 2 := by linarith
   have h96m1_pos : 0 < 96 * q ^ 2 - 1 := by linarith
   have hA1_pos : 0 < dm_A1 :=
-    pos_of_pos_mul_pos h96_pos (by rw [hA1]; exact mul_pos h96m1_pos hstat)
+    pos_of_mul_pos_right (by rw [hA1]; exact mul_pos h96m1_pos hstat) h96_pos.le
   have hdiff_eq : 96 * q ^ 2 * (dm_static - dm_A1) = dm_static := by
     linear_combination -hA1
   have hdiff_pos : 0 < dm_static - dm_A1 :=
-    pos_of_pos_mul_pos h96_pos (by rw [hdiff_eq]; exact hstat)
+    pos_of_mul_pos_right (by rw [hdiff_eq]; exact hstat) h96_pos.le
   have hqb_pos : 0 < q_beta := by
     have hmul : 0 < 96 * q ^ 2 * q_beta := by
       have : 96 * q ^ 2 * q_beta = 96 * q ^ 2 * dm_A1 - 96 * q ^ 2 * m_e := by
         rw [hqb]; ring
       rw [this, hA1]
       linarith
-    exact pos_of_pos_mul_pos h96_pos hmul
+    exact pos_of_mul_pos_right hmul h96_pos.le
   exact ⟨hA1_pos, sub_pos.mp hdiff_pos, by linarith, hqb_pos⟩
 
 /-- **Capstone Two-Sector Pathway A Package Theorem (`np_two_sector_pathway_a_package`):**

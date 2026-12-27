@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T10:56:40.328454+00:00",
-  "commitSha": "d6eaf5a968095e2316c02814bb7d77a245663a84",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-25T15:42:40.124799+00:00",
+  "commitSha": "267a1924623013d0ac9c285e30de5e0a0a80897a",
   "assertions": [
     {
       "name": "sympy_all_five_stage_t2_polynomial_defects_zero",
@@ -94,10 +94,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 108,
+  "durationMs": 11,
   "computation": "f9-f10-bring-discrete-bits",
   "scriptFile": "f9_f10_bring_discrete_bits_probe.py",
-  "scriptHash": "69e2c08f504b",
+  "scriptHash": "3156595110f7",
   "scriptCommitSha": "d6eaf5a968095e2316c02814bb7d77a245663a84",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -106,9 +106,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -691,5 +690,8 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

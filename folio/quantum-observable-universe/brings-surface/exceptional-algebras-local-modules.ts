@@ -5,7 +5,7 @@ export default proposition({
   title: "The modules over the algebras of type $E_6$ and $E_8$, and the local ones",
   tags: ["ade", "fusion-category", "separable-algebra", "temperley-lieb", "braided-category"],
   lean: {
-    ref: "qou:HeckeTemperleyLieb.TLPathPresheaf.modules_eight",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLPathPresheaf.modules_eight",
     validation: "not_checked",
   },
   uses: ["prop:exceptional-algebras-level-k"],

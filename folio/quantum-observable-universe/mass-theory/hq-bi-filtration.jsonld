@@ -14,8 +14,7 @@
   "kind": "definition",
   "title": "Knot-indexed bi-filtration $\\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-bring-embeddable-knots",
-    "papers/quantum-observable-universe/blocks/rem-chirality-period-pairing"
+    "papers/quantum-observable-universe/blocks/rem-bring-embeddable-knots"
   ],
   "cites": [
     "references/kontsevich1995",
@@ -31,7 +30,7 @@
   "defines": [
     "hq-bi-filtration"
   ],
-  "leanRef": "qou:QOU.BringsSurface.HqBiFiltration.BiFiltration",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration",
   "text": "hq-bi-filtration.md",
   "leanSource": "hq-bi-filtration.lean",
   "provenance": "authored"

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T11:51:02.135722+00:00",
-  "commitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T16:48:47.410624+00:00",
+  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
   "assertions": [
     {
       "name": "sympy_all_stage_t2_polynomial_defects_zero",
@@ -166,11 +166,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 12,
   "computation": "quantum-metrology-and-alpha-recoil-bridge",
   "scriptFile": "quantum_metrology_and_alpha_recoil_bridge_probe.py",
-  "scriptHash": "028b3104c2a3",
-  "scriptCommitSha": "931364313badc56e6c631a08d53fa4888374dd02",
+  "scriptHash": "d7dec8c59941",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -180,12 +180,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -291,5 +294,8 @@
         "mu_N": "-0.025254981"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

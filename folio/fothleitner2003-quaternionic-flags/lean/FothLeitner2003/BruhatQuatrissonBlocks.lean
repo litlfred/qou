@@ -10,9 +10,9 @@ differential `extL e`, and the restriction `comp e` of an `n × n` matrix to the
 `[ℵ, ℵ]` of `Sp(n)` on the block subgroup restrict to those of `Sp(m)`, and a counterexample for
 `n = 3` is one for every `n ≥ 3`.
 
-* `prop_5_1_as_printed`, `prop_5_1_false`: **erratum pair E5.4**;
+* `prop_5_1_as_printed` (in `BruhatQuatrissonBlocksAsPrinted`), `prop_5_1_false`: **erratum pair E5.4**;
   `alephBracket_eq_zero_iff`: `[ℵ, ℵ] = 0` on `Σ\Sp(n)` exactly for `n ≤ 2`.
-* `lemma_5_5_as_printed`, `lemma_5_5_false`: **erratum pair E5.2** (accepted by the author
+* `lemma_5_5_as_printed` (in `BruhatQuatrissonBlocksAsPrinted`), `lemma_5_5_false`: **erratum pair E5.2** (accepted by the author
   2026-12-18), for every `n ≥ 3` and every pair of rows. The defect is `kappaR_extG`.
 
 -- Ref: [fothleitner2003] P. Foth, F. C. Leitner, quaternionic flag manifolds, §5.
@@ -325,13 +325,6 @@ theorem alephBracket_ne_zero {n : ℕ} (hn : 3 ≤ n) (h4 : (4 : K) ≠ 0) :
   apply alephBracket_w_ne_zero h4
   rw [← map_comp_alephBracket (castLE_strictMono hn), h, map_zero]
 
-/-- **Proposition 5.1 as printed, the integrability claim**: `ℵ` is a quatrisson structure on
-`Σ\Sp(n)`, that is, `[ℵ, ℵ] = 0`.
--- Ref: [fothleitner2003, Prop. 5.1]
-Erratum: Proposition 5.1 (as printed). False for every `n ≥ 3`: see `prop_5_1_false`. -/
-theorem prop_5_1_as_printed (n : ℕ) (g : Mat ℝ n) (hg : IsSp g) : alephBracket g = 0 := by
-  sorry
-
 /-- **Proposition 5.1 is false for every `n ≥ 3`.** -/
 theorem prop_5_1_false {n : ℕ} (hn : 3 ≤ n) :
     ¬ ∀ g : Mat ℝ n, IsSp g → alephBracket g = 0 := fun h =>
@@ -628,14 +621,6 @@ lemma exists_triple {n : ℕ} (hn : 3 ≤ n) {e : Fin 2 → Fin n} (he : StrictM
     funext i; fin_cases i <;> rfl
   · refine ⟨_, _, hm h01 h', ?_, Or.inl rfl⟩
     funext i; fin_cases i <;> rfl
-
-/-- **Lemma 5.5 as printed**: the embeddings `f : Sp(2) → Sp(n)` in two rows respect `κ`. (The
-paper takes neighbouring rows `r`, `r+1`.)
--- Ref: [fothleitner2003, Lemma 5.5]
-Erratum: Lemma 5.5 (as printed), E5.2. False for every `n ≥ 3`: see `lemma_5_5_false`. -/
-theorem lemma_5_5_as_printed {n : ℕ} (e : Fin 2 → Fin n) (he : StrictMono e) (A : Mat ℝ 2)
-    (hA : IsSp A) : kappaR (extG e A) = map (extL e) (kappaR A) := by
-  sorry
 
 /-- **Lemma 5.5 is false for every `n ≥ 3` and every pair of rows**: it fails at the rotation
 with entries `3/5, 4/5`. -/

@@ -870,7 +870,7 @@ def main() -> int:
         },
     )
 
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
     print(f"Saved witness: {out_path}")
     print(f"QOU (Z^2/A)_crit = {_fmt_arb(z2_over_a_crit_a, 8)} | a_S0 = {_fmt_arb(a_s0_a, 8)} MeV | kappa_s = {_fmt_arb(kappa_s_a, 8)} | a_C = {_fmt_arb(a_c_cont_a, 8)} MeV")
     print(f"11-nuc MED abs err (MeV): SW4_cont={_fmt_arb(med_sw4_cnt_11, 5)} | SW4_fcc={_fmt_arb(med_sw4_fcc_11, 5)} | Arm B Topo={_fmt_arb(med_topo_11, 5)} ({_fmt_arb(collapse_11_vs_cnt, 4)}x collapse) | Arm D C_K={_fmt_arb(med_ck_11, 5)}")

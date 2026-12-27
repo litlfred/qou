@@ -54,6 +54,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 OUT_DPS = 85
 SHORT_DPS = 12
@@ -370,8 +377,8 @@ def main() -> int:
             "proton_decay_hadronic_and_leptogenesis_refs"
         ]
 
-        M_Z_m = mp.mpf(ds_pdg["M_Z_GeV"])
-        M_Z_a = flint.arb(ds_pdg["M_Z_GeV"])
+        M_Z_m = mp.mpf(_QOU_MZ_STR)
+        M_Z_a = flint.arb(_QOU_MZ_STR)
         M4C_e871_lo_m = mp.mpf(ds_e871["M_4C_lower_bound_conservative_GeV"])
         M4C_e871_hi_m = mp.mpf(ds_e871["M_4C_lower_bound_strict_GeV"])
         planck_eV_m = mp.mpf(ds_cosmo["planck2018_sum_mnu_upper_95cl_eV"])
@@ -927,6 +934,11 @@ def main() -> int:
         )
 
         if not args.no_write_witness:
+            # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+            wb.add_caveat("Measured inputs: uses PDG couplings for t_UV, t_IR, log10 M_R, log10 M_U and PDG M_Z for M_NR; the witness numbers are not pure-QOU predictions.")
+            if wb.description:
+                for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                    wb.description = wb.description.replace(_zf, "")
             out_path = wb.save({"q0Anchor": "proton"})
             print(f"Wrote witness: {out_path}")
 

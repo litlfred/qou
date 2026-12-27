@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-braid-relation",
+    "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement/electrical-braid-relation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8010ca6a72cd",
+          "ts": "a91d11418ce8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rg-2026-12-25",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-25T14:45:49.936888Z",
+        "reviewed_sha": "0efa0ec19c25bd6972afb51b0bee41b2a77be096",
+        "evidence": "Re-review at 0efa0ec19c2 after item 4 + closing paragraph (0393360a959). Item 1 = folio/quantum-observable-universe/lean/MathlibExt/Electrical/NonabelianKron.lean:308 electrical_braid (CommRing k, k-algebra A, e^2=f^2=0, efe=e, fef=f, S*Si=1; proof expands to words 1,e,f,ef,fe exactly as prf Item 1, h3 is the coefficient-of-f step). Item 2 = NonabelianKron.lean:336 electrical_braid_matrix (E12,E21; shows hypotheses consistent, non-vacuous). Item 3 = folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidFamily.lean:26 electrical_braid_deformed (efe=t e, S_t unit; e3 = coefficient of f). Item 4 = folio/quantum-observable-universe/lean/MathlibExt/Electrical/ElectricalBraidKennelly.lean:45 electrical_braid_params_eq_elim (tStar arms a^-1,c^-1,b on Fin 4; dinv forced = a c Si; -elim lapOf gives Si, bc Si, ab Si at (1,2),(1,0),(2,0)) matching prf Item 4 incl. uniqueness of pivot inverse; Lean takes the pivot inverse as hypothesis hd, satisfiable by dinv=acSi (key, line ~52), so not hidden. Closing paragraph = folio/quantum-observable-universe/lean/QOU/GrobnerShirshov/ElectricalTLNilpotent.lean:20 tlPair_zero_iff, :27 tlPair_neg, :33 u_neg, :37 electrical_starTriangle_of_braid. All five files compile with lean -DautoImplicit=false (v4.24.0, exit 0); #print axioms on every cited decl within {propext, Classical.choice, Quot.sound}; no sorry. Narrative opens with the mechanism and explains each step; no measured values. t=0 Lusztig and t=-1 Ohm remarks are commentary (Ohm: ElectricalBraidFamily.lean:71 ohm_local_yang_baxter, also axiom-clean)."
+      }
+    ]
+  }
+}

@@ -23,6 +23,22 @@
         },
         "result": "pass",
         "evidence": "PASS. Two changes since the pass at 94d3d36553: the text now says 'the aether ring of delta = -2', which is right, and the Lean theorem is renamed vacuum_ring_square_root. Its statement and proof are identical, lean.ref in the .ts names it, and the old name is not used anywhere in the paper. The block was recompiled at this commit with default options (axioms: propext, Classical.choice, Quot.sound). The narrative proof is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ad53f1449819",
+          "ts": "a2b406f53000",
+          "lean": "a3f392b6c09b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ]
   }

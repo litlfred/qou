@@ -282,12 +282,6 @@ section OrderedPositivity
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hle
-  have hb : b ≤ 0 := not_lt.mp hle
-  have hprod : a * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hb
-  linarith
-
 private lemma eq_zero_of_mul_eq_zero_pos {a b : R} (ha : 0 < a) (hab : a * b = 0) : b = 0 := by
   rcases lt_trichotomy b 0 with hlt | heq | hgt
   · have : a * b < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -333,7 +327,7 @@ theorem positronium_ortho_width_pos_and_lifetime_enhancement (Gp Go alpha me pi_
       rw [hRat]
       have h4 : 0 < 4 * (pi_val ^ 2 - 9) := by linarith
       exact mul_pos (mul_pos h4 ha_pos) hGp_pos
-    exact pos_of_mul_pos_left h9pi_pos hRHS
+    exact pos_of_mul_pos_right hRHS h9pi_pos.le
   -- Upper bound on `10000 * (pi_val^2 - 9)`:
   -- `100 * pi_val - 300 < 15` and `100 * pi_val + 300 < 615` => product `< 9225`.
   have hpi_d : 0 < 100 * pi_val - 300 := by linarith
@@ -379,7 +373,7 @@ theorem positronium_ortho_width_pos_and_lifetime_enhancement (Gp Go alpha me pi_
         137 * 10000 * (9 * pi_val) * Gp - 137 * 10000 * (9 * pi_val) * (1000 * Go) := by ring
     linarith
   have hCoeff_pos : 0 < 137 * 10000 * (9 * pi_val) := by linarith
-  have hSub_pos : 0 < Gp - 1000 * Go := pos_of_mul_pos_left hCoeff_pos hDiff_pos
+  have hSub_pos : 0 < Gp - 1000 * Go := pos_of_mul_pos_right hDiff_pos hCoeff_pos.le
   exact ⟨hGp_pos, hGo_pos, by linarith⟩
 
 -- =========================================================================
@@ -414,7 +408,7 @@ theorem isotope_reduced_mass_strict_monotonicity (me mH mD muH muD : R)
     0 < muH ∧ muH < muD ∧ muD < me := by
   have hH_sum : 0 < mH + me := by linarith
   have hD_sum : 0 < mD + me := by linarith
-  have hmuH_pos : 0 < muH := pos_of_mul_pos_left hH_sum (by rw [hH]; exact mul_pos hmH hme)
+  have hmuH_pos : 0 < muH := pos_of_mul_pos_right (by rw [hH]; exact mul_pos hmH hme) hH_sum.le
   have hDiff := isotope_reduced_mass_diff_cleared me mH mD muH muD hH hD
   have hme2 : 0 < me ^ 2 := by
     have : me ^ 2 = me * me := by ring
@@ -422,7 +416,7 @@ theorem isotope_reduced_mass_strict_monotonicity (me mH mD muH muD : R)
   have hDiff_pos : 0 < (mH + me) * (mD + me) * (muD - muH) := by
     rw [hDiff]
     exact mul_pos hme2 (by linarith)
-  have hmuHD : 0 < muD - muH := pos_of_mul_pos_left (mul_pos hH_sum hD_sum) hDiff_pos
+  have hmuHD : 0 < muD - muH := pos_of_mul_pos_right hDiff_pos (le_of_lt (mul_pos hH_sum hD_sum))
   have hGap_pos : 0 < (mD + me) * (me - muD) := by
     have heq : (mD + me) * (me - muD) = me ^ 2 := by
       calc
@@ -430,7 +424,7 @@ theorem isotope_reduced_mass_strict_monotonicity (me mH mD muH muD : R)
         _ = (mD + me) * me - mD * me := by rw [hD]
         _ = me ^ 2 := by ring
     rw [heq]; exact hme2
-  have hmuD_lt : 0 < me - muD := pos_of_mul_pos_left hD_sum hGap_pos
+  have hmuD_lt : 0 < me - muD := pos_of_mul_pos_right hGap_pos hD_sum.le
   exact ⟨hmuH_pos, by linarith, by linarith⟩
 
 -- =========================================================================

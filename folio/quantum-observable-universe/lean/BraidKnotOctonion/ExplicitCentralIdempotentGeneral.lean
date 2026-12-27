@@ -49,7 +49,7 @@ variable {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
   (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
 
 /-- Shorthand for the Wedderburn blocks of `H_{n+1}(q)`. -/
-abbrev Blocks (K : Type*) [Field K] (n : ℕ) :=
+abbrev Blocks (K : Type*) (n : ℕ) :=
   ∀ lam : Nat.Partition (n + 1),
     Matrix (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam))
       (QOU.Mathlib.StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K
@@ -237,7 +237,7 @@ theorem mulProj_eq_proj {lam : Nat.Partition (n + 1)}
     abel
   rw [e1, e2, smul_smul]
   congr 1
-  field_simp
+  rw [mul_right_comm, inv_mul_cancel₀ hs, one_mul]
 
 include hq0 hq2 in
 /-- The `.md` boxed formula, in `L_k`, is the Wedderburn matrix unit `E^λ_{TT}`. -/

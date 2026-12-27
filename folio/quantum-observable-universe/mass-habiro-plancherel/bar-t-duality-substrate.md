@@ -1,4 +1,4 @@
-The :refterm[bar involution]{#bar-involution} $\iota \colon q \mapsto q^{-1}$ on the :refterm[aether parameter]{#aether-parameter} line lifts to an aether-level T-duality between elliptic curves of the Descartes family ([Descartes elliptic curve](#prop:descartes-elliptic-curve)):
+The :refterm[bar involution]{#bar-involution} $\iota \colon q \mapsto q^{-1}$ on the :refterm[aether deformation parameter]{#aether-parameter} line lifts to an aether-level T-duality between elliptic curves of the Descartes family ([Descartes elliptic curve](#prop:descartes-elliptic-curve)):
 
 $$
   \iota_*\,\mathcal{E}_q  =  \mathcal{E}_{q^{-1}}.

@@ -81,7 +81,7 @@ centralizer kinetic energy to 3D simplicial nuclear cell complexes:
    - Formalizes the open `A`-invariant tetrahedral confinement / surface-capacitor bridge with an
      explicit `ℚ` consistency witness.
 
--- Ref: [woronowicz1987]
+-- Ref: [woronowicz1987-twisted-su2]
 -- Ref: [woronowicz1989]
 -- Ref: [podles1987]
 -- Ref: [madelung1927]
@@ -108,7 +108,7 @@ Models the Podleś equatorial centralizer `A₀ = {a ∈ O_q(SU(2)) : K² ▷ a 
 with `[Ring A₀]`, `[AddCommGroup Ω₁]`, antimultiplicative involution `starA`, cyclic Haar trace `trA`,
 `σq`-twisted differential `dq`, right-`A₀`-invariant weight-balanced inner pairing `innerG`, and
 formal adjoint `dqAdj`.
--- Ref: [podles1987], [woronowicz1987], [woronowicz1989] -/
+-- Ref: [podles1987], [woronowicz1987-twisted-su2], [woronowicz1989] -/
 structure EquatorialPolarCalculus (R A₀ Ω₁ : Type u)
     [CommRing R] [Ring A₀] [AddCommGroup Ω₁] : Type u where
   /-- Antimultiplicative `∗`-involution on `A₀`. -/

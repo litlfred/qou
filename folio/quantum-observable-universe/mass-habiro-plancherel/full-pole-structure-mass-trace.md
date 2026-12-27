@@ -1,4 +1,4 @@
-*Let $\mathrm{tr}_M$ be the :refterm[Markov trace]{#thm:jones-markov-trace} on the Hecke algebras $H_n(q)$, with $\sigma_i^2 = h\,\sigma_i + 1$, $h = q - q^{-1}$, and loop value $z = q^{3}/(q^{2}+1)$. Let $x \in H_n(q)$ have coefficients in $\mathbb{Z}[h]$; for instance $x = T_w$ a :refterm[standard basis]{#su2-basis} element, or the image of a braid in $B_n$. Then:*
+*Let $\mathrm{tr}_M$ be the :refterm[Markov trace]{#markov-trace} on the Hecke algebras $H_n(q)$, with $\sigma_i^2 = h\,\sigma_i + 1$, $h = q - q^{-1}$, and loop value $z = q^{3}/(q^{2}+1)$. Let $x \in H_n(q)$ have coefficients in $\mathbb{Z}[h]$; for instance $x = T_w$ a :refterm[standard basis]{#su2-basis} element, or the image of a braid in $B_n$. Then:*
 
 1. *$\mathrm{tr}_M(x)$ is a polynomial in $z$ of degree at most $n-1$ with coefficients in $\mathbb{Z}[h]$ \cite{jones1987}. Hence the cleared numerator*
 

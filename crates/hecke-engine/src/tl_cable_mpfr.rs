@@ -101,7 +101,7 @@ pub fn encode(partner: &[u8], n: usize) -> u64 {
 
 /// Enumerate all Dyck masks of length 2n in a fixed (opener-first
 /// depth-first) order. |result| = Catalan(n).
-fn gen_masks(n: usize) -> Vec<u64> {
+pub fn gen_masks(n: usize) -> Vec<u64> {
     let two_n = 2 * n;
     let mut out = Vec::with_capacity(catalan(n) as usize);
     // iterative DFS: (position, open_count, mask)

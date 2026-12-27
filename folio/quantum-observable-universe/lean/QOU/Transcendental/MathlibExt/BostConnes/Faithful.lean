@@ -179,17 +179,17 @@ end
 
 /-- An operator that is zero on the vectors `a · cyc s` is zero. -/
 theorem eq_zero_of_cyc {T : Hil H →L[ℂ] Hil H}
-    (h4 : ∀ (s : States H) (a : H), T ((Enveloping.act a (cyc s) : Pre H) : Hil H) = 0) : T = 0 := by
+    (h4 : ∀ (s : States H) (a : H), T ((MathlibExt.GNS.act a (cyc s) : Pre H) : Hil H) = 0) : T = 0 := by
   let T' : Pre H →ₗ[ℂ] Hil H := T.toLinearMap.comp (UniformSpace.Completion.toComplₗᵢ (𝕜 := ℂ) (E := Pre H)).toLinearMap
   have hT' : ∀ u : Pre H, T' u = T (u : Hil H) := fun _ => rfl
   have h7 : ∀ (s : States H) (a : H) (c : ℂ),
-      (Finsupp.single s (Finsupp.single a c) : Pre H) = c • Enveloping.act a (cyc s) := fun s a c => by
-    refine Pre.ext' fun φ => ?_
-    rw [Pre.at_smul, at_act]
+      (Finsupp.single s (Finsupp.single a c) : Pre H) = c • MathlibExt.GNS.act a (cyc s) := fun s a c => by
+    refine MathlibExt.GNS.Pre.ext' fun φ => ?_
+    rw [MathlibExt.GNS.Pre.at_smul, MathlibExt.GNS.at_act]
     by_cases hφ : s = φ
     · subst hφ
       have h8 : (cyc s).at s = Finsupp.single 1 1 := Finsupp.single_eq_same
-      rw [h8, lmul_single, mul_one, Finsupp.smul_single, smul_eq_mul, mul_one]
+      rw [h8, MathlibExt.GNS.lmul_single, mul_one, Finsupp.smul_single, smul_eq_mul, mul_one]
       exact Finsupp.single_eq_same
     · have h8 : (cyc s).at φ = 0 := Finsupp.single_eq_of_ne' hφ
       rw [h8, map_zero, smul_zero]

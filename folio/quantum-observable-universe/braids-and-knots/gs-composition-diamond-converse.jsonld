@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Without a Gröbner--Shirshov basis the normal-form words are not a basis",
   "uses": [
+    "papers/quantum-observable-universe/blocks/rem-hecke-normal-form-completion",
     "papers/quantum-observable-universe/blocks/prop-gs-composition-diamond",
     "papers/quantum-observable-universe/blocks/prop-hecke-groebner-shirshov-basis",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"

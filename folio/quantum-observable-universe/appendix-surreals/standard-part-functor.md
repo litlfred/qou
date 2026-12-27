@@ -10,8 +10,6 @@ $\mathbf{No}_{\mathrm{inf}} \subset \mathbf{No}_{\mathrm{fin}}$ for the
 ideal of infinitesimals (those $x$ with $|x| < 1/n$ for every $n \in
 \mathbb{N}$).
 
-**Definition**
-
 The **:defterm[standard-part map]{#standard-part-functor}**
 
 $$

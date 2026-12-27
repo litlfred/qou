@@ -19,7 +19,7 @@ $$
   \;=\; \sum_{k = 0}^{n - 1} \alpha_k \cdot \mathfrak{m}^{(k)}_{q,\mathcal{K}}(1).
 $$
 
-Each layer contributes its q-deformed Wedderburn-weighted log-character content (cf. $w_\lambda(q)$ in [Universal residue at curvature-rank $k \geq 4$ (Molien-weighted log functional)](../mass-habiro-plancherel/plancherel-term-7-formulation.md)).
+Each layer contributes its q-deformed Wedderburn-weighted log-character content (cf. the Molien weight $w_\lambda(q)$ of [the Molien-weight proposition](#prop:molien-weight-probability)).
 
 | Stratum | Confinement layer | Physical content |
 |---|---|---|
@@ -29,4 +29,4 @@ Each layer contributes its q-deformed Wedderburn-weighted log-character content 
 | $k \geq 4$ | universal residue | Frobenius co-Casimir tail (no specific knot) |
 
 **Predictive consequence.**
-Confinement is structurally built into the spectral-sequence collapse. Every prediction ([universal residue](#conj:plancherel-term-7-formulation), $\mathfrak{Q}_\beta$ structural derivation) is gauge-invariant because the spectral-sequence projection forces all results through $Z(A)$. The rank-3 chirality residue $\mathrm{Vol}(6_1) \cdot |(q;q)_3|$ in the $\mathfrak{Q}_\beta$ formula acts as a **gluon-condensate background term**. The rank-$\geq 4$ universal Pochhammer tail $|(q;q)_4|$ serves as the **Frobenius co-Casimir**. Both are necessary confinement residues, not free parameters.
+Confinement is structurally built into the spectral-sequence collapse. Every prediction ([high-tower mass part](#def:deep-block-trace-mass), $\mathfrak{Q}_\beta$ structural derivation) is gauge-invariant because the spectral-sequence projection forces all results through $Z(A)$. The rank-3 chirality residue $\mathrm{Vol}(6_1) \cdot |(q;q)_3|$ in the $\mathfrak{Q}_\beta$ formula acts as a **gluon-condensate background term**. The rank-$\geq 4$ universal Pochhammer tail $|(q;q)_4|$ serves as the **Frobenius co-Casimir**. Both are necessary confinement residues, not free parameters.

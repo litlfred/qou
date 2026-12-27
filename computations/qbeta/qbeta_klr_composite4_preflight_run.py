@@ -24,7 +24,7 @@ The preflight RUN asks TWO concrete questions:
 1. **Parity (qualitative)** — is Y_k the categorically natural q-Pochhammer in
    the conventions actually used by pyhecke / MarkovTraceOnHecke?
 2. **Magnitude (numerical)** — does the resulting A_2 = tr_M(p_2^JW)·Y_2 hit
-   the *proved* target c_2 = -1 at both anchors (without any rescaling fit)?
+   the target c_2 = -1 at both anchors (without any rescaling fit)?
 
 Both gates must pass for the cont. 9 Option B (5-6 session infra build) to be
 authorised. The probe reports the verdict.
@@ -32,7 +32,23 @@ authorised. The probe reports the verdict.
 ## References
 - Preflight scope (PR #1914): `docs/scope/2026-06-06-qbeta-klr-composite4-wenzl-qpoch-preflight.md`
 - cont. 9 master infra roadmap: `docs/scope/2026-06-03-qbeta-residue-a-klr-crystal-infra-scope.md`
-- c_2 = -1 proved (PR #1887): `docs/coordination/1ppq-qbeta.md` cont. 14
+- c_2 = -1 (PR #1887): `docs/coordination/1ppq-qbeta.md` cont. 14
+
+## What "c_2 = -1" is, and which z this probe uses (note added 2026-12-25)
+
+This probe was written in June 2026 and called c_2 = -1 "proved". It is not a
+theorem. c_2 = -1 is structural: it is the u^2 coefficient of the explicit
+factor (1 - u^2) that the ladder ansatz writes down, so it holds by the form
+of the ansatz and is not derived from the representation theory. Its
+agreement with the data is empirical and holds only at the convention-C
+Markov parameter z_C = 1/(q^{1/2} + q^{-1/2}) ~ 0.4993203: implied c_2 at
+z_C is -1.0146, while at the canonical z = q^3/(q^2+1) it is -9.296
+(witness `qbeta-d-frame-z-determinations-experimental-budget`).
+
+This probe is itself a convention-C computation without saying so:
+tr_M(p_2^JW) = -1/[2]_q in the symmetric convention equals -z_C, which is the
+witness value `tr_M_p2_JW_sym = -0.4993203...`. Its verdict is a C-frame
+statement (bean `qou-bm4i`). No number was changed by this note.
 - JW projector trace convention (cont. 5 Family α): `qbeta_wenzl_habiro_chain_alpha.py`
   `tr_M(p_n^JW) = (-1)^{n-1}/[n]_q` (symmetric Hoefsmit form)
 - Bare (q;q)_n convention (cont. 5 Family β): `qbeta_kashaev_habiro_chain_beta.py`
@@ -85,7 +101,7 @@ def tr_M_JW(q: mpf, n: int) -> mpf:
 def main() -> int:
     set_compute_dps()
 
-    # Proved targets (PR #1887 / #1900): c_2 = -1 (exact, q-independent);
+    # Targets (PR #1887 / #1900): c_2 = -1 (structural, from the ansatz form);
     # c_3 cross-anchor — proton ≈ -2.06934, muon ≈ -2.02020 (cont. 11, 14).
     c2_target = mpf(-1)
     c3_proton = __import__("qbeta_utils").c3_proton_extracted(60)
@@ -95,7 +111,7 @@ def main() -> int:
     print(" KLR Composite-4 preflight RUN — Y_k vs (q;q)_k @ c_2 magnitude gate")
     print("=" * 88)
     print(f"  Ansatz: F(u) = Π_{{k≥2}}(1 + A_k u^k);  A_k = tr_M(p_k^JW) · Q_k")
-    print(f"  Test: does A_2 = -1 at both anchors? (proved target c_2 = -1)")
+    print(f"  Test: does A_2 = -1 at both anchors? (structural target c_2 = -1)")
     print()
     print(f"  {'anchor':<8}{'(q;q)_2':>14}{'A_2 bare':>14}{'Y_2':>14}"
           f"{'A_2 (Y)':>14}{'|A_2(Y)/(-1)|':>16}")
@@ -175,7 +191,8 @@ def main() -> int:
         "the c_2 = -1 magnitude target with both the bare (q;q)_k form and "
         "the Y_k = q^{-k(k+1)/4}·(q;q)_k renormalisation that passes the "
         "bar-odd parity gate (PR #1914 §3c). One focused session, no fit, no "
-        "production wiring. Verdict gates the 5-6 session infra investment."
+        "production wiring. Verdict gates the 5-6 session infra investment. "
+        "Convention C throughout: tr_M(p_2^JW) = -1/[2]_q equals -z_C."
     )
     wb.set_content_block("conj:qbeta-precision-ladder")
     wb.add_data("anchors", rows)
@@ -186,7 +203,7 @@ def main() -> int:
         "Even with the bar-eigenvector renormalisation Y_k = q^{-k(k+1)/4}·(q;q)_k "
         "that the preflight scope §3c showed is bar-odd at k=3 (passing the parity "
         "gate the kernel constraint requires), the naive Composite-4 ansatz A_k = "
-        "tr_M(p_k^JW)·Y_k produces |A_2| ≈ 0.011 at both anchors, NOT the proved "
+        "tr_M(p_k^JW)·Y_k produces |A_2| ≈ 0.011 at both anchors, NOT the structural "
         "target |c_2| = 1. Off by ~92× — not a rescaling that can come from a "
         "non-fit constant. So Composite 4 as written in cont. 9 cannot source "
         "c_2 = -1, let alone the bar-odd c_3, even after the parity rescue. The "

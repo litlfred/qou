@@ -1,0 +1,110 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The anomalous magnetic moment of the muon: status and perspectives",
+    "version": "v1 (journal version, Ann. Rev. Nucl. Part. Sci. 76)",
+    "document_number": "arXiv:2512.16980v1",
+    "date": "2025-12-18",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-2512.16980v1.pdf",
+    "sha256": "902519c703f3aea59dab6154d7e651b066e2d332078df4a28f7ecc57a25b7704",
+    "bytes": 3256737,
+    "mtime": "2026-12-25T14:06:32Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "INTRODUCTION",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "EXPERIMENTAL CONSIDERATIONS",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "Why g-2 can be measured to high precision",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "THE FERMILAB EXPERIMENT",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "Innovative aspects of the FNAL E989 experiment",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "The FNAL E989 results",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "STATUS OF THE STANDARD-MODEL PREDICTION",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "QED and electroweak contributions",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "Hadronic light-by-light scattering",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "Hadronic vacuum polarization",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "Status in 2025",
+      "page": 17
+    },
+    {
+      "level": 1,
+      "title": "GOING FORWARD",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "Prospects for a Standard-Model prediction at 124 ppb",
+      "page": 18
+    },
+    {
+      "level": 2,
+      "title": "Can an experiment go beyond 124 ppb?",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "Final thoughts",
+      "page": 22
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2512.16980"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04). The journal version states 'Copyright 2026 by the author(s). All rights reserved'; no open licence. Copy held in litlfred/qou-private."
+  }
+}

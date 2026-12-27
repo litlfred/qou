@@ -69,6 +69,13 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 115
 FLINT_DPS = 115
 OUT_DPS = 85
@@ -251,8 +258,8 @@ def main() -> int:
         # Reference comparison scales strictly from COMPARISON_BOUNDARY_EXPERIMENTAL
         pdg = COMPARISON_BOUNDARY_EXPERIMENTAL["datasets"]["pdg_2024_and_leptogenesis_refs"]
         nf = COMPARISON_BOUNDARY_EXPERIMENTAL["datasets"]["nufit_6_0_ic24_no"]
-        M_Z_a = arb(pdg["M_Z_GeV"])
-        M_Z_mp = mp.mpf(pdg["M_Z_GeV"])
+        M_Z_a = arb(_QOU_MZ_STR)
+        M_Z_mp = mp.mpf(_QOU_MZ_STR)
         M_Pl_a = arb(pdg["M_Pl_GeV_ref"])
         M_DI_a = arb(pdg["davidson_ibarra_M1_floor_GeV"])
         m_tau_a = arb(pdg["m_tau_GeV"])
@@ -640,6 +647,11 @@ def main() -> int:
 
         all_ok = all(a.passed for a in wb.assertions)
         if not args.no_write_witness:
+            # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+            wb.add_caveat("Measured inputs: uses PDG M_Z, m_c, m_tau, a reference log10 M_R and NuFIT m_3 in the M_R ladder and m_D; the witness numbers are not pure-QOU predictions.")
+            if wb.description:
+                for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                    wb.description = wb.description.replace(_zf, "")
             out_path = wb.save({"q0Anchor": "proton", "q0Value": arb_str(q0_a)})
             print(f"Wrote certified witness: {out_path}")
 

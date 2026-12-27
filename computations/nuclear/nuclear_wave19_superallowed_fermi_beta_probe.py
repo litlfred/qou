@@ -735,7 +735,7 @@ def main() -> int:
     for cname, passed in checks:
         wb.add_assertion(cname, 1 if passed else 0, 1, 0)
 
-    out_path = wb.save()
+    out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): electroweak-vev-custodial-closure, neutron-beta-correlations-and-fierz-bridge, neutron-lifetime-pathway-a-closure, nuclear-wave17-cluster-radioactivity, qou-inner-radiative-correction-delta-rv, superallowed-ft-and-solar-pp-bridge'})
     all_ok = all(p for _, p in checks)
     print(f"Saved witness: {out_path}")
     print(f"K/(hbar c)^6 = {_fmt_short(k_1e10, 10)}e-10 (pull={_fmt_short(k_pull_sigma, 5)} sigma)")

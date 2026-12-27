@@ -150,6 +150,50 @@ F_RULES: dict[str, tuple[str, ...]] = {
 }
 
 COMPILED = {fid: [re.compile(p) for p in pats] for fid, pats in F_RULES.items()}
+# Case-insensitive twins: reported by --case-report only (warn), never gating.
+COMPILED_CI = {fid: [re.compile(p, re.IGNORECASE) for p in pats] for fid, pats in F_RULES.items()}
+
+# Rename guard. For every baselined (file, tag) the baseline records the numeric
+# literals (>= 4 significant digits) on the lines that matched the tag. A tag that
+# disappears from a file while one of its recorded literals is still in that file
+# is a rename, not a drain: --check fails on it and --write refuses to drop it.
+_NUM_RE = re.compile(r"(?<![\w.])(\d+\.\d+(?:[eE][-+]?\d+)?|\d+[eE][-+]?\d+)")
+
+
+def _sig_digits(lit: str) -> int:
+    mant = re.split(r"[eE]", lit)[0].replace(".", "").lstrip("0")
+    return len(mant)
+
+
+def tag_fingerprints(txt: str, fid: str) -> list[str]:
+    lits: set[str] = set()
+    for line in txt.splitlines():
+        if any(r.search(line) for r in COMPILED[fid]):
+            for m in _NUM_RE.finditer(line):
+                if _sig_digits(m.group(1)) >= 4:
+                    lits.add(m.group(1))
+    return sorted(lits)
+
+
+def _file_text(root: Path, rel: str) -> str:
+    p = root / rel
+    return p.read_text(encoding="utf-8", errors="ignore") if p.is_file() else ""
+
+
+def renamed_tags(root: Path, base_fp: dict[str, dict[str, list[str]]],
+                 cur: dict[str, list[str]]) -> list[str]:
+    out: list[str] = []
+    for rel, tags in sorted(base_fp.items()):
+        txt = _file_text(root, rel)
+        if not txt:
+            continue
+        for tag, lits in sorted(tags.items()):
+            if tag in cur.get(rel, []):
+                continue
+            still = [x for x in lits if re.search(r"(?<![\w.])" + re.escape(x) + r"(?![\w])", txt)]
+            if still:
+                out.append(f"RENAMED {rel} {tag} (tag gone but value {', '.join(still[:3])} still present)")
+    return out
 
 _F29_LEAN_REF_RE = re.compile(
     r"\bQOU[./](StandardModel|Nuclear)[./](QOUSubstrate[A-Za-z0-9_]+)(?:\.lean)?\b"
@@ -285,6 +329,14 @@ def load_baseline(root: Path) -> dict[str, list[str]]:
     return {k: list(v) for k, v in obj.get("files", {}).items()}
 
 
+def load_fingerprints(root: Path) -> dict[str, dict[str, list[str]]]:
+    bp = root / BASELINE_REL
+    if not bp.is_file():
+        return {}
+    obj = json.loads(bp.read_text(encoding="utf-8"))
+    return {k: {t: list(v) for t, v in d.items()} for k, d in obj.get("fingerprints", {}).items()}
+
+
 def write_baseline(root: Path, findings: dict[str, list[str]]) -> None:
     counts: dict[str, int] = {}
     for tags in findings.values():
@@ -302,6 +354,10 @@ def write_baseline(root: Path, findings: dict[str, list[str]]) -> None:
         "total_tag_hits": sum(len(v) for v in findings.values()),
         "counts_by_f_id": dict(sorted(counts.items())),
         "files": dict(sorted(findings.items())),
+        "fingerprints": {
+            rel: {t: tag_fingerprints(_file_text(root, rel), t) for t in tags}
+            for rel, tags in sorted(findings.items())
+        },
     }
     bp = root / BASELINE_REL
     bp.parent.mkdir(parents=True, exist_ok=True)
@@ -321,6 +377,7 @@ def check_tree(root: Path) -> tuple[int, list[str]]:
                 bad.append(
                     f"GREW {rel} +{','.join(extra)} ({len(base[rel])} -> {len(tags)})"
                 )
+    bad.extend(renamed_tags(root, load_fingerprints(root), cur))
     drained = sum(len(v) for v in base.values()) - sum(len(v) for v in cur.values())
     if bad:
         return 1, bad
@@ -362,6 +419,15 @@ def run_selftest() -> int:
         code, lines = check_tree(td)
         if code == 0 or not any(l.startswith("GREW ") for l in lines):
             print("SELFTEST FAIL: grown F22-F30 file was not caught", file=sys.stderr)
+            return 1
+
+        # 3b. A pure rename (same value, new name) is not a drain
+        (sm / "hybrid_probe.py").write_text("G_N_CODATA = 6.67430e-11\n", encoding="utf-8")
+        write_baseline(td, scan_tree(td))
+        (sm / "hybrid_probe.py").write_text("g_newton_ref = 6.67430e-11\n", encoding="utf-8")
+        code, lines = check_tree(td)
+        if code == 0 or not any(l.startswith("RENAMED ") for l in lines):
+            print("SELFTEST FAIL: rename G_N_CODATA -> g_newton_ref was counted as a drain", file=sys.stderr)
             return 1
 
         # 4. Draining existing file passes
@@ -418,7 +484,7 @@ def run_selftest() -> int:
 
     print(
         "SELFTEST PASS: external-formula-ratchet verified "
-        "(clean, NEW block, GREW block, drain pass, F25 check, F29 fake/sorry/verified controls)."
+        "(clean, NEW block, GREW block, rename block, drain pass, F25 check, F29 fake/sorry/verified controls)."
     )
     return 0
 
@@ -428,12 +494,34 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="Fail if any file adds or grows F22-F30 tags")
     ap.add_argument("--write", action="store_true", help="Write/shrink docs/audits/external-formula-baseline.json")
     ap.add_argument("--self-test", action="store_true", help="Run negative-control self-tests")
+    ap.add_argument("--admit", metavar="REASON", help="Allow --write to grow the baseline or drop a renamed tag (owner card)")
+    ap.add_argument("--case-report", action="store_true",
+                    help="Warn only: list files the rules would also match case-insensitively")
     args = ap.parse_args()
 
     if args.self_test:
         return run_selftest()
+    if args.case_report:
+        global COMPILED
+        cs = scan_tree(ROOT)
+        COMPILED, saved = COMPILED_CI, COMPILED
+        ci = scan_tree(ROOT)
+        COMPILED = saved
+        extra = {k: [t for t in v if t not in cs.get(k, [])] for k, v in ci.items()}
+        extra = {k: v for k, v in extra.items() if v}
+        for k, v in sorted(extra.items()):
+            print(f"CASE {k} {','.join(v)}")
+        print(f"case-report (warn only): {len(extra)} files match only case-insensitively")
+        return 0
     if args.write:
         findings = scan_tree(ROOT)
+        if not args.admit:
+            code, lines = check_tree(ROOT)
+            if code:
+                for ln in lines:
+                    print(ln, file=sys.stderr)
+                print("refusing --write: growth or rename needs --admit REASON (owner card)", file=sys.stderr)
+                return 1
         write_baseline(ROOT, findings)
         print(
             f"wrote {BASELINE_REL} ({len(findings)} files, "

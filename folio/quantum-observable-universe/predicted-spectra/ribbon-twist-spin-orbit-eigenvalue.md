@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $A \in R^\times$ and $q = A^4$, and let $\theta_n(A) = (-1)^n A^{n(n+2)}$ be the Jones–Wenzl ribbon twist on the $n$-strand idempotent \cite{wenzl1988, reshetikhin-turaev1990}. For every $\ell \ge 1$:*
+*Let $R$ be a commutative ring, $A \in R^\times$ and $q = A^4$, and let $\theta_n(A) = (-1)^n A^{n(n+2)}$ be the Jones–Wenzl ribbon twist on the $n$-strand idempotent \cite{wenzl1988, kauffman-lins1994}. For every $\ell \ge 1$:*
 
 1. ***Aligned channel.*** *$\theta_{2\ell+1} = \theta_{2\ell}\,\theta_1\,q^{\ell}$.*
 2. ***Anti-aligned channel.*** *$\theta_{2\ell-1}\,q^{\ell+1} = \theta_{2\ell}\,\theta_1$.*

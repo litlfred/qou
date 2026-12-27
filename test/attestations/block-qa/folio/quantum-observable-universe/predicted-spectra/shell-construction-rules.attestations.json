@@ -668,6 +668,22 @@
         "evidence": "Full-block read (batch agent:n00): read aloud for noun-chain stalls; sentence length and verb placement are conventional for the register.",
         "notes": "clean"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e02bbbeaa4f2",
+          "ts": "3033cfc00291"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba8fd3380c58db716e0eda8a7f12c0983a298ffd",
+        "notes": "Recomputed by importing tau/weak_vertex from shell_algorithm_qvalue.py at q0=1.109978595642739: z=0.612688, W=1.18748 (log_q W=1.6469) matching Lean WeakVertexT35TraceClosedForm weakVertexTraceR q^2(q^12+q^8-1)/(q^2+1)^2 and its note that 0.7036 came from the former engine trace rule; tau(4,5,7,8)=1.305/1.121/1.443/1.842 with log_q 2.555/1.099/3.517/5.853; Delta_shell=+3.79 (2.34+1.46), R_bare=5.068 and bare Q 0.0855 MeV match Table A.3 row 0.0855328 (q0^(p) pin differs by 4e-9 MeV); Q=10.507*0.016877=0.177 MeV vs AME 2.8228 (-94%); 0.318 MeV is indeed the main-branch endpoint. P2 matrix and bare (c,d) match the script; P5 crossing at n_s=5 confirmed in both q-integer conventions; Step 4 sign claims hold since tau(even shell size) exceeds tau(size-1) and tau(1); Coverage correctly states the corollary's fourth case is degenerate for parent-N-magic. mu_x = m_e/(3E_x) = 1.6295 MeV kept distinct from mu_0=E_0 per 2026-12-22 ruling. Minor, non-blocking: P1's 'verified for A<=6' has no cited witness but P1 is declared stated-without-proof; P4 identifies the histogram with the Poincare polynomial of S_{n_s}, which is palindromic for every n, so as worded it cannot single out closures (unused by the algorithm, which takes the observed magic set via C1); C2 is listed as used but no step uses it; P3 'polynomials' are Laurent polynomials."
+      }
     ]
   }
 }

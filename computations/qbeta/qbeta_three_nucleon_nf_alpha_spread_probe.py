@@ -89,7 +89,7 @@ with mp.workdps(max(70, mp.mp.dps)):
 
 def main() -> int:
     with mp.workdps(max(70, mp.mp.dps)):
-        q0 = mp.mpf(str(q_at()))
+        q0 = q_at(mp.mp.dps)
         h = q0 - 1 / q0
         zC, zD = mp.sqrt(q0) / (q0 + 1), q0**3 / (q0**2 + 1)
 

@@ -65,7 +65,7 @@ and the residual `O(h²)` timelike contracted-Bianchi defect `(3/2) H` stay hone
 
 -- Ref: [heckenberger-schmudgen1996] I. Heckenberger & K. Schmüdgen, q-alg/9512001 (1996).
 -- Ref: [bhowmick-mukhopadhyay2020] J. Bhowmick & S. Mukhopadhyay, arXiv:1912.04689 (2020).
--- Ref: [woronowicz1987] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181.
+-- Ref: [woronowicz1987-twisted-su2] S. L. Woronowicz, Publ. RIMS Kyoto Univ. 23 (1987) 117–181.
 -- Ref: [beggs-majid2020] E. Beggs & S. Majid, Quantum Riemannian Geometry, Springer (2020).
 -/
 

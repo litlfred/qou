@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/dimensional-anomaly-sign-and-underdetermination",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/dimensional-anomaly-sign-and-underdetermination"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "783d32d1bae6",
+          "ts": "eec4b71f8101",
+          "lean": "50d3dee22885",
+          "lean_statement": "b8721793cd8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Item 1 = qIntPoly_second_diff_eq_pressure_mul; item 2 = dimensional_anomaly_and_qfactor_patch_monotonicity; item 3 generalises the two examples of zeqN_rho_anomaly_satisfiable_and_refutable, labelled so. Independent review agent agreed on the mathematics."
+      }
+    ]
+  }
+}

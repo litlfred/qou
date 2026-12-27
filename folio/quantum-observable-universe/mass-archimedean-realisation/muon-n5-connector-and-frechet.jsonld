@@ -22,10 +22,10 @@
     "papers/quantum-observable-universe/blocks/prf-muon-n5-connector-and-frechet"
   ],
   "cites": [
+    "references/wenzl1988",
+    "references/jones1987",
     "references/kashaev1997",
     "references/murakami-murakami2001",
-    "references/rozansky1995",
-    "references/rozansky1997",
     "references/manin-marcolli2002"
   ],
   "tags": [

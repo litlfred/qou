@@ -17,6 +17,12 @@ External cosmological boundary inputs (explicitly declared non-QOU-derived):
   - eta_B = 6.143e-10 (Planck 2018 / PDG 2024 baryon-to-photon ratio)
   - d + d -> (3He + n, 3H + p) zero-energy astrophysical S-factor S_dd(0) = 0.110 MeV*b
 
+Published arm (tier-1 remedy #16, owner ruling 2026-12-25): the ACCURACY.md
+Y_p row reads `post_swarm_A1_ReebCoester_Bd_N3`, which uses the QOU
+Reeb-Coester deuteron binding B_d (carries the F20 condition). The AME B_d
+arm `post_swarm_A1_AME_Bd_N3` uses the measured AME2020 B_d = 2.22456614 MeV
+and is kept as a comparison arm only.
+
 Post-derivation empirical comparison boundary ONLY:
   - PDG 2024 observational Y_p = 0.245 +/- 0.003
 
@@ -39,7 +45,10 @@ import sympy as sp
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "qou-substrate" / "python"))
+sys.path.insert(0, str(REPO_ROOT / "computations"))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import _path_bridge  # noqa: E402,F401
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  AME2020 (reference-literal ratchet)
 
 WORK_DPS = 95
 ODE_DPS = 35
@@ -98,7 +107,7 @@ def load_upstream_inputs() -> dict:
         "Bd_reeb_coester_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["reeb_unimodular_dipole_hbar_q_coester_core"]["B_2H_pred_MeV"]),
         "Bd_reeb_q9_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["reeb_unimodular_dipole_q9_smooth"]["B_2H_pred_MeV"]),
         "Bd_bare_q9_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["bare_dipole_q9_coester_core"]["B_2H_pred_MeV"]),
-        "Bd_exp_MeV": mp.mpf("2.22456614"),
+        "Bd_exp_MeV": AME_B_DEUTERON_MEV_VALIDATION,
         # External physical/cosmological boundary constants (explicitly non-QOU-derived)
         "hbar_MeV_s": mp.mpf("6.582119569e-22"),
         "hbar_c_MeV_fm": mp.mpf("197.3269804"),
@@ -494,7 +503,7 @@ def main() -> int:
         arms_spec = [
             (
                 "post_swarm_A1_AME_Bd_N3",
-                "Post-swarm QOU (Pathway A1 Delta m_np + unified tau_n + custodial sigma=-1 G_F + AME B_d, N_nu=3)",
+                "Comparison arm, uses measured AME2020 B_d (not published; Pathway A1 Delta m_np + unified tau_n + custodial sigma=-1 G_F + AME B_d, N_nu=3)",
                 inp["dm_A1_MeV"],
                 inp["tau_A1_s"],
                 inp["f_sym_A1"],
@@ -704,11 +713,18 @@ def main() -> int:
     wb.set_description(
         "Gap #9 Wave-3 zero-fit Big Bang Nucleosynthesis (BBN) weak freeze-out & primordial "
         "Helium-4 mass fraction Y_p unifying Pathway A1 Delta m_np (#18915), unified tau_n (#18932), "
-        "custodial sigma=-1 G_F (#18946), zero-fit QOU B_d arms, and N_nu = 3 (N5)"
+        "custodial sigma=-1 G_F (#18946), zero-fit QOU B_d arms, and N_nu = 3 (N5). Published arm: "
+        "post_swarm_A1_ReebCoester_Bd_N3 (QOU Reeb-Coester B_d); the AME B_d arm uses a measured B_d "
+        "and is comparison only. Uses Planck eta_B and CODATA M_Pl (F27/F26 External input)."
     )
     wb.add_parameter("q0_proton_anchor", _s(inp["q0"], 50))
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
+    wb.add_parameter("published_arm", "post_swarm_A1_ReebCoester_Bd_N3")
+    wb.add_parameter(
+        "measured_inputs",
+        "Planck eta_B (F27), CODATA M_Pl (F26), S_dd(0) literature; AME B_d only in the comparison arms *_AME_Bd_*",
+    )
 
     wb.add_assertion(
         "stage_t2_sympy_algebraic_defects_zero",

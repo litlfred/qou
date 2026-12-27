@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-nuclear-chamber-graver-enumeration",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nuclear-chamber-graver-enumeration",
+  "kind": "proof",
+  "title": "Coordinate ranges for the Graver basis, the Graver test set, and a sign split over the Graver hyperplanes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-graver-enumeration",
+    "papers/quantum-observable-universe/blocks/prop-nuclear-chamber-groebner-basis"
+  ],
+  "cites": [
+    "references/graver1975",
+    "references/sturmfels-thomas1997"
+  ],
+  "tags": [
+    "toric-ideal",
+    "groebner-fan",
+    "graver-basis",
+    "nuclear-binding"
+  ],
+  "leanRef": "qou:QOU.MathlibInfra.NuclearChamberGraver.nuclear_chamber_graver_enumeration_statement",
+  "text": "nuclear-chamber-graver-enumeration-proof.md",
+  "provenance": "authored"
+}

@@ -355,8 +355,7 @@ theorem qIntBalClSing_eq_qIntBalCl {q : F} (h0 : q ≠ 0) (hm : q ≠ -1) (n : �
       intro h
       have hqq : q = q⁻¹ := by linear_combination h
       have hsq : q * q = 1 := by
-        field_simp at hqq
-        linear_combination hqq
+        linear_combination q * hqq + mul_inv_cancel₀ h0
       have hfac : (q - 1) * (q + 1) = 0 := by ring_nf; linear_combination hsq
       rcases mul_eq_zero.mp hfac with h' | h'
       · exact h1 (by linear_combination h')

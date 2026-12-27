@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/lepton-connector-monodromy",
+    "path": "folio/quantum-observable-universe/particles-defined/lepton-connector-monodromy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac9fd32485c7",
+          "ts": "09f698c96cf8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:19:25.219839Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Items 1-7 against lean/QOU/Observations/TauConnectorMonodromy.lean: 1 connector_conj (one conjugator s0^2 for all n), 2 rho_pow_mul_inv, 3 rho_mu_einv / rho_tauR_einv / rho_tauR_einv_isConj_R3L (lean.ref), 4 tauR_mul_mu_inv / rho_tauR_muinv, 5 layer_tau_length/monodromy/trace/allEdgesAssigned/facesMatch, 6 lep_succ / lep_connector_conj / rho_lep_connector, 7 layer_length / layer_gen_length / layer_gen5,7_monodromy / layer_gen5_checks. Tau word s0^6 s1^-1, electron s0 s1 s0 per the rulings. Trailing paragraph: hyperbolicity, the layered triangulation and the 4 v_3 volume bound are cited (gueritaud2006, thurston1978); m_tau <= 2 m_mu under one rule is tau_le_two_mu (hypotheses explicit). Proof derives everything from e^-1 s0^2 = s1 s0^-1 s1^-1 (rechecked via the braid relation) and explains each item. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound (layer checks propext, Quot.sound). Note: lean.ref names one conjunct; a bundled theorem would be tidier."
+      }
+    ]
+  }
+}

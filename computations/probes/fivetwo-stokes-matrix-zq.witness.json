@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:12:41.243949+00:00",
-  "commitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
+  "computedAt": "2026-12-25T13:20:43.889489+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "V1_inversion_S+T_S-_eq_I",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 20,
   "computation": "fivetwo-stokes-matrix-zq",
   "scriptFile": "fivetwo_stokes_matrix_zq.py",
-  "scriptHash": "1d617f8b621e",
-  "scriptCommitSha": "6d1672e05f7f3b3bdce008789a4f5bacd3f30422",
+  "scriptHash": "bee166714755",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

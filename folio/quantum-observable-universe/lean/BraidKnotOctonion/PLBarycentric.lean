@@ -84,7 +84,8 @@ lemma sum_lam {T : Finset E} {C : Finset (Finset E)} (hC : ∀ σ ∈ C, σ ⊆ 
   refine sum_congr rfl fun σ hσ => ?_
   rw [sum_ite_mem, Finset.inter_eq_right.mpr (hC σ hσ).1, sum_const, nsmul_eq_mul]
   have hc : (σ.card : 𝕜) ≠ 0 := Nat.cast_ne_zero.mpr (hC σ hσ).2.card_pos.ne'
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((μ σ)) * (mul_inv_cancel₀ hc)
 
 omit [AddCommGroup E] [Module 𝕜 E] in
 lemma lam_nonneg {C : Finset (Finset E)} {μ : Finset E → 𝕜} (hμ : ∀ σ ∈ C, 0 ≤ μ σ) (u : E) :
@@ -433,7 +434,8 @@ theorem exists_chain_of_weights : ∀ (n : ℕ) (S : Finset E), S.card ≤ n →
       refine sum_congr rfl fun u _ => ?_
       rw [smul_smul]
       congr 1
-      field_simp
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (r*r⁻¹ - 1) * hm + (-(β u) + (β v0)) * (mul_inv_cancel₀ hr0.ne')
 
 /-- **The barycentric subdivision has the same space.** -/
 theorem baryComplex_space (K : SimplicialComplex 𝕜 E) : (baryComplex K).space = K.space := by

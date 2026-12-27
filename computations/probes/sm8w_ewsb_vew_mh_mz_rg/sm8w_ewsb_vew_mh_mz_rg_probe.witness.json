@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-19T12:00:51.277457+00:00",
-  "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+  "computedAt": "2026-12-26T11:05:43.357419+00:00",
+  "commitSha": "fde290c055cc35b22e06ede27505340a0bd4c714",
   "assertions": [
     {
       "name": "catalan_24term_rational_bracket_holds",
@@ -26,7 +26,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket"
+      "source": "ElectroweakSweedlerScaleAndRGThresholds.ewDressedTreeComplexity_lt_sweedlerFourHopInv_iff"
     },
     {
       "name": "two_loop_taylor_ode_step_doubling_convergence",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "sm8w_ewsb_vew_mh_mz_rg_probe",
   "scriptFile": "sm8w_ewsb_vew_mh_mz_rg_probe.py",
-  "scriptHash": "e8bcbe16a0f4",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "c80ccfc17fc5",
+  "scriptCommitSha": "30e3b3e02d8b353c4ac375847e60c29d8f178091",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -59,7 +59,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

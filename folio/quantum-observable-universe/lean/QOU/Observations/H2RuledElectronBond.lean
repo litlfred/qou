@@ -43,27 +43,44 @@ def stdOne (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 0, -q⁻¹]
 def stdTwo (q : K) : Matrix (Fin 2) (Fin 2) K :=
   !![-1 / (q * (q ^ 2 + 1)), 1; (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2, q ^ 3 / (q ^ 2 + 1)]
 
-theorem std_quadratic_one (q : K) (_hq : q ≠ 0) :
+theorem std_quadratic_one (q : K) (hq : q ≠ 0) :
     stdOne q * stdOne q = (q - q⁻¹) • stdOne q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [stdOne, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [stdOne, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first | ring1 |
+      linear_combination (1) * mul_inv_cancel₀ hq
 
 theorem std_quadratic_two (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     stdTwo q * stdTwo q = (q - q⁻¹) • stdTwo q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [stdTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [stdTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first | ring1 |
+      linear_combination (1) * mul_inv_cancel₀ hq |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q - q⁻¹)) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹*q^2 - (q ^ 2 + 1)⁻¹*q*q⁻¹ + (q ^ 2 + 1)⁻¹*q⁻¹^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq + (q - q⁻¹) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^3*q*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹^2*(q - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q^2*(q^2 + 1)) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹*q^4 - (q ^ 2 + 1)⁻¹*q^3*q⁻¹ + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q^2 + 1)) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹*q) * mul_inv_cancel₀ hq2 |
+      linear_combination (-(q ^ 2 + 1)⁻¹) * mul_inv_cancel₀ hq + (q*q⁻¹) * mul_inv_cancel₀ hq2 |
+      linear_combination (-(q ^ 2 + 1)⁻¹^3*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹^2*q*q⁻¹*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q^4 + q^3*q⁻¹ + q^2 + q*q⁻¹ + 1)) * mul_inv_cancel₀ hq + (-(q ^ 2 + 1)⁻¹*q^3*q⁻¹^2) * mul_inv_cancel₀ hq2
 
 theorem std_braid (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     stdOne q * stdTwo q * stdOne q = stdTwo q * stdOne q * stdTwo q := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [stdOne, stdTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [stdOne, stdTwo, Matrix.mul_apply, Fin.sum_univ_two] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    first | ring1 |
+      linear_combination (-(q ^ 2 + 1)⁻¹^2*q⁻¹) * mul_inv_cancel₀ hq + ((q ^ 2 + 1)⁻¹*q^2*q⁻¹) * mul_inv_cancel₀ hq2 |
+      linear_combination (q*q⁻¹) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q*q⁻¹*(q^2 - q + 1)*(q^2 + q + 1)) * mul_inv_cancel₀ hq2 |
+      linear_combination ((q ^ 2 + 1)⁻¹^2*q*(q^4 + q^3*q⁻¹ + q^2 + q*q⁻¹ + 1)) * mul_inv_cancel₀ hq + (-(q ^ 2 + 1)⁻¹*q^3*q⁻¹^2) * mul_inv_cancel₀ hq2
 
 /-- **The electron's `(2,1)` character is `0` for every `q`.** -/
 theorem trace_electron_std (q : K) (_hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     trace (stdOne q * stdTwo q * stdOne q) = 0 := by
   simp [stdOne, stdTwo, Matrix.trace, Fin.sum_univ_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*q⁻¹*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ _hq)
 
 /-! ## 2. The derived lepton insertion -/
 

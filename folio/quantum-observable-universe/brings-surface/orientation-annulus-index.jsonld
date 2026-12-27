@@ -13,9 +13,6 @@
   "label": "def:orientation-annulus-index",
   "kind": "definition",
   "title": "Orientation-annulus index of a two-component link",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
-  ],
   "tags": [
     "generation",
     "two-component-link",
@@ -27,7 +24,7 @@
   "defines": [
     "orientation-annulus-index"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.genIndex",
+  "leanRef": "qou:QOU.MathlibExt.PL.annulusIndex",
   "text": "orientation-annulus-index.md",
   "provenance": "authored"
 }

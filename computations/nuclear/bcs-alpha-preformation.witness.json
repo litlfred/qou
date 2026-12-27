@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T09:18:06.923671+00:00",
-  "commitSha": "8d3f3eaad3157f76ca6b8d176ea135aced9b365c",
+  "computedAt": "2026-12-25T14:56:37.707080+00:00",
+  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
   "assertions": [
     {
       "name": "bcs_cleared_identity_and_actinide_9_to_11_doublet_ratio_exact",
@@ -22,7 +22,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 48,
+  "durationMs": 169,
   "computation": "bcs-alpha-preformation",
   "scriptFile": "bcs_alpha_preformation_probe.py",
   "scriptHash": "2ca18922e5cf",

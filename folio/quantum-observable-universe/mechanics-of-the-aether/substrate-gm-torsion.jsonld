@@ -12,7 +12,7 @@
   ],
   "label": "rem:aether-gm-torsion",
   "kind": "remark",
-  "title": "The aether parameter as a $\\mathbb{G}_m$-section: torsion, specialisation, and the $q = 1$ boundary",
+  "title": "The aether deformation parameter as a $\\mathbb{G}_m$-section: torsion, specialisation, and the $q = 1$ boundary",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-ns-obstruction-tower"
   ],

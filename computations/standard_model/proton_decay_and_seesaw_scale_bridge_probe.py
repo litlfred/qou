@@ -40,6 +40,13 @@ import _path_bridge  # noqa: F401, E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 ctx.dps = 105
 OUT_DPS = 85
 
@@ -95,7 +102,7 @@ def main() -> None:
     sec_per_yr = arb("31557600")  # Julian year = 365.25 * 86400 s
     m_p = arb("0.93827208943")
     m_pi0 = arb("0.1349768")
-    M_Z = arb("91.1876")
+    M_Z = arb(_QOU_MZ_STR)
     M_Pl = arb("1.220890e19")
 
     # =========================================================================
@@ -442,7 +449,7 @@ def main() -> None:
     print(f"  Davidson-Ibarra clearance    : M_R/M_DI = {fmt_arb(di_headroom_1110, 6)}x, eps_max(M_R) = {fmt_arb(eps_MR_1110, 6)}, sum(m_nu)_NH = {fmt_arb(sum_mnu_nh_eV, 6)} eV")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

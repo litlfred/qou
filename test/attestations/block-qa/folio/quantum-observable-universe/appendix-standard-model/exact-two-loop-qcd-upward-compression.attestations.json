@@ -85,6 +85,22 @@
         },
         "reviewed_tree": "9617cfae169265dd494a47c448cca61e7ecd34f4",
         "notes": "Owner card 2026-12-23 'Fix both, report the miss': only the empirical-comparison numbers changed, recomputed from strong-coupling-upward-rg-audit.witness.json after the producer's upward threshold sign was corrected. The formal statement and its Lean are unchanged and still match."
+      },
+      {
+        "field_hash": {
+          "md": "75b90da86a32",
+          "ts": "34e32547cb15",
+          "lean": "eabfb4d2c74f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r3-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T09:32:41.154034Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Since the last agent pass (independent-reviewer-alpha-s-6) only the Empirical comparison paragraph changed (471da207176: model-threshold figures added). Math unchanged: StrongCouplingBetaCascade.lean:184 strong_coupling_beta_cascade_master carries items 1,2,4 (CKS step from hypothesis hmatch, cited); item-3 derivative QCDTwoLoopExactIntegralReal; integrated identity/Lambert-W cited, bean qou-nm1o. New figures checked against strong-coupling-upward-rg-audit.witness.json: 0.114996->0.11500, 0.116730->0.11673, midpoint 0.115863 (-2.3746 sigma), alpha_s(m_tau) 0.29482 and 0.31490. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
       }
     ]
   }

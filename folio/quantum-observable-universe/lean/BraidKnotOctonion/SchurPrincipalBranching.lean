@@ -160,7 +160,7 @@ theorem qratio_prod_eq_rowColProd (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
   rw [Finset.prod_congr rfl hup, Finset.prod_congr rfl hdown, Finset.prod_mul_distrib,
     Finset.prod_const, Finset.card_range, Finset.prod_div_distrib, Finset.prod_div_distrib,
     rowColProd, rowColProd]
-  field_simp
+  ring
 
 /-- **The box-addition ratio, in quotient form — the branching hypothesis itself.**
 
@@ -191,9 +191,9 @@ theorem schurPrincipal_addCell_eq (Q : F) (hQ : Q ≠ 0) {r : ℕ} {μ : YoungDi
         * QOU.QBeta.WenzlWeight.schurPrincipal r Q μ := by
     refine mul_right_cancel₀ hC ?_
     linear_combination h
-  rw [qratio_prod_eq_rowColProd Q hQ hs ha]
-  field_simp
-  linear_combination h'
+  rw [qratio_prod_eq_rowColProd Q hQ hs ha, div_eq_mul_inv]
+  linear_combination (rowColProd Q r s.1 μ)⁻¹ * h'
+    - QOU.QBeta.WenzlWeight.schurPrincipal r Q (addCell μ s hs) * mul_inv_cancel₀ hRC
 
 /-- **A row that cannot take a box contributes nothing.**
 

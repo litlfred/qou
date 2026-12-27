@@ -1,5 +1,8 @@
 # Wave-23 Audit: QCD Axion Universal Product ($m_a f_a = \chi_{\mathrm{QCD}}^{1/2}$), Di Vecchia–Veneziano $\theta$-Potential Global Minimum, and KSVZ vs DFSZ Photon-Coupling Bridge
 
+> **Relabel note (2026-12-25).** The value `m_s/m̂ = 27.1965` used below is the **retired** chiral premise P7, `3(q₀ + 1 + q₀⁻¹)²`, i.e. `3[3]²` in the half-step convention `[n]_{q^{1/2}}`; with the balanced `[3]_{q₀}` of N40 it would be 27.79. The owner retired it on 2026-12-18; the paper now uses the leading-order meson-scheme ratio `ρ = 2[3]_{q₀}[4]_{q₀} − 1 = 24.0173` ([strange ratio from the kaon–pion core](#prop:strange-ratio-from-kaon-pion-core)), itself resting on the Selected core N40. It is not a zero-fit QOU value. The original numbers are kept; rows with the current ρ are added beside them. No production value or paper statement changes. Audit: `docs/audits/2026-12-25-retired-strange-ratio-relabel.md`.
+
+
 - **Date:** 2026-12-25
 - **Branch:** `antigravity/gap8-wave23-qcd-axion-mass-theta-potential-and-ksvz-dfsz`
 - **Lean Module:** [`QOU.StandardModel.QCDAxionMassThetaPotentialAndKSVZDFSZBridge`](file:///home/antigravity/wt/w8/folio/quantum-observable-universe/lean/QOU/StandardModel/QCDAxionMassThetaPotentialAndKSVZDFSZBridge.lean) (registered in `QOU.lean`)
@@ -17,7 +20,7 @@
 | $q_0$ (proton pin), $\hbar_{q_0} = 1 - 1/q_0$ | `q_at(105)` | `1.1099640...`, `0.0990699...` |
 | $f_\pi^{\hbar} = \hbar_{q_0} M_p$, 1L chiral $F_0$ | `#18955` / `#19100` / `#19107` | `92.966`, `87.901 MeV` |
 | $\alpha_{\mathrm{em}}^{\mathrm{Form\;C}}$ | `#18978` / `#19086` | `1 / 137.035999174...` |
-| $(z = m_u/m_d,\; r_s = m_s/\hat m)$ (Stage-3F, Doublet, Type-B) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `(1/2, 27.196)`, `(0.478, 25.829)`, `(0.516, 25.863)` |
+| $(z = m_u/m_d,\; r_s = m_s/\hat m)$ (retired-P7 Stage-3F, Doublet, Type-B) | `#18962` (`strong-cp-and-eta-prime-anomaly-bridge`) | `(1/2, 27.196)`, `(0.478, 25.829)`, `(0.516, 25.863)` |
 
 ---
 
@@ -47,6 +50,9 @@ All six theorems in `QCDAxionMassThetaPotentialAndKSVZDFSZBridge.lean` compile o
 | Stage-3F ($z=1/2$) — $f_\pi^{\hbar}$ | `5.8675` | `+2.39σ` | `101.22` | `3.8004` (`-2.80%`) | `1.4779` (`-2.77%`) |
 | Stage-3F ($z=1/2$) — 1L $F_0$ | `5.5479` | `-2.17σ` | `98.42` | `4.0194` (`+2.80%`) | `1.5631` (`+2.84%`) |
 | **Stage-3F — 1L bracket midpoint** | **`5.7055`** | **`+0.08σ`** | `99.81` | **`3.9084` (`-0.04%`)** | **`1.5199` (`-0.005%`)** |
+| Current ρ = 24.0173, z = 1/2 — $f_\pi^{\hbar}$ (relabel note) | `5.8613` | `+2.30σ` | `101.22` | `3.8045` (`-2.70%`) | `1.4795` (`-2.66%`) |
+| Current ρ = 24.0173, z = 1/2 — 1L $F_0$ (relabel note) | `5.5420` | `-2.26σ` | `98.42` | `4.0237` (`+2.91%`) | `1.5648` (`+2.94%`) |
+| Current ρ = 24.0173, z = 1/2 — 1L bracket midpoint (relabel note) | `5.6994` | `-0.01σ` | `99.81` | `3.9125` (`+0.06%`) | `1.5215` (`+0.10%`) |
 | Doublet ($z=0.478$) — 1L midpoint | `5.6597` | `-0.58σ` | `99.06` | `3.9399` (`+0.77%`) | `1.5322` (`+0.80%`) |
 | Type-B ($z=0.516$) — 1L midpoint | `5.7317` | `+0.45σ` | `100.33` | `3.8904` (`-0.50%`) | `1.5129` (`-0.46%`) |
 

@@ -284,11 +284,13 @@ theorem weight_diag {a : k} (hx : Near (pord p) 1 (algebraMap k[X] E X - algebra
       · refine ⟨a, 1 / 2, 1 / 2, ?_⟩
         change x = algebraMap k E a * 1 + algebraMap k E (1 / 2) * (x - y) +
           algebraMap k E (1 / 2) * (x + y - algebraMap k E (2 * a))
-        rw [map_div₀, map_one, map_ofNat, map_mul, map_ofNat]; field_simp; ring
+        rw [map_div₀, map_one, map_ofNat, map_mul, map_ofNat, one_div]
+        linear_combination (-(x - algebraMap k E a)) * mul_inv_cancel₀ h2
       · refine ⟨a, -(1 / 2), 1 / 2, ?_⟩
         change y = algebraMap k E a * 1 + algebraMap k E (-(1 / 2)) * (x - y) +
           algebraMap k E (1 / 2) * (x + y - algebraMap k E (2 * a))
-        rw [map_neg, map_div₀, map_one, map_ofNat, map_mul, map_ofNat]; field_simp; ring
+        rw [map_neg, map_div₀, map_one, map_ofNat, map_mul, map_ofNat, one_div]
+        linear_combination (-(y - algebraMap k E a)) * mul_inv_cancel₀ h2
   have hBv : Near (pord p) 1 (x - y - algebraMap k E 0) := by
     have := Near.sub hν hx hy
     rwa [sub_sub_sub_cancel_right, ← sub_zero (x - y), ← map_zero (algebraMap k E)] at this

@@ -901,6 +901,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement, conditional on the Borromean quark model: for typed crossings in {σ_i, σ_i⁻¹, σ_i − h/2}, χ^{(n)} = q^{w}([2]_q/2)^{m} and χ^{(1ⁿ)} = (−q⁻¹)^{w}(−[2]_q/2)^{m}. Lean hecke_1d_irrep_closed_form_character (CommRing with ⅟2, q a unit, β : List CrossingType) proves both closed forms for oneDimCharacter at the eigenvalues q and −q⁻¹, with writhe and averagedCount the statement's w and m. Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "d4a66b04fc55",
+          "ts": "b1fd4978d641",
+          "lean": "d818e507ec27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:rename-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
+        "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
+        "notes": "Rename-only re-review after #13530 merged (Dec 25)."
       }
     ],
     "proof-no-decide-masking": [

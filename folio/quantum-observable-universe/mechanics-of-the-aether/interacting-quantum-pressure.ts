@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:interacting-quantum-pressure",
+  defines: ["interacting-quantum-partition-function"],
   lean: {
     ref: "qou:QOU.Information.InteractingQuantumPressure.interactingZ_step",
     validation: "not_checked",

@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "scriptFile": "computations/deltalambda/s5so3_wlambda_borromean_lift_probe.py",
   "computation": "s5so3-wlambda-borromean-lift-route1",
-  "description": "Route-1 DERIVE-OR-WALL for the A=3 \u0394_\u03bb residual 1.6\u00d7 left by #4364. The H\u2089 joint trace \u03c1_F weights blocks \u03bb\u22a29 with production y_\u03bb (Wenzl principal spec), giving the #4364 cabled-Borromean cluster c\u2083(y_\u03bb) = 0.191529 MeV = 0.4068\u00d7 \u03bc\u2083. This probe forward-evaluates the s5-so3 keystone weight W_\u03bb = d_q(\u03bb)\u00b2/[n]_q! (Ocneanu / q-Plancherel, hook-length form [n]_q!/\u220f[hook]_q\u00b2, balanced q-integers, \u03a3_\u03bb W_\u03bb = 1.110923135) as the block weight on the SAME cabled Borromean word (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3, SAME E\u2080, SAME |\u03c7_\u03bb|. Only the weight system changes. Result: c\u2083(W_\u03bb) = 1.50308 MeV = 3.193\u00d7 \u03bc\u2083; derived re-weight ratio r = c\u2083(W_\u03bb)/c\u2083(y_\u03bb) = 7.8478 vs the needed r* = \u03bc\u2083/v_y \u2248 1.5852. VERDICT: WALL(scope-a) \u2014 W_\u03bb re-weight \u2260 target order; magnitude source open (0-fit). 0 free params; W_\u03bb + y_\u03bb both fixed by q\u2080 + hook-lengths; \u03bc\u2083 target only, never inverted; nothing wired.",
-  "timestamp": "2026-12-19T10:45:21.927904+00:00",
+  "description": "Route-1 DERIVE-OR-WALL for the A=3 \u0394_\u03bb residual 1.6\u00d7 left by #4364. The H\u2089 joint trace \u03c1_F weights blocks \u03bb\u22a29 with production y_\u03bb (Wenzl principal spec), giving the #4364 cabled-Borromean cluster c\u2083(y_\u03bb) = 0.191529 MeV = 0.4068\u00d7 \u03bc\u2083. This probe forward-evaluates the s5-so3 keystone weight W_\u03bb = d_q(\u03bb)\u00b2/[n]_q! (Ocneanu / q-Plancherel, hook-length form [n]_q!/\u220f[hook]_q\u00b2, balanced q-integers, \u03a3_\u03bb W_\u03bb = 1.110923135) as the block weight on the SAME cabled Borromean word (\u0394_A\u00b7\u0394_B\u207b\u00b9)\u00b3, SAME E\u2080, SAME |\u03c7_\u03bb|. Only the weight system changes. Result: c\u2083(W_\u03bb) = 1.50308 MeV = 3.193\u00d7 \u03bc\u2083; derived re-weight ratio r = c\u2083(W_\u03bb)/c\u2083(y_\u03bb) = 7.8478 vs the needed r* = \u03bc\u2083/v_y \u2248 2.4581. VERDICT: WALL(scope-a) \u2014 W_\u03bb re-weight \u2260 target order; magnitude source open (0-fit). 0 free params; W_\u03bb + y_\u03bb both fixed by q\u2080 + hook-lengths; \u03bc\u2083 target only, never inverted; nothing wired.",
+  "timestamp": "2026-12-25T16:22:43.251342+00:00",
   "parameters": {
     "free_parameters": 0,
     "q0": "1.10997858275138080759166909561",
@@ -36,7 +36,7 @@
     "reweight_ratio": {
       "r_derived_cW_over_cY": "7.84779243369171504575220934412",
       "r_needed_mu3_over_cY": "2.45811564525509846578188341647",
-      "r_needed_mu3_over_vY_ref": "1.58518518518518518518518518519",
+      "r_needed_mu3_over_vY_ref": "2.45811564525509846578188341647",
       "closes": false,
       "improves_over_y_lambda": false,
       "right_order": false
@@ -51,11 +51,11 @@
       "anti_fit": "W_\u03bb + y_\u03bb both derived from q\u2080 + hook-lengths; only the weight system changed (level/word/E\u2080/characters identical to #4364); \u03bc\u2083 never inverted; no weight tuned to hit +0.4708; nothing wired."
     }
   },
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "scriptHash": "17ccec875b32",
-  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
+  "scriptHash": "e3a9c23f666c",
+  "commitSha": "46a06b089d732b6622dd1e736669d9205230d7d4",
   "engine": "python",
-  "computedAt": "2026-12-19T10:45:22.106539+00:00",
+  "computedAt": "2026-12-25T16:22:43.452400+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

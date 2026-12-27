@@ -1,0 +1,49 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "pain2011",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 571,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1106.0734v1/arxiv-1106.0734v1.pdf"
+        },
+        "id": "pain2011",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1106.0734v1. Source: https://arxiv.org/abs/1106.0734. Owner upload 2026-12-18; copy held in litlfred/qou-private library/arxiv-1106.0734v1/.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Recursion relations for the canonical partition function of non-interacting fermions, obtained from generating functions instead of Pratt's diagrams, with any number of conservation laws (particle number, energy, angular momentum). The exact canonical recursion is the algebraic core behind fixed-N occupations, relevant to pairing-free shell filling at fixed nucleon number.",
+          "keyResults": [
+            {
+              "locator": "Secs. 2-3",
+              "statement": "The canonical partition function Z_N of N fermions obeys a Newton-identity recursion in the one-body traces Z_1(k beta), from the generating function prod_i (1 + x e^{-beta e_i})."
+            },
+            {
+              "locator": "Sec. 4",
+              "statement": "The same recursion extends to several conserved quantities (energy, M) by adding one counting variable per law."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "aid-proof",
+              "rationale": "Canonical fermion recursion = Newton's identity (power sums vs elementary symmetric polynomials), already in Mathlib; usable for fixed-N shell filling without pairing."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-25T14:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

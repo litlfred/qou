@@ -72,6 +72,13 @@ for _rel in (
 from qou_substrate.constants import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 FLINT_DPS = 115
 WORK_DPS = 110
 OUT_DPS = 85
@@ -324,7 +331,7 @@ def main() -> int:
 
     # NLO radiative factor 1 - 16*alpha_s/(3*pi) from QOU running alpha_s(M_Z) -> m_b, m_c
     as_MZ_a = arb(up["alpha_s_MZ_N52"])
-    MZ_a = arb("91.1876")
+    MZ_a = arb(_QOU_MZ_STR)
     mb_a = arb(up["m_b_2L_GeV"])
     mc_a = arb(up["m_c_1L_GeV"])
     as_mb_a = _run_2L_alpha_s_arb(as_MZ_a, MZ_a, mb_a, 5)
@@ -370,7 +377,7 @@ def main() -> int:
         R_L_n2_m = 2 * as_10_m / (3 * mp.pi)
 
         as_MZ_m = mp.mpf(up["alpha_s_MZ_N52"])
-        as_mb_m = _run_2L_alpha_s_mp(as_MZ_m, mp.mpf("91.1876"), mp.mpf(up["m_b_2L_GeV"]), 5)
+        as_mb_m = _run_2L_alpha_s_mp(as_MZ_m, mp.mpf(_QOU_MZ_STR), mp.mpf(up["m_b_2L_GeV"]), 5)
         as_mc_m = _run_2L_alpha_s_mp(as_mb_m, mp.mpf(up["m_b_2L_GeV"]), mp.mpf(up["m_c_1L_GeV"]), 4)
         nlo_b_m = mp.mpf(1) - 16 * as_mb_m / (3 * mp.pi)
         nlo_c_m = mp.mpf(1) - 16 * as_mc_m / (3 * mp.pi)
@@ -577,6 +584,11 @@ def main() -> int:
         return 1
 
     if not args.dry_run:
+        # Measured-input label (owner tap 2026-12-25 17:27Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMVzJuqfVodJXXH6No64NHD4).
+        wb.add_caveat("Measured inputs: uses PDG m_eta, m_eta' in M_0^2 and PDG M_Z in the alpha_s run; the witness numbers are not pure-QOU predictions.")
+        if wb.description:
+            for _zf in ("Zero-fit ", "zero-fit ", "Zero-Fit ", "zero-Fit "):
+                wb.description = wb.description.replace(_zf, "")
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

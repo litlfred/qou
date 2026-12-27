@@ -51,6 +51,15 @@ theorem two_mul_content (a b : ℕ) (h : b ≤ a) :
     card_range, nsmul_eq_mul, mul_one]
   linear_combination e a + e b
 
+/-- The content sum of a two-row shape is the isospin Casimir: `4 c(a, b) = 4 T(T + 1) + n(n − 4)` with
+`n = a + b` and `2T = a − b`. -/
+theorem four_mul_content {R : Type*} [CommRing R] (a b : ℕ) (h : b ≤ a) (T : R) (hT : 2 * T = a - b) :
+    4 * ((∑ x ∈ (twoRow a b h).cells, cellContent x : ℤ) : R) =
+      4 * (T * (T + 1)) + ((a + b : ℕ) : R) * ((a + b : ℕ) - 4) := by
+  have h1 := congrArg (Int.cast (R := R)) (two_mul_content a b h)
+  push_cast at h1 ⊢
+  linear_combination 2 * h1 - (2 * T + (a - b) + 2) * hT
+
 /-- **The Frobenius ratio on every two-row shape**: `A = a + b` cells, isospin `T` with
 `2T = a − b`, `f` the number of standard tableaux. -/
 theorem frobeniusTwoRowRatio {R : Type*} [CommRing R] (a b : ℕ) (h : b ≤ a) (hn : 2 ≤ a + b) (T : R)

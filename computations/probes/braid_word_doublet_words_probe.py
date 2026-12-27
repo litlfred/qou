@@ -11,6 +11,7 @@ import itertools
 import json
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 YV, YW = F(1, 2), F(-1, 3)
 
@@ -94,7 +95,8 @@ def main():
     # D4: readout constant per sector
     res["claims"]["D4"] = len({r["Y"] for r in L}) == 1 and len({r["Y"] for r in q}) == 1
     res["allPassed"] = all(res["claims"].values())
-    Path(__file__).with_name("braid-word-doublet-words.witness.json").write_text(json.dumps(res, indent=1) + "\n")
+    res.update({"q0Anchor": "independent", "q0AnchorReason": 'exact integer/Fraction braid-word combinatorics; no q, no q_0 is read'})
+    atomic_write_json(Path(__file__).with_name("braid-word-doublet-words.witness.json"), res, indent=1, ensure_ascii=True)
     print(json.dumps({k: res[k] for k in ("claims", "allPassed", "LL_counts", "LL_shortest", "LL_linked_examples")}))
 
 

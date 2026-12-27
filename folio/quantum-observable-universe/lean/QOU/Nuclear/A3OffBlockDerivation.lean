@@ -10,6 +10,8 @@ import Mathlib.Tactic
 (`QOU.QBeta.SuperBerezinianA3Magnitude`, PR #4544) relocated: *"derive the q-cubic
 off-diagonal blocks `B, C` of the graded super-matrix from first principles."*
 Route 2 proved that treating `B` as a **free scalar** makes the even-face correction
+-- Scope: `r* = μ₃/c₃ ≈ 1.585` in this file is the convention-C value on the `grouped` intra-nucleon word. At the convention-D Markov weights it is `1.549` on that word and `2.458` on the canonical `borromean` word (bean qou-cds5, witness classical-floor-and-rstar-d-band-80dps).
+-- Scope (c₃): `c₃ = 0.297 MeV` in this file is the retired value on the `grouped` intra-nucleon word (convention C). The computed A=3 cluster energy on the canonical `borromean` word at convention D is `0.1915 MeV` (witness computations/deltalambda/borromean-h9-magnitude-lift.witness.json, read by computations/a3_cluster_c3.py; bean qou-cds5). The statements here are about the number 0.297 and are left unchanged.
 `(A − B·D⁻¹·C)/A` surjective, so hitting `r* ≈ 1.585` that way is a **fit**.  Here we
 do NOT treat `B` as free: we **derive** the off-blocks from the actual A=3 categorical
 data (the `H₃(q)` Wedderburn branching + the super-sector grading) and prove what that

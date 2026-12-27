@@ -1125,5 +1125,10 @@
     }
    ]
   }
- ]
+ ],
+ "engine": "python",
+ "computedAt": "2026-12-26T15:38:29.646979+00:00",
+ "scriptFile": "through_truncation_probe.py",
+ "scriptHash": "ca57990974ee",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

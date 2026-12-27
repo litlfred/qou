@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "belyi1979",
+  "type": "article-journal",
+  "title": "On Galois extensions of a maximal cyclotomic field",
+  "author": [
+    {
+      "family": "Belyi",
+      "given": "G. V."
+    }
+  ],
+  "container-title": "Izvestiya Akademii Nauk SSSR. Seriya Matematicheskaya",
+  "issued": {
+    "date-parts": [
+      [
+        1979
+      ]
+    ]
+  },
+  "volume": "43",
+  "issue": "2",
+  "page": "267-276",
+  "note": "English translation: Mathematics of the USSR-Izvestiya 14 (1980), no. 2, 247-256, DOI 10.1070/IM1980v014n02ABEH001096."
+}

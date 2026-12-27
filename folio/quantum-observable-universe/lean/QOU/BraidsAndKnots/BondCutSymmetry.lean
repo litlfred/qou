@@ -150,116 +150,120 @@ theorem bondSum_mirror_diff_cut_invariant (epp epn enn k Z N npn : R) :
 
 end Ring
 
-/-! ## Layouts: what the cut does to the composition dependence (field) -/
+/-! ## Layouts: what the cut does to the composition dependence (ring forms) -/
 
-section Field
+section RingLayouts
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {R : Type*} [CommRing R]
 
 /-- The p–n slope: the change in the bond sum when one like-species pair of
 half-bonds is traded for a p–n bond. In the corpus's letters this is
 `SymmetrySignAmGm.delta` with `e = -ln b` (`BondCutSymmetryLogBound.energySlope_eq_log_form`).
-Needs division by `2`, hence a field. -/
-def energySlope (epp epn enn : K) : K :=
-  epn - (epp + enn) / 2
+The halving is `Ring.inverse 2`, so any commutative ring serves (over a field it is `/ 2`,
+`energySlope_eq_div`). -/
+noncomputable def energySlope (epp epn enn : R) : R :=
+  epn - (epp + enn) * Ring.inverse 2
 
-/-- **The cut identity.** The bond sum is the like-species degree sum, halved,
-plus the p–n cut times the slope `δ`. The whole layout dependence is `δ · n_pn`. -/
-theorem bondSum_eq_cut (epp epn enn npp npn nnn dP dN : K)
+/-- The coefficient of `-(N-Z)²` in the well-mixed law: `a_A`-like, positive
+means the SEMF sign. The quartering is `Ring.inverse 4`. -/
+noncomputable def symmetryCoeff (epp epn enn μ : R) : R :=
+  energySlope epp epn enn * μ * Ring.inverse 4
+
+private theorem two_mul_inv_two (h2 : IsUnit (2 : R)) : 2 * Ring.inverse (2 : R) = 1 :=
+  Ring.mul_inverse_cancel _ h2
+
+private theorem four_mul_inv_four (h2 : IsUnit (2 : R)) : 4 * Ring.inverse (4 : R) = 1 :=
+  Ring.mul_inverse_cancel _ (by simpa [show (2 : R) ^ 2 = 4 by norm_num] using h2.pow 2)
+
+/-- **The cut identity, ring form.** The bond sum is the like-species degree sum, halved,
+plus the p–n cut times the slope `δ`, whenever `2` is a unit. -/
+theorem bondSum_eq_cut_ring (h2 : IsUnit (2 : R)) (epp epn enn npp npn nnn dP dN : R)
     (hP : 2 * npp + npn = dP) (hN : 2 * nnn + npn = dN) :
     bondSum epp epn enn npp npn nnn
-      = (epp * dP + enn * dN) / 2 + energySlope epp epn enn * npn := by
+      = (epp * dP + enn * dN) * Ring.inverse 2 + energySlope epp epn enn * npn := by
   subst hP hN
   unfold bondSum energySlope
-  ring
+  have e2 := two_mul_inv_two h2
+  generalize Ring.inverse (2 : R) = t at e2 ⊢
+  · linear_combination (-epp*npp - enn*nnn) * e2
 
-/-- **The canonical `A-1` chain, as an instance.** Segregated `p…p n…n` with
-`Z-1` p–p edges, one p–n edge and `N-1` n–n edges is the corpus's law
-`(Z-1)e_pp + e_pn + (N-1)e_nn`; its endpoint degrees are `2Z-1` and `2N-1`
-and its cut is `1`. -/
-theorem bondSum_chain (epp epn enn Z N : K) :
+/-- **The canonical `A-1` chain, ring form.** -/
+theorem bondSum_chain_ring (h2 : IsUnit (2 : R)) (epp epn enn Z N : R) :
     bondSum epp epn enn (Z - 1) 1 (N - 1)
-      = (epp * (2 * Z - 1) + enn * (2 * N - 1)) / 2 + energySlope epp epn enn * 1 := by
+      = (epp * (2 * Z - 1) + enn * (2 * N - 1)) * Ring.inverse 2
+        + energySlope epp epn enn * 1 := by
   unfold bondSum energySlope
-  ring
+  have e2 := two_mul_inv_two h2
+  generalize Ring.inverse (2 : R) = t at e2 ⊢
+  · linear_combination (-epp*Z + epp - enn*N + enn) * e2
 
-/-- **A constant cut carries no symmetry term.** On a `k`-regular graph whose
-p–n cut is a constant `c` (every segregated layout; the chain has `c = 1`),
-the difference of the bond sums at two compositions is *linear* in the
-composition difference, with only the like-species energies — for every
-`e_pp, e_pn, e_nn`. There is no `(N-Z)²` to have a sign. -/
-theorem bondSum_segregated_sub (epp epn enn k c Z N Z' N' : K) :
-    bondSum epp epn enn ((k * Z - c) / 2) c ((k * N - c) / 2)
-      - bondSum epp epn enn ((k * Z' - c) / 2) c ((k * N' - c) / 2)
-      = k / 2 * (epp * (Z - Z') + enn * (N - N')) := by
+/-- **A constant cut carries no symmetry term, ring form.** -/
+theorem bondSum_segregated_sub_ring (epp epn enn k c Z N Z' N' : R) :
+    bondSum epp epn enn ((k * Z - c) * Ring.inverse 2) c ((k * N - c) * Ring.inverse 2)
+      - bondSum epp epn enn ((k * Z' - c) * Ring.inverse 2) c ((k * N' - c) * Ring.inverse 2)
+      = k * Ring.inverse 2 * (epp * (Z - Z') + enn * (N - N')) := by
   unfold bondSum
   ring
 
-/-- **The well-mixed (mean-field) layout carries exactly one symmetry term.**
-With cut `n_pn = μ·Z·N` on a `k`-regular graph, the bond sum is the like-species
-line plus `δμ/4` times `(A² - (N-Z)²)`: the mixing contribution to the volume
-term and the symmetry term have the *same* coefficient, opposite signs.
-
-This is the only place the mean-field model enters. It is a model, not a
-theorem about the braid: it is what "well-mixed" means. -/
-theorem bondSum_wellMixed (epp epn enn k μ Z N : K) :
-    bondSum epp epn enn ((k * Z - μ * Z * N) / 2) (μ * Z * N) ((k * N - μ * Z * N) / 2)
-      = k / 2 * (epp * Z + enn * N)
-        + energySlope epp epn enn * μ / 4 * ((Z + N) ^ 2 - (N - Z) ^ 2) := by
+/-- **The well-mixed (mean-field) layout carries exactly one symmetry term, ring form.** -/
+theorem bondSum_wellMixed_ring (h2 : IsUnit (2 : R)) (epp epn enn k μ Z N : R) :
+    bondSum epp epn enn ((k * Z - μ * Z * N) * Ring.inverse 2) (μ * Z * N)
+        ((k * N - μ * Z * N) * Ring.inverse 2)
+      = k * Ring.inverse 2 * (epp * Z + enn * N)
+        + energySlope epp epn enn * μ * Ring.inverse 4 * ((Z + N) ^ 2 - (N - Z) ^ 2) := by
   unfold bondSum energySlope
-  ring
+  have e2 := two_mul_inv_two h2
+  have e4 := four_mul_inv_four h2
+  generalize Ring.inverse (2 : R) = t at e2 ⊢
+  generalize Ring.inverse (4 : R) = f at e4 ⊢
+  · linear_combination (-(epn - t * (epp + enn)) * μ * Z * N) * e4
 
-/-- The coefficient of `-(N-Z)²` in the well-mixed law: `a_A`-like, positive
-means the SEMF sign. -/
-def symmetryCoeff (epp epn enn μ : K) : K :=
-  energySlope epp epn enn * μ / 4
-
-theorem bondSum_wellMixed_symmetry (epp epn enn k μ Z N : K) :
-    bondSum epp epn enn ((k * Z - μ * Z * N) / 2) (μ * Z * N) ((k * N - μ * Z * N) / 2)
-      = k / 2 * (epp * Z + enn * N) + symmetryCoeff epp epn enn μ * (Z + N) ^ 2
+theorem bondSum_wellMixed_symmetry_ring (h2 : IsUnit (2 : R)) (epp epn enn k μ Z N : R) :
+    bondSum epp epn enn ((k * Z - μ * Z * N) * Ring.inverse 2) (μ * Z * N)
+        ((k * N - μ * Z * N) * Ring.inverse 2)
+      = k * Ring.inverse 2 * (epp * Z + enn * N) + symmetryCoeff epp epn enn μ * (Z + N) ^ 2
         - symmetryCoeff epp epn enn μ * (N - Z) ^ 2 := by
-  rw [bondSum_wellMixed]
+  rw [bondSum_wellMixed_ring h2]
   unfold symmetryCoeff
   ring
 
-end Field
+end RingLayouts
 
-/-! ## Signs and bounds (ordered field) -/
+/-! ## Signs and bounds (ordered commutative rings) -/
 
-section OrderedField
+section OrderedRing
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **The SEMF sign is `δ > 0`.** The symmetry coefficient is positive — the
-law binds symmetric nuclei more — exactly when the p–n energy exceeds the
-arithmetic mean of the like-species energies. With `e = -ln b` that is
-`b_pn < √(b_pp b_nn)`: `SymmetrySignAmGm.delta_nonpos_iff`, with the power
-attached. -/
-theorem symmetryCoeff_pos_iff {epp epn enn μ : K} (hμ : 0 < μ) :
-    0 < symmetryCoeff epp epn enn μ ↔ (epp + enn) / 2 < epn := by
+private theorem inv_pos_of_unit {x : R} (hx : 0 < x) (hu : IsUnit x) : 0 < Ring.inverse x := by
+  have e : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hu
+  exact (pos_iff_pos_of_mul_pos (e ▸ one_pos : 0 < x * Ring.inverse x)).mp hx
+
+/-- **The SEMF sign is `δ > 0`, ring form.** -/
+theorem symmetryCoeff_pos_iff_ring (h2 : IsUnit (2 : R)) {epp epn enn μ : R} (hμ : 0 < μ) :
+    0 < symmetryCoeff epp epn enn μ ↔ (epp + enn) * Ring.inverse 2 < epn := by
+  have h4 : IsUnit (4 : R) := by simpa [show (2 : R) ^ 2 = 4 by norm_num] using h2.pow 2
+  have hf := inv_pos_of_unit (by norm_num : (0 : R) < 4) h4
   unfold symmetryCoeff energySlope
+  generalize (epp + enn) * Ring.inverse 2 = m
+  generalize Ring.inverse (4 : R) = f at hf ⊢
   constructor
   · intro h
     by_contra hc
     push_neg at hc
-    have : (epn - (epp + enn) / 2) * μ / 4 ≤ 0 := by
-      have h1 : epn - (epp + enn) / 2 ≤ 0 := by linarith
-      have h2 : (epn - (epp + enn) / 2) * μ ≤ 0 :=
-        mul_nonpos_of_nonpos_of_nonneg h1 hμ.le
-      linarith
+    have : (epn - m) * μ * f ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg (by linarith) hμ.le) hf.le
     linarith
   · intro h
-    have h1 : 0 < epn - (epp + enn) / 2 := by linarith
-    have : 0 < (epn - (epp + enn) / 2) * μ := mul_pos h1 hμ
-    linarith
+    exact mul_pos (mul_pos (by linarith) hμ) hf
 
 /-- **The cut is bounded by the smaller colour class times the degree bound.**
 From the degree-sum identities with non-negative like-species counts and a
 degree bound `d`, `n_pn ≤ d·Z` and `n_pn ≤ d·N`. So on any bounded-degree
 graph the layout-dependent part `δ·n_pn` is at most `|δ|·d·min(Z, N)` — a
 chain (`d = 2`) can move the law by at most `2|δ|·min(Z,N)`, which is linear
-in `|N-Z|` at fixed `A`, never quadratic. -/
-theorem cut_le_degree_bound {npp npn nnn dP dN d Z N : K}
+in `|N-Z|` at fixed `A`, never quadratic. (No division: any ordered ring.) -/
+theorem cut_le_degree_bound {npp npn nnn dP dN d Z N : R}
     (hP : 2 * npp + npn = dP) (hN : 2 * nnn + npn = dN)
     (hpp : 0 ≤ npp) (hnn : 0 ≤ nnn)
     (hdP : dP ≤ d * Z) (hdN : dN ≤ d * N) :
@@ -268,8 +272,8 @@ theorem cut_le_degree_bound {npp npn nnn dP dN d Z N : K}
 
 /-- **A bond sum is non-negative at every composition.** Non-negative energies
 against non-negative counts. Pure neutron matter (`Z = 0`, `n_pp = n_pn = 0`)
-is a composition like any other, so the law binds it. -/
-theorem bondSum_nonneg {epp epn enn npp npn nnn : K}
+is a composition like any other, so the law binds it. (No division: any ordered ring.) -/
+theorem bondSum_nonneg {epp epn enn npp npn nnn : R}
     (hepp : 0 ≤ epp) (hepn : 0 ≤ epn) (henn : 0 ≤ enn)
     (hpp : 0 ≤ npp) (hpn : 0 ≤ npn) (hnn : 0 ≤ nnn) :
     0 ≤ bondSum epp epn enn npp npn nnn := by
@@ -279,17 +283,156 @@ theorem bondSum_nonneg {epp epn enn npp npn nnn : K}
   have := mul_nonneg henn hnn
   linarith
 
+/-- **The SEMF with `a_A > a_V` unbinds neutron matter, ring form** (`A` a positive unit). -/
+theorem semf_neutronMatter_neg_ring {aV aA A : R} (hA : 0 < A) (hAu : IsUnit A)
+    (h : aV < aA) :
+    aV * A - aA * (A * A * Ring.inverse A) < 0 := by
+  rw [Ring.mul_inverse_cancel_right _ _ hAu]
+  nlinarith
+
+/-- **No pair-additive bond count with non-negative energies agrees with the
+SEMF at pure neutron matter, ring form.** -/
+theorem bondSum_ne_semf_neutronMatter_ring {epp epn enn npp npn nnn E0 aV aA A : R}
+    (hepp : 0 ≤ epp) (hepn : 0 ≤ epn) (henn : 0 ≤ enn)
+    (hpp : 0 ≤ npp) (hpn : 0 ≤ npn) (hnn : 0 ≤ nnn)
+    (hE0 : 0 ≤ E0) (hA : 0 < A) (hAu : IsUnit A) (h : aV < aA) :
+    E0 * bondSum epp epn enn npp npn nnn ≠ aV * A - aA * (A * A * Ring.inverse A) := by
+  intro heq
+  have hl : 0 ≤ E0 * bondSum epp epn enn npp npn nnn :=
+    mul_nonneg hE0 (bondSum_nonneg hepp hepn henn hpp hpn hnn)
+  have hr := semf_neutronMatter_neg_ring hA hAu h
+  linarith
+
+/-- **The miss against the crossing is first order in `ℏ_q`, ring form.** -/
+theorem weight_miss_ge_half_hbar_ring {q : R} (hq : 1 ≤ q) (h2q : IsUnit (2 * q))
+    (h2D : IsUnit (2 * (q ^ 2 + 1))) :
+    (q - 1) * Ring.inverse (2 * q) ≤ (q ^ 2 - 1) * Ring.inverse (2 * (q ^ 2 + 1)) := by
+  have hq0 : 0 < q := by linarith
+  have hA := inv_pos_of_unit (by positivity : (0 : R) < 2 * q) h2q
+  have hB := inv_pos_of_unit (by positivity : (0 : R) < 2 * (q ^ 2 + 1)) h2D
+  have eA : 2 * q * Ring.inverse (2 * q) = 1 := Ring.mul_inverse_cancel _ h2q
+  have eB : 2 * (q ^ 2 + 1) * Ring.inverse (2 * (q ^ 2 + 1)) = 1 := Ring.mul_inverse_cancel _ h2D
+  generalize Ring.inverse (2 * q) = a at hA eA ⊢
+  generalize Ring.inverse (2 * (q ^ 2 + 1)) = b at hB eB ⊢
+  -- `(q²-1)·b - (q-1)·a = 2(q-1)²·a·b` using `2qa = 1` and `2(q²+1)b = 1`
+  have key : (q ^ 2 - 1) * b - (q - 1) * a = 2 * (q - 1) ^ 2 * a * b := by
+    linear_combination (-(q ^ 2 - 1) * b) * eA + ((q - 1) * a) * eB
+  nlinarith [mul_nonneg (mul_nonneg (sq_nonneg (q - 1)) hA.le) hB.le]
+
+/-- **The flavour tilt pushes the weight the wrong way, ring form.** -/
+theorem flavour_tilt_wrong_direction_ring (h2 : IsUnit (2 : R)) {q d : R} (hq : 1 < q)
+    (hd : 0 < d) (h1 : IsUnit (q ^ 2 + 1)) :
+    Ring.inverse (q ^ 2 + 1) < Ring.inverse 2 ∧
+      Ring.inverse 2 < Ring.inverse 2 + d * Ring.inverse 4 := by
+  have h4 : IsUnit (4 : R) := by simpa [show (2 : R) ^ 2 = 4 by norm_num] using h2.pow 2
+  have hf := inv_pos_of_unit (by norm_num : (0 : R) < 4) h4
+  refine ⟨?_, by nlinarith [mul_pos hd hf]⟩
+  have hq2 : (1 : R) < q ^ 2 := by nlinarith
+  have hpos : (0 : R) < q ^ 2 + 1 := by linarith
+  have hD := inv_pos_of_unit hpos h1
+  have eD : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ h1
+  have e2 : 2 * Ring.inverse (2 : R) = 1 := Ring.mul_inverse_cancel _ h2
+  generalize Ring.inverse (q ^ 2 + 1) = D at eD hD ⊢
+  generalize Ring.inverse (2 : R) = t at e2 ⊢
+  nlinarith [mul_lt_mul_of_pos_right hq2 hD]
+
+end OrderedRing
+
+/-! ## Field forms (corollaries of the ring forms)
+
+Over a field `Ring.inverse = (·)⁻¹`; with `CharZero` (or an order) `2` is a unit, and every
+denominator below is a unit, so the ring forms give back the original statements. -/
+
+section FieldForm
+
+variable {K : Type*} [Field K]
+
+/-- Over a field the p–n slope is `e_pn - (e_pp + e_nn)/2`. -/
+theorem energySlope_eq_div (epp epn enn : K) :
+    energySlope epp epn enn = epn - (epp + enn) / 2 := by
+  rw [energySlope, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- Over a field the symmetry coefficient is `δ μ / 4`. -/
+theorem symmetryCoeff_eq_div (epp epn enn μ : K) :
+    symmetryCoeff epp epn enn μ = energySlope epp epn enn * μ / 4 := by
+  rw [symmetryCoeff, Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **The cut identity.** The bond sum is the like-species degree sum, halved,
+plus the p–n cut times the slope `δ`. The whole layout dependence is `δ · n_pn`. -/
+theorem bondSum_eq_cut [CharZero K] (epp epn enn npp npn nnn dP dN : K)
+    (hP : 2 * npp + npn = dP) (hN : 2 * nnn + npn = dN) :
+    bondSum epp epn enn npp npn nnn
+      = (epp * dP + enn * dN) / 2 + energySlope epp epn enn * npn := by
+  rw [bondSum_eq_cut_ring (two_ne_zero : (2 : K) ≠ 0).isUnit _ _ _ _ _ _ _ _ hP hN,
+    Ring.inverse_eq_inv', div_eq_mul_inv]
+
+/-- **The canonical `A-1` chain, as an instance.** Segregated `p…p n…n` with
+`Z-1` p–p edges, one p–n edge and `N-1` n–n edges is the corpus's law
+`(Z-1)e_pp + e_pn + (N-1)e_nn`; its endpoint degrees are `2Z-1` and `2N-1`
+and its cut is `1`. -/
+theorem bondSum_chain [CharZero K] (epp epn enn Z N : K) :
+    bondSum epp epn enn (Z - 1) 1 (N - 1)
+      = (epp * (2 * Z - 1) + enn * (2 * N - 1)) / 2 + energySlope epp epn enn * 1 := by
+  rw [bondSum_chain_ring (two_ne_zero : (2 : K) ≠ 0).isUnit, Ring.inverse_eq_inv',
+    div_eq_mul_inv]
+
+/-- **A constant cut carries no symmetry term.** On a `k`-regular graph whose
+p–n cut is a constant `c` (every segregated layout; the chain has `c = 1`),
+the difference of the bond sums at two compositions is *linear* in the
+composition difference, with only the like-species energies — for every
+`e_pp, e_pn, e_nn`. There is no `(N-Z)²` to have a sign. -/
+theorem bondSum_segregated_sub [CharZero K] (epp epn enn k c Z N Z' N' : K) :
+    bondSum epp epn enn ((k * Z - c) / 2) c ((k * N - c) / 2)
+      - bondSum epp epn enn ((k * Z' - c) / 2) c ((k * N' - c) / 2)
+      = k / 2 * (epp * (Z - Z') + enn * (N - N')) := by
+  have := bondSum_segregated_sub_ring epp epn enn k c Z N Z' N'
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
+
+/-- **The well-mixed (mean-field) layout carries exactly one symmetry term.**
+With cut `n_pn = μ·Z·N` on a `k`-regular graph, the bond sum is the like-species
+line plus `δμ/4` times `(A² - (N-Z)²)`: the mixing contribution to the volume
+term and the symmetry term have the *same* coefficient, opposite signs.
+
+This is the only place the mean-field model enters. It is a model, not a
+theorem about the braid: it is what "well-mixed" means. -/
+theorem bondSum_wellMixed [CharZero K] (epp epn enn k μ Z N : K) :
+    bondSum epp epn enn ((k * Z - μ * Z * N) / 2) (μ * Z * N) ((k * N - μ * Z * N) / 2)
+      = k / 2 * (epp * Z + enn * N)
+        + energySlope epp epn enn * μ / 4 * ((Z + N) ^ 2 - (N - Z) ^ 2) := by
+  have := bondSum_wellMixed_ring (two_ne_zero : (2 : K) ≠ 0).isUnit epp epn enn k μ Z N
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
+
+theorem bondSum_wellMixed_symmetry [CharZero K] (epp epn enn k μ Z N : K) :
+    bondSum epp epn enn ((k * Z - μ * Z * N) / 2) (μ * Z * N) ((k * N - μ * Z * N) / 2)
+      = k / 2 * (epp * Z + enn * N) + symmetryCoeff epp epn enn μ * (Z + N) ^ 2
+        - symmetryCoeff epp epn enn μ * (N - Z) ^ 2 := by
+  have := bondSum_wellMixed_symmetry_ring (two_ne_zero : (2 : K) ≠ 0).isUnit epp epn enn k μ Z N
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
+
+/-- **The SEMF sign is `δ > 0`.** The symmetry coefficient is positive — the
+law binds symmetric nuclei more — exactly when the p–n energy exceeds the
+arithmetic mean of the like-species energies. With `e = -ln b` that is
+`b_pn < √(b_pp b_nn)`: `SymmetrySignAmGm.delta_nonpos_iff`, with the power
+attached. -/
+theorem symmetryCoeff_pos_iff [LinearOrder K] [IsStrictOrderedRing K] {epp epn enn μ : K}
+    (hμ : 0 < μ) :
+    0 < symmetryCoeff epp epn enn μ ↔ (epp + enn) / 2 < epn := by
+  rw [symmetryCoeff_pos_iff_ring (two_ne_zero : (2 : K) ≠ 0).isUnit hμ, Ring.inverse_eq_inv',
+    div_eq_mul_inv]
+
 /-- **The SEMF with `a_A > a_V` unbinds neutron matter.** At `Z = 0` the
 asymmetry `(N-Z)²/A` equals `A`, so the volume and symmetry terms combine to
 `(a_V - a_A)·A < 0`. The surface and pairing terms only lower it further.
 `a_A > a_V` is what AME2020 measures (`≈ 23` against `≈ 16` MeV); it enters
 here as a hypothesis, never as a fit. -/
-theorem semf_neutronMatter_neg {aV aA A : K} (hA : 0 < A) (h : aV < aA) :
+theorem semf_neutronMatter_neg [LinearOrder K] [IsStrictOrderedRing K] {aV aA A : K}
+    (hA : 0 < A) (h : aV < aA) :
     aV * A - aA * (A * A / A) < 0 := by
-  have hA0 : A ≠ 0 := ne_of_gt hA
-  have : A * A / A = A := by field_simp
-  rw [this]
-  nlinarith
+  have := semf_neutronMatter_neg_ring hA (ne_of_gt hA).isUnit h
+  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at this
 
 /-- **No pair-additive bond count with non-negative energies agrees with the
 SEMF at pure neutron matter** — on any graph, with any interface, at any
@@ -297,16 +440,15 @@ scale `E₀ > 0`. The left side is `≥ 0` and the right side is `< 0`. This is 
 layout-free form of "the bond count cannot supply the symmetry energy": the
 magnitude the data demands is the magnitude that makes neutron matter unbound,
 and positive bond energies cannot unbind anything. -/
-theorem bondSum_ne_semf_neutronMatter {epp epn enn npp npn nnn E0 aV aA A : K}
+theorem bondSum_ne_semf_neutronMatter [LinearOrder K] [IsStrictOrderedRing K]
+    {epp epn enn npp npn nnn E0 aV aA A : K}
     (hepp : 0 ≤ epp) (hepn : 0 ≤ epn) (henn : 0 ≤ enn)
     (hpp : 0 ≤ npp) (hpn : 0 ≤ npn) (hnn : 0 ≤ nnn)
     (hE0 : 0 ≤ E0) (hA : 0 < A) (h : aV < aA) :
     E0 * bondSum epp epn enn npp npn nnn ≠ aV * A - aA * (A * A / A) := by
-  intro heq
-  have hl : 0 ≤ E0 * bondSum epp epn enn npp npn nnn :=
-    mul_nonneg hE0 (bondSum_nonneg hepp hepn henn hpp hpn hnn)
-  have hr := semf_neutronMatter_neg hA h
-  linarith
+  have := bondSum_ne_semf_neutronMatter_ring hepp hepn henn hpp hpn hnn hE0 hA
+    (ne_of_gt hA).isUnit h
+  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at this
 
 /-! ### The interface weight: first-order miss, and the flavour tilt's sign -/
 
@@ -315,12 +457,13 @@ theorem bondSum_ne_semf_neutronMatter {epp epn enn npp npn nnn E0 aV aA A : K}
 satisfies `(q²-1)/(2(q²+1)) ≥ ℏ_q/2` for every `q ≥ 1` — the difference is
 `(q-1)²/(2q(q²+1)) ≥ 0`. So a correction of order `ℏ_q²` cannot close it unless
 its coefficient is at least `1/(2ℏ_q)`, which at `q₀` is about `5`. -/
-theorem weight_miss_ge_half_hbar {q : K} (hq : 1 ≤ q) :
+theorem weight_miss_ge_half_hbar [LinearOrder K] [IsStrictOrderedRing K] {q : K} (hq : 1 ≤ q) :
     (q - 1) / (2 * q) ≤ (q ^ 2 - 1) / (2 * (q ^ 2 + 1)) := by
   have hq0 : 0 < q := by linarith
-  have h1 : 0 < q ^ 2 + 1 := by positivity
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith [sq_nonneg (q - 1), hq0, h1, mul_pos hq0 h1]
+  have := weight_miss_ge_half_hbar_ring hq (by positivity : (2 * q : K) ≠ 0).isUnit
+    (by positivity : (2 * (q ^ 2 + 1) : K) ≠ 0).isUnit
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv] using this
 
 /-- **The flavour tilt pushes the weight the wrong way.** The one derived
 sub-leading ingredient in `w = 1/2 + δ_f/4` is the p–n flavour split
@@ -328,15 +471,14 @@ sub-leading ingredient in `w = 1/2 + δ_f/4` is the p–n flavour split
 `δ_f > 0`. It moves `w` *up*, while the crossing `1/(q²+1)` sits *below* `1/2`
 (`SymmetrySignAmGm.crossing_lt_half`). So the miss is larger with the derived
 correction than without it. -/
-theorem flavour_tilt_wrong_direction {q d : K} (hq : 1 < q) (hd : 0 < d) :
+theorem flavour_tilt_wrong_direction [LinearOrder K] [IsStrictOrderedRing K] {q d : K}
+    (hq : 1 < q) (hd : 0 < d) :
     1 / (q ^ 2 + 1) < 1 / 2 ∧ 1 / 2 < 1 / 2 + d / 4 := by
-  constructor
-  · have hq2 : (1 : K) < q ^ 2 := by nlinarith
-    have hpos : (0 : K) < q ^ 2 + 1 := by linarith
-    rw [div_lt_div_iff₀ hpos (by norm_num : (0 : K) < 2)]
-    linarith
-  · linarith
+  have := flavour_tilt_wrong_direction_ring (two_ne_zero : (2 : K) ≠ 0).isUnit hq hd
+    (by positivity : (q ^ 2 + 1 : K) ≠ 0).isUnit
+  simp only [Ring.inverse_eq_inv'] at this
+  simpa only [div_eq_mul_inv, one_mul] using this
 
-end OrderedField
+end FieldForm
 
 end QOU.Hecke.BondCutSymmetry

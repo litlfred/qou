@@ -15,7 +15,8 @@ CODATA constants, the CODATA-pinned rows, the topological mass of simple knots, 
 real-power facts about `q^{1/2}` and the false proton/neutron/deuteron Skein
 instantiation. Same namespace and names as before.
 
-Archimedean step: T3 row3_deuteron_formula
+Archimedean step: none (rows 3 and 4 and the mass sum rule are algebra; they are in
+`QOU.MassTheory.HadronicMass`, over any commutative ring).
 
 The other archimedean statements of this file are one per module in the `HadronicMassData/` chain; import `QOU.Transcendental.MassTheory.HadronicMassData.SkeinPndIdentityFalse` for all of them.
 -/
@@ -175,32 +176,6 @@ noncomputable def neutron_quarks (q : ℝ) : QuarkFlavorFactor where
     Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 2. -/
 noncomputable def neutron_topological : ℝ :=
   (neutron_quarks QOU.HeckeAlgebra.QSubstrate.q_0).value
-
-/-! ### Row 3: Deuteron (m_D) — 𝓜(L₆) − Binding -/
-
-/-- **Row 3 — Deuteron**: The deuteron mass is the sum of proton and
-    neutron masses minus the binding energy contributed by the
-    Δ Skein polynomial.
-
-    `m_D = m_p + m_n − ΔE_bind`
-    `m_D = 938.27208943 + 939.56542194 − 2.224 = 1875.61351137 MeV`
-    NIST CODATA 2022: 1875.61294500(58) MeV → residual 0.567 keV.
-
-    The `L₆` topology represents the proton-neutron bound state.
-
-    Honesty note (2026-06-17): the binding term `binding_energy_QOU`
-    here is the *experimental* mass deficit rounded to 4 sig figs (see
-    its docstring), so the former CODATA comparison of this row was a
-    mass-deficit consistency identity `m_p + m_n − B_exp ≈ m_D`, **not**
-    an independent topological prediction of the deuteron mass.
-
-    Ref: Manuscript Table "Terminal Resolution of Hadronic Mass", Row 3. -/
-noncomputable def deuteron_topological : ℝ :=
-  proton_topological + neutron_topological - binding_energy_QOU
-
-theorem row3_deuteron_formula :
-    deuteron_topological = proton_mass_MeV + neutron_mass_MeV - binding_energy_QOU := by
-  rfl
 
 /-! ## Section 7: Connection to Substrate Parameter
 

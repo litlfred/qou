@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/hurwitz-bound-combinatorial-surface",
+    "path": "folio/quantum-observable-universe/brings-surface/hurwitz-bound-combinatorial-surface"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c7ab78b6cb6",
+          "ts": "21bc59badb1f",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Statement matches hurwitz_bound_statement (OrientableCombinatorialSurface, equivariant sigma/alpha, dart-free G, genus>=2, (ii) via stabilisers of barycentric vertices). Proof follows exists_branchedRH_of_orientable_surface -> non_triangle_card_le_12 -> triangle_branchedRH_defect_eq -> parts (iii)/(v). Citations hurwitz1892, farkas-kra1992 §V.1 correct."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "2c7ab78b6cb6",
+          "ts": "21bc59badb1f",
+          "lean": "4fabd647ce4d",
+          "lean_statement": "807862cb3b58"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "297700befb75d1ef116b55f59af945ea957b5483",
+        "evidence": "Checked Step 2a bounds (h>=2: N<=g-1; h=1: 4(g-1); h=0 k<=2 impossible; k=4: 13N/6 gives 12(g-1), all-2 gives g=1; k>=5: 4(g-1)) and Step 2b identity N*delta=2pqr(g-1); 84 and 40 bounds follow."
+      }
+    ]
+  }
+}

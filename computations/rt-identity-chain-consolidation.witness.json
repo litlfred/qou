@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:15:10.332413+00:00",
-  "commitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "computedAt": "2026-12-25T13:22:17.475380+00:00",
+  "commitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "assertions": [
     {
       "name": "n=1 identity 2/(3pi) = b_1/Area (b_1=8, Area=12pi) [PROVEN #2114]",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 230,
   "computation": "rt-identity-chain-consolidation",
   "scriptFile": "rt_identity_chain_consolidation.py",
-  "scriptHash": "94f106f06ca1",
-  "scriptCommitSha": "549a905e67b03352e855c53359d5df35427fb12d",
+  "scriptHash": "1188efbf3e21",
+  "scriptCommitSha": "886de4361a31702452dcf28786c02bfb77dfb20e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,0 +1,150 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/s5-no-euclidean-generating-vector",
+    "path": "folio/quantum-observable-universe/brings-surface/s5-no-euclidean-generating-vector"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9e4e00e60ff6",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Lemma text (4 kinds, bounded orders, generate S5) matches EuclideanGeneratingVector / no_euclidean_generating_vector; proof route matches sq_comm_of_2222, not_generate_244/236, parity for 333.",
+        "notes": "Remark overclaims: 'A group acts on a torus with sphere quotient of one of these signatures exactly when it has a generating vector of that kind' is false for the bounded-order kinds as defined (e.g. Z/2 with x1=x2=x, x3=x4=1 is a kind-1 vector but acts on the sphere with signature (0;2,2)). Only the forward direction holds and only it is used. Fix: 'If a finite group acts on a torus with sphere quotient, it has a generating vector of one of these four kinds [@farkas-kra1992, §V.1] (with exact orders, hence of the bounded kind)...'"
+      },
+      {
+        "field_hash": {
+          "md": "18257d9282bf",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Four kinds match EuclideanGeneratingVector exactly (incl. z^3=1, x4^2=1); proof follows not_generate_* route. Context overclaims.",
+        "notes": "(1) Context: 'The lemma therefore says that S5 acts on no torus with spherical quotient.' The lemma says no such thing on its own; the torus consequence needs the cited monodromy/Riemann-existence step (kept as hypothesis hMono in s5_least_genus_four_of_monodromy) and is false for non-faithful actions (S5 -> Z/2 acting by the hyperelliptic involution has quotient (0;2,2,2,2)). Fix: 'Combined with this, the lemma shows that S5 acts faithfully by conformal automorphisms on no torus with sphere quotient.' (2) Minor route drift: (3,3,3) narrative uses cycle type ('a 3-cycle or the identity, hence even'); Lean (sign_eq_one_of_pow_three) uses sign(x)^3=1 with sign = ±1. Fix: 'Its sign s satisfies s^3 = 1 and s = ±1, so s = 1.'"
+      },
+      {
+        "field_hash": {
+          "md": "c1ec82dd798e",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Four kinds match EuclideanGeneratingVector clause by clause (bounded orders, product one, closure = top); proof follows not_generate_2222/333/244/236 via sq_mem_E, conj_mem, normal_of_gens, pow_mem_of_normal",
+        "notes": "Minor: context sentence 'If a finite group acts on a torus' could say 'acts faithfully by conformal automorphisms' as the next sentence does."
+      },
+      {
+        "field_hash": {
+          "md": "227d04666d1e",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Four kinds match EuclideanGeneratingVector (bounded orders, closure = top); narrative follows sq_mem_E/E_comm/conj_mem, pow_mem_of_normal with N<=M for (2,4,4),(2,3,6), parity for (3,3,3). Context paragraph marks the Farkas-Kra monodromy step as outside the lemma.",
+        "notes": "none"
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9e4e00e60ff6",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked all identities: x2x3*x1x2=x1x3, x1(x2x3)x1=x1x2(x1x3)^-1, x1x4=x1(x2x3)^-1x1, x y^2 z^2 z^-1xz=1, yxy^-1=x z^2 y^2 (uses y^4=z^4=1), x z^3 a b=1, conj by y cycles x->b->a->x; cycles (012),(123) and 5-cycles (01234),(02134) match the Lean swaps and do not commute.",
+        "notes": "Opening sentence is false: 'The idea is that each Euclidean group is nearly abelian: it has a subgroup of the first kind, of small index' fails for (3,3,3): that group has no involutions, so no non-trivial subgroup of the first kind; the proof itself (rightly) uses parity there. Fix: 'For the signatures (2,2,2,2), (2,4,4) and (2,3,6) the group has a subgroup of the first kind of index at most 3 ...; the signature (3,3,3) falls to parity.' All other steps are correct."
+      },
+      {
+        "field_hash": {
+          "md": "18257d9282bf",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "All algebra checked by hand (gens_comm, conj_mem, coset closure, x y^2 z^2 z^-1xz = 1, x z^3 a b = 1, cycle checks for (012),(123),(01234),(02134)): correct. Two unjustified steps in kind 3.",
+        "notes": "(1) 'N <= M because yxy^{-1} = x z^2 y^2.' Identity asserted without derivation and silently needs y^4 = z^4 = 1. Fix: 'Since z^3 = z^{-1} = xy and y^3 = y^{-1}, x = z^3 y^3, so yxy^{-1} = y z^3 y^2 = (yz) z^2 y^2 = x z^2 y^2, using yz = x.' (2) 'Conjugation by y and by y^{-1} permutes these generators up to elements of N, so N is normal.' Imprecise (y(yxy^{-1})y^{-1} = y^2 x y^{-2} is not a generator) and omits conjugation by x. Fix: 'Conjugation by y sends x, y^2, yxy^{-1} to yxy^{-1}, y^2, y^2 x y^{-2}; conjugation by y^{-1} sends them to y^2(yxy^{-1})y^{-2} (as y^{-1} = y^3), y^2, x; all lie in N, and x is in N, so N is normal in <x, y> = S5.'"
+      },
+      {
+        "field_hash": {
+          "md": "c1ec82dd798e",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked: E abelian (x2x3*x1x2 = x1x3 via (x1x2x3)^2=1), x1-conjugation, coset closure, g^2 in E; (2,4,4) product x y^2 z^2 z^-1xz = 1 and yxy^-1 = x z^2 y^2; (2,3,6) product x z^3 a b = 1 and 3-cycle conjugation; witnesses (012),(123) and 5-cycles (01234),(02134) checked by hand against the Lean swap products"
+      },
+      {
+        "field_hash": {
+          "md": "227d04666d1e",
+          "ts": "51127cacb185",
+          "lean": "305eca85556e",
+          "lean_statement": "12a221ea4426"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
+        "evidence": "Checked by hand: x2x3*x1x2 = x1x3; the conjugation formulas; the x1E coset closure; x y^2 z^2 z^-1xz = 1; yxy^-1 = x z^2 y^2; x z^3 a b = 1 via z^5 = xy; x->b->a->x cycling. Witnesses (012),(123) and (01234),(02134) do not commute (computed).",
+        "notes": "none"
+      }
+    ]
+  }
+}

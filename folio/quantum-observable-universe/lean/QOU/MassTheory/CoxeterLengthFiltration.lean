@@ -121,57 +121,79 @@ theorem single_mem_lengthStratum (w : W) (r : R) :
 
 section RankOne
 
-variable {K : Type*} [Field K]
+/-! Ring-first, with no fraction: the idempotents `(1 ± s)/2` are named by their defining equation
+`2 • e = 1 ± s` (`IsReflIdem`), and `2` is asked only to be a non-zero-divisor of `R`. Over a field with `2 ≠ 0`
+the element `2⁻¹ • (1 ± s)` satisfies the equation, so these statements contain the field ones. -/
 
-/-- The two idempotents `(1 ± s)/2` of a simple reflection `s`. -/
-noncomputable def reflIdem (s : W) (ε : K) : MonoidAlgebra K W :=
-  (2 : K)⁻¹ • (1 + single s ε)
+/-- `e` is the idempotent `(1 + ε s)/2`, stated without dividing: `2 • e = 1 + ε s`. -/
+def IsReflIdem (s : W) (ε : R) (e : MonoidAlgebra R W) : Prop :=
+  (2 : R) • e = 1 + single s ε
 
-/-- `(1 ± s)/2` is idempotent when `s² = 1`, `ε² = 1` and `2 ≠ 0`. -/
-theorem reflIdem_mul_self (s : W) (hs : s * s = 1) (ε : K) (hε : ε * ε = 1)
-    (h2 : (2 : K) ≠ 0) : reflIdem s ε * reflIdem s ε = reflIdem s ε := by
-  have hx : (single s ε : MonoidAlgebra K W) * single s ε = 1 := by
+/-- The unnormalised element `1 + ε s` squares to twice itself when `s² = 1` and `ε² = 1`. -/
+theorem one_add_single_mul_self (s : W) (hs : s * s = 1) (ε : R) (hε : ε * ε = 1) :
+    ((1 : MonoidAlgebra R W) + single s ε) * (1 + single s ε) = (2 : R) • (1 + single s ε) := by
+  have hx : (single s ε : MonoidAlgebra R W) * single s ε = 1 := by
     rw [MonoidAlgebra.single_mul_single, hs, hε, MonoidAlgebra.one_def]
-  have hsq : ((1 : MonoidAlgebra K W) + single s ε) * (1 + single s ε) =
-      (2 : K) • (1 + single s ε) := by
-    rw [add_mul, mul_add, mul_add, hx, two_smul]
-    simp only [one_mul, mul_one]
-    abel
-  rw [reflIdem, smul_mul_smul_comm, hsq, smul_smul, mul_assoc,
-    inv_mul_cancel₀ h2, mul_one]
+  rw [add_mul, mul_add, mul_add, hx, two_smul]
+  simp only [one_mul, mul_one]
+  abel
+
+omit [Group W] in
+/-- Multiplication by `2` is injective on `R[W]` when it is injective on `R`. -/
+theorem two_smul_injective [Monoid W] (h2 : IsSMulRegular R (2 : R)) {f g : MonoidAlgebra R W}
+    (h : (2 : R) • f = (2 : R) • g) : f = g := by
+  ext w
+  exact h2 (by simpa using congrArg (fun F : MonoidAlgebra R W => F w) h)
+
+/-- `(1 ± s)/2` is idempotent when `s² = 1`, `ε² = 1` and `2` is a non-zero-divisor. -/
+theorem reflIdem_mul_self (s : W) (hs : s * s = 1) (ε : R) (hε : ε * ε = 1)
+    (h2 : IsSMulRegular R (2 : R)) {e : MonoidAlgebra R W} (he : IsReflIdem s ε e) : e * e = e := by
+  apply two_smul_injective h2
+  apply two_smul_injective h2
+  have : ((2 : R) • e) * ((2 : R) • e) = (2 : R) • (2 : R) • (e * e) := by
+    rw [smul_mul_smul_comm, smul_smul]
+  rw [← this, he, one_add_single_mul_self s hs ε hε, ← he]
 
 /-- **Depth does not separate the two blocks in rank one.** For a simple
-reflection, both central idempotents `(1 + s)/2` and `(1 − s)/2` of `K[⟨s⟩]`
+reflection, both central idempotents `(1 + s)/2` and `(1 − s)/2` of `R[⟨s⟩]`
 have length-filtration depth exactly `1`: they lie in `F_1` and not in `F_0`.
 So "the depth of `e_λ`", read through the length filtration, is not an
 injective label of the blocks. -/
-theorem reflIdem_depth (i : B) (ε : K) (hε : ε ≠ 0) (h2 : (2 : K) ≠ 0) :
-    reflIdem (cs.simple i) ε ∈ lengthFiltration cs K 1 ∧
-      reflIdem (cs.simple i) ε ∉ lengthFiltration cs K 0 := by
+theorem reflIdem_depth (i : B) (ε : R) (hε : ε ≠ 0) (h2 : IsSMulRegular R (2 : R))
+    {e : MonoidAlgebra R W} (he : IsReflIdem (cs.simple i) ε e) :
+    e ∈ lengthFiltration cs R 1 ∧ e ∉ lengthFiltration cs R 0 := by
   have hs1 : cs.length (cs.simple i) = 1 := cs.length_simple i
   have hne : cs.simple i ≠ (1 : W) := fun h => by
     have := cs.length_simple i
     rw [h, cs.length_one] at this
     exact absurd this (by decide)
-  constructor
-  · apply Submodule.smul_mem
+  have hx : (1 : MonoidAlgebra R W) + single (cs.simple i) ε ∈ lengthFiltration cs R 1 := by
     apply Submodule.add_mem
     · exact lengthFiltration_mono (Nat.zero_le 1) one_mem_lengthFiltration_zero
     · have := single_mem_lengthFiltration (cs := cs) (cs.simple i) ε
       rwa [hs1] at this
+  have hsupp : ∀ w, e w ≠ 0 → ((2 : R) • e) w ≠ 0 := by
+    intro w hw h
+    apply hw
+    apply h2
+    simpa using h
+  constructor
+  · rw [mem_lengthFiltration] at hx ⊢
+    intro w hw
+    apply hx w
+    rw [← he, Finsupp.mem_support_iff]
+    exact hsupp w (Finsupp.mem_support_iff.mp hw)
   · intro h
     rw [mem_lengthFiltration] at h
-    have hcoef : (reflIdem (cs.simple i) ε : MonoidAlgebra K W) (cs.simple i) =
-        (2 : K)⁻¹ * ε := by
-      unfold reflIdem
-      rw [MonoidAlgebra.one_def]
-      change ((2 : K)⁻¹ • (Finsupp.single (1 : W) (1 : K) + Finsupp.single (cs.simple i) ε))
-        (cs.simple i) = (2 : K)⁻¹ * ε
-      rw [Finsupp.smul_apply, Finsupp.add_apply, Finsupp.single_eq_of_ne hne,
-        Finsupp.single_eq_same, zero_add, smul_eq_mul]
-    have hmem : cs.simple i ∈ (reflIdem (cs.simple i) ε).support := by
-      rw [Finsupp.mem_support_iff, hcoef]
-      exact mul_ne_zero (inv_ne_zero h2) hε
+    have hcoef : ((2 : R) • e) (cs.simple i) = ε := by
+      rw [he, MonoidAlgebra.one_def]
+      change (Finsupp.single (1 : W) (1 : R) + Finsupp.single (cs.simple i) ε) (cs.simple i) = ε
+      rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hne, Finsupp.single_eq_same, zero_add]
+    have hmem : cs.simple i ∈ e.support := by
+      rw [Finsupp.mem_support_iff]
+      intro h0
+      apply hε
+      rw [← hcoef, Finsupp.smul_apply, h0, smul_zero]
     have := h _ hmem
     omega
 

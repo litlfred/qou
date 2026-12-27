@@ -84,16 +84,7 @@ theorem tet_sum {x : Pt} (h : GA x) (t : Fin 8) :
   · exact h.tet6
   · exact h.tet7
 
-private theorem pos_on_segment {a u s : ℝ} (ha : 0 < a) (hb : 0 < a + u)
-    (hs : s ∈ Icc (0 : ℝ) 1) : 0 < a + s * u := by
-  obtain ⟨h0, h1⟩ := hs
-  rcases eq_or_lt_of_le h0 with h | h
-  · subst h; simpa using ha
-  · have e : a + s * u = (1 - s) * a + s * (a + u) := by ring
-    rw [e]
-    have := mul_nonneg (sub_nonneg.2 h1) ha.le
-    have := mul_pos h hb
-    linarith
+-- `pos_on_segment` (convexity over an ordered ring): `QOU.Core.L6a4SegmentLine.pos_on_segment`.
 
 theorem segment_subset {p x : Pt} (hp : Positive p) (hx : Positive x) (t : Fin 8) :
     Icc (0 : ℝ) 1 ⊆ tetLineDomain (π * p (3 * t.val)) (π * p (3 * t.val + 1))
@@ -105,7 +96,7 @@ theorem segment_subset {p x : Pt} (hp : Positive p) (hx : Positive x) (t : Fin 8
   have key : ∀ k, k < 3 → 0 < π * p (3 * t.val + k) + s * (π * (x (3 * t.val + k)
       - p (3 * t.val + k))) := by
     intro k hk
-    refine pos_on_segment (mul_pos pi_pos (hp _ (by omega))) ?_ hs
+    refine QOU.Core.L6a4SegmentLine.pos_on_segment (mul_pos pi_pos (hp _ (by omega))) ?_ hs.1 hs.2
     have : π * p (3 * t.val + k) + π * (x (3 * t.val + k) - p (3 * t.val + k))
         = π * x (3 * t.val + k) := by ring
     rw [this]; exact mul_pos pi_pos (hx _ (by omega))

@@ -649,7 +649,7 @@ def main() -> None:
     )
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'takes q_0 or q_0-derived inputs from upstream witnesses computed at the proton pin (it does not call q_at itself): chandrasekhar-limit-and-polytrope-stability-bridge, gr-precision-pulsar-and-n28-bounds-bridge, qou-substrate-astro-and-gr-continuum-bridge, quantum-metrology-and-alpha-recoil-bridge'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

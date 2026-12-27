@@ -461,7 +461,7 @@ def main() -> None:
     print(f"  Rydberg / Magnetons: E_h={fmt_arb(E_h_eV, 12)} eV, mu_B={fmt_arb(mu_B, 11)} J/T, mu_N={fmt_arb(mu_N, 11)} J/T")
 
     if not args.no_write_witness:
-        out_path = wb.save()
+        out_path = wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": 'reads q_0 through q_at() (qou_substrate / q_parameter), which is the proton pin: the stem is not under ideal_muon and QOU_Q0_ANCHOR is unset'})
         print(f"Wrote certified 85-dps witness: {out_path}")
     else:
         for a in wb.assertions:

@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and let the :refterm[aether parameter]{#aether-parameter} $q$ be a unit of $R$. The **:defterm[$q$-steps]{#q-step}** are the forward step, the backward step and the two-sided step
+Let $R$ be a commutative ring and let the :refterm[aether deformation parameter]{#aether-parameter} $q$ be a unit of $R$. The **:defterm[$q$-steps]{#q-step}** are the forward step, the backward step and the two-sided step
 
 $$
   \Delta_+ = q - 1, \qquad \Delta_- = 1 - q^{-1}, \qquad h = q - q^{-1}.

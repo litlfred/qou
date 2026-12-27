@@ -1,4 +1,4 @@
-At the :refterm[aether parameter]{#aether-parameter} $q_0$, the [universal beta decay matrix](#prop:beta-decay-transfer-matrix) has the entries
+At the :refterm[aether deformation parameter]{#aether-parameter} $q_0$, the [universal beta decay matrix](#prop:beta-decay-transfer-matrix) has the entries
 
 $$
   \Delta_\beta(q_0) = 

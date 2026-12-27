@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.MassTheory.BlochRigidity.Algebra
+import QOU.Core.BlochRigidityAlgebra
 
 
 /-!
@@ -177,5 +178,36 @@ theorem mixed_eq_mul_im {β : ℂ → ℝ}
   rw [← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj, ← mul_conj]
   simp only [map_mul, map_sub, map_one]
   linear_combination K
+
+
+/-- Antilinear part of a real-linear map `ℂ → ℂ`, evaluated through `c` and `I c`. -/
+theorem anti_eval (M : ℂ →ₗ[ℝ] ℂ) (c : ℂ) :
+    M c + I * M (I * c) = (M 1 + I * M I) * (starRingEnd ℂ) c := by
+  rw [rlinear_eq_add_conj M c, rlinear_eq_add_conj M (I * c)]
+  simp only [map_mul, conj_I]
+  have h3 : I ^ 3 = -I := by rw [pow_succ, I_sq]; ring
+  ring_nf
+  rw [h3]
+  ring_nf
+  rw [I_sq]
+  ring
+
+
+/-- The five arguments of the five-term relation stay in `{0,1}ᶜ`. -/
+theorem args_ne {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1)
+    (hxy : x ≠ y) :
+    y / x ≠ 0 ∧ y / x ≠ 1 ∧ y / x * ((1 - x) / (1 - y)) ≠ 0 ∧
+      y / x * ((1 - x) / (1 - y)) ≠ 1 ∧ (1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1 := by
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.args_ne
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1))) hx1 hy0 hxy
+
+
+/-- The middle argument in the form used below. -/
+theorem flip_eq {x y : ℂ} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hy1 : y ≠ 1) :
+    (1 - x⁻¹) / (1 - y⁻¹) = y / x * ((1 - x) / (1 - y)) := by
+  have h1y' : 1 - y⁻¹ ≠ 0 := sub_ne_zero.2 (fun h => hy1 (inv_eq_one.1 h.symm))
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.flip_eq
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ hy0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1)))
+    (inv_mul_cancel₀ h1y')
 
 end QOU.Archimedean.BlochRigidity

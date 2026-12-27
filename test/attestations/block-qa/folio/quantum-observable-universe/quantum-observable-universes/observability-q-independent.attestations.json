@@ -57,6 +57,25 @@
         "severity": "major",
         "evidence": "observability_q_independent.lean: ObservabilityData has 'hom_rank : ℕ' and field 'observable : hom_rank = 0'; homRankAt ignores q by definition ('obs.hom_rank'); theorem is '⟨rfl, obs.observable⟩'. No category C, no Ad(A), no differential d_q is modelled (C : Type* unused). q-independence is definitional laundering and observability is projected from a structure field. Narrative proof (Hom computed in fixed C, d_q not entering) is explanatory but the Lean does not capture it.",
         "notes": "Model C as a Mathlib category with a q-indexed differential datum that does not alter Hom, and prove Hom(1,Ad A) independent of the section; else state in the .md that the Lean records only the bookkeeping."
+      },
+      {
+        "field_hash": {
+          "md": "94a4fb8a3afe",
+          "ts": "a37af6e7f09d",
+          "lean": "352568c6f1fc",
+          "lean_statement": "26cb728524ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4abe89281567c5ad5444293a0eae05d62e45971",
+        "evidence": "In the stated scope (fixed C, section contributes only d_q), LayerHom L X Y := X ⟶ Y makes Hom_{C_q}(1,Ad A) literally Hom_C(1,Ad A); layerHom_eq gives the displayed equality and observable_section_independent gives the observability iff for any two sections (q=1 included via arbitrary index S). Ad(A) is an arbitrary object and tau/QOU are not modelled, which only generalises.",
+        "notes": "Content is definitional (Iff.rfl), matching the statement's own 'triviality' remark; displayed Hom equality lives in sibling lemma layerHom_eq, not the referenced decl.",
+        "reviewed_at": "2026-12-25T18:02:01.000Z",
+        "reviewed_sha": "a9764db2c5a9258e90ce1b605b273be5a2da336b"
       }
     ],
     "proof-statement-integrity": [

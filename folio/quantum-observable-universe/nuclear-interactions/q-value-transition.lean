@@ -198,27 +198,37 @@ theorem delta_q_decreasing {q : ℝ} (hq : 1 < q) {A : ℕ} (hA : 2 ≤ A) :
     nlinarith
   · positivity
 
-/-- Q_q-value for tritium: total log-ratio = -0.1021.
-    Source: beta-decay-matrix.witness.json, σ₀ + σ₁ contributions. -/
+/-- Tritium skein ratio `P(³He)/P(³H)` at `z = q³/(q²+1)`, second-row readout:
+    `P(³H) = (q²+1)/(4q³)`, `P(³He) = (q⁴+1)(q⁴+q²+2)/(4q(q²+1)²)`
+    (`QOU.Archimedean.BetaDecayTransfer.tritium_parent_poly`,
+    `tritium_daughter_poly`). Source: beta-decay-matrix.witness.json. -/
 -- Ref: [leitner2026] beta-decay-matrix.witness.json
-noncomputable def tritium_ln_ratio : ℝ := -0.1021
+noncomputable def tritium_skein_ratio (q : ℝ) : ℝ :=
+  ((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 2) / (4 * q * (q ^ 2 + 1) ^ 2)) /
+    ((q ^ 2 + 1) / (4 * q ^ 3))
 
-/-- The tritium Q_q is negative (daughter has lower action than parent). -/
--- Ref: [leitner2026] beta-decay-matrix.witness.json
-theorem tritium_Q_q_negative : tritium_ln_ratio < 0 := by
-  unfold tritium_ln_ratio; norm_num
+/-- The tritium skein ratio simplifies to `q²(q⁴+1)(q⁴+q²+2)/(q²+1)³`. -/
+-- Ref: [leitner2026] §6/q-value-transition
+theorem tritium_skein_ratio_eq (q : ℝ) (hq : 0 < q) :
+    tritium_skein_ratio q =
+      q ^ 2 * ((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 2)) / (q ^ 2 + 1) ^ 3 := by
+  unfold tritium_skein_ratio
+  have : q ≠ 0 := hq.ne'
+  field_simp
 
-/-- Per-generator contribution fractions.
-    σ₀ contributes 22% and σ₁ contributes 78% of the total. -/
--- Ref: [leitner2026] beta-decay-matrix.witness.json
-noncomputable def sigma0_fraction : ℝ := 0.0229 / 0.1021  -- ≈ 0.224
-noncomputable def sigma1_fraction : ℝ := 0.0792 / 0.1021  -- ≈ 0.776
-
-/-- The two generator fractions sum to 1. -/
--- Ref: [leitner2026] beta-decay-matrix.witness.json
-theorem generator_fractions_sum :
-    sigma0_fraction + sigma1_fraction = 1 := by
-  unfold sigma0_fraction sigma1_fraction
-  norm_num
+/-- For `q > 1` the tritium ratio exceeds 1. Its logarithm, and so the
+    tritium `𝒬_q = ln(P(³He)/P(³H))/ℏ_q²`, is therefore positive (the one
+    archimedean step, `ln`, is applied only after this algebraic inequality).
+    The gap is `q²(q⁴+1)(q⁴+q²+2) − (q²+1)³ = (q² − 1)(q⁸ + 2q⁶ + 4q⁴ + 2q² + 1)`. -/
+-- Ref: [leitner2026] §6/q-value-transition
+theorem tritium_skein_ratio_gt_one (q : ℝ) (hq : 1 < q) :
+    1 < tritium_skein_ratio q := by
+  have hq0 : 0 < q := by linarith
+  rw [tritium_skein_ratio_eq q hq0, one_lt_div (by positivity)]
+  have hgap : 0 < (q ^ 2 - 1) * (q ^ 8 + 2 * q ^ 6 + 4 * q ^ 4 + 2 * q ^ 2 + 1) := by
+    apply mul_pos
+    · nlinarith
+    · positivity
+  nlinarith [hgap]
 
 end QOU.Archimedean

@@ -1,4 +1,4 @@
-At the aether parameter $q_0 \approx 1.1100$, the continuant of [the lepton continuant recurrence](#prop:lepton-continuant-recurrence) yields the following normal form data for the three charged lepton generations:
+At the aether deformation parameter $q_0 \approx 1.1100$, the continuant of [the lepton continuant recurrence](#prop:lepton-continuant-recurrence) yields the following normal form data for the three charged lepton generations:
 
 | Lepton | Torus knot | $n$ | $a_n$ | $b_n$ | $\chi_{(2)} = q^n$ | $\chi_{(1,1)} = (-q^{-1})^n$ | $\mathrm{tr}_M$ at $z_D$ |
 |:------:|:----------:|:---:|:-----:|:-----:|:------:|:------:|:------:|

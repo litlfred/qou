@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Gap #9 Wave-20: Zero-Fit Heavy-Quark Expansion (HQE) b- & c-Hadron Lifetime
+Gap #9 Wave-20: Heavy-Quark Expansion (HQE) b- & c-Hadron Lifetime
 Hierarchy, QCD Destructive Pauli-Interference Sign Flip, Cubic (m_b/m_c)^3
 Amplification & Additive 3-Channel B_c+ Lifetime Collapse Bridge.
+
+Measured inputs (tier-1 remedy #28, owner ruling 2026-12-25): the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit.
 
 Unites 5 merged zero-fit QOU witnesses (proton anchor, fitted_parameters = 0,
 selected = "none"):
@@ -465,11 +467,12 @@ def main() -> None:
         output_dir=REPO_ROOT / "computations" / "standard_model",
     )
     wb.set_description(
-        "115/85-dps certified flint.arb proton-pinned zero-fit witness for Gap #9 Wave-20: "
+        "115/85-dps certified flint.arb proton-pinned witness for Gap #9 Wave-20: "
         "HQE b- & c-hadron lifetime hierarchy, QCD destructive Pauli-interference sign flip "
         "(2 C_+^2 - C_-^2 < 0), cubic (m_b/m_c)^3 amplification to tau(D^+)/tau(D^0), "
         "1/m_b^2 chromomagnetic tau(Lambda_b) < tau(B_d) splitting, and additive 3-channel "
         "B_c^+ (bbar c) lifetime collapse."
+        " Measured inputs (tier-1 remedy #28): the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit."
     )
     wb.set_output_dps(OUT_DPS)
     wb.add_parameter("q0_proton_80dps", q0_proton_str)
@@ -478,15 +481,10 @@ def main() -> None:
     wb.add_parameter("output_dps", OUT_DPS)
     wb.add_parameter("fitted_parameters", 0)
     wb.add_parameter("selected", "none")
+    wb.add_parameter("measured_inputs", "the measured f_Bc, M_Bc, m_s and M_B and the KLR 2017 bag parameters B1, epsilon1 enter the weak-annihilation and Pauli-interference prefactors (row F23, External input); the lifetime ratios are not zero-fit.")
 
-    wb.add_assertion(
-        "zero_fitted_parameters_and_no_arm_selection",
-        "0",
-        "0",
-        "0",
-        "fitted_parameters",
-        "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
-    )
+    # fitted_parameters = 0 and selected = none are recorded with add_parameter above;
+    # a literal "0" == "0" assertion checked nothing (qou-tz14).
     wb.add_assertion(
         "stage_t2_sympy_identities_exact",
         "0" if all(v == "0" for v in sym_checks.values()) else "1",

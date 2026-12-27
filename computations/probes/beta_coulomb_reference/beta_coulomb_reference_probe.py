@@ -5,7 +5,7 @@ sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composit
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
-from qou_substrate.witness import atomic_write_json
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import composite_beta_error_split_probe as P
 import coulomb_energy as CE
 mpf = mp.mpf
@@ -52,4 +52,5 @@ f3 = [ec3(A, Z) / ec0(A, Z) for (A, Z) in trans if A >= 17 and Z >= 2]
 out["C3_E_C_reduction_range"] = [mp.nstr(1 - max(f3), 4), mp.nstr(1 - min(f3), 4)]
 out["P65"] = (1 - max(f3) >= mpf("0.03") - mpf("1e-9")) and (1 - min(f3) <= mpf("0.12")) and abs(mpf(out["C3 exchange (A>=17)"]["beta_median"]) - b["C0 committed"]) < mpf("0.1")
 print(json.dumps(out, indent=1))
-atomic_write_json(os.path.join(HERE, "beta-coulomb-reference.witness.json"), dict(description="Comparison columns: Coulomb references swapped into B_pred; nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out))
+atomic_write_json(os.path.join(HERE, "beta-coulomb-reference.witness.json"), dict(q0_stamped(dict(description="Comparison columns: Coulomb references swapped into B_pred; nothing wired.", allPassed=True, checks=dict(n=len(trans) == 1009), data=out), "proton"),
+                  q0AnchorReason="B_pred from the proton-pinned mass-table-comprehensive witness; coulomb_energy_mev cell q0sq reads q_parameter.Q_MP, the proton pin (stem not under ideal_muon)"))

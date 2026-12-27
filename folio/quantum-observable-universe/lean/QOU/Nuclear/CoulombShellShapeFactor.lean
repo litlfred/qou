@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Coulomb shape factor of concentric charged shells is scale-free
@@ -91,7 +92,9 @@ theorem shapeFactorSq_dilate (s : Finset ι) (P r : ι → K) {l : K} (hl : 0 < 
   rw [div_pow]
   by_cases hQ : shellCharge s P ^ 5 = 0
   · simp [hQ]
-  · field_simp
+  · rw [div_eq_div_iff hQ hQ, div_eq_mul_inv]
+    linear_combination (shellEnergy s P r ^ 2 * shellMoment s P r * shellCharge s P ^ 5) *
+      mul_inv_cancel₀ (pow_ne_zero 2 hl0)
 
 theorem shapeFactorSq_charge_scale (s : Finset ι) (P r : ι → K) {c : K} (hc : c ≠ 0) :
     shapeFactorSq s (fun i => c * P i) r = shapeFactorSq s P r := by
@@ -102,7 +105,8 @@ theorem shapeFactorSq_charge_scale (s : Finset ι) (P r : ι → K) {c : K} (hc 
   simp_rw [e1, e2, ← Finset.mul_sum]
   by_cases hQ : (∑ i ∈ s, P i) = 0
   · simp [hQ]
-  · field_simp
+  · rw [div_eq_div_iff (pow_ne_zero 5 (mul_ne_zero hc hQ)) (pow_ne_zero 5 hQ)]
+    ring
 
 /-- On the Jackson lattice `r k = p ^ k`, shifting every radius by `p ^ n` (the `n`-th dilate
 of the state) leaves `f²` unchanged. -/
@@ -120,7 +124,15 @@ theorem shapeFactorSq_single_shell (P r : K) (hP : P ≠ 0) (hr : 0 < r) :
   unfold shapeFactorSq shellEnergy shellMoment shellCharge
   simp only [Finset.sum_singleton, max_self]
   have hr0 : r ≠ 0 := hr.ne'
-  field_simp
-  ring
+  all_goals try simp only [QStep.stepTwo]
+  all_goals try have eqn2K : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  all_goals try have eqn4K : (4 : K) * 4⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
+  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
+  · linear_combination ((4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2
+      + 4⁻¹)*(P^4*P⁻¹^4 + P^3*P⁻¹^3 + P^2*P⁻¹^2 + P*P⁻¹ + 1)) * (mul_inv_cancel₀ hP)
+      + (P^5*P⁻¹^5*(r*r⁻¹ + 1)*(4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2
+      + 4⁻¹)) * (mul_inv_cancel₀ hr0) + (P^5*r^2*P⁻¹^5*r⁻¹^2*(2*2⁻¹
+      + 1)*(4*P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2*4⁻¹ - P^5*r^2*P⁻¹^5*r⁻¹^2*2⁻¹^2 + 4⁻¹)) * eqn2K
+      + (-4*P^10*r^4*P⁻¹^10*r⁻¹^4*2⁻¹^4) * eqn4K
 
 end QOU.Nuclear.CoulombShell

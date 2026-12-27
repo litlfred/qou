@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-weight-vanishing-order",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/markov-weight-vanishing-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "149ebeadf3dc",
+          "ts": "527d45d81391",
+          "lean": "4dad505eeb41",
+          "lean_statement": "fd6f39514e1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "144e3e2de12a9ca796089adfafa639c294637b1a",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `convDFactor_pow_dvd_wClearedNumerator`, `cellClearedPoly_content_neg_two`, `wClearedNumerator_eval_eq_zero_of_convD` with the hypothesis $m_\\lambda \\ge 1$ (`QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean`). Counts for $(3,3,3,3)$: `cabled_singlet_3333_and_444_invariants`."
+      }
+    ]
+  }
+}

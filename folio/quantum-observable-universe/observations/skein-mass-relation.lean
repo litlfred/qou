@@ -124,7 +124,7 @@ theorem old_skein_mass_fails (q mPlus : ℝ) (hq : 1 < q) (hpos : 0 < mPlus) :
     `(0₁, 4₁, Hopf*)`; every entry other than `4₁` has hyperbolic volume `0` (cited), so the
     mass vanishes there. If `M(4₁) ≠ 0`, no coefficients `(a, b) ≠ (0, 0)` satisfy both
     instances. Over any field. -/
--- Ref: [leitner2026] rem:skein-mass-relation
+-- Ref: [leitner2026] prop:no-skein-mass-relation
 theorem no_skein_relation_volume {K : Type*} [Field K] (a b c m : K) (hm : m ≠ 0)
     (hab : a ≠ 0 ∨ b ≠ 0) :
     ¬ (a * m + b * 0 = c * 0 ∧ a * 0 + b * m = c * 0) := by
