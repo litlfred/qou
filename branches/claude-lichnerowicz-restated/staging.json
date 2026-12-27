@@ -1,0 +1,25 @@
+{
+  "branch": "claude/lichnerowicz-restated",
+  "sha": "06fe0c9",
+  "built": "2026-12-27T12:52:29Z (built locally by an agent)",
+  "pr": "20612",
+  "prUrl": "https://github.com/litlfred/qou/pull/20612",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/lichnerowicz-restated",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/06fe0c91326913dbf37e91661674a5a27cfbaf0d",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/q-geometry/reeb-clifford-weitzenbock.html",
+    "en/beans/qou-flgf/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/q-geometry/reeb-clifford-weitzenbock.attestations/index.html",
+    "en/lean/qou/d/QOU.Eightfold.FibreFunctorDimension.dimSeq_succ_ge_n/index.html",
+    "en/lean/qou/d/QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube/index.html",
+    "en/lean/without-blocks/Lichnerowicz.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-reeb-clifford-weitzenbock/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-reeb-clifford-weitzenbock/index.html"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-flgf",
+  "dcterms:title": "Iwahori's theorem as functions on GL(V): the translation that the page left out",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T12:05:00Z",
+  "dcterms:modified": "2026-12-27T12:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-flgf--iwahori-theorem-as-functions-on-the-group.md"
+  },
+  "dcterms:description": "The scope note of `prop:hecke-algebra-of-flags` says \"The translation into functions on GL(V) is not formalised.\" Prove it: double cosets of the stabiliser B of a flag are the relative positions, and the Hecke algebra is isomorphic to the functions invariant under B on both sides, with convolution, over every nonzero commutative ring.\n\n## Done when\n\n- Lean without `sorry`, the scope note replaced.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27.\n\n## Notes\n\n- 2026-12-27: proved at `flgf-head` 9ec3556a74 (merged into `claude/project-thread-g0novz`), issue #20638. Second reading requested."
+}
