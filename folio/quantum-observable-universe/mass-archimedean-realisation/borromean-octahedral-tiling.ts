@@ -22,7 +22,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Lean: `QOU.Core.BorromeanGluing` (Artin action, holonomy over $\\mathbb{Z}[i]$, gluing, edge, cusp and generation checks), `QOU.Archimedean.KnotComplementPoincare.borromeanTiling`, `quotientVolume_borromean`, `borromeanHolonomyOver_injective_free` and `borromean_octahedral_tiling`. Cited, not formalised: the homeomorphism of the quotient with the complement. Tracking: bean qou-7y3g.",
+      body: "Lean: `QOU.Core.BorromeanGluing` (Artin action, holonomy over $\\mathbb{Z}[i]$, gluing, edge, cusp and generation checks), `QOU.Archimedean.KnotComplementPoincare.borromeanTiling`, `quotientVolume_borromean`, `borromeanHolonomyOver_injective_free` and `borromean_octahedral_tiling`. The homeomorphism of the quotient with the complement is thm:borromean-complement (bean qou-brcp). Tracking: bean qou-7y3g.",
     },
     {
       kind: "status",

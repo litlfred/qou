@@ -13,8 +13,10 @@
   "label": "prop:s4-s3-half-symmetric-projection",
   "kind": "proposition",
   "title": "$S_3$-trivial share of the half-symmetric part of $H_4$ under $S_4 \\downarrow S_3$ branching",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement"
+  ],
   "cites": [
-    "references/adams1985hyperbolic",
     "references/wenzl1988",
     "references/james1984representation"
   ],

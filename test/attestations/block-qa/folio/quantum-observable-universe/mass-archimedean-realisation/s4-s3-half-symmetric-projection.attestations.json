@@ -7,24 +7,6 @@
     "path": "folio/quantum-observable-universe/mass-archimedean-realisation/s4-s3-half-symmetric-projection"
   },
   "criteria": {
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote prose sections of mass-theory_seq48.md to enforce H1-H8 and milnor-brevity. Preserved all math blocks and original section markers. Ensured linear flow, minimal technical clutter, and short declarative sentences.",
-        "reviewed_at": "2026-07-07T14:26:56.918328Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.918328Z"
-        },
-        "field_hash": {
-          "md": "d1324ca50eb4",
-          "ts": "cca0dabb0bee"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -100,6 +82,40 @@
         "reviewed_at": "2026-12-22T15:38:53.715Z",
         "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
         "notes": "Statement now names the members (4), (3,1); the Lean table halfSymRepresentatives uses exactly these. (RT-3 pass 21, 2026-12-22)"
+      },
+      {
+        "field_hash": {
+          "md": "bae874542cf3",
+          "ts": "f15bfef65499",
+          "lean": "113f786bd00d",
+          "lean_statement": "2daa842ef463"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c311a25a1bcba44a449c9cd9204a167aa54fbb76",
+        "evidence": "Page, proof and Lean written together and compared item by item: Artin word of the rhombi, face table, matrices and edge relations recomputed by program. borromean_quotient compiles; standard axioms only."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote prose sections of mass-theory_seq48.md to enforce H1-H8 and milnor-brevity. Preserved all math blocks and original section markers. Ensured linear flow, minimal technical clutter, and short declarative sentences.",
+        "reviewed_at": "2026-07-07T14:26:56.918328Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.918328Z"
+        },
+        "field_hash": {
+          "md": "d1324ca50eb4",
+          "ts": "cca0dabb0bee"
+        }
       }
     ],
     "proof-statement-integrity": [

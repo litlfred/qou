@@ -16,5 +16,6 @@ export default remark({
   uses: [
     "conj:reeb-bundle-complement-equals-volume",
     "rem:garside-as-compound-flow",
+    "thm:borromean-complement",
   ],
 });
