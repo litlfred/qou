@@ -2,7 +2,7 @@
 # dgpd
 $schema: bean/1.0.0
 title: 'Tier D: singleton chains — per-compute authoring (the bulk)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -43,3 +43,6 @@ Skipped: binding_ghost_gram_quadratic.py (float64 exploratory on the old Gram, n
 - 2026-12-19 13:50Z (thread N26): ninth chain s4-genus3-competitor-fermat (exact Z[i]; Klein side cited). D-singleton 1775 -> 1774 on current main. PR 15872 head a15869164c9; all three pre-merge checks clean, handed to merge steward. Skipped markov_identity_symbolic_probe (superseded atom_braid_word_3A) and h4_markov_character_decomposition (self-described duplicate of h4_markov_weights_closed_form).
 
 - 2026-12-19 14:20Z (thread N26): five more chains committed locally, held until PR 15872 merges (patches in /mnt/project-files/dgpd-short-chains/): s4-marked-pair-obstruction, s4-genus3-pencil-infinite-family, ocneanu-parameter-is-fibre-qdim (identity only), form-stabilizer-genericity-su3-routes, state-space-natural-three-sym2-gate. D-singleton 1774 -> 1769.
+
+## 2026-12-27 thread "Drain stability epic, second sibling" (PR #20787 part 3)
+Landed the five unlanded N26 patches from /mnt/project-files/dgpd-short-chains/ (ocneanu-parameter-is-fibre-qdim, form-stabilizer-genericity-su3-routes, s4-genus3-pencil-infinite-family, s4-marked-pair-obstruction, state-space-natural-three-sym2-gate). Each producer and witness exists on main; each chain is derived steps plus one script-cited step. derivation_gap_categorize: D-singleton 2194, C-family 34, E-orphan 374. The bean stays open: 2194 singletons remain.
