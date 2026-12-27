@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2953",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+  "decides": "Open one pull request that merges 11 definitions of [n]?",
+  "statement": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts: 11 Lean files use the shared recursion MathlibExt.QuantumSixJ.qInt or the shared sum QStep.qIntSym. The meaning of every result is the same; no paper text or predicted value changes.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDPoYWR6fcE5pz5RZ63CXzH"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2004",
+      "quote": "Open it, merge when green"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2004",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ]
+}
