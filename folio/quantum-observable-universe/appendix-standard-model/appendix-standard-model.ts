@@ -184,6 +184,8 @@ export default chapter({
         "weak-triplet-quadratic-extension-proof",
         "strand-order-coupling-ratio",
         "strand-order-coupling-ratio-proof",
+        "label-trading-one-factor",
+        "label-trading-one-factor-proof",
         "weak-mixing-angle-what-is-missing",
         "sm-params-strong-coupling",
         "fixed-ratio-is-not-running-coupling",

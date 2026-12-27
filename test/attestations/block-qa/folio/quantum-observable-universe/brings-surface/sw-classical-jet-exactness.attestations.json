@@ -314,6 +314,38 @@
         "reviewed_at": "2026-12-11T16:27:10.639Z",
         "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
         "evidence": "round 2 (f8b689380): sw-classical-jet-exactness.md:7 now restricts the nonvanishing to q = 1 (a_D^(m) = I(m)/m != 0, m >= 1), matching sw-classical-jet-exactness.lean:136-143 (period != involutionNumber m / m for 0 < m) and the proof's last paragraph; compiled, axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "759d220509b4",
+          "ts": "50f6a4cb881c",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "ac08ba0bf0aa93c897a5fb5b7ef13f29e4980111",
+        "evidence": "Lean QOU.Transcendental.BringsSurface.classical_jet_exactness compiled with standard axioms (propext, Classical.choice, Quot.sound); its four parts match exactness, residues, periods over cycles and the comparison with I(m)/m."
+      },
+      {
+        "field_hash": {
+          "md": "5c4fcc68df87",
+          "ts": "50f6a4cb881c",
+          "lean": "b28f52b07e7a",
+          "lean_statement": "738f22163717"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "caa87b489b0dbf0c132f9d81ded14524b4d2ebae",
+        "evidence": "Clarifying sentence added after the second reading; Lean theorem unchanged, standard axioms."
       }
     ]
   }

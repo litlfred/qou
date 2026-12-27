@@ -32,7 +32,7 @@ basis.
 
 So this is the §3b-cond reduction: proportionality is *derived* from `hr_entire`
 plus the (gated, non-axiomatized) locus density; the conjecture
-`conj:algebraic-geometric-dilog-equivalence` stays open until `hr_entire` is
+`rem:faddeev-function-decay-phase` stays open until `hr_entire` is
 proved for `Φ_b`. Verified `lean`-direct against pinned Mathlib (exit 0).
 
 Archimedean step: T1 faddeevPhi_proportional_of_ratio_entire

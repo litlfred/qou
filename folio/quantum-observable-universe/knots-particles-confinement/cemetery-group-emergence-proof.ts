@@ -10,4 +10,5 @@ export default proof({
   cites: [
     "khovanovlauda2009",
   ],
+  citedSteps: [{ cite: "khovanovlauda2009" }],
 });

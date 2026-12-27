@@ -11,4 +11,5 @@ export default proof({
     "prop:alpha-shift-torus-knot",
   ],
   cites: ["goldman-tucker1956", "macdonald1995"],
+  citedSteps: [{ cite: "macdonald1995" }],
 });

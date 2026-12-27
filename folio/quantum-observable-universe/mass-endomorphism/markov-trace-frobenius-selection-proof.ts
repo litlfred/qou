@@ -7,4 +7,5 @@ export default proof({
   authorNotes: [
     { kind: "note", date: "2026-12-07", body: "Lean: the elimination is `QOU.BraidsAndKnots.markovWeights_eq_jones_of_threeRow_eq_zero` (division-free, over a commutative domain), the spurious branch is `markovWeights_degenerate_root`, and the fibre-side antecedent is `markovWeights_eq_jones_of_fibre_categorical`. The general-$n$ closed form is not proved by induction in Lean." },
   ],
+  citedSteps: [{ cite: "wenzl1988" }],
 });
