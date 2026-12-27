@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-categorical-q-reeb-flow",
     "papers/quantum-observable-universe/blocks/thm-reeb-hodge-continuum-maxwell-limit",
     "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form",
-    "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding"
+    "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding",
+    "papers/quantum-observable-universe/blocks/prop-colour-cubic-inversion-symmetry"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-spacetime-aw3-unimodular-td-pachner"

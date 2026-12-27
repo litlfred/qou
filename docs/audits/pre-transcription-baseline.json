@@ -2527,6 +2527,9 @@
   "QOU/MassTheory/PsdDetOneTrace.lean": {
    "stage": 4
   },
+  "QOU/MassTheory/PureBraidFlavourFirstOrder.lean": {
+   "stage": 3
+  },
   "QOU/MassTheory/QHolonomicClosure.lean": {
    "stage": 3
   },
@@ -3355,6 +3358,12 @@
   "QOU/Nuclear/BondWordB10Kernels.lean": {
    "stage": 3
   },
+  "QOU/Nuclear/BondWordB10Module42.lean": {
+   "stage": 3
+  },
+  "QOU/Nuclear/BondWordB10Modules.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/BondWordOptions.lean": {
    "stage": 3
   },
@@ -3828,6 +3837,9 @@
   },
   "QOU/Nuclear/WeakCurrentInsertedTrace.lean": {
    "stage": 4
+  },
+  "QOU/Nuclear/WeakVertexElectronTraces.lean": {
+   "stage": 3
   },
   "QOU/Nuclear/WeakVertexTwoTerm.lean": {
    "stage": 4

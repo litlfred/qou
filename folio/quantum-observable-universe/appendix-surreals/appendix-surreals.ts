@@ -167,6 +167,7 @@ export default chapter({
         "surreal-speculative-intro",
         "local-infinitesimal-field",
         "spectral-normal-form",
+        "spectral-normal-form-proof",
         "kashaev-surreal",
       ],
     }),
