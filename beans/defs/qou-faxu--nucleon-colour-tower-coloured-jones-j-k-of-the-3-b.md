@@ -2,14 +2,14 @@
 # qou-faxu
 $schema: bean/1.0.0
 title: 'Nucleon colour tower: coloured Jones J_k of the 3-braid closures for all k, and closureJones3 = Ocneanu trace'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:51:01Z
-updated_at: 2026-12-27T00:50:00Z
+updated_at: 2026-12-27T02:30:00Z
 parent: qou-0uga
 ---
 
@@ -22,3 +22,7 @@ Item 1 done: colour-one polynomials = q^(15-2e) ocneanuRankTrace of the lift wor
 ## Claimed 2026-12-27 00:50Z (thread "Fill in Lean for the Vol drain beans", worker W17)
 
 Item 2: colour-k coloured Jones of the 3-braid closures and the extreme-degree laws.
+
+## 2026-12-27 W17 (qou PR #20351, owner card "Open it")
+
+Colour-k Jones defined (`colouredJones3`, U_q(sl2) R-matrix quantum trace, ring-first). Degree laws proved for k = 1, 2; colour-one agreement with the Ocneanu trace proved. Open: k >= 3 (kernel check of k = 3 exceeds 13 GB; needs a smaller encoding, e.g. per-weight-sector theorems) and the all-k law (adequacy route: b, c, d, f adequate where needed, a not adequate in its given diagram; needs JW cabling + adequate-state degree bound in Lean).
