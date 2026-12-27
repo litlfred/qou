@@ -17,5 +17,7 @@ The Lean reference of `prop:descended-level-zero` proves only the pairing identi
 Plan: the regularisation as a linear functional on Laurent polynomials in x = q^{N/2}; the channel sum of any tensor power keeps the term odd; so [N] times it is even and vanishes at N = 0. For knots the coefficients are those of `habiro_theorem`; for a component of a link, with the other colours fixed, Newton interpolation gives the expansion over a ring where 1 - q^{m/2} is invertible for m != 0.
 
 ## Done when
-- [ ] Lean.
-- [ ] Page; second reading; owner card.
+- [x] Lean.
+- [ ] Page (written); second reading; owner card.
+
+2026-12-27: `habiro_transients` compiled, standard axioms. Head 61a6205564 on claude/project-thread-g0novz, issue #20989, stacked on PR #20990. Finding on the page: in this evaluation both sides of the display are 0, for every function of the colour. Card and second reading asked.

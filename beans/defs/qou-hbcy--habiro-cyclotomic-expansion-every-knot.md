@@ -54,3 +54,4 @@ Read at cef208324c, as the difference to 3c621e2877: both theorems with their pr
 Lean: the 689 files of the repository that both theorems need were compiled, 670 of them reused unchanged from my earlier runs, without error or `sorry`. Axioms of both: propext, Classical.choice, Quot.sound.
 
 Suggestion: in the paragraph on rational points, say that e is 1 also on the part of the period prime to st. The period there includes the denominator of r.
+2026-12-27: PR #20990 opened after the owner's tap (head 8dceb6edc9).
