@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-09-13T10:54:22Z
-updated_at: 2026-12-22T11:50:41Z
+updated_at: 2026-12-27T20:45:55Z
 parent: qou-v2om
 ---
 
@@ -124,3 +124,9 @@ _2026-12-22T11:40:48Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Still held, released.** The owner's 2026-12-15 tap ("Hold it, move on to sl3") stands; the pp/nn letter assignment it waits on has no newer ruling in owner-rulings.md.
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-27 21:10Z — measurement only (coordinator relay; no Lean or content edited)
+The sign defect is already fixed on main. `bondL` / `bondLR` (DeuteronTwoBodyKernel.lean) now read `-L(f) + (t - 1/2) L(1 - h)`, which is the production form `-ln(z + d) - (e/2) ln(1 - h)` and matches InterfaceScalar's 0.76532 MeV. Re-run of `computations/probes/fi1p_writhe_sign`: P1-P4 hold, flipped-minus-production = 0 at 70 dps; the old sign gives 2.72883 MeV (x3.5656).
+Path: commits 282780df48 (flip, "owner card 2026-12-19, flip sign in Lean, re-prove") and 0f236cf7fb (bondL_gap from IsLogCut) merged with PR 15925 on 2026-12-24; later touched by 0ff994aae5 and c76447ed1c.
+Record gaps: (1) owner-rulings.md has no row for the 2026-12-19 card that superseded the 2026-12-15 hold; (2) PR 15925's body says "No Lean ... changed" but it carried the flip; (3) both flip commits say UNVERIFIED (no Lean), and this container could not check either (no Mathlib oleans, disk 97 %).
+Left open for the owner: confirm the 12-19 card and close, or keep open until a lean-direct check is recorded.
