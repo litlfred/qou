@@ -29,7 +29,7 @@ The gap needs a surface-to-volume ratio `R_obs = g_s/g_v = −2.497 ± 0.066`. S
   `δw_t = −2δw_f` cannot be evaluated from it. Not done.
 
 **Reading.** In the production cell energy, the face class's surface share is smaller than the
-whole cell's (`R_face = −0.82` against `−1.10` for `a_surf/a_vol`), so the face weight is not the
+whole cell's (`R_face = −0.82` against `−1.08` for the whole cell, `Σs_k / Σv_k = −15.93 / 14.76`), so the face weight is not the
 surface carrier the incidence identity suggests. The identity itself still holds for a pure cell
 count; what fails is the assumption that production's face term is one: each face carries an isospin
 factor `1 − (p_i p_j p_k + q_i q_j q_k)`, which is not uniform near the surface. The gap needs a term
