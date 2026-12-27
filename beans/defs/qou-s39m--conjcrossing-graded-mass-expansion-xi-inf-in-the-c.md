@@ -2,7 +2,7 @@
 # qou-s39m
 $schema: bean/1.0.0
 title: 'conj:crossing-graded-mass-expansion: xi -> +inf in the classical limit; the block is wrong as written'
-status: todo
+status: completed
 type: task
 priority: medium
 tags:
@@ -88,3 +88,6 @@ which is the claim the block actually makes.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-27: settled
+Reading (R1) and more: the exponential law is false, and in any expansion with coefficients in the ground ring the top coefficient vanishes at q = 1 (`prop:no-crossing-graded-mass`, Lean `BraidKnotOctonion/CrossingGradedMass.lean`). The conjecture and `conj:lifted-crossing-locality` are retired on the owner card "Replace it, merge when checks pass". Branch claude/crossing-graded-mass-refuted.
