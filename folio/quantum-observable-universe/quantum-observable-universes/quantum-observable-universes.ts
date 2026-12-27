@@ -342,6 +342,8 @@ export default chapter({
         "quantum-observable-universe-exists-proof",
         "universe-with-given-loop-value",
         "universe-with-given-loop-value-proof",
+        "positive-trace-real-parameter",
+        "positive-trace-real-parameter-proof",
       ],
     }),
 
