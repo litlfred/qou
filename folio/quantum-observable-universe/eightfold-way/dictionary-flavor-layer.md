@@ -72,8 +72,7 @@ $\bar D^0$ ($((4,2), -\tfrac{2}{3}, +\tfrac{2}{3})$) from $K^0$
 clasp invariant injective across all five dictionary meson families
 without fitted parameters.
 
-No entry in this table is a *fit* --- nothing here was tuned to
-match data --- but neither is the table a derivation of the flavour
-quantum numbers.  It is a consistency ledger, and will be updated as the
-open problems of [the open-problems
-section](#sec:eightfold-open-problems) are resolved.
+No entry in this table is a *fit*: nothing here was tuned to
+match data.  Neither is the table a derivation of the flavour
+quantum numbers.  It is a consistency ledger, and [the open-problems
+section](#sec:eightfold-open-problems) records what it still lacks.

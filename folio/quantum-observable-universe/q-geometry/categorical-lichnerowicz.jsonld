@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Reduction of the categorical Lichnerowicz conjecture to a $q$-Weitzenböck identity",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-reeb-clifford-weitzenbock",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation",
     "papers/quantum-observable-universe/blocks/rem-q-laplacian-expansion",
