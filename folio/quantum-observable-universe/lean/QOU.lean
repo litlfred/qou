@@ -7840,6 +7840,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LocalInverse
 import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
+import QOU.Core.GluingEdgePotential
 import QOU.Core.GluingFaceSum
 import QOU.Core.GluingFlags
 import QOU.Core.SlTwoColumnSymbol
@@ -8142,6 +8143,9 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmulScale
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.VolCoordPt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgeElements
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.VertexCross
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldDisjoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.CurlTurnPotential
