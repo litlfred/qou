@@ -1,8 +1,7 @@
 ---
 # qou-5mbg
-$schema: bean/1.0.0
 title: 'Conjecture conj:ch4-lp-dual-binding: prove the S4-symmetric ordering minimises Phi_1 for CH4'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - molecular
     - result-completeness
 created_at: 2026-12-07T23:44:05Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-27T05:59:55Z
 parent: b9cj
 ---
 
@@ -19,3 +18,8 @@ Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-b
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: mass, binding and molecule conjectures (card G2).
+
+
+
+## 2026-12-27 06:02Z claimed
+Claimed by 'Derive shell closures and magic numbers': prove or refute the selection in Lean, with conj:q-integer-mass-formula as an explicit hypothesis.

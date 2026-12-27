@@ -1,6 +1,5 @@
 ---
 # qou-8d6i
-$schema: bean/1.0.0
 title: 'GAP: missing isospin symmetry term in binding, full status, tests and leads'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-19T18:30:00Z
+updated_at: 2026-12-27T05:59:56Z
 parent: qou-2tzh
 ---
 
@@ -209,3 +208,8 @@ Preregistered (3463b0224e). D = B(Z,Z) − B(Z−1,Z) − B(Z,Z−1) + B(Z−1,Z
 
 ## 2026-12-19 18:30Z — odd-odd label joint score (owner card 18:11Z "Score both uses on one table"; PR https://github.com/litlfred/qou/pull/16029, probe computations/probes/odd_odd_label_joint_score)
 Label improves staggering (mirror placement miss 4.02 → 3.57) and is neutral on 32 isobaric pairs (5.51 → 5.56). Conflict confined to A = 6, 10, 14 (label costs 3.3–4.7 MeV on both isobars); helps from A = 18 up. A cutoff would be a fit; nothing wired. Open: the light T = 0 binding of ⁶Li, ¹⁰B, ¹⁴N.
+
+
+
+## 2026-12-27 06:02Z
+Not re-dispatched: G2 is done (§3l).
