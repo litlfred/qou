@@ -289,6 +289,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5981e78f795e",
+          "ts": "2beed106efa6",
+          "lean": "3b97158eb7b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.SchurWeyl.QuantumGL.eightfold_channels (read from folio/quantum-observable-universe/lean/BraidKnotOctonion/QuantumGLNotRootOfUnity.lean). Lean: over any field K, q != 0 not a root of unity (GenericParameter.NotRootOfUnity), the U_q(gl_d) and H_3(q) images are mutual centralisers, with multiplicity dimensions C(d+2,3), 2C(d+1,3), C(d,3). The edit replaces 'and in the formal proof over any field' by 'and indeed over any field', which matches the Lean variable block {K} [Field K]; the remaining edits are punctuation.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "proof-substantive": [

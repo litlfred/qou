@@ -168,6 +168,8 @@ export default chapter({
             "fusion-process",
             "closed-braid-alexander",
             "closed-braid-alexander-proof",
+            "one-variable-alexander-torus-links",
+            "one-variable-alexander-torus-links-proof",
             "lepton-ladder-burau-alexander",
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",

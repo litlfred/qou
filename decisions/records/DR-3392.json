@@ -45,7 +45,7 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2409",
+      "ref": "docs/coordination/owner-rulings.md#L2414",
       "quote": "Full twists, as for leptons"
     },
     {
@@ -68,7 +68,7 @@
   "createdAt": "2026-12-24",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2409",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2414",
   "tags": {
     "roles": [
       "adjudicator",

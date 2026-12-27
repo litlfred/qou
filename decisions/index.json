@@ -202433,7 +202433,7 @@
     "sources": [
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2408",
+        "ref": "docs/coordination/owner-rulings.md#L2413",
         "quote": "Leave it as a missing postulate"
       },
       {
@@ -202456,7 +202456,7 @@
     "createdAt": "2026-12-24",
     "priority": "high",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2408",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2413",
     "tags": {
       "roles": [
         "adjudicator",
@@ -202529,7 +202529,7 @@
     "sources": [
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2409",
+        "ref": "docs/coordination/owner-rulings.md#L2414",
         "quote": "Full twists, as for leptons"
       },
       {
@@ -202552,7 +202552,7 @@
     "createdAt": "2026-12-24",
     "priority": "high",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2409",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2414",
     "tags": {
       "roles": [
         "adjudicator",
@@ -202621,7 +202621,7 @@
     "sources": [
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2410",
+        "ref": "docs/coordination/owner-rulings.md#L2415",
         "quote": "Quark pair, σ₀² for mass"
       },
       {
@@ -202644,7 +202644,7 @@
     "createdAt": "2026-12-27",
     "priority": "high",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2410",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2415",
     "tags": {
       "roles": [
         "adjudicator",

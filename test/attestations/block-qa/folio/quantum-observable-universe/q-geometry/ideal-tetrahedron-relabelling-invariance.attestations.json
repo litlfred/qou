@@ -369,6 +369,23 @@
           "reviewed_at": "2026-12-07T19:13:48.784Z",
           "md": "01f239f40608"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a0145baf7ccf",
+          "ts": "d22af668f91e",
+          "lean": "c5ba18c351a2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.MathlibExt.IdealTetrahedron.volume_rotate (read from folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/IdealTriangulation/VolumeRotate.lean). Lean: T.rotate.volume = T.volume. The edit replaces one em dash by a colon before 'the middle tetrahedron carries the second edge parameter'; no content changes.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

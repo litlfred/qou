@@ -51,7 +51,7 @@ No new fit constants.  Audit-only.  50 dps per computations/_precision.py.
 
 Ref: docs/audits/2026-06-09-binding-canonical-default-depth-stratified.md
 Ref: docs/audits/2026-07-02-9b-probes-alphak-perlambda-tower.md
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 """
 from __future__ import annotations
 

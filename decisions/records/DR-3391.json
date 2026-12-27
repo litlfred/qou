@@ -45,7 +45,7 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2408",
+      "ref": "docs/coordination/owner-rulings.md#L2413",
       "quote": "Leave it as a missing postulate"
     },
     {
@@ -68,7 +68,7 @@
   "createdAt": "2026-12-24",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2408",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2413",
   "tags": {
     "roles": [
       "adjudicator",
