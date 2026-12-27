@@ -727,6 +727,49 @@ If spin and isospin crossed the same way, both pairs would have 22.
 
 **So two open statements now decide this step,** and both have appeared before: whether spin or isospin crosses with colour, and which loops count. **Missing:** a rule for the loops. The paper's words contain crossings of both signs, and the q-ILP charges both the same.
 
+### 5.30 The cost of a changing q from the paper's Dirac action
+
+The owner, 14:41 UTC: *"Derive it from twisted Dirac"*. The paper has its own action for this operator: tr(𝒟²), plus the coupling to a state ψ (`qou-canonical-action`). So no fields need to be summed out, and the stand-in of §5.27 is replaced by this.
+
+**The cost.** Write 𝒟 = q⁻¹N + (1 - q⁻¹)P = P + eM, with e = 1/q and M = N - P. Let e vary from place to place, e = c + ν. The action is exactly quadratic in ν, and the second-order part is
+
+> **tr(νMνM) = Σ M_xy M_yx ν_x ν_y,** summed over pairs of places.
+
+**It is never a positive cost (proved, two lines).** Suppose M has no part that stays at one place, M_xx = 0, as holds for any antisymmetric difference operator. Then the symmetric matrix M_xy M_yx has zeros on its diagonal, so its eigenvalues add up to zero. Unless it vanishes, some are positive and some negative. So whichever overall sign the action has, some changes of q lower it. On the face-centred lattice with equal steps along contacts, 62 percent of the waves have the opposite sign to the constant one (`dirac_cost.py`).
+
+**The source.** A state ψ pushes on e at x with S(ψ)_x (Mψ)_x. For a nucleon resting at one place this is M_xx = 0. So in this action a resting nucleon does not pull on q at all, to first order.
+
+**Conclusion.** **The paper's Dirac action gives no stable cost for a changing q, and no pull from it between nucleons at rest.** The pull of §5.26 does not follow. Two ways to change this lie outside the action as the paper states it: the fourth power tr(𝒟⁴), where the first term quadratic in curvature appears, and a version with 𝒟 and its transpose, whose cost is positive but acts at each place separately. Neither is adopted.
+
+*Assumed:* M has no diagonal part. If the representative N has one, it adds a term at each place that must be known.
+
+### 5.31 Hints from the literature: crowding, channels and strings
+
+The owner, 14:41 UTC: *"Is there somewhere in the phyid x literature that we can look for hints the pull that binds? And where would we see it in terms of the braid relations/ vertex operators/transfer matrices?"* The abstracts of the three papers named here were read; the papers themselves were not.
+
+**1. Crowding.** De Forcrand and Fromm (arXiv 0907.1915) find strongly bound nuclear matter in the strong-coupling limit of lattice QCD. By the coordinator's reading, the attraction there comes from nucleons displacing the surrounding pions. *Test here* (`crowding.py`): let active \g\g pairs come and go on the contacts of the face-centred lattice, each with weight w = q⁻² per tick for its two crossings, and let a nucleon make a pair at its contacts less likely by a factor λ.
+
+> **For independent pairs the energy between neighbours is -log[(1 + w)(1 + wλ²)/(1 + wλ)²] per tick. It is always a pull,** because (1 + w)(1 + wλ²) - (1 + wλ)² = w(1 - λ)².
+
+So the pull needs no light strand and no preferred direction of loops, only positive weights. It is the same for all pairs of nucleons. At q = 1.1, with M = 6ε:
+
+| Pairs | Nucleon's effect on a contact | Pull | M·l to bind on this lattice |
+|---|---|---|---|
+| independent | blocks it (λ = 0) | 1.05 M, larger than the rest energy | above 1.4 |
+| independent | two extra crossings (λ = q⁻²) | M/65 | above 11 |
+| at most one per site | blocks it | M/12 | above 4.8 |
+| at most one per site | two extra crossings | about M/4000 | above 90 |
+
+*Derived:* the sign of the pull for independent pairs. For pairs that exclude each other it was computed on two small periodic cells, 18 and 27 sites, and is a pull in each. *Chosen:* that all pairs are summed over (the q-ILP takes only the cheapest word, which has no pairs), that pairs sit on contacts, whether they exclude each other, and λ. The q-ILP does not forbid a pair at a nucleon; it charges crossings, which suggests λ = q⁻² and not 0. A nucleon also shifts its own energy by its effect on twelve contacts, which is not included in M.
+
+**2. Channels.** In the golden chain (arXiv cond-mat/0612341) neighbours prefer one fusion channel, and the energy is the Temperley-Lieb projector on it. The powers of q in §5.29 are weights of this kind. The spectral parameter of a transfer matrix would set the time a loop takes, which is one of the missing numbers.
+
+**3. Strings.** In a chain whose energy is the sum of Temperley-Lieb projectors, a flipped place hops with amplitude 1 and two neighbouring ones feel a diagonal term of size q + 1/q (standard for the XXZ chain; sign and regime as for its bound states). **So there the crossing itself fixes pull/hop = q + 1/q, with nothing free.** On a line the threshold is 2, so a pair is bound for every q ≠ 1. On the face-centred lattice the threshold is 7.80, and q + 1/q is 2.01 at q = 1.1. So the same rule does not bind there near q = 1.
+
+**4. A pion vertex that depends on spin** needs the open choice of §5.18 and was not worked out.
+
+**What this changes.** Crowding is the first pull whose sign follows with no preferred direction. Its size depends on the four choices above. It does not separate the deuteron from two neutrons; the loops of §5.29 could.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
