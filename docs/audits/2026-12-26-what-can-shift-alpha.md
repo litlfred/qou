@@ -1,7 +1,7 @@
 # What can shift 1/α away from its tree value (2026-12-26)
 
 Issue #18438. Follows [the two-loop note](2026-12-23-two-loop-alpha-independence.md). Lean:
-`QOU/Electromagnetism/CouplingShift.lean` and `ForwardMotion.lean`, over any commutative ring, no `sorry`.
+`QOU/Electromagnetism/CouplingShift.lean`, `ForwardMotion.lean` and `PhotonLocalPhase.lean`, over any commutative ring, no `sorry`.
 No measured value is used. The paper's text is unchanged.
 
 **Every result here is given the added photon field (premise 1), which is conditional.** litlfred said on 2026-12-26, 21:55 UTC, that the
@@ -44,7 +44,7 @@ So the formula needs two statements that nothing given supplies:
 S2 touches the ruling of 2026-11-16 that virtual photons do not exist. In the usual theory the terms in `α` and `α²` are the
 ones with photons that are emitted and absorbed again. The one recorded exception is the constant −3/8 of the Lamb shift.
 
-## Update, 2026-12-27: the constant term has no source in motion or in the paper's pairs
+## Update, 2026-12-27: no source found for the constant term
 
 This narrows S1. Lean: `QOU/Electromagnetism/ForwardMotion.lean`, no `sorry`.
 
@@ -60,21 +60,29 @@ and that each hop is one step of it (the crossing clock, adopted on 2026-12-26 f
 **Creating and removing pairs is not excluded by this,** because each of its steps can go forward in time. But in the paper a pair comes from
 *two* photons: the lepton channel of `γ(φ)γ(ψ)` is `φ₀₁ψ₀ + φ₁ψ₀₁` (`def:breit-wheeler-pair-production`), and one photon alone has no term with three
 crossings. So creating a pair is of second order in the photon weights, and creating and removing it is of fourth order (by hand). If the weights are
-read as the field, this response has no second-order part, so `δ = 0`.
+read as the field, this response has no second-order part, so `δ = 0`. The next paragraph but one shows that this reading fails.
 
 | Term of `1/α` | Possible source | Status |
 |---|---|---|
-| `2/(3π)`, free of `α` | a response of second order in the field | none found: motion gives 1, the paper's pairs start at fourth order, harmonic forms have no field energy |
-| `αH(1 − h²α)` | the fourth-order response, averaged over a fluctuating field | the shape is possible; the coefficient is not computed |
+| `2/(3π)`, free of `α` | a response of second order in the field | none found: motion gives no shift, harmonic forms have no field energy, and the paper's pairs are not coupled to the field |
+| `αH(1 − h²α)` | a response of fourth order, averaged over a fluctuating field | the shape is possible; the coefficient is not computed |
 | `cα²` | the same at the next order | not computed |
 
-This does not prove that `2/(3π)` is absent. It says that every source looked at gives zero.
+This does not prove that `2/(3π)` is absent. It says that no source looked at gives it.
+
+**The photon weights are not the field of premise 1.** Lean: `QOU/Electromagnetism/PhotonLocalPhase.lean`, `no_local_phase`, for every `q` and any
+commutative ring. A field that charges feel must be able to make up for a separate choice of charge phase on each strand. Take one
+proton among neutrons on three strands. If `φ₀ + q⁻¹φ₀₁` and `φ₁ + qφ₀₁` are not zero divisors, a photon seen with phases `t₀, t₁, t₂` is again
+a photon, with the same value on three protons, only if the three phases are equal. *Why:* every photon commutes with isospin, so it has
+the state of isospin 3/2 as an eigenvector; separate phases turn that state into another one. So the reading "weights = field", used for the pairs
+above, does not hold for the T₃ part of the charge. The B/2 part is the same on every strand and gives no phase to a crossing (by hand).
+Hence the paper's pair production says nothing yet about a response to the field: neither zero nor `2/(3π)`.
 
 **What is missing now, exactly:**
 
-1. *How the photon weights `φ₀, φ₁, φ₀₁` of three neighbouring strands give the field on the links between them.* Without this neither the second-order
-   nor the fourth-order response is a number.
-2. *How a pair, once made, is removed again, and with which amplitude.* The paper defines the creation only.
+1. *A phase on the links.* The photon element needs a further factor that changes with the charge phase of each strand. Its weights cannot supply it.
+   This is the local charge symmetry that the shared baseline (5h) found missing for the bond; it is now shown for the photon too.
+2. *How a pair, once made, is removed again, and with which amplitude,* with those phases included. The paper defines the creation only.
 3. *That the photon field fluctuates.* For neutral strands the relation `ab − ba = 1` is now derived by summing over strands (PR 20180). That this
    mode is the field of premise 1 is not shown.
 
