@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:17:13Z
+updated_at: 2026-12-27T19:17:30Z
 parent: qou-1qhv
 ---
 
@@ -86,3 +86,6 @@ c04eb5bdd7: 13 i-k entries + 7 retargets. Dangling 307 -> 288. kattan-singerman2
 ## 2026-12-27 batch 20 (l..h range)
 Commit 48e27e86f4 on PR #20804: hasse1936, harris-mumford1982, harterich1999, humphreys1972introduction (+ retarget humphreys1972lie), hardy1940, katsura1971, jones1990, kleshchev2005linear, james1978. Dangling 255.
 Still unverified in l..h: lakshmibai-raghavan, lewittes-1963, lifshitz1946, lipkin1978, lima2006, loiudice1978, lowdin1950, leclerc-thibon1996 (arXiv only), livingston-moore-knotinfo, knotinfo, jacobi1829, jennings1990, khriplovich1986, kruppa1998, kuribayashi-kimura1990, hashizume1958, hashimoto2006, hartle1967, hellstrom2002. Range claim released.
+
+## 2026-12-27 claim: keys g back through c
+Claimed by thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm (coordinator 19:17Z), PR #20804. Exposition thread holds b.
