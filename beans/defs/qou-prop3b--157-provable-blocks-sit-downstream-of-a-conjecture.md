@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-27T19:39:58Z
+updated_at: 2026-12-27T19:44:40Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -567,3 +567,8 @@ Audit on the qou working tree: **58 violators**. (The figure 182 / 249 is the it
   - Conjectures with no Lean (star-homogenized, prolate-fcc, bohr, lichnerowicz).
   - Three where the ref is already a proved theorem (cosimplicial, photon-ir, four-term). These are owner calls.
 - Full table: /mnt/project-files/prop3b-slice4-2026-12-27/README.md, groups.md.
+
+## 2026-12-27 20:30Z owner card: "Open PR, Reeb next"
+- 9ca9305957 on PR #20785: the 3 mechanical carriers (58 -> 48).
+- b3d95dd607: CategoricalReebExists (nonzero theta_A; excludes the zero witness), a draft for owner review (48 -> 28).
+- Remaining 28: topological-mass x2 (7), CKRecursion (6), star-homogenized/prolate (6), dilog (3), bohr/lichnerowicz (3), cosimplicial (2), photon-ir, four-term, laplace-unique. Item-2 binding (271 candidates) is a separate step.
