@@ -540,6 +540,7 @@ import BraidKnotOctonion.Topology.PL.Schoenflies.PolytopeCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.Shift
 import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexBoundary
 import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexSplit
+import BraidKnotOctonion.Topology.PL.Schoenflies.SlabCuts
 import BraidKnotOctonion.Topology.PL.Schoenflies.Sphere
 import BraidKnotOctonion.Topology.PL.Schoenflies.Surgery
 import BraidKnotOctonion.Topology.PL.Seifert.AffineImage
