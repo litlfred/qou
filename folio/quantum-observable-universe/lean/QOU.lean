@@ -1831,6 +1831,8 @@ import MathlibExt.ThreeSymmetricSphereProduct
 import MathlibExt.ThreeSymmetricRightEnd
 import MathlibExt.ThreeSymmetricIsotropy
 import MathlibExt.ThreeSymmetricSubalgebra
+import MathlibExt.ThreeSymmetricSu2
+import MathlibExt.ThreeSymmetricSu2Jacobi
 import MathlibExt.ThreeSymmetricSu3
 import MathlibExt.ThreeSymmetricSu3List
 import MathlibExt.ThreeSymmetricUnique
