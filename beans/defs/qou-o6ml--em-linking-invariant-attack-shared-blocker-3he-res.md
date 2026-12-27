@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:18:09Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:05:00Z
 parent: qou-5vkl
 targets:
     - 'conj:binding-manybody-eq-jet-filtration'
@@ -2445,3 +2445,13 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 4 of 5" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ).
+
+## 2026-12-27 — route (1) at length ≥ 4 is already answered on the canonical carrier (thread "Drain stability beans, slice 4 of 5")
+
+The 2026-09-14 synthesis above names route (1) at length ≥ 4 as "the one that may close on its own … a computation nobody has run". On the **canonical (monotone) atom word** that computation is not needed, and the reason is already in the corpus.
+
+- `BraidKnotOctonion/MilnorTriplesAreDefinedExactlyWhereTheyVanish.lean` (docstring, scope (b)): the closure of a monotone braid is a connected sum of (2, k) torus links; components with lk = 0 share no summand, so a set of components with all pairwise lk = 0 spans a **split** sublink, and every Milnor invariant of length ≥ 2 vanishes on a split link.
+- A Milnor invariant μ̄(I) of any length is a genuine integer only when every shorter invariant on its indices vanishes, which includes every pairwise lk among the components in I. On this carrier that condition is exactly "separated", so the same split argument gives μ̄(I) = 0 for **every** length, not only 3. Where some lk ≠ 0 the invariant is a residue mod Δ, which is the Δ = 2 residual of `qou-2g9j` (measured 0 nonzero at length 3) and is not a new channel.
+- So on the monotone carrier route (1) has no integer-valued channel at any length. Scope (b) for that carrier, invariant cited: vanishing on split links plus the connected-sum decomposition. Nothing new was computed; this is the existing argument read at its full length, and the Lean file does not formalise μ̄ (deliberately).
+
+**What stays open, and where.** The argument needs a monotone word. A γγ-selected word is not monotone (the letter σ₀σ₁⁻¹ mixes signs), and `milnor_vanishing_is_generic_for_monotone_probe.py` measured nonzero μ̄ on about 1.9 % of non-monotone triples. So route (1) is live only on γγ words, and none is ruled yet (the #7741 candidate, `computations/probes/a3plus_gg_candidate/`, is a comparison arm). One structural caution for that probe, read from the candidate's docstring: its nucleon block is V³ "proton and neutron alike", so any invariant of the word alone is equal on ³H and ³He and cannot carry the mirror (charge) residual this bean targets. Charge could enter only as a label weighting over components, which is the "charge-labelled, not charge-coupled" problem noted above. Next honest step, if wanted: a preregistered probe of μ̄ (lengths 3 and 4) on the γγ candidate words at A = 2…4, with the Borromean control, reported as a comparison arm. Not run here.
