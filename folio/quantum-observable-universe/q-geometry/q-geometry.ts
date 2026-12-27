@@ -98,6 +98,8 @@ export default chapter({
         "categorical-lichnerowicz-proof",
         "dolbeault-reading-square",
         "dolbeault-reading-square-proof",
+        "twisted-dolbeault-square",
+        "twisted-dolbeault-square-proof",
         "categorical-lichnerowicz-dolbeault",
       ],
     }),
