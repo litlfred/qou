@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:54:33Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,8 @@ Umbrella epic exposing the complete 2026-11-23 evidence-backed repository backlo
 ## 2026-12-03 — parent repaired (stability hygiene, session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old parent `qou-hksc` is a session epic whose parent is the milestone `qou-5vkl`. Same rule as the owner-approved 2026-11-22 cleanup in `qou-w3yy` (nearest legal ancestor; orphans to a topical epic). No content change.
+
+
+## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
+
+Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.

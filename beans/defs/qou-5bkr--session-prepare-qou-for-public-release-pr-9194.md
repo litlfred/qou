@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-23T21:14:50Z
-updated_at: 2026-12-03T13:30:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-5vkl
 ---
 
@@ -29,3 +29,8 @@ Owner ruling 2026-11-24, "1 qou is platform later" (recorded in docs/coordinatio
 ## 2026-12-03 — status check: NOT done; owner-deferred (Stability migration sweep)
 Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 w478 and zo8u are completed. 1o0d and hdgf are drafts marked '[DEFERRED per owner]', and vluq (split into qou + qou-private) is todo. Stays open until the owner un-defers public release.
+
+
+## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
+
+Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.

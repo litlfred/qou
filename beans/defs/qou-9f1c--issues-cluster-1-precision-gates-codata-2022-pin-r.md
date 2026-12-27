@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-23T11:57:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-xip2
 ---
 
@@ -69,3 +69,8 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 
 - **2026-12-23T11:57:00Z (antigravity swarm):** Gate-Greening Batch 6 Ready PR **`#18285`** (`Refs #8010`, `Refs #17155`, branch `antigravity/9f1c-sodium-like-q0-anchor-2026-12-23`, head `d922c06ff239`, `MERGEABLE/CLEAN`, `KG-UPDATE: PASS`, all 8 QA gates green, 0 overlaps across 181 open PRs): exact Delta-E2 cancellation + `(l_a, l_b)` symmetry + bilinear Gram decomposition + hoisted Slater potentials in `sodium_like_second_order.py`, regenerating `sodium-like-second-order.witness.json` 100% bit-for-bit payload-identical with `q0Anchor = "independent"` (`q0_anchor_ratchet` NEW down to `13` combined with `#18091`, `#18153`, `#18167`, `#18215`).
 - **2026-12-23 (PR #18394, Ready):** Stamped `q0Anchor = "independent"` on the final 2 runnable `h2plus-certified-c5-*` certifiers (`certify_c5_dboc.py` `706s->33.7s` 21x & `certify_c5_nonad.py` `1160s->31.1s` 37x via certified FLINT Arb + moment-table speedup), driving `q0_anchor_ratchet` NEW down to `11` (`0` overlaps, `KG-UPDATE: PASS`).
+
+
+## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
+
+Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.

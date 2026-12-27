@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-24T07:30:00Z
+updated_at: 2026-12-27T14:12:00Z
 parent: qou-xip2
 ---
 
@@ -77,3 +77,8 @@ Limits: the axiom-guard check was that sources exist, not a Lean run. The 20 Con
 Merged 07:26:46Z (issue #18599; owner card tap 00:40:23Z, "Fix both"). `observations/substrate-parameter-locality` says "aether parameter", and the N53 row, the scorecard text and its generator say the cap is dropped. The N52 constant stays under qou-nq52.
 
 Left open: item 4 only. `scripts/generate-accuracy-scorecard.py --check` still reports `computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json` as older than its producer (seen on 2026-12-24 at de09db14d9). Rerunning that producer can change a scored value, so it needs the owner.
+
+
+## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
+
+Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
