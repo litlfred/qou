@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-casimir-quadratic-one-more-strand",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:casimir-quadratic-one-more-strand",
+  "kind": "proposition",
+  "title": "The quadratic equation of the Casimir when a strand is added",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uq-sl2-bialgebra",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-sum-is-casimir"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-casimir-quadratic-one-more-strand"
+  ],
+  "tags": [
+    "casimir",
+    "clebsch-gordan",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Nuclear.JimboEveryN.tensorV_cas_quadratic",
+  "text": "casimir-quadratic-one-more-strand.md",
+  "provenance": "authored"
+}

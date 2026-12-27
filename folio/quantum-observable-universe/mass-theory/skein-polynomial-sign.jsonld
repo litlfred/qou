@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-skein-polynomial-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:skein-polynomial-sign",
+  "kind": "proposition",
+  "title": "The sign of the nuclear Skein polynomial",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix"
+  ],
+  "tags": [
+    "skein-polynomial",
+    "transfer-matrix",
+    "markov-trace",
+    "positivity",
+    "nuclear"
+  ],
+  "leanRef": "qou:QOU.MassTheory.SkeinSign.skein_sign",
+  "text": "skein-polynomial-sign.md",
+  "provenance": "authored"
+}

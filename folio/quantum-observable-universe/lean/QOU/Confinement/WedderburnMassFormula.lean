@@ -5,6 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements.CatalanConstantSeriesPos
 
 /-!
 # Wedderburn Mass Formula — Algebraic Weights, Constants, and Parameterized Mass Split
@@ -13,7 +14,8 @@ Algebraic / rational core of the three-invariant Wedderburn atomic mass formula:
 
 * Closed-form baryon-level (`n = 3`) Wedderburn–Markov weights `w_sym = w_alt = 1 / [3]_q!` and
   `w_std = [2]_q² / [3]_q!`, their positivity for `q > 0`, and their sum identity.
-* Rational physical constants `m_p`, `m_n`, `m_e`, `catalan_G` (50-dps rational carrier), and
+* Rest masses `m_p`, `m_n`, `m_e` (arguments, no measured value stored), Catalan's constant
+  `catalan_G` (an alias of the series `QOU.Transcendental.Volumes.catalanConstant`), and
   `alpha_bind = m_e * 8 * catalan_G`.
 * Typeclass `HasHoefsmitData Z N`, `V_full`, and parameterized `bindingTermWith` /
   `wedderburnMassWith` for any extensive logarithm functional `logFn : ℝ → ℝ`.
@@ -47,9 +49,10 @@ structure RestMasses where
   /-- Electron rest mass. -/
   m_e : ℝ
 
-/-- Catalan's constant `G` (50-dps rational carrier). -/
+/-- Catalan's constant `G = ∑_{n ≥ 0} (-1)^n / (2n+1)^2`: a definitional alias of the one
+series definition `QOU.Transcendental.Volumes.catalanConstant` (no decimal carrier). -/
 -- Ref: [oeis-A006752] Decimal expansion of Catalan's constant — see folio/schema/references.ts
-noncomputable def catalan_G : ℝ := 0.91596559417721901505460351493238411077414937428167
+noncomputable def catalan_G : ℝ := QOU.Transcendental.Volumes.catalanConstant
 
 /-- Binding scale `α = m_e · 8 G`. -/
 noncomputable def alpha_bind (m_e : ℝ) : ℝ := m_e * 8 * catalan_G
@@ -233,10 +236,12 @@ theorem wedderburn_weights_q_only (q₁ q₂ : ℝ) (hq : q₁ = q₂) :
     (w_sym q₁, w_std q₁, w_alt q₁) = (w_sym q₂, w_std q₂, w_alt q₂) := by
   rw [hq]
 
-/-- **Numerical sanity check.** Catalan's constant is positive. -/
+/-- Catalan's constant is positive. The analytic argument (an even partial sum of the
+alternating series is a lower bound) lives behind the boundary, in
+`QOU.Transcendental.Volumes.catalanConstant_pos`. -/
 -- Ref: [oeis-A006752]
-theorem catalan_G_pos : 0 < catalan_G := by
-  unfold catalan_G; norm_num
+theorem catalan_G_pos : 0 < catalan_G :=
+  QOU.Transcendental.Volumes.catalanConstant_pos
 
 /-- The binding scale is positive when the electron mass is. -/
 -- Ref: [leitner2026] particle-interactions/wedderburn-mass-formula

@@ -16,8 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cup-eigenspace-vacuum-algebra",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-fundamental-object",
-    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality"
+    "papers/quantum-observable-universe/blocks/def-fundamental-object"
   ],
   "leanVerified": true,
   "text": "cup-eigenspace-vacuum-algebra-proof.md",

@@ -68,16 +68,6 @@ namespace QOU.StandardModel.N26ElectronWordAndKoidePhaseBridge
 
 /-! ## Constructive Ordered-Ring Helpers -/
 
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb
-  · exact hb
-  · exfalso
-    have hle : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb (le_of_lt ha)
-    rw [mul_zero] at hle
-    exact not_lt_of_ge hle hab
-
 private lemma sq_lt_sq_of_lt_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 < b ^ 2 := by
@@ -216,7 +206,7 @@ theorem specht21_meson_vs_electron_separation
   have hh_pos : 0 < q - qi := by
     have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
     have hq2 : (1 : R) ^ 2 < q ^ 2 := sq_lt_sq_of_lt_nonneg (by norm_num) h1
-    exact pos_of_pos_mul_pos hq0 (by rw [hmul]; linarith)
+    exact pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   have hdet_m : Mat2.det (Mat2.mul (spechtT0 q qi) (spechtT0 q qi)) = 1 := by
     simp only [Mat2.det, Mat2.mul, spechtT0]
     linear_combination (q * qi + 1) * hq
@@ -302,7 +292,7 @@ theorem evalLetter_trace_ne_zero
   have hh_pos : 0 < q - qi := by
     have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
     have hq2 : (1 : R) ^ 2 < q ^ 2 := sq_lt_sq_of_lt_nonneg (by norm_num) h1
-    exact pos_of_pos_mul_pos hq0 (by rw [hmul]; linarith)
+    exact pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   cases a <;> simp only [evalLetter, Mat2.tr, spechtT0, spechtT0Inv, spechtT1, spechtT1Inv] <;>
     (intro h; linarith)
 
@@ -435,11 +425,11 @@ theorem n26_electron_half_twist_unique_traceless_len3
     (a b c : Letter3) (hred : isReducedLen3 a b c = true) :
     Mat2.tr (evalLen3 q qi a b c) = 0 ↔ isHalfTwistLen3 a b c = true := by
   have hq0 : 0 < q := lt_trans zero_lt_one h1
-  have hqi0 : 0 < qi := pos_of_pos_mul_pos hq0 (by rw [hq]; exact zero_lt_one)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
   have hh_pos : 0 < q - qi := by
     have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hq
     have hq2 : (1 : R) ^ 2 < q ^ 2 := sq_lt_sq_of_lt_nonneg (by norm_num) h1
-    exact pos_of_pos_mul_pos hq0 (by rw [hmul]; linarith)
+    exact pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   have hq2_pos : 0 < q ^ 2 + qi ^ 2 := by
     have h1p : 0 < q ^ 2 := pow_pos hq0 2
     have h2p : 0 < qi ^ 2 := pow_pos hqi0 2

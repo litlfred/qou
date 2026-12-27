@@ -26,7 +26,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
 
 /-- **Some `SU(3)` field on the `2⁴` lattice has charge at most `-2`.** -/
 theorem exists_overlapCharge_le (h3 : finrank ℂ V = 3) :
-    ∃ U : Link 2 → SU V, overlapCharge 2 (3 / 2) U ≤ -2 := by
+    ∃ (b : OrthonormalBasis (Fin 3) ℂ V) (U : Link 2 → SU V),
+      IsFluxField b (fun l => (op (U l) : V →ₗ[ℂ] V)) ∧ overlapCharge 2 (3 / 2) U ≤ -2 := by
   let b : OrthonormalBasis (Fin 3) ℂ V := (stdOrthonormalBasis ℂ V).reindex (finCongr h3)
   let D : (Fin 3 → ℂ) → V →L[ℂ] V := fun d =>
     LinearMap.toContinuousLinearMap (b.toBasis.constr ℂ fun k => d k • b k)
@@ -74,14 +75,16 @@ theorem exists_overlapCharge_le (h3 : finrank ℂ V = 3) :
   choose U X hX hU using hex
   have hXs : ∀ (x : Fin 16) (μ : Fin 4), X (site x, μ) = x := fun x μ =>
     Fin.ext (congrArg Fin.val ((site_inj _ _).1 (hX (site x, μ))))
-  refine ⟨U, charge_le (b := b) ⟨fun x μ k => ?_, fun x μ k => ?_⟩⟩
-  · have h := hU (site x, μ)
-    rw [hXs] at h
-    change op (U (site x, μ)) (b k) = _
-    rw [op, h, hD]
-  · have h := hU (site x, μ)
-    rw [hXs] at h
-    change ContinuousLinearMap.adjoint (op (U (site x, μ))) (b k) = _
-    rw [op, h, hadj, hD]
+  have hf : IsFluxField b fun l => (op (U l) : V →ₗ[ℂ] V) := by
+    refine ⟨fun x μ k => ?_, fun x μ k => ?_⟩
+    · have h := hU (site x, μ)
+      rw [hXs] at h
+      change op (U (site x, μ)) (b k) = _
+      rw [op, h, hD]
+    · have h := hU (site x, μ)
+      rw [hXs] at h
+      change ContinuousLinearMap.adjoint (op (U (site x, μ))) (b k) = _
+      rw [op, h, hadj, hD]
+  exact ⟨b, U, hf, charge_le hf⟩
 
 end QOU.Transcendental.Confinement.SU3WilsonAreaLaw

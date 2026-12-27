@@ -35,7 +35,7 @@
     "left-right-symmetry",
     "neutron-lifetime"
   ],
-  "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.TwoStageWeinbergThresholdRGClass",
+  "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThreeStageRG.ThreeStageWeinbergThresholdRGClass",
   "text": "two-stage-weinberg-chiral-threshold-conjecture.md",
   "provenance": "authored"
 }
