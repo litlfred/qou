@@ -20,6 +20,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 
@@ -103,15 +104,15 @@ def main():
         if sel:
             bands[f"{lo}-{hi}"] = {"cells": len(sel), "max_gap_Eh": sci(max(sel))}
     OUT.write_text(json.dumps([{"R0": str(R0), "R1": str(R1), "lo": [str(A), str(B)],
-                                "hi": [[str(a), str(b)] for a, b in ups]} for R0, R1, (A, B), ups in cs]) + "\n")
+                                "hi": [[str(a), str(b)] for a, b in ups]} for R0, R1, (A, B), ups in cs], default=_mpf_strict_json_default) + "\n")
     wmax = max(ws)
     out = {"computation": "h2plus-certified-c2", "issue": 14736, "points": len(pts), "cells": len(cs),
            "bands": bands, "max_gap_Eh": sci(wmax[0]), "worst_cell": [str(wmax[1]), str(wmax[2])],
            "assertions": [{"name": "every_cell_nonnegative_gap", "passed": all(w >= 0 for w, _, _ in ws)}]}
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
     WIT.write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units"), indent=2) + "\n")
-    print(json.dumps(out, indent=1))
+        reason="reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units"), indent=2, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

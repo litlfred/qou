@@ -140,4 +140,19 @@ structure CategoricalQConnection (C : Type u) [CategoryTheory.Category.{v} C]
   nabla_q_formula :
     nabla_q = qinv • nabla + (1 - qinv) • (xi_contract_nabla ≫ theta_nabla)
 
+/-- At `q = 1`, the q-connection reduces to the classical connection.
+    Moved here 2026-12-27 from the content-block copy
+    `dynamics-of-the-vacuum/categorical-q-connection.lean` and restated for the
+    `nabla_q` field (owner card 2026-12-27, one definition per name). -/
+theorem CategoricalQConnection.nabla_q_classical {C : Type u}
+    [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear Archimedean.R_q C]
+    (cqc : CategoricalQConnection C) (hq : cqc.q = 1) :
+    cqc.nabla_q = cqc.nabla := by
+  have hinv : cqc.qinv = 1 := by
+    have h := cqc.q_unit
+    rw [hq, one_mul] at h
+    exact h
+  rw [cqc.nabla_q_formula, hinv, sub_self, zero_smul, add_zero, one_smul]
+
 end QOU

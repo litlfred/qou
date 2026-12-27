@@ -12,4 +12,4 @@ where the terms $\pm X^{m+2}$ cancel, the terms $(-1)^{m+1}X$ and $(-1)^m X$ can
 
 *Item 3.* $X^{2n} - 1 = (X^n + 1)(X^n - 1)$, and by item 2 the first factor is $D_{2g}\,(X + 1)$. So $X^{2n} - 1 = D_{2g}\cdot (X + 1)(X^n - 1)$. $\square$
 
-The continuant is the expansion of $\det(V - X V^{\mathsf T})$ along its last row, which would make $D_{2g}$ the Alexander polynomial of $T(2, n)$ and item 3 the statement that its monodromy has order dividing $2n$; that expansion is not part of this proposition.
+By item 2, $D_{2g}$ is the sum $1 - X + X^2 - \cdots + X^{n-1}$, which is [the Alexander polynomial of $T(2, n)$](#prop:one-variable-alexander-torus-links). The continuant is also the expansion of $\det(V - X V^{\mathsf T})$ along its last row, and with it item 3 says that the monodromy has order dividing $2n$; that expansion is not part of this proposition.

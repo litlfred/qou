@@ -7,6 +7,7 @@ import qou_substrate.precision as _P
 _P.set_compute_dps()
 import composite_beta_error_split_probe as P
 from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 mpf = mp.mpf
 rows, qn = P.load(); meas, bame = P.measured_set(); dqn = qn - P.QN_EXP
 T = []
@@ -56,6 +57,6 @@ out = dict(n=n, total_sq_err_MeV2=mp.nstr(tot, 6), groups=res,
            B5_enrichment_asym_ge_0_2=mp.nstr(B5, 4), B5_holds=bool(B5 > mpf("1.3")),
            next_largest_driver=dict(partition=best[0][0], group=best[0][1], sq_err_share=mp.nstr(best[0][2], 4), enrichment=mp.nstr(best[0][3], 4)) if best else "diffuse (none above 1.3)",
            ranked_over_1_3=[dict(partition=a, group=b, share=mp.nstr(c, 4), enrichment=mp.nstr(d, 4)) for a, b, c, d in best])
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(HERE, "beta-error-drivers.witness.json"),
     q0_stamped(dict(description="Diagnostic: beta Q squared-error concentration by group; nothing wired.", allPassed=True, checks=dict(n=n == 1009), data=out), "proton"))

@@ -26,7 +26,21 @@ For (b), expand the dot product: $(f\xi)\cdot(f\,C) = f^2\,(\xi\cdot C)$, and $(
 
 Both identities hold over any commutative ring; they use no metric beyond the dot and cross products of $\mathbb{R}^3$.
 
-**Remark (the differential-form reading).** Three standard identities of vector calculus on $D$ turn (a) and (b) into statements about $\varTheta$: $d\xi^\flat(v, w) = \mathrm{curl}\,\xi\cdot(v\times w)$, $\xi^\flat\wedge d\xi^\flat = (\xi\cdot\mathrm{curl}\,\xi)\,\mathrm{vol}$, and the product rule $\mathrm{curl}(h\xi) = h\,\mathrm{curl}\,\xi + \nabla h\times\xi$. They are inputs here, not proved. With them, on $D_\omega$:
+Three identities of vector calculus turn (a) and (b) into statements about $\varTheta$. Let $A$ be a commutative ring with three derivations $\partial_1, \partial_2, \partial_3$; for $D_\omega$ this is the ring of smooth functions with the partial derivatives. Vector fields $V$ and covector fields $\alpha$ are triples in $A$. Write $V(h) = \sum_i V_i\,\partial_i h$, $[V, W]_j = V(W_j) - W(V_j)$ and $d\alpha(V, W) = V(\alpha\cdot W) - W(\alpha\cdot V) - \alpha\cdot[V, W]$.
+
+*(c)* $d\alpha(V, W) = \mathrm{curl}\,\alpha\cdot(V\times W)$.
+
+*(d)* $(\alpha\wedge d\alpha)(U, V, W) = (\alpha\cdot\mathrm{curl}\,\alpha)\;U\cdot(V\times W)$.
+
+*(e)* $\mathrm{curl}(h\alpha) = h\,\mathrm{curl}\,\alpha + \nabla h\times\alpha$ for $h \in A$.
+
+**Proof.** (c) In $V(\alpha\cdot W) = \sum_{i,j} V_i\,\partial_i(\alpha_j W_j)$ the product rule gives $\sum V_i W_j\,\partial_i\alpha_j + \alpha\cdot V(W)$, where $V(W)$ is the triple $V(W_j)$. The same holds with $V$ and $W$ exchanged, and the bracket removes exactly the terms that differentiate $V$ or $W$. What remains is $\sum_{i,j} \partial_i\alpha_j\,(V_i W_j - V_j W_i) = \sum_{i<j} (\partial_i\alpha_j - \partial_j\alpha_i)(V_i W_j - V_j W_i)$. Up to a common sign, the three factors on the left are the components of $\mathrm{curl}\,\alpha$ and the three on the right those of $V\times W$.
+
+(d) By (c), the left side is the sum of $(\alpha\cdot U)\;\mathrm{curl}\,\alpha\cdot(V\times W)$ over the cyclic permutations of $U, V, W$. The identity $(U\cdot(V\times W))\,\alpha = (\alpha\cdot U)\,V\times W + (\alpha\cdot V)\,W\times U + (\alpha\cdot W)\,U\times V$ expands $\alpha$ in the three cross products, and its dot product with $\mathrm{curl}\,\alpha$ is the claim.
+
+(e) Each component of the curl is a difference $\partial_i(h\alpha_j) - \partial_j(h\alpha_i)$, and the product rule splits it into the two terms on the right. $\square$
+
+**The Levi datum of $\ker\varTheta$.** With $\alpha = f\,\xi^\flat$ these identities give, on $D_\omega$:
 
 - $d\varTheta = df\wedge\xi^\flat + f\,d\xi^\flat$, and $df\wedge\xi^\flat$ vanishes on $\xi^\perp$ and wedges to zero against $\varTheta$. Hence $\varTheta\wedge d\varTheta = f^2\,(\xi\cdot\mathrm{curl}\,\xi)\,\mathrm{vol}$, and $\ker\varTheta$ is a contact structure at $x$ exactly when $(\xi\cdot\mathrm{curl}\,\xi)(x) \neq 0$, independently of $f$.
 - By (a), the restriction of $d\varTheta$ to $\ker\varTheta$ is $f\,(\xi\cdot\mathrm{curl}\,\xi)$ times the area form $\xi\cdot(v\times w)$ of the plane. The Levi datum of $\ker\varTheta$ is this one scalar: there is no pair of Levi eigenvalues and no Levi condition number in dimension $3$.

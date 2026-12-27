@@ -1,3 +1,5 @@
+The construction of CO$_2$ proceeds in three stages.
+
 **Stage 1: Constituent atoms**
 
 - Carbon: $\mathcal{A}_C \in H_{18}(q)$, valence 4
