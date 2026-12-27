@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vpqf",
+  "dcterms:title": "Rename the 24 Lean names declared in two modules, so the whole library imports at once (issue 20905)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-27T18:25:06Z",
+  "dcterms:modified": "2026-12-27T18:25:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vpqf--rename-the-24-lean-names-declared-in-two-modules-s.md"
+  },
+  "dcterms:description": "litlfred/qou#20905 lists 24 Lean declaration names that appear in two modules. Because of them the whole library cannot be imported at once. One pair is confirmed with Lean; the others come from a text scan. This is a non-math chore: confirm each pair with Lean, rename or merge the duplicates, and update the references.\n\n## 2026-12-27 18:25Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo)."
+}
