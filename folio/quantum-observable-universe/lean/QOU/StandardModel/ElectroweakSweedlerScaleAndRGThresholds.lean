@@ -6,9 +6,6 @@ import QOU.StandardModel.ElectroweakVevGaps
 import QOU.BraidsAndKnots.HiggsCategoricalMassFormula
 import QOU.Core.CategoricalHiggsIdempotent
 
--- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
-set_option backward.isDefEq.respectTransparency false
-
 /-!
 # QOU.StandardModel.ElectroweakSweedlerScaleAndRGThresholds — Sweedler `(q² - 1)^k` EWSB Scale
 # Reconciliation, Split-Bundle Goldstone/Higgs Stability, and Exact 1- and 2-Loop SM RG Thresholds
@@ -718,7 +715,7 @@ theorem sm_twoLoop_matrix_three_gen :
     smTwoLoopBeta (3 : K) 1 2 0 = 11 * ⅟(2 : K) * ⅟(5 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 1 = 9 * ⅟(2 : K) ∧
     smTwoLoopBeta (3 : K) 1 2 2 = -26 := by
-  dsimp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
+  simp only [smTwoLoopBeta, smTwoLoopTerm, smC2Adjoint, smKron, smQL, smURc, smDRc, smLL, smERc,
     smHiggs, multipletS2, multipletC2, s2U1, s2SU2, s2SU3, c2U1]
   have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
   have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
