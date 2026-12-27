@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
     "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
-    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling"
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling",
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement"
   ],
   "proofSketch": true,
   "text": "gravity-spectral-prefactor-proof.md",

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-borromean-complement",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:borromean-complement",
+  "kind": "theorem",
+  "title": "The complement of the Borromean rings is two regular ideal octahedra, with volume $8G$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-borromean-octahedral-tiling",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-borromean-complement"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "tags": [
+    "borromean",
+    "hyperbolic-volume",
+    "octahedron",
+    "ideal-tetrahedron",
+    "knot-complement",
+    "catalan"
+  ],
+  "leanRef": "qou:QOU.Core.BorromeanComplement.borromean_quotient",
+  "text": "borromean-complement.md",
+  "provenance": "authored"
+}
