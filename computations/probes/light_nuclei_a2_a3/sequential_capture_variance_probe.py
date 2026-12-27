@@ -21,6 +21,8 @@ import sys
 import time
 from fractions import Fraction
 
+import flint
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 _src = open(os.path.join(HERE, "a3_bonds_generic_z_probe.py")).read().split("BOND_SETS =")[0]
@@ -64,10 +66,11 @@ def q0_exact():
 
 
 def ev(p, h, z):
-    s = Fraction(0)
-    for (a, b), c in p.to_dict().items():
-        s += Fraction(int(c.numer()), int(c.denom())) * h ** int(a) * z ** int(b)
-    return s
+    """Exact value of p(h, z) at rationals h, z (flint evaluation; same Fraction as a term sum)."""
+    v = p(flint.fmpq(h.numerator, h.denominator), flint.fmpq(z.numerator, z.denominator))
+    return Fraction(int(v.p), int(v.q))
+
+
 
 
 def run(A, order, variant, q0=None):
