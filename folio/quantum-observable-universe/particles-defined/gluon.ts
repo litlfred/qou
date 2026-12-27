@@ -1,10 +1,13 @@
 import { definition } from "../../schema/builders";
 
+/** Owner card tap 2026-12-27 14:00Z, "Yes, definition and new names". The operators on the (3,1)
+ *  block that this label named before are `def:four-strand-octet-operators`. */
 export default definition({
   label: "def:gluon",
   title: "Gluon",
-  tags: ["gluon", "jucys-murphy", "hecke-algebra", "seminormal"],
-  defines: ["gluon"],
-  lean: { ref: "qou:QOU.StandardModel.Particles.IsGluon", validation: "not_checked" },
-  uses: ["def:quark"],
+  tags: ["gluon", "octet", "quantum-group", "inactive-pair"],
+  defines: ["gluon", "gluon-octet"],
+  lean: { ref: "qou:QuantumWeight.QWt.isCompl_ker_cup", validation: "not_checked" },
+  uses: ["def:quark", "def:labelled-mass-trace", "def:fixed-strand-q-ilp"],
+  proofNotes: "At n = 2 the referenced theorem is the sum of the octet (the kernel of the quantum trace qtr) and the singlet. The rank 8 is finrank_ker_qtr, and over a field the octet is irreducible: octet_irreducible, both in the same file. They cover the colour factor only. The isospin factor and the map Ad ⊗ W → W are not in Lean here.",
 });

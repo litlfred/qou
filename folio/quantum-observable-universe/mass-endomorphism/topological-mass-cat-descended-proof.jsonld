@@ -15,7 +15,7 @@
   "title": "Proof of the trace identity for the descended term",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-topological-mass-cat-descended",
-    "papers/quantum-observable-universe/blocks/rem-topological-mass-cat-descended-mass-reading"
+    "papers/quantum-observable-universe/blocks/prop-descended-integrand-density"
   ],
   "text": "topological-mass-cat-descended-proof.md",
   "provenance": "authored"
