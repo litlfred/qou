@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:05:00Z
+updated_at: 2026-12-27T05:20:00Z
 parent: b9cj
 ---
 
@@ -35,9 +35,10 @@ This epic is the one place that lists every connection, its status, the routes t
 | Bring's systole torus and the equatorial Podleś sphere | They share an algebra but not a central value: M + M⁻¹ is 648 + 1050φ for Bring and −2 for the sphere (exact) | no | qou-geoe, for the sentence in `bring-systole-torus-skein.md` |
 | Arctan (Cayley) chart | Lean on the U(1) fibre; on Bring it sees the 12 + 12 split as √5 ↦ −√5 (Lean and exact computation, not on main yet) | at q ≠ 1 only on the equator | none (qou-geog) |
 | **Smoothing X = {Σxᵢ² = 1, Σxᵢ³ = 0} of Bring's cone: its boundary is UT(Σ₄), it lies in SL(2,ℂ), and X/± is the Clebsch cubic surface without Bring's curve** | By hand, with exact checks. It gives an S₅-map UT(Σ₄) → SU(2), of degree 0 | yes | qou-geo1: the page |
+| Loop (skein) algebra of Bring's surface, with S₅ acting for every q | Lean for the action, not on main yet; it is not a quantum version of Bring itself. Its level's ħ is tied to q by construction, Bring's own ħ = 1/N is not | no | qou-geot: what selects s in log q = π/s, and litlfred's choice of premise |
 | Closed surface with vertices at the 24 pentagon centres | Exact: every side has shear ζ₅ and every diagonal has shear 1; no Laurent-polynomial trace formula at generic q by this route | the values are classical | none (qou-geoh) |
-| ε = 5 twist: arctan, tanh and Bring's rulings as one family | ε = 5 from a real q₀ is impossible for generic q (Lean) and says nothing over ℝ, where 5 is a square; ε = 5 comes from the A₄ discriminant | mixed | none (qou-geoi) |
-| Figure-eight knot and Bring's unit tangent bundle: UT(Bring) minus 20 closed geodesics is the S₅-cover of the figure-eight complement | Dehornoy 2024 cited; representation in (−1, φ) in Lean; homology checked exactly; image Δ(2,4,5) by hand | yes | the orientation step, and Lean for the image (`/mnt/project-files/bring-primes-2026-12-27/results.md`) |
+| ε = 5 twist: arctan, tanh and Bring's rulings as one family | impossible for an indeterminate q (Lean); a real q gives √5 only if it is chosen (q = φ), which is excluded; 5 is a square over ℝ; ε = 5 comes from the A₄ discriminant | mixed | none (qou-geoi) |
+| Figure-eight knot and Bring's unit tangent bundle: UT(Bring) minus 20 closed geodesics is the S₅-cover of the figure-eight complement | Dehornoy 2024 cited; representation in (−1, φ) in Lean; homology checked exactly; image Δ(2,4,5) by Poincaré's theorem (cited), angles computed | yes | Lean for the image (`/mnt/project-files/bring-primes-2026-12-27/results.md`) |
 | Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
 | ℙ¹ or the Podleś sphere as directions in space | Reading only; not in the paper | open | qou-geok |
 | Exceptional divisor and Reeb flow | The divisor is not constructed; the pages disagree on wording | open | qou-geol, qou-geom, qou-y2ko |
