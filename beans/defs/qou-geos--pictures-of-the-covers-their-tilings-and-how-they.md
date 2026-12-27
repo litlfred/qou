@@ -47,3 +47,5 @@ Open: which pictures go into the paper, asked on a card.
 ## Placed in the paper, 2026-12-27
 
 litlfred chose "Place the five settled ones": pictures 1, 2, 3, 4 and 7 are in PR 20589 (four on Bring's surface, one in q-geometry), handed to the merge steward. Still to place: 5 (by hand, needs a proof), 6 and 9 (their Lean is not on main), 8 (needs three choices, qou-geoj), 10 (contains a reading, qou-geok).
+
+2026-12-27: five of the ten pictures are on main (PR #20589). The other five wait: one drawn by hand, two on proofs not on main, one on three choices, one on a reading.

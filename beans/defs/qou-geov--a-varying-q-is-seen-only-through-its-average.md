@@ -22,6 +22,8 @@ Also in Lean, not on main: a natural S₅-invariant loop value on Bring's surfac
 
 Files: `/mnt/project-files/bring-geometry-2026-12-27/varying-q/`. litlfred is asked on card `cmsg_01H9cBvdoT3vcjHkS7QAyTqg3taL2Wvk4cM5A5yHxnks87`.
 
+litlfred chose "Add it and fix the sentence" (13:46Z). PR #20784, issue #20761. The loop value and the double-cover file are not in it.
+
 ## Done when
 
 The proof is on main or litlfred declines it, and the paper names one coaction on the aether.
