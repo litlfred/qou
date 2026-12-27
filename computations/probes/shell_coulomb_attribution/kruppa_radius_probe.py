@@ -111,6 +111,98 @@ def kruppa_dE(lv, lv0, npart, gamma):
     return float(S - Et), nbound
 
 
+
+# ── mpmath twins (owner ruling 2026-12-27: port the shell solver to mpmath) ──
+# Same continuum-safe Strutinsky as `cum` / `box_levels` / `kruppa_dE`, in mpf.
+# The Fermi level is the exact root of N(lam) = npart, found by a bracketed
+# Anderson-Bjorck solve instead of 100 float halvings.
+_LAG2_MP = (mp.mpf(15) / 8, mp.mpf(-5) / 2, mp.mpf(1) / 2)
+
+
+def cum_mp(t):
+    """`cum` for one point, in mpf."""
+    t = mp.mpf(t)
+    e = mp.exp(-t * t)
+    sq = mp.sqrt(mp.pi)
+    I = [sq / 2 * (1 + mp.erf(t)), -e / 2]
+    for k in range(2, 6):
+        I.append(mp.mpf(k - 1) / 2 * I[k - 2] - t ** (k - 1) * e / 2)
+    n0 = mp.fsum(_LAG2_MP[j] * I[2 * j] for j in range(3)) / sq
+    n1 = mp.fsum(_LAG2_MP[j] * I[2 * j + 1] for j in range(3)) / sq
+    return n0, n1
+
+
+def box_levels_mp(A, r0, C, free, rng=None):
+    """`box_levels` in mpf: (energies, degeneracies), sorted."""
+    r0 = mp.mpf(r0)
+    lam_pi = mp.mpf(P.ce.LAMBDA_BAR_PI_FM)
+    R = r0 * mp.cbrt(A)
+    Rb = R + 8 * lam_pi
+    n = int(Rb * F.NGRID_PER_FM)
+    h = Rb / (n + 1)
+    if free:
+        V = [mp.mpf(0)] * n
+    else:
+        rho = 3 / (4 * mp.pi * r0 ** 3)
+        kF = mp.cbrt(3 * mp.pi ** 2 * rho / 2)
+        hb2m = mp.mpf(P.ce.HBAR_C_MEV_FM) ** 2 / mp.mpf(P.M_NUCLEON_MEV)
+        V0 = hb2m * kF ** 2 / 2 + mp.mpf(SBAR[A])
+        rng = lam_pi if rng is None else mp.mpf(rng)
+        f0 = F.fold_shape_mp(0, R, rng)
+        V = [-V0 * F.fold_shape_mp(h * (i + 1), R, rng) / f0 for i in range(n)]
+    hw = P.hbar_omega(A)
+    C = mp.mpf(C)
+    lv = []
+    for l in range(LMAX + 1):
+        ev = F.radial_levels_mp(V, h, l, 40)
+        if C == 0 or free:
+            lv.extend((e, 2 * (2 * l + 1)) for e in ev)
+            continue
+        for tj2 in ([1] if l == 0 else [2 * l + 1, 2 * l - 1]):
+            ls = mp.mpf(l) / 2 if tj2 == 2 * l + 1 else -mp.mpf(l + 1) / 2
+            lv.extend((e + C * hw * ls, tj2 + 1) for e in ev)
+    lv.sort(key=lambda t: t[0])
+    return [e for e, _ in lv], [d for _, d in lv]
+
+
+def kruppa_dE_mp(lv, lv0, npart, gamma):
+    """`kruppa_dE` in mpf: (shell correction, bound-level count)."""
+    e, d = lv
+    e0, d0 = lv0
+    gamma = mp.mpf(gamma)
+    acc, idx = 0, len(e) - 1
+    for i, di in enumerate(d):
+        acc += di
+        if acc >= 420:
+            idx = i
+            break
+    cut = max(e[idx], mp.mpf(0)) + 5 * gamma
+    keep = [(a, b) for a, b in zip(e, d) if a <= cut]
+    keep0 = [(a, b) for a, b in zip(e0, d0) if a <= cut]
+    left, S = npart, mp.mpf(0)
+    for ei, di in keep:
+        take = min(di, left)
+        S += take * ei
+        left -= take
+        if left == 0:
+            break
+
+    def Nt(lam):
+        return (mp.fsum(di * cum_mp((lam - ei) / gamma)[0] for ei, di in keep)
+                - mp.fsum(di * cum_mp((lam - ei) / gamma)[0] for ei, di in keep0) - npart)
+
+    lo, hi = keep[0][0] - 6 * gamma, cut - 4 * gamma
+    lam = mp.findroot(Nt, (lo, hi), solver="anderson")
+    Et = mp.mpf(0)
+    for ei, di in keep:
+        a0, a1 = cum_mp((lam - ei) / gamma)
+        Et += di * (ei * a0 + gamma * a1)
+    for ei, di in keep0:
+        b0, b1 = cum_mp((lam - ei) / gamma)
+        Et -= di * (ei * b0 + gamma * b1)
+    nbound = sum(di for ei, di in keep if ei < 0)
+    return S - Et, nbound
+
 SBAR = {}
 
 
