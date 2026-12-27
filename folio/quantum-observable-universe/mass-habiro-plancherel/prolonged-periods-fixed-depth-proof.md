@@ -27,7 +27,5 @@ a_D^{(n+d)} = \sum_{j<d} c_j\,a_D^{(n+j)},
 $$
 a depth-$d$ linear recurrence with $n$-independent kernel $c$. Hence a fixed-depth
 recurrence on the prolonged periods exists, with depth bounded by
-$\mathrm{rank}\, V$. Identifying $d$ and $c$ with the Bring Picard--Fuchs
-operator is the remaining (identification) half of
-[The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module](#conj:qdifference-kernel-prolongation-symbol).
+$\mathrm{rank}\, V$.
 $\qquad\blacksquare$
