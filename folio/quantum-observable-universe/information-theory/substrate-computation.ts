@@ -17,6 +17,8 @@ export default remark({
     "rem:toffoli-q-and",
     "prop:toffoli-lp-stability",
     "prop:q-game-of-life",
+    "prop:flip-amplitude-and-part",
+    "prop:toffoli-circuits-reversible-functions",
     "prop:reeb-turing-completeness-classical",
   ],
   cites: ["thooft2016"],

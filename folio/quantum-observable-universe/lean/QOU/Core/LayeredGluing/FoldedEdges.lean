@@ -56,15 +56,15 @@ instance (w : Fin (m + 1) → Bool) (u : Name) : Decidable (IsTopName w u) := by
 def merge (w : Fin (m + 1) → Bool) (u : Name) : Name := if IsTopName w u then below w m .a 0 else u
 
 /-- The name of the edge of a flag. -/
-def name (w : Fin (m + 1) → Bool) (φ : Flag (m * 2)) : Name :=
+def edgeName (w : Fin (m + 1) → Bool) (φ : Flag (m * 2)) : Name :=
   let x := finProdFinEquiv.symm φ.1
   merge w (nameOf (below w x.1) (.new x.1) x.2 φ.2.1 φ.2.2)
 
 variable {w : Fin (m + 1) → Bool}
 
 theorem name_cell (i : Fin m) (c : Fin 2) (k l : Fin 4) :
-    name w (cell i c, k, l) = merge w (nameOf (below w i) (.new i) c k l) := by
-  simp only [name, cell, Equiv.symm_apply_apply]
+    edgeName w (cell i c, k, l) = merge w (nameOf (below w i) (.new i) c k l) := by
+  simp only [edgeName, cell, Equiv.symm_apply_apply]
 
 /-- Going up through a face, or down, does not change the name. -/
 theorem nameOf_cross {α : Type*} (L : Bool) (g : Slope → Fin 2 → α) (f f' : Fin 2 → α) (c : Fin 2) (k l : Fin 4) (hkl : k ≠ l) :
@@ -105,7 +105,7 @@ theorem merge_eq {u v : Name} (h : u = v ∨ IsTopName w u ∧ IsTopName w v) : 
 
 /-- **The name of an edge does not change along its cycle.** -/
 theorem name_next {φ : Flag (m * 2)} (hφ : φ.2.1 ≠ φ.2.2) :
-    ((folded w).next φ).2.1 ≠ ((folded w).next φ).2.2 ∧ name w ((folded w).next φ) = name w φ := by
+    ((folded w).next φ).2.1 ≠ ((folded w).next φ).2.2 ∧ edgeName w ((folded w).next φ) = edgeName w φ := by
   obtain ⟨t, k, l⟩ := φ
   obtain ⟨i, c, rfl⟩ := exists_cell t
   have hφ : k ≠ l := hφ
@@ -172,7 +172,7 @@ theorem exists_onDifferentEdges (hm : 0 < m) : ∃ e : Fin (m * 2) → Flag (m *
     have h3 : B.card = (A \ {below w m .a 1, below w m .b 0, below w m .b 1}).card := rfl
     omega
   -- every name belongs to a flag
-  have hex : ∀ u ∈ B, ∃ φ : Flag (m * 2), φ.2.1 ≠ φ.2.2 ∧ name w φ = u := by
+  have hex : ∀ u ∈ B, ∃ φ : Flag (m * 2), φ.2.1 ≠ φ.2.2 ∧ edgeName w φ = u := by
     intro u hu
     obtain ⟨hu, hu'⟩ := Finset.mem_sdiff.1 hu
     have hmu : merge w u = u := by
@@ -204,20 +204,20 @@ theorem exists_onDifferentEdges (hm : 0 < m) : ∃ e : Fin (m * 2) → Flag (m *
   let g : Fin (m * 2) ≃ C := (finCongr hC'.symm).trans C.equivFin.symm
   choose f hf hf' using fun t => hex (g t) (hC (g t).2)
   refine ⟨f, hf, fun s t hst => ?_⟩
-  have key : ∀ n, ((folded w).next^[n] (f s)).2.1 ≠ ((folded w).next^[n] (f s)).2.2 ∧ name w ((folded w).next^[n] (f s)) = name w (f s) := by
+  have key : ∀ n, ((folded w).next^[n] (f s)).2.1 ≠ ((folded w).next^[n] (f s)).2.2 ∧ edgeName w ((folded w).next^[n] (f s)) = edgeName w (f s) := by
     intro n
     induction n with
     | zero => exact ⟨hf s, rfl⟩
     | succ n ih =>
       rw [Function.iterate_succ_apply']
       exact ⟨(name_next ih.1).1, (name_next ih.1).2.trans ih.2⟩
-  have hflip : name w (AngledGluing.flip (f t)) = name w (f t) := by
+  have hflip : edgeName w (AngledGluing.flip (f t)) = edgeName w (f t) := by
     have : ∀ (c' : Fin 2) (k l : Fin 4), edgeOf c' l k = edgeOf c' k l := by decide
     generalize f t = φ
     change merge w (nameOf _ _ _ φ.2.2 φ.2.1) = merge w (nameOf _ _ _ φ.2.1 φ.2.2)
     rw [nameOf, nameOf, this]
     rfl
-  have hne : name w (f t) ≠ name w (f s) := by
+  have hne : edgeName w (f t) ≠ edgeName w (f s) := by
     rw [hf', hf']
     exact fun h => hst (g.injective (Subtype.ext h)).symm
   constructor <;> intro h <;> obtain ⟨n, hn⟩ := (mem_cycleFlags folded_wellFormed).1 h <;> have h := (key n).2 <;> rw [hn] at h
