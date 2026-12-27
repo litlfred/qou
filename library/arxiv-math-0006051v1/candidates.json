@@ -21,9 +21,47 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 0,
-  "by_kind": {},
-  "formalization_candidates": 0
+  "candidates": 2,
+  "by_kind": {
+   "corollary": 1,
+   "proposition": 1
+  },
+  "formalization_candidates": 2
  },
- "candidates": []
+ "candidates": [
+  {
+   "kind": "proposition",
+   "source_kind": "proposition",
+   "number": "2.1",
+   "name": "Coleman's polylogarithm without its Euler factor is integral",
+   "statement": "For z in the Witt vectors W of the algebraic closure of F_p with |z| = |z-1| = 1, Li_n(z) - Li_n(z^p)/p^n lies in W and reduces modulo p to li_n(z)/(1-z^p), with li_n(z) the sum of z^k/k^n for 0 < k < p.",
+   "section_file": "sections/sec-001-2-the-proof.md",
+   "section_title": "The proof",
+   "pages": "2-3",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "corollary",
+   "source_kind": "corollary",
+   "number": "2.2",
+   "name": "Reduction at roots of unity",
+   "statement": "For a root of unity alpha in W with |alpha-1| = 1, Li_n(alpha) lies in p^n W and p^{-n} Li_n(alpha) is congruent to -li_n(sigma(alpha))/(1-alpha) modulo p, with sigma the inverse Frobenius.",
+   "section_file": "sections/sec-001-2-the-proof.md",
+   "section_title": "The proof",
+   "pages": "2-3",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  }
+ ]
 }
