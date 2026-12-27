@@ -9,7 +9,7 @@ export default remark({
     "conj:classical-riemann-hypothesis",
   ],
   lean: {
-    ref: "qou:MathlibExt.QuantumModularCech.cechOfGroup_defect",
+    ref: "qou:QuantumModular.Cech.cechOfGroup_defect",
     validation: "leanok",
   },
   authorNotes: [
