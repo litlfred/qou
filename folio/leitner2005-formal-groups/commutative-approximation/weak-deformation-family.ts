@@ -11,6 +11,5 @@ export default proposition({
   ],
   tags: ["weak-deformation", "commutative-approximation"],
   uses: ["prop:skew-poisson-from-group", "def:weak-deformation", "def:weak-deformation-data", "prop:ug-first-order", "prop:dist-presentation"],
-  provedIn: { cite: "leitner2005", locator: "§6.2, Prop. 6.2.9" },
   cites: ["leitner2005"],
 });

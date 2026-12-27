@@ -10,6 +10,5 @@ export default proposition({
   ],
   tags: ["integration", "skew-poisson", "formal-group"],
   uses: ["def:spl1", "rem:bialgebra-on-cx", "lem:commutator-lemma", "prop:cartier-duality"],
-  provedIn: { cite: "leitner2005", locator: "§6.2, Prop. 6.2.13" },
   cites: ["leitner2005", "leitner2006"],
 });

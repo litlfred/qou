@@ -10,6 +10,5 @@ export default proposition({
   ],
   tags: ["morphisms", "functor"],
   uses: ["def:spl1", "def:fg1", "prop:integration", "lem:commutator-lemma"],
-  provedIn: { cite: "leitner2005", locator: "§6.3, Prop. 6.3.2" },
   cites: ["leitner2005"],
 });
