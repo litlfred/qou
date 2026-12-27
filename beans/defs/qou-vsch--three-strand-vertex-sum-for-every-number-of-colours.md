@@ -23,3 +23,7 @@ Goal: for the Jimbo representation of `H_3(q)` on `(R^N)^{⊗3}`, every `N`, eve
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+## Notes
+
+- 2026-12-27: proved, `vsch-head` 21080b57bf (merged into `claude/project-thread-g0novz`), issue #20579. `HeckeTemperleyLieb/ThreeStrandCharacters.lean`: `wtrace_eq_characters`, `characters_word`, `wtrace_two`, `wtrace_three`. Page `braids-and-knots/vertex-sum-is-weighted-character-sum`. Second reading requested.
