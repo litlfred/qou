@@ -1,15 +1,12 @@
 ---
 # qou-s4xp
-$schema: bean/1.0.0
-title: 'Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated'
-status: todo
+title: Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-22T11:12:49Z
+updated_at: 2026-12-27T11:39:21Z
 parent: b9cj
-targets:
-    - 'conj:cs-evaluation-faithfulness'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the toy inhabitants `csFaithfulOfGeometric`, `csFaithful_4_1`, `csFaithful_5_2`, `csFaithful_B3` (a hand-chosen geometric series (vol/2)(1/2)^n) made the conjecture look settled; they are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The structure `CSEvaluationFaithful` stays (TowerHeightAttack uses it) but its decomposition is arbitrary data. Open-work work item: qou-w23g; related defect: qou-1vu3.
@@ -34,3 +31,8 @@ Main 8149dbf: volumeTowerDecomp_4_1/5_2/B3 are now `geometricDecomposition` (Φ_
 
 ## 2026-12-22 — claim released (lane B2)
 PR #17196 removes the made-up split; the conjecture itself needs Phi_n(K) defined from the Chern-Simons form (qou-s4xp). Research, not drained here.
+
+
+
+## 2026-12-27 11:40Z claimed
+Claimed by 'Prove Bloch group and Borel regulator results'.

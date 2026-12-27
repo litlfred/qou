@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T05:44:26Z
+updated_at: 2026-12-27T11:39:20Z
 parent: qou-cv7z
 ---
 
@@ -43,3 +43,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' to audit the carrier.
 Owner chose "Correct and retire, merge when green". Issue #20542. The class is in fsh-guts at `retired-lean/borel-zagier-qou-volumes-2026-12-27/`. The commit is ready and all merge checks pass; the pull request opens from `claude/project-thread-9aspad` after #20510 lands. The patch and the pull request text are in the project files, `bloch-group-drafts/cj2d5/`.
 
 Pull request #20609 opened 2026-12-27 at e271f83b1d and handed to the merge queue. The conjecture itself (QOUVolumesLinIndep) stays open.
+
+
+
+## 2026-12-27 11:39Z audit done
+The class BorelZagierQouVolumes took free real numbers, so any three independent numbers satisfied it. The owner chose to retire it; it is in fsh-guts. The right statement, QOUVolumesLinIndep, was already in Lean and stays open. The paper's claim that linear independence implies irrationality was false; it is corrected in litlfred/qou#20609 (merge queue). Close this bean when that merges.

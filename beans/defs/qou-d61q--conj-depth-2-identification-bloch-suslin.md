@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-27T11:24:16Z
+updated_at: 2026-12-27T11:39:21Z
 parent: qou-vwtg
 ---
 
@@ -23,3 +23,8 @@ Step 3 is proved (narrative and Lean, with the external theorems as cited class 
 
 ## 2026-12-27 11:24Z claimed
 Claimed by 'Clear stalled milestone items, part 1'. Suslin's theorem is now on main (qou-ksu3: SuslinTheorem.suslinEquiv), so one of the cited inputs is proved. Mind the ksu3 caveat: K_3^ind ⊗ Q is defined there as H_3(GL; Q) modulo block sums and units.
+
+
+
+## 2026-12-27 11:39Z
+The ksu3 caveat is resolved: litlfred/qou#20510 (K_3^ind = K_3 modulo Milnor symbols) is merged.
