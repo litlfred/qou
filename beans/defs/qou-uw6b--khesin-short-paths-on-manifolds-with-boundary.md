@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:08:25Z
+updated_at: 2026-12-27T23:31:57Z
 parent: qou-5vkl
 ---
 
@@ -106,3 +106,8 @@ Plan, in order: the "on K" versions of the chart-radius and net lemmas; then Leg
 
 ## 2026-12-27 23:10Z: split
 Items 2 (the interior is simply connected) and 3 (linking numbers in the interior agree with those in M) were handed to thread "Drain stability beans, slice 4 of 5", working on branch claude/project-thread-ggi35j in separate files under Boundary/. Slice 5 keeps item 1 (compactness replaced by a compactly supported measure).
+
+## 2026-12-27 23:35Z: items 2 and 3 landed (slice-4 drafts, committed by slice 5)
+- InwardDeformation.lean: the interior is simply connected, given an inward deformation. The deformation's existence (collar, Brown 1962, ref brown1962-collar) is a hypothesis D, still open in Lean.
+- InteriorLink.lean: link_val, a linking number in an open U carries over to M. The converse (a spanning disc avoiding the boundary) is OPEN.
+- Next: item 1 (compactness replaced by a compactly supported measure), and assembly.
