@@ -103,6 +103,50 @@ theorem shift_eq_zero {t : SL2C} (ht : CuspReach G pair c₀ c₀ t) {j : LinkId
   have h6 : t = 1 := by simpa [linkIdxSMul] using h5
   rw [h6, T.shift_one]
 
+/-- **A linear function that is zero on all shifts is zero**, when the tiles cover the plane: it takes finitely many values
+at the corners of the tiles, so it is bounded. -/
+theorem linear_eq_zero (hcov : ∀ z : ℂ, ∃ j : LinkIdx G pair c₀, z ∈ linkTile W g₀ j) {f : ℂ →ₗ[ℝ] ℝ}
+    (hf0 : ∀ t, CuspReach G pair c₀ c₀ t → f (cuspShift g₀ t) = 0) : f = 0 := by
+  -- `f` is bounded on the corners of the tiles
+  have hbc : ∀ c : Fin n × Fin 4, ∃ M, 0 ≤ M ∧ ∀ j : LinkIdx G pair c₀, j.1.1 = c → ∀ k, k ≠ c.2 →
+      |f (linkVertex W g₀ j k)| ≤ M := fun c => by
+    by_cases hj : ∃ j : LinkIdx G pair c₀, j.1.1 = c
+    · obtain ⟨j, rfl⟩ := hj
+      refine ⟨∑ k, |f (linkVertex W g₀ j k)|, Finset.sum_nonneg fun k _ => abs_nonneg _, fun j' hj' k hk => ?_⟩
+      have hr := j'.2
+      rw [hj'] at hr
+      have ht := CuspReach.closed_of_two T.wf T.pair_partner j.2 hr
+      have e : linkIdxSMul ht j = j' := Subtype.ext (Prod.ext hj'.symm (by simp [linkIdxSMul]))
+      rw [← e, T.shift _ ht j k hk, map_add, hf0 _ ht, add_zero]
+      exact Finset.single_le_sum (f := fun k => |f (linkVertex W g₀ j k)|) (fun k _ => abs_nonneg _) (Finset.mem_univ k)
+    · exact ⟨0, le_rfl, fun j h => absurd ⟨j, h⟩ hj⟩
+  choose M hM0 hM using hbc
+  have hbd : ∀ y : ℂ, |f y| ≤ ∑ c, M c := fun y => by
+    obtain ⟨j, hj⟩ := hcov y
+    have h0 := (mem_linkTile_iff (T.oriented j)).1 hj
+    have e1 : f y = ∑ k, coord W g₀ j y k * f (linkVertex W g₀ j k) := by
+      conv_lhs => rw [← linkPoint_coord (T.oriented j) y, linkPoint]
+      rw [map_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← Complex.real_smul, map_smul, smul_eq_mul]
+    rw [e1]
+    calc |∑ k, coord W g₀ j y k * f (linkVertex W g₀ j k)| ≤ ∑ k, |coord W g₀ j y k * f (linkVertex W g₀ j k)| :=
+          Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ k, coord W g₀ j y k * M j.1.1 := Finset.sum_le_sum fun k _ => by
+          rw [abs_mul, abs_of_nonneg (h0 k)]
+          obtain rfl | hk := eq_or_ne k j.1.1.2
+          · rw [coord_apex, zero_mul, zero_mul]
+          · exact mul_le_mul_of_nonneg_left (hM _ j rfl k hk) (h0 k)
+      _ = M j.1.1 := by rw [← Finset.sum_mul, sum_coord (T.oriented j), one_mul]
+      _ ≤ ∑ c, M c := Finset.single_le_sum (fun c _ => hM0 c) (Finset.mem_univ _)
+  refine LinearMap.ext fun y => ?_
+  by_contra hy
+  change f y ≠ 0 at hy
+  have hB : 0 ≤ ∑ c, M c := Finset.sum_nonneg fun c _ => hM0 c
+  have h1 := hbd (((∑ c, M c + 1) / f y) • y)
+  rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hy, abs_of_pos (by linarith)] at h1
+  linarith
+
 end IsTiledLink
 
 end QOU.Core.CuspLinkCoord

@@ -4,8 +4,9 @@ import QOU.Core.CuspLinkCusp
 import QOU.Transcendental.HyperbolicVolume.Angled.GenericLine
 import QOU.Transcendental.HyperbolicVolume.Angled.LabelTiling
 import QOU.Transcendental.HyperbolicVolume.Angled.LineUnbounded
-import QOU.Transcendental.HyperbolicVolume.Angled.ShiftBasis
+import QOU.Transcendental.HyperbolicVolume.Angled.LatticeBasis
 import QOU.Transcendental.HyperbolicVolume.Angled.SimpleLift
+import QOU.Transcendental.HyperbolicVolume.Angled.TileOpen
 
 /-!
 # Two simple closed curves at a cusp
@@ -15,7 +16,7 @@ simple closed normal curves with holonomy zero, whose classes generate the class
 
 ## Why
 
-The shifts of a cusp have a basis of two primitive shifts (`exists_shift_basis`). For each of them a straight line in its
+The shifts of a cusp have a basis of two primitive shifts (`exists_lattice_basis`). For each of them a straight line in its
 direction that misses the corners gives a simple closed curve. Its lift is not closed, so its holonomy is zero
 (`holonomy_eq_zero_of_lift`). The class of a closed walk depends only on its shift (`label_eq`), so it is an integer combination
 of the classes of the two curves.
@@ -32,7 +33,7 @@ namespace QOU.HyperbolicVolume.Angled
 
 open QOU.Core.IdealGluingCombinatorics QOU.Core.PlacedTetSides QOU.Core.CuspWalk QOU.Core.AngledGluing
 open QOU.Core.QuaternionPoincare QOU.Core.EdgeCycleDevelop QOU.Core.CuspLinkTiles QOU.Core.CuspLinkCoord
-open QOU.Core QOU.Core.CuspLinkCuspGroup QOU.Core.CuspLinkLabel QOU.Core.CuspLinkCurve QOU.Core.CuspLinkCusp
+open QOU.Core QOU.Core.CuspLinkPoint QOU.Core.CuspLinkCuspGroup QOU.Core.CuspLinkLabel QOU.Core.CuspLinkCurve QOU.Core.CuspLinkCusp
 open QOU.Core.CuspLinkLine QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 open QOU.Archimedean.IdealPoincareGlobalStep
 
@@ -54,9 +55,20 @@ theorem exists_simple_pair {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
   obtain ⟨T, hloc⟩ := placed_isTiledLink hC hμ₀ hg₀
   have hlab := fun {c h b b'} => label_eq (c := c) (h := h) (b := b) (b' := b') hC (a := a)
     (fun d hd => sideClass_cross hd) (sum_sideClass_turn hwf) hμ₀ hg₀ T.oriented
-  obtain ⟨t, ht, hne, hprim, hspan⟩ := exists_shift_basis T fun z => by
-    obtain ⟨-, -, -, -, -, j, -, hj⟩ := hloc z
-    exact ⟨j, hj⟩
+  -- two primitive shifts generate the shifts of the cusp
+  let j₀ : LinkIdx D.toGluing D.pair c₀ := ⟨(c₀, 1), .base⟩
+  obtain ⟨w, hw, hwp⟩ := exists_weight_pos j₀.1.1.2
+  have hcw : coord D.vtx g₀ j₀ (linkPoint D.vtx g₀ j₀ w) = w := coord_linkPoint (T.oriented j₀) hw.apex hw.sum
+  obtain ⟨τ, hτ, hτ0, hτp, hτs⟩ := exists_lattice_basis T.shiftLattice
+    (isOpen_coord_pos D.vtx g₀ j₀ (linkPoint D.vtx g₀ j₀ w)) (by
+      rintro _ ⟨t, ht, rfl⟩
+      refine ⟨T.shift_eq_zero ht (by rw [hcw]; exact hw.nonneg), fun h k hk => ?_⟩
+      rw [h, add_zero, hcw]
+      exact hwp k hk) fun f hf => T.linear_eq_zero (fun z => by
+        obtain ⟨-, -, -, -, -, j, -, hj⟩ := hloc z
+        exact ⟨j, hj⟩) fun t ht => hf _ ⟨t, ht, rfl⟩
+  choose t ht hs using hτ
+  have hne : ∀ b, cuspShift g₀ (t b) ≠ 0 := fun b => by rw [hs]; exact hτ0 b
   have hx := fun b => exists_labelReach a (ht b)
   choose x hx using hx
   have hσ : ∀ b, ∃ c : (ℕ → Seg n) × ℕ, (IsClosedCurve D.toGluing c.1 c.2 ∧
@@ -65,7 +77,6 @@ theorem exists_simple_pair {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
       holonomy (fun x => Complex.log (shape D.angleOf x)) c.1 c.2 = 0) ∧
       QuotientAddGroup.mk (crossings c.1 c.2) = x b := fun b => by
     -- a line in the direction of the shift
-    let j₀ : LinkIdx D.toGluing D.pair c₀ := ⟨(_, 1), .base⟩
     obtain ⟨z₀, hz₀, hg⟩ := exists_generic (hne b) T j₀
     obtain ⟨k, hk, r, -, hr1, hr2, hr3⟩ := exists_leave T (hne b) hg (j := j₀) (s := 0) fun k hk => .inl (by
       rw [lw_eq, zero_mul, add_zero]; exact hz₀ k hk)
@@ -73,7 +84,7 @@ theorem exists_simple_pair {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
     obtain ⟨N, hN0, hN, hcur, hsimple⟩ := L.exists_isSimpleCurve T (ht b) rfl
       (L.exists_lt T (fun z => by
         obtain ⟨U, hU, hz, St, hSt, -⟩ := hloc z
-        exact ⟨U, hU, hz, St, hSt⟩) _) (hprim b)
+        exact ⟨U, hU, hz, St, hSt⟩) _) fun t' ht' r hr => hτp b _ ⟨t', ht', rfl⟩ r (by rw [← hs]; exact hr)
     have hlt : ∀ i < N, L.seg (i % N) = L.seg i := fun i hi => by rw [Nat.mod_eq_of_lt hi]
     refine ⟨(fun i => L.seg (i % N), N), ⟨hcur, ?_, hsimple, ?_⟩, ?_⟩
     · change cuspOf D.toGluing ((L.seg (0 % N)).tet, (L.seg (0 % N)).v) = _
@@ -97,12 +108,13 @@ theorem exists_simple_pair {n : ℕ} [NeZero n] {D : PlacedIdealGluing n} (hC : 
       exact add_left_cancel ((hlab h4 ((hx b).trans hy)).trans (add_comm _ _))
   choose σ hσ hcl using hσ
   refine ⟨σ, hσ, fun t' y hy => ?_⟩
-  obtain ⟨m, hm⟩ := hspan t' hy.toCuspReach
+  obtain ⟨m, hm⟩ := hτs _ ⟨t', hy.toCuspReach, rfl⟩
   refine ⟨m, ?_⟩
   have hz : ∀ b (m : ℤ), LabelReach D.toGluing D.pair a c₀ c₀ (t b ^ m) (m • x b) := fun b m =>
     (labelGroup a c₀ hwf hpp fun d hd => sideClass_cross hd).zpow_mem (x := (t b, .ofAdd (x b))) (hx b) m
   rw [hcl, hcl]
-  rw [hm] at hy
+  rw [T.eq_of_shift hy.toCuspReach ((hz 0 (m 0)).trans (hz 1 (m 1))).toCuspReach (by
+    rw [T.shift_mul (hz 0 _).toCuspReach (hz 1 _).toCuspReach, T.shift_zpow (ht 0), T.shift_zpow (ht 1), hs, hs, hm])] at hy
   exact hlab hy ((hz 0 _).trans (hz 1 _))
 
 end QOU.HyperbolicVolume.Angled

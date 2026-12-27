@@ -7133,6 +7133,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.Horospheres
 import QOU.Transcendental.HyperbolicVolume.Angled.LabelTiling
+import QOU.Transcendental.HyperbolicVolume.Angled.LatticeBasis
 import QOU.Transcendental.HyperbolicVolume.Angled.LineUnbounded
 import QOU.Transcendental.HyperbolicVolume.Angled.LinkOfGluing
 import QOU.Transcendental.HyperbolicVolume.Angled.LogShape
@@ -7165,7 +7166,6 @@ import QOU.Transcendental.HyperbolicVolume.Angled.Rotation
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeOfArg
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeRoot
 import QOU.Transcendental.HyperbolicVolume.Angled.ShapeTriangle
-import QOU.Transcendental.HyperbolicVolume.Angled.ShiftBasis
 import QOU.Transcendental.HyperbolicVolume.Angled.SideRatio
 import QOU.Transcendental.HyperbolicVolume.Angled.SimpleHolonomy
 import QOU.Transcendental.HyperbolicVolume.Angled.SimpleLift
@@ -7175,6 +7175,7 @@ import QOU.Transcendental.HyperbolicVolume.Angled.SimpleTurning
 import QOU.Transcendental.HyperbolicVolume.Angled.SinAngle
 import QOU.Transcendental.HyperbolicVolume.Angled.SpanEquations
 import QOU.Transcendental.HyperbolicVolume.Angled.Statement
+import QOU.Transcendental.HyperbolicVolume.Angled.TileOpen
 import QOU.Transcendental.HyperbolicVolume.Angled.TileShape
 import QOU.Transcendental.HyperbolicVolume.Angled.TileTurning
 import QOU.Transcendental.HyperbolicVolume.Angled.TriangleCloses
