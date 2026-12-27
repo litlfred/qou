@@ -1,0 +1,115 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0009181v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0009181v3#proposition:3.3",
+   "kind": "proposition",
+   "number": "3.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CasimirKZDuality.lean",
+      "line": 106
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.CasimirKZDuality",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.CasimirKZDuality/QOU.BraidsAndKnots.CasimirFlatness.MatrixWeyl.casimirK_eq",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo, Proposition 3.3.** `K_ij = 2 Ω_ij + x_ii + x_jj` for `i ≠ j`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:2.2",
+   "kind": "theorem",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "CasimirRoots.casimir_connection_flat",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CasimirRoots/SemisimpleConnection.lean",
+      "line": 134
+     },
+     "package": "qou",
+     "module": "MathlibExt.CasimirRoots.SemisimpleConnection",
+     "href": "en/lean/qou/#/m/MathlibExt.CasimirRoots.SemisimpleConnection/CasimirRoots.casimir_connection_flat",
+     "description": {
+      "layer": "L2",
+      "text": "**The Casimir connection of a semisimple Lie algebra is flat.** Let `L` have trivial radical, for example let `L` be simple, `H` a\nCartan subalgebra with coordinates, `Φ` the roots, `P` a choice of positive roots, and `x v` root vectors with `(x v, x (-v)) = 1`. On the functions on\nthe regular part of `H` with values in any `L`-module `M`, the operators\n`∇ᵢ = ∂ᵢ - h ∑ (∂ᵢ v / v) (x v x (-v) + x (-v) x v)`, the sum over `v ∈ P`, commute with each other, for every `h`.\n\nThe source takes a simple complex Lie algebra with any invariant form. Such a form is a multiple of the Killing form, so another choice\nonly changes `h`. Root vectors and positive roots as in the hypotheses exist: `exists_rootVectors`. So do the `∂ᵢ`: `exists_partial`.\nThe second form of the connection in the source, with `h / 2` and the sum over all roots, is `casimirOp_roots`. For other rings of\nfunctions, such as the holomorphic ones, use `casimirOp_commute`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:6.5",
+   "kind": "theorem",
+   "number": "6.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.SchurWeyl.MatrixFock.colL_weylOp",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/MatrixQuantum.lean",
+      "line": 152
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.MatrixQuantum",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.MatrixQuantum/QOU.SchurWeyl.MatrixFock.colL_weylOp",
+     "description": {
+      "layer": "L2",
+      "text": "**The quantum Weyl group element is the R-matrix braiding** of two adjacent columns, times `(−q)^d`.\n\nHere `K` only has to be larger than the degrees, and the R-matrix is that of `U_q(𝔤𝔩_{n+1})`. The R-matrix of `U_q(𝔰𝔩_{n+1})`, which the source uses, is\n`q^{−d d'/(n+1)}` times this one on columns of degrees `d`, `d'`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-math-0009181v3#theorem:7.1",
+   "kind": "theorem",
+   "number": "7.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "KZHolonomy.toledano_laredo_orbit",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/CasimirMonodromy/ToledanoLaredoOrbit.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ToledanoLaredoOrbit",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.CasimirMonodromy.ToledanoLaredoOrbit/KZHolonomy.toledano_laredo_orbit",
+     "description": {
+      "layer": "L2",
+      "text": "**Toledano Laredo's theorem.** On the sum `V^μ⟦h⟧` of the weight spaces over a Weyl group orbit, the monodromy of the Casimir connection is equivalent to the\nquantum Weyl group action."
+     },
+     "usedBy": []
+    }
+   ]
+  }
+ ]
+}
