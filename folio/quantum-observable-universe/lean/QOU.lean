@@ -1121,6 +1121,9 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.GroupRingLinkModel
+import MathlibExt.LocalWeightAreaBound
+import MathlibExt.NoncommutingAreaBound
 import MathlibExt.SingleLinkHolonomy
 import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.TraceNullBlock
@@ -5207,6 +5210,7 @@ import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
+import QOU.StandardModel.CubicalNoncommutingAreaLaw
 import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
