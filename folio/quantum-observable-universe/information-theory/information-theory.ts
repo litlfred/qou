@@ -50,6 +50,8 @@ export default chapter({
         "local-substrate-q",
         "local-substrate-q-proof",
         "toffoli-transfer-matrix-interpretation",
+        "flip-amplitude-and-part",
+        "flip-amplitude-and-part-proof",
         "toffoli-q-and",
         "toffoli-lp-stability",
         "toffoli-lp-stability-proof",

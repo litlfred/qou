@@ -10,7 +10,6 @@ export default proposition({
     "cellular-automaton",
     "reversible-computation",
     "quantum-circuit",
-    "q-AND",
     "conway",
     "hadamard",
     "planck-time",
@@ -22,6 +21,7 @@ export default proposition({
     "prop:toffoli-circuits-reversible-functions",
     "rem:toffoli-q-and",
     "prop:toffoli-lp-stability",
+    "prop:flip-amplitude-and-part",
     "def:information-speed-of-light",
   ],
   cites: [

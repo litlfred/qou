@@ -16,7 +16,7 @@ $$
 
 The target strand $3$ enters both $\sigma_0$ (through $d_{13}$) and $\sigma_1$ (through $d_{23}$), so both terms contribute.
 
-**The q-AND (item 3).** For $P_{7,6}$ the parent is input $6$: both controls are protons and the target is a neutron, so $d_{12} = 0$ and $d_{13} = d_{23} = -\hbar_\times/2$. In the daughter $7$ every $d$ is $0$. Hence
+**Two proton controls (item 3).** For $P_{7,6}$ the parent is input $6$: both controls are protons and the target is a neutron, so $d_{12} = 0$ and $d_{13} = d_{23} = -\hbar_\times/2$. In the daughter $7$ every $d$ is $0$. Hence
 
 $$
   \hat V_1^{\mathrm{par}} = z - \tfrac{\hbar_\times}{2},\quad \Delta_1 = -\tfrac{\hbar_\times}{2},\qquad

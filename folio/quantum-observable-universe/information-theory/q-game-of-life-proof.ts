@@ -7,7 +7,7 @@ export default proof({
     "prop:q-game-of-life",
     "prop:toffoli-circuits-reversible-functions",
     "prop:toffoli-hadamard-universality",
-    "rem:toffoli-q-and",
+    "prop:flip-amplitude-and-part",
   ],
   cites: [
     "squier1984",

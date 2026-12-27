@@ -12,7 +12,7 @@
   ],
   "label": "prop:toffoli-transfer-matrix",
   "kind": "proposition",
-  "title": "The massive Toffoli transfer matrix $M(q)$ and the q-AND polynomial $P_{7,6}(q)$",
+  "title": "The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skein-polynomial-transfer-matrix",
     "papers/quantum-observable-universe/blocks/rem-discrete-planck-step"
@@ -20,7 +20,6 @@
   "tags": [
     "toffoli",
     "transfer-matrix",
-    "q-AND",
     "hecke-algebra",
     "destructive-interference",
     "planck-computation",

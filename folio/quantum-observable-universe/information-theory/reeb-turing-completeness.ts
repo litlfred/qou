@@ -10,7 +10,6 @@ export default remark({
     "def:categorical-reeb-derivation",
     "def:computational-horizon",
     "def:observable-mtc",
-    "prop:toffoli-transfer-matrix",
     "rem:skein-turing-machine",
   ],
   cites: ["cardona2021", "cardona2023", "tao2019"],

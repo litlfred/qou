@@ -32,6 +32,7 @@ export default conjecture({
   uses: [
     "prop:reeb-turing-completeness-classical",
     "prop:flw-jones-wenzl-density",
+    "prop:toffoli-transfer-matrix",
     "rem:toffoli-q-and",
     "rem:complex-aether-interpretation",
   ],
