@@ -9,7 +9,7 @@ tags:
     - bring-geometry
     - figures
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T07:15:00Z
+updated_at: 2026-12-27T10:55:00Z
 parent: qou-geoc
 blocked_by:
     - qou-geo1
@@ -33,3 +33,13 @@ The set is accepted by litlfred and placed on the pages it explains.
 ## Requirements and first draft, 2026-12-27
 
 Ten pictures, each with the one point it makes, what it rests on and its standing: [requirements](https://claude.ai/artifact/Xin7RKDoek7tESQxkjRXhh). Picture 1 (the {5,4} tiling, one copy of Bring's surface, and the icosahedron below) is drafted in two styles, computed and checked exactly: `/mnt/project-files/bring-geometry-2026-12-27/pictures/`, with its script. The style is on a card for litlfred. Not done: the blind review panel, and the other nine pictures.
+
+## The set drawn and reviewed, 2026-12-27
+
+litlfred chose greys with one blue. All ten pictures are drawn, with captions: [page](https://claude.ai/artifact/ELxZaQkfG5EQcvSUYE9ujf). Scripts, SVG, PNG and witnesses: `/mnt/project-files/bring-geometry-2026-12-27/pictures/`.
+
+Blind panel (design, mathematics, cold reader) and a fourth reader of pictures with captions. No count, label or angle was wrong. Corrected after review: the arrow "forget the direction" is by hand, not Lean; only the *standard* Podleś sphere is the circle quotient of SU_q(2); "three times" on a line is with multiplicity; the left group of picture 3 acts on the universal cover of the unit tangent bundle; the q range is q > 0, q ≠ 1. The last changes were checked by the author of the drawings only.
+
+Found on the way (for qou-geoj): S₄ acts freely on the 24 pentagons but not on the 12 tetrahedra, where stabilisers have order 2. The pairing needs three choices: the coordinate, a double transposition, and one of four matchings.
+
+Open: which pictures go into the paper, asked on a card.
