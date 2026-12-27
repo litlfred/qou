@@ -3746,6 +3746,8 @@ import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.SurrealBudgetGrade
 import QOU.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
+import QOU.InformationTheory.ToffoliExtraStrands
+import QOU.InformationTheory.ToffoliFlipAndPart
 import QOU.InformationTheory.TuringSuspension
 import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
