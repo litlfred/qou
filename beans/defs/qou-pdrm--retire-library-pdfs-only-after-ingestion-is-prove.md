@@ -2,7 +2,7 @@
 # qou-pdrm
 $schema: bean/1.0.0
 title: Retire the library PDFs from main only after doc ingestion is proven
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ parent: qou-1qhv
 blocked_by:
     - qou-79vu
 created_at: 2026-10-10T18:40:00Z
-updated_at: 2026-10-12T22:00:00Z
+updated_at: 2026-12-27T22:45:30Z
 ---
 
 ## Ruling
@@ -123,3 +123,7 @@ Still held, untouched: `9511222v1`, `arxiv-1202.0067v3`, `arxiv-2408.04921v2`,
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-27T22:45:30Z — superseded by qou-vluq (thread "Drain stability epic, fourth sibling")
+
+The question this bean held (when may the library PDFs leave public main?) was answered by a different route. Under the qou / qou-private split, which the owner closed on card 2026-12-27 14:45Z ("Close, and list the 18 PDFs"; bean qou-vluq), the library PDFs in public qou went from 820 to 18. The rest are in qou-private, and nothing was deleted. Measured on this branch, merged with main 2026-12-27: `find library -maxdepth 2 -name "*.pdf"` gives 18. retire-library-pdf.py was never applied and is no longer needed. Its exit criteria (ingestion proven, sha mismatches, retiredCopy) applied to deleting PDFs from main, which did not happen. The licence check on the 18 remaining public PDFs is tracked on qou-vluq. Scrapped as superseded, not completed. Re-open if the owner wants the original deletion route.
