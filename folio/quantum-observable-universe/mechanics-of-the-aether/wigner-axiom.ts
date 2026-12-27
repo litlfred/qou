@@ -12,7 +12,7 @@ export default conjecture({
     "lem:brings-euler-characteristic",
     "thm:whitehead-lemmas",
   ],
-  cites: ["wigner1960", "weibel1994", "brown-zhang-2008", "hadfield-krahmer-2005"],
+  cites: ["wigner1960", "cartan1956", "brown-zhang-2008", "hadfield-krahmer-2005"],
   tags: ["conjecture", "primary-conjecture", "classical-limit", "obstruction", "millennium-problem", "wigner"],
   authorNotes: [
     {
