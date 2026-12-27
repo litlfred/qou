@@ -78,6 +78,6 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 - PR 20362 (state-integral lattice, series at infinity, Bring lattice ranks) is open on the owner's tap of 02:27Z. Merge order: 20195, 20261, 20362. The merge manager is outside this project; the PRs are marked ready.
 - Branch claude/nuclear-kg-backfill-coulomb-2026-12-27, stacked on 20362: 4 results in a new section of nuclear-interactions (sec:coulomb-isospin-tensor), from CoulombIsospinChannel, CoulombMirrorCartanLinear, CoulombShellShapeFactor and TensorCouplingCannotUnbindSinglet; 26 modules labelled. PR waits for the owner card.
 
-## 2026-12-27T03:50Z — 20386 open; braids and chains cluster drafted
+## 2026-12-27T03:30Z — 20386 open; braids and chains cluster drafted
 - PR 20386 (Coulomb, mirror nuclei, shells, tensor force) is open on the owner's tap of 03:10Z. Merge order: 20195, 20261, 20362, 20386.
 - Branch claude/nuclear-kg-backfill-limits-2026-12-27, stacked on 20386: 4 results in a new section of nuclear-interactions (sec:limits-from-braids-and-chains), from ChargePhaseYangBaxterObstruction, TransferMatrixNoSurfaceTerm, OddEvenSignatureCurvature and QuantumTraceFamilyCoth; 17 modules labelled. PR waits for the owner card.
