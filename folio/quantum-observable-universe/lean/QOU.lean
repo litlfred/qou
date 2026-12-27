@@ -136,6 +136,7 @@ import BraidKnotOctonion.HabiroElementOfKnot
 import BraidKnotOctonion.HabiroEveryKnot
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.MassLogSlopeNotVolume
+import BraidKnotOctonion.MassNotDivisible
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.LevelOneKLRHecke
@@ -1601,6 +1602,7 @@ import MathlibExt.OrderedConeCocyclePerm
 import MathlibExt.OrderedConeCrossing
 import MathlibExt.OrderedConeFaces
 import MathlibExt.OrderedConeProjective
+import MathlibExt.OrderedRing.PositiveForms
 import MathlibExt.Orientability
 import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
@@ -3787,7 +3789,6 @@ import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
 import QOU.InformationTheory.WordEvalCost
 import QOU.InformationTheory.p_bandwidth_bound
-import QOU.InformationTheory.photon_threading_mass
 import QOU.InformationTheory.q_gl_classical_limit
 import QOU.InformationTheory.q_gl_fiber_functor
 import QOU.InformationTheory.q_gl_obstruction_calc
@@ -5823,6 +5824,7 @@ import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
 import QOU.StandardModel.PhotonThreading
+import QOU.StandardModel.PhotonWaveTangent
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave
@@ -8548,7 +8550,6 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
 import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
-import QOU.BraidsAndKnots.StrandDeletion
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.ColumnForm
@@ -15822,6 +15823,8 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
 import QOU.Transcendental.MassTheory.TendstoBlochD
+import QOU.Transcendental.MassTheory.TorusInflectionCount
+import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
