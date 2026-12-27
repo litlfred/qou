@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-qplancherel-identities",
+  "branch": "claude/qplancherel-identities",
+  "pr": 20272,
+  "prClosedAt": "2026-12-27T00:48:36Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T01:14:10Z",
+    "commit": "828dd6984f5c896a78c3c02dc3ac27c15cc560a9",
+    "base": "68fc8ac1c407e87c5bd52a6714b0505ed3415c32",
+    "builder": "agent"
+  }
+}
