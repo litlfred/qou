@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QCalculus.MasbaumTwist.masbaum_theorem_3_2",
     validation: "not_checked",
   },
-  cites: ["masbaum2003", "bhmv1995"],
+  cites: ["masbaum2003", "bhmv1992"],
   proofs: ["prf:masbaum-twist-coefficients"],
   tags: ["twist-knot", "habiro", "newton-interpolation", "divided-differences", "quantum-integer", "commutative-ring"],
   authorNotes: [
