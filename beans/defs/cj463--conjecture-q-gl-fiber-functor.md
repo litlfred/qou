@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T01:21:28Z
+updated_at: 2026-12-27T01:42:01Z
 parent: qou-m9o4
 ---
 
@@ -35,3 +35,8 @@ The carrier is now an honest class with no instance and no code-level sorry, so 
 
 ## 2026-12-27 01:23Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations': find the current carrier and check it against the literature (q → 1 specialisation, forgetful fiber functor).
+
+
+
+## 2026-12-27 01:42Z result: false as stated (so(N) thread)
+Here GL means Geometric Langlands, not GL_N; the blocks are in folio/speculative-open-problems/q-geometric-langlands. cj463: the claim that the Hecke action and the fibre functor fix the equivalence has a rank-one counterexample in Lean over any non-zero commutative ring. Also proved: a linear equivalence is unique once one object goes to the unit (MathlibExt/CategoryTheory/ModuleCategoryRigidity.lean, standard axioms). cj1f2: quasi-coherent sheaves at q = 1 fail for groups other than a torus (Arinkin–Gaitsgory arXiv 1201.6343 §1.1.1). Both Lean classes q_gl_classical_limit and q_gl_fiber_functor have trivial instances, so they encode nothing; retiring them needs the owner's consent and they are untouched. Corrected statements are drafted and the gates pass; the owner card is in that thread. This bean stays open for the restated conjecture.
