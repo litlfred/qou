@@ -20,7 +20,7 @@ Route: (1) the double braiding on a highest weight vector of weight c in V_a ⊗
 - [x] Lean: the identity, for every coprime (p, t) and every colour.
 - [x] Lean: at most polynomial growth of the Kashaev invariant of a torus knot.
 - [x] Pages (issue #20960).
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (signed 2026-12-27, on one condition); owner card; merged.
 
 2026-12-27: `coloured_jones_torus_knots`, `torus_knot_kashaev` compiled, standard axioms; `b1_torus_knot_rows` no longer assumes the growth. Head 1230f3a3d210 on claude/project-thread-g0novz.
 
