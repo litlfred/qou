@@ -382,6 +382,8 @@ Helium-4's energy is taken from the closed surface, which is good only where it 
 
 > **K = 6 t³/D_c².**
 
+*Meaning of D_c.* In every formula of this note D_c is the cost of the whole in-between state, in which two corners are coloured. If each coloured corner costs c, then D_c = 2c. It is assumed to be the same whichever strands moved.
+
 The 6 is exact (`strand_moves.py`, twelve labels per strand with exclusion).
 
 **2. Neighbouring nucleons pull on each other without any pair.** One strand steps across and one steps back. Exclusion limits this by the labels. The energy, compared with two nucleons that do not touch, in units of t²/D_c (exact in the same program, and by hand):
@@ -545,6 +547,25 @@ These are hand arguments. How a strand crosses from a place at q to a place at 1
 - **If the sheets are proton and neutron,** one contact would change the charge. The one-step hop K is then not allowed, and §5.19 and §5.20 do not carry over. A nucleon can move by two contacts at a time, with a new amplitude K₂, which is free. A proton and a neutron that may share a site then bind when the pull passes **115 K₂** (24 divided by the lattice average of g²/(1 - g²), with g the average of the hop phases; `fcc_threshold.py`). Two neutrons have no contact, so this pull never binds them, whichever of spin and isospin follows colour. That comes from the reading of the sheets, not from the Fermi rule, and it treats a proton and a neutron with spin 0 and spin 1 alike.
 
 **Missing:** which of the two meanings a sheet has, K₂ in terms of the strand step, and the crossing between places at q and 1/q.
+
+### 5.22 The pull against the hop, if strands and nucleons move as N64 says
+
+The thread on alpha and beta decay (`joint-alpha-beta.md`, section 9) found a relation for the number t/D_c, which was free until now. Checked here against §5.15 and §5.17; it agrees.
+
+**The extra assumption.** Anything that moves slowly has energy (rest energy) + p²/(2·rest energy). `2026-12-27-nucleon-motion-from-n64.md` derives this for one strand from the choice N64 and a reading of time. Here it is used for a nucleon of mass M and for a single strand of mass m, on contacts of length l. On the face-centred lattice this gives t = 1/(4ml²) and K = 1/(4Ml²).
+
+> **Then (D_c/t)² = 6 M/m, and (pull/K)² = (2g²/27)·M/m,** where g is the entry of the table in §5.17 (1/3 at q = 1).
+
+The step from the assumptions to these formulas is checked in Lean by that thread; the file is not in the repository.
+
+**What follows:**
+
+- **If three strand masses add up to the nucleon, M = 3m,** then D_c/t = √18 = 4.2. Steps are then not rare, so the formulas of §5.15 cannot be trusted there. Taken at face value they give a pull of 0.16 K.
+- **To bind two nucleons** on the face-centred lattice (7.80 K) a strand must be lighter than a nucleon by a factor of at least 4321 at q = 1.1.
+
+So **strand steps give a binding pull only if a single strand is thousands of times lighter than the nucleon.** Nothing in the paper says that it is. Either strands do not move by themselves in the way N64 describes, which is possible because a single strand is coloured, or the binding pull has another source.
+
+**The other source at hand is the active pair.** Two nucleons on one corner release (2/3)g_p²/D (§5.5), with g_p the amplitude to emit a pair. If the rest energy is the crossing count, M = 6ε, then D = 2ε = M/3 and pull/K = 8(g_p·l)². It binds when it passes 17.85, so when g_p·l is above 1.5. No light strand is needed. **Missing:** g_p as an energy. This pull is the same for the deuteron and for two neutrons, so the difference must still come from elsewhere.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
