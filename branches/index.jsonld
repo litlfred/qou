@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-elq49c/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-elq49c/_build-record.json"
+      },
+      "slug": "claude-project-thread-elq49c",
+      "branch": "claude/project-thread-elq49c",
+      "commit": "df4ceffac7a1cc252f2663124b7a5025b4812091",
+      "builtAt": "2026-12-27T12:27:40Z",
+      "pr": 20706,
+      "title": "Second batch of proofs: isospin, thermal circle, q-heat kernel and binding"
+    },
+    {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [
         "prov:Entity",
