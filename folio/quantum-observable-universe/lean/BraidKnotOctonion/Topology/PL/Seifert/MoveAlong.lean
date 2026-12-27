@@ -291,92 +291,157 @@ lemma frame_or (h : IsDelta L L' a b c) : Frame ℝ a b c ∨ ∃ r : ℝ, 0 < r
     exact h.cb_ne (h.seg ⟨h1, right_mem_segment ℝ _ _⟩).symm
 
 /-- A point on an edge of `L` that is not inside an edge of the subdivision is one of its vertices. -/
-lemma vertex_of_not_inside {K : PolygonalLink ℝ (Fin 3 → ℝ)} (S : SeifertSurface K) (hK : SubdividedBy L K) (hab : (a, b) ∈ L.dedges) {r : ℝ}
-    (r0 : 0 < r) (r1 : r < 1) (h : ∀ f ∈ S.pdir, pt a b r ∉ openSegment ℝ f.1 f.2) : pt a b r ∈ vset K := by
+lemma vertex_of_not_inside {K : PolygonalLink ℝ (Fin 3 → ℝ)} (hK : SubdividedBy L K) (hab : (a, b) ∈ L.dedges) {r : ℝ}
+    (r0 : 0 < r) (r1 : r < 1) (h : ∀ f ∈ K.dedges, pt a b r ∉ openSegment ℝ f.1 f.2) : pt a b r ∈ vset K := by
   obtain ⟨τ, τ', -, h1, h2, -, h3⟩ := hK.exists_piece hab r0.le r1
   rcases h1.lt_or_eq with h1 | rfl
-  · exact (h _ (S.dedges_subset_pdir h3) (pt_mem_openSegment h1 h2)).elim
+  · exact (h _ h3 (pt_mem_openSegment h1 h2)).elim
   · exact ⟨_, h3, rfl⟩
+
+/-- The push along `c - m` takes a subdivision of `L`, with the middle of `[a, b]` as a vertex, to a subdivision of `L'`. -/
+theorem _root_.QOU.MathlibExt.PL.PolygonalLink.IsDelta.subdivided_up (h : IsDelta L L' a b c) {C : Coords a b c} {N : ℝ}
+    (hout : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, ¬C.Inside N x) {K₁ K₂ : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (hK₁ : SubdividedBy L K₁) (h1 : ∀ f ∈ K₁.dedges, pt a b (1 / 2) ∉ openSegment ℝ f.1 f.2)
+    (h2 : K₂.dedges = Prod.map (C.up N) (C.up N) '' K₁.dedges) : SubdividedBy L' K₂ := by
+  have mem' : ∀ {f}, f ∈ L.dedges → f ≠ (a, b) → f ∈ L'.dedges := fun h1 h2 => by rw [h.eq]; exact Or.inl ⟨h1, h2⟩
+  have hm := vertex_of_not_inside hK₁ h.mem (r := 1 / 2) (by norm_num) (by norm_num) h1
+  have fix : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, C.up N x = x := fun f hf hne x hx =>
+    Coords.push_outside (fun _ => one_pos) (hout f hf hne x hx)
+  refine ⟨fun e he => ?_, fun e he => ?_⟩
+  · have : ∃ x ∈ vset K₁, C.up N x = e.1 := by
+      rw [h.eq] at he
+      rcases he with ⟨he, hne⟩ | rfl | rfl
+      · obtain ⟨q, hq⟩ := hK₁.vtx e he
+        exact ⟨e.1, ⟨_, hq, rfl⟩, fix e he hne _ (left_mem_segment ℝ _ _)⟩
+      · obtain ⟨q, hq⟩ := hK₁.vtx _ h.mem
+        refine ⟨a, ⟨_, hq, rfl⟩, ?_⟩
+        have := (Coords.up_pt (C := C) (N := N) le_rfl zero_le_one).1 (by norm_num)
+        rwa [mul_zero, pt_zero, pt_zero] at this
+      · refine ⟨_, hm, ?_⟩
+        rw [(Coords.up_pt (C := C) (N := N) (κ := 1 / 2) (by norm_num) (by norm_num)).2 le_rfl]; norm_num
+    obtain ⟨_, ⟨⟨x, q⟩, hx, rfl⟩, hx'⟩ := this
+    exact ⟨C.up N q, by rw [h2]; exact ⟨_, hx, Prod.ext hx' rfl⟩⟩
+  · rw [h2] at he
+    obtain ⟨⟨x, y⟩, hxy, rfl⟩ := he
+    obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ hxy
+    simp only at e1 e2
+    change ∃ a b, (a, b) ∈ L'.dedges ∧ ∃ τ τ', 0 ≤ τ ∧ τ < τ' ∧ τ' ≤ 1 ∧ C.up N x = pt a b τ ∧ C.up N y = pt a b τ'
+    by_cases hne : (a', b') = (a, b)
+    · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hne
+      have hin := h1 _ hxy
+      simp only at hin
+      by_cases hh : τ' ≤ 1 / 2
+      · refine ⟨_, _, h.ac, 2 * τ, 2 * τ', by linarith, by linarith, by linarith, ?_, ?_⟩
+        · rw [e1]; exact (Coords.up_pt t0 (by linarith)).1 (by linarith)
+        · rw [e2]; exact (Coords.up_pt (by linarith) t2).1 hh
+      · have hh' : 1 / 2 ≤ τ := by
+          by_contra hcon
+          push_neg at hh hcon
+          exact hin (by rw [e1, e2]; exact pt_mem_openSegment hcon hh)
+        refine ⟨_, _, h.cb, 2 * τ - 1, 2 * τ' - 1, by linarith, by linarith, by linarith, ?_, ?_⟩
+        · rw [e1]; exact (Coords.up_pt t0 (by linarith)).2 hh'
+        · rw [e2]; exact (Coords.up_pt (by linarith) t2).2 (by linarith)
+    · refine ⟨a', b', mem' hab' hne, τ, τ', t0, t1, t2, ?_, ?_⟩
+      · rw [e1]; exact fix _ hab' hne _ (pt_mem t0 (by linarith))
+      · rw [e2]; exact fix _ hab' hne _ (pt_mem (by linarith) t2)
+
+/-- The push along `m - c` takes a subdivision of `L'` to a subdivision of `L`. -/
+theorem _root_.QOU.MathlibExt.PL.PolygonalLink.IsDelta.subdivided_down (h : IsDelta L L' a b c) {C : Coords a b c} {N : ℝ} (hN : 1 ≤ N)
+    (hout : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, ¬C.Inside N x) {K₁ K₂ : PolygonalLink ℝ (Fin 3 → ℝ)}
+    (hK₁ : SubdividedBy L' K₁) (h2 : K₂.dedges = Prod.map (C.down N) (C.down N) '' K₁.dedges) : SubdividedBy L K₂ := by
+  have fix : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, C.down N x = x := fun f hf hne x hx =>
+    Coords.push_outside (Coords.kInv_pos hN) (hout f hf hne x hx)
+  refine ⟨fun e he => ?_, fun e he => ?_⟩
+  · have : ∃ x ∈ vset K₁, C.down N x = e.1 := by
+      by_cases hne : e = (a, b)
+      · subst hne
+        obtain ⟨q, hq⟩ := hK₁.vtx _ h.ac
+        refine ⟨a, ⟨_, hq, rfl⟩, ?_⟩
+        have := Coords.down_pt_left (C := C) hN le_rfl zero_le_one
+        rwa [zero_div, pt_zero, pt_zero] at this
+      · obtain ⟨q, hq⟩ := hK₁.vtx e (by rw [h.eq]; exact Or.inl ⟨he, hne⟩)
+        exact ⟨e.1, ⟨_, hq, rfl⟩, fix e he hne _ (left_mem_segment ℝ _ _)⟩
+    obtain ⟨_, ⟨⟨x, q⟩, hx, rfl⟩, hx'⟩ := this
+    exact ⟨C.down N q, by rw [h2]; exact ⟨_, hx, Prod.ext hx' rfl⟩⟩
+  · rw [h2] at he
+    obtain ⟨⟨x, y⟩, hxy, rfl⟩ := he
+    obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ hxy
+    simp only at e1 e2
+    change ∃ a b, (a, b) ∈ L.dedges ∧ ∃ τ τ', 0 ≤ τ ∧ τ < τ' ∧ τ' ≤ 1 ∧ C.down N x = pt a b τ ∧ C.down N y = pt a b τ'
+    rw [h.eq] at hab'
+    rcases hab' with ⟨hab', hne⟩ | hab' | hab'
+    · refine ⟨a', b', hab', τ, τ', t0, t1, t2, ?_, ?_⟩
+      · rw [e1]; exact fix _ hab' hne _ (pt_mem t0 (by linarith))
+      · rw [e2]; exact fix _ hab' hne _ (pt_mem (by linarith) t2)
+    · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hab'
+      refine ⟨_, _, h.mem, τ / 2, τ' / 2, by linarith, by linarith, by linarith, ?_, ?_⟩
+      · rw [e1]; exact Coords.down_pt_left hN t0 (by linarith)
+      · rw [e2]; exact Coords.down_pt_left hN (by linarith) t2
+    · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hab'
+      refine ⟨_, _, h.mem, (1 + τ) / 2, (1 + τ') / 2, by linarith, by linarith, by linarith, ?_, ?_⟩
+      · rw [e1]; exact Coords.down_pt_right hN t0 (by linarith)
+      · rw [e2]; exact Coords.down_pt_right hN (by linarith) t2
+
+/-- A subdivision with `c`, a point inside `[a, b]`, as a vertex is a subdivision of the link with this vertex. -/
+theorem _root_.QOU.MathlibExt.PL.PolygonalLink.IsDelta.subdivided_vertex {r : ℝ} (h : IsDelta L L' a b (pt a b r)) (r0 : 0 < r) (r1 : r < 1)
+    {K₁ : PolygonalLink ℝ (Fin 3 → ℝ)} (hK₁ : SubdividedBy L K₁) (h1 : ∀ f ∈ K₁.dedges, pt a b r ∉ openSegment ℝ f.1 f.2) :
+    SubdividedBy L' K₁ := by
+  have mem' : ∀ {f}, f ∈ L.dedges → f ≠ (a, b) → f ∈ L'.dedges := fun h1 h2 => by rw [h.eq]; exact Or.inl ⟨h1, h2⟩
+  have hm := vertex_of_not_inside hK₁ h.mem r0 r1 h1
+  refine ⟨fun e he => ?_, fun e he => ?_⟩
+  · rw [h.eq] at he
+    rcases he with ⟨he, -⟩ | rfl | rfl
+    · exact hK₁.vtx e he
+    · exact hK₁.vtx (a, b) h.mem
+    · obtain ⟨⟨x, q⟩, hx, e⟩ := hm
+      exact ⟨q, by rw [← e]; exact hx⟩
+  · obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ he
+    by_cases hne : (a', b') = (a, b)
+    · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hne
+      have hin := h1 _ he
+      by_cases hh : τ' ≤ r
+      · refine ⟨_, _, h.ac, τ / r, τ' / r, div_nonneg t0 r0.le, (div_lt_div_iff_of_pos_right r0).2 t1, (div_le_one r0).2 hh, ?_, ?_⟩
+        · rw [e1]; exact pt_left r0
+        · rw [e2]; exact pt_left r0
+      · have hh' : r ≤ τ := by
+          by_contra hcon
+          push_neg at hh hcon
+          exact hin (by rw [e1, e2]; exact pt_mem_openSegment hcon hh)
+        have r2 : 0 < 1 - r := by linarith
+        refine ⟨_, _, h.cb, (τ - r) / (1 - r), (τ' - r) / (1 - r), div_nonneg (by linarith) r2.le,
+          (div_lt_div_iff_of_pos_right r2).2 (by linarith), (div_le_one r2).2 (by linarith), ?_, ?_⟩
+        · rw [e1]; exact pt_right r1
+        · rw [e2]; exact pt_right r1
+    · exact ⟨a', b', mem' hab' hne, τ, τ', t0, t1, t2, e1, e2⟩
+
+/-- A new vertex inside an edge gives a subdivision. -/
+theorem _root_.QOU.MathlibExt.PL.PolygonalLink.IsDelta.subdividedBy {r : ℝ} (h : IsDelta L L' a b (pt a b r)) (r0 : 0 < r) (r1 : r < 1) :
+    SubdividedBy L L' := by
+  refine ⟨fun e he => ?_, fun e he => ?_⟩
+  · by_cases hne : e = (a, b)
+    · subst hne; exact ⟨_, h.ac⟩
+    · exact ⟨e.2, by rw [h.eq]; exact Or.inl ⟨he, hne⟩⟩
+  · rw [h.eq] at he
+    rcases he with ⟨he, -⟩ | rfl | rfl
+    · exact ⟨e.1, e.2, he, 0, 1, le_rfl, one_pos, le_rfl, pt_zero.symm, pt_one.symm⟩
+    · exact ⟨_, _, h.mem, 0, r, le_rfl, r0, r1.le, pt_zero.symm, rfl⟩
+    · exact ⟨_, _, h.mem, r, 1, r0.le, r1, le_rfl, rfl, pt_one.symm⟩
 
 /-- **The surface follows a Δ-move forward.** -/
 theorem bounds_forward (h : IsDelta L L' a b c) {χ : ℤ} : Bounds L χ → Bounds L' χ := by
   rintro ⟨K, S, hK, hs, hc, rfl⟩
-  have mem' : ∀ {f}, f ∈ L.dedges → f ≠ (a, b) → f ∈ L'.dedges := fun h1 h2 => by rw [h.eq]; exact Or.inl ⟨h1, h2⟩
   rcases frame_or h with hF | ⟨r, r0, r1, rfl⟩
   · obtain ⟨C⟩ := exists_coords hF
     obtain ⟨N₀, hN₀⟩ := h.exists_outside C
     set N := max 1 N₀
     have hN : 1 ≤ N := le_max_left _ _
-    obtain ⟨K₁, S₁, K₂, S₂, r₁, h1, h2, h3, h4, h5⟩ := S.exists_push (Coords.up_slope (C := C) hN) hs (Set.finite_singleton (pt a b (1 / 2)))
+    obtain ⟨K₁, S₁, K₂, S₂, r₁, h1, h2, h3, h4, h5, -⟩ := S.exists_push (Coords.up_slope (C := C) hN) hs (Set.finite_singleton (pt a b (1 / 2)))
     have hK₁ := hK.trans r₁.sub
-    have hm := vertex_of_not_inside S₁ hK₁ h.mem (r := 1 / 2) (by norm_num) (by norm_num) fun f hf => h1 f hf _ rfl
-    have fix : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, C.up N x = x := fun f hf hne x hx =>
-      Coords.push_outside (fun _ => one_pos) (hN₀ N (le_max_right _ _) f hf hne x hx)
-    refine ⟨K₂, S₂, ⟨fun e he => ?_, fun e he => ?_⟩, h3, h4 (r₁.conn hc), h5.trans r₁.euler⟩
-    · have : ∃ x ∈ vset K₁, C.up N x = e.1 := by
-        rw [h.eq] at he
-        rcases he with ⟨he, hne⟩ | rfl | rfl
-        · obtain ⟨q, hq⟩ := hK₁.vtx e he
-          exact ⟨e.1, ⟨_, hq, rfl⟩, fix e he hne _ (left_mem_segment ℝ _ _)⟩
-        · obtain ⟨q, hq⟩ := hK₁.vtx _ h.mem
-          refine ⟨a, ⟨_, hq, rfl⟩, ?_⟩
-          have := (Coords.up_pt (C := C) (N := N) le_rfl zero_le_one).1 (by norm_num)
-          rwa [mul_zero, pt_zero, pt_zero] at this
-        · refine ⟨_, hm, ?_⟩
-          rw [(Coords.up_pt (C := C) (N := N) (κ := 1 / 2) (by norm_num) (by norm_num)).2 le_rfl]; norm_num
-      obtain ⟨_, ⟨⟨x, q⟩, hx, rfl⟩, hx'⟩ := this
-      exact ⟨C.up N q, by rw [h2]; exact ⟨_, hx, Prod.ext hx' rfl⟩⟩
-    · rw [h2] at he
-      obtain ⟨⟨x, y⟩, hxy, rfl⟩ := he
-      obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ hxy
-      simp only at e1 e2
-      change ∃ a b, (a, b) ∈ L'.dedges ∧ ∃ τ τ', 0 ≤ τ ∧ τ < τ' ∧ τ' ≤ 1 ∧ C.up N x = pt a b τ ∧ C.up N y = pt a b τ'
-      by_cases hne : (a', b') = (a, b)
-      · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hne
-        have hin := h1 _ (S₁.dedges_subset_pdir hxy) _ rfl
-        simp only at hin
-        by_cases hh : τ' ≤ 1 / 2
-        · refine ⟨_, _, h.ac, 2 * τ, 2 * τ', by linarith, by linarith, by linarith, ?_, ?_⟩
-          · rw [e1]; exact (Coords.up_pt t0 (by linarith)).1 (by linarith)
-          · rw [e2]; exact (Coords.up_pt (by linarith) t2).1 hh
-        · have hh' : 1 / 2 ≤ τ := by
-            by_contra hcon
-            push_neg at hh hcon
-            exact hin (by rw [e1, e2]; exact pt_mem_openSegment hcon hh)
-          refine ⟨_, _, h.cb, 2 * τ - 1, 2 * τ' - 1, by linarith, by linarith, by linarith, ?_, ?_⟩
-          · rw [e1]; exact (Coords.up_pt t0 (by linarith)).2 hh'
-          · rw [e2]; exact (Coords.up_pt (by linarith) t2).2 (by linarith)
-      · refine ⟨a', b', mem' hab' hne, τ, τ', t0, t1, t2, ?_, ?_⟩
-        · rw [e1]; exact fix _ hab' hne _ (pt_mem t0 (by linarith))
-        · rw [e2]; exact fix _ hab' hne _ (pt_mem (by linarith) t2)
+    exact ⟨K₂, S₂, h.subdivided_up (hN₀ N (le_max_right _ _)) hK₁ (fun f hf => h1 f (S₁.dedges_subset_pdir hf) _ rfl) h2, h3,
+      h4 (r₁.conn hc), h5.trans r₁.euler⟩
   · obtain ⟨K₁, S₁, r₁, h1, -⟩ := S.exists_vertices (Set.finite_singleton (pt a b r)) hs
     have hK₁ := hK.trans r₁.sub
-    have hm := vertex_of_not_inside S₁ hK₁ h.mem r0 r1 fun f hf => h1 f hf _ rfl
-    refine ⟨K₁, S₁, ⟨fun e he => ?_, fun e he => ?_⟩, r₁.simple, r₁.conn hc, r₁.euler⟩
-    · rw [h.eq] at he
-      rcases he with ⟨he, -⟩ | rfl | rfl
-      · exact hK₁.vtx e he
-      · exact hK₁.vtx (a, b) h.mem
-      · obtain ⟨⟨x, q⟩, hx, e⟩ := hm
-        exact ⟨q, by rw [← e]; exact hx⟩
-    · obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ he
-      by_cases hne : (a', b') = (a, b)
-      · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hne
-        have hin := h1 _ (S₁.dedges_subset_pdir he) _ rfl
-        by_cases hh : τ' ≤ r
-        · refine ⟨_, _, h.ac, τ / r, τ' / r, div_nonneg t0 r0.le, (div_lt_div_iff_of_pos_right r0).2 t1, (div_le_one r0).2 hh, ?_, ?_⟩
-          · rw [e1]; exact pt_left r0
-          · rw [e2]; exact pt_left r0
-        · have hh' : r ≤ τ := by
-            by_contra hcon
-            push_neg at hh hcon
-            exact hin (by rw [e1, e2]; exact pt_mem_openSegment hcon hh)
-          have r2 : 0 < 1 - r := by linarith
-          refine ⟨_, _, h.cb, (τ - r) / (1 - r), (τ' - r) / (1 - r), div_nonneg (by linarith) r2.le,
-            (div_lt_div_iff_of_pos_right r2).2 (by linarith), (div_le_one r2).2 (by linarith), ?_, ?_⟩
-          · rw [e1]; exact pt_right r1
-          · rw [e2]; exact pt_right r1
-      · exact ⟨a', b', mem' hab' hne, τ, τ', t0, t1, t2, e1, e2⟩
+    exact ⟨K₁, S₁, h.subdivided_vertex r0 r1 hK₁ fun f hf => h1 f (S₁.dedges_subset_pdir hf) _ rfl, r₁.simple, r₁.conn hc, r₁.euler⟩
 
 /-- **The surface follows a Δ-move backward.** -/
 theorem bounds_backward (h : IsDelta L L' a b c) {χ : ℤ} : Bounds L' χ → Bounds L χ := by
@@ -386,49 +451,10 @@ theorem bounds_backward (h : IsDelta L L' a b c) {χ : ℤ} : Bounds L' χ → B
     obtain ⟨N₀, hN₀⟩ := h.exists_outside C
     set N := max 1 N₀
     have hN : 1 ≤ N := le_max_left _ _
-    obtain ⟨K₁, S₁, K₂, S₂, r₁, h1, h2, h3, h4, h5⟩ := S.exists_push (Coords.down_slope (C := C) hN) hs Set.finite_empty
+    obtain ⟨K₁, S₁, K₂, S₂, r₁, h1, h2, h3, h4, h5, -⟩ := S.exists_push (Coords.down_slope (C := C) hN) hs Set.finite_empty
     have hK₁ := hK.trans r₁.sub
-    have fix : ∀ f ∈ L.dedges, f ≠ (a, b) → ∀ x ∈ segment ℝ f.1 f.2, C.down N x = x := fun f hf hne x hx =>
-      Coords.push_outside (Coords.kInv_pos hN) (hN₀ N (le_max_right _ _) f hf hne x hx)
-    refine ⟨K₂, S₂, ⟨fun e he => ?_, fun e he => ?_⟩, h3, h4 (r₁.conn hc), h5.trans r₁.euler⟩
-    · have : ∃ x ∈ vset K₁, C.down N x = e.1 := by
-        by_cases hne : e = (a, b)
-        · subst hne
-          obtain ⟨q, hq⟩ := hK₁.vtx _ h.ac
-          refine ⟨a, ⟨_, hq, rfl⟩, ?_⟩
-          have := Coords.down_pt_left (C := C) hN le_rfl zero_le_one
-          rwa [zero_div, pt_zero, pt_zero] at this
-        · obtain ⟨q, hq⟩ := hK₁.vtx e (by rw [h.eq]; exact Or.inl ⟨he, hne⟩)
-          exact ⟨e.1, ⟨_, hq, rfl⟩, fix e he hne _ (left_mem_segment ℝ _ _)⟩
-      obtain ⟨_, ⟨⟨x, q⟩, hx, rfl⟩, hx'⟩ := this
-      exact ⟨C.down N q, by rw [h2]; exact ⟨_, hx, Prod.ext hx' rfl⟩⟩
-    · rw [h2] at he
-      obtain ⟨⟨x, y⟩, hxy, rfl⟩ := he
-      obtain ⟨a', b', hab', τ, τ', t0, t1, t2, e1, e2⟩ := hK₁.edge _ hxy
-      simp only at e1 e2
-      change ∃ a b, (a, b) ∈ L.dedges ∧ ∃ τ τ', 0 ≤ τ ∧ τ < τ' ∧ τ' ≤ 1 ∧ C.down N x = pt a b τ ∧ C.down N y = pt a b τ'
-      rw [h.eq] at hab'
-      rcases hab' with ⟨hab', hne⟩ | hab' | hab'
-      · refine ⟨a', b', hab', τ, τ', t0, t1, t2, ?_, ?_⟩
-        · rw [e1]; exact fix _ hab' hne _ (pt_mem t0 (by linarith))
-        · rw [e2]; exact fix _ hab' hne _ (pt_mem (by linarith) t2)
-      · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hab'
-        refine ⟨_, _, h.mem, τ / 2, τ' / 2, by linarith, by linarith, by linarith, ?_, ?_⟩
-        · rw [e1]; exact Coords.down_pt_left hN t0 (by linarith)
-        · rw [e2]; exact Coords.down_pt_left hN (by linarith) t2
-      · obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 hab'
-        refine ⟨_, _, h.mem, (1 + τ) / 2, (1 + τ') / 2, by linarith, by linarith, by linarith, ?_, ?_⟩
-        · rw [e1]; exact Coords.down_pt_right hN t0 (by linarith)
-        · rw [e2]; exact Coords.down_pt_right hN (by linarith) t2
-  · refine ⟨K, S, SubdividedBy.trans ⟨fun e he => ?_, fun e he => ?_⟩ hK, hs, hc, rfl⟩
-    · by_cases hne : e = (a, b)
-      · subst hne; exact ⟨_, h.ac⟩
-      · exact ⟨e.2, by rw [h.eq]; exact Or.inl ⟨he, hne⟩⟩
-    · rw [h.eq] at he
-      rcases he with ⟨he, -⟩ | rfl | rfl
-      · exact ⟨e.1, e.2, he, 0, 1, le_rfl, one_pos, le_rfl, pt_zero.symm, pt_one.symm⟩
-      · exact ⟨_, _, h.mem, 0, r, le_rfl, r0, r1.le, pt_zero.symm, rfl⟩
-      · exact ⟨_, _, h.mem, r, 1, r0.le, r1, le_rfl, rfl, pt_one.symm⟩
+    exact ⟨K₂, S₂, h.subdivided_down hN (hN₀ N (le_max_right _ _)) hK₁ h2, h3, h4 (r₁.conn hc), h5.trans r₁.euler⟩
+  · exact ⟨K, S, (h.subdividedBy r0 r1).trans hK, hs, hc, rfl⟩
 
 /-- A subdivision depends on the directed edges only. -/
 lemma bounds_congr (h : L'.dedges = L.dedges) {χ : ℤ} : Bounds L χ → Bounds L' χ := by

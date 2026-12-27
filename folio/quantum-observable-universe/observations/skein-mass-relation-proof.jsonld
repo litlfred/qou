@@ -13,8 +13,10 @@
   "label": "prf:skein-mass-relation",
   "kind": "proof",
   "title": "Proof that the mass functional obeys no skein relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
+  ],
   "cites": [
-    "references/lickorish1997",
     "references/thurston1978"
   ],
   "leanRef": "qou:QOU.Experimental.no_skein_relation_volume",

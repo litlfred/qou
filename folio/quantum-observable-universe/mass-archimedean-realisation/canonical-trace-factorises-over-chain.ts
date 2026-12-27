@@ -27,7 +27,6 @@ export default remark({
     "rem:ks-multiplicativity-via-markov",
     "prop:connected-sum-multiplicativity",
   ],
-  cites: ["birman1974", "lickorish1997"],
   tags: [
     "mass-theory",
     "markov-trace",

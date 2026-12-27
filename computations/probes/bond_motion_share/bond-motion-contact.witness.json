@@ -1,0 +1,38 @@
+{
+  "status": "diagnostic, nothing wired",
+  "a_kin_MeV": 11.682290982698524,
+  "at d": {
+    "pairs": 3.176970356971029,
+    "motion held in the pairs": 8.729061128851805,
+    "triangles": 5.910551172288767,
+    "tetrahedra": 3.0528536170191596,
+    "coefficient_pairs_only_MeV": 23.58832246852136,
+    "coefficient_MeV": 32.551727257829285
+  },
+  "at contact": {
+    "pairs": 2.7460916953625216,
+    "motion held in the pairs": 7.0093745896192745,
+    "triangles": 5.560697392652233,
+    "tetrahedra": 3.388817580589983,
+    "coefficient_pairs_only_MeV": 21.43775726768032,
+    "coefficient_MeV": 30.387272240922535
+  },
+  "sizes_MeV": {
+    "pairs": 6.317645880579773,
+    "motion held in the pairs": 21.02812376885734,
+    "triangles": 5.560697392652105,
+    "tetrahedra": 1.6965294521100855
+  },
+  "predictions": {
+    "L1": true,
+    "L2": true,
+    "L3": true
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:39:10.283095+00:00",
+  "scriptFile": "contact.py",
+  "scriptHash": "c6ecb392dff6",
+  "commitSha": "134dba3b0b06adba0087669c01b9ce7be14b3c3f"
+}

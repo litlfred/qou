@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
     "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding",
-    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability"
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+    "papers/quantum-observable-universe/blocks/prop-q-plancherel-identities",
+    "papers/quantum-observable-universe/blocks/thm-q-plancherel-row-law"
   ],
   "cites": [
     "references/vershik-kerov1977",
@@ -35,7 +37,6 @@
     "thoma-simplex",
     "partly-established"
   ],
-  "leanRef": "qou:QOU.Observations.QPlancherelAsymptoticSkeleton",
   "text": "q-plancherel-asymptotic-skeleton.md",
   "provenance": "authored"
 }

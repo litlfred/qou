@@ -1,0 +1,26 @@
+import { theorem } from "../../schema/builders";
+
+export default theorem({
+  label: "thm:universe-with-given-loop-value",
+  title: "A quantum observable universe with the loop value of any unit",
+  proofs: ["prf:universe-with-given-loop-value"],
+  lean: { ref: "qou:QOU.QuantumObservableUniverses.universe_with_given_loop_value",
+    validation: "not_checked",
+  },
+  uses: [
+    "def:quantum-observable-universe",
+    "prop:quantum-observable-universe-exists",
+    "prop:temperley-lieb-comodule-maps",
+    "thm:crossing-from-loop-value",
+    "thm:maps-between-strands-basis",
+  ],
+  cites: ["kauffman1987", "joyal1993"],
+  tags: ["existence", "quantum-observable-universe", "temperley-lieb", "loop-value", "fundamental-object"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Proved over any nonzero commutative ring. Lean: the model of item 1 is universeOfUnit, items 2, 3 and 4 are universe_with_given_loop_value, item 5 is old_objects, and the example is rational_example. The general construction is QOU/Core/StrandUniverse.lean, for any strand category (MathlibExt/StrandCategory.lean) in place of the Temperley-Lieb category (HeckeTemperleyLieb/TLRectStrandCategory.lean). The tensor product of two linear categories is MathlibExt/LinearTensorCategory.lean, LinearTensorFibre.lean and LinearTensorUnit.lean, the Noetherian condition is MathlibExt/VacuumSnake.lean, and the balancing twist, the duals and the independence for coefficients in every module are HeckeTemperleyLieb/TLRectBalanced.lean and TLRectFibreIndependent.lean. The Lean structure of a quantum observable universe carries neither measurability nor two-strand chirality; item 3 proves the latter for a^2 different from 1.",
+    },
+  ],
+});

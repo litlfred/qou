@@ -1,7 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.Notation
-import QOU.Transcendental.MassTheory.HyperbolicVolumeIndependence
 import QOU.Core.JetOrderIndependenceAlgebra
 
 /-!
@@ -14,7 +13,6 @@ Archimedean step: T1 transport_shadow_vanishes
 -/
 
 namespace QOU.Archimedean
-open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 /-- **Transport-error data — the shadows as *given* data (2026-08-09).**
 

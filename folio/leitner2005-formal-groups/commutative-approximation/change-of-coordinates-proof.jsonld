@@ -15,7 +15,9 @@
   "title": "Proof of Proposition 6.3.1",
   "uses": [
     "papers/leitner2005-formal-groups/blocks/prop-change-of-coordinates",
-    "papers/leitner2005-formal-groups/blocks/lem-commutator-lemma"
+    "papers/leitner2005-formal-groups/blocks/lem-commutator-lemma",
+    "papers/leitner2005-formal-groups/blocks/prop-dist-presentation",
+    "papers/leitner2005-formal-groups/blocks/prop-skew-poisson-from-group"
   ],
   "cites": [
     "references/leitner2005"
