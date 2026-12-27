@@ -2276,6 +2276,8 @@ import QOU.BringsSurface.BringSymmetryCharacterTable
 import QOU.BringsSurface.BringSystoleTorusSkein
 import QOU.BringsSurface.BringTetraplecticMotivicBridge
 import QOU.BringsSurface.BringUTContactResidue
+import QOU.BringsSurface.BringCoverSide
+import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
@@ -6888,6 +6890,7 @@ import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1
 import QOU.Transcendental.BringsSurface.BranchVoltage
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
+import QOU.Transcendental.BringsSurface.BringCoverSideReal
 import QOU.Transcendental.BringsSurface.BringSurfaceExists
 import QOU.Transcendental.BringsSurface.BringSurfaceExists.SmoothAndConnectedBring
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
