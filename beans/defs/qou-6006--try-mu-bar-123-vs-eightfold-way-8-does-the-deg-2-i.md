@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-08-09T03:05:01Z
-updated_at: 2026-12-27T18:05:00Z
+updated_at: 2026-12-27T18:30:00Z
 parent: qou-5b8n
 ---
 
@@ -44,3 +44,5 @@ chiral fermion (the chapter's own route).
 ## 2026-12-27 — 13a sweep (qou-7sin)
 
 Stays completed: the L half of B-L needs an owner decision and had no tracker. New tracker qou-l3y3 carries the residue. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.
+
+Correction 2026-12-27T18:30Z: the note above wrongly says the L half needs an owner decision. The owner question here was resolved on 2026-08-09; the L half is an open derivation. qou-l3y3 is retitled to match.
