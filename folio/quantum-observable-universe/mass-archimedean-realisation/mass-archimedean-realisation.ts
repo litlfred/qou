@@ -408,6 +408,8 @@ export default chapter({
         "milnor-total-curvature-bridge",
         "canonical-nuclear-word-components",
         "canonical-nuclear-word-components-proof",
+        "canonical-closure-nucleon-chain",
+        "canonical-closure-nucleon-chain-proof",
         "canonical-closure-torus-chain",
         "canonical-closure-torus-chain-proof",
         "torus-knot-seifert-alexander",

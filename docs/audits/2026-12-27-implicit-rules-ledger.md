@@ -14,12 +14,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Status | Meaning | Rules |
 |---|---|---|
 | Derived | follows from other rows or rulings; the row says which | 2 |
-| Ruled | litlfred chose it; it is an assumption, not a result | 10 |
+| Ruled | litlfred chose it; it is an assumption, not a result | 13 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 4 |
 | Open | used without a derivation and without a ruling | 32 |
-| Total | | 52 |
+| Total | | 55 |
 
 ## Mass laws
 
@@ -69,6 +69,9 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 50 | Nucleons that touch are one braid word: each connected cluster of touching nucleons has one spinor strand | first-principles derivation only | Ruled | Adopted 2026-12-27 10:41Z. It gives the isospin energy a range with no new number; the energy jumps when nucleons separate. | qou-imr0 | first principles |
 | 51 | For nucleons in one place, the full twist of the whole nucleus is 1: turning the nucleus once does the same as turning each nucleon once | first-principles derivation only | Open | Always true at q = 1. If the second label twists like isospin and q has infinite order, it gives the allowed isospin and label pairs for up to four nucleons and none beyond (Lean, that thread, not merged). Weaker than the exchange sign of row 13. Not known: why it holds, why the second label braids, and that it is spin. | qou-imr6 | first principles |
 | 52 | A nucleon that hops leaves the isospin state of its word unchanged: the word does not rearrange | first-principles derivation only | Open | Assumed in the three-nucleon runs of that thread. If the word rearranges, the hop carries an overlap factor, which for q other than 1 acts on the isospin states. Not known: how a hop acts on the word. | qou-imr0 | first principles |
+| 53 | The isospin energy is the rest-energy rule applied to the spinor strand linked once round the nucleus | first-principles derivation only | Ruled | Adopted 2026-12-27 11:46Z. Size κ/2 to leading order, no free number. | qou-imr0 | first principles |
+| 54 | Rest energy = −κ · log(trace); the trace is a weight that multiplies | first-principles derivation; planned for `def:q-energy`, wording held | Ruled | Adopted 2026-12-27 11:29Z. The logarithm is forced by additivity and continuity; that the rest energy is read from this trace is the premise. | qou-imr0 | first principles |
+| 55 | q lies on the unit circle | first-principles derivation only | Ruled | Adopted 2026-12-27 11:40Z, to be tried. The paper has q real and above 1. A positive trace for every number of strands then asks for q = exp(iπ/k) (Jones 1983, cited). | qou-imr0 | first principles |
 
 ## Fine-structure constant
 
