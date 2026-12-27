@@ -31,8 +31,8 @@ open QOU.Archimedean.IdealPoincare
 /-- **The `M_V` hypotheses of Poincaré's theorem hold.** -/
 theorem DV_conditions : DV.Conditions := by
   -- entries of `φC`
-  have ent : ∀ u i j, φC u i j = entryEnd ιC u i j := fun u i j => by
-    have s := slMk_entries (K := ℂ) _ _ _ _ (entryEnd_det ιC u)
+  have ent : ∀ u i j, φC u i j = rileyEntry ιC u i j := fun u i j => by
+    have s := slMk_entries (K := ℂ) _ _ _ _ (rileyEntry_det ιC u)
     fin_cases i <;> fin_cases j
     exacts [s.1, s.2.1, s.2.2.1, s.2.2.2]
   -- the action of `φC q` on an Eisenstein vector
@@ -43,8 +43,7 @@ theorem DV_conditions : DV.Conditions := by
     ext a
     show dotProduct ((φC q).1 a) _ = _
     fin_cases a <;>
-      simp [dotProduct, Fin.sum_univ_two, ent, entryEnd, φEnd_coe, ψEnd_00, ψEnd_01,
-        ψEnd_10, ψEnd_11, mapQ_re, mapQ_imI, mapQ_imJ, mapQ_imK, actQ]
+      simp [dotProduct, Fin.sum_univ_two, ent, rileyEntry, rileyCoord, actQ]
   -- the face identities over `ℂ`
   have face : ∀ i k m, m ≠ k →
       (DV.pair i k).1.mulVec (DV.V i m) =
