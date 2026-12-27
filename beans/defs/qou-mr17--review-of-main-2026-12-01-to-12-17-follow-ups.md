@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-xip2
 ---
 
@@ -82,3 +82,8 @@ Left open: item 4 only. `scripts/generate-accuracy-scorecard.py --check` still r
 ## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
+
+
+## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
+
+Item 4 re-measured on main 801f7d798f. The nine-strand witness it named is no longer reported. --check is now red on two other SELF-stale witnesses: weinberg-two-stage-chiral-threshold (re-run gives an identical payload; refreshed in PR #20804) and dn2m-stage20-ln-fp (producer gained only an env-gated DN2M_GAP=surface arm; regeneration needs the stage-19 precompute, left to the dn2m arc), plus the routine ACCURACY.md --write. Issue #20803. Once #20804 merges, every item of this digest is settled; the check going red for new witnesses is ongoing hygiene, not this bean.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T10:08:09Z
-updated_at: 2026-10-04T15:15:59Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-mub3
 ---
 
@@ -90,3 +90,8 @@ strictly better than the pre-#7029 state where they could not even be found.
 - `qou-b9c3` — the orphan drain (invisible → greppable). Completed; this is the next tier up.
 - `qou-cvx9` — the write-path guard, plus `scripts/library-orphan-audit.py` (#7041) which
   checks the *invariant* so no write path can reintroduce orphans.
+
+
+## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
+
+Re-measured on main 801f7d798f: library-propose-references.py lists 3. PR #20804 (commit aef7d693b8) joins fantini-rella2024 -> arxiv-2404.11550v3 and elias-etal2020 -> 07243231; the tool then lists 1. The last, library/2023unat1343, is a UN Appeals Tribunal judgment about a private person, not a maths source; looks misfiled. Asked the owner what to do with it. Stays open until that is settled.

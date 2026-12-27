@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-xip2
 ---
 
@@ -74,3 +74,8 @@ Four GitHub issues on precision gates and the CODATA-2022 pin; overlaps the prot
 ## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
+
+
+## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
+
+Full precision-gates.sh on main 801f7d798f: RED on q0-anchor refill (2 NEW), never-raises-dps (3 NEW), raw-float64, reference-literal, witness shape guard (a side-effect of the gates rewriting audit witnesses in a fresh container), mpf json encoder (116 NEW candidates), docstring label carriers, y_lambda conflation. q0 flip is 0. The small reds are being worked now by PR #20591 (bean qou-2tcm) and PR #20785 (bean qou-po7i), so not duplicated here. Issues #9104 and #8010 stay open (not 100% done).

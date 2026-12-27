@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T14:45:00Z
 parent: qou-xip2
 ---
 
@@ -79,3 +79,8 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
+
+
+## 2026-12-27T14:45:00Z — thread "Drain stability epic, fourth sibling"
+
+Re-read the 12-23 comments on 7528, 8814, 8826, 8816. Agent-doable items taken: qou-vva9 completed, qou-x2nv down to 1 (PR #20804). The rest need the owner or the author (listed on those issues), or other repos this session cannot reach (qou-y8p4 waits on cat-harness#1519).
