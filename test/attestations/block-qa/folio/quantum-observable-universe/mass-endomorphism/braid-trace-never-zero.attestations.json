@@ -23,6 +23,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6e750f0975b6",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_eq_one, massClass_ne_zero and braidTrace_ne_zero. Part 1: commutative ring S with q*qi = 1 and q^2 - q + 1 = 0, inverse wi of 1 + q^2, weights (1, q^2); the mass of every braid class is 1. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; under the hypothesis [2] = 1, so the two agree. Part 2: ring hom phi to a nontrivial commutative ring with phi(q)^2 - phi(q) + 1 = 0; mass and trace are not zero. The narrative follows the Lean: signRep and signTrace, the comparison of the two parameters in braidTrace_eq_signRep with markovTrace_unique, framedSign_eq_one for the crossing product, map_massClass for part 2. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T17:18:45.000Z",
+        "reviewed_sha": "f2d3911f1fa201deb8e1509784ccdfda29ef27b4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -36,6 +52,22 @@
         "notes": "The author's own reading, not an independent one.",
         "reviewed_at": "2026-12-27T16:57:53.000Z",
         "reviewed_sha": "60348f569324ae84f50d056991bdd878d7a7b795",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "6e750f0975b6",
+          "ts": "7774b1537113"
+        },
+        "result": "pass",
+        "evidence": "Checked against massClass_eq_one, massClass_ne_zero and braidTrace_ne_zero. Part 1: commutative ring S with q*qi = 1 and q^2 - q + 1 = 0, inverse wi of 1 + q^2, weights (1, q^2); the mass of every braid class is 1. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; under the hypothesis [2] = 1, so the two agree. Part 2: ring hom phi to a nontrivial commutative ring with phi(q)^2 - phi(q) + 1 = 0; mass and trace are not zero. The narrative follows the Lean: signRep and signTrace, the comparison of the two parameters in braidTrace_eq_signRep with markovTrace_unique, framedSign_eq_one for the crossing product, map_massClass for part 2. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T17:18:45.000Z",
+        "reviewed_sha": "f2d3911f1fa201deb8e1509784ccdfda29ef27b4",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
