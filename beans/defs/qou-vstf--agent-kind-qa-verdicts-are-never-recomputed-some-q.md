@@ -215,3 +215,6 @@ PR #17409 merged (b8c4dc88b1d).
 
 ## 2026-12-27T17:20Z (thread "Drain stability beans, slice 5 of 5")
 Read at the platform pin on disk. Detection is already there for every reviewer kind: `qa-utils.ts summariseFreshness` (used by `qa-staleness.ts`) splits each criterion's entries into fresh and stale by `entryIsFresh` on `field_hash`, agent entries included. So a drifted agent `fail` is reported as stale by `qa-staleness.ts`. What is still missing is the write: `qa-sweep.ts` does not change the stored agent entry to `needs-agent` when its hash drifts. That code is in cat-harness-tools, which this thread cannot push to (repo scope: qou, folio-assistant, qou-private). Left for a thread with cat-harness-tools access. Nothing more to do on the qou side.
+
+## 2026-12-27T17:40Z (thread "Link drafts board from banner and navbar")
+The cat-harness-tools write is in PR https://github.com/litlfred/cat-harness-tools/pull/2756 (handed to the merge thread). qa-sweep now adds `needs_agent: true` to the latest agent entry when it is a non-fresh fail or warn, and keeps the verdict. The schema change (TS, zod, JSON, Python) is additive. Close this bean once 2756 merges and a sweep has run on qou.
