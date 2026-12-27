@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-ree-lie-series",
+  "branch": "claude/ree-lie-series",
+  "pr": 20403,
+  "prClosedAt": "2026-12-27T04:09:33Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T04:22:45Z",
+    "commit": "a16dd41742c3d4329e34903684c9f996f9b3baff",
+    "base": "519a8e5a6bfce60d46e62353ac53e9435a4db4fb",
+    "builder": "agent"
+  }
+}
