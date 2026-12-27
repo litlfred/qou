@@ -1,7 +1,7 @@
 ---
 # qou-sngl
 title: 'A product of a triples and b antitriples contains a colour singlet exactly when a = b mod 3'
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -25,3 +25,7 @@ Goal: for every N >= 1 and every nonzero commutative ring R, `V^{⊗a} ⊗ V*^{�
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+## Notes
+
+- 2026-12-27: duplicate of qou-sgcr (PR #20507, `prop:singlet-criterion`), which proves the same criterion for SL_N over every nonzero commutative ring and for SU(N). Nothing from here is needed.
