@@ -15,7 +15,7 @@
   "title": "Each strand is an elliptic quotient of Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
-    "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types"
+    "papers/quantum-observable-universe/blocks/prop-bring-quotient-genus"
   ],
   "tags": [
     "appendix",
