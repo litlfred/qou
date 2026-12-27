@@ -7866,6 +7866,8 @@ import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
 import QOU.Transcendental.HyperbolicVolume.Neumann.GeneralPosition.VolumeBadVectors
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.AxisStabilizer
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.AxisTube
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.CochainProps
+import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.ConeCochain
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.ConeLabel
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.ConeLabelSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.Conformal
