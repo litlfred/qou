@@ -11,9 +11,9 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-14T20:44:40Z",
-  "dcterms:modified": "2026-08-14T22:04:12Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5iat--stale-fine-structure-observationmd-says-the-oalpha.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## 2026-12-27 — 13a sweep (qou-7sin)\n\nStays completed: subject settled. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md."
 }

@@ -11,9 +11,9 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-19T12:43:05Z",
-  "dcterms:modified": "2026-07-19T13:08:46Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ipl--item-2-status-note-record-litwo-reflection-proved.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## 2026-12-27 — 13a sweep (qou-7sin)\n\nStays completed: mechanical task done; open residue is adjacent. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md."
 }

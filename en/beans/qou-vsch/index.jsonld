@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-vsch",
   "dcterms:title": "Three-strand vertex sum as a character sum, for every number of colours and all weights",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T11:04:00Z",
-  "dcterms:modified": "2026-12-27T11:04:00Z",
+  "dcterms:modified": "2026-12-27T17:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",

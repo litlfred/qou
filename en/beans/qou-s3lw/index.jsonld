@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-s3lw",
   "dcterms:title": "GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:33:44Z",
-  "dcterms:modified": "2026-11-29T16:33:44Z",
+  "dcterms:modified": "2026-12-27T18:02:32Z",
   "dcterms:isPartOf": {
     "@id": "../qou-uisz/",
     "dcterms:identifier": "qou-uisz",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3lw--gap-depth-correspondence-soft-sharpness-beyond-dep.md"
   },
-  "dcterms:description": "prop:b1-soft-sharpness-theorem now proves only D(z_K) != 0 for non-real z_K (n=2) and Borel rank >= 1. Open: (a) D_n(z_K) != 0 for n >= 3; (b) a non-zero regulator value is not a period of depth <= n-1 (period-conjecture type). Also re-check prop:b1-figure-8-row-theorem, whose 'generates [Vol(4_1)] in P_2/P_1' needs Vol(4_1) not in P_1, a transcendence statement not supplied by the restated proposition.\n\nFrom the narrative-proof owner-items pass, 2026-11-29."
+  "dcterms:description": "prop:b1-soft-sharpness-theorem now proves only D(z_K) != 0 for non-real z_K (n=2) and Borel rank >= 1. Open: (a) D_n(z_K) != 0 for n >= 3; (b) a non-zero regulator value is not a period of depth <= n-1 (period-conjecture type). Also re-check prop:b1-figure-8-row-theorem, whose 'generates [Vol(4_1)] in P_2/P_1' needs Vol(4_1) not in P_1, a transcendence statement not supplied by the restated proposition.\n\nFrom the narrative-proof owner-items pass, 2026-11-29.\n\n\n\n## 2026-12-27 17:42Z claimed: part (a) and the figure-8 row re-check\nClaimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD). Part (b) is of period-conjecture type and stays open.\n\n## 2026-12-27T18:02Z\n(a) Proved in Lean, not pushed (bundle /mnt/project-files/bloch-group-drafts/polylog-sign/draft.bundle): `Polylog.polylog_sign`, new prop:single-valued-polylog-sign. Even n: D_n(z) != 0 exactly for z not real. Odd n >= 3: on the unit circle exactly one zero in (0, pi), in [arccos(1/4), pi/2), so D_n != 0 at zeta_6, zeta_5, i; for other shapes at odd n the question is open and false for some non-real z. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgPSmDYchkgrZdT6VN3bpyHK. Figure-8 re-check: prop:b1-figure-8-row-theorem was restated on 2026-12-22 (bean qou-me6g) and claims only the trace evaluation and its limit; the period-class reading is rem:b1-figure-8-row-depth-reading, conditional on the depth-2 identification. (b) stays open (period-conjecture type)."
 }

@@ -419,6 +419,23 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T19:51:05.714Z&quot;,
       &quot;reviewed_sha&quot;: &quot;aa0eb40caed406793a6b78821f5f89e4ded05ce2&quot;,
       &quot;evidence&quot;: &quot;lean/QOU/MassTheory/cat_descended_is_base_mass.lean: cat_descended_trace_eq (l.~185) proves trace R An1 (l ∘ descend l r α ∘ r) = trace R An (r ∘ α ∘ l) for finite free R-modules over a CommRing R with hypothesis r ∘ l = id, exactly the .md&#39;s first claim with the .md&#39;s stated hypotheses; cat_descended_trace_eq_of_descent (lean.ref) adds hdesc : descend l r α = α₀, which is hypothesis (D) of the .md, and concludes trace = trace α₀, the second claim. Not vacuous: content is trace cyclicity (trace_comp_comm&#39;) plus r∘l = id; hdesc is the stated hypothesis (D), not the conclusion. Proof .md explains exactly this (f = l ∘ d(α), tr(f ∘ r) = tr(r ∘ f), r ∘ l = id). The dropped norm/mass reading is in rem:topological-mass-cat-descended-mass-reading (bean qou-y6b1 exists). The old opaque-real CatDescendedInputs declarations in the same file are no longer the lean.ref. Compiled exit 0; #print axioms both: propext, Classical.choice, Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b6fdaece53ba&quot;,
+        &quot;ts&quot;: &quot;f317f27009ae&quot;,
+        &quot;lean&quot;: &quot;20501da3c39e&quot;,
+        &quot;lean_statement&quot;: &quot;34b500acd7c1&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:session&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;03c9bcf2edb8882765a2eeac1a3eba678f8c7b9b&quot;,
+      &quot;evidence&quot;: &quot;unchanged Lean ref&quot;,
+      &quot;notes&quot;: &quot;The added clause says that hypothesis (D) needs both levels to carry a Frobenius form; the trace identity and its proof are unchanged.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

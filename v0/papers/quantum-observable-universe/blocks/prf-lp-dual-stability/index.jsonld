@@ -14,6 +14,8 @@
   "kind": "proof",
   "title": "Proof of LP dual stability of the confined optimum",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
+    "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas",
     "papers/quantum-observable-universe/blocks/prop-lp-dual-stability",
     "papers/quantum-observable-universe/blocks/def-lp-stable"
   ],

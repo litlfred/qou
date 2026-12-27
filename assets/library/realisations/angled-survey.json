@@ -735,57 +735,57 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 58,
+   "files": 59,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled",
      "files": 23,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 14,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/d598ad24e5a93c42b0524e67e54e00dbaf983896/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/c619f61f645206db5eeddb62b4a4df7a0891d4bb/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

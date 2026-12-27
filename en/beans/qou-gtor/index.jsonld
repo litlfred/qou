@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-gtor",
   "dcterms:title": "LP duality with strict complementarity (Goldman-Tucker) over every linearly ordered commutative ring",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T13:44:00Z",
   "dcterms:modified": "2026-12-27T13:44:00Z",

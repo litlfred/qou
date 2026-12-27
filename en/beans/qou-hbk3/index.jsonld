@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-hbk3",
   "dcterms:title": "The (2,1) block of the Hecke algebra on three strands: two identifications the pages leave unproved",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T12:07:00Z",
-  "dcterms:modified": "2026-12-27T12:07:00Z",
+  "dcterms:modified": "2026-12-27T17:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",

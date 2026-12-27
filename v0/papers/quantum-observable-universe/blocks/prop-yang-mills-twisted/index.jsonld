@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-yang-mills-twisted",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:yang-mills-twisted",
+  "kind": "proposition",
+  "title": "The Yang–Mills equation for a twisted trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/prop-variational-equations"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-yang-mills-twisted"
+  ],
+  "tags": [
+    "variational",
+    "yang-mills",
+    "q-wedge"
+  ],
+  "leanRef": "qou:QOU.Core.TwistedYangMills.equation_of_motion",
+  "text": "yang-mills-twisted.md",
+  "provenance": "authored"
+}

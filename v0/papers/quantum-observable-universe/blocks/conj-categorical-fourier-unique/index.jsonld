@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-categorical-fourier-exists",
     "papers/quantum-observable-universe/blocks/conj-categorical-laplace-unique",
-    "papers/quantum-observable-universe/blocks/conj-categorical-laplace-monoidal"
+    "papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual"
   ],
   "tags": [
     "uniqueness",

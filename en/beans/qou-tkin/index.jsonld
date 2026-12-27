@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-tkin",
   "dcterms:title": "All inflections of the standard torus knots, and the differentiation behind them",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T12:27:00Z",
   "dcterms:modified": "2026-12-27T12:27:00Z",

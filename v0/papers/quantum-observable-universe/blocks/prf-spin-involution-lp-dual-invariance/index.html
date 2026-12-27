@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-spin-involution-lp-dual-invariance</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:spin-involution-lp-dual-invariance">en/quantum-observable-universe/#prf:spin-involution-lp-dual-invariance</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant.</strong> The proposition is a symmetry argument for a linear programme. If an involution <code class="language-math math-inline">\sigma</code> preserves the trace, the constraint cone and the cost, then it carries feasible points of one programme to feasible points of another with the same objective value, and LP duality transfers the equality of primal optima to the dual variables. Steps 1 to 3 check the three invariances, Step 4 identifies which programme the involution lands in, and Step 5 applies duality.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant.</strong> The proposition is a symmetry argument for a linear programme. If an involution <code class="language-math math-inline">\sigma</code> preserves the trace, the constraint cone and the cost, then it carries feasible points of one programme to feasible points of another with the same objective value, and it does the same for the dual programmes, without changing the dual variable <code class="language-math math-inline">y_0</code>. Steps 1 to 3 check the three invariances, Step 4 identifies which programme the involution lands in, and Step 5 does the same for the duals.</p>
 <p><strong>Step 1 (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-frobenius-pairing">Frobenius pairing</a> is σ-symmetric).</strong>
 The Frobenius pairing <code class="language-math math-inline">\langle a, b \rangle_\tau := \tau(ab)</code>
 satisfies, for all <code class="language-math math-inline">a, b \in A</code>:</p>
@@ -108,14 +108,22 @@ By the hypothesis <code class="language-math math-inline">n_{\mathrm{target}}(\b
 <code class="language-math math-inline">\mathrm{LP}(\beta')</code>, preserving the objective. In general
 <code class="language-math math-inline">\sigma(\beta)\,\sigma(\beta)^* \neq \sigma(\beta)^*\sigma(\beta)</code>, so this does not
 relate <code class="language-math math-inline">\mathrm{LP}(\beta)</code> to <code class="language-math math-inline">\mathrm{LP}(\sigma(\beta))</code>.</p>
-<p><strong>Step 5 (LP-duality).</strong>
-By Steps 2–4, <code class="language-math math-inline">\mathrm{LP}(\beta)</code> and <code class="language-math math-inline">\mathrm{LP}(\sigma(\beta)^*)</code>
-have feasible sets in <code class="language-math math-inline">\sigma</code>-bijection and the same
-<code class="language-math math-inline">\sigma</code>-invariant cost; their primal optima coincide. By
-linear-programming strong duality <span class="cite" data-keys="schrijver1986theory">[<a href="../../../../../en/folio-assistant-core/bibliography/references/schrijver1986theory/">Schrijver 1986</a>]</span>
-(each is a finite linear program, and a finite primal optimum is attained by the dual with the same value),
-the dual optima coincide. In particular,</p>
+<p><strong>Step 5 (the dual programmes).</strong>
+A point of the dual of <code class="language-math math-inline">\mathrm{LP}(\beta)</code> is a number <code class="language-math math-inline">y_0</code> with prices
+<code class="language-math math-inline">y_\lambda \geq 0</code>, <code class="language-math math-inline">\lambda \in \Sigma</code>, such that</p>
+<pre><code class="language-math math-display">  y_0\,\tau(\beta^*\beta \cdot x) + \sum_{\lambda \in \Sigma} y_\lambda\, \tau(\pi_\lambda \cdot x) = \tau(c \cdot x)
+  \qquad \text{for all } x \in A,</code></pre>
+<p>and the dual maximises <code class="language-math math-inline">n_{\mathrm{target}}(\beta)\, y_0</code>. Put <code class="language-math math-inline">\sigma(x)</code> for <code class="language-math math-inline">x</code>. By the rule
+<code class="language-math math-inline">\tau(a\,\sigma(x)) = \tau(\sigma(a)\,x)</code> of Step 4 and by <code class="language-math math-inline">\sigma(c) = c</code>, this becomes</p>
+<pre><code class="language-math math-display">  y_0\,\tau(\beta'^*\beta' \cdot x) + \sum_{\lambda \in \Sigma} y_\lambda\, \tau(\sigma(\pi_\lambda) \cdot x) = \tau(c \cdot x)
+  \qquad \text{for all } x \in A .</code></pre>
+<p>Since <code class="language-math math-inline">\sigma</code> permutes the <code class="language-math math-inline">\pi_\lambda</code>, this is the dual constraint of <code class="language-math math-inline">\mathrm{LP}(\beta')</code> with the
+same <code class="language-math math-inline">y_0</code> and with the prices permuted. So the two duals admit the same numbers <code class="language-math math-inline">y_0</code>, and
+<code class="language-math math-inline">n_{\mathrm{target}}(\beta') = n_{\mathrm{target}}(\beta)</code> makes their objectives equal. The optimal
+<code class="language-math math-inline">y_0</code> are therefore the same:</p>
 <pre><code class="language-math math-display">  y_0^*\bigl(\sigma(\beta)^*\bigr) = y_0^*(\beta). \qquad\square</code></pre>
+<p>No duality theorem is used, so this holds over every ordered commutative ring and for every value
+of <code class="language-math math-inline">n_{\mathrm{target}}</code>.</p>
 <p><strong>Corollary (isospin invariance, not established).</strong>
 <em>For <code class="language-math math-inline">A = H_n(R, q)</code> with <code class="language-math math-inline">\tau</code> the Markov trace and <code class="language-math math-inline">\sigma = S</code>
 the Hopf antipode, the per-atom canonical braid recipe

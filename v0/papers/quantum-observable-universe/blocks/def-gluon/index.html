@@ -24,18 +24,21 @@
   "kind": "definition",
   "title": "Gluon",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quark"
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
+    "papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp"
   ],
   "tags": [
     "gluon",
-    "jucys-murphy",
-    "hecke-algebra",
-    "seminormal"
+    "octet",
+    "quantum-group",
+    "inactive-pair"
   ],
   "defines": [
-    "gluon"
+    "gluon",
+    "gluon-octet"
   ],
-  "leanRef": "qou:QOU.StandardModel.Particles.IsGluon",
+  "leanRef": "qou:QuantumWeight.QWt.isCompl_ker_cup",
   "text": "gluon.md",
   "provenance": "authored"
 }
@@ -71,9 +74,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-gluon</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:gluon">en/quantum-observable-universe/#def:gluon</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition II.1.50</span> <strong>Gluon.</strong> Let <code class="language-math math-inline">\rho</code> be the seminormal representation of <code class="language-math math-inline">H_4(q)</code> on the <code class="language-math math-inline">(3,1)</code> block, with basis the standard tableaux <code class="language-math math-inline">T</code> of shape <code class="language-math math-inline">(3,1)</code>, and let <code class="language-math math-inline">L_0,\dots,L_3</code> be the Jucys--Murphy elements. A <strong><dfn class="defterm" id="term-gluon">gluon</dfn></strong> is a nonzero traceless endomorphism <code class="language-math math-inline">X</code> of the <code class="language-math math-inline">(3,1)</code> block that is an eigenvector of <code class="language-math math-inline">\operatorname{ad}\rho(L_k)</code> for every <code class="language-math math-inline">k</code>.</p>
-<p>Since <code class="language-math math-inline">\rho(L_k)</code> is diagonal with entry <code class="language-math math-inline">q^{2c_T(k+1)}</code>, where <code class="language-math math-inline">c_T(k+1)</code> is the content of the cell of <code class="language-math math-inline">T</code> holding <code class="language-math math-inline">k+1</code>, each matrix unit <code class="language-math math-inline">E_{TT'}</code> with <code class="language-math math-inline">T \neq T'</code> is a gluon of eigenvalue <code class="language-math math-inline">q^{2c_T(k+1)} - q^{2c_{T'}(k+1)}</code>, and each difference <code class="language-math math-inline">E_{TT} - E_{T'T'}</code> is a gluon of eigenvalue <code class="language-math math-inline">0</code>. The three tableaux of shape <code class="language-math math-inline">(3,1)</code> give six gluons of the first kind and two independent gluons of the second, the gluon octet.</p>
+<p><span class="fa-block-kind">Definition II.1.50</span> <strong>Gluon.</strong> Let <code class="language-math math-inline">q</code> be a unit of a commutative ring in which <code class="language-math math-inline">[3]</code> is also a unit, let <code class="language-math math-inline">W</code> be the colour module, the vector module of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>, of rank three, and let <code class="language-math math-inline">W^*</code> be its dual. Then</p>
+<pre><code class="language-math math-display">  W \otimes W^* = \mathbf 1 \oplus \mathrm{Ad},</code></pre>
+<p>where <code class="language-math math-inline">\mathbf 1</code> is spanned by the invariant vector and the <dfn class="defterm" id="term-gluon-octet">gluon octet</dfn> <code class="language-math math-inline">\mathrm{Ad}</code>, of rank eight, is the kernel of the quantum trace. A <strong><dfn class="defterm" id="term-gluon">gluon</dfn></strong> is a nonzero element of <code class="language-math math-inline">\mathrm{Ad} \boxtimes \mathbf 1</code>: a state of a quark strand and an antiquark strand (<a href="../../../../../en/quantum-observable-universe/#def:labelled-mass-trace">labelled mass</a>) that is in the octet for colour and in the singlet for isospin. In a weight basis of <code class="language-math math-inline">\mathrm{Ad}</code> six elements change one colour into another and two have weight zero.</p>
+<p>A quark strand absorbs or emits a gluon through a nonzero map <code class="language-math math-inline">\mathrm{Ad} \otimes W \to W</code> of <code class="language-math math-inline">U_q(\mathfrak{sl}_3)</code>-modules, whose scale, the strong coupling, is not fixed here. The map leaves isospin alone. The number of strands does not change: emitting a gluon makes an <a href="../../../../../en/quantum-observable-universe/#def:fixed-strand-q-ilp">inactive pair</a> active, and absorbing it returns the pair to the singlet. A pair of lepton strands has no colour and is never a gluon. A gluon is not a braid word. That this octet is the gluon of physics is an identification, not a theorem.</p>
 </div>
+<div class="fa-block fa-block-definition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/gluon.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/particles-defined/gluon.md</a>.</p>
@@ -82,10 +88,10 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:gluon</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Gluon</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quark</dd>
-<dt>tags</dt><dd><ul><li>gluon</li><li>jucys-murphy</li><li>hecke-algebra</li><li>seminormal</li></ul></dd>
-<dt>defines</dt><dd>gluon</dd>
-<dt>leanRef</dt><dd>qou:QOU.StandardModel.Particles.IsGluon</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quark</li><li>papers/quantum-observable-universe/blocks/def-labelled-mass-trace</li><li>papers/quantum-observable-universe/blocks/def-fixed-strand-q-ilp</li></ul></dd>
+<dt>tags</dt><dd><ul><li>gluon</li><li>octet</li><li>quantum-group</li><li>inactive-pair</li></ul></dd>
+<dt>defines</dt><dd><ul><li>gluon</li><li>gluon-octet</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QuantumWeight.QWt.isCompl_ker_cup</dd>
 <dt>text</dt><dd>gluon.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

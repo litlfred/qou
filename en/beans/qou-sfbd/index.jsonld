@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-15T11:50:00Z",
-  "dcterms:modified": "2026-12-27T12:26:46Z",
+  "dcterms:modified": "2026-12-27T17:14:03Z",
   "dcterms:isPartOf": {
     "@id": "../qou-v2om/",
     "dcterms:identifier": "qou-v2om",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfbd--surface-coulomb-shell-terms-from-zn-dependence-of-mass-element.md"
   },
-  "dcterms:description": "Opened by thread \"Formalise the mass categorical descent\" after the owner asked (2026-12-15 11:35Z) \"what to do about tension?\" — the tension being that the old reading placed surface, Coulomb, exchange and shell terms in the commutator sector, which PR #14577 proves silent for all trace readouts. Not started; nothing enters the paper without a card.\n\n## 2026-12-15 — passed to thread \"Re-derive the bulk binding terms\"\nThat thread is deriving a_surf under the owner tap \"Derive the bulk coefficients\" (12:01Z); this bean is its constraint, not a parallel effort.\n\n\n\n## 2026-12-27 12:27Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations'."
+  "dcterms:description": "Opened by thread \"Formalise the mass categorical descent\" after the owner asked (2026-12-15 11:35Z) \"what to do about tension?\" — the tension being that the old reading placed surface, Coulomb, exchange and shell terms in the commutator sector, which PR #14577 proves silent for all trace readouts. Not started; nothing enters the paper without a card.\n\n## 2026-12-15 — passed to thread \"Re-derive the bulk binding terms\"\nThat thread is deriving a_surf under the owner tap \"Derive the bulk coefficients\" (12:01Z); this bean is its constraint, not a parallel effort.\n\n\n\n## 2026-12-27 12:27Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations'.\n\n\n\n# qou-sfbd: note for 2026-12-27\n\nStatus: in progress. A card is posted asking to add the result to the paper.\n\nResult (Lean `AtomWordAdditiveReadout.lean`, draft in /mnt/project-files/surface-coulomb-shell/):\n- An additive readout of the atom trace is a bond-letter sum plus a part linear in Z and N.\n- With symmetric bond data (all pairs of a kind or none, qou-v0yw), the readout is an integer quadratic in (Z, N).\n- No surface term A^{2/3}, no Coulomb term Z(Z-1)/A^{1/3}, and no shell closure in such a readout (`no_surface`, `no_coulomb`, `no_shell`).\n- The surface term lives in the bonds of a neighbour graph (`cube_bonds`: 3A - 3A^{2/3}), which needs positions.\n- The Coulomb term needs a length, and the shell term needs the level scale omega.\n- The work stopped at the motion boundary. Keep the bean open, blocked on that boundary.\n\n## 2026-12-27 17:14Z\nlitlfred/qou#20863 merged. The bean stays open, blocked on the motion boundary."
 }

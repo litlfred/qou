@@ -8,12 +8,12 @@
   "dcterms:identifier": "qou-g3e1",
   "dcterms:title": "Option-E A=4: the Brunnian deficit MAGNITUDE leg. Sign+order now DERIVED (order 6, coeff -96, exact — PR #4458 / 2026-08-01 audit); the per-lambda magnitude vs mu_4 = -4.591 is STILL OPEN. Next honest step: compare the derived c_4 = E_0*(1-tau_L4) scale against mu_4 and report the ratio as a scope-(a) finding — do NOT re-weight to close it (that is the fitted route).",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "completed",
+  "schema:creativeWorkStatus": "scrapped",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-01T20:25:17Z",
-  "dcterms:modified": "2026-08-01T21:38:10Z",
+  "dcterms:modified": "2026-12-27T19:05:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-g3e1--option-e-a4-the-brunnian-deficit-magnitude-leg-sig.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## 2026-12-27 — 13a sweep (qou-7sin)\n\nReopened to todo: its own title says the per-lambda magnitude against mu_4 is STILL OPEN, with no tracker. AGENTS.md 13a: a bean whose subject is still open stays open. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md.\n\n## 2026-12-27T19:05:00Z — 13a sweep correction (qou-7sin)\n\nScrapped as superseded, not completed: the per-lambda magnitude against mu_4 is still open, and it is carried by the live bean qou-0qmr (A4 mu_4 helium interface operator, todo), with the extensive term in qou-brng. Keeping this one open would duplicate qou-0qmr."
 }

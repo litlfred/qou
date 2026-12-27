@@ -10,9 +10,9 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-07-27T15:25:56Z",
-  "dcterms:modified": "2026-07-27T15:25:56Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3kos--finding-s-im-%F0%9D%94%99-corpus-sdeformedvolumechannel-no.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## 2026-12-27 — 13a sweep (qou-7sin)\n\nStays completed: its trackers qou-rp5f (scrapped) and qou-cons (completed) are closed; the A_omega=3 question lives on under the theta_K gap qou-qnnq (todo). Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md."
 }

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-revu",
   "dcterms:title": "Toffoli circuits compute every reversible function: the group they generate, and the extra wire",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T13:19:00Z",
-  "dcterms:modified": "2026-12-27T13:19:00Z",
+  "dcterms:modified": "2026-12-27T17:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",

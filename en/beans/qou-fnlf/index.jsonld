@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-fnlf",
   "dcterms:title": "The 168 symmetries of the Fano plane lift to the octonions with signs, and the extension does not split",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T12:50:00Z",
-  "dcterms:modified": "2026-12-27T12:50:00Z",
+  "dcterms:modified": "2026-12-27T18:10:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",

@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:medium",
   "dcterms:created": "2026-07-24T21:52:00Z",
-  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
   "dcterms:isPartOf": {
     "@id": "../qcz6/",
     "dcterms:identifier": "qcz6",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qcz10--heavy-route-laurent-valuation.md"
   },
-  "dcterms:description": "The only real forward path on reaches_cycle (qcz7). Big investment, uncertain\npayoff — constructing a globally-descending mu IS equivalent to proving the\nconjecture (open). Split into an ACHIEVABLE grounding chip (qcz11), genuine\nINFRASTRUCTURE (qcz12), and the HARD attempt (qcz13) which likely walls.\nAnti-fabrication: do NOT fake mu; if qcz13 walls, document honestly.\n\nMathlib API: LaurentPolynomial Z = Z[T;T^-1] (Mathlib.Algebra.Polynomial.Laurent).\nGenerator T:Z -> R[T;T^-1], T 0 = 1 (T_zero), T(m+n)=T m * T n (T_add). So T 1 is\na UNIT with inverse T(-1): T 1 * T(-1) = T 0 = 1. Constants via C:Z ->+* R[T;T^-1].\n\nROUTE EXHAUSTED (honestly): qcz11 grounding DONE, qcz12 valuation infra DONE, qcz13 descent = documented WALL. Achievable parts landed sorry-free; the hard core (global mu / period>=2 exclusion) stays open = q-analogs of open classical Collatz. No fabrication."
+  "dcterms:description": "The only real forward path on reaches_cycle (qcz7). Big investment, uncertain\npayoff — constructing a globally-descending mu IS equivalent to proving the\nconjecture (open). Split into an ACHIEVABLE grounding chip (qcz11), genuine\nINFRASTRUCTURE (qcz12), and the HARD attempt (qcz13) which likely walls.\nAnti-fabrication: do NOT fake mu; if qcz13 walls, document honestly.\n\nMathlib API: LaurentPolynomial Z = Z[T;T^-1] (Mathlib.Algebra.Polynomial.Laurent).\nGenerator T:Z -> R[T;T^-1], T 0 = 1 (T_zero), T(m+n)=T m * T n (T_add). So T 1 is\na UNIT with inverse T(-1): T 1 * T(-1) = T 0 = 1. Constants via C:Z ->+* R[T;T^-1].\n\nROUTE EXHAUSTED (honestly): qcz11 grounding DONE, qcz12 valuation infra DONE, qcz13 descent = documented WALL. Achievable parts landed sorry-free; the hard core (global mu / period>=2 exclusion) stays open = q-analogs of open classical Collatz. No fabrication.\n\n## 2026-12-27 — 13a sweep (qou-7sin)\n\nStays completed: route exhausted; the open core is the q-Collatz analogue, adjacent to this bean. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md."
 }

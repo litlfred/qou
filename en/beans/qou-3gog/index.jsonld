@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-24T20:41:53Z",
-  "dcterms:modified": "2026-07-24T20:43:42Z",
+  "dcterms:modified": "2026-12-27T18:05:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-m5n1/",
     "dcterms:identifier": "qou-m5n1",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3gog--g2-record-the-honest-remainder-surreal-infinite-cl.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "## 2026-12-27 — 13a sweep (qou-7sin)\n\nStays completed: mechanical task done; open residue is adjacent. Ledger: docs/audits/2026-12-27-13a-completed-bean-sweep.md."
 }

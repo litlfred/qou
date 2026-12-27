@@ -63,39 +63,37 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-quantum-dilogarithm-volume-motivation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:quantum-dilogarithm-volume-motivation">en/quantum-observable-universe/#rem:quantum-dilogarithm-volume-motivation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.1.66</span> <strong>Three volumes of a knot: hyperbolic, Hecke weight, and dilogarithm.</strong> The Markov trace factorization (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization theorem</a>) produces an exact product <code class="language-math math-inline">\prod_i \hat{V}_i</code> that grows exponentially with <code class="language-math math-inline">A</code>. The physical energy is the logarithm of this product: the quantum dilogarithm volume of the nuclear link.</p>
+<p><span class="fa-block-kind">Remark III.1.63</span> <strong>Three volumes of a knot: hyperbolic, Hecke weight, and dilogarithm.</strong> The Markov trace of a nuclear word is a product of generator volumes <code class="language-math math-inline">\prod_i \hat{V}_i</code> (<a href="../../../../../en/quantum-observable-universe/#thm:markov-trace-factorization">factorization theorem</a>), so its logarithm <code class="language-math math-inline">\Phi_q</code> is a sum with one term for each generator.</p>
 <p><strong>Three volumes of a knot.</strong></p>
 <table>
 <thead>
 <tr>
 <th>Volume</th>
 <th>Formula</th>
-<th>Scaling</th>
-<th>Used for</th>
+<th>Read from</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Hyperbolic</td>
-<td><code class="language-math math-inline">\text{Vol}(S^3 \setminus K)</code></td>
-<td><code class="language-math math-inline">O(1)</code> per knot</td>
-<td>Single-particle mass</td>
+<td><code class="language-math math-inline">\mathrm{Vol}(S^3 \setminus K)</code></td>
+<td>the geometry of the complement</td>
 </tr>
 <tr>
 <td>Hecke weight</td>
-<td><code class="language-math math-inline">\sum \lVert c_w\rVert \cdot \ell(w)</code></td>
-<td><code class="language-math math-inline">O(e^A)</code></td>
-<td>Gröbner--Shirshov energy (algebraic)</td>
+<td><code class="language-math math-inline">\sum_w \lVert c_w\rVert\, \ell(w)</code></td>
+<td>the normal form of the word</td>
 </tr>
 <tr>
 <td>Quantum dilogarithm</td>
-<td><code class="language-math math-inline">\Phi_q(z) = \sum_i \log \hat{V}_i</code></td>
-<td><code class="language-math math-inline">O(A)</code></td>
-<td><strong>Nuclear binding energy</strong></td>
+<td><code class="language-math math-inline">\Phi_q = \sum_i \log \lvert\hat{V}_i\rvert</code></td>
+<td>the Markov trace</td>
 </tr>
 </tbody>
 </table>
-<p>The hyperbolic volume is the classical (<code class="language-math math-inline">q \to 1</code>) limit of <code class="language-math math-inline">\Phi_q</code>. The Hecke weight is the exponential of <code class="language-math math-inline">\Phi_q</code>. The quantum dilogarithm <code class="language-math math-inline">\Phi_q</code> represents the intensive, physical volume.</p>
+<p>They are different numbers, and no relation between them is proved here.</p>
+<p><strong><code class="language-math math-inline">\Phi_q</code> is not a binding energy.</strong> A single crossing of two nucleons has the factor <code class="language-math math-inline">z</code> for two protons, <code class="language-math math-inline">z - h</code> for two neutrons and <code class="language-math math-inline">z - h/2</code> for a mixed pair, with <code class="language-math math-inline">h = q - q^{-1}</code>. The mixed factor is the mean of the other two. So for <code class="language-math math-inline">q > 1</code> every strictly monotone function of the factor, and the logarithm is one, keeps the deuteron strictly between the two like pairs: if a threshold on that function binds the deuteron, it also binds one of them. At <code class="language-math math-inline">q = 1</code> the last generator of the word carries one crossing with the factor <code class="language-math math-inline">\tfrac12</code> and no factor exceeds <code class="language-math math-inline">1</code>, so <code class="language-math math-inline">\Phi_1 \le -\log 2</code> for every nucleus with at least two nucleons, and <code class="language-math math-inline">\Phi_q/\hbar_q^2</code> has no finite limit there.</p>
+<p>Formal statements: <a href="../../../../../en/lean/QOU/MassTheory/DilogVolumeNotBinding.lean">the mixed pair and the last generator</a>.</p>
 </div>
 
 </section>

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-gpsr",
   "dcterms:title": "The Garsia–Procesi ring carries Springer's representation: a page for the proved theorem, in place of a citation",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T13:36:00Z",
-  "dcterms:modified": "2026-12-27T13:36:00Z",
+  "dcterms:modified": "2026-12-27T17:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
