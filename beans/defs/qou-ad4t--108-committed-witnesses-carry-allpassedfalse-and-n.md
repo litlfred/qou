@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T17:43:13Z
+updated_at: 2026-12-27T17:47:07Z
 parent: qou-5vkl
 ---
 
@@ -460,3 +460,6 @@ Main today: 5163 dict-shaped witnesses, 204 carry allPassed false (was 111 on th
 
 ## 2026-12-27 17:45Z group claimed (thread "Drain stability beans, slice 4 of 5")
 Slice 4 takes the producer groups computations/probes/shell_coulomb_attribution/ (17 reds) and computations/deltalambda/ (13 reds). Other folders are open to others. PR #20785.
+
+## 2026-12-27 17:50Z group claimed (thread "Drain stability beans, slice 3 of 5")
+Slice 3 takes the producer group computations/qbeta/ (29 reds on 17:30Z count). Measure-only first: re-run each, classify honest red / stale / bug. Plain bugs go to a PR; value changes go to the owner.
