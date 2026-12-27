@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0abe47463f31a7cc14d047c52fbdb0b190b8b6ba",
         "evidence": "Each step of the narrative is one Lean step: hasDerivAt_space, vform_flow, form_eq, mass_flow, triple_smul, vortexLine_flow, flow_injective"
+      },
+      {
+        "field_hash": {
+          "md": "46a8a831f30c",
+          "ts": "b96958e665c5",
+          "lean": "40048dace7b6",
+          "lean_statement": "6425a5529e55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e0ac1de63848ac29c6ffc44c2d33c579543f51de",
+        "evidence": "Re-read after the second reader's condition: item 4 (ambient isotopy) argued by cutting off the velocity field, not formalised and said so in the notes; other items unchanged against Lean"
       }
     ]
   }
