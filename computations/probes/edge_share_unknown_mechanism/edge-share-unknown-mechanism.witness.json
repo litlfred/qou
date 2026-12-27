@@ -960,5 +960,10 @@
     ]
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-27T15:15:13.648841+00:00",
+  "scriptFile": "edge_share_unknown_mechanism_probe.py",
+  "scriptHash": "317b58279371",
+  "commitSha": "878dc17aafc89f2927ca20ce4bd05d154d28f6ea"
 }

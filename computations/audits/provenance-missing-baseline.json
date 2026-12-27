@@ -24,8 +24,6 @@
   "deltalambda/rev-excess-scaling-exponent.witness.json",
   "hecke-h3-exact-fingerprint.witness.json",
   "kappa-provenance.witness.json",
-  "probes/bpp-higher-a-sparse.witness.json",
-  "probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json",
   "probes/gg_ntower/gg-ntower.witness.json",
   "probes/leray-dss-galerkin-search.witness.json",
   "probes/light_nuclei_a2_a3/binding-scale-tl.witness.json",
