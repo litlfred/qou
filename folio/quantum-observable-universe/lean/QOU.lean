@@ -131,6 +131,7 @@ import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.MassLogSlopeNotVolume
+import BraidKnotOctonion.MassNotDivisible
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.LevelOneKLRHecke
@@ -3763,7 +3764,6 @@ import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
 import QOU.InformationTheory.WordEvalCost
 import QOU.InformationTheory.p_bandwidth_bound
-import QOU.InformationTheory.photon_threading_mass
 import QOU.InformationTheory.q_gl_classical_limit
 import QOU.InformationTheory.q_gl_fiber_functor
 import QOU.InformationTheory.q_gl_obstruction_calc
@@ -5795,7 +5795,6 @@ import QOU.StandardModel.StrandOrderMixingAngle
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
-import QOU.StandardModel.PhotonThreading
 import QOU.StandardModel.PhotonU1NeutralCut
 import QOU.StandardModel.PhotonVertexConjugacyGauge
 import QOU.StandardModel.PhotonWave

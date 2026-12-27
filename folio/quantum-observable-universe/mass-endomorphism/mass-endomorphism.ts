@@ -42,6 +42,8 @@ export default chapter({
         "braid-trace-never-zero-proof",
         "log-mass-slope-not-volume",
         "log-mass-slope-not-volume-proof",
+        "mass-not-multiple-of-q-minus-one",
+        "mass-not-multiple-of-q-minus-one-proof",
         "trace-energy-rule",
         "trace-energy-rule-proof",
       ],
