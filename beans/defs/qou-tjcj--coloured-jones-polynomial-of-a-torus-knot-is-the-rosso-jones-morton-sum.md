@@ -51,3 +51,5 @@ Suggested text for the paragraph: "The theta series θ(z) = Σ χ(n) e^{2πi n²
 - In the proof of Rosso–Jones, say that the decomposition into irreducible summands is taken over the field ℚ(u).
 
 Lean: the 1578 files of the repository that the three theorems need were compiled, 882 of them reused unchanged from my earlier runs, without error or `sorry`. Axioms of all three: propext, Classical.choice, Quot.sound.
+
+**Condition settled, read at ba0bb68c26 (head 3c621e2877, PR 20964).** The proof now takes both rays from 0, lets one of them turn across r, and has r in A(r) only through the factor (r - z)^{-3/2}. The three suggestions are in. The Lean files are unchanged since the reading.
