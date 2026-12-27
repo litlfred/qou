@@ -15,7 +15,7 @@ updated_at: 2026-12-27T21:50:00Z
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
 
 - `prop:descent-eigenspaces`: `descentProjection_split`. Item 1 corrected: lifts commute exactly when the originals do.
-- `prop:quantum-characteristic-classes-unique`: `obstruction_class_unique` (lifts, refinement maps, covers and representatives).
+- `prop:quantum-characteristic-classes-unique`: `MathlibExt.FibredGerbe.CentralExtension.obstructionClass_wellDefined`, for central extensions of gerbes on a site with a final object.
 
 ## Done when
 - [x] Lean and pages.
@@ -32,3 +32,5 @@ Read at f8bb617e6b: both pages, both proofs, the old versions, the Lean files, a
 **quantum-characteristic-classes-unique: signed on one condition.** Items 1 to 3 and their proofs are right and match the Lean, including the sign of δ. In item 3, h_j g_jk = g'_jk h_k makes h̃_j ξ_jk h̃_k⁻¹ a lift of g'_jk with the same cocycle. In item 2, h_j = g_{ρ'(j)ρ(j)} goes from the ρ restriction to the ρ' restriction. The Lean takes arbitrary morphisms V_j → U_{r(j)} and evaluates on all T over the members, so it covers refinements on any site, with or without fibre products; surjectivity of 𝓔 → 𝓖 is not assumed.
 
 Condition: the last paragraph concludes for every object x_n of 𝔊_n, but the items treat only an extension given by one central extension of sheaves of groups 𝓑 → 𝓔 → 𝓖 on the whole site, with lifts on the overlaps. For the general central extension of gerbes in the definition, an object x makes 𝔊 neutral, but 𝔊' need not have a global object, so there need be no global 𝓔: the ξ are then isomorphisms between local lifts of x, not sections of one sheaf. Lifts on overlaps may also exist only after refining the overlaps. Either limit the conclusion to objects given by such data, or prove the items for isomorphisms in the gerbe (the same computation works there, in a groupoid with central 𝓑).
+
+2026-12-27: head f3a8b35fae0d7c2d7f1956b06597e2ea61ed98aa; the condition of the second reading is met by proving the statement for gerbes.
