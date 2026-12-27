@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T22:56:53Z
+updated_at: 2026-12-27T23:08:25Z
 parent: qou-5vkl
 ---
 
@@ -103,3 +103,6 @@ Plan, in order: the "on K" versions of the chart-radius and net lemmas; then Leg
   (2) the interior of a simply connected manifold with boundary is simply connected (collar);
   (3) linking numbers computed in the interior agree with those in M (push spanning discs off the boundary).
 - Also proved: `exists_chart_radius_on`, `exists_chart_ball_on`, `exists_net_chart_on` (ChartRadiusOn.lean).
+
+## 2026-12-27 23:10Z: split
+Items 2 (the interior is simply connected) and 3 (linking numbers in the interior agree with those in M) were handed to thread "Drain stability beans, slice 4 of 5", working on branch claude/project-thread-ggi35j in separate files under Boundary/. Slice 5 keeps item 1 (compactness replaced by a compactly supported measure).
