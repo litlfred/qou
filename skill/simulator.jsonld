@@ -10,7 +10,7 @@
       "title": "Simulator Skill (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `simulator` skill: add an interactive simulator and attach it to blocks. Holds only where qou keeps its simulators, their library and the provenance record of a figure drawn by one.",
       "instructionsPath": "skills/local/simulator.md",
-      "instructionLines": 92,
+      "instructionLines": 98,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

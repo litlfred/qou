@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ccun",
+  "dcterms:title": "Categorical connections form an affine space over a module over End(1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T21:35:00Z",
+  "dcterms:modified": "2026-12-27T22:05:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ccun--categorical-connection-affine-space.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21022.\n\n`prop:categorical-connection-unique`: `connections_affine_space` (derivations are a submodule over End(1), exactly one derivation between two connections, nonempty, any bimodule object).\n\n## Done when\n- [x] Lean and page.\n- [ ] Second reading; owner card; merged."
+}

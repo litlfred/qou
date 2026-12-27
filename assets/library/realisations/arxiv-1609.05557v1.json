@@ -128,22 +128,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Polylog",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
+     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/MathlibExt/Polylog"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/appendix-formalisation-notes"
+     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/appendix-formalisation-notes"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
+     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/LiOneOne"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/85292dd0653311542c80f1c8d0b83a6cf9fed50a/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

@@ -376,7 +376,7 @@ addEventListener("DOMContentLoaded", () => {
 <p class="fa-downloads">Download the current version: <a href="../../en/visualizer/export/visualizer-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="../../en/visualizer/export/visualizer-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="../../en/visualizer/export/visualizer-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/visualizer/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/visualizer">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">litlfred</p>
-<p class="fa-date">2026-12-27 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/85292dd0653311542c80f1c8d0b83a6cf9fed50a"><code>85292dd06533</code></a>)</span></p>
+<p class="fa-date">2026-12-27 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f"><code>b62506bfc332</code></a>)</span></p>
 </div>
 
 <p><a id="chap:viz-overview"></a></p>
@@ -503,6 +503,7 @@ the particle's mass scale.</p>
 <div class="fa-block fa-block-simulator" markdown="1">
 <p><a id="sim:viz-double-slit"></a>
 <a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every simulador in this document">Simulador</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-viz-double-slit/" title="This block on its own page">Double slit on a finite-ring mesh (Rust/WASM).</a></strong> Interactive view of a double slit on a finite mesh. The screen is a grid with a wall row and two openings; amplitudes are residues in the integers mod <code class="language-math math-inline">N</code>, and each step applies the discrete quantum pressure exactly in that ring. The screen strip counts how many steps each screen site has carried a non-zero amplitude. The same mesh can be read as an electrical network, with currents and effective resistances computed over the same ring.</p>
+<p class="qou-sim"><button type="button" class="qou-sim-open" data-sim-open="../../simulators/qou_ring_mesh.html?scene=slit&amp;mod=101&amp;q=3" data-sim-title="Double slit on a finite-ring mesh (Rust/WASM)">Open the simulator</button></p>
 </div>
 <p><a id="sec:viz-particle-network"></a></p>
 <h3 id="h-sec:viz-particle-network">
@@ -516,6 +517,7 @@ the particle's mass scale.</p>
 <div class="fa-block fa-block-simulator" markdown="1">
 <p><a id="sim:viz-particle-network"></a>
 <a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every simulador in this document">Simulador</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-viz-particle-network/" title="This block on its own page">Networks and braid-word reconnection on a finite ring (Rust/WASM).</a></strong> Interactive view of networks and vortex reconnection over a finite ring. Graphs (a grid, the complete graph on four vertices, Bring's graph) are Kirchhoff networks over the integers mod <code class="language-math math-inline">N</code>: a unit current enters at one site and leaves at another, and the page shows potentials, edge currents, effective resistance (exact as a fraction when the graph is small) and Foster's sum. A braid word is run strand by strand to give the signed crossing count of each pair of strands; flipping one letter is the reconnection move, which changes one pair's linking number by one. The two Hecke crossing projectors are shown as residues.</p>
+<p class="qou-sim"><button type="button" class="qou-sim-open" data-sim-open="../../simulators/qou_ring_mesh.html?scene=bring&amp;model=kirchhoff&amp;word=1+-2+1+-2+1+-2&amp;strands=3&amp;flip=2" data-sim-title="Networks and braid-word reconnection on a finite ring (Rust/WASM)">Open the simulator</button></p>
 </div>
 <p><a id="sec:viz-ring-mesh"></a></p>
 <h3 id="h-sec:viz-ring-mesh">
@@ -529,10 +531,12 @@ the particle's mass scale.</p>
 <div class="fa-block fa-block-simulator" markdown="1">
 <p><a id="sim:ring-mesh-stepper"></a>
 <a class="fa-block-kind" href="../../en/visualizer/assets/#simulator" title="Every simulador in this document">Simulador</a> <strong><a class="fa-block-title" href="../../v0/papers/visualizer/blocks/sim-ring-mesh-stepper/" title="This block on its own page">Ring Mesh Stepper.</a></strong> A mesh carries one amplitude per site, a residue in the integers modulo <code class="language-math math-inline">N</code>. A step replaces each amplitude by a ring expression in its neighbours and <code class="language-math math-inline">q</code>; there is no clock, no decimal arithmetic and no measured constant. The scenes are a square grid, the fold ribbon of tetrahedra, a double slit, the tetrahedron and the Bring map graph. In the electrical model each scene is a Kirchhoff network over the same ring, and a site can be eliminated by the star-mesh (Kron) rule of <a href="#prop:kron-reduction">Kron reduction</a>. The two step rules offered are readings, not theorems.</p>
+<p class="qou-sim"><button type="button" class="qou-sim-open" data-sim-open="../../simulators/qou_ring_mesh.html?scene=grid&amp;model=step&amp;mod=101&amp;q=3" data-sim-title="Ring Mesh Stepper">Open the simulator</button></p>
 <p>The page exports the canvas together with its provenance record. <a href="#fig:ring-mesh-slit-steps">Figure</a> was made this way.</p>
 </div>
 <div class="fa-numbered fa-numbered-diagram" markdown="1">
 <p><a id="fig:ring-mesh-slit-steps"></a></p>
+<p class="qou-figure"><img src="../../figures/ring-mesh-slit-steps.png" alt="Double slit in the integers mod 101 after 60 pressure steps (a reading)" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff"></p><p class="qou-sim"><button type="button" class="qou-sim-open" data-sim-open="../../simulators/qou_ring_mesh.html?scene=slit&amp;model=step&amp;mod=101&amp;q=3&amp;rule=pressure&amp;steps=60" data-sim-title="Ring Mesh Stepper">Open the simulator</button></p>
 <p><strong>Figure (ring mesh double slit).</strong> A frame of the <a href="#sim:ring-mesh-stepper">Ring Mesh Stepper</a>, exported with its provenance record. The live panel reproduces it from the same view; the screen counts shown below the canvas there are not part of the figure.</p>
 <p><em>Double-slit scene of the Ring Mesh Stepper in the integers modulo 101 after 60 steps of the pressure rule, <code class="language-math math-inline">q = 3</code>. Colour is the distance of each residue from <code class="language-math math-inline">0</code>; a ringed site has an amplitude that is not a unit, where the pressure is undefined. The step rule is a reading, not a theorem. Generated with: Ring Mesh Stepper (sim:ring-mesh-stepper), view slit-60-steps, mod = 101, model = step, q = 3, rule = pressure, scene = slit, steps = 60; simulators/qou_ring_mesh.html at 6ea0854 (qou-mesh 0.1.0); no random seed; output sha256 f61e2805e489; 2026-12-07.</em></p>
 <p><strong>Figura 1.</strong> <em>Double slit in the integers mod 101 after 60 pressure steps (a reading)</em> <a href="#fig:ring-mesh-slit-steps" class="block-anchor" aria-label="Link to Figura 1" title="Link to Figura 1"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
@@ -574,5 +578,6 @@ the particle's mass scale.</p>
   
     
   
+<script src="../../simulators/lib/sim-side-panel.js" defer></script>
 </body>
 </html>
