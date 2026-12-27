@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T18:20:00Z
+updated_at: 2026-12-27T18:55:00Z
 parent: qou-1qhv
 ---
 
@@ -19,3 +19,7 @@ Registered yukawa1935, wigner1934, ward1950, weinberg1979, weinberg-treiman1959,
 ## 2026-12-27T18:20Z — range claim, thread "Drain stability epic, fourth sibling"
 
 Claimed: keys t through z (41 keys after batch 1's seven), working from the end of the alphabet. The exposition thread works from the start. Batches go on PR #20804's branch (claude/project-thread-ydiqqf), about ten keys per push, each entry verified on a publisher or index page and noted in the entry.
+
+## 2026-12-27T18:55Z — batch t-z/1 on PR #20804 (ef8cf07d7c)
+
+Registered zimanyi-moszkowski1990, ziegler1990, zhukov1993, zagier2007, youngblood2004, youngblood1999, yoshimoto2021, yoshida1985, yako2005, yagi2013. Sources: Scilit, RePEc, EuDML, arXiv API (export.arxiv.org works from curl and gives journal_ref + DOI fast), publisher PDFs in repositories. 31 keys left in t-z.
