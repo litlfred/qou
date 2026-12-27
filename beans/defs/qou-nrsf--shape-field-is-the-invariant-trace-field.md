@@ -47,3 +47,4 @@ Corrections:
 - Scope note: right. `prop:ideal-gluing-presentation` items 2 and 3 have w = -ω = e^{-πi/3} and the root u with negative imaginary part. The earlier corrections 1 to 3 are in the page.
 
 Correction: "the other vertices are its images under the face pairings and their products" needs inverses. Write: with g = h y x⁻¹ y⁻¹ and k = h y⁻¹ x y x⁻¹ y⁻¹ we have P = h∞, Q = h⁻¹∞, T = gQ, S = hT, V = k⁻¹P (this is what Lean does).
+
