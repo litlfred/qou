@@ -5000,6 +5000,7 @@ import QOU.Nuclear.Zeta4DescentCarrier
 import QOU.Observations.AngleStructureExistence
 import QOU.Observations.AngleStructureFeasibility
 import QOU.Observations.AppendixSurreals
+import QOU.Observations.AtomWordShapes
 import QOU.Observations.AxisConvolutionOperator
 import QOU.Observations.AxisKashaevReading
 import QOU.Observations.BarParityRankOne
