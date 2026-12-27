@@ -1,0 +1,78 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:bring-closed-surface-braid",
+  "type": "prov:Entity",
+  "title": "Bring's surface as a closed surface in space, with a closed braid on one pentagon",
+  "generator": {
+    "kind": "simulator",
+    "ref": "sim:bring-braids-3d",
+    "title": "Closed braids on Bring's surface",
+    "path": "simulators/bring_braids_3d.html",
+    "commit": "a45d08b43616e6cf260a005bbd9b4a70b6b909ca",
+    "uncommittedChanges": [],
+    "files": {
+      "simulators/bring_braids_3d.html": "3966d53fb0c1b31a4610100d85b667ac7f5d68f780cd67c3648a89297879a603",
+      "simulators/bring_braids_3d/drawing.js": "885eb858e76025aab43695ca83f3640ac69160bd0b3fa5ff60a594441f57c48a",
+      "simulators/bring_braids_3d/geometry.js": "fd23ad1d562eef2453ffa50b467470663f477fd2a3797f707ef7bc46ae9b91e8",
+      "simulators/bring_braids_3d/loops.json": "eae94446f464e99cc2f595e80f7e571608de71afaecb2e7e89c4d0cbc4f11dd4",
+      "simulators/bring_braids_3d/nuclides.json": "557ecf18cde804bd9d444c62a26ade8c51a6ccc0f70605b4cc05414c5f6d8a74",
+      "simulators/bring_braids_3d/shape.json": "510cc43b5128b3e34419971c5422a32885361b33c82ee9b64d0a5f34a86c0b3a",
+      "simulators/bring_braids_3d/view.js": "0633f6fbdf35368be65ab6a5f6eaa2eebc0b4197892be7e2643f65b195215a1b",
+      "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
+      "simulators/lib/particles-global.js": "48c31cc03677539556d03e233b42846abd750a1ca8bcae56e241b240b2880a61",
+      "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410"
+    },
+    "engine": "JavaScript and WebGL 2 in the page (floating point; permutations and words exact)"
+  },
+  "view": "default",
+  "params": {
+    "surface": "solid",
+    "word": "borromean",
+    "zoom": 1.2
+  },
+  "seed": null,
+  "select": "#c",
+  "theme": "light",
+  "viewport": {
+    "width": 1800,
+    "height": 1500
+  },
+  "lean": [
+    "qou:QOU.BringsSurface.BringPentagonsFiveCycles.proj_fibre"
+  ],
+  "uses": [
+    "fig:bring-round-one-corner",
+    "def:brings-surface",
+    "def:braid-closure"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/bring-closed-surface-braid.png",
+    "mime": "image/png",
+    "sha256": "a1c1cee818c0406413c90e83333bd179adbf7c911b3f59a04ed83faa96c73217"
+  },
+  "sceneUrl": "simulators/bring_braids_3d.html?surface=solid&word=borromean&zoom=1.2",
+  "generatedAt": "2026-12-27T14:48:58Z",
+  "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 159.0.8154.112)",
+  "generatedWith": "Generated with: Closed braids on Bring's surface (sim:bring-braids-3d), view default, surface = solid, word = borromean, zoom = 1.2; simulators/bring_braids_3d.html at a45d08b (JavaScript and WebGL 2 in the page (floating point; permutations and words exact)); no random seed; output sha256 a1c1cee818c0; 2026-12-27."
+}
