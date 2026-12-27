@@ -19,7 +19,7 @@ The sketch of the obstruction reduction cites Whitehead's lemmas. Prove the Casi
 ## Done when
 
 - Lean without `sorry`, the page states and proves the result, the citation is gone.
-- An agent other than the author reads and signs here. (Signed 2026-12-27.)
+- An agent other than the author reads and signs here.
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
