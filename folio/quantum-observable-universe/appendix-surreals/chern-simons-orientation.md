@@ -1,7 +1,7 @@
-Let $\Gamma$ be a subgroup of $\mathrm{SL}(2, \mathbb{C})$, let $\bar\Gamma$ be the group of the complex conjugates of its elements, and let $g \in \mathrm{SL}(2, \mathbb{C})$. A special singular frame field on $\mathbb{H}^3/\Gamma$ gives [a value of the complex volume](#thm:complex-volume-rogers) $V = \mathrm{Vol} + i\,\mathrm{CS}$.
+Let $\Gamma$ be a subgroup of $\mathrm{SL}(2, \mathbb{C})$, let $\bar\Gamma$ be the group of the complex conjugates of its elements, and let $g \in \mathrm{SL}(2, \mathbb{C})$. A [special singular frame field](#def:special-singular-frame-field) on $\mathbb{H}^3/\Gamma$ gives [a value of the complex volume](#thm:complex-volume-rogers) $V = \mathrm{Vol} + i\,\mathrm{CS}$.
 
 1. *If a frame field on $\mathbb{H}^3/\Gamma$ gives the complex volume $V$, then a frame field on $\mathbb{H}^3/\bar\Gamma$ gives $\overline{V}$, and a frame field on $\mathbb{H}^3/g\Gamma g^{-1}$ gives $V$.*
-2. *Let $M$ and $M'$ be hyperbolic manifolds of finite volume. If there is an isometry $M \to M'$ that reverses the orientation, then*
+2. *Let $M$ and $M'$ be hyperbolic manifolds of finite volume, so that [their invariants exist](#thm:chern-simons-exists). If there is an isometry $M \to M'$ that reverses the orientation, then*
    $$
      \mathrm{CS}(M') = -\mathrm{CS}(M) \quad \text{in } \mathbb{R}/\pi^2\mathbb{Z} .
    $$

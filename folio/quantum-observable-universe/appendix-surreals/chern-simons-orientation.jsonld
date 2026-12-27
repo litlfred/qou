@@ -14,7 +14,9 @@
   "kind": "proposition",
   "title": "The Chern–Simons invariant changes sign with the orientation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers"
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers",
+    "papers/quantum-observable-universe/blocks/def-special-singular-frame-field",
+    "papers/quantum-observable-universe/blocks/thm-chern-simons-exists"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-chern-simons-orientation"
