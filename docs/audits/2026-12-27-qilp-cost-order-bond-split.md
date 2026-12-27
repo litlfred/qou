@@ -31,5 +31,5 @@ edge-ordered dynamic programme rather than a general b-matching solver.
 
 With 20743, 20748, 20770 and 20820, every reading tried so far gives an uneven split: the
 ground-state mixture, temperature, production's graph weights, q-strand counting, and now the
-q-ILP cost order. The even split stays a separate premise of the port-cap conjecture. Scope (a):
+q-ILP cost order. The even split stays a separate premise of the port-cap conjecture, tracked as register row F38. Scope (a):
 these readings, ⁸Be, ¹²C and ¹⁶O, production's weights at the proton q₀.

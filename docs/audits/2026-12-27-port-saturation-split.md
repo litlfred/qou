@@ -32,6 +32,6 @@ at most three bonds per nucleon.
 ## Scope
 
 Scope (a). Saturation is derived under the equal-energy reading. The even split is not
-what that reading gives, so it stays a separate premise. Unequal pp, nn and pn bond
+what that reading gives, so it stays a separate premise (register row F38). Unequal pp, nn and pn bond
 energies, and a weighting of ground states other than uniform, are not tested. Nothing is
 wired; `conj:three-strand-port-cap` is not changed.
