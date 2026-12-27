@@ -22,7 +22,7 @@ import Mathlib.Tactic.Ring
   pair has the mean exponent. But no `r` satisfies the rule for all three kinds of pairs, when
   unlike strands only change places.
 * `volume_form_every_ratio`: the joint volume form of the five strands crosses every strand
-  trivially for every `r`. So it does not choose `r`.
+  trivially for every `r`, as far as hypercharge goes. So it does not choose `r`.
 * `position_weights`: a sum of one-strand terms that does not depend on the order has equal weights
   at all positions. `label_sum`: such a sum runs over every label once.
 
@@ -64,6 +64,19 @@ def colAnti (r : R) : R := 4 * r - 24
 /-- A colour strand and an isospin strand: only hypercharge acts. -/
 def mixed (r : R) : R := -6 * r
 
+/-- Nine times `4 (t + r y y')`, for `t = T/12`, `y = Y/6` and `y' = Y'/6`. -/
+def exch (T Y Y' r : R) : R := 3 * T + r * (Y * Y')
+
+/-- Six times the hypercharges of the five strands: three colour strands, two isospin strands. -/
+def charge : Fin 5 → R := ![-2, -2, -2, 3, 3]
+
+/-- The table: `t` is `1/4, -3/4` for isospin, `1/3, -2/3` for colour and `0` for a mixed pair. -/
+theorem table (r : R) :
+    exch 3 3 3 r = isoSymm r ∧ exch (-9) 3 3 r = isoAnti r ∧ exch 4 (-2) (-2) r = colSymm r ∧
+      exch (-8) (-2) (-2) r = colAnti r ∧ exch 0 (-2) 3 r = mixed r := by
+  unfold exch isoSymm isoAnti colSymm colAnti mixed
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
 /-- **Like pairs.** A colour pair and an isospin pair have the same factor exactly when `5 r = 3`,
 for the antisymmetric and for the symmetric choice. -/
 theorem like_pairs_iff (r : R) :
@@ -89,13 +102,12 @@ theorem no_ratio (h18 : (18 : R) ≠ 0) (r : R) :
   exact ⟨fun ⟨h, h'⟩ => h18 (by linear_combination 3 * h - h'),
     fun ⟨h, h'⟩ => h18 (by linear_combination h' - 3 * h)⟩
 
-/-- **The volume form does not choose the ratio.** An isospin strand and a colour strand cross all
-five strands of the joint volume form with total exponent `0`, for every `r`. The simple
-factor does not act on the volume form of the strands of its own kind, so only hypercharge is left
-there: `9 · 4 r · (1/2) · 1 = 18 r` for isospin and `9 · 4 r · (-1/3) · (-1) = 12 r` for colour. -/
-theorem volume_form_every_ratio (r : R) : 3 * mixed r + 18 * r = 0 ∧ 2 * mixed r + 12 * r = 0 := by
-  unfold mixed
-  exact ⟨by ring, by ring⟩
+/-- **The volume form does not choose the ratio.** The hypercharge exponents of one strand against
+all five strands add up to `0` for every `r`, because the five charges do. -/
+theorem volume_form_every_ratio (r : R) (i : Fin 5) :
+    ∑ j, exch 0 (charge i) (charge j) r = 0 := by
+  simp only [exch, charge, Fin.sum_univ_five]
+  fin_cases i <;> simp <;> ring
 
 /-- **Positions count equally.** If a sum of one-strand terms has the same value for every order,
 for every choice of the term, all positions have the same weight. -/
@@ -124,9 +136,12 @@ theorem strand_order_coupling_ratio :
       2 * mixed r = colSymm r + colAnti r ∧ 8 * r = 3 * (1 + r)) ∧
     ((18 : R) ≠ 0 → ∀ r : R, ¬ (isoAnti r = colAnti r ∧ isoAnti r = mixed r) ∧
       ¬ (isoSymm r = colSymm r ∧ isoSymm r = mixed r)) ∧
-    (∀ r : R, 3 * mixed r + 18 * r = 0 ∧ 2 * mixed r + 12 * r = 0) :=
+    (∀ (r : R) (i : Fin 5), ∑ j, exch 0 (charge i) (charge j) r = 0) ∧
+    (∀ r : R, exch 3 3 3 r = isoSymm r ∧ exch (-9) 3 3 r = isoAnti r ∧
+      exch 4 (-2) (-2) r = colSymm r ∧ exch (-8) (-2) (-2) r = colAnti r ∧
+      exch 0 (-2) 3 r = mixed r) :=
   ⟨fun _ _ _ s t hb S hS c c' h h' => one_factor s t hb S hS c c' h h',
     fun _ _ _ _ _ ha h1 h2 => flip_factor ha h1 h2, like_pairs_iff, fun _ h => mean_of_ratio h,
-    no_ratio, volume_form_every_ratio⟩
+    no_ratio, volume_form_every_ratio, table⟩
 
 end QOU.StandardModel.StrandOrderMixingAngle
