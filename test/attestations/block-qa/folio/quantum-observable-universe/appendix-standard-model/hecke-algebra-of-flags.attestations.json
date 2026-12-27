@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/hecke-algebra-of-flags",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/hecke-algebra-of-flags"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "41249bf6b7ef",
+          "ts": "2c8e69e77427",
+          "lean": "eee63f843b87",
+          "lean_statement": "4f844b07d92c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "63fae5c6c11755367ce120a2b2abe47d77ed349c",
+        "evidence": "Compared item by item. Position: pos_le_iff, posFun_injective, pos_eq_one_iff (0-based in Lean, 1-based on the page). HasOrder is the condition on q. Item 1 is posOp_mul_flagOp. Item 2 is flagOp_quad, flagOp_braid through heckeFamily, heckeHom_Tw, heckeHom_injective (R nontrivial, every position occurs) and mem_range_heckeHom. Item 3 is card_pos and card_chain. Item 4 is hasOrder, exists_pos, pos_eq_iff. Item 5 is heckeHom_injective_flags, mem_range_iff_equivariant, card_flags, card_flags_mul_card_stabilizer. The translation to functions on GL(V) is marked as not formalised. The proof page follows exists_gate, exists_pos_gate, prod_flagOp and exists_adapted."
+      }
+    ]
+  }
+}
