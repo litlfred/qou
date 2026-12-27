@@ -53,3 +53,8 @@ Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-
 - PR #20323 is merged. PR #20352 (issue #20350, owner approved the merge 02:25:49Z): an empty site read as the unit object 1 has one hop up to a number, with no energy, and gives no position in space.
 - Owner, 02:25:26Z: the hydrogen motion hypothesis (energy of motion = network power, `prop:rydberg-scale-balance`) is **not** used for nucleons; keep looking for a derivation.
 - Not in the repo: every requirement checked holds for every strength K of a network motion energy, K = 0 included (`/mnt/project-files/empty-site-2026-12-27/WHAT-CAN-FIX-MOTION.md`). Bean stays open.
+
+## 2026-12-27 nucleon motion merged (PR #20453, thread "Derive the Pauli ladder spacing")
+- Merged: `MathlibExt/HistoryLattice.lean`, `MathlibExt/CompositeBoost.lean`, `docs/audits/2026-12-27-nucleon-motion-from-n64.md`. Also PR #20352 (empty site) and #20404 (boost-covariant datum).
+- Result, conditional on N64 and on "one of the five coordinates is time" (owner tap 03:02:13Z): a slow nucleon has energy E0 + p^2/(2M), at distances long against the N64 spacing.
+- Open: the motion at distances near the N64 spacing (needs the binding force), the ratio of the nucleon spacing to the N64 spacing (d = 2a fails the boost relation, as a comparison), and that the nucleon exists as a pole. This bean stays open.

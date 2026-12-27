@@ -129,3 +129,6 @@ Inertial mass has an independent definition on main (`kinematicInertia`, second 
 2026-12-24: PR #18355 merged (136e4226df, 00:15Z). What the result section above calls open is still open; the claim is released.
 
 2026-12-24: held for accuracy (owner, 2026-12-23 16:00Z): what is left changes how a predicted value is derived, so ask on a card before a pull request.
+
+## 2026-12-27 a covariant datum exists for every element (PR #20404, issue #20372)
+`MathlibExt/DoubledDirac.lean`: on two copies of the algebra, for every element x and every cone speed. It works for every multiple of x, so covariance does not single out the mass. Open: whether the categorical Dirac operator of a braid gives such a datum. The conjecture stays open.

@@ -50,3 +50,6 @@ Branch `claude/project-thread-avgz2j`, note `docs/audits/2026-12-23-pauli-ladder
 - PR #20323 is merged. PR #20352 (issue #20350, owner approved the merge 02:25:49Z): an empty site read as the unit object 1 has one hop up to a number, with no energy, and gives no position in space.
 - Owner, 02:25:26Z: the hydrogen motion hypothesis (energy of motion = network power, `prop:rydberg-scale-balance`) is **not** used for nucleons; keep looking for a derivation.
 - Not in the repo: every requirement checked holds for every strength K of a network motion energy, K = 0 included (`/mnt/project-files/empty-site-2026-12-27/WHAT-CAN-FIX-MOTION.md`). Bean stays open.
+
+## 2026-12-27 nucleon motion merged (PR #20453)
+See `qou-v0gn`. The energy of motion is conditional on N64 and the time reading; the layer spacing is still not derived. Stays open.
