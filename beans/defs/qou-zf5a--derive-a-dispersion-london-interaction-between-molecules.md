@@ -7,7 +7,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-27T06:23:26Z
+updated_at: 2026-12-27T06:26:03Z
 parent: qou-zfe5
 ---
 
@@ -37,3 +37,9 @@ Fails on two points:
 (b) Only the number of charged strands counts, so neon equals methane, against a measured ratio of 0.16.
 Preregistered check: the alkane ratios (4n+1)/5 are within 8%, but the neon control fails, so by the rule fixed beforehand this is not evidence. The C₆ ratios miss the 10% bar from propane on. The test was not blind: the rough alkane values were known.
 Remaining: the Coulomb route, which gives α(H) = 9/2 a₀³. It needs (i) additivity of the second-order energy over independent parts, which is algebra and is now being taken, and (ii) the size and gap of a C–H and a C–C bond, which the corpus does not have. (ii) is the real blocker for zf5b, zfe5 and zfe6. One owner card covers four proofs; no PR yet.
+
+
+
+## 2026-12-27 06:26Z additivity proved (separate local commit, not on the open card)
+Over a commutative ring: if the parts of a body commute, expectations factor over different parts, and each disturbance has zero expectation, then the first-order operators add and the second-order energies add. Between two bodies the energy is a sum over pairs of parts. If bonds are independent parts (an assumption), the alkane polarizability is linear in n, and the energy between two equal chains is quadratic in n, whatever the bond constants are. Not scored, because the measured values had been seen.
+Blocked: it needs the size and energy gap of a C–H and a C–C bond from the Coulomb problem, and the corpus has these for hydrogen only. zf5b, zfe5 and zfe6 stay blocked.
