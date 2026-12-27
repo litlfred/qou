@@ -1,6 +1,6 @@
 ---
 # qou-vs2i
-title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
+title: 'Shell filling: prove cost separation and the pairing gap from a defined site cost (two conjectures)'
 status: todo
 type: task
 priority: normal
@@ -16,6 +16,20 @@ created_at: 2026-08-01T23:31:06Z
 updated_at: 2026-12-27T04:52:48Z
 parent: qou-wp6m
 ---
+
+**State on main 636d864766 (2026-12-27).** The three `sorry` of the August list are gone. The file is now `QOU/Observations/shell_filling_rule.lean`.
+
+- **Proved:** strong duality of the electron assignment problem (`shell_filling_lp_strong_duality`, for every such problem with an optimal solution as described by `ElectronAssignmentLP`), and the bound of 2n^2 electrons per shell from the capacity fields.
+- **Assumed:** in `ShellFillingRuleContext`, full inner shells (`inner_shells_maximised`) and Hund's rule (`ground_singly_eq_max`, `singly_le_max`) are fields. The theorems `shell_filling_inner_shells` and `shell_filling_hund_rule` only restate them.
+- **Proved as implications:** in `QOU/Observations/ShellFillingExchange.lean`, cost separation gives full inner shells (`inner_full`), and the pairing gap gives Hund's rule (`singles_before_pairs`).
+
+**What is open.** The two hypotheses of those implications, stated in the paper as `conj:shell-filling-cost-separation` and `conj:shell-filling-pairing-gap`. In Lean, `CostSeparation` and `PairingGap` are predicates on an arbitrary cost function. No declaration defines the site cost Phi_1 of an atom, and the symmetry whose characters index the shells is not fixed either. So neither conjecture can be attacked until these two are defined.
+
+**Done when** Phi_1 is defined from the braid and both inequalities are proved, or refuted, for it.
+
+**Bookkeeping.** Both conjectures already name this bean in `tracking`.
+
+## Earlier description and history (from August 2026 on; superseded by the text above)
 
 **File:** `QOU/Molecular/shell_filling_rule.lean` (QOU)  ·  3 cited sorry(s)
 **GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/Molecular/shell_filling_rule.lean

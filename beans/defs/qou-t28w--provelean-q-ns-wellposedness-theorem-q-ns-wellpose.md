@@ -1,7 +1,7 @@
 ---
 # qou-t28w
 $schema: bean/1.0.0
-title: 'PROVE(lean): q_ns_wellposedness — theorem q_ns_wellposedness [ctx : QNsWellposednessContext] : (∃! sol : ℝ → ctx.Velocity ×  [cited manuscript]'
+title: 'Global well-posedness of q-Navier-Stokes at infinite rank, for a fixed q > 1 (conj:q-ns-wellposedness)'
 status: todo
 type: task
 priority: normal
@@ -15,6 +15,21 @@ created_at: 2026-08-01T23:31:05Z
 updated_at: 2026-12-22T16:22:00Z
 parent: qou-gdcu
 ---
+
+**State on main 636d864766 (2026-12-27).** There is no `sorry`. The file is now `QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean`; the theorem is in `q_ns_wellposedness/QNsWellposedness.lean`.
+
+- **Assumed:** existence with uniqueness, and smoothness. They are the fields `existence_uniqueness` and `smooth_of_isSolution` of the class `QNsWellposednessContext`, and the theorem returns them unchanged. The equations (energy balance, modal balance) are also fields.
+- **Proved:** the energy inequality, from the energy balance. Decay of a single mode, for flows without transfer between modes only.
+- **Proved at finite rank, without the two assumed fields:** `global_solution` in `FiniteRankFlow/GlobalSolution.lean` (from bean qou-1gpn). Its hypotheses are on the operators only: viscosity at least 0, a non-negative Laplacian, and an advection term that does no work.
+- The instance `canonicalQNsWellposednessContext` has one-point velocity and pressure spaces. It shows that the fields are consistent, and proves nothing about a flow.
+
+**What is open.** Existence, uniqueness and smoothness for all time of the q-deformed equation on an infinite-rank space of velocities, for one fixed q > 1. Nothing here is uniform as q goes to 1, and nothing is claimed about the classical equation.
+
+**Done when** the two assumed fields are theorems about a defined flow. The finite-rank solutions already satisfy |v(t)| <= |v(0)| at every rank. What is missing is control strong enough to pass to the limit in the advection term, and uniqueness and smoothness of the limit.
+
+**Bookkeeping.** `conj:q-ns-wellposedness` has `tracking: ["qou-innq"]`, a list of other fluid problems. It should name this bean.
+
+## Earlier description and history (from August 2026 on; superseded by the text above)
 
 **File:** `QOU/FluidDynamics/q_ns_wellposedness.lean` (QOU)  ·  1 cited sorry(s)
 **GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/FluidDynamics/q_ns_wellposedness.lean

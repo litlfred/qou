@@ -1,14 +1,13 @@
 ---
 # qou-t5uj
-$schema: bean/1.0.0
 title: PROVE(lean) queue (P3.AN)
-status: todo
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:22:27Z
-updated_at: 2026-12-15T12:45:02Z
+updated_at: 2026-12-27T07:33:05Z
 parent: qou-c8p8
 ---
 
@@ -24,3 +23,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 One child open: qou-brt1 (volume_perturbation PROVE). The theorem is proved on main (see qou-48sb); brt1 belongs to another lane.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+
+
+## 2026-12-27 07:34Z closed
+All children are completed (reconcile on main 636d864766).

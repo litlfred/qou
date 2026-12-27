@@ -1,8 +1,7 @@
 ---
 # qou-r16m
-$schema: bean/1.0.0
-title: 'PROVE(lean): instance:VacuumEpsilon — noncomputable instance : VacuumEpsilon  [cited manuscript]'
-status: todo
+title: 'Infinitesimal vacuum (conj:vacuum-epsilon): same gap as qou-8kbo'
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -12,9 +11,17 @@ tags:
     - infra-blocked
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:00Z
-updated_at: 2026-11-29T10:24:54Z
+updated_at: 2026-12-27T07:33:04Z
 parent: qou-gdcu
 ---
+
+**State on main 636d864766 (2026-12-27).** There is no `sorry` and no instance. The file `QOU/AppendixSurreals/VacuumEpsilon.lean` and the placeholder class `VacuumEpsilon` are gone (retired to fsh-guts in PR #17196). `conj:vacuum-epsilon` now points at the class `QOU.AppendixSurreals.VacuumEpsilon'` in `QOU/Observations/Conjectures.lean`, which has no instance.
+
+**What is open.** The class cannot be proved or refuted as it stands: it speaks about `QOU_VacuumEnergy`, which is an `opaque` constant with no definition. It also says that *some* carrier element has vacuum energy epsilon, while the paper says *every* surreal QOU has it. The missing object is a surreal QOU with a geometric energy Geom(L) for links. That is exactly bean qou-8kbo, which already lists `conj:vacuum-epsilon`.
+
+**Proposal.** Close this bean as a duplicate of qou-8kbo. Note for qou-8kbo: `conj:vacuum-epsilon` has no `tracking` field; it should name qou-8kbo.
+
+## Earlier description and history (from August 2026 on; superseded by the text above)
 
 **File:** `QOU/AppendixSurreals/VacuumEpsilon.lean` (QOU)  ·  1 cited sorry(s)
 **GitHub:** https://github.com/litlfred/qou/blob/claude/cited-sorry-formalization-catalog-2026-08-01/folio/quantum-observable-universe/lean/QOU/AppendixSurreals/VacuumEpsilon.lean
@@ -43,3 +50,8 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — Lean honesty re-check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 On main `QOU/Observations/VacuumEpsilon.lean` has no global instance (line 49 keeps it only as a comment) and 0 non-comment sorry. Nothing to change for honesty; the open conjecture stays open, so the bean stays todo.
+
+
+
+## 2026-12-27 07:34Z closed as a duplicate of qou-8kbo
+Reconciled on main 636d864766: the class was retired in PR 17196. conj:vacuum-epsilon points at VacuumEpsilon' in QOU/Observations/Conjectures.lean, which has no instance and is stated about an opaque constant. The missing object is tracked in qou-8kbo, which already lists this conjecture.
