@@ -84,17 +84,6 @@ patch benchmark (`q0Anchor = "proton"`).
 
 namespace QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge
 
-/-- Constructive helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: Kuperberg `A_2` Web Spider Rules, Planar Web Projectors & Eightfold Way Quantum Dimensions -/
 
 /-- Kuperberg `A_2` digon (2-gon) contraction weight `[2]_q = q + q⁻¹`. -/
@@ -169,18 +158,18 @@ theorem kuperberg_a2_spider_coherence_and_patch_positivity
       6 < a2ThetaWebWeight q qi ∧
       8 < dimQAdjoint8 q qi := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq_pos.le
   have hq_sub_qi_pos : 0 < q - qi := by
     have h1_sub_qi : 0 < 1 - qi := by
       have hfac : q * (1 - qi) = q - 1 := by linear_combination -hq
-      exact pos_of_pos_mul_pos hq_pos (by rw [hfac]; exact sub_pos.mpr hq_gt1)
+      exact pos_of_mul_pos_right (by rw [hfac]; exact sub_pos.mpr hq_gt1) hq_pos.le
     linarith
   have h_digon_gt2 : 2 < a2DigonWeight q qi := by
     have hdiff : q * (a2DigonWeight q qi - 2) = (q - 1) ^ 2 := by
       unfold a2DigonWeight
       linear_combination hq
     have hpos : 0 < a2DigonWeight q qi - 2 :=
-      pos_of_pos_mul_pos hq_pos (by rw [hdiff]; exact pow_pos (sub_pos.mpr hq_gt1) 2)
+      pos_of_mul_pos_right (by rw [hdiff]; exact pow_pos (sub_pos.mpr hq_gt1) 2) hq_pos.le
     exact sub_pos.mp hpos
   have h_loop_gt3 : 3 < a2LoopWeight q qi := by
     have hdiff : a2LoopWeight q qi - 3 = (q - qi) ^ 2 := by
@@ -492,7 +481,7 @@ theorem four_threshold_log_bridge_and_kuperberg_web_scale_ratios
       (a2ThetaWebWeight q qi + 2) * m_pi < dimQAdjoint8 q qi * m_pi ∧
       (u_Z2 - u_Z1) * u_IR ^ 2 < (u_Z2 - u_Z1) * (u_Z1 * u_Z2) := by
   have hq_pos : 0 < q := lt_trans zero_lt_one hq_gt1
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact zero_lt_one)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq_pos.le
   have hq2 : q ^ 2 * qi ^ 2 = 1 := by
     linear_combination (q * qi + 1) * hq
   have hq3 : q ^ 3 * qi ^ 3 = 1 := by
@@ -506,7 +495,7 @@ theorem four_threshold_log_bridge_and_kuperberg_web_scale_ratios
         linear_combination -hq2
       have hrhs : 0 < (q - 1) * (q + 1) :=
         mul_pos (sub_pos.mpr hq_gt1) (add_pos hq_pos zero_lt_one)
-      exact pos_of_pos_mul_pos (pow_pos hq_pos 2) (by rw [hfac]; exact hrhs)
+      exact pos_of_mul_pos_right (by rw [hfac]; exact hrhs) (le_of_lt (pow_pos hq_pos 2))
     exact mul_lt_mul_of_pos_right (sub_pos.mp h1_sub_qi2) hmp
   have h_pion_lt : (a2ThetaWebWeight q qi + 2) * m_pi < dimQAdjoint8 q qi * m_pi := by
     have h_web_gap : 0 < dimQAdjoint8 q qi - (a2ThetaWebWeight q qi + 2) := by
@@ -533,7 +522,7 @@ theorem four_threshold_log_bridge_and_kuperberg_web_scale_ratios
       have hrhs :
           0 < (q - 1) ^ 2 * (q ^ 6 + q ^ 5 + 3 * q ^ 4 + 3 * q ^ 3 + 3 * q ^ 2 + q + 1) :=
         mul_pos (pow_pos (sub_pos.mpr hq_gt1) 2) hpoly_pos
-      exact pos_of_pos_mul_pos (pow_pos hq_pos 4) (by rw [hfac]; exact hrhs)
+      exact pos_of_mul_pos_right (by rw [hfac]; exact hrhs) (le_of_lt (pow_pos hq_pos 4))
     exact mul_lt_mul_of_pos_right (sub_pos.mp h_web_gap) hmpi
   have h_uv_comp : (u_Z2 - u_Z1) * u_IR ^ 2 < (u_Z2 - u_Z1) * (u_Z1 * u_Z2) := by
     have huZ1_pos : 0 < u_Z1 := lt_trans hu_ir hu_lt1
