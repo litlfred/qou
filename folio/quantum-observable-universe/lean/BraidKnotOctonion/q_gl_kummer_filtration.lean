@@ -4,11 +4,12 @@ import Mathlib.Algebra.Ring.Int.Defs
 import Mathlib.Tactic.Ring
 
 /-!
-# QOU.QGeometricLanglands.q_gl_kummer_filtration — Kummer divisibility filtration & §3b carrier
+# Divisibility of monodromies
 
 Formalisation for content block
-[`conj:q-gl-kummer-filtration`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.md):
-*Kummer filtration on $q$-local systems.*
+[`prop:q-gl-kummer-filtration`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.md):
+the Kummer filtration in rank one, which is proved in
+`QOU.Transcendental.InformationTheory.RankOneKummer.LevelSublocus`.
 
 ## Base ring (§7c) — zero `Real.*`
 
@@ -42,11 +43,6 @@ rings `[CommRing R]`, `ℤ`, and `ZMod n` (`0` `Real.*` imports):
      $(n : \mathbb{Z}) \mid (-6)$ for $n \ge 1$ are $\{1, 2, 3, 6\}$, whereas the
      holomorphic jet-splitting extension scalar $3n(n - 3)$ vanishes uniquely at
      $n = 3$.
-3. **§3b-cond conjecture carrier `q_gl_kummer_filtration` (no global instance)**:
-   - Encodes the categorical moduli filtration (Part 1 + divisibility descent),
-     filtered $q$-GL compatibility $\mathbb{L}_q^{(n)}$ with $\mathcal{D}_q^{(n)}$
-     (Part 2), and the brane-tower lifting criterion $n \mid \chi(A)$ (Part 3),
-     with conditional consequences proved in `namespace q_gl_kummer_filtration`.
 -/
 
 namespace QOU.QGeometricLanglands
@@ -215,109 +211,5 @@ theorem bringJetExtensionScalar_eq_zero_iff {n : ℕ} (hn : 1 ≤ n) :
     rfl
 
 end KummerVsJet
-
-/-! ## §3  §3b-cond Conjecture Carrier `q_gl_kummer_filtration` (no global instance) -/
-
-/-- **Kummer-tower filtration of $\mathrm{LocSys}_{\check G_q}(X)$**
-    ([`conj:q-gl-kummer-filtration`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-kummer-filtration.md)).
-
-    Content-bearing §3b-cond carrier with no global instance (AGENTS.md §3b-tax):
-    encodes the level-1 exhaustion (`level1_all`), descending divisibility
-    filtration (`inLevel_antitone_dvd`), filtered $q$-GL correspondence with
-    $\mathcal{D}_q^{(n)}$-modules (`langlands_preserves_level`), and the
-    brane-tower lifting criterion $n \mid \chi(A)$ (`lifts_iff_divides`). -/
-class q_gl_kummer_filtration where
-  /-- Moduli of $q$-local systems $\mathrm{LocSys}_{\check G_q}(X)$. -/
-  LocSys : Type
-  /-- Category/objects of $q$-$\mathcal{D}$-modules on $\mathrm{Bun}_{G_q}$. -/
-  DMod : Type
-  /-- Membership in the level-$n$ sublocus $\mathrm{LocSys}^{(n)} \subseteq \mathrm{LocSys}$. -/
-  inLevel : ℕ → LocSys → Prop
-  /-- Membership in the level-$n$ subcategory $\mathcal{D}_q^{(n)}$. -/
-  dmodInLevel : ℕ → DMod → Prop
-  /-- The $q$-Geometric Langlands correspondence map $\mathbb{L}_q$. -/
-  langlandsMap : DMod → LocSys
-  /-- Whether the level-$n$ sublocus admits lifts through the brane tower. -/
-  liftsThroughTower : ℕ → Prop
-  /-- The Euler characteristic $\chi(A)$ governing the lifting obstruction. -/
-  chiA : ℤ
-  /-- **Part 1**: the level-1 sublocus is all $q$-local systems. -/
-  level1_all : ∀ L : LocSys, inLevel 1 L
-  /-- **Descending Kummer filtration**: $m \mid n \implies \mathrm{LocSys}^{(n)} \subseteq \mathrm{LocSys}^{(m)}$. -/
-  inLevel_antitone_dvd : ∀ {m n : ℕ}, 1 ≤ m → m ∣ n → ∀ L : LocSys, inLevel n L → inLevel m L
-  /-- **Part 2**: $\mathbb{L}_q$ restricts to each Kummer level ($\mathcal{D}_q^{(n)} \leftrightarrow \mathrm{LocSys}^{(n)}$). -/
-  langlands_preserves_level : ∀ n : ℕ, 1 ≤ n → ∀ M : DMod, dmodInLevel n M ↔ inLevel n (langlandsMap M)
-  /-- **Part 3**: the level-$n$ sublocus lifts through the brane tower iff $n \mid \chi(A)$. -/
-  lifts_iff_divides : ∀ n : ℕ, 1 ≤ n → (liftsThroughTower n ↔ (n : ℤ) ∣ chiA)
-
--- **No global instance is provided — that is the honest open state** (AGENTS.md
--- §3b-tax, rule 13a). Downstream theorems take `[q_gl_kummer_filtration]` as an
--- explicit hypothesis.
-
-namespace q_gl_kummer_filtration
-
-/-- **The level-1 sublocus always lifts through the brane tower**, since
-    $(1 : \mathbb{Z}) \mid \chi(A)$ unconditionally. -/
-theorem liftsThroughTower_one [c : q_gl_kummer_filtration] :
-    c.liftsThroughTower 1 := by
-  rw [c.lifts_iff_divides 1 le_rfl]
-  exact one_dvd c.chiA
-
-/-- **Perpetual brane-tower lifting obstruction** when $n \nmid \chi(A)$:
-    for any level $n \ge 1$ whose integer cast does not divide $\chi(A)$,
-    the level-$n$ sublocus cannot lift through the brane tower. -/
-theorem not_liftsThroughTower_of_not_dvd [c : q_gl_kummer_filtration]
-    (n : ℕ) (hn : 1 ≤ n) (hndvd : ¬ ((n : ℤ) ∣ c.chiA)) :
-    ¬ c.liftsThroughTower n := by
-  rw [c.lifts_iff_divides n hn]
-  exact hndvd
-
-/-- **Brane-tower descent along divisibility**: if $1 \le m$, $1 \le n$,
-    $m \mid n$, and the level-$n$ sublocus lifts through the brane tower,
-    then the intermediate level-$m$ sublocus also lifts through the tower. -/
-theorem liftsThroughTower_of_dvd_trans [c : q_gl_kummer_filtration]
-    (m n : ℕ) (hm : 1 ≤ m) (hn : 1 ≤ n) (hmn : m ∣ n)
-    (hlift : c.liftsThroughTower n) :
-    c.liftsThroughTower m := by
-  rw [c.lifts_iff_divides m hm]
-  have hndvd : (n : ℤ) ∣ c.chiA := (c.lifts_iff_divides n hn).mp hlift
-  have hmn_int : (m : ℤ) ∣ (n : ℤ) := Int.ofNat_dvd.mpr hmn
-  exact dvd_trans hmn_int hndvd
-
-/-- **Level-1 exhaustion on $\mathcal{D}_q$-modules**: composing Part 2 at $n = 1$
-    with Part 1 gives $\mathcal{D}_q^{(1)} = \mathcal{D}_q$. -/
-theorem dmodInLevel_one [c : q_gl_kummer_filtration] (M : c.DMod) :
-    c.dmodInLevel 1 M :=
-  (c.langlands_preserves_level 1 le_rfl M).mpr (c.level1_all (c.langlandsMap M))
-
-/-- **Induced Kummer divisibility filtration on $\mathcal{D}_q$-modules**:
-    transporting `inLevel_antitone_dvd` across `langlands_preserves_level` yields
-    $m \mid n \implies \mathcal{D}_q^{(n)} \subseteq \mathcal{D}_q^{(m)}$. -/
-theorem dmodInLevel_antitone_dvd [c : q_gl_kummer_filtration]
-    {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (hmn : m ∣ n)
-    (M : c.DMod) (hM : c.dmodInLevel n M) :
-    c.dmodInLevel m M := by
-  have hloc_n : c.inLevel n (c.langlandsMap M) :=
-    (c.langlands_preserves_level n hn M).mp hM
-  have hloc_m : c.inLevel m (c.langlandsMap M) :=
-    c.inLevel_antitone_dvd hm hmn (c.langlandsMap M) hloc_n
-  exact (c.langlands_preserves_level m hm M).mpr hloc_m
-
-/-- **Mod-$n$ Kummer class criterion**: for $n \ge 1$, the level-$n$ sublocus lifts
-    through the brane tower iff the Kummer residue $(\chi(A) : \mathrm{ZMod}\,n)$ vanishes. -/
-theorem liftsThroughTower_iff_zmod_zero [c : q_gl_kummer_filtration]
-    (n : ℕ) (hn : 1 ≤ n) :
-    c.liftsThroughTower n ↔ (c.chiA : ZMod n) = 0 :=
-  (c.lifts_iff_divides n hn).trans (ZMod.intCast_zmod_eq_zero_iff_dvd c.chiA n).symm
-
-/-- **Bring specialisation ($\chi(A) = -6$)**: under `[q_gl_kummer_filtration]`, if
-    $\chi(A) = -6$, the lifting levels $n \ge 1$ are precisely $\{1, 2, 3, 6\}$. -/
-theorem bring_liftsThroughTower_iff [c : q_gl_kummer_filtration]
-    (hchi : c.chiA = -6) {n : ℕ} (hn : 1 ≤ n) :
-    c.liftsThroughTower n ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 6 := by
-  rw [c.lifts_iff_divides n hn, hchi]
-  exact bring_kummer_levels_iff hn
-
-end q_gl_kummer_filtration
 
 end QOU.QGeometricLanglands
