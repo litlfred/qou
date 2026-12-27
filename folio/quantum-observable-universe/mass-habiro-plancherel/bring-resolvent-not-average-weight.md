@@ -3,6 +3,6 @@
 1. *The average of the nine weights is $F$.*
 2. *$F = 1$ if and only if $h = 0$.*
 3. *$F = \overline{F}$ if and only if $h\,(q^n + q^{-n}) = 0$.*
-4. *If $R$ is an ordered ring and $q > 1$, then $F \ne 1$ and $F \ne \overline{F}$, for every $n$.*
+4. *If $R$ is linearly ordered, as an ordered ring, and $q > 1$, then $F \ne 1$ and $F \ne \overline{F}$, for every $n$.*
 
 So the resolvent is not a normalised colour weight for $q > 1$, and changing the exponent $n$ does not help. Item 1 says why: a weight that ignores the quark types carries no information about them, and normalising it gives the constant weight $1$. By the [collapse of colour-weighted crossings](#prop:colour-weighted-channel-collapse), a normalised weighting enters the crossing only through one scalar.

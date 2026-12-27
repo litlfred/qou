@@ -222,6 +222,20 @@ theorem pn_averaging_unique {q qi u ub : R} (c : R) (hq : q * qi = 1)
     rw [pn_averaging_bar_iff c c hq hu hub, ← two_mul]
   exact ⟨key, fun hreg hbar => sub_eq_zero.mp (hreg _ (key.mp hbar))⟩
 
+/-- **The bar-invariant averagings, collected.**  The criterion for any coefficient, its form for a
+    constant one, and `2c = 1` for a constant one when `h` is not a zero divisor. -/
+theorem pn_averaging_bar_statement {q qi u ub : R} (hq : q * qi = 1)
+    (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
+    (∀ c cb : R, pnZD q u - c * pnH q qi = pnZD qi ub - cb * pnH qi q ↔
+      (c + cb - 1) * pnH q qi = 0) ∧
+    (∀ c : R, pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q ↔
+      (2 * c - 1) * pnH q qi = 0) ∧
+    ((∀ x : R, x * pnH q qi = 0 → x = 0) → ∀ c : R,
+      pnZD q u - c * pnH q qi = pnZD qi ub - c * pnH qi q → 2 * c = 1) :=
+  ⟨fun c cb => pn_averaging_bar_iff c cb hq hu hub,
+    fun c => (pn_averaging_unique c hq hu hub).1,
+    fun hreg c => (pn_averaging_unique c hq hu hub).2 hreg⟩
+
 /-- The uniform form is bar-invariant (existence half); `half` is the inverse of `2`. -/
 theorem pn_averaging_uniform_bar {q qi u ub half : R} (h2 : 2 * half = 1) (hq : q * qi = 1)
     (hu : u * (q ^ 2 + 1) = 1) (hub : ub * (qi ^ 2 + 1) = 1) :
