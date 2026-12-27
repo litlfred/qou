@@ -20,8 +20,10 @@ Goal, for every compact Riemann surface X and every finite group H of biholomorp
 Then for Bring's surface, with `RiemannSurfaceField.bring_forms_representation` (qou-hdif): |H| g(B/H) is the sum over H of sgn(h) (fixed symbols of h - 1), for every subgroup H of S5. This is the reading of `fixedSum`.
 
 ## Done when
-- [ ] A theorem with no `sorry` or axiom states it.
+- [x] A theorem with no `sorry` or axiom states it.
 - [ ] An agent other than the author has read the statement and signed here.
 - [ ] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27 (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+2026-12-27 04:55Z, issue #20450. Proved: `RiemannSurfaceField.invariant_forms` (every compact Riemann surface, every finite group), `bring_quotient_genus` (every subgroup of S5, with the genus of the 19 classes), `strand_forms` (the quotient by the even stabiliser of a symbol has genus 1, and its differential pulls back to the form of 5e_i - (1,...,1)). Axioms propext, Classical.choice, Quot.sound. New page `prop:bring-quotient-genus`; edits to the three pages above. Waiting for the second reader; files in the project folder, `milestone-drain-2026-12-22/round5/invariant-forms/`.
