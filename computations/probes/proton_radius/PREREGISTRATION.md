@@ -18,3 +18,19 @@ Prior knowledge: bean qou-mhrp (17:55Z) already gives the term sizes: bag 0.2723
 
 ## What is not done
 No parameter is adjusted. f_π is the CAL-3 value, not a fit to the radius. Nothing is wired. Any scorecard change goes to the owner on a card.
+
+## Result (run 2026-12-27 after the commit above; predictions not edited)
+Run on a throwaway copy of `nucleon_cloudy_bag_radii_probe.py` (mpmath at the producer's 95 dps). Premise 1 was applied to the bag core inside the z₂-weighted N+Δ mixture, with the core r² replaced by (2/3)·r²_bag in both the core and the cloud-minus-core terms. Premise 2 was left as is. The copy was deleted and the committed witness restored. Nothing is wired.
+
+| f_π (MeV) | r_E^p static (fm) | r_E^p with centre of mass (fm) | shift (fm) |
+|---|---|---|---|
+| 92.97 (ħ_q M_p) | 0.84528 | 0.79612 | −0.0492 |
+| 94.50 (GT) | 0.83758 | 0.78781 | −0.0498 |
+| **92.07 (CAL-3)** | **0.84992** | **0.80111** | **−0.0488** |
+| 91.22 / 92.92 (f_π band) | 0.85440 / 0.84552 | 0.80594 / 0.79637 | — |
+
+- **P1 held:** 0.80111 fm, inside 0.80 ± 0.01. That is −4.73 % against CREMA 0.84087(39) fm, −102σ on the radius. The μH Lamb shift becomes 206.0668 − 5.2275 r² = 202.712 meV, +148σ against 202.3706(23).
+- **P2 held:** the shift is −0.049 to −0.050 fm at every f_π. The bracket moves as a whole and does not narrow.
+- **P3 held:** with the centre-of-mass premise applied, the route is 4.7 % low instead of 1.1 % high.
+
+**Reading, scope (a).** On the model's own premises (three equal-mass independent quarks, a point-pion cloud, complete ρ dominance under KSRF universality), the uncorrected route's agreement comes from leaving the centre-of-mass correction out. That omission is worth +0.10 fm² in r². Applied, the route undershoots CREMA by 4.7 %. This does not refute any term. It says the route, as built, is not a derivation of r_E^p at the percent level, let alone at CREMA's 0.05 %. What a derived radius would need is not on the route: a bag size fixed independently of the radius, and a relativistic centre-of-mass projection. Bean qou-mhrp.
