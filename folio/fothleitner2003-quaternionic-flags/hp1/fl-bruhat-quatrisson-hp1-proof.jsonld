@@ -16,7 +16,8 @@
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-hp1",
     "papers/fothleitner2003-quaternionic-flags/blocks/sp2-commutator-table",
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-schouten-bracket"
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-schouten-bracket",
+    "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-kappa-multiplicative"
   ],
   "cites": [
     "references/fothleitner2003"
