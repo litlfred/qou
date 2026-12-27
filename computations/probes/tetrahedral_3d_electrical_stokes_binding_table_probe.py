@@ -1788,7 +1788,7 @@ def main() -> int:
             "fullword_bond_ratio_over_K2": {k: fmt(v) for k, v in fullword_ratio_spread.items()},
             "rho_Q1_kenyon_qtet": fmt(rho_q1),
             "eta_TV_hinge_gluing": fmt(eta_tv),
-            "alpha_em_inv_form_B": fmt(one / alpha_em),
+            "alpha_em_inv_form_C": fmt(one / alpha_em),
             "f_s_jackson_qhankel": fmt(f_s_hankel),
             "D_beta_gap_dimless": fmt(rad_beta),
             "D_casimir_h2C_dimless": fmt(rad_cas),
