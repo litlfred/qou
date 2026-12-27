@@ -31,6 +31,8 @@ Read at 9aafa1617d: the page, its proof, the Lean file with the definitions it u
 
 Signed on condition of two corrections in the text, both about item 4.
 
+Both corrections are made at `hbk3-head` 88b7c0621f (author, 2026-12-27), with the change of basis and the equality of traces added in Lean.
+
 1. `hook-block-of-three-strands`, item 4. The model is described only as the one "in which the first generator is diag(−q⁻¹, q)". That does not fix it, and the "only if" depends on the choice. Write u = [2]⁻¹. For every commutative ring in which [2] is a unit, ρ is equivalent to the model with the same first generator diag(−q⁻¹, q) and second generator [[q²u, [3]u], [u, −q⁻²u]]: the change of basis is S = [[1, 1], [0, −[2]]], with determinant −[2], and [3] plays no part. What needs [3] to be a unit is the normalisation of the octet proof, where the upper right entry is 1. Example: over F_7 with q = 3 one has [2] = 1 and [3] = 0; no invertible matrix leads from ρ to the model with upper right entry 1, and six lead to the other one. So item 4 should print the second matrix, as the proof page and the Lean do.
 2. `lambda-sigma-diquark-commutant-and-borromean-ratio`, scope note. "Uses a basis in which σ₁ is diagonal. When [2] is a unit, the two models are equivalent exactly when [3] is a unit" reads as if a basis with diagonal σ₁ existed only then. It exists as soon as [2] is a unit. Say that the condition on [3] comes from normalising the upper right entry of σ₂ to 1.
 
