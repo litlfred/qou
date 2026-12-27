@@ -1,7 +1,7 @@
 ---
 # f3lk
 title: 'Lean: the witness of prop:hadron-exists (closure of sigma_1^{-2}) is non-split'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - hadron
     - fix22-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-27T10:52:19Z
+updated_at: 2026-12-27T12:00:00Z
 targets:
     - 'prop:hadron-exists'
     - 'def:hadron'
@@ -60,3 +60,6 @@ Each component of the hadron closure is proved Δ-equivalent to the left trefoil
 
 ## 2026-12-27 10:52Z both items proved
 The knot-layer thread reports both items proved. The text change waits on the owner's card for litlfred/qou#20229.
+
+## 2026-12-27: completed
+PR #20229 merged: both items are proved (trefoil components; the sphere form of "split" via TriSphere.isSplitLink, #20463), and prf:hadron-exists no longer cites either.
