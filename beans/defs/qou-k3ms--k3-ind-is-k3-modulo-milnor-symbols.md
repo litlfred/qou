@@ -15,3 +15,5 @@ Issue #20478. Branch `claude/project-thread-9aspad`, commit e146e8a201. The Lean
 Not formalised: that `KProduct.kProd` is the product of homotopy groups of BGL(R)^+ under `KTheory.rationalKEquiv`. The reason is in the docstring of RationalKProduct.
 
 Next: the owner's decision to open the pull request.
+
+Owner chose "Open it, merge when green" on 2026-12-27. Pull request #20510, handed to the merge queue.
