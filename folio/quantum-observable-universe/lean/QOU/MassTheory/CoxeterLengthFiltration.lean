@@ -149,7 +149,7 @@ omit [Group W] in
 theorem two_smul_injective [Monoid W] (h2 : IsSMulRegular R (2 : R)) {f g : MonoidAlgebra R W}
     (h : (2 : R) • f = (2 : R) • g) : f = g := by
   ext w
-  exact h2 (by simpa using congrArg (fun F : MonoidAlgebra R W => F w) h)
+  exact h2 (by simpa using congrArg (fun F : MonoidAlgebra R W => F.coeff w) h)
 
 /-- `(1 ± s)/2` is idempotent when `s² = 1`, `ε² = 1` and `2` is a non-zero-divisor. -/
 theorem reflIdem_mul_self (s : W) (hs : s * s = 1) (ε : R) (hε : ε * ε = 1)
@@ -178,7 +178,7 @@ theorem reflIdem_depth (i : B) (ε : R) (hε : ε ≠ 0) (h2 : IsSMulRegular R (
     · exact lengthFiltration_mono (Nat.zero_le 1) one_mem_lengthFiltration_zero
     · have := single_mem_lengthFiltration (cs := cs) (cs.simple i) ε
       rwa [hs1] at this
-  have hsupp : ∀ w, e w ≠ 0 → ((2 : R) • e) w ≠ 0 := by
+  have hsupp : ∀ w, e.coeff w ≠ 0 → ((2 : R) • e).coeff w ≠ 0 := by
     intro w hw h
     apply hw
     apply h2
@@ -191,15 +191,15 @@ theorem reflIdem_depth (i : B) (ε : R) (hε : ε ≠ 0) (h2 : IsSMulRegular R (
     exact hsupp w (Finsupp.mem_support_iff.mp hw)
   · intro h
     rw [mem_lengthFiltration] at h
-    have hcoef : ((2 : R) • e) (cs.simple i) = ε := by
-      rw [he, MonoidAlgebra.one_def]
-      change (Finsupp.single (1 : W) (1 : R) + Finsupp.single (cs.simple i) ε) (cs.simple i) = ε
-      rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hne, Finsupp.single_eq_same, zero_add]
-    have hmem : cs.simple i ∈ e.support := by
+    have hcoef : ((2 : R) • e).coeff (cs.simple i) = ε := by
+      rw [he, MonoidAlgebra.one_def, MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_single,
+        MonoidAlgebra.coeff_single, Finsupp.add_apply, Finsupp.single_eq_of_ne hne,
+        Finsupp.single_eq_same, zero_add]
+    have hmem : cs.simple i ∈ e.coeff.support := by
       rw [Finsupp.mem_support_iff]
       intro h0
       apply hε
-      rw [← hcoef, Finsupp.smul_apply, h0, smul_zero]
+      rw [← hcoef, MonoidAlgebra.coeff_smul_apply, h0, smul_zero]
     have := h _ hmem
     omega
 

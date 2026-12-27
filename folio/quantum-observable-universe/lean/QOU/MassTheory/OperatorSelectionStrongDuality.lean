@@ -205,8 +205,8 @@ theorem strong_duality_of_closed [FiniteDimensional ℝ V] (c e : V) (g : ι →
       rw [inner_add_right] at this
       linarith
     · -- `z.1 / t` is feasible
-      have hne : z.2 ≠ 0 := ht.ne'
-      have := hopt (z.2⁻¹ • z.1)
+      have hne : z.snd ≠ 0 := ht.ne'
+      have := hopt (z.snd⁻¹ • z.fst)
         (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
@@ -285,8 +285,8 @@ theorem dual_of_lowerBound [FiniteDimensional ℝ V] (c e : V) (g : ι → V) (n
         have hd : d ≠ 0 := hneg.ne
         simp only [s]; rw [div_neg, neg_mul, div_mul_cancel₀ _ hd]
       linarith
-    · have hne : z.2 ≠ 0 := ht.ne'
-      have := hlow (z.2⁻¹ • z.1)
+    · have hne : z.snd ≠ 0 := ht.ne'
+      have := hlow (z.snd⁻¹ • z.fst)
         (by rw [inner_smul_right, heq, ← mul_assoc, inv_mul_cancel₀ hne, one_mul])
         (fun i => by rw [inner_smul_right]; exact mul_nonneg (inv_nonneg.mpr ht.le) (hgz i))
       rw [inner_smul_right] at this
