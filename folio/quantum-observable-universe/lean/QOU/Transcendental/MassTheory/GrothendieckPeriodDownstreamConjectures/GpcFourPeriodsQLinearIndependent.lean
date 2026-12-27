@@ -45,32 +45,7 @@ noncomputable def singleVolumeIrrationalityOfGPC
       ring
     rwa [heq] at hmul
 
-/-- **Conditional Discharge of `BorelZagierQouVolumes` (`cj2d5`, `0 sorry`) + 4-Period `ℚ`-Linear Independence:** -/
-noncomputable def borelZagierQouVolumesOfGPC
-    (vol41 catalanG vol52 : ℝ)
-    [GrothendieckPeriodConjecture ℝ
-      (qouFourKnotMotiveWitness Real.pi vol41 catalanG vol52)] :
-    BorelZagierQouVolumes where
-  vol41 := vol41
-  vol52 := vol52
-  volBorromean := 8 * catalanG
-  qLinearIndependent a b c hrel := by
-    have halg4 : AlgebraicIndependent ℚ ![Real.pi, vol41, catalanG, vol52] :=
-      (gpc_four_knot_periods_independent_and_transcendental Real.pi vol41 catalanG vol52).1
-    have hlin := (linearIndependent_fintype_iff ![Real.pi, vol41, catalanG, vol52]).mp
-      (linearIndependent_of_algebraicIndependent halg4)
-    let coeff : Fin 4 → ℚ := ![0, a, 8 * c, b]
-    have hsum : ∑ i : Fin 4, coeff i • (![Real.pi, vol41, catalanG, vol52] i) = 0 := by
-      simp only [Fin.sum_univ_four, coeff, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons,
-        Rat.smul_def]
-      push_cast
-      linarith
-    have ha : a = 0 := by simpa [coeff] using hlin coeff hsum 1
-    have h8c : 8 * c = 0 := by simpa [coeff] using hlin coeff hsum 2
-    have hb : b = 0 := by simpa [coeff] using hlin coeff hsum 3
-    exact ⟨ha, hb, (mul_eq_zero.mp h8c).resolve_left (by norm_num)⟩
-
+/-- **The Period Conjecture implies that the four periods are linearly independent over `ℚ`.** -/
 theorem gpc_four_periods_qLinearIndependent
     (vol41 catalanG vol52 : ℝ)
     [GrothendieckPeriodConjecture ℝ
