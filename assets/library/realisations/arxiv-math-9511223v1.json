@@ -26,7 +26,16 @@
       "layer": "L2",
       "text": "**Ram 1997, Theorem 3.22** (Hoefsmit), with (3.20): over a commutative ring in which\n`u^{2x} - 1` is a unit for `0 < |x| ≤ m + 1`, there is exactly one action of `H_{m+1}(u)` on `V^μ`\nwith `T_i v_L = (T_i)_{LL} v_L + (u⁻¹ + (T_i)_{LL}) v_{s_i L}`, where `v_{s_i L} = 0` if `s_i L` is\nnot standard. For it the Jucys–Murphy element `M_k` multiplies `v_L` by `u^{2 ct(L(k))}`."
      },
-     "usedBy": []
+     "usedBy": [
+      {
+       "label": "prf:content-scaling-correspondence",
+       "title": "Proof that box content is the $q$-Jucys--Murphy eigenvalue exponent",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/content-scaling-correspondence-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:content-scaling-correspondence"
+      }
+     ]
     }
    ]
   },

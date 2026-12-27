@@ -2,7 +2,44 @@
  "$schema": "library-realisation/v1",
  "id": "s0025-5718-07-02027-3",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "s0025-5718-07-02027-3#theorem:2.7",
+   "kind": "theorem",
+   "number": "2.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.ColemanPolylog.coleman_padicComplex",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog/ColemanPadicComplex.lean",
+      "line": 41
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.ColemanPolylog.ColemanPadicComplex",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.ColemanPolylog.ColemanPadicComplex/MathlibExt.ColemanPolylog.coleman_padicComplex",
+     "description": {
+      "layer": "L2",
+      "text": "**Besser–de Jeu, Theorem 2.7 (Coleman).** For every branch of the `p`-adic logarithm there is\nexactly one sequence of functions `Li_n` on `ℂ_p` without `1` with the properties (1), (2) and (3),\nand `Li_n(z) - p^{-n} Li_n(z^p)` on `‖z - 1‖ > p^{-1/(p-1)}` does not depend on the branch. The\nfirst conjunct records that branches exist. The functions are extended by `0` to the excluded point\n`1`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:q-dilog-three-contexts",
+       "title": "$\\\\mathrm{Li}_2^q$ in $\\\\mathbb{F}_p$, $\\\\mathbb{Q}_p$, $\\\\mathbb{C}_p$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-three-contexts.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:q-dilog-three-contexts"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -213,12 +250,22 @@
    "remark": 15
   },
   "citedBy": {
-   "files": 1,
+   "files": 119,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog",
+     "files": 116,
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ColemanPolylog"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/ColemanPolylog",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/MathlibExt/ColemanPolylog"
+    },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/00d6f033346ae193764407ebf099078c4f31ae23/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

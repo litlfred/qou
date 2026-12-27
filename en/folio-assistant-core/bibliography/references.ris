@@ -38935,6 +38935,21 @@ AB  - It is well-known that measures whose density is the form e−V where V is 
 ER  - 
 
 TY  - JOUR
+ID  - shao-su2006
+AU  - Shao, Qi-Man
+AU  - Su, Zhong-Gen
+TI  - The Berry-Esseen bound for character ratios
+T2  - Proceedings of the American Mathematical Society
+PY  - 2006
+DA  - 2006
+VL  - 134
+IS  - 7
+SP  - 2153
+EP  - 2159
+DO  - 10.1090/S0002-9939-05-08177-3
+ER  - 
+
+TY  - JOUR
 ID  - shcherbak1988
 AU  - Shcherbak, O. P.
 TI  - Wavefronts and reflection groups

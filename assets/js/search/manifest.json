@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "ed6f5d9fec7e59aeb2826831884cdfbc69c6940ff64a537c5efa425fc7c74ad7",
+    "sha256": "40a5177f443c9d1e5a0f2792013210b657e3bbde82a412c2215afb335238f5c8",
     "entries": 13974,
-    "bytes": 80551906
+    "bytes": 80634906
   },
   "scopes": [
     {
@@ -19,31 +19,31 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10931,
-      "bytes": 58623147
+      "bytes": 58625552
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 112255
+      "bytes": 118256
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 307381
+      "bytes": 309890
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 228,
-      "bytes": 17536057,
+      "bytes": 17604100,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 42441049
+        "bytes": 42578921
       }
     },
     {
@@ -58,7 +58,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 4,
-      "bytes": 57198
+      "bytes": 60020
     },
     {
       "id": "doc-en-visualizer",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2710,
-      "bytes": 3618565,
+      "bytes": 3619785,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 11014084
+        "bytes": 11013912
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/72b73fb2ed91e1a0d9d76f1fec9bf148b0849f34/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/dbb1adf162ac3c2906aa49452b4b64dd8fbaaad7/search-index/"
 }

@@ -4,6 +4,42 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-math-0611521v1#proposition:2.5",
+   "kind": "proposition",
+   "number": "2.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.QDiffSummation.ramis_sauloy_proposition_2_5",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/QDiffSummation/RamisSauloySummation.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.QDiffSummation.RamisSauloySummation",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.QDiffSummation.RamisSauloySummation/MathlibExt.QDiffSummation.ramis_sauloy_proposition_2_5",
+     "description": {
+      "layer": "L2",
+      "text": "**Proposition 2.5 of Ramis and Sauloy.** Let `|q| > 1`, `μ 1 < … < μ k` integers, `Aᵢ`\ninvertible, `U i l` holomorphic on `ℂ \\ {0}` for `i < l`, and let `c ≠ 0` satisfy\n`q^ℤ c^{μ i} Sp(Aᵢ) ∩ q^ℤ c^{μ j} Sp(Aⱼ) = ∅` for `i < j`. Then there is a unipotent `F`,\nmeromorphic on `ℂ \\ {0}`, with `F[A₀] = A_U`, whose blocks `F i j` have poles only on `[-c; q]`, of\norder at most `μ j - μ i`. It is unique: two such `F` have the same values outside `[-c; q]`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Summation of the formal gauge transformation in a direction",
+   "pages": "12-14",
+   "section": "Stokes operators",
+   "sectionFile": "sections/sec-003-23-stokes-operators.md",
+   "excerpt": {
+    "text": "Let |q| > 1 and let A_U be the block triangular matrix of a q-difference module with integral slopes mu_1 < ... < mu_k, A_0 its graded part. If the sets q^Z c^{mu_i} Sp(A_i) are pairwise disjoint, there is a unique unipotent block triangular F, meromorphic on C*, with F[A_0] = A_U, whose block F_ij has poles only on the q-spiral [-c;q], of order at most mu_j - mu_i.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-math-0611521v1#theorem:3.8",
    "kind": "theorem",
    "number": "3.8",
@@ -31,6 +67,48 @@
    ]
   }
  ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0611521v1#proposition:2.5",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "2.5",
+    "pages": "12-14",
+    "lean": [
+     {
+      "name": "MathlibExt.QDiffSummation.ramis_sauloy_proposition_2_5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.QDiffSummation.RamisSauloySummation/MathlibExt.QDiffSummation.ramis_sauloy_proposition_2_5"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/68fc8ac1c407e87c5bd52a6714b0505ed3415c32/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    }
+   ]
+  }
+ },
  "source": {
   "title": "The q-analogue of the wild fundamental group",
   "reference": "ramis-sauloy2006",

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fm12",
+  "dcterms:title": "Feray-Meliot Theorems 1 and 2: law of large numbers and central limit theorem for the rows of q-Plancherel diagrams",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T03:10:00Z",
+  "dcterms:modified": "2026-12-27T03:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-sfms/",
+    "dcterms:identifier": "qou-sfms",
+    "dcterms:title": "Swarm: drain the milestone backlogs (2026-12-14)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fm12--feray-meliot-theorems-1-and-2-rows-of-q-plancherel-diagrams.md"
+  },
+  "dcterms:description": "Claims arxiv-1001.2180v2#theorem:1 and #theorem:2, cited in observations/q-plancherel-row-law.md.\nOn main: `QOU.QPlancherelRowLaw.prob_row_le` gives the rate behind Theorem 1. Theorem 2 has no Lean yet.\n\n## Done when\n\n- Theorem 1 is stated in the form of the source and carries its claim id.\n- Theorem 2: the finite-dimensional laws of the rescaled rows converge to the Gaussian laws of the source.\n- The cited-result audit lists both as proved."
+}

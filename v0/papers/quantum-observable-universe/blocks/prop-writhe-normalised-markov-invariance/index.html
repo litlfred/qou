@@ -24,14 +24,13 @@
   "kind": "proposition",
   "title": "The writhe-normalised Markov trace is unchanged by the Markov moves",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-writhe-normalised-markov-invariance"
   ],
   "cites": [
-    "references/markov1936",
-    "references/birman1974",
     "references/jones1987"
   ],
   "tags": [
@@ -88,7 +87,7 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>positive stabilisation: <code class="language-math math-inline">\widehat{\mathrm{tr}}_{m+1,\,e+1}(X\sigma_m) = \widehat{\mathrm{tr}}_{m,e}(X)</code> for <code class="language-math math-inline">X \in H_m</code>;</em></li>
 <li><em>negative stabilisation: <code class="language-math math-inline">\widehat{\mathrm{tr}}_{m+1,\,e-1}(X\sigma_m^{-1}) = \widehat{\mathrm{tr}}_{m,e}(X)</code> for <code class="language-math math-inline">X \in H_m</code>.</em></li>
 </ol>
-<p><em>Hence, by Markov's theorem <span class="cite" data-keys="markov1936 birman1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/markov1936/">Markov 1936</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/birman1974/">Birman 1974</a>]</span>, the value of <code class="language-math math-inline">\widehat{\mathrm{tr}}</code> on the image of a braid depends only on the isotopy class of its closure.</em></p>
+<p><em>Hence, by <a href="../../../../../en/quantum-observable-universe/#prop:markov-theorem">Markov's theorem</a>, the value of <code class="language-math math-inline">\widehat{\mathrm{tr}}</code> on the image of a braid depends only on the isotopy class of its closure.</em></p>
 <p>With <code class="language-math math-inline">N = m + 1</code> strands the factor is <code class="language-math math-inline">(z\,z_-)^{-(N-1)/2}(z/z_-)^{-e/2}</code>, the writhe normalisation <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> of <a href="../../../../../en/quantum-observable-universe/#conj:transfer-matrix-level-independence">transfer-matrix level independence</a>. The square roots are not taken: <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> are given with the two relations above, so the statement holds over any commutative ring in which such units exist.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
@@ -100,9 +99,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:writhe-normalised-markov-invariance</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The writhe-normalised Markov trace is unchanged by the Markov moves</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li><li>papers/quantum-observable-universe/blocks/prop-markov-theorem</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-writhe-normalised-markov-invariance</dd>
-<dt>cites</dt><dd><ul><li>references/markov1936</li><li>references/birman1974</li><li>references/jones1987</li></ul></dd>
+<dt>cites</dt><dd>references/jones1987</dd>
 <dt>tags</dt><dd><ul><li>markov-trace</li><li>markov-theorem</li><li>writhe</li><li>link-invariant</li><li>hecke-algebra</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.HeckeFunctional.WritheNormalised.normTr_stab_pos</dd>
 <dt>text</dt><dd>writhe-normalised-markov-invariance.md</dd>

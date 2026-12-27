@@ -53613,6 +53613,24 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2007.13108v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/shao-su2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Berry-Esseen bound for character ratios",
+      "dcterms:creator": [
+        "Shao, Qi-Man",
+        "Su, Zhong-Gen"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Proceedings of the American Mathematical Society",
+      "bibo:volume": "134",
+      "bibo:issue": "7",
+      "bibo:pages": "2153-2159",
+      "bibo:doi": "10.1090/S0002-9939-05-08177-3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/shcherbak1988",
       "@type": [
         "fabio:Work",

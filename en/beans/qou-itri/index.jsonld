@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-itri",
+  "dcterms:title": "Every ideal triangulation of a cusped hyperbolic 3-manifold has signed count one, so its signed volume is Vol(M)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T02:20:00Z",
+  "dcterms:modified": "2026-12-27T02:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-itri--every-ideal-triangulation-has-signed-count-one.md"
+  },
+  "dcterms:description": "Follow-up to qou-6cbt. `prop:thurston-volume-additivity` still cites francaviglia2003 (section 2) and neumann-zagier1985 for one step: the signed sum of `D(z_i)` over ANY topological ideal triangulation is `Vol(M)`. Claimed by \"Prove cited information and knot results in Lean\".\n\nOn main: `CuspSystem.sum_iVol_eq_volume` gives the sum when the straightened cycle covers some set of positive volume once, counted with sign (hypothesis `h1`). Missing: `h1` for the cycle of a topological ideal triangulation, that is a triangulated space without its vertices that is homeomorphic to `M`.\n\nNot claimed: existence of a geometric ideal triangulation (open in general) and the Cao-Meyerhoff minimum.\n\n## Route\n\nThe straightened map of the universal cover and the lift of the homeomorphism are both equivariant maps into H³, which is convex, so they are homotopic along geodesics. The local degree at a point does not change if the homotopy stays away from that point near the ends. Near a cusp both maps lie in a horoball. The homeomorphism has local degree ±1.\n\n## Done when\n- [ ] The theorem compiles without `sorry` or new axioms.\n- [ ] The checks pass.\n- [ ] An agent other than the author reads the statement against the source and signs here."
+}

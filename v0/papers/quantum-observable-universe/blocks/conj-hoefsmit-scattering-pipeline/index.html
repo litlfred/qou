@@ -24,7 +24,9 @@
   "kind": "conjecture",
   "title": "From Hoefsmit scattering weights to physical mass via the observation frame",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment"
+    "papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment",
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "cites": [
     "references/hoefsmit1974",
@@ -82,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
   \;\xrightarrow{\;\rho_\lambda\;}
   \prod_i \rho_\lambda(\sigma_i)
   \;\xrightarrow{\;\mathrm{tr}_M\;}
-  J_K(q)
+  \mathrm{tr}_M(\beta)
   \;\xrightarrow{\;\omega\;}
   \mathrm{Geom}(K)
   \;\xrightarrow{\;\times\, m_e\;}
@@ -95,28 +97,29 @@ addEventListener("DOMContentLoaded", () => {
     0 &#x26; \text{otherwise}
   \end{cases}</code></pre>
 <p><em>where <code class="language-math math-inline">a_\rho = h/(1 - q^{-2\rho})</code> is the <code class="language-math math-inline">q</code>-deformed axial distance and <code class="language-math math-inline">b_\rho = \sqrt{a_\rho a_{-\rho} + 1}</code> is the exchange amplitude. The matrix is maximally sparse: at most <code class="language-math math-inline">2</code> nonzeros per row.</em></p>
-<p><em>Stage 2 (Markov trace). The product of Hoefsmit matrices over all crossings in <code class="language-math math-inline">\beta</code> gives the braid representation matrix <code class="language-math math-inline">\rho_\lambda(\beta)</code>. The Markov trace sums over all Wedderburn--Artin blocks:</em></p>
-<pre><code class="language-math math-display">  J_K(q) = \sum_{\lambda\,\vdash\,k}
-  w_\lambda \cdot \frac{\chi_\lambda(\beta)}{\dim(\lambda)}</code></pre>
-<p><em>where <code class="language-math math-inline">w_\lambda = \dim_q(\lambda)^2 / [k]_q!</code> is the Wedderburn--Artin weight and <code class="language-math math-inline">\chi_\lambda(\beta) = \mathrm{tr}(\rho_\lambda(\beta))</code> is the Frobenius character.</em></p>
+<p><em>Stage 2 (Markov trace). The product of Hoefsmit matrices over all crossings in <code class="language-math math-inline">\beta</code> gives the braid representation matrix <code class="language-math math-inline">\rho_\lambda(\beta)</code>. The Markov trace of <code class="language-math math-inline">\beta \in B_k</code> sums over all Wedderburn--Artin blocks:</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\beta) = \sum_{\lambda\,\vdash\,k} y_\lambda\, \chi_\lambda(\beta),
+  \qquad
+  y_\lambda = \frac{s_\lambda(q, q^{-1})}{[2]_q^{\,k}},
+  \qquad
+  \sum_{\lambda\,\vdash\,k} f^\lambda\, y_\lambda = 1,</code></pre>
+<p><em>where <code class="language-math math-inline">\chi_\lambda(\beta) = \mathrm{tr}(\rho_\lambda(\beta))</code> is the Frobenius character, <code class="language-math math-inline">s_\lambda</code> is the Schur polynomial and <code class="language-math math-inline">f^\lambda = \chi_\lambda(1)</code> (<a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-trace-identity">Wedderburn trace identity</a>). The Markov parameter is <code class="language-math math-inline">z = q^2/[2]_q</code>. If <code class="language-math math-inline">e</code> is the exponent sum of <code class="language-math math-inline">\beta</code>, the Jones polynomial of its closure <code class="language-math math-inline">K</code> at <code class="language-math math-inline">t = q^{-2}</code> is (<a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones--Markov trace</a>)</em></p>
+<pre><code class="language-math math-display">  J_K(q) = q^{-2e}\,[2]_q^{\,k-1}\,\mathrm{tr}_M(\beta).</code></pre>
 <p><em>By the universal branching rule, <code class="language-math math-inline">\chi_\lambda(\beta)</code> is determined by Young's lattice path counts <code class="language-math math-inline">f^{\lambda/\mu}</code> and the three base characters <code class="language-math math-inline">\chi^{\mathrm{sym}}</code>, <code class="language-math math-inline">\chi^{\mathrm{std}}</code>, <code class="language-math math-inline">\chi^{\mathrm{alt}}</code>.</em></p>
-<p><em>Stage 3 (Observation frame). The fibre functor <code class="language-math math-inline">\tau</code> evaluates the abstract Jones polynomial <code class="language-math math-inline">J_K(q)</code> on the knot complement <code class="language-math math-inline">S^3 \setminus K</code>. The evaluation is geometric, determined by Thurston's geometrization:</em></p>
-<pre><code class="language-math math-display">  \tau(J_K)
-  = \sum_\lambda w_\lambda \cdot
-    \frac{\chi_\lambda(\beta)}{\dim(\lambda)}
-    \cdot \mathrm{Geom}(K)</code></pre>
+<p><em>Stage 3 (Observation frame). The fibre functor <code class="language-math math-inline">\tau</code> evaluates the Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta)</code> on the knot complement <code class="language-math math-inline">S^3 \setminus K</code>. The evaluation is geometric, determined by Thurston's geometrization:</em></p>
+<pre><code class="language-math math-display">  \tau\bigl(\mathrm{tr}_M(\beta)\bigr)
+  = \mathrm{Geom}(K) \cdot \sum_\lambda y_\lambda\, \chi_\lambda(\beta)</code></pre>
 <p><em>The factor <code class="language-math math-inline">\mathrm{Geom}(K)</code> projects the algebraic trace into a measurable observable: <code class="language-math math-inline">\mathrm{Vol}(K)/\hbar_q^2</code> for hyperbolic <code class="language-math math-inline">K</code> (mass/energy), <code class="language-math math-inline">\mathrm{CS}(K) \cdot \hbar_q^2</code> for torus <code class="language-math math-inline">K</code> (coupling phase), or <code class="language-math math-inline">0</code> for the unknot (vacuum).</em></p>
 <p><em>Stage 4 (Physical mass). The mass is the norm of the evaluated trace, scaled by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> mass <code class="language-math math-inline">m_e</code>:</em></p>
 <pre><code class="language-math math-display">  \mathfrak{m}(K) = m_e \cdot \mathrm{Geom}(K)
-    \cdot \sum_\lambda w_\lambda \cdot
-    \frac{\chi_\lambda(\beta)}{\dim(\lambda)}</code></pre>
+    \cdot \sum_\lambda y_\lambda\, \chi_\lambda(\beta)</code></pre>
 <p><em>At Hecke level <code class="language-math math-inline">k</code>, this sum truncates to <code class="language-math math-inline">p(k)</code> partitions. The truncation error satisfies:</em></p>
 <pre><code class="language-math math-display">  \mathrm{MAE}(k) \leq C_0 \times [2]_q^{-2(k-3)}</code></pre>
 <p><em>with convergence rate <code class="language-math math-inline">[2]_q^2 \approx 4.04</code> per level.</em></p>
 <p><em>Proof.</em>
 Each stage proves separately:</p>
 <p><strong>Stage 1</strong> uses the Hoefsmit seminormal form. The <code class="language-math math-inline">q</code>-deformation of the classical axial distance <code class="language-math math-inline">1/\rho</code> to <code class="language-math math-inline">h/(1 - q^{-2\rho})</code> follows from the Hecke relation <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code> and the requirement <code class="language-math math-inline">\det = -1</code> for each <code class="language-math math-inline">2 \times 2</code> block. The eigenvalues are <code class="language-math math-inline">q</code> (symmetric) and <code class="language-math math-inline">-q^{-1}</code> (antisymmetric), which are the eigenvalues of the universal <code class="language-math math-inline">R</code>-matrix <code class="language-math math-inline">\check{\mathcal{R}}</code> of <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code> restricted to the isotypic component of type <code class="language-math math-inline">\lambda</code>.</p>
-<p><strong>Stage 2</strong> uses the Wedderburn--Artin trace identity. The Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> factors through the Wedderburn--Artin decomposition <code class="language-math math-inline">H_k(R, q) \cong \bigoplus_\lambda M_{d_\lambda}(\mathbb{C})</code>. The weight <code class="language-math math-inline">w_\lambda</code> ensures that <code class="language-math math-inline">\mathrm{tr}_M</code> is the unique trace satisfying the Markov property <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_k) = z \cdot \mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x \in H_k(R, q)</code>.</p>
+<p><strong>Stage 2</strong> uses the Wedderburn--Artin trace identity. The Markov trace <code class="language-math math-inline">\mathrm{tr}_M</code> factors through the Wedderburn--Artin decomposition <code class="language-math math-inline">H_k(R, q) \cong \bigoplus_\lambda M_{d_\lambda}(\mathbb{C})</code>. With <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code>, the property <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_k) = z \cdot \mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x \in H_k(R, q)</code> fixes the coefficients <code class="language-math math-inline">y_\lambda</code> uniquely (<a href="../../../../../en/quantum-observable-universe/#prop:jones-markov-weights-unique">uniqueness of the Jones--Markov weights</a>). The factor <code class="language-math math-inline">q^{-2e}\,[2]_q^{\,k-1}</code> turns the trace into a link invariant: adding a strand with <code class="language-math math-inline">\sigma_k</code> multiplies the trace by <code class="language-math math-inline">z = q^2/[2]_q</code>, adding one with <code class="language-math math-inline">\sigma_k^{-1} = \sigma_k - (q - q^{-1})</code> multiplies it by <code class="language-math math-inline">q^{-2}/[2]_q</code>, and the factor cancels both.</p>
 <p><strong>Stage 3</strong> uses the <code class="language-math math-inline">\mathrm{Geom}(K)</code> alignment. The observation frame <code class="language-math math-inline">\tau</code> is the fibre functor of the Tannakian category <code class="language-math math-inline">(\mathbf{C}, A, \tau)</code>. On the <code class="language-math math-inline">\tau</code>-image (geometric) side, its evaluation on the knot complement is determined by <code class="language-math math-inline">\tau</code>-image Thurston geometrization and the Yekutieli <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-rigid-dualizing-complex">rigid dualizing complex</a>: the UNIQUE non-degenerate pairing <code class="language-math math-inline">\langle \omega_A^\bullet, S^3 \setminus K \rangle_{\mathrm{Frob}}</code> yields <code class="language-math math-inline">\mathrm{Vol}(K)/\hbar_q^2</code> for hyperbolic <code class="language-math math-inline">K</code> and <code class="language-math math-inline">\mathrm{CS}(K) \cdot \hbar_q^2</code> for torus <code class="language-math math-inline">K</code>. On the algebraic side this is the algebraic-quantum-volume pairing in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1/2}]</code>; the geometric reading appears only after applying <code class="language-math math-inline">\tau_{\mathrm{arch}}</code>. The universality follows from the rigidity of <code class="language-math math-inline">\omega_A^\bullet</code> (Yekutieli): the pairing is unique up to the scalar <code class="language-math math-inline">\hbar_q^2</code>, and the scalar is fixed by requiring that <code class="language-math math-inline">\mathrm{Geom}(\bigcirc) = 0</code> (vacuum normalisation) and <code class="language-math math-inline">\mathrm{Geom}(4_1) \cdot \hbar_q^2 = \mathrm{Vol}(4_1)</code> (the figure-eight knot defines <code class="language-math math-inline">q_0</code>).</p>
 <p><strong>Stage 4</strong> uses the topological mass formula. The convergence bound follows by induction on <code class="language-math math-inline">k</code> using the Pieri rule for skew tableaux counts: each level <code class="language-math math-inline">k</code> introduces <code class="language-math math-inline">p(k) - p(k-1)</code> new partitions whose total Wedderburn--Artin weight is <code class="language-math math-inline">O([2]_q^{-2})</code> of the previous level's weight, by Plancherel concentration. <code class="language-math math-inline">\square</code></p>
 <p><em>Formal asymptotic content. The truncation <code class="language-math math-inline">\mathrm{MAE}(k) \leq C_0 \cdot [2]_q^{-2(k-3)}</code> has <code class="language-math math-inline">\mathrm{ordw}\bigl(\mathrm{MAE}(k)\bigr) = -2(k-3)\,\mathrm{ordw}([2]_q)</code>; see Big-O via <code class="language-math math-inline">\mathrm{ordw}</code> and the body asymptotics catalog.</em></p>
@@ -131,7 +134,7 @@ Each stage proves separately:</p>
 <dt>label</dt><dd>conj:hoefsmit-scattering-pipeline</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>From Hoefsmit scattering weights to physical mass via the observation frame</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-geom-yekutieli-alignment</li><li>papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/hoefsmit1974</li><li>references/wenzl1988</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hoefsmit</li><li>r-matrix</li><li>scattering</li><li>markov-trace</li><li>jones-polynomial</li><li>observation-frame</li><li>pipeline</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.hoefsmit_pipeline_conditional</dd>
