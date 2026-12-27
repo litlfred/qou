@@ -1,10 +1,13 @@
 {
  "schema": "ground-state-exact-maximum/v1",
- "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 4)",
+ "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 4; node limit per preregistration 2026-12-26)",
  "solver": "HiGHS 1.16.1",
- "time_limit_s": 300.0,
+ "time_limit_s": null,
+ "mip_max_nodes": 1757,
+ "threads": 1,
+ "random_seed": 0,
  "certificate_note": "dual bound is floating point with HiGHS default tolerances; S values are exact",
- "n_swap_optimal": 1,
+ "n_swap_optimal": 0,
  "rows": [
   {
    "Z": 8,
@@ -25,7 +28,7 @@
    "S_ip_exact_MeV": "257.226279491704",
    "ip_minus_swap_MeV": "3.954721038",
    "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "257.226279492",
+   "highs_dual_bound_total_float": "257.235086677",
    "swap_search_optimal": false
   },
   {
@@ -36,7 +39,7 @@
    "S_ip_exact_MeV": "350.648016826546",
    "ip_minus_swap_MeV": "-9.780489200e-14",
    "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "350.660972048",
+   "highs_dual_bound_total_float": "350.666737084",
    "swap_search_optimal": false
   },
   {
@@ -47,8 +50,8 @@
    "S_ip_exact_MeV": "455.452898529970",
    "ip_minus_swap_MeV": "1.547266173e-13",
    "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "455.452898530",
-   "swap_search_optimal": true
+   "highs_dual_bound_total_float": "455.472282205",
+   "swap_search_optimal": false
   },
   {
    "Z": 26,
@@ -58,7 +61,7 @@
    "S_ip_exact_MeV": "572.071792343378",
    "ip_minus_swap_MeV": "10.40900807",
    "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "572.107290486",
+   "highs_dual_bound_total_float": "572.101717330",
    "swap_search_optimal": false
   },
   {
@@ -68,8 +71,8 @@
    "S_swap_MeV": "676.147141734249",
    "S_ip_exact_MeV": "677.597700363486",
    "ip_minus_swap_MeV": "1.450558629",
-   "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "677.637022207",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "690.767934904",
    "swap_search_optimal": false
   },
   {
@@ -79,8 +82,8 @@
    "S_swap_MeV": "764.465654991406",
    "S_ip_exact_MeV": "768.482938092670",
    "ip_minus_swap_MeV": "4.017283101",
-   "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "768.529978471",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "791.002019972",
    "swap_search_optimal": false
   },
   {
@@ -88,10 +91,10 @@
    "N": 51,
    "S_prod_MeV": "891.109947493908",
    "S_swap_MeV": "893.126275525214",
-   "S_ip_exact_MeV": "900.388772483146",
-   "ip_minus_swap_MeV": "7.262496958",
-   "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "900.440815444",
+   "S_ip_exact_MeV": "899.952725678115",
+   "ip_minus_swap_MeV": "6.826450153",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "918.847625260",
    "swap_search_optimal": false
   },
   {
@@ -99,10 +102,10 @@
    "N": 57,
    "S_prod_MeV": "986.132556291224",
    "S_swap_MeV": "990.162191219709",
-   "S_ip_exact_MeV": "998.765338701248",
-   "ip_minus_swap_MeV": "8.603147482",
-   "highs_status": "Optimal",
-   "highs_dual_bound_total_float": "998.825777107",
+   "S_ip_exact_MeV": "998.713824363373",
+   "ip_minus_swap_MeV": "8.551633144",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1019.86986444",
    "swap_search_optimal": false
   },
   {
@@ -110,10 +113,10 @@
    "N": 63,
    "S_prod_MeV": "1102.69659747494",
    "S_swap_MeV": "1108.71700619690",
-   "S_ip_exact_MeV": "1109.59326655040",
-   "ip_minus_swap_MeV": "0.8762603535",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1126.27658770",
+   "S_ip_exact_MeV": "1108.22829518463",
+   "ip_minus_swap_MeV": "-0.4887110123",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1138.50831461",
    "swap_search_optimal": false
   },
   {
@@ -121,10 +124,10 @@
    "N": 70,
    "S_prod_MeV": "1202.12393744750",
    "S_swap_MeV": "1212.32811794146",
-   "S_ip_exact_MeV": "1230.37023260766",
-   "ip_minus_swap_MeV": "18.04211467",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1247.64680982",
+   "S_ip_exact_MeV": "1224.45681429064",
+   "ip_minus_swap_MeV": "12.12869635",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1266.61116274",
    "swap_search_optimal": false
   },
   {
@@ -132,10 +135,10 @@
    "N": 76,
    "S_prod_MeV": "1322.50108911882",
    "S_swap_MeV": "1330.34363205880",
-   "S_ip_exact_MeV": "1331.56529216282",
-   "ip_minus_swap_MeV": "1.221660104",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1371.98089646",
+   "S_ip_exact_MeV": "1330.91124717133",
+   "ip_minus_swap_MeV": "0.5676151125",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1387.70763350",
    "swap_search_optimal": false
   },
   {
@@ -143,10 +146,10 @@
    "N": 82,
    "S_prod_MeV": "1412.75525681508",
    "S_swap_MeV": "1420.36807113404",
-   "S_ip_exact_MeV": "1428.41187702493",
-   "ip_minus_swap_MeV": "8.043805891",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1460.89806984",
+   "S_ip_exact_MeV": "1424.71245551853",
+   "ip_minus_swap_MeV": "4.344384384",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1486.41055499",
    "swap_search_optimal": false
   },
   {
@@ -154,10 +157,10 @@
    "N": 88,
    "S_prod_MeV": "1516.82995561407",
    "S_swap_MeV": "1537.04123319743",
-   "S_ip_exact_MeV": "1552.41562572726",
-   "ip_minus_swap_MeV": "15.37439253",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1584.86061752",
+   "S_ip_exact_MeV": "1530.74017890138",
+   "ip_minus_swap_MeV": "-6.301054296",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1598.37069070",
    "swap_search_optimal": false
   },
   {
@@ -167,8 +170,8 @@
    "S_swap_MeV": "1662.65286333222",
    "S_ip_exact_MeV": "1683.83760471405",
    "ip_minus_swap_MeV": "21.18474138",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1718.63024864",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1732.48715440",
    "swap_search_optimal": false
   },
   {
@@ -176,10 +179,10 @@
    "N": 99,
    "S_prod_MeV": "1775.87316514365",
    "S_swap_MeV": "1789.53434982771",
-   "S_ip_exact_MeV": "1788.90216903981",
-   "ip_minus_swap_MeV": "-0.6321807879",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1847.54174807",
+   "S_ip_exact_MeV": "1788.08610154326",
+   "ip_minus_swap_MeV": "-1.448248284",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1864.95975475",
    "swap_search_optimal": false
   },
   {
@@ -187,10 +190,10 @@
    "N": 105,
    "S_prod_MeV": "1888.14893096475",
    "S_swap_MeV": "1890.07950309408",
-   "S_ip_exact_MeV": "1898.42267957639",
-   "ip_minus_swap_MeV": "8.343176482",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "1957.75241682",
+   "S_ip_exact_MeV": "1891.51042453606",
+   "ip_minus_swap_MeV": "1.430921442",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "1981.53571005",
    "swap_search_optimal": false
   },
   {
@@ -198,10 +201,10 @@
    "N": 112,
    "S_prod_MeV": "1975.31767398934",
    "S_swap_MeV": "1982.66505085179",
-   "S_ip_exact_MeV": "1996.04837408093",
-   "ip_minus_swap_MeV": "13.38332323",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2061.23372768",
+   "S_ip_exact_MeV": "1997.63282710320",
+   "ip_minus_swap_MeV": "14.96777625",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2069.35039217",
    "swap_search_optimal": false
   },
   {
@@ -209,10 +212,10 @@
    "N": 119,
    "S_prod_MeV": "2078.50420911690",
    "S_swap_MeV": "2093.26587242926",
-   "S_ip_exact_MeV": "2097.35756156709",
-   "ip_minus_swap_MeV": "4.091689138",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2160.88184375",
+   "S_ip_exact_MeV": "2097.47552268608",
+   "ip_minus_swap_MeV": "4.209650257",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2165.29605676",
    "swap_search_optimal": false
   },
   {
@@ -220,10 +223,10 @@
    "N": 126,
    "S_prod_MeV": "2163.52403556695",
    "S_swap_MeV": "2189.54774530747",
-   "S_ip_exact_MeV": "2200.71291526910",
-   "ip_minus_swap_MeV": "11.16516996",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2269.10521289",
+   "S_ip_exact_MeV": "2197.57347030954",
+   "ip_minus_swap_MeV": "8.025725002",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2280.78303610",
    "swap_search_optimal": false
   },
   {
@@ -233,8 +236,8 @@
    "S_swap_MeV": "2302.72915282457",
    "S_ip_exact_MeV": "2318.25831050675",
    "ip_minus_swap_MeV": "15.52915768",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2394.71852418",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2397.98433465",
    "swap_search_optimal": false
   },
   {
@@ -242,10 +245,10 @@
    "N": 140,
    "S_prod_MeV": "2390.92998215765",
    "S_swap_MeV": "2412.19232758817",
-   "S_ip_exact_MeV": "2421.31861246913",
-   "ip_minus_swap_MeV": "9.126284881",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2513.95176493",
+   "S_ip_exact_MeV": "2422.98354656810",
+   "ip_minus_swap_MeV": "10.79121898",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2519.30793431",
    "swap_search_optimal": false
   },
   {
@@ -255,8 +258,8 @@
    "S_swap_MeV": "2538.66918609219",
    "S_ip_exact_MeV": "2543.15589010641",
    "ip_minus_swap_MeV": "4.486704014",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2641.60790742",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2653.33419336",
    "swap_search_optimal": false
   },
   {
@@ -264,10 +267,10 @@
    "N": 151,
    "S_prod_MeV": "2640.93323630987",
    "S_swap_MeV": "2655.83459501465",
-   "S_ip_exact_MeV": "2649.17501421765",
-   "ip_minus_swap_MeV": "-6.659580797",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2769.41718142",
+   "S_ip_exact_MeV": "2640.96007315704",
+   "ip_minus_swap_MeV": "-14.87452186",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2772.24998184",
    "swap_search_optimal": false
   },
   {
@@ -275,10 +278,10 @@
    "N": 157,
    "S_prod_MeV": "2752.47868642041",
    "S_swap_MeV": "2760.57017937083",
-   "S_ip_exact_MeV": "2762.48740159834",
-   "ip_minus_swap_MeV": "1.917222228",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2885.15012329",
+   "S_ip_exact_MeV": "2764.05549462584",
+   "ip_minus_swap_MeV": "3.485315255",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2890.95367251",
    "swap_search_optimal": false
   },
   {
@@ -286,10 +289,10 @@
    "N": 163,
    "S_prod_MeV": "2864.12401114022",
    "S_swap_MeV": "2865.42869365190",
-   "S_ip_exact_MeV": "2861.75942449860",
-   "ip_minus_swap_MeV": "-3.669269153",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "2984.81332299",
+   "S_ip_exact_MeV": "2861.85352491844",
+   "ip_minus_swap_MeV": "-3.575168733",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "2985.69040152",
    "swap_search_optimal": false
   },
   {
@@ -297,10 +300,10 @@
    "N": 170,
    "S_prod_MeV": "2950.22555433921",
    "S_swap_MeV": "2961.18498778196",
-   "S_ip_exact_MeV": "2963.44907093052",
-   "ip_minus_swap_MeV": "2.264083149",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "3095.76494956",
+   "S_ip_exact_MeV": "2969.62927697801",
+   "ip_minus_swap_MeV": "8.444289196",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "3100.19848089",
    "swap_search_optimal": false
   },
   {
@@ -308,15 +311,20 @@
    "N": 176,
    "S_prod_MeV": "3089.11116593379",
    "S_swap_MeV": "3099.10569217686",
-   "S_ip_exact_MeV": "3091.54586975261",
-   "ip_minus_swap_MeV": "-7.559822424",
-   "highs_status": "Time limit reached",
-   "highs_dual_bound_total_float": "3235.85051270",
+   "S_ip_exact_MeV": "3092.04446093409",
+   "ip_minus_swap_MeV": "-7.061231243",
+   "highs_status": "Solution limit reached",
+   "highs_dual_bound_total_float": "3236.92745776",
    "swap_search_optimal": false
   }
  ],
- "wall_seconds": 5705,
+ "wall_seconds": 5835,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "q0AnchorReason": "stamped by hand to match exact_maximum_ip.py, which evaluates at mtc.q_at (proton) and stamps proton in source; a full re-run is a multi-hour integer-program sweep"
+ "engine": "python",
+ "computedAt": "2026-12-26T23:41:09.412398+00:00",
+ "scriptFile": "exact_maximum_ip.py",
+ "scriptHash": "2a294a2c04f4",
+ "commitSha": "6afe21a8e122ed3e779a12de84385a1bdea9533e",
+ "q0AnchorReason": "evaluates at mtc.q_at, the proton default"
 }
