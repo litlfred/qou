@@ -1276,9 +1276,34 @@
    "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): over a commutative domain, not a field; the two-strand weights are separated by cancelling nonzero differences. The subject is the commutant of U_q(gl_2) and U_q(gl_3) among all linear endomorphisms. The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
   },
   "QOU/StandardModel/HeckeH3Model.lean": {
-   "gratuitous_post_tau_fibre": 4,
+   "gratuitous_post_tau_fibre": 12,
    "pr": "qou-aq30 second half",
-   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about spans: the Lie closure of the photon directions is a submodule of H_3(q). The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity."
+   "reason": "Hand-reviewed 2026-12-23 (binders, module docstring and statements): already over [CommRing R]. The statement is about spans: the Lie closure of the photon directions is a submodule of H_3(q). The Module, LinearMap and tensor tokens are the objects of the statement, not a wrapper around a ring identity. 2026-12-27: 8 more tokens of the same kind (the span, its bracket and the regular model)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringContact.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-27 (binders, module docstring and statements): orders of vanishing at a place of a function field; the object is the function field of Bring's curve with its places and divisors, over an algebraically closed field k; the steps about the roots alone are already over a commutative ring.",
+   "pr": "qou-aq30, DR-2904"
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOsculatingDivisor.lean": {
+   "gratuitous_post_tau_fibre": 2,
+   "reason": "Hand-reviewed 2026-12-27 (binders, module docstring and statements): the object is the function field of Bring's curve with its places and divisors, over an algebraically closed field k; the steps about the roots alone are already over a commutative ring.",
+   "pr": "qou-aq30, DR-2904"
+  },
+  "QOU/QuantumGroup/PodlesStrongGrading.lean": {
+   "gratuitous_post_tau_fibre": 16,
+   "reason": "Hand-reviewed 2026-12-27 (binders, module docstring and statements): already over [CommRing R]. The statement is about submodules: the weight spans of O_q(SU(2)) and the span that is the Podles sphere.",
+   "pr": "qou-aq30, DR-2904"
+  },
+  "QOU/StandardModel/StrandSumQuantisation.lean": {
+   "gratuitous_post_tau_fibre": 30,
+   "reason": "Hand-reviewed 2026-12-27 (binders, module docstring and statements): already over [CommRing R]. The statement is about the linear operators that add a strand to a word and remove one.",
+   "pr": "qou-aq30, DR-2904"
+  },
+  "folio/quantum-observable-universe/quantum-observable-universes/maps-between-strands-basis.md": {
+   "field_on_ring_algebra": 2,
+   "reason": "Hand-reviewed 2026-12-27 (binders, module docstring and statements): the four statements are over a commutative ring. 'Field' occurs in a remark that explains the condition when R is a field, and in the credit to Bichon.",
+   "pr": "qou-aq30, DR-2904"
   },
   "QOU/StandardModel/N18MixedCableRecouplingDefect.lean": {
    "chiral_q_on_bar_even": 1,
