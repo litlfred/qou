@@ -1,11 +1,11 @@
 ---
 # qou-dg10
 title: 'Cited result in Lean: Dimofte and Garoufalidis 1202.6268, Remark 1.10 (the n-loop invariants lie in tau^(3-3n) Q[z, z prime, z double prime])'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-27T18:30:00Z
-updated_at: 2026-12-27T18:30:00Z
+updated_at: 2026-12-27T20:40:00Z
 ---
 
 Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1202.6268v2#remark:1.10`, cited in `one-loop-prefactor-provenance-context.md` and `vol41-perturbative-tower-no-transcendence.md`, rung not-extracted.
@@ -19,3 +19,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1202.6268
 2026-12-27: the same branch links the proof of Garoufalidis and Yoon, Theorem 1.1 (`Word.exists_hasInvTorsion_solution`, standard triangulation) to its source as partial. Missing there: the theorem of Kalelkar, Schleimer and Segerman (arXiv 2405.03539).
 
 2026-12-27: owner card tap 19:32:51Z, "Open it, merge when checks pass" (DR-3399). PR 20975 opened, head bbe7624d07, handed to the merge steward. Close on merge.
+
+2026-12-27: done. PR 20975 (head bbe7624d07, DR-3399) merged to main at 20:16Z as 9c853e6c8e; the tagged theorem for Dimofte and Garoufalidis, Remark 1.10, is on main.
