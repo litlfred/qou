@@ -128,6 +128,7 @@ import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
@@ -1528,6 +1529,7 @@ import MathlibExt.MagnusChenAndAssociatorConjugation
 import MathlibExt.ManifoldLocalHomology
 import MathlibExt.ManifoldRestrictScalars
 import MathlibExt.MapGenusNonneg
+import MathlibExt.MatrixUnitsDivide
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
@@ -2373,7 +2375,6 @@ import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
 import QOU.BraidsAndKnots.ew_interface_knot
-import QOU.BraidsAndKnots.geom_universality
 import QOU.BraidsAndKnots.joint_tower_sdp_confinement
 import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
@@ -3472,6 +3473,9 @@ import QOU.EightfoldWay.DecupletEqualSpacing
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.EightfoldWay.DualityIntertwinerIsHermitianForm
 import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
+import QOU.EightfoldWay.FanoSignedLifts
+import QOU.EightfoldWay.FanoOctonionLift
+import QOU.EightfoldWay.OctahedralQuartics
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
@@ -3746,6 +3750,8 @@ import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.SurrealBudgetGrade
 import QOU.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
+import QOU.InformationTheory.ToffoliExtraStrands
+import QOU.InformationTheory.ToffoliFlipAndPart
 import QOU.InformationTheory.TuringSuspension
 import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
@@ -8211,6 +8217,7 @@ import QOU.Core.PolygonMoves.Check
 import QOU.Core.PolygonMoves.Sound
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
+import QOU.Core.MomentTransformUnique
 import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
@@ -9367,6 +9374,8 @@ import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCy
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicDilogIFourIsZeta4Faithful
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicFaddeevPhiIsZeta4Faithful
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
+import QOU.Transcendental.MassTheory.DepthTwoIdentification
+import QOU.Transcendental.MassTheory.DepthTwoRegulator
 import QOU.Transcendental.MassTheory.DilogNaStokesOrdering
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.EpsBCSummable
@@ -13707,6 +13716,7 @@ import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
+import QOU.Transcendental.QCalculus.CLiTwoClosedDisc
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.DifferentiableCanonicalProduct
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.DifferentiableCanonicalProductOfSummableInvPow
@@ -15587,6 +15597,7 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import QOU.Transcendental.MassTheory.TendstoBlochD
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients

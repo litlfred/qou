@@ -728,7 +728,6 @@ export default chapter({
         "commutative-crossing-energy-table2-data",
         "weight-identification-consequences",
         "e-minus-one",
-        "geom-universality",
         "q-zero-stokes-region-identification",
         "tetrahedron-edge-q-weyl-bridge",
         "tetrahedron-edge-q-weyl-bridge-proof",
