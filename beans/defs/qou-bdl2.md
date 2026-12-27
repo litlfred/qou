@@ -18,3 +18,5 @@ What main has: `UGB.GrobnerShirshov.Diamond.diamond_lemma`, for a total admissib
 - [ ] Lean theorem in the source's form over any commutative ring, axioms clean.
 - [ ] Library entry and tag; audit says proved.
 - [ ] Owner card, PR.
+
+2026-12-27T20:20Z: proved on local branch `claude/cited-results-diamond-lemma` (commit 7301534773), `BergmanDiamond.diamond_lemma` and `irreducibleBasis`; axioms propext, Classical.choice, Quot.sound; audit: `bergman1978#theorem:1.2` proved. Same branch links 24 references to their library entries. Patch in project files `cited-results/diamond-lemma/`. Next: owner card.
