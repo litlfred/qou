@@ -3063,15 +3063,10 @@ import QOU.Core.RelativeReebDatum
 import QOU.Core.RiemannXiAlgebra
 import QOU.Core.RileyBianchiIndexTwelve
 import QOU.Core.RileyFigureEightCover
+import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.Core.RileyGluingPresentation
 import QOU.Core.RileyIdealTriangulations
 import QOU.Core.RileyKnotGroups
-import QOU.Core.RileyGluingPresentation
-import QOU.Core.RileyBianchiIndexTwelve
-import QOU.Core.RileyParabolicRepresentation
-import QOU.Core.RileyFigureEightCover
-import QOU.Core.RileyMappingTorusLetterGluing
-import QOU.Core.RileyFigureEightCoverEnd
 import QOU.Core.RileyPairAlgebra
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.RileyPoincareWords
@@ -8886,6 +8881,9 @@ import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterCoverVolume
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterGroups
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolume
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate
@@ -13552,30 +13550,6 @@ import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
 
-import QOU.StandardModel.DownSectorLRRunningAndGJBridge
-import QOU.StandardModel.F11BraidedRMatrixLegSwapBridge
-import QOU.StandardModel.N28LinearizedGravitonDispersionAndCtBridge
-import QOU.MassTheory.MuonQedEwAndFigureEightFramingBridge
-import QOU.StandardModel.N5KoideS3CirculantAndRadiativeStabilityBridge
-import QOU.MassTheory.QTowerSDualityAndSaddleAmplitude
-import QOU.Core.N18N32KmsModularPositivityBridge
-import QOU.StandardModel.DownSectorOptionAThresholdAndCkmTextureBridge
-import QOU.StandardModel.F6OptionASeesawAndYukawaUnificationBridge
-import QOU.StandardModel.N70BringTowerCeilingAndMajoranaParityBridge
-import QOU.StandardModel.N28PalatiniPpnAndCentralSolderingBridge
-import QOU.Nuclear.N47N44NuclearEosCausalityAndSkinBridge
-import QOU.StandardModel.N12ElectroweakTorusLinkAndMwBridge
-import QOU.StandardModel.F9CkmUnitarityTriangleAndFcncBridge
-import QOU.Nuclear.N47LightClusterA5A8BbnBottleneckBridge
-import QOU.StandardModel.F10OctantLeptogenesisSymmetryBridge
-import QOU.BraidsAndKnots.N26BorromeanMilnorTrialityBridge
-import QOU.StandardModel.OptionASevenObservableUnifiedClosureBridge
-import QOU.StandardModel.F1F5RibbonElectroweakUnificationBridge
-import QOU.StandardModel.F9RareFcncGoldenModesAndGrossmanNirBridge
-import QOU.StandardModel.F3F6NeutrinoMassScaleTriadBridge
-import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
-import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
-import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
 import QOU.MassTheory.ChargedLeptonTriadKoideAndTauBridge
 import QOU.MassTheory.LeptonEquipartitionIndependence
 import QOU.MassTheory.Backing.KoideHecke
