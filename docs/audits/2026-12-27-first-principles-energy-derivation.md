@@ -1235,6 +1235,16 @@ So the premise for 3/8 needs isospin to cross with colour **if both kinds of pai
 
 **Consequence.** If isospin crosses with colour, neither the strand-order sum nor the exchange of quarks in §5.17 can be what binds the deuteron and not two neutrons, since both favour two neutrons. The ruled bond e = q - σ is not affected: it acts on isospin alone, and its preference for isospin 0 does not use this choice.
 
+### 5.48 Nuclear isospin as its own label
+
+*Owner, 16:36 UTC: nuclear isospin and the weak isospin on the five strands "should be different in model".* This replaces the identification used in §5.47.
+
+**Drafted definition (not in the paper, waits for the owner).** F is a second copy of the two-state module, distinct from the weak doublet V. A quark strand carries colour and F. Up and down are the weights I₃ = ±1/2 of F for quarks of both handednesses, with charge Q = I₃ + B/2. On a left-handed quark a map from V to F keeps the weight; a right-handed quark has no weak isospin and keeps I₃. The map is not assumed to respect crossings.
+
+- **The direction of F against colour is open again,** and sin²θ = 3/8 says nothing about it. The definition does not fix it: a right-handed quark puts no condition on it, and parity reverses colour and F together. By hand: the map from V to F respects the crossing exactly when both cross in the same direction, since the crossing and its inverse have different eigenvalues for q² ≠ 1.
+- **Both directions are carried.** The strand-order sum of §5.45 stays possible as a source of the pull if spin crosses with colour.
+- **One caution.** `labelled-mass-trace` reads the same braid word in colour and in the isospin label, in the same direction. Today's hadron masses therefore use "isospin with colour". The proton word is conjugate to its mirror image and does not notice. Other words may, and that has not been computed.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
