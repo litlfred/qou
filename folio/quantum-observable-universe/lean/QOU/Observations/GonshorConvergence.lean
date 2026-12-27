@@ -7,7 +7,7 @@
   ═══ WHAT THIS IS FOR ═══
 
   `DiophantineBirthdayTrajectory.lean` established that a trajectory criterion for
-  `conj:diophantine-birthday` is **not obstructed** (unlike birthday-of-the-number) and
+  the retired birthday-trajectory conjecture is **not obstructed** (unlike birthday-of-the-number) and
   that one direction is already a Mathlib theorem, then recorded the remaining gap:
 
   > nothing here proves that `gonshor`'s length-`n` prefix value *is* the dyadic
@@ -250,7 +250,7 @@ theorem expandState_gap (α : ℝ) (n : ℕ) (hb : Bracketed (expandState α n))
 /-- **The bridge, in one statement.**  For *any* real `α`, once its expansion has bracketed,
 `k` further signs approximate `α` to within `gap / 2ᵏ`.
 
-This is what `conj:diophantine-birthday`'s "birthday **trajectory**" needs on the surreal
+This is what the retired birthday-trajectory conjecture's "birthday **trajectory**" needs on the surreal
 side: prefix length controls approximation quality, the denominator is exponential in the
 prefix length, and the target is a genuine given real rather than the expansion's own
 bracket. -/

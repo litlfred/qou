@@ -1571,6 +1571,7 @@ import MathlibExt.SubgroupsS5
 import MathlibExt.SubspaceExcision
 import MathlibExt.SurrealNumbers.Cut
 import MathlibExt.SurrealNumbers.Dyadic
+import MathlibExt.SurrealNumbers.DyadicBirthday
 import MathlibExt.SurrealNumbers.Field
 import MathlibExt.SurrealNumbers.Omega
 import MathlibExt.SurrealNumbers.SignExpansion
@@ -4687,7 +4688,6 @@ import QOU.Observations.CoulombSturmian
 import QOU.Observations.CoulombSturmianMatrix
 import QOU.Observations.CrossingChainTangentNumbers
 import QOU.Observations.CrossingEnergyBarSplit
-import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
 import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.DividedPowerExpLog
@@ -5805,6 +5805,8 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic.LogKashaevProdA
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNLog
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderSecond
+import QOU.Transcendental.BraidKnotOctonion.KashaevLogRemainderLimit
 import QOU.Transcendental.BraidKnotOctonion.KashaevOneOverNWide
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
@@ -8861,6 +8863,10 @@ import QOU.Transcendental.MathlibExt.AmenableCollapse.CommGroupMean
 import QOU.Transcendental.MathlibExt.AnalyticIntegral
 import QOU.Transcendental.MathlibExt.AnnulusHomotopy
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
+import QOU.Transcendental.MathlibExt.TranslateLossInterval
+import QOU.Transcendental.MathlibExt.TranslateLossFibre
+import QOU.Transcendental.MathlibExt.TranslateLossLayers
+import QOU.Transcendental.MathlibExt.TranslateLossBall
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.ArgumentPrinciple
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.CircleIntegrableSumSimplePoles
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple.CircleIntegralLogDerivEqZeroOfAnalyticOnNhd
@@ -11219,7 +11225,6 @@ import QOU.Transcendental.Observations.CoulombSpectrum.AtomNonneg
 import QOU.Transcendental.Observations.CoulombSpectrum.HasSumLevel
 import QOU.Transcendental.Observations.CrossingDiscriminantThetaFree
 import QOU.Transcendental.Observations.DeBroglieBoostedReebPhase
-import QOU.Transcendental.Observations.DiophantineBirthdayReal
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DipoleStates
 import QOU.Transcendental.Observations.DipoleStates.DipL2Norm
