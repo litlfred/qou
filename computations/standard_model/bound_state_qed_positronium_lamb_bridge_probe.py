@@ -241,9 +241,12 @@ def main() -> None:
     lnk0_2P = arb("-0.030016708630213")
     E_1L_H = (alpha ** 5) * m_e_MeV / (arb(8) * pi) * (
         (arb(4) / arb(3)) * ((m_r_H / m_e_MeV) ** 3) * (
-            (m_e_MeV / (m_r_H * (alpha ** 2))).log() - lnk0_2S + lnk0_2P + arb(11) / arb(24) - arb(1) / arb(5)
+            (m_e_MeV / (m_r_H * (alpha ** 2))).log() - lnk0_2S + lnk0_2P + arb(5) / arb(6) - arb(1) / arb(5)
         )
-        + (arb(1) / arb(2) + arb(1) / arb(6)) * ((m_r_H / m_e_MeV) ** 2)
+        # Only the 2P1/2 magnetic-moment term -1/[2 kappa (2l+1)] = -1/6 of A40 carries (m_r/m_e)^2;
+        # the 2S term 10/9 = (4/3)(5/6) is (m_r/m_e)^3 like the rest of F (CODATA 2010, Sec. IV.A.1.d).
+        # It was written (4/3)(11/24) + 1/2 with the 1/2 under (m_r/m_e)^2: +27.66 kHz.
+        + (arb(1) / arb(6)) * ((m_r_H / m_e_MeV) ** 2)
     ) * MeV_to_MHz
     E_BBF_H = (alpha ** 6) * m_e_MeV / arb(8) * ((m_r_H / m_e_MeV) ** 3) * (arb(427) / arb(96) - arb(2) * ln2) * MeV_to_MHz
     E_a7_H = -(arb(3) / arb(4)) * (alpha ** 7) * m_e_MeV / (arb(8) * pi) * (((arb(1) / (alpha ** 2)).log()) ** 2) * MeV_to_MHz
