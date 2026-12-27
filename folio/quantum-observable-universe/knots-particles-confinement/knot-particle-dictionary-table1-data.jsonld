@@ -12,7 +12,7 @@
   ],
   "label": "tbl:knot-particle-dictionary-table1-data",
   "kind": "table",
-  "title": "Knot–particle dictionary: leptons, strong/gluonic operators, braid presentations, genera, and crossing counts",
+  "title": "Knot–particle dictionary: leptons, strong operators, braid presentations, genera, and crossing counts",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
   ],
@@ -20,7 +20,6 @@
     "extracted-table"
   ],
   "defines": [
-    "gluon-octet",
     "borromean-step",
     "coxeter-step"
   ],
