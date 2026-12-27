@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:reeb-turing-completeness-classical</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-reeb-turing-completeness-classical",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reeb-turing-completeness-classical",
+  "kind": "proof",
+  "title": "Proof that Reeb flows are Turing complete",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
+  ],
+  "cites": [
+    "references/bennett1973"
+  ],
+  "text": "reeb-turing-completeness-classical-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-reeb-turing-completeness-classical/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:reeb-turing-completeness-classical</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-reeb-turing-completeness-classical</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:reeb-turing-completeness-classical">en/quantum-observable-universe/#prf:reeb-turing-completeness-classical</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that Reeb flows are Turing complete.</strong> Items 1 and 2 are linear algebra at each point, together with a partition of unity. Item 3 turns a machine into a map between rectangles of equal area in the plane, the map into a list of Hamiltonian flows, and the list into one contact form on the sphere. Item 4 applies item 3 to a universal machine.</p>
+<p><strong>1. A Beltrami field gives a contact form.</strong> By definition of the curl, <code class="language-math math-inline">d\alpha = f\, \iota_X \mu</code>. Since <code class="language-math math-inline">\mu</code> is alternating, <code class="language-math math-inline">\iota_X d\alpha = 0</code>, and <code class="language-math math-inline">\alpha(X) = g(X, X) > 0</code>. In a basis that starts with <code class="language-math math-inline">X</code>, only the terms with <code class="language-math math-inline">X</code> in the slot of <code class="language-math math-inline">\alpha</code> survive in <code class="language-math math-inline">\alpha \wedge d\alpha</code>, so <code class="language-math math-inline">\alpha \wedge d\alpha = f\, g(X, X)\, \mu</code>. This has no zeros, so <code class="language-math math-inline">\alpha</code> is a contact form. The field <code class="language-math math-inline">X / g(X, X)</code> satisfies the two equations <code class="language-math math-inline">\alpha(R) = 1</code> and <code class="language-math math-inline">\iota_R d\alpha = 0</code>, which determine the Reeb field.</p>
+<p><strong>2. A Reeb field is a Beltrami field.</strong> First look for the metric near one point. In a chart with coordinates <code class="language-math math-inline">c_1, c_2, c_3</code>, put <code class="language-math math-inline">\beta_i = dc_i - dc_i(R)\, \alpha</code>. These forms vanish on <code class="language-math math-inline">R</code>, so</p>
+<pre><code class="language-math math-display">g_0 = \alpha \otimes \alpha + \sum_i \beta_i \otimes \beta_i</code></pre>
+<p>satisfies <code class="language-math math-inline">g_0(R, \cdot) = \alpha</code>. It is positive definite: if <code class="language-math math-inline">g_0(v, v) = 0</code>, then <code class="language-math math-inline">\alpha(v) = 0</code>, hence <code class="language-math math-inline">dc_i(v) = \beta_i(v) = 0</code> for all <code class="language-math math-inline">i</code>, and <code class="language-math math-inline">v = 0</code>. It is smooth because <code class="language-math math-inline">R</code> is, and <code class="language-math math-inline">R</code> is smooth because it is computed from the coefficients of <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">d\alpha</code> by algebra. The conditions "<code class="language-math math-inline">g</code> is positive definite" and "<code class="language-math math-inline">g(R, \cdot) = \alpha</code>" are both kept by convex combinations, so a smooth partition of unity glues the local metrics to a metric <code class="language-math math-inline">g</code> on <code class="language-math math-inline">M</code>.</p>
+<p>For the curl, contract <code class="language-math math-inline">\mu = \alpha \wedge d\alpha</code> with <code class="language-math math-inline">R</code>. Since <code class="language-math math-inline">\alpha(R) = 1</code> and <code class="language-math math-inline">\iota_R d\alpha = 0</code>, the result is <code class="language-math math-inline">d\alpha</code>. So <code class="language-math math-inline">d(g(R, \cdot)) = d\alpha = \iota_R\, \mu</code>, which says <code class="language-math math-inline">\operatorname{curl} R = R</code>.</p>
+<p><strong>3. A reversible machine.</strong> The return map of a flow is injective, and a step of a Turing machine is not: it forgets the symbol it overwrites and the state it leaves. The remedy is Bennett's: keep a history <span class="cite" data-keys="bennett1973">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bennett1973/">Bennett 1973</a>]</span>. Here the history has to be on the same tape, and each step may look only at cells next to the head. So give every cell three entries: a symbol of <code class="language-math math-inline">T</code>, a place for a history record, and a mark. One step of <code class="language-math math-inline">T</code> becomes a short walk. The machine rewrites the symbol under the head and marks the cell, walks left to the end of the history, writes there the old state, the old symbol and the last move, walks back to the mark, removes it, and moves the head. The history grows by one cell to the left with each step of <code class="language-math math-inline">T</code>, and the head moves by at most one cell, so the end of the history is never to the right of the head and the walk always finds it. The new machine halts exactly when <code class="language-math math-inline">T</code> does. It is reversible in a local sense: two different rules lead to configurations that differ in the control symbol or in one of the four cells around the head.</p>
+<p><strong>4. The machine as a map of rectangles.</strong> Number the control symbols and the tape symbols, let <code class="language-math math-inline">m</code> be larger than the number <code class="language-math math-inline">d(s)</code> of every tape symbol <code class="language-math math-inline">s</code>, and place a configuration with control symbol <code class="language-math math-inline">c</code> and tape <code class="language-math math-inline">(T_i)_{i \in \mathbb{Z}}</code>, seen from the head, at the point</p>
+<pre><code class="language-math math-display">\Big( 3c + \sum_{i \ge 0} \frac{2\, d(T_i)}{(2m)^{i+1}},\ \sum_{i \ge 0} \frac{2\, d(T_{-1-i})}{(2m)^{i+1}} \Big).</code></pre>
+<p>The digits <code class="language-math math-inline">2 d(s)</code> are even, so there are gaps between the numbers with different first digits, and the digits can be read off from the number. The configurations to which a given rule applies have given <code class="language-math math-inline">c</code>, <code class="language-math math-inline">T_{-1}</code> and <code class="language-math math-inline">T_0</code>, so they lie in one rectangle. On this rectangle the rule is an affine map: a move of the head by one cell divides one coordinate by <code class="language-math math-inline">2m</code> and multiplies the other by <code class="language-math math-inline">2m</code>, up to translations, and rewriting a cell is a translation. So each rule carries one rectangle to another of the same area. The rectangles of the different rules are disjoint, because the rules read different symbols. Their images are disjoint too, and this is the local reversibility of step 3.</p>
+<p><strong>5. The map as a composition of Hamiltonian flows.</strong> Two finite families of disjoint rectangles with equal areas are carried to each other, affinely on each rectangle, by a composition of time-one flows of smooth functions with compact support. Near a rectangle a linear Hamiltonian gives a translation, and the Hamiltonian <code class="language-math math-inline">a (x - x_0)(y - y_0)</code> gives a squeezing that keeps the area. Multiplied by a cutoff function that is <code class="language-math math-inline">1</code> along the motion of the rectangle and <code class="language-math math-inline">0</code> near the others, it moves this rectangle and leaves the others at rest. The rectangle with the largest left end can leave the family to the right without meeting another one. So all rectangles are parked far away one by one, squeezed there to the wanted shape, and brought to their new places in the opposite order. Let <code class="language-math math-inline">h_1, \dots, h_n</code> be the resulting functions.</p>
+<p><strong>6. The flows as one Reeb flow.</strong> Off the circle where the second coordinate is zero, write the points of <code class="language-math math-inline">S^3</code> as <code class="language-math math-inline">(Z e, s e)</code> with <code class="language-math math-inline">e = e^{i\theta}</code>, <code class="language-math math-inline">s = \sqrt{1 - |Z|^2}</code> and <code class="language-math math-inline">|Z| &#x3C; 1</code>. For a small smooth function <code class="language-math math-inline">\kappa(e, Z)</code> that vanishes for <code class="language-math math-inline">|Z| \ge \frac12</code>, consider the form</p>
+<pre><code class="language-math math-display">\alpha = \operatorname{Im}(\bar Z\, dZ) + (1 + \kappa)\, d\theta.</code></pre>
+<p>For <code class="language-math math-inline">\kappa = 0</code> it is the standard contact form, so <code class="language-math math-inline">\alpha</code> extends to a smooth form on the whole sphere. Write <code class="language-math math-inline">Z = x + i y</code>. From</p>
+<pre><code class="language-math math-display">d\alpha = 2\, dx \wedge dy + d\kappa \wedge d\theta</code></pre>
+<p>one reads off that <code class="language-math math-inline">V = \partial_\theta + \tfrac12 \kappa_y\, \partial_x - \tfrac12 \kappa_x\, \partial_y</code> satisfies <code class="language-math math-inline">\iota_V d\alpha = 0</code>. If <code class="language-math math-inline">\kappa</code> and its first derivatives are small, then <code class="language-math math-inline">\alpha(V) > 0</code>, so <code class="language-math math-inline">\alpha</code> is a contact form with Reeb field <code class="language-math math-inline">V / \alpha(V)</code>. Along an orbit <code class="language-math math-inline">\theta</code> increases, and in terms of <code class="language-math math-inline">\theta</code> the point <code class="language-math math-inline">Z</code> moves by the Hamiltonian flow of <code class="language-math math-inline">\kappa(e^{i\theta}, \cdot)/2</code>. The disc <code class="language-math math-inline">D</code> is <code class="language-math math-inline">\theta = 0</code>, and the first return to it is one turn of <code class="language-math math-inline">\theta</code>.</p>
+<p>Now choose smooth functions <code class="language-math math-inline">b_1, \dots, b_n</code> of <code class="language-math math-inline">\theta</code> with integral <code class="language-math math-inline">1</code> over one turn whose supports are disjoint and follow each other, and put</p>
+<pre><code class="language-math math-display">\kappa(e^{i\theta}, Z) = \frac{2}{N^2} \sum_j b_j(\theta)\, h_j(N Z).</code></pre>
+<p>In the coordinate <code class="language-math math-inline">w = N Z</code> the motion is <code class="language-math math-inline">dw/d\theta = \sum_j b_j(\theta)\, X_{h_j}(w)</code>, where <code class="language-math math-inline">X_h</code> is the Hamiltonian field of <code class="language-math math-inline">h</code>. During the support of <code class="language-math math-inline">b_j</code> the point <code class="language-math math-inline">w</code> runs once through the time-one flow of <code class="language-math math-inline">h_j</code>. So the first return map to <code class="language-math math-inline">D</code> is, in the coordinate <code class="language-math math-inline">w</code>, the composition of step 5, which is one step of the machine on the points of its configurations. The scale <code class="language-math math-inline">N</code> enters <code class="language-math math-inline">\kappa</code> and its first derivatives through <code class="language-math math-inline">N^{-2}</code> and <code class="language-math math-inline">N^{-1}</code>, so for large <code class="language-math math-inline">N</code> the function <code class="language-math math-inline">\kappa</code> is as small as needed.</p>
+<p>Let <code class="language-math math-inline">O</code> be the complement in the plane of the closed rectangles of the rules. It is open, because there are finitely many rules, and the point of a configuration is in <code class="language-math math-inline">O</code> exactly when no rule applies, that is, when the machine has halted. Let <code class="language-math math-inline">U</code> be the open set of the points of <code class="language-math math-inline">\mathbb{C}^2</code> with <code class="language-math math-inline">|\theta| &#x3C; \pi/3</code> and <code class="language-math math-inline">N Z \in O</code>, where <code class="language-math math-inline">e^{i\theta}</code> is the direction of the second coordinate and <code class="language-math math-inline">Z</code> is the first coordinate times <code class="language-math math-inline">e^{-i\theta}</code>. All functions <code class="language-math math-inline">b_j</code> vanish for <code class="language-math math-inline">|\theta| \le \pi/3</code>, so an orbit does not change <code class="language-math math-inline">Z</code> there, and it is in <code class="language-math math-inline">U</code> only if it passes <code class="language-math math-inline">D</code> at a point of <code class="language-math math-inline">O</code>. So the orbit of a configuration enters <code class="language-math math-inline">U</code> exactly when the machine reaches a halted configuration.</p>
+<p><strong>7. Undecidability.</strong> Take for <code class="language-math math-inline">T</code> a universal machine: a finite machine with words <code class="language-math math-inline">w_0, w_1, \dots</code>, computable from <code class="language-math math-inline">n</code>, such that <code class="language-math math-inline">T</code> halts on <code class="language-math math-inline">w_n</code> exactly when the <code class="language-math math-inline">n</code>-th program halts on input <code class="language-math math-inline">0</code>. The tape of an input word is constant from some cell on to both sides, so the two series of step 4 are eventually geometric, and the coordinates of the starting point <code class="language-math math-inline">p_n</code> in <code class="language-math math-inline">D</code> are fractions whose numerators and denominators are computed from <code class="language-math math-inline">w_n</code>. If an algorithm decided from <code class="language-math math-inline">n</code> whether the orbit of <code class="language-math math-inline">p_n</code> enters <code class="language-math math-inline">U</code>, it would solve the halting problem. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/reeb-turing-completeness-classical-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/reeb-turing-completeness-classical-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:reeb-turing-completeness-classical</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that Reeb flows are Turing complete</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical</dd>
+<dt>cites</dt><dd>references/bennett1973</dd>
+<dt>text</dt><dd>reeb-turing-completeness-classical-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
