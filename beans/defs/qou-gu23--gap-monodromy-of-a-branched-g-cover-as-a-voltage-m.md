@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-23T10:00:00Z
+updated_at: 2026-12-27T02:42:37Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -105,3 +105,13 @@ PRs 18264 (rebuild above) merged. New, sorry-free, standard axioms:
 - QOU/Transcendental/BringsSurface/BranchVoltage.lean: exists_branch_voltage (the small loop round a branch value lies in the regular locus and has voltage a generator g of Stab p).
 - QuotientChart.exists_quotient_chart also returns the slice property.
 Still open: gluing into the voltage lift of a triangulation of M/G, and Riemann-Hurwitz; both wait on the Radó interface (not on main). Keep open.
+
+2026-12-27 (session_0151ZZJwGerTVrgnHNfDw8kT): owner card chose to build the RH bridge in QOU, conditional on Radó. Two sorry-free files are in /mnt/project-files/handoff/qou-gu23/ (lean-direct exit 0; axioms are propext, Classical.choice and Quot.sound only):
+- RadoTriangulation.lean: verbatim mirror of tools/lean-rado FiniteTriangulation, plus the content class BranchTriangulable (Radó with prescribed vertices). No instance is given.
+- FaceLift.lean:
+  - a face minus its corners is simply connected and locally path connected;
+  - its lifts correspond to the fibre at the barycentre;
+  - card_faceLifts: there are exactly |G| lifts through a free covering orbit map;
+  - faceMap_not_mem: faces miss the marked branch vertices.
+
+Next gap: identify (M∖S)/G with the complement of the branch points in M/G, so that faceMap factors through regularLocus_covering. Then edges, vertices and the homeomorphism.
