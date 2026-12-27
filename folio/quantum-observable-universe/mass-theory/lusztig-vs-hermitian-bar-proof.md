@@ -19,11 +19,11 @@ three structural regimes:
 | **Unit circle** $\lvert q \rvert = 1$ | $q^{-1}$ | $q$ | $q^{-1}$ | $\beta_L = \beta_C$ (on parameter); $\beta_H = \mathrm{id}$ on parameter |
 | **General** $\lvert q \rvert > 1$, $\mathrm{Im}(q) \neq 0$ | $q^{-1}$ | $\overline{q}^{\,-1}$ | $\overline{q}$ | all three distinct on parameter |
 
-The "real-axis" row is the current framework convention. The
+The "real-axis" row is the convention used in this paper. The
 "unit-circle" row is the regime already discussed in
 [the commutative two-term formula](#rem:commutative-chirality-two-term-formula).
-The "general" row is uncharted; it is the categorical home for any
-future $\mathrm{Im}(q_0) \neq 0$ hypothesis.
+The "general" row is not studied here; a hypothesis
+$\mathrm{Im}(q_0) \neq 0$ would place $q_0$ in it.
 
 **Decomposition law**
 

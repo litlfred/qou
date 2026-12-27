@@ -14,4 +14,4 @@ $$
 
 **Step 4. Uniqueness, and when the emitted part vanishes.** If $E = A + B$ with $\sigma A = A$ and $\sigma B = -B$, then $\sigma E = A - B$, so $A = \tfrac12(E + \sigma E) = E_+$ and $B = E_- $: the splitting is canonical. Finally $E_- = 0$ exactly when $E - \sigma E = 0$ (multiply by $2$, which is invertible), that is, exactly when $\sigma E = E$. $\square$
 
-The four steps hold over any commutative ring in which $2$ is invertible, and the uniqueness in Step 4 is the short computation shown. The reinterpretation of $E_{\text{unit}}$ in the statement's second section is a reading of the decomposition, not part of what is proved here: whether the physical unit is bar-odd is an input, and only its consequence is derived.
+The reinterpretation of $E_{\text{unit}}$ in the statement's second section is a reading of the decomposition, not part of what is proved here: whether the physical unit is bar-odd is an input, and only its consequence is derived.
