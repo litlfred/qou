@@ -61,13 +61,15 @@
    "block_id": "thm-sec-000-01",
    "block_iri": "library/cspaper/blocks/thm-sec-000-01",
    "claim_id": "cspaper#theorem:1",
-   "lean_status": "stated",
+   "lean_status": "proved-here",
    "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Theorem1.lean:neumannTheorem1",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare/ChernSimonsFormula.lean:chernSimons_formula",
     "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Statement.lean:NeumannTheorem1"
    ],
-   "needs_lean_proof": true,
-   "lean_note": "The real part, equation (3.6), is proved (`Surgery.volume`). The Chern\u2013Simons part is a named hypothesis (`ChernSimonsPart`): it needs Yoshida's analyticity theorem and Dupont's theorem on the Bloch group.",
-   "lean_updated": "2026-12-24 qou-wu04 (session_01Qmmkt8g4fxNdSNvS5gDFek)"
+   "needs_lean_proof": false,
+   "lean_note": "Proved with no cited hypothesis (#20544). It holds for every value of the Chern-Simons invariant that a special singular frame field gives; the existence of such a field on every cusped manifold is not proved here.",
+   "lean_updated": "2026-12-27 qou-wu04, record corrected under qou-bg33 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   },
   {
    "kind": "theorem",

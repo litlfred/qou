@@ -8,10 +8,9 @@ import { definition } from "../../schema/builders";
  * The SHAPE is Lean-proved rigid (unique scale-invariant density up
  * to the scalar ς; QOU.Archimedean.SchwingerMeasureShape). The
  * definition fixes the CANONICAL choice ς = 1 (one nat per
- * proper-time e-fold under k_B = 1), whose canonicity is
- * conjecturally backed by conj:schwinger-measure-computational-time —
- * see the narrative note. Defining the object does not assert the
- * conjecture; wiring 1/(8π) as derived remains owner-gated per the
+ * proper-time e-fold under k_B = 1), which is a
+ * convention: the moments of the loop do not force it (QOU.MassTheory.
+ * BorelVariableLoopModes). Wiring 1/(8π) as derived remains owner-gated per the
  * 2026-07-19 R2 ruling.
  *
  * Unit symbol: ς (varsigma) — register-safe; plain c is reserved for

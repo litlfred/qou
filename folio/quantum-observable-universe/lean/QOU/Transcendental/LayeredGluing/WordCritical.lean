@@ -49,11 +49,11 @@ theorem exists_isCritical {n : ℕ} {w : Fin (n + 1) → Bool} (hR : ∃ i, w i 
   have hN : (0 : ℝ) < 4 * (n + 1) ^ 2 + 3 := by positivity
   obtain ⟨U, hU⟩ := exists_pos_layerAngle (w := w) (div_pos Real.pi_pos hN) hh
   rw [mul_div_cancel₀ _ hN.ne'] at hU
-  obtain ⟨W, hW⟩ := exists_isBendMax fun i j => (hU i j).le
-  have hpos := pos_of_isBendMax hσ hW hU
+  obtain ⟨W, hW⟩ := exists_isBendMax (P := fun _ => False) (fun i j => (hU i j).le) fun _ h => h.elim
+  have hpos := fun i => pos_of_isBendMax (fun _ _ h => h.elim) hσ hW (fun i _ => hU i) (fun i j => (hU i j).le) (fun _ h => h.elim) (i := i) id
   have hcrit : ∀ k, layerSlope σ w (logSines σ w W) k = 0 := fun k => by
     have hv : ∀ r : ℝ, r * layerSlope σ w (logSines σ w W) k ≤ 0 := fun r => by
-      have := slope_nonpos hW (Pi.single k r) 0 fun i => .inl ⟨hpos i, rfl⟩
+      have := slope_nonpos hW (Pi.single k r) 0 (fun _ h => h.elim) fun i => .inl ⟨hpos i, rfl⟩
       simpa [Pi.single_apply, ite_mul, Finset.sum_ite_eq'] using this
     linarith [hv 1, hv (-1)]
   have hp := isAngled_layeredAngle hpos
@@ -61,6 +61,6 @@ theorem exists_isCritical {n : ℕ} {w : Fin (n + 1) → Bool} (hR : ∃ i, w i 
     have := hcrit i
     simp only [layerSlope, slopeTerm, logSines] at this
     linarith
-  exact ⟨W, hp, isCritical_of_labels hp ℓ hℓ⟩
+  exact ⟨W, hp, isCritical_of_exponents layered_wellFormed hp (fun _ _ => ℓ.holonomy_exponent (add_zero 0)) hℓ⟩
 
 end QOU.Core.LayeredGluing

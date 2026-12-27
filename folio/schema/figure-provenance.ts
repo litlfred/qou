@@ -82,6 +82,8 @@ export function generatedFigure(opts: {
   title?: string;
   uses?: string[];
   tags?: string[];
+  /** Author-tracking notes; passed through to the block unchanged. */
+  authorNotes?: Parameters<typeof diagram>[0]["authorNotes"];
 }) {
   const rec = figureProvenance(opts.label);
   const file = rec.output.pdf ?? rec.output.path;
@@ -92,6 +94,7 @@ export function generatedFigure(opts: {
     caption: `${opts.caption} ${captionSafe(rec.generatedWith!)}`,
     uses: opts.uses ?? rec.uses ?? [],
     tags: [...(opts.tags ?? []), "figure", "generated-figure"],
+    ...(opts.authorNotes ? { authorNotes: opts.authorNotes } : {}),
     ...(rec.generator.kind === "simulator" && rec.generator.ref
       ? { simulator: { ref: rec.generator.ref, ...(rec.view ? { view: rec.view } : {}) } }
       : {}),

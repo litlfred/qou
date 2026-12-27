@@ -812,6 +812,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6f763b17e72d",
+          "ts": "5a7f1c0d8d84",
+          "lean": "774804ab9392",
+          "lean_statement": "9942039fe0d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "407a2b68ff57512d0400abd2c2314627ebd27546",
+        "evidence": "The only change replaces a textbook citation for linear programming duality by a link to the proved theorem lp-duality-ordered-ring (strong_duality_of_inv, dual_feasible_of_bounded) or to the proved weak duality and Farkas propositions; the mathematics and the Lean reference of this block are unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
