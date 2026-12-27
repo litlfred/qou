@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 19301,
+ "pages": 19361,
  "unresolved": [
   {
    "page": "ar/fothleitner2003-quaternionic-flags/index.html",
@@ -71,32 +71,40 @@
    "href": "../../en/visualizer/export/visualizer-public-comment-latest.docx"
   },
   {
+   "page": "ar/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "ar/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "en/beans/index.html",
    "href": "index.json"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
+   "page": "en/beans/qou-brpt/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
+   "page": "en/beans/qou-brpt/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-brpt/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-brpt/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-brpt/index.html",
+   "href": "../qou-5vkl/"
   },
   {
-   "page": "en/beans/qou-fm12/index.html",
-   "href": "../qou-sfms/"
+   "page": "en/beans/qou-brpt/index.html",
+   "href": "../qou-5vkl/"
   },
   {
    "page": "en/beans/qou-gw31/index.html",
@@ -123,6 +131,30 @@
    "href": "../qou-sfms/"
   },
   {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../assets/bean-page.css"
+  },
+  {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../assets/bean-page.js"
+  },
+  {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
+   "page": "en/beans/qou-hdif/index.html",
+   "href": "../qou-5vkl/"
+  },
+  {
    "page": "en/beans/qou-itr2/index.html",
    "href": "../assets/bean-page.css"
   },
@@ -147,28 +179,28 @@
    "href": "../qou-pcit/"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
+   "page": "en/beans/qou-k41h/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
+   "page": "en/beans/qou-k41h/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-k41h/index.html",
+   "href": "../qou-brw5/"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-k41h/index.html",
+   "href": "../qou-brw5/"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-k41h/index.html",
+   "href": "../qou-brw5/"
   },
   {
-   "page": "en/beans/qou-itri/index.html",
-   "href": "../qou-pcit/"
+   "page": "en/beans/qou-k41h/index.html",
+   "href": "../qou-brw5/"
   },
   {
    "page": "en/beans/qou-mh27/index.html",
@@ -179,28 +211,28 @@
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
+   "page": "en/beans/qou-rz11/index.html",
    "href": "../assets/bean-page.css"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
+   "page": "en/beans/qou-rz11/index.html",
    "href": "../assets/bean-page.js"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-rz11/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-rz11/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-rz11/index.html",
+   "href": "../qou-sfms/"
   },
   {
-   "page": "en/beans/qou-qfnb/index.html",
-   "href": "../qou-5vkl/"
+   "page": "en/beans/qou-rz11/index.html",
+   "href": "../qou-sfms/"
   },
   {
    "page": "en/cat-harness-tools/folio-document-footnotes/v1/index.html",
@@ -5896,6 +5928,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected.attestations/"
   },
   {
@@ -7117,10 +7153,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -12592,6 +12624,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dilogarithm-limit-error.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.attestations/"
   },
   {
@@ -14649,10 +14685,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/index.html",
-   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-su2.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -19776,6 +19808,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-identities.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-row-law.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-stability-ranges-table-data.attestations/"
   },
   {
@@ -21772,6 +21812,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra.attestations/"
   },
   {
@@ -22041,6 +22085,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/linearisation-convention.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/maps-between-strands-basis.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -22805,6 +22853,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
    "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/index.html",
+   "href": "qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/index.html",
@@ -25844,6 +25896,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected.attestations/"
   },
   {
@@ -27065,10 +27121,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -32540,6 +32592,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dilogarithm-limit-error.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.attestations/"
   },
   {
@@ -34597,10 +34653,6 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
-   "href": "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-su2.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -39724,6 +39776,14 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-identities.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-row-law.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/observations/q-stability-ranges-table-data.attestations/"
   },
   {
@@ -41720,6 +41780,10 @@
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra.attestations/"
   },
   {
@@ -41989,6 +42053,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/linearisation-convention.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/maps-between-strands-basis.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -42753,6 +42821,10 @@
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
    "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction.attestations/"
+  },
+  {
+   "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
+   "href": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
   },
   {
    "page": "en/cat-harness-tools/qa-attestations/qou/index.html",
@@ -45792,6 +45864,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-bruhat-quatrisson-flag.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-leaves-are-cells-corrected.attestations/"
   },
   {
@@ -47013,10 +47089,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday-trajectory.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-surreals/diophantine-birthday.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -52488,6 +52560,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dilogarithm-limit-error.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/dim-master-pentagon.attestations/"
   },
   {
@@ -54545,10 +54621,6 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-proof.attestations/"
-  },
-  {
-   "page": "en/cat-harness/attestations/qou/index.html",
-   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/topological-mass-su2.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -59672,6 +59744,14 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-identities.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-plancherel-row-law.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/observations/q-stability-ranges-table-data.attestations/"
   },
   {
@@ -61668,6 +61748,10 @@
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra.attestations/"
   },
   {
@@ -61937,6 +62021,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/linearisation-convention.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/maps-between-strands-basis.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -62701,6 +62789,10 @@
   {
    "page": "en/cat-harness/attestations/qou/index.html",
    "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/u1-equivariant-reduction.attestations/"
+  },
+  {
+   "page": "en/cat-harness/attestations/qou/index.html",
+   "href": "../../../cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/universe-with-given-loop-value.attestations/"
   },
   {
    "page": "en/cat-harness/attestations/qou/index.html",
@@ -69431,12 +69523,32 @@
    "href": "../export/visualizer-public-comment-latest.docx"
   },
   {
+   "page": "en/visualizer/assets/index.html",
+   "href": "../export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/visualizer/assets/index.html",
+   "href": "../export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "en/visualizer/export/index.html",
    "href": "visualizer-public-comment-latest.docx"
   },
   {
+   "page": "en/visualizer/export/index.html",
+   "href": "visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "en/visualizer/index.html",
    "href": "export/visualizer-public-comment-latest.docx"
+  },
+  {
+   "page": "en/visualizer/index.html",
+   "href": "export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "en/visualizer/index.html",
+   "href": "export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "es/fothleitner2003-quaternionic-flags/index.html",
@@ -69507,6 +69619,14 @@
    "href": "../../en/visualizer/export/visualizer-public-comment-latest.docx"
   },
   {
+   "page": "es/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "es/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "fr/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.docx"
   },
@@ -69573,6 +69693,14 @@
   {
    "page": "fr/visualizer/index.html",
    "href": "../../en/visualizer/export/visualizer-public-comment-latest.docx"
+  },
+  {
+   "page": "fr/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "fr/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "index.html",
@@ -69647,6 +69775,14 @@
    "href": "en/visualizer/export/visualizer-public-comment-latest.docx"
   },
   {
+   "page": "index.html",
+   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "index.html",
+   "href": "en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
    "page": "ru/fothleitner2003-quaternionic-flags/index.html",
    "href": "../../en/fothleitner2003-quaternionic-flags/export/fothleitner2003-quaternionic-flags-public-comment-latest.docx"
   },
@@ -69713,6 +69849,14 @@
   {
    "page": "ru/visualizer/index.html",
    "href": "../../en/visualizer/export/visualizer-public-comment-latest.docx"
+  },
+  {
+   "page": "ru/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "ru/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -69885,6 +70029,14 @@
   {
    "page": "zh/visualizer/index.html",
    "href": "../../en/visualizer/export/visualizer-public-comment-latest.docx"
+  },
+  {
+   "page": "zh/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
+  },
+  {
+   "page": "zh/visualizer/index.html",
+   "href": "../../en/visualizer/export/visualizer-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [
@@ -70137,8 +70289,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/"
   },
   {
-   "page": "en/folio-assistant-core/bibliography/references/shao-su2006/index.html",
-   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/references/shao-su2006/"
+   "page": "en/folio-assistant-core/bibliography/references/bloch-nordsieck1937/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/references/bloch-nordsieck1937/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/bozejko-speicher1994/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/references/bozejko-speicher1994/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/glauber1951/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/references/glauber1951/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/pusz-woronowicz1989/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-azywh2/en/folio-assistant-core/bibliography/references/pusz-woronowicz1989/"
   },
   {
    "page": "en/folio-assistant-core/glossary/index.html",

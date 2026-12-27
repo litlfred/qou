@@ -36,7 +36,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/QuantumRSymmetry.lean",
-      "line": 551
+      "line": 552
      },
      "package": "qou",
      "module": "MathlibExt.Tetrahedron.QuantumRSymmetry",
@@ -128,12 +128,12 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 1,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c459bca116b9a06f36024ed2a81c02517a98a4ef/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/ff19b3eb29ab84a30050b0d8bdd871709b4dd4c5/folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron"
     }
    ]
   }

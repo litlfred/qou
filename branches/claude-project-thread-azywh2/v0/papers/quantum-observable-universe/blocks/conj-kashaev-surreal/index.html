@@ -99,7 +99,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-kashaev-surreal</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-surreal">en/quantum-observable-universe/#conj:kashaev-surreal</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture D.48</span> <strong>Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity.</strong> The <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>
+<p><span class="fa-block-kind">Conjecture D.50</span> <strong>Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity.</strong> The <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>
 <span class="cite" data-keys="kashaev1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashaev1997/">Kashaev 1997</a>]</span> (open in full generality; provenance is recorded in that
 block) states:</p>
 <pre><code class="language-math math-display">  \mathrm{Vol}(S^3 \setminus K)
@@ -303,13 +303,15 @@ leading terms of the remainder:</p>
 <code class="language-math math-inline">(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)</code>. Both
 named terms are proved: the quotient of <code class="language-math math-inline">\langle 4_1 \rangle_N</code> by
 <code class="language-math math-inline">N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}</code> tends to <code class="language-math math-inline">3^{-1/4}</code>, which says
-<code class="language-math math-inline">N r_N \to 0</code>. The next term is known too. With
-<code class="language-math math-inline">\omega_1 = \tfrac{11\sqrt3\,\pi}{108}</code>,</p>
-<pre><code class="language-math math-display">  r_N = \frac{2\pi}{N} \log\Bigl(1 + \frac{\omega_1}{N} + E_N\Bigr),</code></pre>
-<p>and there is a proved bound for <code class="language-math math-inline">|E_N|</code> at each level <code class="language-math math-inline">N</code>, a closed form in <code class="language-math math-inline">N</code> and two cut
-points of the sum, which one may choose within stated inequalities. The predicted
-leading term is therefore <code class="language-math math-inline">r_N \approx \tfrac{11\sqrt3\,\pi^2}{54}\,N^{-2}</code>. That the bound for <code class="language-math math-inline">E_N</code> is of smaller order than <code class="language-math math-inline">1/N</code> along
-a good choice of cut points was checked numerically and is not proved. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
+<code class="language-math math-inline">N r_N \to 0</code>. The next term is proved too:</p>
+<pre><code class="language-math math-display">  r_N = \frac{11\sqrt3\,\pi^2}{54\,N^2} + \rho_N, \qquad
+  |\rho_N| \le \frac{2\pi}{N}\cdot\frac{4\cdot 10^{6}\,(\log N)^{5/2}}{N^{3/2}}
+  \quad (N \ge 10^{14}),</code></pre>
+<p>so <code class="language-math math-inline">N^2 r_N \to \tfrac{11\sqrt3\,\pi^2}{54}</code>. The reason is that
+<code class="language-math math-inline">\langle 4_1 \rangle_N = 3^{-1/4} N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}\,(1 + \omega_1/N + E_N)</code> with
+<code class="language-math math-inline">\omega_1 = \tfrac{11\sqrt3\,\pi}{108}</code>. Here <code class="language-math math-inline">|E_N| \le 3\cdot 10^{6}\,(\log N)^{5/2} N^{-3/2}</code>, which is of
+smaller order than <code class="language-math math-inline">1/N</code>, and the logarithm adds only the square of <code class="language-math math-inline">\omega_1/N + E_N</code>. The constant
+<code class="language-math math-inline">4\cdot 10^{6}</code> is not sharp. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
 <code class="language-math math-inline">0.4928, 0.4966, 0.4983, 0.4992, 0.4996</code> on successive doublings, against
 <code class="language-math math-inline">1/2</code> for a clean <code class="language-math math-inline">1/N</code> relative tail.</p>
 <p>At <code class="language-math math-inline">N = \omega</code> the leading monomial of <code class="language-math math-inline">\delta</code> is therefore

@@ -4,6 +4,76 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-1404.0331v1#lemma:2.2",
+   "kind": "lemma",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_AJ0",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranTorus.lean",
+      "line": 524
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.NguyenTranTorus",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_AJ0",
+     "description": {
+      "layer": "L2",
+      "text": "**Tran, Lemma `AJ0`** (cited by Nguyen–Tran as Lemma 3.2). If some `P ∈ 𝒜^σ` has\n`ε(P) = M^a L^b A^{2m}`, then `𝔭 ⊂ √ε(𝒜^σ)`. No property of `A` is needed."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "On the strong AJ conjecture",
+   "sectionFile": "sections/sec-008-2-on-the-strong-aj-conjecture.md",
+   "excerpt": {
+    "text": "If a sigma-invariant P in the recurrence ideal of the coloured Jones function has epsilon(P) = M^k L^l A_K^(2m), then the sigma-invariant part of the ideal of A_K lies in the radical of epsilon of the sigma-invariant part of the recurrence ideal.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1404.0331v1#lemma:2.3",
+   "kind": "lemma",
+   "number": "2.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_tM",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/NguyenTranTorus.lean",
+      "line": 455
+     },
+     "package": "qou",
+     "module": "QOU.BraidsAndKnots.NguyenTranTorus",
+     "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_tM",
+     "description": {
+      "layer": "L2",
+      "text": "**Tran, Lemma `tM`.** For `h₁, …, h_r ∈ ℛ[t^{±2n}]` there is `P ∈ ℛ[L^{±1}]` with `σ(P) = P`,\n`ε(P) = (L + L⁻¹ - 2)^m` for some `m ≥ 1`, and `P hᵢ = 0` for all `i`. The `P` found is a product\nof factors `L + L⁻¹ - t^{2j} - t^{-2j}`, so it lies in `ℛ[L^{±1}]`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "4-6",
+   "section": "On the strong AJ conjecture",
+   "sectionFile": "sections/sec-008-2-on-the-strong-aj-conjecture.md",
+   "excerpt": {
+    "text": "For h_1, ..., h_k in R[t^(+-2n)] there is a sigma-invariant P in R[L^(+-1)] with epsilon(P) = (L + L^(-1) - 2)^m for some m >= 1 that annihilates every h_i.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-1404.0331v1#lemma:3.1",
    "kind": "lemma",
    "number": "3.1",
@@ -363,10 +433,38 @@
       "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.TranCablesOrderOne/QOU.BraidsAndKnots.TranCables.prop_6_1"
      }
     ]
+   },
+   {
+    "claim": "arxiv-1404.0331v1#lemma:2.2",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.2",
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_AJ0",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_AJ0"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1404.0331v1#lemma:2.3",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.3",
+    "pages": "4-6",
+    "lean": [
+     {
+      "name": "QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_tM",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.NguyenTranTorus/QOU.BraidsAndKnots.NguyenTranTorus.tran_lemma_tM"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 6
+   "proved": 8
   },
   "notListed": {},
   "citedBy": {
@@ -375,17 +473,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/c459bca116b9a06f36024ed2a81c02517a98a4ef/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/ff19b3eb29ab84a30050b0d8bdd871709b4dd4c5/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c459bca116b9a06f36024ed2a81c02517a98a4ef/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/ff19b3eb29ab84a30050b0d8bdd871709b4dd4c5/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/c459bca116b9a06f36024ed2a81c02517a98a4ef/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/ff19b3eb29ab84a30050b0d8bdd871709b4dd4c5/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }
