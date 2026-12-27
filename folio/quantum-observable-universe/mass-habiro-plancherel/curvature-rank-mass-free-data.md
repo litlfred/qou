@@ -6,4 +6,4 @@
 
 *With unequal coefficients both ingredients matter.* A list of two blocks over $\mathbb{Z}$ gives different totals for two depth functions with the same coefficients, and for two sets of coefficients with the same depth function. Two sets of coefficients can also agree on a mass whose blocks lie in one stratum. A single such mass therefore determines at most one $\alpha_k$.
 
-*What stays open.* The Lean class `UnifiedCurvatureRankMassPremise` asks for a depth function with values below the number of strands and a sequence of coefficients. It puts no condition on the coefficients and does not relate the depth to a filtration. It has no instance, and an instance would not by itself support the conjecture.
+*What stays open.* The formal premise of the conjecture asks for a depth function with values below the number of strands and a sequence of coefficients. It puts no condition on the coefficients and does not relate the depth to a filtration. No object satisfying it has been constructed, and one would not by itself support the conjecture.
