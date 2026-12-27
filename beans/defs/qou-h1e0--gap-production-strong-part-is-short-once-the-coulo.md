@@ -76,3 +76,6 @@ The strand-route average is the q = 1 case of the centre expectation E_Z of the 
 
 ## 2026-12-27 T6 (thread "Write contact weight as a Turaev-Viro trace", branch claude/project-thread-vzhv64 456ccc3f1a)
 Preregistered, prediction held: [2]^2/[4] is bar-invariant, [4]/(q[2]^2) is not (bar image = q^2 x itself). TV local weights are bar-invariant (literature premise), so if the tetrahedron factor is a TV weight it is [2]^2/[4]. No symmetric 6j with spins <= 3/2 matches either member. Lean section BarOrientation sorry-free. Still open: why the cell factors are TV weights at all, how [2]^2/[4] arises in a state sum, and the energy reading. Do not close.
+
+## 2026-12-27 T7 (branch 558ff2d187, PR 20557)
+[2]^2/[4] = <unknot>^2/<Hopf> (spin 1/2 S-matrix ratio) exactly; partner = q^-1 x inverse, q^-1 not a twist power. Identification only; why N44's tetrahedron carries it is open. Do not close.
