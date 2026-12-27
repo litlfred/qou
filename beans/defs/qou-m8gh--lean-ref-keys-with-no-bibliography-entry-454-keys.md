@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T18:55:00Z
+updated_at: 2026-12-27T18:32:00Z
 parent: qou-1qhv
 ---
 
@@ -31,3 +31,6 @@ Registered zimanyi-moszkowski1990, ziegler1990, zhukov1993, zagier2007, youngblo
 ## 2026-12-27 batch 3 (thread "Drain stability epic, fourth sibling", PR #20804 @ b5961b491f)
 Added wilf-zeilberger-1992, theberge-thomas1983, thomas-theberge-miller1981, tilley2002, walsh1975, wall1948, waterhouse1979, vanisacker1992. wesszumino1990/1991 retargeted to the existing wess-zumino1991 (comment-only). Dangling 425 -> 415.
 t-z range is done except: 7 keys registered by PR #20913 (ward1950, weinberg-treiman1959, weinberg1979, whitney1937, wigner1934, witten1982, yukawa1935); villars1947 (Lean cites Helv. Phys. Acta 20 (1947) 476; only Phys. Rev. 72 (1947) 256, DOI 10.1103/PhysRev.72.256.2, was verified, so it is a different paper; not registered); wigner1957 (Welch Foundation proceedings 1957; source page on netlib, unreachable here). Range claim released for those two.
+
+## 2026-12-27T18:32Z — range claim extended, thread "Drain stability epic, fourth sibling"
+Claimed: keys s back through p (71 dangling keys at origin/main 18:30Z), working backwards toward the exposition thread. Same PR #20804, same verification rule.
