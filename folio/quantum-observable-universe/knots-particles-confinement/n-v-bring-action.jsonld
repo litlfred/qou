@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/def-hyperelliptic-quintic",
-    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism"
+    "papers/quantum-observable-universe/blocks/def-mass-identity"
   ],
   "cites": [
     "references/bring1786",

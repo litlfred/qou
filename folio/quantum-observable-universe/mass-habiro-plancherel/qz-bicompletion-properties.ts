@@ -17,7 +17,7 @@ export default remark({
     "def:qz-bicompletion",
     "def:habiro-ring",
     "def:z-habiro-ring",
-    "conj:mass-endomorphism",
+    "def:hecke-mass-element",
     "conj:brane-tower-z-habiro",
     "conj:quantum-dilogarithm-stratified",
     "def:motivic-base-ring",
