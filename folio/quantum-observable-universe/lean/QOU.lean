@@ -5092,6 +5092,7 @@ import QOU.Observations.RydbergNuclearCharge
 import QOU.Observations.RydbergPressureGreen
 import QOU.Observations.RydbergScaleDegrees
 import QOU.Observations.SDPRegimeSwitch
+import QOU.Observations.SecondOrderAdditive
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.ShellFillingExchange
