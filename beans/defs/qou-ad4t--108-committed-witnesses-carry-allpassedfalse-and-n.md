@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T19:19:43Z
+updated_at: 2026-12-27T21:41:59Z
 parent: qou-5vkl
 ---
 
@@ -545,3 +545,9 @@ Slice 4 takes computations/audits/ (16 reds). Slice 3 holds top-level and qbeta;
 - 2026-12-27 19:40Z (slice 3): atom-vhyp traced. It is a native-backed witness; main holds a 06-22-wheel value that the qou-nm6y revert (7ce3014c39) restored. Values: Aug rebuilt wheel 2.175 (unmerged branch, 9a5d18462c); today's correct wheel 1.4547. Card offered to the owner.
 
 2026-12-27 (correction): the note above is wrong. pyhecke already has an exact rational simplex (pyhecke/exact_simplex.py, used by solve_frobenius_dual_lp). frobenius_repose now uses it and mpmath solves: PR litlfred/qou#20994 (G is exactly singular, rank 5). shell_sign_test is moving to an mpmath shell solver (branch claude/shell-solver-mpmath-2026-12-27).
+
+## 2026-12-27 19:40Z slice 3: the 3 timeouts, re-run with a 25-minute limit
+- atom-braid-active-partitions: 56 s, honest red, no change.
+- probe-9b-laurent-degree-10a5: 315 s, honest red, only wall times move.
+- probe-4c-li6-large-d-scan: 330 s, flips red to PASS. Every large-d non-rectangular eigenvalue spread shrinks about 20x (min_eig -110.3 to -5.06, etc.), and beats_rectangular goes True to False on all 4. Cause not traced; not refreshed. Output kept at /tmp/to3out (container-local).
+- atom-vhyp-bar-trace-test refreshed to today's native build on PR #20969 (owner card 19:20Z).
