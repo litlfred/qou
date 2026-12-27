@@ -1598,6 +1598,11 @@ import MathlibExt.ThreeSymmetricComplex
 import MathlibExt.ThreeSymmetricSchur
 import MathlibExt.ThreeSymmetricSkew
 import MathlibExt.ThreeSymmetricSphere
+import MathlibExt.ThreeSymmetricSphereUnique
+import MathlibExt.ThreeSymmetricG2
+import MathlibExt.ThreeSymmetricOctonion
+import MathlibExt.ThreeSymmetricTwistorUnique
+import MathlibExt.ThreeSymmetricLedgerObataUnique
 import MathlibExt.ThreeSymmetricUnique
 import MathlibExt.ThreeTermForm
 import MathlibExt.TiltingSl2.Summand
