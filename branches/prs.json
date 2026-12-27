@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T18:50:08Z",
- "generatedBy": "preview-index.yml run 52154978224",
+ "generatedAt": "2026-12-27T18:52:33Z",
+ "generatedBy": "preview-index.yml run 52155022886",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -38,6 +38,38 @@
   }
  },
  "prs": [
+  {
+   "number": 20954,
+   "title": "Label proofs that rest on an outside source as \"Proof (cited)\"; one \u25a1 and one heading per proof",
+   "stage": "draft",
+   "labels": [],
+   "head": "d6d4b417e91e0b7a03e1e24cc02ea30d954a39b9",
+   "branch": "claude/project-thread-xrtdtj",
+   "updatedAt": "2026-12-27T18:52:11Z",
+   "createdAt": "2026-12-27T18:52:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg9zZ7enXgmQxh6vMmZRerdS"
+   }
+  },
+  {
+   "number": 20953,
+   "title": "KG: schema, diagram, readers and consumers for the reference datasets",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5d70be846b1a114789252d2032652b16f3e73735",
+   "branch": "claude/project-thread-qh9zul",
+   "updatedAt": "2026-12-27T18:50:40Z",
+   "createdAt": "2026-12-27T18:50:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDFz6LcYYUAzEYd57xYzaU1"
+   }
+  },
   {
    "number": 20814,
    "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
