@@ -2,7 +2,7 @@
 # qou-31mb
 $schema: bean/1.0.0
 title: Formalise the Gröbner–Shirshov filtration J^•(q) of H_n(q) with its graded Markov trace, residues and GS masses
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
@@ -38,3 +38,6 @@ Card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2i5hX35nvvyiSG3zNtwgy9, option C. Redefine the
 
 ## 2026-12-26 23:30Z (lane 1)
 PR #20237 (issue #20236): defs restated on BMW; prop:curvature-rank-no-gb-stratification replaces the conjecture (owner card 23:22Z "Refute it, reword the ten"); old blocks in fsh-guts. Ready; merge waits for the owner card.
+
+## 2026-12-27 02:48Z (lane 1)
+PR #20237 merged: curvature rank and Hecke curvature on BMW, prop:curvature-rank-no-gb-stratification replaces the conjecture. Done.
