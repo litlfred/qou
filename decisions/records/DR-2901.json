@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 2003"
     }
   ],
-  "summary": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass",
+  "summary": "Prove Kesten's and Banica's amenability theorems over commutative rings",
   "createdAt": "2026-12-27",
   "priority": "medium",
   "origin": "human",

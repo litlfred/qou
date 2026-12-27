@@ -55,7 +55,7 @@
       "note": "from owner-rulings.md line 2002"
     }
   ],
-  "summary": "Merge pull request 20085 when its checks pass: the hypothesis audit accepts a field in a Lean file up to the number reviewed in docs/audits/base-ring-exceptions.json",
+  "summary": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
   "createdAt": "2026-12-27",
   "priority": "medium",
   "origin": "human",

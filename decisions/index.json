@@ -201867,5 +201867,450 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2581",
+    "status": "decided",
+    "kind": "change-set",
+    "title": "Match the KZ limit theorem to the definition of mass",
+    "decides": "Correct a missing factor in one mass theorem?",
+    "statement": "The limit in prop:mass-identity-kz-every-coupling is the framing-corrected trace; one added sentence divides it by the loop value [2] once per component of the closure to give the mass of def:mass-identity. The Lean and the predicted values stay.",
+    "topics": [
+      "decision-cards",
+      "mass"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:platform-chores-thread",
+        "name": "Stabilization platform chores thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Yes, correct the text",
+        "chosen": true
+      },
+      {
+        "label": "Leave it",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJosMbDmKmxsHTxbWRPrZAN"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "file",
+        "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling.md"
+      },
+      {
+        "kind": "file",
+        "ref": "folio/quantum-observable-universe/mass-endomorphism/mass-identity-kz-every-coupling-proof.md"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Match the KZ limit theorem to the definition of mass",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "platform-chores-thread",
+          "displayName": "Stabilization platform chores thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2582",
+    "status": "decided",
+    "kind": "change-set",
+    "title": "Three small wording corrections",
+    "decides": "Correct three small wording slips in the papers?",
+    "statement": "Erratum E5.1 of the Fothleitner paper says that left multiplication does not descend to the coset space and that right multiplication is meant; the opening of the unit-circle convention uses the name in its title; the unit object is written \\mathbf{1} in seven files of the first chapter.",
+    "topics": [
+      "decision-cards",
+      "notation"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:platform-chores-thread",
+        "name": "Stabilization platform chores thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Yes, correct all three",
+        "chosen": true
+      },
+      {
+        "label": "Leave them",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJKwCY7Ak6zAHYqm7RKnzxy"
+      }
+    ],
+    "effects": [
+      {
+        "kind": "file",
+        "ref": "folio/fothleitner2003-quaternionic-flags/flag-manifolds/fl-action-multiplicative-proof.md"
+      },
+      {
+        "kind": "file",
+        "ref": "folio/quantum-observable-universe/quantum-observable-universes/braiding-unit-circle-convention.md"
+      }
+    ],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Three small wording corrections",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "platform-chores-thread",
+          "displayName": "Stabilization platform chores thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2900",
+    "status": "decided",
+    "kind": "standing-rule",
+    "title": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
+    "decides": "Merge pull request 20085 when its checks pass: the hypothesis audit accepts a field in a Lean file up to the number reviewed in docs/audits/base-ring-exceptions.json",
+    "statement": "Merge pull request 20085 when its checks pass: the hypothesis audit accepts a field in a Lean file up to the number reviewed in docs/audits/base-ring-exceptions.json.",
+    "topics": [
+      "lean",
+      "decision-cards",
+      "swarm"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2002",
+        "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2002",
+        "quote": "Merge when green"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7c93xaCdwEcdzVHzNyF5bx"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      },
+      {
+        "at": "2026-12-27",
+        "transition": "backfill",
+        "by": "agent:ledger-keeper",
+        "task": "Process_DecisionLog#Task_Raise",
+        "note": "from owner-rulings.md line 2002"
+      }
+    ],
+    "summary": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2002",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2901",
+    "status": "decided",
+    "kind": "standing-rule",
+    "title": "Prove Kesten's and Banica's amenability theorems over commutative rings",
+    "decides": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass",
+    "statement": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass.",
+    "topics": [
+      "lean",
+      "decision-cards",
+      "swarm"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2003",
+        "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2003",
+        "quote": "Open it, merge when green"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUeaSwn4JyfA6zcJLFZ4MEY"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      },
+      {
+        "at": "2026-12-27",
+        "transition": "backfill",
+        "by": "agent:ledger-keeper",
+        "task": "Process_DecisionLog#Task_Raise",
+        "note": "from owner-rulings.md line 2003"
+      }
+    ],
+    "summary": "Prove Kesten's and Banica's amenability theorems over commutative rings",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2003",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2902",
+    "status": "decided",
+    "kind": "standing-rule",
+    "title": "Restate 22 more results over a commutative ring and record 41 reviewed exceptions",
+    "decides": "Open the pull request that restates 22 results over a commutative ring and records a written reason for each of 41 files that keep the word or the hypothesis field, and merge it when its checks pass",
+    "statement": "Open the pull request that restates 22 results over a commutative ring and records a written reason for each of 41 files that keep the word or the hypothesis field, and merge it when its checks pass.",
+    "topics": [
+      "lean",
+      "decision-cards",
+      "swarm"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2004",
+        "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2004",
+        "quote": "Open it, merge when green"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8NDgqd2MBfqWrAfHVVp9ME"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      },
+      {
+        "at": "2026-12-27",
+        "transition": "backfill",
+        "by": "agent:ledger-keeper",
+        "task": "Process_DecisionLog#Task_Raise",
+        "note": "from owner-rulings.md line 2004"
+      }
+    ],
+    "summary": "Restate 22 more results over a commutative ring and record 41 reviewed exceptions",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2004",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]
