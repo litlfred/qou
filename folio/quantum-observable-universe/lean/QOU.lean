@@ -8078,6 +8078,13 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedTurnFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedUnitary
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.CurveFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LiftMulRotation
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.LocalTube
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.Patch
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.PatchPhase
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmoothHalf
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.TubeFrame
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolRegularIdealTet
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron.VolTwoRegularIdealTet
