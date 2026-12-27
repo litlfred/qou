@@ -131,9 +131,9 @@ theorem massGapBound_one_add_eps_div_hbarSq (ε : ℝ) (h0 : ε ≠ 0)
     massGapBound (1 + ε) / ((1 + ε - 1) / (1 + ε)) ^ 2
       = ε + 3 / 2 * ε ^ 2 + ε ^ 3 / 2 := by
   have h2 : (1 : ℝ) + ε - 1 = ε := by ring
-  rw [h2, massGapBound_one_add_eps ε hm]
-  field_simp
-  ring
+  rw [h2, massGapBound_one_add_eps ε hm, div_pow, div_div_eq_mul_div]
+  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
+  linear_combination (ε*(1 + ε)⁻¹*(ε + 1)^2*(ε + 2)*(ε*ε⁻¹ + 1)/2) * mul_inv_cancel₀ h0 + (ε*(ε + 1)*(ε + 2)/2) * mul_inv_cancel₀ hm
 
 /-- **Two-sided ε³ pinch**: for every `0 < ε`,
 

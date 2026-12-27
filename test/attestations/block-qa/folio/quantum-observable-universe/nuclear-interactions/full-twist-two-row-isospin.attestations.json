@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/full-twist-two-row-isospin"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "852d0705c2c5",
+          "ts": "c700c2e73c28",
+          "lean": "1be57c125830",
+          "lean_statement": "ca7d3eb0c854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0fc58f9ecc7529aa195ce494c9461980099937d0",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `IsospinCasimirTwist.seminormalRep_murphyProd_scalar` and `seminormalRep_murphyProd_twoRow` (scalar and its square), `four_contentSum_twoRow`, `seminormalRep_barSymTwist` and `twoRow_barSymTwist_strictMono` (last part). Lean states the quotient for the squares (`twoRow_murphyScalar_ratio`); the form here follows from `four_contentSum_twoRow`. In characteristic zero the scalar on every Wedderburn block is `heckeWedderburn_murphyProd`. That the product of the Jucys-Murphy elements is the full twist is used in the text only."
+      }
+    ]
+  }
+}

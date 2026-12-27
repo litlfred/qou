@@ -755,87 +755,168 @@ section WeinbergAndRGThresholds
 
 section AlgebraicIdentities
 
-variable {K : Type*} [Field K] [CharZero K]
-
-noncomputable local instance invertibleFiveOfCharZero : Invertible (5 : K) :=
-  invertibleOfNonzero (by norm_num)
+variable {K : Type*} [CommRing K] [Invertible (2 : K)] [Invertible (3 : K)] [Invertible (5 : K)]
 
 /-- Inverse electromagnetic coupling `(5 / 3) α₁⁻¹ + α₂⁻¹` in canonical `SU(5)` / `F = V₂ ⊕ W₃*`
-normalization (`α_Y⁻¹ = (5 / 3) α₁⁻¹`). -/
-def invAlphaEMOf (invA1 invA2 : K) : K := (5 / 3 : K) * invA1 + invA2
+normalization (`α_Y⁻¹ = (5 / 3) α₁⁻¹`), over any commutative ring with `2, 3, 5` invertible. -/
+def invAlphaEMOf (invA1 invA2 : K) : K := 5 * ⅟(3 : K) * invA1 + invA2
 
-/-- Weak mixing observable `sin²θ_W = α_EM / α₂ = α₂⁻¹ / α_EM⁻¹`. -/
-def sinSqThetaWOf (invA1 invA2 : K) : K := invA2 / invAlphaEMOf invA1 invA2
+/-- Weak mixing observable `sin²θ_W = α_EM / α₂ = α₂⁻¹ / α_EM⁻¹` (quotient via `Ring.inverse`). -/
+noncomputable def sinSqThetaWOf (invA1 invA2 : K) : K :=
+  invA2 * Ring.inverse (invAlphaEMOf invA1 invA2)
 
-/-- **Tree-level / UV boundary identity (`#9216`):** When `α₁⁻¹ = α₂⁻¹ ≠ 0`, `sin²θ_W = 3 / 8`. -/
-theorem weinberg_uv_three_eighths (invAUV : K) (hUV : invAUV ≠ 0) :
-    sinSqThetaWOf invAUV invAUV = 3 / 8 := by
+/-- **Tree-level / UV boundary identity (`#9216`):** When `α₁⁻¹ = α₂⁻¹` is a unit,
+`sin²θ_W = 3 / 8` (`= 3 · ⅟2³`). -/
+theorem weinberg_uv_three_eighths (invAUV : K) (hUV : IsUnit invAUV) :
+    sinSqThetaWOf invAUV invAUV = 3 * ⅟(2 : K) ^ 3 := by
   unfold sinSqThetaWOf invAlphaEMOf
-  have hden : (5 / 3 : K) * invAUV + invAUV = (8 / 3 : K) * invAUV := by ring
-  rw [hden]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (3*8⁻¹) * (mul_inv_cancel₀ hUV)
+  have hU : IsUnit (5 * ⅟(3 : K) * invAUV + invAUV) := by
+    have h : 5 * ⅟(3 : K) * invAUV + invAUV = ((2 : K) ^ 3 * ⅟(3 : K)) * invAUV := by
+      have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+      linear_combination (-invAUV) * e3
+    rw [h]
+    exact (((isUnit_of_invertible (2 : K)).pow 3).mul (isUnit_of_invertible _)).mul hUV
+  have ed := Ring.mul_inverse_cancel _ hU
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize Ring.inverse (5 * ⅟(3 : K) * invAUV + invAUV) = i_d at ed ⊢
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (-(4*i_a^2 + 2*i_a + 1)*(15*invAUV*i_a^3*i_b*i_d + 3*invAUV*i_a^3*i_d
+      + invAUV*i_d - 3*i_a^3)) * e2 + (-5*invAUV*i_a^3*i_d) * e3 + (24*i_a^6) * ed
 
 /-- **All-orders Weinberg shift identity (holds at any loop order):**
-`3 / 8 - sin²θ_W = (5 / 8) · (α₁⁻¹ - α₂⁻¹) / α_EM⁻¹`. -/
+`3 / 8 - sin²θ_W = (5 / 8) · (α₁⁻¹ - α₂⁻¹) / α_EM⁻¹`, for a unit `α_EM⁻¹`. -/
 theorem weinberg_universal_shift_from_three_eighths (invA1 invA2 : K)
-    (hEM : invAlphaEMOf invA1 invA2 ≠ 0) :
-    (3 / 8 : K) - sinSqThetaWOf invA1 invA2 =
-      (5 / 8 : K) * ((invA1 - invA2) / invAlphaEMOf invA1 invA2) := by
+    (hEM : IsUnit (invAlphaEMOf invA1 invA2)) :
+    3 * ⅟(2 : K) ^ 3 - sinSqThetaWOf invA1 invA2 =
+      5 * ⅟(2 : K) ^ 3 * ((invA1 - invA2) * Ring.inverse (invAlphaEMOf invA1 invA2)) := by
   unfold sinSqThetaWOf
-  unfold invAlphaEMOf at hEM ⊢
-  linear_combination (-3 / 8 : K) * mul_inv_cancel₀ hEM
+  have ed := Ring.mul_inverse_cancel _ hEM
+  unfold invAlphaEMOf at ed ⊢
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize Ring.inverse (5 * ⅟(3 : K) * invA1 + invA2) = i_d at ed ⊢
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination ((4*i_a^2 + 2*i_a + 1)*(15*invA1*i_a^3*i_b*i_d + 3*invA2*i_a^3*i_d
+      + invA2*i_d - 3*i_a^3)) * e2 + (5*invA1*i_a^3*i_d) * e3 + (-24*i_a^6) * ed
 
 /-- 1-loop evolved inverse couplings `α_i⁻¹(t) = α_i⁻¹(0) + b_i · t` (`t = ln(μ_UV / μ) / (2π)`). -/
-noncomputable def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
-noncomputable def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
-noncomputable def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
+def runOneLoop1 (invA1_0 t : K) : K := invA1_0 + smBeta1 (3 : K) 1 * t
+def runOneLoop2 (invA2_0 t : K) : K := invA2_0 + smBeta2 (3 : K) 1 * t
+def runOneLoop3 (invA3_0 t : K) : K := invA3_0 + smBeta3 (3 : K) 1 * t
 
 /-- **Georgi–Quinn–Weinberg 1-loop running identity from `sin²θ_W⁰ = 3 / 8`:**
-Starting from `α₁⁻¹(0) = α₂⁻¹(0) = invAUV`, for every RG log-step `t = ln(μ_UV / μ) / (2π)` with
-`α_EM⁻¹(t) ≠ 0`:
+Starting from `α₁⁻¹(0) = α₂⁻¹(0) = invAUV`, for every RG log-step `t` with `α_EM⁻¹(t)` a unit:
 1. `α_EM⁻¹(t) = (8 / 3) invAUV + (11 / 3) t`;
 2. `sin²θ_W(t) = 3 / 8 - (109 / 24) · t / α_EM⁻¹(t)`. -/
 theorem georgi_quinn_weinberg_oneLoop_identity (invAUV t : K)
-    (hEM : invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) ≠ 0) :
+    (hEM : IsUnit (invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t))) :
     invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) =
-      (8 / 3 : K) * invAUV + (11 / 3 : K) * t ∧
+      8 * ⅟(3 : K) * invAUV + 11 * ⅟(3 : K) * t ∧
     sinSqThetaWOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) =
-      (3 / 8 : K) - (109 / 24 : K) * t /
-        invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
+      3 * ⅟(2 : K) ^ 3 - 109 * (⅟(2 : K) ^ 3 * ⅟(3 : K)) * t *
+        Ring.inverse (invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
-  simp only [invOf_eq_inv] at hb
   have hem_eq : invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) =
-      (8 / 3 : K) * invAUV + (11 / 3 : K) * t := by
+      8 * ⅟(3 : K) * invAUV + 11 * ⅟(3 : K) * t := by
     unfold invAlphaEMOf runOneLoop1 runOneLoop2
     rw [hb.1, hb.2.1]
-    ring
+    clear hb
+    have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+    have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+    have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+    generalize ⅟(2 : K) = i_a at *
+    generalize ⅟(3 : K) = i_b at *
+    generalize ⅟(5 : K) = i_c at *
+    · linear_combination (3*invAUV*i_b - invAUV - 95*t*i_a*i_b*i_c + 19*t*i_a*i_b
+        + 11*t*i_b) * e2 + (-2*i_a*(15*invAUV*i_b*i_c - 3*invAUV*i_b + invAUV
+        + 95*t*i_a*i_b*i_c - 19*t*i_a*i_b + 55*t*i_b*i_c - 11*t*i_b)) * e3
+        + (6*i_a*i_b*(3*invAUV*i_b - invAUV + 19*t*i_a*i_b + 11*t*i_b)) * e5
   refine ⟨hem_eq, ?_⟩
   have hshift := weinberg_universal_shift_from_three_eighths
     (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) hEM
-  have hdiff : runOneLoop1 invAUV t - runOneLoop2 invAUV t = (109 / 15 : K) * t := by
+  have hdiff : runOneLoop1 invAUV t - runOneLoop2 invAUV t = 109 * (⅟(3 : K) * ⅟(5 : K)) * t := by
     unfold runOneLoop1 runOneLoop2
     rw [hb.1, hb.2.1]
-    ring
+    clear hb hshift
+    have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+    have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+    have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+    generalize ⅟(2 : K) = i_a at *
+    generalize ⅟(3 : K) = i_b at *
+    generalize ⅟(5 : K) = i_c at *
+    · linear_combination (t*(218*i_a*i_b*i_c - 19*i_a*i_b - 41*i_a*i_c + 109*i_b*i_c)) * e2
+        + (2*t*i_a^2*(95*i_b*i_c - 19*i_b - 41*i_c)) * e3 + (-114*t*i_a^2*i_b^2) * e5
   rw [hdiff] at hshift
-  linear_combination -hshift
+  clear hb hdiff hem_eq
+  generalize Ring.inverse (invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)) = d at hshift ⊢
+  generalize sinSqThetaWOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) = S at hshift ⊢
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (-(S + 1635*t*d*i_a^3*i_b^2*i_c - 3*i_a^3)*(4*i_a^2 + 2*i_a + 1)) * e2
+      + (-i_a^3*(8*S + 545*t*d*i_b*i_c - 24*i_a^3)) * e3 + (-109*t*d*i_a^3*i_b) * e5
+      + (-24*i_a^3*i_b) * hshift
 
 /-- **1-loop strong coupling `α₃⁻¹(t)` from unified boundary `α₁(0) = α₂(0) = α₃(0)`:**
 `α₃⁻¹(t) = (3 / 8) α_EM⁻¹(t) - (67 / 8) t`. -/
 theorem strong_coupling_oneLoop_from_unification (invAUV t : K) :
     runOneLoop3 invAUV t =
-      (3 / 8 : K) * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) -
-        (67 / 8 : K) * t := by
+      3 * ⅟(2 : K) ^ 3 * invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) -
+        67 * ⅟(2 : K) ^ 3 * t := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
-  simp only [invOf_eq_inv] at hb
   unfold runOneLoop3 runOneLoop1 runOneLoop2 invAlphaEMOf
   rw [hb.1, hb.2.1, hb.2.2.1]
-  ring
+  clear hb
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (-960*invAUV*i_a^6*i_b*i_c + 120*invAUV*i_a^6*i_b
+      + 24*invAUV*i_a^6 - 480*invAUV*i_a^5*i_b*i_c + 60*invAUV*i_a^5*i_b
+      + 12*invAUV*i_a^5 - 240*invAUV*i_a^4*i_b*i_c + 30*invAUV*i_a^4*i_b + 6*invAUV*i_a^4
+      + 15*invAUV*i_a^3*i_b - 5*invAUV*i_a^3 - 4*invAUV*i_a^2 - 2*invAUV*i_a - invAUV
+      + 2280*t*i_a^7*i_b*i_c - 456*t*i_a^7*i_b
+      + 9180*t*i_a^6*i_b*i_c - 228*t*i_a^6*i_b - 536*t*i_a^6
+      + 4590*t*i_a^5*i_b*i_c - 114*t*i_a^5*i_b - 268*t*i_a^5
+      + 2295*t*i_a^4*i_b*i_c - 57*t*i_a^4*i_b - 134*t*i_a^4 - 11*t*i_a^3 + 28*t*i_a^2 + 14*t*i_a
+      + 7*t) * e2 + (-16*i_a^4*(75*invAUV*i_a^3*i_b*i_c - 15*invAUV*i_a^3*i_b - 3*invAUV*i_a^3
+      + invAUV - 285*t*i_a^4*i_b*i_c + 57*t*i_a^4*i_b + 67*t*i_a^3 - 7*t)) * e3
+      + (48*i_a^4*i_b*(15*invAUV*i_a^3*i_b
+      + 3*invAUV*i_a^3 - invAUV - 57*t*i_a^4*i_b - 67*t*i_a^3 + 7*t)) * e5
 
 /-- **Minimal-SM 1-loop coupling-triangle RG invariant:**
 `smTriangleInv = 115 α₁⁻¹ - 333 α₂⁻¹ + 218 α₃⁻¹` (`= 30 · ((b₂ - b₃)α₁⁻¹ + (b₃ - b₁)α₂⁻¹ + (b₁ - b₂)α₃⁻¹)`). -/
 def smTriangleInv (invA1 invA2 invA3 : K) : K :=
   115 * invA1 - 333 * invA2 + 218 * invA3
+
+private theorem smTriangleInv_run_aux (invA1_0 invA2_0 invA3_0 t : K) :
+    smTriangleInv (runOneLoop1 invA1_0 t) (runOneLoop2 invA2_0 t) (runOneLoop3 invA3_0 t) =
+      smTriangleInv invA1_0 invA2_0 invA3_0 := by
+  have hb := sm_oneLoop_betas_three_gen (K := K)
+  unfold smTriangleInv runOneLoop1 runOneLoop2 runOneLoop3
+  rw [hb.1, hb.2.1, hb.2.2.1]
+  clear hb
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (t*(45780*i_a*i_b*i_c - 6327*i_a*i_b - 4715*i_a*i_c + 1526)) * e2
+      + (2*t*i_a*(31635*i_a*i_b*i_c - 6327*i_a*i_b - 4715*i_a*i_c + 1526)) * e3
+      + (-6*t*i_a*i_b*(6327*i_a*i_b - 1526)) * e5
 
 /-- `smTriangleInv` is **identically constant along every 1-loop SM RG trajectory** (regardless of
 boundary conditions), equals `69 α_EM⁻¹ - 402 α₂⁻¹ + 218 α₃⁻¹`, and vanishes if and only if the
@@ -845,39 +926,70 @@ theorem smTriangleInv_oneLoop_rg_invariant (invA1_0 invA2_0 invA3_0 t : K) :
       smTriangleInv invA1_0 invA2_0 invA3_0 ∧
     smTriangleInv invA1_0 invA2_0 invA3_0 =
       69 * invAlphaEMOf invA1_0 invA2_0 - 402 * invA2_0 + 218 * invA3_0 := by
+  refine ⟨smTriangleInv_run_aux invA1_0 invA2_0 invA3_0 t, ?_⟩
+  unfold smTriangleInv invAlphaEMOf
+  linear_combination (-115 * invA1_0) * (mul_invOf_self (3 : K))
+
+private theorem unification_aux12 [Invertible (109 : K)] (invA1 invA2 : K) :
+    runOneLoop1 invA1 ((invA2 - invA1) * (15 * ⅟(109 : K))) =
+      runOneLoop2 invA2 ((invA2 - invA1) * (15 * ⅟(109 : K))) := by
   have hb := sm_oneLoop_betas_three_gen (K := K)
-  simp only [invOf_eq_inv] at hb
-  refine ⟨?_, ?_⟩
-  · unfold smTriangleInv runOneLoop1 runOneLoop2 runOneLoop3
-    rw [hb.1, hb.2.1, hb.2.2.1]
-    ring
-  · unfold smTriangleInv invAlphaEMOf
-    ring
+  unfold runOneLoop1 runOneLoop2
+  rw [hb.1, hb.2.1]
+  clear hb
+  have e9 : (109 : K) * ⅟(109 : K) = 1 := mul_invOf_self _
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(109 : K) = i_e at *
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (-(invA1 - invA2)*(3270*i_e*i_a*i_b*i_c - 285*i_e*i_a*i_b
+      - 615*i_e*i_a*i_c + 1)) * e9
+      + (-109*i_e*(invA1 - invA2)*(3270*i_e*i_a*i_b*i_c - 285*i_e*i_a*i_b - 615*i_e*i_a*i_c
+      + 1)) * e2 + (-218*i_e*i_a*(invA1 - invA2)*(1425*i_e*i_a*i_b*i_c - 285*i_e*i_a*i_b
+      - 615*i_e*i_a*i_c + 1)) * e3 + (654*i_e*i_a*i_b*(invA1 - invA2)*(285*i_e*i_a*i_b - 1)) * e5
+
+private theorem unification_aux23 [Invertible (109 : K)] (invA1 invA2 invA3 : K)
+    (htri : smTriangleInv invA1 invA2 invA3 = 0) :
+    runOneLoop2 invA2 ((invA2 - invA1) * (15 * ⅟(109 : K))) =
+      runOneLoop3 invA3 ((invA2 - invA1) * (15 * ⅟(109 : K))) := by
+  have hb := sm_oneLoop_betas_three_gen (K := K)
+  unfold runOneLoop2 runOneLoop3
+  rw [hb.2.1, hb.2.2.1]
+  clear hb
+  unfold smTriangleInv at htri
+  have e9 : (109 : K) * ⅟(109 : K) = 1 := mul_invOf_self _
+  have e2 : (2 : K) * ⅟(2 : K) = 1 := mul_invOf_self _
+  have e3 : (3 : K) * ⅟(3 : K) = 1 := mul_invOf_self _
+  have e5 : (5 : K) * ⅟(5 : K) = 1 := mul_invOf_self _
+  generalize ⅟(109 : K) = i_e at *
+  generalize ⅟(2 : K) = i_a at *
+  generalize ⅟(3 : K) = i_b at *
+  generalize ⅟(5 : K) = i_c at *
+  · linear_combination (-3*i_e*i_a*i_b) * htri + (-630*invA1*i_e*i_a*i_b + 105*invA1*i_e
+      + 630*invA2*i_e*i_a*i_b - 105*invA2*i_e - invA2 + invA3) * e9
+      + (109*i_e*(105*invA1*i_e - 105*invA2*i_e - invA2 + invA3)) * e2
+      + (218*i_e*i_a*(105*invA1*i_e - 105*invA2*i_e - invA2 + invA3)) * e3
 
 /-- **Exact criterion for single-step 1-loop SM gauge unification:**
 There exists a log-scale `t` at which `runOneLoop1 invA1 t = runOneLoop2 invA2 t = runOneLoop3 invA3 t`
-if and only if `smTriangleInv invA1 invA2 invA3 = 0`. -/
-theorem sm_oneLoop_unification_iff_triangle_zero (invA1 invA2 invA3 : K) :
+if and only if `smTriangleInv invA1 invA2 invA3 = 0`.
+Over any commutative ring in which `2, 3, 5, 109` are invertible (the meeting scale is
+`t* = (15 / 109)(α₂⁻¹ - α₁⁻¹)`). -/
+theorem sm_oneLoop_unification_iff_triangle_zero [Invertible (109 : K)] (invA1 invA2 invA3 : K) :
     (∃ t : K, runOneLoop1 invA1 t = runOneLoop2 invA2 t ∧
       runOneLoop2 invA2 t = runOneLoop3 invA3 t) ↔
       smTriangleInv invA1 invA2 invA3 = 0 := by
-  have hb := sm_oneLoop_betas_three_gen (K := K)
-  simp only [invOf_eq_inv] at hb
   constructor
   · rintro ⟨t, h12, h23⟩
-    have hinv := (smTriangleInv_oneLoop_rg_invariant invA1 invA2 invA3 t).1
+    have hinv := smTriangleInv_run_aux invA1 invA2 invA3 t
     rw [← hinv, h12, h23]
     unfold smTriangleInv
     ring
   · intro htri
-    refine ⟨(invA2 - invA1) * (15 / 109 : K), ?_, ?_⟩
-    · unfold runOneLoop1 runOneLoop2
-      rw [hb.1, hb.2.1]
-      ring
-    · unfold runOneLoop2 runOneLoop3
-      rw [hb.2.1, hb.2.2.1]
-      unfold smTriangleInv at htri
-      linear_combination -(1 / 218 : K) * htri
+    exact ⟨_, unification_aux12 invA1 invA2, unification_aux23 invA1 invA2 invA3 htri⟩
 
 end AlgebraicIdentities
 
@@ -918,8 +1030,12 @@ theorem sweedler_low_threshold_weinberg_gt_thirtyThree_hundredths_of_unit_log
     (33 / 100 : F) < sinSqThetaWOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t) := by
   set invEM := invAlphaEMOf (runOneLoop1 invAUV t) (runOneLoop2 invAUV t)
   have hEM_pos : 0 < invEM := by linarith
-  have hgqw := (georgi_quinn_weinberg_oneLoop_identity invAUV t hEM_pos.ne').2
+  have hgqw := (georgi_quinn_weinberg_oneLoop_identity invAUV t
+    (isUnit_iff_ne_zero.mpr hEM_pos.ne')).2
   rw [hgqw]
+  simp only [invOf_eq_inv, Ring.inverse_eq_inv']
+  have hform : 109 * ((2 : F)⁻¹ ^ 3 * (3 : F)⁻¹) * t * invEM⁻¹ = (109 / 24 : F) * t / invEM := by
+    ring
   -- `(109/24) t / α⁻¹ < 9/200 = 3/8 - 33/100`, since `(9/200) α⁻¹ ≥ (9/200)(10900/108) = 109/24`
   have hdiv : (109 / 24 : F) * t / invEM < 9 / 200 := by
     rw [div_lt_iff₀ hEM_pos]

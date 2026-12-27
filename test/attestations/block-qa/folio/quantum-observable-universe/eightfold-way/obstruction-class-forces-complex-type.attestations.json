@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type",
+    "path": "folio/quantum-observable-universe/eightfold-way/obstruction-class-forces-complex-type"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f5dabcf5b90",
+          "ts": "2f95efc2c297"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:56.052491Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/ObstructionClassForcesComplexType.lean and ObstructionH2.lean (rc=0); #print axioms not_selfDual_of_obs_ne_zero and ObstructionH2.cls_eq_zero_of_cohomologous_neg = propext, Classical.choice, Quot.sound. Part 1: the class ObstructionDuality (obs_dual: obs(dual rho) = -obs rho; obs_congr: Iso implies equal obs) is exactly the two hypotheses the .md states; not_selfDual_of_obs_ne_zero is the contrapositive form, and 2 is invertible in ZMod 3 (eq_zero_of_eq_neg_zmod_three). Part 2: Z2, B2 and H2 = Z2/B2 for the trivial action on ZMod 3 (ObstructionH2.lean:65-101); cls_eq_zero_of_cohomologous_neg :143 is the cocycle statement, with no hypotheses. The application paragraph is conditional ('granted the two hypotheses and the computational step') and says the cocycle lemmas build no instance. Nit, not in the .md: the Lean file header still says 'NOT YET FORMALISED' above the CocycleModel section that formalises the group theory."
+      }
+    ]
+  }
+}

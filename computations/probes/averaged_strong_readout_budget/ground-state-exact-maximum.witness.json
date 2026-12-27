@@ -315,5 +315,8 @@
    "swap_search_optimal": false
   }
  ],
- "wall_seconds": 5705
+ "wall_seconds": 5705,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "stamped by hand to match exact_maximum_ip.py, which evaluates at mtc.q_at (proton) and stamps proton in source; a full re-run is a multi-hour integer-program sweep"
 }

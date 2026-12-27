@@ -189,7 +189,6 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-ports-beta-leptons-intro",
         "per-nucleon-port-budget",
-        "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "hbar-derivative-reading",
         "np-split-galois-pairing",
@@ -527,6 +526,10 @@ export default chapter({
         "algebraic-gns-completion",
         "algebraic-gns-embedding-interpretation",
         "non-commutative-probability-dictionary-table-data",
+        "q-plancherel-identities",
+        "q-plancherel-identities-proof",
+        "q-plancherel-row-law",
+        "q-plancherel-row-law-proof",
         "q-plancherel-asymptotic-skeleton",
         "centered-hecke-variance-positive-interpretation",
         "centered-hecke-variance-positive-table-data",

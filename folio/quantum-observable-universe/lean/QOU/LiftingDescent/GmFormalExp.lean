@@ -176,6 +176,18 @@ theorem formalLog_gmExp {h : K⟦X⟧} (h0 : constantCoeff h = 0) : formalLog (g
 theorem gmExp_formalLog {f : K⟦X⟧} (hf : constantCoeff f = 1) : gmExp (formalLog f) = f :=
   formalLog_injective (constantCoeff_gmExp _) hf (formalLog_gmExp (constantCoeff_formalLog f))
 
+/-- **Uniqueness of `exp h`:** a series `E` with constant term `1` and `E′ = h′ E` is `gmExp h`,
+for `h` with constant term `0`. (Its logarithm has constant term `0` and derivative `h′`, so it is
+`h`; then `E = exp (log E) = exp h`.) -/
+theorem eq_gmExp_of_derivative {h E : K⟦X⟧} (h0 : constantCoeff h = 0)
+    (hE0 : constantCoeff E = 1) (hE : d⁄dX K E = d⁄dX K h * E) : E = gmExp h := by
+  have hlog : formalLog E = h := by
+    apply derivative.ext
+    · rw [derivative_formalLog, hE, mul_assoc,
+        mul_inverse_eq_one (by rw [hE0]; exact isUnit_one), mul_one]
+    · rw [constantCoeff_formalLog, h0]
+  rw [← hlog, gmExp_formalLog hE0]
+
 /-- **`exp` is a homomorphism `G_a → G_m`.** -/
 theorem gmExp_add {h₁ h₂ : K⟦X⟧} (h₁0 : constantCoeff h₁ = 0) (h₂0 : constantCoeff h₂ = 0) :
     gmExp (h₁ + h₂) = gmExp h₁ * gmExp h₂ := by
@@ -238,6 +250,32 @@ theorem coeff_gmExp_half (k : ℕ) :
   push_cast
   rw [div_pow, one_pow, one_div, one_div, ← mul_inv, mul_comm (2 ^ k : ℚ), mul_inv_cancel₀
     (by positivity)]
+
+/-- **`prop:gm-formal-exponential`, items 1–3.** (1) over any commutative ring `A` with a
+divided-power ideal `(I, γ)`: `exp_γ(aX)` has constant term `1`, is additive in `a ∈ I` and solves
+`E′ = aE`; (2) over a `ℚ`-algebra `K`, for `h` with constant term `0`, `exp h` has constant term
+`1` and solves `E′ = h′E`, it is the only such series, `log (exp h) = h`, and `exp (log f) = f`
+for `f` with constant term `1`; (3) `exp (a t) = exp_γ(a t)` for every divided-power ideal of `K`
+containing `a`, by the uniqueness in (2): both sides have constant term `1` and solve `E′ = aE`. -/
+theorem gm_formal_exponential {A : Type*} [CommRing A] {I : Ideal A} (hI : DividedPowers I) :
+    ((∀ a ∈ I, constantCoeff (gmExpDP hI a) = 1) ∧
+      (∀ a ∈ I, ∀ b ∈ I, gmExpDP hI (a + b) = gmExpDP hI a * gmExpDP hI b) ∧
+      (∀ a ∈ I, d⁄dX A (gmExpDP hI a) = C a * gmExpDP hI a)) ∧
+    ((∀ h : K⟦X⟧, constantCoeff h = 0 →
+        constantCoeff (gmExp h) = 1 ∧ d⁄dX K (gmExp h) = d⁄dX K h * gmExp h ∧
+        (∀ E : K⟦X⟧, constantCoeff E = 1 → d⁄dX K E = d⁄dX K h * E → E = gmExp h) ∧
+        formalLog (gmExp h) = h) ∧
+      (∀ f : K⟦X⟧, constantCoeff f = 1 → gmExp (formalLog f) = f)) ∧
+    (∀ {J : Ideal K} (hJ : DividedPowers J) {a : K}, a ∈ J → gmExp (C a * X) = gmExpDP hJ a) :=
+  ⟨⟨fun _ ha => constantCoeff_gmExpDP hI ha, fun _ ha _ hb => gmExpDP_add hI ha hb,
+      fun _ ha => derivative_gmExpDP hI ha⟩,
+    ⟨fun _ h0 => ⟨constantCoeff_gmExp _, derivative_gmExp _,
+        fun _ hE0 hE => eq_gmExp_of_derivative h0 hE0 hE, formalLog_gmExp h0⟩,
+      fun _ hf => gmExp_formalLog hf⟩,
+    @fun _ hJ a ha => (eq_gmExp_of_derivative (h := C a * X) (by simp)
+      (constantCoeff_gmExpDP hJ ha) (by
+        rw [derivative_gmExpDP hJ ha, Derivation.leibniz, derivative_C, derivative_X]
+        simp)).symm⟩
 
 end
 

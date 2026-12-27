@@ -25,7 +25,7 @@
     "divided-powers",
     "hurwitz-series"
   ],
-  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.IsShuffleGroupLikeDP.chenSigMulDP",
+  "leanRef": "qou:QOU.Torsion.ChenMultiplicativeIntegralBridge.chen_signature_divided_powers",
   "text": "chen-signature-divided-powers.md",
   "provenance": "authored"
 }

@@ -364,7 +364,12 @@ theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, kop_diag_mul, ← kop_diag_one]
   congr 1; funext i j; split_ifs
-  · fin_cases i <;> simp <;> field_simp
+  · fin_cases i <;> simp [bm4, bm3, bm2]
+    · linear_combination (1) * (mul_inv_cancel₀ bm4)
+        + ((hB (-4) q)*(hB (-4) q)⁻¹) * (mul_inv_cancel₀ bm3)
+        + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
+    · linear_combination (1) * (mul_inv_cancel₀ bm3)
+        + ((hB (-3) q)*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
   · rfl
 
 theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
@@ -373,7 +378,12 @@ theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, kop_diag_mul, ← kop_diag_one]
   congr 1; funext i j; split_ifs
-  · fin_cases i <;> simp <;> field_simp
+  · fin_cases i <;> simp [bm4, bm3, bm2]
+    · linear_combination (1) * (mul_inv_cancel₀ bm4)
+        + ((hB (-4) q)*(hB (-4) q)⁻¹) * (mul_inv_cancel₀ bm3)
+        + ((hB (-4) q)*(hB (-3) q)*(hB (-4) q)⁻¹*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
+    · linear_combination (1) * (mul_inv_cancel₀ bm3)
+        + ((hB (-3) q)*(hB (-3) q)⁻¹) * (mul_inv_cancel₀ bm2)
   · rfl
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(4,1)`, exactly as in `hoefsmit_mpmath.py`. -/

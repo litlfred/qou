@@ -15,6 +15,7 @@ export default conjecture({
   uses: [
     "conj:hyperbolic-volume-transcendence",
   ],
+  cites: ["calegari-dimitrov-tang2024"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): QOU.Transcendental.Volumes.{BorromeanVolumeIrrational,FigureEightVolumeIrrational,FiveTwoVolumeIrrational,QOUVolumesIrrational,volFiveTwoBloch}" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): (`borromeanVolumeIrrational_iff`)" },
