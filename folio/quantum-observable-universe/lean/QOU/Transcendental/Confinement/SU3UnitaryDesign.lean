@@ -131,7 +131,8 @@ theorem exists_design (h3 : Module.finrank ℂ V = 3) :
         E 0 0 * E 1 1 * E 2 2 - E 0 0 * E 1 2 * E 2 1 - E 0 1 * E 1 0 * E 2 2 +
           E 0 1 * E 1 2 * E 2 0 + E 0 2 * E 1 0 * E 2 1 - E 0 2 * E 1 1 * E 2 0 := by
       refine ((LinearMap.toMatrix b.toBasis b.toBasis (H i : V →ₗ[ℂ] V)).det_fin_three).trans ?_
-      simp only [he]; rfl
+      repeat erw [he]
+      rfl
     rw [hD]
     have ha : ∀ a : ZMod 3, a = 0 ∨ a = 1 ∨ a = 2 := by decide
     simp only [E]
