@@ -1,0 +1,15 @@
+---
+# qou-sy41
+title: 'Cited result in Lean: Sauloy 2004, Proposition 4.1 (the Lie algebra sheaf of the Stokes sheaf is a vector bundle)'
+status: in-progress
+type: task
+priority: normal
+created_at: 2026-12-27T17:30:00Z
+updated_at: 2026-12-27T17:30:00Z
+---
+
+Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-math-0409393v1#proposition:4.1`, cited in `MathlibExt/RSZIsoformalInterface.lean`, rung not-extracted.
+
+**Goal.** Ring-first where algebraic: sections of the sheaf are the holomorphic sections of the bundle of End^{>0}(M_0), and the flatness filtration is the one given by the grading by slopes.
+
+**Done when.** The audit reports the claim as proved and the pull request is merged.
