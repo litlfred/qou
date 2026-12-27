@@ -38,3 +38,14 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 One improvement, optional, and no further reading needed if made as written:
 1. In item 2 the hypothesis "every permutation is the position of two flags" follows from item 3 when q ≥ 1 and there is a flag, since q^l(w) > 0 (`card_pos`). So the map is injective for every such lattice with q ≥ 1, for example for every finite projective plane. State it with q ≥ 1 and a flag; the present form can stay as a lemma. For q = 0 and n ≥ 1 the only position is the identity, and the map is not injective.
 2. Scope note: a finite division ring is a field (Wedderburn), so "for every finite division ring" is no larger class. Say that the proof does not use commutativity.
+
+2026-12-27, second reading of the version for simple modules (files in `flag-hecke/v3/`), by "Prove cited formal-group results in Lean" (not the author). **Signed again**: `exists_comp`, `exists_hom`, `hasOrder`, `pos_basisFlag`, `exists_adapted`, `pos_eq_iff`, `commutes_iff`, `mem_range_iff_equivariant`, `card_flags`, `card_flags_mul_card_stabilizer`, `exists_pos_eq`, `heckeHom_injective_of_pos`, and the page with its proof. Read, not compiled again by me.
+
+- `hasOrder`: a middle element y ≠ x contains a map w = a' + u d + v c with c ≠ 0. After composing with c⁻¹ it contains v + u (d c⁻¹), so y is on the list. Two different λ, μ in one y would put u, and then v, into y. Right, and the order of composition u∘λ is the one in the text.
+- `exists_adapted`: the maps v_i exist by the definition of the position, their sum is injective by the largest nonzero term and surjective by climbing the flag d. Both flags are then the flags of this decomposition. Right.
+- `pos_eq_iff`: g = b⁻¹ followed by b'. Right.
+- For A = S = K the endomorphisms of S number |K| (`card_end_self`), so the vector space case is included.
+
+Two small changes to the text, no further reading needed:
+1. Proof, "the element v_i(s_i) would lie in d_{i-1}": add why this is impossible. S is simple, so if one nonzero element of S goes into d_{i-1}, all of S does (`in_of_mem`), against the choice of v_i.
+2. Page: "suppose that the lattice Λ of its submodules is finite" follows from q being finite, because the submodules of S^{n+1} correspond to the subspaces of a space of dimension n+1 over the finite division ring End(S). Either say so, or keep it as a hypothesis, as Lean does.

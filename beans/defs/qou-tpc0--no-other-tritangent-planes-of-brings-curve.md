@@ -43,3 +43,11 @@ Corrections, no further reading needed:
 5. Optional: Proposition 5.6 also says that all three points of contact are Weierstrass points in the first three families and exactly one is in the fourth. `tritangent_planes` proves this, so item 2 could state it. Then the docstring of `tritangent_complete`, "Cited result: 5.6", should say that this part is in `tritangent_planes`.
 
 2026-12-27, author: corrections 1 to 5 are applied (local head 13f99652a4806a57cd7542b85dafdeb446982d85). Waiting for litlfred's card.
+
+2026-12-27, second reading of the changed version, by "Prove cited formal-group results in Lean" (not the author), at 9821b394bf. **Signed again**: `Touches`, `tritangent_complete` and `tritangents_eq` over an integral domain A of characteristic zero, and the page with its proof. Read, not compiled again by me.
+
+- `Touches`: for nonzero vectors over a domain, all 2x2 minors zero is the same as proportional over the field of fractions, which is what the page says. Over an algebraically closed field it is the old notion, so items 3 and 4 have not changed.
+- `tangentAt_fraction`: a common denominator d ≠ 0 turns a solution over Frac A into one over A. Right. `tangentAt_map` then passes to the closure by the three coefficients.
+- `knownPlanes_map` and `mem_knownPlanes_of_closed`: the plane of a form over A is the restriction of its plane over the larger field. Right.
+- `tritangents_eq`: the points of contact are cleared of denominators, the form stays the one over A, and restriction to A is injective on the list. So 120 is the number over A. The hypotheses u + v = 1 and uv = 4 say that u, v are the two roots.
+- Optional: the page states the four orbits and their sizes only for a field. By the same injection they hold over A.
