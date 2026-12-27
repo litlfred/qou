@@ -236,6 +236,24 @@ export default chapter({
     }),
 
     section({
+      title: "The Isospin Casimir on n Strands",
+      label: "sec:casimir-on-n-strands",
+      blocks: [
+        "intro-casimir-on-n-strands",
+        "jucys-murphy-sum-is-casimir",
+        "jucys-murphy-sum-is-casimir-proof",
+        "casimir-quadratic-one-more-strand",
+        "casimir-quadratic-one-more-strand-proof",
+        "casimir-polynomial-n-strands",
+        "casimir-polynomial-n-strands-proof",
+        "lowering-inverse-opposite-weights",
+        "lowering-inverse-opposite-weights-proof",
+        "bond-sum-trace-isospin",
+        "bond-sum-trace-isospin-proof",
+      ],
+    }),
+
+    section({
       title: "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
       label: "sec:kirchhoff-port-few-body-bbn",
       blocks: [

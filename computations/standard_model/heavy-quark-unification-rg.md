@@ -52,7 +52,7 @@ Each arm's `alpha_s(M_Z(q_0))` uses that arm's own `m_c(m_c)`, `m_b(m_b)` as hea
 
 ## 3. Left–Right Bidoublet Stage: b–τ, GJ and the Premise-B Charm Lock at `M_U = Lambda_EWB` (`selected = none`)
 
-Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running `M_U -> M_R(k_R)`; P1 `y_t(M_R(k_R)) = g_U(k_R)`. Left–right Yukawa betas derived from QOU content (complex bidoublet, chi doublets, `s = 0`, `y_nu = 0`): `(c_self, c_btau, c_ct) = (5, 4, 2)` plus the strange mixing term `6 X y_t^2`. The conventions `Y_SM`, `Y_BD` are dropped. Matching below `M_R`: BD-1 (one doublet light, `N_H = 1`) and BD-III (both light, type III). Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at `f = 0`. Every row is at its own `alpha_s` threshold fixed point. `m_d` is incomplete (omits the `y_u` term). Open choices are listed in the witness. No arm is selected.
+Implements P2 as restated in PR #15476: `y_b = y_tau` at `M_U = Lambda_EWB(q_0)`; `G_3221` running `M_U -> M_R(k_R)`; P1 `y_t(M_R(k_R)) = g_U(k_R)`. Left–right Yukawa betas derived from QOU content (complex bidoublet, chi doublets, `s = 0`, `y_nu = 0`): `(c_self, c_btau, c_ct) = (5, 4, 2)` plus the strange mixing term `6 X y_t^2`. The conventions `Y_SM`, `Y_BD` are dropped. Matching below `M_R`: BD-1 (one doublet light, `N_H = 1`) and BD-III (both light, type III; **excluded** by the N12 one-electroweak-doublet count, owner decision `cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA`, shown only as a display arm and left out of every bracket); the three-stage arm BD-3stage is in section 3b. Gauge content: chi doublets `(1,1,0)` and Delta triplets `(1,0,1)` at `f = 0`. Every row is at its own `alpha_s` threshold fixed point. `m_d` is incomplete (omits the `y_u` term). Open choices are listed in the witness. No arm is selected.
 
 ### `BD1_one_doublet_light__chi_doublets_1_1_0`
 
@@ -108,9 +108,11 @@ BD-1: one bidoublet doublet light (D_2 heavy at M_R); SM N_H = 1 below M_R, Yuka
 | `16` | `GJ_minus_q_minus4_qdim3` | `0.11481` | `5.9237` | `2.5330` | `198.41` | `176.006` |
 | `16` | `GJ_norm_qdim3` | `0.11697` | `6.0213` | `1.3450` | `135.56` | `177.112` |
 
-### `BD3_both_doublets_light__chi_doublets_1_1_0`
+### `BD3_both_doublets_light__chi_doublets_1_1_0` — EXCLUDED (display only)
 
 BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with the same Yukawa part (5, 4, 2) and strange term, gauge b = (21/5, -3, -7); gauge content (N_Phi, N_chi, N_Delta) = (1, 1, 0): chi_L + chi_R doublets, the content the bidoublet betas assume (folio F6 reading; Lean F6MinimalFundamentalBreakingPremise is a named premise; F6 open).
+
+Excluded: N12 one-electroweak-doublet count (the N12 carrier reading allows exactly one electroweak Higgs doublet (F18 audit, Lean no_fourth_carrier; PR #20158, docs/audits/2026-12-26-h2-second-doublet.md); BD-III keeps two doublets light down to M_Z. Structural reason; no comparison with data enters); owner 2026-12-26 21:41Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA, option 'Exclude it, add scanned 3-stage arm'. Not in any bracket.
 
 | `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
 |---:|---|---:|---:|---:|---:|---:|
@@ -135,9 +137,11 @@ BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with
 | `16` | `GJ_minus_q_minus4_qdim3` | `0.11541` | `4.2978` | `2.5394` | `178.71` | `171.411` |
 | `16` | `GJ_norm_qdim3` | `0.11759` | `4.3703` | `1.3485` | `126.92` | `172.492` |
 
-### `BD3_both_doublets_light__delta_triplets_1_0_1_f_zero`
+### `BD3_both_doublets_light__delta_triplets_1_0_1_f_zero` — EXCLUDED (display only)
 
 BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with the same Yukawa part (5, 4, 2) and strange term, gauge b = (21/5, -3, -7); gauge content (1, 0, 1): Delta_L + Delta_R triplets (the earlier producer slopes) with Majorana couplings f_L = f_R = 0 named; general f is open.
+
+Excluded: N12 one-electroweak-doublet count (the N12 carrier reading allows exactly one electroweak Higgs doublet (F18 audit, Lean no_fourth_carrier; PR #20158, docs/audits/2026-12-26-h2-second-doublet.md); BD-III keeps two doublets light down to M_Z. Structural reason; no comparison with data enters); owner 2026-12-26 21:41Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA, option 'Exclude it, add scanned 3-stage arm'. Not in any bracket.
 
 | `k_R` | GJ arm | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
 |---:|---|---:|---:|---:|---:|---:|
@@ -161,5 +165,67 @@ BD-III: both bidoublet doublets light; type-III two-doublet model below M_R with
 | `16` | `GJ_minus_q_plus4_qdim3` | `0.12028` | `4.4361` | `0.8064` (edge) | `89.339` | `175.107` |
 | `16` | `GJ_minus_q_minus4_qdim3` | `0.11539` | `4.2733` | `2.5636` | `178.27` | `172.700` |
 | `16` | `GJ_norm_qdim3` | `0.11757` | `4.3451` | `1.3598` | `126.73` | `173.779` |
+
+## 3b. Three-Stage Bidoublet Arm BD-3stage: `k_H` Scanned (`selected = none`)
+
+Owner decision `cmsg_01CLiYvjTLE97k3bqmy2GDQM9sFztGq9RpQAVv5dY4x8YA` (2026-12-26, "Exclude it, add scanned 3-stage arm"). `G_3221` above `M_R(k_R)` with the bidoublet betas; both bidoublet doublets light on `M_H2 -> M_R` (BD-III running); one light doublet below `M_H2` (BD-1 running, SM `N_H = 1`). `M_H2^(k_H) = M_Z(q_0) (q_0^2 - 1)^(-k_H)`; `k_H = 0` (two doublets at `M_Z`) is excluded with BD-III; every rung `1 <= k_H <= k_R` (`M_H2 <= M_R`) is computed, each row at its own `alpha_s` fixed point. `k_H = k_R` empties the two-doublet stage and reproduces BD-1. No rung is picked.
+
+Bracket over `k_H` and `k_R in {12..16}`, per gauge content and GJ arm:
+
+| arm | GJ arm | fixed points | `alpha_s(M_Z)*` | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV | `m_t^pole` GeV |
+|---|---|---:|---|---|---|---|---|
+| `BD3stage__chi_doublets_1_1_0` | `GJ_classical_3` | 70/70 | `[0.11692, 0.11770]` | `[4.456, 6.010]` | `[1.265, 1.375]` | `[128.9, 137.5]` | `[160.94, 175.70]` |
+| `BD3stage__chi_doublets_1_1_0` | `GJ_minus_q_plus4_qdim3` | 70/70 | `[0.11967, 0.12043]` | `[4.552, 6.136]` | `[0.752, 0.801]` | `[89.64, 93.47]` | `[162.19, 177.09]` |
+| `BD3stage__chi_doublets_1_1_0` | `GJ_minus_q_minus4_qdim3` | 70/70 | `[0.11483, 0.11552]` | `[4.384, 5.916]` | `[2.309, 2.538]` | `[179.8, 198.4]` | `[159.94, 174.64]` |
+| `BD3stage__chi_doublets_1_1_0` | `GJ_norm_qdim3` | 70/70 | `[0.11700, 0.11779]` | `[4.459, 6.014]` | `[1.240, 1.347]` | `[127.4, 135.8]` | `[160.98, 175.74]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `GJ_classical_3` | 70/70 | `[0.11688, 0.11764]` | `[4.431, 6.017]` | `[1.284, 1.387]` | `[128.7, 137.4]` | `[163.36, 177.06]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `GJ_minus_q_plus4_qdim3` | 70/70 | `[0.11964, 0.12040]` | `[4.528, 6.143]` | `[0.760, 0.806]` | `[89.56, 93.44]` | `[164.62, 178.46]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `GJ_minus_q_minus4_qdim3` | 70/70 | `[0.11481, 0.11549]` | `[4.361, 5.923]` | `[2.349, 2.562]` | `[179.4, 198.4]` | `[162.36, 176.00]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `GJ_norm_qdim3` | 70/70 | `[0.11697, 0.11773]` | `[4.434, 6.021]` | `[1.259, 1.359]` | `[127.2, 135.6]` | `[163.40, 177.11]` |
+
+Per `k_R`, range over the scanned `k_H` rungs:
+
+| arm | `k_R` | `k_H` | GJ arm | `m_b(m_b)` GeV | `m_c(m_c)` GeV | `m_s(2 GeV)` MeV |
+|---|---:|---|---|---|---|---|
+| `BD3stage__chi_doublets_1_1_0` | `12` | `1..12` | `GJ_classical_3` | `[4.711, 5.756]` | `[1.265, 1.273]` | `[131.8, 137.5]` |
+| `BD3stage__chi_doublets_1_1_0` | `12` | `1..12` | `GJ_minus_q_plus4_qdim3` | `[4.811, 5.875]` | `[0.752, 0.756]` | `[91.07, 93.47]` |
+| `BD3stage__chi_doublets_1_1_0` | `12` | `1..12` | `GJ_minus_q_minus4_qdim3` | `[4.633, 5.662]` | `[2.309, 2.325]` | `[185.2, 197.9]` |
+| `BD3stage__chi_doublets_1_1_0` | `12` | `1..12` | `GJ_norm_qdim3` | `[4.714, 5.760]` | `[1.240, 1.248]` | `[130.2, 135.8]` |
+| `BD3stage__chi_doublets_1_1_0` | `13` | `1..13` | `GJ_classical_3` | `[4.643, 5.810]` | `[1.291, 1.300]` | `[131.0, 137.4]` |
+| `BD3stage__chi_doublets_1_1_0` | `13` | `1..13` | `GJ_minus_q_plus4_qdim3` | `[4.742, 5.931]` | `[0.763, 0.768]` | `[90.68, 93.36]` |
+| `BD3stage__chi_doublets_1_1_0` | `13` | `1..13` | `GJ_minus_q_minus4_qdim3` | `[4.566, 5.716]` | `[2.364, 2.382]` | `[183.8, 197.9]` |
+| `BD3stage__chi_doublets_1_1_0` | `13` | `1..13` | `GJ_norm_qdim3` | `[4.646, 5.814]` | `[1.265, 1.274]` | `[129.4, 135.6]` |
+| `BD3stage__chi_doublets_1_1_0` | `14` | `1..14` | `GJ_classical_3` | `[4.577, 5.870]` | `[1.316, 1.327]` | `[130.3, 137.3]` |
+| `BD3stage__chi_doublets_1_1_0` | `14` | `1..14` | `GJ_minus_q_plus4_qdim3` | `[4.676, 5.993]` | `[0.774, 0.779]` | `[90.31, 93.27]` |
+| `BD3stage__chi_doublets_1_1_0` | `14` | `1..14` | `GJ_minus_q_minus4_qdim3` | `[4.503, 5.776]` | `[2.415, 2.437]` | `[182.4, 197.9]` |
+| `BD3stage__chi_doublets_1_1_0` | `14` | `1..14` | `GJ_norm_qdim3` | `[4.580, 5.874]` | `[1.290, 1.300]` | `[128.7, 135.5]` |
+| `BD3stage__chi_doublets_1_1_0` | `15` | `1..15` | `GJ_classical_3` | `[4.515, 5.937]` | `[1.339, 1.351]` | `[129.6, 137.3]` |
+| `BD3stage__chi_doublets_1_1_0` | `15` | `1..15` | `GJ_minus_q_plus4_qdim3` | `[4.612, 6.061]` | `[0.784, 0.790]` | `[89.96, 93.21]` |
+| `BD3stage__chi_doublets_1_1_0` | `15` | `1..15` | `GJ_minus_q_minus4_qdim3` | `[4.442, 5.843]` | `[2.464, 2.488]` | `[181.1, 198.1]` |
+| `BD3stage__chi_doublets_1_1_0` | `15` | `1..15` | `GJ_norm_qdim3` | `[4.518, 5.941]` | `[1.312, 1.324]` | `[128.0, 135.5]` |
+| `BD3stage__chi_doublets_1_1_0` | `16` | `1..16` | `GJ_classical_3` | `[4.456, 6.010]` | `[1.361, 1.375]` | `[128.9, 137.3]` |
+| `BD3stage__chi_doublets_1_1_0` | `16` | `1..16` | `GJ_minus_q_plus4_qdim3` | `[4.552, 6.136]` | `[0.794, 0.801]` | `[89.64, 93.18]` |
+| `BD3stage__chi_doublets_1_1_0` | `16` | `1..16` | `GJ_minus_q_minus4_qdim3` | `[4.384, 5.916]` | `[2.509, 2.538]` | `[179.8, 198.4]` |
+| `BD3stage__chi_doublets_1_1_0` | `16` | `1..16` | `GJ_norm_qdim3` | `[4.459, 6.014]` | `[1.334, 1.347]` | `[127.4, 135.5]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `12` | `1..12` | `GJ_classical_3` | `[4.672, 5.755]` | `[1.284, 1.292]` | `[131.5, 137.4]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `12` | `1..12` | `GJ_minus_q_plus4_qdim3` | `[4.772, 5.875]` | `[0.760, 0.764]` | `[90.94, 93.44]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `12` | `1..12` | `GJ_minus_q_minus4_qdim3` | `[4.595, 5.662]` | `[2.349, 2.366]` | `[184.5, 197.7]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `12` | `1..12` | `GJ_norm_qdim3` | `[4.675, 5.759]` | `[1.259, 1.267]` | `[129.9, 135.6]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `13` | `1..13` | `GJ_classical_3` | `[4.607, 5.811]` | `[1.308, 1.318]` | `[130.7, 137.3]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `13` | `1..13` | `GJ_minus_q_plus4_qdim3` | `[4.706, 5.933]` | `[0.771, 0.775]` | `[90.56, 93.33]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `13` | `1..13` | `GJ_minus_q_minus4_qdim3` | `[4.531, 5.718]` | `[2.399, 2.419]` | `[183.1, 197.7]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `13` | `1..13` | `GJ_norm_qdim3` | `[4.610, 5.815]` | `[1.282, 1.292]` | `[129.1, 135.5]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `14` | `1..14` | `GJ_classical_3` | `[4.545, 5.874]` | `[1.331, 1.342]` | `[130.0, 137.2]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `14` | `1..14` | `GJ_minus_q_plus4_qdim3` | `[4.643, 5.997]` | `[0.781, 0.786]` | `[90.20, 93.25]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `14` | `1..14` | `GJ_minus_q_minus4_qdim3` | `[4.471, 5.780]` | `[2.447, 2.469]` | `[181.8, 197.8]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `14` | `1..14` | `GJ_norm_qdim3` | `[4.548, 5.878]` | `[1.304, 1.315]` | `[128.4, 135.5]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `15` | `1..15` | `GJ_classical_3` | `[4.486, 5.942]` | `[1.352, 1.365]` | `[129.4, 137.2]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `15` | `1..15` | `GJ_minus_q_plus4_qdim3` | `[4.584, 6.067]` | `[0.790, 0.796]` | `[89.87, 93.19]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `15` | `1..15` | `GJ_minus_q_minus4_qdim3` | `[4.414, 5.849]` | `[2.491, 2.517]` | `[180.6, 198.0]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `15` | `1..15` | `GJ_norm_qdim3` | `[4.489, 5.946]` | `[1.325, 1.338]` | `[127.8, 135.5]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `16` | `1..16` | `GJ_classical_3` | `[4.431, 6.017]` | `[1.372, 1.387]` | `[128.7, 137.3]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `16` | `1..16` | `GJ_minus_q_plus4_qdim3` | `[4.528, 6.143]` | `[0.799, 0.806]` | `[89.56, 93.17]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `16` | `1..16` | `GJ_minus_q_minus4_qdim3` | `[4.361, 5.923]` | `[2.533, 2.562]` | `[179.4, 198.4]` |
+| `BD3stage__delta_triplets_1_0_1_f_zero` | `16` | `1..16` | `GJ_norm_qdim3` | `[4.434, 6.021]` | `[1.345, 1.359]` | `[127.2, 135.5]` |
 
 Comparison values (PDG 2024) are in `comparison_boundary_pdg2024` and the non-gating `comparison_checks_not_gating` block only; they select nothing.
