@@ -13,7 +13,7 @@ Archimedean step: T3 ffShape_im_pos   the place `Re y > 1/2`, `Im y > 0` of the 
 
 namespace QOU.Archimedean.FiveTwoFourTetrahedra
 
-open MeasureTheory Set Matrix
+open MeasureTheory Set
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles QOU.Core.RileyParabolicRepresentation
 open QOU.Core.RileyKnotGroups QOU.Core.RileyPoincareWords QOU.Core.FiveTwoFourTetrahedra
 open QOU.Core.MobiusDivisionRing

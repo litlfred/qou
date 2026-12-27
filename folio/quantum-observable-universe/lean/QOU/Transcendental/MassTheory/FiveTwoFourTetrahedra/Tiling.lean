@@ -14,7 +14,7 @@ Archimedean step: T3 four_tetrahedra_tile   Poincaré's polyhedron theorem
 
 namespace QOU.Archimedean.FiveTwoFourTetrahedra
 
-open MeasureTheory Set Matrix QOU.Archimedean.HyperbolicVolume
+open MeasureTheory Set QOU.Archimedean.HyperbolicVolume
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles QOU.Core.RileyParabolicRepresentation
 open QOU.Core.RileyKnotGroups QOU.Core.RileyPoincareWords QOU.Core.FiveTwoFourTetrahedra
 open QOU.Core.MobiusDivisionRing

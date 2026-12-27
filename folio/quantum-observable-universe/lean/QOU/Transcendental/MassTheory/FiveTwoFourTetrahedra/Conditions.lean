@@ -12,7 +12,7 @@ Archimedean step: T3 D54_conditions   the placed chimneys have these ideal verti
 
 namespace QOU.Archimedean.FiveTwoFourTetrahedra
 
-open MeasureTheory Set Matrix
+open MeasureTheory Set
 open QOU.Core.IdealGluingCombinatorics QOU.Core.IdealGluingCycles QOU.Core.RileyParabolicRepresentation
 open QOU.Core.RileyKnotGroups QOU.Core.RileyPoincareWords QOU.Core.FiveTwoFourTetrahedra
 open QOU.Core.MobiusDivisionRing
@@ -36,26 +36,35 @@ noncomputable def D54 : PlacedIdealGluing 4 where
 
 /-- **All hypotheses of Poincaré's theorem hold for the four tetrahedra.** -/
 theorem D54_conditions : D54.Conditions := by
-  -- a word in Riley's matrices acts on vectors by `wordAct`
+  -- a word in Riley's matrices acts on vectors by `wordAct`, entry by entry
   have act : ∀ (w : List Letter) (v : ℂ × ℂ),
-      ((wordVal rX (rY u₀) w : SL2C) : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ ![v.1, v.2] =
-        ![(wordAct u₀ w v).1, (wordAct u₀ w v).2] := by
+      wordVal rX (rY u₀) w 0 0 * v.1 + wordVal rX (rY u₀) w 0 1 * v.2 = (wordAct u₀ w v).1 ∧
+        wordVal rX (rY u₀) w 1 0 * v.1 + wordVal rX (rY u₀) w 1 1 * v.2 = (wordAct u₀ w v).2 := by
     intro w v
     induction w with
     | nil => simp [wordVal, wordAct]
     | cons l w ih =>
-      have e : wordVal rX (rY u₀) (l :: w) = letterVal rX (rY u₀) l * wordVal rX (rY u₀) w := by
-        simp [wordVal]
-      rw [e, Matrix.SpecialLinearGroup.coe_mul, ← Matrix.mulVec_mulVec, ih]
-      change _ = ![(letterAct u₀ l (wordAct u₀ w v)).1, (letterAct u₀ l (wordAct u₀ w v)).2]
+      have e : ∀ i j, wordVal rX (rY u₀) (l :: w) i j =
+          letterVal rX (rY u₀) l i 0 * wordVal rX (rY u₀) w 0 j + letterVal rX (rY u₀) l i 1 * wordVal rX (rY u₀) w 1 j :=
+        fun i j => by
+          rw [show wordVal rX (rY u₀) (l :: w) = letterVal rX (rY u₀) l * wordVal rX (rY u₀) w by simp [wordVal]]
+          exact Fin.sum_univ_two fun x => letterVal rX (rY u₀) l i x * wordVal rX (rY u₀) w x j
+      have h : ∀ i, letterVal rX (rY u₀) l i 0 * (wordAct u₀ w v).1 + letterVal rX (rY u₀) l i 1 * (wordAct u₀ w v).2 =
+          wordVal rX (rY u₀) (l :: w) i 0 * v.1 + wordVal rX (rY u₀) (l :: w) i 1 * v.2 := fun i => by
+        rw [e, e, ← ih.1, ← ih.2]; ring
+      rw [← h, ← h]
+      change _ = (letterAct u₀ l (wordAct u₀ w v)).1 ∧ _ = (letterAct u₀ l (wordAct u₀ w v)).2
       cases l <;>
-        simp only [letterVal, letterAct, coe_rX_inv, coe_rY_inv] <;> ext j <;> fin_cases j <;>
-        simp [rX, rY, rileyX, rileyY, rileyXinv, rileyYinv, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
-  have face : ∀ i k m, m ≠ k → ((D54.pair i k : SL2C) : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ D54.V i m =
+        simp only [letterVal, letterAct, coe_rX_inv, coe_rY_inv] <;>
+        simp [rX, rY, rileyX, rileyY, rileyXinv, rileyYinv] <;> ring
+  have face : ∀ i k m, m ≠ k → (D54.pair i k).1.mulVec (D54.V i m) =
       ffScal u₀ i k m • D54.V (D54.partner i k).1 (D54.perm i k m) := fun i k m hm => by
-    refine (act _ _).trans ?_
-    rw [ffFace hu₀ i k m hm]
-    ext j; fin_cases j <;> rfl
+    have h := act (ffWord i k) (ffV u₀ i m)
+    rw [ffFace hu₀ i k m hm] at h
+    ext j
+    fin_cases j
+    · exact (sl_mulVec_zero (D54.pair i k) (D54.V i m)).trans h.1
+    · exact (sl_mulVec_one (D54.pair i k) (D54.V i m)).trans h.2
   have rel : (rX * rY u₀ * rX⁻¹ * (rY u₀)⁻¹ * rX * rY u₀) * rX *
       (rX * rY u₀ * rX⁻¹ * (rY u₀)⁻¹ * rX * rY u₀)⁻¹ * (rY u₀)⁻¹ = 1 :=
     relator_eq_one (fiveTwo_relation_SL hu₀)
