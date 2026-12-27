@@ -20,7 +20,7 @@ For each bean: is the subject named in its own title still open, and if some nea
 |---|---|
 | annotated, stays completed | 74 (including `qou-zm8z`, `qou-w5fw`, `qou-yaig` after the correction below) |
 | scrapped as superseded by a live bean | 1 (`qou-g3e1`, carried by `qou-0qmr`) |
-| stays completed, new tracker opened | 2 (`qou-l3y3` from `qou-6006`; `qou-uf8n` from `qou-lwyo`) |
+| stays completed, new tracker opened | 1 (`qou-uf8n` from `qou-lwyo`; `qou-l3y3` from `qou-6006` was later scrapped, see below) |
 
 Every one of the 77 beans carries a dated note "13a sweep (qou-7sin)" with its verdict. The beans live on the beans branch mount, not in this PR.
 
@@ -115,7 +115,7 @@ The first pass read only the passages that say "remains open" and missed later s
 - `qou-yaig`: tracker `qou-cznf` scrapped. `c3(4He) = 1329/256` is in the bean itself, and the disjoint-block trace law is proved (`DisjointBlockMultiplicative`, `disjointBlock_heckeColimit`, `tr_towerRep_csum`).
 - `qou-w5fw`: tracker `qou-fq5p` scrapped. Its last section shows N is the fibre's quantum dimension, fixed at 2 by Descartes' dim V = 2.
 - `qou-lwyo`: tracker `qou-uf8n` kept but rescoped. `habiro_frobenius_all_primes_probe.py` (2026-10-05) already decides Frob_p != 0 at every prime exactly; only the Lean statement is missing.
-- `qou-6006`: the L half of B-L is an open derivation, not an owner decision; the owner question in that bean was resolved on 2026-08-09.
+- `qou-6006`: tracker `qou-l3y3` scrapped. The L half of B-L is already derived on main: `AnomalyInvertibleClassLeptonNumber.lean` (PR #12860) gives B - L = (X + 4Y)/5 on Lambda^even(V + W*), and `LeptonNumberBraidLevel.lean` shows L lives on the slot, not the word (qou-kl39, closed by the owner 2026-12-07; epic qou-8are).
 
 Lesson for the next sweep: judge each bean by its last section, and grep the live trackers and the Lean tree before opening a new one.
 
