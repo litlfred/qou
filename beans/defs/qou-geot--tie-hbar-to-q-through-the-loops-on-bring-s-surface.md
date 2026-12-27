@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:20:00Z
+updated_at: 2026-12-27T05:30:00Z
 parent: qou-geoc
 ---
 
@@ -56,3 +56,13 @@ litlfred chose the quantum-pressure picture over the marked point (reported by t
 - **Open:** the step as a scaling of Bring's cone by q, as in N64. The fall is then exactly q^(−N), N64's unit Reeb weight gives N = 1, and no length is needed. It needs N64's Reeb circle to be the fibre circle of Bring's cone, for which no proof has been found.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/pressure-network.md`, with `PressureStep.lean` there.
+
+## Is N64's Reeb circle the fibre circle of Bring's cone? 2026-12-27
+
+- **q = 1: yes, up to a double cover.** A spin structure makes Bring's fibre circle the right maximal torus of SL₂. By hand; needs a second reading.
+- **q ≠ 1: not proved.** In a commutative domain with q ≠ 1 and q² ≠ 1, every classical point of the aether has b = c = 0 and ad = 1 (Lean, `character_diagonal`). So the non-commutative loop group of Bring's surface can't sit inside it. This rules out that construction, not every quantum version of Bring.
+- **Correction:** one strand has N = 1/2, so ħ = 2 in the area normalisation, not ħ = 1.
+- States: N = 1 has 4. N = 1/2 has none with all of S₅. With A₅ there are two doublets V and V′ whose product is the 4 coordinates.
+- Reader's note (thread "Nail down Bring's geometric connections"): those doublets are the sections of the two rulings, O(1,0) and O(0,1) on Bring. Each has degree 3, but neither is a spin structure, since the two are different and only their product is K.
+
+Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/circle-match.md`, with `ReebMatch.lean` there.

@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:20:00Z
+updated_at: 2026-12-27T05:30:00Z
 parent: b9cj
 ---
 
@@ -35,7 +35,7 @@ This epic is the one place that lists every connection, its status, the routes t
 | Bring's systole torus and the equatorial Podleś sphere | They share an algebra but not a central value: M + M⁻¹ is 648 + 1050φ for Bring and −2 for the sphere (exact) | no | qou-geoe, for the sentence in `bring-systole-torus-skein.md` |
 | Arctan (Cayley) chart | Lean on the U(1) fibre; on Bring it sees the 12 + 12 split as √5 ↦ −√5 (Lean and exact computation, not on main yet) | at q ≠ 1 only on the equator | none (qou-geog) |
 | **Smoothing X = {Σxᵢ² = 1, Σxᵢ³ = 0} of Bring's cone: its boundary is UT(Σ₄), it lies in SL(2,ℂ), and X/± is the Clebsch cubic surface without Bring's curve** | By hand, with exact checks. It gives an S₅-map UT(Σ₄) → SU(2), of degree 0 | yes | qou-geo1: the page |
-| Loop (skein) algebra of Bring's surface, with S₅ acting for every q | Lean for the action, not on main yet; it is not a quantum version of Bring itself. Its level's ħ is tied to q by construction, Bring's own ħ = 1/N is not | no | qou-geot: whether N64's Reeb circle is the fibre circle of Bring's cone |
+| Loop (skein) algebra of Bring's surface, with S₅ acting for every q | Lean for the action, not on main yet; it is not a quantum version of Bring itself. Its level's ħ is tied to q by construction, Bring's own ħ = 1/N is not | no | qou-geot: at q ≠ 1, whether N64's Reeb circle is the fibre circle of Bring's cone (at q = 1 it is, up to a double cover, by hand) |
 | Closed surface with vertices at the 24 pentagon centres | Exact: every side has shear ζ₅ and every diagonal has shear 1; no Laurent-polynomial trace formula at generic q by this route | the values are classical | none (qou-geoh) |
 | ε = 5 twist: arctan, tanh and Bring's rulings as one family | impossible for an indeterminate q (Lean); a real q gives √5 only if it is chosen (q = φ), which is excluded; 5 is a square over ℝ; ε = 5 comes from the A₄ discriminant | mixed | none (qou-geoi) |
 | Figure-eight knot and Bring's unit tangent bundle: UT(Bring) minus 20 closed geodesics is the S₅-cover of the figure-eight complement | Dehornoy 2024 cited; representation in (−1, φ) in Lean; homology checked exactly; image Δ(2,4,5) by Poincaré's theorem (cited), angles computed | yes | Lean for the image (`/mnt/project-files/bring-primes-2026-12-27/results.md`) |
@@ -69,6 +69,7 @@ This epic is the one place that lists every connection, its status, the routes t
 | ħ tied to q by the shared circle or five-fold axis | every number of states n occurs with every q; matching both poles gives ħ = 0 | qou-geou |
 | q as a step joining symmetric points of Bring's tiling | every whole weight N ≥ 1 needs q + 1/q ≥ √2·φ ≈ 2.288, and the paper has 2.011 | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/pressure-network.md` |
 | A fall of 1/q per edge on the {5,4} tiling | with the forced shunt it holds at a vertex only if the side neighbours average the vertex value; on the lift the field falls faster | qou-geot, same source |
+| Bring's loop group as classical points of the quantum SL₂ at q ≠ 1 | in a commutative domain with q ≠ 1 and q² ≠ 1 every such point is diagonal, and the loop group is not commutative | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/circle-match.md` |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
 
 ## Conflicts between pages
