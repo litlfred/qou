@@ -27,3 +27,5 @@ Tauberian: 25 -> 0 in litlfred/qou#18844 (with the merge steward, 08:23Z).
 Done on a local branch: the seven files are at 0 and their entries (122 units) leave the baseline. The algebra is over (ordered) commutative rings without division, in `MathlibExt/CompactQuantum`, `MathlibExt/WeightedGraph` and `CompactQuantumMetrics/OqSU2CompactQuantumGroup.lean`. Waiting for the owner's card before the pull request.
 
 2026-12-27: the owner approved (card tap 00:14:49Z, DR-2901). litlfred/qou#20310 is open at e4d032357d and waits for the merge thread.
+
+2026-12-27: litlfred/qou#20310 is merged. The Kesten files are at 0 on main.
