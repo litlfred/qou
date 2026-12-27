@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-27T00:35:07Z
+updated_at: 2026-12-27T02:44:36Z
 parent: qou-swrm
 ---
 
@@ -815,3 +815,5 @@ Lane R5-N4, 2026-12-23: sci #362 to #365 merged, #366 open (co63). qou #18403 an
 2026-12-27 (R5-N1): #20314 merged, qou-sw44 closed; Yekutieli Cor 7.5 proved, waiting for the owner card (qou-yk72).
 
 2026-12-27: PR #20360 opened (Yekutieli Corollary 7.5).
+
+2026-12-27: Specht form proved, PR #20369 (exists_rep_equiv_cellModule), awaiting exception approval.
