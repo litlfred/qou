@@ -1137,6 +1137,9 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
+import MathlibExt.FibredChains
+import MathlibExt.FibredContraction
+import MathlibExt.FibredValue
 import MathlibExt.GroupHomologyCoefficients
 import MathlibExt.LevelBlockSum
 import MathlibExt.LineBaseChange
@@ -1144,10 +1147,14 @@ import MathlibExt.LineDetection
 import MathlibExt.LineFaces
 import MathlibExt.LineGenerators
 import MathlibExt.LineInjectivity
+import MathlibExt.LineInjectivityTwo
+import MathlibExt.LinePlanes
+import MathlibExt.LineTower
 import MathlibExt.PlaneBloch
 import MathlibExt.PlaneBlochImage
 import MathlibExt.PlaneBlochMap
 import MathlibExt.PlaneCrossRatio
+import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
 import MathlibExt.SingleLinkHolonomy
@@ -1164,6 +1171,8 @@ import MathlibExt.LineConfiguration
 import MathlibExt.LineHomology
 import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
+import MathlibExt.StableBlochMap
+import MathlibExt.SuslinTheorem
 import MathlibExt.TraceNullBlock
 import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
