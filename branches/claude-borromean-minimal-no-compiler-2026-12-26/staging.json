@@ -1,0 +1,26 @@
+{
+  "branch": "claude/borromean-minimal-no-compiler-2026-12-26",
+  "sha": "3180e56",
+  "built": "2026-12-27T01:49:01Z (built locally by an agent)",
+  "pr": "20116",
+  "prUrl": "https://github.com/litlfred/qou/pull/20116",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/borromean-minimal-no-compiler-2026-12-26",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/3180e569fe46e9b3d46e860ba844ce7295d6c9b3",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.html",
+    "en/beans/qou-pbs7/index.html",
+    "en/beans/qou-sw44/index.html",
+    "en/beans/qou-thch/index.html",
+    "en/beans/qou-tr22/index.html",
+    "en/beans/qou-xwim/index.html",
+    "en/beans/qou-yk72/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/rem-second-doublet-rung-not-fixed/index.html"
+  ]
+}
