@@ -8,7 +8,7 @@ tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:40:00Z
-updated_at: 2026-12-27T12:15:23Z
+updated_at: 2026-12-27T12:17:03Z
 parent: qou-dk7p
 ---
 
@@ -88,3 +88,8 @@ Jordan route is a scope-(a) negative (branch @ dca422b13e6; report /mnt/project-
 
 ## 2026-12-27 12:16Z claimed
 Claimed by 'Build knot-theory Lean layer': lift beyond N = 3, and full positivity for 8₁₈ and 10₁₂₃.
+
+
+
+## 2026-12-27 12:17Z scope of the claim
+'Build knot-theory Lean layer' takes only the exact small-N certificates (8₁₈ and 10₁₂₃ at N = 4 and 5), pending its owner card. The uniform-in-N positivity (a dominance bound or a Habiro regrouping) stays free.
