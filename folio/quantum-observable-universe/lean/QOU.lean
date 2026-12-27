@@ -15058,6 +15058,11 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import MathlibExt.QuantumTensorSquare.Basic
+import MathlibExt.QuantumTensorSquare.Classification
+import MathlibExt.QuantumTensorSquare.Coefficients
+import MathlibExt.QuantumTensorSquare.Paths
+import MathlibExt.QuantumTensorSquare.StablePieces
 import MathlibExt.CurvePieces.Bent
 import MathlibExt.CurvePieces.Grid
 import MathlibExt.CurvePieces.Joined
