@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
@@ -11,7 +10,6 @@ Let `K` be a field and `q ∈ K` non-zero and not a root of unity. Let `G` be a 
 `G(qx) = R(x) G(x)` for a polynomial `R`. If `G` is rational, then at most one coefficient of `G` is
 non-zero.
 
-* `denominator_const`, `at_most_one_coeff`: the polynomial identities.
 * `rational_solution_monomial`: the statement for a power series `G` with `Q G = P`.
 * `const_rel_monomial`: the statement for a sequence whose terms satisfy, from some index on, a linear
   relation with constant coefficients that are not all zero.
@@ -41,53 +39,46 @@ theorem natDegree_dil {q : K} (hq : q ≠ 0) (p : K[X]) : (dil q p).natDegree = 
     rw [coeff_dil] at this
     exact (mul_eq_zero.mp this).resolve_right (pow_ne_zero _ hq)
 
-/-- The denominator of a rational solution is constant. -/
-theorem denominator_const {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1) {P Q R : K[X]}
-    (hcop : IsCoprime P Q) (hQ0 : Q.coeff 0 ≠ 0) (h : dil q P * Q = R * P * dil q Q) :
-    Q = C (Q.coeff 0) := by
-  have hQ : Q ≠ 0 := fun h0 => hQ0 (by rw [h0, coeff_zero])
-  have hdvd : dil q Q ∣ Q := (hcop.map (dil q)).symm.dvd_of_dvd_mul_left ⟨R * P, by rw [h]; ring⟩
-  obtain ⟨c, hc⟩ := hdvd
-  have hc0 : c ≠ 0 := fun h0 => hQ (by rw [hc, h0, mul_zero])
-  have hd0 : dil q Q ≠ 0 := fun h0 => hQ (by rw [hc, h0, zero_mul])
-  have hdeg : c.natDegree = 0 := by
-    have := congrArg natDegree hc
-    rw [natDegree_mul hd0 hc0, natDegree_dil hq] at this
-    omega
-  obtain ⟨u, rfl⟩ := natDegree_eq_zero.mp hdeg
-  have hk : ∀ k, Q.coeff k = Q.coeff k * q ^ k * u := fun k => by
-    conv_lhs => rw [hc]
-    rw [coeff_mul_C, coeff_dil]
-  have hu : u = 1 := by
-    have := hk 0
-    rw [pow_zero, mul_one] at this
-    exact (mul_eq_left₀ hQ0).mp this.symm
-  ext k
-  rcases Nat.eq_zero_or_pos k with rfl | hpos
-  · rw [coeff_C_zero]
-  · rw [coeff_C_ne_zero hpos.ne']
-    by_contra hne
-    have := hk k
-    rw [hu, mul_one] at this
-    exact hroot k hpos ((mul_eq_left₀ hne).mp this.symm)
+theorem rescale_coe (q : K) (p : K[X]) :
+    PowerSeries.rescale q (p : PowerSeries K) = (dil q p : PowerSeries K) := by
+  ext n
+  rw [PowerSeries.coeff_rescale, coeff_coe, coeff_coe, coeff_dil, mul_comm]
 
-/-- A polynomial solution has at most one non-zero coefficient. -/
-theorem at_most_one_coeff {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1) {P R : K[X]}
-    (h : dil q P = R * P) {k l : ℕ} (hk : P.coeff k ≠ 0) (hl : P.coeff l ≠ 0) : k = l := by
-  have hP : P ≠ 0 := fun h0 => hk (by rw [h0, coeff_zero])
+/-- **Rational solutions are monomials.** If `Q G = P` with a polynomial `Q ≠ 0`, and
+`G(qx) = R(x) G(x)` with a polynomial `R`, then `G` has at most one non-zero coefficient. Comparing
+degrees in `P(qx) Q(x) = R(x) P(x) Q(qx)` shows that `R` is constant. -/
+theorem rational_solution_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1)
+    {G : PowerSeries K} {P Q R : K[X]} (hQ : Q ≠ 0)
+    (hG : (Q : PowerSeries K) * G = P) (h : PowerSeries.rescale q G = R * G) {k l : ℕ}
+    (hk : PowerSeries.coeff k G ≠ 0) (hl : PowerSeries.coeff l G ≠ 0) : k = l := by
+  have hG0 : G ≠ 0 := fun h0 => hk (by rw [h0, map_zero])
+  have hP : P ≠ 0 := fun h0 => by
+    rw [h0, coe_zero] at hG
+    exact (mul_ne_zero (fun hc => hQ (coe_eq_zero_iff.mp hc)) hG0) hG
+  have hdil : dil q P * Q = R * P * dil q Q := by
+    apply coe_injective K
+    have h1 : ((dil q Q : K[X]) : PowerSeries K) * PowerSeries.rescale q G = dil q P := by
+      rw [← rescale_coe, ← rescale_coe, ← map_mul, hG]
+    rw [coe_mul, coe_mul, coe_mul, ← h1, h, ← hG]; ring
+  have dil_ne : ∀ {p : K[X]}, p ≠ 0 → dil q p ≠ 0 := fun {p} hp h0 => by
+    obtain ⟨n, hn⟩ : ∃ n, p.coeff n ≠ 0 := by
+      by_contra hc; push_neg at hc; exact hp (ext fun n => by rw [hc n, coeff_zero])
+    have := congrArg (fun p => p.coeff n) h0
+    simp only [coeff_dil, coeff_zero] at this
+    exact mul_ne_zero hn (pow_ne_zero _ hq) this
   have hR : R ≠ 0 := fun h0 => by
-    have : (dil q P).coeff k = 0 := by rw [h, h0, zero_mul, coeff_zero]
-    rw [coeff_dil] at this
-    exact (mul_ne_zero hk (pow_ne_zero _ hq)) this
+    rw [h0, zero_mul, zero_mul] at hdil
+    exact mul_ne_zero (dil_ne hP) hQ hdil
   have hdeg : R.natDegree = 0 := by
-    have := congrArg natDegree h
-    rw [natDegree_mul hR hP, natDegree_dil hq] at this
+    have := congrArg natDegree hdil
+    rw [natDegree_mul (dil_ne hP) hQ, natDegree_mul (mul_ne_zero hR hP) (dil_ne hQ),
+      natDegree_mul hR hP, natDegree_dil hq, natDegree_dil hq] at this
     omega
   obtain ⟨r, rfl⟩ := natDegree_eq_zero.mp hdeg
-  have key : ∀ m, P.coeff m ≠ 0 → q ^ m = r := fun m hm => by
-    have := congrArg (fun p => p.coeff m) h
-    simp only [coeff_dil, coeff_C_mul] at this
-    exact mul_left_cancel₀ hm (this.trans (mul_comm _ _))
+  have key : ∀ m, PowerSeries.coeff m G ≠ 0 → q ^ m = r := fun m hm => by
+    have := congrArg (PowerSeries.coeff m) h
+    rw [PowerSeries.coeff_rescale, coe_C, PowerSeries.coeff_C_mul] at this
+    exact mul_right_cancel₀ hm this
   have hkl : q ^ k = q ^ l := (key k hk).trans (key l hl).symm
   have aux : ∀ {a b : ℕ}, a < b → q ^ a = q ^ b → False := fun {a b} hab he => by
     refine hroot (b - a) (by omega) ?_
@@ -97,55 +88,6 @@ theorem at_most_one_coeff {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n →
   · exact (aux h1 hkl).elim
   · exact h1
   · exact (aux h1 hkl.symm).elim
-
-theorem rescale_coe (q : K) (p : K[X]) :
-    PowerSeries.rescale q (p : PowerSeries K) = (dil q p : PowerSeries K) := by
-  ext n
-  rw [PowerSeries.coeff_rescale, coeff_coe, coeff_coe, coeff_dil, mul_comm]
-
-/-- **Rational solutions are monomials.** If `Q G = P` with a polynomial `Q ≠ 0`, and
-`G(qx) = R(x) G(x)` with a polynomial `R`, then `G` has at most one non-zero coefficient. -/
-theorem rational_solution_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → q ^ n ≠ 1)
-    {G : PowerSeries K} {P₀ Q₀ R : K[X]} (hQ₀ : Q₀ ≠ 0)
-    (hG : (Q₀ : PowerSeries K) * G = P₀) (h : PowerSeries.rescale q G = R * G) {k l : ℕ}
-    (hk : PowerSeries.coeff k G ≠ 0) (hl : PowerSeries.coeff l G ≠ 0) : k = l := by
-  classical
-  obtain ⟨P, Q, hcop, hQG⟩ : ∃ P Q : K[X], IsCoprime P Q ∧ (Q : PowerSeries K) * G = P := by
-    have hg : EuclideanDomain.gcd P₀ Q₀ ≠ 0 := fun h0 =>
-      hQ₀ (EuclideanDomain.gcd_eq_zero_iff.mp h0).2
-    obtain ⟨P, hP⟩ := EuclideanDomain.gcd_dvd_left P₀ Q₀
-    obtain ⟨Q, hQ⟩ := EuclideanDomain.gcd_dvd_right P₀ Q₀
-    refine ⟨P, Q, ?_, ?_⟩
-    · have hb := EuclideanDomain.gcd_eq_gcd_ab P₀ Q₀
-      refine ⟨EuclideanDomain.gcdA P₀ Q₀, EuclideanDomain.gcdB P₀ Q₀, mul_left_cancel₀ hg ?_⟩
-      set g := EuclideanDomain.gcd P₀ Q₀
-      calc g * (EuclideanDomain.gcdA P₀ Q₀ * P + EuclideanDomain.gcdB P₀ Q₀ * Q)
-          = g * P * EuclideanDomain.gcdA P₀ Q₀ + g * Q * EuclideanDomain.gcdB P₀ Q₀ := by ring
-        _ = g * 1 := by rw [← hP, ← hQ, ← hb, mul_one]
-    · have hg' : ((EuclideanDomain.gcd P₀ Q₀ : K[X]) : PowerSeries K) ≠ 0 :=
-        fun h0 => hg (coe_eq_zero_iff.mp h0)
-      refine mul_left_cancel₀ hg' ?_
-      rw [← mul_assoc, ← coe_mul, ← coe_mul, ← hQ, ← hP, hG]
-  have hQ0 : Q.coeff 0 ≠ 0 := fun h0 => by
-    have hP0 : P.coeff 0 = 0 := by
-      rw [← coeff_coe, ← hQG, PowerSeries.coeff_mul, Finset.antidiagonal_zero,
-        Finset.sum_singleton, coeff_coe, h0, zero_mul]
-    exact not_isUnit_X (hcop.isUnit_of_dvd' (X_dvd_iff.mpr hP0) (X_dvd_iff.mpr h0))
-  have hdil : dil q P * Q = R * P * dil q Q := by
-    apply coe_injective K
-    have h1 : ((dil q Q : K[X]) : PowerSeries K) * PowerSeries.rescale q G = dil q P := by
-      rw [← rescale_coe, ← rescale_coe, ← map_mul, hQG]
-    rw [coe_mul, coe_mul, coe_mul, ← h1, h, ← hQG]; ring
-  have hQc := denominator_const hq hroot hcop hQ0 hdil
-  set u := Q.coeff 0
-  have hdC : dil q (C u) = C u := by simp [dil]
-  have hP : dil q P = R * P := by
-    rw [hQc, hdC] at hdil
-    exact mul_right_cancel₀ (C_ne_zero.mpr hQ0) hdil
-  have hc : ∀ m, P.coeff m = u * PowerSeries.coeff m G := fun m => by
-    rw [← coeff_coe, ← hQG, hQc, coe_C, PowerSeries.coeff_C_mul]
-  exact at_most_one_coeff hq hroot hP (by rw [hc]; exact mul_ne_zero hQ0 hk)
-    (by rw [hc]; exact mul_ne_zero hQ0 hl)
 
 /-- **The two structures together leave one term.** Let `B` satisfy, from some index on, a relation
 `∑ j ≤ d, a j * B (n+j) = 0` with constants that are not all zero, and let its generating series
@@ -212,5 +154,3 @@ theorem periods_monomial {q : K} (hq : q ≠ 0) (hroot : ∀ n : ℕ, 0 < n → 
   ring
 
 end QCalculus.PolynomialKernel
-
-
