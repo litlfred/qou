@@ -5867,6 +5867,7 @@ import QOU.StandardModel.VevFreeLawStructure
 import QOU.StandardModel.VevPivotalTwist
 import QOU.StandardModel.VevResolventContraction
 import QOU.StandardModel.WeakAxialCabibboCayleyStructure
+import QOU.StandardModel.WeakTripletVertex
 import QOU.StandardModel.WeakComparisonGap
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeakRunningAndTauLifetimeBridge

@@ -1,0 +1,295 @@
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Group.Commute.Defs
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
+
+/-!
+# The weak triplet and its vertex
+
+`def:w-boson`. `V` has basis `u, d` (index `0, 1`) and `σ` is the crossing on two strands.
+
+**A word is neutral.** An operator that commutes with the crossing commutes with every power of it
+(`charge_commutes_word`), so `σ⁴` cannot raise charge. On the triplet channel `σ⁴` is the scalar
+`q⁴` and on the singlet channel `q⁻⁴` (`word_on_triplet`, `word_on_singlet`), and `σ⁴ = 1` when
+`q² = 1` (`word_at_one`).
+
+**A crossing contains one triplet exchange.** With `e = q - σ` and `X = (q + q⁻¹) e - 1`, both
+crossings are a scalar minus the same `X` (`crossing_exchange`, `crossing_inv_exchange`).
+
+**The vertex.** `vertex q` maps two strands and a third to one strand. It commutes with the raising
+and lowering operators of the isospin quantum group (`vertex_raise`, `vertex_lower`), conserves
+charge (`vertex_neutral`) and vanishes on the singlet of the first two strands (`vertex_cup`), so
+it factors through their triplet. It is the only such map up to scale (`vertex_unique`, over any
+commutative ring with `q` a unit). It takes `W⁺ ⊗ d` to `u` and `W⁻ ⊗ u` to `d` (`absorb_plus`,
+`absorb_minus`). There is no such map to a singlet (`no_singlet_vertex`).
+
+The first two strands stand for `V ⊗ V*`, with `V*` identified with `V` as a module of the isospin
+quantum group. The hypercharge of `V*` is not visible here. That the triplet is the W boson is a
+reading, not a theorem. The scale of the vertex is not fixed.
+-/
+
+set_option autoImplicit false
+
+namespace QOU.StandardModel.WeakTripletVertex
+
+section Word
+
+variable {A : Type*} [Ring A]
+
+/-- What commutes with the crossing commutes with the word `σ⁴`. -/
+theorem charge_commutes_word (σ k : A) (h : Commute k σ) : Commute k (σ ^ 4) :=
+  h.pow_right 4
+
+variable {R : Type*} [CommRing R] [Algebra R A]
+
+/-- On the triplet channel, the image of `σ + q⁻¹`, the word `σ⁴` is the scalar `q⁴`. -/
+theorem word_on_triplet (q qi : R) (hq : q * qi = 1) (σ : A)
+    (hecke : σ * σ = (q - qi) • σ + 1) :
+    σ ^ 4 * (σ + qi • 1) = q ^ 4 • (σ + qi • 1) := by
+  have h1 : σ * (σ + qi • 1) = q • (σ + qi • 1) := by
+    rw [mul_add, hecke, mul_smul_comm, mul_one, smul_add, smul_smul, hq, one_smul, sub_smul]
+    abel
+  simp only [pow_succ, pow_zero, one_mul, mul_assoc, h1, mul_smul_comm, smul_smul]
+
+/-- On the singlet channel, the image of `e = q - σ`, the word `σ⁴` is the scalar `q⁻⁴`. -/
+theorem word_on_singlet (q qi : R) (hq : q * qi = 1) (σ : A)
+    (hecke : σ * σ = (q - qi) • σ + 1) :
+    σ ^ 4 * (q • 1 - σ) = qi ^ 4 • (q • 1 - σ) := by
+  have h1 : σ * (q • 1 - σ) = (-qi) • (q • 1 - σ) := by
+    rw [mul_sub, hecke, mul_smul_comm, mul_one, smul_sub, smul_smul, neg_mul, mul_comm qi, hq,
+      sub_smul, neg_smul, neg_smul, one_smul]
+    abel
+  simp only [pow_succ, pow_zero, one_mul, mul_assoc, h1, mul_smul_comm, smul_smul,
+    neg_mul, mul_neg, neg_neg]
+
+/-- When `q = q⁻¹` the word `σ⁴` is the identity. -/
+theorem word_at_one (q qi : R) (h : q = qi) (σ : A) (hecke : σ * σ = (q - qi) • σ + 1) :
+    σ ^ 4 = 1 := by
+  have h2 : σ * σ = 1 := by rw [hecke, h, sub_self, zero_smul, zero_add]
+  rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, pow_two, h2, one_mul]
+
+/-- The triplet exchange between two strands, times `q + q⁻¹`. -/
+def exchange (q qi : R) (σ : A) : A := (q + qi) • (q • 1 - σ) - 1
+
+/-- A crossing is a scalar minus one triplet exchange. -/
+theorem crossing_exchange (q qi : R) (hq : q * qi = 1) (σ : A) :
+    (q + qi) • σ = q ^ 2 • (1 : A) - exchange q qi σ := by
+  have h : (q + qi) * q = q ^ 2 + 1 := by linear_combination hq
+  rw [exchange, smul_sub, smul_smul, h]
+  module
+
+/-- The inverse crossing `σ - (q - q⁻¹)` is a scalar minus the same exchange. -/
+theorem crossing_inv_exchange (q qi : R) (hq : q * qi = 1) (σ : A) :
+    (q + qi) • (σ - (q - qi) • 1) = qi ^ 2 • (1 : A) - exchange q qi σ := by
+  have h : (q + qi) * (q - qi) = q ^ 2 - qi ^ 2 := by ring
+  rw [smul_sub, crossing_exchange q qi hq, smul_smul, h]
+  module
+
+end Word
+
+section Vertex
+
+variable {R : Type*} [CommRing R]
+
+/-- States of one, two and three strands. -/
+abbrev V1 (R : Type*) := Fin 2 → R
+abbrev V2 (R : Type*) := Fin 2 → Fin 2 → R
+abbrev V3 (R : Type*) := Fin 2 → Fin 2 → Fin 2 → R
+
+/-- Basis states. -/
+def b1 (i : Fin 2) : V1 R := fun a => if a = i then 1 else 0
+def b2 (i j : Fin 2) : V2 R := fun a b => if a = i ∧ b = j then 1 else 0
+def b3 (i j k : Fin 2) : V3 R := fun a b c => if a = i ∧ b = j ∧ c = k then 1 else 0
+
+/-- The inverse of the charge operator: `u ↦ q⁻¹ u`, `d ↦ q d`. -/
+def ki (q qi : R) : Fin 2 → R := ![qi, q]
+/-- The charge operator: `u ↦ q u`, `d ↦ q⁻¹ d`. -/
+def kk (q qi : R) : Fin 2 → R := ![q, qi]
+
+/-- Raising `d ↦ u` and lowering `u ↦ d` on one strand. -/
+def raise (f : V1 R) : V1 R := ![f 1, 0]
+def lower (f : V1 R) : V1 R := ![0, f 0]
+
+/-- Raising on two and three strands, by the coproduct `E ⊗ 1 + K⁻¹ ⊗ E`. -/
+def raise2 (q qi : R) (f : V2 R) : V2 R := fun i j =>
+  raise (fun a => f a j) i + ki q qi i * raise (fun b => f i b) j
+def raise3 (q qi : R) (f : V3 R) : V3 R := fun i j k =>
+  raise (fun a => f a j k) i + ki q qi i * raise (fun b => f i b k) j
+    + ki q qi i * ki q qi j * raise (fun c => f i j c) k
+
+/-- Lowering on two and three strands, by the coproduct `F ⊗ K + 1 ⊗ F`. -/
+def lower2 (q qi : R) (f : V2 R) : V2 R := fun i j =>
+  lower (fun a => f a j) i * kk q qi j + lower (fun b => f i b) j
+def lower3 (q qi : R) (f : V3 R) : V3 R := fun i j k =>
+  lower (fun a => f a j k) i * kk q qi j * kk q qi k + lower (fun b => f i b k) j * kk q qi k
+    + lower (fun c => f i j c) k
+
+/-- The singlet `q·ud - du` of two strands, and beside a third strand. -/
+def cup (q : R) : V2 R := fun i j => q * b2 0 1 i j - b2 1 0 i j
+def cup3 (q : R) (v : V1 R) : V3 R := fun i j k => cup q i j * v k
+
+/-- The vertex: two strands in the triplet are absorbed by a third. -/
+def vertex (q : R) : V3 R →ₗ[R] V1 R where
+  toFun f := ![-(q * (q ^ 2 + 1)) * f 0 0 1 + f 0 1 0 + q * f 1 0 0,
+    -q ^ 2 * f 0 1 1 - q ^ 3 * f 1 0 1 + (q ^ 2 + 1) * f 1 1 0]
+  map_add' f g := by ext i; fin_cases i <;> simp <;> ring
+  map_smul' c f := by ext i; fin_cases i <;> simp <;> ring
+
+theorem vertex_raise (q qi : R) (hq : q * qi = 1) (f : V3 R) :
+    vertex q (raise3 q qi f) = raise (vertex q f) := by
+  ext i
+  fin_cases i <;> simp [vertex, raise3, raise, ki]
+  · linear_combination (q * f 1 0 1 - q ^ 2 * f 0 1 1) * hq
+  · ring
+
+theorem vertex_lower (q qi : R) (hq : q * qi = 1) (f : V3 R) :
+    vertex q (lower3 q qi f) = lower (vertex q f) := by
+  ext i
+  fin_cases i <;> simp [vertex, lower3, lower, kk]
+  · ring
+  · linear_combination ((q ^ 2 + 1) * f 0 1 0 - (q + q ^ 3) * f 0 0 1) * hq
+
+/-- The vertex vanishes when the first two strands are in the singlet. -/
+theorem vertex_cup (q : R) (v : V1 R) : vertex q (cup3 q v) = 0 := by
+  ext i
+  fin_cases i <;> simp [vertex, cup3, cup, b2]
+  all_goals ring
+
+/-- `W⁺` is `uu`: with `d` it gives `u`. -/
+theorem absorb_plus (q : R) : vertex q (b3 0 0 1) = -(q * (q ^ 2 + 1)) • b1 0 := by
+  ext i
+  fin_cases i <;> simp [vertex, b3, b1]
+
+/-- `W⁻` is `dd`: with `u` it gives `d`. -/
+theorem absorb_minus (q : R) : vertex q (b3 1 1 0) = (q ^ 2 + 1) • b1 1 := by
+  ext i
+  fin_cases i <;> simp [vertex, b3, b1]
+
+/-- Charge conservation: a map from three strands to one that keeps the number of `d`s, less the
+one pair absorbed. -/
+def Neutral (φ : V3 R →ₗ[R] V1 R) : Prop :=
+  ∀ i j k l : Fin 2, (i : ℕ) + j + k ≠ l + 1 → φ (b3 i j k) l = 0
+
+theorem vertex_neutral (q : R) : Neutral (vertex q) := by
+  intro i j k l h
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp_all [vertex, b3]
+
+/-- Every state of three strands is the sum of its basis states. -/
+theorem expand (f : V3 R) : f = ∑ i, ∑ j, ∑ k, f i j k • b3 i j k := by
+  funext a b c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [Fin.sum_univ_two, b3]
+
+/-- **The vertex is unique up to scale.** A charge-conserving map from three strands to one that
+commutes with raising and lowering and vanishes on the singlet of the first two strands is a
+multiple of `vertex q`. -/
+theorem vertex_unique (q qi : R) (hq : q * qi = 1) (φ : V3 R →ₗ[R] V1 R) (hn : Neutral φ)
+    (hE : ∀ f, φ (raise3 q qi f) = raise (φ f)) (hF : ∀ f, φ (lower3 q qi f) = lower (φ f))
+    (hc : ∀ v, φ (cup3 q v) = 0) :
+    φ = φ (b3 0 1 0) 0 • vertex q := by
+  have hqi : qi * q = 1 := by rw [mul_comm, hq]
+  have c0 : q * φ (b3 0 1 0) 0 - φ (b3 1 0 0) 0 = 0 := by
+    have h := congrFun (hc (b1 0)) 0
+    rw [show cup3 q (b1 0) = q • b3 0 1 0 - b3 1 0 0 from by
+      funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
+        simp [cup3, cup, b1, b2, b3]] at h
+    simpa using h
+  have e0 : q * q * φ (b3 1 0 0) 0 + q * φ (b3 0 1 0) 0 + φ (b3 0 0 1) 0 = 0 := by
+    have h := congrFun (hF (b3 0 0 0)) 0
+    rw [show lower3 q qi (b3 0 0 0) = (q * q) • b3 1 0 0 + q • b3 0 1 0 + b3 0 0 1 from by
+      funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
+        simp [lower3, lower, kk, b3]] at h
+    simpa [lower] using h
+  have e1 : qi * φ (b3 0 0 1) 0 + φ (b3 0 1 0) 0 = φ (b3 0 1 1) 1 := by
+    have h := congrFun (hE (b3 0 1 1)) 0
+    rw [show raise3 q qi (b3 0 1 1) = qi • b3 0 0 1 + b3 0 1 0 from by
+      funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
+        simp [raise3, raise, ki, b3, hqi]] at h
+    simpa [raise] using h
+  have e2 : φ (b3 0 0 1) 0 + φ (b3 1 0 0) 0 = φ (b3 1 0 1) 1 := by
+    have h := congrFun (hE (b3 1 0 1)) 0
+    rw [show raise3 q qi (b3 1 0 1) = b3 0 0 1 + b3 1 0 0 from by
+      funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
+        simp [raise3, raise, ki, b3, hq]] at h
+    simpa [raise] using h
+  have e3 : φ (b3 0 1 0) 0 + q * φ (b3 1 0 0) 0 = φ (b3 1 1 0) 1 := by
+    have h := congrFun (hE (b3 1 1 0)) 0
+    rw [show raise3 q qi (b3 1 1 0) = b3 0 1 0 + q • b3 1 0 0 from by
+      funext a b c; fin_cases a <;> fin_cases b <;> fin_cases c <;>
+        simp [raise3, raise, ki, b3]] at h
+    simpa [raise] using h
+  have key : ∀ i j k l, φ (b3 i j k) l = φ (b3 0 1 0) 0 * vertex q (b3 i j k) l := by
+    intro i j k l
+    by_cases h : (i : ℕ) + j + k ≠ l + 1
+    · rw [hn i j k l h, vertex_neutral q i j k l h, mul_zero]
+    · fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;> simp at h ⊢ <;>
+        simp [vertex, b3]
+      · linear_combination e0 + q * q * c0
+      · linear_combination -e1 + qi * e0 + qi * q * q * c0
+          - (q ^ 2 * φ (b3 0 1 0) 0 + φ (b3 0 1 0) 0) * hqi
+      · linear_combination -c0
+      · linear_combination -e2 + e0 + (q * q - 1) * c0
+      · linear_combination -e3 - q * c0
+  generalize φ (b3 0 1 0) 0 = c at key ⊢
+  refine LinearMap.ext fun f => funext fun l => ?_
+  rw [expand f]
+  simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, key,
+    LinearMap.smul_apply]
+
+/-- A functional on two strands that conserves charge, commutes with raising and vanishes on the
+singlet is zero, when `q² + 1` is not a zero divisor. So a weak singlet does not absorb the
+triplet. -/
+theorem no_singlet_vertex (q qi : R) (hr : IsRegular (q ^ 2 + 1))
+    (ψ : V2 R →ₗ[R] R) (h0 : ψ (b2 0 0) = 0) (h1 : ψ (b2 1 1) = 0)
+    (hE : ∀ f, ψ (raise2 q qi f) = 0) (hc : ψ (cup q) = 0) : ψ = 0 := by
+  have a : ψ (b2 0 1) + q * ψ (b2 1 0) = 0 := by
+    have h := hE (b2 1 1)
+    rw [show raise2 q qi (b2 1 1) = b2 0 1 + q • b2 1 0 from by
+      funext a b; fin_cases a <;> fin_cases b <;> simp [raise2, raise, ki, b2]] at h
+    simpa using h
+  have c : q * ψ (b2 0 1) - ψ (b2 1 0) = 0 := by
+    rw [show cup q = q • b2 0 1 - b2 1 0 from by
+      funext a b; fin_cases a <;> fin_cases b <;> simp [cup, b2]] at hc
+    simpa using hc
+  have h01 : ψ (b2 0 1) = 0 := hr.left (by simp only; linear_combination a + q * c)
+  have h10 : ψ (b2 1 0) = 0 := by linear_combination q * h01 - c
+  refine LinearMap.ext fun f => ?_
+  have hf : f = f 0 0 • b2 0 0 + f 0 1 • b2 0 1 + f 1 0 • b2 1 0 + f 1 1 • b2 1 1 := by
+    funext a b; fin_cases a <;> fin_cases b <;> simp [b2]
+  rw [hf]
+  simp [h0, h1, h01, h10]
+
+end Vertex
+
+/-- `prop:weak-triplet-vertex`: the items of the proposition together. -/
+theorem weak_triplet_vertex {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+    (q qi : R) (hq : q * qi = 1) (σ : A) (hecke : σ * σ = (q - qi) • σ + 1) :
+    ((∀ f, vertex q (raise3 q qi f) = raise (vertex q f)) ∧
+      (∀ f, vertex q (lower3 q qi f) = lower (vertex q f)) ∧ Neutral (vertex q) ∧
+      (∀ v, vertex q (cup3 q v) = 0) ∧
+      vertex q (b3 0 0 1) = -(q * (q ^ 2 + 1)) • b1 0 ∧
+      vertex q (b3 1 1 0) = (q ^ 2 + 1) • b1 1) ∧
+    (∀ φ : V3 R →ₗ[R] V1 R, Neutral φ → (∀ f, φ (raise3 q qi f) = raise (φ f)) →
+      (∀ f, φ (lower3 q qi f) = lower (φ f)) → (∀ v, φ (cup3 q v) = 0) →
+      φ = φ (b3 0 1 0) 0 • vertex q) ∧
+    (IsRegular (q ^ 2 + 1) → ∀ ψ : V2 R →ₗ[R] R, ψ (b2 0 0) = 0 → ψ (b2 1 1) = 0 →
+      (∀ f, ψ (raise2 q qi f) = 0) → ψ (cup q) = 0 → ψ = 0) ∧
+    ((q + qi) • σ = q ^ 2 • (1 : A) - exchange q qi σ ∧
+      (q + qi) • (σ - (q - qi) • 1) = qi ^ 2 • (1 : A) - exchange q qi σ) ∧
+    ((∀ k, Commute k σ → Commute k (σ ^ 4)) ∧
+      σ ^ 4 * (σ + qi • 1) = q ^ 4 • (σ + qi • 1) ∧
+      σ ^ 4 * (q • 1 - σ) = qi ^ 4 • (q • 1 - σ) ∧ (q ^ 2 = 1 → σ ^ 4 = 1)) := by
+  refine ⟨⟨vertex_raise q qi hq, vertex_lower q qi hq, vertex_neutral q, vertex_cup q,
+    absorb_plus q, absorb_minus q⟩, vertex_unique q qi hq, no_singlet_vertex q qi,
+    ⟨crossing_exchange q qi hq σ, crossing_inv_exchange q qi hq σ⟩,
+    charge_commutes_word σ, word_on_triplet q qi hq σ hecke, word_on_singlet q qi hq σ hecke,
+    fun h => word_at_one q qi ?_ σ hecke⟩
+  linear_combination -q * hq + qi * h
+
+end QOU.StandardModel.WeakTripletVertex
