@@ -22,3 +22,5 @@ parent: qou-5vkl
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+2026-12-27T10:31Z, author: written, issue #20502. Lean compiled (standard axioms only): `modules_D_dual` (all modules, local ones, duality of the two modules on V_m at every level k = 2m, m even), `forced_modular_data` (the split S-matrix at level four is forced). Pages: new `type-d-algebra-local-modules` with proof; `su2-level-four-local-modules` rewritten with proved inputs. KG check pass, completeness new 0. Patch against 50cf4fc8df: round5/type-d-modules/dmod.patch in the shared folder. Waiting for: gates, a second reader, the owner's card.

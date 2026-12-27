@@ -45,3 +45,5 @@ Changes:
 2. Lean strengthened: `gluing_criterion` ends with `IsCompleteAtlas A → IsCompleteAtlasOfFiniteVolume A`, for the covering that belongs to `A` (new modules `LiftIdealTet`, `TetFacesVolume`, `CompleteAtlasVolume`). `fiveTwo_complete` gives finite volume too.
 3. `NoReversedEdge` is a theorem now (`noReversedEdge_of_wellFormed`), and the hypothesis is gone.
 4. The order of the parameters is stated.
+
+2026-12-27T10:31Z, author: the owner approved the card at 10:30 UTC. PR #20503, head 0caeec4704, handed over for merging.
