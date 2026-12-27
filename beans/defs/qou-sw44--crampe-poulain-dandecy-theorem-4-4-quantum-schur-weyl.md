@@ -20,3 +20,6 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 ## Done when
 - [ ] One theorem states Theorem 4.4 (the image of H_n(q) is the centraliser of U_q(gl_N); the decomposition over partitions with at most N rows; L_lambda irreducible of highest weight lambda; V_lambda irreducible and pairwise non-isomorphic), with no `sorry` and no new axioms.
 - [ ] The cited-result audit reports it as proved.
+
+## Progress
+2026-12-27: proved on `claude/schur-weyl-theorem-4-4` (local; patch 0005 in the project files under cited-results/patches), base 852ce5edec. `QOU.SchurWeyl.UniformDuality.quantum_schur_weyl_uniform` states the theorem over a commutative ring in which 1 + q^2 + ... + q^(2(k-1)) is a unit for k <= n, so q^2 = 1 is allowed; `quantum_schur_weyl_isField` is the form of the source. Axioms: propext, Classical.choice, Quot.sound. The cited-result audit reports `proved` on the branch. KG-UPDATE pass, 16 ratchets clean, paper-preflight pass, deletion guard and duplicate names clean. Waits for the owner's card before a PR.
