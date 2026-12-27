@@ -41,3 +41,6 @@ More moved witnesses from the li_2_q sweep: witness-sweep/zymu-moved.txt and zym
 
 ## 2026-12-22 — four more moved witnesses, from qou-7tr2
 path-b-defect-binding-probe, rho-f-categorical-probe (still convention C on main), coupled-qou-beyond-sm-predictive, proton-mass-codata-50dps. Old and new values: witness-sweep/7tr2-moved.txt.
+
+## 2026-12-27 re-measure (thread "Drain stability epic, second sibling")
+staleness-gates.sh on main: every gate is green or advisory. 524 self-stale, 649 unverifiable. The q0 gate strict-fails one file, computations/substrate/hecke-core-symbolic-migration.witness.json. That failure is a false positive: the value is a deliberate historical record under anchor_change.committed_witness_q0, so the file was left as is. 11 aggregators have no upstream tracking. The leftover tsv files under /mnt/project-files/milestone-drain-2026-12-22/ are gone.
