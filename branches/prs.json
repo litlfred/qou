@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T22:58:45Z",
- "generatedBy": "preview-index.yml run 52184358040",
+ "generatedAt": "2026-12-27T23:18:32Z",
+ "generatedBy": "preview-index.yml run 52186931286",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,21 +30,35 @@
  },
  "prs": [
   {
-   "number": 21061,
-   "title": "No truncated q-product gives the trace of the quantum dilogarithm: replace the conjecture with a theorem",
+   "number": 21052,
+   "title": "One Lean theorem stating every item for five algebra pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "51ce109bf453aef0a13a87f3cfce1117210a861c",
+   "branch": "claude/five-algebra-pages-g0novz",
+   "updatedAt": "2026-12-27T23:18:16Z",
+   "createdAt": "2026-12-27T22:46:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
    "labels": [
-    "ready-to-merge",
-    "preview"
+    "ready-to-merge"
    ],
-   "head": "2524174f575e1299248c94766c29c1c000ec1068",
-   "branch": "claude/dilogarithm-truncation-fails",
-   "updatedAt": "2026-12-27T22:58:25Z",
-   "createdAt": "2026-12-27T22:58:22Z",
+   "head": "f179763fd0a40739d496369aeb38b227723b9add",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T23:18:13Z",
+   "createdAt": "2026-12-27T14:31:43Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
@@ -54,9 +68,9 @@
    "labels": [
     "ready-to-merge"
    ],
-   "head": "19342a1f4887a38c9243a77516311f54e06237a0",
+   "head": "9a43c0423d6d0d57dc7d2d0eb2e165ab2e7e60a5",
    "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T22:56:53Z",
+   "updatedAt": "2026-12-27T23:17:38Z",
    "createdAt": "2026-12-27T14:45:36Z",
    "author": "litlfred",
    "thread": {
@@ -65,13 +79,352 @@
    }
   },
   {
-   "number": 21054,
-   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
+   "number": 21055,
+   "title": "One Lean theorem stating every item for nine pages of lifting-and-descent",
+   "stage": "draft",
+   "labels": [],
+   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
+   "branch": "claude/lifting-nine-pages-g0novz",
+   "updatedAt": "2026-12-27T23:15:57Z",
+   "createdAt": "2026-12-27T22:48:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21062,
+   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
+   "stage": "draft",
+   "labels": [],
+   "head": "e323d1466e7279a91a7cd07df9e3d60347661be3",
+   "branch": "claude/thirteen-pages-g0novz",
+   "updatedAt": "2026-12-27T23:15:49Z",
+   "createdAt": "2026-12-27T23:06:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21050,
+   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
+   "stage": "draft",
+   "labels": [],
+   "head": "45f811c7cad54ea506ce7fe1029221188cd19562",
+   "branch": "claude/descent-and-classes-g0novz",
+   "updatedAt": "2026-12-27T23:15:44Z",
+   "createdAt": "2026-12-27T22:45:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21059,
+   "title": "Descartes theorem: terminal up to gauge equivalence, with the lifts classified in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c742d7ab6cc7cdb9de0201229430709fd8396bf2",
+   "branch": "claude/descartes-uniqueness",
+   "updatedAt": "2026-12-27T23:15:16Z",
+   "createdAt": "2026-12-27T22:56:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "238c8e860d2179098c1ca650650aaf2b1e3e4312",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-27T23:14:15Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 15875,
+   "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4531705a0f475c0cfcc93fcd5c957aadcc5e8f5b",
+   "branch": "claude/project-thread-pq0col",
+   "updatedAt": "2026-12-27T23:11:55Z",
+   "createdAt": "2026-12-19T11:31:43Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20973,
+   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ce672eb60d0ac4144a5734895da98e4b5bf90348",
+   "branch": "claude/defsync-isospin-2026-12-27",
+   "updatedAt": "2026-12-27T23:11:54Z",
+   "createdAt": "2026-12-27T19:22:24Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20860,
+   "title": "Register row F38: list every reading tested against the even bond split",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "54eeed7aae4d510ed8b1d7460d94d2b38be18d24",
+   "branch": "claude/6ldx-f38-evidence-17983880156195",
+   "updatedAt": "2026-12-27T23:11:53Z",
+   "createdAt": "2026-12-27T16:14:32Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20854,
+   "title": "Sync meson and pion wording with the #20780 meson definition",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "99fb33efd3a3ffb7a372c6c8319ff73d2f73e674",
+   "branch": "claude/defsync-meson-2026-12-27",
+   "updatedAt": "2026-12-27T23:11:53Z",
+   "createdAt": "2026-12-27T16:09:55Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20844,
+   "title": "Match W, Higgs, neutrino and canonical-closure wording to the merged definitions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e5f94f5e5be5f62d09183b139012a81f098db7d3",
+   "branch": "claude/defsync-electroweak-2026-12-27",
+   "updatedAt": "2026-12-27T23:11:52Z",
+   "createdAt": "2026-12-27T15:32:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20847,
+   "title": "Prove the list of homogeneous nearly K\u00e4hler Lie algebras of dimension 6",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bda69c141fd4b414440d3e8ceded41de1d507472",
+   "branch": "claude/project-thread-e5cdx0-nk17",
+   "updatedAt": "2026-12-27T23:10:48Z",
+   "createdAt": "2026-12-27T16:02:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 20829,
+   "title": "Lemma 5.1 of Butruille, isotropy 0 without compactness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "88945e11c2a4c6ef8fcdedf08ab70afc9a710823",
+   "branch": "claude/project-thread-e5cdx0-nk14",
+   "updatedAt": "2026-12-27T23:10:46Z",
+   "createdAt": "2026-12-27T15:08:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 20750,
+   "title": "Lemma 5.1 of Butruille, fourth part: isotropy 0 and u(1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9c14ea0108f3f0fac49d7e496aa784d731cf4a88",
+   "branch": "claude/project-thread-e5cdx0-nk13",
+   "updatedAt": "2026-12-27T23:10:45Z",
+   "createdAt": "2026-12-27T13:46:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 20693,
+   "title": "Lean: isotropy su(2) and so(3) in Butruille's Lemma 5.1",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8562f5c53017745c87dd7c6e60a8d4cde7e43890",
+   "branch": "claude/project-thread-e5cdx0-nk12",
+   "updatedAt": "2026-12-27T23:10:43Z",
+   "createdAt": "2026-12-27T12:14:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 20585,
+   "title": "Lean: Butruille's Lemma 5.1, isotropy algebras and uniqueness for isotropy of rank 2",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0dd4d5560102a125a1f79df2b00c4e0789d10279",
+   "branch": "claude/project-thread-e5cdx0-nk9",
+   "updatedAt": "2026-12-27T23:10:42Z",
+   "createdAt": "2026-12-27T11:15:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21068,
+   "title": "Truncated knot invariants are never algebraically independent: replace the conjecture with a proposition",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "dd208e01a429ab58ac79f74dda83995b53e4caf3",
+   "branch": "claude/truncated-invariants-not-independent",
+   "updatedAt": "2026-12-27T23:09:31Z",
+   "createdAt": "2026-12-27T23:09:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21066,
+   "title": "Boards and visualizers follow the site light/dark switch",
+   "stage": "draft",
+   "labels": [],
+   "head": "392b08c483a84528ba50410a3a4103a89b1c6d35",
+   "branch": "claude/visualizer-theme-2026-12-27",
+   "updatedAt": "2026-12-27T23:08:42Z",
+   "createdAt": "2026-12-27T23:08:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1yNzqsHFwAmnxJTnukzkZ5"
+   }
+  },
+  {
+   "number": 21064,
+   "title": "Prove van der Veen's Lemmas 2, 4 and 5 on Whitehead chains in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a8ec17523d58831910cf5b0ce71f4e5c81243842",
+   "branch": "claude/cited-results-van-der-veen",
+   "updatedAt": "2026-12-27T23:08:29Z",
+   "createdAt": "2026-12-27T23:08:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 21063,
+   "title": "preview index: keep a preview built after its branch's PR closed",
    "stage": "ready",
    "labels": [],
+   "head": "b2c3adc6d3eba454d4f15e9f81248b44996c15e1",
+   "branch": "claude/project-thread-rx1cfx",
+   "updatedAt": "2026-12-27T23:08:13Z",
+   "createdAt": "2026-12-27T23:07:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "23188bc8b2a36521e2aa4ca4e880f59f275c0f25",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-27T23:07:14Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21054,
+   "title": "Row F35: the sign of q\u2080 follows from the lepton relation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "fa5a5608373c2507e9cbf3a9064cb1e3e8bfb294",
    "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T22:56:51Z",
+   "updatedAt": "2026-12-27T23:06:05Z",
    "createdAt": "2026-12-27T22:48:10Z",
    "author": "litlfred",
    "thread": {
@@ -80,16 +433,37 @@
    }
   },
   {
-   "number": 21059,
-   "title": "Descartes theorem: terminal up to gauge equivalence, with the lifts classified in Lean",
-   "stage": "draft",
-   "labels": [],
-   "head": "c742d7ab6cc7cdb9de0201229430709fd8396bf2",
-   "branch": "claude/descartes-uniqueness",
-   "updatedAt": "2026-12-27T22:56:34Z",
-   "createdAt": "2026-12-27T22:56:34Z",
+   "number": 21033,
+   "title": "Separated supports: the exact count of words after one inductive step",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "179f345b0c25cee0f9e2d28a1abbc1475f34db75",
+   "branch": "claude/separated-support-count",
+   "updatedAt": "2026-12-27T22:59:39Z",
+   "createdAt": "2026-12-27T22:02:19Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21061,
+   "title": "No truncated q-product gives the trace of the quantum dilogarithm: replace the conjecture with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "5e5ae4bfc52680701ddf0d49b2ed6d6ae8a7a503",
+   "branch": "claude/dilogarithm-truncation-fails",
+   "updatedAt": "2026-12-27T22:59:34Z",
+   "createdAt": "2026-12-27T22:58:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
   },
   {
    "number": 20817,
@@ -107,38 +481,6 @@
    }
   },
   {
-   "number": 21053,
-   "title": "Parameter table: sin\u00b2\u03b8 = 3/8 is conditional, the trace ratio is derived",
-   "stage": "ready",
-   "labels": [],
-   "head": "4043ef6ff39ef4c24311eed4b4fecc0efad5ca99",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-27T22:55:33Z",
-   "createdAt": "2026-12-27T22:47:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "30bc104ba2a0b24557f383e64462e6809fb788a7",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T22:52:31Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
    "number": 21057,
    "title": "probe-4c-li6: read the rectangle benchmark from the live Probe (4) witness",
    "stage": "ready",
@@ -149,110 +491,6 @@
    "createdAt": "2026-12-27T22:52:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21055,
-   "title": "One Lean theorem stating every item for nine pages of lifting-and-descent",
-   "stage": "draft",
-   "labels": [],
-   "head": "25e323aefaa4a44e85b3a1521aff7749505b925d",
-   "branch": "claude/lifting-nine-pages-g0novz",
-   "updatedAt": "2026-12-27T22:48:21Z",
-   "createdAt": "2026-12-27T22:48:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21026,
-   "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "7dd09300f97355dc07116b36a85d463542173c5d",
-   "branch": "claude/connections-and-jets-g0novz",
-   "updatedAt": "2026-12-27T22:46:33Z",
-   "createdAt": "2026-12-27T21:41:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21052,
-   "title": "One Lean theorem stating every item for five algebra pages",
-   "stage": "draft",
-   "labels": [],
-   "head": "4ebd4b3479845f4405da92bcc0d6dda38445a7c6",
-   "branch": "claude/five-algebra-pages-g0novz",
-   "updatedAt": "2026-12-27T22:46:30Z",
-   "createdAt": "2026-12-27T22:46:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21050,
-   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
-   "stage": "draft",
-   "labels": [],
-   "head": "e28935ebd50bbf5760c182363b55cd06864c292a",
-   "branch": "claude/descent-and-classes-g0novz",
-   "updatedAt": "2026-12-27T22:45:45Z",
-   "createdAt": "2026-12-27T22:45:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21049,
-   "title": "Prove Toledano Laredo's Theorem 5.4 on quantum matrices in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0b349da6a1853ddec00ca8c4922859a2b3c83fce",
-   "branch": "claude/cited-results-toledano-laredo-5-4",
-   "updatedAt": "2026-12-27T22:45:22Z",
-   "createdAt": "2026-12-27T22:45:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1c94239a652c119441bdb8495963165f2f007d3b",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T22:44:46Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
-   }
-  },
-  {
-   "number": 21047,
-   "title": "Prove that the Chern-Simons invariant of a hyperbolic manifold of finite volume exists",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e4e14f4d16922bcecb2b0972be4261526385fe31",
-   "branch": "claude/chern-simons-existence-2026-12-27",
-   "updatedAt": "2026-12-27T22:44:28Z",
-   "createdAt": "2026-12-27T22:44:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21032,
@@ -275,70 +513,6 @@
    "branch": "claude/lean-ref-citation-keys-2026-12-27",
    "updatedAt": "2026-12-27T22:37:20Z",
    "createdAt": "2026-12-27T22:37:20Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21018,
-   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "bdb2a614cb53f0c1c3caae30ceebfd8f53c5b7e1",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-27T22:36:44Z",
-   "createdAt": "2026-12-27T21:16:56Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21024,
-   "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8d4aa726b3c5b1109392ff79af4de11b6f8f8977",
-   "branch": "claude/six-pages-complete-lean-g0novz",
-   "updatedAt": "2026-12-27T22:35:42Z",
-   "createdAt": "2026-12-27T21:40:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "4926917c74ce2c13399fd308c33de0be3a284515",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T22:23:23Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
-   "number": 21033,
-   "title": "Separated supports: the exact count of words after one inductive step",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "9b8376debc7be4b3f13e77aa2e2bab5e4e33c0f7",
-   "branch": "claude/separated-support-count",
-   "updatedAt": "2026-12-27T22:21:54Z",
-   "createdAt": "2026-12-27T22:02:19Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -486,26 +660,6 @@
    }
   },
   {
-   "number": 20996,
-   "title": "Drop two prose references to the retired complex-mass functional",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aa5eed7e9ca08b73e73c687c53271ac6a522a702",
-   "branch": "claude/defsync-mass-conj-2026-12-27",
-   "updatedAt": "2026-12-27T20:14:37Z",
-   "createdAt": "2026-12-27T20:14:28Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20995,
    "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
    "stage": "ready",
@@ -518,29 +672,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20966,
-   "title": "site: Simulations folder under Folders",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b463090ad230a4c7b0a65533c4ce5e6b17036ab8",
-   "branch": "claude/project-thread-hrqgay",
-   "updatedAt": "2026-12-27T20:01:26Z",
-   "createdAt": "2026-12-27T19:12:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9FcNAWMeU7zwchcvm3Ltti"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -579,26 +710,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20973,
-   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ce672eb60d0ac4144a5734895da98e4b5bf90348",
-   "branch": "claude/defsync-isospin-2026-12-27",
-   "updatedAt": "2026-12-27T19:22:33Z",
-   "createdAt": "2026-12-27T19:22:24Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -747,29 +858,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 20953,
-   "title": "KG: schema, diagram, readers and consumers for the reference datasets",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5d70be846b1a114789252d2032652b16f3e73735",
-   "branch": "claude/project-thread-qh9zul",
-   "updatedAt": "2026-12-27T18:50:40Z",
-   "createdAt": "2026-12-27T18:50:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDFz6LcYYUAzEYd57xYzaU1"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 19854,
    "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
    "stage": "merge",
@@ -803,29 +891,6 @@
    "branch": "claude/docs-audits-move-unlinked-2026-12-27",
    "updatedAt": "2026-12-27T18:44:27Z",
    "createdAt": "2026-12-27T18:39:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20921,
-   "title": "Retire lean-cited-not-proved-audit.py; gate on the platform audit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d727382ae3eb5823e765a2b3bf022cdd78781b8b",
-   "branch": "claude/retire-cited-not-proved-audit-2026-12-27",
-   "updatedAt": "2026-12-27T18:42:55Z",
-   "createdAt": "2026-12-27T18:08:54Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
@@ -952,29 +1017,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20844,
-   "title": "Match W, Higgs, neutrino and canonical-closure wording to the merged definitions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e5f94f5e5be5f62d09183b139012a81f098db7d3",
-   "branch": "claude/defsync-electroweak-2026-12-27",
-   "updatedAt": "2026-12-27T18:26:49Z",
-   "createdAt": "2026-12-27T15:32:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
    },
    "checks": {
     "preflight": "ok",
@@ -1191,92 +1233,6 @@
    }
   },
   {
-   "number": 20860,
-   "title": "Register row F38: list every reading tested against the even bond split",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "54eeed7aae4d510ed8b1d7460d94d2b38be18d24",
-   "branch": "claude/6ldx-f38-evidence-17983880156195",
-   "updatedAt": "2026-12-27T16:26:39Z",
-   "createdAt": "2026-12-27T16:14:32Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20868,
-   "title": "lake-cache-refresh: mount platform layers so the seed step finds lake-cache.sh",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a76333a64aa73eb6cbf6cc32d5c7ef51a5cd64ab",
-   "branch": "claude/project-thread-b5ouqy",
-   "updatedAt": "2026-12-27T16:22:54Z",
-   "createdAt": "2026-12-27T16:22:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJzRgfNBJVZ4sUnVPtr"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20854,
-   "title": "Sync meson and pion wording with the #20780 meson definition",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "99fb33efd3a3ffb7a372c6c8319ff73d2f73e674",
-   "branch": "claude/defsync-meson-2026-12-27",
-   "updatedAt": "2026-12-27T16:09:58Z",
-   "createdAt": "2026-12-27T16:09:55Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20847,
-   "title": "Prove the list of homogeneous nearly K\u00e4hler Lie algebras of dimension 6",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "643e40463fffbc801347f54404d478253724feb3",
-   "branch": "claude/project-thread-e5cdx0-nk17",
-   "updatedAt": "2026-12-27T16:02:53Z",
-   "createdAt": "2026-12-27T16:02:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20820,
    "title": "Graph weights and q-strand counting do not split a nucleon's bonds evenly",
    "stage": "merge",
@@ -1309,121 +1265,6 @@
    "createdAt": "2026-12-27T15:11:32Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20750,
-   "title": "Lemma 5.1 of Butruille, fourth part: isotropy 0 and u(1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "766ab55a3ae3aefbfe6db091584e92008bf68adc",
-   "branch": "claude/project-thread-e5cdx0-nk13",
-   "updatedAt": "2026-12-27T15:19:49Z",
-   "createdAt": "2026-12-27T13:46:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20693,
-   "title": "Lean: isotropy su(2) and so(3) in Butruille's Lemma 5.1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "18bf57ec7464d68c6174688435c17e9ce7e2109c",
-   "branch": "claude/project-thread-e5cdx0-nk12",
-   "updatedAt": "2026-12-27T15:19:48Z",
-   "createdAt": "2026-12-27T12:14:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20585,
-   "title": "Lean: Butruille's Lemma 5.1, isotropy algebras and uniqueness for isotropy of rank 2",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "303db65cb7e19c5e03305416d425b56643d724ef",
-   "branch": "claude/project-thread-e5cdx0-nk9",
-   "updatedAt": "2026-12-27T15:19:47Z",
-   "createdAt": "2026-12-27T11:15:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20829,
-   "title": "Lemma 5.1 of Butruille, isotropy 0 without compactness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2d4c9cdc0fb74b9736233cc0d7acc91abd47a0c4",
-   "branch": "claude/project-thread-e5cdx0-nk14",
-   "updatedAt": "2026-12-27T15:19:46Z",
-   "createdAt": "2026-12-27T15:08:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20807,
-   "title": "List the five unlisted blocks in their chapters (qou-oumk)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b1d2fa0201e4bb1a62e9c9581649106cd46c02ed",
-   "branch": "claude/list-unlisted-blocks-2026-12-27",
-   "updatedAt": "2026-12-27T15:18:56Z",
-   "createdAt": "2026-12-27T14:33:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
@@ -3759,26 +3600,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
    },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 15875,
-   "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4531705a0f475c0cfcc93fcd5c957aadcc5e8f5b",
-   "branch": "claude/project-thread-pq0col",
-   "updatedAt": "2026-12-26T11:56:25Z",
-   "createdAt": "2026-12-19T11:31:43Z",
-   "author": "litlfred",
-   "thread": {},
    "checks": {
     "preflight": "ok",
     "qa": "",

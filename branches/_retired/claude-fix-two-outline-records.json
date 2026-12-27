@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-fix-two-outline-records",
+  "branch": "claude/fix-two-outline-records",
+  "pr": 21040,
+  "prClosedAt": "2026-12-27T22:55:05Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T23:03:54Z",
+    "commit": "7f3e4ae1dc5abdc847ce134a11db8d66767f6237",
+    "base": "678c5d31a018ff7dfeb22ff26981c4662124ff09",
+    "builder": "agent"
+  }
+}
