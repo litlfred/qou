@@ -17,12 +17,12 @@
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
     "papers/quantum-observable-universe/blocks/prop-torus-links-not-hyperbolic",
-    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero"
+    "papers/quantum-observable-universe/blocks/prop-torus-link-simplicial-volume-zero",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "cites": [
     "references/thurston1978",
-    "references/francaviglia2003",
-    "references/milnor1982"
+    "references/francaviglia2003"
   ],
   "text": "thurston-volume-additivity-proof.md",
   "provenance": "authored"

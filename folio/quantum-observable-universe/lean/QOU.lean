@@ -7975,6 +7975,7 @@ import QOU.Transcendental.HyperbolicVolume.Height.VolAbove
 import QOU.Transcendental.HyperbolicVolume.Height.VolAboveFan
 import QOU.Transcendental.HyperbolicVolume.Height.VolAbovePrime
 import QOU.Transcendental.HyperbolicVolume.Height.VolAboveSphere
+import QOU.Transcendental.HyperbolicVolume.IdealTetrahedronVolume
 import QOU.Transcendental.HyperbolicVolume.Ideal.Det4Infty
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolShape
 import QOU.Transcendental.HyperbolicVolume.Ideal.IVolSymmetry

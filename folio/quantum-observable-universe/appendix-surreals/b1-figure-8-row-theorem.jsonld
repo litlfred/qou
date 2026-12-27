@@ -13,12 +13,14 @@
   "label": "prop:b1-figure-8-row-theorem",
   "kind": "proposition",
   "title": "The trace evaluation at the figure-8 row",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-b1-figure-8-row-theorem"
   ],
   "cites": [
-    "references/thurston1978",
-    "references/milnor1982"
+    "references/thurston1978"
   ],
   "tags": [
     "B1-discharge",

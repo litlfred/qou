@@ -16,13 +16,13 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-huygens-abel-catalan-period-bridge",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
-    "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation"
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-ideal-triangulation",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume"
   ],
   "cites": [
     "references/huygens1673",
     "references/abel1823",
-    "references/thurston1978",
-    "references/milnor1982"
+    "references/thurston1978"
   ],
   "text": "huygens-abel-catalan-period-bridge-proof.md",
   "provenance": "authored"

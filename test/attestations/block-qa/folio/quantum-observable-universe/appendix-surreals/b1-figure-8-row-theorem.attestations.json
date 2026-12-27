@@ -90,6 +90,22 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'): statement wording corrected and re-read against its Lean; the Lean is unchanged and proves what the statement now says."
+      },
+      {
+        "field_hash": {
+          "md": "e9d825acf791",
+          "ts": "7383c983e644",
+          "lean": "e045a9cca582",
+          "lean_statement": "2a0dd3c4bfaa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
+        "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
       }
     ],
     "proof-statement-integrity": [

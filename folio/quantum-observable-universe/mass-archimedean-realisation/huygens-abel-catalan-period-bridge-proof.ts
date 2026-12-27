@@ -7,6 +7,7 @@ export default proof({
     "thm:huygens-abel-catalan-period-bridge",
     "prop:thurston-volume-additivity",
     "prop:figure-eight-ideal-triangulation",
+    "thm:ideal-tetrahedron-volume",
   ],
-  cites: ["huygens1673", "abel1823", "thurston1978", "milnor1982"],
+  cites: ["huygens1673", "abel1823", "thurston1978"],
 });
