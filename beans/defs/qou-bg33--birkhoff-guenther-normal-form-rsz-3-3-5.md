@@ -20,3 +20,6 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 
 2026-12-27: Theorem 3.3.5 proved (`isoformal_affine`), over a complete normed commutative ring, all 34 modules compile, axioms propext, Classical.choice, Quot.sound. Saved in the project files under cited-results/rsz-3-3-5; repository checks next, then a card.
+
+
+2026-12-27: all 16 ratchets, KG check and paper preflight pass on base f70490f3bc; card posted. The same branch links two claims already proved on main (cspaper#theorem:1, DeTurck and co-authors remark 1).

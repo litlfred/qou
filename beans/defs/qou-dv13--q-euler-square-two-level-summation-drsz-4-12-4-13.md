@@ -18,3 +18,6 @@ Claimed by the thread "Prove cited quantum-group results in Lean" (lane R5-N1). 
 
 - 2026-12-27. Plan. With p = q^(1/2) and g(x) = (1 + x)/(1 - x), the q-Borel transform of the square is the sum of q^(-n^2) x^(2n) g(q^(-n) x). A Laplace transform L with base p maps it to L g(x) / (1 - x^2/p), which continues beyond the disc of convergence. The second one gives the sum, and both factors of the operator follow from x s L = L x, where s is the shift by p.
 - 2026-12-27. Both claims are proved in Lean on scratch files, axioms propext, Classical.choice, Quot.sound only. Next: one-theorem modules and the repository checks. Erratum found: (4.11.5) lacks a factor 2, because the residue of the transform at q^m is -2 q^(m^2+m).
+
+
+2026-12-27: the ratchets first found one local `classical` and four infinite sums with no rate; repaired (`phi_convergesTo`, `realTheta_convergesTo`, `integral_inv_theta`). All 16 ratchets, KG check, preflight pass on base d569c86276. Card posted to litlfred.
