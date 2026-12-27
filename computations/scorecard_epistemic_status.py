@@ -88,6 +88,7 @@ COULOMB_3H = "computations/charge_coulomb_tn3he_derived.py"
 MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 DLP_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/DeformedLevelPairingShell.lean"
+QS_STAGGER_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/QuasiSpinSeniorityStaggering.lean"
 FCC_POISSON_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
@@ -192,6 +193,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                        "levels (D_Thomas), minimised over a deformation grid containing the sphere; uses "
                                        "production's selected pairing constants (1/sqrt(A) strength 3 w_tet/sqrt(A) and the LN "
                                        "window; LN solved at its fixed point); stated as conditional on conj:deformed-level-pairing-shell"),
+    # 2026-12-26 Carl's tap "Score a He-4-dropped row beside it" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMMUbeN1NpfRvcoYWPnZm1Sm,
+    # issue #18788). Labelled row beside production; production unchanged until the owner picks.
+    "q_alpha_he4_pairing_dropped": ("Selected", QS_STAGGER_LEAN, "def pairingEnergy (G Ω v : R) (k : ℕ) : R",
+                                    "production arm_4 Q_alpha with the (3/4) w_tet pairing term removed from He-4 only, on the "
+                                    "labelled premise that the He-4 like edge is the one-slot pair interaction (issue 18788); "
+                                    "every other nucleus keeps production's selected pairing constants"),
     "q_alpha_deformed_level_pairing": ("Selected", DLP_LEAN, "class DeformedLevelPairingShell",
                                        "derived Q_alpha on the deformed-level pairing binding; same premises and selected "
                                        "constants as binding_deformed_level_pairing"),
@@ -937,6 +944,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
             ("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
     "delta_m_np": [("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
+    "q_alpha_he4_pairing_dropped": [],
     "q_alpha_deformed_level_pairing": [("binding_deformed_level_pairing", True, "Q_alpha computed on the deformed-level pairing binding")],
     "q_beta_deformed_level_pairing": [("binding_deformed_level_pairing", True, "two-mass Q_beta computed on the deformed-level pairing binding")],
     "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
@@ -994,6 +1002,7 @@ NAMES: dict[str, str] = {
     "q_beta_borromean_quadrupole": "neutron beta-decay Q-value, Borromean diquark-quadrupole split",
     "binding_deformed_level_pairing": "binding with pairing on deformed levels",
     "q_alpha_deformed_level_pairing": "alpha-decay Q-values with pairing on deformed levels",
+    "q_alpha_he4_pairing_dropped": "alpha-decay Q-values, helium-4 pairing term dropped",
     "q_beta_deformed_level_pairing": "beta-decay Q-values with pairing on deformed levels",
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",

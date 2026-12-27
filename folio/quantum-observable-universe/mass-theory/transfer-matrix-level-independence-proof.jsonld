@@ -5,22 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence-sketch",
+  "@id": "papers/quantum-observable-universe/blocks/prf-transfer-matrix-level-independence",
   "@type": [
     "folio-assistant-sci:Proof",
     "doco:Section"
   ],
-  "label": "prf:transfer-matrix-level-independence-sketch",
+  "label": "prf:transfer-matrix-level-independence",
   "kind": "proof",
+  "title": "Proof of the level independence of the Markov trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-transfer-matrix-level-independence",
-    "papers/quantum-observable-universe/blocks/lem-tmli-constituent-composite-agreement",
-    "papers/quantum-observable-universe/blocks/conj-vertex-is-exceptional-divisor",
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level",
-    "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
-    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance"
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence",
+    "papers/quantum-observable-universe/blocks/prop-writhe-normalised-markov-invariance",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem"
   ],
-  "proofSketch": true,
   "text": "transfer-matrix-level-independence-proof.md",
   "provenance": "authored"
 }

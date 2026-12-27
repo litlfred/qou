@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-second-doublet-rung-not-fixed",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:second-doublet-rung-not-fixed",
+  "kind": "remark",
+  "title": "No structural route fixes the decoupling rung of the second doublet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
+  "tags": [
+    "appendix",
+    "standard-model",
+    "two-higgs-doublet",
+    "hecke-algebra",
+    "no-go",
+    "named-choice"
+  ],
+  "text": "second-doublet-rung-not-fixed.md",
+  "provenance": "authored"
+}
