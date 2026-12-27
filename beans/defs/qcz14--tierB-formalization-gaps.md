@@ -1,7 +1,7 @@
 ---
 # qcz14
 $schema: bean/1.0.0
-title: 'TIER B: achievable q-Collatz-on-QOU Lean formalization gaps'
+title: 'q-Collatz on ℤ[q^{±1}]: convergence of domain-stable orbits (the finite Lean gaps are all closed)'
 status: todo
 type: epic
 priority: medium
@@ -9,6 +9,28 @@ created_at: 2026-07-25T03:10:00Z
 updated_at: 2026-12-03T14:30:00Z
 parent: b9cj
 ---
+
+**State on main 636d864766 (2026-12-27).**
+
+**Proved: all five gaps that this epic listed** (files under `QOU/Observations/`).
+- B3 and B5, the domain-stable cone and descent: `DomainStableOrbit` (`collatz_syracuse_lift.lean`) and `reaches_of_descent_of_forward` (`QCollatz.lean`).
+- B4, the odd branch: `qTwoDvd_oddBranch` and `qcollatz_vTwo_increases_on_odd_branch`.
+- B7, period 3: `qcollatz_period3_EEO`, `qcollatz_period3_EOO`.
+- B6, no cycle up to period N: replaced by a stronger theorem for every period. `laurent_cycle_classification` (`collatz_cycle_classification.lean`) shows that every periodic orbit on `ℤ[q^{±1}]` starts at `0`, `-q^{-2}`, `q^{-1}` or `1 + q^{-1}`, with no positivity assumption.
+
+**Proved about convergence.** Evaluation at `q = 1` sends a domain-stable orbit to the classical Syracuse orbit with the same parity word (`syracuse_of_step`). `qCollatzConvergence_of_syracuseNoDivergence` shows that `QCollatzConvergence` follows from the classical statement that no Syracuse orbit diverges. An orbit in a bounded window reaches a cycle (`reaches_cycle_of_bounded_window`). The `[2]_q`-adic valuation is not a descent measure (`vTwo_not_descent_measure`).
+
+**What is open.** `QCollatzConvergence` (a definition, not assumed anywhere): every domain-stable orbit reaches one of the cycles above. This is `conj:q-collatz`.
+
+**Done when** `QCollatzConvergence` is proved, or a domain-stable orbit that never reaches a cycle is given.
+
+**Bookkeeping.**
+- `qcz16` (B6) can be closed: `laurent_cycle_classification` covers every period, not only small ones.
+- `cj317` can be closed or merged into `qcz7`: the class `QCollatz` that it tracks was retired on 2026-12-07.
+- `qcz6` has only its convergence half left, which is `qcz7`.
+- `conj:q-collatz` names three completed items in its `tracking` field (`qou-4atn`, `qou-btil`, `qou-4ocd`). It should name `qcz7`.
+
+## Earlier description and history (superseded by the text above)
 
 Achievable Lean chips (real work, no research breakthrough needed). Follow-up
 to merged PRs #3996 + #4180. Attack in this order:

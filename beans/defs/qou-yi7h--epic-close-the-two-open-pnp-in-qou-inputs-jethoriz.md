@@ -1,7 +1,7 @@
 ---
 # qou-yi7h
 $schema: bean/1.0.0
-title: Close the two open P≠NP-in-QOU inputs — JetHorizonTransfer.transfer instance + det(Gram)=[n]_q!
+title: 'The conjectural step from counting to decision in the QOU P versus NP argument (JetHorizonTransfer.transfer)'
 status: todo
 type: feature
 priority: normal
@@ -12,6 +12,25 @@ updated_at: 2026-11-29T10:25:38Z
 parent: qou-b1je
 ---
 
+**State on main 636d864766 (2026-12-27).**
+
+**Input 1, `JetHorizonTransfer.transfer`: assumed, open.** `QOU/InformationTheory/JetHorizonTransfer.lean` has a class with three fields (`degreeZeroBlocked`, `opacity_of_obstruction`, `transfer`) and no instance. `qou_p_neq_np_of_jetHorizon` is conditional on it. `JetHorizonScaffold.lean` reduces it to the class `ComplexityDictionary`, which has no instance either; its field `separation_of_blocked` is the same step under another name. The class `QouPNeqNp` (`QouPNeqNp.lean`) has no instance either. Proved without any of these: the counting separation (`counting_family_pNeqNpInQOU_of_physical_point`).
+
+**Input 2, `det(Gram) = [n]_q!`: not needed, and false as an identity.** It occurs only as the hypothesis `hdet` of `isSemisimpleRing_of_gram_det_eq_qFactorial` (`HeckeTemperleyLieb/HeckeGramFactorial.lean`), for the Gram determinant of the regular trace in the basis `T_w`.
+- n = 2: the determinant is `[2]_q^2` (`h2GramMatrix_det`, proved).
+- n = 3: it is `-16 q^2 [2]_q^2 [3]_q^6`, where `[3]_q! = [2]_q [3]_q` (exact symbolic computation on 2026-12-27 with `T_s^2 = (q-1) T_s + q`; not in Lean).
+- The lemma allows any nonzero scalar `c` in `det = c [n]_q!`. At a generic `q` that only says `det ≠ 0`.
+- Its purpose, semisimplicity, is proved without it for every n: `HeckeSemisimpleCriterion.isSemisimpleRing_hecke_iff`, `HeckeSplittingUniform.isSemisimpleRing_hecke_iff_uniform`, `HeckeSemisimpleReal.isSemisimpleRing_hecke`, `HeckeSemisimpleGeneral.isSemisimpleRing_hecke_generic`.
+
+**What is open.** Only input 1. It is not yet a precise mathematical statement: `decisionCost : M → ℕ → ℕ` is an arbitrary parameter and `degreeZeroBlocked` is an arbitrary proposition. For some choices of `decisionCost` the conclusion is false, so no instance can exist for all of them.
+
+**Done when**
+1. the decision cost family is defined from the model, and `degreeZeroBlocked` is a defined statement about sections; and
+2. the step from the blocked degree-zero answer to the separation is proved or refuted for that family.
+
+**Bookkeeping.** The Gram determinant half can be dropped from this item. Optional: reword the docstrings in `HeckeGramFactorial.lean` that call the identity the remaining input.
+
+## Earlier description and history (superseded by the text above)
 
 Former title (before 2026-10-04, when this became a story under a programme epic): EPIC: close the two open P≠NP-in-QOU inputs — JetHorizonTransfer.transfer instance + det(Gram)=[n]_q!
 

@@ -1,7 +1,7 @@
 ---
 # 95jh
 $schema: bean/1.0.0
-title: qou/lean/BraidKnot — track 5 intentional TODO markers (0 actionable sorries; §3b excluded) [re-scoped from 213]
+title: 'Three unused placeholder definitions left in the braid and knot Lean files'
 status: todo
 type: task
 priority: normal
@@ -11,6 +11,22 @@ created_at: 2026-06-22T02:25:51Z
 updated_at: 2026-11-29T10:24:43Z
 parent: qou-5p7n
 ---
+
+**State on main 636d864766 (2026-12-27).**
+
+**The five TODO markers are gone.** `QOU/BraidKnot` was split into `QOU/BraidsAndKnots/` and other folders. The files that held the markers (`JucysMurphy`, `Helium3Witness`, `TritiumWitness`, `DeuteronWitness`, `QBetaPerBlockChi…`) contain no `TODO`, no `FIXME` and no `sorry` in a proof. Two TODO comments remain in `QOU/BraidsAndKnots/`: `Demazure.lean` (below) and a remark in `DerivedCharacterCatalogue.lean` that asks for nothing to be proved there.
+
+**What is open: definitions that hold no content.** No declaration uses any of them.
+- `demazure_character` (`QOU/BraidsAndKnots/Demazure.lean`) is defined as `0`. The real formula is proved elsewhere, for every commutative ring: `demazure_character_formula` (`HeckeTemperleyLieb/StandardMonomial/Character.lean`).
+- `witnessR5Full_tritium_placeholder` (`TritiumWitness.lean`) and `witnessR5Full_deuterium_placeholder` (`DeuteronWitness.lean`) are certificates with primal and dual value 1 filled in by hand. They certify nothing about the optimum.
+
+The similar `instR5FullWitness_helium3` (`Helium3Witness.lean`) also has placeholder values. It is kept as a `def` by the owner card of 2026-12-15, and its re-run was tracked by `adhb` (completed).
+
+**Done when** the three definitions are moved to the bin with the owner's consent, or replaced by real ones, and `HeckeAlgebra.lean` no longer imports `Demazure.lean`.
+
+**Bookkeeping.** Moving them needs an owner card. Nothing here blocks a result.
+
+## Earlier description and history (superseded by the text above)
 
 resweep 2026-06-22: honest counter = 7 actionable (claimed 213) via scripts/count-actionable-placeholders.ts.
 

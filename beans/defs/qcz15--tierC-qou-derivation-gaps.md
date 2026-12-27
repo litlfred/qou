@@ -1,7 +1,7 @@
 ---
 # qcz15
 $schema: bean/1.0.0
-title: 'TIER C: q-Collatz-on-QOU derivation gaps (map from QOU, obstruction, Kummer)'
+title: 'q-Collatz on Hecke algebras: a lift of the map and its Markov trace (C12)'
 status: todo
 type: feature
 priority: low
@@ -11,6 +11,25 @@ created_at: 2026-07-25T03:10:00Z
 updated_at: 2026-11-22T21:58:00Z
 parent: qcz14
 ---
+
+**State on main 636d864766 (2026-12-27).**
+
+**Proved.**
+- C8, the map from the algebra of the aether: `collatz_substrate_link.lean` (`ArchimedeanAetherField.toSkeinCollatzArith`, `skeinModuleArith`); see `qcz17`, completed.
+- C9, for the divisor only: `qcollatz_kummer_removable_iff_two_dvd_chi` (`QOU/BringsSurface/collatz_obstruction_link.lean`), conditional on the class `QouObstructionReductionContext`.
+- C10: `obstruction_removable_of_even_chi` is a theorem, under the same class.
+
+**Withdrawn: C11.** The paper no longer claims that an orbit converges exactly when its mean valuation is at least 2. `conj:collatz-contact-boundary` is now titled "Withdrawn contact-threshold reformulation": the cycle `{q^{-1}, 1 + q^{-1}}` converges with mean valuation 1. The equation `κ₀ = χ(A)`, to which C11 had been reduced, is not a statement about orbits. It is the field `hattori_stallings` of `QouObstructionReductionContext`, with `trace_pairing_cast` (`obstruction_residual_gap.lean`), and it belongs to `conj:qou-obstruction-reduction`.
+
+**Assumed: C12.** `MarkovTraceConvergence` (`QOU/Core/collatz_three_forms.lean`) is a class over an arbitrary `HeckeCollatzSystem`, with no instance. `no_nontrivial_periodic_trace`, `no_nontrivial_preperiodic_tail_trace` and `fixed_point_orbit_trace_one` are conditional on it. `identity_orbit_trace_one` is not.
+
+**What is open.** C12, and a construction comes before the proof: no lift of the partial map from `ℤ[q^{±1}]` to `H_n(q)` is defined. `rem:collatz-three-forms` says so ("unconstructed").
+
+**Done when** a lift of the map to `H_n(q)` is defined, compatible with the map on `ℤ[q^{±1}]`, and the convergence of its iterated Markov traces is proved or refuted; or it is shown that no such lift exists.
+
+**Bookkeeping.** `conj:collatz-contact-boundary` is still a conjecture block, with the completed items `qcz9` and `qou-ifot` in its `tracking` field. Because it is withdrawn, it should become a remark or go to the bin. That is a content change for the owner. No theorem here needs it.
+
+## Earlier description and history (superseded by the text above)
 
 The "on a QOU" content — currently narrative or section-3b-conditional axioms.
 Substantial; some genuinely hard. Children:

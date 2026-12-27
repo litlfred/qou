@@ -1,7 +1,7 @@
 ---
 # fybg
 $schema: bean/1.0.0
-title: Derive `hc` and `hτ` in OneLoopPrefactorInvariance from the four analytic theorems (the successor to qou-mlgp)
+title: 'Derive `hτ` in OneLoopPrefactorInvariance: link the proved 1-loop invariant of the figure-eight knot to the saddle'
 status: todo
 type: task
 priority: normal
@@ -17,6 +17,23 @@ created_at: 2026-08-09T00:00:00Z
 updated_at: 2026-11-29T10:24:21Z
 parent: qou-n4nr
 ---
+
+**State on main 636d864766 (2026-12-27).**
+
+**Proved: `hc`.** `cSigma_sq_mul_abs_cot` gives `c² |cot θ| = (2 sin θ)²` for every θ with `cot θ ≠ 0`, and `cSigma_saddle_pow_four` gives `c(5π/6)⁴ = 1/3` (`QOU/Transcendental/BraidKnotOctonion/KashaevCSigma/`). `k_sq_eq_half` uses it with no assumption about `c`.
+
+**Proved since the older notes: the 1-loop invariant.** The notes below say that `τ` has no Lean definition. That is no longer true.
+- `OneLoop.fig_twiceOneLoop` (`BraidKnotOctonion/OneLoop/FigureEight.lean`): for a root `w` of `w² - w + 1`, twice the 1-loop invariant of the figure-eight triangulation is `1 - 2w`; `fig_sq`: its square is `-3`. Over any commutative ring.
+- `Word.exists_hasInvTorsion_solution` (`BraidKnotOctonion/Topology/OneLoop/TorsionSolution.lean`): for 2-bridge knots, under the hypotheses stated there, the 1-loop invariant agrees with the adjoint torsion (up to sign, in the normalisation stated there).
+- The 2-3 and 0-2 moves keep the invariant (`CuspedSolution.hasOneLoop_iff_of_eqvGen`).
+
+**What is open.** `hτ` says `|τ| = |cot θ*| / 2` at `θ* = 5π/6`. Both sides are known: `abs_cot_saddle_div_two` gives `√3/2` on the right, and `fig_sq` gives `|1 - 2w| / 2 = √3/2` on the left for `w` in ℂ. No theorem states the two together. In `k_sq_eq_half`, `τ` still enters only as the number `|cot θ*| / 2`.
+
+**Done when** one theorem under `QOU/Transcendental/` states, for a complex root `w` of `w² - w + 1`, that the absolute value of the 1-loop invariant of `figTriangulation` is `|cot(5π/6)| / 2`, and `k² = 1/2` is restated with that invariant in place of the number. This is a short proof from the results above.
+
+**Bookkeeping.** `OneLoopPrefactorInvariance/SaddleForcesCot.lean` still says that `hτ` is open; update it with the theorem.
+
+## Earlier description and history (superseded by the text above)
 
 ## Why this bean exists
 
