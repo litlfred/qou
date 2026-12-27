@@ -480,9 +480,17 @@ import BraidKnotOctonion.Topology.PL.PieceInjectiveOfSimple
 import BraidKnotOctonion.Topology.PL.PolygonSample
 import BraidKnotOctonion.Topology.PL.RegularProjection
 import BraidKnotOctonion.Topology.PL.SampleInjective
+import BraidKnotOctonion.Topology.PL.Schoenflies.BallPair
+import BraidKnotOctonion.Topology.PL.Schoenflies.ConeExtension
+import BraidKnotOctonion.Topology.PL.Schoenflies.Crossing
 import BraidKnotOctonion.Topology.PL.Schoenflies.FacetPush
+import BraidKnotOctonion.Topology.PL.Schoenflies.GlueBalls
+import BraidKnotOctonion.Topology.PL.Schoenflies.PLOn
 import BraidKnotOctonion.Topology.PL.Schoenflies.PolytopeCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.Shift
+import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexBoundary
+import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexSplit
+import BraidKnotOctonion.Topology.PL.Schoenflies.Surgery
 import BraidKnotOctonion.Topology.PL.Seifert.AffineImage
 import BraidKnotOctonion.Topology.PL.Seifert.BandCoordinates
 import BraidKnotOctonion.Topology.PL.Seifert.BandEdges

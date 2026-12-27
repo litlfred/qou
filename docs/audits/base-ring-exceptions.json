@@ -422,10 +422,35 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (9 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/BallPair.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The extension theorem is the cone extension of ConeExtension.lean, which divides by the gauge."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/ConeExtension.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The cone extension y ↦ t f(y/t) divides by the gauge t of an arbitrary point. Over ℤ most points of the body are no multiple of a boundary point, so a map of the boundary does not determine an extension."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Crossing.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The intermediate value theorem fails over ℤ: 2t - 1 has no zero between 0 and 1. The proof takes a midpoint."
+  },
   "BraidKnotOctonion/Topology/PL/Schoenflies/FacetPush.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the centroid of a facet (division by the number of its vertices), an arbitrarily small κ > 0 and its inverse, and the cut and shift lemmas of PolytopeCut and Shift, which fail over ordered commutative rings (reasons there)."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/GlueBalls.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Three cone extensions (ConeExtension.lean, which divides by the gauge) and the splitting of SimplexSplit.lean."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/PLOn.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. IsPolyhedron and IsPL (PLMaps.lean), on which the definitions rest, are defined over a field."
   },
   "BraidKnotOctonion/Topology/PL/Schoenflies/PolytopeCut.lean": {
    "field-class": 1,
@@ -436,6 +461,21 @@
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. IsPL (PLMaps.lean) is defined over a field, and the shift is not onto over an ordered commutative ring: over ℤ with b x = x and w = 1 it sends x ≥ 0 to 2x. The inverse divides by 1 + b(w) for an arbitrary affine b."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/SimplexBoundary.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the centroid of a simplex (division by the number of its vertices), the cone extension and the facet push."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/SimplexSplit.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Cuts an edge of a simplex at its midpoint and scales a simplex to the standard one, which divides by 2 and by the number of vertices."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Surgery.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the facet push, the cone extension and the intermediate value theorem of Crossing.lean, which fail over ℤ."
   },
   "BraidKnotOctonion/Topology/PL/Seifert/ColourSystem.lean": {
    "field-class": 1,
