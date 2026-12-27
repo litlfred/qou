@@ -567,6 +567,39 @@ So **strand steps give a binding pull only if a single strand is thousands of ti
 
 **The other source at hand is the active pair.** Two nucleons on one corner release (2/3)g_p²/D (§5.5), with g_p the amplitude to emit a pair. If the rest energy is the crossing count, M = 6ε, then D = 2ε = M/3 and pull/K = 8(g_p·l)². It binds when it passes 17.85, so when g_p·l is above 1.5. No light strand is needed. **Missing:** g_p as an energy. This pull is the same for the deuteron and for two neutrons, so the difference must still come from elsewhere.
 
+### 5.23 How strongly a nucleon emits an active pair
+
+§5.22 left one number missing: the amplitude g_p to emit an active pair, as an energy. The braid gives it once the crossing clock is used.
+
+**1. The amplitude per loop (derived, near q = 1).** Emission is one loop of a quark strand around a strand of the pair, that is σ² = 1 + hσ. Acting on a colourless pair, the part of σ that leaves the colourless state has size √8/3. In the convention of §5.5 this is **√(2/3)·h per loop** (`pair_amplitude.py`). For general q the size is h√([2][4])/[3], which agrees with the alpha and beta decay thread.
+
+**2. From a loop to an energy (uses two rulings and one reading).** One crossing is one tick τ, and energy is minus the logarithm of the weight. **Reading:** a crossing kept for one tick has weight 1/q, so ε = (log q)/τ. A loop is two crossings, so it takes two ticks. The amplitude per unit time is then g_p = √(2/3)·h/(2τ), and
+
+> **g_p/ε = √(2/3)·h/(2 log q), which tends to √(2/3) = 0.82 as q goes to 1.** So the amplitude is not a free number under this reading.
+
+**3. The pull on one corner.** With the cost D = 2ε,
+
+> **u = (2/3)g_p²/D = ε·h²/(18 log²q), which tends to (2/9)ε.**
+
+With the rest energy as a crossing count, M = 6ε, this is M/27 near q = 1 and M/26.8 at q = 1.1. The dependence on q is weak.
+
+**4. Against the hop.** With K = 1/(4Ml²), u/K = (4/27)(M·l)² near q = 1. On the face-centred lattice a pull on the same corner binds a pair above 17.85 K, so
+
+> **two nucleons bind when M·l is above 11,** that is, when a contact is longer than about 11 times the nucleon's own length 1/M.
+
+This needs no light strand. What remains is one geometric number, the length l of a contact against 1/M. Comparison only: the length chosen in N47 gives M·l of about 10, by the other thread's figure. That is close to the threshold, and on the wrong side of it.
+
+**How far to trust it:**
+
+- g_p/D is 0.41, so second order is a rough guide. The next order has not been computed.
+- If the loop took one tick instead of two, g_p would double, u would be M/6.7, and the threshold would be M·l = 5.5. The second-order formula is then not reliable (g_p/D = 0.82).
+- The formula uses the emission rule of §5.5, only the quark next to the pair's strand. If all quarks emit alike, the pull is exactly zero.
+- The problem noted in §5.5 remains: the nucleons turn into octets at no crossing cost.
+- The pull is the same for the deuteron and for two neutrons, so it does not say why only one of them is bound.
+- The motion relation for a nucleon is the assumption of §5.22, now needed only for the nucleon and not for a single strand.
+
+**Missing:** l against 1/M, the next order in g_p/D, a cost for octets, and the difference between spin 0 and spin 1.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
