@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.join(REPO, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.witness import q0_stamped
 import mpmath as mp
-q = mp.mpf("1.1099785827513808"); n = lambda k: (q**k-q**-k)/(q-1/q)
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q = q_at(mp.mp.dps); n = lambda k: (q**k-q**-k)/(q-1/q)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
 e = mp.mpf("2.953"); AMEW = json.load(open(os.path.join(REPO, "computations", "ame-2020-binding-energies.witness.json")))
 ames = AMEW["data"]["B_deuteron_MeV"]; ame = mp.mpf(str(ames))  # read from the corpus AME witness, not a literal

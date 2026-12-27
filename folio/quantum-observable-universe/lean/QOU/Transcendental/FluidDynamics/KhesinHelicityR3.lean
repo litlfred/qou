@@ -4,7 +4,7 @@ import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.GaugeInvariance
 /-!
 # QOU.FluidDynamics.KhesinHelicityR3 — helicity is invariant under volume-preserving maps (ℝ³)
 
--- Ref: [helicity03mmj] Khesin, *Geometry of higher helicities*, Def. 2.1 and Thm. 2.2 (§2,
+-- Ref: [khesin2003] Khesin, *Geometry of higher helicities*, Def. 2.1 and Thm. 2.2 (§2,
 -- p. 991); attributed there to Arnold, *The asymptotic Hopf invariant and its applications* (1974).
 
 **Scope modelled.** Khesin states Thm. 2.2 on a 3-manifold `M` with volume form `μ`, for a
