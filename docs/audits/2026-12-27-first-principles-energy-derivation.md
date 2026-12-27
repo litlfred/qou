@@ -1091,6 +1091,47 @@ Consequences:
 - **So an ordered cost gives either no bond or no ground state.** A bond with a ground state needs a finite price for a photon against the action, which is the unfixed constant ε/κ of §5.1, or a cap on the number of photons in one tick.
 - **The logarithm is not defined on every neutral word,** because the full trace takes negative values. E = ε·(crossings) + κ·log(action) therefore needs a rule for those words, even with a finite price.
 
+### 5.44 The order of the input strands
+
+*Owner, 16:22 UTC: does the sum have to do with the ambiguity of the order of the input strands, and a weighted count over the arrangements?* **Yes for the shape of the weights. Not for the preference for the deuteron.** The argument for two strands was suggested by the coordinating session and is checked and extended here.
+
+**Setting.** σ² = hσ + 1 with h = q - 1/q. For an order w of n strands let T_w be its shortest positive braid, with ℓ(w) crossings. Put S = Σ a_w T_w over the n! orders, with a_1 = 1.
+
+**Assumption (order ambiguity).** Changing the order of the input changes S by a factor only: σ_i S = c S for every i.
+
+*Claim (by hand).* Then a_w = c^ℓ(w), and c = q or c = -1/q. *Proof.* Let s_i w be longer than w. Compare the coefficients of T_w on both sides: a_(s_i w) = c·a_w. Compare those of T_(s_i w): a_w + h·a_(s_i w) = c·a_(s_i w). The first gives a_w = c^ℓ(w) by induction on the length. Together they give 1 + hc = c², so (c - q)(c + 1/q) = 0. ∎ Checked for n = 2, 3 and 4 in the regular representation: both solve it, and each is the only solution (`strand_orders.py`).
+
+**What this replaces.** For c = -1/q and two strands, S = 1 - σ/q = e/q, the ruled bond over q. Three inputs that §5.38 put in by hand now follow from one assumption:
+
+| Input | Now |
+|---|---|
+| Factor 1/q per crossing | follows, up to the choice of c |
+| Minus sign | the same choice of c |
+| No inverse crossing | follows: each order has one word, its shortest positive one. Choosing positive words fixes the mirror image |
+| A limit on the crossings | follows: the sum has n! terms and at most n(n - 1)/2 crossings each |
+
+**The factor 1/q from the Planck tick.** Wick time alone does not derive it. It needs the reading "weight = part of the tick left" (§5.39). Order ambiguity gives the size q or 1/q without that reading. The two agree on 1/q as soon as a crossing has to make a weight smaller, for q > 1.
+
+**Which sign.** The nucleon fixes it at q = 1. Its three quarks form a colour singlet and are symmetric in spin and isospin together, so a swap of two whole quarks gives -1 (computed). With c = +1 the sum over its orders cancels, and there would be no nucleon.
+
+**It has to run over whole quarks, with spin, isospin and colour.** On isospin alone the sum over three strands is zero, since isospin has two states. A nucleon would vanish.
+
+**Two nucleons, q = 1, both at the same place.** Sum over the 20 ways to choose which three quarks belong to which nucleon, sign -1 per swap. It is divided by 2, the value for two nucleons that swap only as wholes.
+
+| Spin, isospin | One-quark swap | Sum over 20 orders, divided by 2 |
+|---|---|---|
+| 1, 0 (deuteron) | -1/81 | **10/9** |
+| 0, 1 (two neutrons) | -1/81 | **10/9** |
+| 0, 0 | 7/27 | 0 |
+| 1, 1 | 31/243 | 0 |
+
+- **The deuteron and two neutrons get the same 10/9.** So the sum does not pull one and leave the other unbound at q = 1.
+- The two zeros are exclusion: such a pair cannot sit at one place. A weight 0 means "forbidden" and not "no pull". The same care is needed for e/q on whole nucleons, where two neutrons get weight 0.
+- 10/9 is a weight of a state and not yet an energy. Turning it into a pull needs a rule, for example the logarithm.
+- **Away from q = 1 this is open.** Spin and isospin cross in opposite ways, so the crossing of a whole quark no longer has just two eigenvalues, and the claim does not apply to it as it stands. The alpha and beta thread finds that one contact then splits the two pairs by 4 percent at q = 1.1, in favour of the deuteron.
+
+**Is it allowed?** The ruling of 2026-12-04 concerns a sum over competing braids, weighted by cost. This sum runs over the orders of one state, so it is a different object. Among its terms the cheapest is still the one with no crossing. Using it as an energy needs the owner's yes, and until then it is a labelled test.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
