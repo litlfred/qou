@@ -7,7 +7,6 @@ export default proof({
     "prop:transcription-fibre-rank-two",
     "def:quantum-observable-universe",
     "lem:su2-emergence-dagger-unitarity",
-    "conj:fibre-rank-naturality",
     "conj:fibre-polynomial-growth",
   ],
   authorNotes: [
