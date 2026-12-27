@@ -34516,6 +34516,41 @@
     "note": "The Gross–Koblitz formula g(ω^{−a}) = −π^a Γ_p(a/(p−1)). Proved in Lean as MoritaGamma.gaussSum_eq_of_normed (QOU/Transcendental/MathlibExt/GrossKoblitz/GaussSumEqOfNormed.lean) over complete fields and MoritaGamma.gaussSum_eq (QOU/Transcendental/MathlibExt/GrossKoblitz.lean) over integral domains; the quadratic case up to sign is also proved algebraically in MathlibExt/MoritaGamma.lean. Record checked via MaRDI portal Publication:1257512 (2026-12-04)."
   },
   {
+    "id": "gross-nesme-vogts-werner2012",
+    "type": "article-journal",
+    "title": "Index theory of one dimensional quantum walks and cellular automata",
+    "author": [
+      {
+        "family": "Gross",
+        "given": "D."
+      },
+      {
+        "family": "Nesme",
+        "given": "V."
+      },
+      {
+        "family": "Vogts",
+        "given": "H."
+      },
+      {
+        "family": "Werner",
+        "given": "R. F."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "310",
+    "page": "419-454",
+    "DOI": "10.1007/s00220-012-1423-1",
+    "note": "arXiv:0910.3675; title, authors, journal reference and DOI checked against the arXiv record 2026-12-27."
+  },
+  {
     "id": "gross-wilczek1973",
     "type": "article-journal",
     "title": "Ultraviolet Behavior of Non-Abelian Gauge Theories",
@@ -40614,6 +40649,30 @@
     "collection-title": "Oxford Logic Guides",
     "collection-number": 44,
     "note": "No DOI. Comparison lemma is Theorem C2.2.3 (Section C2.2, p. 546), locator verified 2026-12-10 via the nLab pages 'dense subsite' and 'comparison lemma', not against the book itself. Cited by rem:trace-monoid-braid-words."
+  },
+  {
+    "id": "jones-lim2023",
+    "type": "article",
+    "title": "An index for quantum cellular automata on fusion spin chains",
+    "author": [
+      {
+        "family": "Jones",
+        "given": "Corey"
+      },
+      {
+        "family": "Lim",
+        "given": "Junhwi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2309.10961",
+    "note": "arXiv:2309.10961 (2023); title and authors checked against the arXiv record 2026-12-27, which carries no journal reference."
   },
   {
     "id": "jones1974",

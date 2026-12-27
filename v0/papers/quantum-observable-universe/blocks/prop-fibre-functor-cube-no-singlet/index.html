@@ -24,10 +24,7 @@
   "kind": "proposition",
   "title": "No fibre functor of one fibre gives the baryon singlet",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
-  ],
-  "cites": [
-    "references/bichon2003"
+    "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms"
   ],
   "tags": [
     "eightfold-way",
@@ -35,7 +32,7 @@
     "fibre-functor",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.no_summand_of_rank_one",
   "text": "fibre-functor-cube-no-singlet.md",
   "provenance": "authored"
 }
@@ -71,18 +68,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fibre-functor-cube-no-singlet</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fibre-functor-cube-no-singlet">en/quantum-observable-universe/#prop:fibre-functor-cube-no-singlet</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.8.44</span> <strong>No fibre functor of one fibre gives the baryon singlet.</strong> <em>Suppose the single-fibre category has the Clebsch–Gordan fusion rules <code class="language-math math-inline">V \otimes V_j \cong V_{j+1/2} \oplus V_{j-1/2}</code>
-(with <code class="language-math math-inline">V \otimes V_0 \cong V_{1/2}</code>), and let <code class="language-math math-inline">\tau'</code> be a fibre functor with <code class="language-math math-inline">\dim \tau'(V) = n \ge 2</code>. Then no simple summand of
-<code class="language-math math-inline">V^{\otimes 3}</code> has one-dimensional image under <code class="language-math math-inline">\tau'</code>. In particular the image of <code class="language-math math-inline">V^{\otimes 3}</code> is never
-<code class="language-math math-inline">\mathbf{10} \oplus \mathbf 8 \oplus \mathbf 8 \oplus \mathbf 1</code>.</em></p>
-<p>The summands of <code class="language-math math-inline">V^{\otimes 3}</code> are <code class="language-math math-inline">V_{3/2} \oplus V_{1/2} \oplus V_{1/2}</code>. Their dimensions under <code class="language-math math-inline">\tau'</code> are
-<code class="language-math math-inline">n^3 - 2n</code>, <code class="language-math math-inline">n</code> and <code class="language-math math-inline">n</code>, which add up to <code class="language-math math-inline">n^3</code>. At <code class="language-math math-inline">n = 3</code> this is <code class="language-math math-inline">21 + 3 + 3</code>. The spin-<code class="language-math math-inline">0</code> object, the only simple whose image is
-one-dimensional, does not occur at all, by the parity of <code class="language-math math-inline">2j</code>. So the totally antisymmetric singlet of the
-eightfold baryon decomposition cannot come from any fibre functor of one fibre. Changing <code class="language-math math-inline">\tau'</code> changes <code class="language-math math-inline">n</code>, and only
-<code class="language-math math-inline">n</code>. The fusion rules belong to the category, and they are what exclude the singlet.</p>
-<p>Two inputs are cited and not formalised: that the single-fibre category has these fusion rules at the generic
-substrate <code class="language-math math-inline">q_0</code>, and that a monoidal exact fibre functor preserves the decomposition. Fibre functors exist in
-every dimension <code class="language-math math-inline">n \ge 2</code> <span class="cite" data-keys="bichon2003">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bichon2003/">Bichon 2003</a>]</span>, so the statement is not vacuous.</p>
+<p><span class="fa-block-kind">Proposition II.8.44</span> <strong>No fibre functor of one fibre gives the baryon singlet.</strong> Let <code class="language-math math-inline">R</code> be a nonzero commutative ring and <code class="language-math math-inline">\delta \in R</code>. Let <code class="language-math math-inline">\mathcal{T}_\delta</code> be the Temperley–Lieb category over <code class="language-math math-inline">R</code> with loop value <code class="language-math math-inline">\delta</code>, and let <code class="language-math math-inline">V</code> be one strand. Let <code class="language-math math-inline">\tau'</code> be an <code class="language-math math-inline">R</code>-linear monoidal functor from <code class="language-math math-inline">\mathcal{T}_\delta</code> to the <code class="language-math math-inline">R</code>-modules.</p>
+<ol>
+<li><em>Let <code class="language-math math-inline">\tau'(V)</code> be finitely generated, let <code class="language-math math-inline">e</code> be an idempotent of <code class="language-math math-inline">\operatorname{End}(V^{\otimes 3})</code>, and let <code class="language-math math-inline">L</code> be a field with a ring map <code class="language-math math-inline">R \to L</code>. Put <code class="language-math math-inline">n = \dim_L L \otimes \tau'(V)</code>. Then the dimension of <code class="language-math math-inline">L \otimes \operatorname{im} \tau'(e)</code> is <code class="language-math math-inline">r n</code> or <code class="language-math math-inline">n^3 - r n</code> with <code class="language-math math-inline">r \in \{0, 1, 2\}</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">\tau'(V)</code> be free of rank <code class="language-math math-inline">n \ge 2</code>. Then no direct summand of <code class="language-math math-inline">V^{\otimes 3}</code> has an image that is free of rank one. In particular the summands of <code class="language-math math-inline">V^{\otimes 3}</code> never give the decomposition <code class="language-math math-inline">\mathbf{10} \oplus \mathbf 8 \oplus \mathbf 8 \oplus \mathbf 1</code>.</em></li>
+</ol>
+<p>There is no condition on <code class="language-math math-inline">\delta</code>, and the fusion rules are not used. When they hold, <code class="language-math math-inline">V^{\otimes 3} \cong V_{3/2} \oplus V_{1/2} \oplus V_{1/2}</code>, and the images of the three summands have the ranks <code class="language-math math-inline">n^3 - 2n</code>, <code class="language-math math-inline">n</code> and <code class="language-math math-inline">n</code>. At <code class="language-math math-inline">n = 3</code> this is <code class="language-math math-inline">21 + 3 + 3</code>.</p>
+<p>The statement is not vacuous: <a href="../../../../../en/quantum-observable-universe/#prop:fibre-functors-from-forms">functors of every rank <code class="language-math math-inline">n \ge 3</code></a> exist over every <code class="language-math math-inline">R</code> and for every <code class="language-math math-inline">\delta</code>. So the totally antisymmetric singlet of the eightfold baryon decomposition cannot come from a fibre functor of one fibre. A different <code class="language-math math-inline">\tau'</code> changes <code class="language-math math-inline">n</code>, and only <code class="language-math math-inline">n</code>. The planar diagrams on three strands belong to the category, and they are what excludes the singlet.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -93,10 +85,9 @@ every dimension <code class="language-math math-inline">n \ge 2</code> <span cla
 <dt>label</dt><dd>prop:fibre-functor-cube-no-singlet</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>No fibre functor of one fibre gives the baryon singlet</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-gauge-group</dd>
-<dt>cites</dt><dd>references/bichon2003</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms</dd>
 <dt>tags</dt><dd><ul><li>eightfold-way</li><li>baryon</li><li>fibre-functor</li><li>exclusion</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube</dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.FormFibre.no_summand_of_rank_one</dd>
 <dt>text</dt><dd>fibre-functor-cube-no-singlet.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

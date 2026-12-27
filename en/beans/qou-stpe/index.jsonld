@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-stpe",
+  "dcterms:title": "Two steps left out: exterior derivative as a curl, and the relaxed optimum on an edge",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T11:48:00Z",
+  "dcterms:modified": "2026-12-27T11:48:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-stpe--plane-field-calculus-and-relaxed-optimum-on-an-edge.md"
+  },
+  "dcterms:description": "1. `prop:core-levi-form` takes three identities of vector calculus as inputs, \"not proved\": dα(V, W) = curl α · (V × W), α ∧ dα = (α · curl α) vol, curl(hα) = h curl α + ∇h × α. Prove them over a commutative ring with three derivations, and the three consequences that the remark draws.\n2. `prop:relaxed-vertex-rounding` ends with \"that the relaxed optimum lies on such an edge is not proved here\". Prove it over a strictly ordered commutative ring.\n\n## Done when\n\n- Lean without `sorry`, both sentences replaced.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}

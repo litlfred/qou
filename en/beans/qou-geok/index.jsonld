@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-27T04:20:00Z",
-  "dcterms:modified": "2026-12-27T07:00:00Z",
+  "dcterms:modified": "2026-12-27T11:33:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-geoc/",
     "dcterms:identifier": "qou-geoc",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geok--is-su-2-u-1-the-sphere-of-directions-in-space-deri.md"
   },
-  "dcterms:description": "The paper nowhere identifies ℙ¹ or the Podleś sphere with directions in space or with the celestial sphere (searched). What holds: rank-one matrices M = λλ̃ᵀ are the complex light cone, Bring lies on it, and the degree-3 map keeps the spinor λ up to scale, so a null direction and not a space-time position. The Podleś sphere as a q-celestial sphere is a reading.\nUnstated rule, sent to the implicit-rules thread.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nThe identification is derived from the postulates, or put to litlfred as a named choice.\n\n## Verdict, 2026-12-27\n\nAt q = 1 the sphere S_p of `def:exceptional-divisor` is the sphere of directions at p, and for M = SU(2) it is SU(2)/U(1) with the Reeb axis marked (Lean, `DirectionSphere`). At q ≠ 1 only the Reeb axis stays sharp on the standard Podleś sphere, a circle on the equatorial one. Bring's degree-3 map lands on this sphere only under the reading that its four coordinates are space-time (rows N34 and N64). §2 of [the note](https://github.com/litlfred/qou/blob/claude/project-thread-8y8wzj/docs/audits/2026-12-27-bring-base-divisor-directions.md), on a branch, no pull request yet."
+  "dcterms:description": "The paper nowhere identifies ℙ¹ or the Podleś sphere with directions in space or with the celestial sphere (searched). What holds: rank-one matrices M = λλ̃ᵀ are the complex light cone, Bring lies on it, and the degree-3 map keeps the spinor λ up to scale, so a null direction and not a space-time position. The Podleś sphere as a q-celestial sphere is a reading.\nUnstated rule, sent to the implicit-rules thread.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nThe identification is derived from the postulates, or put to litlfred as a named choice.\n\n## Verdict, 2026-12-27\n\nAt q = 1 the sphere S_p of `def:exceptional-divisor` is the sphere of directions at p, and for M = SU(2) it is SU(2)/U(1) with the Reeb axis marked (Lean, `DirectionSphere`). At q ≠ 1 only the Reeb axis stays sharp on the standard Podleś sphere, a circle on the equatorial one. Bring's degree-3 map lands on this sphere only under the reading that its four coordinates are space-time (rows N34 and N64). §2 of [the note](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-bring-base-divisor-directions.md), merged with PR 20505."
 }

@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-k3ms",
   "dcterms:title": "Lean: K_3^ind(R) as defined through homology is K_3(R) modulo the Milnor symbols",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-27T05:56:45Z",
   "dcterms:modified": "2026-12-27T05:56:45Z",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k3ms--k3-ind-is-k3-modulo-milnor-symbols.md"
   },
-  "dcterms:description": "Issue #20478. Branch `claude/project-thread-9aspad`, commit e146e8a201. The Lean is written and compiles with the standard axioms only: `MilnorSymbol.ker_toRationalKInd`, `MilnorSymbol.rationalKIndEquiv`, `MilnorSymbol.suslinEquivSymbols` (files PrimitiveDecomposable, AbelianHomologyGenerators, TensorGL, RationalKProduct, MilnorSymbolQuotient in MathlibExt).\n\nNot formalised: that `KProduct.kProd` is the product of homotopy groups of BGL(R)^+ under `KTheory.rationalKEquiv`. The reason is in the docstring of RationalKProduct.\n\nNext: the owner's decision to open the pull request."
+  "dcterms:description": "Issue #20478. Branch `claude/project-thread-9aspad`, commit e146e8a201. The Lean is written and compiles with the standard axioms only: `MilnorSymbol.ker_toRationalKInd`, `MilnorSymbol.rationalKIndEquiv`, `MilnorSymbol.suslinEquivSymbols` (files PrimitiveDecomposable, AbelianHomologyGenerators, TensorGL, RationalKProduct, MilnorSymbolQuotient in MathlibExt).\n\nNot formalised: that `KProduct.kProd` is the product of homotopy groups of BGL(R)^+ under `KTheory.rationalKEquiv`. The reason is in the docstring of RationalKProduct.\n\nNext: the owner's decision to open the pull request.\n\nOwner chose \"Open it, merge when green\" on 2026-12-27. Pull request #20510, handed to the merge queue.\n\nMerged 2026-12-27 as 2ef75148d0 (#20510)."
 }

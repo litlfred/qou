@@ -201,42 +201,6 @@
   &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent-cross-checks&quot;
 }</pre></dd>
 <dt>criteria</dt><dd><pre>{
-  &quot;voice-status-section&quot;: [
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;b04cda05cd7a&quot;,
-        &quot;ts&quot;: &quot;27a2cdd4580b&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
-        &quot;agent_date&quot;: &quot;2026-12-07&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T14:52:14.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;4d62aa53014262e02a7b25db4513dda46fed4233&quot;,
-      &quot;evidence&quot;: &quot;The &#39;## Status&#39; section (proof-status list) and the inline &#39;## Proof&#39; are removed; the proof lives in prf:explicit-central-idempotent-cross-checks. What remains under &#39;## Remarks&#39; is mathematics: ground field, which involution pairs lambda with lambda&#39;, content range.&quot;
-    },
-    {
-      &quot;field_hash&quot;: {
-        &quot;md&quot;: &quot;b04cda05cd7a&quot;,
-        &quot;ts&quot;: &quot;8637147ae105&quot;
-      },
-      &quot;result&quot;: &quot;pass&quot;,
-      &quot;reviewer&quot;: {
-        &quot;kind&quot;: &quot;agent&quot;,
-        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
-        &quot;version&quot;: &quot;v1&quot;,
-        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
-        &quot;agent_date&quot;: &quot;2026-12-07&quot;
-      },
-      &quot;reviewed_at&quot;: &quot;2026-12-07T15:49:16.000Z&quot;,
-      &quot;reviewed_sha&quot;: &quot;9bf0cb0102535ed5c1cbe608ed3d14089ccdc135&quot;,
-      &quot;evidence&quot;: &quot;re-stamped after removing construction-history notes&quot;
-    }
-  ],
   &quot;proof-narrative-lean-equiv&quot;: [
     {
       &quot;field_hash&quot;: {
@@ -321,6 +285,58 @@
       &quot;reviewed_at&quot;: &quot;2026-12-26T16:41:04.098995Z&quot;,
       &quot;reviewed_sha&quot;: &quot;c2b4f24805f5b3766d81b9d5c0246add51a725e6&quot;,
       &quot;evidence&quot;: &quot;/mnt/project-files/restale-2026-12-26/round3/progress-y1.md:8&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;74b0c079e0de&quot;,
+        &quot;ts&quot;: &quot;d92d4d9e1abd&quot;,
+        &quot;lean&quot;: &quot;76ebd11329c8&quot;,
+        &quot;lean_statement&quot;: &quot;e9789c799673&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:claude-opus-5-6&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;6785af37281d20425d9ac22bc81e80807431cbbb&quot;,
+      &quot;evidence&quot;: &quot;Compared statement, remarks and proof with Lean. Cross-checks 1-4: explicit_central_idempotent_cross_checks_all, unchanged. Remark on fields with a bar map: hecke_field_is_bar gives a bar map for each ring endomorphism tau with tau q = 1/q; bar_laurent gives over Frac R[q,1/q] (R an integral domain) the involution, T_w to the inverse of T_{w^-1} (stated for every word) and e_lambda fixed. Remark on q and 1/q: heckeInverseEquiv over any commutative ring, heckeInverseEquiv_centralIdem for q nonzero and not a root of unity. The proof paragraphs follow the Lean route: relations for the inverses, conjugation of J_k, IsBarTo.map_centralIdem.&quot;
+    }
+  ],
+  &quot;voice-status-section&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b04cda05cd7a&quot;,
+        &quot;ts&quot;: &quot;27a2cdd4580b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T14:52:14.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4d62aa53014262e02a7b25db4513dda46fed4233&quot;,
+      &quot;evidence&quot;: &quot;The &#39;## Status&#39; section (proof-status list) and the inline &#39;## Proof&#39; are removed; the proof lives in prf:explicit-central-idempotent-cross-checks. What remains under &#39;## Remarks&#39; is mathematics: ground field, which involution pairs lambda with lambda&#39;, content range.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b04cda05cd7a&quot;,
+        &quot;ts&quot;: &quot;8637147ae105&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:narrative-proofs-B-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-07&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T15:49:16.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;9bf0cb0102535ed5c1cbe608ed3d14089ccdc135&quot;,
+      &quot;evidence&quot;: &quot;re-stamped after removing construction-history notes&quot;
     }
   ]
 }</pre></dd>

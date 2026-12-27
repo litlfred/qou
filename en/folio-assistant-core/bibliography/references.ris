@@ -20622,6 +20622,22 @@ EP  - 581
 ER  - 
 
 TY  - JOUR
+ID  - gross-nesme-vogts-werner2012
+AU  - Gross, D.
+AU  - Nesme, V.
+AU  - Vogts, H.
+AU  - Werner, R. F.
+TI  - Index theory of one dimensional quantum walks and cellular automata
+T2  - Communications in Mathematical Physics
+PY  - 2012
+DA  - 2012
+VL  - 310
+SP  - 419
+EP  - 454
+DO  - 10.1007/s00220-012-1423-1
+ER  - 
+
+TY  - JOUR
 ID  - gross-wilczek1973
 AU  - Gross, David J.
 AU  - Wilczek, Frank
@@ -24375,6 +24391,16 @@ ID  - 1-s20-0040938387900097-main
 AU  - JONES, AND THE
 TI  - STATE MODELS AND THE JONES POLYNOMIAL
 DA  - D:20011006
+ER  - 
+
+TY  - JOUR
+ID  - jones-lim2023
+AU  - Jones, Corey
+AU  - Lim, Junhwi
+TI  - An index for quantum cellular automata on fusion spin chains
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2309.10961
 ER  - 
 
 TY  - JOUR
