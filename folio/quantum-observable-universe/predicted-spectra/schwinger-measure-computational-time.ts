@@ -40,7 +40,7 @@ export default conjecture({
     requires: ["mpmath", "sympy"],
   },
   uses: [
-    "conj:qdifference-kernel-prolongation-symbol",
+    "prop:binding-genfun-qdifference",
     "def:boltzmann-constant",
     "prop:em-coupling-fixed-point",
   ],

@@ -19,6 +19,9 @@ sys.path.insert(0, str(REPO / "computations"))
 
 import he4_pairing_double_count_probe as h4  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # module-scope compute precision (never-raises-dps gate)
 
 ARM = "arm_4_combined_ln_shared_hf_pauli_y1"
 KEYS = ("qalpha_1051_median_pct", "qalpha_heavy_A_ge_150_median_pct", "qalpha_midheavy_150_to_209_median_pct",
@@ -62,7 +65,8 @@ def main() -> int:
     print("production:", {k: str(base_arm[k])[:10] for k in KEYS})
     print("He-4 dropped:", {k: str(var_arm[k])[:10] for k in KEYS})
     print("R1", r1, "R2", r2, "max dev", mp.nstr(max(devs), 5))
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton", "q0AnchorReason": "reruns the lipkin-nogami production arms, "
+                   "which evaluate at the proton pin (their witness is stamped proton)"})
     return 0 if (r1 and r2) else 1
 
 
