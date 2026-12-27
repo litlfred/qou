@@ -86,18 +86,20 @@ live blocks, (3) and (2,1). A confined braid has both characters nonnegative, so
 crossings is a natural number, so the q-ILP always has a solution when a confined braid exists.
 
 **The q-ILP on each inserted operator** (finite search, exact rationals, q = 111/100 and 3/2). The operator is placed on
-either pair, at every cut, conjugated by every braid of at most 4 crossings. Crossings are counted after cancelling inverse
-pairs, so other braid relations could lower a count.
+either pair, at every cut, conjugated by every braid of at most 4 crossings. At q = 111/100 crossings are true braid lengths;
+the answers there are the same with no conjugation at all. At q = 3/2 only inverse pairs were cancelled.
 
 | Inserted | Nucleon core (6 crossings): spliced, then q-ILP | Electron (3 crossings): spliced, then q-ILP |
 |---|---|---|
-| Gluon pair | 8, then 6 | 5, then 5 |
+| Gluon pair | 8, then 2 | 5, then 5 |
 | W | 10, then 8 | 7, then 7 |
 | Z | 12, then 10 | 9, then 9 |
 | Higgs | 14, then 12 | 11, then 11 |
 | Chiral vertex | 8; none confined at q = 1.11; 4 at q = 3/2 | 5, then 3 |
 
-- In the nucleon core the boson moves to the other pair of strands and cancels two crossings of the core.
+- **The gluon pair undoes the core.** Placed on an inverse crossing, σ² turns it into a forward crossing, and one such change
+  unlinks the Borromean core: σ₀σ₁⁻¹σ₀·σ₁²·σ₁⁻¹σ₀σ₁⁻¹ = σ₀². The core is not kept unless a rule keeps it.
+- For W, Z and the Higgs two crossings cancel.
 - One chiral vertex in the core is never confined near q = 1 for a fixed braid (by hand): at q = 1 the character is that of
   the permutation, a 3-cycle, which is −1. This agrees with the known rule that V^k is confined near q = 1 only for 3 | k.
 - Three braids tie for W, Z, H and the gluon pair in the core, with the same action.
@@ -107,7 +109,8 @@ pairs, so other braid relations could lower a count.
 the search has 1.287.
 
 **Folding.** The core (σ₀σ₁⁻¹)³ is a folding word. σ₀², σ₀⁴, σ₀⁶, σ₀⁸ and the electron word are not, because two crossings in a
-row have the same direction. So inserting these bosons is not yet a chain of tetrahedral folds.
+row have the same direction. Rearranging does not help: an alternating chain has exponent sum 0 or ±1, braid moves keep the
+exponent sum, and the core with a boson has exponent sum 2, 4, 6 or 8. So inserting these bosons is not a chain of folds.
 
 **Open.** (a) Put each vertex operator's definition through the q-ILP. (b) Say how the bosons are folded, or that they are not.
 (c) Prove or refute that the q-ILP braid has least action in a stated class.
