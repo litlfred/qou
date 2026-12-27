@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:03:01Z
+updated_at: 2026-12-27T18:21:10Z
 parent: qou-5vkl
 ---
 
@@ -481,3 +481,5 @@ No plain bugs found. Table: /mnt/project-files/slice3/ad4t-qbeta-reds.md. Refres
 
 ## 2026-12-27 18:05Z group claimed (thread "Drain stability beans, slice 3 of 5")
 Slice 3 takes computations/audits/ (the 16 reds, minus any a-K one held by "Drain swarm handover epics"). Slice 1's six re-runs are kept and not repeated. Measure-only first. Top-level (72) stays open.
+- 2026-12-27 18:45Z (slice 3), owner card "Refresh 5 and fix imports": five more qbeta witnesses refreshed on PR 20910 (now 7 total). The _path_bridge bootstrap was added to 372 scripts in PR 20932 (issue 20931).
+- audits/ group, 9 re-run at main: q0-anchor-consistency-audit and q0-hardcoded-pin-audit now PASS (the backlog drained; refresh candidates). braid-encoding, fitted-labelled-canonical, hardcoded-literal, hardcoded-q0-literal-families, muon-pin-three-values and witness-provenance stay red with the same failures (honest; corpus-scan counts move). lean-ref-resolution is still red after 9 min (1324 ok, check unchanged).

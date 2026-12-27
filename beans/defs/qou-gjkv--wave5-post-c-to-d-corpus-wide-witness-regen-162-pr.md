@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:14:24Z
-updated_at: 2026-12-27T17:34:43Z
+updated_at: 2026-12-27T18:21:10Z
 parent: qou-5vkl
 ---
 
@@ -338,3 +338,4 @@ All 22 moved witnesses were re-run at 11 dates on main plus 4 commits around the
 - Metadata-only movers: binding-ghost, chi bridge and qbeta-markov compute at mpmath's 15-digit default on main.
 - Crashes: 2 plain bugs fixed in PR 20870 (issue 20869). habiro_q_difference_mode_solve needs redesign: the input denominator is (u^4+1)^2, not (u^2+1). mass_formula_6term stops at the li2q |z|>=1 guard (correct behaviour).
 - 2026-12-27 bisect update: the habiro neutron/pochhammer moves are NOT convention D. Today's producer run on the 08-10 D input reproduces the committed witness. The move comes from the 08-15 never-raises dps ratchet on habiro_coefficients_atomic (d882d17218, qou-j6gb), plus the 09-06 nucleon word ordering (a4909014a5, qou-y2o7) for the extra flips. The qbeta-udeform flip first appears at merge 9d4d130e00 (PR #8572, 2026-11-20); no single ruling. PR 20901 (precision, code only) is open. Table: /mnt/project-files/slice3/mover-attribution.md
+- 2026-12-27 18:40Z: owner chose 'Fix 15-digit producers, then 3'. Precision is PR 20901. The 3 pinned witnesses were refreshed in PR 20928 (issue 20926); all three go from green to red on post-ruling inputs.
