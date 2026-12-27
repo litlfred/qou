@@ -59,6 +59,22 @@
         },
         "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
         "evidence": "Statement, proof and Lean unchanged; the closing remark says that both numbers are proved volumes of the quotients by Riley's groups, and that the identification with the knot complements is cited."
+      },
+      {
+        "field_hash": {
+          "md": "439fcc4dd016",
+          "ts": "5e0b27e6d009",
+          "lean": "00ec7d937bfa",
+          "lean_statement": "2cf40c524538"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "49effed3605a29059780389478f3b0467f2a3289",
+        "evidence": "Statement and Lean unchanged; the closing remark says that the volume of the quotient by Riley's group is proved, and that its identification with the knot complement is cited."
       }
     ]
   }
