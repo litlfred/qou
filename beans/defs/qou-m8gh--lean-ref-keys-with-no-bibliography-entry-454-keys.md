@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T18:46:58Z
+updated_at: 2026-12-27T19:06:42Z
 parent: qou-1qhv
 ---
 
@@ -64,3 +64,6 @@ Added 32 entries and 5 comment-only retargets in o, n and m. Dangling 362 -> 329
 Not verified, left dangling: nakazawa2015, nielsen1981, noble1980, ma-et-al2024, magnus1935 (search found Math. Ann. 109 (1934), not J. Reine 173), maskit1971, mayer1940, melnikov2000, meyerhoff1986, milne2017, milnor1994, misra-miwa1990, montvay-munster1994, morpurgo1989, moshinsky-szczepaniak1989, mottelson-valatin1960, mumford1983, myers1977.
 Needs the author: morton1988 (Lean DOI S0305004100064057 vs Scilit DOI S0305004100063982 for Math. Proc. 99 (1986) 107); mohapatra-senjanovic1975 (one key, two papers: PRL 34 962 and PRD 12 1502).
 Next: l back through k unless the exposition thread has reached them.
+
+## 2026-12-27 19:07Z claim
+CLAIM: this thread (fourth sibling) takes keys l back through h.
