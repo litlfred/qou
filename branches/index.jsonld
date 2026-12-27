@@ -1,9 +1,11 @@
 {
   "@context": {
     "prov": "http://www.w3.org/ns/prov#",
-    "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph"
+    "PreviewGraph": "https://litlfred.github.io/cat-harness/v0/ns/PreviewGraph",
+    "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
+  "prov:generatedAtTime": "2026-12-27T18:29:25Z",
   "@graph": [
     {
       "@id": "./claude-project-thread-l02lr3/",
@@ -16,8 +18,9 @@
       },
       "slug": "claude-project-thread-l02lr3",
       "branch": "claude/project-thread-l02lr3",
-      "commit": "ce3889ade30fefbd013b7ee2c222026b9069cb10",
-      "builtAt": "2026-12-27T17:14:45Z",
+      "commit": "8110abb3213546ac05165fe5d073862ce3358dea",
+      "builtAt": "2026-12-27T18:24:41Z",
+      "newPages": 6,
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
@@ -34,6 +37,7 @@
       "branch": "claude/project-thread-h3wejl",
       "commit": "7e4097def62e69543343d15ae410d545208fdbb3",
       "builtAt": "2026-12-27T17:05:18Z",
+      "newPages": 50,
       "pr": 20816,
       "title": "Bring's surface in 3D with closed braids: simulator and figure"
     },
@@ -50,6 +54,7 @@
       "branch": "claude/project-thread-rordpb",
       "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
       "builtAt": "2026-12-27T08:15:17Z",
+      "newPages": 16,
       "pr": 20445,
       "title": "Bring's quantum coordinate ring: prove that it collapses, and correct the pages that use it"
     },
@@ -65,7 +70,8 @@
       "slug": "claude-slim-preview-test-uipv",
       "branch": "",
       "commit": "cc3978c936655738a414347311d27ead89f59cdd",
-      "builtAt": "2026-12-22T11:13:20Z"
+      "builtAt": "2026-12-22T11:13:20Z",
+      "newPages": 6
     }
   ]
 }
