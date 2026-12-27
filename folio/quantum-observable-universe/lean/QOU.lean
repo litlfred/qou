@@ -5254,6 +5254,7 @@ import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2ThermalStepRegister
 import QOU.PreTranscription.T2VacuumKoszulExclusion
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
+import QOU.PreTranscription.T2VaryingParameterReading
 import QOU.PreTranscription.TraceMonoid.Dependence
 import QOU.PreTranscription.TraceMonoid.NormalForm
 import QOU.PreTranscription.TraceMonoid.PositiveBraids
