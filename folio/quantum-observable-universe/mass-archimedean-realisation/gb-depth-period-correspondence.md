@@ -59,7 +59,7 @@ products.
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique) (conjectured),
+[Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique),
 [`q-resolvent`](#def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
 What it does *not* yet pin down is **which algebraic relations on
 $\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
