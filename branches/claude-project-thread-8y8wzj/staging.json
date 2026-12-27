@@ -1,0 +1,29 @@
+{
+  "branch": "claude/project-thread-8y8wzj",
+  "sha": "40e79e4",
+  "built": "2026-12-27T12:41:08Z (built locally by an agent)",
+  "pr": "20589",
+  "prUrl": "https://github.com/litlfred/qou/pull/20589",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/project-thread-8y8wzj",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/40e79e4f1bd470cefac00db1c062413b0d42f697",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/suarez-alvarez-vivas2015/index.html",
+    "folio-assistant-core/bibliography/references/suarez-alvarez-vivas2015/index.html",
+    "v0/papers/quantum-observable-universe/blocks/fig-bring-fibre-orders/index.html",
+    "v0/papers/quantum-observable-universe/blocks/fig-bring-plane-to-sphere/index.html",
+    "v0/papers/quantum-observable-universe/blocks/fig-bring-round-one-corner/index.html",
+    "v0/papers/quantum-observable-universe/blocks/fig-bring-which-blow-up/index.html",
+    "v0/papers/quantum-observable-universe/blocks/fig-podles-surviving-axis/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter/index.html",
+    "v0/references/suarez-alvarez-vivas2015/index.html"
+  ]
+}

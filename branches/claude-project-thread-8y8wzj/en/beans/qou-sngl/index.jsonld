@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sngl",
+  "dcterms:title": "A product of a triples and b antitriples contains a colour singlet exactly when a = b mod 3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T11:45:00Z",
+  "dcterms:modified": "2026-12-27T11:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sngl--colour-singlets-and-triality.md"
+  },
+  "dcterms:description": "`prop:colour-triality-selection` defines neutrality as `a - b = 0 mod 3` and says that its equivalence with containing an SU(3) singlet is \"cited and not formalised\".\n\nGoal: for every N >= 1 and every nonzero commutative ring R, `V^{⊗a} ⊗ V*^{⊗b}` with `V = R^N` has a nonzero tensor fixed by SL_N (over every R-algebra) if and only if `a ≡ b mod N`. Over an integral domain with a primitive N-th root of unity ζ, the same for the fixed tensors of any group of transformations of determinant one that contains ζ, so for SU(3).\n\n## Done when\n\n- Lean without `sorry`, the sentence \"cited and not formalised\" replaced.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}
