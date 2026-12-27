@@ -39,6 +39,38 @@
         },
         "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
         "evidence": "loop_weight_class states item 1 (cocycle identity, every commutative ring, composable morphisms) and item 2 (field as IsField, n! nonzero, delta nonzero, delta^2 not 4, beta primitive central idempotent, corner ring not semisimple, no linear primitive on the block). The proof page follows CellChain, CellDeformation, CentralCornerRadical, TLFullTwistScalar, TLCoefficientFunctional, TLLoopWeightCells and TLLoopWeightBlocks step by step. The spanning statement is cited outside the items."
+      },
+      {
+        "field_hash": {
+          "md": "483405e65281",
+          "ts": "4d8e9efdd3bd",
+          "lean": "f0aed10d3841",
+          "lean_statement": "29f2bed5ad9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "33dbaf59f45e7cb2e4b15357fa146068cd9c9950",
+        "evidence": "Compared the statement page, the proof page and loop_weight_class: item 1 over every commutative ring; item 2 with IsField, n! nonzero, delta nonzero, delta^2 not 4, primitive central idempotent, corner ring not semisimple. The proof now gives the extension of psi explicitly, checked by hand from the two cocycle identities, as the second reader asked."
+      },
+      {
+        "field_hash": {
+          "md": "483405e65281",
+          "ts": "4d8e9efdd3bd",
+          "lean": "f0aed10d3841",
+          "lean_statement": "29f2bed5ad9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "33dbaf59f45e7cb2e4b15357fa146068cd9c9950",
+        "evidence": "Compared the statement page, the proof page and loop_weight_class: item 1 over every commutative ring; item 2 with IsField, n! nonzero, delta nonzero, delta^2 not 4, primitive central idempotent, corner ring not semisimple. The proof now gives the extension of psi explicitly, checked by hand from the two cocycle identities, as the second reader asked."
       }
     ]
   }

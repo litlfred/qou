@@ -10,7 +10,7 @@ $$
 $$
 The same identity holds for composable morphisms of the Temperley–Lieb category.
 
-2. Let $K$ be a field in which $n! \neq 0$, and let $\delta \neq 0$ and $\delta^2 \neq 4$. Let $B = \beta\,TL_n(\delta)$ be a block, where $\beta$ is a primitive idempotent of the centre, and suppose that $B$ is not a semisimple ring. Then the class of $\Phi_\delta$ in $HH^2(B)$ is not zero: there is no linear map $\psi$ with
+2. Let $K$ be a field in which $n! \neq 0$, and let $\delta \neq 0$ and $\delta^2 \neq 4$. Let $B = \beta\,TL_n(\delta)$ be a block, where $\beta$ is a primitive idempotent of the centre, and suppose that $B$ is not a semisimple ring. Then the class of $\Phi_\delta$ in $HH^2(B)$ is not zero: there is no linear map $\psi \colon B \to B$ with
 $$
 \beta\,\Phi_\delta(f, g) = f\,\psi(g) - \psi(fg) + \psi(f)\,g \qquad \text{for all } f, g \in B.
 $$
