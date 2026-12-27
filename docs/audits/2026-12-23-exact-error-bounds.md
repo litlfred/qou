@@ -92,6 +92,13 @@ logarithm does not exist there. The text now states the range `u ≤ 1`.
 | `fcc-missing-bond-quadrupole-stiffness` | `O(R⁻²)` from a cited theorem | constants in the cited covariogram expansion |
 | `diophantine-birthday` | `O(log n)` | constants depend on the number (Roth's theorem is ineffective) |
 
+**Correction found (2026-12-26).** The Hoefsmit block wrote the Markov trace with the weights `dim_q(λ)²/[k]_q!`.
+Their sum at `k = 2` is `2/[2]_q`, not `1`, so they are not the trace weights. The text now has `tr_M = Σ y_λ χ_λ`
+with `y_λ = s_λ(q, q⁻¹)/[2]_q^k` (`prop:wedderburn-trace-identity`) and the Jones polynomial with its factor
+`q^{-2e}[2]_q^{k-1}` (`thm:jones-markov-trace`). Checked by exact computation on three strands: `1` for the unknot
+(two words) and the Jones polynomials of `4₁` and `3₁`. Other blocks that use `dim_q(λ)²/[k]_q!` name it as a separate
+weight.
+
 Left to their owners: the `N = 64` table, the `q`-beta gate and its ladder bound, and the fine-structure and
 Lamb results of #18304.
 
