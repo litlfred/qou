@@ -1,7 +1,7 @@
 ---
 # qou-mstw
 title: "Masbaum's theorem 3.2: prove that ω^p takes the value μ_{2m}^p at the node λ_{2m}"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ Advice, not conditions:
 - z_s is "defined by" e_{s+1} h_{s+1} e_{s+1} = z_s e_{s+1}. Add that x ↦ x e_{s+1} is injective on TL_s, or say that z_s is the element given by the recursion, as in the Lean.
 
 Author, 2026-12-27: both corrections and both pieces of advice are in at `mstw-head` 2b629ddc64.
+
+2026-12-27: merged as PR #20855.

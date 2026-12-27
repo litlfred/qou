@@ -20,3 +20,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21029.
 ## Done when
 - [x] Lean and pages.
 - [ ] Second reading; owner card; merged.
+
+2026-12-27: head f8bb617e6b39fc01c363c1fb7c82dac7bd955ec3; card and second reading asked.
