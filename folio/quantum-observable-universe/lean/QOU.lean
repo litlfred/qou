@@ -2433,6 +2433,7 @@ import QOU.BringsSurface.BringTetraplecticMotivicBridge
 import QOU.BringsSurface.BringUTContactResidue
 import QOU.BringsSurface.BringCoverSide
 import QOU.BringsSurface.BringLoopValue
+import QOU.BringsSurface.BringUniverseTerminal
 import QOU.BringsSurface.DirectionSphere
 import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
@@ -2489,6 +2490,7 @@ import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
 import QOU.BringsSurface.QRHExplicitFormulaAndReebPeriodicity
 import QOU.BringsSurface.QVonMangoldtFunction
+import QOU.BringsSurface.QuantumGroupMaps
 import QOU.BringsSurface.QuaternionConjugationOrientation
 import QOU.BringsSurface.RamifiedDiscFusionStatement
 import QOU.BringsSurface.RealQNotRootOfUnity

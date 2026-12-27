@@ -4133,6 +4133,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
+  { id: "neshveyev-tuset2010-autoequivalences" },
   { id: "neshveyev-tuset2014-cqg" },
   { id: "roche1990" },
   { id: "soltan2007-bohr" },
