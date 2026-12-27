@@ -1,0 +1,67 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T00:47:17.791567+00:00",
+  "commitSha": "463af745963b3fe8d0b01d6c6d2f7b9740e82c1d",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "isospin-split-main-1234",
+  "scriptFile": "isospin_split_probe.py",
+  "scriptHash": "3d8f200e7f9d",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/emitted_photon_word/isospin_split_probe.py",
+      "main",
+      "1,2,3,4"
+    ],
+    "reproduce": "python3 -u computations/probes/emitted_photon_word/isospin_split_probe.py main 1,2,3,4"
+  },
+  "description": "Isospins on the photon strands: PREREGISTRATION-backward.md, part A. Exact modulo a prime.",
+  "data": {
+    "results": {
+      "lengths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "linked words by isospins present": {
+        "isospin 0,1": 6,
+        "isospin 0,1,2": 1
+      },
+      "first": {
+        "isospin 0,1": "V2 V2 V2",
+        "isospin 0,1,2": "V3 V2 V3 V2"
+      },
+      "words with isospin 0 and 1 only": [
+        "V2 V2 V2",
+        "V0 V2 V2 V2",
+        "V2 V1 V2 V1",
+        "V2 V2 V2 V0",
+        "V2 V2 V2 V4",
+        "V4 V2 V2 V2"
+      ]
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "arithmetic modulo a prime at random q; q0 is not read"
+}

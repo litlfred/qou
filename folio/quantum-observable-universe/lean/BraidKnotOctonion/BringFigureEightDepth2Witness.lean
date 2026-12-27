@@ -50,8 +50,7 @@ caller composes the two and the provenance of each stays visible.
 
 Equality is stated exactly, not within a tolerance. The block writes `=` and the
 50-digit figure is *evidence for* the identity rather than a claim that it holds
-only approximately — unlike `conj:gs-archimedean-agreement-*`, which writes `≈`
-and whose carriers are parameterised by a tolerance for that reason.
+only approximately.
 
 ## Conditionality that cannot be expressed here, and why
 

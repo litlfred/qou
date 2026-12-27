@@ -42,6 +42,22 @@
         "reviewed_sha": "f56c7af3f7a62d83837286a820e746fb87ff10f6",
         "evidence": "PR #13366 edit renames Rows 28-29 descriptors ('Type-B' -> chiral-torsion energy/coupling of the (2,1)-hook doublet H_2) with :refterm links; the two- and eight-element complements and counts are unchanged and match qou_vs_physics_sm_operator_set_comparison.",
         "notes": "Independent re-review after PR #13366 wording edits (reviewer did not author them)."
+      },
+      {
+        "field_hash": {
+          "md": "4580bb071b94",
+          "ts": "9f2251f05f4c",
+          "lean": "031e6fa7f2de",
+          "lean_statement": "bbd2937c4e6c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2afdae1bf4268726bb41c42b59efee71ebc3f86",
+        "evidence": "Independent review of PR 20160 (owner tap 2026-12-26 21:09:35Z). Only the 1H gloss changed. In qou_vs_physics_sm_operator_set_comparison (folio/quantum-observable-universe/lean/QOU/StandardModel/StandardModelCompletenessAndObstructions.lean:312) the slice is isFlatSingleDoubletDimLe4 (Rows 1-27, length 27); Row 28 (typeBSecondHiggsKineticAndMass, the H2 kinetic/mass term) is outside it, so 'the hook state H2 lies outside' agrees with the Lean. Naming the one doublet as the T(2,8) carrier of N12 is a reference to a named choice, not a mathematical claim. All items unchanged and as previously passed. Lean unchanged; not rebuilt."
       }
     ]
   }

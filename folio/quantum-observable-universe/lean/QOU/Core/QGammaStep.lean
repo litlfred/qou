@@ -162,7 +162,7 @@ def unitTower (s : ℕ → ℚ) : AdicCut ℚ where
   ideal _ := ⊤
   ideal_anti := fun _ _ _ => le_rfl
   stage := s
-  compat _ := Submodule.mem_top
+  compat _ := trivial
 
 /-- **`G_q(a)` on the patch `0 ≤ a ≤ q`, in adelic form.** -/
 def qGammaStep (h0 : 0 < q) (h1 : q < 1) (a : ℚ) (ha0 : 0 ≤ a) (haq : a ≤ q) :

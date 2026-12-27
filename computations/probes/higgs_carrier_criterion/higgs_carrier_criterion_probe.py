@@ -220,6 +220,9 @@ def main():
     passed = sum(a["passed"] for a in RES["assertions"])
     print("SUMMARY %d / %d as preregistered" % (passed, len(RES["assertions"])))
     RES["summary"] = {"passed": passed, "total": len(RES["assertions"])}
+    # q0 anchor: symbolic braid data only (Laurent polynomials in A, t); never reads q0.
+    RES["q0Anchor"] = "independent"
+    RES["q0AnchorReason"] = "symbolic braid invariants (Kauffman bracket, Jones); never evaluates at q0"
     pathlib.Path(__file__).with_name("higgs-carrier-criterion.witness.json").write_text(json.dumps(RES, indent=1))
 
 

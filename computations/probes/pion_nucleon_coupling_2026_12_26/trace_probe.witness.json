@@ -113,5 +113,7 @@
   "markov": true,
   "Z_traceless": true,
   "R6_spectral": true
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact rational functions of formal q (values at q=1 only); never evaluates at q0"
 }

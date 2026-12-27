@@ -24,7 +24,7 @@ open Set Metric Complex Arcs Schoenflies Classical
 namespace Segs
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type*} (d : ι → ChartDisc X)
-  (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι] [T2Space X] (m : ι)
+  (hfin : Good d) [T2Space X] (m : ι)
 
 /-- The points of the in segments of the other circles, seen in the chart at `m`. -/
 def inPts : Set Plane :=
@@ -65,8 +65,8 @@ theorem chart_cells (hnot : ∀ j, j ≠ m → ¬ (d j).γ ⊆ (d m).E) :
       obtain ⟨Qs, hQs⟩ := circle_runs d hfin m j hj k k.isLt hk
       exact ⟨Qs, fun _ => hQs, fun h => absurd h hj⟩
   choose R hRs hRm using hR
-  haveI := Fintype.ofFinite ι
-  set all := (Finset.univ : Finset ι).toList.flatMap R with hall
+  set F := (hfin.loc m).toFinset with hF
+  set all := F.toList.flatMap R with hall
   have hmemall : ∀ Q ∈ all, ∃ j, j ≠ m ∧ Q ∈ R j := by
     intro Q hQ
     obtain ⟨j, -, hQj⟩ := List.mem_flatMap.1 hQ
@@ -122,7 +122,11 @@ theorem chart_cells (hnot : ∀ j, j ≠ m → ¬ (d j).γ ⊆ (d m).E) :
       exact ⟨dd.1.1, h1 ▸ hj, h2, s, hs01, rfl⟩
     · rintro ⟨σ, hσ, hin, s, hs01, rfl⟩
       obtain ⟨Q, hQ, b, hb⟩ := (hRs σ.1 hσ).2.2.2 σ rfl hin
-      refine ⟨Q, List.mem_flatMap.2 ⟨σ.1, Finset.mem_toList.2 (Finset.mem_univ _), hQ⟩, ?_⟩
+      have hσF : σ.1 ∈ F := by
+        rw [hF, Set.Finite.mem_toFinset]
+        exact ⟨_, π_mem_γ d hfin σ (1 / 2),
+          (d m).D_subset_E hin⟩
+      refine ⟨Q, List.mem_flatMap.2 ⟨σ.1, Finset.mem_toList.2 hσF, hQ⟩, ?_⟩
       refine Chain.mem_pset.2 ⟨_, hb, s, hs01, ?_⟩
       simp only [pm]
       rw [toE_val d hfin m (in_E d hfin m hσ hin)]

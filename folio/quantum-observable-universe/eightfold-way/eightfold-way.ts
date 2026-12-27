@@ -75,6 +75,8 @@ export default chapter({
         "vector-meson-nonet",
         "chiral-sum-rules-leave-rho-mass-free",
         "chiral-sum-rules-leave-rho-mass-free-proof",
+        "chiral-relations-leave-pion-decay-constant-free",
+        "chiral-relations-leave-pion-decay-constant-free-proof",
         "strange-fusion-pair-selection-and-dashen-shift",
         "meson-fusion-reading-not-selected",
         "strange-down-ratio-no-word",

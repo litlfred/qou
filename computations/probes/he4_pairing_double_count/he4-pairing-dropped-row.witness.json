@@ -1,0 +1,79 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:16:21.863459+00:00",
+  "commitSha": "7c688cf6211d15536149c8e7fec1b210fd665609",
+  "assertions": [
+    {
+      "name": "R1_baseline_reproduces_committed_production",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4 medians"
+    },
+    {
+      "name": "R2_every_qalpha_moves_by_minus_three_quarters_w_tet",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "exact shift, PREREGISTRATION.md P3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "he4-pairing-dropped-row",
+  "scriptFile": "he4_dropped_row_probe.py",
+  "scriptHash": "e7498ffd8b47",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/he4_pairing_double_count/he4_dropped_row_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/he4_pairing_double_count/he4_dropped_row_probe.py"
+  },
+  "description": "Labelled row beside production (issue #18788, owner card 2026-12-26 16:10Z): production arm_4 with the (3/4) w_tet = (3/2) w_tet/sqrt(4) pairing term removed from He-4 only, on the premise that a one-slot level's pairing energy is the pair's own like bond (Racah, Omega = 1). Production is not changed. Preregistered in computations/probes/he4_pairing_double_count/PREREGISTRATION_row.md. Deviation, recorded: the producer records no Q_alpha(212Po); the Pb N = 108..122 signed median is reported in its place.",
+  "data": {
+    "premise": "like edge of the He-4 tetrahedron = the one-slot pair interaction (issue #18788); not derived",
+    "removed_term_MeV": "2.544794178165128481275856768530657572042",
+    "production_arm": {
+      "qalpha_1051_median_pct": "17.9307775852897335624977663534291254259511793561130968944754",
+      "qalpha_heavy_A_ge_150_median_pct": "15.5313087424187547726858280703349438586298553587043888365190",
+      "qalpha_midheavy_150_to_209_median_pct": "23.0144180426381804879974723182783169924160400591348241690353",
+      "Q_alpha_208Pb_neutral_MeV": "0.259782523526278273784582791314025536291298266243543152870156",
+      "pb_N108_to_122_qalpha_median_signed_MeV": "-1.82743258859896530613121991522623119097005942037463599124102",
+      "binding_2548_median_pct": "0.557105062060775126680761469896036067955297637907473867312369"
+    },
+    "he4_dropped_arm": {
+      "qalpha_1051_median_pct": "68.0324055191632681117681240174656059045526692448871358008977",
+      "qalpha_heavy_A_ge_150_median_pct": "56.4816035233444606344078498956609436864763810861449540026124",
+      "qalpha_midheavy_150_to_209_median_pct": "87.6107230459736054139494582074141786290263085002149094264106",
+      "Q_alpha_208Pb_neutral_MeV": "-2.28501165463885020749127397721663203575084023315193482057104",
+      "pb_N108_to_122_qalpha_median_signed_MeV": "-4.37222676676409378740707668375688876301219791977011396468221",
+      "binding_2548_median_pct": "0.557105062060775126680761469896036067955297637907473867312369"
+    },
+    "B_he4_MeV": {
+      "production": "29.1028687858739481836989202454",
+      "he4_dropped": "26.5580746077088197024230634769"
+    },
+    "max_qalpha_shift_deviation_MeV": "0.0"
+  }
+}

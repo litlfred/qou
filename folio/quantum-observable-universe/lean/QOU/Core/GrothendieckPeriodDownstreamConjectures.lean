@@ -30,14 +30,13 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
 
 ## Summary of Downstream Conditional & Unconditional Discharges (`0 sorry`)
 
-1. **`conj:hyperbolic-volume-transcendence` (`HyperbolicVolumeIndependence`, `SingleVolumeIrrational`, `BorelZagierQOU`):**
+1. **`conj:hyperbolic-volume-transcendence` (`VolumeTripleAlgebraicallyIndependent`, `QOUVolumesIrrational`, `QOUVolumesLinIndep`):**
    - `hyperbolicVolumeIndependenceOfGPC`: under
-     `[GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness Real.pi vol_4_1 catalan_G vol_5_2)]`,
-     constructs `HyperbolicVolumeIndependence` (handling `vol_B3 = 8 * catalan_G` via monomial
-     coefficient extraction on `MvPolynomial (Fin 4) ℚ`);
-   - `singleVolumeIrrationalOfGPC` & `borelZagierQOUOfGPC`: immediately discharges both downstream
-     classes in `HyperbolicVolumeTranscendence.lean`;
-   - `gpc_all_three_qou_volumes_transcendental`: proves `Transcendental ℚ vol_4_1 ∧ Transcendental ℚ vol_5_2 ∧ Transcendental ℚ vol_B3`.
+     `[GrothendieckPeriodConjecture ℝ (qouFourKnotMotiveWitness π (2 Cl₂(π/3)) G (3 D(z)))]`,
+     proves `VolumeTripleAlgebraicallyIndependent`, for the numbers themselves and not for decimals;
+   - `singleVolumeIrrationalOfGPC` & `borelZagierQOUOfGPC`: the two weaker conjectures
+     `QOUVolumesIrrational` and `QOUVolumesLinIndep`;
+   - `gpc_all_three_qou_volumes_transcendental`: each of the three volumes is transcendental.
 
 2. **`conj:single-volume-irrationality` (`cj21f`) & `conj:borel-zagier-qou-volumes` (`cj2d5`):**
    - `singleVolumeIrrationalityOfGPC` & `borelZagierQouVolumesOfGPC`: constructs explicit witnesses

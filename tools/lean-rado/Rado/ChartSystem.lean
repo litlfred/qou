@@ -63,7 +63,7 @@ theorem compl_γ_subset (m : ι) : (d m).γᶜ ⊆ (d m).D ∪ (d m).Eᶜ := by
 theorem disjoint_D_compl_E (m : ι) : Disjoint (d m).D (d m).Eᶜ :=
   disjoint_compl_right.mono_left (d m).D_subset_E
 
-variable (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι]
+variable (hfin : Good d)
 include hfin
 
 section Classify

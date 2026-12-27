@@ -23,7 +23,7 @@ export default definition({
     "q-dependent",
     "cohomology",
   ],
-  lean: { ref: "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction",
+  lean: { ref: "qou:QOU.SkeinResolutionObstruction",
     validation: "not_checked",
   },
   // Detangler forward-ref demote (bean foxn): def:computational-horizon

@@ -27,7 +27,9 @@ theorem nonempty_finiteTriangulation (X : Type) [TopologicalSpace X] [ChartedSpa
     [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] [CompactSpace X] [ConnectedSpace X]
     [T2Space X] : Nonempty (FiniteTriangulation X) := by
   obtain ⟨ι, _, d, hcov, hfin, hnot, -⟩ := exists_goodCover (X := X)
-  obtain ⟨C⟩ := Segs.exists_cellStructure d hfin hnot hcov
+  obtain ⟨C, hC⟩ := Segs.exists_cellStructure d (Segs.Good.of_finite d hfin)
+    (locallyFinite_of_finite _) hnot hcov
+  haveI := hC inferInstance
   exact ⟨C.triangulation⟩
 
 end MathlibExt.Rado

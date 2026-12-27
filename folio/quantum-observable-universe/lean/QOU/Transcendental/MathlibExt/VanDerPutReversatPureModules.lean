@@ -10,7 +10,7 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # van der Put–Reversat, Prop. 1.3: the irreducible `q`-difference modules over `ℂ((z))`
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718,
 --   Prop. 1.3 (§1.4, p. 670 = paper p. 7), Cor. 1.5 (p. 671); notation §1.1 (p. 667).
 

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 
 `2⁻ⁿ⁻¹` is the cut `{0 | 2⁻ⁿ}`, so `2⁻ⁿ` is born by day `n + 1`; sums and negatives of
 numbers with a finite birthday have a finite birthday. The exact birthday of a dyadic rational is
-in `MathlibExt.SurrealNumbers.SignExpansion`.
+in `MathlibExt.SurrealNumbers.DyadicBirthday`.
 
 -- Ref: [conway1976] Ch. 2, Theorem 12.
 -/

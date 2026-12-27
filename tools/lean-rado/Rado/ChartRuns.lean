@@ -56,7 +56,7 @@ theorem cplx_mem_sphere {m : ι} {x : X} (hx : x ∈ (d m).γ) :
   rw [mem_sphere] at this ⊢
   rwa [cplx.dist_map]
 
-variable (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι]
+variable (hfin : Good d)
 include hfin
 
 variable [T2Space X] (m : ι)

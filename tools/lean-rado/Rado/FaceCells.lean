@@ -35,7 +35,7 @@ theorem subset_of_meet {X : Type*} [TopologicalSpace X] {U V Γ : Set X} (hU : I
 namespace Segs
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {ι : Type*} (d : ι → ChartDisc X)
-  (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) [Finite ι] (m : ι)
+  (hfin : Good d) (m : ι)
 
 /-- All the circles. -/
 def Γ : Set X := ⋃ i, (d i).γ

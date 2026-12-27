@@ -991,7 +991,7 @@ def main() -> int:
         ("212Po", 84, 128, mp.mpf("2.944e-7")),
         ("214Po", 84, 130, mp.mpf("0.0001636")),
         ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
+        ("226Ra", 88, 138, mp.mpf(1600) * 36525 * 864),  # 1600 Julian years (NUBASE), in seconds
         ("238U", 92, 146, mp.mpf("1.409993568e17")),
     ]
 
@@ -1457,6 +1457,7 @@ def main() -> int:
         "rows_restored_from_restart_checkpoint": n_from_ck,
     })
     wb.add_data("diagnostics", {
+        # float64-intentional: measuring -- a unit-check residual of a numpy float64 eigensolve (eigvalsh) against float64 centroids; its size is the float64 floor
         "g0_spectrum_equals_arm4_centroids_resid": fmt(u2_resid),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_hw": fmt(trunc_max),
         "convergence_max_de_Nmax_vs_Nmax_minus_1_keV_at_A_min_S": fmt(trunc_max_kev),

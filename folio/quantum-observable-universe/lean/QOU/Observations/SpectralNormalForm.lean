@@ -4,7 +4,7 @@ import QOU.Observations.Asymptotics
 # QOU.AppendixSurreals.SpectralNormalForm — conjecture carrier
 
 **§3b-cond class axiomatisation** for content block
-[`conj:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md):
+[`prop:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md):
 *Spectral gap closure and singularity formation as `q → 1` read from normal-form
 exponents*.
 
@@ -101,7 +101,7 @@ universe u w
 about smallness and largeness.
 
 The conjecture of
-[`conj:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md),
+[`prop:spectral-normal-form`](../../../appendix-surreals/spectral-normal-form.md),
 which is what lets spectral gap closure and singularity formation as `q → 1` be
 read directly off leading exponents, with no analytic limit.
 

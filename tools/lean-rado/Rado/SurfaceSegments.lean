@@ -48,17 +48,28 @@ theorem exists_pt (i : ι) {x : X} (hx : x ∈ (d i).γ) : ∃ u ∈ Ico (0 : �
   obtain ⟨u, hu, rfl⟩ := exists_turn (d i).c (d i).ρ 0 hz
   exact ⟨u, by simpa using hu, rfl⟩
 
+/-- A good family of chart discs: the circles meet pairwise in finitely many points, and each
+closed disc meets only finitely many circles. A finite family with pairwise finite circle
+intersections is good (`Good.of_finite`). -/
+structure Good : Prop where
+  fin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite
+  loc : ∀ i, {j | ((d j).γ ∩ (d i).E).Nonempty}.Finite
+
+theorem Good.of_finite [Finite ι] (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) : Good d :=
+  ⟨hfin, fun _ => Set.toFinite _⟩
+
 /-- The turns of circle `i` that lie on another circle. -/
 def cross (i : ι) : Set ℝ := {u | u ∈ Ico (0 : ℝ) 1 ∧ ∃ j, j ≠ i ∧ pt d i u ∈ (d j).γ}
 
-theorem cross_finite [Finite ι] (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) (i : ι) :
+theorem cross_finite (hfin : Good d) (i : ι) :
     (cross d i).Finite := by
-  have hF : ((d i).γ ∩ ⋃ j ∈ {j | j ≠ i}, (d j).γ).Finite := by
+  have hF : ((d i).γ ∩ ⋃ j ∈ {j | j ≠ i ∧ ((d j).γ ∩ (d i).E).Nonempty}, (d j).γ).Finite := by
     rw [inter_iUnion₂]
-    exact Set.Finite.biUnion (Set.toFinite _) fun j hj => hfin i j (Ne.symm hj)
+    exact Set.Finite.biUnion ((hfin.loc i).subset fun j hj => hj.2) fun j hj =>
+      hfin.fin i j (Ne.symm hj.1)
   refine Set.Finite.of_finite_image (f := pt d i) (hF.subset ?_) ?_
   · rintro _ ⟨u, ⟨-, j, hj, hu⟩, rfl⟩
-    exact ⟨pt_mem_γ d i u, mem_biUnion hj hu⟩
+    exact ⟨pt_mem_γ d i u, mem_biUnion ⟨hj, pt d i u, hu, (d i).γ_subset_E (pt_mem_γ d i u)⟩ hu⟩
   · intro u hu v hv h
     obtain ⟨m, hm⟩ := (pt_eq_iff d i).1 h
     have : (m : ℝ) < 1 := by linarith [hu.1.1, hu.1.2, hv.1.1, hv.1.2]
@@ -72,13 +83,13 @@ theorem cross_finite [Finite ι] (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j
 /-- The marked turns of circle `i`: its crossings and three more. -/
 def marks (i : ι) : Set ℝ := cross d i ∪ {0, 1 / 3, 2 / 3}
 
-theorem marks_finite [Finite ι] (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite) (i : ι) :
+theorem marks_finite (hfin : Good d) (i : ι) :
     (marks d i).Finite :=
   (cross_finite d hfin i).union (Set.toFinite _)
 
 section Data
 
-variable [Finite ι] (hfin : ∀ i j, i ≠ j → ((d i).γ ∩ (d j).γ).Finite)
+variable (hfin : Good d)
 include hfin
 
 theorem exists_T (i : ι) :

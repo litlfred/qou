@@ -3,7 +3,7 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcave.HasDer
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.HasDerivAtNegLogTwoSin
 import Mathlib.Tactic
 import Mathlib.Analysis.Calculus.MeanValue
-import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.HasDerivAtNegLogTwoSin
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Core.OrderedRingConvexity
 
