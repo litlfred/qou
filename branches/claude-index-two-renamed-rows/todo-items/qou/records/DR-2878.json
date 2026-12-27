@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2878",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The three citation corrections are merged when their checks pass.",
+  "decides": "Merge the three citation corrections when their checks pass?",
+  "statement": "The pull request with the three citation corrections (Ram, Wenzl, Fulman) is merged when its checks pass.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Merge it",
+      "chosen": true
+    },
+    {
+      "label": "Wait for me",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2231",
+      "quote": "Merge it"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgA9GLvrMy1htusjqmE1hNC6"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
+    }
+  ],
+  "decidedAt": "2026-12-26",
+  "raisedAt": "2026-12-26",
+  "history": [
+    {
+      "at": "2026-12-26",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The three citation corrections are merged when their checks pass.",
+  "createdAt": "2026-12-26",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2231",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
