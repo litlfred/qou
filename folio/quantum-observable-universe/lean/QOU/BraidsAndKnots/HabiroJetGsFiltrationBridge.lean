@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Tactic.Linarith
@@ -27,7 +28,7 @@ filtration):
    - Connects `QOU.QBeta.HabiroTailAction.habiroFactor` (`QCalculus.HabiroTailFactor`) directly to
      `QOU.BraidKnot.FourOneQZeilbergerBarParity.habiroFourOneTerm`.
    - Proves (`habiroFactor_jet_square_eq`) that for every unit `q : Rˣ` and `k : ℕ`,
-     `habiroFactor q (k + 1) = ((q : R) - 1) ^ 2 * (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (geomSum (q : R) (k + 1)) ^ 2)`.
+     `habiroFactor q (k + 1) = ((q : R) - 1) ^ 2 * (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (qIntPoly (q : R) (k + 1)) ^ 2)`.
    - Deductively factors the `m`-th Habiro summand (`habiroFourOneTerm_eq_pow_mul_quotient`,
      `habiroFourOneTerm_dvd_pow_sub_one`):
      `habiroFourOneTerm q m = ((q : R) - 1) ^ (2 * m) * habiroJetQuotient q m`.
@@ -67,6 +68,8 @@ set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly sub_one_mul_qIntPoly map_qIntPoly qIntPoly_at_one)
+
 open scoped BigOperators
 open Finset
 open QOU.BraidKnot.FourOneQZeilbergerBarParity
@@ -81,34 +84,15 @@ section HabiroJetFactorization
 
 variable {R : Type*} [CommRing R]
 
-/-- Finite geometric sum `∑_{j < n} q^j` over `[CommRing R]`. -/
-def geomSum (q : R) (n : ℕ) : R :=
-  ∑ j ∈ range n, q ^ j
-
-@[simp]
-theorem geomSum_zero (q : R) : geomSum q 0 = 0 := by
-  simp [geomSum]
-
-theorem sub_one_mul_geomSum (q : R) (n : ℕ) :
-    (q - 1) * geomSum q n = q ^ n - 1 := by
-  induction n with
-  | zero => simp [geomSum]
-  | succ k ih =>
-      unfold geomSum
-      rw [Finset.sum_range_succ, mul_add]
-      change (q - 1) * geomSum q k + (q - 1) * q ^ k = q ^ (k + 1) - 1
-      rw [ih]
-      ring
-
-theorem one_sub_pow_eq_neg_sub_one_mul_geomSum (q : R) (n : ℕ) :
-    1 - q ^ n = -(q - 1) * geomSum q n := by
-  linear_combination sub_one_mul_geomSum q n
+theorem one_sub_pow_eq_neg_sub_one_mul_qIntPoly (q : R) (n : ℕ) :
+    1 - q ^ n = -(q - 1) * qIntPoly q n := by
+  linear_combination sub_one_mul_qIntPoly q n
 
 theorem one_sub_unit_inv_pow_eq (q : Rˣ) (n : ℕ) :
-    1 - ((q⁻¹ : Rˣ) : R) ^ n = (((q⁻¹ : Rˣ) : R) ^ n) * ((q : R) - 1) * geomSum (q : R) n := by
+    1 - ((q⁻¹ : Rˣ) : R) ^ n = (((q⁻¹ : Rˣ) : R) ^ n) * ((q : R) - 1) * qIntPoly (q : R) n := by
   have hqi : (q : R) ^ n * (((q⁻¹ : Rˣ) : R) ^ n) = 1 := by
     rw [← mul_pow, Units.mul_inv q, one_pow]
-  have hg := sub_one_mul_geomSum (q : R) n
+  have hg := sub_one_mul_qIntPoly (q : R) n
   linear_combination -(((q⁻¹ : Rˣ) : R) ^ n) * hg - hqi
 
 /-- Exact link between `HabiroTailFactor.habiroFactor` and `FourOneQZeilbergerBarParity.habiroFourOneTerm`. -/
@@ -119,15 +103,15 @@ theorem habiroFourOneTerm_succ_eq_habiroFactor (q : Rˣ) (m : ℕ) :
 /-- **Exact `(q - 1)^2` Factorization of Each Bilateral Habiro Factor (`[CommRing R]`):** -/
 theorem habiroFactor_jet_square_eq (q : Rˣ) (k : ℕ) :
     habiroFactor q (k + 1) =
-      ((q : R) - 1) ^ 2 * (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (geomSum (q : R) (k + 1)) ^ 2) := by
+      ((q : R) - 1) ^ 2 * (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (qIntPoly (q : R) (k + 1)) ^ 2) := by
   unfold habiroFactor
-  rw [one_sub_pow_eq_neg_sub_one_mul_geomSum (q : R) (k + 1),
+  rw [one_sub_pow_eq_neg_sub_one_mul_qIntPoly (q : R) (k + 1),
     one_sub_unit_inv_pow_eq q (k + 1)]
   ring
 
 /-- Explicit `[CommRing R]` quotient `Q_m(q)` witnessing `T_m(q) = (q - 1)^{2m} Q_m(q)`. -/
 def habiroJetQuotient (q : Rˣ) (m : ℕ) : R :=
-  ∏ k ∈ range m, (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (geomSum (q : R) (k + 1)) ^ 2)
+  ∏ k ∈ range m, (-(((q⁻¹ : Rˣ) : R) ^ (k + 1)) * (qIntPoly (q : R) (k + 1)) ^ 2)
 
 @[simp]
 theorem habiroJetQuotient_zero (q : Rˣ) : habiroJetQuotient q 0 = 1 := by
@@ -135,7 +119,7 @@ theorem habiroJetQuotient_zero (q : Rˣ) : habiroJetQuotient q 0 = 1 := by
 
 theorem habiroJetQuotient_succ (q : Rˣ) (m : ℕ) :
     habiroJetQuotient q (m + 1) =
-      (-(((q⁻¹ : Rˣ) : R) ^ (m + 1)) * (geomSum (q : R) (m + 1)) ^ 2) * habiroJetQuotient q m := by
+      (-(((q⁻¹ : Rˣ) : R) ^ (m + 1)) * (qIntPoly (q : R) (m + 1)) ^ 2) * habiroJetQuotient q m := by
   unfold habiroJetQuotient
   rw [Finset.prod_range_succ, mul_comm]
 
@@ -301,24 +285,16 @@ theorem habiroFourOneTerm_oneAddX_leading_coeff {R : Type*} [CommRing R] (m : �
     rw [← PowerSeries.coeff_zero_eq_constantCoeff]
     simp
   have hgeom : ∀ k : ℕ,
-      cc (geomSum (oneAddXUnit R : PowerSeries R) (k + 1)) = (k : R) + 1 := by
+      cc (qIntPoly (oneAddXUnit R : PowerSeries R) (k + 1)) = (k : R) + 1 := by
     intro k
-    unfold geomSum
-    rw [map_sum]
-    have hones : (∑ j ∈ range (k + 1),
-        (cc (oneAddXUnit R : PowerSeries R)) ^ j) =
-        ∑ _j ∈ range (k + 1), (1 : R) := by
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hconst_val, one_pow]
-    simp only [map_pow]
-    rw [hones, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    rw [map_qIntPoly, hconst_val, qIntPoly_at_one]
     push_cast
-    ring
+    rfl
   have hprod :
       (∏ x ∈ range m,
         PowerSeries.constantCoeff
           (-((((oneAddXUnit R)⁻¹ : (PowerSeries R)ˣ) : PowerSeries R) ^ (x + 1)) *
-            geomSum (oneAddXUnit R : PowerSeries R) (x + 1) ^ 2)) =
+            qIntPoly (oneAddXUnit R : PowerSeries R) (x + 1) ^ 2)) =
       ∏ k ∈ range m, (-(((k : R) + 1) ^ 2)) := by
     refine Finset.prod_congr rfl fun k _ => ?_
     change cc _ = _

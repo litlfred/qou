@@ -25,7 +25,7 @@
     "stochastic-matrix",
     "braid-relation"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic",
+  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.hecke_crossing_stochastic_tick",
   "text": "hecke-crossing-stochastic-tick.md",
   "provenance": "authored"
 }

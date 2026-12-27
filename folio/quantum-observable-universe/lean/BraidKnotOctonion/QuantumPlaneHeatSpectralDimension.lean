@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.Ring
@@ -44,19 +45,15 @@ set_option autoImplicit false
 
 namespace QOU.QuantumGroup.VacuumHeatSpectralDimension
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_mul_sub_one qIntPoly_at_one)
+
 variable {R : Type*} [CommRing R]
 
 /-- Eigenvalue of the cleared Casimir on degree `m`, above the vacuum. -/
 def eig (q qi : R) (m : ℕ) : R := q ^ (m + 1) + qi ^ (m + 1) - q - qi
 
-/-- `q`-integer `[n]_q = Σ_{i<n} q^i`. -/
-def qint (q : R) (n : ℕ) : R := ∑ i ∈ Finset.range n, q ^ i
-
-theorem pow_sub_one_eq (q : R) (n : ℕ) : q ^ n - 1 = (q - 1) * qint q n := by
-  unfold qint; rw [mul_comm, geom_sum_mul]
-
 /-- Normalised eigenvalue `q^{-(m+1)} [m]_q [m+2]_q`; `E_m = (q − 1)²` times it. -/
-def eigN (q qi : R) (m : ℕ) : R := qi ^ (m + 1) * qint q m * qint q (m + 2)
+def eigN (q qi : R) (m : ℕ) : R := qi ^ (m + 1) * qIntPoly q m * qIntPoly q (m + 2)
 
 /-- `E_m = (q − 1)² q^{-(m+1)} [m]_q [m+2]_q`. -/
 theorem eigen_factor {q qi : R} (hqi : q * qi = 1) (m : ℕ) :
@@ -66,15 +63,12 @@ theorem eigen_factor {q qi : R} (hqi : q * qi = 1) (m : ℕ) :
   have key : eig q qi m = qi ^ (m + 1) * ((q ^ m - 1) * (q ^ (m + 2) - 1)) := by
     unfold eig
     linear_combination (q - q ^ (m + 1)) * hp + qi * hm
-  rw [key, pow_sub_one_eq q m, pow_sub_one_eq q (m + 2)]
+  rw [key, ← qIntPoly_mul_sub_one q m, ← qIntPoly_mul_sub_one q (m + 2)]
   unfold eigN; ring
-
-theorem qint_one (n : ℕ) : qint (1 : R) n = n := by
-  simp [qint]
 
 /-- At `q = 1` the normalised eigenvalue is the classical Casimir `m (m + 2)`. -/
 theorem eigN_one (m : ℕ) : eigN (1 : R) 1 m = (m * (m + 2) : ℕ) := by
-  unfold eigN; rw [qint_one, qint_one]; push_cast; ring
+  unfold eigN; rw [qIntPoly_at_one, qIntPoly_at_one]; push_cast; ring
 
 section Ordered
 

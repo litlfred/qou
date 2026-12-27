@@ -51,22 +51,13 @@ A handful of common letters carry overloaded meanings in the literature. One enf
     - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}(N)^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
     - **Kummer divisibility level** $n$ — the torsion/monodromy divisibility index of $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)$ ([Kummer filtration on $q$-local systems](speculative-open-problems:prop:q-gl-kummer-filtration), [the Kummer tower](#rem:kummer-tower)), ordered by the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$ rather than the linear order $(\mathbb{N}, \le)$: $m \mid n$ implies $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
     - **triangulation size** $n$ — the number of ideal tetrahedra in a hyperbolic
-      triangulation of the $\Phi_q$-piece $K_S$. This is the sense the
-      pole-to-cusp correspondence counts: [Shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)'s
-      table row 4 reads "$n$ ideal tetrahedra in JSJ piece", and
-      the cusp seeding takes $n$ to be the number of tetrahedra of the SnapPy
-      triangulation and emits one algebraic seed per tetrahedron — **eight**
-      for the eight-tetrahedron $\mathtt{L6a4}$, not three for its three cusps.
-      It collides head-on with the **GB-depth** $k_\star(T_w) = n$ that the same
-      conjecture's own hypothesis fixes, and with **transcendence depth** $n$
-      above: for the figure-eight $4_1$ the triangulation has **2** tetrahedra
-      and **1** cusp, while the braid whose closure it is,
-      $(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating triangulation size
-      and GB-depth as equal ("GB-PL bijection" in [thurston-relaxation](#sec:thurston-relaxation))
-      rests on no dedicated proposition: the link at that passage points to
-      [Algebraic-geometric dilogarithm equivalence](#conj:algebraic-geometric-dilog-equivalence),
-      whose clause (1) *depends* on the identification rather than establishing it.
-      The identification is therefore an unproved premise, not a theorem.
+      triangulation of the $\Phi_q$-piece $K_S$. It differs from the
+      **GB-depth** $k_\star(T_w) = n$ and from **transcendence depth** $n$ above: for the
+      figure-eight $4_1$ the triangulation has **2** tetrahedra and **1** cusp, while the
+      braid whose closure it is, $(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating
+      triangulation size and GB-depth as equal ("GB-PL bijection" in
+      [thurston-relaxation](#sec:thurston-relaxation)) is an unproved premise, not a
+      theorem.
       Never write a bare $n$ in this arc.
 
     - **tower depth** $N$ — the brane-tower truncation index, as in $\mathfrak{E}_0^{(N)}$ and $N_v = 120\,q_0^{90}$. This is the one sense the register already carried, inside the energy row of the fraktur table, where nothing marked it as a claim on the word.

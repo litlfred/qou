@@ -202509,6 +202509,99 @@
   },
   {
     "$schema": "decision-record/1.0.0",
+    "id": "DR-2959",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹",
+    "decides": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹?",
+    "statement": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹. Twenty Lean files stated their own copy of the sum 1 + q + ⋯ + qⁿ⁻¹ (and one of its factorial); they now use `qIntPoly` and `qFactPoly`, with the shared lemmas in `HeckeTemperleyLieb/QIntPolyBasic.lean`. The replaced definitions are in the Recycle Bin.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgE5UVeysZWRayXr5RVsTZYi"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2050",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2050",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, I'll review first",
+        "chosen": false
+      },
+      {
+        "label": "Don't open it",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
     "id": "DR-3011",
     "status": "decided",
     "kind": "ruling",
@@ -203176,7 +203269,7 @@
     "sources": [
       {
         "kind": "ledger-row",
-        "ref": "docs/coordination/owner-rulings.md#L2484",
+        "ref": "docs/coordination/owner-rulings.md#L2491",
         "quote": "Yes, open a draft PR"
       },
       {
@@ -203199,7 +203292,7 @@
     "createdAt": "2026-12-27",
     "priority": "high",
     "origin": "human",
-    "targetLabel": "docs/coordination/owner-rulings.md#L2484",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2491",
     "tags": {
       "roles": [
         "adjudicator",
