@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-24T18:55:01.450748+00:00",
-  "commitSha": "8e52082210bf3fe60b91c1ee7e7797c482490c01",
+  "computedAt": "2026-12-27T11:02:46.623083+00:00",
+  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
   "assertions": [
     {
       "name": "lean_commring_symbolic_identities_zero_defects",
@@ -30,7 +30,7 @@
     },
     {
       "name": "flint_certified_ball_radius_below_1e_65",
-      "computed": "1.41276455331282e-72",
+      "computed": "1.41276455963814e-72",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-65",
@@ -78,7 +78,7 @@
     },
     {
       "name": "option4_tau_n_within_1sigma_pdg_bottle_with_recoil_wm",
-      "computed": "0.971371150238466",
+      "computed": "0.971371159119952",
       "expected": "0",
       "passed": true,
       "tolerance": "1",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 228,
+  "durationMs": 45,
   "computation": "beta-symbolic-f-and-finite-rg-probe",
   "scriptFile": "beta_symbolic_f_and_finite_rg_probe.py",
-  "scriptHash": "1afd1da94a39",
-  "scriptCommitSha": "8e52082210bf3fe60b91c1ee7e7797c482490c01",
+  "scriptHash": "07f27892937b",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -98,13 +98,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -143,7 +142,7 @@
     "q0_electroweak_and_reeb_scales": {
       "q0_proton": "1.1099785827513808075916690956107688798744991218735787360728142402",
       "ln_q0": "0.10434072031951951231590627997307239705374428082898430325086225895",
-      "alpha_em_inv_form_b": "137.03599912695091242017270049642000673995567550571804579375172155",
+      "alpha_em_inv_form_c_bloch_b3": "137.03599912695091242017270049642000673995567550571804579375172155",
       "M_W_sirlin_GeV": "80.2396723974222433159779787556",
       "M_Z_sirlin_GeV": "91.0565418184780593056391266175",
       "MZ_over_mp": "97.047053668680002840607307255680621544818125256527797352139192845",
@@ -162,7 +161,7 @@
       "lambda_star_qCG_born_dressed": "1.2727386082214141371503769231494337955867614075894909519271988957",
       "V_ud_star_3x3_skew_cayley": "0.97436499213355863514620115777261773995095500551812854384616689238",
       "K_beta_s": "5968.8627056344976908429176129168214196548042232935267693068613238",
-      "delta_out_sirlin_model": "0.015035062362373609601325903781400000"
+      "delta_out_sirlin_model": "0.015035062357244944775898529552900000"
     },
     "part1_exact_symbolic_phase_space": {
       "lean_companion_modules": [
@@ -173,7 +172,7 @@
       ],
       "cases": {
         "bare_endpoint_qou_alpha": {
-          "description": "Bare endpoint W_0 = (m_n - m_p)/m_e with QOU Form-B alpha_EM",
+          "description": "Bare endpoint W_0 = (m_n - m_p)/m_e with QOU Form-C alpha_EM",
           "W0": "2.5309885827624848894383940050904373413831833400941498907875183997",
           "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
           "f0_tree": "1.6360991820482809078412736874370949201629916182873339569083487980",
@@ -189,7 +188,7 @@
           "rel_diff_ppb": "11.8654093732227"
         },
         "recoil_endpoint_qou_alpha": {
-          "description": "Recoil endpoint W_0^rec = (m_n^2 - m_p^2 + m_e^2)/(2 m_n m_e) with QOU Form-B alpha_EM",
+          "description": "Recoil endpoint W_0^rec = (m_n^2 - m_p^2 + m_e^2)/(2 m_n m_e) with QOU Form-C alpha_EM",
           "W0": "2.5295185356527627348436812331040614417696203223745271093518031224",
           "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
           "f0_tree": "1.6298959564160089566138621527893792612898818218707897429115264532",
@@ -238,35 +237,35 @@
         },
         "cottingham_A1_bare_qou_alpha": {
           "description": "Zero-fit QOU Pathway-A1 Cottingham Delta m_np (+35.4 eV) bare endpoint",
-          "W0": "2.5310578066166708010826949162259101027335939437783616188324265916",
+          "W0": "2.5310578075540908175394889725663834449055318261336060864568739009",
           "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
-          "f0_tree": "1.6363917352763920113196762428667375907990603035439279183593978867",
-          "df1_coulomb_O_pi_alpha": "0.054851216756886431672750666614371483864747891297973974737524811058",
-          "df2_coulomb_O_pi2_alpha2": "0.00072737123661927601599282039008927642659451546818729119470540162153",
-          "R3_zeta3_O_pi_alpha3": "-0.0000034399653201985049715710266324474947018922310048101033200219449417",
-          "f_sym_total": "1.6919668833045775205034481588445659035957008180790843741883080774",
-          "f_sommerfeld_flint_midpoint": "1.6919668632281971303754680376681797268395828007278863335879958069",
-          "f_sommerfeld_flint_ball_radius": "1.41276455331282e-72",
-          "f_sommerfeld_lower_tail_bound": "5.87494988471317e-109",
-          "f_sommerfeld_certified_total_radius": "1.41276455331282e-72",
-          "rel_diff_sym_vs_flint": "1.186570542630081059277455e-8",
-          "rel_diff_ppb": "11.8657054263008"
+          "f0_tree": "1.6363917392383799261350907189717958562791080362033546267409929715",
+          "df1_coulomb_O_pi_alpha": "0.054851216878365355158260592531661764564355667175122936586389851798",
+          "df2_coulomb_O_pi2_alpha2": "0.00072737123802033834337441941507005599771049765452831242816403161805",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034399653244108767502491863929586710707061810069922481098164304323",
+          "f_sym_total": "1.6919668873894412087599754817321347181701034948519988835074370385",
+          "f_sommerfeld_flint_midpoint": "1.6919668673130607633801116928986651690641404170488862598018966490",
+          "f_sommerfeld_flint_ball_radius": "1.41276455963814e-72",
+          "f_sommerfeld_lower_tail_bound": "5.87494989190727e-109",
+          "f_sommerfeld_certified_total_radius": "1.41276455963814e-72",
+          "rel_diff_sym_vs_flint": "1.186570543030921951781774e-8",
+          "rel_diff_ppb": "11.8657054303092"
         },
         "cottingham_A1_recoil_qou_alpha": {
           "description": "Zero-fit QOU Pathway-A1 Cottingham Delta m_np (+35.4 eV) recoil endpoint",
-          "W0": "2.5295876642728292779396510982427801473693846853856410427203389968",
+          "W0": "2.5295876652089596293659507337566768200891415024862153854359321288",
           "alpha_used": "0.0072973525669966067337392953197430139234843218192127788107392979780",
-          "f0_tree": "1.6301872564457469815784590353436359336658479957695808067069273463",
-          "df1_coulomb_O_pi_alpha": "0.054660954239976432718258541480873975350286303304959027341450449540",
-          "df2_coulomb_O_pi2_alpha2": "0.00072517643634138782592454043519587450541186490593470991597378426397",
-          "R3_zeta3_O_pi_alpha3": "-0.0000034333622897415869068890382609274233457663092360091246705468959935",
-          "f_sym_total": "1.6855699537597750605357352282214448560982003976712385348396810332",
-          "f_sommerfeld_flint_midpoint": "1.6855699337699342524353368997937754605347982268763437777757723880",
-          "f_sommerfeld_flint_ball_radius": "1.40662087029213e-72",
-          "f_sommerfeld_lower_tail_bound": "5.86367288926002e-109",
-          "f_sommerfeld_certified_total_radius": "1.40662087029213e-72",
-          "rel_diff_sym_vs_flint": "1.185939569021099961288299e-8",
-          "rel_diff_ppb": "11.8593956902110"
+          "f0_tree": "1.6301872603907628734564338733233744770349209211681314122527516082",
+          "df1_coulomb_O_pi_alpha": "0.054660954360968505156742322076132086805825226448715932027470226268",
+          "df2_coulomb_O_pi2_alpha2": "0.00072517643773738340165715434536527583214869747392655865240148531034",
+          "R3_zeta3_O_pi_alpha3": "-0.0000034333622939441242611388298825312430539639722937200163090643568205",
+          "f_sym_total": "1.6855699578271748178905722109149893084298408811184801829163142555",
+          "f_sommerfeld_flint_midpoint": "1.6855699378373339547558256247629573822460108980002940847424973617",
+          "f_sommerfeld_flint_ball_radius": "1.40662085553305e-72",
+          "f_sommerfeld_lower_tail_bound": "5.86367289643733e-109",
+          "f_sommerfeld_certified_total_radius": "1.40662085553305e-72",
+          "rel_diff_sym_vs_flint": "1.185939569424372801238251e-8",
+          "rel_diff_ppb": "11.8593956942437"
         }
       }
     },
@@ -412,58 +411,58 @@
     "part3_option4_free_neutron_lifetime_and_superallowed_ft": {
       "tau_n_matrix": {
         "option4_3x3_Vud_star_lambda_qCG_f_sym_bare_sector5": {
-          "tau_n_pred_s": "880.37979124059693565347196208225293537349492702168015584215473392",
-          "rel_err_pct_vs_bottle": "0.225386070195462",
-          "pull_sigma_bottle": "3.95958248119387",
-          "pull_sigma_beam": "-3.81010437970153"
+          "tau_n_pred_s": "880.37979124504522816650794451493722503232276685904866880122912766",
+          "rel_err_pct_vs_bottle": "0.225386070701870",
+          "pull_sigma_bottle": "3.95958249009046",
+          "pull_sigma_beam": "-3.81010437747739"
         },
         "option4_3x3_Vud_star_lambda_qCG_f_sym_bare_plus_recoil_wm_sector5": {
-          "tau_n_pred_s": "878.88568557511923295744430676075964397873108417857657566352673846",
-          "rel_err_pct_vs_bottle": "0.0552920736702223",
-          "pull_sigma_bottle": "0.971371150238466",
-          "pull_sigma_beam": "-4.55715721244038"
+          "tau_n_pred_s": "878.88568557955997620695611911244606671890063577822568513649708262",
+          "rel_err_pct_vs_bottle": "0.0552920741757714",
+          "pull_sigma_bottle": "0.971371159119952",
+          "pull_sigma_beam": "-4.55715721022001"
         },
         "option4_3x3_Vud_star_lambda_qCG_f_sym_cottingham_A1_sector5": {
-          "tau_n_pred_s": "880.22284619522290460952903736168242469735539287007798231558137726",
-          "rel_err_pct_vs_bottle": "0.207518920221187",
-          "pull_sigma_bottle": "3.64569239044581",
-          "pull_sigma_beam": "-3.88857690238855"
+          "tau_n_pred_s": "880.22284407457542217796552802969123922589420303136319482019028606",
+          "rel_err_pct_vs_bottle": "0.207518678799570",
+          "pull_sigma_bottle": "3.64568814915084",
+          "pull_sigma_beam": "-3.88857796271229"
         },
         "option4_3x3_Vud_star_lambda_qCG_f_sym_cottingham_A1_plus_recoil_wm_sector5": {
-          "tau_n_pred_s": "878.72900688352091904714888425844307147584645389845061626792590323",
-          "rel_err_pct_vs_bottle": "0.0374552463024726",
-          "pull_sigma_bottle": "0.658013767041838",
-          "pull_sigma_beam": "-4.63549655823954"
+          "tau_n_pred_s": "878.72900476647241906555408608334954499939523113842786744553288016",
+          "rel_err_pct_vs_bottle": "0.0374550052905759",
+          "pull_sigma_bottle": "0.658009532944838",
+          "pull_sigma_beam": "-4.63549761676379"
         },
         "option4_3x3_Vud_star_lambda_qCG_f_sym_recoil_sector5": {
-          "tau_n_pred_s": "883.72085439932361235112794049870715677321451258603381098558831621",
-          "rel_err_pct_vs_bottle": "0.605743897919355",
-          "pull_sigma_bottle": "10.6417087986472",
-          "pull_sigma_beam": "-2.13957280033819"
+          "tau_n_pred_s": "883.72085440378878624465722257567129713226763018892211634295667737",
+          "rel_err_pct_vs_bottle": "0.605743898427685",
+          "pull_sigma_bottle": "10.6417088075776",
+          "pull_sigma_beam": "-2.13957279810561"
         },
         "option4_3x3_Vud_star_lambda_qCG_f_Wilkinson_1p6887_sector5": {
-          "tau_n_pred_s": "881.92568584734754508617290037656881714111465491502920534683347493",
-          "rel_err_pct_vs_bottle": "0.401375893368345",
-          "pull_sigma_bottle": "7.05137169469509",
-          "pull_sigma_beam": "-3.03715707632623"
+          "tau_n_pred_s": "881.92568585180364853657201925209331203668678275768428209464289746",
+          "rel_err_pct_vs_bottle": "0.401375893875643",
+          "pull_sigma_bottle": "7.05137170360730",
+          "pull_sigma_beam": "-3.03715707409818"
         },
         "option4_ag_pade_Vud_lambda_qCG_f_Wilkinson_1p6887_sector5": {
-          "tau_n_pred_s": "880.79440971122658503768236008895410012038564322286756470341154177",
-          "rel_err_pct_vs_bottle": "0.272587626505759",
-          "pull_sigma_bottle": "4.78881942245317",
-          "pull_sigma_beam": "-3.60279514438671"
+          "tau_n_pred_s": "880.79440971567697249230720989059206077922809916056869493922118267",
+          "rel_err_pct_vs_bottle": "0.272587627012406",
+          "pull_sigma_bottle": "4.78881943135394",
+          "pull_sigma_beam": "-3.60279514216151"
         },
         "option4_3x3_Vud_star_lambda_sym3_f_Wilkinson_1p6887_sector5": {
-          "tau_n_pred_s": "898.67166498223401417809016220143162852746428947988504547855974105",
-          "rel_err_pct_vs_bottle": "2.30779428304121",
-          "pull_sigma_bottle": "40.5433299644680",
-          "pull_sigma_beam": "5.33583249111701"
+          "tau_n_pred_s": "898.67166498677472999050659001767642248977465205772906569145806814",
+          "rel_err_pct_vs_bottle": "2.30779428355814",
+          "pull_sigma_bottle": "40.5433299735495",
+          "pull_sigma_beam": "5.33583249338736"
         },
         "baseline_const_alpha_3x3_Vud_star_lambda_qCG_f_sym_bare_plus_recoil_wm": {
-          "tau_n_pred_s": "879.50429869682404522299255853420612284130079684855165706169740555",
-          "rel_err_pct_vs_bottle": "0.125717064756836",
-          "pull_sigma_bottle": "2.20859739364809",
-          "pull_sigma_beam": "-4.24785065158798"
+          "tau_n_pred_s": "879.50429870126791413729713906522357051350443692862586343610915388",
+          "rel_err_pct_vs_bottle": "0.125717065262741",
+          "pull_sigma_bottle": "2.20859740253583",
+          "pull_sigma_beam": "-4.24785064936604"
         }
       },
       "superallowed_00_Ft_with_sector5_Delta_R_V_s": "3069.9286736291875096741196149229116575793746511595452384982513173",

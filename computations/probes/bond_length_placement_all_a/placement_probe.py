@@ -29,7 +29,7 @@ def main():
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = 1 / P.ALPHA.solve_form_c_alpha_inv(q0)
     full = {"O": L.fcc_ball(60), "R": T.build_fcc_shell_ordering(60, layers=False), "F": T.build_fcc_shell_ordering(60, layers=True)}
     out = {"id": "bond-length-placement-all-a", "d_star_over_lambda": {}, "spread_11_59": {}, "checks": {}}
     for pl, pts_all in full.items():

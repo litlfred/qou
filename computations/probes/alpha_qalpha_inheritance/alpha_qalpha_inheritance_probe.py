@@ -102,12 +102,12 @@ def _load(path: Path) -> dict:
         return json.load(f, parse_float=str)
 
 
-def _form_b_alpha_inv(q0: mp.mpf) -> mp.mpf:
+def _form_c_alpha_inv(q0: mp.mpf) -> mp.mpf:
     spec = importlib.util.spec_from_file_location("qi2jl", QI2JL)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.solve_form_b_alpha_inv(q0)
+    return mod.solve_form_c_alpha_inv(q0)
 
 
 def _qhankel_shape_factor_85dps(q0: mp.mpf) -> mp.mpf:
@@ -268,7 +268,7 @@ def main() -> int:
     with mp.workdps(WORK_DPS):
         one, two, three, four, five = (mp.mpf(i) for i in (1, 2, 3, 4, 5))
         q0 = q_at(dps=WORK_DPS)
-        alpha_q = one / _form_b_alpha_inv(q0)
+        alpha_q = one / _form_c_alpha_inv(q0)
         h = codata("Planck constant").value
         c = codata("speed of light in vacuum").value
         e = codata("elementary charge").value
@@ -781,7 +781,7 @@ def main() -> int:
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
         wb.add_parameter("lean_module", "QOU/Nuclear/SeniorityAlphaPreformation.lean")
-        wb.add_parameter("alpha_q_inv_FormB", fmt(one / alpha_q, dps=OUT_DPS))
+        wb.add_parameter("alpha_q_inv_FormC", fmt(one / alpha_q, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(r0, dps=OUT_DPS))
         wb.add_parameter("f_uniform_ball", fmt(f_ball, dps=OUT_DPS))
         wb.add_parameter("f_qhankel_s_shell", fmt(f_qhankel, dps=OUT_DPS))

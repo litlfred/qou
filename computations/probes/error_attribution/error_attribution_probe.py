@@ -2,7 +2,7 @@
 
 Every scored row in ACCURACY.md is a model value compared with a measured one. This probe splits the
 error of the large-N rows (binding over 2542 nuclides, rest mass, 1009-type composite Q_beta, 1051-type
-derived Q_alpha) and of the precision rows (m_mu, m_tau/m_e, alpha_EM Form B) into named sources by
+derived Q_alpha) and of the precision rows (m_mu, m_tau/m_e, alpha_EM Form C) into named sources by
 ABLATION (switch one piece off, or set it to a reference value, and re-score) and by exact algebraic
 splits where the observable is a sum of pieces. Sources:
 
@@ -35,7 +35,7 @@ import _path_bridge  # noqa: F401, E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import mass_table_comprehensive as mtc  # noqa: E402
-from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator, solve_form_b_alpha  # noqa: E402
+from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator, solve_form_c_alpha  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
 from nuclear_shell_term import ShellTerm  # noqa: E402
 
@@ -291,7 +291,7 @@ def qalpha_block(byzn, alpha_err, key):
 
 
 def precision_rows(q0, sig_q0):
-    """m_tau/m_e (Koide resolvent), alpha_EM Form B, m_mu: input floor, edition and measurement spread."""
+    """m_tau/m_e (Koide resolvent), alpha_EM Form C, m_mu: input floor, edition and measurement spread."""
     log("precision rows")
     m_e = F(M_E_STR)
     out = {}
@@ -320,7 +320,7 @@ def precision_rows(q0, sig_q0):
         out["m_tau_over_m_e"][f"pull_vs_{k}"] = S((t_model - v) / s, 4)
     out["m_tau_over_m_e"]["edition_spread_ppm"] = S((refs["CODATA2022"][0] / refs["PDG2024"][0] - 1) * 10 ** 6, 5)
 
-    a_inv = 1 / solve_form_b_alpha(q0)
+    a_inv = 1 / solve_form_c_alpha(q0)
     meas = {"CODATA2022": ("137.035999177", "0.000000021"), "CODATA2018": ("137.035999084", "0.000000021"),
             "Cs_Parker2018": ("137.035999046", "0.000000027"), "Rb_Morel2020": ("137.035999206", "0.000000011"),
             "g2_Fan2023": ("137.035999166", "0.000000015")}
@@ -328,7 +328,7 @@ def precision_rows(q0, sig_q0):
     for k, (v, s) in meas.items():
         al[f"residual_ppb_vs_{k}"] = S((a_inv / F(v) - 1) * 10 ** 9, 5)
         al[f"pull_vs_{k}"] = S((a_inv - F(v)) / F(s), 4)
-    dl = abs(mp.diff(lambda x: mp.log(1 / solve_form_b_alpha(x)), q0))
+    dl = abs(mp.diff(lambda x: mp.log(1 / solve_form_c_alpha(x)), q0))
     al["input_floor_ppb_from_sigma_q0"] = S(dl * sig_q0 * 10 ** 9, 4)
     al["measurement_spread_Rb_minus_Cs_ppb"] = S((F(meas["Rb_Morel2020"][0]) / F(meas["Cs_Parker2018"][0]) - 1) * 10 ** 9, 5)
     out["alpha_em_form_B"] = al

@@ -25,7 +25,7 @@ Pre-registration: /mnt/project-files/beta-rate-law/preregistration.md (written b
 
 Input labels. Comparison-side (measured, labelled, never a model output): the nucleon masses
 (W0; the corpus has no derived m_n - m_p at this precision), the proton charge radius (arm A),
-kappa. Model side: alpha (Form B, master atlas), g_A^(0) (weak-KMS witness), R = hbar/(m_p c) (arm B).
+kappa. Model side: alpha (Form C, master atlas), g_A^(0) (weak-KMS witness), R = hbar/(m_p c) (arm B).
 Nothing is fitted and nothing is wired to the scorecard.
 """
 
@@ -121,7 +121,7 @@ def main() -> int:
 
     alpha_codata = codata("fine-structure constant").value
     atlas = json.loads((_ROOT / "computations" / "master-atlas-80dps.witness.json").read_text())
-    alpha_model = one / mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_b"]["pred"])
+    alpha_model = one / mp.mpf(atlas["data"]["observables"]["alpha_em_inv_form_c_bloch_b3"]["pred"])
 
     lam_e = codata("reduced Compton wavelength").value
     r_charge = codata("proton rms charge radius").value / lam_e  # arm A (measured)
@@ -220,7 +220,7 @@ def main() -> int:
             "W0_mass_difference": fmt(w0_dm),
             "W0_recoil": fmt(w0),
             "alpha_codata": fmt(alpha_codata),
-            "alpha_model_form_b": fmt(alpha_model),
+            "alpha_model_form_c": fmt(alpha_model),
             "R_charge_radius_over_lambda_e": fmt(r_charge),
             "R_compton_proton_over_lambda_e": fmt(r_compton),
             "kappa_p_minus_kappa_n": fmt(kap),

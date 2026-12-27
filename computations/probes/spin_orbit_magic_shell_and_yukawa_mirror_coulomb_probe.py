@@ -78,7 +78,7 @@ from codata_constants import (  # noqa: E402
     _ame_entry,
 )
 from q_parameter import q_at  # noqa: E402
-from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
+from tetrahedral_3d_simplicial_binding import solve_form_c_alpha  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 OUT_DPS = 85
@@ -242,7 +242,7 @@ def run_probe() -> tuple[dict, list[dict]]:
     m_pi_mev = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     hbar_c = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c / m_pi_mev
-    alpha_em = solve_form_b_alpha(q0)
+    alpha_em = solve_form_c_alpha(q0)
 
     # Framing Thomas-Dirac spin-orbit scale:
     eta_td = (hq ** 2) * (hbar_c ** 2) / (mp.mpf(2) * (m_p_pred ** 2) * (lam_pi_fm ** 2))
@@ -633,7 +633,7 @@ def run_probe() -> tuple[dict, list[dict]]:
             "m_pi_pm_MeV_cal3": fmt(m_pi_mev, 30),
             "hbar_c_MeV_fm": fmt(hbar_c, 30),
             "lambda_bar_pi_fm_85dps": fmt(lam_pi_fm, OUT_DPS),
-            "alpha_em_inv_form_b_85dps": fmt(mp.mpf(1) / alpha_em, OUT_DPS),
+            "alpha_em_inv_form_c_85dps": fmt(mp.mpf(1) / alpha_em, OUT_DPS),
         },
         "framing_thomas_dirac_spin_orbit": {
             "eta_TD_dimensionless_85dps": fmt(eta_td, OUT_DPS),

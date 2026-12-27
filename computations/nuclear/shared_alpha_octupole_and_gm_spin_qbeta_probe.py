@@ -81,7 +81,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     CAP_PORTS,
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -377,7 +377,7 @@ def main() -> int:
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
     lambda_e_fm = hbar_c_mev_fm / m_e
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
@@ -1379,7 +1379,7 @@ def main() -> int:
     ew_bare_tree = q0 * qn(4) * qn(6) * qn(8)
     t_ew = ew_bare_tree * (q2_bal / two) + one / mp.pi
     h_hab = q2_bal / (eight * mp.pi)
-    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
+    # Form-C EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
         (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )

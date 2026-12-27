@@ -90,30 +90,19 @@ def q_bal(n: int, q_val: mp.mpf) -> mp.mpf:
     return ((q_val ** n) - (qi ** n)) / (q_val - qi)
 
 
-def solve_form_b_alpha_em(q0: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for alpha_EM(q_0) at 95 dps without root-finder helpers."""
-    one = mp.mpf(1)
-    two = mp.mpf(2)
-    three = mp.mpf(3)
-    four = mp.mpf(4)
-    eight = mp.mpf(8)
-    h0 = q0 - one / q0
-    h2 = h0 * h0
-    two_q = q0 + one / q0
-    q9 = q_bal(9, q0)
-    q10 = q_bal(10, q0)
-    t_term = q0 * q9 * q10 + two / (three * mp.pi)
-    h_term = two_q / (eight * mp.pi)
-    a = (-t_term + mp.sqrt(t_term * t_term + four * h_term)) / (two * h_term)
-    tol = mp.mpf(10) ** (-90)
-    for _ in range(45):
-        fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-        dfa = -three * h_term * h2 * (a ** 2) + two * h_term * a + t_term
-        da = fa / dfa
-        a = a - da
-        if abs(da) < tol:
-            break
-    return a
+def solve_form_c_alpha_em(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_form_c(q_val)
 
 
 def quantum_catalan_gq(q0: mp.mpf) -> mp.mpf:
@@ -755,8 +744,8 @@ def main() -> int:
     v0_q9_mev = f2_4pi_q9 * m_pi_mev
     v_coester_core_mev = -(one / two) * h0 * m_p_mev  # #13265 Coester floor -1/2 h_0 m_p
 
-    # Zero-fit Form-B alpha_EM(q_0) and Watson-FCC 3He-3H Coulomb split
-    alpha_em_q0 = solve_form_b_alpha_em(q0)
+    # Zero-fit Form-C alpha_EM(q_0) and Watson-FCC 3He-3H Coulomb split
+    alpha_em_q0 = solve_form_c_alpha_em(q0)
     watson_coul = watson_fcc_3he_coulomb_mev(q0, alpha_em_q0, m_p_mev)
     delta_ec_3he_mev = watson_coul["delta_E_C_3He_Watson_FCC_continuum_MeV"]
     delta_ec_3he_disc_mev = watson_coul["delta_E_C_3He_Watson_FCC_discrete_MeV"]
@@ -1144,7 +1133,7 @@ def main() -> int:
             "V0_OPE_hbar_q_MeV": fmt(v0_hbar_q_mev, OUT_DPS),
             "V0_OPE_nine_q_MeV": fmt(v0_q9_mev, OUT_DPS),
             "V_Coester_core_floor_MeV": fmt(v_coester_core_mev, OUT_DPS),
-            "alpha_EM_inv_FormB_q0": fmt(one / alpha_em_q0, OUT_DPS),
+            "alpha_EM_inv_FormC_q0": fmt(one / alpha_em_q0, OUT_DPS),
             "I_FCC_0_Watson": fmt(watson_coul["I_FCC_0"], OUT_DPS),
             "G_q_Catalan_q0": fmt(watson_coul["G_q"], OUT_DPS),
             "delta_E_C_3He_Watson_FCC_MeV": fmt(delta_ec_3he_mev, OUT_DPS),

@@ -116,8 +116,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-24T02:32:57.791026+00:00",
+ "computedAt": "2026-12-27T10:54:57.526111+00:00",
  "scriptFile": "soft_edge_probe.py",
- "scriptHash": "63b74a2fd43d",
- "commitSha": "4bd4c4e4d7dbfc69f7283d9b76ac3dd25be3b742"
+ "scriptHash": "7694d25fa47a",
+ "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
 }

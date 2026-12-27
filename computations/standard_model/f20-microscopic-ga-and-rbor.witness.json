@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:21:50.954304+00:00",
-  "commitSha": "4278583f0306e0b40c02ebc76eaf4cbd2843c456",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T11:12:02.963233+00:00",
+  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
   "assertions": [
     {
       "name": "sympy_64dim_su6_axial_nogo_and_stage_t2_identities_exact",
@@ -74,7 +74,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "max arb ball radius = 5.5825698e-112 (< 1e-95)"
+      "source": "max arb ball radius = 5.5826303e-112 (< 1e-95)"
     },
     {
       "name": "zero_fit_and_zero_fake_retirements",
@@ -86,10 +86,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 37,
   "computation": "f20-microscopic-ga-and-rbor",
   "scriptFile": "f20_microscopic_ga_and_rbor_probe.py",
-  "scriptHash": "cef0765105df",
+  "scriptHash": "da61631ee031",
   "scriptCommitSha": "4278583f0306e0b40c02ebc76eaf4cbd2843c456",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -100,8 +100,8 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -200,8 +200,8 @@
           "V_ud_arm": "wave15_stage3A_ribbon",
           "g_A_arm": "f20_borromean_cb_bare",
           "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
-          "tau_n_pred_s": "890.2356378271299261883553115204167758729754123947643023054244407110110409056890052711",
-          "flint_vs_mpmath_tau_diff_s": "6.341416003e-112",
+          "tau_n_pred_s": "890.2356378316280173099199221995760840249293632143967268844896385189586114339304529001",
+          "flint_vs_mpmath_tau_diff_s": "5.946954069e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.766757",
             "g_A_pull_sigma_pdg2024": "-7.52248",
@@ -213,8 +213,8 @@
           "V_ud_arm": "wave15_stage3B_iwahori",
           "g_A_arm": "f20_borromean_cb_bare",
           "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
-          "tau_n_pred_s": "890.1201526784634676863063956125192455905129884966921348890922540939984276644328253473",
-          "flint_vs_mpmath_tau_diff_s": "6.936731821e-112",
+          "tau_n_pred_s": "890.1201526829609752963827928330741926631966410794950027353090420731373605916010346487",
+          "flint_vs_mpmath_tau_diff_s": "7.040721665e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.766757",
             "g_A_pull_sigma_pdg2024": "-7.52248",
@@ -226,8 +226,8 @@
           "V_ud_arm": "skew_cayley_3x3",
           "g_A_arm": "f20_borromean_cb_bare",
           "g_A_value_85dps": "1.265620779275544981365529484561252518553087421293275181127863931867417171144506953270",
-          "tau_n_pred_s": "889.8113016117113505943528515895146897876269808554120478312881077576432801850955770624",
-          "flint_vs_mpmath_tau_diff_s": "6.672520939e-112",
+          "tau_n_pred_s": "889.8113016162072976735066334362896844111211979646385591369912310979045021947683449531",
+          "flint_vs_mpmath_tau_diff_s": "7.187276653e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.766757",
             "g_A_pull_sigma_pdg2024": "-7.52248",
@@ -239,8 +239,8 @@
           "V_ud_arm": "wave15_stage3A_ribbon",
           "g_A_arm": "f20_borromean_cb_born_dressed",
           "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
-          "tau_n_pred_s": "885.7899957684596309668380128568736083616094352373766121644278845032606947993913760234",
-          "flint_vs_mpmath_tau_diff_s": "7.504251616e-112",
+          "tau_n_pred_s": "885.7899957729352596051857449907638769318712077461395785387292143807182107257712721526",
+          "flint_vs_mpmath_tau_diff_s": "7.742625200e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.466374",
             "g_A_pull_sigma_pdg2024": "-4.57549",
@@ -252,8 +252,8 @@
           "V_ud_arm": "wave15_stage3B_iwahori",
           "g_A_arm": "f20_borromean_cb_born_dressed",
           "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
-          "tau_n_pred_s": "885.6750873273661432686771287590852543784765647569638320252225842581985377725422182333",
-          "flint_vs_mpmath_tau_diff_s": "8.216215619e-112",
+          "tau_n_pred_s": "885.6750873318411913094653911214205590567983125639792218478850990776341584551331128973",
+          "flint_vs_mpmath_tau_diff_s": "7.426215140e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.466374",
             "g_A_pull_sigma_pdg2024": "-4.57549",
@@ -265,8 +265,8 @@
           "V_ud_arm": "skew_cayley_3x3",
           "g_A_arm": "f20_borromean_cb_born_dressed",
           "g_A_value_85dps": "1.269451867011470271477243132896450365810021747476119259002670039968872914101431502062",
-          "tau_n_pred_s": "885.3677785952879892315565614914411898845337295771814823314781470720930179371006665753",
-          "flint_vs_mpmath_tau_diff_s": "8.177163596e-112",
+          "tau_n_pred_s": "885.3677785997614845343723091606809443721674054475869317028937064342442513254186839572",
+          "flint_vs_mpmath_tau_diff_s": "7.454926165e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.466374",
             "g_A_pull_sigma_pdg2024": "-4.57549",
@@ -278,8 +278,8 @@
           "V_ud_arm": "wave15_stage3A_ribbon",
           "g_A_arm": "qcg_shared_g_bare",
           "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
-          "tau_n_pred_s": "886.4113524962582008548019319000980057228417281860682043801388282560545256958317300260",
-          "flint_vs_mpmath_tau_diff_s": "5.655316886e-112",
+          "tau_n_pred_s": "886.4113525007369690205532815423536584081854637395851430771757437260018345782919797288",
+          "flint_vs_mpmath_tau_diff_s": "6.078960256e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.508484",
             "g_A_pull_sigma_pdg2024": "-4.98862",
@@ -291,8 +291,8 @@
           "V_ud_arm": "wave15_stage3B_iwahori",
           "g_A_arm": "qcg_shared_g_bare",
           "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
-          "tau_n_pred_s": "886.2963634501304551861350768056809711828774785876965483719197070307516773792659610609",
-          "flint_vs_mpmath_tau_diff_s": "6.641645150e-112",
+          "tau_n_pred_s": "886.2963634546086423470541251436659319943740588769439560548036715186497798282732633506",
+          "flint_vs_mpmath_tau_diff_s": "5.997068801e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.508484",
             "g_A_pull_sigma_pdg2024": "-4.98862",
@@ -304,8 +304,8 @@
           "V_ud_arm": "skew_cayley_3x3",
           "g_A_arm": "qcg_shared_g_bare",
           "g_A_value_85dps": "1.268914792763757811156455461341652964811229192124332769282197099700000000000000000000",
-          "tau_n_pred_s": "885.9888391496341657041979256831800501594547753940559856437392774397809522623111149041",
-          "flint_vs_mpmath_tau_diff_s": "6.503504375e-112",
+          "tau_n_pred_s": "885.9888391541107990379425149176364599436007894185104808277142613495260022859960943196",
+          "flint_vs_mpmath_tau_diff_s": "6.483388584e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.508484",
             "g_A_pull_sigma_pdg2024": "-4.98862",
@@ -317,8 +317,8 @@
           "V_ud_arm": "wave15_stage3A_ribbon",
           "g_A_arm": "qcg_lambda_star_born_dressed",
           "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
-          "tau_n_pred_s": "882.0006909917736078317202192140999284317008914170238101954436279667508381570333810468",
-          "flint_vs_mpmath_tau_diff_s": "6.994203579e-112",
+          "tau_n_pred_s": "882.0006909962300902604031529397620744128660986042918165482282521563032744336488565133",
+          "flint_vs_mpmath_tau_diff_s": "6.596822455e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.208671",
             "g_A_pull_sigma_pdg2024": "-2.04722",
@@ -330,8 +330,8 @@
           "V_ud_arm": "wave15_stage3B_iwahori",
           "g_A_arm": "qcg_lambda_star_born_dressed",
           "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
-          "tau_n_pred_s": "881.8862741153927463467381006742959684564709573215445499399609694904465836518555168497",
-          "flint_vs_mpmath_tau_diff_s": "7.152159896e-112",
+          "tau_n_pred_s": "881.8862741198486506615892155852287633326196299099128542466013857228117470077929090887",
+          "flint_vs_mpmath_tau_diff_s": "7.181660589e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.208671",
             "g_A_pull_sigma_pdg2024": "-2.04722",
@@ -343,8 +343,8 @@
           "V_ud_arm": "skew_cayley_3x3",
           "g_A_arm": "qcg_lambda_star_born_dressed",
           "g_A_value_85dps": "1.272738608221414137150376923149433795586761407589490951927198895643463621805039165371",
-          "tau_n_pred_s": "881.5802800137032216528679616079703532883541874569584656382226299507318428890603645042",
-          "flint_vs_mpmath_tau_diff_s": "7.434927759e-112",
+          "tau_n_pred_s": "881.5802800181575798721758557887165887233510358928079806612431558301190635330872667257",
+          "flint_vs_mpmath_tau_diff_s": "7.398061257e-112",
           "diagnostic_post_hoc": {
             "g_A_rel_pct_vs_pdg2024": "-0.208671",
             "g_A_pull_sigma_pdg2024": "-2.04722",
@@ -363,7 +363,7 @@
     },
     "cross_engine_certification": {
       "overall_flint_vs_mpmath_max_diff": "2.386809058e-113",
-      "max_flint_arb_ball_radius": "5.582569759e-112"
+      "max_flint_arb_ball_radius": "5.582630326e-112"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",

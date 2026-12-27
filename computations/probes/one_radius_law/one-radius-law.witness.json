@@ -87,12 +87,12 @@
   "q0sq": "0.12401899"
  },
  "alpha_wkb_dex_H": {
-  "212Po": "-0.34954678",
-  "214Po": "-0.13882428",
-  "222Rn": "0.14399994",
+  "212Po": "-0.34954679",
+  "214Po": "-0.13882429",
+  "222Rn": "0.14399993",
   "210Po": "-1.2572987",
-  "226Ra": "0.18937902",
-  "238U": "0.40498004"
+  "226Ra": "0.189379",
+  "238U": "0.40498002"
  },
  "alpha_wkb_reference_witness": "coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json",
  "fermi_gas_a_kin_ratio_q0sq_vs_core": "0.45274645",
@@ -151,7 +151,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
+ "computedAt": "2026-12-27T10:55:35.291013+00:00",
  "scriptFile": "one_radius_law_probe.py",
- "scriptHash": "6e15fe3cf036",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "fad2db6cfe59",
+ "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
 }

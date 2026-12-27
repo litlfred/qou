@@ -413,6 +413,37 @@ def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     return ball_to_mpf(_certified(lambda: _form_b_alpha_ball(qf), mp.mp.dps), mp.mp.dps)
 
 
+def _form_c_alpha_ball(qf):
+    """Certified Form-C root at the rational q = qf (caller sets ctx.prec)."""
+    from flint import acb, arb, fmpq
+    from qou_substrate.exact import certified_poly_root
+    qb = arb(fmpq(qf.numerator, qf.denominator))
+    h = qb - 1 / qb
+    q9 = (qb**9 - qb ** (-9)) / h
+    q10 = (qb**10 - qb ** (-10)) / h
+    pi = arb.pi()
+    t_term = qb * q9 * q10 + 2 / (3 * pi)
+    h_term = ((qb**2 - qb ** (-2)) / h) / (8 * pi)
+    c2 = h_term * (arb(3).zeta() - acb(qb ** (-2)).polylog(3).real) / (8 * pi)
+    a0 = (-t_term + (t_term * t_term + 4 * h_term).sqrt()) / (2 * h_term)
+    coeffs = [arb(-1), t_term, h_term, c2 - h_term * h * h]
+    return certified_poly_root(coeffs, a0.mid(), abs(a0).upper() * arb(2) ** -20)
+
+
+def solve_form_c_alpha(q: mp.mpf) -> mp.mpf:
+    """QOU Form-C (canonical, conditional on the two-loop Bloch-B_3 slot) cubic for
+    alpha_EM(q), as a certified cut.
+
+        (c_2 - H*h^2)*a^3 + H*a^2 + T*a - 1 = 0,  c_2 = H*(zeta(3) - Li_3(q^-2))/(8*pi)
+
+    Form B is the c_2 = 0 case (`solve_form_b_alpha`).  Production uses Form C
+    (owner card tap 2026-12-27, "Move them all to Form C")."""
+    from qou_substrate.exact import _certified, ball_to_mpf, to_fraction
+
+    qf = to_fraction(q)
+    return ball_to_mpf(_certified(lambda: _form_c_alpha_ball(qf), mp.mp.dps), mp.mp.dps)
+
+
 def build_fcc_shell_ordering(max_a: int = 430, layers: bool = False) -> list[tuple[int, int, int]]:
     """Deterministic FCC `{x + y + z even}` shell ordering around the tetrahedral hole `(1/2, 1/2, 1/2)`.
 
@@ -729,7 +760,7 @@ class TetrahedralSimplicialEvaluator:
         self.w_like_ratio = slot1["w_like_over_pn"]
         self.b_pair_mev = self.m_e_mev * self.q_m1_lin * self.b1_k2_markov
 
-        self.alpha_em = solve_form_b_alpha(self.q0)
+        self.alpha_em = solve_form_c_alpha(self.q0)
         # EXACT (2026-12-04, qou-sdx0): the q-Hankel 0s shape factor as a certified
         # cut over the whole lattice k ∈ Z (qhankel_shape_exact: Σw = 1 and
         # Σw·r² = 1 + p are identities, the rest has proved tails).  The old

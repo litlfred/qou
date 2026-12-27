@@ -58,7 +58,7 @@ from fcc_lattice_green_exact import (  # noqa: E402
 )
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     build_fcc_shell_ordering,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 
 WORK_DPS = 110
@@ -360,7 +360,7 @@ def main() -> int:
     thousand = mpf(1000)
 
     q0 = +q_at(dps=WORK_DPS)
-    alpha_em = solve_form_b_alpha(q0)
+    alpha_em = solve_form_c_alpha(q0)
     blob_q_inv_sq = q0 ** (-2)
 
     h_j_s = codata("Planck constant").value
@@ -603,7 +603,7 @@ def main() -> int:
         "constants_and_greens_origin",
         {
             "q0_proton": s85(q0),
-            "alpha_em_form_b": s85(alpha_em),
+            "alpha_em_form_c": s85(alpha_em),
             "annular_blob_q0_inv_sq": s85(blob_q_inv_sq),
             "quantum_catalan_G_q": s85(g_q),
             "classical_catalan_G": s85(g_catalan),

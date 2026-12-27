@@ -36,7 +36,7 @@ def main():
     hbar_c = (hbar_ev_s / mp.mpf(10) ** 6) * (cd("speed of light in vacuum").value * mp.mpf(10) ** 15)
     u = cd("atomic mass constant energy equivalent in mev").value
     m_e = +mp.mpf(str(P.M_E_MEV))
-    alpha_q = P.solve_form_b_alpha(q0)
+    alpha_q = P.solve_form_c_alpha(q0)
     lam = hbar_c / +mp.mpf(str(P.M_PI_PM_MEV_VALIDATION))
     lb = three / two * lam
     r0 = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * lb

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-05T09:42:06.077475+00:00",
-  "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-27T10:54:59.107435+00:00",
+  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
   "assertions": [
     {
       "name": "axial_log_coeff_is_3Y",
@@ -25,18 +25,20 @@
   "durationMs": 3,
   "computation": "neutron-inner-box-decomposition-probe",
   "scriptFile": "neutron_inner_box_decomposition_probe.py",
-  "scriptHash": "661a10637e0e",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9c7e171c7e47",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -53,40 +55,40 @@
   },
   "data": {
     "terms_with_literature_scales": {
-      "alpha_over_2pi_model": "0.0011614097325218412902697727475",
-      "short_3ln_MZ_over_mp": "0.0159460425839",
-      "axial_6Qbar_ln_MZ_over_mA": "0.00502959792866",
-      "born_2C_Born": "0.00192561733652",
-      "A_g": "-0.000394879309057",
-      "sum_leading": "0.02250637854",
+      "alpha_over_2pi_model": "0.00116140973212566859078032259302",
+      "short_3ln_MZ_over_mp": "0.0159460425785",
+      "axial_6Qbar_ln_MZ_over_mA": "0.00502959792694",
+      "born_2C_Born": "0.00192561733586",
+      "A_g": "-0.000394879308923",
+      "sum_leading": "0.0225063785324",
       "Delta_R_V_marciano_sirlin_2006": "0.02361",
-      "rest_implied_MS2006": "0.00110362145997",
+      "rest_implied_MS2006": "0.00110362146765",
       "Delta_R_V_seng_2018": "0.02467",
-      "box_share_of_seng_minus_short": "0.353626161982",
+      "box_share_of_seng_minus_short": "0.353626162202",
       "note": "M_Z, m_A, C_Born, A_g are literature comparison values; none is derived in the corpus."
     },
     "sensitivities": {
-      "dDelta_dY": "0.015088793786",
-      "shift_if_Y_off_by_0.01": "0.00015088793786",
-      "v_weak_model_GeV": "246.219643561712",
-      "shift_if_MZ_replaced_by_model_v_weak": "0.00461453672426",
+      "dDelta_dY": "0.0150887937808",
+      "shift_if_Y_off_by_0.01": "0.000150887937808",
+      "v_weak_model_GeV": "246.219643598657",
+      "shift_if_MZ_replaced_by_model_v_weak": "0.00461453672338",
       "note": "Replacing M_Z by the only model electroweak scale (v_weak, conditional) moves Delta_R^V by ~0.46 %; choosing the scale would be choosing the answer."
     },
     "tau_n_comparison_diagnostic": {
       "none": {
-        "tau_n_s": "916.04474065",
-        "rel_err_pct": "4.2856034"
+        "tau_n_s": "916.044741205",
+        "rel_err_pct": "4.2856035"
       },
       "MS2006": {
-        "tau_n_s": "894.915779106",
-        "rel_err_pct": "1.8802116"
+        "tau_n_s": "894.915779647",
+        "rel_err_pct": "1.8802117"
       },
       "Seng2018": {
-        "tau_n_s": "893.990007173",
+        "tau_n_s": "893.990007715",
         "rel_err_pct": "1.7748187"
       },
       "leading_only": {
-        "tau_n_s": "895.881688248",
+        "tau_n_s": "895.881688797",
         "rel_err_pct": "1.990174"
       },
       "note": "Diagnostic: the inner factor is not a model number; even with it, |V_ud| and g_A misses remain (attribution in neutron-outer-rc-and-ft-ratio-probe). The tau_n/Ft ratio needs no Delta_R^V."

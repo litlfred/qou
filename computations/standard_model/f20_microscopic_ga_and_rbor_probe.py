@@ -471,7 +471,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 }
 
             # QOU axial Born radiative dressing on both Borromean CB and qCG arms
-            alpha_inv_str = w_bs["alpha_em_inv_form_b"]
+            alpha_inv_str = w_bs["alpha_em_inv_form_c_bloch_b3"]
             alpha_a = arb(1) / arb(alpha_inv_str)
             alpha_m = mp.mpf(1) / mp.mpf(alpha_inv_str)
             a2pi_a = alpha_a / (arb(2) * arb.pi())

@@ -81,7 +81,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     belt_roof_bonuses,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -458,7 +458,7 @@ def main() -> int:
     m_e = mp.mpf(str(M_E_MEV))
     m_pi = mp.mpf(str(M_PI_PM_MEV_VALIDATION))
     m_p_pred, m_n_pred = proton_neutron_mass_mev()
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
 
     h_j_s = codata("Planck constant").value
     c_m_s = codata("speed of light in vacuum").value
@@ -1010,7 +1010,7 @@ def main() -> int:
     )
     wb.add_data("calibration_and_stage_t2_identities", {
         "q0": fmt(q0),
-        "alpha_EM_form_b": fmt(alpha_q),
+        "alpha_EM_form_c": fmt(alpha_q),
         "r0_fcc_fm": fmt(r0_fcc_fm),
         "a_kin_sphere_mp_MeV": fmt(a_kin_sphere_mp),
         "a_kin_fcc_q0sq_MeV": fmt(a_kin_fcc_q0sq),
