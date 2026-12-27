@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/normalised-linear-equivalence",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/normalised-linear-equivalence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5266f742668e",
+          "ts": "01052d11a996",
+          "lean": "37c625b229df",
+          "lean_statement": "313a6be90254"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5b93692616eb48457e7c96b587ba8f39b29b163c",
+        "notes": "Matches existsUnique_iso_of_normalised: L, L' linear equivalences to C, e and e' to the unit, unique linear iso with eta_P then e' equal to e. Proof steps are cyclic_of_equivalence, Cyclic.ext, Cyclic.extend."
+      }
+    ]
+  }
+}

@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "295dd5c4927ee27b9f4b7a9f3f7524a28bd8fdae",
         "evidence": "Independent agent review (thread Drain work items on epics, 2026-12-25) checked each part of the statement and each proof step against the Lean declaration named in lean.ref and the per-part declarations in the authorNotes; findings applied before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "10e7e7462457",
+          "ts": "3165ab425c22",
+          "lean": "f66b394e4ced",
+          "lean_statement": "9c3823f47251"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.LiftingDescent.jet_laurent_no_bialgebra) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
       }
     ]
   }

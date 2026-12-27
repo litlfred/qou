@@ -14,14 +14,13 @@
   "kind": "proposition",
   "title": "The writhe-normalised Markov trace is unchanged by the Markov moves",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-writhe-normalised-markov-invariance"
   ],
   "cites": [
-    "references/markov1936",
-    "references/birman1974",
     "references/jones1987"
   ],
   "tags": [

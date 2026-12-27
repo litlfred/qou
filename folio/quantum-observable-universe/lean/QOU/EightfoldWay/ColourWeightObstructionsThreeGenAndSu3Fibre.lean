@@ -77,16 +77,6 @@ three Wave-9 Eightfold Way (`qou-8lxd`) derivation gaps while strictly enforcing
 
 namespace QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre
 
-/-- Helper: deduce `0 < b` from `0 < a` and `0 < a * b` in a strict ordered commutative ring. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  by_contra hnb
-  have hb_le : b ≤ 0 := le_of_not_gt hnb
-  have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-  rw [mul_zero] at hmul_le
-  exact not_lt_of_ge hmul_le hab
-
 /-! ## Section 1: `qou-17gn` — Conjugation-Invariance & Singular Gram-Dual Non-Uniqueness -/
 
 /-- **Universal Trace Conjugation-Invariance (`qou-17gn`, Killing Option 3).**
@@ -426,7 +416,7 @@ theorem ocneanu_n2_vs_n3_wronskian_pos
     {q qi : R} (hq : q * qi = 1) (hq_pos : 0 < q) :
     0 < qInt3 q qi * qInt4 q qi := by
   have h1 : (0 : R) < 1 := zero_lt_one
-  have hqi_pos : 0 < qi := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < qi := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hq3_pos : 0 < qInt3 q qi := by
     unfold qInt3
     have hq2 : 0 < q ^ 2 := pow_pos hq_pos 2

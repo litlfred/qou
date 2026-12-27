@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bar-even-ladder-variable",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bar-even-ladder-variable",
+  "kind": "proposition",
+  "title": "A kernel is bar-even exactly when its ladder is clean in $q\\,u$, not in $u$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-beta-bar-even-kernel-invariant"
+  ],
+  "tags": [
+    "q-beta",
+    "precision-ladder",
+    "bar-involution",
+    "kernel-invariant"
+  ],
+  "leanRef": "qou:QOU.MassTheory.BarEvenLadderVariable.bar_even_ladder_variable",
+  "text": "bar-even-ladder-variable.md",
+  "provenance": "authored"
+}

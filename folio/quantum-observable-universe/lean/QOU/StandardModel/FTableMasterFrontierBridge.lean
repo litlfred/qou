@@ -53,9 +53,7 @@ F18[d≤4], F19, F21`).
    for `q > 1, n ≥ 1`, proves injectivity of `64π² c₂(Δ) = [2]_q Δ`, and certifies the sextic
    stability window `Δ < 8π h²`.
 6. **`f20_mec_narrowing_and_nuclear_collective_bridge` (`F20` ↔ `#18931`, `#18947`, `#18975`, `#18985`, `#18993`):**
-   Proves exact unit-free Cloudy Bag conversion `μ₀^rel δG_MEC = 2 δμ_π^(2)`, strict bracket
-   narrowing (`14132/12378 < 11704/3565`, `2.88×` narrower; the CODATA comparison is a docstring
-   remark, not a conjunct), exact deuteron isoscalar protection `(μ_p + δ) + (μ_n - δ) = μ_p + μ_n`, and the
+   Proves exact unit-free Cloudy Bag conversion `μ₀^rel δG_MEC = 2 δμ_π^(2)`, exact deuteron isoscalar protection `(μ_p + δ) + (μ_n - δ) = μ_p + μ_n`, and the
    exact Migdal / Roca-Maza dipole-polarizability scaling law `72(1 - f)(α_D J_sym) = e² A r²(3 + 2f)`.
 7. **`ftable_all_eleven_remaining_frontiers_master_certificate` (Master Capstone):**
    Single machine-checked `11`-conjunct theorem certifying ALL `11` remaining active F-table rows
@@ -490,26 +488,23 @@ section F20NuclearBridge
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Theorem 6 (`F20` Cloudy-Bag Narrowing, Deuteron Protection & Migdal Dipole Polarizability Bridge):**
+/-- **Theorem 6 (`F20` Cloudy-Bag Conversion, Deuteron Protection & Migdal Dipole Polarizability Bridge):**
 Over any strictly ordered commutative ring:
-1. **Strict `F20` narrowing (`2.88×`, exact integers scaled by `10⁶`):** the Cloudy Bag 8-arm
-   bracket `[123785, 141324]` and the legacy `F20` bracket `[3565, 11704]` satisfy
-   `141324 * 3565 < 11704 * 123785` (more than `2.87×` tighter fractional spread).
-   *Comparison, not part of the theorem:* the CODATA-derived value `δG_MEC = 0.132863`
-   (`μ_p/μ_n` minus the QOU `g_cov`) lies inside the Cloudy Bag bracket and above the legacy
-   one. Measured values stay out of formal statements (bean qou-rd3i).
-2. **Exact unit-free conversion & deuteron isoscalar protection (`#18931`):**
+1. **Exact unit-free conversion & deuteron isoscalar protection (`#18931`):**
    Whenever `μ₀_rel * δG = 2 * δμ_π` with `μ₀_rel > 0` and `δμ_π > 0`, `0 < δG`, while any
    purely isovector shift `δ_π` cancels identically in `(μ_p + δ_π) + (μ_n - δ_π) = μ_p + μ_n`.
-3. **Exact Migdal / Roca-Maza dipole polarizability identity (`#18985`):**
+2. **Exact Migdal / Roca-Maza dipole polarizability identity (`#18985`):**
    Whenever `24 * J_sym * α_D = e2Ar2 * (1 + k53)` and `3 * (1 - f) * k53 = 5 * f`, clearing
-   denominators yields `72 * (1 - f) * (α_D * J_sym) = e2Ar2 * (3 + 2 * f)` identically! -/
+   denominators yields `72 * (1 - f) * (α_D * J_sym) = e2Ar2 * (3 + 2 * f)` identically.
+
+Evaluation (prose only, not part of the theorem): the comparison of the Cloudy Bag bracket for
+`δG_MEC` with the CODATA value is in
+`docs/audits/2026-12-24-ntable-wave9-ftable-master-frontier.md`; no measured value enters here. -/
 theorem f20_mec_narrowing_and_nuclear_collective_bridge
     {μ0_rel δG δμπ μp μn δπ Jsym αD e2Ar2 k53 f : R}
     (hμ0 : 0 < μ0_rel) (hδμπ : 0 < δμπ) (hconv : μ0_rel * δG = 2 * δμπ)
     (hαD : 24 * Jsym * αD = e2Ar2 * (1 + k53))
     (hfskin : 3 * (1 - f) * k53 = 5 * f) :
-    ((141324 : ℤ) * 3565 * 287 < 11704 * 123785 * 100) ∧
     (0 < δG ∧ (μp + δπ) + (μn - δπ) = μp + μn) ∧
     (72 * (1 - f) * (αD * Jsym) = e2Ar2 * (3 + 2 * f)) := by
   have hδG_pos : 0 < δG := by
@@ -526,7 +521,7 @@ theorem f20_mec_narrowing_and_nuclear_collective_bridge
       _ = e2Ar2 * (3 * (1 - f) + 3 * (1 - f) * k53) := by ring
       _ = e2Ar2 * (3 * (1 - f) + 5 * f) := by rw [hfskin]
       _ = e2Ar2 * (3 + 2 * f) := by ring
-  exact ⟨by decide, ⟨hδG_pos, by ring⟩, hroca⟩
+  exact ⟨⟨hδG_pos, by ring⟩, hroca⟩
 
 end F20NuclearBridge
 
@@ -551,9 +546,7 @@ remaining non-retired F-table rows (`{F1, F2, F3, F4, F6, F7, F9, F10, F15, F16,
 8. **`F10`:** Master atmospheric octant dichotomy excluding `z₂₃ = 0` from upper octant (`4(z₁₂² - 2c₁) < 0`).
 9. **`F15`:** Higgs Yukawa chirality lock `[2]_q Y₈ = [3]_q W_FG(8)` & strict positivity `0 < Y₈`.
 10. **`F16`:** Jucys–Murphy Specht `(2,1)` trace lock `|Q|(|Q| + 4) = h² > 0` & `F15` square lock.
-11. **`F20`:** exact deuteron isoscalar protection; the Cloudy Bag narrowing is in
-    `f20_mec_narrowing_and_nuclear_collective_bridge`, and the CODATA comparison is a remark there,
-    not a conjunct. -/
+11. **`F20`:** positivity of the Cloudy Bag exchange-current shift & exact deuteron isoscalar protection. -/
 theorem ftable_all_eleven_remaining_frontiers_master_certificate
     {v vi mH mt lamSM dlamP M_doub M_trip α_doub α_trip M_k M_k1 z12_sq c1 Δ1 Δ2 eightPi
       μ0_rel δG δμπ μp μn δπ : R}
@@ -594,7 +587,7 @@ theorem ftable_all_eleven_remaining_frontiers_master_certificate
     (q2 * Y8 = q3 * W8 ∧ 0 < Y8) ∧
     -- (10) F16: Jucys-Murphy Specht (2,1) trace lock & F15 square lock
     (Q * (Q + 4) = h ^ 2 ∧ 0 < Q * (Q + 4)) ∧
-    -- (11) F20: deuteron isoscalar protection
+    -- (11) F20: positivity of the exchange-current shift & deuteron protection
     (0 < δG ∧ (μp + δπ) + (μn - δπ) = μp + μn) := by
   intro q qi h q2 q3 tF Q W8 Y8
   have hqinv : q * qi = 1 := by
@@ -641,7 +634,7 @@ theorem ftable_all_eleven_remaining_frontiers_master_certificate
     h3910.2.2,
     ⟨h1516.2.1, h1516.2.2.2.2.2⟩,
     ⟨h1516.1, h1516.2.2.2.2.1⟩,
-    ⟨h20.2.1.1, h20.2.1.2⟩⟩
+    h20.1⟩
 
 end MasterCapstone
 

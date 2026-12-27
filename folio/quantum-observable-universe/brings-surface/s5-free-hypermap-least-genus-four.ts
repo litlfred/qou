@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:s5-free-hypermap-least-genus-four",
   title: "A connected free S5-hypermap has genus at least four",
   lean: { ref: "qou:QOU.BringsSurface.S5MapLeastGenus.s5_free_hypermap_least_genus_four" },
-  cites: ["farkas-kra1992", "broughton1991"],
+  cites: ["farkas-kra1992", "kimura2003"],
   tags: ["brings-surface", "hypermap", "riemann-hurwitz", "symmetric-group", "least-genus"],
   proofs: ["prf:s5-free-hypermap-least-genus-four"],
   authorNotes: [

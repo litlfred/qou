@@ -151,7 +151,9 @@ unity, `A` an `R`-algebra free as an `R`-module on a monomial basis `b` equipped
 monomial ordering `IsMonomialOrdering b`, and `α` a basis monomial. If `f_0, …, f_n ∈ A` satisfy
 `LM b (f_i) = α` with unit leading coefficients `a_i = LC b (f_i) ∈ Rˣ`, and if
 `f := ∑ c_i • f_i` satisfies `LM b f < α`, then `f` decomposes as the `R`-linear combination
-`∑_{k < n} (∑_{j ≤ k} c_j a_j) • S_{k, k+1}` of the `S`-polynomials `S_{i, j} = a_i⁻¹ f_i - a_j⁻¹ f_j`. -/
+`∑_{k < n} (∑_{j ≤ k} c_j a_j) • S_{k, k+1}` of the `S`-polynomials `S_{i, j} = a_i⁻¹ f_i - a_j⁻¹ f_j`.
+
+Cited result: arxiv-math-0409565v2#proposition:7 -/
 theorem s_polynomial_decomposition {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A]
     [LinearOrder ι] (b : Module.Basis ι R A) (_hord : IsMonomialOrdering b)
     {n : ℕ} {α : ι} (c : Fin (n + 1) → R) (a : Fin (n + 1) → Rˣ) (f : Fin (n + 1) → A)

@@ -29,7 +29,7 @@ of a genuine extension is strictly off-axis, matching the known analytic
 structure of the Faddeev integral.
 
 -- Ref: [faddeev1995] Faddeev, Lett. Math. Phys. 34 (1995) 249. https://doi.org/10.1007/BF01872779
--- Ref: [leitner2026] conj:algebraic-geometric-dilog-equivalence; docs/audits/2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md §G1
+-- Ref: [leitner2026] rem:faddeev-function-decay-phase; docs/audits/2026-07-13-phib-proof-status-and-monodromy-datum-gap-audit.md §G1
 
 The earlier steps of this file are a chain of modules under `PhiBFibreExtension/`, one
 archimedean step each (issue #12834).

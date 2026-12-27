@@ -55,7 +55,7 @@ open QOU.IwahoriHecke.TLCarrierBridge
 
 section OneRow
 
-variable {μ : YoungDiagram} {K : Type*} [Field K] (q : K)
+variable {μ : YoungDiagram} {K : Type*} [CommRing K] (q : K)
 
 /-- On a shape with no second row, every cell lies in row `0`. -/
 theorem row_eq_zero_of_rowLen_one_eq_zero (h : μ.rowLen 1 = 0) {c : ℕ × ℕ}
@@ -91,23 +91,124 @@ theorem not_swapAdmissible_of_oneRow (h : μ.rowLen 1 = 0) (T : StandardYoungTab
   rw [row_eq_zero_of_rowLen_one_eq_zero h (cellOf_mem T ⟨hk, by omega⟩),
     row_eq_zero_of_rowLen_one_eq_zero h (cellOf_mem T ⟨by omega, hkn⟩)]
 
-/-- **On a one-row shape every generator matrix is the scalar `q`.** -/
-theorem genMat_eq_smul_one_of_oneRow (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+/-- **On a one-row shape every generator matrix is the scalar `q`**, over a commutative ring. -/
+theorem genMat_eq_smul_one_of_oneRow_of_isUnit (hq0 : IsUnit q)
+    (hq2 : IsUnit (1 - GenericParameter.rzpow q (-2 * 1)))
     (h : μ.rowLen 1 = 0) (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
-    genMat q k hk hkn = q • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+    genMat q k hk hkn = q • 1 := by
   ext T' T
   by_cases hTT : T' = T
   · subst hTT
-    rw [genMat_diag, axialDist_eq_one_of_oneRow h T' hk hkn, seminormalParam_one q hq0 hq2]
+    rw [genMat_diag, axialDist_eq_one_of_oneRow h T' hk hkn,
+      seminormalParam_one_of_isUnit q hq0 hq2]
     simp
   · rw [genMat_of_not_admissible q k hk hkn hTT (not_swapAdmissible_of_oneRow h T hk hkn)]
     simp [hTT]
 
 end OneRow
 
+section Alg
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
+
+theorem twist_quad (c : K) {a : A} (ha : a * a = c • a + 1) :
+    (c • 1 - a) * (c • 1 - a) = c • (c • 1 - a) + 1 := by
+  have h : (c • (1:A) - a) * (c • 1 - a) = (c * c) • (1:A) - (2 * c) • a + a * a := by
+    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+    module
+  rw [h, ha]; module
+
+theorem twist_braid (c : K) {a b : A} (ha : a * a = c • a + 1) (hb : b * b = c • b + 1)
+    (hab : a * b * a = b * a * b) :
+    (c • 1 - a) * (c • 1 - b) * (c • 1 - a) = (c • 1 - b) * (c • 1 - a) * (c • 1 - b) := by
+  have key : (c • (1:A) - a) * (c • 1 - b) * (c • 1 - a) - (c • 1 - b) * (c • 1 - a) * (c • 1 - b)
+      = c • (a * a - c • a - 1) - c • (b * b - c • b - 1) - (a * b * a - b * a * b) := by
+    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
+      mul_assoc]
+    module
+  rw [ha, hb, hab] at key
+  simpa [sub_eq_zero] using key
+
+theorem twist_comm (c : K) {a b : A} (hab : a * b = b * a) :
+    (c • 1 - a) * (c • 1 - b) = (c • 1 - b) * (c • 1 - a) := by
+  have key : (c • (1:A) - a) * (c • 1 - b) - (c • 1 - b) * (c • 1 - a) = a * b - b * a := by
+    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
+    module
+  rw [hab, sub_self, sub_eq_zero] at key
+  exact key
+
+end Alg
+
+section TwistedRing
+
+open QOU.MathlibExt.HeckeToTemperleyLieb QOU.MathlibExt.TemperleyLieb
+open QOU.MathlibExt.IwahoriHecke QOU.IwahoriHecke.CoxeterCarrier
+open QOU.IwahoriHecke.TLCarrierBridge
+
+variable {K : Type*} [CommRing K]
+
+theorem σ_sqOf (q qi : K) (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
+    Hecke.σ K q qi n i * Hecke.σ K q qi n i = (q - qi) • Hecke.σ K q qi n i + 1 := by
+  rw [Hecke.σ_quadratic, hqi, one_smul]
+
+/-- **The involution `θ : σ_i ↦ (q - qi) - σ_i`** over a commutative ring, `q · qi = 1`. -/
+noncomputable def thetaOf (q qi : K) (hqi : q * qi = 1) (n : ℕ) :
+    Hecke K q qi n →ₐ[K] Hecke K q qi n :=
+  Hecke.lift K q qi n (fun i => (q - qi) • 1 - Hecke.σ K q qi n i)
+    (fun i => by rw [hqi, one_smul]; exact twist_quad _ (σ_sqOf q qi hqi n i))
+    (fun i hi => twist_braid _ (σ_sqOf q qi hqi n _) (σ_sqOf q qi hqi n _)
+      (Hecke.σ_braid K q qi n i hi))
+    (fun i j h => twist_comm _ (Hecke.σ_commute K q qi n i j h))
+
+@[simp] theorem thetaOf_σ (q qi : K) (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
+    thetaOf q qi hqi n (Hecke.σ K q qi n i) = (q - qi) • 1 - Hecke.σ K q qi n i :=
+  Hecke.lift_σ K q qi n _ _ _ _ i
+
+/-- `θ` is an involution, over a commutative ring. -/
+theorem thetaOf_thetaOf (q qi : K) (hqi : q * qi = 1) (n : ℕ) (x : Hecke K q qi n) :
+    thetaOf q qi hqi n (thetaOf q qi hqi n x) = x := by
+  have h : (thetaOf q qi hqi n).comp (thetaOf q qi hqi n) = AlgHom.id K _ := by
+    apply Hecke.hom_ext
+    intro i
+    simp only [AlgHom.comp_apply, thetaOf_σ, map_sub, map_smul, map_one, AlgHom.id_apply]
+    abel
+  exact congrArg (fun φ : Hecke K q qi n →ₐ[K] Hecke K q qi n => φ x) h
+
+end TwistedRing
+
 section Relator
 
 variable {K : Type*} [Field K]
+
+/-! ### Field forms of the one-row and twisted lemmas -/
+
+/-- **On a one-row shape every generator matrix is the scalar `q`.** -/
+theorem genMat_eq_smul_one_of_oneRow (q : K) {μ : YoungDiagram} (hq0 : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+    (h : μ.rowLen 1 = 0) (k : ℕ) (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.cells.card) :
+    genMat q k hk hkn = q • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) :=
+  genMat_eq_smul_one_of_oneRow_of_isUnit q (isUnit_iff_ne_zero.mpr hq0)
+    (by
+      rw [GenericParameter.rzpow_eq_zpow, show (-2 * 1 : ℤ) = -((2 : ℕ) : ℤ) by norm_num,
+        zpow_neg, zpow_natCast]
+      exact (sub_ne_zero.mpr fun h' => hq2 (by rw [← inv_inv (q ^ 2), ← h', inv_one])).isUnit) h k hk hkn
+
+theorem σ_sq' (q : K) (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
+    Hecke.σ K q q⁻¹ n i * Hecke.σ K q q⁻¹ n i = (q - q⁻¹) • Hecke.σ K q q⁻¹ n i + 1 :=
+  σ_sqOf q q⁻¹ (mul_inv_cancel₀ hq0) n i
+
+/-- **The involution `θ : σ_i ↦ (q - q⁻¹) - σ_i = -σ_i⁻¹`.**  It exchanges the two
+eigenvalues `q` and `-q⁻¹` of every generator.  Field form of `thetaOf`. -/
+noncomputable def theta (q : K) (hq0 : q ≠ 0) (n : ℕ) :
+    Hecke K q q⁻¹ n →ₐ[K] Hecke K q q⁻¹ n :=
+  thetaOf q q⁻¹ (mul_inv_cancel₀ hq0) n
+
+@[simp] theorem theta_σ (q : K) (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
+    theta q hq0 n (Hecke.σ K q q⁻¹ n i) = (q - q⁻¹) • 1 - Hecke.σ K q q⁻¹ n i :=
+  thetaOf_σ q q⁻¹ _ n i
+
+/-- `θ` is an involution. -/
+theorem theta_theta (q : K) (hq0 : q ≠ 0) (n : ℕ) (x : Hecke K q q⁻¹ n) :
+    theta q hq0 n (theta q hq0 n x) = x :=
+  thetaOf_thetaOf q q⁻¹ _ n x
 
 /-- The Temperley–Lieb relator `U₀ U₁ U₀ - q² U₀` in the Coxeter presentation at rank `2`,
 `U_i = T_i + 1`.  `tlRelator_mem_ker` places it in `tlKernel`. -/
@@ -229,73 +330,8 @@ theorem tlKernelPulled_not_le_rad {q : ℝ} (hq0 : q ≠ 0)
 
 end Counterexample
 
-section Alg
-variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
-
-theorem twist_quad (c : K) {a : A} (ha : a * a = c • a + 1) :
-    (c • 1 - a) * (c • 1 - a) = c • (c • 1 - a) + 1 := by
-  have h : (c • (1:A) - a) * (c • 1 - a) = (c * c) • (1:A) - (2 * c) • a + a * a := by
-    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-    module
-  rw [h, ha]; module
-
-theorem twist_braid (c : K) {a b : A} (ha : a * a = c • a + 1) (hb : b * b = c • b + 1)
-    (hab : a * b * a = b * a * b) :
-    (c • 1 - a) * (c • 1 - b) * (c • 1 - a) = (c • 1 - b) * (c • 1 - a) * (c • 1 - b) := by
-  have key : (c • (1:A) - a) * (c • 1 - b) * (c • 1 - a) - (c • 1 - b) * (c • 1 - a) * (c • 1 - b)
-      = c • (a * a - c • a - 1) - c • (b * b - c • b - 1) - (a * b * a - b * a * b) := by
-    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
-      mul_assoc]
-    module
-  rw [ha, hb, hab] at key
-  simpa [sub_eq_zero] using key
-
-theorem twist_comm (c : K) {a b : A} (hab : a * b = b * a) :
-    (c • 1 - a) * (c • 1 - b) = (c • 1 - b) * (c • 1 - a) := by
-  have key : (c • (1:A) - a) * (c • 1 - b) - (c • 1 - b) * (c • 1 - a) = a * b - b * a := by
-    simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-    module
-  rw [hab, sub_self, sub_eq_zero] at key
-  exact key
-
-end Alg
 
 
-section Twisted
 
-open QOU.MathlibExt.HeckeToTemperleyLieb QOU.MathlibExt.TemperleyLieb
-open QOU.MathlibExt.IwahoriHecke QOU.IwahoriHecke.CoxeterCarrier
-open QOU.IwahoriHecke.TLCarrierBridge
 
-variable {K : Type*} [Field K]
-
-theorem σ_sq' (q : K) (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    Hecke.σ K q q⁻¹ n i * Hecke.σ K q q⁻¹ n i = (q - q⁻¹) • Hecke.σ K q q⁻¹ n i + 1 := by
-  rw [Hecke.σ_quadratic, mul_inv_cancel₀ hq0, one_smul]
-
-/-- **The involution `θ : σ_i ↦ (q - q⁻¹) - σ_i = -σ_i⁻¹`.**  It exchanges the two
-eigenvalues `q` and `-q⁻¹` of every generator. -/
-noncomputable def theta (q : K) (hq0 : q ≠ 0) (n : ℕ) :
-    Hecke K q q⁻¹ n →ₐ[K] Hecke K q q⁻¹ n :=
-  Hecke.lift K q q⁻¹ n (fun i => (q - q⁻¹) • 1 - Hecke.σ K q q⁻¹ n i)
-    (fun i => by rw [mul_inv_cancel₀ hq0, one_smul]; exact twist_quad _ (σ_sq' q hq0 n i))
-    (fun i hi => twist_braid _ (σ_sq' q hq0 n _) (σ_sq' q hq0 n _)
-      (Hecke.σ_braid K q q⁻¹ n i hi))
-    (fun i j h => twist_comm _ (Hecke.σ_commute K q q⁻¹ n i j h))
-
-@[simp] theorem theta_σ (q : K) (hq0 : q ≠ 0) (n : ℕ) (i : Fin n) :
-    theta q hq0 n (Hecke.σ K q q⁻¹ n i) = (q - q⁻¹) • 1 - Hecke.σ K q q⁻¹ n i :=
-  Hecke.lift_σ K q q⁻¹ n _ _ _ _ i
-
-/-- `θ` is an involution. -/
-theorem theta_theta (q : K) (hq0 : q ≠ 0) (n : ℕ) (x : Hecke K q q⁻¹ n) :
-    theta q hq0 n (theta q hq0 n x) = x := by
-  have h : (theta q hq0 n).comp (theta q hq0 n) = AlgHom.id K _ := by
-    apply Hecke.hom_ext
-    intro i
-    simp only [AlgHom.comp_apply, theta_σ, map_sub, map_smul, map_one, AlgHom.id_apply]
-    abel
-  exact congrArg (fun φ : Hecke K q q⁻¹ n →ₐ[K] Hecke K q q⁻¹ n => φ x) h
-
-end Twisted
 end QOU.IwahoriHecke.TLKernelConvention

@@ -137,7 +137,8 @@ theorem tri_dirichlet_eq_ladder (n : ℕ) (q a b d : K) (ha : 0 < a) (hb : 0 ≤
       have := congrArg (fun x => (x.1 : ℕ)) h
       simp [keep] at this; exact this
     rw [if_neg hne, if_neg hkl]
-    split_ifs <;> field_simp <;> ring
+    split_ifs <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ ha0))
 
 /-- With critical weights `b = x`, `d = y`, `a = (1 − xy)/(x + y)`, the matching condition
 `2(b + d) = m² a` is `2(x + y)² = m²(1 − xy)`. -/
@@ -145,8 +146,8 @@ theorem tri_matches_iff (m2 x y : K) (hxy : 0 < x + y) :
     2 * (x + y) = m2 * ((1 - x * y) / (x + y)) ↔ 2 * (x + y) ^ 2 = m2 * (1 - x * y) := by
   have h : x + y ≠ 0 := hxy.ne'
   constructor
-  · intro e; field_simp at e; linear_combination e
-  · intro e; field_simp; linear_combination e
+  · intro e; rw [mul_div_assoc', eq_div_iff h] at e; linear_combination e
+  · intro e; rw [mul_div_assoc', eq_div_iff h]; linear_combination e
 
 /-! ### P2 — the matching curve -/
 

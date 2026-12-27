@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/pressure-gradient-boundary-flux",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/pressure-gradient-boundary-flux"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ae7feef1097e",
+          "ts": "744d746c9a04",
+          "lean": "6b4549f1cdd9",
+          "lean_statement": "31aab4eec58c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `CausalConeBoundaryFlux` (`interior_flux_eq_zero`, `net_flux_eq_boundary_flux`, `net_qpGrad_flux_eq_boundary_flux`)."
+      }
+    ]
+  }
+}

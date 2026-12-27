@@ -645,7 +645,7 @@ theorem isRothTheta_le_of_gamma_one {a : ℤ} {r H : Unit → ℕ} {Θ : ℚ} {p
   have hqQ : ((q : ℚ)) ≠ 0 := Nat.cast_ne_zero.mpr hq
   have heq : (((r () * p : ℕ) : ℚ)) / ((q : ℚ) * ((r () : ℚ))) = (p : ℚ) / (q : ℚ) := by
     push_cast
-    field_simp
+    rw [mul_comm (q : ℚ) (r () : ℚ), mul_div_mul_left _ _ hrQ]
   rwa [heq] at h
 
 /-- **Validation — the hypotheses are jointly satisfiable, and non-degenerately.**

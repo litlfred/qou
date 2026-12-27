@@ -44,8 +44,8 @@ UV atom `F6` in the two-stage `G_{3221}` `(1, 1, 1, 0)` Left-Right chain.
    Proves strict inverse monotonicity of `m_nu3` and `dm31` across `M_R(13) < M_R(14) < M_R(15)`
    and exact quadratic/quartic rescaling under the `h_0^2 / [3]_q = 1 - 3/[3]_q` suppression.
 7. `n70_bring_pole_ceiling_k13_k14_k15_pos_k16_neg`:
-   Constructively proves over every strictly ordered commutative ring with `q * p = 1` and
-   `11099/10000 < q < 1109979/1000000` that `D_13 > D_14 > D_15 > 0 > D_16`.
+   Constructively proves over every strictly ordered commutative ring with `q * p = 1`, `1 < q`,
+   on the exact window `W15` (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`) that `D_13 > D_14 > D_15 > 0 > D_16`.
 8. `option_a_gauge_hierarchy_vs_low_m4c`:
    Proves that Option A (`M_Z < M_R < M_{4C} = M_U`) satisfies `SU(4)_C sup U(1)_{B-L}`
    (`M_R <= M_{4C}`), whereas geometric-mean `M_{4C}^2 = M_Z M_R` forces `M_{4C} < M_R`.
@@ -381,21 +381,19 @@ private lemma nat_cast_lt_ring {m n : ℕ} (h : m < n) : (m : R) < (n : R) := by
   linarith
 
 /-- **Theorem 7 (`N70` Bring Contraction-Disk Pole Ceiling `D_13 > D_14 > D_15 > 0 > D_16`):**
-For every strictly ordered commutative ring `R` with `q * p = 1` and
-`11099 / 10000 < q < 1109979 / 1000000` (cleared: `11099 < 10000 * q` and
-`1000000 * q < 1109979`), the `N70` Bring denominators satisfy:
+For every strictly ordered commutative ring `R` with `q * p = 1`, `1 < q`, on the exact window
+`W15`: `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently `r₁₆ < q < r₁₅`, `r_n` the root `> 1`
+of `q^(n-1)(q^2 - 1) = 1`), the `N70` Bring denominators satisfy
 `D_13 > D_14 > D_15 > 0 > D_16`. -/
 theorem n70_bring_pole_ceiling_k13_k14_k15_pos_k16_neg
-    (q p : R) (hqp : q * p = 1)
-    (hlo : (11099 : R) < 10000 * q)
-    (hhi : 1000000 * q < (1109979 : R)) :
+    (q p : R) (hqp : q * p = 1) (hq_gt1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
     bringDiskDenom q p 15 < bringDiskDenom q p 14 ∧
     bringDiskDenom q p 14 < bringDiskDenom q p 13 ∧
     0 < bringDiskDenom q p 15 ∧
     0 < bringDiskDenom q p 14 ∧
     0 < bringDiskDenom q p 13 ∧
     bringDiskDenom q p 16 < 0 := by
-  have hq_gt1 : (1 : R) < q := by linarith
   have hq_pos : (0 : R) < q := by linarith
   have hh0_pos : (0 : R) < q - p := by
     have hmul : q * (q - p) = q ^ 2 - 1 := by
@@ -427,101 +425,14 @@ theorem n70_bring_pole_ceiling_k13_k14_k15_pos_k16_neg
       1 - (q - p) * q ^ (m + 1) = 1 - (q ^ (m + 2) - (q * p) * q ^ m) := by ring
       _ = 1 - (q ^ (m + 2) - 1 * q ^ m) := by rw [hqp]
       _ = 1 - (q ^ (m + 2) - q ^ m) := by ring
-  -- D_15 > 0 via cleared scale N = 10^6:
   have hD15_pos : 0 < bringDiskDenom q p 15 := by
     rw [hRewrite 14]
-    have hNpos : (0 : R) < (1000000 : R) ^ 16 := pow_pos_of_pos (by norm_num) 16
-    have hScaled :
-        (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) =
-          (1000000 * q) ^ 16 - (1000000 : R) ^ 2 * (1000000 * q) ^ 14 := by ring
-    set a : R := 1000000 * q
-    set b : R := 1109979
-    set N : R := 1000000
-    have ha_pos : 0 < a := by
-      have : (0 : R) < N := by norm_num
-      have : N < a := by
-        show (1000000 : R) < 1000000 * q
-        linarith
-      linarith
-    have hab : a < b := hhi
-    have hDiff :
-        (b ^ 16 - N ^ 2 * b ^ 14) - (a ^ 16 - N ^ 2 * a ^ 14) =
-          (b ^ 14 - a ^ 14) * ((b - N) * (b + N)) + a ^ 14 * ((b - a) * (b + a)) := by ring
-    have hPowLe : a ^ 14 ≤ b ^ 14 := pow_le_pow_of_le_pos (le_of_lt ha_pos) (le_of_lt hab) 14
-    have hT1 : 0 ≤ (b ^ 14 - a ^ 14) * ((b - N) * (b + N)) :=
-      mul_nonneg (by linarith) (le_of_lt (mul_pos (by norm_num [b, N]) (by norm_num [b, N])))
-    have hT2 : 0 < a ^ 14 * ((b - a) * (b + a)) :=
-      mul_pos (pow_pos_of_pos ha_pos 14) (mul_pos (by linarith) (by linarith))
-    have hNumNat :
-        (1109979 : ℕ) ^ 16 < (1000000 : ℕ) ^ 16 + (1000000 : ℕ) ^ 2 * (1109979 : ℕ) ^ 14 := by
-      norm_num
-    have hNumCast :
-        ((1109979 : ℕ) ^ 16 : R) <
-          ((1000000 : ℕ) ^ 16 + (1000000 : ℕ) ^ 2 * (1109979 : ℕ) ^ 14 : R) := by
-      simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
-        nat_cast_lt_ring (R := R) hNumNat
-    have hNum : b ^ 16 - N ^ 2 * b ^ 14 < N ^ 16 := by
-      have h' : b ^ 16 < N ^ 16 + N ^ 2 * b ^ 14 := by
-        simpa only [b, N, Nat.cast_ofNat] using hNumCast
-      linarith
-    have hLt : (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) < (1000000 : R) ^ 16 := by
-      rw [hScaled]
-      change a ^ 16 - N ^ 2 * a ^ 14 < N ^ 16
-      linarith
-    by_contra hle
-    push_neg at hle
-    change 1 - (q ^ 16 - q ^ 14) ≤ 0 at hle
-    have : (1000000 : R) ^ 16 ≤ (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) := by
-      have h1 : (1000000 : R) ^ 16 * 1 ≤ (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) :=
-        mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hNpos)
-      linarith
-    linarith
-  -- D_16 < 0 via cleared scale M = 10^4:
+    have e : q ^ (14 + 2) - q ^ 14 = q ^ 14 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith
   have hD16_neg : bringDiskDenom q p 16 < 0 := by
     rw [hRewrite 15]
-    have hMpos : (0 : R) < (10000 : R) ^ 17 := pow_pos_of_pos (by norm_num) 17
-    have hScaled :
-        (10000 : R) ^ 17 * (q ^ 17 - q ^ 15) =
-          (10000 * q) ^ 17 - (10000 : R) ^ 2 * (10000 * q) ^ 15 := by ring
-    set a : R := 11099
-    set b : R := 10000 * q
-    set M : R := 10000
-    have ha_pos : 0 < a := by norm_num [a]
-    have hab : a < b := hlo
-    have hDiff :
-        (b ^ 17 - M ^ 2 * b ^ 15) - (a ^ 17 - M ^ 2 * a ^ 15) =
-          (b ^ 15 - a ^ 15) * ((b - M) * (b + M)) + a ^ 15 * ((b - a) * (b + a)) := by ring
-    have hPowLe : a ^ 15 ≤ b ^ 15 := pow_le_pow_of_le_pos (le_of_lt ha_pos) (le_of_lt hab) 15
-    have hb_gt_M : M < b := by
-      have : M < a := by norm_num [M, a]
-      linarith
-    have hT1 : 0 ≤ (b ^ 15 - a ^ 15) * ((b - M) * (b + M)) :=
-      mul_nonneg (by linarith) (le_of_lt (mul_pos (by linarith) (by linarith)))
-    have hT2 : 0 < a ^ 15 * ((b - a) * (b + a)) :=
-      mul_pos (pow_pos_of_pos ha_pos 15) (mul_pos (by linarith) (by linarith))
-    have hNumNat :
-        (10000 : ℕ) ^ 17 + (10000 : ℕ) ^ 2 * (11099 : ℕ) ^ 15 < (11099 : ℕ) ^ 17 := by
-      norm_num
-    have hNumCast :
-        ((10000 : ℕ) ^ 17 + (10000 : ℕ) ^ 2 * (11099 : ℕ) ^ 15 : R) < ((11099 : ℕ) ^ 17 : R) := by
-      simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using
-        nat_cast_lt_ring (R := R) hNumNat
-    have hNum : M ^ 17 < a ^ 17 - M ^ 2 * a ^ 15 := by
-      have h' : M ^ 17 + M ^ 2 * a ^ 15 < a ^ 17 := by
-        simpa only [a, M, Nat.cast_ofNat] using hNumCast
-      linarith
-    have hGt : (10000 : R) ^ 17 < (10000 : R) ^ 17 * (q ^ 17 - q ^ 15) := by
-      rw [hScaled]
-      change M ^ 17 < b ^ 17 - M ^ 2 * b ^ 15
-      linarith
-    by_contra hge
-    push_neg at hge
-    change 0 ≤ 1 - (q ^ 17 - q ^ 15) at hge
-    have : (10000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (10000 : R) ^ 17 := by
-      have h1 : (10000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (10000 : R) ^ 17 * 1 :=
-        mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hMpos)
-      linarith
-    linarith
+    have e : q ^ (15 + 2) - q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
+    rw [e]; linarith
   exact ⟨h15_lt_14, h14_lt_13, hD15_pos, lt_trans hD15_pos h15_lt_14,
     lt_trans (lt_trans hD15_pos h15_lt_14) h14_lt_13, hD16_neg⟩
 
@@ -562,7 +473,9 @@ Zero global instances; explicitly packages the remaining open UV premises of `F6
 1. Unified gauge coupling `g_U > 0` (`alpha_U^{-1}` UV threshold),
 2. `SU(4)_C` Clebsch-Gordan `b - tau` ratio `c_btau` (`1` minimal vs Georgi-Jarlskog),
 3. Dirac neutrino Yukawa normalization `y_nu(M_R)` (unsuppressed `y_t` vs `h_0^2 / [3]_q`),
-4. `d = 5` `chi_R` Majorana mediator coupling `c_5 > 0` and scale `Lambda_med > 0`. -/
+4. `d = 5` `chi_R` Majorana mediator coupling `c_5 > 0` and scale `Lambda_med > 0`.
+The window fields `hw15`, `hw16` are the exact window `W15` (`r₁₆ < q < r₁₅`); no numerical
+value of `q` enters. -/
 structure F6OptionASeesawPremise (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   q : R
   p : R
@@ -585,8 +498,9 @@ structure F6OptionASeesawPremise (R : Type*) [CommRing R] [LinearOrder R] [IsStr
   eps : R
   etaB : R
   hqp : q * p = 1
-  hlo : (11099 : R) < 10000 * q
-  hhi : 1000000 * q < (1109979 : R)
+  hq1 : 1 < q
+  hw15 : q ^ 14 * (q ^ 2 - 1) < 1
+  hw16 : 1 < q ^ 15 * (q ^ 2 - 1)
   hgU : 0 < gU
   hcBtau : 0 < cBtau
   hc5 : 0 < c5
@@ -604,13 +518,12 @@ structure F6OptionASeesawPremise (R : Type*) [CommRing R] [LinearOrder R] [IsStr
   hSph : 371063 * etaB = 3612 * eps
 
 /-- Non-vacuity witness for `F6OptionASeesawPremise` over any strictly ordered commutative ring
-with an element `q` in the `q_0` rational bracket and inverse `p` (zero global instances). -/
+with an element `q` in the exact window `W15` and inverse `p` (zero global instances). -/
 theorem f6OptionASeesawPremise_nonempty
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q p inv2 inv371063 inv8 : R)
-    (hqp : q * p = 1)
-    (hlo : (11099 : R) < 10000 * q)
-    (hhi : 1000000 * q < (1109979 : R))
+    (hqp : q * p = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1))
     (h2 : 2 * inv2 = 1)
     (h8 : 8 * inv8 = 1)
     (h37 : 371063 * inv371063 = 1)
@@ -638,8 +551,9 @@ theorem f6OptionASeesawPremise_nonempty
     eps := 3 * inv2 * inv8
     etaB := 3612 * (3 * inv2 * inv8) * inv371063
     hqp := hqp
-    hlo := hlo
-    hhi := hhi
+    hq1 := hq1
+    hw15 := hw15
+    hw16 := hw16
     hgU := by norm_num
     hcBtau := by norm_num
     hc5 := by norm_num
@@ -680,7 +594,8 @@ Unifies all four pillars for any witness of `F6OptionASeesawPremise R`:
 1. `y_nu = y_t` Pendleton-Ross sign flip (`-3 g_U^2 < 0 < +g_U^2`),
 2. Option-A `b - tau` QCD splitting (`-24 g_U^2 < 0`),
 3. `d = 5` `chi_R` double-seesaw, `F3` squared splitting, and `v^2`-free leptogenesis lock,
-4. `N70` Bring contraction-disk pole wall `D_13 > D_14 > D_15 > 0 > D_16` and Option-A
+4. `N70` Bring contraction-disk pole wall `D_13 > D_14 > D_15 > 0 > D_16` (on the premise's
+   exact window `W15`) and Option-A
    gauge hierarchy `M_R <= M_U`. -/
 theorem f6_option_a_seesaw_and_yukawa_master_bridge
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -700,7 +615,7 @@ theorem f6_option_a_seesaw_and_yukawa_master_bridge
     P.MZ (1 : R) P.hSeesaw P.hDouble
   have h5 := f6_f3_neutrino_splitting_and_leptogenesis_cancellation P.q P.p P.rInv P.dm31 P.dm21
     P.M1 P.MN3 P.mnu3 P.v P.ynu P.piVal P.eps P.etaB P.hv P.hF3 P.hSplit P.hSeesaw P.hDI P.hSph
-  have h7 := n70_bring_pole_ceiling_k13_k14_k15_pos_k16_neg P.q P.p P.hqp P.hlo P.hhi
+  have h7 := n70_bring_pole_ceiling_k13_k14_k15_pos_k16_neg P.q P.p P.hqp P.hq1 P.hw15 P.hw16
   exact ⟨h1.2.1, h1.2.2.2.1, h3.2.1, h4.2.2.1, h5.1, h5.2.2.1, h7.2.2.1, h7.2.2.2.2.2,
     le_of_lt P.hRltU⟩
 

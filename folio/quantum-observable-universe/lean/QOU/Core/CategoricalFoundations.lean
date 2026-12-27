@@ -100,8 +100,9 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
     (λ_ obj).inv ≫ (coevaluation ▷ obj) ≫ (α_ obj obj obj).hom ≫
       (obj ◁ (mul ≫ frobeniusForm)) ≫ (ρ_ obj).hom = 𝟙 obj
   /-- **Frobenius relation**: `μ ≫ Δ = (Δ ▷ A) ≫ α ≫ (A ◁ μ)`.
-      Comultiplication is a bimodule map — the defining axiom of a
-      Frobenius object in a monoidal category. -/
+      Comultiplication is a map of right `A`-modules. Axiom 3 of
+      `def:frobenius-hopf-aether` also states the left-module form
+      `μ ≫ Δ = (A ◁ Δ) ≫ α⁻¹ ≫ (μ ▷ A)`, which is not a field here. -/
   frobenius_relation :
     mul ≫ comul = (comul ▷ obj) ≫ (α_ obj obj obj).hom ≫ (obj ◁ mul)
   /-- **Left unit law.**  `η ▷ A ≫ μ = λ_A`.  Axiom 1 of
@@ -298,10 +299,11 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   /-- `τ` is `R`-linear. -/
   [fibreLinear : @CategoryTheory.Functor.Linear R _ C (ModuleCat.{w} R) catInst inferInstance
     preInst inferInstance linInst inferInstance fibreFunctor]
-  /-- **Symmetric Frobenius** (axiom 3 — untwisted `ν = id` / centralizer specialization).
+  /-- **Symmetric Frobenius** (axiom 3 — untwisted / centralizer specialization).
       Closing a loop on the left and closing it on the right compute the same
-      endomorphism of the unit: equivalently, the Frobenius form `∫_A` is
-      symmetric and the Nakayama automorphism is trivial (`ν = id`).
+      endomorphism of the unit. This is the equality of the two traces and no
+      more: it does not by itself say that the Frobenius form `∫_A` is symmetric
+      or that the Nakayama automorphism `ν` is the identity.
 
       **Scope (`TN-2`):** holds at `q = 1` (`O(G)`) and on the Cartan weight
       centralizer `[K^{⊗n}, -] = 0` (`QOU.IwahoriHecke.QTraceCyclic`, hence on

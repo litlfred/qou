@@ -29,7 +29,7 @@
   "defines": [
     "derived-atom"
   ],
-  "leanRef": "qou:QOU.Confinement.DerivedAtom",
+  "leanRef": "qou:QOU.Interactions.DerivedAtom",
   "text": "derived-atom.md",
   "leanSource": "derived-atom.lean",
   "provenance": "authored"

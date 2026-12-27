@@ -10,6 +10,7 @@ export default conjecture({
   },
   uses: ["def:categorical-hamiltonian", "def:mass-identity", "def:information-speed-of-light", "def:categorical-dirac-operator", "def:contact-affine-chart", "prop:q-heat-kernel-peter-weyl"],
   authorNotes: [
+    { kind: "note", date: "2026-12-27", body: "The last sentence of the route list said that existence of a covariant datum for every $q$ was open. It exists on $A \\oplus A$ for every element of $A$ and every cone speed: $\\nabla(a, b) = (-xb, a)$, $\\iota(a, b) = c\\,(xb, a)$ (Lean `DoubledDirac.dirac_sq`, `MathlibExt/DoubledDirac.lean`). It exists for every multiple of $x$ as well (`dirac_sq_smul`), so it does not prove the conjecture (issue #20372)." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [mass--energy equivalence](#prop:mass-energy) | forward-link [$q$-heat kernel](#prop:q-heat-kernel-peter-weyl) | forward-link [mass--energy equivalence](#prop:mass-energy)" },
     {
       kind: "status",

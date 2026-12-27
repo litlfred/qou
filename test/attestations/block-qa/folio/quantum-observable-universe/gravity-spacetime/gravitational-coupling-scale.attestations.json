@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/gravity-spacetime/gravitational-coupling-scale",
+    "path": "folio/quantum-observable-universe/gravity-spacetime/gravitational-coupling-scale"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9a69e9a8463a",
+          "ts": "4d7457244c10",
+          "lean": "fed7b52f908d",
+          "lean_statement": "0b2b205dd410"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "951608bdf44f88756d035ac47c8740345fc253ab",
+        "evidence": "Independent review agent, 2026-12-26 (second round, after wording fixes): weights R, f -> 1/mu and volume -> mu^2 rederived; coupling_is_scale carries both items and the invariance of kappa/c, compiles, axioms propext and Quot.sound; the weights and the square root are stated as narrative-only."
+      }
+    ]
+  }
+}

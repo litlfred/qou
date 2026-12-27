@@ -61,8 +61,7 @@ and `eq_zero_of_initial_eq_zero` — it is *not* a refutation of the
 prolongation-symbol conjecture, which survives with a non-equivariant `M`.
 
 Everything here is stated over a generic ring or field per AGENTS.md §7c; no
-archimedean construct appears, and the measured ratio enters only as an explicit
-rational in `measured_target_reachable`, never as a hypothesis.
+archimedean construct appears, and no measured value enters any statement.
 -/
 
 namespace QOU.MassTheory.BodyOrderRecurrenceDepth
@@ -189,13 +188,6 @@ theorem a_five_free (a2 : Rˣ) {a3 a4 : R} (c1 c2 t5 : R) :
   refine ⟨(t5 - c1 * a3 - c2 * a4) * (↑a2⁻¹ : R), ?_⟩
   rw [mul_assoc, a2.inv_mul, mul_one]
   ring
-
-/-- The measured body-order target of 2026-08-29, normalised to `a₂ = 1`:
-`a₃ = −0.519787`, `a₄ = +4.45038`. It is reachable, hence not a test. -/
-theorem measured_target_reachable :
-    ∃ c1 c2 : ℚ, c2 * 1 = (-519787 / 1000000 : ℚ) ∧
-      c1 * 1 + c2 * (-519787 / 1000000 : ℚ) = (445038 / 100000 : ℚ) :=
-  depth_three_kernel_reaches (1 : ℚˣ) _ _
 
 /-- **Uniqueness of the inverted depth-3 kernel (`bean qou-i5yp`).**
 For `a2 ≠ 0` in a domain, any two pairs `(c1, c2)` and `(c1', c2')` reproducing the same

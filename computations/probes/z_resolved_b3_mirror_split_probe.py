@@ -4,6 +4,21 @@ A=3 mirror SPLIT to 0.20 % from q_0 alone -- and nothing else. Both b_3
 magnitudes come out negative against a positive target, and the same split
 formula is 2.15x and 3.93x short at A=7 and A=13.
 
+**Dated note (2026-12-25, bean qou-gq09, owner card "Record false, fix stale
+prose"): the 0.20 % split no longer holds, and this witness records it false.**
+The figures in this docstring and in the printed summary (0.7653 MeV, +0.20 %,
+13C/13N ratio 0.255) were computed on 2026-09-07 with the order-0 energy unit
+E_0 = m_e/(q_0(q_0-1)) = 4.18598 MeV. Since 2026-11-20 (#8549; owner rulings
+2026-11-25 and 2026-12-04) `mass_binding_dashboard._constants()` returns the
+ruled tower-summed unit m_e/(q_0(q_0-1)(1-hbar^2)) = 4.22748 MeV. The split is
+proportional to alpha, so it moves by x1.0099145: 0.77291 MeV against AME
+0.76375 MeV, +1.20 %, and the 13C/13N ratio becomes 0.25739. Going back to the
+order-0 unit because it matched the data would be choosing by measurement, which
+is not allowed. The assertions `chain_split_matches_AME_to_0_2_percent` and
+`chain_split_is_z_independent_and_short_at_A7_A13` keep their tolerances and are
+recorded failed (failed-assertion baseline). The closed-form identity checks
+still pass. No paper block cites this probe.
+
 Bean `qou-tbk7`, takeover of PR #7005.
 
 ## What #7005 measured, and what it left as inference

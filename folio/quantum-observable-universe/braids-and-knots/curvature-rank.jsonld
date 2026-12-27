@@ -12,11 +12,12 @@
   ],
   "label": "def:curvature-rank",
   "kind": "definition",
-  "title": "Curvature-rank $r(T_w)$",
+  "title": "Curvature-rank $r(x)$: the cup-cap depth of the curvature",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-curvature-2-cocycle"
   ],
   "cites": [
+    "references/wenzl1990",
     "references/bokutchen2014"
   ],
   "tags": [
@@ -29,7 +30,7 @@
   "defines": [
     "curvature-rank"
   ],
-  "leanRef": "qou:QOU.WedderburnMass.curvatureRank",
+  "leanRef": "qou:QOU.HeckeTL.CupCapDepth.curvatureRank",
   "text": "curvature-rank.md",
   "leanSource": "curvature-rank.lean",
   "provenance": "authored"

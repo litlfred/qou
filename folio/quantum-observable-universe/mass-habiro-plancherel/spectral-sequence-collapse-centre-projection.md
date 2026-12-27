@@ -26,10 +26,10 @@ idempotents of two-row partitions contribute.
 **Binning by depth.** If each $e_\lambda$ carries a GB-filtration depth
 $\mathrm{depth}(\lambda)$, grouping the terms by that depth is the
 curvature-rank decomposition of the mass. This is the content of the
-[curvature-rank stratification](#conj:curvature-rank-gb-stratification)
-and the [unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula),
-and both are conjectures: that the idempotents carry such a depth is not
-established.
+[unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula),
+a conjecture: that the idempotents carry such a depth is not
+established, and the word-level curvature rank cannot supply it, since
+[every standard basis word has rank $\infty$](#prop:curvature-rank-no-gb-stratification).
 
 **In practice.** Computing the mass needs no page of the spectral sequence,
 because the limit page is known in advance to come from the centre. One lists the

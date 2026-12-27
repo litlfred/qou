@@ -41,18 +41,6 @@ private theorem pos_mul_cancel_left
   · exact heq
   · exact absurd h.symm (ne_of_lt (mul_lt_mul_of_pos_left hgt ha))
 
-/-- Constructive positivity of the right factor when `0 < a` and `0 < a * b`. -/
-private theorem pos_of_mul_pos_left
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_trichotomy b 0 with hneg | hzero | hpos
-  · have hmul : a * b < a * 0 := mul_lt_mul_of_pos_left hneg ha
-    rw [mul_zero] at hmul
-    exact absurd hab (not_lt_of_ge (le_of_lt hmul))
-  · rw [hzero, mul_zero] at hab
-    exact absurd hab (lt_irrefl 0)
-  · exact hpos
-
 /-- Constructive `a < b` from `0 ≤ a`, `0 < b`, and `a^2 < b^2` (no `Classical`). -/
 private theorem lt_of_sq_lt_sq_pos
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -61,7 +49,7 @@ private theorem lt_of_sq_lt_sq_pos
   have hfac : 0 < (b + a) * (b - a) := by
     have heq : (b + a) * (b - a) = b ^ 2 - a ^ 2 := by ring
     linarith
-  have hdiff : 0 < b - a := pos_of_mul_pos_left hsum hfac
+  have hdiff : 0 < b - a := pos_of_mul_pos_right hfac hsum.le
   linarith
 
 /-- Cleared Koide `Q = 2/3` quadratic in `s_τ`:
@@ -447,7 +435,7 @@ theorem deformed_koide_heavy_branch_strict_monotonicity
       mul_pos (by linarith) (by linarith)
     linarith
   have hheavy1_at_s2 : N1 * (se + sm) < (D1 - N1) * s2 := by
-    have h := pos_of_mul_pos_left hDN2 hv_pos
+    have h := pos_of_mul_pos_right hv_pos hDN2.le
     linarith
   -- Step 2: `D2 * P1(s2) = (N2*D1 - N1*D2) * (se + sm + s2)^2 > 0`
   have hval_id :
@@ -464,7 +452,7 @@ theorem deformed_koide_heavy_branch_strict_monotonicity
       mul_pos (by linarith) he12_sq
     linarith
   have hP1_s2_pos : 0 < deformedKoideQuad N1 D1 se sm s2 :=
-    pos_of_mul_pos_left hD2 hD2P1_pos
+    pos_of_mul_pos_right hD2P1_pos hD2.le
   -- Step 3: parabola difference `P1(s2) - P1(s1) = (s2 - s1) * ((D1 - N1)*(s2 + s1) - 2*N1*(se + sm))`
   have hdiff_id :
       deformedKoideQuad N1 D1 se sm s2 - deformedKoideQuad N1 D1 se sm s1 =
@@ -479,7 +467,7 @@ theorem deformed_koide_heavy_branch_strict_monotonicity
     rw [hroot1] at hdiff_id
     linarith
   have hs12 : s1 < s2 := by
-    have h := pos_of_mul_pos_left hfac_pos hprod_pos
+    have h := pos_of_mul_pos_right hprod_pos hfac_pos.le
     linarith
   have hsq : s1 ^ 2 < s2 ^ 2 := by
     have hp : 0 < (s2 + s1) * (s2 - s1) := mul_pos (add_pos hs2 hs1) (by linarith)

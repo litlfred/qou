@@ -229,13 +229,14 @@ stretching and reach `d = 0` before the overlap cutoff engages?
 **No — in the two-regime model the race is `Γ(t)`-free.**  Reparametrize
 time by the consumed circulation `τ` with `dτ = Γ(t)·dt/π` (monotone for
 any positive circulation history).  Then phase 1 reads `d(d²)/dτ = −1`
-and `dV₁/dτ = V₁/(2d²)`, so `W := V₁²` satisfies `dW/dτ = W/d²` — the
-*same* closed form as `Ω` above: `W(τ) = W₀·d₀²/(d₀² − τ)` (take
-`Om W₀ d₀² 1 τ` with rate `r = 1`), and `W·d²` is an exact invariant.
+and the squared core radius `V₁`, stretched at the Townsend rate `2α` with
+`α = Γ/(2πd²)`, satisfies `dV₁/dτ = V₁/d²` — the *same* closed form as `Ω`
+above: `V₁(τ) = V₁₀·d₀²/(d₀² − τ)` (take `Om V₁₀ d₀² 1 τ` with rate
+`r = 1`), and `V₁·d²` is an exact invariant.
 `Γ` has been eliminated: every positive circulation history traverses
 the same phase-plane curve, only at a different speed.  The overlap
-condition `V₁ ≥ d²` (`W ≥ (d²)²`) therefore engages exactly when
-`(d²)³ ≤ W₀·d₀²`, i.e. at separation `d² = (V₁₀·d₀)^{2/3} > 0` —
+condition `V₁ ≥ d²` therefore engages exactly when
+`(d²)² ≤ V₁₀·d₀²`, i.e. at separation `d² = (V₁₀·d₀²)^{1/2} > 0` —
 strictly before collision, for **any** `Γ(t) > 0`.
 
 `overlap_at_small_separation` below is the algebraic content (the
@@ -246,16 +247,16 @@ the model-to-PDE uniformity question remains the named open item.
 -/
 
 /-- **The overlap race is won before collision, `Γ`-free**: along the
-    `τ`-parametrized phase-1 flow (`W(τ) = Om W₀ d₀² 1 τ`, `d²(τ) =
-    d₀² − τ = x`), overlap `W ≥ x²` holds as soon as `x³ ≤ W₀·d₀²`.
-    Since `W₀·d₀² > 0`, such `x > 0` exist: the cutoff engages at
+    `τ`-parametrized phase-1 flow (`V₁(τ) = Om V₁₀ d₀² 1 τ`, `d²(τ) =
+    d₀² − τ = x`), overlap `V₁ ≥ x` holds as soon as `x² ≤ V₁₀·d₀²`.
+    Since `V₁₀·d₀² > 0`, such `x > 0` exist: the cutoff engages at
     positive separation for every positive circulation history. -/
-theorem overlap_at_small_separation (W0 d0sq x : K) (hx : 0 < x) (hcube : x ^ 3 ≤ W0 * d0sq) :
-    x ^ 2 ≤ Om W0 d0sq 1 (d0sq - x) := by
+theorem overlap_at_small_separation (V0 d0sq x : K) (hx : 0 < x) (hsq : x ^ 2 ≤ V0 * d0sq) :
+    x ≤ Om V0 d0sq 1 (d0sq - x) := by
   have hd2 : d2 d0sq 1 (d0sq - x) = x := by unfold d2; ring
   unfold Om
   rw [hd2, le_div_iff₀ hx]
-  calc x ^ 2 * x = x ^ 3 := by ring
-    _ ≤ W0 * d0sq := hcube
+  calc x * x = x ^ 2 := by ring
+    _ ≤ V0 * d0sq := hsq
 
 end QOU.FluidDynamics.PairPhase1

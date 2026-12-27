@@ -10,8 +10,8 @@ into Bring's surface (genus $4$) as the amphichiral mass mechanism.
 Its braid word $\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}$ realises
 on $4$ strands and the braid closure reproduces $4_1$ inside the
 genus-$4$ handlebody. The amphichirality
-$4_1 \cong 4_1^{\,\text{mirror}}$ — equivalently, invariance under
-the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$ — is what selects the
+$4_1 \cong 4_1^{\,\text{mirror}}$, equivalently invariance under
+the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$, is what selects the
 figure-8 as a *mass* invariant rather than a chirality invariant.
 
 **Pre-archimedean (aether) representation.**
@@ -61,7 +61,7 @@ $$
 where $D$ is the Bloch-Wigner dilogarithm and $\mathrm{Cl}_2$ is
 the Clausen function. The transcendence of $\mathrm{Cl}_2(\pi/3)$
 is conjectural in number theory but the *form* of the answer is
-forced by Bloch-Suslin pentagon-uniqueness \cite{suslin1991}: any archimedean
+forced by [Bloch-Suslin pentagon-uniqueness](#prop:archimedean-functor-uniqueness): any archimedean
 realization of the aether's pentagon-coherent class must
 factor through $D$, and the figure-8's two-ideal-tetrahedron
 triangulation pins down the specific shape parameter $z = e^{i\pi/3}$.
@@ -81,6 +81,6 @@ The bridge between the two columns is uniquely determined by
 [Uniqueness of the archimedean realization functor (Bloch-Suslin pentagon, conditional)](#prop:archimedean-functor-uniqueness):
 no other archimedean image is admissible.
 
-The exact algebraic values ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
-2\,\mathrm{Cl}_2(\pi/3)$ matches the standard hyperbolic
-2-tetrahedra triangulation \cite{thurston1978}.
+The value ${{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}\ldots =
+2\,\mathrm{Cl}_2(\pi/3)$ is the volume of the standard triangulation
+by two regular ideal tetrahedra \cite{thurston1978}.

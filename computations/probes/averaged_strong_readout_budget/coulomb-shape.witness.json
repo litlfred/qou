@@ -218,5 +218,13 @@
     "shell": "0.938133803603"
    }
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-26T21:48:20.004751+00:00",
+ "scriptFile": "coulomb_shape_probe.py",
+ "scriptHash": "a6f78b761b6e",
+ "commitSha": "2c31b1368f3dc7ba8873d72f82aecad8aeeac02e",
+ "q0AnchorReason": "takes B and S values from ground-state-readout and ground-state-exact-maximum-rescore, both computed at the proton pin, and evaluates coulomb_energy_mev at the proton q_0"
 }

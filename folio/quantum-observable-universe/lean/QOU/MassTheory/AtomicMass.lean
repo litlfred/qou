@@ -126,20 +126,9 @@ theorem ElementDatum.codata_minus_ame_offset (e : ElementDatum) :
     codata_ame_offset_per_Z codata_ame_offset_per_N
   ring
 
-/-- The per-proton offset is below 2 × 10⁻⁵ MeV. -/
-theorem codata_ame_offset_per_Z_bound : |codata_ame_offset_per_Z| < 0.00002 := by
-  unfold codata_ame_offset_per_Z codata_m_p codata_m_e ame_u ame_delta_H
-  rw [abs_lt]; constructor <;> norm_num
-
-/-- The per-neutron offset is below 2 × 10⁻⁶ MeV. -/
-theorem codata_ame_offset_per_N_bound : |codata_ame_offset_per_N| < 0.000002 := by
-  unfold codata_ame_offset_per_N codata_m_n ame_u ame_delta_n
-  rw [abs_lt]; constructor <;> norm_num
-
 /-- **Uniform per-element deviation bound.**  For any element datum,
     `|codataMass − ameMass| ≤ Z·|offset_Z| + N·|offset_N|`.  This
-    single generic statement subsumes the per-element numerical checks
-    (the offsets are bounded by `codata_ame_offset_per_{Z,N}_bound`). -/
+    single generic statement subsumes the per-element numerical checks. -/
 theorem deviation_uniform (e : ElementDatum) :
     |e.codataMass - e.ameMass|
       ≤ (e.Z : ℝ) * |codata_ame_offset_per_Z|

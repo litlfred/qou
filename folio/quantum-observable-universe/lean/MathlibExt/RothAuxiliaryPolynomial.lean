@@ -147,8 +147,7 @@ theorem sum_centred_eq_zero {r : ℕ} (hr : r ≠ 0) :
     sum_range_cast]
   simp only [sum_const, card_range, nsmul_eq_mul]
   push_cast
-  field_simp
-  ring
+  linear_combination (((r : ℚ) + 1) / 2) * mul_inv_cancel₀ hrQ
 
 /-- **Second moment, one coordinate.**  `(r+1)(r+2)/(12r)` — at `r = 1` and `r = 2` it is `1/2`
 both times, which is the arithmetic check worth doing by hand. -/
@@ -158,13 +157,13 @@ theorem sum_centred_sq {r : ℕ} (hr : r ≠ 0) :
   have hrQ : (r : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hr
   have hexp : ∀ j : ℕ, ((j : ℚ) / (r : ℚ) - 1 / 2) ^ 2
       = (1 / (r : ℚ) ^ 2) * (j : ℚ) ^ 2 - (1 / (r : ℚ)) * (j : ℚ) + 1 / 4 := by
-    intro j; field_simp; ring
+    intro j; ring
   rw [Finset.sum_congr rfl (fun j _ => hexp j), sum_add_distrib, sum_sub_distrib,
     ← Finset.mul_sum, ← Finset.mul_sum, sum_range_cast, sum_range_sq_cast]
   simp only [sum_const, card_range, nsmul_eq_mul]
   push_cast
-  field_simp
-  ring
+  linear_combination (((r : ℚ) + 1) * ((r : ℚ)⁻¹ * (2 * (r : ℚ) + 1) / 6 - 1 / 4)) *
+    mul_inv_cancel₀ hrQ
 /-- **A single-coordinate marginal over a product box.** -/
 theorem sum_piFinset_single {m : ℕ} (t : Fin m → Finset ℕ) (g : ℕ → ℚ) (h : Fin m) :
     ∑ x ∈ Fintype.piFinset t, g (x h)

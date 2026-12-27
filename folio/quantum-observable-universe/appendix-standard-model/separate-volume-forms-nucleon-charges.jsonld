@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-separate-volume-forms-nucleon-charges",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:separate-volume-forms-nucleon-charges",
+  "kind": "proposition",
+  "title": "Two separate volume forms allow no neutral neutron beside a charged proton",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-flavoured-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges"
+  ],
+  "tags": [
+    "standard-model",
+    "hypercharge",
+    "volume-form",
+    "exclusion"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ChargeVersusVolumeForms.neutron_neutral_iff",
+  "text": "separate-volume-forms-nucleon-charges.md",
+  "provenance": "authored"
+}

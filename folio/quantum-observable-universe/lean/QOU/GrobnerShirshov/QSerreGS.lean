@@ -2,6 +2,7 @@ import QOU.GrobnerShirshov.QSerreCriticalPairs
 import UGB.GrobnerShirshov.DiamondLemma
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 set_option linter.unusedSectionVars false
 
@@ -129,7 +130,7 @@ theorem res_KKiE :
   rw [r1, r6, r3]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> field_simp <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `K Kᵢ F: S = q² r₄ Kᵢ + F r₁` -/
 theorem res_KKiF :
@@ -146,7 +147,7 @@ theorem res_KKiF :
   rw [r1, r7, r4]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> (try field_simp) <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `Kᵢ K E: S = q² r₆ K + E r₂` -/
 theorem res_KiKE :
@@ -163,7 +164,7 @@ theorem res_KiKE :
   rw [r2, r3, r6]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> (try field_simp) <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `Kᵢ K F: S = q⁻² r₇ K + F r₂` -/
 theorem res_KiKF :
@@ -180,7 +181,7 @@ theorem res_KiKF :
   rw [r2, r4, r7]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> (try field_simp) <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `K E F: S = r₄ E − q² E r₄ − r₅ K + q⁻² F r₃ + s (r₂ − r₁)` -/
 theorem res_KEF :
@@ -206,7 +207,7 @@ theorem res_KEF :
   rw [r3, r5, r4, r2, r1]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> (try field_simp) <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `Kᵢ E F: S = r₇ E − q⁻² E r₇ − r₅ Kᵢ + q² F r₆ + s (r₂ − r₁)` -/
 theorem res_KiEF :
@@ -232,7 +233,7 @@ theorem res_KiEF :
   rw [r6, r5, r7, r2, r1]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc, ← ofW_append,
     List.cons_append, List.nil_append, List.append_nil, smul_add, smul_smul]
-  match_scalars <;> (try field_simp) <;> ring
+  match_scalars <;> (first | ring1 | linear_combination mul_inv_cancel₀ (pow_ne_zero 2 hq) | linear_combination -mul_inv_cancel₀ (pow_ne_zero 2 hq))
 
 /-- `K Kᵢ K`: the S-polynomial vanishes. -/
 theorem res_KKiK :

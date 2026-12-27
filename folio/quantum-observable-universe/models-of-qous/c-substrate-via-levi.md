@@ -9,4 +9,4 @@ $$
 
 When the connection is classical ($F_A^+ = 0$), $q = 1$. In the deep-quantum regime, $q \to \infty$. 
 
-All downstream quantities ($\hbar_q$, commutators, Yang–Mills action) are algebraic in $q$. Replacing $1 + x$ with $\exp(x)$ does not change the structural theory. The algebraic formula $1+x$ is used because it remains well-defined over an arbitrary base ring $R$. Non-archimedean analogues appear in subsequent chapters.
+All downstream quantities ($\hbar_q$, commutators, Yang–Mills action) are algebraic in $q$. Replacing $1 + x$ with $\exp(x)$ does not change the structural theory. It does change the gravitational coupling: the source in the trace equation contains the derivative of the weight, so the two weights give different couplings at the same value of $q$. The algebraic formula $1+x$ is used because it remains well-defined over an arbitrary base ring $R$. Non-archimedean analogues appear in subsequent chapters.

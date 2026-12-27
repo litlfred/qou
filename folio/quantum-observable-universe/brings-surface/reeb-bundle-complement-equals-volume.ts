@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:reeb-bundle-complement-equals-volume",
   renamedFrom: ["prop:reeb-bundle-complement-equals-volume"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume",
+    ref: "qou:QOU.BraidsKnots.ReebBundleComplementEqualsVolume",
     validation: "not_checked",
   },
   title:

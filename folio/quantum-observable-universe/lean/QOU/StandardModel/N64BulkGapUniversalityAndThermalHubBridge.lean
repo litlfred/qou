@@ -64,12 +64,6 @@ section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
   · have h1 : a * x < 0 := mul_neg_of_pos_of_neg ha hlt
@@ -87,14 +81,14 @@ private lemma pos_mul_cancel_left {a x y : R} (ha : 0 < a) (h : a * x = a * y) :
 
 private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  exact pos_of_mul_pos_left hq0 (by rw [hq]; exact zero_lt_one)
+  exact pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
 
 private lemma inv_lt_one_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
   have hmul : q * (1 - qi) = q - 1 := by
     calc q * (1 - qi) = q - q * qi := by ring
       _ = q - 1 := by rw [hq]
-  have hpos : 0 < 1 - qi := pos_of_mul_pos_left hq0 (by rw [hmul]; linarith)
+  have hpos : 0 < 1 - qi := pos_of_mul_pos_right (by rw [hmul]; linarith) hq0.le
   linarith
 
 end Helpers
@@ -125,19 +119,20 @@ Over ANY `[CommRing R]` with `q * qi = 1`:
 2. Monic degree-1 normalization (`a = 1`) with `f(1) = 0` uniquely locks `(a, b) = (1, -2)`,
    `f(q) = |Q|`, unit quadratic log-dilation curvature `∂_{ln q}² |Q||_{q=1} = 2` (Taylor coeff `1`),
    and exact `N32` deck invariance `bulkGap qi q = bulkGap q qi`;
-3. Exact half-step square factorization: whenever `s² = q`, `si² = qi`, and `s · si = 1`,
-   `|Q| = (s - si)²`, and unconditionally `q · |Q| = (q - 1)²`;
+3. Exact half-step square factorization, stated over the half-step ring with `q := s²`,
+   `qi := si²`: for every `s, si` with `s · si = 1`, `|Q|(s², si²) = (s - si)²`; and
+   unconditionally `q · |Q| = (q - 1)²`;
 4. Universal generator shift `q + qi = |Q| + 2` expressing `ℤ[q + q⁻¹] = ℤ[|Q|]`. -/
 theorem n64_bulk_gap_laurent_uniqueness_commRing
-    (a b q qi s si : R)
-    (hq : q * qi = 1) (hs : s ^ 2 = q) (hsi : si ^ 2 = qi) (hss : s * si = 1) :
+    (a b q qi : R)
+    (hq : q * qi = 1) :
     (evenDeg1Eval a b 1 1 = 0 ↔ b = -(2 * a)) ∧
     (evenDeg1Eval a b 1 1 = 0 → evenDeg1Eval a b q qi = a * bulkGap q qi) ∧
     ((a = 1 ∧ evenDeg1Eval a b 1 1 = 0) ↔ (a = 1 ∧ b = -2)) ∧
     (evenDeg1Eval 1 (-2) q qi = bulkGap q qi ∧
      eulerLogDeriv2EvenDeg1 (1 : R) 1 1 = 2 ∧
      bulkGap qi q = bulkGap q qi) ∧
-    (bulkGap q qi = (s - si) ^ 2 ∧
+    ((∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2) ∧
      q * bulkGap q qi = (q - 1) ^ 2 ∧
      qTwo q qi = bulkGap q qi + 2) := by
   have hvan : evenDeg1Eval a b 1 1 = 0 ↔ b = -(2 * a) := by
@@ -163,9 +158,10 @@ theorem n64_bulk_gap_laurent_uniqueness_commRing
     · rintro ⟨rfl, rfl⟩
       refine ⟨rfl, ?_⟩
       unfold evenDeg1Eval; ring
-  have hhalf : bulkGap q qi = (s - si) ^ 2 := by
+  have hhalf : ∀ s si : R, s * si = 1 → bulkGap (s ^ 2) (si ^ 2) = (s - si) ^ 2 := by
+    intro s si hss
     unfold bulkGap
-    calc q + qi - 2 = s ^ 2 + si ^ 2 - 2 * 1 := by rw [hs, hsi]; ring
+    calc s ^ 2 + si ^ 2 - 2 = s ^ 2 + si ^ 2 - 2 * 1 := by ring
       _ = s ^ 2 + si ^ 2 - 2 * (s * si) := by rw [hss]
       _ = (s - si) ^ 2 := by ring
   have hqmul : q * bulkGap q qi = (q - 1) ^ 2 := by
@@ -464,7 +460,7 @@ theorem n64_competing_spectral_gap_strict_separation
       calc q * (q + qi - 2) = q ^ 2 + q * qi - 2 * q := by ring
         _ = q ^ 2 + 1 - 2 * q := by rw [hq]
         _ = (q - 1) ^ 2 := by ring
-    exact pos_of_mul_pos_left hq0 (by rw [hqQ]; exact pow_pos (sub_pos.mpr hq1) 2)
+    exact pos_of_mul_pos_right (by rw [hqQ]; exact pow_pos (sub_pos.mpr hq1) 2) hq0.le
   have hSc_pos : 0 < Sc := mul_pos hqi2_pos hQ_pos
   have hSc_lt_Q : Sc < Q := by
     unfold Sc gravityCell
@@ -492,7 +488,7 @@ theorem n64_competing_spectral_gap_strict_separation
       have hd : 0 < Q * (qi ^ 2 - Q) := by
         have : Q * (qi ^ 2 - Q) = qi ^ 2 * Q - Q ^ 2 := by ring
         linarith
-      have hp := pos_of_mul_pos_left hQ_pos hd
+      have hp := pos_of_mul_pos_right hd hQ_pos.le
       linarith
     · intro hlt
       have hd : 0 < Q * (qi ^ 2 - Q) := mul_pos hQ_pos (sub_pos.mpr hlt)
@@ -527,12 +523,12 @@ theorem n64_competing_spectral_gap_strict_separation
       have hlt_q2 : q ^ 2 * Q < q ^ 2 * qi ^ 2 := by rw [hq2qi2]; linarith
       have hdist_q2 : q ^ 2 * (qi ^ 2 - Q) = q ^ 2 * qi ^ 2 - q ^ 2 * Q := by ring
       have hdiff_pos : 0 < q ^ 2 * (qi ^ 2 - Q) := by rw [hdist_q2]; linarith
-      have hp := pos_of_mul_pos_left hq2_pos hdiff_pos
+      have hp := pos_of_mul_pos_right hdiff_pos hq2_pos.le
       linarith
     exact ⟨pow_pos hQ_pos 2, hQ2_iff.mpr hQ_lt_qi2, hSc_lt_Q, by linarith, by linarith⟩
   have hlam : 0 < 12 * (Q - lam ^ 2) → lam ^ 2 < Q := by
     intro h12
-    have hp := pos_of_mul_pos_left (by norm_num : (0 : R) < 12) h12
+    have hp := pos_of_mul_pos_right h12 (le_of_lt (by norm_num : (0 : R) < 12))
     linarith
   have hdist : c ≠ 1 → 0 ≤ c →
       c * Q ≠ Q ∧ (c * Q) * (c * Q + 4) ≠ Q * (Q + 4) ∧

@@ -246,7 +246,7 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
         (lr2L_2_2_eff - 158) - (88 * (NPhi - 1) + 26 * (Nchi + NDel - 1) + 198 * NDel)
     )
 
-    # Theorem 10: Concrete integer certificates
+    # Evaluation at the input q_0 (no Lean): integer certificates on a rational bracket of q_0
     int_markov_w12 = (233**2 * (1233**2 * 2233**6)) < (
         (1232**2 + 1232 * 1000 + 1000**2) ** 2 * 1000**6
     )
@@ -283,13 +283,13 @@ def _verify_sympy_stage_t2_identities() -> dict[str, Any]:
         "thm7_twoloop_mv_BL_2_shift": mv2 == 0,
         "thm7_twoloop_mv_2_BL_shift": mv3 == 0,
         "thm7_twoloop_mv_2_2_eff_shift": mv4 == 0,
-        "thm10_int_cert_markov_gt_w12": int_markov_w12,
-        "thm10_int_cert_markov_lt_w11": int_markov_w11,
-        "thm10_int_cert_markov_gt_25_w14": int_markov_25,
-        "thm10_int_cert_D14_wide_1114": int_d14_wide,
-        "thm10_int_cert_D15_pos_1109979": int_d15_pos,
-        "thm10_int_cert_D15_neg_1109980": int_d15_neg,
-        "thm10_int_cert_D16_neg_1109978": int_d16_neg,
+        "q0_evaluation_int_cert_markov_gt_w12": int_markov_w12,
+        "q0_evaluation_int_cert_markov_lt_w11": int_markov_w11,
+        "q0_evaluation_int_cert_markov_gt_25_w14": int_markov_25,
+        "q0_evaluation_int_cert_D14_wide_1114": int_d14_wide,
+        "q0_evaluation_int_cert_D15_pos_1109979": int_d15_pos,
+        "q0_evaluation_int_cert_D15_neg_1109980": int_d15_neg,
+        "q0_evaluation_int_cert_D16_neg_1109978": int_d16_neg,
     }
     return {
         "count_passed": sum(1 for v in checks.values() if v),
@@ -790,7 +790,7 @@ def main() -> int:
                 "1" if markov_retired_ok else "0",
                 "1",
                 "0",
-                "Theorem 2: M(11) < M_Markov < M(12) < M(14) and M(14)/M_Markov = 25.84 > 25",
+                "Evaluation at the input q_0 (no Lean) of the thresholds in Theorem 2: M(11) < M_Markov < M(12) < M(14) and M(14)/M_Markov = 25.84 > 25",
             ),
             (
                 "bring_ceiling_d14_d15_pos_d16_neg_and_hankel_concave",
@@ -798,7 +798,7 @@ def main() -> int:
                 "1" if bring_ceiling_ok else "0",
                 "1",
                 "0",
-                "Theorems 1 & 3: D_14 > 0, D_15 > 0 > D_16 and strict negative Hankel discriminants",
+                "Evaluation at the input q_0 of the hypotheses of Theorem 3: D_14 > 0, D_15 > 0 > D_16 and strict negative Hankel discriminants",
             ),
             (
                 "f6_global_1loop_cleared_shift_identities_exact",

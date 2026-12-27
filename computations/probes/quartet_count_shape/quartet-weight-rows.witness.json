@@ -130,5 +130,10 @@
   "L4": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-26T16:24:45.982375+00:00",
+ "scriptFile": "quartet_weight_rows.py",
+ "scriptHash": "bbe680bda488",
+ "commitSha": "49628e34d03a3a0a6e47c1900cdbbe6f3838fb28"
 }

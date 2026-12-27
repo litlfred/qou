@@ -1,5 +1,6 @@
 import QOU.Observations.LeptonWordsCatMap
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.RingInverse
 
 /-!
 # Where `i` enters the mass pipeline: at `q = i` the pre-trace action is the cat-map group
@@ -103,10 +104,6 @@ over a field these are the usual inverse and quotient. -/
 
 variable {F : Type*} [CommRing F]
 
-/-- `Ring.inverse a = b` as soon as `a * b = 1`. -/
-theorem inverse_eq_of_mul_eq_one {a b : F} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Fˣ)
-
 /-- The standard Hecke block generators (eigenvalues `q`, `−q⁻¹`). -/
 noncomputable def T0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 1; 0, -Ring.inverse q]
 noncomputable def T1 (q : F) : Matrix (Fin 2) (Fin 2) F := !![-Ring.inverse q, 0; 1, q]
@@ -132,7 +129,7 @@ theorem T_braid {q : F} (hq : IsUnit q) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 
 /-- **At `q = i`** the normalised block `q⁻¹ T` is the unipotent `A`. -/
 theorem stdBlock_at_i {i : F} (hi : i * i = -1) :
     Ring.inverse i • T0 i = gA i 0 true ∧ Ring.inverse i • T1 i = gA i 1 true := by
-  have hinv : Ring.inverse i = -i := inverse_eq_of_mul_eq_one (by linear_combination -hi)
+  have hinv : Ring.inverse i = -i := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination -hi)
   constructor <;> ext a b <;> fin_cases a <;> fin_cases b <;>
     simp [T0, T1, gA, hinv, hi]
 
@@ -150,7 +147,7 @@ theorem reduced_at_i {i : F} (hi : i * i = -1) :
   have h8 : i ^ 8 = 1 := by rw [show (8 : ℕ) = 4 * 2 from rfl, pow_mul, h4]; norm_num
   have h10 : i ^ 10 = -1 := by rw [show (10 : ℕ) = 8 + 2 from rfl, pow_add, h8, h2]; ring
   have h12 : i ^ 12 = 1 := by rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, h4]; norm_num
-  have hm : Ring.inverse (-1 : F) = -1 := inverse_eq_of_mul_eq_one (by ring)
+  have hm : Ring.inverse (-1 : F) = -1 := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by ring)
   refine ⟨?_, ?_, ?_⟩ <;>
     simp only [Je, Jmu, Jc0, h2, h4, h6, h8, h10, h12, hm, Ring.inverse_one] <;> norm_num
 
@@ -169,9 +166,9 @@ theorem ratio_at_i [Invertible (2 : F)] {i : F} (hi : i * i = -1) :
     Jmu i * Ring.inverse (Je i) = -2 ∧ Jc0 i * Ring.inverse (Jmu i) = -2 := by
   obtain ⟨h1, h2, h3⟩ := reduced_at_i hi
   have h2i : (2 : F) * ⅟2 = 1 := mul_invOf_self _
-  have hE : Ring.inverse (-2 : F) = -⅟2 := inverse_eq_of_mul_eq_one (by linear_combination h2i)
+  have hE : Ring.inverse (-2 : F) = -⅟2 := QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination h2i)
   have hM : Ring.inverse (4 : F) = ⅟2 * ⅟2 :=
-    inverse_eq_of_mul_eq_one (by linear_combination (2 * ⅟2 + 1 : F) * h2i)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination (2 * ⅟2 + 1 : F) * h2i)
   rw [h1, h2, h3, hE, hM]
   constructor
   · linear_combination (-2 : F) * h2i

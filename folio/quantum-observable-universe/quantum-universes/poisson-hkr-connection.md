@@ -1,4 +1,4 @@
-The [internal Poisson object](#def:poisson-object) makes explicit a structure implicit in the deformation theory. Over $\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)$ with $A = \mathcal{O}(H)$, the analogous structure is the Poisson structure of the skew-Poisson integration theorem, stated in the chapter on models of quantum observable universes.
+The [internal Poisson object](#def:poisson-object) makes explicit a structure implicit in the deformation theory.
 
 **From Hochschild to bivectors.** The first-order deformation $\phi_1 \in HH^2(A, A)$ of the Frobenius--Hopf algebra $A$ maps under the Hochschild--Kostant--Rosenberg isomorphism to a bivector field:
 
@@ -15,4 +15,4 @@ The image $\pi := \mathrm{HKR}(\phi_1)$ is a global section of the bivector obje
 
 **Internal vs. external.** The classical approach defines the Poisson bracket by passing through $\tau$ to the vector-space level and invoking HKR. The internal definition avoids this detour. The bivector $\pi \colon \mathbf{1} \to \Pi$ and the contraction live entirely inside $\mathbf{C}$.
 
-**Model: skew-Poisson integration.** When $\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)$ and $A = \mathcal{O}(H)$, the comparison is with the bracket of the skew-Poisson integration theorem: a filtered bracket on the letters of one-dimensional distribution algebras that vanishes on letters of the same factor. Whether it is a specialisation of the internal Poisson object is pending. The integration theorem builds a non-commutative formal group over the field $\mathbb{F}_p$ itself; it does not lift to $\mathbb{Z}_p$.
+**Model: skew-Poisson integration.** When $\mathbf{C} = \mathrm{Mod}(\mathbb{F}_p)$ and $A = \mathcal{O}(H)$, the comparison is with the bracket of the skew-Poisson integration theorem, stated in the chapter on models of quantum observable universes: a filtered bracket on the letters of one-dimensional distribution algebras that vanishes on letters of the same factor. Whether it is a specialisation of the internal Poisson object is open. The integration theorem builds a non-commutative formal group over the field $\mathbb{F}_p$ itself; it does not lift to $\mathbb{Z}_p$.

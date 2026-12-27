@@ -23,7 +23,7 @@ E = lambda a, b, c: (a - 2*b + c)/h**2
 kol = E(mp.mpf("-1.1744517"), mp.mpf("-1.1744744"), mp.mpf("-1.1744599"))*(-1)*(-1)
 M = dict(H="1.00782503", N="14.0030740", C="12.0", O="15.9949146", F="18.99840316", Cl="34.96885268", Br="78.9183376", I="126.904473")
 M = {k: mp.mpf(v) for k, v in M.items()}; mu = lambda a, b: a*b/(a+b)
-amu, Eh, a0 = mp.mpf("1822.888486"), mp.mpf("219474.6313632"), (mp.mpf(_codata_value("Bohr radius")) * 10**10)
+amu, Eh, a0 = mp.mpf("1822.888486"), mp.mpf(_codata_value("hartree-inverse meter relationship")) / 100, (mp.mpf(_codata_value("Bohr radius")) * 10**10)
 S = {"H2": ("h2", mu(M["H"], M["H"]), 1), "HCl": ("hydrogen-chloride", mu(M["H"], M["Cl"]), 1), "N2": ("nitrogen", mu(M["N"], M["N"]), 3),
      "CO": ("carbon-monoxide", mu(M["C"], M["O"]), 3), "O2": ("oxygen", mu(M["O"], M["O"]), 2), "NO": ("nitric-oxide", mu(M["N"], M["O"]), mp.mpf("2.5")),
      "F2": ("fluorine", mu(M["F"], M["F"]), 1), "Cl2": ("chlorine", mu(M["Cl"], M["Cl"]), 1), "Br2": ("bromine", mu(M["Br"], M["Br"]), 1), "I2": ("iodine", mu(M["I"], M["I"]), 1)}

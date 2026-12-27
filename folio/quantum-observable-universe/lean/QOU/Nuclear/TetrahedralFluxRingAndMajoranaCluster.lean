@@ -836,17 +836,6 @@ theorem nineQuark_R34_R67_and_cyclic_overlap_ring {R : Type*} [CommRing R]
     _ = (q ^ 3 * epsNormSqRing qinv) ^ 2 * epsNormSqRing qinv := by rw [hscale]
     _ = (q ^ 3) ^ 2 * epsNormSqRing qinv ^ 3 := by ring
 
-/-- `[Field K]` specialization of `nineQuark_R34_R67_and_cyclic_overlap_ring` (`JimboGl3Singlet`). -/
-theorem nineQuark_R34_R67_overlap_field {K : Type*} [Field K]
-    (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
-    (∑ u₁ : Cl3, ∑ u₂ : Cl3, ∑ u₃ : Cl3,
-        eps9Cl q⁻¹ u₁ u₂ u₃ * R34_R67_nine q q⁻¹ (eps9Cl q⁻¹) u₁ u₂ u₃) =
-      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) ^ 2 * epsNormSqRing q⁻¹ ^ 3 := by
-  have hcl := (nineQuark_R34_R67_and_cyclic_overlap_ring q q⁻¹ (mul_inv_cancel₀ hq)).2.1
-  have hsq : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 hq3
-  apply mul_left_cancel₀ hsq
-  rw [hcl, div_pow, ← mul_assoc, mul_div_cancel₀ _ hsq]
-
 private theorem pull_fourth_interface {α R : Type*} [Fintype α] [CommRing R]
     (E E₄ : R) (j₁ j₂ j₃ : α → α → R) (k₁ : α → R) (k₂ k₃ : α → α → R) (k₄ : α → R) :
     (E * E₄) *
@@ -976,17 +965,6 @@ theorem twelveQuark_R34_R67_R910_overlap_ring {R : Type*} [CommRing R]
       = ((q ^ 2 + 1 + qinv ^ 2) * (q * (1 + qinv ^ 2))) ^ 3 * epsNormSqRing qinv := by ring
     _ = (q ^ 3 * epsNormSqRing qinv) ^ 3 * epsNormSqRing qinv := by rw [hscale]
     _ = (q ^ 3) ^ 3 * epsNormSqRing qinv ^ 4 := by ring
-
-/-- `[Field K]` specialization of `twelveQuark_R34_R67_R910_overlap_ring`. -/
-theorem twelveQuark_R34_R67_R910_overlap_field {K : Type*} [Field K]
-    (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
-    (∑ u₁ : Cl3, ∑ u₂ : Cl3, ∑ u₃ : Cl3, ∑ u₄ : Cl3,
-        eps12Cl q⁻¹ u₁ u₂ u₃ u₄ * R34_R67_R910_twelve q q⁻¹ (eps12Cl q⁻¹) u₁ u₂ u₃ u₄) =
-      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) ^ 3 * epsNormSqRing q⁻¹ ^ 4 := by
-  have hcl := (twelveQuark_R34_R67_R910_overlap_ring q q⁻¹ (mul_inv_cancel₀ hq)).2
-  have hcb : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 3 ≠ 0 := pow_ne_zero 3 hq3
-  apply mul_left_cancel₀ hcb
-  rw [hcl, div_pow, ← mul_assoc, mul_div_cancel₀ _ hcb]
 
 /-! ### §3b. Closed `9q` Triangular Plaquette (`Ř_{3,4} Ř_{6,7} Ř_{9,1}`) & Closed `12q` Tetrahedral Ring (`Ř_{3,4} Ř_{6,7} Ř_{9,10} Ř_{12,1}`) -/
 
@@ -1702,9 +1680,12 @@ theorem kASimplexBinding_deuteron_invariance_and_light_nuclei {R : Type*} [CommR
   · rw [hc4e, hc4t, hc4q]; push_cast; ring
 
 /-- Second-order Bloch–Horowitz simplex binding `C(A,2) (v₂²/(2 Δ₈)) + C(A,3) (v₃²/(3 Δ₈)) + c₄(A) (v₄²/(4 Δ₈))`
-with `k · Δ₈` adiabatic gap for simultaneous `k`-cluster `8_c^{⊗ k}` colour excitation. -/
-def kABlochHorowitzBinding {K : Type*} [Field K] (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) : K :=
-  kASimplexBinding A (v₂ ^ 2 / (2 * Δ₈)) (v₃ ^ 2 / (3 * Δ₈)) (v₄ ^ 2 / (4 * Δ₈))
+with `k · Δ₈` adiabatic gap for simultaneous `k`-cluster `8_c^{⊗ k}` colour excitation.
+Over a commutative ring the divisions are `Ring.inverse`; over a field this is the displayed
+quotient form (`kABlochHorowitzBinding_eq_div`). -/
+noncomputable def kABlochHorowitzBinding {K : Type*} [CommRing K] (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) : K :=
+  kASimplexBinding A (v₂ ^ 2 * Ring.inverse (2 * Δ₈)) (v₃ ^ 2 * Ring.inverse (3 * Δ₈))
+    (v₄ ^ 2 * Ring.inverse (4 * Δ₈))
 
 /-- Ring form of `kABlochHorowitzBinding`, with `Ring.inverse` in place of division. At a field it
 is `kABlochHorowitzBinding` (`kABlochHorowitzBinding_eq_R`). -/
@@ -1813,8 +1794,35 @@ section FieldForms
 variable {K : Type*} [Field K]
 
 theorem kABlochHorowitzBinding_eq_R (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) :
-    kABlochHorowitzBinding A Δ₈ v₂ v₃ v₄ = kABlochHorowitzBindingR A Δ₈ v₂ v₃ v₄ := by
-  simp only [kABlochHorowitzBinding, kABlochHorowitzBindingR, Ring.inverse_eq_inv, div_eq_mul_inv]
+    kABlochHorowitzBinding A Δ₈ v₂ v₃ v₄ = kABlochHorowitzBindingR A Δ₈ v₂ v₃ v₄ :=
+  rfl
+
+theorem kABlochHorowitzBinding_eq_div (A : ℕ) (Δ₈ v₂ v₃ v₄ : K) :
+    kABlochHorowitzBinding A Δ₈ v₂ v₃ v₄ =
+      kASimplexBinding A (v₂ ^ 2 / (2 * Δ₈)) (v₃ ^ 2 / (3 * Δ₈)) (v₄ ^ 2 / (4 * Δ₈)) := by
+  simp only [kABlochHorowitzBinding, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+/-- `[Field K]` specialization of `nineQuark_R34_R67_and_cyclic_overlap_ring` (`JimboGl3Singlet`). -/
+theorem nineQuark_R34_R67_overlap_field (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+    (∑ u₁ : Cl3, ∑ u₂ : Cl3, ∑ u₃ : Cl3,
+        eps9Cl q⁻¹ u₁ u₂ u₃ * R34_R67_nine q q⁻¹ (eps9Cl q⁻¹) u₁ u₂ u₃) =
+      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) ^ 2 * epsNormSqRing q⁻¹ ^ 3 := by
+  have hcl := (nineQuark_R34_R67_and_cyclic_overlap_ring q q⁻¹ (mul_inv_cancel₀ hq)).2.1
+  have hsq : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 ≠ 0 := pow_ne_zero 2 hq3
+  apply mul_left_cancel₀ hsq
+  rw [hcl, div_pow, ← mul_assoc, mul_div_cancel₀ _ hsq]
+
+/-- `[Field K]` specialization of `twelveQuark_R34_R67_R910_overlap_ring`. -/
+theorem twelveQuark_R34_R67_R910_overlap_field
+    (q : K) (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
+    (∑ u₁ : Cl3, ∑ u₂ : Cl3, ∑ u₃ : Cl3, ∑ u₄ : Cl3,
+        eps12Cl q⁻¹ u₁ u₂ u₃ u₄ * R34_R67_R910_twelve q q⁻¹ (eps12Cl q⁻¹) u₁ u₂ u₃ u₄) =
+      (q ^ 3 / (q ^ 2 + 1 + q⁻¹ ^ 2)) ^ 3 * epsNormSqRing q⁻¹ ^ 4 := by
+  have hcl := (twelveQuark_R34_R67_R910_overlap_ring q q⁻¹ (mul_inv_cancel₀ hq)).2
+  have hcb : (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 3 ≠ 0 := pow_ne_zero 3 hq3
+  apply mul_left_cancel₀ hcb
+  rw [hcl, div_pow, ← mul_assoc, mul_div_cancel₀ _ hcb]
+
 
 /-- **Connected Colour-Octet Cumulant Ratios (`N_c² - 1 = 8`) over `[Field K]`:**
 Subtracting the disconnected singlet tree background `(q³ / [3]_q)^k` from the normalized closed

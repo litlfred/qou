@@ -1,51 +1,51 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T13:36:30.223996+00:00",
-  "commitSha": "f45cfba76f67da562d174ed665eeeb3976c6891f",
+  "computedAt": "2026-12-26T11:31:56.316341+00:00",
+  "commitSha": "5390ce19fb8cf762bff47373b3df86b92fc43c9e",
   "assertions": [
     {
-      "name": "net_equals_channel_sum",
-      "computed": "0.0",
-      "expected": "0",
+      "name": "irreps_satisfy_hecke_and_braid_relations",
+      "computed": "True",
+      "expected": "True",
       "passed": true,
-      "tolerance": "1e-50"
+      "tolerance": "exact"
     },
     {
-      "name": "partition_total_equals_net",
-      "computed": "0.0",
+      "name": "character_sum_equals_closed_form_trace",
+      "computed": "0",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-50"
+      "tolerance": "exact"
+    },
+    {
+      "name": "chi_3_equals_augmentation_value",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "exact"
+    },
+    {
+      "name": "chi_111_equals_sign_character_value",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "exact"
     },
     {
       "name": "markov_weights_normalised",
-      "computed": "0.0",
+      "computed": "0",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-50"
-    },
-    {
-      "name": "markov_trace_of_generator_is_zD",
-      "computed": "0.0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "1e-50"
-    },
-    {
-      "name": "chi_21_of_Delta_vanishes",
-      "computed": "0.0",
-      "expected": "0",
-      "passed": true,
-      "tolerance": "1e-50"
+      "tolerance": "exact"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 198,
   "computation": "low-isotope-np-channel-table",
   "scriptFile": "low_isotope_np_channel_table.py",
-  "scriptHash": "f3facf0b0b79",
-  "scriptCommitSha": "2491acfb5ca9aacce67623cf08844d4e06704748",
+  "scriptHash": "fedf9c895358",
+  "scriptCommitSha": "d25e9bccfeb5b1982b370400df5c68a4e33366bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,10 +58,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -69,7 +66,7 @@
     ],
     "reproduce": "python3 -u computations/low_isotope_np_channel_table.py"
   },
-  "description": "n-p normal-form difference Delta split two ways (basis channels and H_3 characters), the Markov trace at z = q0^3/(q0^2+1), and the energies at the order-zero scale E0 = m_e/(q0(q0-1)); Form A (z = 1) column alongside. Witnesses tbl:recomputed-low-isotope-mass-table-table3-data (bean qou-rmn7).",
+  "description": "n-p difference of the full-twist fifteen-crossing nucleon words of prop:qbeta-counit-closed-form, split over the H_3 characters, with the Markov trace at z = q0^3/(q0^2+1) and energies at the order-zero scale E0 = m_e/(q0(q0-1)). Witnesses tbl:recomputed-low-isotope-mass-table-table3-data (beans qou-rmn7, qou-t0fc).",
   "contentBlock": "tbl:recomputed-low-isotope-mass-table-table3-data",
   "parameters": {
     "q0": "1.109978582751380807591669095610768879874",
@@ -79,73 +76,36 @@
     "E0_order_zero_MeV": "4.18598136329447589694506215876"
   },
   "data": {
-    "rows": [
-      {
-        "channel": "gamma",
-        "ell": 0,
-        "Delta_i": "0.0218531042662609947010096678387",
-        "markov_trace_zD": "0.0218531042662609947010096678387",
-        "trM_times_E0_MeV": "0.0914766871886995259921093977335",
-        "formA_Delta_times_E0_MeV": "0.0914766871886995259921093977335"
-      },
-      {
-        "channel": "sigma_0",
-        "ell": 1,
-        "Delta_i": "-0.104530149397819657715423106565",
-        "markov_trace_zD": "-0.0640443720571768927965758274996",
-        "trM_times_E0_MeV": "-0.268088547855239967546535805379",
-        "formA_Delta_times_E0_MeV": "-0.437561257281660369533524574537"
-      },
-      {
-        "channel": "sigma_1",
-        "ell": 1,
-        "Delta_i": "-0.104530149397819657715423106565",
-        "markov_trace_zD": "-0.0640443720571768927965758274996",
-        "trM_times_E0_MeV": "-0.268088547855239967546535805379",
-        "formA_Delta_times_E0_MeV": "-0.437561257281660369533524574537"
-      },
-      {
-        "channel": "L_+, L_-, e^-",
-        "ell": ">=2",
-        "Delta_i": "0",
-        "markov_trace_zD": "0",
-        "trM_times_E0_MeV": "0",
-        "formA_Delta_times_E0_MeV": "0"
-      }
-    ],
-    "net": {
-      "markov_trace_zD": "-0.106235639848092790892141987161",
-      "trM_times_E0_MeV": "-0.444700408521780409100962213025",
-      "abs_trM_times_E0_MeV": "0.444700408521780409100962213025",
-      "formA_Delta": "-0.187207194529378320729836545291",
-      "formA_abs_times_E0_MeV": "0.783645827374621213074939751341"
-    },
     "partition_rows": [
       {
         "lambda": "(3)",
         "y_lambda_zD": "0.50540422650393080318755870324",
-        "chi_lambda_Delta": "-0.210199349900502936568794845697",
-        "y_chi": "-0.106235639848092790892141987161",
-        "y_chi_times_E0_MeV": "-0.444700408521780409100962213025"
+        "chi_lambda_Delta_closed_form": "-q**3*(q - 1)*(q + 1)*(q**2 + 1)**2/4",
+        "chi_lambda_Delta": "-0.395256267067849216456046917597",
+        "y_chi": "-0.199764187928257430856092319439",
+        "y_chi_times_E0_MeV": "-0.836209167721340925047539149534"
       },
       {
         "lambda": "(2,1)",
         "y_lambda_zD": "0.24729788674803459840622064838",
-        "chi_lambda_Delta": "0.0",
-        "y_chi": "0.0",
-        "y_chi_times_E0_MeV": "0.0"
+        "chi_lambda_Delta_closed_form": "(q - 1)*(q + 1)*(q**12 - 2*q**10 + 2*q**8 - 3*q**6 + 2*q**4 - 2*q**2 + 1)/(2*q**7)",
+        "chi_lambda_Delta": "-0.0900168651316554375079485838117",
+        "y_chi": "-0.022260980518741230934665594563",
+        "y_chi_times_E0_MeV": "-0.0931840495801121871173221285548"
       },
       {
         "lambda": "(1,1,1)",
-        "y_lambda_zD": "0.0",
-        "chi_lambda_Delta": "0.210199349900502936568794845697",
+        "y_lambda_zD": "0",
+        "chi_lambda_Delta_closed_form": "-(q - 1)*(q + 1)*(q**2 + 1)**2/(4*q**9)",
+        "chi_lambda_Delta": "-0.113006539428752237687699569304",
         "y_chi": "0.0",
         "y_chi_times_E0_MeV": "0.0"
       }
     ],
     "partition_total": {
-      "y_chi": "-0.106235639848092790892141987161",
-      "times_E0_MeV": "-0.444700408521780409100962213025"
+      "y_chi": "-0.222025168446998661790757914002",
+      "times_E0_MeV": "-0.929393217301453112164861278088",
+      "abs_times_E0_MeV": "0.929393217301453112164861278088"
     }
   },
   "q0Anchor": "proton",

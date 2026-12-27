@@ -102,8 +102,9 @@ theorem IsQuartic.cycle (h : IsQuartic k t x y) : IsQuartic k t (y / x) (1 / x) 
   · have := inv_mem h1
     rwa [show (1 / x)⁻¹ = x by rw [one_div, inv_inv]] at this
   · have := div_mem h2 h1
-    rwa [show y / x / (1 / x) = y by field_simp] at this
-  · field_simp; linear_combination h.rel
+    rwa [show y / x / (1 / x) = y by rw [div_div_div_cancel_right₀ hx, div_one]] at this
+  · simp only [div_eq_mul_inv, one_mul]
+    linear_combination (x)⁻¹ ^ 4 * h.rel - (((x * (x)⁻¹) + 1) * ((x * (x)⁻¹) ^ 2 + 1) + algebraMap k E t * ((y) ^ 2 + (1) ^ 2) * (x)⁻¹ ^ 2 * ((x * (x)⁻¹) + 1)) * mul_inv_cancel₀ hx
 
 /-- The coordinates can be permuted. -/
 theorem IsQuartic.perm (h : IsQuartic k t x y) {i j l : Fin 3} (hij : i ≠ j) (hjl : j ≠ l)
@@ -290,7 +291,9 @@ theorem value_div {f g : E} {a b : k} (hb : b ≠ 0) (hf : Near ν 1 (f - algebr
     (Near.mul_left hν.1 (Near.const hν.1 hν.2.2 a) hg)
   rwa [show g * algebraMap k E b * (f / g - algebraMap k E (a / b)) =
     algebraMap k E b * (f - algebraMap k E a) - algebraMap k E a * (g - algebraMap k E b) by
-      rw [map_div₀]; field_simp; ring]
+      rw [map_div₀]; simp only [div_eq_mul_inv]
+      linear_combination (algebraMap k E b * f) * mul_inv_cancel₀ hg0
+        - (g * algebraMap k E a) * mul_inv_cancel₀ hb']
 
 omit hg h in
 theorem value_sign {f : E} {a : k} (e : ℤˣ) (hf : Near ν 1 (f - algebraMap k E a)) :

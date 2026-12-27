@@ -91,15 +91,32 @@ theorem IsBring.exists_model {z : Fin 5 → F} (h : IsBring K z) {ζ : K}
   have hx0 : b ^ 3 / (d * a ^ 2) ≠ 0 := div_ne_zero (pow_ne_zero _ hb) (mul_ne_zero hd (pow_ne_zero _ ha))
   set t := a / b with ht
   set x := b ^ 3 / (d * a ^ 2) with hx
-  have hw : x * t ^ 2 = b / d := by rw [hx, ht]; field_simp
+  have ea := mul_inv_cancel₀ ha
+  have eb := mul_inv_cancel₀ hb
+  have ed := mul_inv_cancel₀ hd
+  have hw : x * t ^ 2 = b / d := by
+    rw [hx, ht]; simp only [div_eq_mul_inv, mul_inv, mul_pow, ← inv_pow]
+    linear_combination b * d⁻¹ * (a * a⁻¹ + 1) * (b * b⁻¹) ^ 2 * ea + b * d⁻¹ * (b * b⁻¹ + 1) * eb
   have hcd : c = -(t * d) := by
-    rw [ht]; field_simp; linear_combination hq
+    rw [ht, div_eq_mul_inv]
+    · linear_combination (b⁻¹) * hq + (-c) * eb
   have hlin : ∀ i, 5 * z i = d * bringLin s x t i := fun i => by
-    rw [hinv i, bringLin, hw, hcd, ht]; field_simp; ring
+    rw [hinv i, bringLin, hw, hcd, ht]; simp only [div_eq_mul_inv]
+    · linear_combination (-s^(3*(i:ℕ))*(s^(i:ℕ)*a - d*b*d⁻¹ + b)) * eb + (-s^(3*(i:ℕ))*b*b⁻¹*(s^(i:ℕ)*a + b)) * ed
   have hratio : ∀ i j, z i / z j = bringLin s x t i / bringLin s x t j := fun i j => by
     rw [← mul_div_mul_left _ _ h5F, hlin, hlin, mul_div_mul_left _ _ hd]
   have hrel : t ^ 5 * (x ^ 2 * (x - 1)) = -(x + 1) := by
-    rw [hx, ht]; field_simp; linear_combination key
+    rw [hx, ht]; simp only [div_eq_mul_inv, mul_inv, mul_pow, ← inv_pow]
+    · linear_combination (-a^4*b^5*a⁻¹^6*b⁻¹^5*d⁻¹^3*(a^2*b - a*d^2 + d*b*c)) * hq
+        + (a^4*b^7*a⁻¹^6*b⁻¹^5*d⁻¹^3) * hc + (-(a*a⁻¹
+        + 1)*(a^9*d*b^6*a⁻¹^8*b⁻¹^5*d⁻¹^3 - a^9*b^6*a⁻¹^8*b⁻¹^5*d⁻¹^2
+        + a^7*d*b^6*a⁻¹^6*b⁻¹^5*d⁻¹^3 - a^7*b^6*a⁻¹^6*b⁻¹^5*d⁻¹^2 - a^5*b^6*a⁻¹^4*b⁻¹^5*d⁻¹^2
+        - a^4*d^2*b^8*a⁻¹^6*b⁻¹^5*d⁻¹^3 + a^4*b^3*a⁻¹^6*d⁻¹ + a^4*a⁻¹^4 + a^2*b^3*a⁻¹^4*d⁻¹
+        + a^2*a⁻¹^2 + b^3*a⁻¹^2*d⁻¹ + 1)) * ea
+        + (-a^6*a⁻¹^6*(a^5*d*b^6*a⁻¹^4*b⁻¹^5*d⁻¹^3 - a^5*b^6*a⁻¹^4*b⁻¹^5*d⁻¹^2 + b^3*a⁻¹^2*d⁻¹
+        + 1)*(b^4*b⁻¹^4 + b^3*b⁻¹^3 + b^2*b⁻¹^2 + b*b⁻¹ + 1)) * eb
+        + (a^6*b^5*a⁻¹^6*b⁻¹^5*(a^5*b^6*a⁻¹^4*b⁻¹^5*d⁻¹^2 - d^2*d⁻¹^2 - d*b^3*a⁻¹^2*d⁻¹^2 - d*d⁻¹
+        - b^3*a⁻¹^2*d⁻¹ - 1)) * ed
   have hgen : IntermediateField.adjoin K {x, t} = ⊤ := by
     rw [eq_top_iff, ← h.gen, IntermediateField.adjoin_le_iff]
     rintro _ ⟨⟨i, j⟩, rfl⟩

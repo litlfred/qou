@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import QOU.FluidDynamics.physical_layer_leray
+import MathlibExt.QNsOrderedAlgebra
 
 /-!
 # `QOU.FluidDynamics.q_ns_part_a_paths` — three parallel attacks on Part A
@@ -67,7 +68,7 @@ The remaining 1 archimedean statement(s) of this file are one per module in the 
 
 namespace QOU.FluidDynamics.PartAPaths
 
-open QOU.FluidDynamics.PhysicalLayerLeray
+open QOU.FluidDynamics.PhysicalLayerLeray MathlibExt.QNsOrderedAlgebra
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
@@ -107,27 +108,7 @@ theorem substrate_envelope (E Ωs : ℕ → K) (δ q c d L : K) (Nbad H : ℕ)
   have := key n
   simpa [mul_comm] using this
 
-/-- **V2, the data class is `q`-stable.** For a substrate-fixed datum
-    (`Ωs₀` independent of `q`) the initial hypothesis `h0` of
-    `substrate_envelope` holds for every `q` with `(q−1)²·Ωs₀ ≤ L`; in
-    particular it holds on `1 < q ≤ 1 + √(L/Ωs₀)`. Stated without square
-    roots: if `(q₀−1)²·Ωs₀ ≤ L` then the same holds for every
-    `1 ≤ q ≤ q₀`. -/
-theorem initial_level_stable {Ωs₀ L q q₀ : K} (hΩ : 0 ≤ Ωs₀) (hq : 1 ≤ q)
-    (hqq₀ : q ≤ q₀) (h : (q₀ - 1) ^ 2 * Ωs₀ ≤ L) :
-    (q - 1) ^ 2 * Ωs₀ ≤ L := by
-  have h1 : 0 ≤ q - 1 := sub_nonneg.mpr hq
-  have h2 : (q - 1) ^ 2 ≤ (q₀ - 1) ^ 2 := by
-    apply pow_le_pow_left₀ h1; linarith
-  exact le_trans (mul_le_mul_of_nonneg_right h2 hΩ) h
-
 /-! ## V3 — the Hecke-step energy threshold diverges as `q → 1⁺` -/
-
-/-- `h = q − q⁻¹ = (q² − 1)/q` is positive for `q > 1`. -/
-theorem hecke_h_pos {q : K} (hq : 1 < q) : 0 < q - q⁻¹ := by
-  have h0 : 0 < q := lt_trans one_pos hq
-  have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  linarith
 
 /-- **V3, sign rule.** For `h > 0` and `c ≠ 0`, the single-step change
     `|c|·(h(ℓ−1) − 2)` of `thm:groebner-shirshov-energy` item 3 is positive
@@ -151,7 +132,7 @@ theorem hecke_threshold_ge {q : K} (hq : 1 < q) :
     1 + 1 / (q - 1) ≤ 1 + 2 / (q - q⁻¹) := by
   have h0 : 0 < q := lt_trans one_pos hq
   have hq1 : 0 < q - 1 := sub_pos.mpr hq
-  have hh : 0 < q - q⁻¹ := hecke_h_pos hq
+  have hh : 0 < q - q⁻¹ := sub_inv_pos (mul_inv_cancel₀ h0.ne') hq
   have hrw : q - q⁻¹ = (q - 1) * (q + 1) / q := by
     field_simp; ring
   rw [add_le_add_iff_left, hrw, div_div_eq_mul_div,
@@ -182,26 +163,9 @@ theorem hecke_threshold_tendsto :
   filter_upwards [self_mem_nhdsWithin] with q hq
   exact hecke_threshold_ge (show (1 : ℝ) < q from hq)
 
-/-! ## V4 — exclusions and the helicity floor -/
+/-! ## V4 — the helicity floor
 
-/-- **V4, helicity gives a floor, not a ceiling.** On a finite set of
-    modes with energies `a_k²`, wavenumbers `w_k` (e.g. `[k]_q`) and
-    helical signs `s_k ∈ {±1}`, the helicity `H = Σ s_k w_k a_k²`, energy
-    `E = Σ a_k²` and enstrophy `Ω = Σ w_k² a_k²` satisfy `H² ≤ E·Ω`.
-    Hence `Ω ≥ H²/E`: helicity bounds the enstrophy from **below**. -/
-theorem helicity_enstrophy_floor {ι : Type*} (S : Finset ι) (a w s : ι → K)
-    (hs : ∀ i ∈ S, s i ^ 2 = 1) :
-    (∑ i ∈ S, s i * w i * a i ^ 2) ^ 2
-      ≤ (∑ i ∈ S, a i ^ 2) * (∑ i ∈ S, w i ^ 2 * a i ^ 2) := by
-  have hcs := Finset.sum_mul_sq_le_sq_mul_sq S a (fun i => s i * w i * a i)
-  have h1 : ∑ i ∈ S, a i * (s i * w i * a i) = ∑ i ∈ S, s i * w i * a i ^ 2 :=
-    Finset.sum_congr rfl (fun i _ => by ring)
-  have h2 : ∑ i ∈ S, (s i * w i * a i) ^ 2 = ∑ i ∈ S, w i ^ 2 * a i ^ 2 :=
-    Finset.sum_congr rfl (fun i hi => by
-      have := hs i hi
-      calc (s i * w i * a i) ^ 2 = s i ^ 2 * (w i ^ 2 * a i ^ 2) := by ring
-        _ = w i ^ 2 * a i ^ 2 := by rw [this, one_mul])
-  rw [h1, h2] at hcs
-  exact hcs
+`MathlibExt.QNsOrderedAlgebra.helicity_enstrophy_floor` (over any ordered commutative ring):
+`H² ≤ E·Ω`, so helicity bounds the enstrophy from below. -/
 
 end QOU.FluidDynamics.PartAPaths

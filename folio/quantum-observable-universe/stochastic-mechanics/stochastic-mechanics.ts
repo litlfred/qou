@@ -26,29 +26,24 @@ export default chapter({
       ],
     }),
     section({
-      title: "Leibniz bar decomposition of $c_5$",
+      title: "A bar-invariant combination of the Hoefsmit coupling",
       label: "sec:bar-leibniz-c5-bratteli-walks",
       renamedFrom: ["sec:markov-axioms-braid-link"],
       blocks: [
         "c5-leibniz-decomposition-intro",
         "c5-involution-leibniz-decomposition",
         "c5-involution-leibniz-decomposition-proof",
-        "c5-involution-leibniz-decomposition-comparison",
-        "c5-involution-leibniz-decomposition-interpretation",
         "bar-involution-table3-data",
       ],
     }),
     section({
-      title: "The Markov closure map and $c_k$ extraction",
+      title: "The Markov closure of $\\sigma_1^2$",
       label: "sec:markov-axioms-braid-link-markov-closure-map",
       blocks: [
         "markov-closure-ck-extraction-intro",
         "F3-eps6-leading-eq-neg-2b-cubed",
         "markov-closure-map-axiomatic",
         "braid-group-n-strand-table2-data",
-        "q-beta-gamma-gamma-canonical-derivation",
-        "ck-extraction-from-algebraic-rules-table2-data",
-        "ck-extraction-from-algebraic-rules-table1-data",
       ],
     }),
     section({

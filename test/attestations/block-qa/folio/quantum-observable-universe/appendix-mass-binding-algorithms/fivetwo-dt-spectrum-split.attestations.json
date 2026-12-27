@@ -251,6 +251,21 @@
         "reviewed_at": "2026-12-22T23:10:12.006Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "18522c19b643",
+          "ts": "997fb6fd91c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r8-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:21:52.989437Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Statement (.md) = Lean QOU/Nuclear/FiveTwoDTSpectrumSplit.lean:270 fiveTwo_dt_spectrum_split: for every symmetric g (hsym), g(dt+,dt-)=g(swap), barOddPair dtPair52 /= 0, and no decoder h recovers the ordered pair; dt+=Splus0 0 1=4, dt-=Sminus0 0 2=3 (decide). Proof steps 1-5 match symmetric_scalar_blind_to_chirality, no_symmetric_scalar_recovers, barGrading_faithful, readings_all_distinct. No hidden hypothesis; GGM matrices cited as input. Core-only file compiles (lean exit 0), no sorry."
       }
     ]
   }

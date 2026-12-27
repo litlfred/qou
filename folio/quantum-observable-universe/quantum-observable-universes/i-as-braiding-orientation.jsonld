@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/sec-linearisation-convention",
     "papers/quantum-observable-universe/blocks/rem-laplace-fourier-wick-rotation",
-    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering"
+    "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
+    "papers/quantum-observable-universe/blocks/prop-categorical-wick-rotation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braiding-induced-ordering",
   "tags": [

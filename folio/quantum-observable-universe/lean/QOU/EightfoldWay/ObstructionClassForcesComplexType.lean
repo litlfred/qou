@@ -63,11 +63,9 @@ acts on the Ptolemy variety exactly as `u ↦ u²`, the nontrivial automorphism 
 independently by snappy, whose enumeration quotients `H²` by the units of `ℤ/N` —
 at `N = 3` the units are `{1,2}` and `2 = -1`, which is why 27 classes present as 14.
 
-**NOT YET FORMALISED.**  The class is still carried as hypotheses here because turning
-the two derivations into Lean needs an explicit cocycle model over Mathlib's group theory,
-and the container that derived them could not restore a Mathlib cache to check it.  So
-this is a statement about what is now PROVED ON PAPER, not about what Lean has verified —
-the declarations below are unchanged and still assume the class.
+**Formalised elsewhere.** `ObstructionH2` proves both hypotheses for classes of cocycles, and
+`SelfDualProjectiveLift` proves the conclusion for representations with no class carried as
+data: a self-dual projective representation lifts. The declarations below keep the abstract form.
 
 Empirically consistent: for `4₁` at `n = 3`, obstruction class 0 has 6 solutions of which
 4 are self-dual, while the non-trivial class has 2 solutions and **none** are self-dual.

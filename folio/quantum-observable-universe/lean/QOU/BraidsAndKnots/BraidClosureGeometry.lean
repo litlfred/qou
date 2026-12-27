@@ -189,4 +189,41 @@ theorem three_strand_period (W : List (Letter 3)) :
     have := Nat.le_of_dvd (by norm_num) hd
     interval_cases k <;> simp_all
 
+/-- Components plus total cycle length equal strands plus number of nontrivial cycles. -/
+theorem numComponents_add_support {n : ℕ} (W : List (Letter n)) :
+    numComponents W + (strandPerm W).cycleType.sum = n + (strandPerm W).cycleType.card := by
+  have hs := sum_cycleType (strandPerm W)
+  have hle : (strandPerm W).support.card ≤ n := by
+    simpa using Finset.card_le_univ (strandPerm W).support
+  simp only [numComponents, componentLengths, parts_partition, Multiset.card_add,
+    Multiset.card_replicate, Fintype.card_fin]
+  omega
+
+/-- **The Seifert count always gives an integer genus.** For every braid word, `L − n − C` is
+even, so `2g = L − n − C + 2` has an integer solution `g`. -/
+theorem seifert_count_even {n : ℕ} (W : List (Letter n)) :
+    Even ((W.length : ℤ) - n - numComponents W) := by
+  have h1 := sign_strandPerm W
+  rw [sign_of_cycleType] at h1
+  have h2 := numComponents_add_support W
+  have key : Even (W.length + (strandPerm W).cycleType.sum + (strandPerm W).cycleType.card) := by
+    rcases Nat.even_or_odd W.length with he | ho <;>
+    rcases Nat.even_or_odd ((strandPerm W).cycleType.sum + (strandPerm W).cycleType.card) with he' | ho'
+    · simpa [add_assoc] using he.add he'
+    · rw [he.neg_one_pow, ho'.neg_one_pow] at h1; exact absurd h1 (by decide)
+    · rw [ho.neg_one_pow, he'.neg_one_pow] at h1; exact absurd h1 (by decide)
+    · simpa [add_assoc] using ho.add_odd ho'
+  obtain ⟨k, hk⟩ := key
+  refine ⟨(k : ℤ) - n - (strandPerm W).cycleType.card, ?_⟩
+  have : (numComponents W : ℤ) + (strandPerm W).cycleType.sum = n + (strandPerm W).cycleType.card := by
+    exact_mod_cast h2
+  have hk' : (W.length : ℤ) + (strandPerm W).cycleType.sum + (strandPerm W).cycleType.card = k + k := by
+    exact_mod_cast hk
+  linarith
+
+theorem seifert_genus_exists {n : ℕ} (W : List (Letter n)) :
+    ∃ g : ℤ, 2 * g = W.length - n - numComponents W + 2 := by
+  obtain ⟨k, hk⟩ := seifert_count_even W
+  exact ⟨k + 1, by linarith⟩
+
 end QOU.BraidsAndKnots.BraidClosure

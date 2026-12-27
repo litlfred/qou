@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 /-!
 # DeTurck–Gluck, Theorem 7: upper bounds for the Biot–Savart operator and helicity
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space* (report version), §13, Thm 7, p. 33
 --   (`sections/sec-012-13-upper-bounds-for-helicity-in-r3-s3-and-h3.md` l. 12–78).
 -- Ref: [cantarella-deturck-gluck2000] J. Cantarella, D. DeTurck, H. Gluck, *Upper bounds for

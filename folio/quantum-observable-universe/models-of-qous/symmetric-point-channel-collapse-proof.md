@@ -1,5 +1,5 @@
 At the symmetric point the two Hecke channels $\sigma$ and
-$\sigma^{-1}$ become indistinguishable — their eigenvalues merge — so
+$\sigma^{-1}$ become indistinguishable, because their eigenvalues merge, so
 their symmetric average carries no more information than a single
 generator.
 
@@ -14,4 +14,4 @@ same $2$-torsion locus on which the
 degeneration recorded in this section: whatever physical data is
 carried by the *choice* among $\sigma$, $\sigma^{-1}$, and their
 average is invisible at the symmetric point and is restored only at
-positive order in $h = q - 1$. $\square$
+positive order in $q - 1$. $\square$

@@ -35,6 +35,11 @@ with `n = N − 1`, `v = u²`, `q = u⁴` and `T_j = (−1)^{n−j} u^{2j(j+1) �
 
 No `ℝ`, no `ℂ`, no order, no analysis. Generic base ring (§7c).
 
+5. In `ℤ[T;T⁻¹]` the common factor `v − v⁻¹` cancels, so the identity also holds with the
+   balanced quantum integers `[k]_v = ∑_{i<k} v^{k-1-2i}` (`rjNumer_eq`). Hence the Rosso–Jones
+   quotient equals Habiro's sum in every commutative ring where `[N]_v` is a unit
+   (`rossoJones_eq_habiroSum`).
+
 ## What this does and does not say
 
 At a Kashaev point the factor `v^N − v^{-N}` vanishes, so the cleared identity
@@ -228,6 +233,100 @@ theorem cleared {A : Type*} [CommRing A] (u : Aˣ) {N : ℕ} (hN : 1 ≤ N) :
   rw [← hU, ← numer_map, ← rhs_map, cleared_universal hN]
 
 end Universal
+
+section QuantumInteger
+
+variable {A B : Type*} [CommRing A] [CommRing B]
+
+/-- The balanced quantum integer `[k]_v = ∑_{i<k} v^{k-1-2i}`, without division. -/
+def qIntU (v : Aˣ) (k : ℕ) : A := ∑ i ∈ range k, ((v ^ ((k : ℤ) - 1 - 2 * i) : Aˣ) : A)
+
+/-- `(v − v⁻¹)[k]_v = v^k − v^{-k}`. -/
+theorem bal_one_mul_qIntU (v : Aˣ) (k : ℕ) : bal v 1 * qIntU v k = bal v k := by
+  have h : ∀ i ∈ range k, bal v 1 * ((v ^ ((k : ℤ) - 1 - 2 * i) : Aˣ) : A) =
+      ((v ^ ((k : ℤ) - 2 * i) : Aˣ) : A) - ((v ^ ((k : ℤ) - 2 * ((i + 1 : ℕ) : ℤ)) : Aˣ) : A) := by
+    intro i _
+    simp only [bal, pow_one, sub_mul, ← Units.val_mul]
+    rw [← zpow_one_add, ← zpow_neg_one, ← zpow_add]
+    have e1 : 1 + ((k : ℤ) - 1 - 2 * i) = (k : ℤ) - 2 * i := by ring
+    have e2 : -1 + ((k : ℤ) - 1 - 2 * i) = (k : ℤ) - 2 * ((i + 1 : ℕ) : ℤ) := by push_cast; ring
+    rw [e1, e2]
+  rw [qIntU, mul_sum, sum_congr rfl h,
+    sum_range_sub' (fun i : ℕ => ((v ^ ((k : ℤ) - 2 * (i : ℤ)) : Aˣ) : A))]
+  simp only [bal, Nat.cast_zero, mul_zero, sub_zero, zpow_natCast]
+  rw [show (k : ℤ) - 2 * (k : ℤ) = -(k : ℤ) by ring, zpow_neg, zpow_natCast]
+
+theorem qIntU_map (f : A →+* B) (v : Aˣ) (k : ℕ) :
+    f (qIntU v k) = qIntU (Units.map (f : A →* B) v) k := by
+  simp only [qIntU, map_sum, map_unit_zpow]
+
+/-- The numerator `w^{-3n(n+2)} ∑_{j ≤ n} T_j³ [2j+1]_v` of the Rosso–Jones sum. -/
+def rjNumer (u : Aˣ) (N : ℕ) : A :=
+  ((u ^ (-(3 : ℤ) * (((N - 1) * (N - 1 + 2) : ℕ) : ℤ)) : Aˣ) : A) *
+    ∑ j ∈ range (N - 1 + 1),
+      ((-1 : A) ^ (N - 1 - j) *
+          ((u ^ (((2 * j * (j + 1) : ℕ) : ℤ) - (((N - 1) * (N - 1 + 2) : ℕ) : ℤ)) : Aˣ) : A)) ^ 3 *
+        qIntU (u ^ 2) (2 * j + 1)
+
+/-- Habiro's cyclotomic polynomial of the trefoil at the unit `u`. -/
+def habiroSum (u : Aˣ) (N : ℕ) : A :=
+  coloredJonesAt ((u ^ 4 : Aˣ) : A) (((u ^ 4)⁻¹ : Aˣ) : A)
+    (fun m => (((u ^ 4)⁻¹ ^ (m * (m + 2)) : Aˣ) : A)) N
+
+theorem rjNumer_map (f : A →+* B) (u : Aˣ) (N : ℕ) :
+    f (rjNumer u N) = rjNumer (Units.map (f : A →* B) u) N := by
+  simp only [rjNumer, map_mul, map_sum, map_pow, map_neg, map_one, map_unit_zpow, qIntU_map]
+
+theorem habiroSum_map (f : A →+* B) (u : Aˣ) (N : ℕ) :
+    f (habiroSum u N) = habiroSum (Units.map (f : A →* B) u) N := by
+  simp only [habiroSum, coloredJonesAt, map_mul, map_sum, map_prod, map_sub, map_one, map_pow,
+    map_unit_pow, map_unit_inv]
+  simp only [map_inv, map_pow]
+
+theorem bal_one_mul_rjNumer (u : Aˣ) (N : ℕ) : bal (u ^ 2) 1 * rjNumer u N = numer u N := by
+  simp only [rjNumer, numer, ← bal_one_mul_qIntU (u ^ 2) (2 * _ + 1), mul_sum]
+  exact sum_congr rfl fun j _ => by ring
+
+open LaurentPolynomial in
+/-- **The trefoil expansion with quantum integers, for every unit of every commutative ring:**
+    `u^{-3n(n+2)} ∑_{j≤n} T_j³ [2j+1]_v = [N]_v ∑_{m<N} q^{-m(m+2)} (q^{1+N};q)_m (q^{1-N};q)_m`.
+    It is `cleared` with the factor `v − v⁻¹` cancelled in `ℤ[T;T⁻¹]`, which has no zero
+    divisors. -/
+theorem rjNumer_eq (u : Aˣ) {N : ℕ} (hN : 1 ≤ N) :
+    rjNumer u N = qIntU (u ^ 2) N * habiroSum u N := by
+  have h0 : bal (univT ^ 2) 1 ≠ 0 := by
+    intro h
+    have h1 : (T 2 : LaurentPolynomial ℤ) = T (-2) := by
+      have h2 := sub_eq_zero.1 h
+      rw [pow_one] at h2
+      have h3 : ((univT ^ 2 : (LaurentPolynomial ℤ)ˣ) : LaurentPolynomial ℤ) = T 2 := by
+        rw [Units.val_pow_eq_pow_val]; exact (T_pow 1 2).trans (by norm_num)
+      have h4 : (((univT ^ 2)⁻¹ : (LaurentPolynomial ℤ)ˣ) : LaurentPolynomial ℤ) = T (-2) :=
+        Units.inv_eq_of_mul_eq_one_right (by rw [h3, ← T_add]; norm_num [T_zero])
+      rwa [h3, h4] at h2
+    have h5 : (T 4 : LaurentPolynomial ℤ) = T 0 := by
+      have := congrArg (· * (T 2 : LaurentPolynomial ℤ)) h1
+      simpa only [← T_add, show (2 : ℤ) + 2 = 4 by norm_num, show (-2 : ℤ) + 2 = 0 by norm_num]
+        using this
+    exact T_ne_T_zero (by norm_num) h5
+  have key : rjNumer univT N = qIntU (univT ^ 2) N * habiroSum univT N := by
+    apply mul_left_cancel₀ h0
+    rw [bal_one_mul_rjNumer, cleared_universal hN, ← mul_assoc, bal_one_mul_qIntU]
+    rfl
+  set ψ := LaurentPolynomial.eval₂ (Int.castRingHom A) u
+  have hU : Units.map (ψ : LaurentPolynomial ℤ →* A) univT = u := by
+    ext
+    change ψ (T 1) = (u : A)
+    rw [eval₂_T, zpow_one]
+  rw [← hU, ← map_pow, ← rjNumer_map, ← habiroSum_map, ← qIntU_map, key, map_mul]
+
+/-- **The coloured Jones polynomial of the trefoil in a commutative ring:** wherever `[N]_v` is
+    a unit, the Rosso–Jones quotient is Habiro's sum. No other denominator occurs. -/
+theorem rossoJones_eq_habiroSum (u : Aˣ) {N : ℕ} (hN : 1 ≤ N) (h : IsUnit (qIntU (u ^ 2) N)) :
+    rjNumer u N * Ring.inverse (qIntU (u ^ 2) N) = habiroSum u N := by
+  rw [rjNumer_eq u hN, mul_right_comm, Ring.mul_inverse_cancel _ h, one_mul]
+
+end QuantumInteger
 
 section Corollary
 

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hurwitz-bound-combinatorial-surface",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hurwitz-bound-combinatorial-surface",
+  "kind": "proposition",
+  "title": "Hurwitz's bound 84(g − 1) on combinatorial surfaces",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-triangle-signature-defect"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hurwitz-bound-combinatorial-surface"
+  ],
+  "cites": [
+    "references/hurwitz1892",
+    "references/farkas-kra1992"
+  ],
+  "tags": [
+    "brings-surface",
+    "hurwitz-bound",
+    "riemann-hurwitz",
+    "combinatorial-map",
+    "automorphism-group"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.HurwitzTriangleStatements.hurwitz_bound_statement",
+  "text": "hurwitz-bound-combinatorial-surface.md",
+  "provenance": "authored"
+}

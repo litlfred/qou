@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-trace-form-nondegenerate",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-trace-form-nondegenerate",
+  "kind": "proposition",
+  "title": "When the Temperley–Lieb trace form is nondegenerate",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-trace-from-link-states"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-trace-form-nondegenerate"
+  ],
+  "cites": [
+    "references/jones1983",
+    "references/wenzl1988"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "markov-trace",
+    "jones-wenzl",
+    "root-of-unity"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.aether_nondegenerate",
+  "text": "jones-trace-form-nondegenerate.md",
+  "provenance": "authored"
+}

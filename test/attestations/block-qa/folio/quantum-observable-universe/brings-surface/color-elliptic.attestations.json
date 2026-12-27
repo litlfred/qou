@@ -332,6 +332,23 @@
         "reviewed_at": "2026-12-11T15:39:03.900Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md items 1-2 vs lean/QOU/BringsSurface/ColorEllipticStatement.lean color_elliptic_statement: h3 in power-sum ideal (6 unit), F = h3(X,z,1), M and 5M^{-1} carry 50a1 <-> h3 (CommRing), c4=25, Delta=-1250, j=-25/2, disc_F = -D(z,1), D(1,0)=16, jz(0)=128, jz(2)=110592/739. Genus-1 via degree-genus formula cited; 'six zeros' correctly weakened. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "7a87704e85b1",
+          "ts": "26cde6591108",
+          "lean": "fbe541aeb661",
+          "lean_statement": "1be8232da3c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "90a7c3a90473736404f23b862060f0b9fbac41b1",
+        "evidence": "Only change vs main: the name of z = x0/x1, 'spacetime ratio' -> 'weak ratio' (one word, no mathematical content); statement and Lean unchanged and previously agreeing.",
+        "notes": "Owner attestation: Carl's card tap 2026-12-26 14:16:58Z 'Attest the reworded statements' (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMMEF6WjUSeJ37ZZFp4dPKUH), PR #19872."
       }
     ],
     "proof-rater-strategy-clarity": [

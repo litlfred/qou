@@ -21,12 +21,12 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 6,
+  "candidates": 8,
   "by_kind": {
-   "lemma": 2,
+   "lemma": 4,
    "proposition": 4
   },
-  "formalization_candidates": 6,
+  "formalization_candidates": 8,
   "by_domain": {
    "math": 6
   },
@@ -203,6 +203,40 @@
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/TranCablesOrderOne.lean:prop_6_1"
    ],
    "needs_lean_proof": false
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2.2",
+   "name": null,
+   "statement": "If a sigma-invariant P in the recurrence ideal of the coloured Jones function has epsilon(P) = M^k L^l A_K^(2m), then the sigma-invariant part of the ideal of A_K lies in the radical of epsilon of the sigma-invariant part of the recurrence ideal.",
+   "section_file": "sections/sec-008-2-on-the-strong-aj-conjecture.md",
+   "section_title": "On the strong AJ conjecture",
+   "pages": "4-6",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "lemma",
+   "source_kind": "lemma",
+   "number": "2.3",
+   "name": null,
+   "statement": "For h_1, ..., h_k in R[t^(+-2n)] there is a sigma-invariant P in R[L^(+-1)] with epsilon(P) = (L + L^(-1) - 2)^m for some m >= 1 that annihilates every h_i.",
+   "section_file": "sections/sec-008-2-on-the-strong-aj-conjecture.md",
+   "section_title": "On the strong AJ conjecture",
+   "pages": "4-6",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
   }
  ]
 }

@@ -19,5 +19,10 @@
   },
   "number": "arXiv:math/0009181",
   "URL": "https://arxiv.org/abs/math/0009181",
-  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); result index in library/arxiv-math-0009181v3. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art.",
+  "library": {
+    "docId": "arxiv-math-0009181v3",
+    "dir": "library/arxiv-math-0009181v3",
+    "stage": "candidates"
+  }
 }

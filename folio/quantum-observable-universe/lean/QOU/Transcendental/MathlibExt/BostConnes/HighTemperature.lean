@@ -103,18 +103,6 @@ theorem apply_character_eq_zero (hβ0 : 0 < β) (hβ : β ≤ 1) (hF : IsState F
   rw [mul_comm] at e2
   exact le_of_mul_le_mul_right (e2.trans e3) hpos
 
-/-- An integer is a unit modulo `N` if no prime factor of `N` divides it. -/
-theorem isUnit_iff_forall_primeFactors {N : ℕ} (hN : 0 < N) (x : ℤ) :
-    IsUnit (x : ZMod N) ↔ ∀ p ∈ N.primeFactors, ¬ (p : ℤ) ∣ x := by
-  have h1 : IsUnit (x : ZMod N) ↔ Nat.Coprime N x.natAbs := by
-    rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_gcd_eq_one, Int.gcd_def,
-      Int.natAbs_natCast]
-  rw [h1, ← not_iff_not, Nat.Prime.not_coprime_iff_dvd]
-  push_neg
-  refine exists_congr fun p => ?_
-  rw [Nat.mem_primeFactors, Int.natCast_dvd]
-  exact ⟨fun h => ⟨⟨h.1, h.2.1, hN.ne'⟩, h.2.2⟩, fun h => ⟨h.1.1, h.1.2.1, h.2⟩⟩
-
 /-- The trivial character is the indicator of the integers prime to the modulus. -/
 theorem ofResidue_one {N : ℕ} (hN : 0 < N) :
     ofResidue N hN (1 : DirichletCharacter ℂ N) = cop N.primeFactors := by

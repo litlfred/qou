@@ -61,7 +61,7 @@ below will still be what it restricts to.
 `leadingCoeff` is the coefficient of `ω⁻¹` in Conway normal form. It does not
 exist in this tree, and it is **not** `OmegaOrder.Ow`, which is the leading
 *exponent*. Rather than invent it, it enters as a parameter — the same choice as
-the `archimedean_agreement` pipelines and `DiophantineBirthday`'s trajectory.
+the `archimedean_agreement` pipelines.
 See `Asymptotics.lean` for why the Conway-normal-form machinery is not available
 from Mathlib.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# polynomial_q_not_applicable: 115/85-dps dual FLINT (arb) + mpmath + SymPy witness probe verifying QOU.StandardModel.AlphaIndexNineAndPrefactorQSelectionBridge (exhaustive genus-4 torus-knot double-writhe pair (9,10) from {T(2,9), T(3,5)}, exact H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM q[9]_q[10]_q and EW 2 N_v, 9-channel Clebsch-Gordan expansion, global exhaustion over n in N and r in Z on proton-pinned q_0, closed-form trigonometric Cardano Form-C positive radiative lift, and honest HalfCrossing Obstruction 1 & 2 accounting with fake_retirements=0).
+# polynomial_q_not_applicable: 115/85-dps dual FLINT (arb) + mpmath + SymPy witness probe verifying QOU.StandardModel.AlphaIndexNineAndPrefactorQSelectionBridge (exhaustive genus-4 torus-knot double-writhe pair (9,10) from {T(2,9), T(3,5)}, exact H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM q[9]_q[10]_q and EW 2 N_v, 9-channel Clebsch-Gordan expansion, evaluation of the strict ladders in n and r at the input q_0, closed-form trigonometric Cardano Form-C positive radiative lift, and honest HalfCrossing Obstruction 1 & 2 accounting with fake_retirements=0).
 """115/85-dps zero-fit dual FLINT (arb) + mpmath + SymPy witness probe for:
 `folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaIndexNineAndPrefactorQSelectionBridge.lean`.
 
@@ -19,7 +19,8 @@ without numerical root-finders or quadrature, and without any measurement-based 
    - Unified EM/EW single-symmetrizer lock (`2 N_v = (1 + q^2) [4]_q [6]_q [8]_q`, Markov-weight
      contraction `(q^2 + 1) z_D = q^3`, and exact bar-invariance `T_EM(q) * 2N_v(qi) = T_EM(qi) * 2N_v(q)`),
    - Cleared radiative-lift identities for both Dyson-resummed multiplicative dressing and Form-C cubic.
-3. 115-dps dual `flint.arb` + `mpmath` (`with mp.workdps(115):`) exhaustion grids at proton-pinned `q_0`:
+3. 115-dps dual `flint.arb` + `mpmath` (`with mp.workdps(115):`) evaluation at the input `q_0` (no Lean;
+   the Lean proves that both ladders are strictly increasing, and selects neither `n` nor `r` by value):
    - Consecutive index scan `n in {6..11}` for `q [n]_q [n+1]_q` (unique hit `n = 9` in `(136, 137)`).
    - Prefactor exponent scan `r in {-2..+2}` for `q^r [9]_q [10]_q` (unique hit `r = 1` in `(136, 137)`).
    - Exact closed-form trigonometric Cardano solution of the Form-C cubic `A^3 - T_0 A^2 - H A + (H h^2 - c_2) = 0`
@@ -575,8 +576,8 @@ def main() -> None:
             "Pure Stage-T2 [CommRing R] classification, unification, exhaustion, and obstruction "
             "audit of index 9 ([9]_q [10]_q) and prefactor q in alpha_EM^-1: exact two-element "
             "Bring genus-4 torus-knot double-writhe pair (9, 10) from {T(2,9), T(3,5)}; "
-            "H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM and EW; global n in N and r in Z "
-            "exhaustion on proton-pinned q_0; closed-form trigonometric Cardano Form-C positive "
+            "H_2(q) symmetrizer S_+ = 1 + q^2 unification of EM and EW; strict ladders in n and r "
+            "evaluated at the input q_0; closed-form trigonometric Cardano Form-C positive "
             "radiative lift; and honest HalfCrossing Obstruction 1 & 2 accounting (fake_retirements=0)."
         )
 
@@ -615,8 +616,9 @@ def main() -> None:
             expected=mp.mpf(0),
             tolerance=mp.mpf("1e-95"),
             source=(
+                "Evaluation at the input q_0 (no Lean); strict ladder: "
                 "AlphaIndexNineAndPrefactorQSelectionBridge."
-                "prefactor_r_exhaustion_on_q0_bracket"
+                "prefactor_ladder_strict_monotonicity"
             ),
         )
         wb.add_assertion(

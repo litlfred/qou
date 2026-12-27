@@ -12,20 +12,13 @@
   ],
   "label": "prop:skein-finiteness-bound",
   "kind": "proposition",
-  "title": "Finiteness of the nuclear chart: the Skein polynomial zero as stability boundary",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"
-  ],
+  "title": "The $q$-factorial exceeds the power of $[2]_q$ from $A = 5$ on",
   "tags": [
-    "finiteness",
-    "stability",
-    "skein-polynomial",
-    "transfer-matrix",
-    "eigenvalue",
-    "drip-line",
-    "nuclear-chart"
+    "q-factorial",
+    "quantum-integers",
+    "inequality"
   ],
-  "leanRef": "qou:QOU.Archimedean.skein_finiteness_bound_statement",
+  "leanRef": "qou:QOU.Archimedean.q_factorial_exceeds_iff",
   "text": "skein-finiteness-bound.md",
   "leanSource": "skein-finiteness-bound.lean",
   "provenance": "authored"

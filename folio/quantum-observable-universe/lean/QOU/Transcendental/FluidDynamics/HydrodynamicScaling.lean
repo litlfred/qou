@@ -31,17 +31,18 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 times the Euler residual (viscosity `0`), up to `(ε⁴/2) |Δv|`. -/
 theorem nsResidual_qstep {ε : ℝ} (hε : 0 ≤ ε) (v : ℝ → (ι → ℝ) → ι → ℝ) (P : ℝ → (ι → ℝ) → ℝ)
     (t : ℝ) (x : ι → ℝ) (i : ι) :
-    |nsResidual (DEC.nuQ (1 + ε)) (dilV ε v) (dilP ε P) t x i
+    |nsResidual (DEC.nuQ (1 + ε)⁻¹ 2⁻¹) (dilV ε v) (dilP ε P) t x i
         - ε ^ 3 * nsResidual 0 v P (ε ^ 2 * t) (ε • x) i|
       ≤ ε ^ 4 / 2 * |∑ j, pd j (pd j fun y => v (ε ^ 2 * t) y i) (ε • x)| := by
-  have h0 : 0 ≤ DEC.nuQ (1 + ε) := by
-    rw [DEC.nuQ_eq _ (by positivity)]; have : 0 ≤ 1 + ε - 1 := by linarith
-    positivity
-  have h1 := DEC.nuQ_one_add_le ε hε
+  have h0 : 0 ≤ DEC.nuQ (1 + ε)⁻¹ 2⁻¹ := by
+    have : (1 + ε)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+    unfold DEC.nuQ; nlinarith
+  have h1 := DEC.nuQ_one_add_le ε (1 + ε)⁻¹ 2⁻¹ hε
+    (mul_inv_cancel₀ (by positivity)) (by norm_num)
   rw [nsResidual_dil]
   set S := ∑ j, pd j (pd j fun y => v (ε ^ 2 * t) y i) (ε • x) with hS
-  have e : ε ^ 3 * nsResidual (DEC.nuQ (1 + ε)) v P (ε ^ 2 * t) (ε • x) i
-      - ε ^ 3 * nsResidual 0 v P (ε ^ 2 * t) (ε • x) i = -(ε ^ 3 * DEC.nuQ (1 + ε)) * S := by
+  have e : ε ^ 3 * nsResidual (DEC.nuQ (1 + ε)⁻¹ 2⁻¹) v P (ε ^ 2 * t) (ε • x) i
+      - ε ^ 3 * nsResidual 0 v P (ε ^ 2 * t) (ε • x) i = -(ε ^ 3 * DEC.nuQ (1 + ε)⁻¹ 2⁻¹) * S := by
     simp only [nsResidual, ← hS]; ring
   rw [e, abs_mul, abs_neg, abs_of_nonneg (by positivity)]
   refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)

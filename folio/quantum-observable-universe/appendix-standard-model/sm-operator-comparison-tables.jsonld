@@ -14,6 +14,7 @@
   "kind": "prose",
   "title": "Operator ledger tables: the four comparison regimes, Rows 28--36, and the structural correspondence",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-gauge-hecke-braid-three-faithful",
     "papers/quantum-observable-universe/blocks/prose-sm-operator-ledger-tables",
     "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
     "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
@@ -37,7 +38,6 @@
     "papers/quantum-observable-universe/blocks/thm-post-landing-sm-class-discharges"
   ],
   "cites": [
-    "references/magnus-peluso1969",
     "references/codata2022",
     "references/pdg2024",
     "references/minkowski1977",

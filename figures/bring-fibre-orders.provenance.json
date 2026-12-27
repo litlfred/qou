@@ -1,0 +1,67 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:bring-fibre-orders",
+  "type": "prov:Entity",
+  "title": "The fibre rotation over the hyperbolic plane and over the sphere",
+  "generator": {
+    "kind": "script",
+    "title": "Bring covers figure",
+    "path": "computations/figures/bring_covers/bring_covers.py",
+    "commit": "56a3bcc01051be31589ea1ef6b868ca17e8f74e3",
+    "uncommittedChanges": [],
+    "files": {
+      "computations/figures/bring_covers/bring_covers.py": "44c139394d37d7ec22aa6d05e3b554f04a76b1a9d837d8f711b4e2a105b4561b",
+      "computations/figures/bring_covers/cover_to_sphere.py": "857ba312cd4e60815b8b29e58db28b51d63c959fc3d22d25e09df4e6905f0f71",
+      "computations/figures/bring_covers/exact.py": "af7f3363ad75e8a5bdbcc04afcbc3b14f671b7c005ecdcbd5a2aa2c14d7b4004",
+      "computations/figures/qou_figure_style.py": "e600222f9e3cff2640375a46802e5723777a193e46c29c698a3c4a523eaedc31"
+    },
+    "engine": "python3 + matplotlib"
+  },
+  "view": null,
+  "params": {
+    "left": "(2,4,5)",
+    "right": "(2,3,5)"
+  },
+  "seed": null,
+  "lean": [
+    "qou:QOU.BringsSurface.BringCoverSide.h_central",
+    "qou:QOU.BringsSurface.BringCoverSide.Data.h_pow_ne_one"
+  ],
+  "uses": [
+    "rem:bring-cone-link-unit-tangent-bundle"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/bring-fibre-orders.svg",
+    "pdf": "figures/bring-fibre-orders.pdf",
+    "mime": "image/svg+xml",
+    "sha256": "db0470ea0968de2c96ef790b036166cca8033b2068737fb5c39a1c65611659bc"
+  },
+  "witness": {
+    "h in the binary icosahedral group": "-1",
+    "order of h there": 2,
+    "order of h over the plane": "infinite (Lean)"
+  },
+  "generatedAt": "2026-12-27T11:34:16Z",
+  "generatedBy": "computations/figures/bring_covers/bring_covers.py --provenance",
+  "generatedWith": "Generated with: Bring covers figure, left = (2,4,5), right = (2,3,5); computations/figures/bring_covers/bring_covers.py at 56a3bcc (python3 + matplotlib); no random seed; output sha256 db0470ea0968; 2026-12-27."
+}

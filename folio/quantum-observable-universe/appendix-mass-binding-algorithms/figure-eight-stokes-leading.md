@@ -55,7 +55,7 @@ $$
 \det S^{+}(q) = \det S^{-}(q) = 1, \qquad S^{+}(q)^{\mathsf T}\, S^{-}(q) = I .
 $$
 
-**What the statement does**
+**Content of the statement**
 
 **Every sum is finite at each order.** The $n$-th term of each $G$ starts at
 order $q^{\,n(n-1)/2}$, so the coefficient of $q^{i}$ involves only finitely
@@ -81,7 +81,7 @@ $S^{+}_{11}(q)$ with the rotated $3$d index of $4_1$. That index, computed from
 the tetrahedral index of Dimofte, Gaiotto and Gukov, begins
 $1 - 8q - 9q^{2} + 18q^{3} + \cdots$, with leading coefficient $+1$.
 
-**What is not claimed**
+**Non-claims**
 
 That these $q$-series *are* the Stokes matrices of the resummed perturbative
 series of $4_1$ is a conjecture of the source, and is analytic.

@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation"
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+    "papers/quantum-observable-universe/blocks/prop-log-mass-slope-not-volume"
   ],
   "tags": [
     "mass-theory",

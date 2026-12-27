@@ -4,7 +4,7 @@ The Markov chain, knot-theoretic operations, and the partition $\lambda$ are lin
 Semisimplicity decomposes $H_n(R, q)$ into endomorphism algebras over $V_\lambda$. The amplitude matrix splits into a direct sum over $\lambda$. Each $\lambda$ acts as a closed sector. Hecke-generator amplitudes never mix irreps.
 
 **2. $\lambda$-preserving and $\lambda$-changing operations.**
-Knot operations separate sharply. Braid relations, the Hecke quadratic, and Markov I moves fix $\lambda$. Only the Markov II stabilization move changes $\lambda$, and it does so exclusively by adding a single box along a Young-graph edge.
+Knot operations fall into two classes. Braid relations, the Hecke quadratic, and Markov I moves fix $\lambda$. Only the Markov II stabilization move changes $\lambda$, and it does so exclusively by adding a single box along a Young-graph edge.
 
 Stabilization acts as a transition on the coarser partition chain, transitioning at a rate proportional to the $q$-Plancherel measure.
 

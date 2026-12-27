@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colour-averaged-crossing-is-charge-symmetric",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colour-averaged-crossing-is-charge-symmetric",
+  "kind": "proposition",
+  "title": "The colour-averaged crossing squares to a scalar and is charge symmetric",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-chiral-holonomy-charge-symmetry"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-averaged-crossing-is-charge-symmetric"
+  ],
+  "tags": [
+    "nuclear",
+    "gluon-exchange",
+    "hecke-algebra",
+    "charge-symmetry"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.cleared_colour_avg_hecke_and_line_collapse",
+  "text": "colour-averaged-crossing-is-charge-symmetric.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,3 @@
+*(a)* Let $\lambda$ and $\mu$ be factors and $t < T$. Put $t' = T - \lambda^2(T-t)$. Since $\lambda^2(T-t) > 0$, $t' < T$, so the property of $\mu$ applies at time $t'$ and at $\lambda y$, and $T - \mu^2(T - t') = T - (\mu\lambda)^2(T-t)$. Hence $\mu\lambda\,u(T - (\mu\lambda)^2(T-t), x_0 + \mu\lambda y) = \lambda\,u(t', x_0 + \lambda y) = u(t, x_0 + y)$. The factor $1$ is trivial, and powers follow by induction. For the inverse, apply the property of $\lambda$ at the time $T - \lambda^{-2}(T-t)$ and the point $\lambda^{-1}y$, and multiply by $\lambda^{-1}$.
+
+*(b)* If $V$ is constant every $P$ is a period. Conversely, put $s = 0$ in $V(s+P) = V(s)$ and let $P$ vary. $\square$

@@ -24,7 +24,7 @@
   "defines": [
     "orientation-annulus-index"
   ],
-  "leanRef": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.genIndex",
+  "leanRef": "qou:QOU.MathlibExt.PL.annulusIndex",
   "text": "orientation-annulus-index.md",
   "provenance": "authored"
 }

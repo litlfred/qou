@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:plancherel-term-7-rescaling",
+  "kind": "proposition",
+  "title": "Rescaling forces $\\alpha = 1/W_{\\geq 4}$ in the high-tower residue identity, and one-signed deep blocks violate it",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+    "papers/quantum-observable-universe/blocks/prop-cell-depth-truncation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-plancherel-term-7-rescaling"
+  ],
+  "tags": [
+    "molien",
+    "trace",
+    "gb-depth",
+    "mass",
+    "counterexample",
+    "lean"
+  ],
+  "leanRef": "qou:QOU.WedderburnMass.PlancherelTerm7.plancherel_term_7_rescaling",
+  "text": "plancherel-term-7-rescaling.md",
+  "leanSource": "plancherel-term-7-rescaling.lean",
+  "provenance": "authored"
+}

@@ -3,19 +3,32 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:qvalue-derivation-chain",
   title:
-    "Q-value derivation chain: from $q$ to $\\beta$-decay predictions",
+    "Q-value derivation chain: $\\beta^-$ $Q$ from the binding difference",
   tags: [
     "q-value",
     "beta-decay",
-    "transfer-matrix",
+    "binding-difference",
     "derivation-chain",
     "zero-parameters",
   ],
-  interprets: "prop:beta-decay-transfer-matrix",
+  interprets: "conj:composite-beta-fns-and-3d-benchmark-qbeta",
   uses: [
-    "def:stable-nucleus",
+    "thm:lipkin-nogami-shared-core-qbeta-qalpha",
+    "conj:composite-beta-fns-and-3d-benchmark-qbeta",
     "def:mass-identity",
-    "prop:shell-closure-normal-form",
-    "prop:rj-canonical-inner-product",
+  ],
+  cites: ["ame2020"],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py",
+    witness: "computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
+    status: "verified",
+  },
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-26",
+      body: "Moved to the binding-difference route (owner card 2026-12-26, 'Score Q from binding'). The transfer-matrix skein chain (Q_bare = |log_q(P_dau/P_par)| hbar_q m_e/3 times a shell factor) is in fsh-guts at retired-blocks/qbeta-skein-route/2026-12-26/appendix-mass-binding-algorithms/ (2f7609af29); it is a recorded negative (PR 19976, computations/probes/qvalue_skein_flatness/). Bean qou-t0fc.",
+    },
   ],
 });

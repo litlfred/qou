@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/chiral-relations-leave-pion-decay-constant-free",
+    "path": "folio/quantum-observable-universe/eightfold-way/chiral-relations-leave-pion-decay-constant-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "29329f29ad81",
+          "ts": "65f26d41d368",
+          "lean": "031fe586704d",
+          "lean_statement": "628aa79c0756"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ee157456e4e1e1220211b76ece4b4bdcdfed4d5",
+        "evidence": "Independent review agent, 2026-12-26: the ten relations, items 1-4, both witnesses (exact arithmetic) and the proof steps agree with QOU.StandardModel.PionDecayConstantUndetermined (existsUnique_solution, not_function_of_background, reading_iff_coupling, susceptibility_ratio).",
+        "notes": "The review failed the surrounding text on five points: the unit of the scattering length, one proof sentence, missing citations, and two missing unit hypotheses in the commentary. All five were corrected afterwards by the author; the corrected wording was not reviewed a second time."
+      }
+    ]
+  }
+}

@@ -224,6 +224,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "QOU.MassTheory.brings_riemann_hurwitz (brings_riemann_hurwitz.lean:82) evaluates the RH formula to R_tot=14 with existence and branch data as hypotheses, as the narrative frames it.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "ded30218d421",
+          "ts": "3d732f4dbbd8",
+          "lean": "cad1797265ff",
+          "lean_statement": "487743f219ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R14-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ac8dfa922b5df8cb58f8b4405a3a10c41a17bbd",
+        "evidence": "brings_riemann_hurwitz.lean:331 brings_riemann_hurwitz_explicit (compiled, std axioms). Hypotheses C:BranchedCoverData (:166: deg>0, fibres FiberProfile = partitions with e>=1 summing to deg, all_branched m_k<deg, riemann_hurwitz field) + g_X=4, g_Y=0, d=4 — exactly the statement's 'Assume the Riemann–Hurwitz formula' and fibre shape; the RH formula stays an explicit, stated hypothesis (not the conclusion: the conclusions are R_tot=14, 5<=b<=14, and the triple classification). Items 2-3 are faithful to Lean conjuncts (brings_cover_ramification_forced :212 bounds; six_branch_ramification_classification :233 via count_by_ramification_deg_four). b=6 enters only as hypothesis of item 3, as stated. Not vacuous: bringsCanonicalCover witnesses the structure."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -21,6 +21,7 @@ import flint  # noqa: E402
 
 import hecke_flint as F  # noqa: E402
 import hecke_tl as T  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 R = T.Ring(flint.fmpq(3, 2), flint.fmpq)
 free = {k: T.sweep_trace(T.word_program(3, F.atom_word(k, [], "over")), R)[0] for k in "pn"}
@@ -51,7 +52,5 @@ for v in ("over", "under"):
     print(v, out["variants"][v], flush=True)
 out["pass"] = all(x["product_exact"].split("/")[0] == x["product_exact"].split("/")[1]
                   and x["rho_depends_on_receiver_only"] for x in out["variants"].values())
-with open(os.path.join(HERE, "chain-factorization.witness.json"), "w") as f:
-    json.dump(out, f, indent=1)
-    f.write("\n")
+atomic_write_json(os.path.join(HERE, "chain-factorization.witness.json"), out, indent=1, ensure_ascii=True)
 print("pass", out["pass"])

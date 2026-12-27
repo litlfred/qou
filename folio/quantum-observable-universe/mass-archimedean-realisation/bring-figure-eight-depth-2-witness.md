@@ -14,10 +14,9 @@ $$
   2\,\mathrm{Cl}_2\!\left(\tfrac{\pi}{3}\right).
 $$
 
-**canonical witness (50-digit precision)**
+**Witness (50-digit precision)**
 
-Computed via `exact algebraic structures.polylog` at `mp.dps = 50` (formalism
-the canonical formalism):
+Computed at 50-digit working precision:
 
 $$
   2\,\mathrm{Cl}_2(\pi/3)
@@ -80,6 +79,6 @@ parameters at the same depth. A genuine depth-3 witness therefore
 requires either (a) a trilog $\mathrm{Li}_3$ at an algebraic argument
 or (b) a multiple zeta value such as $\zeta(3)$. A Chern–Simons invariant
 does not qualify: it is the other part of the same dilogarithm value as the
-volume \cite{neumann2004}, so it has depth 2. The Bring-natural
+volume \cite{neumann2004}, [proved when there is a geometric ideal triangulation](#thm:complex-volume-rogers), so it has depth 2. The Bring-natural
 choice is (a) at the primitive 5th root of unity $\zeta_5$ — see
 [Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)](#conj:bring-trilog-depth-3-witness).

@@ -25,7 +25,7 @@ $+\infty$ as posed, not a hard computation.
 Stating the conclusion as "no upper bound exists" rather than "$d = \infty$" keeps the
 statement inside an ordered field, with no top element adjoined.
 
-**Why the framework runs into it**
+**Occurrence in the framework**
 
 The natural candidate for a derived metric on the state space is the Gram form of the
 Markov trace: build a Lipschitz seminorm from it, take the Connes supremum, and read
@@ -84,5 +84,5 @@ physical observables, real-analytic bounds, transcendental constants, or numeric
 evaluation at the aether deformation parameter $q_0$. Any generic categorical or
 $q$-deformation identities it draws on remain valid over an abstract coefficient ring;
 only their archimedean realisation is specialised here. At $q_0$ for $z = q^3/(q^2+1)$
-the star-form spectrum is $0,\, 0.752702^{\times 3},\, 4.230339$: exactly one null
-direction, and it is the braid-symmetric one.
+the star-form spectrum is $0,\, 0.752702^{\times 4},\, 4.230339$: exactly one null
+direction, and it is the $q$-antisymmetriser.

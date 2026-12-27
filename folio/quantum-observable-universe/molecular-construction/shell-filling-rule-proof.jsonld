@@ -14,11 +14,9 @@
   "kind": "proof",
   "title": "Proof of Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
     "papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund"
-  ],
-  "cites": [
-    "references/bertsimas1997"
   ],
   "text": "shell-filling-rule-proof.md",
   "provenance": "authored"

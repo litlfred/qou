@@ -28,6 +28,7 @@ import certify_c5_dboc as DB  # noqa: E402
 import certify_c5_nonad as NA  # noqa: E402
 import certified_logint as LI  # noqa: E402
 from certify_c5_expect import sqrt_up, MU, ALPHA  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 ii, h_apply, pmul, padd, sc, dx, de, W, XI, S2 = DB.ii, DB.h_apply, DB.pmul, DB.padd, DB.sc, DB.dx, DB.de, DB.W, DB.XI, DB.S2
 I = LI.I
@@ -250,7 +251,7 @@ def run_cell(R0, R1, out_dir):
         lines.append(json.dumps({"R0": str(a0), "R1": str(a1), "dU": [lo_(S["dU"].lo), hi_(S["dU"].hi)],
                                  "W_par": [lo_(S["W_par"].lo), hi_(S["W_par"].hi)],
                                  "W_perp_R2": [lo_(S["W_perp_R2"].lo), hi_(S["W_perp_R2"].hi)],
-                                 "beta": str(B["beta"])}))
+                                 "beta": str(B["beta"])}, default=_mpf_strict_json_default))
     out.write_text("\n".join(lines) + "\n")
     return str(out)
 

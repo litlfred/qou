@@ -62,7 +62,7 @@ Cauchy–Szegő pole-duality unification between `N70` (`F_n(q) = 1 / (1 - h_q q
      uniquely locks `N28`'s 3 spatial `sl_2` directions (`4 = 1 + 3`) to `b = 1` propagating Bose
      gauge mode and Reeb-contact spectral weight `s = d_space = 3` (`Δ_{B₃}`), separating `d = 2`
      (`b = 0`) and `d = 4` (`b = 2, s = 4`).
-5. **§5. Proton-Patch Master-Kernel Pole Isolation (`q^{16} < z_pole < q^{17}`) & Neumann
+5. **§5. Exact-Window (`W15`) Master-Kernel Pole Isolation (`q^{16} < z_pole < q^{17}`) & Neumann
    Contraction Error Bounds (`0 ≤ n ≤ 15`).**
 6. **§6. Concrete `ℤ` Non-Vacuity Witnesses & Capstone Package.**
 
@@ -655,24 +655,27 @@ theorem n28_3d_contact_spectral_dimension_and_bose_mode_lock :
 
 end SpectralDimensionSelection
 
-/-! ## §5. Proton-Patch Master-Kernel Pole Isolation (`q^{16} < z_pole < q^{17}`) & Neumann Contraction -/
+/-! ## §5. Exact-Window Master-Kernel Pole Isolation (`q^{16} < z_pole < q^{17}`) & Neumann Contraction -/
 
 section MasterKernelPoleAndContraction
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
+/-- Integer certificate `D₁₅(1109979/10⁶) > 0`: root isolation `1109979/10⁶ < r₁₅`. -/
 private lemma int_cert_pole_lo :
     (1109979 : ℤ) ^ 16 - (1109979 : ℤ) ^ 14 * (1000000 : ℤ) ^ 2 < (1000000 : ℤ) ^ 16 := by
   decide
 
+/-- Integer certificate `D₁₆(1106/1000) < 0`: root isolation `r₁₆ < 1106/1000`. -/
 private lemma int_cert_pole_hi :
     (1000 : ℤ) ^ 17 < (1106 : ℤ) ^ 17 - (1106 : ℤ) ^ 15 * (1000 : ℤ) ^ 2 := by
   decide
 
 /-- **Theorem 7 (`N70` Master Cauchy–Szegő Kernel Pole Isolation `q^{16} < z_pole < q^{17}` &
 Strict Neumann Contraction on All Physical Rungs `0 ≤ n ≤ 15`):**
-Over ANY strictly ordered commutative ring `R` with `q * qi = 1` in the proton-pinned bracket
-`1106 / 1000 ≤ q ≤ 1109979 / 1000000` (enclosing `q₀ = 1.10997858275...`):
+Over ANY strictly ordered commutative ring `R` with `q * qi = 1`, `1 < q`, on the exact window
+`W15`: `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently `r₁₆ < q < r₁₅`, `r_n` the root `> 1`
+of `q^(n-1)(q^2 - 1) = 1`; the window is an iff for the pole isolation below):
 1. **Exact geometric pole isolation:** The unique pole `z_pole` of `R_q(z) = (1 - λ_{-1} z)⁻¹`
    (`(1 - qi^2) * z_pole = 1`) lies strictly between lattice rungs `15` and `16`:
    `q ^ 16 < z_pole ∧ z_pole < q ^ 17`!
@@ -683,9 +686,8 @@ Over ANY strictly ordered commutative ring `R` with `q * qi = 1` in the proton-p
    - `0 < Fn - bringMasterNeumann q qi (q ^ (n + 1)) M`,
    - `Fn - bringMasterNeumann q qi (q ^ (n + 1)) (M + 1) < Fn - bringMasterNeumann q qi (q ^ (n + 1)) M`. -/
 theorem n70_master_kernel_neumann_contraction_and_pole_isolation
-    (q qi z_pole : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q)
-    (hqhi : 1000000 * q ≤ (1109979 : R))
+    (q qi z_pole : R) (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1))
     (hzp : (1 - qi ^ 2) * z_pole = 1) :
     (q ^ 16 < z_pole ∧ z_pole < q ^ 17) ∧
     (∀ (n : ℕ), n ≤ 15 → ∀ (Fn : R), n70BringDenom q qi n * Fn = 1 → ∀ M : ℕ,
@@ -695,7 +697,6 @@ theorem n70_master_kernel_neumann_contraction_and_pole_isolation
       0 < Fn - bringMasterNeumann q qi (q ^ (n + 1)) M ∧
       Fn - bringMasterNeumann q qi (q ^ (n + 1)) (M + 1) <
         Fn - bringMasterNeumann q qi (q ^ (n + 1)) M) := by
-  have hq1 : 1 < q := by linarith
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
   obtain ⟨hqipos, _, _, _, hlam_pos⟩ := ordered_qi_bounds hq hq1
   have hhpos : 0 < q - qi := by
@@ -714,47 +715,11 @@ theorem n70_master_kernel_neumann_contraction_and_pole_isolation
   have hq17_lam : q ^ 17 * (1 - qi ^ 2) = q ^ 17 - q ^ 15 := by
     linear_combination -q ^ 15 * hq2qi2
   have hlt16 : q ^ 16 - q ^ 14 < 1 := by
-    have hMpos : (0 : R) < (1000000 : R) := by norm_num
-    have hM16pos : (0 : R) < (1000000 : R) ^ 16 := pow_pos hMpos 16
-    have ha0 : (0 : R) ≤ 1000000 * q := by linarith
-    have hb0 : (0 : R) ≤ (1109979 : R) := by norm_num
-    have hp1 : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 := pow_le_pow_left₀ ha0 hqhi 14
-    have hp2 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤
-        (1109979 : R) ^ 2 - (1000000 : R) ^ 2 := by nlinarith
-    have hp2a : 0 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by nlinarith
-    have hprod := mul_le_mul hp1 hp2 hp2a (pow_nonneg hb0 14)
-    have hcert : ((1109979 : R) ^ 16 - (1109979 : R) ^ 14 * (1000000 : R) ^ 2) <
-        (1000000 : R) ^ 16 := by exact_mod_cast int_cert_pole_lo
-    have hscale : (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) =
-        (1000000 * q) ^ 14 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) := by ring
-    have hrhs : (1109979 : R) ^ 16 - (1109979 : R) ^ 14 * (1000000 : R) ^ 2 =
-        (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) := by ring
-    have hlt_sc : (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) < (1000000 : R) ^ 16 * 1 := by linarith
-    by_contra hge; push_neg at hge
-    have : (1000000 : R) ^ 16 * 1 ≤ (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) :=
-      mul_le_mul_of_nonneg_left hge hM16pos.le
-    linarith
+    have e : q ^ 16 - q ^ 14 = q ^ 14 * (q ^ 2 - 1) := by ring
+    rw [e]; exact hw15
   have hgt17 : 1 < q ^ 17 - q ^ 15 := by
-    have hKpos : (0 : R) < (1000 : R) := by norm_num
-    have hK17pos : (0 : R) < (1000 : R) ^ 17 := pow_pos hKpos 17
-    have ha0 : (0 : R) ≤ (1106 : R) := by norm_num
-    have hb0 : (0 : R) ≤ 1000 * q := by linarith
-    have hp1 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 := pow_le_pow_left₀ ha0 hqlo 15
-    have hp2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤
-        (1000 * q) ^ 2 - (1000 : R) ^ 2 := by nlinarith
-    have hp2a : (0 : R) ≤ (1106 : R) ^ 2 - (1000 : R) ^ 2 := by norm_num
-    have hprod := mul_le_mul hp1 hp2 hp2a (pow_nonneg hb0 15)
-    have hcert : (1000 : R) ^ 17 <
-        (1106 : R) ^ 17 - (1106 : R) ^ 15 * (1000 : R) ^ 2 := by exact_mod_cast int_cert_pole_hi
-    have hlhs : (1106 : R) ^ 17 - (1106 : R) ^ 15 * (1000 : R) ^ 2 =
-        (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by ring
-    have hscale : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) =
-        (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
-    have hgt_sc : (1000 : R) ^ 17 * 1 < (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) := by linarith
-    by_contra hle; push_neg at hle
-    have : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (1000 : R) ^ 17 * 1 :=
-      mul_le_mul_of_nonneg_left hle hK17pos.le
-    linarith
+    have e : q ^ 17 - q ^ 15 = q ^ 15 * (q ^ 2 - 1) := by ring
+    rw [e]; exact hw16
   have hpole_lo : q ^ 16 < z_pole := by
     have hmul : (1 - qi ^ 2) * (z_pole - q ^ 16) = 1 - (q ^ 16 - q ^ 14) := by
       linear_combination hzp - hq16_lam
@@ -838,7 +803,9 @@ end MasterKernelPoleAndContraction
 section NonVacuityAndCapstone
 
 /-- **Theorem 8 (Concrete `ℤ` Non-Vacuity Witnesses):**
-Every algebraic definition in §§1–5 evaluates explicitly over `ℤ` (no vacuous theorems). -/
+Every algebraic definition in §§1–5 evaluates explicitly over `ℤ` (no vacuous theorems). The
+third conjunct is the exact root isolation `r₁₆ < 1106/1000 < 1109979/10⁶ < r₁₅`, so the window
+`W15` of Theorem 7 is non-empty. -/
 theorem nonvacuity_int_witnesses :
     (qBalInt (2 : ℤ) 1 0 = 0 ∧ qBalInt (2 : ℤ) 1 1 = 1 ∧ qBalInt (2 : ℤ) 1 2 = 3) ∧
     (transverseGaugeModes 3 = 1 ∧ transverseGaugeModes 2 = 0 ∧ transverseGaugeModes 4 = 2) ∧
@@ -847,23 +814,25 @@ theorem nonvacuity_int_witnesses :
   exact ⟨by decide, by decide, ⟨int_cert_pole_lo, int_cert_pole_hi⟩⟩
 
 /-- **Theorem 9 (Capstone: `F7`–`N70` Bring Trilogarithm & Cauchy–Szegő Unification Package):**
-Bundles all five unification pillars over any strictly ordered commutative ring `R` in the
-proton-pinned bracket `1106/1000 ≤ q ≤ 1109979/1000000` (`q * qi = 1`):
+Bundles all five unification pillars over any strictly ordered commutative ring `R` with
+`q * qi = 1` and `1 < q` (no window on `q` is assumed):
 1. All-rung `N70` × all-mode `F7` lock `q^(n+k) M_k(q) = λ_n(q) [k]_q`;
 2. Reciprocal pole partition of unity `x_pole + z_pole = x_pole * z_pole` (`x_pole = q² = F_{-1}`)
-   and sharp pole isolation `q^{16} < z_pole < q^{17}`;
+   and, on the exact window `W15` (`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)`), the sharp pole
+   isolation `q^{16} < z_pole < q^{17}`;
 3. Exact 4-step Euler-operator staircase `s = 3 → 2 → 1 → 0` landing on `N70`'s rational kernel;
 4. Strict spectral-dimension ordering `Δ_{s+1,N} < Δ_{s,N}` and Bernoulli envelope
    `λ_{-1} < Δ_{s+1,N} < λ_{-1} ζ_N(s)` (`s ≥ 1`, `N ≥ 2`);
 5. Unique `N28` 3D contact-space Bose-mode lock `transverseGaugeModes d = 1 ↔ d = 3`. -/
 theorem f7_n70_bring_trilogarithm_unification_capstone
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi z_pole Fn x : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q) (hqhi : 1000000 * q ≤ (1109979 : R))
+    (q qi z_pole Fn x : R) (hq : q * qi = 1) (hq1 : 1 < q)
     (hzp : (1 - qi ^ 2) * z_pole = 1)
     (n k N : ℕ) (hFn : n70BringDenom q qi n * Fn = 1) :
     (q ^ (n + k) * f7ModeNum qi k * Fn = (Fn - 1) * qBalInt q qi k) ∧
-    (q ^ 2 + z_pole = q ^ 2 * z_pole ∧ q ^ 16 < z_pole ∧ z_pole < q ^ 17) ∧
+    (q ^ 2 + z_pole = q ^ 2 * z_pole ∧
+      (q ^ 14 * (q ^ 2 - 1) < 1 → 1 < q ^ 15 * (q ^ 2 - 1) →
+        q ^ 16 < z_pole ∧ z_pole < q ^ 17)) ∧
     (eulerOpClearedDefect qi 1 N x = (Nat.factorial N : R) * f7ModeGenPoly qi N x) ∧
     (∀ s : ℕ, 1 ≤ s → 2 ≤ N →
       clearedDefectSum qi (s + 1) N < (Nat.factorial N : R) * clearedDefectSum qi s N ∧
@@ -871,15 +840,15 @@ theorem f7_n70_bring_trilogarithm_unification_capstone
       clearedDefectSum qi (s + 1) N <
         (1 - qi ^ 2) * (Nat.factorial N : R) * clearedZetaSum s N) ∧
     (∀ d : ℕ, transverseGaugeModes d = 1 ↔ d = 3) := by
-  have hq1 : 1 < q := by linarith
   have h1 := f7_n70_all_rung_all_mode_q_oscillator_lock q qi Fn hq n k hFn
   have h2 := n70_master_szego_kernel_and_reciprocal_pole_partition_of_unity
     q qi 1 z_pole Fn hq n 0 hzp hFn
   have h3 := f7_n70_euler_operator_staircase qi x N
   have h4 := f7_mode_bernoulli_envelope_and_spectral_dimension_ordering q qi hq hq1
-  have h5 := n70_master_kernel_neumann_contraction_and_pole_isolation q qi z_pole hq hqlo hqhi hzp
+  have h5 := fun hw15 hw16 =>
+    (n70_master_kernel_neumann_contraction_and_pole_isolation q qi z_pole hq hq1 hw15 hw16 hzp).1
   have h6 := n28_3d_contact_spectral_dimension_and_bose_mode_lock
-  refine ⟨h1.2.2.2.1, ⟨h2.2.1.2.2.1, h5.1.1, h5.1.2⟩, h3.2.2.2.2, ?_, h6.1⟩
+  refine ⟨h1.2.2.2.1, ⟨h2.2.1.2.2.1, h5⟩, h3.2.2.2.2, ?_, h6.1⟩
   intro s hs hN2
   have hb := h4.2.2.2 s N hs hN2
   exact ⟨h4.2.2.1 s N hN2, hb.1, hb.2⟩

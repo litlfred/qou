@@ -1,0 +1,5 @@
+A=4: strong part today 20.9, unlike bonds only 19.1 (-8.6 %), bonds without cells 4.6; neutrons alone 0.0 MeV
+A=16: strong part today 118.6, unlike bonds only 104.2 (-12.1 %), bonds without cells 36.5; neutrons alone 0.0 MeV
+A=40: strong part today 360.4, unlike bonds only 315.5 (-12.5 %), bonds without cells 113.9; neutrons alone 0.0 MeV
+A=56: strong part today 536.0, unlike bonds only 469.5 (-12.4 %), bonds without cells 168.6; neutrons alone 0.0 MeV
+A=208: strong part today 2279.3, unlike bonds only 1991.1 (-12.6 %), bonds without cells 729.0; neutrons alone 0.0 MeV

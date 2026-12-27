@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedron-index-block-product",
+    "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedron-index-block-product"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a81076543dca",
+          "ts": "5c760fd2218f",
+          "lean": "e201f5b44212",
+          "lean_statement": "674c57aee35e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad28d46463cddec4eaeb500d773054038649d195",
+        "evidence": "Independent review agent, 2026-12-26, compared statement and proof with the Lean theorem statements and recomputed the identities (partly in Python); it did not compile Lean. It found the statement and the proof correct. Changed afterwards: the author note only. Changes made after the review were not re-reviewed."
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Tactic.NoncommRing
+import Mathlib.Algebra.DualNumber
 
 /-!
 # The congruence Noether ladder: idealizers of a two-sided ideal
@@ -30,6 +31,8 @@ commutative) ring `A`, an element `T ∈ A` (the evolution) and a two-sided idea
   commutator of `t₀ + ε t₁` and `j₀ + ε j₁` is `[t₀, j₀] + ε ([t₀, j₁] + [t₁, j₀])`.
   Conservation modulo `ε` is `[t₀, j₀] = 0`; exact conservation adds the first-order
   Noether condition `[t₀, j₁] + [t₁, j₀] = 0`.
+* `dualNumber_mul_eq`, `dualNumber_commute_iff`: these pairs are Mathlib's
+  `DualNumber A = A[ε]`, and two dual numbers commute exactly under the two conditions above.
 
 Bean `qou-l6k7`. No `Module`, `Submodule` or `classical`; the quotient is the ring
 congruence of the two-sided ideal.
@@ -114,5 +117,26 @@ theorem dual_commute_iff (t j : A × A) :
         (t.1 * j.2 - j.2 * t.1) + (t.2 * j.1 - j.1 * t.2) = 0) := by
   obtain ⟨h1, h2⟩ := dual_commutator t j
   rw [← h1, ← h2, sub_eq_zero, sub_eq_zero, Prod.ext_iff]
+
+/-! ## The pairs are Mathlib's dual numbers -/
+
+/-- `dualMul` is multiplication in Mathlib's `DualNumber A = A[ε]`, read off in the
+components `(fst, snd)`. -/
+theorem dualNumber_mul_eq (x y : DualNumber A) :
+    (TrivSqZeroExt.fst (x * y), TrivSqZeroExt.snd (x * y)) =
+      dualMul (TrivSqZeroExt.fst x, TrivSqZeroExt.snd x) (TrivSqZeroExt.fst y, TrivSqZeroExt.snd y) := by
+  simp [dualMul, TrivSqZeroExt.fst_mul]
+
+/-- **First-order Noether condition in `A[ε]`.** Two dual numbers commute iff their
+order-zero parts commute and `[t₀, j₁] + [t₁, j₀] = 0`. -/
+theorem dualNumber_commute_iff (t j : DualNumber A) :
+    Commute t j ↔
+      (TrivSqZeroExt.fst t * TrivSqZeroExt.fst j - TrivSqZeroExt.fst j * TrivSqZeroExt.fst t = 0 ∧
+        (TrivSqZeroExt.fst t * TrivSqZeroExt.snd j - TrivSqZeroExt.snd j * TrivSqZeroExt.fst t) +
+          (TrivSqZeroExt.snd t * TrivSqZeroExt.fst j - TrivSqZeroExt.fst j * TrivSqZeroExt.snd t) = 0) := by
+  have h := dual_commute_iff (TrivSqZeroExt.fst t, TrivSqZeroExt.snd t)
+    (TrivSqZeroExt.fst j, TrivSqZeroExt.snd j)
+  rw [← dualNumber_mul_eq, ← dualNumber_mul_eq] at h
+  rw [← h, Commute, SemiconjBy, Prod.mk.injEq, TrivSqZeroExt.ext_iff]
 
 end QOU.Core.IdealizerNoetherLadder

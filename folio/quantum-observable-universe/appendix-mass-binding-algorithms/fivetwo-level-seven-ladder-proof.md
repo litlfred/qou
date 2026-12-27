@@ -53,12 +53,12 @@ $$
 7T_3 = -14L_1 + 14L_w + (13L_1 - 14L_w) = -L_1 .
 $$
 
-In each case the coefficient $2$ of $L_w$ in $T_k$ is what makes the $14L_w$ terms cancel, so the free unknown drops out. Tracing the adjugate rows back to the original instances gives the explicit certificate of the statement,
+In each case the coefficient $2$ of $L_w$ in $T_k$ is what makes the $14L_w$ terms cancel, so the free unknown drops out. Tracing the adjugate rows back to the original instances gives the explicit certificate of the statement, with each $h$ read as its left-hand side minus its right-hand side,
 
 $$
-7T_1 = h_A - 4h_B + 2h_C, \qquad
-7T_2 = 4h_A - 2h_B + h_C, \qquad
-7T_3 = 2h_A - h_B + 4h_C ,
+7T_1 - 17L_1 = h_A - 4h_B + 2h_C, \qquad
+7T_2 - 5L_1 = 4h_A - 2h_B + h_C, \qquad
+7T_3 + L_1 = 2h_A - h_B + 4h_C ,
 $$
 
 each an integer combination, which can be checked by expanding the right-hand sides after Step 1. In every row the absolute values of the coefficients are $1$, $2$ and $4$, the quadratic residues modulo $7$, each used once.

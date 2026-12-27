@@ -267,95 +267,6 @@ theorem markov_star_nonneg (y₁ y₂ t₁ t₂ : R)
 
 end StarForm
 
-section Degenerate
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- **A seminorm with a nonzero kernel gives an unbounded Connes sup.**
-
-THE LOAD-BEARING RESULT. Let `L` be the Lipschitz seminorm and `φ`, `ψ` two
-states. The Connes distance is `sup {|φ a − ψ a| : L a ≤ 1}`. Suppose some `k`
-has `L k = 0` while `φ k − ψ k ≠ 0` — exactly what a *degenerate* Gram form
-supplies, its radical being the kernel. Then for every scalar `t` the element
-`a + t·k` still satisfies the constraint (`L` is absolutely homogeneous and
-subadditive, so `L (a + t·k) ≤ L a`), while the objective grows linearly in `t`.
-So no finite bound exists: for any proposed bound `M` there is an admissible
-element exceeding it.
-
-Stated as "no upper bound" rather than "= ∞" to stay inside an ordered field
-without adjoining a top element. -/
-theorem lip_kernel_forces_unbounded
-    (L : R → R) (obj : R → R) (k : R) (M : R)
-    (hLk : L k = 0)
-    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
-    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
-    (a : R) (hadm : L a ≤ 1) (hsep : 0 < obj k) :
-    ∃ b : R, L b ≤ 1 ∧ M < obj b := by
-  -- pick t large enough that obj a + t * obj k exceeds M
-  refine ⟨a + ((M - obj a) / obj k + 1) * k, ?_, ?_⟩
-  · have := hsub a ((M - obj a) / obj k + 1)
-    rw [hLk, mul_zero, add_zero] at this
-    exact le_trans this hadm
-  · rw [hlin]
-    have hk : obj k ≠ 0 := ne_of_gt hsep
-    have : (M - obj a) / obj k * obj k = M - obj a := div_mul_cancel₀ _ hk
-    nlinarith [this, hsep]
-
-/-- **…so a degenerate Gram form blocks the distance construction.**
-
-Contrapositive packaging of the above: if the Connes distance IS finite —
-i.e. some `M` bounds the objective over the admissible set — then no kernel
-element separates the two states. Under convention D the Markov–Gram form has a
-nontrivial radical, so the construction must first quotient by it. -/
-theorem finite_distance_forces_trivial_kernel
-    (L : R → R) (obj : R → R) (k : R) (M : R)
-    (hbound : ∀ b : R, L b ≤ 1 → obj b ≤ M)
-    (hLk : L k = 0)
-    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
-    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
-    (a : R) (hadm : L a ≤ 1) :
-    ¬ (0 < obj k) := by
-  intro hsep
-  obtain ⟨b, hb, hMb⟩ :=
-    lip_kernel_forces_unbounded L obj k M hLk hsub hlin a hadm hsep
-  exact absurd (hbound b hb) (not_le.mpr hMb)
-
-end Degenerate
-
-section DiracCoefficients
-
-variable {R : Type*} [Field R]
-
-/-- **The Reeb coefficient of the categorical Dirac operator is `ℏ_q`.**
-
-`D_∇ = q⁻¹∇ + (1 − q⁻¹)ι_ξ∇`, and the corpus's quantum Planck constant is
-`ℏ_q = (q − 1)/q`. These are the same number, identically:
-
-    1 − q⁻¹ = (q − 1)/q.
-
-Measured agreement at `q₀`: `4.9e−32` at 30 dps, i.e. round-off. So `ℏ_q` is
-structurally the Reeb-direction *weight* in the Dirac operator — a step cost —
-rather than an independent length. Bears on `qou-adwi`: it supports reading the
-two competing "Planck lengths" as the Reeb *share* (`ℏ_q ≈ 0.0991`) and the
-normalising *total* (`ℓ_P ≡ 1`), rather than as contradictory values. -/
-theorem reeb_coefficient_eq_hbar_q (q : R) (hq : q ≠ 0) :
-    1 - q⁻¹ = (q - 1) / q := by
-  rw [eq_div_iff hq]; linear_combination (-1 : R) * mul_inv_cancel₀ hq
-
-/-- **…and the two Dirac coefficients are a convex combination.**
-
-`q⁻¹ + (1 − q⁻¹) = 1`. At `q₀` that is `90.09 %` gradient and `9.908 %` Reeb.
-The limits are `q = 1 ↦` pure gradient and `q → ∞ ↦` pure contact.
-
-CONSEQUENCE for `qou-5uj7`: because the operator MIXES the two directions, the
-metric it induces is *not* a pure Reeb step count at finite `q` — the gradient
-part carries nine times the weight. The target theorem
-"`d_Connes` = minimal Reeb step count" can hold only in the `q → ∞` limit. -/
-theorem dirac_coefficients_convex (q : R) :
-    q⁻¹ + (1 - q⁻¹) = 1 := by ring
-
-end DiracCoefficients
-
 section BranchingWeights
 
 /-!
@@ -423,40 +334,38 @@ theorem zero_weight_block_erasable {ι : Type*} [DecidableEq ι] (s : Finset ι)
 
 end Erasure
 
-section Branching
+/-! ## Ring forms
 
-variable {R : Type*} [Field R]
+The degenerate-form, Dirac-coefficient, branching, antisymmetric-weight and band statements
+hold over any commutative ring with `Ring.inverse` and unit hypotheses (the ordered ones over
+an ordered commutative ring). The field statements are corollaries, gathered in one final
+`[Field R]` section. -/
 
-/-- **The isospin triplet weight is a sum over the Bratteli branching.**
+section RingFormsComm
 
-`μ₊ · (q + q⁻¹) = z + q⁻¹ = (q + q⁻¹)(y₍₃₎ + y₍₂,₁₎)`, from the two
-normalisations alone. The `(1³)` weight cancels identically — its character
-value `−q⁻¹` at `σ` is exactly offset by its multiplicity `1` at the identity,
-which is the branching statement `(1³) ↓ (1²)`: the totally antisymmetric block
-of `H₃` restricts entirely to the *antisymmetric* block of `H₂`, so it cannot
-contribute to the symmetric (T = 1) weight.
+variable {R : Type*} [CommRing R]
 
-No hypothesis on `q` beyond the field axioms — `q⁻¹` enters only linearly, so
-`ring` never needs `q ≠ 0`. -/
-theorem mu_triplet_eq_branch (q z y₃ y₂₁ y₁₃ : R)
+/-- **The Reeb coefficient is `ℏ_q`**, over a commutative ring with `q` a unit. -/
+theorem reeb_coefficient_eq_hbar_qR (q : R) (hq : IsUnit q) :
+    1 - Ring.inverse q = (q - 1) * Ring.inverse q := by
+  linear_combination (-1 : R) * Ring.mul_inverse_cancel q hq
+
+/-- **The two Dirac coefficients are a convex combination**, over a commutative ring. -/
+theorem dirac_coefficients_convexR (q : R) : Ring.inverse q + (1 - Ring.inverse q) = 1 := by ring
+
+/-- **The isospin triplet weight is a sum over the Bratteli branching**, over a commutative
+ring (`q⁻¹ = Ring.inverse q` enters linearly, so no hypothesis on `q`). -/
+theorem mu_triplet_eq_branchR (q z y₃ y₂₁ y₁₃ : R)
     (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z) :
-    z + q⁻¹ = (q + q⁻¹) * (y₃ + y₂₁) := by
-  linear_combination (-1 : R) * hz - q⁻¹ * hone
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * y₁₃ = z) :
+    z + Ring.inverse q = (q + Ring.inverse q) * (y₃ + y₂₁) := by
+  linear_combination (-1 : R) * hz - Ring.inverse q * hone
 
-/-- **The isospin singlet weight is the complementary sum over the branching.**
-
-`μ₋ · (q + q⁻¹) = q − z = (q + q⁻¹)(y₍₂,₁₎ + y₍₁³₎)`. Now it is `y₍₃₎` that
-cancels — `(3) ↓ (2)`, the totally symmetric block restricts entirely to the
-symmetric block of `H₂` and cannot reach T = 0.
-
-Together with the previous theorem this reproduces the whole `H₂ ⊂ H₃` Bratteli
-diagram from two normalisations, and it makes `μ₊ + μ₋ = 1` a corollary of
-`tr_M(1) = 1` rather than an independent fact. -/
-theorem mu_singlet_eq_branch (q z y₃ y₂₁ y₁₃ : R)
+/-- **The isospin singlet weight is the complementary branching sum**, over a commutative ring. -/
+theorem mu_singlet_eq_branchR (q z y₃ y₂₁ y₁₃ : R)
     (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
-    (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z) :
-    q - z = (q + q⁻¹) * (y₂₁ + y₁₃) := by
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * y₁₃ = z) :
+    q - z = (q + Ring.inverse q) * (y₂₁ + y₁₃) := by
   linear_combination hz - q * hone
 
 /-- **`μ₊ + μ₋ = 1` is the normalisation seen through the branching.**
@@ -477,13 +386,286 @@ theorem branch_sum_eq_one (y₃ y₂₁ y₁₃ : R)
     (y₃ + y₂₁) + (y₂₁ + y₁₃) = 1 := by
   linear_combination hone
 
+/-- `μ₊ + μ₋ = 1` with `q + q⁻¹` a unit, over a commutative ring. -/
+theorem mu_sum_eq_one_triviallyR (q z : R) (hs : IsUnit (q + Ring.inverse q)) :
+    (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q)
+      + (q - z) * Ring.inverse (q + Ring.inverse q) = 1 := by
+  linear_combination Ring.mul_inverse_cancel _ hs
+
+/-- **With the `(1³)` block the radical, `μ₋ = y₍₂,₁₎`**, over a commutative ring. -/
+theorem mu_singlet_eq_y21_of_radicalR (q z y₃ y₂₁ : R) (hs : IsUnit (q + Ring.inverse q))
+    (hone : y₃ + 2 * y₂₁ + 0 = 1)
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * 0 = z) :
+    (q - z) * Ring.inverse (q + Ring.inverse q) = y₂₁ := by
+  have h := mu_singlet_eq_branchR q z y₃ y₂₁ 0 hone hz
+  rw [h, add_zero]
+  linear_combination y₂₁ * Ring.mul_inverse_cancel _ hs
+
+/-- The triplet counterpart, over a commutative ring. -/
+theorem mu_triplet_eq_one_sub_y21_of_radicalR (q z y₃ y₂₁ : R) (hs : IsUnit (q + Ring.inverse q))
+    (hone : y₃ + 2 * y₂₁ + 0 = 1)
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * 0 = z) :
+    (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) = 1 - y₂₁ := by
+  have h := mu_triplet_eq_branchR q z y₃ y₂₁ 0 hone hz
+  have hy : y₃ + y₂₁ = 1 - y₂₁ := by linear_combination hone
+  rw [h, hy]
+  linear_combination (1 - y₂₁) * Ring.mul_inverse_cancel _ hs
+
+/-- **The antisymmetric weight in closed form**, over a commutative ring with `q` and
+`q² − 1` units. -/
+theorem antisym_weight_closed_formR (q z y₃ y₂₁ y₁₃ : R) (hq : IsUnit q)
+    (hq1 : IsUnit (q ^ 2 - 1))
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * y₁₃ = z)
+    (he : q ^ 3 * y₃ + (-(Ring.inverse q ^ 3)) * y₁₃ = (q - Ring.inverse q) * z ^ 2 + z) :
+    y₁₃ * ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
+      = q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) := by
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse q = Q at e hz he
+  have hz2 : q ^ 2 * y₃ + (q ^ 2 - 1) * y₂₁ - y₁₃ = q * z := by
+    linear_combination q * hz + (y₂₁ + y₁₃) * e
+  have he2 : q ^ 6 * y₃ - y₁₃ = (q ^ 2 - 1) * q ^ 2 * z ^ 2 + q ^ 3 * z := by
+    linear_combination q ^ 3 * he + (q ^ 2 * y₁₃ * Q ^ 2 - q ^ 2 * z ^ 2 + q * y₁₃ * Q + y₁₃) * e
+  apply hq1.mul_left_cancel
+  linear_combination q ^ 6 * (q ^ 2 - 1) * hone - 2 * q ^ 6 * hz2 + (q ^ 2 + 1) * he2
+
+/-- **Convention D annihilates the sign block**, over a commutative ring. -/
+theorem antisym_weight_eq_zero_of_conventionDR (q z y₃ y₂₁ y₁₃ : R) (hq : IsUnit q)
+    (hq1 : IsUnit (q ^ 2 - 1))
+    (hden : IsUnit ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)))
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * y₁₃ = z)
+    (he : q ^ 3 * y₃ + (-(Ring.inverse q ^ 3)) * y₁₃ = (q - Ring.inverse q) * z ^ 2 + z)
+    (hD : z * (q ^ 2 + 1) = q ^ 3) :
+    y₁₃ = 0 := by
+  have h := antisym_weight_closed_formR q z y₃ y₂₁ y₁₃ hq hq1 hone hz he
+  rw [hD, sub_self, mul_zero] at h
+  exact hden.mul_left_eq_zero.mp h
+
+/-- **Bundled branching-identity package**, over a commutative ring. -/
+theorem branching_identity_isospin_weights_packageR (q z y₃ y₂₁ y₁₃ : R)
+    (hs : IsUnit (q + Ring.inverse q))
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - Ring.inverse q) * y₂₁ + (-Ring.inverse q) * y₁₃ = z) :
+    (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) = y₃ + y₂₁ ∧
+    (q - z) * Ring.inverse (q + Ring.inverse q) = y₂₁ + y₁₃ ∧
+    (IsUnit q → IsUnit (q ^ 2 - 1) → IsUnit ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1)) →
+      q ^ 3 * y₃ + (-(Ring.inverse q ^ 3)) * y₁₃ = (q - Ring.inverse q) * z ^ 2 + z →
+      z * (q ^ 2 + 1) = q ^ 3 →
+      y₁₃ = 0 ∧ (q - z) * Ring.inverse (q + Ring.inverse q) = y₂₁) := by
+  have es := Ring.mul_inverse_cancel _ hs
+  have hplus : (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) = y₃ + y₂₁ := by
+    rw [mu_triplet_eq_branchR q z y₃ y₂₁ y₁₃ hone hz]
+    linear_combination (y₃ + y₂₁) * es
+  have hminus : (q - z) * Ring.inverse (q + Ring.inverse q) = y₂₁ + y₁₃ := by
+    rw [mu_singlet_eq_branchR q z y₃ y₂₁ y₁₃ hone hz]
+    linear_combination (y₂₁ + y₁₃) * es
+  refine ⟨hplus, hminus, fun hq hq1 hden he hD => ?_⟩
+  have hy0 : y₁₃ = 0 :=
+    antisym_weight_eq_zero_of_conventionDR q z y₃ y₂₁ y₁₃ hq hq1 hden hone hz he hD
+  exact ⟨hy0, by rw [hminus, hy0, add_zero]⟩
+
+end RingFormsComm
+
+section RingFormsOrdered
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/-- The inverse of a positive unit is positive. -/
+theorem ringInverse_posR {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a :=
+  pos_of_mul_pos_right (by rw [Ring.mul_inverse_cancel a hu]; exact one_pos) ha.le
+
+/-- **A seminorm with a nonzero kernel gives an unbounded Connes sup**, over an ordered
+commutative ring, when the separating value `obj k` is a unit. -/
+theorem lip_kernel_forces_unboundedR
+    (L : R → R) (obj : R → R) (k : R) (M : R)
+    (hLk : L k = 0)
+    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
+    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
+    (a : R) (hadm : L a ≤ 1) (hsep : 0 < obj k) (hu : IsUnit (obj k)) :
+    ∃ b : R, L b ≤ 1 ∧ M < obj b := by
+  refine ⟨a + ((M - obj a) * Ring.inverse (obj k) + 1) * k, ?_, ?_⟩
+  · have := hsub a ((M - obj a) * Ring.inverse (obj k) + 1)
+    rw [hLk, mul_zero, add_zero] at this
+    exact le_trans this hadm
+  · rw [hlin]
+    have : (M - obj a) * Ring.inverse (obj k) * obj k = M - obj a := by
+      linear_combination (M - obj a) * Ring.inverse_mul_cancel _ hu
+    nlinarith [this, hsep]
+
+/-- **A finite distance forces a trivial kernel**, over an ordered commutative ring, for a
+unit separating value. -/
+theorem finite_distance_forces_trivial_kernelR
+    (L : R → R) (obj : R → R) (k : R) (M : R)
+    (hbound : ∀ b : R, L b ≤ 1 → obj b ≤ M)
+    (hLk : L k = 0)
+    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
+    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
+    (a : R) (hadm : L a ≤ 1) (hu : IsUnit (obj k)) :
+    ¬ (0 < obj k) := by
+  intro hsep
+  obtain ⟨b, hb, hMb⟩ :=
+    lip_kernel_forces_unboundedR L obj k M hLk hsub hlin a hadm hsep hu
+  exact absurd (hbound b hb) (not_le.mpr hMb)
+
+/-- **The T = 1 weight is above the interface ceiling**, over an ordered commutative ring. -/
+theorem mu_triplet_above_ceilingR (q z : R) (hs : 0 < q + Ring.inverse q)
+    (hu : IsUnit (q + Ring.inverse q))
+    (hred : z * (q + Ring.inverse q) < z + Ring.inverse q) :
+    z < (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) := by
+  have h := mul_lt_mul_of_pos_right hred (ringInverse_posR hs hu)
+  have e : z * (q + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) = z := by
+    linear_combination z * Ring.mul_inverse_cancel _ hu
+  linarith
+
+/-- **The T = 0 weight is below the interface floor**, over an ordered commutative ring. -/
+theorem mu_singlet_below_floorR (q z h : R) (hs : 0 < q + Ring.inverse q)
+    (hu : IsUnit (q + Ring.inverse q))
+    (hred : q - z < (z - h) * (q + Ring.inverse q)) :
+    (q - z) * Ring.inverse (q + Ring.inverse q) < z - h := by
+  have h' := mul_lt_mul_of_pos_right hred (ringInverse_posR hs hu)
+  have e : (z - h) * (q + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) = z - h := by
+    linear_combination (z - h) * Ring.mul_inverse_cancel _ hu
+  linarith
+
+/-- **The admissible band sits strictly between the isospin weights**, over an ordered
+commutative ring. -/
+theorem band_strictly_betweenR (q z h d : R) (hs : 0 < q + Ring.inverse q)
+    (hu : IsUnit (q + Ring.inverse q))
+    (hlo : q - z < (z - h) * (q + Ring.inverse q))
+    (hhi : z * (q + Ring.inverse q) < z + Ring.inverse q)
+    (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
+    (q - z) * Ring.inverse (q + Ring.inverse q) < z + d ∧
+      z + d < (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) := by
+  constructor
+  · exact lt_of_lt_of_le (mu_singlet_below_floorR q z h hs hu hlo) (by linarith)
+  · exact lt_of_le_of_lt (by linarith) (mu_triplet_above_ceilingR q z hs hu hhi)
+
+/-- **No admissible interface element equals an isospin weight**, over an ordered
+commutative ring. -/
+theorem interface_never_equals_isospin_weightR (q z h d : R) (hs : 0 < q + Ring.inverse q)
+    (hu : IsUnit (q + Ring.inverse q))
+    (hlo : q - z < (z - h) * (q + Ring.inverse q))
+    (hhi : z * (q + Ring.inverse q) < z + Ring.inverse q)
+    (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
+    z + d ≠ (q - z) * Ring.inverse (q + Ring.inverse q) ∧
+      z + d ≠ (z + Ring.inverse q) * Ring.inverse (q + Ring.inverse q) := by
+  obtain ⟨h₁, h₂⟩ := band_strictly_betweenR q z h d hs hu hlo hhi hd_lo hd_hi
+  exact ⟨ne_of_gt h₁, ne_of_lt h₂⟩
+
+end RingFormsOrdered
+
+/-! ## Field forms (corollaries of the ring forms) -/
+
+section FieldForm
+
+variable {R : Type*} [Field R]
+
+/-- **A seminorm with a nonzero kernel gives an unbounded Connes sup.**
+
+THE LOAD-BEARING RESULT. Let `L` be the Lipschitz seminorm and `φ`, `ψ` two
+states. The Connes distance is `sup {|φ a − ψ a| : L a ≤ 1}`. Suppose some `k`
+has `L k = 0` while `φ k − ψ k ≠ 0` — exactly what a *degenerate* Gram form
+supplies, its radical being the kernel. Then for every scalar `t` the element
+`a + t·k` still satisfies the constraint (`L` is absolutely homogeneous and
+subadditive, so `L (a + t·k) ≤ L a`), while the objective grows linearly in `t`.
+So no finite bound exists: for any proposed bound `M` there is an admissible
+element exceeding it.
+
+Stated as "no upper bound" rather than "= ∞" to stay inside an ordered field
+without adjoining a top element. -/
+theorem lip_kernel_forces_unbounded [LinearOrder R] [IsStrictOrderedRing R]
+    (L : R → R) (obj : R → R) (k : R) (M : R)
+    (hLk : L k = 0)
+    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
+    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
+    (a : R) (hadm : L a ≤ 1) (hsep : 0 < obj k) :
+    ∃ b : R, L b ≤ 1 ∧ M < obj b :=
+  lip_kernel_forces_unboundedR L obj k M hLk hsub hlin a hadm hsep (isUnit_iff_ne_zero.mpr hsep.ne')
+
+/-- **…so a degenerate Gram form blocks the distance construction.**
+
+Contrapositive packaging of the above: if the Connes distance IS finite —
+i.e. some `M` bounds the objective over the admissible set — then no kernel
+element separates the two states. Under convention D the Markov–Gram form has a
+nontrivial radical, so the construction must first quotient by it. -/
+theorem finite_distance_forces_trivial_kernel [LinearOrder R] [IsStrictOrderedRing R]
+    (L : R → R) (obj : R → R) (k : R) (M : R)
+    (hbound : ∀ b : R, L b ≤ 1 → obj b ≤ M)
+    (hLk : L k = 0)
+    (hsub : ∀ a t : R, L (a + t * k) ≤ L a + |t| * L k)
+    (hlin : ∀ a t : R, obj (a + t * k) = obj a + t * obj k)
+    (a : R) (hadm : L a ≤ 1) :
+    ¬ (0 < obj k) := by
+  intro hsep
+  exact finite_distance_forces_trivial_kernelR L obj k M hbound hLk hsub hlin a hadm (isUnit_iff_ne_zero.mpr hsep.ne') hsep
+
+/-- **The Reeb coefficient of the categorical Dirac operator is `ℏ_q`.**
+
+`D_∇ = q⁻¹∇ + (1 − q⁻¹)ι_ξ∇`, and the corpus's quantum Planck constant is
+`ℏ_q = (q − 1)/q`. These are the same number, identically:
+
+    1 − q⁻¹ = (q − 1)/q.
+
+Measured agreement at `q₀`: `4.9e−32` at 30 dps, i.e. round-off. So `ℏ_q` is
+structurally the Reeb-direction *weight* in the Dirac operator — a step cost —
+rather than an independent length. Bears on `qou-adwi`: it supports reading the
+two competing "Planck lengths" as the Reeb *share* (`ℏ_q ≈ 0.0991`) and the
+normalising *total* (`ℓ_P ≡ 1`), rather than as contradictory values. -/
+theorem reeb_coefficient_eq_hbar_q (q : R) (hq : q ≠ 0) :
+    1 - q⁻¹ = (q - 1) / q := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using reeb_coefficient_eq_hbar_qR q (isUnit_iff_ne_zero.mpr hq)
+
+/-- **…and the two Dirac coefficients are a convex combination.**
+
+`q⁻¹ + (1 − q⁻¹) = 1`. At `q₀` that is `90.09 %` gradient and `9.908 %` Reeb.
+The limits are `q = 1 ↦` pure gradient and `q → ∞ ↦` pure contact.
+
+CONSEQUENCE for `qou-5uj7`: because the operator MIXES the two directions, the
+metric it induces is *not* a pure Reeb step count at finite `q` — the gradient
+part carries nine times the weight. The target theorem
+"`d_Connes` = minimal Reeb step count" can hold only in the `q → ∞` limit. -/
+theorem dirac_coefficients_convex (q : R) :
+    q⁻¹ + (1 - q⁻¹) = 1 := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using dirac_coefficients_convexR q
+
+/-- **The isospin triplet weight is a sum over the Bratteli branching.**
+
+`μ₊ · (q + q⁻¹) = z + q⁻¹ = (q + q⁻¹)(y₍₃₎ + y₍₂,₁₎)`, from the two
+normalisations alone. The `(1³)` weight cancels identically — its character
+value `−q⁻¹` at `σ` is exactly offset by its multiplicity `1` at the identity,
+which is the branching statement `(1³) ↓ (1²)`: the totally antisymmetric block
+of `H₃` restricts entirely to the *antisymmetric* block of `H₂`, so it cannot
+contribute to the symmetric (T = 1) weight.
+
+No hypothesis on `q` beyond the field axioms — `q⁻¹` enters only linearly, so
+`ring` never needs `q ≠ 0`. -/
+theorem mu_triplet_eq_branch (q z y₃ y₂₁ y₁₃ : R)
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z) :
+    z + q⁻¹ = (q + q⁻¹) * (y₃ + y₂₁) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_triplet_eq_branchR q z y₃ y₂₁ y₁₃ hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
+
+/-- **The isospin singlet weight is the complementary sum over the branching.**
+
+`μ₋ · (q + q⁻¹) = q − z = (q + q⁻¹)(y₍₂,₁₎ + y₍₁³₎)`. Now it is `y₍₃₎` that
+cancels — `(3) ↓ (2)`, the totally symmetric block restricts entirely to the
+symmetric block of `H₂` and cannot reach T = 0.
+
+Together with the previous theorem this reproduces the whole `H₂ ⊂ H₃` Bratteli
+diagram from two normalisations, and it makes `μ₊ + μ₋ = 1` a corollary of
+`tr_M(1) = 1` rather than an independent fact. -/
+theorem mu_singlet_eq_branch (q z y₃ y₂₁ y₁₃ : R)
+    (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
+    (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z) :
+    q - z = (q + q⁻¹) * (y₂₁ + y₁₃) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_singlet_eq_branchR q z y₃ y₂₁ y₁₃ hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
+
 /-- The `μ`-side statement, for the record and to show it is *not* where the
 content lives: it needs neither `hone` nor `hz`, only that `q + q⁻¹ ≠ 0`. -/
 theorem mu_sum_eq_one_trivially (q z : R) (hs : q + q⁻¹ ≠ 0) :
     (z + q⁻¹) / (q + q⁻¹) + (q - z) / (q + q⁻¹) = 1 := by
-  rw [← add_div]
-  have : z + q⁻¹ + (q - z) = q + q⁻¹ := by ring
-  rw [this, div_self hs]
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_sum_eq_one_triviallyR q z (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs))
 
 /-- **THE PUNCHLINE. When the `(1³)` block is the radical, the isospin singlet
 does not notice.**
@@ -504,9 +686,7 @@ theorem mu_singlet_eq_y21_of_radical (q z y₃ y₂₁ : R) (hs : q + q⁻¹ ≠
     (hone : y₃ + 2 * y₂₁ + 0 = 1)
     (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * 0 = z) :
     (q - z) / (q + q⁻¹) = y₂₁ := by
-  have h := mu_singlet_eq_branch q z y₃ y₂₁ 0 hone hz
-  rw [h, add_zero, mul_comm]
-  exact mul_div_cancel_right₀ _ hs
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_singlet_eq_y21_of_radicalR q z y₃ y₂₁ (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs)) hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
 
 /-- The triplet counterpart, for completeness: with `y₍₁³₎ = 0`,
 `μ₊ = y₍₃₎ + y₍₂,₁₎ = 1 − y₍₂,₁₎`, i.e. `0.75270211325196540159` at `q₀`. -/
@@ -514,16 +694,7 @@ theorem mu_triplet_eq_one_sub_y21_of_radical (q z y₃ y₂₁ : R) (hs : q + q�
     (hone : y₃ + 2 * y₂₁ + 0 = 1)
     (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * 0 = z) :
     (z + q⁻¹) / (q + q⁻¹) = 1 - y₂₁ := by
-  have h := mu_triplet_eq_branch q z y₃ y₂₁ 0 hone hz
-  have hy : y₃ + y₂₁ = 1 - y₂₁ := by linear_combination hone
-  rw [h, hy, mul_comm]
-  exact mul_div_cancel_right₀ _ hs
-
-end Branching
-
-section AntisymmetricWeight
-
-variable {R : Type*} [Field R]
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_triplet_eq_one_sub_y21_of_radicalR q z y₃ y₂₁ (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs)) hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
 
 /-- **The antisymmetric weight in closed form — the premise, not a hypothesis.**
 
@@ -561,14 +732,8 @@ theorem antisym_weight_closed_form (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
     (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z)
     (he : q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z) :
     y₁₃ * ((q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1))
-      = q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) := by
-  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have hz2 : q ^ 2 * y₃ + (q ^ 2 - 1) * y₂₁ - y₁₃ = q * z := by
-    linear_combination q * hz + (y₂₁ + y₁₃) * e
-  have he2 : q ^ 6 * y₃ - y₁₃ = (q ^ 2 - 1) * q ^ 2 * z ^ 2 + q ^ 3 * z := by
-    linear_combination q ^ 3 * he + (q ^ 2 * y₁₃ * q⁻¹ ^ 2 - q ^ 2 * z ^ 2 + q * y₁₃ * q⁻¹ + y₁₃) * e
-  apply mul_left_cancel₀ hq1
-  linear_combination q ^ 6 * (q ^ 2 - 1) * hone - 2 * q ^ 6 * hz2 + (q ^ 2 + 1) * he2
+      = q ^ 2 * (z - q) * (z * (q ^ 2 + 1) - q ^ 3) :=
+  antisym_weight_closed_formR q z y₃ y₂₁ y₁₃ (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq1) hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using he)
 
 /-- **Convention D is exactly the trace that annihilates the sign block.**
 
@@ -598,10 +763,9 @@ theorem antisym_weight_eq_zero_of_conventionD (q z y₃ y₂₁ y₁₃ : R) (hq
     (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z)
     (he : q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z)
     (hD : z * (q ^ 2 + 1) = q ^ 3) :
-    y₁₃ = 0 := by
-  have h := antisym_weight_closed_form q z y₃ y₂₁ y₁₃ hq hq1 hone hz he
-  rw [hD, sub_self, mul_zero] at h
-  exact (mul_eq_zero.mp h).resolve_right hden
+    y₁₃ = 0 :=
+  antisym_weight_eq_zero_of_conventionDR q z y₃ y₂₁ y₁₃ (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq1) (isUnit_iff_ne_zero.mpr hden) hone
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using he) hD
 
 /-- **Bundled package for `prop:branching-identity-isospin-weights`.**
     Under the two Markov-trace normalisations `tr_M(1) = 1` and `tr_M(σ) = z` on `H_3(q)`
@@ -619,22 +783,10 @@ theorem branching_identity_isospin_weights_package (q z y₃ y₂₁ y₁₃ : R
       q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z →
       z * (q ^ 2 + 1) = q ^ 3 →
       y₁₃ = 0 ∧ (q - z) / (q + q⁻¹) = y₂₁) := by
-  have hplus : (z + q⁻¹) / (q + q⁻¹) = y₃ + y₂₁ := by
-    rw [mu_triplet_eq_branch q z y₃ y₂₁ y₁₃ hone hz, mul_comm]
-    exact mul_div_cancel_right₀ _ hs
-  have hminus : (q - z) / (q + q⁻¹) = y₂₁ + y₁₃ := by
-    rw [mu_singlet_eq_branch q z y₃ y₂₁ y₁₃ hone hz, mul_comm]
-    exact mul_div_cancel_right₀ _ hs
-  refine ⟨hplus, hminus, fun hq hq1 hden he hD => ?_⟩
-  have hy0 : y₁₃ = 0 :=
-    antisym_weight_eq_zero_of_conventionD q z y₃ y₂₁ y₁₃ hq hq1 hden hone hz he hD
-  exact ⟨hy0, by rw [hminus, hy0, add_zero]⟩
-
-end AntisymmetricWeight
-
-section AntisymmetricWeightOrdered
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+  obtain ⟨h1, h2, h3⟩ := branching_identity_isospin_weights_packageR q z y₃ y₂₁ y₁₃ (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs)) hone (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz)
+  refine ⟨by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h1, by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using h2, fun hq hq1 hden he hD => ?_⟩
+  obtain ⟨a, b⟩ := h3 (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq1) (isUnit_iff_ne_zero.mpr hden) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using he) hD
+  exact ⟨a, by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using b⟩
 
 /-- Over an ordered field the denominator hypothesis discharges itself: both
 factors are sums of even powers and `1`, hence strictly positive at every `q`.
@@ -643,21 +795,15 @@ Ordering is the weakest thing that decides it, so this stays generic rather
 than specialising to `ℝ` — §7c, and it keeps this file free of
 `Mathlib.Data.Real.Basic`. (`LinearOrderedField` is deprecated in this Mathlib;
 the three-class spelling is its replacement.) -/
-theorem antisym_weight_eq_zero_of_conventionD' (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
+theorem antisym_weight_eq_zero_of_conventionD' [LinearOrder R] [IsStrictOrderedRing R] (q z y₃ y₂₁ y₁₃ : R) (hq : q ≠ 0)
     (hq1 : q ^ 2 - 1 ≠ 0)
     (hone : y₃ + 2 * y₂₁ + y₁₃ = 1)
     (hz : q * y₃ + (q - q⁻¹) * y₂₁ + (-q⁻¹) * y₁₃ = z)
     (he : q ^ 3 * y₃ + (-(q⁻¹ ^ 3)) * y₁₃ = (q - q⁻¹) * z ^ 2 + z)
     (hD : z * (q ^ 2 + 1) = q ^ 3) :
     y₁₃ = 0 :=
-  antisym_weight_eq_zero_of_conventionD q z y₃ y₂₁ y₁₃ hq hq1
-    (by positivity) hone hz he hD
-
-end AntisymmetricWeightOrdered
-
-section BandSeparation
-
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+  antisym_weight_eq_zero_of_conventionDR q z y₃ y₂₁ y₁₃ (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr hq1) (isUnit_iff_ne_zero.mpr (by positivity)) hone
+    (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hz) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using he) hD
 
 /-!
 ### …and the interface family cannot realise either isospin weight
@@ -704,9 +850,9 @@ Bean `qou-o3ta`.
 `μ₊ > z`. The hypothesis is the reduced inequality `z(q + q⁻¹) < z + q⁻¹`, which
 for `z = q³/(q²+1)` is equivalent to `q⁵ − q⁴ + q³ − q² − 1 < 0` and so holds for
 `q < 1.249852…`. At `q₀` the two sides are `1.23205` and `1.51361`. -/
-theorem mu_triplet_above_ceiling (q z : R) (hs : 0 < q + q⁻¹)
-    (hred : z * (q + q⁻¹) < z + q⁻¹) : z < (z + q⁻¹) / (q + q⁻¹) :=
-  (lt_div_iff₀ hs).mpr hred
+theorem mu_triplet_above_ceiling [LinearOrder R] [IsStrictOrderedRing R] (q z : R) (hs : 0 < q + q⁻¹)
+    (hred : z * (q + q⁻¹) < z + q⁻¹) : z < (z + q⁻¹) / (q + q⁻¹) := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_triplet_above_ceilingR q z (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs) (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs.ne')) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hred)
 
 /-- **The T = 0 weight is below the interface floor.**
 
@@ -715,21 +861,19 @@ theorem mu_triplet_above_ceiling (q z : R) (hs : 0 < q + q⁻¹)
 `0.811654`, and the boundary is at `q = 1.465571`. Under C the inequality
 FAILS — `μ₋` is inside the band there — so this theorem is stated as a
 conditional and its hypothesis must be checked per convention. -/
-theorem mu_singlet_below_floor (q z h : R) (hs : 0 < q + q⁻¹)
-    (hred : q - z < (z - h) * (q + q⁻¹)) : (q - z) / (q + q⁻¹) < z - h :=
-  (div_lt_iff₀ hs).mpr hred
+theorem mu_singlet_below_floor [LinearOrder R] [IsStrictOrderedRing R] (q z h : R) (hs : 0 < q + q⁻¹)
+    (hred : q - z < (z - h) * (q + q⁻¹)) : (q - z) / (q + q⁻¹) < z - h := by
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using mu_singlet_below_floorR q z h (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs) (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs.ne')) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hred)
 
 /-- **The whole admissible band sits strictly between the two isospin weights.**
 
 Every `μ = z + d` with `d ∈ [−h, 0]` satisfies `μ₋ < μ < μ₊`. Combining
 `mu_mem_Icc` (the band) with the two separations above. -/
-theorem band_strictly_between (q z h d : R) (hs : 0 < q + q⁻¹)
+theorem band_strictly_between [LinearOrder R] [IsStrictOrderedRing R] (q z h d : R) (hs : 0 < q + q⁻¹)
     (hlo : q - z < (z - h) * (q + q⁻¹)) (hhi : z * (q + q⁻¹) < z + q⁻¹)
     (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
     (q - z) / (q + q⁻¹) < z + d ∧ z + d < (z + q⁻¹) / (q + q⁻¹) := by
-  constructor
-  · exact lt_of_lt_of_le (mu_singlet_below_floor q z h hs hlo) (by linarith)
-  · exact lt_of_le_of_lt (by linarith) (mu_triplet_above_ceiling q z hs hhi)
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using band_strictly_betweenR q z h d (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs) (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs.ne')) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hlo) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hhi) hd_lo hd_hi
 
 /-- **Therefore no admissible interface element equals an isospin weight.**
 
@@ -742,14 +886,13 @@ A repair must therefore change the *arena*, not the parameter — option C5,
 enlarging `H₃` to `H₄`, or a genuinely different pairing between the isospin
 label and the bond. Tuning `d`, choosing a crossing sign, or picking a different
 `q` cannot close a gap the band is on the wrong side of. -/
-theorem interface_never_equals_isospin_weight (q z h d : R) (hs : 0 < q + q⁻¹)
+theorem interface_never_equals_isospin_weight [LinearOrder R] [IsStrictOrderedRing R] (q z h d : R) (hs : 0 < q + q⁻¹)
     (hlo : q - z < (z - h) * (q + q⁻¹)) (hhi : z * (q + q⁻¹) < z + q⁻¹)
     (hd_lo : -h ≤ d) (hd_hi : d ≤ 0) :
     z + d ≠ (q - z) / (q + q⁻¹) ∧ z + d ≠ (z + q⁻¹) / (q + q⁻¹) := by
-  obtain ⟨h₁, h₂⟩ := band_strictly_between q z h d hs hlo hhi hd_lo hd_hi
-  exact ⟨ne_of_gt h₁, ne_of_lt h₂⟩
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using interface_never_equals_isospin_weightR q z h d (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs) (isUnit_iff_ne_zero.mpr (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hs.ne')) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hlo) (by simpa only [Ring.inverse_eq_inv', div_eq_mul_inv] using hhi) hd_lo hd_hi
 
-end BandSeparation
+end FieldForm
 
 end BranchingWeights
 

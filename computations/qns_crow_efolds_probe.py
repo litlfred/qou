@@ -22,7 +22,7 @@ Part 1 — Exact Crow (1970) symmetric-mode dispersion relation:
 
 Part 2 — Phase-1 approach e-folds and viscous cap:
   Along d^2(t) = d0^2 - (Gamma/pi) t, integrating sigma(t) = s* Gamma/(2 pi d^2(t))
-  to the earlier of the strain-race overlap d^2_strain = d0^2 rho^(2/3)
+  to the earlier of the strain-race overlap d^2_strain = d0^2 rho^(1/2)
   (rho = V_{1,0}/d0^2) and the viscous Lamb-Oseen overlap d^2_visc =
   (4 nu d0^2 + r a0^2)/(r + 4 nu) gives N_e = (s*/2) ln(d0^2/d^2_ov) and
   A = exp(N_e), verified against 140-dps Gauss-Legendre quadrature.
@@ -165,7 +165,7 @@ def main() -> None:
         s_star = mp.mpf(s_lbl)
         for rho_tag, rho_str in RHO_LABELS:
             rho = mp.mpf(rho_str)
-            d2_strain = d0sq * rho ** (mp.mpf(2) / 3)
+            d2_strain = d0sq * rho ** (mp.mpf(1) / 2)
             d2_ov = max(d2_strain, d2_visc)
             ne_closed = (s_star / 2) * mp.log(d0sq / d2_ov)
             ne_num = efolds_quadrature(s_star, d0sq, d2_ov, gamma)
@@ -188,10 +188,10 @@ def main() -> None:
     s_ref = mp.mpf("0.8")
     rho1 = mp.mpf("1e-4")
     rho2 = mp.mpf("1e-8")
-    ne1 = (s_ref / 3) * mp.log(1 / rho1)
-    ne2 = (s_ref / 3) * mp.log(1 / rho2)
+    ne1 = (s_ref / 4) * mp.log(1 / rho1)
+    ne2 = (s_ref / 4) * mp.log(1 / rho2)
     slope = (ne2 - ne1) / (mp.log(1 / rho2) - mp.log(1 / rho1))
-    slope_err = abs(slope - s_ref / 3)
+    slope_err = abs(slope - s_ref / 4)
 
     w.add_data("power_law_exponent", fmt(slope))
     w.add_data("max_rel_err_closed_vs_numeric", fmt(max_rel_err))
@@ -220,7 +220,7 @@ def main() -> None:
         source=f"mpmath Gauss-Legendre at 140 dps; max rel err {mp.nstr(max_rel_err, 4)}",
     )
     w.add_assertion(
-        "Crow amplification during approach is FINITE, power-law (exponent s*/3 "
+        "Crow amplification during approach is FINITE, power-law (exponent s*/4 "
         "in the inviscid strain race), and uniformly capped by (r+4*nu)/(4*nu) "
         "when viscous core growth engages earlier",
         computed=bool(all_finite and all_capped and slope_err < mp.mpf("1e-120")),

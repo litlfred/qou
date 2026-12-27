@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-wick-rotation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-wick-rotation",
+  "kind": "proposition",
+  "title": "The categorical Wick rotation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-laplace",
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-wick-rotation"
+  ],
+  "cites": [
+    "references/kauffman1987"
+  ],
+  "tags": [
+    "wick-rotation",
+    "laplace",
+    "fourier",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.WickRotation.categorical_wick_rotation",
+  "text": "categorical-wick-rotation.md",
+  "provenance": "authored"
+}

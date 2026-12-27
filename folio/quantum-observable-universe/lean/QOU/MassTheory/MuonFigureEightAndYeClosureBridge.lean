@@ -90,13 +90,6 @@ private lemma inv_unit_bounds {x xi : R} (hx : x * xi = 1) (hx1 : 1 < x) :
     linarith
   exact ⟨hxi_pos, by linarith, by linarith⟩
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exfalso
-    have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact not_lt_of_ge h1 hax
-  · exact hpos
-
 end Helpers
 
 /-! ## §1. Pillar 1 — Exact `(q_p, q_μ, q_α)` Elasticity Jacobian & `y_e(q)` VEV-Cancellation No-Go -/
@@ -339,7 +332,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hQ_pos : 0 < Q := by
     have hmul : q * Q = (q - 1) ^ 2 := by dsimp only [Q]; unfold bulkGapQ; linear_combination hq
-    exact pos_of_mul_pos_left hq_pos (by rw [hmul]; exact pow_pos (sub_pos.mpr hq1) 2)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact pow_pos (sub_pos.mpr hq1) 2) hq_pos.le
   have hdisc_eq := (fig8_a_polynomial_jones_lock_and_discriminant hM (one_mul (1 : R))).2.2.1.1
   have hM4_pos : 0 < M ^ 4 := pow_pos hM_pos 4
   have hM8_pos : 0 < M ^ 8 := pow_pos hM_pos 8
@@ -357,7 +350,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
       rw [hsq]
       have hnn : 0 ≤ (2 * M ^ 4 * L + (-M ^ 8 + M ^ 6 + 2 * M ^ 4 + M ^ 2 - 1)) ^ 2 := sq_nonneg _
       linarith
-    exact pos_of_mul_pos_left (by linarith) hpos
+    exact pos_of_mul_pos_right hpos (le_of_lt (by linarith))
   have hQ_lo : 1 < 110 * Q := by
     have hmul : 100 * q * (110 * Q - 1) = 110 * (10 * q - 11) ^ 2 + 210 * (10 * q - 11) := by
       dsimp only [Q]; unfold bulkGapQ; linear_combination 11000 * hq
@@ -365,7 +358,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
       rw [hmul]
       have hnn : 0 ≤ 110 * (10 * q - 11) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
       linarith
-    have hsub : 0 < 110 * Q - 1 := pos_of_mul_pos_left (by linarith) hpos
+    have hsub : 0 < 110 * Q - 1 := pos_of_mul_pos_right hpos (le_of_lt (by linarith))
     linarith
   have hjones_eq := (fig8_a_polynomial_jones_lock_and_discriminant hM (one_mul (1 : R))).2.1.2
   have hcusp_gt : 3 < 110 * (jones41 q qi - 1) := by
@@ -409,7 +402,7 @@ theorem fig8_a_polynomial_no_real_longitude_and_2loop_cusp_obstruction
     have hsub : 0 < V * (1000000 * d_s2 - 386) := by
       have hid : V * (1000000 * d_s2 - 386) = 1000000 * (V * d_s2) - 386 * V := by ring
       rw [hid, hd_s2]; linarith
-    have := pos_of_mul_pos_left hV_pos hsub
+    have := pos_of_mul_pos_right hsub hV_pos.le
     linarith
   exact ⟨⟨hdisc_neg, hno_real⟩, ⟨hQ_lo, hcusp_gt⟩, ⟨hs2_lo, hs2_hi, hds2_gt⟩⟩
 

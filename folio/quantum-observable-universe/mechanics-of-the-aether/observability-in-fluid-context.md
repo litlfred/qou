@@ -1,4 +1,4 @@
-Before defining [NS regularity](#def:ns-regular-qou), the QOU observability axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ is clarified structurally within the fluid-dynamical setting.
+Before [NS regularity](#def:ns-regular-qou) is defined, this remark restates the QOU observability axiom $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ in fluid terms.
 
 **Categorical statement.**
 No morphism $\phi \colon \mathbf{1} \to \mathrm{Ad}(A)$ exists within $\mathbf{C}$. The adjoint representation of the Frobenius--Hopf object $A$ admits no trivial sub-object.

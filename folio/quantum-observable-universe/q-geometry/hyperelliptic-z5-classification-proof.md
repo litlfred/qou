@@ -1,6 +1,6 @@
 Write $K$ for the function field of $X$ and $x$ for the coordinate of $\mathbb{P}^1$ pulled back by $\pi$, so that $K$ has degree $2$ over $k(x)$ and $\iota$ is the nontrivial automorphism of $K$ over $k(x)$.
 
-**The equation.** Take $y_0 \in K$ outside $k(x)$. It satisfies $y_0^2 + b y_0 + c = 0$ with $b, c \in k(x)$, and since $2 \neq 0$ the element $y_1 = y_0 + b/2$ has $y_1^2 \in k(x)$. Write $y_1^2 = p/q$ with polynomials $p, q$, and $pq = a^2 f$ with $f$ squarefree. Then $y = q y_1 / a$ satisfies
+**The equation.** Take $y_0 \in K$ outside $k(x)$. It satisfies $y_0^2 + b y_0 + c = 0$ with $b, c \in k(x)$, and since $2 \neq 0$ the element $y_1 = y_0 + b/2$ has $y_1^2 \in k(x)$. Write $y_1^2 = r_1/r_2$ with polynomials $r_1, r_2$, and $r_1 r_2 = a^2 f$ with $f$ squarefree. Then $y = r_2 y_1 / a$ satisfies
 
 $$
 y^2 = f(x), \qquad K = k(x)(y), \qquad \iota(y) = -y .
@@ -36,4 +36,4 @@ so $(x, z, y) \mapsto (ux, z, ey)$ is an isomorphism from $X$ to $\mathcal{X}_5$
 
 Hence $X \cong \mathcal{X}_5$.
 
-**In genus $2$ the symmetry need not be assumed to commute with $\iota$.** Let $X$ have genus $2$ and let $\phi$ be any automorphism of order $5$. Since $l(W) = 2 > 0$ for a canonical divisor $W$, we may take $W$ effective, of degree $2$. As $L(W)$ contains the constants, it is spanned by $1$ and a function $h \notin k$. The degree $[K : k(h)]$ is the degree of the divisor of poles of $h$, which is at most $\deg W = 2$, so $h$ is a hyperelliptic coordinate. The automorphism $\phi$ carries $W$ to a canonical divisor, which is $W + (r)$ for a function $r$, so it carries $L(W)$ to $r^{-1}L(W)$. Hence $r = \phi(1)\,r$ and $r\,\phi(h)$ lie in $k + kh$, so $\phi(h)$ lies in $k(h)$, and $\phi$ preserves $k(h)$. By the argument above with $x = h$, $X \cong \mathcal{X}_5$. $\square$
+**In genus $2$ the symmetry need not be assumed to commute with $\iota$.** Let $X$ have genus $2$ and let $\phi$ be any automorphism of order $5$. Since $l(W) = 2 > 0$ for a canonical divisor $W$, one may take $W$ effective, of degree $2$. As $L(W)$ contains the constants, it is spanned by $1$ and a function $h \notin k$. The degree $[K : k(h)]$ is the degree of the divisor of poles of $h$, which is at most $\deg W = 2$, so $h$ is a hyperelliptic coordinate. The automorphism $\phi$ carries $W$ to a canonical divisor, which is $W + (r)$ for a function $r$, so it carries $L(W)$ to $r^{-1}L(W)$. Hence $r = \phi(1)\,r$ and $r\,\phi(h)$ lie in $k + kh$, so $\phi(h)$ lies in $k(h)$, and $\phi$ preserves $k(h)$. By the argument above with $x = h$, $X \cong \mathcal{X}_5$. $\square$

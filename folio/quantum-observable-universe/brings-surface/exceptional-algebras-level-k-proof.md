@@ -20,7 +20,7 @@ $$
 $$
 This is proved by induction on $i$. The channel for $i + 1$ is obtained from the one for $i$ by adding a cup of one strand, and the double crossing of the new strand with the old ones is known from the twists of $V_{i+1}$, $V_i$ and $V_1$.
 
-The hypothesis says that $B^{2(k+2)} = -1$. For $E_6$ we have $B^{24} = -1$ and $i = 6$. The channels in use are $m = 0$ and $m = 3$, and (2) gives $\rho = 1$ for both. For $E_8$ we have $B^{60} = -1$. The channels in use are $m = 0, 5, 9$ for $i = 10$ and $i = 18$, and $m = 0$ for $i = 28$. Again (2) gives $\rho = 1$ every time. So each $u_i$ commutes with itself. Everything commutes with the unit, and this finishes the case $E_6$.
+The hypothesis says that $B^{2(k+2)} = -1$. For $E_6$ one has $B^{24} = -1$ and $i = 6$. The channels in use are $m = 0$ and $m = 3$, and (2) gives $\rho = 1$ for both. For $E_8$ one has $B^{60} = -1$. The channels in use are $m = 0, 5, 9$ for $i = 10$ and $i = 18$, and $m = 0$ for $i = 28$. Again (2) gives $\rho = 1$ every time. So each $u_i$ commutes with itself. Everything commutes with the unit, and this finishes the case $E_6$.
 
 *Step 5: different summands of $E_8$.* Write $a = u_{10}$ and $c = u_{28}$. The fusion rules give $V_{28} \otimes V_{10} \cong V_{18}$. The element $c\,a$ generates $F(V_{28} \otimes V_{10})$, since $c$ can be cancelled by pairing it with another $c$. So the elements over $V_{18}$ are the restrictions of multiples of $c\,a$, and moving $c$ past $a$ gives $c\,a$ times a scalar $s$.
 

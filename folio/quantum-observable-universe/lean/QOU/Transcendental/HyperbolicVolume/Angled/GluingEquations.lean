@@ -20,7 +20,8 @@ namespace QOU.HyperbolicVolume.Angled
 
 /-- **Futer–Guéritaud, Proposition 2.5**, the completeness criterion.
 Cited result: angled-survey#proposition:2.5 (part; missing: the metric that the edge equations
-alone give, which is `exists_hyperbolicAtlas`) -/
+alone give; the whole proposition is
+`futer_gueritaud_proposition_2_5`) -/
 theorem gluingEquations : GluingEquations := by
   intro n _ G h hc hr p hp hE
   constructor

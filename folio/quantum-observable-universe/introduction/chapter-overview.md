@@ -11,7 +11,7 @@ which is the ordinary covariant derivative at $q = 1$. Coupled to a state $\psi 
 $$
   \mathcal{L}_q(\nabla, \psi) = \mathcal{D}_\nabla^{2} + \psi^{\ast} \otimes \mathcal{D}_\nabla\psi \in \mathrm{End}_{\mathbf{C}}(A),
 $$
-and its trace is a [categorical action](#def:categorical-action). The [canonical action](#prop:qou-canonical-action) adds one term from the curvature of $\int_A$, which no power of $\mathcal{D}_\nabla$ can supply ([powers of the Dirac operator](#prop:dirac-power-expansion)); reading that term as gravity is a [named choice](#sec:introduction-named-choices) (N28). Varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$, and varying in $\nabla$ gives the discrete Ampère law in the abelian finite case ([variational equations](#prop:variational-equations)); the general Yang–Mills-type and Einstein-type equations are [a conjecture](#conj:variational-einstein-yang-mills).
+and its trace is a [categorical action](#def:categorical-action). The [canonical action](#prop:qou-canonical-action) adds one term from the curvature of $\int_A$, which no power of $\mathcal{D}_\nabla$ can supply ([powers of the Dirac operator](#prop:dirac-power-expansion)); reading that term as gravity is a [named choice](#sec:introduction-named-choices) (N28). Varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$, and varying in $\nabla$ gives the discrete Ampère law in the abelian finite case ([variational equations](#prop:variational-equations)); with a $q$-wedge product the [Yang–Mills equation](#prop:yang-mills-twisted) has a correction, and the [Einstein equation](#prop:einstein-equation-frame-variation) comes from varying the frame, given N28.
 
 [*Models of QOUs*](#chap:models-qou) shows the axioms realised over the real numbers, over $p$-adic numbers and over finite fields. The real model is the one that meets experiment; the others are arithmetic mirrors of it. The state space is :refterm[Bring's surface]{#brings-surface}, of genus four.
 
@@ -30,7 +30,7 @@ and its trace is a [categorical action](#def:categorical-action). The [canonical
 
 [*The Mass Endomorphism*](#chap:mass-endomorphism) defines mass as a trace: the Jones–Markov trace of the :refterm[Hecke mass element]{#hecke-mass-element}, paired with a complex volume whose real part gives binding energy and whose imaginary part gives $\beta$-decay energy.
 
-[*$q$-Hyperbolic Geometry*](#chap:climax-volume-mass) connects that trace to the geometry of the knot's complement, where the volume over $\hbar_q^2$ enters the [topological mass formula](#conj:topological-mass-formula).
+[*$q$-Hyperbolic Geometry*](#chap:climax-volume-mass) sets that trace beside the geometry of the knot's complement, whose volume over $\hbar_q^2$ is the [vacuum volume scale](#def:vacuum-volume-scale).
 
 [*Mass Analysis*](#chap:mass-theory) puts it together into one exact pipeline over $\mathbb{Q}(q)$, calibrated by three measurements and nothing else. The proton relation $m_{\mathfrak{p}}/m_e = 2\,\mathrm{Vol}(4_1)F_{\mathrm{Bor}}(q)/\hbar_q^{2} - 12$ fixes $q_0$.
 

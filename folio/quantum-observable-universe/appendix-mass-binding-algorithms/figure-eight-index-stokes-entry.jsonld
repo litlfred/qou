@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-index-stokes-entry",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-index-stokes-entry",
+  "kind": "proposition",
+  "title": "The index of the figure-eight knot is its first Stokes entry, to all orders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-triality",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-index-stokes-entry"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2013",
+    "references/garoufalidis2012"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "q-series",
+    "stokes",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes",
+  "text": "figure-eight-index-stokes-entry.md",
+  "provenance": "authored"
+}

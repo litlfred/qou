@@ -1,0 +1,9 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:tetrahedron-index-triality",
+  of: "prop:tetrahedron-index-triality",
+  title: "Proof: The threefold symmetry of the tetrahedron index",
+  uses: ["prop:tetrahedron-index-triality"],
+  lean: { ref: "qou:QOU.QBeta.TetIndexTriality.triality_holds" },
+});

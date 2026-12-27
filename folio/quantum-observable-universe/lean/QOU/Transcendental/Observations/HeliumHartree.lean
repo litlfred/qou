@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.NewtonShell
+import QOU.Transcendental.Nuclear.NewtonShell.IntegrableRadialNewton
 import QOU.Observations.HeliumScaleBalance
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.Calculus.FDeriv.Norm
@@ -46,24 +47,6 @@ theorem moment (k : ℕ) {b : ℝ} (hb : 0 < b) :
   have : (0 : ℝ) < k.factorial / b ^ (k + 1) := by positivity
   exact this.ne h'
 
-/-- Radial integrals on `ℝ³`. -/
-theorem integral_radial (f : ℝ → ℝ) :
-    ∫ x : E3, f ‖x‖ = 4 * π * ∫ r in Ioi (0 : ℝ), r ^ 2 * f r := by
-  have h := integral_fun_norm_addHaar (volume : Measure E3) f
-  have hv : (volume : Measure E3).real (Metric.ball 0 1) = π * 4 / 3 := by
-    rw [Measure.real, EuclideanSpace.volume_ball_fin_three]
-    simp; positivity
-  rw [h, hv]
-  simp only [finrank_euclideanSpace, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-  norm_num
-  ring
-
-/-- Convergence of radial integrals on `ℝ³`. -/
-theorem integrable_radial {f : ℝ → ℝ} :
-    Integrable (fun x : E3 => f ‖x‖) ↔ IntegrableOn (fun r => r ^ 2 * f r) (Ioi 0) := by
-  have h := integrable_fun_norm_addHaar (volume : Measure E3) (f := f)
-  simpa using h
-
 /-- The `1s` orbital of scale `1/c`. -/
 noncomputable def orbital (c : ℝ) (x : E3) : ℝ := √(c ^ 3 / π) * exp (-(c * ‖x‖))
 
@@ -74,62 +57,9 @@ theorem measurable_density (c : ℝ) : Measurable (density c) := by unfold densi
 
 variable {c : ℝ}
 
-theorem density_nonneg (hc : 0 < c) (r : ℝ) : 0 ≤ density c r := by unfold density; positivity
-
 theorem orbital_sq (hc : 0 < c) (x : E3) : orbital c x ^ 2 = density c ‖x‖ := by
   rw [orbital, density, mul_pow, sq_sqrt (by positivity), ← exp_nat_mul]
   congr 2; push_cast; ring
-
-/-- The orbital is normalised. -/
-theorem orbital_normalised (hc : 0 < c) :
-    Integrable (fun x => orbital c x ^ 2) ∧ ∫ x, orbital c x ^ 2 = 1 := by
-  simp only [orbital_sq hc]
-  obtain ⟨h1, h2⟩ := moment 2 (b := 2 * c) (by positivity)
-  have e : (fun r => r ^ 2 * density c r) = fun r => c ^ 3 / π * (r ^ 2 * exp (-(2 * c * r))) := by
-    ext r; unfold density; ring
-  constructor
-  · rw [integrable_radial, e]; exact h1.const_mul _
-  · rw [integral_radial, e, integral_const_mul, h2]
-    field_simp; norm_num [Nat.factorial]; try ring
-
-/-- The attraction integral `∫ φ² / ‖x‖ = c`. -/
-theorem orbital_attraction (hc : 0 < c) :
-    Integrable (fun x => orbital c x ^ 2 / ‖x‖) ∧ ∫ x, orbital c x ^ 2 / ‖x‖ = c := by
-  simp only [orbital_sq hc]
-  obtain ⟨h1, h2⟩ := moment 1 (b := 2 * c) (by positivity)
-  have e : EqOn (fun r => c ^ 3 / π * (r ^ 1 * exp (-(2 * c * r))))
-      (fun r => r ^ 2 * (density c r / r)) (Ioi 0) := fun r hr => by
-    have : r ≠ 0 := ne_of_gt hr
-    simp only [density]; field_simp
-  constructor
-  · rw [integrable_radial (f := fun r => density c r / r)]
-    exact IntegrableOn.congr_fun (h1.const_mul _) e measurableSet_Ioi
-  · rw [integral_radial (fun r => density c r / r), ← setIntegral_congr_fun measurableSet_Ioi e,
-      integral_const_mul, h2]
-    field_simp; norm_num [Nat.factorial]; try ring
-
-theorem norm_fderiv_orbital (hc : 0 < c) {x : E3} (hx : x ≠ 0) :
-    ‖fderiv ℝ (orbital c) x‖ = c * orbital c x := by
-  have hn : DifferentiableAt ℝ (fun y : E3 => ‖y‖) x := (contDiffAt_norm ℝ hx).differentiableAt le_rfl
-  have h : HasFDerivAt (orbital c)
-      ((√(c ^ 3 / π) * (exp (-(c * ‖x‖)) * -c)) • fderiv ℝ (fun y : E3 => ‖y‖) x) x := by
-    have h1 := ((hn.hasFDerivAt.const_mul c).neg.exp).const_mul √(c ^ 3 / π)
-    convert h1 using 1
-    ext v; simp; ring
-  rw [h.fderiv, norm_smul, norm_fderiv_norm hn, mul_one, Real.norm_eq_abs, abs_mul, abs_mul,
-    abs_neg, abs_of_pos hc, abs_of_pos (exp_pos _), abs_of_nonneg (sqrt_nonneg _), orbital]
-  ring
-
-/-- The kinetic integral `∫ ‖∇φ‖² = c²`. -/
-theorem orbital_kinetic (hc : 0 < c) :
-    Integrable (fun x => ‖fderiv ℝ (orbital c) x‖ ^ 2) ∧
-      ∫ x, ‖fderiv ℝ (orbital c) x‖ ^ 2 = c ^ 2 := by
-  have e : (fun x => c ^ 2 * orbital c x ^ 2) =ᵐ[volume]
-      fun x => ‖fderiv ℝ (orbital c) x‖ ^ 2 := by
-    filter_upwards [compl_mem_ae_iff.2 (measure_singleton (0 : E3))] with x hx
-    rw [norm_fderiv_orbital hc hx, mul_pow]
-  obtain ⟨h1, h2⟩ := orbital_normalised hc
-  exact ⟨(h1.const_mul _).congr e, by rw [← integral_congr_ae e, integral_const_mul, h2, mul_one]⟩
 
 /-- The potential of the orbital at distance `a` from the nucleus. -/
 noncomputable def cloud (c a : ℝ) : ℝ := (1 - exp (-(2 * c * a)) * (1 + c * a)) / a
@@ -206,104 +136,10 @@ theorem orbital_potential (hc : 0 < c) {x : E3} (hx : x ≠ 0) :
   exact ⟨(integrable_radial_newton x (measurable_density c)).2 h1,
     (integral_radial_newton x (measurable_density c)).trans h2⟩
 
-/-- **The repulsion integral** `∬ φ(x)² φ(y)² / ‖x - y‖ = 5c/8`, over `ℝ³ × ℝ³`. -/
-theorem orbital_repulsion (hc : 0 < c) :
-    Integrable (fun p : E3 × E3 => orbital c p.1 ^ 2 * orbital c p.2 ^ 2 / ‖p.1 - p.2‖) ∧
-      ∫ p : E3 × E3, orbital c p.1 ^ 2 * orbital c p.2 ^ 2 / ‖p.1 - p.2‖ = 5 / 8 * c := by
-  have hc2 : 0 < 2 * c := by positivity
-  have hc4 : 0 < 4 * c := by positivity
-  obtain ⟨m1, w1⟩ := moment 1 hc2
-  obtain ⟨m2, w2⟩ := moment 1 hc4
-  obtain ⟨m3, w3⟩ := moment 2 hc4
-  have split : ∫ r in Ioi (0 : ℝ), (r ^ 1 * exp (-(2 * c * r)) - r ^ 1 * exp (-(4 * c * r)) -
-      c * (r ^ 2 * exp (-(4 * c * r)))) = (Nat.factorial 1 : ℝ) / (2 * c) ^ (1 + 1) -
-        (Nat.factorial 1 : ℝ) / (4 * c) ^ (1 + 1) - c * ((Nat.factorial 2 : ℝ) / (4 * c) ^ (2 + 1)) := by
-    rw [← w1, ← w2, ← w3, ← integral_const_mul]
-    exact (integral_sub (m1.sub m2) (m3.const_mul c)).trans
-      (congrArg (· - _) (integral_sub m1 m2))
-  have ae0 : ∀ᵐ x : E3, x ≠ 0 := compl_mem_ae_iff.2 (measure_singleton (0 : E3))
-  have e : EqOn (fun r => c ^ 3 / π * (r ^ 1 * exp (-(2 * c * r)) - r ^ 1 * exp (-(4 * c * r)) -
-      c * (r ^ 2 * exp (-(4 * c * r))))) (fun r => r ^ 2 * (density c r * cloud c r)) (Ioi 0) :=
-    fun r hr => by
-      have hr0 : r ≠ 0 := ne_of_gt hr
-      have hx : exp (-(4 * c * r)) = exp (-(2 * c * r)) * exp (-(2 * c * r)) := by
-        rw [← exp_add]; congr 1; ring
-      simp only [density, cloud, hx]; field_simp; ring
-  have hi : Integrable fun x : E3 => density c ‖x‖ * cloud c ‖x‖ := by
-    rw [integrable_radial (f := fun r => density c r * cloud c r)]
-    exact IntegrableOn.congr_fun (((m1.sub m2).sub (m3.const_mul c)).const_mul _) e
-      measurableSet_Ioi
-  have hv : ∫ x : E3, density c ‖x‖ * cloud c ‖x‖ = 5 / 8 * c := by
-    rw [integral_radial (fun r => density c r * cloud c r),
-      ← setIntegral_congr_fun measurableSet_Ioi e, integral_const_mul, split]
-    field_simp; norm_num [Nat.factorial]; try ring
-  have inner : ∀ x : E3, x ≠ 0 →
-      Integrable (fun y => orbital c x ^ 2 * orbital c y ^ 2 / ‖x - y‖) ∧
-      ∫ y, orbital c x ^ 2 * orbital c y ^ 2 / ‖x - y‖ = density c ‖x‖ * cloud c ‖x‖ := by
-    intro x hx
-    obtain ⟨h1, h2⟩ := orbital_potential hc hx
-    simp only [mul_div_assoc]
-    exact ⟨h1.const_mul _, by rw [integral_const_mul, h2, orbital_sq hc]⟩
-  have hint : Integrable
-      (fun p : E3 × E3 => orbital c p.1 ^ 2 * orbital c p.2 ^ 2 / ‖p.1 - p.2‖) := by
-    have hm : AEStronglyMeasurable
-        (fun p : E3 × E3 => orbital c p.1 ^ 2 * orbital c p.2 ^ 2 / ‖p.1 - p.2‖)
-        (volume.prod volume) := by
-      refine Measurable.aestronglyMeasurable ?_
-      unfold orbital; fun_prop
-    refine (integrable_prod_iff hm).2 ⟨ae0.mono fun x hx => (inner x hx).1, hi.congr ?_⟩
-    refine ae0.mono fun x hx => ?_
-    simp only
-    rw [← (inner x hx).2]
-    refine integral_congr_ae (.of_forall fun y => ?_)
-    exact (Real.norm_of_nonneg (by positivity)).symm
-  refine ⟨hint, ?_⟩
-  rw [show (volume : Measure (E3 × E3)) = volume.prod volume from rfl, integral_prod _ hint, ← hv]
-  exact integral_congr_ae (ae0.mono fun x hx => (inner x hx).2)
-
 /-- The energy of two electrons in one orbital `φ`, about a nucleus of charge `Z`: the quantum
 pressure of each electron, two attractions and one repulsion. -/
 noncomputable def energy (τ κ Z : ℝ) (φ : E3 → ℝ) : ℝ :=
   2 * (τ * ∫ x, ‖fderiv ℝ φ x‖ ^ 2) - 2 * (Z * κ * ∫ x, φ x ^ 2 / ‖x‖) +
     κ * ∫ p : E3 × E3, φ p.1 ^ 2 * φ p.2 ^ 2 / ‖p.1 - p.2‖
-
-/-- The energy of the orbital of scale `s` is the scale balance with `J = 5/8`. -/
-theorem energy_orbital (τ κ Z : ℝ) {s : ℝ} (hs : 0 < s) :
-    energy τ κ Z (orbital s⁻¹) = heliumEnergy τ κ Z (5 / 8) s := by
-  have hc : 0 < s⁻¹ := inv_pos.2 hs
-  rw [energy, (orbital_kinetic hc).2, (orbital_attraction hc).2, (orbital_repulsion hc).2,
-    heliumEnergy, scaleEnergy, Ring.inverse_eq_inv']
-  field_simp; ring
-
-/-- **`prop:helium-scale-balance`, from the integrals.** Let `φ_s` be the `1s` orbital of scale `s`.
-
-1. `φ_s²` is a probability density and the repulsion integral over `ℝ³ × ℝ³` converges to `5/(8s)`.
-2. The energy of two electrons in `φ_s` is `2τ/s² - (2Z - 5/8)κ/s`.
-3. It is at least `-(Z - 5/16)² κ²/(2τ)` for every `s > 0`, with equality at
-   `s = 4τ / ((2Z - 5/8)κ)` when this is positive. -/
-theorem helium_hartree {τ κ Z : ℝ} (hτ : 0 < τ) (hκ : 0 < κ) :
-    (∀ s : ℝ, 0 < s → ∫ x, orbital s⁻¹ x ^ 2 = 1 ∧
-      Integrable (fun p : E3 × E3 => orbital s⁻¹ p.1 ^ 2 * orbital s⁻¹ p.2 ^ 2 / ‖p.1 - p.2‖) ∧
-      ∫ p : E3 × E3, orbital s⁻¹ p.1 ^ 2 * orbital s⁻¹ p.2 ^ 2 / ‖p.1 - p.2‖ = 5 / 8 / s) ∧
-    (∀ s : ℝ, 0 < s → energy τ κ Z (orbital s⁻¹) = 2 * τ / s ^ 2 - (2 * Z - 5 / 8) * κ / s) ∧
-    (∀ s : ℝ, 0 < s → -(Z - 5 / 16) ^ 2 * (κ ^ 2 / (2 * τ)) ≤ energy τ κ Z (orbital s⁻¹)) ∧
-    (5 / 16 < Z → energy τ κ Z (orbital (4 * τ / ((2 * Z - 5 / 8) * κ))⁻¹) =
-      -(Z - 5 / 16) ^ 2 * (κ ^ 2 / (2 * τ))) := by
-  have form : ∀ s : ℝ, 0 < s →
-      energy τ κ Z (orbital s⁻¹) = 2 * τ / s ^ 2 - (2 * Z - 5 / 8) * κ / s := fun s hs => by
-    rw [energy_orbital τ κ Z hs, heliumEnergy, scaleEnergy, Ring.inverse_eq_inv']
-    field_simp
-  refine ⟨fun s hs => ?_, form, fun s hs => ?_, fun hZ => ?_⟩
-  · have hc : 0 < s⁻¹ := inv_pos.2 hs
-    exact ⟨(orbital_normalised hc).2, (orbital_repulsion hc).1, by
-      rw [(orbital_repulsion hc).2, div_eq_mul_inv (5 / 8 : ℝ)]⟩
-  · rw [form s hs, ← sub_nonneg]
-    have : 2 * τ / s ^ 2 - (2 * Z - 5 / 8) * κ / s - -(Z - 5 / 16) ^ 2 * (κ ^ 2 / (2 * τ)) =
-        (2 * τ / s - (Z - 5 / 16) * κ) ^ 2 / (2 * τ) := by field_simp; ring
-    rw [this]; positivity
-  · have h : 0 < 2 * Z - 5 / 8 := by linarith
-    rw [form _ (by positivity)]
-    have h' : Z - 5 / 16 ≠ 0 := by linarith
-    field_simp; ring
 
 end QOU.Observations.HeliumHartree

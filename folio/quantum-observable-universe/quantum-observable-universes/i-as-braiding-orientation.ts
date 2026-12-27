@@ -17,5 +17,6 @@ export default remark({
     "sec:linearisation-convention",
     "rem:laplace-fourier-wick-rotation",
     "prop:braiding-induced-ordering",
+    "prop:categorical-wick-rotation",
   ],
 });

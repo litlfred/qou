@@ -362,8 +362,9 @@ theorem exists_quartic (hg : genus k E = 3)
       have : (2 * algebraMap k E α) *
           (f₀ ^ 2 * f₁ ^ 2 + f₁ ^ 2 * f₂ ^ 2 + f₀ ^ 2 * f₂ ^ 2) = 0 := by linear_combination hrel'
       exact (mul_eq_zero.1 this).resolve_left (mul_ne_zero two_ne_zero hα')
-    field_simp
-    linear_combination h5
+    simp only [div_eq_mul_inv]
+    linear_combination f₂⁻¹ ^ 4 * h5 - (f₂ * f₂⁻¹ + 1) * (f₀ ^ 2 + f₁ ^ 2) * f₂⁻¹ ^ 2 *
+      mul_inv_cancel₀ hf2
   · have h0' : algebraMap k E α + algebraMap k E β ≠ 0 := by
       rw [← map_add]; exact (_root_.map_ne_zero _).2 h0
     have hq : (f₀ / f₂) ^ 4 + (f₁ / f₂) ^ 4 + 1 + algebraMap k E (2 * α / (α + β)) *

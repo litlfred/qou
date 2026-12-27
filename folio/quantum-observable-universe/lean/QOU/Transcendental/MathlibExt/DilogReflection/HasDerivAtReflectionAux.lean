@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLogMulLogOneSub
 import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 
 /-! Chain step of `QOU.Transcendental.MathlibExt.DilogReflection`: `hasDerivAt_reflectionAux`. Statement and proof unchanged. -/
 

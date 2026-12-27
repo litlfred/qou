@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
 
 /-!
 # Active Dynamical UV Atom `F7` — Form-C `1/α` Tree Normalization, 0L/1L/2L/3L Bring–Selberg Prefactor Ladder, & Non-Perturbative S-Dual Instanton `α`-Shielding
@@ -78,6 +79,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.F7AlphaBringSelbergNormalizationBridge
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Core Definitions & Constructive Ordered-Ring Helpers -/
 
 section CoreDefs
@@ -93,28 +96,6 @@ def bringBetti : ℕ := 2 * bringGenus
 /-- Magnitude of Euler characteristic `|χ(Σ₄)| = 2 g_Bring - 2 = 6`. -/
 def bringAbsEuler : ℕ := 2 * bringGenus - 2
 
-/-- Division-free balanced quantum integer `[k]_q` over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
-
-/-- Fundamental cleared identity `(q - qi) * [k]_q = q^k - qi^k` for every `k : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hinv : q * qi = 1) :
-    ∀ k : ℕ, (q - qi) * qInt q qi k = q ^ k - qi ^ k
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hinv (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hinv n
-      simp only [qInt]
-      calc
-        (q - qi) * ((q + qi) * qInt q qi (n + 1) - qInt q qi n)
-            = (q + qi) * ((q - qi) * qInt q qi (n + 1)) - (q - qi) * qInt q qi n := by ring
-        _ = (q + qi) * (q ^ (n + 1) - qi ^ (n + 1)) - (q ^ n - qi ^ n) := by rw [ih1, ih0]
-        _ = q ^ (n + 2) - qi ^ (n + 2) + (q * qi - 1) * (q ^ n - qi ^ n) := by ring
-        _ = q ^ (n + 2) - qi ^ (n + 2) := by rw [hinv]; ring
-
 /-- Bring `n = -1` 4D Selberg-zeta determinant `Z_{-1}(t) = (1 - t (1 - qi²))⁴`. -/
 def bringSelbergDetM1 (qi t : R) : R := (1 - t * (1 - qi ^ 2)) ^ 4
 
@@ -126,11 +107,6 @@ end CoreDefs
 section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · exact False.elim (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle) hax)
-  · exact hpos
 
 private lemma eq_zero_of_pos_mul_eq_zero {a x : R} (ha : 0 < a) (hax : a * x = 0) : x = 0 := by
   rcases lt_trichotomy x 0 with hlt | rfl | hgt
@@ -163,7 +139,7 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
 private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
     0 < qi ∧ qi < 1 := by
   have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_left hq0 (by rw [hinv]; norm_num)
+  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
   have h1 : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
   have hqi1 : qi < 1 := by nlinarith
   exact ⟨hqi0, hqi1⟩
@@ -178,14 +154,14 @@ private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
       linarith
 
 private lemma qInt_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) (n : ℕ) :
-    0 < qInt q qi (n + 1) := by
+    0 < qInt (q + qi) (n + 1) := by
   have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
   have hh : 0 < q - qi := by linarith
-  have hmul : (q - qi) * qInt q qi (n + 1) = q ^ (n + 1) - qi ^ (n + 1) :=
-    h_mul_qInt_eq q qi hinv (n + 1)
+  have hmul : (q - qi) * qInt (q + qi) (n + 1) = q ^ (n + 1) - qi ^ (n + 1) :=
+    sub_mul_qInt q qi hinv (n + 1)
   have hgt : 1 < q ^ (n + 1) := pow_gt_one_of_gt_one hq n
   have hlt : qi ^ (n + 1) < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 n
-  exact pos_of_mul_pos_left hh (by rw [hmul]; linarith)
+  exact pos_of_mul_pos_right (by rw [hmul]; linarith) hh.le
 
 end OrderedHelpers
 
@@ -213,11 +189,11 @@ theorem f7_tree_index_9_10_structural_identities
      (3 : ℤ) ^ 2 = 9 ∧
      4 * (9 * 10 : ℤ) = 3 * 120 ∧
      (9 : ℤ) + 10 = 19) ∧
-    (2 * (q * qInt q qi 9 * qInt q qi 10) =
-       qInt q qi 2 * qInt q qi 9 * qInt q qi 10 + (q - qi) * qInt q qi 9 * qInt q qi 10) ∧
-    (q * qInt q qi 9 * qInt q qi 10 - qi * qInt q qi 9 * qInt q qi 10 =
-       (q - qi) * qInt q qi 9 * qInt q qi 10) := by
-  have h2 : qInt q qi 2 = q + qi := by simp [qInt]
+    (2 * (q * qInt (q + qi) 9 * qInt (q + qi) 10) =
+       qInt (q + qi) 2 * qInt (q + qi) 9 * qInt (q + qi) 10 + (q - qi) * qInt (q + qi) 9 * qInt (q + qi) 10) ∧
+    (q * qInt (q + qi) 9 * qInt (q + qi) 10 - qi * qInt (q + qi) 9 * qInt (q + qi) 10 =
+       (q - qi) * qInt (q + qi) 9 * qInt (q + qi) 10) := by
+  have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
   refine ⟨⟨by norm_num, by unfold bringGenus; norm_num,
       by unfold bringBetti bringGenus; norm_num, by norm_num, by norm_num,
       by norm_num, by norm_num, by norm_num⟩, ?_, by ring⟩
@@ -236,48 +212,48 @@ theorem f7_schur_cassini_sum19_global_maximality
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hinv : q * qi = 1) (hq : 1 < q)
     (N j : ℕ) (hj : j ≤ N) (hj1 : 1 ≤ j) :
-    ((q - qi) ^ 2 * (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j)) =
-       (q - qi) ^ 2 * (qInt q qi j * qInt q qi (j + 1))) ∧
-    (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j) =
-       qInt q qi j * qInt q qi (j + 1)) ∧
-    (0 < q * qInt q qi N * qInt q qi (N + 1) - q * qInt q qi (N - j) * qInt q qi (N + 1 + j)) ∧
-    (q * qInt q qi 9 * qInt q qi 10 - q * qInt q qi 8 * qInt q qi 11 = q * qInt q qi 2 ∧
-     2 < q * qInt q qi 2) := by
+    ((q - qi) ^ 2 * (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) =
+       (q - qi) ^ 2 * (qInt (q + qi) j * qInt (q + qi) (j + 1))) ∧
+    (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j) =
+       qInt (q + qi) j * qInt (q + qi) (j + 1)) ∧
+    (0 < q * qInt (q + qi) N * qInt (q + qi) (N + 1) - q * qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) ∧
+    (q * qInt (q + qi) 9 * qInt (q + qi) 10 - q * qInt (q + qi) 8 * qInt (q + qi) 11 = q * qInt (q + qi) 2 ∧
+     2 < q * qInt (q + qi) 2) := by
   have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
   have hh_pos : 0 < q - qi := by linarith
   have hh2_pos : 0 < (q - qi) ^ 2 := pow_pos_of_pos hh_pos 2
   have hq0 : (0 : R) < q := by linarith
   -- Prove the cleared Schur-Cassini identity for arbitrary (N, j) with j <= N:
   have hsc_cleared :
-      (q - qi) ^ 2 * (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j)) =
-        (q - qi) ^ 2 * (qInt q qi j * qInt q qi (j + 1)) := by
-    have hN := h_mul_qInt_eq q qi hinv N
-    have hN1 := h_mul_qInt_eq q qi hinv (N + 1)
-    have hNj := h_mul_qInt_eq q qi hinv (N - j)
-    have hN1j := h_mul_qInt_eq q qi hinv (N + 1 + j)
-    have hj_eq := h_mul_qInt_eq q qi hinv j
-    have hj1_eq := h_mul_qInt_eq q qi hinv (j + 1)
+      (q - qi) ^ 2 * (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) =
+        (q - qi) ^ 2 * (qInt (q + qi) j * qInt (q + qi) (j + 1)) := by
+    have hN := sub_mul_qInt q qi hinv N
+    have hN1 := sub_mul_qInt q qi hinv (N + 1)
+    have hNj := sub_mul_qInt q qi hinv (N - j)
+    have hN1j := sub_mul_qInt q qi hinv (N + 1 + j)
+    have hj_eq := sub_mul_qInt q qi hinv j
+    have hj1_eq := sub_mul_qInt q qi hinv (j + 1)
     have hpow_sum : (N - j) + (N + 1 + j) = N + (N + 1) := by omega
     have hpow_diff : (N + 1 + j) = (N - j) + (2 * j + 1) := by omega
     have hq_inv_pow : ∀ m : ℕ, q ^ m * qi ^ m = 1 := fun m => by rw [← mul_pow, hinv, one_pow]
-    -- Expand LHS via h_mul_qInt_eq
+    -- Expand LHS via sub_mul_qInt
     have hLHS :
-        (q - qi) ^ 2 * (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j)) =
+        (q - qi) ^ 2 * (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) =
           ((q ^ N - qi ^ N) * (q ^ (N + 1) - qi ^ (N + 1)) -
             (q ^ (N - j) - qi ^ (N - j)) * (q ^ (N + 1 + j) - qi ^ (N + 1 + j))) := by
       calc
-        (q - qi) ^ 2 * (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j))
-            = ((q - qi) * qInt q qi N) * ((q - qi) * qInt q qi (N + 1)) -
-              ((q - qi) * qInt q qi (N - j)) * ((q - qi) * qInt q qi (N + 1 + j)) := by ring
+        (q - qi) ^ 2 * (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j))
+            = ((q - qi) * qInt (q + qi) N) * ((q - qi) * qInt (q + qi) (N + 1)) -
+              ((q - qi) * qInt (q + qi) (N - j)) * ((q - qi) * qInt (q + qi) (N + 1 + j)) := by ring
         _ = (q ^ N - qi ^ N) * (q ^ (N + 1) - qi ^ (N + 1)) -
             (q ^ (N - j) - qi ^ (N - j)) * (q ^ (N + 1 + j) - qi ^ (N + 1 + j)) := by
               rw [hN, hN1, hNj, hN1j]
     have hRHS :
-        (q - qi) ^ 2 * (qInt q qi j * qInt q qi (j + 1)) =
+        (q - qi) ^ 2 * (qInt (q + qi) j * qInt (q + qi) (j + 1)) =
           (q ^ j - qi ^ j) * (q ^ (j + 1) - qi ^ (j + 1)) := by
       calc
-        (q - qi) ^ 2 * (qInt q qi j * qInt q qi (j + 1))
-            = ((q - qi) * qInt q qi j) * ((q - qi) * qInt q qi (j + 1)) := by ring
+        (q - qi) ^ 2 * (qInt (q + qi) j * qInt (q + qi) (j + 1))
+            = ((q - qi) * qInt (q + qi) j) * ((q - qi) * qInt (q + qi) (j + 1)) := by ring
         _ = (q ^ j - qi ^ j) * (q ^ (j + 1) - qi ^ (j + 1)) := by rw [hj_eq, hj1_eq]
     rw [hLHS, hRHS]
     -- Simplify cross products using q^m * qi^m = 1
@@ -323,50 +299,50 @@ theorem f7_schur_cassini_sum19_global_maximality
       _ = q ^ j * q ^ (j + 1) + qi ^ j * qi ^ (j + 1) - qi ^ j * q ^ (j + 1) - q ^ j * qi ^ (j + 1) := by
             rw [hc5, hc6, hc7, hc8]
       _ = (q ^ j - qi ^ j) * (q ^ (j + 1) - qi ^ (j + 1)) := by ring
-  have hsc : qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j) =
-      qInt q qi j * qInt q qi (j + 1) := pos_mul_cancel_left hh2_pos hsc_cleared
-  have hj_pos : 0 < qInt q qi j := by
+  have hsc : qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j) =
+      qInt (q + qi) j * qInt (q + qi) (j + 1) := pos_mul_cancel_left hh2_pos hsc_cleared
+  have hj_pos : 0 < qInt (q + qi) j := by
     obtain ⟨m, rfl⟩ : ∃ m, j = m + 1 := ⟨j - 1, by omega⟩
     exact qInt_pos_of_gt_one hinv hq m
-  have hj1_pos : 0 < qInt q qi (j + 1) := qInt_pos_of_gt_one hinv hq j
+  have hj1_pos : 0 < qInt (q + qi) (j + 1) := qInt_pos_of_gt_one hinv hq j
   have hgap_pos :
-      0 < q * qInt q qi N * qInt q qi (N + 1) - q * qInt q qi (N - j) * qInt q qi (N + 1 + j) := by
+      0 < q * qInt (q + qi) N * qInt (q + qi) (N + 1) - q * qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j) := by
     have heq :
-        q * qInt q qi N * qInt q qi (N + 1) - q * qInt q qi (N - j) * qInt q qi (N + 1 + j) =
-          q * (qInt q qi N * qInt q qi (N + 1) - qInt q qi (N - j) * qInt q qi (N + 1 + j)) := by
+        q * qInt (q + qi) N * qInt (q + qi) (N + 1) - q * qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j) =
+          q * (qInt (q + qi) N * qInt (q + qi) (N + 1) - qInt (q + qi) (N - j) * qInt (q + qi) (N + 1 + j)) := by
       ring
     rw [heq, hsc]
     exact mul_pos hq0 (mul_pos hj_pos hj1_pos)
   -- Specialize to (9, 10) vs (8, 11) via j = 1:
   have h910_cleared :
-      (q - qi) ^ 2 * (qInt q qi 9 * qInt q qi 10 - qInt q qi 8 * qInt q qi 11) =
-        (q - qi) ^ 2 * qInt q qi 2 := by
-    have h9 := h_mul_qInt_eq q qi hinv 9
-    have h10 := h_mul_qInt_eq q qi hinv 10
-    have h8 := h_mul_qInt_eq q qi hinv 8
-    have h11 := h_mul_qInt_eq q qi hinv 11
-    have h2_def : qInt q qi 2 = q + qi := by simp [qInt]
+      (q - qi) ^ 2 * (qInt (q + qi) 9 * qInt (q + qi) 10 - qInt (q + qi) 8 * qInt (q + qi) 11) =
+        (q - qi) ^ 2 * qInt (q + qi) 2 := by
+    have h9 := sub_mul_qInt q qi hinv 9
+    have h10 := sub_mul_qInt q qi hinv 10
+    have h8 := sub_mul_qInt q qi hinv 8
+    have h11 := sub_mul_qInt q qi hinv 11
+    have h2_def : qInt (q + qi) 2 = q + qi := by simp [qInt]
     have hp8 : q ^ 8 * qi ^ 8 = 1 := by rw [← mul_pow, hinv, one_pow]
     have hp9 : q ^ 9 * qi ^ 9 = 1 := by rw [← mul_pow, hinv, one_pow]
     calc
-      (q - qi) ^ 2 * (qInt q qi 9 * qInt q qi 10 - qInt q qi 8 * qInt q qi 11)
-          = ((q - qi) * qInt q qi 9) * ((q - qi) * qInt q qi 10) -
-            ((q - qi) * qInt q qi 8) * ((q - qi) * qInt q qi 11) := by ring
+      (q - qi) ^ 2 * (qInt (q + qi) 9 * qInt (q + qi) 10 - qInt (q + qi) 8 * qInt (q + qi) 11)
+          = ((q - qi) * qInt (q + qi) 9) * ((q - qi) * qInt (q + qi) 10) -
+            ((q - qi) * qInt (q + qi) 8) * ((q - qi) * qInt (q + qi) 11) := by ring
       _ = (q ^ 9 - qi ^ 9) * (q ^ 10 - qi ^ 10) - (q ^ 8 - qi ^ 8) * (q ^ 11 - qi ^ 11) := by
             rw [h9, h10, h8, h11]
       _ = (q ^ 8 * qi ^ 8) * (q ^ 3 + qi ^ 3) - (q ^ 9 * qi ^ 9) * (q + qi) := by ring
       _ = (q ^ 3 + qi ^ 3) - (q + qi) := by rw [hp8, hp9]; ring
       _ = (q - qi) ^ 2 * (q + qi) + (q * qi - 1) * (q + qi) := by ring
-      _ = (q - qi) ^ 2 * qInt q qi 2 := by rw [hinv, h2_def]; ring
-  have h910 : qInt q qi 9 * qInt q qi 10 - qInt q qi 8 * qInt q qi 11 = qInt q qi 2 :=
+      _ = (q - qi) ^ 2 * qInt (q + qi) 2 := by rw [hinv, h2_def]; ring
+  have h910 : qInt (q + qi) 9 * qInt (q + qi) 10 - qInt (q + qi) 8 * qInt (q + qi) 11 = qInt (q + qi) 2 :=
     pos_mul_cancel_left hh2_pos h910_cleared
-  have h910_q : q * qInt q qi 9 * qInt q qi 10 - q * qInt q qi 8 * qInt q qi 11 = q * qInt q qi 2 := by
+  have h910_q : q * qInt (q + qi) 9 * qInt (q + qi) 10 - q * qInt (q + qi) 8 * qInt (q + qi) 11 = q * qInt (q + qi) 2 := by
     calc
-      q * qInt q qi 9 * qInt q qi 10 - q * qInt q qi 8 * qInt q qi 11
-          = q * (qInt q qi 9 * qInt q qi 10 - qInt q qi 8 * qInt q qi 11) := by ring
-      _ = q * qInt q qi 2 := by rw [h910]
-  have hq2_gt2 : 2 < q * qInt q qi 2 := by
-    have h2_def : qInt q qi 2 = q + qi := by simp [qInt]
+      q * qInt (q + qi) 9 * qInt (q + qi) 10 - q * qInt (q + qi) 8 * qInt (q + qi) 11
+          = q * (qInt (q + qi) 9 * qInt (q + qi) 10 - qInt (q + qi) 8 * qInt (q + qi) 11) := by ring
+      _ = q * qInt (q + qi) 2 := by rw [h910]
+  have hq2_gt2 : 2 < q * qInt (q + qi) 2 := by
+    have h2_def : qInt (q + qi) 2 = q + qi := by simp [qInt]
     rw [h2_def]
     have hq2_gt1 : 1 < q ^ 2 := pow_gt_one_of_gt_one hq 1
     calc
@@ -387,7 +363,7 @@ Over ANY strictly ordered commutative ring with `1 < q`, `q * qi = 1`:
 theorem f7_tree_framing_ladder_and_neighbor_separation
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
-    let P := qInt q qi 9 * qInt q qi 10
+    let P := qInt (q + qi) 9 * qInt (q + qi) 10
     (0 < P) ∧
     (qi ^ 2 * P < qi * P ∧ qi * P < P ∧ P < q * P ∧ q * P < q ^ 2 * P) ∧
     (∀ t : R, t * P < q * P - P ↔ t < q - 1) ∧
@@ -443,9 +419,9 @@ theorem f7_unified_bring_schwinger_loop_ladder_and_prefactor_uniqueness
     {piR q qi z0 Hq c2 c3 D3 D4 : R}
     (hpi : 3 < piR)
     (hz0 : 3 * piR * z0 = 2)
-    (hHq : 8 * piR * Hq = qInt q qi 2)
-    (hc2 : 64 * piR ^ 2 * c2 = qInt q qi 2 * D3)
-    (hc3 : 512 * piR ^ 3 * c3 = qInt q qi 2 * D4) :
+    (hHq : 8 * piR * Hq = qInt (q + qi) 2)
+    (hc2 : 64 * piR ^ 2 * c2 = qInt (q + qi) 2 * D3)
+    (hc3 : 512 * piR ^ 3 * c3 = qInt (q + qi) 2 * D4) :
     -- 0L Gauss-Bonnet:
     ((4 * piR * ((bringGenus : R) - 1)) * z0 = (bringBetti : R)) ∧
     -- 1L / 2L / 3L unified (8 pi)^L factorizations:
@@ -475,7 +451,7 @@ theorem f7_unified_bring_schwinger_loop_ladder_and_prefactor_uniqueness
     have hmul : (8 * piR) * (8 * piR * c2) = (8 * piR) * (Hq * D3) := by
       calc
         (8 * piR) * (8 * piR * c2) = 64 * piR ^ 2 * c2 := by ring
-        _ = qInt q qi 2 * D3 := hc2
+        _ = qInt (q + qi) 2 * D3 := hc2
         _ = (8 * piR * Hq) * D3 := by rw [← hHq]
         _ = (8 * piR) * (Hq * D3) := by ring
     exact pos_mul_cancel_left h8pi hmul
@@ -483,8 +459,8 @@ theorem f7_unified_bring_schwinger_loop_ladder_and_prefactor_uniqueness
     have hmul : (64 * piR ^ 2) * (8 * piR * c3 * D3) = (64 * piR ^ 2) * (c2 * D4) := by
       calc
         (64 * piR ^ 2) * (8 * piR * c3 * D3) = (512 * piR ^ 3 * c3) * D3 := by ring
-        _ = (qInt q qi 2 * D4) * D3 := by rw [hc3]
-        _ = (qInt q qi 2 * D3) * D4 := by ring
+        _ = (qInt (q + qi) 2 * D4) * D3 := by rw [hc3]
+        _ = (qInt (q + qi) 2 * D3) * D4 := by ring
         _ = (64 * piR ^ 2 * c2) * D4 := by rw [← hc2]
         _ = (64 * piR ^ 2) * (c2 * D4) := by ring
     exact pos_mul_cancel_left h64pi2 hmul
@@ -571,7 +547,7 @@ theorem f7_three_loop_quartic_convergence_and_ratio_bound
         (A3 * (A3 ^ 2 + A3 * A2 + A2 ^ 2 - T * (A3 + A2) - H)) * (A3 - A2)
             = A3 * (A3 - A2) * (A3 ^ 2 + A3 * A2 + A2 ^ 2 - T * (A3 + A2) - H) := by ring
         _ = c3 := hsec
-    have hsub := pos_of_mul_pos_left hprod_pos (by rw [hrew]; exact hc3_pos)
+    have hsub := pos_of_mul_pos_right (by rw [hrew]; exact hc3_pos) hprod_pos.le
     linarith
   have henv : A3 * (T ^ 2 - H) * (A3 - A2) ≤ c3 := by
     have hnonneg : 0 ≤ A3 * (A3 - A2) := mul_nonneg (le_of_lt hA3_pos) (le_of_lt (by linarith))
@@ -619,7 +595,7 @@ theorem f7_three_loop_quartic_convergence_and_ratio_bound
         (18768 * A2) * (A2 - 10000000000000 * (A3 - A2))
             = (18768 * A2) * A2 - (18768 * A2) * (10000000000000 * (A3 - A2)) := by ring
         _ > 0 := by linarith
-    have hfin := pos_of_mul_pos_left hcoeff_pos hdiff_pos
+    have hfin := pos_of_mul_pos_right hdiff_pos hcoeff_pos.le
     linarith
   exact ⟨hsec, hA3_gt_A2, henv, hsub_bound⟩
 
@@ -669,7 +645,7 @@ theorem f7_nonperturbative_sdual_instanton_alpha_shielding_nogo
       linarith
     have h2 : (5680 * c_inst) * E6_ppb < 1 * E6_ppb := by linarith
     have h3 : 0 < E6_ppb * (1 - 5680 * c_inst) := by linarith
-    have h4 := pos_of_mul_pos_left hE6_pos h3
+    have h4 := pos_of_mul_pos_right h3 hE6_pos.le
     linarith
   have h925 : 925 * sig1_ppb < E6_ppb := by linarith
   have hA2 : 18769 < A ^ 2 := by

@@ -9,6 +9,7 @@ export default proposition({
   uses: ["def:quantum-observable-universe", "prop:spin-labels"],
   tags: ["koide", "tau-lepton", "fibre-functor", "derived", "schur-weyl", "key-result"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "fix7 (owner standing rule 2026-12-11, cases 2 and 3): the statement now names the Lean hypotheses (12c a unit, the dimension weights, the rank condition) and concludes the cleared form 3‖u‖² = 2S² that `koide_fibre_generation_weight` proves. The q-dependent claims and the step 2, 4 and 5 readings moved to rem:koide-fibre-generation-weight-readings; the measured m_τ/m_e paragraph moved to rem:koide-fibre-generation-weight-comparison. The proof is rewritten to follow the Lean." },
     { kind: "status", date: "2026-12-08", body: "Lean `QOU.MassTheory.Backing.KoideFibreGenerationWeight` formalises steps 1, 2, 3 and 5 ring-first: the projection algebra (`balance_expand`, `three_normSq_sub_sq`, ordered floor `sq_sum_le_three_normSq`), a cyclic functional on the full matrix algebra is $c\\,\\mathrm{tr}$ (reusing `tracial_eq_smul_trace`), $\\binom{n}{2} = 1 \\Rightarrow n = 2$, and the balance at the dimension weights then gives $3\\lVert u\\rVert^2 = 2S^2$ (`koide_fibre_generation_weight`). Owner card answer \"Apply all 9\" (2026-12-08)." },
     {
       kind: "status",

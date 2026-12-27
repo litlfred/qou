@@ -12,7 +12,7 @@
   ],
   "label": "prf:q-gl-fiber-functor-sketch",
   "kind": "proof",
-  "title": "Fibre-functor mediation",
+  "title": "Sketch: the normalisation determines the equivalence",
   "tags": [
     "geometric-langlands",
     "proof-sketch"

@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
     validation: "leanok",
   },
-  uses: [ "prop:cellular-depth-filtration"],
+  uses: ["prop:cellular-depth-filtration", "prop:chern-simons-orientation"],
   cites: ["bloch2000", "neumann2004"],
   tags: [
     "two-filtration-bridge",
@@ -39,7 +39,7 @@ export default conjecture({
         "proof claimed $\\mathrm{bar}(e_\\lambda) = e_{\\lambda'}$. That is false: bar fixes " +
         "every $e_\\lambda$ (checked exactly in $H_2$). The transposing involution is the " +
         "Goldman involution $\\sigma_i \\mapsto -\\sigma_i^{-1}$. The statement is now marked " +
-        "conditional on `conj:two-filtration-bridge` and on matching that involution with " +
+        "conditional on the retired bridge conjecture and on matching that involution with " +
         "orientation reversal. Under §3b this block should become a `conjecture` (or a " +
         "non-degenerate conditional class); the Lean `bridge_map_general` is a projection " +
         "of a class field equal to its conclusion. Both are queued for the weak-proofs pass. " +

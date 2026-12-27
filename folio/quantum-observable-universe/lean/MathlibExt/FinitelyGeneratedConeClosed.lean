@@ -243,8 +243,7 @@ private theorem caratheodory_aux (v : ι → E) :
         set z : ι → ℝ := fun i => x i - c * mu i with hz
         have hzi₀ : z i₀ = 0 := by
           simp only [hz, hc]
-          field_simp
-          ring
+          rw [div_mul_cancel₀ _ hi₀pos.ne', sub_self]
         have hznn : ∀ i, 0 ≤ z i := by
           intro i
           rcases le_or_gt (mu i) 0 with h | h

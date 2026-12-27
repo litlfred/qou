@@ -19,5 +19,5 @@ $k=6$. Three refinements could account for the difference.
    $\lambda\vdash3$ or new contributions from $\lambda\vdash6$ enter through
    the inductive ascent of [Wenzl 1988].
 
-These refinements bear on the
-[closed-form resummation of the categorical stratum prefactors $\alpha_k$](#conj:alpha-k-categorical-closure).
+These refinements concern the $c_k$ chain only. On the cycle-type words the
+[prefactors are the powers $z^k$ of the Markov parameter](#prop:markov-prefactor-resummation).

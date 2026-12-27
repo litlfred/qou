@@ -201867,5 +201867,1455 @@
       "references": [],
       "artefacts": []
     }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2934",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
+    "decides": "Open one pull request that removes 113 repeated small proofs?",
+    "statement": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts: 113 Lean files use one general lemma for the uniqueness of an inverse and Mathlib's lemma for the positivity of a factor. No other statement, paper text or predicted value changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBHJiVwvkrrBGbW1ry36GPR"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L1967",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-26",
+    "raisedAt": "2026-12-26",
+    "history": [
+      {
+        "at": "2026-12-26",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
+    "createdAt": "2026-12-26",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L1967",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Keep it on the branch",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2953",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+    "decides": "Open one pull request that merges 11 definitions of [n]?",
+    "statement": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts: 11 Lean files use the shared recursion MathlibExt.QuantumSixJ.qInt or the shared sum QStep.qIntSym. The meaning of every result is the same; no paper text or predicted value changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDPoYWR6fcE5pz5RZ63CXzH"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2004",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open one pull request that merges 11 definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2004",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Keep it on the branch",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2954",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a second pull request that merges 12 more definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+    "decides": "Open a second pull request that merges 12 more definitions of [n]?",
+    "statement": "Open a second pull request that merges 12 more definitions of the quantum integer [n], and move the old definitions to fsh-guts: 12 more Lean files use the shared recursion MathlibExt.QuantumSixJ.qInt or the shared sum QStep.qIntSym. The meaning of every result is the same; no paper text or predicted value changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEDcRb2d4bcHrqgXcycX7LR"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2009",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a second pull request that merges 12 more definitions of the quantum integer [n], and move the old definitions to fsh-guts",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2009",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Keep it on the branch",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2955",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts",
+    "decides": "Open a third pull request that merges 5 more definitions of [n]?",
+    "statement": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts: five more Lean files use the shared sum QStep.qIntSym. Every result keeps its value; no paper text or predicted value changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5y4s1VeZwgTQMfZEexJiZk"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2014",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a third pull request that merges 5 more definitions of the quantum integer [n], the files behind the formulas for α included, and move the old definitions to fsh-guts",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2014",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Leave out the α files",
+        "chosen": false
+      },
+      {
+        "label": "Keep it on the branch",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2956",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a pull request that shortens the Hecke algebra block proofs, and move two 9×9 helper lemmas to fsh-guts",
+    "decides": "Open a pull request that shortens the Hecke algebra block proofs?",
+    "statement": "Open a pull request that shortens the Hecke algebra block proofs, and move two 9×9 helper lemmas to fsh-guts: eight Lean files use general lemmas in place of entry-by-entry checks. No existing statement, paper text or computed number changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8GaiScwTcittNYzA7NdP3G"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2023",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a pull request that shortens the Hecke algebra block proofs, and move two 9×9 helper lemmas to fsh-guts",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2023",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, ask before merging",
+        "chosen": false
+      },
+      {
+        "label": "Do not open it",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2957",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a pull request that proves the full-twist formula only once, and move the old copies to fsh-guts",
+    "decides": "Open a pull request that proves the full-twist formula only once?",
+    "statement": "Open a pull request that proves the full-twist formula only once, and move the old copies to fsh-guts: one general Lean proof replaces the repeated copies. No remaining statement, paper text or computed number changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQA9t4Kw5g4egX8kFNoRATm"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2033",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a pull request that proves the full-twist formula only once, and move the old copies to fsh-guts",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2033",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, ask before merging",
+        "chosen": false
+      },
+      {
+        "label": "Do not open it",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2958",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a pull request that proves the three Lean definitions of links agree",
+    "decides": "Open a pull request that proves the three definitions of links agree?",
+    "statement": "Open a pull request that proves the three Lean definitions of links agree: each is the set of nonempty polygonal links in ℝ³ up to isotopy. No existing statement, paper text or computed number changes.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDBefWubT9MdxazhvE7ZQZ3"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2039",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a pull request that proves the three Lean definitions of links agree",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2039",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, ask before merging",
+        "chosen": false
+      },
+      {
+        "label": "Do not open it",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-2959",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹",
+    "decides": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹?",
+    "statement": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹. Twenty Lean files stated their own copy of the sum 1 + q + ⋯ + qⁿ⁻¹ (and one of its factorial); they now use `qIntPoly` and `qFactPoly`, with the shared lemmas in `HeckeTemperleyLieb/QIntPolyBasic.lean`. The replaced definitions are in the Recycle Bin.",
+    "topics": [
+      "lean",
+      "strangler",
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgE5UVeysZWRayXr5RVsTZYi"
+      },
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2050",
+        "quote": "Open it, merge when green"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Open a pull request that uses one definition of 1 + q + ⋯ + qⁿ⁻¹",
+    "createdAt": "2026-12-27",
+    "priority": "medium",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2050",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    },
+    "options": [
+      {
+        "label": "Open it, merge when green",
+        "chosen": true
+      },
+      {
+        "label": "Open it, I'll review first",
+        "chosen": false
+      },
+      {
+        "label": "Don't open it",
+        "chosen": false
+      }
+    ]
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3011",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "Pull requests for the three strand theorems",
+    "decides": "Pull requests for the three strand theorems",
+    "statement": "Three pull requests are opened and merged when checks pass: the loop value forces the crossing (#20049), the noncrossing diagrams are a basis of the maps between strands (#20099), and every unit gives a quantum observable universe with its loop value (#20142, after its independent reading).",
+    "topics": [
+      "pull-requests",
+      "decision-cards",
+      "lean"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2229",
+        "quote": "Open all, merge when checks pass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3noAdnwxkgR35WnkHR21F8"
+      }
+    ],
+    "decidedAt": "2026-12-26",
+    "raisedAt": "2026-12-26",
+    "history": [
+      {
+        "at": "2026-12-26",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "Pull requests for the three strand theorems",
+    "createdAt": "2026-12-26",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2229",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3040",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The channel ranks theorem replaces the rank-naturality conjecture",
+    "decides": "The channel ranks theorem replaces the rank-naturality conjecture",
+    "statement": "The conjecture on the ranks of the two channels of the braiding (conj:fibre-rank-naturality) is replaced by the proved theorem thm:channel-ranks. The conjecture goes to the recycle bin, and the texts that rest on it cite the theorem. Merged when checks pass.",
+    "topics": [
+      "conjectures",
+      "pull-requests",
+      "lean"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:ledger-keeper",
+        "name": "Ledger-keeping agent",
+        "kind": "agent",
+        "role": "triager"
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2237",
+        "quote": "Replace the conjecture"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1k2Pmkaho3FemijL5CT5qM"
+      }
+    ],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The channel ranks theorem replaces the rank-naturality conjecture",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2237",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "review-coordinator"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "ledger-keeper",
+          "displayName": "Ledger-keeping agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3420",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass.",
+    "decides": "Define W as the charge-changing triplet, keeping σ₀⁴ for its mass?",
+    "statement": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass. Merging was approved by a second tap on 2026-12-27. No prediction changes.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:w-definition-thread",
+        "name": "Find the right definition of W thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Triplet, and σ₀⁴ for mass",
+        "chosen": true
+      },
+      {
+        "label": "Triplet only",
+        "chosen": false
+      },
+      {
+        "label": "Keep σ₀⁴ only",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2399",
+        "quote": "Triplet, and σ₀⁴ for mass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBp3BVAsMhi7ETbrGFW1tgQ"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The W boson is defined as the charged part of the weak triplet with its vertex; σ₀⁴ is kept only as the word used for the mass.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2399",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "w-definition-thread",
+          "displayName": "Find the right definition of W thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3391",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "What a generation does to a quark strand is left as a missing postulate.",
+    "decides": "Choose how a quark's generation acts on its strand?",
+    "statement": "What a generation does to a quark strand is left as a missing postulate: no rule is chosen, and no term that separates the kaon from the pion is added by hand.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Leave it as a missing postulate",
+        "chosen": true
+      },
+      {
+        "label": "A factor on the strand",
+        "chosen": false
+      },
+      {
+        "label": "A different object on the strand",
+        "chosen": false
+      },
+      {
+        "label": "A different braid word",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2418",
+        "quote": "Leave it as a missing postulate"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDdGM6EXT6x3N391r5or1V4"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "What a generation does to a quark strand is left as a missing postulate.",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2418",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3392",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The generations of quarks are read as full twists, as for leptons.",
+    "decides": "Which level did you mean for the generations?",
+    "statement": "The generations of quarks are read as full twists, as for leptons (N5). The answer sets what is studied next and adopts nothing.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Full twists, as for leptons",
+        "chosen": true
+      },
+      {
+        "label": "Strands in the braid tower",
+        "chosen": false
+      },
+      {
+        "label": "Differentials in the brane tower",
+        "chosen": false
+      },
+      {
+        "label": "None: test strand colours",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2419",
+        "quote": "Full twists, as for leptons"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJL3wyS8SNqbwXTuKgXpLs5"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-24",
+    "raisedAt": "2026-12-24",
+    "history": [
+      {
+        "at": "2026-12-24",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The generations of quarks are read as full twists, as for leptons.",
+    "createdAt": "2026-12-24",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2419",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3393",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "A meson is a quark strand and an antiquark strand in the colour singlet; σ₀² is only its mass word.",
+    "decides": "Define the pion and kaon as colourless quark pairs?",
+    "statement": "A meson is a quark strand and an antiquark strand in the colour singlet. The pions are the mesons of generation 1 in the isospin triplet, and K⁺ is an up quark and an anti-strange quark. σ₀^{±2} is kept only as the mass word. A draft pull request is opened; merging needs its own answer. No number changes.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:pion-kaon-thread",
+        "name": "Derive the pion and kaon masses thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Quark pair, σ₀² for mass",
+        "chosen": true
+      },
+      {
+        "label": "Same, in the flavour octet",
+        "chosen": false
+      },
+      {
+        "label": "Keep σ₀² as the definition",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2420",
+        "quote": "Quark pair, σ₀² for mass"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgS6MLpCHbqtW9voK1wuSH9e"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "A meson is a quark strand and an antiquark strand in the colour singlet; σ₀² is only its mass word.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2420",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "pion-kaon-thread",
+          "displayName": "Derive the pion and kaon masses thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3465",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The 3/8 mixing-angle result may go into the paper as a draft pull request, with the area reading of the couplings as a named premise that is not derived.",
+    "decides": "Open a draft PR adding the 3/8 mixing-angle result?",
+    "statement": "The 3/8 mixing-angle result may go into the paper as a draft pull request, with the area reading of the couplings as a named premise that is not derived. The merge is a separate question.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:mixing-angle-thread",
+        "name": "Derive the W–Z mixing angle thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Yes, with area as named premise",
+        "chosen": true
+      },
+      {
+        "label": "Yes, without the premise",
+        "chosen": false
+      },
+      {
+        "label": "Not yet",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2439",
+        "quote": "Yes, with area as named premise"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1fXosg3b2twD95P21BufJB"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The 3/8 mixing-angle result may go into the paper as a draft pull request, with the area reading of the couplings as a named premise that is not derived.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2439",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "mixing-angle-thread",
+          "displayName": "Derive the W–Z mixing angle thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
+  },
+  {
+    "$schema": "decision-record/1.0.0",
+    "id": "DR-3466",
+    "status": "decided",
+    "kind": "ruling",
+    "title": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor.",
+    "decides": "Replace the area premise in the paper by \"one swap factor\"?",
+    "statement": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor. The area stays as a second reading. The merge is a separate question.",
+    "topics": [
+      "decision-cards"
+    ],
+    "participants": [
+      {
+        "id": "github:litlfred",
+        "name": "Carl",
+        "kind": "person",
+        "role": "decider"
+      },
+      {
+        "id": "agent:mixing-angle-thread",
+        "name": "Derive the W–Z mixing angle thread agent",
+        "kind": "agent",
+        "role": "recommender"
+      }
+    ],
+    "options": [
+      {
+        "label": "Yes, open a draft PR",
+        "chosen": true
+      },
+      {
+        "label": "Add the label-trading crossing",
+        "chosen": false
+      },
+      {
+        "label": "Leave the paper as it is",
+        "chosen": false
+      }
+    ],
+    "authority": "own-tap",
+    "sources": [
+      {
+        "kind": "ledger-row",
+        "ref": "docs/coordination/owner-rulings.md#L2491",
+        "quote": "Yes, open a draft PR"
+      },
+      {
+        "kind": "card",
+        "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJFURjKPSH3AZw8wmdNz5mH"
+      }
+    ],
+    "effects": [],
+    "decidedAt": "2026-12-27",
+    "raisedAt": "2026-12-27",
+    "history": [
+      {
+        "at": "2026-12-27",
+        "transition": "decide",
+        "by": "github:litlfred",
+        "task": "Process_DecisionLog#Task_Decide"
+      }
+    ],
+    "summary": "The area premise behind sin²θ = 3/8 may be replaced in the paper by the smaller premise that swapping two colour strands and swapping two isospin strands give the same factor.",
+    "createdAt": "2026-12-27",
+    "priority": "high",
+    "origin": "human",
+    "targetLabel": "docs/coordination/owner-rulings.md#L2491",
+    "tags": {
+      "roles": [
+        "adjudicator",
+        "reviewer"
+      ],
+      "processes": [
+        "Process_DecisionLog"
+      ],
+      "tasks": [],
+      "identities": [
+        {
+          "provider": "github",
+          "id": "litlfred",
+          "displayName": "Carl"
+        },
+        {
+          "provider": "agent",
+          "id": "mixing-angle-thread",
+          "displayName": "Derive the W–Z mixing angle thread agent"
+        }
+      ],
+      "references": [],
+      "artefacts": []
+    }
   }
 ]
