@@ -8114,6 +8114,9 @@ import QOU.Core.GluingFaceSum
 import QOU.Core.GluingFlags
 import QOU.Core.GluingStepApply
 import QOU.Core.LabelBracket
+import QOU.Core.LayeredGluing.Basic
+import QOU.Core.LayeredGluing.Fan
+import QOU.Core.LayeredGluing.Shapes
 import QOU.Core.RotFaceFacts
 import QOU.Core.ScalarOfThree
 import QOU.Core.SignOf
@@ -15464,6 +15467,9 @@ import QOU.Transcendental.HyperbolicVolume.Turning.CrossedLines
 import QOU.Transcendental.HyperbolicVolume.Turning.HalfPlane
 import QOU.Transcendental.HyperbolicVolume.Turning.Separating
 import QOU.Transcendental.HyperbolicVolume.Turning.SimplePolygon
+import QOU.Transcendental.LayeredGluing.FanHyperbolic
+import QOU.Transcendental.LayeredGluing.FanSolution
+import QOU.Transcendental.LayeredGluing.HyperbolicStructure
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
 import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
