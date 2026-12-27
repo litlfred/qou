@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prop-q-gl-kummer-filtration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-gl-kummer-filtration",
+  "kind": "proposition",
+  "title": "Kummer filtration on $q$-local systems of rank one",
+  "uses": [
+    "papers/speculative-open-problems/blocks/conj-q-geometric-langlands"
+  ],
+  "cites": [
+    "references/baranovsky-ginzburg1996"
+  ],
+  "tags": [
+    "geometric-langlands",
+    "kummer",
+    "filtration"
+  ],
+  "leanRef": "qou:QOU.QGeometricLanglands.RankOne.level_iff_dvd",
+  "text": "q-gl-kummer-filtration.md",
+  "provenance": "authored"
+}
