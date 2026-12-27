@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-27T02:42:37Z
+updated_at: 2026-12-27T03:05:07Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -115,3 +115,14 @@ Still open: gluing into the voltage lift of a triangulation of M/G, and Riemann-
   - faceMap_not_mem: faces miss the marked branch vertices.
 
 Next gap: identify (M∖S)/G with the complement of the branch points in M/G, so that faceMap factors through regularLocus_covering. Then edges, vertices and the homeomorphism.
+
+2026-12-27 later (same session): the next gap is closed. RegularQuotientInclusion.lean proves:
+- (M∖S)/G → M/G is an open embedding with image the complement of the branch points;
+- maps that miss the branch points factor through it.
+
+FaceLift.card_faceLifts_regular: for a triangulation of M/G with the branch points as vertices, each face minus its corners lifts to the regular locus in exactly |G| ways, given the regular-locus covering. All three files are sorry-free (standard axioms) and in the handoff folder.
+
+Remaining:
+- feed regularLocus_covering into it for Bring (ContinuousConstSMul from hhol);
+- edges and vertices (vertex fibre |G|/|G_p|);
+- glue the lifts and build the homeomorphism realization(T̃) ≃ₜ M.
