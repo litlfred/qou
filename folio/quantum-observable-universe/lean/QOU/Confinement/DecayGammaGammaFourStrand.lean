@@ -65,13 +65,14 @@ no `sorry`, no axiom, no class.
 -/
 import QOU.Confinement.FlavourDoubletFourStrands
 import QOU.Confinement.PhotonPairNormalForm
-import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Algebra.Order.Field.Basic
 import QOU.Core.QStep
 
 namespace QOU.QuarkState.DecayGammaGammaFourStrand
 
-open Matrix
+set_option linter.unusedSimpArgs false
+
+open QOU.QuarkState.FlavourDoubletFour.KernelKit
 
 namespace F
 export QOU.QuarkState.FlavourDoubletFour (s1 s2 s3 s1i s2i s3i Lu Ld PL eS fS Ja Jb eJ eS_eq fS_eq D_ne' D_ne'' J4_gg_vertex)
@@ -83,9 +84,9 @@ of the unit hypotheses `hq`, `hn`, `hD` go into the context and `grind` closes e
 local macro "mat3" : tactic =>
   `(tactic| ((try have := Ring.mul_inverse_cancel _ hq) <;>
     (try have := Ring.mul_inverse_cancel _ hn) <;> (try have := Ring.mul_inverse_cancel _ hD) <;>
-    (try simp only [Matrix.mul_fin_three, Matrix.one_fin_three, Matrix.smul_of,
-      Matrix.smul_vec3, Matrix.of_sub_of, Matrix.of_add_of]) <;> ext i j <;>
-    fin_cases i <;> fin_cases j <;> (try simp) <;> grind))
+    (refine ext_ent fun i j => ?_) <;>
+    fin_cases i <;> fin_cases j <;>
+    (try simp [ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]) <;> grind))
 
 section Generic
 
@@ -95,11 +96,11 @@ variable {K : Type*} [CommRing K]
 noncomputable def hh (q : K) : K := QStep.stepTwo q (Ring.inverse q)
 /-- The photon `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹` in the `(3,1)` of `H₄`
 (`σ₀ ↦ F.s1`, `σ₁ ↦ F.s2`). -/
-noncomputable def photonM (q a0 a1 a2 : K) : Matrix (Fin 3) (Fin 3) K :=
+noncomputable def photonM (q a0 a1 a2 : K) : Module.End K (Fin 3 → K) :=
   1 + a0 • F.s1 q + a1 • F.s2 q + a2 • (F.s1 q * F.s2i q)
 
 /-- The chiral vertex `V = σ₀σ₁⁻¹`. -/
-noncomputable def V (q : K) : Matrix (Fin 3) (Fin 3) K := F.s1 q * F.s2i q
+noncomputable def V (q : K) : Module.End K (Fin 3 → K) := F.s1 q * F.s2i q
 
 /-- Normal-form coordinates of `γ(a)γ(b)` on `σ₁, L₋, L₊, e⁻` (the canonical-chart
 pair product, `pairNFChiral_eq`, at `h = q − q⁻¹`). -/
@@ -138,7 +139,7 @@ include hq hn
 
 /-! ### Label A: the six normal-form words -/
 
-theorem flip_word_one : F.Lu * (1 : Matrix (Fin 3) (Fin 3) K) * F.Ld = 0 := by
+theorem flip_word_one : F.Lu * (1 : Module.End K (Fin 3 → K)) * F.Ld = 0 := by
   unfold F.Lu F.Ld; mat3
 
 theorem flip_word_s0 : F.Lu * F.s1 q * F.Ld = 0 := by unfold F.Lu F.Ld F.s1; mat3
@@ -189,23 +190,23 @@ theorem flip_V3_back : F.Ld * (V q * V q * V q) * F.Lu = (q ^ 2 * hh q ^ 3) • 
 
 /-- **The round trip through the γγ base**: `(q²h³)²` times the convention-D weight. -/
 theorem roundTrip_V3 :
-    Matrix.trace (F.Lu * (V q * V q * V q) * F.Ld * (V q * V q * V q)) =
+    trace (F.Lu * (V q * V q * V q) * F.Ld * (V q * V q * V q)) =
       (q ^ 2 * hh q ^ 3) ^ 2 * ((q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2) := by
-  have hLu : (F.Lu : Matrix (Fin 3) (Fin 3) K) * F.Lu = F.Lu := by unfold F.Lu; mat3
-  have hLd : (F.Ld : Matrix (Fin 3) (Fin 3) K) * F.Ld = F.Ld := by unfold F.Ld; mat3
+  have hLu : (F.Lu : Module.End K (Fin 3 → K)) * F.Lu = F.Lu := by unfold F.Lu; mat3
+  have hLd : (F.Ld : Module.End K (Fin 3 → K)) * F.Ld = F.Ld := by unfold F.Ld; mat3
   set W := V q * V q * V q
-  have hc : Matrix.trace (F.Lu * W * F.Ld * W) =
-      Matrix.trace ((F.Lu * W * F.Ld) * (F.Ld * W * F.Lu)) := by
-    calc Matrix.trace (F.Lu * W * F.Ld * W)
-        = Matrix.trace ((F.Lu * F.Lu) * W * (F.Ld * F.Ld) * W) := by rw [hLu, hLd]
-      _ = Matrix.trace (F.Lu * (F.Lu * W * F.Ld * F.Ld * W)) := by simp only [mul_assoc]
-      _ = Matrix.trace ((F.Lu * W * F.Ld * F.Ld * W) * F.Lu) := Matrix.trace_mul_comm _ _
-      _ = Matrix.trace ((F.Lu * W * F.Ld) * (F.Ld * W * F.Lu)) := by simp only [mul_assoc]
-  rw [hc, flip_V3 hq hn, flip_V3_back hq hn, smul_mul_smul_comm, Matrix.trace_smul,
+  have hc : trace (F.Lu * W * F.Ld * W) =
+      trace ((F.Lu * W * F.Ld) * (F.Ld * W * F.Lu)) := by
+    calc trace (F.Lu * W * F.Ld * W)
+        = trace ((F.Lu * F.Lu) * W * (F.Ld * F.Ld) * W) := by rw [hLu, hLd]
+      _ = trace (F.Lu * (F.Lu * W * F.Ld * F.Ld * W)) := by simp only [mul_assoc]
+      _ = trace ((F.Lu * W * F.Ld * F.Ld * W) * F.Lu) := trace_mul_comm _ _
+      _ = trace ((F.Lu * W * F.Ld) * (F.Ld * W * F.Lu)) := by simp only [mul_assoc]
+  rw [hc, flip_V3 hq hn, flip_V3_back hq hn, smul_mul_smul_comm, trace_smul,
     F.eS_eq hq hn, F.fS_eq hq hn]
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three, hh]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three, hh]
   grind
 
 /-! ### The weak vertex on the left line -/

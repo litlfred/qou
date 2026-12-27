@@ -30,7 +30,7 @@ export default conjecture({
     "euler-characteristic",
     "kummer",
   ],
-  cites: ["yekutieli2010", "brown-zhang-2008", "feng-tsygan-1991", "hadfield-krahmer-2005", "weibel1994"],
+  cites: ["yekutieli2010", "brown-zhang-2008", "feng-tsygan-1991", "hadfield-krahmer-2005", "cartan1956"],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Demoted from theorem to conjecture: uses `conj:wigner-axiom` (owner: propagation runs both ways). Flip back when `conj:wigner-axiom` is proved." },
     {

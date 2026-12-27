@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
@@ -11,6 +12,7 @@ import MathlibExt.HomogeneousCoordinates
 import HeckeTemperleyLieb.GroundRing
 import HeckeTemperleyLieb.TLRootOfUnitySMatrixNondegenerate
 import QOU.Core.QGaussianMoments
+import MathlibExt.QStep
 
 /-!
 # Unifying `[CommRing R]` Quantum-Integer Convention Bridge (`D1`–`D4`, Bean `qou-qint`)
@@ -20,7 +22,7 @@ axioms**, **zero `Real.*`**, **zero `[Field]`**, and **zero `field_simp`** — t
 derivations (`D1`–`D4`) recorded in `docs/audits/2026-08-08-q-integer-convention-derived.md` that
 distinguish and relate the corpus's two quantum-integer conventions:
 
-* **`qIntGeo (q : R) (k : ℕ)`:** geometric bracket `[k]_q^geo = ∑_{m=0}^{k-1} q^m`
+* **`qIntPoly (q : R) (k : ℕ)`:** geometric bracket `[k]_q^geo = ∑_{m=0}^{k-1} q^m`
   (definitionally equal to `QOU.QInteger.qIntGeo q k`);
 * **`qIntBalHom (q qi : R) (k : ℕ)`:** homogeneous 2-variable balanced bracket
   `∑_{m=0}^{k-1} q^{k - 1 - m} qi^m`;
@@ -32,25 +34,25 @@ distinguish and relate the corpus's two quantum-integer conventions:
 1. **`D4` — Symmetric $\mathfrak{sl}_2$ Weight Sum & Division-Free Skein Quotient (`§1`):**
    - `qIntBalUnit_eq_qIntBalHom` & `qIntBalUnit_eq_qIntHom`: the symmetric $\mathfrak{sl}_2$ weight
      sum `∑_{m=0}^{k-1} q^{k - 1 - 2m}` coincides over any `[CommRing R]` with the homogeneous
-     binary form `qIntHom (q : R) (↑q⁻¹ : R) k`.
+     binary form `qIntSym (q : R) (↑q⁻¹ : R) k`.
    - `skein_mul_qIntBalUnit`: exact division-free quotient identity
      `((q : R) - (↑q⁻¹ : R)) * qIntBalUnit q k = (q : R) ^ k - (↑q⁻¹ : R) ^ k`.
 
 2. **`D1` — Cleared Laurent Reparametrization (`§2`):**
    - `qIntBal_mul_pow_eq_qIntGeo_sq` & `pow_mul_qIntBal_eq_qIntGeo_sq`:
-     `qIntBalUnit q k * (q : R) ^ (k - 1) = qIntGeo ((q : R) ^ 2) k`, proving over `[CommRing R]`
+     `qIntBalUnit q k * (q : R) ^ (k - 1) = qIntPoly ((q : R) ^ 2) k`, proving over `[CommRing R]`
      that `[k]_Q^geo` agrees with `[k]_q^bal` (up to `q^{k-1}`) precisely when `Q = q^2`.
-   - `qIntBal_eq_inv_pow_mul_qIntGeo_sq`: `qIntBalUnit q k = (↑q⁻¹ : R) ^ (k - 1) * qIntGeo ((q : R) ^ 2) k`.
+   - `qIntBal_eq_inv_pow_mul_qIntGeo_sq`: `qIntBalUnit q k = (↑q⁻¹ : R) ^ (k - 1) * qIntPoly ((q : R) ^ 2) k`.
    - `qIntBalHom_mul_pow_eq_qIntGeo_sq`: cleared 2-variable version for any `q qi : R` with `q * qi = 1`.
 
-3. **`D2` — Bar-Even (`qIntBal`) vs Bar-Covariant (`qIntGeo`) Parity Separation (`§3`):**
+3. **`D2` — Bar-Even (`qIntBal`) vs Bar-Covariant (`qIntPoly`) Parity Separation (`§3`):**
    - `qIntBalUnit_bar_invariant`: `qIntBalUnit q⁻¹ k = qIntBalUnit q k` unconditionally.
    - `qIntGeo_bar_covariant` & `pow_mul_qIntGeo_inv`:
-     `qIntGeo (↑q⁻¹ : R) k = (↑q⁻¹ : R) ^ (k - 1) * qIntGeo (q : R) k`.
-   - `qIntGeo_bar_invariant_annihilates`: bar-invariance of `qIntGeo` forces
-     `((q : R) ^ (k - 1) - 1) * qIntGeo (q : R) k = 0`.
+     `qIntPoly (↑q⁻¹ : R) k = (↑q⁻¹ : R) ^ (k - 1) * qIntPoly (q : R) k`.
+   - `qIntGeo_bar_invariant_annihilates`: bar-invariance of `qIntPoly` forces
+     `((q : R) ^ (k - 1) - 1) * qIntPoly (q : R) k = 0`.
    - `qIntGeo_never_bar_invariant`: over `[CommRing R] [NoZeroDivisors R]`, for `k ≥ 2`, whenever
-     `(q : R) ^ (k - 1) ≠ 1` and `qIntGeo (q : R) k ≠ 0`, `qIntGeo (↑q⁻¹ : R) k ≠ qIntGeo (q : R) k`.
+     `(q : R) ^ (k - 1) ≠ 1` and `qIntPoly (q : R) k ≠ 0`, `qIntPoly (↑q⁻¹ : R) k ≠ qIntPoly (q : R) k`.
 
 4. **`D3` — Iwahori–Hecke Structure Constant Selection over Noncommutative `R`-Algebras (`§4`):**
    - `hecke_balanced_iff_quadratic`: over any (possibly noncommutative) `[Ring A] [Algebra R A]`,
@@ -71,17 +73,17 @@ set_option autoImplicit false
 
 namespace QOU.Core.QIntegerConventionBridge
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly qIntPoly_two
+  pow_mul_qIntPoly_inv)
+
+open QStep (qIntSym)
+
 open scoped BigOperators
 open HomogeneousCoordinates
 
 section CommRingCore
 
 variable {R : Type*} [CommRing R]
-
-/-- Geometric quantum integer `[k]_q^geo = ∑_{m=0}^{k-1} q^m` over any `[CommRing R]`
-(definitionally equal to `QOU.QInteger.qIntGeo`). -/
-def qIntGeo (q : R) (k : ℕ) : R :=
-  ∑ m ∈ Finset.range k, q ^ m
 
 /-- Homogeneous 2-variable balanced quantum integer `∑_{m=0}^{k-1} q^{k - 1 - m} qi^m` over any
 `[CommRing R]`. -/
@@ -112,21 +114,21 @@ theorem qIntBalUnit_eq_qIntBalHom (q : Rˣ) (k : ℕ) :
   refine Finset.sum_congr rfl fun m hm => ?_
   exact unit_zpow_weight_eq_mul_pow q (Finset.mem_range.mp hm)
 
-/-- `qIntBalHom` coincides with `HomogeneousCoordinates.qIntHom`. -/
+/-- `qIntBalHom` coincides with `QStep.qIntSym`. -/
 theorem qIntBalHom_eq_qIntHom (q qi : R) (k : ℕ) :
-    qIntBalHom q qi k = qIntHom q qi k := by
+    qIntBalHom q qi k = qIntSym q qi k := by
   rw [qIntHom_symm]
-  unfold qIntBalHom qIntHom
+  unfold qIntBalHom qIntSym
   refine Finset.sum_congr rfl fun m _ => mul_comm _ _
 
-/-- `qIntBalUnit` coincides with `qIntHom (q : R) (↑q⁻¹ : R) k`. -/
+/-- `qIntBalUnit` coincides with `qIntSym (q : R) (↑q⁻¹ : R) k`. -/
 theorem qIntBalUnit_eq_qIntHom (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k = qIntHom (q : R) (↑q⁻¹ : R) k := by
+    qIntBalUnit q k = qIntSym (q : R) (↑q⁻¹ : R) k := by
   rw [qIntBalUnit_eq_qIntBalHom, qIntBalHom_eq_qIntHom]
 
-/-- `qIntGeo` coincides with the `w = 1` affine chart `qIntHom q 1 k`. -/
+/-- `qIntPoly` coincides with the `w = 1` affine chart `qIntSym q 1 k`. -/
 theorem qIntGeo_eq_qIntHom (q : R) (k : ℕ) :
-    qIntGeo q k = qIntHom q 1 k := by
+    qIntPoly q k = qIntSym q 1 k := by
   rw [qIntHom_one]
   rfl
 
@@ -140,17 +142,6 @@ theorem skein_mul_qIntBalHom (q qi : R) (k : ℕ) :
 theorem skein_mul_qIntBalUnit (q : Rˣ) (k : ℕ) :
     ((q : R) - (↑q⁻¹ : R)) * qIntBalUnit q k = (q : R) ^ k - (↑q⁻¹ : R) ^ k := by
   rw [qIntBalUnit_eq_qIntHom, sub_mul_qIntHom]
-
-/-- Geometric telescoping `(q - 1) · [k]_q^geo = q^k - 1`. -/
-theorem sub_one_mul_qIntGeo (q : R) (k : ℕ) :
-    (q - 1) * qIntGeo q k = q ^ k - 1 := by
-  unfold qIntGeo
-  rw [mul_comm, geom_sum_mul]
-
-@[simp] theorem qIntGeo_zero (q : R) : qIntGeo q 0 = 0 := by simp [qIntGeo]
-@[simp] theorem qIntGeo_one (q : R) : qIntGeo q 1 = 1 := by simp [qIntGeo]
-theorem qIntGeo_two (q : R) : qIntGeo q 2 = 1 + q := by
-  simp [qIntGeo, Finset.sum_range_succ]
 
 @[simp] theorem qIntBalUnit_zero (q : Rˣ) : qIntBalUnit q 0 = 0 := by simp [qIntBalUnit]
 @[simp] theorem qIntBalUnit_one (q : Rˣ) : qIntBalUnit q 1 = 1 := by simp [qIntBalUnit]
@@ -168,8 +159,8 @@ theorem qIntBalUnit_three (q : Rˣ) :
 
 /-- Classical limit `q = 1`: both conventions evaluate to `(k : R)`. -/
 theorem classical_limit_both_eq_natCast (k : ℕ) :
-    qIntBalUnit (1 : Rˣ) k = (k : R) ∧ qIntGeo (1 : R) k = (k : R) := by
-  refine ⟨?_, by simp [qIntGeo]⟩
+    qIntBalUnit (1 : Rˣ) k = (k : R) ∧ qIntPoly (1 : R) k = (k : R) := by
+  refine ⟨?_, by simp [qIntPoly]⟩
   rw [qIntBalUnit_eq_qIntBalHom]
   simp [qIntBalHom]
 
@@ -178,26 +169,26 @@ theorem classical_limit_both_eq_natCast (k : ℕ) :
 /-- **`D1` (Unit-inverse form over `[CommRing R]`):**
 `[k]_q^bal = (q⁻¹)^{k-1} · [k]_{q²}^geo`. -/
 theorem qIntBal_eq_inv_pow_mul_qIntGeo_sq (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k = (↑q⁻¹ : R) ^ (k - 1) * qIntGeo ((q : R) ^ 2) k := by
+    qIntBalUnit q k = (↑q⁻¹ : R) ^ (k - 1) * qIntPoly ((q : R) ^ 2) k := by
   rw [qIntBalUnit_eq_qIntHom, qIntGeo_eq_qIntHom, qIntHom_twist]
 
 /-- **`D1` (`qIntBal_mul_pow_eq_qIntGeo_sq` — Cleared `[CommRing R]` Bridge):**
 `[k]_q^bal · q^{k-1} = [k]_{q²}^geo` over any commutative ring `R`. -/
 theorem qIntBal_mul_pow_eq_qIntGeo_sq (q : Rˣ) (k : ℕ) :
-    qIntBalUnit q k * (q : R) ^ (k - 1) = qIntGeo ((q : R) ^ 2) k := by
+    qIntBalUnit q k * (q : R) ^ (k - 1) = qIntPoly ((q : R) ^ 2) k := by
   rw [qIntBal_eq_inv_pow_mul_qIntGeo_sq, mul_comm, ← mul_assoc, ← mul_pow,
     Units.mul_inv, one_pow, one_mul]
 
 /-- Left-multiplied companion `q^{k-1} · [k]_q^bal = [k]_{q²}^geo`. -/
 theorem pow_mul_qIntBal_eq_qIntGeo_sq (q : Rˣ) (k : ℕ) :
-    (q : R) ^ (k - 1) * qIntBalUnit q k = qIntGeo ((q : R) ^ 2) k := by
+    (q : R) ^ (k - 1) * qIntBalUnit q k = qIntPoly ((q : R) ^ 2) k := by
   rw [mul_comm, qIntBal_mul_pow_eq_qIntGeo_sq]
 
 /-- Cleared 2-variable `D1` bridge for any `q qi : R` satisfying `q * qi = 1` (no `Rˣ` needed):
-`qIntBalHom q qi k * q^{k-1} = qIntGeo (q^2) k`. -/
+`qIntBalHom q qi k * q^{k-1} = qIntPoly (q^2) k`. -/
 theorem qIntBalHom_mul_pow_eq_qIntGeo_sq {q qi : R} (hinv : q * qi = 1) (k : ℕ) :
-    qIntBalHom q qi k * q ^ (k - 1) = qIntGeo (q ^ 2) k := by
-  unfold qIntBalHom qIntGeo
+    qIntBalHom q qi k * q ^ (k - 1) = qIntPoly (q ^ 2) k := by
+  unfold qIntBalHom qIntPoly
   rw [Finset.sum_mul]
   conv_rhs => rw [← Finset.sum_range_reflect]
   refine Finset.sum_congr rfl fun m hm => ?_
@@ -213,7 +204,7 @@ theorem qIntBalHom_mul_pow_eq_qIntGeo_sq {q qi : R} (hinv : q * qi = 1) (k : ℕ
     _ = (q ^ 2) ^ (k - 1 - m) := by
           rw [hcancel, mul_one, ← pow_add, ← two_mul, pow_mul]
 
-/-! ## §3. `D2`: Bar-Invariance of `qIntBal` vs Bar-Covariance of `qIntGeo` over `[CommRing R]` -/
+/-! ## §3. `D2`: Bar-Invariance of `qIntBal` vs Bar-Covariance of `qIntPoly` over `[CommRing R]` -/
 
 /-- Two-variable bar symmetry: swapping `q ↔ qi` leaves `qIntBalHom` invariant. -/
 theorem qIntBalHom_bar_invariant (q qi : R) (k : ℕ) :
@@ -226,36 +217,36 @@ theorem qIntBalUnit_bar_invariant (q : Rˣ) (k : ℕ) :
     qIntBalUnit q⁻¹ k = qIntBalUnit q k := by
   rw [qIntBalUnit_eq_qIntHom, qIntBalUnit_eq_qIntHom, inv_inv, qIntHom_symm]
 
-/-- **`D2` Part 2 (`qIntGeo` is bar-covariant with factor `(q⁻¹)^{k-1}` over `[CommRing R]`):**
+/-- **`D2` Part 2 (`qIntPoly` is bar-covariant with factor `(q⁻¹)^{k-1}` over `[CommRing R]`):**
 `[k]_{q⁻¹}^geo = (q⁻¹)^{k-1} · [k]_q^geo`. -/
 theorem qIntGeo_bar_covariant (q : Rˣ) (k : ℕ) :
-    qIntGeo (↑q⁻¹ : R) k = (↑q⁻¹ : R) ^ (k - 1) * qIntGeo (q : R) k := by
+    qIntPoly (↑q⁻¹ : R) k = (↑q⁻¹ : R) ^ (k - 1) * qIntPoly (q : R) k := by
   rw [qIntGeo_eq_qIntHom, qIntGeo_eq_qIntHom]
   have h1 : (1 : R) = (↑q⁻¹ : R) * (q : R) := (Units.inv_mul q).symm
   conv_lhs => rw [show (↑q⁻¹ : R) = (↑q⁻¹ : R) * 1 by ring, h1]
   rw [qIntHom_smul, qIntHom_symm, ← h1]
 
-/-- Cleared bar-covariance of `qIntGeo`: `q^{k-1} · [k]_{q⁻¹}^geo = [k]_q^geo`. -/
+/-- Cleared bar-covariance of `qIntPoly`: `q^{k-1} · [k]_{q⁻¹}^geo = [k]_q^geo`. -/
 theorem pow_mul_qIntGeo_inv (q : Rˣ) (k : ℕ) :
-    (q : R) ^ (k - 1) * qIntGeo (↑q⁻¹ : R) k = qIntGeo (q : R) k := by
-  rw [qIntGeo_bar_covariant, ← mul_assoc, ← mul_pow, Units.mul_inv, one_pow, one_mul]
+    (q : R) ^ (k - 1) * qIntPoly (↑q⁻¹ : R) k = qIntPoly (q : R) k :=
+  pow_mul_qIntPoly_inv q.mul_inv k
 
-/-- **`D2` Part 3 (Bar-invariance of `qIntGeo` annihilates `(q^{k-1} - 1) · [k]_q^geo`):**
-Over any `[CommRing R]`, if `qIntGeo (↑q⁻¹ : R) k = qIntGeo (q : R) k`, then
-`((q : R) ^ (k - 1) - 1) * qIntGeo (q : R) k = 0`. -/
+/-- **`D2` Part 3 (Bar-invariance of `qIntPoly` annihilates `(q^{k-1} - 1) · [k]_q^geo`):**
+Over any `[CommRing R]`, if `qIntPoly (↑q⁻¹ : R) k = qIntPoly (q : R) k`, then
+`((q : R) ^ (k - 1) - 1) * qIntPoly (q : R) k = 0`. -/
 theorem qIntGeo_bar_invariant_annihilates (q : Rˣ) (k : ℕ)
-    (hbar : qIntGeo (↑q⁻¹ : R) k = qIntGeo (q : R) k) :
-    ((q : R) ^ (k - 1) - 1) * qIntGeo (q : R) k = 0 := by
+    (hbar : qIntPoly (↑q⁻¹ : R) k = qIntPoly (q : R) k) :
+    ((q : R) ^ (k - 1) - 1) * qIntPoly (q : R) k = 0 := by
   have h := pow_mul_qIntGeo_inv q k
   rw [hbar] at h
   rw [sub_mul, one_mul, h, sub_self]
 
-/-- **`D2` Part 4 (`qIntGeo` is NEVER bar-invariant in non-degenerate `[NoZeroDivisors R]` regimes):**
-For `k ≥ 2` (or any `k`), whenever `(q : R) ^ (k - 1) ≠ 1` and `qIntGeo (q : R) k ≠ 0` in a
-commutative ring without zero divisors, `qIntGeo (↑q⁻¹ : R) k ≠ qIntGeo (q : R) k`. -/
+/-- **`D2` Part 4 (`qIntPoly` is NEVER bar-invariant in non-degenerate `[NoZeroDivisors R]` regimes):**
+For `k ≥ 2` (or any `k`), whenever `(q : R) ^ (k - 1) ≠ 1` and `qIntPoly (q : R) k ≠ 0` in a
+commutative ring without zero divisors, `qIntPoly (↑q⁻¹ : R) k ≠ qIntPoly (q : R) k`. -/
 theorem qIntGeo_never_bar_invariant [NoZeroDivisors R] (q : Rˣ) {k : ℕ} (_hk : 2 ≤ k)
-    (hqpow : (q : R) ^ (k - 1) ≠ 1) (hne : qIntGeo (q : R) k ≠ 0) :
-    qIntGeo (↑q⁻¹ : R) k ≠ qIntGeo (q : R) k := by
+    (hqpow : (q : R) ^ (k - 1) ≠ 1) (hne : qIntPoly (q : R) k ≠ 0) :
+    qIntPoly (↑q⁻¹ : R) k ≠ qIntPoly (q : R) k := by
   intro hbar
   rcases mul_eq_zero.mp (qIntGeo_bar_invariant_annihilates q k hbar) with hpow0 | hz
   · exact hqpow (sub_eq_zero.mp hpow0)
@@ -265,11 +256,11 @@ theorem qIntGeo_never_bar_invariant [NoZeroDivisors R] (q : Rˣ) {k : ℕ} (_hk 
 `[2]_q^bal` is fixed by `q ↦ q⁻¹` while `[2]_q^geo = 1 + q` is NOT fixed whenever `q ≠ ±1`. -/
 theorem bar_distinguishes_at_two [NoZeroDivisors R] (q : Rˣ)
     (hq1 : (q : R) ≠ 1) (hq_neg1 : (q : R) + 1 ≠ 0) :
-    qIntBalUnit q⁻¹ 2 = qIntBalUnit q 2 ∧ qIntGeo (↑q⁻¹ : R) 2 ≠ qIntGeo (q : R) 2 := by
+    qIntBalUnit q⁻¹ 2 = qIntBalUnit q 2 ∧ qIntPoly (↑q⁻¹ : R) 2 ≠ qIntPoly (q : R) 2 := by
   refine ⟨qIntBalUnit_bar_invariant q 2, ?_⟩
   apply qIntGeo_never_bar_invariant q (by norm_num)
   · simpa using hq1
-  · rw [qIntGeo_two, add_comm]
+  · rw [qIntPoly_two, add_comm]
     exact hq_neg1
 
 end CommRingCore
@@ -303,7 +294,7 @@ theorem hecke_balanced_iff_quadratic (q : Rˣ) (σ : A) :
 
 /-- **`D3` Unbalanced Iwahori–Hecke Companion:**
 `(T - Q)(T + 1) = 0 ↔ T² = (Q - 1) T + Q`, whose linear coefficient `Q - 1` is the geometric
-denominator (`sub_one_mul_qIntGeo`). -/
+denominator (`sub_one_mul_qIntPoly`). -/
 theorem hecke_unbalanced_iff_quadratic (Q : R) (T : A) :
     (T - algebraMap R A Q) * (T + 1) = 0 ↔
       T ^ 2 = algebraMap R A (Q - 1) * T + algebraMap R A Q := by
@@ -384,13 +375,13 @@ theorem groundRing_qInt_eq_qIntBalUnit (k : ℕ) :
 
 /-- **Exact `ℤ[X]` Bridge to `QOU.Core.QGaussianMoments.qIntGeo`:**
 The Touchard–Riordan / Flajolet $q$-Hermite crossing weight polynomial in `ℤ[X]` is identically
-`qIntGeo Polynomial.X`. -/
+`qIntPoly Polynomial.X`. -/
 theorem qGaussianMoments_qIntGeo_eq_qIntGeo :
-    ∀ n : ℕ, QOU.Core.QGaussianMoments.qIntGeo n = qIntGeo (Polynomial.X : Polynomial ℤ) n
+    ∀ n : ℕ, QOU.Core.QGaussianMoments.qIntGeo n = qIntPoly (Polynomial.X : Polynomial ℤ) n
   | 0 => by simp [QOU.Core.QGaussianMoments.qIntGeo]
   | n + 1 => by
     rw [QOU.Core.QGaussianMoments.qIntGeo, qGaussianMoments_qIntGeo_eq_qIntGeo n]
-    simp [qIntGeo, Finset.sum_range_succ]
+    simp [qIntPoly, Finset.sum_range_succ]
 
 end CorpusBridges
 

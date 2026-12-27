@@ -22,6 +22,7 @@ export default remark({
     "clifford",
   ],
   uses: [
+    "prop:reeb-clifford-weitzenbock",
     "def:categorical-dirac-operator",
     "rem:hodge-laplacian-relation",
     "rem:q-laplacian-expansion",
@@ -29,7 +30,7 @@ export default remark({
     "def:categorical-instanton",
     "conj:categorical-reeb-exists",
     "ex:categorical-reeb-brings",
-    "conj:reeb-u1-chart-swap",
+    "prop:reeb-u1-chart-swap",
   ],
   cites: [
     "lichnerowicz1963",

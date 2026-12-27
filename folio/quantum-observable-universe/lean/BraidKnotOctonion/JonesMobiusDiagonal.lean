@@ -1,85 +1,78 @@
-import Mathlib.Algebra.Group.Basic
-
+import BraidKnotOctonion.JonesMarkovCommRing
 
 /-!
-# QOU.Braiding.jones_mobius_diagonal — Jones polynomial as the Möbius contact term
+# QOU.Braiding.JonesMobiusDiagonal — Jones polynomial as the Möbius contact term
 
-The fundamental ($N = 2$) Jones polynomial is the diagonal / contact datum of
-the categorical Möbius two-point kernel, and the categorical Möbius energy is
-the off-diagonal (renormalized) remainder.  Hence the fundamental Jones data
-embeds into the Möbius two-point data as its self-energy / contact term.
+LaTeX label: `lem:jones-mobius-diagonal`.
 
-LaTeX label: `lem:jones-mobius-diagonal`
+The lemma is conditional on two explicit hypotheses about elements `contact`, `mobiusEnergy` and
+`twoPointReg` of the coefficient ring:
 
-## Structure
+1. `contact_is_markov` — the contact hypothesis: the diagonal contact coefficient `C(ϱ)` of the
+   categorical Möbius kernel is the fundamental Markov trace `tr_M(ρ(β_K))` of a braid word `β_K`;
+2. `renormalization` — the Hadamard finite-part decomposition `E_cat = T_reg − C`.
 
-The two categorical facts are recorded as class fields:
+* `markov_eq_mobius_contact`: over any additive group, the two hypotheses give
+  `tr_M(ρ(β_K)) = T_reg − E_cat` (a rearrangement).
+* `jones_eq_mobius_contact`: composing with the Jones–Markov theorem over a commutative ring
+  (`QOU.SchurWeyl.JonesMarkovCommRing.jones_markov_trace_commRing`: uniqueness of the Markov trace
+  family at `z = q³/(q² + 1)`, and `V(β̂) = [2]^{n-1} q^{-2w} tr_M(β)` for every invariant `V` with the
+  Jones skein relation), the Jones polynomial of the closure is
+  `J_K = [2]_q^{n-1} q^{-2e} (T_reg − E_cat)`, with `n = m + 1` strands and writhe `e` the exponent sum
+  of the word. The hypotheses on the ring are those of the Jones–Markov theorem: `q + q⁻¹` a unit and
+  `q − q⁻¹` not a zero divisor.
 
-1. `contact_is_markov` — the kernel's diagonal contact coefficient is the
-   fundamental Markov trace (`lem:mobius-energy-frobenius-kernel` restricted to
-   the diagonal, identified via `thm:jones-markov-trace`);
-2. `renormalization` — the Möbius energy is the regularized two-point value
-   minus the diagonal contact (Hadamard finite part).
+The contact hypothesis itself — that the Hadamard residue of the kernel is the Markov trace — is a
+hypothesis of the lemma, not a theorem here (`HeckeTemperleyLieb/MarkovUniqueness.lean` reduces it to
+checking that the residue is a Markov functional).
 
-The **embedding** conclusion `markov_eq_mobius_contact` is then *proved* (no
-`sorry`): the fundamental Markov trace equals the term the Möbius
-renormalization subtracts.  The Jones polynomial is that trace after the
-writhe and strand normalisation, `J_K = q^{-2e} [2]_q^{n-1} tr_M(ρ(β_K))`
-(`prop:markov-pair-z2`), which is outside this additive file.  The base ring is generic (`AddCommGroup`) since the
-renormalization is an additive identity (AGENTS.md §7c base-ring convention);
-it specialises to `R_q = ℤ[q, q⁻¹]` and to `ℝ`.
+The context class of the earlier version is in the Recycle Bin
+(`fsh-guts/retired-lean/climax-volume-mass/BraidKnotOctonion/JonesMobiusDiagonal.lean`).
 
 ## References
 
 - [freedman1994] https://doi.org/10.2307/2946626
-- [kashaev1997], [murakami-murakami2001] (coloured-trace / volume context)
+- [jones1987] Jones, Hecke algebra representations of braid groups and link polynomials,
+  Ann. of Math. 126 (1987) 335-388.
 - [leitner2026] climax-volume-mass/jones-mobius-diagonal
 -/
 
-namespace QOU.Braiding
+set_option autoImplicit false
 
-/-- Abstract data for the Jones–Möbius diagonal identity over a base ring `R`.
-    `R` is generic (the renormalization is an additive identity, §7c). -/
-class JonesMobiusDiagonal (R : Type*) [AddCommGroup R] where
-  /-- Fundamental ($N = 2$) Markov trace `tr_M(ρ(β_K))`; with the writhe `e` and
-      strand count `n` of `β_K`, `q^{-2e} [2]_q^{n-1} tr_M(ρ(β_K))` is the Jones
-      polynomial `J_K`. -/
-  markovTrace : R
-  /-- Diagonal contact coefficient of the categorical Möbius kernel
-      `tr(Δ(ϱ(s)) ⊗ Δ(ϱ(t)))` — the regularized residue on `s = t`. -/
-  contact : R
-  /-- Off-diagonal (renormalized) categorical Möbius energy `E_cat(ϱ)`. -/
-  mobiusEnergy : R
-  /-- Regularized two-point value: the full kernel integral over
-      `S¹ × S¹ ∖ diag` with the universal singular part removed (finite part). -/
-  twoPointReg : R
-  /-- **(Diagonal = Jones).** The kernel's contact coefficient is the
-      fundamental Markov trace — the coincidence restriction of
-      `lem:mobius-energy-frobenius-kernel`, identified via
-      `thm:jones-markov-trace`. -/
-  contact_is_markov : contact = markovTrace
-  /-- **(Renormalization).** The Möbius energy is the regularized two-point
-      value minus the diagonal contact (Hadamard finite part). -/
-  renormalization : mobiusEnergy = twoPointReg - contact
+namespace QOU.Braiding.JonesMobiusDiagonal
 
-namespace JonesMobiusDiagonal
+open QOU.SchurWeyl QOU.SchurWeyl.HeckeCoset QOU.SchurWeyl.JonesMarkovCommRing
+open QOU.SchurWeyl.JonesPolynomialClosure PLDiagram
+open QOU.Torsion.MassTraceMarkov (signedLength)
+open scoped nonZeroDivisors
 
-variable {R : Type*} [AddCommGroup R] [JonesMobiusDiagonal R]
+/-- **The rearrangement.** Over any additive group, the contact hypothesis `C = tr_M` and the
+finite-part decomposition `E_cat = T_reg − C` give `tr_M = T_reg − E_cat`. -/
+theorem markov_eq_mobius_contact {A : Type*} [AddCommGroup A]
+    {markovTrace contact mobiusEnergy twoPointReg : A}
+    (contact_is_markov : contact = markovTrace)
+    (renormalization : mobiusEnergy = twoPointReg - contact) :
+    markovTrace = twoPointReg - mobiusEnergy := by
+  rw [renormalization, contact_is_markov, sub_sub_cancel]
 
-/-- **Lemma (Jones polynomial = Möbius contact term).**
-    The fundamental Jones polynomial (Markov trace) is exactly the diagonal
-    self-energy subtracted by the Möbius renormalization:
-    `tr_M(ρ(β_K)) = twoPointReg − E_cat`, so
-    `J_K = q^{-2e} [2]_q^{n-1} (twoPointReg − E_cat)`.  The fundamental Jones data therefore embeds
-    into the Möbius two-point data as its contact / diagonal term; the converse
-    map loses the off-diagonal fusion content `Δ(e_λ) = Σ N^λ_{μν} e_μ ⊗ e_ν`. -/
--- Ref: [freedman1994], [leitner2026] climax-volume-mass/jones-mobius-diagonal
-theorem markov_eq_mobius_contact :
-    (markovTrace : R) = twoPointReg - mobiusEnergy := by
-  have hr : (mobiusEnergy : R) = twoPointReg - contact := renormalization
-  have hc : (contact : R) = markovTrace := contact_is_markov
-  rw [hr, hc, sub_sub_cancel]
+/-- **Lemma (`lem:jones-mobius-diagonal`).** Let `R` be a commutative ring and `q ∈ Rˣ` with
+`q + q⁻¹` a unit and `q − q⁻¹` not a zero divisor. Let `S` be a Markov trace family on the Hecke
+algebras at `z = q³/(q² + 1)`, `V` a link invariant with the Jones skein relation and value `1` on
+the unknot, and `w` a braid word on `m + 1` strands. If the contact coefficient is the Markov trace
+of `w` and the Möbius energy is the regularised two-point value minus the contact coefficient, then
+`V(ŵ) = [2]^m q^{-2e(w)} (T_reg − E_cat)`. -/
+theorem jones_eq_mobius_contact {R : Type*} [CommRing R] {q : Rˣ}
+    (h2 : IsUnit ((q : R) + ((q⁻¹ : Rˣ) : R)))
+    (hu : (q : R) - ((q⁻¹ : Rˣ) : R) ∈ R⁰)
+    (S : MarkovTraceFamily R (q : R) ((q⁻¹ : Rˣ) : R)
+      ((q : R) ^ 3 * Ring.inverse ((q : R) ^ 2 + 1)))
+    {V : Bundled.{0} → R} (hV : IsJones q V)
+    {m : ℕ} (w : List (Fin m × Bool)) {contact mobiusEnergy twoPointReg : R}
+    (contact_is_markov : contact = S.tr m (heckeWord (q : R) ((q⁻¹ : Rˣ) : R) w))
+    (renormalization : mobiusEnergy = twoPointReg - contact) :
+    V (bc w) = ((q : R) + ((q⁻¹ : Rˣ) : R)) ^ m * ((q ^ (-(2 * signedLength w)) : Rˣ) : R)
+      * (twoPointReg - mobiusEnergy) := by
+  obtain ⟨T, huniq, -, -, -, -, -, -, hjones⟩ := jones_markov_trace_commRing h2
+  rw [hjones hu V hV m w, ← huniq S m, markov_eq_mobius_contact contact_is_markov renormalization]
 
-end JonesMobiusDiagonal
-
-end QOU.Braiding
+end QOU.Braiding.JonesMobiusDiagonal

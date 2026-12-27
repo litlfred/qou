@@ -18357,7 +18357,7 @@ z
     </g>
    </g>
    <g id="text_60">
-    <!-- $H$ Higgs boson -->
+    <!-- $H$ Higgs doublet -->
     <g style="fill: #16181c" transform="translate(5.328 443.576348) scale(0.085 -0.085)">
      <defs>
       <path id="Cmmi10-49" d="M 300 0 
@@ -18463,11 +18463,13 @@ z
      <use xlink:href="#DejaVuSerif-4a" transform="translate(298.095703 0.015625)"/>
      <use xlink:href="#DejaVuSerif-56" transform="translate(362.109375 0.015625)"/>
      <use xlink:href="#DejaVuSerif-3" transform="translate(413.427734 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-45" transform="translate(445.214844 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-47" transform="translate(445.214844 0.015625)"/>
      <use xlink:href="#DejaVuSerif-52" transform="translate(509.228516 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-56" transform="translate(569.433594 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-52" transform="translate(620.751953 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-51" transform="translate(680.957031 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-58" transform="translate(569.433594 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-45" transform="translate(633.837891 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4f" transform="translate(697.851562 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-48" transform="translate(729.833984 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-57" transform="translate(789.013672 0.015625)"/>
     </g>
     <!-- $\sigma_0^{8}$ -->
     <g style="fill: #16181c" transform="translate(5.328 454.8) scale(0.085 -0.085)">
@@ -20398,70 +20400,102 @@ L 120.897164 493.237964
     </g>
    </g>
    <g id="text_65">
-    <!-- $\Phi$ Higgs field -->
-    <g style="fill: #16181c" transform="translate(104.4288 446.371257) scale(0.085 -0.085)">
+    <!-- $\mathfrak{K}_H$ Higgs mass mechanism -->
+    <g style="fill: #16181c" transform="translate(104.4288 449.012116) scale(0.065 -0.065)">
      <defs>
-      <path id="Cmr10-9" d="M 1191 0 
-L 1191 225 
-Q 2009 225 2009 428 
-L 2009 891 
-Q 1394 950 928 1259 
-Q 684 1425 521 1669 
-Q 359 1913 359 2188 
-Q 359 2459 521 2704 
-Q 684 2950 928 3109 
-Q 1169 3272 1436 3361 
-Q 1703 3450 2009 3481 
-L 2009 3944 
-Q 2009 4147 1191 4147 
-L 1191 4372 
-L 3384 4372 
-L 3384 4147 
-Q 2566 4147 2566 3944 
-L 2566 3481 
-Q 2831 3481 3128 3382 
-Q 3425 3284 3678 3115 
-Q 3931 2947 4093 2705 
-Q 4256 2463 4256 2188 
-Q 4256 1913 4093 1672 
-Q 3931 1431 3670 1256 
-Q 3409 1081 3112 986 
-Q 2816 891 2566 891 
-L 2566 428 
-Q 2566 225 3384 225 
-L 3384 0 
-L 1191 0 
+      <path id="STIXGeneral-Regular-9fa" d="M 5024 723 
+L 5126 595 
+Q 4966 442 4624 202 
+Q 4282 -38 4064 -141 
+L 3974 -141 
+Q 3584 96 3405 550 
+Q 3360 678 3302 947 
+Q 3245 1216 3200 1401 
+Q 3155 1587 3030 1740 
+Q 2906 1894 2720 1894 
+Q 2637 1894 2432 1811 
+L 2432 1805 
+Q 2650 1555 2650 1293 
+Q 2650 1005 2410 701 
+Q 2170 397 1517 -141 
+Q 1402 -51 1117 102 
+Q 832 256 749 282 
+Q 531 70 454 -58 
+L 320 32 
+L 986 973 
+Q 1114 890 1472 682 
+Q 1830 474 1850 474 
+Q 1920 538 1952 576 
+Q 1984 614 2013 691 
+Q 2042 768 2042 870 
+Q 2042 1005 1885 1219 
+Q 1728 1434 1539 1635 
+Q 1350 1837 1193 2157 
+Q 1037 2477 1037 2810 
+Q 1037 3584 1613 4016 
+Q 2189 4448 2995 4448 
+Q 3654 4448 4153 4080 
+Q 4653 3712 4787 3181 
+L 4646 3136 
+Q 4429 3635 3981 3900 
+Q 3533 4166 3008 4166 
+Q 2502 4166 2105 3910 
+Q 1709 3654 1702 3149 
+Q 1702 2854 1843 2656 
+L 1856 2656 
+Q 1882 3078 2179 3398 
+Q 2477 3718 2899 3718 
+Q 3418 3718 3738 3418 
+Q 3834 3328 3946 3104 
+Q 4058 2880 4176 2713 
+Q 4294 2547 4448 2522 
+L 4448 2432 
+L 3379 2118 
+L 3379 2099 
+Q 3866 1824 4077 1126 
+Q 4166 838 4313 640 
+Q 4461 442 4570 442 
+Q 4621 442 4787 544 
+Q 4954 646 5024 723 
 z
-M 2566 1056 
-Q 3081 1122 3336 1401 
-Q 3591 1681 3591 2188 
-Q 3591 2697 3333 2975 
-Q 3075 3253 2566 3316 
-L 2566 1056 
-z
-M 2009 1063 
-L 2009 3309 
-Q 1025 3172 1025 2188 
-Q 1025 1200 2009 1063 
+M 3866 2445 
+L 3866 2458 
+Q 3456 2573 3245 2982 
+Q 3014 3437 2739 3437 
+Q 2426 3437 2224 3129 
+Q 2022 2822 2022 2458 
+Q 2022 2285 2106 2202 
+L 2298 1971 
+L 3866 2445 
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#Cmr10-9" transform="translate(0 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-3" transform="translate(72.216797 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-2b" transform="translate(104.003906 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-4c" transform="translate(191.210938 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-4a" transform="translate(223.193359 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-4a" transform="translate(287.207031 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-56" transform="translate(351.220703 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-3" transform="translate(402.539062 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-49" transform="translate(434.326172 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-4c" transform="translate(471.337891 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-48" transform="translate(503.320312 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-4f" transform="translate(562.5 0.015625)"/>
-     <use xlink:href="#DejaVuSerif-47" transform="translate(594.482422 0.015625)"/>
+     <use xlink:href="#STIXGeneral-Regular-9fa" transform="translate(0 0.015625)"/>
+     <use xlink:href="#Cmmi10-49" transform="translate(88.604205 -14.984337) scale(0.7)"/>
+     <use xlink:href="#DejaVuSerif-3" transform="translate(152.498449 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-2b" transform="translate(184.285558 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4c" transform="translate(271.49259 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4a" transform="translate(303.475011 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4a" transform="translate(367.488683 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-56" transform="translate(431.502355 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-3" transform="translate(482.820715 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-50" transform="translate(514.607824 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-44" transform="translate(609.432043 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-56" transform="translate(669.051183 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-56" transform="translate(720.369543 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-3" transform="translate(771.687902 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-50" transform="translate(803.475011 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-48" transform="translate(898.29923 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-46" transform="translate(957.478918 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4b" transform="translate(1013.484777 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-44" transform="translate(1077.889074 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-51" transform="translate(1137.508215 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-4c" transform="translate(1201.912511 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-56" transform="translate(1233.894933 0.015625)"/>
+     <use xlink:href="#DejaVuSerif-50" transform="translate(1285.213293 0.015625)"/>
     </g>
     <!-- $\sigma_0\sigma_1^{-1}\sigma_0\sigma_1^{-1}$ -->
-    <g style="fill: #16181c" transform="translate(104.4288 457.594909) scale(0.085 -0.085)">
+    <g style="fill: #16181c" transform="translate(104.4288 457.594909) scale(0.065 -0.065)">
      <use xlink:href="#Cmmi10-15" transform="translate(0 0.084203)"/>
      <use xlink:href="#Cmr10-28" transform="translate(57.080078 -14.915759) scale(0.7)"/>
      <use xlink:href="#Cmmi10-15" transform="translate(97.800494 0.084203)"/>
@@ -38193,7 +38227,7 @@ L 24.903 991.89
    </g>
    <g id="text_110">
     <!-- T(3,4), Hopf² colour -->
-    <g style="fill: #16181c" transform="translate(5.328 952.19834) scale(0.085 -0.085)">
+    <g style="fill: #16181c" transform="translate(5.328 954.59873) scale(0.065 -0.065)">
      <defs>
       <path id="DejaVuSerif-37" d="M 1222 0 
 L 1222 331 
@@ -38288,7 +38322,7 @@ z
      <use xlink:href="#DejaVuSerif-55" transform="translate(960.4375 0)"/>
     </g>
     <!-- $\sigma_0\sigma_1\sigma_0\sigma_1\sigma_0\sigma_1\sigma_0\sigma_1$ -->
-    <g style="fill: #16181c" transform="translate(5.328 962.4) scale(0.085 -0.085)">
+    <g style="fill: #16181c" transform="translate(5.328 962.4) scale(0.065 -0.065)">
      <use xlink:href="#Cmmi10-15" transform="translate(0 0.890625)"/>
      <use xlink:href="#Cmr10-28" transform="translate(57.080078 -14.109337) scale(0.7)"/>
      <use xlink:href="#Cmmi10-15" transform="translate(97.800494 0.890625)"/>

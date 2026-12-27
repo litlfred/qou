@@ -54,11 +54,11 @@ Word: $(\sigma_1 \sigma_2^{-1})^3$. Closure: three pairwise-unlinked circles tha
 
 **$\widehat{(\sigma_1 \sigma_2^{-1})^2}$ in $B_3$ — figure-eight $4_1$**
 
-Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot**. Hyperbolic volume: $\mathrm{Vol}(4_1) = {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ (smallest hyperbolic volume). Used for: the **Higgs field** (mass mechanism).
+Word: $(\sigma_1 \sigma_2^{-1})^2$. Closure: the amphichiral **figure-eight knot**. Hyperbolic volume: $\mathrm{Vol}(4_1) = {{ qou.computations.q-pinning-50-digit.calibration_inputs.Vol_4_1_str | precision: 6 }}$ (smallest hyperbolic volume). Used for: the **Higgs mass mechanism**.
 
 **$\widehat{\sigma_1^2}$ in $B_2$ — Hopf link $L_H$**
 
-Word: $\sigma_1^2$. Closure: two circles linked once. Hyperbolic volume: $0$ (torus link). Used for: the **gluon** (lowest force carrier) and the binding link in deuteron $D = [\mathfrak{p}, \mathfrak{n}]_{L_H}$.
+Word: $\sigma_1^2$. Closure: two circles linked once. Hyperbolic volume: $0$ (torus link). Used for: the binding link in deuteron $D = [\mathfrak{p}, \mathfrak{n}]_{L_H}$.
 
 **$\widehat{\mathbf{1}_{B_4}}$ — photon ($\gamma$)**
 

@@ -12,21 +12,25 @@
   ],
   "label": "def:cluster-n-body-term",
   "kind": "definition",
-  "title": "The $n$-body term of the atomic braid, by cluster (Möbius) expansion",
+  "title": "The $n$-body term of a nucleus, by cluster (Möbius) expansion",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-atomic-braid",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/def-cell-term",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected"
   ],
   "tags": [
     "cluster-expansion",
     "body-order",
     "mobius-inversion",
-    "atomic-braid"
+    "nuclear-core"
   ],
   "defines": [
     "cluster-n-body-term"
   ],
-  "leanRef": "qou:QOU.ClusterNBodyTerm",
+  "leanRef": "qou:QOU.Core.CellExpansion.cellTerm",
   "text": "cluster-n-body-term.md",
   "provenance": "authored"
 }

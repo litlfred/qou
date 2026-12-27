@@ -1,5 +1,5 @@
 The NF decomposition of a knot operator determines which
-particle channel it opens on a given incoming pair — in
+particle channel it opens on a given incoming pair, in
 particular whether its $e^-$ coefficient is nonzero, i.e.
 whether it produces the :refterm[electron]{#electron-knot} channel. Tabulating these
 decompositions is therefore what realises the operator/channel
@@ -76,7 +76,7 @@ $\beta(T_{2,1}) = \sigma_0$.
 
 See [Table 3](#tbl:knot-operator-basis-table-table3-data).
 
-**24/36 pairs produce $e^-$ under $T_{2,1}$** — but the
+**24/36 pairs produce $e^-$ under $T_{2,1}$**, but the
 photon-photon pair ($\sigma_0 \cdot \sigma_0 \cdot \sigma_0$)
 does **not**.  $T_{2,1}$ requires specific polarization content
 to open the electron channel.

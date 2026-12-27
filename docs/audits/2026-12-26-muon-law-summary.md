@@ -46,3 +46,6 @@ a reason for a cut-off at one particular level, or a change on the proton side, 
 `2026-12-26-muon-premise-from-resolution.md`, `-muon-volume-as-residue.md`, `-muon-residue-forced-by-gluing.md`,
 `-muon-free-dressing-from-symmetry.md`, `-muon-electron-as-unit.md`, `-muon-sum-over-tetrahedra.md`, `-muon-nonperturbative-sectors.md`. The
 literature is listed in each.
+
+**Later the same day:** the remaining leads were tested in `2026-12-26-muon-remaining-leads.md`. The tau connector is a second hyperbolic state, and the law with the same s fails
+for it.

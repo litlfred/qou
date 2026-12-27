@@ -76,8 +76,7 @@ attribute [instance] MassEndoModule.endoMonoid
     `q^{2κ_λ}`), a free `phi` can be taken to be `0`, or the block idempotent
     of any self-conjugate `λ ⊢ n`, and the class holds.  The claim is about one
     specific element, the categorical mass endomorphism `Φ_n`, and `Φ_n` is not
-    defined anywhere in the corpus: `conj:mass-endomorphism-conjecture` is itself
-    a conjecture and lists only candidate constructions.  Encoding this
+    defined anywhere in the corpus.  Encoding this
     conjecture therefore needs (i) a definition of `Φ_n` in a concrete Hecke
     algebra, and (ii) `fullTwist` as the genuine `Δ_n²` there; both fields would
     then become definitions and only `neutrality_left/right` would remain as

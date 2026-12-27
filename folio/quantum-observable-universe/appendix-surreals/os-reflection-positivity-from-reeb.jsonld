@@ -12,19 +12,11 @@
   ],
   "label": "conj:os-reflection-positivity-from-reeb",
   "kind": "conjecture",
-  "title": "Osterwalder--Schrader reflection positivity from the Reeb $\\mathbb{Z}_2$",
+  "title": "A Euclidean field theory with the Reeb thermal circle as time",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap",
-    "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle",
-    "papers/quantum-observable-universe/blocks/def-reeb-charge-circle",
-    "papers/quantum-observable-universe/blocks/rem-reeb-u1-five-roles",
-    "papers/quantum-observable-universe/blocks/conj-categorical-reeb-exists",
-    "papers/quantum-observable-universe/blocks/def-contact-affine-chart",
-    "papers/quantum-observable-universe/blocks/def-frobenius-hopf-aether",
-    "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
-    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
-    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
+    "papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar",
+    "papers/quantum-observable-universe/blocks/def-thermal-reflection-positivity",
+    "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle"
   ],
   "cites": [
     "references/osterwalder1973",
@@ -43,8 +35,6 @@
     "reeb",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.OSReflectionPositivity",
   "text": "os-reflection-positivity-from-reeb.md",
-  "leanSource": "os-reflection-positivity-from-reeb.lean",
   "provenance": "authored"
 }

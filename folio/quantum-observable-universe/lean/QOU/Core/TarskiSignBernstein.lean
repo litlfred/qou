@@ -203,7 +203,9 @@ theorem elevate_eq (n N : ℕ) (hn : n ≤ N) (a : ℕ → K) (j : ℕ) (hj : j 
   · have h := Nat.choose_mul (n := N) (k := j) (s := k) hj hkj
     have h' : (N.choose j : K) * (j.choose k : K) = (N.choose k : K) * ((N - k).choose (j - k) : K) := by
       exact_mod_cast h
-    field_simp; linear_combination a k * h'.symm
+    rw [div_eq_mul_inv]
+    linear_combination (-(a k * ((N - k).choose (j - k) : K))) * mul_inv_cancel₀ hCk.ne' -
+      a k * ((N.choose k : K))⁻¹ * h'
   · have : j.choose k = 0 := Nat.choose_eq_zero_of_lt (by omega)
     simp [this]
 

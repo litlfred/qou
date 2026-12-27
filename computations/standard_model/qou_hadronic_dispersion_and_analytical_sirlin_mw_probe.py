@@ -2,10 +2,10 @@
 """Strangler Drain F22 — First-Principles QOU SVZ-VMD + Running-QCD Hadronic Vacuum Polarization
 Delta_alpha_had^(5)_QOU(M_Z^2) & Exact Analytical Sirlin M_W^QOU (No External Dispersion, No Published Polynomial Fit).
 
-Measured input (tier-1 remedy #8, owner ruling 2026-12-25): every number below is anchored on the
-measured PDG M_Z = 91.1876 GeV, read as `M_Z_anchor_GeV_85dps` from the qcd-running witness
-(row F22, External input). Delta_alpha_had, 1/alpha(M_Z) and M_W = M_Z c_W all use it, so they are
-not pure-QOU or zero-external-input predictions.
+M_Z input (owner tap 2026-12-26 12:56Z, "Swap and cascade"): every number below is anchored on
+`M_Z_anchor_GeV_85dps` of the qcd-running witness, which is now the paper's two-stage on-shell M_Z
+(conditional on conj:wz-carrier-fibre-surface-mass), not the PDG value. The numbers quoted in the
+list below were computed at the PDG M_Z before that swap; the witness holds the current ones.
 
 Replaces external e+e- dispersive hadronic VP inputs and published 2-loop EW polynomial fits
 with a first-principles closed-form derivation from QOU's own zero-fit spectrum:
@@ -17,8 +17,8 @@ with a first-principles closed-form derivation from QOU's own zero-fit spectrum:
      `m_c^QOU = 1.2757 GeV`, `m_b^QOU = 4.0966 GeV`, `alpha_s(M_Z)^QOU = 0.11795`:
      `int_{Q1^2}^{Q2^2} (as/pi + c2 (as/pi)^2) ds/s = (4/b0) ln(as1/as2) + (4 c2 / (pi b0)) (as1 - as2)`
      yielding `Delta_alpha_had^(5)_QOU(M_Z^2) = 0.027534` (`-0.28%` / `-0.69 sigma` vs KNT19!).
-  4. `1/alpha(M_Z) = 128.9501` (at measured PDG M_Z, F22) (`-0.06 sigma` vs PDG 2024 `128.951 +/- 0.014`).
-  5. Analytical 1-loop Sirlin (M_W = M_Z c_W with measured PDG M_Z, F22) + 2L/3L QCD Veltman Delta_rho + 1L Higgs log + vertex/box
+  4. `1/alpha(M_Z) = 128.9501` (quoted at the old PDG anchor) (`-0.06 sigma` vs PDG 2024 `128.951 +/- 0.014`).
+  5. Analytical 1-loop Sirlin (M_W = M_Z c_W with the two-stage M_Z) + 2L/3L QCD Veltman Delta_rho + 1L Higgs log + vertex/box
      fixed-point `M_W^QOU = 80.3481 GeV` (`-0.74 sigma` vs ex-CDF `80.360 +/- 0.016 GeV`,
      ZERO published polynomial fit, ZERO external hadronic dispersion input!).
 
@@ -224,7 +224,7 @@ def main() -> None:
     )
     da_had_qou_mtau = da_vmd_mtau_space + da_uds_mtau_space
 
-    # 4. Exact 1L + 2L Kallen-Sabry leptonic VP + 1L top decoupling -> 1/alpha(M_Z) at measured PDG M_Z (F22)
+    # 4. Exact 1L + 2L Kallen-Sabry leptonic VP + 1L top decoupling -> 1/alpha(M_Z) at the two-stage M_Z
     da_lep_1 = (alpha0 / (arb(3) * pi)) * sum(
         ((M_Z / ml) ** 2).log() - arb(5) / arb(3) for ml in (m_e, m_mu, m_tau)
     )
@@ -236,7 +236,7 @@ def main() -> None:
     da_tot_qou = da_lep + da_had5_qou + da_top
     alpha_inv_MZ_qou = alpha_inv_0 * (arb(1) - da_tot_qou)
 
-    # 5. Analytical Sirlin M_W = M_Z c_W at the measured PDG M_Z (F22 External input); no published polynomial fit
+    # 5. Analytical Sirlin M_W = M_Z c_W at the two-stage M_Z (owner tap 2026-12-26); no published polynomial fit
     MZ2 = M_Z * M_Z
     A0sq = pi * alpha0 * v_weak * v_weak
 
@@ -327,7 +327,7 @@ def main() -> None:
     ).set_description(
         "Strangler Drain F22 — First-principles QOU SVZ-VMD + running-QCD Delta_alpha_had^(5)_QOU(M_Z^2), "
         "1/alpha(M_Z), and analytical Sirlin M_W without external dispersion or polynomial fits (110/85-dps); "
-        "uses measured PDG M_Z (M_Z_anchor of the qcd-running witness; row F22, External input)"
+        "M_Z is the paper's two-stage value (M_Z_anchor of the qcd-running witness; owner tap 2026-12-26)"
     )
 
     wb.add_assertion(
@@ -383,7 +383,7 @@ def main() -> None:
             "selected": "none",
             "uses_external_hadronic_vp_input": False,
             "uses_published_mw_polynomial_fit": False,
-            "measured_inputs": "PDG M_Z = 91.1876 GeV (M_Z_anchor_GeV_85dps of the qcd-running witness; row F22, External input)",
+            "measured_inputs": "none for M_Z: two-stage on-shell M_Z (M_Z_anchor_GeV_85dps of the qcd-running witness, owner tap 2026-12-26)",
             "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUHadronicDispersionAndAnalyticalSirlinMW.lean",
         },
         "symbolic_verification": sympy_defects,

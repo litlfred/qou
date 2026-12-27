@@ -19,7 +19,7 @@
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-q-hecke-seminormal-character-closure",
     "papers/quantum-observable-universe/blocks/conj-unified-curvature-rank-mass-formula",
-    "papers/quantum-observable-universe/blocks/conj-curvature-rank-gb-stratification"
+    "papers/quantum-observable-universe/blocks/prop-curvature-rank-no-gb-stratification"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
   "tags": [

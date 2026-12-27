@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Z=N aether-q correction to the Kashaev law",
   lean: {
-    ref: "qou:BraidKnotOctonion.ZeqNRhoCorrection",
+    ref: "qou:QOU.BraidKnot.ZeqNRhoCorrection",
     validation: "not_checked",
   },
   uses: [

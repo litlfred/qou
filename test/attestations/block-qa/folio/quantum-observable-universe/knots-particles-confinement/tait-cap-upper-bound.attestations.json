@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "5f42bb62cca2001c6cf345ffd2757da4fc9d58bf",
         "evidence": "Part 2 extended to every A <= 12 after PR 19657 added nTait_attained_one/two/three/seven/nine/ten/eleven; narrative checks each new witness and its nTait value (2026-12-26, bean qou-tbue)."
+      },
+      {
+        "field_hash": {
+          "md": "4f7ec976fc90",
+          "ts": "811dda9221cc",
+          "lean": "c17b779ff4a7",
+          "lean_statement": "dc1a9d44c4a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e99540b4640a211e617ff50f2c31da4410bc376f",
+        "evidence": "The Lean reference names one theorem that states every part of the page; page, proof and Lean compared part by part"
       }
     ]
   }

@@ -16,7 +16,7 @@ Biot–Savart field is shown to be square integrable, so that the integral `H(V)
 The bounds on the 3-sphere and on hyperbolic 3-space themselves are `abs_helicity_le_S3`
 (`Sphere3/HelicityBound.lean`) and `abs_helicity_le_H3` (`HyperbolicSpace3/HelicityBound.lean`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 
 Archimedean step: T3 `abs_helicityM_le`
 -/

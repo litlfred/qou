@@ -6,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import QOU.Core.RingInverse
 
 /-!
 # The q-version of Koide's 2/3, KMS Haar purity, and algebraic `n = 2` exclusion (F3e / Ruling D)
@@ -55,9 +56,6 @@ theorem koide_from_weights {R : Type*} [CommRing R] (u : Fin 3 → R) (ws wm : R
 section GeneralRing
 
 variable {K : Type*} [CommRing K]
-
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
 
 /-- Koide quotient `Q = (w_s + w_m)/(3 w_s)` (ring form; `/` is `* Ring.inverse`, units in
 place of nonzero). -/
@@ -111,7 +109,7 @@ theorem koide_pivotal_qint (q : K) (hq : IsUnit q) (hq4 : IsUnit (q ^ 4 + 1)) :
   have eb := Ring.mul_inverse_cancel _ hq4
   rw [← Ring.inverse_pow q 2]
   have hi : Ring.inverse (q ^ 2 + Ring.inverse q ^ 2) = q ^ 2 * Ring.inverse (q ^ 4 + 1) :=
-    inverse_eq_of_mul_eq_one (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by
       linear_combination eb + (q * Ring.inverse q + 1) * Ring.inverse (q ^ 4 + 1) * e)
   rw [hi]
   generalize Ring.inverse (q ^ 4 + 1) = ib at eb ⊢
@@ -176,7 +174,7 @@ theorem uq_covariant_weight_is_pivotal (q : K) (hq : IsUnit q) (X : Matrix (Fin 
   refine ⟨(Kq2 (Ring.inverse q) * X) 0 0, ?_⟩
   have hY := commutes_EF_scalar _ hE hF
   have hii : Ring.inverse (Ring.inverse q) = q :=
-    inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ hq)
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ hq)
   have hinv : Kq2 q * Kq2 (Ring.inverse q) = 1 := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [Kq2, Matrix.mul_apply, Fin.sum_univ_two, hii, Ring.mul_inverse_cancel _ hq,
@@ -226,7 +224,7 @@ theorem kmsPurity_eq_rat (q : K) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have e := Ring.mul_inverse_cancel _ hq
   have ea := Ring.mul_inverse_cancel _ hq2
   have hi : Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (q ^ 2 + 1) :=
-    inverse_eq_of_mul_eq_one (by
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by
       linear_combination ea + Ring.inverse (q ^ 2 + 1) * e)
   rw [tr_rho_sq, ← Ring.inverse_pow (q + Ring.inverse q), hi, ← Ring.inverse_pow q,
     ← Ring.inverse_pow (q ^ 2 + 1)]
@@ -240,7 +238,7 @@ theorem koide_pivotal_eq_inv_three_kmsPurity (q : K) (hq : IsUnit q)
     (hq2 : IsUnit (q ^ 2 + 1)) :
     (q ^ 2 + 1) ^ 2 * Ring.inverse (3 * (q ^ 4 + 1)) = Ring.inverse (3 * kmsPurity q) := by
   have hii : Ring.inverse (Ring.inverse ((q ^ 2 + 1) ^ 2)) = (q ^ 2 + 1) ^ 2 :=
-    inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ (hq2.pow 2))
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ (hq2.pow 2))
   rw [kmsPurity_eq_rat q hq hq2, ← mul_assoc, Ring.mul_inverse_rev (3 * (q ^ 4 + 1)), hii]
 
 /-- **KMS Haar-purity identity (balanced `q`-integer form):**
@@ -252,7 +250,7 @@ theorem koide_pivotal_qint_eq_inv_three_kmsPurity (q : K)
   rw [tr_rho_sq]
   rcases hs with hs | hs
   · have hii : Ring.inverse (Ring.inverse ((q + Ring.inverse q) ^ 2)) = (q + Ring.inverse q) ^ 2 :=
-      inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ (hs.pow 2))
+      QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (Ring.inverse_mul_cancel _ (hs.pow 2))
     rw [← mul_assoc, Ring.mul_inverse_rev (3 * (q ^ 2 + Ring.inverse (q ^ 2))), hii]
   · rw [hs]
     simp

@@ -8,7 +8,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # BraidKnotOctonion.ButruilleHomogeneousNearlyKahler — Butruille, Theorem 1 (homogeneous nearly Kähler 6-manifolds)
 
--- Ref: [arxiv-math-0612655v1] J.-B. Butruille, *Homogeneous nearly Kähler manifolds*
+-- Ref: [butruille2010] J.-B. Butruille, *Homogeneous nearly Kähler manifolds*
 -- (Handbook of pseudo-Riemannian geometry, IRMA LMTP 16, 2010), Theorem 1, p. 2;
 -- Definition 1.2 (nearly Kähler), §1.
 

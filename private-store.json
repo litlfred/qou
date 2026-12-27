@@ -1,0 +1,5 @@
+{
+  "$schema": "folio-private-store/v1",
+  "repo": "litlfred/qou-private",
+  "layout": "mirror"
+}

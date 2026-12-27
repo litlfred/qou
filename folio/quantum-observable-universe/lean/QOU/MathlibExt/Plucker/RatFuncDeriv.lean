@@ -1,13 +1,24 @@
 import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Derivation
+import QOU.MathlibExt.DerivationLocalization
 
 /-!
 # The derivation `d/dx` on `K(x)`
 
-For any field `K`, `d/dx` on `K[x]` extends to `K(x)` by the quotient rule
-`(p/q)' = (p'q - pq')/q²` (`RatFunc.derivation`), independent of the representation
-(`RatFunc.quotDeriv_eq`). It kills `K` and sends `x` to `1`.
+For every commutative domain `K`, `d/dx` on `K[x]` extends to the fraction field `K(x)`
+(`RatFunc.derivation`), and it is the only `K`-derivation of `K(x)` that sends `x` to `1`
+(`RatFunc.eq_derivation`). Both are instances of the extension of a derivation to a localisation
+(`Derivation.extendLocalization`, `Derivation.ext_of_isLocalization`), since `K(x)` is the
+localisation of `K[x]` at its nonzero elements. The domain hypothesis is what makes `RatFunc K`
+defined at all.
+
+Over a field the derivative of `f` is also given by the quotient rule
+`(p/q)' = (p'q - pq')/q²` on the reduced fraction `f = num / denom` (`RatFunc.formalDeriv`),
+independent of the representation (`RatFunc.quotDeriv_eq`), and `RatFunc.derivation_apply` says
+that the two agree. The quotient rule is stated over a field because `RatFunc.num` and
+`RatFunc.denom` are: a reduced fraction needs the normalised gcd of `K[x]`.
 -/
 
 set_option autoImplicit false
@@ -15,6 +26,43 @@ set_option autoImplicit false
 open Polynomial
 
 namespace RatFunc
+
+section domain
+
+variable (K : Type*) [CommRing K] [IsDomain K]
+
+/-- **`d/dx` as a `K`-derivation of `K(x)`**, for every commutative domain `K`: the extension of
+`d/dx` on `K[x]` to its localisation `K(x)`. -/
+noncomputable def derivation : Derivation K (RatFunc K) (RatFunc K) :=
+  ((Algebra.linearMap K[X] (RatFunc K)).compDer (derivative' (R := K))).extendLocalization
+    (nonZeroDivisors K[X])
+
+variable {K}
+
+theorem derivation_algebraMap_polynomial (p : K[X]) :
+    derivation K (algebraMap K[X] (RatFunc K) p) = algebraMap K[X] (RatFunc K) (derivative p) :=
+  Derivation.extendLocalization_algebraMap _ _
+
+theorem derivation_X : derivation K (algebraMap K[X] (RatFunc K) X) = 1 := by
+  rw [derivation_algebraMap_polynomial, derivative_X, map_one]
+
+theorem derivation_algebraMap (c : K) : derivation K (algebraMap K (RatFunc K) c) = 0 :=
+  (derivation K).map_algebraMap c
+
+/-- **Uniqueness of `d/dx`.** A `K`-derivation of `K(x)` that sends `x` to `1` is `d/dx`: on
+`K[x]` a derivation is fixed by its value at `x`, and on `K(x)` by its values on `K[x]`. -/
+theorem eq_derivation {D : Derivation K (RatFunc K) (RatFunc K)}
+    (h : D (algebraMap K[X] (RatFunc K) X) = 1) : D = derivation K := by
+  refine Derivation.ext_of_isLocalization (nonZeroDivisors K[X]) fun p => ?_
+  have := congrArg (fun E : Derivation K K[X] (RatFunc K) => E p)
+    (Polynomial.derivation_ext (D₁ := D.compAlgebraMap K[X])
+      (D₂ := (derivation K).compAlgebraMap K[X]) (by
+        simp only [Derivation.compAlgebraMap_apply, h, derivation_X]))
+  simpa using this
+
+end domain
+
+section field
 
 variable {K : Type*} [Field K]
 
@@ -110,17 +158,14 @@ theorem deriv_X : formalDeriv (ι X) = 1 := by
 theorem deriv_smul (c : K) (f : RatFunc K) : formalDeriv (c • f) = c • formalDeriv f := by
   rw [Algebra.smul_def, Algebra.smul_def, deriv_mul, deriv_algebraMap, mul_zero, add_zero]
 
-variable (K) in
-/-- **`d/dx` as a `K`-derivation of `K(x)`.** -/
-noncomputable def derivation : Derivation K (RatFunc K) (RatFunc K) :=
-  Derivation.mk' { toFun := formalDeriv, map_add' := deriv_add, map_smul' := deriv_smul }
-    fun f g => by simp only [LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]; exact deriv_mul f g
+/-- Over a field, `d/dx` is the quotient rule on the reduced fraction. -/
+theorem derivation_apply (f : RatFunc K) : derivation K f = formalDeriv f := by
+  let Q : Derivation K (RatFunc K) (RatFunc K) :=
+    Derivation.mk' { toFun := formalDeriv, map_add' := deriv_add, map_smul' := deriv_smul }
+      fun f g => by simp only [LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]; exact deriv_mul f g
+  exact (congrArg (fun E : Derivation K (RatFunc K) (RatFunc K) => E f)
+    (eq_derivation (D := Q) deriv_X)).symm
 
-theorem derivation_apply (f : RatFunc K) : derivation K f = formalDeriv f := rfl
-
-theorem derivation_X : derivation K (ι X) = 1 := deriv_X
-
-theorem derivation_algebraMap (c : K) : derivation K (algebraMap K (RatFunc K) c) = 0 :=
-  deriv_algebraMap c
+end field
 
 end RatFunc

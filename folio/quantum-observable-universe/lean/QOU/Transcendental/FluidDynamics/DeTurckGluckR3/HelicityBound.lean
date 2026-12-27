@@ -12,7 +12,7 @@ import Mathlib.MeasureTheory.Function.L2Space
 `|H(V)| ≤ R |V|²` on a compact `Ω ⊂ ℝ³` with the volume of a ball of radius `R`. The norm bound
 for the Biot–Savart operator (`deTurckGluckR3`) gives this by the Cauchy–Schwarz inequality.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 
 Archimedean step: T3 `abs_helicity_le`
 -/

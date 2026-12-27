@@ -22,16 +22,16 @@ The QOU framework requires three calibration inputs from experiment, denoted $(\
 > an unscored comparison. Either way it is a cross-check, not a
 > fourth calibration.
 
-The first input is a **dimensionless ratio** — it fixes $q_0$
+The first input is a **dimensionless ratio**. It fixes $q_0$
 via the **leading-order aether-truncation** of the canonical
-operator-valued mass formula (see the note on the superseded scalar density
+operator-valued mass formula (see the note on the aether density refinement
 below):
 
 $$
 \frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
 $$
 
-This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under $\mathrm{Cal}_q$. It comes from an earlier assignment of the muon to the knot $4_1$. Under the current lepton words the muon is $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
+This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under $\mathrm{Cal}_q$. It does not come from the muon word: the muon closes to $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
 
 Here
 $\mathrm{Vol}(4_1) \approx 2.0299$ is the topological constant
@@ -45,7 +45,7 @@ the electron ($2.9 \times 10^{-10}$).
 > The canonical operator-valued form replaces it with the
 > Wedderburn-graded expansion. The Skein form closes $m_\mu/m_e = 206.77$ because it evaluates the Kashaev $q \to 1$ limit (the hyperbolic volume $\mathrm{Vol}(4_1)$), dressed by the scalar $1/\hbar_q^2$. The lepton-sector factor $\xi_\ell(q)$ that replaces $1/\hbar_q^2$ remains open.
 
-The second input sets the **leptonic mass scale** — the
+The second input sets the **leptonic mass scale**, the
 conversion from dimensionless natural units to MeV.  The
 electron is the natural choice: it is the simplest charged
 lepton, its mass is the most precisely measured particle mass
@@ -127,7 +127,7 @@ all but three real parameters:
 3. **The orthogonal meson scale ($\mathrm{Cal}_\pi = P_{\mathrm{avg}}^{\pi}$, proxy
    $m_\pi$).**  The brane tower converts the single-level Hecke
    algebra to full particle masses, but the meson sector carries an
-   orthogonal class ($\mathrm{Vol}(\mathrm{Hopf})=0$) genuinely
+   orthogonal class ($\mathrm{Vol}(\mathrm{Hopf})=0$)
    independent of $(m_e, q_0)$ — the charged-pion mass $m_\pi$ fixes
    it (SDP-validated). The hadronic $\beta$-decay scale $\mathfrak{E}_0$
    (backup to the Convention U-1 class unit $m_e/f$) is built from
@@ -163,7 +163,8 @@ No further parameters exist because:
 
 **From $q_0$ + $m_e$ (in MeV):**
 - Muon mass: $m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2$
-  (first prediction, by construction matches calibration input)
+  (:refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation); at the proton pin it is
+  $211$ ppb above the measured value)
 - Proton mass: via Skein pair formula + dressed quark masses
   from Skein resolution tree (tractable computation)
 - Neutron mass: $m_n = m_p + \mathfrak{Q}_\beta$ (Hecke engine)
@@ -189,7 +190,7 @@ No further parameters exist because:
 
 The Standard Model has nineteen free parameters if the neutrinos are massless. Adding neutrino masses and lepton mixing raises the count to twenty-six, and twenty-six is the count used throughout this paper ([parameter ledger](#tbl:intro-sm-26-parameters)). Every one of them is an input that the Standard Model does not explain.
 
-The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic $\chi = -6$ of the Bring surface $\Sigma_4$, so the list of species is not a free choice. Second, mass ratios are knot invariants, built from the hyperbolic volume and the Markov trace $\mathrm{tr}_M$, so a ratio is computed rather than measured. Third, couplings are eigenvalues of the $R$-matrix of the Iwahori--Hecke algebra $H_n(R, q)$, so they are fixed once $q$ is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.
+The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic $\chi = -6$ of the Bring surface $\Sigma_4$, so the list of species is not a free choice. Second, mass ratios are values of the Markov trace $\mathrm{tr}_M$, so a ratio is computed rather than measured; the ratio $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the exception, a calibration and not a computed ratio. Third, couplings are eigenvalues of the $R$-matrix of the Iwahori--Hecke algebra $H_n(R, q)$, so they are fixed once $q$ is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.
 
 What remains is a single dimensionless ratio and two scales: the three calibration inputs above. How far each of the twenty-six parameters has actually been derived from them is recorded sector by sector in the parameter ledger; several sectors, including quark and lepton mixing, are still open.
 

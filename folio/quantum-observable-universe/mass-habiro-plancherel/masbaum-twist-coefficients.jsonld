@@ -18,7 +18,7 @@
   ],
   "cites": [
     "references/masbaum2003",
-    "references/bhmv1995"
+    "references/bhmv1992"
   ],
   "tags": [
     "twist-knot",
@@ -26,7 +26,7 @@
     "newton-interpolation",
     "divided-differences",
     "quantum-integer",
-    "field"
+    "commutative-ring"
   ],
   "leanRef": "qou:QCalculus.MasbaumTwist.masbaum_theorem_3_2",
   "text": "masbaum-twist-coefficients.md",

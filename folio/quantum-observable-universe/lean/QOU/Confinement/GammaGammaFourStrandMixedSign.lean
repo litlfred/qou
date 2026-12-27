@@ -16,7 +16,7 @@ import Mathlib.Tactic.Positivity
 
 namespace QOU.QuarkState.GammaGammaFourStrand
 
-open Matrix QOU.QuarkState.FlavourDoubletFour
+open QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourDoubletFour.KernelKit
 
 section Real
 
@@ -65,7 +65,7 @@ theorem mixed6_poly_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`B0.V1.B0.V1.B1.V0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed1_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed1 q * Jb q) < 0 := by
+    trace (Jb q * mixed1 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
@@ -76,7 +76,7 @@ theorem mixed1_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`B0.V1.B1.V0.B0.V1` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed2_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed2 q * Jb q) < 0 := by
+    trace (Jb q * mixed2 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
@@ -87,7 +87,7 @@ theorem mixed2_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`V1.B0.V1.B1.V0.B0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed3_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed3 q * Jb q) < 0 := by
+    trace (Jb q * mixed3 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
@@ -98,7 +98,7 @@ theorem mixed3_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`V1.B1.V0.B0.V1.B0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed4_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed4 q * Jb q) < 0 := by
+    trace (Jb q * mixed4 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
@@ -109,7 +109,7 @@ theorem mixed4_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`B1.V0.B0.V1.B0.V1` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed5_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed5 q * Jb q) < 0 := by
+    trace (Jb q * mixed5 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
@@ -120,7 +120,7 @@ theorem mixed5_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
 
 /-- **`B1.V0.B1.V0.B1.V0` fails the `J₄`-projected reading 3 on `[1, 113/100]` ∋ `q₀`:** its `Jb` diagonal is negative. -/
 theorem mixed6_Jb_trace_neg {q : ℝ} (h1 : 1 ≤ q) (h2 : q ≤ 113 / 100) :
-    Matrix.trace (Jb q * mixed6 q * Jb q) < 0 := by
+    trace (Jb q * mixed6 q * Jb q) < 0 := by
   have hq : q ≠ 0 := ne_of_gt (by linarith)
   have hn : q ^ 2 + 1 ≠ 0 := by positivity
   have hD : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity

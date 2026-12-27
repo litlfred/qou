@@ -19,5 +19,14 @@ export default definition({
     },
     { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «(`QOU.Core.ReebStepReadings.thermalStep_not_periodic`).»" },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \" ([next definition](#def:reeb-charge-circle))\" (forward link; def:reeb-charge-circle, next in reading order, links back.)" },
+    {
+      kind: "refined-framing",
+      date: "2026-12-27",
+      body:
+        "Grading made explicit: half the sum of the left and right torus weights. The modular automorphism fixes beta and gamma, which the right weight alone would not (owner card 2026-12-27, 'Proofs and the correction'). Lean, without a basis: " +
+        "MathlibExt.CorepresentationDirection (steps_cancel_iff) and " +
+        "QOU.Core.ReebStepReadings.thermalStep_chargeStep_comm_of_preserves (steps of two gradings commute). " +
+        "Note: docs/audits/2026-12-27-second-index-gaps.md, section 4.",
+    },
   ],
 });

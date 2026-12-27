@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:08:44.167939+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-26T16:18:39.375681+00:00",
+  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
   "assertions": [
     {
       "name": "brunnian_route_structurally_closed",
@@ -18,29 +18,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 5,
   "computation": "brunnian-route-feasibility",
   "scriptFile": "brunnian_route_feasibility_probe.py",
-  "scriptHash": "3f784649e1c4",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "b86f342544f8",
+  "scriptCommitSha": "f5e4a36ca64d372431df6a1cdcb7daa255c93230",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -60,9 +58,9 @@
         "is_braid_group_element": false,
         "brunnian_well_defined": false,
         "admixed_d_values": [
-          "-0.209060298795999993659577853577502537518739700317382812500000",
-          "-0.104530149397999996829788926788751268759369850158691406250000",
-          "-0.104458247769999998388890105616155778989195823669433593750000"
+          "-0.20906029879563931543084621313",
+          "-0.104530149397819657715423106565",
+          "-0.10445824776972628901783406629"
         ]
       },
       "3He": {
@@ -74,9 +72,9 @@
         "is_braid_group_element": false,
         "brunnian_well_defined": false,
         "admixed_d_values": [
-          "-0.209060298795999993659577853577502537518739700317382812500000",
-          "-0.104530149397999996829788926788751268759369850158691406250000",
-          "-0.104458247769999998388890105616155778989195823669433593750000"
+          "-0.20906029879563931543084621313",
+          "-0.104530149397819657715423106565",
+          "-0.10445824776972628901783406629"
         ]
       }
     }

@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.Polynomial.Nilpotent
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.RingInverse
 
 /-!
 # Electron inertia from the hydrogen scale balance: requirements
@@ -41,9 +42,6 @@ over a field these are the quotient and the non-vanishing hypothesis. -/
 
 variable {K : Type*} [CommRing K]
 
-private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
-  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
-
 private theorem four_mul_inverse (h2 : IsUnit (2 : K)) : (4 : K) * Ring.inverse 4 = 1 :=
   Ring.mul_inverse_cancel _ (by
     have h := h2.mul h2
@@ -62,7 +60,7 @@ theorem ratio_of_inertia (α hc W : K) (h2 : IsUnit (2 : K)) (hW : IsUnit W) (hh
   have eh := Ring.mul_inverse_cancel _ hhc
   have hi : Ring.inverse (4 * (hc ^ 2 * Ring.inverse (2 * W))) =
       W * Ring.inverse 2 * Ring.inverse hc ^ 2 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     rw [Ring.mul_inverse_rev]
     linear_combination (2*W*(Ring.inverse 2)*hc^2*(Ring.inverse hc)^2*(Ring.inverse W) +
         W*hc^2*(Ring.inverse hc)^2*(Ring.inverse W)) * e2 + (hc^2*(Ring.inverse hc)^2) * eW +
@@ -134,7 +132,7 @@ theorem locU2_eq_inv_symWeight (q : K) (h2 : IsUnit (2 : K)) (hq : IsUnit q)
   have eB := Ring.mul_inverse_cancel _ hB
   have hi : Ring.inverse (2 * q ^ 5 * ((q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2))) =
       Ring.inverse 2 * Ring.inverse q ^ 5 * Ring.inverse (q ^ 4 + 1) * (q ^ 2 + 1) ^ 2 := by
-    apply inverse_eq_of_mul_eq_one
+    apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
     rw [← Ring.inverse_pow]
     linear_combination (q * Ring.inverse q) ^ 5 * ((q ^ 4 + 1) * Ring.inverse (q ^ 4 + 1)) * ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2 * e2 +
       ((q * Ring.inverse q) ^ 4 + (q * Ring.inverse q) ^ 3 + (q * Ring.inverse q) ^ 2 + q * Ring.inverse q + 1) * ((q ^ 4 + 1) * Ring.inverse (q ^ 4 + 1)) * ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2 * eq +

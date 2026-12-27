@@ -87,8 +87,8 @@ theorem qtr_jimbo_blockIdempotent (q : K) (hq : q ≠ 0) (hq2 : GenericParameter
     rw [h1, Function.update_self, Matrix.trace_single_eq_same, mul_one] at htr
     rw [wenzlWeight, partitionShape_card_succ] at htr
     have hp : levelBracket d (q ^ 2) ^ (m + 1) ≠ 0 := pow_ne_zero _ hL
-    field_simp at htr
-    exact htr
+    rw [div_eq_inv_mul] at htr
+    exact mul_left_cancel₀ (inv_ne_zero hp) htr
 
 /-! ## The size-indexed normalisation, derived
 

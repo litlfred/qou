@@ -11,7 +11,7 @@ van der Put–Reversat, Prop. 1.3 (3), over an algebraically closed field.
 * `unique_of_iso`, `dim_of_iso`: an isomorphism fixes `n`, `t` and the class of `cⁿ` modulo `q^ℤ`,
   by comparing `Φⁿ` on the image of the first basis vector.
 
--- Ref: [afst-2007-6-16-3-665-0] van der Put, Reversat, *Galois theory of q-difference
+-- Ref: [vanderput-reversat2007] van der Put, Reversat, *Galois theory of q-difference
 --   equations*, Ann. Fac. Sci. Toulouse Math. (6) XVI:3 (2007) 665–718, Prop. 1.3 (§1.4, p. 670).
 -/
 

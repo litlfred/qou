@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:bring-trilog-depth-3-witness",
   title:
     "Bring trilog at $\\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness)",
-  lean: { ref: "qou:BraidKnotOctonion.BringTrilogDepth3Witness", validation: "stub" },
+  lean: { ref: "qou:QOU.BraidKnot.BringTrilogDepth3Witness", validation: "stub" },
   computation: {
     engine: "mpmath",
     script:
@@ -13,7 +13,7 @@ export default conjecture({
       "computations/bring-trilog-zeta5-depth-3.witness.json",
     status: "verified",
   },
-  uses: ["conj:two-filtration-bridge"],
+  uses: ["conj:two-filtration-bridge-general"],
   cites: [
     "bloch2000",
     "kontsevich1995",

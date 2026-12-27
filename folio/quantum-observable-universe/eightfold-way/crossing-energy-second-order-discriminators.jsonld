@@ -29,7 +29,7 @@
     "mass-formula",
     "second-order"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator.two_step_baryon_decuplet_and_octet_h_sq_discriminators",
+  "leanRef": "qou:QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator.crossing_energy_second_order_discriminators",
   "text": "crossing-energy-second-order-discriminators.md",
   "provenance": "authored"
 }

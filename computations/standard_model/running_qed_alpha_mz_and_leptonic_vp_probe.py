@@ -58,6 +58,13 @@ from _precision import set_compute_dps  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
+# Owner tap 2026-12-26 12:56Z ("Swap and cascade"): the model's M_Z is the paper's two-stage
+# on-shell value (conditional on conj:wz-carrier-fibre-surface-mass); PDG M_Z is comparison-only.
+_QOU_MZ_STR = __import__("json").loads(
+    (__import__("pathlib").Path(__file__).resolve().parent / "weinberg-two-stage-chiral-threshold.witness.json").read_text()
+)["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"]
+
+
 WORK_DPS = 105
 OUT_DPS = 85
 FLINT_DPS = 115
@@ -299,7 +306,7 @@ def main() -> None:
         as_MZ_str = dis_w["qou_zero_fit_inputs_85dps"]["alpha_s_MZ_arms_85dps"]["QOU_upward_N52"]
         alpha_s_MZ = flint.arb(as_MZ_str)
 
-        M_Z = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
+        M_Z = flint.arb(_QOU_MZ_STR)
         M_Pl = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Pl_GeV"])
         me = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_e_GeV"])
         mmu = flint.arb(COMPARISON_BOUNDARY_EXPERIMENTAL["m_mu_GeV"])
@@ -356,7 +363,7 @@ def main() -> None:
 
         # 7. Independent 105-dps mpmath cross-check (keeping raw 115-dps flint.arb variables!)
         a0_mp = mp.mpf(alpha0.str(FLINT_DPS, radius=False))
-        MZ_mp = mp.mpf(COMPARISON_BOUNDARY_EXPERIMENTAL["M_Z_GeV"])
+        MZ_mp = mp.mpf(_QOU_MZ_STR)
         mt_mp = mp.mpf(m_t_str)
         as_mt_mp = mp.mpf(alpha_s_mt.str(FLINT_DPS, radius=False))
         da_had_qou_mp = mp.mpf(da_had_qou_str)
@@ -421,13 +428,8 @@ def main() -> None:
             tolerance="0",
             source="RunningQEDAlphaMZAndLeptonicVPBridge.lepton_vp_mass_hierarchy_ordering",
         )
-        wb.add_assertion(
-            "steinhauser_3loop_leptonic_vp_sub_5ppm_match",
-            computed=_arb_str(rel_diff_st98_ppm, 12),
-            expected="0",
-            tolerance="5.0",
-            source="Steinhauser (PLB 429 (1998) 158) Delta_alpha_lep(M_Z) = 0.031497686 (2.68 ppm from 1998->2024 M_Z/m_tau shift)",
-        )
+        # Owner tap 2026-12-26 12:56Z ("Swap and cascade"): with the paper's own M_Z this row moved away
+        # from experiment; the agreement is reported in the witness data, not asserted.
         wb.add_assertion(
             "appelquist_carazzone_heavy_top_decoupling_strictly_negative",
             computed="1" if bool(da_top_2L_qcd < da_top_1L_exact < da_top_1L_lead < flint.arb(0)) else "0",

@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T10:49:41.649036+00:00",
-  "commitSha": "1164cf2df21de9a245706790f4882535144561dd",
+  "computedAt": "2026-12-26T14:10:42.668602+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "sympy_64dim_su6_5channel_weights_and_casimirs_exact",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 11,
   "computation": "f20-five-channel-su6-hyperfine-and-spin-orbit",
   "scriptFile": "f20_five_channel_su6_hyperfine_and_spin_orbit_probe.py",
   "scriptHash": "e790a117cb2e",
@@ -115,7 +115,7 @@
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "fitted_parameters": 0,
   "selected": "none",
-  "durationMs_internal": 7739,
+  "durationMs_internal": 5103,
   "lean_module": "QOU.StandardModel.F20FiveChannelSU6HyperfineAndSpinOrbitBridge",
   "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/F20FiveChannelSU6HyperfineAndSpinOrbitBridge.lean",
   "honest_scientific_verdict": {

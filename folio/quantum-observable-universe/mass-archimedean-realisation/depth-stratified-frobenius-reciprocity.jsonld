@@ -33,7 +33,7 @@
     "research-open",
     "drum-shape"
   ],
-  "leanRef": "qou:TwistedFrobeniusHopf.DepthStratifiedFrobeniusReciprocity",
+  "leanRef": "qou:QOU.BraidKnot.DepthStratifiedFrobeniusReciprocity",
   "text": "depth-stratified-frobenius-reciprocity.md",
   "provenance": "authored"
 }

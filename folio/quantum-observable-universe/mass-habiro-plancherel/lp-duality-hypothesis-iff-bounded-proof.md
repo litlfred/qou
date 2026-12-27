@@ -1,3 +1,5 @@
+Part 1 is Farkas' lemma applied to one system that asks for a primal point and a dual point together. Part 2 brings the operator-selection program to standard form and applies part 1.
+
 *Part 1.* Ask for the primal point and the dual point at once, in the unknowns $(x, \lambda)$:
 $$
   A x = a, \qquad x \ge 0, \qquad \lambda^{\top} A \le c, \qquad c^{\top} x \le a^{\top} \lambda .

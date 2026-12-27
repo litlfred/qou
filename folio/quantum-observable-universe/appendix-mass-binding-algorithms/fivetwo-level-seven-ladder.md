@@ -30,12 +30,12 @@ alone. Summing them gives $\sum_k \mathrm{Re}[2L(w_k)+L(-w_k)] = \pi^{2}/2 =
 
 **Origin of the $7$**
 
-The certificate is
+The certificate, with each $h$ read as its left-hand side minus its right-hand side, is
 
 $$
-7T_1 = h_A - 4h_B + 2h_C, \qquad
-7T_2 = 4h_A - 2h_B + h_C, \qquad
-7T_3 = 2h_A - h_B + 4h_C .
+7T_1 - 17L_1 = h_A - 4h_B + 2h_C, \qquad
+7T_2 - 5L_1 = 4h_A - 2h_B + h_C, \qquad
+7T_3 + L_1 = 2h_A - h_B + 4h_C .
 $$
 
 The $7$ in $m_k/7$ is the determinant of the linear system that the three

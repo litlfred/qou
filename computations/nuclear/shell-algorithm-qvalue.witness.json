@@ -1,8 +1,8 @@
 {
-  "q0": "1.1099785956427390466817951293800017527",
-  "z": "0.612688050638",
-  "log_q_W": "1.64686",
-  "hbar_q_me_over_3_MeV": "0.016876886",
+  "q0": "1.109978582751380807591669095610768879874",
+  "z": "0.612688037146",
+  "log_q_W": "1.64685",
+  "hbar_q_me_over_3_MeV": "0.016876884",
   "tau_log_q": {
     "4": [
       "1.30548",
@@ -32,9 +32,9 @@
         2,
         1
       ],
-      "R_bare": "2.1777695",
+      "R_bare": "2.1777696",
       "Delta_shell": "0.0",
-      "Q_pred_MeV": "0.0645478",
+      "Q_pred_MeV": "0.0645477",
       "Q_AME2020_MeV": "0.01859202",
       "rel_error_percent": "247.2"
     },
@@ -48,8 +48,8 @@
         5,
         5
       ],
-      "R_bare": "8.5197733",
-      "Delta_shell": "-4.4955042",
+      "R_bare": "8.5197736",
+      "Delta_shell": "-4.4955052",
       "Q_pred_MeV": "0.0957109",
       "Q_AME2020_MeV": "0.1564765",
       "rel_error_percent": "-38.83"
@@ -64,8 +64,8 @@
         8,
         4
       ],
-      "R_bare": "5.0680436",
-      "Delta_shell": "3.7917803",
+      "R_bare": "5.0680444",
+      "Delta_shell": "3.7917812",
       "Q_pred_MeV": "0.17732",
       "Q_AME2020_MeV": "2.8228058",
       "rel_error_percent": "-93.72"
@@ -80,9 +80,9 @@
         11,
         1
       ],
-      "R_bare": "3.2481613",
-      "Delta_shell": "-5.5557336",
-      "Q_pred_MeV": "0.0111508",
+      "R_bare": "3.2481627",
+      "Delta_shell": "-5.5557346",
+      "Q_pred_MeV": "0.0111509",
       "Q_AME2020_MeV": "0.5459674",
       "rel_error_percent": "-97.96"
     },
@@ -96,8 +96,8 @@
         6,
         31
       ],
-      "R_bare": "-9.0738963",
-      "Delta_shell": "2.0303832",
+      "R_bare": "-9.0738949",
+      "Delta_shell": "2.0303837",
       "Q_pred_MeV": "0.0910788",
       "Q_AME2020_MeV": "1.1756285",
       "rel_error_percent": "-92.25"
@@ -113,10 +113,18 @@
         44
       ],
       "R_bare": "-30.997454",
-      "Delta_shell": "51.823135",
+      "Delta_shell": "51.823136",
       "Q_pred_MeV": "0.379266",
       "Q_AME2020_MeV": "1.1611549",
       "rel_error_percent": "-67.34"
     }
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates at qou_substrate.exact.q0_ball (the proton pin; owner card 2026-12-26)",
+  "engine": "python",
+  "computedAt": "2026-12-26T21:47:49.883083+00:00",
+  "scriptFile": "shell_algorithm_qvalue.py",
+  "scriptHash": "6744951a08b6",
+  "commitSha": "249ed1e6652a18f5d0db61e6f6c44e93d5b8ca71"
 }

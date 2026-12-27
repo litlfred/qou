@@ -11,14 +11,16 @@ are orthogonal. This file proves the missing half: the pairing `(P, Q) ↦ h(P(�
 **nondegenerate**. So orthogonality is an honest orthogonality, and `ζ` satisfies no
 polynomial relation in `O_q(SU(2))`.
 
-## Results (over a field `K`, `q : Kˣ`, with `p = q²` not a root of unity)
+## Results (over a commutative ring `K`, `q : Kˣ`, with every `1 − q^{2(m+1)}` a unit)
+
+Over a field the hypothesis says that `p = q²` is not a root of unity.
 
 * `qHilbert_nondegenerate`: the `q`-Hilbert moment form is nondegenerate. If
-  `p ≠ 0`, `p^{m+1} ≠ 1` for all `m`, and `Σ_{j ≤ n} c_j / (1 − p^{i+j+1}) = 0` for every
+  `p` and all `1 − p^{m+1}` are units and `Σ_{j ≤ n} c_j / (1 − p^{i+j+1}) = 0` for every
   `i ≤ n`, then every `c_j = 0`. The proof is a Lagrange argument and needs no determinant.
   The numerator polynomial `N(x) = Σ_j c_j Π_{k ≠ j} (1 − p^{k+1} x)` has degree `≤ n` and
-  vanishes at the `n + 1` distinct points `p^0, …, p^n`, so `N = 0`. Evaluating `N` at
-  `p^{-(j+1)}` isolates `c_j` times a nonzero product.
+  vanishes at the `n + 1` points `p^0, …, p^n`, whose differences are units, so `N = 0`. Evaluating `N` at
+  `p^{-(j+1)}` isolates `c_j` times a unit.
 * `haarState_ev_mul_zetaB_pow`: `h(P(ζ) ζ^i) = Σ_j P_j h(ζ^{i+j})`.
 * `haarMoment_eq`: `h(ζ^m) = (−q)^m (1 − p) / (1 − p^{m+1})`.
 * `cartan_pairing_nondegenerate`: if `h(P(ζ) ζ^i) = 0` for all `i`, then `P = 0`.
@@ -49,7 +51,7 @@ open Polynomial Finset
 
 section QHilbert
 
-variable {K : Type*} [CommRing K] [IsDomain K]
+variable {K : Type*} [CommRing K]
 
 /-- The Lagrange numerator `N(x) = Σ_{j ≤ n} c_j Π_{k ≤ n, k ≠ j} (1 − p^{k+1} x)`. -/
 noncomputable def lagNum (p : K) (n : ℕ) (c : ℕ → K) : K[X] :=
@@ -74,49 +76,55 @@ theorem eval_lagNum (p : K) (n : ℕ) (c : ℕ → K) (x : K) :
       ∑ j ∈ range (n + 1), c j * ∏ k ∈ (range (n + 1)).erase j, (1 - p ^ (k + 1) * x) := by
   simp [lagNum, eval_finset_sum, eval_prod]
 
-/-- Powers of `p` are injective when `p ≠ 0` and no positive power is `1`. -/
-theorem pow_injective_of_not_root {p : K} (hp0 : p ≠ 0) (hp : ∀ m : ℕ, p ^ (m + 1) ≠ 1) :
-    Function.Injective (fun a : ℕ => p ^ a) := by
-  intro a b hab
-  simp only at hab
-  by_contra hne
-  rcases Nat.lt_or_gt_of_ne hne with h | h
+/-- `p^a − p^b` is a unit for `a ≠ b` when `p` and every `1 − p^{m+1}` are units. -/
+theorem pow_sub_pow_isUnit {p : K} (hp0 : IsUnit p) (hu : ∀ m : ℕ, IsUnit (1 - p ^ (m + 1)))
+    {a b : ℕ} (hab : a ≠ b) : IsUnit (p ^ a - p ^ b) := by
+  have key : ∀ a d : ℕ, IsUnit (p ^ a - p ^ (a + d + 1)) := fun a d => by
+    rw [show p ^ a - p ^ (a + d + 1) = p ^ a * (1 - p ^ (d + 1)) by ring]
+    exact (hp0.pow a).mul (hu d)
+  rcases Nat.lt_or_gt_of_ne hab with h | h
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
-    have : p ^ (d + 1) = 1 := by
-      have h' : p ^ a * p ^ (d + 1) = p ^ a * 1 := by rw [← pow_add, mul_one, ← add_assoc]; exact hab.symm
-      exact mul_left_cancel₀ (pow_ne_zero _ hp0) h'
-    exact hp d this
+    exact key a d
   · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt h
-    have : p ^ (d + 1) = 1 := by
-      have h' : p ^ b * p ^ (d + 1) = p ^ b * 1 := by rw [← pow_add, mul_one, ← add_assoc]; exact hab
-      exact mul_left_cancel₀ (pow_ne_zero _ hp0) h'
-    exact hp d this
+    rw [← neg_sub]
+    exact (key b d).neg
 
-/-- `p^{m+1} ≠ 1` for all `m` follows from `1 − p^{m+1}` being a unit for all `m`. -/
-theorem not_root_of_isUnit_one_sub {p : K} (hu : ∀ m : ℕ, IsUnit (1 - p ^ (m + 1))) (m : ℕ) :
-    p ^ (m + 1) ≠ 1 := by
-  intro h
-  have := hu m
-  rw [h, sub_self] at this
-  exact not_isUnit_zero this
+/-- A polynomial of degree `≤ n` that vanishes at `n + 1` points whose differences are units is
+zero. Over every commutative ring. -/
+theorem eq_zero_of_eval_eq_zero_of_isUnit_sub {x : ℕ → K} (hx : ∀ a b, a ≠ b → IsUnit (x a - x b))
+    (n : ℕ) : ∀ f : K[X], f.natDegree ≤ n → (∀ i ≤ n, f.eval (x i) = 0) → f = 0 := by
+  induction n with
+  | zero =>
+    intro f hf h
+    have h0 := h 0 le_rfl
+    rw [eq_C_of_natDegree_le_zero hf, eval_C] at h0
+    rw [eq_C_of_natDegree_le_zero hf, h0, C_0]
+  | succ n ih =>
+    intro f hf h
+    have hfac := mul_divByMonic_eq_iff_isRoot.2 (h (n + 1) le_rfl)
+    have hg : f /ₘ (X - C (x (n + 1))) = 0 := by
+      refine ih _ ?_ fun i hi => ?_
+      · rcases subsingleton_or_nontrivial K with hK | hK
+        · exact (natDegree_of_subsingleton (R := K)).le.trans (Nat.zero_le _)
+        · rw [natDegree_divByMonic _ (monic_X_sub_C _), natDegree_X_sub_C]
+          omega
+      · have h1 := h i (by omega)
+        rw [← hfac, eval_mul, eval_sub, eval_X, eval_C] at h1
+        exact (hx i (n + 1) (by omega)).mul_right_eq_zero.1 h1
+    rw [← hfac, hg, mul_zero]
 
-/-- **The `q`-Hilbert form is nondegenerate.** Over a domain, for a unit `p` with every
-`1 − p^{m+1}` a unit (over a field: `p ≠ 0` and `p` not a root of unity), the division being
-`Ring.inverse`. -/
+/-- **The `q`-Hilbert form is nondegenerate.** Over a commutative ring, for a unit `p`
+with every `1 − p^{m+1}` a unit (over a field: `p ≠ 0` and `p` not a root of unity), the division
+being `Ring.inverse`. -/
 theorem qHilbert_nondegenerate {p : K} (hp0 : IsUnit p) (hu : ∀ m : ℕ, IsUnit (1 - p ^ (m + 1)))
     (n : ℕ) (c : ℕ → K)
     (h : ∀ i ≤ n, ∑ j ∈ range (n + 1), c j * Ring.inverse (1 - p ^ (i + j + 1)) = 0) :
     ∀ j ≤ n, c j = 0 := by
-  have hinj := pow_injective_of_not_root hp0.ne_zero (not_root_of_isUnit_one_sub hu)
   -- Step 1: the numerator vanishes.
   have hN : lagNum p n c = 0 := by
-    refine eq_zero_of_natDegree_lt_card_of_eval_eq_zero (lagNum p n c)
-      (f := fun i : Fin (n + 1) => p ^ (i : ℕ)) ?_ ?_ ?_
-    · intro a b hab
-      exact Fin.ext (hinj hab)
-    · intro i
-      have hi : (i : ℕ) ≤ n := Nat.lt_succ_iff.mp i.isLt
-      rw [eval_lagNum]
+    refine eq_zero_of_eval_eq_zero_of_isUnit_sub (x := fun i => p ^ i)
+      (fun a b hab => pow_sub_pow_isUnit hp0 hu hab) n _ (natDegree_lagNum_le p n c) fun i hi => ?_
+    · rw [eval_lagNum]
       have hfac : ∀ k : ℕ, (1 : K) - p ^ (k + 1) * p ^ (i : ℕ) = 1 - p ^ ((i : ℕ) + k + 1) := by
         intro k; rw [← pow_add]; congr 2; omega
       simp_rw [hfac]
@@ -126,11 +134,9 @@ theorem qHilbert_nondegenerate {p : K} (hp0 : IsUnit p) (hu : ∀ m : ℕ, IsUni
               (c j * Ring.inverse (1 - p ^ ((i : ℕ) + j + 1))) := by
         intro j hj
         rw [← mul_prod_erase (range (n + 1)) (fun k => (1 : K) - p ^ ((i : ℕ) + k + 1)) hj]
-        have hA := Ring.mul_inverse_cancel _ (hu ((i : ℕ) + j))
+        have hA := Ring.mul_inverse_cancel _ (hu (i + j))
         linear_combination (-(c j * ∏ k ∈ (range (n + 1)).erase j, (1 - p ^ ((i : ℕ) + k + 1)))) * hA
       rw [sum_congr rfl hterm, ← mul_sum, h i hi, mul_zero]
-    · simp only [Fintype.card_fin]
-      exact Nat.lt_succ_of_le (natDegree_lagNum_le p n c)
   -- Step 2: evaluate at `p^{-(j+1)}`.
   intro j hj
   have hjm : j ∈ range (n + 1) := mem_range.mpr (Nat.lt_succ_of_le hj)
@@ -140,15 +146,14 @@ theorem qHilbert_nondegenerate {p : K} (hp0 : IsUnit p) (hu : ∀ m : ℕ, IsUni
   have hev := congrArg (eval w) hN
   rw [eval_lagNum, eval_zero] at hev
   rw [sum_eq_single j] at hev
-  · have hprod : ∏ k ∈ (range (n + 1)).erase j, (1 - p ^ (k + 1) * w) ≠ 0 := by
-      rw [prod_ne_zero_iff]
-      intro k hk
+  · have hprod : IsUnit (∏ k ∈ (range (n + 1)).erase j, (1 - p ^ (k + 1) * w)) := by
+      refine IsUnit.prod_iff.2 fun k hk => ?_
       have hkj : k ≠ j := ne_of_mem_erase hk
-      intro h0
-      have : p ^ (k + 1) = p ^ (j + 1) := by
-        linear_combination (-(p ^ (j + 1))) * h0 + (-(p ^ (k + 1))) * hpw
-      exact hkj (by have := hinj this; omega)
-    exact (mul_eq_zero.mp hev).resolve_right hprod
+      refine isUnit_of_mul_isUnit_right (x := p ^ (j + 1)) ?_
+      rw [show p ^ (j + 1) * (1 - p ^ (k + 1) * w) = p ^ (j + 1) - p ^ (k + 1) by
+        linear_combination (-(p ^ (k + 1))) * hpw]
+      exact pow_sub_pow_isUnit hp0 hu (by omega)
+    exact hprod.mul_left_eq_zero.1 hev
   · intro b _ hbj
     have hjb : j ∈ (range (n + 1)).erase b := mem_erase.mpr ⟨fun h => hbj h.symm, hjm⟩
     rw [prod_eq_zero hjb (by rw [hpw, sub_self]), mul_zero]
@@ -158,7 +163,7 @@ end QHilbert
 
 section Haar
 
-variable {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 theorem jk_mul_sub_one {S : Type*} [CommRing S] (x : S) (n : ℕ) :
     jk x n * (x - 1) = x ^ n - 1 := by
@@ -209,23 +214,20 @@ theorem haarState_ev_mul_zetaB_pow (P : K[X]) (i : ℕ) :
   refine sum_congr rfl fun j _ => ?_
   rw [smul_mul_assoc, ← pow_add, map_smul, haarState_zetaB_pow, smul_eq_mul]
 
-/-- **The Haar pairing on the Cartan block is nondegenerate.** Over a domain, when every
-`1 − q^{2(m+1)}` is a unit (over a field: `q²` not a root of unity). -/
+/-- **The Haar pairing on the Cartan block is nondegenerate.** Over a commutative ring,
+when every `1 − q^{2(m+1)}` is a unit (over a field: `q²` not a root of unity). -/
 theorem cartan_pairing_nondegenerate (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
     (P : K[X]) (h : ∀ i : ℕ, haarState q (ev q P * zetaB q ^ i) = 0) : P = 0 := by
   set n := P.natDegree
   set p : K := (q : K) * q
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   have hp0 : IsUnit p := by simp [p]
-  have hp1 : (1 : K) - p ≠ 0 := by simpa using (hu 0).ne_zero
+  have hp1 : IsUnit ((1 : K) - p) := by simpa using hu 0
   have key := qHilbert_nondegenerate hp0 hu n (fun j => P.coeff j * (-(q : K)) ^ j) ?_
   · ext j
     rw [coeff_zero]
     by_cases hj : j ≤ n
     · have := key j hj
-      rcases mul_eq_zero.mp this with h0 | h0
-      · exact h0
-      · exact absurd h0 (pow_ne_zero _ (neg_ne_zero.mpr hq0))
+      exact (q.isUnit.neg.pow j).mul_left_eq_zero.1 this
     · exact coeff_eq_zero_of_natDegree_lt (by omega)
   · intro i _
     have hi := h i
@@ -237,8 +239,7 @@ theorem cartan_pairing_nondegenerate (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q
       rw [haarMoment_eq q hu, show j + i + 1 = i + j + 1 by omega, pow_add]
       ring
     rw [sum_congr rfl hrw, ← mul_sum] at hi
-    exact (mul_eq_zero.mp hi).resolve_left
-      (mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr hq0)) hp1)
+    exact ((q.isUnit.neg.pow i).mul hp1).mul_right_eq_zero.1 hi
 
 /-- `P ↦ P(ζ)` is injective: `ζ = βγ` satisfies no polynomial relation. -/
 theorem ev_injective (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) :
@@ -252,6 +253,62 @@ theorem cartan_pairing_nondegenerate' (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * 
     (P : K[X]) (h : ∀ Q : K[X], haarState q (ev q P * ev q Q) = 0) : P = 0 :=
   cartan_pairing_nondegenerate q hu P fun i => by
     simpa [ev, map_pow] using h (X ^ i)
+
+/-- The Haar moments are natural: a ring map takes `h(ζ^k)` to `h(ζ^k)`. -/
+theorem map_haarMoment {L : Type*} [CommRing L] (φ : K →+* L) (hu : ∀ k, IsUnit (qSqNum q k)) (k : ℕ) :
+    φ (haarMoment q k) = haarMoment (Units.map (φ : K →* L) q) k := by
+  have h1 : φ (qSqNum q k) = qSqNum (Units.map (φ : K →* L) q) k := by simp [qSqNum]
+  have h2 : φ (Ring.inverse (qSqNum q k)) = Ring.inverse (qSqNum (Units.map (φ : K →* L) q) k) := by
+    rw [← h1]
+    refine ((hu k).map φ).mul_left_cancel ?_
+    rw [← map_mul, Ring.mul_inverse_cancel _ (hu k), Ring.mul_inverse_cancel _ ((hu k).map φ), map_one]
+  simp [haarMoment, h2]
+
+/-- **The Haar pairing on the Cartan block is nondegenerate modulo every ideal.** If all
+`h(P(ζ) ζ^i)` lie in the ideal `I`, so do all coefficients of `P`. -/
+theorem coeff_mem_of_haarState_mem (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
+    (I : Ideal K) (P : K[X]) (h : ∀ i : ℕ, haarState q (ev q P * zetaB q ^ i) ∈ I) (j : ℕ) :
+    P.coeff j ∈ I := by
+  let φ := Ideal.Quotient.mk I
+  let r : (K ⧸ I)ˣ := Units.map (φ : K →* K ⧸ I) q
+  have hu' : ∀ m : ℕ, IsUnit (1 - ((r : K ⧸ I) * r) ^ (m + 1)) := fun m => by
+    simpa [r] using (hu m).map φ
+  have h0 : P.map φ = 0 := by
+    refine cartan_pairing_nondegenerate r hu' _ fun i => ?_
+    rw [haarState_ev_mul_zetaB_pow]
+    have h1 := Ideal.Quotient.eq_zero_iff_mem.2 (h i)
+    rw [haarState_ev_mul_zetaB_pow, map_sum] at h1
+    rw [← h1]
+    refine (sum_subset (range_mono (Nat.succ_le_succ natDegree_map_le)) fun k _ hk => ?_).trans
+      (sum_congr rfl fun k _ => ?_)
+    · rw [coeff_eq_zero_of_natDegree_lt (by simpa using hk), zero_mul]
+    · rw [coeff_map, map_mul, map_haarMoment q (Ideal.Quotient.mk I) (qSqNum_isUnit q hu)]
+  rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, h0, coeff_zero]
+
+/-- An element `x` is a unit as soon as every ideal that contains `x` contains a unit. -/
+theorem isUnit_of_forall_ideal {x : K} (h : ∀ I : Ideal K, x ∈ I → ∃ u ∈ I, IsUnit u) :
+    IsUnit x := by
+  obtain ⟨u, hu, hu'⟩ := h _ (Ideal.mem_span_singleton_self x)
+  exact isUnit_of_dvd_unit (Ideal.mem_span_singleton.1 hu) hu'
+
+/-- Let the lowest coefficient `W_n` of `W` be a unit. If all coefficients of `P W` lie in an
+ideal, so do all coefficients of `P`. -/
+theorem coeff_mem_of_mul_mem (I : Ideal K) {W : K[X]} {n : ℕ} (h0 : ∀ k < n, W.coeff k = 0)
+    (hn : IsUnit (W.coeff n)) {P : K[X]} (h : ∀ k, (P * W).coeff k ∈ I) (j : ℕ) :
+    P.coeff j ∈ I := by
+  induction j using Nat.strong_induction_on with
+  | _ j ih =>
+    have h1 := h (j + n)
+    rw [coeff_mul, ← add_sum_erase _ _ (mem_antidiagonal.2 (rfl : (j, n).1 + (j, n).2 = j + n))] at h1
+    refine (Ideal.mul_unit_mem_iff_mem I hn).1 ((I.add_mem_iff_left ?_).1 h1)
+    refine I.sum_mem fun x hx => ?_
+    obtain ⟨hne, hx⟩ := mem_erase.1 hx
+    rw [mem_antidiagonal] at hx
+    rcases Nat.lt_or_ge x.1 j with hlt | hge
+    · exact I.mul_mem_right _ (ih _ hlt)
+    · have : x.1 ≠ j := fun he => hne (Prod.ext he (by omega))
+      rw [h0 x.2 (by omega), mul_zero]
+      exact I.zero_mem
 
 end Haar
 

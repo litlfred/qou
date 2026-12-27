@@ -1,5 +1,5 @@
 **Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](#def:borromean-quark).**
-The topological mass formula is a knot invariant (R-I, R-II,
+The bare mass is a knot invariant (R-I, R-II,
 R-III).  The binding energy of linked particles is an
 embedding invariant (R-II, R-III but not R-I).  Shell
 transitions are R-I moves on the embedding. *(Bare-mass invariance holds because the hyperbolic volume and the
@@ -23,13 +23,7 @@ of three local moves:
 
 **Topological mass: invariant under all three.**
 
-The [topological mass formula](#conj:topological-mass-formula), a conjecture that no result in this paper derives, assigns a hyperbolic knot $K$ the mass
-
-$$
-  \mathfrak{m}(K) = \frac{\mathrm{Vol}(S^3 \setminus K)}{\hbar_q^2} .
-$$
-
-Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the framing-corrected Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
+The mass of a closure is its framing-corrected Markov trace ([mass identity](#def:mass-identity)). A hyperbolic knot also has a [vacuum volume scale](#def:vacuum-volume-scale), $\mathrm{Vol}(S^3 \setminus K)/\hbar_q^2$, which is [not its mass](#prop:vacuum-volume-scale-not-mass). Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the framing-corrected Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
 
 $$
   m_{\mathrm{bare}}

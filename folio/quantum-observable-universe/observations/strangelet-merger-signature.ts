@@ -17,8 +17,6 @@ export default remark({
   ],
   uses: [
     "rem:strangelet-witten-stability",
-    "rem:eos-borromean-cfl",
-    "rem:cfl-neutron-star-observables",
   ],
   authorNotes: [
     {

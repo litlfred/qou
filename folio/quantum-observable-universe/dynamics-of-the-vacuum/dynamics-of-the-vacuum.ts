@@ -161,6 +161,8 @@ export default chapter({
         "coaction-defect-composition-proof",
         "connection-jet-of-coaction",
         "connection-jet-of-coaction-proof",
+        "varying-parameter-reading",
+        "varying-parameter-reading-proof",
         "dirac-operator-origin-remark",
       ],
     }),

@@ -15,7 +15,8 @@
   "title": "Bloch-group decomposition of $2/(3\\pi)$ from $S_5$-equivariantly embeddable hyperbolic knots in Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-em-coupling-bring-zero-mode",
-    "papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration"
+    "papers/quantum-observable-universe/blocks/rem-figure-8-archimedean-illustration",
+    "papers/quantum-observable-universe/blocks/thm-borel-regulator-bloch-wigner"
   ],
   "cites": [
     "references/suslin1991",

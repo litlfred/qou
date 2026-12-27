@@ -21,6 +21,11 @@ Strict precision, anti-fit & brutal-honesty invariants:
   - Zero fitted parameters (`fitted_parameters = 0`, `selected = "none"`, `fake_retirements = 0`,
     `q0Anchor = "proton"`), zero float64 entry points, zero `import math`, zero `mp.quad`,
     zero iterative root finders (`polyroots` / `findroot` / `newton`).
+
+Measured inputs: the vacuum-polarisation shifts use the CODATA muon-electron mass ratio and
+the PDG charged-pion and tau masses, and one arm uses the PDG rho mass and width; the
+electroweak shift uses the measured G_F. The shifts are external estimates, not predictions
+from q_0 alone.
 """
 
 from __future__ import annotations
@@ -1035,6 +1040,12 @@ def main() -> int:
                 tolerance="0",
                 source=a["details"],
             )
+        wb.add_caveat(
+            "Measured inputs: the vacuum-polarisation shifts use the CODATA muon-electron mass ratio "
+            "and the PDG charged-pion and tau masses, and one arm uses the PDG rho mass and width; "
+            "the electroweak shift uses the measured G_F. The shifts are external estimates, not "
+            "predictions from q_0 alone."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

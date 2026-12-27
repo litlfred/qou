@@ -16,7 +16,7 @@ isometries, that the distance has unit gradient, and the volumes of balls. What 
 about the Biot–Savart operator of this space is that `biotSavartM` is built from this transport and
 this gradient, which `H3.transport_parallel` and `H3.hasDerivAt_dist` identify.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 -/
 
 set_option autoImplicit false

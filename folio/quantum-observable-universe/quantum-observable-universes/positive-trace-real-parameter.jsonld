@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:positive-trace-real-parameter",
+  "kind": "proposition",
+  "title": "A strictly positive Markov trace exists exactly when the deformation parameter is real",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/thm-universe-with-given-loop-value"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter"
+  ],
+  "cites": [
+    "references/jones1983"
+  ],
+  "tags": [
+    "markov-trace",
+    "temperley-lieb",
+    "positivity",
+    "aether-parameter",
+    "index"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.TemperleyLiebMarkov.positive_trace_and_real_parameter",
+  "text": "positive-trace-real-parameter.md",
+  "provenance": "authored"
+}

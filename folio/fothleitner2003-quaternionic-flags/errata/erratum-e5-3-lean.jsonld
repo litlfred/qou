@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Erratum E5.3, formalised",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells"
+    "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-cells-withdrawn"
   ],
-  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-cells",
+  "interprets": "papers/fothleitner2003-quaternionic-flags/blocks/rem-fl-leaves-are-cells-withdrawn",
   "cites": [
     "references/fothleitner2003"
   ],

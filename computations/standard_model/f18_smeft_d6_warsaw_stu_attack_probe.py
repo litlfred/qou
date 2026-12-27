@@ -417,7 +417,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         cos2_tW = mp.mpf(1) - sin2_tW
         sW = mp.sqrt(sin2_tW)
         cW = mp.sqrt(cos2_tW)
-        mW_gev = mp.mpf(ewpo_mw["M_W_2L_acfw_at_qou_GeV"])
+        mW_gev = mp.mpf(ewpo_mw["M_W_plancherel_torus_link_GeV"])
         mZ_gev = mp.mpf(ewpo_in["M_Z_anchor_GeV"])
         mH_gev = mp.mpf(ewpo_in["m_H_custodial_1L_GeV"])
 
@@ -618,7 +618,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                 "alpha_formC_0": fmt(alpha_0, OUT_DPS),
                 "alpha_inv_MZ_qou": fmt(alpha_inv_mz, OUT_DPS),
                 "sin2_thetaW_MSbar_DGG": fmt(sin2_tW, OUT_DPS),
-                "M_W_2L_acfw_at_qou_GeV": fmt(mW_gev, OUT_DPS),
+                "M_W_plancherel_torus_link_GeV": fmt(mW_gev, OUT_DPS),
                 "M_Z_anchor_GeV": fmt(mZ_gev, OUT_DPS),
                 "m_H_custodial_1L_GeV": fmt(mH_gev, OUT_DPS),
             },

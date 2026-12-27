@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shao-su2006",
+  "type": "article-journal",
+  "title": "The Berry-Esseen bound for character ratios",
+  "author": [
+    {
+      "family": "Shao",
+      "given": "Qi-Man"
+    },
+    {
+      "family": "Su",
+      "given": "Zhong-Gen"
+    }
+  ],
+  "container-title": "Proceedings of the American Mathematical Society",
+  "volume": "134",
+  "issue": "7",
+  "page": "2153-2159",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9939-05-08177-3",
+  "note": "Cited for the bound of order n^{-1/2}, as reported in Fulman, arXiv:math/0503227; the paper itself is not held."
+}

@@ -3,9 +3,9 @@ import { chapter, section } from "../../schema/builders";
 /**
  * The Mass Endomorphism.
  *
- * States the mass endomorphism conjecture and develops its algebraic
- * core: the categorical mass identity (existence + uniqueness), the
- * topological decomposition theorem (eigenspace, holonomy, transient,
+ * Develops the algebraic core of the mass endomorphism: the
+ * categorical mass identity (existence + uniqueness), the topological
+ * decomposition theorem (eigenspace, holonomy, transient,
  * dilogarithm), the Markov-trace endomorphism, and the Hecke
  * character closed-forms. Three-calibration discipline is a
  * categorical constraint stated here.
@@ -31,13 +31,20 @@ export default chapter({
       blocks: [
         "mass-endomorphism-opener-intro",
         "mass-endomorphism-chapter-thread",
-        "mass-endomorphism-conjecture",
         "pairing-gauge-fluctuation-massless",
         "pairing-gauge-fluctuation-massless-proof",
         "mass-identity",
         "mass-identity-unique",
         "mass-identity-unique-proof",
         "mass-identity-C",
+        "braid-trace-never-zero",
+        "braid-trace-never-zero-proof",
+        "log-mass-slope-not-volume",
+        "log-mass-slope-not-volume-proof",
+        "mass-not-multiple-of-q-minus-one",
+        "mass-not-multiple-of-q-minus-one-proof",
+        "trace-energy-rule",
+        "trace-energy-rule-proof",
       ],
     }),
     section({
@@ -46,10 +53,16 @@ export default chapter({
       blocks: [
         "topological-mass-decomposition-intro",
         "topological-mass-upper-bound",
-        "quantum-dilogarithm",
+        "quantum-dilogarithm-disambiguation",
         "topological-mass",
-        "topological-mass-conjecture",
-        "topological-mass-conjecture-proof",
+        "topological-mass-proportional",
+        "topological-mass-proportional-proof",
+        "topological-mass-jet-level",
+        "topological-mass-jet-level-proof",
+        "transient-trace-not-dilogarithm",
+        "transient-trace-not-dilogarithm-proof",
+        "mass-not-holonomy-plus-dilogarithm",
+        "mass-not-holonomy-plus-dilogarithm-proof",
         "topological-mass-eigenspace-decomp",
         "topological-mass-eigenspace-decomp-proof",
         "topological-mass-cat-eigenspace",
@@ -64,7 +77,6 @@ export default chapter({
         "topological-mass-proof",
         "algebraic-quantum-volume",
         "habiro-ring",
-        "quantum-dilogarithm-disambiguation",
         "quantum-bloch-group",
         "quantum-bloch-group-literature",
         "quantum-bloch-group-framework-connection",
@@ -102,6 +114,8 @@ export default chapter({
         "categorical-mass-foundations-intro",
         "topological-mass-cat-descended",
         "topological-mass-cat-descended-proof",
+        "descended-integrand-density",
+        "descended-integrand-density-proof",
         "topological-mass-cat-descended-mass-reading",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
@@ -230,9 +244,9 @@ export default chapter({
         "whipple-rotation-intertwining",
         "color-spacetime-s5-factorization",
         "color-spacetime-s5-factorization-proof",
-        "volume-tower-decomposition",
-        "cs-evaluation-faithfulness",
-        "cs-evaluation-faithfulness-corollaries",
+        "tangent-tower-evaluation",
+        "tangent-tower-evaluation-proof",
+        "tangent-tower-evaluation-remark",
       ],
     }),
     section({
@@ -248,7 +262,6 @@ export default chapter({
         "chi-per-irrep-cyclotomic-closed-forms-table2-data",
         "chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "per-block-hopf-jones-absorption-pattern",
-        "conj-qbeta-c-k-closed-forms",
         "def-qbeta-d-frame-ck-ladder",
       ],
     }),
@@ -314,12 +327,11 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
+      title: "Задачи: the mass identity for $\\mathrm{SU}(2)$",
       label: "sec:mass-endomorphism-zadachi",
       blocks: [
         "mass-endomorphism-zadachi-intro",
         "mass-identity-su2",
-        "topological-mass-su2",
       ],
     }),
 
@@ -368,7 +380,6 @@ export default chapter({
         "u-coordinate-discharges-table-data",
         "hecke-algebra-type-scaffold",
         "markov-trace-operator-construction",
-        "conj-qbeta-c-k-closed-forms-derivation",
         "chi-v111-via-sign-substitution",
         "chi-v21-hoefsmit-matrix-derivation",
         "phi-d-syt-count-conjecture",

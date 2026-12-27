@@ -38,8 +38,7 @@ Pure Stage-`T2` ring-first formalization (`[CommRing R]` / `[IsStrictOrderedRing
    Proves that at unified coupling `g_2 = g_{BL} = g_U > 0`, the exact 2-loop LR `g^4` contribution
    to `β_{y_τ}^{(2)}` is strictly negative (`-(23/64) g_U^4 < 0`, cleared: `-23 * gU4 < 0`), AND
    proves the 1-loop heavy `W_R/Z_R` finite threshold cap (`(3/4) g_R^2 / (16 π^2) < 1/400 = 0.25%`
-   for `g_R^2 < 1/2`, `9 < π^2`), showing quantitatively that finite 1-loop thresholds are `> 15×`
-   too small to erase the `3.94%–6.76%` 2-loop `(1,1,1,0)` LR shift on `y_τ(M_U) = ħ_q^2`.
+   for `g_R^2 < 1/2`, `9 < π^2`), which bounds the finite 1-loop correction to any boundary condition at `M_R`.
 5. **Pillar 5 (`patisalam_zero_yukawa_chain_and_master_certificate`):**
    Proves the exact cleared end-to-end Door 1(b) Pati–Salam closure identity linking
    `(y_t(M_R), h_0^2/[3]_q, R_{b,MR→4C}, R_{τ,4C→Mt}, R_QED, r_τ, ρ_B)` directly to `y_e` and
@@ -271,7 +270,7 @@ Over EVERY strictly ordered commutative ring `R`:
    2. **1-loop heavy vector boson finite threshold cap (`W_R / Z_R` at `M_R(14)`):**
    For `0 < gR2 < 1/2` (`2 * gR2 < 1`) and `9 < pi2`, the 1-loop threshold shift
    `Δ_WR = (3/4) gR2 / (16 π^2)` satisfies `400 * (3 * gR2) < 64 * pi2 * 2` (i.e. `Δ_WR < 1/200 = 0.50%`),
-   proving finite 1-loop thresholds cannot erase the `3.94%–6.76%` 2-loop LR gap on `ħ_q^2`. -/
+   a cap on the finite 1-loop threshold correction. -/
 theorem lr_two_loop_unified_gauge4_sign_and_threshold_cap
     (gU2 gR2 pi2 : R)
     (hgU2_pos : 0 < gU2)

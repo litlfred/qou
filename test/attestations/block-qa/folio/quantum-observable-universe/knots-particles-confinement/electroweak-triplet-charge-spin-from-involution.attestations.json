@@ -1313,6 +1313,22 @@
         "reviewed_at": "2026-12-07T23:45:30.440Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement is explicitly conditional on the sector-selection postulate; Lean electroweak-triplet-charge-spin-from-involution.lean:212-228 class EWSectorSelection carries exactly those inputs (sectors H∈A+, W±,Z∈A-, eig : Rˣ, wMinus_eig = inverse, eig^2 ≠ 1) and none of the conclusions. spinDouble (:243) is defined by whether swap₂ fixes the sector vector and ewCharge (:248) as skew, matching the .md definitions. ew_charge_spin_forced (:383-395) concludes 2s(H)=0, 2s(W±)=2s(Z)=2, Q(H)=0, Q(W+)≠0, Q(W-)=-Q(W+), exactly the displayed conclusion; spinDouble_eq_sector genuinely uses 2 invertible and eig^2≠1. Class is satisfiable (e.g. ℚ with eig 2, Wm 1/2), so not vacuous. prf argues the same projection computation."
+      },
+      {
+        "field_hash": {
+          "md": "b0b782345277",
+          "ts": "a9bf1905ebc1",
+          "lean": "b190767a5a11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:octet-gluon-thread-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T12:46:26.000Z",
+        "reviewed_sha": "c3064e1c76a7e799c5262e82a1129274cc495af3",
+        "evidence": "Independent read. The seven conjuncts of ew_charge_spin_forced are the displayed conclusions; the hypotheses are the EWSectorSelection fields plus 2 invertible, none of them a conclusion. The sentence added by PR 20679 is interpretive and claims nothing of the Lean theorem. Compiled; axioms propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-no-false-premise": [

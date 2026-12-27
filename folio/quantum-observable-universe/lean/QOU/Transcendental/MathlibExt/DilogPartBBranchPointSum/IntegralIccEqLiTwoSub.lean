@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.DilogPartAConvergence
+import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtLiTwo
 
 /-!
 # `DilogPartBBranchPointSum`, step 1 of 13: `integral_Icc_eq_LiTwo_sub`

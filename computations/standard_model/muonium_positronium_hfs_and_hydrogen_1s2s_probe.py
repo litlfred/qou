@@ -49,6 +49,17 @@ import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.codata import codata as _codata  # noqa: E402  (CODATA 2022 table)
+
+# The MPQ 2011 hydrogen 1S-2S frequency (Parthey et al.) as recorded by the bound-state QED
+# bridge, read rather than retyped (witness-value copy audit).
+_BQED_WITNESS = _ROOT / "computations" / "standard_model" / "qou-substrate-boundstate-qed-and-crossing-bridge.witness.json"
+
+
+def _mpq_h_1s2s_khz() -> tuple[str, str]:
+    rec = json.loads(_BQED_WITNESS.read_text())["data"]["comparison_boundary_experimental"]["MPQ2011_H_1S2S_kHz"]
+    val, unc = (part.strip() for part in rec.split("+-"))
+    return val, unc
 
 
 def _mpf_to_arb(val: mp.mpf) -> flint.arb:
@@ -343,7 +354,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         nu_1S2S_Arm2_fullQED_hq_kHz = nu_1S2S_Dirac_BG_kHz + dL_1S2S_Arm2_CODATA_ptnuc_kHz + dFS_hq_kHz
 
         # Exact Rydberg constant R_inf inversion from MPQ 1S-2S using QOU #18949 r_p (mid) + point-nucleus QED:
-        nu_MPQ_kHz = mp.mpf("2466061413187.035")
+        nu_MPQ_val_str, nu_MPQ_unc_str = _mpq_h_1s2s_khz()
+        nu_MPQ_kHz = mp.mpf(nu_MPQ_val_str)
         delta_dirac_bg_kHz = nu_1S2S_Dirac_BG_kHz - nu_1S2S_Bohr_kHz
         cR_inf_inverted_Hz = (
             (mp.mpf(4) / mp.mpf(3))
@@ -469,8 +481,9 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         exp_Ps_Mills_unc = mp.mpf("0.00074")
         exp_Ps_Ishida_GHz = mp.mpf("203.3942")
         exp_Ps_Ishida_unc = mp.mpf("0.0021")
-        exp_Rinf_CODATA = mp.mpf("10973731.568157")
-        exp_Rinf_unc = mp.mpf("0.000012")
+        _rinf = _codata("Rydberg constant")
+        exp_Rinf_CODATA = mp.mpf(_rinf.value_str)
+        exp_Rinf_unc = mp.mpf(_rinf.uncertainty_str)
 
         data = {
             "calibration_and_precision_scope": {
@@ -559,14 +572,14 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
                     "pull_Arm2_vs_Mills_sigma": mp.nstr((Ps_Arm2_full_QED_GHz - exp_Ps_Mills_GHz) / exp_Ps_Mills_unc, 4),
                 },
                 "MPQ_Garching_H_1S2S_kHz": {
-                    "val": "2466061413187.035",
-                    "unc": "0.010",
+                    "val": nu_MPQ_val_str,
+                    "unc": nu_MPQ_unc_str,
                     "Arm1_analytic_diff_ppb": mp.nstr((nu_1S2S_Arm1_analytic_mid_kHz - nu_MPQ_kHz) / nu_MPQ_kHz * mp.mpf("1e9"), 5),
                     "Arm2_fullQED_mid_diff_ppb": mp.nstr((nu_1S2S_Arm2_fullQED_mid_kHz - nu_MPQ_kHz) / nu_MPQ_kHz * mp.mpf("1e9"), 5),
                 },
                 "CODATA_2022_Rydberg_m_inv": {
-                    "val": "10973731.568157",
-                    "unc": "0.000012",
+                    "val": _rinf.value_str,
+                    "unc": _rinf.uncertainty_str,
                     "R_inf_FormC_diff_ppb": mp.nstr((R_inf_qou - exp_Rinf_CODATA) / exp_Rinf_CODATA * mp.mpf("1e9"), 5),
                     "R_inf_inverted_QOU_rp_pull_sigma": mp.nstr((R_inf_inverted_m_inv - exp_Rinf_CODATA) / exp_Rinf_unc, 4),
                 },

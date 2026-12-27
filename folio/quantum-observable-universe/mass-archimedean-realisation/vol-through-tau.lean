@@ -16,52 +16,16 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.CategoryTheory.Functor.Basic
 import QOU.Transcendental.BraidKnotOctonion.Kashaev
+import QOU.BringsSurface.MotivesArchimedean
 
 namespace QOU.BraidsKnots
 
 open QOU.Kashaev PhiQPiece
 
-/-- Abstract archimedean target category Arch (e.g. smooth manifolds,
-    real Hilbert spaces, or any chosen archimedean realization). -/
-structure ArchimedeanCategory where
-  /-- Carrier type of objects in `Arch`. -/
-  Obj : Type*
-  /-- The category structure on `Arch` — morphisms, composition, identities.
-      This is what makes `τ : C ⥤ Arch.Obj` a genuine functor, and it is what
-      this mirror was missing (bean `qou-u87j`). -/
-  [cat : CategoryTheory.Category Obj]
-  /-- Real-valued evaluation `π_∞ : Obj → ℝ` on the archimedean place
-      (object-level; not functorial). -/
-  archProj : Obj → Real
 
 attribute [instance] ArchimedeanCategory.cat
 
-/-- The QOU **fibre functor** `τ`, a genuine `C ⥤ Arch.Obj`.
 
-    Brought into line with the library declaration
-    (`lean/QOU/MotivesArchimedean.lean:102`), which is ahead of this mirror on
-    both counts (bean `qou-u87j`):
-
-    * this had `obj : C → Arch.Obj` — an action on **objects only**, with no
-      action on morphisms and no functor laws. A structure named
-      `FibreFunctor` that is not a functor.
-    * `archRestriction` was a **free field**, so "the archimedean restriction
-      `τ_arch = π_∞ ∘ τ`" could be any function `C → ℝ` unrelated to `τ`. It
-      is now *derived*, which is what its own docstring always claimed.
-
-    `archRestriction` is deliberately not a functor: it composes `τ` with the
-    object-level evaluation `Arch.archProj`, and its codomain `ℝ` is a ring,
-    not a category. -/
-structure FibreFunctor (C : Type*) [CategoryTheory.Category C]
-    (Arch : ArchimedeanCategory) where
-  /-- The underlying genuine functor `τ : C ⥤ Arch.Obj`. -/
-  functor : CategoryTheory.Functor C Arch.Obj
-
-/-- The archimedean restriction `τ_arch = π_∞ ∘ τ`, derived from `τ.functor`
-    and `Arch.archProj`. A plain function `C → ℝ`. -/
-def FibreFunctor.archRestriction {C : Type*} [CategoryTheory.Category C]
-    {Arch : ArchimedeanCategory} (τ : FibreFunctor C Arch) : C → Real :=
-  fun c => Arch.archProj (τ.functor.obj c)
 
 /-- **Vol(K) factors through τ (conditional on the Kashaev volume
     conjecture).**

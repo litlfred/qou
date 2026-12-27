@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-constant-from-index",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-constant-from-index",
+  "kind": "proposition",
+  "title": "The figure-eight Stokes constant 3 from two index coefficients",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-degree",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-figure-eight-constant-from-index"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/dimofte-gaiotto-gukov2013"
+  ],
+  "tags": [
+    "tetrahedron-index",
+    "stokes",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.QBeta.TetIndexTriality.stokes41_three_unconditional",
+  "text": "figure-eight-constant-from-index.md",
+  "provenance": "authored"
+}

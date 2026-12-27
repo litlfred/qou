@@ -9,10 +9,12 @@ import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 Let `F : C ⥤ ModuleCat R` be a faithful `R`-linear functor.
 
-* `noZeroSMulDivisors_hom_of_fibre`: morphisms into `Y` are torsion-free when `F Y` is.
+* `eq_zero_of_smul_eq_zero_of_fibre`: a scalar that is not a zero divisor cancels on morphisms into
+  `Y` when `F Y` is free.
 * `fibreTensorBasis`: a finite basis of `F V` gives one of `F (V ⊗ V)`, for `F` monoidal.
-* `smul_id_ne_factor_unit`: if `F V` has a basis of two elements, `V ⊗ V` does not factor
-  through `𝟙`.
+* `eq_zero_of_smul_id_eq_smul_factor_unit`: if `F V` has a basis of two elements, `V ⊗ V` does not
+  factor through `𝟙`, not even after multiplication by a scalar `u ≠ 0`.
+* `eq_zero_of_smul_cupCap_eq_zero`: no scalar `u ≠ 0` kills the cup-cap of a snake pair.
 * `endCoeff`, `formCoeff`, `coformCoeff`: the coefficients of a two-strand endomorphism, a form and
   a coform in a basis of `F V`, with the relations among them; `slide_coeff` and `snake_coeff` carry
   a slide relation and a snake identity to coordinates, `eq_of_endCoeff` goes back.
@@ -30,21 +32,21 @@ variable {R : Type w} [CommRing R]
 
 variable {C : Type u} [Category.{v} C] (F : C ⥤ ModuleCat.{w} R)
 
-/-- Morphisms into an object with torsion-free fibre are torsion-free. -/
-theorem noZeroSMulDivisors_hom_of_fibre [Preadditive C] [Linear R C] [F.Faithful]
-    [F.Additive] [F.Linear R] (X Y : C) [NoZeroSMulDivisors R (F.obj Y)] :
-    NoZeroSMulDivisors R (X ⟶ Y) := by
-  refine ⟨fun {c f} h => ?_⟩
-  by_cases hc : c = 0
-  · exact Or.inl hc
-  refine Or.inr (F.map_injective ?_)
+/-- A scalar that is not a zero divisor cancels on morphisms into an object with free fibre. -/
+theorem eq_zero_of_smul_eq_zero_of_fibre [Preadditive C] [Linear R C] [F.Faithful]
+    [F.Additive] [F.Linear R] {X Y : C} {ι : Type*} (b : Basis ι R (F.obj Y)) {c : R}
+    (hc : c ∈ nonZeroDivisors R) {f : X ⟶ Y} (h : c • f = 0) : f = 0 := by
+  apply F.map_injective
   have h' : c • F.map f = 0 := by rw [← F.map_smul, h, F.map_zero]
   rw [F.map_zero]
   ext x
   have hx : c • (F.map f).hom x = 0 := by
     have := congrArg (fun g => g.hom x) h'
     simpa using this
-  simpa using (smul_eq_zero.mp hx).resolve_left hc
+  refine b.ext_elem fun i => ?_
+  have hi := congrArg (fun v => b.repr v i) hx
+  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, map_zero, Finsupp.zero_apply] at hi
+  simpa using (mul_left_mem_nonZeroDivisors_eq_zero_iff hc).1 hi
 
 variable [MonoidalCategory C] [F.Monoidal]
 
@@ -52,20 +54,6 @@ variable [MonoidalCategory C] [F.Monoidal]
 noncomputable def fibreTensorBasis {V : C} {n : ℕ} (b : Basis (Fin n) R (F.obj V)) :
     Basis (Fin n × Fin n) R (F.obj (V ⊗ V)) :=
   (b.tensorProduct b).map (Functor.Monoidal.μIso F V V).toLinearEquiv
-
-/-- `V ⊗ V` does not factor through `𝟙` when the fibre of `V` has rank two. -/
-theorem smul_id_ne_factor_unit [Nontrivial R] {V : C} (b : Basis (Fin 2) R (F.obj V))
-    (f : V ⊗ V ⟶ 𝟙_ C) (g : 𝟙_ C ⟶ V ⊗ V) (h : f ≫ g = 𝟙 (V ⊗ V)) : False := by
-  have hF : F.map f ≫ F.map g = 𝟙 _ := by rw [← F.map_comp, h, F.map_id]
-  have hs : Function.Surjective (F.map g).hom := fun y =>
-    ⟨(F.map f).hom y, by simpa using congrArg (fun k => k.hom y) hF⟩
-  let e : R ≃ₗ[R] F.obj (𝟙_ C) := (Functor.Monoidal.εIso F).toLinearEquiv
-  have hle := card_le_of_surjective R
-    ((fibreTensorBasis F b).equivFun.toLinearMap ∘ₗ (F.map g).hom ∘ₗ e.toLinearMap ∘ₗ
-      (LinearEquiv.funUnique (Fin 1) R R).toLinearMap)
-    ((fibreTensorBasis F b).equivFun.surjective.comp
-      (hs.comp (e.surjective.comp (LinearEquiv.funUnique (Fin 1) R R).surjective)))
-  simp at hle
 
 /-! ### Coordinates of two-strand morphisms
 
@@ -296,6 +284,32 @@ theorem snake_coeff (e : V ⊗ V ⟶ 𝟙_ C) (h : 𝟙_ C ⟶ V ⊗ V)
     Finsupp.single_apply] at hK
   rw [Finset.sum_comm] at hK
   simpa [eq_comm] using hK
+
+/-- `V ⊗ V` does not factor through `𝟙` when the fibre of `V` has rank two, not even after multiplication by a scalar `u ≠ 0`. -/
+theorem eq_zero_of_smul_id_eq_smul_factor_unit [Preadditive C] [Linear R C] [F.Additive] [F.Linear R]
+    {V : C} (b : Basis (Fin 2) R (F.obj V)) (f : V ⊗ V ⟶ 𝟙_ C) (g : 𝟙_ C ⟶ V ⊗ V) {u : R}
+    (h : u • 𝟙 (V ⊗ V) = u • (f ≫ g)) : u = 0 := by
+  have e : ∀ k l i j, u * (if k = i ∧ l = j then 1 else 0) = u * (formCoeff F b f i j * coformCoeff F b g k l) := by
+    intro k l i j
+    rw [← endCoeff_id F b, ← endCoeff_smul, h, endCoeff_smul, endCoeff_form_coform]
+  have e0 := e 0 0 0 0; have e1 := e 0 1 0 1; have e2 := e 0 0 0 1
+  simp at e0 e1 e2
+  linear_combination e0 + formCoeff F b f 0 0 * coformCoeff F b g 0 0 * e1 -
+    formCoeff F b f 0 0 * coformCoeff F b g 0 1 * e2
+
+include b in
+/-- A scalar that kills the cup-cap of a snake pair is zero. -/
+theorem eq_zero_of_smul_cupCap_eq_zero [Preadditive C] [Linear R C] [F.Additive] [F.Linear R] [NeZero n]
+    (e : V ⊗ V ⟶ 𝟙_ C) (h : 𝟙_ C ⟶ V ⊗ V)
+    (hs : (λ_ V).inv ≫ h ▷ V ≫ (α_ V V V).hom ≫ V ◁ e ≫ (ρ_ V).hom = 𝟙 V) {u : R}
+    (hu : u • (e ≫ h) = 0) : u = 0 := by
+  have h1 : ∀ l, u * (coformCoeff F b h 0 l * formCoeff F b e l 0) = 0 := by
+    intro l
+    rw [mul_comm (coformCoeff F b h 0 l), ← endCoeff_form_coform, ← endCoeff_smul, hu, ← zero_smul R (𝟙 (V ⊗ V)),
+      endCoeff_smul, zero_mul]
+  have h2 := congrArg (u * ·) (snake_coeff F b e h hs 0 0)
+  simp only [Finset.mul_sum, h1, Finset.sum_const_zero, if_true, mul_one] at h2
+  exact h2.symm
 
 end Coordinates
 

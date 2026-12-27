@@ -66,44 +66,44 @@ lemma eq_of_side_zero {p q x y z : ℝ × ℝ} (hx : side p q x ≠ 0) (hy : sid
   simp
 
 /-- **The edges `a b` and `c d` cross, and `c d` runs to the left as seen from `a b`.** -/
-structure Crosses (a b c d : ℝ × ℝ) : Prop where
+structure PlaneCrosses (a b c d : ℝ × ℝ) : Prop where
   hb : side c d b < 0
   ha : 0 < side c d a
   hd : 0 < side a b d
   hc : side a b c < 0
 
-namespace Crosses
+namespace PlaneCrosses
 
 variable {a b c d z : ℝ × ℝ}
 
-lemma toCross (h : Crosses a b c d) : Cross a b c d := Or.inr ⟨h.hb, h.ha, h.hd, h.hc⟩
+lemma toCross (h : PlaneCrosses a b c d) : Cross a b c d := Or.inr ⟨h.hb, h.ha, h.hd, h.hc⟩
 
-lemma disjoint (h : Crosses a b c d) (h1 : z ∈ segment ℝ a d) (h2 : z ∈ segment ℝ c b) : False := by
+lemma disjoint (h : PlaneCrosses a b c d) (h1 : z ∈ segment ℝ a d) (h2 : z ∈ segment ℝ c b) : False := by
   have k1 := side_nonneg h.ha.le (side_self_right c d).ge h1
   have k2 := side_nonpos (side_self_left c d).le h.hb.le h2
   have e := eq_of_side_zero h.ha.ne' (side_self_right c d) h1 (le_antisymm k2 k1)
   have k3 := side_nonpos h.hc.le (side_self_right a b).le h2
   exact absurd (e ▸ h.hd) (not_lt.2 k3)
 
-lemma b_not_mem (h : Crosses a b c d) : b ∉ segment ℝ a d := fun h1 =>
+lemma b_not_mem (h : PlaneCrosses a b c d) : b ∉ segment ℝ a d := fun h1 =>
   absurd h.hb (not_lt.2 (side_nonneg h.ha.le (side_self_right c d).ge h1))
 
-lemma c_not_mem (h : Crosses a b c d) : c ∉ segment ℝ a d := fun h1 =>
+lemma c_not_mem (h : PlaneCrosses a b c d) : c ∉ segment ℝ a d := fun h1 =>
   absurd h.hc (not_lt.2 (side_nonneg (side_self_left a b).ge h.hd.le h1))
 
-lemma d_not_mem (h : Crosses a b c d) : d ∉ segment ℝ c b := fun h1 =>
+lemma d_not_mem (h : PlaneCrosses a b c d) : d ∉ segment ℝ c b := fun h1 =>
   absurd h.hd (not_lt.2 (side_nonpos h.hc.le (side_self_right a b).le h1))
 
-lemma a_not_mem (h : Crosses a b c d) : a ∉ segment ℝ c b := fun h1 =>
+lemma a_not_mem (h : PlaneCrosses a b c d) : a ∉ segment ℝ c b := fun h1 =>
   absurd h.ha (not_lt.2 (side_nonpos (side_self_left c d).le h.hb.le h1))
 
-lemma ad (h : Crosses a b c d) : a ≠ d := fun e => by
+lemma ad (h : PlaneCrosses a b c d) : a ≠ d := fun e => by
   have := h.ha; rw [e, side_self_right] at this; exact lt_irrefl _ this
 
-lemma cb (h : Crosses a b c d) : c ≠ b := fun e => by
+lemma cb (h : PlaneCrosses a b c d) : c ≠ b := fun e => by
   have := h.hb; rw [← e, side_self_left] at this; exact lt_irrefl _ this
 
-end Crosses
+end PlaneCrosses
 
 /-! ## Shadows -/
 
@@ -118,7 +118,7 @@ structure Shadow (V X : Type*) where
   /-- The second strand of the crossing `x` runs from `c x` to `σ (c x)`. -/
   c : X → V
   ne : ∀ v, r v ≠ r (σ v)
-  cross : ∀ x, Crosses (r (a x)) (r (σ (a x))) (r (c x)) (r (σ (c x)))
+  cross : ∀ x, PlaneCrosses (r (a x)) (r (σ (a x))) (r (c x)) (r (σ (c x)))
   meet : ∀ v w, v ≠ w → (∀ x, ¬ (v = a x ∧ w = c x) ∧ ¬ (v = c x ∧ w = a x)) →
     ∀ z ∈ segment ℝ (r v) (r (σ v)), z ∈ segment ℝ (r w) (r (σ w)) → (w = σ v ∧ z = r w) ∨ (v = σ w ∧ z = r v)
   clean : ∀ x v, v ≠ a x → v ≠ c x → ∀ z ∈ convexHull ℝ {r (a x), r (σ (a x)), r (c x), r (σ (c x))},

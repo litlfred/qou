@@ -13,7 +13,7 @@ transport equation?
 Let `X = (id ⊗ c⁻¹(ε − χ_{s²}))Δ` be the Cartan left-invariant field and `h` the Haar state.
 
 * `haarState_cartan_div_free`: `h(X f) = 0` for every `f`.
-* `haarState_cartan_transport_energy`: for `c⁻¹ ≠ 0` and every `u`,
+* `haarState_cartan_transport_energy`: for a unit `c⁻¹` and every `u`,
   `h(X u · u) + h(u · X u) = c · h(X u · X u)`.
   The left side is the rate of change of the quadratic energy `h(u²)` along `u̇ = X u`.
   So the budget integrand is that energy rate, up to the step `c`.
@@ -47,9 +47,9 @@ namespace QOU.FluidDynamics.ModalTriad
 
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
-section Field
+section CommRing
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- The Cartan left-invariant field `(id ⊗ c⁻¹(ε − χ_{s²}))Δ`. -/
 noncomputable abbrev cartanX (s : Kˣ) (cinv : K) : OqSU2 K q →ₗ[K] OqSU2 K q :=
@@ -63,21 +63,21 @@ theorem haarState_cartan_div_free (s : Kˣ) (cinv : K) (f : OqSU2 K q) :
 
 /-- **The Cartan budget integrand is the transport energy rate.** Along `u̇ = X u`,
     `h(X u · u) + h(u · X u) = c · h(X u · X u)`, with `c = (c⁻¹)⁻¹`. -/
-theorem haarState_cartan_transport_energy (s : Kˣ) (cinv : K) (hc : cinv ≠ 0)
+theorem haarState_cartan_transport_energy (s : Kˣ) (cinv : Kˣ)
     (u : OqSU2 K q) :
     haarState q (cartanX q s cinv u * u) + haarState q (u * cartanX q s cinv u) =
-      cinv⁻¹ * haarState q (cartanX q s cinv u * cartanX q s cinv u) := by
+      (↑cinv⁻¹ : K) * haarState q (cartanX q s cinv u * cartanX q s cinv u) := by
   rw [twisted_energy_budget (cartanX q s cinv)
       (torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹).toLinearMap
       (fun f g => (cartanField q (s ^ 2) cinv f g).2) (haarState q)
       (haarState_cartan_div_free q s cinv) u]
   have hu : u - (torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹).toLinearMap u =
-      cinv⁻¹ • cartanX q s cinv u := by
-    rw [(cartanField q (s ^ 2) cinv u u).1 u, smul_smul, inv_mul_cancel₀ hc, one_smul,
+      (↑cinv⁻¹ : K) • cartanX q s cinv u := by
+    rw [(cartanField q (s ^ 2) cinv u u).1 u, smul_smul, Units.inv_mul, one_smul,
       AlgHom.toLinearMap_apply]
   rw [hu, mul_smul_comm, map_smul, smul_eq_mul]
 
-end Field
+end CommRing
 
 section Ordered
 
@@ -88,8 +88,8 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 theorem haarState_cartan_transport_dissipates (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1)
     (s : Kˣ) (cinv : K) (hc : 0 < cinv) (u : OqSU2 K q) (hu : compactStar q u = u) :
     haarState q (cartanX q s cinv u * u) + haarState q (u * cartanX q s cinv u) ≤ 0 := by
-  rw [haarState_cartan_transport_energy q s cinv hc.ne' u]
-  exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 hc.le)
+  refine (haarState_cartan_transport_energy q s (Units.mk0 cinv hc.ne') u).trans_le ?_
+  exact mul_nonpos_of_nonneg_of_nonpos (by simpa using hc.le)
     (haarState_cartan_nonpos q hq0 hq1 s cinv u hu)
 
 end Ordered

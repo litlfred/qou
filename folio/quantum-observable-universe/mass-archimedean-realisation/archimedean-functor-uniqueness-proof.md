@@ -23,5 +23,3 @@ $\lim_{q \to 1}\tau_{\text{arch}}(\Phi_q(z)) = \tau_{\text{arch}}([z])$,
 which is the content of the archimedean-limit hypothesis of the opening
 banner: the requirement then reads $c\,D = D$, and since $D$ is not
 identically zero, $c = 1$. $\square$
-
-In Lean, (C2) is the instance `QOU.Archimedean.blochSuslinRigidity_blochD`, and the uniqueness step is `QOU.Archimedean.archimedean_functor_uniqueness_complex`. That theorem takes the three parts of (C1) as hypotheses and returns the constant $c$ with $f=c\,D$ on $\mathbb{C}\setminus\{0,1\}$.

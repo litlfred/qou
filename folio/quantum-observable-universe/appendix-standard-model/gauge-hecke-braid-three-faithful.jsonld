@@ -32,7 +32,7 @@
     "burau",
     "faithfulness"
   ],
-  "leanRef": "qou:QOU.StandardModel.GaugeHeckeBraidThree.heckeBraidThree_injective",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.GaugeHeckeBraidThree.heckeBraidThree_injective",
   "text": "gauge-hecke-braid-three-faithful.md",
   "provenance": "authored"
 }

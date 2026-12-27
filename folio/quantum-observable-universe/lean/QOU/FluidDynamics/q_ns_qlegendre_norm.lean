@@ -8,17 +8,18 @@ Bean `qou-9obv` (GAP from `q_ns_triad_raising_coupling`). On the Cartan block `K
 `O_q(SU(2))`, `ζ = βγ`, the eigenpolynomials `p_n` of the q-Casimir are Haar-orthogonal
 (`OqSU2LittleQJacobiBasis`). This file computes their norms in closed form.
 
-## Result (over a field `K`, `q : Kˣ`, `P = q²` not a root of unity)
+## Result (over a commutative ring `K`, `q : Kˣ`, `P = q²`, every `[n]_P`, `n ≥ 1`, a unit)
 
-* `H_pos_of_one_lt`, `H_pos_of_lt_one`, `haarState_jacobiPoly_sq_pos_of_*`: over an ordered
-  field the norms are positive, both for `q² > 1` and for `0 < q² < 1`.
+Over a field the hypothesis holds when `P` is not a root of unity, and also at `P = 1` in
+characteristic `0`.
 
-* `H_eq_prod`: for the monic polynomial `P_n = c_n⁻¹ p_n`,
-  `h(P_n²) = Π_{k<n} P² z_k² (P z_k − 1)⁴ / ((P z_k² − 1)(P² z_k² − 1)²(P³ z_k² − 1))`,
-  with `z_k = P^k`.
+* `H_eq_prod`: for the monic polynomial `P_n = c_n⁻¹ p_n`, `h(P_n²) = Π_{k<n} nfc P k` with
+  `nfc P k = P^{2k+2} [k+1]⁴ / ([2k+1] [2k+2]² [2k+3])`.
+* `H_isUnit`: these norms are units.
 * `haarState_jacobiPoly_sq_eq`: `h(p_n²) = c_n² · (the same product)`.
 * `coupling_raise_sq`: the squared raising coupling of `q_ns_triad_raising_coupling`, divided by
   the two norms, is `q⁻² κ_s² · H_{s+2} / H_{s+1}`.
+* `H_pos`: over a linearly ordered ring with `0 < q` the norms are positive.
 
 With `p = q⁻²` the `k`-th factor is `p^{2n}(1 − p^n)⁴ / ((1 − p^{2n−1})(1 − p^{2n})²(1 − p^{2n+1}))`
 at `n = k + 1`, so the product is the q-Pochhammer form
@@ -30,10 +31,12 @@ not restated in Lean.
 
 1. `coeff_Lp`: the q-Casimir is lower bidiagonal on `K[X]`, so the eigen-equation gives the
    coefficient recursion `(lam n − lam j) a_j = subd j · a_{j+1}` (`mp_coeff_rel`).
-2. `D_eq`, `E_eq`: the two coefficients below the top of `P_{m+1}` and `P_{m+2}`, in closed form.
+2. `D_mul`, `E_mul`: the two coefficients below the top of `P_{m+1}` and `P_{m+2}`, each times
+   its denominator.
 3. `H_succ`: the three-term recurrence. `ζ P_{k+1} − P_{k+2} − b P_{k+1}` has degree `≤ k`, and
    Haar orthogonality gives `h(P_{k+1}²) = A_k · h(P_k²)`, with `A_k` read off those coefficients.
-4. `alg_step`, `alg_zero`: `A_k` equals the closed factor (a rational-function identity).
+4. `bracket_eq`: `A_k = nfc P k`. After multiplication by the unit
+   `[2][2k+1][2k+2]²[2k+3][2k+4]` this is a polynomial identity in `P` and `[k]_P`.
 
 No empirical value enters any proof. Sorry-free.
 
@@ -52,7 +55,7 @@ open Polynomial Finset
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 open QOU.FluidDynamics.TriadRaising
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -78,7 +81,7 @@ theorem coeff_Lp (P : K[X]) (j : ℕ) :
 /-! ## Monic little q-Legendre polynomials -/
 
 /-- The monic polynomial `P_n = c_n⁻¹ p_n`. -/
-noncomputable def mp (n : ℕ) : K[X] := ((jacobiPoly q n).coeff n)⁻¹ • jacobiPoly q n
+noncomputable def mp (n : ℕ) : K[X] := Ring.inverse ((jacobiPoly q n).coeff n) • jacobiPoly q n
 
 /-- The Haar norm of the monic polynomial. -/
 noncomputable def H (n : ℕ) : K := haarState q (ev q (mp q n) * ev q (mp q n))
@@ -104,22 +107,21 @@ theorem mp_coeff_rel (n j : ℕ) :
   simp only [coeff_Lp, coeff_smul, smul_eq_mul] at h
   linear_combination -h
 
-variable (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
-include hp
+variable (hu : ∀ n : ℕ, IsUnit (jk ((q : K) * q) (n + 1)))
+include hu
 
 theorem mp_coeff_self (n : ℕ) : (mp q n).coeff n = 1 := by
-  rw [mp, coeff_smul, smul_eq_mul, inv_mul_cancel₀ (coeff_jacobiPoly_ne_zero q hp n)]
+  rw [mp, coeff_smul, smul_eq_mul, Ring.inverse_mul_cancel _ (coeff_jacobiPoly_isUnit q hu n)]
 
 /-- `h(P_n · Q) = 0` for `deg Q < n`. -/
 theorem haar_mp_mul_eq_zero {n : ℕ} {Q : K[X]} (hQ : Q ∈ degreeLT K n) :
     haarState q (ev q (mp q n) * ev q Q) = 0 := by
   rw [mp, map_smul, smul_mul_assoc, map_smul,
-    haarState_jacobiPoly_mul_eq_zero_of_mem q hp le_rfl hQ, smul_zero]
+    haarState_jacobiPoly_mul_eq_zero_of_mem q hu le_rfl hQ, smul_zero]
 
 /-- `h(P_n · Q) = Q_n · H_n` for `deg Q ≤ n`. -/
 theorem haar_mp_mul_top {n : ℕ} {Q : K[X]} (hQ : Q ∈ degreeLT K (n + 1)) :
     haarState q (ev q (mp q n) * ev q Q) = Q.coeff n * H q n := by
-  have hc := coeff_jacobiPoly_ne_zero q hp n
   have hR : Q - Q.coeff n • mp q n ∈ degreeLT K n := by
     rw [mem_degreeLT, degree_lt_iff_coeff_zero]
     intro m hm
@@ -129,22 +131,22 @@ theorem haar_mp_mul_top {n : ℕ} {Q : K[X]} (hQ : Q ∈ degreeLT K (n + 1)) :
         smul_zero, sub_zero]
     · have : m = n := by omega
       subst this
-      rw [coeff_sub, coeff_smul, mp_coeff_self q hp, smul_eq_mul, mul_one, sub_self]
+      rw [coeff_sub, coeff_smul, mp_coeff_self q hu, smul_eq_mul, mul_one, sub_self]
   have hQeq : Q = Q.coeff n • mp q n + (Q - Q.coeff n • mp q n) := by abel
   conv_lhs => rw [hQeq]
   rw [map_add, map_smul, mul_add, mul_smul_comm, map_add, map_smul,
-    haar_mp_mul_eq_zero q hp hR, add_zero, smul_eq_mul, H]
+    haar_mp_mul_eq_zero q hu hR, add_zero, smul_eq_mul, H]
 
-omit hp in
+omit hu in
 theorem haar_comm (A B : K[X]) :
     haarState q (ev q A * ev q B) = haarState q (ev q B * ev q A) := by
   rw [← map_mul, ← map_mul, mul_comm]
 
-omit hp in
+omit hu in
 theorem H_zero_aux : mp q 0 = 1 := by
   simp [mp, jacobiPoly]
 
-omit hp in
+omit hu in
 theorem H_zero : H q 0 = 1 := by
   rw [H, H_zero_aux, map_one, one_mul, haarState_one]
 
@@ -174,438 +176,260 @@ theorem H_succ (k : ℕ) :
         coeff_eq_zero_of_mem (mp_mem q _) (by omega : k + 1 + 1 ≤ t + 1)]
       ring
     · rcases (show m = k + 1 ∨ m = k + 2 by omega) with rfl | rfl
-      · rw [coeff_X_mul, mp_coeff_self q hp]; simp only [b]; ring
-      · rw [show k + 2 = (k + 1) + 1 by rfl, coeff_X_mul, mp_coeff_self q hp, mp_coeff_self q hp,
+      · rw [coeff_X_mul, mp_coeff_self q hu]; simp only [b]; ring
+      · rw [show k + 2 = (k + 1) + 1 by rfl, coeff_X_mul, mp_coeff_self q hu, mp_coeff_self q hu,
           coeff_eq_zero_of_mem (mp_mem q _) (le_refl (k + 1 + 1))]
         ring
   have hXk : X * mp q k ∈ degreeLT K (k + 1 + 1) := hX (mp_mem q k)
-  have hXcoeff : (X * mp q k).coeff (k + 1) = 1 := by rw [coeff_X_mul, mp_coeff_self q hp]
-  have e1 := haar_mp_mul_top q hp hXk
+  have hXcoeff : (X * mp q k).coeff (k + 1) = 1 := by rw [coeff_X_mul, mp_coeff_self q hu]
+  have e1 := haar_mp_mul_top q hu hXk
   rw [hXcoeff, one_mul] at e1
   rw [← e1, ← map_mul,
     show mp q (k + 1) * (X * mp q k) = mp q k * (Q + mp q (k + 2) + b • mp q (k + 1)) by
       simp only [Q]; ring,
     map_mul, map_add, map_add, map_smul, mul_add, mul_add, mul_smul_comm, map_add, map_add,
-    map_smul, haar_mp_mul_top q hp hQ,
+    map_smul, haar_mp_mul_top q hu hQ,
     haar_comm q (mp q k) (mp q (k + 2)),
-    haar_mp_mul_eq_zero q hp (mem_of_le (mp_mem q k) (by omega : k + 1 ≤ k + 2)),
+    haar_mp_mul_eq_zero q hu (mem_of_le (mp_mem q k) (by omega : k + 1 ≤ k + 2)),
     haar_comm q (mp q k) (mp q (k + 1)),
-    haar_mp_mul_eq_zero q hp (mp_mem q k)]
+    haar_mp_mul_eq_zero q hu (mp_mem q k)]
   simp only [Q, b, coeff_sub, coeff_smul, smul_eq_mul]
   ring
 
 /-! ## The top coefficients in closed form -/
 
-omit hp in
-theorem jk_inv_mul (k : ℕ) :
-    jk (qi * qi) k * ((q : K) * q) ^ k * ((q : K) * q - 1) =
-      (q : K) * q * (((q : K) * q) ^ k - 1) := by
-  have hA := jk_mul_sub_one (qi * qi) k
-  have hqi : qi * (q : K) = 1 := by simp
-  have hr : (qi * qi) ^ k * ((q : K) * q) ^ k = 1 := by
-    rw [← mul_pow]; rw [show qi * qi * ((q : K) * q) = (qi * q) * (qi * q) by ring, hqi]; simp
-  have hrp : (qi * qi) * ((q : K) * q) = 1 := by
-    rw [show qi * qi * ((q : K) * q) = (qi * q) * (qi * q) by ring, hqi, one_mul]
-  linear_combination (-(((q : K) * q) ^ (k + 1))) * hA +
-    (jk (qi * qi) k * ((q : K) * q) ^ k) * hrp + (-((q : K) * q)) * hr
-
-omit hp in
-theorem P_ne_zero : (q : K) * q ≠ 0 := mul_ne_zero q.ne_zero q.ne_zero
-
-theorem pow_sub_one_ne (a : ℕ) : ((q : K) * q) ^ (a + 1) - 1 ≠ 0 :=
-  sub_ne_zero.mpr (hp a)
-
-omit hp in
-theorem lam_eq (m : ℕ) (hp1 : (q : K) * q - 1 ≠ 0) :
-    lam q m = (q : K) * q * (((q : K) * q) ^ m - 1) * (((q : K) * q) ^ (m + 1) - 1) /
-      (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m) := by
-  rw [eq_div_iff (mul_ne_zero (pow_ne_zero _ hp1) (pow_ne_zero _ (P_ne_zero q))), ← mul_assoc]
-  exact lam_mul_eq q m
-
-omit hp in
-theorem subd_eq (m : ℕ) (hp1 : (q : K) * q - 1 ≠ 0) :
-    subd q m = (q : K) * (((q : K) * q) ^ (m + 1) - 1) ^ 2 /
-      (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m) := by
-  have hP := P_ne_zero q
-  rw [eq_div_iff (mul_ne_zero (pow_ne_zero _ hp1) (pow_ne_zero _ hP))]
-  have h1 := jk_inv_mul q (m + 1)
-  have h2 := jk_mul_sub_one ((q : K) * q) (m + 1)
-  apply mul_left_cancel₀ hP
-  unfold subd
-  rw [pow_succ] at h1 h2 ⊢
-  linear_combination ((q : K) * jk ((q : K) * q) (m + 1) * ((q : K) * q - 1)) * h1 +
-    ((q : K) * ((q : K) * q) * (((q : K) * q) ^ m * ((q : K) * q) - 1)) * h2
-
-/-! ## The closed forms, as rational functions of `P = q²` and `z = P^m` -/
-
-/-- `D_m / q`, the scaled top-but-one coefficient of `P_{m+1}`. -/
-def dx (P z : K) : K := (P * z - 1) ^ 2 / ((P - 1) * (P ^ 2 * z ^ 2 - 1))
-
-/-- `E_m / q²`, the scaled top-but-two coefficient of `P_{m+2}`. -/
-def ex (P z : K) : K :=
-  P * (P ^ 2 * z - 1) ^ 2 * (P * z - 1) ^ 2 /
-    ((P - 1) * (P ^ 4 * z ^ 2 - 1) * (P ^ 2 - 1) * (P ^ 3 * z ^ 2 - 1))
-
-/-- The norm ratio `H_{k+1} / H_k`, at `z = P^k`:
-`P² z² (P z − 1)⁴ / ((P z² − 1)(P² z² − 1)²(P³ z² − 1))`. -/
-def nf (P z : K) : K :=
-  P ^ 2 * z ^ 2 * (P * z - 1) ^ 4 /
-    ((P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1))
-
 local notation "PP" => ((q : K) * q)
 
-theorem pw_ne (m a b : ℕ) (h : 0 < a + m * b) : PP ^ a * (PP ^ m) ^ b - 1 ≠ 0 := by
-  rw [← pow_mul, ← pow_add]
-  obtain ⟨c, hc⟩ := Nat.exists_eq_add_of_lt h
-  rw [hc, zero_add]
-  exact pow_sub_one_ne q hp c
+omit hu in
+theorem PP_isUnit : IsUnit PP := q.isUnit.mul q.isUnit
 
-theorem hp1 : (q : K) * q - 1 ≠ 0 := by
-  have := pow_sub_one_ne q hp 0; rwa [zero_add, pow_one] at this
+omit hu in
+/-- `P^{k+d} (lam (k+d) − lam k) = P [d] [2k+d+1]`. -/
+theorem pow_mul_lam_sub (k d : ℕ) :
+    PP ^ (k + d) * (lam q (k + d) - lam q k) = PP * (jk PP d * jk PP (2 * k + 1 + d)) := by
+  have h := ComponentLap.cdiag_sub q 0 0 k d
+  rw [← lam_eq_cdiag, ← lam_eq_cdiag] at h
+  rwa [show 0 + k + d = k + d by ring, show 0 + k + (0 + k + 1) + d = 2 * k + 1 + d by ring] at h
 
-theorem lam_succ_sub (m : ℕ) :
-    lam q (m + 1) - lam q m =
-      (PP ^ 2 * (PP ^ m) ^ 2 - 1) / ((PP - 1) * PP ^ m) := by
-  have h1 := hp1 q hp
-  have hz : PP ^ m ≠ 0 := pow_ne_zero _ (P_ne_zero q)
-  have hP := P_ne_zero q
-  rw [lam_eq q _ h1, lam_eq q _ h1]
-  simp only [pow_succ]
-  generalize PP ^ m = z at hz ⊢
-  generalize (q : K) * q = P at hz h1 hP ⊢
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-z⁻¹*(P - 1)⁻¹*(z*P - 1)*(z*P^3*(P - 1)⁻¹*P⁻¹ - z*P*(P - 1)⁻¹ - z*P
-      - P*(P - 1)⁻¹*P⁻¹ + P*(P - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hz)
-      + (-z*z⁻¹^2*(P - 1)⁻¹*(z*P - 1)*(z*P^3*(P - 1)⁻¹^2*P⁻¹
-      + z*P^3*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹^2*P⁻¹ - z*P^2*(P - 1)⁻¹^2 - z*P^2*(P - 1)⁻¹
-      + z*P*(P - 1)⁻¹^2 - z*P - P^3*(P - 1)⁻¹^2*P⁻¹ + P^2*(P - 1)⁻¹^2*P⁻¹
-      + P^2*(P - 1)⁻¹^2 - P*(P - 1)⁻¹^2 - P*(P - 1)⁻¹*P⁻¹
-      + (P - 1)⁻¹ - 1)) * (mul_inv_cancel₀ h1)
-      + (z*z⁻¹^2*(P - 1)⁻¹^3*(P - 1)^2*(z*P - 1)*(z*P*(P - 1)⁻¹ + z*P - P*(P - 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ hP)
+omit hu in
+/-- `P^m (λ_{m+1} − λ_m) = [2m+2]`. -/
+theorem pow_mul_lam_succ_sub (m : ℕ) : PP ^ m * (lam q (m + 1) - lam q m) = jk PP (2 * m + 2) := by
+  refine (PP_isUnit q).mul_left_cancel ?_
+  have h := pow_mul_lam_sub q m 1
+  rw [show jk PP 1 = 1 by simp [jk], one_mul, pow_succ] at h
+  linear_combination h
 
-theorem lam_add_two_sub (m : ℕ) :
-    lam q (m + 2) - lam q m =
-      (PP + 1) * (PP ^ 3 * (PP ^ m) ^ 2 - 1) / ((PP - 1) * PP * PP ^ m) := by
-  have h1 := hp1 q hp
-  have hz : PP ^ m ≠ 0 := pow_ne_zero _ (P_ne_zero q)
-  have hP := P_ne_zero q
-  rw [lam_eq q _ h1, lam_eq q _ h1]
-  simp only [pow_succ]
-  generalize PP ^ m = z at hz ⊢
-  generalize (q : K) * q = P at hz h1 hP ⊢
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-z⁻¹*(P - 1)⁻¹*(z^2*P^6*(P - 1)⁻¹*P⁻¹^2 - z^2*P^4*P⁻¹ - z^2*P^3*P⁻¹
-      - z^2*P^2*(P - 1)⁻¹ - z*P^4*(P - 1)⁻¹*P⁻¹^2 - z*P^3*(P - 1)⁻¹*P⁻¹^2 + z*P^2*(P - 1)⁻¹
-      + z*P*(P - 1)⁻¹ + P*(P - 1)⁻¹*P⁻¹^2 - P*(P - 1)⁻¹ + P*P⁻¹ + P⁻¹)) * (mul_inv_cancel₀ hz)
-      + (-z*z⁻¹^2*(P - 1)⁻¹*(z^2*P^6*(P - 1)⁻¹*P⁻¹^2
-      + z^2*P^5*(P - 1)⁻¹^2*P⁻¹^2 - z^2*P^5*(P - 1)⁻¹*P⁻¹ - z^2*P^4*(P - 1)⁻¹^2*P⁻¹^2
-      - z^2*P^4*P⁻¹ - z^2*P^3*(P - 1)⁻¹^2 + z^2*P^3*(P - 1)⁻¹*P⁻¹ - z^2*P^3*P⁻¹
-      + z^2*P^2*(P - 1)⁻¹^2 - z^2*P^2*(P - 1)⁻¹ - z*P^5*(P - 1)⁻¹^2*P⁻¹^2 - z*P^4*(P - 1)⁻¹*P⁻¹^2
-      + z*P^3*(P - 1)⁻¹^2*P⁻¹^2 + z*P^3*(P - 1)⁻¹^2 - z*P^3*(P - 1)⁻¹*P⁻¹^2
-      + z*P^2*(P - 1)⁻¹ - z*P*(P - 1)⁻¹^2 + z*P*(P - 1)⁻¹
-      + P^4*(P - 1)⁻¹^2*P⁻¹^2 - P^3*(P - 1)⁻¹^2*P⁻¹^2 - P^2*(P - 1)⁻¹^2 + P^2*(P - 1)⁻¹*P⁻¹
-      + P*(P - 1)⁻¹^2 + P*(P - 1)⁻¹*P⁻¹^2 - P*(P - 1)⁻¹ + P*P⁻¹ - (P - 1)⁻¹*P⁻¹
-      + P⁻¹)) * (mul_inv_cancel₀ h1) + (z*z⁻¹^2*(P - 1)⁻¹^3*(P - 1)^2*(z^2*P^4*P⁻¹
-      + z^2*P^3*(P - 1)⁻¹*P⁻¹ + z^2*P^3*P⁻¹
-      + z^2*P^2*(P - 1)⁻¹ - z*P^3*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹*P⁻¹ - z*P^2*(P - 1)⁻¹ - z*P*(P
-      - 1)⁻¹ + P^2*(P - 1)⁻¹*P⁻¹ + P*(P - 1)⁻¹ - P*P⁻¹ - P⁻¹)) * (mul_inv_cancel₀ hP)
+omit hu in
+/-- `P^{m+1} subd m = q P [m+1]²`. -/
+theorem pow_mul_subd (m : ℕ) : PP ^ (m + 1) * subd q m = q * PP * jk PP (m + 1) ^ 2 := by
+  have h := ComponentLap.pow_mul_jk_inv q (m + 1)
+  rw [subd]
+  linear_combination ((q : K) * jk PP (m + 1)) * h
 
-omit hp in
-theorem dx_mul (P z : K) :
-    dx P (z * P) = (P ^ 2 * z - 1) ^ 2 / ((P - 1) * (P ^ 4 * z ^ 2 - 1)) := by
-  unfold dx; ring
-
-theorem D_eq (m : ℕ) : (mp q (m + 1)).coeff m = q * dx PP (PP ^ m) := by
-  have h1 := hp1 q hp
-  have hP := P_ne_zero q
-  have hz : PP ^ m ≠ 0 := pow_ne_zero _ hP
-  have a2 := pw_ne q hp m 2 2 (by omega)
+/-- `[2m+2] · D_m = q [m+1]²`, for `D_m` the coefficient of `ζ^m` in `P_{m+1}`. -/
+theorem D_mul (m : ℕ) : jk PP (2 * m + 2) * (mp q (m + 1)).coeff m = q * jk PP (m + 1) ^ 2 := by
   have r := mp_coeff_rel q (m + 1) m
-  rw [mp_coeff_self q hp, lam_succ_sub q hp, mul_one] at r
-  have hden : (PP ^ 2 * (PP ^ m) ^ 2 - 1) / ((PP - 1) * PP ^ m) ≠ 0 :=
-    div_ne_zero a2 (mul_ne_zero h1 hz)
-  rw [eq_div_of_mul_eq hden ((mul_comm _ _).trans r), subd_eq q m h1, dx, pow_succ PP m]
-  generalize PP ^ m = z at hz a2 ⊢
-  generalize (q : K) * q = P at hz h1 hP a2 ⊢
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination ((q : K)*(P - 1)⁻¹*(P ^ 2 * z ^ 2 - 1)⁻¹*(z*P
-      - 1)^2) * (mul_inv_cancel₀ hz)
-      + (z*(q : K)*z⁻¹*(P - 1)⁻¹*(P ^ 2 * z ^ 2 - 1)⁻¹*(z*P - 1)^2) * (mul_inv_cancel₀ h1)
+  rw [mp_coeff_self q hu, mul_one] at r
+  have h1 := pow_mul_lam_sub q m 1
+  have h2 := pow_mul_subd q m
+  rw [show 2 * m + 1 + 1 = 2 * m + 2 by ring, show jk PP 1 = 1 by simp [jk], one_mul] at h1
+  refine (PP_isUnit q).mul_left_cancel ?_
+  linear_combination (-(mp q (m + 1)).coeff m) * h1 + PP ^ (m + 1) * r + h2
 
-theorem E_eq (m : ℕ) : (mp q (m + 2)).coeff m = q * q * ex PP (PP ^ m) := by
-  have h1 := hp1 q hp
-  have hP := P_ne_zero q
-  have hz : PP ^ m ≠ 0 := pow_ne_zero _ hP
-  have a3 := pw_ne q hp m 3 2 (by omega)
-  have a4 := pw_ne q hp m 4 2 (by omega)
-  have h2 : PP ^ 2 - 1 ≠ 0 := by
-    have := pow_sub_one_ne q hp 1; rwa [show 1 + 1 = 2 from rfl] at this
-  have hP1 : PP + 1 ≠ 0 := by
-    intro h0; apply h2; linear_combination (PP - 1) * h0
+/-- `[2] [2m+3] [2m+4] · E_m = q² P [m+1]² [m+2]²`, for `E_m` the coefficient of `ζ^m` in
+`P_{m+2}`. -/
+theorem E_mul (m : ℕ) :
+    jk PP 2 * jk PP (2 * m + 3) * jk PP (2 * m + 4) * (mp q (m + 2)).coeff m =
+      q * q * PP * jk PP (m + 1) ^ 2 * jk PP (m + 2) ^ 2 := by
   have r := mp_coeff_rel q (m + 2) m
-  have hD : (mp q (m + 2)).coeff (m + 1) = q * dx PP (PP ^ m * PP) := by
-    rw [← pow_succ]; exact D_eq q hp (m + 1)
-  rw [lam_add_two_sub q hp, hD, dx_mul] at r
-  have hden : (PP + 1) * (PP ^ 3 * (PP ^ m) ^ 2 - 1) / ((PP - 1) * PP * PP ^ m) ≠ 0 :=
-    div_ne_zero (mul_ne_zero hP1 a3) (mul_ne_zero (mul_ne_zero h1 hP) hz)
-  rw [eq_div_of_mul_eq hden ((mul_comm _ _).trans r), subd_eq q m h1, ex, pow_succ PP m,
-    show ∀ X Y B C : K, (q : K) * X / Y * ((q : K) * B) / C = q * q * (X / Y * B / C) from
-      fun X Y B C => by ring]
-  congr 1
-  generalize PP ^ m = z at hz a3 a4 ⊢
-  generalize (q : K) * q = P at hz h1 hP a3 a4 h2 hP1 ⊢
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (P*(P - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*(z*P
-      - 1)^2*(z*P^2 - 1)^2*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
-      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
-      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ hz)
-      + (z*P*(P - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(z*P - 1)^2*(z*P^2
-      - 1)^2*(z*P^5*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - 3*z*P^4*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹
-      + z*P^4*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 2*z*P^3*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P^3*(P - 1)⁻¹^4*(P + 1)⁻¹*z⁻¹ - 2*z*P^3*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ + z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹
-      + 2*z*P^2*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 3*z*P^2*(P - 1)⁻¹^4*(P
-      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^3*(P + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - 3*z*P*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - 3*z*P*(P - 1)⁻¹^4*(P
-      + 1)⁻¹*z⁻¹ + 2*z*P*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + 2*z*P*(P - 1)⁻¹^3*(P
-      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
-      + z*(P - 1)⁻¹^4*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^4*(P
-      + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^3*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^3*(P + 1)⁻¹*z⁻¹
-      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
-      + 1)⁻¹*z⁻¹ - P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ + P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹ + P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹ + P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹ - 2*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹
-      + P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹
-      + (P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 2 - 1)⁻¹
-      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ h1)
-      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(P - 1)^3*(z*P
-      - 1)^2*(z*P^2 - 1)^2*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
-      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
-      + 1)⁻¹*z⁻¹ - P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ - (P ^ 2 - 1)⁻¹*(P + 1)⁻¹
-      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ a3)
-      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z⁻¹*(P - 1)^3*(z*P
-      - 1)^2*(z*P^2 - 1)^2*(z^2*P^3 - 1)*(z*P^3*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P^2*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ - z*P*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹
-      + z*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹*z⁻¹ + z*(P - 1)⁻¹^2*(P
-      + 1)⁻¹*z⁻¹ - P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ - (P ^ 2 - 1)⁻¹*(P + 1)⁻¹
-      + (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ a4)
-      + (-z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z⁻¹*(P - 1)^3*(z*P
-      - 1)^2*(z*P^2 - 1)^3*(z*P^2 + 1)*(z^2*P^3 - 1)*(z*P*(P - 1)⁻¹^2*(P
-      + 1)⁻¹*z⁻¹ - z*(P - 1)⁻¹^2*(P + 1)⁻¹*z⁻¹ + P*(P ^ 2 - 1)⁻¹*(P + 1)⁻¹ + (P ^ 2 - 1)⁻¹*(P
-      + 1)⁻¹ - (P ^ 2 - 1)⁻¹)) * (mul_inv_cancel₀ h2)
-      + (z*P*(P - 1)⁻¹^4*(P ^ 3 * z ^ 2 - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹^2*(P ^ 2 - 1)⁻¹^2*z⁻¹*(P
-      - 1)^4*(P + 1)*(z*P - 1)^2*(z*P^2 - 1)^3*(z*P^2 + 1)*(z^2*P^3 - 1)) * (mul_inv_cancel₀ hP1)
+  have h1 := pow_mul_lam_sub q m 2
+  have h2 := pow_mul_subd q m
+  have h3 := D_mul q hu (m + 1)
+  rw [show 2 * m + 1 + 2 = 2 * m + 3 by ring] at h1
+  rw [show 2 * (m + 1) + 2 = 2 * m + 4 by ring, show m + 1 + 1 = m + 2 by ring] at h3
+  rw [show m + 2 = m + 1 + 1 by ring, pow_succ] at h1
+  refine (PP_isUnit q).mul_left_cancel ?_
+  linear_combination (-(jk PP (2 * m + 4) * (mp q (m + 2)).coeff m)) * h1 +
+    PP ^ (m + 1) * PP * jk PP (2 * m + 4) * r +
+    PP * jk PP (2 * m + 4) * (mp q (m + 2)).coeff (m + 1) * h2 +
+    q * PP ^ 2 * jk PP (m + 1) ^ 2 * h3
 
-/-! ## The rational identities -/
+/-! ## The norm ratio -/
 
-omit hp in
-theorem alg_step (P z : K) (h1 : P - 1 ≠ 0) (h2 : P ^ 2 - 1 ≠ 0)
-    (b3 : P ^ 3 * z ^ 2 - 1 ≠ 0) (b4 : P ^ 4 * z ^ 2 - 1 ≠ 0)
-    (b5 : P ^ 5 * z ^ 2 - 1 ≠ 0) (b6 : P ^ 6 * z ^ 2 - 1 ≠ 0) :
-    P * (ex P z - ex P (z * P) - (dx P (z * P) - dx P (z * P * P)) * dx P (z * P)) =
-      nf P (z * P) := by
-  unfold ex dx nf
-  rw [show P ^ 4 * (z * P) ^ 2 - 1 = P ^ 6 * z ^ 2 - 1 by ring,
-    show P ^ 3 * (z * P) ^ 2 - 1 = P ^ 5 * z ^ 2 - 1 by ring,
-    show P ^ 2 * (z * P) ^ 2 - 1 = P ^ 4 * z ^ 2 - 1 by ring,
-    show P ^ 2 * (z * P * P) ^ 2 - 1 = P ^ 6 * z ^ 2 - 1 by ring,
-    show P * (z * P) ^ 2 - 1 = P ^ 3 * z ^ 2 - 1 by ring]
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-  have e0 : (P - 1) * (P - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e1 : (P^4*z^2 - 1) * (P ^ 4 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e2 : (P^2 - 1) * (P ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e3 : (P^3*z^2 - 1) * (P ^ 3 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e4 : (P^6*z^2 - 1) * (P ^ 6 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e5 : (P^5*z^2 - 1) * (P ^ 5 * z ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  linear_combination (P^3*(P ^ 4 * z ^ 2 - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*z*(P - 1)*(P + 1)*(P^2*z - 1)^3*(P^3*z - 1)*(2*P^8*(P - 1)⁻¹*z^4 + P^6*z^3 - 2*P^5*(P - 1)⁻¹*z^2 - P^4*z^2 - 2*P^3*(P - 1)⁻¹*z^2 + P^3*z^2 - P*z + 2*(P - 1)⁻¹)) * e0 + (-P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^13*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^11*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 2*P^10*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^9*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 2*P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - P^7*z^3 + P^6*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z + P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^4*(P ^ 4 * z ^ 2 - 1)⁻¹*z + P^4*z^2 + P^4*z - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹ + 2*P^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P + (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e1 + (P*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^15*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^7 - 2*P^13*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^6 + P^12*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^6 - P^12*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 + P^11*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^11*(P - 1)⁻¹^2*z^5 - 3*P^10*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 + 2*P^10*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + P^10*(P ^ 4 * z ^ 2 - 1)⁻¹*z^5 - P^9*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 3*P^8*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^8*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^8*(P - 1)⁻¹^2*z^4 + P^8*(P - 1)⁻¹^2*z^3 - 2*P^8*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 + 3*P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^6*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^6*(P - 1)⁻¹^2*z^3 + P^6*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + 2*P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 3*P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^5*(P - 1)⁻¹^2*z^2 - 2*P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + P^4*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^3*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - P^3*(P - 1)⁻¹^2*z^2 - P^3*(P - 1)⁻¹^2*z + P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^2*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z + (P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹ + (P - 1)⁻¹^2)) * e2 + (P*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^3*z - 1)*(P^12*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^5 - 2*P^10*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^4 + P^9*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^4 + P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^3 - P^8*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 - 3*P^7*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^3 + 3*P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^2 + P^5*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z^2 + P^4*(P ^ 2 - 1)⁻¹*z - P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z + P^3*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z + 2*P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2*z - P*(P ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹^2 - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e3 + (P*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 5 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^9*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^4 - P^8*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^4 - 2*P^7*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^3 + 2*P^7*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^3 + P^7*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^4 - P^6*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + P^5*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^5*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^3 - P^4*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + P^3*(P ^ 4 * z ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + 2*P^2*(P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹*z - 2*P^2*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z + P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹ - (P - 1)⁻¹^2*(P ^ 4 * z ^ 2 - 1)⁻¹)) * e4 + (-P*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*(P^2*z - 1)^2*(P^6*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*z^2 - P^4*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z^2 - 2*P^3*(P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹*z + P^3*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z^2 + 2*P^2*(P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹*z - 2*P^2*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹*z + P*(P ^ 2 - 1)⁻¹*(P ^ 3 * z ^ 2 - 1)⁻¹ - (P - 1)⁻¹*(P ^ 4 * z ^ 2 - 1)⁻¹ + (P - 1)⁻¹*(P ^ 6 * z ^ 2 - 1)⁻¹)) * e5
+omit hu in
+/-- The norm ratio `H_{k+1} / H_k = P^{2k+2}[k+1]⁴ / ([2k+1][2k+2]²[2k+3])`. -/
+noncomputable def nfc (P : K) (k : ℕ) : K :=
+  P ^ (2 * k + 2) * jk P (k + 1) ^ 4 *
+    Ring.inverse (jk P (2 * k + 1) * jk P (2 * k + 2) ^ 2 * jk P (2 * k + 3))
 
-omit hp in
-theorem alg_zero (P : K) (h1 : P - 1 ≠ 0) (h2 : P ^ 2 - 1 ≠ 0) (h3 : P ^ 3 - 1 ≠ 0)
-    (h4 : P ^ 4 - 1 ≠ 0) :
-    P * (0 - ex P 1 - (dx P 1 - dx P P) * dx P 1) = nf P 1 := by
-  unfold ex dx nf
-  simp only [one_pow, mul_one]
-  rw [show P ^ 2 * P ^ 2 - 1 = P ^ 4 - 1 by ring]
-  simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-  have e0 : (P - 1) * (P - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e1 : (P^4 - 1) * (P ^ 4 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e2 : (P^2 - 1) * (P ^ 2 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  have e3 : (P^3 - 1) * (P ^ 3 - 1)⁻¹ = 1 := mul_inv_cancel₀ ‹_›
-  linear_combination (2*P^2*(P - 1)⁻¹*(P ^ 4 - 1)⁻¹*(P ^ 2 - 1)⁻¹^2*(P ^ 3 - 1)⁻¹*(P - 1)^5*(P + 1)*(P^2 + P + 1)) * e0 + (P*(P - 1)⁻¹*(P ^ 2 - 1)⁻¹^2*(P ^ 3 - 1)⁻¹*(P - 1)^4*(P^3*(P - 1)⁻¹ + P - (P - 1)⁻¹)) * e1 + (-P*(P - 1)⁻¹*(P ^ 4 - 1)⁻¹*(P ^ 2 - 1)⁻¹*(P ^ 3 - 1)⁻¹*(P - 1)^4*(P + 1)^2*(P^3*(P - 1)⁻¹ - P - (P - 1)⁻¹)) * e2 + (-P*(P - 1)⁻¹^2*(P ^ 2 - 1)⁻¹*(P - 1)^4*(P^2*(P ^ 4 - 1)⁻¹ + 2*P*(P ^ 4 - 1)⁻¹ + (P ^ 4 - 1)⁻¹ - (P ^ 2 - 1)⁻¹)) * e3
+omit hu in
+theorem nfc_den_isUnit {P : K} (hu : ∀ n : ℕ, IsUnit (jk P (n + 1))) (k : ℕ) :
+    IsUnit (jk P (2 * k + 1) * jk P (2 * k + 2) ^ 2 * jk P (2 * k + 3)) :=
+  ((hu _).mul ((hu _).pow 2)).mul (hu _)
+
+omit hu in
+theorem nfc_isUnit {P : K} (hP : IsUnit P) (hu : ∀ n : ℕ, IsUnit (jk P (n + 1))) (k : ℕ) :
+    IsUnit (nfc P k) :=
+  ((hP.pow _).mul ((hu _).pow 4)).mul (nfc_den_isUnit hu k).ringInverse
+
+omit hu in
+/-- The polynomial identity behind the norm ratio, in `P` and `u = [k]_P`, with `P^k = 1 + (P − 1)u`. -/
+theorem alg_step (P u z : K) (hz : z = 1 + (P - 1) * u) :
+    let v := u + z
+    let w := v + z * P
+    let b1 := u + z * u + z ^ 2
+    let b2 := b1 + z ^ 2 * P
+    let b3 := b2 + z ^ 2 * P ^ 2
+    let b4 := b3 + z ^ 2 * P ^ 3
+    P * v ^ 2 * (P * (b2 * b3 * b4) * u ^ 2 - P * (b1 * b2 ^ 2) * w ^ 2 -
+        (1 + P) * b1 * b3 * (b4 * v ^ 2 - b2 * w ^ 2)) =
+      (1 + P) * b4 * (P ^ 2 * z ^ 2 * v ^ 4) := by
+  subst hz
+  ring
+
+/-- **The bracket of `H_succ` is the norm ratio.** -/
+theorem bracket_eq (k : ℕ) :
+    (X * mp q (k + 1)).coeff k - (mp q (k + 2)).coeff k -
+      ((mp q (k + 1)).coeff k - (mp q (k + 2)).coeff (k + 1)) * (mp q (k + 1)).coeff k =
+        nfc PP k := by
+  have h1 : jk PP 2 * jk PP (2 * k + 1) * jk PP (2 * k + 2) * (X * mp q (k + 1)).coeff k =
+      q * q * PP * jk PP k ^ 2 * jk PP (k + 1) ^ 2 := by
+    rcases k with _ | n
+    · simp [jk]
+    · rw [coeff_X_mul]; exact E_mul q hu n
+  have h2 := D_mul q hu k
+  have h3 := D_mul q hu (k + 1)
+  have h4 := E_mul q hu k
+  rw [show 2 * (k + 1) + 2 = 2 * k + 4 by ring, show k + 1 + 1 = k + 2 by ring] at h3
+  have hz : PP ^ k = 1 + (PP - 1) * jk PP k := by linear_combination -jk_mul_sub_one PP k
+  have key := alg_step PP (jk PP k) (PP ^ k) hz
+  have e0 : jk PP 2 = 1 + PP := by rw [jk_succ, jk_succ]; simp [jk]
+  have ev' : jk PP (k + 1) = jk PP k + PP ^ k := jk_succ _ _
+  have ew : jk PP (k + 2) = jk PP (k + 1) + PP ^ k * PP := by rw [← pow_succ]; exact jk_succ _ _
+  have e2 : PP ^ (2 * k) = (PP ^ k) ^ 2 := by rw [mul_comm 2 k, pow_mul]
+  have c1 : jk PP (2 * k + 1) = jk PP k + PP ^ k * jk PP k + (PP ^ k) ^ 2 := by
+    rw [jk_succ, two_mul, jk_add, ← two_mul, e2]
+  have c2 : jk PP (2 * k + 2) = jk PP (2 * k + 1) + (PP ^ k) ^ 2 * PP := by
+    rw [← e2, ← pow_succ]; exact jk_succ _ _
+  have c3 : jk PP (2 * k + 3) = jk PP (2 * k + 2) + (PP ^ k) ^ 2 * PP ^ 2 := by
+    rw [← e2, ← pow_add]; exact jk_succ _ _
+  have c4 : jk PP (2 * k + 4) = jk PP (2 * k + 3) + (PP ^ k) ^ 2 * PP ^ 3 := by
+    rw [← e2, ← pow_add]; exact jk_succ _ _
+  simp only [← c1, ← c2, ← c3, ← c4, ← ev', ← ew, ← e0] at key
+  have hN : (jk PP (2 * k + 1) * jk PP (2 * k + 2) ^ 2 * jk PP (2 * k + 3)) * nfc PP k =
+      PP ^ 2 * (PP ^ k) ^ 2 * jk PP (k + 1) ^ 4 := by
+    rw [nfc, ← e2, ← pow_add, add_comm 2 (2 * k), mul_left_comm,
+      Ring.mul_inverse_cancel _ (nfc_den_isUnit hu k), mul_one]
+  refine ((nfc_den_isUnit hu k).mul ((hu 1).mul (hu (2 * k + 3)))).mul_left_cancel ?_
+  change _ * (jk PP 2 * jk PP (2 * k + 4)) * _ = _ * (jk PP 2 * jk PP (2 * k + 4)) * _
+  generalize (X * mp q (k + 1)).coeff k = e' at *
+  generalize (mp q (k + 2)).coeff k = E at *
+  generalize (mp q (k + 1)).coeff k = d at *
+  generalize (mp q (k + 2)).coeff (k + 1) = d' at *
+  generalize nfc PP k = N at *
+  generalize jk PP (2 * k + 1) = b1 at *
+  generalize jk PP (2 * k + 2) = b2 at *
+  generalize jk PP (2 * k + 3) = b3 at *
+  generalize jk PP (2 * k + 4) = b4 at *
+  generalize jk PP (k + 1) = v at *
+  generalize jk PP (k + 2) = w at *
+  generalize jk PP 2 = t at *
+  generalize jk PP k = u at *
+  generalize PP ^ k = z at *
+  linear_combination (b2 * b3 * b4) * h1 - (b1 * b2 ^ 2) * h4 -
+    t * b1 * b3 * (b4 * (b2 * d + q * v ^ 2) - b2 * b4 * d') * h2 +
+    t * b1 * b3 * b2 * q * v ^ 2 * h3 + key - t * b4 * hN
 
 /-! ## The norm -/
 
-theorem step_factor (k : ℕ) : H q (k + 1) = nf PP (PP ^ k) * H q k := by
-  have h1 := hp1 q hp
-  have h2 : PP ^ 2 - 1 ≠ 0 := by
-    have := pow_sub_one_ne q hp 1; rwa [show 1 + 1 = 2 from rfl] at this
-  rw [H_succ q hp k]
-  congr 1
-  rcases k with _ | n
-  · have h3 : PP ^ 3 - 1 ≠ 0 := by
-      have := pow_sub_one_ne q hp 2; rwa [show 2 + 1 = 3 from rfl] at this
-    have h4 : PP ^ 4 - 1 ≠ 0 := by
-      have := pow_sub_one_ne q hp 3; rwa [show 3 + 1 = 4 from rfl] at this
-    have e1 : (mp q (0 + 1)).coeff 0 = q * dx PP 1 := by
-      have := D_eq q hp 0; rwa [pow_zero] at this
-    have e2 : (mp q (0 + 2)).coeff 0 = q * q * ex PP 1 := by
-      have := E_eq q hp 0; rwa [pow_zero] at this
-    have e3 : (mp q (0 + 2)).coeff (0 + 1) = q * dx PP PP := by
-      have := D_eq q hp 1; rwa [pow_one] at this
-    rw [coeff_X_mul_zero, e1, e2, e3, pow_zero, ← alg_zero PP h1 h2 h3 h4]
-    ring
-  · have b := fun a (ha : 0 < a) => pw_ne q hp n a 2 (by omega)
-    have f1 : (mp q (n + 1 + 1)).coeff n = q * q * ex PP (PP ^ n) := E_eq q hp n
-    have f2 : (mp q (n + 1 + 2)).coeff (n + 1) = q * q * ex PP (PP ^ n * PP) := by
-      have := E_eq q hp (n + 1); rwa [pow_succ] at this
-    have f3 : (mp q (n + 1 + 1)).coeff (n + 1) = q * dx PP (PP ^ n * PP) := by
-      have := D_eq q hp (n + 1); rwa [pow_succ] at this
-    have f4 : (mp q (n + 1 + 2)).coeff (n + 1 + 1) = q * dx PP (PP ^ n * PP * PP) := by
-      have := D_eq q hp (n + 2); rwa [pow_succ, pow_succ] at this
-    rw [coeff_X_mul, f1, f2, f3, f4, pow_succ PP n,
-      ← alg_step PP (PP ^ n) h1 h2 (b 3 (by omega)) (b 4 (by omega)) (b 5 (by omega))
-        (b 6 (by omega))]
-    ring
+theorem step_factor (k : ℕ) : H q (k + 1) = nfc PP k * H q k := by
+  rw [H_succ q hu k, bracket_eq q hu k]
 
 /-- **The little q-Legendre Haar norm (monic), in closed form.**
-`h(P_n²) = Π_{k<n} P²z_k²(Pz_k − 1)⁴ / ((Pz_k² − 1)(P²z_k² − 1)²(P³z_k² − 1))`, with
-`P = q²` and `z_k = P^k`. -/
-theorem H_eq_prod (n : ℕ) : H q n = ∏ k ∈ range n, nf PP (PP ^ k) := by
+`h(P_n²) = Π_{k<n} P^{2k+2}[k+1]⁴ / ([2k+1][2k+2]²[2k+3])`, with `P = q²`. -/
+theorem H_eq_prod (n : ℕ) : H q n = ∏ k ∈ range n, nfc PP k := by
   induction n with
   | zero => rw [H_zero, prod_range_zero]
-  | succ n ih => rw [step_factor q hp n, ih, prod_range_succ, mul_comm]
+  | succ n ih => rw [step_factor q hu n, ih, prod_range_succ, mul_comm]
+
+/-- The norms are units. -/
+theorem H_isUnit (n : ℕ) : IsUnit (H q n) := by
+  rw [H_eq_prod q hu, IsUnit.prod_iff]
+  exact fun k _ => nfc_isUnit (PP_isUnit q) hu k
 
 /-- The same norm for the eigenpolynomial `p_n = c_n P_n` itself. -/
 theorem haarState_jacobiPoly_sq_eq (n : ℕ) :
     haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) =
-      ((jacobiPoly q n).coeff n) ^ 2 * ∏ k ∈ range n, nf PP (PP ^ k) := by
-  have hc := coeff_jacobiPoly_ne_zero q hp n
-  rw [← H_eq_prod q hp, H, mp, map_smul, smul_mul_assoc, mul_smul_comm, map_smul, map_smul,
+      ((jacobiPoly q n).coeff n) ^ 2 * ∏ k ∈ range n, nfc PP k := by
+  rw [← H_eq_prod q hu, H, mp, map_smul, smul_mul_assoc, mul_smul_comm, map_smul, map_smul,
     smul_eq_mul, smul_eq_mul]
-  have e := mul_inv_cancel₀ hc
+  have e := Ring.mul_inverse_cancel _ (coeff_jacobiPoly_isUnit q hu n)
+  generalize Ring.inverse ((jacobiPoly q n).coeff n) = c' at e ⊢
   generalize (jacobiPoly q n).coeff n = c at e ⊢
   generalize haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) = h
-  linear_combination (-h * (c * c⁻¹ + 1)) * e
+  linear_combination (-h * (c * c' + 1)) * e
 
 /-! ## The raising coupling, normalised -/
 
 open QOU.FluidDynamics.HaarFieldInvariance in
 /-- **The normalised raising coupling.** With `C_s` the raising coupling of
 `q_ns_triad_raising_coupling` and `‖p‖² = h(p²)`,
-`C_s² = (q⁻¹ κ_s)² · nf(P^{s+1}) · ‖p_{s+2}‖² ‖p_{s+1}‖²`.
+`C_s² = (q⁻¹ κ_s)² · nfc(P, s+1) · ‖p_{s+2}‖² ‖p_{s+1}‖²`.
 So `C_s² / (‖p_{s+2}‖² ‖p_{s+1}‖²) = q⁻² κ_s² · H_{s+2} / H_{s+1}`. -/
 theorem coupling_raise_sq (s : ℕ) :
     haarState q (ev q (jacobiPoly q (s + 2)) *
         ((β q * δ q) * fieldPlus q (ev q (jacobiPoly q (s + 1))))) ^ 2 =
-      (kap q s * qi) ^ 2 * nf PP (PP ^ (s + 1)) *
+      (kap q s * qi) ^ 2 * nfc PP (s + 1) *
         haarState q (ev q (jacobiPoly q (s + 2)) * ev q (jacobiPoly q (s + 2))) *
         haarState q (ev q (jacobiPoly q (s + 1)) * ev q (jacobiPoly q (s + 1))) := by
-  have c1 := coeff_jacobiPoly_ne_zero q hp (s + 1)
-  have c2 := coeff_jacobiPoly_ne_zero q hp (s + 2)
   have hn : ∀ n, haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) =
       ((jacobiPoly q n).coeff n) ^ 2 * H q n := fun n => by
-    rw [haarState_jacobiPoly_sq_eq q hp, H_eq_prod q hp]
-  have h2 : H q (s + 2) = nf PP (PP ^ (s + 1)) * H q (s + 1) := step_factor q hp (s + 1)
-  rw [coupling_raise q hp, hn (s + 2), hn (s + 1), h2]
-  have e := mul_inv_cancel₀ c2
-  simp only [div_eq_mul_inv]
+    rw [haarState_jacobiPoly_sq_eq q hu, H_eq_prod q hu]
+  have h2 : H q (s + 2) = nfc PP (s + 1) * H q (s + 1) := step_factor q hu (s + 1)
+  rw [coupling_raise q hu, hn (s + 2), hn (s + 1), h2]
+  have e := Ring.mul_inverse_cancel _ (coeff_jacobiPoly_isUnit q hu (s + 2))
+  generalize Ring.inverse ((jacobiPoly q (s + 2)).coeff (s + 2)) = b' at e ⊢
   generalize (jacobiPoly q (s + 2)).coeff (s + 2) = b at e ⊢
   generalize (jacobiPoly q (s + 1)).coeff (s + 1) = a
   generalize kap q s * (Units.val (q⁻¹)) = k
-  generalize nf ((q : K) * q) (((q : K) * q) ^ (s + 1)) = N
+  generalize nfc ((q : K) * q) (s + 1) = N
   generalize H q (s + 1) = h
-  linear_combination (k ^ 2 * a ^ 2 * b ^ 2 * N ^ 2 * h ^ 2 * (b * b⁻¹ + 1)) * e
+  linear_combination (k ^ 2 * a ^ 2 * b ^ 2 * N ^ 2 * h ^ 2 * (b * b' + 1)) * e
 
-/-! ## Positivity over an ordered field
-
-Each factor `nf P z` is positive when `P > 1, z ≥ 1`, and also when `0 < P < 1, 0 < z ≤ 1`: in
-the second case two of the four denominator factors are negative and the squared one is
-positive. So the Haar norms are positive for `q² > 1` and for `0 < q² < 1`. -/
+/-! ## Positivity over an ordered ring -/
 
 section Positivity
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
-omit hp
+omit hu
 
-theorem nf_pos_of_one_lt {P z : K} (hP : 1 < P) (hz : 1 ≤ z) : 0 < nf P z := by
-  have hP0 : 0 < P := lt_trans one_pos hP
-  have hz0 : 0 < z := lt_of_lt_of_le one_pos hz
-  have hz2 : 1 ≤ z ^ 2 := one_le_pow₀ hz
-  have hP2 : 1 < P ^ 2 := one_lt_pow₀ hP (by norm_num)
-  have hP3 : 1 < P ^ 3 := one_lt_pow₀ hP (by norm_num)
-  have a1 : 0 < P * z - 1 := by nlinarith
-  have a2 : 0 < P * z ^ 2 - 1 := by nlinarith
-  have a3 : 0 < P ^ 2 * z ^ 2 - 1 := by nlinarith
-  have a4 : 0 < P ^ 3 * z ^ 2 - 1 := by nlinarith
-  unfold nf
-  apply div_pos
-  · positivity
-  · positivity
+theorem jk_pos {P : K} (hP : 0 < P) (n : ℕ) : 0 < jk P (n + 1) := by
+  rw [jk]
+  exact sum_pos (fun i _ => pow_pos hP i) ⟨0, by simp⟩
 
-theorem nf_pos_of_lt_one {P z : K} (hP0 : 0 < P) (hP : P < 1) (hz0 : 0 < z) (hz : z ≤ 1) :
-    0 < nf P z := by
-  have hz2 : z ^ 2 ≤ 1 := pow_le_one₀ hz0.le hz
-  have hP2 : P ^ 2 < 1 := pow_lt_one₀ hP0.le hP (by norm_num)
-  have hP3 : P ^ 3 < 1 := pow_lt_one₀ hP0.le hP (by norm_num)
-  have hz20 : 0 < z ^ 2 := pow_pos hz0 2
-  have a1 : P * z - 1 < 0 := by nlinarith
-  have a2 : P * z ^ 2 - 1 < 0 := by nlinarith
-  have a3 : P ^ 2 * z ^ 2 - 1 < 0 := by nlinarith [pow_pos hP0 2]
-  have a4 : P ^ 3 * z ^ 2 - 1 < 0 := by nlinarith [pow_pos hP0 3]
-  have b1 : 0 < (P * z - 1) ^ 4 := Even.pow_pos (by decide) a1.ne
-  have b3 : 0 < (P ^ 2 * z ^ 2 - 1) ^ 2 := Even.pow_pos (by decide) a3.ne
-  have b24 : 0 < (P * z ^ 2 - 1) * (P ^ 3 * z ^ 2 - 1) := mul_pos_of_neg_of_neg a2 a4
-  unfold nf
-  apply div_pos
-  · positivity
-  · have : (P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1) =
-        ((P * z ^ 2 - 1) * (P ^ 3 * z ^ 2 - 1)) * (P ^ 2 * z ^ 2 - 1) ^ 2 := by ring
-    rw [this]; exact mul_pos b24 b3
+theorem ringInverse_pos {x : K} (hx : IsUnit x) (h : 0 < x) : 0 < Ring.inverse x :=
+  (mul_pos_iff_of_pos_left h).1 (by rw [Ring.mul_inverse_cancel _ hx]; exact one_pos)
 
-/-- `q² > 1` rules out `q²` being a root of unity. -/
-theorem hp_of_one_lt (hq : 1 < (q : K) * q) (m : ℕ) : ((q : K) * q) ^ (m + 1) ≠ 1 :=
-  (one_lt_pow₀ hq (Nat.succ_ne_zero m)).ne'
+theorem nfc_pos {P : K} (hP : 0 < P) (hu : ∀ n : ℕ, IsUnit (jk P (n + 1))) (k : ℕ) :
+    0 < nfc P k :=
+  mul_pos (mul_pos (pow_pos hP _) (pow_pos (jk_pos hP _) 4))
+    (ringInverse_pos (nfc_den_isUnit hu k)
+      (mul_pos (mul_pos (jk_pos hP _) (pow_pos (jk_pos hP _) 2)) (jk_pos hP _)))
 
-/-- `0 < q² < 1` rules out `q²` being a root of unity. -/
-theorem hp_of_lt_one (hq0 : 0 < (q : K) * q) (hq : (q : K) * q < 1) (m : ℕ) :
-    ((q : K) * q) ^ (m + 1) ≠ 1 :=
-  (pow_lt_one₀ hq0.le hq (Nat.succ_ne_zero m)).ne
+include hu
 
-/-- **The monic Haar norms are positive for `q² > 1`.** -/
-theorem H_pos_of_one_lt (hq : 1 < (q : K) * q) (n : ℕ) : 0 < H q n := by
-  rw [H_eq_prod q (hp_of_one_lt q hq)]
-  exact Finset.prod_pos fun k _ => nf_pos_of_one_lt hq (one_le_pow₀ hq.le)
+/-- **The monic Haar norms are positive for `q > 0`**, at `q = 1` too. -/
+theorem H_pos (hq : 0 < (q : K)) (n : ℕ) : 0 < H q n := by
+  rw [H_eq_prod q hu]
+  exact Finset.prod_pos fun k _ => nfc_pos (mul_pos hq hq) hu k
 
-/-- **The monic Haar norms are positive for `0 < q² < 1`.** -/
-theorem H_pos_of_lt_one (hq0 : 0 < (q : K) * q) (hq : (q : K) * q < 1) (n : ℕ) :
-    0 < H q n := by
-  rw [H_eq_prod q (hp_of_lt_one q hq0 hq)]
-  exact Finset.prod_pos fun k _ =>
-    nf_pos_of_lt_one hq0 hq (pow_pos hq0 k) (pow_le_one₀ hq0.le hq.le)
-
-/-- **The Haar norm `‖p_n‖² = h(p_n²)` of the eigenpolynomial is positive for `q² > 1`.** -/
-theorem haarState_jacobiPoly_sq_pos_of_one_lt (hq : 1 < (q : K) * q) (n : ℕ) :
+/-- **The Haar norm `‖p_n‖² = h(p_n²)` of the eigenpolynomial is positive for `q > 0`.** -/
+theorem haarState_jacobiPoly_sq_pos (hq : 0 < (q : K)) (n : ℕ) :
     0 < haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) := by
-  have hp' := hp_of_one_lt q hq
-  rw [haarState_jacobiPoly_sq_eq q hp', ← H_eq_prod q hp']
-  exact mul_pos (Even.pow_pos (by decide) (coeff_jacobiPoly_ne_zero q hp' n)) (H_pos_of_one_lt q hq n)
-
-/-- **The Haar norm of the eigenpolynomial is positive for `0 < q² < 1`.** -/
-theorem haarState_jacobiPoly_sq_pos_of_lt_one (hq0 : 0 < (q : K) * q)
-    (hq : (q : K) * q < 1) (n : ℕ) :
-    0 < haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) := by
-  have hp' := hp_of_lt_one q hq0 hq
-  rw [haarState_jacobiPoly_sq_eq q hp', ← H_eq_prod q hp']
-  exact mul_pos (Even.pow_pos (by decide) (coeff_jacobiPoly_ne_zero q hp' n))
-    (H_pos_of_lt_one q hq0 hq n)
+  rw [haarState_jacobiPoly_sq_eq q hu, ← H_eq_prod q hu]
+  exact mul_pos (Even.pow_pos (by decide) (coeff_jacobiPoly_isUnit q hu n).ne_zero) (H_pos q hu hq n)
 
 end Positivity
+
 
 end QOU.FluidDynamics.QLegendreNorm

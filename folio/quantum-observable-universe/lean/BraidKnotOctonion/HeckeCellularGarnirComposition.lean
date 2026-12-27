@@ -230,4 +230,33 @@ theorem belt_of_mem (hg : (i + 1, j) ∈ μ) (t : Specht.Tableau μ) {g v : Perm
         omega
       omega
 
+/-- **The converse of `belt_of_mem`:** `d(t)` is in `S_ν S_λ` for every `t` that dominates `g_{ij}`. -/
+theorem mem_of_domRel (hg : (i + 1, j) ∈ μ) {t : Specht.Tableau μ}
+    (ht : SpechtDominanceCore.domRel (Specht.Tabloid.mk (garnirTab i j hg)) (Specht.Tabloid.mk t)) :
+    ∃ a ∈ youngOfComp (garnirComposition h i j), ∃ b ∈ youngOfComp (rowComp μ h), a * b = toFinSucc h (dOf t) := by
+  obtain ⟨σ, h1, h2⟩ := exists_perm_of_domRel hg ht
+  obtain ⟨h3, -⟩ := belt_of_domRel hg ht
+  set a := toFinSucc h σ⁻¹
+  have ha : ∀ X, a.symm X = finCongr h (σ ((finCongr h).symm X)) := fun X => rfl
+  have hrow : ∀ X, rowOf h ((toFinSucc h (dOf t)).symm X) = Specht.rowPattern t ((finCongr h).symm X) := fun X => by
+    have e1 : Specht.rowPattern t ((finCongr h).symm X) = Specht.rowPattern (refTab μ) ((dOf t).symm ((finCongr h).symm X)) := by
+      conv_lhs => rw [← smul_refTab t]
+      rfl
+    rw [e1, ← rowOf_eq_rowPattern h]
+    rfl
+  refine ⟨a, mem_youngOfComp.2 fun X => ?_, a⁻¹ * toFinSucc h (dOf t), mem_youngOfComp.2 fun X => ?_, mul_inv_cancel_left _ _⟩
+  · rw [ha, index_garnirComposition_eq_iff h hg]
+    have hb := h1 ((finCongr h).symm X)
+    by_cases hX : InBelt i j ((finCongr h).symm X)
+    · exact Or.inl ⟨hb.2 hX, hX⟩
+    · refine Or.inr ⟨fun h => hX (hb.1 h), hX, ?_⟩
+      rw [rowOf_eq_rowPattern, h2, h3 _ hX, ← rowOf_eq_rowPattern h]
+      rfl
+  · refine Fin.ext ?_
+    have e : (a⁻¹ * toFinSucc h (dOf t)).symm X = (toFinSucc h (dOf t)).symm (a X) := rfl
+    rw [e]
+    refine (hrow (a X)).trans ?_
+    rw [← h2, ← rowOf_eq_rowPattern h, ← ha, Equiv.symm_apply_apply]
+
 end QOU.BraidKnot.HeckeCellularGarnirComposition
+

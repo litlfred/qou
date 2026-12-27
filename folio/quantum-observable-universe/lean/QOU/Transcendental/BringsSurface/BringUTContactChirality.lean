@@ -66,12 +66,13 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.GeodesicCurvatur
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import BraidKnotOctonion.BringConeLinkEulerNumber
 import QOU.Core.UTContactForm
+import QOU.BringsSurface.BringUTContactResidue
 
 /-!
 
 This file is split into a chain under `BringUTContactChirality/` (strangler ratchet
 `transcendental-per-theorem`): each chain module carries one archimedean step. This root
-holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+is the chain end.
 Names and namespaces are unchanged.
 
 -/
@@ -79,18 +80,10 @@ Names and namespaces are unchanged.
 namespace QOU.Brings.UTContactChirality
 open Real
 
-theorem bring_fibre_linking_residue : fibreLinkingResidue (-6) = 1 / 6 := by
-  unfold fibreLinkingResidue; norm_num
-
-/-- **The residue is chiral**: `1/6` and its orientation-reverse `−1/6` differ by a
-non-integer, so they are different elements of `ℚ/ℤ`. -/
-theorem fibre_linking_residue_chiral :
-    ¬ ∃ n : ℤ, fibreLinkingResidue (-6) - (-fibreLinkingResidue (-6)) = n := by
-  rintro ⟨n, hn⟩
-  rw [bring_fibre_linking_residue] at hn
-  have h3 : (3 : ℚ) * n = 1 := by linarith
-  have : (3 : ℤ) * n = 1 := by exact_mod_cast h3
-  omega
+/-! The residue facts of §6 (`bring_fibre_linking_residue`, `fibre_linking_residue_chiral`)
+and of §7 to §9 (`geodesic_residue_eq_neg`, `geodesic_residue_chiral`, `canonicalResidue_eq`,
+`canonicalResidue_chiral`) are statements over `ℚ`, proved in
+`QOU.BringsSurface.BringUTContactResidue` (strangler ratchet `transcendental-per-theorem`). -/
 
 /-! ## 7. Both flows checked side by side (owner, 2026-10-12: "check both flows")
 
@@ -111,25 +104,5 @@ reading this is a strand following the flow and a strand against it, i.e. partic
 antiparticle as oppositely oriented fibre strands, which is consistent. Under the geodesic reading
 the vertical winding is not the flow direction at all, and the `±1` has no flow interpretation.
 That supports the ruling; it does not prove it. -/
-
-/-- **Geodesic reading**: the orientation is reversed, so `e = +6` and the residue is `−1/6`. -/
-theorem geodesic_residue_eq_neg :
-    fibreLinkingResidue (-(-6)) = -fibreLinkingResidue (-6) := by
-  unfold fibreLinkingResidue; norm_num
-
-/-- **The geodesic residue is chiral too**: `−1/6 ≢ 1/6 (mod 1)`. -/
-theorem geodesic_residue_chiral :
-    ¬ ∃ n : ℤ, fibreLinkingResidue 6 - (-fibreLinkingResidue 6) = n := by
-  rintro ⟨n, hn⟩
-  unfold fibreLinkingResidue at hn
-  have h3 : (3 : ℚ) * n = -1 := by linarith
-  have : (3 : ℤ) * n = -1 := by exact_mod_cast h3
-  omega
-
-theorem canonicalResidue_eq : canonicalResidue = -1 / 6 := by
-  unfold canonicalResidue fibreLinkingResidue; norm_num
-
-theorem canonicalResidue_chiral :
-    ¬ ∃ n : ℤ, canonicalResidue - (-canonicalResidue) = n := geodesic_residue_chiral
 
 end QOU.Brings.UTContactChirality

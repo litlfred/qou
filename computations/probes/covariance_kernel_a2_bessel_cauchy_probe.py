@@ -177,5 +177,21 @@ def main():
     return 0
 
 
+def single(n):
+    """Follow-up (H4/H5 in the audit doc): A(n), r1, r2 at one n."""
+    ctx.prec = PREC_BITS
+    A, _ = A_kernel(n)
+    r1 = A / (n * arb(n).sqrt())
+    r2 = r1 / arb(n).log().sqrt()
+    print(f"n={n} A={A.mid().str(15, radius=False)} r1={r1.mid().str(8, radius=False)} "
+          f"r2={r2.mid().str(8, radius=False)} sign={'+' if A > 0 else '-'}", flush=True)
+    if n == 1024:
+        print("H4:", "PASS" if (arb("0.1597") < r1 < arb("0.1607")) else "FAIL")
+        print("H5:", "PASS" if A > 0 else "FAIL")
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--single":
+        sys.exit(single(int(sys.argv[2])))
     sys.exit(main())

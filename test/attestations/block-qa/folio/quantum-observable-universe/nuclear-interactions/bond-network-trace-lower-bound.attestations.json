@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/bond-network-trace-lower-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "55cadcdf151b",
+          "ts": "4fa4495ecd92",
+          "lean": "61cbea1b0e4c",
+          "lean_statement": "2a27afc96f61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0e4eb8c14491bfb43156e0df11672f94e9675cae",
+        "evidence": "Independent review by a separate agent (2026-12-26) compared the statement with the Lean theorem statements and checked the proof line by line: match, proof correct; (a) was also tested numerically for up to three nucleons. The commentary was corrected after the review to name the hypotheses of (b) and alpha + beta nonzero."
+      }
+    ]
+  }
+}

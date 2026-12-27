@@ -6,7 +6,7 @@ $$
 $$
 and $v_{s_i T} = 0$ if $s_i T$ is not standard. The tableaux $T$ and $s_i T$ are different, so this is the coefficient of $v_T$. The defining relations are identities between fractions whose denominators are $q$ and factors $1 - q^m$ with $m \neq 0$, so the same matrices give the representation over $R$.
 
-*Valuations of the factors.* For $n \ge 1$ we have $v(q^n) = v(q)^n < 1 = v(1)$. In a sum of two elements of different valuation the larger one decides, so
+*Valuations of the factors.* For $n \ge 1$ one has $v(q^n) = v(q)^n < 1 = v(1)$. In a sum of two elements of different valuation the larger one decides, so
 $$
   v(1 - q^n) = 1 \qquad (n \ge 1).
 $$

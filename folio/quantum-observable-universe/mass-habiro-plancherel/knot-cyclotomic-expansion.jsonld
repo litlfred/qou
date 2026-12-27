@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-knot-cyclotomic-expansion",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:knot-cyclotomic-expansion",
+  "kind": "theorem",
+  "title": "Habiro's cyclotomic expansion of the coloured Jones polynomials of a knot",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-expansion-criterion",
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-cyclotomic-expansion"
+  ],
+  "cites": [
+    "references/habiro2008"
+  ],
+  "tags": [
+    "cyclotomic-expansion",
+    "coloured-jones",
+    "habiro",
+    "habiro-ring",
+    "kashaev",
+    "knot-invariant",
+    "classical",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.HabiroEveryKnot.habiro_theorem",
+  "text": "knot-cyclotomic-expansion.md",
+  "provenance": "authored"
+}

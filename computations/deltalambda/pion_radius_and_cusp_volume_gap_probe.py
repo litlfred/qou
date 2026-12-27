@@ -156,7 +156,7 @@ CUSP = {
     # name: (n_cusps, complement vol, per-cusp area, corpus role, A-assignment)
     "4_1":   (1, _NI.VOL_4_1_15DP, float(2 * mp.sqrt(3)),   # 2√3 ⇒ cusp vol √3
               "muon anchor (figure-8)", 1),
-    "L6a4":  (3, _NI.VOL_BORROMEAN_15DP, 4.000000000000000,   # EXACT 4 ⇒ cusp vol 2
+    "L6a4":  (3, _NI.VOL_BORROMEAN_15DP, 4.0,   # EXACT 4 ⇒ cusp vol 2
               "3He binding link / B3 nucleon (Borromean)", 3),
     "8_11":  (1, _NI.VOL_8_11_15DP, 10.013094699147005,  # single cusp
               "3H binding link (knot!)", 3),

@@ -22,8 +22,8 @@ each strand `i` an intrinsic home on Bring's surface.
 
 ## Reading
 
-By Chevalley–Weil, `dim H⁰(K)^H` is the genus of `B/H` (cited, as in
-`BringSymmetryQuotientGenus.lean`, where `B/A₄` is a torus and `B/S₄` a sphere). Results 2 and
+The invariant forms are the forms of `B/H`, so `dim H⁰(K)^H` is the genus of `B/H`
+(`RiemannSurfaceField.invariant_forms`, `strand_forms`; in `BringSymmetryQuotientGenus.lean` `B/A₄` is a torus and `B/S₄` a sphere). Results 2 and
 3 show the `Alt(i)`-invariant line of `H⁰(K)` is spanned by `uᵢ`. So strand `i` is the
 holomorphic differential pulled back from the elliptic quotient `B → B/Alt(i)`, and the five
 strands are the five elliptic quotients `B/A₄` of Bring's surface, permuted by `S₅` as the

@@ -23,6 +23,6 @@ vector is an element of `ℝ³`. A curve has frame velocity `u` when its coordin
   direction of the gradient of the distance, thus along the geodesic, the transported vector has
   covariant derivative `0`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in
 --   hyperbolic 3-space*.
 -/

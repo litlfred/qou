@@ -4,7 +4,7 @@ export default proof({
   label: "prf:skein-crossing-asymmetry",
   title: "Proof of crossing asymmetry and the per-crossing Coulomb correction",
   uses: ["prop:skein-crossing-asymmetry", "prop:coulomb-strong-ratio-q-rational"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.skein_crossing_asymmetry",
+  lean: { ref: "qou:QOU.Braiding.skein_crossing_asymmetry",
     validation: "leanok",
   },
   authorNotes: [

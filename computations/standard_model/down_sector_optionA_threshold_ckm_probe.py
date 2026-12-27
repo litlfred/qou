@@ -31,6 +31,9 @@ Scientific integrity policy:
     algebraic, symbolic, dual-engine (FLINT vs mpmath), or RK4 convergence identity.
   - All PDG 2024 / FLAG 2024 / CODATA 2022 benchmarks live strictly inside
     `comparison_boundary_experimental` (`qou.comparison_boundary_experimental.v1`).
+
+Measured inputs: none beyond m_e (CAL-1) and the q_0 pin; PDG, FLAG and CODATA values other
+than m_e are compared only.
 """
 
 from __future__ import annotations
@@ -1692,6 +1695,10 @@ def main() -> int:
                 tolerance="0",
                 source=f"{a['value']} | {a['bound']}",
             )
+        wb.add_caveat(
+            "Measured inputs: none beyond m_e (CAL-1) and the q_0 pin; PDG, FLAG and CODATA values "
+            "other than m_e are compared only."
+        )
         out_path = wb.save(
             {
                 "q0Anchor": "proton",

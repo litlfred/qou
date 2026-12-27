@@ -169,8 +169,10 @@ theorem weakT3Mat_sq {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [weakT3Mat, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp [h2, h4] <;>
-    norm_num
+    first
+      | ring1
+      | linear_combination (-(2:K)⁻¹ ^ 2) * mul_inv_cancel₀ h4
+          + ((4:K)⁻¹ * (2 * (2:K)⁻¹ + 1)) * mul_inv_cancel₀ h2
 
 /-- Weak-isospin eigenvalue `T_3` on each of the 7 Standard Model channels. -/
 def t3Channel {K : Type*} [Field K] : SMChannel → K
@@ -257,30 +259,47 @@ theorem qem_values_and_anomaly_neutrality {K : Type*} [Field K]
     exact mul_ne_zero h2 h3
   have hT3sq : (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 := by
     simp only [sum_genWeyl, t3Gen, GenWeyl.channel, t3Channel]
-    field_simp [h2]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (2*(2*2⁻¹ + 1)) * (mul_inv_cancel₀ h2)
   have hQsq : (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 := by
     simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    simp only [div_eq_mul_inv, one_mul]
+    · linear_combination ((2*2⁻¹ + 1)*(3240*2⁻¹^2*3⁻¹^2*6⁻¹^2 - 10*2⁻¹^2 - 15*3⁻¹^2
+        + 16*3⁻¹ - 6*6⁻¹^2 - 1)) * (mul_inv_cancel₀ h2) + (-4*2⁻¹^2*(30*2⁻¹^2*3⁻¹
+        + 10*2⁻¹^2 - 1620*3⁻¹^3*6⁻¹^2 + 45*3⁻¹^3 + 1188*3⁻¹^2*6⁻¹^2 - 33*3⁻¹^2
+        + 18*3⁻¹*6⁻¹^2 - 13*3⁻¹ + 6*6⁻¹^2 + 1)) * (mul_inv_cancel₀ h3) + (-36*2⁻¹^2*3⁻¹^2*(6*6⁻¹
+        + 1)*(10*2⁻¹^2 + 15*3⁻¹^2 - 16*3⁻¹ + 1)) * (mul_inv_cancel₀ h6)
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, hT3sq, hQsq, ?_⟩
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
-  · simp only [qemChannel, t3Channel, hyperchargeChannel]; field_simp [h2, h3, h6]; norm_num
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination -(mul_inv_cancel₀ h2)
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination (3 * (6:K)⁻¹) * mul_inv_cancel₀ h2 + (-4 * (6:K)⁻¹) * mul_inv_cancel₀ h3 + (2 * (3:K)⁻¹ - (2:K)⁻¹) * mul_inv_cancel₀ h6
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; linear_combination (-3 * (6:K)⁻¹) * mul_inv_cancel₀ h2 + (2 * (6:K)⁻¹) * mul_inv_cancel₀ h3 + ((2:K)⁻¹ - (3:K)⁻¹) * mul_inv_cancel₀ h6
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
+  · simp only [qemChannel, t3Channel, hyperchargeChannel, div_eq_mul_inv, one_mul]; ring
   · simp only [sum_genWeyl, qemGen, GenWeyl.channel, qemChannel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    simp only [div_eq_mul_inv, one_mul]
+    · linear_combination (-36*2⁻¹*3⁻¹*6⁻¹ + 2*2⁻¹ - 3*3⁻¹ - 6*6⁻¹ + 1) * (mul_inv_cancel₀ h2)
+        + (2*2⁻¹*(2*2⁻¹ + 18*3⁻¹*6⁻¹ - 3*3⁻¹ - 6*6⁻¹ + 1)) * (mul_inv_cancel₀ h3)
+        + (6*2⁻¹*3⁻¹*(2*2⁻¹ - 3*3⁻¹ + 1)) * (mul_inv_cancel₀ h6)
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
   · simp only [sum_genWeyl, t3Gen, hyperchargeGen, GenWeyl.channel, t3Channel, hyperchargeChannel]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-2*2⁻¹^2*(24*2⁻¹^3*6⁻¹ - 4*2⁻¹^3 + 12*2⁻¹^2*6⁻¹ - 2*2⁻¹^2
+        + 6*2⁻¹*6⁻¹ - 2⁻¹ + 3*6⁻¹)) * (mul_inv_cancel₀ h2) + (16*2⁻¹^6) * (mul_inv_cancel₀ h6)
   · simp only [sum_genWeyl, hyperchargeGen, GenWeyl.channel, hyperchargeChannel,
       SMChannel.chiralitySign]
-    field_simp [h2, h3, h6]; norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-(4*2⁻¹^2 + 2*2⁻¹ + 1)*(11664*2⁻¹^3*3⁻¹^3*6⁻¹^3 - 2*2⁻¹^3 - 21*3⁻¹^3
+        + 6*6⁻¹^3 + 1)) * (mul_inv_cancel₀ h2) + (8*2⁻¹^3*(9*3⁻¹^2 + 3*3⁻¹
+        + 1)*(2*2⁻¹^3 - 4536*3⁻¹^3*6⁻¹^3 + 21*3⁻¹^3 - 6*6⁻¹^3 - 1)) * (mul_inv_cancel₀ h3)
+        + (216*2⁻¹^3*3⁻¹^3*(2*2⁻¹^3 + 21*3⁻¹^3 - 1)*(36*6⁻¹^2 + 6*6⁻¹ + 1)) * (mul_inv_cancel₀ h6)
   · rw [hT3sq, hQsq]
-    field_simp [h3, h8, h16]
-    norm_num
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-3*(16*8⁻¹*16⁻¹ - 8⁻¹ + 2*16⁻¹)) * (mul_inv_cancel₀ h8)
+        + (24*8⁻¹^2) * (mul_inv_cancel₀ h16)
 
 /-- Tensor embedding `Q_EW ⊗ I_3` of an electroweak operator `Q_EW ∈ M_m(R)` into `M_{m × 3}(R)`. -/
 def ewTensorId {R m : Type*} [CommRing R] [DecidableEq m]
@@ -552,31 +571,54 @@ theorem reeb_hodge_anisotropy_and_continuum_wave_error {K : Type*} [Field K]
       2 * (cx 4 + cy 4 + q ^ 2 * cz 4) * a ^ 2 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold reebStar1Parallel
-    field_simp [ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (ε0*a*q) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Transverse
-    field_simp [ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (ε0*a*q⁻¹) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Parallel reebStar1Transverse
-    field_simp [hε, ha, hq]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q^2) * (mul_inv_cancel₀ hε) + (ε0*q^2*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
+        + 1)) * (mul_inv_cancel₀ ha)
   · unfold reebStar1Parallel reebStar1Transverse
-    field_simp [hε, ha]
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (1) * (mul_inv_cancel₀ hε) + (ε0*ε0⁻¹*(a^2*a⁻¹^2 + a*a⁻¹
+        + 1)) * (mul_inv_cancel₀ ha)
   · unfold reebStar2Parallel reebStar1Transverse
     have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
-      field_simp [ha] at hGyrator ⊢
-      linear_combination hGyrator
-    field_simp [hε, hμ, hγ, ha, hq]
-    linear_combination -hμε
+      rw [hGyrator]
+      exact div_mul_cancel₀ _ (pow_ne_zero 2 ha)
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (a^2*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
+        + (ε0*a^2*ε0⁻¹*a⁻¹^2*(γ^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2*q⁻¹ - q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
+        + 1)*(a^2*q*γ⁻¹^2*a⁻¹^2*q⁻¹ + q*ε0⁻¹*μ0⁻¹*a⁻¹^2*q⁻¹ - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
+        + (-ε0*μ0*γ^2*a^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹
+        + 1)*(a^2*q*a⁻¹^2*q⁻¹ - a^2*a⁻¹^2 - 1)) * (mul_inv_cancel₀ ha)
+        + (ε0*μ0*γ^2*a^6*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^6) * (mul_inv_cancel₀ hq)
+        + (-a^2*q*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4*q⁻¹) * hμε
   · unfold reebStar2Transverse reebStar1Transverse
     have hμε : μ0 * ε0 * a ^ 2 = γ ^ 2 := by
-      field_simp [ha] at hGyrator ⊢
-      linear_combination hGyrator
-    field_simp [hε, hμ, hγ, ha, hq]
-    linear_combination -hμε
+      rw [hGyrator]
+      exact div_mul_cancel₀ _ (pow_ne_zero 2 ha)
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (a^2*q^2*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hε)
+        + (ε0*a^2*q^2*ε0⁻¹*a⁻¹^2*(γ^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^2 - ε0⁻¹*μ0⁻¹*a⁻¹^2
+        + γ⁻¹^2)) * (mul_inv_cancel₀ hμ) + (-ε0*μ0*a^2*q^2*ε0⁻¹*μ0⁻¹*a⁻¹^2*(γ*γ⁻¹
+        + 1)*(a^2*γ⁻¹^2*a⁻¹^2 + ε0⁻¹*μ0⁻¹*a⁻¹^2 - γ⁻¹^2)) * (mul_inv_cancel₀ hγ)
+        + (ε0*μ0*γ^2*a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^4*a⁻¹^2*(a*a⁻¹ + 1)) * (mul_inv_cancel₀ ha)
+        + (-a^2*q^2*ε0⁻¹*μ0⁻¹*γ⁻¹^2*a⁻¹^4) * hμε
   · unfold reebDiscreteLap3D reebContinuumLap3D poly4Sep3D
     have hx := second_diff_eq_a_sq_second_deriv_add_O_a4 (cx 0) (cx 1) (cx 2) (cx 3) (cx 4) x a
     have hy := second_diff_eq_a_sq_second_deriv_add_O_a4 (cy 0) (cy 1) (cy 2) (cy 3) (cy 4) y a
     have hz := second_diff_eq_a_sq_second_deriv_add_O_a4 (cz 0) (cz 1) (cz 2) (cz 3) (cz 4) z a
-    field_simp [ha]
-    linear_combination hx + hy + q ^ 2 * hz
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((a*a⁻¹ + 1)*((poly4SecondDeriv (cx 2) (cx 3) (cx 4) x) + 2*(cx 4)*a^2
+        + (poly4SecondDeriv (cy 2) (cy 3) (cy 4) y) + 2*(cy 4)*a^2
+        + (poly4SecondDeriv (cz 2) (cz 3) (cz 4) z)*q^2
+        + 2*(cz 4)*a^2*q^2)) * (mul_inv_cancel₀ ha) + (a⁻¹^2) * hx + (a⁻¹^2) * hy + (q^2*a⁻¹^2) * hz
 
 end DiscreteMaxwellAndReebLimit
 

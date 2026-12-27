@@ -118,7 +118,7 @@ theorem nsi_q_kernel_hard_singularity
           mul_lt_mul'' hr_cap hrplus_lt (le_of_lt hr_pos) (le_of_lt hrplus_pos)
       _ = |a| / (M + 1) := by
           have hbne : (3 : K) * |b| ≠ 0 := ne_of_gt (by positivity)
-          field_simp
+          rw [mul_comm (3 * |b|) (M + 1), ← div_div, div_mul_cancel₀ _ hbne]
   have hker : |qDeformedKernel q r| = |a| / |r ^ 2 - b ^ 2| := by
     show |a * Ring.inverse (r ^ 2 - b ^ 2)| = |a| / |r ^ 2 - b ^ 2|
     rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]

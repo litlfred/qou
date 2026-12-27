@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # MathlibExt.KhesinHelicityInvariance — helicity is invariant under volume-preserving diffeomorphisms
 
--- Ref: [helicity03mmj] Khesin, *Geometry of higher helicities*, Moscow Math. J. 3 (2003),
+-- Ref: [khesin2003] Khesin, *Geometry of higher helicities*, Moscow Math. J. 3 (2003),
 -- §2, Definition 2.1 and Theorem 2.2, p. 991 (attributed there to Arnold 1974).
 
 **Source statement.** `M` is a 3-manifold (possibly with boundary) with volume form `μ`; `ξ` is a

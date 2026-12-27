@@ -11,11 +11,9 @@ Partitions with $\ell(\lambda) > 2$ map to zero. They correspond to higher-rank 
 
 **Scope of the two-row stratum: it is the whole support, in the trace and in the binding sum alike.** At the Markov parameter $z = q^3/(q^2+1)$ the restriction is not a dominance but an identity. The Wenzl weight satisfies $y_\lambda = 0$ exactly when $\ell(\lambda) \geq 3$, because the Schur–Weyl fibre is the two-dimensional fundamental of $\mathrm{SU}_q(2)$; so every $\ell(\lambda) > 2$ term of $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi^\lambda$ vanishes, and so does every $\ell(\lambda) > 2$ term of the binding sum $\sum_\lambda y_\lambda \chi^\lambda \Delta_\lambda$ — the factor $\Delta_\lambda = (-1)^{n(\lambda)} f^\lambda$ multiplies a weight that is already zero. The binding sum therefore **does** inherit the restriction, at every $A$, exactly.
 
-**Two-row concentration.** While $\Delta_\lambda$ in isolation grows largest on balanced many-row diagrams, at $z = q^3/(q^2+1)$ all weights with $\ell(\lambda) > 2$ vanish identically ($y_\lambda = 0$), so only the two-row stratum $\Lambda^2(n)$ contributes to the ordinary Markov trace.
-
 **Indexing the stratum**
 
-Then $|\Lambda^2(n)| = \lfloor n/2 \rfloor + 1$. For the $^4\mathrm{He}$ strand count ($n = 12$), there are **7** partitions:
+The stratum has $|\Lambda^2(n)| = \lfloor n/2 \rfloor + 1$ elements. For the $^4\mathrm{He}$ strand count ($n = 12$), there are **7** partitions:
 $$
 \Lambda^2(12) = \{(12), (11,1), (10,2), (9,3), (8,4), (7,5), (6,6)\}.
 $$
@@ -27,7 +25,7 @@ Distinguished partitions include:
 
 The non-self-conjugate partitions $(n-k, k)$ with $k < n/2$ form mirror pairs under the bar involution $q \mapsto q^{-1}$. The conjugate partition $(n-k, k)'$ exits $\Lambda^2(n)$, so each $(n-k, k)$ pairs with itself under the involution.
 
-**Empirical use**
+**The ${}^4\mathrm{He}$ decomposition**
 
 The per-partition decomposition is $c_\lambda := y_\lambda(q_0) \cdot \chi^\lambda_q(\beta_{^4\mathrm{He}})$ across all 77 partitions of 12. The two-row stratum $\Lambda^2(12)$ carries the total trace $\mathrm{tr}_M(\beta_{^4\mathrm{He}})$ **exactly** — $100\,\%$, not as a measurement but as an identity, since $y_\lambda = 0$ for the $70$ partitions of $12$ with $\ell(\lambda) > 2$.
 

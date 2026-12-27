@@ -4,7 +4,7 @@ export default remark({
   label: "rem:three-euler-characteristics",
   title: "The three Euler characteristics, and the trace that is not one",
   interprets: "lem:brings-euler-characteristic",
-  uses: ["conj:fibre-rank-naturality", "conj:fibre-polynomial-growth", "lem:brings-euler-characteristic", "rem:hkr-theorem", "conj:wigner-axiom", "def:hochschild-homology", "def:chern-character"],
+  uses: ["thm:channel-ranks", "conj:fibre-polynomial-growth", "lem:brings-euler-characteristic", "rem:hkr-theorem", "conj:wigner-axiom", "def:hochschild-homology", "def:chern-character"],
   foreshadows: [
     "def:archimedean-condition",
     "rem:chern-character-and-riemann-roch",
@@ -13,6 +13,7 @@ export default remark({
   cites: ["hartshorne-1977", "loday-1998"],
   tags: ["euler-characteristic", "hochschild-homology", "quantum-dimension", "notation", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Rank two is proved for a free fibre of finite rank (thm:channel-ranks), so nothing here rests on conj:fibre-rank-naturality, which is retired. Supersedes the 2026-12-06 and 2026-12-07 notes." },
     { kind: "status", date: "2026-12-07", body: "**Derived given named choice N46** (`conj:fibre-polynomial-growth`, owner card 2026-12-07). Polynomial growth of the fibre ranks gives `n = 2`; at `n = 2`, with the rank-one antisymmetric channel of the volume axiom, the rank-naturality condition holds (Lean `QOU.BraidsAndKnots.FibreRankGrowth.rankNaturality_of_polyBounded`), so the argument here, stated under rank-naturality, applies. Supersedes the 2026-12-06 Conditional note." },
     { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** The rank-two state bundle in the Riemann-Roch rank factor takes `rk V = 2` from the volume axiom, which is conditional on rank-naturality. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): | $w(A)$ | obstruction class of the Wigner axiom | the substrate | pairs to $\\chi_{\\mathrm{eu}}(M_0) = -6$ under the axiom |" },

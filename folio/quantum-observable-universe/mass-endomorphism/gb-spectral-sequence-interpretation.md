@@ -16,7 +16,7 @@ A rigorous derivation requires four steps:
 - Compute the spectral sequence pages $E_r$ explicitly for $n = 3$ and verify the decomposition.
 - Match each page to the corresponding mass term via $\Phi_q$ poles, Frobenius invariants, and chirality components.
 
-This represents a research-level project in cohomological algebra and deformation theory. One flags the target; the work remains open.
+This represents a research-level project in cohomological algebra and deformation theory. The work remains open.
 
 **Structural value**
 

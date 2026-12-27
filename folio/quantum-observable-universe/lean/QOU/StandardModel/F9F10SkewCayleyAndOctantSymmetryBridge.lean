@@ -87,12 +87,6 @@ private lemma inv_pos_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 0 <
     exact False.elim (not_lt_of_ge h1 zero_lt_one)
   · exact hpos
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : Nat, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by
@@ -293,11 +287,11 @@ theorem f10_binary_pair_strictly_broken_for_all_v_gt_one {R : Type*}
   have hv6_pos : 0 < v ^ 6 := pow_pos_of_pos hv_pos 6
   have hv12_pos : 0 < v ^ 12 := pow_pos_of_pos hv_pos 12
   have hdiff_pos : 0 < v * (2 * q2 * q3 - h) - 2 * (q2 * q3 + h) := by
-    apply pos_of_mul_pos_left hv6_pos
+    refine pos_of_mul_pos_right ?_ hv6_pos.le
     rw [hids.1]
     exact mul_pos ht2 hq11_pos
   have hsq_pos : 0 < v ^ 2 * (2 * q2 * q3 - h) ^ 2 - 4 * (q2 * q3 + h) ^ 2 := by
-    apply pos_of_mul_pos_left hv12_pos
+    refine pos_of_mul_pos_right ?_ hv12_pos.le
     rw [hids.2.2.2]
     exact mul_pos (mul_pos ht2 hq11_pos) hpsum_pos
   exact ⟨⟨hq11_pos, hpsum_pos⟩, sub_pos.mp hdiff_pos, sub_pos.mp hsq_pos⟩
@@ -582,7 +576,7 @@ theorem f9_sixteen_subset_ribbon_dressing_classification {R : Type*}
       _ = 64 * v ^ 5 - 128 * v ^ 4 + (64 * v + 128) * 1 := by rw [hv2]
       _ = 64 * v * (v ^ 2 - v - 1) ^ 2 + 16 * v * (2 * v - 3) ^ 2 + (8 * v - 9) ^ 2 + 47 := by ring
   have hd1_pos : 0 < v * q2 - 2 * h := by
-    apply pos_of_mul_pos_left (mul_pos (show (0 : R) < 64 by norm_num) hv2_pos)
+    refine pos_of_mul_pos_right ?_ (le_of_lt (mul_pos (show (0 : R) < 64 by norm_num) hv2_pos))
     rw [hd1_id]
     have t1 : 0 ≤ 64 * v * (v ^ 2 - v - 1) ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     have t2 : 0 ≤ 16 * v * (2 * v - 3) ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
@@ -596,7 +590,7 @@ theorem f9_sixteen_subset_ribbon_dressing_classification {R : Type*}
       _ = v ^ 6 - 2 * v ^ 4 + (v ^ 2 + 2) * 1 := by rw [hv2]
       _ = v ^ 2 * (v ^ 2 - 1) ^ 2 + 2 := by ring
   have hd2_pos : 0 < v ^ 2 * q2 - 2 * h := by
-    apply pos_of_mul_pos_left hv2_pos
+    refine pos_of_mul_pos_right ?_ hv2_pos.le
     rw [hd2_id]
     have t1 : 0 ≤ v ^ 2 * (v ^ 2 - 1) ^ 2 := mul_nonneg (le_of_lt hv2_pos) (sq_nonneg _)
     linarith
@@ -774,7 +768,7 @@ theorem f9_leading_bilinear_jarlskog_lock {R : Type*}
     have hmul : v * (1 - vi) = v - 1 := by
       calc v * (1 - vi) = v - v * vi := by ring
         _ = v - 1 := by rw [hv]
-    have hsub : 0 < 1 - vi := pos_of_mul_pos_left hvpos (by rw [hmul]; linarith)
+    have hsub : 0 < 1 - vi := pos_of_mul_pos_right (by rw [hmul]; linarith) hvpos.le
     linarith
   have hhpos : 0 < h := by
     dsimp only [h]
@@ -809,7 +803,7 @@ theorem f9_leading_bilinear_jarlskog_lock {R : Type*}
   have hden_pos : 0 < q2 ^ 6 * q3 ^ 3 :=
     mul_pos (pow_pos_of_pos hq2pos 6) (pow_pos_of_pos hq3pos 3)
   have hpos : 0 < 8 * (ad * cd + au * cu) * (au * cd + ad * cu) :=
-    pos_of_mul_pos_left hden_pos (by rw [hclr]; exact hrhs_pos)
+    pos_of_mul_pos_right (by rw [hclr]; exact hrhs_pos) hden_pos.le
   exact ⟨by ring, hclr, hpos⟩
 
 end Pillar5F9JarlskogAndUnitarityTriangle

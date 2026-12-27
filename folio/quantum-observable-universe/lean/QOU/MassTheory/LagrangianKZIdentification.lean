@@ -590,7 +590,8 @@ theorem eval_aeval_line {K : Type*} [CommRing K] {σ : Type*} (x : σ → K) (c 
       MvPolynomial.eval_X, Pi.smul_apply, smul_eq_mul]; ring
 
 open Polynomial in
-theorem eval_const_of_dilation_invariant {K : Type*} [Field K] [Infinite K] {σ : Type*}
+theorem eval_const_of_dilation_invariant {K : Type*} [CommRing K] [IsDomain K] [Infinite K]
+    {σ : Type*}
     (R : MvPolynomial σ K) (h : ∀ c : K, c ≠ 0 → ∀ x : σ → K,
       MvPolynomial.eval (c • x) R = MvPolynomial.eval x R) (x : σ → K) :
     MvPolynomial.eval x R = MvPolynomial.eval 0 R := by

@@ -96,5 +96,7 @@
   60
  ],
  "pass": "True",
- "conclusion": "the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; there are 75 canonical divisors of profile {3,3}"
+ "conclusion": "the {1,2,3} canonical divisors of Bring are exactly the 24 C5-eigendifferentials; there are 75 canonical divisors of profile {3,3}",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve; reads no q0. Stamped by hand: the producer needs the msolve binary, absent here"
 }

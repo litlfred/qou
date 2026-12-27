@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.QJucysMurphyEigen
+import HeckeTemperleyLieb.BraidMonoidTwist
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
@@ -13,9 +14,8 @@ The torus braid `β_{p,k} = (σ₁⋯σ_{p−1})^k` is the `k`-th power of the a
 `γ^p = Δ²` is the full twist.  This file proves the bound the proposition rests on, with no
 hypothesis on the representation beyond the seminormal construction already in the corpus:
 
-* `jmProd_eq_delta_pow` (braid relations only): `L₀L₁⋯L_{p−1} = γ^p`.  Ported from
-  `HeckeFullTwistProduct` to a bare `BraidFamily`, so that it applies to `H_p(q)` itself, whose
-  generators are extended by `0` past the last one (`heckeBraidFamily`).
+* `BraidMonoidTwist.ascPow_eq_murphyProd` (braid relations only): `L₀L₁⋯L_{p−1} = γ^p`, applied to
+  the generators of `H_p(q)`, extended by `0` past the last one (`zσ`).
 * `seminormalRep_gamma_pow`: on the seminormal module `V_λ` the full twist is the scalar
   `q^{2c(λ)}`, `c(λ) = Σ_{cells} content`.  Each `L_k` is diagonal with entry `q^{2·content}`
   (Ram 1997, Thm 3.22, proved as `seminormalRep_qJM`) and the product sweeps every cell once.
@@ -134,287 +134,43 @@ theorem valuation_trace_pow_le
     _ = v c := one_mul _
 
 
-/-- A family of elements satisfying the braid and far-commutation relations for **every** index.
-No Hecke relation, no inverses: the twist identity below uses only these two. -/
-structure BraidFamily (A : Type*) [Ring A] where
-  σ : ℕ → A
-  braid : ∀ i, σ i * σ (i + 1) * σ i = σ (i + 1) * σ i * σ (i + 1)
-  far : ∀ i j, i + 1 < j → σ i * σ j = σ j * σ i
-
-variable {A : Type*} [Ring A]
-
-/-- The unnormalised Murphy recursion `L₀ = 1`, `L_{i+1} = σᵢ Lᵢ σᵢ`. -/
-def jmRawF (H : BraidFamily A) : ℕ → A
-  | 0 => 1
-  | (i + 1) => H.σ i * jmRawF H i * H.σ i
-
-@[simp] theorem jmRawF_zero (H : BraidFamily A) : jmRawF H 0 = 1 := rfl
-
-theorem jmRawF_succ (H : BraidFamily A) (i : ℕ) :
-    jmRawF H (i + 1) = H.σ i * jmRawF H i * H.σ i := rfl
-
-/-- **Ascending run** `delta k = σ₀ σ₁ ⋯ σ_{k−1}`.  The full twist of `B_{n+1}` is
-`(delta n)^{n+1}`. -/
-def delta (H : BraidFamily A) : ℕ → A
-  | 0 => 1
-  | (k + 1) => delta H k * H.σ k
-
-/-- **Descending run** `run b k = σ_{b+k−1} σ_{b+k−2} ⋯ σ_b`, peeled from the top so that the
-bottom index `b` stays fixed under the recursion. -/
-def run (H : BraidFamily A) (b : ℕ) : ℕ → A
-  | 0 => 1
-  | (k + 1) => H.σ (b + k) * run H b k
-
-@[simp] theorem delta_zero (H : BraidFamily A) : delta H 0 = 1 := rfl
-
-theorem delta_succ (H : BraidFamily A) (k : ℕ) :
-    delta H (k + 1) = delta H k * H.σ k := rfl
-
-@[simp] theorem run_zero (H : BraidFamily A) (b : ℕ) : run H b 0 = 1 := rfl
-
-theorem run_succ (H : BraidFamily A) (b k : ℕ) :
-    run H b (k + 1) = H.σ (b + k) * run H b k := rfl
-
-/-- The same run peeled from the **bottom** instead: `run b (k+1) = run (b+1) k · σ_b`. -/
-theorem run_peel_bot (H : BraidFamily A) (b : ℕ) :
-    ∀ k : ℕ, run H b (k + 1) = run H (b + 1) k * H.σ b := by
-  intro k
-  induction k generalizing b with
-  | zero => simp [run]
-  | succ i ih =>
-      rw [run_succ, ih, run_succ]
-      have e : b + 1 + i = b + (i + 1) := by omega
-      rw [e, mul_assoc]
-
-/-- `σ_j` commutes with a whole descending run whose letters all sit at distance `≥ 2` below `j`. -/
-theorem sigma_comm_run (H : BraidFamily A) (b j : ℕ) :
-    ∀ k : ℕ, b + k < j → H.σ j * run H b k = run H b k * H.σ j := by
-  intro k
-  induction k with
-  | zero => simp
-  | succ i ih =>
-      intro h
-      have hfar : H.σ (b + i) * H.σ j = H.σ j * H.σ (b + i) := H.far (b + i) j (by omega)
-      have hih := ih (by omega)
-      rw [run_succ]
-      calc H.σ j * (H.σ (b + i) * run H b i)
-          = (H.σ j * H.σ (b + i)) * run H b i := by noncomm_ring
-        _ = (H.σ (b + i) * H.σ j) * run H b i := by rw [hfar]
-        _ = H.σ (b + i) * (H.σ j * run H b i) := by noncomm_ring
-        _ = H.σ (b + i) * (run H b i * H.σ j) := by rw [hih]
-        _ = _ := by noncomm_ring
-
-/-- `σ_j` commutes with `delta m` whenever `m < j` — every letter of `delta m` has index `≤ m−1`. -/
-theorem sigma_comm_delta (H : BraidFamily A) (j : ℕ) :
-    ∀ m : ℕ, m < j → H.σ j * delta H m = delta H m * H.σ j := by
-  intro m
-  induction m with
-  | zero => simp
-  | succ i ih =>
-      intro h
-      have hfar : H.σ i * H.σ j = H.σ j * H.σ i := H.far i j (by omega)
-      have hih := ih (by omega)
-      rw [delta_succ]
-      calc H.σ j * (delta H i * H.σ i)
-          = (H.σ j * delta H i) * H.σ i := by noncomm_ring
-        _ = (delta H i * H.σ j) * H.σ i := by rw [hih]
-        _ = delta H i * (H.σ j * H.σ i) := by noncomm_ring
-        _ = delta H i * (H.σ i * H.σ j) := by rw [← hfar]
-        _ = _ := by noncomm_ring
-
-/-- **The push law's core braid step**, isolated.
-
-For any `r` commuting with `σ_{m+1}`, and any `b < m`:
-
-    σ_{m+1} · (σ_m r) · σ_b · σ_{m+1}  =  σ_m · (σ_{m+1} · (σ_m r)) · σ_b
-
-`σ_b` slides past `σ_{m+1}` (they are `≥ 2` apart because `b < m`), `σ_{m+1}` slides past `r` by
-hypothesis, and what is left is the braid relation on `σ_m, σ_{m+1}`. -/
-theorem core_braid_push (H : BraidFamily A) (b m : ℕ) (hbm : b < m) (r : A)
-    (hr : H.σ (m + 1) * r = r * H.σ (m + 1)) :
-    H.σ (m + 1) * (H.σ m * r) * H.σ b * H.σ (m + 1)
-      = H.σ m * (H.σ (m + 1) * (H.σ m * r)) * H.σ b := by
-  have hbf : H.σ b * H.σ (m + 1) = H.σ (m + 1) * H.σ b := H.far b (m + 1) (by omega)
-  have hbr : H.σ m * H.σ (m + 1) * H.σ m = H.σ (m + 1) * H.σ m * H.σ (m + 1) := H.braid m
-  calc H.σ (m + 1) * (H.σ m * r) * H.σ b * H.σ (m + 1)
-      = H.σ (m + 1) * H.σ m * r * (H.σ b * H.σ (m + 1)) := by noncomm_ring
-    _ = H.σ (m + 1) * H.σ m * r * (H.σ (m + 1) * H.σ b) := by rw [hbf]
-    _ = H.σ (m + 1) * H.σ m * (r * H.σ (m + 1)) * H.σ b := by noncomm_ring
-    _ = H.σ (m + 1) * H.σ m * (H.σ (m + 1) * r) * H.σ b := by rw [← hr]
-    _ = (H.σ (m + 1) * H.σ m * H.σ (m + 1)) * r * H.σ b := by noncomm_ring
-    _ = (H.σ m * H.σ (m + 1) * H.σ m) * r * H.σ b := by rw [← hbr]
-    _ = _ := by noncomm_ring
-
-/-- **The push law** — the only place a braid move happens in this file.
-
-    run (b+1) j · delta m · σ_m  =  delta m · run (b+1) j · σ_b        (m = b + j)
-
-A descending run can be carried through `delta`; the price is that the trailing generator drops from
-`σ_m` all the way to `σ_b`.  That drop is exactly what turns the ascending-run power into a JM
-element in `delta_pow_run`.
-
-The index `m` is carried as a variable with `m = b + j` as a hypothesis rather than written as
-`b + j` inline: the induction re-associates the sum at every step, and a syntactic `b + j` would
-force a rewrite before each use. -/
-theorem run_push (H : BraidFamily A) : ∀ (j b m : ℕ), m = b + j →
-    run H (b + 1) j * delta H m * H.σ m
-      = delta H m * run H (b + 1) j * H.σ b := by
-  intro j
-  induction j with
-  | zero => intro b m hm; subst hm; simp
-  | succ i ih =>
-      intro b m hm
-      obtain ⟨p, hp, hpb⟩ : ∃ p, m = p + 1 ∧ p = b + i := ⟨b + i, by omega, rfl⟩
-      subst hp
-      have hrun : run H (b + 1) (i + 1) = H.σ (p + 1) * run H (b + 1) i := by
-        rw [run_succ]; congr 2; omega
-      have hd : delta H (p + 1) = delta H p * H.σ p := delta_succ H p
-      have hdc : H.σ (p + 1) * delta H p = delta H p * H.σ (p + 1) :=
-        sigma_comm_delta H (p + 1) p (by omega)
-      have hih : run H (b + 1) i * delta H p * H.σ p
-          = delta H p * run H (b + 1) i * H.σ b := ih b p hpb
-      have hcore : H.σ (p + 1) * run H (b + 1) i * H.σ b * H.σ (p + 1)
-          = H.σ p * (H.σ (p + 1) * run H (b + 1) i) * H.σ b := by
-        cases i with
-        | zero =>
-            have hbp : b = p := by omega
-            subst hbp
-            have hb : H.σ b * H.σ (b + 1) * H.σ b
-                = H.σ (b + 1) * H.σ b * H.σ (b + 1) := H.braid b
-            simp only [run_zero, mul_one]
-            rw [← hb]
-        | succ l =>
-            have hp2 : run H (b + 1) (l + 1) = H.σ p * run H (b + 1) l := by
-              rw [run_succ]; congr 2; omega
-            have hr : H.σ (p + 1) * run H (b + 1) l = run H (b + 1) l * H.σ (p + 1) :=
-              sigma_comm_run H (b + 1) (p + 1) l (by omega)
-            rw [hp2]
-            exact core_braid_push H b p (by omega) (run H (b + 1) l) hr
-      rw [hrun, hd]
-      calc H.σ (p + 1) * run H (b + 1) i * (delta H p * H.σ p) * H.σ (p + 1)
-          = H.σ (p + 1) * (run H (b + 1) i * delta H p * H.σ p) * H.σ (p + 1) := by noncomm_ring
-        _ = H.σ (p + 1) * (delta H p * run H (b + 1) i * H.σ b) * H.σ (p + 1) := by rw [hih]
-        _ = (H.σ (p + 1) * delta H p) * (run H (b + 1) i * H.σ b * H.σ (p + 1)) := by noncomm_ring
-        _ = (delta H p * H.σ (p + 1)) * (run H (b + 1) i * H.σ b * H.σ (p + 1)) := by rw [hdc]
-        _ = delta H p
-              * (H.σ (p + 1) * run H (b + 1) i * H.σ b * H.σ (p + 1)) := by noncomm_ring
-        _ = delta H p
-              * (H.σ p * (H.σ (p + 1) * run H (b + 1) i) * H.σ b) := by rw [hcore]
-        _ = _ := by noncomm_ring
-
-/-! ## The power identity, and the twist -/
-
-/-- **The engine**: `(delta m · σ_m)^{k+1} = (delta m)^{k+1} · run b (k+1)` for `m = b + k`.
-
-The free bottom index `b` is load-bearing — the inductive step consumes the hypothesis at `b+1`, so
-a version stated only at `b = 0` does not close. -/
-theorem delta_pow_run (H : BraidFamily A) : ∀ (k b m : ℕ), m = b + k →
-    (delta H m * H.σ m) ^ (k + 1) = (delta H m) ^ (k + 1) * run H b (k + 1) := by
-  intro k
-  induction k with
-  | zero => intro b m hm; subst hm; simp [run_succ]
-  | succ l ih =>
-      intro b m hm
-      have hih := ih (b + 1) m (by omega)
-      have hpush := run_push H (l + 1) b m hm
-      have hpeel : run H b (l + 1 + 1) = run H (b + 1) (l + 1) * H.σ b := run_peel_bot H b (l + 1)
-      calc (delta H m * H.σ m) ^ (l + 1 + 1)
-          = (delta H m * H.σ m) ^ (l + 1) * (delta H m * H.σ m) := by rw [pow_succ]
-        _ = delta H m ^ (l + 1) * run H (b + 1) (l + 1) * (delta H m * H.σ m) := by rw [hih]
-        _ = delta H m ^ (l + 1) * (run H (b + 1) (l + 1) * delta H m * H.σ m) := by noncomm_ring
-        _ = delta H m ^ (l + 1) * (delta H m * run H (b + 1) (l + 1) * H.σ b) := by rw [hpush]
-        _ = (delta H m ^ (l + 1) * delta H m) * (run H (b + 1) (l + 1) * H.σ b) := by noncomm_ring
-        _ = delta H m ^ (l + 1 + 1) * run H b (l + 1 + 1) := by rw [← pow_succ, ← hpeel]
-
-/-- **The twist step**: `(delta (n+1))^{n+1} = (delta n)^{n+1} · run 0 (n+1)`. -/
-theorem delta_twist_step (H : BraidFamily A) (n : ℕ) :
-    delta H (n + 1) ^ (n + 1) = delta H n ^ (n + 1) * run H 0 (n + 1) := by
-  have h := delta_pow_run H n 0 n (by omega)
-  rw [← delta_succ] at h
-  exact h
-
-/-- **The JM element as a word**: `Lₖ = run 0 k · delta k`, i.e. `σ_{k−1}⋯σ₀ · σ₀⋯σ_{k−1}`.  This is
-just its own recursion read as a word. -/
-theorem jmRawF_eq_run_mul_delta (H : BraidFamily A) (k : ℕ) :
-    jmRawF H k = run H 0 k * delta H k := by
-  induction k with
-  | zero => simp
-  | succ i ih =>
-      rw [jmRawF_succ, ih, run_succ, delta_succ]
-      simp only [Nat.zero_add]
-      noncomm_ring
-
-/-- The ordered product `L₀ L₁ ⋯ L_{n−1}`.  A `Finset.prod` is unavailable here — `A` is not
-commutative — so the product is defined by its own recursion. -/
-def jmProd (H : BraidFamily A) : ℕ → A
-  | 0 => 1
-  | (n + 1) => jmProd H n * jmRawF H n
-
-theorem jmProd_succ (H : BraidFamily A) (n : ℕ) :
-    jmProd H (n + 1) = jmProd H n * jmRawF H n := rfl
-
-/-- **`∏Lᵢ = Δ²`, for every `n`.**  `L₀L₁⋯Lₙ = (delta n)^{n+1}`, the full twist of `B_{n+1}`.
-
-Proved from the braid relations alone — the Hecke relation is not used anywhere in this file, and
-neither is `jmRaw_comm` (which makes the product order-independent, a different statement). -/
-theorem jmProd_eq_delta_pow (H : BraidFamily A) (n : ℕ) :
-    jmProd H (n + 1) = delta H n ^ (n + 1) := by
-  induction n with
-  | zero => simp [jmProd]
-  | succ m ih =>
-      rw [jmProd_succ, ih, jmRawF_eq_run_mul_delta]
-      calc delta H m ^ (m + 1) * (run H 0 (m + 1) * delta H (m + 1))
-          = (delta H m ^ (m + 1) * run H 0 (m + 1)) * delta H (m + 1) := by noncomm_ring
-        _ = delta H (m + 1) ^ (m + 1) * delta H (m + 1) := by rw [← delta_twist_step]
-        _ = delta H (m + 1) ^ (m + 1 + 1) := (pow_succ _ _).symm
-
-
-/-! ## The universal Hecke algebra as a braid family -/
+/-! ## The full twist in the universal Hecke algebra -/
 
 section Hecke
 
-open QOU.SchurWeyl QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
+open QOU.SchurWeyl QOU.SchurWeyl.BraidMonoidTwist QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
 
 variable (q : K) (m : ℕ)
 
-/-- The generators of `H_{m+1}(q)`, extended by `0` past the last one.  The extension keeps the
-braid and far-commutation relations for every index (a product with a `0` factor is `0`). -/
+/-- The generators of `H_{m+1}(q)`, extended by `0` past the last one. -/
 noncomputable def zσ (i : ℕ) : Hecke K q q⁻¹ m :=
   if h : i < m then Hecke.σ K q q⁻¹ m ⟨i, h⟩ else 0
 
-/-- `H_{m+1}(q)` with its zero-extended generators is a braid family. -/
-noncomputable def heckeBraidFamily : BraidFamily (Hecke K q q⁻¹ m) where
-  σ := zσ q m
-  braid i := by
-    unfold zσ
-    by_cases h : i + 1 < m
-    · rw [dif_pos (by omega : i < m), dif_pos h]
-      exact Hecke.σ_braid K q q⁻¹ m ⟨i, by omega⟩ h
-    · rw [dif_neg h]; simp
-  far i j hij := by
-    unfold zσ
-    by_cases h : j < m
-    · rw [dif_pos (by omega : i < m), dif_pos h]
-      exact (Hecke.σ_commute K q q⁻¹ m ⟨j, h⟩ ⟨i, by omega⟩ (by simp; omega)).symm
-    · rw [dif_neg h]; simp
+theorem zσ_braid (i : ℕ) (h : i + 1 < m) :
+    zσ q m i * zσ q m (i + 1) * zσ q m i = zσ q m (i + 1) * zσ q m i * zσ q m (i + 1) := by
+  rw [zσ, zσ, dif_pos (by omega : i < m), dif_pos h]
+  exact Hecke.σ_braid K q q⁻¹ m ⟨i, by omega⟩ h
 
-/-- On `H_{m+1}(q)` the braid-family Murphy recursion is the Murphy element `L_k`. -/
-theorem jmRawF_heckeBraidFamily : ∀ k, k ≤ m →
-    jmRawF (heckeBraidFamily q m) k = qJM K q q⁻¹ m k
+theorem zσ_far (i j : ℕ) (hij : j + 2 ≤ i) (h : i < m) :
+    zσ q m i * zσ q m j = zσ q m j * zσ q m i := by
+  rw [zσ, zσ, dif_pos h, dif_pos (by omega : j < m)]
+  exact Hecke.σ_commute K q q⁻¹ m ⟨i, h⟩ ⟨j, by omega⟩ hij
+
+/-- The Murphy recursion on the generators of `H_{m+1}(q)` gives the Murphy element `L_k`. -/
+theorem murphy_zσ : ∀ k, k ≤ m → murphy (zσ q m) k = qJM K q q⁻¹ m k
   | 0, _ => rfl
   | (k + 1), hk => by
-      rw [jmRawF_succ, jmRawF_heckeBraidFamily k (by omega), qJM_succ K q q⁻¹ m (by omega)]
-      show zσ q m k * _ * zσ q m k = _
-      rw [zσ, dif_pos (by omega : k < m)]
+      rw [murphy_succ, murphy_zσ k (by omega), qJM_succ K q q⁻¹ m (by omega), zσ,
+        dif_pos (by omega : k < m)]
 
-/-- The ascending run `γ = σ₀σ₁⋯σ_{m−1}` of `H_{m+1}(q)`; `γ^k` is the torus braid
+/-- The ascending word `γ = σ₀σ₁⋯σ_{m−1}` of `H_{m+1}(q)`; `γ^k` is the torus braid
 `β_{m+1,k}`. -/
-noncomputable def gamma : Hecke K q q⁻¹ m := delta (heckeBraidFamily q m) m
+noncomputable def gamma : Hecke K q q⁻¹ m := asc (zσ q m) m
 
 variable {μ : YoungDiagram}
 
 /-- **The full twist on a seminormal module is the scalar `q^{2c(λ)}`.**  `γ^{m+1} = L₀L₁⋯L_m`
-(`jmProd_eq_delta_pow`, braid relations only); each `L_k` is diagonal with entry `q^{2·content}`
+(`ascPow_eq_murphyProd`, braid relations only); each `L_k` is diagonal with entry `q^{2·content}`
 at the cell holding `k+1` (`seminormalRep_qJM`); and the product over `k` sweeps every cell once
 (`sum_cellOf_range`), so the diagonal is the constant `q^{2 Σ_{c∈λ} content c}`. -/
 theorem seminormalRep_gamma_pow (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
@@ -423,20 +179,21 @@ theorem seminormalRep_gamma_pow (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootO
       = (q ^ (∑ c ∈ μ.cells, 2 * cellContent c)) •
           (1 : Matrix (QOU.Mathlib.StandardYoungTableau μ) (QOU.Mathlib.StandardYoungTableau μ) K) := by
   have hprod : ∀ j, j ≤ m + 1 →
-      seminormalRep q hq0 hq2 m hN (jmProd (heckeBraidFamily q m) j)
+      seminormalRep q hq0 hq2 m hN (murphyProd (zσ q m) j)
         = Matrix.diagonal (fun T : QOU.Mathlib.StandardYoungTableau μ =>
             q ^ (∑ k ∈ Finset.range j, 2 * cellContent (cellOf T (k + 1)))) := by
     intro j
     induction j with
-    | zero => intro _; rw [show jmProd (heckeBraidFamily q m) 0 = 1 from rfl, map_one]; simp
+    | zero => intro _; rw [show murphyProd (zσ q m) 0 = 1 from rfl, map_one]; simp
     | succ j ih =>
         intro hj
-        rw [jmProd_succ, map_mul, ih (by omega), jmRawF_heckeBraidFamily q m j (by omega),
+        rw [murphyProd_succ, map_mul, ih (by omega), murphy_zσ q m j (by omega),
           seminormalRep_qJM q hq0 hq2 m hN j (by omega), jmDiagVal, Matrix.diagonal_mul_diagonal]
         congr 1
         funext T
         rw [Finset.sum_range_succ, zpow_add₀ hq0]
-  rw [show gamma q m = delta (heckeBraidFamily q m) m from rfl, ← map_pow, ← jmProd_eq_delta_pow, hprod (m + 1) le_rfl]
+  rw [gamma, ← map_pow, ascPow_eq_murphyProd (zσ_braid q m) (zσ_far q m) m le_rfl,
+    hprod (m + 1) le_rfl]
   ext T U
   by_cases h : T = U
   · subst h
@@ -484,7 +241,7 @@ end Hecke
 
 section Character
 
-open QOU.SchurWeyl QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
+open QOU.SchurWeyl QOU.SchurWeyl.BraidMonoidTwist QOU.SchurWeyl.TableauCells QOU.SchurWeyl.SeminormalRep
 
 
 /-- **The full-twist valuation bound.**  For the seminormal module `V_λ` of `H_{m+1}(q)` and the

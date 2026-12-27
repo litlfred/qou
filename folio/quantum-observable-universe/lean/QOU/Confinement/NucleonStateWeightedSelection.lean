@@ -50,6 +50,7 @@ No `sorry`, no axiom, no `native_decide`, no class.
 -/
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
@@ -59,13 +60,114 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Basic
 import QOU.Core.QStep
 
+set_option linter.unusedSimpArgs false
+set_option linter.unusedSectionVars false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+
 namespace QOU.QuarkState.NucleonStateWeighted
 
-open Matrix
+open Finset
+
+/-! ## Operators from kernels
+
+A coordinate kernel `M : m → n → R` gives the operator `kop M : (n → R) →ₗ[R] (m → R)`;
+`ent X i j` reads an entry back.  -/
+
+section Kernel
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type*} [CommRing R]
+variable {m n p m' n' : Type*} [Fintype n] [Fintype p] [Fintype n']
+
+/-- The operator with kernel `M`: `(kop M v) a = Σ_b M a b · v b`. -/
+def kop (M : m → n → R) : (n → R) →ₗ[R] (m → R) :=
+  LinearMap.pi fun a => ∑ b, M a b • LinearMap.proj b
+
+theorem kop_apply (M : m → n → R) (v : n → R) (a : m) : kop M v a = ∑ b, M a b * v b := by
+  simp [kop, LinearMap.sum_apply]
+
+variable [DecidableEq n] [DecidableEq p] [DecidableEq n']
+
+/-- The `(i, j)` entry of an operator on coordinate spaces: the `i`-th coordinate of `X eⱼ`. -/
+def ent (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) : R := X (Pi.single j 1) i
+
+theorem ent_kop (M : m → n → R) (i : m) (j : n) : ent (kop M) i j = M i j := by
+  simp [ent, kop_apply, Pi.single_apply]
+
+theorem single_eq_smul (k : n) (c : R) :
+    (Pi.single k c : n → R) = c • (Pi.single k (1 : R) : n → R) := by
+  ext i; simp [Pi.single_apply]
+
+/-- Every operator is the operator of its entries. -/
+theorem apply_eq_sum (X : (n → R) →ₗ[R] (m → R)) (v : n → R) (i : m) :
+    X v i = ∑ k, ent X i k * v k := by
+  conv_lhs => rw [← Finset.univ_sum_single v, map_sum]
+  rw [Finset.sum_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [single_eq_smul, LinearMap.map_smul, Pi.smul_apply, smul_eq_mul, mul_comm, ent]
+
+/-- Two operators with the same entries are equal. -/
+theorem ext_ent {X Y : (n → R) →ₗ[R] (m → R)} (h : ∀ i j, ent X i j = ent Y i j) : X = Y :=
+  LinearMap.ext fun v => funext fun i => by rw [apply_eq_sum, apply_eq_sum]; simp only [h]
+
+theorem ent_comp (X : (n → R) →ₗ[R] (m → R)) (Y : (p → R) →ₗ[R] (n → R)) (i : m) (j : p) :
+    ent (X ∘ₗ Y) i j = ∑ k, ent X i k * ent Y k j := by
+  rw [ent, LinearMap.comp_apply, apply_eq_sum]; rfl
+
+theorem ent_add (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X + Y) i j = ent X i j + ent Y i j := rfl
+
+theorem ent_sub (X Y : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (X - Y) i j = ent X i j - ent Y i j := rfl
+
+theorem ent_neg (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (-X) i j = -ent X i j := rfl
+
+theorem ent_smul (c : R) (X : (n → R) →ₗ[R] (m → R)) (i : m) (j : n) :
+    ent (c • X) i j = c * ent X i j := rfl
+
+theorem ent_zero (i : m) (j : n) : ent (0 : (n → R) →ₗ[R] (m → R)) i j = 0 := rfl
+
+theorem ent_one (i j : n) : ent (1 : Module.End R (n → R)) i j = if i = j then 1 else 0 := by
+  simp [ent, Pi.single_apply]
+
+theorem ent_mul (X Y : Module.End R (n → R)) (i j : n) :
+    ent (X * Y) i j = ∑ k, ent X i k * ent Y k j :=
+  ent_comp X Y i j
+
+/-- The trace is the sum of the diagonal entries. -/
+theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ i, ent X i i := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R n), LinearMap.toMatrix_eq_toMatrix']
+  change ∑ i, LinearMap.toMatrix' X i i = _
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
+    funext j; simp [Pi.single_apply]
+  rw [LinearMap.toMatrix'_apply, ent, hs]
+
+end Kernel
+
+/-- The trace of an operator on `K³`. -/
+noncomputable def trace {K : Type*} [CommRing K] (X : Module.End K (Fin 3 → K)) : K :=
+  LinearMap.trace K (Fin 3 → K) X
+
+theorem trace_fin_three {K : Type*} [CommRing K] (X : Module.End K (Fin 3 → K)) :
+    trace X = ent X 0 0 + ent X 1 1 + ent X 2 2 := by
+  rw [trace, trace_eq_sum, Fin.sum_univ_three]
+
+theorem trace_sub {K : Type*} [CommRing K] (X Y : Module.End K (Fin 3 → K)) :
+    trace (X - Y) = trace X - trace Y := map_sub _ X Y
+
+theorem trace_mul_cycle {K : Type*} [CommRing K] (X Y Z : Module.End K (Fin 3 → K)) :
+    trace (X * Y * Z) = trace (Z * X * Y) := by
+  rw [trace, LinearMap.trace_mul_cycle]; rfl
+
 
 local macro "mat3" : tactic =>
-  `(tactic| (ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply] <;> (try ring)))
+  `(tactic| (refine ext_ent fun i j => ?_ <;> fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_three] <;> (try ring)))
 
 section Generic
 
@@ -76,38 +178,38 @@ local notation "ri" => Ring.inverse
 /-- `h = q − q⁻¹`. -/
 noncomputable def hh (q : K) : K := QStep.stepTwo q (ri q)
 /-- `σ₁` on `W_n` (basis `udd, dud, ddu`). -/
-noncomputable def sm1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - ri q, 0; 0, 0, q]
+noncomputable def sm1 (q : K) : Module.End K (Fin 3 → K) := kop ![![0, 1, 0], ![1, q - ri q, 0], ![0, 0, q]]
 /-- `σ₂` on `W_n`. -/
-noncomputable def sm2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, 0, 1; 0, 1, q - ri q]
+noncomputable def sm2 (q : K) : Module.End K (Fin 3 → K) := kop ![![q, 0, 0], ![0, 0, 1], ![0, 1, q - ri q]]
 /-- `σ₁` on `W_p` (basis `duu, udu, uud`). -/
-noncomputable def sp1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q - ri q, 1, 0; 1, 0, 0; 0, 0, q]
+noncomputable def sp1 (q : K) : Module.End K (Fin 3 → K) := kop ![![q - ri q, 1, 0], ![1, 0, 0], ![0, 0, q]]
 /-- `σ₂` on `W_p`. -/
-noncomputable def sp2 (q : K) : Matrix (Fin 3) (Fin 3) K := !![q, 0, 0; 0, q - ri q, 1; 0, 1, 0]
+noncomputable def sp2 (q : K) : Module.End K (Fin 3 → K) := kop ![![q, 0, 0], ![0, q - ri q, 1], ![0, 1, 0]]
 
 /-- The intertwiner `W_n → W_p`: upper unitriangular. -/
-noncomputable def D (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![1, q - ri q, q * (q - ri q); 0, 1, q - ri q; 0, 0, 1]
+noncomputable def D (q : K) : Module.End K (Fin 3 → K) :=
+  kop ![![1, q - ri q, q * (q - ri q)], ![0, 1, q - ri q], ![0, 0, 1]]
 /-- Its inverse. -/
-noncomputable def Dinv (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![1, -(q - ri q), (q - ri q) ^ 2 - q * (q - ri q); 0, 1, -(q - ri q); 0, 0, 1]
+noncomputable def Dinv (q : K) : Module.End K (Fin 3 → K) :=
+  kop ![![1, -(q - ri q), (q - ri q) ^ 2 - q * (q - ri q)], ![0, 1, -(q - ri q)], ![0, 0, 1]]
 
 /-- `(3)`-isotypic projector on `W_n`: `v vᵀ / (q⁴+q²+1)`, `v = (1, q, q²)`. -/
-noncomputable def Pi3N (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  ri (q ^ 4 + q ^ 2 + 1) • !![1, q, q ^ 2; q, q ^ 2, q ^ 3; q ^ 2, q ^ 3, q ^ 4]
+noncomputable def Pi3N (q : K) : Module.End K (Fin 3 → K) :=
+  ri (q ^ 4 + q ^ 2 + 1) • kop ![![1, q, q ^ 2], ![q, q ^ 2, q ^ 3], ![q ^ 2, q ^ 3, q ^ 4]]
 /-- `(3)`-isotypic projector on `W_p`: `w wᵀ / (q⁴+q²+1)`, `w = (q², q, 1)`. -/
-noncomputable def Pi3P (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  ri (q ^ 4 + q ^ 2 + 1) • !![q ^ 4, q ^ 3, q ^ 2; q ^ 3, q ^ 2, q; q ^ 2, q, 1]
+noncomputable def Pi3P (q : K) : Module.End K (Fin 3 → K) :=
+  ri (q ^ 4 + q ^ 2 + 1) • kop ![![q ^ 4, q ^ 3, q ^ 2], ![q ^ 3, q ^ 2, q], ![q ^ 2, q, 1]]
 
 /-- The two isotypic blocks present in a nucleon weight space. -/
 inductive Block | triv | half
   deriving DecidableEq
 
 /-- Isotypic projector of a block on `W_n` / `W_p` (`(2,1)` is the complement of `(3)`). -/
-noncomputable def PiN (q : K) : Block → Matrix (Fin 3) (Fin 3) K
+noncomputable def PiN (q : K) : Block → Module.End K (Fin 3 → K)
   | .triv => Pi3N q
   | .half => 1 - Pi3N q
 /-- See `PiN`. -/
-noncomputable def PiP (q : K) : Block → Matrix (Fin 3) (Fin 3) K
+noncomputable def PiP (q : K) : Block → Module.End K (Fin 3 → K)
   | .triv => Pi3P q
   | .half => 1 - Pi3P q
 
@@ -116,22 +218,22 @@ inductive Letter | s1 | s2 | s1i | s2i
   deriving DecidableEq
 
 /-- The letter on `W_n` (`σ⁻¹ = σ − h`). -/
-noncomputable def onN (q : K) : Letter → Matrix (Fin 3) (Fin 3) K
+noncomputable def onN (q : K) : Letter → Module.End K (Fin 3 → K)
   | .s1 => sm1 q
   | .s2 => sm2 q
   | .s1i => sm1 q - (q - ri q) • 1
   | .s2i => sm2 q - (q - ri q) • 1
 /-- The letter on `W_p`. -/
-noncomputable def onP (q : K) : Letter → Matrix (Fin 3) (Fin 3) K
+noncomputable def onP (q : K) : Letter → Module.End K (Fin 3 → K)
   | .s1 => sp1 q
   | .s2 => sp2 q
   | .s1i => sp1 q - (q - ri q) • 1
   | .s2i => sp2 q - (q - ri q) • 1
 
 /-- A word acts on `W_n` / `W_p` as the ordered product of its letters. -/
-noncomputable def wordN (q : K) (w : List Letter) : Matrix (Fin 3) (Fin 3) K := (w.map (onN q)).prod
+noncomputable def wordN (q : K) (w : List Letter) : Module.End K (Fin 3 → K) := (w.map (onN q)).prod
 /-- See `wordN`. -/
-noncomputable def wordP (q : K) (w : List Letter) : Matrix (Fin 3) (Fin 3) K := (w.map (onP q)).prod
+noncomputable def wordP (q : K) (w : List Letter) : Module.End K (Fin 3 → K) := (w.map (onP q)).prod
 
 /-- State-weighted isotypic character `tr(Π^λ ρ(w))`. -/
 noncomputable def isoCharN (q : K) (b : Block) (w : List Letter) : K := trace (PiN q b * wordN q w)
@@ -150,8 +252,8 @@ theorem Dinv_mul_D : Dinv q * D q = 1 := by unfold D Dinv; mat3
 theorem D_s1 : D q * sm1 q = sp1 q * D q := by
   have e := Ring.mul_inverse_cancel q hq
   unfold D sm1 sp1
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
+  refine ext_ent fun i j => ?_ <;> fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_three]
   · ring
   · linear_combination (-(ri q) + q) * e
   · ring
@@ -159,8 +261,8 @@ theorem D_s1 : D q * sm1 q = sp1 q * D q := by
 theorem D_s2 : D q * sm2 q = sp2 q * D q := by
   have e := Ring.mul_inverse_cancel q hq
   unfold D sm2 sp2
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
+  refine ext_ent fun i j => ?_ <;> fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, ent_sub, ent_add, ent_one, Fin.sum_univ_three]
   · linear_combination ((ri q) - q) * e
   · ring
 
@@ -169,10 +271,10 @@ theorem D_letter (l : Letter) : D q * onN q l = onP q l * D q := by
   cases l
   · exact D_s1 hq
   · exact D_s2 hq
-  · simp only [onN, onP, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
-      Matrix.mul_one, Matrix.one_mul, D_s1 hq]
-  · simp only [onN, onP, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
-      Matrix.mul_one, Matrix.one_mul, D_s2 hq]
+  · simp only [onN, onP, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc,
+      mul_one, one_mul, D_s1 hq]
+  · simp only [onN, onP, mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc,
+      mul_one, one_mul, D_s2 hq]
 
 /-- `D` intertwines every word. -/
 theorem D_word (w : List Letter) : D q * wordN q w = wordP q w * D q := by
@@ -180,13 +282,13 @@ theorem D_word (w : List Letter) : D q * wordN q w = wordP q w * D q := by
   | nil => simp [wordN, wordP]
   | cons l w ih =>
     simp only [wordN, wordP, List.map_cons, List.prod_cons] at ih ⊢
-    rw [← Matrix.mul_assoc, D_letter hq l, Matrix.mul_assoc, ih, Matrix.mul_assoc]
+    rw [← mul_assoc, D_letter hq l, mul_assoc, ih, mul_assoc]
 
 theorem D_Pi3 (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) : D q * Pi3N q = Pi3P q * D q := by
   have e := Ring.mul_inverse_cancel q hq
   unfold D Pi3N Pi3P
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three]
+  refine ext_ent fun i j => ?_ <;> fin_cases i <;> fin_cases j <;>
+    simp [ent_mul, ent_kop, ent_smul, Fin.sum_univ_three]
   · linear_combination (-(ri (q ^ 4 + q ^ 2 + 1))*(q^2 + 1)) * e
   · linear_combination (-q*(ri (q ^ 4 + q ^ 2 + 1))) * e
   · ring
@@ -199,7 +301,7 @@ theorem D_Pi3 (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) : D q * Pi3N q = Pi3P q * D q :=
 theorem D_Pi (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) (b : Block) : D q * PiN q b = PiP q b * D q := by
   cases b
   · exact D_Pi3 hq hD
-  · simp only [PiN, PiP, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul,
+  · simp only [PiN, PiP, mul_sub, sub_mul, mul_one, one_mul,
       D_Pi3 hq hD]
 
 /-- **The state-weighted isotypic characters of every three-strand word are equal on the
@@ -209,61 +311,61 @@ theorem isoChar_eq (hD : IsUnit (q ^ 4 + q ^ 2 + 1)) (b : Block) (w : List Lette
   unfold isoCharN isoCharP
   have key : PiP q b * wordP q w = D q * (PiN q b * wordN q w) * Dinv q := by
     calc PiP q b * wordP q w = PiP q b * wordP q w * (D q * Dinv q) := by
-          rw [D_mul_Dinv hq, Matrix.mul_one]
-      _ = PiP q b * (wordP q w * D q) * Dinv q := by simp only [Matrix.mul_assoc]
+          rw [D_mul_Dinv hq, mul_one]
+      _ = PiP q b * (wordP q w * D q) * Dinv q := by simp only [mul_assoc]
       _ = PiP q b * (D q * wordN q w) * Dinv q := by rw [D_word hq w]
-      _ = (PiP q b * D q) * wordN q w * Dinv q := by simp only [Matrix.mul_assoc]
+      _ = (PiP q b * D q) * wordN q w * Dinv q := by simp only [mul_assoc]
       _ = D q * PiN q b * wordN q w * Dinv q := by rw [D_Pi hq hD b]
-      _ = D q * (PiN q b * wordN q w) * Dinv q := by simp only [Matrix.mul_assoc]
-  rw [key, Matrix.trace_mul_cycle, ← Matrix.mul_assoc, Dinv_mul_D hq, Matrix.one_mul]
+      _ = D q * (PiN q b * wordN q w) * Dinv q := by simp only [mul_assoc]
+  rw [key, trace_mul_cycle, ← mul_assoc, Dinv_mul_D hq, one_mul]
 
 /-! ### Part B: the four-strand quark–lepton letter `σ₃` -/
 
 /-- Diagonal compression of `σ₃⁻¹ = σ₃ − h` to `N` (`σ₃|_N = diag(h, h, q)`). -/
-noncomputable def compN3i (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 0, 0; 0, 0, 0; 0, 0, ri q]
+noncomputable def compN3i (q : K) : Module.End K (Fin 3 → K) := kop ![![0, 0, 0], ![0, 0, 0], ![0, 0, ri q]]
 /-- Diagonal compression of `σ₃⁻¹` to `P` (`σ₃|_P = diag(0, 0, q)`). -/
-noncomputable def compP3i (q : K) : Matrix (Fin 3) (Fin 3) K :=
-  !![-(q - ri q), 0, 0; 0, -(q - ri q), 0; 0, 0, ri q]
+noncomputable def compP3i (q : K) : Module.End K (Fin 3 → K) :=
+  kop ![![-(q - ri q), 0, 0], ![0, -(q - ri q), 0], ![0, 0, ri q]]
 
 /-- `σ₃|_N − h = compN3i`. -/
-theorem compN3 : !![q - ri q, 0, 0; 0, q - ri q, 0; 0, 0, q] - (q - ri q) • (1 : Matrix (Fin 3) (Fin 3) K)
+theorem compN3 : kop ![![q - ri q, 0, 0], ![0, q - ri q, 0], ![0, 0, q]] - (q - ri q) • (1 : Module.End K (Fin 3 → K))
     = compN3i q := by unfold compN3i; mat3
 /-- `σ₃|_P − h = compP3i`. -/
-theorem compP3 : !![0, 0, 0; 0, 0, 0; 0, 0, q] - (q - ri q) • (1 : Matrix (Fin 3) (Fin 3) K)
+theorem compP3 : kop ![![0, 0, 0], ![0, 0, 0], ![0, 0, q]] - (q - ri q) • (1 : Module.End K (Fin 3 → K))
     = compP3i q := by unfold compP3i; mat3
 
 /-- `V₁V₂ = σ₁σ₃⁻¹` compressed to `N` (σ₁ preserves `N`). -/
-noncomputable def wN (q : K) : Matrix (Fin 3) (Fin 3) K := sm1 q * compN3i q
+noncomputable def wN (q : K) : Module.End K (Fin 3 → K) := sm1 q * compN3i q
 /-- `V₁V₂ = σ₁σ₃⁻¹` compressed to `P`. -/
-noncomputable def wP (q : K) : Matrix (Fin 3) (Fin 3) K := sp1 q * compP3i q
+noncomputable def wP (q : K) : Module.End K (Fin 3 → K) := sp1 q * compP3i q
 
 variable (hD : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hD
 
 theorem charN3 : trace (Pi3N q * wN q) = q ^ 4 * ri (q ^ 4 + q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq
-  simp [Matrix.trace_fin_three, Pi3N, wN, sm1, compN3i, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_smul, Pi3N, wN, sm1, compN3i, Fin.sum_univ_three]
   · linear_combination (q^4*(ri (q ^ 4 + q ^ 2 + 1))) * e
 
 theorem traceWN : trace (wN q) = 1 := by
   have e := Ring.mul_inverse_cancel q hq
-  simp [Matrix.trace_fin_three, wN, sm1, compN3i, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_smul, wN, sm1, compN3i, Fin.sum_univ_three]
   · linear_combination (1) * e
 
 theorem charN21 :
     trace ((1 - Pi3N q) * wN q) = (q ^ 2 + 1) * ri (q ^ 4 + q ^ 2 + 1) := by
   have eD := Ring.mul_inverse_cancel _ hD
-  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, traceWN hq hD, charN3 hq hD]
+  rw [sub_mul, one_mul, trace_sub, traceWN hq hD, charN3 hq hD]
   linear_combination (-1 : K) * eD
 
 theorem charP3 : trace (Pi3P q * wP q) = -(q ^ 6 - q ^ 2 - 1) * ri (q ^ 4 + q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq
-  simp [Matrix.trace_fin_three, Pi3P, wP, sp1, compP3i, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_smul, Pi3P, wP, sp1, compP3i, Fin.sum_univ_three]
   · linear_combination (-(ri (q ^ 4 + q ^ 2 + 1))*((ri q)*q^3 - 2*q^4 - q^2 - 1)) * e
 
 theorem traceWP : trace (wP q) = (3 * q ^ 2 - q ^ 4 - 1) * ri (q ^ 2) := by
   have e := Ring.mul_inverse_cancel q hq
-  simp [Matrix.trace_fin_three, wP, sp1, compP3i, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_smul, wP, sp1, compP3i, Fin.sum_univ_three]
   rw [← Ring.inverse_pow]
   · linear_combination (q*((ri q)*q^2 - 3*(ri q) + q)) * e
 
@@ -272,7 +374,7 @@ theorem charP21 :
       = (2 * q ^ 6 + q ^ 2 - 1) * ri (q ^ 2 * (q ^ 4 + q ^ 2 + 1)) := by
   have e := Ring.mul_inverse_cancel q hq
   have eD := Ring.mul_inverse_cancel _ hD
-  rw [Matrix.sub_mul, Matrix.one_mul, Matrix.trace_sub, traceWP hq hD, charP3 hq hD,
+  rw [sub_mul, one_mul, trace_sub, traceWP hq hD, charP3 hq hD,
     Ring.mul_inverse_rev, ← Ring.inverse_pow]
   linear_combination (-(3 * q ^ 2 - q ^ 4 - 1) * ri q ^ 2) * eD
     + (-(q ^ 6 - q ^ 2 - 1) * ri (q ^ 4 + q ^ 2 + 1) * (q * ri q + 1)) * e

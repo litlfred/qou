@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/topological-mass-proportional",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/topological-mass-proportional"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "84ecc885bce4",
+          "ts": "b74b2cfe4f7c",
+          "lean": "18eccec3ee24",
+          "lean_statement": "05495310bfa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "47e0355d9486ea36e12db0d114d695aecf826c33",
+        "evidence": "Lean mass_equality_rigidity has both items, for any absolute value in an ordered additive group (IsAbs) and any finite family of pieces, from the equality on all combinations a x + b y. The Hecke example is hecke_two_equality_fails and hecke_two_strict, on h - 2T = -(T + T^-1). The narrative uses the same pair reduction and the same cancelling combination.",
+        "notes": "Review by the authoring agent, 2026-12-27, not an independent one."
+      }
+    ]
+  }
+}

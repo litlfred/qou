@@ -9,7 +9,7 @@ export default conjecture({
     validation: "validated",
   },
   uses: [
-    "conj:bond-order-eq-jet-degree",
+    "prop:binding-series-one-body-order",
     "prop:sw-period-residue-sum",
     "conj:mi-sw-abelianisation",
     "conj:magic-A-binding-formula",

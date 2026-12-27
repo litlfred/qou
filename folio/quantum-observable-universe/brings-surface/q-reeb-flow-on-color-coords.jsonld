@@ -27,7 +27,7 @@
   "defines": [
     "q-reeb-flow-on-color-coords"
   ],
-  "leanRef": "qou:QOU.Core.QReebFlowOnColorCoords",
+  "leanRef": "qou:QOU.CategoricalReeb.QReebFlowOnColorCoords",
   "text": "q-reeb-flow-on-color-coords.md",
   "leanSource": "q-reeb-flow-on-color-coords.lean",
   "provenance": "authored"

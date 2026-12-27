@@ -139,5 +139,10 @@
  ],
  "allPassed": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact Fraction and integer-permutation arithmetic; no q, no q_0 is read"
+ "q0AnchorReason": "exact Fraction and integer-permutation arithmetic; no q, no q_0 is read",
+ "engine": "python",
+ "computedAt": "2026-12-26T15:38:00.745175+00:00",
+ "scriptFile": "braid_word_split_and_vacuum_neutrino_probe.py",
+ "scriptHash": "bf44b7b8c1d0",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }
