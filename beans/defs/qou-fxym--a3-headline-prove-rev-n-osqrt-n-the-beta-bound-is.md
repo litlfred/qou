@@ -404,3 +404,10 @@ optimum (which needs an interior run); they are not claimed below κ. If the tri
 suggest the right object is a scaling r ~ c·k profile, not fixed-offset limits — reading, not finding.
 
 Status stays todo (13a). PR waits on the owner (math PR rule).
+
+## 2026-12-27 scratch follow-on (no PR): scaled offsets r = c·k
+Float64 local search over whole beta-sets at n = T_k + r, k = 30..160, r/k in [0,1] (scratch /tmp/fx/full.py, ranking only, not committed). Findings:
+- r = 0 values sit at about -10.72 at every k (k = 60, 80), matching kappa = -10.7232; so the triangular offsets look consistent with e -> kappa along r = 0.
+- Mid-period values are higher (about -8.0 to -8.9 at k = 120, 160), but they are BELOW the fixed-r shape limits already in PR 19906 (max V(37) = -7.24). The local search under-finds the PR's top/bottom shapes, so it adds no new lower bound.
+- Scope (a): this search does not improve the liminf bounds; it supports only that the gap between r = 0 and mid-period is of order 2-3 and does not shrink with k up to 160.
+Next honest step (not started): bound sup over r of the fixed-r limits V(r) for r > 51 by extending the PR's TABLE shapes, to see whether limsup e_n is finite and what it is.
