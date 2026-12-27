@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-27T17:52:04Z
-updated_at: 2026-12-27T19:06:42Z
+updated_at: 2026-12-27T19:08:01Z
 parent: qou-1qhv
 ---
 
@@ -67,3 +67,6 @@ Next: l back through k unless the exposition thread has reached them.
 
 ## 2026-12-27 19:07Z claim
 CLAIM: this thread (fourth sibling) takes keys l back through h.
+
+## 2026-12-27 batch 15 (fourth sibling)
+da3be41aa1: 6 l entries + 4 retargets (lampylyavskyy2015, lusztig1993introduction, lep_sld2006, lattimer1991-durca). Dangling 329 -> 319.
