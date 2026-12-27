@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/commutative-algebras-away-from-roots-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/commutative-algebras-away-from-roots-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fadb37eb342e",
+          "ts": "48240871951d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a97f74e1a6d648b9f84047151f034c902ec5e3e3",
+        "evidence": "Step 1 = pairing_eq_zero_of_twist and hom_unit_eq_zero. Step 2 = hid, he, hie, hextL, hextR, hm in isIso_one. Step 3 = isIso_one_of_augmentation with avg and avg_linear of the separability section. Step 4 = isUnit_qint_generic (the same identity), id_mem_factoring_generic, isUnit_twist_mul_sub_one (x^4 = A^(4N)), isIso_one_of_dominates. Step 5 = isIso_one_of_summand (c d = 1) and the second conclusion of isIso_one_of_isSumOf, by end_obj."
+      }
+    ]
+  }
+}
