@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-r2g0xi",
-    "sha": "e1807e007825613c431baddae14541742fce1b88",
+    "sha": "4f5330d5ca2bca2e14bb689e4d9668f50d0900c5",
     "pr": "claude/project-thread-r2g0xi",
-    "run": "52106637041"
+    "run": "52115445095"
   },
   "@graph": [
     {
@@ -373,7 +373,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-beta-form-a-n1-extension",
       "title": "Produce q-beta-form-a-n1-extension.witness.json",
-      "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-categorical-closure.ts`, `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

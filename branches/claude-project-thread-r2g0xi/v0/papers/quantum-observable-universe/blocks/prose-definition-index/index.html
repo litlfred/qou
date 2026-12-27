@@ -236,13 +236,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="../../../../../en/quantum-observable-universe/#def:aeon">def:aeon</a></td>
 <td>Aeon</td>
 <td>Ch 30</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.Aeon"><code>QOU.Aeon</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.AeonInheritance/QOU.AeonInheritance.Aeon"><code>QOU.AeonInheritance.Aeon</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:aeon-adjacency">def:aeon-adjacency</a></td>
 <td>Aeon adjacency</td>
 <td>Ch 30</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.AeonAdjacency/QOU.aeonAdjacent"><code>QOU.aeonAdjacent</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.AeonInheritance/QOU.AeonInheritance.Adjacent"><code>QOU.AeonInheritance.Adjacent</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:aether-parameter-planck">def:aether-parameter-planck</a></td>
@@ -380,7 +380,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="../../../../../en/quantum-observable-universe/#def:aeon-boundary">def:aeon-boundary</a></td>
 <td>Boundary of an aeon</td>
 <td>Ch 30</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.AeonBoundary/QOU.aeonBoundary"><code>QOU.aeonBoundary</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.AeonInheritance/QOU.AeonInheritance.boundary"><code>QOU.AeonInheritance.boundary</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:braid-closure">def:braid-closure</a></td>
@@ -2111,6 +2111,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.TransferMatrixOperator/QOU.Archimedean.TransferMatrixOperator"><code>QOU.Archimedean.TransferMatrixOperator</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#def:binding-scale-catalan">def:binding-scale-catalan</a></td>
+<td>Borromean energy scale <code class="language-math math-inline">\alpha = m_e \times 8G</code></td>
+<td>Ch 21</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingScaleCatalan/QOU.BindingScale.bindingScale_value"><code>QOU.BindingScale.bindingScale_value</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:triton">def:triton</a></td>
 <td>Triton</td>
 <td>Ch 19</td>
@@ -2186,7 +2192,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="../../../../../en/quantum-observable-universe/#def:w-boson">def:w-boson</a></td>
 <td>W boson</td>
 <td>Ch 13</td>
-<td><code>QOU.StandardModel.WeakTripletVertex.vertex</code></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.WeakTripletVertex/QOU.StandardModel.WeakTripletVertex.vertex"><code>QOU.StandardModel.WeakTripletVertex.vertex</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#def:h2o-molecular-braid">def:h2o-molecular-braid</a></td>
@@ -3583,6 +3589,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/ClimaxVolumeMass.QMomentumProperties/QOU.Archimedean.qMomentumP_properties"><code>QOU.Archimedean.qMomentumP_properties</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:aeon-boundary-inheritance">prop:aeon-boundary-inheritance</a></td>
+<td>Adjacent aeons share their boundary datum when it is continuous at the horizon (CCC-2)</td>
+<td>Ch 30</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.AeonInheritanceSharp/QOU.AeonInheritance.Sharp.aeon_boundary_inheritance"><code>QOU.AeonInheritance.Sharp.aeon_boundary_inheritance</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:hecke-no-scalar-commutation">prop:hecke-no-scalar-commutation</a></td>
 <td>Adjacent Hecke generators satisfy no scalar commutation relation</td>
 <td>Ch 7</td>
@@ -3760,7 +3772,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="../../../../../en/quantum-observable-universe/#prop:pn-averaging-uniqueness">prop:pn-averaging-uniqueness</a></td>
 <td>Bar-invariant p-n interface averagings</td>
 <td>Ch 22</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.PnAveragingUniqueness/QOU.BraidKnot.pn_averaging_unique"><code>QOU.BraidKnot.pn_averaging_unique</code></a></td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.PnAveragingUniqueness/QOU.BraidKnot.pn_averaging_bar_statement"><code>QOU.BraidKnot.pn_averaging_bar_statement</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:phi-b-bar-parity-decomposition">prop:phi-b-bar-parity-decomposition</a></td>
@@ -4979,6 +4991,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>Explicit <code class="language-math math-inline">\alpha_k</code> at <code class="language-math math-inline">H_3(R, q)</code>: closed-form structural prefactors</td>
 <td>Ch 23</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.ExplicitAlphaKH3/QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3"><code>QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:markov-prefactor-resummation">prop:markov-prefactor-resummation</a></td>
+<td>The Markov trace of a product of distinct generators, and the resummation of its values</td>
+<td>Ch 23</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.MarkovPrefactorResummation/HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation"><code>HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:qbeta-canonical-markov-weights-explicit-instance">prop:qbeta-canonical-markov-weights-explicit-instance</a></td>
@@ -6745,12 +6763,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Confinement.neutron_qvalue_symbolic/QOU.ParticleInteractions.neutron_qvalue_symbolic"><code>QOU.ParticleInteractions.neutron_qvalue_symbolic</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#prop:tritium-qvalue-symbolic">prop:tritium-qvalue-symbolic</a></td>
-<td>Symbolic Q-value for tritium beta decay</td>
-<td>Ch 24</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.TritiumQvalueSymbolic/QOU.Nuclear.TritiumQvalueSymbolic.tritium_qvalue_symbolic_package"><code>QOU.Nuclear.TritiumQvalueSymbolic.tritium_qvalue_symbolic_package</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:symbolic-character-table">prop:symbolic-character-table</a></td>
 <td>Symbolic single-generator character table <code class="language-math math-inline">\chi_\lambda(\sigma)</code></td>
 <td>Ch 21</td>
@@ -8257,6 +8269,30 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.WeightedRepulsionGlobalMinimum/QOU.Molecular.pairEnergy_global_min"><code>QOU.Molecular.pairEnergy_global_min</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:h2-lp-dual-binding">prop:h2-lp-dual-binding</a></td>
+<td>The interleaved ordering of <code class="language-math math-inline">H_2</code> is least and binds</td>
+<td>Ch 25</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.MolecularSelectionStatements/QOU.Molecular.SelectionStatements.h2_interleaved_least"><code>QOU.Molecular.SelectionStatements.h2_interleaved_least</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:ch4-lp-dual-binding">prop:ch4-lp-dual-binding</a></td>
+<td>No strand ordering of <code class="language-math math-inline">CH_4</code> is symmetric in the hydrogens</td>
+<td>Ch 25</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.MolecularSelectionStatements/QOU.Molecular.SelectionStatements.ch4_no_symmetric_ordering"><code>QOU.Molecular.SelectionStatements.ch4_no_symmetric_ordering</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:co2-lp-dual-binding">prop:co2-lp-dual-binding</a></td>
+<td><code class="language-math math-inline">CO_2</code> has two double bonds, and its strand order does not fix its shape</td>
+<td>Ch 25</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.MolecularSelectionStatements/QOU.Molecular.SelectionStatements.co2_bond_orders_and_tie"><code>QOU.Molecular.SelectionStatements.co2_bond_orders_and_tie</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:benzene-threading-emergence">prop:benzene-threading-emergence</a></td>
+<td>The threading link <code class="language-math math-inline">T(2,6)</code> lies below three separate pairs</td>
+<td>Ch 25</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.MolecularSelectionStatements/QOU.Molecular.SelectionStatements.benzene_ring_below_pairs"><code>QOU.Molecular.SelectionStatements.benzene_ring_below_pairs</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:aether-massive-regime">prop:aether-massive-regime</a></td>
 <td>The Temperley--Lieb anisotropy <code class="language-math math-inline">\Delta = \tfrac{1}{2}(q + q^{-1})</code> exceeds unity for every positive <code class="language-math math-inline">q \neq 1</code></td>
 <td>Ch 7</td>
@@ -8905,6 +8941,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.MassEqualityRigidity/QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity"><code>QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity</code></a></td>
 </tr>
 <tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:transient-trace-not-dilogarithm">prop:transient-trace-not-dilogarithm</a></td>
+<td>The transient trace is not a quantum dilogarithm</td>
+<td>Ch 10</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.JetLevelTrace/QOU.Torsion.JetLevelTrace.transient_trace_not_dilog"><code>QOU.Torsion.JetLevelTrace.transient_trace_not_dilog</code></a></td>
+</tr>
+<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#prop:topological-mass-upper-bound">prop:topological-mass-upper-bound</a></td>
 <td>Upper bound for the topological decomposition of mass</td>
 <td>Ch 10</td>
@@ -9023,6 +9065,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>Every torus link has simplicial volume zero</td>
 <td>Ch 23</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BraidsAndKnots.BraidVolume.TorusLinks/QOU.LinkCarrier.volume_torus"><code>QOU.LinkCarrier.volume_torus</code></a></td>
+</tr>
+<tr>
+<td><a href="../../../../../en/quantum-observable-universe/#prop:pentagon-uv-commutation">prop:pentagon-uv-commutation</a></td>
+<td>Where the pentagon <code class="language-math math-inline">q</code> comes from: <code class="language-math math-inline">\widehat U \widehat V = q\,\widehat V \widehat U</code> between adjacent jet levels</td>
+<td>Ch 23</td>
+<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.GradedQuantumTorus/MathlibExt.GradedQuantumTorus.volume_lifts"><code>MathlibExt.GradedQuantumTorus.volume_lifts</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -9628,12 +9676,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum/QOU.FluidDynamics.q_turbulence_spectrum"><code>QOU.FluidDynamics.q_turbulence_spectrum</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:ch4-lp-dual-binding">conj:ch4-lp-dual-binding</a></td>
-<td><code class="language-math math-inline">S_4</code>-symmetric strand ordering minimises <code class="language-math math-inline">\Phi_1</code> for <code class="language-math math-inline">CH_4</code></td>
-<td>Ch 25</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.ch4_lp_dual_binding/QOU.Molecular.ch4_lp_dual_binding"><code>QOU.Molecular.ch4_lp_dual_binding</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:n-v-bring-action">conj:n-v-bring-action</a></td>
 <td><code class="language-math math-inline">S_5</code> action on <code class="language-math math-inline">H_n(q)</code> at the electroweak slice</td>
 <td>Ch 19</td>
@@ -9772,12 +9814,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.Conjectures/QOU.AppendixSurreals.BigBangHeatDeath"><code>QOU.AppendixSurreals.BigBangHeatDeath</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:binding-scale-catalan">conj:binding-scale-catalan</a></td>
-<td>Binding energy scale <code class="language-math math-inline">\alpha = m_e \times 8G</code></td>
-<td>Ch 21</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingScaleCatalan/QOU.BindingScale.bindingScale_value"><code>QOU.BindingScale.bindingScale_value</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:binding-manybody-eq-jet-filtration">conj:binding-manybody-eq-jet-filtration</a></td>
 <td>Binding many-body series equals the jet-order filtration: <code class="language-math math-inline">B(K)=\sum_n m_e\,a_D^{(n)}</code></td>
 <td>Ch 22</td>
@@ -9788,12 +9824,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>Bloch-group decomposition of <code class="language-math math-inline">2/(3\pi)</code> from <code class="language-math math-inline">S_5</code>-equivariantly embeddable hyperbolic knots in Bring's surface</td>
 <td>Ch 32</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.BringHyperbolicKnotBlochDecomposition/QOU.Archimedean.bring_hyperbolic_decomposition"><code>QOU.Archimedean.bring_hyperbolic_decomposition</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:aeon-boundary-inheritance">conj:aeon-boundary-inheritance</a></td>
-<td>Boundary-data inheritance across adjacent aeons (CCC-2)</td>
-<td>Ch 30</td>
-<td>—</td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:braid-boost-inertial-equivalence">conj:braid-boost-inertial-equivalence</a></td>
@@ -9986,12 +10016,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>Closed-dihedral spin-<code class="language-math math-inline">\tfrac{1}{2}</code> half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> nuclear complex</td>
 <td>Ch 28</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder/QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass"><code>QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.HalfTwistDihedralPionSphereUnificationClass</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:alpha-k-categorical-closure">conj:alpha-k-categorical-closure</a></td>
-<td>Closed-form resummation of the categorical stratum prefactors <code class="language-math math-inline">\alpha_k</code> — geometric vs symmetric q-dilogarithm candidates</td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassArchimedeanRealisation.AlphaKCategoricalClosure/QOU.BraidKnot.AlphaKCategoricalClosure"><code>QOU.BraidKnot.AlphaKCategoricalClosure</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:bohr-model-closure">conj:bohr-model-closure</a></td>
@@ -10558,18 +10582,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/MassArchimedeanRealisation.LiftedCrossingLocality/QOU.ParticleInteractions.LiftedCrossingLocality"><code>QOU.ParticleInteractions.LiftedCrossingLocality</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:h2-lp-dual-binding">conj:h2-lp-dual-binding</a></td>
-<td>LP dual gives optimal <code class="language-math math-inline">H_2</code> binding</td>
-<td>Ch 25</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.h2_lp_dual_binding/QOU.Molecular.h2_lp_dual_binding"><code>QOU.Molecular.h2_lp_dual_binding</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:co2-lp-dual-binding">conj:co2-lp-dual-binding</a></td>
-<td>LP dual selects linear <code class="language-math math-inline">O{=}C{=}O</code> geometry</td>
-<td>Ch 25</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.co2_lp_dual_binding/QOU.Molecular.co2_lp_dual_binding"><code>QOU.Molecular.co2_lp_dual_binding</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:lusztig-canonical-basis-q-eq-1">conj:lusztig-canonical-basis-q-eq-1</a></td>
 <td>Lusztig canonical basis at <code class="language-math math-inline">q = 1</code> — decategorification of Kashiwara crystal via Kazhdan–Lusztig polynomials</td>
 <td>Ch 29</td>
@@ -10780,12 +10792,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.LayerSpacingConjectures/QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw"><code>QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw</code></a></td>
 </tr>
 <tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:pentagon-uv-commutation">conj:pentagon-uv-commutation</a></td>
-<td>Pentagon identity at adjacent jet levels: <code class="language-math math-inline">\widehat U \widehat V = q\,\widehat V \widehat U</code></td>
-<td>Ch 23</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PentagonUvCommutation/QOU.QuantumBloch.PentagonInterLevelDescent.pentagon_uv_commutation_inter_level"><code>QOU.QuantumBloch.PentagonInterLevelDescent.pentagon_uv_commutation_inter_level</code></a></td>
-</tr>
-<tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:qbeta-per-block-chi-closed-forms">conj:qbeta-per-block-chi-closed-forms</a></td>
 <td>Per-block character closed forms for <code class="language-math math-inline">\chi_\lambda(\Delta_{T_\beta})(q)</code> over <code class="language-math math-inline">H_3(q)</code>, antipode pairing, and vanishing at <code class="language-math math-inline">q = 1</code></td>
 <td>Ch 10</td>
@@ -10922,12 +10928,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>Quantum computational universality via descent to roots of unity</td>
 <td>Ch 30</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.QuantumComputationalUniversality/QOU.QuantumComputationalUniversality.QuantumComputationalUniversality"><code>QOU.QuantumComputationalUniversality.QuantumComputationalUniversality</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm">conj:quantum-dilogarithm</a></td>
-<td>Quantum Dilogarithm as Localized Torsion Volume</td>
-<td>Ch 10</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.quantum_dilogarithm/QOU.Torsion.quantum_dilogarithm"><code>QOU.Torsion.quantum_dilogarithm</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">conj:quantum-dilogarithm-stratified</a></td>
@@ -11306,12 +11306,6 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <td>The α-cluster formation probability is one</td>
 <td>Ch 33</td>
 <td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.NuclearBindingConjectures/QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity"><code>QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity</code></a></td>
-</tr>
-<tr>
-<td><a href="../../../../../en/quantum-observable-universe/#conj:benzene-threading-emergence">conj:benzene-threading-emergence</a></td>
-<td>Threading link <code class="language-math math-inline">T(2,6)</code> emerges as the LP-optimal <code class="language-math math-inline">\pi</code> configuration</td>
-<td>Ch 25</td>
-<td><a href="https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.benzene_threading_emergence/QOU.Molecular.benzene_threading_emergence"><code>QOU.Molecular.benzene_threading_emergence</code></a></td>
 </tr>
 <tr>
 <td><a href="../../../../../en/quantum-observable-universe/#conj:ckm-three-plus-one-lines">conj:ckm-three-plus-one-lines</a></td>
