@@ -89,3 +89,18 @@ So the two readings agree: the spurion of the CKM selection rule carries the cha
 carrier, which is what a Yukawa spurion should be. This is a consistency check, not a derivation of
 `LinkingChargeBridge`, and nothing is scored. The open item of §4, why the charge is additive in linking
 number, is unchanged.
+
+## 7. Update 2026-12-27: additivity from a braid character
+
+Owner tap 2026-12-27 03:11:29Z, "Lean + audit PR, ready". Lean: `QOU/StandardModel/LinkingChargeFromCharacter.lean`
+(no sorry; Mathlib only). A homomorphism from B_n to an abelian group factors through the exponent sum (Artin 1925;
+Kassel–Turaev, *Braid Groups*, §1.1).
+- `rungCharge_additive`: if the C₅ charge of `T(2,2k)` is a character φ of B₂ ≅ ℤ evaluated on σ₀^{2k}, then
+  charge(k) = k·charge(1). So the `additive` clause of `LinkingChargeBridge` holds for every character.
+- `rungCharge_one_ne_zero_iff`: the `nontrivial` clause is exactly φ(σ₀) ≠ 0.
+- `stabilised_not_additive`: on the three-strand lepton words σ₁^{2k}σ₂^{-1} (writhe 2k−1) a character is additive
+  only when it is zero.
+
+So the bridge is equivalent to one qualitative statement: the charge is a non-trivial B₂ character read on the
+two-strand rung word. Why the reading is on the two-strand representative and not a link invariant stays open.
+Nothing is adopted, and no block changes.

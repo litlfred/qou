@@ -5123,6 +5123,7 @@ import QOU.StandardModel.ChiralProbeSplitReduction
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.CkmLinkingChargeLadder
+import QOU.StandardModel.LinkingChargeFromCharacter
 import QOU.StandardModel.CkmMirrorWeightLines
 import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.CliffordTraces
