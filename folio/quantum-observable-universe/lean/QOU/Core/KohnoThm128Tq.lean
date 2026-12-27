@@ -218,8 +218,7 @@ open QOU.SchurWeyl.KohnoUq (kohnoAtE kohnoAtE_δ)
 
 theorem toMatrix'_apply_δ {n : ℕ} (f : Module.End ℂ ((Fin n → Fin d) → ℂ))
     (a b : Fin n → Fin d) : LinearMap.toMatrix' f a b = f (Pi.single b 1) a := by
-  rw [LinearMap.toMatrix'_apply, show (fun x => if x = b then (1 : ℂ) else 0) = Pi.single b 1
-    from by funext x; simp [Pi.single_apply]]
+  rw [LinearMap.toMatrix'_apply]
 
 /-- Commuting operators have commuting word-basis tables. -/
 theorem commute_toMatrix' {n : ℕ} {f g : Module.End ℂ ((Fin n → Fin d) → ℂ)}

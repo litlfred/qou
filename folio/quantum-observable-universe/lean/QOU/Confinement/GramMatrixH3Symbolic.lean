@@ -200,7 +200,7 @@ noncomputable def gramMatrix (u : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
     Proved by direct case analysis on the 36 pairs; each cell-equality
     is `rfl` after `unfold gramEntry` because we encoded the entries
     explicitly symmetrically. Numerically verified at q_0 to ≤ 1e-16. -/
-theorem gramMatrix_isSymm (u : ℝ) : (gramMatrix u).Std.Symm := by
+theorem gramMatrix_isSymm (u : ℝ) : (gramMatrix u).IsSymm := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
@@ -664,7 +664,7 @@ theorem gramEntryD_zero_one (q : ℝ) : gramEntryD q 0 1 = markovWeightD q := rf
 
 /-- **THEOREM.** The canonical Gram matrix is symmetric. Unchanged from C:
     `tr_M(ab) = tr_M(ba)` holds for every Markov weight. -/
-theorem gramMatrixD_isSymm (q : ℝ) : (gramMatrixD q).Std.Symm := by
+theorem gramMatrixD_isSymm (q : ℝ) : (gramMatrixD q).IsSymm := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
@@ -812,7 +812,7 @@ directly with the three structural theorems below.
 ```lean
 example (q : ℝ) :
     ∃ G : Matrix (Fin 6) (Fin 6) ℝ,
-      G.Std.Symm ∧ G 0 0 = 1 ∧ G.det = 0 :=
+      G.IsSymm ∧ G 0 0 = 1 ∧ G.det = 0 :=
   ⟨gramMatrixD q, gramMatrixD_isSymm _, gramMatrixD_top_left _,
    gramMatrixD_det_eq_zero _⟩
 ```
@@ -824,7 +824,7 @@ establish that "the H_3 Gram is non-singular" — canonically it is not:
 ```lean
 example (q : ℝ) (hq_gt_one : 1 < q) :
     ∃ G : Matrix (Fin 6) (Fin 6) ℝ,
-      G.Std.Symm ∧ G 0 0 = 1 ∧ G.det ≠ 0 := by
+      G.IsSymm ∧ G 0 0 = 1 ∧ G.det ≠ 0 := by
   refine ⟨gramMatrix (Real.sqrt q), gramMatrix_isSymm _, gramMatrix_top_left _, ?_⟩
   apply gramMatrix_det_ne_zero
   -- sqrt is strictly monotone on (0, ∞), sqrt 1 = 1

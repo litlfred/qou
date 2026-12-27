@@ -133,7 +133,7 @@ theorem gramQuotientD_apply (q : ℝ) (i j : Fin 5) :
 /-- **THEOREM.** The quotient form is symmetric — inherited from
     `gramMatrixD_isSymm`, since a principal submatrix of a symmetric matrix is
     symmetric. -/
-theorem gramQuotientD_isSymm (q : ℝ) : (gramQuotientD q).Std.Symm :=
+theorem gramQuotientD_isSymm (q : ℝ) : (gramQuotientD q).IsSymm :=
   (gramMatrixD_isSymm q).submatrix Fin.castSucc
 
 /-- **THEOREM.** `G[0,0] = tr_M(1) = 1` survives on the quotient. -/

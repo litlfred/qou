@@ -254,7 +254,7 @@ theorem leading_aux (h : IsGRel (R := R) x ord) : ∀ s : ord.syn, ∀ i m,
           have hlt : ord.toSyn (q + m') < ord.toSyn (m + single i 1) := by
             rw [← hD, show m' + single i 1 + single k 1 = single k 1 + single i 1 + m' by abel,
               map_add, map_add (ord.toSyn) (single k 1 + single i 1)]
-            exact add_lt_add_right hq _
+            exact add_lt_add_of_lt_of_le hq le_rfl
           exact Fle_le_Flt hlt (H3 _ q m' rfl (hs ▸ hlt))
         | zero => simp
         | add a b _ _ ha hb => rw [add_mul]; exact add_mem ha hb
