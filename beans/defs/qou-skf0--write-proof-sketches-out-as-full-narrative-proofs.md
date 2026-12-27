@@ -136,3 +136,5 @@ Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open
 2026-12-27: `conj:baryon-product-from-alt` is now `prop:baryon-product-from-alt`, proved in full. Owner approved; PR #20319 (issue #20318) is with the merge manager.
 
 2026-12-27: claimed `prop:skein-finiteness-bound` (thread "Drain the exposition backlog lane", branch `claude/skein-sign`): exact sign of the Skein polynomial `prop:skein-polynomial-sign`, waiting for the owner card.
+
+2026-12-27: owner approved; `prop:skein-polynomial-sign` is PR #20330 (issue #20329), with the merge manager. Next claimed: `conj:transfer-matrix-level-independence` (its Lean already proves the braid-side statement).
