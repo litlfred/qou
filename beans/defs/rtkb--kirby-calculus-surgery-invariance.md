@@ -2,7 +2,7 @@
 # rtkb
 $schema: bean/1.0.0
 title: 'RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -59,3 +59,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
 Stays open. Missing: Kirby invariance for arbitrary surgery links (rttg) and the signature count b±. Mathlib has neither Kirby calculus nor Sylvester inertia; chains and plumbing trees are done.
+
+## 2026-12-27 11:1xZ claimed (thread "Write contact weight as a Turaev-Viro trace", coordinator relay: pick next bean in TQFT area)
+Slice: signature b± on the linking-matrix side. Sylvester's law of inertia over a linear ordered field (positive index = max dim of a positive-definite subspace), congruence invariance (covers handleSlide), additivity under blowUp (A ⊕ (ε) adds 1 to b+ or b-). Literature: Sylvester 1852; Lam, Introduction to Quadratic Forms over Fields, Ch. II. Mathlib pin has no inertia theorem (checked: no QuadraticForm/Real olean, no Sylvester/inertia symbol). RTKirbyInvariance for arbitrary links (rttg) stays out of scope.
