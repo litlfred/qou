@@ -915,6 +915,42 @@ At q = 1.1 these are 5 and 13 steps of the N64 lattice, as the other thread foun
 
 **The size of g is the ratio κ/ε of §5.1,** the one constant the q-ILP leaves open, and not a new unknown. The value M/3 assumes that both rules run on the same clock, so that κ log q = ε. Nothing found so far proves that. It also remains to be said why a pass is weighed by its logarithm and not charged for its crossings.
 
+### 5.38 One rule for crossings and weights
+
+§5.37 ended on a conflict: counting crossings charges a pass of two nucleons, and the logarithm of its weight rewards it.
+
+**The rule.** Give each braid word w the weight x^c(w)·ρ(w), with c its number of crossings, x < 1 a cost factor and ρ its value on the state. In each round of length τ add the weights of the allowed words. The energy is -log of the sum, divided by τ. Write x = e^(-ετ).
+
+- **One word alone** gives E = ε·c - log|ρ|/τ. That is the form of §5.1, with κ = 1/τ. So a crossing costs, and its weight counts too.
+- **When x is small** only the cheapest word matters, and the sum becomes the q-ILP: crossings first.
+- **At a contact** both "nothing" and "one pass" are allowed. The sum is 1 + x⁹ρ, which is above 1 when ρ > 0. **So there is a pull even though the pass costs nine crossings.** The conflict was between a cheapest word and a sum.
+
+**What it says about the ruled bond.** For one contact of two strands the sum is 1 + s·x·σ, with s the sign from exchanging two strands. It is a multiple of e = q - σ exactly when s = -1 and x = 1/q:
+
+> 1 - σ/q = e/q.
+
+So **if** the ruled bond is this sum, then x = 1/q, that is **ετ = log q**. This is the equal clock that §5.37 had to assume, and it fixes the ratio κ/ε of §5.1. That φ = -1/q makes 1 + φσ reproduce itself is from the thread on alpha and beta decay. New here is reading its size as the cost of one crossing.
+
+**What it gives for two nucleons** (`one_rule.py`). The weight of a pass with its exchange signs is q⁵ for the deuteron and q for two neutrons, by the same thread. Let light take k rounds to cross a contact, l = kτ. Then, with x = 1/q:
+
+| q | Pull, deuteron | Pull, two neutrons | Deuteron binds for k above | Two neutrons bind for k above |
+|---|---|---|---|---|
+| 1.05 | 2.05 M | 1.77 M | 3.33 | 3.59 |
+| 1.1 | 0.91 M | 0.67 M | 2.56 | 2.98 |
+| 1.2 | 0.36 M | 0.19 M | 2.13 | 2.92 |
+| 1.5 | 0.07 M | 0.02 M | 2.11 | 4.58 |
+
+- If k is a whole number, then at q = 1.1 and 1.2 the value k = 3 binds both, and k = 2 binds neither. At q = 1.5, k = 3 and 4 bind only the deuteron.
+- Near q = 1, with x left free, no pair binds for k below 3.04, whatever x is.
+- **These pulls are not small against M near q = 1,** because crossings then cost almost nothing. The motion relation K = 1/(4Mℓ²) and the rest energy M = 6ε are then not reliable.
+
+**Two things that do not fit.**
+
+1. *The bond at nucleon level.* This sum pulls two neutrons too. The ruled bond gives them 0. So a pass of whole nucleons is not the ruled bond, only the contact of two strands has its form. The exchange of isospin alone (§5.37) does.
+2. *The crossing clock.* If one crossing takes one tick, a word of c crossings lasts c ticks. Its energy is then ε·c/c = ε at the first level, the same for every word, and M = 6ε is lost. **So "one crossing is one tick" and "energy counts crossings" cannot both hold under one rule.** The rule needs one round of a particle's braid per tick, whatever its length. Results in §5.22 to §5.25 that use both are affected in the same way.
+
+**Also open.** A free nucleon is one fixed word here. If its own other words were added to the sum, its rest energy would fall below 6ε.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
