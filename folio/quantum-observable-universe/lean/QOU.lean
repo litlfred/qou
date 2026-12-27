@@ -3819,6 +3819,7 @@ import QOU.MassTheory.Backing.MarkovTraceRatioExact
 import QOU.MassTheory.Backing.MassElementNF
 import QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert
 import QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe
+import QOU.MassTheory.Backing.BindingRecurrenceNotConstant
 import QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth
 import QOU.MassTheory.Backing.QBetaBarEvenKernelInvariant
 import QOU.MassTheory.Backing.ReebPnMagnitudeCriticality
