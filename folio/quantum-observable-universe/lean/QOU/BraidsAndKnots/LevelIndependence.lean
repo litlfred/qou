@@ -36,7 +36,6 @@ theorem normTr_eq_of_linkType (hs : (s : R) ^ 2 = T.z) (ht : (t : R) ^ 2 = T.zin
 /-- The normalised trace is a function on link types, and only one function restricts to it. -/
 theorem existsUnique_linkInvariant (hs : (s : R) ^ 2 = T.z) (ht : (t : R) ^ 2 = T.zinv) :
     ∃! F : linkTypes.carrier → R, ∀ a : AnyBraid, F (linkTypes.close a) = normTr T s t (lib a) := by
-  classical
   have hsurj : ∀ K, ∃ a, linkTypes.close a = K := alexanderTheorem_linkTypes
   refine ⟨fun K => normTr T s t (lib (hsurj K).choose), fun a =>
     normTr_eq_of_linkType T hs ht (hsurj (linkTypes.close a)).choose_spec, fun G hG => ?_⟩
