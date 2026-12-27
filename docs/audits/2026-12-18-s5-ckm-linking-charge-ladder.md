@@ -104,3 +104,18 @@ Kassel–Turaev, *Braid Groups*, §1.1).
 So the bridge is equivalent to one qualitative statement: the charge is a non-trivial B₂ character read on the
 two-strand rung word. Why the reading is on the two-strand representative and not a link invariant stays open.
 Nothing is adopted, and no block changes.
+
+## 8. Update 2026-12-27: framing repairs the three-strand failure
+
+Owner tap 2026-12-27 10:42:53Z, "Lean + audit PR, ready". Lean: `QOU/StandardModel/FramedLinkingCharge.lean` (no
+sorry; Mathlib only). The writhe is 2·lk plus the self-writhe (the blackboard framing), and only lk is an isotopy
+invariant (Rolfsen, *Knots and Links*, §5.D).
+- `character_eq`: character = u·(sum of inter-component signs) + u·framing.
+- `corrected_stabilise` and `character_stabilise`: a Markov stabilisation adds one self-crossing, so the
+  framing-corrected charge 2u·lk does not change, while the bare character moves by ±u.
+- `corrected_lepton_additive`: on σ₁^{2k}σ₂^{-1} the corrected charge is 2ku, the same as on the rung σ₀^{2k}, so the
+  bridge holds on the three-strand lepton words too.
+
+So the "two-strand word" premise of §7 is dropped. The charge is u′·lk(L) mod 5, a link invariant. Still open: why
+the charge is linear in the linking number. Modelling caveat: the Lean takes the inter/self labels of the crossings
+as data.

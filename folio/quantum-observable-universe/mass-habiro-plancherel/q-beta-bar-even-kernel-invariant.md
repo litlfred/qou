@@ -10,4 +10,4 @@ $$
 2. *The N=2 factor $1 - u^2 = 1 - b^2 \hbar_q^4$ is not bar-even: under $q \mapsto q^{-1}$ it changes by $-\,b^2 \hbar_q^4 (q^4 - 1)$, which is non-zero for $q^4 \neq 1$, $q \neq 1$.*
 3. *The N=2 factor is not even in $t := q - 1$ either: $\hbar_q^4 = t^4 - 4t^5 + t^6\,\dfrac{10 + 20t + 15t^2 + 4t^3}{(1+t)^4}$ exactly.*
 
-The aether variable $u$ has a double zero at $q = 1$. Bar-evenness is the property under which an expansion in integer powers of $u$ is expected to avoid a $\sqrt{u}$ branch; items 2 and 3 record that the N=2 factor of the $\mathfrak{Q}_\beta$ ladder does not have it, in either reading.
+The aether variable $u$ has a double zero at $q = 1$, but it is not bar-even itself: $q \mapsto q^{-1}$ sends it to $q^2 u$. Items 2 and 3 show the effect on the N=2 factor of the $\mathfrak{Q}_\beta$ ladder, which is not bar-even in either reading. The variable that goes with bar-evenness is $q\,u$ ([ladder variable](#prop:bar-even-ladder-variable)).

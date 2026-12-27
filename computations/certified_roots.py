@@ -1,6 +1,6 @@
 """Certified roots for the non-exact-compute drain (milestone qou-sdx0, bean qou-sdx8).
 
-Two drop-ins for iterative root finders, each returning values whose error is
+Three drop-ins for iterative root finders, each returning values whose error is
 bounded by an enclosure rather than by a convergence heuristic:
 
 * ``poly_roots(coeffs)`` replaces ``mp.polyroots`` for a polynomial whose
@@ -21,6 +21,10 @@ bounded by an enclosure rather than by a convergence heuristic:
   ``df_arb`` the derivative's enclosure over ``[lo, hi]`` must exclude 0, which
   also proves the root unique there. The returned value is labelled
   ``"bracketed"`` in the certificate: a transcendental root, enclosed, not exact.
+
+* ``enclose_system_root(f, start)`` does the same for a square system. ``f`` maps a
+  list of ``Dual`` numbers (an Arb ball with its gradient) to a list of ``Dual``.
+  The returned balls are PROVED by the Krawczyk test to contain exactly one root.
 """
 from __future__ import annotations
 
@@ -29,7 +33,7 @@ from typing import Callable, Optional, Sequence
 
 import mpmath
 from mpmath import mp
-from flint import acb, acb_poly, arb, ctx, fmpq, fmpq_poly
+from flint import acb, acb_poly, arb, arb_mat, ctx, fmpq, fmpq_poly
 
 
 def _frac(x) -> Fraction:
@@ -205,6 +209,88 @@ def bracket_real_root(f_arb: Callable[[arb], arb], lo, hi, dps: Optional[int] = 
         ctx.prec = old
 
 
+class Dual:
+    """An Arb ball with its gradient: forward-mode derivatives, enclosed."""
+
+    __slots__ = ("v", "g")
+
+    def __init__(self, v, g):
+        self.v, self.g = v, g
+
+    def __add__(self, o):
+        if isinstance(o, Dual):
+            return Dual(self.v + o.v, [a + b for a, b in zip(self.g, o.g)])
+        return Dual(self.v + o, self.g)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Dual(-self.v, [-a for a in self.g])
+
+    def __sub__(self, o):
+        return self + (-o)
+
+    def __mul__(self, o):
+        if isinstance(o, Dual):
+            return Dual(self.v * o.v, [a * o.v + self.v * b for a, b in zip(self.g, o.g)])
+        return Dual(self.v * o, [a * o for a in self.g])
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, o):
+        if isinstance(o, Dual):
+            r = self.v / o.v
+            return Dual(r, [(a - r * b) / o.v for a, b in zip(self.g, o.g)])
+        return Dual(self.v / o, [a / o for a in self.g])
+
+    def log(self):
+        return Dual(self.v.log(), [a / self.v for a in self.g])
+
+
+def enclose_system_root(f: Callable, start: Sequence, dps: int = 30, steps: int = 60) -> list:
+    """Balls proved to contain exactly one root of the square system ``f(x) = 0``.
+
+    ``f`` maps a list of ``Dual`` to a list of ``Dual`` of the same length, with every
+    constant exact or a ball. Midpoint iteration only proposes a centre ``m``. The proof is
+    the Krawczyk test: with ``X`` a box around ``m`` and ``Y`` an approximate inverse of the
+    Jacobian at ``m``, ``K = m - Y f(m) + (1 - Y f'(X)) (X - m)`` inside the interior of ``X``
+    proves that ``X`` holds exactly one root, and that it lies in ``K``. Raises
+    ``ValueError`` if the test does not close."""
+    n = len(start)
+    old = ctx.prec
+
+    def jet(x):
+        out = f([Dual(xi, [arb(int(i == j)) for j in range(n)]) for i, xi in enumerate(x)])
+        return arb_mat([[o.v] for o in out]), arb_mat([o.g for o in out])
+
+    try:
+        ctx.prec = max(64, int((dps + 20) * 3.33))
+        m = [arb(x).mid() for x in start]
+        tol = arb(10) ** (-(dps + 5))
+        for _ in range(steps):
+            v, jac = jet(m)
+            move = jac.solve(v)
+            m = [(m[i] - move[i, 0]).mid() for i in range(n)]
+            if not all(x.is_finite() for x in m):
+                raise ValueError("the proposed centre left the domain of f")
+            if all(abs(move[i, 0]) < tol for i in range(n)):
+                break
+        v, jac = jet(m)
+        inv = jac.inv()
+        y = arb_mat([[inv[i, j].mid() for j in range(n)] for i in range(n)])
+        step = y * v
+        rad = arb(10) ** (-dps)
+        box = [arb(x, rad) for x in m]
+        slack = arb_mat([[arb(int(i == j)) for j in range(n)] for i in range(n)]) - y * jet(box)[1]
+        spread = slack * arb_mat([[arb(0, rad)] for _ in range(n)])
+        k = [m[i] - step[i, 0] + spread[i, 0] for i in range(n)]
+        if not all(b.contains_interior(x) for b, x in zip(box, k)):
+            raise ValueError("Krawczyk test did not close: no root proved near the start")
+        return k
+    finally:
+        ctx.prec = old
+
+
 def _self_test() -> int:
     with mp.workdps(40):
         return _self_test_body()
@@ -222,6 +308,13 @@ def _self_test_body() -> int:
     fails += not abs(x - mp.sqrt(2)) < mp.mpf(10) ** -38
     y = bracket_real_root(lambda t: t.bessel_j(0), 2, 3)
     fails += not abs(y - mp.besseljzero(0, 1)) < mp.mpf(10) ** -38
+    u, w = enclose_system_root(lambda z: [z[0] * z[0] + z[1] * z[1] + (-2), z[0].log() - z[1].log()], [2, 1])
+    fails += not (u.contains(1) and w.contains(1) and u.rad() < arb(10) ** -30)
+    try:
+        enclose_system_root(lambda z: [z[0] * z[0] + 1], [2])  # no real root
+        fails += 1
+    except (ValueError, ZeroDivisionError):
+        pass
     print("certified_roots self-test:", "ok" if not fails else f"{fails} FAIL")
     return fails
 

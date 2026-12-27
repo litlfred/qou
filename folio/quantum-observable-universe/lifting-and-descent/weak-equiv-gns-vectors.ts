@@ -6,6 +6,7 @@ export default remark({
   title: "GNS vectors across brane levels",
   uses: ["prop:weak-equiv-invariance", "prop:vacuum-state"],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-27", body: "The closing claim that the GNS data seen from two levels would agree is withdrawn (owner card 2026-12-27): descent is not multiplicative, so only values of single observables agree." },
     {
       kind: "status",
       date: "2026-12-11",
