@@ -45,3 +45,14 @@ Read at head b4bb6243418e6fe540bc3a71f7dee1c5af466a14 against Definitions 2.2 to
 - **What is left.** The source asks for exactly `2k` curves, two for each torus. The Lean gives finitely many, so "complete implies that `2k` such curves exist" is not yet proved. The heading of the file says this, but the docstring of the theorem does not. Either the label keeps "part; missing: exactly two curves for each torus", or the step is proved: a ℤ-basis of the lattice of shifts of a cusp consists of two primitive shifts, `exists_primitive` and the line construction give a simple curve for each, and `label_eq` shows that the two classes generate.
 
 Compiled here with `-DautoImplicit=false`: all files that changed since e8a9efc575 and what imports them. 560 theorems of the `Angled` and `CuspLink` files use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+## Second reading of the two curves for each torus, 2026-12-27, by "Prove cited formal-group results in Lean"
+
+Read at head 2e773b19c07db54d814335717aa2f17c20e436ff, the difference from b4bb624341. **Agrees with Definition 2.4 and Proposition 2.5; the label without "part" is right.** Signed.
+
+- `Cusp G`: the triangles of the vertex links, one for each corner, modulo the gluing along sides. These are the components of the links, one for each torus.
+- The first clause: complete if and only if there are two closed simple curves in each component, with holonomy zero, that together span the homology. With `k` components these are the source's `2k` curves. A curve belongs to the component of its first segment, and a walk does not leave its component (`cuspOf_eq_of_reach`).
+- `exists_shift_basis`, `exists_simple_pair`, `exists_simple_pairs`: the statements say what the text says. The other clauses are unchanged.
+- Still cited, and said so in the heading: "complete" is "quotient of ℍ³ by isometries"; its equivalence with completeness of the distance is the theorem of Killing and Hopf.
+
+Compiled here with `-DautoImplicit=false`: the 52 files that changed or import a changed file. `futer_gueritaud_proposition_2_5` and `exists_simple_pairs` use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
