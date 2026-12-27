@@ -1,6 +1,6 @@
 Near the unit matrix, $\mathrm{SL}_2$ is cut down to a point by three equations, $\beta = 0$, $\gamma = 0$, $\alpha = 1$. The quantum versions of these three elements still form a regular sequence, and they commute up to powers of $q$. They give a resolution of the bimodule $A$ of length $3$. Going through the resolution, the value $\alpha = 1$ moves to $\alpha = q^2$; this shift is what $\nu$ records.
 
-The relations of $A$ are $\alpha\beta = q\beta\alpha$, $\alpha\gamma = q\gamma\alpha$, $\beta\delta = q\delta\beta$, $\gamma\delta = q\delta\gamma$, $\beta\gamma = \gamma\beta$, $\alpha\delta = 1 + q\beta\gamma$ and $\delta\alpha = 1 + q^{-1}\beta\gamma$. The coproduct is that of a $2 \times 2$ matrix with rows $(\alpha, \beta)$ and $(\gamma, \delta)$, and the antipode is $S(\alpha) = \delta$, $S(\beta) = -q^{-1}\beta$, $S(\gamma) = -q\gamma$, $S(\delta) = \alpha$. We write $\Delta(a) = \sum a_1 \otimes a_2$.
+The relations of $A$ are $\alpha\beta = q\beta\alpha$, $\alpha\gamma = q\gamma\alpha$, $\beta\delta = q\delta\beta$, $\gamma\delta = q\delta\gamma$, $\beta\gamma = \gamma\beta$, $\alpha\delta = 1 + q\beta\gamma$ and $\delta\alpha = 1 + q^{-1}\beta\gamma$. The coproduct is that of a $2 \times 2$ matrix with rows $(\alpha, \beta)$ and $(\gamma, \delta)$, and the antipode is $S(\alpha) = \delta$, $S(\beta) = -q^{-1}\beta$, $S(\gamma) = -q\gamma$, $S(\delta) = \alpha$. One writes $\Delta(a) = \sum a_1 \otimes a_2$.
 
 **Step 1: a regular sequence.** The monomials $\alpha^n\beta^i\gamma^j$ and $\delta^n\beta^i\gamma^j$ form a basis of $A$ over $R$. Right multiplication by $\beta$ or by $\gamma$ raises one exponent by one. So $x\beta = 0$ implies $x = 0$, and $x\gamma \in A\beta$ implies $x \in A\beta$. Modulo $A\beta + A\gamma$ there remain the powers $\alpha^n$, $n \in \mathbb{Z}$, with $\alpha^{-1} = \delta$, and right multiplication by $\alpha$ moves $\alpha^n$ to $\alpha^{n+1}$. Let $l \in R$ and $x(\alpha - l) \in A\beta + A\gamma$. The coefficients $x_n$ of $x$ at $\alpha^n$ satisfy $x_n = l\,x_{n+1}$, and only finitely many are nonzero, so all vanish and $x \in A\beta + A\gamma$. Thus $\beta, \gamma, \alpha - l$ is a regular sequence for right multiplication.
 
@@ -19,7 +19,7 @@ d_2(x, y, z) &= \bigl(y(a - ql) - xc,\ \ xb + z(a - ql),\ -q(yb + zc)\bigr),\\
 d_3(w) &= \bigl(w(a - q^2l),\ q\,wc,\ -q\,wb\bigr).
 \end{aligned}
 $$
-The rule $(a - qr)b = q\,b(a - r)$, and the same rule for $c$, make this a complex; they are the reason why $l$ is replaced by $ql$ and then by $q^2l$. It is exact. Suppose $d_1(x, y, z) = 0$. Then $z(a - l) \in Eb + Ec$, so $z \in Eb + Ec$, and subtracting a value of $d_2$ we reach $z = 0$. Now $yc \in Eb$, so $y \in Eb$, and subtracting another value we reach $y = 0$. Then $xb = 0$ and $x = 0$. Suppose $d_2(x, y, z) = 0$. Then $zc = -yb$ gives $z = wb$ for some $w$, and $(y + wc)b = 0$ gives $y = -wc$. Adding $q^{-1}d_3(w)$ we reach $y = z = 0$, and then $xb = 0$. Finally $d_3$ is injective because $wb = 0$ implies $w = 0$.
+The rule $(a - qr)b = q\,b(a - r)$, and the same rule for $c$, make this a complex; they are the reason why $l$ is replaced by $ql$ and then by $q^2l$. It is exact. Suppose $d_1(x, y, z) = 0$. Then $z(a - l) \in Eb + Ec$, so $z \in Eb + Ec$, and subtracting a value of $d_2$ one reaches $z = 0$. Now $yc \in Eb$, so $y \in Eb$, and subtracting another value one reaches $y = 0$. Then $xb = 0$ and $x = 0$. Suppose $d_2(x, y, z) = 0$. Then $zc = -yb$ gives $z = wb$ for some $w$, and $(y + wc)b = 0$ gives $y = -wc$. Adding $q^{-1}d_3(w)$ one reaches $y = z = 0$, and then $xb = 0$. Finally $d_3$ is injective because $wb = 0$ implies $w = 0$.
 
 **Step 3: the resolution of the bimodule $A$.** Put $E = A^e$ and $\Delta'(a) = \sum a_1 \otimes S(a_2)$. This is a homomorphism of algebras $A \to A^e$. The map
 $$
@@ -33,7 +33,7 @@ Let $\pi \colon A^e \to A$, $x \otimes y \mapsto xy$. Then $\pi(e\,\Delta'(a)) =
 $$
 \mathrm{Ext}^3_{A^e}(A, N) \cong N \big/ \bigl(bN + cN + (a - q^2)N\bigr),
 $$
-naturally in $N$. We now describe the subgroup on the right without coordinates.
+naturally in $N$. One now describes the subgroup on the right without coordinates.
 
 Let $\chi$ be the character with $\chi(\alpha) = q^2$, $\chi(\delta) = q^{-2}$, $\chi(\beta) = \chi(\gamma) = 0$. Then
 $$
@@ -49,7 +49,7 @@ the second by $(*)$. So $\tau$ vanishes on $K = bA^e + cA^e + (a - q^2)A^e$. In 
 
 For $N = A^e$ this gives $\mathrm{Ext}^3_{A^e}(A, A^e) = A^e/K \cong A$ by $\tau$, and the first formula for $\tau$ is the action stated in item 3.
 
-For general $N$ the subgroup is $KN$. It contains $un - n\nu(u)$, because $\tau(u \otimes 1 - 1 \otimes \nu(u)) = 0$. Conversely let $e = \sum u \otimes v$ with $\sum v\nu(u) = 0$. In $A^e$ we have $(1 \otimes \nu(u))(1 \otimes v) = 1 \otimes v\nu(u)$, so
+For general $N$ the subgroup is $KN$. It contains $un - n\nu(u)$, because $\tau(u \otimes 1 - 1 \otimes \nu(u)) = 0$. Conversely let $e = \sum u \otimes v$ with $\sum v\nu(u) = 0$. In $A^e$ one has $(1 \otimes \nu(u))(1 \otimes v) = 1 \otimes v\nu(u)$, so
 $$
 e\,n = \sum \bigl(u \otimes 1 - 1 \otimes \nu(u)\bigr)(1 \otimes v)\,n ,
 $$

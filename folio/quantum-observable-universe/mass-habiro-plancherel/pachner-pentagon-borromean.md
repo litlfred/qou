@@ -2,4 +2,4 @@
 
 The Borromean complement is the union of two regular ideal octahedra \cite{adams1985hyperbolic}, and splitting each octahedron into four ideal tetrahedra around a diagonal gives an 8-tetrahedron decomposition. State sums are compared across triangulations through Pachner moves \cite{pachner1991}, and invariance under the 2–3 move requires $\Phi_q$ to satisfy the Pentagon identity. The conjecture identifies the $h^4 = -3/4$ coefficient categorically with the state-sum evaluation of this 8-tetrahedron network.
 
-*Forward reference (Chapter 12C).* The pentagon identity at adjacent jet levels is [Pentagon identity at adjacent jet levels: $\widehat U \widehat V = q\,\widehat V \widehat U$](#conj:pentagon-uv-commutation).
+*Forward reference (Chapter 12C).* The pentagon identity at adjacent jet levels is [the proposition on where the pentagon $q$ comes from](#prop:pentagon-uv-commutation).

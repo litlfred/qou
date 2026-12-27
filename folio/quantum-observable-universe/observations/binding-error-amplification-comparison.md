@@ -11,7 +11,7 @@ defect of two large, nearly equal masses. For the light nuclei
 
 A bound-state mass predicted to $0.1\%$ — already a demanding target for a
 dimensionless nuclear mass ratio
-([binding-scale Catalan conjecture](#conj:binding-scale-catalan)) —
+(with the chosen [Borromean energy scale](#def:binding-scale-catalan)) —
 therefore yields a binding energy wrong by tens of percent
 ($0.1\% \times 843 \approx 84\%$ for the deuteron). The amplification is
 worst for the lightest, most weakly bound nuclei.
