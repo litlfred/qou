@@ -29,7 +29,7 @@ $$
 
 Because the denominator $(q^2 + 1)^2$ is not a monomial in $q$, $\mathcal{W}(q)$ does not lie in $\mathbb{Z}[q^{\pm 1/2}]$.
 
-The single-crossing Skein amplitude is the Hecke bridge $h_1 = q - q^{-1}$, the coefficient of $L_0$ in the Skein relation below; it appears as the coupling at each crossing of the $T_{3,5}$ braid. Its square is $h_1^2 = [2]_q^2 - 4 = s^2([2]_q + 2)$ with $s^2 = [2]_q - 2 = q - 2 + q^{-1}$, so a rate carrying the single-crossing factor $s^2$, as in [the Fermi-theory comparison](#rem:hadron-half-life-fermi), carries the extra factor $[2]_q + 2$ when written with $h_1^2$. The full vertex factor is the Markov trace $\mathcal{W}(q)$ of all $10$ crossings, not $h_1^2$.
+The single-crossing Skein amplitude is the Hecke bridge $h_1 = q - q^{-1}$, the coefficient of $L_0$ in the Skein relation below; it appears as the coupling at each crossing of the $T_{3,5}$ braid. Its square is $h_1^2 = [2]_q^2 - 4 = s^2([2]_q + 2)$ with $s^2 = [2]_q - 2 = q - 2 + q^{-1}$, so a single-crossing factor written with $s^2$ converts to $h_1^2$ by the factor $[2]_q + 2$. The full vertex factor is the Markov trace $\mathcal{W}(q)$ of all $10$ crossings, not $h_1^2$.
 
 **The $10$-crossing budget**
 
@@ -68,19 +68,28 @@ The involution $q \mapsto q^{-1}$ on the Iwahori–Hecke algebra relates $\beta^
 | antineutrino $K_{0_1}^{\sigma}$ | neutrino $K_{0_1}$ |
 | $\mathcal{S}_{ab}(q)$ | $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ |
 
-This $\mathbb{Z}/2$ acts on the pair Skein mass formula:
+This $\mathbb{Z}/2$ acts on the [pair Skein mass](#lem:pair-skein-mass-formula), the Markov trace at $z = q^3/(q^2+1)$ of the crossing element $\mu_a\sigma + \mu_b\sigma^{-1}$:
 
 $$
   \mathcal{S}_{ab}(q)
-  = \frac{q \mu_a + q^{-1} \mu_b}{q^{1/2} + q^{-1/2}}
-  \xrightarrow{q \leftrightarrow q^{-1}} 
-  \mathcal{S}_{ba}(q)
-  = \frac{q \mu_b + q^{-1} \mu_a}{q^{1/2} + q^{-1/2}}
+  = \mathrm{tr}_M\!\left(\mu_a\,\sigma + \mu_b\,\sigma^{-1}\right)
+  = \frac{q^{3} \mu_a + q^{-1} \mu_b}{q^{2} + 1}
+  \xrightarrow{q \mapsto q^{-1}} 
+  \mathcal{S}_{ab}(q^{-1})
+  = \frac{q^{-3} \mu_a + q \mu_b}{q^{-2} + 1}
+  = \frac{q^{3} \mu_b + q^{-1} \mu_a}{q^{2} + 1}
+  = \mathcal{S}_{ba}(q)
 $$
 
-These are distinct when $\mu_a \neq \mu_b$. The asymmetry $\mathcal{S}_{ab} - \mathcal{S}_{ba} = (q - q^{-1})(\mu_a - \mu_b)/(q^{1/2} + q^{-1/2})$ is the weak asymmetry. This drives the $Q$-value.
+Multiplying the numerator and denominator of $\mathcal{S}_{ab}(q^{-1})$ by $q^2$ gives $\mathcal{S}_{ba}(q)$. These are distinct when $\mu_a \neq \mu_b$. The asymmetry is
 
-Note that the pair-Skein expression above uses the bar-symmetric denominator $q^{1/2}+q^{-1/2}$ rather than the reciprocal of the Markov parameter $z = q^3/(q^2+1)$: the symmetry $\mathcal{S}_{ba}(q) = \mathcal{S}_{ab}(q^{-1})$ relies on the $q \leftrightarrow q^{-1}$ invariance of $q^{1/2}+q^{-1/2}$, which $z = q^3/(q^2+1)$ does not satisfy. Re-deriving the pair-Skein weighting at $z = q^3/(q^2+1)$ remains open.
+$$
+  \mathcal{S}_{ab} - \mathcal{S}_{ba}
+  = \frac{(q^{3} - q^{-1})(\mu_a - \mu_b)}{q^{2} + 1}
+  = (q - q^{-1})(\mu_a - \mu_b),
+$$
+
+since $q^3 - q^{-1} = (q - q^{-1})(q^2 + 1)$. It is the Hecke bridge $h_1 = q - q^{-1}$ times the weight difference, because $\sigma - \sigma^{-1} = h_1$ in $H_2(q)$. This is the weak asymmetry, and it drives the $Q$-value. At $q = 1$ both orderings give the mean $(\mu_a + \mu_b)/2$ and the asymmetry vanishes. The closed form, its value at $q = 1$ and the asymmetry are those of [the pair Skein mass lemma](#lem:pair-skein-mass-formula); the symmetry follows from the closed form as shown.
 
 **The lepton pair from $T_{3,5}$ decomposition**
 

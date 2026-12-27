@@ -23,13 +23,15 @@ See `GroundRingAnnotations.lean`.
 
 namespace QOU.Archimedean
 
-/-- The Skein amplitude for a single crossing change:
-    s(q) = q^{1/2} − q^{−1/2}. -/
+/-- The half-power difference s(q) = q^{1/2} − q^{−1/2}, whose square
+    s² = [2]_q − 2 = q − 2 + q⁻¹ is the single-crossing decay coupling.
+    It is not the Skein coefficient, which in the Hecke relation
+    [L₊] − [L₋] = (q − q⁻¹)[L₀] is q − q⁻¹. -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
 noncomputable def skein_amplitude (q : ℝ) : ℝ :=
   q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))
 
-/-- The double beta decay rate is proportional to s⁴. -/
+/-- The double beta decay rate is proportional to s⁴ = (s²)² = ([2]_q − 2)². -/
 -- Ref: [leitner2026] Ch. 7, §strangelet-double-beta
 noncomputable def double_beta_rate (q : ℝ) : ℝ :=
   (skein_amplitude q) ^ 4
