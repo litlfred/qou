@@ -1,12 +1,11 @@
 ---
 # qou-zljf
-$schema: bean/1.0.0
 title: Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-22T22:28:45Z
+updated_at: 2026-12-27T08:18:00Z
 parent: b9cj
 ---
 
@@ -31,3 +30,8 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22 slice merged, claim released
 PR #17502 is on main: the finite Hecke part is prop:blockwise-functional-calculus, with proof.
 Still open: the archimedean part of the conjecture.
+
+
+
+## 2026-12-27 08:18Z claimed
+Claimed by 'Derive shell closures and magic numbers': the archimedean part (convergence, the q-Gaussian identification, the Fourier transform).
