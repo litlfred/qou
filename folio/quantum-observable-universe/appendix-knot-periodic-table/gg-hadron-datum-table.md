@@ -28,7 +28,7 @@ Because $y_{(1,1,1)} = 0$ identically, the $6 \times 6$ bilinear trace form $G_{
 - *Specht modules and characters*: the irreducible blocks of $H_3(q)$ are labelled by the partitions $(3)$, $(2,1)$ and $(1,1,1)$ of $3$. The character $\chi^\lambda(W)$ is the trace of $W$ on block $\lambda$, and $y_\lambda$ is the weight that block carries in $\operatorname{tr}_M$.
 - *Alternating radical*: the elements on which the trace form vanishes identically. It is one-dimensional here because the block $(1,1,1)$ has weight $y_{(1,1,1)} = 0$.
 - *Shadow price*: a dual variable of the operator-selection linear program. It measures how much the objective changes when the matching constraint is relaxed, and a positive value marks a block the word saturates.
-- *Linking neutrality*: the word carries no net linking number, so it has no net $U(1)$ charge. The charged pion $\sigma_0^2$ has linking number $+1$ and fails it.
+- *Linking neutrality*: the word carries no net linking number, so it has no net $U(1)$ charge. The mass word $\sigma_0^2$ of the charged pion $\pi^+$ has linking number $+1$ and fails it.
 - *Character positivity*: every character of a block with nonzero weight is non-negative. "Multi-level" means the test is repeated at each level $m$ of the strand tower. This is the framework's confinement test.
 - *Colour-valence cap* $M_{\mathrm{T3}}(A) = 3\lfloor A/2 \rfloor$: the largest number of pair bonds $V^3$ allowed between the $A$ nucleons of a nucleus.
 - *Log-trace binding*: $B_A = -E_0^{\mathrm{tower}} \ln r_A$, where $r_A$ is the trace of the bonded word divided by the trace of the free nucleons. A ratio below $1$ means the nucleus is bound.

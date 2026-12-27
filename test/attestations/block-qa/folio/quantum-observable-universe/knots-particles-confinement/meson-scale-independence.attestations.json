@@ -405,6 +405,22 @@
         "severity": "info",
         "evidence": "Statement and three proof steps compared with lean.ref (meson_scale_independence): ratio conditions as b m_i = a m_j, rescaling by every c > 0, and the factor 2 for a different pion mass. The paragraphs after the statement are commentary; the Hopf-link volume there is volume_values, part 2",
         "notes": "Re-read after the volume paragraph changed; read by a session, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "3121a0199396",
+          "ts": "19673d1f708e",
+          "lean": "a83d414de067"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e4875da52a90d240c82457172a7ab13e45501e4",
+        "evidence": "Re-reviewed after the meson wording sync with #20780 (def:categorical-meson now names sigma_0^{±2} the mass word of a charged meson). Only two non-statement paragraphs changed: 'adding crossings to the meson word' -> 'to the mass word of a charged meson', and 'the Hopf link L_+, the binding topology of the meson' -> 'the closure of the mass word of a charged meson'. The italic statement is unchanged. Lean QOU.ParticleInteractions.meson_scale_independence (meson-scale-independence.lean) proves over an ordered CommRing that for any positive assignment m satisfying a set of homogeneous ratio constraints b*m_i = a*m_j, every c>0 gives a positive rescaled assignment satisfying them, and some positive assignment satisfying them has a different pion mass (c=2, linear_combination); this is exactly the narrative statement. The Hopf-volume paragraph is labelled in both the .md and the Lean docstring as a cited fact not formalised. No sorry; Lean unchanged.",
+        "notes": "Meson definition sync (#20780), defsync-meson PR"
       }
     ],
     "proof-rater-strategy-clarity": [
