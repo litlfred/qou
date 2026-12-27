@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qfnb",
+  "dcterms:title": "Prove the remaining H5/H6 characters are non-negative in the B10 reading-3 window, and the (3,1) failure of the reverse word exactly",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-27T01:56:17Z",
+  "dcterms:modified": "2026-12-27T01:56:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qfnb--prove-the-remaining-h5h6-characters-are-non-negati.md"
+  },
+  "dcterms:description": "Follow-up to qou-prsx. Prove that every other character of B10 and its reverse is non-negative inside the window [threshold, first failure root], and turn the reverse word's (3,1)-character failure near q ≈ 1.4267, now numeric only, into an exact root with a rational bracket. Work over a commutative ring with q·qi = 1, using exact arithmetic only.\n\nClaimed 2026-12-27 01:57Z by 'Derive shell closures and magic numbers'."
+}
