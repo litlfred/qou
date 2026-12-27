@@ -1,3 +1,4 @@
+import QOU.Core.FiveTwoEdgeProduct
 import QOU.Transcendental.HyperbolicVolume.Angled.FiveTwoVolumeMax
 import QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluingCriterion
 
@@ -25,59 +26,6 @@ open QOU.Archimedean.IdealPoincare.PlacedIdealGluing QOU.Knot.FiveTwoVolume
 /-- The shape parameters of `n` tetrahedra of the same shape `y`. -/
 noncomputable def sameShape (n : ℕ) (y : ℂ) (x : Fin n × Fin 3) : ℂ := ![y, 1 / (1 - y), (y - 1) / y] x.2
 
-theorem isShape_sameShape (n : ℕ) {y : ℂ} (hy : 0 < y.im) : IsShape (sameShape n y) := fun _ => ⟨hy, rfl, rfl⟩
-
-/-- One flag on each of the three edges. -/
-def ftEdges : Fin 3 → Flag 3 := ![(0, 0, 1), (0, 0, 2), (0, 1, 3)]
-
-theorem onDifferentEdges_ftEdges : OnDifferentEdges ftGluing ftEdges := by
-  have hp : ∀ a, ftGluing.next^[![7, 6, 5] a] (ftEdges a) = ftEdges a := by decide
-  have h7 : ∀ a, 0 < (![7, 6, 5] : Fin 3 → ℕ) a ∧ (![7, 6, 5] : Fin 3 → ℕ) a ≤ 7 := by decide
-  have key : ∀ a b, a ≠ b → ∀ m : Fin 7, ftGluing.next^[m] (ftEdges a) ≠ ftEdges b ∧
-      ftGluing.next^[m] (ftEdges a) ≠ flip (ftEdges b) := by decide
-  have red : ∀ a m, ∃ k : Fin 7, ftGluing.next^[m] (ftEdges a) = ftGluing.next^[k] (ftEdges a) := fun a m =>
-    ⟨⟨m % (![7, 6, 5] : Fin 3 → ℕ) a, (Nat.mod_lt _ (h7 a).1).trans_le (h7 a).2⟩,
-      ((show Function.IsPeriodicPt ftGluing.next _ (ftEdges a) from hp a).iterate_mod_apply m).symm⟩
-  intro a b hab
-  constructor <;> intro hm <;> obtain ⟨m, hm⟩ := (mem_cycleFlags ftGluing_wellFormed).1 hm <;>
-    obtain ⟨k, hk⟩ := red a m
-  · exact (key a b hab k).1 (hk.symm.trans hm)
-  · exact (key a b hab k).2 (hk.symm.trans hm)
-
-/-- **The products around the edges** are `1` at every root of the cubic that is not `0` or `1`. -/
-theorem edgeProd_fiveTwo {y : ℂ} (h0 : y ≠ 0) (h1 : 1 - y ≠ 0) (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) (φ : Flag 3)
-    (hφ : φ.2.1 ≠ φ.2.2) : edgeProd ftGluing (sameShape 3 y) φ = 1 := by
-  have h2 : y - 1 ≠ 0 := fun h => h1 (by linear_combination -h)
-  have hne : ∀ x, sameShape 3 y x ≠ 0 := by
-    rintro ⟨i, c⟩
-    fin_cases c
-    · exact h0
-    · exact one_div_ne_zero h1
-    · exact div_ne_zero h2 h0
-  -- the shape parameters as elements of the additive group of units
-  let u : Fin 3 × Fin 3 → Additive ℂˣ := fun x => Additive.ofMul (Units.mk0 _ (hne x))
-  have ht : ∀ i, ∑ c, u (i, c) = Additive.ofMul (-1) := fun i => by
-    rw [Fin.sum_univ_three]
-    apply Additive.toMul.injective
-    ext
-    change y * (1 / (1 - y)) * ((y - 1) / y) = -1
-    rw [show y - 1 = -(1 - y) by ring]
-    field_simp
-  have hs := (edge_equations_iff ht).2 ⟨rfl, by
-    apply Additive.toMul.injective
-    ext
-    change 1 / (1 - y) = (y - 1) / y * ((y - 1) / y)
-    rw [div_mul_div_comm, div_eq_div_iff h1 (mul_ne_zero h0 h0)]
-    linear_combination hy⟩ φ hφ
-  have h3 := congrArg (fun a : Additive ℂˣ => ((Additive.toMul a : ℂˣ) : ℂ)) hs
-  rw [edgeSum, cycleSum_eq_sum_range] at h3
-  simp only [toMul_sum, Units.coe_prod] at h3
-  rw [edgeProd]
-  refine Eq.trans ?_ (h3.trans ?_)
-  · rfl
-  · change (-1 : ℂ) * -1 = 1
-    ring
-
 /-- **The glued space of the triangulation `ftGluing` has a complete hyperbolic structure of finite volume** in which the three simplices are ideal tetrahedra of the
 shape `y`. -/
 theorem fiveTwo_complete :
@@ -91,8 +39,17 @@ theorem fiveTwo_complete :
   have h1 : 1 - fiveTwoShape ≠ 0 := fun h => by
     rw [← sub_eq_zero.1 h] at him
     exact him.ne rfl
-  have hz := isShape_sameShape 3 him
-  have hE := edgeProd_fiveTwo h0 h1 fiveTwoShape_cubic
+  have hz : IsShape (sameShape 3 fiveTwoShape) := fun _ => ⟨him, rfl, rfl⟩
+  have h2 : fiveTwoShape - 1 ≠ 0 := fun h => h1 (by linear_combination -h)
+  have hE : ∀ φ : Flag 3, φ.2.1 ≠ φ.2.2 → edgeProd ftGluing (sameShape 3 fiveTwoShape) φ = 1 := fun φ hφ => by
+    have hne : ∀ c, ![fiveTwoShape, 1 / (1 - fiveTwoShape), (fiveTwoShape - 1) / fiveTwoShape] c ≠ 0 := by
+      intro c
+      fin_cases c
+      exacts [h0, one_div_ne_zero h1, div_ne_zero h2 h0]
+    have := congrArg ((↑) : ℂˣ → ℂ) (edgeProd_fiveTwo (u := fun x : Fin 3 × Fin 3 => Units.mk0 _ (hne x.2)) (fun _ => rfl)
+      (fun _ => one_div_mul_cancel h1) (fun _ => div_mul_cancel₀ _ h0) fiveTwoShape_cubic φ hφ)
+    rw [edgeProd, Units.coe_prod] at this
+    exact this
   have hc : ∀ i j : Fin 3, Relation.ReflTransGen (fun a b => ∃ k, (ftGluing.partner a k).1 = b) i j := by
     have : ∀ i j : Fin 3, i = j ∨ (∃ k, (ftGluing.partner i k).1 = j) ∨
         ∃ m, (∃ k, (ftGluing.partner i k).1 = m) ∧ ∃ k, (ftGluing.partner m k).1 = j := by decide

@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "3d9a29353b53d216fc14c618c23f97dfd6bd4b59",
         "evidence": "Compared after the second reader's corrections. Items 1-4 with gluing_criterion: hypotheses WellFormed, connected, n flags on different edges, IsShape, edgeProd = 1; NoReversedEdge is now proved (noReversedEdge_of_wellFormed) and gone from page and Lean. Item 1 = EdgeEquations. Item 2 = IsHyperbolicAtlas A with IsIdealTet and arguments. Item 3 = the statement for all spanning S with curveProd = 1, and IsCompleteAtlasOfFiniteVolume A: the covering of A itself with a measurable set of finite volume mapped onto X, as the page says. Item 4 = the two statements with holonomy of logarithms. Item 5 = edgeProd_fiveTwo and fiveTwo_complete, which now gives finite volume. Not weaker than the page anywhere."
+      },
+      {
+        "field_hash": {
+          "md": "1920abe264ac",
+          "ts": "5601ce487986",
+          "lean": "b465c06be996",
+          "lean_statement": "d152e8d0859b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "413e6c3241b05154a4ed3fd5becf772c360af47b",
+        "evidence": "Compared again after the Lean modules were split: gluing_criterion is unchanged and states items 1 to 4; edgeProd_fiveTwo now holds over every commutative ring and with fiveTwo_complete states item 5. The proof text is unchanged except that Lean names moved to the note."
       }
     ]
   }
