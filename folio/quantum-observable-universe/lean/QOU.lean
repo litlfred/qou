@@ -2986,6 +2986,7 @@ import QOU.Core.IdealTetHermitianFaces
 import QOU.Core.IdealTetSideForms
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.IdealizerNoetherLadder
+import QOU.Core.QCAIndexDimension
 import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.ImQAnchorCarrier
 import QOU.Core.Infra
