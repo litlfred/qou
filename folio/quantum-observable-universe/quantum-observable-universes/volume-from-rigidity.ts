@@ -14,7 +14,7 @@ export default lemma({
     validation: "not_checked",
   },
   title: "Skew pairings are alternating; antisymmetric rank one forces rank two",
-  uses: ["def:quantum-observable-universe", "thm:channel-ranks", "conj:fibre-polynomial-growth"],
+  uses: ["def:quantum-observable-universe", "thm:channel-ranks"],
   proofs: ["prf:volume-from-rigidity"],
   examples: ["ex:frobenius-su2", "ex:dagger-su2", "ex:su2-volume-from-rigidity", "rem:spin-half-representation"],
   tags: ["category-theory", "volume"],

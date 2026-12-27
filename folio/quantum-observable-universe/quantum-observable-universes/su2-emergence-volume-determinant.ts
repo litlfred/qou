@@ -14,6 +14,6 @@ export default lemma({
   },
   title: "Volume constraint forces $\\det(g_V) = 1$",
   tags: ["tannaka-krein", "volume-constraint", "determinant", "sl2"],
-  uses: ["thm:channel-ranks", "conj:fibre-polynomial-growth", "thm:su2-emergence"],
+  uses: ["def:quantum-observable-universe", "thm:channel-ranks", "thm:su2-emergence"],
   proofs: ["prf:su2-emergence-volume-determinant"],
 });

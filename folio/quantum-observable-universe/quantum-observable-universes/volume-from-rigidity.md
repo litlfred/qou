@@ -1,4 +1,4 @@
-**Lemma.** Item 2 counts ranks, and its hypothesis on the ranks holds for the crossing of two fundamental strands, by the [channel ranks](#thm:channel-ranks).
+**Lemma.** Item 2 counts ranks, and its hypothesis on the ranks holds for the crossing of two fundamental strands of a [quantum observable universe](#def:quantum-observable-universe), by the [channel ranks](#thm:channel-ranks), if the fibre is free of finite rank and $\delta$ and $\delta^2 - 4$ are not zero divisors for the loop value $\delta$.
 
 Let $R$ be a commutative ring in which $2$ is invertible, let $M$ be an $R$-module (the fibre of an object $V$), and let $B \colon M \times M \to R$ be a bilinear pairing that changes sign under transposition, $B(w, v) = -B(v, w)$. This is the case for $B = \mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ when $\phi \colon V \xrightarrow{\sim} V^{\vee}$ is a symplectic self-duality, $\phi^{\vee} = -\phi$. Then:
 
