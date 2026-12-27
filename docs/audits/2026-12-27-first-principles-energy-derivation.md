@@ -1065,9 +1065,10 @@ With the third version the count ties at 12 and the action decides. The joined w
 | The same at q = 1.2 | -0.0220 | -0.0176 | 0.803 |
 
 - **One photon letter** acts at q = 1 as (1/9)·(τ_A·τ_B)/2, the pure product of the two isospins with no constant part. If it lowers the energy of a deuteron, it raises that of two neutrons by a third as much. It is one factor of a word and not a closed neutral word, so using it means using a first-order amplitude and not the q-ILP cost.
-- **Neutral photon words** lower the trace in both channels, more for T = 0. The shift falls like (q - 1/q)⁴ as q goes to 1 (from the values at 1.05 and 1.1). The commutators of §5.41 give the same numbers to all digits printed.
+- **Neutral photon words, averaged with their inverses,** lower the trace in both channels, more for T = 0. The shift falls like (q - 1/q)⁴ as q goes to 1 (from the values at 1.05 and 1.1). The commutators of §5.41 give the same numbers to all digits printed.
 - **So the ruled bond does not follow from either.** Its shape needs a crossing of whole nucleons. One photon letter overshoots, because it pushes two neutrons apart. Neutral words undershoot, because they pull two neutrons 0.81 times as strongly.
-- **What does follow, given free crossings between nucleons and the action read separately for each isospin:** the pull is attractive in both channels and larger for the deuteron. That supplies the missing sign and the preference for T = 0. Reading the action for each isospin is a further choice, because the q-ILP uses the full trace. A deuteron would then bind and two neutrons not for 7.80 < v/K < 9.6, if spin plays no part. The number of photons is still not limited, and the size is still κ times a small number with κ unfixed.
+- **A single word does not do this** (correction, found by the alpha and beta thread and checked here). At q = 1.1 one of the two smallest words shifts T = 0 by -3.95·10⁻³ and T = 1 by -5.25·10⁻³, and its inverse by +0.82·10⁻³ and +2.72·10⁻³. So **the cheapest word favours two neutrons, 1.33 times.** The part that changes sign under inversion is the larger one, and only the average removes it.
+- **So neutral photon words favour the deuteron only if words and inverses are averaged.** Picking the cheapest word, as the q-ILP does, gives the wrong pair. With the average, a deuteron would bind and two neutrons not for 7.80 < v/K < 9.6, if spin plays no part and the action is read separately for each isospin. Both are further choices, and the size is not fixed.
 
 ### 5.43 Free photons have no cheapest word
 
@@ -1088,7 +1089,8 @@ Consequences:
 
 - **With free crossings between nucleons the q-ILP has no ground state** at these q.
 - **Charging them at the first level brings back 12 against 16, and no bond.** The same holds if photons are counted at a second level before the action: no photon is then always the cheapest.
-- **So an ordered cost gives either no bond or no ground state.** A bond with a ground state needs a finite price for a photon against the action, which is the unfixed constant ε/κ of §5.1, or a cap on the number of photons in one tick.
+- **So an ordered cost gives either no bond or no ground state.** A cap on the number of photons in one tick would give both, but the cap is then a free number that sets the strength.
+- **A finite price per crossing is not enough if the energy contains the trace itself:** the trace falls geometrically in k and the price grows only linearly (correction, from the alpha and beta thread, `finite-photons.md`). With the logarithm of the trace the question is open.
 - **The logarithm is not defined on every neutral word,** because the full trace takes negative values. E = ε·(crossings) + κ·log(action) therefore needs a rule for those words, even with a finite price.
 
 ### 5.44 The order of the input strands
@@ -1129,6 +1131,8 @@ Consequences:
 - The two zeros are exclusion: such a pair cannot sit at one place. A weight 0 means "forbidden" and not "no pull". The same care is needed for e/q on whole nucleons, where two neutrons get weight 0.
 - 10/9 is a weight of a state and not yet an energy. Turning it into a pull needs a rule, for example the logarithm.
 - **Away from q = 1** spin and isospin cross in opposite ways, so the crossing of a whole quark no longer has just two eigenvalues, and the claim does not apply to it as it stands. §5.45 takes the same weights there and computes the result.
+
+**Photons are already in it** (from the alpha and beta thread). From σ_i S = cS, every braid b gives bS = c^(writhe of b) S. A neutral photon word has writhe 0 and leaves S unchanged, so it adds no pull. For whole quarks this holds at q = 1 only. Neutral words act as 1 for both values of c, so they cannot choose the sign.
 
 **Is it allowed?** The ruling of 2026-12-04 concerns a sum over competing braids, weighted by cost. This sum runs over the orders of one state, so it is a different object. Among its terms the cheapest is still the one with no crossing. Using it as an energy needs the owner's yes, and until then it is a labelled test.
 
