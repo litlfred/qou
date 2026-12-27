@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401, E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 FROZEN = ROOT / "computations/probes/gg_six_strand/six-strand-neutral-selection.witness.json"
 FROZEN_SHA = "4d7df2f5d5df"
@@ -432,7 +433,7 @@ def main() -> int:
         "mirror_identity_failures": len(mirror_bad),
         "H4_orders_seen": orders, "H4_cases": len(h4_rows),
     }
-    print(json.dumps(summary, indent=1))
+    print(json.dumps(summary, indent=1, default=_mpf_strict_json_default))
 
     wb = WitnessBuilder("flavour-sector-tower", engine="python",
                         output_dir=HERE, _script_path=__file__)
