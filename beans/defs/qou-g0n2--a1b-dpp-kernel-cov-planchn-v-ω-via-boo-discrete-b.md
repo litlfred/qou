@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T16:37:35Z
-updated_at: 2026-12-27T03:20:29Z
+updated_at: 2026-12-27T10:59:25Z
 parent: qou-m6dn
 ---
 
@@ -62,3 +62,6 @@ Preregistered (bc289fbdbd) r1(1024) in [0.1597, 0.1607]: got 0.160245, PASS; A(1
 
 
 2026-12-27: independent agreement from categorical-action thread (PR 20388, RESULTS.md section B3 at e9e4793a0b): kappa3 -> <DB, U2>/sqrt3 via (1) Schur p3 tilt A(n) = -(theta^3/2) d_tau E_tau[ln f], (2) Kerov CLT with DL = 0. Same open step as PR 20036: the rim density b(slope) if B = int b(Omega prime); needs local rim lattice statistics, not in held literature.
+
+
+2026-12-27: PR #20551 (diagnostic, preregistered 2b184c8eb5). Rim density b(rho) = (1/2)ln(2pi) rho(1-rho) + sum_{d>=1} ln d sin^2(pi rho d)/(pi d)^2. T2 gradient PASS (A_pred/A_theta = 1.031 at theta=1024, falling); T1 value FAIL at 0.10 bar (Q/sqrt theta = 1.704 vs H_pred 1.877; Aitken 1.894). Closed form r_inf = 3 int_0^pi b(phi/pi) sin 3phi dphi = 0.166113 (kappa3 = 0.287716); exact A(n) gives c = 0.1878 constant n=96..1024. Heuristic (locality of the sqrt n term, local tilt response unproved). Bean stays open: A2 proof needs both steps plus an error bound.
