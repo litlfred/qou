@@ -34,4 +34,33 @@ lemma lintegral_flow_le {F : M → ℝ≥0∞} (hF : Measurable F) {g : ℝ → 
     _ = ENNReal.ofReal T * D := by
         rw [setLIntegral_const, Real.volume_Icc, sub_zero, mul_comm]
 
+/-- **The mean over pairs of a kernel along a path piece and an orbit.** If `∫ F (z, y) dν(y) ≤ D`
+for every `z`, then the mean over `(x, y)` of the integral of `F (a x s, g t y)` over
+`(s, t) ∈ A × [0, T]` is at most `ν(M) · |A| · T · D`. -/
+lemma lintegral_strip_le {F : M × M → ℝ≥0∞} (hF : Measurable F) {g : ℝ → M → M}
+    (hg : ∀ t, MeasurePreserving (g t) ν ν) (hgm : Measurable fun z : M × ℝ => g z.2 z.1)
+    {a : M → ℝ → M} (ham : Measurable fun z : M × ℝ => a z.1 z.2) {D : ℝ≥0∞}
+    (hD : ∀ z, ∫⁻ y, F (z, y) ∂ν ≤ D) {A : Set ℝ} (T : ℝ) :
+    ∫⁻ x, ∫⁻ y, (∫⁻ q in A ×ˢ Icc 0 T, F (a x q.1, g q.2 y)) ∂ν ∂ν ≤
+      ν univ * (volume A * ENNReal.ofReal T * D) := by
+  have hx : ∀ x, ∫⁻ y, (∫⁻ q in A ×ˢ Icc 0 T, F (a x q.1, g q.2 y)) ∂ν ≤
+      volume A * ENNReal.ofReal T * D := fun x => by
+    have hm : Measurable fun z : M × (ℝ × ℝ) => F (a x z.2.1, g z.2.2 z.1) :=
+      hF.comp ((ham.comp (measurable_const.prodMk measurable_snd.fst)).prodMk
+        (hgm.comp (measurable_fst.prodMk measurable_snd.snd)))
+    rw [lintegral_lintegral_swap hm.aemeasurable]
+    calc ∫⁻ q in A ×ˢ Icc 0 T, ∫⁻ y, F (a x q.1, g q.2 y) ∂ν
+        = ∫⁻ q in A ×ˢ Icc 0 T, ∫⁻ y, F (a x q.1, y) ∂ν := by
+          refine lintegral_congr fun q => ?_
+          exact (hg q.2).lintegral_comp (f := fun y => F (a x q.1, y))
+            (hF.comp (measurable_const.prodMk measurable_id))
+      _ ≤ ∫⁻ _ in A ×ˢ Icc 0 T, D := lintegral_mono fun q => hD _
+      _ = volume A * ENNReal.ofReal T * D := by
+          rw [setLIntegral_const, Measure.volume_eq_prod, Measure.prod_prod, Real.volume_Icc,
+            sub_zero]
+          ring
+  calc ∫⁻ x, ∫⁻ y, (∫⁻ q in A ×ˢ Icc 0 T, F (a x q.1, g q.2 y)) ∂ν ∂ν
+      ≤ ∫⁻ _, volume A * ENNReal.ofReal T * D ∂ν := lintegral_mono hx
+    _ = ν univ * (volume A * ENNReal.ofReal T * D) := by rw [lintegral_const, mul_comm]
+
 end MathlibExt.KhesinClosed
