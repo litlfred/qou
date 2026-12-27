@@ -45,17 +45,12 @@ attribute [local instance 50] finNormedRing finNormedAlgebra finCompleteSpace
 
 variable {n k D m : ℕ}
 
-/-- `polyX` satisfies the relations of `𝔤𝔩_{n+1}`, and so does its trace-free part. -/
-private theorem isGl_slX (mon : Num n (k + 1) D) :
-    IsGl (traceFree ((n + 1 : ℕ) : ℂ)⁻¹ (polyX (R := ℂ) mon)) :=
-  isGl_traceFree _ (isGl_polyX (R := ℂ) mon fun m =>
-      isUnit_iff_ne_zero.2 (by exact_mod_cast Nat.succ_ne_zero m))
-
 /-- **The KZ monodromy with the split Casimir of `𝔰𝔩_{n+1}`**, with the polynomials of degree at
 most `k+1` in `n+1` variables at each of `m+1` points. -/
 noncomputable def slKZ (mon : Num n (k + 1) D) (κ : ℂ) (m : ℕ) : BraidGroup m →*
     (Module.End ℂ (Tensor ℂ D (m + 1)))ˣ :=
-  kzBraidRepOf (glR_fourT (n := m + 1) (isGl_slX mon)) κ (glR_equivariant _)
+  kzBraidRepOf (glR_fourT (n := m + 1) (isGl_traceFree ((n + 1 : ℕ) : ℂ)⁻¹ (isGl_polyX (R := ℂ) mon
+    fun d => isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 d.succ_ne_zero)))) κ (glR_equivariant _)
 
 /-- **Toledano Laredo, Corollary 3.6.** The monodromy of the KZ connection of `𝔰𝔩_{n+1}` and of the
 Casimir connection of `𝔤𝔩_{m+1}`, on the polynomials with row degrees `ν`.
@@ -83,13 +78,23 @@ theorem casimir_slKZ (mon : Num n (k + 1) D) (h : ℂ) (ν : Fin (n + 1) → ℕ
   set c : ℂ := ((n + 1 : ℕ) : ℂ)⁻¹ with hc
   have hx := rE_relations (R := ℂ) (m := m) ν
   have h4 : General.FourT (glR (traceFree c (polyX (R := ℂ) mon)) (m + 1)) :=
-      glR_fourT (isGl_slX mon)
+    glR_fourT (isGl_traceFree _ (isGl_polyX (R := ℂ) mon
+    fun d => isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 d.succ_ne_zero)))
   obtain ⟨G, hGc, hG⟩ := casimir_untwist_pairs hx (2 * c) (h / 2)
   refine ⟨G, hGc, fun j => ?_⟩
   obtain ⟨h1, h2⟩ := hG j
   rw [show 2 * Real.pi * Complex.I * (h / 2) = Real.pi * Complex.I * h by ring] at h1
-  have hTL := halfTurnEnd_double (L := L) (casimirPairRest_fourT hx (2 * c)) h4
-    (fun a b hab => colL_rows_traceFree mon hk ν hab) h j
+  -- twice the residues at half the coupling: the general case is quick, the instances are not
+  have hD : ∀ {V W : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] [AddCommGroup W]
+      [Module ℂ W] [FiniteDimensional ℂ W] {Ω : Fin (m + 1) → Fin (m + 1) → Module.End ℂ V}
+      {Ω' : Fin (m + 1) → Fin (m + 1) → Module.End ℂ W} (hΩ : General.FourT Ω)
+      (hΩ' : General.FourT Ω') {M : V →ₗ[ℂ] W}
+      (_ : ∀ a b, a ≠ b → M ∘ₗ Ω a b = ((2 : ℂ) • Ω' a b) ∘ₗ M),
+      M ∘ₗ halfTurnEnd hΩ (h / 2) j = halfTurnEnd hΩ' h j ∘ₗ M := by
+    intro V W _ _ _ _ _ _ Ω Ω' hΩ hΩ' M hM
+    exact genFundOf_double (LinearMap.intertwined M) hΩ hΩ' hM h j
+  have hTL := hD (M := L) (casimirPairRest_fourT hx (2 * c)) h4
+    fun a b hab => colL_rows_traceFree mon hk ν hab
   have hKZ : (slKZ mon h m (σ j) : Module.End ℂ (Tensor ℂ D (m + 1))) =
       permE ℂ D (Equiv.swap j.castSucc j.succ) * halfTurnEnd h4 h j := by
     rw [slKZ, kzBraidRepOf_σ, permHom_apply]; rfl
