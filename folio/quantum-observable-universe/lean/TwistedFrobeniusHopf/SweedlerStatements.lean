@@ -1,11 +1,10 @@
 import TwistedFrobeniusHopf.SweedlerAntipodeFromFrobenius
-import QOU.LiftingDescent.NoncommJet
 
 /-!
 # Sweedler's algebra and the noncommutative first jet: the full statements
 
-Each theorem states every item of one page, from the results of `SweedlerJet`, `SweedlerFrobenius`,
-`SweedlerAntipodeFromFrobenius` and `NoncommJet`, over any commutative ring.
+Each theorem states every item of one page, from the results of `SweedlerJet`, `SweedlerFrobenius`
+and `SweedlerAntipodeFromFrobenius`, over any commutative ring.
 -/
 
 set_option autoImplicit false
@@ -120,8 +119,12 @@ theorem noncommutative_jet :
   ⟨fun A M _ _ _ _ _ => ⟨TrivSqZeroExt.inlHom A M,
       { toFun := TrivSqZeroExt.fst, map_one' := rfl, map_zero' := rfl
         map_mul' := TrivSqZeroExt.fst_mul, map_add' := fun _ _ => rfl },
-      fun _ => rfl, fun _ => rfl, rfl, ncJet_inr_sq A M⟩,
-    fun _ _ _ _ _ x g => skewPrimitive_sq x g,
-    fun _ _ _ _ _ g hg => ⟨by simp, involution_anticommutes_d g hg⟩⟩
+      fun _ => rfl, fun _ => rfl, rfl, fun m => TrivSqZeroExt.inr_mul_inr A m m⟩,
+    fun _ _ _ _ _ x g h hx => by
+      simp only [add_mul, mul_add, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, hx, h,
+        zero_tmul, tmul_zero, zero_add, add_zero, neg_tmul, neg_add_cancel],
+    fun _ _ _ _ _ g hg => ⟨by simp, by
+      simp only [mul_sub, sub_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, hg]
+      abel⟩⟩
 
 end QOU.LiftingDescent
