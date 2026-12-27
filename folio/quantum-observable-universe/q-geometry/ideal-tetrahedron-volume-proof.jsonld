@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-ideal-tetrahedron-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ideal-tetrahedron-volume",
+  "kind": "proof",
+  "title": "Proof of the volume formula for ideal tetrahedra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "text": "ideal-tetrahedron-volume-proof.md",
+  "provenance": "authored"
+}
