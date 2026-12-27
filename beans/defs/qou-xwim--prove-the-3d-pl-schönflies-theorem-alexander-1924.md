@@ -7,7 +7,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-27T00:00:31Z
-updated_at: 2026-12-27T11:53:30Z
+updated_at: 2026-12-27T11:56:49Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,8 @@ The theorem is merged in litlfred/qou#20555 ('every polyhedral 2-sphere in space
 
 ## 2026-12-27 11:54Z one condition left
 No sign-off against Alexander 1924 yet. The second reader found the statement sound but could not open the paper, because the sites that hold it are unreachable from here (litlfred/qou#20285). The reader's points 1 and 3 are answered by PR 20555; point 2 (other ordered fields) has an estimate on the issue. Keep open until someone with access to the paper signs.
+
+
+
+## 2026-12-27 11:57Z source search
+The Edinburgh scan alex11.pdf (PNAS 10, 1924) does not contain 'On the subdivision of 3-space by a polyhedron'. It holds the end of an untitled Alexander article, 'An Example of a Simply Connected Surface…' and 'Remarks on a Point Set Constructed by Antoine'. A candidate substitute is Hatcher, Notes on Basic 3-Manifold Topology, Theorem 1.1, but it treats smooth spheres, so its hypotheses differ from the polyhedral statement. Whether a substitute meets 'done when' is the owner's call.
