@@ -9,11 +9,11 @@ export default proposition({
   title:
     "No balanced-writhe neutral state on two or three strands",
   uses: [
+    "prop:gauge-hecke-braid-three-faithful",
     "conj:physics-sm-completeness-against-qou",
     "conj:gauge-hecke-realization",
   ],
   cites: [
-    "magnus-peluso1969",
     "birman1974",
   ],
   proofs: ["prf:balanced-writhe-neutral-state-low-strands"],
@@ -25,6 +25,7 @@ export default proposition({
     "burau",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "The statement for every three-strand braid is no longer cited: it is prop:gauge-hecke-braid-three-faithful (heckeBraidThree_injective, HeckeTemperleyLieb/GaugeHeckeBraidThreeFaithful.lean)." },
     {
       kind: "status",
       date: "2026-12-14",

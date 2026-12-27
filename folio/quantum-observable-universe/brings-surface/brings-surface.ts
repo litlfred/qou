@@ -82,6 +82,7 @@ export default chapter({
         "bring-cone-reeb-quaternionic-twist",
         "bring-cone-reeb-quaternionic-twist-proof",
         "bring-cone-link-unit-tangent-bundle",
+        "bring-and-exceptional-divisor",
         "tetraplectic-askey-localisation",
         "tetraplectic-sw-localisation-bridge",
         "mi-sw-abelianisation",

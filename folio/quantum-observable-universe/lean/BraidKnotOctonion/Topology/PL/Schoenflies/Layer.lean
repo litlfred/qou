@@ -99,8 +99,8 @@ lemma mem_rim_iff (H : Above Q φ c d) (x : Fin 3 → ℝ) :
     have hxc := level_of_mem ha hb hx
     obtain ⟨u, u', g, -⟩ := H.germ_of_edge he hx
     refine ⟨hxc, mem_closure_iff_nhds.2 fun O hO => ?_⟩
-    obtain ⟨ε₁, h01, hε₁⟩ := exists_small g.near (d x) 0
-    obtain ⟨ε₂, h02, hε₂⟩ := exists_small (p := (· ∈ O)) hO (d x) 0
+    obtain ⟨ε₁, h01, hε₁⟩ := exists_small_comb g.near (d x) 0
+    obtain ⟨ε₂, h02, hε₂⟩ := exists_small_comb (p := (· ∈ O)) hO (d x) 0
     obtain ⟨ε, h0, i1, i2⟩ : ∃ ε > 0, ε ≤ ε₁ ∧ ε ≤ ε₂ := ⟨min ε₁ ε₂, lt_min h01 h02, min_le_left _ _, min_le_right _ _⟩
     have h1 := hε₁ (ε / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith) (by simpa using h01)
     have h2 := hε₂ (ε / 2) 0 (by rw [abs_of_pos (by linarith)]; linarith) (by simpa using h02)
