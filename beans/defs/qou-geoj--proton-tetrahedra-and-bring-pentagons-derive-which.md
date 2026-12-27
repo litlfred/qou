@@ -2,13 +2,13 @@
 # qou-geoj
 $schema: bean/1.0.0
 title: 'Proton tetrahedra and Bring pentagons: derive which of the five coordinates is singled out'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T04:20:00Z
+updated_at: 2026-12-27T04:25:00Z
 parent: qou-geoc
 ---
 
@@ -22,3 +22,10 @@ Notes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diag
 ## Done when
 
 The singled-out coordinate is derived, or recorded as a named choice by litlfred.
+
+## Result, 2026-12-27 (proton-twelve thread; by hand, group theory)
+
+- **Not derivable from Bring's own structure.** The only subgroups of S₅ isomorphic to S₄ are the five point stabilisers (S₄ cannot act transitively on 5 points, since 5 ∤ 24), and they are all conjugate. Any rule built from S₅-invariant data gives an S₅-invariant set of coordinates, which is empty or all five. So no S₅-invariant structure of Bring's surface picks one. Something that breaks S₅ to S₄ has to be added.
+- **It is the same choice as the basepoint rule D4** of `2026-12-04-bring-su2-weyl-deformation-duality.md`: the simplex-vertex basepoint (1,1,1,1,−4) has stabiliser S₄, the stabiliser of the coordinate carrying −4. So one named choice can serve both. N64's time-coordinate choice was not compared in detail.
+- **Given the coordinate, the rest is canonical.** Stab(i) acts on the other four coordinates as S₄ on four points, and the proton's S₄ acts on its four cusps (three strands and the axis). Equivariant bijections between these are unique (the normaliser of S₃ in S₄ is S₃), and Aut(S₄) = Inn(S₄). So the four remaining coordinates match the four cusps uniquely up to the proton's own symmetry. **The singled-out fifth coordinate is not the axis.** The axis is one of the four.
+- Status: waiting for litlfred to record it as a named choice, or for a structure outside Bring that breaks S₅.
