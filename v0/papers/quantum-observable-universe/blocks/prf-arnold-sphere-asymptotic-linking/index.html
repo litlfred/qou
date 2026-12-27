@@ -86,7 +86,6 @@ addEventListener("DOMContentLoaded", () => {
 <li><em>Short path against short path.</em> This part is bounded by assumption. For segments it is at most <code class="language-math math-inline">\tfrac12</code>, as in the case of <code class="language-math math-inline">\mathbb{R}^3</code>.</li>
 </ul>
 <p>After division by <code class="language-math math-inline">ST</code> these parts tend to zero in <code class="language-math math-inline">L^1(\mu\otimes\mu)</code>. The construction of <code class="language-math math-inline">\lambda_\xi</code> uses only the flow in the chart and <code class="language-math math-inline">\mu</code>. So <code class="language-math math-inline">\lambda_\xi</code> does not depend on the short paths, and the formula for the helicity holds for every potential <code class="language-math math-inline">\beta</code>. <code class="language-math math-inline">\square</code></p>
-<p>In Lean: <code>MathlibExt.ArnoldSphere.arnold_sphere_paths</code>, and <code>arnold_sphere</code> for the segments. The steps are <code>divE_Zf</code>, <code>integral_comp_flow_weight</code>, <code>integral_sphere_comp_flow</code>, <code>volS_poleOrbit</code>, <code>area_apply</code>, <code>curl_pull</code>, <code>helicity_decay</code>, <code>Dominated.lintegral_seg_le</code> and <code>Track.asymptotic_linking</code>. By <code>exists_int_chartOrbit</code> the linking integrals of disjoint loops are integers.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

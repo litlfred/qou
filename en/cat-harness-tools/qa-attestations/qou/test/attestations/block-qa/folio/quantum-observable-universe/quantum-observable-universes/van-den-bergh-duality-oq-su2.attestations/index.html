@@ -217,6 +217,22 @@
       },
       &quot;result&quot;: &quot;pass&quot;,
       &quot;evidence&quot;: &quot;Pass, by reading at 2b2d876351; I did not compile it or print axioms (the author reports propext, Classical.choice and Quot.sound; a text search of MathlibExt/QuantumKoszul found no sorry, axiom or native_decide). vanDenBergh_oqSU2 is items 1 and 2 with the same hypotheses: R commutative, q a unit, all bimodules N. Lean writes item 1 for i + j = 3 as an isomorphism from H_j(A, N^nu) to Ext^i(A, N), natural in N; the text has j = 3 - i. hochschild R A j is the j-th left derived functor of N -&gt; N / &lt;un - nu&gt; on left modules over A (x) A^op, which is word for word the definition in the text. It is Tor over A^e, and it agrees with the homology of the bar complex because A is free over R; the text does not need that. twistBimodule is restriction of scalars along u (x) v -&gt; u (x) nu(v), so the left action is unchanged and n.u = n nu(u). The quotient of N^nu by commutators is therefore N / &lt;un - n nu(u)&gt;, and an exact equivalence carries projective resolutions to projective resolutions, so L_jQ(N) = H_j(A, N^nu). Indices recomputed: E^0(K_n) = E^1(K_{n+1}), E^1(K_n) = E^2(K_{n+1}) and E^2(K_n) = ker(E^3(K_{n+1}) -&gt; E^3(P_n)) from E^i(P_n) = 0 for i &lt;= 2; right exactness of E^3 from Ext^4 = 0; the homology at P_{n+1} is that kernel, so L_{n+1}Q(N) = E^2(K_n); two shifts at most give L_jQ(N) = E^{3-j}(N) for 1 &lt;= j &lt;= 3; for j &gt; 3 one lands in E^0(K_{j-3}) inside E^0(P_{j-4}) = 0, which needs j - 3 &gt;= 1. The case j = 0 is right exactness. The Lean steps (shiftHom, topHom, exists_unique_match, derived_eq_zero) are the same argument for a general degree d. The regularity argument for projective coefficients, the first map t -&gt; (bt, ct, (a - 1)t) and the remark on q^2 = 1 are right. Remarks, not defects. 1. In the naturality paragraph, &#39;it does not depend on the choice of the lift&#39; is loose: the isomorphism for one N is built from its resolution without a lift. Clearer: the maps K_n -&gt; K&#39;_n depend on the lift, and the induced square of isomorphisms commutes for any lift. 2. The isomorphisms are additive in Lean, which is what the text states. 3. I did not check the citation of Brown and Zhang against the paper.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bb74e2d634d2&quot;,
+        &quot;ts&quot;: &quot;826d29000552&quot;,
+        &quot;lean&quot;: &quot;52494454969c&quot;,
+        &quot;lean_statement&quot;: &quot;4b64532012b6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:voice-restale-review-2026-12-27&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;da0aaa013f86d701cf99c852e8a0730aaa89babc&quot;,
+      &quot;evidence&quot;: &quot;Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only &#39;we&#39; to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds.&quot;
     }
   ]
 }</pre></dd>

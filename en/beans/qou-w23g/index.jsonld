@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:46:36Z",
-  "dcterms:modified": "2026-12-07T23:46:36Z",
+  "dcterms:modified": "2026-12-27T12:19:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ga2i/",
     "dcterms:identifier": "qou-ga2i",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-w23g--prove-or-refute-conjcs-evaluation-faithfulness.md"
   },
-  "dcterms:description": "Tracking bean for conj:cs-evaluation-faithfulness (folio/quantum-observable-universe/predicted-spectra/cs-evaluation-faithfulness.ts), added for result-completeness case (b). Done when the conjecture is proved here (narrative + Lean + agreement pass), cited as proved elsewhere (provedIn), refuted, or retired to fsh-guts with the owner's consent.\n\n## 2026-12-27 — see qou-s4xp: both natural definitions of Phi_n are settled in Lean drafts (collapse at n >= 1; failure at n = 9 for the winding split). Owner card pending. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD"
+  "dcterms:description": "Tracking bean for conj:cs-evaluation-faithfulness (folio/quantum-observable-universe/predicted-spectra/cs-evaluation-faithfulness.ts), added for result-completeness case (b). Done when the conjecture is proved here (narrative + Lean + agreement pass), cited as proved elsewhere (provedIn), refuted, or retired to fsh-guts with the owner's consent.\n\n## 2026-12-27 — see qou-s4xp: both natural definitions of Phi_n are settled in Lean drafts (collapse at n >= 1; failure at n = 9 for the winding split). Owner card pending. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD\n\n\n\n## 2026-12-27 12:19Z\nTwo natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending."
 }

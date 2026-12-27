@@ -216,6 +216,22 @@
       &quot;reviewed_at&quot;: &quot;2026-12-26T08:24:33.424594Z&quot;,
       &quot;reviewed_sha&quot;: &quot;1c18ea7db9c3114a406d00f79b09286716c51be9&quot;,
       &quot;evidence&quot;: &quot;global_gluing (lean/QOU/LiftingDescent/GluedDeformation.lean:246; QOU.Torsion.global_gluing is a different declaration) = items 1 and 2: exists untwisted H twisted-gauge-equivalent to G, strict, glued presheaf a sheaf when local ones are, k-th local algebra inside U_k compatibly with restriction and overlap maps; two untwisted equivalent ones are related by a LocalIso intertwining the gluing maps. Item 3 = TwistedEquivalence.lean (symm, trans, restrict). Hypotheses match the .md: Deformation (TwistedDeformation.lean:61) with IsAdicDeformation = flat, a-adically complete, reduction O mod a (AdicDeformation.lean:41); twist with Ad(g) composition and tetrahedron; contractible Cech layers = K : Contraction (layer a O n) U; R not Noetherian. Proof (filtration layers abelian, layer-by-layer killing of the 2-cocycle/1-cocycle, completeness) is the route of exists_untwisted / exists_intertwiner. lean-direct exit 0 for GluedDeformation and TwistedEquivalence (missing Mathlib and QOU oleans built in a private overlay); axioms propext, Classical.choice, Quot.sound.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;b6119429021d&quot;,
+        &quot;ts&quot;: &quot;d1582bccefb3&quot;,
+        &quot;lean&quot;: &quot;b3d959406775&quot;,
+        &quot;lean_statement&quot;: &quot;a8d761f7a6ec&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:rt3-followon-review-2026-12-27&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;255cebff061f5a0e14f706b72a8d6d3cdf9786bb&quot;,
+      &quot;evidence&quot;: &quot;Re-review after PR 20540 changed &#39;Cech complex&#39; to &#39;augmented Cech complex&#39;. global_gluing (GluedDeformation.lean) takes the Contraction hypothesis whose map P : prod A(T cap U_i) -&gt; A(T) is the degree -1 (augmentation) term, so contractibility of the augmented complex is what the Lean assumes. Items 1-3 unchanged and still match global_gluing and TwistedEquivalence.lean.&quot;
     }
   ]
 }</pre></dd>

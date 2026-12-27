@@ -22,7 +22,7 @@
   ],
   "label": "prop:knot-holonomy-self-dual-routes",
   "kind": "proposition",
-  "title": "The symmetric square of a knot holonomy cannot supply a complex three-dimensional object",
+  "title": "The symmetric square of a knot holonomy fails the symmetric-square gate",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2"
   ],
@@ -32,7 +32,7 @@
     "frobenius-schur",
     "higher-teichmuller"
   ],
-  "leanRef": "qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes",
+  "leanRef": "qou:MathlibExt.SymSq.exists_symm_invariant_form_of_rank_two",
   "text": "knot-holonomy-self-dual-routes.md",
   "provenance": "authored"
 }
@@ -68,33 +68,16 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-knot-holonomy-self-dual-routes</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:knot-holonomy-self-dual-routes">en/quantum-observable-universe/#prop:knot-holonomy-self-dual-routes</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.8.35</span> <strong>The symmetric square of a knot holonomy cannot supply a complex three-dimensional object.</strong> <em>Let <code class="language-math math-inline">V</code> be a representation of <code class="language-math math-inline">\pi_1(S^3 \setminus K)</code> that factors through
-<code class="language-math math-inline">\mathrm{SL}(2, \mathbb{C})</code>. Assume (a) <code class="language-math math-inline">V</code> is self-dual, through the invariant alternating form;
-(b) <code class="language-math math-inline">\mathrm{Sym}^2</code> commutes with duals, <code class="language-math math-inline">\mathrm{Sym}^2(V^{*}) \cong (\mathrm{Sym}^2 V)^{*}</code>, and
-respects isomorphism; (c) if the candidate <code class="language-math math-inline">\mathrm{Sym}^2 V</code> is self-dual, every simple occurring
-in it has real or quaternionic type; and (d) a quaternionic simple has even dimension. Then
-<code class="language-math math-inline">\mathrm{Sym}^2 V</code> is self-dual, and if it passes the symmetric-square gate its dimension is not
-three.</em></p>
-<p>At dimension three, an object whose symmetric square has no singlet must contain a complex-type
-simple (<a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">the octonionic proposition</a> uses this trichotomy). A hyperbolic
-knot complement has a holonomy <code class="language-math math-inline">\rho_2 : \pi_1(S^3 \setminus K) \to \mathrm{SL}(2, \mathbb{C})</code>,
-and the cheapest way to reach three dimensions is <code class="language-math math-inline">\mathrm{Sym}^2 \circ \rho_2</code>. The proposition
-says this route never supplies the missing object: by (a) and (b), <code class="language-math math-inline">V \cong V^{*}</code> gives
-<code class="language-math math-inline">\mathrm{Sym}^2 V \cong (\mathrm{Sym}^2 V)^{*}</code>, for every knot. This uses neither hyperbolicity
-nor any property of <code class="language-math math-inline">K</code>; it is a property of the map <code class="language-math math-inline">\mathrm{SL}(2) \to \mathrm{SL}(3)</code>.</p>
-<p>Hypothesis (c) is a condition on the candidate, not a consequence of self-duality: a sum
-<code class="language-math math-inline">U \oplus U^{*}</code> of a complex simple and its dual is self-dual and fails it. It holds when
-<code class="language-math math-inline">\mathrm{Sym}^2 V</code> is irreducible, for example when <code class="language-math math-inline">\rho_2</code> has Zariski-dense image, as the
-holonomy of a hyperbolic knot does.</p>
-<p>A surviving three-dimensional representation must therefore lie in the <code class="language-math math-inline">\mathrm{PGL}(3, \mathbb{C})</code>
-character variety away from the image of <code class="language-math math-inline">\mathrm{PGL}(2, \mathbb{C})</code>.
-Amphichirality does not prune further: <a href="../../../../../en/quantum-observable-universe/#rem:knot-holonomy-amphichiral-route-fails">the remark on the amphichiral
-route</a> shows that the holonomy of the amphichiral knot
-<code class="language-math math-inline">4_1</code> is not isomorphic to its complex conjugate.</p>
-<blockquote>
-<p><strong>Scope.</strong> The inputs (a)--(d) are hypotheses, standard for <code class="language-math math-inline">\mathrm{SL}(2)</code> and not formalised;
-the proposition proves how they compose.</p>
-</blockquote>
+<p><span class="fa-block-kind">Proposition II.8.35</span> <strong>The symmetric square of a knot holonomy fails the symmetric-square gate.</strong> <em>Let <code class="language-math math-inline">\Gamma</code> be a group, <code class="language-math math-inline">R</code> a nonzero commutative ring, and <code class="language-math math-inline">V</code> a free <code class="language-math math-inline">R</code>-module of finite rank <code class="language-math math-inline">r \ge 2</code>. Say that an <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">W</code> with an action of <code class="language-math math-inline">\Gamma</code></em> fails the symmetric-square gate <em>if there is a nonzero symmetric bilinear form <code class="language-math math-inline">B</code> on <code class="language-math math-inline">W</code> with <code class="language-math math-inline">B(gx, gy) = B(x, y)</code> for all <code class="language-math math-inline">g \in \Gamma</code>, that is, a nonzero invariant map <code class="language-math math-inline">\mathrm{Sym}^2 W \to R</code>.</em></p>
+<ol>
+<li><em>Let <code class="language-math math-inline">\Gamma</code> act linearly on <code class="language-math math-inline">V</code>, and suppose that <code class="language-math math-inline">V</code> is self-dual by an invariant form <code class="language-math math-inline">\omega</code> that is symmetric or antisymmetric: <code class="language-math math-inline">\omega(y, x) = \varepsilon\,\omega(x, y)</code> with <code class="language-math math-inline">\varepsilon^2 = 1</code>, and every linear form on <code class="language-math math-inline">V</code> is <code class="language-math math-inline">\omega(\,\cdot\,, y)</code> for some <code class="language-math math-inline">y</code>. Then <code class="language-math math-inline">\mathrm{Sym}^2 V</code> fails the gate.</em></li>
+<li><em>Let <code class="language-math math-inline">r = 2</code> and let <code class="language-math math-inline">\Gamma</code> act through <code class="language-math math-inline">\mathrm{SL}(V)</code>. Then <code class="language-math math-inline">\mathrm{Sym}^2 V</code>, which has rank <code class="language-math math-inline">3</code>, fails the gate.</em></li>
+<li><em>Let <code class="language-math math-inline">\Gamma</code> act on <code class="language-math math-inline">V</code> by automorphisms up to scalars, that is, through <code class="language-math math-inline">\mathrm{PGL}(V)</code>. Then the endomorphisms of <code class="language-math math-inline">V</code> of trace <code class="language-math math-inline">0</code>, with the action by conjugation, form a module of rank <code class="language-math math-inline">r^2 - 1</code> that fails the gate.</em></li>
+<li><em>Let <code class="language-math math-inline">\Gamma</code> act linearly on <code class="language-math math-inline">V</code>, and let <code class="language-math math-inline">\chi : \Gamma \to R^{\times}</code> be a character. Suppose that some <code class="language-math math-inline">g \in \Gamma</code> acts on <code class="language-math math-inline">V</code> unipotently, that is, <code class="language-math math-inline">g - 1</code> is nilpotent on <code class="language-math math-inline">V</code>, and that <code class="language-math math-inline">\chi(g)^2 - 1</code> is not a zero divisor. Then <code class="language-math math-inline">\chi \otimes \mathrm{Sym}^2 V</code> has no nonzero invariant bilinear form, symmetric or not, and so passes the gate. If <code class="language-math math-inline">r = 2</code> and <code class="language-math math-inline">\Gamma</code> acts through <code class="language-math math-inline">\mathrm{SL}(V)</code>, its determinant is <code class="language-math math-inline">\chi^3</code>.</em></li>
+</ol>
+<p>A hyperbolic knot complement has a holonomy <code class="language-math math-inline">\rho_2 : \pi_1(S^3 \setminus K) \to \mathrm{SL}(2, \mathbb{C})</code>, and the cheapest way to reach three dimensions is <code class="language-math math-inline">\mathrm{Sym}^2 \circ \rho_2</code>. Item 2 says that <code class="language-math math-inline">\mathrm{Sym}^2 \circ \rho_2</code> itself is never the missing object, for any knot. It uses neither hyperbolicity nor any property of <code class="language-math math-inline">K</code>: it holds for every representation of every group in <code class="language-math math-inline">\mathrm{SL}(2)</code>. Item 3 with <code class="language-math math-inline">r = 2</code> says the same for a representation in <code class="language-math math-inline">\mathrm{PGL}(2, \mathbb{C})</code>, with no lift to <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{C})</code> chosen.</p>
+<p>Item 4 says that a twist can be. The figure-eight knot <code class="language-math math-inline">4_1</code> is an example. Its group is generated by two conjugate meridians <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, and <a href="../../../../../en/quantum-observable-universe/#rem:knot-holonomy-amphichiral-route-fails">Riley's holonomy</a> sends each of them to a unipotent matrix. Let <code class="language-math math-inline">\chi</code> be the character with <code class="language-math math-inline">\chi(a) = \chi(b) = e^{2\pi i/3}</code>. Then <code class="language-math math-inline">\chi(a)^2 \neq 1</code>, so <code class="language-math math-inline">\chi \otimes \mathrm{Sym}^2 \rho_2</code> passes the gate, and as <code class="language-math math-inline">\chi^3 = 1</code> it is a representation in <code class="language-math math-inline">\mathrm{SL}(3, \mathbb{C})</code>. The same works for every hyperbolic knot, because the holonomy sends a meridian to a parabolic element, which is unipotent up to a sign that <code class="language-math math-inline">\mathrm{Sym}^2</code> does not see. A twist by scalars does not change the class of a representation in <code class="language-math math-inline">\mathrm{PGL}(3, \mathbb{C})</code>, so that class alone does not decide the gate.</p>
+<p>At dimension three, an object that passes the gate must contain a complex-type simple (<a href="../../../../../en/quantum-observable-universe/#prop:color-su3-from-g2">the octonionic proposition</a> uses this trichotomy). A surviving three-dimensional representation is therefore not <code class="language-math math-inline">\mathrm{Sym}^2</code> of a representation in <code class="language-math math-inline">\mathrm{SL}(2, \mathbb{C})</code>, nor the adjoint representation of one in <code class="language-math math-inline">\mathrm{PGL}(2, \mathbb{C})</code>; it may be a twist of either by a character. Amphichirality does not prune further: <a href="../../../../../en/quantum-observable-universe/#rem:knot-holonomy-amphichiral-route-fails">the remark on the amphichiral route</a> shows that the holonomy of the amphichiral knot <code class="language-math math-inline">4_1</code> is not isomorphic to its complex conjugate.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -104,10 +87,10 @@ the proposition proves how they compose.</p>
 <dl>
 <dt>label</dt><dd>prop:knot-holonomy-self-dual-routes</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>The symmetric square of a knot holonomy cannot supply a complex three-dimensional object</dd>
+<dt>title</dt><dd>The symmetric square of a knot holonomy fails the symmetric-square gate</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</dd>
 <dt>tags</dt><dd><ul><li>eightfold-way</li><li>holonomy</li><li>frobenius-schur</li><li>higher-teichmuller</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.SymSq.exists_symm_invariant_form_of_rank_two</dd>
 <dt>text</dt><dd>knot-holonomy-self-dual-routes.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

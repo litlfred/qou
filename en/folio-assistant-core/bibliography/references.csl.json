@@ -5459,6 +5459,36 @@
     "note": "arXiv:1808.05026"
   },
   {
+    "id": "baader-blair-kjuchukova2021",
+    "type": "article-journal",
+    "title": "Coxeter groups and meridional rank of links",
+    "author": [
+      {
+        "family": "Baader",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Blair",
+        "given": "Ryan"
+      },
+      {
+        "family": "Kjuchukova",
+        "given": "Alexandra"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Mathematische Annalen",
+    "DOI": "10.1007/s00208-020-02124-z",
+    "URL": "https://arxiv.org/abs/1907.02982",
+    "note": "arXiv:1907.02982"
+  },
+  {
     "id": "babcock2024",
     "type": "article-journal",
     "title": "Ultraviolet superradiance from mega-networks of tryptophan in biological architectures",

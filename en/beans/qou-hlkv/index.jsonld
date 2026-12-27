@@ -6,19 +6,19 @@
   "@id": "./",
   "@type": "schema:CreativeWork",
   "dcterms:identifier": "qou-hlkv",
-  "dcterms:title": "Borromean Bloch class 8*[i] not 8*[e^{i pi/3}] - three compounding errors",
+  "dcterms:title": "Vortex lines move with an ideal barotropic fluid: Cauchy, Helmholtz and Kelvin, from the Euler equation",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "completed",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
-  "dcterms:created": "2026-08-10T02:19:49Z",
-  "dcterms:modified": "2026-08-10T02:20:08Z",
+  "dcterms:created": "2026-12-27T14:10:00Z",
+  "dcterms:modified": "2026-12-27T14:10:00Z",
   "dcterms:isPartOf": {
-    "@id": "../qou-koce/",
-    "dcterms:identifier": "qou-koce",
-    "dcterms:title": "Session: agent-4886 completion — Vol(4_1)/Lambda-Cl2 slip, Langlands wiring, base-ring swarm round 2, #4886 merge prep"
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
   },
   "dcterms:source": {
-    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hlkv--borromean-bloch-class-8i-not-8ei-pi3-three-compoun.md"
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hlkv--vortex-lines-move-with-an-ideal-fluid-helmholtz-kelvin.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "Item 3 of the helicity page cites that a smooth ideal flow carries vortex lines with it. Prove it from the Euler equation: the vorticity form is carried by the flow in every dimension, and in three dimensions omega/rho is carried as a vector field, so vortex lines go to vortex lines and different points stay different.\n\n## Done when\n\n- Lean without `sorry`, the citation on the helicity page replaced.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
 }

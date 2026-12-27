@@ -10460,54 +10460,6 @@
         ]
       }
     },
-    "/tools/produce-markov-free-energy-qvalues": {
-      "post": {
-        "operationId": "produce-markov-free-energy-qvalues",
-        "summary": "Produce markov-free-energy-qvalues.witness.json",
-        "description": "Run the computation `computations/markov-free-energy-qvalues.py`, which writes `computations/markov-free-energy-qvalues.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/neutron-proton-splitting.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-markov-free-energy-qvalues/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "markov-free-energy-qvalues": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/markov-free-energy-qvalues.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-markov-free-energy-qvalues.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/markov-free-energy-qvalues.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
     "/tools/produce-markov-markov-peel-atomic-witness": {
       "post": {
         "operationId": "produce-markov-markov-peel-atomic-witness",
@@ -11597,54 +11549,6 @@
         "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-n-sym-numerical-anchor.jsonld",
         "x-invoke": {
           "shell": "python3 -u computations/n_sym_numerical_anchor.py"
-        },
-        "x-install": {
-          "none": true
-        },
-        "x-requires": {
-          "runtime": [
-            "python3"
-          ],
-          "network": false
-        },
-        "x-satisfies": [
-          "compute-integration-watcher"
-        ]
-      }
-    },
-    "/tools/produce-nf-transition-lifting": {
-      "post": {
-        "operationId": "produce-nf-transition-lifting",
-        "summary": "Produce nf-transition-lifting.witness.json",
-        "description": "Run the computation `computations/nf_transition_lifting.py`, which writes `computations/nf-transition-lifting.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/jet-filtered-knot-factor.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
-        "tags": [
-          "compute-integration-watcher"
-        ],
-        "externalDocs": {
-          "description": "The Tool's page",
-          "url": "produce-nf-transition-lifting/"
-        },
-        "responses": {
-          "200": {
-            "description": "The Tool's declared outputs.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "nf-transition-lifting": {
-                      "$ref": "#/components/schemas/RepoPath",
-                      "description": "`computations/nf-transition-lifting.witness.json`, a computation-witness node."
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "x-tool-iri": "https://litlfred.github.io/qou/tools/produce-nf-transition-lifting.jsonld",
-        "x-invoke": {
-          "shell": "python3 -u computations/nf_transition_lifting.py"
         },
         "x-install": {
           "none": true
@@ -18772,7 +18676,7 @@
       "post": {
         "operationId": "produce-q-beta-form-a-n1-extension",
         "summary": "Produce q-beta-form-a-n1-extension.witness.json",
-        "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-archimedean-realisation/alpha-k-categorical-closure.ts`, `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/q_beta_form_a_n1_extension.py`, which writes `computations/q-beta-form-a-n1-extension.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -18820,7 +18724,7 @@
       "post": {
         "operationId": "produce-q-pinning-50-digit",
         "summary": "Produce q-pinning-50-digit.witness.json",
-        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 25 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`, `folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts`, `folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.ts`, `folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.ts`, `folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `computations/q-pinning-50-digit.witness.json`. Wired from 24 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts`, `folio/quantum-observable-universe/information-theory/local-substrate-q.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts`, `folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts`, `folio/quantum-observable-universe/observations/mass-comparison-table.ts`, `folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts`, `folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`, `folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts`, `folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts`, `folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.ts`, `folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.ts`, `folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],
@@ -22324,7 +22228,7 @@
       "post": {
         "operationId": "produce-term6-full-pole-sum",
         "summary": "Produce term6-full-pole-sum.witness.json",
-        "description": "Run the computation `computations/term6_full_pole_sum.py`, which writes `computations/term6-full-pole-sum.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/gs-archimedean-agreement-residue.ts`, `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+        "description": "Run the computation `computations/term6_full_pole_sum.py`, which writes `computations/term6-full-pole-sum.witness.json`. Wired from 1 content block(s): `folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
         "tags": [
           "compute-integration-watcher"
         ],

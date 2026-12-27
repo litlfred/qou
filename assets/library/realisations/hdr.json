@@ -29,7 +29,7 @@
      "usedBy": [
       {
        "label": "conj:wenzl-bridge-applicability-qou",
-       "title": "Applicability of the Wenzl-bridge $y_\\\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
+       "title": "Applicability of the Wenzl bridge in QOU: Temperley--Lieb fullness",
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.ts",
        "how": "cites",
@@ -479,12 +479,12 @@
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/e416c9de777369e332f3616d31b100f0caeb9ba2/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
+     "href": "https://github.com/litlfred/qou/tree/130cfc5564a509688a4fc19c1b6a19d6da3e51b0/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/e416c9de777369e332f3616d31b100f0caeb9ba2/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/130cfc5564a509688a4fc19c1b6a19d6da3e51b0/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

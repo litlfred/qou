@@ -26,7 +26,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-parity-regime-selection",
     "papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization",
-    "papers/quantum-observable-universe/blocks/prop-confinement-lp"
+    "papers/quantum-observable-universe/blocks/prop-confinement-lp",
+    "papers/quantum-observable-universe/blocks/def-Q-value-transition"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-parity-regime-selection",
   "tags": [
@@ -114,8 +115,9 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <p>The <code class="language-math math-inline">n \to p</code> value is <code class="language-math math-inline">|\varepsilon_n - \varepsilon_p| \cdot E_0</code> on the <code class="language-math math-inline">\gamma\gamma</code>-selected element <code class="language-math math-inline">V^3</code> for both nucleons, with <code class="language-math math-inline">\varepsilon</code> the Markov trace at <code class="language-math math-inline">z = q^3/(q^2+1)</code> and <code class="language-math math-inline">E_0</code> the tower-summed scale. It holds only if three conjectures hold: the decay functional is the weight-trace difference, both nucleons are <code class="language-math math-inline">V^3</code>, and <code class="language-math math-inline">Q_\beta = |\varepsilon| E_0</code>. None of the three is proved. No Q-value for <code class="language-math math-inline">{}^3\mathrm{H}</code> or <code class="language-math math-inline">{}^6\mathrm{He}</code> is derived under the current framework, so the three regime prescriptions above are not tested by any current number.</p>
+<p>The <code class="language-math math-inline">Q</code>-value of a decay is <a href="../../../../../en/quantum-observable-universe/#def:Q-value-transition">the energy balance</a> between parent and products. The electron mass enters it once, for every <code class="language-math math-inline">A</code>, and no term depends on the parity of <code class="language-math math-inline">A</code>. For <code class="language-math math-inline">{}^3\mathrm{H} \to {}^3\mathrm{He}</code> this gives <code class="language-math math-inline">Q = m_{\mathfrak{n}} - m_{\mathfrak{p}} - m_e - \bigl(B(1,2) - B(2,1)\bigr)</code>, so what is missing is the difference in binding between the two nuclei. It is not derived.</p>
 </div>
-<div class="fa-block fa-block-remark" markdown="1">
+<div class="fa-block fa-block-lemma" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/parity-regime-dispatch.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/parity-regime-dispatch.md</a>.</p>
@@ -124,7 +126,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:parity-regime-dispatch</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Parity regime dispatch for Q-values</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-parity-regime-selection</li><li>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</li><li>papers/quantum-observable-universe/blocks/prop-confinement-lp</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-parity-regime-selection</li><li>papers/quantum-observable-universe/blocks/prop-branching-qvalue-factorization</li><li>papers/quantum-observable-universe/blocks/prop-confinement-lp</li><li>papers/quantum-observable-universe/blocks/def-Q-value-transition</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-parity-regime-selection</dd>
 <dt>tags</dt><dd><ul><li>parity</li><li>regime-selection</li><li>q-value</li><li>empirical-comparison</li></ul></dd>
 <dt>text</dt><dd>parity-regime-dispatch.md</dd>
