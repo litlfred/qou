@@ -2,13 +2,13 @@
 # qou-ad4t
 $schema: bean/1.0.0
 title: 111 committed witnesses carry a recorded assertion failure and nothing reads them
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T17:43:13Z
 parent: qou-5vkl
 ---
 
@@ -457,3 +457,6 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 
 ## 2026-12-27 17:30Z re-measure (thread "Drain stability beans, slice 1")
 Main today: 5163 dict-shaped witnesses, 204 carry allPassed false (was 111 on the title, 108 on 2026-08-21). By folder: 72 top-level, 29 qbeta, 26 probes, 17 probes/shell_coulomb_attribution, 16 audits, 13 deltalambda. Re-ran the six oldest audits/ producers (content-block-label, float64-leak, guarded-off, i1-no-probe, i2-probe-only, validation-as-input): all still red with the same verdict, so they are honest reds whose backlogs are not drained, not stale witnesses. Nothing committed. Released to todo: the remaining work is per-file reading of 204 reds, a tranche of its own.
+
+## 2026-12-27 17:45Z group claimed (thread "Drain stability beans, slice 4 of 5")
+Slice 4 takes the producer groups computations/probes/shell_coulomb_attribution/ (17 reds) and computations/deltalambda/ (13 reds). Other folders are open to others. PR #20785.
