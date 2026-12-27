@@ -15,7 +15,9 @@ Pure Stage-`T2` constructive ring-first formalization (`0 sorry`, `0` custom axi
 `fake_retirements = 0`) uniting QOU's `F4` Plancherel quartic `lambda_Pl = [3]_q^2 / 72`,
 `F18` heavy `(2,1)`-hook doublet `H_2` at `M_{H_2}^{(2)} = M_Z (q^2 - 1)^{-2} ≈ 1.691 TeV`
 (a non-carrier Hecke `(2,1)`-hook state of `H_3(q)` in the ultraviolet threshold sector, not an
-electroweak torus-link carrier; the rung `k_H = 2` is selected against data, not derived),
+electroweak torus-link carrier; `k_H` is a free named integer with `1 ≤ k_H ≤ k_R` that no
+structural route fixes, `rem:second-doublet-rung-not-fixed`, and `k_H = 2` is one display row of
+that scan, not a selection),
 and `F6` UV ladder `(M_{4C}^{(7)}, M_R^{(14)}, M_U^{(20)})`:
 
 1. **Theorem 1 (`ew_1loop_sm_quartic_beta_sign_criterion`):**
@@ -111,12 +113,6 @@ private lemma lt_of_mul_lt_mul_pos_left {a b c : R} (ha : 0 < a) (h : a * b < a 
   · exact hlt
   · have hle : a * c ≤ a * b := mul_le_mul_of_nonneg_left hge (le_of_lt ha)
     exact False.elim (not_lt_of_ge hle h)
-
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
 
 end ConstructiveHelpers
 
@@ -247,7 +243,7 @@ theorem ew_two_doublet_bfb_necessary_and_sufficient
           have hcross : 0 < 2 * lam1 * (lamEff + s12) * x * y :=
             mul_pos (mul_pos (mul_pos (by linarith) hEffPos) hxpos) hypos
           linarith
-    exact pos_of_mul_pos_left h1 hProdPos
+    exact pos_of_mul_pos_right hProdPos h1.le
   have hNec : lam3 + s12 < 0 → twiceTwoDoubletQuartic lam1 lam2 lam3 s12 lam1 < 0 := by
     intro hneg
     have hEq : lam1 * twiceTwoDoubletQuartic lam1 lam2 lam3 s12 lam1 =
@@ -316,7 +312,7 @@ theorem ew_f4_plancherel_quartic_and_h2_to_mu_desert_span
     MZ < MH2 ∧ MH2 < M4C ∧ M4C < MR ∧ MR < MU ∧
     N ^ 18 * MH2 < MU := by
   have hq_pos : 0 < q := by linarith
-  have hp_pos : 0 < p := pos_of_mul_pos_left hq_pos (by rw [hqp]; norm_num)
+  have hp_pos : 0 < p := pos_of_mul_pos_right (by rw [hqp]; norm_num) hq_pos.le
   have hq3_gt3 : 3 < q ^ 2 + 1 + p ^ 2 := by
     have hEq : (q ^ 2 + 1 + p ^ 2) - 3 = (q - p) ^ 2 := by
       calc
@@ -329,7 +325,7 @@ theorem ew_f4_plancherel_quartic_and_h2_to_mu_desert_span
           _ = q ^ 2 - 1 := by rw [hqp]
           _ = (q - 1) * (q + 1) := by ring
       have hpos : 0 < q * (q - p) := by rw [hmul]; exact mul_pos (by linarith) (by linarith)
-      exact ne_of_gt (pos_of_mul_pos_left hq_pos hpos)
+      exact ne_of_gt (pos_of_mul_pos_right hpos hq_pos.le)
     have := sq_pos_of_ne_zero hq_ne_p
     linarith
   have hPl_lo : 1 < 8 * lamPl := by
@@ -478,7 +474,7 @@ theorem ewVacuumStabilityH2PortalPremise_nonempty
     (h72 : 72 * inv72 = 1) :
     Nonempty (EwVacuumStabilityH2PortalPremise R) := by
   have hinv72_pos : 0 < inv72 :=
-    pos_of_mul_pos_left (by norm_num : (0 : R) < 72) (by rw [h72]; norm_num)
+    pos_of_mul_pos_right (by rw [h72]; norm_num) (le_of_lt (by norm_num : (0 : R) < 72))
   have hq2pos : 0 < q ^ 2 := pow_pos_of_pos (by linarith) 2
   have hT : 0 < q ^ 2 + 1 + p ^ 2 := by linarith [sq_nonneg_ordered p]
   have hL : 0 < inv72 * (q ^ 2 + 1 + p ^ 2) ^ 2 := mul_pos hinv72_pos (pow_pos_of_pos hT 2)

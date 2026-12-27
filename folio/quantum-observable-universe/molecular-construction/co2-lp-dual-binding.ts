@@ -6,7 +6,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:co2-lp-dual-binding",
   renamedFrom: ["prop:co2-lp-dual-binding"],
-  lean: { ref: "qou:QOU.Observations.co2_lp_dual_binding", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Molecular.co2_lp_dual_binding", validation: "not_checked" },
   title: "LP dual selects linear $O{=}C{=}O$ geometry",
   uses: [
     "conj:q-integer-mass-formula",
