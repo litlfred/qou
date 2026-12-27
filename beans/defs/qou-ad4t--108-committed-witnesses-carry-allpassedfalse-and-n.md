@@ -2,7 +2,7 @@
 # qou-ad4t
 $schema: bean/1.0.0
 title: 111 committed witnesses carry a recorded assertion failure and nothing reads them
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
@@ -454,3 +454,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 17:30Z re-measure (thread "Drain stability beans, slice 1")
+Main today: 5163 dict-shaped witnesses, 204 carry allPassed false (was 111 on the title, 108 on 2026-08-21). By folder: 72 top-level, 29 qbeta, 26 probes, 17 probes/shell_coulomb_attribution, 16 audits, 13 deltalambda. Re-ran the six oldest audits/ producers (content-block-label, float64-leak, guarded-off, i1-no-probe, i2-probe-only, validation-as-input): all still red with the same verdict, so they are honest reds whose backlogs are not drained, not stale witnesses. Nothing committed. Released to todo: the remaining work is per-file reading of 204 reds, a tranche of its own.

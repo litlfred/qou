@@ -2,7 +2,7 @@
 # qou-7sin
 $schema: bean/1.0.0
 title: '13a sweep: 103 completed beans assert their own subject is still open (candidates, NOT a violation count)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -173,3 +173,6 @@ Category: process/tooling. Verdict: open; process or tooling; its last in-progre
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 17:30Z (thread "Drain stability beans, slice 1")
+Not worked. The open part is the 79-bean judgement tier: each needs a reading of whether its subject is still an open conjecture (owner rule 13a). That is a tranche of its own; released to todo.
