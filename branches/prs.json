@@ -1,14 +1,14 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T20:19:44Z",
- "generatedBy": "preview-index.yml run 52165710414",
- "checksIncluded": false,
+ "generatedAt": "2026-12-27T20:22:33Z",
+ "generatedBy": "Merge the queue of ready qou PRs",
+ "checksIncluded": true,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
   "activeSince": "2026-12-27T18:30:27Z",
-  "lastRefresh": "2026-12-27T19:34:48Z"
+  "lastRefresh": "2026-12-27T20:22:33Z"
  },
  "previews": {
   "claude-project-thread-l02lr3": {
@@ -48,6 +48,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -65,6 +71,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -82,6 +94,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -96,7 +114,13 @@
    "updatedAt": "2026-12-27T20:14:37Z",
    "createdAt": "2026-12-27T20:14:28Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20817,
@@ -111,6 +135,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -123,7 +153,13 @@
    "updatedAt": "2026-12-27T20:13:40Z",
    "createdAt": "2026-12-27T20:13:40Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20979,
@@ -140,6 +176,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -157,6 +199,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -174,6 +222,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -204,7 +258,13 @@
    "updatedAt": "2026-12-27T20:10:00Z",
    "createdAt": "2026-12-27T20:09:51Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "run",
+    "anyFail": false
+   }
   },
   {
    "number": 20785,
@@ -221,6 +281,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -238,6 +304,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt96R8sZagXRxRgRnJo"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -252,7 +324,13 @@
    "updatedAt": "2026-12-27T20:05:18Z",
    "createdAt": "2026-12-27T18:06:36Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20966,
@@ -293,6 +371,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "run",
+    "anyFail": false
    }
   },
   {
@@ -308,6 +392,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -337,6 +427,12 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -355,6 +451,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "skip",
+    "build": "run",
+    "anyFail": false
    }
   },
   {
@@ -369,7 +471,13 @@
    "updatedAt": "2026-12-27T19:55:43Z",
    "createdAt": "2026-12-27T19:55:42Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20955,
@@ -402,7 +510,13 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
    },
-   "preview": "claude-project-thread-rx1cfx"
+   "preview": "claude-project-thread-rx1cfx",
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20964,
@@ -434,6 +548,12 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   },
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -458,7 +578,13 @@
    "updatedAt": "2026-12-27T19:39:58Z",
    "createdAt": "2026-12-27T19:39:58Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {},
+   "checks": {
+    "preflight": "",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
   },
   {
    "number": 20973,
