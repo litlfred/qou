@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum",
+    "path": "folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e0223c28afdc",
+          "ts": "2427a30e513c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T03:45:31.551Z",
+        "reviewed_sha": "07b959e1ccb66d73784c4f49f8e7ccb2cf576479",
+        "notes": "Read statement, proof and Lean side by side. closed_braid_connected_sum is the conjunction of the three parts: IsConnectedSum of the closures for all words on k+1 and b+1 strands (part 1), the one-crossing closure of either sign DeltaEquiv to unknot (part 2), w as a sum of itself and the unknot and IsConnectedSum L L1 unknot implies DeltaEquiv L L1 (part 3). The proof follows the Lean route: juxtaposition across a plane, stabilisation, small arc carried along the host. The components joined are named in the proof only, as the statement says 'a connected sum'."
+      },
+      {
+        "field_hash": {
+          "md": "e24abd35f318",
+          "ts": "2427a30e513c",
+          "lean": "d13b7ff6c8fa",
+          "lean_statement": "da78bf0c7010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
+        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      }
+    ]
+  }
+}

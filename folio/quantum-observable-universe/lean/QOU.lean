@@ -5506,6 +5506,7 @@ import QOU.StandardModel.HiggsBranchingRatiosAndLoopInterferenceBridge
 import QOU.StandardModel.HiggsCPReadings
 import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
+import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
@@ -7098,6 +7099,15 @@ import QOU.Transcendental.BringsSurface.QuotientChart
 import QOU.Transcendental.BringsSurface.QuotientProjection
 import QOU.Transcendental.BringsSurface.QuotientRiemannSurface
 import QOU.Transcendental.BringsSurface.RegularLocusCovering
+import QOU.Transcendental.RadoBridge.InterOpenLocPath
+import QOU.Transcendental.RadoBridge.PuncturedLift
+import QOU.Transcendental.RadoBridge.FaceMap
+import QOU.Transcendental.RadoBridge.RegularInclusionOpen
+import QOU.Transcendental.RadoBridge.RegularFactor
+import QOU.Transcendental.RadoBridge.FaceLiftRegular
+import QOU.Transcendental.RadoBridge.EdgeMap
+import QOU.Transcendental.RadoBridge.EdgeLiftRegular
+import QOU.Transcendental.RadoBridge.HolomorphicCellLifts
 import QOU.Transcendental.BringsSurface.ReyesCaroccaCorrected
 import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
