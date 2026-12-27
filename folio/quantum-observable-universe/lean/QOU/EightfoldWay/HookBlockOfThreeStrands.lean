@@ -13,8 +13,12 @@ ring in which `q` has the inverse `qi`.
 * `rho_blockElt` : `rho (blockElt M) = [3] M`.
 * `hook_block` : if `[3]` is a unit, every `2 × 2` matrix is `rho x` for exactly one `x` in the block
   `e x = [3] x`. So the block is the full matrix algebra, of rank four.
-* `triangular_diagonal_intertwiner` : the triangular matrices are carried to the model in which `σ₁` is
-  diagonal by a matrix of determinant `-[2]² [3]`; `models_equivalent_iff` : when `[2]` is a unit, the two
+* `triangular_diagonal_equivalent` : when `[2]` is a unit, a change of basis with determinant `-[2]` makes
+  `σ₁` diagonal, whether or not `[3]` is a unit.
+* `trace_image_diag` : the traces in the model with diagonal `σ₁` and upper right entry `1` in `σ₂` are those
+  of `rho`, whether or not `[3]` is a unit.
+* `triangular_diagonal_intertwiner` : the triangular matrices are carried to that model
+  by a matrix of determinant `-[2]² [3]`; `models_equivalent_iff` : when `[2]` is a unit, the two
   models are equivalent exactly when `[3]` is a unit.
 -/
 
@@ -28,12 +32,13 @@ open QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit (op21Sigma0 op21Sigma1 qB
 
 variable {R : Type*} [CommRing R]
 
-/-- The representation of `H₃` on `S^{(2,1)}`: the image of a normal form. -/
-def rho (q qi : R) (x : H3NF R) : Op2 R :=
-  let s := op21Sigma0 q qi
-  let t := op21Sigma1 q qi
+/-- The image of a normal form when the generators go to `s` and `t`. -/
+def image (s t : Op2 R) (x : H3NF R) : Op2 R :=
   Op2.smul x.c0 1 + Op2.smul x.cs0 s + Op2.smul x.cs1 t + Op2.smul x.c01 (s * t)
     + Op2.smul x.c10 (t * s) + Op2.smul x.c010 (s * t * s)
+
+/-- The representation of `H₃` on `S^{(2,1)}`. -/
+def rho (q qi : R) : H3NF R → Op2 R := image (op21Sigma0 q qi) (op21Sigma1 q qi)
 
 /-- The element of `H₃` with coefficients `tr (M ρ(T_{w⁻¹}))`. -/
 def blockElt (q qi : R) (M : Op2 R) : H3NF R :=
@@ -149,8 +154,62 @@ theorem hook_block {q qi u : R} (hq : q * qi = 1) (hu : u * qBracket3 q qi = 1) 
 /-- The model in which `σ₁` is diagonal. -/
 def diagS1 (q qi : R) : Op2 R := ⟨-qi, 0, 0, q⟩
 
-/-- `σ₂` in the model in which `σ₁` is diagonal; `u` is the inverse of `[2]`. -/
+/-- `σ₂` in the basis `(1, 0)`, `(1, -[2])` of eigenvectors of `σ₁`; `u` is the inverse of `[2]`. -/
+def eigenS2 (q qi u : R) : Op2 R := ⟨q ^ 2 * u, qBracket3 q qi * u, u, -(qi ^ 2 * u)⟩
+
+/-- The matrix with columns `(1, 0)` and `(1, -[2])`. -/
+def eigenBasis (q qi : R) : Op2 R := ⟨1, 1, 0, -(q + qi)⟩
+
+/-- **When `[2]` is a unit, `rho` is equivalent to a model with diagonal `σ₁`.** Nothing is assumed about `[3]`. -/
+theorem triangular_diagonal_equivalent {q qi u : R} (hq : q * qi = 1) (hu : u * (q + qi) = 1) :
+    (∃ S' : Op2 R, eigenBasis q qi * S' = 1 ∧ S' * eigenBasis q qi = 1) ∧
+    op21Sigma0 q qi * eigenBasis q qi = eigenBasis q qi * diagS1 q qi ∧
+    op21Sigma1 q qi * eigenBasis q qi = eigenBasis q qi * eigenS2 q qi u := by
+  refine ⟨⟨⟨1, u, 0, -u⟩, ?_, ?_⟩, ?_, ?_⟩
+  · ext
+    · change (1 : R) * 1 + 1 * 0 = 1
+      ring
+    · change (1 : R) * u + 1 * -u = 0
+      ring
+    · change (0 : R) * 1 + -(q + qi) * 0 = 0
+      ring
+    · change 0 * u + -(q + qi) * -u = 1
+      linear_combination hu
+  · ext
+    · change (1 : R) * 1 + u * 0 = 1
+      ring
+    · change 1 * 1 + u * -(q + qi) = 0
+      linear_combination -hu
+    · change (0 : R) * 1 + -u * 0 = 0
+      ring
+    · change 0 * 1 + -u * -(q + qi) = 1
+      linear_combination hu
+  · ext <;> (change (_ : R) * _ + _ * _ = _ * _ + _ * _
+             simp only [eigenBasis, op21Sigma0, diagS1]
+             ring)
+  · ext <;> (change (_ : R) * _ + _ * _ = _ * _ + _ * _
+             simp only [eigenBasis, op21Sigma1, eigenS2, qBracket3])
+    · linear_combination -q * hu + u * hq
+    · linear_combination -q * hu + u * hq
+    · linear_combination hu
+    · linear_combination -qi ^ 2 * hu + hq
+
+/-- `σ₂` in the model in which `σ₁` is diagonal and the upper right entry of `σ₂` is `1`; `u` is the inverse
+of `[2]`. -/
 def diagS2 (q qi u : R) : Op2 R := ⟨q ^ 2 * u, 1, qBracket3 q qi * u ^ 2, -(qi ^ 2 * u)⟩
+
+/-- **The traces agree** in the two models, for every element of `H₃` and with no condition on `[3]`. -/
+theorem trace_image_diag {q qi u : R} (hq : q * qi = 1) (hu : u * (q + qi) = 1) (x : H3NF R) :
+    (image (diagS1 q qi) (diagS2 q qi u) x).trace = (rho q qi x).trace := by
+  rw [rho_eq hq]
+  change x.c0 * 1 + x.cs0 * -qi + x.cs1 * (q ^ 2 * u) + x.c01 * (-qi * (q ^ 2 * u) + 0 * (qBracket3 q qi * u ^ 2))
+      + x.c10 * (q ^ 2 * u * -qi + 1 * 0)
+      + x.c010 * ((-qi * (q ^ 2 * u) + 0 * (qBracket3 q qi * u ^ 2)) * -qi + (-qi * 1 + 0 * -(qi ^ 2 * u)) * 0)
+    + (x.c0 * 1 + x.cs0 * q + x.cs1 * -(qi ^ 2 * u) + x.c01 * (0 * 1 + q * -(qi ^ 2 * u))
+      + x.c10 * (qBracket3 q qi * u ^ 2 * 0 + -(qi ^ 2 * u) * q)
+      + x.c010 * ((0 * (q ^ 2 * u) + q * (qBracket3 q qi * u ^ 2)) * 0 + (0 * 1 + q * -(qi ^ 2 * u)) * q))
+    = _ + _
+  linear_combination (x.cs1 * (q - qi) - (x.c01 + x.c10) * q * qi) * hu + (-(x.c01 + x.c10)) * hq
 
 /-- The intertwiner from the triangular to the diagonal model. -/
 def toDiag (q qi : R) : Op2 R := ⟨-(q + qi) ^ 2, -(q + qi), 0, qBracket3 q qi⟩
