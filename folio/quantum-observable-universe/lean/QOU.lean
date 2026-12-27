@@ -5522,6 +5522,7 @@ import QOU.StandardModel.HiggsCPReadings
 import QOU.StandardModel.HiggsCarrierCriterion
 import QOU.StandardModel.HiggsCPSymmetryTypes
 import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
+import QOU.StandardModel.AdamsLucasVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
