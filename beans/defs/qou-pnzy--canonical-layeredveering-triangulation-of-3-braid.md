@@ -7,7 +7,7 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-12-27T14:00:55Z
+updated_at: 2026-12-27T15:22:16Z
 parent: qou-tpzf
 ---
 
@@ -31,3 +31,8 @@ This includes the three lepton words. litlfred/qou#20765 is in the merge queue; 
 
 ## 2026-12-27 14:01Z
 'Prove volume additivity over blocks' takes the bundle step: the layered gluing is the bundle with fibre the four-punctured sphere (litlfred/qou#20766). The link with its axis comes after that.
+
+
+
+## 2026-12-27 15:22Z
+litlfred/qou#20765 (every such word is hyperbolic) is merged. For every cyclic word with both R and L, the glued space of the layered triangulation is the bundle of its matrix, and also the complement of a closed 3-braid with its axis: litlfred/qou#20839, in the merge queue. Close this bean when 20839 merges. Not stated: which of the two mirror images the braid is.
