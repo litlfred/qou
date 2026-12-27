@@ -21,9 +21,11 @@ namespace QOU.Substrate
 -- Ref: [collatz1937]
 theorem geometric_mean_contraction (q : ℝ) (hq : q > 0) (hq1 : q ≠ 1) :
     Real.sqrt (qIntGeo q 3 / qIntGeo q 2 ^ 2) < 1 := by
-  rw [← Real.sqrt_one]
+  rw [qInt_eq_canonical q 3 hq1, qInt_eq_canonical q 2 hq1, ← Real.sqrt_one]
+  have h2 : 0 < QOU.QInteger.qIntGeo q 2 ^ 2 := pow_pos (qInt_two_pos q hq) 2
   apply Real.sqrt_lt_sqrt
-  · apply div_nonneg (le_of_lt (qInt_three_pos q hq hq1))
-    have := qInt_two_pos q hq hq1; positivity
-  · exact contraction_ratio_lt_one q hq hq1
+  · exact div_nonneg (qInt_three_pos q hq).le h2.le
+  · rw [div_eq_mul_inv]
+    exact contraction_ratio_lt_one q _ hq (inv_mul_cancel₀ h2.ne')
+
 end QOU.Substrate
