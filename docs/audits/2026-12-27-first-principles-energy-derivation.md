@@ -291,6 +291,28 @@ The owner skipped the choice between the readings, so both are worked out. q is 
 
 **So the first missing piece is the same in both readings: a pull that depends on isospin and spin.** Neither reading derives the ratio of pull to hop.
 
+### 5.11 What can tell a proton-neutron pair from a neutron pair
+
+*By hand; five nucleons and fewer also computed over every connected graph (`spin_pull.py`). Nothing here is adopted. That two neutrons do not bind and a deuteron does is used only as a test.*
+
+Two nucleons in their lowest state are symmetric in space. By exclusion they are then either spin 1, isospin 0 (proton-neutron only) or spin 0, isospin 1 (all three pairs). A pull has to separate these two.
+
+- **An exchange that carries both spin and isospin does not separate them.** The operators P (swap of all labels) and (σ·σ)(τ·τ) take the same value on both, -1 and -3.
+- **An exchange that carries isospin only** lowers the energy with T(T+1) and favours isospin 1. That is the wrong way round.
+- **An exchange that carries spin only** and pulls equal spins together lowers the energy with S(S+1) and favours spin 1. That is the right way round.
+
+Write the bond energy as -b - 2c S₁·S₂ + K(1 + P), with c ≥ 0 the strength of the spin-only exchange. The spin 1 pair has -(b + c/2), the spin 0 pair -(b - 3c/2).
+
+> **If b ≤ 3c/2 and b + c/2 ≤ 2K, then no number of neutrons binds in any arrangement**, since every bond between neutrons costs at least 0. The deuteron still binds. For c < b helium-4 is below two deuterons.
+
+At b = 1.25 c and K = 2c the computed five-nucleon state is no better than helium-4 and a free nucleon.
+
+**But bonds that don't cross then fail on helium-4.** Four different nucleons, all touching, have three pairs of each kind (as in `2026-12-27-spin-isospin-pair-ratio.md`), so B(⁴He)/B(²H) = 3 + 3V₀₁/V₁₀, with V₁₀ and V₀₁ the pulls of the two pairs. If two neutrons do not bind then V₀₁ ≤ 0, and **the ratio is at most 3**. The measured ratio is 12.7 (comparison only). The reason is that trading places costs a lone pair nothing, so any pull at all binds it.
+
+**What is needed instead.** A pair must pay for staying close, and that requires empty places to move into. Reading A with only the nucleons as corners has none. §5.6(a) reached the same conclusion for the pressure: the empty places must carry the field. With them, a pair needs a minimum pull. A small spin preference can then put the deuteron just above the threshold and two neutrons just below it, and helium-4 can be many times more bound than the deuteron.
+
+**Open.** Whether the q-ILP has an exchange that carries spin only, and with which sign. The paper's braid weights carry no spin and order the pairs the wrong way at A = 2 (`bond-log-ratio-is-a-free-energy`).
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
