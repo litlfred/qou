@@ -4,7 +4,7 @@ Habiro-ring / Hecke representation theory:
 - **Number of Young diagrams** of weight $n$ (equivalently:
   partitions of $n$).
 - **Generating function** $\sum_{n \geq 0} p(n)\,q^n
-  = \prod_{k \geq 1} (1 - q^k)^{-1} = 1 / (q;q)_\infty$ —
+  = \prod_{k \geq 1} (1 - q^k)^{-1} = 1 / (q;q)_\infty$,
   the Euler / Habiro generating series.
 - **Dimensions of basis elements** indexed by Young diagrams via the
   Robinson–Schensted correspondence (combined with
@@ -12,8 +12,8 @@ Habiro-ring / Hecke representation theory:
 
 The appearance of $p(1), p(2), p(3), p(4), p(5)$ as successive
 coefficients of $a_8(X)$ strongly suggests that the $m = 8$ shell
-of the Habiro tower is **counting partitions** of $n = 1, \dots, 5$
-— i.e., $a_8(X)$ is the **dimension-generating function** of
+of the Habiro tower is **counting partitions** of $n = 1, \dots, 5$:
+that is, $a_8(X)$ is the **dimension-generating function** of
 partitions fitting within the $m = 8$ shell.
 
 **Convention stability**

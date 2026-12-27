@@ -52,7 +52,7 @@ the $n=4$ term alone, since nothing then mentions $w_3$ at all.
 Neither anchor is parameter-free as stated. The prefactor $\rho_F = 2$ is
 **consumed as an input hypothesis**, not derived — see
 [the doubly-magic binding context](#rem:magic-A-binding-formula-context). And the
-$w_2 = 4.353$ used across the $w_n$ probes is $B_{\mathrm{AME}}(^{2}\mathrm{H})$
+$w_2 = 4.353$ used in the computations of $w_n$ is $B_{\mathrm{AME}}(^{2}\mathrm{H})$
 inverted, an extraction; the *derived* single $p$–$n$ bond gives
 $\alpha L_{pn} \approx 2.833\ \mathrm{MeV}$, $+27.3\%$ above the measured
 $2.2246\ \mathrm{MeV}$, hence $w_2 \approx 5.544$ instead. Rigidity for $w_3$
@@ -64,8 +64,8 @@ just described, they leave the $n=3$ term free, and the equality of the full
 binding to the complete jet-order filtration — together with the $q$-difference
 origin of the scale rule — is not proved.
 
-**Scope note on the weight $w_n(K)$.** A derive-or-refute probe of the
-weight kernel establishes what does *not* close.
+**Scope note on the weight $w_n(K)$.** A direct test of the
+weight kernel shows what does *not* close.
 Body-order weights $w_n$ (shared across knots $K$) are **admissible**: the raw
 $^{3}\mathrm{H}$/$^{3}\mathrm{He}$ binding split ($0.76\ \text{MeV}$, $9.9\%$) is
 almost entirely **Coulomb** — on the Coulomb-corrected strong binding
@@ -78,7 +78,7 @@ geometry gives $+1\%$; the spread across geometries is $0.16\ \mathrm{MeV}$,
 which does not affect the admissibility conclusion. But no parameter-free
 *constant-ratio* kernel $R(q,n)$ reproduces the extracted $w_2,w_3,w_4$ to $5\%$
 (geometric $22.7\%$, $[n]_q$ $29.4\%$, $[n]_q^2$ $6.9\%$ the lone near-miss), and
-a tuned recursion is the banned seventh $\Delta_\lambda$ ansatz. A fully
+a tuned recursion would be a fit. A fully
 $K$-dependent kernel is underdetermined by the anchors ($A-1$ unknowns against
 one equation per isotope) — extraction is a fit. Closure therefore requires the
 *derived* $R(q,x)$. The eigenfunction relation of the na-Stokes period
@@ -89,7 +89,7 @@ deviation and the $Q_\beta$ $c_k$ ladder share the Habiro *ring*, not the same
 element.
 
 **The undetermined part, and the failure of a scalar $R(q,x)$.**
-"Does not determine it" is now a count rather than a caution. With $R$ an
+"Does not determine it" can be stated as a count. With $R$ an
 unconstrained formal power series the shift relation determines exactly one
 kernel coefficient per body order, and conversely: for any body sequence with
 $B_2 \neq 0$ the map $\{r_k\} \leftrightarrow \{B_n\}$ is a **bijection**

@@ -14,7 +14,7 @@ $$
   t \approx 2.1 \times 10^{-7}.
 $$
 
-The CODATA-2022 ratio carries a relative one-standard-deviation uncertainty $\sigma_{\mathrm{exp}} \approx 2.2 \times 10^{-8}$, so $t \approx 9.5\,\sigma_{\mathrm{exp}}$ and $\sigma_{\mathrm{exp}}/t \approx 10\%$. The reverse assignment --- pinning on the lepton relation and predicting the proton ratio --- leaves $m_p/m_e$ low by $\approx 2.4 \times 10^{-7}$; since that ratio is known to $\approx 1.7 \times 10^{-11}$, the miss there is $\approx 1.4 \times 10^{4}$ of its own standard deviations. All active evaluations use the proton pin, with the muon-ratio pin held on hold pending rederivation of the $4_1$ period factor from the three-strand muon carrier $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ ([the epistemic-status remark](#rem:epistemic-status-of-calibrations)).
+The CODATA-2022 ratio carries a relative one-standard-deviation uncertainty $\sigma_{\mathrm{exp}} \approx 2.2 \times 10^{-8}$, so $t \approx 9.5\,\sigma_{\mathrm{exp}}$ and $\sigma_{\mathrm{exp}}/t \approx 10\%$. The reverse assignment --- pinning on the lepton relation and predicting the proton ratio --- leaves $m_p/m_e$ low by $\approx 2.4 \times 10^{-7}$; since that ratio is known to $\approx 1.7 \times 10^{-11}$, the miss there is $\approx 1.4 \times 10^{4}$ of its own standard deviations. All active evaluations use the proton pin, with the muon-ratio pin on hold pending rederivation of the $4_1$ period factor from the three-strand muon carrier $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ ([the epistemic-status remark](#rem:epistemic-status-of-calibrations)).
 
 **Independence from the trace convention**
 

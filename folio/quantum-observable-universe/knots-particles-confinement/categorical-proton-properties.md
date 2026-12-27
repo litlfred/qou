@@ -10,7 +10,7 @@ $$
 which is $2$ at $q = 1$ and about $1.994$ at $q_0$.
 
 **Step 2: Typed crossings.**
-Quark flavor rigidly specifies the crossing eigenvalue. The $\mathfrak{u}$-$\mathfrak{u}$ crossing preserves the eigenvalue $+q$. The $\mathfrak{d}$-type crossings impose a full $-h_{\mathrm{A}}$ shift. Mixed $\mathfrak{u}$-$\mathfrak{d}$ crossings incur a half-shift $-\tfrac{1}{2}h_{\mathrm{A}}$.
+Quark flavor specifies the crossing eigenvalue. The $\mathfrak{u}$-$\mathfrak{u}$ crossing preserves the eigenvalue $+q$. The $\mathfrak{d}$-type crossings impose a full $-h_{\mathrm{A}}$ shift. Mixed $\mathfrak{u}$-$\mathfrak{d}$ crossings incur a half-shift $-\tfrac{1}{2}h_{\mathrm{A}}$.
 
 **Scope of the LP stability constraint.** Under the Markov-recursion evaluation $\mathrm{tr}_M(e^-) = h_{\mathrm{A}} z^2 + z$ at $z = q^3/(q^2+1)$, the bare nine-crossing element $\mathcal{B}_3 \times \Delta_3(\mathfrak{u}\mathfrak{u}\mathfrak{d})$ has $\mathrm{tr}_M \approx +0.5444 > 0$ and $\min(Gx) \approx +0.3391 > 0$, with every intermediate step of the typed build maintaining strict Frobenius positivity. Consequently, the bare nucleon already lies inside the Frobenius-positive feasible set: the minimum-crossing feasible configuration carries zero gluon crossings, and among non-trivial words the single crossing $\sigma_0$ minimizes $|\mathrm{tr}_M|$ ($|\mathrm{tr}_M| \approx 0.3391$).
 
