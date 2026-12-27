@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-27T03:35:39Z
+updated_at: 2026-12-27T04:25:36Z
 parent: qou-10v9
 ---
 
@@ -58,3 +58,8 @@ So the bound holds at q = 1 only; main's R(q) ≤ 3/4 for q ≥ 1 is a V³-only 
 
 ## 2026-12-27 03:36Z claimed
 Claimed by 'Derive shell closures and magic numbers': Lean for R(1) = 3/4 for both words, the exact counterexample at q = 11/10, the true range of the V³-only bound, and W*-invariance.
+
+
+
+## 2026-12-27 04:25Z all four parts proved in Lean (not on main yet)
+(1) R(1) = 3/4 for every pure braid on 3 + k strands, not only the clasp and the loop. (2) At q = 11/10 both exceed 3/4. For q > 1 the bound returns exactly from a root on: in (1.255613, 1.255614) for the clasp and (1.537067, 1.537068) for the loop. (3) V³ alone, for q > 1/2: R ≤ 3/4 exactly when q ≥ 1 or q ≤ b, with b in (0.680768, 0.680769). It fails for 0 < q < 1/2. (4) W*-invariance is true at q = 1, since any pure insertion leaves the split unchanged modulo (q − 1)², and false for q > 1. Files: PureBraidFlavourFirstOrder, WeakVertexCellRange and WeakVertexElectronTraces; copies and a patch are in /mnt/project-files/weak-vertex-bound/. The owner card for the PR is pending, and it follows PR 20409.
