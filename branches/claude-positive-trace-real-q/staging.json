@@ -1,0 +1,26 @@
+{
+  "branch": "claude/positive-trace-real-q",
+  "sha": "78e5c63",
+  "built": "2026-12-27T12:10:46Z (built locally by an agent)",
+  "pr": "20538",
+  "prUrl": "https://github.com/litlfred/qou/pull/20538",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/positive-trace-real-q",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/78e5c63d789849ea858ea16eadef1a4779d5d696",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.html",
+    "en/beans/qou-ch2g/index.html",
+    "en/beans/qou-crw2/index.html",
+    "en/beans/qou-etrq/index.html",
+    "en/beans/qou-t2ax/index.html",
+    "en/beans/qou-vsch/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/positive-trace-real-parameter.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-positive-trace-real-parameter/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-positive-trace-real-parameter/index.html"
+  ]
+}
