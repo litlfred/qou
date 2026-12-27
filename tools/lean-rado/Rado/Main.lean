@@ -66,4 +66,19 @@ theorem exists_finite_triangulation_vertices (X : Type) [TopologicalSpace X] [Ch
   obtain ⟨T', hT', hfin⟩ := T.toTriangulation.exists_vertices hP
   exact ⟨T', hfin (T.faces.finite_toSet), hT'⟩
 
+theorem Triangulation.toFinite_vertexPt {X : Type*} [TopologicalSpace X] (T : Triangulation X)
+    (h : T.faces.Finite) (v : T.V) : (T.toFinite h).vertexPt v = T.vertexPt v := rfl
+
+/-- **Radó with prescribed vertices, finite form.** On a compact connected Riemann surface, every
+finite set of points lies among the vertices of some finite triangulation. This is the field of
+the `BranchTriangulable` class in qou (`MathlibExt/Rado/Triangulation.lean`, PR 20427). -/
+theorem exists_finiteTriangulation_hasVertices (X : Type) [TopologicalSpace X] [ChartedSpace ℂ X]
+    [IsManifold (modelWithCornersSelf ℂ ℂ) 1 X] [CompactSpace X] [ConnectedSpace X]
+    [T2Space X] (B : Set X) (hB : B.Finite) :
+    ∃ T : FiniteTriangulation X, T.HasVertices B := by
+  obtain ⟨T, hfin, hT⟩ := exists_finite_triangulation_vertices X hB
+  refine ⟨T.toFinite hfin, fun b hb => ?_⟩
+  obtain ⟨v, hv⟩ := hT hb
+  exact ⟨v, (T.toFinite_vertexPt hfin v).trans hv⟩
+
 end MathlibExt.Rado
