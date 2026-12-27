@@ -307,6 +307,11 @@
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-t3cm) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: finitely many maps to the modules of polynomials separate the vectors of a finite-dimensional module. It uses complete reducibility and a descending chain of subspaces."
   },
+  "BraidKnotOctonion/SchurWeylSpecht.lean": {
+   "field-class": 1,
+   "pr": "Specht form of quantum Schur–Weyl (issue #20185)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder. The theorem identifies S_λ of quantum Schur–Weyl duality with the Murphy cell module of λ' at generic q, through brick 4 (MurphySpechtSeminormal), which is a field statement: the seminormal module there is built from heckeWedderburn over a field of characteristic zero. The duality itself (UniformDuality.quantum_schur_weyl_uniform) stays over a commutative ring."
+  },
   "BraidKnotOctonion/Sl3AltBlockUnits.lean": {
    "field-class": 1,
    "pr": "branch claude/sl3-faithful-1797280418 (owner card 2026-12-14)",
