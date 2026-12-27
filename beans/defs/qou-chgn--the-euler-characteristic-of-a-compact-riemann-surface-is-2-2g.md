@@ -41,3 +41,5 @@ Suggestions:
 - `brings-surface/genus-maximal-descent.lean`, next to the page, still has the old theorem with χ = 2(1 - g) as a hypothesis and the bound 252, under the label of this proposition. It should point to the new theorem, or be retired to fsh-guts.
 - The proof begins "There is a non-constant meromorphic function". This is the one deep input that has no source there. A few words on where it is proved would help (in Lean, `CompactSurface.exists_functionField`).
 - `def:archimedean-condition` says that g = 4 is equivalent to χ = -6. It can link to the new theorem.
+
+2026-12-27: PR #20981 opened after the owner's tap; gates queued.

@@ -23,6 +23,8 @@ Route: `QCalculus.CyclotomicInterpolation.exists_cyclotomic_expansion_iff` reduc
 Consequence: an element of the Habiro ring with the values of J_N at all roots of unity, for every knot; so `costin_garoufalidis_torus_knot` holds without its hypothesis for every torus knot.
 
 ## Done when
-- [ ] Lean: (I), (S), the expansion for every knot.
-- [ ] Lean: the Habiro element and the torus knots.
-- [ ] Pages; second reading; owner card.
+- [x] Lean: (I), (S), the expansion for every knot.
+- [x] Lean: the Habiro element and the torus knots.
+- [ ] Pages (written); second reading; owner card.
+
+2026-12-27: `habiro_theorem` and `costin_garoufalidis_all_torus_knots` compiled, axioms propext, Classical.choice, Quot.sound. Pages `thm:knot-cyclotomic-expansion` and `thm:torus-knot-kashaev-resurgence`. Head cef208324c on claude/project-thread-g0novz, issue #20974, stacked on PR #20964. An exact state-sum program agrees with the expansion for the figure-eight knot (a_i = 1) and the trefoil, N <= 4, at u = 3/2.
