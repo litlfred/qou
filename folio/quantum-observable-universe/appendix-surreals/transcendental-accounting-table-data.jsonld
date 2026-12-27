@@ -14,7 +14,8 @@
   "kind": "table",
   "title": "Transcendental period accounting by depth",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
+    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers"
   ],
   "cites": [
     "references/neumann2004"

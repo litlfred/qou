@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Chirality structure on Goncharov period classes via the bar involution",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness"
+    "papers/quantum-observable-universe/blocks/conj-bring-trilog-depth-3-witness",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-rogers"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-hecke-baer-star-generic",
   "cites": [

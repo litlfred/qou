@@ -394,7 +394,6 @@ export default chapter({
         "q-clt-jsj-mass-scaling",
         "waist-pairing-bridge",
         "operator-selection-lp-interpretation",
-        "borromean-hopf-energy-crossover",
         "color-superconductivity-borromean",
         "sdp-degeneracy-at-metallic-coincidence",
         "universal-braid-branching-comparison",

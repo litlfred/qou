@@ -92,19 +92,17 @@
       },
       {
         "field_hash": {
-          "md": "46807cd1968f",
-          "ts": "e470a2aa414b",
-          "lean": "7fb7d2c59607",
-          "lean_statement": "75697ea8d262"
+          "md": "622a80fe7007",
+          "ts": "cf07c9565a21"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:claude-opus-5-6",
+          "id": "agent:clear-stalled-items-2026-12-27",
           "version": "v1"
         },
-        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
-        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+        "reviewed_tree": "b071751867cc1f6bd80a1d2e877a0a79f14c864c",
+        "evidence": "Read together with b1_torus_knot_rows after the edit of one context sentence on hyperbolic knots. The three listed facts on torus knots agree with the Lean statement: volume 0, every representative of the Chern-Simons value a product of two weight-1 periods and non-zero at k = 1, growth rate equal to the volume. The Chern-Simons values and the Kashaev growth are cited in the text and are hypotheses in Lean."
       }
     ],
     "proof-statement-integrity": [
