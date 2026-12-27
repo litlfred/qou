@@ -4878,6 +4878,7 @@ import QOU.Nuclear.SLeakZeroCrossing
 import QOU.Nuclear.SRigidityPrune
 import QOU.Nuclear.SShellDiracCasimirShell
 import QOU.Nuclear.SaddleOffsetBarGrade
+import QOU.Nuclear.ParityOffset
 import QOU.Nuclear.SaturatingPairSum
 import QOU.Nuclear.ScoredSplitExcludesCorrections
 import QOU.Nuclear.SecondOrderGPMTCabledAlphaAndCarbon12
