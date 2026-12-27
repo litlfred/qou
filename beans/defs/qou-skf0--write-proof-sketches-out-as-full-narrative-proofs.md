@@ -128,3 +128,5 @@ Holder: thread "Drain citation and exposition beans" (session_0151ZZJyjnZMK9Nuav
 
 ## Release 2026-12-19T15:10Z
 Released by session_0151ZZJyjnZMK9NuavehPVTU: skf0 is already being worked (open PRs 15802, 15780, 15801; commits through 2026-12-19 04:34Z). Not double-claiming.
+
+2026-12-27: claimed `conj:bar-involution-invariance` (thread "Drain the exposition backlog lane"). False as stated: T_w is bar-fixed only for w = 1. Replacement `prop:bar-fixed-normal-forms` with Lean on branch `claude/bar-fixed-normal-forms`, waiting for the owner card.
