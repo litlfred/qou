@@ -6,7 +6,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis.commutant_h2_iff_unique_diquark_projector_comb",
   },
-  uses: ["prop:baryon-octet-decomposition", "prf:baryon-octet-decomposition"],
+  uses: ["prop:baryon-octet-decomposition", "prop:hook-block-of-three-strands", "prf:baryon-octet-decomposition"],
   cites: ["jimbo1986"],
   tags: ["eightfold-way", "baryon", "hecke-algebra", "lambda-sigma"],
   authorNotes: [

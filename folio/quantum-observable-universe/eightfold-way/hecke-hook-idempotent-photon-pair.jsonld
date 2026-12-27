@@ -15,6 +15,7 @@
   "title": "The central (2,1) idempotent of H₃ and the hook part of a product of two vertex elements",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold",
+    "papers/quantum-observable-universe/blocks/prop-hook-block-of-three-strands",
     "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition"
   ],
   "cites": [
