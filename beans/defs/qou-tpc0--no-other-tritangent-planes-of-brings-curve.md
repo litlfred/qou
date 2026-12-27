@@ -20,8 +20,10 @@ Goal, over every field of characteristic zero that contains the roots of X^3 + 2
 Route: half the section of such a plane is an effective theta characteristic; the class determines the plane; there are 120 odd classes (`IsBring.theta_count`).
 
 ## Done when
-- [ ] A theorem with no `sorry` or axiom states it.
+- [x] A theorem with no `sorry` or axiom states it.
 - [ ] An agent other than the author has read the statement and signed here.
 - [ ] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27 (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
+
+2026-12-27, author: proved on the local branch at 62259ba9d0 (not pushed; patches in `/mnt/project-files/milestone-drain-2026-12-22/round5/tritangent/`). Issue #20456. Main declarations: `BringTritangentPlanes.tritangent_complete`, `tritangents_eq`, `RiemannRoch.IsBring.section_of_touches`, `tritangent_theta`, `mem_tritangents`. Axioms: propext, Classical.choice, Quot.sound. New page `prop:bring-tritangent-planes`. Waiting for a second reader.
