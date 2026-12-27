@@ -39,3 +39,5 @@ Read at e66fbc6bbb, as the difference to PR 20631 (d2ca948b4a): the page, its pr
 **Lean** compiled again from the sources of the project files at that commit: no errors, no `sorry`, only the three standard axioms for the main theorems.
 
 Advice, not a condition: the page can say why q² + 1 must be a unit. One has s_xy − q·a_xy = (q² + 1)·e_y⊗e_x, so without it the two parts do not span V⊗V, and for q² = −1 the vectors s_xy and q·a_xy coincide.
+
+**Condition settled, read at 35fe72e4cd, on main.** The introduction now says "Over a field with q² ≠ −1, two strands with two or more colours carry exactly two simple parts", and the page says why q² + 1 must be a unit.
