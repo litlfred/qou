@@ -13,7 +13,7 @@ block the `ε`-parts of the central characters agree (`CellChain.scalars_eq`).
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
@@ -167,4 +167,4 @@ theorem scalars_eq (hK : IsField K) [Module.Finite K A] (hβ : ∀ a, β * a = a
 
 end CellChain
 
-end QOU.MathlibExt
+end MathlibExt

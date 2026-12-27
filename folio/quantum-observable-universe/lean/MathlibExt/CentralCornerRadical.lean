@@ -12,7 +12,7 @@ elements, and this is an ideal of `A` (`exists_nil_ideal_of_corner`).
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 variable {A : Type*} [Ring A] {β : A}
 
@@ -90,4 +90,4 @@ theorem not_isSemisimpleRing_corner_one {r : A} (hr : ∀ x, x * r = r * x) (h :
   h0 (congrArg Subtype.val (eq_zero_of_sq_zero (A := (IsIdempotentElem.one (M := A)).Corner)
     (r := ⟨r, r, by change 1 * r * 1 = r; rw [one_mul, mul_one]⟩) (fun x => Subtype.ext (hr x.1)) (Subtype.ext h)))
 
-end QOU.MathlibExt
+end MathlibExt

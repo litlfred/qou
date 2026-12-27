@@ -19,7 +19,7 @@ set_option autoImplicit false
 namespace QOU.HeckeTemperleyLieb.TLRect
 
 open CategoryTheory MonoidalCategory RTL
-open QOU.MathlibExt QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
+open _root_.MathlibExt QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
 universe u
 

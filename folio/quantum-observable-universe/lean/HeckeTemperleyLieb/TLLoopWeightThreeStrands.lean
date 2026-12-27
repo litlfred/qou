@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 namespace QOU.HeckeTemperleyLieb.TLLoopWeightThreeStrands
 
-open CategoryTheory RTL QOU.MathlibExt QOU.HeckeTemperleyLieb.TLRect QOU.HeckeTemperleyLieb.TLLoopWeightCoboundary
+open CategoryTheory RTL _root_.MathlibExt QOU.HeckeTemperleyLieb.TLRect QOU.HeckeTemperleyLieb.TLLoopWeightCoboundary
 
 universe u
 

@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 namespace QOU.HeckeTemperleyLieb.TLLoopWeightCells
 
-open CategoryTheory RTL RTL.Assoc TrivSqZeroExt QOU.MathlibExt
+open CategoryTheory RTL RTL.Assoc TrivSqZeroExt _root_.MathlibExt
 open QOU.HeckeTemperleyLieb.TLLoopWeightCocycle QOU.HeckeTemperleyLieb.TLRect
 
 universe u

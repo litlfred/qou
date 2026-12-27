@@ -19,7 +19,7 @@ A central idempotent `β` *meets* the layer `u` if `β e u ∉ J u`.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 /-- A chain of two-sided ideals with one-dimensional layers `e u A e u`. -/
 structure CellChain (K A : Type*) [CommRing K] [Ring A] [Algebra K A] (n : ℕ) where
@@ -228,4 +228,4 @@ theorem scalar_eq_of_primitive (hK : IsField K) [Module.Finite K A] (hβ : ∀ a
 
 end CellChain
 
-end QOU.MathlibExt
+end MathlibExt
