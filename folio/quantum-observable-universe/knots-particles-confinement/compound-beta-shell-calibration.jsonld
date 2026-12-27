@@ -24,7 +24,7 @@
     "calibration",
     "knot-operator-transition"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CompoundBetaShellCalibration",
+  "leanRef": "qou:QOU.BraidKnot.CompoundBetaShellCalibration",
   "text": "compound-beta-shell-calibration.md",
   "leanSource": "compound-beta-shell-calibration.lean",
   "provenance": "authored"

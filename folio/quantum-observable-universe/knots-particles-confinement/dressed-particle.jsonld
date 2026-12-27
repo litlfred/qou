@@ -27,7 +27,7 @@
   "defines": [
     "dressed-particle"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.DressedParticle",
+  "leanRef": "qou:QOU.BraidKnot.DressedParticle",
   "text": "dressed-particle.md",
   "leanSource": "dressed-particle.lean",
   "provenance": "authored"

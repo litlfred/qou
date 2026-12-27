@@ -27,7 +27,7 @@
   "defines": [
     "transfer-matrix-operator"
   ],
-  "leanRef": "qou:QOU.MassTheory.TransferMatrixOperator",
+  "leanRef": "qou:QOU.Archimedean.TransferMatrixOperator",
   "text": "transfer-matrix-operator.md",
   "leanSource": "transfer-matrix-operator.lean",
   "provenance": "authored"

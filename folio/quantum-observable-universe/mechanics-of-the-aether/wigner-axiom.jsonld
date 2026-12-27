@@ -31,7 +31,7 @@
     "millennium-problem",
     "wigner"
   ],
-  "leanRef": "qou:QOU.BringsSurface.WignerAxiom",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.WignerAxiom",
   "text": "wigner-axiom.md",
   "provenance": "authored"
 }

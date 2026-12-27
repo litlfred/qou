@@ -30,7 +30,7 @@
   "defines": [
     "torus-knot-generators"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.KnotParticleGeneration",
+  "leanRef": "qou:QOU.Torsion.KnotParticleGeneration",
   "text": "knot-particle-generation.md",
   "leanSource": "knot-particle-generation.lean",
   "provenance": "authored"

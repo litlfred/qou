@@ -25,7 +25,7 @@
     "geometry",
     "double-bond"
   ],
-  "leanRef": "qou:QOU.Observations.co2_lp_dual_binding",
+  "leanRef": "qou:QOU.Molecular.co2_lp_dual_binding",
   "text": "co2-lp-dual-binding.md",
   "provenance": "authored"
 }

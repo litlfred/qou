@@ -19,7 +19,7 @@ export default definition({
     "universal",
     "interaction",
   ],
-  lean: { ref: "qou:QOU.MassTheory.TransferMatrixOperator",
+  lean: { ref: "qou:QOU.Archimedean.TransferMatrixOperator",
     validation: "leanok",
   },
   uses: [],

@@ -32,7 +32,7 @@
     "generator-alternation",
     "LP-dual"
   ],
-  "leanRef": "qou:ToricConicOpt.ConfinementLayerTower.parr_pearson_hardness_eq_shadow_jump",
+  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.parr_pearson_hardness_eq_shadow_jump",
   "text": "shell-filling-electronegativity-ilp.md",
   "provenance": "authored"
 }

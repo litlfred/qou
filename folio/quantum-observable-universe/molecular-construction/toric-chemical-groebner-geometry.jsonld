@@ -41,7 +41,7 @@
     "mass-action",
     "birch-theorem"
   ],
-  "leanRef": "qou:ToricConicOpt.ConfinementLayerTower.toric_hom_vanishes_on_binomial_of_kernel",
+  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.toric_hom_vanishes_on_binomial_of_kernel",
   "text": "toric-chemical-groebner-geometry.md",
   "provenance": "authored"
 }

@@ -23,7 +23,7 @@
   "defines": [
     "magic-shell-coupling-kappa"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.MagicShellCouplingKappa",
+  "leanRef": "qou:QOU.BraidKnot.MagicShellCouplingKappa",
   "text": "magic-shell-coupling-kappa.md",
   "leanSource": "magic-shell-coupling-kappa.lean",
   "provenance": "authored"

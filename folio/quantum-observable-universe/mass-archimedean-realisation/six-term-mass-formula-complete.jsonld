@@ -24,7 +24,7 @@
     "completeness",
     "derivation-status"
   ],
-  "leanRef": "qou:BraidKnotOctonion.six_term_mass_formula_complete",
+  "leanRef": "qou:QOU.BraidKnot.six_term_mass_formula_complete",
   "text": "six-term-mass-formula-complete.md",
   "provenance": "authored"
 }

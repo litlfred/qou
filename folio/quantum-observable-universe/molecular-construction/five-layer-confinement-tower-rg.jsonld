@@ -37,7 +37,7 @@
     "neutron-star",
     "polygraphs"
   ],
-  "leanRef": "qou:ToricConicOpt.ConfinementLayerTower.neutron_star_electron_capture_threshold",
+  "leanRef": "qou:QOU.MathlibInfra.ConfinementLayerTower.neutron_star_electron_capture_threshold",
   "text": "five-layer-confinement-tower-rg.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@ export default definition({
     "turing-machine",
     "planck-step",
   ],
-  lean: { ref: "qou:QOU.InformationTheory.ComputationalHorizon",
+  lean: { ref: "qou:QOU.ComputationalHorizon",
     validation: "not_checked",
   },
   uses: [

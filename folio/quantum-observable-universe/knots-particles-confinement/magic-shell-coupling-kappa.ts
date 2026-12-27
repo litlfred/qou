@@ -34,7 +34,7 @@ export default definition({
   title:
     "The expression $\\kappa_{\\mathrm{closed}} = -E_0 \\log(1/h) / [3]_q!$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.MagicShellCouplingKappa",
+    ref: "qou:QOU.BraidKnot.MagicShellCouplingKappa",
     validation: "not_checked",
   },
   uses: [],

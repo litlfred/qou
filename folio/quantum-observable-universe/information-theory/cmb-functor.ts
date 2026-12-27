@@ -8,7 +8,7 @@ export default definition({
     "cmb-functor", "cmb", "horizon-functor",
     "colimit", "jet-quotient", "aeon",
   ],
-  lean: { ref: "qou:QOU.InformationTheory.CMBFunctor",
+  lean: { ref: "qou:QOU.CMBFunctor",
     validation: "leanok",
   },
   uses: ["def:horizon-functor"],

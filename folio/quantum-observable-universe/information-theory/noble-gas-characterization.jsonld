@@ -27,7 +27,7 @@
     "neon",
     "argon"
   ],
-  "leanRef": "qou:QOU.MassTheory.noble_gas_characterization",
+  "leanRef": "qou:QOU.Archimedean.noble_gas_characterization",
   "text": "noble-gas-characterization.md",
   "provenance": "authored"
 }

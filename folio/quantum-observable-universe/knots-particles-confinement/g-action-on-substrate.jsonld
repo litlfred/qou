@@ -33,7 +33,7 @@
     "n-sym",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.Core.GActionOnSubstrate",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.GActionOnSubstrate",
   "text": "g-action-on-substrate.md",
   "provenance": "authored"
 }

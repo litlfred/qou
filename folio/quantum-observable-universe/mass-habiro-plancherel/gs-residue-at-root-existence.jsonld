@@ -29,7 +29,7 @@
     "noncomputable-opaque",
     "audit-flag-13a"
   ],
-  "leanRef": "qou:BraidKnotOctonion.ResidueAtRoot",
+  "leanRef": "qou:QOU.BraidKnot.ResidueAtRoot",
   "text": "gs-residue-at-root-existence.md",
   "provenance": "authored"
 }

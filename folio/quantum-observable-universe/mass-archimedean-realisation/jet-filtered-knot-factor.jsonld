@@ -24,7 +24,7 @@
     "nuclear-quotient-braid",
     "open-problem"
   ],
-  "leanRef": "qou:BraidKnotOctonion.jet_filtered_knot_factor",
+  "leanRef": "qou:QOU.BraidKnot.jet_filtered_knot_factor",
   "text": "jet-filtered-knot-factor.md",
   "provenance": "authored"
 }

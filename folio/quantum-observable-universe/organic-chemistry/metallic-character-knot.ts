@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:metallic-character-knot",
   renamedFrom: ["prop:metallic-character-knot"],
-  lean: { ref: "qou:QOU.MassTheory.metallic_character_knot", validation: "not_checked" },
+  lean: { ref: "qou:QOU.Archimedean.metallic_character_knot", validation: "not_checked" },
   title:
     "Metallic character from incomplete sub-Hopf links",
   tags: [

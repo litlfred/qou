@@ -31,7 +31,7 @@
     "lean-formalised",
     "draft"
   ],
-  "leanRef": "qou:BraidKnotOctonion.TorusKnotPages.pages_embed_on_bring",
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.pages_embed_on_bring",
   "sorryFree": true,
   "text": "torus-chain-pages-on-bring.md",
   "provenance": "authored"
