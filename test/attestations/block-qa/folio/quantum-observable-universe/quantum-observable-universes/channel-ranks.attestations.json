@@ -23,6 +23,22 @@
         },
         "result": "pass",
         "evidence": "Full reading at 6d287b74ea, then the changes up to this commit. Items 1 and 2 are channels_of_self_dual, item 3 is channel_ranks, condition (N) is rankNaturality_iff, the example is channel_ranks_super; all four were compiled at this commit and depend only on propext, Classical.choice and Quot.sound. The proof was checked by hand. Not vacuous: thm:universe-with-given-loop-value gives models with delta and delta^2 - 4 not zero divisors, for example the rationals with a = 2. A first reading found two sentences without a needed condition; both now carry it (delta and delta^2 - 4 not zero divisors for the channel ranks of the crossing; an algebraically closed field for the occurrence of every rank n >= 2, which is cited, not proved). Two-strand chirality is a hypothesis in Lean and part of the definition in the text; the author note says so."
+      },
+      {
+        "field_hash": {
+          "md": "0e20efdd23b4",
+          "ts": "0b96cff0ecda",
+          "lean": "75975b69def0",
+          "lean_statement": "80bf3bf8e1ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
+        "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
       }
     ]
   }
