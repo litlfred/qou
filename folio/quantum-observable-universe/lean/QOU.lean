@@ -41,6 +41,8 @@ import BraidKnotOctonion.CentralC2Transport
 import BraidKnotOctonion.CentralIdempotentInvolution
 import BraidKnotOctonion.CentralIdempotentLaurent
 import BraidKnotOctonion.CentralIdempotentSignTwist
+import BraidKnotOctonion.BlockCenter
+import BraidKnotOctonion.StandardTableauUnique
 import BraidKnotOctonion.ClassicalMarkovTrace
 import BraidKnotOctonion.CoendRibbonFunctional
 import BraidKnotOctonion.ColLenRowLensBridge
@@ -1050,6 +1052,7 @@ import MathlibExt.CellularBlocks
 import MathlibExt.CellularEulerFibration
 import MathlibExt.CentralBinomialCoefficients
 import MathlibExt.CentralKill
+import MathlibExt.SemilinearActionCenter
 import MathlibExt.CentralKillSemidirect
 import MathlibExt.ChainNaturality
 import MathlibExt.CharacterSecondMoment
@@ -2470,8 +2473,7 @@ import QOU.BringsSurface.HurwitzDartWalkAndChevalleyWeilA5
 import QOU.BringsSurface.IcosahedralBranchedCoversG2
 import QOU.BringsSurface.IcosahedralExtensions
 import QOU.BringsSurface.IdealsPointsCommRing
-import QOU.BringsSurface.JointGaloisBraidDischarged
-import QOU.BringsSurface.JointGaloisBraidFigure8
+import QOU.BringsSurface.JointGaloisBraidCells
 import QOU.BringsSurface.KuribayashiKomiyaQuartic
 import QOU.BringsSurface.LeptonAlexander
 import QOU.BringsSurface.LinkAnnulusGenerationIndex
