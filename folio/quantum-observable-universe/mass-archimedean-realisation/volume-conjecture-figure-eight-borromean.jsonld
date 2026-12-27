@@ -17,15 +17,15 @@
     "papers/quantum-observable-universe/blocks/conj-kashaev-volume-conjecture",
     "papers/quantum-observable-universe/blocks/def-habiro-ring",
     "papers/quantum-observable-universe/blocks/thm-coloured-jones-twist-knots",
-    "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings"
+    "papers/quantum-observable-universe/blocks/thm-coloured-jones-borromean-rings",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "cites": [
     "references/kashaev1997",
     "references/murakami-murakami2001",
     "references/andersen-hansen2006",
     "references/garoufalidis-le-2011",
-    "references/vanderveen2008",
-    "references/thurston1978"
+    "references/vanderveen2008"
   ],
   "tags": [
     "volume-conjecture",
