@@ -4073,6 +4073,7 @@ import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.ProtonTwelveAndMuonGapTopDownBridge
 import QOU.MassTheory.ProtonTwelveOrigin
 import QOU.MassTheory.ProtonTwelveYukawaTraceless
+import QOU.MassTheory.PureBraidFlavourFirstOrder
 import QOU.MassTheory.QBetaProxyHReduction
 import QOU.MassTheory.QDiffProlongationBaseOperator
 import QOU.MassTheory.QEhrhartSegment
@@ -4917,7 +4918,9 @@ import QOU.Nuclear.VolumeRatioReciprocity
 import QOU.Nuclear.Wave2CmRecoilBohrWheelerBinding
 import QOU.Nuclear.Wave3QuadrupoleBE2AndRotationalBridge
 import QOU.Nuclear.WeakAmplitudeWeightTrace
+import QOU.Nuclear.WeakVertexCellRange
 import QOU.Nuclear.WeakVertexCountingBound
+import QOU.Nuclear.WeakVertexElectronTraces
 import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.WeakVertexTwoTerm
 import QOU.Nuclear.WeightShiftZeroTrace
