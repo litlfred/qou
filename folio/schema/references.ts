@@ -2550,6 +2550,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "hashizume1958" },
   { id: "mayer1940" },
   { id: "jacobi1829" },
+  { id: "schubert1949" },
+  { id: "hellstrom2002" },
   { id: "borodin2007periodic-schur" },
   { id: "brundan2017" },
   { id: "tonini2014" },

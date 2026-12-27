@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schubert1949",
+  "type": "book",
+  "title": "Die eindeutige Zerlegbarkeit eines Knotens in Primknoten",
+  "author": [
+    {
+      "family": "Schubert",
+      "given": "Horst"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1949
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-642-45813-2",
+  "note": "Checked against Crossref and OpenAlex (doi:10.1007/978-3-642-45813-2, the Springer edition) on 2026-12-27: title, author and year. The Lean comment cites the original printing, S.-B. Heidelberger Akad. Wiss. Math.-Nat. Kl. (1949), 3. Abh. Not ingested into library/."
+}
