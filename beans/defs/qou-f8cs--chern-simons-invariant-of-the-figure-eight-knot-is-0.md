@@ -1,10 +1,10 @@
 ---
 # qou-f8cs
 title: 'The Chern-Simons invariant of the figure-eight knot is 0'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-27T19:37:06Z
-updated_at: 2026-12-27T20:47:34Z
+updated_at: 2026-12-27T22:34:13Z
 parent: qou-rtxm
 ---
 
@@ -19,3 +19,5 @@ To do:
 Claimed 2026-12-27 by "Clear stalled milestone items, part 1" (session_01Qmmkt7PMZNBmBucEeLrTrE).
 
 2026-12-27: all three items PROVED in Lean (complexVolume_eq_rogers_exact, isSymplecticBasis_cusp, figureEight_chernSimons), paper text written, all checks pass. Branch claude/figure-eight-chern-simons-2026-12-27. Card posted; the PR waits for the answer.
+
+2026-12-27: merged in PR #21004. CS(4_1)=0: figureEight_chernSimons; exact constant: prop:chern-simons-exact-constant.

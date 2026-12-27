@@ -1,10 +1,10 @@
 ---
 # qou-csor
 title: 'Orientation reversal changes the sign of the Chern-Simons invariant'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-27T20:20:36Z
-updated_at: 2026-12-27T20:47:34Z
+updated_at: 2026-12-27T22:34:13Z
 parent: qou-rtxm
 ---
 
@@ -17,3 +17,5 @@ To do:
 4. The pages that cite this.
 
 2026-12-27: items 1 to 3 PROVED in Lean for every subgroup (IsComplexVolume.mirror, IsComplexVolume.translate, IsChernSimons.exists_add_eq, amphichiral). Item 4: prop:chern-simons-orientation and links on six pages. Branch claude/chern-simons-orientation-2026-12-27, on top of the branch of qou-f8cs.
+
+2026-12-27: merged in PR #21004. IsChernSimons.exists_add_eq, IsChernSimons.amphichiral, IsComplexVolume.mirror and .translate.
