@@ -1,13 +1,13 @@
 ---
 # cj46f
 title: 'Conjecture carrier: SpectralNormalForm (SpectralNormalForm.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T04:20:09Z
+updated_at: 2026-12-27T04:47:56Z
 parent: qou-5p7n
 ---
 
@@ -39,3 +39,8 @@ The class holds for the order exponent of every ordered field with an infinite e
 
 ## 2026-12-27 04:20Z
 The correction is in litlfred/qou#20438, which is with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 04:48Z closed
+litlfred/qou#20438 is merged.

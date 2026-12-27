@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T04:20:10Z
+updated_at: 2026-12-27T04:47:57Z
 parent: qou-j5ch
 ---
 
@@ -49,3 +49,8 @@ The class is trivial, and the stated limit is false for every q > 1: the standar
 
 ## 2026-12-27 04:20Z
 The correction is in litlfred/qou#20438. The corrected limit is proved in Lean (QOU.BraidKnot.ClassicalShare.shares_converge) on a private branch, and an owner card for its PR is pending. Held by 'Prove so(N) and sp(N) braid relations'; do not reassign.
+
+
+
+## 2026-12-27 04:48Z
+The limit theorem is litlfred/qou#20443, which the owner approved; it is with the merge manager. Close this bean when it merges.

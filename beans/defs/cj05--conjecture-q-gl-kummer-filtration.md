@@ -1,13 +1,13 @@
 ---
 # cj05
 title: 'Conjecture carrier: q_gl_kummer_filtration (q_gl_kummer_filtration.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T04:20:08Z
+updated_at: 2026-12-27T04:47:55Z
 parent: qou-m9o4
 ---
 
@@ -39,3 +39,8 @@ The class is trivial. Rank one is a theorem: the level is n exactly when n divid
 
 ## 2026-12-27 04:20Z
 The correction is in litlfred/qou#20438, which is with the merge manager. Close this bean when it merges.
+
+
+
+## 2026-12-27 04:48Z closed
+litlfred/qou#20438 is merged.
