@@ -1,4 +1,4 @@
-The quarks are the two weights $d$ ($K = q$) and $u$ ($K = q^{-1}$) of the rank-two fibre $V$ ($d$ and $e^-$ sit on the $K = q$ line), so the weak slot of a three-strand [labelled](#def:labelled-mass-trace) word splits into the four weight sectors $uuu$, $uud$, $udd$, $ddd$ of $V^{\otimes 3}$. A word commutes with $K^{\otimes 3}$, so it acts on each sector. The **:defterm[sector mass]{#sector-labelled-mass}** of a sector $s$ is its share of the [mass](#def:mass-identity):
+The quarks are the two weights $d$ ($K = q$) and $u$ ($K = q^{-1}$) of the [nuclear isospin](#def:nuclear-isospin) $F$ ($d$, like $e^-$ in the weak doublet, sits on the $K = q$ line), so the $F$ slot of a three-strand [labelled](#def:labelled-mass-trace) word splits into the four weight sectors $uuu$, $uud$, $udd$, $ddd$ of $F^{\otimes 3}$. A word commutes with $K^{\otimes 3}$, so it acts on each sector. The **:defterm[sector mass]{#sector-labelled-mass}** of a sector $s$ is its share of the [mass](#def:mass-identity):
 
 $$
   \mathfrak m_s(\beta) = F_{\mathrm{colour}}(\beta)\,\frac{\operatorname{Tr}_s\!\bigl(K^{\otimes 3}\beta\bigr)}{[2]_q^{3}},

@@ -4,11 +4,10 @@ export default proposition({
   label: "prop:toffoli-transfer-matrix",
   lean: { ref: "qou:QOU.InformationTheory.toffoli_transfer_amplitudes_signs", validation: "not_checked" },
   title:
-    "The massive Toffoli transfer matrix $M(q)$ and the q-AND polynomial $P_{7,6}(q)$",
+    "The massive Toffoli transfer matrix $M(q)$ and the flip amplitude $P_{7,6}(q)$",
   tags: [
     "toffoli",
     "transfer-matrix",
-    "q-AND",
     "hecke-algebra",
     "destructive-interference",
     "planck-computation",

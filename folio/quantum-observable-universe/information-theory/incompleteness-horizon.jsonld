@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
     "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part",
     "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
     "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density",
     "papers/quantum-observable-universe/blocks/rem-aether-computation",
