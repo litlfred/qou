@@ -1,0 +1,11 @@
+---
+# qou-cvng
+title: 'Complex volume = Rogers dilogarithm for cusped manifolds without a geometric ideal triangulation'
+status: in-progress
+type: task
+created_at: 2026-12-27T22:21:53Z
+updated_at: 2026-12-27T22:21:53Z
+parent: qou-rtxm
+---
+
+thm:complex-volume-rogers is proved for manifolds glued from geometric ideal tetrahedra. Neumann (2004) states it for every hyperbolic 3-manifold of finite volume. The existence of the invariant is now proved in that generality (qou-ffex, issue 21008). Missing: ideal triangulations with flat or negatively oriented tetrahedra (every cusped manifold has one, by Epstein-Penner and a subdivision of the cells), the fundamental cycle in place of the tiling, and the compact case. Pages that keep the citation for this case link to thm:complex-volume-rogers.
