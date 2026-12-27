@@ -47,8 +47,8 @@ theorem perm_of_mem_shuffles : ∀ {u v t : List X}, t ∈ shuffles u v → t.Pe
 /-- If `S` vanishes on shuffles, its part at a set of words closed under rearrangement is a Lie
 polynomial. -/
 theorem part_mem_liePolynomials [DecidableEq X] [IsAddTorsionFree R] {S : List X → R}
-    (h0 : S [] = 0) (h : ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0) (W : Finset (List X))
-    (hW : ∀ s ∈ W, ∀ t : List X, t.Perm s → t ∈ W) : part S W ∈ liePolynomials R X := by
+    (h0 : S [] = 0) (h : ∀ u v : List X, u ≠ [] → v ≠ [] → shuffleSum S u v = 0)
+    (W : Finset (List X)) (hW : ∀ s ∈ W, ∀ t : List X, t.Perm s → t ∈ W) : part S W ∈ liePolynomials R X := by
   refine mem_liePolynomials_iff.2 ⟨by rw [coeff_part, h0, ite_self], fun u v hu hv => ?_⟩
   simp only [coeff_part]
   by_cases hm : u ++ v ∈ W

@@ -2,7 +2,7 @@
 
 *The converse, for polynomials.* Order the letters, and order words lexicographically, so that a proper prefix comes first. A nonempty word is a *Lyndon word* if it is smaller than all its proper nonempty suffixes. Two facts are needed.
 
-*(a) A word $w$ that is not a Lyndon word is the largest shuffle of two nonempty words.* Let $v$ be the smallest nonempty suffix of $w$. Then $w = uv$ with $u$ nonempty, and $v$ is at most every nonempty suffix of $u$. To make a large shuffle of $u$ and $v$, one should always take the next letter from the word whose remaining part is larger. By the choice of $v$ this is $u$, until $u$ is used up. So no shuffle is larger than $uv$.
+*(a) A word $w$ that is not a Lyndon word is the largest shuffle of two nonempty words.* Let $v$ be the smallest nonempty suffix of $w$. Then $w = uv$ with $u$ nonempty, and $v$ is at most every nonempty suffix of $u$. To make a large shuffle of $u$ and $v$, one should always take the next letter from the word whose remaining part is larger. By the choice of $v$ this is $u$, until $u$ is used up. Taking a letter of $v$ earlier does not help. If it differs from the next letter of $u$, the result is smaller. If the two letters are equal, the letter can be taken from $u$ instead, and the best result is at least as large. So no shuffle is larger than $uv$.
 
 *(b) For every Lyndon word $w$ there is a Lie polynomial $b_w$ that equals $w$ plus a combination of larger rearrangements of $w$.* For a letter, take $b_w = w$. Otherwise let $v$ be the smallest proper nonempty suffix, $w = uv$. Then $u$ and $v$ are Lyndon words and $uv < vu$. Put $b_w = [b_u, b_v]$. The smallest word of $b_u b_v$ is $uv$, with coefficient $1$, and the smallest word of $b_v b_u$ is $vu$, which is larger.
 
