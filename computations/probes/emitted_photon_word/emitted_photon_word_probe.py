@@ -10,12 +10,15 @@ Run:  python3 -u emitted_photon_word_probe.py main 1,2,3,4      (also: extended 
 from __future__ import annotations
 
 import itertools
-import json
 import random
+import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
+
+_HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(_HERE.parents[2] / "tools/qou-substrate/python"))
 
 P = 2147483629
 N = 7
@@ -300,7 +303,6 @@ def controls(reps, phs):
 
 
 if __name__ == "__main__":
-    import sys
     key = sys.argv[1]
     lengths = [int(x) for x in sys.argv[2].split(",")]
     reps, phs = [Rep(q, N) for q in QS], [Photon(q) for q in QS]
@@ -310,5 +312,8 @@ if __name__ == "__main__":
     print(key, lengths, res["controls"], res["stats"])
     for hit in res["hits"][:40]:
         print("  ", hit)
-    out = Path(__file__).with_name(f"emitted-photon-{key}-{sys.argv[2].replace(',', '')}.witness.json")
-    out.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    wb = WitnessBuilder(f"emitted-photon-{key}-{sys.argv[2].replace(',', '')}", output_dir=_HERE)
+    wb.set_description("Emitted-photon test on seven strands: PREREGISTRATION.md, RESULT.md. Exact modulo a prime.")
+    wb.add_data("results", res)
+    wb.save({"q0Anchor": "independent", "q0AnchorReason": "arithmetic modulo a prime at random q; q0 is not read"})

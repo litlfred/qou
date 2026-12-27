@@ -1,53 +1,97 @@
 {
- "V3 V2 V3 V2": {
-  "nonzero entries": 6,
-  "B invariant": false,
-  "one photon for all entries": true,
-  "coefficient of s1 s0": "0",
-  "phi0, phi1, phi01": [
-   "-(q**2 + 1)/q**3",
-   "0",
-   "0"
-  ],
-  "characters at q0": {
-   "(7,0)": "1.0",
-   "(6,1)": "6.1728311124386286402",
-   "(5,2)": "14.506826803760850333",
-   "(4,3)": "14.492186952658699261"
-  }
- },
- "V1 V3 V4 V2 V2": {
-  "nonzero entries": 9,
-  "B invariant": false,
-  "one photon for all entries": true,
-  "coefficient of s1 s0": "0",
-  "phi0, phi1, phi01": [
-   "0",
-   "-q/((q - 1)*(q + 1))",
-   "0"
-  ],
-  "characters at q0": {
-   "(7,0)": "1.0",
-   "(6,1)": "2.0808140601637363321",
-   "(5,2)": "1.9870808108465368662",
-   "(4,3)": "1.9592679638401724336"
-  }
- },
- "V3 V2 V2 V4 V2": {
-  "nonzero entries": 6,
-  "B invariant": false,
-  "one photon for all entries": true,
-  "coefficient of s1 s0": "0",
-  "phi0, phi1, phi01": [
-   "0",
-   "-q/((q - 1)*(q + 1))",
-   "(q**2 + 1)/(q**2*(q - 1)*(q + 1))"
-  ],
-  "characters at q0": {
-   "(7,0)": "1.0",
-   "(6,1)": "2.9216032599500829621",
-   "(5,2)": "1.8655305206176808098",
-   "(4,3)": "-1.0310263171414873393"
-  }
- }
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T00:24:06.050619+00:00",
+  "commitSha": "2b6b6cb62f05f2b57d8205fcf6185c9f4a8fa91e",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "confirm",
+  "scriptFile": "confirm.py",
+  "scriptHash": "b310f3d8bb0f",
+  "scriptCommitSha": "f6a1ca942d6b183ca044e665f298a5ef6dbf37db",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/emitted_photon_word/confirm.py",
+      "V3 V2 V3 V2",
+      "V1 V3 V4 V2 V2",
+      "V3 V2 V2 V4 V2"
+    ],
+    "reproduce": "python3 -u computations/probes/emitted_photon_word/confirm.py V3 V2 V3 V2 V1 V3 V4 V2 V2 V3 V2 V2 V4 V2"
+  },
+  "description": "Exact check of three neutral-part hits over Z[q], and their characters at the pinned q0.",
+  "data": {
+    "results": {
+      "V3 V2 V3 V2": {
+        "nonzero entries": 6,
+        "B invariant": false,
+        "one photon for all entries": true,
+        "coefficient of s1 s0": "0",
+        "phi0, phi1, phi01": [
+          "-(q**2 + 1)/q**3",
+          "0",
+          "0"
+        ],
+        "characters at q0": {
+          "(7,0)": "1.0",
+          "(6,1)": "6.1728311124386286402",
+          "(5,2)": "14.506826803760850333",
+          "(4,3)": "14.492186952658699261"
+        }
+      },
+      "V1 V3 V4 V2 V2": {
+        "nonzero entries": 9,
+        "B invariant": false,
+        "one photon for all entries": true,
+        "coefficient of s1 s0": "0",
+        "phi0, phi1, phi01": [
+          "0",
+          "-q/((q - 1)*(q + 1))",
+          "0"
+        ],
+        "characters at q0": {
+          "(7,0)": "1.0",
+          "(6,1)": "2.0808140601637363321",
+          "(5,2)": "1.9870808108465368662",
+          "(4,3)": "1.9592679638401724336"
+        }
+      },
+      "V3 V2 V2 V4 V2": {
+        "nonzero entries": 6,
+        "B invariant": false,
+        "one photon for all entries": true,
+        "coefficient of s1 s0": "0",
+        "phi0, phi1, phi01": [
+          "0",
+          "-q/((q - 1)*(q + 1))",
+          "(q**2 + 1)/(q**2*(q - 1)*(q + 1))"
+        ],
+        "characters at q0": {
+          "(7,0)": "1.0",
+          "(6,1)": "2.9216032599500829621",
+          "(5,2)": "1.8655305206176808098",
+          "(4,3)": "-1.0310263171414873393"
+        }
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

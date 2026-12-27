@@ -6,7 +6,6 @@ For each word: B on the photon strands is computed with polynomial entries (each
 """
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -20,6 +19,7 @@ for _p in ("computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_HERE.parents[2] / _p))
 
 import qou_substrate.constants as C  # noqa: E402
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 from emitted_photon_word_probe import N, NUC_N, ROWS, Rep, vertices  # noqa: E402
 
@@ -106,5 +106,8 @@ if __name__ == "__main__":
         out[name] = {"nonzero entries": len(rows), "B invariant": inv, "one photon for all entries": same,
                      "coefficient of s1 s0": str(c[4]), "phi0, phi1, phi01": [str(x) for x in phi],
                      "characters at q0": characters(w)}
-        print(name, json.dumps(out[name], indent=1), flush=True)
-    (_HERE / "confirm.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(name, out[name], flush=True)
+    wb = WitnessBuilder("confirm", output_dir=_HERE)
+    wb.set_description("Exact check of three neutral-part hits over Z[q], and their characters at the pinned q0.")
+    wb.add_data("results", out)
+    wb.save({"q0Anchor": "proton"})
