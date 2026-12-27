@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-l5re",
+  "dcterms:title": "Conjecture conj:lamb-self-energy-real-state: prove or refute the real-state cut moment 768 K = pi (95 + 192 ln 2)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T16:40:00Z",
+  "dcterms:modified": "2026-12-27T16:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l5re--lamb-self-energy-real-state-cut-moment.md"
+  },
+  "dcterms:description": "Tracks the open conjecture `conj:lamb-self-energy-real-state`\n(Lean class `QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment`, no instance).\nDo not close while the conjecture is open (AGENTS rule 13a).\n\nOwner: card 2026-12-27 16:22Z, \"Full math PR\" (thread \"Close the Lamb shift and Balmer\naccuracy gap\"); route ruling 2026-12-26 \"Try the real estate route\".\n\nWhat holds now:\n- Lean (sorry-free, ring-first): the skeleton reduction, the self-energy term\n  32 A = (139 - 64 l) p from the class, the total 96 (A + V) = (427 - 192 l) p, and the converse.\n- Numerics: computations/probes/lamb_selfenergy_a50_realstate/ (preregistered); from on-shell\n  e+gamma and e+e- states alone, A50/pi = 139/32 - 2 ln 2 to 2.5e-22 at 40 digits; L(k) to 1e-21.\n- Conditional scorecard row \"H Lamb shift, derived chain\": 1057.7156 MHz vs 1057.845(9).\n\nWhat would close it:\n- a proof of the moment identity (closed-form evaluation of K from the two cut weights), or\n- a counterexample at higher precision (the falsifiers F1-F3 of the preregistration).\n\nPremises named, not derived: R-a on-shell states with two-body phase space, R-b Cutkosky cut rule,\nR-c analyticity of L in the virtuality with one subtraction, R-d the skeleton integral\n(EGS 2001 eqs. 66-67), R-e the S-state reduction at n = 2."
+}
