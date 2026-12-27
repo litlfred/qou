@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-27T19:44:40Z
+updated_at: 2026-12-27T19:55:13Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -572,3 +572,6 @@ Audit on the qou working tree: **58 violators**. (The figure 182 / 249 is the it
 - 9ca9305957 on PR #20785: the 3 mechanical carriers (58 -> 48).
 - b3d95dd607: CategoricalReebExists (nonzero theta_A; excludes the zero witness), a draft for owner review (48 -> 28).
 - Remaining 28: topological-mass x2 (7), CKRecursion (6), star-homogenized/prolate (6), dilog (3), bohr/lichnerowicz (3), cosimplicial (2), photon-ir, four-term, laplace-unique. Item-2 binding (271 candidates) is a separate step.
+
+## 2026-12-27 21:00Z owner card "All three as proposed"
+e86ea8d5cf on PR #20785: prop:bring-harmonic-area-ratio and prop:nucleon-word-characters split out; cosimplicial lean.ref dropped. Violators 28 -> 27. The gluon violator remains (it goes via the summary remark, which interprets the derivation). conj:four-term-pair-nucleon has no tracking bean (validate warning).
