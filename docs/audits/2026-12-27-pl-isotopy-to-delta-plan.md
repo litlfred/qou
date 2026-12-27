@@ -58,3 +58,18 @@ affine in `t`, in `[0, 1]` and strictly increasing within an edge. Needed lemma,
 *a polygon whose vertices are increasing parameter points along a simple polygon, containing all its
 vertices, is simple with the same carrier* (the multi-point form of `isSimple_subdivideLast` /
 `insertCollinear`). Then `g t = H_t`, and the edge condition is step 3a on each refined edge.
+
+## Progress, 2026-12-27 21:05Z
+
+- Step 3c: `BraidKnotOctonion/PLRefine.lean` (refinement words keep simplicity; `refineFn` continuous).
+- Step 3d(i): `QOU/Transcendental/BraidKnotOctonion/PLSubsegmentImage.lean` (straight slice gives the
+  edge condition on a sub-segment).
+- Step 3d(ii): `BraidKnotOctonion/PLRefineStraight.lean` (`image_refine_edge`: a straight-valid word
+  makes every refined edge straight).
+
+Step 3d(iii), next: the sorted cut list. For each edge, the bend lines of its track as pairs `(m, c)`
+(identical lines merge), together with the lines `s = 0` and `s = 1`; on a strip avoiding their
+crossing times, the lines with `0 < m t₀ + c < 1` at one time `t₀` sorted by value stay strictly
+increasing, stay inside `(0, 1)`, and include every bend point in `(0, 1)`, at every time of the
+strip. That fixes the word (cut the closing edge at `lineMap a b (m t + c)` in order, then re-index)
+and its validity (`openSegment` membership from strict order; straightness from 3a + 3d(i)).
