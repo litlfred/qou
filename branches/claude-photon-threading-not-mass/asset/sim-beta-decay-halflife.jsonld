@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-halflife.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/photon-threading-not-mass",
+    "sha": "859d0eea7f90c5d39f0703b8b5bcf939809437e3",
+    "pr": "claude/photon-threading-not-mass",
+    "run": "52158745549"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-halflife",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-halflife",
+      "path": "simulators/beta_decay_halflife.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

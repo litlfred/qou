@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Task_LeanRefCheck.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/photon-threading-not-mass",
+    "sha": "859d0eea7f90c5d39f0703b8b5bcf939809437e3",
+    "pr": "claude/photon-threading-not-mass",
+    "run": "52158745549"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/node/Task_LeanRefCheck",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Design API & schema: reuse first, tie to Lean",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues",
+      "inLane": "https://litlfred.github.io/qou/process/Process_RustCratesAndValues/lane/Lane_Agent",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_3"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_LeanRef"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

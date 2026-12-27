@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:global-gluing</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-global-gluing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:global-gluing",
+  "kind": "proof",
+  "title": "Proof of global gluing via twisted quantization",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-global-gluing",
+    "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
+    "papers/quantum-observable-universe/blocks/def-direct-limit-algebra",
+    "papers/quantum-observable-universe/blocks/def-twisted-associative-deformation"
+  ],
+  "cites": [
+    "references/yekutieli2015-twisted-dq"
+  ],
+  "text": "global-gluing-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-global-gluing/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:global-gluing</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-global-gluing</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:global-gluing">en/quantum-observable-universe/#prf:global-gluing</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of global gluing via twisted quantization.</strong> Items 1 and 2 are Yekutieli's total trivialization theorem for twisted deformations <span class="cite" data-keys="yekutieli2015-twisted-dq">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/yekutieli2015-twisted-dq/">Yekutieli 2015</a>, Thm. 7.2, Cor. 7.5]</span> in the case where the obstruction groups vanish. The proof below works directly with an open cover. What makes a twisted deformation of <code class="language-math math-inline">\mathcal{O}_M</code> an honest sheaf is that smooth functions have partitions of unity. Holomorphic functions have none, so the argument does not apply to complex-analytic manifolds.</p>
+<p><em>The gauge groups and their layers.</em> Let <code class="language-math math-inline">\pi \colon \mathcal{A} \to \mathcal{O}_M</code> be a local deformation, let <code class="language-math math-inline">T</code> be a small open set, and let <code class="language-math math-inline">N</code> be the group of invertible <code class="language-math math-inline">u \in \mathcal{A}(T)</code> with <code class="language-math math-inline">u \equiv 1 \pmod{\mathfrak{a}}</code>. Completeness makes every element congruent to <code class="language-math math-inline">1</code> invertible, by the geometric series. Filter <code class="language-math math-inline">N</code> by <code class="language-math math-inline">N_n = \{u \equiv 1 \pmod{\mathfrak{a}^{n+1}}\}</code>. Since <code class="language-math math-inline">\mathcal{A}(T)</code> is flat, multiplication identifies <code class="language-math math-inline">\mathfrak{a}^{n+1} \otimes_R \mathcal{A}(T)</code> with <code class="language-math math-inline">\mathfrak{a}^{n+1}\mathcal{A}(T)</code>, so</p>
+<pre><code class="language-math math-display">  \sum_\alpha r_\alpha x_\alpha \longmapsto \sum_\alpha [r_\alpha] \otimes \pi(x_\alpha)</code></pre>
+<p>is a well-defined map from <code class="language-math math-inline">\mathfrak{a}^{n+1}\mathcal{A}(T)</code> onto <code class="language-math math-inline">(\mathfrak{a}^{n+1}/\mathfrak{a}^{n+2}) \otimes_R \mathcal{O}_M(T)</code>, with kernel <code class="language-math math-inline">\mathfrak{a}^{n+2}\mathcal{A}(T)</code>. Applied to <code class="language-math math-inline">u - 1</code> it identifies <code class="language-math math-inline">N_n/N_{n+1}</code> with the additive group of</p>
+<pre><code class="language-math math-display">  \mathcal{L}_n(T) = (\mathfrak{a}^{n+1}/\mathfrak{a}^{n+2}) \otimes_R \mathcal{O}_M(T).</code></pre>
+<p>Multiplying by elements congruent to <code class="language-math math-inline">1</code> does not change this symbol, because <code class="language-math math-inline">\mathcal{O}_M</code> is commutative. So conjugation acts trivially on the layers, and a map of deformations over <code class="language-math math-inline">\mathcal{O}_M</code> is the identity on them. The noncommutative gauge groups thus have a complete filtration with the same abelian layers on every patch.</p>
+<p><em>The layers have no Čech cohomology.</em> Let <code class="language-math math-inline">(U_i)</code> be an open cover and <code class="language-math math-inline">(\rho_i)</code> a smooth partition of unity subordinate to it. The map <code class="language-math math-inline">(f_i) \mapsto \sum_i \rho_i f_i</code>, with <code class="language-math math-inline">\rho_i f_i</code> extended by zero, sends families of smooth functions on the <code class="language-math math-inline">T \cap U_i</code> to smooth functions on <code class="language-math math-inline">T</code>; it is additive, commutes with restriction, and sends the restrictions of <code class="language-math math-inline">f</code> back to <code class="language-math math-inline">f</code>. As <code class="language-math math-inline">\mathfrak{a}</code> is finitely generated and <code class="language-math math-inline">R/\mathfrak{a} = \mathbb{R}</code>, the vector space <code class="language-math math-inline">\mathfrak{a}^{n+1}/\mathfrak{a}^{n+2}</code> is finite-dimensional, and applying the map to each coordinate gives the same for <code class="language-math math-inline">\mathcal{L}_n</code>. Write <code class="language-math math-inline">P</code> for it. If <code class="language-math math-inline">c</code> is a 2-cocycle of <code class="language-math math-inline">\mathcal{L}_n</code> on the cover, then <code class="language-math math-inline">b_{jk} = P\bigl((c_{ijk})_i\bigr)</code> satisfies <code class="language-math math-inline">c_{jkl} = b_{jk} + b_{kl} - b_{jl}</code>: apply <code class="language-math math-inline">P</code> to the cocycle equation in the index <code class="language-math math-inline">i</code>. In the same way every 1-cocycle is a coboundary.</p>
+<p><em>Item 1.</em> Suppose that the twist <code class="language-math math-inline">g</code> is congruent to <code class="language-math math-inline">1</code> modulo <code class="language-math math-inline">\mathfrak{a}^{n+1}</code>. By the tetrahedron equation its symbol is a 2-cocycle of <code class="language-math math-inline">\mathcal{L}_n</code>, because the maps <code class="language-math math-inline">\psi_{ij}</code> and conjugation are trivial on the layer. It is a coboundary, so changing the <code class="language-math math-inline">\psi_{ij}</code> by <code class="language-math math-inline">\mathrm{Ad}(b_{ij})</code>, with <code class="language-math math-inline">b_{ij} \equiv 1 \pmod{\mathfrak{a}^{n+1}}</code> lifting the negative of a splitting, gives a twist congruent to <code class="language-math math-inline">1</code> modulo <code class="language-math math-inline">\mathfrak{a}^{n+2}</code>. The first step <code class="language-math math-inline">n = 0</code> needs nothing, since <code class="language-math math-inline">g \equiv 1 \pmod{\mathfrak{a}}</code> always. The successive corrections converge by completeness, and the limit removes the twist by separatedness. Now the <code class="language-math math-inline">\psi_{ij}</code> compose, and</p>
+<pre><code class="language-math math-display">  \mathcal{A}(T) = \bigl\{(s_i) \in \textstyle\prod_i \mathcal{A}_i(T \cap U_i) \;:\; s_i = \psi_{ij}(s_j) \text{ on } T \cap U_i \cap U_j\bigr\}</code></pre>
+<p>is a sheaf of <code class="language-math math-inline">R</code>-algebras that restricts to <code class="language-math math-inline">\mathcal{A}_k</code> on <code class="language-math math-inline">U_k</code>. The maps <code class="language-math math-inline">\pi_i</code> agree on overlaps and glue to <code class="language-math math-inline">\pi \colon \mathcal{A} \to \mathcal{O}_M</code>, because <code class="language-math math-inline">\mathcal{O}_M</code> is a sheaf. So <code class="language-math math-inline">\mathcal{A}</code> is a deformation, and it generates the given twisted deformation up to twisted gauge equivalence.</p>
+<p><em>Item 2 on one cover.</em> Let <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{A}'</code> be deformations whose twisted deformations on a cover are equivalent by <code class="language-math math-inline">(\theta_i, b_{ij})</code>. Neither has a twist, so the <code class="language-math math-inline">b_{ij}</code> change the trivial gluing into another one without twist. By the argument of item 1 with 1-cocycles in place of 2-cocycles, corrected layer by layer, there are gauge elements <code class="language-math math-inline">v_i</code> on the <code class="language-math math-inline">U_i</code> with <code class="language-math math-inline">b_{ij} = v_i v_j^{-1}</code>. The isomorphisms <code class="language-math math-inline">\theta_i \circ \mathrm{Ad}(v_i)</code> then agree on overlaps, and glue to a gauge equivalence <code class="language-math math-inline">\mathcal{A} \cong \mathcal{A}'</code>.</p>
+<p><em>Item 2 over all covers.</em> Twisted gauge equivalences on one cover can be composed and inverted, and they restrict to finer covers. The restriction of the twisted deformation generated by <code class="language-math math-inline">\mathcal{A}</code> is again the one generated by <code class="language-math math-inline">\mathcal{A}</code>, whichever way the finer cover is mapped to the coarser one. So the class of the twisted deformation generated by <code class="language-math math-inline">\mathcal{A}</code> does not depend on the cover, and gauge equivalent deformations have the same class: the map of item 2 is well defined. It is onto by item 1. For injectivity, let <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{A}'</code> generate the twisted deformations <code class="language-math math-inline">D</code> and <code class="language-math math-inline">D'</code> up to equivalence, and let <code class="language-math math-inline">D</code> and <code class="language-math math-inline">D'</code> be equivalent on a common refinement <code class="language-math math-inline">W</code>. Restricting everything to <code class="language-math math-inline">W</code> and composing shows that <code class="language-math math-inline">\mathcal{A}</code> and <code class="language-math math-inline">\mathcal{A}'</code> generate equivalent twisted deformations on <code class="language-math math-inline">W</code>, so <code class="language-math math-inline">\mathcal{A} \cong \mathcal{A}'</code> by the case of one cover. Conversely, if <code class="language-math math-inline">\mathcal{A} \cong \mathcal{A}'</code> then <code class="language-math math-inline">D</code> and <code class="language-math math-inline">D'</code> are equivalent on the cover by the intersections <code class="language-math math-inline">U_i \cap U'_j</code>. Hence equivalence of twisted deformations is the same as gauge equivalence of the deformations they come from, and it is an equivalence relation.</p>
+<p><em>Item 3.</em> At each level, item 1 gives a glued sheaf and hence an algebra of global sections. By hypothesis these algebras are identified with the terms of the direct system of <code class="language-math math-inline">\mathcal{A}_\infty</code>, compatibly with the transition maps. The two direct systems are therefore isomorphic, and so are their direct limits. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/lifting-and-descent/global-gluing-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:global-gluing</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of global gluing via twisted quantization</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-global-gluing</li><li>papers/quantum-observable-universe/blocks/def-quantum-planck-constant</li><li>papers/quantum-observable-universe/blocks/def-direct-limit-algebra</li><li>papers/quantum-observable-universe/blocks/def-twisted-associative-deformation</li></ul></dd>
+<dt>cites</dt><dd>references/yekutieli2015-twisted-dq</dd>
+<dt>text</dt><dd>global-gluing-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
