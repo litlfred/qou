@@ -27,3 +27,4 @@ Plan, for every T(s,t) with 1 < s < t coprime (the source has T(2,2u+1) and T(3,
 
 - [ ] A Lean theorem states the three clauses, no `sorry`, no new axioms.
 - [ ] The cited-result audit lists the claim as proved.
+- 2026-12-27. Corollary 1.5 proved in Lean for all coprime 1 < s < t (`costin_garoufalidis_torus_knot`), standard axioms; the hypothesis is proved for the trefoil. 16 ratchets clean, preflight pass, KG pass. Owner card posted; patch saved in the project files (cited-results/crew-1-5/patch).
