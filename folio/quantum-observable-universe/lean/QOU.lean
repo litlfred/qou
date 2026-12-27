@@ -7863,6 +7863,9 @@ import QOU.BraidsAndKnots.NeumannFrames.TurnSectionExistsSmulPoint
 import QOU.BraidsAndKnots.NeumannFrames.TurnSectionPointMem
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined.IsComplexVolumeExistsSubEq
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTiles
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTilesInt
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.TileLabels
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
@@ -12308,6 +12311,7 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LiftOfLogs
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.LogOfExp
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogAlt
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogAltFive
+import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogAltScale
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogInv
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogPath
 import QOU.Transcendental.QCalculus.ExtendedBloch.Coherent.RogQuad
