@@ -53,6 +53,7 @@ from codata_constants import M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 import triaxial_nilsson_strutinsky as tns  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -152,7 +153,7 @@ def main() -> int:
         row_state[key] = (idx_next, lam_prev, m_prev)
         if idx_next == len(m_needed):
             with ck_path.open("a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"key": ck_key, "n": n_max, "g": gi, "row": {str(k): mp.nstr(v, WORK_DPS) for k, v in row.items()}}) + "\n")
+                fh.write(json.dumps({"key": ck_key, "n": n_max, "g": gi, "row": {str(k): mp.nstr(v, WORK_DPS) for k, v in row.items()}}, default=_mpf_strict_json_default) + "\n")
         return row[m_p]
 
     tol_mev = mp.mpf(TOL_KEV) / thousand

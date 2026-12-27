@@ -196,6 +196,8 @@ export default chapter({
         "nucleon-block-spectral-coordinates-proof",
         "fermion-boson-knot-link",
         "fermion-boson-knot-link-proof",
+        "closure-winding-weight",
+        "closure-winding-weight-proof",
         "fermion-boson-weight",
         "nuclear-spin-parity",
         "nuclear-spin-parity-proof",

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-bar-fixed-normal-forms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bar-fixed-normal-forms",
+  "kind": "proposition",
+  "title": "The bar involution fixes no standard basis element except $1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bar-fixed-normal-forms"
+  ],
+  "cites": [
+    "references/kazhdan-lusztig1979"
+  ],
+  "tags": [
+    "bar-involution",
+    "invariance",
+    "hecke-algebra",
+    "standard-basis",
+    "writhe"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.BarFixedNormalForms.bar_fixed_normal_forms",
+  "text": "bar-fixed-normal-forms.md",
+  "provenance": "authored"
+}

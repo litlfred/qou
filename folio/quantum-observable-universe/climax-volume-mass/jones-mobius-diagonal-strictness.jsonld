@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-jones-mobius-diagonal-strictness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:jones-mobius-diagonal-strictness",
+  "kind": "remark",
+  "title": "The converse of the Jones–Möbius diagonal map",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-jones-mobius-diagonal"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-jones-mobius-diagonal",
+  "tags": [
+    "jones-polynomial",
+    "mobius-energy",
+    "fusion",
+    "contact-term"
+  ],
+  "text": "jones-mobius-diagonal-strictness.md",
+  "provenance": "authored"
+}

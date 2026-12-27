@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-25T15:27:36.591634+00:00",
-  "commitSha": "744f7e39419f785322001d4eb4183ee9283c9e59",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T12:58:43.394703+00:00",
+  "commitSha": "82292ee65f8fd94a53b851e471cb002f21c2a703",
   "assertions": [
     {
       "name": "sympy_18_exact_stage_t2_identities_zero_defect",
@@ -54,10 +54,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 155,
+  "durationMs": 14,
   "computation": "n28-linearized-graviton-dispersion-and-ct",
   "scriptFile": "n28_linearized_graviton_dispersion_and_ct_probe.py",
-  "scriptHash": "658273bf8b73",
+  "scriptHash": "af6a836b5b39",
   "scriptCommitSha": "744f7e39419f785322001d4eb4183ee9283c9e59",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -190,7 +190,7 @@
       "mpmath_dcT_a4s_pl_gw_crosscheck": "6.215416040704265265059255386916677111165275246740765111152453368928225981133987070503e-83",
       "n28_status": "HONESTLY_OPEN_CONTINUUM_SOLDERING_PREMISE_ISOLATED",
       "f26_status": "HONESTLY_OPEN_PLANCK_LENGTH_COMPARISON_BOUNDARY_ONLY",
-      "runtime_seconds": "4.455"
+      "runtime_seconds": "0.695"
     },
     "comparison_boundary_experimental": {
       "schema": "qou.comparison_boundary_experimental.v1",
@@ -214,6 +214,9 @@
       ]
     }
   },
+  "caveats": [
+    "Measured inputs: the physical suppression factors use the measured pion mass (CAL-3), the CODATA Planck length, the Planck 2018 Hubble radius and the observing frequencies of GW170817, LISA and PTA. The dimensionless dispersion coefficients use none of these."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

@@ -22,12 +22,12 @@ namespace QOU.MathlibExt.PL
 
 open Set Equiv MathlibExt.LinkDiagram
 
-namespace Crosses
+namespace PlaneCrosses
 
 variable {a b c d q z : ℝ × ℝ}
 
 /-- The two strands have a common inner point. -/
-lemma exists_point (h : Crosses a b c d) : ∃ μ κ : ℝ, 0 < μ ∧ μ < 1 ∧ 0 < κ ∧ κ < 1 ∧
+lemma exists_point (h : PlaneCrosses a b c d) : ∃ μ κ : ℝ, 0 < μ ∧ μ < 1 ∧ 0 < κ ∧ κ < 1 ∧
     a + μ • (b - a) = c + κ • (d - c) := by
   have hs := side_sum a b c d
   have h1 := h.ha
@@ -53,7 +53,7 @@ lemma exists_point (h : Crosses a b c d) : ∃ μ κ : ℝ, 0 < μ ∧ μ < 1 �
   exact smul_right_injective _ hW.ne' e'
 
 /-- The common point of the strands is unique. -/
-lemma eq_of_mem (h : Crosses a b c d) (hq : q ∈ segment ℝ a b) (hq' : side c d q = 0) (hz : z ∈ segment ℝ a b)
+lemma eq_of_mem (h : PlaneCrosses a b c d) (hq : q ∈ segment ℝ a b) (hq' : side c d q = 0) (hz : z ∈ segment ℝ a b)
     (hz' : side c d z = 0) : z = q := by
   obtain ⟨s, t, _, _, hst, rfl⟩ := hq
   obtain ⟨s', t', _, _, hst', rfl⟩ := hz
@@ -65,7 +65,7 @@ lemma eq_of_mem (h : Crosses a b c d) (hq : q ∈ segment ℝ a b) (hq' : side c
   have := (mul_eq_zero.1 e).resolve_right (by linarith [h.ha, h.hb])
   rw [sub_eq_zero.1 this]
 
-end Crosses
+end PlaneCrosses
 
 namespace Shadow
 

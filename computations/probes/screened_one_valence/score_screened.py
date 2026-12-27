@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "one_valence_second_order"))
 sys.path.insert(0, os.path.join(HERE, "..", "one_valence_route_z"))
 from sodium_like_second_order import observed  # noqa: E402
 from one_valence_route_z import CODATA  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 
 mpm.mp.dps = 40
 SPECTRA = {11: ("Na I", "Na_I", "2p6"), 12: ("Mg II", "Mg_II", "2p6"), 19: ("K I", "K_I", "3p6"),
@@ -116,7 +117,7 @@ def main():
             "rows": rows,
         }
         json.dump(q0_stamped(w, "independent",
-            reason="reads no value of q0: screened 1/Z sodium-like IP scoring using CODATA 2022 Hartree conversion against NIST ASD"), open(os.path.join(HERE, "screened-one-valence.witness.json"), "w"), indent=1, sort_keys=True)
+            reason="reads no value of q0: screened 1/Z sodium-like IP scoring using CODATA 2022 Hartree conversion against NIST ASD"), open(os.path.join(HERE, "screened-one-valence.witness.json"), "w"), indent=1, sort_keys=True, default=_mpf_strict_json_default)
         print("witness written")
 
 

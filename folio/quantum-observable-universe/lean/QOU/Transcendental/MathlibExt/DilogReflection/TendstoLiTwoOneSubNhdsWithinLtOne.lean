@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.DilogReflection.HasDerivAtReflectionAux
 import QOU.Transcendental.MathlibExt.DilogReflection
+import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 
 /-! Chain step of `QOU.Transcendental.MathlibExt.DilogReflection`: `tendsto_LiTwo_one_sub_nhdsWithin_lt_one`. Statement and proof unchanged. -/
 

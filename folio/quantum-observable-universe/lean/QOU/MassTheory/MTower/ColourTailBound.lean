@@ -4,6 +4,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import QOU.Core.RingInverse
 
 /-!
 # An explicit colour-tail bound for the mass formula `M(W) = Σ_k τ(P_k) F(1/R̂_k(W))`
@@ -43,12 +44,6 @@ noncomputable def tail (q : K) (n : ℕ) : K :=
 noncomputable def tau (q : K) (k : ℕ) : K :=
   bal (q + Ring.inverse q) (k + 1) * Ring.inverse ((q + Ring.inverse q) ^ k)
 
-/-- `Ring.inverse a = b` from `a b = 1`. -/
-theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  have := Ring.inverse_mul_cancel_left a b ha
-  rwa [h, mul_one] at this
-
 theorem bal_eq {q : K} (hq : IsUnit q) (hh : IsUnit (q - Ring.inverse q)) (n : ℕ) :
     bal (q + Ring.inverse q) n =
       (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q) := by
@@ -64,8 +59,8 @@ theorem inverse_two_and_h {q : K} (hq : IsUnit q) (hm : IsUnit (q ^ 2 - 1))
   have e1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   have eP : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hp
   have eM : (q ^ 2 - 1) * Ring.inverse (q ^ 2 - 1) = 1 := Ring.mul_inverse_cancel _ hm
-  refine ⟨inverse_eq_of_mul_eq_one (by linear_combination Ring.inverse (q ^ 2 + 1) * e1 + eP),
-    inverse_eq_of_mul_eq_one (by linear_combination eM - Ring.inverse (q ^ 2 - 1) * e1), ?_, ?_⟩
+  refine ⟨QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination Ring.inverse (q ^ 2 + 1) * e1 + eP),
+    QOU.Core.RingInverse.inverse_eq_of_mul_eq_one (by linear_combination eM - Ring.inverse (q ^ 2 - 1) * e1), ?_, ?_⟩
   · rw [show q - Ring.inverse q = (q ^ 2 - 1) * Ring.inverse q by linear_combination -q * e1]
     exact hm.mul hq.ringInverse
   · rw [show q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q by linear_combination -q * e1]

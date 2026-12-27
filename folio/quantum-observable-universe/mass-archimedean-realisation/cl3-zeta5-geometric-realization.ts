@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["conj:cl3-zeta5-geometric-realization"],
   title:
     "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
-  lean: { ref: "qou:BraidKnotOctonion.Cl3Zeta5GeometricRealization", validation: "stub" },
+  lean: { ref: "qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization", validation: "stub" },
   uses: [
     "conj:joint-galois-braid-action",
     "rem:transcendental-accounting",

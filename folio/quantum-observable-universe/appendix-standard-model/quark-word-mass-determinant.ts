@@ -41,7 +41,7 @@ export default proposition({
         "cmsg_01CLiYvjTLE97k3bqmy2GDQM1uHMv7qCcTpoAKP3aw8ppu): shared weights w+, w- replaced by a " +
         "per-generation dual pair x_k, x_k^-1 (massUpGen, massDownGen). The square and theta-bar = 0 " +
         "hold (det_square_of_generation_weights, det_product_nonneg_of_generation_weights, " +
-        "det_product_pos_of_generation_weights); the shared case is the constant x_k = q " +
+        "det_product_pos_of_generation_weights); the shared case is the constant x_k = q⁻¹ " +
         "(massUp_eq_massUpGen_const). Item 3 adds charm/strange: charm_mul_strange_of_generation_weights " +
         "(m_c m_s = m_1^2) and charm_eq_sq_mul_strange (m_c = x_1^2 m_s). The shared reading forced " +
         "m_u/m_d = m_c/m_s = m_t/m_b, clashing with m_u < m_d and m_t > m_b; the restatement removes it. " +

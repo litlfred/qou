@@ -30,6 +30,7 @@ variable {E P G : Type*} [Fintype P] [Fintype E] [DecidableEq E] [Group G]
 /-- Multiply one coordinate. -/
 def upd (l : E) (g : G) (U : E → G) : E → G := fun j => (if j = l then g else 1) * U j
 
+omit [Fintype E] in
 theorem upd_ne {l j : E} (h : j ≠ l) (g : G) (U : E → G) : upd l g U j = U j := by simp [upd, h]
 
 /-- If `N k p = 0`, the holonomy at `p` ignores the coordinate `k`. -/
@@ -42,6 +43,7 @@ def common (N : E → P → ℕ) (k l : E) : ℕ := ∑ p, N k p * N l p
 variable {N : E → P → ℕ} {hol : P → (E → G) → G} (hN : Uses N hol) {f : G → ℝ} {r : ℝ}
   (hf : ∀ a, 0 < f a) (hr0 : 0 < r) (hr1 : r ≤ 1) (hr : ∀ a b, r * f a ≤ f b)
 
+omit [Fintype E] in
 include hN hf hr0 hr1 hr in
 theorem weight_ratio {k l : E} {U U' : E → G} (h : ∀ j, j ≠ k → U j = U' j) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ g,

@@ -1,6 +1,7 @@
 from mpmath import mp, mpf, matrix, eig, log, fabs
 mp.dps=50
-q=mpf('1.1099785827513808')
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q=q_at(mp.dps)
 # two-row irrep [2,1] of Hecke H3 (Hoefsmit), sigma eigenvalues q, -1/q
 h=q-1/q
 s0=matrix([[q,0],[0,-1/q]])

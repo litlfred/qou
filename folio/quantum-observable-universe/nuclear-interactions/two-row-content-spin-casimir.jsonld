@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-row-content-spin-casimir",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-row-content-spin-casimir",
+  "kind": "proposition",
+  "title": "The content sum of a two-row shape is the quantum Casimir of the paired spin module",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-uqsu4-casimir-from-full-twist",
+    "papers/quantum-observable-universe/blocks/prop-full-twist-two-row-isospin"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-row-content-spin-casimir"
+  ],
+  "cites": [
+    "references/jimbo1986"
+  ],
+  "tags": [
+    "schur-weyl",
+    "casimir",
+    "two-row",
+    "quantum-group"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TwoRowSpinDuality.jm_spectral",
+  "text": "two-row-content-spin-casimir.md",
+  "provenance": "authored"
+}

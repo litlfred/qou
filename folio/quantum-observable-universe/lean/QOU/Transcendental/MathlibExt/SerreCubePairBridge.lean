@@ -32,13 +32,18 @@ For nonempty finite `N`, write `Q := N → I` (`I = [0, 1]`). Rescaling time `t 
      `Φ` yields `H' := G' ∘ Φ : C(I × Q, E)` satisfying `p ∘ H' = H`, `H'(0, y) = f y`, and
      `H'(t, a) = f a` for all `a ∈ Cube.boundary N` (since `M(z(t, a)) = 2 / (2 - t/2)` forces
      `u₀(z(t, a)) = t/2`, hence `s(t, a) = 0`)!
+
+Archimedean step: T3 `HasHomotopyLiftingProperty.of_homeomorph`. The remaining 8 statement(s) of this file are one per module in the `SerreCubePairBridge/` chain; import `QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibration.piRangeEqKer` for all of them.
+
 -/
 
 namespace HomotopyLifting
 
 open unitInterval ContinuousMap Set FibrationExactness HomotopyGroupFunctor
 
+
 /-! ## §1 — Space-Homeomorphism Invariance of `HasHomotopyLiftingProperty` (`qou-fwah` §1 prereq) -/
+
 
 /-- `HasHomotopyLiftingProperty p Y` is invariant under homeomorphisms `e : Y' ≃ₜ Y`. -/
 theorem HasHomotopyLiftingProperty.of_homeomorph
@@ -64,37 +69,35 @@ theorem HasHomotopyLiftingProperty.of_homeomorph
 
 /-! ## §2 — Singularity-Free Radial Projection & Proof of `SerreCubePairBridge` -/
 
+
 section RadialCubeRetraction
 
+
 variable {N : Type*}
+
 
 /-- Rescaled coordinate `w_i(z) = 3 z_i - 3/2 ∈ [-3/2, 3/2]` for `z : N → I`. -/
 noncomputable def wCoord (z : N → I) (i : N) : ℝ :=
   3 * (z i : ℝ) - 3 / 2
 
-theorem continuous_wCoord (i : N) : Continuous (fun z : N → I => wCoord z i) := by
-  unfold wCoord
-  fun_prop
-
-variable [Fintype N] [Nonempty N]
-
-/-- Clamped `ℓ_∞` norm `M(z) = max(1, sup_{i ∈ N} |3 z_i - 3/2|) ∈ [1, 3/2]`. -/
-noncomputable def rayNorm (z : N → I) : ℝ :=
-  max 1 (Finset.univ.sup' Finset.univ_nonempty (fun i : N => |wCoord z i|))
-
-theorem continuous_rayNorm : Continuous (rayNorm (N := N)) := by
-  unfold rayNorm
-  refine continuous_const.max ?_
-  exact Continuous.finset_sup'_apply _ fun i _ => (continuous_wCoord i).abs
 
 theorem one_le_rayNorm (z : N → I) : 1 ≤ rayNorm z :=
   le_max_left _ _
 
+
+
+
 theorem rayNorm_pos (z : N → I) : 0 < rayNorm z :=
   lt_of_lt_of_le zero_lt_one (one_le_rayNorm z)
 
+
+
+
 theorem abs_wCoord_le_rayNorm (z : N → I) (i : N) : |wCoord z i| ≤ rayNorm z :=
   le_trans (Finset.le_sup' (fun j : N => |wCoord z j|) (Finset.mem_univ i)) (le_max_right _ _)
+
+
+
 
 theorem rayNorm_le_three_halves (z : N → I) : rayNorm z ≤ 3 / 2 := by
   unfold rayNorm
@@ -105,13 +108,8 @@ theorem rayNorm_le_three_halves (z : N → I) : rayNorm z ≤ 3 / 2 := by
   rw [abs_le]
   constructor <;> linarith
 
-/-- Entry height `u₀(z) = 2 - 2 / M(z) ∈ [0, 2/3]` along ray `z`. -/
-noncomputable def rayStart (z : N → I) : ℝ :=
-  2 - 2 / rayNorm z
 
-theorem continuous_rayStart : Continuous (rayStart (N := N)) := by
-  unfold rayStart
-  exact continuous_const.sub (continuous_const.div continuous_rayNorm fun z => (rayNorm_pos z).ne')
+
 
 theorem rayStart_nonneg (z : N → I) : 0 ≤ rayStart z := by
   unfold rayStart
@@ -120,6 +118,9 @@ theorem rayStart_nonneg (z : N → I) : 0 ≤ rayStart z := by
     rw [div_le_iff₀ (rayNorm_pos z)]
     linarith
   linarith
+
+
+
 
 theorem rayStart_le_two_thirds (z : N → I) : rayStart z ≤ 2 / 3 := by
   unfold rayStart
@@ -130,17 +131,14 @@ theorem rayStart_le_two_thirds (z : N → I) : rayStart z ≤ 2 / 3 := by
     linarith
   linarith
 
+
+
+
 theorem one_sub_rayStart_pos (z : N → I) : 0 < 1 - rayStart z := by
   linarith [rayStart_le_two_thirds z]
 
-/-- Interpolated ray parameter `u(s, z) = (1 - s) u₀(z) + s ∈ [u₀(z), 1] ⊆ [0, 1]`. -/
-noncomputable def rayU (sz : I × (N → I)) : ℝ :=
-  (1 - (sz.1 : ℝ)) * rayStart sz.2 + (sz.1 : ℝ)
 
-theorem continuous_rayU : Continuous (rayU (N := N)) := by
-  unfold rayU
-  have hs : Continuous (fun sz : I × (N → I) => (sz.1 : ℝ)) := continuous_subtype_val.comp continuous_fst
-  exact (continuous_const.sub hs).mul (continuous_rayStart.comp continuous_snd) |>.add hs
+
 
 theorem rayStart_le_rayU (sz : I × (N → I)) : rayStart sz.2 ≤ rayU sz := by
   unfold rayU
@@ -148,8 +146,14 @@ theorem rayStart_le_rayU (sz : I × (N → I)) : rayStart sz.2 ≤ rayU sz := by
   have hu1 : rayStart sz.2 ≤ 1 := by linarith [rayStart_le_two_thirds sz.2]
   nlinarith
 
+
+
+
 theorem rayU_nonneg (sz : I × (N → I)) : 0 ≤ rayU sz :=
   le_trans (rayStart_nonneg sz.2) (rayStart_le_rayU sz)
+
+
+
 
 theorem rayU_le_one (sz : I × (N → I)) : rayU sz ≤ 1 := by
   unfold rayU
@@ -158,11 +162,8 @@ theorem rayU_le_one (sz : I × (N → I)) : rayU sz ≤ 1 := by
   have hu1 : rayStart sz.2 ≤ 1 := by linarith [rayStart_le_two_thirds sz.2]
   nlinarith
 
-/-- Time component `t'(s, z) = min(1, 2 * u(s, z)) ∈ I`. -/
-noncomputable def psiTime (sz : I × (N → I)) : I :=
-  ⟨min 1 (2 * rayU sz),
-    le_min zero_le_one (by linarith [rayU_nonneg sz]),
-    min_le_left 1 _⟩
+
+
 
 theorem half_two_sub_rayU_abs_mul_le_one (sz : I × (N → I)) (i : N) :
     |((2 - rayU sz) / 2) * wCoord sz.2 i| ≤ 1 := by
@@ -178,28 +179,8 @@ theorem half_two_sub_rayU_abs_mul_le_one (sz : I × (N → I)) (i : N) :
         mul_le_mul hfac_le (abs_wCoord_le_rayNorm sz.2 i) (abs_nonneg _) (by positivity)
     _ = 1 := one_div_mul_cancel hM_pos.ne'
 
-/-- Spatial component `y'(s, z)_i = (((2 - u(s, z)) / 2) * w_i(z) + 1) / 2 ∈ I`. -/
-noncomputable def psiSpace (sz : I × (N → I)) (i : N) : I :=
-  ⟨(((2 - rayU sz) / 2) * wCoord sz.2 i + 1) / 2,
-    by linarith [(abs_le.mp (half_two_sub_rayU_abs_mul_le_one sz i)).1],
-    by linarith [(abs_le.mp (half_two_sub_rayU_abs_mul_le_one sz i)).2]⟩
 
-/-- Forward map `Ψ : C(I × (N → I), I × (N → I))`. -/
-noncomputable def cubePsi : C(I × (N → I), I × (N → I)) where
-  toFun sz := (psiTime sz, psiSpace sz)
-  continuous_toFun := by
-    refine Continuous.prodMk ?_ ?_
-    · unfold psiTime
-      exact Continuous.subtype_mk (continuous_const.min (continuous_const.mul continuous_rayU)) _
-    · refine continuous_pi fun i => ?_
-      unfold psiSpace
-      have hw : Continuous (fun sz : I × (N → I) => wCoord sz.2 i) :=
-        (continuous_wCoord i).comp continuous_snd
-      exact Continuous.subtype_mk
-        ((((continuous_const.sub continuous_rayU).div_const 2).mul hw |>.add continuous_const).div_const 2) _
 
-@[simp] theorem cubePsi_apply (sz : I × (N → I)) :
-    cubePsi sz = (psiTime sz, psiSpace sz) := rfl
 
 /-- At `s = 0`, either `psiTime (0, z) = 0` OR `psiSpace (0, z) ∈ Cube.boundary N`. -/
 theorem cubePsi_zero_dichotomy (z : N → I) :
@@ -243,42 +224,8 @@ theorem cubePsi_zero_dichotomy (z : N → I) :
       rw [hc]
       norm_num
 
-/-- Inverse ray-coordinate `z(t, y)_i = ((4 / (4 - t)) * (2 y_i - 1) + 3/2) / 3 ∈ I`. -/
-noncomputable def phiSpace (ty : I × (N → I)) (i : N) : I :=
-  ⟨((4 / (4 - (ty.1 : ℝ))) * (2 * (ty.2 i : ℝ) - 1) + 3 / 2) / 3, by
-    have ht0 : (0 : ℝ) ≤ (ty.1 : ℝ) := ty.1.2.1
-    have ht1 : (ty.1 : ℝ) ≤ 1 := ty.1.2.2
-    have hy0 : (0 : ℝ) ≤ (ty.2 i : ℝ) := (ty.2 i).2.1
-    have hy1 : (ty.2 i : ℝ) ≤ 1 := (ty.2 i).2.2
-    have hden : (3 : ℝ) ≤ 4 - (ty.1 : ℝ) := by linarith
-    have hfac_pos : 0 < 4 / (4 - (ty.1 : ℝ)) := by positivity
-    have hfac_le : 4 / (4 - (ty.1 : ℝ)) ≤ 4 / 3 := by
-      rw [div_le_div_iff₀ (by linarith) (by norm_num)]
-      linarith
-    have habs_x : |2 * (ty.2 i : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
-    have hprod : |(4 / (4 - (ty.1 : ℝ))) * (2 * (ty.2 i : ℝ) - 1)| ≤ 4 / 3 := by
-      rw [abs_mul, abs_of_pos hfac_pos]
-      calc (4 / (4 - (ty.1 : ℝ))) * |2 * (ty.2 i : ℝ) - 1|
-          ≤ (4 / 3) * 1 := mul_le_mul hfac_le habs_x (abs_nonneg _) (by positivity)
-        _ = 4 / 3 := mul_one _
-    linarith [(abs_le.mp hprod).1],
-  by
-    have ht0 : (0 : ℝ) ≤ (ty.1 : ℝ) := ty.1.2.1
-    have ht1 : (ty.1 : ℝ) ≤ 1 := ty.1.2.2
-    have hy0 : (0 : ℝ) ≤ (ty.2 i : ℝ) := (ty.2 i).2.1
-    have hy1 : (ty.2 i : ℝ) ≤ 1 := (ty.2 i).2.2
-    have hden : (3 : ℝ) ≤ 4 - (ty.1 : ℝ) := by linarith
-    have hfac_pos : 0 < 4 / (4 - (ty.1 : ℝ)) := by positivity
-    have hfac_le : 4 / (4 - (ty.1 : ℝ)) ≤ 4 / 3 := by
-      rw [div_le_div_iff₀ (by linarith) (by norm_num)]
-      linarith
-    have habs_x : |2 * (ty.2 i : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
-    have hprod : |(4 / (4 - (ty.1 : ℝ))) * (2 * (ty.2 i : ℝ) - 1)| ≤ 4 / 3 := by
-      rw [abs_mul, abs_of_pos hfac_pos]
-      calc (4 / (4 - (ty.1 : ℝ))) * |2 * (ty.2 i : ℝ) - 1|
-          ≤ (4 / 3) * 1 := mul_le_mul hfac_le habs_x (abs_nonneg _) (by positivity)
-        _ = 4 / 3 := mul_one _
-    linarith [(abs_le.mp hprod).2]⟩
+
+
 
 omit [Fintype N] [Nonempty N] in
 theorem wCoord_phiSpace (ty : I × (N → I)) (i : N) :
@@ -286,6 +233,9 @@ theorem wCoord_phiSpace (ty : I × (N → I)) (i : N) :
   unfold wCoord phiSpace
   dsimp only
   ring
+
+
+
 
 theorem rayStart_phiSpace_le_half_time (ty : I × (N → I)) :
     rayStart (phiSpace ty) ≤ (ty.1 : ℝ) / 2 := by
@@ -314,70 +264,8 @@ theorem rayStart_phiSpace_le_half_time (ty : I × (N → I)) :
     linarith
   linarith
 
-/-- Inverse ray-time `s(t, y) = (t/2 - u₀(phiSpace (t, y))) / (1 - u₀(phiSpace (t, y))) ∈ I`. -/
-noncomputable def phiTime (ty : I × (N → I)) : I :=
-  ⟨((ty.1 : ℝ) / 2 - rayStart (phiSpace ty)) / (1 - rayStart (phiSpace ty)),
-    div_nonneg (sub_nonneg.mpr (rayStart_phiSpace_le_half_time ty))
-      (one_sub_rayStart_pos _).le,
-    by
-      rw [div_le_one (one_sub_rayStart_pos _)]
-      have ht1 : (ty.1 : ℝ) ≤ 1 := ty.1.2.2
-      linarith⟩
 
-/-- Section map `Φ : C(I × (N → I), I × (N → I))` satisfying `Ψ ∘ Φ = id`. -/
-noncomputable def cubePhi : C(I × (N → I), I × (N → I)) where
-  toFun ty := (phiTime ty, phiSpace ty)
-  continuous_toFun := by
-    have hphiSpace : Continuous (phiSpace (N := N)) := by
-      refine continuous_pi fun i => ?_
-      unfold phiSpace
-      have ht : Continuous (fun ty : I × (N → I) => (ty.1 : ℝ)) :=
-        continuous_subtype_val.comp continuous_fst
-      have hy : Continuous (fun ty : I × (N → I) => (ty.2 i : ℝ)) :=
-        continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd)
-      have hden : Continuous (fun ty : I × (N → I) => 4 - (ty.1 : ℝ)) :=
-        continuous_const.sub ht
-      have hden_ne : ∀ ty : I × (N → I), 4 - (ty.1 : ℝ) ≠ 0 := fun ty => by
-        linarith [ty.1.2.2]
-      exact Continuous.subtype_mk
-        ((((continuous_const.div hden hden_ne).mul ((continuous_const.mul hy).sub continuous_const)).add
-          continuous_const).div_const 3) _
-    refine Continuous.prodMk ?_ hphiSpace
-    unfold phiTime
-    have ht : Continuous (fun ty : I × (N → I) => (ty.1 : ℝ)) :=
-      continuous_subtype_val.comp continuous_fst
-    have hrs : Continuous (fun ty : I × (N → I) => rayStart (phiSpace ty)) :=
-      continuous_rayStart.comp hphiSpace
-    exact Continuous.subtype_mk
-      (((ht.div_const 2).sub hrs).div (continuous_const.sub hrs) fun ty =>
-        (one_sub_rayStart_pos (phiSpace ty)).ne') _
 
-@[simp] theorem cubePhi_apply (ty : I × (N → I)) :
-    cubePhi ty = (phiTime ty, phiSpace ty) := rfl
-
-/-- **Right-Inverse Identity `Ψ (Φ (t, y)) = (t, y)` everywhere on `I × (N → I)`:** -/
-theorem cubePsi_comp_cubePhi (ty : I × (N → I)) :
-    cubePsi (cubePhi ty) = ty := by
-  have h1sub_ne : 1 - rayStart (phiSpace ty) ≠ 0 :=
-    (one_sub_rayStart_pos (phiSpace ty)).ne'
-  have hu_eq : rayU (cubePhi ty) = (ty.1 : ℝ) / 2 := by
-    simp only [rayU, cubePhi_apply, phiTime]
-    field_simp [h1sub_ne]
-    ring
-  apply Prod.ext
-  · apply Subtype.ext
-    show min 1 (2 * rayU (cubePhi ty)) = (ty.1 : ℝ)
-    rw [hu_eq]
-    have ht1 : (ty.1 : ℝ) ≤ 1 := ty.1.2.2
-    have h2 : 2 * ((ty.1 : ℝ) / 2) = (ty.1 : ℝ) := by ring
-    rw [h2, min_eq_right ht1]
-  · funext i
-    apply Subtype.ext
-    show (((2 - rayU (cubePhi ty)) / 2) * wCoord (phiSpace ty) i + 1) / 2 = (ty.2 i : ℝ)
-    rw [hu_eq, wCoord_phiSpace]
-    have hden_ne : 4 - (ty.1 : ℝ) ≠ 0 := by linarith [ty.1.2.2]
-    field_simp [hden_ne]
-    ring
 
 /-- At `t = 0`, `phiTime (0, y) = 0`. -/
 theorem phiTime_zero (y : N → I) : phiTime (0, y) = 0 := by
@@ -387,6 +275,9 @@ theorem phiTime_zero (y : N → I) : phiTime (0, y) = 0 := by
   have hrs0 : rayStart (phiSpace (0, y)) = 0 :=
     le_antisymm hle (rayStart_nonneg _)
   simp [phiTime, hrs0]
+
+
+
 
 /-- On `a ∈ Cube.boundary N`, `phiTime (t, a) = 0` for every `t : I`. -/
 theorem phiTime_boundary (t : I) {a : N → I} (ha : a ∈ Cube.boundary N) :
@@ -418,7 +309,7 @@ theorem phiTime_boundary (t : I) {a : N → I} (ha : a ∈ Cube.boundary N) :
   apply Subtype.ext
   simp [phiTime, hrs_eq]
 
-end RadialCubeRetraction
+
 
 /-- **Unconditional Closure of `SerreCubePairBridge` (`qou-fwah` §1, `0 sorry`):**
 For **every** continuous map `p : C(E, B)`, the plain homotopy lifting property against a finite cube
@@ -468,19 +359,7 @@ theorem serreCubePairBridge {E B : Type*} [TopologicalSpace E] [TopologicalSpace
     rw [hemp] at hstat ⊢
     exact (hasHomotopyLiftingPropertyRel_empty p (N → I)).mpr hp H f hf hstat
 
-/-! ## §3 — Automatic Middle-Spot Homotopy Exactness for Every `IsSerreFibration` -/
 
-/-- **Serre-Fibration Exactness at `π_{n+1}(E, e)` (`range = ker`, `0 sorry`):**
-Combines `serreCubePairBridge` with `FibrationExactness.pi_range_eq_ker`, eliminating the manual
-`HasHomotopyLiftingPropertyRel` hypothesis for every `IsSerreFibration p`! -/
-theorem IsSerreFibration.pi_range_eq_ker
-    {E B : Type*} [TopologicalSpace E] [TopologicalSpace B]
-    {p : C(E, B)} (hserre : IsSerreFibration p)
-    {e : E} {b : B} (he : p e = b) (n : ℕ) :
-    (homotopyGroupHom (N := Fin (n + 1)) (x := (⟨e, he⟩ : Fibre p b)) (y := e)
-        (fibreIncl p b) rfl).range =
-      (homotopyGroupHom (N := Fin (n + 1)) p he).ker :=
-  FibrationExactness.pi_range_eq_ker p he
-    (serreCubePairBridge p (Fin (n + 1)) (hserre (n + 1)))
+end RadialCubeRetraction
 
 end HomotopyLifting

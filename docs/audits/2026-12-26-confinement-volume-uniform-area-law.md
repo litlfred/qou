@@ -1,6 +1,6 @@
 # Confinement (S6): the area law on an explicit range of couplings
 
-Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`; for SU(3), `MathlibExt/LinkHolonomy.lean`, `QOU/StandardModel/CubicalPlaquetteWords.lean`, `QOU/Transcendental/Confinement/CompactGaugeHaarModel.lean`, `QOU/Transcendental/Confinement/SU3TraceBound.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLaw.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLawExplicit.lean`, `MathlibExt/CircleTraceBound.lean`. No `sorry`, standard axioms only.
+Date: 2026-12-26. Lean: `MathlibExt/PeelingAreaBound.lean`, `MathlibExt/CentreSelectionAreaBound.lean`, `QOU/StandardModel/CubicalAreaLawVolumeUniform.lean`; for SU(3), `MathlibExt/LinkHolonomy.lean`, `QOU/StandardModel/CubicalPlaquetteWords.lean`, `QOU/Transcendental/Confinement/CompactGaugeHaarModel.lean`, `QOU/Transcendental/Confinement/SU3TraceBound.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLaw.lean`, `QOU/Transcendental/Confinement/SU3WilsonAreaLawExplicit.lean`, `MathlibExt/CircleTraceBound.lean`; for infinite volume, `MathlibExt/InfluenceComparison.lean`, `QOU/StandardModel/CubicalNeighbourhoods.lean`, `QOU/Transcendental/Confinement/{HeatBathStep,HeatBathState,HeatBathDecay,HeatBathLimit,HeatBathClustering,HeatBathGibbs,HeatBathGibbsExists,SU3GibbsState,SU3InfiniteVolume,SU3InfiniteVolumeAreaLaw,SU3Clustering}.lean`; for the range β < 1/5, `MathlibExt/{SingleLinkHolonomy,UnitarySumNorm}.lean`, `QOU/Transcendental/Confinement/{ExpQuadraticBounds,ExponentialTilt,SU3TraceMoments,SU3OneNeighbour,SU3OneLink,SU3Coupling}.lean`. No `sorry`, standard axioms only.
 
 The earlier files give the leading strong-coupling term. These bound the whole sum, on any finite piece of the lattice, with constants that do not depend on its size.
 
@@ -22,7 +22,7 @@ In dimension d the condition is (1 + 2x₀)^{2d−3} ≤ 3 + (1 − x₀)^{2d−
 
 Take an edge where the boundary still to be made is nonzero. Some plaquette there must carry flux. Fix the flux on all plaquettes at that edge and remove them. What is left is the same problem on fewer plaquettes, and its cycle sum is at most Z because all weights are nonnegative. The fluxes that make the right boundary at one edge with m free plaquettes have total weight exactly ((1 + 2x)^m − (1 − x)^m)/3 (`card_mul_slice`). An edge reached from an earlier plaquette has at most 2d − 3 free ones, so its factor is at most 1 when x ≤ x₀. Edges of the loop itself have one more and cost κ. The factor ρ is collected once for each plaquette used, and at least Rt·Rx are used (`CubicalMinimalSurface.flat_le_card`).
 
-Positivity of the weights replaces the cluster expansion that `2026-12-25-confinement-vacuum-bubbles.md` listed as still needed for uniformity in the volume. The infinite-volume limit itself is not constructed; the bound holds for every finite volume.
+Positivity of the weights replaces the cluster expansion that `2026-12-25-confinement-vacuum-bubbles.md` listed as still needed for uniformity in the volume. The bound holds for every finite volume. For SU(3) at strong coupling the infinite-volume limit is constructed below.
 
 ## Non-abelian gauge groups
 
@@ -48,23 +48,65 @@ The condition is e^{3β/2} ≤ 57/50 (`su3_wilson_area_law_exp`), which is β �
 
 This is a strong-coupling result. Osterwalder and Seiler proved an area law there in 1978. What is added is the explicit range and constants, and the formal proof.
 
+## SU(3) in infinite volume
+
+For 0 ≤ β < 1/5 the finite volume can be removed. The lattice is ℤ² × T with T any countable abelian group, for example ℤ², with nonzero shifts in the two directions of T, and each finite set Λ of plaquettes carries the Wilson weight.
+
+* **The limit exists** (`su3_infinite_volume`). The mean of a continuous observable F that depends on a finite set S₀ of links converges as Λ grows to the whole lattice, along all finite sets ordered by inclusion. If Λ contains every plaquette within n steps of S₀, the error is at most 2 #S₀ ‖F‖ αⁿ/(1 − α), with α = 5β < 1.
+* **The area law holds in the limit** (`su3_infinite_volume_area_law`) for β ≤ 1/12, with the constants and the range of the finite-volume bound.
+* **Correlations decay exponentially** (`su3_clustering`). If K ignores every link within n steps of S₀, then |⟨F K⟩ − ⟨F⟩⟨K⟩| ≤ 6 #S₀ ‖F‖ (‖K‖ + 1) αⁿ/(1 − α), uniformly in Λ. This is a mass gap in lattice units at strong coupling.
+
+**Why.** Average F over one link l with the weight of Λ (the heat bath). This does not change ⟨F⟩. Now multiply the weight by a positive factor H. If H ignores l, the average does not change the new mean either, because H comes out of the integral over l. So the two means can differ only through links that H sees. Each average passes the dependence of F on l to the links that share a plaquette with l, with total weight at most α: a link lies in at most 6 plaquettes, each with 3 other links, and each contributes at most 5β/18 (see below). If H is n steps away from S₀, the dependence shrinks by α at each step before it reaches H (`InfluenceComparison.gap_le`, `HeatBath.state_decay`, `HeatBath.tilt_decay`). Taking H to be the weight of extra plaquettes gives the limit. Taking H = K + 2(‖K‖ + 1) gives the decay of correlations.
+
+The general statements (`HeatBath.tilt_decay`, `infinite_volume_limit`, `clustering`) hold for any compact gauge group, any lattice with bounded degrees and any plaquette weights that form a `Coupling` with a small constant, in particular positive weights that vary little (`Coupling.ofRatio`). This is Dobrushin's uniqueness method. The conclusions at strong coupling are classical (Osterwalder and Seiler 1978); Shen, Zhu and Zhu obtain them for SU(3) up to β < 3/16 by the Bakry–Émery criterion. (Their weight is exp(Nβ' Re tr), with β' < 1/(16(d − 1)). For N = 3 and d = 4 this is β = 9β' < 3/16.) What is added is explicit constants, the range up to 1/5, and the formal proof.
+
+**The state is unique** (`su3_gibbs_state`). A Gibbs state is a normalised positive functional on all continuous observables that is in equilibrium at every link: averaging over a link with the weight of the plaquettes around it changes nothing. These equations do not mention a boundary. One exists at every coupling, by compactness (`HeatBath.exists_gibbs`). For 0 ≤ β < 1/5, every one of them equals the limit above on observables that depend on finitely many links (`HeatBath.gibbs_unique`). The proof is the same comparison: the averages near F keep both means, so only links n steps away can tell them apart. So the area law and the decay of correlations hold in this state, whatever the boundary conditions.
+
+### Why the range is 1/5
+
+Dobrushin's method needs a number c that bounds how far the mean over one link can move, for a function that varies by at most 1, when one link of a neighbouring plaquette changes. A link has at most 18 such neighbours, so the condition is 18c < 1.
+
+* **From the largest variation of the weight.** One plaquette weight varies by at most the factor exp(3β/2), which gives c = tanh(3β/4) and the range β < 2/27. As a bound for the exponent this is attained, by central elements.
+* **From its mean square.** As a function of the link g, the change of the exponent is h(g) = (β/3) Re tr(g(b − a)), with a and b in SU(3). Its Haar mean is 0 and its mean square is (β²/9)‖b − a‖²/6 ≤ β²/6, because ‖b − a‖² = 6 − 2 Re tr(a*b) ≤ 9 (`trace_moments`, `hs_sub`). The mean of a function u moves along the segment from a to b at the rate of the covariance of u and h. By Cauchy's inequality this is at most (1/2)(β/√6)R, where R = ∫e^{2S}/(∫e^S)² and S is the exponent of the link weight (`tilt_mean_le`). S has Haar mean 0 and mean square at most 2β², so R ≤ 34/25 for β ≤ 1/5. Hence c ≤ 5β/18 (`su3_one_neighbour`), and 18c ≤ 5β.
+
+**What blocks more.** Even with R = 1 this estimate gives 18c = 18β/(2√6), so it cannot pass β = √6/9 ≈ 0.27. To go further one has to measure the change of a link by a distance on SU(3) and not only by whether it changed, or to average over blocks of links. Neither reaches weak coupling: there the 18 neighbours together determine a link almost completely, and the influence of one neighbour does not become small.
+
+The area law keeps its own range β ≤ 1/12. It comes from the peeling bound, which uses the largest variation of the weight.
+
+Not proved: uniqueness for larger β, and anything at weak coupling.
+
 ## What blocks a bound at all couplings
 
 1. **No fixed rate (proved).** (1 − #Λ(1 − x)) Z ≤ Z_W (`cubical_no_decay`). At x = 1 the weight does not see the surface, the sum is topological, and Z_W = Z for every loop. So constants κ and ρ < 1 that work for all x < 1 do not exist (`no_uniform_bound`, then take large squares). Any area law valid up to the topological point must have a tension that goes to 0 there.
 2. **The centre alone is not enough in 4D (cited, not proved here).** For lattice gauge theory on ℤ⁴ with a finite gauge group with at least three elements and a faithful irreducible representation, which includes ℤ/3, Cao (2020, Theorem 1.2.1) shows that at large β the Wilson loop of length ℓ is a sum of terms exp(−c(β) ℓ) up to a small error. Decay is governed by the length and not the area, for loops up to length of order 1/c(β); longer loops fall below the error term. The physics literature calls this phase deconfined. An argument that uses only triality and positivity applies to that theory too, so it cannot be expected to prove confinement for SU(3) at weak coupling. Something specific to the non-abelian group has to enter.
-3. **SU(3) at weak coupling is open.** Nothing here addresses β above the range stated for SU(3), the infinite-volume limit or the continuum limit.
+3. **SU(3) at weak coupling is open.** Nothing here addresses β above the ranges stated for SU(3), or the continuum limit.
 
 The Crane–Yetter / Turaev–Viro sums are the topological point of item 1. An area law for the 4D state sum therefore needs a plaquette weight that departs from the topological one, such as the twist weight of `ColourPlaquetteWeightBridge`.
 
 ## Premises that remain
 
 * The plaquette weight (named premise 4 of `2026-12-25-confinement-inputs-after-19416.md`), here only required to be positive.
-* The colour W centre: that physical colour carries the ℤ/3 grading. Here it enters as the hypotheses of `CentreModel`. The colour-sector branch `claude/colour-condensed-sector-2026-12-26` states it as a homomorphism from weights to ℤ/3. There Λ³W ≅ 𝟙 is a clause of the definition of the flavoured universe, not derived.
+* That physical colour carries the ℤ/3 grading. In the flavoured universe the colour weights now supply the centre (next section), but Λ³W ≅ 𝟙 is a clause of its definition. It is equivalent to the determinant being transparent, and the scalars of W alone do not force it (`ColourCondensationEquivalence`, PR 19837).
 * For quantum group weights at q ≠ 1 the observables do not commute, and `CentreModel` asks for a commutative algebra. The ℤ/3 state sum has no such restriction.
+
+## The colour weights supply the centre
+
+`CentreModel` asks for a central ℤ/3 over which the loop observable averages to zero. The weights of the flavoured universe provide one. `ColourCondensation.triality` is an additive map from weights to ℤ/3, equal to 1 on each colour weight of W and 0 on V and on Λ³W. Let 𝕋 be the torus whose characters are the weights. Triality defines a copy of ℤ/3 in 𝕋, and its element v multiplies the character of a weight x by ω^{v·triality(x)}. If triality(x) ≠ 0, these three factors are 1, ω, ω² in some order and add up to 0. So the average vanishes, and the area law follows as before.
+
+In Lean, `ColourWeightAreaLaw.weight_area_law`: for finitely many weights of nonzero triality, any continuous plaquette factor f on 𝕋 with a ≤ f ≤ (1 + (7/50)ρ)a and 0 ≤ ρ ≤ 1, on any finite piece of the 4D lattice,
+
+    |⟨Re Σ_i char(w_i)⟩| ≤ (number of weights) · 2^{2(R_t+R_x)} · ρ^{R_t R_x}.
+
+`W` satisfies the hypothesis (`triality_wtW`). For V and Λ³W the triality is 0, the central ℤ/3 fixes the observable, and the argument says nothing.
+
+The gauge group in this statement is the abelian torus of weights. It is not SU(3), whose own centre is used in `SU3WilsonAreaLaw`, and it is not the quantum group. It shows that the grading of the model has exactly the property the area law uses. It adds no information at weak coupling.
 
 ## Literature
 
 * K. Osterwalder and E. Seiler, "Gauge field theories on a lattice", Ann. Phys. 110 (1978) 440. Area law at small β for compact groups, by a convergent cluster expansion.
+* R. L. Dobrushin, "Prescribing a system of random variables by conditional distributions", Theory Probab. Appl. 15 (1970) 458. The uniqueness condition and the comparison of two measures.
+* H. Föllmer, "A covariance estimate for Gibbs measures", J. Funct. Anal. 46 (1982) 387. Decay of correlations under that condition.
+* H. Shen, R. Zhu and X. Zhu, arXiv:2204.12737. Uniqueness and mass gap for lattice Yang–Mills at strong coupling, by Bakry–Émery.
 * J. Fröhlich, "Confinement in Z_n lattice gauge theories implies confinement in SU(n) lattice Higgs theories", Phys. Lett. B 83 (1979) 195. SU(n) loops are bounded by ℤ/n loops at a rescaled coupling. The selection rule used here is in the same spirit.
 * G. Mack and V. B. Petkova, Ann. Phys. 123 (1979) 442. The related comparison for SU(2).
 * M. Aizenman, J. T. Chayes, L. Chayes, J. Fröhlich and L. Russo, "On a sharp transition from area law to perimeter law in a system of random surfaces", Commun. Math. Phys. 92 (1983) 19, doi:10.1007/BF01206313. The plaquette-percolation form.
