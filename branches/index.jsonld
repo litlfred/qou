@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8y8wzj/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8y8wzj/_build-record.json"
+      },
+      "slug": "claude-project-thread-8y8wzj",
+      "branch": "claude/project-thread-8y8wzj",
+      "commit": "ec929cf010f5a20618437c494c145723cae158c9",
+      "builtAt": "2026-12-27T13:37:47Z",
+      "pr": 20589,
+      "title": "Place five pictures of Bring's covers and the Podle\u015b spheres"
+    },
+    {
       "@id": "./claude-project-thread-r2g0xi/",
       "@type": [
         "prov:Entity",
@@ -52,22 +68,6 @@
       "builtAt": "2026-12-27T13:01:12Z",
       "pr": 20656,
       "title": "Replace the PSD-trace conjecture with a proved proposition and definitions"
-    },
-    {
-      "@id": "./claude-project-thread-8y8wzj/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-8y8wzj/_build-record.json"
-      },
-      "slug": "claude-project-thread-8y8wzj",
-      "branch": "claude/project-thread-8y8wzj",
-      "commit": "40e79e4f1bd470cefac00db1c062413b0d42f697",
-      "builtAt": "2026-12-27T12:41:20Z",
-      "pr": 20589,
-      "title": "Place five pictures of Bring's covers and the Podle\u015b spheres"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
