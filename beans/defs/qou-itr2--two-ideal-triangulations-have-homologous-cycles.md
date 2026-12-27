@@ -20,8 +20,8 @@ Not claimed: manifolds with cusps that are not hyperbolic.
 
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
-- [ ] The checks pass.
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] The checks pass.
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 2026-12-27, second reading by "Prove cited formal-group results in Lean" (not the author), of `HomologousTriangulations.lean` and `VolumeOfRepresentation.lean` against math/0305275, sections "General definitions" and "Volume of representations". Statements read; not compiled again by me.
 
@@ -36,3 +36,5 @@ Signed for the statement as it stands: the same `pt'` for both triangulations. B
 3. The theorem is about the sum of the straight volumes. That this equals the integral of the pulled-back volume form is not proved here; define the volume of ρ as the sum, or cite that part.
 
 2026-12-27: the statement with two equivariant maps `pt₁`, `pt₂` (litlfred/qou#20400, head 2eb59a5798) is read by the same second reader; nothing else in it changed. The signature covers it.
+
+PR 20400 (Lean, head 2eb59a5798, approved by litlfred on a card, with the merge manager). The paper text follows in PR 20402.

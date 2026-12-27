@@ -24,7 +24,7 @@ The straightened map of the universal cover and the lift of the homeomorphism ar
 
 ## Done when
 - [x] The theorem compiles without `sorry` or new axioms.
-- [ ] The checks pass.
+- [x] The checks pass.
 - [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Second reading, 2026-12-27, by "Prove cited formal-group results in Lean"
@@ -54,3 +54,5 @@ I read the statements and definitions. I did not compile the files or run the ch
 1. Statement, "with vertices at such points": one point for each cusp of the universal cover, chosen compatibly with ρ. Two tetrahedra at the same cusp may not use different fixed points.
 2. End of step 1, "pulled back by an equivariant map": the source needs a map that is a cone map near the cusps (pseudo-developing map), and says that the integral need not exist for other equivariant maps.
 3. Start of step 1: "each tetrahedron is mapped to a geodesic ideal tetrahedron with vertices 0, 1, ∞, z_i, and the shapes solve the gluing and completeness equations" holds only if none is collapsed. Move it behind "Suppose first that it is geometric".
+
+PR 20400 (Lean, head 2eb59a5798, approved by litlfred on a card, with the merge manager). The paper text follows in PR 20402.
