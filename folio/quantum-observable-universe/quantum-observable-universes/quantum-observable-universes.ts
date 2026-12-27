@@ -257,6 +257,8 @@ export default chapter({
         "kauffman-fusion-proof",
         "crossing-from-loop-value",
         "crossing-from-loop-value-proof",
+        "fibre-functors-from-forms",
+        "fibre-functors-from-forms-proof",
         "channel-ranks",
         "channel-ranks-proof",
         "strands-are-planar",
