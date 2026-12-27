@@ -26,7 +26,7 @@ Preregistered (`computations/probes/graph_weighted_split/PREREGISTRATION.md`, 54
 ## Consequence
 The even split assumed by production's 3/geomean cap is not produced by uniform
 weighting, temperature, the graph's own edge weights, or q-strand counting. It stays a
-separate premise of the port-cap conjecture. The block is unchanged.
+separate premise of the port-cap conjecture, tracked as register row F38. The block is unchanged.
 
 ## Scope
 (a). Two q-count readings fixed before the run, production weights at one q₀, A ≤ 16.
