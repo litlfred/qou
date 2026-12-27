@@ -13,7 +13,7 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 3. It gives a rest cost that is positive, additive and equal for mirror images at every q: the number of crossings.
 4. **It gives no attraction between nucleons.** Two nucleons together cost exactly as much as two apart, for pn, nn and pp, and any braid that really joins them costs more.
 5. **One number from its two levels needs a new constant,** the energy of a crossing measured against κ. The length of an edge stays free.
-6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5. The pull is to be weighted by quantum pressure on the nucleon graph (§5.6), which has to lie on Bring's surface (§5.8).
+6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5. The pull is to be weighted by quantum pressure on the nucleon graph (§5.6), which has to lie on Bring's surface or a quadratic extension of it (§5.8, §5.9).
 
 ## 2. The chain, step by step
 
@@ -195,6 +195,8 @@ The owner, 12:34 UTC: *"all of these graphs need to lie on brings surface...."* 
 - At most 45 bonds for 10 nucleons (all pairs), 51 for 11, and close to 3 per nucleon for large A. The bound per nucleon is highest at A = 11 (4.64), then falls towards 3. **So with a fixed energy per bond the energy per nucleon is bounded, with no range put in.**
 - A large ball of the three-dimensional face-centred lattice does not fit with all its contacts. Adding sites outwards, the bound is first broken at 39 nucleons (136 bonds, 135 allowed). So this reading conflicts with N47 for larger nuclei.
 
+- The complete graph on A points can be drawn on genus 4 for A ≤ 10 (Ringel and Youngs: genus ⌈(A-3)(A-4)/12⌉). So if the pull only counts bonds, up to ten nucleons all touch each other, there is no shape to choose, and groups of four are not special. Shapes begin at A = 11.
+
 **Reading B: nucleons sit on the sites of a regular tiling of the surface.** Three graphs are natural. All three are vertex-transitive (computed from the symmetry group, `bring_graphs.py`; the first two spectra agree with the paper).
 
 | Sites | Neighbours | Triangles | Tetrahedra | Levels of the Laplacian (multiplicity) | Filled at, four per level |
@@ -211,6 +213,29 @@ The owner, 12:34 UTC: *"all of these graphs need to lie on brings surface...."* 
 - The strengths of the pull and of the hop stay open.
 
 **What survives of §5.7.** Under reading A the compact clusters up to thirteen nucleons satisfy the bond bound, and for A up to 6 they are planar, so they fit. The stretched and flattened shapes there were cut from the three-dimensional lattice, so they need redoing under either reading.
+
+### 5.9 A quadratic extension
+
+The owner, 12:36 UTC: *"brings surface or an apporiate quadratic extension (of vaccum ring?)"*. The paper already has the second object. The aether ring (`def:aether-parameter`) is the quadratic extension k[x]/(x² - δx + 1) of the vacuum ring k, with δ the loop value and with roots q and 1/q. The paper does not connect it with Bring's surface.
+
+**If δ is the same everywhere on the surface.** The extension gives two copies of the surface, labelled q and 1/q. Sites, neighbours, distances and levels do not change. The pressure doesn't use the extension either, since m² = δ - 2 already lies in the vacuum ring. What it adds is two states per site. The paper's remark on the neutron-proton split has q ↔ 1/q swapping the two nucleon weight sectors, so the two states *could* be proton and neutron. With two spin states that would be the assumed four per level. This is a reading, not a derivation.
+
+**If δ varies over the surface.** Then the extension is a double cover y² = δ² - 4, branched where δ² - 4 vanishes to odd order. So the arithmetic and the geometric readings are the same construction.
+
+*Which double covers keep the symmetry* (exact computation over the field with two elements, `all_branchings.py` and `double_covers.py`; the first two items agree with an independent computation in the Bring geometry thread; not in Lean):
+
+- **No connected unbranched double cover keeps S₅, or even A₅.**
+- Branched over the 24 pentagon centres there is exactly one that keeps S₅. It has genus 19 and 60 corner sites with 4 neighbours each. Every bond changes sheet, so it has no triangle. Its levels are those of the 30-site graph together with 8 minus each of them. At four per level they fill at 4, 20, 84, 100, 140, 156, 220, 236 and 240.
+- S₅ also allows covers branched over the 30 corners, over the 60 edge midpoints, and over each union of these sets.
+
+*Which one comes from the aether ring* (by hand). Let δ be a coordinate on the quotient of Bring's surface by S₅. That quotient is a sphere with three special points, over which the surface has ramification 5 (pentagon centres), 4 (corners) and 2 (edge midpoints). Put δ = 2 and δ = -2 at two of the three.
+
+- If one of them is the pentagon point, δ² - 4 has odd order exactly at the 24 centres. The extension is then the genus 19 cover above.
+- If they are the corner and edge points, every order is even. The cover is unbranched and symmetric, so by the first item it splits, and **q is already a function on Bring's surface**. Odd permutations swap q and 1/q, even ones fix q.
+
+In both cases q takes every value on the surface; it is not confined to the unit circle. Nothing in the paper says that δ varies there. Elsewhere the paper uses one value of δ, so this would be a new assumption.
+
+**Large nuclei.** One double cover only doubles the room: 60 sites, or 240 nucleons at four per site. A tower has no upper limit. Without branch points, the smallest step that keeps S₅ is made of four quadratic extensions together. It has 16 sheets, 480 sites and genus 49 (the first cohomology mod 2 is two copies of the irreducible four-dimensional module, `bring-h1-mod-two`). It can be repeated. Reading A needs none of this, because plain Bring already takes any number of nucleons.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
