@@ -4821,6 +4821,7 @@ import QOU.Nuclear.OctahedralCellTerm
 import QOU.Nuclear.OctahedralShelling
 import QOU.Nuclear.CellWeightShelling
 import QOU.Nuclear.IsospinCellWeight
+import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
 import QOU.Nuclear.OddDecayWeightParity
