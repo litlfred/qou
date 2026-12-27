@@ -213,6 +213,8 @@ export default chapter({
         "bring-theta-characteristic-orbits-proof",
         "bring-holomorphic-differentials",
         "bring-holomorphic-differentials-proof",
+        "bring-quotient-genus",
+        "bring-quotient-genus-proof",
         "bring-weierstrass-point-orbits",
         "bring-weierstrass-point-orbits-proof",
         "bring-orbifold-reflection-quotients",
