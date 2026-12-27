@@ -37,7 +37,7 @@ Stages:
 - [x] A geometric braid closure; fixed strands are unknots (C1) — branch `claude/topology-infra-2026-11-28`
 - [ ] B PL surfaces with boundary, annuli, Seifert surfaces
 - [ ] C Conway/Alexander genus lower bound
-- [ ] D annulus classification
+- [x] D annulus classification (three-strand links, PR #20151, merged 2026-12-27)
 - [ ] E no essential annulus in hyperbolic exteriors
 - [ ] folio exposition following the KG conventions for Lean (owner, 2026-11-28)
 
@@ -80,3 +80,6 @@ The stage D claim by 'Prove volume additivity over blocks' is withdrawn before i
 
 ## 2026-12-26 18:40Z
 Stage D (classification of annuli, issue 20066) is proved in Lean without hypotheses by 'Clear stalled milestone items, part 1', and waits on the owner's card in that thread.
+
+## 2026-12-27 23:55Z stage D checked (thread "Drain stability beans, slice 4 of 5")
+Stage D is merged: PR #20151 "Annulus classification of three-strand links, without assumptions" (merged 2026-12-27 00:46Z) closes issue #20066. Ticked above. The bean stays open: stage B (PL surfaces, the rest with qou-t0no), stage E (the smearing thread, waiting on PR 18565) and the folio exposition are still open.
