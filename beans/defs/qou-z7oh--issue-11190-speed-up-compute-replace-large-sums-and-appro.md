@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-27T14:45:00Z
+updated_at: 2026-12-27T15:55:00Z
 parent: qou-5vkl
 ---
 
@@ -45,3 +45,9 @@ Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drai
 
 ## 2026-12-27T14:45:00Z (thread "Drain stability beans, slice 5 of 5")
 Correction to the 2026-12-05 and 2026-12-15 notes: the Watson FCC Green function for general sites is **done**, not open. `computations/fcc_lattice_green_exact.py` (pushed 990773c76, 2026-12-04) gives every site with max|r_i| <= L exactly over Q from G(0,0,0) and G(2,0,0) (Poisson exact, Asad's axis recurrence exact, quadrature to 1e-100 at 489 sites), and `computations/probes/watson_cserti_fcc_greens_coulomb_probe.py` now uses it (`WatsonFccExactEvaluator`), with the old quadrature kept as `--reference-quadrature`. Left: plan item 1, profiling the ACCURACY.md producers. Running that now.
+
+
+## 2026-12-27T15:55:00Z (thread "Drain stability beans, slice 5 of 5")
+Plan item 1 done: timed all 13 producers ACCURACY.md names, on main 801f7d798f, pure-Python mpmath backend (4 cores, one at a time). Wall seconds: sequential_capture_variance (light_nuclei_a2_a3) > 900 (timed out twice; each A=4 order/variant takes about 330 s of exact Q[h,z] Hecke expansion on 10 strands), lipkin_nogami_shared_core 122, master_atlas_jacobian_80dps 21.4, composite_beta_halflives 20.7, tetrahedral_3d_electrical_stokes 16.3, molecular_angle_master_table 8.8, the other seven under 2.
+- lipkin_nogami: draft PR #20814. Its time was arithmetic overhead, not sums: gmpy2 backend (new optional extra `fast` of qou-substrate) 122 -> 82 s, and plain mpf nucleon masses instead of canonical_mass's formattable subclass, which propagated through 30.7 M operations, 82 -> 54 s. Every witness value byte-identical.
+- Left open: sequential_capture_variance. Its A=4 traces expand over permutations of 10 strands with free z, so the convention-D two-row cap of #13242 does not apply (it is exact only at z_D). A real speedup needs a different trace route; not attempted.
