@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T20:17:38Z",
+  "prov:generatedAtTime": "2026-12-27T20:19:44Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -20,23 +20,6 @@
     }
   },
   "@graph": [
-    {
-      "@id": "./claude-project-thread-recoqi/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-recoqi/_build-record.json"
-      },
-      "slug": "claude-project-thread-recoqi",
-      "branch": "claude/project-thread-recoqi",
-      "commit": "659b3b804b6cb832bfd58d68ae37018de948938f",
-      "builtAt": "2026-12-27T20:03:54Z",
-      "newPages": 134,
-      "pr": 20891,
-      "title": "Ordered wave step: how the photon directions relate to the pilot wave"
-    },
     {
       "@id": "./claude-project-thread-l02lr3/",
       "@type": [

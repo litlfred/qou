@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-recoqi",
+  "branch": "claude/project-thread-recoqi",
+  "pr": 20891,
+  "prClosedAt": "2026-12-27T20:17:47Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T20:03:54Z",
+    "commit": "659b3b804b6cb832bfd58d68ae37018de948938f",
+    "base": "445cd4ada3244acee758ad140aa719ac78116ed9",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T20:17:38Z",
- "generatedBy": "preview-index.yml run 52165545548",
+ "generatedAt": "2026-12-27T20:19:44Z",
+ "generatedBy": "preview-index.yml run 52165710414",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -11,11 +11,6 @@
   "lastRefresh": "2026-12-27T19:34:48Z"
  },
  "previews": {
-  "claude-project-thread-recoqi": {
-   "commit": "659b3b804b6cb832bfd58d68ae37018de948938f",
-   "builtAt": "2026-12-27T20:03:54Z",
-   "newPages": 134
-  },
   "claude-project-thread-l02lr3": {
    "commit": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
    "builtAt": "2026-12-27T19:40:37Z",
@@ -38,6 +33,23 @@
   }
  },
  "prs": [
+  {
+   "number": 20915,
+   "title": "The closure of a braid is its quantum trace, over every commutative ring",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a31dec85310d1e5610cf33fae1525b2c7f3238b5",
+   "branch": "claude/braid-closure-trace-g0novz",
+   "updatedAt": "2026-12-27T20:18:42Z",
+   "createdAt": "2026-12-27T18:06:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
   {
    "number": 20840,
    "title": "alpha: move the remaining Form B producers to Form C",
@@ -408,20 +420,6 @@
    }
   },
   {
-   "number": 20885,
-   "title": "The complement of the Borromean rings: two ideal octahedra, proved",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb52197e83135303e873b963c4023b087d1f5e9f",
-   "branch": "claude/borromean-complement-g0novz",
-   "updatedAt": "2026-12-27T19:48:17Z",
-   "createdAt": "2026-12-27T16:48:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
    "stage": "owner",
@@ -437,24 +435,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
    }
-  },
-  {
-   "number": 20891,
-   "title": "Ordered wave step: how the photon directions relate to the pilot wave",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "5c9d613f6a19d4190159702a0776b66d82ba3c0f",
-   "branch": "claude/project-thread-recoqi",
-   "updatedAt": "2026-12-27T19:44:31Z",
-   "createdAt": "2026-12-27T16:54:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1xmnqEt6eZY23bWyn2e2uN"
-   },
-   "preview": "claude-project-thread-recoqi"
   },
   {
    "number": 20981,
@@ -479,23 +459,6 @@
    "createdAt": "2026-12-27T19:39:58Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20872,
-   "title": "Prove that the complement of the knot 5_2 is H^3 modulo Riley's group, with its volume",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd1d681add44e0562e28586ad5e7fe36850dac55",
-   "branch": "claude/five-two-complement-g0novz",
-   "updatedAt": "2026-12-27T19:34:51Z",
-   "createdAt": "2026-12-27T16:29:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
   },
   {
    "number": 20973,
@@ -1064,18 +1027,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 20915,
-   "title": "The closure of a braid is its quantum trace, over every commutative ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "a31dec85310d1e5610cf33fae1525b2c7f3238b5",
-   "branch": "claude/braid-closure-trace-g0novz",
-   "updatedAt": "2026-12-27T18:06:22Z",
-   "createdAt": "2026-12-27T18:06:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20913,
