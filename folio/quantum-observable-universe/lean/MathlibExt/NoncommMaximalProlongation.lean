@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.TensorProduct.Map
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Module.Opposite
@@ -56,11 +57,11 @@ variable (k A Ω : Type*) [CommRing k] [Ring A] [Algebra k A]
 
 /-- Left multiplication by `a` on `Ω ⊗_k Ω`, on the first factor. -/
 noncomputable def lmul (a : A) : Ω ⊗[k] Ω →ₗ[k] Ω ⊗[k] Ω :=
-  (DistribMulAction.toLinearMap k Ω a).rTensor Ω
+  (DistribSMul.toLinearMap k Ω a).rTensor Ω
 
 /-- Right multiplication by `b` on `Ω ⊗_k Ω`, on the second factor. -/
 noncomputable def rmul (b : A) : Ω ⊗[k] Ω →ₗ[k] Ω ⊗[k] Ω :=
-  (DistribMulAction.toLinearMap k Ω (op b)).lTensor Ω
+  (DistribSMul.toLinearMap k Ω (op b)).lTensor Ω
 
 
 local notation:70 ω " <• " b => (op b : Aᵐᵒᵖ) • ω
@@ -300,7 +301,7 @@ lemma wE_rel {t : Ω ⊗[k] Ω} (ht : t ∈ wRel d) (e : E) : (wE d E).mkQ (t �
 
 /-- Left multiplication on `Ω ⊗_A E`. -/
 noncomputable def lE (a : A) : OE (k := k) (A := A) (Ω := Ω) E →ₗ[k] OE (k := k) (A := A) (Ω := Ω) E :=
-  (balE E).mapQ (balE E) ((DistribMulAction.toLinearMap k Ω a).rTensor E) (by
+  (balE E).mapQ (balE E) ((DistribSMul.toLinearMap k Ω a).rTensor E) (by
     rw [balE, Submodule.span_le]
     rintro _ ⟨⟨ω, b, e⟩, rfl⟩
     refine Submodule.subset_span ⟨⟨a • ω, b, e⟩, ?_⟩
