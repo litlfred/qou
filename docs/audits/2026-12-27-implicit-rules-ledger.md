@@ -55,7 +55,7 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 23 | The photon field couples linearly | first-principles derivation only | Open | No postulate gives the coupling. | qou-imr8 | Coulomb and α |
 | 24 | Nucleon sites sit on the field's lattice with d = 2a | first-principles derivation only | Reading | Doubted in the derivation itself. The strength number there assumes it. | qou-imr8 | first principles |
 | 25 | A strand keeps its current when it crosses another | first-principles derivation only | Open | "Two nucleons share one space" rests on it. | qou-imr6 | first principles |
-| 26 | Each nucleon has its own spinor strand | first-principles derivation only | Open | Argued by hand from separate places; not ruled. | qou-imr6 | first principles |
+| 26 | Each nucleon has its own spinor strand | first-principles derivation only | Open | Argued by hand from separate places; not ruled. Inside a bound nucleus row 47 replaces it. | qou-imr6 | first principles |
 | 27 | All nine strand pairs of two nucleons are at the distance of the nucleons, and the bond is counted strand by strand | first-principles derivation only | Reading | A reading of the ruling of 2026-12-04 on the bond range. | qou-imr5 | first principles |
 | 28 | The bond has the same strength inside a nucleon | first-principles derivation only | Open | Needed only if the energy is averaged over words. | qou-imr5 | first principles |
 | 29 | The shunt forced on the fusion graph (1/q per step) also holds in space | first-principles derivation only | Open | `prop:aether-shunt-forced` proves it on the fusion graph only. The strength number assumes it in space. | qou-imr5 | first principles |
