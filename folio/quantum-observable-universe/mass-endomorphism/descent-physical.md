@@ -1,4 +1,4 @@
-At dimension $1$, the physical content simplifies drastically.
+At dimension $1$, the physical content simplifies.
 
 1. **Primordial vortex.** The vortex filaments of the [mass identity](#def:mass-identity) are no longer embedded in a larger space. The entire manifold *is* the filament.
 2. **Mass as pure drag.** When $\dim M_k = 1$, the surface $\Sigma$ in the [mass identity](#def:mass-identity) degenerates to the $1$-manifold $M_k$ itself. The $2$-dimensional nonabelian multiplicative integral reduces, via the nonabelian Stokes theorem \cite{yekutieli2015}, to the holonomy of the connection $\nabla_A$ around $M_k$:

@@ -96,6 +96,8 @@ export default chapter({
         "averaging-resonance-rule",
         "meson-color-tube-uniqueness",
         "bring-residue-resolvent",
+        "bring-resolvent-not-average-weight",
+        "bring-resolvent-not-average-weight-proof",
         "bring-residue-resolvent-context",
         "magic-A-binding-formula",
         "magic-A-binding-formula-context",

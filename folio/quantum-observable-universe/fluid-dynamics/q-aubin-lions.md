@@ -1,7 +1,5 @@
 > **Summary.** A $q$-deformed Aubin–Lions compactness conjecture: the family $\{v_q\}_{q>1}$ of $q$-NS solutions admits a subsequence converging strongly in $L^2(0,T; \mathcal{H})$ to a distributional solution of the Euler equation as $q \to 1$. Because the viscosity $\nu_q$ tends to zero, the limit of the $q$-NS family itself is inviscid; a Navier--Stokes limit requires a modified family with a separate fixed viscosity (Step 6).
 
-This would supply the compactness needed for the $\{v_q\}_{q > 1}$ solutions to converge to a distributional solution of the Euler equation.
-
 **Step 1: Uniform embedding.**
 Introduce the $q$-independent space $\mathcal{H} = L^2(\mathcal{S}; T\mathcal{S})$. For each $q > 1$, the fibre functor embeds $L^2_q(A) \hookrightarrow \mathcal{H}$ with uniformly bounded embeddings. The fibre functor preserves inner products up to a factor controlled by the :refterm[aether deformation parameter]{#aether-parameter}.
 
