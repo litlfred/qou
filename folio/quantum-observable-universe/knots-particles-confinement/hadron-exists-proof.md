@@ -97,8 +97,7 @@ lift the tetrahedron, and the part of the link inside it, above every other
 part of the link by a motion whose displacement shortens distances. Each edge
 then moves along straight lines without meeting another edge, which is a
 sequence of Δ-moves. Carried back, the link is Δ-equivalent to one that a
-horizontal plane splits. This direction, Alexander's theorem included, is
-proved in the Lean.
+horizontal plane splits.
 
 *The constituents are prime.* The trefoil $T(2, 3)$ has
 [genus one](#prop:positive-braid-genus), and its mirror image $3_1^{*}$ has the same genus,
