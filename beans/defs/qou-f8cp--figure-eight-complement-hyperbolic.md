@@ -2,14 +2,14 @@
 # qou-f8cp
 $schema: bean/1.0.0
 title: "The figure-eight knot complement is two regular ideal tetrahedra, of volume 2 Cl_2(pi/3)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T14:30:00Z
-updated_at: 2026-12-27T15:10:00Z
+updated_at: 2026-12-27T18:49:47Z
 ---
 
 Issue #20802. About a dozen pages cite `thurston1978` (some with Mostow) for this. Lean on main has the parts: `Word.exists_drawn_complement`, `Word.figureEight_table`, `gluing_criterion`. Join them.
@@ -40,3 +40,5 @@ Read at f961de4f61, the two corrected passages again at 5538aa43a9, and the thir
 **Independent program.** The table gives one cusp and two edges, each with six edges of tetrahedra and with consistent directions. All gluings reverse the orientation. H₁ = ℤ, so the space is not the sister manifold, which has H₁ = ℤ ⊕ ℤ/5. In Riley's coordinates the four gluing matrices, up to sign, are bA, Ab, AbA and A, where a and b are Riley's matrices and capitals are inverses; they generate a and b. The bracket polynomial of the planar-diagram code is that of 4_1.
 
 **Lean.** At f961de4f61 `Tetrahedra.lean` did not compile, because the exact volume of `vol_range_of_isIdealTet` was only on main. I compiled a merge with main. Its sources of all files behind `figureEight_complement` are the same as at 6ff7f5caf5: no errors, no `sorry`, only the three standard axioms, also for `Word.figureEight_opp`.
+
+Merged in #20850 on 2026-12-27 (18:49 UTC).

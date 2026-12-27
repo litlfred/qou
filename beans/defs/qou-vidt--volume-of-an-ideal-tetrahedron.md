@@ -2,14 +2,14 @@
 # qou-vidt
 $schema: bean/1.0.0
 title: "Page: the volume of an ideal tetrahedron is the Bloch-Wigner function of its shape"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T14:25:00Z
-updated_at: 2026-12-27T15:10:00Z
+updated_at: 2026-12-27T18:49:47Z
 ---
 
 Milnor's volume formula is cited on about ten pages (`milnor1982`), and Lean on main proves it (`QOU.HyperbolicVolume.vol_idealTetrahedron`, `vol_idealTet`, `vol_idealTet_infty`, `vol_idealTet_le`, `vol_idealTet_eq_iff`, `vol_idealTet_eq_zero_of_det`). No page states it.
@@ -43,3 +43,5 @@ Advice, not conditions.
 3. In item 3, "circle or line": say that a line contains ∞.
 
 2026-12-27 15:10Z: the three suggestions are in (c2810739f7). The owner approved on a card at 15:05Z; PR 20827 is a draft until its checks pass.
+
+Merged in #20827 on 2026-12-27 (18:49 UTC).
