@@ -118,5 +118,74 @@ noncomputable def canonicalVolumePerturbationContext (t₀ z₀ Vol₀ : K)
 theorem nonempty_volumePerturbationContext : Nonempty (VolumePerturbationContext K) :=
   ⟨canonicalVolumePerturbationContext 0 0 1 (by ring)⟩
 
+/-! ## What the formula says about its two assumptions
+
+`markov_peel_factor` and `strand_amplitude_eq` cannot be derived from the other data, because
+nothing else in the context restricts `δΦ` and `strandAmplitude` (`reductions_independent`).
+
+Two natural geometric readings of `δΦ` do not supply them either:
+
+* If `δΦ 4` is a difference of volumes, it does not depend on `q`. Then the formula at two values
+  of `q` forces `Vol(4₁) = 0`, unless the two values agree up to inversion
+  (`volume_mul_eq_zero_of_independent_of_q`).
+* If `δΦ 4` is a value of the Markov trace, it lies in the subring that holds `q`, `q⁻¹` and the
+  values of the trace. Then the formula puts `Vol(4₁)` in the same subring (`volume_mem_of_mem`).
+  For rational `q` and rational trace values this says that `Vol(4₁)` is rational, and whether it
+  is rational is an open question ([`conj:single-volume-irrationality`]).
+-/
+
+/-- `[1]_q = 1`, when `q - q⁻¹` is invertible. -/
+theorem qIntSym_one {q : K} (hq : IsUnit (q - Ring.inverse q)) : qIntSym q 1 = 1 := by
+  have h : QOU.QInteger.qIntBalZ q 1 = (q - Ring.inverse q) * Ring.inverse (q - Ring.inverse q) := by
+    simp [QOU.QInteger.qIntBalZ, QOU.QInteger.ringZpow]
+  rw [qIntSym, h, Ring.mul_inverse_cancel _ hq]
+
+/-- The formula at the first level `k = 4`, with the denominator of `z²` cleared. -/
+theorem clear_denominator [ctx : VolumePerturbationContext K]
+    (hq : IsUnit (ctx.q - Ring.inverse ctx.q)) :
+    (ctx.t ^ 2 + 1) ^ 2 * ctx.δΦ 4 = ctx.t ^ 2 * ctx.Vol_41 := by
+  have h := volume_perturbation (K := K) 4 le_rfl
+  rw [show ((4 : ℕ) : ℤ) - 3 = 1 by norm_num, qIntSym_one hq, mul_one] at h
+  rw [h]
+  linear_combination (ctx.z * (ctx.t ^ 2 + 1) + ctx.t) * ctx.Vol_41 * ctx.z_def
+
+/-- **A perturbation that does not depend on `q` forces the volume to vanish.** If the formula holds
+with the same `δΦ 4` and the same volume at `t₁² = q₁` and `t₂² = q₂`, then
+`(q₁ - q₂) (1 - q₁ q₂) Vol(4₁) = 0`. -/
+theorem volume_mul_eq_zero_of_independent_of_q (c₁ c₂ : VolumePerturbationContext K)
+    (h₁ : IsUnit (c₁.q - Ring.inverse c₁.q)) (h₂ : IsUnit (c₂.q - Ring.inverse c₂.q))
+    (hV : c₁.Vol_41 = c₂.Vol_41) (hδ : c₁.δΦ 4 = c₂.δΦ 4) :
+    (c₁.q - c₂.q) * (1 - c₁.q * c₂.q) * c₁.Vol_41 = 0 := by
+  have e₁ := clear_denominator (ctx := c₁) h₁
+  have e₂ := clear_denominator (ctx := c₂) h₂
+  rw [← hV, ← hδ] at e₂
+  rw [← c₁.t_sq, ← c₂.t_sq]
+  linear_combination (c₁.t ^ 2 + 1) ^ 2 * e₂ - (c₂.t ^ 2 + 1) ^ 2 * e₁
+
+/-- **The volume lies in every subring that contains `q`, `q⁻¹` and `δΦ 4`**, since
+`Vol(4₁) = q⁻¹ (q + 1)² δΦ 4`. -/
+theorem volume_mem_of_mem [ctx : VolumePerturbationContext K]
+    (hq : IsUnit (ctx.q - Ring.inverse ctx.q)) (A : Subring K) {r : K} (hr : r * ctx.q = 1)
+    (hrA : r ∈ A) (hqA : ctx.q ∈ A) (hA : ctx.δΦ 4 ∈ A) : ctx.Vol_41 ∈ A := by
+  have h := clear_denominator hq
+  rw [ctx.t_sq] at h
+  have e : ctx.Vol_41 = r * ((ctx.q + 1) ^ 2 * ctx.δΦ 4) := by
+    linear_combination -r * h - ctx.Vol_41 * hr
+  rw [e]
+  exact mul_mem hrA (mul_mem (pow_mem (add_mem hqA (one_mem A)) 2) hA)
+
+/-- **Neither assumption follows from the other.** For all `z`, `V`, `q` with `z² V ≠ 0` there are
+sequences for which the first holds and the formula fails, and sequences for which the second holds
+and the formula fails. -/
+theorem reductions_independent {q : K} (z V : K) (hq : IsUnit (q - Ring.inverse q))
+    (h : z ^ 2 * V ≠ 0) :
+    (∃ δ s : ℕ → K, (∀ k, 4 ≤ k → δ k = z ^ 2 * s k) ∧ δ 4 ≠ z ^ 2 * V * qIntSym q 1) ∧
+      ∃ δ s : ℕ → K, (∀ k : ℕ, 4 ≤ k → s k = V * qIntSym q ((k : ℤ) - 3)) ∧
+        δ 4 ≠ z ^ 2 * V * qIntSym q 1 := by
+  have h1 : z ^ 2 * V * qIntSym q 1 ≠ 0 := by
+    rwa [qIntSym_one hq, mul_one]
+  exact ⟨⟨0, 0, fun _ _ => by simp, h1.symm⟩,
+    ⟨0, fun k => V * qIntSym q ((k : ℤ) - 3), fun _ _ => rfl, h1.symm⟩⟩
+
 end QOU.BraidKnot
 

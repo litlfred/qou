@@ -1,0 +1,32 @@
+{
+  "status": "diagnostic, nothing wired",
+  "exchange_over_direct": 0.33578291280138467,
+  "fillings_held_MeV": 17.845447068335226,
+  "production_MeV": 23.364581965397047,
+  "arms": {
+    "M1": {
+      "strength_isospin1_over_isospin0": 1.6527726648209948,
+      "bond_part_fillings_held_MeV": 6.163156085636703,
+      "bond_part_fillings_free_MeV": 8.52593178846177,
+      "coefficient_MeV": 20.208222771160294
+    },
+    "M2": {
+      "strength_isospin1_over_isospin0": 0.7732400976873745,
+      "bond_part_fillings_held_MeV": 6.1631560856367065,
+      "bond_part_fillings_free_MeV": 4.232652550172405,
+      "coefficient_MeV": 15.914943532870929
+    }
+  },
+  "predictions": {
+    "H1": false,
+    "H2": false,
+    "H3": false
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-24T07:26:11.446550+00:00",
+  "scriptFile": "medium.py",
+  "scriptHash": "515000fd37de",
+  "commitSha": "b9f2dc8d268944ea348b79cb2d2ae2ed108af12a"
+}

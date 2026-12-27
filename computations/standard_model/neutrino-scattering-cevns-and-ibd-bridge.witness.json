@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-26T15:16:41.096771+00:00",
-  "commitSha": "ca9d0c31f2b2776c5fc713840a0b763d067221b4",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:41:12.999657+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "stage_t2_symbolic_identities_exact_zero",
@@ -132,11 +132,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 13,
   "computation": "neutrino-scattering-cevns-and-ibd-bridge",
   "scriptFile": "neutrino_scattering_cevns_and_ibd_bridge_probe.py",
   "scriptHash": "f6fdbd404745",
-  "scriptCommitSha": "3ac6e34f74fe22f5f9c40cb5f95cfd89e9e03b36",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -148,8 +148,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -164,7 +167,7 @@
     "V_ud_Stage3A_ribbon_framed": "0.9741327459637067966291880347618704257497794854233461652477451057224573268043988402862",
     "dm_np_Pathway_A1_MeV": "1.293367883316851718414418818108837517487136605883281641150739731230604046979426567957",
     "g_A_cloudy_bag_borromean_m3": "1.2656207792",
-    "sin2_thetaW_0_analytic": "0.2386103755991690770640565578250069775121994748592368407945850420549754504045409507104",
+    "sin2_thetaW_0_analytic": "0.2386103756459121614092377573893092479931513082356221367655802972510502066356700590488",
     "fitted_parameters": 0,
     "selected": "none"
   },
@@ -284,8 +287,8 @@
       "tau_n_sigma_IBD_cross_arm_invariance": "[+/- 1.23e-114]"
     },
     "cevns_coherent_targets": {
-      "sin2_thetaW_0_QOU": "0.23861037559916907706",
-      "proton_weak_charge_1_minus_4s2W": "0.0455584976033",
+      "sin2_thetaW_0_QOU": "0.23861037564591216141",
+      "proton_weak_charge_1_minus_4s2W": "0.0455584974164",
       "proton_suppression_factor_vs_neutron": "21.949802",
       "CsI_avg_sigma_helm_skin_30MeV_1e39_cm2": "16.008476",
       "targets": {
@@ -294,8 +297,8 @@
           "N": 22,
           "A": 40,
           "experiment": "COHERENT CENNS-10 LAr (2020)",
-          "Q_W_tree_0_85dps": "21.17994704314017354861207216340050238087836218986505253721012302795823242912694845115",
-          "Q_W_short": "21.17994704",
+          "Q_W_tree_0_85dps": "21.17994704650567562146511853203026585550689419296479384712178140207561487776824425151",
+          "Q_W_short": "21.17994705",
           "Q_W_sq_over_N_sq": "0.92683917",
           "R_p_sharp_FCC_fm": "3.9536940",
           "R_n_sharp_FCC_fm": "4.0531401",
@@ -305,14 +308,14 @@
           "sigma_helm_noskin_30MeV_1e39_cm2": "1.4928627",
           "form_factor_suppression_ratio": "0.88546545",
           "neutron_skin_rate_shift_pct": "-0.463196",
-          "helm_arb_ball_rad_cm2": "[1.041078103270384678119989507602389287026959156304013726803595071476001842312180428268652445579118179304426112108494e-151 +/- 3.64e-266]"
+          "helm_arb_ball_rad_cm2": "[1.041075599554929258128712157729999452668065994036347692731456491559569186395974502630793732873924258262377864530747e-151 +/- 3.12e-266]"
         },
         "72Ge": {
           "Z": 32,
           "N": 40,
           "A": 72,
           "experiment": "COHERENT Ge-Mini (2024)",
-          "Q_W_tree_0_85dps": "38.54212807669364186419923940160089312156153278198231562170688538303685765178124169093",
+          "Q_W_tree_0_85dps": "38.54212808267675666038243294583158374312336745415963350599427804813442644936576755825",
           "Q_W_short": "38.54212808",
           "Q_W_sq_over_N_sq": "0.92843477",
           "R_p_sharp_FCC_fm": "4.8102273",
@@ -323,15 +326,15 @@
           "sigma_helm_noskin_30MeV_1e39_cm2": "4.7331928",
           "form_factor_suppression_ratio": "0.84610505",
           "neutron_skin_rate_shift_pct": "-0.659936",
-          "helm_arb_ball_rad_cm2": "[2.499088378718666382242790593964130398220251415832914711311754548322668053984133599839347813881557382818425803178253e-151 +/- 4.53e-266]"
+          "helm_arb_ball_rad_cm2": "[2.499080645652066573678822597426453614370851853283464392438944707171686282642943024971506926230742522145372238500618e-151 +/- 2.52e-266]"
         },
         "127I": {
           "Z": 53,
           "N": 74,
           "A": 127,
           "experiment": "COHERENT CsI[Na] (2017/2021)",
-          "Q_W_tree_0_85dps": "71.58539962702384433757999025890147923258628867015821024845202891565479548576268155060",
-          "Q_W_short": "71.58539963",
+          "Q_W_tree_0_85dps": "71.58539963693337821875840456653356057454807734595189299430302301722264380676205251835",
+          "Q_W_short": "71.58539964",
           "Q_W_sq_over_N_sq": "0.93580523",
           "R_p_sharp_FCC_fm": "5.7826409",
           "R_n_sharp_FCC_fm": "5.9692787",
@@ -348,8 +351,8 @@
           "N": 78,
           "A": 133,
           "experiment": "COHERENT CsI[Na] (2017/2021)",
-          "Q_W_tree_0_85dps": "75.49428263181719695409244272150153505268388446903210497480870925209459908899900915629",
-          "Q_W_short": "75.49428263",
+          "Q_W_tree_0_85dps": "75.49428264210067551003230662564803455849328781183687008842766539523104545984741299074",
+          "Q_W_short": "75.49428264",
           "Q_W_sq_over_N_sq": "0.93678283",
           "R_p_sharp_FCC_fm": "5.8677668",
           "R_n_sharp_FCC_fm": "6.0638183",
@@ -364,13 +367,13 @@
       }
     },
     "elastic_nu_e_scattering": {
-      "slope_nu_e_1e45_cm2_MeV": "9.728242280",
-      "slope_nubar_e_1e45_cm2_MeV": "4.114871770",
-      "slope_nu_mu_1e45_cm2_MeV": "1.504460024",
+      "slope_nu_e_1e45_cm2_MeV": "9.728242281",
+      "slope_nubar_e_1e45_cm2_MeV": "4.114871771",
+      "slope_nu_mu_1e45_cm2_MeV": "1.504460023",
       "slope_nubar_mu_1e45_cm2_MeV": "1.373611018",
-      "CHARM_II_ratio_R_mu_pred": "1.095259141",
+      "CHARM_II_ratio_R_mu_pred": "1.095259140",
       "CHARM_II_ratio_pull_sigma": "-0.559261",
-      "Borexino_7Be_862keV_sigma_nu_e_1e45_cm2": "6.066049461",
+      "Borexino_7Be_862keV_sigma_nu_e_1e45_cm2": "6.066049462",
       "Borexino_7Be_862keV_sigma_nu_mu_1e45_cm2": "1.224515075",
       "Borexino_7Be_nu_e_over_nu_mu_ratio": "4.9538381"
     },

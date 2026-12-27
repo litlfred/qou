@@ -50,15 +50,6 @@
         "tbl:b1-hyperbolic-rows-theorem-table2-data"
       ]
     },
-    "conj:bond-order-eq-jet-degree": {
-      "derived": [
-        "rem:bond-order-eq-jet-degree-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:bond-order-eq-jet-degree-context"
-      ]
-    },
     "conj:braid-boost-inertial-equivalence": {
       "derived": [
         "prop:mass-energy"
@@ -1058,15 +1049,6 @@
         "tbl:frobenius-s-classification-table2-data"
       ]
     },
-    "prop:gen3-meson-phi-hecke-seifert": {
-      "derived": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:gen3-meson-phi-hecke-seifert-identification"
-      ]
-    },
     "prop:h3-markov-wenzl-weights": {
       "derived": [
         "rem:h3-markov-wenzl-weights-context"
@@ -1193,15 +1175,6 @@
         "rem:main-commutative-diagram-interpretation"
       ]
     },
-    "prop:meson-kaon-pion-hecke-seifert": {
-      "derived": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:meson-kaon-pion-hecke-seifert-comparison"
-      ]
-    },
     "prop:mtower-verma-origin": {
       "derived": [
         "def:mass-tower-colour-fidelity"
@@ -1236,33 +1209,6 @@
       "declared": [],
       "effective": [
         "conj:archimedean-realisation-volume-compatibility"
-      ]
-    },
-    "prop:q-beta-c-k-leading-bias-correction-identity": {
-      "derived": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c-k-leading-bias-correction-identity-extraction-check"
-      ]
-    },
-    "prop:q-beta-c3-hopf-three-fold-markov": {
-      "derived": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-c3-hopf-three-fold-markov-context"
-      ]
-    },
-    "prop:q-beta-categorical-precision-ladder": {
-      "derived": [
-        "rem:q-beta-categorical-precision-ladder-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:q-beta-categorical-precision-ladder-context"
       ]
     },
     "prop:q-beta-over-e0-classical-vanishing": {
@@ -1899,17 +1845,6 @@
       "effective": [
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
         "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data"
-      ]
-    },
-    "rem:ck-extraction-from-algebraic-rules": {
-      "derived": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:ck-extraction-from-algebraic-rules-table1-data",
-        "tbl:ck-extraction-from-algebraic-rules-table2-data"
       ]
     },
     "rem:classical-shadow-of-the-aether": {

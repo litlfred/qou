@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T09:16:22.874385+00:00",
-  "commitSha": "16011542764f8a37f02c708b045327fa72146b78",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T17:08:34.776224+00:00",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "assertions": [
     {
       "name": "sympy_all_six_muon_fig8_ye_identities_zero_defect",
@@ -46,7 +46,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 291,
+  "durationMs": 27,
   "computation": "muon-figure-eight-ye-closure",
   "scriptFile": "muon_figure_eight_ye_closure_probe.py",
   "scriptHash": "1f33e52b2088",
@@ -58,12 +58,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -163,5 +164,7 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

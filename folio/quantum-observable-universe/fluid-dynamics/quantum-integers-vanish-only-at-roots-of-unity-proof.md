@@ -6,4 +6,4 @@ Everything follows from the telescoping identity $(q^2 - 1)\,(n)_q = q^{2n} - 1$
 
 *Item 3.* For $r > N$ the product contains the factor with $c = N$, which is $q^{2N} - q^{2N} = 0$ (`clearedColumnCapFactor_eq_zero_of_gt`).
 
-*Item 4.* From $q > 1$ we get $0 < q^{-1} < 1$, so its powers are positive and strictly decreasing. The sum is geometric, and multiplication by $1 - q^{-1}$ telescopes it. The bound holds because $q^{-S}q^{-M} > 0$ (`real_saddle_exponential_action_suppression_without_hard_zero`).
+*Item 4.* From $q > 1$ one gets $0 < q^{-1} < 1$, so its powers are positive and strictly decreasing. The sum is geometric, and multiplication by $1 - q^{-1}$ telescopes it. The bound holds because $q^{-S}q^{-M} > 0$ (`real_saddle_exponential_action_suppression_without_hard_zero`).

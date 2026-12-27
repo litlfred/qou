@@ -28,7 +28,7 @@
   "defines": [
     "braid-twist-flip"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidTwistFlip",
+  "leanRef": "qou:QOU.BraidTwistFlip",
   "text": "braid-twist-flip.md",
   "leanSource": "braid-twist-flip.lean",
   "provenance": "authored"

@@ -76,7 +76,7 @@ theorem catalan_G_eq_Cl_2_pi_div_two : catalan_G = Cl_2 (Real.pi / 2) := by
   simp only [tsum_zero, add_zero] at hsplit
   have hE : (∑' k : Nat, f (2*k)) = catalan_G := by
     rw [hEvenFun]
-    unfold catalan_G
+    unfold catalan_G QOU.Transcendental.Volumes.catalanConstant
     exact tsum_congr (fun k => by ring)
   rw [hE] at hsplit
   have hCl : Cl_2 (Real.pi/2) = ∑' k : Nat, f k := rfl

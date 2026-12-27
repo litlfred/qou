@@ -12,10 +12,10 @@
   ],
   "label": "rem:bring-joukowski-aw3-q-heun-accessory-remark",
   "kind": "remark",
-  "title": "Bring's $2 + 4 \\to 4$ Joukowski bar-folding and the Heun--Askey--Wilson $\\mathrm{AW}(3)$ accessory map",
+  "title": "The bar-folding of Bring's six branch points and the Heun--Askey--Wilson $\\mathrm{AW}(3)$ accessory map",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
-    "papers/quantum-observable-universe/blocks/lem-bring-map-euler-characteristic"
+    "papers/quantum-observable-universe/blocks/prop-colour-cubic-inversion-symmetry"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-spacetime-aw3-unimodular-td-pachner",
   "cites": [

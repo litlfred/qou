@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "johnson1980",
+  "type": "article-journal",
+  "title": "Spin structures and quadratic forms on surfaces",
+  "author": [
+    {
+      "family": "Johnson",
+      "given": "Dennis"
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "volume": "s2-22",
+  "issue": "2",
+  "page": "365-373",
+  "DOI": "10.1112/jlms/s2-22.2.365"
+}

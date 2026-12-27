@@ -64,6 +64,11 @@ export default chapter({
         "chen-signature-divided-powers-proof",
         "integral-shuffle-character-trivial",
         "integral-shuffle-character-trivial-proof",
+        "lie-series-and-shuffles",
+        "lie-series-and-shuffles-proof",
+        "exponential-of-lie-series",
+        "exponential-of-lie-series-proof",
+        "integral-shuffle-lie-denominators",
       ],
     }),
 

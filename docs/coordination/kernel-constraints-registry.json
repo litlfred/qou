@@ -79,7 +79,7 @@
     },
     {
       "id": "KC7",
-      "statement": "overall F bar-even under q -> 1/q",
+      "statement": "overall F bar-even under q -> 1/q. NOT compatible with a ladder in u = b hbar_q^2 whose coefficients are independent of q: such a kernel is constant, so it cannot also have the KC10 shadow c_2 = -1 (QOU.MassTheory.BarEvenLadderVariable.not_even_of_c2_shadow). KC7 and KC10 are compatible in the variable q u, i.e. with c_k(q) = c_k q^k.",
       "tier": "gate",
       "parity": "even",
       "q1_shadow": null,

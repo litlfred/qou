@@ -459,7 +459,8 @@ theorem capMat_sym_gyrator_decomp {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (q 
     capMat q⁻¹ = (QStep.stepBwd q⁻¹ / 2) • symExchMat + gyratorMat ((1 + q⁻¹) / 2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> field_simp [h2] <;> ring
+    simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
+      <;> first | ring1 | (linear_combination (norm := ring1) (-1) * (mul_inv_cancel₀ h2)) | (linear_combination (norm := ring1) (q⁻¹) * (mul_inv_cancel₀ h2))
 
 /-- Gyrator constitutive equations with Faraday–Lenz opposing sign:
 `v₀ = +γ i₁` and `v₁ = -γ i₀`. -/

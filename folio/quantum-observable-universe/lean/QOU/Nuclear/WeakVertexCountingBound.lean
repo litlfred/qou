@@ -23,8 +23,9 @@ factor is `C(N,j)/2^N`. This file proves that it never exceeds `3/8` once `N ≥
 ## Scope
 
 This is a statement about counting only (the `q → 1` limit of the trace on one weight block).
-It does not compute the weak-vertex words of the bean (`T(3,5)V³`, `e⁻V³`, the `W*` loop); their
-`q = 1` values are not on `main` and are not restated here. It adds no premise and uses no
+It does not compute the weak-vertex words of the bean. `e⁻V³` and the `W*` loop, as read by the
+ruling of 2026-12-26, are computed in `WeakVertexElectronTraces`, where both are `3/4` at `q = 1` and
+exceed `3/4` just above it. It adds no premise and uses no
 measured value.
 -/
 

@@ -1,4 +1,4 @@
-*The Higgs boson is the torus link $T(2,8)$ — the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
+*The torus link $T(2,8)$ carries the Higgs doublet, and the Higgs boson $h$ is its bar-even part $A_+$; $T(2,8)$ is the unique genus-$3$ link on the :refterm[Bring's surface]{#brings-surface} whose Seifert surface spans all three exceptional divisors simultaneously.*
 
 **The three exceptional divisors.**
 
@@ -11,11 +11,11 @@ The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link propositi
 | $T(2,2)$ | 0 | 0 (trivial Seifert) | Gluon |
 | $T(2,4)$ | 1 | 1 ($D_r$ or $D_g$ or $D_b$) | $W$ boson |
 | $T(2,6)$ | 2 | 2 ($D_r \cup D_g$ etc.) | $Z$ boson |
-| $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | **Higgs** |
+| $T(2,8)$ | 3 | **all 3** ($D_r \cup D_g \cup D_b$) | **Higgs doublet** (boson $h$ = its $A_+$ part) |
 
 The torus link $T(2,8)$ is the first and only link with a Seifert surface genus large enough to span all three exceptional divisors. Its genus ($3$) exactly matches the number of color tubes.
 
-**Scalar (spin $0$) character of $T(2,8)$.**
+**Scalar (spin $0$) character of the $T(2,8)$ doublet.**
 
 The two components of $T(2,8)$ each wind $4$ times around the torus longitude and $1$ time around the meridian. The fermion--boson correspondence ([fermion--boson weight conjecture](#conj:fermion-boson-weight)) identifies even-$n$ links as bosons, with components related by the fiber adjoint involution.
 
@@ -25,11 +25,11 @@ $$
   J =  J_1 + J_2 =  +4 + (-4) =  0.
 $$
 
-The torus link $T(2,8)$ is therefore a scalar (spin-$0$) boson. It is the only member of the $T(2,n)$ family where Reeb windings cancel exactly due to genus-$3$ symmetry.
+The doublet carried by $T(2,8)$ is therefore scalar (spin $0$), and so is its bar-even part $A_+$, the Higgs boson $h$. The link $T(2,8)$ is the only member of the $T(2,n)$ family where Reeb windings cancel exactly due to genus-$3$ symmetry.
 
 **The Higgs mechanism as linking with $T(2,8)$.**
 
-A particle (knot or link) acquires mass by crossing with $T(2,8)$. The crossing energy ([crossing energy](#def:crossing-energy)) of the interaction is proportional to the number of crossings between the particle and the Higgs link:
+A particle (knot or link) acquires mass by crossing with $T(2,8)$. The crossing energy ([crossing energy](#def:crossing-energy)) of the interaction is proportional to the number of crossings between the particle and the Higgs doublet link $T(2,8)$:
 
 $$
   m_{\mathrm{Higgs}}  \propto 
@@ -41,9 +41,9 @@ where $N_{\mathrm{cross}}(L)$ counts crossings between the particle braid and th
 
 Particles that cross all three exceptional divisors (heavy quarks, $W$, $Z$) interact strongly with $T(2,8)$ and acquire large masses. Particles confined to fewer divisors interact less. The :refterm[photon]{#photon} ($\mathbf{1}_{B_4}$, the 4-strand identity, knot-trivial under Markov closure; see [confined-particle](#def:confined-particle)) has zero crossings with $T(2, 8)$ and remains massless.
 
-**Mass of the Higgs.**
+**Mass of the doublet word, assigned to $h$.**
 
-The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#exceptional-divisor} volumes. The self-crossing energy of $T(2,8)$ determines its mass ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
+The torus link $T(2,8)$ has genus $3$. Its Seifert surface area is proportional to the product of the three :refterm[exceptional divisor]{#exceptional-divisor} volumes. The quantities below are evaluations of the whole doublet word $T(2,8)$, not of its bar-even part $A_+$. The boson mass $m_h$ is read off this doublet mass: that assignment is a stated premise, not a derived step, since no argument here shows that projecting to $A_+$ preserves the evaluation. With it, the self-crossing energy of $T(2,8)$ gives $m_H$ ($\sim 125$ GeV) via the Skein polynomial evaluated at $q = q_0$:
 
 $$
   m_H =  \frac{\mathrm{Vol}(\text{Seifert}(T(2,8)))}{\hbar_q^2}
@@ -52,7 +52,7 @@ $$
 
 Here $c_{\mathcal{B}}$ denotes the common Borromean reference term $\mathfrak{m}_{\mathcal{B}_3}(q_0)$ of the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula), recorded as a near-form resting on an acknowledged calibration input rather than a standalone scale factor. Because torus links carry zero hyperbolic complement volume, this $\sim 125$ GeV surface-area estimate remains heuristic, and the quantitative evaluation proceeds through the Plancherel trace hierarchy below.
 
-The Higgs mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#ident:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
+The doublet mass stems from the genus-$3$ Seifert surface volume, determined by the three :refterm[color tube]{#color-tube-fibers} volumes of the Bring's surface. In the 2-strand torus-link Plancherel trace hierarchy $P_m(h) = \sum_{j=0}^m \tfrac{1}{2}\binom{m+j}{2j}h^{2j}$ ($h = q - q^{-1}$, with $(q+q^{-1})\cdot 2P_m(h) = q^{2m+1}+q^{-(2m+1)}$ a proved identity), dressing the $W \to Z$ step by $([2]_q/2)^2 = 1 + h^2/4$ (the square of $[2]_q/2 = \cosh\ln q$, the normalised trace of the pivotal element on $V_1$; its use as a scale is the choice named in the [electroweak tree](#ident:electroweak-higgs-torus-link-triplet)) reconciles the $W$-anchored and $Z$-anchored categorical mass ratios:
 $$
   m_H^{(W)} \;=\; m_W\,\frac{P_4(h_0)}{P_2(h_0)}\,\frac{6}{5}\,\frac{[2]_{q_0}}{2}\,C_{\mathrm{loop}},
   \qquad
@@ -64,4 +64,4 @@ so the $W$-anchor and $Z$-anchor evaluations agree to within $21.9\;\mathrm{MeV}
 
 **Uniqueness of the Higgs.**
 
-On the genus-$4$ Bring's surface, the Seifert surface of $T(2,8)$ has genus $3$, filling $3$ of the $4$ available handles. Up to isotopy, there is exactly one way to embed a genus-$3$ surface into a genus-$4$ surface leaving one handle free. The next link $T(2,10)$ would require genus $4$ (all handles), saturating the surface and precluding the coexistence of Borromean and knot structures. Therefore, $T(2,8)$ is the unique Higgs candidate.
+On the genus-$4$ Bring's surface, the Seifert surface of $T(2,8)$ has genus $3$, filling $3$ of the $4$ available handles. Up to isotopy, there is exactly one way to embed a genus-$3$ surface into a genus-$4$ surface leaving one handle free. The next link $T(2,10)$ would require genus $4$ (all handles), saturating the surface and precluding the coexistence of Borromean and knot structures. Therefore, $T(2,8)$ is the unique carrier candidate for the Higgs doublet.

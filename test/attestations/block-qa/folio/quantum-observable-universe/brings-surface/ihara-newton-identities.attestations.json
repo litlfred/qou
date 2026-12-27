@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/ihara-newton-identities",
+    "path": "folio/quantum-observable-universe/brings-surface/ihara-newton-identities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e48999225777",
+          "ts": "68d977f8a80e",
+          "lean": "6f8cc2d26640",
+          "lean_statement": "cd93a2246599"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "65d8079d51f95c6a99221036cf4fed8328bc7a74",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_newton (MathlibExt/IharaBass/Newton.lean, sorry-free) and the bridge lemmas newton_coeff_relOp, newton_det_one_sub_X_smul, derivative_det: det, ring, index ranges, N_k and m >= 1 match; every proof step (Jacobi via Leibniz+Cramer, uP' formula, truncated geometric series, remainder identity, coefficient extraction) checked. No math errors; fixed wording nits (c_1, c_2 hold over any R; exp in R[[u]]; matrix of B made explicit)."
+      },
+      {
+        "field_hash": {
+          "md": "5340e1269792",
+          "ts": "142b59d43b8b",
+          "lean": "452415b44c09",
+          "lean_statement": "4c3633af4ec8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "99e7d439050b5de9c1e24b4e714fdb25cfaa4bd6",
+        "evidence": "The statement is unchanged and is ihara_newton, now for every m (m = 0 is trivial) and as a corollary of kernel_newton with the 0/1 weights of Follows and trace_hashimoto_pow. The proof page describes the proof of kernel_newton for K = B: Taylor shift, truncated inverse, coefficient of Y; it agrees step by step. The commentary now points to the exponential form and the Euler product, which are proved in ExpForm.lean and EulerProduct.lean."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e48999225777",
+          "ts": "68d977f8a80e",
+          "lean": "6f8cc2d26640",
+          "lean_statement": "cd93a2246599"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "65d8079d51f95c6a99221036cf4fed8328bc7a74",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.ihara_newton (MathlibExt/IharaBass/Newton.lean, sorry-free) and the bridge lemmas newton_coeff_relOp, newton_det_one_sub_X_smul, derivative_det: det, ring, index ranges, N_k and m >= 1 match; every proof step (Jacobi via Leibniz+Cramer, uP' formula, truncated geometric series, remainder identity, coefficient extraction) checked. No math errors; fixed wording nits (c_1, c_2 hold over any R; exp in R[[u]]; matrix of B made explicit)."
+      }
+    ]
+  }
+}

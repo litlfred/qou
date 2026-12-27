@@ -1,4 +1,4 @@
-*Let $K$ be a field with $2 \neq 0$ and $\mu \in K$. Let $\rho$ and $u$ have formal derivatives $\rho_x, \rho_{xx}, \rho_{xxx}, u_x, u_{xx}$ at a point with $\rho \ne 0$, let their time derivatives be given by*
+*Let $K$ be a commutative ring in which $2$ is a unit, and $\mu \in K$. Let $\rho$ and $u$ have formal derivatives $\rho_x, \rho_{xx}, \rho_{xxx}, u_x, u_{xx}$ at a point where $\rho$ is a unit, let their time derivatives be given by*
 $$
   \rho_t = -(\rho u)_x, \qquad u_t + u\,u_x = -2\mu^2\,\partial_x\!\left(\frac{(\sqrt\rho)_{xx}}{\sqrt\rho}\right),
 $$

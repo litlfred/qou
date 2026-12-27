@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import averaged_strong_readout_probe as base  # noqa: E402,F401  (sets paths and precision)
 from averaged_strong_readout_probe import mp, fmt, coulomb_energy_mev  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 
 def pearson(xs, ys):
@@ -38,7 +39,10 @@ def main():
     rows = []
     for z, n in keys:
         a = z + n
-        ec = mp.mpf(coulomb_energy_mev(z, a))
+        # Pinned to the ball Coulomb in production when this probe was preregistered (2026-12-19:
+        # shape="derived", cell="q0sq"); production moved to the FCC site sum afterwards.
+        # Owner card 2026-12-26: keep the preregistered result exact.
+        ec = mp.mpf(coulomb_energy_mev(z, a, shape="derived", cell="q0sq"))
         ame = mp.mpf(gs[(z, n)]["B_AME_MeV"])
         s_g = mp.mpf(gs[(z, n)]["S_gs_MeV"])
         s_ip = mp.mpf(rs[(z, n)]["S_best_MeV"])
@@ -71,7 +75,7 @@ def main():
     out = q0_stamped(out, "proton")
     out["q0AnchorReason"] = ("takes B and S values from ground-state-readout and ground-state-exact-maximum-rescore, "
                              "both computed at the proton pin, and evaluates coulomb_energy_mev at the proton q_0")
-    (HERE / "coulomb-shape.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(HERE / "coulomb-shape.witness.json", out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

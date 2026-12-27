@@ -39,16 +39,17 @@ isospin multiplicity (`(3)` vs `(2,1)`), not `T³` (`FlavourDoubletFourStrands`,
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 import QOU.Confinement.FlavourDoubletFourStrands
-import Mathlib.LinearAlgebra.Matrix.Trace
 
 namespace QOU.QuarkState.FlavourRoundTrip
 
-open Matrix QOU.QuarkState.FlavourDoubletFour
+set_option linter.unusedSimpArgs false
+
+open QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourDoubletFour.KernelKit
 
 variable {K : Type*} [CommRing K]
 
 /-- The round trip `tr(P · s · P' · t)`. -/
-def roundTrip (P s P' t : Matrix (Fin 3) (Fin 3) K) : K := Matrix.trace (P * s * P' * t)
+noncomputable def roundTrip (P s P' t : Module.End K (Fin 3 → K)) : K := trace (P * s * P' * t)
 
 section A
 
@@ -61,7 +62,7 @@ theorem roundTrip_A :
   unfold roundTrip Lu Ld s2
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 /-- Label A, returning through `σ₂⁻¹`: the same value. -/
@@ -70,7 +71,7 @@ theorem roundTrip_A_inv :
   unfold roundTrip Lu Ld s2 s2i
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 end A
@@ -87,7 +88,7 @@ theorem roundTrip_B :
   unfold roundTrip Ja Jb s3
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 /-- Label B, returning through `σ₃⁻¹`: the same value. -/
@@ -97,7 +98,7 @@ theorem roundTrip_B_inv :
   unfold roundTrip Ja Jb s3 s3i
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 /-- Label B through the strand-4 `γγ` vertex `V₁ = σ₂σ₃⁻¹` and back through
@@ -108,7 +109,7 @@ theorem roundTrip_B_gg :
   unfold roundTrip Ja Jb s2 s3i s3 s2i
   have e := Ring.mul_inverse_cancel q hq
   have en := Ring.mul_inverse_cancel _ hn
-  simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [trace_fin_three, ent_mul, ent_kop, ent_add, ent_sub, ent_smul, ent_neg, ent_one, ent_zero, Fin.sum_univ_three]
   grind
 
 end B
