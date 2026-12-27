@@ -93,6 +93,7 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "podles-surviving-axis-figure",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",

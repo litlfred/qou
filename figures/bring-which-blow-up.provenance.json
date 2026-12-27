@@ -1,0 +1,65 @@
+{
+  "$schema": "qou-figure-provenance/v1",
+  "@context": {
+    "prov": "http://www.w3.org/ns/prov#",
+    "schema": "https://schema.org/",
+    "qou": "https://litlfred.github.io/qou/vocab#",
+    "id": "@id",
+    "type": "@type",
+    "title": "schema:name",
+    "output": "prov:value",
+    "generator": "prov:wasAttributedTo",
+    "params": "qou:parameters",
+    "seed": "qou:seed",
+    "lean": "qou:leanDeclaration",
+    "uses": "prov:wasDerivedFrom",
+    "generatedAt": {
+      "@id": "prov:generatedAtTime",
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "generatedBy": "prov:wasGeneratedBy"
+  },
+  "id": "fig:bring-which-blow-up",
+  "type": "prov:Entity",
+  "title": "What replaces a point under four blow-ups",
+  "generator": {
+    "kind": "script",
+    "title": "Bring covers figure",
+    "path": "computations/figures/bring_covers/bring_covers.py",
+    "commit": "c680ae1eb8bfba43f55034926ec86080f48f7b5d",
+    "uncommittedChanges": [],
+    "files": {
+      "computations/figures/bring_covers/bring_covers.py": "3561670b210391740ee18731e6ddeb6443d864a0a0fe7b222af228355026cbfd",
+      "computations/figures/bring_covers/cover_to_sphere.py": "7e7cd9cfadde472214e521c436ae039fe7c6a2cdaaf1b38aca88c86cfb779522",
+      "computations/figures/qou_figure_style.py": "e600222f9e3cff2640375a46802e5723777a193e46c29c698a3c4a523eaedc31",
+      "computations/probes/bring_cover_sphere/divisor_checks.py": "7c185482fea3540e8210b490a54314549ed4a9961e5739252b57862174638f8b"
+    },
+    "engine": "python3 + matplotlib"
+  },
+  "view": null,
+  "params": {
+    "schematic": true
+  },
+  "seed": null,
+  "lean": [],
+  "uses": [
+    "rem:bring-and-exceptional-divisor"
+  ],
+  "empiricalInputs": false,
+  "output": {
+    "path": "figures/bring-which-blow-up.svg",
+    "pdf": "figures/bring-which-blow-up.pdf",
+    "mime": "image/svg+xml",
+    "sha256": "d20d0aff34b3b30f66a3009cd48ec0d856853467b0c1f5357c7196b599c87647"
+  },
+  "witness": {
+    "meetings drawn on the line": 3,
+    "bidegree of Bring's curve": [
+      3,
+      3
+    ]
+  },
+  "generatedAt": "2026-12-27T11:20:07Z",
+  "generatedBy": "computations/figures/bring_covers/bring_covers.py --provenance",
+  "generatedWith": "Generated with: Bring covers figure, schematic = on; computations/figures/bring_covers/bring_covers.py at c680ae1 (python3 + matplotlib); no random seed; output sha256 d20d0aff34b3; 2026-12-27."
+}
