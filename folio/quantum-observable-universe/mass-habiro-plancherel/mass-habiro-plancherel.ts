@@ -93,6 +93,8 @@ export default chapter({
         "frobenius-norm-collapse-magic-shell-resolvent-intro",
         "pn-averaging-uniqueness",
         "pn-averaging-uniqueness-proof",
+        "pn-weight-least-action",
+        "pn-weight-least-action-proof",
         "averaging-resonance-rule",
         "meson-color-tube-uniqueness",
         "bring-residue-resolvent",

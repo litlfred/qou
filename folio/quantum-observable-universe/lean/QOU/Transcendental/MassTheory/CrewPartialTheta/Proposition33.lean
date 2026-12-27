@@ -3,8 +3,8 @@ import QOU.Transcendental.MassTheory.CrewPartialTheta.Proposition33.ExpansionOfO
 /-!
 # Partial theta series of torus knots: Proposition 3.3
 
--- Ref: [crew-fantini-goswami-osburn-wheeler2023] S. Crew, A. Fantini, A. Goswami, R. Osburn,
--- C. Wheeler, *Resurgence and partial theta series*, arXiv:2304.07001v3, Proposition 3.3.
+-- Ref: [crew2023] S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence, Habiro
+-- elements and strange identities*, arXiv:2304.07001v3, Proposition 3.3.
 
 An integer `k` which `s` and `t` do not divide is `±(n't ± m's)` modulo `2st` for one pair
 `(n', m')` in `𝒟(s,t)`, so the sum has one term. The source counts the residues; here the pair is
@@ -22,8 +22,8 @@ namespace QOU.MassTheory.CrewPartialTheta
 
 variable {s t n m : ℕ}
 
-/-- **Proposition 3.3** of S. Crew, A. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence and
-partial theta series*: for coprime `s`, `t` and every integer `k`,
+/-- **Proposition 3.3** of S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence,
+Habiro elements and strange identities*: for coprime `s`, `t` and every integer `k`,
 `χ̃_{s,t}^{(n,m)}(k) = -√(st/8) Σ S_{n,m}^{n',m'} χ_{s,t}^{(n',m')}(k)`, with the sum over
 `(n', m')` in `𝒟(s,t)`. Here `𝒟(s,t)` is `𝒟₁(s,t)` for odd `s` and `𝒟₂(s,t)` for odd `t`; if both
 are odd, the formula holds for either choice, as in the source. It holds for all `n` and `m`.
