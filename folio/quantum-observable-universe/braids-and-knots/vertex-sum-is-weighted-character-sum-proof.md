@@ -1,4 +1,4 @@
-All expressions are linear in $x$, and the six words $1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0$ span $H_3(q)$. So it is enough to compare the two sides on these words. By symmetry only four of these are different.
+The six words $1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0$ [form a basis of $H_3(q)$](#prop:hecke-standard-basis), so their values determine a linear functional $\mathrm{tr}_z$. All expressions are linear in $x$, so it is enough to compare the two sides on these words. By symmetry only four of these are different.
 
 *Item 1.* The characters take the following values.
 
