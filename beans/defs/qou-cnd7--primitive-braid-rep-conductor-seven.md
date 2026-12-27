@@ -45,3 +45,5 @@ To correct:
 Advice, not a condition:
 3. "at both places" and "at the three places" should be "at every place": Z[s, u] can have more places than Z[L].
 4. The example, case ⟨e, e⟩ = 0: a reason for "skew-symmetric" is missing. If R keeps the form, then e is orthogonal to everything and the form is zero. If R changes its sign, then the plane fixed by R is isotropic, and the symmetric part, which has zero diagonal, vanishes because s ≠ 0.
+
+The corrections 1 to 4 of the second reading are made, ref cnd7-head 17b3403480. Signed. Card posted.
