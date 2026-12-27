@@ -2947,6 +2947,7 @@ import QOU.Core.PoincareHeight
 import QOU.Core.PoincareOrigin
 import QOU.Core.SlTwoEntries
 import QOU.Core.SlTwoForm
+import QOU.Core.SlTwoThreeFrames
 import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.PolylogCoefficientIdentities
 import QOU.Core.PolylogStep
@@ -7886,6 +7887,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.CurlTurnPotential
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivOfEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivPointFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivTurnFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedThreeFrames
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedTurnFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
