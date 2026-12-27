@@ -681,7 +681,7 @@ In units of the crossing cost ε on the face-centred lattice (`varying_q_pull.py
 | the cost is a new constant s | one free number | the pull of §5.26. Nuclei are stable only if s is large, above about 3500 at q = 1.1 |
 | the cost comes from the twisted Dirac operator | nothing | a derived s, but far too small by the estimate below |
 
-**Estimate for the third rule.** `dirac-square-varying-parameter` gives the square of the Dirac operator when q varies. It is an operator and not yet a cost. A cost appears when the strand fields are summed out. As a stand-in we took one strand field with the paper's shunt m² = q + 1/q - 2 on the face-centred lattice and continuous time (`induced_stiffness.py`). It gives **s of about 0.0005 for each field,** nearly the same for q from 1.1 to 1.5. The bound needs 3500, 500 and 44 at q = 1.1, 1.2 and 1.5. So the cost is too small by a factor of 10⁵ or more, and the pull would make nuclei collapse. The true operator has more terms and may change the number and even the sign, but it is unlikely to make up such a factor.
+**Estimate for the third rule.** `dirac-square-varying-parameter` gives the square of the Dirac operator when q varies. It is an operator and not yet a cost. A cost appears when the strand fields are summed out. As a stand-in we took one strand field with the paper's shunt m² = q + 1/q - 2 on the face-centred lattice and continuous time (`induced_stiffness.py`). It gives **s of about 0.0005 for each field,** nearly the same for q from 1.1 to 1.5. The bound needs 3500, 500 and 44 at q = 1.1, 1.2 and 1.5. So the cost is too small by a factor of about 10⁵ or more, and the pull would make nuclei collapse. The true operator has more terms and may change the number and even the sign, but it is unlikely to make up such a factor.
 
 ### 5.28 A small difference on top of a common pull
 
@@ -693,6 +693,39 @@ Every candidate for the main pull so far treats the deuteron and two neutrons al
 **So this route needs a coincidence, and nothing derived so far supplies it.** The two numbers are rough, because steps are not rare at M = 3m (§5.22).
 
 **Still missing:** a pull that differs between the deuteron and two neutrons by an amount comparable to the pull itself.
+
+### 5.29 Two whole nucleons looping around each other
+
+This is the first candidate in which the pull itself differs strongly between the deuteron and two neutrons.
+
+**1. The loop is one number on each pair (proved for each factor, checked numerically).** Let the three strands of one nucleon go once around the three strands of the other. That is 18 crossings, and it keeps both nucleons whole. On a pair of nucleons each factor gives a power of q, read from the contents of the Young diagrams:
+
+| Factor | Pair | Power of q |
+|---|---|---|
+| colour | two colourless nucleons | 6 |
+| spin or isospin | pair with total 1 | 10 |
+| spin or isospin | pair with total 0 | 6 |
+
+`nucleon_loop.py` applies the 18 crossings to six strands and finds the same powers.
+
+**2. The two pairs differ strongly.** With spin and isospin crossing in opposite directions (§5.17), the powers combine as follows:
+
+| | Deuteron (spin 1, isospin 0) | Two neutrons (spin 0, isospin 1) |
+|---|---|---|
+| Spin crosses with colour | 6 + 10 - 6 = **10** | 6 + 6 - 10 = **2** |
+| Isospin crosses with colour | 6 + 6 - 10 = **2** | 6 + 10 - 6 = **10** |
+
+If spin and isospin crossed the same way, both pairs would have 22.
+
+**3. Whether it gives a pull depends again on which loops count.**
+
+- **Only one direction:** the energy is linear in the power. It is a pull or a push according to the direction.
+- **Both directions with equal weight, adding:** the gain per loop is log cosh(n log q), with n the power. It is always a pull. With one crossing per tick and M = 6ε, the pull at q = 1.1 is M/26 for n = 10 and M/570 for n = 2. On one corner of the face-centred lattice the first binds when M·l is above 10.7 and the second when it is above 50. **Between these lengths exactly one of the two pairs is bound.** It is the deuteron if spin crosses with colour, and two neutrons if isospin does.
+- **Both directions, with equal numbers of loops each way:** exactly nothing. The loop is a number here, so a loop and its inverse cancel. This is stricter than in §5.25, where a little survived.
+
+**Not covered:** the time a pair of nucleons spends looping instead of doing something else. The estimate assumes that they loop all the time, so it is an upper value. The other two pairs, spin and isospin both 1 or both 0, have power 6.
+
+**So two open statements now decide this step,** and both have appeared before: whether spin or isospin crosses with colour, and which loops count. **Missing:** a rule for the loops. The paper's words contain crossings of both signs, and the q-ILP charges both the same.
 
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
