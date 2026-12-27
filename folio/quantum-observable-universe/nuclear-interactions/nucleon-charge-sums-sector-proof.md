@@ -1,4 +1,4 @@
-Since $t_a^2 = 1$, we have $e_a^2 = 9t_a^2 + 6t_a + 1 = 10 + 6t_a$. Summing over $a$ gives the first formula. Also $\sum_a e_a = 3T + 3$, so
+Since $t_a^2 = 1$, one has $e_a^2 = 9t_a^2 + 6t_a + 1 = 10 + 6t_a$. Summing over $a$ gives the first formula. Also $\sum_a e_a = 3T + 3$, so
 $$
   2\sum_{a<b} e_ae_b = \Bigl(\sum_a e_a\Bigr)^2 - \sum_a e_a^2 = (3T+3)^2 - 30 - 6T .
 $$
