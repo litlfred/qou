@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-topological-mass-proportional",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:topological-mass-proportional",
+  "kind": "proposition",
+  "title": "Exact splitting for every cycle forces proportional pieces",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-topological-mass-upper-bound"
+  ],
+  "tags": [
+    "mass",
+    "topological-decomposition"
+  ],
+  "leanRef": "qou:QOU.Torsion.MassEqualityRigidity.mass_equality_rigidity",
+  "text": "topological-mass-proportional.md",
+  "provenance": "authored"
+}
