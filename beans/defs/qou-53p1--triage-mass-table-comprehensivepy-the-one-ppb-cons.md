@@ -2,7 +2,7 @@
 # qou-53p1
 $schema: bean/1.0.0
 title: Triage mass_table_comprehensive.py — the one ppb consumer that timed out unchecked
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -407,3 +407,10 @@ Not unblocked by this route.
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+
+## 2026-12-27 — closed: all three findings are resolved on main (session https://claude.ai/code/session_0151ZZJypCTx3iNb4SoVX15S)
+- Finding 1 (dead `mt_ppb_data` upstream): removed; `computations/mass_table_comprehensive.py` now says the ppb upstream is deliberately not read, and `add_upstream_records` runs after the row loop (line ~1122).
+- Finding 3 (stale witness): `mass-table-comprehensive.witness.json` was regenerated, `computedAt` 2026-12-18T19:47Z.
+- Whether the A>=3 accuracy change under convention D is correct is the owner judgement already tracked in qou-04cj, not here.
+- Not re-checked: the 11.5x slowdown root cause section and the DeprecationWarning remark.
