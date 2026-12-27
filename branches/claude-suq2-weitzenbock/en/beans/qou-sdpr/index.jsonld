@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sdpr",
+  "dcterms:title": "Four small pages: one Lean theorem for the whole statement (SDP weak duality over ordered rings, torus-knot inflection count, crossed-module inertia, Temperley-Lieb strand)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T20:30:00Z",
+  "dcterms:modified": "2026-12-27T20:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sdpr--complete-lean-of-four-small-pages.md"
+  },
+  "dcterms:description": "Claimed by the thread \"Prove cited information and knot results in Lean\" (R5-N7).\n\n- `prop:sdp-weak-duality`: proved over the reals through the spectral theorem, and lean.ref names part 2 only. New: over every linearly ordered commutative ring, by completing squares without division; one theorem with all parts and optimality.\n- `prop:torus-knot-inflections`: \"exactly q for 0 <= t < 2 pi\" is not in Lean (\"there are no others\").\n- `crossed-module-inertia-central`, `tl-relations-from-self-dual-strand`: lean.ref names one part; one theorem with all parts.\n\n## Done when\n- [ ] Lean.\n- [ ] Pages; second reading; owner card."
+}
