@@ -17,3 +17,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1102.3530
 **Done when.** Both are on main with a claim record and an erratum.
 
 2026-12-27: `murakami_yokota_corrected` proved: false as printed for some imaginary u near 0; limit for u = 0, and for real u in modulus. Erratum row and claim record written; the audit says partial. Repository checks running on base bc5eac3444.
+
+2026-12-27: the per-theorem ratchet flagged five modules of the first version (algebraic statements with analytic proofs). The lower bound for a sum of partial products is now a lemma over any ordered commutative ring (`MathlibExt/PartialProducts.lean`), and the other four state the bounds for sines and cosines. Checks run again.

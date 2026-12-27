@@ -13,3 +13,5 @@ Lane R5-N1 of the stabilization milestone (issue #17388). Claim `arxiv-1202.6268
 **Plan.** Over any commutative Q-algebra. Define the formal Gaussian integration by <1> = 1 and integration by parts, prove that it exists and is unique, and define S_n by Definition 1.9 of the source. Instead of counting edges of Feynman diagrams, count degrees: the coefficient of hbar^(m/2) in the integrand has x-degree at most 3m and of the parity of m. Contracting with H^(-1) then costs at most 3n factors of det H for hbar^n, and tau is det H times a unit of Q[z, z prime, z double prime].
 
 **Done when.** The theorem is on main with a claim record, and the audit reports it as proved.
+
+2026-12-27: proved, `OneLoop.dimofte_garoufalidis_remark_1_10` (axioms propext, Classical.choice, Quot.sound), over any commutative ring that contains Q, with det B not 0 and tau invertible. The definitions give the source's values for the figure-eight knot in exact arithmetic: S_2 = 11 i/(72 sqrt 3), S_3 = -1/54. The audit reports the claim as proved. Patch in the project files under cited-results/dimofte-1-10; repository checks running.
