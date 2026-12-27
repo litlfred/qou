@@ -9,7 +9,7 @@ tags:
     - structural-gap-audit-2026-12-07
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-19T15:29:34Z
+updated_at: 2026-12-27T11:12:15Z
 ---
 
 Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.
@@ -44,3 +44,6 @@ Seven preregistered principles for the site spacing from the one density. Only t
 2026-12-26 16:10Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #18818 merged (4781437bbb); issue #18813 closed. N47 remains the choice that gives the spacing.
 
 2026-12-26 23:50Z (session https://claude.ai/code/session_01Qmmkt6k3yH2fpEdS6Y95m3): PR #20274 (issue #20265) ready: an energy of the total isospin gives helium-4 exactly twice the two-nucleon binding at isospin 0; two bonds sharing a strand cannot both be full. Missing: which pairs count, over/under rule, state of the nucleus, ordinary spin.
+
+## 2026-12-27 — item 4 (ordinary spin) answered in form (PR https://github.com/litlfred/qou/pull/20574)
+With spin and isospin channels, B(⁴He)/B(²H) = 3 + 3V₀₁/V₁₀ (Lean QOU/Nuclear/SpinIsospinPairRatio.lean, no sorry); isospin alone gives 2. The channel-split weights give V₀₁/V₁₀ = 0.736, so the ratio is 5.21 against AME 12.72. Pair counting would need V₀₁/V₁₀ = 3.24, the wrong order. Since every pair touches up to A = 4, item 1 cannot help there; the gap points to item 3 (a kinetic or state term). Scope (a). Audit docs/audits/2026-12-27-spin-isospin-pair-ratio.md (a derivation, not blind). Session https://claude.ai/code/session_0151ZZJxyNLrCSArV8tPUxWQ
