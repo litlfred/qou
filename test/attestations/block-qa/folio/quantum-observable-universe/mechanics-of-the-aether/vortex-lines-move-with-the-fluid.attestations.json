@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "e0ac1de63848ac29c6ffc44c2d33c579543f51de",
         "evidence": "Re-read after the second reader's condition: item 4 (ambient isotopy) argued by cutting off the velocity field, not formalised and said so in the notes; other items unchanged against Lean"
+      },
+      {
+        "field_hash": {
+          "md": "deed773f6b32",
+          "ts": "a2cbde7c8389",
+          "lean": "40048dace7b6",
+          "lean_statement": "6425a5529e55"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "5f98a9f945361db16a9f247f3259ba8728f51c26",
+        "evidence": "Items 1 to 4 read against vorticity_flow, vortexLine_flow, link_isotopy, particles_distinct with mass_flow, and vform_flow; the narrative of item 3 follows ambient_isotopy (nearest point of a cube) and bounded_flow"
       }
     ]
   }
