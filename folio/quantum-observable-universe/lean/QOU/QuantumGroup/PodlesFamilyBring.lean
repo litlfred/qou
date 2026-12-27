@@ -3,7 +3,6 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import Mathlib.Tactic
-import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.Ideal.Operations
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
 
@@ -83,25 +82,32 @@ theorem bracket_defect {R : Type*} [CommRing R] (q r s A : R) :
     (s + q ^ 2 * r * A - q ^ 4 * A ^ 2) - (s + r * A - A ^ 2) =
       (q - 1) * ((q + 1) * r * A - (q + 1) * (q ^ 2 + 1) * A ^ 2) := by ring
 
-/-- A derivation sends `I²` into `I`. -/
-theorem derivation_sq_mem {R T : Type*} [CommRing R] [CommRing T] [Algebra R T]
-    (D : Derivation R T T) (I : Ideal T) {x : T} (hx : x ∈ I ^ 2) : D x ∈ I := by
-  rw [pow_two] at hx
-  refine Submodule.mul_induction_on hx (fun a ha b hb => ?_) (fun a b ha hb => ?_)
-  · rw [D.leibniz]
-    exact I.add_mem (I.mul_mem_right _ ha) (I.mul_mem_right _ hb)
-  · rw [map_add]; exact I.add_mem ha hb
+/-- An additive map `D` with the Leibniz rule sends `I²` into `I`. -/
+theorem leibniz_sq_mem {T : Type*} [CommRing T] (D : T → T)
+    (hadd : ∀ a b, D (a + b) = D a + D b) (hmul : ∀ a b, D (a * b) = a * D b + b * D a)
+    (I : Ideal T) {x : T} (hx : x ∈ I ^ 2) : D x ∈ I := by
+  have h0 : D 0 = 0 := by simpa using hadd 0 0
+  let K : Ideal T :=
+    { carrier := {x | x ∈ I ∧ D x ∈ I}
+      zero_mem' := ⟨I.zero_mem, by rw [h0]; exact I.zero_mem⟩
+      add_mem' := fun ha hb => ⟨I.add_mem ha.1 hb.1, by rw [hadd]; exact I.add_mem ha.2 hb.2⟩
+      smul_mem' := fun t x hx => ⟨I.mul_mem_left t hx.1, by
+        rw [smul_eq_mul, hmul]
+        exact I.add_mem (I.mul_mem_left _ hx.2) (I.mul_mem_right _ hx.1)⟩ }
+  have hK : I * I ≤ K := Ideal.mul_le.2 fun a ha b hb => ⟨I.mul_mem_right _ ha, by
+    rw [hmul]; exact I.add_mem (I.mul_mem_right _ ha) (I.mul_mem_right _ hb)⟩
+  exact (hK (by rwa [pow_two] at hx)).2
 
-/-- Let `φ` carry a bracket on `S` to a bracket on `T` that is a derivation in the first slot. If
-`φ f` is constant to first order at the ideal `I`, then `φ {f, g} ∈ I`: the bracket downstairs
-vanishes at the image of every ramification point. -/
-theorem poisson_vanish_at_ramified {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
-    [Algebra R S] [Algebra R T] (φ : S →ₐ[R] T) (brS : S → S → S) (brT : T → Derivation R T T)
-    (hφ : ∀ f g, φ (brS f g) = brT (φ g) (φ f)) (I : Ideal T) {f : S} {c : R}
-    (hf : φ f - algebraMap R T c ∈ I ^ 2) (g : S) : φ (brS f g) ∈ I := by
-  have h := derivation_sq_mem (brT (φ g)) I hf
-  rw [map_sub, Derivation.map_algebraMap, sub_zero] at h
-  rwa [hφ]
+/-- Let `φ` carry a bracket on `S` to a bracket on `T` that is additive and Leibniz in the first
+slot. If `φ f = c + x` with `x ∈ I²` and `c` a constant (`{c, ·} = 0`), then `φ {f, g} ∈ I`: the
+bracket downstairs vanishes at the image of every ramification point. -/
+theorem poisson_vanish_at_ramified {S T : Type*} [CommRing S] [CommRing T] (φ : S →+* T)
+    (brS : S → S → S) (brT : T → T → T) (hadd : ∀ a b g, brT (a + b) g = brT a g + brT b g)
+    (hmul : ∀ a b g, brT (a * b) g = a * brT b g + b * brT a g)
+    (hφ : ∀ f g, φ (brS f g) = brT (φ f) (φ g)) (I : Ideal T) {f : S} {c x : T}
+    (hc : ∀ g, brT c g = 0) (hx : x ∈ I ^ 2) (hf : φ f = c + x) (g : S) : φ (brS f g) ∈ I := by
+  rw [hφ, hf, hadd, hc, zero_add]
+  exact leibniz_sq_mem (fun a => brT a (φ g)) (fun a b => hadd a b _) (fun a b => hmul a b _) I hx
 
 /-- Where the classical brackets `{B, A} = 2AB`, `{B', A} = −2AB'`, `{B, B'} = 2rA − 4A²` vanish on a
 sphere of non-zero radius (`r² + 4s ≠ 0`), the height `A` is `0`. -/
@@ -175,21 +181,30 @@ section Shears
 variable {R : Type*} [CommRing R]
 
 /-- The framed step `(x, y) ↦ (X (x + n y) + m y, y)` past the sides at a pentagon centre. -/
-def step (X n m : R) : Module.End R (R × R) where
+def step (X n m : R) : AddMonoid.End (R × R) where
   toFun v := (X * (v.1 + n * v.2) + m * v.2, v.2)
-  map_add' v w := by ext <;> simp <;> ring
-  map_smul' c v := by ext <;> simp <;> ring
+  map_zero' := by simp
+  map_add' v w := by ext <;> simp; ring
+
+theorem step_apply (X n m : R) (v : R × R) :
+    step X n m v = (X * (v.1 + n * v.2) + m * v.2, v.2) := rfl
+
+/-- The step commutes with scalars. -/
+theorem step_scalar (X n m r : R) (v : R × R) :
+    step X n m (r * v.1, r * v.2) = (r * (step X n m v).1, r * (step X n m v).2) := by
+  rw [step_apply, step_apply, Prod.mk.injEq]; exact ⟨by ring, rfl⟩
 
 theorem step_pow_five {X : R} (n m : R) (hX : 1 + X + X ^ 2 + X ^ 3 + X ^ 4 = 0) :
     step X n m ^ 5 = 1 := by
   have h5 : X ^ 5 = 1 := by linear_combination (X - 1) * hX
-  refine LinearMap.ext fun v => ?_
-  simp only [pow_succ, pow_zero, one_mul, Module.End.mul_apply, Module.End.one_apply, step,
-    LinearMap.coe_mk, AddHom.coe_mk]
-  ext
-  · simp only
-    linear_combination (v.1) * h5 + (X * n + m) * v.2 * hX
-  · rfl
+  refine AddMonoidHom.ext fun v => ?_
+  have e : (step X n m ^ 5) v =
+      step X n m (step X n m (step X n m (step X n m (step X n m v)))) := rfl
+  rw [e]
+  change _ = v
+  simp only [step_apply]
+  refine Prod.ext ?_ rfl
+  linear_combination (v.1) * h5 + (X * n + m) * v.2 * hX
 
 /-- Centres with five sides, all with shear `X`: trivial holonomy. -/
 theorem puncture_five {X : R} (hX : 1 + X + X ^ 2 + X ^ 3 + X ^ 4 = 0) :
@@ -200,8 +215,9 @@ trivial holonomy. -/
 theorem puncture_ten {X : R} (hX : 1 + X + X ^ 2 + X ^ 3 + X ^ 4 = 0) :
     (step X 0 1 * step 1 0 1) ^ 5 = 1 := by
   have : step X 0 1 * step (1 : R) 0 1 = step X 1 1 := by
-    refine LinearMap.ext fun v => ?_
-    simp [step]
+    refine AddMonoidHom.ext fun v => ?_
+    change step X 0 1 (step 1 0 1 v) = step X 1 1 v
+    exact Prod.ext (by simp only [step_apply]; ring) rfl
   rw [this]; exact step_pow_five 1 1 hX
 
 end Shears
