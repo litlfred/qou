@@ -7884,11 +7884,13 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldDisjoint
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.CurlTurnPotential
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.FrameAt
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivOfEntries
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivPointFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.LogDerivTurnFrame
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedThreeFrames
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedTurnFrame
+import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.MixedUnitary
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.PotentialArc
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiling.TurnFrameEntries
 import QOU.Transcendental.HyperbolicVolume.RegularTetrahedron
