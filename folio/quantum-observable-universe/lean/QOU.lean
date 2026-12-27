@@ -1217,6 +1217,7 @@ import MathlibExt.LineStabilizer
 import MathlibExt.ManyUnits
 import MathlibExt.StableBlochMap
 import MathlibExt.SuslinTheorem
+import MathlibExt.LinIndepScalarMember
 import MathlibExt.PrimitiveDecomposable
 import MathlibExt.TensorGL
 import MathlibExt.RationalKProduct
