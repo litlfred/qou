@@ -60,8 +60,8 @@
     ],
     "reproduce": "python3 -u computations/probe_topological_mass_formula.py"
   },
-  "description": "Symbolic + 50-dps numerical cross-check of the topological mass formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (def:volume-scale, Lean ArchimedeanMassFormula) and the algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0.",
-  "contentBlock": "def:volume-scale",
+  "description": "Symbolic + 50-dps numerical cross-check of the topological mass formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (def:vacuum-volume-scale, Lean ArchimedeanMassFormula) and the algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0.",
+  "contentBlock": "def:vacuum-volume-scale",
   "parameters": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
     "hbar_q_def": "1 - 1/q0",

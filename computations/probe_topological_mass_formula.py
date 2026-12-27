@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Probe — `def:volume-scale` (+ `-algebraic`) (I1).
+"""Probe — `def:vacuum-volume-scale` (+ `-algebraic`) (I1).
 
 Claims:
 
-  Archimedean (`mass-theory/volume-scale.md`,
+  Archimedean (`mass-theory/vacuum-volume-scale.md`,
   Lean `qou:QOU.Torsion.ArchimedeanMassFormula`):
 
       𝔪(K) = Vol(K) / ℏ_q²,        ℏ_q = 1 - 1/q,
@@ -98,13 +98,13 @@ def _main() -> int:
     w.set_description(
         "Symbolic + 50-dps numerical cross-check of the topological mass "
         "formula combine Vol + Vol*(1/hbar^2 - 1) = Vol/hbar^2 (def:"
-        "volume-scale, Lean ArchimedeanMassFormula) and the "
+        "vacuum-volume-scale, Lean ArchimedeanMassFormula) and the "
         "algebraic-side mass_alg = phi1/hbar_sq (prop:topological-mass-"
         "formula-algebraic, Lean AlgebraicMassFormula). hbar_q = 1-1/q0."
     )
     # One witness, two content blocks: primary is the archimedean prop;
     # the algebraic sibling is recorded in data + a dedicated assertion.
-    w.set_content_block("def:volume-scale")
+    w.set_content_block("def:vacuum-volume-scale")
     w.add_parameter("q0", Q_50_DIGIT_STR)
     w.add_parameter("hbar_q_def", "1 - 1/q0")
     w.add_parameter("compute_dps", mp.mp.dps)

@@ -33,5 +33,5 @@ norm-level decomposition of the mass, which is
 [the topological decomposition of mass](#conj:topological-mass).
 
 The trace is not the volume over $\hbar_q^{2}$: no braid class has its
-[volume scale](#def:volume-scale) as mass
-([the two differ](#prop:volume-scale-not-mass)).
+[vacuum volume scale](#def:vacuum-volume-scale) as mass
+([the two differ](#prop:vacuum-volume-scale-not-mass)).

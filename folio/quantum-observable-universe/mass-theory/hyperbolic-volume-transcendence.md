@@ -1,4 +1,4 @@
-The [volume scale](#def:volume-scale) of a hyperbolic knot or link $K$ is
+The [vacuum volume scale](#def:vacuum-volume-scale) of a hyperbolic knot or link $K$ is
 $\mathfrak{v}_q(K) = \mathrm{Vol}(K)/\hbar_q^2$. Here $q$ denotes the
 [aether deformation parameter](#def:aether-parameter). Three non-zero
 hyperbolic volumes occur in the Descartes universe:
@@ -10,7 +10,7 @@ hyperbolic volumes occur in the Descartes universe:
 | Borromean rings $\mathcal{B}_3$ | $\mathrm{Vol}(\mathcal{B}_3) \approx 7.32772$ | Nucleon |
 
 All torus knots (trefoil, cinquefoil, septafoil) possess zero hyperbolic
-volume, and their volume scale is $0$.
+volume, and their vacuum volume scale is $0$.
 
 The set $\{\mathrm{Vol}(4_1),\; \mathrm{Vol}(5_2),\;
 \mathrm{Vol}(\mathcal{B}_3)\}$ is algebraically independent over

@@ -11,7 +11,7 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
-    "def:volume-scale",
+    "def:vacuum-volume-scale",
     "prop:yekutieli-lifting",
     "conj:hyperbolic-volume-transcendence",
   ],

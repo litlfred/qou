@@ -19,7 +19,7 @@ reading but does not establish it.
 
 The nuclear word itself has no volume. Its
 :refterm[branch link]{#branch-link} may have one, but no result derives a binding
-energy from the [volume scale](#def:volume-scale) of that link.
+energy from the [vacuum volume scale](#def:vacuum-volume-scale) of that link.
 
 Neither identification is proved, which is why the statement is a
 conjecture.

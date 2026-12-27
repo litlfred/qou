@@ -23,7 +23,7 @@ of three local moves:
 
 **Topological mass: invariant under all three.**
 
-The mass of a closure is its framing-corrected Markov trace ([mass identity](#def:mass-identity)). A hyperbolic knot also has a [volume scale](#def:volume-scale), $\mathrm{Vol}(S^3 \setminus K)/\hbar_q^2$, which is [not its mass](#prop:volume-scale-not-mass). Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the framing-corrected Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
+The mass of a closure is its framing-corrected Markov trace ([mass identity](#def:mass-identity)). A hyperbolic knot also has a [vacuum volume scale](#def:vacuum-volume-scale), $\mathrm{Vol}(S^3 \setminus K)/\hbar_q^2$, which is [not its mass](#prop:vacuum-volume-scale-not-mass). Both the hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$ and the framing-corrected Markov trace of a braid closure are **topological invariants** of the knot or link type — neither depends on the chosen planar diagram. Since Reidemeister's theorem states that two diagrams represent the same knot or link if and only if they are related by a finite sequence of R-I, R-II, and R-III moves:
 
 $$
   m_{\mathrm{bare}}

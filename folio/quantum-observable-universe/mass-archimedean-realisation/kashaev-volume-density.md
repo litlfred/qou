@@ -1,6 +1,6 @@
 > **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md)).
 
-The [volume scale](#def:volume-scale) $\mathfrak{v}_q(K) = \mathrm{Vol}(K)/\hbar_q^2$ is a volume $\times$ density product.
+The [vacuum volume scale](#def:vacuum-volume-scale) $\mathfrak{v}_q(K) = \mathrm{Vol}(K)/\hbar_q^2$ is a volume $\times$ density product.
 
 **Aether density $\rho_q$**
 
@@ -24,7 +24,7 @@ The [Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conje
 
 The QOU framework reverses the classical priority: the discrete trace is fundamental, while the continuous volume is emergent. The colored Jones polynomials are finite algebraic evaluations of Markov traces. The hyperbolic volume describes the asymptotic scaling of these exact categorical evaluations. The macroscopic continuum shadow emerges from the accumulated algebraic drag of discrete crossing resolutions.
 
-**Consequences for the volume scale**
+**Consequences for the vacuum volume scale**
 
 If the volume conjecture holds for $K$, substituting it gives
 
@@ -38,4 +38,4 @@ $$
   \Bigr].
 $$
 
-Every constituent of the bracket is a Hecke trace evaluated at a root of unity, and the volume is their limit. The volume scale is not a mass: the mass of the knot is a single trace at generic $q$, and [the two differ](#prop:volume-scale-not-mass).
+Every constituent of the bracket is a Hecke trace evaluated at a root of unity, and the volume is their limit. The vacuum volume scale is not a mass: the mass of the knot is a single trace at generic $q$, and [the two differ](#prop:vacuum-volume-scale-not-mass).

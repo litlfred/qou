@@ -10,7 +10,7 @@ export default remark({
     "def:q-energy",
     "def:crossing-energy",
     "prop:categorical-mass-markov",
-    "def:volume-scale",
+    "def:vacuum-volume-scale",
     "conj:mass-endomorphism",
   ],
   authorNotes: [

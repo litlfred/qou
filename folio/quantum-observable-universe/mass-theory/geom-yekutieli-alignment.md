@@ -4,7 +4,7 @@ and
 the baryon period-ratio remark).**
 *The piecewise geometric invariant
 $\mathrm{Geom}(K)$,
-equal to the [volume scale](#def:volume-scale) on hyperbolic knots,
+equal to the [vacuum volume scale](#def:vacuum-volume-scale) on hyperbolic knots,
 is the evaluation of the Yekutieli :refterm[rigid dualizing complex]{#rigid-dualizing-complex}
 $\omega_A^\bullet$ on the algebraic stratification of the braid
 $\beta$ with closure $K = \widehat\beta$ (the $\tau$-image of this evaluation is the geometric reading on

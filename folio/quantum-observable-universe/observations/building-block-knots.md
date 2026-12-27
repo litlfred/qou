@@ -41,7 +41,7 @@ $$
   +  \sum_{\text{crossings}} \mathfrak{E}_{\times}(q) ,
 $$
 
-the [volume scale](#def:volume-scale) plus the crossing energies. It is an assignment, not the [mass identity](#def:mass-identity).
+the [vacuum volume scale](#def:vacuum-volume-scale) plus the crossing energies. It is an assignment, not the [mass identity](#def:mass-identity).
 
 - **Torus knots** ($\mathrm{Vol} = 0$): The energy comes from crossing energy; in the two-strand torus-knot model the trefoil carries crossing energy $3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$. This is not the electron mass: with $\mu_0 = E_0$ the electron's mass-tower action is $q(q-1)$, so $m_e = q(q-1)\,\mu_0$.
 - **Hyperbolic knots** ($\mathrm{Vol} > 0$): The energy combines volume and crossing terms. At the active proton-pinned aether deformation parameter $q_0$, the figure-eight period coupling of the Higgs mass mechanism gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a forward prediction :refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation), $+211.21\;\mathrm{ppb}$ high.

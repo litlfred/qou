@@ -60,7 +60,7 @@ $$
 $$
 *At this density, the compression energy exactly closes the gap between the Borromean and Hopf binding energies.*
 
-**Derivation within the model.** The three parts follow from formulas that the model takes as given rather than derives: the assignment of the [volume scale](#def:volume-scale) $V/\hbar_q^2$ as the energy of a Borromean baryon, the crossing-energy assignment $\tfrac{1}{3}(q + q^{-1})$ per Hopf pair, and the Fermi-gas form of the compression energy. 
+**Derivation within the model.** The three parts follow from formulas that the model takes as given rather than derives: the assignment of the [vacuum volume scale](#def:vacuum-volume-scale) $V/\hbar_q^2$ as the energy of a Borromean baryon, the crossing-energy assignment $\tfrac{1}{3}(q + q^{-1})$ per Hopf pair, and the Fermi-gas form of the compression energy. 
 
 Part (1): with energy $V/\hbar_q^2$ per baryon and $V_B = 7.32772$, two Borromean baryons give $M_B = 2V_B/\hbar_q^2 = 14.6554\,q^2/(q-1)^2$. Each of the three Hopf pairs has $\mathrm{Vol}(\mathcal{L}_H) = 0$ and contributes only its crossing energy $\tfrac{1}{3}(q + q^{-1})$, so $M_D = q + q^{-1}$. The inequality $M_D < M_B$ is equivalent to $(q^2+1)(q-1)^2 < 14.6554\,q^3$. The difference $g(q) = (q^2+1)(q-1)^2 - 14.6554\,q^3$ is negative at $q = 1$ and as $q \to 1^{+}$, positive for large $q$, and $g(q)/q^2 = (q + q^{-1})(q - 2 + q^{-1}) - 14.6554\,q$ has a single sign change on $(1, \infty)$, at $q_1 \approx 16.54$.
 

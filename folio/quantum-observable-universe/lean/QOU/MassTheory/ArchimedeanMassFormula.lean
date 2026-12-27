@@ -8,12 +8,12 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# A total mass equal to the volume scale, at a fixed parameter
+# A total mass equal to the vacuum volume scale, at a fixed parameter
 
 An abstract structure: a mass decomposition (`conj:topological-mass`) at one real `q > 1`, with two
-evaluation hypotheses that together make the total `Vol(K) / ℏ_q²`, the volume scale of `K`
-(`def:volume-scale`). The mass of a braid class does not satisfy this as an identity in `q`
-(`prop:volume-scale-not-mass`), so the hypotheses are not proved for any knot.
+evaluation hypotheses that together make the total `Vol(K) / ℏ_q²`, the vacuum volume scale of `K`
+(`def:vacuum-volume-scale`). The mass of a braid class does not satisfy this as an identity in `q`
+(`prop:vacuum-volume-scale-not-mass`), so the hypotheses are not proved for any knot.
 
 ## Logical structure
 
@@ -43,7 +43,7 @@ namespace QOU.Torsion
 
 /-! ## The Archimedean Mass Formula -/
 
-/-- **A mass decomposition whose total is the volume scale, by hypothesis.**
+/-- **A mass decomposition whose total is the vacuum volume scale, by hypothesis.**
 
     The two hypotheses give `m(K) = Vol(K) / ℏ_q²`, where `Vol(K)` is the hyperbolic volume of `S³ \ K` and
     `ℏ_q = 1 − 1/q` is the quantum Planck constant.
