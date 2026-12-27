@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-braid.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/binding-not-prolonged-periods",
+    "sha": "cb09da4322bac483d8c36ac1937219e25e1cfd7f",
+    "pr": "claude/binding-not-prolonged-periods",
+    "run": "52122322395"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-beta-decay-braid",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-beta-decay-braid",
+      "path": "simulators/beta_decay_braid.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
