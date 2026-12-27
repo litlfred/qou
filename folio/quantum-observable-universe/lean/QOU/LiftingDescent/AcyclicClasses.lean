@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.LiftingDescent.DeformationClasses
-import MathlibExt.FibredGerbe.TotalTrivialization
+import MathlibExt.FibredGerbe.LayerSummands
 
 /-!
 # No really twisted deformations when `H¹` and `H²` of the structure sheaf vanish
@@ -17,9 +17,9 @@ and to reduce to `𝒪` over the `𝒪`-acyclic open sets.
 * `yekutieli_corollary_7_5`: then the map from gauge classes of sheaf deformations to twisted gauge
   classes of twisted deformations is a bijection.
 
-Every `𝔞ⁿ⁺¹/𝔞ⁿ⁺²` is asked to be a finitely generated projective `R/𝔞`-module. This makes the layers
-direct summands of finite powers of `𝒪`, so that the cohomology of `𝒪` controls them. In the paper
-`R/𝔞` is a field and `𝔞` is finitely generated, so this holds
+Every layer is asked to be a direct summand of a finite power of `𝒪`, so that the cohomology of `𝒪`
+controls it. This holds if every `𝔞ⁿ⁺¹/𝔞ⁿ⁺²` is a finitely generated projective `R/𝔞`-module
+(`layersAreSummands_of_projective`). In the paper `R/𝔞` is a field and `𝔞` is finitely generated
 (`yekutieli_corollary_7_5_of_isMaximal`).
 
 Twisted deformations are given here by a cover, local deformations, gluing maps and a twist: the
@@ -120,29 +120,14 @@ theorem splitsTwo_layer (h : SplitTwo (layerPresheaf 𝔞 𝒪 n) V) :
 
 end Split
 
-/-- The quotients `𝔞ⁿ⁺¹/𝔞ⁿ⁺²` are finitely generated if `𝔞` is. -/
-theorem finite_grPiece (hfg : 𝔞.FG) (n : ℕ) : Module.Finite (R ⧸ 𝔞) (grPiece 𝔞 (n + 1)) :=
-  haveI : Module.Finite R (𝔞 ^ (n + 1) : Ideal R) :=
-    Module.Finite.iff_fg.2 (Submodule.FG.pow hfg (n + 1))
-  Module.Finite.of_restrictScalars_finite R _ _
-
-/-- The quotients `𝔞ⁿ⁺¹/𝔞ⁿ⁺²` are vector spaces over `R/𝔞` if `𝔞` is maximal. -/
-theorem projective_grPiece [𝔞.IsMaximal] (n : ℕ) :
-    Module.Projective (R ⧸ 𝔞) (grPiece 𝔞 (n + 1)) :=
-  haveI := @Module.Free.of_divisionRing (R ⧸ 𝔞) (grPiece 𝔞 (n + 1))
-    (Ideal.Quotient.field 𝔞).toDivisionRing _ _
-  Module.Projective.of_free
-
 section Cohomology
 
-variable [HasExt.{w} (AbSheaf X)] [∀ n, Module.Finite (R ⧸ 𝔞) (grPiece 𝔞 (n + 1))]
-  [∀ n, Module.Projective (R ⧸ 𝔞) (grPiece 𝔞 (n + 1))]
-  (h0 : ∀ (T : (Opens X)ᵒᵖ), ∀ r ∈ 𝔞, algebraMap R (𝒪.obj T) r = 0)
+variable [HasExt.{w} (AbSheaf X)] (hS : LayersAreSummands 𝔞 𝒪)
   (h𝒪 : Presheaf.IsSheaf (Opens.grothendieckTopology X) (addPresheaf 𝒪))
   (hE : Enough (acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩))
   (h1 : Vanishes ⟨addPresheaf 𝒪, h𝒪⟩ 1 ⊤) (h2 : Vanishes ⟨addPresheaf 𝒪, h𝒪⟩ 2 ⊤)
 
-include h0 hE h1 h2
+include hS hE h1 h2
 
 /-- **Acyclic covers are splitting covers** if `H¹(X, 𝒪) = H²(X, 𝒪) = 0`. -/
 theorem hasSplittingCovers_of_cohomology :
@@ -151,7 +136,7 @@ theorem hasSplittingCovers_of_cohomology :
   obtain ⟨K, V, hV, hVW, hB⟩ := hE ⊤ W hW
   choose ρ hρ using hVW
   refine ⟨K, V, ρ, hV, hρ, meetsIn_of_finiteMeetsIn hB, fun n => ?_⟩
-  obtain ⟨κ, _, i, r, hr⟩ := exists_summand h0 n
+  obtain ⟨κ, _, i, r, hr⟩ := hS n
   exact ⟨splitsOne_layer hB n (SplitOne.of_summand i r hr
       (splitOne_of_cohomology ⟨addPresheaf 𝒪, h𝒪⟩ hV h1)),
     splitsTwo_layer hB n (SplitTwo.of_summand i r hr
@@ -159,14 +144,14 @@ theorem hasSplittingCovers_of_cohomology :
 
 /-- **There are no really twisted deformations if `H¹(X, 𝒪) = H²(X, 𝒪) = 0`** (Yekutieli,
 Corollary 7.5, associative case), over a commutative ring `R` with an ideal `𝔞` such that every
-`𝔞ⁿ⁺¹/𝔞ⁿ⁺²` is finitely generated and projective over `R/𝔞`. The map from gauge classes of
+layer `(𝔞ⁿ⁺¹/𝔞ⁿ⁺²) ⊗ 𝒪` is a direct summand of a finite power of `𝒪`. The map from gauge classes of
 deformations of `𝒪` to twisted gauge classes of twisted deformations is a bijection, and twisted
 gauge equivalence, over all open covers, is an equivalence relation. -/
 theorem yekutieli_corollary_7_5 :
     Function.Bijective (toTwistedClasses 𝔞 𝒪 (acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩)) ∧
       Equivalence (TwistedData.Rel (𝔞 := 𝔞) (𝒪 := 𝒪)
         (ℬ := acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩)) :=
-  have hC := hasSplittingCovers_of_cohomology h0 h𝒪 hE h1 h2
+  have hC := hasSplittingCovers_of_cohomology hS h𝒪 hE h1 h2
   ⟨classes_bijective_of_splits (hasGluing_of_isSheaf h𝒪) hC,
     TwistedData.rel_equivalence_of_splits (hasGluing_of_isSheaf h𝒪) hC⟩
 
@@ -184,9 +169,7 @@ theorem yekutieli_corollary_7_5_of_isMaximal [HasExt.{w} (AbSheaf X)] [𝔞.IsMa
     (h1 : Vanishes ⟨addPresheaf 𝒪, h𝒪⟩ 1 ⊤) (h2 : Vanishes ⟨addPresheaf 𝒪, h𝒪⟩ 2 ⊤) :
     Function.Bijective (toTwistedClasses 𝔞 𝒪 (acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩)) ∧
       Equivalence (TwistedData.Rel (𝔞 := 𝔞) (𝒪 := 𝒪)
-        (ℬ := acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩)) := by
-  haveI : ∀ n, Module.Finite (R ⧸ 𝔞) (grPiece 𝔞 (n + 1)) := finite_grPiece hfg
-  haveI : ∀ n, Module.Projective (R ⧸ 𝔞) (grPiece 𝔞 (n + 1)) := projective_grPiece
-  exact yekutieli_corollary_7_5 h0 h𝒪 hE h1 h2
+        (ℬ := acyclicOpens.{w} ⟨addPresheaf 𝒪, h𝒪⟩)) :=
+  yekutieli_corollary_7_5 (layersAreSummands_of_isMaximal h0 hfg) h𝒪 hE h1 h2
 
 end QOU.LiftingDescent
