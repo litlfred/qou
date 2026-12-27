@@ -1305,6 +1305,7 @@ import MathlibExt.FiveTwoRogersExtend
 import MathlibExt.FlatOfRegularComplete
 import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
+import MathlibExt.AlexanderOneVariable
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FreeSubgroupFiniteIndex
