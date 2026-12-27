@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/descended-level-zero-commutative-model",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/descended-level-zero-commutative-model"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8817ea5ca8c",
+          "ts": "f9084463e361"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "612d0b3596c42a2f265af5996a00a66e7f94ccad",
+        "evidence": "Read against the Lean statement habiro_transients: the statement names the invertible elements and the definition of the transient trace as a difference of levels; the remark states the proposition as proved for the regularised traces and names which trace each uses."
+      }
+    ]
+  }
+}
