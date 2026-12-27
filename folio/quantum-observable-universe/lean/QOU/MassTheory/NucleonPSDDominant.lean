@@ -32,6 +32,7 @@ open QOU.BraidKnot.BlockLowerBound
 open QOU.BraidKnot.CellModuleRowColumn
 open QOU.BraidKnot.HookModuleThree
 open QOU.BraidKnot.MurphyGram (gram)
+open QOU.BraidKnot.CellFormPositive (gram_scalar_left)
 open QOU.Hecke.IwahoriHecke (σ σInv)
 open QOU.MassTheory.NucleusTraceOrthogonality
 
@@ -206,7 +207,7 @@ theorem proton_form_sub (q : R) [Invertible q] (half : R) :
   simp only [wordElt, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, cond_true,
     cond_false, mul_smul, one_smul]
   simp only [gen_zero_vec, inv_one_vec, mean_zero_vec, mean_one_vec, smul_comm']
-  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, gram_vec _ _ (one_add_sq_cancel q), scale]
+  simp only [gram_scalar_left, gram_vec _ _ (one_add_sq_cancel q), scale]
   ring
 
 theorem proton_form_one (q : R) [Invertible q] (half : R) :
@@ -221,7 +222,7 @@ theorem proton_form_one (q : R) [Invertible q] (half : R) :
   simp only [wordElt, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, cond_true,
     cond_false, mul_smul, one_smul]
   simp only [gen_zero_vec, inv_one_vec, mean_zero_vec, mean_one_vec, smul_comm']
-  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, gram_vec _ _ (one_add_sq_cancel q), scale]
+  simp only [gram_scalar_left, gram_vec _ _ (one_add_sq_cancel q), scale]
   ring
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
@@ -250,7 +251,7 @@ theorem neutron_form_sub (q : R) [Invertible q] (half : R) :
   simp only [wordElt, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, cond_true,
     cond_false, mul_smul, one_smul]
   simp only [gen_zero_vec, inv_one_vec, mean_zero_vec, smul_comm']
-  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, gram_vec _ _ (one_add_sq_cancel q), scale]
+  simp only [gram_scalar_left, gram_vec _ _ (one_add_sq_cancel q), scale]
   ring
 
 theorem neutron_form_one (q : R) [Invertible q] (half : R) :
@@ -265,7 +266,7 @@ theorem neutron_form_one (q : R) [Invertible q] (half : R) :
   simp only [wordElt, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, cond_true,
     cond_false, mul_smul, one_smul]
   simp only [gen_zero_vec, inv_one_vec, mean_zero_vec, smul_comm']
-  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, gram_vec _ _ (one_add_sq_cancel q), scale]
+  simp only [gram_scalar_left, gram_vec _ _ (one_add_sq_cancel q), scale]
   ring
 
 /-! ### The PSD-dominant block -/
@@ -327,7 +328,7 @@ theorem not_isPSDDominant_colPart {q half : R} [Invertible q] (hq : 1 < q)
   obtain ⟨k, v, hk, hlt⟩ := exists_vec_lt hq hh c
   have hcol : LowerBound q (nucleonElt q half c) (colPart 2) k 1 := by
     intro u
-    rw [hk u, map_smul, LinearMap.smul_apply, smul_eq_mul, one_mul]
+    rw [hk u, gram_scalar_left, one_mul]
   have h1 := h k 1 one_pos hcol hook v
   rw [one_mul] at h1
   exact absurd h1 (not_le.2 hlt)

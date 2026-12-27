@@ -13,7 +13,7 @@ Let `H = H_{n+1}(q)` be the Iwahori–Hecke algebra over a linearly ordered comm
 **Proof.** The form `⟨x, y⟩ = τ(x* y)`, with `τ` the symmetrising trace, is positive definite:
 `⟨x, x⟩ = Σ_w q^{ℓ(w)} x_w²` (`tauForm_self`). Let `I = H^{>λ}`, a two-sided ideal with `I* = I`.
 Write `d x_λ = e' + e` with `d > 0`, `e' ∈ I` and `e ⊥ I`
-(`MathlibExt.exists_smul_sub_orthogonal`). For `v = a x_λ` in `S^λ` with `κ = gram v v`, the
+(`LinearMap.exists_smul_sub_orthogonal`). For `v = a x_λ` in `S^λ` with `κ = gram v v`, the
 sandwich rule gives `e* a* a e ≡ d κ e` modulo `I`. Both sides are orthogonal to `I`, because the
 complement of `I` is stable under left multiplication, so they are equal. Taking `τ` gives
 `⟨a e, a e⟩ = d κ τ(e)`, and the case `a = 1` shows `τ(e) > 0`. Hence `κ ≥ 0`, and `κ = 0` forces
@@ -142,7 +142,7 @@ theorem exists_orthogonal_generator (hq : 0 < q) (p : Nat.Partition (n + 1)) :
         hstar K q n (a * e) * (a * e)
           = (d * kappa K q p (hstar K q n (a * xl K q p) * (a * xl K q p))) • e := by
   obtain ⟨l, hl⟩ := exists_list_span K q p
-  obtain ⟨d, hd, y, hy, ho⟩ := QOU.MathlibExt.exists_smul_sub_orthogonal (tauForm K q)
+  obtain ⟨d, hd, y, hy, ho⟩ := LinearMap.exists_smul_sub_orthogonal (tauForm K q)
     (tauForm_symm K q) (tauForm_pos K q hq) l (xl K q p)
   rw [hl] at hy ho
   set I := idealAbove K q (shape p) with hI
@@ -238,5 +238,11 @@ theorem gram_nonneg (hq : 0 < q) (p : Nat.Partition (n + 1)) (v : cellModule K q
   rcases eq_or_ne v 0 with rfl | hv
   · rw [map_zero]
   · exact (gram_pos K q hq p v hv).le
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The form is linear in the first argument. -/
+theorem gram_scalar_left (p : Nat.Partition (n + 1)) (c : K) (v w : cellModule K q p) :
+    gram K q p (c • v) w = c * gram K q p v w := by
+  rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
 
 end QOU.BraidKnot.CellFormPositive

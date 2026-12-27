@@ -18,7 +18,7 @@ projection; here the denominator `d` stays in the statement.
 The proof is the Gram–Schmidt step without division, by induction on the spanning list.
 -/
 
-namespace QOU.MathlibExt
+namespace LinearMap
 
 variable {R M : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M]
   [Module R M]
@@ -82,4 +82,4 @@ theorem exists_smul_sub_orthogonal (B : M →ₗ[R] M →ₗ[R] R) (symm : ∀ x
       rw [h0'] at h
       exact (mul_eq_zero.1 h.symm).resolve_left he.ne'
 
-end QOU.MathlibExt
+end LinearMap
