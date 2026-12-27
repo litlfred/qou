@@ -2263,6 +2263,7 @@ import QOU.BraidsAndKnots.WeakVertexElectronFactor
 import QOU.BraidsAndKnots.WedderburnTrace
 import QOU.BraidsAndKnots.WedderburnUnconditional
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
+import QOU.BraidsAndKnots.WindingForm
 import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
@@ -2832,6 +2833,7 @@ import QOU.Core.HabiroPrimeCyclotomicIdeal
 import QOU.Core.HahnExtonExponents
 import QOU.Core.HalfSpaceGroup
 import QOU.Core.HalfTwistPositions
+import QOU.Core.HarmonicFormsHaveWeightZero
 import QOU.Core.HasseDeltaNegNat
 import QOU.Core.HeatKernelDividedPower
 import QOU.Core.HeckeBlockBondCubicY2111
