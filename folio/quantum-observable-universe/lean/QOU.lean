@@ -8146,6 +8146,10 @@ import QOU.Transcendental.InformationTheory.QCollatz
 import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.InformationTheory.QCollatz.Definitions
 import QOU.Transcendental.InformationTheory.QCollatz.GeometricMeanContraction
+import QOU.Transcendental.InformationTheory.RankOneKummer.Degree
+import QOU.Transcendental.InformationTheory.RankOneKummer.DegreeUnique
+import QOU.Transcendental.InformationTheory.RankOneKummer.EntireLogarithm
+import QOU.Transcendental.InformationTheory.RankOneKummer.IntegerPeriod
 import QOU.Transcendental.InformationTheory.RankOneKummer.LevelSublocus
 import QOU.Transcendental.InformationTheory.ReebTuringCompleteness
 import QOU.Transcendental.InformationTheory.ReebTuringUndecidable
