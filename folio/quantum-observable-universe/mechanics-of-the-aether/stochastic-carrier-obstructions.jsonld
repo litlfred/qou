@@ -30,7 +30,7 @@
     "surface-braid-group",
     "exclusion-process"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.KMOThreeDRGauge.no_stochastic_gauge_of_opposite_diag",
+  "leanRef": "qou:HeckeTemperleyLieb.StochasticCarrier.stochastic_carrier_obstructions",
   "text": "stochastic-carrier-obstructions.md",
   "provenance": "authored"
 }
