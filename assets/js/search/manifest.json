@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "3d6d13c829dcbe86dc3313ac15a572f6a51e6846f6a034e910f0e6ee48eccef7",
+    "sha256": "ae86ce62173c597d11528da9da4803a82f2458f3ba77bf76a74e7b7558f78ee8",
     "entries": 13910,
-    "bytes": 80225555
+    "bytes": 80254993
   },
   "scopes": [
     {
@@ -19,7 +19,7 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10867,
-      "bytes": 58262157
+      "bytes": 58264116
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -40,10 +40,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 228,
-      "bytes": 17552211,
+      "bytes": 17579497,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 42514688
+        "bytes": 42571303
       }
     },
     {
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2710,
-      "bytes": 3622467,
+      "bytes": 3622660,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 11023952
+        "bytes": 11025202
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/c8d7b16daa22819cf1bf9046756f940e4972b6e1/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/a9061cad596d2b03137ae91a65edc606db25f645/search-index/"
 }
