@@ -39,6 +39,7 @@ theorem exists_cuspData {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → 
       obtain ⟨t0, t1, t2, -⟩ := transl_entries σ
       rw [h1, (smul_of_upper t2 hp).2, t0, map_one, one_mul]
   have hnorm : ∀ g : SL2C, ∃ (e : SL2C) (Y : ℝ), g ∈ C → e 1 0 = 0 ∧ (0 < Y → g * e * transl 1 * (g * e)⁻¹ ∈ Γ) ∧
+      (0 < Y → ∃ γ ∈ Γ, ∃ σ : ℂ, σ.im = Y ∧ SameFrame (γ * (g * e)) (g * e * transl σ)) ∧
       ∀ γ ∈ Γ, ∀ σ, SameFrame (γ * (g * e)) (g * e * transl σ) → (Y = 0 ∧ γ * (g * e) = g * e * transl σ) ∨
         (0 < Y ∧ ∃ m n : ℤ, σ.im = n * Y ∧ (σ.im = 0 → σ = m) ∧
           ((Even n ∧ γ * (g * e) = g * e * transl σ) ∨ (Odd n ∧ γ * (g * e) = -(g * e * transl σ)))) := fun g => by
@@ -58,11 +59,11 @@ theorem exists_cuspData {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → 
         obtain ⟨σ, hσ⟩ := hup g hg γ hγ _ hz q hq h1 h2 e
         have h3 : q 2 = 3 / 2 * T g := hheight hσ hz e
         linarith
-    rcases exists_cusp_normal h hfree g hspan with h1 | ⟨e, Y, h1, h2, h3, h4⟩
-    · refine ⟨1, 0, fun _ => ⟨rfl, fun h => (lt_irrefl _ h).elim, fun γ hγ σ hσ => Or.inl ⟨rfl, ?_⟩⟩⟩
+    rcases exists_cusp_normal h hfree g hspan with h1 | ⟨e, Y, h1, h2, h3, h3', h4⟩
+    · refine ⟨1, 0, fun _ => ⟨rfl, fun h => (lt_irrefl _ h).elim, fun h => (lt_irrefl _ h).elim, fun γ hγ σ hσ => Or.inl ⟨rfl, ?_⟩⟩⟩
       rw [mul_one] at hσ ⊢
       exact h1 γ hγ σ hσ
-    · exact ⟨e, Y, fun _ => ⟨h1, fun _ => h3, fun γ hγ σ hσ => Or.inr ⟨h2, h4 γ hγ σ hσ⟩⟩⟩
+    · exact ⟨e, Y, fun _ => ⟨h1, fun _ => h3, fun _ => h3', fun γ hγ σ hσ => Or.inr ⟨h2, h4 γ hγ σ hσ⟩⟩⟩
   choose e Y heY using hnorm
   have hn : ∀ g ∈ C, 0 < Complex.normSq (e g 0 0) := fun g hg => Complex.normSq_pos.2 fun h0 => by
     have := sl_det (e g)
@@ -141,6 +142,7 @@ theorem exists_cuspData {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → 
   exact ⟨{
     n := C.card, g := fun i => c i * e (c i), T := fun i => T (c i) / Complex.normSq (e (c i) 0 0),
     T_pos := fun i => div_pos (hT _ (hc i)) (hn _ (hc i)), Y := fun i => Y (c i), K := K, compact := hK, K_sub := hKU,
-    eq_of_meet := hmeet, sign := fun i => (heY _ (hc i)).2.2, unit := fun i => (heY _ (hc i)).2.1, cover := hcover, parabolic := hpara }⟩
+    eq_of_meet := hmeet, sign := fun i => (heY _ (hc i)).2.2.2, unit := fun i => (heY _ (hc i)).2.1,
+    step := fun i => (heY _ (hc i)).2.2.1, cover := hcover, parabolic := hpara }⟩
 
 end QOU.HyperbolicVolume.Neumann

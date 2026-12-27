@@ -28,7 +28,8 @@ theorem exists_cusp_normal {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 �
     (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSpace, γ • p = p → γ = 1) (g : SL2C) (hspan : ∀ a₁ a₂ : ℝ,
       (∀ σ : ℂ, (∃ γ ∈ Γ, SameFrame (γ * g) (g * transl σ)) → a₁ * σ.re + a₂ * σ.im = 0) → a₁ = 0 ∧ a₂ = 0) :
     (∀ γ ∈ Γ, ∀ σ : ℂ, SameFrame (γ * g) (g * transl σ) → γ * g = g * transl σ) ∨
-      ∃ (e : SL2C) (Y : ℝ), e 1 0 = 0 ∧ 0 < Y ∧ g * e * transl 1 * (g * e)⁻¹ ∈ Γ ∧ ∀ γ ∈ Γ, ∀ σ : ℂ, SameFrame (γ * (g * e)) (g * e * transl σ) →
+      ∃ (e : SL2C) (Y : ℝ), e 1 0 = 0 ∧ 0 < Y ∧ g * e * transl 1 * (g * e)⁻¹ ∈ Γ ∧
+        (∃ γ ∈ Γ, ∃ σ : ℂ, σ.im = Y ∧ SameFrame (γ * (g * e)) (g * e * transl σ)) ∧ ∀ γ ∈ Γ, ∀ σ : ℂ, SameFrame (γ * (g * e)) (g * e * transl σ) →
         ∃ m n : ℤ, σ.im = n * Y ∧ (σ.im = 0 → σ = m) ∧
           ((Even n ∧ γ * (g * e) = g * e * transl σ) ∨ (Odd n ∧ γ * (g * e) = -(g * e * transl σ))) := by
   obtain ⟨φ, hφ, hF, hact, hactΓ⟩ := exists_kleinian h hfree
@@ -166,9 +167,10 @@ theorem exists_cusp_normal {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 �
     · ring
     · ring
   have he' : ∀ σ, g * e * transl σ = g * transl (β₀ * σ) * e := fun σ => by rw [mul_assoc, he, ← mul_assoc]
-  refine ⟨e, (β₂ / β₀).im, e2, hY, ?_, fun γ hγ σ hσ => ?_⟩
+  refine ⟨e, (β₂ / β₀).im, e2, hY, ?_, ⟨_, hβ₂, β₂ / β₀, rfl, Or.inr ?_⟩, fun γ hγ σ hσ => ?_⟩
   · rw [he', mul_one, show g * transl β₀ * e * (g * e)⁻¹ = g * transl β₀ * g⁻¹ by group]
     exact hβ₀
+  · rw [he', mul_div_cancel₀ _ hβ0, neg_mul]; congr 1; group
   · have h1 : SameFrame (γ * g) (g * transl (β₀ * σ)) := by
       have := hσ.mul_right e⁻¹
       rwa [he', mul_inv_cancel_right, ← mul_assoc, mul_inv_cancel_right] at this
