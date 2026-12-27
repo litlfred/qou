@@ -2,13 +2,13 @@
 # qou-m8zb
 $schema: bean/1.0.0
 title: 'GAP: deprecated aliases + call-site migration for the 10 cellContent / 3 axialDistance copies (cdup follow-up)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:50:56Z
-updated_at: 2026-12-27T14:15:00Z
+updated_at: 2026-12-27T15:10:00Z
 parent: qou-5vkl
 ---
 
@@ -74,3 +74,6 @@ Claimed by thread "Drain stability beans, slice 3 of 5" (unparented qou-5vkl bea
 
 ## 2026-12-27 re-measure (thread "Drain stability beans, slice 3 of 5"; no change made)
 On origin/main 801f7d798f the canonical module is `HeckeTemperleyLieb/YoungDiagramCells.lean` (namespace `QOU.MathlibExt.YoungDiagramCells`); the bridges live in `QOU/Core/YoungDiagramCellsBridges.lean` (41 rfl/theorem lines: IdentityAArmLeg, JucysMurphy, TableauContent, Hoefsmit, QPartitionCombinatorics, WenzlSchurElement, WenzlWeight, SchurWeyl, Hecke, JonesMarkovWenzl, BraidsAndKnots) and `QOU/Core/HookLengthAndContentCompleteBridges.lean` (OcneanuRankFamily, TypeBCrystal, BraidKnot.axialDistance). The two content-block siblings this bean called unbridgeable now are bridged (`jucys-murphy-central-elements-qou.lean:86`, `y-lambda-recipe-from-partition.lean:124`). New copies of `content = j − i` with no bridge found by grep: `QOU/Core/BianeTransitionMeasure.lean:21`, `QOU/MassTheory/Backing/WedderburnWeightCanonical.lean:40`, `QOU/Nuclear/SymmetryContentIdentities.lean:31` (on ℤ×ℤ), `QOU/Probes/DopplerBranching.lean:29`, `mass-habiro-plancherel/y-lambda-closed-form-wenzl-bridge.lean:117`. No copy carries `@[deprecated]` yet. Both remaining halves (aliases, call-site migration) are refactors: they need the owner's OK and a real build. Claim released.
+
+## 2026-12-27 15:10Z owner card: "Deprecate names only"
+Owner chose to mark the old names @[deprecated] and leave call sites unchanged; verify with the library sweep on the fresh cache, then a Lean PR. Claimed by thread "Drain stability beans, slice 3 of 5".
