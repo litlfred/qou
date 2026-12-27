@@ -72,16 +72,20 @@ namespace QOU
 
 open QOU.BraidsAndKnots
 
+variable {R : Type*} [CommRing R] [StarRing R]
+
 /-- **The subgroup half is rank-free.** For any `n`, a unitary matrix of
 determinant one is special unitary. Stated at general `n` precisely to make
 visible that this half carries no rank content — the `Fin 2` in
 `su2_emergence_combined` is an instance, not a consequence. -/
 theorem mem_specialUnitary_of_unitary_of_det_one
     {n : Type*} [DecidableEq n] [Fintype n]
-    (g : Matrix n n ℂ) (h_dag : g * star g = 1) (h_det : g.det = 1) :
-    g ∈ Matrix.specialUnitaryGroup n ℂ := by
+    (g : Matrix n n R) (h_dag : g * star g = 1) (h_det : g.det = 1) :
+    g ∈ Matrix.specialUnitaryGroup n R := by
   rw [Matrix.mem_specialUnitaryGroup_iff]
   exact ⟨Matrix.mem_unitaryGroup_iff.mpr h_dag, h_det⟩
+
+variable {N : ℕ} (G : Set (Matrix (Fin N) (Fin N) R))
 
 /-- **`thm:su2-emergence` with the rank derived.**
 
@@ -96,11 +100,10 @@ conclusions follow:
 The conjunction is the statement `prf:su2-emergence` intended. Neither
 conjunct implies the other, which is why they are stated together. -/
 theorem su2_emergence_rank_forced
-    {N : ℕ} (hvol : exteriorSquareDim N = 1)
-    (G : Set (Matrix (Fin N) (Fin N) ℂ))
+    (hvol : exteriorSquareDim N = 1)
     (h_dag : ∀ g ∈ G, g * star g = 1)
     (h_det : ∀ g ∈ G, g.det = 1) :
-    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
   ⟨(exteriorSquareDim_eq_one_iff N).mp hvol,
    fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
@@ -154,23 +157,22 @@ theorem no_three_dimensional_fundamental_in_one_fibre
 (`RankNaturality N s 1`, with antisymmetric rank `1` for `Λ²V ≅ 𝟙`), then `N = 2`, and the subgroup half is unchanged. For a
 two-strand chiral quantum observable universe the rank needs no such hypothesis, see `su2_emergence_of_chiral`. -/
 theorem su2_emergence_of_rankNaturality
-    {N s : ℕ} [QOU.BraidsAndKnots.WeakDoublet.RankNaturality N s 1]
-    (G : Set (Matrix (Fin N) (Fin N) ℂ))
+    {s : ℕ} [QOU.BraidsAndKnots.WeakDoublet.RankNaturality N s 1]
     (h_dag : ∀ g ∈ G, g * star g = 1)
     (h_det : ∀ g ∈ G, g.det = 1) :
-    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) ℂ :=
+    N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
   ⟨QOU.BraidsAndKnots.WeakDoublet.RankNaturality.dim_eq_two (s := s) (n := N) inferInstance,
    fun g hg => mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
 /-- **`thm:su2-emergence`.** Let `Q` be a two-strand chiral quantum observable universe over a commutative ring `R` with an
 involution, and let the fibre of its fundamental object be free of rank `N`. Then `N = 2`, and a set of `N × N` matrices with
 `g g† = 1` and `det g = 1` lies in the special unitary group. The rank is the one of `thm:channel-ranks`. -/
-theorem su2_emergence_of_chiral {R : Type*} [CommRing R] [StarRing R] (Q : QuantumObservableUniverse R)
-    (hχ : Q.TwoStrandChiral) {N : ℕ}
-    (b : letI := Q.catInst; Module.Basis (Fin N) R (Q.fibreFunctor.obj Q.fundamentalObj)) (G : Set (Matrix (Fin N) (Fin N) R))
+theorem su2_emergence_of_chiral (Q : QuantumObservableUniverse R)
+    (hχ : Q.TwoStrandChiral)
+    (b : letI := Q.catInst; Module.Basis (Fin N) R (Q.fibreFunctor.obj Q.fundamentalObj))
     (h_dag : ∀ g ∈ G, g * star g = 1) (h_det : ∀ g ∈ G, g.det = 1) :
     N = 2 ∧ ∀ g ∈ G, g ∈ Matrix.specialUnitaryGroup (Fin N) R :=
   ⟨Q.fibreRank_eq_two_of_chiral hχ b, fun g hg =>
-    Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 (h_dag g hg), h_det g hg⟩⟩
+    mem_specialUnitary_of_unitary_of_det_one g (h_dag g hg) (h_det g hg)⟩
 
 end QOU

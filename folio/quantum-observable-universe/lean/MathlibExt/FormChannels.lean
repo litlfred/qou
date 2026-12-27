@@ -1,7 +1,7 @@
 import MathlibExt.FibreTorsionFree
 import MathlibExt.QuantumSL2.HalfTwist
 import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
 /-!
 # The kernel of a form and the image of a coform
@@ -67,24 +67,30 @@ section Form
 
 variable {M : Type v} [AddCommGroup M] [Module R M] {n : ℕ}
 
-/-- The basis that is dual to `b` for a form with invertible matrix. -/
+/-- The basis that is dual to `b` for a form that has an inverse `c` in coordinates. -/
 theorem exists_dual_basis (b : Basis (Fin n) R M) (e : M ⊗[R] M →ₗ[R] R) (c : Fin n → Fin n → R)
     (h : ∀ i m, ∑ l, c m l * e (b l ⊗ₜ b i) = if m = i then 1 else 0) :
     ∃ b' : Basis (Fin n) R M, ∀ i j, e (b i ⊗ₜ b' j) = if i = j then 1 else 0 := by
-  let E : Matrix (Fin n) (Fin n) R := Matrix.of fun i j => e (b i ⊗ₜ b j)
-  let D : Matrix (Fin n) (Fin n) R := Matrix.of c
-  have h1 : D * E = 1 := by
-    ext m i
-    rw [Matrix.mul_apply, Matrix.one_apply]
-    exact h i m
-  have h2 : E * D = 1 := Matrix.mul_eq_one_comm.1 h1
-  have hD : IsUnit D.det := (Matrix.isUnit_iff_isUnit_det _).1 ⟨⟨D, E, h1, h2⟩, rfl⟩
-  refine ⟨b.map (Matrix.toLinearEquiv b D hD), fun i j => ?_⟩
-  have h3 : Matrix.toLinearEquiv b D hD (b j) = ∑ k, D k j • b k := by
-    change Matrix.toLin b b D (b j) = _
-    rw [Matrix.toLin_self]
-  rw [Basis.map_apply, h3, tmul_sum, map_sum, ← Matrix.one_apply, ← h2, Matrix.mul_apply]
-  exact Finset.sum_congr rfl fun k _ => by rw [tmul_smul, map_smul, smul_eq_mul, mul_comm]; rfl
+  let S : M →ₗ[R] M := b.constr R fun j => ∑ k, e (b k ⊗ₜ b j) • b k
+  let T : M →ₗ[R] M := b.constr R fun j => ∑ k, c k j • b k
+  have hS : ∀ j, S (b j) = ∑ k, e (b k ⊗ₜ b j) • b k := fun j => b.constr_basis R _ j
+  have hT : ∀ j, T (b j) = ∑ k, c k j • b k := fun j => b.constr_basis R _ j
+  have h1 : ∀ x, T (S x) = x := fun x => by
+    refine LinearMap.congr_fun (f := T ∘ₗ S) (g := LinearMap.id) (b.ext fun j => ?_) x
+    simp only [LinearMap.comp_apply, hS, hT, map_sum, map_smul, Finset.smul_sum, smul_smul, LinearMap.id_apply]
+    rw [Finset.sum_comm]
+    simp only [← Finset.sum_smul, mul_comm (e _), h, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  haveI : Module.Finite R M := .of_basis b
+  have hs : Function.Surjective T := fun x => ⟨S x, h1 x⟩
+  have hi : Function.Injective T := OrzechProperty.injective_of_surjective_endomorphism _ hs
+  refine ⟨b.map (LinearEquiv.ofBijective T ⟨hi, hs⟩), fun i j => ?_⟩
+  have h2 : b.repr (S (T (b j))) i = b.repr (b j) i := by rw [hi (h1 (T (b j)))]
+  rw [Basis.map_apply, LinearEquiv.ofBijective_apply]
+  simp only [hT, map_sum, map_smul, hS, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, Basis.repr_self,
+    Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h2
+  simp only [hT, tmul_sum, map_sum, tmul_smul, map_smul, smul_eq_mul]
+  rw [h2]
+  exact if_congr eq_comm rfl rfl
 
 /-- **The kernel of a nondegenerate form on a free module of rank `n ≥ 1` is free of rank `n² - 1`.** -/
 theorem exists_ker_basis [NeZero n] (b : Basis (Fin n) R M) (e : M ⊗[R] M →ₗ[R] R) (c : Fin n → Fin n → R)
@@ -189,7 +195,7 @@ theorem inf_eq_bot (hd : ∀ r : R, r * e w = 0 → r = 0) : LinearMap.ker e ⊓
 
 /-- **An eigenspace has a basis of eigenvectors**, if the module has a basis of eigenvectors for two eigenvalues whose difference is
 not a zero divisor. -/
-theorem exists_eigen_basis {ι κ : Type*} [Finite ι] [Finite κ] (c : Basis (ι ⊕ κ) R N) (T : N →ₗ[R] N) {x y : R}
+theorem exists_eigen_basis {ι κ : Type*} [Finite ι] [Finite κ] [DecidableEq ι] [DecidableEq κ] (c : Basis (ι ⊕ κ) R N) (T : N →ₗ[R] N) {x y : R}
     (hx : ∀ i, T (c (.inl i)) = x • c (.inl i)) (hy : ∀ j, T (c (.inr j)) = y • c (.inr j)) (hd : y - x ∈ nonZeroDivisors R) :
     Nonempty (Basis ι R (LinearMap.ker (T - x • LinearMap.id))) := by
   cases nonempty_fintype ι
@@ -200,7 +206,6 @@ theorem exists_eigen_basis {ι κ : Type*} [Finite ι] [Finite κ] (c : Basis (�
     exact c.linearIndependent.comp Sum.inl Sum.inl_injective
   · rintro ⟨z, hz⟩ -
     have h1 : ∀ j, c.repr z (.inr j) = 0 := fun j => by
-      classical
       have h2 : ∑ i, c.repr z (.inr i) • ((y - x) • c (.inr i)) = 0 := by
         have h3 := LinearMap.mem_ker.1 hz
         rw [← c.sum_repr z, map_sum, Fintype.sum_sum_type] at h3
