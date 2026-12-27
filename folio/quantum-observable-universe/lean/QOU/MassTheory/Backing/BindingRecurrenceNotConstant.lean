@@ -67,7 +67,6 @@ theorem exists_big {α : K} (hα : 0 < α) (S : K) : ∃ C : K, S < C * α := by
 theorem no_const_rel_of_decay {x : ℕ → K} (hx : ∀ n, 0 < x n) {N₀ : ℕ}
     (hanti : ∀ n ≥ N₀, x (n + 1) ≤ x n)
     (hfast : ∀ C : K, ∃ N, ∀ n ≥ N, C * x (n + 2) ≤ x n) : ¬ HasConstRel x := by
-  classical
   rintro ⟨d, a, hne, N, hrel⟩
   obtain ⟨hid, hi0⟩ := Nat.find_spec hne
   have hmin : ∀ j, j < Nat.find hne → j ≤ d → a j = 0 := fun j hj hjd => by
@@ -106,7 +105,6 @@ theorem no_const_rel_of_decay {x : ℕ → K} (hx : ∀ n, 0 < x n) {N₀ : ℕ}
 theorem no_const_rel_of_growth {x : ℕ → K} (hx : ∀ n, 0 < x n) {N₀ : ℕ}
     (hmon : ∀ n ≥ N₀, x n ≤ x (n + 1))
     (hfast : ∀ C : K, ∃ N, ∀ n ≥ N, C * x n ≤ x (n + 2)) : ¬ HasConstRel x := by
-  classical
   rintro ⟨d, a, ⟨j₀, hj₀, hj₀'⟩, N, hrel⟩
   set i := Nat.findGreatest (fun j => a j ≠ 0) d
   have hi0 : a i ≠ 0 := Nat.findGreatest_spec (P := fun j => a j ≠ 0) hj₀ hj₀'
