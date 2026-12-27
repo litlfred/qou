@@ -38,14 +38,16 @@ M_NUCLEON_MEV = mp.mpf(M_P_MEV_STR)  # unit for hbar^2/m only (CODATA m_p)
 INPUT_SHA = None  # commit whose inputs this run reads; None = the live tree
 
 
-def pin_inputs(sha):
-    """Read the mass table and coulomb_energy as at commit `sha` (owner ruling 2026-12-27:
-    a preregistered probe re-runs on the inputs of its registered run)."""
+def pin_inputs(sha, coulomb=True):
+    """Read the mass table, AME2020 and (unless coulomb=False) coulomb_energy as at commit
+    `sha` (owner ruling 2026-12-27: a preregistered probe re-runs on the inputs of its
+    registered run)."""
     global INPUT_SHA, ce
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import pinned_inputs  # noqa: E402
     INPUT_SHA = sha
-    ce = pinned_inputs.module_at(sha, "computations/coulomb_energy.py", "coulomb_energy_pinned")
+    if coulomb:
+        ce = pinned_inputs.module_at(sha, "computations/coulomb_energy.py", "coulomb_energy_pinned")
 
 
 def load_rows():
@@ -221,7 +223,9 @@ REGISTERED_INPUTS = "98fa665d33b20aa27e843eb419a2c736be4793ba"  # commit of the 
 
 
 def main():
-    pin_inputs(REGISTERED_INPUTS)
+    # coulomb_energy stays live: this probe already asks it for the registered radius
+    # (cell="one", the old c = 1), which the module at the registration commit cannot take.
+    pin_inputs(REGISTERED_INPUTS, coulomb=False)
     rows = load_rows()
     heavy = [r for r in rows if r["A"] >= 16]
     res = [r["Bp"] - r["Ba"] for r in heavy]
