@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T06:20:00Z
+updated_at: 2026-12-27T07:00:00Z
 parent: b9cj
 ---
 
@@ -40,8 +40,9 @@ This epic is the one place that lists every connection, its status, the routes t
 | ε = 5 twist: arctan, tanh and Bring's rulings as one family | impossible for an indeterminate q (Lean); a real q gives √5 only if it is chosen (q = φ), which is excluded; 5 is a square over ℝ; ε = 5 comes from the A₄ discriminant | mixed | none (qou-geoi) |
 | Figure-eight knot and Bring's unit tangent bundle: UT(Bring) minus 20 closed geodesics is the S₅-cover of the figure-eight complement | Dehornoy 2024 cited; representation in (−1, φ) in Lean; homology checked exactly; image Δ(2,4,5) by Poincaré's theorem (cited), angles computed | yes | Lean for the image (`/mnt/project-files/bring-primes-2026-12-27/results.md`) |
 | Proton's 12 tetrahedra under Bring's 24 pentagons | Computed and by hand; one unexplained choice | yes | qou-geoj |
-| ℙ¹ or the Podleś sphere as directions in space | Reading only; not in the paper | open | qou-geok |
-| Exceptional divisor and Reeb flow | The divisor is not constructed; the pages disagree on wording | open | qou-geol, qou-geom, qou-y2ko |
+| ℙ¹ or the Podleś sphere as directions in space | At q = 1, S_p is the sphere of directions and equals SU(2)/U(1) (Lean, on a branch). That Bring's degree-3 map lands on it is a reading | one sharp direction, the Reeb axis | qou-geok |
+| Figure-eight braid as a return of the geodesic flow on Bring's unit tangent bundle | the first return of a piece of the section to itself; only even powers return (Lean and by hand) | no | qou-geot |
+| Exceptional divisor and Bring | Bring is the divisor of its own cone, and a (3, 3) curve in the divisor ℙ¹ × ℙ¹ of the light cone, whose lines are spheres (classical, checked exactly) | open | qou-geol, qou-y2ko |
 
 ## Routes that failed, kept so they are not tried again
 
@@ -74,12 +75,15 @@ This epic is the one place that lists every connection, its status, the routes t
 | ħ tied to q by letting q act only as the time step on the classical cone | consistent, and Bring need not be deformed, but the argument works for any two graded algebras, so it singles out nothing | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/time-step.md` |
 | An S₅-map from the 240 ideal tetrahedra of the figure-eight cover to Bring's 240 flag triangles that keeps neighbours together | none exists, over all 240 surjections of the figure-eight group to S₅ (computed) | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/stokes-traces.md` |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
+| The Borromean braid as a return on Bring | only even powers of the crossing tile return | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/return-maps.md` |
+| A mass-law braid round each pentagon, keeping all 120 rotations | the power must be a multiple of 5 | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/pentagon-tiles.md` |
+| A complete seven-manifold with holonomy in G₂ built over Bring | Ricci-flat forces polynomial growth of π₁; Bring's grows exponentially | qou-geop |
 
 ## Conflicts between pages
 
 1. Settled: the Joukowski remark's branch points were wrong, corrected on main (qou-geoq).
 2. Standard against equatorial Podleś sphere: qou-geoe.
-3. Which is the base and which the divisor: qou-geol. No new ruling; the older pages stand.
+3. Base or divisor: no conflict, since the pages blow up different spaces (qou-geol). No new ruling; the older pages stand.
 
 ## Work items
 
@@ -101,14 +105,14 @@ This epic is the one place that lists every connection, its status, the routes t
 - `qou-geoh` (normal, completed) Quantum traces for closed curves on the whole Bring surface, compatible with the pentagon tiling
 - `qou-geoi` (normal, completed) Derive ε = 5 (Bring √5) from a real q₀, and record what joins δ = 1 to δ = φ
 - `qou-geoj` (high, completed) Proton tetrahedra and Bring pentagons: derive which of the five coordinates is singled out
-- `qou-geok` (high) Is SU(2)/U(1) the sphere of directions in space? Derive or name the reading
-- `qou-geol` (normal) Exceptional divisor against Bring surface: list the pages that disagree on which is the base and which the divisor
+- `qou-geok` (high, in progress) Is SU(2)/U(1) the sphere of directions in space? Derive or name the reading
+- `qou-geol` (normal, in progress) Exceptional divisor against Bring surface: list the pages that disagree on which is the base and which the divisor
 - `qou-geom` (normal, completed) Does the Reeb Laplacian commute with S₅, and is the full twist the Reeb holonomy?
 - `qou-geon` (high) Bring geometry: derive the unstated choices (ruling, icosahedral axis, chirality unit, basepoint, least genus)
 - `qou-geoo` (normal, in progress) Dirac operator through the deformation from Bring cone to SU_q(2)
-- `qou-geop` (low) Bring and G₂: loose ends of the odd twist (7-manifold reading) and of the 2 and 2′ on the theta kernels
+- `qou-geop` (low, completed) Bring and G₂: loose ends of the odd twist (7-manifold reading) and of the 2 and 2′ on the theta kernels
 - `qou-geoq` (high, completed) Correct the Joukowski remark: the six branch points form three reciprocal pairs, and z = 1, −1 are not among them
-- `qou-geor` (low) Bring geometry: unmerged pieces found by the audit, to salvage or close
+- `qou-geor` (low, in progress) Bring geometry: unmerged pieces found by the audit, to salvage or close
 - `qou-geot` (high, in progress) Tie ħ to q through the loops on Bring's surface
 - `qou-geou` (high, completed) Match ħ and q on the circle that Bring and the Podleś sphere share
 - `qou-geos` (normal) Pictures of the covers, their tilings and how they connect

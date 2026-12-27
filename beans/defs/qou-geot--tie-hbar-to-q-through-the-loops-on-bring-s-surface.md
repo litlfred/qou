@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T06:00:00Z
+updated_at: 2026-12-27T07:00:00Z
 parent: qou-geoc
 ---
 
@@ -105,3 +105,12 @@ Source: `/mnt/project-files/hbar-q-loops-2026-12-27/stokes-traces.md`.
 - The curvature does not explain 1/ħ_q² in the mass law. A rule that would give the power −2 is on a card for litlfred and is **not adopted**.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/twisted-dirac.md`. The Lean, `QOU.BringsSurface.TileHolonomy`, is on draft [PR 20474](https://github.com/litlfred/qou/pull/20474), which also carries ledger rows 47 and 48.
+
+## Return maps and pentagon tiles, 2026-12-27
+
+- The figure-eight braid is the first return of a piece of Dehornoy's section to itself on Bring's surface. Only even powers of the crossing tile return, so the Borromean braid does not (Lean, `returns_even`; the lift by hand).
+- If all 120 rotations are kept, a pentagon can carry a power of the tile only when the power is a multiple of 5, so neither braid of the mass laws fits (by hand, with exact computation).
+- Without the symmetry every tile fits, so nothing is forced.
+- The volumes of the returns do not give the ratio 2 of the laws, and q stays free.
+
+Sources: `/mnt/project-files/hbar-q-loops-2026-12-27/return-maps.md`, `/mnt/project-files/hbar-q-loops-2026-12-27/pentagon-tiles.md`.
