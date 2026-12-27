@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/hashimoto-trace-walk-count",
+    "path": "folio/quantum-observable-universe/brings-surface/hashimoto-trace-walk-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd364b4d45f7",
+          "ts": "aea342a31086",
+          "lean": "0244db74508d",
+          "lean_statement": "7bb5495c461c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "884a27a118740daa6a3a82ac4695e2fb76768b2d",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.trace_hashimoto_pow (MathlibExt/IharaBass/WalkCount.lean, sorry-free): definitions of follows/walk/closedness, n >= 0, trace over R and count cast to R match; proof follows the Lean (one-step formula, induction via Fin.cons, trace as diagonal sum). Fixed after review: defined non-closed walks in the statement, n >= 1 for the tailless remark, walk-form zeta named separately from Z = det(1-uB)^-1, Q[[u]] noted, Lean docstring softened."
+      },
+      {
+        "field_hash": {
+          "md": "568bda6141f1",
+          "ts": "afd8f57f1c7a",
+          "lean": "2b83a98c8c38",
+          "lean_statement": "7bb5495c461c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "99e7d439050b5de9c1e24b4e714fdb25cfaa4bd6",
+        "evidence": "The statement is unchanged and is trace_hashimoto_pow: the trace of B^n is the number of w : Fin (n+1) -> E with w 0 = w n in which each edge Follows the one before. Only the last sentence of the commentary changed: the exponential form and the product over primitive walks are now proved (ihara_exp, ihara_euler_product)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "cd364b4d45f7",
+          "ts": "aea342a31086",
+          "lean": "0244db74508d",
+          "lean_statement": "7bb5495c461c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "884a27a118740daa6a3a82ac4695e2fb76768b2d",
+        "evidence": "Independent review agent (2026-12-26) checked statement and proof against IharaBass.Graph.trace_hashimoto_pow (MathlibExt/IharaBass/WalkCount.lean, sorry-free): definitions of follows/walk/closedness, n >= 0, trace over R and count cast to R match; proof follows the Lean (one-step formula, induction via Fin.cons, trace as diagonal sum). Fixed after review: defined non-closed walks in the statement, n >= 1 for the tailless remark, walk-form zeta named separately from Z = det(1-uB)^-1, Q[[u]] noted, Lean docstring softened."
+      }
+    ]
+  }
+}

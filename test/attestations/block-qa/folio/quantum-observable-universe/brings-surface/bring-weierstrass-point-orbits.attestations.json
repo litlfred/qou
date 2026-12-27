@@ -23,6 +23,38 @@
         },
         "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
         "evidence": "Independent review agent, 2026-12-26, against the .lean statements; reported wording and scope fixes applied. Cubic, discriminant and orbit sizes recomputed; classical reading is marked as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "da1f550737b6",
+          "ts": "053b4736df0d",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b02578b424be337076d2471a4bb503027193163",
+        "evidence": "Item 1 matches bring_transposition_fixed_point_weierstrass_cubic, item 2 bring_weierstrass_60_constructive_subgroup_orbits, item 3 z2_parity_gap_lower_bound_and_hurwitz_sixty_saturation. The remark that the 60 points are the Weierstrass points matches bring_weierstrass (criterion by coordinates, count 60, transitivity), and the weight 1 is ReyesCaroccaThm2. The action of a transposition on the differentials is marked as not proved on this page."
+      },
+      {
+        "field_hash": {
+          "md": "6aa83d950751",
+          "ts": "0fa17f4dfddd",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b531e4add3cc2799e70a75cb2f19e2c110956401",
+        "evidence": "Item 1 matches bring_transposition_fixed_point_weierstrass_cubic, item 2 bring_weierstrass_60_constructive_subgroup_orbits, item 3 z2_parity_gap_lower_bound_and_hurwitz_sixty_saturation. The remark that the 60 points are the Weierstrass points matches bring_weierstrass, and the weight 1 is ReyesCaroccaThm2. That a transposition multiplies a space of dimension 3 by -1 and one of dimension 1 by 1 follows from (i) and (iii) of bring_forms_representation (a = a o tau, dimension 4 - 1 = 3, and multiples of e_1 - e_2)."
       }
     ]
   }

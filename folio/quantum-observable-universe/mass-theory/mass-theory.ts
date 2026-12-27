@@ -290,7 +290,6 @@ export default chapter({
       label: "sec:bi-filtration-adelic-realization-bridge",
       blocks: [
         "bi-filtration-adelic-realization-bridge-intro",
-        "two-filtration-bridge",
         "two-filtration-bridge-general",
         "hq-bi-filtration",
         "hq-bi-filtration-axes-grid",
