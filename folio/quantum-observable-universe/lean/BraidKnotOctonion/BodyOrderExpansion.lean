@@ -93,7 +93,7 @@ trace: for the trace, the cluster terms are not the traces on the graded pieces
 **The index runs backwards, and saying so is the whole point.** An `m`-body
 term sits at grade `|s| - m`, so a witness must re-index; matching
 `bodyTerm n` to `gradedTerm n` by *defining* them the same way would be the
-vacuous instance §3b-tax warns about. Here `body_eq_graded` is discharged by
+vacuous instance §3b-tax warns about. The equation is
 `esymm_eq_compl_sum`, a genuine complement bijection. -/
 
 /-- **The complement bijection.** Summing each `n`-subset's product equals
@@ -119,13 +119,12 @@ theorem esymm_eq_compl_sum (s : Finset ι) (d : ι → R) {n : ℕ} (hn : n ≤ 
   · intro t ht
     rw [Finset.sdiff_sdiff_eq_self (Finset.mem_powersetCard.mp ht).1]
 
-/-- **The field, discharged.** `QOU.Mass.BodyOrderJetGrading.body_eq_graded`
-asserts `bodyTerm n = gradedTerm n`. In the bond-product model
+/-- **Body term equals graded term, in the bond-product model.** Here
 `bodyTerm n = Σ_{|t| = n} ∏_{e ∈ t} d_e` (the `n`-body cluster sum) and
 `gradedTerm n` is the coefficient at grade `|s| - n`, given by
 `prod_bonds_graded`. `esymm_eq_compl_sum` is exactly the equation between them.
 
-So the assumed field is a theorem here, and it is not definitional: the two
+The equation is not definitional: the two
 sides are different expressions over different index sets, related by the
 complement bijection. -/
 theorem body_eq_graded_of_bond_product (s : Finset ι) (d : ι → R) {n : ℕ}
