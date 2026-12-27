@@ -177,3 +177,8 @@ Not tried: no producer on disk for 4he-binding-full-pipeline, codata-2022-valida
 ### 2026-12-27 19:00Z — thread "Drain stability epic, second sibling" (PR #20787)
 - Reproduced in full and stamped: route75, route76 (needs pip snappy+cypari, apt singular), m1-opp-sign-large-n, m1-kappa-large-n-sampler, rev-excess-scaling-exponent, rev-e-infinity-block-sup-relaxation, chi-helium-4 H_12 (needs pyhecke_native built from crates/pyhecke-native via maturin), markov-trace-two-row-tower (8 hand-assembled chains, 63 rows agree to 4.4e-48; stamped in place with a 'reproduced' record).
 - Provenance missing now 27 (baseline). Still running: xbot-relaxation, one-density-three-radii, binding-scale-tl, m1-kappa-site-distribution, m1-edge-ratio, light-nuclei-a3, gg-ntower, leray-dss, witness-staleness-triage.
+
+### 2026-12-27 20:40Z — thread "Drain stability epic, second sibling" (PR #20787)
+- Also reproduced and stamped: rev-e-infinity-xbot-relaxation (~52 min; exits 1 by design, check R6 recorded negative), m1-kappa-site-distribution, m1-edge-ratio-decomposition, light-nuclei-a3-all-pairs. witness-staleness-triage reproduces unchanged.
+- Provenance missing: 23 (baseline).
+- Need > 40 min, re-running with 10000 s budget: one-density-three-radii, leray-dss-galerkin-search, binding-scale-tl, gg-ntower. Runner: /tmp/provrun/run2.py <tsv> <timeout>, one worktree per runner.
