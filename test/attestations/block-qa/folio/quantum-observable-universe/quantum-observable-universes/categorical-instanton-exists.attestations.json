@@ -227,6 +227,21 @@
         },
         "reviewed_tree": "c607c1bd6e687601e640376a641df8808dad8563",
         "notes": "Read statement, proof and Lean. categorical_instantons_exist states: a flat LeibnizConnection is an instanton with zero curvature for every antisymmetric wedge, differential of constant forms and Hodge star; the zero connection gives one for all such data; if 8 is non-zero in R the group algebra of Q8 x S4 carries an instanton with non-zero curvature, for the Euclidean star. The narrative steps are InnerInstanton.curvature_apply and curvature_selfDual, QuaternionInstanton.commutator_eq, nilpotents, field_selfDual and coeff_eq. Written by the author of the proof, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "b7185365e7d7",
+          "ts": "2cca41c19f25",
+          "lean": "0714fb9a61eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d6d8803e8719f1d34f824a9778511f9da1f3376",
+        "notes": "Read statement, proof and Lean. categorical_instantons_exist states: a flat LeibnizConnection is an instanton with zero curvature for every antisymmetric wedge, differential of constant forms and Hodge star; the zero connection gives one for all such data; if 8 is non-zero in R the group algebra of Q8 x S4 carries an instanton with non-zero curvature, for the Euclidean star. The narrative steps are DerivationInstanton.curvature_component and selfDual_iff, GroupAlgebraQuantumUniverse.mulM_adM and adM_comp_sub, QuaternionInstanton.commutator_eq, nilpotents, der_selfDual and coeff_eq. Written by the author of the proof, not an independent review."
       }
     ],
     "proof-rater-strategy-clarity": [
