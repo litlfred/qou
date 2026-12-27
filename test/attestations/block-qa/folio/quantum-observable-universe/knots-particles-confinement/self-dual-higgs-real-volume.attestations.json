@@ -114,6 +114,22 @@
         "severity": "info",
         "evidence": "figure_eight_self_dual_real_volume bundles the mirror and flip identity of the braid word, bar-invariance of the N = 2 Jones polynomial with the trefoil as non-example, and the half-period step for 2 CS. The proof names the cited inputs that Lean does not check: mirror formula for J_N, Mostow-Prasad rigidity, sign change of CS, Neumann's value CS(4_1) = 0, Neumann-Reid. Changed since the last pass: amphichirality is now written out in the statement and proved as figureEight_amphichiral; it was cited.",
         "notes": "Read by the session that wrote the changed sentences, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "1c41c2bfc158",
+          "ts": "636b99effb5d",
+          "lean": "64ac69fdd024",
+          "lean_statement": "5207e41ae6b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c1c78a371ddd7735354c78e3609a4dfa9f2aa7b9",
+        "evidence": "Statement, narrative proof and Lean read together after merging main: item 2 rests on the figure-eight complement theorem, item 3 on the invariant trace field; the Lean proves that twice CS vanishes modulo the period gives zero or half; they agree."
       }
     ],
     "proof-statement-integrity": [
