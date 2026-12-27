@@ -7840,6 +7840,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.OriginDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.PointFrame
 import QOU.Core.EquivariantExtension
 import QOU.Core.SlTwoColumnSymbol
+import QOU.Core.StraightPoint
 import QOU.BraidsAndKnots.NeumannFrames.AbsQuatEq
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqEqZero
 import QOU.BraidsAndKnots.NeumannFrames.AxisSqNonneg
@@ -8024,6 +8025,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.DlogOfExp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.EdgeIntShift
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.EdgeTerm
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.Face
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceContinuous
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceGauge
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FaceIntProj
@@ -8046,6 +8048,12 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.IntegralSymbol
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.IsCompactCorner
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ProjTriangle
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.ThetaComp
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Equivariant
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LabelSystem
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LocalFormula
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Point
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.SheetSmul
+import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.TriTermSmul
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.SymbolSub
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.UnfoldDisjoint
