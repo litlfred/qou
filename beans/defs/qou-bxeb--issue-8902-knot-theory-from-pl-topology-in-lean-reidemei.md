@@ -54,3 +54,6 @@ Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of th
 
 ## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
 Not worked: remaining stages (PL isotopy converse via Moise-Bing, Reidemeister theorem, Markov theorem) are long Lean programmes; stage 6 Alexander is done per the 12-24 note. Claim released.
+
+## 2026-12-27 15:00Z re-measure (thread "Drain stability beans, slice 2 of 5")
+GenBraid/ReidemeisterOfDelta.lean is now on main (stage 5, space to diagrams). Open items unchanged: (1) PL isotopy => Delta, (2) Moise-Bing, (3) planarity of the R-move chains and closure codes, (4) converse of Reidemeister. Each is a multi-session Lean programme; not started here (no Lean toolchain in this container).
