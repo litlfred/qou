@@ -5,8 +5,8 @@ carried when its three edges are occupied, and each nucleon occupies at most thr
 bonds. The carried faces are the triangles of a subgraph of maximum degree three.
 In such a graph every triangle lies in a vertex-disjoint K4, diamond (K4 minus an
 edge) or lone triangle, so T_max is an exact packing over those pieces with values
-4, 2 and 1. Integers throughout; the face mass uses mpmath at 60 digits only for the
-cube roots in production's cap factor.
+4, 2 and 1. Integers throughout; the face mass is an exact sum of cube roots (sympy),
+compared with T_max exactly and printed to 15 digits.
 """
 from __future__ import annotations
 
@@ -17,13 +17,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
-import mpmath as mp  # noqa: E402
+import sympy as sp  # noqa: E402
 
 from binding_block_multiplicative import (  # noqa: E402
     _FCC_NN, _FCC_PORTS, _build_fcc_radial,
 )
 
-mp.mp.dps = 60
 NUCLEI = [("2H", 1, 1), ("4He", 2, 2), ("8Be", 4, 4), ("12C", 6, 6),
           ("16O", 8, 8), ("20Ne", 10, 10), ("40Ca", 20, 20)]
 
@@ -102,10 +101,10 @@ def t_max(nb):
 
 def face_mass(nb, tris, is_p):
     eff = [max(_FCC_PORTS, len(n)) for n in nb]
-    tot = mp.mpf(0)
-    mix = mp.mpf(0)
+    tot = sp.Integer(0)
+    mix = sp.Integer(0)
     for u, v, w in tris:
-        c = mp.mpf(3) / mp.cbrt(eff[u] * eff[v] * eff[w])
+        c = 3 * sp.Integer(eff[u] * eff[v] * eff[w]) ** sp.Rational(-1, 3)
         tot += c
         if (is_p[u] + is_p[v] + is_p[w]) in (1, 2):
             mix += c
@@ -125,9 +124,10 @@ def main():
         r1 = sum(1 for t in tris if all(len(nb[x]) < 3 for x in t))
         rows.append({
             "nucleus": name, "A": A, "triangles": len(tris), "mixed": n_mix,
-            "face_mass_all": mp.nstr(tot, 15), "face_mass_mixed": mp.nstr(mix, 15),
+            "face_mass_all": str(sp.N(tot, 15)), "face_mass_mixed": str(sp.N(mix, 15)),
+            "face_mass_exceeds_T_max": bool(sp.simplify(tot - tm) > 0),
             "T_max_R2": tm, "R1_faces": r1,
-            "ratio_all_over_Tmax": mp.nstr(tot / tm, 6) if tm else None,
+            "ratio_all_over_Tmax": str(sp.N(tot / tm, 6)) if tm else None,
         })
         print(rows[-1], flush=True)
     out = Path(__file__).with_name("results.json")

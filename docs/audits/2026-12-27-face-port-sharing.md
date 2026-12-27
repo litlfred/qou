@@ -28,7 +28,7 @@ Lean (sorry-free, axioms propext, Classical.choice, Quot.sound):
 `card_triangles_le_card`: a graph of maximum degree three has at most as many triangles
 as vertices. So under R2 a nucleus of A nucleons carries at most A faces.
 
-Probe (exact integers; production's cap factor at 60 digits):
+Probe (exact integers; face mass an exact sum of cube roots, compared exactly):
 
 | nucleus | production face mass | `T_max` under R2 | ratio |
 |---|---:|---:|---:|
