@@ -58,20 +58,10 @@ namespace QOU.StandardModel.N28StrongFieldShadowQnmAndEchoBridge
 
 /-! ## §0. Shared Ordered-Ring Positivity Helpers -/
 
-private lemma pos_of_mul_pos_left
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul
-    exact not_lt_of_ge hmul hab
-
 private lemma lt_of_mul_pos_sub
     {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b c : K} (ha : 0 < a) (h : 0 < a * (c - b)) : b < c := by
-  have hcb : 0 < c - b := pos_of_mul_pos_left ha h
+  have hcb : 0 < c - b := pos_of_mul_pos_right h ha.le
   linarith
 
 private lemma nonneg_of_mul_pos_nonneg
@@ -373,7 +363,7 @@ theorem bare_kv_oblate_shadow_and_a4star_uv_shift
     (∀ N : K, 0 < N → N * aUV ≤ rs → 120 * (N ^ 2 * drph) ≤ 13) := by
   have hq_pos : 0 < q := by linarith
   have hqi_pos : 0 < qi := by
-    apply pos_of_mul_pos_left hq_pos; rw [hq]; exact zero_lt_one
+    refine pos_of_mul_pos_right ?_ hq_pos.le; rw [hq]; exact zero_lt_one
   have hqi_lt : qi < q := by
     have h1 : 0 < qi * (q - 1) := mul_pos hqi_pos (by linarith)
     have h2 : qi * (q - 1) = 1 - qi := by linear_combination hq
@@ -398,7 +388,7 @@ theorem bare_kv_oblate_shadow_and_a4star_uv_shift
     linarith
   have hdrph_pos : 0 < drph := by
     have hden : 0 < 6 * S2 ^ 2 * rs ^ 2 := mul_pos (by linarith) hrs2
-    apply pos_of_mul_pos_left hden
+    refine pos_of_mul_pos_right ?_ hden.le
     rw [hdrph]; exact mul_pos ha2 hI4_pos
   have hlo : 7 * aUV ^ 2 ≤ 180 * rs ^ 2 * drph := by
     have hsub : 0 ≤ 180 * rs ^ 2 * drph - 7 * aUV ^ 2 := by

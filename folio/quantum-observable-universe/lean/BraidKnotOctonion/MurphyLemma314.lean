@@ -121,7 +121,7 @@ theorem xComp_mul_Tw_mem_spanStdDom_sup (h : Specht.nOf μ = n + 1)
     (Submodule.sum_mem _ fun e he => ?_)
   · exact Submodule.mem_sup_right (hN i j hg _ _)
   · -- Corollary 3.8, then the induction hypothesis, then transitivity of dominance
-    obtain ⟨t', hdt', hrs', hdom', hne'⟩ := hE e he
+    obtain ⟨t', hdt', hrs', hdom', hne'⟩ := (hE e).1 he
     have h38 := corollary_3_8 K q h hrs' hgrs ht hdom' hne' w hwg hlen
     rw [← hdt']
     refine (Submodule.span_le.2 ?_) h38

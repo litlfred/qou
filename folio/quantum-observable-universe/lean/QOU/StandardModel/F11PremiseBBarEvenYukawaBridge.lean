@@ -418,12 +418,6 @@ private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : ℕ, 0 < x ^ n
       rw [pow_succ]
       exact mul_pos (pow_pos_of_pos hx n) hx
 
-private lemma pos_of_mul_pos_left {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have h1 : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    exact False.elim (not_lt_of_ge h1 hax)
-  · exact hpos
-
 /-- **Theorem 6 (`gj_bar_defect_strictly_positive`):**
 Over EVERY strictly ordered commutative ring with `1 < q` (`q * qi = 1`):
 `3 < [3]_q`, `9 < c₁₀ = [3]_q²`, `0 < qi⁸ < 1 < q⁸`, and **`0 < (q⁸ - qi⁸) * [3]_q²`**
@@ -441,7 +435,7 @@ theorem gj_bar_defect_strictly_positive
     have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_pos (sub_pos.mpr hq1)
     have hmul : q * bulkGap q qi = (q - 1) ^ 2 := by
       unfold bulkGap; linear_combination hinv
-    exact pos_of_mul_pos_left hqpos (by rw [hmul]; exact hsq)
+    exact pos_of_mul_pos_right (by rw [hmul]; exact hsq) hqpos.le
   have h3_gap : qInt3 q qi = 3 + bulkGap q qi * (bulkGap q qi + 4) := by
     unfold qInt3 bulkGap; linear_combination -2 * hinv
   have h3_gt3 : 3 < qInt3 q qi := by

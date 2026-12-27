@@ -29,6 +29,8 @@ open Finset Coalgebra MathlibExt.CompactQuantum
 
 namespace MathlibExt.CompactQuantumGroup
 
+open PositiveHaarAlgebra
+
 universe u v w
 
 variable {A : Type u} [Ring A] [StarRing A] [Bialgebra ℂ A] [StarModule ℂ A]
@@ -36,11 +38,11 @@ variable {G : CompactQuantumGroup.{u, v, w} A}
 
 /-- **Banica 1998, Theorem 6.1 (Skandalis).** The spectrum of `Re χ(u)` in the reduced C*-algebra is in
 `[-n, n]`, and the quantum group is amenable exactly when `n` is in it. The last part says that this is also the definition through the counit that
-`CompactQuantumGroup.banica` uses.
+`PositiveHaarAlgebra.banica` uses.
 
 Cited result: arxiv-math-9804015v2#theorem:6.1 -/
 theorem amenable_iff_mem_spectrum (V : G.GNS) {ι : Type w} [Fintype ι] [DecidableEq ι]
-    {u : UnitaryCorep A ι} (hu : Generates u) :
+    {u : UnitaryCorep ℂ A ι} (hu : Generates u) :
     spectrum ℂ (V.toRed (reChar u.toCorep)) ⊆
       (fun t : ℝ => (t : ℂ)) '' Set.Icc (-(Fintype.card ι : ℝ)) (Fintype.card ι) ∧
     (V.Amenable ↔ (Fintype.card ι : ℂ) ∈ spectrum ℂ (V.toRed (reChar u.toCorep))) ∧
@@ -54,8 +56,8 @@ theorem amenable_iff_mem_spectrum (V : G.GNS) {ι : Type w} [Fintype ι] [Decida
     intro y
     rw [V.lam_vec, V.inner_vec]
     show G.re (T * y) y = _
-    have h2 : T = ((2⁻¹ : ℝ) : ℂ) • (u.character + star u.character) := by
-      rw [hT, reChar]; norm_num
+    have h2 : T = algebraMap ℝ ℂ 2⁻¹ • (u.character + star u.character) := by
+      rw [hT, reChar]; simp
     rw [h2, smul_mul_assoc, re_rsmul_left, add_mul, re_add_left, G.re_mul_left (star _), star_star,
       G.re_comm (u.character * y)]
     ring
@@ -180,9 +182,10 @@ theorem amenable_iff_mem_spectrum (V : G.GNS) {ι : Type w} [Fintype ι] [Decida
       refine le_of_sq_le_sq ?_ (by positivity)
       rw [V.lam_vec, mul_pow, Real.sq_sqrt hC0, hvec, hvec]
       exact hC y
+    rw [normSq_eq]
     calc _ ≤ √C ^ 2 := pow_le_pow_left₀ (norm_nonneg _) ((ce ha a).trans h1) 2
       _ = C := Real.sq_sqrt hC0
-  · refine le_of_sq_le_sq (h a (‖V.lam a‖ ^ 2) fun x => ?_) (norm_nonneg _)
+  · refine le_of_sq_le_sq ((normSq_eq _).symm.trans_le (h a (‖V.lam a‖ ^ 2) fun x => ?_)) (norm_nonneg _)
     rw [← hvec, ← hvec, ← mul_pow, ← V.lam_vec]
     exact pow_le_pow_left₀ (norm_nonneg _) (ContinuousLinearMap.le_opNorm _ _) 2
 
