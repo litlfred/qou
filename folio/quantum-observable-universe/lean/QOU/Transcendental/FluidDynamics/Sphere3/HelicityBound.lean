@@ -7,7 +7,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.HelicityBound
 `|H(V)| ≤ N(R) |V|²` on a compact set of the volume of a ball of radius `R ≤ π`, with
 `N(R) = (2 (1 - cos R) + (π - R) sin R)/π`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §13, Thm 7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §13, Thm 7.
 
 Archimedean step: T3 `abs_helicity_le_S3`
 -/
