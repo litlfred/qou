@@ -215,7 +215,7 @@ variable (ρ : M →ₗ[R] M ⊗[R] A)
 
 include hρ ht
 
-/-- **Left multiplication** on `End M` acts through one leg of `A`. -/
+/-- **Left multiplication** on `End M` acts through the second leg of `A`, the factor `a₂`. -/
 theorem endCoeff_actR_comp (χ : A →ₗ[R] R) (a : Module.End R M) :
     endCoeff ρ t (actR ρ χ ∘ₗ a) = onSecond χ (endCoeff ρ t a) := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t ht a
@@ -247,7 +247,7 @@ theorem endCoeff_actR_comp (χ : A →ₗ[R] R) (a : Module.End R M) :
   have h2 : actR ρ χ m = TensorProduct.rid R M (χ.lTensor M (ρ m)) := rfl
   rw [h2, e1, e2, hρ]
 
-/-- **Right multiplication** on `End M` acts through the other leg of `A`. -/
+/-- **Right multiplication** on `End M` acts through the first leg of `A`, the factor `a₁`. -/
 theorem endCoeff_comp_actR (χ : A →ₗ[R] R) (a : Module.End R M) :
     endCoeff ρ t (a ∘ₗ actR ρ χ) = onFirst χ (endCoeff ρ t a) := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t ht a

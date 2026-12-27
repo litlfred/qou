@@ -12,8 +12,8 @@ in the aether. No ring, basis or matrix occurs.
 * `coeff_three_strands`: with `V` self-dual, a one-strand state placed on three strands by a cup on
   the right and a cap on the left is read as the one-strand state (zigzag). So the three-strand
   coefficients contain every one-strand coefficient.
-* `second_leg_not_separate`: **the limit.** Each morphism `g` of the second leg `ᘁX` is read as a
-  morphism `f` of the first leg. So no morphism of `C` acts on the second leg independently of the
+* `second_leg_not_separate`: **the limit.** The legs here are the tensor factors `X` and `ᘁX`. Each
+  morphism `g` of the second leg `ᘁX` is read as a morphism `f` of the first leg. So no morphism of `C` acts on the second leg independently of the
   first; a separate action needs the transcription.
 -/
 
