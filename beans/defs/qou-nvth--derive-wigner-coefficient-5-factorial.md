@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-27T07:34:17Z
+updated_at: 2026-12-27T07:37:55Z
 parent: qou-mfx1
 ---
 
@@ -38,3 +38,13 @@ Scope: Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivat
 
 ## 2026-12-27 07:35Z claimed
 Claimed by 'Derive shell closures and magic numbers'.
+
+
+
+## 2026-12-27 07:38Z the only argument fails; retirement proposed
+Lean: QOU/MassTheory/IsospinCasimirTraceFive.lean, over a commutative ring (ordered where needed), standard axioms only.
+1. The starting trace: with d = q + 1/q and x = (d² − 2)/d, tr_M(T²) on five strands is (d+1)/(d+2)·(1 + x + x² + x³ + x⁴). At q = 1 it is 15/4, while [5]! = 120.
+2. For every real q > 0, every weighted mean of the Casimir's values on five strands is below [5]_q!. So no trace state gives this coefficient, whatever the weights.
+3. rem:wigner-np-pairing uses [3][2]²·m_e for the same energy, and no factor k ≥ 1 turns [5]_q! into it. The block also cites 'term 9' of a formula that has seven terms and no Wigner term.
+4. The level 5 was supported only by a 3% agreement with a fitted 68.9 MeV.
+This rules out the Casimir route, not every conceivable origin; qou-wg3c found the same gap earlier. Open: the pair strength near the Fermi level (prop:wigner-term-range-active-orbitals). Commit a947cd4c58, bundle /mnt/project-files/wigner-coefficient-2026-12-27/batch2.bundle, note 2026-12-27-wigner-coefficient-five.md. The retirement goes on the text-fix owner card.
