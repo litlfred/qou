@@ -7,7 +7,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:49Z
-updated_at: 2026-12-27T17:39:48Z
+updated_at: 2026-12-27T17:40:42Z
 parent: qou-uisz
 ---
 
@@ -25,3 +25,8 @@ Settled in Lean, branch not pushed yet (bundle /mnt/project-files/bloch-group-dr
 
 ## 2026-12-27T17:39Z closed
 Merged in litlfred/qou#20889 (6262c6d7da): lem:hecke-genus-curvature replaces lem:yekutieli-leading-coefficient, which is in fsh-guts. No assumption remains; the old equality at level 5 holds only for p = 11.
+
+
+
+## 2026-12-27 17:41Z: litlfred/qou#20889 merged
+The new lem:hecke-genus-curvature is proved in Lean over any commutative ring. It replaces lem:yekutieli-leading-coefficient, which assumed its key formula. The old equality at level 5 holds only for p = 11.
