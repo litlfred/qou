@@ -2,13 +2,13 @@
 # qou-po7i
 $schema: bean/1.0.0
 title: q0 anchor is selected by sys.argv[0] — 2384 of 2785 producers undeclared, 1887 witnesses carry no anchor
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-12-15T21:05:43Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -319,3 +319,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 
 - 2026-12-15 later: #15059 stamps the 2 producers behind ACCURACY rows that had no anchor (binding_qhamiltonian_rotational_scale, mirror_nuclei_coulomb_systematics). #15061 stamps 14 producers behind paper-cited witnesses (q via q_parameter or constants.q_at). No value moved past the last carried digits in any re-run. The ratchet now counts q0_comparison() as a stamp (1869 on main; 1669 after #15043). Paper-cited, still to do: 6 producers that mention muon (read each one), 48 that read q only through imported modules, and 17 that hand-roll their JSON. List: 85 producers, regenerate it with the cited-witness scan in this thread's PR bodies.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 4 of 5" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ).

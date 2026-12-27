@@ -9,7 +9,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-22T11:00:00Z
+updated_at: 2026-12-27T14:15:00Z
 parent: qou-5vkl
 ---
 
@@ -60,3 +60,6 @@ Ratchets now green: mixed mpf/f64 serializer (22 to 0), reference-literal (0 NEW
 ## 2026-12-22 re-measure (thread "Explore q phase transitions for BAO and little red dots")
 `bash scripts/precision-gates.sh` on main 11ee557d6c (qou_substrate installed): exit 1, 14 red: q0-anchor flip, q0-anchor refill, import-time dps, never-raises-dps, float64-padding, reference-literal, witness-value copy, integer-field typing, mpf json encoder, truncating-open import, c_3 superseded-literal guard (self-test), short-decimal padding (self-test), mixed mpf/f64 -> serializer, witness provenance completeness. PR 17199 fixes c_3 and short-decimal (self-test and one --strict growth) at the source. The other 12 remain. A full run takes ~20 min.
 2026-12-22 later: PR 17214 (integer-field audit crash on a list-shaped witness; 4 probes whose provenance import sat inside with-open('w') and wiped their witness) and PR 17220 (6 float64-padding fields fixed at 2 producers). Next: mpf json encoder ratchet (53 NEW candidate files vs a 5-file baseline; patterns vary: with-open + json.dump, Path.write_text(json.dumps(...)), json.dump(..., open(...,'w')), print(json.dumps(...)); needs per-site review, not a mechanical rewrite), q0-anchor refill (63 NEW unstamped), and the rest listed above.
+
+## 2026-12-27 14:15Z claimed
+Claimed by thread "Drain stability beans, slice 4 of 5" (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ).
