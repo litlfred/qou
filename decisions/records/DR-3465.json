@@ -41,7 +41,7 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L2430",
+      "ref": "docs/coordination/owner-rulings.md#L2439",
       "quote": "Yes, with area as named premise"
     },
     {
@@ -64,7 +64,7 @@
   "createdAt": "2026-12-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L2430",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2439",
   "tags": {
     "roles": [
       "adjudicator",
