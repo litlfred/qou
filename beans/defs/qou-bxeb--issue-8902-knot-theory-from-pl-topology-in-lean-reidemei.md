@@ -77,3 +77,6 @@ PLImageStraight.lean (image link under injective edge-straight map) and PLStripD
 
 ## 2026-12-27 20:40Z step 3c
 BraidKnotOctonion/PLRefine.lean: refinement words keep simplicity and carrier; refineFn continuous in the parameter (PR #20817, a5ee4071c7). Next 3d: instantiate on a strip from the isotopy.
+
+## 2026-12-27 21:05Z steps 3c-3d(ii)
+PLRefine.lean, PLSubsegmentImage.lean, PLRefineStraight.lean, all sorry-free (PR #20817, up to 7615f28ca1). Next 3d(iii): sorted cut list on a strip, then the strip assembly; see plan doc.
