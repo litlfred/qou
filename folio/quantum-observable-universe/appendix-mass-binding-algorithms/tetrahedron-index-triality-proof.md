@@ -35,6 +35,6 @@ $$
 $$
 which is the first recursion of $f$ at $(e, -e-m-1)$. In the same way the second recursion of $Sf$ follows from the second recursion of $f$.
 
-We compare $SF$ and $F$ at the two base points. First, $(SF)(0,0) = F(0,0)$. Next, $(SF)(0,1) = -F(1,-1)$. The first recursion at $(0,0)$ reads $F(0,0) = F(1,0) + F(0,1)$, and the second at $(1,0)$ reads $F(1,0) = F(0,0) + F(1,-1)$. So $F(1,-1) = -F(0,1)$ and $(SF)(0,1) = F(0,1)$. By (b), applied to $SF - F$, we get $SF = F$.
+One compares $SF$ and $F$ at the two base points. First, $(SF)(0,0) = F(0,0)$. Next, $(SF)(0,1) = -F(1,-1)$. The first recursion at $(0,0)$ reads $F(0,0) = F(1,0) + F(0,1)$, and the second at $(1,0)$ reads $F(1,0) = F(0,0) + F(1,-1)$. So $F(1,-1) = -F(0,1)$ and $(SF)(0,1) = F(0,1)$. By (b), applied to $SF - F$, one gets $SF = F$.
 
 Finally $I(m,e) = t^{-em} F(m,e)$ and $F(e,-e-m) = t^{-e(e+m)} I(e,-e-m)$. The powers of $t$ add up to $-em + e(e-1) + 2em - e(e+m) = -e$, which is (c). $\square$

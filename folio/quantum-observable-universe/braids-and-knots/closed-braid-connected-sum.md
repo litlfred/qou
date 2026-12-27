@@ -12,7 +12,7 @@
 
 *Part 3.* The empty word on one strand is a word $\beta_2$ as in part 1 with $n = k$, and its closure is the unknot. This gives the first statement.
 
-For the second, let a plane split $M$ into $M_1$ and $M_2$, where $M_2$ is $\Delta$-equivalent to the unknot. Write $A$ for the arc of $M$ on the side of $M_1$. Its ends $p$ and $q$ lie on the plane. Pull both ends slightly inside the segment $[p, q]$, and then contract $A$ to a point of that segment. The arc stays on its side of the plane throughout, so it never meets the rest of $M$. Hence $M$ is $\Delta$-equivalent to $M_2$ with a copy of $A$ on the edge $[p, q]$, as small as we like.
+For the second, let a plane split $M$ into $M_1$ and $M_2$, where $M_2$ is $\Delta$-equivalent to the unknot. Write $A$ for the arc of $M$ on the side of $M_1$. Its ends $p$ and $q$ lie on the plane. Pull both ends slightly inside the segment $[p, q]$, and then contract $A$ to a point of that segment. The arc stays on its side of the plane throughout, so it never meets the rest of $M$. Hence $M$ is $\Delta$-equivalent to $M_2$ with a copy of $A$ on the edge $[p, q]$, as small as one likes.
 
 A $\Delta$-move of $M_2$ can now be made with the small arc in place. If the move does not touch the edge that carries the arc, make the arc smaller than its distance to the triangle of the move. If the move replaces that edge, slide the arc close to one end of the edge, and let a shear of space turn it with the edge to the new position. So the arc can be carried along until $M_2$ has become a triangle.
 

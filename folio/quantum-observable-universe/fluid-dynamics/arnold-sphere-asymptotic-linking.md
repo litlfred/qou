@@ -2,7 +2,7 @@ Let $\mu$ be a positive volume form of class $C^1$ on the oriented sphere $S^3$.
 
 Choose a point $p\in S^3$ and identify $S^3\setminus p$ with $\mathbb{R}^3$ by stereographic projection. The orbit of $p$ has measure zero.
 
-A *system of short paths* is a choice of an absolutely continuous path $c_{ab}\colon[0,1]\to\mathbb{R}^3$ from $a$ to $b$ for all $a,b\in\mathbb{R}^3$, where $c_{ab}(t)$ and $\dot c_{ab}(t)$ are measurable in $(a,b,t)$. We assume two bounds that hold for all paths of the system: one for their length on the round $S^3$, and one for the integral
+A *system of short paths* is a choice of an absolutely continuous path $c_{ab}\colon[0,1]\to\mathbb{R}^3$ from $a$ to $b$ for all $a,b\in\mathbb{R}^3$, where $c_{ab}(t)$ and $\dot c_{ab}(t)$ are measurable in $(a,b,t)$. One assumes two bounds that hold for all paths of the system: one for their length on the round $S^3$, and one for the integral
 
 $$\frac1{4\pi}\int_0^1\!\!\int_0^1\frac{\bigl|(c(s)-c'(t))\cdot(\dot c(s)\times\dot c'(t))\bigr|}{|c(s)-c'(t)|^3}\,ds\,dt$$
 

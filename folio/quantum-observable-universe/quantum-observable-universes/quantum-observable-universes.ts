@@ -257,6 +257,8 @@ export default chapter({
         "kauffman-fusion-proof",
         "crossing-from-loop-value",
         "crossing-from-loop-value-proof",
+        "fibre-functors-from-forms",
+        "fibre-functors-from-forms-proof",
         "channel-ranks",
         "channel-ranks-proof",
         "strands-are-planar",
@@ -340,6 +342,8 @@ export default chapter({
         "quantum-observable-universe-exists-proof",
         "universe-with-given-loop-value",
         "universe-with-given-loop-value-proof",
+        "positive-trace-real-parameter",
+        "positive-trace-real-parameter-proof",
       ],
     }),
 
@@ -480,12 +484,14 @@ export default chapter({
 
     // ── Particles ─────────────────────────────────────────────────────
     section({
-      title: "Harmonic particle states and categorical points",
+      title: "Particle states and categorical points",
       label: "sec:particles",
       blocks: [
         "particles-intro",
         "q-harmonic-form",
         "fermion-boson-decomposition",
+        "harmonic-forms-weight-zero",
+        "harmonic-forms-weight-zero-proof",
         "categorical-point",
         "categorical-point-explication",
       ],
@@ -659,6 +665,8 @@ export default chapter({
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",
         "pre-archimedean-five-two-bloch-class",
+        "five-two-four-ideal-tetrahedra",
+        "five-two-four-ideal-tetrahedra-proof",
         "five-two-triangulation-classes-agree",
         "pre-archimedean-pretzel-237-bloch-class",
       ],
@@ -821,6 +829,10 @@ export default chapter({
         "max-plus-composition-proof",
         "positive-word-degree",
         "positive-word-degree-proof",
+        "photon-electron-minimal-pair",
+        "photon-electron-minimal-pair-proof",
+        "photon-vertex-least-action",
+        "photon-vertex-least-action-proof",
         "least-action-families",
         "dirac-power-expansion-action-terms",
         "canonical-action-obstruction",

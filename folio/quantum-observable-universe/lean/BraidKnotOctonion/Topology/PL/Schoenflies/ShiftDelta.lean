@@ -123,13 +123,6 @@ lemma IsImage.symm {H : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (h : IsImage H L M)
     refine Eq.symm ((image_congr fun e _ => ?_).trans (image_id _))
     exact Prod.ext (H.symm_apply_apply _) (H.symm_apply_apply _)
 
-lemma IsShift.isPL {F : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (h : IsShift F) : IsPL ℝ F := by
-  induction h with
-  | refl => exact IsPL.id ℝ
-  | step _ _ _ _ h => exact h
-  | trans _ _ h1 h2 => exact h2.comp h1
-  | conj _ hH h1 => exact hH.isPL_symm.comp (h1.comp hH.isPL)
-
 /-- **A shift moves a link to a Δ-equivalent link.** -/
 theorem IsShift.deltaEquiv {F : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (h : IsShift F) : ∀ {L M}, MapsLink F L M → DeltaEquiv L M := by
   induction h with

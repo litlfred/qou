@@ -109,6 +109,23 @@
           "reviewed_at": "2026-12-07T23:38:59.055Z",
           "md": "3db572372875"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b0dffdd3bd98",
+          "ts": "4aa2dd94a8a7",
+          "lean": "269d89aaac13",
+          "lean_statement": "759c57d804ff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "84e516450944bd8bae38645e5910ee6862dd3135",
+        "evidence": "The iff in the statement is pn_averaging_bar_iff (same hypotheses: field, q nonzero, q^2+1 nonzero); the constant-coefficient clause is pn_averaging_unique (2c = 1 when h is nonzero). The proof text uses pnH_inv (h-bar = -h), pnZD_inv (z-bar = z - h) and the same difference (c + c-bar - 1) h. The closing paragraph's bar-invariance of z - h/2 is pn_averaging_uniform_bar (2 nonzero) and the colour-weight clause is pn_averaging_unique_via_weight.",
+        "notes": "Re-reviewed after the 2026-12-23 edit: only the paragraph on the Bring weight changed; it now says that the weight is chosen, which no Lean statement contradicts."
       }
     ],
     "milnor-amalgamated-flow": [
