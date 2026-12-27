@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-11-23T21:14:50Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2026-12-27T15:00:00Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,8 @@ w478 and zo8u are completed. 1o0d and hdgf are drafts marked '[DEFERRED per owne
 ## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
+
+
+## 2026-12-27T15:00:00Z — thread "Drain stability epic, fourth sibling"
+
+The repo is public (owner 2026-12-27: "It is open now"); this epic's name is stale. qou-vluq completed. Only qou-1o0d and qou-hdgf remain, both parked as draft until qou-5vkl closes.
