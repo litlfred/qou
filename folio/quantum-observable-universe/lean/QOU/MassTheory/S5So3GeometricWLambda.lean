@@ -86,7 +86,7 @@ theorem clusterMag_smul (E0 h s κ : ℝ) :
 
 /-- **Re-weight ratio.**  For two weight systems with character-sums `κ_W`, `κ_y`, the
 cluster ratio is `κ_W / κ_y` — the shared `E₀·h⁴` cancels. -/
-theorem reweight_is_coefficient_ratio {E0 h κ_W κ_y : ℝ}
+theorem clusterMag_reweight_ratio {E0 h κ_W κ_y : ℝ}
     (hE : E0 ≠ 0) (hh : h ≠ 0) (hy : κ_y ≠ 0) :
     clusterMag E0 h κ_W / clusterMag E0 h κ_y = κ_W / κ_y := by
   unfold clusterMag

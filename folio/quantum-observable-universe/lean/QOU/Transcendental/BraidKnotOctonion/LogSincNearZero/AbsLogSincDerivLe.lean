@@ -26,7 +26,7 @@ theorem abs_logSinc_deriv_le {x : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) :
     field_simp
   rw [hrw, abs_div, abs_of_pos hden]
   rw [div_le_iff₀ hden]
-  have hlo := sin_sub_mul_cos_pos hx hx1
+  have hlo := sin_sub_mul_cos_pos_of_le_one hx hx1
   have hhi := sin_sub_mul_cos_lt hx hx1
   rw [abs_of_nonpos (by linarith)]
   nlinarith
