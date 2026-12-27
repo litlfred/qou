@@ -1477,6 +1477,7 @@ import MathlibExt.CasimirRoots.RootConnection
 import MathlibExt.CasimirRoots.RootVectors
 import MathlibExt.CasimirRoots.SemisimpleConnection
 import MathlibExt.CasimirRoots.SemisimpleRootVectors
+import MathlibExt.GradedQuantumTorus
 import MathlibExt.LocalizationDerivation
 import MathlibExt.LieRankOneRoots
 import MathlibExt.LieRegularCartanAbelian
