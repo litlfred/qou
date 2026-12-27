@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T20:43:42Z",
- "generatedBy": "preview-index.yml run 52168665002",
+ "generatedAt": "2026-12-27T20:45:54Z",
+ "generatedBy": "preview-index.yml run 52168834607",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,9 +12,9 @@
  },
  "previews": {
   "claude-project-thread-l02lr3": {
-   "commit": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
-   "builtAt": "2026-12-27T19:40:37Z",
-   "newPages": 221
+   "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
+   "builtAt": "2026-12-27T20:41:39Z",
+   "newPages": 175
   },
   "claude-project-thread-rx1cfx": {
    "commit": "c211ac2d9031f69113360a2274c7f502475c7f3a",
@@ -33,6 +33,65 @@
   }
  },
  "prs": [
+  {
+   "number": 21002,
+   "title": "Drop the dangling PhotonThreading import from QOU.lean",
+   "stage": "draft",
+   "labels": [],
+   "head": "e29a73228e71d92b995f8c273dae880219f9bb27",
+   "branch": "claude/drop-dangling-photonthreading-import",
+   "updatedAt": "2026-12-27T20:45:32Z",
+   "createdAt": "2026-12-27T20:45:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20817,
+   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
+   "stage": "ready",
+   "labels": [],
+   "head": "03590ebb2024ab48e0a3a1e8252f31530fb8b279",
+   "branch": "claude/project-thread-e2pxws",
+   "updatedAt": "2026-12-27T20:45:21Z",
+   "createdAt": "2026-12-27T14:50:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
+   }
+  },
+  {
+   "number": 20828,
+   "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5106b0adecf363091896fc945131273d972e3a13",
+   "branch": "claude/project-thread-7h87pd",
+   "updatedAt": "2026-12-27T20:45:17Z",
+   "createdAt": "2026-12-27T15:07:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
+   }
+  },
+  {
+   "number": 20993,
+   "title": "The categorical Hodge star does not square to the identity",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "7ea2d2af9423050dc2b8eb9d83a0fe55305552a1",
+   "branch": "claude/hodge-star-square",
+   "updatedAt": "2026-12-27T20:45:02Z",
+   "createdAt": "2026-12-27T20:09:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20964,
    "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
@@ -80,23 +139,6 @@
    "createdAt": "2026-12-27T20:30:24Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20828,
-   "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4de036ad437cf9366bb55d2e20e7dbd8afd0ca83",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-27T20:30:23Z",
-   "createdAt": "2026-12-27T15:07:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
-   }
   },
   {
    "number": 20840,
@@ -213,27 +255,6 @@
    }
   },
   {
-   "number": 20817,
-   "title": "Retire Form A witness (cdvx); Rust per-mu_p kernel (bi43); per-unit test of proton 12 (b3sp)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9b13c41f810e0ee50f7bbe68afc06eda6a54f005",
-   "branch": "claude/project-thread-e2pxws",
-   "updatedAt": "2026-12-27T20:14:17Z",
-   "createdAt": "2026-12-27T14:50:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGHzbtP1LnjJ8UtsMrDb3Dz"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20995,
    "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
    "stage": "ready",
@@ -252,29 +273,6 @@
    }
   },
   {
-   "number": 20979,
-   "title": "Prove that the complex volume is a value of the Rogers dilogarithm on the extended Bloch group",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f67fe351f948a6c7e47ac033a085fcc27f80a6c2",
-   "branch": "claude/complex-volume-rogers-2026-12-27",
-   "updatedAt": "2026-12-27T20:13:23Z",
-   "createdAt": "2026-12-27T19:38:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20994,
    "title": "frobenius_repose: exact and mpmath solves instead of float64",
    "stage": "draft",
@@ -287,27 +285,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
-  },
-  {
-   "number": 20993,
-   "title": "The categorical Hodge star does not square to the identity",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "cfcd73ae963d1934d91d58744a68597723d29d66",
-   "branch": "claude/hodge-star-square",
-   "updatedAt": "2026-12-27T20:10:00Z",
-   "createdAt": "2026-12-27T20:09:51Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
    }
   },
   {
@@ -357,26 +334,6 @@
    }
   },
   {
-   "number": 20917,
-   "title": "Link five more pages to results that the paper now proves",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e8fb600dd55c16e2c7a1ef54a9392b5f33a627d4",
-   "branch": "claude/links-to-proofs-2-g0novz",
-   "updatedAt": "2026-12-27T20:05:18Z",
-   "createdAt": "2026-12-27T18:06:36Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20966,
    "title": "site: Simulations folder under Folders",
    "stage": "merge",
@@ -400,51 +357,6 @@
    }
   },
   {
-   "number": 20992,
-   "title": "Prove Shi's Theorems 1.1 and 1.2 on universal quantum gates in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "01d156369ccf8967a52caae9cf78bf4ad591aa16",
-   "branch": "claude/cited-results-shi-universal",
-   "updatedAt": "2026-12-27T20:01:13Z",
-   "createdAt": "2026-12-27T20:01:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20985,
-   "title": "Where the single-valued polylogarithm vanishes, in every weight",
-   "stage": "ready",
-   "labels": [],
-   "head": "b6d8a1518a54c2c4763d71459ecea835e051b97b",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-27T20:00:04Z",
-   "createdAt": "2026-12-27T19:49:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20990,
    "title": "Habiro's cyclotomic expansion for every knot, and the Costin\u2013Garoufalidis conjecture for all torus knots",
    "stage": "draft",
@@ -455,30 +367,6 @@
    "createdAt": "2026-12-27T19:58:45Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20988,
-   "title": "Prove that crossings do not multiply the mass, and retire the crossing expansion",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "c2637bd11e3165e82368eb2bfc133cead2b6b7c0",
-   "branch": "claude/crossing-graded-mass-refuted",
-   "updatedAt": "2026-12-27T19:56:48Z",
-   "createdAt": "2026-12-27T19:56:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "run",
-    "anyFail": false
-   }
   },
   {
    "number": 20986,

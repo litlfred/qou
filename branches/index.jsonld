@@ -5,7 +5,7 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T20:43:42Z",
+  "prov:generatedAtTime": "2026-12-27T20:45:54Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -31,9 +31,9 @@
       },
       "slug": "claude-project-thread-l02lr3",
       "branch": "claude/project-thread-l02lr3",
-      "commit": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
-      "builtAt": "2026-12-27T19:40:37Z",
-      "newPages": 221,
+      "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
+      "builtAt": "2026-12-27T20:41:39Z",
+      "newPages": 175,
       "pr": 20052,
       "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
