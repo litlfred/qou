@@ -160,21 +160,66 @@ lemma Tame.continuousAt' {g : (Fin 3 → ℝ) → ℝ} (hg : Tame g) (x : Fin 3 
   obtain ⟨-, L, hL, h⟩ := hg
   exact (LipschitzWith.of_dist_le_mul (K := ⟨L, hL⟩) fun x y => by rw [Real.dist_eq, dist_eq_norm]; exact h x y).continuous.continuousAt
 
+/-! ### Both sides of a simplex are connected -/
+
+section Sides
+
+variable (b : AffineBasis (Option (Option (Fin 2))) ℝ (Fin 3 → ℝ))
+
+lemma isOpen_compl_outside : IsOpen (outside b)ᶜ := by
+  have h : (outside b)ᶜ = ⋂ i, {y | 0 < b.coord i y} := by ext y; simp [outside]
+  rw [h]
+  exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (b.coord i).continuous_of_finiteDimensional
+
+lemma isPreconnected_compl_outside : IsPreconnected (outside b)ᶜ := by
+  have h : (outside b)ᶜ = ⋂ i, b.coord i ⁻¹' Ioi 0 := by ext y; simp [outside]
+  rw [h]
+  exact (convex_iInter fun i => (convex_Ioi 0).affine_preimage (b.coord i)).isPreconnected
+
+/-- The complement of a simplex is a union of four half-spaces, and any two of them meet. -/
+lemma isPreconnected_compl_hull : IsPreconnected (convexHull ℝ (range b))ᶜ := by
+  have h : (convexHull ℝ (range b))ᶜ = ⋃ i, b.coord i ⁻¹' Iio 0 := by
+    rw [b.convexHull_eq_nonneg_coord]; ext y; simp
+  rw [h]
+  refine IsPreconnected.iUnion_of_reflTransGen (fun i => ((convex_Iio 0).affine_preimage (b.coord i)).isPreconnected) fun i j => .single ?_
+  -- a point where the coordinates `i` and `j` are both negative
+  obtain ⟨k, hki, hkj⟩ : ∃ k, k ≠ i ∧ k ≠ j := by revert i j; decide
+  let w : Option (Option (Fin 2)) → ℝ := fun l => if l = k then 1 - ∑ m ∈ Finset.univ.erase k, (-1 : ℝ) else -1
+  have hw : ∑ l, w l = 1 := by
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ k)]
+    have : ∑ m ∈ Finset.univ.erase k, w m = ∑ m ∈ Finset.univ.erase k, (-1 : ℝ) :=
+      Finset.sum_congr rfl fun m hm => if_neg (Finset.ne_of_mem_erase hm)
+    rw [this]; simp only [w, if_true]; ring
+  refine ⟨Finset.univ.affineCombination ℝ b w, ?_, ?_⟩ <;>
+    simp only [mem_preimage, mem_Iio, b.coord_apply_combination_of_mem (Finset.mem_univ _) hw] <;> simp [w, hki.symm, hkj.symm]
+
+end Sides
+
 variable {T : Type} [Fintype T] [DecidableEq T] {Q : Triangles T}
 
 /-- **The inside of a polyhedral sphere moves past a plane.** Let `S` be a triangulated sphere in space. Then `S` divides space into `X`
-and `Y` as in `Triangles.TriSphere.exists_sides`. If finitely many segments miss `X`, then for each height `c` a piecewise-linear movement of
+and `Y` as in `Triangles.TriSphere.exists_sides`; the complement of `X` and the complement of `Y` are open and connected. If finitely many segments miss `X`, then for each height `c` a piecewise-linear movement of
 space from the identity carries `X` above the height `c`, and it fixes a neighbourhood of the segments. -/
 theorem Triangles.TriSphere.exists_split_flow (hQ : Q.TriSphere) :
     ∃ X Y : Set (Fin 3 → ℝ), X ∪ Y = univ ∧ X ∩ Y = area ℝ Q.P Finset.univ ∧ IsBallPair ℝ 3 X (area ℝ Q.P Finset.univ) ∧
+      (IsOpen Xᶜ ∧ IsPreconnected Xᶜ) ∧ (IsOpen Yᶜ ∧ IsPreconnected Yᶜ) ∧
       ∀ (J : Type) [Finite J] (a a' : J → Fin 3 → ℝ), (∀ j, Disjoint X (segment ℝ (a j) (a' j))) → ∀ c : ℝ,
         ∃ (F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (V : Set (Fin 3 → ℝ)), IsOpen V ∧ (∀ j, segment ℝ (a j) (a' j) ⊆ V) ∧ IsFlow F V ∧
           ∀ x ∈ X, c < F 1 x 2 := by
   obtain ⟨-, -, b, -⟩ := exists_split ℝ 2
-  obtain ⟨X, Y, h1, h2, h3, H, hH, hX, -, -⟩ := hQ.exists_sides b
-  refine ⟨X, Y, h1, h2, h3, fun J _ a a' hd c => ?_⟩
+  obtain ⟨X, Y, h1, h2, h3, H, hH, hX, hY, -⟩ := hQ.exists_sides b
   have cH := continuous_iff_continuousAt.2 hH.isPL.continuousAt'
   have cH' := continuous_iff_continuousAt.2 hH.isPL_symm.continuousAt'
+  have back : ∀ {A B : Set (Fin 3 → ℝ)}, H '' A = B → IsOpen Bᶜ → IsPreconnected Bᶜ → IsOpen Aᶜ ∧ IsPreconnected Aᶜ := fun {A B} h o c => by
+    subst h
+    rw [← H.image_compl] at o c
+    refine ⟨by simpa only [preimage_image_eq _ H.injective] using o.preimage cH, ?_⟩
+    simpa only [H.symm_image_image] using c.image _ cH'.continuousOn
+  refine ⟨X, Y, h1, h2, h3, back hX ?_ ?_, back hY ?_ ?_, fun J _ a a' hd c => ?_⟩
+  · exact (Set.finite_range b).isCompact_convexHull.isClosed.isOpen_compl
+  · exact isPreconnected_compl_hull b
+  · exact isOpen_compl_outside b
+  · exact isPreconnected_compl_outside b
   have hp0 : b none ∈ convexHull ℝ (range b) := subset_convexHull ℝ _ ⟨none, rfl⟩
   set p := H.symm (b none) with hp
   have hXm : ∀ {x}, x ∈ X ↔ H x ∈ convexHull ℝ (range b) := fun {x} => by rw [← hX, H.injective.mem_set_image]

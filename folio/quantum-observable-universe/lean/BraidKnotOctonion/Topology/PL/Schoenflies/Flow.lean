@@ -13,6 +13,7 @@ A **movement** is a family of bijections `F t` of space, `t ∈ ℝ`, that start
 together. It fixes a set `U` if no `F t` moves a point of `U`.
 
 * `IsFlow F U` — `F` is a movement that fixes `U`; `IsFlow.trans`, `IsFlow.conj`, `IsFlow.exists_iterate`.
+* `IsShift F` — each `F t` is a shift; a shift moves each link to a Δ-equivalent one (`IsShift.deltaEquiv` in `Split.lean`).
 * `Tame g` — `g` is a piecewise-linear function that changes by at most a constant times the distance.
 * `exists_flow` — a displacement `v` that shortens distances gives a movement from the identity to `x ↦ x + v x`. The map `F t` uses
   the displacement whose coordinates are those of `v`, cut off at height `S * t`. *Why:* the cut-off is a minimum and a maximum, so the
@@ -26,34 +27,45 @@ open Set Topology
 
 section Flow
 
-variable {E : Type} [AddCommGroup E] [Module ℝ E]
+/-- A **shift**: a bijection of space composed of steps `x ↦ x + v x`, where `v` is piecewise linear and shortens distances, and of such
+bijections seen through a piecewise-linear homeomorphism. Such a step moves each point on a straight line, and the maps
+`x ↦ x + θ • v x` on the way are bijections too. -/
+inductive IsShift : ((Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) → Prop
+  | refl : IsShift (Equiv.refl _)
+  | step (F : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (v : (Fin 3 → ℝ) → Fin 3 → ℝ) (c : ℝ) (hF : ∀ x, F x = x + v x) (hPL : IsPL ℝ F) (hc : 0 ≤ c)
+      (hc1 : c < 1) (hv : ∀ x y, ‖v x - v y‖ ≤ c * ‖x - y‖) : IsShift F
+  | trans {F G : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (hF : IsShift F) (hG : IsShift G) : IsShift (F.trans G)
+  | conj {F H : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (hF : IsShift F) (hH : IsPLHomeo ℝ H) : IsShift ((H.trans F).trans H.symm)
 
 /-- A **piecewise-linear movement** of space from the identity that fixes `U`. -/
-structure IsFlow (F : ℝ → E ≃ E) (U : Set E) : Prop where
-  pl : IsPL ℝ fun p : ℝ × E => F p.1 p.2
+structure IsFlow (F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)) (U : Set (Fin 3 → ℝ)) : Prop where
+  pl : IsPL ℝ fun p : ℝ × (Fin 3 → ℝ) => F p.1 p.2
   zero : ∀ x, F 0 x = x
   fix : ∀ t, ∀ x ∈ U, F t x = x
+  shift : ∀ t, IsShift (F t)
 
-lemma IsFlow.mono {F : ℝ → E ≃ E} {U V : Set E} (h : IsFlow F U) (hV : V ⊆ U) : IsFlow F V :=
-  ⟨h.pl, h.zero, fun t x hx => h.fix t x (hV hx)⟩
+lemma IsFlow.mono {F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} {U V : Set (Fin 3 → ℝ)} (h : IsFlow F U) (hV : V ⊆ U) : IsFlow F V :=
+  ⟨h.pl, h.zero, fun t x hx => h.fix t x (hV hx), h.shift⟩
 
-lemma isFlow_refl (U : Set E) : IsFlow (fun _ => Equiv.refl E) U := ⟨IsPL.snd ℝ, fun _ => rfl, fun _ _ _ => rfl⟩
+lemma isFlow_refl (U : Set (Fin 3 → ℝ)) : IsFlow (fun _ => Equiv.refl _) U := ⟨IsPL.snd ℝ, fun _ => rfl, fun _ _ _ => rfl, fun _ => .refl⟩
 
 /-- Two movements at the same time, the second applied to the result of the first. -/
-lemma IsFlow.trans {F G : ℝ → E ≃ E} {U : Set E} (hF : IsFlow F U) (hG : IsFlow G U) : IsFlow (fun t => (F t).trans (G t)) U where
+lemma IsFlow.trans {F G : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} {U : Set (Fin 3 → ℝ)} (hF : IsFlow F U) (hG : IsFlow G U) : IsFlow (fun t => (F t).trans (G t)) U where
   pl := hG.pl.comp ((IsPL.fst ℝ).prodMk hF.pl)
   zero x := by simp [hF.zero, hG.zero]
   fix t x hx := by simp [hF.fix t x hx, hG.fix t x hx]
+  shift t := (hF.shift t).trans (hG.shift t)
 
 /-- A movement seen through a piecewise-linear homeomorphism. -/
-lemma IsFlow.conj {F : ℝ → E ≃ E} {U : Set E} (hF : IsFlow F U) {H : E ≃ E} (hH : IsPLHomeo ℝ H) :
+lemma IsFlow.conj {F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} {U : Set (Fin 3 → ℝ)} (hF : IsFlow F U) {H : (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} (hH : IsPLHomeo ℝ H) :
     IsFlow (fun t => (H.trans (F t)).trans H.symm) (H ⁻¹' U) where
   pl := hH.isPL_symm.comp (hF.pl.comp ((IsPL.fst ℝ).prodMk (hH.isPL.comp (IsPL.snd ℝ))))
   zero x := by simp [hF.zero]
   fix t x hx := by simp [hF.fix t _ hx]
+  shift t := (hF.shift t).conj hH
 
-lemma IsFlow.exists_iterate {F : ℝ → E ≃ E} {U : Set E} (hF : IsFlow F U) (N : ℕ) :
-    ∃ G : ℝ → E ≃ E, IsFlow G U ∧ ∀ x, G 1 x = (F 1)^[N] x := by
+lemma IsFlow.exists_iterate {F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ)} {U : Set (Fin 3 → ℝ)} (hF : IsFlow F U) (N : ℕ) :
+    ∃ G : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow G U ∧ ∀ x, G 1 x = (F 1)^[N] x := by
   induction N with
   | zero => exact ⟨_, isFlow_refl U, fun _ => rfl⟩
   | succ N ih =>
@@ -139,16 +151,18 @@ most `S`, and it fixes the points at which `v` vanishes. -/
 theorem exists_flow {v : (Fin 3 → ℝ) → Fin 3 → ℝ} (hv : ∀ j, IsPL ℝ fun x => v x j) {c : ℝ} (hc : 0 ≤ c) (hc1 : c < 1)
     (h : ∀ j x y, |v x j - v y j| ≤ c * ‖x - y‖) (S : ℝ) (hS : 0 ≤ S) :
     ∃ F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow F {x | v x = 0} ∧ ∀ x, (∀ j, |v x j| ≤ S) → F 1 x = x + v x := by
-  have hb : ∀ t : ℝ, Function.Bijective fun x => x + fun j => cut (S * max 0 t) (v x j) := fun t =>
-    bijective_add hc hc1 fun x y => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => by
+  have hl : ∀ (t : ℝ) (x y : Fin 3 → ℝ), ‖(fun j => cut (S * max 0 t) (v x j)) - fun j => cut (S * max 0 t) (v y j)‖ ≤ c * ‖x - y‖ :=
+    fun t x y => (pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => by
       rw [Pi.sub_apply, Real.norm_eq_abs]
       exact (abs_cut_sub_le _ _ _).trans (h j x y)
-  refine ⟨fun t => Equiv.ofBijective _ (hb t), ⟨?_, fun x => ?_, fun t x hx => ?_⟩, fun x hx => ?_⟩
-  · change IsPL ℝ fun p : ℝ × (Fin 3 → ℝ) => p.2 + fun j => cut (S * max 0 p.1) (v p.2 j)
+  have hpl : IsPL ℝ fun p : ℝ × (Fin 3 → ℝ) => p.2 + fun j => cut (S * max 0 p.1) (v p.2 j) := by
     refine (IsPL.snd ℝ).add (isPL_pi fun j => ?_)
     have h1 : IsPL ℝ fun p : ℝ × (Fin 3 → ℝ) => S * max 0 p.1 := by
       simpa only [smul_eq_mul, mul_comm] using ((IsPL.const ℝ (0 : ℝ)).max (IsPL.fst ℝ (E := ℝ) (F := Fin 3 → ℝ))).smul_const S
     exact h1.neg.max (h1.min ((hv j).comp (IsPL.snd ℝ)))
+  refine ⟨fun t => Equiv.ofBijective _ (bijective_add hc hc1 (hl t)), ⟨hpl, fun x => ?_, fun t x hx => ?_, fun t =>
+    .step _ (fun x j => cut (S * max 0 t) (v x j)) c (fun _ => rfl) (hpl.comp ((IsPL.const ℝ t).prodMk (IsPL.id ℝ))) hc hc1 (hl t)⟩,
+    fun x hx => ?_⟩
   · funext j
     simp [cut]
   · have hx : v x = 0 := hx
@@ -203,7 +217,7 @@ theorem exists_push {p q : Fin 3 → ℝ} {K : Set (Fin 3 → ℝ)} (hK : IsClos
   obtain ⟨N, hN⟩ := exists_nat_gt (L * r⁻¹ * ‖q - p‖)
   have hN0 : (0 : ℝ) < N := lt_of_le_of_lt (by positivity) hN
   set w := (N : ℝ)⁻¹ • (q - p) with hw
-  have hwn : L * r⁻¹ * ‖w‖ < 1 := by
+  have hwn : (L * r⁻¹ * ‖w‖) < 1 := by
     rw [hw, norm_smul, norm_inv, Real.norm_of_nonneg hN0.le]
     calc _ = (N : ℝ)⁻¹ * (L * r⁻¹ * ‖q - p‖) := by ring
       _ < (N : ℝ)⁻¹ * N := by gcongr

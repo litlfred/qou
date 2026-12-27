@@ -549,6 +549,7 @@ import BraidKnotOctonion.Topology.PL.Schoenflies.Flow
 import BraidKnotOctonion.Topology.PL.Schoenflies.Germ
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueBalls
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueDisc
+import BraidKnotOctonion.Topology.PL.Schoenflies.HomeoDelta
 import BraidKnotOctonion.Topology.PL.Schoenflies.Interior
 import BraidKnotOctonion.Topology.PL.Schoenflies.LatticeShift
 import BraidKnotOctonion.Topology.PL.Schoenflies.Layer
@@ -567,14 +568,18 @@ import BraidKnotOctonion.Topology.PL.Schoenflies.PrismStandard
 import BraidKnotOctonion.Topology.PL.Schoenflies.Rim
 import BraidKnotOctonion.Topology.PL.Schoenflies.Separator
 import BraidKnotOctonion.Topology.PL.Schoenflies.Shift
+import BraidKnotOctonion.Topology.PL.Schoenflies.ShiftDelta
+import BraidKnotOctonion.Topology.PL.Schoenflies.SideCuts
 import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexBoundary
 import BraidKnotOctonion.Topology.PL.Schoenflies.SimplexSplit
 import BraidKnotOctonion.Topology.PL.Schoenflies.SlabCuts
 import BraidKnotOctonion.Topology.PL.Schoenflies.Sphere
 import BraidKnotOctonion.Topology.PL.Schoenflies.SplitFlow
+import BraidKnotOctonion.Topology.PL.Schoenflies.SplitSphere
 import BraidKnotOctonion.Topology.PL.Schoenflies.Stack
 import BraidKnotOctonion.Topology.PL.Schoenflies.StarBox
 import BraidKnotOctonion.Topology.PL.Schoenflies.StarDisc
+import BraidKnotOctonion.Topology.PL.Schoenflies.Subdivision
 import BraidKnotOctonion.Topology.PL.Schoenflies.Surgery
 import BraidKnotOctonion.Topology.PL.Schoenflies.Sync
 import BraidKnotOctonion.Topology.PL.Schoenflies.ThinDrum
