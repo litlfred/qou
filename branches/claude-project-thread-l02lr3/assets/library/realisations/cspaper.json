@@ -7,7 +7,7 @@
    "claim": "cspaper#theorem:1",
    "kind": "theorem",
    "number": "1",
-   "rung": "stated",
+   "rung": "proved",
    "realisations": [
     {
      "layer": "L3",
@@ -25,6 +25,34 @@
      "description": {
       "layer": "L2",
       "text": "**Neumann, Theorem 1.** `M` is the complete manifold, and `M'` is obtained by deforming it."
+     },
+     "usedBy": [
+      {
+       "label": "conj:binding-qbeta-complex-volume",
+       "title": "Complex-volume unification: binding $\\\\mathfrak{E}_{\\\\mathrm{bind}}$ and $\\\\beta$-decay $\\\\mathfrak{Q}_\\\\beta$ are $\\\\operatorname{Re}$/$\\\\operatorname{Im}$ of one $\\\\mathfrak{V}=E_0\\\\,\\\\mathrm{tr}_M((\\\\Pi_{\\\\text{free}}-\\\\mathbf{1})\\\\circ\\\\mathcal{M})$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:binding-qbeta-complex-volume"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Neumann.neumannTheorem1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Theorem1.lean",
+      "line": 23
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Neumann.Theorem1",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Theorem1/QOU.HyperbolicVolume.Neumann.neumannTheorem1",
+     "description": {
+      "layer": "L2",
+      "text": "**Neumann, Theorem 1.**"
      },
      "usedBy": [
       {
@@ -54,7 +82,7 @@
    {
     "claim": "cspaper#theorem:1",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1",
     "pages": "1-4",
     "block": "thm-sec-000-01",
@@ -63,6 +91,11 @@
       "name": "QOU.HyperbolicVolume.Neumann.NeumannTheorem1",
       "status": "stated",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Statement/QOU.HyperbolicVolume.Neumann.NeumannTheorem1"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Neumann.neumannTheorem1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Theorem1/QOU.HyperbolicVolume.Neumann.neumannTheorem1"
      }
     ]
    },
@@ -178,7 +211,7 @@
    }
   ],
   "tally": {
-   "stated": 1,
+   "proved": 1,
    "ingest-linked": 3,
    "none": 8
   },
@@ -191,22 +224,22 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

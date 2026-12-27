@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "8110abb3213546ac05165fe5d073862ce3358dea",
+    "sha": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52139006215"
+    "run": "52151541728"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "Production vs exploratory vs numerology — the bright-line guide",
       "description": "Distinguish PRODUCTION (canonical-only, no fits) from EXPLORATORY (empirical-fit probes OK as shape-hints) from NUMEROLOGY (post-hoc fits to known constants). The CAL-4 / empirical-fit antipattern is the single most common review-churn source in this repo: agents repeatedly promote empirical fits into production scripts, cheat-sheet \"closed\" status, dashboards, and named LAMBDA_* constants without categorical derivation. This skill is the bright-line guide for which output goes where, the 13-driver categorical-menu, and the §Rule-14 escalation path for off-menu coefficients.",
       "instructionsPath": "skills/local/production-vs-exploratory-discipline.md",
-      "instructionLines": 692,
+      "instructionLines": 690,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,

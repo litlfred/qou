@@ -24,6 +24,7 @@
   "kind": "remark",
   "title": "Feynman path integrals, eigenbases, and finiteness",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/rem-skein-mass-relation",
     "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding",
@@ -95,7 +96,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>On an <code class="language-math math-inline">n</code>-strand tensor power <code class="language-math math-inline">V^{\otimes n}</code> of the rank-<code class="language-math math-inline">2</code> fundamental module <code class="language-math math-inline">V</code>, the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-braid-group">braid group</a> representation factors through the Iwahori--Hecke quotient <code class="language-math math-inline">H_n(R, q)</code> and exhibits a three-tier algebraic structure rather than a single all-braid <code class="language-math math-inline">1 \times 1</code> eigenbasis:</p>
 <ol>
 <li><strong>Local-crossing folded-history sum.</strong> Expanding a braid word <code class="language-math math-inline">W</code> of crossing length <code class="language-math math-inline">L</code> in the local permutation basis <code class="language-math math-inline">\{T_u\}_{u \in S_n}</code> via the balanced skein relation <code class="language-math math-inline">\sigma_i^2 = h_A \sigma_i + 1</code> (<code class="language-math math-inline">h_A = q - q^{-1}</code>) generates a discrete sum over up to <code class="language-math math-inline">2^{\lfloor L/2 \rfloor}</code> positively and negatively folded Coxeter walks weighted by <code class="language-math math-inline">(\pm h_A)^m</code> according to fold count <code class="language-math math-inline">m</code> <span class="cite" data-keys="ram2006">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/ram2006/">Ram 2006</a>]</span>.</li>
-<li><strong>Schur--Weyl and Ocneanu two-row block collapse.</strong> Under <code class="language-math math-inline">U_q(\mathfrak{sl}_2) \times H_n(R, q)</code> Schur--Weyl duality at generic <code class="language-math math-inline">q</code>, <code class="language-math math-inline">V^{\otimes n}</code> decomposes into <code class="language-math math-inline">\lfloor n/2 \rfloor + 1</code> irreducible bimodule summands indexed by <strong>two-row Young partitions</strong> <code class="language-math math-inline">\lambda = (n-k, k) \vdash n</code> (<code class="language-math math-inline">0 \le k \le \lfloor n/2 \rfloor</code>),
+<li><strong>Schur--Weyl and Ocneanu two-row block collapse.</strong> Under <code class="language-math math-inline">U_q(\mathfrak{sl}_2) \times H_n(R, q)</code> <a href="../../../../../en/quantum-observable-universe/#prop:quantum-schur-weyl-duality">Schur--Weyl duality</a> at generic <code class="language-math math-inline">q</code>, <code class="language-math math-inline">V^{\otimes n}</code> decomposes into <code class="language-math math-inline">\lfloor n/2 \rfloor + 1</code> irreducible bimodule summands indexed by <strong>two-row Young partitions</strong> <code class="language-math math-inline">\lambda = (n-k, k) \vdash n</code> (<code class="language-math math-inline">0 \le k \le \lfloor n/2 \rfloor</code>),
 <pre><code class="language-math math-display">  V^{\otimes n} \cong \bigoplus_{k=0}^{\lfloor n/2 \rfloor} V_{(n-k,k)} \otimes S_{(n-k,k)},
   \qquad
   d_{(n-k,k)} = \dim S_{(n-k,k)} = \binom{n}{k} - \binom{n}{k-1}.</code></pre>
@@ -124,7 +125,7 @@ The irreducible summands of <code class="language-math math-inline">V^{\otimes n
 <dt>label</dt><dd>rem:feynman-eigenbasis</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Feynman path integrals, eigenbases, and finiteness</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li><li>papers/quantum-observable-universe/blocks/rem-skein-mass-relation</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/prop-alexander-theorem</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality</li><li>papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete</li><li>papers/quantum-observable-universe/blocks/rem-skein-mass-relation</li><li>papers/quantum-observable-universe/blocks/rem-r-matrix-braiding</li><li>papers/quantum-observable-universe/blocks/prop-alexander-theorem</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-braid-action-tensor</dd>
 <dt>cites</dt><dd><ul><li>references/feynman1948</li><li>references/jones1987</li><li>references/wenzl1988</li><li>references/hoefsmit1974</li><li>references/okounkov-vershik1996</li><li>references/ram2006</li></ul></dd>
 <dt>tags</dt><dd><ul><li>path-integral</li><li>feynman</li><li>categorical-trace</li><li>mass</li></ul></dd>

@@ -2,7 +2,42 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-0903.0853v3",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-0903.0853v3#theorem:3.3.5",
+   "kind": "theorem",
+   "number": "3.3.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.BirkhoffGuenther.isoformal_affine",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BirkhoffGuenther/Isoformal.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.BirkhoffGuenther.Isoformal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BirkhoffGuenther.Isoformal/MathlibExt.BirkhoffGuenther.isoformal_affine",
+     "description": {
+      "layer": "L2",
+      "text": "**Theorem 3.3.5 of Ramis, Sauloy and Zhang**, over a complete normed commutative ring `R` with a\nunit `q`, `‖1/q‖ < 1`; the source has `R = ℂ` and `|q| > 1`.\n\n`K = R({z})` is the ring of convergent Laurent series, with the shift `f(z) ↦ f(qz)`. The slopes\n`μ₁ < ⋯ < μ_k` are integers, the pure module `P_i` of rank `r i` has the matrix `z^(μ i) A_i`, and\n`a = diag(A_1, …, A_k)` is block diagonal with the inverse `a'`. A module with these graded pieces\nhas the matrix `A_U = diag(z^(μ i) A_i) + U` with `U` strictly block upper triangular, and `A_U`,\n`A_V` are identified when `σ(F) A_V = A_U F` for a block upper triangular `F` with identity\ndiagonal blocks. The classes form the set `F(P₁, …, P_k)`.\n\nThe coefficients of the `U_{ij}` with entries in `K_{ij} = Σ R z^m`, `μ i ≤ m < μ j`, are\ncoordinates: they give a bijection of `R^N` with the set of classes, where\n`N = Σ_{i<j} r_i r_j (μ_j - μ_i)`. So the set of classes is an affine space of dimension `N`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Isoformal classes with integral slopes form an affine space",
+   "sectionFile": "sections/sec-033-92-the-birkhoff-guenther-normal-form.md",
+   "excerpt": {
+    "text": "For pure modules P_1, ..., P_k of ranks r_i and integral slopes mu_1 < ... < mu_k, the set F(P_1, ..., P_k) of isoformal analytic classes is an affine space of dimension the sum over i < j of r_i r_j (mu_j - mu_i). The coefficients of the Birkhoff-Guenther normal form are coordinates.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -164,9 +199,23 @@
     "number": "A",
     "pages": "163-163",
     "block": "ex-sec-110-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#theorem:3.3.5",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.3.5",
+    "lean": [
+     {
+      "name": "MathlibExt.BirkhoffGuenther.isoformal_affine",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BirkhoffGuenther.Isoformal/MathlibExt.BirkhoffGuenther.isoformal_affine"
+     }
+    ]
    }
   ],
   "tally": {
+   "proved": 1,
    "paper-cited": 17,
    "none": 3
   },
@@ -179,57 +228,57 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/mass-habiro-plancherel"
     }
    ]
   }

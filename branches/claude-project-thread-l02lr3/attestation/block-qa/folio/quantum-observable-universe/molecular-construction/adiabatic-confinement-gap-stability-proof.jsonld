@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-l02lr3",
+    "sha": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
+    "pr": "claude/project-thread-l02lr3",
+    "run": "52151541728"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof (folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

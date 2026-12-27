@@ -24,12 +24,10 @@
   "kind": "remark",
   "title": "The operator-selection program: degeneracy, strong duality and complementary slackness",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-operator-selection-lp"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-operator-selection-lp",
-  "cites": [
-    "references/schrijver1986theory"
-  ],
   "tags": [
     "linear-programming",
     "lp-duality",
@@ -109,7 +107,7 @@ unique minimiser would have to be mirror-symmetric; none of these vertices is.
 The program therefore does not determine a distinguished <code class="language-math math-inline">\Phi^*</code>, and which
 vertex a solver returns is a property of its pivoting rule.</p>
 <p><strong>Strong duality</strong></p>
-<p>By the strong duality theorem of linear programming <span class="cite" data-keys="schrijver1986theory">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/schrijver1986theory/">Schrijver 1986</a>]</span>, applied to the polyhedron of the next section whenever it is non-empty (it is then compact), the primal and dual programs have equal optimal values, both attained:</p>
+<p>By the <a href="../../../../../en/quantum-observable-universe/#thm:lp-duality-ordered-ring">strong duality theorem of linear programming</a>, applied to the polyhedron of the next section whenever it is non-empty (it is then compact), the primal and dual programs have equal optimal values, both attained:</p>
 <pre><code class="language-math math-display">  \sum_{i=1}^{d} t_i \, x_i^*
   \;=\;
   n_{\mathrm{target}} \cdot y_0^* - M \sum_{i=1}^{d} w_i^*,</code></pre>
@@ -214,9 +212,8 @@ computable from the Hecke relations alone, without the irrep decomposition.</p>
 <dt>label</dt><dd>rem:operator-selection-lp-degeneracy</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The operator-selection program: degeneracy, strong duality and complementary slackness</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring</li><li>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-operator-selection-lp</dd>
-<dt>cites</dt><dd>references/schrijver1986theory</dd>
 <dt>tags</dt><dd><ul><li>linear-programming</li><li>lp-duality</li><li>degeneracy</li></ul></dd>
 <dt>text</dt><dd>operator-selection-lp-degeneracy.md</dd>
 <dt>provenance</dt><dd>authored</dd>

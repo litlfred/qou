@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "8110abb3213546ac05165fe5d073862ce3358dea",
+    "sha": "9ef85f11466e4e1fd81b5304bce451292d96e0dc",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52139006215"
+    "run": "52151541728"
   },
   "@graph": [
     {

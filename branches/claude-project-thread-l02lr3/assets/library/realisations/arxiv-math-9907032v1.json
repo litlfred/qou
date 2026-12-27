@@ -78,27 +78,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ConeAngleIdentityReal"
     },
     {
      "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/ToricConicOpt"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/ToricConicOpt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/8110abb3213546ac05165fe5d073862ce3358dea/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/9ef85f11466e4e1fd81b5304bce451292d96e0dc/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     }
    ]
   }
