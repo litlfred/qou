@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:50:00Z
+updated_at: 2026-12-27T06:00:00Z
 parent: qou-geoc
 ---
 
@@ -96,3 +96,12 @@ Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/time-ste
 - No reason was found for 1/ħ_q² in the mass law.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/stokes-traces.md`.
+
+## Twisted Dirac operator with tile holonomies, 2026-12-27
+
+- The face formula d₁d₀ = H − 1 holds for transports that don't commute (Lean).
+- The trace of D² does not see the connection. The trace of D⁴ sees the sum over faces of τ(2 − H − H⁻¹), which adds up over Bring's 24 pentagons (Lean, and checked exactly on the map with 30 vertices, 60 edges and 24 faces).
+- The Borromean Markov trace is 1 minus half of one such term.
+- The curvature does not explain 1/ħ_q² in the mass law. A rule that would give the power −2 is on a card for litlfred and is **not adopted**.
+
+Source: `/mnt/project-files/hbar-q-loops-2026-12-27/twisted-dirac.md`. The Lean, `QOU.BringsSurface.TileHolonomy`, is on draft [PR 20474](https://github.com/litlfred/qou/pull/20474), which also carries ledger rows 47 and 48.
