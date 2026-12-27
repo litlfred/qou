@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:gromov-thurston-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-gromov-thurston-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:gromov-thurston-volume",
+  "kind": "proof",
+  "title": "Proof that the volume of a closed hyperbolic 3-manifold is its simplicial volume times the regular ideal tetrahedron",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-straight-volume-fundamental-cycle",
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume",
+    "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron",
+    "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity"
+  ],
+  "cites": [
+    "references/thurston1978",
+    "references/gromov1982",
+    "references/milnor1982"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume",
+  "text": "gromov-thurston-volume-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-gromov-thurston-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:gromov-thurston-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-gromov-thurston-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:gromov-thurston-volume">en/quantum-observable-universe/#prf:gromov-thurston-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the volume of a closed hyperbolic 3-manifold is its simplicial volume times the regular ideal tetrahedron.</strong> Both inequalities compare a cycle with geodesic simplices, none of which has more volume than <code class="language-math math-inline">v_3</code>. Straightening a fundamental cycle shows that it needs at least <code class="language-math math-inline">\operatorname{Vol}(M)/v_3</code> simplices. Conversely, simplices of volume almost <code class="language-math math-inline">v_3</code> exist, and smearing one of them over <code class="language-math math-inline">M</code> gives a cycle that is almost as economical as this allows.</p>
+<p><strong>Step 1: <code class="language-math math-inline">\operatorname{Vol}(M) \le v_3 \lVert M \rVert</code>.</strong> By Milnor's formula <span class="cite" data-keys="milnor1982">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/milnor1982/">Milnor 1982</a>]</span>, an ideal tetrahedron with dihedral angles <code class="language-math math-inline">\alpha, \beta, \gamma</code> has volume <code class="language-math math-inline">\Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma)</code>, where <code class="language-math math-inline">\alpha + \beta + \gamma = \pi</code> and <code class="language-math math-inline">\Lambda</code> is the Lobachevsky function. This sum is <a href="../../../../../en/quantum-observable-universe/#thm:rivin-concavity-one-tetrahedron">strictly concave</a> in the angles and symmetric, so it is largest when the angles are equal, that is, for the regular ideal tetrahedron. Its value there is <code class="language-math math-inline">3 \Lambda(\pi/3) = \operatorname{Cl}_2(\pi/3) = v_3</code>, by <a href="../../../../../en/quantum-observable-universe/#thm:kummer-bloch-wigner-identity">Kummer's identity</a> at <code class="language-math math-inline">z = e^{i\pi/3}</code>.</p>
+<p>Every geodesic simplex of <code class="language-math math-inline">\mathbb{H}^3</code> has at most the volume of an ideal one. If two of its vertices coincide, its volume is zero. Otherwise move the vertices to infinity one after the other: prolong the geodesic from another vertex <code class="language-math math-inline">v_1</code> through <code class="language-math math-inline">v_0</code> to its end point at infinity <code class="language-math math-inline">v_0'</code>. Then <code class="language-math math-inline">v_0</code> lies between <code class="language-math math-inline">v_1</code> and <code class="language-math math-inline">v_0'</code>, so the simplex with <code class="language-math math-inline">v_0'</code> in place of <code class="language-math math-inline">v_0</code> contains the old one. So the volume of every geodesic simplex is at most <code class="language-math math-inline">v_3</code>. Elements of <code class="language-math math-inline">\mathrm{SL}_2(\mathbb{C})</code> preserve volume and orientation, and hyperbolic planes have volume zero. So item 4 of <a href="../../../../../en/quantum-observable-universe/#prop:straight-volume-fundamental-cycle">the proposition on straightened cycles</a> applies with <code class="language-math math-inline">v = v_3</code>.</p>
+<p><strong>Step 2: the group.</strong> For the other inequality we apply <a href="../../../../../en/quantum-observable-universe/#prop:smearing-simplicial-volume">smearing</a> with <code class="language-math math-inline">Y = \mathbb{H}^3</code> and <code class="language-math math-inline">G = \mathrm{SL}_2(\mathbb{C})</code>. Haar measure on <code class="language-math math-inline">G</code> is invariant on both sides. The reason is that the failure of right invariance is measured by a homomorphism from <code class="language-math math-inline">G</code> to the multiplicative group of positive real numbers, and <code class="language-math math-inline">G</code> has no nontrivial homomorphism to a commutative group. Indeed <code class="language-math math-inline">\begin{pmatrix} 1 &#x26; x \\ 0 &#x26; 1 \end{pmatrix}</code> is conjugate, by <code class="language-math math-inline">\operatorname{diag}(2, \tfrac12)</code>, to its fourth power, for every <code class="language-math math-inline">x</code>. So its image <code class="language-math math-inline">c</code> satisfies <code class="language-math math-inline">c^4 = c</code>, that is, <code class="language-math math-inline">c^3 = 1</code>. Every such matrix is the cube of the one with <code class="language-math math-inline">x/3</code> in place of <code class="language-math math-inline">x</code>, so all of them have image <code class="language-math math-inline">1</code>. The same holds for the lower triangular ones, and the two kinds generate <code class="language-math math-inline">G</code>.</p>
+<p>The elements of <code class="language-math math-inline">G</code> that move a point <code class="language-math math-inline">y</code> into a given ball form a relatively compact set. In the model of <code class="language-math math-inline">\mathbb{H}^3</code> by positive definite Hermitian matrices <code class="language-math math-inline">X</code>, on which <code class="language-math math-inline">g</code> acts by <code class="language-math math-inline">g X g^*</code>, the two diagonal entries of <code class="language-math math-inline">g X g^*</code> bound the rows of <code class="language-math math-inline">g</code>. So these sets have finite Haar measure.</p>
+<p>The group that acts freely is the image of <code class="language-math math-inline">\Gamma</code> in the group of bijections of <code class="language-math math-inline">\mathbb{H}^3</code>. If an element of <code class="language-math math-inline">\Gamma</code> fixes a point, it is a lift of <code class="language-math math-inline">\mathbb{H}^3 \to M</code> that agrees with the identity at this point, hence everywhere, since <code class="language-math math-inline">\mathbb{H}^3</code> is connected.</p>
+<p><strong>Step 3: the volume cochain.</strong> The straight simplices are the geodesic ones, and <code class="language-math math-inline">s</code> is the signed volume. The functional <code class="language-math math-inline">\Phi</code> is the volume cochain of <code class="language-math math-inline">M</code>, which gives a simplex the signed volume of the geodesic simplex on the vertices of a lift. It vanishes on boundaries, and by item 3 of the proposition on straightened cycles its value on <code class="language-math math-inline">[M]</code> is <code class="language-math math-inline">\operatorname{Vol}(M)</code>. The class <code class="language-math math-inline">[M]</code> spans <code class="language-math math-inline">H_3(M; \mathbb{R})</code>, which is one-dimensional because <code class="language-math math-inline">M</code> is closed, connected and oriented. So once we know that <code class="language-math math-inline">s</code> has robust values up to <code class="language-math math-inline">v_3</code>, smearing gives <code class="language-math math-inline">v_3 \lVert M \rVert \le \operatorname{Vol}(M)</code>.</p>
+<p><strong>Step 4: robustness.</strong> Let <code class="language-math math-inline">w = e^{\pm i\pi/3}</code>, so that <code class="language-math math-inline">w^2 = w - 1</code>. The points <code class="language-math math-inline">0, 1, -w, w - 1</code> of <code class="language-math math-inline">\mathbb{C}</code> are the vertices of a regular ideal tetrahedron <code class="language-math math-inline">T</code>, of volume <code class="language-math math-inline">v_3</code>, and we choose the sign so that it is positively oriented. Let <code class="language-math math-inline">v_i</code> be the point of the upper half space at height <code class="language-math math-inline">\varepsilon</code> over the <code class="language-math math-inline">i</code>-th vertex.</p>
+<p><em>Volumes near <code class="language-math math-inline">T</code>.</em> A point at distance at most <code class="language-math math-inline">C</code> from <code class="language-math math-inline">v_i</code> is, in the coordinates of the upper half space, within <code class="language-math math-inline">2 \varepsilon \cosh C</code> of the <code class="language-math math-inline">i</code>-th vertex. So for small <code class="language-math math-inline">\varepsilon</code> all tuples within <code class="language-math math-inline">C</code> of <code class="language-math math-inline">v = (v_0, \dots, v_3)</code> are close to the vertices of <code class="language-math math-inline">T</code>, seen as rays in the space of Hermitian matrices. A point in the interior of <code class="language-math math-inline">T</code> lies in every simplex whose vertices are close enough to those of <code class="language-math math-inline">T</code>, as its barycentric coordinates are positive and depend continuously on the vertices. The interior of <code class="language-math math-inline">T</code> is therefore the increasing union of the sets of points that lie in all simplices with vertices within <code class="language-math math-inline">1/n</code> of those of <code class="language-math math-inline">T</code>. By monotone convergence, all simplices with vertices close enough to those of <code class="language-math math-inline">T</code> have volume at least <code class="language-math math-inline">b</code>, for any given <code class="language-math math-inline">b &#x3C; v_3</code>, and they are positively oriented.</p>
+<p><em>The mirror image.</em> Let <code class="language-math math-inline">v'</code> be <code class="language-math math-inline">v</code> with its last two points exchanged. Exchanging two vertices changes the orientation, so the tuples within <code class="language-math math-inline">C</code> of <code class="language-math math-inline">v'</code> have signed volume at most <code class="language-math math-inline">-b</code>. We must show that corresponding faces of <code class="language-math math-inline">v</code> and <code class="language-math math-inline">v'</code> are related by elements of <code class="language-math math-inline">G</code>. The complex conjugation <code class="language-math math-inline">(z, t) \mapsto (\bar z, t)</code> fixes <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code> and exchanges <code class="language-math math-inline">-w</code> and <code class="language-math math-inline">w - 1</code>, since <code class="language-math math-inline">\bar w = 1 - w</code>. So <code class="language-math math-inline">v'</code> is the mirror image <code class="language-math math-inline">\bar v</code> of <code class="language-math math-inline">v</code>, and it is enough to show that any three points <code class="language-math math-inline">q_1, q_2, q_3</code> of <code class="language-math math-inline">\mathbb{H}^3</code> are related to their mirror images by an element of <code class="language-math math-inline">G</code>. The conjugation reverses the orientation, but it can be corrected by the reflection in a plane through the three points.</p>
+<p>In detail, let <code class="language-math math-inline">X_j</code> be the Hermitian matrix of <code class="language-math math-inline">q_j</code>, with <code class="language-math math-inline">\det X_j > 0</code>. The form <code class="language-math math-inline">\det</code> on the four-dimensional space of Hermitian matrices has signature <code class="language-math math-inline">(1, 3)</code>. So there is a Hermitian matrix <code class="language-math math-inline">N \ne 0</code> orthogonal to <code class="language-math math-inline">X_1, X_2, X_3</code>, and <code class="language-math math-inline">\det N &#x3C; 0</code>, because a vector orthogonal to one of positive norm has negative norm. Put <code class="language-math math-inline">J = \begin{pmatrix} 0 &#x26; 1 \\ -1 &#x26; 0 \end{pmatrix}</code>. If <code class="language-math math-inline">X</code> is orthogonal to <code class="language-math math-inline">N</code>, then</p>
+<pre><code class="language-math math-display">(N J) \, \overline{X} \, (N J)^* = (-\det N) \, X .</code></pre>
+<p>So <code class="language-math math-inline">g = i N J / \sqrt{-\det N}</code>, which has determinant <code class="language-math math-inline">1</code>, moves the mirror image <code class="language-math math-inline">\overline{q_j}</code> to <code class="language-math math-inline">q_j</code> for all three <code class="language-math math-inline">j</code>. ∎</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/gromov-thurston-volume-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:gromov-thurston-volume</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the volume of a closed hyperbolic 3-manifold is its simplicial volume times the regular ideal tetrahedron</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-straight-volume-fundamental-cycle</li><li>papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume</li><li>papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron</li><li>papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/thurston1978</li><li>references/gromov1982</li><li>references/milnor1982</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HyperbolicVolume.exists_volume_eq_mul_simplicialVolume</dd>
+<dt>text</dt><dd>gromov-thurston-volume-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
