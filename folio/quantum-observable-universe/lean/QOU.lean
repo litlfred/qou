@@ -4391,6 +4391,7 @@ import QOU.MathlibExt.RiemannHurwitz.BringRulings
 import QOU.MathlibExt.RiemannHurwitz.BringTheta
 import QOU.MathlibExt.RiemannHurwitz.BringThetaCharacteristics
 import QOU.MathlibExt.RiemannHurwitz.BringThetaOrbits
+import QOU.MathlibExt.RiemannHurwitz.BringTritangentComplete
 import QOU.MathlibExt.RiemannHurwitz.BringTritangentPlanes
 import QOU.MathlibExt.RiemannHurwitz.BringTwoTorsion
 import QOU.MathlibExt.RiemannHurwitz.CanonicalEmbedding

@@ -214,6 +214,8 @@ export default chapter({
         "bring-h1-theta-model-proof",
         "bring-theta-characteristic-orbits",
         "bring-theta-characteristic-orbits-proof",
+        "bring-tritangent-planes",
+        "bring-tritangent-planes-proof",
         "bring-holomorphic-differentials",
         "bring-holomorphic-differentials-proof",
         "bring-quotient-genus",
