@@ -118,3 +118,6 @@ qou-mfv6 refutes conj:quantum-dilogarithm-binding-energy, so dependents of this 
 First part taken. conj:quantum-dilogarithm (transient trace = Φ_q(z_i)) is false: a trace is additive in the cycle, and both dilogarithms are positive and strictly increasing on (0, 1]. Lean: QOU/LiftingDescent/TransientTraceNotDilog.lean and JetLevelTrace.transient_trace_not_dilog, ordered commutative rings, standard axioms. Branch claude/transient-trace-dilog; owner card pending. Still open here: conj:topological-decomposition-mass (needs a non-additive source for its dilogarithm terms) and the other parts.
 
 Owner tapped "Replace it, merge when checks pass" 12:13Z. PR litlfred/qou#20711, handed to the merge manager.
+
+### Next step (same thread, after #20711 merges): conj:topological-decomposition-mass
+Claim to prove or refute: m(ϱ) = Hol(ϱ_0) + Σ Φ_q(z_i). The mass is additive in ϱ, so m(ϱ) + m(-ϱ) = 0. If the decomposition holds at ϱ and -ϱ with N ≥ 1 coordinates in (0, 1], then Hol(ϱ_0) + Hol(-ϱ_0) = -(positive sums) < 0. This is impossible when Hol is odd, and when Hol is a non-negative number (a norm). Not yet in Lean. To check: whether the text allows -ϱ as a vortex; if only braid images are vortices, use σ^{-n}, n odd, where the Markov trace is unbounded below.
