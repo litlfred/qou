@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-aeon-inheritance/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-aeon-inheritance/_build-record.json"
+      },
+      "slug": "claude-aeon-inheritance",
+      "branch": "claude/aeon-inheritance",
+      "commit": "de3e98df1e3f7b5dfd698e95a0e58fe5fe047dfe",
+      "builtAt": "2026-12-27T12:36:20Z",
+      "pr": 20604,
+      "title": "Settle the aeon-inheritance conjecture with its continuity hypothesis"
+    },
+    {
       "@id": "./claude-project-thread-elq49c/",
       "@type": [
         "prov:Entity",
