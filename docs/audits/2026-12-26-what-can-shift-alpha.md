@@ -1,7 +1,7 @@
 # What can shift 1/α away from its tree value (2026-12-26)
 
 Issue #18438. Follows [the two-loop note](2026-12-23-two-loop-alpha-independence.md). Lean:
-`QOU/Electromagnetism/CouplingShift.lean`, over any commutative ring, no `sorry`.
+`QOU/Electromagnetism/CouplingShift.lean` and `ForwardMotion.lean`, over any commutative ring, no `sorry`.
 No measured value is used. The paper's text is unchanged.
 
 **Every result here is given the added photon field (premise 1), which is conditional.** litlfred said on 2026-12-26, 21:55 UTC, that the
@@ -44,6 +44,43 @@ So the formula needs two statements that nothing given supplies:
 S2 touches the ruling of 2026-11-16 that virtual photons do not exist. In the usual theory the terms in `α` and `α²` are the
 ones with photons that are emitted and absorbed again. The one recorded exception is the constant −3/8 of the Lamb shift.
 
+## Update, 2026-12-27: the constant term has no source in motion or in the paper's pairs
+
+This narrows S1. Lean: `QOU/Electromagnetism/ForwardMotion.lean`, no `sorry`.
+
+**Motion of charges gives nothing, to all orders.** Sum over all closed histories of a charge that hops between points of
+a finite piece of spacetime, each link carrying a factor from the field. The sum is `det(1 − H)`, or its inverse. If every hop is a step of a
+well-founded order, this determinant is 1 for every field (`no_response`). *Why:* such an order has no closed chain, so there is no loop
+whose phase could depend on the field. A single closed loop does see the field (`loop_response`).
+
+The first axiom of `def:quantum-universe` is that the order of braidings is well-founded. To apply it here one
+needs two readings, which are not theorems: that this order is time (the paper calls this an interpretation, `prop:braiding-induced-ordering`),
+and that each hop is one step of it (the crossing clock, adopted on 2026-12-26 for the first-principles derivation only).
+
+**Creating and removing pairs is not excluded by this,** because each of its steps can go forward in time. But in the paper a pair comes from
+*two* photons: the lepton channel of `γ(φ)γ(ψ)` is `φ₀₁ψ₀ + φ₁ψ₀₁` (`def:breit-wheeler-pair-production`), and one photon alone has no term with three
+crossings. So creating a pair is of second order in the photon weights, and creating and removing it is of fourth order (by hand). If the weights are
+read as the field, this response has no second-order part, so `δ = 0`.
+
+| Term of `1/α` | Possible source | Status |
+|---|---|---|
+| `2/(3π)`, free of `α` | a response of second order in the field | none found: motion gives 1, the paper's pairs start at fourth order, harmonic forms have no field energy |
+| `αH(1 − h²α)` | the fourth-order response, averaged over a fluctuating field | the shape is possible; the coefficient is not computed |
+| `cα²` | the same at the next order | not computed |
+
+This does not prove that `2/(3π)` is absent. It says that every source looked at gives zero.
+
+**What is missing now, exactly:**
+
+1. *How the photon weights `φ₀, φ₁, φ₀₁` of three neighbouring strands give the field on the links between them.* Without this neither the second-order
+   nor the fourth-order response is a number.
+2. *How a pair, once made, is removed again, and with which amplitude.* The paper defines the creation only.
+3. *That the photon field fluctuates.* For neutral strands the relation `ab − ba = 1` is now derived by summing over strands (PR 20180). That this
+   mode is the field of premise 1 is not shown.
+
+The remark `rem:vacuum-polarization-virtual-pairs` speaks of virtual pairs that change the coupling. It gives no amplitude. The ruling of
+2026-11-16 excludes virtual photons and does not mention pairs.
+
 ## The zero mode does not give 2/(3π) by the paper's mechanism
 
 `photon-ir-zero-mode-bring-mechanism` takes the shift from the harmonic one-forms of Bring's surface, `b₁/Area = 8/(12π)`.
@@ -76,6 +113,8 @@ was shown not to match. To read S1 this way one needs `ln(Λ/m) = 1`, which noth
 A calculation, not a search: put the paper's charged particles in the photon field of premise 1 and compute the part of their energy that is
 quadratic in the field. This needs (a) which charged states fill the vacuum, (b) how they move from site to site, and
 (c) their mass in units of the lattice spacing. The shared baseline lists (b) as missing. (a) and (c) are not given there either.
+
+*Since 2026-12-27:* for motion alone the answer is zero, given the two readings named in the update.
 
 ## Limits
 
