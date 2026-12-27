@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/prepare-merge.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/bond-sum-mean-over-rings",
+    "sha": "88f1a054e1f0ebe59d937d3c2f94c76aaf47131d",
+    "pr": "claude/bond-sum-mean-over-rings",
+    "run": "52034366497"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/prepare-merge",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "prepare-merge",
+      "title": "/prepare-merge",
+      "description": "Full pre-merge workflow — rebase onto upstream, integrate new content, one-voice review, 100% Lean, then request a Copilot review",
+      "instructionsPath": "skills/local/prepare-merge.md",
+      "instructionLines": 23,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
