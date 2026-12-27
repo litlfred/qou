@@ -478,11 +478,10 @@ export default chapter({
     }),
 
     section({
-      title: "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure",
+      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
       blocks: [
         "atomic-braid-mass-crossing-locality-cpt-intro",
-        "q-holonomy-locality-derivation",
         "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
         "c-from-color-flavor-swap",

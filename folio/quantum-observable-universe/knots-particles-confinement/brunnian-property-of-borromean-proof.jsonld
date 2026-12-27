@@ -15,7 +15,8 @@
   "title": "Proof of the Brunnian property of the Borromean link",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean",
-    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/prop-milnor-triple-number"
   ],
   "cites": [
     "references/kawauchi1996",

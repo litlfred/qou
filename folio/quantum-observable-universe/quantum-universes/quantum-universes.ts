@@ -173,6 +173,8 @@ export default chapter({
         "categorical-hodge-star-exists-proof",
         "categorical-hodge-star-unique",
         "categorical-hodge-star-unique-proof",
+        "quantum-hodge-square",
+        "quantum-hodge-square-proof",
         "poisson-object",
         "outro-quantum-universes",
       ],

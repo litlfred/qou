@@ -42,6 +42,23 @@
         "reviewed_sha": "7e496d03c9f27e43e5694b0a55c515f915cd38a8",
         "evidence": "The text now states the assumption that the Lean class WLambdaChiralBinding carries, b(Z,N) = 2 kappa (Z-N) with one kappa. The conclusion b(Z,N) - b(N,Z) = 4 kappa (Z-N) is QOU.BraidKnot.binding_isovector_mirror_from_chiral. It is arithmetic on the assumption, and the text says so.",
         "notes": "The reviewer also wrote the change."
+      },
+      {
+        "field_hash": {
+          "md": "fb7108c1dd6f",
+          "ts": "0e78a8f5f706",
+          "lean": "7c294aa4d523",
+          "lean_statement": "f4ec107eea12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "nuclear-isospin-20887",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5562579d79d72b1fbf68c2e01c187b94997d242",
+        "evidence": "Re-read statement, proof and binding_isovector_mirror_from_chiral. The Lean derives b(Z,N)-b(N,Z)=4 kappa (Z-N) from the assumed identification; I3=(Z-N)/2 is only the name of the projection, so the slope 4 kappa is unchanged. The text states the identification as an assumption.",
+        "notes": "The reviewer also wrote the change: only the name of the label moved from T3 to the nuclear isospin I3."
       }
     ]
   }

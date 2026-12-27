@@ -3348,6 +3348,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
   { id: "mesland-rennie2024" },
+  { id: "majid2017-hodge-braided-fourier" },
+  { id: "zampini2012-hodge-quantum-spheres" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },

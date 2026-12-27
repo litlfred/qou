@@ -16,11 +16,12 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation",
     "papers/quantum-observable-universe/blocks/thm-kummer-bloch-wigner-identity",
-    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement"
   ],
   "cites": [
     "references/thurston1978",
-    "references/milnor1982",
     "references/riley1972",
     "references/ratcliffe"
   ],

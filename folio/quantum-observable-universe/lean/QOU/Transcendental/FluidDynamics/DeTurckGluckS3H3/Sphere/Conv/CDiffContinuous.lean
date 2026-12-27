@@ -26,7 +26,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 variable {V : S3 → E}
 
 lemma CDiff.continuous {n : ℕ∞} (h : CDiff n V) : Continuous V := by
-  have := h.continuousOn.comp_continuous continuous_v fun x => x.v_ne
+  have := h.continuousOn.comp_continuous continuous_v fun x => x.v_ne_zero
   simpa only [Function.comp_def, ray_v] using this
 
 end QOU.FluidDynamics.S3
