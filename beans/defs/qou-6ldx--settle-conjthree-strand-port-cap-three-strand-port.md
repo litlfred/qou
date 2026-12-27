@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T18:07:18Z
+updated_at: 2026-12-27T18:44:01Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -117,3 +117,10 @@ against full LP on 8Be/12C): 8Be 15/2, 12C 311/27, 16O 52/3, 20Ne 3005/144, 40Ca
 production's face mass P by 17-25 %. Preregistered E1 (LP* >= P) failed. So P is not a fractional
 placement in reading R2: either the geometric-mean face weight exceeds the 3-bond budget, or a face
 is carried by fewer than 3 bonds. Still open: which of the two; edge rule; even split (F38).
+
+## 2026-12-27 19:40Z — source of the face excess (PR 20939, stacked on 20918)
+Exact LP*(b), certified: P needs a budget of 15/4 bonds per nucleon at 8Be, 12C and 16O, 7/2 at 40Ca,
+and at most 4 at 20Ne (B1 pass, B2 fail). With faces carried by the mean of their bonds at budget 3,
+P fits at 12C, 20Ne and 40Ca but not at 8Be (26/3) or 16O (20) (B3 fail). No nucleus-independent
+reading tested reproduces P. Open: the edge rule, the even split (F38), and whether a budget of
+about 15/4 bonds is a choice.
