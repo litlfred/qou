@@ -48,6 +48,6 @@ theorem trace_ne_zero_of_volume_zero {S : Type*} [CommRing S] [Nontrivial S] (φ
     (hε : IsUnit ε) (Φ : E)
     (h : i (ε * massClass q qi wi hqi w hw h0 h1 b + τ Φ) = vacuumVolumeScale hbar 0) : τ Φ ≠ 0 := by
   rw [trace_eq_neg_mass q qi wi hqi w hw h0 h1 hi hbar τ b ε Φ h, neg_ne_zero, Ne, hε.mul_right_eq_zero]
-  exact BraidTraceNeverZero.massClass_ne_zero φ hφ hqi w hw h0 h1 b
+  exact BraidTraceNeverZero.massClass_ne_zero (q := q) (qi := qi) (wi := wi) (φ := φ) (hφ := hφ) hqi w hw h0 h1 b
 
 end QOU.Torsion.NoVolumeMassElement
