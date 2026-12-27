@@ -27,7 +27,7 @@
     "hecke-algebra",
     "adjoint-character"
   ],
-  "leanRef": "qou:QOU.MassTheory.gram_weighted_qvalue",
+  "leanRef": "qou:QOU.Archimedean.gram_weighted_qvalue",
   "text": "gram-weighted-qvalue.md",
   "leanSource": "gram-weighted-qvalue.lean",
   "provenance": "authored"

@@ -1,32 +1,37 @@
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Localization.FractionRing
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.RingTheory.Localization.Away.Basic
+import Mathlib.RingTheory.Polynomial.ScaleRoots
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# A rank-two crossing that slides past a volume form of loop value `δ² ≠ 4` is a Kauffman crossing
+# A rank-two crossing that slides past a volume form is a Kauffman crossing
 
-Let `R` be a domain and let `B`, `A` be two-strand kernels on `R²` (`B k l i j` is the coefficient
+Let `R` be a commutative ring and let `B`, `A` be two-strand kernels on `R²` (`B k l i j` is the coefficient
 of `e_k ⊗ e_l` in `B (e_i ⊗ e_j)`), `d` a bilinear form with inverse `c`. Suppose that
 
 * `B ∘ A = 1`;
 * a strand slides past the form: `d₂₃ B₁₂ = d₁₂ A₂₃` and `d₂₃ A₁₂ = d₁₂ B₂₃`;
 * the form is an eigenvector: `d B = λ d` and `d A = λ' d`;
-* the loop value `δ = Σ d i j c i j` satisfies `δ² ≠ 4`.
+* for the loop value `δ = Σ d i j c i j`, the element `δ² - 4` is not a zero divisor.
 
 Then `B = a + b (c ⊗ d)` with `a b = 1`, `a, b ∈ R` (`exists_eq_kauffman`). So the crossing has the
-two eigenvalues `a` and `λ`. The condition `δ² ≠ 4` cannot be dropped: at `δ = ±2` there are
-crossings with three eigenvalues (`QOU.MassTheory.BridgeASimpleFibreNotHecke`).
+two eigenvalues `a` and `λ`. Over a domain the last condition says `δ² ≠ 4`. It cannot be dropped: at
+`δ = ±2` there are crossings with three eigenvalues (`QOU.MassTheory.BridgeASimpleFibreNotHecke`).
 
-The proof passes to a basis in which both basis vectors are isotropic. It exists over an algebraic
-closure, because the discriminant of `d(v, v)` is `-(δ + 2) det d`, and it separates the
-two orders of `d` because `(δ - 2) det d = -(d₀₁ - d₁₀)²`. There the sliding relations and the
-eigenvector relations are linear and leave two parameters (`Std.kauffman`). The braid relation is
-not used.
+The proof passes to a basis in which both basis vectors are isotropic. It exists over a ring
+`T ⊇ R` in which `δ² - 4` is a unit and the quadratic form `d(v, v)` has a root on a pencil
+(`exists_extension`): a localisation of `R[X]`, with a root of a monic quadratic polynomial adjoined. The
+discriminant of `d(v, v)` is `-(δ + 2) det d` (`Snake.det`), and the basis separates the two orders of
+`d` because `(δ - 2) det d = -(d₀₁ - d₁₀)²`. There the sliding relations and the eigenvector relations are
+linear and leave two parameters (`Std.kauffman`). The two parameters are then written down in `R`.
+The braid relation is not used.
 -/
 
 set_option autoImplicit false
+
+universe u
 
 namespace MathlibExt.RankTwoCrossing
 
@@ -95,6 +100,33 @@ theorem Slides.of_coeff {B A : Ker S} {d : F2 S} {L M : S}
     simp only [cap, op, Fin.sum_univ_two] at eig' ⊢
     linear_combination f 0 0 * eig' 0 0 + f 0 1 * eig' 0 1 + f 1 0 * eig' 1 0 + f 1 1 * eig' 1 1
 
+/-- The relations on basis vectors for a form with a snake identity. It is enough that the form is an eigenvector of `B`:
+the eigenvalue is a unit, and the form is an eigenvector of `A` for its inverse. -/
+theorem Slides.exists_of_coeff {B A : Ker S} {d c : F2 S} {L : S}
+    (inv : ∀ k l i j, ∑ p, ∑ q, B k l p q * A p q i j = if k = i ∧ l = j then 1 else 0)
+    (slide : ∀ i j k m, ∑ l, B m l i j * d l k = ∑ l, d i l * A l m j k)
+    (slide' : ∀ i j k m, ∑ l, A m l i j * d l k = ∑ l, d i l * B l m j k)
+    (eig : ∀ i j, ∑ k, ∑ l, B k l i j * d k l = L * d i j)
+    (hc : ∑ l, c 0 l * d l 0 = 1) : ∃ M, Slides B A d L M := by
+  -- `L * d (A f) = d f`
+  have h1 : ∀ i j, L * ∑ k, ∑ l, A k l i j * d k l = d i j := by
+    intro i j
+    have e00 := inv 0 0 i j; have e01 := inv 0 1 i j; have e10 := inv 1 0 i j; have e11 := inv 1 1 i j
+    have g00 := eig 0 0; have g01 := eig 0 1; have g10 := eig 1 0; have g11 := eig 1 1
+    simp only [Fin.sum_univ_two] at *
+    have h2 : d i j = d 0 0 * (if 0 = i ∧ 0 = j then 1 else 0) + d 0 1 * (if 0 = i ∧ 1 = j then 1 else 0) +
+        d 1 0 * (if 1 = i ∧ 0 = j then 1 else 0) + d 1 1 * (if 1 = i ∧ 1 = j then 1 else 0) := by
+      fin_cases i <;> fin_cases j <;> simp
+    rw [h2]
+    linear_combination -(A 0 0 i j) * g00 - A 0 1 i j * g01 - A 1 0 i j * g10 - A 1 1 i j * g11 + d 0 0 * e00 +
+      d 0 1 * e01 + d 1 0 * e10 + d 1 1 * e11
+  obtain ⟨M, hM⟩ : ∃ M, L * M = 1 := by
+    refine ⟨∑ l, c 0 l * ∑ p, ∑ q, A p q l 0 * d p q, ?_⟩
+    rw [← hc, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => by rw [← h1 l 0]; ring
+  exact ⟨M, Slides.of_coeff inv slide slide' eig fun i j => by
+    linear_combination M * h1 i j - (∑ k, ∑ l, A k l i j * d k l) * hM⟩
+
 /-! ### The normal form in an isotropic basis -/
 
 namespace Std
@@ -108,13 +140,12 @@ def e3 (i j k : Fin 2) : F3 S := fun a b c => if a = i ∧ b = j ∧ c = k then 
 
 variable {B A : Ker S} {x y L M : S}
 
-theorem kauffman [IsDomain S] (h : Slides B A (form x y) L M) (hx : x ≠ 0) (hy : y ≠ 0)
-    (hxy : x ^ 2 ≠ y ^ 2) :
+theorem kauffman (h : Slides B A (form x y) L M) (hx : IsUnit x) (hy : IsUnit y)
+    (hxy : x ^ 2 - y ^ 2 ∈ nonZeroDivisors S) :
     ∃ a b : S, a * b = 1 ∧ ∀ f, (x * y) • op B f =
       (x * y * a) • f + (b * cap (form x y) f) • form x y := by
-  have hD : x ^ 2 - y ^ 2 ≠ 0 := sub_ne_zero.mpr hxy
   have key : ∀ {z : S}, (x ^ 2 - y ^ 2) * z = 0 → z = 0 := fun hz =>
-    (mul_eq_zero.mp hz).resolve_left hD
+    (mul_left_mem_nonZeroDivisors_eq_zero_iff hxy).mp hz
   have ha : ∀ i j k m, _ := fun i j k m => congrFun (h.slide (e3 i j k)) m
   have hb : ∀ i j k m, _ := fun i j k m => congrFun (h.slide' (e3 i j k)) m
   have hB : ∀ i j, _ := fun i j => h.eig (e2 i j)
@@ -122,7 +153,7 @@ theorem kauffman [IsDomain S] (h : Slides B A (form x y) L M) (hx : x ≠ 0) (hy
   have hI := congrFun (congrFun (h.inv (e2 0 0)) 0) 0
   simp only [cap₁₂, cap₂₃, cap, op, op₁₂, op₂₃, form, e3, e2, Fin.sum_univ_two, Fin.forall_fin_two]
     at ha hb hB hA hI
-  simp [hx, hy] at ha hb hB hA hI
+  simp [hx.mul_right_inj, hy.mul_right_inj] at ha hb hB hA hI
   obtain ⟨⟨⟨⟨a1, a2⟩, a3, a4⟩, ⟨a5, a6⟩, a7, a8⟩, ⟨⟨a9, a10⟩, a11, a12⟩, ⟨a13, a14⟩, a15, a16⟩ := ha
   obtain ⟨⟨⟨⟨b1, b2⟩, b3, b4⟩, ⟨b5, b6⟩, b7, b8⟩, ⟨⟨b9, b10⟩, b11, b12⟩, ⟨b13, b14⟩, b15, b16⟩ := hb
   obtain ⟨⟨-, l1⟩, l2, -⟩ := hB
@@ -270,37 +301,82 @@ end Conj
 
 /-! ### An isotropic basis -/
 
-/-- Over a domain in which nonzero elements are invertible and quadratics have roots, a form whose
-quadratic form has nonzero discriminant has a basis of isotropic vectors. -/
-theorem exists_isotropic [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → ∃ z', z * z' = 1)
-    (hroot : ∀ a p r : S, a ≠ 0 → ∃ t, a * t ^ 2 + p * t + r = 0) (d : F2 S)
-    (hdisc : (d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1 ≠ 0) :
+/-- **An isotropic basis from a root.** Let `z` be the inverse of the discriminant of the quadratic form `d (v, v)`, and `t` a
+root of the form on the pencil spanned by `v = (1, X)` and `w = (0, 1)`. Then `t v + w` and its conjugate are isotropic, and the
+square of their determinant is the discriminant. -/
+theorem exists_isotropic (d : F2 S) {X t z : S}
+    (hz : ((d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1) * z = 1)
+    (ht : (d 0 0 + (d 0 1 + d 1 0) * X + d 1 1 * X ^ 2) * t ^ 2 + (d 0 1 + d 1 0 + 2 * d 1 1 * X) * t + d 1 1 = 0) :
     ∃ g h : F2 S, IsInv g h ∧ IsInv h g ∧ pull g d 0 0 = 0 ∧ pull g d 1 1 = 0 ∧
-      g 0 0 * g 1 1 - g 0 1 * g 1 0 ≠ 0 := by
-  suffices H : ∃ p q r s : S, p * s - q * r ≠ 0 ∧
-      d 0 0 * p ^ 2 + (d 0 1 + d 1 0) * (p * r) + d 1 1 * r ^ 2 = 0 ∧
-      d 0 0 * q ^ 2 + (d 0 1 + d 1 0) * (q * s) + d 1 1 * s ^ 2 = 0 by
-    obtain ⟨p, q, r, s, hdet, h1, h2⟩ := H
-    obtain ⟨z, hz⟩ := hinv _ hdet
-    refine ⟨![![p, q], ![r, s]], ![![z * s, -(z * q)], ![-(z * r), z * p]], ?_, ?_, ?_, ?_, ?_⟩
-    · intro a b; fin_cases a <;> fin_cases b <;> simp [Fin.sum_univ_two] <;>
-        first | linear_combination hz | ring1
-    · intro a b; fin_cases a <;> fin_cases b <;> simp [Fin.sum_univ_two] <;>
-        first | linear_combination hz | ring1
-    · simp [pull, Fin.sum_univ_two]; linear_combination h1
-    · simp [pull, Fin.sum_univ_two]; linear_combination h2
-    · simpa using hdet
-  by_cases h0 : d 0 0 = 0
-  · refine ⟨1, -d 1 1, 0, d 0 1 + d 1 0, ?_, ?_, ?_⟩
-    · intro h; apply hdisc; rw [h0]; linear_combination (d 0 1 + d 1 0) * h
-    · rw [h0]; ring
-    · rw [h0]; ring
-  · obtain ⟨t, ht⟩ := hroot (d 0 0) (d 0 1 + d 1 0) (d 1 1) h0
-    refine ⟨t, -(d 0 1 + d 1 0) - d 0 0 * t, 1, d 0 0, ?_, ?_, ?_⟩
-    · intro h; apply hdisc
-      linear_combination (2 * d 0 0 * t + (d 0 1 + d 1 0)) * h - 4 * d 0 0 * ht
-    · linear_combination ht
-    · linear_combination d 0 0 ^ 2 * ht
+      IsUnit (g 0 0 * g 1 1 - g 0 1 * g 1 0) := by
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = d 0 0 + (d 0 1 + d 1 0) * X + d 1 1 * X ^ 2 := ⟨_, rfl⟩
+  obtain ⟨P, hP⟩ : ∃ P, P = d 0 1 + d 1 0 + 2 * d 1 1 * X := ⟨_, rfl⟩
+  rw [← hQ, ← hP] at ht
+  have hsq : (2 * Q * t + P) ^ 2 * z = 1 := by
+    linear_combination hz + 4 * Q * z * ht + (-4 * d 1 1 * z) * hQ + (P + d 0 1 + d 1 0 + 2 * d 1 1 * X) * z * hP
+  obtain ⟨u, hu⟩ : ∃ u, u = (2 * Q * t + P) * z := ⟨_, rfl⟩
+  have hdet : (2 * Q * t + P) * u = 1 := by rw [hu]; linear_combination hsq
+  refine ⟨![![t, -P - Q * t], ![t * X + 1, X * (-P - Q * t) + Q]],
+    ![![u * (X * (-P - Q * t) + Q), -(u * (-P - Q * t))], ![-(u * (t * X + 1)), u * t]], ?_, ?_, ?_, ?_, ?_⟩
+  · intro a b; fin_cases a <;> fin_cases b <;> simp [Fin.sum_univ_two] <;> first | linear_combination hdet | ring1
+  · intro a b; fin_cases a <;> fin_cases b <;> simp [Fin.sum_univ_two] <;> first | linear_combination hdet | ring1
+  · simp [pull, Fin.sum_univ_two]; linear_combination ht - t ^ 2 * hQ - t * hP
+  · simp [pull, Fin.sum_univ_two]
+    linear_combination Q ^ 2 * ht - (-P - Q * t) ^ 2 * hQ - Q * (-P - Q * t) * hP
+  · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
+    exact isUnit_of_mul_eq_one _ u (by linear_combination hdet)
+
+section Extension
+
+open Polynomial
+
+/-- **An extension with a root.** If `u` and the discriminant of `a + p X + c X²` are not zero divisors, then the ring embeds into a
+ring in which `u` is a unit and the form on a pencil has a root. -/
+theorem exists_extension {R : Type u} [CommRing R] {a p c u : R} (hu : u ∈ nonZeroDivisors R)
+    (hd : p ^ 2 - 4 * a * c ∈ nonZeroDivisors R) :
+    ∃ (T : Type u) (_ : CommRing T) (φ : R →+* T) (X t : T), Function.Injective φ ∧ IsUnit (φ u) ∧
+      (φ a + φ p * X + φ c * X ^ 2) * t ^ 2 + (φ p + 2 * φ c * X) * t + φ c = 0 := by
+  let Q : R[X] := C a + C p * X + C c * X ^ 2
+  have hQ : Q ∈ nonZeroDivisors R[X] := by
+    by_contra h
+    obtain ⟨r, hr, h0⟩ := Polynomial.notMem_nonZeroDivisors_iff.1 h
+    have h1 : r * a = 0 := by simpa [Q, coeff_X, coeff_C, coeff_X_pow] using congrArg (fun f => coeff f 0) h0
+    have h2 : r * p = 0 := by simpa [Q, coeff_X, coeff_C, coeff_X_pow] using congrArg (fun f => coeff f 1) h0
+    exact hr ((mul_right_mem_nonZeroDivisors_eq_zero_iff hd).1 (by linear_combination p * h2 - 4 * c * h1))
+  have hu' : (C u : R[X]) ∈ nonZeroDivisors R[X] := by
+    by_contra h
+    obtain ⟨r, hr, h0⟩ := Polynomial.notMem_nonZeroDivisors_iff.1 h
+    have h1 : r * u = 0 := by simpa using congrArg (fun f => coeff f 0) h0
+    exact hr ((mul_right_mem_nonZeroDivisors_eq_zero_iff hu).1 h1)
+  let S := Localization.Away (Q * C u)
+  let ψ : R[X] →+* S := algebraMap _ _
+  have hψ : Function.Injective ψ := IsLocalization.injective S (Submonoid.powers_le.2 (mul_mem hQ hu'))
+  have hunit : IsUnit (ψ (Q * C u)) := IsLocalization.Away.algebraMap_isUnit (Q * C u)
+  rw [map_mul, IsUnit.mul_iff] at hunit
+  obtain ⟨v, hv⟩ := hunit.1.exists_right_inv
+  let f : S[X] := X ^ 2 + C (v * (ψ (C p) + 2 * ψ (C c) * ψ X)) * X + C (v * ψ (C c))
+  have hf : f.Monic := by dsimp only [f]; monicity!
+  have hθ : Function.Injective (AdjoinRoot.of f) := (injective_iff_map_eq_zero _).2 fun r hr => by
+    by_contra h0
+    haveI : Nontrivial S := ⟨r, 0, h0⟩
+    refine hf.not_dvd_of_natDegree_lt (C_ne_zero.2 h0) ?_ (AdjoinRoot.mk_eq_zero.1 hr)
+    have : f.natDegree = 2 := by dsimp only [f]; compute_degree!
+    rw [this, natDegree_C]; exact two_pos
+  refine ⟨AdjoinRoot f, inferInstance, (AdjoinRoot.of f).comp (ψ.comp C), AdjoinRoot.of f (ψ X), AdjoinRoot.root f,
+    hθ.comp (hψ.comp C_injective), by simpa only [RingHom.comp_apply] using hunit.2.map (AdjoinRoot.of f), ?_⟩
+  have h1 : AdjoinRoot.root f ^ 2 + AdjoinRoot.of f (v * (ψ (C p) + 2 * ψ (C c) * ψ X)) * AdjoinRoot.root f +
+      AdjoinRoot.of f (v * ψ (C c)) = 0 := by
+    have := AdjoinRoot.eval₂_root f
+    simpa [f] using this
+  have h2 : AdjoinRoot.of f (ψ (C a) + ψ (C p) * ψ X + ψ (C c) * ψ X ^ 2) * AdjoinRoot.of f v = 1 := by
+    rw [← map_mul, ← map_one (AdjoinRoot.of f), ← hv]; simp [Q]
+  simp only [map_mul, map_add, map_pow, map_ofNat, RingHom.comp_apply] at h1 h2 ⊢
+  linear_combination ((AdjoinRoot.of f) (ψ (C a)) + (AdjoinRoot.of f) (ψ (C p)) * (AdjoinRoot.of f) (ψ X) +
+    (AdjoinRoot.of f) (ψ (C c)) * (AdjoinRoot.of f) (ψ X) ^ 2) * h1 -
+    (((AdjoinRoot.of f) (ψ (C p)) + 2 * (AdjoinRoot.of f) (ψ (C c)) * (AdjoinRoot.of f) (ψ X)) * AdjoinRoot.root f +
+      (AdjoinRoot.of f) (ψ (C c))) * h2
+
+end Extension
 
 /-! ### The theorem -/
 
@@ -338,10 +414,23 @@ theorem snake_symm {d c : F2 S} (h00 : c 0 0 * d 0 0 + c 0 1 * d 1 0 = 1)
   · linear_combination d 1 0 * c00 + d 1 1 * c10
   · linear_combination d 1 0 * c01 + d 1 1 * c11 + hE
 
-/-- The theorem over a domain in which nonzero elements are invertible and quadratics have roots. -/
-theorem exists_eq_kauffman_of_roots [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → ∃ z', z * z' = 1)
-    (hroot : ∀ a p r : S, a ≠ 0 → ∃ t, a * t ^ 2 + p * t + r = 0) {B A : Ker S} {d c : F2 S}
-    {L M : S} (s : Slides B A d L M) (hc : Snake d c) (hδ : cap d c ^ 2 ≠ 4) :
+/-- The determinants of two inverse forms are inverse to each other, and the discriminant of `d (v, v)` is `-(δ + 2) det d`. -/
+theorem Snake.det {d c : F2 S} (hc : Snake d c) :
+    (d 0 0 * d 1 1 - d 0 1 * d 1 0) * (c 0 0 * c 1 1 - c 0 1 * c 1 0) = 1 ∧
+      (d 0 0 * d 1 1 - d 0 1 * d 1 0) * cap d c = 2 * (d 0 0 * d 1 1) - d 0 1 ^ 2 - d 1 0 ^ 2 := by
+  have k00 := hc.left 0 0; have k01 := hc.left 0 1
+  have k10 := hc.left 1 0; have k11 := hc.left 1 1
+  simp only [Fin.sum_univ_two] at k00 k01 k10 k11
+  simp at k00 k01 k10 k11
+  refine ⟨by linear_combination (d 1 0 * c 0 1 + d 1 1 * c 1 1) * k00 + k11 - (d 1 0 * c 0 0 + d 1 1 * c 1 0) * k01, ?_⟩
+  simp only [cap, Fin.sum_univ_two]
+  linear_combination d 0 0 * (d 1 1 * k00 - d 0 1 * k10) + d 0 1 * (d 1 1 * k01 - d 0 1 * k11) +
+    d 1 0 * (d 0 0 * k10 - d 1 0 * k00) + d 1 1 * (d 0 0 * k11 - d 1 0 * k01)
+
+/-- The theorem over a ring in which `δ² - 4` is a unit and the quadratic form has a root on a pencil. -/
+theorem exists_eq_kauffman_of_root {B A : Ker S} {d c : F2 S} {L M X t : S} (s : Slides B A d L M) (hc : Snake d c)
+    (hδ : IsUnit (cap d c ^ 2 - 4))
+    (ht : (d 0 0 + (d 0 1 + d 1 0) * X + d 1 1 * X ^ 2) * t ^ 2 + (d 0 1 + d 1 0 + 2 * d 1 1 * X) * t + d 1 1 = 0) :
     ∃ a b : S, a * b = 1 ∧ ∀ f, op B f = a • f + (b * cap d f) • c := by
   have k00 := hc.left 0 0; have k01 := hc.left 0 1
   have k10 := hc.left 1 0; have k11 := hc.left 1 1
@@ -352,19 +441,14 @@ theorem exists_eq_kauffman_of_roots [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → 
   have c01 : D * c 0 1 = -d 0 1 := by linear_combination d 1 1 * k01 - d 0 1 * k11
   have c10 : D * c 1 0 = -d 1 0 := by linear_combination d 0 0 * k10 - d 1 0 * k00
   have c11 : D * c 1 1 = d 0 0 := by linear_combination d 0 0 * k11 - d 1 0 * k01
-  have hD : D ≠ 0 := by
-    intro h
-    rw [h, zero_mul] at c00 c01 c10 c11
-    have : (1 : S) = 0 := by linear_combination -k00 - c 0 0 * c11 + c 1 0 * c01
-    exact one_ne_zero this
-  have hδD : D * cap d c = 2 * (d 0 0 * d 1 1) - d 0 1 ^ 2 - d 1 0 ^ 2 := by
-    simp only [cap, Fin.sum_univ_two]
-    linear_combination d 0 0 * c00 + d 0 1 * c01 + d 1 0 * c10 + d 1 1 * c11
-  obtain ⟨g, h, H, H', h1, h2, hdet⟩ := exists_isotropic hinv hroot d (by
-    intro h0
-    have : D * (cap d c + 2) = 0 := by linear_combination hδD - h0
-    have h3 := (mul_eq_zero.mp this).resolve_left hD
-    exact hδ (by linear_combination (cap d c - 2) * h3))
+  have hD : IsUnit D := isUnit_of_mul_eq_one _ _ hc.det.1
+  have hδD : D * cap d c = 2 * (d 0 0 * d 1 1) - d 0 1 ^ 2 - d 1 0 ^ 2 := hc.det.2
+  have hdisc : IsUnit ((d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1) := by
+    have h3 : IsUnit ((cap d c + 2) * (cap d c - 2)) := by convert hδ using 1; ring
+    convert (hD.mul (isUnit_of_mul_isUnit_left h3)).neg using 1
+    linear_combination hδD
+  obtain ⟨z, hz⟩ := hdisc.exists_right_inv
+  obtain ⟨g, h, H, H', h1, h2, hdet⟩ := exists_isotropic d hz ht
   have sl := s.conj H H'
   set x := pull g d 0 1 with hx
   set y := pull g d 1 0 with hy
@@ -376,13 +460,12 @@ theorem exists_eq_kauffman_of_roots [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → 
   have hxyD : x * y = -(D * (p * t - q * r) ^ 2) := by
     rw [hx, hy, hDdef]
     linear_combination (d 0 0 * (q * q) + d 0 1 * (q * t) + (d 1 0 * (t * q) + d 1 1 * (t * t))) * h1
-  have hxy0 : x * y ≠ 0 := by
-    rw [hxyD]; exact neg_ne_zero.mpr (mul_ne_zero hD (pow_ne_zero 2 hdet))
-  have hx0 := left_ne_zero_of_mul hxy0
-  have hy0 := right_ne_zero_of_mul hxy0
-  have hne : x ^ 2 ≠ y ^ 2 := by
-    intro h0
-    have h3 : D ^ 2 * (p * t - q * r) ^ 4 * (cap d c ^ 2 - 4) = 0 := by
+  have hxy0 : IsUnit (x * y) := by
+    rw [hxyD]; exact (hD.mul (hdet.pow 2)).neg
+  have hx0 := isUnit_of_mul_isUnit_left hxy0
+  have hy0 := isUnit_of_mul_isUnit_right hxy0
+  have hne : IsUnit (x ^ 2 - y ^ 2) := by
+    have h3 : D ^ 2 * (p * t - q * r) ^ 4 * (cap d c ^ 2 - 4) = (x ^ 2 - y ^ 2) ^ 2 := by
       have e1 : D * (cap d c - 2) = -(d 0 1 - d 1 0) ^ 2 := by rw [mul_sub, hδD, hDdef]; ring
       have e2 : D * (cap d c + 2) = 4 * d 0 0 * d 1 1 - (d 0 1 + d 1 0) ^ 2 := by
         rw [mul_add, hδD, hDdef]; ring
@@ -397,11 +480,10 @@ theorem exists_eq_kauffman_of_roots [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → 
               (((d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1) * (p * t - q * r) ^ 2) := by
             rw [e1, e2]; ring
         _ = (x ^ 2 - y ^ 2) ^ 2 := by rw [← f1, ← f2]; ring
-        _ = 0 := by rw [h0]; ring
-    rcases mul_eq_zero.mp h3 with h4 | h4
-    · exact mul_ne_zero (pow_ne_zero 2 hD) (pow_ne_zero 4 hdet) h4
-    · exact hδ (sub_eq_zero.mp h4)
-  obtain ⟨a, b, hab, hK⟩ := Std.kauffman sl hx0 hy0 hne
+    refine isUnit_of_mul_isUnit_left (y := x ^ 2 - y ^ 2) ?_
+    rw [← pow_two, ← h3]
+    exact ((hD.pow 2).mul (hdet.pow 4)).mul hδ
+  obtain ⟨a, b, hab, hK⟩ := Std.kauffman sl hx0 hy0 hne.mem_nonZeroDivisors
   have hW : G2 g (Std.form x y) = (x * y) • c := by
     funext i j
     fin_cases i <;> fin_cases j <;>
@@ -419,7 +501,7 @@ theorem exists_eq_kauffman_of_roots [IsDomain S] (hinv : ∀ z : S, z ≠ 0 → 
   funext i j
   have h6 := congrFun (congrFun h5 i) j
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h6 ⊢
-  exact mul_left_cancel₀ hxy0 (by linear_combination h6)
+  exact hxy0.mul_left_cancel (by linear_combination h6)
 
 section Map
 
@@ -464,32 +546,23 @@ theorem Slides.map {B A : Ker S} {d : F2 S} {L M : S} (s : Slides B A d L M) :
 
 end Map
 
-/-- **A rank-two crossing that slides past a form of loop value `δ² ≠ 4` is a Kauffman crossing**,
-over any domain. -/
-theorem exists_eq_kauffman {R : Type*} [CommRing R] [IsDomain R] {B A : Ker R} {d c : F2 R}
-    {L M : R} (s : Slides B A d L M) (hc : Snake d c) (hδ : cap d c ^ 2 ≠ 4) :
+/-- **A rank-two crossing that slides past a form is a Kauffman crossing**, over any commutative ring, if `δ² - 4` is not a zero
+divisor for the loop value `δ` of the form. -/
+theorem exists_eq_kauffman {R : Type*} [CommRing R] {B A : Ker R} {d c : F2 R}
+    {L M : R} (s : Slides B A d L M) (hc : Snake d c) (hδ : cap d c ^ 2 - 4 ∈ nonZeroDivisors R) :
     ∃ a b : R, a * b = 1 ∧ ∀ f, op B f = a • f + (b * cap d f) • c := by
-  let K := AlgebraicClosure (FractionRing R)
-  let φ : R →+* K := algebraMap R K
-  have hφ : Function.Injective φ := by
-    have : φ = (algebraMap (FractionRing R) K).comp (algebraMap R (FractionRing R)) :=
-      IsScalarTower.algebraMap_eq R (FractionRing R) K
-    rw [this]
-    exact (algebraMap (FractionRing R) K).injective.comp (IsFractionRing.injective R _)
-  obtain ⟨a, b, hab, h⟩ := exists_eq_kauffman_of_roots (S := K)
-    (d := fun i j => φ (d i j)) (c := fun i j => φ (c i j))
-    (fun z hz => ⟨z⁻¹, mul_inv_cancel₀ hz⟩)
-    (fun a p r ha => by
-      obtain ⟨t, ht⟩ := IsAlgClosed.exists_root (Polynomial.C a * Polynomial.X ^ 2 +
-        Polynomial.C p * Polynomial.X + Polynomial.C r) (by
-          rw [Polynomial.degree_quadratic ha]; decide)
-      exact ⟨t, by simpa using ht⟩)
-    (s.map φ)
+  have hdisc : (d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1 ∈ nonZeroDivisors R := by
+    obtain ⟨h1, h2⟩ := hc.det
+    have h3 : ((d 0 1 + d 1 0) ^ 2 - 4 * d 0 0 * d 1 1) * (-(c 0 0 * c 1 1 - c 0 1 * c 1 0) * (cap d c - 2)) = cap d c ^ 2 - 4 := by
+      linear_combination (cap d c - 2) * (cap d c + 2) * h1 - (c 0 0 * c 1 1 - c 0 1 * c 1 0) * (cap d c - 2) * h2
+    exact (mul_mem_nonZeroDivisors.1 (h3 ▸ hδ)).1
+  obtain ⟨T, _, φ, X, t, hφ, hu, ht⟩ := exists_extension hδ hdisc
+  obtain ⟨a, b, hab, h⟩ := exists_eq_kauffman_of_root (S := T) (X := X) (t := t)
+    (d := fun i j => φ (d i j)) (c := fun i j => φ (c i j)) (s.map φ)
     ⟨fun i k => by simpa [Fin.sum_univ_two, apply_ite φ] using congrArg φ (hc.left i k),
      fun i k => by simpa [Fin.sum_univ_two, apply_ite φ] using congrArg φ (hc.right i k)⟩
-    (by
-      intro h0; apply hδ; apply hφ
-      simpa [cap, Fin.sum_univ_two, map_ofNat] using h0)
+    (by convert hu using 1; simp [cap, Fin.sum_univ_two, map_ofNat])
+    (by simpa only [map_add] using ht)
   have hk : ∀ k l i j, φ (B k l i j) = a * Std.e2 i j k l + b * φ (d i j) * φ (c k l) := by
     intro k l i j
     have := congrFun (congrFun (h (Std.e2 i j)) k) l
