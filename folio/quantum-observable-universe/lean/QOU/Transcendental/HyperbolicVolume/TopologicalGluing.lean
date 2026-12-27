@@ -1,7 +1,9 @@
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.FlatGluingNotHyperbolic
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsIdealVertices
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SumBlochD
-import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeOfRepresentation
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HomologousHyperbolic
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeHyperbolic
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeWithoutCusps
 
 set_option autoImplicit false
 
@@ -34,7 +36,16 @@ from the vertices form a cycle relative to the cusps, and this cycle is plus or 
 * `CuspSystem.sum_iVol_triangulation`: the signed volumes add up to the volume (`SignedVolume`)
 * `CuspSystem.exists_idealVertices`: such cusps exist for every ideal triangulation (`ExistsIdealVertices`)
 * `CuspSystem.sum_blochD_triangulation`: the same with the Bloch–Wigner function of the shapes (`SumBlochD`)
-* `CuspSystem.exists_unit_homologous`: two ideal triangulations have homologous cycles, over any commutative ring
-  (`HomologousTriangulations`)
-* `CuspSystem.sum_iVol_eq_triangulations`: so both compute the volume of every representation (`VolumeOfRepresentation`)
+
+Two ideal triangulations of one 3-manifold compute the same volume for every representation of its group. Here the manifold need
+not be hyperbolic.
+
+* `exists_cuspNbhds`: a triangulation determines the cusps and neighbourhoods of them (`ExistsCuspNbhds`)
+* `exists_lifts_cusps`: the ends of the tetrahedra lie at cusps (`ExistsCusps`)
+* `exists_orientation_tileCycle`: an oriented gluing orients the manifold (`TileOrientation`)
+* `exists_unit_homologous`: two ideal triangulations have homologous cycles, over any commutative ring
+  (`HomologousTriangulations`); `CuspSystem.exists_unit_homologous` for hyperbolic manifolds (`HomologousHyperbolic`)
+* `sum_iVol_eq_triangulations`: so both compute the volume of every representation (`VolumeOfRepresentation`);
+  `CuspSystem.sum_iVol_eq_triangulations` for hyperbolic manifolds (`VolumeHyperbolic`)
+* `exists_cusps_sum_iVol_eq`: the same with no hypothesis on the ends (`VolumeWithoutCusps`)
 -/
