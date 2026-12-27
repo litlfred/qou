@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:47:59Z",
- "generatedBy": "preview-index.yml run 52176323252",
+ "generatedAt": "2026-12-27T21:50:01Z",
+ "generatedBy": "preview-index.yml run 52176477783",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,55 @@
  },
  "prs": [
   {
+   "number": 21011,
+   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dba7b2722f4ccd6e3f9dae66b59d5417c810f9d0",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T21:49:55Z",
+   "createdAt": "2026-12-27T21:05:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21017,
+   "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "51e8fcddeb87646f55b536545d98ce16450ad23a",
+   "branch": "claude/proton-residual-not-partition-sum",
+   "updatedAt": "2026-12-27T21:48:51Z",
+   "createdAt": "2026-12-27T21:12:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21007,
+   "title": "Prove the bar anti-involution of the Hecke algebra, with its Markov trace",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "88513f7839d122920bd9eabcdb1dc847945deb82",
+   "branch": "claude/bar-anti-involution-g0novz",
+   "updatedAt": "2026-12-27T21:48:11Z",
+   "createdAt": "2026-12-27T21:03:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 20785,
    "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
    "stage": "merge",
@@ -44,23 +93,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
-   "number": 21011,
-   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "59a84876a72294d0fe8091d7369fb876309a5356",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T21:43:15Z",
-   "createdAt": "2026-12-27T21:05:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {
@@ -226,23 +258,6 @@
    "thread": {}
   },
   {
-   "number": 20855,
-   "title": "Masbaum's twist theorem: the value at the nodes is proved",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bdff296e6552e6badb73c7444b43ab5d0104e5a6",
-   "branch": "claude/masbaum-twist-g0novz",
-   "updatedAt": "2026-12-27T21:26:28Z",
-   "createdAt": "2026-12-27T16:10:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21020,
    "title": "Atomic braid mass: fix the section bridge left by the crossing-expansion retirement",
    "stage": "merge",
@@ -274,24 +289,6 @@
    }
   },
   {
-   "number": 21017,
-   "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "d0c2942e3423e36e6dcbf196ce784316630bf63c",
-   "branch": "claude/proton-residual-not-partition-sum",
-   "updatedAt": "2026-12-27T21:12:17Z",
-   "createdAt": "2026-12-27T21:12:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21012,
    "title": "Complete the Lean proofs of four pages; semidefinite weak duality over ordered rings",
    "stage": "draft",
@@ -300,18 +297,6 @@
    "branch": "claude/four-pages-complete-lean-g0novz",
    "updatedAt": "2026-12-27T21:05:35Z",
    "createdAt": "2026-12-27T21:05:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21007,
-   "title": "Prove the bar anti-involution of the Hecke algebra, with its Markov trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "88513f7839d122920bd9eabcdb1dc847945deb82",
-   "branch": "claude/bar-anti-involution-g0novz",
-   "updatedAt": "2026-12-27T21:05:06Z",
-   "createdAt": "2026-12-27T21:03:52Z",
    "author": "litlfred",
    "thread": {}
   },
