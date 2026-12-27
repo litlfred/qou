@@ -10279,7 +10279,6 @@ import QOU.Transcendental.MathlibExt.GelfondSchneider.NormExpSumLe
 import QOU.Transcendental.MathlibExt.GelfondSchneider.NormIteratedDerivLe
 import QOU.Transcendental.MathlibExt.GelfondSchneider.OneLeNormMulHouse
 import QOU.Transcendental.MathlibExt.GelfondSchneider.RationalOfExp
-import QOU.Transcendental.MathlibExt.GelfondSchneider.SiegelHalf
 import QOU.Transcendental.MathlibExt.GelfondSchneider.TranscendentalCpow
 import QOU.Transcendental.MathlibExt.GelfondSchneider.TranscendentalExp
 import QOU.Transcendental.MathlibExt.GeneralLinearCohomology
