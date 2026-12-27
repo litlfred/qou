@@ -124,6 +124,8 @@ export default chapter({
         "finite-volume-relative-simplicial-volume-proof",
         "borromean-octahedral-tiling",
         "borromean-octahedral-tiling-proof",
+        "borromean-complement",
+        "borromean-complement-proof",
       ],
     }),
     section({
