@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-8unp5j/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-8unp5j/_build-record.json"
+      },
+      "slug": "claude-project-thread-8unp5j",
+      "branch": "claude/project-thread-8unp5j",
+      "commit": "a8b7d7db4c26c0d15cb388138c164ec16c423360",
+      "builtAt": "2026-12-27T01:32:37Z",
+      "pr": 20307,
+      "title": "Correct the SU(2) examples and the pages that rely on them"
+    },
+    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
