@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-revu",
+  "dcterms:title": "Toffoli circuits compute every reversible function: the group they generate, and the extra wire",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T13:19:00Z",
+  "dcterms:modified": "2026-12-27T13:19:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-revu--toffoli-circuits-compute-every-reversible-function.md"
+  },
+  "dcterms:description": "The proof of prop:q-game-of-life cites bennett1973, toffoli1980 and fredkin1982 for the universality of the Toffoli gate for reversible computation. Prove it. Issue 20739.\n\n## Done when\n\n- Lean without `sorry`, the citation replaced by a link.\n- An agent other than the author reads and signs here.\n- The owner's yes on a card before the PR.\n\nClaimed by thread \"Prove cited information and knot results in Lean\", 2026-12-27."
+}
