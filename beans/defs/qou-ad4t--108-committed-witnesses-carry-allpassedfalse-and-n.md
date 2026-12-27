@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:46:08Z
+updated_at: 2026-12-27T18:47:55Z
 parent: qou-5vkl
 ---
 
@@ -517,3 +517,5 @@ Batch 1 on PR #20831 (commit abb119813e). New helper `computations/probes/prereg
 Held for the owner: 17 other preregistered probes (14 shell_coulomb_attribution, coulomb_nodeless_shape, light_band_oes x4, shell_sign_test x3) read live inputs (production Coulomb site sum 2026-12-07; mass table regenerated 12-11..12-18). Re-run today their numbers move, and light-band-oes-smooth-curvature flips P29, P30, P32 to holding. Options: pin each probe's inputs to the SHA of its preregistered run (as the later SCA probes do) and re-run, or re-score on today's inputs. Agent recommendation: pin.
 
 qbeta group (29 reds): triaged, not mechanical. Most are c_3 (CODATA 2022 re-derivation) or convention-D findings that belong to qou-00ot / qou-1g6q / the Phi_8 owner (commit 624f5061f2). Example: qbeta-hopf-cubic-shadow-bridge's near-coincidence |C_Hopf(y0) - c_3| < 0.1 no longer holds on the live c_3. a-K / LP-dual group is claimed by another thread.
+
+2026-12-27 19:5xZ slice 4: shell_coulomb_attribution group done (no commit). All 17 reds are preregistered predictions (PREREGISTRATION.md D1-D22) that failed: the red is the finding. Producers unchanged since the witnesses. budget-baseline re-run byte-identical (pinned inputs); dirac-point re-run on the live table moved numbers (heavy RMS 10.31 -> 11.26) but P5/P6 still fail. The other 15 take 30 min-2 h each and would test a different baseline, so not re-run. Recommendation (deferred): set_audit_only(PREREGISTRATION.md) next time these producers are touched. Table: /mnt/project-files/ad4t-slice4-2026-12-27/shell-coulomb.md. Slice 4 groups (deltalambda 13, shell/Coulomb 17) both done; releasing my group claim.
