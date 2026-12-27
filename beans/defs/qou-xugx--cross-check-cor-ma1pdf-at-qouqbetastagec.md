@@ -1,6 +1,5 @@
 ---
 # qou-xugx
-$schema: bean/1.0.0
 title: Cross-check cor-ma1.pdf at QOU.QBeta.StageC
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T23:34:51Z
-updated_at: 2026-11-27T14:18:50Z
+updated_at: 2026-12-27T18:01:39Z
 parent: qou-8hur
 ---
 
@@ -32,3 +31,11 @@ The library registration backlog is drained to zero. NOT closing this bean — t
 Blocked: Gasper–Rahman is not in library/, so the section locator in StageCSigma3LiftObligation.lean:54 cannot be checked here. Superseded-premise check against docs/coordination/owner-rulings.md (2026-11-21): none.
 
 Evidence: branch `claude/expo-cite-xcheck-2026-11-21` (issue #8802); findings in docs/audits/2026-11-21-expo-cite-xcheck-findings.md.
+
+
+## 2026-12-27 cite-queue check (branch claude/cite-queue-2026-12-27-b)
+
+Cambridge Core (book page, DOI 10.1017/CBO9780511526251) confirms chapter 7 of the 2nd edition is 'Applications to orthogonal polynomials', pp. 175–216, so a §7.x locator for three-term recurrences is in the right chapter. The section number §7.7 and its 'Askey–Wilson' gloss could NOT be checked: no section-level contents were reachable (Cambridge pages list chapters only; doi.org and crossref are blocked here). Still needs a copy of the book. Nothing edited.
+
+
+PR: https://github.com/litlfred/qou/pull/20913

@@ -1,6 +1,5 @@
 ---
 # qou-u59p
-$schema: bean/1.0.0
 title: Apply 1104.0755v2.pdf at folio/quantum-observable-universe/lean/QOU/Archimedean/AwZeroLocalizat…
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T16:13:04Z
-updated_at: 2026-10-04T15:16:22Z
+updated_at: 2026-12-27T18:01:39Z
 parent: qou-mub3
 ---
 
@@ -33,3 +32,11 @@ STALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `refere
   A connection formula between the Ramanujan function and the q-Airy function
 
 The library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [morita-t2011] as the citation key when you do it.
+
+
+## 2026-12-27 citation half done (cite-queue, branch claude/cite-queue-2026-12-27-b)
+
+Comment-only `-- Ref: [morita-t2011]` added to folio/quantum-observable-universe/lean/QOU/MassTheory/AwZeroLocalization.lean: §2 pp. 4–5 (Jacobi's triple product, checked against library/arxiv-1104.0755v2/sections/sec-001) and the §1 connection formula, proved in §4. Metadata checked on the arXiv abstract page (Morita, Takeshi; 5 Apr 2011). No declaration changed. Left open: using the identity in place of the hand-built theta limit, and the Rouché / argument-principle step for zeta_n, are mathematical work and unproved. PR: see qou-m8gh.
+
+
+PR: https://github.com/litlfred/qou/pull/20913
