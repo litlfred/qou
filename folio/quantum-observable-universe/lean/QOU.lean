@@ -3268,6 +3268,7 @@ import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourEvenPartLevel
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
 import QOU.EightfoldWay.FlavourLevelFourConformal
+import QOU.EightfoldWay.FlavourBringNoSeven
 import QOU.EightfoldWay.FlavourLevelSelection
 import QOU.EightfoldWay.FlavourLocalModuleSU3LevelOne
 import QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan
