@@ -430,6 +430,11 @@
         "agreement": "not-compared",
         "pull_sigma": null
       },
+      "h_lamb_all_orders": {
+        "derivation_status": "conditional",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.7650"
+      },
       "h_lamb_derived_chain": {
         "derivation_status": "conditional",
         "agreement": "discrepant",

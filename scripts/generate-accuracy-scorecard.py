@@ -245,6 +245,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json", "§3.3a, §4 (zero-fit custodial G_F muon lifetime tau_mu +0.054 sigma / +54 ppb, 4L tau_tau +0.32 sigma, weak running sin^2 theta_W(0) +0.10 sigma, & proton weak charge Q_W(p) -0.19 sigma, selected = none, conditional)"),
     ("computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json", "§3.3a, §4 (zero-fit Cloudy Bag muonic-H Lamb shift strictly enclosing CREMA -0.0024%, electronic-H Lamb shift +0.00055 sigma, & positronium o-Ps -0.218 sigma / p-Ps, selected = none, conditional)"),
     ("computations/standard_model/lamb-derived-chain.witness.json", "§3.3a, §4 (H Lamb shift along the derived chain: leading Bethe term + alpha(Z alpha)^5 vacuum polarisation 5 pi/48 + real-state self-energy (139/32 - 2 ln 2) pi, conditional on RealStateCutMoment)"),
+    ("computations/standard_model/lamb-higher-order-terms.witness.json", "§3.3a, §4 (H Lamb shift, all orders: derived chain + recoil, (Z alpha)^6, two-loop, finite size; cited CODATA 2010 coefficients, conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients)"),
     ("computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json", "§3.3a, §4 (zero-fit SI-2019 quantum metrology ladder Z_0 / m_e / mu_N within 0.16 sigma CODATA-22 & 4-experiment alpha-recoil discriminator excluding Berkeley Cs-2018 at 4.73 sigma, selected = none, conditional)"),
     ("computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json", "§3.1a, §4 (zero-fit 2L/3L SM RGE Higgs metastability scale log10(Lambda_inst) = 10.80 coinciding with custodial LR breaking scale M_R to -0.0066 dex, selected = none, conditional)"),
     ("computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json", "§3.1a, §4 (zero-fit baryon octet & decuplet mass spectrum 0.838% mean error across 7 predicted baryons, bag hyperfine bracketing Delta - N, & Lipkin sum-rule -0.53%, selected = none, conditional)"),
@@ -1423,6 +1424,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wrtl = loaded["computations/standard_model/weak-running-and-tau-lifetime-bridge.witness.json"]["data"]
     bsql = loaded["computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json"]["data"]
     ldch = loaded["computations/standard_model/lamb-derived-chain.witness.json"]
+    lhot = loaded["computations/standard_model/lamb-higher-order-terms.witness.json"]
     qmar = loaded["computations/standard_model/quantum-metrology-and-alpha-recoil-bridge.witness.json"]["data"]
     hvst = loaded["computations/standard_model/higgs-vacuum-stability-and-rge-bridge.witness.json"]["data"]
     hods = loaded["computations/standard_model/hadron-octet-decuplet-spectrum-bridge.witness.json"]["data"]
@@ -4187,6 +4189,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"leading Bethe term plus vacuum polarisation $5\\pi/48$ and real-state self-energy $(139/32 - 2\\ln 2)\\pi$ in units $\\alpha(Z\\alpha)^5$; "
         f"recoil, $(Z\\alpha)^6$, proton size and two-loop terms not yet added; "
         f"agreement {_ag('h_lamb_derived_chain', _m(ldch['residual_sigma_exp']))} |"
+    )
+    charge_rows.append(
+        f"| H Lamb shift $2S_{{1/2}}-2P_{{1/2}}$, all orders (derived chain + recoil, $(Z\\alpha)^6$, two-loop, size) | "
+        f"`{_fmt_fixed(_m(lhot['lamb_total_MHz']), 4)} MHz` | `1057.845(9) MHz` | "
+        f"**`{_fmt_fixed(_m(lhot['residual_MHz']) / _m('1057.845') * HUNDRED, 5, signed=True)}%`** | `{_fmt_ppq(_m(lhot['residual_MHz']) / _m('1057.845'))}` | "
+        f"**`{_fmt_fixed(_m(lhot['residual_sigma_exp']), 2, signed=True)}σ`** | "
+        f"{_st('h_lamb_all_orders')} ([witness](computations/standard_model/lamb-higher-order-terms.witness.json)): "
+        f"closed-form coefficients `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['closed-form']), 3, signed=True)} MHz`, tabulated `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['tabulated']), 3, signed=True)} MHz`, "
+        f"model proton size `{_fmt_fixed(_m(lhot['sum_by_class_MHz']['model']), 3, signed=True)} MHz`; "
+        f"agreement {_ag('h_lamb_all_orders', _m(lhot['residual_sigma_exp']))} |"
     )
     charge_rows.append(
         f"| Quantum metrology SI-2019 web & 4-experiment $\\alpha$-recoil discriminator (`Cs-2018` vs `Rb-2020`) | "

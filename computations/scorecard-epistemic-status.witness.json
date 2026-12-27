@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T16:32:50.504715+00:00",
-  "commitSha": "996aab35a99e387411044bdb110ac84100ad1b41",
+  "computedAt": "2026-12-27T16:53:16.279772+00:00",
+  "commitSha": "8e5e38c2874b22da652c02c4510a324640f13e7c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "1480298a2ba7",
-  "scriptCommitSha": "4faf156dfe1077cd575817edb07c503ec7214a64",
+  "scriptHash": "601ca65f7a56",
+  "scriptCommitSha": "42db73531d4f8282a0ba1dd58f9ca52cf78fdf28",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1765,6 +1765,29 @@
         ],
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
+      "h_lamb_all_orders": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/LambHigherOrderTerms.lean",
+        "basis_excerpt": "class TabulatedLambCoefficients",
+        "gloss": "derived chain plus recoil, (Z alpha)^6 self-energy and vacuum polarisation, two-loop and finite size (model r_E^p); closed-form and tabulated coefficients cited from CODATA 2010, conditional on CitedClosedFormCoefficients and TabulatedLambCoefficients",
+        "conjectures": [
+          {
+            "label": "conj:lamb-higher-order-terms",
+            "md": "folio/quantum-observable-universe/observations/lamb-higher-order-terms.md",
+            "lean_ref": "qou:QOU.StandardModel.LambHigherOrderTerms.CitedClosedFormCoefficients",
+            "title": "The higher-order terms of the hydrogen Lamb shift"
+          },
+          {
+            "label": "conj:lamb-self-energy-real-state",
+            "md": "folio/quantum-observable-universe/observations/lamb-self-energy-real-state.md",
+            "lean_ref": "qou:QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
+            "title": "The Lamb self-energy term from real states"
+          }
+        ],
+        "name": "hydrogen Lamb shift, all orders"
+      },
       "h_lamb_derived_chain": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -2878,7 +2901,7 @@
       "Calibration": 3,
       "Derived": 0,
       "Selected": 14,
-      "Conditional": 75,
+      "Conditional": 76,
       "Identification": 1,
       "Unclassified": 7
     },
