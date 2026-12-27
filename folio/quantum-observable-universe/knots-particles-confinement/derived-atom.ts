@@ -5,7 +5,7 @@ export default definition({
   defines: ["derived-atom"],
   title: "Derived atom $\\mathcal{A}(Z, N)$ from pair production",
   lean: {
-    ref: "qou:QOU.Confinement.DerivedAtom",
+    ref: "qou:QOU.Interactions.DerivedAtom",
     validation: "not_checked",
   },
   tags: [

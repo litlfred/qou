@@ -72,6 +72,22 @@
         },
         "reviewed_tree": "740f15194040dd00fb9a1ec25348b659d953d5d8",
         "evidence": "binding-scale-catalan.md:33 new paragraph is a caveat consistent with prop:plancherel-term-7-rescaling (tail prefactor forced to 1/W_{>=4} under def:deep-block-trace-mass, no constant for n>=5), and m_e*8G does not supply it; conjectured value and the 3.7445 MeV comparison boundary unchanged; .ts caveat authorNote matches. Lean binding-scale-catalan.lean:35 bindingScale_value (unchanged) proves only the 8G factorisation, as the narrative says ('the conjectural content is the identification'). Separate pre-existing Lean-rules issue, not from this diff: catalanConstant is a 16-digit decimal literal, not the series the narrative defines."
+      },
+      {
+        "field_hash": {
+          "md": "24bb447c444f",
+          "ts": "2ffa1cea3483",
+          "lean": "29669735e0e1",
+          "lean_statement": "b9da7c78a9fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R21-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_tree": "97050f67b7e65825f45eceda37f539e3c43c8008",
+        "evidence": "binding-scale-catalan.lean:25 catalanConstant := QOU.Transcendental.Volumes.catalanConstant, defined at QOU/Transcendental/MassTheory/VolumeIrrationalityStatements/SummableInvSuccSq.lean:23 as tsum (-1)^n/((2n+1)^2) (no decimal; summability CatalanSummable.lean catalan_summable); checked by rfl against the .md series G = sum_k (-1)^k/(2k+1)^2. bindingScale_value (lean:43) proves bindingScale m_e = 8*G*m_e for all m_e, i.e. the Vol(B3)=8G factorisation the .md calls the non-conjectural part; it does not assert the conjectural identification, which stays open under bean qou-asae (exists, todo). No measured value, no hidden hypotheses. Compiled (leanc, private overlay); #print axioms = propext, Classical.choice, Quot.sound. Strangler clean vs c3ae0672af. Non-blocking: volBorromean (lean:31) is 8G by definition, not tied to the hyperbolic volume in Lean; the .md cites Vol=8G as a known theorem."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -32,7 +32,7 @@
     "shell-closure",
     "refuted"
   ],
-  "leanRef": "qou:QOU.Core.MagicNumbersBring",
+  "leanRef": "qou:QOU.Conjectures.MagicNumbersBring",
   "text": "magic-numbers-bring.md",
   "provenance": "authored"
 }

@@ -13,7 +13,7 @@ export default conjecture({
   title:
     "Unified mass formula: tower + Frobenius co-Casimir correction",
   lean: {
-    ref: "qou:BraidKnotOctonion.knot_mass_unified",
+    ref: "qou:QOU.BraidKnot.knot_mass_unified",
     validation: "not_checked",
   },
   uses: [
