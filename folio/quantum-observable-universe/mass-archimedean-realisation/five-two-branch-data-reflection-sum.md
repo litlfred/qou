@@ -55,4 +55,4 @@ The identity is one equation in the two unknowns $\sum \mathrm{Li}(y)$ and $\sum
 not give the sum rule for the $5_2$ saddle values. That rule needs a second relation, which comes from the five-term
 identity at complex arguments. The continuation of $\mathrm{Li}$ is needed because $|a|^2 = 1/t > 1$, so that $a$ lies
 outside the disc where the power series converges. The equation $y^2 = (1-y)^3$ is the critical-point equation of the
-$5_2$ state integral \cite{garoufalidis-gu-marino2023peacock}.
+$5_2$ state integral at $x = 1$ \cite{garoufalidis-gu-marino2023peacock}.
