@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T03:41:38Z
-updated_at: 2026-12-27T00:17:17Z
+updated_at: 2026-12-27T00:51:11Z
 parent: b9cj
 ---
 
@@ -32,3 +32,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations'.
 
 ## 2026-12-27 00:17Z compile check (so(N) thread)
 Checked at main 2afd6a8a13 with Lean 4.24.0 run directly. ObstructionClassForcesComplexType, ObstructionH2 and ObstructionH2Mathlib compile (exit 0, no sorry). All 25 theorems use at most propext, Classical.choice and Quot.sound. ObstructionH2 proves both hypotheses for classes in H²(Γ; ℤ/3) (obs_dual_holds, obs_congr_holds), and cls_eq_zero_of_cohomologous_neg is unconditional. Gap, so do not close yet: no theorem connects these cocycles to an actual projective representation, and ObstructionDuality has no instance. In progress: for any central extension by an exponent-3 group with an inverting automorphism, a self-dual projective representation lifts to a homomorphism. The relative class in H²(M, ∂M) stays checked by computation only.
+
+
+
+## 2026-12-27 00:51Z
+The missing step is proved as QOU.Eightfold.exists_lift_of_selfDual. For any surjection G → Q with central kernel of exponent 3 and an endomorphism of G inverting the kernel, a self-dual representation into Q lifts to G. It waits on the owner's card; no PR yet. Close this bean when it merges.
