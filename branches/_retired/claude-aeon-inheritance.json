@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-aeon-inheritance",
+  "branch": "claude/aeon-inheritance",
+  "pr": 20604,
+  "prClosedAt": "2026-12-27T13:11:48Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T12:36:20Z",
+    "commit": "de3e98df1e3f7b5dfd698e95a0e58fe5fe047dfe",
+    "base": "79d098609ee46b9f824b0bd26a6e1498540dc2a2",
+    "builder": "agent"
+  }
+}
