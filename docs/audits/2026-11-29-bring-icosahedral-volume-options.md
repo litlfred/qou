@@ -122,6 +122,15 @@ This does not make the Bring map a rewriting complex. Nothing yet says a rewrite
 
 Second round: `QOU/BringsSurface/BringLiftedTriangulation.lean` and `QOU/BringsSurface/BringPermutohedron.lean` (§5a, §5d), all by `decide +kernel`. They use no axioms beyond `propext`.
 
+**Update 2026-12-27, option 1a (issue #20713).** The layered triangulation over the 4-punctured sphere is now a gluing in Lean, with two tetrahedra for each letter.
+
+- `QOU/Core/LayeredGluing/Shapes.lean` (algebra over a commutative ring): labels of the edges with `d e = a² + b²` in every layer give shape parameters that solve the edge equations and the completeness equations, for every cyclic word.
+- `QOU/Transcendental/LayeredGluing/HyperbolicStructure.lean`: if the parameters lie in the upper half plane, the glued space has a complete hyperbolic structure of finite volume, and every tetrahedron has the volume that Lobachevsky's function gives.
+- `QOU/Transcendental/LayeredGluing/FanHyperbolic.lean`: such labels exist for every word RⁿL with n ≥ 1, so for RL, R²L and R⁴L. They are values of the cosine: `y i = cos((i - m) θ) / cos(m θ)` with `m = (n + 2)/2` and `cos(m θ) = i sin θ`.
+- `QOU/Transcendental/LayeredGluing/WordHyperbolic.lean` (`word_hyperbolic`): every cyclic word with both letters has a complete hyperbolic structure of finite volume, and its angles are the unique maximum of the volume among the angle structures. The volume has a maximum (`exists_isBendMax`), the maximum is not on the boundary (`pos_of_isBendMax`), and there the labels of the edges exist (`exists_labels`).
+
+Literature: F. Guéritaud (appendix by D. Futer), Geom. Topol. 10 (2006) 1239–1284, proves the existence for every word with both letters by maximising the volume, and the Lean proof follows this plan; section 9 of the source computes the words RᴺLᴹ for large N and M. The closed formula for RⁿL was derived here from Ptolemy's relations. Still cited: that the glued space is the 4-punctured sphere bundle, so the complement of the closed 3-braid together with its axis.
+
 Everything else above is cited or computed. Work items: `qou-pnzy` (1a), `qou-vhxm` (duals), `qou-0ig1` (2a/2b), `qou-o7hz` (3a), `qou-4f77` (4a), all under `qou-tpzf`.
 
 ## 6. The two-photon model on chiral and anti-chiral q-tetrahedra (owner, 19:35Z)
