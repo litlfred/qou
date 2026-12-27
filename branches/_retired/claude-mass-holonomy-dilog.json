@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-mass-holonomy-dilog",
+  "branch": "claude/mass-holonomy-dilog",
+  "pr": 20782,
+  "prClosedAt": "2026-12-27T15:15:57Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-27T15:52:34Z",
+    "commit": "9c542ece43d17c6aa848e399d5637c8b8b1f3d24",
+    "base": "fd801a8fd109bdc0e842f375fd6b7df07f2bce59",
+    "builder": "agent"
+  }
+}
