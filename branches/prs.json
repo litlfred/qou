@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T23:42:46Z",
- "generatedBy": "preview-index.yml run 52189638315",
+ "generatedAt": "2026-12-27T23:47:34Z",
+ "generatedBy": "preview-index.yml run 52190208178",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,144 @@
   }
  },
  "prs": [
+  {
+   "number": 21081,
+   "title": "Exchange in a trace action: one factor for like pairs means equal weights",
+   "stage": "draft",
+   "labels": [],
+   "head": "6fd5f86d7af718750a6d7617fe7396cb13b7a4d8",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-27T23:46:43Z",
+   "createdAt": "2026-12-27T23:43:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21052,
+   "title": "One Lean theorem stating every item for five algebra pages",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a9b33f86b59e358100d3b6db4a773c75b13cd2d6",
+   "branch": "claude/five-algebra-pages-g0novz",
+   "updatedAt": "2026-12-27T23:46:41Z",
+   "createdAt": "2026-12-27T22:46:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21083,
+   "title": "Symmetric lattices on Bring's surface have rank divisible by four: a theorem replaces the magic-numbers conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "f070f0724f09acf5c1ff20cf90b13df189d63dda",
+   "branch": "claude/bring-lattice-ranks",
+   "updatedAt": "2026-12-27T23:46:03Z",
+   "createdAt": "2026-12-27T23:44:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21075,
+   "title": "Axioms relaxed by an infinitesimal are the strict axioms: one proposition replaces four surreal conjectures",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "53217aaa1c18c73d72d73d2ad7600b6cb4ce1f5f",
+   "branch": "claude/surreal-relaxations-collapse",
+   "updatedAt": "2026-12-27T23:45:51Z",
+   "createdAt": "2026-12-27T23:27:58Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 20814,
+   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "25086ea9e78a2b8bd03176a734cab520641d468a",
+   "branch": "claude/project-thread-ggi35j",
+   "updatedAt": "2026-12-27T23:44:59Z",
+   "createdAt": "2026-12-27T14:45:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
+   }
+  },
+  {
+   "number": 21062,
+   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
+   "stage": "draft",
+   "labels": [],
+   "head": "18fbc4da7032cfa38ab6c3d51c0bc62b406f6706",
+   "branch": "claude/thirteen-pages-g0novz",
+   "updatedAt": "2026-12-27T23:44:58Z",
+   "createdAt": "2026-12-27T23:06:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21055,
+   "title": "One Lean theorem stating every item for eight pages of lifting-and-descent",
+   "stage": "draft",
+   "labels": [],
+   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
+   "branch": "claude/lifting-nine-pages-g0novz",
+   "updatedAt": "2026-12-27T23:43:34Z",
+   "createdAt": "2026-12-27T22:48:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19855,
+   "title": "alpha: two-loop slot spread vs recoil, plus the four follow-ups",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a44ecc8068e686afb35bda3517a499efb596889a",
+   "branch": "claude/project-thread-f05mqy",
+   "updatedAt": "2026-12-27T23:43:33Z",
+   "createdAt": "2026-12-26T12:28:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWz6nT32GCTgsMu5bu9Pjyk"
+   }
+  },
+  {
+   "number": 21073,
+   "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
+   "stage": "draft",
+   "labels": [],
+   "head": "701357b1e27400b0b1f494cdfb30906aaebb421c",
+   "branch": "claude/torus-links-hecke-trace-g0novz",
+   "updatedAt": "2026-12-27T23:43:24Z",
+   "createdAt": "2026-12-27T23:24:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 19854,
    "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
@@ -120,23 +258,6 @@
    }
   },
   {
-   "number": 19855,
-   "title": "alpha: two-loop slot spread vs recoil, plus the four follow-ups",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a44ecc8068e686afb35bda3517a499efb596889a",
-   "branch": "claude/project-thread-f05mqy",
-   "updatedAt": "2026-12-27T23:41:21Z",
-   "createdAt": "2026-12-26T12:28:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWz6nT32GCTgsMu5bu9Pjyk"
-   }
-  },
-  {
    "number": 15875,
    "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
    "stage": "merge",
@@ -149,23 +270,6 @@
    "createdAt": "2026-12-19T11:31:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20814,
-   "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0c29eee7a22b167ce350575f32e5617af417d2ea",
-   "branch": "claude/project-thread-ggi35j",
-   "updatedAt": "2026-12-27T23:40:57Z",
-   "createdAt": "2026-12-27T14:45:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAPHczmWZjVWdMobDEwmCKk"
-   }
   },
   {
    "number": 21077,
@@ -230,24 +334,6 @@
    }
   },
   {
-   "number": 21075,
-   "title": "Axioms relaxed by an infinitesimal are the strict axioms: one proposition replaces four surreal conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "6d127aa46a84eeeb90f2b554d704cbd860b8e0d3",
-   "branch": "claude/surreal-relaxations-collapse",
-   "updatedAt": "2026-12-27T23:28:01Z",
-   "createdAt": "2026-12-27T23:27:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
@@ -265,18 +351,6 @@
    }
   },
   {
-   "number": 21073,
-   "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
-   "stage": "draft",
-   "labels": [],
-   "head": "701357b1e27400b0b1f494cdfb30906aaebb421c",
-   "branch": "claude/torus-links-hecke-trace-g0novz",
-   "updatedAt": "2026-12-27T23:24:26Z",
-   "createdAt": "2026-12-27T23:24:22Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21072,
    "title": "Prove the lemmas on consecutive braid words once, for every monoid",
    "stage": "merge",
@@ -287,45 +361,6 @@
    "branch": "claude/project-thread-eajhj5",
    "updatedAt": "2026-12-27T23:23:49Z",
    "createdAt": "2026-12-27T23:23:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21052,
-   "title": "One Lean theorem stating every item for five algebra pages",
-   "stage": "ready",
-   "labels": [],
-   "head": "51ce109bf453aef0a13a87f3cfce1117210a861c",
-   "branch": "claude/five-algebra-pages-g0novz",
-   "updatedAt": "2026-12-27T23:18:16Z",
-   "createdAt": "2026-12-27T22:46:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21055,
-   "title": "One Lean theorem stating every item for nine pages of lifting-and-descent",
-   "stage": "draft",
-   "labels": [],
-   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
-   "branch": "claude/lifting-nine-pages-g0novz",
-   "updatedAt": "2026-12-27T23:15:57Z",
-   "createdAt": "2026-12-27T22:48:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21062,
-   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "e323d1466e7279a91a7cd07df9e3d60347661be3",
-   "branch": "claude/thirteen-pages-g0novz",
-   "updatedAt": "2026-12-27T23:15:49Z",
-   "createdAt": "2026-12-27T23:06:41Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -421,21 +456,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
-  },
-  {
-   "number": 21033,
-   "title": "Separated supports: the exact count of words after one inductive step",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "179f345b0c25cee0f9e2d28a1abbc1475f34db75",
-   "branch": "claude/separated-support-count",
-   "updatedAt": "2026-12-27T22:59:39Z",
-   "createdAt": "2026-12-27T22:02:19Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20817,
