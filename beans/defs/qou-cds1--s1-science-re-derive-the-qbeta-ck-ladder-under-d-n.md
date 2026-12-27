@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-27T23:05:00Z
+updated_at: 2026-12-27T23:30:00Z
 parent: qou-wxhi
 targets:
     - 'conj:binding-qbeta-complex-volume'
@@ -9003,3 +9003,6 @@ Needed y: 0.8804 (production E0), 0.8891 (order zero). Question stays open; no L
 
 ## 2026-12-27 23:05Z stalled-claim takeover (thread "Drain stability beans, slice 4 of 5", https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX)
 The 2026-12-22 claim (claude/project-thread-y44opg) has had no activity for 5 days; its PR #17349 merged 2026-12-22. Taken over on the coordinator's relay. Context changed since: the scored Q_beta cell is now the conditional zero-rung base of QOU.QBeta.DecayConjectures (0.349879 MeV, -55.3 %), so the needed block weight from 12-22 (0.8804 production E0) must be re-read before any new probe. Next: a card to the owner on the next round (no compute before preregistration).
+
+## 2026-12-27 23:30Z second literature pass (no compute)
+Doc: docs/audits/2026-12-27-cds1-literature-pass-2.md (PR #20785, commit 18711c5d92). Live target re-read: scored cell = DecayConjectures zero-rung base; |eps| needed 0.1721 (tower E0) / 0.1869 (order-zero E0), factor 2.236 on fV3, which the D ladder cannot supply. sqrt(5) coincidence recorded as not adoptable. New sources: CVC Ward identity arXiv:1309.4434 (names the missing input: scalar charge x quark-mass splitting, derives neither); nucl-th/0105043 (vector charge moves <= ~4e-5). Verdict scope (a): no literature-fixed single object predicts |eps|. Preregistration card to the owner: keep open and stop probing (rec.) / CVC Lean conjecture class / ingest first.
