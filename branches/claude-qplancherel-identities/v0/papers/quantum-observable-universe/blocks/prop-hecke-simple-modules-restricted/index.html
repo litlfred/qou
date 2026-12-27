@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:hecke-simple-modules-restricted</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-simple-modules-restricted",
+  "kind": "proposition",
+  "title": "The simple modules of the Hecke algebra are labelled by restricted partitions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-murphy-basis"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-simple-modules-restricted"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/mathas1999"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "root-of-unity",
+    "simple-modules",
+    "cellular",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_classification_anyRing",
+  "text": "hecke-simple-modules-restricted.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:hecke-simple-modules-restricted</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-hecke-simple-modules-restricted</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:hecke-simple-modules-restricted">en/quantum-observable-universe/#prop:hecke-simple-modules-restricted</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The simple modules of the Hecke algebra are labelled by restricted partitions.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> a unit, and <code class="language-math math-inline">H_n = H_n(R, q)</code> the Hecke algebra with generators <code class="language-math math-inline">T_i</code>, the braid relations and <code class="language-math math-inline">(T_i - q)(T_i + 1) = 0</code>, with the elements <code class="language-math math-inline">x_\lambda</code> and the anti-involution <code class="language-math math-inline">h \mapsto h^*</code> of <a href="../../../../../en/quantum-observable-universe/#prop:murphy-basis">the Murphy basis</a>. Write <code class="language-math math-inline">[m] = 1 + q + \cdots + q^{m-1}</code>.</em></p>
+<p><em>For <code class="language-math math-inline">\lambda \vdash n</code> let <code class="language-math math-inline">H^{>\lambda}</code> be the two-sided ideal generated by the <code class="language-math math-inline">x_\mu</code> with <code class="language-math math-inline">\mu</code> lexicographically larger than <code class="language-math math-inline">\lambda</code>, and let <code class="language-math math-inline">S^\lambda</code> be the submodule of <code class="language-math math-inline">H_n / H^{>\lambda}</code> generated by <code class="language-math math-inline">x_\lambda</code>. It carries the bilinear form with <code class="language-math math-inline">\langle a x_\lambda, b x_\lambda\rangle\, x_\lambda \equiv x_\lambda a^* b\, x_\lambda \pmod{H^{>\lambda}}</code>. Its radical is a submodule; put <code class="language-math math-inline">D^\lambda = S^\lambda / \operatorname{rad} S^\lambda</code>. Call <code class="language-math math-inline">\lambda</code></em> restricted for <code class="language-math math-inline">q</code> <em>if <code class="language-math math-inline">[m] \neq 0</code> whenever <code class="language-math math-inline">1 \leq m \leq \lambda_i - \lambda_{i+1}</code> for some <code class="language-math math-inline">i</code> (with <code class="language-math math-inline">\lambda_i = 0</code> beyond the last row).</em></p>
+<ol>
+<li><em>If <code class="language-math math-inline">[m] = 0</code> for some <code class="language-math math-inline">1 \leq m \leq \lambda_i - \lambda_{i+1}</code>, the form on <code class="language-math math-inline">S^\lambda</code> is zero.</em></li>
+<li><em>If <code class="language-math math-inline">[m]</code> is a unit for all <code class="language-math math-inline">1 \leq m \leq \lambda_i - \lambda_{i+1}</code> and all <code class="language-math math-inline">i</code>, the form on <code class="language-math math-inline">S^\lambda</code> has a value that is a unit.</em></li>
+<li><em>Let <code class="language-math math-inline">R</code> be a field. The modules <code class="language-math math-inline">D^\lambda</code>, for <code class="language-math math-inline">\lambda \vdash n</code> restricted for <code class="language-math math-inline">q</code>, are simple and pairwise non-isomorphic, and every simple <code class="language-math math-inline">H_n</code>-module is isomorphic to one of them.</em></li>
+<li><em>Let <code class="language-math math-inline">R</code> be any commutative ring. Every simple <code class="language-math math-inline">H_n(R, q)</code>-module is isomorphic to <code class="language-math math-inline">D^\lambda</code> over <code class="language-math math-inline">R/\mathfrak{m}</code> for exactly one pair of a maximal ideal <code class="language-math math-inline">\mathfrak{m}</code> of <code class="language-math math-inline">R</code> and a partition <code class="language-math math-inline">\lambda \vdash n</code> restricted for <code class="language-math math-inline">q \bmod \mathfrak{m}</code>, and each of these is simple.</em></li>
+</ol>
+<p>If some <code class="language-math math-inline">[m]</code> is zero and <code class="language-math math-inline">e</code> is the least such <code class="language-math math-inline">m \geq 1</code>, then <code class="language-math math-inline">\lambda</code> is restricted for <code class="language-math math-inline">q</code> exactly when <code class="language-math math-inline">\lambda_i - \lambda_{i+1} &#x3C; e</code> for every <code class="language-math math-inline">i</code>. Such a <code class="language-math math-inline">\lambda</code> is called <code class="language-math math-inline">e</code>-restricted. If no <code class="language-math math-inline">[m]</code> is zero, every partition is restricted. Over a field, <code class="language-math math-inline">e</code> is the order of <code class="language-math math-inline">q</code> when <code class="language-math math-inline">q \neq 1</code> is a root of unity, and the characteristic when <code class="language-math math-inline">q = 1</code> and the characteristic is positive. For generators with <code class="language-math math-inline">\sigma_i^2 = (q - q^{-1})\sigma_i + 1</code> put <code class="language-math math-inline">T_i = q\sigma_i</code>; the parameter is then <code class="language-math math-inline">q^2</code>.</p>
+<p>For <code class="language-math math-inline">n = 4</code> and <code class="language-math math-inline">e = 2</code> the restricted partitions are <code class="language-math math-inline">(2,1,1)</code> and <code class="language-math math-inline">(1^4)</code>, so <code class="language-math math-inline">H_4</code> has two simple modules, against five for generic <code class="language-math math-inline">q</code>. Item 3 is due to Dipper and James <span class="cite" data-keys="dipper-james1986">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dipper-james1986/">Dipper and James 1986</a>]</span>; see also <span class="cite" data-keys="mathas1999">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/mathas1999/">Mathas 1999</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-simple-modules-restricted.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/hecke-simple-modules-restricted.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:hecke-simple-modules-restricted</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The simple modules of the Hecke algebra are labelled by restricted partitions</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-murphy-basis</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-hecke-simple-modules-restricted</dd>
+<dt>cites</dt><dd><ul><li>references/dipper-james1986</li><li>references/mathas1999</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hecke-algebra</li><li>root-of-unity</li><li>simple-modules</li><li>cellular</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.BraidKnot.MurphyRestricted.simple_classification_anyRing</dd>
+<dt>text</dt><dd>hecke-simple-modules-restricted.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

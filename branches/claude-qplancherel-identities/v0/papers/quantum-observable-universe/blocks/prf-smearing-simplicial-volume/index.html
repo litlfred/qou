@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:smearing-simplicial-volume</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-smearing-simplicial-volume",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:smearing-simplicial-volume",
+  "kind": "proof",
+  "title": "Proof that smearing bounds the simplicial seminorm of a top class from above",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume"
+  ],
+  "cites": [
+    "references/thurston1978"
+  ],
+  "leanRef": "qou:MathlibExt.Smearing.Straight.mul_gromovNorm_le",
+  "text": "smearing-simplicial-volume-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-smearing-simplicial-volume/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:smearing-simplicial-volume</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-smearing-simplicial-volume</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:smearing-simplicial-volume">en/quantum-observable-universe/#prf:smearing-simplicial-volume</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that smearing bounds the simplicial seminorm of a top class from above.</strong> A cycle with small norm must consist of simplices on which <code class="language-math math-inline">\Phi</code> is almost as large as possible, all with the same sign. Thurston's idea <span class="cite" data-keys="thurston1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span> is to take all translates <code class="language-math math-inline">g v</code> of one good simplex <code class="language-math math-inline">v</code> at once, with the measure on <code class="language-math math-inline">G</code> as weights, and to cancel their faces against those of the translates of the mirror image <code class="language-math math-inline">v'</code>. This gives a cycle made of a continuous family of simplices. To get a finite singular cycle, we move the vertices of each translate to the nearest points, roughly speaking, of one orbit of <code class="language-math math-inline">\Gamma</code>. This moves them by a bounded distance only, and robustness says that such a move does not spoil the value of <code class="language-math math-inline">s</code>.</p>
+<p><strong>Step 1: rounding.</strong> There is a map <code class="language-math math-inline">\kappa \colon Y \to \Gamma</code> with <code class="language-math math-inline">\kappa(\gamma y) = \gamma \kappa(y)</code> and with Borel level sets, such that for a fixed point <code class="language-math math-inline">x_0 \in Y</code> all points <code class="language-math math-inline">y</code> satisfy <code class="language-math math-inline">d(y, \kappa(y) x_0) \le C</code> for one constant <code class="language-math math-inline">C</code>. To define it, choose finitely many open balls <code class="language-math math-inline">B_1, \dots, B_m</code> on each of which <code class="language-math math-inline">p</code> is injective and whose images cover the compact space <code class="language-math math-inline">M</code>. For a point <code class="language-math math-inline">y</code> take the first ball that meets the orbit <code class="language-math math-inline">\Gamma y</code>. It contains exactly one point <code class="language-math math-inline">\gamma^{-1} y</code> of the orbit, because <code class="language-math math-inline">p</code> is injective on the ball, and <code class="language-math math-inline">\gamma</code> is unique because <code class="language-math math-inline">\Gamma</code> acts freely. Put <code class="language-math math-inline">\kappa(y) = \gamma</code>. The rule depends on the orbit only, so <code class="language-math math-inline">\kappa</code> is equivariant. The set where <code class="language-math math-inline">\kappa = \gamma</code> is the union over <code class="language-math math-inline">i</code> of the sets <code class="language-math math-inline">\gamma B_i \setminus \bigcup_{j &#x3C; i} \Gamma B_j</code>. It is a Borel set, because <code class="language-math math-inline">\gamma B_i</code> and <code class="language-math math-inline">\Gamma B_j</code> are open. The points <code class="language-math math-inline">y</code> and <code class="language-math math-inline">\kappa(y) x_0</code> are as far apart as a point of one of the finitely many balls is from <code class="language-math math-inline">x_0</code>, and this is bounded.</p>
+<p><strong>Step 2: weights.</strong> For a tuple <code class="language-math math-inline">v = (v_0, \dots, v_r)</code> of points of <code class="language-math math-inline">Y</code> and a tuple <code class="language-math math-inline">\gamma = (\gamma_0, \dots, \gamma_r)</code> in <code class="language-math math-inline">\Gamma</code> let</p>
+<pre><code class="language-math math-display">m_v(\gamma) = \mu \{ g \in G : \kappa(g v_i) = \gamma_i \text{ for all } i \} .</code></pre>
+<p>This is the amount of translates of <code class="language-math math-inline">v</code> that round to <code class="language-math math-inline">\gamma</code>. It is finite, since <code class="language-math math-inline">g v_0</code> stays within <code class="language-math math-inline">C</code> of <code class="language-math math-inline">\gamma_0 x_0</code>. The weights have three properties, one for each kind of invariance.</p>
+<ul>
+<li><em>Left invariance</em> gives <code class="language-math math-inline">m_v(\gamma' \gamma) = m_v(\gamma)</code> for <code class="language-math math-inline">\gamma' \in \Gamma</code>, since <code class="language-math math-inline">\gamma'</code> acts as an element of <code class="language-math math-inline">G</code> and <code class="language-math math-inline">\kappa</code> is equivariant. So <code class="language-math math-inline">m_v</code> is a function on the orbits of tuples under <code class="language-math math-inline">\Gamma</code>. It is nonzero on finitely many orbits only: if <code class="language-math math-inline">\kappa(g v_i) = \gamma_i</code> for all <code class="language-math math-inline">i</code>, then <code class="language-math math-inline">\gamma_0^{-1} \gamma_i x_0</code> is within a bounded distance of <code class="language-math math-inline">x_0</code>. Only finitely many elements of <code class="language-math math-inline">\Gamma</code> do this, because closed balls of <code class="language-math math-inline">Y</code> are compact and <code class="language-math math-inline">p</code> is injective on small balls.</li>
+<li><em>Additivity</em> of <code class="language-math math-inline">\mu</code> gives that the sum of <code class="language-math math-inline">m_v(\gamma)</code> over all values of the entry <code class="language-math math-inline">\gamma_i</code>, with the other entries fixed, is the weight of the remaining entries for the tuple <code class="language-math math-inline">v</code> without <code class="language-math math-inline">v_i</code>. So a face of the family of weights of <code class="language-math math-inline">v</code> is the family of weights of the face of <code class="language-math math-inline">v</code>.</li>
+<li><em>Right invariance</em> gives <code class="language-math math-inline">m_{g_0 v} = m_v</code> for <code class="language-math math-inline">g_0 \in G</code>. The weights depend only on the congruence class of <code class="language-math math-inline">v</code>.</li>
+</ul>
+<p><strong>Step 3: the smeared cycle.</strong> The simplex <code class="language-math math-inline">\sigma_\gamma = p \circ \operatorname{str}(\gamma_0 x_0, \dots, \gamma_d x_0)</code> of <code class="language-math math-inline">M</code> depends only on the orbit of <code class="language-math math-inline">\gamma</code>. For the tuples <code class="language-math math-inline">v</code>, <code class="language-math math-inline">v'</code> of the robustness condition, with the constant <code class="language-math math-inline">C</code> of Step 1 and some <code class="language-math math-inline">b</code> with <code class="language-math math-inline">0 &#x3C; b &#x3C; V</code>, put</p>
+<pre><code class="language-math math-display">z = \sum_{[\gamma]} \bigl( m_v(\gamma) - m_{v'}(\gamma) \bigr) \, \sigma_\gamma ,</code></pre>
+<p>a finite sum over orbits. It is a cycle. To see this, fix <code class="language-math math-inline">i</code> and an orbit of <code class="language-math math-inline">d</code>-tuples, represented by <code class="language-math math-inline">\delta</code>. The orbits of <code class="language-math math-inline">(d+1)</code>-tuples with this <code class="language-math math-inline">i</code>-th face correspond to the values in <code class="language-math math-inline">\Gamma</code> of the dropped entry, put into <code class="language-math math-inline">\delta</code> at the place <code class="language-math math-inline">i</code>: they are different orbits because an element of <code class="language-math math-inline">\Gamma</code> that fixes the tuple <code class="language-math math-inline">\delta</code> is <code class="language-math math-inline">1</code>. So by additivity the <code class="language-math math-inline">i</code>-th faces of the simplices in <code class="language-math math-inline">z</code> contribute the difference of the weights of the <code class="language-math math-inline">i</code>-th faces of <code class="language-math math-inline">v</code> and <code class="language-math math-inline">v'</code>. These two faces are related by an element of <code class="language-math math-inline">G</code>, so by right invariance their weights are equal.</p>
+<p><strong>Step 4: norm and value.</strong> Let <code class="language-math math-inline">W = \mu\{g : \kappa(g v_0) = 1\}</code>. The sum of <code class="language-math math-inline">m_v(\gamma)</code> over all orbits is <code class="language-math math-inline">W</code>, since each orbit contains one tuple with <code class="language-math math-inline">\gamma_0 = 1</code>. The sum for <code class="language-math math-inline">v'</code> is <code class="language-math math-inline">\mu\{g : \kappa(g v'_0) = 1\}</code>, which is <code class="language-math math-inline">W</code> too, because <code class="language-math math-inline">v'_0</code> is a translate of <code class="language-math math-inline">v_0</code>. Hence <code class="language-math math-inline">\lVert z \rVert_1 \le 2W</code>, where <code class="language-math math-inline">\lVert \cdot \rVert_1</code> is the sum of the absolute values of the coefficients.</p>
+<p>If <code class="language-math math-inline">g</code> rounds <code class="language-math math-inline">v</code> to <code class="language-math math-inline">\gamma</code>, then <code class="language-math math-inline">\Phi(\sigma_\gamma) = s(\gamma_0 x_0, \dots, \gamma_d x_0) = s(g^{-1} \gamma_0 x_0, \dots, g^{-1} \gamma_d x_0)</code>, and <code class="language-math math-inline">g^{-1} \gamma_i x_0</code> is within <code class="language-math math-inline">C</code> of <code class="language-math math-inline">v_i</code>, because <code class="language-math math-inline">\gamma_i x_0</code> is within <code class="language-math math-inline">C</code> of <code class="language-math math-inline">g v_i</code>. By robustness <code class="language-math math-inline">\Phi(\sigma_\gamma) \ge b</code>. In the same way <code class="language-math math-inline">\Phi(\sigma_\gamma) \le -b</code> if <code class="language-math math-inline">g</code> rounds <code class="language-math math-inline">v'</code> to <code class="language-math math-inline">\gamma</code>. The negative sign of <code class="language-math math-inline">m_{v'}</code> in <code class="language-math math-inline">z</code> turns both into positive contributions, so <code class="language-math math-inline">\Phi(z) \ge 2 W b</code>.</p>
+<p>The number <code class="language-math math-inline">W</code> is positive. Otherwise all sets <code class="language-math math-inline">\{g : \kappa(g v_0) = \gamma\}</code> would have measure zero, by left invariance. These sets cover <code class="language-math math-inline">G</code>. There are countably many of them, because for each <code class="language-math math-inline">n</code> only finitely many <code class="language-math math-inline">\gamma \in \Gamma</code> move <code class="language-math math-inline">x_0</code> by at most <code class="language-math math-inline">n</code>, as in Step 2. So <code class="language-math math-inline">\mu</code> would be zero.</p>
+<p><strong>Step 5: comparison with <code class="language-math math-inline">\alpha</code>.</strong> Since <code class="language-math math-inline">\alpha</code> spans <code class="language-math math-inline">H_d(M; \mathbb{R})</code>, the class of <code class="language-math math-inline">z</code> is <code class="language-math math-inline">r \alpha</code> for a real number <code class="language-math math-inline">r</code>. The functional <code class="language-math math-inline">\Phi</code> vanishes on boundaries, so <code class="language-math math-inline">r \Phi(\alpha) = \Phi(z) \ge 2 W b > 0</code>. In particular <code class="language-math math-inline">r \ne 0</code>. On the other hand <code class="language-math math-inline">\lvert r \rvert \, \lVert \alpha \rVert \le \lVert z \rVert_1 \le 2W</code>. Together</p>
+<pre><code class="language-math math-display">\lvert r \rvert \, b \, \lVert \alpha \rVert \;\le\; 2 W b \;\le\; \lvert r \rvert \, \lvert \Phi(\alpha) \rvert ,</code></pre>
+<p>so <code class="language-math math-inline">b \lVert \alpha \rVert \le \lvert \Phi(\alpha) \rvert</code> for all <code class="language-math math-inline">b</code> with <code class="language-math math-inline">0 &#x3C; b &#x3C; V</code>, and the claim follows. If <code class="language-math math-inline">V \le 0</code> there is nothing to prove. ∎</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/smearing-simplicial-volume-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:smearing-simplicial-volume</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that smearing bounds the simplicial seminorm of a top class from above</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-smearing-simplicial-volume</dd>
+<dt>cites</dt><dd>references/thurston1978</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Smearing.Straight.mul_gromovNorm_le</dd>
+<dt>text</dt><dd>smearing-simplicial-volume-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
