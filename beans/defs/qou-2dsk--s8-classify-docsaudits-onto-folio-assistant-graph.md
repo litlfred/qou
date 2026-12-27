@@ -35,3 +35,6 @@ Platform work (folio-assistant graph kinds), not qou content. Not drained in the
 
 ## 2026-12-27 claimed and re-measured (thread "Drain stability epic, third sibling")
 docs/audits holds 5,375 files on main 29edf2a17e (3,884 on 2026-12-07); the 12-07 table and script are no longer in /mnt/project-files. A rough re-run (rules by name, then first heading; untagged .md defaults to content) gives content 4,097, qa-reports 469, beans-surveys 316, beans-notes 267, attestations 221, unclear 5. Table and script: /mnt/project-files/docs-audits-split-2026-12-27/. Nothing moved; the move is an owner card, posted after the co63 card is answered.
+
+
+2026-12-27 (thread Drain stability epic, third sibling): owner card "Move 484 unlinked now" (475 after a stricter check). Moved 310 QA reports to cat/cat-harness/qa-reports archive/docs-audits/ (5e023e0c97) and 165 surveys to beans/surveys/docs-audits/. qou PR #20945 removes them from main; docs/audits/MOVED-2026-12-27.md maps each file. Remaining: 301 referenced QA reports and surveys (240 named in code) move in batches after their references are repointed; the attestation, note and content classes are not started.

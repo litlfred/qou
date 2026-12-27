@@ -55,3 +55,6 @@ qou.json declares schemas/ (typology `schemas`), with schemas/schemas.json namin
 
 ## 2026-12-22 — schemas/ half merged (PR #17675, 1f70d40258)
 Left: docs/, which must be split first (owner, 2026-10-04).
+
+
+2026-12-27 (thread Drain stability epic, third sibling): owner card "Move 484 unlinked now" (475 after a stricter check). Moved 310 QA reports to cat/cat-harness/qa-reports archive/docs-audits/ (5e023e0c97) and 165 surveys to beans/surveys/docs-audits/. qou PR #20945 removes them from main; docs/audits/MOVED-2026-12-27.md maps each file. Remaining: 301 referenced QA reports and surveys (240 named in code) move in batches after their references are repointed; the attestation, note and content classes are not started.
