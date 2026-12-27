@@ -38,3 +38,4 @@ Type 4 is for d > 0 (erratum (e)) and forms that vanish at all cusps (erratum (g
 General lemmas that others can use: Watson's lemma for `IsBorelLaplaceSum` (`watson`), a function holomorphic near a Borel disc
 is the Borel–Laplace sum of its Taylor series (`isBorelLaplaceSum_taylor`), weight-one slash in the Borel plane
 (`IsBorelLaplaceSum.moebius`).
+- 2026-12-27. Owner card tap 10:57Z "Open it, merge when checks pass". PR 20566 opened, head 2fca5ef184b9d0331248f289d2d5216380fbc979 (DR-3386).

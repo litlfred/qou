@@ -31,3 +31,4 @@ series has no limit there. The remark after the theorem, that the proof does not
 - [ ] (3) the limit formula
 - [ ] Theorem 1.4 (torus-knot characters)
 - [ ] No sorry, standard axioms only, ratchets clean, merged
+- 2026-12-27. Theorems 1.2 and 1.4 are proved in Lean (scratch files, axioms propext, Classical.choice, Quot.sound). Theorem 1.2 assumes only the vertical limits which the strange identity gives; Theorem 1.4 assumes nothing. Next: arrange into repository files, checks, card. Corollary 1.5 is open.
