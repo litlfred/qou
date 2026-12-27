@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-project-thread-l02lr3/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-l02lr3/_build-record.json"
+      },
+      "slug": "claude-project-thread-l02lr3",
+      "branch": "claude/project-thread-l02lr3",
+      "commit": "4662703da07bf057e50b84f9211a17de7cb3f190",
+      "builtAt": "2026-12-27T14:28:45Z",
+      "pr": 20052,
+      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
+    },
+    {
       "@id": "./claude-project-thread-r2g0xi/",
       "@type": [
         "prov:Entity",
@@ -20,22 +36,6 @@
       "builtAt": "2026-12-27T13:26:34Z",
       "pr": 20679,
       "title": "Define the W boson as the charged weak triplet, and derive the W and Z masses from it"
-    },
-    {
-      "@id": "./claude-project-thread-l02lr3/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-l02lr3/_build-record.json"
-      },
-      "slug": "claude-project-thread-l02lr3",
-      "branch": "claude/project-thread-l02lr3",
-      "commit": "9f0cb0d78963016e2ce35bb21208c027f3f16c93",
-      "builtAt": "2026-12-27T13:03:51Z",
-      "pr": 20052,
-      "title": "Frame coaction: universal in axiom 2, adjoint on the aether"
     },
     {
       "@id": "./claude-project-thread-rordpb/",
