@@ -18,7 +18,6 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Filter Topology
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing QOU.Core.SlTwoForm
 
 /-- **The field that compares two frame fields.** -/

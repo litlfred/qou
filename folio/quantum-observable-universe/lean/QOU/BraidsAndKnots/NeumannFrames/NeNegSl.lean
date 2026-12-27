@@ -14,7 +14,6 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Filter Topology
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicManifoldVolume
 
 theorem ne_neg_sl (g : SL2C) : g ≠ -g := fun h => by

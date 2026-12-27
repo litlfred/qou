@@ -13,7 +13,6 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Filter Topology
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicManifoldVolume
 
 theorem mem_sign {c : SL2C} : c ∈ Subgroup.zpowers (-1 : SL2C) ↔ c = 1 ∨ c = -1 := by

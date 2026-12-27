@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open MeasureTheory Set
+open Set
 
 /-- The square of the distance to the first axis. -/
 def axisSq (y : Fin 3 → ℝ) : ℝ := y 1 ^ 2 + y 2 ^ 2

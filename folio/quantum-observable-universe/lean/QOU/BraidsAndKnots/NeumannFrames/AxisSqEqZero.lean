@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open MeasureTheory Set Metric Filter Topology Function
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction

@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 namespace QOU.HyperbolicVolume.Neumann
 
-open Set MeasureTheory Filter Topology
+open Set
 open QOU.Core.SlTwoEntries QOU.Core.SlTwoForm QOU.Core.SphereForm
 open QOU.Archimedean.HyperbolicManifoldVolume QOU.Core.MobiusDivisionRing
 
