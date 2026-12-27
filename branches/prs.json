@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:10:12Z",
- "generatedBy": "preview-index.yml run 52171460017",
+ "generatedAt": "2026-12-27T21:17:49Z",
+ "generatedBy": "preview-index.yml run 52172757788",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,53 @@
   }
  },
  "prs": [
+  {
+   "number": 21018,
+   "title": "N48: nucleons on FCC is a choice again, with a proof of what is enough",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "f23dfa44ce24a3c521aff4f7093a52831426642a",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-27T21:16:58Z",
+   "createdAt": "2026-12-27T21:16:56Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21011,
+   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
+   "stage": "ready",
+   "labels": [],
+   "head": "20638e31a86c164a5900778e03ba1b1d4bf23a45",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-27T21:13:33Z",
+   "createdAt": "2026-12-27T21:05:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21017,
+   "title": "Prove that the proton tower residual is not a partition sum, and retire the conjecture",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "d0c2942e3423e36e6dcbf196ce784316630bf63c",
+   "branch": "claude/proton-residual-not-partition-sum",
+   "updatedAt": "2026-12-27T21:12:17Z",
+   "createdAt": "2026-12-27T21:12:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
   {
    "number": 20955,
    "title": "sin\u00b2\u03b8 = 3/8: derive one swap factor from the exclusion principle, and fix row F8",
@@ -104,18 +151,6 @@
    "branch": "claude/four-pages-complete-lean-g0novz",
    "updatedAt": "2026-12-27T21:05:35Z",
    "createdAt": "2026-12-27T21:05:33Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21011,
-   "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
-   "stage": "draft",
-   "labels": [],
-   "head": "20638e31a86c164a5900778e03ba1b1d4bf23a45",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T21:05:10Z",
-   "createdAt": "2026-12-27T21:05:10Z",
    "author": "litlfred",
    "thread": {}
   },
