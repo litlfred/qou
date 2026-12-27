@@ -14,9 +14,9 @@ $$
 2. *Vortex lines go to vortex lines. If a curve $\gamma$ satisfies $\gamma' = (\omega_0/\rho_0)(\gamma)$, then the curve $\gamma_t = \varphi_t \circ \gamma$ satisfies $\gamma_t' = (\omega_t/\rho_t)(\gamma_t)$.*
 3. *Two particles never meet: $\varphi_t$ is injective for every $t \in I$. The derivative $D\varphi_t(x)$ is invertible at every point.*
 
-Consider disjoint closed vortex lines at time $0$, at points where $\omega_0 \neq 0$. By items 2 and 3 they stay disjoint closed vortex lines, without self-intersections, and their tangent vectors never vanish. As $t$ varies, this is an isotopy of smooth links. So the knot type of the link does not change.
+4. *Let $L \subset \mathbb{R}^3$ be a union of finitely many disjoint closed vortex lines at time $0$, at points where $\omega_0 \neq 0$. Then $\varphi_t(L)$ is a union of disjoint closed vortex lines at time $t$, and there is an ambient isotopy of $\mathbb{R}^3$, by diffeomorphisms of class $C^2$, that carries $L$ to $\varphi_t(L)$. So the type of the link does not change.*
 
-The first step of the proof holds in every real normed space $E$ with a symmetric continuous bilinear form $B$ in place of the scalar product. For vectors $a$, $b$ put
+The first step of the proof holds in every real normed space $E$ with a symmetric continuous bilinear form $B$ in place of the scalar product. Let $v$, $h$ and $\varphi$ be defined on $I \times E$, with the same smoothness as before. For vectors $a$, $b$ put
 $$
   \Omega_t(a, b) = B(\partial_a v, b) - B(\partial_b v, a),
 $$
