@@ -341,7 +341,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/b68ba0b0dfdd5ffcf278c1aed481340f6b8618cb}{\texttt{b68ba0b0d}})}
+\date{2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/4f03196b926f918061150ac671b41117448338a5}{\texttt{4f03196b9}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -360,7 +360,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-26 (commit \href{https://github.com/litlfred/qou/commit/b68ba0b0dfdd5ffcf278c1aed481340f6b8618cb}{\texttt{b68ba0b0d}})}
+{\large 2026-12-27 (commit \href{https://github.com/litlfred/qou/commit/4f03196b926f918061150ac671b41117448338a5}{\texttt{4f03196b9}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1640,6 +1640,13 @@ F27 & External cosmological background boundary parameters: COBE/FIRAS $T_{\math
 F28 & Empirical proton Zemach radius ($r_Z \approx 1.045\;\mathrm{fm}$) and external CODATA 2022 proton magnetic moment $\mu_p$ in precision hydrogen $21\text{-}\mathrm{cm}$ hyperfine splitting: \textbf{retired}, replaced by QOU's own Cloudy-Bag form-factor convolution and two-body pion-cloud $\mu_p^{\mathrm{QOU}}$. Over every ordered commutative ring (\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Cloudy\allowbreak{}Bag\allowbreak{}Zemach\allowbreak{}Radius\allowbreak{}And\allowbreak{}Pure21cm\allowbreak{}Hyperfine}), the exact unequal-scale Sachs-dipole contour-residue Zemach radius $r_Z^{\mathrm{dip}}(\Lambda_E, \Lambda_M) =\allowbreak{} (3\Lambda_E^4 +\allowbreak{} 9\Lambda_E^3\Lambda_M +\allowbreak{} 11\Lambda_E^2\Lambda_M^2 +\allowbreak{} 9\Lambda_E\Lambda_M^3 +\allowbreak{} 3\Lambda_M^4)/(\Lambda_E\Lambda_M(\Lambda_E+\allowbreak{}\Lambda_M)^3)$ satisfies the strict sum-of-squares arithmetic-mean bound $16 P_{\mathrm{dip}}(\Lambda_E, \Lambda_M) -\allowbreak{} 35(\Lambda_E+\allowbreak{}\Lambda_M)^4 =\allowbreak{} (\Lambda_E -\allowbreak{} \Lambda_M)^2(13\Lambda_E^2 +\allowbreak{} 30\Lambda_E\Lambda_M +\allowbreak{} 13\Lambda_M^2) \ge\allowbreak{} 0$, exact monopole–dipole–ball shape hierarchy, and exact Friar third-moment identity $\langle r^3\rangle_{(2)}^{\mathrm{dip}} =\allowbreak{} 3\,r_Z^{\mathrm{dip}}\langle r_E^2\rangle$. Evaluated on QOU's Cloudy-Bag radii $(r_E^{p,\mathrm{QOU}}, r_M^{p,\mathrm{QOU}})$ with zero external inputs, this yields $r_Z^{\mathrm{QOU}} =\allowbreak{} 1.06800\;\mathrm{fm}$ ($1.06558\text{–}1.07043\;\mathrm{fm}$, $-0.38\sigma$ vs CREMA 2013), $\langle r^3\rangle_{(2)}^{\mathrm{QOU}} =\allowbreak{} 2.257\;\mathrm{fm}^3$ ($-0.08\sigma$ vs CREMA 2013), $\delta_Z^{\mathrm{QOU}} =\allowbreak{} -40.34\;\mathrm{ppm}$, and pure-QOU $\nu_{21}^{\mathrm{QOU}} =\allowbreak{} 1429.89\;\mathrm{MHz}$ ($+0.67\,\%$ vs H-maser, zero CODATA $\mu_p$ or empirical $r_Z$ input) & \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{Two-loop Bloch–Schwinger fine-structure fixed point} and \hyperref[prose:accuracy-dashboard]{accuracy dashboard} & Conditional on \texttt{F20}: inherits the open choice of $R_{\mathrm{Bor}}$, which is not derived (former status: Retired (derived from QOU Cloudy-Bag $(r_E^{p,\mathrm{QOU}}, r_M^{p,\mathrm{QOU}}, \mu_p^{\mathrm{QOU}})$; \texttt{external-\allowbreak{}formula-\allowbreak{}ratchet} \texttt{F28:\allowbreak{} 1 -\allowbreak{}> 0})) \\
 F29 & Former outside continuum effective-theory and macroscopic physics formulas (standard continuum QED, QCD, electroweak, ChPT/VMD, GR, nuclear, and quantum statistical-mechanics laws) evaluated at QOU constants: \textbf{retired (\texttt{64 -\allowbreak{}> 0})}. All \texttt{63/\allowbreak{}63} baseline probes (plus \texttt{12} bonus probes) are now derived from QOU's discrete substrate (\refterm{named-choice-n64}{N64} and \refterm{named-choice-n28}{N28}) across \texttt{19} sorry-free, axiom-free ring-first Lean 4 modules (\texttt{QOU.\allowbreak{}\{Standard\allowbreak{}Model,Nuclear\}.\allowbreak{}QOUSubstrate*}, registered in \texttt{QOU.\allowbreak{}lean}) paired with \texttt{19} passing \texttt{0}-float companion witnesses, machine-checked by \texttt{scripts/\allowbreak{}external-\allowbreak{}formula-\allowbreak{}ratchet.\allowbreak{}py} & \hyperref[prose:accuracy-dashboard]{Accuracy dashboard} and \hyperref[prose:sm-params-intro]{Standard Model parameter ledger} & External formula: the Lean takes the continuum laws as hypotheses and the probes are unchanged (former status: Retired (\texttt{64 -\allowbreak{}> 0}; all \texttt{63/\allowbreak{}63} baseline + \texttt{12} bonus probes machine-checked across \texttt{19} sorry-free ring-first Lean 4 discrete-substrate modules \& \texttt{19} passing witnesses)) \\
 F30 & Former external experimental hadron masses (PDG 2024 $M_K, M_\rho, M_\omega, M_\Delta, M_D, M_B, M_Z$) and nuclear $Q$-values (AME2020 $Q_\alpha^{\mathrm{AME}}, Q_\beta^{\mathrm{AME}}, Q_{\mathrm{cluster}}^{\mathrm{AME}}, Q_{p/2p}^{\mathrm{AME}}$) used as kinematic or phase-space inputs on hybrid decay-width, tunneling, and scattering arms: \textbf{retired (\texttt{15 -\allowbreak{}> 0})}. Across Parts 1–3, all \texttt{15/\allowbreak{}15} probes — including all 7 production nuclear probes, \texttt{bcs\_\allowbreak{}alpha}, \texttt{alpha\_\allowbreak{}spectrum}, \texttt{nuclear\_\allowbreak{}wave12} (\texttt{0.\allowbreak{}4135 dex} RMS + end-to-end pure-QOU \texttt{arm\_\allowbreak{}E}), \texttt{she\_\allowbreak{}alpha\_\allowbreak{}chains} (\texttt{1.\allowbreak{}757\%} med $Q_\alpha^{\mathrm{QOU}}$, \texttt{0.\allowbreak{}980 dex} pure-QOU), \texttt{sirlin\_\allowbreak{}delta\_\allowbreak{}r}, and the final 3 blocked-quasiparticle probes (\texttt{c2\_\allowbreak{}qbeta\_\allowbreak{}blocked\_\allowbreak{}nilsson\_\allowbreak{}orbital}, \texttt{blocked\_\allowbreak{}quasiparticle\_\allowbreak{}qbeta} across \texttt{6,622} staggerings, and \texttt{two\_\allowbreak{}sided\_\allowbreak{}blocked\_\allowbreak{}qbeta} across \texttt{13,418} staggerings with 45-dps FLINT Arb BCS solvers) — have been switched to pure-QOU reduced masses $\mu_{\mathrm{QOU}}$ and explicit \texttt{comparison\_\allowbreak{}boundary\_\allowbreak{}experimental} targets (\texttt{0} \texttt{F30} hits remaining; \texttt{7 /\allowbreak{} 9} Strangler F-IDs retired at \texttt{0}, \texttt{90.\allowbreak{}4\%} baseline reduction \texttt{105/\allowbreak{}136 -\allowbreak{}> 11/\allowbreak{}13}) & \hyperref[prose:accuracy-dashboard]{Accuracy dashboard} and \hyperref[prose:sm-params-intro]{Standard Model parameter ledger} & External input: the change renamed the inputs and reads PDG masses back from the comparison dictionary (former status: Retired (\texttt{15 -\allowbreak{}> 0}; all \texttt{15/\allowbreak{}15} probes switched to pure-QOU $\mu_{\mathrm{QOU}}$ \& explicit \texttt{comparison\_\allowbreak{}boundary\_\allowbreak{}experimental}; \texttt{0} \texttt{F30} hits remaining)) \\
+F31 & The factor $2$ and the offset $12$ in the proton relation $m_p =\allowbreak{} 2\,m_\mu F_{\mathrm{Bor}} -\allowbreak{} 12\,m_e$. The readings $2 = \dim V_{(2,1)}$ and $12 =\allowbreak{} 2\,F_{\mathrm{Bor}}(1) =\allowbreak{} 2\,\lvert\mathfrak{S}_3\rvert$ match the integers and do not derive them. The relation is used to solve for $q_0$, so the proton mass cannot test it, and $q_0$ moves when either integer moves & \hyperref[conj:proton-borromean-assembly]{Proton Borromean mass assembly} & Selected: fitted input of the $q_0$ calibration \\
+F32 & The power $q^{-3}$ in the normaliser $[3]_q!/q^3$ of the Borromean observable. It is the Schur element of the sign character; the trivial character gives $q^{+3}$, and invariance under $q \mapsto q^{-1}$ gives $q^0$. All three equal $6$ at $q = 1$, so the classical limit does not choose & \hyperref[rem:f-bor-borromean-observable-normaliser]{The normaliser as a Schur element} & Selected \\
+F33 & The rule that gives a braid word its hyperbolic volume. The muon relation uses $\mathrm{Vol}(4_1)$, but the muon word closes to $T(2,4)$, which has no hyperbolic volume; $4_1$ is read off the connector $\mu e^{-1}$, and the same rule does not extend to the tau & \hyperref[conj:muon-lepton-relation]{Lepton relation for the muon mass} & Open \\
+F34 & The mass readout: that the mass assigned to a braid class by the \hyperref[def:mass-identity]{mass identity} is its inertia under a boost. No action of boosts on braid classes is defined, so the inertia has no independent definition & \hyperref[conj:braid-boost-inertial-equivalence]{Braid-boost inertial equivalence} & Open \\
+F35 & The value $q_0$, solved from the measured ratio $m_p/m_e$, and the premise that it is real with $q_0 > 1$. No equation internal to the model fixes $q_0$ & \hyperref[conj:proton-borromean-assembly]{Proton Borromean mass assembly} & Fit \\
+F36 & The coupling $\alpha = q^{-1}/([9]_q[10]_q)$: that the electromagnetic carriers are the two torus knots whose genus equals the genus $4$ of Bring's surface, that each contributes the $q$-integer of its crossing number, and that the two factors multiply. The classification of the genus-$4$ torus knots is proved; the three statements are not & \hyperref[prop:em-coupling-projection]{Electromagnetic coupling projection}, \hyperref[prop:force-carrier-bring-uniqueness]{genus-$4$ torus knots} & Open \\
+F37 & The fall-off of a bond with distance: the amplitude of each crossing strand is multiplied by a fixed factor per unit of separation. The length is part of \refterm{named-choice-n47}{N47}; the exponential shape is this further premise & \hyperref[conj:folded-yukawa-shell-term]{Shell term of the folded-Yukawa well} & Conditional on the named range hypothesis \\
 \bottomrule
 \end{longtable}
 
@@ -11136,7 +11143,7 @@ A \textbf{Reeb step} is a morphism $\varphi_u \colon A \to A$ such that:
   \item \textbf{Normalization:} the step preserves the contact form, $\varTheta \circ \varphi_u =\allowbreak{} \varTheta$.
 \end{enumerate}
 
-The subscript $u$ names the unit by which the step acts on the weight grading: on a weight-$n$ element, $\varphi_u$ multiplies by $u^{n}$. No periodicity is required. The two definitions that follow name two specialisations: the thermal step $\varphi_{q^{-2}}$, which is never periodic on a charged element when $q > 1$, and the charge step $\varphi_\zeta$ with $\zeta$ of finite order $\Omega$, for which $\varphi_\zeta^{\Omega} =\allowbreak{} \mathrm{id}_A$.
+The subscript $u$ names the unit by which the step acts on the weight grading: on a weight-$n$ element, $\varphi_u$ multiplies by $u^{n}$. No periodicity is required. The two definitions that follow name two specialisations: the thermal step $\varphi_{q^{-2}}$, which is never periodic on a nonzero element of nonzero weight when $q > 1$, and the charge step $\varphi_\zeta$ with $\zeta$ of finite order $\Omega$, for which $\varphi_\zeta^{\Omega} =\allowbreak{} \mathrm{id}_A$. They use different weight gradings of $A$.
 
 When $\mathbf{C}$ is preadditive and $\otimes$ is additive in each variable, the \textbf{\defterm{categorical-reeb-derivation}{categorical Reeb derivation}} of $\varphi_u$ is the difference
 
@@ -11158,7 +11165,7 @@ The derivation is a difference, not a derivative: an untwisted Leibniz rule $\xi
   \label{def:reeb-thermal-circle}
   \blockannot[compiled]{def:reeb-thermal-circle}{QOU.Core.ReebStepReadings.thermalStep}{quantum-observable-universe/quantum-observable-universes/reeb-thermal-circle.md}
   \uses{def:categorical-reeb-derivation, def:quantum-gauge-group}
-Let $A =\allowbreak{} \bigoplus_{n \in \mathbb{Z}} A_n$ be the weight grading by the \refterm{maximal-torus}{maximal torus}, and for a unit $u$ of the ground ring let $\varphi_u$ be the Reeb step that multiplies $A_n$ by $u^n$ (\hyperref[def:categorical-reeb-derivation]{categorical Reeb derivation}).
+The \refterm{maximal-torus}{maximal torus} acts on $A$ from the left and from the right. The two actions commute, so $A$ has a left weight $\ell$ and a right weight $r$; assume that $\ell$ and $r$ always have the same parity, as they do on $\mathcal{O}_q(\mathrm{SU}(2))$. Let $A =\allowbreak{} \bigoplus_{n \in \mathbb{Z}} A_n$ be the grading by half the sum of the left and right torus weights, $n = (\ell + r)/2$, and for a unit $u$ of the ground ring let $\varphi_u$ be the Reeb step that multiplies $A_n$ by $u^n$ (\hyperref[def:categorical-reeb-derivation]{categorical Reeb derivation}).
 
 The \textbf{\defterm{reeb-thermal-circle}{thermal circle}} of the Reeb grading is the family of steps generated by the \textbf{thermal step}
 
@@ -11166,7 +11173,7 @@ The \textbf{\defterm{reeb-thermal-circle}{thermal circle}} of the Reeb grading i
   \sigma_q \;=\; \varphi_{q^{-2}}, \qquad \sigma_q(a) = q^{-2n}\,a \quad (a \in A_n).
 \]
 
-On $\mathcal{O}_q(\mathrm{SU}(2))$ this is the modular automorphism of the Haar state $h$, the point $\chi_{q^{-1}}$ of the maximal torus acting on both sides, and it satisfies the twisted trace identity
+On $\mathcal{O}_q(\mathrm{SU}(2))$ the matrix generators $\alpha, \beta, \gamma, \delta$ have $(\ell, r) =\allowbreak{} (1,1), (1,-1), (-1,1), (-1,-1)$, so $n = 1, 0, 0, -1$ and the thermal step fixes $\beta$ and $\gamma$. It is the modular automorphism of the Haar state $h$, the point $\chi_{q^{-1}}$ of the maximal torus acting on both sides, and it satisfies the twisted trace identity
 
 \[
   h(xy) = h\bigl(y\,\sigma_q(x)\bigr)
@@ -11176,14 +11183,14 @@ On $\mathcal{O}_q(\mathrm{SU}(2))$ this is the modular automorphism of the Haar 
 
 \textbf{Reading.} In physical language, $\tau$ is Euclidean time, the period of the thermal circle is the inverse temperature, and Osterwalder--Schrader reflection is the $\mathbb{Z}_2$ on this circle. These are readings, not hypotheses of the definition.
 
-\textbf{Not periodic.} For $q > 1$ in an ordered ground field, $\sigma_q$ is never periodic on a nonzero element of nonzero weight. A step of finite order is periodic, so the two are different steps of the same grading; they commute and share the weight $n$.
+\textbf{Not periodic.} For $q > 1$ in an ordered ground field, $\sigma_q$ is never periodic on a nonzero element of nonzero weight. A step of finite order is periodic, so no such step is the thermal step on these elements.
 \end{definition}
 
 \begin{definition}[{Charge circle of the Reeb grading}]
   \label{def:reeb-charge-circle}
   \blockannot[compiled]{def:reeb-charge-circle}{QOU.Core.ReebStepReadings.chargeStep}{quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md}
   \uses{def:categorical-reeb-derivation, def:reeb-thermal-circle}
-Let $A =\allowbreak{} \bigoplus_{n \in \mathbb{Z}} A_n$ and $\varphi_u$ be as in the \hyperref[def:reeb-thermal-circle]{thermal circle}.
+Let $A =\allowbreak{} \bigoplus_{n \in \mathbb{Z}} A_n$ be the grading by the right weight $r$ of the \refterm{maximal-torus}{maximal torus} alone, $n = r$, and let $\varphi_u$ be its Reeb step, which multiplies $A_n$ by $u^n$. This is the circle action whose quotient is the Hopf fibration. The \hyperref[def:reeb-thermal-circle]{thermal circle} uses a different grading, $(\ell + r)/2$ with $\ell$ the left weight.
 
 The \textbf{\defterm{reeb-charge-circle}{charge circle}} of the Reeb grading is the cyclic group of \textbf{charge steps}
 
@@ -11196,7 +11203,7 @@ Conversely, if some charge-type step $\varphi_u$ returns a nonzero $a \in A_n$ t
 
 \textbf{Reading.} In physical language this is the electromagnetic $U(1)$, and the charge is the momentum along it. That identification and the length of the circle are pending.
 
-\textbf{Relation to the thermal circle.} Charge steps and the thermal step commute and act on the same weights. With a single grading there is one generator $\xi$, so the modular operator and the charge operator are both functions of $\xi$; separating temperature from charge as independent directions would need a second, independent grading.
+\textbf{Relation to the thermal circle.} Charge steps and the thermal step commute, because the left and right torus actions do. They belong to independent gradings: the charge is $r$, and the thermal step reads $(\ell + r)/2$. On $\mathcal{O}_q(\mathrm{SU}(2))$ the generators $\beta$ and $\gamma$ have charge $-1$ and $1$ but thermal weight $0$, so the thermal step fixes them, while $\alpha\beta$ has charge $0$ and thermal weight $1$. Neither weight is a function of the other, and the left weight is the second grading that separates temperature from charge.
 \end{definition}
 
 \begin{definition}[{Categorical $q$-Lie bracket}]
@@ -27937,7 +27944,7 @@ and multiplicativity of the norm $(a_1^2 +\allowbreak{} b_1^2)(a_2^2 +\allowbrea
 \begin{theorem}[{Askey--Wilson $q$-Heun accessory bijection on $(2, 1)$ kite heads, unimodular $T_d$ cometric cancellation of linear anisotropy drift, and the shaped $2 \leftrightarrow 3$ Pachner Regge cocycle}]
   \label{thm:spacetime-aw3-unimodular-td-pachner}
   \blockannot[compiled]{thm:spacetime-aw3-unimodular-td-pachner}{QOU.Spacetime.OpenInterfaceClosures.spacetime_open_interface_closures_package}{quantum-observable-universe/q-geometry/spacetime-aw3-unimodular-td-pachner.md}
-  \uses{def:categorical-reeb, def:categorical-q-reeb-flow, thm:reeb-hodge-continuum-maxwell-limit, prop:q-cell-fcc-deficit-closed-form, prop:huygens-q-geodesic-caustic-and-belt-folding}
+  \uses{def:categorical-reeb, def:categorical-q-reeb-flow, thm:reeb-hodge-continuum-maxwell-limit, prop:q-cell-fcc-deficit-closed-form, prop:huygens-q-geodesic-caustic-and-belt-folding, prop:colour-cubic-inversion-symmetry}
 Let $R$ be a commutative ring, and let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$ with quantum-two parameter $\delta := q + q^{-1}$. Denote by $\mathrm{Mat}_2(R)$ the four-coordinate associative $R$-algebra of $2 \times 2$ arrays over $R$ with trace $\operatorname{Tr}\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr) :=\allowbreak{} a +\allowbreak{} d$ and identity $I :=\allowbreak{} \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$.
 
 \begin{enumerate}
@@ -27953,7 +27960,7 @@ in $\mathrm{Mat}_2(R)$. Without requiring $q\,q^{-1} = 1$, the generators $E_1, 
 q K_2 K_3 - q^{-1} K_3 K_2 = -\delta^2 K_1 - 2 K_2 - \delta(\delta^2 - 1) I, \qquad
 q K_3 K_1 - q^{-1} K_1 K_3 = -2 K_1 - \delta^2 K_2 - \delta(\delta^2 - 1) I.
 \]
-  \item \emph{Joukowski $2 + 4 \to 4$ bar-folding and Takemura $q$-Heun accessory bijection.} Under the cleared Joukowski sum $J(u, u') := u + u'$, every reciprocal pair $(z_k, z_k^{-1})$ satisfies $J(z_k, z_k^{-1}) = J(z_k^{-1}, z_k)$, whereas the bar-fixed points $(1, 1)$ and $(-1, -1)$ satisfy $J(1, 1) = 2$, $J(-1, -1) = -2$, and $J(1, 1) - J(-1, -1) = 4$, folding six reciprocal-symmetric branch points [@bring1786] onto four marked singularities. For any three-term degree-two multiplicative $q$-Heun operator [@takemura2018]
+  \item \emph{Joukowski bar-folding and Takemura $q$-Heun accessory bijection.} Under the cleared Joukowski sum $J(u, u') := u + u'$, every reciprocal pair $(z_k, z_k^{-1})$ satisfies $J(z_k, z_k^{-1}) = J(z_k^{-1}, z_k)$, whereas the bar-fixed points $(1, 1)$ and $(-1, -1)$ satisfy $J(1, 1) = 2$, $J(-1, -1) = -2$, and $J(1, 1) - J(-1, -1) = 4$. Over $\mathbb{C}$, the six branch points of \hyperref[prop:colour-cubic-inversion-symmetry]{the projection $z = x_0/x_1$ of Bring's surface} [@bring1786] form three reciprocal pairs, so they fold onto three values, the roots of $16w^3 + 24w^2 - 13w + 2$, and neither $2$ nor $-2$ is one of them. For any three-term degree-two multiplicative $q$-Heun operator [@takemura2018]
 \[
 \mathcal{H}_q(\beta_1)[f](z) := (\alpha_2 z^2 + \alpha_1 z + \alpha_0)\,f(q z) - (\beta_2 z^2 + \beta_1 z + \beta_0)\,f(z) + (\gamma_2 z^2 + \gamma_1 z + \gamma_0)\,f(q^{-1} z)
 \]
@@ -28005,7 +28012,7 @@ both reducing entrywise to $\bigl(\begin{smallmatrix} 0 & -1 \\ -1 & 0 \end{smal
 q K_2 K_3 - q^{-1} K_3 K_2 = \begin{pmatrix} q\,q^{-1}\delta & -q\,q^{-1}\delta^2 \\ q^2 + q^{-2} - q\,q^{-1}\delta^2 & -(q^3 + q^{-3}) \end{pmatrix}.
 \]
 Substituting $q\,q^{-1} = 1$ simplifies the $(0, 0)$ entry to $\delta$, the $(0, 1)$ entry to $-\delta^2$, the $(1, 0)$ entry to $(q^2 +\allowbreak{} q^{-2}) -\allowbreak{} (q^2 +\allowbreak{} 2 +\allowbreak{} q^{-2}) =\allowbreak{} -2$, and the $(1, 1)$ entry to $-(q^3 +\allowbreak{} q^{-3}) =\allowbreak{} 2\delta -\allowbreak{} \delta(\delta^2 -\allowbreak{} 1)$. Matching against $-\delta^2 K_1 -\allowbreak{} 2 K_2 -\allowbreak{} \delta(\delta^2 -\allowbreak{} 1)I =\allowbreak{} \bigl(\begin{smallmatrix} \delta^3 - \delta(\delta^2 - 1) & -\delta^2 \\ -2 & 2\delta - \delta(\delta^2 - 1) \end{smallmatrix}\bigr)$ verifies the first Zhedanov relation; interchanging the two basis vectors yields the second relation identically.
-  \item \emph{Joukowski bar-folding and Takemura $q$-Heun accessory bijection.} Commutativity of addition in $R$ gives $J(z_k, z_k^{-1}) =\allowbreak{} z_k +\allowbreak{} z_k^{-1} =\allowbreak{} z_k^{-1} +\allowbreak{} z_k =\allowbreak{} J(z_k^{-1}, z_k)$, while $J(1, 1) = 2$, $J(-1, -1) = -2$, and $2 - (-2) = 4$. For $H_v = I + c_1 E_1 + c_2 E_2$, left multiplication by $E_1$ and right multiplication by $E_2$ yield
+  \item \emph{Joukowski bar-folding and Takemura $q$-Heun accessory bijection.} Commutativity of addition in $R$ gives $J(z_k, z_k^{-1}) =\allowbreak{} z_k +\allowbreak{} z_k^{-1} =\allowbreak{} z_k^{-1} +\allowbreak{} z_k =\allowbreak{} J(z_k^{-1}, z_k)$, while $J(1, 1) = 2$, $J(-1, -1) = -2$, and $2 - (-2) = 4$. The branch points are the zeros of the sextic $D(z) =\allowbreak{} 16z^6 +\allowbreak{} 24z^5 +\allowbreak{} 35z^4 +\allowbreak{} 50z^3 +\allowbreak{} 35z^2 +\allowbreak{} 24z +\allowbreak{} 16$. Its coefficients read the same in both directions, so dividing by $z^3$ leaves a polynomial in $w = z + z^{-1}$, namely $c(w) = 16w^3 + 24w^2 - 13w + 2$. Both $z$ and $z^{-1}$ give the same $w$, so the zeros of $D$ come in reciprocal pairs, one pair for each root of $c$. The three roots are different, because $c$ and its derivative have no common root: $(36w +\allowbreak{} 45)\,c(w) +\allowbreak{} (-12w^2 -\allowbreak{} 21w +\allowbreak{} 5)\,c'(w) =\allowbreak{} 25$. Finally $c(2) = 200$ and $c(-2) = -4$, so $2$ and $-2$ are not roots. This also shows that each pair has two different members, since $z = z^{-1}$ only at $z = \pm 1$, where $w = \pm 2$. For $H_v = I + c_1 E_1 + c_2 E_2$, left multiplication by $E_1$ and right multiplication by $E_2$ yield
 \[
 E_1 H_v E_2 = E_1 E_2 + c_1 E_1^2 E_2 + c_2 E_1 E_2^2 = (1 - \delta c_1 - \delta c_2)\,E_1 E_2
 \]
@@ -28767,7 +28774,7 @@ Whether the archimedean realisation of the \refterm{habiro-ring}{Habiro}-ring vo
   \uses{thm:wedderburn-mass-formula, prop:torus-links-not-hyperbolic, prop:torus-link-simplicial-volume-zero}
 \textbf{Thurston volume additivity}
 
-Let the complement of a hyperbolic knot be given an ideal triangulation by tetrahedra with vertices on the sphere at infinity, whose shapes $z_i$ solve the gluing and completeness equations; a single complex shape $z_i$ determines each straightened tetrahedron up to isometry. (Whether every cusped hyperbolic 3-manifold has a geometric ideal triangulation, one with every $\operatorname{Im} z_i > 0$, is open.)
+Let the complement of a hyperbolic knot be given an ideal triangulation. Number the vertices of each tetrahedron so that it has the orientation of the complement, and lift it to $\mathbb{H}^3$. The ends of each lifted tetrahedron converge to four points on the sphere at infinity. The \emph{shape} $z_i$ is that of the ideal tetrahedron on these four points, and it determines this straightened tetrahedron up to isometry; if two of the points coincide, put $z_i = 0$ and $D(0) = 0$. If no two coincide in any tetrahedron, the shapes solve the gluing and completeness equations. Those equations can have other solutions, which come from other representations of the knot group and have a different sum: the shapes of the knot $5_2$ are polynomials in a root of a cubic, and the real root of this cubic gives a solution whose sum is zero. (Whether every cusped hyperbolic 3-manifold has a geometric ideal triangulation, one with every $\operatorname{Im} z_i > 0$, is open.)
 
 \emph{The hyperbolic volume of the knot complement $S^3 \setminus \mathcal{K}$ is the signed sum of its tetrahedral volumes, a negatively oriented tetrahedron counting negatively:}
 
@@ -28779,7 +28786,7 @@ Let the complement of a hyperbolic knot be given an ideal triangulation by tetra
 
 \emph{where $D(z_i)$ is the Bloch-Wigner dilogarithm evaluated at the shape parameter. Flat tetrahedra ($z_i \in \mathbb{R}$) contribute zero volume.}
 
-Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, for any representation $\rho\colon \pi_1(M) \to\allowbreak{} \mathrm{Isom}^+\allowbreak{}(\mathbb{H}^3)$ of a cusped orientable 3-manifold $M$, the volume of $\rho$ is well defined and equals the volume obtained by straightening any ideal triangulation of $M$ \cite[§2]{francaviglia2003}.
+Among such triangulations the signed sum does not depend on the one chosen \cite{neumann-zagier1985}. More generally, let $\rho\colon \pi_1(M) \to\allowbreak{} \mathrm{Isom}^+\allowbreak{}(\mathbb{H}^3)$ be a representation of a cusped orientable 3-manifold $M$, hyperbolic or not, such that the image of each cusp group fixes a point at infinity. Choose such a point for each cusp of the universal cover, compatibly with $\rho$, and straighten an ideal triangulation of $M$ to ideal tetrahedra with vertices at these points. \emph{The signed sum of their volumes is the same for every ideal triangulation of $M$ with the same orientation, and for every choice of the points.} It is the \emph{volume of $\rho$}. Francaviglia defines this volume as an integral and proves that it is this sum \cite{francaviglia2003}.
 
 \textbf{Diagrams and torus knots}
 
@@ -29227,9 +29234,11 @@ The identity is classical: Kummer's relation in the form used by Zagier for the 
   \label{prf:thurston-volume-additivity}
   \blockannot[drafted]{prf:thurston-volume-additivity}{}{quantum-observable-universe/q-geometry/thurston-volume-additivity-proof.md}
   \uses{prop:thurston-volume-additivity, thm:kummer-bloch-wigner-identity, prop:torus-links-not-hyperbolic, prop:torus-link-simplicial-volume-zero}
-The volume formula is a statement about ideal tetrahedra, and the proof has two halves of different kinds. The statement starts from an ideal triangulation whose shapes solve the gluing and completeness equations; whether a geometric one always exists is open, and none is constructed here. Once a cut is given, the volume is a sum of values of one real function $D$, and everything else in the statement (the vanishing on flat shapes, the maximum at the regular shape, the figure-eight value) is a property of $D$ proved below. The closing paragraph lists the facts in the statement that are cited rather than proved.
+The volume formula is a statement about ideal tetrahedra, and the proof has two halves of different kinds. The statement starts from an ideal triangulation and the shapes of its tetrahedra in $\mathbb{H}^3$; whether a geometric one always exists is open, and none is constructed here. Once a cut is given, the volume is a sum of values of one real function $D$, and everything else in the statement (the vanishing on flat shapes, the maximum at the regular shape, the figure-eight value) is a property of $D$ proved below. The closing paragraph lists the facts in the statement that are cited rather than proved.
 
-\textbf{Step 1: the volume is a sum over tetrahedra.} Let $M = S^3 \setminus \mathcal{K}$ carry its complete hyperbolic metric. Take the given ideal triangulation, straightened in $\mathbb{H}^3$ as in \cite{thurston1978}: each tetrahedron is mapped to a geodesic ideal tetrahedron with vertices $0, 1, \infty, z_i$, and the shapes solve the gluing and completeness equations. Suppose first that it is geometric, every $\operatorname{Im} z_i > 0$. Then write $M = \mathbb{H}^3 / \Gamma$, with $\Gamma$ generated by the isometries that pair the faces. The gluing equations say that the angles around each edge add up to $2\pi$, and the completeness equations say that the pairings around each cusp are parabolic. These are the hypotheses of Poincaré's polyhedron theorem, and its conclusion is what is needed here: the lifted tetrahedra together form a fundamental domain of $\Gamma$, and two of them meet only along faces, which have volume zero. Volume is a measure that $\Gamma$ preserves, so it does not depend on the fundamental domain chosen, and it adds over pieces that overlap in a set of volume zero. Hence the volume of $M$ is the sum of the volumes of its tetrahedra, and two geometric triangulations of the same $M$ have the same sum, because both equal the volume of $M$. For triangulations that are only straightened, not geometric, and for a representation of $\pi_1(M)$ that is not the holonomy, a tetrahedron can appear with reversed orientation and counts with a minus sign. This is why $D$ is defined on the whole of $\mathbb{C} \setminus \{0, 1\}$. That the signed sum is still independent of the triangulation is due to Francaviglia \cite[§2]{francaviglia2003} and is cited.
+\textbf{Step 1: the volume is a sum over tetrahedra.} Let $M = S^3 \setminus \mathcal{K}$ carry its complete hyperbolic metric. Take the given ideal triangulation, straightened in $\mathbb{H}^3$ as in \cite{thurston1978}. Suppose first that it is geometric, every $\operatorname{Im} z_i > 0$. Then each tetrahedron is mapped to a geodesic ideal tetrahedron with vertices $0, 1, \infty, z_i$, up to isometry, and the shapes solve the gluing and completeness equations. Write $M = \mathbb{H}^3 / \Gamma$, with $\Gamma$ generated by the isometries that pair the faces. The gluing equations say that the angles around each edge add up to $2\pi$, and the completeness equations say that the pairings around each cusp are parabolic. These are the hypotheses of Poincaré's polyhedron theorem, and its conclusion is what is needed here: the lifted tetrahedra together form a fundamental domain of $\Gamma$, and two of them meet only along faces, which have volume zero. Volume is a measure that $\Gamma$ preserves, so it does not depend on the fundamental domain chosen, and it adds over pieces that overlap in a set of volume zero. Hence the volume of $M$ is the sum of the volumes of its tetrahedra, and two geometric triangulations of the same $M$ have the same sum, because both equal the volume of $M$.
+
+If the triangulation is not geometric, a straightened tetrahedron can appear with reversed orientation and counts with a minus sign, or it can be flat or collapsed and counts zero. This is why $D$ is defined on the whole of $\mathbb{C} \setminus \{0, 1\}$. The signed sum is still the volume, because it is computed on a fundamental cycle. Subdivide every tetrahedron of the triangulation into small simplices, and leave out those close to its ideal vertices. On two faces that are glued the small simplices cancel, since the gluing reverses the orientation. So the rest is a cycle of $M$ relative to the cusps. The tetrahedra cover $M$ once, hence this cycle represents the fundamental class of $M$, for the orientation of $M$ that the tetrahedra define. The volume of $M$ can be computed on every such cycle: lift each simplex to $\mathbb{H}^3$, send its corners to ideal points by a map that commutes with $\Gamma$ and takes each horoball of a cusp to the centre of that horoball, and add the signed volumes of the ideal tetrahedra on the images. This sum is the volume of $M$, because the straight tetrahedra cover almost every point of $M$ as many times, counted with sign, as the degree of the cycle, which is one. The signed volume vanishes when two corners go to the same point, and for five points the alternating sum of the signed volumes of the five tetrahedra is zero. Therefore the small simplices of one tetrahedron contribute, up to terms on its faces that cancel in $M$, the signed volume of the one ideal tetrahedron on its four ideal points. The sum over the triangulation is the volume of $M$. The same argument applies to a representation $\rho$ of $\pi_1(M)$, and there $M$ need not be hyperbolic. The points of the tetrahedra of one triangulation with a barycentric coordinate greater than $\tfrac12$ form a neighbourhood of the ends of $M$. The components of its preimage in the universal cover are the cusps, and $\pi_1(M)$ permutes them. The ends of the lifted tetrahedra of any other ideal triangulation lie in these components too, because outside them the cover is compact modulo $\pi_1(M)$. So each tetrahedron of either triangulation has four cusps. If both triangulations have the orientation of $M$, then both represent the class of this orientation in the homology of $M$ relative to its ends: at the centre of one tetrahedron this is clear, and as $M$ is connected, one point determines the class. Hence their cycles are homologous, and so are the sums of the quadruples of cusps. The signed volume of the ideal tetrahedron on the points of four cusps is unchanged by $\rho$ and has alternating sum zero over five cusps, so it takes the same value on both sums. For two choices of the points, a prism between them gives the same value again. Francaviglia \cite{francaviglia2003} defines the volume of $\rho$ as the integral of the volume form pulled back by an equivariant map that is a cone map near the cusps, and proves that the integral is this sum. The integral is not used here.
 
 \textbf{Step 2: one tetrahedron has volume $D(z)$.} For $\operatorname{Im} z > 0$, the ideal tetrahedron of shape $z$ has dihedral angles $\theta_1, \theta_2, \theta_3$ with $\theta_1 +\allowbreak{} \theta_2 +\allowbreak{} \theta_3 =\allowbreak{} \pi$, and its volume is $\Lambda(\theta_1) +\allowbreak{} \Lambda(\theta_2) +\allowbreak{} \Lambda(\theta_3)$, where $\Lambda(\theta) =\allowbreak{} -\int_0^\theta \log\lvert 2\sin t\rvert\,dt$ is the Lobachevsky function \cite{milnor1982}. By \hyperref[thm:kummer-bloch-wigner-identity]{Kummer's identity} this sum equals the Bloch–Wigner value $D(z) =\allowbreak{} \operatorname{Im}\mathrm{Li}_2(z) +\allowbreak{} \log\lvert z\rvert \arg(1-\allowbreak{}z)$. Substituting tetrahedron by tetrahedron into Step 1 gives $V(\mathcal{K}) = \sum_i D(z_i)$.
 
@@ -29239,7 +29248,7 @@ The volume formula is a statement about ideal tetrahedra, and the proof has two 
 
 \textbf{Step 5: the figure-eight knot.} The complement of $4_1$ is the union of two regular ideal tetrahedra glued along their faces \cite{thurston1978}. Six dihedral angles of $\pi/3$ meet around each of the two edges, so the edge condition of Step 1 holds, and the pairings generate Riley's group of the knot. With both shapes equal to $e^{i\pi/3}$, Steps 1 to 4 give $V(4_1) =\allowbreak{} 2D(e^{i\pi/3}) =\allowbreak{} 2v_3 =\allowbreak{} 6\Lambda(\pi/3)$. That no orientable cusped hyperbolic 3-manifold has smaller volume is the theorem of Cao and Meyerhoff. It is cited.
 
-\textbf{What rests on citations.} Besides the fact cited in Step 1 (that the signed sum of a straightened triangulation does not depend on the triangulation), two facts in the statement are cited rather than proved. The first is that a diagram triangulation places an ideal octahedron at each crossing, so that the number of tetrahedra is not the number of crossings. The second is the minimality of $V(4_1)$, the theorem of Cao and Meyerhoff quoted in Step 5.
+\textbf{What rests on citations.} Two facts in the statement are cited rather than proved. The first is that a diagram triangulation places an ideal octahedron at each crossing, so that the number of tetrahedra is not the number of crossings. The second is the minimality of $V(4_1)$, the theorem of Cao and Meyerhoff quoted in Step 5.
 
 \textbf{Torus knots.} Step 3 shows only that real shapes give a zero sum. The complement of a torus knot \hyperref[prop:torus-links-not-hyperbolic]{carries no complete hyperbolic metric of finite volume}, and that its simplicial volume is zero is \hyperref[prop:torus-link-simplicial-volume-zero]{a separate proposition}, proved from the braid word. ∎
 \end{proof}
@@ -31701,7 +31710,7 @@ If (b) has a negative answer, the least $n$ admitting an $A_5$-equivariant homom
 \begin{proposition}[{The harmonics of Bring's surface by S5 type, exhaustively}]
   \label{prop:bring-harmonic-types}
   \blockannot[compiled]{prop:bring-harmonic-types}{QOU.Brings.HarmonicTypes.class_function_expansion}{quantum-observable-universe/brings-surface/bring-harmonic-types.md}
-  \uses{lem:bring-map-euler-characteristic, lem:brings-riemann-hurwitz}
+  \uses{lem:bring-map-euler-characteristic, lem:brings-riemann-hurwitz, prop:bring-quotient-genus}
 \emph{Let $\mathcal{B}$ be \refterm{brings-surface}{Bring's surface} with $\mathrm{Aut}^+\allowbreak{}(\mathcal{B}) \cong\allowbreak{} S_5$, presented by \hyperref[lem:bring-map-euler-characteristic]{the Bring map}. Let $E$ be any finite-dimensional $S_5$-module of functions or forms on $\mathcal{B}$, for instance an eigenspace $E_\lambda$ of the Laplacian.}
 
 \begin{enumerate}
@@ -31727,7 +31736,7 @@ m_{[3,1^2]} &= d_{S_3} - d_{S_3\times S_2} - d_{S_4} + d_{S_5}. &&&&
   \label{prf:bring-harmonic-types}
   \blockannot[drafted]{prf:bring-harmonic-types}{}{quantum-observable-universe/brings-surface/bring-harmonic-types-proof.md}
   \uses{prop:bring-harmonic-types}
-Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ and $g(\mathcal{B}/H) = \dim H^0(K)^H$. Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The harmonic cochains represent $H^1$, and eight explicit cycles and cocycles give an isomorphism of $S_5$-modules from $H^1$ to two copies of $[2,1^3]$ (\href{../appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md}{the first cohomology of the Bring map}). The characters confirm it: with $H^0 = H^2 = [5]$, $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$, because the alternating sum of the characters of a finite complex over a field of characteristic $0$ is that of its cohomology. Every step is finite integer arithmetic. $\square$
+Item 1: the seven characters satisfy both the row and the column orthogonality relations, so they form a basis of the class functions on the seven classes of $S_5$, and $\sum_\rho (\dim\rho)^2 = 120$. A class function $f$ is therefore $\sum_\rho \langle f, \chi_\rho\rangle \chi_\rho$, uniquely; by Maschke the character of $E$ determines $E$. Item 2 is $\dim \rho^H =\allowbreak{} \vert H\vert ^{-1}\sum_{h\in H}\chi_\rho(h)$, evaluated on the class distribution of each of the 19 subgroup classes, and Frobenius reciprocity for $\mathrm{Ind}_H^{S_5} 1$. The $[2,1^3]$ column agrees with the genus table of the quotients because $H^0(\mathcal{B}, K) \cong [2,1^3]$ (\hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials}) and $g(\mathcal{B}/H) = \dim H^0(K)^H$ (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}). Item 3: the block times the displayed integer matrix is the identity, so its determinant is $\pm 1$. Item 4 reads off two rows with no zero entry. Item 5: the cells of the map are the cosets of $\langle S\rangle \cong C_4$, $\langle A\rangle \cong C_2$ and $\langle SA\rangle \cong C_5$, and the edge stabiliser reverses its edge, so the cochain characters are $\mathrm{Ind}\,1$, $\mathrm{Ind}\,\mathrm{sgn}$ and $\mathrm{Ind}\,1$. The harmonic cochains represent $H^1$, and eight explicit cycles and cocycles give an isomorphism of $S_5$-modules from $H^1$ to two copies of $[2,1^3]$ (\href{../appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane.md}{the first cohomology of the Bring map}). The characters confirm it: with $H^0 = H^2 = [5]$, $\chi_{H^1} =\allowbreak{} 2[5] -\allowbreak{} (\chi_{C^0} -\allowbreak{} \chi_{C^1} +\allowbreak{} \chi_{C^2}) =\allowbreak{} 2\,\chi_{[2,1^3]}$, because the alternating sum of the characters of a finite complex over a field of characteristic $0$ is that of its cohomology. Every step is finite integer arithmetic. $\square$
 \end{proof}
 
 \begin{proposition}[{Hopf trace formula for a two-step complex}]
@@ -32336,7 +32345,7 @@ Two matrix facts over $\mathbb{F}_2$ do the work. First, $(J - I)^2 = I$ in size
 An element $b \in H$ stands for the quadratic form $Q + \omega(b, \cdot)$, whose Arf invariant is $Q(b)$. In this way the elements with $Q = 1$ and $Q = 0$ correspond to the odd and even theta characteristics of the curve, and the orbit sizes are those found by Braden and Disney-Hogg \cite{braden-disney-hogg-2022}. An odd theta characteristic of a canonical curve of genus $4$ in $\mathbb{P}^3$ is a plane that touches the curve in three points. So the $120$ tritangent planes of Bring's curve have stabilisers of order $6$, for three orbits, and $2$, for the fourth. The number $120$ is also the order of $S_5$, but the action on the planes is neither free nor transitive.
 
 \begin{quote}
-\textbf{Scope.} Lean checks the orbits of the maps on $H$ induced by one $5$-cycle and one transposition, which generate $S_5$. The passage from $H$ to theta characteristics and tritangent planes is classical and is not formalised. No reading of the three points of contact as a three-quark interaction is proved. The Lean development has a premise class with that name in view, but it records only the four orbit sizes and the number $3$, and no instance is declared.
+\textbf{Scope.} Lean checks the orbits of the maps on $H$ induced by one $5$-cycle and one transposition, which generate $S_5$. The passage from $H$ to theta characteristics, by quadratic forms, and from there to tritangent planes is classical and is not formalised. The result of this passage is proved in Lean on the Riemann surface itself, without $H$: up to linear equivalence there are $256$ divisors $D$ with $2D$ canonical. They form fourteen orbits of the $120$ biholomorphic maps. The ten orbits of sizes $1, 5, 5, 5, 10, 10, 10, 30, 30, 30$ are the $136$ even ones, on which no meromorphic function $f \neq 0$ has $\operatorname{div} f + D \ge 0$. The four orbits of sizes $20, 20, 20, 60$ are the $120$ odd ones, where these functions form a space of dimension $1$. Lean also gives $120$ planes that touch the curve in three points, in orbits of $20$, $20$, $20$ and $60$; that there are no others is not formalised. No reading of the three points of contact as a three-quark interaction is proved. The Lean development has a premise class with that name in view, but it records only the four orbit sizes and the number $3$, and no instance is declared.
 \end{quote}
 \end{proposition}
 
@@ -32353,10 +32362,121 @@ The set $H$ has $256$ elements, so the orbits can be listed. What makes the list
 \emph{Item 3.} The two terms add up to $2^{g - 1} \cdot 2 \cdot 2^g =\allowbreak{} 2^{2g}$.
 \end{proof}
 
+\begin{proposition}[{The holomorphic differentials of Bring's surface as a representation of S5}]
+  \label{prop:bring-holomorphic-differentials}
+  \blockannot[compiled]{prop:bring-holomorphic-differentials}{RiemannSurfaceField.bring_forms_representation}{quantum-observable-universe/brings-surface/bring-holomorphic-differentials.md}
+  \uses{rem:brings-curve}
+\emph{Let $X$ be a compact Riemann surface of \hyperref[rem:brings-curve]{Bring's curve} $\sum x_i =\allowbreak{} \sum x_i^2 =\allowbreak{} \sum x_i^3 =\allowbreak{} 0$ in $\mathbb{P}^4$, so that a permutation $\pi \in S_5$ of the coordinates is a biholomorphic map of $X$, which moves the coordinate at place $i$ to place $\pi(i)$. There is a surjective linear map $a \mapsto \omega_a$ from $\mathbb{C}^5$ to the $4$-dimensional space of holomorphic differentials of $X$ such that:}
+
+\emph{(i) $\omega_a = 0$ exactly when all $a_i$ are equal;}
+
+\emph{(ii) $\omega_a$ vanishes at a point $x$ of $X$ exactly when $\sum a_i x_i = 0$;}
+
+\emph{(iii) $\pi^* \omega_a =\allowbreak{} \operatorname{sgn}(\pi)\, \omega_{a \circ \pi}$ for every $\pi \in S_5$.}
+
+So the differentials are the linear forms $\sum a_i x_i$ in the coordinates, modulo the equation $\sum x_i = 0$ of the curve, and the embedding of $X$ in the hyperplane $\sum x_i = 0$ is the canonical one. As a representation of $S_5$ they are the standard representation of dimension $4$ tensored with the sign. The permutations of the linear forms alone give the standard representation. The sign is not visible in the plane sections, which only fix each differential up to a scalar.
+
+\textbf{Example.} For the transposition $\tau$ of $x_1$ and $x_2$ the differentials with $\tau^*\omega = -\omega$ are those with $a_1 = a_2$, a space of dimension $3$. The differentials with $\tau^*\omega = \omega$ are the multiples of the one with $a = (1, -1, 0, 0, 0)$. The invariant ones are the differentials of the quotient $X/\langle\tau\rangle$, which has genus $1$.
+\end{proposition}
+
+\begin{proof}[{Proof: the residue of the coordinates is alternating}]
+  \label{prf:bring-holomorphic-differentials}
+  \blockannot[drafted]{prf:bring-holomorphic-differentials}{}{quantum-observable-universe/brings-surface/bring-holomorphic-differentials-proof.md}
+  \uses{prop:bring-holomorphic-differentials}
+A linear form $\sum a_i x_i$ is not a function on the curve, because the coordinates $x$ are only given up to a scale. To make a differential out of it one needs a second factor that scales in the opposite way. This factor is a residue, and it is alternating in the coordinates. That is where the sign comes from.
+
+\textbf{The residue.} Near a point of $X$ choose holomorphic coordinates $x(z) \in \mathbb{C}^5$ and write $x'$ for the derivative. The equations, and their derivatives, say that $\sum q(x_i)\, x_i =\allowbreak{} \sum q(x_i)\, x_i' =\allowbreak{} 0$ for every polynomial $q$ of degree at most $2$. Take $q = (t - x_k)(t - x_l)$. Only three terms are left in each sum, and eliminating one of them compares two of the minors $x_i x_j' - x_j x_i'$. The result is one number $r$ with
+
+\[
+  x_i x_j' - x_j x_i' \;=\; \pm\, r\, (x_l - x_k)(x_m - x_k)(x_m - x_l)
+\]
+for all orderings $(i, j, k, l, m)$ of the five indices, where $\pm$ is the sign of the ordering.
+
+\textbf{It exists and is not zero.} Some three coordinates of each point are different. Otherwise there are at most two values, $b \neq 0$ and $c$, and $\sum (x_i - b)(x_i - c) = 5bc$ gives $c = 0$. But then $\sum x_i$ is a positive multiple of $b$. So one of the products on the right is not $0$, and it defines $r$. The relation for the other orderings follows by cancelling factors of this one product only. So it also holds when the product on the right is $0$, and then the minor is $0$ too. The curve is immersed in $\mathbb{P}^4$, so some minor is not $0$, and hence $r \neq 0$.
+
+\textbf{The differentials.} If $x$ is replaced by $g\,x$ with a function $g$, each minor is multiplied by $g^2$ and each product by $g^3$, so $r$ is divided by $g$. Hence $\omega_a = (\sum a_i x_i)\, r\, dz$ does not depend on the choice of the coordinates. It is holomorphic, because near each point $r$ is a minor divided by a product that is not $0$. As $r$ is never $0$, this gives (ii).
+
+\textbf{The kernel.} If all $a_i$ are equal, then $\omega_a = 0$, because $\sum x_i = 0$ on the curve. Conversely, if $\omega_a = 0$, then $\sum a_i x_i = 0$ at every point of the curve. The point $(1, \zeta, \zeta^2, \zeta^3, \zeta^4)$ with $\zeta = e^{2\pi i/5}$ is on the curve, and so is every permutation of it. Exchanging the values $\zeta^m$ and $\zeta^n$ at two places $i$ and $j$, and subtracting, gives $(a_i - a_j)(\zeta^m - \zeta^n) = 0$. So all $a_i$ are equal, which is (i). The image has dimension $5 - 1 = 4$. The curve is the intersection of a quadric and a cubic in the $\mathbb{P}^3$ given by $\sum x_i = 0$, so its genus is $4$, and the map is onto.
+
+\textbf{The action.} After $\pi$ the coordinates are permuted. The sum $\sum a_i x_i$ becomes the one for $a \circ \pi$. The minors and the products are permuted too, and since the sign of the ordering is part of the definition of $r$, the residue is multiplied by $\operatorname{sgn}(\pi)$. This is (iii). $\square$
+\end{proof}
+
+\begin{proposition}[{The quotients of Bring's surface: genus and holomorphic differentials}]
+  \label{prop:bring-quotient-genus}
+  \blockannot[compiled]{prop:bring-quotient-genus}{RiemannSurfaceField.bring_quotient_genus}{quantum-observable-universe/brings-surface/bring-quotient-genus.md}
+  \uses{rem:brings-curve, prop:bring-holomorphic-differentials, prop:bring-orbifold-signatures}
+\emph{Let $X$ be a compact Riemann surface and $H$ a finite group of biholomorphic maps of $X$. The orbits of $H$ are the points of a compact Riemann surface $X/H$, and the projection $q : X \to X/H$ is holomorphic.}
+
+\emph{(i) The pullback $\eta \mapsto q^*\eta$ is a linear bijection from the holomorphic differentials of $X/H$ onto the holomorphic differentials $\omega$ of $X$ with $h^*\omega = \omega$ for all $h \in H$. So the invariant differentials have dimension $g(X/H)$.}
+
+\emph{Now let $X$ be a surface of \hyperref[rem:brings-curve]{Bring's curve}, on which $S_5$ permutes the coordinates.}
+
+\emph{(ii) For every subgroup $H$ of $S_5$, with $\operatorname{fix}(\pi)$ the number of symbols that $\pi$ fixes,}
+
+\[
+  |H| \cdot g(X/H) \;=\; \sum_{\pi \in H} \operatorname{sgn}(\pi)\,\bigl(\operatorname{fix}(\pi) - 1\bigr).
+\]
+
+\emph{(iii) Let $\mathrm{Alt}(i) \cong A_4$ be the group of the even permutations that fix the symbol $i$. The quotient $X/\mathrm{Alt}(i)$ has genus $1$. In the notation of \hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials}, one of its differentials pulls back to $\omega_a$ with $a = 5e_i - (1, \dots, 1)$. This $\omega_a$ is not $0$, and it vanishes exactly at the points of $X$ with $x_i = 0$.}
+
+Part (i) is the case of the trivial character in the formula of Chevalley and Weil [@chevalley-weil1934]. In (ii) the summand is the character of the $4$-dimensional representation of $S_5$ on the holomorphic differentials, so the right side is $\vert H\vert $ times the dimension of the invariants.
+
+\textbf{The genera.} Every subgroup of $S_5$ is conjugate to exactly one of $19$ subgroups, and (ii) gives the genus of each quotient:
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.803\linewidth}}
+\toprule
+genus of $X/H$ & $H$, up to conjugation \\
+\midrule
+$4$ & the trivial group \\
+$2$ & $\langle(01)(23)\rangle$ and $C_3$ \\
+$1$ & $\langle(01)\rangle$, $C_4$, $C_6$, the normal subgroup $V_4$ of $A_4$, the group $\langle (012), (01)(34)\rangle \cong\allowbreak{} S_3$, and $A_4$ \\
+$0$ & the other ten \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+These are the genera of the orbifolds in \hyperref[prop:bring-orbifold-signatures]{the orbifold signatures}, where they are counted on a map with $S_5$ as its group of automorphisms. Here they are those of the Riemann surface of the curve.
+\end{proposition}
+
+\begin{proof}[{Proof: descent of an invariant differential, and a count of fixed points}]
+  \label{prf:bring-quotient-genus}
+  \blockannot[drafted]{prf:bring-quotient-genus}{}{quantum-observable-universe/brings-surface/bring-quotient-genus-proof.md}
+  \uses{prop:bring-quotient-genus}
+\textbf{The quotient.} Near a point $p$ of $X$ only the stabiliser $H_p$ matters, a finite group of holomorphic maps that fix $p$. If $z$ is a coordinate with $z(p) = 0$, the product of the functions $z \circ h$ over $h \in H_p$ is invariant, and it takes equal values near $p$ only on the orbits of $H_p$. It is a coordinate on $X/H$ near $q(p)$. In these coordinates $q$ is holomorphic, and it vanishes at $p$ to the order $\vert H_p\vert $ (\texttt{riemann\_\allowbreak{}hurwitz\_\allowbreak{}quotient}).
+
+\textbf{(i) The pullback is injective.} The fibres of $q$ are orbits of a finite group, so $q$ is not constant near any point. In charts, $q$ is a holomorphic function $C(z)$, and a differential $f(w)\,dw$ pulls back to $f(C(z))\,C'(z)\,dz$. The zeros of $C'$ are isolated. So if the pullback is $0$, then $f$ is $0$ at the images of all other points near by, and by continuity $f = 0$ everywhere.
+
+\textbf{The image.} For $h \in H$ we have $q \circ h = q$, so $h^* q^* \eta = q^* \eta$, and every pullback is invariant. Conversely, let $\omega = u(z)\,dz$ be invariant. At a point where $C' \neq 0$, the only possible value of $f$ is $u/C'$. This value does not depend on the point of the fibre, because any two points $p$ and $h(p)$ of a fibre are exchanged by $H$, and $h^*\omega = \omega$. So $\omega$ determines $f$ outside the finitely many points of $X/H$ over which $q$ is ramified, and there $f$ is holomorphic.
+
+It remains to extend $f$ over a branch point. Let $p$ be a point where $C$ takes the value $C(p)$ to order $e$. Then $C'$ vanishes at $p$ to order $e - 1$. So near the branch point the size of $f = u/C'$ is at most a constant times $\vert z\vert ^{-(e-1)}$, while $\vert C(z) - C(p)\vert $ is comparable to $\vert z\vert ^e$. Hence $(w - C(p))\,f(w) \to 0$ as $w \to C(p)$, and by Riemann's theorem on removable singularities $f$ extends to a holomorphic function. This gives $\eta$ with $q^*\eta = \omega$. The dimension of the space of holomorphic differentials of $X/H$ is its genus.
+
+\textbf{(ii) The genus.} A permutation $\pi \neq 1$ has $2 - 2\psi(\pi)$ fixed points on $X$, where $\psi(\pi) =\allowbreak{} \operatorname{sgn}(\pi)(\operatorname{fix}(\pi) -\allowbreak{} 1)$. A fixed point is an eigenvector of $\pi$ that lies on the curve, so this is a check for each of the six cycle types:
+
+\begin{itemize}
+  \item a transposition of two places fixes the $6$ points of the curve that have equal coordinates there;
+  \item a product of two transpositions fixes the $2$ points $(a, -a, b, -b, 0)$ with $b = \pm\sqrt{-1}\, a$;
+  \item a $4$-cycle fixes the $2$ points $(1, \lambda, \lambda^2, \lambda^3, 0)$ with $\lambda = \pm\sqrt{-1}$;
+  \item a $5$-cycle fixes the $4$ points $(1, \zeta, \zeta^2, \zeta^3, \zeta^4)$ with $\zeta^5 = 1$ and $\zeta \neq 1$;
+  \item a $3$-cycle fixes no point, because the eigenvector $(1, \omega, \omega^2, 0, 0)$ has $\sum x_i^3 = 3$ and no $(a, a, a, b, c) \neq 0$ satisfies the three equations. So a permutation of type $(3,2)$ fixes no point either, since its fourth power is a $3$-cycle.
+\end{itemize}
+
+The formula of Riemann and Hurwitz for $q$ is
+
+\[
+  2 \cdot 4 - 2 \;=\; |H|\,\bigl(2 g(X/H) - 2\bigr) + \sum_{p}\, \bigl(|H_p| - 1\bigr),
+\]
+where $H_p$ is the stabiliser of $p$. The last sum counts the pairs of a point and an element $\pi \neq 1$ of $H$ that fixes it. So it equals $\sum_{\pi \neq 1} (2 -\allowbreak{} 2\psi(\pi)) =\allowbreak{} 2\vert H\vert  -\allowbreak{} 2 -\allowbreak{} 2\sum_{\pi \in H} \psi(\pi) +\allowbreak{} 2\psi(1)$, and $\psi(1) = 4$. The terms $2\vert H\vert $ cancel, the constants cancel, and what is left is $\vert H\vert \, g(X/H) =\allowbreak{} \sum_{\pi \in H} \psi(\pi)$.
+
+\textbf{The table.} Every subgroup is conjugate to one of the $19$, and $\psi$ depends only on the cycle type. So the sum follows from the number of elements of each cycle type in the $19$ groups.
+
+\textbf{(iii) The invariant differentials of $\mathrm{Alt}(i)$.} The differential $\omega_a$ is invariant under an even permutation $\pi$ exactly when $a \circ \pi - a$ is a constant vector. For $\pi \in \mathrm{Alt}(i)$ this constant is $0$, because $\pi$ fixes the place $i$. For $j, k, l$ different from each other and from $i$ the group contains the $3$-cycle of $j, k, l$, so $a_j = a_k$. Hence $a$ is a multiple of $e_i$ plus a constant vector, and the invariant differentials are the multiples of $\omega_a$ with $a = 5e_i - (1, \dots, 1)$. By (i) the genus of $X/\mathrm{Alt}(i)$ is $1$, and $\omega_a$ is the pullback of a differential. Finally, $\sum_j a_j x_j = 5x_i$ on the curve, so $\omega_a$ vanishes exactly where $x_i = 0$. $\square$
+\end{proof}
+
 \begin{proposition}[{The sixty points of Bring's curve fixed by a transposition, and their orbits}]
   \label{prop:bring-weierstrass-point-orbits}
   \blockannot[compiled]{prop:bring-weierstrass-point-orbits}{QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.bring_weierstrass_60_constructive_subgroup_orbits}{quantum-observable-universe/brings-surface/bring-weierstrass-point-orbits.md}
-  \uses{rem:brings-curve}
+  \uses{rem:brings-curve, prop:bring-holomorphic-differentials}
 \begin{enumerate}
   \item \emph{Let $R$ be a commutative ring and $a, b, c \in R$ with $2 + a^k + b^k + c^k = 0$ for $k = 1, 2, 3$. Then for every $t \in R$}
 \end{enumerate}
@@ -32371,10 +32491,10 @@ The set $H$ has $256$ elements, so the orbits can be listed. What makes the list
 
 \textbf{Reading on the curve.} On \hyperref[rem:brings-curve]{Bring's curve} $\sum x_i =\allowbreak{} \sum x_i^2 =\allowbreak{} \sum x_i^3 =\allowbreak{} 0$ in $\mathbb{P}^4$, a point fixed by the transposition of two coordinates has these coordinates equal or opposite. If they are opposite and not $0$, the point is $(1, -1, 0, 0, 0)$ up to order, which has $\sum x_i^2 = 2$. If they are both $0$, the first three power sums of the other coordinates vanish, so these are $0$ too. Hence the point can be scaled to $(1, 1, a, b, c)$ up to order. By item 1 the values $a, b, c$ are the three roots of the cubic; they are distinct because the discriminant is not $0$, and none is $1$ because the cubic takes the value $10$ there. So the fixed points of the ten transpositions are the set $W$ of item 2.
 
-These are the Weierstrass points of the curve \cite{edge1978}. At a fixed point $P$ the transposition acts on a local coordinate by $z \mapsto -z$ and splits the four-dimensional space of holomorphic differentials into a part of dimension $3$ with even vanishing orders and a part of dimension $1$ with odd order. The orders at $P$ therefore add up to at least $0 + 2 + 4 + 1 = 7$, one more than the sum $0 + 1 + 2 + 3$ at an ordinary point, so $P$ has weight at least $1$. The total weight in genus $g$ is $(g - 1)g(g + 1) = 60$ for $g = 4$, and item 3 shows that every point has weight $1$ and that there are no others.
+These are the Weierstrass points of the curve \cite{edge1978}. This is a theorem in Lean, for every Riemann surface of the curve: a point is a Weierstrass point exactly when its coordinates are those of $W$, up to a scalar; there are $60$ such points, the biholomorphic maps permute them transitively, and each has weight $1$ \cite{reyescarocca2022}. The weights give a second way to see it. At a fixed point $P$ the transposition acts on a local coordinate by $z \mapsto -z$ and splits the four-dimensional space of holomorphic differentials into a part of dimension $3$ with even vanishing orders and a part of dimension $1$ with odd order: the differentials that it multiplies by $-1$ and by $1$ in \hyperref[prop:bring-holomorphic-differentials]{the representation of $S_5$ on them}. The orders at $P$ therefore add up to at least $0 + 2 + 4 + 1 = 7$, one more than the sum $0 + 1 + 2 + 3$ at an ordinary point, so $P$ has weight at least $1$. The total weight in genus $g$ is $(g - 1)g(g + 1) = 60$ for $g = 4$, and item 3 shows that every point has weight $1$ and that there are no others.
 
 \begin{quote}
-\textbf{Scope.} Lean proves items 1–3. The two classical facts in the reading, the action on differentials and the total weight, are quoted and not formalised. A map from $W$ with fibres of equal size has a target whose size divides $60$, which excludes $16$, $45$ and $48$, three of the usual counts of fermion states in one or three generations; the count $15$ divides $60$ and is not excluded. No assignment of these points to particles is made. The Lean development only names the data of such a map with equal fibres, and declares no instance of it.
+\textbf{Scope.} Lean proves items 1–3, that $W$ is the set of the Weierstrass points, that the total weight in genus $g$ is $g^3 - g$, that each of the $60$ points has weight $1$, and how a transposition acts on the differentials. A map from $W$ with fibres of equal size has a target whose size divides $60$, which excludes $16$, $45$ and $48$, three of the usual counts of fermion states in one or three generations; the count $15$ divides $60$ and is not excluded. No assignment of these points to particles is made. The Lean development only names the data of such a map with equal fibres, and declares no instance of it.
 \end{quote}
 \end{proposition}
 
@@ -32712,7 +32832,7 @@ For (ii), every $m_i$ is the order of a vertex stabiliser of $B$, so the hypothe
 
 \emph{(iii) every homomorphism from $\Delta^+\allowbreak{}(2,3,7) =\allowbreak{} \langle a, b \mid a^2 =\allowbreak{} b^3 =\allowbreak{} (ab)^7 =\allowbreak{} 1 \rangle$ to an abelian group is trivial.}
 
-Part (i) only solves the equation; it does not decide which solutions come from actual actions. The first two are excluded by group theory: by Kimura's classification of group actions in genus $4$ [@kimura2003] no group acts with signature $(0; 2,3,7)$ or $(0; 2,3,8)$, so $S_5$ of order $120$ is the largest automorphism group in genus $4$. That step is cited, not proved here. Part (iii) is the perfectness half of Macbeath's observation that a group attaining Hurwitz's bound is a perfect quotient of $\Delta^+(2,3,7)$ [@macbeath1961]. Bring's surface realises the third case.
+Part (i) only solves the equation; it does not decide which solutions come from actual actions. On compact Riemann surfaces the first two do not. \emph{A compact Riemann surface of genus $4$ has at most $120$ biholomorphic maps to itself, and it has $120$ exactly when it is Bring's surface; these maps then form the group $S_5$.} The bound is part of Kimura's classification of the group actions in genus $4$ [@kimura2003]; a direct argument is given in the proof. Part (iii) is the perfectness half of Macbeath's observation that a group attaining Hurwitz's bound is a perfect quotient of $\Delta^+(2,3,7)$ [@macbeath1961]. Bring's surface realises the third case.
 \end{proposition}
 
 \begin{proof}[{Proof of the genus-four classification of large branching data}]
@@ -32734,6 +32854,20 @@ with $\delta$ as in \hyperref[prop:triangle-signature-defect]{the triangle defec
 \emph{Part (ii).} Bring's regular map has $30$ vertices, $60$ edges and $24$ faces, so $V - E + F = -6 = 2 - 2 \cdot 4$; the Lean computes this on the barycentric subdivision, which has the same Euler characteristic. The edge reversal $A$ has order $2$, the vertex rotation $S$ has order $4$, and their product $AS$ has order $5$. So $a \mapsto A$, $b \mapsto S$ respects the three relations and defines a homomorphism from $\Delta^+(2,4,5)$ to $S_5$. It is onto because $S$ and $A$ generate $S_5$. The group $S_5$ has $5! = 120$ elements. Finally, with $N = 120$, $h = 0$ and $m = (2,4,5)$, the two sides of the equation are $8 + 240 = 248$ and $2 + 60 + 90 + 96 = 248$; each $m_i$ is at least $2$ and divides $120$.
 
 \emph{Part (iii).} Let $u$ and $v$ be the images of $a$ and $b$ in an abelian group. Then $u^2 = v^3 = 1$, so $(uv)^6 = u^6 v^6 = 1$, using commutativity. Together with $(uv)^7 = 1$ this gives $uv = 1$, so $v = u^{-1}$. Then $u^{-3} = v^3 = 1$, and $u = (u^2)^2\,u^{-3} = 1$, so $v = 1$ as well. A homomorphism that kills both generators is trivial.
+
+\emph{The largest group.} Let a group $G$ of biholomorphic maps act on a compact Riemann surface $X$ of genus $4$. By Hurwitz's bound $G$ is finite. Its order, the genus $h$ of $X/G$ and the orders of the stabilisers over the branch points are branching data in genus $4$, by the Riemann–Hurwitz formula. If $\vert G\vert  > 120$, part (i) leaves two cases. In both we use the formula for a subgroup $N$ of $G$ with quotient of genus $h'$,
+
+\[
+  6 \;=\; |N|\,(2h' - 2) + \sum_{x \in X} \bigl(|N_x| - 1\bigr) \;\ge\; -2\,|N| + \sum_{x \in X} \bigl(|N_x| - 1\bigr),
+\]
+where $N_x$ is the stabiliser of $x$. A normal subgroup of $G$ that contains too many stabilisers violates it.
+
+\begin{itemize}
+  \item \emph{Order $252$, indices $2, 3, 7$.} There are $36$ points with a stabiliser of order $7$, a Sylow $7$-subgroup, and $126$ with one of order $2$. The number of Sylow $7$-subgroups is $1$ or $36$. If it were $1$, this subgroup would fix all $36$ points, and the formula for it would read $6 = 7(2h' - 2) + 36 \cdot 6$, which is impossible. So there are $36$, a Sylow $7$-subgroup is its own normaliser, and by Burnside's transfer theorem it has a normal complement $N$ of order $36$. As $G/N$ has odd order, $N$ contains the stabilisers of order $2$. Then $126 \le 6 + 72$, a contradiction.
+  \item \emph{Order $144$, indices $2, 3, 8$.} There are $72$, $48$ and $18$ points with stabilisers of order $2$, $3$ and $8$. The number of Sylow $3$-subgroups is $1$, $4$ or $16$. If it is $1$, this subgroup, of order $9$, contains the $48$ stabilisers of order $3$, and $48 \cdot 2 \le 6 + 18$ is false. If it is $16$, a Sylow $3$-subgroup is its own normaliser and abelian, so it has a normal complement of order $16$, which contains the stabilisers of order $2$ and $8$, and $72 + 18 \cdot 7 \le 6 + 32$ is false. If it is $4$, then $G$ permutes the four subgroups. An element of $3$-power order in the kernel normalises each of them, so it lies in all four. The image in $S_4$ has order divisible by $3$, because a Sylow $3$-subgroup normalises no other one, and not by $9$. So these elements form a normal subgroup $\langle c \rangle$ of order $3$. Let $\tau$ generate a stabiliser of order $8$. It sends $c$ to $c$ or $c^{-1}$, so $\sigma = \tau^2$ commutes with $c$. No stabiliser has order divisible by $6$, so $c$ moves every fixed point of $\sigma$ and of $\sigma^2$, and the numbers $a$ and $b$ of these points are divisible by $3$. As $\tau$ has a fixed point, $a \ge 1$, so $3 \le a \le b$. The formula for $\langle \sigma \rangle$ gives $14 = 8h' + 2a + b$. So $h' = 1$, as $14 - 8h'$ is divisible by $3$ and not negative, and then $6 = 2a + b \ge 9$, a contradiction.
+\end{itemize}
+
+So $\vert G\vert  \le 120$. The group $S_5$ acts faithfully on Bring's surface by permuting the coordinates, so it is the whole group there. Conversely, that a surface with $120$ biholomorphic maps is Bring's surface is proved in Lean: an element of order $5$ makes it a cyclic cover of the sphere with four branch points in symmetric position.
 \end{proof}
 
 \section{Cohomological embedding and Chebyshev genus}
@@ -80486,7 +80620,7 @@ The continuant is the expansion of $\det(V - X V^{\mathsf T})$ along its last ro
 \label{sec:light-isotope-mass-formula-wigner-pairing}
 \sectionannot{sec:light-isotope-mass-formula-wigner-pairing}
 \phantomsection\label{prose:light-isotope-mass-formula-wigner-pairing-intro}
-The binding weights of the previous section are fixed level by level, and a binding formula needs their limit along the jet filtration. Two natural candidates for that limit fail. The \hyperref[prop:jet-filtered-knot-factor]{pairs of nucleons do not determine a link}: already for three nucleons, two orders of the same pairs give different Jones polynomials, so the Bethe–Weizsäcker knot factor is not the Jones polynomial of a braid given only by its pairs. And the share of the standard channel $(2,1)$ \hyperref[prop:jet-convergence-classical-limit]{is at most one half in the limit}, whatever the weights of the \refterm{wedderburn-decomposition}{Wedderburn} blocks are, so it does not tend to its share of the $q$-dimensions. The \hyperref[conj:classical-share-limit]{corrected conjecture} is that the shares of the three channels tend to $\tfrac14$, $\tfrac12$ and $\tfrac14$. On self-conjugate nuclei a further channel appears: the \hyperref[rem:wigner-np-pairing]{Wigner remark} reads the partition $(2,2) \vdash 4$ at \refterm{hecke-algebra}{Hecke} level four as the $T = 0$ proton–neutron pairing energy.
+The binding weights of the previous section are fixed level by level, and a binding formula needs their limit along the jet filtration. Two natural candidates for that limit fail. The \hyperref[prop:jet-filtered-knot-factor]{pairs of nucleons do not determine a link}: already for three nucleons, two orders of the same pairs give different Jones polynomials, so the Bethe–Weizsäcker knot factor is not the Jones polynomial of a braid given only by its pairs. And the share of the standard channel $(2,1)$ \hyperref[prop:jet-convergence-classical-limit]{is at most one half in the limit}, whatever the weights of the \refterm{wedderburn-decomposition}{Wedderburn} blocks are, so it does not tend to its share of the $q$-dimensions. The shares of the three channels \hyperref[prop:classical-share-limit]{tend to $\tfrac14$, $\tfrac12$ and $\tfrac14$}, the shares in the regular representation of $S_3$, for every $q > 0$. On self-conjugate nuclei a further channel appears: the \hyperref[rem:wigner-np-pairing]{Wigner remark} reads the partition $(2,2) \vdash 4$ at \refterm{hecke-algebra}{Hecke} level four as the $T = 0$ proton–neutron pairing energy.
 
 These ingredients assemble into the \hyperref[def:derived-mass-formula-light-isotopes]{derived-only mass formula for the light isotopes}, a definition with no fitted parameters. The remaining blocks are comparisons with measurement, not derivations: the Wigner scale against the empirical Wigner energy, and the formula's atomic masses and binding energies against tabulated values. The \hyperref[rem:derived-mass-formula-light-isotopes-context]{scorecard remark} records where the formula under-predicts binding, the gap that the higher-body \refterm{frobenius-pairing}{Frobenius} and exchange terms of the next section address.
 
@@ -80526,16 +80660,43 @@ Many copies of the standard representation would make $\theta$ very negative. Th
 For $L = [2]_q/(2 + [2]_q) > \tfrac12$ and large $n$ the bound $(n-1)/(2n-5)$ is smaller than $L$ by a fixed amount, so the share does not tend to $L$.
 \end{proof}
 
-\begin{conjecture}[{The shares of the three channels tend to the classical shares}]
-  \label{conj:classical-share-limit}
-  \blockannot[drafted]{conj:classical-share-limit}{}{quantum-observable-universe/mass-archimedean-realisation/classical-share-limit.md}
+\begin{proposition}[{The shares of the three channels tend to the classical shares}]
+  \label{prop:classical-share-limit}
+  \blockannot[compiled]{prop:classical-share-limit}{QOU.BraidKnot.ClassicalShare.shares_converge}{quantum-observable-universe/mass-archimedean-realisation/classical-share-limit.md}
   \uses{prop:jet-convergence-classical-limit}
-Let $q > 0$, and give each diagram $\lambda \vdash n$ the weight $d_q(\lambda)^2$, the square of its $q$-dimension. For $\nu \vdash 3$ let $s_\nu(n)$ be the share of the channel $\nu$, as in the \hyperref[prop:jet-convergence-classical-limit]{bound for the standard channel}. Then
+Let $q > 0$, and give each diagram $\lambda \vdash n$ the weight $d_q(\lambda)^2$, where $d_q(\lambda) =\allowbreak{} [n]_q! / \prod_{\square \in \lambda} [h(\square)]_q$ is its $q$-dimension. For $\nu \vdash 3$ let $s_\nu(n)$ be the share of the channel $\nu$, as in the \hyperref[prop:jet-convergence-classical-limit]{bound for the standard channel}. Then
 $\lim_{n \to \infty} s_\nu(n) =\allowbreak{} \frac{d_\nu}{\sum_{\nu' \vdash 3} d_{\nu'}},$
 where $d_\nu$ is the number of standard tableaux of $\nu$. So the shares of $(3)$, $(2,1)$ and $(1,1,1)$ tend to $\tfrac14$, $\tfrac12$ and $\tfrac14$, and the limit does not depend on $q$.
 
-The limit is the share in the regular representation of $S_3$. It is equivalent to the statement that the weighted average of the normalised character at a 3-cycle tends to $0$. The bound for the standard channel gives half of this: the average has no negative limit point.
-\end{conjecture}
+The statement holds for a unit $q > 0$ in any Archimedean ordered commutative ring that contains $\tfrac14$.
+\end{proposition}
+
+\begin{proof}[{Proof of the limit of the shares}]
+  \label{prf:classical-share-limit}
+  \blockannot[drafted]{prf:classical-share-limit}{}{quantum-observable-universe/mass-archimedean-realisation/classical-share-limit-proof.md}
+  \uses{prop:classical-share-limit, prop:jet-convergence-classical-limit}
+The shares depend on one number, the average trace of a 3-cycle. That trace is small on every diagram whose rows and columns are short against $n$, and the other diagrams have almost no weight.
+
+\textbf{Reduction to a 3-cycle.} Let $d$ be the dimension of $S^\lambda$ and $\theta$ the trace of a 3-cycle on it. Write $D = \sum_\lambda w_\lambda d$ and $\Theta =\allowbreak{} \sum_\lambda w_\lambda \theta$, where $w_\lambda = d_q(\lambda)^2$. Conjugate diagrams have the same hook lengths, so the same weight, and conjugation exchanges the channels $(3)$ and $(1,1,1)$; these two shares are equal. With $d =\allowbreak{} m_{(3)} +\allowbreak{} 2m_{(2,1)} +\allowbreak{} m_{(1^3)}$ and $\theta =\allowbreak{} m_{(3)} -\allowbreak{} m_{(2,1)} +\allowbreak{} m_{(1^3)}$ one gets
+$s_{(2,1)} =\allowbreak{} \frac{D - \Theta}{2D + \Theta}, \qquad s_{(3)} =\allowbreak{} s_{(1^3)} =\allowbreak{} \frac{D + 2\Theta}{2\,(2D + \Theta)}.$
+So it suffices to show $\Theta / D \to 0$. The \hyperref[prf:jet-convergence-classical-limit]{proof of the bound for the standard channel} gives $(n-2)\,\Theta \ge -D$, which is the lower half. It remains to bound $\Theta$ from above.
+
+\textbf{Short diagrams.} Fix an integer $J \ge 1$, let $a = \lfloor n/J \rfloor$, and call $\lambda$ long if it has a row or a column of more than $a + 1$ cells. The trace of the square of the last Jucys–Murphy element is $(n-1)\,d + (n-1)(n-2)\,\theta$, and it is also the sum over all standard tableaux of the squared content of the last cell. If $\lambda$ is not long, every content is at most $a$ in absolute value, so $(n-1)(n-2)\,\theta \le a^2 d$. A long diagram satisfies at least $\theta \le d$. Together,
+$\Theta \;\le\allowbreak{}\; \frac{a^2}{(n-1)(n-2)}\, D \;+\allowbreak{}\; \sum_{\lambda \text{ long}} w_\lambda d .$
+The first term is at most $5D/J^2$. It remains to show that for fixed $J$ the long diagrams carry a part of $D$ that tends to $0$.
+
+\textbf{Long diagrams, $q \ne 1$.} The hook lengths do not change under $q \mapsto q^{-1}$, and neither does $[k]_q$, so let $q > 1$. The leading power of $[h]_q$ is $q^{h-1}$, and $\sum_\square (h(\square) -\allowbreak{} 1) =\allowbreak{} E(\lambda)$, where $E(\lambda) =\allowbreak{} \sum_{(i,j) \in \lambda} (i +\allowbreak{} j)$. This gives
+$q^{E(\lambda)} \;\le\allowbreak{}\; \prod_\square [h(\square)]_q \;\le\allowbreak{}\; n^n q^{E(\lambda)} .$
+A long diagram contains a row or column of $a + 2$ cells, so $2E(\lambda) \ge (a+1)(a+2)$, which grows like $n^2/J^2$. A diagram that fits in a square of side $s = \lfloor \sqrt n \rfloor + 1$ has only $E(\lambda) \le 2sn$, which grows like $n^{3/2}$. Up to the common factor $[n]_q!^2$, the long diagrams therefore contribute at most $n!\,q^{-(a+1)(a+2)}$ to $D$, since $\sum_\lambda d \le n!$, and the square one contributes at least $n^{-2n} q^{-4sn}$. The factors $n!$ and $n^{2n}$ are only $q^{O(n \log n)}$, so the ratio tends to $0$.
+
+\textbf{Long diagrams, $q = 1$.} Now $w_\lambda = d^2$ and $D = \sum_\lambda d^3$, and there is no exponential factor in $n^2$. Factorials take its place. Let $H(\lambda)$ be the product of the hook lengths, so $d\,H(\lambda) = n!$ and, as $\sum_\lambda d^2 = n!$, also $n! \le H(\lambda)^2$. A first row of $b$ cells contributes at least $b!$ to $H(\lambda)$, and the remaining rows form a diagram $\mu$ with $n - b$ cells and the same hooks. Hence
+$H(\lambda)^2 \;\ge\allowbreak{}\; b!^2\, H(\mu)^2 \;\ge\allowbreak{}\; b!^2\,(n-\allowbreak{}b)! \;\ge\allowbreak{}\; 2^{-n}\, b!\, n! .$
+Conjugation gives the same for the first column. So a long diagram has $(a+2)!\,d^2 \le 2^n n!$. On the other hand there are at most $2^n$ diagrams, so the largest dimension $M$ satisfies $n! \le 2^n M^2$. Therefore $(a+2)!\,d^2 \le 4^n M^2$ for long diagrams: they are smaller than the largest one by a factor $\sqrt{(a+2)!}/2^n$, which grows faster than any power $K^n$. With
+$\sum_{\lambda \text{ long}} d^3 \;\le\allowbreak{}\; \max_{\text{long}} d \cdot n! \;\le\allowbreak{}\; \max_{\text{long}} d \cdot 2^n M^2, \qquad \sum_\lambda d^3 \ge\allowbreak{} M^3,$
+the part of the long diagrams is at most $4^n / \sqrt{(a+2)!}$, which tends to $0$.
+
+\textbf{Conclusion.} For every $J$ and all large $n$ we get $\Theta/D \le 6/J^2$, and so $\Theta / D \to 0$.
+\end{proof}
 
 \phantomsection\label{rem:wigner-np-pairing}\phantomsection\label{rem:wigner-np-pairing-comparison}\begin{definition}[{Derived-only mass formula for the light isotopes}]
   \label{def:derived-mass-formula-light-isotopes}
@@ -102988,7 +103149,7 @@ The statement has content only once $m_{\mathrm{in}}(\beta)$ is defined without 
   \item the identification of the resulting boost-covariant coefficient with $\mathfrak{m}(\beta)$.
 \end{enumerate}
 
-A natural candidate for the first step takes $\nabla$ and $\iota_\xi\nabla$ from the $q$-dependent Hecke representation of $\beta$, where the traces vary with $q$. Three such data built from definitions in this work are not covariant. First, the Jucys--Murphy Reeb Laplacian of the $q$-heat kernel as $(\iota_\xi\nabla)^2$, with $\nabla$ the commutator with $\rho(\beta)$. Second, the Stokes-descent square $(\iota_\xi\nabla)^2 = \rho(\beta)$. Every connection satisfying the Leibniz rule kills the unit, so under the evaluation trace of the \hyperref[def:mass-identity]{mass identity} its horizontal trace $C$ vanishes and covariance would force the Markov trace of $\beta$ to vanish. Under the regular trace the one available horizontal part does not have the required trace $C = -(q-1)^2 A$. Third, the Knizhnik--Zamolodchikov connection with the Euler field as Reeb field. It fails already at the trivial braid: on two strands it has no horizontal direction, and on three strands $B = 0$ forces a symmetric configuration at which $A$ and $C$ are both non-negative. Two facts hold for every datum. Covariance forces $\tau(\mathcal{D}_\nabla^2) = 0$, because the weights $(1 - q^{-1}, q^{-1})$ of the Dirac operator lie on the cone. A datum whose $q$-dependence sits in one coupling is covariant at no more than one $q$. Two further facts close this route for data acting on $A$ itself. A map satisfying the Leibniz rule kills the unit. So under any evaluation trace $f \mapsto \varphi(f(1))$, which includes the trace of the \hyperref[def:mass-identity]{mass identity}, the horizontal trace $C$ vanishes, and every covariant traced square is identically zero, whatever the Reeb part. Under any trace, a horizontal part $\mathrm{ad}_X$ with $X$ built from $\rho(\beta)$ alone vanishes at the trivial braid, where $\rho(\beta) = 1$. A datum that can satisfy the scaling must therefore act on a module rather than on $A$, and needs a skew-adjoint Reeb part, because positive traces of squares of self-adjoint operators are non-negative. Whether such a datum exists for every $q$, without selecting the operators to fit it, is open.
+A natural candidate for the first step takes $\nabla$ and $\iota_\xi\nabla$ from the $q$-dependent Hecke representation of $\beta$, where the traces vary with $q$. Three such data built from definitions in this work are not covariant. First, the Jucys--Murphy Reeb Laplacian of the $q$-heat kernel as $(\iota_\xi\nabla)^2$, with $\nabla$ the commutator with $\rho(\beta)$. Second, the Stokes-descent square $(\iota_\xi\nabla)^2 = \rho(\beta)$. Every connection satisfying the Leibniz rule kills the unit, so under the evaluation trace of the \hyperref[def:mass-identity]{mass identity} its horizontal trace $C$ vanishes and covariance would force the Markov trace of $\beta$ to vanish. Under the regular trace the one available horizontal part does not have the required trace $C = -(q-1)^2 A$. Third, the Knizhnik--Zamolodchikov connection with the Euler field as Reeb field. It fails already at the trivial braid: on two strands it has no horizontal direction, and on three strands $B = 0$ forces a symmetric configuration at which $A$ and $C$ are both non-negative. Two facts hold for every datum. Covariance forces $\tau(\mathcal{D}_\nabla^2) = 0$, because the weights $(1 - q^{-1}, q^{-1})$ of the Dirac operator lie on the cone. A datum whose $q$-dependence sits in one coupling is covariant at no more than one $q$. Two further facts close this route for data acting on $A$ itself. A map satisfying the Leibniz rule kills the unit. So under any evaluation trace $f \mapsto \varphi(f(1))$, which includes the trace of the \hyperref[def:mass-identity]{mass identity}, the horizontal trace $C$ vanishes, and every covariant traced square is identically zero, whatever the Reeb part. Under any trace, a horizontal part $\mathrm{ad}_X$ with $X$ built from $\rho(\beta)$ alone vanishes at the trivial braid, where $\rho(\beta) = 1$. A datum that can satisfy the scaling must therefore act on a module rather than on $A$, and needs a skew-adjoint Reeb part, because positive traces of squares of self-adjoint operators are non-negative. On two copies of $A$ such a datum exists for every $q$ and every element $x$ of $A$, with coefficient twice the trace of $x$. So covariance alone does not single out the mass. Whether the \hyperref[def:categorical-dirac-operator]{categorical Dirac operator} of a braid gives such a datum is open.
 
 If the conjecture holds, the rest energy of a braid class is $\mathfrak{E}(\beta) =\allowbreak{} \mathfrak{m}(\beta)\,c_q^2$ (mass--energy equivalence).
 \end{conjecture}
@@ -117802,13 +117963,13 @@ differentials), and why three strands are colour; these are inputs here.
 \begin{proposition}[{Strand charges are Bring's holomorphic differentials up to sign}]
   \label{prop:strand-charges-are-holomorphic-differentials}
   \blockannot[compiled]{prop:strand-charges-are-holomorphic-differentials}{MathlibExt.BringHodgeSplitting.hodge_splitting}{quantum-observable-universe/appendix-standard-model/strand-charges-are-holomorphic-differentials.md}
-  \uses{prop:strand-count-from-bring, prop:bring-harmonic-types, lem:bring-map-euler-characteristic}
+  \uses{prop:strand-count-from-bring, prop:bring-harmonic-types, prop:bring-holomorphic-differentials, prop:genus-four-large-actions, lem:bring-map-euler-characteristic}
 \emph{Let $R$ be a commutative ring in which $30$ is a unit, and let $\iota \in R$ satisfy $\iota^2 = -1$, for instance $R = \mathbb{C}$. Let $S_5$ act on the charge vectors $y \in R^5$ with $\sum_i y_i = 0$ by permuting the five strands. This is the standard representation $[4,1]$, with character $\chi_{[4,1]}(g) =\allowbreak{} \#\{i : g(i) =\allowbreak{} i\} -\allowbreak{} 1$, and $[2,1,1,1] =\allowbreak{} [4,1] \otimes \operatorname{sgn}$. Let $H^1(B;R)$ be the first cohomology of \refterm{brings-surface}{Bring's surface}, computed from the cells of \hyperref[lem:bring-map-euler-characteristic]{the Bring map}, and let $c^*$ be the action on it of the orientation-reversing symmetry of the map, right multiplication of the darts by $(2\,4)$. Let $J$ be an endomorphism of $H^1(B;R)$ that commutes with $S_5$, with $J^2 = -1$ and $c^*J = -Jc^*$. Then:}
 
 \begin{enumerate}
   \item \emph{$H^1(B;R)$ is the direct sum of the eigenspaces $\ker(J - \iota)$ and $\ker(J + \iota)$, and $c^*$ exchanges them.}
   \item \emph{Each of the two eigenspaces is isomorphic, as an $S_5$-module, to the traceless charge vectors with the action $g \cdot y =\allowbreak{} \operatorname{sgn}(g)\, y \circ g^{-1}$, that is to $[2,1,1,1]$.}
-  \item \emph{For $R = \mathbb{C}$ and $J$ the Hodge star of the complex structure of Bring's surface, the two eigenspaces are the space $H^0(B,K)$ of holomorphic differentials and its complex conjugate. So $H^0(B, K) \cong\allowbreak{} [4,1] \otimes \operatorname{sgn}$ is the traceless strand charge space twisted by the sign character.}
+  \item \emph{For $R = \mathbb{C}$ and $J$ the Hodge star of the complex structure of Bring's surface, the two eigenspaces are the space $H^0(B,K)$ of holomorphic differentials and its complex conjugate. The space $H^0(B, K) \cong\allowbreak{} [4,1] \otimes \operatorname{sgn}$ is the traceless strand charge space twisted by the sign character.}
   \item \emph{The only $4$-dimensional irreducibles of $S_5$ over $\mathbb{C}$ are $[4,1]$ and $[2,1,1,1]$. If the traceless charges on $n$ strands have the dimension of $H^0(B,K)$, then $n - 1 = 4$, so $n = 5$.}
 \end{enumerate}
 
@@ -117824,11 +117985,11 @@ From $J^2 = -1$ and $\iota^2 = -1$, $J(x -\allowbreak{} \iota J x) =\allowbreak{
 
 The representation in the period coordinates is the one on charge vectors: a traceless $y$ is determined by $y_0, \dots, y_3$, with $y_4 = -(y_0 + \dots + y_3)$, and in these coordinates the relabelling $y \mapsto y \circ g^{-1}$ has the matrix entries $[g(k) = i] - [g(4) = i]$, which are those of $[4,1]$ in the basis $e_k - e_4$. The cycles carry the additional factor $\operatorname{sgn}(g)$.
 
-\textbf{Item 3.} The Hodge star of a compact Riemann surface acts on the harmonic $1$-forms, which represent $H^1$. It has square $-1$, commutes with holomorphic automorphisms and anticommutes with antiholomorphic ones, and its two eigenspaces on complex harmonic forms are the holomorphic differentials and their conjugates \cite{farkas-kra1992}. On Bring's surface the holomorphic automorphisms are $S_5$ and $c$ is antiholomorphic, so items 1 and 2 apply.
+\textbf{Item 3.} The Hodge star of a compact Riemann surface acts on the harmonic $1$-forms, which represent $H^1$. It has square $-1$, commutes with holomorphic automorphisms and anticommutes with antiholomorphic ones, and its two eigenspaces on complex harmonic forms are the holomorphic differentials and their conjugates \cite{farkas-kra1992}. On Bring's surface the holomorphic automorphisms are $S_5$ and $c$ is antiholomorphic, so items 1 and 2 apply. That $H^0(B,K)$ is $[4,1] \otimes \operatorname{sgn}$ also has a direct proof, without the Hodge star: a traceless $y$ goes to the differential $\omega_y$ of the linear form $\sum y_i x_i$ in the coordinates of the curve, and $g$, which acts on differentials by the pullback $(g^{-1})^*$, sends $\omega_y$ to $\operatorname{sgn}(g)\,\omega_{y \circ g^{-1}}$ (\hyperref[prop:bring-holomorphic-differentials]{the holomorphic differentials of Bring's surface}). This applies to the surface of the Bring map, because a compact Riemann surface of genus $4$ with $120$ holomorphic automorphisms is Bring's curve (\hyperref[prop:genus-four-large-actions]{the large actions in genus four}). The choice of the identification of its automorphism group with $S_5$ does not matter, because every automorphism of $S_5$ is inner.
 
 \textbf{Item 4.} The dimensions of the seven irreducibles are $1, 1, 4, 4, 5, 5, 6$, and $\dim [2,1,1,1] = 4$ gives $n - 1 = 4$. $\square$
 
-\textbf{What is cited.} The first two items are proved from the finite map. The analytic input is only the one sentence in item 3 about the Hodge star of a compact Riemann surface.
+\textbf{What is cited.} The first two items are proved from the finite map. The representation on $H^0(B,K)$ in item 3 is proved on the Riemann surface itself. The sentence about the Hodge star of a compact Riemann surface is cited. It is used only to identify the two eigenspaces with $H^0(B,K)$ and its conjugate.
 
 \textbf{Scope.} This shows that the two $S_5$-modules agree up to the sign character. It does not show that relabelling strands \emph{is} an automorphism of Bring's surface. It also does not identify the sign twist with the open hypercharge sign of \href{chirality-sign-is-hypercharge-sign.md}{the chirality--hypercharge sign proposition}: the twist is the sign of a strand permutation, and the open sign is which parity of strand subsets is matter. It replaces the bare hypothesis $n - 1 = g$ in \href{strand-count-from-bring.md}{the Bring strand-count proposition} with a statement about the $S_5$-module.
 \end{proposition}
@@ -117956,7 +118117,7 @@ So the orientation reversal $c$ leaves the orientation of $UT(\Sigma_4)$ unchang
 \begin{proposition}[{Each strand is an elliptic quotient of Bring's surface}]
   \label{prop:strands-are-bring-elliptic-quotients}
   \blockannot[compiled]{prop:strands-are-bring-elliptic-quotients}{QOU.StandardModel.StrandQuotients.alt0_invariants}{quantum-observable-universe/appendix-standard-model/strands-are-bring-elliptic-quotients.md}
-  \uses{prop:strand-charges-are-holomorphic-differentials, prop:bring-harmonic-types}
+  \uses{prop:strand-charges-are-holomorphic-differentials, prop:bring-quotient-genus}
 \emph{For a strand $i$, let $\mathrm{Stab}(i) \cong S_4$ be its stabiliser in $S_5$ and $\mathrm{Alt}(i) =\allowbreak{} \mathrm{Stab}(i)\cap A_5 \cong\allowbreak{} A_4$. Then:}
 
 \begin{enumerate}
@@ -117967,7 +118128,7 @@ So the orientation reversal $c$ leaves the orientation of $UT(\Sigma_4)$ unchang
 
 \emph{Proof.} Part 1: $(g h g^{-1})(g i) = g(h i)$, and conjugation preserves the sign. Parts 2 and 3 are checked over all elements, and by solving the invariance equations for the 3-cycles $(123)$ and $(234)$. $\square$
 
-\textbf{Consequence.} By Chevalley–Weil, $\dim H^0(K)^H$ is the genus of $B/H$; $B/A_4$ is a torus and $B/S_4$ a sphere (\href{../brings-surface/bring-harmonic-types.md}{the harmonic-types decomposition on Bring's surface}). With \href{strand-charges-are-holomorphic-differentials.md}{the holomorphic-differential strand-charge proposition}, strand $i$ is the holomorphic differential pulled back from the elliptic quotient $B\to B/\mathrm{Alt}(i)$. The five strands are the five elliptic quotients of \refterm{brings-surface}{Bring's surface}, permuted as the strands are. That the physical strands are these quotients is a modelling identification. It is unique up to isomorphism, because every transitive five-point $S_5$-set is the natural one (\href{index-five-subgroups-are-point-stabilisers.md}{the index-five point-stabiliser proposition}; its point stabilisers have index five, so it is $S_5/\mathrm{Stab}(i)$).
+\textbf{Consequence.} The $H$-invariant holomorphic differentials of $B$ are the differentials of $B/H$, so $\dim H^0(K)^H$ is the genus of $B/H$; $B/A_4$ is a torus and $B/S_4$ a sphere (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}). In \hyperref[prop:strand-charges-are-holomorphic-differentials]{the identification of the charges with holomorphic differentials}, $u_i$ is a differential pulled back from the elliptic quotient $B\to B/\mathrm{Alt}(i)$, and it vanishes exactly at the points of the curve with $x_i = 0$ (part (iii) of the same proposition). The five strands are the five elliptic quotients of \refterm{brings-surface}{Bring's surface}, permuted as the strands are. That the physical strands are these quotients is a modelling identification. It is unique up to isomorphism, because every transitive five-point $S_5$-set is the natural one (\href{index-five-subgroups-are-point-stabilisers.md}{the index-five point-stabiliser proposition}; its point stabilisers have index five, so it is $S_5/\mathrm{Stab}(i)$).
 \end{proposition}
 
 \begin{proposition}[{Bring's complex conjugation on the multiplicative group}]
@@ -119347,8 +119508,8 @@ Item 1 is by induction on $N$. The case $N = 0$ is the empty sum. For the step, 
 \phantomsection\label{rem:torus-genus-index-reading}\begin{proposition}[{The meson as a Bring quotient: genus 1 and the 1/p torus scale (a reading)}]
   \label{prop:meson-quotient-genus-reading}
   \blockannot[compiled]{prop:meson-quotient-genus-reading}{QOU.EightfoldWay.MesonQuotientGenusReading.mesonIndex_three_iff_transposition}{quantum-observable-universe/appendix-standard-model/meson-quotient-genus-reading.md}
-  \uses{rem:torus-genus-index-reading, prop:parabolic-pair-family}
-\emph{Let $k$ range over class distributions of subgroups $H \le\allowbreak{} S_5 =\allowbreak{} \mathrm{Aut}(\text{Bring})$, and let $\mathrm{fixedSum}(k) =\allowbreak{} \sum_i k_i\,\chi_{[2,1,1,1]}(i)$, which \texttt{Bring\allowbreak{}Symmetry\allowbreak{}Quotient\allowbreak{}Genus} reads as $\vert H\vert  \cdot g(\text{Bring}/H)$. Then:}
+  \uses{rem:torus-genus-index-reading, prop:parabolic-pair-family, prop:bring-quotient-genus}
+\emph{Let $k$ range over class distributions of subgroups $H \le\allowbreak{} S_5 =\allowbreak{} \mathrm{Aut}(\text{Bring})$, and let $\mathrm{fixedSum}(k) =\allowbreak{} \sum_i k_i\,\chi_{[2,1,1,1]}(i)$, which is $\vert H\vert  \cdot g(\text{Bring}/H)$ by \hyperref[prop:bring-quotient-genus]{the genus of the quotients}. Then:}
 
 \begin{enumerate}
   \item \emph{$\mathrm{fixedSum}$ is $1 \cdot 4$ for the trivial group, $2 \cdot 1$ for $\langle(01)\rangle$ and $2 \cdot 2$ for $\langle(01)(23)\rangle$ (\texttt{trivial\_\allowbreak{}quotient\_\allowbreak{}genus\_\allowbreak{}four}, \texttt{transposition\_\allowbreak{}quotient\_\allowbreak{}genus\_\allowbreak{}one}, \texttt{double\allowbreak{}Transposition\_\allowbreak{}quotient\_\allowbreak{}genus\_\allowbreak{}two}). All three are rows of the 19-class table (\texttt{candidates\_\allowbreak{}in\_\allowbreak{}table}). With $N(g) = 2g+1$ these give $N = 9, 3, 5$ (\texttt{quotient\_\allowbreak{}index\_\allowbreak{}values}).}
@@ -119361,7 +119522,7 @@ Item 1 is by induction on $N$. The case $N = 0$ is the empty sum. For the step, 
 This continues \hyperref[rem:torus-genus-index-reading]{the torus-genus reading}: it offers one surface for the meson genus $1$, and so for the index $3$ of \hyperref[prop:parabolic-pair-family]{the pair family}.
 
 \begin{quote}
-\textbf{Scope.} This is a reading, not a derivation. \texttt{Meson\allowbreak{}Swap\allowbreak{}Is\allowbreak{}Transposition} (charge conjugation acts as a transposition) and \texttt{Meson\allowbreak{}Em\allowbreak{}Scale\allowbreak{}Reading} (which of the two scales is meant) are named hypothesis classes with no instance. The reading of $\mathrm{fixedSum}$ as $\vert H\vert  \cdot g$ rests on Chevalley–Weil \cite{chevalley-weil1934}, which is cited, not formalised. The measure $(p\,b_1)^{-1}$ is the Betti-route choice, a named choice. The period symbol $p$ is an abstract unit here; reading it as $\pi$ is outside these theorems. Nothing is compared with data, and production is unchanged.
+\textbf{Scope.} This is a reading, not a derivation. \texttt{Meson\allowbreak{}Swap\allowbreak{}Is\allowbreak{}Transposition} (charge conjugation acts as a transposition) and \texttt{Meson\allowbreak{}Em\allowbreak{}Scale\allowbreak{}Reading} (which of the two scales is meant) are named hypothesis classes with no instance. That $\mathrm{fixedSum}$ is $\vert H\vert  \cdot g(\text{Bring}/H)$ is proved, for the Riemann surface of Bring's curve and every subgroup $H$ of $S_5$ (\hyperref[prop:bring-quotient-genus]{the genus of the quotients}). The measure $(p\,b_1)^{-1}$ is the Betti-route choice, a named choice. The period symbol $p$ is an abstract unit here; reading it as $\pi$ is outside these theorems. Nothing is compared with data, and production is unchanged.
 \end{quote}
 \end{proposition}
 
@@ -133489,6 +133650,12 @@ N.~Reshetikhin and V.~G. Turaev.
 N.~Yu. Reshetikhin and V.~G. Turaev.
 \newblock {Ribbon graphs and their invariants derived from quantum groups}.
 \newblock {\em Communications in Mathematical Physics}, 127:1--26, 1990.
+
+\bibitem{reyescarocca2022}
+Sebasti{\'{a}}n Reyes-Carocca and Pietro Speziali.
+\newblock {INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE
+  WEIERSTRASS POINTS}.
+\newblock 2022.
 
 \bibitem{riazuddin-fayyazuddin1966}
 Riazuddin and Fayyazuddin.
