@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-binding-energy",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
-    "papers/quantum-observable-universe/blocks/def-volume-scale",
+    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/prop-transient-trace-not-dilogarithm",
     "papers/quantum-observable-universe/blocks/prf-topological-mass"

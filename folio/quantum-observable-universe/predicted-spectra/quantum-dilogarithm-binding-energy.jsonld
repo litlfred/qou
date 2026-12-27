@@ -15,7 +15,7 @@
   "title": "Nuclear binding energy from the quantum dilogarithm volume",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-volume",
-    "papers/quantum-observable-universe/blocks/def-volume-scale"
+    "papers/quantum-observable-universe/blocks/def-vacuum-volume-scale"
   ],
   "tags": [
     "quantum-dilogarithm",
