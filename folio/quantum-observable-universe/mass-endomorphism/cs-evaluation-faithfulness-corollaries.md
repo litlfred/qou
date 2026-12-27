@@ -5,4 +5,4 @@
 3. **Path to algebraic independence.** If each $\Phi_n(K)$ carries arithmetically independent data, the series $\mathrm{Vol}(4_1) = \sum_n \Phi_n(4_1)$, $\mathrm{Vol}(5_2) = \sum_n \Phi_n(5_2)$, and $\mathrm{Vol}(\mathcal{B}_3) = \sum_n \Phi_n(\mathcal{B}_3)$ satisfy no polynomial relation. A finite polynomial cannot absorb infinitely many independent contributions.
 
 **Relation to Mostow rigidity.**
-Mostow rigidity guarantees the total volume $\mathrm{Vol}(K)$ defines a topological invariant. The conjecture would refine the invariant into a graded series $\{\Phi_n(K)\}_{n \geq 0}$, controlled by cohomological obstructions. Rigidity ensures convergence. Faithfulness ensures non-degeneracy at each grade.
+The total volume $\mathrm{Vol}(K)$ is [a topological invariant](#thm:hyperbolic-volume-topological-invariant), which is a part of Mostow rigidity. The conjecture would refine the invariant into a graded series $\{\Phi_n(K)\}_{n \geq 0}$, controlled by cohomological obstructions. Rigidity ensures convergence. Faithfulness ensures non-degeneracy at each grade.

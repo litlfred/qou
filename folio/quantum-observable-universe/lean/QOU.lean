@@ -1777,6 +1777,7 @@ import MathlibExt.StraightDegree.LocalDegree
 import MathlibExt.StraightDegree.MarkedFundamental
 import MathlibExt.StraightDegree.Marks
 import MathlibExt.StraightDegree.Orientation
+import MathlibExt.StraightDegree.OrientationSign
 import MathlibExt.StrandMoves
 import MathlibExt.StrandWords
 import MathlibExt.StripRecursion
@@ -8281,6 +8282,12 @@ import QOU.Transcendental.HyperbolicVolume.ThickThin.DistOfEntries
 import QOU.Transcendental.HyperbolicVolume.ThickThin.ExistsCuspSystem
 import QOU.Transcendental.HyperbolicVolume.ThickThin.ExistsCusps
 import QOU.Transcendental.HyperbolicVolume.ThickThin.FiniteVolume
+import QOU.Transcendental.HyperbolicVolume.Smearing.VolumeComparison
+import QOU.Transcendental.HyperbolicVolume.Smearing.ActQuotient
+import QOU.Transcendental.HyperbolicVolume.Cusped.CoreExhaustion
+import QOU.Transcendental.HyperbolicVolume.Cusped.Rescale
+import QOU.Transcendental.HyperbolicVolume.Cusped.VolumeComparison
+import QOU.Transcendental.HyperbolicVolume.VolumeInvariant
 import QOU.Transcendental.HyperbolicVolume.ThickThin.Frame
 import QOU.Transcendental.HyperbolicVolume.ThickThin.Kleinian
 import QOU.Transcendental.HyperbolicVolume.ThickThin.Loxodromic
@@ -12245,6 +12252,7 @@ import QOU.Transcendental.MathlibExt.StraightDegree.MarkedVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.QuotientChart
 import QOU.Transcendental.MathlibExt.StraightDegree.QuotientMeasure
 import QOU.Transcendental.MathlibExt.StraightDegree.SectionVolume
+import QOU.Transcendental.MathlibExt.StraightDegree.ExistsSection
 import QOU.Transcendental.MathlibExt.StraightDegree.SignedVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.SumSignedVolume
 import QOU.Transcendental.MathlibExt.StraightDegree.SumVolume
