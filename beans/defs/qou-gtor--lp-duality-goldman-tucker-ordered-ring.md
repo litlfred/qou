@@ -1,7 +1,7 @@
 ---
 # qou-gtor
 title: "LP duality with strict complementarity (Goldman-Tucker) over every linearly ordered commutative ring"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:

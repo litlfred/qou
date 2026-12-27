@@ -19,7 +19,9 @@ Route, with no triangulation: a nonconstant meromorphic f : X -> S^2 of degree n
 Related, not the same: qou-ch2g (V - E + F of a triangulation, thread "Prove Radó triangulation in Lean").
 
 ## Done when
-- [ ] Lean: chi(X) = 2 - 2 genus X for every compact Riemann surface, any Artinian coefficient ring.
-- [ ] Lean: chi(X) = -6 gives genus 4 and at most 252 biholomorphic maps, with no hypothesis on Hurwitz.
-- [ ] Pages: `prop:genus-maximal-descent` and its proof.
+- [x] Lean: chi(X) = 2 - 2 genus X for every compact Riemann surface, any Artinian coefficient ring.
+- [x] Lean: chi(X) = -6 gives genus 4 and at most 120 biholomorphic maps, 120 exactly for Bring's curve, with no hypothesis on Hurwitz.
+- [x] Pages (782999c9ca, stored on claude/project-thread-g0novz): `prop:genus-maximal-descent` and its proof.
 - [ ] Second reading; owner card.
+
+Issue #20900. The Riemann–Hurwitz formula for holomorphic maps was already on main (`MathlibExt.RiemannHurwitzHolomorphic.riemann_hurwitz`), so the cover of the sphere by cones was not needed.

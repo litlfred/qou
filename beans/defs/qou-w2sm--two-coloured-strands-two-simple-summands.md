@@ -1,7 +1,7 @@
 ---
 # qou-w2sm
 title: "V tensor V over U_q(sl_d): every submodule is I Sym^2 + J Lambda^2, over a commutative ring"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
