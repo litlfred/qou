@@ -9,7 +9,7 @@ tags:
     - mass-endomorphism
     - descent
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-27T16:01:28Z
+updated_at: 2026-12-27T16:49:37Z
 parent: qou-mfx1
 ---
 
@@ -40,3 +40,8 @@ Claimed by 'Derive shell closures and magic numbers'.
 
 ## 2026-12-27 16:02Z: litlfred/qou#20706 merged (97609e3bc0)
 Closed by the round-5 swarm manager. The work recorded above for this bean is now on main.
+
+
+
+## 2026-12-27 16:50Z
+litlfred/qou#20835 merged. Five statements are replaced by what is proved, seven contradicted conjectures are retired, and the missing half of BondWordB10Modules.lean is restored.
