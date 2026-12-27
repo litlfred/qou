@@ -838,3 +838,17 @@ The method weights each level's gap by f = ½ erfc((|ξ| − mw·d̃)/γ), with 
 - For information, the median |smooth − sharp| is 0.038 Δ̄ at mw 40 and 0.050 Δ̄ at mw 98.
 
 **Outcome X.** The cutoff smoothing does not derive the window away. The leftover drift is smooth and roughly logarithmic, which points at a residual density mismatch between the discrete spectrum and the quantile reference far from λ, not at the edge. The window stays a named constant (±10) in production, and nothing is adopted.
+
+## Stage 26: does c1bP lean on the gap premise Δ? (outcome I, with S1 at the edge)
+
+Preregistered in `PREREGISTRATION_dn2m_stage26_surface_gap.md`. Möller and Nix's r_mac = 4.80 MeV was fitted to odd–even mass differences, and the corpus cannot fix a pair strength (docs/audits/2026-12-11-derived-pairing-gap.md). So the surface gap r_mac/M^{1/3} (with B_s = 1) is an **exploratory arm with a labelled measured input**, not a derived gap. Only the LN gap on the deformed levels changes; production and its odd–even term do not. Builder: `DN2M_GAP=surface`, with tables /tmp/s26-fp. The witness is `dn2m-stage20-ln-fp-gs.witness.json`, and the baseline is main's `dn2m-stage20-ln-fp.witness.json`. The surface gap is 0.83 to 1.63 times the production gap, with median 1.36.
+
+| test | production gap | surface gap | change (points) | limit |
+|---|---|---|---|---|
+| S1, Q_α median, 1051 | 20.068 % | 19.077 % | −0.991 | 1.0 |
+| S2, binding median, 2548 | 0.5592 % | 0.5460 % | −0.0132 | 0.05 |
+| S3, two-mass Q_β median, Z, N ≥ 49 domain | 13.475 % | 12.887 % | −0.588 | 1.0 |
+
+- Information: the Q_α change splits by mass. It is −0.63 for A ≥ 150, −1.44 for 150–209 and +1.10 for A < 150. The deformation energies move by up to +2.9 MeV in the heaviest bin (from −11.0 to −8.1 MeV for A 250–271).
+
+**Outcome I.** All three changes are inside the preregistered limits, so the c1bP medians do not hinge on the A^{−1/2} shape of the gap. S1, however, is at the edge (0.991 against 1.0), and the subsets and deformation energies move more than the full-set medians. The surface arm is not ranked by its miss and is not adopted. Premise Δ stays named, because its strength is still not derived either way; production is unchanged.
