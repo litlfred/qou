@@ -2,7 +2,7 @@
 # qou-itri
 $schema: bean/1.0.0
 title: 'Every ideal triangulation of a cusped hyperbolic 3-manifold has signed count one, so its signed volume is Vol(M)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -56,3 +56,5 @@ I read the statements and definitions. I did not compile the files or run the ch
 3. Start of step 1: "each tetrahedron is mapped to a geodesic ideal tetrahedron with vertices 0, 1, ∞, z_i, and the shapes solve the gluing and completeness equations" holds only if none is collapsed. Move it behind "Suppose first that it is geometric".
 
 PR 20400 (Lean, head 2eb59a5798, approved by litlfred on a card, with the merge manager). The paper text follows in PR 20402.
+
+Merged: https://github.com/litlfred/qou/pull/20400 (5e211ee228), 2026-12-27 04:48Z, and the page corrected in https://github.com/litlfred/qou/pull/20402 (749d8370b1).

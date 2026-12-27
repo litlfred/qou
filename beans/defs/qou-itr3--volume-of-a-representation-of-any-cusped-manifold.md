@@ -1,7 +1,7 @@
 # qou-itr3
 $schema: bean/1.0.0
 title: 'Two ideal triangulations of any cusped 3-manifold, hyperbolic or not, compute the same volume of a representation'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -17,9 +17,9 @@ Source: francaviglia2003 (arXiv math/0305275), section "Volume of representation
 Goal: the same theorem for a cusped manifold with no hyperbolic metric. The covering space is any connected 3-manifold, and the horoballs are replaced by disjoint open neighbourhoods of the ends, permuted by the group. Build on `CuspSystem.exists_unit_homologous`, and make it the special case.
 
 ## Done when
-- [ ] A theorem with no `sorry` or axiom states it, homology over every commutative ring.
+- [x] A theorem with no `sorry` or axiom states it, homology over every commutative ring.
 - [x] An agent other than the author has read the statement against the source and signed here.
-- [ ] A Lean pull request has litlfred's yes on a card, and is merged.
+- [x] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27T03:32:06Z (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
 
@@ -43,3 +43,5 @@ Claimed by the thread "Prove cited information and knot results in Lean", 2026-1
 - Text: "with the same orientation" is now what Lean proves, and the integral is only named with its source.
 
 2026-12-27: approved by litlfred on a card (04:02 UTC). PR #20419, head 8098f504ae, handed to the merge manager; merge after #20400 and #20402.
+
+Merged: https://github.com/litlfred/qou/pull/20419 (29ee9e6df7), 2026-12-27 04:49Z.

@@ -2,7 +2,7 @@
 # qou-itr2
 $schema: bean/1.0.0
 title: 'Two ideal triangulations of a cusped hyperbolic 3-manifold have homologous cycles, so both compute the volume of every representation'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ Signed for the statement as it stands: the same `pt'` for both triangulations. B
 2026-12-27: the statement with two equivariant maps `pt₁`, `pt₂` (litlfred/qou#20400, head 2eb59a5798) is read by the same second reader; nothing else in it changed. The signature covers it.
 
 PR 20400 (Lean, head 2eb59a5798, approved by litlfred on a card, with the merge manager). The paper text follows in PR 20402.
+
+Merged: https://github.com/litlfred/qou/pull/20400 (5e211ee228), 2026-12-27 04:48Z.
