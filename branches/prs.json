@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T23:18:32Z",
- "generatedBy": "preview-index.yml run 52186931286",
+ "generatedAt": "2026-12-27T23:20:34Z",
+ "generatedBy": "preview-index.yml run 52186991538",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,97 @@
  },
  "prs": [
   {
+   "number": 20860,
+   "title": "Register row F38: list every reading tested against the even bond split",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "759f5032ed35dabf4c10e2a3e11ebe90007a2d49",
+   "branch": "claude/6ldx-f38-evidence-17983880156195",
+   "updatedAt": "2026-12-27T23:20:25Z",
+   "createdAt": "2026-12-27T16:14:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20973,
+   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "baa6c35ee65330f8a41c36873c875df4e74d5581",
+   "branch": "claude/defsync-isospin-2026-12-27",
+   "updatedAt": "2026-12-27T23:19:17Z",
+   "createdAt": "2026-12-27T19:22:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21071,
+   "title": "The limit of the weight-n q-polylogarithm is D_n, up to products",
+   "stage": "draft",
+   "labels": [],
+   "head": "9198202528af308f605d9e0218d49ae3cc3cae47",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-27T23:19:13Z",
+   "createdAt": "2026-12-27T23:19:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 20844,
+   "title": "Match W, Higgs, neutrino and canonical-closure wording to the merged definitions",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "946ef86719c43c8b8c7e239bca73a5980bfc8b02",
+   "branch": "claude/defsync-electroweak-2026-12-27",
+   "updatedAt": "2026-12-27T23:19:02Z",
+   "createdAt": "2026-12-27T15:32:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
+   }
+  },
+  {
+   "number": 15875,
+   "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "0c5c038211c90676634efeec821e45ca6584a572",
+   "branch": "claude/project-thread-pq0col",
+   "updatedAt": "2026-12-27T23:18:46Z",
+   "createdAt": "2026-12-19T11:31:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "f179763fd0a40739d496369aeb38b227723b9add",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T23:18:26Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
    "number": 21052,
    "title": "One Lean theorem stating every item for five algebra pages",
    "stage": "ready",
@@ -42,23 +133,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f179763fd0a40739d496369aeb38b227723b9add",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T23:18:13Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
@@ -146,66 +220,6 @@
    }
   },
   {
-   "number": 15875,
-   "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4531705a0f475c0cfcc93fcd5c957aadcc5e8f5b",
-   "branch": "claude/project-thread-pq0col",
-   "updatedAt": "2026-12-27T23:11:55Z",
-   "createdAt": "2026-12-19T11:31:43Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20973,
-   "title": "Bring wording in line with nuclear isospin and the log-mass slope",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ce672eb60d0ac4144a5734895da98e4b5bf90348",
-   "branch": "claude/defsync-isospin-2026-12-27",
-   "updatedAt": "2026-12-27T23:11:54Z",
-   "createdAt": "2026-12-27T19:22:24Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20860,
-   "title": "Register row F38: list every reading tested against the even bond split",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "54eeed7aae4d510ed8b1d7460d94d2b38be18d24",
-   "branch": "claude/6ldx-f38-evidence-17983880156195",
-   "updatedAt": "2026-12-27T23:11:53Z",
-   "createdAt": "2026-12-27T16:14:32Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20854,
    "title": "Sync meson and pion wording with the #20780 meson definition",
    "stage": "merge",
@@ -218,29 +232,6 @@
    "createdAt": "2026-12-27T16:09:55Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20844,
-   "title": "Match W, Higgs, neutrino and canonical-closure wording to the merged definitions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e5f94f5e5be5f62d09183b139012a81f098db7d3",
-   "branch": "claude/defsync-electroweak-2026-12-27",
-   "updatedAt": "2026-12-27T23:11:52Z",
-   "createdAt": "2026-12-27T15:32:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
