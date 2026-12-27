@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-energy",
     "papers/quantum-observable-universe/blocks/def-mass-identity",
-    "papers/quantum-observable-universe/blocks/conj-braid-boost-inertial-equivalence"
+    "papers/quantum-observable-universe/blocks/def-braid-inertial-mass"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-braid-rest-energy"
@@ -25,10 +25,9 @@
     "mass-energy",
     "legendre-transform",
     "speed-of-light",
-    "information-theory",
-    "conditional-class"
+    "information-theory"
   ],
-  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv",
+  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.braidRestEnergy_eq_holonomyMass_div_sq",
   "text": "braid-rest-energy.md",
   "provenance": "authored"
 }

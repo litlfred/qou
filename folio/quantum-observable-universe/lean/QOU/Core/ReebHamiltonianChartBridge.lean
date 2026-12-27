@@ -19,8 +19,8 @@ energy scale `E₀ = m_e / (q (q - 1))`. All statements are over a generic field
 comparison with the ℝ-valued Legendre worldline energy is in `QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal`.
 
 Scope: these are identifications between existing definitions. They do not derive
-`def:mass-energy`; the derivation in `CategoricalHamiltonianLegendre` remains conditional on the
-zero-instance class `BraidBoostInertialEquivalence`.
+`def:mass-energy`; in `CategoricalHamiltonianLegendre` the inertial mass of a braid class is
+defined as its holonomy mass (`braidInertialMass`).
 -/
 
 namespace QOU.Core.ReebHamiltonianChartBridge
