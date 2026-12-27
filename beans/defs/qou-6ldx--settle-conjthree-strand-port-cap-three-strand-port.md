@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T13:43:37Z
+updated_at: 2026-12-27T14:03:57Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -94,3 +94,10 @@ ties at the boundaries). U2 failed at 8Be. Post hoc: production's isospin bond e
 give d_pn/d_pp = 3.3139 (canonical_sign=True, proton q0); there 8Be (11 bonds) and 12C
 (17) do not saturate. So P2 in the placement reading conflicts with production's
 isospin energies at 8Be/12C. No Lean (no general condition found). Scope (a).
+
+## 2026-12-27 14:15Z — owner restricted P2; thermal split negative
+Owner card 14:02:21Z "Restrict P2 to equal strengths": block now says P2 derived for equal
+bond energies only, fails at 8Be/12C at production isospin energies. Thermal probe
+(thermal_bond_split, preregistered): no temperature x gives the even split; spread smallest
+at x=1 (8Be .106, 12C .161, 16O .118), grows to 3-factor limit. Even split stays a separate
+premise. Still open: fractional optimum; edge rule card (weakest end vs geomean).
