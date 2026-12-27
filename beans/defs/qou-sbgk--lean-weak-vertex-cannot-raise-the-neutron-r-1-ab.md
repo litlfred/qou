@@ -1,12 +1,11 @@
 ---
 # qou-sbgk
-$schema: bean/1.0.0
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-26T12:00:00Z
+updated_at: 2026-12-27T03:35:39Z
 parent: qou-10v9
 ---
 
@@ -54,3 +53,8 @@ Owner ruled (card 12:08Z): e⁻V³ := clasp V³σ₂², W* loop := Hopf loop V³
 R(1) = 3/4 for both (bean's 1/4 for e⁻V³ not reproduced; 3/4 loop agrees). E4 FAILS: with an electron strand
 coupled, R exceeds 3/4 just above q = 1 (q = 11/10: clasp ≈ 0.7616, loop ≈ 1.034) and turns negative by q = 2.
 So the bound holds at q = 1 only; main's R(q) ≤ 3/4 for q ≥ 1 is a V³-only statement. W*-invariance still open.
+
+
+
+## 2026-12-27 03:36Z claimed
+Claimed by 'Derive shell closures and magic numbers': Lean for R(1) = 3/4 for both words, the exact counterexample at q = 11/10, the true range of the V³-only bound, and W*-invariance.
