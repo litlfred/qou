@@ -7870,10 +7870,13 @@ import QOU.BraidsAndKnots.NeumannFrames.TurnSectionPointMem
 import QOU.Transcendental.HyperbolicVolume.Neumann.ChernSimonsWellDefined.IsComplexVolumeExistsSubEq
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.Branch
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.DataSigns
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.EdgeLogTangent
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsLabelData
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ExistsTileLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.Holonomy
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.LabelData
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.RogAltSwap
+import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SideLength
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SignExp
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTiles
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.SumTilesInt
