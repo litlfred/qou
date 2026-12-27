@@ -20,3 +20,5 @@ parent: qou-pcit
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+- 2026-12-27: proved, `dbtw-head` 56aee77283 (merged into `claude/project-thread-g0novz`), issue #20594. `MathlibExt/DolbeaultTwist.lean`, page `q-geometry/twisted-dolbeault-square`. Second reading requested.
