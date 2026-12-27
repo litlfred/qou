@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "4e9724c184926b800abc5af9fba44e33beb03a15",
         "evidence": "Read again: the last sentence counts solutions of cos qt = -1 for 0 <= t < 2 pi; the rest is unchanged and follows cross_eq and inflection_point_iff."
+      },
+      {
+        "field_hash": {
+          "md": "3aef10bc8510",
+          "ts": "821fa19645eb",
+          "lean": "40bb2c8f8ab3",
+          "lean_statement": "3b03a44a2249"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "152198cac7b704eb58d6de4cc2cee76c41360018",
+        "evidence": "Read each statement and proof against its Lean theorem: sdp_weak_duality (three parts and optimality, the same completion of squares), torus_knot_inflections (derivatives, cross product, velocity, zero set, number), inertia_central (four parts), tl_relations (three relations)."
       }
     ]
   }

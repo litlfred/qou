@@ -1608,6 +1608,7 @@ import MathlibExt.OrderedConeCocyclePerm
 import MathlibExt.OrderedConeCrossing
 import MathlibExt.OrderedConeFaces
 import MathlibExt.OrderedConeProjective
+import MathlibExt.OrderedRing.PositiveForms
 import MathlibExt.Orientability
 import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
@@ -15940,6 +15941,8 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
 import QOU.Transcendental.MassTheory.QProductZerosNotCusps
 import QOU.Transcendental.MassTheory.TendstoBlochD
+import QOU.Transcendental.MassTheory.TorusInflectionCount
+import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
