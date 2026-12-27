@@ -967,6 +967,7 @@
     "he4_bond_both_nucleons_probe",
     "he4_closed_form_probe",
     "he4_crossing_remainder_probe",
+    "he4_dropped_row_probe",
     "he4_gg_all_pairs_probe",
     "he4_magnus_omega2_sign_sparse_probe",
     "he4_multi_gap_bond_probe",

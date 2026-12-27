@@ -57,5 +57,12 @@
       "pass": true
     }
   },
-  "failures": []
+  "failures": [],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: weight and hypercharge counting on integers",
+  "engine": "python",
+  "computedAt": "2026-12-27T14:27:36.215527+00:00",
+  "scriptFile": "f18_higgs_doublet_count_probe.py",
+  "scriptHash": "0709d50a5bc1",
+  "commitSha": "16d938a584eabf21647baf85724d9bba2154f74b"
 }
