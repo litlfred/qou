@@ -23,6 +23,7 @@ from flint import arb, ctx, fmpq, fmpq_poly
 from mpmath import mpf, nstr, workdps
 from qou_substrate.constants import M_E_MEV_STR
 from qou_substrate.exact import q0_ball
+from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
 
 # Exact arithmetic (strangler nonexact-compute, milestone qou-sdx0).  q0 is the proton pin
 # (owner card 2026-12-26 21:07Z, "Move to proton"; it was the muon pin
@@ -254,7 +255,7 @@ def main() -> None:
         "q0AnchorReason": "evaluates at qou_substrate.exact.q0_ball (the proton pin; owner card 2026-12-26)",
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=2))
 
 

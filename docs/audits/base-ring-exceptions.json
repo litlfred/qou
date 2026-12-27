@@ -152,6 +152,11 @@
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-86jb) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-23: every finite-dimensional sl2-module is a sum of images of idempotents of tensor powers. This is complete reducibility, false over Z and over k[t] (see QuantumWeightReducibility.lean)."
   },
+  "BraidKnotOctonion/MurphyBlockSum.lean": {
+   "field-class": 1,
+   "pr": "#20162 (Hecke brick 3, issue #20161)",
+   "reason": "Hand-reviewed 2026-12-26: one file-level binder. The theorem is the generic-q Wedderburn statement H^{>λ} = sum of the seminormal blocks above λ, proved by a dimension count: it needs Submodule.eq_of_le_of_finrank_eq, false over a ring (2Z and Z have equal rank), and heckeProduct_bijective, which is stated over a field of characteristic zero. The ring half, that H^{>λ} acts by zero on S(μ) when μ' is not lex-above λ, is over a CommRing in MurphyBlockCount.lean."
+  },
   "BraidKnotOctonion/MurphyBranching.lean": {
    "field-class": 1,
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
@@ -166,6 +171,11 @@
    "field-class": 1,
    "pr": "branch claude/modular-branching-1798071244 (issue #18576, bean qou-mbra) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
    "reason": "[Owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu, Carl, 2026-12-25: field-bound by statement] Hand-reviewed 2026-12-24: the modules D^lambda as a system of simple modules. The ring statement is false: over Z the module D^(1) = Z is not simple. The theory of such systems (MathlibExt/ModularBranching) is over a commutative ring."
+  },
+  "BraidKnotOctonion/MurphySpechtSeminormal.lean": {
+   "field-class": 1,
+   "pr": "brick 4 of the Hecke core (issue #20185)",
+   "reason": "Hand-reviewed 2026-12-26: one file-level binder. The theorem is S^λ ≅ S(λ') at generic q, with S(λ') the seminormal module HeckeSimpleModules.SeminormalModule, which is built from heckeWedderburn over a field of characteristic zero. The proof uses simplicity of S(λ') and a dimension count (LinearMap.injective_iff_surjective_of_finrank_eq_finrank), both field statements. The vanishing of H^{>λ} on S(μ) is over a CommRing in MurphyBlockCount.lean."
   },
   "BraidKnotOctonion/MurphyStable.lean": {
    "field-class": 1,
@@ -422,6 +432,21 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (9 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/FacetPush.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Uses the centroid of a facet (division by the number of its vertices), an arbitrarily small κ > 0 and its inverse, and the cut and shift lemmas of PolytopeCut and Shift, which fail over ordered commutative rings (reasons there)."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/PolytopeCut.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. False over an ordered commutative ring: over ℤ[1/3] the segment [0,1] cut by the half-line 2x ≥ 1 has no least point, so it is not the convex hull of a finite set. The proof divides by differences of values of an arbitrary affine function."
+  },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/Shift.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 1)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. IsPL (PLMaps.lean) is defined over a field, and the shift is not onto over an ordered commutative ring: over ℤ with b x = x and w = 1 it sends x ≥ 0 to 2x. The inverse divides by 1 + b(w) for an arbitrary affine b."
+  },
   "BraidKnotOctonion/Topology/PL/Seifert/ColourSystem.lean": {
    "field-class": 1,
    "pr": "branch claude/seifert-genus-lower-bound-2026-12-23 (bean qou-t0no) — owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMHXAw5uyR3oHQKhnVSHkEHu (Carl, 2026-12-25)",
@@ -596,6 +621,11 @@
    "field-class": 1,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z",
    "reason": "Hand-reviewed 2026-12-23: planes and points of contact are projective, a point is a scalar multiple of a listed one and the scalar is a quotient of coordinates, which need not exist over a domain. Probe over [CommRing] [IsDomain]: 4 errors, first: failed to synthesize HDiv K K ?m.7467."
+  },
+  "MathlibExt/CartanCriterion.lean": {
+   "field-class": 7,
+   "pr": "Cartan's criterion (bean qou-atsd-t4b; owner card cmsg_01CLiYvjTLE97k3bqmy2GDQMUHcmFuYzRH4XighYf1vcGn, Carl 2026-12-26)",
+   "reason": "Cartan's criterion is a statement over a field of characteristic zero: it uses eigenvalues over the algebraic closure, Jordan-Chevalley decomposition (perfect field), Engel's theorem and Mathlib's Killing form, radical and IsKilling, all stated over a field. The Q-linear functional argument needs K to be a Q-vector space."
   },
   "MathlibExt/CategoryTheory/Linear/Regular.lean": {
    "field-class": 1,
@@ -2163,6 +2193,11 @@
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
    "reason": "Hand-reviewed 2026-12-24 (bean qou-fbrh): each remaining binder was probed alone over [CommRing] [IsDomain] and fails at a field-bound type. The constant field K must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field. Its field_simp calls clear quotients of functions in the function field."
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringContact.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the orders of functions at a Weierstrass point of Bring's curve. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringOrbits.lean": {
    "field-class": 2,
    "pr": "#18168 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-23 11:33Z; reviewed again in the qou-fbrh drain 2026-12-24",
@@ -2172,6 +2207,16 @@
    "field-class": 2,
    "pr": "#18783 (bean qou-fbrh); owner approved these entries on a decision card 2026-12-26 11:21Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV)",
    "reason": "Owner-approved 2026-12-26 (bean qou-fbrh, card cmsg_01CLiYvjTLE97k3bqmy2GDQMVX6PWvGAvUJrMGD4ndFpQV): function fields of curves are fields by definition and their places are normalised valuations. The file counts orbits of E ≃ₐ[k] E on the curvePoints valuations of Bring's function field. The function field (E) is a field by definition: its places are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. Counterexample over a domain: in A = k[x] with fraction field k(x), the place at infinity (ν = −deg) is given by no prime of A, so a statement over A would miss places; the constant field k must be a field: for k = ℤ and F = ℚ(x) the functions without poles form ℚ, which is not a finitely generated ℤ-module, so the dimensions ℓ(D) over k that give the genus and the degrees of places are not defined; RatFunc k and FiniteDimensional (RatFunc k) F are taken over this field."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringOsculatingDivisor.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the divisor of the holomorphic differential and of the meromorphic function at a Weierstrass point (Proposition 3.6 of arXiv 2208.13692). The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
+  },
+  "QOU/MathlibExt/RiemannHurwitz/BringPlaneSections.lean": {
+   "field-class": 2,
+   "pr": "issue #20244 (bean qou-br36); owner approved these entries on a decision card 2026-12-27 00:13Z (cmsg_01H9cBvdoT3vcjHkS7QAyTqg1yNeKrC9W4fCU1mcwZM1tK)",
+   "reason": "The file has the canonical divisor of the coordinates, by the degree of a divisor in Riemann–Roch. The function field E of the curve is a field by definition: its points are normalised valuations ν with ν(x⁻¹) = −ν(x), and the divisors, Riemann–Roch spaces and genus are those of the field. The constant field k is algebraically closed, because a point has values in k. Counterexample over a domain: in k[x] the place at infinity of k(x) is given by no prime, so a statement over k[x] would miss a point. The steps about the roots are over commutative rings (MathlibExt/BringOsculatingRoots.lean)."
   },
   "QOU/MathlibExt/RiemannHurwitz/BringPoints.lean": {
    "field-class": 2,
@@ -2824,9 +2869,9 @@
    "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   },
   "QOU/StandardModel/BringPrymRiemannRochGenerations.lean": {
-   "field-class": 8,
-   "pr": "#11896 (base-ring sweep final batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (45 errors; first: failed to synthesize StrongRankCondition F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+   "field-class": 6,
+   "pr": "base-ring BringPrym triage 2026-12-26",
+   "reason": "Hand-reviewed 2026-12-26. The ring-level results (Hadamard decomposition, Klein-four vanishing, S4/A5/S5 pairing obstruction) are restated over a CommRing with 2 invertible; their field forms sit in one FieldForm section. The other five binders state Module.finrank or FiniteDimensional facts (finrank_bringStdSubmodule, s5_protects_fourth_lepton_s4_unlocks_pairing, h0K_a4_unlocks_pairing_and_s4_sign_equivariance, the conjecture class BringKummerGenerationClosureHypothesis and its theorem), so they stay over a field by statement."
   },
   "QOU/StandardModel/ColourContentMesonProbe.lean": {
    "field-class": 5,

@@ -30,6 +30,9 @@ Here `Cl₂` is the Clausen series, `D` is the Bloch–Wigner function in Lobach
 hyperbolic geometry (Thurston; Adams 1985) these three numbers are `Vol(4₁)`, `Vol(5₂)` and
 `Vol(𝓑₃)`; that identification is not in Lean and is not used here.
 
+Its consequences (each volume is transcendental and irrational, and the three are linearly
+independent) are in `QOU/Transcendental/MassTheory/VolumeTriple/`.
+
 Archimedean step: T3 `vol_4_1_eq_ratCast`. The remaining 3 statement(s) of this file are one per module in the `VolumeIndependenceAudit/` chain; import `QOU.Transcendental.MassTheory.VolumeIndependenceAudit.NotBorelZagierQOU` for all of them.
 
 -/

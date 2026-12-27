@@ -1,6 +1,7 @@
 from mpmath import mp, mpf
 mp.dps=60
-q=mpf('1.1099785827513808')
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+q=q_at(mp.dps)
 def qi(n,x): return (x**n-x**-n)/(x-1/x)
 def qfac(n,x):
     r=mpf(1)

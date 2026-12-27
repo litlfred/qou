@@ -6,7 +6,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.BindingScale.bindingScale_value",
     validation: "not_checked",
   },
-  uses: ["def:borromean-baryon"],
+  uses: ["def:borromean-baryon", "def:deep-block-trace-mass", "prop:plancherel-term-7-rescaling"],
   computation: {
     engine: "python",
     script: "computations/catalan_binding.py",
@@ -15,6 +15,7 @@ export default conjecture({
     requires: ["mpmath"],
   },
   authorNotes: [
+    { kind: "caveat", date: "2026-12-26", body: "Where alpha is read as the prefactor of the curvature-rank tail m^{>=4} = alpha * sum_{k>=4} Phi_k (conj:gravity-spectral-prefactor, the mass-tower table), with m^{>=4} the log of the deep-block trace (def:deep-block-trace-mass), the prefactor is forced to 1/W_{>=4} and no constant exists for n >= 5 (prop:plancherel-term-7-rescaling). The stated value alpha = m_e * 8G is unchanged. Tracked by qou-asae and qou-j4cz." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-asae holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "status",
