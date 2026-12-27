@@ -25,3 +25,6 @@ References half done: `gross-nesme-vogts-werner2012` and `jones-lim2023` added, 
 
 ## 2026-12-27 11:03Z — owner chose "Library only" (card in thread "Close Lean backing gaps and formalise gists")
 Scope: formalise the GNVW index on chains of matrix algebras (definition, cut-independence by dimension counting, shift index d, multiplicativity). No physics readings (chiral flux, pressure, [2]_{q0}^2) and no axioms or compute.
+
+## 2026-12-27 slice 1 — PR #20583 (issue #20582)
+`QOU/Core/QCAIndexDimension.lean`: from the GNVW dimension equations (26), (27) as hypotheses, cut independence of the index (28), shift index d, identity index 1, tensor multiplicativity. lean-direct exit 0, no sorry; strangler clean. Next: slice 2, derive (26)/(27) from support algebras S(A, B₁) of finite-dimensional matrix algebras.
