@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean
+import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean.LintegralOrbitPair
 import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
 import QOU.Transcendental.MathlibExt.KhesinClosed.Families
 import QOU.Transcendental.MathlibExt.KhesinClosed.ShortPaths.BoxOrbitMean
@@ -39,16 +39,14 @@ theorem box_error_mean (hk : SmoothChart I k) (hρ : Legs I ν k ρ)
     (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) (hμ : IsVolumeForm μ)
     (hν : IsVolumeMeasure μ ν) {ξ : Field I M} (h : IsFieldOn I μ ξ) {g : ℝ → M → M}
     (hg : IsFlow ξ g) {G : Metric2 I M} (hG : IsMetric G) {K : Kernel I M}
-    (hK : IsLinkingForm μ ν K) (hKb : HasInverseSquareBound G K) {z₁ z₂ : R3} (hz : z₁ ≠ z₂) :
-    ∃ Λ : M × M → ℝ, Integrable Λ (ν.prod ν) ∧
-      (∀ p, ∀ n : ℤ, Link μ (legLoop g (cone k ρ z₁) 1 p.1) (legLoop g (cone k ρ z₂) 1 p.2) n →
-        Λ p = n) ∧
-      ∃ C : ℝ, ∀ T : ℝ × ℝ, 0 ≤ T.1 → 0 ≤ T.2 →
+    (hK : IsLinkingForm μ ν K) (hKb : HasInverseSquareBound G K) {z₁ z₂ : R3} (hz : z₁ ≠ z₂)
+    {Λ : M × M → ℝ}
+    (hΛ : ∀ p, ∀ n : ℤ, Link μ (legLoop g (cone k ρ z₁) 1 p.1) (legLoop g (cone k ρ z₂) 1 p.2) n →
+      Λ p = n) :
+    ∃ C : ℝ, ∀ T : ℝ × ℝ, 0 ≤ T.1 → 0 ≤ T.2 →
         n1 (ν.prod ν) (fun p => boxInt K ξ g T p -
           orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ T p) ≤
           ENNReal.ofReal (C * (1 + T.1 + T.2)) := by
-  obtain ⟨Λ, hΛi, hΛ, -⟩ := error_mean hk hρ hI hμ hν h hg 0 0 hz
-  refine ⟨Λ, hΛi, hΛ, ?_⟩
   have hadd : ∀ s t x, g (s + t) x = g s (g t x) := flow_add_manifold h hg
   have pr := flow_pres h hν hg
   have gm : Measurable fun q : ℝ × M => g q.1 q.2 :=
