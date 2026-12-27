@@ -2,7 +2,7 @@
 # qou-jq13
 $schema: bean/1.0.0
 title: 'Issue #7550: Mass endomorphism: consolidate beans, rerun bad-data results, attack "mass = fibre trace"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -64,3 +64,5 @@ Item "regenerate the two stale zf9n witnesses": done in PR #20805, on `delta-lam
 
 ## 2026-12-27 14:44Z PR #20805 merged; claim released
 The two zf9n witness regenerations are on main. T5 and T1 step B are still open, so the bean goes back to todo.
+
+## 2026-12-27 14:47Z re-claimed (thread "Drain stability beans, slice 3 of 5") for T5 and T1 step B.
