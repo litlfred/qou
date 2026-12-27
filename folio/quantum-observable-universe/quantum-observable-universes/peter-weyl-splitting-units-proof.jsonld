@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-peter-weyl-splitting-units",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:peter-weyl-splitting-units",
+  "kind": "proof",
+  "title": "Proof that the splitting needs units",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-peter-weyl-splitting-units"
+  ],
+  "text": "peter-weyl-splitting-units-proof.md",
+  "provenance": "authored"
+}

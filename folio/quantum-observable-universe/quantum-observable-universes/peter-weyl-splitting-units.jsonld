@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-peter-weyl-splitting-units",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:peter-weyl-splitting-units",
+  "kind": "proposition",
+  "title": "A Peter–Weyl decomposition needs invertible quantum integers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-hopf-bijective-antipode",
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-haar-functional"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-peter-weyl-splitting-units"
+  ],
+  "tags": [
+    "peter-weyl",
+    "haar",
+    "obstruction"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.FourierTransform.splitting_statement",
+  "text": "peter-weyl-splitting-units.md",
+  "provenance": "authored"
+}

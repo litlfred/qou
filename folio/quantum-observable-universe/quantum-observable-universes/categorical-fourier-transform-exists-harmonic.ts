@@ -1,9 +1,9 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:categorical-fourier-peter-weyl",
+  interprets: "prop:categorical-fourier-peter-weyl",
   label: "rem:categorical-fourier-exists-harmonic",
-  title: "Projections and harmonic analysis on $A$",
+  title: "Components and harmonic analysis",
   uses: ["def:categorical-fourier"],
   tags: ["fourier", "peter-weyl", "harmonic-analysis"],
 });

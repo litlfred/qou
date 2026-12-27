@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-peter-weyl",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-peter-weyl"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0f5a4f544308",
+          "ts": "5da4d0db7488",
+          "lean": "fc69c6863ac7",
+          "lean_statement": "95f342da75bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd08e96f5c05b173fd3f784eeb010f3f5d0e4d25",
+        "evidence": "categorical-fourier-peter-weyl.md vs FourierTransform.fourier_peterWeyl",
+        "notes": "Same hypothesis (q^k-1 units, commutative ring), same bijection onto all families of matrices, counit and convolution clauses. Proof: basis of matrix coefficients and the corepresentation rule, as in the text."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fourier-block-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fourier-block-traces",
+  "kind": "proposition",
+  "title": "The categorical Fourier transform sees the block traces",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
+    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/prop-q-exponential-exists"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fourier-block-traces"
+  ],
+  "tags": [
+    "fourier",
+    "peter-weyl",
+    "trace"
+  ],
+  "leanRef": "qou:QOU.Core.FourierBlockTraces.fourier_block_traces",
+  "text": "fourier-block-traces.md",
+  "provenance": "authored"
+}

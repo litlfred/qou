@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/fourier-block-traces",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/fourier-block-traces"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2366e3aded4c",
+          "ts": "88c5d971f0dd",
+          "lean": "831ff3ea4a88",
+          "lean_statement": "8e45431d64a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd08e96f5c05b173fd3f784eeb010f3f5d0e4d25",
+        "evidence": "fourier-block-traces.md vs FourierBlockTraces.fourier_block_traces",
+        "notes": "Items 1 to 3 are the three conjuncts, same hypotheses. Proof: powers of X on blocks, nodal polynomial, coefficients 0 and 1."
+      }
+    ]
+  }
+}

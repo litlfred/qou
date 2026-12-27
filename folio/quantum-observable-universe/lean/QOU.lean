@@ -722,6 +722,7 @@ import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
 import CompactQuantumMetrics.OqSU2ConjugateStar
+import CompactQuantumMetrics.OqSU2FourierTransform
 import CompactQuantumMetrics.OqSU2Dualizing
 import CompactQuantumMetrics.OqSU2HaarSpinHalf
 import CompactQuantumMetrics.OqSU2Hopf
@@ -8217,6 +8218,7 @@ import QOU.Core.PolygonMoves.Sound
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
 import QOU.Core.MomentTransformUnique
+import QOU.Core.FourierBlockTraces
 import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity

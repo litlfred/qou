@@ -12,11 +12,11 @@
   ],
   "label": "rem:categorical-fourier-exists-harmonic",
   "kind": "remark",
-  "title": "Projections and harmonic analysis on $A$",
+  "title": "Components and harmonic analysis",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-fourier"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-categorical-fourier-peter-weyl",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-fourier-peter-weyl",
   "tags": [
     "fourier",
     "peter-weyl",

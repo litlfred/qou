@@ -5,27 +5,28 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-categorical-fourier-peter-weyl",
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-fourier-peter-weyl",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:categorical-fourier-peter-weyl",
-  "kind": "conjecture",
-  "title": "Peter–Weyl description of the categorical Fourier transform",
+  "label": "prop:categorical-fourier-peter-weyl",
+  "kind": "proposition",
+  "title": "The Fourier transform in Peter–Weyl components",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
-    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/prop-oq-su2-hopf-bijective-antipode"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-fourier-peter-weyl"
   ],
   "cites": [
     "references/woronowicz1987"
   ],
   "tags": [
     "fourier",
-    "peter-weyl",
-    "conditional"
+    "peter-weyl"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.FourierTransform.fourier_peterWeyl",
   "text": "categorical-fourier-peter-weyl.md",
   "provenance": "authored"
 }

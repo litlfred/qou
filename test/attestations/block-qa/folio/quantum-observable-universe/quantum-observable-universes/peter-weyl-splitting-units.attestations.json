@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/peter-weyl-splitting-units",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/peter-weyl-splitting-units"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75170664e891",
+          "ts": "3ae3db6cffb4",
+          "lean": "fc69c6863ac7",
+          "lean_statement": "95f342da75bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd08e96f5c05b173fd3f784eeb010f3f5d0e4d25",
+        "evidence": "peter-weyl-splitting-units.md vs FourierTransform.splitting_statement",
+        "notes": "Both clauses match; C tensor A is the span of the y tensor a with y in C. Proof: projection functional, invariance, raising field recursion, map to Z/2."
+      }
+    ]
+  }
+}

@@ -4,11 +4,12 @@ export default remark({
   label: "rem:categorical-fourier-transform-properties",
   interprets: "def:categorical-fourier",
   title: "Realisations of the categorical Fourier transform: Peter--Weyl, Wick rotation, and base rings",
-  tags: ["hopf-algebra", "grouplike", "monoidal-functor", "fourier", "peter-weyl", "tannakian"],
+  tags: ["hopf-algebra", "grouplike", "monoidal-functor", "fourier", "peter-weyl"],
   uses: [
     "def:categorical-fourier",
     "def:categorical-laplace",
-    "prop:tannaka-krein-reconstruction",
+    "prop:categorical-fourier-peter-weyl",
+    "prop:fourier-block-traces",
     "rem:laplace-fourier-wick-rotation",
   ],
 });
