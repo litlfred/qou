@@ -10,6 +10,7 @@ export default definition({
     "def:mass-identity",
     "sec:introduction-named-choices",
     "prop:transcription-fibre-rank-two",
+    "def:nuclear-isospin",
     "def:up-quark",
     "def:down-quark",
     "def:antiparticle",

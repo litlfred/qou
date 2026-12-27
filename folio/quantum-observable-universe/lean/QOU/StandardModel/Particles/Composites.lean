@@ -6,7 +6,7 @@ set_option autoImplicit false
 # `QOU.StandardModel.Particles.Composites` — quarks, mesons and the light nuclei
 
 Quarks are not braid words. A quark is a strand of the Borromean braid `ℬ₃ = (σ₀σ₁⁻¹)³` carrying
-two markers (owner ruling 2026-12-03): the strand weight `2T₃ = ±1` (flavour within a generation)
+two markers (owner ruling 2026-12-03): the strand weight `±1` (flavour within a generation)
 and the crossing orientation (matter or antimatter). The generation index of a quark is the
 generation of the lepton it descends from in dictionary Table 4. No braid datum in the corpus
 carries it: the strange and down quarks have the same weight and differ only in that index
@@ -28,10 +28,11 @@ open QOU.BraidKnot QOU.Knot.BraidClosure
 
 /-! ## Quarks -/
 
-/-- **Quark.** A strand of the Borromean braid `ℬ₃` with strand weight `2T₃ = ±1`, a generation
+/-- **Quark.** A strand of the Borromean braid `ℬ₃` with strand weight `±1`, a generation
 index, and a matter marker (`true`: positive crossings, quark; `false`: antiquark). -/
 structure Quark where
-  /-- Twice the weight `T₃` of the strand in the fibre `V = ℂ²`. -/
+  /-- Twice the weight of the strand: `2I₃` in the nuclear isospin `F` for the up and the down
+  quark, `2T₃` in the weak doublet `V` for the heavier quarks. -/
   weight : ℤ
   weight_unit : weight = 1 ∨ weight = -1
   /-- Generation `0, 1, 2`, from the lepton descent of dictionary Table 4. -/
@@ -77,7 +78,7 @@ def protonContent : Baryon := ![upQuark, upQuark, downQuark]
 /-- The neutron `ℬ₃(u, d, d)`. -/
 def neutronContent : Baryon := ![upQuark, downQuark, downQuark]
 
-/-- The total strand weight `2T₃` of a baryon. -/
+/-- The total strand weight `2I₃` of a baryon. -/
 def Baryon.weight (b : Baryon) : ℤ := (b 0).weight + (b 1).weight + (b 2).weight
 
 theorem protonContent_weight : protonContent.weight = 1 := by decide
@@ -151,7 +152,7 @@ def Nucleus.freeWord (X : Nucleus) : BraidWord (3 * X.A) :=
 /-- The total strand weight of a nucleus. -/
 def Nucleus.weight (X : Nucleus) : ℤ := (X.baryons.map Baryon.weight).sum
 
-/-- The total strand weight is `Z − N`, so `T₃ = (Z − N)/2`. -/
+/-- The total strand weight is `Z − N`, so `I₃ = (Z − N)/2`. -/
 theorem Nucleus.weight_eq (X : Nucleus) : X.weight = (X.Z : ℤ) - X.N := by
   simp [Nucleus.weight, Nucleus.baryons, protonContent_weight, neutronContent_weight]
   ring

@@ -44,5 +44,6 @@ export default definition({
     "def:neutrino-knot",
     "prop:bn-mtc-action",
     "def:borromean-baryon",
+    "def:nuclear-isospin",
   ],
 });

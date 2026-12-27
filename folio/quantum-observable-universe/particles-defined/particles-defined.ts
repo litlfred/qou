@@ -135,6 +135,7 @@ export default chapter({
       blocks: [
         "pd-quarks-guide",
         "quark",
+        "nuclear-isospin",
         "up-quark",
         "down-quark",
         "strange-quark",

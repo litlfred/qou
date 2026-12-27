@@ -5,4 +5,4 @@ $$
 b(Z,N) - b(N,Z) \;=\; 4\,\kappa\,(Z-N),
 $$
 
-independently of the mass number $A = Z+N$; equivalently, $b$ has slope $4\kappa$ in the isospin projection $T_3=\tfrac12(Z-N)$. The conclusion is arithmetic on the assumed identification. The identification itself and the value of $\kappa$ are open.
+independently of the mass number $A = Z+N$; equivalently, $b$ has slope $4\kappa$ in the [nuclear isospin](#def:nuclear-isospin) projection $I_3=\tfrac12(Z-N)$. The conclusion is arithmetic on the assumed identification. The identification itself and the value of $\kappa$ are open.

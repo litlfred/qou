@@ -8,7 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.StandardModel.Particles.upQuark",
     validation: "not_checked",
   },
-  uses: ["def:borromean-quark", "def:antiparticle"],
+  uses: ["def:nuclear-isospin", "def:borromean-quark", "def:antiparticle"],
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Lean now points at `QOU.StandardModel.Particles.upQuark` (owner card 2026-12-14, verbatim \"StandardModel.Particles only\"). The former target `QOU.Archimedean.UpQuark` and this block's sibling `.lean` are in fsh-guts at `retired-lean/particle-knots/2026-12-14/`." },
     { kind: "note", date: "2026-12-07", body: "Provenance relocated from the block prose by the voice-leak drain (qou-d4kh, 2026-12-07); see docs/coordination/owner-rulings.md for each ruling: (owner ruling 2026-12-05)" },

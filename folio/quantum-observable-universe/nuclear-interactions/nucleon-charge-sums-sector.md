@@ -3,7 +3,7 @@ $$
   \sum_a e_a^2 = 30 + 6T, \qquad 2\sum_{a<b} e_a e_b = (3T + 3)^2 - 30 - 6T .
 $$
 
-With $t_a = 2T_3$ equal to $+1$ for an up and $-1$ for a down quark, $e_a$ is six times the electric charge, $4$ or $-2$. So three quarks give
+With $t_a = 2I_3$, twice the [nuclear isospin](#def:nuclear-isospin), equal to $+1$ for an up and $-1$ for a down quark, $e_a$ is six times the electric charge, $4$ or $-2$. So three quarks give
 
 | | $T$ | $\sum_a Q_a^2$ | $\sum_{a<b} Q_aQ_b$ |
 |---|---|---|---|

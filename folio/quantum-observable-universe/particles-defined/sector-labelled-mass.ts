@@ -9,6 +9,7 @@ export default definition({
   uses: [
     "def:mass-identity",
     "def:labelled-mass-trace",
+    "def:nuclear-isospin",
     "sec:introduction-named-choices",
     "def:beta-decay-skein",
   ],
