@@ -4,9 +4,9 @@ import Mathlib.Algebra.GCDMonoid.Basic
 /-!
 # Rank-one `2 × 2` matrices split exactly over decomposition monoids
 
-Bean `qou-ijqk`, domain case. `DeligneFactorInstance.rank_one_factor` factors a `2 × 2` matrix
-with `c₁ c₄ = c₂ c₃` as a column times a row over a field. This module states the exact ring
-condition for that factorisation.
+Bean `qou-ijqk`. Over a field a `2 × 2` matrix with `c₁ c₄ = c₂ c₃` is a column times a row. This
+module states the exact ring condition for that factorisation, and proves that colour is a Deligne
+factor for the intended gauge families over every integral domain.
 
 * `RankOneSplits R`: every `c₁ c₂ c₃ c₄` with `c₁ * c₄ = c₂ * c₃` is `cᵢⱼ = xᵢ * yⱼ`.
 * `rank_one_factor_of_decomposition`: a cancellative commutative monoid with zero that is a
@@ -17,10 +17,9 @@ condition for that factorisation.
 * `rankOneSplits_iff_decompositionMonoid`: the two together over a cancellative commutative
   monoid with zero (in particular an integral domain). In domain language: rank-one `2 × 2`
   matrices split exactly over pre-Schreier domains.
-* `deligneFactor_intended_of_decomposition`: `deligneFactor_intended` with the field replaced by
-  an integral domain whose multiplicative monoid is a decomposition monoid. The glue lemma
-  `gauge_crossing_product_form` already holds over a domain; `rank_one_factor` was the only
-  field-only step.
+* `deligneFactor_intended_of_decomposition`: with the hypotheses of `gauge_crossing_product_form`,
+  the class holds for the intended families over an integral domain whose multiplicative monoid is
+  a decomposition monoid. The coefficient matrix `c₁ c₄ = c₂ c₃` of the glue lemma then splits.
 
 Over every domain (section `Domain`). The pre-Schreier hypothesis above is sufficient but not
 needed for the intended families: the braid relation gives more than `c₁ c₄ = c₂ c₃`.
@@ -100,9 +99,11 @@ end Split
 section Intended
 
 /-- **Colour is a Deligne factor over a pre-Schreier domain, for the intended gauge families.**
-`deligneFactor_intended` with `[Field K]` replaced by an integral domain whose multiplicative
-monoid is a decomposition monoid (GCD domains and UFDs included). Same remaining hypotheses;
-the scalar is `1`; invertibility of `S` is not used. -/
+`R` is an integral domain whose multiplicative monoid is a decomposition monoid (fields, GCD domains
+and UFDs included), with `q`, `p` invertible, not `±1`, `q² + 1`, `p² + 1` nonzero and `q ≠ q⁻¹`,
+`p ≠ p⁻¹`. Every braided crossing on two quark strands that commutes with the `gl₂` generators on
+flavour and the `gl₃` generators on colour is a product crossing `X ⊗ Y`. The scalar is `1`;
+invertibility of `S` is not used. -/
 theorem deligneFactor_intended_of_decomposition {R : Type*} [CommRing R] [IsDomain R]
     [DecompositionMonoid R] {q qi p pi : R}
     (hq : q * qi = 1) (hq1 : q - 1 ≠ 0) (hq2 : q + 1 ≠ 0) (hq3 : q ^ 2 + 1 ≠ 0)
@@ -256,8 +257,7 @@ theorem gauge_crossing_split {R : Type*} [CommRing R] [IsDomain R] {q qi p pi : 
   exact ⟨x₁, x₂, y₁, y₂, by rw [hS, h₁, h₂, h₃, h₄]⟩
 
 /-- **Colour is a Deligne factor over every integral domain, for the intended gauge families.**
-`deligneFactor_intended` with `[Field K]` replaced by `[CommRing R] [IsDomain R]`: no
-divisibility condition on `R`. The ten hypotheses are those of `gauge_crossing_product_form`;
+There is no divisibility condition on the domain `R`. The ten hypotheses are those of `gauge_crossing_product_form`;
 the scalar is `1`; invertibility of `S` is not used. The braid relation itself forces the
 coefficient matrix to be `λ`-times-an-integral-pattern (`TwoHecke.product_form_split`), so the
 pre-Schreier hypothesis of `deligneFactor_intended_of_decomposition` is not needed. -/

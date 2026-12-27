@@ -5,12 +5,12 @@ import Mathlib.Tactic.NormNum
 /-!
 # Rank-naturality of the fibre braiding (condition (N), q-free)
 
-Scope (a), conditional.  `RankNaturality n s r` is the hypothesis that, on the fibre
+`RankNaturality n s r` is the hypothesis that, on the fibre
 `τV ⊗ τV` of dimension `n²`, the two spectral channels of the braiding have ranks `s`
 (symmetric) and `r` (antisymmetric) agreeing with those of a symmetry on an `n`-dimensional
 space: they span (`s + r = n²`) and the signed count is `n` (`s - r = n`).
-No parameter `q` appears.  This is a hypothesis on the fibre functor, NOT derived
-(open issue litlfred/qou#12554).  Nothing here derives it; it records what it buys.
+No parameter `q` appears.  It is not derived here and fails for some braidings; for the crossing of two
+fundamental strands of a quantum observable universe it is proved in `thm:channel-ranks`.
 -/
 
 namespace QOU.BraidsAndKnots.WeakDoublet
