@@ -161,3 +161,10 @@ Four probes now stamp provenance with byte-identical payloads: photon_symmetry, 
 
 ## 2026-12-27 16:30Z second commit on PR #20787
 bpp-higher-a-sparse, edge-share-unknown-mechanism re-stamped, values unchanged: 42 -> 40. With python-flint: hecke_h3_exact_fingerprint, weyl_surface_probe, sequential_capture_smallness_probe exit 0 but do not write their witness (print-only path); gg_ntower_probe and leray_dss_galerkin_search exceed 240 s; qbeta_route76_modstd_reach_probe needs Singular; route75 crashes. rev-e-infinity-edge-limit and rev-edge-relaxation-window MOVE on re-run: the upstream enumeration they read now stops at k = 10 (was 12), so not drained here.
+
+## 2026-12-27 batch 3 (thread "Drain stability epic, second sibling", PR #20787)
+Missing 40 -> 37: pair-locality-shortfall and m1-telescoping-route were re-run with payload unchanged; rev_e_infinity_xbot_lnatural_probe now stamps itself.
+Numbers MOVED on re-run, so these were not committed and each needs an owner or arc decision: sublemma-2-1-deuteron-branching (LR breakdown terms change sign), probes/mtower_closed_web/closed-web-qilp (ratios move a lot, e.g. A=3 R1 share 0.7777 -> 0.2413), m1-kappa-large-n-sampler (payload moved; not yet inspected), binding-scale-tl (still moving at the 200 s timeout).
+Over 200 s: m1-opp-sign-large-n, rev-excess-scaling-exponent, rev-e-infinity-block-sup-relaxation, rev-e-infinity-xbot-relaxation, one-density-three-radii.
+Broken: chi_4he_binding_lossless.py (traceback at import). markov_trace_two_row_tower_probe needs positional args z n.
+Not tried: no producer on disk for 4he-binding-full-pipeline, codata-2022-validation-masses (published data), alpha-cluster-recursion (_deprecated), dense-permutahedron-sweep, or the chi-*-h3/h6/h9 caches (the producer is unclear).
