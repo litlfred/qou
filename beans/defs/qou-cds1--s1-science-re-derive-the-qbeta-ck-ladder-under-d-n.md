@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-27T23:30:00Z
+updated_at: 2026-12-27T23:15:00Z
 parent: qou-wxhi
 targets:
     - 'conj:binding-qbeta-complex-volume'
@@ -9006,3 +9006,6 @@ The 2026-12-22 claim (claude/project-thread-y44opg) has had no activity for 5 da
 
 ## 2026-12-27 23:30Z second literature pass (no compute)
 Doc: docs/audits/2026-12-27-cds1-literature-pass-2.md (PR #20785, commit 18711c5d92). Live target re-read: scored cell = DecayConjectures zero-rung base; |eps| needed 0.1721 (tower E0) / 0.1869 (order-zero E0), factor 2.236 on fV3, which the D ladder cannot supply. sqrt(5) coincidence recorded as not adoptable. New sources: CVC Ward identity arXiv:1309.4434 (names the missing input: scalar charge x quark-mass splitting, derives neither); nucl-th/0105043 (vector charge moves <= ~4e-5). Verdict scope (a): no literature-fixed single object predicts |eps|. Preregistration card to the owner: keep open and stop probing (rec.) / CVC Lean conjecture class / ingest first.
+
+## 2026-12-27 23:15Z owner chose Ingest first
+Ingested arXiv:1309.4434 (library/arxiv-1309.4434v1) and nucl-th/0105043 (library/arxiv-nucl-th-0105043v1), commit 2ac54e8f39 on PR #20785. Read in full: g_S = dM_N^QCD/(m_d-m_u) and dg_V ~ -4e-5 are confirmed; neither supplies the factor 2.236. Scope-(a) stands. Next is an owner card: stop probing, or preregister the CVC reading as a Lean class with no instance.

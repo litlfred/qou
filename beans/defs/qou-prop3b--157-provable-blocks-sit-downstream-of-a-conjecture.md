@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:05:00Z
-updated_at: 2026-12-27T23:50:00Z
+updated_at: 2026-12-27T23:15:00Z
 parent: qou-5vkl
 targets:
     - 'conj:kazhdan-lusztig-classical-limit'
@@ -578,3 +578,6 @@ e86ea8d5cf on PR #20785: prop:bring-harmonic-area-ratio and prop:nucleon-word-ch
 
 ## 2026-12-27 23:50Z remaining 3 violators (thread "Drain stability beans, slice 4 of 5")
 Re-run on PR #20785 branch: 3 violators via 3 conjectures with no carrier. prop:archimedean-functor-uniqueness: through conj:cosimplicial-crossed-groupoid (needs gerbes, Lean ref removed on owner card 12-27); stays. prop:b1-torus-knot-rows-theorem and prop:gluon-candidate-trace-order reach conjectures only through remark uses[] links; their Lean uses neither. Owner card: scope b1 to the six torus rows (figure-8 row moves to its remark) and drop the gluon ledger link (3 -> 1).
+
+## 2026-12-27 23:15Z owner chose Both edits
+Commit 30bc104ba2 on PR #20785: b1 torus-knot rows scoped to six rows, gluon ledger dropped from uses[]. Audit 3 -> 1; prop:archimedean-functor-uniqueness is left, blocked on gerbes.
