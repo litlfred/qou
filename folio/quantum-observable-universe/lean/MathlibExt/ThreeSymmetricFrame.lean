@@ -69,7 +69,8 @@ theorem exists_eigen_pair {A B : Module.End ℝ V} (hA : ∀ x y, g (A x) y = -g
   obtain ⟨v, hv, hv1, α, hα⟩ := exists_eigen hsymm hpos hJ hgJ hA hAJ hW hWA hWJ
   let W' : Submodule ℝ V := W ⊓ LinearMap.ker (A - α • J)
   have mem : ∀ x, x ∈ W' ↔ x ∈ W ∧ A x = α • J x := fun x => by
-    rw [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.smul_apply, sub_eq_zero]
+    rw [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.smul_apply,
+      sub_eq_zero]
   obtain ⟨w, hw, hw1, β, hβ⟩ := exists_eigen (W := W') hsymm hpos hJ hgJ hB hBJ
     (fun h => by
       have : v ∈ W' := (mem v).2 ⟨hv, hα⟩
@@ -113,7 +114,8 @@ theorem IsAdapted.exists_of_pair {x y : V} (hx : g x x = 1) (hy : g y y = 1) (hx
     rw [cross_cross h hJ hgJ hP (fun w => (self_eq_neg ℝ V).1 (hP w w)) hPJ x x y, hxy, hxy', hx,
       hgJ, s0] at k
     simp only [map_smul, map_sub, map_add, LinearMap.smul_apply, LinearMap.sub_apply,
-      LinearMap.add_apply, hy, smul_eq_mul, zero_smul, neg_zero, LinearMap.zero_apply, map_zero] at k
+      LinearMap.add_apply, hy, smul_eq_mul, zero_smul, neg_zero, LinearMap.zero_apply,
+      map_zero] at k
     linarith
   have hμ' := hμ.ne'
   obtain ⟨b', hb', hb⟩ := isAdapted_of_frame hsymm hJ hgJ hP hPJ hPg h6 (e := ![x, y, μ⁻¹ • P x y])

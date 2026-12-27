@@ -287,8 +287,8 @@ theorem IsNearlyKahlerPair.exists_basis (h6 : finrank ℝ M = 6)
     exact hne (hX2 _ ((hH ⟨_, S.isSymmetry ha⟩).2 ⟨a, ha, rfl⟩))
 
 /-- **The isotropy algebras of Butruille's Lemma 5.1.** Let `𝔤 = 𝔥 ⊕ 𝔪` be a real reductive
-pair with faithful isotropy action, and let `𝔪` have dimension 6 with an invariant nearly Kähler structure
-that is not Kähler. Then one of the following holds.
+pair with faithful isotropy action, and let `𝔪` have dimension 6 with an invariant nearly
+Kähler structure that is not Kähler. Then one of the following holds.
 
 * `𝔥` has dimension 0 or 1. Then there is a complement `ι' 𝔪` that is a Lie algebra, and `φ`
   identifies it with `𝔰𝔬(3) ⊕ 𝔰𝔬(3)` and the structure on `𝔪` with the standard one.
