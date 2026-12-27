@@ -5088,6 +5088,7 @@ import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.QuantumGroup.HaarConsecutiveDegrees
+import QOU.QuantumGroup.PairSumWordIndependent
 import QOU.QuantumGroup.PodlesFields
 import QOU.QuantumGroup.PodlesForms
 import QOU.QuantumGroup.PodlesChartRotation
