@@ -216,3 +216,6 @@ Measured on main 6dec31ca1a8. The owner already answered: card tap 2026-12-22 22
 
 ## 2026-12-27 14:15Z claimed
 Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.ai/code/session_0151ZZJyVQNUCLte9TYHMrta). Earlier claims had no bean update for more than 48 h; taken over per the stalled-claim rule.
+
+## 2026-12-27 17:10Z (thread "Drain stability beans, slice 1")
+PR #20831: ElectronCountRigidity docstring now quotes the refreshed witness (3.8e8 separation, best real 5.9999999974); scriptFile added to 9 witnesses whose computation/producer field names an existing script. Measured on main: 392 witnesses carry no provenance field at all, 41 name a producer that does not resolve to a file, 2 more named scripts the provenance audit rejects (markov-trace-two-row-tower, lean-axiom-field-and-mathlib-gap-audit), left alone. Remaining: the 392 + 41, which need per-witness tracing.
