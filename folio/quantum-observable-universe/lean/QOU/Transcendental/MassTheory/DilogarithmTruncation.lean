@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 /-!
 # A truncated `q`-product never computes the trace of the full product
@@ -52,6 +53,21 @@ theorem strictAnti_truncProd (hq : 1 < q) (hz : z < q) (h : z < 0) :
   refine inv_lt_one_of_one_lt₀ ?_
   have : z / q ^ (K + 1) < 0 := div_neg_of_neg_of_pos h (pow_pos (zero_lt_one.trans hq) _)
   linarith
+
+/-- The full product exists: the truncations converge. -/
+theorem exists_tendsto_truncProd (hq : 1 < q) (hz : z < q) :
+    ∃ Φ, Tendsto (truncProd q z) atTop (𝓝 Φ) := by
+  have h0 : (0 : ℝ) < q := zero_lt_one.trans hq
+  have hs : Summable fun j : ℕ => -(z / q ^ (j + 1)) := by
+    have := ((summable_geometric_of_lt_one (inv_nonneg.2 h0.le)
+      (inv_lt_one_of_one_lt₀ hq)).mul_left (-(z / q)))
+    refine this.congr fun j => ?_
+    rw [inv_pow]; field_simp; ring
+  have hl : Summable fun j : ℕ => Real.log (1 - z / q ^ (j + 1))⁻¹ := by
+    refine (Real.summable_log_one_add_of_summable hs).neg.congr fun j => ?_
+    rw [Real.log_inv, sub_eq_add_neg]
+  exact ⟨_, (Real.multipliable_of_summable_log
+    (fun j => inv_pos.2 (factor_pos hq hz j)) hl).hasProd.tendsto_prod_nat⟩
 
 /-- The full product differs from every truncation. -/
 theorem limit_ne_truncProd (hq : 1 < q) (hz : z < q) (h0 : z ≠ 0) {Φ : ℝ}
