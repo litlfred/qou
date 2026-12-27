@@ -3,13 +3,12 @@
   "id": "DR-2876",
   "status": "decided",
   "kind": "ruling",
-  "title": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
-  "decides": "Open one pull request that removes 113 repeated small proofs?",
-  "statement": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts: 113 Lean files use one general lemma for the uniqueness of an inverse and Mathlib's lemma for the positivity of a factor. No other statement, paper text or predicted value changes.",
+  "title": "Three citations in the mass chapter are corrected.",
+  "decides": "Correct three citations in the paper and open that pull request?",
+  "statement": "Three citations in the mass chapter are corrected: Ram's theorem is 3.22, not 4.1; the Wenzl reference is the Markov trace on p. 351, not a \"Theorem 5\"; and the order n^(-1/2) in Fulman's Berry–Esseen bound is cited as proved (Shao–Su 2006, Fulman 2005), not as conjectured.",
   "topics": [
-    "lean",
-    "strangler",
-    "decision-cards"
+    "decision-cards",
+    "citations"
   ],
   "participants": [
     {
@@ -19,22 +18,42 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Correct all three",
+      "chosen": true
+    },
+    {
+      "label": "Only Ram and Wenzl",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBHJiVwvkrrBGbW1ry36GPR"
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2229",
+      "quote": "Correct all three"
     },
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1960",
-      "quote": "Open it, merge when green"
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTPR9s5NtKN19TQW9DDVYhK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
     }
   ],
   "decidedAt": "2026-12-26",
@@ -47,15 +66,15 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open one pull request that removes 113 repeated small proofs, and move the removed proofs to fsh-guts",
+  "summary": "Three citations in the mass chapter are corrected.",
   "createdAt": "2026-12-26",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1960",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2229",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -69,21 +88,11 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
       }
     ],
     "references": [],
     "artefacts": []
-  },
-  "options": [
-    {
-      "label": "Open it, merge when green",
-      "chosen": true
-    },
-    {
-      "label": "Keep it on the branch",
-      "chosen": false
-    }
-  ]
+  }
 }
