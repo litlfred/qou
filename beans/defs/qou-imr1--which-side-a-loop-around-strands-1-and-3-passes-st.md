@@ -20,6 +20,8 @@ Uses the ruling of 2026-12-13 19:14Z that no physical quantity depends on the wo
 
 **Open.** Pair weights that depend on distance (qou-imr5): then the sum is not central.
 
+2026-12-27: merged in PR #20451, so the Lean file is on main. Still open: weights that depend on distance, and the definition of the pair term.
+
 ## Done when
 
 The Lean file is on main, and the distance-weighted case is settled or shown to need a named choice.
