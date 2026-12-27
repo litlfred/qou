@@ -190,3 +190,28 @@ the N=4 chain and `q_beta_for_source`). That docstring also calls `c_3`/`c_4`
 "categorically derived (no empirical fit)"; the AGENTS.md `c_k` banners scope
 that ladder as convention-C and its rungs as near-matches, so the claim is
 stale — recorded here, not edited, as it is outside this re-pointing.
+
+## E — moved to the Recycle Bin in December 2026 (7 labels, 24 docstrings; added 2026-12-27)
+
+Found by the full `scripts/precision-gates.sh` run on `main` `42934d2b522`: the
+docstring-label gate read 7 dead labels against its bound of 0. Six blocks were
+moved to the Recycle Bin by their owners' threads between 2026-12-11 and
+2026-12-27, and the producers that cited them were not reworded. The seventh label
+never had a block. As in groups B and D, each citation now names the stem without
+its prefix and points here.
+
+| label | what happened | removed in | recover |
+|---|---|---|---|
+| `conj:plancherel-term-7-formulation` (cited as `prop:`) | retired on owner card 2026-12-26 ("Retire it and fix dependents"); the counterexample stays in `prop:plancherel-term-7-rescaling` | `c52d3d9ea64` (bean `qou-j4cz`) | `git show c52d3d9ea64^:<path>`, or fsh-guts `retired-blocks/mass-habiro-plancherel-2026-12-26` |
+| `conj:diagrammatic-double-magic-lr-fusion` | disproved; moved to fsh-guts and dependents corrected | `1d518c7e5e4` (PR 18195, bean `qou-lrf1`) | `git show 1d518c7e5e4^:<path>` |
+| `prop:q-beta-categorical-precision-ladder` | the fitted beta-decay ladder, moved to the bin | `8f4630ca713` (PR 20411) | fsh-guts `retired-blocks/qbeta-fitted-ladder` |
+| `conj:q-beta-radius-of-convergence-gate` | gate built on the fitted `c_3`, moved to the bin | `5e77d774212` (PR 20431) | `git show 5e77d774212^:<path>` |
+| `prop:q-beta-q-eq-one-shadow-gate` | same | `5e77d774212` (PR 20431) | same |
+| `rem:q-beta-direction-sanity-gate` | same | `5e77d774212` (PR 20431) | same |
+| `conj:y-to-yukawa-eigenvalue` | never a block; the name appears only in the docstrings of `QOU/StandardModel/F11PremiseAYukawaAndElectronScaleBridge.lean`, which carries the premise as an explicit hypothesis | — | read the Lean file |
+
+Only docstrings were reworded. The `set_content_block("prop:q-beta-…")` strings
+that some of these producers still write into their witnesses are not
+docstrings; the gate does not count them, and changing them would change the
+witnesses, so they are left for the owning threads. Rewording a docstring changes
+the producer's whole-file `scriptHash`; the computed values do not change.

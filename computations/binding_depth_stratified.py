@@ -1,7 +1,7 @@
 """
 binding_depth_stratified.py — depth-stratified α_k · Φ_k formula
 on the same H_{3A}(q), with α_{k≥4} = m_e · 8G damping per
-prop:plancherel-term-7-formulation.
+`plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
 
 CATEGORICAL STRUCTURE — KNOT CONVOLUTION OPERATOR (NOT TENSOR PRODUCT):
 
@@ -48,7 +48,7 @@ CROSS-REFERENCE (PR #814): the involution / Leibniz origin of c_5's
 both are signatures of averaged-crossing structure entering at high
 curvature rank.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: prop:unified-curvature-rank-mass-formula
 Ref: def:ew-interface-knot
 Ref: PR #814 (silver-ratio + Pell-Lucas c_k benchmark)
@@ -122,7 +122,7 @@ ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def alpha_k(k: int) -> mp.mpf:
-    """Structural prefactor per prop:plancherel-term-7-formulation.
+    """Structural prefactor per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
 
     α_0 = α_1 = α_3 = 1
     α_2 = z_mark² (Markov stabilisation weight squared)
@@ -141,7 +141,7 @@ def phi_k(per_partition: list, n_strands: int, k: int) -> mp.mpf:
     """Φ_k = Σ_{λ : depth(λ) = k} ~w_λ · log|χ^λ · dim_q λ|.
 
     Uses the q-deformed Wedderburn weight ~w_λ = dim_q²(λ) / [n]_q!
-    per prop:plancherel-term-7-formulation.
+    per `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E).
     """
     total = mp.mpf(0)
     qfact = _qfac_mp(n_strands, Q0_PROTON)

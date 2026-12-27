@@ -30,7 +30,7 @@ This script:
 
 DISCIPLINE: the candidate scalings (cos eigenphase, geometric tower,
 Li_2^q tower) are all canonical objects already in the framework
-(prop:q-beta-categorical-precision-ladder, conj:alpha-k-categorical-
+(`q-beta-categorical-precision-ladder` (retired; record docs/audits/2026-10-11-retired-label-records.md §E), conj:alpha-k-categorical-
 closure). Zero free parameters; each is evaluated, not fitted.
 """
 from __future__ import annotations
