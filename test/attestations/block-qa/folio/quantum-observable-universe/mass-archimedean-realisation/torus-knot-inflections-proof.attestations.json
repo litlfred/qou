@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-inflections-proof",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-inflections-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "37877dc3c069",
+          "ts": "228bc9611c1e",
+          "lean": "72a42f6cc0cf",
+          "lean_statement": "bf76e13e89e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e9724c184926b800abc5af9fba44e33beb03a15",
+        "evidence": "Read again: the last sentence counts solutions of cos qt = -1 for 0 <= t < 2 pi; the rest is unchanged and follows cross_eq and inflection_point_iff."
+      }
+    ]
+  }
+}

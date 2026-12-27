@@ -18,6 +18,6 @@ $$
 $$
   \cos qt = -1 \qquad\text{and}\qquad r = \frac{p^2}{p^2 + q^2} .
 $$
-*So the curve has no inflection when $r \ne p^2/(p^2+q^2)$. For $r = p^2/(p^2+q^2)$ it has exactly $q$ in one period, at $t = (2k+1)\pi/q$.*
+*So the curve has no inflection when $r \ne p^2/(p^2+q^2)$. For $r = p^2/(p^2+q^2)$ it has exactly $q$ for $0 \le t < 2\pi$, at $t = (2k+1)\pi/q$ with $0 \le k < q$.*
 
-Item 3 holds over every linearly ordered commutative ring, for $p, q \ne 0$ and $0 < r < 1$, in the form $(p^2+q^2)\,r = p^2$.
+Item 3 holds over every linearly ordered commutative ring, for $p, q \ne 0$, $0 < r < 1$ and elements with $c^2 + s^2 = 1$ and $C^2 + S^2 = 1$, if a product of two positive elements is positive; the condition on $r$ then has the form $(p^2+q^2)\,r = p^2$.
