@@ -97,8 +97,9 @@ theorem ch4_no_symmetric_ordering {X P V : Type*} [Preorder V] (Φ : (P ≃ X) �
 
 end Order
 
-/-- **CO₂.** With capacity `2` for each oxygen and `4` for carbon, bond orders that fill carbon are
-`(2, 2)`. Let `w` be the letter values. If every atom's block of strands begins with a strand of one
+/-- **CO₂.** With capacity `2` for each oxygen and `4` for carbon, the only bond orders that fill
+carbon are `(2, 2)`, and they are the only optimum of any value that increases with each bond
+order. Let `w` be the letter values. If every atom's block of strands begins with a strand of one
 species and ends with a strand of one species, so that the letters between blocks have one value `v`,
 the orders `O C O` and `C O O` have the same value. -/
 theorem co2_bond_orders_and_tie {R S : Type*} [CommRing R] (w : S → S → R) {v : R}
@@ -106,9 +107,12 @@ theorem co2_bond_orders_and_tie {R S : Type*} [CommRing R] (w : S → S → R) {
     (h12 : w b₁ a₂ = v) (h23 : w b₂ a₃ = v) (h21 : w b₂ a₁ = v) (h13 : w b₁ a₃ = v) :
     (∀ k₁ k₂ : ℕ, k₁ ≤ 2 → k₂ ≤ 2 →
         k₁ + k₂ ≤ 4 ∧ (k₁ + k₂ = 4 → k₁ = 2 ∧ k₂ = 2)) ∧
+      (∀ {V : Type*} [Preorder V] (f : ℕ × ℕ → V), StrictMono f →
+        ∀ k : ℕ × ℕ, k ≤ (2, 2) → k ≠ (2, 2) → f k < f (2, 2)) ∧
       chain w ((a₁ :: o ++ [b₁]) ++ (a₂ :: c ++ [b₂]) ++ (a₃ :: o' ++ [b₃])) =
         chain w ((a₂ :: c ++ [b₂]) ++ (a₁ :: o ++ [b₁]) ++ (a₃ :: o' ++ [b₃])) :=
   ⟨fun _ _ _ _ => ⟨by omega, fun _ => ⟨by omega, by omega⟩⟩,
+    fun _ hf _ hk hne => hf (lt_of_le_of_ne hk hne),
     block_order_tie w o c o' a₁ a₂ a₃ b₁ b₂ b₃ h12 h23 h21 h13⟩
 
 end QOU.Molecular.SelectionStatements
