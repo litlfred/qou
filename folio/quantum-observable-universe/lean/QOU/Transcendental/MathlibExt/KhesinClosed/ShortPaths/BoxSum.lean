@@ -71,6 +71,16 @@ lemma box_sum {f : ℝ × ℝ → ℝ} (N₁ N₂ : ℕ) (hf : IntegrableOn f (I
     rw [← iUnion_sqo]
     exact subset_biUnion_of_mem (u := fun ij : ℕ × ℕ => sqo ((ij.1 : ℝ), (ij.2 : ℝ))) hij
 
+/-- **A function integrable on each unit square is integrable on the box.** -/
+lemma integrableOn_box {f : ℝ × ℝ → ℝ} (N₁ N₂ : ℕ)
+    (hf : ∀ i < N₁, ∀ j < N₂, IntegrableOn f (sq ((i : ℝ), (j : ℝ)))) :
+    IntegrableOn f (Icc 0 (N₁ : ℝ) ×ˢ Icc 0 (N₂ : ℝ)) := by
+  refine (IntegrableOn.congr_set_ae ?_ (box_ae _ _).symm)
+  rw [← iUnion_sqo]
+  refine integrableOn_finset_iUnion.2 fun ij hij => ?_
+  rw [Finset.mem_product, Finset.mem_range, Finset.mem_range] at hij
+  exact (hf _ hij.1 _ hij.2).mono_set (prod_mono Ico_subset_Icc_self Ico_subset_Icc_self)
+
 end
 
 end MathlibExt.KhesinClosed
