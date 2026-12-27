@@ -62,3 +62,8 @@ PR 19903 merged: NeutralLeptonFixesChargesCleared (CommRing) + bridge six_mul_qW
 - PR #20586: Su3Su2U1Z6GroupAndCommutant over [CommRing K] [Invertible (2:K)]; NeutralLeptonFixesCharges ring parts likewise. Fraction statements kept over Field/CharZero with unchanged names. Nine consumers clean.
 - PR #20601: HiggsCharmLockVacuumRingBridge, qDimSpin1/qInt3/c10Norm = VacuumRingDescent.chebU at δ=q+q⁻¹; Higgs premise and charm lock in (k, δ).
 - CORRECTION of my 2026-12-27T10:55Z note: a (k, δ) Master Theorem II module IS on main (VacuumRingDescent, VacuumRingCarrierBridges, VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog: Sp₈ product, Higgs Plancherel–CW, GJ rank-3). Only the (q,q⁻¹) carrier bridges were missing. N_g = 3 Adams cabling cutoff: no corpus statement found; still open.
+
+## 2026-12-27T12:15Z — correction: the N_g = 3 cutoff IS on main
+- My 12:40Z note said "N_g = 3 Adams cabling cutoff: no corpus statement found". Wrong: it is `QOU.EightfoldWay.Wall2AdamsCabling.bring_seifert_adams_primitive_generations_eq_three` (block `thm:bring-genus-adams-cabling-three-generations`), already in δ form via `adamsLucas`.
+- PR #20627 adds the link to `chebU`: V_{n+1} = u_{n+2} − u_n, V_{n+1} = δu_{n+1} − 2u_n, V_9 = V_3∘V_3 in u-form. With it, every Master Theorem II row named in this bean is in (k, δ) on main or in #20627.
+- Still open on that block (its scope remark): why Seifert genus and not the S_5 automorphism orbits governs generations.
