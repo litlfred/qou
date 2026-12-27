@@ -1,7 +1,9 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ChernSimonsFormula
 
 /-!
-# The complex volume for an integral solution
+# The class of a surgery in the extended Bloch group, step 2 of 9: `Surgery.exists_eq_of_integral`
+
+The overview is in `QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeRogers`.
 
 Archimedean step: T3 Surgery.exists_eq_of_integral
 -/
