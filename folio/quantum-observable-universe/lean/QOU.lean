@@ -2335,6 +2335,7 @@ import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance
 import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.BraidsAndKnots.StellarTetrahedron
 import QOU.BraidsAndKnots.StrandDeletion
+import QOU.BraidsAndKnots.StrandOrderAbsorption
 import QOU.BraidsAndKnots.StrangeStrandOctet
 import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
@@ -4752,6 +4753,7 @@ import QOU.Nuclear.HvhEffectiveMassQuadratic
 import QOU.Nuclear.HydrogenCaptureFactor
 import QOU.Nuclear.HydrogenFlavourSplit
 import QOU.Nuclear.JointAlphaBetaSynergy
+import QOU.Nuclear.NucleonContactSwap
 import QOU.Nuclear.ISGMRBreathingModeAndIncompressibilityBridge
 import QOU.Nuclear.ImQCannotSupplyEllipticGenerator
 import QOU.Nuclear.ImQDecayLinearResponse
