@@ -1,8 +1,8 @@
 | Source | Mechanism | Mass |
 |--------|-----------|-----:|
-| $\mathrm{Vol}(\mathcal{B}_3) \approx 7.328$ | Borromean volume | $\sim 938$ MeV |
+| :refterm[Proton]{#categorical-proton} $\mathfrak{p}$ | [Proton relation](#conj:proton-borromean-assembly) $m_p = 2\,(m_\mu F_{\mathrm{Bor}} - 6\, m_e)$ | $m_p$ (a calibration: it fixes $q_0$) |
+| $\mathrm{Vol}(\mathcal{B}_3) \approx 7.328$ | Borromean volume | none: its [vacuum volume scale](#def:vacuum-volume-scale) is [not a mass](#prop:vacuum-volume-scale-not-mass) |
 | $\mathrm{Vol}(T_{2,3}) = 0$ | Trefoil (torus knot) | $0$ |
 | $\mathrm{Vol}(\mathcal{L}_H) = 0$ | Hopf link (torus link) | $0$ |
-| Skein correction | Crossing asymmetry | $\sim 0.3$ MeV |
 | Vacuum drag | :refterm[Electron]{#electron-knot} mass | $0.511$ MeV |
-| **Total** | | **$938.783$ MeV** |
+| **Total** | | **$m_p + m_e$** (binding $-13.6$ eV neglected) |
