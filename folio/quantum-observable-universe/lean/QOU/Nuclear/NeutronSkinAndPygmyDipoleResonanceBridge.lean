@@ -38,7 +38,7 @@ Pure Stage-T2 ring-first formalization (`[CommRing R]` and `[CommRing R] [Linear
      sign characterization of the `PREX-2` excess, and exact scale-invariance obstruction
      proving a common linear `L_sym` scaling factor cannot break the `208Pb / 48Ca` ratio!
 
--- Ref: [myers1980] W. D. Myers, W. J. Swiatecki, Nucl. Phys. A 336 (1980) 267–278
+-- Ref: [myers-swiatecki1980] W. D. Myers, W. J. Swiatecki, Nucl. Phys. A 336 (1980) 267–278
 -- Ref: [suzuki1990] Y. Suzuki, K. Ikeda, H. Sato, Prog. Theor. Phys. 83 (1990) 180–184
 -- Ref: [vanisacker1992] P. Van Isacker, M. A. Nagarajan, D. D. Warner, Phys. Rev. C 45 (1992) R13
 -- Ref: [adrich2005] P. Adrich et al., Phys. Rev. Lett. 95 (2005) 132501
