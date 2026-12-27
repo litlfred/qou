@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pf8c",
+  "dcterms:title": "3D PL Schönflies over any ordered field (issue 20666)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:deferred",
+  "dcterms:created": "2026-12-27T13:54:55Z",
+  "dcterms:modified": "2026-12-27T13:56:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pf8c--3d-pl-sch%C3%B6nflies-over-any-ordered-field-issue-206.md"
+  },
+  "dcterms:description": "Split from qou-xwim (2026-12-27): the theorem is merged over ℝ (PR 20555). Issue litlfred/qou#20666 asks for the same statement over any ordered field; issue 20285 carries an estimate of the work.\n\n## 2026-12-27 13:55Z claimed\nClaimed by 'Build knot-theory Lean layer'.\n\n\n\n## 2026-12-27 13:56Z claim released, deferred\nThe claim is released. The coordinator dropped this item earlier today: by the estimate on issue 20285 it is weeks of work (about 145 of 194 files), and nothing on main needs it."
+}

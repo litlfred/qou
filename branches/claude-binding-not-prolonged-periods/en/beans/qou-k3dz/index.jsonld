@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k3dz",
+  "dcterms:title": "Rewrite two remarks that still describe the grouped nucleon word",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T13:55:10Z",
+  "dcterms:modified": "2026-12-27T13:56:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k3dz--rewrite-two-remarks-that-still-describe-the-groupe.md"
+  },
+  "dcterms:description": "Found by qou-72du (2026-12-27): rem:torus-chain-pages-on-bring and rem:canonical-trace-factorises-over-chain still describe the superseded grouped word. On the live word the generators of a block interleave, and the torus-chain form fails at A = 1. Paper text: the owner approves the wording on a card.\n\n\n\n## 2026-12-27 13:56Z claimed\nClaimed by 'Build knot-theory Lean layer'."
+}
