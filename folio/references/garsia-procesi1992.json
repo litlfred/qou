@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "garsia-procesi1992",
+  "type": "article-journal",
+  "title": "On certain graded $S_n$-modules and the $q$-Kostka polynomials",
+  "author": [
+    {
+      "family": "Garsia",
+      "given": "A. M."
+    },
+    {
+      "family": "Procesi",
+      "given": "C."
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "94",
+  "issue": "1",
+  "page": "82-138",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  }
+}

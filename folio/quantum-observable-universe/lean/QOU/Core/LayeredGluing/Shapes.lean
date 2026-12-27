@@ -128,36 +128,39 @@ theorem Labels.len_comm (i : Fin m) (x y : Fin 4) : ℓ.len i x y = ℓ.len i y 
 
 variable {s}
 
+omit ℓ in
+/-- The two sides at a corner, for a tetrahedron with the labels `A`, `B`, `D`, `E`. -/
+theorem lenOf_turn (hs : s + s = 0) {v a b : Fin 4} (ha : a ≠ v) (hb : b ≠ v) (hab : a ≠ b) (A B D E : M) (t : ℤ)
+    (ht : inversions ![v, a, b, 2 - v - a - b] % 2 = 1 ∧ t = 1 ∨ inversions ![v, a, b, 2 - v - a - b] % 2 ≠ 1 ∧ t = -1) :
+      s + ((bif isTop b then 0 else s) + lenOf A B D E (others v b).1 (others v b).2 - lenOf A B D E v (others v b).1 - lenOf A B D E v (others v b).2) =
+      ((bif isTop a then 0 else s) + lenOf A B D E (others v a).1 (others v a).2 - lenOf A B D E v (others v a).1 - lenOf A B D E v (others v a).2) +
+        t • ![s + 2 • B - 2 • A, 2 • A - D - E, D + E - 2 • B] (edgeLabel a b) := by
+  revert ha hb hab
+  fin_cases v <;> fin_cases a <;> fin_cases b <;> intro ha hb hab <;>
+    first
+    | exact absurd rfl ha
+    | exact absurd rfl hb
+    | exact absurd rfl hab
+    | skip
+  all_goals
+    obtain ⟨h, rfl⟩ | ⟨h, rfl⟩ := ht <;>
+      first
+      | exact absurd h (by decide)
+      | skip
+  all_goals
+    clear h ha hb hab
+    simp only [lenOf, others, edgeLabel, isTop, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, entries_four, entries_three,
+      Nat.reduceLT, decide_true, decide_false, cond_true, cond_false]
+    refine sub_eq_zero.1 ?_
+    first
+    | abel1
+    | exact Eq.trans (by abel1) hs
+
 /-- The parameter of a corner is the quotient of the two sides at it. -/
 theorem Labels.side_turn (hs : s + s = 0) (i : Fin m) {v a b : Fin 4} (ha : a ≠ v) (hb : b ≠ v) (hab : a ≠ b) :
     s + ℓ.side s i v b = ℓ.side s i v a + (if inversions ![v, a, b, 2 - v - a - b] % 2 = 1 then (1 : ℤ) else -1) •
       ![s + 2 • ℓ.b i - 2 • ℓ.a i, 2 • ℓ.a i - ℓ.d i - ℓ.e i, ℓ.d i + ℓ.e i - 2 • ℓ.b i] (edgeLabel a b) := by
-  have key : ∀ (A B D E : M) (t : ℤ), (inversions ![v, a, b, 2 - v - a - b] % 2 = 1 ∧ t = 1 ∨ inversions ![v, a, b, 2 - v - a - b] % 2 ≠ 1 ∧ t = -1) →
-      s + ((bif isTop b then 0 else s) + lenOf A B D E (others v b).1 (others v b).2 - lenOf A B D E v (others v b).1 - lenOf A B D E v (others v b).2) =
-      ((bif isTop a then 0 else s) + lenOf A B D E (others v a).1 (others v a).2 - lenOf A B D E v (others v a).1 - lenOf A B D E v (others v a).2) +
-        t • ![s + 2 • B - 2 • A, 2 • A - D - E, D + E - 2 • B] (edgeLabel a b) := by
-    intro A B D E t ht
-    revert ha hb hab
-    fin_cases v <;> fin_cases a <;> fin_cases b <;> intro ha hb hab <;>
-      first
-      | exact absurd rfl ha
-      | exact absurd rfl hb
-      | exact absurd rfl hab
-      | skip
-    all_goals
-      obtain ⟨h, rfl⟩ | ⟨h, rfl⟩ := ht <;>
-        first
-        | exact absurd h (by decide)
-        | skip
-    all_goals
-      clear h ha hb hab
-      simp only [lenOf, others, edgeLabel, isTop, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, entries_four, entries_three,
-        Nat.reduceLT, decide_true, decide_false, cond_true, cond_false]
-      refine sub_eq_zero.1 ?_
-      first
-      | abel1
-      | exact Eq.trans (by abel1) hs
-  exact key _ _ _ _ _ (by split_ifs with h; exacts [.inl ⟨h, rfl⟩, .inr ⟨h, rfl⟩])
+  exact lenOf_turn hs ha hb hab _ _ _ _ _ (by split_ifs with h; exacts [.inl ⟨h, rfl⟩, .inr ⟨h, rfl⟩])
 
 /-- **The next side** of a curve is the last one plus the exponent of the corner between them. -/
 theorem Labels.side_next (hs : s + s = 0) (i : Fin m) (c : Fin 2) {v a b : Fin 4} (ha : a ≠ v) (hb : b ≠ v) (hab : a ≠ b) :
