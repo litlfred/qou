@@ -2,7 +2,7 @@
 # qou-hdif
 $schema: bean/1.0.0
 title: 'The holomorphic differentials of Bring''s surface are the traceless vectors of C^5 with the sign twist'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,7 +22,7 @@ Route, no Hodge star and no triangulation. Along the curve, z and dz are both or
 ## Done when
 - [x] A theorem with no `sorry` or axiom states it.
 - [x] An agent other than the author has read the statement and signed here.
-- [ ] A Lean pull request has litlfred's yes on a card, and is merged.
+- [x] A Lean pull request has litlfred's yes on a card, and is merged.
 
 Claimed by the thread "Prove cited information and knot results in Lean", 2026-12-27 (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H).
 
@@ -40,3 +40,5 @@ Small additions, no further reading needed:
 1. Proof page, (i): say the other direction, all a_i equal gives ω_a = 0 because Σ x_i = 0. Name the source of "the genus is 4".
 2. Proof page, the residue: when x_l = x_k the comparison still holds (take q with the two different values as roots), so the formula is true for all orderings. One clause.
 3. Strand page, item 3: say that g acts by (g⁻¹)^*. Also say why the surface of the Bring map is the curve: it has genus 4 and 120 automorphisms (`card_biholo_genus_four`). Every automorphism of S₅ is inner, so the two copies of S₅ give isomorphic representations.
+
+2026-12-27: merged with PR #20446 (5d7a276405 2026-12-27T05:26:33Z).
