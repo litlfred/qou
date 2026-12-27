@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-27T21:50:01Z",
- "generatedBy": "preview-index.yml run 52176477783",
+ "generatedAt": "2026-12-27T22:12:40Z",
+ "generatedBy": "preview-index.yml run 52179251778",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,180 @@
  },
  "prs": [
   {
+   "number": 21023,
+   "title": "Prove the branch integers and the reflection sum of the 5_2 cubic for the dilogarithm",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8516f5f107eec00a107aa49d15c10b66159bd321",
+   "branch": "claude/five-two-branch-data-g0novz",
+   "updatedAt": "2026-12-27T22:08:52Z",
+   "createdAt": "2026-12-27T21:40:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21037,
+   "title": "The zeros of (x; q)_n are not cusp conditions: replace two conjectures with a theorem",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "1c86b79dc524a9e5649bfd3b6799819e4a1adb12",
+   "branch": "claude/q-product-zeros-not-cusps",
+   "updatedAt": "2026-12-27T22:06:38Z",
+   "createdAt": "2026-12-27T22:06:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 20994,
+   "title": "frobenius_repose: exact and mpmath solves instead of float64",
+   "stage": "ready",
+   "labels": [],
+   "head": "ac112899aed26fc581e57f8487f1f2343a8c8c02",
+   "branch": "claude/frobenius-repose-exact-2026-12-27",
+   "updatedAt": "2026-12-27T22:06:04Z",
+   "createdAt": "2026-12-27T20:10:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
+   }
+  },
+  {
+   "number": 21035,
+   "title": "The staircase formula for the shell magnitude is zero: replace the conjecture with a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "ed9c6c0eca4e820f61823b6ecf7d0f2baa895c24",
+   "branch": "claude/staircase-shell-weight-vanishes",
+   "updatedAt": "2026-12-27T22:05:29Z",
+   "createdAt": "2026-12-27T22:05:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21032,
+   "title": "references(qou-m8gh): add 49 citation keys the backlog pass could not verify",
+   "stage": "ready",
+   "labels": [],
+   "head": "80208a30f6e9edc1f3279c371106cc3134848470",
+   "branch": "claude/m8gh-unverified-keys-2026-12-27",
+   "updatedAt": "2026-12-27T22:05:24Z",
+   "createdAt": "2026-12-27T21:54:54Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4b6e66dc1763e182f437cd7bc23cc3a7184e849e",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-27T22:04:57Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 21033,
+   "title": "Separated supports: the exact count of words after one inductive step",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "3e4b20ddb41fd17c0cf60161c36b4099942ad212",
+   "branch": "claude/separated-support-count",
+   "updatedAt": "2026-12-27T22:02:35Z",
+   "createdAt": "2026-12-27T22:02:19Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21004,
+   "title": "Prove that CS(4\u2081) = 0 and that the Chern-Simons invariant changes sign with the orientation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "030c090e608e143448ae202ef277c3bc28efa7af",
+   "branch": "claude/chern-simons-orientation-2026-12-27",
+   "updatedAt": "2026-12-27T22:01:25Z",
+   "createdAt": "2026-12-27T21:03:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 20990,
+   "title": "Habiro's cyclotomic expansion for every knot, and the Costin\u2013Garoufalidis conjecture for all torus knots",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4104ed5c01b20c9054d6fdc734090111371732d0",
+   "branch": "claude/habiro-expansion-every-knot-g0novz",
+   "updatedAt": "2026-12-27T22:01:04Z",
+   "createdAt": "2026-12-27T19:58:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21028,
+   "title": "The bar involution and the braid action on every cell of the Hecke algebra",
+   "stage": "ready",
+   "labels": [],
+   "head": "81cba0673f2537fd4d6aaf4fa78c191b822ef916",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-27T21:54:40Z",
+   "createdAt": "2026-12-27T21:43:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 20840,
+   "title": "alpha: move the remaining Form B producers to Form C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
+   "branch": "claude/project-thread-h70ah0",
+   "updatedAt": "2026-12-27T21:53:09Z",
+   "createdAt": "2026-12-27T15:19:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
+   }
+  },
+  {
    "number": 21011,
    "title": "Row F37: the two fall-offs of a bond are two responses of one operator",
    "stage": "merge",
@@ -38,7 +212,7 @@
    ],
    "head": "dba7b2722f4ccd6e3f9dae66b59d5417c810f9d0",
    "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-27T21:49:55Z",
+   "updatedAt": "2026-12-27T21:51:42Z",
    "createdAt": "2026-12-27T21:05:10Z",
    "author": "litlfred",
    "thread": {
@@ -96,38 +270,6 @@
    }
   },
   {
-   "number": 21028,
-   "title": "The bar involution and the braid action on every cell of the Hecke algebra",
-   "stage": "draft",
-   "labels": [],
-   "head": "81cba0673f2537fd4d6aaf4fa78c191b822ef916",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-27T21:43:01Z",
-   "createdAt": "2026-12-27T21:43:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 20840,
-   "title": "alpha: move the remaining Form B producers to Form C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
-   "branch": "claude/project-thread-h70ah0",
-   "updatedAt": "2026-12-27T21:42:59Z",
-   "createdAt": "2026-12-27T15:19:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
-   }
-  },
-  {
    "number": 21026,
    "title": "Complete the Lean proofs of the categorical-connection and classical-jet pages",
    "stage": "draft",
@@ -155,23 +297,6 @@
    "thread": {}
   },
   {
-   "number": 21025,
-   "title": "Prove Toledano Laredo's Theorem 3.5 and Corollary 3.6 in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6b4173d6882b68169aed23207c4fa822d1ad1209",
-   "branch": "claude/cited-results-toledano-laredo",
-   "updatedAt": "2026-12-27T21:41:06Z",
-   "createdAt": "2026-12-27T21:40:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
-   }
-  },
-  {
    "number": 21024,
    "title": "Complete the Lean proofs of six more pages; the Tait bond cap is attained for every A",
    "stage": "draft",
@@ -180,49 +305,6 @@
    "branch": "claude/six-pages-complete-lean-g0novz",
    "updatedAt": "2026-12-27T21:40:44Z",
    "createdAt": "2026-12-27T21:40:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20981,
-   "title": "Genus and Euler characteristic of a compact Riemann surface, proved without triangulations",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fe29abcd8a7b333b6a947bc7955c0cba66d7253a",
-   "branch": "claude/genus-from-euler-characteristic-g0novz",
-   "updatedAt": "2026-12-27T21:40:29Z",
-   "createdAt": "2026-12-27T19:41:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20964,
-   "title": "Coloured Jones polynomials and Kashaev invariants of torus knots, proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a297c3465d4e42d499fa0fbe78d1d34f577ce0d2",
-   "branch": "claude/torus-knot-coloured-jones-g0novz",
-   "updatedAt": "2026-12-27T21:40:26Z",
-   "createdAt": "2026-12-27T19:11:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21023,
-   "title": "Prove the branch integers and the reflection sum of the 5_2 cubic for the dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "8516f5f107eec00a107aa49d15c10b66159bd321",
-   "branch": "claude/five-two-branch-data-g0novz",
-   "updatedAt": "2026-12-27T21:40:12Z",
-   "createdAt": "2026-12-27T21:40:10Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -244,20 +326,6 @@
    }
   },
   {
-   "number": 21021,
-   "title": "Repair a broken import and the Serre-fibration file it needs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6a4b4ea56aa74d642db8875ad52d9e13454e7e05",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-27T21:27:14Z",
-   "createdAt": "2026-12-27T21:27:11Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21020,
    "title": "Atomic braid mass: fix the section bridge left by the crossing-expansion retirement",
    "stage": "merge",
@@ -270,23 +338,6 @@
    "createdAt": "2026-12-27T21:20:59Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21004,
-   "title": "Prove that CS(4\u2081) = 0 and that the Chern-Simons invariant changes sign with the orientation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3f943b09006b7914483589d68192f41971337f8a",
-   "branch": "claude/chern-simons-orientation-2026-12-27",
-   "updatedAt": "2026-12-27T21:20:58Z",
-   "createdAt": "2026-12-27T21:03:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21012,
@@ -309,18 +360,6 @@
    "branch": "claude/traceless-transients-every-level-g0novz",
    "updatedAt": "2026-12-27T21:03:35Z",
    "createdAt": "2026-12-27T21:03:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20990,
-   "title": "Habiro's cyclotomic expansion for every knot, and the Costin\u2013Garoufalidis conjecture for all torus knots",
-   "stage": "draft",
-   "labels": [],
-   "head": "4104ed5c01b20c9054d6fdc734090111371732d0",
-   "branch": "claude/habiro-expansion-every-knot-g0novz",
-   "updatedAt": "2026-12-27T21:00:58Z",
-   "createdAt": "2026-12-27T19:58:45Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -357,23 +396,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e1c5de6f85f2520cce33fed5b9b648980b23f11b",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-27T20:52:47Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
@@ -489,21 +511,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20994,
-   "title": "frobenius_repose: exact and mpmath solves instead of float64",
-   "stage": "draft",
-   "labels": [],
-   "head": "4e2f9c57256f970e0207f207c1b283b7d38cc9f8",
-   "branch": "claude/frobenius-repose-exact-2026-12-27",
-   "updatedAt": "2026-12-27T20:10:07Z",
-   "createdAt": "2026-12-27T20:10:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
    }
   },
   {
