@@ -16,8 +16,8 @@
       },
       "slug": "claude-project-thread-azywh2",
       "branch": "claude/project-thread-azywh2",
-      "commit": "c459bca116b9a06f36024ed2a81c02517a98a4ef",
-      "builtAt": "2026-12-27T03:43:10Z",
+      "commit": "ff19b3eb29ab84a30050b0d8bdd871709b4dd4c5",
+      "builtAt": "2026-12-27T04:48:57Z",
       "pr": 20357,
       "title": "Thermal and charge circles use two gradings, with the Lean proofs on the second index"
     },
