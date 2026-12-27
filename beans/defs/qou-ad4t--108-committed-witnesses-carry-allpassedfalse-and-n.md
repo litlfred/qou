@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T17:50:50Z
+updated_at: 2026-12-27T17:53:45Z
 parent: qou-5vkl
 ---
 
@@ -477,3 +477,4 @@ All 29 qbeta reds re-run at main bc5eac34446, measure-only, nothing committed. 2
 - symbolic-sdp moved about 8 %; not traced.
 - The rest are a reference switch (CODATA 2022), noise, or a deliberate pin change.
 No plain bugs found. Table: /mnt/project-files/slice3/ad4t-qbeta-reds.md. Refresh is an owner call.
+- 2026-12-27 18:30Z (slice 3): the two old-c_3 witnesses were refreshed in PR 20910 (issue 20909), with before/after in the PR body. symbolic-sdp's 8 % move is environment-driven: same code, a different clarabel transport (CLI vs pyhecke_native PyO3). The LP optimum is zero to 1e-44, so x* is not unique. Not refreshed. Card cmsg_011bkBLBMGfXd4kzKFRJBWKuSsPhgfSa2uLKhpdDqgCzdY covers the other refreshes and the _path_bridge sweep.
