@@ -32,28 +32,26 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
   {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M]
   [MeasurableSpace M] [BorelSpace M] {μ : ThreeForm I M} {ν : Measure M}
 
-/-- **The mean linking number of orbits closed by short paths**: one limit `Q` for every choice of
-short paths, with `∫ Q` the helicity. -/
-theorem short_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
+/-- The short-path counts tend to the limit `Q` of the orbit sums of the linking numbers `Λ` of the
+cone-leg loops. -/
+theorem meanLimit_of_box [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
     {g : ℝ → M → M} (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g)
     {G : Metric2 I M} (hG : IsMetric G) {K : Kernel I M} (hK : IsLinkingForm μ ν K)
-    (hKb : HasInverseSquareBound G K) :
-    ∃ Q : M × M → ℝ, Integrable Q (ν.prod ν) ∧
-      (∀ α, IsPotential μ ξ α → ∫ p, Q p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
-      ∀ (c : M → M → ℝ → M) (N : ℝ × ℝ → M × M → ℤ), IsShortPaths ν K g c →
-        (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) → MeanLimit ν N Q := by
+    (hKb : HasInverseSquareBound G K) {k : OpenPartialHomeomorph M R3} {ρ : M → ℝ → M}
+    (hk : SmoothChart I k) (hρ : Legs I ν k ρ) {z₁ z₂ : R3} (hz : z₁ ≠ z₂) {Λ : M × M → ℝ}
+    (hΛn : ∀ p, ∀ n : ℤ, Link μ (legLoop g (cone k ρ z₁) 1 p.1) (legLoop g (cone k ρ z₂) 1 p.2) n →
+      Λ p = n) {Q : M × M → ℝ} (hQ : Integrable Q (ν.prod ν))
+    (hlim : ∀ (l : Filter (ℝ × ℝ)) (N : ℝ × ℝ → M × M → ℝ) (C : ℝ), l ≤ atTop ×ˢ atTop →
+      (∀ᶠ T in l, AEStronglyMeasurable (N T) (ν.prod ν) ∧
+        n1 (ν.prod ν) (fun x => N T x - orbitSum (Prod.map (g 1) id) (Prod.map id (g 1)) Λ T x) ≤
+          ENNReal.ofReal (C * (1 + T.1 + T.2))) →
+      Tendsto (fun T : ℝ × ℝ => n1 (ν.prod ν) fun x => N T x / (T.1 * T.2) - Q x) l (𝓝 0))
+    {c : M → M → ℝ → M} {N : ℝ × ℝ → M × M → ℤ} (hsp : IsShortPaths ν K g c)
+    (hN : ∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) :
+    MeanLimit ν N Q := by
   have hμ := h.volume
   have hI := h.interior
-  obtain ⟨k, ρ, hk, hρ, -⟩ := exists_good_legs hI hμ hν
-  obtain ⟨z₁, z₂, hz⟩ := exists_pair_ne R3
-  obtain ⟨Λ, hΛ, hΛn, -⟩ := error_mean hk hρ hI hμ hν h hg 0 0 hz
   obtain ⟨C, hC⟩ := box_error_mean hk hρ hI hμ hν h hg hG hK hKb hz hΛn
-  have pr := flow_pres h hν hg
-  obtain ⟨Q, hQ, hQi, hlim⟩ := exists_mean_limit (φ := Prod.map (g 1) id)
-    (ψ := Prod.map id (g 1)) ((pr 1).prod (MeasurePreserving.id ν))
-    ((MeasurePreserving.id ν).prod (pr 1)) hΛ
-  refine ⟨Q, hQ, fun α hα => by rw [hQi]; exact mean_eq_helicity hk hρ h hν hg hα hz hΛ hΛn,
-    fun c N hsp hN => ?_⟩
   have gm : Measurable fun q : ℝ × M => g q.1 q.2 := (continuous_flow_manifold h hν hg).measurable
   have hξ : SmoothField 0 ξ := fun x₀ => (h.smooth x₀).of_le (by simp)
   have hbm : ∀ T : ℝ × ℝ, Measurable fun p => boxInt K ξ g T p := fun T =>
@@ -100,6 +98,26 @@ theorem short_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I 
   rw [lintegral_add_right' _ hB, lintegral_mul_const' _ _
     (ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 hTT).ne'), ← div_eq_mul_inv]
   rfl
+
+/-- **The mean linking number of orbits closed by short paths**: one limit `Q` for every choice of
+short paths, with `∫ Q` the helicity. -/
+theorem short_limit [SimplyConnectedSpace M] [IsFiniteMeasure ν] {ξ : Field I M}
+    {g : ℝ → M → M} (h : IsFieldOn I μ ξ) (hν : IsVolumeMeasure μ ν) (hg : IsFlow ξ g)
+    {G : Metric2 I M} (hG : IsMetric G) {K : Kernel I M} (hK : IsLinkingForm μ ν K)
+    (hKb : HasInverseSquareBound G K) :
+    ∃ Q : M × M → ℝ, Integrable Q (ν.prod ν) ∧
+      (∀ α, IsPotential μ ξ α → ∫ p, Q p ∂(ν.prod ν) = ∫ x, α x (ξ x) ∂ν) ∧
+      ∀ (c : M → M → ℝ → M) (N : ℝ × ℝ → M × M → ℤ), IsShortPaths ν K g c →
+        (∀ᶠ T in large, ∀ᵐ p ∂(ν.prod ν), OrbitLinking μ g c T p (N T p)) → MeanLimit ν N Q := by
+  obtain ⟨k, ρ, hk, hρ, -⟩ := exists_good_legs h.interior h.volume hν
+  obtain ⟨z₁, z₂, hz⟩ := exists_pair_ne R3
+  obtain ⟨Λ, hΛ, hΛn, -⟩ := error_mean hk hρ h.interior h.volume hν h hg 0 0 hz
+  have pr := flow_pres h hν hg
+  obtain ⟨Q, hQ, hQi, hlim⟩ := exists_mean_limit (φ := Prod.map (g 1) id)
+    (ψ := Prod.map id (g 1)) ((pr 1).prod (MeasurePreserving.id ν))
+    ((MeasurePreserving.id ν).prod (pr 1)) hΛ
+  exact ⟨Q, hQ, fun α hα => by rw [hQi]; exact mean_eq_helicity hk hρ h hν hg hα hz hΛ hΛn,
+    fun c N hsp hN => meanLimit_of_box h hν hg hG hK hKb hk hρ hz hΛn hQ hlim hsp hN⟩
 
 end
 
