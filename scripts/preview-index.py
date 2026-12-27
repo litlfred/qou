@@ -176,6 +176,14 @@ def manager_claim(old: dict, name: str, session: str, since: str, now: str) -> d
     }
 
 
+def newer_than_close(rec: dict, closed: dict) -> bool:
+    """True when the preview was built from a commit that is not the closed
+    PR's head, after that PR closed: new work on a reused branch."""
+    built, closed_at = rec.get("builtAt") or "", closed.get("closed_at") or ""
+    commit, head = rec.get("commit") or "", closed["head"]["sha"]
+    return bool(built and closed_at and commit and commit != head and built > closed_at)
+
+
 def dashboard_rows(repo: str, prs: list[dict], live: list[dict], with_checks: bool, old: dict) -> list[dict]:
     """One row per open PR. Without checks, a PR whose head has not moved keeps
     the badges of the board already published, so a --no-checks run (the
@@ -360,6 +368,14 @@ def main() -> int:
             # with no branch, after #14287 merged). The build record's commit
             # names the PR exactly.
             pr, closed = pr_of_commit(a.repo, rec["commit"], slug)
+        if pr is None and closed is not None and newer_than_close(rec, closed):
+            # The branch was reused after its PR closed: an agent kept working
+            # on it and published a fresh preview with no PR open yet. That
+            # preview is not the closed PR's, so it stays (claude/project-
+            # thread-recoqi was retired minutes after each publish because
+            # #20891 had merged hours before; the owner then saw "build
+            # details unavailable" from the service worker's cached page).
+            closed = None
         if pr is None and closed is not None:
             c = closed
             retired.append(slug)
