@@ -117,3 +117,5 @@ Branch claude/project-thread-c0sy35-pc7n (pushed; PR waits for the owner's card)
 
 ## 2026-12-27 13:54Z
 The small-N certificates (8₁₈ and 10₁₂₃ at N = 4, 5) are in litlfred/qou#20759, with the merge manager. The uniform-in-N claim stays open and free.
+
+2026-12-27: the N = 4, 5 certificates for 8_18 and 10_123 merged as #20759. The bean stays open for the uniform-in-N claim.
