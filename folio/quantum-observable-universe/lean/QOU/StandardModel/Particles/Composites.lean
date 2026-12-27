@@ -12,8 +12,8 @@ generation of the lepton it descends from in dictionary Table 4. No braid datum 
 carries it: the strange and down quarks have the same weight and differ only in that index
 (`strange_down_differ_only_in_generation`).
 
-A meson is the Hopf word `σ₀^{±2}` (`def:categorical-meson`) with a quark and an antiquark on its two
-strands; the word carries no flavour, so the pion and the kaon are the same word with different
+A meson is a quark strand and an antiquark strand in the colour singlet (`def:categorical-meson`; the
+state is `MesonPairState.state`), with the Hopf word `σ₀^{±2}` as its mass word; the word carries no flavour, so the pion and the kaon are the same word with different
 strand data. A nucleus of `Z` protons and `N` neutrons is `Z + N` Borromean blocks on `3(Z + N)`
 strands. The bond letters between blocks are not part of this construction: the γγ-selected bond
 word per nucleus is open (owner card 2026-11-25, "decide after table"), so the word here is the
