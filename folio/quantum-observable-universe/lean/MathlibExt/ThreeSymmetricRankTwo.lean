@@ -13,8 +13,8 @@ that for each pair `i ≠ j` one of the following holds.
 
 The torus, `𝔲(2)` and `𝔰𝔲(3)` have this property. Then the two pairs have the same connection and
 the same curvature (`curvature_unique`). If the isotropy actions are faithful, then a linear
-bijection `𝔤 → 𝔤'` that respects the actions of `𝔥` and `𝔥'` and the identity of `𝔪` is an isomorphism
-of Lie algebras (`map_lie_of_torus`).
+bijection `𝔤 → 𝔤'` that respects the actions of `𝔥` and `𝔥'` and the identity of `𝔪` is an
+isomorphism of Lie algebras (`map_lie_of_torus`).
 
 This is the step of Lemma 5.1 for isotropy of rank 2. It uses no classification of compact Lie
 algebras: `𝔤` is recovered from the action of `𝔥` on `𝔪`.
