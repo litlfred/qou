@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T06:55:19Z
-updated_at: 2026-12-27T06:55:19Z
+updated_at: 2026-12-27T07:11:42Z
 parent: qou-5vkl
 ---
 
@@ -27,3 +27,5 @@ Plan:
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+Issue #20487. Proved in Lean on ref a1e600a917 (patch in project files, round5/left-invariant): `MathlibExt/KoszulTransfer`, `QOU/Core/Sl2FrameCalculus`, `QOU/Transcendental/FluidDynamics/RightFields/*`. Waits for the second reader.

@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T06:52:00Z
-updated_at: 2026-12-27T06:55:19Z
+updated_at: 2026-12-27T07:11:42Z
 parent: qou-5vkl
 ---
 
@@ -22,3 +22,5 @@ Issue #20486. Also covers the finite-potential fact on `cascade-termination-ligh
 - The owner's yes on a card before the PR.
 
 Claimed by thread "Prove cited information and knot results in Lean", 2026-12-27.
+
+Proved in Lean on ref cf274fbf2d (patch in project files, round5/bar-involution). Waits for the second reader.
