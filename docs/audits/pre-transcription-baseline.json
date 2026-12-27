@@ -3040,6 +3040,9 @@
   "QOU/MathlibExt/RiemannHurwitz/BringThetaOrbits.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean": {
+   "stage": 4
+  },
   "QOU/MathlibExt/RiemannHurwitz/BringTritangentPlanes.lean": {
    "stage": 4
   },

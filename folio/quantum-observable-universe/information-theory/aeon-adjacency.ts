@@ -8,7 +8,7 @@ export default definition({
     "aeon", "jet-horizon", "adjacency",
     "cyclic-cosmology", "big-bang",
   ],
-  lean: { ref: "qou:QOU.aeonAdjacent",
+  lean: { ref: "qou:QOU.AeonInheritance.Adjacent",
     validation: "not_checked",
   },
   uses: [
