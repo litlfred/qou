@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-27T18:42:37Z
+updated_at: 2026-12-27T18:46:08Z
 parent: qou-5vkl
 ---
 
@@ -509,3 +509,11 @@ Slice 3 takes the top-level computations/*.witness.json reds (72 on the 17:30Z c
 
 
 2026-12-27 (thread Drain stability epic, third sibling): probes/ group re-run, measured only, nothing committed. 21 honest reds, 1 refusal by design, 6 whose numbers move (owner call), 3 at low compute precision. Table: /mnt/project-files/ad4t-probes-2026-12-27/probes-group.md
+
+## 2026-12-27 18:50Z, thread "Drain stability beans, slice 1 of 5"
+
+Batch 1 on PR #20831 (commit abb119813e). New helper `computations/probes/preregistered_outcome.py` records the outcome of a preregistered prediction in `data.preregistered_outcome` (category 3) and asserts only that each id is named in PREREGISTRATION.md. Applied to 4 shell/Coulomb probes that reproduce their committed run exactly (frdm_refit, gap_attribution, half_c_gap, oes_level_spacing): data and outcomes identical, now green. Audit NEW 140 -> 137.
+
+Held for the owner: 17 other preregistered probes (14 shell_coulomb_attribution, coulomb_nodeless_shape, light_band_oes x4, shell_sign_test x3) read live inputs (production Coulomb site sum 2026-12-07; mass table regenerated 12-11..12-18). Re-run today their numbers move, and light-band-oes-smooth-curvature flips P29, P30, P32 to holding. Options: pin each probe's inputs to the SHA of its preregistered run (as the later SCA probes do) and re-run, or re-score on today's inputs. Agent recommendation: pin.
+
+qbeta group (29 reds): triaged, not mechanical. Most are c_3 (CODATA 2022 re-derivation) or convention-D findings that belong to qou-00ot / qou-1g6q / the Phi_8 owner (commit 624f5061f2). Example: qbeta-hopf-cubic-shadow-bridge's near-coincidence |C_Hopf(y0) - c_3| < 0.1 no longer holds on the live c_3. a-K / LP-dual group is claimed by another thread.

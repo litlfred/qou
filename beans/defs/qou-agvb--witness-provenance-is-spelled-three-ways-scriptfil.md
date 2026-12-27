@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-27T17:42:50Z
+updated_at: 2026-12-27T18:46:08Z
 parent: qou-5vkl
 targets:
     - 'sim:multi-level-jet-sum'
@@ -228,3 +228,7 @@ Coordinator asked slice 4 to take a share. Slice 4 takes the TRACING of the 392 
 2026-12-27 18:0xZ (slice 4): the 27 were read by hand; all 392 now have a named producer (ledger updated, verdict read-by-hand). 15 use computed names, 3 generic names in pairing_strand_scale, 4 chi caches from per_irrep_pole_atom.py, 1 audit. 3 already record a producer under spellings no count checks: nested witness.scriptPath, nested provenance.producer (a Lean file, old content/ path), and a C program named in the description. Ledger: /mnt/project-files/agvb-trace-2026-12-27/.
 
 2026-12-27 18:2xZ (slice 4, PR #20785 0cfa3d1e26): unresolved producer names: 36 on main (15 resolve loosely). 21 given scriptFile (renamed/moved scripts, crates/ move, computed names); 2 stale top-level audit copies to fsh-guts retired-witnesses/2026-12-27-superseded-top-level-audit-copies; left with reasons: 4 h2plus (producers in bin), canonical-mass-table-242ppb (hand-authored, adjudicated), meson-spectral-analysis (orphan, still cited), alpha-cluster-recursion (_deprecated) and 2 .sage producers (the audit cannot resolve them). Provenance audit NOT_A_PRODUCER 0, SCRIPT_MISSING 5 unchanged. Table: /mnt/project-files/agvb-trace-2026-12-27/unresolved36.md.
+
+## 2026-12-27 18:50Z, thread "Drain stability beans, slice 1 of 5"
+
+From slice 4's ledger (/mnt/project-files/agvb-trace-2026-12-27/trace.tsv): scriptFile added to 354 witnesses on PR #20831 (commit 84a8adc2d2). 11 ledger rows not applied because the provenance audit rejects them: 5 NOT_A_PRODUCER (hh1-h5-dim, bring-quotient-ramification, racah_sg_check, qcollatz_cycle_census, qcollatz_divergence_probe) and 6 scripts outside computations/ that a bare basename does not resolve (keystone-step1-gate, composite-beta-error-split B_3d_cas and B_pred, qbeta-chain4 demazure and wenzl-qpoch, qbeta-daha-macdonald). Audit after: NOT_A_PRODUCER 0, SCRIPT_MISSING 5 (= main). Remaining: those 11, slice 4's 27 hand-read rows, and three witnesses that record a producer under another spelling (nested scriptPath, a Lean provenance.producer, a C program); the audits should learn those spellings rather than get a Python scriptFile. Unresolved producer names went to slice 4, PR #20785.
