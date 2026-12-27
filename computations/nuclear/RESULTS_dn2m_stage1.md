@@ -838,3 +838,27 @@ The method weights each level's gap by f = ½ erfc((|ξ| − mw·d̃)/γ), with 
 - For information, the median |smooth − sharp| is 0.038 Δ̄ at mw 40 and 0.050 Δ̄ at mw 98.
 
 **Outcome X.** The cutoff smoothing does not derive the window away. The leftover drift is smooth and roughly logarithmic, which points at a residual density mismatch between the discrete spectrum and the quantile reference far from λ, not at the edge. The window stays a named constant (±10) in production, and nothing is adopted.
+
+## Stage 25: order-6 quantile reference against the log drift (outcome N)
+
+Preregistered in `PREREGISTRATION_dn2m_stage25_ln_far_reference.md`, with amendments A1 and A2, which narrowed the void check to the solved quantile range before any δP was computed. This is the coordinator's follow-up to stage 24; the window is not tuned. The reference levels solve N₆(e_j) = j + ½ with Strutinsky's order-6 curvature-corrected count, at the same width γ = 1. Everything else is as in stage 24: the smooth cutoff, LN at its fixed point, and c1bP on the Thomas set with M ≥ 48. Builder: `DN2M_LN_REF=quantile6`, with tables /tmp/s25-mw{40,64,98}. Scripts: `dn2m_stage25_far_reference_tests.py` and `dn2m_stage25_localisation_info.py`.
+
+| step | stage 24 (order 0): median \|step\| / signed / L | stage 25 (order 6): median \|step\| / signed / L |
+|---|---|---|
+| 40→64 | 0.0198 / −0.0141 / 0.0421 | 0.0144 / +0.0040 / 0.0306 |
+| 64→98 | 0.0167 / −0.0129 / 0.0391 | 0.0119 / +0.0017 / 0.0278 |
+
+(L(a, b) = median |δP(b) − δP(a)| / ln(b/a), in units of Δ̄.)
+
+- **L1 fails.** L(64, 98) is 0.712 of its stage-24 value, against a bar of 1/3. Since L1 needs both pairs, its failure at (64, 98) fixes the outcome.
+- **Deviation:** the mw 128 table (38 of 174 rows after about 2 h) and the 24/32/48/80 tables were not completed, because none of them can change the outcome. So L(98, 128), T2 and the repeated T1 are not evaluated.
+- **Information, localisation** (`dn2m_stage25_localisation_info.py`, every sixth deformation point; medians over the deformation points and M groups of the mean (q_j − e_j)/d̃):
+
+| reference | near below | near above | far below | far above |
+|---|---|---|---|---|
+| order 0 | −2.03 | −1.68 | −2.97 | −1.29 |
+| order 6 | −0.05 | +0.07 | +0.03 | −0.00 |
+
+- **Information:** the median |δP(order 6) − δP(order 0)| is 0.118, 0.137 and 0.152 Δ̄ at mw 40, 64 and 98.
+
+**Outcome N.** The order-0 reference sits about two level spacings low, near λ and far from it alike. The order-6 count removes that offset everywhere (to below 0.07 spacing), and the signed median step collapses from about −0.013 Δ̄ to about +0.003 Δ̄. The per-entry step, however, falls only to 0.71 of its old size. So the far-level mean-density bias is not the cause of the drift that the test measures. What remains is entry-by-entry movement with no common sign, which is consistent with the shell fluctuation of the discrete levels about any smooth reference, and no smooth reference can remove it. Premise W (the ±10 window) stays a named constant, and premise G with it. Nothing is adopted, and production is unchanged.
