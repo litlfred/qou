@@ -108,12 +108,12 @@ $q$-deformation of $\dim_q$ of the adjoint, a *dimension* rather
 than a mass splitting, and not a quantity that can appear on either side
 of the relation.
 
-**Ordered 3-strand gluon clasp for neutral flavours.**
+**Ordered three-strand clasp for neutral flavours.**
 Two-strand torus closures $T(2, n)$ have vanishing hyperbolic volume and
 cannot distinguish an ordered constituent pair $(n_1, n_2)$ from its
 swap $(n_2, n_1)$ under symmetric content maps.  Mapping the ordered
 antiquark--quark generation pair $(n_1, n_2) \in \{2, 4, 6\}^2$ to the
-parameter-free 3-strand gluon-clasp braid
+parameter-free three-strand clasp braid
 $\beta_{\mathrm{clasp}}(n_1, n_2) = \sigma_1^{n_1}\sigma_2^{-n_2}\sigma_1\sigma_2^{-1} \in B_3$
 gives $\mathrm{SL}_2(\mathbb{Z})$ monodromy determinant $1$ and trace
 $2 n_1 n_2 + n_1 + n_2 + 3 \in \{15, 25, 35, 43, 61, 87\} > 2$
