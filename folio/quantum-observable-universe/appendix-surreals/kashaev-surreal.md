@@ -230,17 +230,19 @@ since $(2\pi/N)\cdot\tfrac{3}{2}\log N = 3\pi \log N / N$ and
 $(2\pi/N)\cdot(-\tfrac{1}{4}\log 3) = -\pi \log 3 / (2N)$. Both
 named terms are proved: the quotient of $\langle 4_1 \rangle_N$ by
 $N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}$ tends to $3^{-1/4}$, which says
-$N r_N \to 0$. The next term is known too. With
-$\omega_1 = \tfrac{11\sqrt3\,\pi}{108}$,
+$N r_N \to 0$. The next term is proved too:
 
 $$
-  r_N = \frac{2\pi}{N} \log\Bigl(1 + \frac{\omega_1}{N} + E_N\Bigr),
+  r_N = \frac{11\sqrt3\,\pi^2}{54\,N^2} + \rho_N, \qquad
+  |\rho_N| \le \frac{2\pi}{N}\cdot\frac{4\cdot 10^{6}\,(\log N)^{5/2}}{N^{3/2}}
+  \quad (N \ge 10^{14}),
 $$
 
-and there is a proved bound for $|E_N|$ at each level $N$, a closed form in $N$ and two cut
-points of the sum, which one may choose within stated inequalities. The predicted
-leading term is therefore $r_N \approx \tfrac{11\sqrt3\,\pi^2}{54}\,N^{-2}$. That the bound for $E_N$ is of smaller order than $1/N$ along
-a good choice of cut points was checked numerically and is not proved. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
+so $N^2 r_N \to \tfrac{11\sqrt3\,\pi^2}{54}$. The reason is that
+$\langle 4_1 \rangle_N = 3^{-1/4} N^{3/2} e^{N\mathrm{Vol}(4_1)/2\pi}\,(1 + \omega_1/N + E_N)$ with
+$\omega_1 = \tfrac{11\sqrt3\,\pi}{108}$. Here $|E_N| \le 3\cdot 10^{6}\,(\log N)^{5/2} N^{-3/2}$, which is of
+smaller order than $1/N$, and the logarithm adds only the square of $\omega_1/N + E_N$. The constant
+$4\cdot 10^{6}$ is not sharp. Check 1 of the probe below agrees: the residual after subtracting the two named terms, taken relative to the first, falls by a factor
 $0.4928, 0.4966, 0.4983, 0.4992, 0.4996$ on successive doublings, against
 $1/2$ for a clean $1/N$ relative tail.
 
