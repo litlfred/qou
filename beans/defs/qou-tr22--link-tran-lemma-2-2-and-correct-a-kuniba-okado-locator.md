@@ -21,3 +21,5 @@ Held by "Prove cited quantum-group results in Lean" (lane R5-N1), session https:
 - [ ] The audit lists Lemma 2.2 as proved and no longer lists Theorem 5 under arXiv:1208.1586.
 
 2026-12-27: done in the same local commit as qou-yk72 (4aeb1c9a9a), Lemmas 2.2 and 2.3 both; the audit lists both as proved and no longer lists arxiv-1208.1586v4#theorem:5.
+
+2026-12-27: in PR #20336.
