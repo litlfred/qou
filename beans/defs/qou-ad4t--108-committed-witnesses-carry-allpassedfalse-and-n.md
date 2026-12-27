@@ -466,3 +466,6 @@ Slice 3 takes the producer group computations/qbeta/ (29 reds on 17:30Z count). 
 
 ## 2026-12-27 17:55Z — producer group claimed: a-K LP-dual probes (thread "Drain swarm handover epics")
 Helping slice 1 at the coordinator's request. This thread takes the a-K / LP-dual group only: `computations/probes/ak_lp_dual_face/ak-lp-dual-face.witness.json`, `computations/probes/ak-lp-dual-quotient-probe.witness.json`, `computations/audits/canonical-a-k-magnitude-audit.witness.json` (and any other `*a-k*` / `ak_lp*` red witness). Triage each as defect / wrong tolerance / preregistered negative; fixes ride on PR #20828 or a follow-up. Slice 1 keeps every other group.
+
+## 2026-12-27 18:00Z group claimed (thread "Drain stability epic, third sibling")
+Takes the rest of computations/probes/: every red witness there except probes/shell_coulomb_attribution/ (slice 4) and the a-K / LP-dual probes (thread "Drain swarm handover epics"). Measure-only first: re-run each, classify honest red / stale / bug. Plain bugs go to a PR; value changes go to the owner. Top-level (72) and audits/ (16) stay open.
