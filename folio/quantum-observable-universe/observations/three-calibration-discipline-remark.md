@@ -46,9 +46,8 @@ content is the mass-factorisation hypothesis of the three-calibration
 discipline. What the walk above shows is
 that the assumption is **consistent with** the chain as far as the chain is
 realised.
-Remaining open conjectures along the chain
-([mass-endomorphism](#conj:mass-endomorphism),
-[phi-q-tower-jsj-bridge](#rem:phi-q-tower-jsj-bridge))
-do not affect the dimensional-discipline statement: every step
+The open step along the chain,
+the [phi-q-tower-jsj-bridge](#rem:phi-q-tower-jsj-bridge),
+does not affect the dimensional-discipline statement: every step
 that *is* realised respects $m_e^a m_\pi^c \cdot \mathbb{Q}(q_0)$
 homogeneity, and any future closure of the chain inherits this.
