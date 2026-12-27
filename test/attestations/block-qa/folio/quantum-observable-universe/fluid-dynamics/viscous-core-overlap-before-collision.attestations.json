@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/viscous-core-overlap-before-collision"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7d73429fdb43",
+          "ts": "355a0050da24",
+          "lean": "534b74a1ef58",
+          "lean_statement": "6ae54d0f7a29"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `pair_viscous_core_race` (`tOverlap_pos`, `tOverlap_lt_collision`, `core_meets_sep_at_tOverlap`, `sep_pos_at_tOverlap`, `viscous_race_won`)."
+      }
+    ]
+  }
+}

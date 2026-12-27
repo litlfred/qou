@@ -1,0 +1,11 @@
+*Let $K$ be a commutative ring in which $2$ is a unit.*
+
+*(a) For a set $V$ and a function $t : V^3 \to K$, where $t(u,v,w)$ stands for the $w$-component of the advection of $v$ by $u$, put $\tilde t(u,v,w) = \tfrac12\bigl(t(u,v,w) - t(u,w,v)\bigr)$ and $t^{s}(u,v,w) = \tfrac12\bigl(t(u,v,w) + t(u,w,v)\bigr)$. Then $t = \tilde t + t^{s}$, $\tilde t(u,v,v) = 0$ and $t^{s}(u,v,v) = t(u,v,v)$. If $t(u,v,w) = -t(u,w,v)$ for all $u, v, w$, then $\tilde t = t$.*
+
+*(b) For modes with weights $w_n \in K^\times$ and couplings $C_{npr} \in K$ (output $n$, advecting $p$, advected $r$) put $\tilde C_{npr} = \tfrac12\bigl(C_{npr} - w_rw_n^{-1}C_{rpn}\bigr)$. Then $w_n\tilde C_{npr} + w_r\tilde C_{rpn} = 0$, and for every finite set $S$ and all amplitudes $a_n$,*
+$$
+  \sum_{n\in S} w_n a_n \sum_{p,r \in S}\tilde C_{npr}\,a_pa_r = 0 .
+$$
+*If $C$ already satisfies $w_nC_{npr} + w_rC_{rpn} = 0$, then $\tilde C = C$. If $C$ vanishes off a set of triples that is symmetric under exchange of output and advected mode, so does $\tilde C$.*
+
+This is the skew form used by Temam \cite{temam1977} for Galerkin schemes whose discrete velocity is not exactly divergence free. On $\mathcal{O}_q(\mathrm{SU}(2))$ the transport fields are twisted and one-sided transport changes the energy ([the twisted budget](#prop:twisted-transport-energy-budget)); the skew form removes that change for every $q$, and leaves the advection as it is when the transport by each fixed field already conserves energy, that is, when the couplings are skew in the output and advected modes. Conservation of the total energy alone, as in the cyclic identity of [the derivation result](#prop:derivation-transport-triad-conservation), is not enough for this. The remainder $t^s$ carries the whole energy change of $t$ and is kept as a separate term. So the advection of the [$q$-Navier–Stokes equation](#def:q-navier-stokes) is not modified: it is written as a conserving part plus a remainder, and the cascade question of [Part A of the regularity-breakdown conjecture](#conj:regularity-breakdown) is studied on the conserving part. On weight blocks the two parts are explicit multiples of the original coupling ([the selection rule](#prop:triad-weight-selection-twisted-skew)).

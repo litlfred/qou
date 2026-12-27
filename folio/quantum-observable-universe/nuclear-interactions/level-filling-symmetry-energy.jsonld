@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-level-filling-symmetry-energy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:level-filling-symmetry-energy",
+  "kind": "proposition",
+  "title": "Symmetry energy and odd–even term of filled levels",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-level-filling-symmetry-energy"
+  ],
+  "tags": [
+    "symmetry-energy",
+    "odd-even",
+    "pauli"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LevelFilling.sym_eq_sum",
+  "text": "level-filling-symmetry-energy.md",
+  "provenance": "authored"
+}

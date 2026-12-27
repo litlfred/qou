@@ -134,32 +134,6 @@ theorem centred_cube_at_two_ne_zero (A : Type*) [Ring A] [Algebra ℚ A]
     H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
   rw [centred_cube_at_two A H hh hz]; norm_num
 
-open QOU.SchurWeyl in
-/-- **Every Markov trace gives such a trace.** For a Markov trace family `T` on
-the Hecke tower with parameter `z`, the generator `σ₀ ∈ H₁(q)` and `T.tr 1`
-satisfy the hypotheses of `HeckeGenTrace` with `h = q − q⁻¹`. -/
-noncomputable def ofMarkovTrace {K : Type*} [Field K] {q z : K} (hq : q ≠ 0)
-    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) :
-    HeckeGenTrace K (Hecke K q q⁻¹ 1) where
-  s := Hecke.σ K q q⁻¹ 1 (Fin.last 0)
-  h := q - q⁻¹
-  z := z
-  tr := T.tr 1
-  quad := by
-    rw [Hecke.σ_quadratic, mul_inv_cancel₀ hq, one_smul]
-  tr_one := T.tr_one 1
-  tr_s := T.param_eq
-
-open QOU.SchurWeyl in
-/-- **The Jones–Markov trace at `q = 2`, convention D, has a nonzero third
-centred moment.** -/
-theorem markovTrace_centred_cube_ne_zero
-    (T : HeckeCoset.MarkovTraceFamily ℚ 2 2⁻¹ (2 ^ 3 / (2 ^ 2 + 1))) :
-    (ofMarkovTrace (by norm_num) T).tr
-      ((ofMarkovTrace (by norm_num) T).centred * (ofMarkovTrace (by norm_num) T).centred
-        * (ofMarkovTrace (by norm_num) T).centred) ≠ 0 :=
-  centred_cube_at_two_ne_zero _ _ rfl rfl
-
 /-- **Closed form of the centred third moment under convention D, over any commutative
 ring.** With `z·(q² + 1) = q³` and `q·qi = 1`,
 `q (q² + 1)³ · tr(σ̃³) = −(q⁴ + 1)(q⁴ + q² + 1)`. No division is used. -/
@@ -185,41 +159,6 @@ theorem centred_cube_ne_zero_conventionD_ring {K A : Type*} [CommRing K] [Linear
   rw [h0, mul_zero] at key
   have hpos : (0 : K) < (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) := by positivity
   linarith
-
-/-- **Closed form at general `q`, convention D.** With `h = q − q⁻¹` and
-`z = q³/(q² + 1)`, the centred third moment factorises as
-`−(q⁴ + 1)(q⁴ + q² + 1) / (q (q² + 1)³)`. -/
-theorem centred_cube_conventionD {K A : Type*} [Field K] [Ring A] [Algebra K A]
-    (H : HeckeGenTrace K A) {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
-    (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
-    H.tr (H.centred * H.centred * H.centred)
-      = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) / (q * (q ^ 2 + 1) ^ 3) := by
-  have hz' : H.z * (q ^ 2 + 1) = q ^ 3 := by rw [hz, div_mul_cancel₀ _ hq2]
-  have key := centred_cube_conventionD_ring H (mul_inv_cancel₀ hq) hh hz'
-  rw [eq_div_iff (mul_ne_zero hq (pow_ne_zero 3 hq2))]
-  linear_combination key
-
-/-- For every `q > 0` in an ordered field, the centred third moment under
-convention D is non-zero. -/
-theorem centred_cube_conventionD_ne_zero {K A : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A) {q : K}
-    (hq : 0 < q) (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
-    H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
-  have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
-  exact centred_cube_ne_zero_conventionD_ring H (mul_inv_cancel₀ hq.ne') hh
-    (by rw [hz, div_mul_cancel₀ _ hq2.ne'])
-
-open QOU.SchurWeyl in
-/-- **The Jones–Markov trace has a nonzero third centred moment at every
-`q > 0`** (convention D, any ordered field). Generalises
-`markovTrace_centred_cube_ne_zero`, which is the case `q = 2` over `ℚ`. -/
-theorem markovTrace_centred_cube_ne_zero_of_pos {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
-    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) :
-    (ofMarkovTrace hq.ne' T).tr
-      ((ofMarkovTrace hq.ne' T).centred * (ofMarkovTrace hq.ne' T).centred
-        * (ofMarkovTrace hq.ne' T).centred) ≠ 0 :=
-  centred_cube_conventionD_ne_zero _ hq rfl rfl
 
 /-- **Variance under convention D, over any commutative ring.** With the Markov
 parameter given by `z·(q² + 1) = q³` and the inverse parameter `qi` by `q·qi = 1`,
@@ -326,5 +265,85 @@ theorem hecke_satisfies_blitvic_hypothesis {K : Type u} [CommRing K] [LinearOrde
         BlitvicMoments (ofMarkovTraceUnit hqi T) q) := by
   refine ⟨fun A _ _ H hh hzH => blitvicMoments_of H hq hqi hh (hzH ▸ hz), fun T =>
     ⟨rfl, rfl, T.tr_one 1, blitvicMoments_of _ hq hqi rfl hz⟩⟩
+
+open QOU.SchurWeyl in
+/-- **The Jones–Markov trace has a nonzero third centred moment, over any ordered commutative
+ring** (convention D, `z (q² + 1) = q³`, `q·qi = 1`). No positivity of `q` is needed: the
+numerator `(q⁴ + 1)(q⁴ + q² + 1)` is positive on its own. -/
+theorem markovTrace_centred_cube_ne_zero_unit {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q qi z : K} (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3)
+    (T : HeckeCoset.MarkovTraceFamily K q qi z) :
+    (ofMarkovTraceUnit hqi T).tr
+      ((ofMarkovTraceUnit hqi T).centred * (ofMarkovTraceUnit hqi T).centred
+        * (ofMarkovTraceUnit hqi T).centred) ≠ 0 :=
+  centred_cube_ne_zero_conventionD_ring _ hqi rfl hz
+
+/-! ## Field corollaries
+
+Each declaration in this section is the field form of a ring lemma above, proved from it:
+`ofMarkovTrace` from `ofMarkovTraceUnit`, `centred_cube_conventionD` from
+`centred_cube_conventionD_ring`, `centred_cube_conventionD_ne_zero` from
+`centred_cube_ne_zero_conventionD_ring`, and `markovTrace_centred_cube_ne_zero_of_pos` from
+`markovTrace_centred_cube_ne_zero_unit`. -/
+
+section FieldCorollaries
+
+variable {K : Type*} [Field K]
+
+open QOU.SchurWeyl in
+/-- **Every Markov trace gives such a trace.** For a Markov trace family `T` on
+the Hecke tower with parameter `z`, the generator `σ₀ ∈ H₁(q)` and `T.tr 1`
+satisfy the hypotheses of `HeckeGenTrace` with `h = q − q⁻¹`. -/
+noncomputable def ofMarkovTrace {q z : K} (hq : q ≠ 0)
+    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) :
+    HeckeGenTrace K (Hecke K q q⁻¹ 1) :=
+  ofMarkovTraceUnit (mul_inv_cancel₀ hq) T
+
+/-- **Closed form at general `q`, convention D.** With `h = q − q⁻¹` and
+`z = q³/(q² + 1)`, the centred third moment factorises as
+`−(q⁴ + 1)(q⁴ + q² + 1) / (q (q² + 1)³)`. -/
+theorem centred_cube_conventionD {A : Type*} [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
+    H.tr (H.centred * H.centred * H.centred)
+      = -((q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1)) / (q * (q ^ 2 + 1) ^ 3) := by
+  have hz' : H.z * (q ^ 2 + 1) = q ^ 3 := by rw [hz, div_mul_cancel₀ _ hq2]
+  have key := centred_cube_conventionD_ring H (mul_inv_cancel₀ hq) hh hz'
+  rw [eq_div_iff (mul_ne_zero hq (pow_ne_zero 3 hq2))]
+  linear_combination key
+
+/-- For every `q > 0` in an ordered field, the centred third moment under
+convention D is non-zero. -/
+theorem centred_cube_conventionD_ne_zero {A : Type*} [LinearOrder K]
+    [IsStrictOrderedRing K] [Ring A] [Algebra K A] (H : HeckeGenTrace K A) {q : K}
+    (hq : 0 < q) (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
+    H.tr (H.centred * H.centred * H.centred) ≠ 0 := by
+  have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
+  exact centred_cube_ne_zero_conventionD_ring H (mul_inv_cancel₀ hq.ne') hh
+    (by rw [hz, div_mul_cancel₀ _ hq2.ne'])
+
+open QOU.SchurWeyl in
+/-- **The Jones–Markov trace has a nonzero third centred moment at every
+`q > 0`** (convention D, any ordered field). Generalises
+`markovTrace_centred_cube_ne_zero`, which is the case `q = 2` over `ℚ`. -/
+theorem markovTrace_centred_cube_ne_zero_of_pos [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) :
+    (ofMarkovTrace hq.ne' T).tr
+      ((ofMarkovTrace hq.ne' T).centred * (ofMarkovTrace hq.ne' T).centred
+        * (ofMarkovTrace hq.ne' T).centred) ≠ 0 :=
+  markovTrace_centred_cube_ne_zero_unit (mul_inv_cancel₀ hq.ne')
+    (div_mul_cancel₀ _ (by positivity : (q ^ 2 + 1 : K) ≠ 0)) T
+end FieldCorollaries
+
+open QOU.SchurWeyl in
+/-- **The Jones–Markov trace at `q = 2`, convention D, has a nonzero third
+centred moment.** -/
+theorem markovTrace_centred_cube_ne_zero
+    (T : HeckeCoset.MarkovTraceFamily ℚ 2 2⁻¹ (2 ^ 3 / (2 ^ 2 + 1))) :
+    (ofMarkovTrace (by norm_num) T).tr
+      ((ofMarkovTrace (by norm_num) T).centred * (ofMarkovTrace (by norm_num) T).centred
+        * (ofMarkovTrace (by norm_num) T).centred) ≠ 0 :=
+  centred_cube_at_two_ne_zero _ _ rfl rfl
 
 end QOU.Observations

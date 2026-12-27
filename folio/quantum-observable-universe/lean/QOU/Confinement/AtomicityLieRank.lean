@@ -140,6 +140,12 @@ noncomputable def sl2Basis : Module.Basis (Fin 3) R (sl (Fin 2) R) :=
     · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, by simp⟩)
     · exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨2, by simp⟩)
 
+/-- `𝔰𝔩₂(R)` is free over any commutative ring: `(h, e, f)` is a basis. -/
+instance sl2_moduleFree : Module.Free R (sl (Fin 2) R) := Module.Free.of_basis (sl2Basis R)
+
+/-- `𝔰𝔩₂(R)` is finite over any commutative ring: `(h, e, f)` is a basis. -/
+instance sl2_moduleFinite : Module.Finite R (sl (Fin 2) R) := Module.Finite.of_basis (sl2Basis R)
+
 /-! ### `ad h` as an endomorphism — the eigenvector equations (`toMatrix` columns) -/
 
 /-- `ad h (h) = 0`. -/
@@ -178,14 +184,14 @@ theorem sl2_toMatrix_ad_h :
   fin_cases j <;> fin_cases i <;>
     simp [LinearMap.toMatrix_apply, hb0, hb1, hb2, LieAlgebra.ad_apply, rhe, rhf]
 
-/-- **T3-lie CLOSED — `rank 𝔰𝔩₂ ≤ 1`** (over a field with `2 ≠ 0`, e.g. the
+/-- **T3-lie CLOSED — `rank 𝔰𝔩₂ ≤ 1`** (over an integral domain with `2 ≠ 0`, e.g. the
     characteristic-zero substrate). Chain: the frame
     (`rank ≤ natTrailingDegree (charpoly (ad h))`), basis-independence of `charpoly`
     (`charpoly_toMatrix`), the diagonal `toMatrix` (`sl2_toMatrix_ad_h`), and
     `charpoly (diagonal ![0,2,−2]) = ∏(X − C dᵢ) = X³ − 4X` whose trailing
     coefficient (degree 1) is `−4 ≠ 0`. This is the atomicity **upper bound** on the
     Lie side — the piece the elementary group route could not reach. -/
-theorem sl2_rank_le_one {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) :
+theorem sl2_rank_le_one {K : Type*} [CommRing K] [IsDomain K] (h2 : (2 : K) ≠ 0) :
     LieAlgebra.rank K (sl (Fin 2) K) ≤ 1 := by
   haveI : Module.Finite K (sl (Fin 2) K) := Module.Finite.of_basis (sl2Basis K)
   haveI : Module.Free K (sl (Fin 2) K) := Module.Free.of_basis (sl2Basis K)
@@ -212,7 +218,7 @@ theorem sl2_rank_le_one {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) :
 /-- The characteristic polynomial of `ad h` on `𝔰𝔩₂` is `X³ − 4X`
 (eigenvalues `0, 2, −2` on the basis `(h, e, f)`). Factored out of `sl2_rank_le_one`
 so the trailing-degree and Cartan-dimension results share it. -/
-theorem sl2_charpoly_ad_h {K : Type*} [Field K] :
+theorem sl2_charpoly_ad_h {K : Type*} [CommRing K] [Nontrivial K] :
     (ad K (sl (Fin 2) K) (sl2H K)).charpoly
       = Polynomial.X ^ 3 - Polynomial.C 4 * Polynomial.X := by
   haveI : Module.Finite K (sl (Fin 2) K) := Module.Finite.of_basis (sl2Basis K)
@@ -226,7 +232,7 @@ theorem sl2_charpoly_ad_h {K : Type*} [Field K] :
 /-- The trailing degree of `charpoly (ad h)` is exactly `1`: the constant coefficient
 of `X³ − 4X` vanishes (0 is a root — `h` centralizes itself) while the degree-1
 coefficient `−4 ≠ 0`. Needs `2 ≠ 0` so that `4 ≠ 0`. -/
-theorem sl2_ntd_ad_h {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) :
+theorem sl2_ntd_ad_h {K : Type*} [CommRing K] [IsDomain K] (h2 : (2 : K) ≠ 0) :
     (ad K (sl (Fin 2) K) (sl2H K)).charpoly.natTrailingDegree = 1 := by
   have h4 : (4 : K) ≠ 0 := by
     have h42 : (4 : K) = 2 * 2 := by norm_num

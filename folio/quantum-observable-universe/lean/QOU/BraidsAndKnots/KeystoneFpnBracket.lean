@@ -21,7 +21,8 @@ the substrate: the lower bound is the LP-dual `a_K/R` ratio `≈ 0.39479017` (wi
 `computations/a-K-via-lp-dual.witness.json`); the upper bound `≈ 0.66067` and the bracket framing are
 the #2503/#2528 consumer of `W_(2,1)`. Those derivations live in the q₀ **compute layer**; they are
 **cited here, not re-derived in Lean**. The Lean content is the **gate predicate** (`f_pn` lands the
-bracket), the **strict containment** of the experimental value, and the bracket's non-degeneracy —
+bracket) and the bracket's non-degeneracy; containment of the experimental value is a comparison
+made in this header only —
 the falsifiable check the geometric `W_λ` index (#2524) must pass for the deuteron. No fit.
 -/
 
@@ -35,9 +36,6 @@ noncomputable def fpnLower : ℝ := 0.39479017
 (#2503 / #2528 consumer). Cited (q₀-derived), not Lean-derived. -/
 noncomputable def fpnUpper : ℝ := 0.66067
 
-/-- The **AME-exact** deuteron interface fraction `f_pn ≈ 0.58776`. -/
-noncomputable def fpnAME : ℝ := 0.58776
-
 /-- **The deuteron `f_pn` bracket gate.** A candidate index passes iff its predicted deuteron
 interface fraction lands strictly inside the `W_(2,1)`-derived bracket. -/
 def PassesFpnBracket (fpn : ℝ) : Prop := fpnLower < fpn ∧ fpn < fpnUpper
@@ -50,14 +48,6 @@ theorem fpnBracket_nondegenerate : fpnLower < fpnUpper := by
 /-- **The bracket has positive width** — the size of the falsifiable margin. -/
 theorem fpnBracket_width_pos : 0 < fpnUpper - fpnLower := by
   unfold fpnLower fpnUpper; norm_num
-
-/-- **The experimental value is strictly bracketed.** The AME-exact `f_pn ≈ 0.58776` passes the gate
-— the `W_(2,1)`-derived bracket strictly contains the measured deuteron interface fraction, so an
-index that lands the bracket is deuteron-consistent. This is the target-(3) content: the bracket is
-*about* the right number. -/
-theorem ame_strictly_bracketed : PassesFpnBracket fpnAME := by
-  unfold PassesFpnBracket fpnLower fpnUpper fpnAME
-  constructor <;> norm_num
 
 /-- **Membership is decidable margin both sides.** For a candidate `f_pn`, passing is equivalent to
 beating both bounds — restating the gate as the conjunction a checker evaluates. -/

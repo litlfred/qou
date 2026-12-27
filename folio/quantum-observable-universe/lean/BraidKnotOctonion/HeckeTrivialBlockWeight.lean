@@ -69,7 +69,10 @@ theorem chi_symm3 : chi q hq (symm3 q) = (q + q⁻¹) ^ 3 - (q + q⁻¹) := by
 
 /-- `χ(x) ≠ 0` iff `[2][3] ≠ 0`; in closed form `χ(x) = (q² + 1)(q⁴ + q² + 1)/q³`. -/
 theorem chi_symm3_eq : chi q hq (symm3 q) = (q ^ 2 + 1) * (q ^ 4 + q ^ 2 + 1) / q ^ 3 := by
-  rw [chi_symm3]; field_simp; ring
+  rw [chi_symm3]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^5*q⁻¹^2 - q^4*q⁻¹ - 2*q^3*q⁻¹^2 - q^3 - 2*q^2*q⁻¹ - 2*q*q⁻¹^2 + q
+      + q⁻¹) * (mul_inv_cancel₀ hq)
 
 include hq in
 /-- **`τ(x) = (q⁴ + q² + 1)(q⁴ + 1)/(q³(q² + 1))`** for every `q ≠ 0` with `q² + 1 ≠ 0`. -/
@@ -88,8 +91,23 @@ theorem jimboTrace_symm3_eq (hq21 : q ^ 2 + 1 ≠ 0) :
     ring
   rw [hT, symm3, map_sub, T.tr_cyclic, ← mul_assoc, a_mul_self q hq, smul_mul_assoc, map_smul,
     ha01, ha0, smul_eq_mul, hu]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^12*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^4*(q ^ 2
+      + 1)⁻¹^2 - 2*q^10*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^5*(q ^ 2 + 1)⁻¹ - q^10*q⁻¹^3*(q ^ 2
+      + 1)⁻¹^2 - 2*q^9*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^9*q⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 - 3*q^8*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^5*(q ^ 2 + 1)⁻¹ + q^8*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - q^8*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^7*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^7*q⁻¹^2*(q ^ 2
+      + 1)⁻¹^2 - q^7*(q ^ 2 + 1)⁻¹^2 - 2*q^6*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 2*q^6*q⁻¹^5*(q ^ 2 + 1)⁻¹
+      + q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^6*q⁻¹*(q ^ 2 + 1)⁻¹^2
+      + 2*q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^4*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - q^4*q⁻¹*(q ^ 2 + 1)⁻¹ + q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^3*q⁻¹^4*(q ^ 2
+      + 1)⁻¹ - q^3*q⁻¹^4 - 2*q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - q^2*q⁻¹^5 + q^2*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q*q⁻¹^4
+      + q⁻¹^3*(q ^ 2 + 1)⁻¹ - q⁻¹^3 + q⁻¹) * (mul_inv_cancel₀ hq) + (q^3*q⁻¹^3*(q^8*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ + q^6*q⁻¹^3*(q ^ 2 + 1)⁻¹ + 2*q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 2*q^4*q⁻¹*(q ^ 2
+      + 1)⁻¹ - 3*q^3*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q*q⁻¹^2 - q⁻¹^3 + q⁻¹*(q ^ 2 + 1)⁻¹
+      + q⁻¹)) * (mul_inv_cancel₀ hq21)
 
 /-- The central idempotent of the `(3)` block, `p₃ = x / χ(x)`. -/
 noncomputable def p3 : H := (chi q hq (symm3 q))⁻¹ • symm3 q

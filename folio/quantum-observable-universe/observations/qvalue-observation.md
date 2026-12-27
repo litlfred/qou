@@ -1,23 +1,23 @@
-The $q$-weighted method evaluates $\beta^-$ decay $Q$-values from $q$ with zero fitted parameters. The figures in [Table](#tbl:qvalue-observation-table-data) and the first two subsections below record a double-precision evaluation at the auxiliary loop parameter $z_{\mathrm{aux}} = q^{1/2}/(q+1)$; they are not reproduced at the canonical Markov parameter $z = q^3/(q^2+1)$, whose bare and combined evaluations are tabulated in the [spectral-decomposition interpretation](#rem:spectral-decomposition-qvalue-interpretation).
+The $Q$-value of a $\beta^-$ decay $(Z, N) \to (Z+1, N-1)$ is the energy freed when the parent nucleus turns one neutron into a proton. It is scored as a difference of binding energies,
 
-**Tabulated $q$-weighted evaluation ($z_{\mathrm{aux}} = q^{1/2}/(q+1)$).**
+$$
+  Q_{\beta^-} = B(Z+1, N-1) - B(Z, N) + m_n - m_p - m_e,
+$$
+
+where $B$ is the binding of [the shared-core binding model](#thm:lipkin-nogami-shared-core-qbeta-qalpha) and $m_n - m_p - m_e$ is the free-neutron $Q$-value. Nothing is fitted. Over the $1009$ measured $\beta^-$ transitions of AME2020 \cite{ame2020} the median relative error of this difference is ${{ qou.computations.nuclear.lipkin-nogami-shared-core-qbeta-qalpha.data.ablation_arms.arm_4_combined_ln_shared_hf_pauli_y1.qbeta_1009_two_mass_subtraction_median_pct | precision: 3 }}\%$.
+
+[The table](#tbl:qvalue-observation-table-data) gives six benchmark decays. Their binding difference is the three-dimensional one of [the composite $\beta$ conjecture](#conj:composite-beta-fns-and-3d-benchmark-qbeta): a symmetry step, a pairing step and a shell step, less the change in Coulomb energy, added to the free-neutron $Q$-value. The comparison value is the AME2020 ground-to-ground $Q$-value. The median error over the six is ${{ qou.computations.probes.composite-beta-halflives-and-benchmark-qbeta-probe.data.table34a_six_benchmark_qbeta_upgrade.summary.median_abs_rel_err_3D_sylvester_watson_vs_gs_pct | precision: 3 }}\%$.
 
 See [Table](#tbl:qvalue-observation-table-data).
 
-At $z_{\mathrm{aux}} = q^{1/2}/(q+1)$ the $q$-weighted table had MAE $\approx 4.4\%$ and RMS $\approx 5.4\%$ (errors $\leq 2.2\%$ for $A \leq 14$), using fixed heavy-nucleus factors $F_{\mathrm{deg2}} = 0.5904$ and $F_{\mathrm{Pauli}} = 0.6382$. At the canonical Markov parameter $z = q^3/(q^2+1)$, neither constant holds: the Rosso–Jones ratio evaluates to $F_{\mathrm{deg2}} \approx 3.68442 > 1$ (an amplification rather than a suppression), and the Markov-trace Pauli factor vanishes identically because $y_{(1^3)} = 0$ at $z = q^3/(q^2+1)$.
+**Worked example: ${}^3\mathrm{H}$.**
 
-**Worked example: ${}^{90}\mathrm{Sr}$.**
+Tritium decays to helium-3. The binding difference gives $Q \approx {{ qou.computations.probes.composite-beta-halflives-and-benchmark-qbeta-probe.data.table34a_six_benchmark_qbeta_upgrade.benchmarks.3H.Q_3D_sylvester_wigner_watson_gs_MeV | precision: 5 }}\,\mathrm{MeV}$ against $Q_{\mathrm{exp}} = {{ qou.computations.probes.composite-beta-halflives-and-benchmark-qbeta-probe.data.table34a_six_benchmark_qbeta_upgrade.benchmarks.3H.Q_exp_ground_to_ground_MeV }}\,\mathrm{MeV}$, an error of ${{ qou.computations.probes.composite-beta-halflives-and-benchmark-qbeta-probe.data.table34a_six_benchmark_qbeta_upgrade.benchmarks.3H.rel_err_3D_sylvester_watson_vs_gs_pct | precision: 3 }}\%$.
 
-At $z_{\mathrm{aux}} = q^{1/2}/(q+1)$, the bare $q$-weighted figure $\mathcal{Q}_{\mathrm{bare}} \approx 0.944\,\mathrm{MeV}$ exceeded $\mathcal{Q}_{\mathrm{exp}} = 0.546\,\mathrm{MeV}$ by $+73\%$, and multiplying by $0.5904$ gave $Q \approx 0.557\,\mathrm{MeV}$ ($+2.1\%$). At $z = q^3/(q^2+1)$, using the corollary normalisation $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3$, the bare term is $\mathcal{Q}_{\mathrm{bare}} \approx 0.05482\,\mathrm{MeV}$ ($-90.0\%$) and the combined formula gives $Q \approx 0.20198\,\mathrm{MeV}$ ($-63.0\%$).
+**Why the error is large where it is.**
 
-**Evaluation at $z = q^3/(q^2+1)$.**
+The $Q$-value is a small difference of two large binding energies, so a small relative error in $B$ becomes a large relative error in $Q$: an error of $1\%$ in $Q$ needs $B$ to be right to $1\% \cdot Q/B$. The relative error is therefore largest where $Q$ is smallest: ${}^{14}\mathrm{C}$, whose measured $Q$ is about $0.16\,\mathrm{MeV}$.
 
-At $z = q^3/(q^2+1)$, recomputing the corollary's bare term and combined formula across six benchmark decays yields residuals of $8$–$98\%$ (bare) and $1$–$100\%$ (combined); the $q$-weighted unbinding/rebinding stage and a non-vanishing replacement for the filled-shell Pauli projection have not yet been derived at $z = q^3/(q^2+1)$.
+**The skein term is not used.**
 
-**Method.**
-
-The method uses the eigenvalue asymmetry $q$ versus $-q^{-1}$ of the Iwahori--Hecke algebra to separate unbinding, rebinding and spectator channels. The shell correction factors were intended to derive from the $6 \times 6$ regular representation of $H_3(q)$.
-
-**Error structure.**
-
-The parametric uncertainty $\delta Q / \delta q_0$ is negligible. The residual errors stem from the shell correction and, at $z = q^3/(q^2+1)$, from the vanishing of the $(1^3)$ Pauli branch. Improving $F_{\mathrm{shell}}$ requires extending the spectral decomposition ([spectral decomposition](#cor:spectral-decomposition-qvalue)).
+The bare transfer-matrix term $|\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\cdot\hbar_q\cdot m_e/3$ of [the spectral decomposition](#cor:spectral-decomposition-qvalue) carries no binding, Coulomb or $m_n - m_p$ term, and it does not order the measured decays: across the measured $\beta^-$ decays of AME2020 it grows with the mass number $A$ while the measured $Q$-values fall, and at fixed $A$ it moves against the neutron excess where the measured values move with it. It is therefore not a $Q$-value prediction.

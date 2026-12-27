@@ -108,37 +108,54 @@ And the bean's residual does not vanish so much as **relocate**: within a
 fixed coefficient ring there is nothing to select, but *which ring* is then
 the open choice, and the corpus carries two.
 
-Generic over a `Field`; no anchor, no `ℝ`, per §7c.  Every evaluation at `q₀`
+Generic over a commutative ring, with `q⁻¹ = Ring.inverse q` for units `q` and division
+`f / g = f · Ring.inverse g` (§7c). Where the rank-one statement divides by the generator it
+assumes, at each unit `q`, that `q − q⁻¹` is a unit or zero, and that `2` is a unit; over a
+field both hold for every nonzero `q` once `2 ≠ 0`. No anchor, no `ℝ`.  Every evaluation at `q₀`
 lives in the probe.
 
 -- Ref: [leitner2026] `def:crossing-energy`, AGENTS.md §7a (Hecke-Skein
 --      convention), bean `qou-fi93`
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.GroupWithZero.Commute
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.RingTheory.Ideal.Basic
 import Mathlib.Tactic.LinearCombination
 
 namespace QOU.Observations.BarParityRankOne
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+/-- The bar is an involution on units. -/
+private theorem inverse_inverse' {q : K} (hq : IsUnit q) : Ring.inverse (Ring.inverse q) = q := by
+  obtain ⟨u, rfl⟩ := hq
+  simp [Ring.inverse_unit]
+
+/-- `Ring.inverse` commutes with negation (both sides are `0` off the units). -/
+private theorem inverse_neg' (x : K) : Ring.inverse (-x) = -Ring.inverse x := by
+  by_cases hx : IsUnit x
+  · obtain ⟨u, rfl⟩ := hx
+    rw [← Units.val_neg, Ring.inverse_unit, Ring.inverse_unit]
+    simp
+  · rw [Ring.inverse_non_unit _ hx, Ring.inverse_non_unit _ (by rwa [IsUnit.neg_iff]), neg_zero]
 
 /-- A function of the modulus is **bar-even** when the bar involution
-`q ↦ q⁻¹` leaves it unchanged. -/
-def IsBarEven (f : K → K) : Prop := ∀ q : K, q ≠ 0 → f q⁻¹ = f q
+`q ↦ q⁻¹` leaves it unchanged (at every unit `q`). -/
+def IsBarEven (f : K → K) : Prop := ∀ q : K, IsUnit q → f (Ring.inverse q) = f q
 
 /-- A function of the modulus is **bar-odd** when the bar involution negates
-it. -/
-def IsBarOdd (f : K → K) : Prop := ∀ q : K, q ≠ 0 → f q⁻¹ = -f q
+it (at every unit `q`). -/
+def IsBarOdd (f : K → K) : Prop := ∀ q : K, IsUnit q → f (Ring.inverse q) = -f q
 
 /-- The **skein coefficient** `q − q⁻¹`: the Hecke structure constant in
 `σᵢ² = (q − q⁻¹)σᵢ + 1`, equivalently the coefficient in the skein relation
 `L₊ − L₋ = (q − q⁻¹)L₀`. -/
-def skein : K → K := fun q => q - q⁻¹
+noncomputable def skein : K → K := fun q => q - Ring.inverse q
 
 /-- The generator is itself bar-odd. -/
 theorem skein_barOdd : IsBarOdd (skein : K → K) := by
-  intro q _
-  simp only [skein, inv_inv]
+  intro q hq
+  simp only [skein, inverse_inverse' hq]
   ring
 
 /-! ### The ℤ/2 grading -/
@@ -158,17 +175,18 @@ theorem IsBarEven.mul_barOdd {f g : K → K} (hf : IsBarEven f) (hg : IsBarOdd g
 /-- **The mechanism `qou-fi93` measured.**  A ratio of two bar-odd functions
 is bar-even — the two sign flips cancel.  This is *why* `[n]_q =
 (qⁿ − q⁻ⁿ)/(q − q⁻¹)` carries no bar-odd content: not an absence of
-structure, but the same factor divided out twice. -/
+structure, but the same factor divided out twice.  (The ratio is
+`f · Ring.inverse g`; no unit hypothesis is needed, since `Ring.inverse (−x) = −Ring.inverse x`.) -/
 theorem IsBarOdd.div_barOdd {f g : K → K} (hf : IsBarOdd f) (hg : IsBarOdd g) :
-    IsBarEven (fun q => f q / g q) := by
-  intro q hq; simp only []; rw [hf q hq, hg q hq, neg_div_neg_eq]
+    IsBarEven (fun q => f q * Ring.inverse (g q)) := by
+  intro q hq; simp only []; rw [hf q hq, hg q hq, inverse_neg', neg_mul_neg]
 
 /-- Dividing any bar-odd function by the generator lands in the bar-even
 part.  No hypothesis on `q² ≠ 1` is needed: where the generator vanishes the
 bar has a fixed point, so both sides of the bar-even equation are literally
 the same expression. -/
 theorem div_skein_barEven {f : K → K} (hf : IsBarOdd f) :
-    IsBarEven (fun q => f q / skein q) :=
+    IsBarEven (fun q => f q * Ring.inverse (skein q)) :=
   hf.div_barOdd skein_barOdd
 
 /-- Multiplying any bar-even function by the generator lands in the bar-odd
@@ -185,17 +203,15 @@ theorem skein_mul_barOdd {g : K → K} (hg : IsBarEven g) :
 /-- A bar-odd function vanishes wherever the bar has a fixed point, i.e. at
 `q⁻¹ = q` (`q² = 1`).  This is the only place the characteristic enters. -/
 theorem IsBarOdd.eq_zero_of_inv_self {f : K → K} (hf : IsBarOdd f)
-    (h2 : (2 : K) ≠ 0) {q : K} (hq : q ≠ 0) (h : q⁻¹ = q) : f q = 0 := by
+    (h2 : IsUnit (2 : K)) {q : K} (hq : IsUnit q) (h : Ring.inverse q = q) : f q = 0 := by
   have hfq : f q = -f q := by
     have hb := hf q hq
     rwa [h] at hb
   have : (2 : K) * f q = 0 := by linear_combination hfq
-  rcases mul_eq_zero.mp this with h2' | hf0
-  · exact absurd h2' h2
-  · exact hf0
+  exact (h2.mul_right_eq_zero).mp this
 
 /-- The generator vanishes exactly at the fixed points of the bar. -/
-theorem skein_eq_zero_iff {q : K} : skein q = 0 ↔ q⁻¹ = q := by
+theorem skein_eq_zero_iff {q : K} : skein q = 0 ↔ Ring.inverse q = q := by
   constructor
   · intro h
     simp only [skein] at h
@@ -206,38 +222,42 @@ theorem skein_eq_zero_iff {q : K} : skein q = 0 ↔ q⁻¹ = q := by
 /-! ### The rank-one theorem -/
 
 /-- **The bar-odd channel is free of rank one over the bar-even part**, with
-the skein coefficient `q − q⁻¹` as generator.
+the skein coefficient `q − q⁻¹` as generator, wherever the generator is a unit or zero.
 
 A function is bar-odd **iff** it is the generator times a bar-even function.
 So there is no *choice* of bar-odd object: every one factors through the same
 `q − q⁻¹`.  This is what turns `qou-fi93`'s `qⁿ − q⁻ⁿ` from an exhibited
-candidate into the only shape available. -/
-theorem isBarOdd_iff (h2 : (2 : K) ≠ 0) (f : K → K) :
+candidate into the only shape available.  The hypothesis `hs` (at each unit `q`, `q − q⁻¹` is a
+unit or zero) holds over every field; over `ℤ[q^{±1/2}]` it fails, which is the ring-dependence
+discussed above. -/
+theorem isBarOdd_iff (h2 : IsUnit (2 : K))
+    (hs : ∀ q : K, IsUnit q → IsUnit (skein q) ∨ skein q = 0) (f : K → K) :
     IsBarOdd f ↔
-      ∃ g : K → K, IsBarEven g ∧ ∀ q : K, q ≠ 0 → f q = skein q * g q := by
+      ∃ g : K → K, IsBarEven g ∧ ∀ q : K, IsUnit q → f q = skein q * g q := by
   constructor
   · intro hf
-    refine ⟨fun q => f q / skein q, div_skein_barEven hf, ?_⟩
+    refine ⟨fun q => f q * Ring.inverse (skein q), div_skein_barEven hf, ?_⟩
     intro q hq
-    by_cases hs : skein q = 0
-    · have hfix : q⁻¹ = q := skein_eq_zero_iff.mp hs
-      rw [hf.eq_zero_of_inv_self h2 hq hfix, hs, zero_mul]
-    · exact (mul_div_cancel₀ (f q) hs).symm
+    rcases hs q hq with hu | h0
+    · simp only []
+      rw [mul_comm (f q), ← mul_assoc, Ring.mul_inverse_cancel _ hu, one_mul]
+    · have hfix : Ring.inverse q = q := skein_eq_zero_iff.mp h0
+      rw [hf.eq_zero_of_inv_self h2 hq hfix, h0, zero_mul]
   · rintro ⟨g, hg, hfg⟩ q hq
-    have hqi : q⁻¹ ≠ 0 := inv_ne_zero hq
-    rw [hfg q⁻¹ hqi, hfg q hq, skein_barOdd q hq, hg q hq, neg_mul]
+    have hqi : IsUnit (Ring.inverse q) := hq.ringInverse
+    rw [hfg (Ring.inverse q) hqi, hfg q hq, skein_barOdd q hq, hg q hq, neg_mul]
 
 /-! ### The worked instance: `qⁿ − q⁻ⁿ` and `[n]_q` -/
 
 /-- The undivided object `qⁿ − q⁻ⁿ`. -/
-def qPowOdd (n : ℕ) : K → K := fun q => q ^ n - (q ^ n)⁻¹
+noncomputable def qPowOdd (n : ℕ) : K → K := fun q => q ^ n - Ring.inverse (q ^ n)
 
 /-- The symmetric q-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-def qIntSym (n : ℕ) : K → K := fun q => qPowOdd n q / skein q
+noncomputable def qIntSym (n : ℕ) : K → K := fun q => qPowOdd n q * Ring.inverse (skein q)
 
 theorem qPowOdd_barOdd (n : ℕ) : IsBarOdd (qPowOdd n : K → K) := by
-  intro q _
-  simp only [qPowOdd, inv_pow, inv_inv]
+  intro q hq
+  simp only [qPowOdd, ← Ring.inverse_pow, inverse_inverse' hq]
   ring
 
 /-- `[n]_q` is bar-even, and the proof is the mechanism rather than a
@@ -251,20 +271,22 @@ theorem skein_eq_qPowOdd_one : (skein : K → K) = qPowOdd 1 := by
   simp only [skein, qPowOdd, pow_one]
 
 /-- `qⁿ − q⁻ⁿ = (q − q⁻¹)·[n]_q`, holding at the fixed points of the bar too
-(both sides vanish there). -/
-theorem qPowOdd_eq_skein_mul_qIntSym (h2 : (2 : K) ≠ 0) (n : ℕ) {q : K}
-    (hq : q ≠ 0) : qPowOdd n q = skein q * qIntSym n q := by
-  by_cases hs : skein q = 0
-  · have hfix : q⁻¹ = q := skein_eq_zero_iff.mp hs
-    rw [(qPowOdd_barOdd n).eq_zero_of_inv_self h2 hq hfix, hs, zero_mul]
-  · exact (mul_div_cancel₀ (qPowOdd n q) hs).symm
+(both sides vanish there); `hs` (the generator a unit or zero at `q`) holds over every field. -/
+theorem qPowOdd_eq_skein_mul_qIntSym (h2 : IsUnit (2 : K)) (n : ℕ) {q : K}
+    (hq : IsUnit q) (hs : IsUnit (skein q) ∨ skein q = 0) :
+    qPowOdd n q = skein q * qIntSym n q := by
+  rcases hs with hu | h0
+  · simp only [qIntSym]
+    rw [mul_comm (qPowOdd n q), ← mul_assoc, Ring.mul_inverse_cancel _ hu, one_mul]
+  · have hfix : Ring.inverse q = q := skein_eq_zero_iff.mp h0
+    rw [(qPowOdd_barOdd n).eq_zero_of_inv_self h2 hq hfix, h0, zero_mul]
 
 /-- **The answer to `qou-fi93`'s residual.**  Any bar-odd function agrees
 with `qⁿ − q⁻ⁿ` up to a bar-even factor, wherever the latter is nonzero —
 because both are the same generator times a bar-even function.  So `qⁿ − q⁻ⁿ`
 is not selected: it is representative of the whole channel. -/
 theorem barOdd_div_qPowOdd_barEven {f : K → K} (hf : IsBarOdd f) (n : ℕ) :
-    IsBarEven (fun q => f q / qPowOdd n q) :=
+    IsBarEven (fun q => f q * Ring.inverse (qPowOdd n q)) :=
   hf.div_barOdd (qPowOdd_barOdd n)
 
 end QOU.Observations.BarParityRankOne

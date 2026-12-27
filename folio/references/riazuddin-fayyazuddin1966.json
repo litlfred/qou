@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riazuddin-fayyazuddin1966",
+  "type": "article-journal",
+  "title": "Algebra of Current Components and Decay Widths of $\\rho$ and $K^*$ Mesons",
+  "author": [
+    {
+      "literal": "Riazuddin"
+    },
+    {
+      "literal": "Fayyazuddin"
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1966
+      ]
+    ]
+  },
+  "volume": "147",
+  "page": "1071",
+  "DOI": "10.1103/PhysRev.147.1071",
+  "URL": "https://doi.org/10.1103/PhysRev.147.1071"
+}

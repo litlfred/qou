@@ -82,7 +82,7 @@ theorem expTrunc_eq_sum_smul (M : ℕ) {k : Type*} [CommRing k] [Algebra ℚ k] 
     expTrunc M x = ∑ r ∈ range M, Ring.inverse (r.factorial : ℚ) • x ^ r := by
   classical
   unfold expTrunc dpExpTrunc
-  exact sum_congr rfl fun r _ => RatAlgebra.dpow_eq_inv_fact_smul _ _ Submodule.mem_top
+  exact sum_congr rfl fun r _ => RatAlgebra.dpow_eq_inv_fact_smul _ _ trivial
 
 @[simp]
 theorem expTrunc_zero_arg {M : ℕ} (hM : 1 ≤ M) {k : Type*} [CommRing k] [Algebra ℚ k] :
@@ -105,10 +105,10 @@ theorem expTrunc_mul_of_pow_eq_zero {M : ℕ} {k : Type*} [CommRing k] [Algebra 
       obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hr
       rw [pow_add, hc, zero_mul]
     have h := (RatAlgebra.dividedPowers (⊤ : Ideal k)).factorial_mul_dpow_eq_pow
-      (n := r) (Submodule.mem_top (x := c))
+      (n := r) (show c ∈ (⊤ : Ideal _) from trivial)
     rw [hcr] at h
     exact (hu.mul_right_eq_zero).mp h
   simp only [Algebra.smul_def, map_add]
-  exact dpExpTrunc_mul _ M Submodule.mem_top hvan _ _
+  exact dpExpTrunc_mul _ M (show c ∈ (⊤ : Ideal k) from trivial) hvan _ _
 
 end QOU.BraidsAndKnots.HAdicDrinfeld

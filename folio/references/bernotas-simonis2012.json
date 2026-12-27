@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bernotas-simonis2012",
+  "type": "article-journal",
+  "title": "Effect of the Casimir energy on the bag model phenomenology of light hadrons",
+  "author": [
+    {
+      "family": "Bernotas",
+      "given": "A."
+    },
+    {
+      "family": "Šimonis",
+      "given": "V."
+    }
+  ],
+  "container-title": "arXiv preprint arXiv:1206.6764",
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1206.6764"
+}

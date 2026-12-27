@@ -12,4 +12,15 @@ $$
 $$
 2. *(Framing-invariant degree-span obstruction to $q$-Askey and two-strand torus recurrences.) Under the extreme $q$-degree laws $\delta_{\min}(k) = -7k^2 - 11k$, $\delta_{\max}(p; k) = 4k^2 + 4k$, and $\delta_{\max}(n; k) = 6k^2 + 6k$, the degree spans $\mathrm{span}_q(J_k(p)) = 11k^2 + 15k$ and $\mathrm{span}_q(J_k(n)) = 13k^2 + 17k$ are invariant under arbitrary colour-dependent framing twists $q^{\tau(k)}$ ([the framed colour tower](#prop:mtower-framed-colour-tower)). Their discrete second differences $\Delta^2\mathrm{span}_q = 22$ (proton, outer Newton slopes $\{8, 14\}$) and $\Delta^2\mathrm{span}_q = 26$ (neutron, outer Newton slopes $\{12, 14\}$) \cite{kalfagianni-tran2015} are unequal to every integer $\le 6$, in particular to the span curvatures of the little $q$-Jacobi and unknot recurrences ($0$, [the Jackson ladder](#rem:mtower-ladder-log-det)), the Hahn--Exton $q$-Bessel recurrence ($\le 2$), the Hopf link ($4$), and the trefoil ($6$) under every framing normalization.*
 
-The colour-one nucleon polynomials, the extreme-degree data behind the laws of item (2), and the recurrence-order bounds are computed, not proved, here; they are collected in [the nucleon colour data remark](#rem:mtower-nucleon-colour-symbolic-data).
+3. *(Colour-one polynomials from the Ocneanu trace.) Let $q\,q_i = 1$ in $R$, let $\mathrm{tr}_2$ be the rank-$2$ Ocneanu--Turaev trace on $H_3(q)$, built from Jimbo's $R$-matrix on $(R^2)^{\otimes 3}$ with $\mathrm{tr}_2(1) = (1 + q^2)^3$, and for a braid word $w$ with exponent sum $e(w)$ set $J_1(w) = q^{-3-2e(w)}\,\mathrm{tr}_2(w)$, the trace normalised so that each strand carries the quantum dimension $q + q^{-1}$ and corrected for the framing. For the five lift words $w = (\sigma_0\sigma_1^{-1})^3 u$ with $u = \sigma_0^2\sigma_1\sigma_0^2$ ($a$), $\sigma_0^2\sigma_1^{-1}\sigma_0^2$ ($b$), $\sigma_0\sigma_0^{-1}\sigma_1\sigma_0^2$ ($c$), $\sigma_0\sigma_0^{-1}\sigma_1^{-1}\sigma_0^2$ ($d$) and $\sigma_0^{-2}\sigma_1^{-1}\sigma_0^2$ ($f$), of exponent sums $5, 3, 3, 1, -1$, and for $J_1(p) = \frac14\bigl(J_1(a) + J_1(b) + J_1(c) + J_1(d)\bigr)$, $J_1(n) = \frac14\bigl(J_1(b) + 2J_1(d) + J_1(f)\bigr)$,*
+$$
+  \begin{aligned}
+  4\,q^{18} J_1(p; q) &= q^{26} - q^{24} - q^{22} + 3 q^{20} - 2 q^{18} + 9 q^{16} - 3 q^{14} \\
+ &\quad {} + 7 q^{12} + 2 q^{10} - 2 q^8 + 6 q^6 - 6 q^4 + 5 q^2 - 2, \\
+  4\,q^{18} J_1(n; q) &= q^{30} - q^{28} + 2 q^{26} - 4 q^{24} + 2 q^{22} + q^{20} + q^{18} \\
+ &\quad {} + 9 q^{16} - 2 q^{14} + 8 q^{12} - 2 q^{10} + 3 q^6 - 4 q^4 + 3 q^2 - 1,
+  \end{aligned}
+$$
+   *as identities in $R$ after multiplying through by the stated powers of $q$; the same holds for the loop-normalised trace $\mathrm{tr}_2/(1 + q^2)^3$ whenever $1 + q^2$ is a unit.*
+
+The colour-$k$ coloured Jones polynomials for $k \ge 2$, the extreme-degree laws assumed in item (2), and the recurrence-order bounds are computed, not proved, here; they are collected in [the nucleon colour data remark](#rem:mtower-nucleon-colour-symbolic-data).

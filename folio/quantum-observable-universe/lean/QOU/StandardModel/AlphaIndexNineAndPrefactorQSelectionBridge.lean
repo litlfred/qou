@@ -32,12 +32,10 @@ constant tree term `q [9]_q [10]_q` and its radiative lifts (F7 / N70 / N32):
      `U_q(sl_2)` Clebsch–Gordan expansion `[9]_q [10]_q = ∑_{k=1}^9 [2k]_q`)
    - `P_{n+1} - P_n = [n+1]_q * (q^{n+1} + qi^{n+1}) = [2n + 2]_q`.
 
-3. **Global Exhaustion of Consecutive Index `n : ℕ` on the Proton-Pin Bracket**
-   (`consecutive_qint_ladder_strict_monotonicity_and_n9_exhaustion`):
-   Over every `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1` and
-   `1109978 ≤ 1000000 * q ≤ 1109979`:
-   - `q [8]_q [9]_q < 103`, `136 < q [9]_q [10]_q < 137`, `178 < q [10]_q [11]_q`
-   - `∀ n : ℕ, (104 < q [n]_q [n+1]_q ∧ q [n]_q [n+1]_q < 177) ↔ n = 9`.
+3. **Strict Ladder of Consecutive Products** (`consecutive_qint_ladder_strict_monotonicity`):
+   For `q * qi = 1` and `1 ≤ q`, `n ↦ q [n]_q [n+1]_q` is strictly increasing, so its values
+   determine `n`; the step is `q [2n + 2]_q`. Which `n` occurs is not decided by the ladder: `n = 9`
+   comes from the double-writhe spectrum in item 1.
 
 4. **Pure Stage-T2 `[CommRing R]` Upgrade of `HalfCrossing` Obstruction 1 & N32 Bar-Parity Law**
    (`prefactor_zpow_bar_parity_and_half_curl_obstruction_commring`):
@@ -48,11 +46,10 @@ constant tree term `q [9]_q [10]_q` and its radiative lifts (F7 / N70 / N32):
      Obstruction 1: integer framing powers `θ^m = q^{2m}` can never yield `q^1`)
    - `treePref r q qi = q^2 * treePref r qi q ↔ r = 1` (single-curl / symmetrizer asymmetry lock).
 
-5. **Global Exhaustion of Prefactor Exponent `r : ℤ` on the Proton-Pin Bracket**
-   (`prefactor_r_exhaustion_on_q0_bracket`):
-   Exact integer brackets for `r ∈ {-2, -1, 0, +1, +2}` (`(100,101)`, `(111,112)`, `(123,124)`,
-   `(136,137)`, `(151,152)`) and global exhaustion across ALL `r : ℤ`:
-   `∀ r : ℤ, (124 < treePref r q qi ∧ treePref r q qi < 151) ↔ r = 1`.
+5. **Strict Ladder of Prefactors** (`prefactor_ladder_strict_monotonicity`):
+   For `q * qi = 1` and `1 < q`, `r ↦ treePref r q qi` is strictly increasing on `ℤ`, with
+   `treePref (r + 1) = q · treePref r`, so its values determine `r`. Which `r` occurs is decided by
+   the symmetrizer relation in item 4 (`r = 1`), not by a comparison of values.
 
 6. **Unified EM + EW Single-Symmetrizer `S_+ = 1 + q²` Lock**
    (`em_ew_shared_hecke_symmetrizer_splus_unification`):
@@ -65,8 +62,7 @@ constant tree term `q [9]_q [10]_q` and its radiative lifts (F7 / N70 / N32):
    (`alpha_em_dyson_resummed_and_form_c_radiative_lift_lock`):
    Both the Dyson-resummed multiplicative law `A (1 - P κ) = T_tree (1 + P (1 - κ))` and the
    canonical Form-C cubic `A^3 - T_0 A^2 - H A + (H h^2 - c_2) = 0` (`T_0 = T_tree + z_0`) force
-   `T_tree < A` strictly, algebraically excluding `r ≥ 2` (`> 151`) and `n ≥ 10` (`> 178`) from
-   downward radiative correction.
+   `T_tree < A` strictly: a positive radiative correction never lowers the tree value.
 
 8. **Pure `ℕ` `HalfCrossing` Obstruction 2 & Honest `§3b-cond` Premise Bundle**
    (`sector_count_half_crossing_obstruction_commring`, `AlphaIndexNineAndPrefactorQPremise`,
@@ -265,11 +261,6 @@ def ewDoubleNvTree (q qi : R) : R :=
 def heckeSymmetrizerPlus (q : R) : R :=
   1 + q ^ 2
 
-/-- Scaled positive geometric sum `∑_{j=0}^{n-1} s^{n-1-j} * u^j` for division-free bounds. -/
-def geomSum (s u : R) : ℕ → R
-  | 0 => 0
-  | n + 1 => s ^ n + u * geomSum s u n
-
 /-- Unit-power cancellation `q^k * qi^k = 1`. -/
 private lemma q_mul_qi_pow (q qi : R) (hinv : q * qi = 1) (k : ℕ) : q ^ k * qi ^ k = 1 := by
   rw [← mul_pow, hinv, one_pow]
@@ -389,17 +380,6 @@ theorem consecutive_qint_product_structural_factorization_and_clebsch
   refine ⟨hdiff, ?_⟩
   rw [hdiff]
   exact qInt_mul_double_eq_qInt_two_mul q qi hinv (n + 1)
-
-/-- Link between `geomSum s (s * q^2) n` and `s^(n-1) * q^(n-1) * qInt n q qi`. -/
-private lemma geomSum_eq_scaled_qInt (s q qi : R) (hinv : q * qi = 1) :
-    ∀ n : ℕ, geomSum s (s * q ^ 2) (n + 1) = s ^ n * q ^ n * qInt (n + 1) q qi
-  | 0 => by simp [geomSum, qInt]
-  | n + 1 => by
-    have ih := geomSum_eq_scaled_qInt s q qi hinv n
-    have hrec := qInt_succ_eq_q_mul_add q qi hinv (n + 1)
-    have hpow : q ^ (n + 1) * qi ^ (n + 1) = 1 := q_mul_qi_pow q qi hinv (n + 1)
-    rw [geomSum, ih, hrec]
-    linear_combination -s ^ (n + 1) * hpow
 
 /-- `zpowUnit` group homomorphism laws over any `[CommRing R]` with `q * qi = 1`. -/
 lemma zpowUnit_zero (q qi : R) : zpowUnit q qi 0 = 1 := by
@@ -651,314 +631,23 @@ lemma zpowUnit_injective {q qi : R} (hq : 1 < q) (hinv : q * qi = 1) {a b : ℤ}
   · exact heq
   · exact absurd h (ne_of_gt (zpowUnit_strictMono hq hinv hgt))
 
-/-- Monotonicity of `geomSum s u n` in `u` for `0 ≤ s` and `0 ≤ u₁ ≤ u₂`. -/
-private lemma geomSum_mono {s u₁ u₂ : R} (hs : 0 ≤ s) (hu₁ : 0 ≤ u₁) (hle : u₁ ≤ u₂) :
-    ∀ n : ℕ, geomSum s u₁ n ≤ geomSum s u₂ n
-  | 0 => le_refl 0
-  | n + 1 => by
-    have ih := geomSum_mono hs hu₁ hle n
-    have hnn : 0 ≤ geomSum s u₁ n := by
-      clear ih hle u₂
-      induction n with
-      | zero => exact le_refl 0
-      | succ k ihk =>
-        simp only [geomSum]
-        exact add_nonneg (pow_nonneg hs k) (mul_nonneg hu₁ ihk)
-    have hu₂ : 0 ≤ u₂ := le_trans hu₁ hle
-    have hmul : u₁ * geomSum s u₁ n ≤ u₂ * geomSum s u₂ n :=
-      mul_le_mul hle ih hnn hu₂
-    simp only [geomSum]
-    linarith only [hmul]
-
-/-- Helper: derive `123205 ≤ 100000 * q^2 ≤ 123206` from `1109978 ≤ 1000000 * q ≤ 1109979`. -/
-private lemma q_sq_bounds_of_proton_pin {q : R}
-    (hq_lo : (1109978 : R) ≤ 1000000 * q) (hq_hi : 1000000 * q ≤ 1109979) :
-    (123205 : R) ≤ 100000 * q ^ 2 ∧ 100000 * q ^ 2 ≤ 123206 := by
-  have h1 : (1109978 : R) ^ 2 ≤ (1000000 * q) ^ 2 := by
-    exact pow_le_pow_left₀ (by norm_num) hq_lo 2
-  have h2 : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 := by
-    have hnn : (0 : R) ≤ 1000000 * q := le_trans (by norm_num) hq_lo
-    exact pow_le_pow_left₀ hnn hq_hi 2
-  constructor
-  · have hnum : (123205 : R) * 10000000 ≤ (1109978 : R) ^ 2 := by norm_num
-    have hle : (123205 : R) * 10000000 ≤ (1000000 * q) ^ 2 := le_trans hnum h1
-    have hrew : (1000000 * q) ^ 2 = (100000 * q ^ 2) * 10000000 := by ring
-    rw [hrew] at hle
-    linarith only [hle]
-  · have hnum : (1109979 : R) ^ 2 ≤ (123206 : R) * 10000000 := by norm_num
-    have hle : (1000000 * q) ^ 2 ≤ (123206 : R) * 10000000 := le_trans h2 hnum
-    have hrew : (1000000 * q) ^ 2 = (100000 * q ^ 2) * 10000000 := by ring
-    rw [hrew] at hle
-    linarith only [hle]
-
-/-- Helper: integer-scaled brackets on `qInt 8`, `qInt 9`, `qInt 10`, `qInt 11` from the proton-pin
-bracket `1109978 ≤ 1000000 * q ≤ 1109979`. -/
-private lemma qInt_8_9_10_11_brackets {q qi : R} (hinv : q * qi = 1)
-    (hq_lo : (1109978 : R) ≤ 1000000 * q) (hq_hi : 1000000 * q ≤ 1109979) :
-    1000 * qInt 8 q qi < 8946 ∧
-    (10363 : R) < 1000 * qInt 9 q qi ∧ 1000 * qInt 9 q qi < 10364 ∧
-    (11894 : R) < 1000 * qInt 10 q qi ∧ 1000 * qInt 10 q qi < 11895 ∧
-    (13554 : R) < 1000 * qInt 11 q qi := by
-  have hq0 : (0 : R) < q := by linarith only [hq_lo]
-  have hqnn : (0 : R) ≤ 1000000 * q := le_trans (by norm_num) hq_lo
-  have hsq := q_sq_bounds_of_proton_pin hq_lo hq_hi
-  have hsq_lo := hsq.1
-  have hsq_hi := hsq.2
-  have hpow_lo : ∀ k : ℕ, (1109978 : R) ^ k ≤ (1000000 * q) ^ k :=
-    fun k => pow_le_pow_left₀ (by norm_num) hq_lo k
-  have hpow_hi : ∀ k : ℕ, (1000000 * q) ^ k ≤ (1109979 : R) ^ k :=
-    fun k => pow_le_pow_left₀ hqnn hq_hi k
-  -- Helper: from `geomSum 100000 (100000 * q^2) (k + 1) = 100000^k * q^k * qInt (k + 1) q qi`
-  -- multiply both sides by `1000 * 1000000^k`:
-  -- `1000 * 1000000^k * geomSum 100000 (100000 * q^2) (k + 1) = 100000^k * (1000000 * q)^k * (1000 * qInt (k + 1) q qi)`.
-  have hq8_hi : 1000 * qInt 8 q qi < 8946 := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 7
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (le_trans (by norm_num) hsq_lo) hsq_hi 8
-    have hq7 := hpow_lo 7
-    have hpos_int : (0 : R) < qInt 8 q qi := qInt_pos hq0 hinv 7
-    have hleft : (100000 : R) ^ 7 * (1109978 : R) ^ 7 * (1000 * qInt 8 q qi) ≤
-        (100000 : R) ^ 7 * (1000000 * q) ^ 7 * (1000 * qInt 8 q qi) := by
-      have h1 : (100000 : R) ^ 7 * (1109978 : R) ^ 7 ≤ (100000 : R) ^ 7 * (1000000 * q) ^ 7 :=
-        mul_le_mul_of_nonneg_left hq7 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hmid : (100000 : R) ^ 7 * (1000000 * q) ^ 7 * (1000 * qInt 8 q qi) =
-        1000 * (1000000 : R) ^ 7 * geomSum 100000 (100000 * q ^ 2) 8 := by
-      rw [hg]; ring
-    have hright : 1000 * (1000000 : R) ^ 7 * geomSum 100000 (100000 * q ^ 2) 8 ≤
-        1000 * (1000000 : R) ^ 7 * geomSum 100000 123206 8 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hnum : 1000 * (1000000 : R) ^ 7 * geomSum (100000 : R) 123206 8 <
-        (100000 : R) ^ 7 * (1109978 : R) ^ 7 * 8946 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 7 * (1109978 : R) ^ 7 * (1000 * qInt 8 q qi) <
-        (100000 : R) ^ 7 * (1109978 : R) ^ 7 * 8946 :=
-      lt_of_le_of_lt (le_trans hleft (by rw [hmid]; exact hright)) hnum
-    have hc : (0 : R) < (100000 : R) ^ 7 * (1109978 : R) ^ 7 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  have hq9_lo : (10363 : R) < 1000 * qInt 9 q qi := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 8
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (by norm_num) hsq_lo 9
-    have hq8 := hpow_hi 8
-    have hpos_int : (0 : R) < qInt 9 q qi := qInt_pos hq0 hinv 8
-    have hleft : 1000 * (1000000 : R) ^ 8 * geomSum 100000 123205 9 ≤
-        1000 * (1000000 : R) ^ 8 * geomSum 100000 (100000 * q ^ 2) 9 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hmid : 1000 * (1000000 : R) ^ 8 * geomSum 100000 (100000 * q ^ 2) 9 =
-        (100000 : R) ^ 8 * (1000000 * q) ^ 8 * (1000 * qInt 9 q qi) := by
-      rw [hg]; ring
-    have hright : (100000 : R) ^ 8 * (1000000 * q) ^ 8 * (1000 * qInt 9 q qi) ≤
-        (100000 : R) ^ 8 * (1109979 : R) ^ 8 * (1000 * qInt 9 q qi) := by
-      have h1 : (100000 : R) ^ 8 * (1000000 * q) ^ 8 ≤ (100000 : R) ^ 8 * (1109979 : R) ^ 8 :=
-        mul_le_mul_of_nonneg_left hq8 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hnum : (100000 : R) ^ 8 * (1109979 : R) ^ 8 * 10363 <
-        1000 * (1000000 : R) ^ 8 * geomSum (100000 : R) 123205 9 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 8 * (1109979 : R) ^ 8 * 10363 <
-        (100000 : R) ^ 8 * (1109979 : R) ^ 8 * (1000 * qInt 9 q qi) :=
-      lt_of_lt_of_le hnum (le_trans hleft (by rw [hmid]; exact hright))
-    have hc : (0 : R) < (100000 : R) ^ 8 * (1109979 : R) ^ 8 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  have hq9_hi : 1000 * qInt 9 q qi < 10364 := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 8
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (le_trans (by norm_num) hsq_lo) hsq_hi 9
-    have hq8 := hpow_lo 8
-    have hpos_int : (0 : R) < qInt 9 q qi := qInt_pos hq0 hinv 8
-    have hleft : (100000 : R) ^ 8 * (1109978 : R) ^ 8 * (1000 * qInt 9 q qi) ≤
-        (100000 : R) ^ 8 * (1000000 * q) ^ 8 * (1000 * qInt 9 q qi) := by
-      have h1 : (100000 : R) ^ 8 * (1109978 : R) ^ 8 ≤ (100000 : R) ^ 8 * (1000000 * q) ^ 8 :=
-        mul_le_mul_of_nonneg_left hq8 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hmid : (100000 : R) ^ 8 * (1000000 * q) ^ 8 * (1000 * qInt 9 q qi) =
-        1000 * (1000000 : R) ^ 8 * geomSum 100000 (100000 * q ^ 2) 9 := by
-      rw [hg]; ring
-    have hright : 1000 * (1000000 : R) ^ 8 * geomSum 100000 (100000 * q ^ 2) 9 ≤
-        1000 * (1000000 : R) ^ 8 * geomSum 100000 123206 9 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hnum : 1000 * (1000000 : R) ^ 8 * geomSum (100000 : R) 123206 9 <
-        (100000 : R) ^ 8 * (1109978 : R) ^ 8 * 10364 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 8 * (1109978 : R) ^ 8 * (1000 * qInt 9 q qi) <
-        (100000 : R) ^ 8 * (1109978 : R) ^ 8 * 10364 :=
-      lt_of_le_of_lt (le_trans hleft (by rw [hmid]; exact hright)) hnum
-    have hc : (0 : R) < (100000 : R) ^ 8 * (1109978 : R) ^ 8 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  have hq10_lo : (11894 : R) < 1000 * qInt 10 q qi := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 9
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (by norm_num) hsq_lo 10
-    have hq9 := hpow_hi 9
-    have hpos_int : (0 : R) < qInt 10 q qi := qInt_pos hq0 hinv 9
-    have hleft : 1000 * (1000000 : R) ^ 9 * geomSum 100000 123205 10 ≤
-        1000 * (1000000 : R) ^ 9 * geomSum 100000 (100000 * q ^ 2) 10 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hmid : 1000 * (1000000 : R) ^ 9 * geomSum 100000 (100000 * q ^ 2) 10 =
-        (100000 : R) ^ 9 * (1000000 * q) ^ 9 * (1000 * qInt 10 q qi) := by
-      rw [hg]; ring
-    have hright : (100000 : R) ^ 9 * (1000000 * q) ^ 9 * (1000 * qInt 10 q qi) ≤
-        (100000 : R) ^ 9 * (1109979 : R) ^ 9 * (1000 * qInt 10 q qi) := by
-      have h1 : (100000 : R) ^ 9 * (1000000 * q) ^ 9 ≤ (100000 : R) ^ 9 * (1109979 : R) ^ 9 :=
-        mul_le_mul_of_nonneg_left hq9 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hnum : (100000 : R) ^ 9 * (1109979 : R) ^ 9 * 11894 <
-        1000 * (1000000 : R) ^ 9 * geomSum (100000 : R) 123205 10 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 9 * (1109979 : R) ^ 9 * 11894 <
-        (100000 : R) ^ 9 * (1109979 : R) ^ 9 * (1000 * qInt 10 q qi) :=
-      lt_of_lt_of_le hnum (le_trans hleft (by rw [hmid]; exact hright))
-    have hc : (0 : R) < (100000 : R) ^ 9 * (1109979 : R) ^ 9 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  have hq10_hi : 1000 * qInt 10 q qi < 11895 := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 9
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (le_trans (by norm_num) hsq_lo) hsq_hi 10
-    have hq9 := hpow_lo 9
-    have hpos_int : (0 : R) < qInt 10 q qi := qInt_pos hq0 hinv 9
-    have hleft : (100000 : R) ^ 9 * (1109978 : R) ^ 9 * (1000 * qInt 10 q qi) ≤
-        (100000 : R) ^ 9 * (1000000 * q) ^ 9 * (1000 * qInt 10 q qi) := by
-      have h1 : (100000 : R) ^ 9 * (1109978 : R) ^ 9 ≤ (100000 : R) ^ 9 * (1000000 * q) ^ 9 :=
-        mul_le_mul_of_nonneg_left hq9 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hmid : (100000 : R) ^ 9 * (1000000 * q) ^ 9 * (1000 * qInt 10 q qi) =
-        1000 * (1000000 : R) ^ 9 * geomSum 100000 (100000 * q ^ 2) 10 := by
-      rw [hg]; ring
-    have hright : 1000 * (1000000 : R) ^ 9 * geomSum 100000 (100000 * q ^ 2) 10 ≤
-        1000 * (1000000 : R) ^ 9 * geomSum 100000 123206 10 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hnum : 1000 * (1000000 : R) ^ 9 * geomSum (100000 : R) 123206 10 <
-        (100000 : R) ^ 9 * (1109978 : R) ^ 9 * 11895 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 9 * (1109978 : R) ^ 9 * (1000 * qInt 10 q qi) <
-        (100000 : R) ^ 9 * (1109978 : R) ^ 9 * 11895 :=
-      lt_of_le_of_lt (le_trans hleft (by rw [hmid]; exact hright)) hnum
-    have hc : (0 : R) < (100000 : R) ^ 9 * (1109978 : R) ^ 9 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  have hq11_lo : (13554 : R) < 1000 * qInt 11 q qi := by
-    have hg := geomSum_eq_scaled_qInt (100000 : R) q qi hinv 10
-    have hgm := geomSum_mono (s := (100000 : R)) (by norm_num) (by norm_num) hsq_lo 11
-    have hq10 := hpow_hi 10
-    have hpos_int : (0 : R) < qInt 11 q qi := qInt_pos hq0 hinv 10
-    have hleft : 1000 * (1000000 : R) ^ 10 * geomSum 100000 123205 11 ≤
-        1000 * (1000000 : R) ^ 10 * geomSum 100000 (100000 * q ^ 2) 11 :=
-      mul_le_mul_of_nonneg_left hgm (by norm_num)
-    have hmid : 1000 * (1000000 : R) ^ 10 * geomSum 100000 (100000 * q ^ 2) 11 =
-        (100000 : R) ^ 10 * (1000000 * q) ^ 10 * (1000 * qInt 11 q qi) := by
-      rw [hg]; ring
-    have hright : (100000 : R) ^ 10 * (1000000 * q) ^ 10 * (1000 * qInt 11 q qi) ≤
-        (100000 : R) ^ 10 * (1109979 : R) ^ 10 * (1000 * qInt 11 q qi) := by
-      have h1 : (100000 : R) ^ 10 * (1000000 * q) ^ 10 ≤ (100000 : R) ^ 10 * (1109979 : R) ^ 10 :=
-        mul_le_mul_of_nonneg_left hq10 (by norm_num)
-      exact mul_le_mul_of_nonneg_right h1 (by linarith only [hpos_int])
-    have hnum : (100000 : R) ^ 10 * (1109979 : R) ^ 10 * 13554 <
-        1000 * (1000000 : R) ^ 10 * geomSum (100000 : R) 123205 11 := by
-      simp only [geomSum]; norm_num
-    have hlt : (100000 : R) ^ 10 * (1109979 : R) ^ 10 * 13554 <
-        (100000 : R) ^ 10 * (1109979 : R) ^ 10 * (1000 * qInt 11 q qi) :=
-      lt_of_lt_of_le hnum (le_trans hleft (by rw [hmid]; exact hright))
-    have hc : (0 : R) < (100000 : R) ^ 10 * (1109979 : R) ^ 10 := by norm_num
-    exact lt_of_mul_lt_mul_left hlt (le_of_lt hc)
-  exact ⟨hq8_hi, hq9_lo, hq9_hi, hq10_lo, hq10_hi, hq11_lo⟩
-
-/-- **Theorem 3 (Global Exhaustion of Consecutive Index `n : ℕ` on the Proton-Pin Bracket).**
-Over EVERY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1` and
-`1109978 ≤ 1000000 * q ≤ 1109979`:
-1. `q * [8]_q * [9]_q < 103`, `136 < q * [9]_q * [10]_q < 137`, `178 < q * [10]_q * [11]_q`.
-2. Global exhaustion across ALL `n : ℕ`:
-   `(104 < q * [n]_q * [n+1]_q ∧ q * [n]_q * [n+1]_q < 177) ↔ n = 9`. -/
-theorem consecutive_qint_ladder_strict_monotonicity_and_n9_exhaustion
-    (q qi : R) (hinv : q * qi = 1)
-    (hq_lo : (1109978 : R) ≤ 1000000 * q) (hq_hi : 1000000 * q ≤ 1109979) :
-    q * consecQIntProd 8 q qi < 103 ∧
-    (136 : R) < q * consecQIntProd 9 q qi ∧
-    q * consecQIntProd 9 q qi < 137 ∧
-    (178 : R) < q * consecQIntProd 10 q qi ∧
-    (∀ n : ℕ, (104 < q * consecQIntProd n q qi ∧ q * consecQIntProd n q qi < 177) ↔ n = 9) := by
-  have hq_gt1 : (1 : R) < q := by linarith only [hq_lo]
-  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq_gt1
-  have hq_ge1 : (1 : R) ≤ q := le_of_lt hq_gt1
-  obtain ⟨hq8_hi, hq9_lo, hq9_hi, hq10_lo, hq10_hi, hq11_lo⟩ :=
-    qInt_8_9_10_11_brackets hinv hq_lo hq_hi
-  have hp8_nn : (0 : R) ≤ 1000 * qInt 8 q qi := by
-    have := qInt_nonneg hq0 hinv 8; linarith only [this]
-  have hp9_nn : (0 : R) ≤ 1000 * qInt 9 q qi := by
-    have := qInt_nonneg hq0 hinv 9; linarith only [this]
-  have hp10_nn : (0 : R) ≤ 1000 * qInt 10 q qi := by
-    have := qInt_nonneg hq0 hinv 10; linarith only [this]
-  have hqnn : (0 : R) ≤ 1000000 * q := le_trans (by norm_num) hq_lo
-  -- `q * [8][9] < 103`
-  have h8 : q * consecQIntProd 8 q qi < 103 := by
-    have hprod : (1000 * qInt 8 q qi) * (1000 * qInt 9 q qi) < 8946 * 10364 :=
-      mul_lt_mul'' hq8_hi hq9_hi hp8_nn hp9_nn
-    have hfull : (1000000 * q) * ((1000 * qInt 8 q qi) * (1000 * qInt 9 q qi)) <
-        1109979 * (8946 * 10364) :=
-      mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq_hi hprod
-        (mul_nonneg hp8_nn hp9_nn) (by norm_num)
-    have hnum : (1109979 : R) * (8946 * 10364) < 103 * 1000000000000 := by norm_num
-    have hlt := lt_trans hfull hnum
-    have hrew : (1000000 * q) * ((1000 * qInt 8 q qi) * (1000 * qInt 9 q qi)) =
-        (q * consecQIntProd 8 q qi) * 1000000000000 := by
-      unfold consecQIntProd; ring
-    rw [hrew] at hlt
-    linarith only [hlt]
-  -- `136 < q * [9][10]`
-  have h9_lo : (136 : R) < q * consecQIntProd 9 q qi := by
-    have hprod : (10363 : R) * 11894 < (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) :=
-      mul_lt_mul'' hq9_lo hq10_lo (by norm_num) (by norm_num)
-    have hfull : (1109978 : R) * (10363 * 11894) <
-        (1000000 * q) * ((1000 * qInt 9 q qi) * (1000 * qInt 10 q qi)) :=
-      mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq_lo hprod (by norm_num) (by linarith only [hq_lo])
-    have hnum : (136 : R) * 1000000000000 < (1109978 : R) * (10363 * 11894) := by norm_num
-    have hlt := lt_trans hnum hfull
-    have hrew : (1000000 * q) * ((1000 * qInt 9 q qi) * (1000 * qInt 10 q qi)) =
-        (q * consecQIntProd 9 q qi) * 1000000000000 := by
-      unfold consecQIntProd; ring
-    rw [hrew] at hlt
-    linarith only [hlt]
-  -- `q * [9][10] < 137`
-  have h9_hi : q * consecQIntProd 9 q qi < 137 := by
-    have hprod : (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) < 10364 * 11895 :=
-      mul_lt_mul'' hq9_hi hq10_hi hp9_nn hp10_nn
-    have hfull : (1000000 * q) * ((1000 * qInt 9 q qi) * (1000 * qInt 10 q qi)) <
-        1109979 * (10364 * 11895) :=
-      mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq_hi hprod
-        (mul_nonneg hp9_nn hp10_nn) (by norm_num)
-    have hnum : (1109979 : R) * (10364 * 11895) < 137 * 1000000000000 := by norm_num
-    have hlt := lt_trans hfull hnum
-    have hrew : (1000000 * q) * ((1000 * qInt 9 q qi) * (1000 * qInt 10 q qi)) =
-        (q * consecQIntProd 9 q qi) * 1000000000000 := by
-      unfold consecQIntProd; ring
-    rw [hrew] at hlt
-    linarith only [hlt]
-  -- `178 < q * [10][11]`
-  have h10 : (178 : R) < q * consecQIntProd 10 q qi := by
-    have hprod : (11894 : R) * 13554 < (1000 * qInt 10 q qi) * (1000 * qInt 11 q qi) :=
-      mul_lt_mul'' hq10_lo hq11_lo (by norm_num) (by norm_num)
-    have hfull : (1109978 : R) * (11894 * 13554) <
-        (1000000 * q) * ((1000 * qInt 10 q qi) * (1000 * qInt 11 q qi)) :=
-      mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq_lo hprod (by norm_num) (by linarith only [hq_lo])
-    have hnum : (178 : R) * 1000000000000 < (1109978 : R) * (11894 * 13554) := by norm_num
-    have hlt := lt_trans hnum hfull
-    have hrew : (1000000 * q) * ((1000 * qInt 10 q qi) * (1000 * qInt 11 q qi)) =
-        (q * consecQIntProd 10 q qi) * 1000000000000 := by
-      unfold consecQIntProd; ring
-    rw [hrew] at hlt
-    linarith only [hlt]
-  refine ⟨h8, h9_lo, h9_hi, h10, ?_⟩
-  intro n
-  constructor
-  · rintro ⟨hlo, hhi⟩
-    rcases lt_trichotomy n 9 with hlt | heq | hgt
-    · have hle : n ≤ 8 := by omega
-      have hm := consecQIntProd_mono hq_ge1 hinv hle
-      have hqm : q * consecQIntProd n q qi ≤ q * consecQIntProd 8 q qi :=
-        mul_le_mul_of_nonneg_left hm (le_of_lt hq0)
-      linarith only [hlo, h8, hqm]
-    · exact heq
-    · have hge : 10 ≤ n := by omega
-      have hm := consecQIntProd_mono hq_ge1 hinv hge
-      have hqm : q * consecQIntProd 10 q qi ≤ q * consecQIntProd n q qi :=
-        mul_le_mul_of_nonneg_left hm (le_of_lt hq0)
-      linarith only [hhi, h10, hqm]
-  · rintro rfl
-    exact ⟨by linarith only [h9_lo], by linarith only [h9_hi]⟩
+/-- **Theorem 3 (Strict Ladder of Consecutive Products).**
+For `q * qi = 1` and `1 ≤ q`:
+1. `q [n+1]_q [n+2]_q - q [n]_q [n+1]_q = q [2n + 2]_q` for every `n`;
+2. `q [m]_q [m+1]_q < q [n]_q [n+1]_q ↔ m < n` for all `m, n`;
+3. hence `q [m]_q [m+1]_q = q [n]_q [n+1]_q ↔ m = n`: the tree value determines the index. -/
+theorem consecutive_qint_ladder_strict_monotonicity
+    (q qi : R) (hinv : q * qi = 1) (hq : 1 ≤ q) :
+    (∀ n : ℕ, q * consecQIntProd (n + 1) q qi - q * consecQIntProd n q qi =
+      q * qInt (2 * (n + 1)) q qi) ∧
+    (∀ m n : ℕ, q * consecQIntProd m q qi < q * consecQIntProd n q qi ↔ m < n) ∧
+    (∀ m n : ℕ, q * consecQIntProd m q qi = q * consecQIntProd n q qi ↔ m = n) := by
+  have hq0 : (0 : R) < q := lt_of_lt_of_le zero_lt_one hq
+  have hmono : StrictMono fun n : ℕ => q * consecQIntProd n q qi :=
+    strictMono_nat_of_lt_succ fun n =>
+      mul_lt_mul_of_pos_left (consecQIntProd_step_lt hq hinv n) hq0
+  refine ⟨fun n => ?_, fun m n => hmono.lt_iff_lt, fun m n => hmono.injective.eq_iff⟩
+  rw [← mul_sub, ((consecutive_qint_product_structural_factorization_and_clebsch q qi hinv).2.2.2.2 n).2]
 
 /-- **Theorem 4 (Pure Stage-T2 `[CommRing R]` Upgrade of `HalfCrossing` Obstruction 1 & N32 Bar-Parity Law).**
 Over EVERY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `1 < q` and `q * qi = 1`:
@@ -1035,171 +724,24 @@ theorem prefactor_zpow_bar_parity_and_half_curl_obstruction_commring
       rw [hbar_P, zpowUnit_one, zpowUnit_one]
       linear_combination -(q * consecQIntProd 9 q qi) * hinv
 
-/-- **Theorem 5 (Global Exhaustion of Prefactor Exponent `r : ℤ` on the Proton-Pin Bracket).**
-Over EVERY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` with `q * qi = 1` and
-`1109978 ≤ 1000000 * q ≤ 1109979`:
-1. Exact integer brackets for `r ∈ {-2, -1, 0, +1, +2}`:
-   - `100 < treePref (-2) q qi < 101`
-   - `111 < treePref (-1) q qi < 112`
-   - `123 < treePref 0 q qi < 124`
-   - `136 < treePref 1 q qi < 137`
-   - `151 < treePref 2 q qi < 152`
-2. Global exhaustion across ALL `r : ℤ`:
-   `(124 < treePref r q qi ∧ treePref r q qi < 151) ↔ r = 1`. -/
-theorem prefactor_r_exhaustion_on_q0_bracket
-    (q qi : R) (hinv : q * qi = 1)
-    (hq_lo : (1109978 : R) ≤ 1000000 * q) (hq_hi : 1000000 * q ≤ 1109979) :
-    ((100 : R) < treePref (-2) q qi ∧ treePref (-2) q qi < 101) ∧
-    ((111 : R) < treePref (-1) q qi ∧ treePref (-1) q qi < 112) ∧
-    ((123 : R) < treePref 0 q qi ∧ treePref 0 q qi < 124) ∧
-    ((136 : R) < treePref 1 q qi ∧ treePref 1 q qi < 137) ∧
-    ((151 : R) < treePref 2 q qi ∧ treePref 2 q qi < 152) ∧
-    (∀ r : ℤ, (124 < treePref r q qi ∧ treePref r q qi < 151) ↔ r = 1) := by
-  have hq_gt1 : (1 : R) < q := by linarith only [hq_lo]
-  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq_gt1
-  have hqnn : (0 : R) ≤ 1000000 * q := le_trans (by norm_num) hq_lo
-  obtain ⟨_, hq9_lo, hq9_hi, hq10_lo, hq10_hi, _⟩ := qInt_8_9_10_11_brackets hinv hq_lo hq_hi
-  have hp9_nn : (0 : R) ≤ 1000 * qInt 9 q qi := by
-    have := qInt_nonneg hq0 hinv 9; linarith only [this]
-  have hp10_nn : (0 : R) ≤ 1000 * qInt 10 q qi := by
-    have := qInt_nonneg hq0 hinv 10; linarith only [this]
+/-- **Theorem 5 (Strict Ladder of Prefactors).**
+For `q * qi = 1` and `1 < q`:
+1. `treePref (r + 1) q qi = q * treePref r q qi` for every `r : ℤ`;
+2. `treePref a q qi < treePref b q qi ↔ a < b` for all `a, b : ℤ`;
+3. hence `treePref a q qi = treePref b q qi ↔ a = b`: the tree value determines the exponent. -/
+theorem prefactor_ladder_strict_monotonicity
+    (q qi : R) (hinv : q * qi = 1) (hq : 1 < q) :
+    (∀ r : ℤ, treePref (r + 1) q qi = q * treePref r q qi) ∧
+    (∀ a b : ℤ, treePref a q qi < treePref b q qi ↔ a < b) ∧
+    (∀ a b : ℤ, treePref a q qi = treePref b q qi ↔ a = b) := by
+  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
   have hP_pos : (0 : R) < consecQIntProd 9 q qi :=
     mul_pos (qInt_pos hq0 hinv 8) (qInt_pos hq0 hinv 9)
-  -- `123257 < 1000 * P_9 < 123281` (derived cleanly from `10363*11894` and `10364*11895`)
-  have hP_lo : (123257522 : R) < 1000000 * consecQIntProd 9 q qi := by
-    have hprod : (10363 : R) * 11894 < (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) :=
-      mul_lt_mul'' hq9_lo hq10_lo (by norm_num) (by norm_num)
-    have hrew : (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) =
-        1000000 * consecQIntProd 9 q qi := by unfold consecQIntProd; ring
-    have hnum : (123257522 : R) ≤ 10363 * 11894 := by norm_num
-    rw [hrew] at hprod
-    exact lt_of_le_of_lt hnum hprod
-  have hP_hi : 1000000 * consecQIntProd 9 q qi < 123279780 := by
-    have hprod : (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) < 10364 * 11895 :=
-      mul_lt_mul'' hq9_hi hq10_hi hp9_nn hp10_nn
-    have hrew : (1000 * qInt 9 q qi) * (1000 * qInt 10 q qi) =
-        1000000 * consecQIntProd 9 q qi := by unfold consecQIntProd; ring
-    have hnum : (10364 : R) * 11895 ≤ 123279780 := by norm_num
-    rw [hrew] at hprod
-    exact lt_of_lt_of_le hprod hnum
-  -- `r = 0`
-  have hr0 : (123 : R) < treePref 0 q qi ∧ treePref 0 q qi < 124 := by
-    unfold treePref
-    rw [zpowUnit_zero, one_mul]
-    exact ⟨by linarith only [hP_lo], by linarith only [hP_hi]⟩
-  -- `r = 1`
-  have hr1 : (136 : R) < treePref 1 q qi ∧ treePref 1 q qi < 137 := by
-    have h3 := consecutive_qint_ladder_strict_monotonicity_and_n9_exhaustion q qi hinv hq_lo hq_hi
-    unfold treePref
-    rw [zpowUnit_one]
-    exact ⟨h3.2.1, h3.2.2.1⟩
-  -- `r = 2`
-  have hq2_lo : (1109978 : R) ^ 2 ≤ (1000000 * q) ^ 2 :=
-    pow_le_pow_left₀ (by norm_num) hq_lo 2
-  have hq2_hi : (1000000 * q) ^ 2 ≤ (1109979 : R) ^ 2 :=
-    pow_le_pow_left₀ hqnn hq_hi 2
-  have hr2 : (151 : R) < treePref 2 q qi ∧ treePref 2 q qi < 152 := by
-    have h2def : treePref 2 q qi = q ^ 2 * consecQIntProd 9 q qi := by
-      unfold treePref
-      have h2 : (2 : ℤ) = Int.ofNat 2 := rfl
-      rw [h2]; rfl
-    rw [h2def]
-    constructor
-    · have hfull : (1109978 : R) ^ 2 * 123257522 <
-          (1000000 * q) ^ 2 * (1000000 * consecQIntProd 9 q qi) :=
-        mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq2_lo hP_lo (by norm_num)
-          (lt_of_lt_of_le (by norm_num) hq2_lo)
-      have hnum : (151 : R) * (1000000 : R) ^ 3 < (1109978 : R) ^ 2 * 123257522 := by norm_num
-      have hlt := lt_trans hnum hfull
-      have hrew : (1000000 * q) ^ 2 * (1000000 * consecQIntProd 9 q qi) =
-          (q ^ 2 * consecQIntProd 9 q qi) * (1000000 : R) ^ 3 := by ring
-      rw [hrew] at hlt
-      linarith only [hlt]
-    · have hfull : (1000000 * q) ^ 2 * (1000000 * consecQIntProd 9 q qi) <
-          (1109979 : R) ^ 2 * 123279780 :=
-        mul_lt_mul_of_le_of_lt_of_nonneg_of_pos hq2_hi hP_hi
-          (by linarith only [hP_pos]) (by norm_num)
-      have hnum : (1109979 : R) ^ 2 * 123279780 < (152 : R) * (1000000 : R) ^ 3 := by norm_num
-      have hlt := lt_trans hfull hnum
-      have hrew : (1000000 * q) ^ 2 * (1000000 * consecQIntProd 9 q qi) =
-          (q ^ 2 * consecQIntProd 9 q qi) * (1000000 : R) ^ 3 := by ring
-      rw [hrew] at hlt
-      linarith only [hlt]
-  -- `r = -1`: multiply by `1000000 * q > 0` using `q * qi = 1`
-  have hr_m1 : (111 : R) < treePref (-1) q qi ∧ treePref (-1) q qi < 112 := by
-    have hmul_eq : (1000000 * q) * treePref (-1) q qi = 1000000 * consecQIntProd 9 q qi := by
-      unfold treePref
-      rw [zpowUnit_neg_one]
-      linear_combination (1000000 * consecQIntProd 9 q qi) * hinv
-    have hc_pos : (0 : R) < 1000000 * q := by linarith only [hq_lo]
-    constructor
-    · have h1 : (111 : R) * (1000000 * q) ≤ 111 * 1109979 :=
-        mul_le_mul_of_nonneg_left hq_hi (by norm_num)
-      have h2 : (111 : R) * 1109979 < 123257522 := by norm_num
-      have hlt : (111 : R) * (1000000 * q) < (1000000 * q) * treePref (-1) q qi := by
-        rw [hmul_eq]; exact lt_trans (lt_of_le_of_lt h1 h2) hP_lo
-      rw [mul_comm (111 : R)] at hlt
-      exact lt_of_mul_lt_mul_left hlt (le_of_lt hc_pos)
-    · have h1 : (112 : R) * 1109978 ≤ (112 : R) * (1000000 * q) :=
-        mul_le_mul_of_nonneg_left hq_lo (by norm_num)
-      have h2 : (123279780 : R) < 112 * 1109978 := by norm_num
-      have hlt : (1000000 * q) * treePref (-1) q qi < (112 : R) * (1000000 * q) := by
-        rw [hmul_eq]; exact lt_of_lt_of_le (lt_trans hP_hi h2) h1
-      rw [mul_comm (112 : R)] at hlt
-      exact lt_of_mul_lt_mul_left hlt (le_of_lt hc_pos)
-  -- `r = -2`: multiply by `(1000000 * q)^2 > 0` using `q^2 * qi^2 = 1`
-  have hr_m2 : (100 : R) < treePref (-2) q qi ∧ treePref (-2) q qi < 101 := by
-    have hinv2 : q ^ 2 * qi ^ 2 = 1 := q_mul_qi_pow q qi hinv 2
-    have hmul_eq : (1000000 * q) ^ 2 * treePref (-2) q qi =
-        1000000 * (1000000 * consecQIntProd 9 q qi) := by
-      have hdef : treePref (-2) q qi = qi ^ 2 * consecQIntProd 9 q qi := by
-        unfold treePref
-        have hm2 : (-2 : ℤ) = Int.negSucc 1 := rfl
-        rw [hm2]; rfl
-      rw [hdef]
-      linear_combination (1000000 * (1000000 * consecQIntProd 9 q qi)) * hinv2
-    have hc_pos : (0 : R) < (1000000 * q) ^ 2 := pow_pos (by linarith only [hq_lo]) 2
-    constructor
-    · have h1 : (100 : R) * (1000000 * q) ^ 2 ≤ 100 * (1109979 : R) ^ 2 :=
-        mul_le_mul_of_nonneg_left hq2_hi (by norm_num)
-      have h2 : (100 : R) * (1109979 : R) ^ 2 < 1000000 * 123257522 := by norm_num
-      have h3 : (1000000 : R) * 123257522 < 1000000 * (1000000 * consecQIntProd 9 q qi) :=
-        mul_lt_mul_of_pos_left hP_lo (by norm_num)
-      have hlt : (100 : R) * (1000000 * q) ^ 2 < (1000000 * q) ^ 2 * treePref (-2) q qi := by
-        rw [hmul_eq]; exact lt_trans (lt_of_le_of_lt h1 h2) h3
-      rw [mul_comm (100 : R)] at hlt
-      exact lt_of_mul_lt_mul_left hlt (le_of_lt hc_pos)
-    · have h1 : (101 : R) * (1109978 : R) ^ 2 ≤ (101 : R) * (1000000 * q) ^ 2 :=
-        mul_le_mul_of_nonneg_left hq2_lo (by norm_num)
-      have h2 : (1000000 : R) * 123279780 < 101 * (1109978 : R) ^ 2 := by norm_num
-      have h3 : 1000000 * (1000000 * consecQIntProd 9 q qi) < (1000000 : R) * 123279780 :=
-        mul_lt_mul_of_pos_left hP_hi (by norm_num)
-      have hlt : (1000000 * q) ^ 2 * treePref (-2) q qi < (101 : R) * (1000000 * q) ^ 2 := by
-        rw [hmul_eq]; exact lt_of_lt_of_le (lt_trans h3 h2) h1
-      rw [mul_comm (101 : R)] at hlt
-      exact lt_of_mul_lt_mul_left hlt (le_of_lt hc_pos)
-  refine ⟨hr_m2, hr_m1, hr0, hr1, hr2, ?_⟩
-  intro r
-  constructor
-  · rintro ⟨hlo, hhi⟩
-    rcases lt_trichotomy r 1 with hlt | heq | hgt
-    · have hle : r ≤ 0 := by omega
-      have hmon : treePref r q qi ≤ treePref 0 q qi := by
-        unfold treePref
-        rcases eq_or_lt_of_le hle with rfl | hlt0
-        · exact le_refl _
-        · exact le_of_lt (mul_lt_mul_of_pos_right (zpowUnit_strictMono hq_gt1 hinv hlt0) hP_pos)
-      linarith only [hlo, hr0.2, hmon]
-    · exact heq
-    · have hge : 2 ≤ r := by omega
-      have hmon : treePref 2 q qi ≤ treePref r q qi := by
-        unfold treePref
-        rcases eq_or_lt_of_le hge with rfl | hgt2
-        · exact le_refl _
-        · exact le_of_lt (mul_lt_mul_of_pos_right (zpowUnit_strictMono hq_gt1 hinv hgt2) hP_pos)
-      linarith only [hhi, hr2.1, hmon]
-  · rintro rfl
-    exact ⟨by linarith only [hr1.1], by linarith only [hr1.2]⟩
+  have hmono : StrictMono fun r : ℤ => treePref r q qi := fun a b hab =>
+    mul_lt_mul_of_pos_right (zpowUnit_strictMono hq hinv hab) hP_pos
+  refine ⟨fun r => ?_, fun a b => hmono.lt_iff_lt, fun a b => hmono.injective.eq_iff⟩
+  unfold treePref
+  rw [zpowUnit_add_one q qi hinv r, mul_assoc]
 
 /-- **Theorem 7 (Strict Positive Radiative Lift Lock — Multiplicative Dyson Form & Form-C Cubic).**
 Over EVERY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
@@ -1209,8 +751,7 @@ Over EVERY `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`:
 2. **Canonical Form-C cubic** `A^3 - T_0 * A^2 - H * A + (H * h2 - c2) = 0` with
    `T_0 = T_tree + z0`, `0 < z0`, `0 < A`, `0 < H * (A - h2) + c2`: satisfies
    `A^2 * (A - T_0) = H * (A - h2) + c2` and forces strict positive lift `T_tree < T_0 < A`.
-3. Consequently, NO positive radiative dressing can lower `r ≥ 2` (`T_tree > 151`) or `n ≥ 10`
-   (`T_tree > 178`) downward into the physical `(136, 138)` band. -/
+3. Consequently no positive radiative dressing lowers the tree value. -/
 theorem alpha_em_dyson_resummed_and_form_c_radiative_lift_lock
     (T_tree A_dys P κ : R)
     (hT_pos : 0 < T_tree) (hP_pos : 0 < P) (hden_pos : 0 < 1 - P * κ)
@@ -1292,7 +833,7 @@ theorem sector_count_half_crossing_obstruction_commring :
 /-- **`§3b-cond` Explicit Premise Bundle (zero global instances, `fake_retirements = 0`).**
 Isolates the exact irreducible physical bridge hypotheses linking Bring's genus-4 surface `Σ_4`
 to the EM tree term `q * [9]_q * [10]_q` and its radiative lift:
-1. Proton-pinned ambient unit pair `(q, qi)` (`q * qi = 1`, `1109978 ≤ 10^6 q ≤ 1109979`).
+1. Ambient unit pair `(q, qi)` (`q * qi = 1`, `1 < q`).
 2. Markov-weight curl lock `(q^2 + 1) * zD = q^3`.
 3. **Irreducible Index Premise (`n = 9`, `(9, 10)`):** the EM tree spectral pair is read from the
    exhaustive genus-4 torus-knot double-writhe spectrum `(w(T(2,9)), w(T(3,5))) = (9, 10)`.
@@ -1306,8 +847,7 @@ structure AlphaIndexNineAndPrefactorQPremise (R : Type*)
   qi : R
   zD : R
   hinv : q * qi = 1
-  hq_lo : (1109978 : R) ≤ 1000000 * q
-  hq_hi : 1000000 * q ≤ 1109979
+  hq : 1 < q
   hzD : (q ^ 2 + 1) * zD = q ^ 3
   n_selected : ℕ
   r_selected : ℤ
@@ -1343,30 +883,29 @@ theorem alpha_index_nine_and_prefactor_q_capstone
         qInt 5 (P.q ^ 2) (P.qi ^ 2) ∧
     emTree P.q P.qi * ewDoubleNvTree P.qi P.q =
       emTree P.qi P.q * ewDoubleNvTree P.q P.qi ∧
-    (136 : R) < emTree P.q P.qi ∧
-    emTree P.q P.qi < 137 ∧
-    (∀ n : ℕ, (104 < P.q * consecQIntProd n P.q P.qi ∧
-      P.q * consecQIntProd n P.q P.qi < 177) ↔ n = 9) ∧
-    (∀ r : ℤ, (124 < treePref r P.q P.qi ∧ treePref r P.q P.qi < 151) ↔ r = 1) ∧
+    0 < emTree P.q P.qi ∧
+    (∀ n : ℕ, P.q * consecQIntProd n P.q P.qi = emTree P.q P.qi ↔ n = 9) ∧
+    (∀ r : ℤ, treePref r P.q P.qi = emTree P.q P.qi ↔ r = 1) ∧
     (∀ m : ℤ, zpowUnit P.q P.qi (2 * m) ≠ P.q) ∧
     emTree P.q P.qi < P.A_dys ∧
     emTree P.q P.qi < P.A_fc := by
-  have hq_gt1 : (1 : R) < P.q := by linarith only [P.hq_lo]
+  have hq_gt1 : (1 : R) < P.q := P.hq
   have hq0 : (0 : R) < P.q := lt_trans zero_lt_one hq_gt1
   have hn : P.n_selected = 9 := P.hn_double_writhe
   have h4 := prefactor_zpow_bar_parity_and_half_curl_obstruction_commring P.q P.qi hq_gt1 P.hinv
   have hr : P.r_selected = 1 := (h4.2.2.2 P.r_selected).mp P.hr_shared_splus
   have h6 := em_ew_shared_hecke_symmetrizer_splus_unification P.q P.qi P.zD P.hinv P.hzD
-  have h3 := consecutive_qint_ladder_strict_monotonicity_and_n9_exhaustion
-    P.q P.qi P.hinv P.hq_lo P.hq_hi
-  have h5 := prefactor_r_exhaustion_on_q0_bracket P.q P.qi P.hinv P.hq_lo P.hq_hi
-  have hT_pos : (0 : R) < emTree P.q P.qi := by
-    unfold emTree
-    linarith only [h3.2.1]
+  have h3 := consecutive_qint_ladder_strict_monotonicity P.q P.qi P.hinv (le_of_lt hq_gt1)
+  have h5 := prefactor_ladder_strict_monotonicity P.q P.qi P.hinv hq_gt1
+  have hT_pos : (0 : R) < emTree P.q P.qi :=
+    mul_pos hq0 (mul_pos (qInt_pos hq0 P.hinv 8) (qInt_pos hq0 P.hinv 9))
+  have hT_pref : emTree P.q P.qi = treePref 1 P.q P.qi := by
+    unfold emTree treePref; rw [zpowUnit_one]
   have h7 := alpha_em_dyson_resummed_and_form_c_radiative_lift_lock
     (emTree P.q P.qi) P.A_dys P.P_dys P.κ_dys hT_pos P.hP_pos P.hden_pos P.hDys
     P.T0 P.z0 P.A_fc P.H_fc P.h2_fc P.c2_fc P.hT0_def P.hz0_pos P.hA_fc_pos P.hRad_pos P.hFormC
-  refine ⟨hn, hr, h6.1, h6.2.2.2.2.2, h3.2.1, h3.2.2.1, h3.2.2.2.2, h5.2.2.2.2.2,
+  refine ⟨hn, hr, h6.1, h6.2.2.2.2.2, hT_pos, fun n => h3.2.2 n 9,
+    fun r => by rw [hT_pref]; exact h5.2.2 r 1,
     h4.2.2.1, h7.2.1, h7.2.2.2.2.2⟩
 
 /-- **Theorem 10 (Non-Vacuity Witness Over `ℤ` at `q = qi = 1` + Concrete Ordered-Ring Check).**

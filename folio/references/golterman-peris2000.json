@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "golterman-peris2000",
+  "type": "article-journal",
+  "title": "The 7/11 rule: an estimate of $m_\\rho/f_\\pi$",
+  "author": [
+    {
+      "family": "Golterman",
+      "given": "M."
+    },
+    {
+      "family": "Peris",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "volume": "61",
+  "page": "034018",
+  "DOI": "10.1103/PhysRevD.61.034018",
+  "URL": "https://doi.org/10.1103/PhysRevD.61.034018",
+  "note": "arXiv:hep-ph/9908252"
+}

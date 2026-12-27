@@ -26,7 +26,7 @@ form a basis of `K[ζ]`, and that they are an orthogonal basis for the Haar pair
 * `jacobiPoly_span`: **the `p_n` span `K[X]`**. Every element of the Cartan block is a finite
   combination of little q-Jacobi polynomials. This is the exhaustiveness statement.
 * `haarState_jacobiPoly_orthogonal`: `h(p_m p_n) = 0` for `m ≠ n`.
-* `haarState_jacobiPoly_sq_ne_zero`: `h(p_n²) ≠ 0`.
+* `haarState_jacobiPoly_sq_isUnit`: `h(p_n²)` is a unit.
 
 So on the Cartan block the little q-Jacobi polynomials are a complete orthogonal system with
 nonzero norms, and the q-NS budget `h(X₊a · X₋a) = −q⁻² Σ_n lam_n c_n² h(p_n²)`
@@ -46,7 +46,7 @@ namespace QOU.AlgebraicSubstrate.OqSU2
 
 open Polynomial Finset
 
-variable {K : Type*} [CommRing K] [IsDomain K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 
@@ -214,7 +214,6 @@ theorem Lp_jacobiPoly (n : ℕ) : Lp q (jacobiPoly q n) = lam q n • jacobiPoly
 theorem lam_mul_eq (k : ℕ) :
     lam q k * ((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ k =
       (q : K) * q * (((q : K) * q) ^ k - 1) * (((q : K) * q) ^ (k + 1) - 1) := by
-  have hq0 : (q : K) ≠ 0 := q.ne_zero
   have hA := jk_mul_sub_one (qi * qi) k
   have hB := jk_mul_sub_one ((q : K) * q) (k + 1)
   have hqi : qi * (q : K) = 1 := by simp
@@ -230,7 +229,7 @@ theorem lam_mul_eq (k : ℕ) :
   linear_combination ((q : K) * q - 1) * jk ((q : K) * q) (k + 1) * hA' +
     ((q : K) * q * (((q : K) * q) ^ k - 1)) * hB
 
-theorem lam_injective_of_not_root (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
+theorem lam_injective_of_not_root [IsDomain K] (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
     {k n : ℕ} (hkn : k < n) : lam q n ≠ lam q k := by
   intro heq
   set p : K := (q : K) * q
@@ -261,7 +260,7 @@ theorem lam_injective_of_not_root (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠
     exact hp _ this
   exact mul_ne_zero hp0 (mul_ne_zero hv hw) key
 
-theorem coeff_jacobiPoly_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (n : ℕ) :
+theorem coeff_jacobiPoly_ne_zero [IsDomain K] (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (n : ℕ) :
     (jacobiPoly q n).coeff n ≠ 0 := by
   rw [coeff_jacobiPoly, prod_ne_zero_iff]
   intro k hk
@@ -295,6 +294,12 @@ theorem lam_sub_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1))) 
   rw [← key] at hR
   exact isUnit_of_mul_isUnit_left hR
 
+/-- The leading coefficient of `p_n` is a unit. -/
+theorem coeff_jacobiPoly_isUnit_of_one_sub (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
+    (n : ℕ) : IsUnit ((jacobiPoly q n).coeff n) := by
+  rw [coeff_jacobiPoly, IsUnit.prod_iff]
+  exact fun k hk => lam_sub_isUnit q hu (mem_range.mp hk)
+
 /-! ## Exhaustiveness -/
 
 /-- **The little q-Jacobi polynomials span `K[X]`.** -/
@@ -312,10 +317,7 @@ theorem jacobiPoly_span (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
       · have hk' : k = n := by omega
         subst hk'
         set c := (jacobiPoly q k).coeff k
-        have hc : IsUnit c := by
-          show IsUnit ((jacobiPoly q k).coeff k)
-          rw [coeff_jacobiPoly, IsUnit.prod_iff]
-          intro j hj; exact lam_sub_isUnit q hu (mem_range.mp hj)
+        have hc : IsUnit c := coeff_jacobiPoly_isUnit_of_one_sub q hu k
         have hrest : jacobiPoly q k - c • X ^ k ∈ degreeLT K k := by
           rw [mem_degreeLT, degree_lt_iff_coeff_zero]
           intro m hm
@@ -341,21 +343,24 @@ theorem lap_ev_jacobiPoly (n : ℕ) :
     lap q (ev q (jacobiPoly q n)) = lam q n • ev q (jacobiPoly q n) := by
   rw [← ev_Lp, Lp_jacobiPoly, map_smul]
 
+/-- **Orthogonality.** `h(p_m p_n) = 0` for `m ≠ n`. -/
 theorem haarState_jacobiPoly_orthogonal (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
     {m n : ℕ} (hmn : m ≠ n) :
     haarState q (ev q (jacobiPoly q m) * ev q (jacobiPoly q n)) = 0 := by
-  have hp := not_root_of_isUnit_one_sub hu
-  refine haarState_eigen_orthogonal q (qSqNum_isUnit q hu) (lap_ev_jacobiPoly q m) (lap_ev_jacobiPoly q n) ?_
+  refine haarState_eigen_orthogonal q (qSqNum_isUnit q hu) (lap_ev_jacobiPoly q m)
+    (lap_ev_jacobiPoly q n) ?_
   rcases Nat.lt_or_gt_of_ne hmn with h | h
-  · exact (lam_injective_of_not_root q hp h).symm
-  · exact lam_injective_of_not_root q hp h
+  · rw [← neg_sub]
+    exact (lam_sub_isUnit q hu h).neg
+  · exact lam_sub_isUnit q hu h
 
-/-- **Nonzero norms.** `h(p_n²) ≠ 0`. -/
-theorem haarState_jacobiPoly_sq_ne_zero (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
+/-- **The norms are units.** An ideal that contains `h(p_n²)` contains `h(p_n(ζ) Q(ζ))` for every
+`Q`, hence every coefficient of `p_n`, and the leading one is a unit. -/
+theorem haarState_jacobiPoly_sq_isUnit (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) * q) ^ (m + 1)))
     (n : ℕ) :
-    haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n)) ≠ 0 := by
-  intro h0
-  have hall : ∀ Q : K[X], haarState q (ev q (jacobiPoly q n) * ev q Q) = 0 := by
+    IsUnit (haarState q (ev q (jacobiPoly q n) * ev q (jacobiPoly q n))) := by
+  refine isUnit_of_forall_ideal fun I h0 => ?_
+  have hall : ∀ Q : K[X], haarState q (ev q (jacobiPoly q n) * ev q Q) ∈ I := by
     intro Q
     have hQ : Q ∈ Submodule.span K (Set.range (jacobiPoly q)) := by
       rw [jacobiPoly_span q hu]; trivial
@@ -364,11 +369,11 @@ theorem haarState_jacobiPoly_sq_ne_zero (hu : ∀ m : ℕ, IsUnit (1 - ((q : K) 
       obtain ⟨m, rfl⟩ := hx
       by_cases hmn : n = m
       · subst hmn; exact h0
-      · exact haarState_jacobiPoly_orthogonal q hu hmn
+      · rw [haarState_jacobiPoly_orthogonal q hu hmn]; exact I.zero_mem
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, mul_add, map_add, hx, hy, add_zero]
-    | smul a x _ hx => rw [map_smul, mul_smul_comm, map_smul, hx, smul_zero]
-  have hz := cartan_pairing_nondegenerate' q hu _ hall
-  exact coeff_jacobiPoly_ne_zero q (not_root_of_isUnit_one_sub hu) n (by rw [hz, coeff_zero])
+    | add x y _ _ hx hy => rw [map_add, mul_add, map_add]; exact I.add_mem hx hy
+    | smul a x _ hx => rw [map_smul, mul_smul_comm, map_smul]; exact I.mul_mem_left a hx
+  exact ⟨_, coeff_mem_of_haarState_mem q hu I _
+    (fun i => by simpa [ev, map_pow] using hall (X ^ i)) n, coeff_jacobiPoly_isUnit_of_one_sub q hu n⟩
 
 end QOU.AlgebraicSubstrate.OqSU2

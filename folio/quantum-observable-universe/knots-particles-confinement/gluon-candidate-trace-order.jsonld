@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gluon-candidate-trace-order",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gluon-candidate-trace-order",
+  "kind": "proposition",
+  "title": "Crossing number and trace size choose different gluon words",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-gluon-stabiliser-ledger"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gluon-candidate-trace-order"
+  ],
+  "tags": [
+    "gluon",
+    "markov-trace",
+    "operator-selection",
+    "braid-word"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy.gluon_candidates_strict_trace_ordering_dichotomy",
+  "text": "gluon-candidate-trace-order.md",
+  "provenance": "authored"
+}

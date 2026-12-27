@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Colour-tower recurrences and the $q$-Askey degree-span obstruction for the nucleon coloured Jones polynomials",
   lean: {
-    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_recurrence_items",
+    ref: "qou:QOU.MassTheory.MTower.NucleonColourTowerRecurrence.nucleon_colour_tower_statement",
     validation: "not_checked",
   },
   computation: {
@@ -29,6 +29,11 @@ export default proposition({
   ],
   tags: ["mass-tower", "coloured-jones", "q-holonomic", "q-bessel", "little-q-jacobi"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-26",
+      body: "Bean qou-faxu, item 1: new item (3). The five colour-one polynomials, formerly hard-coded definitions, are now proved to be the rank-2 Ocneanu-Turaev trace of the eleven-letter lift words: q^(15-2e(w)) ocneanuRankTrace R hqi 2 2 (w) = clearedJ1Word_w q over every commutative ring with q qi = 1 (clearedJ1WordA_eq_ocneanuRankTrace ... clearedJ1WordF_eq_ocneanuRankTrace), with the proton and neutron sums and the loop-normalised form (nucleon_colour_one_from_ocneanu_trace). The trace is computed from the Hecke relations, normalisation, tower, Markov and cyclicity theorems of HeckeTemperleyLieb.GeneralNOcneanuMarkovTraceTower through the normal-form lemmas of the new file HeckeTemperleyLieb/OcneanuTraceThreeStrand.lean. lean.ref moves to the bundle nucleon_colour_tower_statement (items 1-2 and item 3). Axioms: propext, Classical.choice, Quot.sound. Still open (bean qou-faxu item 2): the colour-k coloured Jones of the closures for k >= 2 and the extreme-degree laws, which item (2) keeps as hypotheses.",
+    },
     {
       kind: "status",
       date: "2026-12-11",

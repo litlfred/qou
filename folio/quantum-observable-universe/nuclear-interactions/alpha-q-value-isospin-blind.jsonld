@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-alpha-q-value-isospin-blind",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alpha-q-value-isospin-blind",
+  "kind": "proposition",
+  "title": "A binding law $c\\,A + g(N - Z)$ gives every nucleus the same $\\alpha$-decay energy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-seniority-alpha-preformation-and-qalpha-split"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-alpha-q-value-isospin-blind"
+  ],
+  "tags": [
+    "alpha-decay",
+    "q-value",
+    "binding-energy"
+  ],
+  "leanRef": "qou:QOU.Nuclear.AlphaQInheritance.qalpha_const_of_affine_isospin",
+  "text": "alpha-q-value-isospin-blind.md",
+  "provenance": "authored"
+}

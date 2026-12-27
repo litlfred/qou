@@ -112,6 +112,7 @@ def main() -> int:
     _y_strs = _prov.get("y_star_str")
     if _y_strs and len(_y_strs) >= 6:
         import mpmath as _mp
+        # float64-intentional: not float64 -- y_star_str are the solver's full-precision decimal strings from provenance, parsed straight to mpf
         _bs_str = _mp.nstr(abs(sum(_mp.mpf(_y_strs[i]) for i in (3, 4, 5))), 50)
     else:
         _bs_str = repr(abs(binding_shadow))

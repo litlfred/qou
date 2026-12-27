@@ -11,6 +11,7 @@
     "file": "arxiv-2611.04022v1.pdf",
     "sha256": "4ea1969b5b37b9e71ad941ff4c9e88631cf6011af772136bda7d7ffaddbcc3b7",
     "bytes": 555977,
+    "mtime": null,
     "mimetype_sniffed": "application/pdf",
     "mimetype_source": "magic-bytes"
   },
@@ -150,5 +151,20 @@
       "title": "25. Coefficients in an arbitrary bimodule",
       "page": 58
     }
-  ]
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2611.04022v1"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record and its outline."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
 }

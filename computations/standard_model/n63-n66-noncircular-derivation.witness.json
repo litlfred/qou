@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T08:16:02.098292+00:00",
-  "commitSha": "b178b1c7f802a6b39d766201fab0bf6d37177ad6",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-26T17:08:43.055364+00:00",
+  "commitSha": "7266331ac05e3c542eb943d9db13801fba5e5d18",
   "assertions": [
     {
       "name": "sympy_all_seven_n63_n66_ring_identities_zero_defect",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 392,
+  "durationMs": 21,
   "computation": "n63-n66-noncircular-derivation",
   "scriptFile": "n63_n66_noncircular_derivation_probe.py",
   "scriptHash": "de14cdb49120",
@@ -66,12 +66,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -611,5 +612,7 @@
         }
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

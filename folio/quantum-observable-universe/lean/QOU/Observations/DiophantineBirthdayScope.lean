@@ -5,7 +5,8 @@
 
   ═══ THE CONJECTURE, AND A PROBLEM WITH ITS SHAPE ═══
 
-  `QOU/AppendixSurreals/DiophantineBirthday.lean` carries `conj:diophantine-birthday`,
+  The module `DiophantineBirthday.lean` (in the Recycle Bin, fsh-guts/retired-blocks/diophantine-birthday)
+  carried the retired birthday-trajectory conjecture,
   glossed as *"Algebraic vs transcendental numbers are separated by birthday trajectory"*,
   with Liouville and Roth as the motivating content.
 
@@ -103,7 +104,7 @@ matter how the predicate is chosen. -/
 phrased in terms of the birthday alone — thresholds, limit/successor tests, anything.
 
 Combined with Conway's `birthday(√2) = ω = birthday(π)` (cited in the header, not
-derivable from these axioms), this is why `conj:diophantine-birthday` cannot be a
+derivable from these axioms), this is why the retired birthday-trajectory conjecture cannot be a
 statement about `birthday ∘ ofReal`. -/
 theorem no_birthday_only_separation {a b : ℝ}
     (h : birthday (ofReal a : K) = birthday (ofReal b : K)) :
