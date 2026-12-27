@@ -8,8 +8,8 @@ import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.MaxCoord
 # Every ideal triangulation gives neighbourhoods of the cusps
 
 Let `Y` cover a space `M` glued from ideal tetrahedra, with the orbits of `Γ` as fibres. The points of `M` with a barycentric
-coordinate greater than `1/2` form a neighbourhood of the ideal vertices. The components of its preimage in `Y` are cusp
-neighbourhoods. So the cusps are determined by the triangulation, and no hypothesis on the ends of `M` is needed.
+coordinate greater than `1/2` form a neighbourhood of the ideal vertices. Its preimage in `Y` is the set `ends p`, and the
+components of `ends p` are cusp neighbourhoods. So the cusps are determined by the triangulation, and no hypothesis on the ends of `M` is needed.
 
 **Why.** `Γ` permutes the components. The points with all coordinates at most `1/2` form a compact part of each tetrahedron,
 and there are finitely many tetrahedra.
@@ -24,12 +24,30 @@ namespace QOU.HyperbolicVolume.TopologicalGluing
 open Set Topology QOU.Core.IdealGluingCombinatorics MathlibExt.CuspChains
 open scoped Pointwise
 
-/-- **Cusp neighbourhoods from an ideal triangulation.** -/
+/-- The points of `Y` over the ends of the tetrahedra: some barycentric coordinate is greater than `1/2`. -/
+def ends {Y : Type} {n : ℕ} {G : Gluing n} (p : Y → GluedSimplices G) : Set Y :=
+  {y | ∃ (i : Fin n) (x : IdealSimplex) (v : Fin 4), 1 / 2 < x.1 v ∧ p y = Quot.mk _ (i, x)}
+
+/-- **Cusp neighbourhoods from an ideal triangulation**: the components of the set `ends p`. -/
 theorem exists_cuspNbhds {Γ Y : Type} [Group Γ] [TopologicalSpace Y] [LocallyConnectedSpace Y] [MulAction Γ Y]
     [ContinuousConstSMul Γ Y] {n : ℕ} {G : Gluing n} (hG : G.WellFormed) {p : C(Y, GluedSimplices G)}
     (hc : IsCoveringMap p) (hs : Function.Surjective p) (hp : ∀ y y', p y = p y' ↔ ∃ γ : Γ, γ • y = y') :
-    ∃ (S : Type) (_ : MulAction Γ S) (B : S → Set Y), CuspNbhds Γ B := by
-  obtain ⟨f, hf, -⟩ := exists_maxCoord hG
+    ∃ S : SubMulAction Γ (Set Y), (∀ C, C ∈ S ↔ ∃ y ∈ ends p, C = connectedComponentIn (ends p) y) ∧
+      CuspNbhds Γ fun C : S => (C : Set Y) := by
+  obtain ⟨f, hf, -, hf'⟩ := exists_maxCoord hG
+  have hNf : ends p = {y | 1 / 2 < f (p y)} := by
+    ext y
+    constructor
+    · rintro ⟨i, x, v, hv, hy⟩
+      show 1 / 2 < f (p y)
+      rw [hy]; exact hv.trans_le (hf (i, x) v)
+    · intro hy
+      obtain ⟨⟨i, x⟩, hx⟩ := Quot.exists_rep (p y)
+      obtain ⟨v, hv⟩ := hf' (i, x)
+      have hy' : 1 / 2 < f (p y) := hy
+      rw [← hx, hv] at hy'
+      exact ⟨i, x, v, hy', hx.symm⟩
+  rw [hNf]
   let N : Set Y := {y | 1 / 2 < f (p y)}
   have hN : IsOpen N := isOpen_lt continuous_const (f.continuous.comp p.continuous)
   have hγN : ∀ (γ : Γ) y, y ∈ N → γ • y ∈ N := fun γ y hy => by
@@ -51,7 +69,7 @@ theorem exists_cuspNbhds {Γ Y : Type} [Group Γ] [TopologicalSpace Y] [LocallyC
   have hdisj : ∀ (C C' : S) (z : Y), z ∈ C.1 → z ∈ C'.1 → C = C' := by
     rintro ⟨_, y, h1, rfl⟩ ⟨_, y', h2, rfl⟩ z hz hz'
     exact Subtype.ext ((connectedComponentIn_eq hz).trans (connectedComponentIn_eq hz').symm)
-  refine ⟨S, inferInstance, fun C => C.1, ?_, fun γ _ _ hy => smul_mem_smul_set hy, fun h h' => hdisj _ _ _ h h', ?_⟩
+  refine ⟨S, fun _ => Iff.rfl, ?_, fun γ _ _ hy => smul_mem_smul_set hy, fun h h' => hdisj _ _ _ h h', ?_⟩
   · rintro ⟨_, y, h1, rfl⟩
     exact hN.connectedComponentIn
   · choose y hy using fun i : Fin n => hs (Quot.mk _ (i, centre))

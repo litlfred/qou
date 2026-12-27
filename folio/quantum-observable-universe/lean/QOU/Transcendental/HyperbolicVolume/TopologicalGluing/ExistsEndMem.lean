@@ -27,7 +27,7 @@ theorem exists_end_mem {S Y : Type*} [TopologicalSpace Y] {B : S → Set Y} (hB 
     {i : Fin n} {s : IdealSimplex → Y} (hs : Continuous s) (hps : ∀ x, p (s x) = Quot.mk _ (i, x)) :
     ∃ c : Fin 4 → S, ∃ e > 0, ∀ v, (∀ x : IdealSimplex, 1 - e < x.1 v → s x ∈ B (c v)) ∧
       ∀ e' > 0, ∃ x : IdealSimplex, 1 - e' < x.1 v := by
-  obtain ⟨f, hf, hf1⟩ := exists_maxCoord hG
+  obtain ⟨f, hf, hf1, -⟩ := exists_maxCoord hG
   obtain ⟨e, he, h1⟩ : ∃ e > 0, ∀ v (x : IdealSimplex), 1 - e < x.1 v → ∃ c, s x ∈ B c := by
     obtain ⟨m, hm1, hm⟩ : ∃ m < 1, ∀ y ∈ K, f y ≤ m := by
       rcases K.eq_empty_or_nonempty with h | h

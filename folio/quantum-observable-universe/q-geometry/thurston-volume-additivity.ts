@@ -34,7 +34,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-27",
-      body: "The volume of a representation is now defined as the signed sum, and its independence is proved in Lean for every cusped manifold, hyperbolic or not: `TopologicalGluing.exists_cusps_sum_iVol_eq` (the cusps come from the triangulation) and `TopologicalGluing.sum_iVol_eq_triangulations`. The homology statement `exists_unit_homologous` holds over every commutative ring. Francaviglia's integral of a pulled-back volume form is no longer used.",
+      body: "The volume of a representation is now defined as the signed sum, and its independence is proved in Lean for every cusped manifold, hyperbolic or not: `TopologicalGluing.mul_sum_iVol_eq` (equal sums for two triangulations with the orientation of the manifold) and `TopologicalGluing.exists_cusps_mul_sum_iVol_eq` (the same, with the cusps defined by the first triangulation). The homology statement `smul_sub_smul_mem_bd` holds over every commutative ring. Francaviglia's integral of a pulled-back volume form is no longer used.",
     },
     {
       kind: "status",

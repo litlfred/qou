@@ -37,7 +37,7 @@ theorem exists_orientation_tileCycle (R : Type) [CommRing R] {n : ℕ} {G : Glui
       ∀ K : Set (GluedSimplices G), IsCompact K → ∃ r₀, ∀ r ≥ r₀, tileCycle R G r ∈ relCyc (onSetCpx R (inS Kᶜ)) 2 ∧
         ∀ x ∈ K, ∀ hu : tileCycle R G r ∈ relCyc (onSetCpx R (inS ({x}ᶜ : Set (GluedSimplices G)))) 2,
           relCls _ 2 ⟨tileCycle R G r, hu⟩ = o.μ x := by
-  obtain ⟨f, hf, hf1⟩ := exists_maxCoord hG
+  obtain ⟨f, hf, hf1, -⟩ := exists_maxCoord hG
   have hst : ∀ e : ℝ, 0 < e → ∃ r₀, Stable (tileCycle R G) {y | f y < 1 - e} r₀ := fun e he =>
     tileCycle_spec R hG he fun j v x hx => by
       show ¬ f _ < 1 - e

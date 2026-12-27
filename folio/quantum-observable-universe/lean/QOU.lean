@@ -1774,6 +1774,7 @@ import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
+import MathlibExt.CoveringCompHomeomorph
 import MathlibExt.Kesten.TorusCharacters
 import MathlibExt.WeightedProductBound
 import MathlibExt.WronskianHeight
@@ -8124,6 +8125,7 @@ import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.DeckMemOfLift
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.Defs
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsCuspNbhds
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsCusps
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsDegrees
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsEnd
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsEndMem
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.ExistsIdealVertices
@@ -8135,6 +8137,7 @@ import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HalfTile
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HalfTileSign
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HalfTileUnit
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HomologousHyperbolic
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HomologousOriented
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.HomologousTriangulations
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.InteriorPoint
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.MaxCoord
@@ -8147,10 +8150,13 @@ import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.SumLabels
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.Tile
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileClass
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileCycle
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileCycleClass
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileDegree
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileLabels
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.TileOrientation
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeHyperbolic
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeOfRepresentation
+import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeOriented
 import QOU.Transcendental.HyperbolicVolume.TopologicalGluing.VolumeWithoutCusps
 import QOU.Transcendental.HyperbolicVolume.Torus.CommonCusp
 import QOU.Transcendental.HyperbolicVolume.Torus.FiniteVolume

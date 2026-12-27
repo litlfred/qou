@@ -43,9 +43,14 @@ not be hyperbolic.
 * `exists_cuspNbhds`: a triangulation determines the cusps and neighbourhoods of them (`ExistsCuspNbhds`)
 * `exists_lifts_cusps`: the ends of the tetrahedra lie at cusps (`ExistsCusps`)
 * `exists_orientation_tileCycle`: an oriented gluing orients the manifold (`TileOrientation`)
-* `exists_unit_homologous`: two ideal triangulations have homologous cycles, over any commutative ring
-  (`HomologousTriangulations`); `CuspSystem.exists_unit_homologous` for hyperbolic manifolds (`HomologousHyperbolic`)
-* `sum_iVol_eq_triangulations`: so both compute the volume of every representation (`VolumeOfRepresentation`);
-  `CuspSystem.sum_iVol_eq_triangulations` for hyperbolic manifolds (`VolumeHyperbolic`)
-* `exists_cusps_sum_iVol_eq`: the same with no hypothesis on the ends (`VolumeWithoutCusps`)
+* `HasDegree`, `exists_hasDegree`: the degree of a tetrahedron in an oriented manifold is a unit (`TileDegree`)
+* `smul_sub_smul_mem_bd`: the cycles of two ideal triangulations of an oriented manifold are homologous in the ratio of their
+  degrees, over any commutative ring (`HomologousOriented`)
+* `mul_sum_iVol_eq`: so both compute the volume of every representation, with no sign if both have the orientation of the
+  manifold (`VolumeOriented`)
+* `exists_cusps_mul_sum_iVol_eq`: the same with no hypothesis on the ends (`VolumeWithoutCusps`)
+* `exists_unit_homologous`, `sum_iVol_eq_triangulations`: the same with no orientation chosen, up to a unit or a sign
+  (`HomologousTriangulations`, `VolumeOfRepresentation`)
+* `CuspSystem.exists_unit_homologous`, `CuspSystem.sum_iVol_eq_triangulations`: the special case of hyperbolic manifolds
+  (`HomologousHyperbolic`, `VolumeHyperbolic`)
 -/
