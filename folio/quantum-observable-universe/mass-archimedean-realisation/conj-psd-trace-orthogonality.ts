@@ -1,13 +1,15 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:psd-trace-orthogonality",
-  title:
-    "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
-  lean: { ref: "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms" },
-  uses: ["prop:atom-braid-word-commutative"],
+export default proposition({
+  label: "prop:psd-trace-orthogonality",
+  renamedFrom: ["conj:psd-trace-orthogonality"],
+  title: "No Wedderburn block of a nuclear braid is both trace-dominant and PSD-dominant",
+  lean: { ref: "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal", validation: "leanok" },
+  uses: ["def:dominant-blocks", "prop:schur-weyl-mass-decomposition"],
+  proofs: ["prf:psd-trace-orthogonality"],
   cites: [],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Restated and proved (bean qou-0d7z). The trace-dominant block, the PSD-dominant block and the nuclear braid are now defined in def:dominant-blocks; the disjointness is `nucleus_traceOrthogonal` (general form `BlockLowerBound.traceOrthogonal`), the trace-dominant block is `BlockLowerBound.isTraceDominant_iff`, and part (c) is `NucleonPSDDominant.nucleon_isPSDDominant_iff`. The former clause that PSD-dominant partitions have three rows or more is false: part (c) gives (2,1) for one nucleon, and exploratory float runs at q = 1.10998 give two rows also for the deuteron (5,1) and helium-3 (8,1), three rows for the triton (6,2,1) and helium-4 (9,2,1). The runs of 2026-05-25 below used an earlier word. The oddness of the number of crossings matters: for the six-letter Borromean word at q = 1 the braid acts as 1 on every block, so every block is PSD-dominant. The shorter atom word of def:atom-word has 7A - 1 crossings and is covered by part (b) for even A only." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"**Lean statement.** `emptyDecomp A` takes both shape families empty and the separation bound equal to $10^{2A-3}$, and meets every field of `PSDTraceOrthogonalDecomp A`. `psdTraceOrthogonalityHolds_vacuous` says the conjecture carrier `PSDTraceOrthogonalityHolds` is inhabited with no Hecke-algebra input. So the Lean class records no content; a faithful version must define the two families from $|y_\\lambda(q)|$ and the PSD obstruction (conjecture audit M2, 2026-11-28).\"" },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
@@ -63,9 +65,6 @@ export default conjecture({
     "wedderburn-decomposition",
     "markov-trace",
     "psd-cone",
-    "shape-class-orthogonality",
     "hecke-algebra",
-    "open-conjecture",
-    "bar-involution",
   ],
 });

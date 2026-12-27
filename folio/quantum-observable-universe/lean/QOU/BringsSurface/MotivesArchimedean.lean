@@ -139,6 +139,32 @@ structure ArchimedeanRealizationFunctor where
   archPostProc : ℝ → ℝ
   /-- Real-valued realization `R_top : Motive → ℝ`. -/
   realize : Motive → ℝ
+  /-- Compatibility: `R_top = π_∞ ∘ (ℤ → ℝ) ∘ χ_top`. Without it `realize`
+      would be unconstrained; this is the composite the block states (the block copy called the map
+      `archimedeanProjection`).
+      (Merged from the block's own copy, binned 2026-12-27.) -/
+  compat_integer : ∀ x : Motive, realize x = archPostProc (Int.cast (eulerChar x))
+
+/-- **Determination.** `realize` is fixed by `eulerChar` and
+    `archPostProc` through `compat_integer`. -/
+theorem archimedean_realize_determined
+    (R : ArchimedeanRealizationFunctor) (x : R.Motive) :
+    R.realize x = R.archPostProc (Int.cast (R.eulerChar x)) :=
+  R.compat_integer x
+
+/-- **Pointwise uniqueness.** Two realizations on a common `Motive` type
+    with the same `eulerChar` and `archPostProc` agree on every
+    motive. -/
+theorem archimedean_realize_pointwise_unique
+    (R R' : ArchimedeanRealizationFunctor)
+    (hM : R.Motive = R'.Motive)
+    (hE : ∀ x : R.Motive, R.eulerChar x = R'.eulerChar (hM ▸ x))
+    (hP : R.archPostProc = R'.archPostProc)
+    (x : R.Motive) :
+    R.realize x = R'.realize (hM ▸ x) := by
+  rw [archimedean_realize_determined R x,
+      archimedean_realize_determined R' (hM ▸ x),
+      hP, hE x]
 
 /-! ## Vol(K) factorization through the fibre functor τ -/
 

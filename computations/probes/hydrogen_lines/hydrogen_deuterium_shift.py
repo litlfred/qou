@@ -4,6 +4,7 @@ import json, os
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from mpmath import mp, mpf
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 with mp.workdps(40):
     MP_ME = mpf(_codata_value("proton-electron mass ratio")); MD_ME = mpf("3670.482967655")   # CODATA 2022
     rmH = 1 / (1 + 1 / MP_ME); rmD = 1 / (1 + 1 / MD_ME)
@@ -24,4 +25,4 @@ with mp.workdps(40):
         print(rows[-1])
     json.dump(q0_stamped(dict(m_d_over_m_e=str(MD_ME), rows=rows, source="NIST ASD v5.12 H I and D, doi:10.18434/T4W30F, retrieved 2026-12-12; CODATA 2022 m_d/m_e", status="diagnostic, nothing wired"), "independent",
               reason="reads no value of q0: reduced-mass H/D isotope shift from CODATA 2022 m_p/m_e and m_d/m_e against NIST ASD"),
-              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-deuterium-shift.witness.json"), "w"), indent=1)
+              open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hydrogen-deuterium-shift.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

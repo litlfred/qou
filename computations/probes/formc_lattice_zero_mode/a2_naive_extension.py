@@ -16,6 +16,7 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import lattice_zero_mode_probe as P  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 S_ALL = [2, 4, 8, 16, 32, 64, 128, 256]
 
@@ -68,8 +69,8 @@ def main():
         "L1_holds": L1,
         "wall_seconds": int(time.time() - t0),
     }
-    (HERE / "lattice-zero-mode-a2.witness.json").write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({"L1_per_x": verdict, "L1_holds": L1}, indent=1))
+    (HERE / "lattice-zero-mode-a2.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps({"L1_per_x": verdict, "L1_holds": L1}, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

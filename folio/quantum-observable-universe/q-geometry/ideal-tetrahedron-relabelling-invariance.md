@@ -26,7 +26,7 @@ which say that the second edge parameter of the relabelled tetrahedron is the th
 
 **Where it is used**
 
-It is what makes the $5_2$ volume expression a theorem rather than a coincidence. SnapPy's triangulation of $5_2$ has shapes $(y_1,\; 1/(1-y_1),\; y_1)$ — the middle tetrahedron carries the **second edge parameter** of $y_1$, not $y_1$ itself. With relabelling invariance the total $3\,D(y_1)$ follows from the actual shapes.
+It is what makes the $5_2$ volume expression a theorem rather than a coincidence. SnapPy's triangulation of $5_2$ has shapes $(y_1,\; 1/(1-y_1),\; y_1)$: the middle tetrahedron carries the **second edge parameter** of $y_1$, not $y_1$ itself. With relabelling invariance the total $3\,D(y_1)$ follows from the actual shapes.
 
 **The law of sines**
 

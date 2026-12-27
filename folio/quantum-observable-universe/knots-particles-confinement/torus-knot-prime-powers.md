@@ -28,7 +28,7 @@ $$
   T_{2,3} \in \{T_{2,n}\}_{n \text{ odd}} \qquad\text{and}\qquad T_{3,2} \in \{T_{3,p^k}\}_{p \neq 3}.
 $$
 
-The trefoil is the unique generator at the intersection of the $m = 2$ (leptonic) and $m = 3$ (quark) families. It places the trefoil in both families. It does not make the trefoil the :refterm[up quark]{#up-quark}'s knot type: by the [knot–particle dictionary](#rem:knot-particle-dictionary) the up quark is an unknot strand of $\mathcal{B}_3$ whose lepton partner is the trefoil.
+The trefoil is the unique generator at the intersection of the $m = 2$ (leptonic) and $m = 3$ (quark) families. This does not make the trefoil the :refterm[up quark]{#up-quark}'s knot type: by the [knot–particle dictionary](#rem:knot-particle-dictionary) the up quark is an unknot strand of $\mathcal{B}_3$ whose lepton partner is the trefoil.
 
 | Family | Generators from trefoil seed |
 |--------|----------------------------|

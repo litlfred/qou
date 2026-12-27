@@ -81,30 +81,30 @@ and
    [algebraic-geometric equivalence](#conj:algebraic-geometric-dilog-equivalence)'s
    pole-to-cusp bijection, the algebraic root $x = q_0^{-k}$ matches
    cusp $k$, and Step 2 identifies the singularity of the algebraic
-   $\Phi_n$ with the singularity of $\mathrm{Li}_2$ at $z_k$ — which
-   by Step 3 is the cusp-completeness condition. $\square$
+   $\Phi_n$ with the singularity of $\mathrm{Li}_2$ at $z_k$. By
+   Step 3 this is the cusp-completeness condition. $\square$
 
 **Implication for the Newton–Raphson solver**
 
 The conjecture has a **direct computational consequence**: the zeros
 $\{q_0^{-k}\}$ of the algebraic denominator are the **exact initial
 seed values** for the Newton–Raphson solver of the Thurston gluing
-equations on the active JSJ piece. The pipeline is:
+equations on the active JSJ piece. The procedure is:
 
 1. The algebraic engine computes $\Phi_n(x; q_0)$ as a rational
    function.
 2. Extract the $n$ roots of its denominator $(x; q_0)_n$:
    $\{q_0^{-k} : k = 0, \dots, n-1\}$.
-3. Pass the roots across the WASM boundary to the SnapPy kernel.
+3. Pass the roots to SnapPy.
 4. Use the roots not as a universal constant but as the **initial
    guesses** for the Newton–Raphson solver.
 
 By Steps 1–4 of the proof sketch above, the algebraic seeds sit
 **near** the cusp-completeness solution of the Thurston gluing
-equations — only the gluing residuals from the active transient
+equations; only the gluing residuals from the active transient
 crossings differ from zero. The solver converges in $O(1)$ Newton
 steps per cusp (empirically $\approx 10$ steps to machine precision
-across depths $n = 1, \dots, 3$, see witness below), instead of the
+across depths $n = 1, \dots, 3$, as reported below), instead of the
 $O(\log\epsilon^{-1})$ steps needed when starting from a generic
 universal $z_q$. The Newton step also avoids local-minimum traps,
 because the algebraic poles are **isolated** in the cusp variety.
@@ -115,10 +115,9 @@ converges at depths $n = 1, 2, 3$ to a complex critical
 point with residual $\lesssim 10^{-13}$ in 9–11 iterations,
 empirically supporting the $O(1)$ claim.
 
-**Relation to existing PL/JSJ infrastructure**
+**Relation to the JSJ bridge**
 
 This conjecture is the **shared-denominator** statement that the
-existing
 ([Φ$_q$-tower JSJ bridge](#rem:phi-q-tower-jsj-bridge)) already
 asserts implicitly: the JSJ piecewise sum
 $\sum_S \mathrm{Vol}(K_S)$ is computed from the algebraic

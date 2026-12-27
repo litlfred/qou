@@ -7,8 +7,11 @@ $$
 $$
 
 **Step 1.** Three 4-term $\gamma\gamma$ collisions produce three quark-antiquark pairs.
+
 **Step 2.** The operator $\mathcal{B}_3$ confines the three quarks $(\mathfrak{u}_1, \mathfrak{u}_2, \mathfrak{d}_3)$.
+
 **Step 2b.** The LP-derived gluon stabilises the confined state. This yields the proton normal form.
+
 **Step 3.** The proton is joined to the electron word $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ (closure: the Hopf link) by the electromagnetic crossing $\sigma_0$:
 
 $$

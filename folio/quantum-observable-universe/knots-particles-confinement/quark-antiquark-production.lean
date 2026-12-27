@@ -66,12 +66,15 @@ theorem quark_antiquark_production_witness {R : Type*} [CommRing R]
     (hopfTrefoilNFCoeffs q).2.1 = (hopfTrefoilNFCoeffs q).2.2.1 :=
   rfl
 
-/-- Top-level Prop alias matching the manifest `lean.ref`
-    `qou:QOU.Archimedean.QuarkAntiquarkProduction`: the residual-electron
+/-- The claim this file proves, as one `Prop`. It used to be named
+    `QuarkAntiquarkProduction`, the same full name as the library structure in
+    `QOU/MassTheory/QuarkAntiquarkProduction.lean`, and so it shadowed it for the block's `lean.ref`. Renamed
+    2026-12-27 (owner ruling "One definition, best form wins"); the block now
+    resolves to the library structure. The claim: the residual-electron
     coefficient of `L₊ · e⁻` is `h²` while the leading hadronic
     coefficient is `1`. -/
 -- Ref: [leitner2026] Chapter 6, §3b
-def QuarkAntiquarkProduction : Prop :=
+def hopfTrefoilNFClaim : Prop :=
   ∀ {R : Type} [inst : CommRing R] (q : Rˣ),
     (hopfTrefoilNFCoeffs q).1 = 1 ∧
     (hopfTrefoilNFCoeffs q).2.2.2 = (heckeH q) ^ 2
