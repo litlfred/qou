@@ -1,14 +1,13 @@
 ---
 # qou-0vet
-$schema: bean/1.0.0
 title: Port the Jimbo gl_d stack to Module.End so QuantumGLWeightsRing drops its Matrix bridge
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - hecke-core
 created_at: 2026-12-15T15:16:59Z
-updated_at: 2026-12-25T16:55:00Z
+updated_at: 2026-12-27T02:49:07Z
 parent: qou-k4oq
 ---
 
@@ -44,3 +43,5 @@ Done-when item 1 (WeightsRing 0 Matrix tokens) needs `rhoGL`, `braidEnd`, `raise
 
 ## Check 2026-12-25 19:25Z (thread "Port the QuantumSl2 R-matrix chain to Module.End")
 QuantumGLWeightsRing.lean has 0 matrix-use tokens on main (no baseline row; `endOf` is `LinearMap.toMatrixAlgEquiv'.symm`, which the ratchet does not count), and the native operators plus bridges are on main (#19286, #19325, #19386, #19442, #19495; Jantzen retirement #19497 ready). The measurable done-when items hold. The one remainder is the postponed definitions switch (rhoGL/braidEnd/raiseEnd/lowerEnd := native operators, drop `endOf`; ~30 proof lines across the importers listed above). It is still postponed: no owner tap, and the importers are in active use by another swarm.
+
+2026-12-27: closed as done (owner card). QuantumGLWeightsRing.lean has 0 Matrix tokens since #15108; a137864 (QuantumGLWeightsRingEnd) proves braidEnd/raiseEnd/lowerEnd/cartanEnd/rhoGL equal the native Module.End operators. Re-pointing definitions (147 dependents) declined; consumers move lemma by lemma as needed.
