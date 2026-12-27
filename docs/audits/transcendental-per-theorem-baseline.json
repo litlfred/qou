@@ -331,7 +331,6 @@
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": 4,
   "QOU/Transcendental/MathlibExt/CorrectedTrapezoid.lean": 1,
   "QOU/Transcendental/MathlibExt/DilogPartBBoundarySeed.lean": 1,
-  "QOU/Transcendental/MathlibExt/DilogReflection.lean": 4,
   "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": 7,
   "QOU/Transcendental/MathlibExt/DirichletL.lean": 1,
   "QOU/Transcendental/MathlibExt/EllipticAnnulusWinding.lean": 1,
