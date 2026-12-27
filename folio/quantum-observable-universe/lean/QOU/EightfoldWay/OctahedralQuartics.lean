@@ -21,7 +21,8 @@ signed permutations. Everything here is over a commutative ring.
 * `singular_pow`: at a common zero of the three partial derivatives of
   `x⁴+y⁴+z⁴ + t (x²y²+y²z²+z²x²)`, one has `8 (t+1)(t+2)(t-2)² x⁷ = 0`, and the same for `y`, `z`.
   So the curve is smooth when `2`, `t+1`, `t-2`, `t+2` are units (`smooth_of_isUnit`).
-* `singular_neg_two`, `singular_two`, `singular_neg_one`: the three excluded values are singular.
+* `singular_neg_two`, `singular_two`, `singular_neg_one`: the three excluded values are singular;
+  `quartic_two`, `quartic_neg_two` are a double conic and four lines.
 * `no_stable_pair`: if a quarter turn and the cyclic permutation preserve a pair of lines, then the
   spanning vectors are killed by `2`. In particular there is no invariant line.
 
@@ -225,6 +226,15 @@ theorem smooth_of_isUnit [IsReduced R] {t x y z : R} (h2 : IsUnit (2 : R)) (h1 :
 theorem singular_neg_two : quartic (-2 : R) 1 1 0 = 0 ∧ dq (-2 : R) 1 1 0 = 0
     ∧ dq (-2 : R) 1 0 1 = 0 ∧ dq (-2 : R) 0 1 1 = 0 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [quartic, dq] <;> ring
+
+/-- At `t = 2` the form is a square: a conic counted twice. -/
+theorem quartic_two (x y z : R) : quartic 2 x y z = (x ^ 2 + y ^ 2 + z ^ 2) ^ 2 := by
+  simp only [quartic]; ring
+
+/-- At `t = -2` the form is a product of four linear forms. -/
+theorem quartic_neg_two (x y z : R) :
+    quartic (-2) x y z = -((x + y + z) * (-x + y + z) * (x - y + z) * (x + y - z)) := by
+  simp only [quartic]; ring
 
 /-- At `t = -1` the point `(1 : 1 : 1)` is singular. -/
 theorem singular_neg_one : quartic (-1 : R) 1 1 1 = 0 ∧ dq (-1 : R) 1 1 1 = 0 := by
