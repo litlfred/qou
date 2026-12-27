@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:32:00Z
-updated_at: 2026-12-27T05:35:00Z
+updated_at: 2026-12-27T05:40:00Z
 parent: qou-geoc
 ---
 
@@ -74,3 +74,14 @@ Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/circle-m
 The by-hand steps for q = 1 in `circle-match.md` (§2 and §4) have had their second reading, with no error found.
 
 Source: `/mnt/project-files/hbar-q-loops-2026-12-27/quantum-quadric.md`, with `quantum_quadric.py` and `QuantumQuadric.lean`.
+
+## q only as the time step, 2026-12-27
+
+After litlfred's message on Wick-rotated time steps. If q acts only as the step, Bring's surface need not be deformed.
+
+- The step by any unit q acts on the classical cone and commutes with every symmetry that keeps the weights (Lean).
+- Products of opposite weights, from the aether at q and from functions on the spin cover of Bring's unit tangent bundle, form an algebra. In it the aether's step by u is Bring's step by u⁻¹ (Lean, `step_eq_step_inv`). For this use the obstacle at q ≠ 1 is gone.
+- **Limit:** the proof works for any two graded algebras. It does not single out Bring, does not tie ħ to q, and nothing fixes the size of the tiling. Using it is a choice of setting.
+- The factor 2 (one strand is N = 1/2) needs one extra condition: tangent direction paired with tangent direction.
+
+Nothing is adopted. Source: `/mnt/project-files/hbar-q-loops-2026-12-27/time-step.md`, with `TurnStep.lean`.

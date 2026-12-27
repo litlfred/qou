@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T05:35:00Z
+updated_at: 2026-12-27T05:40:00Z
 parent: b9cj
 ---
 
@@ -71,6 +71,7 @@ This epic is the one place that lists every connection, its status, the routes t
 | A fall of 1/q per edge on the {5,4} tiling | with the forced shunt it holds at a vertex only if the side neighbours average the vertex value; on the lift the field falls faster | qou-geot, same source |
 | Bring's loop group as classical points of the quantum SL₂ at q ≠ 1 | in a commutative domain with q ≠ 1 and q² ≠ 1 every such point is diagonal, and the loop group is not commutative | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/circle-match.md` |
 | Bring's cubic in the quantum quadric with the two doublets V, V′ as strands, real q ≠ 1 | the ring is the quantum 2×2 matrices of determinant zero; the cubic's two-sided ideal leaves constant dimension 8 from degree 6 on (computed at four q), so points and not a curve | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/quantum-quadric.md` |
+| ħ tied to q by letting q act only as the time step on the classical cone | consistent, and Bring need not be deformed, but the argument works for any two graded algebras, so it singles out nothing | qou-geot; `/mnt/project-files/hbar-q-loops-2026-12-27/time-step.md` |
 | Schur–Weyl functors from 5-strand A₅ to the 3-strand coefficient | five candidates refuted | probes `gap_a4_T4` to `gap_a4_T12` |
 
 ## Conflicts between pages
