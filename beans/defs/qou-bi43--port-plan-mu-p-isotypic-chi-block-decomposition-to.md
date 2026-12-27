@@ -134,3 +134,6 @@ Not worked: a math derivation (mu-p isotypic chi-block port) on a theme card; ou
 
 ## 2026-12-27 14:55Z re-claimed (thread "Drain stability beans, slice 2 of 5", coordinator ask)
 Plan: exact-rational-q Rust kernel chi_mu_p_contributions_exact in hecke-engine/seminormal_exact.rs (one FFI call per shape+word), pyhecke-native binding, cross-check vs the sympy dict at several rational q.
+
+## 2026-12-27 17:00Z (thread "Drain stability beans, slice 2 of 5")
+Kernel done: hecke-engine seminormal_exact::chi_mu_p_contributions_exact + pyhecke-native 0.10.0 binding + probe derived_chi_catalogue_mu_p_rust_crosscheck.py (60/60 exact per-mu_p matches vs sympy at q0, 3/2, 7/5; sympy 5.8 s vs Rust 0.31 s). Commit a14ea315e8 in PR #20817. Left: wire Test 5-8 of derived_chi_catalogue_matrix_m.py onto the kernel (numerical-q route) after merge; symbolic Laurent output not provided (exact rational q only).
