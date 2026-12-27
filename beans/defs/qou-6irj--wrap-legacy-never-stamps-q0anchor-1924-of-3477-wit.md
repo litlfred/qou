@@ -2,13 +2,13 @@
 # qou-6irj
 $schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-27T19:12:53Z
+updated_at: 2026-12-27T19:34:12Z
 parent: qou-5vkl
 ---
 
@@ -205,3 +205,6 @@ Claimed by thread "Drain stability beans, slice 1 of 5" (session https://claude.
 Claimed by thread "Drain stability beans, slice 4 of 5" (session https://claude.ai/code/session_0151ZZJxDaqkf3G7UHniERYX). Released by slice 1 at 15:40Z.
 
 Re-measured on branch claude/project-thread-ss4mbr: 5157 witnesses, 849 without q0Anchor, **7** of those carry a q0 literal (was 384). The mechanism in the title is FIXED: build() now stamps q0Anchor/q0Value from payload evidence (resolve_q0_anchor_payload_first, bean qou-aj91), and wrap_legacy payloads go through build(). Verified with a throwaway wrap_legacy probe whose payload carries the proton q0: the witness comes out q0Anchor=proton with the 50-digit value. The 7 left all carry SEVERAL q values (pin comparisons, q sweeps, a complex-q intercept), which the resolver rightly refuses to collapse to one anchor. Working them now.
+
+## 2026-12-27 20:05Z done (PR #20785, a910447fdf)
+The title mechanism was already fixed on main (build() stamps from payload evidence, qou-aj91; wrap_legacy goes through build()). Of the 7 unstamped witnesses still carrying a q0 literal, 5 now declare their anchor in the producer and were re-run with no computed value moved: ksel2id-sw-identification and ksel2id-u1-promotion (comparison), probe-mup-dressing-attribution (comparison), delta-lambda-q-sweep-2row (proton), q-beta-complex-q-test1-phasea-v2 (muon, CAL-2 solved q0). Left: qbeta-decay-sdp-full-ck-derivation (producer refuses by design, C-frame input, qou-cds1) and qbeta-sp2-diagonal-crossing (producer crashes: Im u has no real solution at the proton pin now, im_vals[0][1] is None). 842 other unstamped witnesses carry no q0 literal; whether they depend on q0 is the q0 producer ratchet (qou-po7i) question, not this bean. Completed on merge of #20785.
