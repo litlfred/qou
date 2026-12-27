@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
-updated_at: 2026-12-26T21:50:00Z
+updated_at: 2026-12-27T01:00:00Z
 parent: qou-dtrs
 ---
 
@@ -39,3 +39,8 @@ Audit: docs/audits/2026-12-25-layer-spacing-exact-ladder.md (branch claude/h1e0-
 - PR #18423 is merged. PR #20166 (issue #20163): the twisted Dirac operator links no two lattice sites, so it gives no hopping of nucleons (`docs/audits/2026-12-26-dirac-operator-links-no-sites.md`).
 - Owner, 21:40:38Z: the hopping rule (touching sites, equal weight, constant wave free) is **not** adopted; keep looking for a derivation.
 - The bond e = q - sigma, summed over touching nucleons, moves a proton between sites; at q = 1 it is the contact Laplacian (Lean, not in the repo: `/mnt/project-files/first-principles-2026-12-24/nucleon-motion/bond-moves-proton.md`). It is part of the bond, so it is not an extra energy, and it moves no nucleon to an empty site. Bean stays open.
+
+## 2026-12-27 note from thread "Derive the Pauli ladder spacing"
+
+- PR #20166 is merged. PR #20323 (issue #20321, owner approved the merge 00:53:07Z): `QOU/Nuclear/BondMovesProton.lean` and `docs/audits/2026-12-27-bond-moves-proton.md`. The bond e = q - sigma moves a proton between nucleons (graph Laplacian at q = 1); the fall with distance is conditional on N47 and `CrossingStrandBondRangeHypothesis`.
+- Still open: a whole nucleon stepping to an empty site. A hop, a cost and a sign are not fixed; the paper has no definition of an empty site.
