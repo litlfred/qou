@@ -1,8 +1,9 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.MixedField
-import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.ContDiffLogDeriv
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftOfContDiff
 
 /-!
 # The mixed field of smooth maps is smooth
@@ -20,8 +21,8 @@ open QOU.Core.SlTwoEntries
 
 theorem contDiffAt_mixedField {β u : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (h : ∀ i j, ContDiffAt ℝ 2 (fun q => β q i j) p)
     (h' : ∀ i j, ContDiffAt ℝ 2 (fun q => u q i j) p) (i : Fin 3) : ContDiffAt ℝ 1 (fun q => mixedField β u q i) p := by
-  have a := contDiffAt_logDeriv h
-  have b := contDiffAt_logDeriv h'
+  have a := (IsLift.of_contDiffAt h).contDiffAt_logDeriv
+  have b := (IsLift.of_contDiffAt h').contDiffAt_logDeriv
   have t : ∀ k l, ContDiffAt ℝ 1 (fun q => tr (logDeriv β q k) (logDeriv u q l)) p := fun k l =>
     ((contDiffAt_const.mul ((a k 0).mul (b l 0))).add ((a k 1).mul (b l 2))).add ((a k 2).mul (b l 1))
   fin_cases i

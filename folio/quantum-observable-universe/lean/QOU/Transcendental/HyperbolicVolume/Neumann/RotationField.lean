@@ -31,7 +31,7 @@ theorem exists_rotationField {Γ : Subgroup SL2C} {u : (Fin 3 → ℝ) → SL2C}
     filter_upwards [hopen.mem_nhds hp, hβ.eventually] with q h1 h2 using hW q h1 β h2
   refine ⟨W, fun i p hp => ?_, fun γ hγ p hp i => ?_, fun p hp β hβ => ?_, fun p hp e he => ?_⟩
   · obtain ⟨β, hβ⟩ := hlift p hp
-    exact ((contDiffAt_sphereField hψ (contDiffAt_quat hβ.contDiffAt) i).congr_of_eventuallyEq
+    exact ((IsLift.contDiffAt_sphereField hψ hβ i).congr_of_eventuallyEq
       ((hWe p hp β hβ).mono fun q hq => congrFun hq i)).contDiffWithinAt
   · obtain ⟨β, hβ, β', hβ', hββ⟩ : ∃ β, IsLift u p β ∧ ∃ β', IsLift u (γ • p) β' ∧ ∀ᶠ q in 𝓝 p, β' (γ • q) = β q := by
       obtain ⟨β, hβ⟩ := hlift p hp
@@ -45,7 +45,7 @@ theorem exists_rotationField {Γ : Subgroup SL2C} {u : (Fin 3 → ℝ) → SL2C}
       have : (γ • p) 2 = QOU.Core.QuaternionPoincare.poincareExt γ p 2 := congrFun (mobiusSMul_of_mem hp) 2
       rw [this]; exact_mod_cast hdet
     have key := sphereField_of_comp (ψ := ψ) (X := fun q => quat (β q)) (X' := fun q => quat (β' q)) hφ
-      (fun i => (contDiffAt_quat hβ'.contDiffAt i).differentiableAt (by norm_num)) (hββ.mono fun q hq => congrArg quat hq) i
+      (fun i => (hβ'.contDiffAt_quat i).differentiableAt (by norm_num)) (hββ.mono fun q hq => congrArg quat hq) i
     rw [hW p hp β hβ, show W (γ • p) = _ from hW _ ((mobiusSMul_mem_iff γ p).2 hp) β' hβ', hφ.fderiv, ← hdet']
     linear_combination (p 2 : ℂ) ^ 3 * key
   · have h1 : ∀ᶠ q in 𝓝 p, IsUnitary (β q) := by
@@ -53,7 +53,7 @@ theorem exists_rotationField {Γ : Subgroup SL2C} {u : (Fin 3 → ℝ) → SL2C}
     have h2 : div W p = div (sphereField ψ fun q => quat (β q)) p := Finset.sum_congr rfl fun i _ => by
       have h3 : (fun q => W q i) =ᶠ[𝓝 p] fun q => sphereField ψ (fun q => quat (β q)) q i := (hWe p hp β hβ).mono fun q hq => congrFun hq i
       rw [h3.fderiv_eq]
-    rw [h2, div_sphereField (hψ.differentiable le_rfl _) (contDiffAt_quat hβ.contDiffAt) (h1.mono fun q hq => hq.dot_quat),
+    rw [h2, div_sphereField (hψ.differentiable le_rfl _) hβ.contDiffAt_quat (h1.mono fun q hq => hq.dot_quat),
       (density_eq_sig (fun i j => (hβ.contDiffAt i j).differentiableAt (by norm_num)) h1).2]
     push_cast; ring
   · rw [hW p hp _ (IsLift.const he)]

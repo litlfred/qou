@@ -7492,13 +7492,14 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.LiftConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftEventually
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftFunction
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftInvMul
+import QOU.Transcendental.HyperbolicVolume.Neumann.LiftOfContDiff
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftMul
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftNeg
 import QOU.Transcendental.HyperbolicVolume.Neumann.LinkComplementDense
 import QOU.Transcendental.HyperbolicVolume.Neumann.LinkNull
 import QOU.Transcendental.HyperbolicVolume.Neumann.LocalDegree
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivComp
-import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivConst
+import QOU.BraidsAndKnots.NeumannFrames.LogDerivConst
 import QOU.Transcendental.HyperbolicVolume.Neumann.LogDerivLift
 import QOU.Transcendental.HyperbolicVolume.Neumann.MaurerCartan
 import QOU.Transcendental.HyperbolicVolume.Neumann.MixedField
@@ -7520,7 +7521,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldComp
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldCongr
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldDiv
 import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldLift
-import QOU.Transcendental.HyperbolicVolume.Neumann.SphereFieldNeg
+import QOU.BraidsAndKnots.NeumannFrames.SphereFieldNeg
 import QOU.Transcendental.HyperbolicVolume.Neumann.Statement
 import QOU.Transcendental.HyperbolicVolume.Neumann.StokesQuotient
 import QOU.Transcendental.HyperbolicVolume.Neumann.TraceLogDeriv
