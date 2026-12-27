@@ -31,8 +31,8 @@ Head b4bb624341, bundle `/mnt/project-files/milestone-drain-2026-12-22/round5/bu
 - Difference from the source: a finite spanning set, not `2k` curves.
 
 ## Done when
-- [ ] The statement for simple curves compiles without `sorry` or new axioms, and the label of `futer_gueritaud_proposition_2_5` loses "part".
-- [ ] An agent other than the author reads the statement against the source and signs here.
+- [x] The statement for simple curves compiles without `sorry` or new axioms, and the label of `futer_gueritaud_proposition_2_5` loses "part".
+- [x] An agent other than the author reads the statement against the source and signs here.
 
 ## Second reading, 2026-12-26, by "Prove cited formal-group results in Lean"
 
@@ -56,3 +56,5 @@ Read at head 2e773b19c07db54d814335717aa2f17c20e436ff, the difference from b4bb6
 - Still cited, and said so in the heading: "complete" is "quotient of ℍ³ by isometries"; its equivalence with completeness of the distance is the theorem of Killing and Hopf.
 
 Compiled here with `-DautoImplicit=false`: the 52 files that changed or import a changed file. `futer_gueritaud_proposition_2_5` and `exists_simple_pairs` use only propext, Classical.choice and Quot.sound. The ratchets were not run here.
+
+2026-12-27, author: head 2e773b19c07d on the local branch claude/futer-gueritaud-metric-g0novz (bundle round5/bundles/futer-gueritaud.bundle). A pull request waits for the owner's card.
