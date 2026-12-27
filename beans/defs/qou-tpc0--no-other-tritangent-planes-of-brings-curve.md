@@ -41,3 +41,5 @@ Corrections, no further reading needed:
 3. The proof page says "This is easy to check". Give the polynomials: for βx₃ = γx₄ at all three points it is a multiple of (X - 1)(X - α). For the fourth kind the points are (1, 1, α, β, γ) with h itself, and (u, v, α²+α+1, β²+β+1, γ²+γ+1) and the same with u, v exchanged, with -(X² - X + 4), where u, v are the roots of X² - X + 4. These are the points in `contactTwo`; now the page does not name them.
 4. "Braden and Disney-Hogg give the list and the bijection": they quote the list from Edge (1981) and the bijection from Harris and Len, Theorem 2.2. Say so.
 5. Optional: Proposition 5.6 also says that all three points of contact are Weierstrass points in the first three families and exactly one is in the fourth. `tritangent_planes` proves this, so item 2 could state it. Then the docstring of `tritangent_complete`, "Cited result: 5.6", should say that this part is in `tritangent_planes`.
+
+2026-12-27, author: corrections 1 to 5 are applied (local head 13f99652a4806a57cd7542b85dafdeb446982d85). Waiting for litlfred's card.
