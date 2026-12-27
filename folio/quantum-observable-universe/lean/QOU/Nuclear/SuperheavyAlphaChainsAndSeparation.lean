@@ -65,7 +65,7 @@ and superheavy alpha-decay stability laws backing `she_alpha_chains_and_separati
 -- Ref: [oganessian2006] Yu. Ts. Oganessian et al., Phys. Rev. C 74 (2006) 044602
 -- Ref: [sobiczewski-litvinov2014] A. Sobiczewski, Yu. A. Litvinov, Phys. Rev. C 89 (2014) 024311
 -- Ref: [ame2020tables] M. Wang et al., Chinese Phys. C 45 (2021) 030003
--- Ref: [kondev2021-nubase2020] F. G. Kondev et al., Chinese Phys. C 45 (2021) 030001
+-- Ref: [nubase2020] F. G. Kondev et al., Chinese Phys. C 45 (2021) 030001
 -/
 
 set_option autoImplicit false
