@@ -8,7 +8,7 @@ import Mathlib.RingTheory.Nilpotent.Basic
 /-!
 # Springer's theorem for `GL_n` (Shoji's survey, Theorem 2.1)
 
--- Ref: [arxiv-1909.06744v1] T. Shoji, *Springer correspondence for symmetric spaces* (survey),
+-- Ref: [shoji2019] T. Shoji, *Springer correspondence for symmetric spaces* (survey),
 --   Thm 2.1, §2, p. 3 (`sec-002-2-springer-correspondence-for-gln.md` l. 12–75).
 -- Ref: [springer1976] T. A. Springer, *Trigonometric sums, Green functions of finite groups
 --   and representations of Weyl groups*, Invent. Math. 36 (1976) — where it is proved.

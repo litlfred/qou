@@ -6,7 +6,7 @@ For each addition operator of [the knot-operator transition](#prop:knot-operator
 | $D \to {}^3\!H$, $D \to {}^3\!\mathrm{He}$ | $L_-$ | unknot (closure in $B_3$) |
 | ${}^3\!H \to {}^4\!\mathrm{He}$, ${}^3\!\mathrm{He} \to {}^4\!\mathrm{He}$ | $e^-$ | Hopf link $T(2,2)$ (closure in $B_3$) |
 
-*The closures.* The knot type depends only on the dominant term, so it remains to close three positive permutation braids. Conjugation and stabilisation $\gamma \mapsto \gamma\,\sigma^{\pm1}$ change a closure only by an isotopy, which is the easy direction of [Markov's theorem](#prop:markov-theorem) \cite{markov1936,birman1974}.
+*The closures.* The knot type depends only on the dominant term, so it remains to close three positive permutation braids. Conjugation and stabilisation $\gamma \mapsto \gamma\,\sigma^{\pm1}$ change a closure only by an isotopy, which is the easy direction of [Markov's theorem](#prop:markov-theorem).
 
 - $\sigma_0 \in B_2$ is the stabilisation of the trivial braid in $B_1$, so its closure is the unknot, drawn with one crossing.
 - $L_- = \sigma_1\sigma_0 \in B_3$ is conjugate to $\sigma_0\sigma_1$, the stabilisation of $\sigma_0 \in B_2$. Its closure is therefore that of $\sigma_0 \in B_2$, the unknot. This matches the count of components: the permutation $s_1 s_0$ is a $3$-cycle, so the closure has one component.

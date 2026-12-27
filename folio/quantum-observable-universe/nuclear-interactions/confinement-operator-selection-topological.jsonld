@@ -21,8 +21,7 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection",
   "cites": [
-    "references/kawauchi1996",
-    "references/rolfsen"
+    "references/kawauchi1996"
   ],
   "tags": [
     "confinement",

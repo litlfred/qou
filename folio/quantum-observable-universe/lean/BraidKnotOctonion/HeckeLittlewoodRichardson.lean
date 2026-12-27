@@ -26,7 +26,7 @@ the word `w`. So for words `w₁`, `w₂` placed side by side it is
 polynomials and compare coefficients of `s_λ`. The multiplicities satisfy the same identity, and the
 character tables on such words are invertible, so the multiplicities are the `c^λ_{μν}`.
 
--- Ref: [macdonald1995] I.9; [ram1991-frobenius-formula] Thm. 4.14; [geckpfeiffer2000] Ch. 9.
+-- Ref: [macdonald1995] I.9; [ram1991] Thm. 4.14; [geckpfeiffer2000] Ch. 9.
 -/
 
 set_option autoImplicit false
