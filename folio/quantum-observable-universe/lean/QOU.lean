@@ -940,6 +940,7 @@ import HeckeTemperleyLieb.SymmetrySignAmGm
 import HeckeTemperleyLieb.SytAdmissible
 import HeckeTemperleyLieb.TLExceptionalEight
 import HeckeTemperleyLieb.TLExceptionalModules
+import HeckeTemperleyLieb.TLTypeDDuality
 import HeckeTemperleyLieb.TLExceptionalSix
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
