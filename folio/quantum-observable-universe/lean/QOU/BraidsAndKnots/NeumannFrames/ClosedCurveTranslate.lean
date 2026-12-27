@@ -1,12 +1,9 @@
 import QOU.BraidsAndKnots.NeumannFrames.SameFrame
 import QOU.BraidsAndKnots.NeumannFrames.SmulOrigin
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DerivCombination
 
 /-!
 # The translate of a closed curve
-
-The overview is in `QOU.Transcendental.HyperbolicVolume.Neumann.Orientation`.
-
-Archimedean step: T3 ClosedCurve.torsion_translate
 -/
 
 set_option autoImplicit false
@@ -14,7 +11,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.SlTwoEntries
-open MeasureTheory Set Filter Topology
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
@@ -28,10 +25,9 @@ theorem mem_conjGroup {g : SL2C} {k : SL2C} : k ∈ conjGroup g Γ ↔ ∃ γ �
 
 theorem pathDeriv_mul_left (g : SL2C) {c : ℝ → SL2C} (hc : ∀ i j, ContDiff ℝ (⊤ : ℕ∞) fun x => c x i j) (x : ℝ) (i j : Fin 2) :
     pathDeriv (fun x => g * c x) x i j = g i 0 * pathDeriv c x 0 j + g i 1 * pathDeriv c x 1 j := by
-  have hd : ∀ i j, HasDerivAt (fun x => c x i j) (pathDeriv c x i j) x := fun i j =>
-    ((hc i j).differentiable (by simp) x).hasDerivAt
-  refine HasDerivAt.deriv ((((hd 0 j).const_mul (g i 0)).add ((hd 1 j).const_mul (g i 1))).congr_of_eventuallyEq (.of_forall fun x => ?_))
-  exact mul_entry _ _ _ _
+  unfold pathDeriv
+  simp only [mul_entry]
+  exact deriv_combination _ _ ((hc 0 j).differentiable (by simp) x) ((hc 1 j).differentiable (by simp) x)
 
 theorem form_mul_left (g k : SL2C) (k' : Fin 2 → Fin 2 → ℂ) :
     formH (g * k) (fun i j => g i 0 * k' 0 j + g i 1 * k' 1 j) = formH k k' ∧
@@ -70,7 +66,9 @@ def ClosedCurve.translate (K : ClosedCurve Γ) (g : SL2C) : ClosedCurve (conjGro
 theorem ClosedCurve.point_translate (K : ClosedCurve Γ) (g : SL2C) (x : ℝ) : (K.translate g).point x = g • K.point x := mul_smul _ _ _
 
 /-- **The length plus `i` times the torsion of the translate** is the same. -/
-theorem ClosedCurve.torsion_translate (K : ClosedCurve Γ) (g : SL2C) : (K.translate g).torsion = K.torsion :=
-  congrArg (2 * ·) (intervalIntegral.integral_congr fun x _ => (K.form_translate g x).1)
+theorem ClosedCurve.torsion_translate (K : ClosedCurve Γ) (g : SL2C) : (K.translate g).torsion = K.torsion := by
+  unfold torsion
+  simp only [show ∀ x, formH ((K.translate g).frame x) (pathDeriv (K.translate g).frame x) = formH (K.frame x) (pathDeriv K.frame x) from
+    fun x => (K.form_translate g x).1]
 
 end QOU.HyperbolicVolume.Neumann

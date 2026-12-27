@@ -1,11 +1,9 @@
 import QOU.BraidsAndKnots.NeumannFrames.Mirror
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.DerivStar
+import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.IntegralStar
 
 /-!
 # The mirror image of a closed curve
-
-The overview is in `QOU.Transcendental.HyperbolicVolume.Neumann.Orientation`.
-
-Archimedean step: T3 ClosedCurve.torsion_mirror
 -/
 
 set_option autoImplicit false
@@ -13,18 +11,15 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.SlTwoEntries
-open MeasureTheory Set Filter Topology
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C}
 
-theorem deriv_star_comp (f : ℝ → ℂ) (x : ℝ) : deriv (fun x => star (f x)) x = star (deriv f x) :=
-  congrArg (fun T : ℝ →L[ℝ] ℂ => T 1) (Complex.conjCLE.comp_fderiv (f := f) (x := x))
-
 theorem pathDeriv_bar (c : ℝ → SL2C) (x : ℝ) (i j : Fin 2) : pathDeriv (fun x => bar (c x)) x i j = star (pathDeriv c x i j) := by
-  show deriv (fun x => bar (c x) i j) x = _
+  unfold pathDeriv
   simp only [bar_entry]
   exact deriv_star_comp (fun x => c x i j) x
 
@@ -55,8 +50,6 @@ theorem ClosedCurve.torsion_mirror (K : ClosedCurve Γ) : K.mirror.torsion = sta
     exact congrArg _ (funext fun i => funext fun j => pathDeriv_bar _ _ _ _)
   simp only [torsion, h, star_mul']
   rw [show star (2 : ℂ) = 2 from Complex.conj_ofNat 2]
-  congr 1
-  simp only [intervalIntegral, star_sub]
-  exact congrArg₂ _ integral_conj integral_conj
+  exact congrArg _ (integral_star_comp _ _ _)
 
 end QOU.HyperbolicVolume.Neumann

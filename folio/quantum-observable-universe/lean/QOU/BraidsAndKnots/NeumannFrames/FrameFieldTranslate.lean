@@ -1,12 +1,8 @@
-import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ClosedCurveTranslate
+import QOU.BraidsAndKnots.NeumannFrames.ClosedCurveTranslate
 import QOU.Transcendental.HyperbolicVolume.Neumann.PoincareExtJacobian
 
 /-!
 # The translate of a special singular frame field
-
-The overview is in `QOU.Transcendental.HyperbolicVolume.Neumann.Orientation`.
-
-Archimedean step: T3 FrameField.exists_translate
 -/
 
 set_option autoImplicit false
@@ -14,7 +10,7 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.SlTwoEntries
-open MeasureTheory Set Filter Topology
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction

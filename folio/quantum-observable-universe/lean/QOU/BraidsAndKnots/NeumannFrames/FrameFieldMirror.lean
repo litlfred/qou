@@ -1,12 +1,7 @@
-import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ClosedCurveMirror
-import QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.MeasurePreservingMirror
+import QOU.BraidsAndKnots.NeumannFrames.ClosedCurveMirror
 
 /-!
 # The mirror image of a special singular frame field
-
-The overview is in `QOU.Transcendental.HyperbolicVolume.Neumann.Orientation`.
-
-Archimedean step: T3 FrameField.exists_mirror
 -/
 
 set_option autoImplicit false
@@ -14,22 +9,12 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.SlTwoEntries
-open MeasureTheory Set Filter Topology
+open Set
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C}
-
-theorem bar_linearFrame (x y t : ℝ) (ht : 0 < t) : bar (linearFrame x y t ht) = linearFrame x (-y) t ht :=
-  bar_upper _ x y fun _ => by
-    rw [mul_zero, sub_zero]
-    exact mul_one_div_cancel (by exact_mod_cast (Real.sqrt_pos.2 ht).ne')
-
-theorem continuous_mirror : Continuous mirror := by
-  refine continuous_pi fun i => ?_
-  fin_cases i
-  exacts [continuous_apply 0, (continuous_apply 1).neg, continuous_apply 2]
 
 theorem contDiff_mirror : ContDiff ℝ (⊤ : ℕ∞) mirror := by
   refine contDiff_pi.2 fun i => ?_
@@ -66,7 +51,7 @@ noncomputable def FrameField.mirror (S : FrameField Γ) : FrameField (Γ.map bar
   base p hp := by rw [bar_smul_origin, S.base (Neumann.mirror p) hp, mirror_mirror]
   smooth p hp := by
     obtain ⟨U, β, hU, hpU, hβ, hs⟩ := S.smooth (Neumann.mirror p) hp
-    exact ⟨Neumann.mirror ⁻¹' U, _, hU.preimage continuous_mirror, hpU, hβ.mirror, fun q hq => (hs _ hq).bar⟩
+    exact ⟨Neumann.mirror ⁻¹' U, _, hU.preimage contDiff_mirror.continuous, hpU, hβ.mirror, fun q hq => (hs _ hq).bar⟩
   equivariant := by
     rintro _ ⟨γ, hγ, rfl⟩ p hp
     have h := (S.equivariant γ hγ (Neumann.mirror p) hp).bar
@@ -78,7 +63,7 @@ noncomputable def FrameField.mirror (S : FrameField Γ) : FrameField (Γ.map bar
     obtain ⟨U, β, w, hU, hx, hβ, hw, hb, hz, ht, hi, hs⟩ := S.singular j x
     have hp : ∀ y, Neumann.mirror ((S.curve j).mirror.point y) = (S.curve j).point y := fun y => by
       rw [ClosedCurve.point_mirror, mirror_mirror]
-    refine ⟨Neumann.mirror ⁻¹' U, fun q => bar (β (Neumann.mirror q)), fun q => star (w (Neumann.mirror q)), hU.preimage continuous_mirror,
+    refine ⟨Neumann.mirror ⁻¹' U, fun q => bar (β (Neumann.mirror q)), fun q => star (w (Neumann.mirror q)), hU.preimage contDiff_mirror.continuous,
       by rw [mem_preimage, hp]; exact hx, hβ.mirror, Complex.conjCLE.contDiff.comp_contDiffOn (hw.comp contDiff_mirror.contDiffOn fun _ h => h),
       fun q hq => by rw [bar_smul_origin, hb _ hq, mirror_mirror], fun q hq => star_eq_zero.trans (hz _ hq), fun y hy => ?_, ?_, ?_⟩
     · rw [mem_preimage, hp] at hy

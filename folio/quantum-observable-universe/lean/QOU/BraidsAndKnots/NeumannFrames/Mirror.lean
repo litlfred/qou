@@ -112,6 +112,11 @@ theorem bar_upper (r x y : ℝ) (h : ∀ y : ℝ, (r : ℂ) * (1 / r) - (x + y *
     exacts [(congrArg star a1).trans (Eq.trans (by simp) b1.symm), (congrArg star a2).trans (Eq.trans (by simp) b2.symm),
       (congrArg star a3).trans (Eq.trans (by simp) b3.symm), (congrArg star a4).trans (Eq.trans (by simp) b4.symm)]
 
+theorem bar_linearFrame (x y t : ℝ) (ht : 0 < t) : bar (linearFrame x y t ht) = linearFrame x (-y) t ht :=
+  bar_upper _ x y fun _ => by
+    rw [mul_zero, sub_zero]
+    exact mul_one_div_cancel (by exact_mod_cast (Real.sqrt_pos.2 ht).ne')
+
 /-- **The reflection** `(x, y, t) ↦ (x, -y, t)`. -/
 def mirror (p : Fin 3 → ℝ) : Fin 3 → ℝ := ![p 0, -p 1, p 2]
 

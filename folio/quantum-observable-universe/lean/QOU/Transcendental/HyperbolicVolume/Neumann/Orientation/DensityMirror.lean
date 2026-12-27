@@ -1,4 +1,4 @@
-import QOU.BraidsAndKnots.NeumannFrames.Mirror
+import QOU.BraidsAndKnots.NeumannFrames.DensityBar
 import QOU.Transcendental.HyperbolicVolume.Neumann.DensityComp
 
 /-!
@@ -18,14 +18,6 @@ open MeasureTheory Set Filter Topology
 open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedean.HyperbolicManifoldVolume
 
 attribute [local instance] mobiusAction
-
-/-- The derivatives of the complex conjugate. -/
-theorem density_bar (β : (Fin 3 → ℝ) → SL2C) (p : Fin 3 → ℝ) : density (fun q => bar (β q)) p = star (density β p) := by
-  have h : ∀ k i j, partialDeriv (fun q => bar (β q)) p k i j = star (partialDeriv β p k i j) := fun k i j => by
-    show fderiv ℝ (fun q => bar (β q) i j) p _ = _
-    simp only [bar_entry]
-    exact congrArg (fun T : (Fin 3 → ℝ) →L[ℝ] ℂ => T (Pi.single k 1)) (Complex.conjCLE.comp_fderiv (f := fun q => β q i j) (x := p))
-  simp only [density, formH, formE, formF, h, bar_entry, star_add, star_sub, star_mul']
 
 /-- **The density of `h ∧ e ∧ f` for the mirror image of a frame field** is minus the conjugate of the density at the mirror image. -/
 theorem density_mirror {β : (Fin 3 → ℝ) → SL2C} {p : Fin 3 → ℝ} (hβ : ∀ i j, DifferentiableAt ℝ (fun q => β q i j) (mirror p)) :
