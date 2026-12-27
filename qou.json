@@ -148,6 +148,14 @@
       "description": "qou's BPMN processes, grouped by concern (processes/processes.json). First: content/witness-refresh.bpmn, the owner-gated refresh of computation witnesses (story TOOLS T6, bean qou-kumy)."
     },
     {
+      "id": "memory",
+      "path": "memory/",
+      "description": "Agent memory for qou: durable lessons an agent carries between sessions, one `folio-memory/v1` node each (TRAP or STABLE; BASELINE entries wait until each carries a measured command, date and result). Each node is tagged with the processes it gives context to, so whoever works a task in that process reads it first (cat-harness skill agent-memory, section Scoped by process). Converted on 2026-12-27 from the hand-written `.claude/agent-memory/<agent>/*.md` files on the owner's card \"Traps and stable facts only\"; those files stay as they are until they are switched to the generated region. Upkeep is the `memory-steward` role's.",
+      "graphTypologies": [
+        "memory"
+      ]
+    },
+    {
       "id": "decision-log",
       "path": "decisions/",
       "graphTypologies": [
