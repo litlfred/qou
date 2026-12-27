@@ -49,5 +49,5 @@ edge rule in `conj:three-strand-port-cap`. Nothing is wired.
 ## Later result (2026-12-27)
 
 The exact fractional optimum is now computed (`docs/audits/2026-12-27-fractional-face-optimum.md`).
-It is below `P` at every nucleus from ⁸Be up, by 17 to 25  %, so `P` is not attained by any
+It is below `P` at every nucleus from ⁸Be up, by 17 to 25 %, so `P` is not attained by any
 fractional placement in this reading.
