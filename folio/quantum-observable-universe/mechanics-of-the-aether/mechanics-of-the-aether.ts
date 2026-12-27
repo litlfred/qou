@@ -269,6 +269,8 @@ export default chapter({
         "braid-group-n-strand-table1-data",
         "classical-limit-intro",
         "classical-limit-adelic-assembly",
+        "whitehead-lemmas",
+        "whitehead-lemmas-proof",
         "classical-shadow-of-the-substrate",
         "wigner-euler-obstruction-intro",
         "wigner-axiom",
