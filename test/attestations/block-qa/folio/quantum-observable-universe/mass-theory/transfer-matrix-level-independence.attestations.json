@@ -229,6 +229,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Lean theorem only says a composite defined as a fold of the constituent list depends only on that list (rewriting a structure field). Parts (1)-(3) need the Hecke representation, Markov's theorem and conj:vertex-is-exceptional-divisor (part 2 is conditional on a conjecture); none is formalised."
+      },
+      {
+        "field_hash": {
+          "md": "8c2d35f6d7ef",
+          "ts": "53c20b2025ba"
+        },
+        "result": "pass",
+        "evidence": "Narrative: for a Markov trace on a braided tower over a commutative ring, (1) the trace of an ordered word of letters a sigma + b is the product of z a + b, also after a cyclic rotation; (2) conjugate braids have equal traces; (3) with s^2 = z, t^2 = z_- there is exactly one function on link types in R^3 whose value at the closure of every braid is the normalised trace. Lean: level_independence is the conjunction of the same three statements, with link types the nonempty polygonal links up to Delta-equivalence. The narrative proof follows the Lean: peeling the last generator, cyclicity, the three Markov moves with exponents N-1+e and N-1-e, then Markov's and Alexander's theorems.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T01:36:48.000Z",
+        "reviewed_sha": "68fc8ac1c407e87c5bd52a6714b0505ed3415c32",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1026,6 +1042,24 @@
         "reviewed_at": "2026-08-22T05:11:24.913Z",
         "reviewed_sha": "e3012ac62d21edf6e1f51ff1bef07691cf7e6ce1",
         "evidence": "Reads aloud cleanly."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "8c2d35f6d7ef",
+          "ts": "53c20b2025ba"
+        },
+        "result": "pass",
+        "evidence": "Narrative: for a Markov trace on a braided tower over a commutative ring, (1) the trace of an ordered word of letters a sigma + b is the product of z a + b, also after a cyclic rotation; (2) conjugate braids have equal traces; (3) with s^2 = z, t^2 = z_- there is exactly one function on link types in R^3 whose value at the closure of every braid is the normalised trace. Lean: level_independence is the conjunction of the same three statements, with link types the nonempty polygonal links up to Delta-equivalence. The narrative proof follows the Lean: peeling the last generator, cyclicity, the three Markov moves with exponents N-1+e and N-1-e, then Markov's and Alexander's theorems.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T01:36:48.000Z",
+        "reviewed_sha": "68fc8ac1c407e87c5bd52a6714b0505ed3415c32",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

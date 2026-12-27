@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2585",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Move the SU(2) topological mass example to the Recycle Bin",
+  "decides": "Move the SU(2) topological mass example to the Recycle Bin?",
+  "statement": "The example's zero transient mass rested on a false weight claim and its mass 2 had no proof. The conjecture itself stays.",
+  "topics": [
+    "decision-cards",
+    "recycle-bin"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:platform-chores-thread",
+      "name": "Stabilization platform chores thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Move it to the bin",
+      "chosen": true
+    },
+    {
+      "label": "Keep only the splitting",
+      "chosen": false
+    },
+    {
+      "label": "Leave it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7dQiMUgK3mJFtwmZ6LhVAL"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/mass-endomorphism/topological-mass-su2.md"
+    }
+  ],
+  "decidedAt": "2026-12-24",
+  "raisedAt": "2026-12-24",
+  "history": [
+    {
+      "at": "2026-12-24",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Move the SU(2) topological mass example to the Recycle Bin",
+  "createdAt": "2026-12-24",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "platform-chores-thread",
+        "displayName": "Stabilization platform chores thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
