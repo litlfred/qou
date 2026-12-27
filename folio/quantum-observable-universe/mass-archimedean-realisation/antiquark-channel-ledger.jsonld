@@ -12,11 +12,11 @@
   ],
   "label": "rem:antiquark-channel-ledger",
   "kind": "remark",
-  "title": "The antiquark ledger: why the meson channel is absent from step 2",
+  "title": "The antiquark ledger: the meson channel that step 2 leaves out",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-derived-atom",
     "papers/quantum-observable-universe/blocks/def-categorical-meson",
-    "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation",
+    "papers/quantum-observable-universe/blocks/conj-topological-mass-formula",
     "papers/quantum-observable-universe/blocks/rem-pion-mass-hyperbolic-threshold"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-derived-atom",

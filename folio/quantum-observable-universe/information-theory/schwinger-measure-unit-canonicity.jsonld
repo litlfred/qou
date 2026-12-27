@@ -12,10 +12,9 @@
   ],
   "label": "rem:schwinger-measure-unit-canonicity",
   "kind": "remark",
-  "title": "Schwinger measure unit: conjectural backing of the canonical unit",
+  "title": "Schwinger measure unit: why the canonical unit is a convention",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-schwinger-measure-unit",
-    "papers/quantum-observable-universe/blocks/conj-schwinger-measure-computational-time"
+    "papers/quantum-observable-universe/blocks/def-schwinger-measure-unit"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-schwinger-measure-unit",
   "text": "schwinger-measure-unit-canonicity.md",

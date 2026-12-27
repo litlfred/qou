@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:thermal-reflection-positivity-haar",
+  "kind": "proposition",
+  "title": "The Haar state is reflection positive on the thermal circle",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-thermal-reflection-positivity",
+    "papers/quantum-observable-universe/blocks/def-reeb-thermal-circle",
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-thermal-reflection-positivity-haar"
+  ],
+  "tags": [
+    "reflection-positivity",
+    "osterwalder-schrader",
+    "haar-state",
+    "thermal-circle"
+  ],
+  "leanRef": "qou:QOU.Core.ThermalReflectionPositivity.reflection_positivity_haar",
+  "text": "thermal-reflection-positivity-haar.md",
+  "provenance": "authored"
+}
