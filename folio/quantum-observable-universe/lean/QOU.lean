@@ -4548,6 +4548,7 @@ import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Nuclear.ChargePlacementMirrorLaw
 import QOU.Nuclear.LevelAverageCharge
 import QOU.Nuclear.ChargePerSiteNumbering
+import QOU.Nuclear.PairChargeForced
 import QOU.Nuclear.ChargeSectorLogEnergy
 import QOU.Nuclear.ChargeSectorWeights
 import QOU.Nuclear.ChargeSymmetryIndependence

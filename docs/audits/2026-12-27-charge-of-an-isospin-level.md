@@ -1,6 +1,6 @@
 # Where the protons sit when the strong energy depends only on isospin
 
-Date: 2026-12-27. Bean: qou-ii93. Lean: `QOU/Nuclear/LevelAverageCharge.lean` and `QOU/Nuclear/ChargePerSiteNumbering.lean`, over any commutative ring. No measured value enters, nothing is fitted and nothing was compared with data. No block, table or scored number changes.
+Date: 2026-12-27. Bean: qou-ii93. Lean: `QOU/Nuclear/LevelAverageCharge.lean` and `QOU/Nuclear/ChargePerSiteNumbering.lean`, over any commutative ring, and `QOU/Nuclear/PairChargeForced.lean`, over any ring. No measured value enters, nothing is fitted and nothing was compared with data. No block, table or scored number changes.
 
 ## The question
 
@@ -54,14 +54,32 @@ Write h = q − q⁻¹, and let a placement be the set of sites that hold a prot
 
 All pairs of sites are equally far apart only for up to four nucleons. **So from five nucleons on, one word, a Coulomb energy with distances between sites, and independence of the word cannot all hold when q² ≠ 1.** At q = 1 there is no conflict. This is the same obstruction that the first-principles thread found for a bond with a range (`commute_of_sq` in its `RangeAndWord.lean`, not in the repository); here it is proved for the charge, with the charge read as a number on each placement.
 
-Two ways out, neither adopted:
+Two ways out. litlfred was asked on 27 December and chose to adopt neither yet (see the next section):
 
 1. **Average over the numberings.** Then only the even weight is left, and the Coulomb energy is Z(Z−1)/(A(A−1)) times the sum over pairs, for every q (`pair_law`). The question of which state of the level is meant no longer arises, because the energy is one number on the level. This is the law of `conj:site-packed-charge`.
 2. **Treat the Coulomb energy as a correction at q = 1.** Then the word does not matter, the level splits, and the lowest state is the one computed above.
 
+## The even law without averaging
+
+Lean: `QOU/Nuclear/PairChargeForced.lean`, over any ring. The conflict above comes from reading the charge as a number on each placement. Drop that reading, and ask only how a charge observable has to behave. Let P_ij be the observable "both sites i and j are charged", an element of any ring that contains the crossings, with h central and not a zero divisor.
+
+| Requirement | Where it comes from |
+|---|---|
+| Covariance: the crossing of sites i and i + 1 carries P of a pair to P of the exchanged pair | the crossing exchanges the two strands. This is what makes P belong to a site |
+| Independence of the word: P commutes with every double crossing | the ruling of 2026-12-13, if the energy Σ V_ij P_ij obeys it for every potential V |
+| Count: Σ P_ij over ordered pairs is Z(Z−1) | the number of ordered pairs of protons |
+
+**Then P_ij is forced:** A(A−1)·P_ij = Z(Z−1) for every pair, and the energy is Z(Z−1)/(A(A−1)) times the sum over pairs (`pair_forced`, `energy_forced`). In the same way each single site carries the charge Z/A (`site_forced`). Reason: an observable that commutes with double crossings commutes with the crossings, because s² = h s + 1. A crossing then carries it to itself, so all pairs have the same observable.
+
+No averaging and no choice of state is used, and the result is the same number as the first way out. What it costs:
+
+* The three requirements are assumptions about the charge. Covariance is not in the postulates, and nothing here shows that the model contains such observables.
+* The charge of a site is then the same number in every state. It no longer says where a proton is, so nothing can move outward.
+* At h = 0 the second requirement is empty and nothing is forced. So the law for q² ≠ 1 does not go over into the law at q = 1, where the lowest state differs from the even mixture.
+
 ## What stays open
 
-* Which of the two ways out holds. The second leaves open which state of the level the nucleus is in.
+* Whether the charge of a nucleus is of this covariant kind, or the Coulomb energy is a correction at q = 1. The second leaves open which state of the level the nucleus is in.
 * The spacing d (N47), and motion of the nucleons. With motion the sites are not all filled and assumption 2 fails.
 
 ## Literature
