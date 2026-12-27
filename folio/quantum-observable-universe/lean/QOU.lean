@@ -2186,6 +2186,7 @@ import QOU.BraidsAndKnots.IsospinClassSingleton
 import QOU.BraidsAndKnots.IsospinMurphyOctet
 import QOU.BraidsAndKnots.IsotopeWord
 import QOU.BraidsAndKnots.KLRAlgebraBasic
+import QOU.BraidsAndKnots.KauffmanTLReduction
 import QOU.BraidsAndKnots.KZGroupLikeFormal
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
