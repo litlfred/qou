@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geou",
+  "dcterms:title": "Match ħ and q on the circle that Bring and the Podleś sphere share",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-27T04:32:00Z",
+  "dcterms:modified": "2026-12-27T04:32:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geou--match-hbar-and-q-on-the-shared-circle.md"
+  },
+  "dcterms:description": "Follows the open question of qou-geob: Bring's surface can be quantized with all of S₅, but with a parameter ħ that nothing found so far ties to q.\n\nScope: compare Bring's ħ-quantization with the Podleś sphere on what they share, the circle and one five-fold axis.\n1. The operators commuting with the five-fold rotation on each side, and their spectra.\n2. The first-order brackets at a fixed point.\n3. Whether the paper already normalises any leftover constant.\n4. A proof or a recorded failure.\n\nNot in scope: the loops route (qou-geot), the Reeb route and qou-geog.\nFiles: `/mnt/project-files/hbar-q-circle-2026-12-27/`. Being worked by the thread \"Match ħ and q on the shared circle\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqg325736TteXvPFSz8GacnDT).\n\n## Done when\n\nħ = f(q) is derived, or shown not to be forced, with the choices that remain named."
+}

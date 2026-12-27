@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-geo6",
+  "dcterms:title": "Bring at the prime 2: the Čerednik–Drinfeld swap from the triangle group to the icosians, with literature intake",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T04:20:00Z",
+  "dcterms:modified": "2026-12-27T04:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-geoc/",
+    "dcterms:identifier": "qou-geoc",
+    "dcterms:title": "EPIC: Bring geometry, how the covers, tilings, cone and quantum spheres connect"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-geo6--bring-at-the-prime-2-the-erednik-drinfeld-swap-fro.md"
+  },
+  "dcterms:description": "Expected: interchanging a real place with the prime 2 turns A = (−1, φ) into the icosian algebra, so Bring's 2-adic uniformisation is by icosians and the sphere's symmetry group appears on Bring itself.\n**Conditional** on Čerednik's totally real case. Boutot–Carayol state it over ℚ only, and Boutot–Zink was not read. It holds up to an unramified twist.\nThe library holds none of Takeuchi 1977, Vignéras, Čerednik 1976, Drinfeld 1976, Boutot–Carayol, Boutot–Zink. Takeuchi and Clark–Voight are already cited by prop:bring-length-spectrum-traces.\nThe direct route is qou-geo5.\n\nNotes of 2026-12-27: `/mnt/project-files/proton-twelve-2026-12-27/` (`joint-diagram.md`, `bring-tiling.md`, `pre-archimedean.md`, `reeb-charge.md`).\n\n## Done when\n\nThe sources are ingested, the exact theorem over ℚ(√5) at 2 is quoted, and its hypotheses are checked for Bring."
+}

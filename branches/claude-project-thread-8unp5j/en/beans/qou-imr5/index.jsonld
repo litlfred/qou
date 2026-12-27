@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-imr5",
+  "dcterms:title": "Bond between nucleons: derive its strength c, its sign and its fall-off with distance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-27T04:35:00Z",
+  "dcterms:modified": "2026-12-27T04:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-imr0/",
+    "dcterms:identifier": "qou-imr0",
+    "dcterms:title": "EPIC: Implicit rules, each tracked, and derived where possible"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-imr5--bond-between-nucleons-derive-its-strength-c-its-si.md"
+  },
+  "dcterms:description": "Register row F37 for the fall-off. litlfred adopted the bond as its own energy with c > 0 for the first-principles derivation only (2026-12-27 02:53Z).\n\nTried: with one spinor strand per nucleon the postulates give zero force; the crossing clock fixes neither the sign nor the size, which would be first order in ln q and too large near q = 1 (`/mnt/project-files/first-principles-2026-12-24/chain.md`, 5u and 5w). What is settled: given c > 0, isospin 0 is lowest.\n\nSince a distance-dependent weight makes the pair sum depend on the word (qou-imr1), a derivation has to say how the two fit together.\n\n## Done when\n\nc and the fall-off follow from the postulates, or are ruled named choices.\n\nIndex of all rules: `docs/audits/2026-12-27-implicit-rules-ledger.md` on branch claude/project-thread-bivb08."
+}
