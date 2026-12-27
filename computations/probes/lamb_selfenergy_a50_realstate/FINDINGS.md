@@ -77,12 +77,20 @@ formula. Agreement with Im R of the literature, by range of t:
 | 100 to 300 | e+γ and e⁺e⁻ | 10⁻⁷ to 3·10⁻⁶ | angular quadrature |
 | just above 4 (t − 4 = 10⁻⁸) | e⁺e⁻ threshold, Im ≈ −2/√(t−4) | 2·10⁻⁷ | as above |
 
-Below the pair threshold the real e+γ states alone give the whole cut. Above it the
-spanning photon contributes through a squared propagator, which the scratch code
-handles as the M²-derivative of the pair cut at electron mass M; its overall weight
-(2 relative to the vertex pair cut) was checked against the literature cut at
-t = 6, 20, 50 and then held fixed. **The Cutkosky derivation of that weight is not
-yet written; until it is, the pair-cut weight is a checked step, not a derived one.**
+Below the pair threshold the real e+γ states alone give the whole cut. Above it every
+pair cut uses the same two-body phase-space normalisation as the e+γ cut,
+Im = π β ⟨N/D_rest⟩ with β = 2|r|/√t. The spanning photon has the propagator of
+the electron line p₀ − l twice; its pair cut is the derivative ∂/∂M² of the single
+pair cut with that line at mass M, taken at M = 1, with weight 1, because
+1/((p₀−l)² − 1)² = ∂/∂M² [1/((p₀−l)² − M²)] at M² = 1 and the numerator does not
+depend on M.
+
+**Correction (same day).** A first scratch version wrote the pair phase space as
+π|r|/√t, half of π β, and then restored the missing factor 2 by checking against the
+literature cut at t = 6, 20, 50. With the phase space written as above, no factor is
+taken from the literature: the agreement in the table is from real states and
+Cutkosky alone (re-checked at t = 0.5, 4.0001, 6, 20, 50: 7·10⁻¹⁵, 3·10⁻⁷, 5·10⁻¹¹,
+2·10⁻⁹, 2·10⁻⁹).
 
 ## Stage 3 in scratch arithmetic (P3, P4 at the arithmetic's limit, not at the preregistered 20 digits)
 
@@ -119,7 +127,6 @@ the literature cut).
   not needed.
 - **F2, F3 are not triggered at the scratch precision (10⁻⁵).** The preregistered
   precision (20 digits for P3) is **not yet reached**; that needs the mpmath port.
-- Open: the Cutkosky derivation of the spanning photon's pair-cut weight.
 
 ## Historical: stage 2a status before the change of variable
 
@@ -135,9 +142,8 @@ the literature cut).
 
 ## Next steps
 
-1. Derive the spanning photon's pair-cut weight from Cutkosky with a squared propagator.
-2. Port the real-state cut (e+γ and e⁺e⁻) to mpmath at ≥ 30 digits, replace the
+1. Port the real-state cut (e+γ and e⁺e⁻) to mpmath at ≥ 30 digits, replace the
    finite-difference derivative by the exact M² derivative, and test P3 at 20 digits
    and P4.
-3. If P4 holds at that precision, state the result in Lean as a conditional theorem
+2. If P4 holds at that precision, state the result in Lean as a conditional theorem
    on premises R-a…R-e (ask the owner before the math PR).
