@@ -15,7 +15,8 @@
   "title": "Heat steps, the one-loop sign and a three-channel positive form: what they do not show",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
-    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
+    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb",
+    "papers/quantum-observable-universe/blocks/prop-thermal-reflection-positivity-haar"
   ],
   "cites": [
     "references/gross-wilczek1973",

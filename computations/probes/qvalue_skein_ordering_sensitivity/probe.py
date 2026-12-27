@@ -16,6 +16,7 @@ import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
 from qou_substrate.precision import fmt, set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps(70)
 Q0 = q_at(70)
@@ -101,7 +102,7 @@ def main():
         out["rows"].append(row)
     out["H1_ordering_invariant"] = "refuted" if refuted else "holds"
     print("H1:", out["H1_ordering_invariant"])
-    Path(__file__).with_name("result.json").write_text(json.dumps(out, indent=1) + "\n")
+    Path(__file__).with_name("result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

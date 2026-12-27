@@ -22,6 +22,7 @@ sys.path.insert(0, str(HERE.parent / "one_valence_route_z"))
 import one_valence_second_order as so  # noqa: E402
 from one_valence_route_z import C_coeff, CORE_Ne, L_LETTER, LEVELS as LEVELDIR, CODATA, mul  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 mpm.mp.dps = 80
 WITNESS = HERE / "sodium-like-second-order.witness.json"
@@ -353,7 +354,7 @@ def job(args):
     if f.exists():
         return args, mpm.mpf(json.load(open(f))["delta_extrapolated"])
     x = delta_run(CORE_Ne, val, N, rates_for(n), L)
-    json.dump({"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, open(f, "w"))
+    json.dump({"delta_extrapolated": mpm.nstr(x, 60, strip_zeros=False)}, open(f, "w"), default=_mpf_strict_json_default)
     return args, x
 
 
@@ -443,9 +444,9 @@ def main():
             row["delta_second_order"] = s(n - zion / mpm.sqrt(2 * ip2), 5) if ip2 > 0 else "unbound"
             rows.append(row)
         w["comparison"].append({"spectrum": name, "Z": Z, "levels": rows})
-    print(json.dumps(w, indent=1))
+    print(json.dumps(w, indent=1, default=_mpf_strict_json_default))
     if "--write" in sys.argv:
-        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
+        WITNESS.write_text(json.dumps(q0_stamped(w, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

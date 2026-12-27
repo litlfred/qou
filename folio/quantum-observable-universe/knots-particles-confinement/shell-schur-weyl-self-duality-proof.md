@@ -31,7 +31,7 @@ $$
 
 The $e_\lambda$ are linearly independent, so $\#(\sigma_{\mathrm{shell}}) = \sigma_{\mathrm{shell}}$ if and only if $x_\lambda = x_{\lambda^*}$ for every $\lambda$.
 
-**Remark (Schur–Weyl reading).** Under quantum Schur–Weyl duality
+**Remark (Schur–Weyl reading).** Under [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality)
 
 $$
   V^{\otimes n}

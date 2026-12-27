@@ -1,1 +1,1 @@
-The recursive ascent path boundedly evaluates the trace without materialising unwieldy symbolic matrix representations. The production implementation completes the $^4\mathrm{He}$ mass derivation end-to-end in ~60 seconds.
+The recursive ascent evaluates the trace in a bounded number of steps, without building symbolic matrix representations. The production implementation completes the $^4\mathrm{He}$ mass derivation end-to-end in ~60 seconds.

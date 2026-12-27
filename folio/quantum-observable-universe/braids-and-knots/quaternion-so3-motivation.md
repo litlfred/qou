@@ -1,4 +1,4 @@
-The quaternionic basis used in the spectral resolvents is rigidly determined by the $\mathrm{SU}(2)$ structure group of the principal bundle.
+The quaternionic basis used in the spectral resolvents is determined by the $\mathrm{SU}(2)$ structure group of the principal bundle.
 
 The group of unit quaternions $\mathrm{Sp}(1) = \{\mathbf{q} \in \mathbb{H} : \lvert\mathbf{q}\rvert = 1\}$ is isomorphic to $\mathrm{SU}(2)$ via the matrix realization
 $$

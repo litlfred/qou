@@ -38,7 +38,7 @@ The knot $T_{2,9}$, the three-fold cover of the trefoil, carries the strong inte
 | Winding | $9 = 3 \times 3$ | Interpolates 3 color copies of $T_{2,3}$ |
 | Genus | $4$ (saturating) | Maximal topological complexity |
 | Crossings | $9$ (all same sign) | Three crossing triples, one per :refterm[color tube]{#color-tube-fibers} |
-| Hyperbolic volume | $0$ | Massless carrier (gluon) |
+| Hyperbolic volume | $0$ | Massless carrier |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
 The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. The three $S_3$ subgroups of the automorphism group $S_5$ of Bring's surface are the subgroups that leave one of the three $T_{2,3}$ periods of $T_{2,9}$ invariant.

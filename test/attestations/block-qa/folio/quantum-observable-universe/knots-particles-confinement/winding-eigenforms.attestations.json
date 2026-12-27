@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/winding-eigenforms",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/winding-eigenforms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "087034e11bb0",
+          "ts": "7310b6f44b75",
+          "lean": "c330544a04f2",
+          "lean_statement": "a0eeefd56520"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
+        "notes": "Each clause matches a conjunct of the Lean theorem; the narrative proof follows the same steps (row and weight confinement, spectral theorem, positivity, Cartan formula)."
+      },
+      {
+        "field_hash": {
+          "md": "4057988f586c",
+          "ts": "7310b6f44b75",
+          "lean": "c330544a04f2",
+          "lean_statement": "a0eeefd56520"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf91f61b10ed891a5b6c5367383919bc91c5f101",
+        "notes": "Each clause matches a conjunct of winding_particles; the closing paragraph says which operators the hypotheses cover."
+      }
+    ]
+  }
+}

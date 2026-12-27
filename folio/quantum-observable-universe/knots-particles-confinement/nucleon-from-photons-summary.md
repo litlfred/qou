@@ -1,4 +1,4 @@
-This is the complete derivation chain from photons to atoms, verifying conservation laws at each step.
+The chain runs from photons to atoms. The table checks the conserved charges at each step.
 
 $$
   \underbrace{3(\gamma\gamma)}_{\text{6 photons}}

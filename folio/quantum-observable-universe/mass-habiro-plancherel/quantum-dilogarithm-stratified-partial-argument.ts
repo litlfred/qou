@@ -13,7 +13,7 @@ export default remark({
   ],
   uses: ["prop:curvature-rank-no-gb-stratification", 
     "conj:quantum-dilogarithm-stratified",
-    "conj:quantum-dilogarithm",
+    "prop:transient-trace-not-dilogarithm",
     "prop:categorical-mass-markov",
   ],
   tags: [

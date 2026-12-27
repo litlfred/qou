@@ -10,4 +10,4 @@ Three exact ring-level checks follow without fractions or matrix coordinates:
    (q_2 + 1)(1 - 2 q_2 \delta_+) = -(q_2 - 1), \qquad (q_2 + 1)(1 + 2 q_2^{-1} \delta_-) = +(q_2 - 1),
    $$
    both squaring to $(q_2 - 1)^2$ and vanishing at $q_2 = 1$.
-3. **Corpus midpoint square.** For any chiral projector $P^2 = P$ and off-diagonal horizontal operator $D_0$ ($P D_0 + D_0 P = D_0$) with chirality $\Gamma = 2P - 1$, the doubled midpoint operator $2\mathcal{D}_{q,\mathrm{LC}} := 2 q_{\mathrm{inv}} D_0 + \hbar_q \Gamma$ of [the categorical Dirac operator](#def:categorical-dirac-operator) satisfies $(2\mathcal{D}_{q,\mathrm{LC}})^2 = 4 q_{\mathrm{inv}}^2 D_0^2 + \hbar_q^2 \cdot 1$.
+3. **Midpoint square.** For any chiral projector $P^2 = P$ and off-diagonal horizontal operator $D_0$ ($P D_0 + D_0 P = D_0$) with chirality $\Gamma = 2P - 1$, the doubled midpoint operator $2\mathcal{D}_{q,\mathrm{LC}} := 2 q_{\mathrm{inv}} D_0 + \hbar_q \Gamma$ of [the categorical Dirac operator](#def:categorical-dirac-operator) satisfies $(2\mathcal{D}_{q,\mathrm{LC}})^2 = 4 q_{\mathrm{inv}}^2 D_0^2 + \hbar_q^2 \cdot 1$.

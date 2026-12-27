@@ -14,9 +14,7 @@ For each addition operator of [the knot-operator transition](#prop:knot-operator
 
 The operators' own braid words, with the shifts dropped, close to the same links: $\sigma_1^{-1}\sigma_0$ is conjugate to $\sigma_0\sigma_1^{-1}$, a stabilisation of $\sigma_0$, and $\sigma_0\sigma_1^{-1}\sigma_0$ is conjugate to $\sigma_0^2\sigma_1^{-1}$, a stabilisation of $\sigma_0^2$. So the knot types do not depend on reading the operator through its dominant term rather than its word.
 
-*The progression.* Reading the table down the rows, the closures are the unknot for the second and third nucleons and the Hopf link for the fourth. So the fourth nucleon is the first whose addition operator closes to a link that is not the unknot, and its dominant term is the word $\sigma_0\sigma_1\sigma_0$.
-
-The knot types progress from the one-crossing unknot (second nucleon) through the unknot closure of a $3$-cycle (third nucleon) to the Hopf link (fourth nucleon): the fourth nucleon is the first whose addition operator closes to a link that is not the unknot. Its dominant term $e^- = \sigma_0\sigma_1\sigma_0$ is the electron word of the [knot–particle dictionary](#rem:knot-particle-dictionary).
+*The progression.* The knot types progress from the one-crossing unknot (second nucleon) through the unknot closure of a $3$-cycle (third nucleon) to the Hopf link (fourth nucleon): the fourth nucleon is the first whose addition operator closes to a link that is not the unknot. Its dominant term $e^- = \sigma_0\sigma_1\sigma_0$ is the electron word of the [knot–particle dictionary](#rem:knot-particle-dictionary).
 
 The appearance of the first non-trivial closure at the fourth nucleon is read as the topological counterpart of the strong binding per nucleon of ${}^4\!\mathrm{He}$ among light nuclei; that reading is pending.
 
