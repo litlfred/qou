@@ -6,8 +6,8 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # The shared ring of six electrons in benzene
 
-Bean `qou-vg0g`, `conj:benzene-threading-emergence`. The conjecture compares three configurations of
-six `π` electrons and says that the link `T(2,6) = (σ₁ ⋯ σ₅)²` has the least `Φ₁ = log |tr|`. The
+Bean `qou-vg0g`, `prop:benzene-threading-emergence`. The block compares three configurations of
+six `π` electrons: the link `T(2,6) = (σ₁ ⋯ σ₅)²` has the least `Φ₁ = log |tr|` of the three. The
 words are compared here by their Markov traces. `a, b, c, d, e` are the five crossings on six
 strands, with `σ² = h σ + 1`, and `z` is the trace of a crossing. Replacing `(h, z)` by
 `(-h, z - h)` gives the inverse crossings, so both signs are covered.
