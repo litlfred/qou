@@ -6,12 +6,12 @@ import Mathlib.Tactic.Ring
 /-!
 # SimplexGluing: a triangle as a rectangle with its base folded
 
-* `exists_zip`: continuous maps `ξ`, `σ` on the unit square. They take the point `(X, Y)`, where `X` is the distance
+* `exists_zip_maps`: continuous maps `ξ`, `σ` on the unit square. They take the point `(X, Y)`, where `X` is the distance
   from the axis of a triangle and `Y` the distance from its apex, to the point `(ξ, σ)` of a rectangle whose base
   `σ = 0` is folded at the middle point `ξ = 0`. The apex `Y = 0` goes to the end `ξ = 1` of the base, the lower half of
   the axis to the base, and the side `Y = 1` is fixed.
 
-Archimedean step: T3 `exists_zip`
+Archimedean step: T3 `exists_zip_maps`
 -/
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ set_option autoImplicit false
 namespace QOU.Core.SimplexGluing
 
 /-- **A triangle is a rectangle with its base folded.** -/
-theorem exists_zip : ∃ ξ σ : ℝ → ℝ → ℝ, Continuous (fun p : ℝ × ℝ => ξ p.1 p.2) ∧
+theorem exists_zip_maps : ∃ ξ σ : ℝ → ℝ → ℝ, Continuous (fun p : ℝ × ℝ => ξ p.1 p.2) ∧
     Continuous (fun p : ℝ × ℝ => σ p.1 p.2) ∧
     (∀ X Y, 0 ≤ X → X ≤ 1 → 0 ≤ Y → Y ≤ 1 → (0 ≤ ξ X Y ∧ ξ X Y ≤ 1 ∧ 0 ≤ σ X Y ∧ σ X Y ≤ 1) ∧
       (σ X Y = 1 ↔ Y = 1) ∧ (Y = 1 → ξ X Y = X) ∧ (σ X Y = 0 → Y = 0 ∨ X = 0) ∧ (X = 0 → σ X Y = 0 ∨ ξ X Y = 0) ∧ (Y = 0 → ξ X Y = 1 ∧ σ X Y = 0) ∧
