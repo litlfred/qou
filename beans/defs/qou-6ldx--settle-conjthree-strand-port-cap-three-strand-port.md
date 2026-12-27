@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-27T14:55:06Z
+updated_at: 2026-12-27T18:07:18Z
 parent: qou-dtrs
 targets:
     - 'conj:three-strand-port-cap'
@@ -107,3 +107,13 @@ Probe graph_weighted_split (preregistered): production edge weights lambda_e (ce
 isospin d_kind) and q-strand counts ([2]_q per bond, [k]_q! per nucleon). No variant gives
 the even split (spread 0.17-0.39). Additive W ground state saturates 16O only. As activities
 lambda<1 gives ~1 bond/nucleon (scale-dependent). Even split remains a separate premise.
+
+## 2026-12-27 18:30Z — q-ILP cost order (PR 20832); F38 cited and widened (PR 20860); fractional face optimum (PR 20918)
+q-ILP cost order: crossings first places no bonds (20738 audit); action first or all pairs closed
+then action gives 1-7 tied optima, gap 1.0 at some nucleon. F38 now cited in the port-cap block and
+audits; owner card 16:13Z "Widen it" lists all four failed readings in F38 (PR 20860).
+Exact fractional face optimum LP* (exact simplex over Q, certified duals, symmetry-reduced, checked
+against full LP on 8Be/12C): 8Be 15/2, 12C 311/27, 16O 52/3, 20Ne 3005/144, 40Ca 50, below
+production's face mass P by 17-25 %. Preregistered E1 (LP* >= P) failed. So P is not a fractional
+placement in reading R2: either the geometric-mean face weight exceeds the 3-bond budget, or a face
+is carried by fewer than 3 bonds. Still open: which of the two; edge rule; even split (F38).
