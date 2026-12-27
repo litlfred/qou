@@ -57,5 +57,12 @@
       "pass": true
     }
   },
-  "failures": []
+  "failures": [],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact integer arithmetic only; reads no q0",
+  "engine": "python",
+  "computedAt": "2026-12-27T11:14:02.339899+00:00",
+  "scriptFile": "f18_higgs_doublet_count_probe.py",
+  "scriptHash": "9eeacdcf8ab9",
+  "commitSha": "b0849d111a15a3ea5fbf86b0afa6c4d93a40dbae"
 }
