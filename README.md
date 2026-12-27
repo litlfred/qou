@@ -356,6 +356,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BrionVertexCones` | `BrionVertexCones.lean` |
 | `MathlibExt.CanonicalAnticommutation` | `CanonicalAnticommutation.lean` |
 | `MathlibExt.CarrierCrossingQuantisation` | `CarrierCrossingQuantisation.lean` |
+| `MathlibExt.CartanCriterion` | `CartanCriterion.lean` |
 | `MathlibExt.CategoricalPolyJets` | `CategoricalPolyJets.lean` |
 | `MathlibExt.CauchyBinet` | `CauchyBinet.lean` |
 | `MathlibExt.CausalSite` | `CausalSite.lean` |
