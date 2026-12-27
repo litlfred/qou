@@ -10,9 +10,10 @@ export default remark({
     "prop:frobenius-gram-matrix",
     "rem:confinement-operator-selection-interpretation",
   ],
-  cites: ["kawauchi1996", "rolfsen"],
+  cites: ["kawauchi1996"],
   tags: ["confinement", "borromean", "brunnian", "topological-selection", "gram-matrix"],
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Lean: `QOU.StandardModel.BraidWordEquality.pure_lkZero_nontrivial`: a pure word on three strands with linking numbers zero that is not the identity of B₃ has at least six letters, and with six letters it is one of the four Borromean cubes. It replaces the use of the link tables." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): after \"This selection uses no physical input\": \"; the comparison of $\\mathrm{net}$ values with physical data is in [Confined-demand beta decay and confinement universality](#rem:confinement-operator-selection-interpretation).\" Reversed: the interpretation remark now links back here." },
   ],
 });

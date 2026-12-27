@@ -356,7 +356,10 @@ _LN_FP_TOL = 1e-12
 _LN_FP_CAP = 20000
 # Stage 22 (PREREGISTRATION_dn2m_stage22_ln_smooth_reference.md): DN2M_LN_REF=quantile replaces the uniform ladder by
 # the quantiles of the smoothed doublet-counting function (same Gaussian and width as g_tilde) and renormalises G on it.
-_LN_REF_Q = os.environ.get("DN2M_LN_REF", "") == "quantile"
+_LN_REF_Q = os.environ.get("DN2M_LN_REF", "") in ("quantile", "quantile6")
+# Stage 25 (PREREGISTRATION_dn2m_stage25_ln_far_reference.md): DN2M_LN_REF=quantile6 inverts the order-6
+# curvature-corrected counting function (same Hermite terms as _occ_and_energy) instead of the order-0 one.
+_LN_REF_ORDER = 6 if os.environ.get("DN2M_LN_REF", "") == "quantile6" else 0
 # Stage 24 (PREREGISTRATION_dn2m_stage24_ln_smooth_cutoff.md): DN2M_LN_CUT=smooth weights each level's gap by
 # f = erfc((|xi| - mw d_tilde)/width)/2 (state-dependent gap f Delta) instead of the sharp +-mw window.
 _LN_CUT_S = os.environ.get("DN2M_LN_CUT", "") == "smooth"
@@ -367,13 +370,60 @@ def ln_quantile_levels(eps_all: np.ndarray, j_max: int, width: float) -> np.ndar
     tgt = np.arange(j_max) + 0.5
     lo = np.full(j_max, float(eps_all.min()) - 40.0 * width)
     hi = np.full(j_max, float(eps_all.max()) + 40.0 * width)
-    for _ in range(200):
+    a = [(-1) ** m / (4 ** m * np.prod(range(1, m + 1))) for m in range(_LN_REF_ORDER // 2 + 1)]
+
+    def count(e_pts: np.ndarray) -> np.ndarray:
+        x = (e_pts[:, None] - eps_all[None, :]) / width
+        n_k = 0.5 * (1.0 + erf(x))
+        if _LN_REF_ORDER:
+            ex = np.exp(-x * x) / np.sqrt(np.pi)
+            for m in range(1, len(a)):
+                n_k = n_k - a[m] * ex * _hermite(2 * m - 1, x)
+        return n_k.sum(axis=1)
+
+    def dens(e_pts: np.ndarray) -> np.ndarray:
+        x = (e_pts[:, None] - eps_all[None, :]) / width
+        ex = np.exp(-x * x) / np.sqrt(np.pi)
+        poly = np.full_like(x, a[0])
+        for m in range(1, len(a)):
+            poly = poly + a[m] * _hermite(2 * m, x)
+        return (ex * poly).sum(axis=1) / width
+
+    for it in range(200):
         mid = 0.5 * (lo + hi)
-        n = 0.5 * (1.0 + erf((mid[:, None] - eps_all[None, :]) / width)).sum(axis=1)
+        n = count(mid)
         below = n < tgt
         lo, hi = np.where(below, mid, lo), np.where(below, hi, mid)
         if np.max(hi - lo) < 1e-15 * max(1.0, float(np.max(np.abs(mid)))):
             break
+        if _LN_REF_ORDER and it >= 17:
+            # Stage 25 speed-up (same equation, same tolerance): once every bracket is below ~1e-3 width, finish
+            # with Newton steps on N6 kept inside the bracket; falls back to bisection if a step leaves it.
+            x_n = 0.5 * (lo + hi)
+            for _ in range(12):
+                step = (count(x_n) - tgt) / dens(x_n)
+                x_new = np.clip(x_n - step, lo, hi)
+                if np.max(np.abs(x_new - x_n)) < 1e-15 * max(1.0, float(np.max(np.abs(x_n)))):
+                    x_n = x_new
+                    break
+                x_n = x_new
+            n_x = count(x_n)
+            ok = np.abs(n_x - tgt) < 1e-11
+            if ok.all():
+                lo = hi = x_n
+                break
+    if _LN_REF_ORDER:
+        # Stage 25 void rule: every quantile bracket must straddle its target, and N6 must increase along the
+        # quantiles (a non-monotone count would make the bisection meaningless).
+        q = 0.5 * (lo + hi)
+        n_q = count(q)
+        assert (np.abs(n_q - tgt) < 1e-9).all(), "stage 25 void: N6 bracket"
+        # Amendment A2: N6 must increase on the whole energy range of the solved targets, from the first quantile
+        # (N6 = 1/2) to the last (N6 = j_max - 1/2). Below the lowest level and above the top of the truncated
+        # spectrum N6 wobbles by about 0.04, where no target lies.
+        grid = np.linspace(float(q.min()), float(q.max()), 40 * j_max + 1)
+        n_grid = np.concatenate([count(grid[i:i + 2000]) for i in range(0, grid.shape[0], 2000)])
+        assert (np.diff(n_grid) > 0).all(), "stage 25 void: N6 not increasing"
     return 0.5 * (lo + hi)
 
 
