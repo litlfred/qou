@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Symmetric and antisymmetric Hecke eigenvalues $(\\lambda_+, \\lambda_-)$ for $pp$, $nn$, and mixed crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-skein-finiteness-bound"
+    "papers/quantum-observable-universe/blocks/prop-skein-polynomial-sign"
   ],
   "tags": [
     "extracted-table"

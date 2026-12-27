@@ -76,12 +76,6 @@ private lemma le_of_sq_le_sq_nonneg {a b : R} (hb : 0 ≤ b) (hsq : a ^ 2 ≤ b 
     have hfac : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring
     linarith
 
-private lemma pos_of_pos_mul_pos {a x : R} (ha : 0 < a) (hax : 0 < a * x) : 0 < x := by
-  rcases le_or_gt x 0 with hle | hpos
-  · have : a * x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hle
-    linarith
-  · exact hpos
-
 private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
   rcases le_or_gt qi 0 with hle | hpos
@@ -343,7 +337,7 @@ theorem majorana_mbb_envelope_and_io_unconditional_floor
     linarith
   have hfloor_pos : 0 < u1 * m1 - u2 * m2 - u3 * m3 := by
     have h2mio : 0 < 2 * m_io1 := by linarith
-    apply pos_of_pos_mul_pos h2mio
+    refine pos_of_mul_pos_right ?_ h2mio.le
     linarith
   exact ⟨htri, hm_io1_le, hm3_lt, hm1_lt_m2, hmain_ge, hfloor_pos⟩
 
@@ -406,7 +400,7 @@ theorem f3_rinv_below_fifth_on_proton_bracket
     linarith
   have hhpos : 0 < q - qi := by linarith
   have hsr_pos : 0 < s_r := by
-    apply pos_of_pos_mul_pos hq2sq
+    refine pos_of_mul_pos_right ?_ hq2sq.le
     rw [hsr]
     nlinarith only [hhpos]
   -- Cleared inequality: 5 * 16 * (q - qi)^2 < (q + qi)^2 <=> 80 (q^2 - 1)^2 < (q^2 + 1)^2!
@@ -421,7 +415,7 @@ theorem f3_rinv_below_fifth_on_proton_bracket
   -- And concave quadratic 4e8 + 4e4 u - 79 u^2 is >= min(f(0), f(2321)) > 0 on [0, 2321]!
   have h5sr : 5 * s_r < 1 := by
     have hsub : 0 < 1 - 5 * s_r := by
-      apply pos_of_pos_mul_pos hq2sq
+      refine pos_of_mul_pos_right ?_ hq2sq.le
       have hlhs : (q + qi) ^ 2 * (1 - 5 * s_r) = (q + qi) ^ 2 - 80 * (q - qi) ^ 2 := by
         calc
           (q + qi) ^ 2 * (1 - 5 * s_r) = (q + qi) ^ 2 - 5 * ((q + qi) ^ 2 * s_r) := by ring
@@ -429,7 +423,7 @@ theorem f3_rinv_below_fifth_on_proton_bracket
           _ = (q + qi) ^ 2 - 80 * (q - qi) ^ 2 := by ring
       rw [hlhs]
       have hqsq_pos : 0 < q ^ 2 := by nlinarith only [hqpos]
-      apply pos_of_pos_mul_pos hqsq_pos
+      refine pos_of_mul_pos_right ?_ hqsq_pos.le
       have hx_pos : 0 < q ^ 2 - 1 := by nlinarith only [hq1]
       have hx_hi : 10000 * (q ^ 2 - 1) ≤ 2321 := by nlinarith only [hq1, hqhi]
       have hq2u : q ^ 2 * qi ^ 2 = 1 := by
