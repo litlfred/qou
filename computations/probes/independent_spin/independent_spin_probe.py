@@ -167,6 +167,10 @@ def main():
     w = WitnessBuilder("independent-spin", output_dir=Path(__file__).parent)
     w.add_data("results", out)
     assert runs[0] == runs[1], "the two random values of q disagree"
+    for i, r in enumerate(runs, 1):
+        w.add_assertion(f"triples fixed by the inverse exchange, draw {i}", str(r["A3 inverse +"]), "20")
+        w.add_assertion(f"rank-one factor fixes nothing, draw {i}", str(r["A3 identity +"]), "0")
+        w.add_assertion(f"five nucleons in one level, draw {i}", str(sum(r["A5 exterior"][5].values())), "0")
     w.save(extra={
         "q0Anchor": "independent",
         "q0AnchorReason": "q is random modulo a prime; no physical value is read"})

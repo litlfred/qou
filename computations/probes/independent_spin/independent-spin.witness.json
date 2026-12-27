@@ -1,15 +1,52 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T01:38:31.861304+00:00",
-  "commitSha": "218bc2128d8acaab8a3867beeb2307ba54127457",
-  "assertions": [],
+  "computedAt": "2026-12-27T01:44:16.541785+00:00",
+  "commitSha": "d20eb25923f6839cf82187e9892fcba131d6251f",
+  "assertions": [
+    {
+      "name": "triples fixed by the inverse exchange, draw 1",
+      "computed": "20",
+      "expected": "20",
+      "passed": true
+    },
+    {
+      "name": "rank-one factor fixes nothing, draw 1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "five nucleons in one level, draw 1",
+      "computed": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "triples fixed by the inverse exchange, draw 2",
+      "computed": "20",
+      "expected": "20",
+      "passed": true
+    },
+    {
+      "name": "rank-one factor fixes nothing, draw 2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "five nucleons in one level, draw 2",
+      "computed": "0",
+      "expected": "0",
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "independent-spin",
   "scriptFile": "independent_spin_probe.py",
-  "scriptHash": "5e7d4655eafd",
-  "scriptCommitSha": "9b59fe075cb16c154121c21a0c80a68cc8cc93b1",
+  "scriptHash": "54cd07bd4cf9",
+  "scriptCommitSha": "d20eb25923f6839cf82187e9892fcba131d6251f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
