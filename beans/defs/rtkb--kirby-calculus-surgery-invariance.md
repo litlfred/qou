@@ -62,3 +62,6 @@ Stays open. Missing: Kirby invariance for arbitrary surgery links (rttg) and the
 
 ## 2026-12-27 11:1xZ claimed (thread "Write contact weight as a Turaev-Viro trace", coordinator relay: pick next bean in TQFT area)
 Slice: signature b± on the linking-matrix side. Sylvester's law of inertia over a linear ordered field (positive index = max dim of a positive-definite subspace), congruence invariance (covers handleSlide), additivity under blowUp (A ⊕ (ε) adds 1 to b+ or b-). Literature: Sylvester 1852; Lam, Introduction to Quadratic Forms over Fields, Ch. II. Mathlib pin has no inertia theorem (checked: no QuadraticForm/Real olean, no Sylvester/inertia symbol). RTKirbyInvariance for arbitrary links (rttg) stays out of scope.
+
+## 2026-12-27 signature slice done (PR 20557, head 2a4dcc7ac0)
+BraidKnotOctonion/KirbySignature.lean, sorry-free, basis-free: posIndex/negIndex of Q : V -> K over an ordered field; linear automorphism (K2) keeps b+/b-; blow-up Q v + eps t^2 (K1) adds 1 to b+ iff eps>0, to b- iff eps<0. Base-ring exception recorded. Still missing: counting half of Sylvester (index = # positive diagonal entries), RTKirbyInvariance for arbitrary links (rttg). Do not close.
