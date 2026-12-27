@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-active-pair-crossings",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:active-pair-crossings",
+  "kind": "proof",
+  "title": "Proof: activating a pair needs at least eight crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-active-pair-crossings",
+    "papers/quantum-observable-universe/blocks/prop-pair-activation"
+  ],
+  "leanRef": "qou:QOU.ActivationCost.activation_cost",
+  "text": "active-pair-crossings-proof.md",
+  "provenance": "authored"
+}
