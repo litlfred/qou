@@ -2,24 +2,12 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:os-reflection-positivity-from-reeb",
-  title:
-    "Osterwalder--Schrader reflection positivity from the Reeb $\\mathbb{Z}_2$",
-  lean: {
-    ref: "qou:QOU.AppendixSurreals.OSReflectionPositivity",
-    validation: "not_checked",
-  },
+  title: "A Euclidean field theory with the Reeb thermal circle as time",
+  tracking: ["qou-64kc"],
   uses: [
-    "prop:reeb-u1-chart-swap",
+    "prop:thermal-reflection-positivity-haar",
+    "def:thermal-reflection-positivity",
     "def:reeb-thermal-circle",
-    "def:reeb-charge-circle",
-    "rem:reeb-u1-five-roles",
-    "conj:categorical-reeb-exists",
-    "def:contact-affine-chart",
-    "def:frobenius-hopf-aether",
-    "def:archimedean-realization-functor",
-    "prop:crossing-energy-gap",
-    "thm:quantum-gap-collapse",
-    "rem:kashaev-as-archimedean-realization",
   ],
   cites: [
     "osterwalder1973",
@@ -39,6 +27,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Restated (bean qou-64kc). The old statement used the half turn Z ↦ −Z as time reflection, and with it the inequality fails at α (Lean `haar_rotation_form_alpha`); its Lean class took the statement as a free proposition. The part on the circle is now prop:thermal-reflection-positivity-haar, and only the step to a theory with space is a conjecture. Audits: docs/audits/2026-12-27-thermal-reflection-positivity.md, 2026-12-27-aether-form-is-haar-average.md." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): 3. **Mathlib infrastructure.** A complete proof requires a Frobenius structure on the categorical $C^*$-completion and the Wightman reconstruction theorem—neither in Mathlib today. The conjecture is packaged as the typeclass `QOU.AppendixSurreals.OSReflectionPositivity`, with one field stating the positivity inequality. Granting the class instance, the surreal bound completes OS reconstruction." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This follow-up programme is stated as [Wenzl positivity at $q_0$ implies substrate $C^*$-Frobenius positivity](#conj:wenzl-positivity-implies-aether-positivity). Closing that bridge conjecture makes the substrate axiom derived from Wenzl's classical result, discharging the OS-reflection-positivity-as-axiom assumption." },
   ],
