@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2901",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Prove Kesten's and Banica's amenability theorems over commutative rings",
+  "decides": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass",
+  "statement": "Open the pull request that proves the algebra of Kesten's and Banica's amenability theorems over (ordered) commutative rings, with the real and complex files as special cases, and merge it when its checks pass.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2003",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2003",
+      "quote": "Open it, merge when green"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUeaSwn4JyfA6zcJLFZ4MEY"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-27",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 2003"
+    }
+  ],
+  "summary": "Prove Kesten's and Banica's amenability theorems over commutative rings",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2003",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2900",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
+  "decides": "Merge pull request 20085 when its checks pass: the hypothesis audit accepts a field in a Lean file up to the number reviewed in docs/audits/base-ring-exceptions.json",
+  "statement": "Merge pull request 20085 when its checks pass: the hypothesis audit accepts a field in a Lean file up to the number reviewed in docs/audits/base-ring-exceptions.json.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2002",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2002",
+      "quote": "Merge when green"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7c93xaCdwEcdzVHzNyF5bx"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-27",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 2002"
+    }
+  ],
+  "summary": "Let the hypothesis audit accept a field that the base-ring check has reviewed",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2002",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

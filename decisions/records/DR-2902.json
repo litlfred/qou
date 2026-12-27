@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2902",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Restate 22 more results over a commutative ring and record 41 reviewed exceptions",
+  "decides": "Open the pull request that restates 22 results over a commutative ring and records a written reason for each of 41 files that keep the word or the hypothesis field, and merge it when its checks pass",
+  "statement": "Open the pull request that restates 22 results over a commutative ring and records a written reason for each of 41 files that keep the word or the hypothesis field, and merge it when its checks pass.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2004",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L2004",
+      "quote": "Open it, merge when green"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8NDgqd2MBfqWrAfHVVp9ME"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-27",
+      "transition": "backfill",
+      "by": "agent:ledger-keeper",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 2004"
+    }
+  ],
+  "summary": "Restate 22 more results over a commutative ring and record 41 reviewed exceptions",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2004",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

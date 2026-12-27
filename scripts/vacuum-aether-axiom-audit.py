@@ -58,6 +58,11 @@ general ring, or the detector counts the subject of the statement) is recorded i
 "pr": where}}}`. The count is the reviewed growth above the baseline, so `--check` allows
 `baseline + count`; a further finding in the same file still fails. An entry without a reason, with an
 unknown debt class or with a count that is not a positive integer fails the check.
+
+A field in a `.lean` file is reviewed once. `docs/audits/base-ring-exceptions.json`, the list of
+`scripts/base-ring-audit.py`, holds a hand-reviewed reason for each file that keeps a field, with the
+number `field-class` of its field binders. `--check` allows `field_on_ring_algebra` up to that number;
+one more field binder in the same file still fails, and so does every other debt class.
 """
 from __future__ import annotations
 
@@ -75,6 +80,7 @@ QOU_LEAN_DIR = LEAN_ROOT / "QOU"
 TRANS_PREFIX = "QOU/Transcendental/"
 BASELINE_PATH = ROOT / "docs" / "audits" / "vacuum-aether-hypothesis-baseline.json"
 EXCEPTIONS_PATH = ROOT / "docs" / "audits" / "vacuum-aether-exceptions.json"
+BASE_RING_EXCEPTIONS_PATH = ROOT / "docs" / "audits" / "base-ring-exceptions.json"
 SCHEMA_VERSION = "vacuum-aether-hypothesis/v1"
 
 STRATA_ORDER = ("V0", "V1", "V2", "A1", "A2", "T3_T4")
@@ -590,18 +596,31 @@ def exception_errors(exceptions: dict[str, dict[str, Any]]) -> list[str]:
     return errors
 
 
+def reviewed_fields(base_ring: dict[str, dict[str, Any]]) -> dict[str, int]:
+    """The number of field binders that each file may keep, from the entries with a reason."""
+    return {
+        path: entry["field-class"]
+        for path, entry in base_ring.items()
+        if entry.get("field-class", 0) > 0 and str(entry.get("reason", "")).strip()
+    }
+
+
 def compare(
     cur_files: dict[str, dict[str, int]],
     base_files: dict[str, dict[str, int]],
     exceptions: dict[str, dict[str, Any]],
+    fields: dict[str, int] | None = None,
 ) -> tuple[list[str], list[str]]:
-    """Findings above `baseline + exception`, and exceptions larger than the growth they cover."""
+    """Findings above `baseline + exception` and above the reviewed number of field binders, and
+    exceptions larger than the growth they cover."""
     grew: list[str] = []
     stale: list[str] = []
     for path, c_debts in sorted(cur_files.items()):
         for d_cls, c_val in c_debts.items():
             b_val = base_files.get(path, {}).get(d_cls, 0)
             e_val = exceptions.get(path, {}).get(d_cls, 0)
+            if d_cls == "field_on_ring_algebra" and c_val <= (fields or {}).get(path, 0):
+                continue
             if c_val > b_val + e_val:
                 word = "GREW " if b_val else "NEW  "
                 extra = f", {e_val} excepted" if e_val else ""
@@ -635,7 +654,12 @@ def run_check(report: dict[str, Any]) -> int:
         print(f"vacuum-aether-axiom-audit: FAIL ({len(errors)} unusable exception entries)")
         return 1
 
-    grew, stale = compare(cur_files, base_files, exceptions)
+    fields: dict[str, int] = {}
+    if BASE_RING_EXCEPTIONS_PATH.exists():
+        fields = reviewed_fields(
+            json.loads(BASE_RING_EXCEPTIONS_PATH.read_text(encoding="utf-8")).get("files", {})
+        )
+    grew, stale = compare(cur_files, base_files, exceptions, fields)
     drained = 0
     for path, b_debts in base_files.items():
         c_debts = cur_files.get(path, {})
@@ -713,7 +737,16 @@ def run_selftest() -> int:
     assert exception_errors({"a.md": {"field": 1, "reason": "unknown class"}})
     assert exception_errors({"a.md": {cls: 0, "reason": "zero"}})
 
-    print("selftest ok (7 fixtures)")
+    # 7. Fields reviewed for the base-ring check: that many binders, that debt class, with a reason
+    assert reviewed_fields({"a.lean": {"field-class": 1, "reason": " "}}) == {}
+    assert reviewed_fields({"a.lean": {"field-tactic": 1, "reason": "a dimension"}}) == {}
+    fields = reviewed_fields({"a.lean": {"field-class": 2, "reason": "a dimension"}})
+    assert compare({"a.lean": {cls: 2}}, {}, {}, fields) == ([], [])
+    assert compare({"a.lean": {cls: 3}}, {}, {}, fields)[0], "one more field must fail"
+    assert compare({"a.lean": {"gratuitous_post_tau_fibre": 1}}, {}, {}, fields)[0]
+    assert compare({"b.lean": {cls: 1}}, {}, {}, fields)[0]
+
+    print("selftest ok (8 fixtures)")
     return 0
 
 
