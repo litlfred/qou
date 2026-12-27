@@ -4849,6 +4849,17 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jones-lim2023" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
+  // 2026-12-27: Lean -- Ref: keys with no entry (check-citation-keys.py), bean qou-m8gh, range t-z.
+  { id: "zimanyi-moszkowski1990" },
+  { id: "ziegler1990" },
+  { id: "zhukov1993" },
+  { id: "zagier2007" },
+  { id: "youngblood2004" },
+  { id: "youngblood1999" },
+  { id: "yoshimoto2021" },
+  { id: "yoshida1985" },
+  { id: "yako2005" },
+  { id: "yagi2013" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
