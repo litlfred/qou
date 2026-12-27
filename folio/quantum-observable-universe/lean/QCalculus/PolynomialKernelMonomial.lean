@@ -28,6 +28,7 @@ variable {K : Type*} [CommRing K] [IsDomain K]
 /-- The substitution `x ↦ q x` on polynomials. -/
 noncomputable def dil (q : K) : K[X] →+* K[X] := compRingHom (C q * X)
 
+omit [IsDomain K] in
 theorem coeff_dil (q : K) (p : K[X]) (n : ℕ) : (dil q p).coeff n = p.coeff n * q ^ n := by
   simp [dil, comp_C_mul_X_coeff]
 
