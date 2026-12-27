@@ -1,0 +1,21 @@
+# Retired to the Recycle Bin: retired-lean/2026-12-27-consecutive-braid-words
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-27 | `folio/quantum-observable-universe/lean/BraidKnotOctonion/WenzlPath/TraceParameters.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/BraidMonoidTwist.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeStaircase.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/JonesNormalForm.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/MathlibExt/KLR/Structure.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/Core/HeckeNormalFormBasis.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaVertexTelescope.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableJMHecke.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableSquareNaturality.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableStabilisationWeightGeneral.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/CableSymmetriserTrace.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/RibbonBondColour.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/Nuclear/BondFactorTreeVsCycle.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/Nuclear/BondShareCycleLength.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
+| 2026-12-27 | `folio/quantum-observable-universe/lean/QOU/Nuclear/HeckeWeightTraceMirror.lean` | 678c5d31a0 | Text before the lemmas on consecutive braid words were proved once in MathlibExt/ConsecutiveWord (DR-2960) | Open it, merge when green | kept |
