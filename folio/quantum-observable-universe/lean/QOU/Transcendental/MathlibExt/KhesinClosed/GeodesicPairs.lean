@@ -203,8 +203,8 @@ theorem absGauss_geodesics (hG : IsMetric G) {k : OpenPartialHomeomorph M R3}
     rw [← lintegral_indicator hm, ← lintegral_indicator measurableSet_Icc]
     refine lintegral_mono fun s => ?_
     by_cases hs : s ∈ inBall k R c
-    · rw [indicator_of_mem hs, indicator_of_mem hs.1]
-      exact (indicator_of_mem (s := chartBall k R) hs.2 _).ge
+    · rw [indicator_of_mem hs, indicator_of_mem hs.1,
+        indicator_of_mem (show c s ∈ chartBall k R from hs.2)]
     · rw [indicator_of_notMem hs]; exact zero_le _
   refine e2.trans ?_
   have e3 : ∀ j i : Fin N, ∫⁻ s in Icc ((i : ℝ) / N) (((i : ℝ) + 1) / N),
