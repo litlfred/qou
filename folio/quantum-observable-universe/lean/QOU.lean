@@ -124,6 +124,8 @@ import BraidKnotOctonion.KashaevWindowIndex
 import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
+import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
 import BraidKnotOctonion.LevelOneKLRHecke
 import BraidKnotOctonion.LevelTraceFactors
