@@ -2,7 +2,7 @@
 |----:|:-----------:|------|:----------:|:----------:|----------|
 | 2 | 2 | Link | $= 0$ | Boson | Hopf word (mesons) |
 | 3 | 1 | Knot | $\neq 0$ | Fermion | :refterm[Electron]{#electron-knot} (two-strand backup reading) |
-| 4 | 2 | Link | $= 0$ | Boson | $W$ boson (in $B_2$; $\sigma_0^4\sigma_1^{-1} \in B_3$ is primary $\mu^-$) |
+| 4 | 2 | Link | $= 0$ | Boson | mass word of the $W$ boson (in $B_2$; $\sigma_0^4\sigma_1^{-1} \in B_3$ is primary $\mu^-$) |
 | 5 | 1 | Knot | $\neq 0$ | Fermion | Muon (two-strand backup reading) |
 | 6 | 2 | Link | $= 0$ | Boson | $Z$ boson |
 | 7 | 1 | Knot | $\neq 0$ | Fermion | Tau (two-strand backup reading) |
