@@ -673,6 +673,22 @@
         "reviewed_sha": "d2f71737eb00163e064480f0ba1a82d4a2cf9191",
         "evidence": "Read block in full; no non-speakable noun-chain syntax present."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f446f9224a2c",
+          "ts": "8a3515776e3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f2be270a6544298563d38db83196a33f3deccf8",
+        "evidence": "Lean descentProjection_split and obstruction_class_unique compiled with standard axioms (propext, Classical.choice, Quot.sound); the items of the two pages match their conjuncts."
+      }
     ]
   }
 }
