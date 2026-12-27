@@ -19,7 +19,7 @@ On main: `sum_iVol_eq_of_homologous` (homologous cycles of ideal simplices modul
 Not claimed: manifolds with cusps that are not hyperbolic.
 
 ## Done when
-- [ ] The theorem compiles without `sorry` or new axioms.
+- [x] The theorem compiles without `sorry` or new axioms.
 - [ ] The checks pass.
 - [ ] An agent other than the author reads the statement against the source and signs here.
 
