@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-07T23:44:19Z
 updated_at: 2026-12-22T11:22:33Z
 parent: qou-dtrs
+targets:
+    - 'conj:ruled-trace-deuteron-bond'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.ts` (conj:ruled-trace-deuteron-bond, "The ruled-trace deuteron bond"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond`.

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-09-05T05:55:40Z
 updated_at: 2026-12-15T05:30:00Z
 parent: qou-3l2l
+targets:
+    - 'def:quantum-observable-universe'
+    - 'def:knot-operator-energy'
 ---
 
 ## 2026-09-05 — requirement derivation + prune + discriminator (in-progress; the CHOICE is open, the PRUNE is not)

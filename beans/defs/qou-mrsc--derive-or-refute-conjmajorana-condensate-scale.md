@@ -14,6 +14,8 @@ tags:
 created_at: 2026-12-18T19:30:00Z
 updated_at: 2026-12-19T14:20:00Z
 parent: qou-8lxd
+targets:
+    - 'conj:majorana-condensate-scale'
 ---
 
 Tracking bean for conj:majorana-condensate-scale (folio/quantum-observable-universe/appendix-standard-model/majorana-condensate-scale.ts), added on PR #15465 after owner card 2026-12-18 18:36Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx, verbatim option "Hecke H2, keep Majorana"; consequence "Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."). Premise: the Majorana mass carried by the full-twist condensate is M_R = M_Z (q² − 1)^{−k} with an exponent k fixed by ring data. Lean class `QOU.StandardModel.MajoranaCondensateScale.MajoranaCondensateScalePremise` (zero instances). Proved around it: `full_twist_eigen_plus/minus`, `full_twist_pow_eigen_plus/minus` (Δ^{2m} acts by q^{±2m} on H₂), `twist_eigen_majorana_no_hierarchy` (the twist eigenvalue alone gives m_ν = q^{∓2} m_D, no seesaw hierarchy), `seesaw_scale_exponent_free` (every k solves the premise plus the cleared seesaw: no ring identity selects k). k = 14 is a fit (owner ruling 2026-12-15). Dossier /mnt/project-files/sm-conditionals-s2-2026-12-18/C-pmns.md §8; audit docs/audits/2026-12-18-sm-conditional-pmns.md §8.

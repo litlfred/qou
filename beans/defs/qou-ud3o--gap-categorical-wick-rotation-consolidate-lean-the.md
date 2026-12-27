@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-02T18:14:05Z
 updated_at: 2026-12-27T02:36:02Z
 parent: qou-20sx
+targets:
+    - 'prop:q-exp-entire'
 ---
 
 ## Question (owner, 2026-08-02)

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-19T12:43:39Z
 parent: qou-zfe2
+targets:
+    - 'rem:shell-filling-rule-aufbau-hund'
+    - 'conj:shell-filling-pairing-gap'
 ---
 
 Blocked on the two Phi_1 comparisons of rem:shell-filling-rule-aufbau-hund. Observable: exact match count of predicted

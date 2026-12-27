@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-03T13:01:57Z
 updated_at: 2026-12-22T11:24:41Z
 parent: qou-lcdm
+targets:
+    - 'conj:nine-strand-hopf-quantum'
 ---
 
 If rest energy of a split sector is postulated to be its Fisher energy sum a^2 Q, C9-H holds iff the sector amplitude is uniform. Preregistered expectation: on W_L = V0^2 V1 the amplitude is not uniform (W_L proved non-isometric), so this most likely refutes C9-H. The identification is a postulate. Needs a sector graph and positive amplitude fixed in advance. Do not close while C9-H is open.

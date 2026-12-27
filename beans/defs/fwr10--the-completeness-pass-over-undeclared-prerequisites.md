@@ -10,6 +10,10 @@ tags:
 created_at: 2026-08-10T03:35:00Z
 updated_at: 2026-10-04T15:17:59Z
 parent: qou-mub3
+targets:
+    - 'rem:bsd-surreal-bound'
+    - 'rem:rh-surreal-bound'
+    - 'rem:yang-mills-surreal-bound'
 ---
 
 Branch `claude/fwr10-completeness-pass-2026-08-10`. `fwr6` item 6.

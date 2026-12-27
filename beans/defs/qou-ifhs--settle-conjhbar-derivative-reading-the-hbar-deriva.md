@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:38:36Z
 updated_at: 2026-12-07T23:38:36Z
 parent: qou-dtrs
+targets:
+    - 'conj:hbar-derivative-reading'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/hbar-derivative-reading.ts` (conj:hbar-derivative-reading, "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared"). Lean carrier: `QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier`.

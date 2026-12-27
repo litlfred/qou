@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-08T00:45:00Z
 updated_at: 2026-12-08T00:45:00Z
 parent: qou-vwtg
+targets:
+    - 'conj:b1-soft-sharpness-theorem'
+    - 'conj:depth-2-identification-bloch-suslin'
 ---
 
 folio/quantum-observable-universe/appendix-surreals/b1-soft-sharpness-theorem.ts was demoted from prop: to conj: on 2026-12-08 (owner card 2026-12-08). Its Lean (QOU.AppendixSurreals.B1SoftSharpnessTheorem.b1_soft_sharpness) combines two hypothesis fields of an uninstantiated context class.

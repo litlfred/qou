@@ -12,6 +12,13 @@ tags:
 created_at: 2026-08-01T22:05:54Z
 updated_at: 2026-12-07T16:23:28Z
 parent: qou-8lxd
+targets:
+    - 'def:brings-surface'
+    - 'ex:archimedean-yekutieli'
+    - 'thm:qu-to-qou'
+    - 'prop:s5-equivariant-torus-knots'
+    - 'prop:three-generations-even-ladder'
+    - 'conj:higgs-t28'
 ---
 
 **Title-only until 2026-10-10 (654 chars, body entirely empty), and it is the

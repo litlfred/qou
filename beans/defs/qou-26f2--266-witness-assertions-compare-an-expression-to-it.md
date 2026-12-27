@@ -10,6 +10,14 @@ tags:
 created_at: 2026-08-24T23:58:15Z
 updated_at: 2026-12-25T14:21:45Z
 parent: qou-5vkl
+targets:
+    - 'conj:schwinger-measure-computational-time'
+    - 'prop:confinement-nf-partial-proof'
+    - 'prop:t-beta-markov-frobenius-collapse'
+    - 'rem:knot-operator-basis-table'
+    - 'rem:per-observable-100x-status-dashboard'
+    - 'rem:hecke-operations'
+    - 'conj:casimir-epsilon-vacuum'
 ---
 
 

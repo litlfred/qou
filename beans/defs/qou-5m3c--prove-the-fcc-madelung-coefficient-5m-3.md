@@ -13,6 +13,8 @@ tags:
 created_at: 2026-12-15T14:45:00Z
 updated_at: 2026-12-22T11:20:47Z
 parent: qou-rtxm
+targets:
+    - 'prop:fcc-site-sum-ball-limit'
 ---
 
 Owner card 2026-12-15 14:37Z: "Full proof with van der Corput". Goal: in Lean,

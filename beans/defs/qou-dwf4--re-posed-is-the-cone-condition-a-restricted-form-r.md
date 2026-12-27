@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-31T03:18:55Z
 updated_at: 2026-11-29T10:26:49Z
 parent: qou-v2om
+targets:
+    - 'prop:toffoli-lp-stability'
+    - 'rem:markov-z-reconciliation'
 ---
 
 SUCCESSOR to qou-ahu3 question (b), which was VACUOUS as posed.

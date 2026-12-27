@@ -12,6 +12,8 @@ updated_at: 2026-12-22T09:31:14Z
 parent: qou-10v9
 blocking:
     - qou-xip2
+targets:
+    - 'prop:demand-stability'
 ---
 
 **Theme:** Precision Gates, Float64/mpf Serialization & Witness Provenance Hygiene

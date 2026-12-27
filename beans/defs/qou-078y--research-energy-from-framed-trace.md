@@ -11,6 +11,11 @@ tags:
 created_at: 2026-11-15T20:26:03Z
 updated_at: 2026-12-26T01:19:23Z
 parent: qou-6qbv
+targets:
+    - 'def:crossing-energy'
+    - 'def:mass-identity'
+    - 'prop:crossing-energy-decomposition'
+    - 'thm:groebner-shirshov-energy'
 ---
 
 Owner request 2026-11-15 (thread "Make the Lean foundations real").

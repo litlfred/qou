@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-11T19:20:00Z
 parent: qou-zfm0
+targets:
+    - 'rem:h2-bond-length-interpretation'
 ---
 
 Dataset: NIST CCCBDB (SRD 101). Extends ACCURACY Table 3.3b (angles of CH4, CO2, NH3, H2O, C2H4, H2S) to every CCCBDB

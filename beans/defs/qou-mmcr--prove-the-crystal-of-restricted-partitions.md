@@ -7,6 +7,8 @@ priority: normal
 created_at: 2026-12-23T19:40:00Z
 updated_at: 2026-12-23T19:40:00Z
 parent: qou-pcit
+targets:
+    - 'conj:root-of-unity-mtc-truncation'
 ---
 Owner direction, 2026-12-22 21:59Z, verbatim: "No exceptions. Do everything as general as possible".
 

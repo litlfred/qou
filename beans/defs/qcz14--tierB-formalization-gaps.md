@@ -8,6 +8,8 @@ priority: medium
 created_at: 2026-07-25T03:10:00Z
 updated_at: 2026-12-03T14:30:00Z
 parent: b9cj
+targets:
+    - 'conj:q-collatz'
 ---
 
 **State on main 636d864766 (2026-12-27).**

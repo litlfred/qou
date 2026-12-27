@@ -11,6 +11,8 @@ tags:
 created_at: 2026-08-16T01:49:31Z
 updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
+targets:
+    - 'lem:feynman-eigenbasis-decomposition'
 ---
 
 ## Triage answer: NOT broken. Slow — and hiding something much worse.

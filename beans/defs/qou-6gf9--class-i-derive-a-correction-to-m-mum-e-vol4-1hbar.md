@@ -11,6 +11,8 @@ tags:
 created_at: 2026-08-08T09:31:00Z
 updated_at: 2026-11-29T10:23:33Z
 parent: qou-2002
+targets:
+    - 'rem:mu-p-residual-two-readings'
 ---
 
 Attack the Class I mu-p residual on the **muon carrier** `m_mu/m_e = Vol(4_1)/hbar_q^2`

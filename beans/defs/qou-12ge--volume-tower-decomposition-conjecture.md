@@ -13,6 +13,9 @@ tags:
 created_at: 2026-12-11T21:00:00Z
 updated_at: 2026-12-22T11:12:49Z
 parent: b9cj
+targets:
+    - 'conj:volume-tower-decomposition'
+    - 'conj:cs-evaluation-faithfulness'
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:volume-tower-decomposition is now conj:volume-tower-decomposition. No proof existed, and QOU.Archimedean.VolumeTowerDecomposition is a structure whose fields are the summability and HasSum themselves; Phi_n(K) is never defined from the Chern-Simons form. Dependents (conj:cs-evaluation-faithfulness, intro-complex-volume) were relabelled.

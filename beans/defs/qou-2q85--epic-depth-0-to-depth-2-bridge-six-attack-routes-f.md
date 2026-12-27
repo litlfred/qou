@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-04T20:42:08Z
 updated_at: 2026-11-29T10:23:47Z
 parent: qou-n4nr
+targets:
+    - 'def:hq-bi-filtration'
 ---
 
 THE GAP. bowtie_K and the whole knot-convolution layer sit at TRANSCENDENCE DEPTH 0 (algebraic, no polylogarithms); the volume functor sits at DEPTH 2 (P_2/P_1, real). Measured: 44 files build the convolution layer, 9 build the quantum-function layer, ZERO files mention both. The disconnection is a DEPTH GAP, not an oversight.

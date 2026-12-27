@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-25T16:33:40Z
 updated_at: 2026-12-22T17:14:00Z
 parent: qou-i6e2
+targets:
+    - 'rem:bring-tree-cotree'
 ---
 
 Owner 2026-11-25: 'is the discrete Stokes, discrete na-Stokes per yektieli? do we need to use that?' (1) discrete multiplicative-integral face holonomy on a 2-complex using MathlibExt/YekutieliIntegration; (2) prove the abelian DEC vorticity d1 v (PR #9434) is its abelian specialisation; (3) say what in q-NS needs the non-abelian form.

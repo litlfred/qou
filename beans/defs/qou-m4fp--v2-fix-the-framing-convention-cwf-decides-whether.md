@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-10T18:23:24Z
 updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
+targets:
+    - 'def:strand-twist-datum'
 ---
 
 Calugareanu-White-Fuller: Lk = Tw + Wr (in-corpus at helicity-conservation.md;

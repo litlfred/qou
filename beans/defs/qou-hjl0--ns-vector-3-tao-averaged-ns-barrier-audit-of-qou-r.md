@@ -8,6 +8,11 @@ priority: normal
 created_at: 2026-10-12T20:57:49Z
 updated_at: 2026-11-29T10:25:10Z
 parent: qou-vo9t
+targets:
+    - 'thm:ns-singularity-descartes'
+    - 'def:ns-regular-qou'
+    - 'conj:regularity-breakdown'
+    - 'def:ns-obstruction'
 ---
 
 Owner (2026-10-12): pursue NS attack vectors 1, 2, 3 and 5 (unforced NS). This bean is v3. Formalize first: a genuine Lean core lemma where one exists, honest conditional statements otherwise, and an audit doc.

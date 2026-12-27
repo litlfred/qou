@@ -11,6 +11,10 @@ tags:
 created_at: 2026-08-21T15:05:00Z
 updated_at: 2026-12-13T23:52:00Z
 parent: qou-v2om
+targets:
+    - 'def:crossing-energy'
+    - 'prop:vacuum-restriction-braided'
+    - 'rem:transparency-does-not-give-restriction'
 ---
 
 Arc bk-crossing-coordination, item 3b→1 crux (PR #5346). The mass/binding ℏ_q-rung split was

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-09-04T10:28:53Z
 updated_at: 2026-11-29T10:24:05Z
 parent: qou-n4nr
+targets:
+    - 'conj:isospin-from-canonical-bowtie'
+    - 'def:canonical-braid-interface-composition'
 ---
 
 MEASURED 2026-09-04 on folio/quantum-observable-universe/, all spellings.

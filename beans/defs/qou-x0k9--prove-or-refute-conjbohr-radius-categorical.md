@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-07T23:46:36Z
 updated_at: 2026-12-21T11:20:00Z
 parent: qou-ga2i
+targets:
+    - 'conj:bohr-radius-categorical'
+    - 'conj:bohr-model-closure'
 ---
 
 Tracking bean for conj:bohr-radius-categorical (folio/quantum-observable-universe/predicted-spectra/bohr-radius-categorical.ts), added for result-completeness case (b). Done when the conjecture is proved here (narrative + Lean + agreement pass), cited as proved elsewhere (provedIn), refuted, or retired to fsh-guts with the owner's consent.

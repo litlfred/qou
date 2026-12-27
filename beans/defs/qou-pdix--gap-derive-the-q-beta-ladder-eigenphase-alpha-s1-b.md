@@ -11,6 +11,13 @@ tags:
 created_at: 2026-08-22T15:35:20Z
 updated_at: 2026-12-23T02:33:47Z
 parent: qou-avtq
+targets:
+    - 'prop:q-beta-cos-resummation'
+    - 'prop:beta-decay-transfer-matrix'
+    - 'def:qz-bicompletion'
+    - 'prop:habiro-precision-ladder-equivalence'
+    - 'thm:jones-markov-trace'
+    - 'conj:q-beta-transfer-eigenphase'
 ---
 
 Parent: qou-cds1 (tranche S1). **This is the S1 blocker.** The c_k tail is

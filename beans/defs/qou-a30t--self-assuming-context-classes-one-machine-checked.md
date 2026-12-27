@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-12T12:02:39Z
 updated_at: 2026-12-15T12:45:04Z
 parent: qou-6qbv
+targets:
+    - 'prop:brings-smoothness-resolution'
 ---
 
 ## The criterion (2026-09-12, PR #7208)

@@ -10,6 +10,10 @@ tags:
 created_at: 2026-12-14T20:00:00Z
 updated_at: 2026-12-27T11:03:35Z
 parent: qou-u3jb
+targets:
+    - 'conj:categorical-lichnerowicz'
+    - 'prop:podles-spinor-curvature-trace'
+    - 'def:categorical-dirac-operator'
 ---
 
 Tracking work item for conj:categorical-lichnerowicz, restated 2026-12-14 (owner card "Curvature endomorphism form") as Delta_q = D^2 - c(R_q), with c(R_q) -> R/4 as q -> 1.

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-01T15:18:09Z
 updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
+targets:
+    - 'conj:binding-manybody-eq-jet-filtration'
+    - 'prop:em-coupling-projection'
 ---
 
 **`qou-bn8e` merged in, 2026-08-30 — with two constraints on this bean's target.**

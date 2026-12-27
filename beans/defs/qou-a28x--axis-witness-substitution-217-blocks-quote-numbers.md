@@ -10,6 +10,20 @@ tags:
 created_at: 2026-08-10T03:43:44Z
 updated_at: 2026-12-23T16:07:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:markov-trace-recursive-reducer'
+    - 'prop:meson-em-sinh-closed-form'
+    - 'rem:gas-constant-derivation'
+    - 'prop:alpha-em-categorical-trace-ratio'
+    - 'rem:binding-alpha-shift-extension-context'
+    - 'prop:habiro-residue-sum-equivalence'
+    - 'rem:pair-creation-energy'
+    - 'rem:collatz-hausdorff-comparison'
+    - 'def:jet-stratified-reduction'
+    - 'rem:qvalue-derivation-chain'
+    - 'rem:qvalue-observation'
+    - 'conj:n-v-bring-action'
+    - 'rem:groebner-nf-computation'
 ---
 
 

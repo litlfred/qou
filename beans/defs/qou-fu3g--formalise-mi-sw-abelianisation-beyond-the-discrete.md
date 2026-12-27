@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T21:23:02Z
 updated_at: 2026-12-26T22:37:37Z
 parent: qou-rtxm
+targets:
+    - 'conj:mi-sw-abelianisation'
 ---
 
 Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/MISWAbelianisationCartan.lean proves Step 2 discretely: ordered products of Cartan factors are order-free and equal D(prod z); EF != FE; Killing K(cH,cH)=8c^2. Remaining: the limit from ordered products to the Yekutieli multiplicative integral (archimedean; exp), the residue theorem for the period over gamma, and the jet prolongation step. The Cartan hypothesis itself is an assumption of the block. Block: brings-surface/mi-sw-abelianisation.

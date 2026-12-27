@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-22T10:47:46Z
 updated_at: 2026-12-15T11:57:45Z
 parent: qou-wxhi
+targets:
+    - 'conj:complex-mass-constituent-functional'
 ---
 
 Owner 2026-11-22: "how does the decay width computational prediction compare to experimental for proton?"

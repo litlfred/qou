@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:40:37Z
 updated_at: 2026-12-07T23:40:37Z
 parent: qou-dtrs
+targets:
+    - 'conj:n-v-tower-depth-ninety'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/n-v-tower-depth-ninety.ts` (conj:n-v-tower-depth-ninety, "Brane-tower depth from $m_e$ to $v$ equals $90$"). Lean carrier: `QOU.Observations.tower_depth_m_e_to_v_is_ninety`.

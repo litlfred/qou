@@ -11,6 +11,10 @@ tags:
 created_at: 2026-12-11T01:30:57Z
 updated_at: 2026-12-27T09:04:24Z
 parent: qou-0uga
+targets:
+    - 'conj:variational-einstein-yang-mills'
+    - 'prop:variational-equations'
+    - 'prop:palatini-trace-reversal'
 ---
 
 Owner standing rule 2026-12-11 (verbatim: "Yes, standing rule (Recommended)"): partly broken → narrow + conjecture the rest.

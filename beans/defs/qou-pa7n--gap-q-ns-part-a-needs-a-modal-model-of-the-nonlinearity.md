@@ -10,6 +10,8 @@ tags:
 created_at: 2026-11-27T18:05:00Z
 updated_at: 2026-12-05T08:46:07Z
 parent: qou-a3n3
+targets:
+    - 'conj:regularity-breakdown'
 ---
 
 After the owner weakened property 3 of `thm:q-ns-wellposedness` (2026-11-27, card "Weaken decay clause, keep Part A"), the modal law in `QNsWellposednessContext` reads `d/dt|v̂_k| ≤ −ν_q[k]_q²|v̂_k| + T_k` with `T_k` free data.

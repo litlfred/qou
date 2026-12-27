@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-07T23:43:09Z
 updated_at: 2026-12-27T02:40:00Z
 parent: qou-dtrs
+targets:
+    - 'conj:pauli-ladder-fermi-spacing'
+    - 'prop:rydberg-scale-balance'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.ts` (conj:pauli-ladder-fermi-spacing, "Pauli-ladder spacing at the radius-law Fermi energy"). Lean carrier: `QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing`.

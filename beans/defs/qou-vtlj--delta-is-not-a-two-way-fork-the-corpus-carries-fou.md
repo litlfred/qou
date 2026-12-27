@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-29T02:49:11Z
 updated_at: 2026-12-14T23:53:05Z
 parent: qou-10v9
+targets:
+    - 'def:stable-atom'
+    - 'rem:categorical-neutron-properties'
 ---
 
 ## Measured, `qbeta_delta_net_four_values_probe.py`, 6/6

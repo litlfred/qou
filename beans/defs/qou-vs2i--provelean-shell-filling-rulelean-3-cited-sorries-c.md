@@ -15,6 +15,10 @@ tags:
 created_at: 2026-08-01T23:31:06Z
 updated_at: 2026-12-27T04:52:48Z
 parent: qou-wp6m
+targets:
+    - 'conj:shell-filling-cost-separation'
+    - 'conj:shell-filling-pairing-gap'
+    - 'prop:shell-filling-exchange'
 ---
 
 **State on main 636d864766 (2026-12-27).** The three `sorry` of the August list are gone. The file is now `QOU/Observations/shell_filling_rule.lean`.

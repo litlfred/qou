@@ -10,6 +10,12 @@ tags:
 created_at: 2026-08-23T19:27:04Z
 updated_at: 2026-11-29T10:25:58Z
 parent: qou-cdx1
+targets:
+    - 'prop:gram-matrix-h3-symbolic'
+    - 'prop:spectrahedral-phase-collapse'
+    - 'prop:markov-trace-axiomatic-closed-form'
+    - 'prop:markov-trace-antipode-polynomial-symmetry'
+    - 'prop:mirror-baseline-cancellation'
 ---
 
 Found while dispositioning `qou-bm4i` block 5/12 (`prop:gram-matrix-h3-symbolic`).

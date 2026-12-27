@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:42:21Z
 updated_at: 2026-12-07T23:42:21Z
 parent: qou-dtrs
+targets:
+    - 'conj:one-cell-edge-share-rule'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/one-cell-edge-share-rule.ts` (conj:one-cell-edge-share-rule, "One-cell-edge share rule"). Lean carrier: `QOU.Core.OneCellEdgeShareRule`.

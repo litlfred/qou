@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-08T00:10:43Z
 updated_at: 2026-12-22T22:28:45Z
 parent: b9cj
+targets:
+    - 'prop:q-integer-square-bounds'
 ---
 
 Tracking bean for the restatement of fluid-dynamics/p1-spectral-sobolev.ts as a conjecture (owner card 2026-12-08, mixed route): its Lean returned class fields or held by definition, so nothing was proved. Created by thread "Drain fluid-dynamics and quantum-networks proofs" (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).

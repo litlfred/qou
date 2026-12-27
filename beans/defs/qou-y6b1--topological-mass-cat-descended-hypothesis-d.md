@@ -11,6 +11,10 @@ tags:
 created_at: 2026-12-11T21:00:00Z
 updated_at: 2026-12-27T08:07:34Z
 parent: qou-mfx1
+targets:
+    - 'lem:topological-mass-cat-descended'
+    - 'rem:topological-mass-cat-descended-mass-reading'
+    - 'def:mass-identity'
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rules 2 and 3). lem:topological-mass-cat-descended is narrowed to the trace identity tr(tau_n(alpha)) = tr_n(d_{n+1}(alpha)) (Lean cat_descended_trace_eq) and, under the stated hypothesis (D) d_{n+1}(alpha) = alpha_0, tr(tau_n(alpha)) = tr_n(alpha_0) (cat_descended_trace_eq_of_descent). The old claim ||tr(tau_n(alpha))|| = m(rho_0) moved to rem:topological-mass-cat-descended-mass-reading. Open: (D) needs compression by r_n, l_n to commute with (int_A tensor id) o Delta; and def:mass-identity defines m(rho_0) = int_A o Psi o rho_0 in R with no trace or norm.

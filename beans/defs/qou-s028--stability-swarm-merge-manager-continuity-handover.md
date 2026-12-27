@@ -47,6 +47,11 @@ blocked_by:
     - qou-za1a
     - qou-agvb
     - qou-bes8
+targets:
+    - 'thm:centre-cocentre-descent'
+    - 'prop:koide-fibre-generation-weight'
+    - 'rem:mathlib-upstreaming-laurent-pl-links'
+    - 'prop:spectral-loop-current-scale-bridge'
 ---
 
 <!-- BEGIN_LIVE_RELAY_SNAPSHOT -->

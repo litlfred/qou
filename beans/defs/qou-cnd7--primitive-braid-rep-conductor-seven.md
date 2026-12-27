@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T08:41:47Z
 updated_at: 2026-12-27T08:41:47Z
 parent: qou-5vkl
+targets:
+    - 'prop:primitive-braid-rep-conductor-seven'
 ---
 
 `prop:primitive-braid-rep-conductor-seven` cites Blichfeldt's list and the character tables of A5. Issue #20495.

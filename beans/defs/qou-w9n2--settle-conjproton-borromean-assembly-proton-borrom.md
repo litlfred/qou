@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:43:55Z
 updated_at: 2026-12-07T23:43:55Z
 parent: qou-dtrs
+targets:
+    - 'conj:proton-borromean-assembly'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/proton-borromean-assembly.ts` (conj:proton-borromean-assembly, "Proton Borromean mass assembly"). Lean carrier: `QOU.AppendixQValues.ProtonBorromeanAssembly`.

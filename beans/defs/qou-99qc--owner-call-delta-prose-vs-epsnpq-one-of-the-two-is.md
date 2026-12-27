@@ -12,6 +12,19 @@ tags:
 created_at: 2026-08-26T07:35:22Z
 updated_at: 2026-12-24T01:12:14Z
 parent: qou-10v9
+targets:
+    - 'prop:operator-selection-lp'
+    - 'def:crossing-energy'
+    - 'prop:weak-vertex-left-projector'
+    - 'conj:sm-hypercharge-invariant'
+    - 'def:strand-twist-datum'
+    - 'prop:gamma-gamma-generates-particles'
+    - 'def:photon'
+    - 'def:typed-crossing-operator'
+    - 'def:up-quark'
+    - 'def:down-quark'
+    - 'rem:knot-particle-dictionary'
+    - 'def:electron-knot'
 ---
 
 ## Option (1) NARROWED, 2026-08-26 — the colour-weighted carve-out is closed

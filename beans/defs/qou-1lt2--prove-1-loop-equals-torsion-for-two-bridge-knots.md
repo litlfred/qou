@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-23T06:45:00Z
 updated_at: 2026-12-23T22:20:08Z
 parent: qou-vwtg
+targets:
+    - 'prop:two-bridge-one-loop-torsion'
 ---
 
 library/arxiv-2411.03801v2#theorem:1.1 (lean_status doc-cited-in-lean-unlinked-claim). GY prove

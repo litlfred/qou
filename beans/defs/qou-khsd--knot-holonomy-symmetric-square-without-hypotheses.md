@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-27T09:55:00Z
 updated_at: 2026-12-27T09:55:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:knot-holonomy-self-dual-routes'
+    - 'prop:sym2-gate-three-dim-object'
 ---
 
 `prop:knot-holonomy-self-dual-routes` assumes four facts about representations through SL(2) (self-duality, Sym^2 and duals, Frobenius-Schur types, even dimension of quaternionic simples) and its Lean composes them over an abstract model. Prove the conclusion directly: the symmetric square of a module with an invariant perfect symmetric or alternating form has a nonzero symmetric invariant form, over every nonzero commutative ring; the same for the trace-zero endomorphisms under conjugation, which covers PGL(2).

@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-11T00:56:48Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'def:frobenius-self-pairing-chirality'
 ---
 
 Owner card 2026-12-11 (verbatim): "Whole prop → conjecture; bean to fix def via mirror (Recommended)".

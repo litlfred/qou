@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-27T04:20:00Z
 updated_at: 2026-12-27T07:00:00Z
 parent: b9cj
+targets:
+    - 'conj:klein-bring-icosahedral-bridge'
 ---
 
 litlfred, 2026-12-27: *"Okay, make an epic to nail down all of these geometric connections and coverings and such that we've been discussing. And put it under an appropriate milestone because I think there are a lot of loose threads and we keep losing bits of it. So we also need to do an audit of existing corpus for other bits"*, and later: *"Pursue all options on the geometric"*.

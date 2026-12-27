@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-25T21:44:43Z
 updated_at: 2026-12-22T10:51:26Z
 parent: qou-v2om
+targets:
+    - 'conj:canonical-knot-id-sdp'
 ---
 
 `library/symmetry-11-01298` (Asselmeyer-Maluga, *Braids, 3-manifolds, elementary

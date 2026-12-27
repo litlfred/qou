@@ -11,6 +11,8 @@ tags:
 created_at: 2026-09-14T08:11:29Z
 updated_at: 2026-11-29T10:25:57Z
 parent: qou-a3n3
+targets:
+    - 'conj:levi-degeneracy'
 ---
 
 Measured 2026-09-14 on `main`-equivalent tree, while answering a

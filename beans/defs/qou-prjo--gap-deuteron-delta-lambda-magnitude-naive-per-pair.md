@@ -12,6 +12,8 @@ tags:
 created_at: 2026-08-02T19:09:10Z
 updated_at: 2026-12-15T12:56:48Z
 parent: qou-v2om
+targets:
+    - 'prop:ground-state-ordering'
 ---
 
 ## State (PR #4615, 2026-08-02)

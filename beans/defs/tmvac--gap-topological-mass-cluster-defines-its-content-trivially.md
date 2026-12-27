@@ -11,6 +11,12 @@ tags:
 created_at: 2026-08-08T12:00:00Z
 updated_at: 2026-12-27T05:59:38Z
 parent: qou-d8c7
+targets:
+    - 'lem:topological-mass-cat-transient'
+    - 'lem:topological-mass-transient-localisation'
+    - 'lem:topological-mass-holonomy'
+    - 'lem:topological-mass-cat-eigenspace'
+    - 'conj:topological-mass'
 ---
 
 Found while draining the `wall-side-correct` WEAK queue, where it is **not** the

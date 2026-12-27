@@ -8,6 +8,10 @@ priority: critical
 created_at: 2026-10-10T14:43:05Z
 updated_at: 2026-12-27T00:35:07Z
 parent: b9cj
+targets:
+    - 'def:mass-identity'
+    - 'prop:categorical-mass-markov'
+    - 'prop:mass-identity-kz-every-coupling'
 ---
 
 Owner goal #1 (ofri, 2026-10-10, verbatim: 'start new session focused ONLY on showing that the trace equals the multiplicative integral. THAT IS PRIMARY GOAL #1 (GOAL #2 is 1ppq L2)').

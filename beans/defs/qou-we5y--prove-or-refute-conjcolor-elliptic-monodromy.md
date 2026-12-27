@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-12-07T23:30:03Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:color-elliptic-monodromy'
 ---
 
 Tracking bean for conj:color-elliptic-monodromy (brings-surface), required by result-completeness case (b). Added as tracking: [] on the block by claude/bring-surface-drain-2026-12-07, 2026-12-07.

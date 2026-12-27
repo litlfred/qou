@@ -14,6 +14,8 @@ updated_at: 2026-12-22T16:47:02Z
 parent: qou-8lxd
 blocked_by:
     - qou-x4qm
+targets:
+    - 'def:strand-twist-datum'
 ---
 
 ## 🔥 Roast (2026-09-03, qou-bsu0)

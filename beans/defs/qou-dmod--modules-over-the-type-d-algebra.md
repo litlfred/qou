@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-27T09:58:00Z
 updated_at: 2026-12-27T09:58:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:su2-level-four-local-modules'
+    - 'prop:exceptional-algebras-local-modules'
 ---
 
 `prop:su2-level-four-local-modules` takes as input, from Kirillov and Ostrik, the list of local modules of L_0 + L_4 at level 4, and from Fuchs, Schellekens and Schweigert the resolved S-matrix. The lists for E_6 and E_8 are already proved (`prop:exceptional-algebras-local-modules`). Prove the list for type D at every level k with 4 | k, over every commutative ring with the hypotheses of the modular category: one module for every vertex of D_{k/2+2}; the local ones are V_j + V_{k-j} for even j < k/2 and the two modules on V_{k/2}. Then derive the resolved S-matrix from the modular relation.

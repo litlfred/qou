@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-01T04:19:34Z
 updated_at: 2026-11-21T12:40:00Z
 parent: qou-q4oa
+targets:
+    - 'lem:feynman-eigenbasis-decomposition'
 ---
 
 Two self-identified holes in this session's Steps 27-28 (qou-cds1), either of which would deflate the headline. Both are checkable and neither has been checked.

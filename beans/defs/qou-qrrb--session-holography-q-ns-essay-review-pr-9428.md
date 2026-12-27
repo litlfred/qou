@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-25T15:52:27Z
 updated_at: 2026-11-28T17:23:42Z
 parent: qou-lpep
+targets:
+    - 'rem:tv-rt-string-net-root-of-unity-only'
 ---
 
 Owner request 2026-11-25 (owner-rulings row). Branch claude/holography-qns-review-2026-11-25, PR #9428. Audit docs/audits/2026-11-25-holography-qns-essay-review.md. Sibling #9415 owns Hecke/Bring-spectral/cocenter threads.

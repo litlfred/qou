@@ -10,6 +10,12 @@ tags:
 created_at: 2026-07-12T00:55:00Z
 updated_at: 2026-10-04T15:17:56Z
 parent: qou-mub3
+targets:
+    - 'def:sign-sequence-of-braid'
+    - 'def:birthday-grading'
+    - 'def:surreal-blowup-calculus'
+    - 'def:categorical-mordell-weil'
+    - 'def:hopf-diquark'
 ---
 
 ## Assessment (2026-07-12)

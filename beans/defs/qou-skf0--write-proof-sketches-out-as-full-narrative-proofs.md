@@ -11,6 +11,41 @@ tags:
 created_at: 2026-12-18T18:55:00Z
 updated_at: 2026-12-27T01:10:00Z
 parent: qou-uisz
+targets:
+    - 'prop:fl-action-multiplicative'
+    - 'lem:skewed-cohomologous'
+    - 'prop:quantum-peter-weyl'
+    - 'conj:q-spectral-sobolev'
+    - 'conj:topological-mass-dilogarithm'
+    - 'conj:alpha-k-derivation-procedure'
+    - 'conj:atom-word-mass-derivation'
+    - 'conj:calibration-cohomology-alignment'
+    - 'conj:chirality-residue-mass-term'
+    - 'conj:cyclotomic-depth3-dimension-synthesis'
+    - 'conj:cyclotomic-dimension-synthesis-all-depths'
+    - 'conj:hecke-mass-trace'
+    - 'conj:hook-weight-derivation'
+    - 'conj:mass-tower-coefficient-stratification'
+    - 'conj:three-calibration-inputs'
+    - 'conj:unified-curvature-rank-mass-formula'
+    - 'conj:wenzl-bridge-applicability-qou'
+    - 'conj:wigner-coefficient-derivation'
+    - 'conj:gravity-spectral-prefactor'
+    - 'conj:em-coupling-bring-zero-mode'
+    - 'conj:photon-ir-zero-mode-bring'
+    - 'conj:qou-obstruction-reduction'
+    - 'conj:q-gl-classical-limit'
+    - 'conj:q-gl-fiber-functor'
+    - 'conj:q-gl-obstruction-calc'
+    - 'conj:q-hecke-eigenvalue'
+    - 'conj:q-oper-hecke'
+    - 'prop:coend-ribbon-functional'
+    - 'prop:bar-fixed-normal-forms'
+    - 'prop:baryon-product-from-alt'
+    - 'prop:skein-finiteness-bound'
+    - 'prop:skein-polynomial-sign'
+    - 'prop:transfer-matrix-level-independence'
+    - 'def:qbeta-d-frame-ck-ladder'
 ---
 
 Owner, 2026-12-18 (thread "Add proof sketch and Lean-verified labels"): *"dispatch agent to work sketches -> full proofs. put in appropriate milestone"*. Milestone qou-lpep (Exposition & paper), epic qou-uisz (Fill missing narrative proofs).

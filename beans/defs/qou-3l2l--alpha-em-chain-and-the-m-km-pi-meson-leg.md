@@ -11,6 +11,8 @@ tags:
 created_at: 2026-10-04T15:09:58Z
 updated_at: 2026-12-07T15:55:00Z
 parent: qou-10v9
+targets:
+    - 'conj:alpha-em-two-loop-bloch-schwinger'
 ---
 
 Sub-epic P1.AEM of PROGRAM: L2 at 1 ppQ (mass and binding accuracy) (work-plan reorganisation 2026-10-04).

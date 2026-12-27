@@ -10,6 +10,9 @@ tags:
 created_at: 2026-09-06T08:13:53Z
 updated_at: 2026-12-14T23:51:08Z
 parent: qou-wp3h
+targets:
+    - 'conj:hecke-monodromy-step-two'
+    - 'def:kz-connection-sl2'
 ---
 
 2026-09-06 first measurement (exact, mpmath 40 dps at the proton pin): KZ at REAL level cannot give q0 (unit modulus, Lean KZUnitModulusPrune); at IMAGINARY level it can — with q = e^{2πi/(k+2)}, k+2 = 2πi/ln q0 = 60.2179598524791980753 i (ln q0 = 0.10434072031951951232); with q = e^{iπ/(k+2)}, k+2 = 30.1089799262395990377 i. So the prune does not kill C; it fixes the level to be non-unitary. Next: write the KZ connection on Conf of the six branch points at that level and compute its monodromy exactly (Kohno–Drinfeld gives Hecke; the question is whether the framework's connection IS this one).

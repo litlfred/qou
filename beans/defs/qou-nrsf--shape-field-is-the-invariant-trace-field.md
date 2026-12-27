@@ -11,6 +11,10 @@ tags:
 created_at: 2026-12-27T06:10:00Z
 updated_at: 2026-12-27T06:10:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:hyperbolic-knot-shape-fields'
+    - 'rem:fivetwo-trace-field-arithmetic'
+    - 'prop:ideal-gluing-presentation'
 ---
 
 Cited (neumann-reid, Theorem 2.4) in `prop:hyperbolic-knot-shape-fields` and its proof, and in `rem:fivetwo-trace-field-arithmetic`.

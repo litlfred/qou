@@ -11,6 +11,12 @@ tags:
     - tracking
 created_at: 2026-12-11T14:32:11Z
 updated_at: 2026-12-27T11:30:00Z
+targets:
+    - 'conj:wenzl-bridge-applicability-qou'
+    - 'cor:lr-tensor-character-bridge'
+    - 'prop:hecke-branching-trace-decomposition'
+    - 'prop:wenzl-bridge-jimbo-model'
+    - 'prop:wenzl-bridge-ribbon-trace'
 ---
 
 Restated from prop:wenzl-bridge-applicability-qou under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only re-applies the unique field of an assumed class MarkovTraceFamilyOneDim; SchurWeylSetup and FibreFunctorMarkovTrace have no instance. Argument: rem:wenzl-bridge-applicability-qou-argument (Schur–Weyl surjection H_n → End_H(V^⊗n), Tannaka–Krein, uniqueness of a Markov trace with given parameter, Wenzl's formula). Dependents that list it in uses: cor:lr-tensor-character-bridge, prop:hecke-branching-trace-decomposition (their text does not use it).

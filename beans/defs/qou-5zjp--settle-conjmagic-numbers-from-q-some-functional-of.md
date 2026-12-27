@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:39:50Z
 updated_at: 2026-12-07T23:39:50Z
 parent: qou-dtrs
+targets:
+    - 'conj:magic-numbers-from-q'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/magic-numbers-from-q.ts` (conj:magic-numbers-from-q, "Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure"). Lean carrier: `QOU.AtomicMass.magic_numbers_from_q`.

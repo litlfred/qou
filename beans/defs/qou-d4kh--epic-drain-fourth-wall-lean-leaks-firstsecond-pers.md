@@ -12,6 +12,9 @@ tags:
 created_at: 2026-11-19T08:34:29Z
 updated_at: 2026-11-20T16:40:00Z
 parent: qou-lpep
+targets:
+    - 'def:quantum-universe'
+    - 'rem:q-generic-ground-ring'
 ---
 
 ## Overview & Motivation

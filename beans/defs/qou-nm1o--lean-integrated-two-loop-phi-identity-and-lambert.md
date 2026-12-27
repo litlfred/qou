@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-12-18T18:51:10Z
 updated_at: 2026-12-22T11:20:28Z
 parent: qou-rtxm
+targets:
+    - 'prop:exact-two-loop-qcd-upward-compression'
 ---
 
 

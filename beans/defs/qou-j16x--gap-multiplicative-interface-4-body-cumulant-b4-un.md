@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-02T18:36:28Z
 updated_at: 2026-11-29T10:24:40Z
 parent: qou-v2om
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 

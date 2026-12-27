@@ -7,6 +7,13 @@ type: task
 created_at: 2026-11-28T20:58:27Z
 updated_at: 2026-12-26T23:45:00Z
 parent: qou-qm2d
+targets:
+    - 'prop:colour-factor-nucleon-blind'
+    - 'def:decay-functional-weight-trace'
+    - 'prop:uqsu4-casimir-from-full-twist'
+    - 'conj:weak-amplitude-weight-trace'
+    - 'def:sector-labelled-mass'
+    - 'conj:magic-numbers-bring'
 ---
 
 Library modules in topic `QOU.Nuclear` with no block in the paper: 361 need a block, 2 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic QOU.Nuclear`. Definition of done and conventions: parent epic qou-qm2d.

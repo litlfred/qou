@@ -11,6 +11,16 @@ tags:
 created_at: 2026-08-19T07:22:26Z
 updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
+targets:
+    - 'prop:fivetwo-trace-field'
+    - 'prop:fivetwo-saddle-sum-rule'
+    - 'rem:fivetwo-bar-odd-arithmetic-home'
+    - 'prop:fivetwo-dt-spectrum-split'
+    - 'prop:fivetwo-stokes-unimodular'
+    - 'prop:fivetwo-level-seven-ladder'
+    - 'rem:fivetwo-three-sevens'
+    - 'prop:fivetwo-envelope-transport'
+    - 'prop:fivetwo-discriminant-vanishes'
 ---
 
 

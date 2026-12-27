@@ -10,6 +10,9 @@ tags:
 created_at: 2026-06-23T14:19:27Z
 updated_at: 2026-12-07T07:50:00Z
 parent: qou-v2om
+targets:
+    - 'prop:sw-period-residue-sum'
+    - 'conj:cyclotomic-boundary-at-keystone'
 ---
 
 

@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:34:39Z
 updated_at: 2026-12-26T16:13:34Z
 parent: qou-dtrs
+targets:
+    - 'conj:decay-energy-scale'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/decay-energy-scale.ts` (conj:decay-energy-scale, "C3: the nucleon mass-split scale"). Lean carrier: `QOU.Nuclear.SplitScale.NucleonSplitScale`.

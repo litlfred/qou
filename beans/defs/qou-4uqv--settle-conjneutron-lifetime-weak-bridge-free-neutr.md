@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:41:01Z
 updated_at: 2026-12-07T23:41:01Z
 parent: qou-dtrs
+targets:
+    - 'conj:neutron-lifetime-weak-bridge'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/neutron-lifetime-weak-bridge.ts` (conj:neutron-lifetime-weak-bridge, "Free-neutron lifetime from the Fermi golden rule on the model couplings"). Lean carrier: `QOU.StandardModel.NeutronLifetimeWeakBridgeClass`.

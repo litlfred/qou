@@ -8,6 +8,9 @@ priority: normal
 created_at: 2026-11-27T18:40:00Z
 updated_at: 2026-12-05T08:46:07Z
 parent: qou-a3n3
+targets:
+    - 'conj:regularity-breakdown'
+    - 'ex:connection-su2'
 ---
 
 Follow-up to qou-pa7n (PR #9537). Two results show Part A of `conj:regularity-breakdown` is false on every finite or two-dimensional model:

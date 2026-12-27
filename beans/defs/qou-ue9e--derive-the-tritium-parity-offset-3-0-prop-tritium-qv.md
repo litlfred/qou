@@ -11,6 +11,11 @@ tags:
 created_at: 2026-12-10T23:59:06Z
 updated_at: 2026-12-27T10:46:32Z
 parent: qou-v2om
+targets:
+    - 'prop:tritium-qvalue-symbolic'
+    - 'rem:positron-correction'
+    - 'thm:parity-regime-selection'
+    - 'def:spectator-normalization'
 ---
 
 Owner card 2026-12-10 on #13103 (verbatim): "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)".

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:47:10Z
 updated_at: 2026-12-07T23:47:10Z
 parent: qou-dtrs
+targets:
+    - 'conj:weyl-balanced-finite-qdilog-scale'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/weyl-balanced-finite-qdilog-scale.ts` (conj:weyl-balanced-finite-qdilog-scale, "C9-Λ (Weyl-balanced): the nine-strand release scale"). Lean carrier: `QOU.Nuclear.NineStrandConditionalDischarge.WeylBalancedFiniteQDilogScale`.

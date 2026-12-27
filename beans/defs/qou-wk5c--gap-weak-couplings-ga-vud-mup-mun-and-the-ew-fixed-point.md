@@ -12,6 +12,10 @@ tags:
 parent: qou-10v9
 created_at: 2026-12-07T15:55:00Z
 updated_at: 2026-12-07T15:55:00Z
+targets:
+    - 'conj:weak-axial-cabibbo-cayley'
+    - 'conj:shared-g-within-large-nc-band'
+    - 'conj:shared-spin-isospin-element'
 ---
 
 Opened 2026-12-07 by the thread "Staff every remaining open gap" (owner, 15:34Z: "what open gaps still? launch agents dedicated if not alreayd"). No live thread owns this gap.

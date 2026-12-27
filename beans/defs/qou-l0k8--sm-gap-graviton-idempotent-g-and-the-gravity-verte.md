@@ -14,6 +14,8 @@ updated_at: 2026-12-22T11:22:32Z
 parent: qou-4iop
 blocking:
     - qou-bukc
+targets:
+    - 'def:graviton'
 ---
 
 ## Gap

@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-23T17:43:31Z
 updated_at: 2026-12-23T18:19:36Z
 parent: qou-5vkl
+targets:
+    - 'conj:binding-qbeta-complex-volume'
 ---
 
 **33 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`. Another 19 are in the companion papers.

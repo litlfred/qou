@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-10-10T12:34:17Z
 updated_at: 2026-11-29T10:25:57Z
 parent: qou-n4nr
+targets:
+    - 'conj:shared-denominator-cusp-holonomy'
 ---
 
 Measured 2026-10-10 (PR #7586, issue #7585) while working `qou-3kni`'s cusp

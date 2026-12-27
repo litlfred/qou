@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-09T04:34:20Z
 updated_at: 2026-11-29T10:25:51Z
 parent: qou-v2om
+targets:
+    - 'prop:ground-state-ordering'
 ---
 
 

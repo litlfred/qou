@@ -10,6 +10,10 @@ tags:
 created_at: 2026-07-25T03:10:00Z
 updated_at: 2026-11-22T21:58:00Z
 parent: qcz14
+targets:
+    - 'conj:collatz-contact-boundary'
+    - 'conj:qou-obstruction-reduction'
+    - 'rem:collatz-three-forms'
 ---
 
 **State on main 636d864766 (2026-12-27).**

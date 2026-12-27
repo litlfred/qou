@@ -8,6 +8,9 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:vertex-is-exceptional-divisor'
+    - 'conj:defect-legendrian-knot'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these two conjectures defined predicates that were trivially true (free structures; theta >> supp = zero >> supp holds at theta = zero) and is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.

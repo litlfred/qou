@@ -11,6 +11,11 @@ created_at: 2026-12-11T19:55:00Z
 updated_at: 2026-12-27T04:15:46Z
 related: [qou-4jgs]
 parent: qou-q4oa
+targets:
+    - 'ex:quantum-universe-su2'
+    - 'def:direct-limit-algebra'
+    - 'prop:vacuum-state'
+    - 'def:frobenius-hopf-aether'
 ---
 
 The Vol I translation refresh (qou PR #13579) found these slips. The translators could not tell what was meant, so each needs the author. Segment ids follow translations/qa/vol1-refresh-2026-12-11.md. The list is also in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group C.

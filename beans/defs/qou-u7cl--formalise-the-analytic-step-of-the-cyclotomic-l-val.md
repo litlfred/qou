@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-18T15:34:34Z
 updated_at: 2026-12-22T11:20:27Z
 parent: qou-rtxm
+targets:
+    - 'prop:cyclotomic-l-value-decomposition'
 ---
 
 Restale fix f1 (2026-12-18, owner decision "Fix all 14 (standing rule)", 15:24Z). The re-review (restale rs1) found `prop:cyclotomic-l-value-decomposition` had no proof block and a `lean.ref` (`beta_3_from_jonquiere`) that proves only a scalar identity.

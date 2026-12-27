@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-27T04:20:00Z
 updated_at: 2026-12-27T07:00:00Z
 parent: qou-geoc
+targets:
+    - 'def:exceptional-divisor'
 ---
 
 The paper nowhere identifies ℙ¹ or the Podleś sphere with directions in space or with the celestial sphere (searched). What holds: rank-one matrices M = λλ̃ᵀ are the complex light cone, Bring lies on it, and the degree-3 map keeps the spinor λ up to scale, so a null direction and not a space-time position. The Podleś sphere as a q-celestial sphere is a reading.

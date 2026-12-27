@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T05:00:00Z
 updated_at: 2026-12-27T05:00:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:bring-theta-characteristic-orbits'
 ---
 
 `prop:bring-theta-characteristic-orbits` lists 120 planes that touch Bring's curve in three points. Its Scope says that there are no others, and that this is not formalised (braden-disney-hogg-2022, edge-1981).

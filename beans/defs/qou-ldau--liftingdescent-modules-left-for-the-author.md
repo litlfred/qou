@@ -7,6 +7,8 @@ type: task
 created_at: 2026-12-25T21:50:00Z
 updated_at: 2026-12-25T21:50:00Z
 parent: qou-qm2d
+targets:
+    - 'thm:motivic-perpetual-obstruction'
 ---
 
 Follow-up to qou-658f. The owner tapped "Leave them for the author" on 2026-12-25 at 21:44Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM8RdcupmAyPmHLnAhKqkx6X). No block is to be written for these modules without the author.

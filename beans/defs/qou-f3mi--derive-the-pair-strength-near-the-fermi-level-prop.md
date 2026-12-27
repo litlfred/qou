@@ -7,6 +7,8 @@ priority: normal
 created_at: 2026-12-27T07:41:52Z
 updated_at: 2026-12-27T07:53:29Z
 parent: qou-mfx1
+targets:
+    - 'prop:wigner-term-range-active-orbitals'
 ---
 
 What is left after qou-nvth refuted the [5]_q! Wigner coefficient (2026-12-27): no derived statement gives the strength of the np pair interaction among the active orbitals near the Fermi level, which is the input prop:wigner-term-range-active-orbitals needs. Derive it from the postulates, from the braid and Hecke structure over a commutative ring, with no measured values in proofs, or show it is not determined.

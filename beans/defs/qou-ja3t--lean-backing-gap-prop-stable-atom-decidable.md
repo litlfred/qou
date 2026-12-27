@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T21:00:00Z
 updated_at: 2026-12-19T09:00:00Z
 parent: qou-j79y
+targets:
+    - 'prop:stable-atom-decidable'
 ---
 
 Block `knots-particles-confinement/stable-atom-decidable`, Lean `QOU.BraidKnot.StableAtom.decidable` proves only `Nonempty (StableAtom R)` with `feasible := false` (vacuous). The narrative algorithm: (1) Hecke normal form by Gröbner-Shirshov reduction, (2) confinement level, (3) Gram matrix G(q), (4) check x >= 0 and G x >= 0.

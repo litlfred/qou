@@ -7,6 +7,8 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-27T11:03:36Z
 parent: b9cj
+targets:
+    - 'conj:psd-trace-orthogonality'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean carrier was vacuous (an empty decomposition satisfied it) and is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:psd-trace-orthogonality` stays (its .ts cites qou-cj05, which is a different work item).

@@ -7,6 +7,16 @@ priority: high
 created_at: 2026-11-19T19:55:00Z
 updated_at: 2026-12-27T11:03:33Z
 parent: qou-cj90
+targets:
+    - 'conj:lqg-entropy-qdim-partition-pole'
+    - 'conj:quantum-langlands-dual'
+    - 'conj:c-from-color-flavor-swap'
+    - 'conj:type-b-folding-cpt'
+    - 'conj:lusztig-canonical-basis-q-eq-1'
+    - 'conj:kazhdan-lusztig-classical-limit'
+    - 'conj:reidemeister-mass-invariance'
+    - 'conj:categorical-linking-operation'
+    - 'conj:cyclotomic-boundary-at-keystone'
 ---
 
 Attack and discharge/prove the 18 algebraic, Hecke, crystal, CPT, and horizon-pole conjectures: `conj:lqg-entropy-qdim-partition-pole`, `conj:explicit-central-idempotent`, `conj:brunnian-property-of-borromean`, `conj:quantum-langlands-dual`, `conj:p-from-braid-mirror`, `conj:t-from-trace-cyclicity`, `conj:c-from-color-flavor-swap`, `conj:cpt-d6-d7-d8-closure`, `conj:type-b-folding-cpt`, `conj:symmetric-crystal-pair-production`, `conj:reverse-limit-q-to-infinity`, `conj:lusztig-canonical-basis-q-eq-1`, `conj:kazhdan-lusztig-classical-limit`, `conj:graded-baer-star-Hq`, `conj:block-multiplicativity-v-free`, `conj:reidemeister-mass-invariance`, `conj:categorical-linking-operation`, `conj:cyclotomic-boundary-at-keystone`.

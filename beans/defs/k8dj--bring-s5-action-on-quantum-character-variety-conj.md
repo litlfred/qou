@@ -8,6 +8,8 @@ priority: low
 created_at: 2026-12-10T18:49:54Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:bring-factorization-homology-s5-action'
 ---
 
 Tracking bean for `conj:bring-factorization-homology-s5-action` (speculations paper, chapter q-geometric-langlands, section "q-Local systems"; branch `claude/bzbj-bring-s5-conjecture-2026-12-10`).

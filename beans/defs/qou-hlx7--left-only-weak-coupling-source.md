@@ -12,6 +12,8 @@ tags:
 created_at: 2026-11-15T09:00:00Z
 updated_at: 2026-11-29T10:25:35Z
 parent: qou-qs0e
+targets:
+    - 'prop:weak-vertex-left-projector'
 ---
 
 Follow-up from qou-hlx6 (PR #7836). Corpus-grepped 2026-11-15 (beans, docs/audits,

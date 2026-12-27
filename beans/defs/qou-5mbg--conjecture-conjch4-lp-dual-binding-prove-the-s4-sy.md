@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-07T23:44:05Z
 updated_at: 2026-12-27T10:46:31Z
 parent: b9cj
+targets:
+    - 'conj:ch4-lp-dual-binding'
+    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:ch4-lp-dual-binding (molecular-construction/ch4-lp-dual-binding). Open: the S4-symmetric strand ordering in H_26(q) minimises Phi_1 and the symmetry premium y_sym > 0. Conditional on conj:q-integer-mass-formula. Lean ref QOU.Observations.ch4_lp_dual_binding. Filed by qou-jaqj.

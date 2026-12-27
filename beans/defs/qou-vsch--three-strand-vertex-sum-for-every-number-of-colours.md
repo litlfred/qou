@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-27T11:04:00Z
 updated_at: 2026-12-27T11:04:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:vertex-sum-is-weighted-character-sum'
+    - 'prop:hecke-standard-basis'
 ---
 
 The scope note of `prop:vertex-sum-is-weighted-character-sum` says that the three characters and the action on three strands are only defined by formulas, and that "these are characters and a representation" is not proved.

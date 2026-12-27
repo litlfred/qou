@@ -7,6 +7,8 @@ priority: high
 created_at: 2026-12-22T23:55:00Z
 updated_at: 2026-12-26T15:10:00Z
 parent: qou-pcit
+targets:
+    - 'lem:unit-tangent-euler-number'
 ---
 qou-n0wz was closed while part of the result stayed cited. This bean holds that part.
 

@@ -10,6 +10,14 @@ tags:
 created_at: 2026-08-25T10:36:54Z
 updated_at: 2026-11-29T10:26:37Z
 parent: qou-v2om
+targets:
+    - 'rem:isospin-mass-split-em-localisation'
+    - 'prop:crystal-isospin-degeneracy'
+    - 'thm:frobenius-codim-universal'
+    - 'prop:chirality-dual-space-derivation'
+    - 'prop:meson-em-sinh-closed-form'
+    - 'lem:jones-mobius-diagonal'
+    - 'prop:cottingham-np-split'
 ---
 
 **Where this stands (2026-08-25, PR #5744, branch `claude/standard-panel-qou-derivation-ixuolx`).**

@@ -10,6 +10,19 @@ tags:
 created_at: 2026-08-10T00:45:00Z
 updated_at: 2026-10-04T15:19:20Z
 parent: qou-hqo3
+targets:
+    - 'rem:gram-matrix-spectral-connection'
+    - 'prop:frobenius-gram-matrix'
+    - 'prop:markov-pair-z2'
+    - 'rem:mass-endomorphism-jet-tower'
+    - 'rem:motivic-mass-rationale'
+    - 'prop:frobenius-s-classification'
+    - 'thm:wedderburn-mass-formula'
+    - 'rem:alpha-em-derivation-open-problems'
+    - 'rem:beta-decay-energy-scale'
+    - 'rem:energy-scale-planck'
+    - 'def:q-navier-stokes'
+    - 'prop:archimedean-functor-uniqueness'
 ---
 
 Closes out the `fwr1`-`fwr5` arc. **Forward `uses[]` references went 274 -> 193**

@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-19T01:55:00Z
 updated_at: 2026-12-26T01:42:00Z
 related: [qou-h0v1, qou-hd05, qou-cohd]
+targets:
+    - 'conj:per-generation-z5-charge'
 ---
 
 The owner asked on 2026-12-19 01:39Z (verbatim): *"merge all green and ready. start handover work item and put link here. have siblings update handover every 20 minutes with their status."*

@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-10-11T07:00:20Z
 updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
+targets:
+    - 'conj:brane-tower-z-habiro'
 ---
 
 

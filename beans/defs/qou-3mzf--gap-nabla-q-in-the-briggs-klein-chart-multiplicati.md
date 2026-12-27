@@ -8,6 +8,16 @@ priority: normal
 created_at: 2026-11-21T19:47:08Z
 updated_at: 2026-12-22T23:28:00Z
 parent: qou-gwte
+targets:
+    - 'conj:topological-mass-dilogarithm'
+    - 'def:quantum-dilogarithm-disambiguation'
+    - 'lem:mi-sw-abelianisation-cartan'
+    - 'def:quaternionic-spectral-resolvents'
+    - 'prop:color-elliptic'
+    - 'rem:color-bundles'
+    - 'prop:sw-classical-jet-exactness'
+    - 'prop:sw-period-residue-sum'
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 Open input of conj:topological-mass-dilogarithm (folio/quantum-observable-universe/mass-endomorphism/topological-mass-dilogarithm.md; Lean QOU/LiftingDescent/tm_dilogarithm_evaluation.lean, class TmDivisorChartInputs.chart_eval).

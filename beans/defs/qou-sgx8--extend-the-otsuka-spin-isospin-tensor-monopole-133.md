@@ -13,6 +13,8 @@ tags:
 parent: qou-10v9
 created_at: 2026-12-10T15:00:00Z
 updated_at: 2026-12-10T15:00:00Z
+targets:
+    - 'prop:otsuka-monopole-tensor-iron-peak'
 ---
 
 Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion ("anything outstaning on accuract? Q_alpha bad still") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arms; `selected = "none"`).

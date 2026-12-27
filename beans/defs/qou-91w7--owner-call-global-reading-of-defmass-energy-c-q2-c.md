@@ -8,6 +8,11 @@ priority: normal
 created_at: 2026-11-22T10:47:45Z
 updated_at: 2026-11-29T10:23:51Z
 parent: qou-wxhi
+targets:
+    - 'def:information-speed-of-light'
+    - 'def:mass-identity'
+    - 'conj:braid-boost-inertial-equivalence'
+    - 'prop:mass-energy'
 ---
 
 FINDING 2026-11-22 (thread "Make the n-p gap vanish at q = 1", issue #9002, audit docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md s5, commit 3e8ff68c7; relayed to the n-p cell thread):

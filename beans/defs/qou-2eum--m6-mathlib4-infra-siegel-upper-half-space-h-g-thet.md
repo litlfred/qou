@@ -13,6 +13,9 @@ tags:
 created_at: 2026-11-19T08:19:50Z
 updated_at: 2026-12-23T01:22:43Z
 parent: qou-dxbw
+targets:
+    - 'rem:maximal-ideal-defect-remark'
+    - 'def:unit-particle-state'
 ---
 
 ## Scope & Audit Metrics (`M6_SIEGEL_THETA_MODULAR_CURVES`)

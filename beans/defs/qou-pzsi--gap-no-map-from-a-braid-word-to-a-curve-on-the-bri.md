@@ -10,6 +10,11 @@ tags:
 created_at: 2026-09-14T16:50:05Z
 updated_at: 2026-12-05T09:30:00Z
 parent: qou-v2om
+targets:
+    - 'def:crossing-energy'
+    - 'def:hadron'
+    - 'prop:cohomological-embedding'
+    - 'lem:piece-a-corner-removal-obligation'
 ---
 
 

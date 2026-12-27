@@ -14,6 +14,8 @@ tags:
 created_at: 2026-08-01T23:31:09Z
 updated_at: 2026-11-29T10:23:58Z
 parent: qou-l2vh
+targets:
+    - 'lem:topological-mass-cat-eigenspace'
 ---
 
 **File:** `QOU/TopologicalMass/cat_eigenspace_decomposition.lean` (QOU)  ·  1 cited sorry(s)

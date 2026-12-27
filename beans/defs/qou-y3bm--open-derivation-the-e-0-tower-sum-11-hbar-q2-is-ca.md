@@ -8,6 +8,13 @@ priority: normal
 created_at: 2026-09-12T19:04:21Z
 updated_at: 2026-12-13T16:48:40Z
 parent: qou-avtq
+targets:
+    - 'prop:brane-tower-q-laplacian-decay'
+    - 'prop:delta-max-uniform-bound'
+    - 'prop:jet-tower-convergence'
+    - 'rem:energy-scale-planck'
+    - 'rem:beta-decay-energy-scale'
+    - 'def:frobenius-dual-h3'
 ---
 
 **What is wrong.** `E₀`, the Q_β energy scale, had **two live forms** in

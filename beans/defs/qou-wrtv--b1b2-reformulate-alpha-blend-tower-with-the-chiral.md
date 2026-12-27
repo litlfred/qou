@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-25T00:31:29Z
 updated_at: 2026-12-22T09:47:18Z
 parent: qou-3l2l
+targets:
+    - 'thm:wedderburn-mass-formula'
 ---
 
 IMPLEMENTED (B1) AND MEASURED. The chirality term is real, exact, and does NOT

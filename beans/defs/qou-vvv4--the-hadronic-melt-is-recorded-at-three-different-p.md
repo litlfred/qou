@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-30T14:42:14Z
 updated_at: 2026-11-20T16:06:50Z
 parent: qou-10v9
+targets:
+    - 'rem:deconfinement-golden-threshold'
 ---
 
 ## Measured 2026-08-30 — the mechanism, and what it does to the melt

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-07-19T18:18:17Z
 updated_at: 2026-11-29T10:26:00Z
 parent: qou-n4nr
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 ## Round 72 Progress (`litlfred/qou#8252`)

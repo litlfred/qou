@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T05:22:00Z
 updated_at: 2026-12-27T05:22:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:bring-length-spectrum-traces'
 ---
 
 `prop:bring-length-spectrum-traces` cites two steps of its argument: that the reduced norm is integral on the order O, and that the conjugate trace is less than 2 in absolute value because the algebra is ramified at the conjugate place.

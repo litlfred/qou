@@ -10,6 +10,20 @@ tags:
 created_at: 2026-08-29T19:05:00Z
 updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
+targets:
+    - 'conj:kazhdan-lusztig-classical-limit'
+    - 'prop:type-b-folded-crystal-combinatorics'
+    - 'prop:bloch-group-quotient-construction'
+    - 'conj:kashaev-surreal'
+    - 'prop:level-selection-not-linear'
+    - 'conj:magic-numbers-from-q'
+    - 'conj:b1-hyperbolic-rows-theorem'
+    - 'conj:shell-transition-knot'
+    - 'thm:frobenius-codim-universal'
+    - 'conj:fibre-polynomial-growth'
+    - 'conj:categorical-laplace-monoidal'
+    - 'conj:categorical-reeb-exists'
+    - 'thm:su2-emergence'
 ---
 
 Reached from `qou-hprp`'s revised order, which put

@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T07:52:19Z
 updated_at: 2026-12-27T07:52:19Z
 parent: qou-5vkl
+targets:
+    - 'prop:tl-loop-weight-cocycle'
 ---
 
 Item 2 of `prop:tl-loop-weight-cocycle` cites lopatkin2026 (unrefereed). Issue #20492. Follows part 2 of qou-tcl6.

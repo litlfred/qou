@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-04T15:51:31Z
 updated_at: 2026-12-26T22:17:58Z
 parent: qou-5vkl
+targets:
+    - 'conj:fl-leaves-in-cells'
 ---
 
 Mirror of GitHub issue https://github.com/litlfred/qou/issues/11246 (no bean was named in it).

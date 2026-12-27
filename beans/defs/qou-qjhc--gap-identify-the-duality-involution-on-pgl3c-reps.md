@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-07T08:42:32Z
 updated_at: 2026-12-14T23:53:06Z
 parent: qou-v2om
+targets:
+    - 'prop:categorical-self-duality'
 ---
 
 OPENED 2026-09-07 on branch `claude/8-fold-way-qou-derivation-qj9uzv` (PR #6898), as the

@@ -8,6 +8,12 @@ priority: normal
 created_at: 2026-11-25T00:38:04Z
 updated_at: 2026-12-24T00:52:22Z
 parent: qou-s028
+targets:
+    - 'prop:mass-energy'
+    - 'def:mass-identity'
+    - 'def:contact-affine-chart'
+    - 'def:quantum-pressure'
+    - 'def:q-step'
 ---
 
 Owner ask 2026-11-25: "derive BraidBoostInertialEquivalence" (QOU/Core/CategoricalHamiltonianLegendre.lean:501, from 1e8db432857). Related: qou-91w7 (E -> MeV map, owner call).

@@ -11,6 +11,9 @@ tags:
 created_at: 2026-11-15T18:54:18Z
 updated_at: 2026-12-22T11:44:55Z
 parent: qou-avtq
+targets:
+    - 'def:down-quark'
+    - 'def:neutron-proton-mass-splitting'
 ---
 
 Owner, 2026-11-15: "dont we see u and d come into play as part of chain from photons -> quarks/gluon condensate -> protons/neutrons?" / "can we track/derive that?"

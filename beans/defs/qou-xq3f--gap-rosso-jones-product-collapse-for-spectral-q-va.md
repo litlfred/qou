@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-22T19:36:58Z
 updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
+targets:
+    - 'cor:spectral-decomposition-qvalue'
+    - 'prop:cohomological-embedding'
 ---
 
 The corollary cor:spectral-decomposition-qvalue (folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean) claims Q = Q_bare × Π_{τ∈E_g} F(τ,N), with (iv) the product collapsing to a single active-shell term and (v) the decomposition exact by Rosso-Jones completeness of torus-knot invariants (prop:cohomological-embedding).

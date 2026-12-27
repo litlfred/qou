@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-01T11:30:59Z
 updated_at: 2026-11-29T10:26:34Z
 parent: qou-2002
+targets:
+    - 'conj:substrate-parameter-locality'
 ---
 
 ## Resolution (2026-11-16, PR [`litlfred/qou#8158`](https://github.com/litlfred/qou/pull/8158), commit `75b6b451ceab7004d7b1dbd5350d3c71eff04c1c`)

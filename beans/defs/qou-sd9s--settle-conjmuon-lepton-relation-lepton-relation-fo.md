@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-07T23:40:14Z
 updated_at: 2026-12-07T23:40:14Z
 parent: qou-dtrs
+targets:
+    - 'conj:muon-lepton-relation'
+    - 'rem:vol41-from-connector'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/muon-lepton-relation.ts` (conj:muon-lepton-relation, "Lepton relation for the muon mass"). Lean carrier: `QOU.MassTheory.MuonRelation.MuonLeptonRelation`.

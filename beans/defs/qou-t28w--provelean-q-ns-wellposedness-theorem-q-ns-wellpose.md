@@ -14,6 +14,8 @@ tags:
 created_at: 2026-08-01T23:31:05Z
 updated_at: 2026-12-22T16:22:00Z
 parent: qou-gdcu
+targets:
+    - 'conj:q-ns-wellposedness'
 ---
 
 **State on main 636d864766 (2026-12-27).** There is no `sorry`. The file is now `QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean`; the theorem is in `q_ns_wellposedness/QNsWellposedness.lean`.

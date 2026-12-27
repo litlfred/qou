@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-22T16:45:00Z
 updated_at: 2026-12-22T16:45:00Z
 parent: qou-uwyf
+targets:
+    - 'prop:jet-prolongation'
 ---
 
 Found by the independent reviews for qou-nfn4 (2026-12-22). Since the owner ruling of 2026-11-22 the tower is A_{n+1} = T(A_n) = Sym(Omega^1), and J^1(A) carries no compatible Hopf structure in characteristic zero. Three blocks still say otherwise:

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-09-14T17:53:42Z
 updated_at: 2026-12-19T17:14:04Z
 parent: qou-v2om
+targets:
+    - 'def:confinement-level'
+    - 'prop:gb-spectral-sequence'
 ---
 
 ## The finding

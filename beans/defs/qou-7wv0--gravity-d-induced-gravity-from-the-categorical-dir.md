@@ -8,6 +8,8 @@ priority: low
 created_at: 2026-11-29T16:44:45Z
 updated_at: 2026-12-20T12:41:22Z
 parent: qou-e5dy
+targets:
+    - 'prop:dirac-power-expansion'
 ---
 
 1/G as the second heat-kernel coefficient of D_∇². Obstacles: D_∇ is finite-dimensional per tower level (no Λ² growth), the Fefferman metric is Lorentzian, and Λ is a new scale.

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:35:06Z
 updated_at: 2026-12-07T23:35:06Z
 parent: qou-dtrs
+targets:
+    - 'conj:deuteron-counit-skein-binding'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/deuteron-counit-skein-binding.ts` (conj:deuteron-counit-skein-binding, "Deuteron binding on the counit skein"). Lean carrier: `QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding`.

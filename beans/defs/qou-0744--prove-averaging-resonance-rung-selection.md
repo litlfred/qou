@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-11T14:19:31Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:averaging-resonance-rule'
 ---
 
 Demoted from thm:averaging-resonance-rule by the result-completeness drain 2026-12-11 (owner standing rule, verbatim "Yes, standing rule (Recommended)", rule 1). The Lean (averaging-resonance-rule.lean) only defines kRes n w := n/2 + w and proves it by rfl, with the wrap indicator a free parameter; the resonance of sigma_avg, the cancellation above the half-fill floor, the uniqueness of the resonant rung and the magnitude 1/2 are not encoded or proved anywhere.

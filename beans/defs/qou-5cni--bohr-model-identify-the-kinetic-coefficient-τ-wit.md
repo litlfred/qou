@@ -7,6 +7,9 @@ type: task
 created_at: 2026-12-15T13:37:08Z
 updated_at: 2026-12-21T11:20:00Z
 parent: qou-ktne
+targets:
+    - 'conj:bohr-model-closure'
+    - 'cor:bohr-kinetic-scale-from-dirac'
 ---
 
 Gap (ii) of conj:bohr-model-closure. Show that the degree −2 coefficient τ of the Bohr scale balance is ħ ν_q with ν_q = ħ/(2m) the quantum-pressure coefficient (qou-0nqs), i.e. 2mτ = ħ², the field kinetic of BohrScaleHypotheses (QOU.Observations.BohrModel). No fitting.

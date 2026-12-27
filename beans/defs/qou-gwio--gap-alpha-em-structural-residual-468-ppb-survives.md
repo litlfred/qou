@@ -11,6 +11,8 @@ tags:
 created_at: 2026-08-07T01:00:00Z
 updated_at: 2026-11-29T10:25:42Z
 parent: qou-3l2l
+targets:
+    - 'prop:torus-knot-genus-four-unique'
 ---
 
 ## What changed (PR #4647)

@@ -11,6 +11,8 @@ tags:
 created_at: 2026-08-30T13:03:01Z
 updated_at: 2026-12-24T00:50:23Z
 parent: qou-5vkl
+targets:
+    - 'sim:multi-level-jet-sum'
 ---
 
 Found while cross-checking PR #6215 against sibling commit 6f39734ea3 (qou-bake), which landed on main minutes earlier and corrects ITS OWN orphan claim: 'The qou-tekx triage put these in a "producer not found" bucket on the strength of scriptFile: None. That read the WRONG FIELD -- the provenance was in `computation` all along.'

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:41:28Z
 updated_at: 2026-12-23T16:04:22Z
 parent: qou-dtrs
+targets:
+    - 'conj:neutron-outer-radiative-dressing'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/neutron-outer-radiative-dressing.ts` (conj:neutron-outer-radiative-dressing, "Outer radiative dressing of the neutron-decay electron"). Lean carrier: `QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass`.

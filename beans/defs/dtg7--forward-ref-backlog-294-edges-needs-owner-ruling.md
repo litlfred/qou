@@ -10,6 +10,12 @@ tags:
 created_at: 2026-08-09T13:46:44Z
 updated_at: 2026-10-04T15:19:20Z
 parent: qou-hqo3
+targets:
+    - 'def:hecke-normal-form'
+    - 'prop:knot-operator-lp-selection'
+    - 'conj:geom-yekutieli-alignment'
+    - 'prop:interface-knot-markov-z'
+    - 'rem:gram-matrix-spectral-connection'
 ---
 
 `detangler-no-forward-ref` reports **257 failing blocks / 294 edges**, surfaced

@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-07T23:35:58Z
 updated_at: 2026-12-22T11:22:31Z
 parent: qou-dtrs
+targets:
+    - 'conj:edge-share-unknown-mechanism'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/edge-share-unknown-mechanism.ts` (conj:edge-share-unknown-mechanism, "Bulk edge share as a Markov power (unknown mechanism)"). Lean carrier: `QOU.Core.BulkShareIsMarkovPowerSqrtTwo`.

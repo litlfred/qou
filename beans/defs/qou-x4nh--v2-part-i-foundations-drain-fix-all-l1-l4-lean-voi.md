@@ -12,6 +12,13 @@ tags:
 created_at: 2026-11-19T08:35:24Z
 updated_at: 2026-11-20T17:45:00Z
 parent: qou-d4kh
+targets:
+    - 'def:quantum-universe'
+    - 'prop:pawlowski-leitner-basis'
+    - 'def:q-dilogarithm'
+    - 'prop:q-dilogarithm-exists'
+    - 'rem:q-dilogarithm-pentagon-associator'
+    - 'rem:q-generic-ground-ring'
 ---
 
 ## Scope: Chapters 1 & 2 (`100` hits in Ch 1 + `109` hits in Ch 2 = `209` hits)

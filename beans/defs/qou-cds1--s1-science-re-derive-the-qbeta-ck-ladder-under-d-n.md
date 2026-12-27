@@ -11,6 +11,16 @@ tags:
 created_at: 2026-08-15T00:00:00Z
 updated_at: 2026-12-22T17:50:52Z
 parent: qou-wxhi
+targets:
+    - 'conj:binding-qbeta-complex-volume'
+    - 'conj:qdifference-kernel-prolongation-symbol'
+    - 'prop:neutron-qvalue-symbolic'
+    - 'lem:feynman-eigenbasis-decomposition'
+    - 'prop:habiro-precision-ladder-equivalence'
+    - 'prop:hoefsmit-binding-amplitude'
+    - 'rem:hecke-radical-is-temperley-lieb'
+    - 'conj:kashaev-surreal'
+    - 'prop:one-loop-prefactor-provenance'
 ---
 
 Parent: `qou-cdx1`. **The largest science item in the ruling.** Supersedes the

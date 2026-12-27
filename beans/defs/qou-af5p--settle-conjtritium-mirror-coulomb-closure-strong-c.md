@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:45:58Z
 updated_at: 2026-12-07T23:45:58Z
 parent: qou-dtrs
+targets:
+    - 'conj:tritium-mirror-coulomb-closure'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/tritium-mirror-coulomb-closure.ts` (conj:tritium-mirror-coulomb-closure, "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle"). Lean carrier: `QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3`.

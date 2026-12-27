@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-27T07:22:34Z
 updated_at: 2026-12-27T07:22:34Z
 parent: qou-5vkl
+targets:
+    - 'prop:pre-archimedean-five-two-bloch-class'
+    - 'prop:five-two-volume-constant'
 ---
 
 The remark of `prop:pre-archimedean-five-two-bloch-class` cites Thurston for the triangulation of the 5₂ complement by four ideal tetrahedra of shapes θ, ε, ε, θ. Issue #20490.

@@ -8,6 +8,27 @@ priority: critical
 created_at: 2026-11-19T16:50:59Z
 updated_at: 2026-12-26T02:30:00Z
 parent: qou-ncxf
+targets:
+    - 'thm:post-landing-sm-class-discharges'
+    - 'prop:cpt-d6-d7-d8-closure'
+    - 'prop:he4-two-row-dominance'
+    - 'prop:spectrahedral-phase-collapse'
+    - 'prop:qou-flat-d4-operator-exhaustion'
+    - 'thm:geometry-of-incompleteness'
+    - 'prop:confinement-nf-partial-proof'
+    - 'prop:aether-radial-coordinate'
+    - 'prop:symmetric-block-domain-weight'
+    - 'prop:deuteron-fusion-frame'
+    - 'thm:grothendieck-period-proton-pin-bridge'
+    - 'prop:baryon-octet-decomposition'
+    - 'thm:bring-s5-isotropy-and-lattice-greens-pole'
+    - 'thm:aether-parameter-unique'
+    - 'prop:qou-is-ccc'
+    - 'lem:skein-mass-from-linking'
+    - 'prop:electron-period-base'
+    - 'prop:fcc-gamow-teller-selection'
+    - 'prop:exterior-square-borromean'
+    - 'prop:content-keyed-interface-refuted'
 ---
 
 Independent 3-agent blind pipeline (`rt3-proof-to-stmt`, `rt3-stmt-to-proof`, `rt3-adjudicator`) verifying pure mathematical equivalence between theorem statements (`741` provable blocks) and their narrative proofs (`437` explicit `prf:*` blocks + inline proofs): catching unproved directions/uniqueness, hidden hypotheses, dead hypotheses, and hand-waved steps.

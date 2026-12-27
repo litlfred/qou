@@ -8,6 +8,8 @@ priority: high
 parent: qou-bukc
 created_at: 2026-12-12T12:10:00Z
 updated_at: 2026-12-22T17:22:39Z
+targets:
+    - 'def:graviton'
 ---
 
 Part of milestone qou-bukc. Missing: everything; def:graviton is conjectural. Route: kinematic-inertia class, Gibbs vertex state; first decide whether a vertex operator is even expected.

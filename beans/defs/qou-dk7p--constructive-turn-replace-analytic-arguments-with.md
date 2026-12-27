@@ -10,6 +10,8 @@ tags:
 created_at: 2026-11-27T14:50:12Z
 updated_at: 2026-12-05T10:20:00Z
 parent: qou-ifwe
+targets:
+    - 'def:mass-identity'
 ---
 
 Owner request (Carl/litlfred, 2026-11-27, verbatim): "open thread to review QOU to move towards constructivist, less analyics based arguments. want a bean to track anything outstanding. give discussion of where still using anlutics and options to move to algebraic"

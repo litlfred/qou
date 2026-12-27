@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-08-24T06:35:32Z
 updated_at: 2026-12-03T14:30:00Z
 parent: qou-rtxm
+targets:
+    - 'prop:delta-max-uniform-bound'
 ---
 
 Epic to close conjectural class fields that are standard math (not manuscript claims). Three axes: LP/SDP duality, parallelogram contour, RSK combinatorics.

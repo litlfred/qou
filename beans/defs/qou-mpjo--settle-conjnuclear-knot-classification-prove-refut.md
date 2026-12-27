@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:39:38Z
 updated_at: 2026-12-22T12:44:55Z
 parent: b9cj
+targets:
+    - 'conj:nuclear-word-classification'
 ---
 
 Tracking bean for the conjecture `conj:nuclear-knot-classification` (folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.ts), required by the result-completeness rule (case b: a conjecture names its tracking work). Created by thread "Drain mass-theory proofs, blocks i–p" (epic qou-hitc).

@@ -10,6 +10,10 @@ tags:
 created_at: 2026-08-30T00:00:00Z
 updated_at: 2026-12-05T10:20:00Z
 parent: qou-v2om
+targets:
+    - 'def:strand-twist-datum'
+    - 'prop:spin-orbit-ladder-ribbon-exclusion'
+    - 'prop:framing-spin-orbit-belt-scale'
 ---
 
 First real test of the framing route (`qou-mgq3` option 1), the only path to

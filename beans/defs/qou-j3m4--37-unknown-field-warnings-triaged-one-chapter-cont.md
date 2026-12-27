@@ -10,6 +10,11 @@ tags:
 created_at: 2026-08-15T14:46:15Z
 updated_at: 2026-12-22T16:15:07Z
 parent: qou-mub3
+targets:
+    - 'prop:baryon-product-from-alt'
+    - 'prop:phi-b-bar-parity-decomposition'
+    - 'prop:phi-b-unitary-bar-odd'
+    - 'prop:toroidal-harmonics-delta-lambda'
 ---
 
 `folio-assistant` #113 made `run-validate` warn when a block declares a key no

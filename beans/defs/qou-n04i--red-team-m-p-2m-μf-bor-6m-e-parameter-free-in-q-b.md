@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-22T20:34:54Z
 updated_at: 2026-12-15T11:57:49Z
 parent: qou-wp3h
+targets:
+    - 'conj:proton-borromean-assembly'
 ---
 
 ## Findings (2026-08-22) — audit doc docs/audits/2026-08-22-mp-fbor-massformula-redteam.md

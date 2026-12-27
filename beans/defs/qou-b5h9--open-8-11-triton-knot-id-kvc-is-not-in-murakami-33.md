@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-25T19:18:13Z
 updated_at: 2026-11-29T10:23:26Z
 parent: qou-r9ih
+targets:
+    - 'conj:canonical-knot-id-sdp'
 ---
 
 ## ANSWERED 2026-08-25 — partly. See docs/audits/2026-08-25-is-8-11-kvc-attackable.md

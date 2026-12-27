@@ -8,6 +8,9 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-21T11:20:00Z
 parent: qou-mfx1
+targets:
+    - 'conj:bohr-radius-categorical'
+    - 'conj:bohr-model-closure'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean theorem `QOU.Archimedean.bohr_radius_categorical` returned a field of a context class with free functions Phi_kin, Phi_Coul; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:bohr-radius-categorical` stays (open-work work item qou-x0k9).

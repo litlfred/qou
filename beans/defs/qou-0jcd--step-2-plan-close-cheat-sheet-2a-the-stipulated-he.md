@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-06T06:45:49Z
 updated_at: 2026-11-29T10:26:36Z
 parent: qou-m6dn
+targets:
+    - 'conj:hecke-monodromy-step-two'
 ---
 
 2026-09-06: plan written — docs/audits/2026-09-06-step-2-plan-hecke-monodromy.md. Options A (§3b conjecture class HeckeMonodromy), B (Picard–Lefschetz classical shadow of the colour cubic: local monodromy = transposition/reflection, σ²=1 = q=1 shadow of the Hecke quadratic), C (KZ real-q prune first, construction as research), D (nothing). Recommendation A+B+C-prune in one PR. Awaiting the owner's pick.

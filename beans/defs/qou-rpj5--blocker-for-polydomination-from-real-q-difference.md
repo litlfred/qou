@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-10T02:17:15Z
 updated_at: 2026-11-29T10:23:39Z
 parent: qou-v2om
+targets:
+    - 'prop:binding-genfun-qdifference'
+    - 'prop:sw-period-residue-sum'
 ---
 
 ## Round 77 Progress (2026-11-17T12:34:08Z)

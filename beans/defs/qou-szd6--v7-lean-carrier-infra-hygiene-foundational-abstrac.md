@@ -10,6 +10,18 @@ tags:
 created_at: 2026-07-19T02:56:27Z
 updated_at: 2026-12-15T13:00:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:brane-boundary'
+    - 'prop:genus-maximal-descent'
+    - 'prop:descent-eigenspaces'
+    - 'prop:dq-squared'
+    - 'thm:ns-singularity-descartes'
+    - 'lem:volume-from-rigidity'
+    - 'thm:su2-emergence'
+    - 'prop:q-jacobiator'
+    - 'def:briggs-klein-chart'
+    - 'def:ns-regular-qou'
+    - 'conj:feynman-classical-limit'
 ---
 
 

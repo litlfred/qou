@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-16T12:50:00Z
 updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
+targets:
+    - 'prop:operator-selection-lp'
 ---
 
 Follows `k4ul` (#5216, theorem proved) and `0tjt` (#5231, box shown

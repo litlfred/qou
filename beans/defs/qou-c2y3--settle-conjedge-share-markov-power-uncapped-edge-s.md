@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:35:33Z
 updated_at: 2026-12-07T23:35:33Z
 parent: qou-dtrs
+targets:
+    - 'conj:edge-share-markov-power-uncapped'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.ts` (conj:edge-share-markov-power-uncapped, "Edge share as an uncapped Markov power of completed cells"). Lean carrier: `QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped`.

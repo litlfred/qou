@@ -7,6 +7,11 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-27T05:44:13Z
 parent: qou-rtxm
+targets:
+    - 'conj:depth-2-identification-bloch-suslin'
+    - 'conj:b1-soft-sharpness-theorem'
+    - 'conj:b1-hyperbolic-rows-theorem'
+    - 'conj:gb-depth-period-correspondence'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean of these conjectures only assumed the claim (context classes with the conclusion as a field, or opaque types) and is now in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjectures stay.

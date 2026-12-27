@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-01T01:10:50Z
 updated_at: 2026-12-22T09:46:48Z
 parent: qou-frzo
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 

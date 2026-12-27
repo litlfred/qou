@@ -7,6 +7,10 @@ type: task
 created_at: 2026-11-30T18:57:54Z
 updated_at: 2026-12-23T11:37:00Z
 parent: qou-s028
+targets:
+    - 'def:categorical-hamiltonian'
+    - 'def:information-speed-of-light'
+    - 'def:quantum-planck-constant'
 ---
 
 Owner 2026-11-30: "U3 - leave as bean for investigation. what are downstream impacts?"

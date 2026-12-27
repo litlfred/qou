@@ -12,6 +12,10 @@ tags:
 parent: qou-qs0e
 created_at: 2026-11-15T10:00:00Z
 updated_at: 2026-11-20T16:06:50Z
+targets:
+    - 'rem:breit-wheeler-vertex'
+    - 'conj:c-from-color-flavor-swap'
+    - 'conj:inter-nucleon-channel-color-tube'
 ---
 
 Owner, relayed by coordinator 2026-11-15: open this bean and frame it; do NOT resolve it by

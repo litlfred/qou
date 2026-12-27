@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-19T04:02:28Z
 parent: qou-zfe4
+targets:
+    - 'conj:organic-gb-confinement-toolbox-hypothesis'
 ---
 
 Conditional on conj:organic-gb-confinement-toolbox-hypothesis. Observables: Delta_f H differences / E_h for alkane isomers and

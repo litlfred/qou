@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-01T20:37:26Z
 updated_at: 2026-11-22T21:58:00Z
 parent: qou-a3n3
+targets:
+    - 'conj:regularity-breakdown'
 ---
 
 ## Claim reset and applicability review 2026-11-22T21:40:00Z

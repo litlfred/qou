@@ -7,6 +7,8 @@ type: task
 priority: normal
 created_at: 2026-12-23T14:55:00Z
 updated_at: 2026-12-26T21:45:00Z
+targets:
+    - 'conj:lepton-equipartition'
 ---
 
 The m_tau_over_m_e row is Conditional on K-b alone (docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md).

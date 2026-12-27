@@ -7,6 +7,10 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-27T10:46:30Z
 parent: b9cj
+targets:
+    - 'conj:os-reflection-positivity-from-reeb'
+    - 'prop:reeb-u1-chart-swap'
+    - 'def:reeb-thermal-circle'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean carrier `OSReflectionPositivity (ReflectionPositive : Prop)` took the property as a free Prop, so it said nothing; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture stays.

@@ -10,6 +10,11 @@ tags:
 created_at: 2026-09-15T06:16:39Z
 updated_at: 2026-12-19T15:05:00Z
 parent: qou-6qbv
+targets:
+    - 'rem:fivefold-symmetry'
+    - 'ex:chi-minus-six-derivation'
+    - 'conj:klein-bring-icosahedral-bridge'
+    - 'lem:bring-map-euler-characteristic'
 ---
 
 Child of `qou-51l1` (which established that the χ = −6 chain is

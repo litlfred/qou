@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-07T07:17:06Z
 updated_at: 2026-12-07T07:50:00Z
 parent: qou-v2om
+targets:
+    - 'conj:binding-manybody-eq-jet-filtration'
 ---
 
 **The target is the binding gap.** As of `docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md` the gap is a SHAPE gap (22.5 % p5–p95), not a scale gap (0.99 %), and its one unlocated piece is the irreducibly many-body term: the connected 3-body cumulant `b3 = +1.4262 MeV` against a model value of exactly `0`. The audit locates the cause — `b3 = 0` is a shadow of semisimplicity (`HH^k(H_n(q),H_n(q)) = 0` at generic q), so a trace on that algebra has nowhere to store a 3-body datum.

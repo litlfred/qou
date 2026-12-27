@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-04T16:50:00Z
 updated_at: 2026-12-22T10:37:10Z
 parent: qou-usft
+targets:
+    - 'conj:coulomb-cell-fibre-steps'
+    - 'conj:linear-spectral-measure'
 ---
 
 Carl, 2026-12-04 16:44Z: "FCC vs column cell. tension.. need to track/resolve".

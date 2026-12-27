@@ -11,6 +11,8 @@ tags:
 created_at: 2026-08-30T15:41:58Z
 updated_at: 2026-12-07T04:25:00Z
 parent: qou-v2om
+targets:
+    - 'prop:operator-selection-lp'
 ---
 
 Full measured analysis: `docs/audits/2026-08-30-binding-compute-scaling-bottleneck.md`.

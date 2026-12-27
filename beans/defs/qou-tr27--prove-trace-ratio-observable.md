@@ -11,6 +11,8 @@ tags:
     - tracking
 created_at: 2026-12-14T14:10:00Z
 updated_at: 2026-12-22T12:44:55Z
+targets:
+    - 'prop:trace-ratio-observable'
 ---
 
 Restated from prop:trace-ratio-observable (owner card 2026-12-14, "PR: both"; result-completeness standing rule 2026-12-11): the statement was a modelling postulate, |M_q|^2 proportional to the product over i <= p of |V_i^par / V_i^dau|^2, with no derivation from the beta-decay vertex. The exact cancellation of the factors i > p is kept as rem:trace-ratio-observable-argument (Lean trace_ratio_observable_of_local). Dependent: hadron-half-life-proof item 3.

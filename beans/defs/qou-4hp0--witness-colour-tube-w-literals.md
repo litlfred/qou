@@ -12,6 +12,8 @@ tags:
 parent: qou-10v9
 created_at: 2026-12-10T20:00:00Z
 updated_at: 2026-12-10T20:00:00Z
+targets:
+    - 'conj:inter-nucleon-channel-color-tube'
 ---
 
 Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim "Witnesses for paper-only numbers"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.

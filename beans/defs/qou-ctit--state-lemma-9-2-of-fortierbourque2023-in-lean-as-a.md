@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-23T17:43:31Z
 updated_at: 2026-12-23T22:51:16Z
 parent: qou-5vkl
+targets:
+    - 'rem:bring-first-eigenvalue-cuts'
 ---
 
 **1 block(s) of the paper cite this result or build on a block that does**, counted on main 2026-12-23: the blocks that cite it, or whose Lean uses a module citing it, and every block downstream of those through `uses[]`.

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-19T03:41:33Z
 parent: qou-zfe2
+targets:
+    - 'rem:noble-gas-ionization-affinity'
 ---
 
 Partly predictable: rem:noble-gas-ionization-affinity states IE peaks at closed shells. Observable: IE(Z) is a local maximum at

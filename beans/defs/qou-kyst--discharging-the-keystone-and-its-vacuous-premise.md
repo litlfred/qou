@@ -10,6 +10,11 @@ tags:
 created_at: 2026-08-08T08:10:00Z
 updated_at: 2026-11-29T10:26:36Z
 parent: qou-r9ih
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
+    - 'conj:schwinger-measure-computational-time'
+    - 'conj:c1-ggm-bar-parity-faces'
+    - 'prop:c1-theta-zero-locus-and-pole-divisor'
 ---
 
 The two things above the C1 chain that are open by nature rather than by

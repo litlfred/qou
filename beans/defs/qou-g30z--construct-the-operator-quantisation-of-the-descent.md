@@ -7,6 +7,8 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-27T11:03:34Z
 parent: b9cj
+targets:
+    - 'conj:pentagon-uv-commutation'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): `pentagon_uv_commutation_inter_level` derived u v = q v u from a structure field plus a hypothesis that together are the conclusion; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The block's Lean link now points at `QOU.QuantumBloch.PentagonInterLevelCommutation`, a named Prop over arbitrary descent data. Related: qou-m2tr (conj:descended-level-zero).

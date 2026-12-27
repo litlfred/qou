@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-12-12T17:55:00Z
 updated_at: 2026-12-22T17:22:39Z
 parent: qou-mib7
+targets:
+    - 'prop:calibration-lengths'
 ---
 
 Owner question 2026-12-12, issue litlfred/qou#13878, PR #13879. Scope (a); nothing wired.

@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-02T16:03:25Z
 updated_at: 2026-12-15T05:30:00Z
 parent: qou-10v9
+targets:
+    - 'conj:kashaev-density-equals-sdp-multiplicity'
 ---
 
 See docs/audits/2026-08-02-ppq-attack-vectors-roast.md §Roast 2.

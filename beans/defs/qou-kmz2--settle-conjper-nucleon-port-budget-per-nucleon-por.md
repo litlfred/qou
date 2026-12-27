@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:43:32Z
 updated_at: 2026-12-07T23:43:32Z
 parent: qou-dtrs
+targets:
+    - 'conj:per-nucleon-port-budget'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/per-nucleon-port-budget.ts` (conj:per-nucleon-port-budget, "Per-nucleon port budget of the binding network"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget`.

@@ -7,6 +7,22 @@ priority: high
 created_at: 2026-11-20T09:10:00Z
 updated_at: 2026-12-27T07:34:02Z
 parent: qou-ncxf
+targets:
+    - 'conj:topological-mass'
+    - 'prop:topological-mass-upper-bound'
+    - 'conj:hecke-mass-trace'
+    - 'conj:topological-mass-formula'
+    - 'def:three-calibration-discipline'
+    - 'conj:wigner-axiom'
+    - 'conj:three-calibration-inputs'
+    - 'conj:calibration-cohomology-alignment'
+    - 'prop:sl2-prolongation-recurrence'
+    - 'prop:electron-period-base'
+    - 'def:archimedean-condition'
+    - 'rem:three-euler-characteristics'
+    - 'prop:confined-knot-binding'
+    - 'prop:crystal-r-matrix-sub-lemma'
+    - 'conj:quantum-dilogarithm-binding-energy'
 ---
 
 Follow-ups to the split of `thm:topological-mass` into `conj:topological-mass` and `prop:topological-mass-upper-bound` (owner "Y", 2026-11-20; bean qou-27ys; PR on branch `claude/topological-mass-split-2026-11-20`).

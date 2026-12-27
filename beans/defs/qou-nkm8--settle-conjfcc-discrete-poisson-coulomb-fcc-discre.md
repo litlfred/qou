@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-07T23:37:18Z
 updated_at: 2026-12-22T10:37:10Z
 parent: qou-dtrs
+targets:
+    - 'conj:fcc-discrete-poisson-coulomb'
+    - 'conj:bohr-radius-categorical'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.ts` (conj:fcc-discrete-poisson-coulomb, "FCC discrete Poisson Coulomb for the helium-3 to tritium split"). Lean carrier: `QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass`.

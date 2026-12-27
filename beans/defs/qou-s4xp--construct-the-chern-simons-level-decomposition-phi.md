@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-12-11T20:30:00Z
 updated_at: 2026-12-22T11:12:49Z
 parent: b9cj
+targets:
+    - 'conj:cs-evaluation-faithfulness'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the toy inhabitants `csFaithfulOfGeometric`, `csFaithful_4_1`, `csFaithful_5_2`, `csFaithful_B3` (a hand-chosen geometric series (vol/2)(1/2)^n) made the conjecture look settled; they are in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The structure `CSEvaluationFaithful` stays (TowerHeightAttack uses it) but its decomposition is arbitrary data. Open-work work item: qou-w23g; related defect: qou-1vu3.

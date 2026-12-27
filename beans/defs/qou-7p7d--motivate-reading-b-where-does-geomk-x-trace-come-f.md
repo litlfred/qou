@@ -11,6 +11,9 @@ tags:
 created_at: 2026-08-26T03:16:39Z
 updated_at: 2026-11-29T10:23:27Z
 parent: qou-v2om
+targets:
+    - 'conj:kashaev-volume-conjecture'
+    - 'conj:sm-gauge-truncation'
 ---
 
 ANSWERED 2026-08-26. (B) has NO motivation; do not declare it.

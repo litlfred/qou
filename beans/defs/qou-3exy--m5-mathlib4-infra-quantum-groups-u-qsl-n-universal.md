@@ -13,6 +13,8 @@ tags:
 created_at: 2026-11-19T08:19:50Z
 updated_at: 2026-12-24T00:50:54Z
 parent: qou-dxbw
+targets:
+    - 'rem:q-casimir-eigenvalue'
 ---
 
 ## Scope & Audit Metrics (`M5_QUANTUM_GROUPS_RIBBON_GPMT`)

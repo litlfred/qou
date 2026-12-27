@@ -9,6 +9,9 @@ tags:
 created_at: 2026-12-08T00:28:48Z
 updated_at: 2026-12-27T10:14:07Z
 parent: qou-u3jb
+targets:
+    - 'conj:categorical-laplace-monoidal'
+    - 'conj:categorical-fourier-exists'
 ---
 
 Block conj:categorical-laplace-monoidal. Would prove it: fix the product ast_q on End_C(A) as the dual of the coproduct Delta_q under the Frobenius pairing, prove the grouplike property Delta_q exp_q(-s .) = exp_q(-s .) (x) exp_q(-s .), and deduce L[f ast_q g](s) = L[f](s) L[g](s). Would refute it: an explicit f, g in a finite-rank model where the identity fails for the dual product.

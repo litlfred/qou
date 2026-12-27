@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-07T23:46:47Z
 updated_at: 2026-12-22T11:22:40Z
 parent: qou-dtrs
+targets:
+    - 'conj:watson-fcc-thomson-blob-coulomb'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.ts` (conj:watson-fcc-thomson-blob-coulomb, "Watson–FCC Thomson ground state with the annular blob"). Lean carrier: `QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass`.

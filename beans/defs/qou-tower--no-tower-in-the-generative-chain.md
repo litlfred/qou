@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-30T00:00:00Z
 updated_at: 2026-12-14T23:53:03Z
 parent: qou-v2om
+targets:
+    - 'prop:gb-spectral-sequence'
 ---
 
 Asked to walk the generative production chain step by step, look past the

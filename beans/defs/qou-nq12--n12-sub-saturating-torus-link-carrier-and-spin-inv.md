@@ -14,6 +14,9 @@ parent: qou-nt05
 blocked_by:
     - qou-nq34
     - qou-nq46
+targets:
+    - 'thm:higgs-plancherel-and-spectral-quartic'
+    - 'prop:even-twist-action-convexity'
 ---
 
 Open question DR-1105 in the decision log (decisions/records/DR-1105.json): can named choice N12 be derived, merged or retired, or must it stay a choice?

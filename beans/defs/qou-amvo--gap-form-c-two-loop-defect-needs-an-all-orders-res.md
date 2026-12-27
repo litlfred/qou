@@ -8,6 +8,10 @@ priority: normal
 created_at: 2026-12-13T12:36:01Z
 updated_at: 2026-12-13T15:57:51Z
 parent: qou-sm8w
+targets:
+    - 'def:reeb-thermal-circle'
+    - 'prop:kesten-fusion-gap'
+    - 'conj:fibre-preserves-fpdim'
 ---
 
 GAP, open. The Form C two-loop defect delta = zeta(3) - Li3(q^-2) (FormCPinned) needs an all-orders resummation premise (H-resum).

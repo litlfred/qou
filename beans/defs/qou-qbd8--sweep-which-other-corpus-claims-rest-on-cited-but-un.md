@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-08T09:35:00Z
 updated_at: 2026-12-19T03:31:53Z
 parent: qou-mub3
+targets:
+    - 'conj:dilog-pentagon-is-associator'
 ---
 
 Follow-on from `qou-qbp5` / `qou-qbc7`. The C1 mis-citation was not a computation

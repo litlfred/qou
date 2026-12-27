@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-11T01:22:14Z
 updated_at: 2026-12-27T07:59:03Z
 parent: qou-8d6i
+targets:
+    - 'prop:wigner-coefficient-from-channel-split'
 ---
 
 Owner card 2026-12-11 (verbatim): "Label \"Reading (virial)\" now + bean for a route (Recommended)"; owner emphasis "derive.  not fit".

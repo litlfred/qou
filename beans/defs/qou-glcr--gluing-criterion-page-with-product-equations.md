@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-27T06:25:00Z
 updated_at: 2026-12-27T06:25:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:hyperbolic-knot-shape-fields'
+    - 'rem:fivetwo-trace-field-arithmetic'
 ---
 
 Cited (martelli2016, Proposition 14.1.7) in `prop:hyperbolic-knot-shape-fields`, its proof, `gluing-equations-do-not-detect-hyperbolicity` and `rem:fivetwo-trace-field-arithmetic`. Proved on main as `futer_gueritaud_proposition_2_5` with logarithms, but no page states it.

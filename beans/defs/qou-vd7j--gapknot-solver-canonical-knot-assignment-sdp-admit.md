@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-02T13:56:51Z
 updated_at: 2026-11-29T10:24:56Z
 parent: qou-v2om
+targets:
+    - 'conj:canonical-knot-id-sdp'
 ---
 
 ## Finding (2026-08-02) — the solver runs; the Frobenius selector is empty

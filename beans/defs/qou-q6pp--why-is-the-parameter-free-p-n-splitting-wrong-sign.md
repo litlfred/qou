@@ -10,6 +10,11 @@ tags:
 created_at: 2026-08-25T06:06:25Z
 updated_at: 2026-11-29T10:25:12Z
 parent: qou-v2om
+targets:
+    - 'thm:wedderburn-mass-formula'
+    - 'cor:commutative-chirality-vanishes'
+    - 'def:atomic-braid'
+    - 'rem:level-zero-discards-braid-noncommutativity'
 ---
 
 ## RETRACTION — my own committed claim was invalid, in two independent ways

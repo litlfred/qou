@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-17T23:08:25Z
 updated_at: 2026-11-29T10:26:31Z
 parent: qou-gwte
+targets:
+    - 'ex:chi-minus-six-derivation'
 ---
 
 Linked: qou-qhcr, qou-51l1 (both stay open). Left: answer the #7421 alternatives question; edit ex:chi-minus-six-derivation {-4,-6} -> {-2,-4,-6}; make Step 5's narrowing rest on simplicity; the categorical-action.lean edit. Owner review.

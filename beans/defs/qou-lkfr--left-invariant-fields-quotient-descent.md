@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T06:55:19Z
 updated_at: 2026-12-27T07:11:42Z
 parent: qou-5vkl
+targets:
+    - 'prop:reeb-beltrami-regular-flow'
 ---
 
 `prop:reeb-beltrami-regular-flow` takes two standard facts as hypotheses ("cited inputs"): left-invariant data descend to the quotient, and the operators of (M, g_s) on left-invariant fields are given by the Lie-algebra formulas (with 2 div Def = -(Delta_H - 2 Ric) cited to Ebin and Marsden).

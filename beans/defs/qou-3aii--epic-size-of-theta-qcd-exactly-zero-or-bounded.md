@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-04T15:55:00Z
 updated_at: 2026-12-22T09:31:12Z
 parent: qou-0uga
+targets:
+    - 'def:sector-labelled-mass'
 ---
 
 Open item from the SM / eightfold-way hub thread "Run the stability epic on SM and 8-fold gaps" (Carl, 2026-12-04: "make sure each is epic under milestone and siblings attacking").

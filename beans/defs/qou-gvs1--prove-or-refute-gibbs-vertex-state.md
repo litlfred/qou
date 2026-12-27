@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-11T19:40:00Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:gibbs-vertex-state'
 ---
 
 Tracking bean for conj:gibbs-vertex-state (PR #12543, Conditional only, nothing wired). Claim: with K = diag(q, q^{-1}) on the doublet, (i) the vertex state is the Gibbs state omega(x) = tr(Kx)/[2], and (ii) the weak vertex is a two-dimensional representation sitting on two doublet legs; the vertex factor is then the uniform-state weight over the Gibbs weight of the occupied leg states. Lean: classes VertexOnExtremalLegs, TwoDoubletLegs, SymmetricBlockVertex, FlatDoubletPremise in QOU/Nuclear/GibbsVertexState.lean (no instance); the surrounding identities (Gibbs weights, KMS forces Gibbs, Haar = Gibbs at q^{-1}, Markov scalar z_D, Hecke relation, extremal ratio (1+o)^{-N}) are proved there, ring-first.

@@ -12,6 +12,8 @@ tags:
     - second-row-readout
 created_at: 2026-12-11T19:30:00Z
 updated_at: 2026-12-15T16:00:00Z
+targets:
+    - 'cor:spectral-decomposition-qvalue'
 ---
 
 Owner's tap 2026-12-11 19:27Z ("PR + flag block for review").

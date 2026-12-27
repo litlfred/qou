@@ -10,6 +10,8 @@ updated_at: 2026-12-22T09:31:08Z
 parent: qou-stm0
 blocking:
     - qou-xip2
+targets:
+    - 'def:confinement-level'
 ---
 
 **Theme:** §7c Generic-Ring Push, Hecke/Specht Foundations & Nakayama/Frobenius Algebra

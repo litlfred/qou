@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:45:08Z
 updated_at: 2026-12-07T23:45:08Z
 parent: qou-dtrs
+targets:
+    - 'conj:site-packed-charge'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/site-packed-charge.ts` (conj:site-packed-charge, "Nuclear charge sits on packed sites one bond apart"). Lean carrier: `QOU.Nuclear.CoulombSiteSum.SitePackedCharge`.

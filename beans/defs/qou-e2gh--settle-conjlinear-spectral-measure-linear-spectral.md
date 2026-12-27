@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:39:25Z
 updated_at: 2026-12-22T16:05:00Z
 parent: qou-dtrs
+targets:
+    - 'conj:linear-spectral-measure'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/linear-spectral-measure.ts` (conj:linear-spectral-measure, "Linear spectral measure of the production pair weight"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure`.

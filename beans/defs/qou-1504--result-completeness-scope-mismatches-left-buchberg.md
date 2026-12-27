@@ -8,6 +8,9 @@ parent: qou-lpep
 priority: normal
 created_at: 2026-12-12T02:44:18Z
 updated_at: 2026-12-15T16:00:00Z
+targets:
+    - 'thm:buchberger'
+    - 'prop:integration'
 ---
 
 Owner chose narrow-and-track 2026-12-12. Evidence and fix options in PR 13708 body and .qa.json entries.

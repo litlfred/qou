@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-27T11:15:00Z
 updated_at: 2026-12-27T11:15:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:framed-q-integer-torus-alexander'
 ---
 
 `prop:framed-q-integer-torus-alexander` says that the identification of `Δ_m` with the Alexander polynomial of the (2, m) torus knot is classical and not part of the statement.

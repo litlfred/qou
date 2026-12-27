@@ -7,6 +7,9 @@ type: epic
 created_at: 2026-11-29T16:44:43Z
 updated_at: 2026-11-29T16:44:43Z
 parent: qou-0uga
+targets:
+    - 'conj:gravitational-coupling-fefferman'
+    - 'rem:gravitational-coupling-routes'
 ---
 
 Survey of where G enters the paper, and the owner's 2026-11-29 pick of options A–E. A and B landed in #10363 (13 blocks rescoped; conj:gravitational-coupling-fefferman; rem:gravitational-coupling-routes). Route C (trace field equation in contact dimension 3) landed in #10369. Measured values (G, Planck units) never enter a proof.

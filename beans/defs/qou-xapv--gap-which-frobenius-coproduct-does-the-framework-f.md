@@ -8,6 +8,8 @@ priority: high
 created_at: 2026-10-13T17:34:21Z
 updated_at: 2026-11-29T10:23:56Z
 parent: qou-v2om
+targets:
+    - 'def:mass-identity'
 ---
 
 Owner, 2026-10-13: option A2 (keep the antipode, general coproduct). Measured that A2 is already the general form: def:mass-identity has m(ϱ) = ‖∫(u·ϱ)‖ with u = (∫⊗id)Δ(1). MassTraceIdentity.lean proves massIntegrand_eq_leftMul_density, frobeniusForm_massIntegrand and massTrace_eq_functional_hol with no counit hypothesis. The four _of_frobeniusForm_eq_counit theorems are the special case u = 1.

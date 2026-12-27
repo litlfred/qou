@@ -12,6 +12,8 @@ tags:
 created_at: 2026-11-21T07:30:00Z
 updated_at: 2026-12-14T12:00:00Z
 parent: qou-6qbv
+targets:
+    - 'prop:prolonged-periods-fixed-depth'
 ---
 
 Created 2026-11-21 by W9 (session_01VQDpPcjxVSqN8ELUBjiBHk). The gap was named in `docs/audits/2026-11-17-bring-foundations-trace-sites-and-genus-attack.md` §3 and had no bean.

@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-07T23:45:35Z
 updated_at: 2026-12-24T00:50:54Z
 parent: qou-dtrs
+targets:
+    - 'conj:three-strand-port-cap'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/three-strand-port-cap.ts` (conj:three-strand-port-cap, "Three-strand port cap of the production binding"). Lean carrier: `QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap`.

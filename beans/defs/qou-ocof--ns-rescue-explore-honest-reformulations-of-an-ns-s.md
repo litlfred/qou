@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-10-12T20:26:55Z
 updated_at: 2026-11-27T17:45:00Z
 parent: qou-vo9t
+targets:
+    - 'thm:ns-singularity-descartes'
 ---
 
 Owner-directed (2026-10-12): after restating thm:ns-singularity-descartes as true topological facts (option B), keep exploring whether ANY honest reformulation could rescue an NS-singularity statement on Bring's surface.

@@ -7,6 +7,8 @@ type: task
 created_at: 2026-12-26T13:04:29Z
 updated_at: 2026-12-26T13:04:29Z
 parent: qou-8lxd
+targets:
+    - 'prop:exact-two-loop-qcd-upward-compression'
 ---
 
 # What the α_s Selected row selects (2026-12-26)

@@ -8,6 +8,8 @@ priority: high
 created_at: 2026-11-27T22:16:00Z
 updated_at: 2026-12-22T17:22:39Z
 parent: qou-wxhi
+targets:
+    - 'def:mass-identity'
 ---
 
 OWNER CARD 2026-11-27 22:15Z (thread "Derive the electron's categorical weight"): "Keep q0, open a tension bean". q0 is unchanged.

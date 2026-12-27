@@ -13,6 +13,8 @@ tags:
 created_at: 2026-12-11T21:00:00Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:qbeta-toroidal-harmonics-basis'
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:qbeta-toroidal-harmonics-basis is now conj:qbeta-toroidal-harmonics-basis. Its own proof sketch said none of its three steps is proved (span of toroidal harmonics, mode projection, Liouville-Green reduction with c_4 = 2, C = -22 stated not derived) and it had no Lean. The block is not wired into the chapter manifest (c_k claims are convention-C-frame pending qou-cds1).

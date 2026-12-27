@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-30T23:13:36Z
 updated_at: 2026-12-15T12:20:00Z
 parent: qou-mfx2
+targets:
+    - 'prop:colour-ladder-massive-kenyon-chain'
 ---
 
 Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: prop:colour-ladder-massive-kenyon-chain (PR #10536, F3c H3). Open: no critical (isoradial) planar graph is identified for the massive chain. Task: construct it or refute existence.

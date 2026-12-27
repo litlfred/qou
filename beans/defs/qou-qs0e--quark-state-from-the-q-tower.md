@@ -10,6 +10,8 @@ tags:
 created_at: 2026-11-15T08:00:00Z
 updated_at: 2026-11-28T17:23:42Z
 parent: qou-0uga
+targets:
+    - 'rem:knot-basis-color-content'
 ---
 
 Owner 2026-11-15 ("try all ... bean up"): the missing input behind qou-wqto / qou-ales / qou-99qc / qou-pu2x is a definition of what a quark STATE is.

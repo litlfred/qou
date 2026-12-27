@@ -7,6 +7,11 @@ priority: normal
 created_at: 2026-12-07T19:52:05Z
 updated_at: 2026-12-27T07:34:01Z
 parent: b9cj
+targets:
+    - 'conj:quantum-dilogarithm-binding-energy'
+    - 'def:quantum-dilogarithm-volume'
+    - 'conj:topological-mass-formula'
+    - 'conj:quantum-dilogarithm'
 ---
 
 Split out of prop:quantum-dilogarithm-volume by owner card 2026-12-07 19:18Z (Apply all 18; PR #13096). Phi_q is now def:quantum-dilogarithm-volume; the binding-energy identification rests on conj:topological-mass-formula and conj:quantum-dilogarithm and is not derived. Related: qou-tm3c.

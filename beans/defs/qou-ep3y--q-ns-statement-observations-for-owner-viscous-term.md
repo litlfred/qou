@@ -7,6 +7,8 @@ type: task
 created_at: 2026-11-30T12:16:36Z
 updated_at: 2026-12-22T11:21:27Z
 parent: qou-qrrb
+targets:
+    - 'def:q-navier-stokes'
 ---
 
 Sibling of qou-0nqs (nu_q). Audit §4. No edits; owner decision.

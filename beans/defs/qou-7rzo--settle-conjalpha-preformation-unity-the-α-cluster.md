@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:32:21Z
 updated_at: 2026-12-07T23:32:21Z
 parent: qou-dtrs
+targets:
+    - 'conj:alpha-preformation-unity'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/alpha-preformation-unity.ts` (conj:alpha-preformation-unity, "The α-cluster formation probability is one"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity`.

@@ -11,6 +11,11 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-22T11:22:39Z
 parent: qou-10v9
+targets:
+    - 'prop:rydberg-scale-balance'
+    - 'prop:rydberg-content-ladder'
+    - 'conj:organic-gb-confinement-toolbox-hypothesis'
+    - 'prop:rydberg-qdim-ladder-not-rydberg'
 ---
 
 Owner ask (Carl, 2026-12-11 18:49Z, thread "Plan zero-fit molecular benchmarks"): review an outside dataset survey and plan

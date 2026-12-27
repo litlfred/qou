@@ -9,6 +9,9 @@ tags:
 created_at: 2026-07-18T19:55:42Z
 updated_at: 2026-12-27T11:03:36Z
 parent: b9cj
+targets:
+    - 'prop:jet-prolongation'
+    - 'prop:tower-geometric-lower-bound'
 ---
 
 ## Goal                                                                     

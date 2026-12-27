@@ -12,6 +12,8 @@ tags:
 created_at: 2026-07-18T17:08:37Z
 updated_at: 2026-12-22T09:47:16Z
 parent: qou-avtq
+targets:
+    - 'conj:stokes-dt-bps-bridge'
 ---
 
 CORRECTED FRAMING (2026-07-18): A_ω≈3.8884 (=4√2·e^{-3/8}) is the EVEN-face, q=1 BINDING-period Stokes constant (co-equational, bar-even, binding a_D only) — NOT the odd-face keystone. Do not conflate.

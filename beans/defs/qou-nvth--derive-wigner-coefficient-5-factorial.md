@@ -10,6 +10,11 @@ tags:
 created_at: 2026-12-11T14:32:11Z
 updated_at: 2026-12-27T07:37:55Z
 parent: qou-mfx1
+targets:
+    - 'conj:wigner-coefficient-derivation'
+    - 'conj:q-integer-mass-formula'
+    - 'rem:wigner-np-pairing'
+    - 'prop:wigner-term-range-active-orbitals'
 ---
 
 Restated from prop:wigner-coefficient-derivation under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only unfolds the definition wignerCoefficient 5 = [1][2][3][4][5] m_e; the narrative proof itself says the step from tr_M(T²) to [5]_q! m_e is missing, and the statement is conditional on conj:q-integer-mass-formula. Argument: rem:wigner-coefficient-derivation-argument.

@@ -10,6 +10,17 @@ tags:
 created_at: 2026-08-10T13:20:00Z
 updated_at: 2026-11-29T10:26:06Z
 parent: qou-5p7n
+targets:
+    - 'prop:transfer-matrix-level-independence'
+    - 'conj:magic-numbers-bring'
+    - 'prop:hecke-1d-irrep-closed-form-character'
+    - 'conj:hoefsmit-scattering-pipeline'
+    - 'conj:hyperbolic-volume-transcendence'
+    - 'conj:q-integer-mass-formula'
+    - 'prop:shell-structure-eigenvalues'
+    - 'rem:hecke-charge-mass-duality'
+    - 'def:vertex-operator'
+    - 'prop:spectral-sequence-collapse'
 ---
 
 Found while working `fwr11` (PR #4921). An adversarial reader flagged one

@@ -10,6 +10,12 @@ tags:
 created_at: 2026-08-03T23:27:15Z
 updated_at: 2026-11-27T14:25:44Z
 parent: qou-0uga
+targets:
+    - 'ex:archimedean-yekutieli'
+    - 'prop:skein-generation'
+    - 'prop:color-su3-from-g2'
+    - 'def:octonion-algebra'
+    - 'conj:sm-hypercharge-invariant'
 ---
 
 ## Reorganisation 2026-10-04

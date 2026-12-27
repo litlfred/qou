@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-10-10T08:58:07Z
 updated_at: 2026-12-22T22:27:00Z
 parent: qou-d8c7
+targets:
+    - 'prop:rj-canonical-inner-product'
 ---
 
 predicted-spectra/rj-canonical-inner-product.md:8 defines tr_M with z = z_C into Q(q^1/2) (4 users). Owner pick 2026-10-10 (M6 Decision 4): bean up and redo in convention D. Work on PR #7562.

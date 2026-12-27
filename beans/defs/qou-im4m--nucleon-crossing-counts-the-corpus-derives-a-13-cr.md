@@ -10,6 +10,9 @@ tags:
 created_at: 2026-08-29T01:37:42Z
 updated_at: 2026-12-15T11:57:43Z
 parent: qou-v2om
+targets:
+    - 'def:categorical-proton'
+    - 'def:categorical-neutron'
 ---
 
 ## Measured (scope-(a)), `qbeta_nucleon_crossing_count_contradiction_probe.py`, 7/7

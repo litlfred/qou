@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-04T07:53:55Z
 updated_at: 2026-12-20T11:35:49Z
 parent: qou-myts
+targets:
+    - 'prop:proton-identity-second-mass-functional'
+    - 'rem:proton-twelve-weight-zero-search'
 ---
 
 constants._solve_q_proton_f64 solves m_p/m_e = 2(Vol41/hbar^2)F_Bor - 12; 12 called fitted in partition-sum-proton-residual.md. Vol41/hbar^2 is postulated (CAL-2 def). AGENTS vs ACCURACY disagree on what CAL-2 is (owner card). Reports B, E.

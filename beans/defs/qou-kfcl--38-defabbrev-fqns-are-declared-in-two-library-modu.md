@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-23T16:49:53Z
 updated_at: 2026-12-23T17:12:46Z
 parent: qou-rtxm
+targets:
+    - 'prop:ramified-disc-fusion'
 ---
 
 

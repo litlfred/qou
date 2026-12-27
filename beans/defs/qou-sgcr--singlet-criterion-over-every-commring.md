@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T09:35:00Z
 updated_at: 2026-12-27T09:35:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:colour-triality-selection'
 ---
 
 `prop:colour-triality-selection` cites Fulton-Harris for "neutral iff the composite contains an SU(3) singlet". Issue #20497.

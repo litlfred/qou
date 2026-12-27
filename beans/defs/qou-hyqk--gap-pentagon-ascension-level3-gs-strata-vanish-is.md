@@ -8,6 +8,9 @@ priority: normal
 created_at: 2026-11-22T10:47:15Z
 updated_at: 2026-11-29T10:23:47Z
 parent: qou-uwyf
+targets:
+    - 'rem:mass-endomorphism-jet-tower'
+    - 'def:phi-q-piece'
 ---
 
 phi_q_tower_algebraic_stratification_of_pentagon assumes f S = 0 for |S|>=3. Decide whether this is provable from a definition of f (Phi_q of Frobenius norm of V_S) or is a genuine conjecture; if the latter, record it as such (do not close while open).

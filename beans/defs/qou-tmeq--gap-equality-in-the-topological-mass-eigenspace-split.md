@@ -8,6 +8,11 @@ priority: normal
 created_at: 2026-11-20T16:45:00Z
 updated_at: 2026-11-22T21:59:12Z
 parent: qou-ncxf
+targets:
+    - 'lem:topological-mass-eigenspace-decomp'
+    - 'conj:topological-mass'
+    - 'lem:descent'
+    - 'def:descent-involution'
 ---
 
 Opened by tm on owner approval of D3 (2026-11-20, relayed by the coordinator on #8526). Do NOT close while the equality is open.

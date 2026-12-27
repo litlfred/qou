@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-17T00:44:48Z
 updated_at: 2026-11-29T10:25:50Z
 parent: qou-v2om
+targets:
+    - 'def:coulomb-charge'
 ---
 
 Opened working the many-body R term at owner direction ('go on many body').

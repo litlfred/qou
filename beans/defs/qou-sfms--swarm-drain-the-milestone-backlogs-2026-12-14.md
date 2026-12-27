@@ -10,6 +10,16 @@ tags:
 created_at: 2026-12-14T23:34:08Z
 updated_at: 2026-12-27T03:21:46Z
 parent: qou-swrm
+targets:
+    - 'prop:markov-trace-hecke-functional'
+    - 'conj:knot-factor-frobenius-pairing'
+    - 'prop:fcc-bragg-reflection'
+    - 'lem:generator-choice'
+    - 'prop:jonquiere-cyclotomic-tate-rationality'
+    - 'prop:y-lambda-recipe-from-partition'
+    - 'prop:quantum-weight-multiplicities'
+    - 'prop:skein-generation'
+    - 'rem:q-deformation-weight-lattice'
 ---
 
 Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.

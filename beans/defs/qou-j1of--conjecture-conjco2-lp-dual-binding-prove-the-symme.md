@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-07T23:44:05Z
 updated_at: 2026-12-27T10:46:31Z
 parent: b9cj
+targets:
+    - 'conj:co2-lp-dual-binding'
+    - 'conj:q-integer-mass-formula'
 ---
 
 Tracking bean for conj:co2-lp-dual-binding (molecular-construction/co2-lp-dual-binding). Proved part: bond orders (2,2) from the orthogonal-channel program. Open: the selection over electron assignments and the 66-strand orderings (Lean hypothesis class Co2SymmetricSelection has no instance). Conditional on conj:q-integer-mass-formula. Filed by qou-jaqj.

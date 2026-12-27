@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-23T11:41:43Z
 parent: qou-zfe1
+targets:
+    - 'prop:rydberg-scale-balance'
 ---
 
 Blocked. Needs (1) a QOU derivation of the Dirac/Sommerfeld level formula, observable (E(2P3/2) - E(2P1/2)) / (R_inf h c)

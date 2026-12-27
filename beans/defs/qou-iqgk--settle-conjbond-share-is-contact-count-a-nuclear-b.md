@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:33:13Z
 updated_at: 2026-12-07T23:33:13Z
 parent: qou-dtrs
+targets:
+    - 'conj:bond-share-is-contact-count'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/bond-share-is-contact-count.ts` (conj:bond-share-is-contact-count, "A nuclear bond keeps the bulk share at every contact"). Lean carrier: `QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount`.

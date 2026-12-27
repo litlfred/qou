@@ -10,6 +10,11 @@ tags:
 created_at: 2026-08-16T01:51:33Z
 updated_at: 2026-10-04T15:19:20Z
 parent: qou-hqo3
+targets:
+    - 'rem:collatz-parity-to-divisor'
+    - 'prop:shell-closure-normal-form'
+    - 'ex:brings-surface'
+    - 'def:brings-surface'
 ---
 
 Audit: `docs/audits/2026-08-16-forward-interprets.md`.

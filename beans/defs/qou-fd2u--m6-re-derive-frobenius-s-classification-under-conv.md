@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-10-10T08:52:03Z
 updated_at: 2026-12-15T12:33:24Z
 parent: qou-d8c7
+targets:
+    - 'prop:frobenius-s-classification'
 ---
 
 frobenius-s-classification-proof.md:16 and table2-data:9 rest on z being invariant under q->1/q, true only for z_C. z_D(1/q0)=0.4036 vs z_D(q0)=0.6127. Classification must be re-derived under D (owner pick 3a, 2026-10-10: bean, not a restatement). Open research.

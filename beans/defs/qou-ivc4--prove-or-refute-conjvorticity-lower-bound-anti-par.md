@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-07T23:48:19Z
 updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
+targets:
+    - 'conj:vorticity-lower-bound'
+    - 'conj:q-aubin-lions'
 ---
 
 Tracking bean for conj:vorticity-lower-bound (fluid-dynamics/vorticity-lower-bound.ts), conditional on conj:q-aubin-lions. Open: the bounds c1 sqrt(T*-t) <= d(t) <= c2 sqrt(T*-t), ||omega*||_inf >= c1/(T*-t) and the BKM divergence for the q->1 weak limit of anti-parallel vortex-pair data. Created by thread Drain fluid-dynamics and quantum-networks proofs (https://claude.ai/code/session_01Qmmkt6usaV2qRSarLvW9rh).

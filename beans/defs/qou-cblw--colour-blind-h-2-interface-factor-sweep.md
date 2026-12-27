@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-25T21:35:00Z
 updated_at: 2026-12-22T11:25:52Z
 parent: qou-10v9
+targets:
+    - 'prop:pn-averaging-uniqueness'
 ---
 
 Found 2026-08-25 while validating an exact-rational evaluation pipeline for the

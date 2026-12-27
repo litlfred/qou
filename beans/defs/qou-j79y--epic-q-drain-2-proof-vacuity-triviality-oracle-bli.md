@@ -10,6 +10,8 @@ updated_at: 2026-12-22T09:31:05Z
 parent: qou-rtxm
 blocking:
     - qou-xip2
+targets:
+    - 'prop:skein-generation'
 ---
 
 **Theme:** Proof Vacuity, Triviality Oracle & Blind Round-Trip Audit Remediations

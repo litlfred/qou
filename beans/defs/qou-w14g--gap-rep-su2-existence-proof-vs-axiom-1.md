@@ -11,6 +11,8 @@ tags:
 created_at: 2026-11-20T17:30:00Z
 updated_at: 2026-11-21T12:40:00Z
 parent: qou-d4kh
+targets:
+    - 'ex:quantum-universe-su2'
 ---
 
 Found by W14b while draining Ch 1 (PR #8577), not changed.

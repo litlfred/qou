@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-27T04:20:00Z
 updated_at: 2026-12-27T05:10:00Z
 parent: qou-geoc
+targets:
+    - 'prop:bring-length-spectrum-traces'
 ---
 
 Expected: interchanging a real place with the prime 2 turns A = (−1, φ) into the icosian algebra, so Bring's 2-adic uniformisation is by icosians and the sphere's symmetry group appears on Bring itself.

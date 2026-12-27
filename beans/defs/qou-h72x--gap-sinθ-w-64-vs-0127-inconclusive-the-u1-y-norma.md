@@ -17,6 +17,8 @@ blocked_by:
     - qou-y7vg
     - qou-fbrp
 pr: 8232
+targets:
+    - 'conj:weinberg-angle-categorical'
 ---
 
 Per-term bean for the weak mixing angle (session qou-ggdk, bean qou-bsu0). Tier: conjectural (`conj:weinberg-angle-categorical`). Reconciliation of the two numbers is in-paper (qou-s2pl). Gates: qou-q377 (hypercharge Y) and, via qou-tnho, the N = 3 object qou-y7vg. qou-fbrp ("wire T₃ into Y and the normalisation") is a child whose premise is this bean's blocker.

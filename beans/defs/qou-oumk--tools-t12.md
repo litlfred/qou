@@ -12,6 +12,8 @@ tags:
 created_at: 2026-10-04T16:35:45Z
 updated_at: 2026-12-24T07:32:19Z
 parent: qou-k3er
+targets:
+    - 'prop:cup-eigenspace-vacuum-algebra'
 ---
 
 From the TOOLS migration analysis (2026-10-04), story T12. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.

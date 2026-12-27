@@ -10,6 +10,9 @@ tags:
 created_at: 2026-11-22T10:47:45Z
 updated_at: 2026-11-27T14:18:32Z
 parent: qou-wxhi
+targets:
+    - 'rem:em-coupling-projection-discussion'
+    - 'rem:mass-modulus-em-phase-color-grading'
 ---
 
 Owner 2026-11-22: "need to figure out how [alpha_EM] is directly connected to the electron word."

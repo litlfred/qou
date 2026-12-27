@@ -10,6 +10,8 @@ tags:
 created_at: 2026-11-20T17:51:02Z
 updated_at: 2026-12-13T12:49:25Z
 parent: qou-20sx
+targets:
+    - 'prop:weak-spectral-completeness'
 ---
 
 ## What is open

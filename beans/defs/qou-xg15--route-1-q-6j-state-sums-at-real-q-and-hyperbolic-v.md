@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-11-25T16:27:59Z
 updated_at: 2026-11-25T16:28:31Z
 parent: qou-qrrb
+targets:
+    - 'rem:tv-rt-string-net-root-of-unity-only'
 ---
 
 Statement: at real q > 1 the asymptotics of q-6j symbols relate to hyperbolic tetrahedron volumes (Taylor-Woodward; Costantino, 6j symbols, hyperbolic structures and the volume conjecture). Test whether a q-6j state sum at q0 DERIVES a volume the corpus assigns (e.g. Vol(4_1) = 2 Cl2(pi/3)). Do not match. Source: turaev-virelizier2010 appendix on 6j-symbols, pp. 69-70 (pre-fusion layer); Costantino and Taylor-Woodward NOT yet ingested. Derived vs cited: the pre-fusion pentagon identity is cited; any volume link must be derived. Scope: TV itself needs fusion (rem:tv-rt-string-net-root-of-unity-only). Corpus-grep the volume-conjecture material first (library 0803219 etc.).

@@ -11,6 +11,9 @@ tags:
     - tracking
 created_at: 2026-12-11T12:00:00Z
 updated_at: 2026-12-15T16:00:00Z
+targets:
+    - 'conj:photon-threading-mass'
+    - 'def:mass-identity'
 ---
 
 Restated from prop:photon-threading-mass as a conjecture by the 2026-12-11 result-completeness drain (owner standing rule 1, verbatim "Yes, standing rule (Recommended)"). Claim: for a knot composite with braid word beta in B_n, the categorical mass (def:mass-identity) equals (q - 1)^2 |q - q^{-1}| times the sum of |c_w| over the Hecke reductions sigma_i^2 -> (q - q^{-1}) sigma_i + 1 needed to move the photon strand from above beta to below it in gamma (x) beta in B_{n+1}. Today the only Lean (QOU.Information.photon_threading_mass) rewrites with two context fields that together are the claim; the reduction cost is never computed from the braid word, and there is no narrative proof.

@@ -7,6 +7,10 @@ priority: high
 created_at: 2026-12-23T14:38:00Z
 updated_at: 2026-12-23T19:30:00Z
 parent: qou-pcit
+targets:
+    - 'prop:kirillov-ostrik-ade-bring'
+    - 'prop:exceptional-algebras-level-k'
+    - 'prop:exceptional-algebras-local-modules'
 ---
 Owner direction, 2026-12-22 21:59Z, verbatim: "No exceptions. Do everything as general as possible".
 

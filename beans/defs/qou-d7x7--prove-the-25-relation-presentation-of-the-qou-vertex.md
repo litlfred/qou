@@ -11,6 +11,10 @@ tags:
 created_at: 2026-12-11T19:32:15Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:vertex-algebra-presentation'
+    - 'prop:vertex-algebra-relations'
+    - 'rem:vertex-algebra-relations-catalogue'
 ---
 
 Split from prop:vertex-algebra-relations by the result-completeness drain (owner standing rule 2026-12-11, verbatim "Yes, standing rule (Recommended)", rules 1 and 4). The proposition keeps QUO-2 (observability, both directions) and QUO-3a (skein balance of a linear trace), proved in Lean as QOU.VertexAlgebra.vertex_algebra_relations_proved. The catalogue of all 25 relations is rem:vertex-algebra-relations-catalogue. Its old Lean reference, descartes_genus, was the arithmetic identity 2 - 2*4 = -6.

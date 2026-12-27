@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-07T18:27:14Z
 updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
+targets:
+    - 'rem:energy-scale-planck'
 ---
 
 Decision-frame §5 avenue 1. Derived E₀ = m_e/(q₀(q₀−1)) = 4.186 MeV vs best single scale 11.119 MeV (2.656×). E₀·|ln z| = 2.0507 MeV is the Markov-weight rendering (§7.1). Queued behind qou-qve5 — the shape residual is 22.7× the scale freedom, so shape first.

@@ -14,6 +14,8 @@ parent: qou-swrm
 related:
     - qou-s028
     - qou-cohd
+targets:
+    - 'conj:bring-equivariant-braid-labellings'
 ---
 
 User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs to contribute.  have them upate every 15 minutes".

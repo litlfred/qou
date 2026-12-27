@@ -9,6 +9,8 @@ tags:
 created_at: 2026-10-13T00:00:00Z
 updated_at: 2026-12-27T10:46:32Z
 parent: qou-v2om
+targets:
+    - 'prop:atom-braid-word-commutative'
 ---
 
 **Finding (2026-10-13, owner ruling D on the PR #7788 follow-up, branch

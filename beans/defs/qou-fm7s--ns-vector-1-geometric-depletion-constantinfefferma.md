@@ -8,6 +8,18 @@ priority: normal
 created_at: 2026-10-12T20:57:48Z
 updated_at: 2026-11-29T10:24:22Z
 parent: qou-vo9t
+targets:
+    - 'prop:core-levi-form'
+    - 'conj:levi-degeneracy'
+    - 'rem:townsend-biot-savart-strain'
+    - 'rem:crow-approach-amplification'
+    - 'rem:core-levi-interpretation'
+    - 'rem:hyperbolic-overlap-saturation'
+    - 'rem:observability-fluid-context'
+    - 'rem:q-metric-contact-deformation'
+    - 'rem:observability-independent-motivation'
+    - 'rem:ns-obstruction-tower-summary'
+    - 'thm:ns-singularity-descartes'
 ---
 
 Owner (2026-10-12): pursue NS attack vectors 1, 2, 3 and 5 (unforced NS). This bean is v1. Formalize first: a genuine Lean core lemma where one exists, honest conditional statements otherwise, and an audit doc.

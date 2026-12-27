@@ -8,6 +8,8 @@ priority: normal
 parent: qou-mtwr
 created_at: 2026-11-30T13:35:00Z
 updated_at: 2026-12-15T12:20:00Z
+targets:
+    - 'rem:colour-tower-ladder'
 ---
 
 Owner, 2026-11-30, verbatim: "bean for later - (computations/probes/mtower/f6b_link_id_probe.out.txt), not a torus or twist link. Answering the question means guessing the q-difference recurrence from symbolic J_k(q). That is the next research step if you want it." Earlier: "I wonder if we will see recurrence relations in the continued fractions that are similar to to Q Jacobi or Q Bessel".

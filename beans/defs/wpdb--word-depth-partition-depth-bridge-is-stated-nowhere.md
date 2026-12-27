@@ -10,6 +10,11 @@ tags:
 created_at: 2026-08-16T02:30:00Z
 updated_at: 2026-11-29T10:23:44Z
 parent: qou-n4nr
+targets:
+    - 'prop:gb-spectral-sequence'
+    - 'def:hecke-normal-form'
+    - 'prop:jet-filtration-binding-extensive'
+    - 'conj:binding-manybody-eq-jet-filtration'
 ---
 
 Surfaced in #5183 as an open question, investigated and confirmed. Full

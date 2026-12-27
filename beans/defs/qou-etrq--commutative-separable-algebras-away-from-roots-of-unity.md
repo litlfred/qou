@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-27T10:33:00Z
 updated_at: 2026-12-27T10:33:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:su2-level-four-conformal-embedding'
 ---
 
 `prop:su2-level-four-conformal-embedding` cites the criterion that an étale algebra needs summands with trivial twist, to say that the level-four algebra has no analogue at real q.

@@ -8,6 +8,11 @@ priority: critical
 created_at: 2026-11-19T16:50:59Z
 updated_at: 2026-12-22T16:05:00Z
 parent: qou-ncxf
+targets:
+    - 'prop:braid-closure-geometry'
+    - 'prop:lepton-connector-monodromy'
+    - 'prop:murphy-basis'
+    - 'prop:high-energy-impact-folding-rebound'
 ---
 
 Independent 3-agent blind pipeline (`rt1-lean-to-english` -> `rt1-english-to-lean` -> `rt1-adjudicator`) verifying whether stripped Lean declarations survive `Lean -> English -> Lean` round-trip without vacuity, ring weakening, or finite-case collapse, and match `.md` statements.

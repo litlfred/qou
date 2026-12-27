@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-18T18:00:00Z
 updated_at: 2026-12-18T18:00:00Z
 parent: qou-4fqg
+targets:
+    - 'cor:spectral-half-line'
 ---
 
 Successor of `qou-qspc` (completed 2026-11-28 via PR #10077), which built the carrier but did not close the identification. Filed 2026-12-18 by fix14 thread f6 (owner's "Fix all 14 (standing rule)" card), because `cor:spectral-half-line` still cited the completed bean for an open hypothesis.

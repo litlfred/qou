@@ -8,6 +8,8 @@ priority: high
 created_at: 2026-10-12T19:30:20Z
 updated_at: 2026-12-19T14:40:00Z
 parent: qou-vo9t
+targets:
+    - 'thm:qu-to-qou'
 ---
 
 Route 2 of qou-lx8f (owner, 2026-10-12: pursue in parallel; band deferred).

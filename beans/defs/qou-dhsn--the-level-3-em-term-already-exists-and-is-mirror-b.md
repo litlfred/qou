@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-30T12:35:18Z
 updated_at: 2026-11-29T10:26:07Z
 parent: qou-v2om
+targets:
+    - 'def:crossing-energy'
 ---
 
 ## The ask, and why it inverts

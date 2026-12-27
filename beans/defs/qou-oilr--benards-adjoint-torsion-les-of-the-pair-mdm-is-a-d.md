@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-24T17:34:25Z
 updated_at: 2026-11-29T10:26:42Z
 parent: 08a2
+targets:
+    - 'conj:reidemeister-mass-invariance'
 ---
 
 ## The source

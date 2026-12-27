@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:31:56Z
 updated_at: 2026-12-26T16:13:34Z
 parent: qou-lpep
+targets:
+    - 'prop:algebraic-gns-embedding'
 ---
 
 Claimed by thread 'Drain observations proofs' (branch claude/project-thread-84kz92), 2026-12-07. Scope: the observations chapter's open keys in docs/audits/result-completeness-baseline.json. Batch 1: tracking beans for the 44 conjecture-untracked keys. Batch 2: independent narrative/Lean agreement reviews for the agreement keys (brane-tower-q-laplacian-decay left to PR #13059).

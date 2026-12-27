@@ -9,6 +9,8 @@ tags:
 created_at: 2026-12-23T01:09:49Z
 updated_at: 2026-12-23T01:09:49Z
 parent: qou-g7f9
+targets:
+    - 'prop:borel-partial-resolution'
 ---
 
 Item 8 of qou-g7f9 (issue #17599). prop:borel-partial-resolution states Borel's ranks for K_(2n-1)(F); `KTheory.BorelRankTheorem F` is about the ring of integers.

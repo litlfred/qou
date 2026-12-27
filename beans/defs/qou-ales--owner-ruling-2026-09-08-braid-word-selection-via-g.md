@@ -10,6 +10,10 @@ tags:
 created_at: 2026-09-08T07:40:02Z
 updated_at: 2026-12-15T16:02:04Z
 parent: qou-v2om
+targets:
+    - 'prop:confinement-sdp'
+    - 'conj:canonical-knot-id-sdp'
+    - 'def:photon'
 ---
 
 ## Ruling (owner, 2026-09-08, chat, verbatim)

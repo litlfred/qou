@@ -11,6 +11,9 @@ tags:
 created_at: 2026-08-25T07:10:47Z
 updated_at: 2026-12-15T12:33:22Z
 parent: qou-wp3h
+targets:
+    - 'thm:wedderburn-mass-formula'
+    - 'def:atomic-braid'
 ---
 
 MEASURED, commit 933b895f17, computations/wedderburn_Mi_constructor_test.py.

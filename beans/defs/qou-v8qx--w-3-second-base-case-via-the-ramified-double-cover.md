@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-29T07:00:39Z
 updated_at: 2026-12-22T09:46:50Z
 parent: qou-frzo
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 ## Why this is the one live route (bean qou-1xne, PR #5967)

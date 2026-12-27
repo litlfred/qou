@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-20T15:50:00Z
 updated_at: 2026-12-22T11:20:25Z
 parent: b9cj
+targets:
+    - 'conj:least-action-principle'
 ---
 
 Tracking work item for `conj:least-action-principle` (owner card 2026-12-20, "Definition, lemma, conjecture"; issue #16232, PR #16259).

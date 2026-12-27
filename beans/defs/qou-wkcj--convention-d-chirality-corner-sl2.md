@@ -14,6 +14,9 @@ updated_at: 2026-11-29T10:25:26Z
 parent: qou-qs0e
 blocking:
     - qou-hlx7
+targets:
+    - 'rem:convention-d-chirality-side'
+    - 'prop:markov-trace-frobenius-selection'
 ---
 
 Owner decisions relayed 2026-11-15 by coordinator session_01M5GA1LmsEf8tSMxFjMkmnn after #7855 merged:

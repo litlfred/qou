@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-22T15:18:38Z
 updated_at: 2026-12-22T19:05:00Z
 parent: qou-pcit
+targets:
+    - 'thm:hasse-weil-bound'
 ---
 
 thm:hasse-weil-bound (folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts) cites weil1948 §VIII. Its lean.ref QOU.AlgebraicSubstrate.hasse_weil_bound is conditional on the hypothesis class IsWeilZeta, which carries the two Weil inputs (rationality and functional equation with the Riemann hypothesis), so the cited theorem itself is not proved (bean qou-hwax repaired the earlier False-proving axioms). Found 2026-12-22, round-5 lane cited-blocks-not-checked (log qou-sfms): no formalisation bean existed. Size: Mathlib has no zeta function of a curve over F_q and no Riemann hypothesis for curves; Bombieri–Stepanov is the shortest known route and still a large layer, or an owner ruling that the citation suffices.

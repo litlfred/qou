@@ -10,6 +10,10 @@ tags:
 created_at: 2026-12-07T23:39:01Z
 updated_at: 2026-12-27T02:40:00Z
 parent: qou-dtrs
+targets:
+    - 'conj:layer-spacing-law'
+    - 'conj:pauli-ladder-fermi-spacing'
+    - 'prop:rydberg-scale-balance'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/layer-spacing-law.ts` (conj:layer-spacing-law, "Pauli-ladder spacing law over the tetrahedral fold layers"). Lean carrier: `QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw`.

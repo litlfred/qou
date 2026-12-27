@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:39:38Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:mass-formula-regime-switching'
 ---
 
 Tracking bean for the conjecture `conj:mass-formula-regime-switching` (folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching.ts), required by the result-completeness rule (case b: a conjecture names its tracking work). Created by thread "Drain mass-theory proofs, blocks i–p" (epic qou-hitc).

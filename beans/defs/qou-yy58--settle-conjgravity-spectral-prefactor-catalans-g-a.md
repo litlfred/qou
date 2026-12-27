@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-07T23:38:12Z
 updated_at: 2026-12-20T12:41:21Z
 parent: qou-dtrs
+targets:
+    - 'conj:gravity-spectral-prefactor'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/gravity-spectral-prefactor.ts` (conj:gravity-spectral-prefactor, "Catalan's $G$ as the universal-residue prefactor of the unified mass formula"). Lean carrier: `QOU.Observations.gravity_spectral_prefactor`.

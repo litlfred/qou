@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-08T13:45:00Z
 updated_at: 2026-11-29T10:24:16Z
 parent: qou-wp3h
+targets:
+    - 'conj:crossing-graded-mass-expansion'
 ---
 
 **Scope-(a).** This is about the STATEMENT of one conjecture block. It refutes

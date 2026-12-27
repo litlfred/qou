@@ -12,6 +12,14 @@ tags:
 created_at: 2026-07-02T16:43:24Z
 updated_at: 2026-12-23T17:40:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:confinement-phase-stratification'
+    - 'prop:fiber-adjoint-involution'
+    - 'conj:three-calibration-inputs'
+    - 'rem:observation-braid'
+    - 'rem:observation-intent-energy'
+    - 'conj:n-v-tower-depth-ninety'
+    - 'conj:q-plancherel-asymptotic-skeleton'
 ---
 
 Worst: quantum-observable-universes 223, particle-interactions 223, mass-theory 154. Start with top blocks prop:lepton-meson-torus-knot-dictionary (15 fails), prop:confinement-phase-stratification (10), prop:fiber-adjoint-involution (7). Judgment-heavy: each needs re-review + fix or rebut per devils-advocate-watcher.

@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-08T00:26:42Z
 updated_at: 2026-12-22T16:01:01Z
 parent: qou-u3jb
+targets:
+    - 'conj:categorical-fourier-exists'
+    - 'conj:categorical-laplace-monoidal'
 ---
 
 Block categorical-fourier-transform-exists (now conj:categorical-fourier-exists). What would prove it: repair CategoricalLaplace / CategoricalFourier in QOU/Core/QIntegralTransforms.lean so the q-convolution is one fixed field or parameter (the product dual to Delta_q), not quantified over every binary operation (with the current monoidal_mul and monoidal_unit every CategoricalLaplace is the identity, and CategoricalFourier.project_const shows every projection is constant); type spectral values over the categorical-coordinate ring R[i, q^{±1}] and set s = -i xi; carry the Markov-trace pairing as data so F[f](xi) = tr_M(exp_q(i xi .) f) can be stated; then prove F[f](xi) = L[f](-i xi) and the conditional convolution property from conj:categorical-laplace-monoidal, and restore the block to a proposition with lean.ref QOU.CategoricalFourier.exists.

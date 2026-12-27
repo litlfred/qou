@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-10T02:23:24Z
 updated_at: 2026-12-15T12:33:23Z
 parent: qou-cdx1
+targets:
+    - 'thm:jones-markov-trace'
 ---
 
 

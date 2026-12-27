@@ -12,6 +12,11 @@ tags:
 created_at: 2026-07-06T04:31:27Z
 updated_at: 2026-12-15T12:40:00Z
 parent: b9cj
+targets:
+    - 'lem:nsi-q-deformed-kernel'
+    - 'def:frobenius-pairing'
+    - 'def:categorical-q-connection'
+    - 'prop:categorical-connection-exists'
 ---
 
 Blocked: nsi_q_kernel_hard_singularity is proved sorry-free, but nsi_q_kernel_identification is an honest sorry (q-deformed commutator / q-Hodge star not formalized). A probe would only re-verify the trivial r^2-hbar^2=0 tautology, not the identification. Bean, not fabrication.

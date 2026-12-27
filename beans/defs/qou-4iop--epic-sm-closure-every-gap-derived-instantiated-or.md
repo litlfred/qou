@@ -37,6 +37,9 @@ blocked_by:
     - qou-juq8
     - qou-xtcl
     - qou-gen3
+targets:
+    - 'conj:muon-lepton-relation'
+    - 'conj:sm-gauge-truncation'
 ---
 
 Epic for milestone qou-htfv. One child bean per gap not already tracked; existing beans that already track a gap are linked below (this epic is blocked by them) instead of duplicated. Rule 13a: never complete a child whose subject is an open conjecture until the mathematics closes. No child is Derived without compiled sorry-free Lean; no measured value in a proof.

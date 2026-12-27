@@ -8,6 +8,20 @@ priority: high
 created_at: 2026-11-19T19:55:00Z
 updated_at: 2026-12-23T16:59:27Z
 parent: qou-cj90
+targets:
+    - 'conj:surreal-limit-transfer'
+    - 'conj:archimedean-stpart'
+    - 'conj:classical-limit-stpart'
+    - 'conj:infinitesimal-frobenius'
+    - 'conj:infinitesimal-observability'
+    - 'conj:klein-bring-icosahedral-bridge'
+    - 'conj:orbital-fourier-decomposition'
+    - 'conj:tetraplectic-askey-localisation'
+    - 'conj:tetraplectic-sw-localisation-bridge'
+    - 'conj:bring-figure-eight-depth-2-witness'
+    - 'conj:bring-trilog-depth-3-witness'
+    - 'conj:borromean-bloch-group-element'
+    - 'conj:pachner-pentagon-borromean'
 ---
 
 Attack the 16 Bring's-surface, surreal-transfer, and dilogarithm/Bloch conjectures: `conj:surreal-limit-transfer`, `conj:archimedean-stpart`, `conj:classical-limit-stpart`, `conj:infinitesimal-frobenius`, `conj:infinitesimal-observability`, `conj:wenzl-positivity-implies-substrate-positivity`, `conj:klein-bring-icosahedral-bridge`, `conj:orbital-fourier-decomposition`, `conj:orbital-space-normal-bundle`, `conj:tetraplectic-askey-localisation`, `conj:tetraplectic-sw-localisation-bridge`, `conj:bring-figure-eight-depth-2-witness`, `conj:bring-trilog-depth-3-witness`, `conj:borromean-bloch-group-element`, `conj:dilogarithm-archimedean-limit`, `conj:pachner-pentagon-borromean`.

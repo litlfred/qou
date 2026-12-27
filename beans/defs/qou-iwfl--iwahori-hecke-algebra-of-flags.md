@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T05:30:00Z
 updated_at: 2026-12-27T05:30:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:hecke-algebra-at-two-counts-flags'
 ---
 
 `prop:hecke-algebra-at-two-counts-flags` quotes Iwahori's theorem (iwahori1964) for GL_3.

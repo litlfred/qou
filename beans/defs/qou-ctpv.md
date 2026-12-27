@@ -11,6 +11,9 @@ tags:
 created_at: 2026-12-27T08:20:00Z
 updated_at: 2026-12-27T08:20:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:gauge-hecke-braid-three-faithful'
+    - 'prop:figure-eight-ideal-triangulation'
 ---
 
 Issue #20493. Two theorems are proved in Lean, but pages still cite them as outside input:

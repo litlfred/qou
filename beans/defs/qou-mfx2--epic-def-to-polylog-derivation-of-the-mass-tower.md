@@ -8,6 +8,10 @@ priority: critical
 created_at: 2026-11-30T12:45:00Z
 updated_at: 2026-12-01T22:32:54Z
 parent: qou-mfx1
+targets:
+    - 'def:mass-identity'
+    - 'conj:topological-mass'
+    - 'prop:koide-fibre-generation-weight'
 ---
 
 Gap, recorded 2026-11-30 (owner: "Record the gap as open and keep production on S"): Li₂^q is NOT derived from def:mass-identity. The proof of prop:mass-endomorphism-tower inserts it through conj:topological-mass plus a chosen abelian flow integral. F1 proved −Li₂^q(−x) = h·ln∏_m(1 + xq^{−(2m+1)}) (Lean QDilogCoeffHasSum.lean): h × log of a q-exponential.

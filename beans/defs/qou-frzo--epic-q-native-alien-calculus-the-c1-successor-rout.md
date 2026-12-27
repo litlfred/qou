@@ -8,6 +8,8 @@ priority: normal
 created_at: 2026-09-07T06:24:35Z
 updated_at: 2026-12-20T11:18:51Z
 parent: b9cj
+targets:
+    - 'conj:qdifference-kernel-prolongation-symbol'
 ---
 
 Owner directive 2026-09-07: *"Take up idle as relevant. Do q-native alien calculus.

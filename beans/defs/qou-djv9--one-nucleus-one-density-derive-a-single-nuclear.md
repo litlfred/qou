@@ -10,6 +10,8 @@ tags:
 parent: qou-mfx1
 created_at: 2026-12-07T21:10:00Z
 updated_at: 2026-12-27T11:12:15Z
+targets:
+    - 'conj:one-nuclear-density'
 ---
 
 Gaps 3, 6 (structural). One B_pred row uses three densities (Coulomb c=q₀², shell c=1, ladder c_fcc: 0.045/0.085/0.148 fm⁻³); c_fcc² carries π from packing, so no trace identity yields it. m_π/m_e is an independent datum. /mnt/project-files/units-analysis-2026-12-07/report.md F1–F3. Related qou-mbfv, conj:one-nuclear-density.

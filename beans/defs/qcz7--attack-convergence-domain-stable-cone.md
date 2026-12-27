@@ -10,6 +10,8 @@ tags:
 created_at: 2026-07-24T16:46:17Z
 updated_at: 2026-11-29T10:26:01Z
 parent: qcz14
+targets:
+    - 'def:collatz-contact-boundary'
 ---
 
 Goal: every domain-stable positive Skein element reaches {q^-1,1+q^-1}.

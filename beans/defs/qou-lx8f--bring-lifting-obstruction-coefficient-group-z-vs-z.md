@@ -8,6 +8,9 @@ priority: high
 created_at: 2026-10-12T19:14:41Z
 updated_at: 2026-12-27T03:39:40Z
 parent: qou-vo9t
+targets:
+    - 'thm:qu-to-qou'
+    - 'thm:motivic-perpetual-obstruction'
 ---
 
 ## Question

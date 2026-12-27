@@ -9,6 +9,8 @@ tags:
 created_at: 2026-07-24T16:46:17Z
 updated_at: 2026-12-27T07:53:43Z
 parent: qcz14
+targets:
+    - 'conj:q-collatz'
 ---
 
 The two genuinely-open pieces of conj:q-collatz (within a QOU), post-cleanup.

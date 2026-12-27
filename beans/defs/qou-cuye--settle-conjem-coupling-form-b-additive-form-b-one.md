@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:36:22Z
 updated_at: 2026-12-25T15:30:00Z
 parent: qou-dtrs
+targets:
+    - 'conj:em-coupling-form-b-additive'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/em-coupling-form-b-additive.ts` (conj:em-coupling-form-b-additive, "Form B: one-loop truncation of the two-loop fine-structure fixed point"). Lean carrier: `QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass`.

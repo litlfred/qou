@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-13T12:23:32Z
 updated_at: 2026-12-26T12:25:00Z
 parent: qou-4iop
+targets:
+    - 'rem:q-chiral-root-of-vacuum-loop'
+    - 'prop:ew-trace-ladder-order'
 ---
 
 ## Gap

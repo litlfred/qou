@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:46:25Z
 updated_at: 2026-12-22T10:37:10Z
 parent: qou-dtrs
+targets:
+    - 'conj:uniform-sphere-fcc-charge'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.ts` (conj:uniform-sphere-fcc-charge, "Uniform-sphere charge on the FCC cell volume"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge`.

@@ -10,6 +10,10 @@ tags:
 created_at: 2026-08-26T05:27:07Z
 updated_at: 2026-12-15T12:44:51Z
 parent: qou-6qbv
+targets:
+    - 'prop:vol-through-tau'
+    - 'conj:kashaev-volume-conjecture'
+    - 'conj:knot-factor-frobenius-pairing'
 ---
 
 Surfaced by the owner's question "what is conjecture? can we prove?" -- which

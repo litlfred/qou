@@ -8,6 +8,9 @@ priority: normal
 created_at: 2026-09-14T20:06:19Z
 updated_at: 2026-11-29T10:23:18Z
 parent: qou-v2om
+targets:
+    - 'prop:gb-spectral-sequence'
+    - 'def:confinement-level'
 ---
 
 

@@ -11,6 +11,10 @@ tags:
 created_at: 2026-12-27T09:25:00Z
 updated_at: 2026-12-27T09:25:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:fibre-functor-cube-no-singlet'
+    - 'thm:channel-ranks'
+    - 'prop:transcription-fibre-rank-two'
 ---
 
 `prop:fibre-functor-cube-no-singlet` takes the fusion rules and their preservation from the literature, and it and `thm:channel-ranks` cite Bichon (2003) for functors of every rank. Issue #20496.

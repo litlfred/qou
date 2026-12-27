@@ -10,6 +10,9 @@ tags:
 created_at: 2026-12-27T04:35:00Z
 updated_at: 2026-12-27T04:35:00Z
 parent: qou-imr0
+targets:
+    - 'def:quantum-observable-universe'
+    - 'thm:universe-with-given-loop-value'
 ---
 
 q0 is solved from the measured ratio m_p/m_e (a fit, Cal_q), register row F35. That it is real is a separate premise. Tried: complex q0 with a modulus readout is a fit and its alpha test came out against it (`/mnt/project-files/proton-twelve-2026-12-27/complex-q0.md`); |q| = 1 misses the proton by 33 %.

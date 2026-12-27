@@ -13,6 +13,8 @@ updated_at: 2026-12-11T16:30:00Z
 parent: qou-nt13
 blocked_by:
     - qou-nq46
+targets:
+    - 'prop:calibration-lengths'
 ---
 
 Open question DR-1111 in the decision log (decisions/records/DR-1111.json): can named choice N47 be derived, merged or retired, or must it stay a choice?

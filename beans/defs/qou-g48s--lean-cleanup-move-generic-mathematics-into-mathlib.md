@@ -11,6 +11,8 @@ tags:
 created_at: 2026-11-29T14:25:21Z
 updated_at: 2026-12-02T00:48:02Z
 parent: qou-ifwe
+targets:
+    - 'rem:mathlib-upstreaming-laurent-pl-links'
 ---
 
 Owner, 2026-11-29 (verbatim): "lets try to clean up all the lean.  (uner matlib-contrib i guess)". Reading taken: move Lean that is generic mathematics (no QOU physics content) out of QOU/ and the sibling libraries into the MathlibExt library, which is the mathlib-contrib layer, with a narrative QA block per new file.

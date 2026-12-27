@@ -10,6 +10,8 @@ tags:
 created_at: 2026-08-01T20:31:20Z
 updated_at: 2026-12-14T23:53:05Z
 parent: qou-10v9
+targets:
+    - 'conj:canonical-knot-id-sdp'
 ---
 
 ## WORKED 2026-08-25 — O2 applied; it excludes the contest's winner

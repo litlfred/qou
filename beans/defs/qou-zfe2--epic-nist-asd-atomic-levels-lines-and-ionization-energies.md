@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-11T19:20:00Z
 updated_at: 2026-12-11T19:20:00Z
 parent: qou-zfm0
+targets:
+    - 'rem:shell-filling-rule-aufbau-hund'
 ---
 
 Dataset: NIST ASD (SRD 78), CSV export, per-line uncertainties. Observables: level ratios E/E_h, ionization energies IE/E_h,

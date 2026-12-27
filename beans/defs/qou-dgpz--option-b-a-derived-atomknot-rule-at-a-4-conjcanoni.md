@@ -10,6 +10,8 @@ tags:
 created_at: 2026-09-07T18:17:09Z
 updated_at: 2026-12-22T11:25:39Z
 parent: qou-10v9
+targets:
+    - 'conj:canonical-knot-id-sdp'
 ---
 
 From the qou-17mq front: the corpus carries exactly ONE distinct A with hyperbolic geometry (8_11 and L6a4 both at A=3), so the separation exponent p in the EM-linking kernel is unfittable; the only live route is a DERIVED atom->knot rule at A>=4. Prior: qou-vd7j (canonical knot-assignment SDP admits 0/3558 at Frobenius level), PR #1421 ('no derived atom->knot rule'), the 2026-09-05 census-route retirement (selection against the target is a fit). Owner ruling A (2026-08-29): the deuteron knot is the canonical braid closure. A DISTINCT ANGLE must be stated before starting (AGENTS.md measured-overlap rule): candidate — take the per-(Z,N) canonical Hecke word (atom_canonical_crossings) and ask what its CLOSURE is as a link (braid closure -> link type via SnapPy identify()), i.e. derive the knot from the word already in production instead of selecting from a census. Multi-session; not started until the owner says 'start B'.

@@ -13,6 +13,13 @@ tags:
 created_at: 2026-11-19T08:35:24Z
 updated_at: 2026-12-22T13:34:20Z
 parent: qou-d4kh
+targets:
+    - 'rem:q-generic-ground-ring'
+    - 'def:photon'
+    - 'def:su2-generators'
+    - 'def:mass-identity'
+    - 'def:standard-part-functor'
+    - 'prop:crossing-energy-decomposition'
 ---
 
 ## Scope: Chapters 3–21, Introduction, Glossary, Notation & Appendices (`4,319` L1–L3 hits outside Ch 1–2)

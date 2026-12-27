@@ -10,6 +10,8 @@ tags:
 created_at: 2026-12-07T23:41:54Z
 updated_at: 2026-12-07T23:41:54Z
 parent: qou-dtrs
+targets:
+    - 'conj:nine-strand-electron-anchor'
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/nine-strand-electron-anchor.ts` (conj:nine-strand-electron-anchor, "C9-\u039be: the electron anchors the release temperature"). Lean carrier: `QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor`.

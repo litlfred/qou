@@ -12,6 +12,8 @@ tags:
 created_at: 2026-12-11T19:00:00Z
 updated_at: 2026-12-15T12:45:00Z
 parent: b9cj
+targets:
+    - 'conj:mi-sw-abelianisation'
 ---
 
 Result-completeness drain vol3, 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:mi-sw-abelianisation is now conj:mi-sw-abelianisation. The proof sketch reduces the claim to Step 2: for Cartan-valued data, Yekutieli's nonabelian multiplicative surface integral becomes the exponential of an ordinary integral, and its Killing-form norm on the n-jet component equals the absolute value of the prolonged SW period over a pole-enclosing cycle. Neither the commuting-case reduction nor the norm identity is proved, and the Lean declaration mi_sw_abelianisation projects a class field equal to the conclusion.

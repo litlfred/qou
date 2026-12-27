@@ -11,6 +11,8 @@ tags:
 created_at: 2026-12-27T09:35:00Z
 updated_at: 2026-12-27T09:35:00Z
 parent: qou-5vkl
+targets:
+    - 'prop:sym2-gate-three-dim-object'
 ---
 
 `prop:sym2-gate-three-dim-object` takes the Clebsch-Gordan rule and the Frobenius-Schur types of the simple modules as cited input (Fulton-Harris) and its Lean counts multiplicities only. Prove the statement for the modules themselves, over a commutative ring: the invariant forms of a module, the involution that exchanges the arguments, the count of symmetric ones, and that a module without a symmetric invariant form has even rank.
