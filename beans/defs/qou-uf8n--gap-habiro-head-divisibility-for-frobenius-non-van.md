@@ -8,7 +8,7 @@ priority: normal
 tags:
     - 13a-sweep
 created_at: 2026-12-27T18:05:00Z
-updated_at: 2026-12-27T19:15:00Z
+updated_at: 2026-12-27T20:10:00Z
 ---
 
 From qou-lwyo: non-vanishing of frobenius_at p at every prime reduces to whether a0 + a1(1-zeta) is divisible by (1-zeta)(1-zeta^2) in Z[zeta_2p], for the first two Habiro coefficients of the atomic Markov trace. Not closed and no instance given there. Done when: the divisibility is decided from the coefficient data and, if it fails for every p, the non-vanishing is stated and proved in Lean.
@@ -26,3 +26,7 @@ I opened this bean without a full corpus grep. `computations/probes/habiro_frobe
 All exact, no float. So nothing is left to compute. What is left is the Lean half of the done-when: the six-factor cyclotomic non-divisibility is a Python certificate only. Lean has the criterion (`habiroEval_ne_zero_of_head_not_dvd`) and `MotivicGaloisCharacter.frobenius_realize_ne_zero` as a class field, but no theorem proving `Frob_p != 0` for the atomic trace. Retitled to that.
 
 - 2026-12-27T19:15Z claimed by thread "Drain stability epic, fourth sibling".
+
+## 2026-12-27T20:10Z — Lean leg written and checked; waiting on the owner's PR call
+
+`QCalculus/AtomicTraceFactorCyclotomic.lean` (not yet on any branch; copy at /mnt/project-files/uf8n/). For every prime p it proves that the cyclotomic polynomial Phi_{2p} does not divide the numerators of tau_p, tau_n, averaged, averaged_weighted or positive, in u with q = u^2. The negative numerator is a constant, so it needs no proof. The proof has two steps. Degree: Phi_{2p} | F with F != 0 forces phi(2p) <= deg F, so p <= deg F + 1. Then, for each of the 42 remaining (factor, prime) cases, a prime l = 1 mod 2p and a primitive 2p-th root r in ZMod l with F(r) != 0, all checked by `decide`. lean-direct exit 0 in about 10 s; `#print axioms` shows only propext, Classical.choice and Quot.sound; no sorry, no native_decide. Not covered: the step P = NUM / G with NUM a product of these factors is still only in the probe. Per AGENTS.md (ask before a math PR), the PR is offered on a card.
