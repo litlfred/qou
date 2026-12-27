@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/vertex-sum-is-weighted-character-sum-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c50699f3a47e",
+          "ts": "880de1ace064",
+          "lean": "41883a4381ec",
+          "lean_statement": "5505fa09a7b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8c195b733ed3e4ba6b7a8af1a625d1dff6d4552d",
+        "evidence": "Compared item by item. Item 1 = ocneanu_frobenius_markov_H3_universal; its three functions of the six coefficients are the characters by characters_word, and rho_sigma gives the printed 2x2 matrices. Item 2 = wtrace_eq_characters for every d, k and CommRing; wtrace_eq_trace, tr2_eq_trace say the sums are traces; jEnd_single is the printed braiding; schur3/21/111 are the printed sums. Item 3 = wtrace_two, wtrace_three and the partition_unification theorems. Proof text: diagonal entries = diag_s0..diag_s010, shapes S_0..S_3 = s_0..s_3, schur21_eq, wtrace_word."
+      }
+    ]
+  }
+}
