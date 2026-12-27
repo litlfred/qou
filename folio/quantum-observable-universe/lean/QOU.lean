@@ -8084,6 +8084,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.ExistsOf
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueFormula.SumValue
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.ValueIntegral
 import QOU.Transcendental.HyperbolicVolume.Neumann.Compare.VertexLabels
+import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinTwoApply
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtMulEntry
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffMulLeft
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffSmulOrigin
@@ -8209,6 +8210,7 @@ import QOU.Transcendental.HyperbolicVolume.Neumann.Link.PoleStokes.ExistsGoodBal
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffHalfCircle
 import QOU.BraidsAndKnots.NeumannFrames.ExistsHomToSL2C
 import QOU.BraidsAndKnots.NeumannFrames.HermVec
+import QOU.BraidsAndKnots.NeumannFrames.IdealOf
 import QOU.BraidsAndKnots.NeumannFrames.SameFrameMulRight
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.ContDiffRotation
 import QOU.Transcendental.HyperbolicVolume.Neumann.Link.RegularAvoid.DensityEqZeroOfConst

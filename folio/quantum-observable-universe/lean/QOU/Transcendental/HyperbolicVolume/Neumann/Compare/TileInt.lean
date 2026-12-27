@@ -36,8 +36,8 @@ theorem wint_placedTet (κ : (Fin 3 → ℝ) → ℂ) (g : SL2C) (t : ℝ) {z : 
   have h3 : 0 < tetAngle₃ z := (arg_mem_Ioo_of_im_pos _ (tet_im_pos z hz).2).1
   have hs := tetAngles_sum_eq_pi z hz
   have hv : (fun a => idealOf (stdVertexOf (toSL2C g) t (tetAngle₁ z) (tetAngle₃ z) a)) = smulB g ∘ normalVertex t z := by
-    have e : ∀ u : Fin 2 → ℂ, (toSL2C g : Matrix (Fin 2) (Fin 2) ℂ).mulVec u = act (toSL2C g) u := fun u => by
-      funext i; simp [act, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    have e : ∀ u : Fin 2 → ℂ, (toSL2C g).1.mulVec u = act (toSL2C g) u := fun u =>
+      funext fun i => Fin.sum_univ_two fun k => toSL2C g i k * u k
     have hk : ∀ w : ℂ, idealOf ![w, 1] = some w := fun w => by
       unfold idealOf; rw [if_neg (show (![w, 1] : Fin 2 → ℂ) 1 ≠ 0 from one_ne_zero)]; exact congrArg some (div_one _)
     have h0 : ∀ w : ℂ, (![w, 1] : Fin 2 → ℂ) ≠ 0 := fun w e => one_ne_zero (congrFun e 1)

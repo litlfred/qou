@@ -1,3 +1,4 @@
+import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinTwoApply
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.IsCompactCorner
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -57,12 +58,7 @@ theorem exists_hasFDerivAt_proj (w : Fin 3 → ℝ) {r : Fin 2 → ℝ} (h : pro
     · simp [L, N, hX']; field_simp; try ring
     · simp [L, N, hX']; field_simp; simp only [projDen]; ring
   refine ⟨L, hL, e0, e1, ?_⟩
-  have h2 : L.det = L (Pi.single 0 1) 0 * L (Pi.single 1 1) 1 - L (Pi.single 1 1) 0 * L (Pi.single 0 1) 1 := by
-    rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix (Pi.basisFun ℝ (Fin 2)), Matrix.det_fin_two]
-    have e : ∀ k : Fin 2, (fun j' : Fin 2 => if j' = k then (1 : ℝ) else 0) = Pi.single k 1 := fun k => by
-      funext j; rw [Pi.single_apply]
-    simp [e]
-  rw [h2, e0, e1]
+  rw [det_fin_two_apply, e0, e1]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp
   simp only [projDen]; ring

@@ -1,3 +1,5 @@
+import QOU.Core.VectorAction
+import QOU.Core.SlTwoEntries
 import QOU.BraidsAndKnots.NeumannFrames.UnitaryOrigin
 import QOU.Transcendental.HyperbolicVolume.Angled.VertexBracket
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tiles.EdgePoint.AxisPointScale
@@ -26,10 +28,8 @@ theorem axisPoint_swap {A B : Fin 2 → ℂ} (h : bracket A B = 1) (h' : bracket
     · show (0 : ℂ) = star 0
       simp
   have e : colMatrix B (-A) h' = colMatrix A B h * u := by
-    refine Subtype.ext ?_
-    rw [Matrix.SpecialLinearGroup.coe_mul]
-    ext i j
-    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    refine QOU.Core.SlTwoEntries.sl_ext fun i j => ?_
+    rw [QOU.Core.VectorAction.entry_mul]
     fin_cases i <;> fin_cases j <;> simp [colMatrix, u, slMk]
   rw [axisPoint, e, mul_smul, hu.smul_origin, axisPoint]
 

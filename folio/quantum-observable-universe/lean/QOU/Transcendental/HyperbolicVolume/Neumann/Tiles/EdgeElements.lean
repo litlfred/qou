@@ -33,7 +33,7 @@ theorem exists_edge_elements (h : G.WellFormed) {Γ : Subgroup SL2C} (hfree : �
     (hz : ∀ i, ∀ σ : Perm (Fin 4), Perm.sign σ = 1 → ℓ (edgeKey (edgeFlag (i, σ))) + Real.log ‖bracket (X i (σ 1)) (X i (σ 2))‖ +
       Real.log ‖bracket (X i (σ 0)) (X i (σ 3))‖ = Real.log ‖bracket (X i (σ 1)) (X i (σ 3))‖ + Real.log ‖bracket (X i (σ 0)) (X i (σ 2))‖) :
     ∃ g : TetFlag n → Γ, (∀ x, g (step h 0 x) = g x) ∧ (∀ x, g (step h 2 x) = g x) ∧ ∀ x, g (step h 3 x) = γ x.1 (x.2 3) * g x := by
-  obtain ⟨u, u3, u2, u0⟩ := exists_edge_potential h hs
+  obtain ⟨u, u3, u2, u0⟩ := exists_edge_potential h ⟨fun a b e => by dsimp only at e; linarith, fun a => ⟨a / 2, add_halves a⟩⟩ hs
   let L : TetFlag n → Fin 4 → Fin 4 → ℝ := fun x a b => Real.log ‖bracket (X x.1 (x.2 a)) (X x.1 (x.2 b))‖
   have hL : ∀ x a b, L x a b = L x b a := fun x a b => by
     simp only [L]

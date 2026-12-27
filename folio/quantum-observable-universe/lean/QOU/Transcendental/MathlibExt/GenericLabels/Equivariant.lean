@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.GenericLabels.AvoidQuadratic
 import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+import QOU.Core.VectorAction
 import Mathlib.Data.Fintype.Parity
 
 /-!
@@ -15,13 +15,15 @@ namespace MathlibExt.GenericLabels
 
 open Set
 
+open QOU.Core.MobiusDivisionRing (SL2)
+
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 
 /-- **Generic compatible labels.** A countable group acts on a countable set `X`, and by matrices of determinant `1`, so that an element fixes a
 point only if its matrix is `1`, and moves every point unless its matrix is `±1`. Then the points have labels in `K²`, compatible with the group,
 in given nonempty open sets, such that two different points have linearly independent labels, also independent of the vectors of a given countable set. -/
 theorem exists_equivariant_labels {Γ X : Type*} [Group Γ] [Countable Γ] [MulAction Γ X] [Countable X]
-    (ρ : Γ →* Matrix.SpecialLinearGroup (Fin 2) K) (h1 : ∀ (g : Γ) (p : X), g • p = p → ρ g = 1)
+    (ρ : Γ →* SL2 K) (h1 : ∀ (g : Γ) (p : X), g • p = p → ρ g = 1)
     (h2 : ∀ (g : Γ) (p : X), g • p ≠ p → ρ g ≠ 1 ∧ ρ g ≠ -1) (O : X → Set (Fin 2 → K)) (hO : ∀ p, IsOpen (O p)) (hne : ∀ p, (O p).Nonempty)
     (hOg : ∀ (g : Γ) (p : X) (v w : Fin 2 → K), v ∈ O p → (∀ j, w 0 * ρ g 0 j + w 1 * ρ g 1 j = v j) → w ∈ O (g • p))
     {V : Set (Fin 2 → K)} (hV : V.Countable) (hV0 : (0 : Fin 2 → K) ∉ V)
@@ -29,10 +31,9 @@ theorem exists_equivariant_labels {Γ X : Type*} [Group Γ] [Countable Γ] [MulA
     ∃ x : X → Fin 2 → K, (∀ g p j, x (g • p) 0 * ρ g 0 j + x (g • p) 1 * ρ g 1 j = x p j) ∧ (∀ p, x p ∈ O p) ∧
       (∀ p q, p ≠ q → x p 0 * x q 1 - x p 1 * x q 0 ≠ 0) ∧ ∀ p, ∀ v ∈ V, v 0 * x p 1 - v 1 * x p 0 ≠ 0 := by
   have hdet : ∀ g, ρ g 0 0 * ρ g 1 1 - ρ g 0 1 * ρ g 1 0 = 1 := fun g => by
-    have := (ρ g).det_coe
-    rwa [Matrix.det_fin_two] at this
-  have hmul : ∀ (a b : Matrix.SpecialLinearGroup (Fin 2) K) i j, (a * b) i j = a i 0 * b 0 j + a i 1 * b 1 j := fun a b i j => by
-    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    exact QOU.Core.VectorAction.det_eq (ρ g)
+  have hmul : ∀ (a b : SL2 K) i j, (a * b) i j = a i 0 * b 0 j + a i 1 * b 1 j := fun a b i j =>
+    QOU.Core.VectorAction.entry_mul a b i j
   -- the action on labels
   let R : Γ → (Fin 2 → K) → Fin 2 → K := fun g v => ![v 0 * ρ g 1 1 - v 1 * ρ g 1 0, v 1 * ρ g 0 0 - v 0 * ρ g 0 1]
   have hR : ∀ g v j, R g v 0 * ρ g 0 j + R g v 1 * ρ g 1 j = v j := fun g v j => by
@@ -102,10 +103,10 @@ theorem exists_equivariant_labels {Γ X : Type*} [Group Γ] [Countable Γ] [MulA
         have b' := sub_eq_zero.1 b
         rw [neg_eq_zero.1 a, c, ← b', mul_zero, sub_zero] at d
         rcases mul_self_eq_one_iff.1 d with d | d
-        · refine (h2 _ _ g.2).1 (Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_)
+        · refine (h2 _ _ g.2).1 (Subtype.ext (funext fun i => funext fun j => ?_))
           fin_cases i <;> fin_cases j
           exacts [by simpa using d, by simpa using a, by simpa using c, by simpa using b' ▸ d]
-        · refine (h2 _ _ g.2).2 (Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_)
+        · refine (h2 _ _ g.2).2 (Subtype.ext (funext fun i => funext fun j => ?_))
           fin_cases i <;> fin_cases j
           exacts [by simpa using d, by simpa using a, by simpa using c, by simpa using b' ▸ d]
       · refine hsq _ fun h => t.2 (funext fun j => ?_)

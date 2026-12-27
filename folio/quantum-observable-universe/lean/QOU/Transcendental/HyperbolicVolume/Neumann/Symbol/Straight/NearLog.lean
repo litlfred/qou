@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.PointLog
 
 /-!
@@ -26,7 +27,7 @@ theorem exists_common_nbhd {u : (Fin 3 → ℝ) → SL2C} {W : Set (Fin 3 → �
   let m : Fin 2 → (Fin 3 → ℝ) × (Fin 3 → ℝ) → ℂ := fun k z => ![β z.1 1 1 * β z.2 0 1 - β z.1 0 1 * β z.2 1 1, β z.1 0 0 * β z.2 1 1 - β z.1 1 0 * β z.2 0 1] k
   have h1 : ∀ i j, ContinuousAt (fun z : (Fin 3 → ℝ) × (Fin 3 → ℝ) => β z.1 i j) (y, y) := fun i j => ContinuousAt.comp (f := Prod.fst) (g := fun q => (β q) i j) (x := (y, y)) (hc i j) continuousAt_fst
   have h2 : ∀ i j, ContinuousAt (fun z : (Fin 3 → ℝ) × (Fin 3 → ℝ) => β z.2 i j) (y, y) := fun i j => ContinuousAt.comp (f := Prod.snd) (g := fun q => (β q) i j) (x := (y, y)) (hc i j) continuousAt_snd
-  have hdet : β y 0 0 * β y 1 1 - β y 0 1 * β y 1 0 = 1 := by rw [← Matrix.det_fin_two]; exact (β y).2
+  have hdet : β y 0 0 * β y 1 1 - β y 0 1 * β y 1 0 = 1 := QOU.Core.VectorAction.det_eq (β y)
   have e0 : ∀ᶠ z in 𝓝 (y, y), ‖m 0 z‖ < 1 / 4 := by
     have : ContinuousAt (m 0) (y, y) := ((h1 1 1).mul (h2 0 1)).sub ((h1 0 1).mul (h2 1 1))
     refine this.norm.eventually (gt_mem_nhds ?_)
@@ -45,19 +46,19 @@ theorem exists_common_nbhd {u : (Fin 3 → ℝ) → SL2C} {W : Set (Fin 3 → �
     unfold formSq columnForm
     rcases h.same p hp with h | h
     · rw [h]
-    · rw [h]; simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]; ring
+    · rw [h]; simp only [QOU.Core.VectorAction.entry_neg]; ring
   have hgood : ‖x 0 * β p₀ 0 0 + x 1 * β p₀ 1 0‖ < ‖columnForm x β p₀‖ := by
     unfold GoodForm at hx
     rcases h.same p₀ hp₀.1 with h | h
     · rwa [h] at hx
     · rw [h] at hx
-      simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, mul_neg, ← neg_add, norm_neg] at hx
+      simp only [QOU.Core.VectorAction.entry_neg, mul_neg, ← neg_add, norm_neg] at hx
       exact hx
   have hne : columnForm x β p₀ ≠ 0 := norm_pos_iff.1 ((norm_nonneg _).trans_lt hgood)
   have hne' : columnForm x u p₀ ≠ 0 := fun h0 => hne (pow_eq_zero_iff two_ne_zero |>.1 (by rw [← hsq p₀ hp₀.1, formSq, h0]; ring))
   refine ⟨hne', fun p hp => ⟨hUW hp.1, ?_⟩⟩
   obtain ⟨a0, a1⟩ := hsub (Set.mk_mem_prod hp₀.2.1 hp.2.2)
-  have hd : β p₀ 0 0 * β p₀ 1 1 - β p₀ 0 1 * β p₀ 1 0 = 1 := by rw [← Matrix.det_fin_two]; exact (β p₀).2
+  have hd : β p₀ 0 0 * β p₀ 1 1 - β p₀ 0 1 * β p₀ 1 0 = 1 := QOU.Core.VectorAction.det_eq (β p₀)
   set t := (x 0 * β p₀ 0 0 + x 1 * β p₀ 1 0) / columnForm x β p₀
   have ht : ‖t‖ ≤ 1 := by rw [norm_div]; exact div_le_one_of_le₀ hgood.le (norm_nonneg _)
   have hq : columnForm x β p / columnForm x β p₀ = m 1 (p₀, p) + t * m 0 (p₀, p) := by

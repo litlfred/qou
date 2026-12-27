@@ -1,5 +1,6 @@
 import QOU.Core.VectorAction
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The point of the projective line of a vector
@@ -11,18 +12,16 @@ namespace QOU.HyperbolicVolume.Neumann
 
 open QOU.Core.VectorAction
 
-variable {K : Type*} [Field K] [DecidableEq K]
-
 /-- The point `u₀ / u₁` of the projective line. -/
-def idealOf (u : Fin 2 → K) : Option K := if u 1 = 0 then none else some (u 0 / u 1)
+noncomputable def idealOf (u : Fin 2 → ℂ) : Option ℂ := if u 1 = 0 then none else some (u 0 / u 1)
 
-theorem idealOf_smul {c : K} (hc : c ≠ 0) (u : Fin 2 → K) : idealOf (c • u) = idealOf u := by
+theorem idealOf_smul {c : ℂ} (hc : c ≠ 0) (u : Fin 2 → ℂ) : idealOf (c • u) = idealOf u := by
   unfold idealOf
   simp only [Pi.smul_apply, smul_eq_mul, mul_eq_zero, hc, false_or, mul_div_mul_left _ _ hc]
 
 /-- Vectors with the same ideal point are proportional. -/
-theorem idealOf_eq {u v : Fin 2 → K} (hu : u ≠ 0) (hv : v ≠ 0) (h : idealOf u = idealOf v) : ∃ c : K, c ≠ 0 ∧ u = c • v := by
-  have hz : ∀ {w : Fin 2 → K}, w ≠ 0 → w 1 = 0 → w 0 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h0, h1])
+theorem idealOf_eq {u v : Fin 2 → ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h : idealOf u = idealOf v) : ∃ c : ℂ, c ≠ 0 ∧ u = c • v := by
+  have hz : ∀ {w : Fin 2 → ℂ}, w ≠ 0 → w 1 = 0 → w 0 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h0, h1])
   unfold idealOf at h
   split_ifs at h with h1 h2 h2
   · have a := hz hu h1
@@ -33,13 +32,12 @@ theorem idealOf_eq {u v : Fin 2 → K} (hu : u ≠ 0) (hv : v ≠ 0) (h : idealO
     rw [div_eq_div_iff h1 h2] at e
     fin_cases i
     · show u 0 = u 1 / v 1 * v 0
-      field_simp
-      linear_combination e
+      rw [div_mul_eq_mul_div, eq_div_iff h2, e, mul_comm]
     · exact (div_mul_cancel₀ _ h2).symm
 
 /-- Proportional vectors have the same ideal point. -/
-theorem idealOf_eq_of_br {u v : Fin 2 → K} (hu : u ≠ 0) (hv : v ≠ 0) (h : br u v = 0) : idealOf u = idealOf v := by
-  have hz : ∀ {w : Fin 2 → K}, w ≠ 0 → w 1 = 0 → w 0 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h0, h1])
+theorem idealOf_eq_of_br {u v : Fin 2 → ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h : br u v = 0) : idealOf u = idealOf v := by
+  have hz : ∀ {w : Fin 2 → ℂ}, w ≠ 0 → w 1 = 0 → w 0 ≠ 0 := fun {w} hw h1 h0 => hw (funext fun i => by fin_cases i; exacts [h0, h1])
   unfold br at h
   unfold idealOf
   by_cases h1 : u 1 = 0

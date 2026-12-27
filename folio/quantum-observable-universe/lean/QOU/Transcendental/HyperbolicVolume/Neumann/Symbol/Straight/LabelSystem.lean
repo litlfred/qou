@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.Point
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.FluxSimplex
 import QOU.Transcendental.HyperbolicVolume.Neumann.LiftBasic
@@ -68,7 +69,7 @@ theorem LabelSystem.triTerm_congr (L : LabelSystem u A) {β β' : (Fin 3 → ℝ
     · have : ∀ i j, fderiv ℝ (fun q => β' (P q) i j) r = -fderiv ℝ (fun q => β (P q) i j) r := fun i j => by
         rw [← fderiv_fun_neg]
         exact EventuallyEq.fderiv_eq (h.mono fun q hq => by show (β' (P q)) i j = _; rw [hq]; rfl)
-      simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]
+      simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, QOU.Core.VectorAction.entry_neg]
       ring
   have h1 : faceInt (fun r => β' (P r)) (fun r => L.l (a 0) (P r)) = faceInt (fun r => β (P r)) fun r => L.l (a 0) (P r) := by
     have hae : corner ℝ 2 =ᵐ[volume] (corner ℝ 2 \ {0} : Set (Fin 2 → ℝ)) := (diff_null_ae_eq_self (measure_singleton _)).symm

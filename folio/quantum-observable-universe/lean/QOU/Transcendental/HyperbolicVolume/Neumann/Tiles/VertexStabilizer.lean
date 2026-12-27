@@ -27,7 +27,6 @@ theorem exists_vertex_stabilizer (h : G.WellFormed) {Γ : Subgroup (SL2 ℂ)} {X
     (hz : ∀ i, ∀ σ : Perm (Fin 4), Perm.sign σ = 1 → ∃ Z : ℂ, 0 < Z.im ∧ Z * (br (X i (σ 1)) (X i (σ 2)) * br (X i (σ 0)) (X i (σ 3))) =
       br (X i (σ 1)) (X i (σ 3)) * br (X i (σ 0)) (X i (σ 2))) (i₀ : Fin n) (a₀ : Fin 4) :
     ∃ δ : Γ, δ ≠ 1 ∧ ∃ c : ℂ, act (δ : SL2 ℂ) (X i₀ a₀) = c • X i₀ a₀ := by
-  classical
   by_contra hcon
   push_neg at hcon
   set C := X i₀ a₀ with hC
@@ -82,6 +81,11 @@ theorem exists_vertex_stabilizer (h : G.WellFormed) {Γ : Subgroup (SL2 ℂ)} {X
     simp only [w]
     field_simp
     linear_combination -e4
+  obtain ⟨_dP⟩ : Nonempty (∀ i a, Decidable (P i a)) := by
+    haveI : ∀ i a, Nonempty (Decidable (P i a)) := fun i a => by
+      by_cases hp : P i a
+      exacts [⟨isTrue hp⟩, ⟨isFalse hp⟩]
+    infer_instance
   let q : TetFlag n → ℝ := fun x => if P x.1 (x.2 0) then (starRingEnd ℂ (w x.1 (x.2 0) (x.2 1)) * w x.1 (x.2 0) (x.2 2)).im else 0
   have hP3 : ∀ x : TetFlag n, P x.1 (x.2 0) → P (step h 3 x).1 ((step h 3 x).2 0) := fun x hp => by
     obtain ⟨e1, e2⟩ := step_three_apply h x

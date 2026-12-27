@@ -61,11 +61,11 @@ theorem minimalPeriod_turn (h : G.WellFormed) (x : TetFlag n) : minimalPeriod (t
     exact e
 
 /-- **The potential around the edges.** -/
-theorem exists_edge_potential (h : G.WellFormed) {M : Type*} [AddCommGroup M] [Module ℚ M] {c : Fin n × Fin 3 → M}
+theorem exists_edge_potential (h : G.WellFormed) {M : Type*} [AddCommGroup M] (half : Bijective fun m : M => m + m) {c : Fin n × Fin 3 → M}
     (hc : ∀ φ : Flag n, φ.2.1 ≠ φ.2.2 → edgeSum G c φ = 0) :
     ∃ u : TetFlag n → M, (∀ x, u (step h 3 x) = u x) ∧ (∀ x, u (step h 2 x) = u x + sgn x • c (edgeKey (edgeFlag x))) ∧ ∀ x, u (step h 0 x) = -u x := by
   have hs : ∀ a b : Fin 4, edgeLabel a b = edgeLabel b a := by decide
-  refine MathlibExt.DihedralPotential.exists_potential (step_step h 0) (step_step h 2) (step_step h 3) (fun x => ?_) (fun x => ?_) (fun x => ?_)
+  refine MathlibExt.DihedralPotential.exists_potential half (step_step h 0) (step_step h 2) (step_step h 3) (fun x => ?_) (fun x => ?_) (fun x => ?_)
     (fun x => ?_) (fun x => ?_) fun x => ?_
   · refine Prod.ext rfl ?_
     show x.2 * swap 2 3 * swap 0 1 = x.2 * swap 0 1 * swap 2 3

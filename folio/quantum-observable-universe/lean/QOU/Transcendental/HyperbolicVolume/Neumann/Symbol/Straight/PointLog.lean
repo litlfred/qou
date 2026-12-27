@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LabelSystem
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
@@ -37,7 +38,7 @@ theorem pointLog_props {u : (Fin 3 → ℝ) → SL2C} {W : Set (Fin 3 → ℝ)} 
     unfold formSq columnForm
     rcases h with h | h
     · rw [h]
-    · rw [h]; simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]; ring
+    · rw [h]; simp only [QOU.Core.VectorAction.entry_neg]; ring
   have hs0 : formSq u x p₀ ≠ 0 := pow_ne_zero 2 hx
   have hd : ∀ p ∈ W, ContDiffAt ℝ 2 (fun q => formSq u x q / formSq u x p₀) p := fun p hp => by
     obtain ⟨U, β, hpU, -, h⟩ := hW p hp

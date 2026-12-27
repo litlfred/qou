@@ -1,4 +1,4 @@
-import MathlibExt.IdealOf
+import QOU.BraidsAndKnots.NeumannFrames.IdealOf
 import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Ideal.IdealCoord
 import QOU.Transcendental.HyperbolicVolume.Moebius.SmulBSome

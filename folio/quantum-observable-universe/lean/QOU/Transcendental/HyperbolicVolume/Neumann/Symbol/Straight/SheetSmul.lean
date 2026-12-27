@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Straight.LabelSystem
 import QOU.BraidsAndKnots.NeumannFrames.ContDiffAtSmul
 
@@ -29,7 +30,7 @@ theorem IsSheet.smul {u : (Fin 3 → ℝ) → SL2C} {G : SL2C} {U' : Set (Fin 3 
       smooth := fun i j => by
         have e : (fun q => β₃ q i j) = fun q => G⁻¹ i 0 * β' (G • q) 0 j + G⁻¹ i 1 * β' (G • q) 1 j := funext fun q => by
           show (G⁻¹ * β' (G • q)) i j = _
-          rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+          rw [QOU.Core.VectorAction.entry_mul]
         rw [e]
         have : ∀ i, ContDiffOn ℝ 2 (fun q => β' (G • q) i j) (upperHalfSpace ∩ (fun p => G • p) ⁻¹' U') := fun i =>
           (h'.smooth i j).comp (fun p hp => (hcs p hp.1).contDiffWithinAt) fun p hp => hp.2

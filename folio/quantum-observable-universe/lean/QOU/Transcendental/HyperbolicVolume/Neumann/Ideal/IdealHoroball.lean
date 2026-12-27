@@ -30,17 +30,17 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
       linearFrame a b t ht 1 0 = 0 ∧ linearFrame a b t ht 1 1 = 1 / Real.sqrt t := fun a b t ht => slMk_entries _ _ _ _ _
   have hrot : rotation ρ 0 0 = (ρ : ℂ) ∧ rotation ρ 0 1 = 0 ∧ rotation ρ 1 0 = 0 ∧ rotation ρ 1 1 = star (ρ : ℂ) := slMk_entries _ _ _ _ _
   -- the linear frame on the whole space
-  let F : (Fin 3 → ℝ) → SL2C := fun q => if ht : 0 < q 2 then linearFrame (q 0) (q 1) (q 2) ht else 1
-  have hF : ∀ q (hq : 0 < q 2), F q = linearFrame (q 0) (q 1) (q 2) hq := fun q hq => dif_pos hq
+  let F : (Fin 3 → ℝ) → SL2C := fun ξ => if ht : 0 < ξ 2 then linearFrame (ξ 0) (ξ 1) (ξ 2) ht else 1
+  have hF : ∀ ξ (hq : 0 < ξ 2), F ξ = linearFrame (ξ 0) (ξ 1) (ξ 2) hq := fun ξ hq => dif_pos hq
   let w : (Fin 3 → ℝ) → SL2C := fun p => H⁻¹ * F (H • p) * rotation ρ
-  have hFs : ∀ q ∈ upperHalfSpace, ∀ i j, ContDiffAt ℝ 2 (fun q => F q i j) q := fun q hq i j => by
-    have hq' : 0 < q 2 := hq
-    have h2 : ContDiffAt ℝ 2 (fun q : Fin 3 → ℝ => ((Real.sqrt (q 2) : ℝ) : ℂ)) q :=
-      Complex.ofRealCLM.contDiff.contDiffAt.comp q ((contDiff_apply ℝ ℝ (2 : Fin 3)).contDiffAt.sqrt hq'.ne')
-    have h3 : ((Real.sqrt (q 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
-    have h0 : ∀ k : Fin 3, ContDiffAt ℝ 2 (fun q : Fin 3 → ℝ => ((q k : ℝ) : ℂ)) q := fun k =>
-      Complex.ofRealCLM.contDiff.contDiffAt.comp q (contDiff_apply ℝ ℝ k).contDiffAt
-    have hev : ∀ᶠ r in 𝓝 q, 0 < r 2 := isOpen_upperHalfSpace.mem_nhds hq
+  have hFs : ∀ ξ ∈ upperHalfSpace, ∀ i j, ContDiffAt ℝ 2 (fun ξ => F ξ i j) ξ := fun ξ hq i j => by
+    have hq' : 0 < ξ 2 := hq
+    have h2 : ContDiffAt ℝ 2 (fun ξ : Fin 3 → ℝ => ((Real.sqrt (ξ 2) : ℝ) : ℂ)) ξ :=
+      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ ((contDiff_apply ℝ ℝ (2 : Fin 3)).contDiffAt.sqrt hq'.ne')
+    have h3 : ((Real.sqrt (ξ 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
+    have h0 : ∀ k : Fin 3, ContDiffAt ℝ 2 (fun ξ : Fin 3 → ℝ => ((ξ k : ℝ) : ℂ)) ξ := fun k =>
+      Complex.ofRealCLM.contDiff.contDiffAt.comp ξ (contDiff_apply ℝ ℝ k).contDiffAt
+    have hev : ∀ᶠ r in 𝓝 ξ, 0 < r 2 := isOpen_upperHalfSpace.mem_nhds hq
     fin_cases i <;> fin_cases j
     · exact h2.congr_of_eventuallyEq (hev.mono fun r hr => by show F r 0 0 = _; rw [hF r hr, (hent _ _ _ hr).1])
     · exact (((h0 0).add ((h0 1).mul contDiffAt_const)).mul (h2.inv h3)).congr_of_eventuallyEq
@@ -54,10 +54,10 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
   have hws : ∀ p ∈ upperHalfSpace, ∃ β, IsLift w p β := fun p hp => by
     refine ⟨w, IsLift.of_contDiffAt fun i j => ?_⟩
     have h1 : ∀ i j, ContDiffAt ℝ 2 (fun p => F (H • p) i j) p := fun i j =>
-      ContDiffAt.comp (g := fun q => F q i j) p (hFs (H • p) (hsu _ p hp) i j) (hsm p hp)
-    have h2 : (fun q => w q i j) = fun q => (H⁻¹ i 0 * F (H • q) 0 0 + H⁻¹ i 1 * F (H • q) 1 0) * rotation ρ 0 j +
-        (H⁻¹ i 0 * F (H • q) 0 1 + H⁻¹ i 1 * F (H • q) 1 1) * rotation ρ 1 j := funext fun q => by
-      show (H⁻¹ * F (H • q) * rotation ρ) i j = _
+      ContDiffAt.comp (g := fun ξ => F ξ i j) p (hFs (H • p) (hsu _ p hp) i j) (hsm p hp)
+    have h2 : (fun ξ => w ξ i j) = fun ξ => (H⁻¹ i 0 * F (H • ξ) 0 0 + H⁻¹ i 1 * F (H • ξ) 1 0) * rotation ρ 0 j +
+        (H⁻¹ i 0 * F (H • ξ) 0 1 + H⁻¹ i 1 * F (H • ξ) 1 1) * rotation ρ 1 j := funext fun ξ => by
+      show (H⁻¹ * F (H • ξ) * rotation ρ) i j = _
       rw [mul_entry, mul_entry, mul_entry]
     rw [h2]
     exact ((((contDiffAt_const.mul (h1 0 0)).add (contDiffAt_const.mul (h1 1 0))).mul contDiffAt_const).add
@@ -91,13 +91,13 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
     refine (hmem le_rfl p).trans ⟨fun h => h.1, fun hp => ⟨hp, ?_⟩⟩
     have : 0 < (H • p) 2 := hsu _ p hp
     rw [zero_mul, zero_add]; positivity
-  have hFg : ∀ (g : SL2C) (a : ℝ), 0 < a → g 0 0 = a → g 1 0 = 0 → ∀ q ∈ upperHalfSpace, F (g • q) = g * F q := fun g a ha h0 h1 q hq => by
-    have hq' : 0 < q 2 := hq
-    have hq'' : 0 < (g • q) 2 := hsu _ q hq
+  have hFg : ∀ (g : SL2C) (a : ℝ), 0 < a → g 0 0 = a → g 1 0 = 0 → ∀ ξ ∈ upperHalfSpace, F (g • ξ) = g * F ξ := fun g a ha h0 h1 ξ hq => by
+    have hq' : 0 < ξ 2 := hq
+    have hq'' : 0 < (g • ξ) 2 := hsu _ ξ hq
     obtain ⟨e1, e2⟩ := smul_of_upper h1 hq
     rw [h0, Complex.normSq_ofReal] at e2
-    have e3 : Real.sqrt ((g • q) 2) = a * Real.sqrt (q 2) := by rw [e2, Real.sqrt_mul (mul_self_nonneg a), Real.sqrt_mul_self ha.le]
-    have h3 : ((Real.sqrt (q 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
+    have e3 : Real.sqrt ((g • ξ) 2) = a * Real.sqrt (ξ 2) := by rw [e2, Real.sqrt_mul (mul_self_nonneg a), Real.sqrt_mul_self ha.le]
+    have h3 : ((Real.sqrt (ξ 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
     have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha.ne'
     have h4 : g 1 1 = 1 / a := by
       have := sl_det g
@@ -105,8 +105,8 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
       rw [eq_div_iff ha', mul_comm]; exact this
     have hz : ∀ p : Fin 3 → ℝ, ((p 0 : ℝ) : ℂ) + (p 1 : ℝ) * Complex.I = ⟨p 0, p 1⟩ := fun p => (Complex.mk_eq_add_mul_I _ _).symm
     rw [hF _ hq'', hF _ hq']
-    obtain ⟨a1, a2, a3, a4⟩ := hent ((g • q) 0) ((g • q) 1) _ hq''
-    obtain ⟨b1, b2, b3, b4⟩ := hent (q 0) (q 1) _ hq'
+    obtain ⟨a1, a2, a3, a4⟩ := hent ((g • ξ) 0) ((g • ξ) 1) _ hq''
+    obtain ⟨b1, b2, b3, b4⟩ := hent (ξ 0) (ξ 1) _ hq'
     refine sl_ext fun i j => ?_
     rw [mul_entry]
     fin_cases i <;> fin_cases j
@@ -118,12 +118,12 @@ theorem exists_ideal_horoball {u : (Fin 3 → ℝ) → SL2C} {h : SL2} {s : ℝ}
       rw [a3, b3, h1]; ring
     · show linearFrame _ _ _ hq'' 1 1 = g 1 0 * linearFrame _ _ _ hq' 0 1 + g 1 1 * linearFrame _ _ _ hq' 1 1
       rw [a4, b4, h1, h4, e3]; push_cast; field_simp; ring
-  have hFo : ∀ q ∈ upperHalfSpace, F q • origin = q := fun q hq => by
-    have hq' : 0 < q 2 := hq
-    obtain ⟨b1, b2, b3, b4⟩ := hent (q 0) (q 1) _ hq'
-    obtain ⟨e1, e2⟩ := smul_of_upper (g := F q) (by rw [hF q hq', b3]) (p := origin) (show (0 : ℝ) < 1 from one_pos)
-    have h3 : ((Real.sqrt (q 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
-    rw [hF q hq'] at e1 e2 ⊢
+  have hFo : ∀ ξ ∈ upperHalfSpace, F ξ • origin = ξ := fun ξ hq => by
+    have hq' : 0 < ξ 2 := hq
+    obtain ⟨b1, b2, b3, b4⟩ := hent (ξ 0) (ξ 1) _ hq'
+    obtain ⟨e1, e2⟩ := smul_of_upper (g := F ξ) (by rw [hF ξ hq', b3]) (p := origin) (show (0 : ℝ) < 1 from one_pos)
+    have h3 : ((Real.sqrt (ξ 2) : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hq').ne'
+    rw [hF ξ hq'] at e1 e2 ⊢
     rw [b1, b2, show (⟨origin 0, origin 1⟩ : ℂ) = 0 from rfl, mul_zero, zero_add, mul_div_cancel₀ _ h3] at e1
     rw [b1, Complex.normSq_ofReal, Real.mul_self_sqrt hq'.le, show origin 2 = 1 from rfl, mul_one] at e2
     have r := congrArg Complex.re e1

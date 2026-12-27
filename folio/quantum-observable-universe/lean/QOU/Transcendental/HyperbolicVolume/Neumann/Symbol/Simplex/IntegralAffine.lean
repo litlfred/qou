@@ -1,6 +1,6 @@
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.IntegralPartial
 import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import QOU.Transcendental.HyperbolicVolume.Neumann.DetFinTwoApply
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -23,16 +23,17 @@ theorem integral_corner_two_comp {a b c d e f : ℝ} (hdet : a * d - b * c = 1 �
     (himg : (fun r : Fin 2 → ℝ => ![e + a * r 0 + b * r 1, f + c * r 0 + d * r 1]) '' corner ℝ 2 = corner ℝ 2) (g : (Fin 2 → ℝ) → ℂ) :
     ∫ r in corner ℝ 2, g ![e + a * r 0 + b * r 1, f + c * r 0 + d * r 1] = ∫ r in corner ℝ 2, g r := by
   let T : (Fin 2 → ℝ) → Fin 2 → ℝ := fun r => ![e + a * r 0 + b * r 1, f + c * r 0 + d * r 1]
-  let A : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ := LinearMap.toContinuousLinearMap (Matrix.toLin' !![a, b; c, d])
+  let X : Fin 2 → (Fin 2 → ℝ) →L[ℝ] ℝ := fun k => ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 2 => ℝ) k
+  let A : (Fin 2 → ℝ) →L[ℝ] Fin 2 → ℝ := ContinuousLinearMap.pi ![a • X 0 + b • X 1, c • X 0 + d • X 1]
   have hA : ∀ r, A r = ![a * r 0 + b * r 1, c * r 0 + d * r 1] := fun r => by
-    simp only [A, LinearMap.coe_toContinuousLinearMap', Matrix.toLin'_apply]
-    funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    funext i; fin_cases i <;> rfl
   have hT : ∀ r, T r = ![e, f] + A r := fun r => by
     rw [hA]; funext i; fin_cases i <;> simp [T] <;> ring
   have hd : ∀ r ∈ corner ℝ 2, HasFDerivWithinAt T A (corner ℝ 2) r := fun r _ =>
     ((A.hasFDerivAt.const_add ![e, f]).congr_of_eventuallyEq (Filter.Eventually.of_forall hT)).hasFDerivWithinAt
   have hD : A.det = a * d - b * c := by
-    rw [ContinuousLinearMap.det, LinearMap.coe_toContinuousLinearMap, LinearMap.det_toLin', Matrix.det_fin_two_of]
+    rw [det_fin_two_apply, hA, hA]
+    simp
   have hinj : InjOn T (corner ℝ 2) := fun r _ r' _ h => by
     have h0 := congrFun h 0
     have h1 := congrFun h 1

@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.IntegralSimplex
 
 /-!
@@ -28,12 +29,9 @@ theorem faceTerm_left {x : A → Fin 2 → ℂ} {c : A → A → ℂ} {x' : A' �
     (xd : ∀ j, x' d' 0 * g 0 j + x' d' 1 * g 1 j = ε * x d j) (cab : c' a' b' = c a b) (cad : c' a' d' = c a d) (cbd : c' b' d' = c b d)
     (la : l' a' = l a) (lb : l' b' = l b) (ld : l' d' = l d) (hB : ∀ᵐ r ∂(volume.restrict (corner ℝ 2)), ∀ i j, DifferentiableAt ℝ (fun q => B q i j) r) :
     faceTerm x' c' (fun r => g * B r) l' a' b' d' = faceTerm x c B l a b d := by
-  have hg : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have := g.det_coe
-    rwa [Matrix.det_fin_two] at this
+  have hg : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := QOU.Core.VectorAction.det_eq g
   have hε0 : ε ≠ 0 := fun h => by simp [h] at hε
-  have hmul : ∀ (h : SL2C) i j, (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j := fun h i j => by
-    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  have hmul : ∀ (h : SL2C) i j, (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j := fun h i j => QOU.Core.VectorAction.entry_mul g h i j
   have h1 : faceInt (fun r => g * B r) (l a) = faceInt B (l a) := by
     refine integral_congr_ae (hB.mono fun r hr => ?_)
     have hd : ∀ i j v, fderiv ℝ (fun q => (g * B q) i j) r v = g i 0 * fderiv ℝ (fun q => B q 0 j) r v + g i 1 * fderiv ℝ (fun q => B q 1 j) r v :=

@@ -1,3 +1,4 @@
+import QOU.Core.VectorAction
 import QOU.Transcendental.HyperbolicVolume.Neumann.Tube.SmulDet
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Flux.WedgeMap
 import QOU.Transcendental.HyperbolicVolume.Neumann.Symbol.Simplex.DiagAt
@@ -34,7 +35,7 @@ theorem diagAt_congr {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {B B
   · have : ∀ i j, fderiv ℝ (fun q => B q i j) r = -fderiv ℝ (fun q => B' q i j) r := fun i j => by
       rw [← fderiv_fun_neg]
       exact EventuallyEq.fderiv_eq (h.mono fun q hq => by show (B q) i j = _; rw [hq]; rfl)
-    simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply]
+    simp only [diagAt, this, formH, h.self_of_nhds, ContinuousLinearMap.neg_apply, QOU.Core.VectorAction.entry_neg]
     ring
 
 end QOU.HyperbolicVolume.Neumann

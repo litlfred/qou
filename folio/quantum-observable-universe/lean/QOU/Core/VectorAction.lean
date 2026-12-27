@@ -20,9 +20,14 @@ def br (u v : Fin 2 → R) : R := u 0 * v 1 - u 1 * v 0
 /-- The image of a vector. -/
 def act (g : SL2 R) (v : Fin 2 → R) : Fin 2 → R := fun e => g e 0 * v 0 + g e 1 * v 1
 
-theorem det_eq (g : SL2 R) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
-  have := g.det_coe
-  rwa [Matrix.det_fin_two] at this
+theorem det_eq (g : SL2 R) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := sl_det g
+
+/-- The entries of a product. -/
+theorem entry_mul (g h : SL2 R) (i j : Fin 2) : (g * h) i j = g i 0 * h 0 j + g i 1 * h 1 j :=
+  Fin.sum_univ_two fun k => g i k * h k j
+
+/-- The entries of the opposite. -/
+theorem entry_neg (g : SL2 R) (i j : Fin 2) : (-g) i j = -g i j := rfl
 
 theorem act_one (v : Fin 2 → R) : act 1 v = v := by
   funext e
@@ -30,7 +35,7 @@ theorem act_one (v : Fin 2 → R) : act 1 v = v := by
 
 theorem act_mul (g h : SL2 R) (v : Fin 2 → R) : act (g * h) v = act g (act h v) := by
   funext e
-  simp only [act, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [act, entry_mul]
   ring
 
 theorem act_smul (g : SL2 R) (c : R) (v : Fin 2 → R) : act g (c • v) = c • act g v := by
@@ -64,7 +69,7 @@ def rowAct (u : Fin 2 → R) (g : SL2 R) : Fin 2 → R := fun e => u 0 * g 0 e +
 
 theorem rowAct_mul (u : Fin 2 → R) (g h : SL2 R) : rowAct u (g * h) = rowAct (rowAct u g) h := by
   funext e
-  simp only [rowAct, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [rowAct, entry_mul]
   ring
 
 theorem rowAct_one (u : Fin 2 → R) : rowAct u 1 = u := by
