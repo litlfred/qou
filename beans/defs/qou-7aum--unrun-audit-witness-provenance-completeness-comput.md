@@ -191,3 +191,7 @@ By agreement with the epic owner thread: 4he-binding-full-pipeline, dense-permut
 - 4he-binding-full-pipeline: to provenance-acknowledged-floor.json, per docs/audits/2026-08-30-tier-a-producers-status.md.
 - Baseline 49 -> 40 on my branch (6 mine + 3 already drained on main). Expect a merge conflict with PR #20787 on provenance-missing-baseline.json: take the union of removals.
 - chi-helium-3-h9 / chi-tritium-h9: rebuilding from scratch, about 12 min per partition now (recorded 353 s total), so hours.
+
+### 2026-12-27 23:20Z — second sibling
+- The four >1 h re-runs (one-density-three-radii, leray-dss-galerkin-search, binding-scale-tl, gg-ntower) were stopped when the container idled, with no result. Still open; each needs a run longer than 1 h.
+- PR 20804 (public-release thread) took the Not-tried slice; its provenance baseline conflicts with PR 20787: take the union of removals.
