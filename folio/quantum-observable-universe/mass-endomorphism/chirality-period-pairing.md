@@ -28,7 +28,7 @@ where $G^{(n), \pm}$ are the $\pm 1$ eigenspaces of $*$. Under the archimedean c
 - $G^{(n), +} \to \mathcal{P}_n(\mathbb{R})$ produces real periods.
 - $G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})$ produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a $(2\pi i)^n$-factor from the Tate motive.
 
-Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$, because the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, [proved when the complement has a geometric ideal triangulation](#thm:complex-volume-rogers). Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
+Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$: [an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant](#prop:chern-simons-orientation), and the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, [proved when the complement has a geometric ideal triangulation](#thm:complex-volume-rogers). Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
 
 **Provenance**
 
