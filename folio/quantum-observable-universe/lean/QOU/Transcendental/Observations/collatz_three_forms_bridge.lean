@@ -18,7 +18,8 @@ open QOU.Substrate QOU.AppendixSurreals.CollatzThreeForms
 /-- The two spellings of the contact threshold agree. -/
 theorem contactThreshold_eq_qInt (q : ℝ) (hq1 : q ≠ 1) :
     contactThreshold q = Real.log (qIntGeo q 3) / Real.log (qIntGeo q 2) := by
-  rw [contactThreshold, qInt_two q hq1, qInt_three q hq1]
+  rw [contactThreshold, qInt_eq_canonical q 2 hq1, qInt_eq_canonical q 3 hq1, qInt_two,
+    qInt_three]
 
 
 end QOU.AppendixSurreals.CollatzThreeFormsBridge
