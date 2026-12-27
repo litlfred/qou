@@ -1897,6 +1897,7 @@ import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
 import MathlibExt.ZBarParity
 import QCalculus.BindingQGaussianHabiro
+import QCalculus.PolynomialKernelMonomial
 import QCalculus.ClaspSumTransform
 import QCalculus.ContiguityDescent
 import QCalculus.CyclicFaddeevZeta4RingBridge
@@ -5352,6 +5353,7 @@ import QOU.StandardModel.BraidWordEquality
 import QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20
 import QOU.StandardModel.Branch2Option4TypeBBridge
 import QOU.StandardModel.BringA4SeesawPMNS
+import QOU.StandardModel.BringAreaWeakAngle
 import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.BringCurveCKMClosure
 import QOU.StandardModel.BringCurveCKMHierarchy
@@ -5361,6 +5363,7 @@ import QOU.StandardModel.BringGenerationSplitAndCKMTexture
 import QOU.StandardModel.BringMultiplicityPlane
 import QOU.StandardModel.BringPrymRiemannRochGenerations
 import QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64
+import QOU.StandardModel.BringStokesArea
 import QOU.StandardModel.BringThreeGenerationsAndTauSatellite
 import QOU.StandardModel.BringTwistFlipsHypercharge
 import QOU.StandardModel.CEvNSAndSolarMSWResonanceBridge
@@ -5746,6 +5749,7 @@ import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonModeNorm
 import QOU.StandardModel.PrescribedCurrentEmission
+import QOU.StandardModel.QuadraticExtensionTriplet
 import QOU.StandardModel.StrandSumQuantisation
 import QOU.StandardModel.PhotonStoppingDepth
 import QOU.StandardModel.PhotonSupportAndMinimalNeutral
