@@ -22,7 +22,6 @@
   "probes/light_nuclei_a2_a3/binding-scale-tl.witness.json",
   "probes/light_nuclei_a2_a3/light-nuclei-a3-all-pairs.witness.json",
   "probes/light_nuclei_a2_a3/sequential-capture-smallness.witness.json",
-  "probes/markov-trace-two-row-tower.witness.json",
   "probes/nine_strand_c9fh_principles/c9fh-principles.witness.json",
   "probes/nucleon_blocks/nucleon-blocks.witness.json",
   "probes/one_density_three_radii/one-density-three-radii.witness.json",
