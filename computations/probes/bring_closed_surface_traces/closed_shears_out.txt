@@ -1,0 +1,13 @@
+V, E, F of {4,5}: 24 60 30
+the 24 centres split 12 + 12 under A5; every side joins the two halves: True
+triangles 60 edges 90 chi -6
+A5 permutes the triangles: True
+an odd element moves every diagonal to the other one: True
+side shear zeta : (triangles at the vertex, holonomy scalar): {(10, True): 120, (5, True): 60}
+side shear zeta^2 : (triangles at the vertex, holonomy scalar): {(10, True): 120, (5, True): 60}
+side shear 1 (control) : (triangles at the vertex, holonomy scalar): {(10, False): 120, (5, False): 60}
+distinct tr^2: 5 all squares in Z[phi]: True
+traces c + b phi (up to sign): [(2, 0), (2, 5), (3, 5), (8, 10), (8, 15)]
+trace = +-2 mod sqrt5 (phi = 3 there): True
+exchange matrix: size 90 rank >= 66 = 90 - 24; rank/2 = 33 = 3g - 3 + n
+flip at shear 1: each side meets one factor (1+1) and one 1/(1+1): True

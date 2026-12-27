@@ -39,13 +39,11 @@ only for the A=3 archimedean tightness anchor (`cofactor 0 ≠ 0` via `norm_num`
 | `order(D_A) ≥ 2(A−1)` for ALL A ≥ 2 | **PROVED** (`brunnian_deficit_order_lower_bound`; induction on the filtration; 0 free params) |
 | `order(D_3) = 2(3−1) = 4` exactly | **PROVED** (`borromean_tight_slice`; cofactor(0) = 3/4 ≠ 0 ⇒ bound is tight) |
 | `order(D_4) = 6` | **MEASURED** (`tauL4MeasuredOrder`, cited #4378 — NOT proved) |
-| `order(D_A) = 2(A−1)` for ALL A (exact) | **OPEN** — `MilnorExactOrderConjecture`, a content-bearing conjecture class with NO instance (= length-A Milnor μ̄ nonvanishing) |
+| `order(D_A) = 2(A−1)` for ALL A ≥ 3 (exact) | **PROVED** at ring level (`milnor_exact_order`, over `ℤ[q, q⁻¹]`; from `MathlibExt.FlipCommutator.exact_order_jones`) |
 
-This does **NOT** state a flat `theorem general_order : leadingOrder A = 2(A−1)`:
-the exact `=` case (leading-coefficient ≠ 0) is genuinely open — proving the lower
-bound and asserting the exact law are different statements, and only the lower
-bound is universal.  Fabricating an instance of `MilnorExactOrderConjecture` would
-launder the two-point pattern into a universal claim (anti-laundering discipline).
+The exact law is proved at ring level, for the Jones quantum trace over `ℤ[q, q⁻¹]`,
+by computing the leading coefficient at `q = 1` (`milnor_exact_order`). The A = 4
+measured order stays a recorded value and enters no proof.
 
 Self-contained: restates the two source objects (`tauBorromean`, the A=4 measured
 value) as local `def`s and cites them by PR number rather than importing sibling
@@ -58,6 +56,7 @@ oleans (matches #4389 style).
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic
+import MathlibExt.NestedCommutatorExactOrder
 
 namespace QOU.MassTheory.MilnorOrderLawGeneral
 
@@ -219,34 +218,36 @@ theorem tauL4Measured_gt_one : 1 < tauL4Measured := by unfold tauL4Measured; nor
 `= 6`, matching the anti-laundering discipline. -/
 noncomputable def tauL4MeasuredOrder : ℝ := 6.06
 
-/-! ### 5. The exact order law across ALL A — OPEN conjecture (no instance) -/
+/-! ### 5. The exact order law across ALL A ≥ 3 — PROVED at ring level -/
 
-/-- **(CONJECTURE, primary — OPEN.)**  The exact Milnor order law for the actual
-Brunnian trace-deficit family `D : ℕ → ℝ → ℝ` (`D A h = 1 − τ_A(h)`): at **every**
-order `A ≥ 2` the proved lower bound `order(D_A) ≥ 2(A−1)` is **TIGHT**, i.e. there
-is a cofactor with `D_A h = h^{2(A−1)}·cofactor h` whose value at `h = 0` (the
-leading coefficient) is **nonzero**.  Equivalent to the length-`A` Milnor
-μ̄-invariant of the `A`-component Brunnian link being nonzero.
-
-This carrier has **NO instance** — the honest open state — confirmed only at A=3
-(PROVED, `borromean_tight_slice`) and A=4 (MEASURED, #4378).  The field is
-content-bearing (a parameter-quantified equality in the shape of the claim), not an
-empty marker; fabricating an instance would launder two points into a universal
-law. -/
-class MilnorExactOrderConjecture (D : ℕ → ℝ → ℝ) : Prop where
-  /-- At every order `A ≥ 2` the deficit factors as `h^{2(A−1)}` times a cofactor
-  with nonzero leading value — the lower bound is tight. -/
-  tight : ∀ (A : ℕ), 2 ≤ A → ∃ (cofactor : ℝ → ℝ) (r : ℝ),
-            r ≠ 0 ∧ cofactor 0 = r ∧ ∀ h, D A h = h ^ (2 * (A - 1)) * cofactor h
-
-/-- **(CONDITIONAL on the conjecture.)**  If the exact-order conjecture holds for a
-deficit family `D`, then at every order `A ≥ 2` the order is **exactly** `2(A−1)`
-(the lower bound is achieved).  Fully verified modulo the single open class instance
-`MilnorExactOrderConjecture D` (§3b-cond conditional result). -/
-theorem exact_order_of_conjecture {D : ℕ → ℝ → ℝ} [hD : MilnorExactOrderConjecture D]
-    {A : ℕ} (hA : 2 ≤ A) :
-    ∃ (cofactor : ℝ → ℝ) (r : ℝ),
-      r ≠ 0 ∧ cofactor 0 = r ∧ ∀ h, D A h = h ^ (2 * (A - 1)) * cofactor h :=
-  hD.tight A hA
+open MathlibExt in
+/-- **Exact Milnor order law (proved, ring level).** For `A ≥ 3` distinct strands
+`c 0, …, c (A−1)`, the Jones quantum-trace deficit `tr(K W) − tr K` of the length-`A`
+nested commutator `W` of the pure-braid generators `g² = 1 + h g` is
+`h^(2(A−1)) · L` over `ℤ[q, q⁻¹]`, `h = q − q⁻¹`, with `L` **not divisible by `h`**:
+the lower bound `order(D_A) ≥ 2(A−1)` is tight for every `A ≥ 3`. Specialisation of
+`MathlibExt.FlipCommutator.exact_order_jones`; the q = 1 leading coefficient is
+`(−1)^A N / 2`, `N ≥ 1`. The ℝ-valued class this replaces is in the Recycle Bin
+(`fsh-guts/retired-lean/milnor-ring-restate-2026-12-27/`). -/
+theorem milnor_exact_order {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ℕ) (hA : 3 ≤ A)
+    (c : ℕ → ι) (hc : ∀ i j, i ≤ A - 1 → j ≤ A - 1 → c i = c j → i = j) :
+    ∃ L : LaurentPolynomial ℤ,
+      FlipCommutator.qtr (FlipCommutator.kappa (ι := ι))
+          ((NestedCommutatorTrace.W (B := FlipCommutator.Cent (FlipCommutator.kappa (ι := ι)))
+            (FlipCommutator.guC FlipCommutator.kappa FlipCommutator.kappa_swap
+              (LaurentPolynomial.T 1) (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1))
+              FlipCommutator.laurent_hecke c) (A - 2) :
+            (FlipCommutator.Cent (FlipCommutator.kappa (ι := ι)))ˣ) :
+            FlipCommutator.Cent (FlipCommutator.kappa (ι := ι))) -
+        FlipCommutator.qtr (FlipCommutator.kappa (ι := ι))
+          (1 : FlipCommutator.Cent (FlipCommutator.kappa (ι := ι))) =
+        (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1)) ^ (2 * (A - 1)) * L ∧
+      ¬ ∃ r : LaurentPolynomial ℤ, L = (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1)) * r := by
+  obtain ⟨n, rfl⟩ : ∃ n, A = n + 3 := ⟨A - 3, by omega⟩
+  obtain ⟨L, hL, -, -, -, hnd⟩ := FlipCommutator.exact_order_jones c n
+    (fun i j hi hj => hc i j (by omega) (by omega))
+  refine ⟨L, ?_, hnd⟩
+  rw [show n + 3 - 2 = n + 1 by omega, show n + 3 - 1 = n + 2 by omega]
+  exact hL
 
 end QOU.MassTheory.MilnorOrderLawGeneral
