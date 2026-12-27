@@ -2,7 +2,7 @@
 # qou-geoj
 $schema: bean/1.0.0
 title: 'Proton tetrahedra and Bring pentagons: derive which of the five coordinates is singled out'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -29,3 +29,7 @@ The singled-out coordinate is derived, or recorded as a named choice by litlfred
 - **It is the same choice as the basepoint rule D4** of `2026-12-04-bring-su2-weyl-deformation-duality.md`: the simplex-vertex basepoint (1,1,1,1,−4) has stabiliser S₄, the stabiliser of the coordinate carrying −4. So one named choice can serve both. N64's time-coordinate choice was not compared in detail.
 - **Given the coordinate, the rest is canonical.** Stab(i) acts on the other four coordinates as S₄ on four points, and the proton's S₄ acts on its four cusps (three strands and the axis). Equivariant bijections between these are unique (the normaliser of S₃ in S₄ is S₃), and Aut(S₄) = Inn(S₄). So the four remaining coordinates match the four cusps uniquely up to the proton's own symmetry. **The singled-out fifth coordinate is not the axis.** The axis is one of the four.
 - Status: waiting for litlfred to record it as a named choice, or for a structure outside Bring that breaks S₅.
+
+## Ruling, 2026-12-27 04:22Z
+
+Owner chose "One coordinate for all four" (PR #20440): this coordinate is the x_5 of N64, the D4 basepoint coordinate, the fixed fifth coordinate of the tetrahedral generation rays, and the proton match coordinate. The three strands and the axis are the other four.
