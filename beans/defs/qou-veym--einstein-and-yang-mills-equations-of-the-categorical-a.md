@@ -1,8 +1,7 @@
 ---
 # qou-veym
-$schema: bean/1.0.0
-title: 'Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)'
-status: todo
+title: Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - tracking
     - quantum-observable-universes
 created_at: 2026-12-11T01:30:57Z
-updated_at: 2026-12-14T23:39:04Z
+updated_at: 2026-12-27T08:42:26Z
 parent: qou-0uga
 ---
 
@@ -21,3 +20,8 @@ conj:variational-einstein-yang-mills (folio/quantum-observable-universe/quantum-
 ## Done when
 
 T_q is defined as a variation of the gauge and matter terms and item 1 derived; ∧_q defined and item 2 derived (Lean, non-vacuous); or either refuted. Owner: derive, not fit.
+
+
+
+## 2026-12-27 08:43Z claimed
+Claimed by 'Derive shell closures and magic numbers'.
