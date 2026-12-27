@@ -1843,6 +1843,11 @@ import MathlibExt.ThreeSymmetricComplexify
 import MathlibExt.ThreeSymmetricDerivation
 import MathlibExt.ThreeSymmetricNoCompact
 import MathlibExt.ThreeSymmetricPerfectSeven
+import MathlibExt.ThreeSymmetricFrame
+import MathlibExt.ThreeSymmetricRotationForm
+import MathlibExt.ThreeSymmetricSymmetryAlgebra
+import MathlibExt.ThreeSymmetricStandardForm
+import MathlibExt.ThreeSymmetricClassification
 import MathlibExt.ThreeSymmetricIsotropyCircle
 import MathlibExt.ThreeSymmetricClosedForm
 import MathlibExt.ThreeSymmetricCommutant
