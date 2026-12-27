@@ -227,6 +227,8 @@ export default chapter({
         "habiro-double-twist-kashaev-proof",
         "habiro-trefoil-cyclotomic-expansion",
         "habiro-trefoil-cyclotomic-expansion-proof",
+        "torus-knot-coloured-jones",
+        "torus-knot-coloured-jones-proof",
         "masbaum-twist-coefficients",
         "masbaum-twist-coefficients-proof",
         "cyclotomic-expansion-criterion",

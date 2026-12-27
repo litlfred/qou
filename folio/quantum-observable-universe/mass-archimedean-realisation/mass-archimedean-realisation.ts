@@ -28,6 +28,8 @@ export default chapter({
         "quantum-dilog-convergence-scope",
         "kashaev-volume-conjecture",
         "volume-conjecture-figure-eight-borromean",
+        "torus-knot-kashaev-invariants",
+        "torus-knot-kashaev-invariants-proof",
         "figure-eight-kashaev-habiro-reading",
         "figure-eight-kashaev-saddle",
         "figure-eight-kashaev-riemann-squeeze",
