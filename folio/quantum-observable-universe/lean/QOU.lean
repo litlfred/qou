@@ -1137,9 +1137,6 @@ import MathlibExt.DiscreteWronskian
 import MathlibExt.DividedPowerBialgebra
 import MathlibExt.DividedPowerHurwitzRing
 import MathlibExt.DomainWallZeroMode
-import MathlibExt.GroupRingLinkModel
-import MathlibExt.LocalWeightAreaBound
-import MathlibExt.NoncommutingAreaBound
 import MathlibExt.FibredChains
 import MathlibExt.FibredContraction
 import MathlibExt.FibredValue
@@ -5293,6 +5290,11 @@ import QOU.StandardModel.CubicalClosedSurfaceAnyDim
 import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
+import MathlibExt.GroupRingLinkModel
+import MathlibExt.LocalWeightAreaBound
+import MathlibExt.NoncommutingAreaBound
+import MathlibExt.StateOnWords
+import MathlibExt.WordLinkModel
 import QOU.StandardModel.CubicalNoncommutingAreaLaw
 import QOU.StandardModel.CubicalPlaquetteWords
 import QOU.StandardModel.CupLineWordArtefacts
@@ -14979,5 +14981,3 @@ import MathlibExt.CurvePieces.OrbitLoops
 import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.EndCocycleTransfer
-import MathlibExt.StateOnWords
-import MathlibExt.WordLinkModel
