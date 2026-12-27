@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Schoenflies.ClosedCut
 import BraidKnotOctonion.Topology.PL.Schoenflies.GlueDisc
+import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
 
 set_option autoImplicit false
 
@@ -33,25 +34,40 @@ lemma exists_tri_of_openSegment (Q : Triangles S) {X : Finset S} {x y : Fin 3 �
     (h : openSegment ℝ x y ⊆ area ℝ Q.P X) :
     ∃ u ∈ X, x ∈ convexHull ℝ (Set.range (Q.P u)) ∧
       ∃ z ∈ openSegment ℝ x y, z ∈ convexHull ℝ (Set.range (Q.P u)) := by
-  set F : Set (Fin 3 → ℝ) :=
-    ⋃ u ∈ {u | x ∉ convexHull ℝ (Set.range (Q.P u))}, convexHull ℝ (Set.range (Q.P u)) with hF
-  have hFc : IsClosed F := (Set.toFinite _).isClosed_biUnion fun u _ =>
-    ((Set.finite_range (Q.P u)).isCompact_convexHull).isClosed
-  have hx : x ∈ Fᶜ := by
-    rw [hF, Set.mem_compl_iff, Set.mem_iUnion₂]
-    rintro ⟨u, hu, h⟩
-    exact hu h
-  have hcont : Continuous fun r : ℝ => pt x y r := by unfold pt; fun_prop
-  have hev : ∀ᶠ r in nhdsWithin (0 : ℝ) (Set.Ioi 0), pt x y r ∈ Fᶜ :=
-    ((hcont.tendsto 0).eventually (by
-      rw [pt_zero]; exact hFc.isOpen_compl.mem_nhds hx)).filter_mono nhdsWithin_le_nhds
-  obtain ⟨r, hr, h0, h1⟩ := (hev.and (Ioo_mem_nhdsGT (zero_lt_one (α := ℝ)))).exists
+  -- a triangle without `x` is on one side of a plane, and `x` is strictly on the other side
+  have hsep : ∀ u, ∃ (g : (Fin 3 → ℝ) →ₗ[ℝ] ℝ) (c : ℝ), x ∉ convexHull ℝ (Set.range (Q.P u)) →
+      g x < c ∧ ∀ z ∈ convexHull ℝ (Set.range (Q.P u)), c < g z := fun u => by
+    by_cases hx : x ∈ convexHull ℝ (Set.range (Q.P u))
+    · exact ⟨0, 0, fun h => absurd hx h⟩
+    · obtain ⟨g, c, h1, h2⟩ := geometric_hahn_banach_point_closed (convex_convexHull ℝ (Set.range (Q.P u)))
+        ((Set.finite_range (Q.P u)).isCompact_convexHull).isClosed hx
+      exact ⟨g, c, fun _ => ⟨h1, h2⟩⟩
+  choose g c hg using hsep
+  let ρ : S → ℝ := fun u => if g u x < c u then (c u - g u x) / (|g u y - g u x| + 1) else 1
+  have hρ : ∀ u, 0 < ρ u := fun u => by
+    simp only [ρ]; split_ifs with h
+    · exact div_pos (by linarith) (by positivity)
+    · exact one_pos
+  obtain ⟨u₀, -, -⟩ := Set.mem_iUnion₂.1 (h (⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, rfl⟩ :
+    (1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y ∈ openSegment ℝ x y))
+  haveI : Nonempty S := ⟨u₀⟩
+  obtain ⟨u₁, hu₁⟩ := Finite.exists_min ρ
+  obtain ⟨r, h0, hr⟩ := exists_between (lt_min (hρ u₁) one_pos)
+  have h1 : r < 1 := hr.trans_le (min_le_right _ _)
   have hz : pt x y r ∈ openSegment ℝ x y :=
     ⟨1 - r, r, by linarith, h0, by ring, by unfold pt; module⟩
   obtain ⟨u, hu, hzu⟩ := Set.mem_iUnion₂.1 (h hz)
   refine ⟨u, hu, ?_, _, hz, hzu⟩
   by_contra hxu
-  exact hr (Set.mem_iUnion₂.2 ⟨u, hxu, hzu⟩)
+  obtain ⟨h2, h3⟩ := hg u hxu
+  have h4 := h3 _ hzu
+  have h5 : r < ρ u := (hr.trans_le (min_le_left _ _)).trans_le (hu₁ u)
+  simp only [ρ, if_pos h2] at h5
+  rw [lt_div_iff₀ (by positivity)] at h5
+  have h6 : g u (pt x y r) = g u x + r * (g u y - g u x) := by
+    unfold pt; rw [map_add, map_smul, map_sub, smul_eq_mul]
+  rw [h6] at h4
+  nlinarith [mul_le_mul_of_nonneg_left (le_abs_self (g u y - g u x)) h0.le]
 
 /-- **Each loop on a sphere bounds a disc on each side.** -/
 theorem exists_sides (Q : Triangles S) (hc : Conn Q.P univ) (h0 : bd Q.P univ = ∅)
