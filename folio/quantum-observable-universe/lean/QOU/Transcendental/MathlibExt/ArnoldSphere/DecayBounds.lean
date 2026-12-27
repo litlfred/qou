@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.ArnoldSphere.TrackLinking
+import QOU.Transcendental.MathlibExt.ArnoldSphere.TrackLinking.AsymptoticLinking
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 
 /-!

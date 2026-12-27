@@ -17,13 +17,11 @@
     "papers/quantum-observable-universe/blocks/def-snake-identity",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two",
-    "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value"
+    "papers/quantum-observable-universe/blocks/thm-crossing-from-loop-value",
+    "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-channel-ranks"
-  ],
-  "cites": [
-    "references/bichon2003"
   ],
   "tags": [
     "fundamental-object",
