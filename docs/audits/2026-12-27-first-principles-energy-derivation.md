@@ -313,6 +313,25 @@ At b = 1.25 c and K = 2c the computed five-nucleon state is no better than heliu
 
 **Open.** Whether the q-ILP has an exchange that carries spin only, and with which sign. The paper's braid weights carry no spin and order the pairs the wrong way at A = 2 (`bond-log-ratio-is-a-free-energy`).
 
+### 5.12 The port-reduction conjecture: does the q-ILP give it?
+
+`conj:kirchhoff-tellegen-port-reduction-hypothesis` already separates the two pairs at A = 2, 3, 4. It uses the matrix I + L(δχ) + G, with L a graph Laplacian, G skew with entries ±g, g = q - 1/q, and energy increasing in its determinant. It is a conjecture. **The q-ILP does not give it as it stands.** Piece by piece:
+
+| Piece | From the q-ILP? |
+|---|---|
+| Shift δχ = 2/δ - 1 for two neutrons | The size is familiar: it equals -m²/δ, the shunt over the loop value. The q-ILP doesn't put it on a pair. |
+| Skew coupling g = q - 1/q | The size is the coefficient h of a crossing (σ - σ⁻¹ = h). The determinant of a pair gains g², as an emission and its return would. That the coupling is skew is not derived. |
+| Shift on spin 0 pairs, skew coupling on spin 1 pairs | No. Our q-ILP gives a crossing no spin label, and proton and neutron cost the same six crossings. The conjecture assigns this by hand. |
+| Factor -5/3 | No source found in the q-ILP. |
+| Coupling multiplied by √2 in the triangle and √3 in the tetrahedron | No. |
+| Energy unit and the function of the determinant | No. |
+
+**Where its helium-4 comes from** (`port_check.py`, dimensionless log det at the input q₀). The ratio of helium-4 to the deuteron is 11.67 with the factor √3 and all six pairs skew, which reproduces the paper's figures. Without the factor it is at most 4.85. With the skew coupling on the four proton-neutron pairs only, as the conjecture words it, and no factor it is at most 3.56. So most of helium-4's binding comes from the √3 rule. This stays above the bound of 3 in §5.11 because a determinant is not a sum over pairs.
+
+**Larger neutron groups** (by hand). If every neutron pair carries the shift δχ < 0, then det(I + L(δχ)) < 1 for any graph on which the matrix stays positive, so neutrons alone never bind. But in a group of three or more, some pairs have spin 1, and the conjecture says nothing about those.
+
+**So it would be a separate assumption.** The size of the couplings is natural here; the spin rule is what a derivation has to supply.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
