@@ -467,6 +467,11 @@
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
    "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. Three cone extensions (ConeExtension.lean, which divides by the gauge) and the splitting of SimplexSplit.lean."
   },
+  "BraidKnotOctonion/Topology/PL/Schoenflies/LatticeShift.lean": {
+   "field-class": 1,
+   "pr": "#20285 (piecewise-linear Schönflies theorem, step 5)",
+   "reason": "Hand-reviewed 2026-12-27: one file-level binder, no field_simp. The inverse of the shift divides each affine function by 1 plus its slope in the direction of the shift, and this is not a unit over a ring such as ℤ."
+  },
   "BraidKnotOctonion/Topology/PL/Schoenflies/PLOn.lean": {
    "field-class": 1,
    "pr": "#20285 (piecewise-linear Schönflies theorem, steps 2 and 3)",
