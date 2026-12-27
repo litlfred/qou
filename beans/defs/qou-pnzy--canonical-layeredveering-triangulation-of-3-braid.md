@@ -1,13 +1,13 @@
 ---
 # qou-pnzy
 title: Canonical layered/veering triangulation of 3-braid closure-plus-axis complements from the Farey word
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:08:33Z
-updated_at: 2026-12-27T15:46:57Z
+updated_at: 2026-12-27T16:51:11Z
 parent: qou-tpzf
 ---
 
@@ -41,3 +41,10 @@ litlfred/qou#20765 (every such word is hyperbolic) is merged. For every cyclic w
 
 ## 2026-12-27 15:47Z chirality
 The crossing signs of the letters are proved for every word: R is σ₀ and L is σ₁⁻¹, so the muon word is σ₀²σ₁⁻¹ and not its mirror image. The PR waits on the owner's card. Not proved: that the homeomorphisms preserve orientation, and the isotopy to the polygonal closed braid.
+
+
+
+## 2026-12-27 16:51Z closed
+Merged into main:
+- litlfred/qou#20839: the closed 3-braids and their axis, for every word in R and L.
+- litlfred/qou#20848: which of the two mirror images the braid is.

@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:13Z
-updated_at: 2026-12-27T15:46:57Z
+updated_at: 2026-12-27T16:51:12Z
 parent: qou-r9ih
 ---
 
@@ -287,3 +287,8 @@ Claimed by 'Prove volume additivity over blocks'. Scope:
 - the hyperbolic structure and the volume of the complement of 8₁₁ (the 2-bridge word RLRRLL, folded layers);
 - the exact statement of the volume conjecture, with both sides defined.
 The limit itself is an open research problem and stays recorded as open.
+
+
+
+## 2026-12-27 16:51Z
+litlfred/qou#20884 is in the merge queue. The link complement for 2-bridge words, 8₁₁ included, comes next in its own PR. The volume conjecture for 8₁₁ stays open.
