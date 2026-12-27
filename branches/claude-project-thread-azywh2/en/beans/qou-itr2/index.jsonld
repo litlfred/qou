@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-itr2",
+  "dcterms:title": "Two ideal triangulations of a cusped hyperbolic 3-manifold have homologous cycles, so both compute the volume of every representation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T02:55:00Z",
+  "dcterms:modified": "2026-12-27T02:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-itr2--two-ideal-triangulations-have-homologous-cycles.md"
+  },
+  "dcterms:description": "Follow-up to qou-itri. Claimed by \"Prove cited information and knot results in Lean\". Source: francaviglia2003 (math/0305275), section \"Volume of representations\": the volume of a representation that is not the holonomy does not depend on the ideal triangulation.\n\nOn main: `sum_iVol_eq_of_homologous` (homologous cycles of ideal simplices modulo the group give the same volume for every representation). Missing: the cycles of two ideal triangulations of the same manifold are homologous, up to one sign.\n\nNot claimed: manifolds with cusps that are not hyperbolic.\n\n## Done when\n- [ ] The theorem compiles without `sorry` or new axioms.\n- [ ] The checks pass.\n- [ ] An agent other than the author reads the statement against the source and signs here."
+}

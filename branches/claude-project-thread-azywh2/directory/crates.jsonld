@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/crates.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-azywh2",
+    "sha": "c459bca116b9a06f36024ed2a81c02517a98a4ef",
+    "pr": "claude/project-thread-azywh2",
+    "run": "52045182651"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/crates",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "crates",
+      "path": "crates/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/code"
+      ],
+      "description": "Rust crates workspace: standalone scientific algebra (gs-basis) and QOU gamma-gamma / Hecke / Clarabel / witnessed-value libraries.",
+      "fileCount": 399,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/crates"
+    }
+  ]
+}
