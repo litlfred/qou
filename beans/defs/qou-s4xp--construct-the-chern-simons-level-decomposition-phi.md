@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T11:39:21Z
+updated_at: 2026-12-27T12:19:39Z
 parent: b9cj
 ---
 
@@ -41,3 +41,8 @@ Claimed by 'Prove Bloch group and Borel regulator results'.
 1. Brane tower. A point of T^nG over S is a point of G over S[e1..en], ei^2 = 0. Phi_n := coefficient at e1...en of an evaluation natural in the coefficients. On the lift that all cofaces preserve (unique: TangentAlgebra.existsUnique_const) Phi_0 = the value and Phi_n = 0 for n >= 1 (`TangentTower.contribution_const`, compiled, not on main). By prop:tangent-torsor-lifting item 2 this tower has no obstruction classes, so faithfulness holds with nothing to detect.
 2. Winding of the dilogarithm. Vol(4_1) = sum 2 sin(n pi/3)/n^2, and the terms at 3 | n vanish; with the Kummer classes of Bring's surface (chi = -6, non-zero for n not dividing 6) faithfulness is false, first at n = 9 (`figureEight_windingSectors`, compiled, not on main).
 Neither classes are functions of K, so the conjecture links two unrelated sequences. Drafts: /mnt/project-files/bloch-group-drafts/s4xp/. Owner card on what to do with the two conjectures follows.
+
+
+
+## 2026-12-27 12:19Z
+Two natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending.

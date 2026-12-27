@@ -7,7 +7,7 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-27T11:39:20Z
+updated_at: 2026-12-27T12:19:39Z
 parent: qou-cv7z
 ---
 
@@ -52,3 +52,8 @@ The class BorelZagierQouVolumes took free real numbers, so any three independent
 ## 2026-12-27 — PR 20609 merged
 The class BorelZagierQouVolumes is retired and the four texts are corrected on main (f41fe76ab8). Issue #20542 closed. The conjecture itself, linear independence of the volumes over Q (QOUVolumesLinIndep), stays open. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
 This is the only work item that tracks conj:borel-zagier-qou-volumes (qou-9595 was folded into it), so it stays open. Claim released.
+
+
+
+## 2026-12-27 12:19Z
+litlfred/qou#20609 is merged. This bean stays open: qou-9595 was folded into it, so it is the only item tracking the open conjecture QOUVolumesLinIndep. The claim of 'Prove Bloch group and Borel regulator results' is released.

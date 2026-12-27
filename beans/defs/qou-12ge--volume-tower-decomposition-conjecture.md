@@ -1,7 +1,6 @@
 ---
 # qou-12ge
-$schema: bean/1.0.0
-title: 'Prove or refute conj:volume-tower-decomposition (Vol(K) = sum_n Phi_n(K), tower-level Chern-Simons integrals, absolutely convergent)'
+title: Prove or refute conj:volume-tower-decomposition (Vol(K) = sum_n Phi_n(K), tower-level Chern-Simons integrals, absolutely convergent)
 status: todo
 type: task
 priority: normal
@@ -11,11 +10,8 @@ tags:
     - mass-endomorphism
     - hyperbolic-volume
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-22T11:12:49Z
+updated_at: 2026-12-27T12:19:40Z
 parent: b9cj
-targets:
-    - 'conj:volume-tower-decomposition'
-    - 'conj:cs-evaluation-faithfulness'
 ---
 
 Result-completeness drain (other chapters, round two, worker oth4), 2026-12-11 (owner standing rule 2026-12-11, rule 1). prop:volume-tower-decomposition is now conj:volume-tower-decomposition. No proof existed, and QOU.Archimedean.VolumeTowerDecomposition is a structure whose fields are the summability and HasSum themselves; Phi_n(K) is never defined from the Chern-Simons form. Dependents (conj:cs-evaluation-faithfulness, intro-complex-volume) were relabelled.
@@ -46,3 +42,8 @@ Main 8149dbf: volumeTowerDecomp_4_1/5_2/B3 are now `geometricDecomposition` (Φ_
 PR #17196 removes the made-up split; the conjecture itself needs Phi_n(K) defined from the Chern-Simons form (qou-s4xp). Research, not drained here.
 
 ## 2026-12-27 — see qou-s4xp: both natural definitions of Phi_n are settled in Lean drafts (collapse at n >= 1; failure at n = 9 for the winding split). Owner card pending. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
+
+
+
+## 2026-12-27 12:19Z
+Two natural definitions of Φ_n were tested in Lean. (a) Over the brane tower, evaluating the lift by zero sections gives Φ_n = 0 for n ≥ 1, and that tower has no obstruction classes. (b) Splitting Vol(4₁) by powers of its shape parameter gives zero at every multiple of 3, where Bring's Kummer class is nonzero from n = 9 on. litlfred chose 'Replace with the theorem' for both conjectures, so qou-s4xp, qou-w23g and qou-12ge close together once that change merges; an owner card for the PR is pending.
