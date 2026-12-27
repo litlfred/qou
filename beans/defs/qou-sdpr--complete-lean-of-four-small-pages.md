@@ -19,5 +19,7 @@ Claimed by the thread "Prove cited information and knot results in Lean" (R5-N7)
 - `crossed-module-inertia-central`, `tl-relations-from-self-dual-strand`: lean.ref names one part; one theorem with all parts.
 
 ## Done when
-- [ ] Lean.
+- [x] Lean.
 - [ ] Pages; second reading; owner card.
+
+2026-12-27: Lean and pages done, standard axioms; issue #21000; head f3b0b01203 on claude/project-thread-g0novz. Card and second reading asked.

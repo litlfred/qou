@@ -31,3 +31,5 @@ Read at bfe5c3977a: statement, proof, both Lean files. `kl_bar_hecke_anti_involu
 3. **Ring of values: matches.** L is the localisation at q² + 1, the substitution extends to it, and Z[q^±1] embeds. A trace on H_n with values in L is the same as an L-linear trace on the base change, restricted along `baseMap`; `barAnti_baseMap` says that S commutes with it. The theorem holds for every Markov trace family over L with this z, and one exists. Lean's n ≥ 1 generators are the page's n ≥ 2.
 
 Suggestions, not conditions: (a) item 2 "sends σ_i ↦ σ_i^{-1}, for any i" can be read as "for all i at once"; the proved, stronger statement is "for even one i". (b) `prop:markov-trace-hecke-functional` counts m generators in H_m and numbers them from 0, this page has n - 1 from 1; half a sentence would help where the trace is cited.
+
+2026-12-27: the reader's two wording suggestions are in, head 9ba26508f0. Waits for the owner's card.
