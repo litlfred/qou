@@ -5,7 +5,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Normed.Field.Lemmas
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Topology.Compactification.OnePoint.Basic
+import MathlibExt.OnePointInversion
 
 /-!
 # Inversion of the Riemann sphere
@@ -36,14 +36,7 @@ def infinity : Sphere := (∞ : OnePoint ℂ)
 /-- The inclusion of the plane. -/
 def ofPlane (z : ℂ) : Sphere := (z : OnePoint ℂ)
 
-/-- Inversion. -/
-noncomputable def inversion : OnePoint ℂ → OnePoint ℂ :=
-  fun z => z.elim ((0 : ℂ) : OnePoint ℂ) fun w => if w = 0 then ∞ else ((w⁻¹ : ℂ) : OnePoint ℂ)
-
-theorem continuous_inv : Continuous inversion := by
-  have h0 : ∀ w : ℂ, inversion w = if w = 0 then ∞ else ((w⁻¹ : ℂ) : OnePoint ℂ) := fun _ => rfl
-  have hc : ∀ {w : ℂ}, w ≠ 0 → inversion w = ((w⁻¹ : ℂ) : OnePoint ℂ) := fun h => by
-    rw [h0, if_neg h]
+theorem continuous_inv : Continuous (inversion (K := ℂ)) := by
   refine continuous_iff_continuousAt.2 fun z => ?_
   induction z using OnePoint.rec with
   | infty =>
@@ -51,21 +44,20 @@ theorem continuous_inv : Continuous inversion := by
     refine ((OnePoint.continuous_coe.tendsto (0 : ℂ)).comp
       (tendsto_inv₀_cobounded (α := ℂ))).congr' ?_
     filter_upwards [Bornology.isBounded_singleton (x := (0 : ℂ))] with w hw
-    exact (hc hw).symm
+    exact (inversion_coe hw).symm
   | coe w =>
     rw [continuousAt_coe]
     rcases eq_or_ne w 0 with rfl | hw
     · rw [continuousAt_iff_punctured_nhds]
-      have h1 : (inversion ∘ ((↑) : ℂ → OnePoint ℂ)) 0 = ∞ := by
-        rw [Function.comp_apply, h0, if_pos rfl]
+      have h1 : (inversion ∘ ((↑) : ℂ → OnePoint ℂ)) 0 = ∞ := inversion_zero
       rw [h1]
       have h2 := tendsto_coe_infty (X := ℂ)
       rw [coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact] at h2
       refine (h2.comp (tendsto_inv₀_nhdsWithin_ne_zero (α := ℂ))).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with v hv
-      exact (hc hv).symm
+      exact (inversion_coe hv).symm
     · refine (OnePoint.continuous_coe.continuousAt.comp (continuousAt_inv₀ hw)).congr ?_
       filter_upwards [isOpen_ne.mem_nhds hw] with v hv
-      exact (hc hv).symm
+      exact (inversion_coe hv).symm
 
 end MathlibExt.RiemannSphere

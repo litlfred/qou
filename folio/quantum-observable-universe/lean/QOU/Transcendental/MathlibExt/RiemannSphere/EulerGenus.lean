@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Formula
+import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMap
 import QOU.Transcendental.MathlibExt.RiemannSphere.SumMult
 import QOU.Transcendental.MathlibExt.SphereEuler
 
@@ -63,8 +64,8 @@ theorem euler_genus (k : Type) [CommRing k] [IsArtinianRing k] (X : CompactRiema
       have h1 : ∀ y, ord y F < 0 := fun y => by
         by_contra h2
         have h3 := hc y x
-        rw [meroMap_value (not_lt.1 h2), meroMap_pole hx] at h3
-        exact infinity_ne_ofPlane _ h3
+        rw [(meroMap_eq _ _).2 (not_lt.1 h2), (meroMap_eq _ _).1 hx] at h3
+        exact OnePoint.coe_ne_infty _ h3
       refine hF0 (inv_eq_zero.1 ?_)
       obtain ⟨c, hc'⟩ := const_of_ord_nonneg (F := F⁻¹) fun y => by
         rw [ord_inv hF0]; have := h1 y; omega

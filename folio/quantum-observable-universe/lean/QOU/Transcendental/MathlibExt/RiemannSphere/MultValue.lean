@@ -1,9 +1,10 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
-import QOU.Transcendental.MathlibExt.CompactSurface.Differential
+import QOU.Transcendental.MathlibExt.CompactSurface.Lift
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.LocalForm
-import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMap
+import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMapEq
+import QOU.Transcendental.MathlibExt.RiemannSphere.OrderRegularSub
 
 /-!
 # The multiplicity of a meromorphic function at a point with a finite value
@@ -27,33 +28,7 @@ universe u
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [ConnectedSpace X]
 
-/-- The order of vanishing of an analytic function, from its order as a meromorphic function. -/
-theorem natOrder_of_meromorphicOrder {g : ℂ → ℂ} {z : ℂ} {n : ℤ} (hg : AnalyticAt ℂ g z)
-    (h : meromorphicOrderAt g z = (n : WithTop ℤ)) : (analyticOrderNatAt g z : ℤ) = n := by
-  rw [hg.meromorphicOrderAt_eq] at h
-  unfold analyticOrderNatAt
-  cases h0 : analyticOrderAt g z with
-  | top => rw [h0] at h; exact absurd h.symm (WithTop.coe_ne_top)
-  | coe m =>
-    rw [h0] at h
-    exact WithTop.coe_injective h
-
-/-- The order of vanishing of the holomorphic representative at a point, less its value there. -/
-theorem order_regular_sub {F : Mero X} {x : X} (h : 0 ≤ ord x F)
-    (hF : F - algebraMap ℂ _ (regular F x) ≠ 0) :
-    (analyticOrderNatAt (fun z => regular F ((chartAt ℂ x).symm z) - regular F x)
-      (chartAt ℂ x x) : ℤ) = ord x (F - algebraMap ℂ _ (regular F x)) := by
-  refine natOrder_of_meromorphicOrder
-    (((regular_spec F (mk_rep F) x).2 h).sub analyticAt_const) ?_
-  have h1 : mk (rep F - algebraMap ℂ (merFun X) (regular F x)) =
-      F - algebraMap ℂ _ (regular F x) := by rw [map_sub, mk_rep, mk.commutes]
-  rw [← ordAt_eq_of_mk h1 hF x]
-  refine meromorphicOrderAt_congr ?_
-  have h2 := (eventually_coordinate (mem_chart_source ℂ x)).2 (regular_spec F (mk_rep F) x).1
-  filter_upwards [h2] with z hz
-  rw [hz]
-  rfl
-
+/-- The multiplicity at a point with a finite value is the order of `F - F(x)`. -/
 theorem mult_value {F : Mero X} {x : X} (h : 0 ≤ ord x F)
     (hF : F - algebraMap ℂ _ (regular F x) ≠ 0) :
     (mult (meroMap F) x : ℤ) = ord x (F - algebraMap ℂ _ (regular F x)) := by
@@ -65,7 +40,7 @@ theorem mult_value {F : Mero X} {x : X} (h : 0 ≤ ord x F)
     rw [ContinuousAt, (chartAt ℂ x).left_inv (mem_chart_source ℂ x)] at this
     exact this.eventually (eventually_ord_nonneg h)
   filter_upwards [h5] with z hz
-  rw [coord, meroMap_value h, chartAt_ofPlane, meroMap_value hz, chartZero_ofPlane,
-    chartZero_ofPlane]
+  rw [coord, (meroMap_eq _ _).2 h, (meroMap_eq _ _).2 hz]
+  exact congrArg₂ _ (charts.2.1 _) (charts.2.1 _)
 
 end MathlibExt.RiemannSphere

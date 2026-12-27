@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.electrical_braid",
+  "leanRef": "qou:MathlibExt.Electrical.electrical_braid_relation",
   "text": "electrical-braid-relation-proof.md",
   "provenance": "authored"
 }

@@ -2,7 +2,8 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.LocalForm
-import QOU.Transcendental.MathlibExt.RiemannSphere.MultValue
+import QOU.Transcendental.MathlibExt.RiemannSphere.MeroMapEventually
+import QOU.Transcendental.MathlibExt.RiemannSphere.OrderRegularSub
 
 /-!
 # The multiplicity of a meromorphic function at a pole
@@ -45,9 +46,10 @@ theorem mult_pole {F : Mero X} {x : X} (h : ord x F < 0) :
     exact this.eventually (meroMap_eventually h)
   filter_upwards [h5] with z hz
   have hc : ∀ w, chartInfinity (chartInfinity.symm w) = w := fun w =>
-    chartInfinity.right_inv (by rw [chartInfinity_target]; exact mem_univ w)
-  have h6 : meroMap F x = infinity := meroMap_pole h
+    chartInfinity.right_inv (by rw [charts.2.2.2]; exact mem_univ w)
+  have h6 : meroMap F x = infinity := (meroMap_eq _ _).1 h
   have h7 : infinity = chartInfinity.symm (0 : ℂ) := inversion_zero.symm
-  rw [coord, h6, chartAt_infinity, hz, hc, h7, hc, h2]
+  rw [coord, h6, hz, h2]
+  exact congrArg₂ _ (hc _) ((congrArg chartInfinity h7).trans (hc 0))
 
 end MathlibExt.RiemannSphere
