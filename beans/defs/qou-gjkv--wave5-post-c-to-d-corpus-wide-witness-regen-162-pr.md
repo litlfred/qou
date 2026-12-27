@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T03:14:24Z
-updated_at: 2026-12-27T15:20:00Z
+updated_at: 2026-12-27T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -320,3 +320,12 @@ Corpus-wide, 136 live witnesses still carry computedAt before 2026-08-10, i.e. o
 ## 2026-12-27 15:20Z owner card "Check convention dependence first" + static trace
 Static import-cone trace of the producers of the 136 pre-2026-08-10 witnesses (origin/main 527b0f187b, no code run). Producer = a computations/*.py whose source names the witness file. A cone "reaches z" when a module in it (comments and docstrings stripped) names the Markov parameter or trace (q³/(q²+1), markov trace, tr_M, y_lambda, wedderburn_jones_markov, Ocneanu, pyhecke / hecke_engine). `_path_bridge.py` is excluded as a hub: it is a sys.path helper, and counting it made 67 false hits.
 Result: **48 reach z, 63 do not, 25 have no producer found** (retired, or the filename is built at run time). Heuristic, not a proof of independence. Table: /mnt/project-files/slice3/z-cone-trace.tsv. Next: re-run the 48 measure-only (commit nothing) and report the moved values.
+
+## 2026-12-27 16:20Z measure-only re-run of the 48 z-reaching producers (nothing committed)
+On origin/main 527b0f187b in a throwaway worktree, PYTHONPATH=computations, ≤400 s per producer, tree restored after each run. Table: /mnt/project-files/slice3/z-rerun-results.tsv.
+- **identical 10, moved 18, failed 15, timed out 5.** Ignored as volatile: computedAt, commitSha, scriptHash, durationMs, timestamps.
+- Moved with sign flips (look at these first): constit-factor-residual-phase5k (40 fields, 10 flips), habiro-neutron-cross-check (29, 5), binding-reeb-ratio-rho-free (13, 2), probe-4f-h3-sigma-avg-asymmetry (20, 2), derive-binding-bond-type (21, 1), habiro-pochhammer-bridge (10, 1).
+- Moved, no flips: atom-vhyp-bar-trace-test, rho-k-proton-substrate-audit, he-nu-sdp-selfconjugate-candidate, qbeta-ck-local-taylor-around-u0-probe, quark-mass-extraction-stage1 (max rel 1.3 %), vol-density-per-block-wiring, toroidal-level-selection-hopf-probe (1 non-numeric field). Five read "from zero" (a field was 0 before): i2-probe-only-audit (1011 fields), binding-ghost-gram-quadratic, derived-chi-catalogue-production-wire-demo, meson-h6-typed-trace, qbeta-markov-trace-compute-accuracy-diagnostic.
+- Failed. Guards working by design: 3 qbeta Habiro probes (AmDifferenceInvalid), probe-convention-d-vs-c-borromean (the raw-float64 guard), y-lambda-tower-infra (its 1e-60 gate). Missing package here: matplotlib, snappy. Real defects: finite-q-volume-conjecture-probe (NameError vol41), probe-collective-binding-residual (unpack), habiro-q-difference-mode-solve (sympy PolynomialError), term6-habiro-residue-mpfr-50dps (li2q series diverges at |z|=1.08). No message: derived-chi-catalogue-bridge-factor-omega, ground-state-ordering-a3, qbeta-udeform-map-constraint, qbeta-closed-form-wiring-n4-to-n10.
+- Timeout: codata-2022-validation-masses, helium4-mu4-cluster-moment, gs-filtration-binding-components, nh-basis-shift, gram-qtrace-hutchinson-probe.
+Which ruling caused each move (C to D, proton pin, CODATA 2022, ordering) is not separated here.
