@@ -1,8 +1,8 @@
 {
   "engine": "flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T12:39:43.917362+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-26T16:46:16.734153+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "sympy_stage_t2_all_8_polynomial_defects_zero",
@@ -70,8 +70,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -99,7 +102,7 @@
       "fitted_parameters": 0,
       "selected": "none",
       "lean_module": "QOU.StandardModel.QOUSubstrateQCDSumRulesAndAxionBridge",
-      "elapsed_ms": 157
+      "elapsed_ms": 114
     },
     "symbolic_verification": {
       "p1_conformal_o1_cancellation": 0,
@@ -123,7 +126,7 @@
       "K1_conformal_su3": "0.9811707094787828561992144845343499722949588770214966453768146660255146173589392705594",
       "beta0_nf3": "2.250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "beta0_nf5": "1.916666666666666666666666666666666666666666666666666666666666666666666666666666666667",
-      "delta_conformal_o2_MZ": "-0.002639732898417760345436276194963424841370914912234747469779127460566825032268359266956"
+      "delta_conformal_o2_MZ": "-0.002639732898271971385591753706947248749126740188203397857255348897569191227007129431798"
     },
     "pillar2_spectral_sumrules_and_em_pion_85dps": {
       "f_pi_hq_MeV": "92.96560873689126634242797536832988983660320141092236587114578103077772132487701544988",

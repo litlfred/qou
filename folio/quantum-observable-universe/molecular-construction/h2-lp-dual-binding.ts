@@ -1,40 +1,34 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
- * LP dual binding optimization for H₂.
+ * H₂: the interleaved ordering is least among the orderings that keep the
+ * covalent constraint, and it lies below two separate atoms.
  */
-export default conjecture({
-  label: "conj:h2-lp-dual-binding",
-  renamedFrom: ["prop:h2-lp-dual-binding"],
-  lean: { ref: "qou:QOU.Observations.h2_lp_dual_binding", validation: "not_checked" },
-  title: "LP dual gives optimal $H_2$ binding",
-  uses: [
-    "conj:q-integer-mass-formula",
-    "def:h2-molecular-braid",
-    "prop:shell-filling-rule",
-  ],
-  tags: ["H2", "LP-dual", "binding", "optimal"],
-  computation: {
-    engine: "python",
-    script: "computations/h2-integer-lp.py",
-    witness: [
-      "computations/h2-integer-lp.witness.json",
-      "computations/h2-molecular-binding.witness.json",
-    ],
-    status: "failed",
-    // status was "verified" until 2026-08-23; the cited witness's own
-    // `allPassed` is false (H2 binding energy within 5% of observed (no calibration)). Per ComputationStatus,
-    // "failed" = script ran, witness does NOT match expected values.
-    // Nothing compared the two until scripts/check-computation-status.py.,
+export default proposition({
+  label: "prop:h2-lp-dual-binding",
+  proofs: ["prf:h2-lp-dual-binding"],
+  renamedFrom: ["conj:h2-lp-dual-binding"],
+  lean: {
+    ref: "qou:QOU.Molecular.SelectionStatements.h2_interleaved_least",
+    validation: "not_checked",
   },
+  title: "The interleaved ordering of $H_2$ is least and binds",
+  uses: ["def:h2-molecular-braid", "rem:molecular-crossing-table"],
+  tags: ["H2", "LP-dual", "binding", "optimal"],
   authorNotes: [
-    { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): hypothesis class H2GroundStateSelection (no instance)" },
     {
       kind: "status",
-      date: "2026-12-07",
+      date: "2026-12-27",
       body:
-        "**Open conjecture, tracked by bean `qou-fycw`.** The selection claim is not proved; "+
-        "the bean records what remains open.",
+        "Proved over an ordered commutative ring (bean `qou-fycw`, `docs/audits/2026-12-27-molecular-ordering-selection.md`). " +
+        "Owner card 2026-12-27: \"Change all five, merge when green\".",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-27",
+      body:
+        "The witnesses `h2-integer-lp` and `h2-molecular-binding` compare a computed binding energy with the measured one and do not pass. " +
+        "That comparison is not part of this statement, so the block no longer carries them.",
     },
   ],
 });

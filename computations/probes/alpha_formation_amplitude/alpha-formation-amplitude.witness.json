@@ -18,7 +18,7 @@
   "R_touch_fm": "8.8049767",
   "c2": "7.8660492622e-7",
   "S_th_wigner": "4.5239344e-8",
-  "S_req_212Po": "0.44714998",
+  "S_req_212Po": "0.44714999",
   "d_dex": "-6.99494",
   "d_c2_dex": "-5.7547"
  },
@@ -31,8 +31,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-27T11:02:41.122054+00:00",
+ "computedAt": "2026-12-26T15:38:54.847612+00:00",
  "scriptFile": "alpha_formation_amplitude_probe.py",
- "scriptHash": "b4dc933ea668",
- "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
+ "scriptHash": "a1d6ca27d430",
+ "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
 }

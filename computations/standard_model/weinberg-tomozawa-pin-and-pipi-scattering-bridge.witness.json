@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "0.9.0",
-  "computedAt": "2026-12-27T12:19:05.584086+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "computedAt": "2026-12-26T14:12:11.707019+00:00",
+  "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
   "assertions": [
     {
       "name": "stage_t2_symbolic_8_identities_zero_defects",
@@ -102,7 +102,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 11,
   "computation": "weinberg-tomozawa-pin-and-pipi-scattering-bridge",
   "scriptFile": "weinberg_tomozawa_pin_and_pipi_scattering_probe.py",
   "scriptHash": "a2dc58e1c16d",

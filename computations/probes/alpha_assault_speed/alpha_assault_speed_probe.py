@@ -99,13 +99,18 @@ def main() -> int:
                 "S_required_flat": t_f / t_exp, "speed_ratio": kin / k,
                 "well_depth_MeV": depth})
         po = next(x for x in rows if x["nuclide"] == "210Po")
+        # The Mayer-Jensen joint rule's 210Po error, read from the alpha-decay probe that computed it.
+        po_mj_dex_err = mp.mpf(json.loads((_ROOT / "computations" / "probes" / "alpha_decay_n126_and_derived_qalpha"
+                                           / "alpha_decay_n126_qalpha_probe.witness.json").read_text(encoding="utf-8"))
+                               ["data"]["part_b_n126_preformation_mechanisms"]["mayer_jensen_combinatorial"]
+                               ["Po210_T_half_S_MJ_joint_dex_err"])
         checks = {
             "A1_shorter_by_half_dex": all(x["dex_before"] - x["dex_flat"] >= mp.mpf("0.5") for x in rows),
             "A2_all_S_below_one": all(x["S_required_flat"] < 1 for x in rows),
             "A3_arms_within_0.15_dex": all(
                 abs(x["dex_flat"] - x["dex_oscillator"]) <= mp.mpf("0.15") for x in rows),
             "A4_po210_rule_worse_by_0.4_dex":
-                abs(po["dex_flat"] + mp.log10(20)) - abs(mp.mpf("0.0437312660073277")) > mp.mpf("0.4"),
+                abs(po["dex_flat"] + mp.log10(20)) - abs(po_mj_dex_err) > mp.mpf("0.4"),
         }
         out = {"bean": "qou-pw9z", "preregistration": "PREREGISTRATION.md", "dps": DPS,
                "po210_with_S_one_twentieth_dex": fmt(po["dex_flat"] + mp.log10(20), dps=12),

@@ -60,9 +60,10 @@ discipline `(Cal_e, Cal_q, Cal_pi)`:
      on `R × R`) — proving exact Young-content eigenvalues `(q², q⁴)` on `(3)`, `(q⁻², q⁻⁴)` on
      `(1,1,1)`, and simultaneous eigenvectors `v_+ = (q + q⁻¹, 1)` (`(q², q⁻²)`) and `v_- = (0, 1)`
      (`(q⁻², q²)`) on `(2,1)` with `J_2 + J_3 = (q² + q⁻²) · I_2` and `J_2 J_3 = I_2`.
-   - Proves strict ordering of the vector (`1⁻⁻` / `1⁻`) vs pseudoscalar (`0⁻⁺` / `0⁻`) spin-hyperfine
-     eigenvalues across every patch `q(x) > 1`, derives the cleared heavy-quark hyperfine cross-ratio
-     identity cancelling the universal Jucys–Murphy eigenvalue gap `(q² - q⁻²)`, and isolates the
+   - Proves strict ordering of the two-strand `J_2` channel eigenvalues `q²` (three-dimensional channel)
+     and `q⁻²` (one-dimensional channel), an isospin gap on the weak doublet, across every
+     patch `q(x) > 1`, derives the cleared heavy-quark hyperfine cross-ratio identity cancelling the
+     common eigenvalue gap `(q² - q⁻²)`, and isolates the
      zero-instance premise carrier `HeavyMesonJucysMurphyHyperfine4CPremise`
      (`selected = "none"`, `fitted_parameters = 0`).
 
@@ -76,17 +77,6 @@ discipline `(Cal_e, Cal_q, Cal_pi)`:
 -/
 
 namespace QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine
-
-/-- Constructive ordered-ring helper: deduce `0 < b` from `0 < a` and `0 < a * b`. -/
-private lemma pos_of_pos_mul_pos
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hab : 0 < a * b) : 0 < b := by
-  rcases lt_or_ge 0 b with hb | hb_le
-  · exact hb
-  · exfalso
-    have hmul_le : a * b ≤ a * 0 := mul_le_mul_of_nonneg_left hb_le (le_of_lt ha)
-    rw [mul_zero] at hmul_le
-    exact not_lt_of_ge hmul_le hab
 
 /-! ## §1. Sub-Wall `4-B`: One-Body vs Two-Body Charge-Square Asymmetry & Cottingham Sign Opposition -/
 
@@ -189,10 +179,10 @@ theorem cottingham_strong_isospin_sign_opposition_and_chiral_crossing
       dm_strong = dm_np + (-dE_em) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < q_inv := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < q_inv := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hqi_lt1 : q_inv < 1 := by
     have hs : q * (1 - q_inv) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   have hgap : 0 < q - q_inv := by linarith
   have hgap2 : 0 < q ^ 2 - q_inv ^ 2 := by
     have hfac : q ^ 2 - q_inv ^ 2 = (q - q_inv) * (q + q_inv) := by ring
@@ -244,16 +234,16 @@ theorem cleared_cottingham_kaplan_manohar_ratio_bridge
       rw [← h_lin]
       exact h_lhs_pos
     have hSud_pos : 0 < m_u + m_d :=
-      pos_of_pos_mul_pos (by linarith) h_rhs_pos
+      pos_of_mul_pos_right h_rhs_pos (le_of_lt (by linarith))
     have h_2mu_scaled :
         (4 * Q_sq) * (2 * m_u) = (4 * Q_sq - S_rat ^ 2 + 1) * (m_u + m_d) := by
       linear_combination -h_lin
     have h_prod_pos : 0 < (4 * Q_sq) * (2 * m_u) := by
       rw [h_2mu_scaled]
       exact mul_pos (by linarith) hSud_pos
-    have h_2mu_pos : 0 < 2 * m_u := pos_of_pos_mul_pos h4Q_pos h_prod_pos
+    have h_2mu_pos : 0 < 2 * m_u := pos_of_mul_pos_right h_prod_pos h4Q_pos.le
     have h2_pos : (0 : R) < 2 := by norm_num
-    have hmu_pos : 0 < m_u := pos_of_pos_mul_pos h2_pos h_2mu_pos
+    have hmu_pos : 0 < m_u := pos_of_mul_pos_right h_2mu_pos h2_pos.le
     have hmu_lt_md : m_u < m_d := by linarith
     exact ⟨hSud_pos, hmu_pos, hmu_lt_md⟩
 
@@ -696,12 +686,13 @@ theorem jucys_murphy_young_content_spectrum_all_irreps {R : Type*} [CommRing R]
   · rw [hHookJ2]; simp only [end2Act]; refine Prod.ext (by ring) (by ring)
   · rw [hHookJ3]; simp only [end2Act]; refine Prod.ext (by ring) (by ring)
 
-/-- **Strict Ordering of Vector vs Pseudoscalar Spin-Hyperfine Eigenvalues & Cleared Heavy-Quark
+/-- **Strict Ordering of the Two-Strand Channel Eigenvalues & Cleared Heavy-Quark
 Hyperfine Cross-Ratio Identity (`Sub-Wall 4-C`):**
 Over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`, on every spacetime patch with `1 < q`
 and `q * q_inv = 1`:
-1. The 2-strand vector (`1⁻⁻` / `1⁻`, `J_2 = q²`) minus pseudoscalar (`0⁻⁺` / `0⁻`, `J_2 = q⁻²`)
-   Jucys–Murphy spin-hyperfine eigenvalue gap satisfies
+1. The gap between the 2-strand `J_2` eigenvalues `q²` (three-dimensional channel of `V ⊗ V`) and `q⁻²`
+   (one-dimensional channel) satisfies the relation below. On the weak doublet `V` it is an isospin gap;
+   no spin factor on a quark strand is derived.
    `q² - q⁻² = (q - q⁻¹)(q + q⁻¹) > 0`;
 2. The three `H_3(R, q)` central `J_2 + J_3` eigenvalues satisfy the strict hierarchy
    `q⁻² + q⁻⁴ < q² + q⁻² < q² + q⁴` (`(1,1,1) < (2,1) < (3)`);
@@ -722,10 +713,10 @@ theorem heavy_meson_hyperfine_gap_ordering_and_cross_ratio
         m_Q1 * m_qbar1 * wf2 * dM1 = m_Q2 * m_qbar2 * wf1 * dM2)) := by
   have h1 : (0 : R) < 1 := zero_lt_one
   have hq_pos : 0 < q := lt_trans h1 hq_gt1
-  have hqi_pos : 0 < q_inv := pos_of_pos_mul_pos hq_pos (by rw [hq]; exact h1)
+  have hqi_pos : 0 < q_inv := pos_of_mul_pos_right (by rw [hq]; exact h1) hq_pos.le
   have hqi_lt1 : q_inv < 1 := by
     have hs : q * (1 - q_inv) = q - 1 := by linear_combination -hq
-    exact sub_pos.mp (pos_of_pos_mul_pos hq_pos (by rw [hs]; linarith))
+    exact sub_pos.mp (pos_of_mul_pos_right (by rw [hs]; linarith) hq_pos.le)
   have hqi2_pos : 0 < q_inv ^ 2 := pow_pos hqi_pos 2
   have hqi2_lt_qi : q_inv ^ 2 < q_inv := by
     have hsub : q_inv - q_inv ^ 2 = q_inv * (1 - q_inv) := by ring

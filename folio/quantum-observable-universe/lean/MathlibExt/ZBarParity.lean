@@ -96,10 +96,11 @@ theorem z_bar_invariant (s si : R) (h : s * si = 1) :
 theorem z_bar_invariant_field {F : Type*} [Field F] (s : F) (hs : s ≠ 0) :
     s⁻¹ / (1 + s⁻¹ ^ 2) = s / (1 + s ^ 2) := by
   have key : 1 + s⁻¹ ^ 2 = (1 + s ^ 2) / s ^ 2 := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-s*s⁻¹ - 1) * (mul_inv_cancel₀ hs)
   have hmul : s⁻¹ * s ^ 2 = s := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (s) * (mul_inv_cancel₀ hs)
   rw [key, div_div_eq_mul_div, hmul]
 
 /-! ## §1b. **Convention D** (`z_D = q³/(q²+1)`) — the canonical Markov parameter
@@ -219,13 +220,14 @@ theorem bar_even_and_odd_two_mul_eq_zero (a : R)
   have h : a = -a := heven.symm.trans hodd
   linear_combination h
 
-/-- **The exclusion (`Field` form): a bar-even scalar cannot equal a bar-odd
-    NONZERO element in characteristic ≠ 2.** Applied to the keystone: every
+/-- **The exclusion (domain form, so in particular over any field): a bar-even scalar cannot
+    equal a bar-odd NONZERO element in characteristic ≠ 2.** Applied to the keystone: every
     scalar functional of `z` alone is bar-even (§1 + §4 closure), while the
     kernel's leading coefficient `a₁ = −c₃` is bar-odd
     (`QBetaCKRecursionKernelConstraints.ck_a1_bar_odd_of_c3_odd`) and empirically
     nonzero — so `a₁` is NOT a scalar functional of `z` alone. -/
-theorem bar_even_ne_bar_odd_of_ne_zero {F : Type*} [Field F] (σF : F →+* F)
+theorem bar_even_ne_bar_odd_of_ne_zero {F : Type*} [CommRing F] [NoZeroDivisors F]
+    (σF : F →+* F)
     (a : F) (heven : σF a = a) (hodd : σF a = -a)
     (h2 : (2 : F) ≠ 0) : a = 0 := by
   have h := bar_even_and_odd_two_mul_eq_zero σF a heven hodd

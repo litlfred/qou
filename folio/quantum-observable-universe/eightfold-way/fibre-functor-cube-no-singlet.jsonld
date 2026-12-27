@@ -14,10 +14,7 @@
   "kind": "proposition",
   "title": "No fibre functor of one fibre gives the baryon singlet",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group"
-  ],
-  "cites": [
-    "references/bichon2003"
+    "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms"
   ],
   "tags": [
     "eightfold-way",
@@ -25,7 +22,7 @@
     "fibre-functor",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.Eightfold.FibreFunctorDimension.no_one_dimensional_summand_of_cube",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.no_summand_of_rank_one",
   "text": "fibre-functor-cube-no-singlet.md",
   "provenance": "authored"
 }

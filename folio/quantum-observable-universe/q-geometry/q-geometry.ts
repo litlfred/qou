@@ -93,6 +93,8 @@ export default chapter({
       blocks: [
         "podles-spinor-curvature-trace",
         "podles-spinor-curvature-trace-proof",
+        "reeb-clifford-weitzenbock",
+        "reeb-clifford-weitzenbock-proof",
         "categorical-lichnerowicz",
         "categorical-lichnerowicz-conjecture",
         "categorical-lichnerowicz-proof",
@@ -173,6 +175,8 @@ export default chapter({
       label: "sec:q-geometry-knot-volumes",
       renamedFrom: ["sec:ideal-sines-five-two-saddle-collision"],
       blocks: [
+        "gluing-criterion",
+        "gluing-criterion-proof",
         "gluing-equations-do-not-detect-hyperbolicity",
         "gluing-equations-do-not-detect-hyperbolicity-proof",
         "gluing-certification-mechanical-reach",
@@ -195,6 +199,14 @@ export default chapter({
         "five-two-level-seven-log-correction",
         "figure-eight-leading-complex-volume",
         "figure-eight-quartic-complex-volume",
+      ],
+    }),
+    section({
+      title: "$q$-difference modules over $K((z))$",
+      label: "sec:q-difference-modules",
+      blocks: [
+        "van-der-put-reversat-irreducible-q-difference-modules",
+        "van-der-put-reversat-irreducible-q-difference-modules-proof",
       ],
     }),
     section({

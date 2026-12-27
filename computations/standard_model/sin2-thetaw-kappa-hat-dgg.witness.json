@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:37:24.805418+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:37:36.529690+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "transcription_check_dgg_eq44",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 210,
+  "durationMs": 319,
   "computation": "sin2-thetaw-kappa-hat-dgg",
   "scriptFile": "sin2_thetaw_kappa_hat_dgg.py",
-  "scriptHash": "46a087256420",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "b0a58dd9a0f0",
+  "scriptCommitSha": "ba01481496793649dfa1df36ceb37ab05c386d8a",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 50,
@@ -38,8 +38,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -65,12 +68,12 @@
     },
     "inputs": {
       "MW_GeV": {
-        "value": "80.239672382713662161127526688873198462627642737144",
+        "value": "80.239672397422243315977978755644389984342112557259",
         "status": "QOU",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "MZ_GeV": {
-        "value": "91.056541801786658468611969633180586733470738224926",
+        "value": "91.056541818478059305639126617452092723216890986270",
         "status": "QOU",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
@@ -80,27 +83,27 @@
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "inv_alpha_0": {
-        "value": "137.03599917369576068487082888165490093696745523010",
+        "value": "137.03599912695091242017270049642000673995567550572",
         "status": "QOU Form B",
         "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       },
       "mt_pole_GeV": {
-        "value": "172.51353889245786040088463349016748415248267908129",
+        "value": "172.51353891882032458334553651432309379757887063742",
         "status": "QOU top row arm y_t(M_R) = g_U, N_H = 2 (row is Selected)",
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
       "mH_pole_GeV": {
-        "value": "125.12540454084797092509427933068588013452644208478",
+        "value": "125.12417282055364218721583795042113996752469252058",
         "status": "QOU 2-loop H3-mean pole (the only QOU pole-mass Higgs value)",
         "source": "computations/standard_model/higgs-quartic-plancherel-rg.witness.json"
       },
       "alpha_s_MZ": {
-        "value": "0.11765781696328135956602602248565993626599415920179",
+        "value": "0.11765781696003365496488695616950306883821921686780",
         "status": "QOU 2L-4L bracket midpoint; its row is Selected (measured charm and bottom masses enter as thresholds)",
         "source": "computations/standard_model/strong-coupling-upward-rg-audit.witness.json"
       },
       "mb_msbar_GeV": {
-        "value": "4.0965614203228324776962953977430333425828370406497",
+        "value": "4.0965614202658056886637210311257764033843364976532",
         "status": "QOU m_b(m_b), Pati-Salam k = 7 threshold arm",
         "source": "computations/standard_model/heavy-quark-unification-rg.witness.json"
       },
@@ -114,29 +117,29 @@
         "status": "EXTERNAL, used only to rescale the DGG eq. (43) alpha-hat fit to QOU alpha(0)"
       },
       "inv_alpha_hat_ND_MZ": {
-        "value": "128.08741926623188523259670258001016291820959390087",
+        "value": "128.08741921410945551703740682303880463675322407751",
         "status": "derived (DGG eq. 43 fit at the inputs above)"
       }
     },
     "result": {
-      "s2hat_Z_MSbar_decoupled": "0.23124971008656026629267041946899963462125243756616",
-      "s2hat_ND": "0.23145233123807529021626122729328077460263313377123",
-      "kappa_hat_Z": "1.0347945912771251931586349922778264298097572495996",
-      "kappa_hat_ND": "1.0357012789939988986733450862871700198413661824764",
-      "Y_total": "0.010274361283777148931401643810440904538897883371208",
-      "Y1": "0.012108936266711936461243499572605781302851037861452",
-      "Y1_bosonic": "0.0032241767833869125115697695919364039228673104681284",
-      "Y1_fermionic": "0.0088847594833250239496737299806693773799837273933231",
-      "Y_higher_order": "-0.0018345749829347875298418557621648767639531544902436",
-      "top_decoupling_shift": "-0.00020262115151502392359080782428113998138069620507418"
+      "s2hat_Z_MSbar_decoupled": "0.23124971634790203989989422704692471617131462273082",
+      "s2hat_ND": "0.23145233749066415990211791464994365552652130249261",
+      "kappa_hat_Z": "1.0347946192953337307650765787014736666430601313022",
+      "kappa_hat_ND": "1.0357013069730400028053460256346818986443531589932",
+      "Y_total": "0.010274369335779339828376642893545705107782932342589",
+      "Y1": "0.012108944290934316978389836933008075508871979132449",
+      "Y1_bosonic": "0.0032241851179322818607732270799353856550147382009775",
+      "Y1_fermionic": "0.0088847591730020351176166098530726898538572409314714",
+      "Y_higher_order": "-0.0018345749551549771500131940394623704010890467898594",
+      "top_decoupling_shift": "-0.00020262114276212000222368760301893935520667976178474"
     },
     "theory_error_budget_preregistered": {
-      "a_fit_accuracy": "0.0000059837313269769442161995849027216205073062969197181",
-      "b_missing_orders_10pct_Yho": "0.00014245951313662455382195094416888736019397407826325",
-      "c_alpha_alpha_s_in_decoupling": "0.0000075884957047511725540396695746976005351781182751510",
+      "a_fit_accuracy": "0.0000059837360164185964805921004202187812002224234607512",
+      "b_missing_orders_10pct_Yho": "0.00014245951097945011366508598779927700761695518243748",
+      "c_alpha_alpha_s_in_decoupling": "0.0000075884953767310455915219644628019096294067959500050",
       "d_transcription": "0.00000051560659941069308423695653039153896602277145950390",
-      "total": "0.00014278784626481321059643127428336962425348627004488",
-      "parametric_external_delta_alpha_had_1sigma": "0.00000057991193622671470169221664879661848576360906246763"
+      "total": "0.00014278784429168428653144444011754720310700616514507",
+      "parametric_external_delta_alpha_had_1sigma": "0.00000057991234227298079161245213441784026693777723655981"
     },
     "port_notes": {
       "source": "kappa_dgg.py / kappa_route.py (preregistered 2026-12-18, mpmath 30 dps)",
@@ -149,55 +152,55 @@
       "abs_diff": "0.00000051560659941069308423695653039153896602277145950390"
     },
     "sensitivities_shift_of_s2hat_Z": {
-      "delta_alpha_had_plus_1sigma_external": "0.00000057991193622671470169221664879661848576360906246763",
-      "alpha_s_qou_band_low_0p11730": "0.0000031508990359598586310039673610716063725818900010959",
-      "alpha_s_qou_band_high_0p11859": "-0.0000082086959357656225901599593051362640460014607941746",
-      "m_t_plus_1_GeV": "0.000083320825325955540424933038291652433403968119158859",
-      "m_b_4p8_pole": "-0.0000030028885692031428999534133853872612242345862068200",
-      "mu_91p1876": "0.0000074680342454935031806878433298987275048507332838399",
-      "higher_orders_dropped_pure_one_loop": "0.0013958490138835182504396548598714381366593297230403"
+      "delta_alpha_had_plus_1sigma_external": "0.00000057991234227298079161245213441784026693777723655981",
+      "alpha_s_qou_band_low_0p11730": "0.0000031508990745184114621860961793224139476524149651382",
+      "alpha_s_qou_band_high_0p11859": "-0.0000082086961393254274576317086139954048621927175289596",
+      "m_t_plus_1_GeV": "0.000083320824656470805942938784883038288980014558793241",
+      "m_b_4p8_pole": "-0.0000030028885876545087677704634079337016817055087528318",
+      "mu_91p1876": "0.0000074680334265275949314528132553661259943593604622512",
+      "higher_orders_dropped_pure_one_loop": "0.0013958490222820973906071602302499282157462777078900"
     },
     "comparison_boundary": {
       "pdg_s2hat_Z": "0.23122000000000000000000000000000000000000000000000",
       "pdg_s2hat_Z_unc": "0.000040000000000000000000000000000000000000000000000000",
       "source": "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json comparison_boundary_inputs",
-      "diff": "0.000029710086560266292670419468999634621252437566156345",
-      "rel": "0.00012849271931608983941881960470389508369707450115191",
-      "pull_sigma_pdg_only": "0.74275216400665731676048672499086553131093915390863",
-      "pull_sigma_pdg_theory_parametric": "0.20035680028841278490672596394872342969016074524118"
+      "diff": "0.000029716347902039899894227046924716171314622730823326",
+      "rel": "0.00012851979890165167327319023840807962682563243155145",
+      "pull_sigma_pdg_only": "0.74290869755099749735567617311790428286556827058315",
+      "pull_sigma_pdg_theory_parametric": "0.20039902765194714001861846618446761052330159669728"
     },
     "upstream_witness_hashes": [
       {
         "path": "weinberg-two-stage-chiral-threshold.witness.json",
-        "sha256": "b88c57dbe7725e2975d26df5032670f621d4dbc75756c35a6221de00e61b7cb5",
-        "size_bytes": 306847,
-        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
-        "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
-        "computedAt": "2026-12-27T12:19:49.234930+00:00"
+        "sha256": "2e31c20d0e92e9b8c66d738e90448bfbd625429c10e400012866099727e3a9e5",
+        "size_bytes": 306819,
+        "commitSha": "e2ed2583bf1f056dc6539071888b8800eea1e386",
+        "scriptCommitSha": "364642bd5ac00e2bc273d5068d21136ccdeb319a",
+        "computedAt": "2026-12-19T12:01:32.061691+00:00"
       },
       {
         "path": "heavy-quark-unification-rg.witness.json",
-        "sha256": "4451e0abe719ee83402d17fcdd97fc108176b2c5c978fbdf9e467419a1c9d782",
-        "size_bytes": 96485,
-        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
-        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-27T12:20:03.951001+00:00"
+        "sha256": "2230970f9f6a96f56697eae264953525fcd50c75d8773a56e01fa4d4fb333b7f",
+        "size_bytes": 254049,
+        "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+        "scriptCommitSha": "6d9dd3e0ae5cdb47bd432f0e662cf6cb806a93fc",
+        "computedAt": "2026-12-26T14:07:22.617198+00:00"
       },
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
-        "sha256": "a6a710a255c8c2efdd6233f4efc3a868009703929e3276bad193efe530dc5453",
-        "size_bytes": 21129,
-        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
-        "scriptCommitSha": "730d0b8e26d95d30f09a36dd5656dccb6b7e9346",
-        "computedAt": "2026-12-27T12:37:02.420666+00:00"
+        "sha256": "8bc4505852d0a2b7a462c8c7e30890d6468a62d45f2a92eb6e63e4d80a2dd864",
+        "size_bytes": 23771,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
+        "computedAt": "2026-12-26T16:37:34.475177+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "71667659ead0d3e5447e1e5ec86612406c61aeae140f5b699c999fdb6b73f7a1",
+        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
         "size_bytes": 24245,
-        "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
-        "scriptCommitSha": "471da20717677d7ec5c14b2e378d0180f0510ef6",
-        "computedAt": "2026-12-27T12:19:50.266967+00:00"
+        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
+        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+        "computedAt": "2026-12-25T18:01:49.826606+00:00"
       }
     ]
   },

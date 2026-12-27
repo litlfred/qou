@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   label: "lem:brings-riemann-hurwitz",
-  lean: { ref: "qou:QOU.MassTheory.brings_riemann_hurwitz",
+  lean: { ref: "qou:QOU.MassTheory.brings_riemann_hurwitz_explicit",
     validation: "not_checked",
   },
   title: "Riemann--Hurwitz count for a degree-4 covering $\\Sigma_4 \\to \\mathbb{P}^1$",
@@ -10,6 +10,11 @@ export default lemma({
   uses: [],
   proofs: ["prf:brings-riemann-hurwitz"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-26",
+      body: "lean.ref repointed from `brings_riemann_hurwitz` (whose `[BringsRiemannHurwitzContext]` carried the degree and branch count it returned) to `brings_riemann_hurwitz_explicit`: explicit hypotheses on a `BranchedCoverData` (genera 4 and 0, degree 4, fibres as partitions with fewer than 4 parts, and the Riemann–Hurwitz formula as a stated structure field). Proves R_tot = 14, 5 ≤ b ≤ 14, and the (n₁, n₂, n₃) classification when b = 6. The Riemann–Hurwitz formula itself stays a hypothesis. The old theorem is kept (used by ConstructiveRRAndCellularHodgeBridge). Supersedes the 2026-11-22 caveat below. Axioms propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "caveat",
       date: "2026-11-22",

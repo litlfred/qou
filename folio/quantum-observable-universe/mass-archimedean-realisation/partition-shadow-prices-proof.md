@@ -8,4 +8,4 @@ The dual value depends only on $u_0$, so everything reduces to how large $u_0$ c
 
 **Item 3.** The target $N$ does not occur in the descriptions of items 1 and 2. In both, $g_\lambda u_\lambda\le g_\lambda-m\le g_\lambda$ because $m\ge0$, and dividing by $g_\lambda>0$ gives $u_\lambda\le1$.
 
-**Item 4.** Since $(q-q^{-1})^2\ge0$, we have $(q+q^{-1})^2\ge4$, so $[2]_q\ge2$, and likewise $q^2+q^{-2}\ge2$ gives $[3]_q\ge3$. Next, $[4]_q=[2]_q+q^3+q^{-3}\ge2$, and $[7]_q\ge1$ because its middle term is $1$ and the others are positive. The four numbers are therefore at least $4$, $8$, $6$ and $3$. By item 3 no price on a block with $g_\lambda\ne0$ can equal any of them. $\blacksquare$
+**Item 4.** Since $(q-q^{-1})^2\ge0$, one has $(q+q^{-1})^2\ge4$, so $[2]_q\ge2$, and likewise $q^2+q^{-2}\ge2$ gives $[3]_q\ge3$. Next, $[4]_q=[2]_q+q^3+q^{-3}\ge2$, and $[7]_q\ge1$ because its middle term is $1$ and the others are positive. The four numbers are therefore at least $4$, $8$, $6$ and $3$. By item 3 no price on a block with $g_\lambda\ne0$ can equal any of them. $\blacksquare$

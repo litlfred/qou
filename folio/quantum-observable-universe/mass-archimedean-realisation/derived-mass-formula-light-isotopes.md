@@ -8,10 +8,10 @@ $$
 \end{aligned}
 $$
 
-*where each term is taken from an earlier block, with no fitted parameter:*
+*where each term is taken from an earlier block, with no fitted parameter; the scale $\alpha$ is chosen, not derived:*
 
-- *$\alpha = m_e \cdot 8G$ (Borromean prefactor;
- [binding scale](#conj:binding-scale-catalan));*
+- *$\alpha = m_e \cdot 8G$ (the chosen
+ [Borromean energy scale](#def:binding-scale-catalan));*
 - *$\Phi_1, \Phi_2, \Phi_3$ extracted from per-generator transfer-matrix
  chains using only the inter-nucleon generators (positions $3k+2$ for
  $k = 0, \ldots, A{-}2$);*

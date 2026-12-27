@@ -217,7 +217,8 @@ theorem exists_eval_ne_zero_near_field {σ : Type*} [Fintype σ] {P : MvPolynomi
       mul_le_mul hvi_lt.le htm_le htm_pos.le hM.le
     have hMc : M * c = ε / 2 := by
       dsimp only [c]
-      field_simp
+      rw [mul_div_assoc', mul_comm 2 M]
+      exact mul_div_mul_left ε 2 hM.ne'
     linarith
   have hq0 : rayPoly P x v = 0 := poly_eq_zero_of_eval_seq_zero (rayPoly P x v) t hinj hz_ray
   have hev1 := eval_rayPoly P x v 1

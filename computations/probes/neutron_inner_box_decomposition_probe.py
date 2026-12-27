@@ -47,6 +47,7 @@ import mpmath as mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # noqa: E402  (CODATA 2022 table)
 
 COMPUTE_DPS = 40
 OUTPUT_DPS = 30
@@ -101,7 +102,7 @@ def main() -> int:
 
     # Comparison side: literature scales and hadronic constants.
     MZ = mp.mpf("91.1876")
-    mpr = mp.mpf("0.93827208816")
+    mpr = mp.mpf(_codata_value("proton mass energy equivalent in MeV")) / 1000  # GeV, CODATA 2022
     mA = mp.mpf("1.2")
     CB = mp.mpf("0.829")
     Ag = mp.mpf("-0.34")

@@ -344,7 +344,7 @@ witness) · `conditional` (Lean implication; hypothesis named, NOT established)
 | KC4 | `a₁ = √2·Φ₂` | conditional (hyp: phase relation + `Φ₁=√2`; `ck_a1_eq_sqrt2_phi2`) | see KC6 | PR #1887/#1900 |
 | KC5 | constant kernels refuted (depth-2 over-determines `c₄ = 1−c₃²`, 3.4× miss; constants refuted through depth 4) | empirical | — | PR #1900; commit `eca145ca` |
 | KC6 | `a₁` parity: **nonzero bar-ODD part** (anchor-swing channel); bar-even part carries the `→2` shadow. NOT exactly odd — exactly-odd ⇒ zero q=1 shadow (`fixed_eval_two_mul_kills_bar_odd`) | conditional (hyp: c₃ exactly η-odd — modelling hypothesis, NOT established; `ck_a1_bar_odd_of_c3_odd`) + proved-lean fixed-point rule | odd-part-nonzero / `2` | [2026-07-07 investigation](../audits/2026-07-07-a1-bar-odd-parity-shadow-investigation.md) |
-| KC7 | overall `F` bar-even | gate §4(b) | even / — | PR #1875 (`prop:q-beta-bar-even-kernel-invariant`) |
+| KC7 | overall `F` bar-even. Not compatible with KC10 for a ladder in `u` with coefficients independent of `q` (such a kernel is constant); compatible in the variable `q·u`, i.e. with `c_k(q) = c_k q^k` (`BarEvenLadderVariable.not_even_of_c2_shadow`, `bar_even_iff_ladder_qu`) | gate §4(b) | even / — | PR #1875 (`prop:q-beta-bar-even-kernel-invariant`) |
 | KC8 | simple pole of `g(u)` at `u_substrate` (radius/ratio test) | gate §4(a), empirical basis | — | PR #1727; `prop:q-beta-radius-of-convergence-gate` |
 | KC9 | ζ₄ residue; period-3 (ζ₃/ζ₆) resonance | empirical | — | 2026-06-01 audits |
 | KC10 | q=1 shadows: `c₂ → −1`, `c₃ → −2`; per KC6 the shadow gate tests the **bar-even part** (`shadow_carried_by_even_part`) | gate §4(c) | — / even-part | 2026-06-05 gates; ZBarParity §5 |

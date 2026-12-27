@@ -9,6 +9,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.LinearCombination
+import QOU.Core.RingInverse
 
 /-!
 # Spin-orbit premise class (N43): what the algebra settles about the readings
@@ -80,24 +81,18 @@ section CostGap
 
 variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- `Ring.inverse a = b` from `a * b = 1`. -/
-private theorem inverse_eq_of_mul_eq_one {a b : F} (h : a * b = 1) : Ring.inverse a = b := by
-  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
-
 private theorem inv_q_mul (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse (q * (q ^ 2 + 1)) = Ring.inverse q * Ring.inverse (q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination (1) * e + (q*Ring.inverse q) * e2
 
 private theorem inv_q2_mul (q : F) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     Ring.inverse (q ^ 2 * (q ^ 2 + 1)) = Ring.inverse q ^ 2 * Ring.inverse (q ^ 2 + 1) := by
   have e := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel _ hq2
-  apply inverse_eq_of_mul_eq_one
+  apply QOU.Core.RingInverse.inverse_eq_of_mul_eq_one
   · linear_combination (q*Ring.inverse q + 1) * e + (q^2*Ring.inverse q^2) * e2
 
 /-- `h = q − q⁻¹` and `z_D = q³/(q²+1)`: `2 z_D − h = (q⁴+1)/(q(q²+1))`. -/

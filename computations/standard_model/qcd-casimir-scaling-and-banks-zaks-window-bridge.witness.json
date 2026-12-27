@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T12:37:16.489096+00:00",
-  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-26T16:41:28.521233+00:00",
+  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
   "assertions": [
     {
       "name": "su3_casimir_9_over_4_matches_bali_delphi_opal_within_0p25sigma",
@@ -34,7 +34,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": "0",
-      "source": "r_3NLO(M_Z)=1.79101300 < r_NLO=2.03927779 < 2.25; r^(1)_3NLO=1.90693374726 (-0.630662527405s vs DELPHI)"
+      "source": "r_3NLO(M_Z)=1.79101300 < r_NLO=2.03927779 < 2.25; r^(1)_3NLO=1.90693374726 (-0.630662527352s vs DELPHI)"
     },
     {
       "name": "su3_trichotomy_physical_confinement_bz_window_ir_free",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 13,
   "computation": "qcd-casimir-scaling-and-banks-zaks-window-bridge",
   "scriptFile": "qcd_casimir_scaling_and_banks_zaks_window_probe.py",
   "scriptHash": "a463e7c580bf",
-  "scriptCommitSha": "d998c99d5e24846984a491ff382fc7d62b5ea658",
+  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -96,8 +96,11 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -117,7 +120,7 @@
     "tolerance": "1e-80",
     "status": "certified_exact_su3_casimir_and_bz_continuum_law"
   },
-  "upstream_qou_alpha_s_MZ_typeB_85dps": "0.1177021193242480552554772226621603628039431019538750999845631734288519938323394536425",
+  "upstream_qou_alpha_s_MZ_typeB_85dps": "0.1177021193209977889959059757215829328768831737964453386984532302410902755452298271673",
   "upstream_qou_alpha_s_MZ_upward_85dps": "0.1179500000000000000000000000000000000000000000000000000000000000000000000000000000000",
   "sympy_exact_identities": {
     "CA_over_CF_exact": "2*Nc**2/(Nc**2 - 1)",
@@ -355,14 +358,14 @@
   "mlla_jet_multiplicity_ratio_at_MZ": {
     "selected": "none",
     "QOU_typeB_mid_alpha_s_MZ": {
-      "gamma0_85dps": "0.4741249721688935489229650493333743678803180971633989177109266762004856833227485832829",
+      "gamma0_85dps": "0.4741249721623472249964345327730842934094522614905739932418007166482844162491826157121",
       "r_LO_9_over_4": "2.25000000000",
-      "r_NLO_85dps": "2.039277790147158422700904422518500280942080845705156036572921477244228585189889518541",
-      "r_NNLO_85dps": "1.781148831869551566231703155308731018674016658847448489861666416140912255710307886032",
-      "r_3NLO_85dps": "1.791013005321077943052973478621679285615293848069046688654014095283978720542437062478",
-      "rho1_3NLO": "0.939210923240",
+      "r_NLO_85dps": "2.039277790150067900001584652100851425151354550448633780781421903711873592778141059683",
+      "r_NNLO_85dps": "1.781148831879589104169904446844776481926620995519301943296055899195906773197249346651",
+      "r_3NLO_85dps": "1.791013005330706892042242884126891505134046274390220336837426257772038393144731581405",
+      "rho1_3NLO": "0.939210923242",
       "r1_slope_NLO": "2.06862026484",
-      "r1_slope_3NLO_85dps": "1.906933747259512517277825623781941493112566741780027413739710557378061285163199226976"
+      "r1_slope_3NLO_85dps": "1.906933747264814103750718096209782643811099243956740717084038759987343574464246757370"
     },
     "QOU_upward_N52_alpha_s_MZ": {
       "gamma0_85dps": "0.4746239632090531712192277681949247332363509899884025359213919551261547591760284699744",
@@ -374,7 +377,7 @@
       "r1_slope_NLO": "2.06845797950",
       "r1_slope_3NLO_85dps": "1.906529689560712451347865908058733099638567093601774304735248143532105636538228391238"
     },
-    "delphi1999_r1_slope_pull_sigma_typeB": "-0.630662527405"
+    "delphi1999_r1_slope_pull_sigma_typeB": "-0.630662527352"
   },
   "su3_flavor_scan_nf0_to_17": {
     "nf_0": {
@@ -598,6 +601,6 @@
     "mpmath_work_dps": 105,
     "max_rel_diff": "4.47183340929e-105"
   },
-  "elapsed_ms": 179,
+  "elapsed_ms": 227,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

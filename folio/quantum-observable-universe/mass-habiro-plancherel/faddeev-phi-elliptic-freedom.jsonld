@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-faddeev-phi-elliptic-freedom",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:faddeev-phi-elliptic-freedom",
+  "kind": "lemma",
+  "title": "The two Faddeev shift equations are preserved by any doubly periodic factor",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-faddeev-phi-elliptic-freedom"
+  ],
+  "cites": [
+    "references/faddeev1995",
+    "references/faddeev-kashaev-volkov2000"
+  ],
+  "tags": [
+    "faddeev",
+    "quantum-dilogarithm",
+    "modular-double",
+    "q-difference",
+    "uniqueness"
+  ],
+  "leanRef": "qou:QOU.QBeta.FaddeevPhiEllipticFreedom.faddeevPhi_mul_elliptic",
+  "text": "faddeev-phi-elliptic-freedom.md",
+  "provenance": "authored"
+}

@@ -45,7 +45,10 @@ import sympy as sp
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "qou-substrate" / "python"))
+sys.path.insert(0, str(REPO_ROOT / "computations"))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import _path_bridge  # noqa: E402,F401
+from codata_constants import AME_B_DEUTERON_MEV_VALIDATION  # noqa: E402  AME2020 (reference-literal ratchet)
 
 WORK_DPS = 95
 ODE_DPS = 35
@@ -104,7 +107,7 @@ def load_upstream_inputs() -> dict:
         "Bd_reeb_coester_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["reeb_unimodular_dipole_hbar_q_coester_core"]["B_2H_pred_MeV"]),
         "Bd_reeb_q9_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["reeb_unimodular_dipole_q9_smooth"]["B_2H_pred_MeV"]),
         "Bd_bare_q9_MeV": mp.mpf(dw["zero_fit_dipole_deuteron_and_hall_post_arms"]["bare_dipole_q9_coester_core"]["B_2H_pred_MeV"]),
-        "Bd_exp_MeV": mp.mpf("2.22456614"),
+        "Bd_exp_MeV": AME_B_DEUTERON_MEV_VALIDATION,
         # External physical/cosmological boundary constants (explicitly non-QOU-derived)
         "hbar_MeV_s": mp.mpf("6.582119569e-22"),
         "hbar_c_MeV_fm": mp.mpf("197.3269804"),

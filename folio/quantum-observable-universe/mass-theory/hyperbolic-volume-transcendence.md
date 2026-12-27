@@ -5,7 +5,7 @@ hyperbolic volumes drive the Descartes universe mass spectrum:
 
 | Knot/Link | Volume | QOU identity |
 |-----------|--------|-------------|
-| Figure-eight $4_1$ | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988$ | Higgs boson |
+| Figure-eight $4_1$ | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988$ | Higgs mass mechanism |
 | Three-twist $5_2$ | $\mathrm{Vol}(5_2) \approx 2.82812$ | :refterm[Down quark]{#down-quark} |
 | Borromean rings $\mathcal{B}_3$ | $\mathrm{Vol}(\mathcal{B}_3) \approx 7.32772$ | Nucleon |
 
@@ -47,9 +47,9 @@ This conjecture remains external to the framework. Its three forms
 $$
   \text{irrationality}
   \;\Longleftarrow\;
-  \mathbb{Q}\text{-linear independence}
-  \;\Longleftarrow\;
   \text{algebraic independence}
+  \;\Longrightarrow\;
+  \mathbb{Q}\text{-linear independence}
 $$
 
 represent recognised open problems in transcendental

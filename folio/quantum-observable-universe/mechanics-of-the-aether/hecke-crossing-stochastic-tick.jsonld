@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hecke-crossing-stochastic-tick",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-crossing-stochastic-tick",
+  "kind": "proposition",
+  "title": "The Hecke crossing as one step of an exclusion process",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-glossary-hecke-algebra"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-crossing-stochastic-tick"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "exclusion-process",
+    "stochastic-matrix",
+    "braid-relation"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.HeckeStochasticTick.bond_quadratic",
+  "text": "hecke-crossing-stochastic-tick.md",
+  "provenance": "authored"
+}

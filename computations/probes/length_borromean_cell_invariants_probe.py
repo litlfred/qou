@@ -2,6 +2,7 @@
 import json, random
 from mpmath import mpf, exp, log
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
 set_compute_dps()
 import snappy
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
@@ -10,7 +11,7 @@ cn = M.cusp_neighborhood()
 Xs = {"modulus": mpf(2), "tets": mpf(M.num_tetrahedra()), "cusps": mpf(M.num_cusps()),
       "1/cuspvol": 1 / mpf(str(cn.volume(0))), "e^disp": exp(mpf(str(cn.stopping_displacement(0)))),
       "vol": mpf(str(M.volume())), "vol/c": mpf(str(M.volume())) / 6}
-hc = mpf("197.3269804"); me = mpf("0.51099895"); Mp = mpf(_codata_value("proton-electron mass ratio")) * me
+hc = mpf("197.3269804"); me = mpf(M_E_MEV_STR); Mp = mpf(_codata_value("proton-electron mass ratio")) * me
 units = {"hc/M": hc / Mp, "lpi": hc / mpf("139.57039")}
 ps = {"-2": mpf(-2), "-1": mpf(-1), "-1/2": mpf(-1) / 2, "1/2": mpf(1) / 2, "1": mpf(1), "2": mpf(2), "3": mpf(3)}
 fam = {f"{un}*{xn}^{pn}": u * x**p for un, u in units.items() for xn, x in Xs.items() for pn, p in ps.items()}

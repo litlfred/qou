@@ -36,15 +36,15 @@ fine-structure coupling `Δ_{B₃}(q) = ζ(3) - Li₃(q⁻²)`):
      shift collapses all infinitely many rungs to the single base datum `λ₀ = 1 - D₀ = c h_q`,
      and that matching the `H₃(q)` skein deck-norm `(1 - c h_q)(1 + c h_q) = 1 - h_q²` with
      strict Reeb enhancement `F₀ > 1` uniquely pins `c = 1`.
-3. **§3. Exact Spectral Contractivity Radius & Finite Bring Tower Ceiling `n_max(q₀) = 15`:**
+3. **§3. Exact Spectral Contractivity Radius & Finite Bring Tower Ceiling:**
    - `n70_contractivity_equivalence_and_exact_low_rung_roots`: Proves strict monotonicity of
      `λ_n = h_q q^n`, downward closure of the contractive set `{n | 0 < D_n}`, cleared polynomial
      criterion `0 < D_n ↔ q^(n+1) - q^(n-1) < 1`, and exact critical thresholds at `n = 0`
      (`q² - q - 1 = 0`, golden ratio), `n = 1` (`q² = 2`), and `n = 3` (`q⁴ - q² - 1 = 0`).
-   - `n70_proton_patch_exact_tower_ceiling_nmax_15`: Over any strictly ordered ring with
-     `q * qi = 1`, `1000 * q ≥ 1106`, and `1000000 * q ≤ 1109979` (strictly enclosing proton-pinned
-     `q₀ = 1.10997858...`), proves the exact sharp equivalence
-     `0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15` (`n_max(q₀) = 15`!).
+   - `n70_exact_tower_ceiling_at_cutoff`: for any `q > 1` and any cutoff `N` with
+     `D_N > 0 > D_{N+1}`, `0 < 1 - (q - qi) * q ^ n ↔ n ≤ N`.
+   - `n70_proton_patch_exact_tower_ceiling_nmax_15` (historical name): on the exact window `W15`,
+     `q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (i.e. `r₁₆ < q < r₁₅`), the ceiling is `N = 15`.
 4. **§4. Direct `N70` ↔ `F7` (`1/α`) Unification at `n = -1` & Form C Monotonicity / Cutoff:**
    - `n70_f7_minus_one_rung_fugacity_bridge`: Stepping one rung down via `D_0 - q D_{-1} = 1 - q`
      produces `D_{-1}(q) = q⁻²` (`F_{-1}(q) = q²`) and `λ_{-1}(q) = h_q q⁻¹ = 1 - q⁻²` —
@@ -275,7 +275,7 @@ theorem n70_multi_rung_collapse_and_minimal_datum_uniqueness
 
 end ReebPoincareAndCollapse
 
-/-! ## §3. Exact Spectral Contractivity Radius & Finite Bring Tower Ceiling `n_max(q₀) = 15` -/
+/-! ## §3. Exact Spectral Contractivity Radius & Finite Bring Tower Ceiling -/
 
 section ContractivityAndTowerCeiling
 
@@ -357,120 +357,72 @@ theorem n70_contractivity_equivalence_and_exact_low_rung_roots
     norm_num
     constructor <;> intro h <;> linarith
 
-/-- Helper: integer upper certificate for `n = 15` at `q = 1109979 / 1000000` (`q₀ = 1.10997858...`). -/
+/-- Helper: integer certificate `1109979¹⁶ − 1109979¹⁴·10¹² < 10⁹⁶`, i.e. `D₁₅(1109979/10⁶) > 0`,
+so `1109979/10⁶ < r₁₅` (root isolation of `r₁₅`; no measured input). -/
 private lemma int_cert_n15_upper :
     (1109979 : ℤ) ^ 16 - (1109979 : ℤ) ^ 14 * (1000000 : ℤ) ^ 2 < (1000000 : ℤ) ^ 16 := by
   decide
 
-/-- Helper: integer lower certificate for `n = 16` at `q = 1106 / 1000` (`q_*^(16) = 1.105501...`). -/
+/-- Helper: integer certificate `10⁵¹ < 1106¹⁷ − 1106¹⁵·10⁶`, i.e. `D₁₆(1106/1000) < 0`,
+so `r₁₆ < 1106/1000` (root isolation of `r₁₆`; no measured input). -/
 private lemma int_cert_n16_lower :
     (1000 : ℤ) ^ 17 < (1106 : ℤ) ^ 17 - (1106 : ℤ) ^ 15 * (1000 : ℤ) ^ 2 := by
   decide
 
-/-- **Theorem 5 (Exact Proton-Patch Bring Tower Ceiling `n_max(q₀) = 15`):**
-Over ANY strictly ordered commutative ring `R` with `q * qi = 1` in the proton-pinned bracket
-`1106 / 1000 ≤ q ≤ 1109979 / 1000000` (strictly containing `q₀ = 1.10997858275...`):
-1. Every rung `n ≤ 15` is strictly contractive (`0 < D_n(q)`, covering all QOU physical rungs
-   `n = 0, 3, 4, 10` through the terminal rung `n = 15`);
-2. Every rung `n ≥ 16` crosses the Reeb spectral pole (`D_n(q) < 0`);
-3. Exact iff characterization: `0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15`! -/
-theorem n70_proton_patch_exact_tower_ceiling_nmax_15
-    (q qi : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q)
-    (hqhi : 1000000 * q ≤ (1109979 : R)) :
-    (∀ n : ℕ, n ≤ 15 → 0 < scaledReebDenom q qi 1 n) ∧
-    (∀ n : ℕ, 16 ≤ n → scaledReebDenom q qi 1 n < 0) ∧
-    (∀ n : ℕ, 0 < scaledReebDenom q qi 1 n ↔ n ≤ 15) := by
-  have hq1 : 1 < q := by linarith
+/-- **Theorem 5a (Exact Bring Tower Ceiling at Any Cutoff `N`):**
+Over ANY strictly ordered commutative ring `R` with `q * qi = 1` and `1 < q`, for every cutoff
+`N` with `0 < D_N(q)` and `D_{N+1}(q) < 0`: every rung `n ≤ N` is strictly contractive, every
+rung `n ≥ N + 1` crosses the Reeb spectral pole, and `0 < D_n(q) ↔ n ≤ N`. -/
+theorem n70_exact_tower_ceiling_at_cutoff
+    (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q) (N : ℕ)
+    (hDN : 0 < scaledReebDenom q qi 1 N) (hDN1 : scaledReebDenom q qi 1 (N + 1) < 0) :
+    (∀ n : ℕ, n ≤ N → 0 < scaledReebDenom q qi 1 n) ∧
+    (∀ n : ℕ, N + 1 ≤ n → scaledReebDenom q qi 1 n < 0) ∧
+    (∀ n : ℕ, 0 < scaledReebDenom q qi 1 n ↔ n ≤ N) := by
   have hmono_D := (n70_contractivity_equivalence_and_exact_low_rung_roots q qi hq hq1).1
   have hD_antitone : ∀ a b : ℕ, a ≤ b → scaledReebDenom q qi 1 b ≤ scaledReebDenom q qi 1 a := by
     intro a b hab
     induction hab with
     | refl => exact le_rfl
     | step _ ih => exact le_trans (le_of_lt (hmono_D _).2.2) ih
-  -- Step 1: Prove D_15 > 0 via cleared scale M = 1000000
-  have hD15_pos : 0 < scaledReebDenom q qi 1 15 := by
-    rw [(n70_contractivity_equivalence_and_exact_low_rung_roots q qi hq hq1).2.2.1 14]
-    have hMpos : (0 : R) < (1000000 : R) := by norm_num
-    have hM16pos : (0 : R) < (1000000 : R) ^ 16 := pow_pos hMpos 16
-    have hscale : (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) =
-        (1000000 * q) ^ 16 - (1000000 * q) ^ 14 * (1000000 : R) ^ 2 := by ring
-    have hqM_gt : (1000000 : R) < 1000000 * q := by linarith
-    have h1 : (1000000 * q) ^ 14 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) ≤
-        (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) := by
-      have ha0 : (0 : R) ≤ 1000000 * q := by linarith
-      have hb0 : (0 : R) ≤ (1109979 : R) := by norm_num
-      have hp1 : (1000000 * q) ^ 14 ≤ (1109979 : R) ^ 14 := pow_le_pow_left₀ ha0 hqhi 14
-      have hp2 : (1000000 * q) ^ 2 - (1000000 : R) ^ 2 ≤
-          (1109979 : R) ^ 2 - (1000000 : R) ^ 2 := by nlinarith
-      have hp2a : 0 ≤ (1000000 * q) ^ 2 - (1000000 : R) ^ 2 := by nlinarith
-      exact mul_le_mul hp1 hp2 hp2a (pow_nonneg hb0 14)
-    have hcert : ((1109979 : R) ^ 16 - (1109979 : R) ^ 14 * (1000000 : R) ^ 2) <
-        (1000000 : R) ^ 16 := by
-      exact_mod_cast int_cert_n15_upper
-    have hlt_scaled : (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) < (1000000 : R) ^ 16 * 1 := by
-      have hlhs : (1000000 * q) ^ 16 - (1000000 * q) ^ 14 * (1000000 : R) ^ 2 =
-          (1000000 * q) ^ 14 * ((1000000 * q) ^ 2 - (1000000 : R) ^ 2) := by ring
-      have hrhs : (1109979 : R) ^ 16 - (1109979 : R) ^ 14 * (1000000 : R) ^ 2 =
-          (1109979 : R) ^ 14 * ((1109979 : R) ^ 2 - (1000000 : R) ^ 2) := by ring
-      linarith
-    by_contra hge
-    push_neg at hge
-    have : (1000000 : R) ^ 16 * 1 ≤ (1000000 : R) ^ 16 * (q ^ 16 - q ^ 14) :=
-      mul_le_mul_of_nonneg_left hge hM16pos.le
-    linarith
-  -- Step 2: Prove D_16 < 0 via cleared scale K = 1000
-  have hD16_neg : scaledReebDenom q qi 1 16 < 0 := by
-    have hD16_eq : scaledReebDenom q qi 1 16 = 1 - (q ^ 17 - q ^ 15) := by
-      unfold scaledReebDenom
-      have : (q - qi) * q ^ 16 = q ^ 17 - q ^ 15 := by
-        have h1 : q ^ 16 = q * q ^ 15 := by ring
-        have h2 : q ^ 17 = q ^ 2 * q ^ 15 := by ring
-        linear_combination -(q ^ 15) * hq
-      linear_combination -this
-    rw [hD16_eq]
-    have hKpos : (0 : R) < (1000 : R) := by norm_num
-    have hK17pos : (0 : R) < (1000 : R) ^ 17 := pow_pos hKpos 17
-    have hscale : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) =
-        (1000 * q) ^ 17 - (1000 * q) ^ 15 * (1000 : R) ^ 2 := by ring
-    have h1 : (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) ≤
-        (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by
-      have ha0 : (0 : R) ≤ (1106 : R) := by norm_num
-      have hb0 : (0 : R) ≤ 1000 * q := by linarith
-      have hp1 : (1106 : R) ^ 15 ≤ (1000 * q) ^ 15 := pow_le_pow_left₀ ha0 hqlo 15
-      have hp2 : (1106 : R) ^ 2 - (1000 : R) ^ 2 ≤
-          (1000 * q) ^ 2 - (1000 : R) ^ 2 := by nlinarith
-      have hp2a : (0 : R) ≤ (1106 : R) ^ 2 - (1000 : R) ^ 2 := by norm_num
-      exact mul_le_mul hp1 hp2 hp2a (pow_nonneg hb0 15)
-    have hcert : (1000 : R) ^ 17 <
-        (1106 : R) ^ 17 - (1106 : R) ^ 15 * (1000 : R) ^ 2 := by
-      exact_mod_cast int_cert_n16_lower
-    have hgt_scaled : (1000 : R) ^ 17 * 1 < (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) := by
-      have hlhs : (1106 : R) ^ 17 - (1106 : R) ^ 15 * (1000 : R) ^ 2 =
-          (1106 : R) ^ 15 * ((1106 : R) ^ 2 - (1000 : R) ^ 2) := by ring
-      have hrhs : (1000 * q) ^ 17 - (1000 * q) ^ 15 * (1000 : R) ^ 2 =
-          (1000 * q) ^ 15 * ((1000 * q) ^ 2 - (1000 : R) ^ 2) := by ring
-      linarith
-    have hgt1 : 1 < q ^ 17 - q ^ 15 := by
-      by_contra hle
-      push_neg at hle
-      have : (1000 : R) ^ 17 * (q ^ 17 - q ^ 15) ≤ (1000 : R) ^ 17 * 1 :=
-        mul_le_mul_of_nonneg_left hle hK17pos.le
-      linarith
-    linarith
-  have hle15 : ∀ n : ℕ, n ≤ 15 → 0 < scaledReebDenom q qi 1 n := fun n hn =>
-    lt_of_lt_of_le hD15_pos (hD_antitone n 15 hn)
-  have hge16 : ∀ n : ℕ, 16 ≤ n → scaledReebDenom q qi 1 n < 0 := fun n hn =>
-    lt_of_le_of_lt (hD_antitone 16 n hn) hD16_neg
-  refine ⟨hle15, hge16, ?_⟩
+  have hleN : ∀ n : ℕ, n ≤ N → 0 < scaledReebDenom q qi 1 n := fun n hn =>
+    lt_of_lt_of_le hDN (hD_antitone n N hn)
+  have hgeN : ∀ n : ℕ, N + 1 ≤ n → scaledReebDenom q qi 1 n < 0 := fun n hn =>
+    lt_of_le_of_lt (hD_antitone (N + 1) n hn) hDN1
+  refine ⟨hleN, hgeN, ?_⟩
   intro n
   constructor
   · intro hpos
     by_contra hgt
-    have hn16 : 16 ≤ n := by omega
-    have hneg := hge16 n hn16
+    have hn : N + 1 ≤ n := by omega
+    have hneg := hgeN n hn
     linarith
-  · exact hle15 n
+  · exact hleN n
+
+/-- **Theorem 5 (Exact Bring Tower Ceiling `n_max = 15` on the Exact Window `W15`):**
+Over ANY strictly ordered commutative ring `R` with `q * qi = 1`, `1 < q` and
+`q^14 (q^2 - 1) < 1 < q^15 (q^2 - 1)` (equivalently `r₁₆ < q < r₁₅`, `r_n` the root `> 1` of
+`q^(n-1)(q^2 - 1) = 1`):
+1. Every rung `n ≤ 15` is strictly contractive (`0 < D_n(q)`);
+2. Every rung `n ≥ 16` crosses the Reeb spectral pole (`D_n(q) < 0`);
+3. Exact iff characterization: `0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15`.
+The window is an iff in `q`, so the conclusion holds on all of `W15` and fails just outside it.
+(The theorem name is historical; no numerical value of `q` is assumed.) -/
+theorem n70_proton_patch_exact_tower_ceiling_nmax_15
+    (q qi : R) (hq : q * qi = 1) (hq1 : 1 < q)
+    (hw15 : q ^ 14 * (q ^ 2 - 1) < 1) (hw16 : 1 < q ^ 15 * (q ^ 2 - 1)) :
+    (∀ n : ℕ, n ≤ 15 → 0 < scaledReebDenom q qi 1 n) ∧
+    (∀ n : ℕ, 16 ≤ n → scaledReebDenom q qi 1 n < 0) ∧
+    (∀ n : ℕ, 0 < scaledReebDenom q qi 1 n ↔ n ≤ 15) := by
+  have hD15_pos : 0 < scaledReebDenom q qi 1 15 := by
+    have e : scaledReebDenom q qi 1 15 = 1 - q ^ 14 * (q ^ 2 - 1) := by
+      unfold scaledReebDenom; linear_combination q ^ 14 * hq
+    rw [e]; linarith
+  have hD16_neg : scaledReebDenom q qi 1 (15 + 1) < 0 := by
+    have e : scaledReebDenom q qi 1 (15 + 1) = 1 - q ^ 15 * (q ^ 2 - 1) := by
+      unfold scaledReebDenom; linear_combination q ^ 15 * hq
+    rw [e]; linarith
+  exact n70_exact_tower_ceiling_at_cutoff q qi hq hq1 15 hD15_pos hD16_neg
 
 end ContractivityAndTowerCeiling
 
@@ -608,30 +560,32 @@ end N70F7UnificationAndFormC
 section NonVacuityAndCapstone
 
 /-- **Theorem 8 (Concrete `ℤ` Non-Vacuity Witnesses):**
-Every hypothesis bundle in §§1–4 is explicitly satisfiable (no vacuous theorems). -/
+Every hypothesis bundle in §§1–4 is explicitly satisfiable (no vacuous theorems). The §3
+conjunct is the exact root isolation `r₁₆ < 1106/1000 < 1109979/10⁶ < r₁₅`: the window `W15`
+of Theorem 5 is non-empty. -/
 theorem nonvacuity_int_witnesses :
     -- §1: S_5 Gram identity at (1, 1, -1, -1, 0)
     ((1 : ℤ) + 1 + (-1) + (-1) + 0 = 0 ∧
      (1 : ℤ) ^ 2 + 1 ^ 2 + (-1) ^ 2 + (-1) ^ 2 + 0 ^ 2 = 4) ∧
     -- §2: Reeb telescoping at lam = 2, K = 3 (S_3(2) = 1 + 2 + 4 = 7, (1-2)*7 = 1 - 8 = -7)
     (reebPoincareSum (2 : ℤ) 3 = 7 ∧ (1 - (2 : ℤ)) * reebPoincareSum (2 : ℤ) 3 = 1 - (2 : ℤ) ^ 3) ∧
-    -- §3: Integer tower ceiling certificates for n = 15 (upper) and n = 16 (lower)
+    -- §3: root isolation `r₁₆ < 1106/1000` and `1109979/10⁶ < r₁₅` (so `W15` contains rationals)
     ((1109979 : ℤ) ^ 16 - (1109979 : ℤ) ^ 14 * (1000000 : ℤ) ^ 2 < (1000000 : ℤ) ^ 16 ∧
      (1000 : ℤ) ^ 17 < (1106 : ℤ) ^ 17 - (1106 : ℤ) ^ 15 * (1000 : ℤ) ^ 2) := by
   exact ⟨by decide, ⟨by decide, by decide⟩, ⟨int_cert_n15_upper, int_cert_n16_lower⟩⟩
 
 /-- **Theorem 9 (Wave Hard-Root Attack #3 Capstone — `N70` Reeb Resolvent & `F7` Unification):**
-Bundles the five core structural theorems over any strictly ordered commutative ring `R` in the
-proton-pinned bracket `1106/1000 ≤ q ≤ 1109979/1000000` (`q * qi = 1`):
+Bundles the five core structural theorems over any strictly ordered commutative ring `R` with
+`q * qi = 1` and `1 < q` (no window on `q` is assumed):
 1. Bring's `H^{1,0}(Σ₄) ≅ 4_std` irreducibility (`∑ |C| χ_std² = 120 = |S₅|`, `b₁ = 2 g_Bring = 8`);
 2. Exact `∞ → 1` multi-rung collapse & `H₃(q)` deck-norm pinning of `c = 1`;
-3. Exact finite Bring tower ceiling `0 < 1 - (q - qi) * q ^ n ↔ n ≤ 15`;
+3. Exact finite Bring tower ceiling at any cutoff: `D_N > 0 > D_{N+1}` gives
+   `0 < 1 - (q - qi) * q ^ n ↔ n ≤ N` (on `W15`, `N = 15`: Theorem 5);
 4. Exact `n = -1` Reeb-to-`F7` Bloch `B₃` fugacity & mode factorization `1 - (qi²)ᵏ = λ_{-1} S_k(qi²)`;
 5. Exact Form C strict monotonicity `c₂ < c₂' ↔ N < N'` inside the perturbative window. -/
 theorem n70_f7_attack_capstone_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (q qi c : R) (hq : q * qi = 1)
-    (hqlo : (1106 : R) ≤ 1000 * q) (hqhi : 1000000 * q ≤ (1109979 : R))
+    (q qi c : R) (hq : q * qi = 1) (hq1 : 1 < q)
     (k : ℕ) :
     ((1 * 4 ^ 2 + 10 * 2 ^ 2 + 20 * 1 ^ 2 + 30 * 0 ^ 2 +
        24 * (-1) ^ 2 + 15 * 0 ^ 2 + 20 * (-1) ^ 2 : ℤ) = 120 ∧ (2 * 4 : ℤ) = 8) ∧
@@ -639,13 +593,13 @@ theorem n70_f7_attack_capstone_package
       ∀ n : ℕ, D n = 1 - (1 - D 0) * q ^ n) ∧
     (((1 - c * (q - qi)) * (1 + c * (q - qi)) = 1 - (q - qi) ^ 2 ∧
       1 - c * (q - qi) < 1) ↔ c = 1) ∧
-    (∀ n : ℕ, 0 < scaledReebDenom q qi 1 n ↔ n ≤ 15) ∧
+    (∀ N : ℕ, 0 < scaledReebDenom q qi 1 N → scaledReebDenom q qi 1 (N + 1) < 0 →
+      ∀ n : ℕ, 0 < scaledReebDenom q qi 1 n ↔ n ≤ N) ∧
     (1 - (qi ^ 2) ^ k = (q - qi) * qi * reebPoincareSum (qi ^ 2) k) := by
-  have hq1 : 1 < q := by linarith
   have hcol := n70_multi_rung_collapse_and_minimal_datum_uniqueness q qi c hq hq1
-  have hceil := n70_proton_patch_exact_tower_ceiling_nmax_15 q qi hq hqlo hqhi
   have hm1 := n70_f7_minus_one_rung_fugacity_bridge q qi c c c hq hq1 k
-  exact ⟨by decide, hcol.2.2.1, hcol.2.2.2.2, hceil.2.2, hm1.2.2.1⟩
+  exact ⟨by decide, hcol.2.2.1, hcol.2.2.2.2,
+    fun N hN hN1 => (n70_exact_tower_ceiling_at_cutoff q qi hq hq1 N hN hN1).2.2, hm1.2.2.1⟩
 
 end NonVacuityAndCapstone
 
