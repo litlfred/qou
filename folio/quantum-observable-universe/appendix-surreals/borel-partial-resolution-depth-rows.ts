@@ -9,8 +9,9 @@ export default remark({
     "prop:depth-2-identification-bloch-suslin",
     "def:weight-two-dilogarithm-model",
     "thm:ideal-tetrahedron-volume",
+    "thm:figure-eight-complement",
   ],
-  cites: ["suslin1991", "bloch2000", "thurston1978"],
+  cites: ["suslin1991", "bloch2000"],
   tags: [
     "borel-theorem",
     "k-theory",

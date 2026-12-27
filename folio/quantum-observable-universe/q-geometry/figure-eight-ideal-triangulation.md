@@ -26,14 +26,13 @@ of this triangulation, and the limit in
 The shapes and edge equations are those of Thurston's triangulation of the figure-eight complement
 \cite{thurston1978}; the volume of the regular ideal tetrahedron is [$\mathrm{Cl}_2(\pi/3)$](#thm:ideal-tetrahedron-volume).
 
-The proposition does not say that $T$ triangulates $S^3 \setminus 4_1$. Let $\Gamma$ be the image of
+That $T$ triangulates $S^3 \setminus 4_1$ is [the next theorem](#thm:figure-eight-complement). Let $\Gamma$ be the image of
 Riley's parabolic representation of the figure-eight knot group \cite{riley1972}. In Riley's
 coordinates the regular ideal tetrahedra $T_1 = (\infty, -\omega, 0, 1)$ and
 $T_2 = (\infty, -1, 0, \omega)$, given by their ideal vertices with $\omega = w^2 = e^{2\pi i/3}$, form an
 explicit ideal triangulation, and its face pairings, which generate $\Gamma$, its two edge cycles and
 its cusp condition are proved. By Poincaré's polyhedron theorem \cite{ratcliffe}, which is proved here for
 ideal tetrahedra, the tetrahedra tile $\mathbb{H}^3$ under $\Gamma$, so the volume of
-$\mathbb{H}^3/\Gamma$ is $2\,\mathrm{Cl}_2(\pi/3)$. This is proved too. That $\Gamma$ is the holonomy of the complete
-hyperbolic structure on $S^3 \setminus 4_1$, so that this is the volume of the complement, is
-Thurston's hyperbolisation together with Mostow rigidity; it is cited. That $\Gamma$ is isomorphic to the
+$\mathbb{H}^3/\Gamma$ is $2\,\mathrm{Cl}_2(\pi/3)$. This is proved too. The quotient $\mathbb{H}^3/\Gamma$ is
+[the complement $S^3 \setminus 4_1$](#thm:figure-eight-complement), so this is the volume of the complement. That $\Gamma$ is isomorphic to the
 knot group is proved: [Riley's representation is injective](#prop:ideal-gluing-presentation).

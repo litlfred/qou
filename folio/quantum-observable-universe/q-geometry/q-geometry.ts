@@ -192,6 +192,8 @@ export default chapter({
         "hyperbolic-knot-shape-fields-proof",
         "hyperbolic-knot-shape-field-degrees",
         "figure-eight-ideal-triangulation",
+        "figure-eight-complement",
+        "figure-eight-complement-proof",
         "m004-angle-structure-symmetric-optimum",
         "m004-angle-structure-symmetric-optimum-proof",
         "l6a4-angle-structure-symmetric-point",
