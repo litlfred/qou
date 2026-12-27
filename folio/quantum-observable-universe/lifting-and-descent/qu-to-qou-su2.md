@@ -2,11 +2,13 @@ One verifies the [structural properties](#thm:qu-to-qou) for $G = \mathrm{SU}(2)
 
 **Hypotheses.** The :refterm[quantum universe]{#quantum-universe} is $(\mathrm{Rep}(\mathrm{SU}(2)), \mathcal{O}(\mathrm{SU}(2)), \tau)$ with :refterm[aether deformation parameter]{#aether-parameter} $q$ ([SU(2) QOU](#ex:qou-su2)). Observability holds: $\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0$ because $\mathrm{Ad}(\mathrm{SU}(2)) \cong \mathfrak{su}(2)$ has no trivial sub-representation. The adjoint representation is irreducible.
 
-**(1) :refterm[Descent]{#descent} terminates.** The center of the endomorphism algebra is $Z(\mathrm{End}_{\mathbf{C}}(A)) \cong \mathcal{O}(\mathrm{SU}(2))^{\mathrm{SU}(2)}$. This ring of $\mathrm{SU}(2)$-invariant functions has Krull dimension $\mathrm{rank}(\mathrm{SU}(2)) = 1$. The geometric :refterm[descent]{#descent} tower is:
+**(1) :refterm[Descent]{#descent} terminates.** At $q = 1$, with $\mathrm{SU}(2)$ acting by translation, the algebra $A = \bigoplus_j V_j \otimes V_j^*$ contains each $V_j$ with multiplicity $2j + 1$, so
 $$
-  \mathbb{CP}^1  \longrightarrow  \mathrm{pt},
+  \mathrm{End}_{\mathbf{C}}(A) \cong \prod_j \mathrm{Mat}_{2j+1}(\mathbb{C}),
+  \qquad
+  Z(\mathrm{End}_{\mathbf{C}}(A)) \cong \prod_j \mathbb{C}.
 $$
-which terminates in $1$ step. At each step, the $G_q$-action is faithful. Observability ensures strict dimension reduction.
+A product of fields has Krull dimension $0$, because every one of its prime ideals is maximal. So $d_0 = 0$, and the geometric descent tower of item 1 has length $0$. The ring $\mathcal{O}(\mathrm{SU}(2))^{\mathrm{SU}(2)} = \mathbb{C}[\chi_{1/2}]$ of class functions has Krull dimension $1$, the rank of $\mathrm{SU}(2)$, but it is a different ring and does not enter the statement.
 
 **(2) First obstruction equals the Euler class.** The :refterm[Reeb bundle]{#reeb-bundle} is the unit tangent bundle $\xi$ of $\mathbb{CP}^1 \cong S^2$, whose total space is $\mathrm{SO}(3) \cong \mathbb{RP}^3$. Its obstruction to lifting along $\mathbb{Z} \to \mathbb{R} \to \mathrm{U}(1)$ is
 $$
@@ -32,4 +34,4 @@ $$
 $$
 This embedding realizes $\mathbb{CP}^1 \cong S^2$ as the unit sphere in $\mathfrak{su}(2) \cong \mathbb{R}^3$. At the north pole $p = 0$, the involution acts as $\sigma(v) = e_3 v e_3^{-1}$. This is the identity on $\mathrm{U}(1)$-invariant sections and negation on off-diagonal components. The fiber data at $p = \infty$ is conjugate via the Weyl group element $w \colon e_3 \mapsto -e_3$.
 
-**Conclusion.** Properties (1)–(4) hold for $\mathrm{SU}(2)$, with (4) holding in the degenerate form $R_{\mathrm{tot}} = 0$, and the terminal fibre data is read at the torus-fixed points. Descent terminates in $1$ step, the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \geq 3$, the identity covering of $\mathbb{CP}^1$ is unramified ($R_{\mathrm{tot}} = 0$), its two torus-fixed points carry the terminal fibre data, and the fiber data is governed by the adjoint embedding $S^2 \hookrightarrow \mathfrak{su}(2)$.
+**Conclusion.** Properties (1)–(4) hold for $\mathrm{SU}(2)$, with (4) holding in the degenerate form $R_{\mathrm{tot}} = 0$, and the terminal fibre data is read at the torus-fixed points. The geometric descent tower of item 1 has no steps, the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \geq 3$, the identity covering of $\mathbb{CP}^1$ is unramified ($R_{\mathrm{tot}} = 0$), its two torus-fixed points carry the terminal fibre data, and the fiber data is governed by the adjoint embedding $S^2 \hookrightarrow \mathfrak{su}(2)$.

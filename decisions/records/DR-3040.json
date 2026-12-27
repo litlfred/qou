@@ -1,0 +1,79 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3040",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The channel ranks theorem replaces the rank-naturality conjecture",
+  "decides": "The channel ranks theorem replaces the rank-naturality conjecture",
+  "statement": "The conjecture on the ranks of the two channels of the braiding (conj:fibre-rank-naturality) is replaced by the proved theorem thm:channel-ranks. The conjecture goes to the recycle bin, and the texts that rest on it cite the theorem. Merged when checks pass.",
+  "topics": [
+    "conjectures",
+    "pull-requests",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2237",
+      "quote": "Replace the conjecture"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1k2Pmkaho3FemijL5CT5qM"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "The channel ranks theorem replaces the rank-naturality conjecture",
+  "createdAt": "2026-12-27",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2237",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

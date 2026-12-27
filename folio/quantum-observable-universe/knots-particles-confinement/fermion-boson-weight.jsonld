@@ -15,9 +15,13 @@
   "title": "Fermions are knots, bosons are links in the $T(2,n)$ family",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fermion-boson-knot-link",
+    "papers/quantum-observable-universe/blocks/prop-closure-winding-weight",
     "papers/quantum-observable-universe/blocks/def-fermion-boson-decomposition",
     "papers/quantum-observable-universe/blocks/def-weight-decomposition",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb"
+  ],
+  "cites": [
+    "references/finkelstein2007"
   ],
   "tags": [
     "fermion",
