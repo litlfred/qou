@@ -301,7 +301,6 @@ export default chapter({
       label: "sec:spectral-sequence-chirality-confinement",
       blocks: [
         "intro-spectral-sequence-chirality-confinement",
-        "quantum-dilogarithm-stratified-partial-argument",
         "delta-q-decoration",
         "q-dimension-layer",
         "torus-knot-top-channel-decoration",

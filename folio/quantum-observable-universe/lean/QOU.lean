@@ -9616,6 +9616,7 @@ import QOU.Transcendental.MassTheory.DilogLimitError.OneStep
 import QOU.Transcendental.MassTheory.DilogLimitError.PartialProduct
 import QOU.Transcendental.MassTheory.DilogLimitError.TrapezoidExpBounds
 import QOU.Transcendental.MassTheory.DilogarithmLimitTheorem
+import QOU.Transcendental.MassTheory.DilogarithmTruncation
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral.DirichletLEqDoubleIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral.InnerIntegralEq
@@ -15953,6 +15954,7 @@ import QOU.MassTheory.BorromeanVolumeScale
 import QOU.MassTheory.DescendedIntegrand
 import QOU.MassTheory.DilogVolumeNotBinding
 import QOU.MassTheory.IsospinCasimirTraceFive
+import QOU.MassTheory.PartialProductMonotone
 import QOU.MassTheory.ProtonResidualPartitionSum
 import QOU.MassTheory.QProductZerosNotCusps
 import QOU.MassTheory.StaircaseShellWeight
