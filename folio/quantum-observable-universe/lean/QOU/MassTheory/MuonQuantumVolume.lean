@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.BigOperators.Intervals
@@ -35,6 +36,8 @@ file proves the two exact facts the probe relies on. No measured value appears.
 
 namespace QOU.MassTheory.MuonQuantumVolume
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly one_le_qIntPoly qIntPoly_le one_sub_mul_qIntPoly)
+
 open Finset
 
 /-- **Two-pin elimination.** With one carrier `X` in the proton pin `rp = a·X·F − c` and in the
@@ -55,26 +58,6 @@ needed to make both relations hold is fixed by the two ratios and `F`, with no v
 theorem two_pin_offset_target {R : Type*} [CommRing R] {a F X c w rp rmu : R}
     (hp : rp = a * X * F - c + w) (hmu : rmu = X) : w = rp + c - a * F * rmu := by
   subst hmu; rw [hp]; ring
-
-/-- The Jackson integer `[n]_p = 1 + p + ⋯ + p^{n−1}`. -/
-def jacksonInt {K : Type*} [Semiring K] (p : K) (n : ℕ) : K := ∑ k ∈ range n, p ^ k
-
-/-- For `0 ≤ p ≤ 1`, `[n]_p ≤ n`. -/
-theorem jacksonInt_le {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1)
-    (n : ℕ) : jacksonInt p n ≤ n := by
-  unfold jacksonInt
-  calc ∑ k ∈ range n, p ^ k ≤ ∑ _k ∈ range n, (1 : ℝ) :=
-        sum_le_sum fun k _ => pow_le_one₀ h0 h1
-    _ = n := by simp
-
-/-- For `0 ≤ p` and `n ≥ 1`, `1 ≤ [n]_p`. -/
-theorem one_le_jacksonInt {p : ℝ} (h0 : 0 ≤ p) {n : ℕ}
-    (hn : 1 ≤ n) : 1 ≤ jacksonInt p n := by
-  unfold jacksonInt
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
-  rw [sum_range_succ']
-  simp only [pow_zero]
-  exact le_add_of_nonneg_left (sum_nonneg fun k _ => pow_nonneg h0 _)
 
 /-- The balanced quantum integer `[n]_q = Σ_{k<n} q^{n−1−2k}` (the quantum dimension of the
 `n`-dimensional irreducible `U_q(sl₂)`-module), for a unit `q` of a commutative ring, written
@@ -142,14 +125,12 @@ noncomputable def jacksonDeriv (p : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   (f x - dilate p f x) / ((1 - p) * x)
 
 /-- `1 − pⁿ = (1 − p)·[n]_p`. -/
-theorem one_sub_pow_eq (p : ℝ) (n : ℕ) : 1 - p ^ n = (1 - p) * jacksonInt p n := by
-  unfold jacksonInt
-  have h := geom_sum_mul p n
-  linear_combination h
+theorem one_sub_pow_eq (p : ℝ) (n : ℕ) : 1 - p ^ n = (1 - p) * qIntPoly p n :=
+  (one_sub_mul_qIntPoly p n).symm
 
 /-- The truncated Jackson dilogarithm `Σ_{n=1}^{N} xⁿ/(n·[n]_p)`. -/
 noncomputable def jacksonDilogTrunc (p : ℝ) (N : ℕ) (x : ℝ) : ℝ :=
-  ∑ n ∈ Finset.Icc 1 N, x ^ n / (n * jacksonInt p n)
+  ∑ n ∈ Finset.Icc 1 N, x ^ n / (n * qIntPoly p n)
 
 /-- **The Jackson derivative inverts the `q`-volume construction.** For `0 ≤ p < 1` and `x ≠ 0`,
 `x · D_p (Σ_{n=1}^{N} xⁿ/(n·[n]_p)) = Σ_{n=1}^{N} xⁿ/n` exactly, at every truncation `N`. -/
@@ -162,7 +143,7 @@ theorem x_mul_jacksonDeriv_jacksonDilogTrunc {p : ℝ} (h0 : 0 ≤ p) (h1 : p < 
     Finset.sum_div]
   refine Finset.sum_congr rfl fun n hn => ?_
   have hn1 : 1 ≤ n := (Finset.mem_Icc.mp hn).1
-  have hJ : jacksonInt p n ≠ 0 := (lt_of_lt_of_le one_pos (one_le_jacksonInt h0 hn1)).ne'
+  have hJ : qIntPoly p n ≠ 0 := (lt_of_lt_of_le one_pos (one_le_qIntPoly h0 hn1)).ne'
   have hnr : (n : ℝ) ≠ 0 := by exact_mod_cast (by omega : n ≠ 0)
   have e := one_sub_pow_eq p n
   rw [mul_pow, ← sub_div, ← one_sub_mul, e, div_eq_div_iff (by positivity) hnr]

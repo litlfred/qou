@@ -133,6 +133,7 @@ import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
 import BraidKnotOctonion.BraidTraceNeverZero
+import BraidKnotOctonion.HabiroColourSum
 import BraidKnotOctonion.HabiroElementOfKnot
 import BraidKnotOctonion.HabiroEveryKnot
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
@@ -1608,6 +1609,7 @@ import MathlibExt.OrderedConeCocyclePerm
 import MathlibExt.OrderedConeCrossing
 import MathlibExt.OrderedConeFaces
 import MathlibExt.OrderedConeProjective
+import MathlibExt.OrderedRing.PositiveForms
 import MathlibExt.Orientability
 import MathlibExt.OrthonormalExpansion
 import MathlibExt.OverlapCount
@@ -15942,6 +15944,8 @@ import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
 import QOU.Transcendental.MassTheory.QProductZerosNotCusps
 import QOU.Transcendental.MassTheory.TendstoBlochD
+import QOU.Transcendental.MassTheory.TorusInflectionCount
+import QOU.Transcendental.MassTheory.TorusKnotInflectionsReal
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
@@ -15957,5 +15961,6 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
