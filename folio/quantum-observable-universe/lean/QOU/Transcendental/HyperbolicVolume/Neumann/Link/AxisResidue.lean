@@ -75,7 +75,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       refine (Complex.ofRealCLM.hasFDerivAt.comp y h1).congr_fderiv ?_
       ext; simp; ring
     have hχ : ContDiff ℝ 1 fun y => (χ ε y : ℂ) := Complex.ofRealCLM.contDiff.comp
-      ((contDiff_cutoff.1.of_le (by norm_num)).comp ((((contDiff_apply ℝ ℝ 1).pow 2).add ((contDiff_apply ℝ ℝ 2).pow 2)).div_const _))
+      ((contDiff_cutoff.1.of_le (by norm_num)).comp ((((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) 1).pow 2).add ((contDiff_apply ℝ (fun _ : Fin 3 => ℝ) 2).pow 2)).div_const _))
     let W : (Fin 3 → ℝ) → Fin 3 → ℂ := fun y i => (χ ε y : ℂ) * V y i
     have hW : ∀ i, ContDiff ℝ 1 fun q => W q i := fun i => contDiff_iff_contDiffAt.2 fun y => by
       by_cases hy : axisSq y = 0
@@ -92,7 +92,7 @@ theorem integral_div_axis {V : (Fin 3 → ℝ) → Fin 3 → ℂ} {M C : ℝ} (h
       filter_upwards [ae_axisSq_ne] with y hy
       have h4 : ∀ i, fderiv ℝ (fun q => W q i) y (Pi.single i 1) = (χ ε y : ℂ) * fderiv ℝ (fun q => V q i) y (Pi.single i 1) +
           V y i * fderiv ℝ (fun y => (χ ε y : ℂ)) y (Pi.single i 1) := fun i => by
-        have h5 := (hdχ y).mul (((hV i).contDiffAt (hopen.mem_nhds hy)).differentiableAt le_rfl).hasFDerivAt
+        have h5 := (hdχ y).mul (((hV i).contDiffAt (hopen.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
         rw [show fderiv ℝ (fun q => W q i) y = _ from h5.fderiv, (hdχ y).fderiv]
         simp
         try ring

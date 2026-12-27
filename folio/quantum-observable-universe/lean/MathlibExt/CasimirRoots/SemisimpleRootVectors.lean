@@ -21,6 +21,8 @@ open Finset LieAlgebra LieModule LieAlgebra.IsKilling Module
 
 namespace CasimirRoots
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L] [IsKilling K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
@@ -39,9 +41,9 @@ theorem rootVectors_of_isKilling [DecidableEq (Dual K H)] {E : Type*} [Ring E] [
   have hbr : ∀ a b : L, ρ a * ρ b - ρ b * ρ a = ρ ⁅a, b⁆ := fun a b => by rw [LieHom.map_lie, Ring.lie_def]
   have hinv : ∀ a b c : L, killingForm K L ⁅a, b⁆ c = killingForm K L a ⁅b, c⁆ := fun a b c => traceForm_apply_lie_apply K L L a b c
   have hcomm : ∀ a b : L, killingForm K L a b = killingForm K L b a := fun a b => traceForm_comm K L L a b
-  refine ⟨hneg, h00, fun v hv => by rw [h0 v hv, LieHom.map_zero], fun v _ => hbr _ _, fun v hv w hw hne => ?_, fun v w u => Algebra.commutes _ _,
+  refine ⟨hneg, h00, fun v hv => by rw [h0 v hv, map_zero], fun v _ => hbr _ _, fun v hv w hw hne => ?_, fun v w u => Algebra.commutes _ _,
     fun v hv w hw hs => ?_, fun v hv => ?_⟩
-  · rw [hbr, ← Algebra.smul_def, ← LieHom.map_smul]
+  · rw [hbr, ← Algebra.smul_def, ← map_smul]
     congr 1
     have hm : ⁅x v, x w⁆ ∈ rootSpace H ((v + w : Dual K H) : H → K) := lie_mem_genWeightSpace_of_mem_genWeightSpace (hx v hv) (hx w hw)
     by_cases hs : v + w ∈ Φ
@@ -78,8 +80,8 @@ theorem rootVectors_of_isKilling [DecidableEq (Dual K H)] {E : Type*} [Ring E] [
     rw [h5]
     have f1 := hbr y (x α.toLinear)
     have f2 := hbr y (x (-α.toLinear))
-    rw [e1, LieHom.map_smul] at f1
-    rw [e2, LieHom.map_neg, LieHom.map_smul] at f2
+    rw [e1, map_smul] at f1
+    rw [e2, map_neg, map_smul] at f2
     refine sub_eq_zero.1 ?_
     calc _ = (ρ y * ρ (x α.toLinear) - ρ (x α.toLinear) * ρ y) * ρ (x (-α.toLinear)) +
           ρ (x α.toLinear) * (ρ y * ρ (x (-α.toLinear)) - ρ (x (-α.toLinear)) * ρ y) := by noncomm_ring
