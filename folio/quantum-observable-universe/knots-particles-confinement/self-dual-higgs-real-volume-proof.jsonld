@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof that the Higgs mass mechanism ($4_1$) has a real complex volume",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume"
+    "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume",
+    "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field"
   ],
   "cites": [
     "references/murakami-murakami2001",

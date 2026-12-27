@@ -28,7 +28,7 @@ Over $\Sigma_1$, flat $\mathrm{SU}(2)$ connections have holonomy contained in $\
 
 See [Table](#tbl:torus-ns-regular-table-data).
 
-The two-torus is the simplest spectral surface with $\chi(\mathcal{S}) = 0$ and categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$). Its abelian fundamental group simultaneously prevents it from supporting an irreducible QOU.
+The two-torus is the simplest spectral surface with $\chi(\mathcal{S}) = 0$ and categorical NS-regularity ($\mathrm{NS}(A) = e(\xi) = 0$). Its abelian fundamental group prevents it from supporting an irreducible QOU.
 
 **Other $\chi = 0$ examples (2D spectral surfaces vs 3-manifolds).**
 Any genus-1 spectral surface $\mathcal{S}$ has $\chi(\mathcal{S}) = 0$ (such as the flat 2-torus $\mathbb{R}^2/\mathbb{Z}^2$ or a complex elliptic curve) and is categorically NS-regular in the same sense. *Scope note on 3-manifolds:* closed orientable 3-manifolds $M^3$ — such as $\mathbb{T}^3$, the Heisenberg nilmanifold $\mathrm{Heis}(\mathbb{Z}) \backslash \mathrm{Heis}(\mathbb{R})$, Seifert 3-manifolds, and the unit tangent bundle $\mathrm{UT}(\Sigma_4)$ of Bring's surface — satisfy $\chi(M^3) = 0$ automatically by Poincaré duality, whereas $\mathrm{NS}(A) = e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$ is defined on the 2D spectral surface $\mathcal{S}$ and does not settle 3D Navier--Stokes regularity on $M^3$.

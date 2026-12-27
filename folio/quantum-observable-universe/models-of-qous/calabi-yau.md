@@ -1,4 +1,4 @@
-Classical hyper-Kähler geometry provides a natural setting for quantum observable universes.
+Classical hyper-Kähler geometry supplies examples of quantum observable universes.
 
 Let $X$ be a Calabi–Yau 2-fold (a K3 surface) with holonomy $\mathrm{SU}(2)$. Let $M \subset X$ be a smooth, strictly convex real hypersurface. The ambient Kähler geometry induces a 3-dimensional strictly pseudoconvex CR structure on $M$ \cite{dragomir-tomassini2006}. The frame bundle of $X$ restricts to a principal $\mathrm{SU}(2)$-bundle $P \to M$ over the hypersurface. The associated state bundle $\mathcal{S} = P \times_{\mathrm{SU}(2)} \mathbb{P}^1(\mathbb{C})$ completes the data for an archimedean :refterm[quantum observable universe]{#quantum-observable-universe}.
 

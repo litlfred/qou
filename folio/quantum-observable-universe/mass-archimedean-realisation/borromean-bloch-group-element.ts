@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "prop:vol-through-tau",
     "rem:vol-as-motivic-period",
-    "conj:binding-scale-catalan",
+    "def:binding-scale-catalan",
     "thm:dilogarithm-archimedean-limit",
   ],
   cites: [

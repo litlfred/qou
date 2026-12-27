@@ -1,4 +1,4 @@
-The ambient three-sphere $S^3$ enters strictly through the closure construction via two classical theorems.
+The ambient three-sphere $S^3$ enters only through the closure construction, by way of two classical theorems.
 
 By [Alexander's theorem](#prop:alexander-theorem) closure is surjective: the disjoint union of braid groups exhausts all link types in the three-sphere.
 

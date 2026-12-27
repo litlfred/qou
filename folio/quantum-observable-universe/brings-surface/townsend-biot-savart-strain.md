@@ -1,4 +1,4 @@
-This computes the asymptotic behaviour of the core aspect ratio at the vortex-collision time $T^\ast$. First, the singular Biot–Savart strain is used, valid when cores are well separated. Next, the hyperbolic saturation is used that takes over when cores overlap.
+This remark computes the asymptotic core aspect ratio at the vortex-collision time $T^\ast$ from the singular Biot–Savart strain, which is valid while the cores are well separated. It then shows where that approximation breaks down, once the cores overlap.
 
 **Setup.**
 Two anti-parallel vortex filaments with circulation $\Gamma$ approach head-on at collision time $T^\ast$. The cross-section of each viscous core is modelled by the Townsend covariance matrix: $V_1(t)$ is the squared core radius in the stretching direction, and $V_2(t)$ is the squared core radius in the compression direction. The external strain rate induced by one filament on the other is $\alpha(t) = 1/(2(T^\ast - t))$. The leading behaviour is convention-independent. The strain rate is independent of $\Gamma$.

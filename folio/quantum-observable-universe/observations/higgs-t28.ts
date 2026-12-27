@@ -12,7 +12,7 @@ export default conjecture({
     "prop:torus-link-t2n-genus",
     "def:confined-particle",
     "prop:fermion-boson-knot-link",
-    "conj:fermion-boson-weight",
+    "rem:fermion-boson-weight",
     "def:borromean-quark",
   ],
   tags: [

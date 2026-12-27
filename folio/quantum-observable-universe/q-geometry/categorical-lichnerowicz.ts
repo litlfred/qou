@@ -22,6 +22,7 @@ export default remark({
     "clifford",
   ],
   uses: [
+    "prop:reeb-clifford-weitzenbock",
     "def:categorical-dirac-operator",
     "rem:hodge-laplacian-relation",
     "rem:q-laplacian-expansion",

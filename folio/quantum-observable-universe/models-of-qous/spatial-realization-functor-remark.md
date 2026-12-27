@@ -1,4 +1,4 @@
-The [spatial realization](#def:spatial-realization-functor) realises the algebra $A$ as a contact manifold. It sends the Frobenius form to the global contact $1$-form and the torus generator to the Reeb field. The target $M$ is an ordinary smooth manifold—the classical space whose function algebra $C^\infty(M)$ the fibre functor $\tau$ recovers from $A$. Its structures are derived purely within $\mathbf{C}$:
+The [spatial realization](#def:spatial-realization-functor) realises the algebra $A$ as a contact manifold. It sends the Frobenius form to the global contact $1$-form and the torus generator to the Reeb field. The target $M$ is an ordinary smooth manifold: the classical space whose function algebra $C^\infty(M)$ the fibre functor $\tau$ recovers from $A$. Its structures are derived purely within $\mathbf{C}$:
 
 1. **Local germs.** The augmentation ideal $\mathfrak{m}_p$ captures the functions vanishing at $p$. The quotient $\mathfrak{m}_p / \mathfrak{m}_p^2$ is functorially dual to the tangent space $T_p M$. This gives the first-order germ decomposition
 

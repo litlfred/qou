@@ -24,6 +24,8 @@ export default remark({
     status: "verified",
   },
   uses: [
+    "prop:fibre-functors-from-forms",
+    "prop:fibre-functor-cube-no-singlet",
     "prop:a2-from-three-strands",
     "prop:cauchy-decomposition",
     "prop:color-su3-from-g2",

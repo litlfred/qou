@@ -24,9 +24,9 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.HyperbolicKnotShapeFields.hyperbolic_knot_shape_fields",
     validation: "leanok",
   },
-  uses: ["prop:thurston-volume-additivity"],
+  uses: ["prop:thurston-volume-additivity", "prop:gluing-criterion", "prop:shape-field-is-invariant-trace-field"],
   proofs: ["prf:hyperbolic-knot-shape-fields"],
-  cites: ["thurston1978", "neumann-zagier1985", "martelli2016"],
+  cites: ["thurston1978", "neumann-zagier1985"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "Issue #18309: the statement now includes both cusp equations for all four knots (before: 4_1 only, the others by machine check outside the proposition), with the shapes and the exponents in the table. Lean: `SatisfiesCuspEquation`, `cusp41`, `cusp52`, `cusp61`, `cusp72`."},
     {
