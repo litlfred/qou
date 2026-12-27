@@ -15,7 +15,8 @@
   "title": "The tritangent planes of Bring's curve",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-brings-curve",
-    "papers/quantum-observable-universe/blocks/prop-bring-theta-characteristic-orbits"
+    "papers/quantum-observable-universe/blocks/prop-bring-theta-characteristic-orbits",
+    "papers/quantum-observable-universe/blocks/prop-bring-weierstrass-point-orbits"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-tritangent-planes"
