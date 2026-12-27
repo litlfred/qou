@@ -5,10 +5,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-02T12:11:53Z
-updated_at: 2026-12-27T11:03:34Z
+updated_at: 2026-12-27T12:26:06Z
 parent: b9cj
-targets:
-    - 'conj:q-redei-triple-symbol'
 ---
 
 Owner idea (2026-12-02, thread "Critique Lawvere cuts and continued fractions", issue #10849): for primes p1, p2 (or three primes), use continued fractions and SU_q(2) to say something new about relations between them.
@@ -51,3 +49,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations'.
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20673 is open with the merge manager. Close this bean when it merges.

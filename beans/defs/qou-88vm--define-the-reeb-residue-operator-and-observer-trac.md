@@ -8,10 +8,8 @@ tags:
     - result-completeness
     - brings-surface
 created_at: 2026-12-11T20:47:31Z
-updated_at: 2026-12-27T10:28:12Z
+updated_at: 2026-12-27T12:26:08Z
 parent: b9cj
-targets:
-    - 'conj:topological-charge-quantization'
 ---
 
 Owner card 2026-12-11 ("Apply all"). The Lean predicate Res_xi >> Phi = Phi held trivially at Res_xi = id and was retired to fsh-guts; the block has no Lean ref. Missing objects: the Reeb residue operator on the Frobenius-Hopf aether and the observer trace on differential forms. Done when both are defined in Lean on real objects and the quantisation statement is stated as a named def : Prop (then proved or refuted).
@@ -24,3 +22,15 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-27 10:28Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+# qou-88vm: quantisation of the topological charge
+
+Status: proved in Lean, card posted 2026-12-27 (cmsg_01H9cBvdoT3vcjHkS7QAyTqgREwqfUnHqq4RfsFGkVXKQC).
+Branch wip/reeb-residue (local), commit d0e9411369; copy of the Lean at /mnt/project-files/reeb-residue/ReebResidue.lean.
+New file MathlibExt/ReebResidue.lean: reebStep, reebDeriv, IsThermal, res, res_unique, id_ne_res,
+IsObserverTrace, observerTrace_eq, ChargeQuantisation, chargeQuantisation, isThermal_two. Standard axioms.
+Open part: the finite-order charge step (residue not unique there).
+
+litlfred/qou#20700 is with the merge manager. Close this bean when it merges.

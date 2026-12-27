@@ -8,12 +8,8 @@ tags:
     - lichnerowicz
     - conjecture-tracking
 created_at: 2026-12-14T20:00:00Z
-updated_at: 2026-12-27T11:03:35Z
+updated_at: 2026-12-27T12:26:06Z
 parent: qou-u3jb
-targets:
-    - 'conj:categorical-lichnerowicz'
-    - 'prop:podles-spinor-curvature-trace'
-    - 'def:categorical-dirac-operator'
 ---
 
 Tracking work item for conj:categorical-lichnerowicz, restated 2026-12-14 (owner card "Curvature endomorphism form") as Delta_q = D^2 - c(R_q), with c(R_q) -> R/4 as q -> 1.
@@ -48,3 +44,8 @@ Summary: as written the conjecture is false for q ≠ 1, and the Clifford-Reeb f
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20612 is merged (the restated Lichnerowicz conjecture for the corrected Dirac operator). This bean stays open for the noncommuting case, O_q(SU(2)).

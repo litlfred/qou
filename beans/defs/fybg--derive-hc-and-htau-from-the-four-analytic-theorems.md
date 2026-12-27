@@ -13,7 +13,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-09T00:00:00Z
-updated_at: 2026-12-27T11:03:35Z
+updated_at: 2026-12-27T12:26:07Z
 parent: qou-n4nr
 ---
 
@@ -1807,3 +1807,8 @@ For every triangulation joined to the two-tetrahedron one by 2-3 and 0-2 moves, 
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20635 is open with the merge manager. Close this bean when it merges.

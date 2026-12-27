@@ -1,13 +1,13 @@
 ---
 # qou-k5r5
 title: 'GAP: M_1>0 (first odd moment) — rigorous all-n proof OPEN; identity Lean-proved, Kerov-CLT gives asymptotic only'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:10:21Z
-updated_at: 2026-12-27T02:36:02Z
+updated_at: 2026-12-27T12:26:06Z
 parent: b9cj
 ---
 
@@ -1885,3 +1885,8 @@ Claimed by 'Prove so(N) and sp(N) braid relations', which built the q-Plancherel
 
 ## 2026-12-27 02:36Z
 Proved in Lean for every n ≥ 3 (m1_pos, by an exact formula, standard axioms only). The PR waits on the owner's card in 'Prove so(N) and sp(N) braid relations'. Keep this bean open until it merges.
+
+
+
+## 2026-12-27 12:26Z closed
+litlfred/qou#20618 is merged: the first odd hook moment is positive for every n ≥ 3.

@@ -8,11 +8,8 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-27T11:03:35Z
+updated_at: 2026-12-27T12:26:07Z
 parent: b9cj
-targets:
-    - 'conj:aeon-boundary-inheritance'
-    - 'prop:qou-is-ccc'
 ---
 
 Split from prop:qou-is-ccc by the 2026-12-11 result-completeness drain (owner standing rule 1, verbatim "Yes, standing rule (Recommended)"). Claim: for a chain of adjacent aeons in an affine chart of a QOU, the initial boundary datum CMB(S_0^(k+1)) of each aeon equals the terminal degree >= 1 boundary datum of its predecessor on the shared aeon boundary. The proposition now proves only CCC-1 and CCC-3 (QOU.qou_is_ccc_statement); adjacency gives the shared boundary, but no construction of the CMB datum of an aeon from its predecessor exists, in prose or in Lean.
@@ -56,3 +53,8 @@ Two side findings, not fixed here:
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20604 is open with the merge manager. Close this bean when it merges.

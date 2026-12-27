@@ -1,6 +1,5 @@
 ---
 # qcz15
-$schema: bean/1.0.0
 title: 'q-Collatz on Hecke algebras: a lift of the map and its Markov trace (C12)'
 status: todo
 type: feature
@@ -8,12 +7,8 @@ priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:10:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-27T12:26:08Z
 parent: qcz14
-targets:
-    - 'conj:collatz-contact-boundary'
-    - 'conj:qou-obstruction-reduction'
-    - 'rem:collatz-three-forms'
 ---
 
 **State on main 636d864766 (2026-12-27).**
@@ -100,3 +95,8 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 
 
 Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20684 is open with the merge manager. Close this bean when it merges.

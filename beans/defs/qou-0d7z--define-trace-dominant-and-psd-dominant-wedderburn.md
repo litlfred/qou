@@ -5,10 +5,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T11:03:36Z
+updated_at: 2026-12-27T12:26:07Z
 parent: b9cj
-targets:
-    - 'conj:psd-trace-orthogonality'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): the Lean carrier was vacuous (an empty decomposition satisfied it) and is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/`. The conjecture `conj:psd-trace-orthogonality` stays (its .ts cites qou-cj05, which is a different work item).
@@ -35,3 +33,8 @@ Defined in Lean: the nuclear braid; the blocks, as cell modules over a linearly 
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z
+litlfred/qou#20656 is open with the merge manager. Close this bean when it merges.

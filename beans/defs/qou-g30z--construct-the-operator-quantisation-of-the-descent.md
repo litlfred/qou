@@ -1,14 +1,12 @@
 ---
 # qou-g30z
 title: Construct the operator quantisation of the descent involution and state conj:pentagon-uv-commutation non-circularly
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-27T11:03:34Z
+updated_at: 2026-12-27T12:26:06Z
 parent: b9cj
-targets:
-    - 'conj:pentagon-uv-commutation'
 ---
 
 The owner card of 2026-12-11 on conjectures with empty Lean (docs/coordination/owner-rulings.md): `pentagon_uv_commutation_inter_level` derived u v = q v u from a structure field plus a hypothesis that together are the conclusion; it is in fsh-guts at `retired-lean/empty-conjecture-lean-2026-12-11/partial-sources/`. The block's Lean link now points at `QOU.QuantumBloch.PentagonInterLevelCommutation`, a named Prop over arbitrary descent data. Related: qou-m2tr (conj:descended-level-zero).
@@ -44,3 +42,8 @@ Branch wip/pentagon-grading, head 01cd322b03, bundle /mnt/project-files/pentagon
 
 ## 2026-12-27 11:03Z
 The owner approved it on its card; the PR is being opened by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+## 2026-12-27 12:26Z closed
+litlfred/qou#20588 is merged: the pentagon q-commutation, with the q coming from the jet grading.
