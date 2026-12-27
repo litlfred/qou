@@ -9,7 +9,7 @@ tags:
     - bring-geometry
     - figures
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T10:55:00Z
+updated_at: 2026-12-27T11:30:00Z
 parent: qou-geoc
 blocked_by:
     - qou-geo1
@@ -43,3 +43,7 @@ Blind panel (design, mathematics, cold reader) and a fourth reader of pictures w
 Found on the way (for qou-geoj): S₄ acts freely on the 24 pentagons but not on the 12 tetrahedra, where stabilisers have order 2. The pairing needs three choices: the coordinate, a double transposition, and one of four matchings.
 
 Open: which pictures go into the paper, asked on a card.
+
+## Placed in the paper, 2026-12-27
+
+litlfred chose "Place the five settled ones": pictures 1, 2, 3, 4 and 7 are in PR 20589 (four on Bring's surface, one in q-geometry), handed to the merge steward. Still to place: 5 (by hand, needs a proof), 6 and 9 (their Lean is not on main), 8 (needs three choices, qou-geoj), 10 (contains a reading, qou-geok).

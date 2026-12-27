@@ -8,7 +8,7 @@ priority: low
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T07:00:00Z
+updated_at: 2026-12-27T11:30:00Z
 parent: qou-geoc
 ---
 
@@ -27,4 +27,6 @@ Each item is merged with litlfred's consent, recorded as superseded, or closed.
 
 ## Verdict, 2026-12-27
 
-PR 2490 and 2491: salvaged over any commutative ring in `DirectionSphere`. PR 362: branch points in the wrong place, not salvaged. The Bridge A note is superseded. Branches without a geometric title were not compared. §4 of [the note](https://github.com/litlfred/qou/blob/claude/project-thread-8y8wzj/docs/audits/2026-12-27-bring-base-divisor-directions.md), on a branch, no pull request yet.
+PR 2490 and 2491: salvaged over any commutative ring in `DirectionSphere`. PR 362: branch points in the wrong place, not salvaged. The Bridge A note is superseded. Branches without a geometric title were not compared. §4 of [the note](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-27-bring-base-divisor-directions.md), merged with PR 20505.
+
+Stays open only for the branches without a geometric title, which nobody has compared.
