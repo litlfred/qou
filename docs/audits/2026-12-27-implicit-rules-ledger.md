@@ -14,12 +14,12 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | Status | Meaning | Rules |
 |---|---|---|
 | Derived | follows from other rows or rulings; the row says which | 2 |
-| Ruled | litlfred chose it; it is an assumption, not a result | 15 |
+| Ruled | litlfred chose it; it is an assumption, not a result | 16 |
 | Named choice | counted in the N table | 2 |
 | Fit | solved from or matched to measured data; never a hypothesis of a formal proof without that name | 2 |
 | Reading | an interpretation; nothing is proved from it | 4 |
 | Open | used without a derivation and without a ruling | 32 |
-| Total | | 57 |
+| Total | | 58 |
 
 ## Mass laws
 
@@ -74,6 +74,7 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 55 | q lies on the unit circle | first-principles derivation only | Ruled | **Withdrawn 2026-12-27 11:59Z: "we cant limit q to unit circle".** Had been adopted at 11:40Z, to be tried. The paper has q real and above 1. A positive trace for every number of strands then asks for q = exp(iπ/k) (Jones 1983, cited). | qou-imr0 | first principles |
 | 56 | The energy of a word is the spread of its logarithm: (κ/2) times the trace-weighted mean squared distance of log(eigenvalue) from its mean | first-principles derivation only | Ruled | **Superseded by row 57, 2026-12-27 12:20Z.** Adopted 2026-12-27 12:13Z. Positive, additive, equal for mirror images at every real q above 1. Not shown to be the only such rule. | qou-imr0 | first principles |
 | 57 | The energy of a state is what the q-ILP minimises: crossings first, then the full-trace action, on a fixed number of strands with inactive pairs | first-principles derivation only | Ruled | Adopted 2026-12-27 12:20Z. As it stands it gives no attraction between nucleons, and one number from its two levels needs a new constant. | qou-imr0 | first principles |
+| 58 | The attraction between nucleons is weighted by the topology of the nucleon graph, through quantum pressure, and is not limited to touching nucleons | first-principles derivation only | Ruled | Owner message 2026-12-27 12:30Z. The weight used, (L + m²)⁻¹ with the forced shunt m² = q + 1/q - 2, is our reading of it. Its strength is open. | qou-imr0 | first principles |
 
 ## Fine-structure constant
 

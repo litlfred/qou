@@ -13,7 +13,7 @@ Date: 2026-12-27. Thread "Derive the energies from first principles". Issue #200
 3. It gives a rest cost that is positive, additive and equal for mirror images at every q: the number of crossings.
 4. **It gives no attraction between nucleons.** Two nucleons together cost exactly as much as two apart, for pn, nn and pp, and any braid that really joins them costs more.
 5. **One number from its two levels needs a new constant,** the energy of a crossing measured against κ. The length of an edge stays free.
-6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5.
+6. What it lacks, and what could be added to it, is listed in §5.4 and §5.5. The pull is to be weighted by quantum pressure on the nucleon graph (§5.6).
 
 ## 2. The chain, step by step
 
@@ -125,6 +125,40 @@ The proof uses nothing about isospin, so pn, nn and pp agree, and many neutrons 
 
 **So mixing words gives a pull only together with places.** If strands can cross only where their nucleons touch, a pull of the second kind acts between touching nucleons only. That is the form u of §7, with u of order h² against the cost of a crossing. It would still need the constant ε, a cost for octets, and an isospin part to separate pn from nn. *Not derived and not computed.*
 
+### 5.6 Quantum pressure on the nucleon graph
+
+The owner, 12:30 UTC: the pull is not limited to touching nucleons, and it needs a weight from the topology of the nucleon graph. This replaces the proposal above that strands cross only where nucleons touch. The paper's quantum pressure supplies such a weight (`prop:field-sum-quantum-pressure`): a unit source at y makes the field **G(x, y) = (L + m²)⁻¹** at x, with L the graph Laplacian and m² = q + 1/q - 2 the forced shunt. G adds up all walks from x to y on the graph, so it depends on the topology. That the pull between two nucleons is proportional to G is our reading. That equal sources attract is the paper's Gaussian hypothesis.
+
+*A link to mixed words (by hand).* If an active pair can also step along the graph, at amplitude 1 per edge and with cost m² above its lowest value, then the exchange of one pair between x and y has the weight G(x, y). So "pressure" and "exchange of a pair" have the same form.
+
+**(a) The empty sites must carry the field too.** If the nucleons are the only nodes, then m² Σ_y G(x, y) = 1 at every node (part (b) of the proposition). The total field energy, each nucleon's own part included, is then the same for every graph, and nothing binds. With the nucleons inside a larger network, a nucleon's own part is the same everywhere, and the pairs give the binding.
+
+**(b) Topology, pairs only** (computed, nucleons as the only nodes, sum of G over pairs):
+
+| q | chain of 4 | star of 4 | square | tetrahedron |
+|---|---|---|---|---|
+| 1.1 | 163.8 | 163.9 | 164.4 | 164.6 |
+| 1.5 | 7.97 | 8.02 | 8.42 | 8.64 |
+| 2.5 | 1.042 | 1.038 | 1.220 | 1.361 |
+
+Closed loops help, and the tetrahedron is best. Near q = 1 the differences are small.
+
+**(c) Inside a face-centred network** (computed; box of radius 11 with free ends; touching pair = 1):
+
+| q | next neighbours | twice the touching distance | per nucleon, A = 4, 13, 43, 141 |
+|---|---|---|---|
+| 1.1 | 0.63 | 0.43 | 1.4, 4.5, 10.5, 22.3 |
+| 1.5 | 0.58 | 0.37 | 1.4, 4.3, 9.4, 18.4 |
+| 2.5 | 0.47 | 0.26 | 1.4, 4.0, 7.6, 12.6 |
+| 5 | 0.35 | 0.15 | 1.3, 3.6, 6.0, 8.6 |
+
+- **Size.** The energy per nucleon has a finite limit, at most 1/(2m²) times the coupling, but it is reached only when the nucleus is much larger than the range. The range is about 1.4/log q touching distances for q near 1, so about 15 at q = 1.1. For smaller nuclei the energy per nucleon still grows with A.
+- **Shape.** For 141 nucleons the round shape has the most pull at each of these q. Stretching by 1.5 loses 2 to 2.5 percent, stretching by 2.5 loses 10 to 13 percent. **So this pull alone never deforms a nucleus.** A changing shape needs something that opposes it: Coulomb repulsion, motion, or a weight that depends on isospin.
+
+**(d) Which nucleons touch** should not be put in. The arrangement becomes a variable of the program, with one nucleon per site, and the least energy selects it.
+
+**Open:** the strength of the source, the length of an edge against the distance between nucleons, and what opposes the pull.
+
 ## 6. The spread of the logarithm (superseded at 12:20 UTC)
 
 Adopted by the owner on 2026-12-27, 12:13 UTC, for this derivation only, and superseded at 12:20 UTC by §5. Kept here because its results are used in §7.
@@ -199,7 +233,7 @@ So real q is the better setting for the pull too. Equal sources attract in the G
 
 ## 9. Open statements, in order of effect
 
-1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The candidate is mixed words together with places (§5.5).
+1. **What makes nucleons attract in the q-ILP.** §5.3 excludes crossings and action. The direction is a pull weighted by quantum pressure on the nucleon graph (§5.6); its strength is open.
 2. **The constant ε/κ,** the energy of one crossing against the action.
 3. **Isospin in the q-ILP,** in a form that does not bind neutrons.
 4. **Places and distance in the q-ILP,** for range, motion and Coulomb.
