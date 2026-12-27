@@ -779,6 +779,20 @@
         },
         "reviewed_tree": "407a2b68ff57512d0400abd2c2314627ebd27546",
         "evidence": "The only change replaces a textbook citation for linear programming duality by a link to the proved theorem lp-duality-ordered-ring (strong_duality_of_inv, dual_feasible_of_bounded) or to the proved weak duality and Farkas propositions; the mathematics and the Lean reference of this block are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "7d472256ac12",
+          "ts": "0a07b7f98741"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
+        "evidence": "Read against LPData.dfeas_transfer, primal_transfer and dual_var_invariant: the dual constraint is moved by sigma, y0 kept, prices permuted; statement and Lean agree."
       }
     ]
   }
