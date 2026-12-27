@@ -1529,6 +1529,7 @@ import MathlibExt.MagnusChenAndAssociatorConjugation
 import MathlibExt.ManifoldLocalHomology
 import MathlibExt.ManifoldRestrictScalars
 import MathlibExt.MapGenusNonneg
+import MathlibExt.MatrixUnitsDivide
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
