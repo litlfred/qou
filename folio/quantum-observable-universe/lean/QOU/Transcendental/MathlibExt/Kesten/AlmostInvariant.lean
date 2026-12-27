@@ -29,6 +29,8 @@ open Finset TensorProduct Coalgebra MathlibExt.CompactQuantum
 
 namespace MathlibExt.CompactQuantumGroup
 
+open PositiveHaarAlgebra
+
 universe u v w
 
 variable {A : Type u} [Ring A] [StarRing A] [Bialgebra ℂ A] [StarModule ℂ A]
@@ -37,7 +39,7 @@ variable {G : CompactQuantumGroup.{u, v, w} A}
 /-- If `L²` has almost invariant vectors for a corepresentation that generates `A`, every
 *-representation of `A` is bounded by the regular one. -/
 theorem norm_le_norm_lam (V : G.GNS) {ι : Type w} [Fintype ι] [DecidableEq ι]
-    {u : UnitaryCorep A ι} (hu : Generates u) (h : ∀ δ > 0, ∃ x : A, x ≠ 0 ∧
+    {u : UnitaryCorep ℂ A ι} (hu : Generates u) (h : ∀ δ > 0, ∃ x : A, x ≠ 0 ∧
       Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x)
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : A →⋆ₐ[ℂ] (H →L[ℂ] H)) (a : A) : ‖π a‖ ≤ ‖V.lam a‖ := by
@@ -114,7 +116,12 @@ theorem norm_le_norm_lam (V : G.GNS) {ι : Type w} [Fintype ι] [DecidableEq ι]
     | empty => exact ⟨1, one_pos, by simp⟩
     | cons p T _ ih =>
       obtain ⟨δ, hδ, h1⟩ := ih
-      obtain ⟨δ', hδ', h2⟩ := (G.tame hu p.1).2 ((ε / (M + 1)) ^ 2) (by positivity)
+      obtain ⟨δ', hδ', h2⟩ : ∃ δ > 0, ∀ x : A, Fintype.card ι * G.nsq x - G.re x (u.character * x) ≤ δ * G.nsq x →
+          G.nsq (p.1 * x - counit (R := ℂ) p.1 • x) ≤ (ε / (M + 1)) ^ 2 * G.nsq x := by
+        obtain ⟨e, n, he, hn, h2⟩ := (G.tame hu p.1).2 ((ε / (M + 1)) ^ 2) (1 : ℝ) (by positivity) one_pos
+        refine ⟨e / n, div_pos he hn, fun x hx => ?_⟩
+        rw [div_mul_eq_mul_div, le_div_iff₀ hn, mul_comm] at hx
+        simpa only [one_mul] using h2 x hx
       refine ⟨min δ δ', lt_min hδ hδ', fun p' hp' x hx => ?_⟩
       have h0 := G.nsq_nonneg x
       rcases Finset.mem_cons.1 hp' with rfl | hp'

@@ -27,7 +27,7 @@
   "defines": [
     "horizon-functor"
   ],
-  "leanRef": "qou:QOU.InformationTheory.HorizonFunctor",
+  "leanRef": "qou:QOU.HorizonFunctor",
   "text": "horizon-functor.md",
   "leanSource": "horizon-functor.lean",
   "provenance": "authored"
