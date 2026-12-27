@@ -5,7 +5,20 @@
     "MergeManager": "https://litlfred.github.io/cat-harness/v0/ns/MergeManager"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-27T18:29:25Z",
+  "prov:generatedAtTime": "2026-12-27T18:30:27Z",
+  "prov:wasGeneratedBy": {
+    "@type": [
+      "prov:Activity",
+      "MergeManager"
+    ],
+    "prov:label": "active merge manager",
+    "prov:startedAtTime": "2026-12-27T18:30:27Z",
+    "prov:wasAssociatedWith": {
+      "@id": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
+      "@type": "prov:SoftwareAgent",
+      "prov:label": "Merge the queue of ready qou PRs"
+    }
+  },
   "@graph": [
     {
       "@id": "./claude-project-thread-l02lr3/",
