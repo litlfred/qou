@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T17:43:23Z
+updated_at: 2026-12-27T18:05:00Z
 parent: qou-5vkl
 ---
 
@@ -125,3 +125,20 @@ Step 1 (global kernel bound from the 1/r² hypothesis) is proved, sorry-free, in
 Commits 4794c5c4d2, 216b2c0e14 and the two after. Next: step 2 (orbit strips mean O(T)).
 Lean note: the restored cache lacked ~45 Mathlib oleans in this cone; build them with
 lean-direct before lean-direct-cone (a few minutes).
+
+## 2026-12-27 progress: step 2a done, and the plan changes
+
+Done on PR 20814 (all lean-verify exit 0, sorry-free):
+- FlowStrip.lean has `lintegral_flow_le`, `lintegral_strip_le` and `lintegral_strip_le'`.
+- PathOrbitStrip.lean has `measurable_closedOrbit`, `strip_path_orbit_le` and `strip_orbit_path_le`. A strip where a path meets an orbit has mean O(T) for any kernel bounded by C|v||w|F with int F(z,.) <= D.
+- AbsIntLe.lean has `absInt_le`.
+
+The old plan was to compare with `midPath`, but `midPath` is NOT short for a general 1/r^2 kernel by these tools. Its broken chords have their middle vertex on one line, A + lambda B, and those vertices do not spread. The path-against-path corner then needs a mean estimate of int int 1/r^2 between two random chart segments, and no such lemma exists. The Gauss kernel avoids this only because chord linking is topological.
+
+New plan, following Vogel 2003 (arXiv math/0011159, Prop. 7):
+1. Use the cone loops (legLoop) through two different chart points z1 != z2, as in `error_mean`. With IsLinkingForm.linking, Lambda(x,y) = Link(legLoop z1 x, legLoop z2 y) equals int int K over the loop pair.
+2. Expand that integral as the box over the unit orbits plus cone terms. The cone terms telescope in orbitSum, leaving:
+   - orbit x cone strips, O(T) by PathOrbitStrip;
+   - one cone x cone term, O(1) by `mean_kap` with z1 != z2.
+3. For a K-short c: N_c = box_K + strips_c, and strips_c/(T1 T2) -> 0 by shortness. The fractional box rows are O(T) by flow invariance and the integrability of K(xi, xi).
+4. So n1(N_c - orbitSum Lambda)/(T1 T2) -> 0. The limit Q of orbitSum Lambda/(T1 T2) is the one in `exists_mid_limit`, with int Q = helicity. This gives ShortPathsTheorem with lam = Q, and LimitsAgree follows since every limit is Q.
