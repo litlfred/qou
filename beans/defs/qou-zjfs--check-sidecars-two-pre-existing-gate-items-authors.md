@@ -2,13 +2,13 @@
 # qou-zjfs
 $schema: bean/1.0.0
 title: 'check-sidecars: two pre-existing gate items (authors-note sidecar unreachable; canonical-mass guard false positive)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T13:04:40Z
-updated_at: 2026-12-23T17:56:07Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -273,3 +273,7 @@ Category: process/tooling. Verdict: open; process or tooling. Checked against or
 2026-12-23: both original items are gone on today's tree (reported by thread "Prove σ–π mixing and find braid version"). Left: skills/local/integration-watcher.md line 208 and skills/local/qou-work-plan.md line 268 judge staleness by source_hashes; field_hash is the right field. Goes in the PR that shortens the qou guidance files (bean qou-ah50).
 
 2026-12-23: the wording fix is in qou PR 18484 (thread "Prove σ–π mixing and find braid version"), not in the guidance pull request.
+
+
+## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
+Closed. Both original gate items were gone by 2026-12-23, and the last leftover (skills judging staleness by source_hashes) is fixed by PR #18484, merged 2026-12-23 18:35Z. Checked on main 801f7d798f: skills/local/integration-watcher.md:208 and skills/local/qou-work-plan.md:268 now name `criteria.<crit>[-1].field_hash`.

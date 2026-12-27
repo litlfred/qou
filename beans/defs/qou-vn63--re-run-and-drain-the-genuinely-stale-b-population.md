@@ -2,13 +2,13 @@
 # qou-vn63
 $schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-24T14:25:28Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -64,3 +64,7 @@ The ruling of 2026-12-22 22:07:01Z ("Refresh, work items for bugs") covers moves
 ## Progress 2026-12-24T14:25:28Z (PR #18855 merged; kept open for sole moved producer)
 
 - **PR #18855** (`eedceeee4d6`, MERGED): landed full `qou-vn63` forensic triage — 0 stale PRIMARY B-population producers remain; kept open solely to dispose of `em_linking_invariant_scoping.py` (7% Coulomb value shift).
+
+
+## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
+Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drain, last fifth).

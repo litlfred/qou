@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:56:57Z
-updated_at: 2026-12-22T15:15:52Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -87,3 +87,7 @@ Read each bean and its own definition of done; flipped none.
 - Lesson for the next pass: a "CLOSED"/"ANSWERED" heading is not evidence of status lag until the bean's LAST section is read; the §13a reopen sweep (qou-7sin) already reversed several.
 
 ## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+
+
+## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
+Claimed by thread "Drain stability beans, slice 5 of 5" (milestone qou-5vkl drain, last fifth).

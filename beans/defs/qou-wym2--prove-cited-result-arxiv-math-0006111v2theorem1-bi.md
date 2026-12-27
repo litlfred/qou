@@ -2,14 +2,14 @@
 # qou-wym2
 $schema: bean/1.0.0
 title: Prove cited result arxiv-math-0006111v2#theorem:1 (biane2000) in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:21Z
-updated_at: 2026-12-23T23:11:32Z
+updated_at: 2026-12-27T14:20:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,7 @@ Read against Biane, arXiv math/0006111v2, Definition 1.3 and pp. 2 to 4. **No fr
 
 
 2026-12-23 lane 3: the Kerov-vs-(1.1) gap is addressed by lane 2's proof (https://github.com/litlfred/qou/issues/18566), awaiting an independent reading. Leave open until it merges.
+
+
+## 2026-12-27T14:20:00Z (thread "Drain stability beans, slice 5 of 5")
+Closed. On main 801f7d798f, `cited-result-audit.py` reports biane2000 Theorem 1 as **proved** (`bianeTheorem1`, MomentsConcentrate.lean, carries the `Cited result:` line). The Kerov-vs-(1.1) gap is closed by PR #18582 (merged 2026-12-24, issue #18566 closed as completed, independent reading passed). Both conditions this bean set are met.
