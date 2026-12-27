@@ -38,7 +38,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
 
 include hI hμ hν N
 
-omit [SimplyConnectedSpace M] in
+omit [SimplyConnectedSpace M] [CompactSpace M] in
 /-- The ladder from `b` to a random polygon, in the mean. -/
 lemma Net.mean_ladder_pol {𝒜 : Set (ℝ → M)} (h𝒜 : Loops I 𝒜) (R : Fin K → ℝ)
     (hR : ∀ j, ρ j < R j) {r : ℝ} (hr : 1 ≤ r) (hr' : ∀ m, ρ' m ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧
