@@ -51,6 +51,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a6782d9ec97e",
+          "ts": "3e39147a7af1",
+          "lean": "f4990f9755e3",
+          "lean_statement": "3e19e8b3e9af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ea477cc78dd0c47d3586587af8a00c067227d73c",
+        "evidence": "categorical-fourier-transform.md vs QOU.Core.MomentTransformUnique.fourier",
+        "notes": "Lean defines the power series with coefficients tr(e_n (iY)^n f), the pairing with exp_q(i xi Y)."
       }
     ],
     "proof-statement-integrity": [

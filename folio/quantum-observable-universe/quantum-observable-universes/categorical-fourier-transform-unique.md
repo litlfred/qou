@@ -1,3 +1,8 @@
-The :refterm[categorical Fourier transform]{#categorical-fourier} $\mathcal{F}$, once it exists, is unique up to natural monoidal isomorphism: any two functors $\mathcal{F}$ and $\mathcal{F}'$ that intertwine the $q$-convolution of moment sequences with the pointwise product on the spectrum of irreducible representations and preserve the Peter–Weyl projections are equivalent.
+Let $R$ be a commutative ring with a unit $q$ in which the Jackson integers $[n]_q$, $n \ge 1$, are invertible, let $i \in R$ with $i^2 = -1$, and let $\delta$ be the sequence of moments with $\delta_1 = 1$ and all other entries $0$. The :refterm[categorical Fourier transform]{#categorical-fourier} $\mathcal{F}[m](\xi) = \mathcal{L}[m](-i\xi)$ is the only $R$-linear map $\Lambda$ from sequences of moments to $R[\![\xi]\!]$ such that
+$$
+  \Lambda[m \ast_q m'] = \Lambda[m]\,\Lambda[m']
+  \qquad\text{and}\qquad
+  \Lambda[\delta] = i\xi .
+$$
 
-The expected argument transfers uniqueness from the Laplace side through the Wick rotation $\mathcal{F}[f](\xi) = \mathcal{L}[f](-i\xi)$ of the [existence conjecture](#conj:categorical-fourier-exists): two transforms arising from the same $\mathcal{L}$ agree, the [uniqueness conjecture for $\mathcal{L}$](#conj:categorical-laplace-unique) would make $\mathcal{L}$ unique, and the Peter–Weyl decomposition is unique up to a permutation of the irreducibles, which relabels the components without changing the functor. The product $\ast_q$ is the one on [sequences of moments](#prop:categorical-laplace-dual), since on endomorphisms of finite rank there is none.
+So among the multiplicative linear maps the image of $\delta$ tells the two transforms apart: it is $-s$ for $\mathcal{L}$ and $i\xi$ for $\mathcal{F}$.

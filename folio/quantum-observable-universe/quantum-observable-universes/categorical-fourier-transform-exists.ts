@@ -1,18 +1,19 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-fourier-exists",
+export default proposition({
+  label: "prop:categorical-fourier-exists",
+  renamedFrom: ["conj:categorical-fourier-exists"],
   title: "Existence of the categorical Fourier transform",
+  lean: { ref: "qou:QOU.Core.MomentTransformUnique.fourier_exists" },
+  proofs: ["prf:categorical-fourier-exists"],
   uses: [
     "def:categorical-fourier",
     "prop:categorical-laplace-exists",
-    "prop:categorical-coordinate-ring",
     "prop:categorical-laplace-dual",
     "prop:categorical-laplace-obstruction",
   ],
-  tracking: ["qou-kdos"],
-  tags: ["existence", "fourier", "peter-weyl", "conditional"],
+  tags: ["existence", "fourier"],
   authorNotes: [
-    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"[categorical-coordinate ring](#prop:categorical-coordinate-ring)\" replaced by \"coordinate ring\" (forward link to a later section; the ring is written out.)" },
+    { kind: "status", date: "2026-12-27", body: "Proves `conj:categorical-fourier-exists` (bean qou-kdos), with the spectral variable formal. Audit: docs/audits/2026-12-27-moment-transform-unique.md." },
   ],
 });

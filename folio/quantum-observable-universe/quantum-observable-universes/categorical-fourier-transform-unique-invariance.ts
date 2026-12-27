@@ -1,8 +1,9 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:categorical-fourier-unique",
+  interprets: "prop:categorical-fourier-unique",
   label: "rem:categorical-fourier-unique-invariance",
-  title: "Harmonic decomposition as an intrinsic invariant",
+  title: "Uniqueness and the harmonic decomposition",
+  uses: ["conj:categorical-fourier-peter-weyl"],
   tags: ["fourier", "uniqueness", "invariant"],
 });

@@ -72,7 +72,7 @@ $$
   \mathrm{Li}_2(z) \pmod{\mathcal{P}_1}
 $$
 
-by the [conjectured uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique)
+by the [uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique)
 combined with the analytic continuation of $\mathrm{Li}_2^q$ to
 $\mathrm{Li}_2$ at $q \to 1$. The Bloch–Wigner companion
 
