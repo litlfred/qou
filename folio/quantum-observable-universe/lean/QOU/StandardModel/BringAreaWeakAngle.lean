@@ -1,6 +1,8 @@
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -19,6 +21,11 @@ does not change under the symmetries of the surface, so it is an invariant symme
 * `fixed_by_isospin_swap`, `fixed_by_even_colour_isospin`: a charge vector fixed by the isospin
   swap is a multiple of `T₃`; one fixed by the colour rotation and the double swap is a
   multiple of hypercharge.
+
+* `weighted_values`, `weighted_ratio_iff`: with separate weights on colour and on isospin the
+  ratio is `3 : 5` exactly when the two weights agree.
+* `quantum_trace_ratio_iff`: the weights `[3]/3` and `[2]/2` of the quantum trace agree exactly
+  when `q + q⁻¹ = 2`. So for `q > 1` the quantum trace does not give `3 : 5`.
 
 That the gauge couplings are read from the area is a premise and is not used here. No measured
 value enters.
@@ -215,6 +222,33 @@ theorem dotForm_invariant : InvariantForm (dotForm (R := R)) where
 theorem dotForm_values : dotForm (T : Fin 5 → R) T = 18 ∧ dotForm (Y : Fin 5 → R) Y = 30 := by
   constructor <;> simp [dotForm, T, Y] <;> norm_num
 
+/-- The sum of the products with weight `w` on the colour strands and `v` on the isospin
+strands. -/
+def weightedForm (w v : R) (x y : Fin 5 → R) : R :=
+  w * (x 0 * y 0 + x 1 * y 1 + x 2 * y 2) + v * (x 3 * y 3 + x 4 * y 4)
+
+theorem weighted_values (w v : R) :
+    weightedForm w v T T = 18 * v ∧ weightedForm w v Y Y = 12 * w + 18 * v ∧
+      weightedForm w v T Y = 0 := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [weightedForm, T, Y] <;> ring
+
+/-- The ratio is `3 : 5` exactly when colour and isospin have the same weight. -/
+theorem weighted_ratio_iff (h : IsRegular (36 : R)) (w v : R) :
+    5 * weightedForm w v T T = 3 * weightedForm w v Y Y ↔ w = v := by
+  obtain ⟨t, y, _⟩ := weighted_values w v
+  rw [t, y]
+  exact ⟨fun e => h.left (by simp only; linear_combination -e), fun e => by rw [e]; ring⟩
+
+/-- The weights of the quantum trace, cleared by `6`: `2 [3]` on colour and `3 [2]` on isospin,
+with `[2] = d` and `[3] = d² - 1`. For `d ≥ 2` they agree only at `d = 2`, that is at `q = 1`. -/
+theorem quantum_trace_ratio_iff {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (d : K) (hd : 2 ≤ d) : 2 * (d ^ 2 - 1) = 3 * d ↔ d = 2 := by
+  constructor
+  · intro e
+    have p : (2 * d + 1) * (d - 2) = 0 := by linear_combination e
+    rcases mul_eq_zero.mp p with h | h <;> linarith
+  · rintro rfl; norm_num
+
 /-- A charge vector fixed by the isospin swap is a multiple of weak isospin. -/
 theorem fixed_by_isospin_swap (h2 : IsRegular (2 : R)) (y : Fin 5 → R)
     (h : twist (Equiv.swap 3 4) y = y) : y = y 3 • root 3 4 := by
@@ -261,5 +295,26 @@ theorem fixed_by_even_colour_isospin (y : Fin 5 → R) (h0 : ZeroSum y)
     ring
   · show 3 * y 4 = y 3 * 3
     linear_combination 3 * d3
+
+/-- `prop:weak-charge-lengths`: the items of the proposition together. -/
+theorem weak_charge_lengths :
+    (∀ B : (Fin 5 → R) → (Fin 5 → R) → R, InvariantForm B →
+      (2 * B T T = 18 * B (root 3 4) (root 3 4) ∧ 2 * B Y Y = 30 * B (root 3 4) (root 3 4) ∧
+        2 * B T Y = 0) ∧
+      (IsRegular (2 : R) → (5 * B T T = 3 * B Y Y ∧ B T Y = 0) ∧
+        (IsRegular (B Y Y) → ∀ g2 g2' : R, g2 * B T T = g2' * B Y Y →
+          8 * g2' = 3 * (g2 + g2')))) ∧
+    (InvariantForm (dotForm (R := R)) ∧ dotForm (T : Fin 5 → R) T = 18 ∧
+      dotForm (Y : Fin 5 → R) Y = 30) ∧
+    (IsRegular (36 : R) → ∀ w v : R,
+      5 * weightedForm w v T T = 3 * weightedForm w v Y Y ↔ w = v) ∧
+    ((IsRegular (2 : R) → ∀ y : Fin 5 → R, twist (Equiv.swap 3 4) y = y →
+        y = y 3 • root 3 4) ∧
+      ∀ y : Fin 5 → R, ZeroSum y → twist (Equiv.swap 0 1 * Equiv.swap 1 2) y = y →
+        twist (Equiv.swap 0 1 * Equiv.swap 3 4) y = y → (3 : R) • y = y 3 • Y) :=
+  ⟨fun _ hB => ⟨form_ratio hB, fun h2 => ⟨form_ratio_of_regular hB h2,
+      fun hr g2 g2' h => weak_angle hB h2 hr g2 g2' h⟩⟩,
+    ⟨dotForm_invariant, dotForm_values⟩, weighted_ratio_iff,
+    ⟨fixed_by_isospin_swap, fixed_by_even_colour_isospin⟩⟩
 
 end QOU.StandardModel.BringAreaWeakAngle

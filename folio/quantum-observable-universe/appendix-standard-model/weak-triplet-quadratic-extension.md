@@ -1,0 +1,9 @@
+Let $R$ be a commutative ring and $d \in R$. Let $E = R[x]/(x^2 - d\,x + 1)$, a free module of rank two, with $x^{-1} = d - x$, and let $c$ be the conjugation of $E$ that exchanges $x$ and $x^{-1}$. For $d = q + q^{-1}$ the element $x$ stands for $q$. Let $N$ be multiplication by $x - x^{-1}$, and for $e \in E$ let $W_e$ be the map $v \mapsto e\,c(v)$.
+
+1. **Exchange.** $c\,x = x^{-1} c$ and $c\,N = -N\,c$ as maps on $E$.
+2. **Triplet.** The maps $N$ and $W_e$ are closed under commutators:
+   $$
+     [N, W_e] = W_{2(x - x^{-1})e}, \qquad [W_e, W_f] = (e_1 f_0 - e_0 f_1)\,N,
+   $$
+   where $e = e_0 + e_1 x$ and $f = f_0 + f_1 x$.
+3. **What commutes with them.** If $2$ is not a zero divisor in $R$, an $R$-linear map of $E$ that commutes with multiplication by $x$ and with $c$ is multiplication by an element of $R$.
