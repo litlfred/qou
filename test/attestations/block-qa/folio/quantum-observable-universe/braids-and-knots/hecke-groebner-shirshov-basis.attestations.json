@@ -22,6 +22,22 @@
         "reviewed_tree": "21cf219de58dda5acd68014253cf20a25757cf7d",
         "evidence": "QOU.GrobnerShirshov.HeckeCommRing: completed_isGrobnerShirshovBasis, completed_normalFormBasis, completed_normalForm_unique, defining_isGrobnerShirshovBasis_iff, defining_not_linearIndependent",
         "notes": "Same rules, order and hypotheses; n = m + 1."
+      },
+      {
+        "field_hash": {
+          "md": "bea656d5fe98",
+          "ts": "79c2d2868a12",
+          "lean": "9bd01b5ba457",
+          "lean_statement": "42fd32ea2b98"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
+        "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
       }
     ]
   }
