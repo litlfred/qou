@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "e8e1581d2a9c5918583e61ca13407466f50f6626",
         "evidence": "nucleon_colour_tower_statement (sibling .lean end; compiled, std axioms) = nucleon_colour_recurrence_items (items 1–2) ∧ nucleon_colour_one_from_ocneanu_trace at qi=q⁻¹ (item 3); type_of% expands in the stored type. Item 3: closureWordA..F match the five words (exponent sums 5,3,3,1,−1), cleared powers q^{15−2e} = 5,9,9,13,17 match J_1(w)=q^{−3−2e}tr_2(w) with 4q^18 J_1 = Σ; both displayed sums are Lean conjuncts; loop-normalised clause = (q^2+1)^3·normalized = rank trace. Trace values come from ocneanuRankTrace theorems (Markov/tower/cyclicity), not hypotheses. Item 2: degree laws pMaxDeg/nMaxDeg/pnMinDeg enter only as the stated laws ('Under the extreme q-degree laws'), and the closing paragraph and proof say they are assumed, not proved — hypotheses stated. Colour k>=2 stays open (bean qou-faxu)."
+      },
+      {
+        "field_hash": {
+          "md": "d95f8f985062",
+          "ts": "dfdace5025a1",
+          "lean": "3b971da79c76",
+          "lean_statement": "db766dea6a27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R23-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "85217f92ffc91956db1bbc12ae6ef47e6d41062b",
+        "evidence": "R23 independent review of W17 (da1b45acd9). (1) lean/QOU/MassTheory/MTower/NucleonColouredJones.lean colouredJones3 (l.326-334, crossPos l.253, crossNeg l.262) = U_q(sl2) R-matrix quantum trace, theta^{-1} framing, weight q^{3k-2|s|}: an independent dense-R-matrix Python (R = q^{HxH/2} sum q^{n(n-1)/2}(q-q^-1)^n/[n]! E^n(x)F^n, negative crossing by matrix inverse) verifies the braid relation, unknot [k+1], 2-unlink [k+1]^2, trefoil closure (q+q^-1)(q^-2+q^-6-q^-8), and reproduces all ten literals colouredJones3_k1/k2_{A,B,C,D,F} exactly; 4J_k(p), 4J_k(n) for k=1,2,3 agree with the probe witness computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json (deg_min -18/-50/-96, deg_max 8/24/48 resp. 12/36/72, term counts 14/37/73 and 15/43/84, trailing -1/2,1/2,-1/2 resp. -1/4,..., leading 1/4, value at q=1 (k+1)^2). (2) NucleonExtremeDegreeLaws (l.371) states lowest 2(-1)^k resp. (-1)^k at -7k^2-11k, highest 1 at 4k^2+4k resp. 6k^2+6k, matching .md item (2) sentence and -proof.md; sibling nucleon_colour_k_extreme_degrees uses pnMinDeg/pMaxDeg/nMaxDeg (NucleonColourTowerRecurrence.lean:495-501); k>=3 honestly stated as assumed in .md, Lean docstrings and .ts; colouredJones_one_eq_ocneanu_trace: q^18 J_1 = q^{15-2e(w)} tr_2(w) with e = 5,3,3,1,-1 -> powers 5,9,9,13,17, as .md item (3). (3) -proof.md item (2) explains the crossing action, why divided powers give integer Laurent coefficients, the weighted diagonal sum and why the lowest proton term does not cancel (a and b same sign) - not a Lean copy; no history wording; kassel1995 in references.bib:2410. (4) compiled with leanc-equivalent slot wrapper on a private symlink overlay: NucleonColouredJones.lean (2m27s, no warnings) and the block .lean; #print axioms of nucleon_extreme_degrees_k1/_k2/_le_two, colouredJones_one_cleared, colouredJones_one_eq_ocneanu_trace, nucleon_colour_k_extreme_degrees, nucleon_colour_tower_statement = propext, Classical.choice, Quot.sound; decide +kernel only, no native_decide/field_simp/Matrix/sorry; only Nat division is the exact n(n-1)/2 exponent."
       }
     ]
   }
