@@ -9,7 +9,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:08Z
-updated_at: 2026-12-27T10:55:00Z
+updated_at: 2026-12-27T11:05:00Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -36,3 +36,9 @@ Still open for THIS bean's scope:
 Extension beyond this bean (topological surfaces, no complex structure). Literature found 2026-12-27:
 - mccorvie/classification-of-surfaces (Apache-2.0, Lean v4.32.0, Mathlib 81a5d25, head e3c7230, SF LEAN meetup, mostly model-autoformalized) claims a sorry-free Moise/Radó route: `moise_triangulation : Nonempty (GeometricTriangulation S)` for every compact connected Hausdorff topological 2-manifold with boundary. Its `adaptiveLocallyFiniteTriangleComplex` already gives a locally finite triangle complex on any open subspace; only the last step uses compactness, so the non-compact topological case may be close. Not yet built or axiom-checked here (about 207k lines).
 - Cunningham, Zach, Friedl, ITP 2026 (abstract simplicial complexes and stellar subdivisions in Lean): no Radó, but stellar subdivision is the tool for item 1.
+
+## 2026-12-27 branch values as vertices
+
+PR #20552: `Triangulation.exists_vertices` (any finite set of points made vertices, by stellar subdivision; finiteness kept), `exists_triangulation_vertices`, `exists_finite_triangulation_vertices`, and `exists_finiteTriangulation_hasVertices`, the exact field of qou's `BranchTriangulable` class (PR #20427), for compact connected Riemann surfaces. Axioms propext / Classical.choice / Quot.sound.
+
+Item 2 (Euler characteristic = 2 - 2g) is split to qou-ch2g. When #20552 merges, this bean's scope is complete; it stays open until then. The topological extension is not in this bean's scope (literature note above).
