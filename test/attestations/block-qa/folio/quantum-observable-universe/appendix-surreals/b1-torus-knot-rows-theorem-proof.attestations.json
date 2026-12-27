@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/b1-torus-knot-rows-theorem-proof",
+    "path": "folio/quantum-observable-universe/appendix-surreals/b1-torus-knot-rows-theorem-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e0763eedaeab",
+          "ts": "5b5422a3209a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
+        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      }
+    ]
+  }
+}
