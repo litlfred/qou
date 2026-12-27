@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-23T17:29:18Z
-updated_at: 2026-12-27T18:05:00Z
+updated_at: 2026-12-27T18:30:00Z
 parent: qou-5vkl
 ---
 
@@ -142,3 +142,22 @@ New plan, following Vogel 2003 (arXiv math/0011159, Prop. 7):
    - one cone x cone term, O(1) by `mean_kap` with z1 != z2.
 3. For a K-short c: N_c = box_K + strips_c, and strips_c/(T1 T2) -> 0 by shortness. The fractional box rows are O(T) by flow invariance and the integrability of K(xi, xi).
 4. So n1(N_c - orbitSum Lambda)/(T1 T2) -> 0. The limit Q of orbitSum Lambda/(T1 T2) is the one in `exists_mid_limit`, with int Q = helicity. This gives ShortPathsTheorem with lam = Q, and LimitsAgree follows since every limit is Q.
+
+## 2026-12-27 ~18:30Z: route through one limit Q; Step 3 done, Step 4 half done
+
+Route (replaces midPath route): Λ_leg from `error_mean`, and Q from `exists_mean_limit` with φ = g₁×id,
+ψ = id×g₁. Core lemma: for any linking form K with the 1/r² bound, and any K-short c with N, we get
+MeanLimit ν N Q. ShortPathsTheorem then holds with lam = Q, ∫Q = helicity (`mean_eq_helicity`).
+LimitsAgree follows because both limits equal Q, by uniqueness of L¹ limits.
+
+Landed on claude/project-thread-ggi35j, PR 20814, all lean-direct exit 0, sorry-free, in
+ShortPaths/: SquareSplit (kI_loop_loop), LoopLink (kI_link, link_legLoop), BoxOrbit (kI_orb),
+BoxSum (box_sum, integrableOn_box), Telescope (sum_telescope, generic AddCommGroup), LinkGrid
+(ae_apart_fam, ae_link_grid), OrbitSplit (orbitSum_split).
+
+Next:
+- n1 bound on edge terms: 2N₁‖F‖₁ + 2N₂‖G‖₁ + 4‖H‖₁, by measure preservation. F, G, H must be
+  integrable; that comes from the kernel cover / strip lemmas.
+- Fractional box part: area ≤ T₁ + T₂ times ‖kp K ξ‖₁, where IsLinkingForm.integrable ξ ξ gives
+  ‖kp K ξ‖₁. This needs the flow to be jointly measurable.
+- |N_c − B_K| ≤ strips, ae, then o(T₁T₂).
