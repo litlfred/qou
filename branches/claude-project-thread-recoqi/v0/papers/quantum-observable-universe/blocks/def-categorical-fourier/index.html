@@ -40,9 +40,8 @@
   "defines": [
     "categorical-fourier"
   ],
-  "leanRef": "qou:QOU.CategoricalFourier",
+  "leanRef": "qou:QOU.Core.MomentTransformUnique.fourier",
   "text": "categorical-fourier-transform.md",
-  "leanSource": "categorical-fourier-transform.lean",
   "provenance": "authored"
 }
 </script>
@@ -87,9 +86,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition I.3.208</span> <strong>Categorical Fourier transform.</strong> The <strong><dfn class="defterm" id="term-categorical-fourier">categorical Fourier transform</dfn></strong> is the linear map</p>
 <pre><code class="language-math math-display">  \mathcal{F}\colon \mathrm{End}_{\mathbf{C}}(A) \;\longrightarrow\; \bigl\{\, \xi \mapsto \mathcal{F}[f](\xi) \in \mathrm{End}(\mathbf{1}) \,\bigr\}, \qquad \mathcal{F}[f](\xi) \;=\; \operatorname{tr}\bigl(\exp_q(i\xi\cdot) \cdot f\bigr),</code></pre>
-<p>given by the pairing against the grouplike <a href="../../../../../en/quantum-observable-universe/#def:q-exponential"><code class="language-math math-inline">q</code>-exponential</a> <code class="language-math math-inline">\exp_q(i\xi\cdot)</code>, with <code class="language-math math-inline">\operatorname{tr}</code> the <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical trace</a> assuming the ground ring contains a square root <code class="language-math math-inline">i</code> of <code class="language-math math-inline">-1</code>, where <code class="language-math math-inline">\xi</code> ranges over the categorical spectrum <code class="language-math math-inline">\mathrm{Hom}_{\mathbf{C}}(\mathbf{1}, A^\vee)</code>. As for the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-laplace">categorical Laplace transform</a>, each value is a scalar in <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. Like <code class="language-math math-inline">\mathcal{L}</code> it depends on <code class="language-math math-inline">f</code> only through the moments, and on <a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-dual">sequences of moments</a> it turns the dual product <code class="language-math math-inline">\ast_q</code> into the pointwise product.</p>
+<p>given by the pairing against the grouplike <a href="../../../../../en/quantum-observable-universe/#def:q-exponential"><code class="language-math math-inline">q</code>-exponential</a> <code class="language-math math-inline">\exp_q(i\xi\cdot)</code>, with <code class="language-math math-inline">\operatorname{tr}</code> the <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical trace</a> assuming the ground ring contains a square root <code class="language-math math-inline">i</code> of <code class="language-math math-inline">-1</code>. The spectral variable <code class="language-math math-inline">\xi</code> is formal, and <code class="language-math math-inline">\mathcal{F}[f]</code> is a power series in it. As for the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-laplace">categorical Laplace transform</a>, each coefficient is a scalar in <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. Like <code class="language-math math-inline">\mathcal{L}</code> it depends on <code class="language-math math-inline">f</code> only through the moments, and on <a href="../../../../../en/quantum-observable-universe/#prop:categorical-laplace-dual">sequences of moments</a> it turns the dual product <code class="language-math math-inline">\ast_q</code> into the pointwise product.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform.md</a>.</p>
@@ -101,9 +100,8 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-laplace</li><li>papers/quantum-observable-universe/blocks/prop-categorical-laplace-dual</li><li>papers/quantum-observable-universe/blocks/def-q-exponential</li><li>papers/quantum-observable-universe/blocks/def-categorical-trace</li></ul></dd>
 <dt>tags</dt><dd><ul><li>hopf-algebra</li><li>grouplike</li><li>monoidal-functor</li><li>fourier</li><li>peter-weyl</li><li>tannakian</li></ul></dd>
 <dt>defines</dt><dd>categorical-fourier</dd>
-<dt>leanRef</dt><dd>qou:QOU.CategoricalFourier</dd>
+<dt>leanRef</dt><dd>qou:QOU.Core.MomentTransformUnique.fourier</dd>
 <dt>text</dt><dd>categorical-fourier-transform.md</dd>
-<dt>leanSource</dt><dd>categorical-fourier-transform.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

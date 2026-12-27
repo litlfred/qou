@@ -25,7 +25,7 @@
   "title": "Peter–Weyl description of the categorical Fourier transform",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/conj-categorical-fourier-exists",
+    "papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe"
   ],
   "cites": [
@@ -81,9 +81,9 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture I.3.210</span> <strong>Peter–Weyl description of the categorical Fourier transform.</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-observable-universe">quantum observable universe</a> admits a Peter–Weyl decomposition of <code class="language-math math-inline">A</code> into irreducible components over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>, and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-fourier">categorical Fourier transform</a> <code class="language-math math-inline">\mathcal{F}</code> is the transform it induces: <code class="language-math math-inline">\mathcal{F}</code> sends an endomorphism to its components on the irreducibles and intertwines the <code class="language-math math-inline">q</code>-convolution with the pointwise product on irreducible components,</p>
 <pre><code class="language-math math-display">  \mathcal{F}(f \ast_q g) = \mathcal{F}(f) \cdot \mathcal{F}(g).</code></pre>
-<p>For a compact group this is the classical Fourier transform on irreducible representations, and for compact quantum groups the Peter–Weyl decomposition is due to Woronowicz <span class="cite" data-keys="woronowicz1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>]</span>. The <a href="../../../../../en/quantum-observable-universe/#conj:categorical-fourier-exists">existence conjecture</a> for <code class="language-math math-inline">\mathcal{F}</code> asserts only the Wick-rotation construction over <code class="language-math math-inline">R[i, q^{\pm 1}]</code> and its conditional monoidality. The ground ring <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> of the decomposition contains no square root of <code class="language-math math-inline">-1</code>, so the comparison with the Wick-rotated transform takes place after extending scalars to <code class="language-math math-inline">R[i, q^{\pm 1}]</code>.</p>
+<p>For a compact group this is the classical Fourier transform on irreducible representations, and for compact quantum groups the Peter–Weyl decomposition is due to Woronowicz <span class="cite" data-keys="woronowicz1987">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1987/">Woronowicz 1987</a>]</span>. That <code class="language-math math-inline">\mathcal{F}</code> is the Wick rotation of the Laplace transform over a ring containing <code class="language-math math-inline">i</code>, and is multiplicative on sequences of moments, is <a href="../../../../../en/quantum-observable-universe/#prop:categorical-fourier-exists">proved</a>. The ground ring <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code> of the decomposition contains no square root of <code class="language-math math-inline">-1</code>, so the comparison with the Wick-rotated transform takes place after extending scalars to <code class="language-math math-inline">R[i, q^{\pm 1}]</code>.</p>
 </div>
-<div class="fa-block fa-block-conjecture" markdown="1">
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-peter-weyl.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-peter-weyl.md</a>.</p>
@@ -92,7 +92,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>conj:categorical-fourier-peter-weyl</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Peter–Weyl description of the categorical Fourier transform</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-fourier</li><li>papers/quantum-observable-universe/blocks/conj-categorical-fourier-exists</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-categorical-fourier</li><li>papers/quantum-observable-universe/blocks/prop-categorical-fourier-exists</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li></ul></dd>
 <dt>cites</dt><dd>references/woronowicz1987</dd>
 <dt>tags</dt><dd><ul><li>fourier</li><li>peter-weyl</li><li>conditional</li></ul></dd>
 <dt>text</dt><dd>categorical-fourier-peter-weyl.md</dd>

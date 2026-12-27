@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-recoqi",
-    "sha": "37ed6a642c2604690b385a65ca85bbab7cc4f9a0",
+    "sha": "659b3b804b6cb832bfd58d68ae37018de948938f",
     "pr": "claude/project-thread-recoqi",
-    "run": "52145055992"
+    "run": "52154899275"
   },
   "@graph": [
     {

@@ -25,7 +25,9 @@
   "title": "Proof of colour $\\mathrm{SU}(3)$ from octonionic stabilization",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
-    "papers/quantum-observable-universe/blocks/def-octonion-algebra"
+    "papers/quantum-observable-universe/blocks/def-octonion-algebra",
+    "papers/quantum-observable-universe/blocks/prop-fano-symmetries-lift-to-octonions",
+    "papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil"
   ],
   "cites": [
     "references/gunaydin-gursey1973"
@@ -91,10 +93,11 @@ and the seven multiplication triples <code class="language-math math-inline">e_i
 lines of the Fano plane <code class="language-math math-inline">\mathbb{P}^2(\mathbb{F}_2)</code>. A permutation of the units
 that sends triples to triples is a collineation, and the collineation group of
 <code class="language-math math-inline">\mathbb{P}^2(\mathbb{F}_2)</code> is <code class="language-math math-inline">\mathrm{GL}(3, \mathbb{F}_2) \cong
-\mathrm{PSL}(2,7)</code>, of order <code class="language-math math-inline">168</code>. That every collineation lifts, after sign
-changes of the units, to an automorphism of <code class="language-math math-inline">\mathbb{O}</code>, so that
-<code class="language-math math-inline">\mathrm{PSL}(2,7)</code> is a quotient of a finite subgroup of <code class="language-math math-inline">G_2</code>, is the standard
-input, cited.</p>
+\mathrm{PSL}(2,7)</code>, of order <code class="language-math math-inline">168</code>.
+<a href="../../../../../en/quantum-observable-universe/#prop:fano-symmetries-lift-to-octonions">Every collineation lifts, after sign changes of the units, to an automorphism of
+<code class="language-math math-inline">\mathbb{O}</code></a>, in eight ways. So
+<code class="language-math math-inline">\mathrm{PSL}(2,7)</code> is a quotient of a subgroup of <code class="language-math math-inline">G_2</code> of order <code class="language-math math-inline">1344</code>; no choice of the signs
+makes the lifts themselves a copy of <code class="language-math math-inline">\mathrm{PSL}(2,7)</code>.</p>
 <p><em>The <code class="language-math math-inline">S_4</code> bridge.</em> <code class="language-math math-inline">\mathrm{GL}(3,\mathbb{F}_2)</code> acts transitively on the <code class="language-math math-inline">7</code>
 points, so the stabiliser of a point <code class="language-math math-inline">p</code> has order <code class="language-math math-inline">168/7 = 24</code>; it is the
 stabiliser of a line in <code class="language-math math-inline">\mathbb{F}_2^3</code>, which acts on <code class="language-math math-inline">\mathbb{F}_2^3/p \cong
@@ -107,15 +110,15 @@ transitive on the other six points. A line not through <code class="language-mat
 the four complements, so the four lines not through <code class="language-math math-inline">p</code> form one orbit. Each line
 through <code class="language-math math-inline">p</code> contains exactly two further points, so the three lines partition
 the six points into three pairs. In <code class="language-math math-inline">S_5</code>, <code class="language-math math-inline">S_4</code> is the stabiliser of a letter.</p>
-<p><em>Competitors.</em> The <code class="language-math math-inline">S_4</code>-invariant ternary quartics in the standard
+<p><em>Competitors.</em> <a href="../../../../../en/quantum-observable-universe/#prop:octahedral-quartic-pencil">The <code class="language-math math-inline">S_4</code>-invariant ternary quartics</a> in the standard
 three-dimensional representation are spanned by <code class="language-math math-inline">x^4 + y^4 + z^4</code> and
 <code class="language-math math-inline">x^2y^2 + y^2z^2 + z^2x^2</code>, which gives the pencil <code class="language-math math-inline">C_t</code>. Its singular members
-are found from the discriminant, <code class="language-math math-inline">t \in \{2, -2, -1\}</code>, and each other <code class="language-math math-inline">C_t</code> is a
+are <code class="language-math math-inline">t \in \{2, -2, -1\}</code>, and each other <code class="language-math math-inline">C_t</code> is a
 smooth plane quartic, hence of genus <code class="language-math math-inline">3</code>, with a faithful <code class="language-math math-inline">S_4</code> action. The map
 <code class="language-math math-inline">t \mapsto [C_t]</code> to the moduli space has finite fibres (an argument that uses
 only finiteness of automorphism groups of curves of genus at least <code class="language-math math-inline">2</code>), so
 infinitely many pairwise non-isomorphic curves of genus <code class="language-math math-inline">3</code> carry a faithful
-<code class="language-math math-inline">S_4</code>. The singular parameters, the finiteness of the fibres and the Fermat
+<code class="language-math math-inline">S_4</code>. The finiteness of the fibres and the Fermat
 element-order profile follow by exact algebraic computation.</p>
 <p><em>Exclusion of the degeneration.</em> Suppose <code class="language-math math-inline">S_4</code> acts faithfully on a smooth plane
 quartic <code class="language-math math-inline">\Sigma_3</code> and preserves a pair <code class="language-math math-inline">\{p, q\}</code>. Because <code class="language-math math-inline">\Sigma_3</code> is not
@@ -129,7 +132,7 @@ irreducible and so is its restriction to <code class="language-math math-inline"
 <code class="language-math math-inline">(3, -1, 0)</code> on the identity, the three double transpositions and the
 eight <code class="language-math math-inline">3</code>-cycles (two classes of four in <code class="language-math math-inline">A_4</code>) give
 <code class="language-math math-inline">\langle\chi,\chi\rangle = (9 + 3)/12 = 1</code>. Hence there is no invariant line,
-and no such pair. A pinch of one non-separating <code class="language-math math-inline">S_4</code>-invariant cycle on a
+and no such pair; <a href="../../../../../en/quantum-observable-universe/#prop:octahedral-quartic-pencil">the same follows directly from the matrices</a>, over every field in which <code class="language-math math-inline">2 \neq 0</code>. A pinch of one non-separating <code class="language-math math-inline">S_4</code>-invariant cycle on a
 genus-<code class="language-math math-inline">4</code> curve produces exactly such a pair on the normalisation, so under the
 three premises named in the statement the degeneration cannot end at the Klein
 quartic, which is not hyperelliptic.</p>
@@ -159,7 +162,7 @@ from octonionic <code class="language-math math-inline">G_2</code> to the colour
 <dt>label</dt><dd>prf:color-su3-from-g2</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of colour $\mathrm{SU}(3)$ from octonionic stabilization</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/def-octonion-algebra</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/def-octonion-algebra</li><li>papers/quantum-observable-universe/blocks/prop-fano-symmetries-lift-to-octonions</li><li>papers/quantum-observable-universe/blocks/prop-octahedral-quartic-pencil</li></ul></dd>
 <dt>cites</dt><dd>references/gunaydin-gursey1973</dd>
 <dt>text</dt><dd>color-su3-from-g2-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

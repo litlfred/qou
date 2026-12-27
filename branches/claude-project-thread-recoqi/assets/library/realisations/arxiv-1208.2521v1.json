@@ -102,27 +102,27 @@
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/37ed6a642c2604690b385a65ca85bbab7cc4f9a0/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/659b3b804b6cb832bfd58d68ae37018de948938f/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/37ed6a642c2604690b385a65ca85bbab7cc4f9a0/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/659b3b804b6cb832bfd58d68ae37018de948938f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/SpecialFunctions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/37ed6a642c2604690b385a65ca85bbab7cc4f9a0/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
+     "href": "https://github.com/litlfred/qou/tree/659b3b804b6cb832bfd58d68ae37018de948938f/folio/quantum-observable-universe/lean/QOU/SpecialFunctions"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/37ed6a642c2604690b385a65ca85bbab7cc4f9a0/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/659b3b804b6cb832bfd58d68ae37018de948938f/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/37ed6a642c2604690b385a65ca85bbab7cc4f9a0/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine"
+     "href": "https://github.com/litlfred/qou/tree/659b3b804b6cb832bfd58d68ae37018de948938f/folio/quantum-observable-universe/lean/QOU/Transcendental/SpecialFunctions/QMehlerHeine"
     }
    ]
   }

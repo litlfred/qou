@@ -22,12 +22,12 @@
   ],
   "label": "prf:depth-2-identification-bloch-suslin",
   "kind": "proof",
-  "title": "Argument for the depth-2 identification (Bloch–Suslin)",
+  "title": "Proof: dilogarithms modulo products and $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin"
-  ],
-  "cites": [
-    "references/suslin1991"
+    "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
+    "papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model",
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem",
+    "papers/quantum-observable-universe/blocks/thm-suslin-bloch-group"
   ],
   "text": "depth-2-identification-bloch-suslin-proof.md",
   "provenance": "authored"
@@ -72,136 +72,23 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-depth-2-identification-bloch-suslin</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:depth-2-identification-bloch-suslin">en/quantum-observable-universe/#prf:depth-2-identification-bloch-suslin</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Argument for the depth-2 identification (Bloch–Suslin).</strong> <strong>Argument.</strong></p>
-<p><strong>Step 1 (Bloch group, Bloch 1978).</strong> Define the pre-Bloch group of <code class="language-math math-inline">F</code>:</p>
-<pre><code class="language-math math-display">  \mathfrak{P}(F)
-  \;:=\;
-  \mathbb{Z}[F^\times \setminus \{1\}] \;/\; \bigl(\text{5-term relations, torsion}\bigr)</code></pre>
-<p>where the 5-term relations are</p>
-<pre><code class="language-math math-display">  \{x\}_2 - \{y\}_2 + \left\{\tfrac{y}{x}\right\}_2 - \left\{\tfrac{1 - x^{-1}}{1 - y^{-1}}\right\}_2 + \left\{\tfrac{1 - x}{1 - y}\right\}_2 \;=\; 0</code></pre>
-<p>for all <code class="language-math math-inline">x, y \in F^\times</code> with <code class="language-math math-inline">x, y, x/y \neq 1</code>. The Bloch group is the kernel of the map to the exterior square,</p>
-<pre><code class="language-math math-display">  \mathfrak{B}(F)
-  \;:=\;
-  \ker\bigl(\mathfrak{P}(F) \to \Lambda^2 F^\times,\;\; \{x\}_2 \mapsto x \wedge (1 - x)\bigr),</code></pre>
-<p>taken modulo torsion. A single symbol <code class="language-math math-inline">\{x\}_2</code> is in general not in <code class="language-math math-inline">\mathfrak{B}(F)</code>; only the combinations whose image in <code class="language-math math-inline">\Lambda^2 F^\times</code> vanishes are.</p>
-<p>Let <code class="language-math math-inline">\sigma_1, \ldots, \sigma_{r_2} \colon F \hookrightarrow \mathbb{C}</code> be representatives of the complex places of <code class="language-math math-inline">F</code>. For each <code class="language-math math-inline">\sigma_j</code>, the Bloch–Wigner dilogarithm <code class="language-math math-inline">D</code> extends <code class="language-math math-inline">\mathbb{Q}</code>-linearly to a <em>well-defined</em> map</p>
-<pre><code class="language-math math-display">  D \circ \sigma_j \;\colon\; \mathfrak{P}(F) \otimes \mathbb{Q} \;\longrightarrow\; \mathbb{R},
-  \qquad \{x\}_2 \longmapsto D(\sigma_j(x)),</code></pre>
-<p>because <code class="language-math math-inline">D</code> satisfies the 5-term relation as a function on
-<code class="language-math math-inline">\mathbb{C} \setminus \{0, 1\}</code> (Wigner 1955; Bloch 1978). It is used below on the subgroup <code class="language-math math-inline">\mathfrak{B}(F) \otimes \mathbb{Q}</code>. At a real place <code class="language-math math-inline">D</code> vanishes identically, so only the complex places contribute.</p>
-<p><strong>Step 2 (Suslin's isomorphism).</strong> <em>Theorem (Suslin).</em>
-There is a natural isomorphism of <code class="language-math math-inline">\mathbb{Q}</code>-vector spaces</p>
-<pre><code class="language-math math-display">  K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \;\cong\;
-  \mathfrak{B}(F) \otimes \mathbb{Q}</code></pre>
-<p>cited <span class="cite" data-keys="suslin1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/suslin1991/">Suslin 1991</a>]</span> and used here as an input. The composed map</p>
-<pre><code class="language-math math-display">  \mathrm{reg}_2 \;\colon\;
-  K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \;\xrightarrow{\;\sim\;}\;
-  \mathfrak{B}(F) \otimes \mathbb{Q}
-  \;\xrightarrow{\;(D \circ \sigma_j)_{j=1}^{r_2}\;}\;
-  \mathbb{R}^{r_2}</code></pre>
-<p>is the <strong>Bloch–Suslin regulator</strong>. It agrees with the Borel regulator up to a non-zero rational factor, so by Borel's theorem (Borel 1977, Theorem 12.3) its image is a lattice of full rank in <code class="language-math math-inline">\mathbb{R}^{r_2}</code> and</p>
-<pre><code class="language-math math-display">  \mathrm{reg}_2 \otimes \mathbb{R} \;\colon\; K_3^{\mathrm{ind}}(F) \otimes \mathbb{R} \;\xrightarrow{\;\sim\;}\; \mathbb{R}^{r_2}</code></pre>
-<p>is an isomorphism. A single coordinate <code class="language-math math-inline">D \circ \sigma_j</code> is injective after tensoring with <code class="language-math math-inline">\mathbb{R}</code> only when <code class="language-math math-inline">r_2 = 1</code>.</p>
-<p><strong>Step 3 (archimedean image of <code class="language-math math-inline">G^{(2)}</code>, this paper).</strong> The
-<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> convolution algebra <code class="language-math math-inline">\mathcal{H}_q</code>'s depth-2 grouplike
-<code class="language-math math-inline">\mathrm{Li}_2^q(z)</code> for <code class="language-math math-inline">z \in F^\times</code> has archimedean image</p>
-<pre><code class="language-math math-display">  \tau_{\mathrm{arch}}\!\bigl(\mathrm{Li}_2^q(z)\bigr)
-  \;=\;
-  \mathrm{Li}_2(z) \pmod{\mathcal{P}_1}</code></pre>
-<p>by the <a href="../../../../../en/quantum-observable-universe/#conj:categorical-laplace-unique">conjectured uniqueness of the categorical Laplace transform</a>
-combined with the analytic continuation of <code class="language-math math-inline">\mathrm{Li}_2^q</code> to
-<code class="language-math math-inline">\mathrm{Li}_2</code> at <code class="language-math math-inline">q \to 1</code>. The Bloch–Wigner companion</p>
-<pre><code class="language-math math-display">  D(z)
-  \;=\;
-  \mathrm{Im}\,\mathrm{Li}_2(z) + \arg(1-z)\log|z|</code></pre>
-<p>is the <em>single-valued</em> version of <code class="language-math math-inline">\mathrm{Li}_2</code>, well-defined
-modulo <code class="language-math math-inline">\pi^2 \mathbb{Q}</code>. Comparing:</p>
-<pre><code class="language-math math-display">  \tau_{\mathrm{arch}}\!\bigl(\mathrm{Li}_2^q(z)\bigr) \pmod{\mathcal{P}_1}
-  \;\sim\;
-  D(z) \pmod{\pi^2 \mathbb{Q}}.</code></pre>
-<p><strong>Step 4 (composition).</strong> Combining Steps 1–3:</p>
-<pre><code class="language-math math-display">  \begin{array}{rcl}
-    G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1
-    &#x26; \xrightarrow{\;\;\tau_{\mathrm{arch}}\;\;} &#x26;
-    \mathbb{R}^{r_2} \\
-    \downarrow \text{(generated by $\mathrm{Li}_2^q(z),\ z \in F^\times$)} &#x26; &#x26; \uparrow \mathrm{reg}_2 \\
-    \mathfrak{B}(F) \otimes \mathbb{Q}
-    &#x26; \xrightarrow[\;\;\sim\;\;]{\text{Suslin}} &#x26;
-    K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}
-  \end{array}</code></pre>
-<p>The diagonal arrow <code class="language-math math-inline">G^{(2)}\big|_F \big/ \mathcal{P}_1 \to K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>
-is <strong>bijective after tensoring with <code class="language-math math-inline">\mathbb{R}</code></strong> by the
-combination of Suslin's isomorphism and Borel's theorem, applied
-to the regulator <code class="language-math math-inline">\mathrm{reg}_2</code> with all <code class="language-math math-inline">r_2</code> complex places
-as coordinates; the top arrow is read place by place, <code class="language-math math-inline">\tau_{\mathrm{arch}}</code>
-being taken at each embedding <code class="language-math math-inline">\sigma_j</code>.</p>
-<p><strong>Scope of the argument</strong></p>
-<p><strong>Given Step 3</strong>, and given that the depth-2 piece modulo <code class="language-math math-inline">\mathcal{P}_1</code> is spanned by the combinations <code class="language-math math-inline">\sum_i n_i \mathrm{Li}_2^q(z_i)</code> with <code class="language-math math-inline">\sum_i n_i\, z_i \wedge (1 - z_i) = 0</code>:</p>
-<ul>
-<li><code class="language-math math-inline">G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1</code> has dimension
-<code class="language-math math-inline">\dim K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = r_2</code> (Borel for
-<code class="language-math math-inline">n = 2</code>), where <code class="language-math math-inline">r_2</code> = number of complex places of <code class="language-math math-inline">F</code>.</li>
-<li>Image of <code class="language-math math-inline">\tau_{\mathrm{arch}}</code> on <code class="language-math math-inline">G^{(2)}|_F</code> equals image of
-Bloch–Suslin regulator on <code class="language-math math-inline">K_3^{\mathrm{ind}}(F)</code>.</li>
-<li>For each Bring-natural <code class="language-math math-inline">F = \mathbb{Q}(z_K)</code>, the depth-2 row
-of <a href="../../../../../en/quantum-observable-universe/#rem:transcendental-accounting">Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth</a>
-reduces to the theorems of Bloch, Suslin and Borel.</li>
-</ul>
-<p><strong>Not given by this</strong>:</p>
-<ul>
-<li>Identification of <em>abstract Hopf algebras</em>: <code class="language-math math-inline">G^{(2)}(\mathcal{H}_q)</code>
-as a Hopf algebra over <code class="language-math math-inline">F</code> vs <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>
-as a <code class="language-math math-inline">\mathbb{Q}</code>-vector space. The image-direction match is
-what the argument gives; abstract structural equivalence requires
-the motivic interpretation of <code class="language-math math-inline">\mathcal{H}_q</code> (open).</li>
-<li>Generation of <em>all</em> of <code class="language-math math-inline">\mathcal{P}_2 / \mathcal{P}_1</code> across
-<em>all</em> number fields by <code class="language-math math-inline">G^{(2)}(\mathcal{H}_q)</code>. This is depth-2
-generation, expected but technical (compatibility across
-<code class="language-math math-inline">F</code>'s).</li>
-</ul>
-<p><strong>Generalisations (depth <code class="language-math math-inline">\geq 3</code>, conditional)</strong></p>
-<p>The same proof chain at depth 3 requires:</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>Depth-2 ingredient</th>
-<th>Depth-3 analog</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1 (Bloch group)</td>
-<td><code class="language-math math-inline">\mathfrak{B}(F)</code> via 5-term relations</td>
-<td>Goncharov's <code class="language-math math-inline">\mathfrak{B}_3(F)</code> via 22-term relations</td>
-<td>conjecturally complete</td>
-</tr>
-<tr>
-<td>2 (Suslin isom.)</td>
-<td><code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong \mathfrak{B}(F) \otimes \mathbb{Q}</code></td>
-<td><code class="language-math math-inline">K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong \mathfrak{B}_3(F) \otimes \mathbb{Q}</code></td>
-<td><strong>Goncharov's motivic conjecture (open)</strong></td>
-</tr>
-<tr>
-<td>3 (single-valued)</td>
-<td>Bloch–Wigner <code class="language-math math-inline">D(z)</code></td>
-<td>Goncharov <code class="language-math math-inline">D_3(z)</code> — single-valued trilog</td>
-<td>provable</td>
-</tr>
-<tr>
-<td>4 (image direction)</td>
-<td><code class="language-math math-inline">\tau_{\mathrm{arch}} \mathrm{Li}_2^q = D \pmod{\mathcal{P}_1}</code></td>
-<td><code class="language-math math-inline">\tau_{\mathrm{arch}} \mathrm{Li}_3^q = D_3 \pmod{\mathcal{P}_2}</code></td>
-<td>provable</td>
-</tr>
-</tbody>
-</table>
-<p>Steps 3, 4 generalize. <strong>Step 2 (Goncharov's motivic
-conjecture) is the open piece</strong>. Conditional on Step 2, the
-depth-3 identification follows by the same argument. <code class="language-math math-inline">\square</code></p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof: dilogarithms modulo products and <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code>.</strong> The cobracket decides everything. It shows that the values <code class="language-math math-inline">\mathrm{Li}_2(z)</code> are too independent to fit in a space of finite dimension, and its kernel is the Bloch group, which Suslin's theorem identifies with <code class="language-math math-inline">K_3^{\mathrm{ind}}</code>. The last item is a statement about functions and needs only the continuity of the dilogarithm up to the unit circle.</p>
+<p><strong>Item 1.</strong> The classes of <code class="language-math math-inline">\mathrm{Li}_2(p)</code>, for the odd prime numbers <code class="language-math math-inline">p</code>, are linearly independent modulo products in every model. The reason is that the largest prime in a relation can be seen by a valuation, and no other term can cancel it.</p>
+<p>For a prime <code class="language-math math-inline">\ell</code>, the <code class="language-math math-inline">\ell</code>-adic valuation is a linear form on <code class="language-math math-inline">\mathbb{Q}^\times \otimes \mathbb{Q}</code>. The map <code class="language-math math-inline">\mathbb{Q}^\times \otimes \mathbb{Q} \to U</code> is injective, so the valuation extends to a linear form <code class="language-math math-inline">v_\ell</code> on <code class="language-math math-inline">U</code>. Applying a linear form <code class="language-math math-inline">v</code> to one factor of the cobracket gives a linear map <code class="language-math math-inline">A/P \to U</code>, which sends the class of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> to</p>
+<pre><code class="language-math math-display">v(\log(1 - z)) \log z - v(\log z) \log(1 - z) .</code></pre>
+<p>Suppose that <code class="language-math math-inline">\sum_p c_p\, \mathrm{Li}_2(p) = 0</code> modulo products, and let <code class="language-math math-inline">m</code> be the largest prime with <code class="language-math math-inline">c_m \neq 0</code>. Take <code class="language-math math-inline">v = v_m</code>. For a prime <code class="language-math math-inline">p &#x3C; m</code>, neither <code class="language-math math-inline">p</code> nor <code class="language-math math-inline">p - 1</code> is divisible by <code class="language-math math-inline">m</code>, so its term is zero. For <code class="language-math math-inline">p = m</code> the valuation of <code class="language-math math-inline">m</code> is <code class="language-math math-inline">1</code> and that of <code class="language-math math-inline">m - 1</code> is <code class="language-math math-inline">0</code>. What remains is <code class="language-math math-inline">c_m \log(1 - m) = 0</code> in <code class="language-math math-inline">U</code>. But <code class="language-math math-inline">m - 1 \geq 2</code> has a prime divisor <code class="language-math math-inline">\ell</code>, and <code class="language-math math-inline">v_\ell(\log(1 - m)) \geq 1</code>. So <code class="language-math math-inline">c_m = 0</code>, a contradiction. There are infinitely many odd primes, so the span has infinite dimension. By item 2 the space <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code> has finite dimension, so the two are not isomorphic.</p>
+<p><strong>Item 2.</strong> By <a href="../../../../../en/quantum-observable-universe/#thm:borel-rank-theorem">Borel's rank theorem</a>, <code class="language-math math-inline">K_2(F) \otimes \mathbb{Q} = 0</code> and <code class="language-math math-inline">K_3(F) \otimes \mathbb{Q}</code> has dimension <code class="language-math math-inline">r_2</code>. A Milnor symbol <code class="language-math math-inline">\{a, b, c\} \in K_3(F)</code> is the product of <code class="language-math math-inline">\{a, b\} \in K_2(F)</code> with <code class="language-math math-inline">c</code>, so it is zero rationally. Hence <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = K_3(F) \otimes \mathbb{Q}</code>.</p>
+<p><strong>Item 3.</strong> Let <code class="language-math math-inline">\varphi \colon \mathfrak{P}(F) \otimes \mathbb{Q} \to A/P</code> be the injective map with <code class="language-math math-inline">\varphi(\{z\}) = \mathrm{Li}_2(z)</code>. Its image is the span of the classes of the dilogarithms. The cobracket of <code class="language-math math-inline">\varphi(\{z\})</code> is <code class="language-math math-inline">\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z</code>, which is the image of <code class="language-math math-inline">z \wedge (1 - z)</code> under the injection <code class="language-math math-inline">a \wedge b \mapsto a \otimes b - b \otimes a</code> of <code class="language-math math-inline">\Lambda^2 F^\times \otimes \mathbb{Q}</code> into <code class="language-math math-inline">U \otimes U</code>. So <code class="language-math math-inline">\varphi</code> identifies the primitive part with the kernel of</p>
+<pre><code class="language-math math-display">\mathfrak{P}(F) \otimes \mathbb{Q} \to \Lambda^2 F^\times \otimes \mathbb{Q}, \qquad \{z\} \mapsto z \wedge (1 - z) .</code></pre>
+<p>This kernel is the rational Bloch group. By <a href="../../../../../en/quantum-observable-universe/#thm:suslin-bloch-group">Suslin's theorem</a> the Bloch map is an isomorphism of <code class="language-math math-inline">K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}</code> onto it. That theorem holds for every ring with many units, and an infinite field such as <code class="language-math math-inline">F</code> is one. The composite is the isomorphism of the statement, and the dimension is that of item 2.</p>
+<p><strong>Item 4.</strong> Put</p>
+<pre><code class="language-math math-display">A = (U \otimes U) \oplus (\mathfrak{P}(F) \otimes \mathbb{Q}), \qquad ab = (a \otimes b + b \otimes a,\, 0) .</code></pre>
+<p>The coproduct is the identity on <code class="language-math math-inline">U \otimes U</code>. On the second summand it sends <code class="language-math math-inline">\{z\}</code> to half of the antisymmetric tensor <code class="language-math math-inline">\log z \otimes \log(1 - z) - \log(1 - z) \otimes \log z</code>. This respects the five-term relations because <code class="language-math math-inline">z \wedge (1 - z)</code> does. The missing symmetric half is put into the first summand:</p>
+<pre><code class="language-math math-display">\mathrm{Li}_2(z) = \Bigl( -\tfrac12 \bigl( \log z \otimes \log(1 - z) + \log(1 - z) \otimes \log z \bigr),\, \{z\} \Bigr) .</code></pre>
+<p>Then <code class="language-math math-inline">\Delta\, \mathrm{Li}_2(z) = -\log(1 - z) \otimes \log z</code>. The first component of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> is a product, so the class of <code class="language-math math-inline">\mathrm{Li}_2(z)</code> modulo products is that of <code class="language-math math-inline">\{z\}</code>. All products lie in the first summand, so <code class="language-math math-inline">\mathfrak{P}(F) \otimes \mathbb{Q} \to A/P</code> is injective.</p>
+<p><strong>Item 5.</strong> Write <code class="language-math math-inline">z</code> for <code class="language-math math-inline">\sigma(z)</code>. For <code class="language-math math-inline">q > 0</code> one has <code class="language-math math-inline">[n]_q \geq n</code>, so the terms of <code class="language-math math-inline">\mathrm{Li}_2^q(z)</code> are at most <code class="language-math math-inline">1/n^2</code> in absolute value when <code class="language-math math-inline">|z| \leq 1</code>. As <code class="language-math math-inline">[n]_q \to n</code>, dominated convergence gives <code class="language-math math-inline">\mathrm{Li}_2^q(z) \to \sum_{n \geq 1} z^n / n^2</code>. It remains to see that this series is the analytic dilogarithm <code class="language-math math-inline">-\int_0^1 \log(1 - tz)\, dt/t</code>, whose imaginary part enters</p>
+<pre><code class="language-math math-display">D(z) = \operatorname{Im} \mathrm{Li}_2(z) + \log|z| \, \arg(1 - z) .</code></pre>
+<p>For <code class="language-math math-inline">|z| &#x3C; 1</code> this is the integration of the series of the logarithm term by term. For <code class="language-math math-inline">|z| = 1</code> and <code class="language-math math-inline">z \neq 1</code>, take <code class="language-math math-inline">rz</code> with <code class="language-math math-inline">r &#x3C; 1</code> and let <code class="language-math math-inline">r \to 1</code>: the series converges to its value at <code class="language-math math-inline">z</code> by the same bound <code class="language-math math-inline">1/n^2</code>, and the integral is continuous at <code class="language-math math-inline">z</code>, because <code class="language-math math-inline">1 - z</code> has positive real part and so stays off the cut of the logarithm. <code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -211,9 +98,8 @@ depth-3 identification follows by the same argument. <code class="language-math 
 <dl>
 <dt>label</dt><dd>prf:depth-2-identification-bloch-suslin</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Argument for the depth-2 identification (Bloch–Suslin)</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-depth-2-identification-bloch-suslin</dd>
-<dt>cites</dt><dd>references/suslin1991</dd>
+<dt>title</dt><dd>Proof: dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin</li><li>papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model</li><li>papers/quantum-observable-universe/blocks/thm-borel-rank-theorem</li><li>papers/quantum-observable-universe/blocks/thm-suslin-bloch-group</li></ul></dd>
 <dt>text</dt><dd>depth-2-identification-bloch-suslin-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
