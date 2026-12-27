@@ -470,7 +470,7 @@ So the sign asks for spin and isospin to be braided **differently**. The frame c
 - `colour-singlet-exterior-flavour-symmetric` writes flavour with colour, but it treats flavour as a single factor and says nothing about spin.
 - `up-quark-properties` makes the direction of a crossing the mark of handedness and flavour separate data. This leans towards spin following colour, but it is a description and proves nothing.
 
-**What opposite directions mean.** For the two-state crossing, reversing it is the same as reading it at 1/q instead of q, with the two strands exchanged. The two values are the two roots of x² - δx + 1 = 0. So the Fermi rule asks one of spin and isospin to be read at the root q and the other at the root 1/q.
+**What opposite directions mean.** For the two-state crossing, reversing it is the same as reading it at 1/q instead of q, with the two strands exchanged. The two values are the two roots of x² - δx + 1 = 0. So the Fermi rule asks one of spin and isospin to be read at the root q and the other at the root 1/q. The register of named choices (N32) allows one choice of root for everything, so this would be a second choice, whichever of the two is reversed.
 
 **So this is a new statement to be chosen, or to be derived from something outside the axioms.** Which nucleon pair is bound must not be the reason for the choice.
 
