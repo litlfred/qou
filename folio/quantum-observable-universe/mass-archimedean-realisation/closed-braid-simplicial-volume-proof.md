@@ -20,6 +20,6 @@ For $u, v \in S$ put $J(u, v) = \sum_j (u, v, y_j, y_{j+1})$. The edges $(y_j, y
 $$
 J(r,\, \zeta^{-m} \!\cdot r) \;\equiv\; m\, J(r,\, \zeta^{-1} \!\cdot r) \qquad (m \ge 0) .
 $$
-For $m = k$ we have $\zeta^{-k} \cdot y_0 = y_{2k} = y_0$, so the left side is $J(r, r)$, whose simplices have a repeated vertex. Therefore $k\, z_w \equiv 0$ over the integers, and the norm of $z_w$ over the real numbers is $0$. This proves part 2.
+For $m = k$ one has $\zeta^{-k} \cdot y_0 = y_{2k} = y_0$, so the left side is $J(r, r)$, whose simplices have a repeated vertex. Therefore $k\, z_w \equiv 0$ over the integers, and the norm of $z_w$ over the real numbers is $0$. This proves part 2.
 
 **Step 5: the Borromean rings.** The group of $\overline{(\sigma_1 \sigma_2^{-1})^3}$ has a representation in $\mathrm{SL}_2(\mathbb{Z}[i])$ that sends the meridians to parabolic elements. It is conjugate to the holonomy of two regular ideal octahedra glued along their faces, so the group acts freely on $\mathbb{H}^3$, and there are disjoint horoballs at the fixed points of the meridians outside of which $\mathbb{H}^3$ is compact modulo the group. By [the theorem on manifolds with cusps](#thm:cusped-ideal-simplicial-norm), the norm of a cycle is the absolute value of its volume divided by $v_3$. The $24$ simplices at the six crossings have the total signed volume $8G$. This proves part 4. ∎
