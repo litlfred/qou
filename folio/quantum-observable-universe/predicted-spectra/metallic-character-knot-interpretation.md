@@ -1,4 +1,4 @@
-Noble gases possess closed sub-Hopf links. Metals possess an incomplete outermost sub-Hopf link with low :refterm[crossing energy]{#crossing-energy}. This allows neighbouring atoms to share sites.
+Noble gases have closed sub-Hopf links. Metals have an incomplete outermost sub-Hopf link with low :refterm[crossing energy]{#crossing-energy}. This allows neighbouring atoms to share sites.
 
 **Metallic bonding.**
 In a metallic lattice, adjacent residual sub-links $R_a$ and $R_b$ merge their open linking sites. Outermost electrons Hopf-link to the neighbour offering the lowest crossing energy. This models :refterm[electron]{#electron-knot} delocalisation:
