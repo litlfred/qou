@@ -39,6 +39,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ff6746adb196",
+          "ts": "7987fb9d66e4"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against magic_triangular_iff: for A in the list of seven, a k with k(k+1) = 2(3A) exists iff A = 2 or A = 126; same bound k < 28 and finite check. Part 2 against staircase_weight_eq_zero (any k >= 3, any commutative ring with q^2+1 a unit, so any field with q^2+1 != 0) and shell_expression_eq_zero (A >= 2, k(k+1) = 6A, any C, chi and inverse trace). The staircase is staircaseYD k, cells i+j<k, with k rows. The Lean uses ocneanuWeight, whose numerator carries the factor of the cell (2,0); the narrative takes the same factor from prop:markov-weight-vanishing-order. The narrative assumes the hook products nonzero so that y is defined; the Lean needs no such hypothesis, because division by zero gives zero. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:03:40.000Z",
+        "reviewed_sha": "126cf09ef31160a7296c5972adbff200240d3c68",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -68,6 +84,22 @@
         "notes": "The author's own reading, not an independent one.",
         "reviewed_at": "2026-12-27T21:54:24.000Z",
         "reviewed_sha": "1cc50afa349b09974247f726c9eb9afe36cc51ab",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ff6746adb196",
+          "ts": "7987fb9d66e4"
+        },
+        "result": "pass",
+        "evidence": "Part 1 against magic_triangular_iff: for A in the list of seven, a k with k(k+1) = 2(3A) exists iff A = 2 or A = 126; same bound k < 28 and finite check. Part 2 against staircase_weight_eq_zero (any k >= 3, any commutative ring with q^2+1 a unit, so any field with q^2+1 != 0) and shell_expression_eq_zero (A >= 2, k(k+1) = 6A, any C, chi and inverse trace). The staircase is staircaseYD k, cells i+j<k, with k rows. The Lean uses ocneanuWeight, whose numerator carries the factor of the cell (2,0); the narrative takes the same factor from prop:markov-weight-vanishing-order. The narrative assumes the hook products nonzero so that y is defined; the Lean needs no such hypothesis, because division by zero gives zero. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T22:03:40.000Z",
+        "reviewed_sha": "126cf09ef31160a7296c5972adbff200240d3c68",
         "reviewer": {
           "kind": "agent",
           "id": "agent:author-session",
