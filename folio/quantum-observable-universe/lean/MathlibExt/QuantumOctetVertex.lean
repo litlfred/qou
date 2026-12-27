@@ -7,8 +7,11 @@ import MathlibExt.QuantumWeightQuotient
 
 Let `A` be a commutative ring, `q ∈ Aˣ`, and `V` the vector module of `U_q(𝔰𝔩_{n+1})`, of rank `N = n + 1 ≥ 2`. The
 adjoint module is `octet = ker qtr ⊆ V ⊗ V^∨`; for `N = 3` it is the octet. All maps are `A`-linear maps that commute
-with the quantum group. If `N = 2`, suppose that `[2]_q` is a unit. No other hypothesis is made: for `N = 3` the
-results hold over every commutative ring and for every unit `q`.
+with every `E_i` and `F_i` and preserve weights (`Intertwines`). Weights must be asked for: for `N = 2`, `A = 𝔽₂` and
+`q = 1` there are more maps `V ⊗ V → V ⊗ V` that commute with `E`, `F` and `K` alone.
+
+If `N = 2`, suppose that `[2]_q` is a unit. No other hypothesis is made: for `N = 3` the results hold over every
+commutative ring and for every unit `q`.
 
 * `absorb_unique`: every map `octet ⊗ V → V` is `r • absorb` for one `r ∈ A`, where `absorb ((v ⊗ f) ⊗ w) = f(w) v`.
 * `commutant`: every map `V ⊗ V → V ⊗ V` is `α + β σ` for one pair `α, β ∈ A`, where `σ` is the crossing

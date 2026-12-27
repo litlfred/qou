@@ -10,8 +10,9 @@ commutative ring `A`, `N = n + 1 ≥ 2`, and for `N = 2` the number `[2]_q` is a
   `σ(e_a ⊗ e_b) = e_b ⊗ e_a + (q − q⁻¹) e_a ⊗ e_b` for `b < a`. It commutes with the coproduct
   `Δ(E_i) = E_i ⊗ K_i + 1 ⊗ E_i` (`intertwines_sig`) and `σ² = (q − q⁻¹) σ + 1` (`sig_sq`).
 * `commutant`: the maps `V ⊗ V → V ⊗ V` are the `α + β σ`, for unique `α`, `β`.
-* `exchange`: a strand emits an octet by `em : V → V ⊗ octet`, and the next strand absorbs it by `ab : octet ⊗ V → V`.
-* `exchange_iff`: the exchange operators are exactly the multiples of `xchg = q^N − [N] σ`.
+* `exchange`: the first strand emits an octet by `em : V → V ⊗ octet`, and the second absorbs it by `ab : octet ⊗ V → V`.
+* `exchange_iff`: these exchange operators are exactly the multiples of `xchg = q^N − [N] σ`. The exchange in which the
+  second strand emits and the first absorbs is not treated here.
 * `sig_eq`, `sigInv_eq`: if `ν [N] = 1` and `X = ν xchg = (q − σ) − [N−1]/[N]` (`smul_xchg_eq`), then
   `σ = q^N/[N] − X` and `σ⁻¹ = q^{−N}/[N] − X`.
 -/
@@ -210,7 +211,8 @@ lemma vv_ext {Q : Type*} [AddCommGroup Q] [Module A Q]
     (h : f (ve 0 ⊗ₜ ve (Fin.last n)) = g (ve 0 ⊗ₜ ve (Fin.last n))) : f = g :=
   ext_cyclic (vec_E_zero (q := q)) (fun _ hT => vec_gen_F hT.F) (fun _ => vec_gen_E) hf hg h
 
-/-- **The commutant.** The maps `V ⊗ V → V ⊗ V` that commute with the quantum group are the `α + β σ`. -/
+/-- **The commutant.** The maps `V ⊗ V → V ⊗ V` that commute with every `E_i` and `F_i` and preserve weights are the
+`α + β σ`. -/
 theorem commutant (hn : n ≠ 0) {T : Module.End A (Vn n A ⊗[A] Vn n A)}
     (hT : Intertwines (tens (vec n q) (vec n q)) (tens (vec n q) (vec n q)) T) :
     ∃! p : A × A, T = p.1 • LinearMap.id + p.2 • sig n q := by
