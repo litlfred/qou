@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.ExistsMinPos
 /-!
 # Paths from all points into an open set: `PiecewiseC1_congr`
 
-One step towards `a`; see `Legs.lean`.
+One step towards `exists_legs`; see `Legs.lean`.
 
 Archimedean step: T1 PiecewiseC1_congr
 -/

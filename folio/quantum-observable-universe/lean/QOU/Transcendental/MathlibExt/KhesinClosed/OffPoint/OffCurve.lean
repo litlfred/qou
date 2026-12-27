@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OffPoint.FamOff
 /-!
 # The mean of the kernel over two families of curves: `off_curve`
 
-One step towards `the`; see `OffPoint.lean`.
+One step towards `mean_dbl_spread`; see `OffPoint.lean`.
 
 Archimedean step: T2 off_curve
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound.AbsFlatSubLe
 /-!
 # A bound for the winding number: `flat_eq`
 
-One step towards `a`; see `WindingBound.lean`.
+One step towards `windingNo_bound`; see `WindingBound.lean`.
 
 Archimedean step: T2 flat_eq
 -/

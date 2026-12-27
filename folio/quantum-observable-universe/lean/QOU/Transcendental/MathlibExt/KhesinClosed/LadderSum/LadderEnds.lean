@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
 /-!
 # Two loops joined by a ladder: `ladder_ends`
 
-One step towards `the`; see `LadderSum.lean`.
+One step towards `ladder_sum`; see `LadderSum.lean`.
 
 Archimedean step: T1 ladder_ends
 -/

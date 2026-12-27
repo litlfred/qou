@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Wind.InSMono
 /-!
 # The linking number with a loop, as an additive function of curves: `IsWind.bdry`
 
-One step towards `the`; see `Wind.lean`.
+One step towards `exists_wind`; see `Wind.lean`.
 
 Archimedean step: T1 IsWind.bdry
 -/

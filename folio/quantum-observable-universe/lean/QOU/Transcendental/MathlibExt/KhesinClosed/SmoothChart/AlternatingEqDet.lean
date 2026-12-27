@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothChart.Det3EqDet
 /-!
 # Charts onto `ℝ³`, and their orientation: `alternating_eq_det`
 
-One step towards `a`; see `SmoothChart.lean`.
+One step towards `chartDensity_ne_zero`; see `SmoothChart.lean`.
 
 Archimedean step: T2 alternating_eq_det
 -/

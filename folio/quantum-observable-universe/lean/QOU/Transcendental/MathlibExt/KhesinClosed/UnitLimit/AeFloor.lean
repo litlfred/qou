@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.UnitLimit.ExistsGoodLegs
 /-!
 # The mean linking number of long orbits: `ae_floor`
 
-One step towards `the`; see `UnitLimit.lean`.
+One step towards `exists_unit_limit`; see `UnitLimit.lean`.
 
-Archimedean step: T3 ae_floor
+Archimedean step: T3 the mean ergodic theorem
 -/
 
 set_option autoImplicit false

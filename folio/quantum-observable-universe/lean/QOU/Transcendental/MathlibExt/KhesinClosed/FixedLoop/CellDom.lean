@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop.OffFamCurve
 /-!
 # The mean linking number of a family of loops with a fixed loop: `cell_dom`
 
-One step towards `the`; see `FixedLoop.lean`.
+One step towards `link_fixed`; see `FixedLoop.lean`.
 
 Archimedean step: T2 cell_dom
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss.KapSymm
 /-!
 # The absolute Gauss integral of two curves in a ball of a chart: `gaussL_le_kap`
 
-One step towards `a`; see `AbsGauss.lean`.
+One step towards `absGauss_le_kap`; see `AbsGauss.lean`.
 
 Archimedean step: T2 gaussL_le_kap
 -/

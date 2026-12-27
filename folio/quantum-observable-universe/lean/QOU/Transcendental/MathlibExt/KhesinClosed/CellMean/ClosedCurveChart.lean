@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellMean.CoboundaryMean
 /-!
 # The mean linking number with a small loop: `closedCurve_chart`
 
-One step towards `the`; see `CellMean.lean`.
+One step towards `cell_mean`; see `CellMean.lean`.
 
 Archimedean step: T2 closedCurve_chart
 -/

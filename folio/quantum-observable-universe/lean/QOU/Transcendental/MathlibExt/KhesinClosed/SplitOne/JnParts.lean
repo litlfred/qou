@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SplitOne.IsLoopQloop
 /-!
 # The linking number of a loop with a closed orbit: `jn_parts`
 
-One step towards `the`; see `SplitOne.lean`.
+One step towards `split_one`; see `SplitOne.lean`.
 
 Archimedean step: T1 jn_parts
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound.FlatPeriod
 /-!
 # A bound for the winding number: `abs_sub_le_of_local`
 
-One step towards `a`; see `WindingBound.lean`.
+One step towards `windingNo_bound`; see `WindingBound.lean`.
 
 Archimedean step: T2 abs_sub_le_of_local
 -/

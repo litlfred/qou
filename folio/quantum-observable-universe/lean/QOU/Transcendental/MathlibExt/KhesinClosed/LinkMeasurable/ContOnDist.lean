@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable.ForallIccOfRat
 /-!
 # The linking number is a measurable function of the loops: `contOn_dist`
 
-One step towards `the`; see `LinkMeasurable.lean`.
+One step towards `measurableSet_link`; see `LinkMeasurable.lean`.
 
 Archimedean step: T1 contOn_dist
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound.FlatDensMem
 /-!
 # A bound for the winding number: `flatDens_eq_zero`
 
-One step towards `a`; see `WindingBound.lean`.
+One step towards `windingNo_bound`; see `WindingBound.lean`.
 
 Archimedean step: T2 flatDens_eq_zero
 -/

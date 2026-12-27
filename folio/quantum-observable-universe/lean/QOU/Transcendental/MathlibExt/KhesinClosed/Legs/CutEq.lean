@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.CutMem
 /-!
 # Paths from all points into an open set: `cut_eq`
 
-One step towards `a`; see `Legs.lean`.
+One step towards `exists_legs`; see `Legs.lean`.
 
 Archimedean step: T1 cut_eq
 -/

@@ -5,7 +5,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
 /-!
 # The choice of the middle points: `sg_mem`
 
-One step towards `a`; see `MiddlePoint.lean`.
+One step towards `exists_middle`; see `MiddlePoint.lean`.
 
 Archimedean step: T2 sg_mem
 -/

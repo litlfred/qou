@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign.ContinuousChartDensi
 /-!
 # The sign of a chart, and small charts: `exists_chart_sign`
 
-One step towards `a`; see `ChartSign.lean`.
+One step towards `exists_smoothChart`; see `ChartSign.lean`.
 
-Archimedean step: T2 exists_chart_sign
+Archimedean step: T2 a continuous function without zeros on a connected space has one sign
 -/
 
 set_option autoImplicit false

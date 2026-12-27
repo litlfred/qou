@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit.LegLoopClosed
 /-!
 # A closed orbit as a sum of loops: `errLoop_closed`
 
-One step towards `the`; see `OrbitSplit.lean`.
+One step towards `split_link`; see `OrbitSplit.lean`.
 
 Archimedean step: T1 errLoop_closed
 -/

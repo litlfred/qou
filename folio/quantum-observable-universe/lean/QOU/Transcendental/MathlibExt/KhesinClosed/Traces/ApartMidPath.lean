@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Traces.MissesAvoid
 /-!
 # Almost all pairs of closed orbits do not meet: `apart_midPath`
 
-One step towards `a`; see `Traces.lean`.
+One step towards `ae_apart_crv`; see `Traces.lean`.
 
 Archimedean step: T2 apart_midPath
 -/

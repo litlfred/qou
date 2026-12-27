@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces.MdiffPiece
 /-!
 # Pieces of a curve and their crossings: `edgeSign_piece`
 
-One step towards `the`; see `EdgePieces.lean`.
+One step towards `exists_edges`; see `EdgePieces.lean`.
 
 Archimedean step: T2 edgeSign_piece
 -/

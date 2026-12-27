@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable.MeasurableSetNe
 /-!
 # The linking number is a measurable function of the loops: `exists_countable_near`
 
-One step towards `the`; see `LinkMeasurable.lean`.
+One step towards `measurableSet_link`; see `LinkMeasurable.lean`.
 
 Archimedean step: T1 exists_countable_near
 -/

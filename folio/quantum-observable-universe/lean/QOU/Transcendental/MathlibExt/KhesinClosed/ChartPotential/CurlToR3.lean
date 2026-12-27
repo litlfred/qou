@@ -6,7 +6,7 @@ import QOU.Transcendental.FluidDynamics.KhesinHelicityR3.PullCovDot
 /-!
 # A potential of the field in a small chart: `curl_toR3`
 
-One step towards `the`; see `ChartPotential.lean`.
+One step towards `exists_chart_potential`; see `ChartPotential.lean`.
 
 Archimedean step: T1 curl_toR3
 -/

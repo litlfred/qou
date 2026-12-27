@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.KernelSpread.ChartCseg
 /-!
 # The kernel `1/r²` against a spread measure: `cseg_zero`
 
-One step towards `a`; see `KernelSpread.lean`.
+One step towards `absGauss_cseg_le`; see `KernelSpread.lean`.
 
 Archimedean step: T2 cseg_zero
 -/

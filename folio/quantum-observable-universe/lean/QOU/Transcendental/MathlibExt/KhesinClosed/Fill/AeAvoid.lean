@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Fill.PiecewiseC1Bent
 /-!
 # Filling a loop by small cells: `ae_avoid`
 
-One step towards `a`; see `Fill.lean`.
+One step towards `exists_cells`; see `Fill.lean`.
 
 Archimedean step: T2 ae_avoid
 -/

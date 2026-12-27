@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss.AbsGaussBdry
 /-!
 # The absolute Gauss integral of two curves in a ball of a chart: `windingNo_le_absGauss`
 
-One step towards `a`; see `AbsGauss.lean`.
+One step towards `absGauss_le_kap`; see `AbsGauss.lean`.
 
 Archimedean step: T2 windingNo_le_absGauss
 -/

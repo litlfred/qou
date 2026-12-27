@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.DiscExists.ExistsDiscMap
 /-!
 # Every closed curve bounds a disc: `exists_smooth_disc`
 
-One step towards `a`; see `DiscExists.lean`.
+One step towards `exists_isDisc`; see `DiscExists.lean`.
 
 Archimedean step: T1 exists_smooth_disc
 -/

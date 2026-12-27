@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OffPoint.MeanDblOf
 /-!
 # The mean of the kernel over two families of curves: `mean_dbl`
 
-One step towards `the`; see `OffPoint.lean`.
+One step towards `mean_dbl_spread`; see `OffPoint.lean`.
 
 Archimedean step: T2 mean_dbl
 -/

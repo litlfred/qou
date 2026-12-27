@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords.AeDisjointBrokenC
 /-!
 # Broken chords with independent break points are disjoint: `breakPoints_injective`
 
-One step towards `a`; see `BrokenChords.lean`.
+One step towards `ae_disjoint_brokenChord`; see `BrokenChords.lean`.
 
 Archimedean step: T2 breakPoints_injective
 -/

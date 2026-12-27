@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.PlMemClosedBall
 /-!
 # The two ways to write the linking number: `crossSign_eq`
 
-One step towards `the`; see `Translate.lean`.
+One step towards `isLinkingNumber_iff`; see `Translate.lean`.
 
 Archimedean step: T1 crossSign_eq
 -/

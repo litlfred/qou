@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.ContDiffAtChange
 /-!
 # Gauges: ways to measure the speed of a curve: `eventually_fderiv_le`
 
-One step towards `a`; see `Gauge.lean`.
+One step towards `isGauge_len`; see `Gauge.lean`.
 
 Archimedean step: T1 eventually_fderiv_le
 -/

@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanHelicity
 /-!
 # The mean linking number of long orbits: `smallChart_null`
 
-One step towards `the`; see `UnitLimit.lean`.
+One step towards `exists_unit_limit`; see `UnitLimit.lean`.
 
-Archimedean step: T3 smallChart_null
+Archimedean step: T3 the mean ergodic theorem
 -/
 
 set_option autoImplicit false

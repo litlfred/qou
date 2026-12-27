@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral.CurlSmul
 /-!
 # The flux of the field through a small loop: `deriv_chart`
 
-One step towards `the`; see `FluxIntegral.lean`.
+One step towards `integral_fluxDens`; see `FluxIntegral.lean`.
 
 Archimedean step: T2 deriv_chart
 -/

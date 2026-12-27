@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellCrossings
 /-!
 # Transversal crossings are finite in number: `isolated_of_det`
 
-One step towards `a`; see `FiniteCrossings.lean`.
+One step towards `exists_mcross`; see `FiniteCrossings.lean`.
 
 Archimedean step: T2 isolated_of_det
 -/

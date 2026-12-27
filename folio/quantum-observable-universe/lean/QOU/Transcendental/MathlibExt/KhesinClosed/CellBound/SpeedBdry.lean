@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellBound.SpeedJnPrime
 /-!
 # The linking number with a small cell: `speed_bdry`
 
-One step towards `the`; see `CellBound.lean`.
+One step towards `link_cell_le`; see `CellBound.lean`.
 
 Archimedean step: T1 speed_bdry
 -/

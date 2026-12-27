@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint.SgMem
 /-!
 # The choice of the middle points: `chord_mem`
 
-One step towards `a`; see `MiddlePoint.lean`.
+One step towards `exists_middle`; see `MiddlePoint.lean`.
 
 Archimedean step: T2 chord_mem
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths.ContMDiffOnAffine
 /-!
 # Paths that move every small set into one place: `piecewiseC1_join`
 
-One step towards `a`; see `JoinPaths.lean`.
+One step towards `exists_moves`; see `JoinPaths.lean`.
 
 Archimedean step: T2 piecewiseC1_join
 -/

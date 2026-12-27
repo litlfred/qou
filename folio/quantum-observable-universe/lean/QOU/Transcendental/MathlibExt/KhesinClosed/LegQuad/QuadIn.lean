@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
 /-!
 # Linking numbers with the quadrilaterals of the end loops: `quad_in`
 
-One step towards `the`; see `LegQuad.lean`.
+One step towards `leg_quad`; see `LegQuad.lean`.
 
 Archimedean step: T2 quad_in
 -/

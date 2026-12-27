@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies.FootNear
 /-!
 # The mean linking number of two families of loops: `measurable_foot`
 
-One step towards `a`; see `TwoFamilies.lean`.
+One step towards `link_families`; see `TwoFamilies.lean`.
 
 Archimedean step: T1 measurable_foot
 -/

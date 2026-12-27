@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Families.FamJn
 /-!
 # Families of curves that start at the points of the manifold: `speed_rev`
 
-One step towards `a`; see `Families.lean`.
+One step towards `fam_orbit`; see `Families.lean`.
 
 Archimedean step: T1 speed_rev
 -/

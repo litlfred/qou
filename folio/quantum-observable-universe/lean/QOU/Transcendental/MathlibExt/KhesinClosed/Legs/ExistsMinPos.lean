@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.MeasurableGlue
 /-!
 # Paths from all points into an open set: `exists_min_pos`
 
-One step towards `a`; see `Legs.lean`.
+One step towards `exists_legs`; see `Legs.lean`.
 
 Archimedean step: T1 exists_min_pos
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Traces
 /-!
 # The linking number of a loop with a closed orbit: `piecewiseC1_glue`
 
-One step towards `the`; see `SplitOne.lean`.
+One step towards `split_one`; see `SplitOne.lean`.
 
 Archimedean step: T1 piecewiseC1_glue
 -/

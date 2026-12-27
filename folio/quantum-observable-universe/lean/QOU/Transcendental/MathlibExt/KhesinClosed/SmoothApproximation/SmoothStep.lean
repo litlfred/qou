@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothApproximation.ConvexRoun
 /-!
 # Smooth approximation of a map of the plane into a compact manifold: `smooth_step`
 
-One step towards `a`; see `SmoothApproximation.lean`.
+One step towards `exists_smooth_near`; see `SmoothApproximation.lean`.
 
 Archimedean step: T1 smooth_step
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Cones.ContMDiffCseg
 /-!
 # Cones over spread points: `piecewiseC1_cseg`
 
-One step towards `a`; see `Cones.lean`.
+One step towards `fam_cone`; see `Cones.lean`.
 
 Archimedean step: T2 piecewiseC1_cseg
 -/

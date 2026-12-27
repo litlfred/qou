@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull.ChartNull
 /-!
 # An orbit almost never meets a given curve: `meets_null_near`
 
-One step towards `the`; see `OrbitNull.lean`.
+One step towards `orbit_meets_null`; see `OrbitNull.lean`.
 
 Archimedean step: T2 meets_null_near
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable.ContOnDist
 /-!
 # The linking number is a measurable function of the loops: `exists_dist_le`
 
-One step towards `the`; see `LinkMeasurable.lean`.
+One step towards `measurableSet_link`; see `LinkMeasurable.lean`.
 
 Archimedean step: T1 exists_dist_le
 -/

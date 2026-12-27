@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies.LoopWrap
 /-!
 # The mean linking number of two families of loops: `OffFam.piece`
 
-One step towards `a`; see `TwoFamilies.lean`.
+One step towards `link_families`; see `TwoFamilies.lean`.
 
 Archimedean step: T1 OffFam.piece
 -/

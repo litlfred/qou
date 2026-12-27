@@ -6,7 +6,7 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 /-!
 # Every closed curve bounds a disc: `ring_eq_ring`
 
-One step towards `a`; see `DiscExists.lean`.
+One step towards `exists_isDisc`; see `DiscExists.lean`.
 
 Archimedean step: T1 ring_eq_ring
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation.ContMDiffOnLi
 /-!
 # Moving a small set by a translation in a chart: `exists_comparable`
 
-One step towards `a`; see `ChartTranslation.lean`.
+One step towards `exists_translation`; see `ChartTranslation.lean`.
 
 Archimedean step: T2 exists_comparable
 -/

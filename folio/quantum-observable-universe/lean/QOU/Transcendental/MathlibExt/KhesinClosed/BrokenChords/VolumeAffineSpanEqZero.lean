@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BrokenChords.MemAffineSpanOfMe
 /-!
 # Broken chords with independent break points are disjoint: `volume_affineSpan_eq_zero`
 
-One step towards `a`; see `BrokenChords.lean`.
+One step towards `ae_disjoint_brokenChord`; see `BrokenChords.lean`.
 
 Archimedean step: T2 volume_affineSpan_eq_zero
 -/

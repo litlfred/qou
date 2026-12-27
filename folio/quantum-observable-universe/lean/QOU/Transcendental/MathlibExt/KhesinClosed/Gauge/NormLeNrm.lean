@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.NrmSmul
 /-!
 # Gauges: ways to measure the speed of a curve: `norm_le_nrm`
 
-One step towards `a`; see `Gauge.lean`.
+One step towards `isGauge_len`; see `Gauge.lean`.
 
 Archimedean step: T1 norm_le_nrm
 -/

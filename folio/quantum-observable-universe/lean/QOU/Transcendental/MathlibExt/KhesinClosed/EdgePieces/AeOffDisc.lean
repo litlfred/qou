@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.BentEdges
 /-!
 # Pieces of a curve and their crossings: `ae_off_disc`
 
-One step towards `the`; see `EdgePieces.lean`.
+One step towards `exists_edges`; see `EdgePieces.lean`.
 
 Archimedean step: T2 ae_off_disc
 -/

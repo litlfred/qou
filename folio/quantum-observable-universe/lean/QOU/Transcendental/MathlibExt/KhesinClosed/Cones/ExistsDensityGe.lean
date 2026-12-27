@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Cones.SpeedCseg
 /-!
 # Cones over spread points: `exists_density_ge`
 
-One step towards `a`; see `Cones.lean`.
+One step towards `fam_cone`; see `Cones.lean`.
 
 Archimedean step: T2 exists_density_ge
 -/

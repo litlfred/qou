@@ -5,7 +5,7 @@ import Mathlib.Geometry.Manifold.Metrizable
 /-!
 # Khesin's Theorem 2.5 for suitable paths: `piecewise_orb`
 
-One step towards `the`; see `PathsTheorem.lean`.
+One step towards `khesin_paths`; see `PathsTheorem.lean`.
 
 Archimedean step: T3 piecewise_orb
 -/

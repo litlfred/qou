@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitSplit
 /-!
 # The mean linking number with a small loop: `coboundary_mean`
 
-One step towards `the`; see `CellMean.lean`.
+One step towards `cell_mean`; see `CellMean.lean`.
 
 Archimedean step: T2 coboundary_mean
 -/

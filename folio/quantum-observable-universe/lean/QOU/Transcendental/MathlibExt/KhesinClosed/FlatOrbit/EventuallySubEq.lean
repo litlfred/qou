@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatTurn
 /-!
 # The turn of the flat angle along an integral curve: `eventually_sub_eq`
 
-One step towards `the`; see `FlatOrbit.lean`.
+One step towards `flatTurn_orbit`; see `FlatOrbit.lean`.
 
 Archimedean step: T1 eventually_sub_eq
 -/

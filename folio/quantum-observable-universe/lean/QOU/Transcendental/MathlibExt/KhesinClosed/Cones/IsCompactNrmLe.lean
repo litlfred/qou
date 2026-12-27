@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Cones.NrmAddLe
 /-!
 # Cones over spread points: `isCompact_nrm_le`
 
-One step towards `a`; see `Cones.lean`.
+One step towards `fam_cone`; see `Cones.lean`.
 
 Archimedean step: T2 isCompact_nrm_le
 -/

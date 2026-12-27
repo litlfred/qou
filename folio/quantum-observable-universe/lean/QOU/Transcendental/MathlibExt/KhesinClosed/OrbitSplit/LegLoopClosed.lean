@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldFlow
 /-!
 # A closed orbit as a sum of loops: `legLoop_closed`
 
-One step towards `the`; see `OrbitSplit.lean`.
+One step towards `split_link`; see `OrbitSplit.lean`.
 
 Archimedean step: T1 legLoop_closed
 -/

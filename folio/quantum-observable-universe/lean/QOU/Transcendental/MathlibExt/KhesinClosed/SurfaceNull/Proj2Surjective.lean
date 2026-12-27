@@ -6,7 +6,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 /-!
 # The image of a surface in a 3-manifold is a null set: `proj2_surjective`
 
-One step towards `the`; see `SurfaceNull.lean`.
+One step towards `measure_image_eq_zero`; see `SurfaceNull.lean`.
 
 Archimedean step: T2 proj2_surjective
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.AbsGauss.RestrictIccEqIoo
 /-!
 # The absolute Gauss integral of two curves in a ball of a chart: `restrict_Ioc_eq_Ioo`
 
-One step towards `a`; see `AbsGauss.lean`.
+One step towards `absGauss_le_kap`; see `AbsGauss.lean`.
 
 Archimedean step: T2 restrict_Ioc_eq_Ioo
 -/

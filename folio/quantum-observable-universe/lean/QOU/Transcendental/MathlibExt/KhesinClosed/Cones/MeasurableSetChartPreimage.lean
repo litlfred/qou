@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Cones.MeasurableIndicatorChart
 /-!
 # Cones over spread points: `measurableSet_chart_preimage`
 
-One step towards `a`; see `Cones.lean`.
+One step towards `fam_cone`; see `Cones.lean`.
 
 Archimedean step: T2 measurableSet_chart_preimage
 -/

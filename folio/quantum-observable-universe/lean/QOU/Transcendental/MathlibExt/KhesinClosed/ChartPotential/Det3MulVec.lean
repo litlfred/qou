@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.CurlToR3
 /-!
 # A potential of the field in a small chart: `det3_mulVec`
 
-One step towards `the`; see `ChartPotential.lean`.
+One step towards `exists_chart_potential`; see `ChartPotential.lean`.
 
 Archimedean step: T1 det3_mulVec
 -/

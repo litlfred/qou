@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.WindingBound.EventuallyFlatEq
 /-!
 # A bound for the winding number: `measurableSet_inBall`
 
-One step towards `a`; see `WindingBound.lean`.
+One step towards `windingNo_bound`; see `WindingBound.lean`.
 
 Archimedean step: T2 measurableSet_inBall
 -/

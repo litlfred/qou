@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkMeasurable.IccSubsetClosur
 /-!
 # The linking number is a measurable function of the loops: `forall_icc_of_rat`
 
-One step towards `the`; see `LinkMeasurable.lean`.
+One step towards `measurableSet_link`; see `LinkMeasurable.lean`.
 
 Archimedean step: T1 forall_icc_of_rat
 -/

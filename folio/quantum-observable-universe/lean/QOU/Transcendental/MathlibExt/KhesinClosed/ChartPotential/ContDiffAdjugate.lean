@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.Det3MulVec
 /-!
 # A potential of the field in a small chart: `contDiff_adjugate`
 
-One step towards `the`; see `ChartPotential.lean`.
+One step towards `exists_chart_potential`; see `ChartPotential.lean`.
 
 Archimedean step: T1 contDiff_adjugate
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.GaugeCongr
 /-!
 # Gauges: ways to measure the speed of a curve: `chartGauge_of_mem`
 
-One step towards `a`; see `Gauge.lean`.
+One step towards `isGauge_len`; see `Gauge.lean`.
 
 Archimedean step: T1 chartGauge_of_mem
 -/

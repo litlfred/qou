@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.JoinPaths.PiecewiseC1Join
 /-!
 # Paths that move every small set into one place: `gauge_vel_congr`
 
-One step towards `a`; see `JoinPaths.lean`.
+One step towards `exists_moves`; see `JoinPaths.lean`.
 
 Archimedean step: T2 gauge_vel_congr
 -/

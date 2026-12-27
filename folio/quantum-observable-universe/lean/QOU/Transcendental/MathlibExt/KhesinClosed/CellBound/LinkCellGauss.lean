@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellBound.SpeedBdry
 /-!
 # The linking number with a small cell: `link_cell_gauss`
 
-One step towards `the`; see `CellBound.lean`.
+One step towards `link_cell_le`; see `CellBound.lean`.
 
 Archimedean step: T1 link_cell_gauss
 -/

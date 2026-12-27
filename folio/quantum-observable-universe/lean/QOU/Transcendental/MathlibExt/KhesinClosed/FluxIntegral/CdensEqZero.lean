@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 /-!
 # The flux of the field through a small loop: `cdens_eq_zero`
 
-One step towards `the`; see `FluxIntegral.lean`.
+One step towards `integral_fluxDens`; see `FluxIntegral.lean`.
 
 Archimedean step: T2 cdens_eq_zero
 -/

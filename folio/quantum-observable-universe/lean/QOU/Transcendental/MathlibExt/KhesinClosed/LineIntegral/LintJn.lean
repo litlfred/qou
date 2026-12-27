@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LineIntegral.IntegralCongrCurv
 /-!
 # The integral of a potential along a curve: `lint_jn`
 
-One step towards `the`; see `LineIntegral.lean`.
+One step towards `abs_lint_le`; see `LineIntegral.lean`.
 
 Archimedean step: T1 lint_jn
 -/

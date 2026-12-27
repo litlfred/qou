@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.CrossSignEq
 /-!
 # The two ways to write the linking number: `dv_mem`
 
-One step towards `the`; see `Translate.lean`.
+One step towards `isLinkingNumber_iff`; see `Translate.lean`.
 
 Archimedean step: T1 dv_mem
 -/

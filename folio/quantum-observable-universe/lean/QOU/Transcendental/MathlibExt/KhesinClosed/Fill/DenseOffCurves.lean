@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Fill.AeAvoid
 /-!
 # Filling a loop by small cells: `dense_offCurves`
 
-One step towards `a`; see `Fill.lean`.
+One step towards `exists_cells`; see `Fill.lean`.
 
 Archimedean step: T2 dense_offCurves
 -/

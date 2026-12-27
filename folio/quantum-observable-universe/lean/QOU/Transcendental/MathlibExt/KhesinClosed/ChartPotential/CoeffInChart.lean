@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartPotential.CoordInChart
 /-!
 # A potential of the field in a small chart: `coeff_inChart`
 
-One step towards `the`; see `ChartPotential.lean`.
+One step towards `exists_chart_potential`; see `ChartPotential.lean`.
 
 Archimedean step: T1 coeff_inChart
 -/

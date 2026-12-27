@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartSign.MfderivSymmEq
 /-!
 # The sign of a chart, and small charts: `chartDensity_eq`
 
-One step towards `a`; see `ChartSign.lean`.
+One step towards `exists_smoothChart`; see `ChartSign.lean`.
 
-Archimedean step: T2 chartDensity_eq
+Archimedean step: T2 a continuous function without zeros on a connected space has one sign
 -/
 
 set_option autoImplicit false

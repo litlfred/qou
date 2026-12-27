@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatFlux.MeasurableGauss
 /-!
 # The flux of a curl against the flat angle is a line integral: `integrable_gauss_prod`
 
-One step towards `the`; see `FlatFlux.lean`.
+One step towards `integral_flat_curl`; see `FlatFlux.lean`.
 
 Archimedean step: T2 integrable_gauss_prod
 -/

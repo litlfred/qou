@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EndLoops
 /-!
 # Almost all pairs of closed orbits do not meet: `Misses.comp`
 
-One step towards `a`; see `Traces.lean`.
+One step towards `ae_apart_crv`; see `Traces.lean`.
 
 Archimedean step: T2 Misses.comp
 -/

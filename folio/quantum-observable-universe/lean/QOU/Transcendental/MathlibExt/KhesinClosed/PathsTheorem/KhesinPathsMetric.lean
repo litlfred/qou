@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.PathsTheorem.LargePos
 /-!
 # Khesin's Theorem 2.5 for suitable paths: `khesinPaths_metric`
 
-One step towards `the`; see `PathsTheorem.lean`.
+One step towards `khesin_paths`; see `PathsTheorem.lean`.
 
 Archimedean step: T3 khesinPaths_metric
 -/

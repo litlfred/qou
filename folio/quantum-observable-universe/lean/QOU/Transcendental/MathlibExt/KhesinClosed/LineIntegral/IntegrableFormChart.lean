@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LineIntegral.IsGaugeForm
 /-!
 # The integral of a potential along a curve: `integrable_form_chart`
 
-One step towards `the`; see `LineIntegral.lean`.
+One step towards `abs_lint_le`; see `LineIntegral.lean`.
 
 Archimedean step: T1 integrable_form_chart
 -/

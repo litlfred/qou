@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FixedLoop.ExistsChartBall
 /-!
 # The mean linking number of a family of loops with a fixed loop: `offFam_curve`
 
-One step towards `the`; see `FixedLoop.lean`.
+One step towards `link_fixed`; see `FixedLoop.lean`.
 
 Archimedean step: T2 offFam_curve
 -/

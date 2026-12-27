@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Legs.ExistsIndex
 /-!
 # Paths from all points into an open set: `measurable_glue`
 
-One step towards `a`; see `Legs.lean`.
+One step towards `exists_legs`; see `Legs.lean`.
 
 Archimedean step: T1 measurable_glue
 -/

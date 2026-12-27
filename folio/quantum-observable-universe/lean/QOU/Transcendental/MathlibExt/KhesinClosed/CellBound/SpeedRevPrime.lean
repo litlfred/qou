@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Wind
 /-!
 # The linking number with a small cell: `speed_rev'`
 
-One step towards `the`; see `CellBound.lean`.
+One step towards `link_cell_le`; see `CellBound.lean`.
 
 Archimedean step: T1 speed_rev'
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ErrorMean.AeProdBound
 /-!
 # The mean of the error: `lintegral_orbit_pair`
 
-One step towards `the`; see `ErrorMean.lean`.
+One step towards `error_mean`; see `ErrorMean.lean`.
 
 Archimedean step: T2 lintegral_orbit_pair
 -/

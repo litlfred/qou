@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LinkSymmetry
 /-!
 # The linking number with a loop, as an additive function of curves: `InS.rev`
 
-One step towards `the`; see `Wind.lean`.
+One step towards `exists_wind`; see `Wind.lean`.
 
 Archimedean step: T1 InS.rev
 -/

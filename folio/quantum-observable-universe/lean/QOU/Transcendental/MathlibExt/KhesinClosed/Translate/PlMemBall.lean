@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.PlRing
 /-!
 # The two ways to write the linking number: `pl_mem_ball`
 
-One step towards `the`; see `Translate.lean`.
+One step towards `isLinkingNumber_iff`; see `Translate.lean`.
 
 Archimedean step: T1 pl_mem_ball
 -/

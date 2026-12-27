@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothChart.SymmComp
 /-!
 # Charts onto `ℝ³`, and their orientation: `comp_symm`
 
-One step towards `a`; see `SmoothChart.lean`.
+One step towards `chartDensity_ne_zero`; see `SmoothChart.lean`.
 
 Archimedean step: T2 comp_symm
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.CellMean.ClosedCurveChart
 /-!
 # The mean linking number with a small loop: `mean_unit_time`
 
-One step towards `the`; see `CellMean.lean`.
+One step towards `cell_mean`; see `CellMean.lean`.
 
 Archimedean step: T2 mean_unit_time
 -/

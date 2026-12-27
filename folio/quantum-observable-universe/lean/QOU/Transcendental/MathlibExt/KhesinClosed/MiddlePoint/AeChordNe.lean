@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MiddlePoint.MeasurableChord
 /-!
 # The choice of the middle points: `ae_chord_ne`
 
-One step towards `a`; see `MiddlePoint.lean`.
+One step towards `exists_middle`; see `MiddlePoint.lean`.
 
 Archimedean step: T2 ae_chord_ne
 -/

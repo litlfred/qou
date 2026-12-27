@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.TwoFamilies
 /-!
 # The linking number is locally constant: `link_cell_eq_zero`
 
-One step towards `a`; see `LinkStable.lean`.
+One step towards `link_stable`; see `LinkStable.lean`.
 
 Archimedean step: T1 link_cell_eq_zero
 -/

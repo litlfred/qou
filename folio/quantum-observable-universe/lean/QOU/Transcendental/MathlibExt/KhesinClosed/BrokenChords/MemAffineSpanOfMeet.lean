@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 /-!
 # Broken chords with independent break points are disjoint: `mem_affineSpan_of_meet`
 
-One step towards `a`; see `BrokenChords.lean`.
+One step towards `ae_disjoint_brokenChord`; see `BrokenChords.lean`.
 
 Archimedean step: T2 mem_affineSpan_of_meet
 -/

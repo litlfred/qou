@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OffPoint.MeasurableKap4
 /-!
 # The mean of the kernel over two families of curves: `dbl_prod`
 
-One step towards `the`; see `OffPoint.lean`.
+One step towards `mean_dbl_spread`; see `OffPoint.lean`.
 
 Archimedean step: T2 dbl_prod
 -/

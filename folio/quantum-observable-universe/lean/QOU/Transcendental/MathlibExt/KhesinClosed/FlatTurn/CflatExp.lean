@@ -5,7 +5,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums
 /-!
 # The turn of the flat angle along a path: `cflat_exp`
 
-One step towards `the`; see `FlatTurn.lean`.
+One step towards `flatTurn_le`; see `FlatTurn.lean`.
 
 Archimedean step: T1 cflat_exp
 -/

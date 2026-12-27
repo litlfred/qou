@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatTurn.FlatTurnEq
 /-!
 # The turn of the flat angle along a path: `isVar_flatTurn`
 
-One step towards `the`; see `FlatTurn.lean`.
+One step towards `flatTurn_le`; see `FlatTurn.lean`.
 
 Archimedean step: T1 isVar_flatTurn
 -/

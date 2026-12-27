@@ -4,7 +4,7 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 /-!
 # Smooth approximation of a map of the plane into a compact manifold: `convex_roundSet`
 
-One step towards `a`; see `SmoothApproximation.lean`.
+One step towards `exists_smooth_near`; see `SmoothApproximation.lean`.
 
 Archimedean step: T1 convex_roundSet
 -/

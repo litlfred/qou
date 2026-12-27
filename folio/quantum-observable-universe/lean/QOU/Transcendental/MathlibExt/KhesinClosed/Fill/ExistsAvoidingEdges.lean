@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Fill.DenseOffCurves
 /-!
 # Filling a loop by small cells: `exists_avoiding_edges`
 
-One step towards `a`; see `Fill.lean`.
+One step towards `exists_cells`; see `Fill.lean`.
 
 Archimedean step: T2 exists_avoiding_edges
 -/

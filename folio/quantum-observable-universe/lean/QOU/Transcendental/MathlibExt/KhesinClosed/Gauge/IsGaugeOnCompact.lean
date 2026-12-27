@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Gauge.IsGaugeNear
 /-!
 # Gauges: ways to measure the speed of a curve: `IsGauge.on_compact`
 
-One step towards `a`; see `Gauge.lean`.
+One step towards `isGauge_len`; see `Gauge.lean`.
 
 Archimedean step: T1 IsGauge.on_compact
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SmoothChart.Mdiff
 /-!
 # Charts onto `ℝ³`, and their orientation: `mdiff_symm`
 
-One step towards `a`; see `SmoothChart.lean`.
+One step towards `chartDensity_ne_zero`; see `SmoothChart.lean`.
 
 Archimedean step: T2 mdiff_symm
 -/

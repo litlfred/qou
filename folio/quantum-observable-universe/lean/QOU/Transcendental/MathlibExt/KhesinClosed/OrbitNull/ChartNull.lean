@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.OrbitNull.VolumeLipschitzImage
 /-!
 # An orbit almost never meets a given curve: `chart_null`
 
-One step towards `the`; see `OrbitNull.lean`.
+One step towards `orbit_meets_null`; see `OrbitNull.lean`.
 
 Archimedean step: T2 chart_null
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FlatFlux.IntegrableLine
 /-!
 # The flux of a curl against the flat angle is a line integral: `line_integral_eq_zero`
 
-One step towards `the`; see `FlatFlux.lean`.
+One step towards `integral_flat_curl`; see `FlatFlux.lean`.
 
 Archimedean step: T2 line_integral_eq_zero
 -/

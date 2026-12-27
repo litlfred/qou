@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.MeanOfSums
 /-!
 # The mean of the error: `exists_linkFun`
 
-One step towards `the`; see `ErrorMean.lean`.
+One step towards `error_mean`; see `ErrorMean.lean`.
 
 Archimedean step: T2 exists_linkFun
 -/

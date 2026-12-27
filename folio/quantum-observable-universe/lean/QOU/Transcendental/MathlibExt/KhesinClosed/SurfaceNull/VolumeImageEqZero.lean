@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SurfaceNull.Proj2Surjective
 /-!
 # The image of a surface in a 3-manifold is a null set: `volume_image_eq_zero`
 
-One step towards `the`; see `SurfaceNull.lean`.
+One step towards `measure_image_eq_zero`; see `SurfaceNull.lean`.
 
 Archimedean step: T2 volume_image_eq_zero
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Translate.MdiffPl
 /-!
 # The two ways to write the linking number: `link_of_isLinkingNumber`
 
-One step towards `the`; see `Translate.lean`.
+One step towards `isLinkingNumber_iff`; see `Translate.lean`.
 
 Archimedean step: T1 link_of_isLinkingNumber
 -/

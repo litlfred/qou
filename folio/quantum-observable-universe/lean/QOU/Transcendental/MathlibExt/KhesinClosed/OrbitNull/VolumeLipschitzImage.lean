@@ -6,7 +6,7 @@ import Mathlib.MeasureTheory.Measure.Hausdorff
 /-!
 # An orbit almost never meets a given curve: `volume_lipschitz_image`
 
-One step towards `the`; see `OrbitNull.lean`.
+One step towards `orbit_meets_null`; see `OrbitNull.lean`.
 
 Archimedean step: T2 volume_lipschitz_image
 -/

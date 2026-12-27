@@ -4,7 +4,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.LegQuad
 /-!
 # The linking number of two closed orbits as a double sum: `abs_double_sum`
 
-One step towards `the`; see `SplitTwo.lean`.
+One step towards `split_two`; see `SplitTwo.lean`.
 
 Archimedean step: T1 abs_double_sum
 -/

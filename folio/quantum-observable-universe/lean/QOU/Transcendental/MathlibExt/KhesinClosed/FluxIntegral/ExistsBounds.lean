@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.FluxIntegral.CdensEqZero
 /-!
 # The flux of the field through a small loop: `exists_bounds`
 
-One step towards `the`; see `FluxIntegral.lean`.
+One step towards `integral_fluxDens`; see `FluxIntegral.lean`.
 
 Archimedean step: T2 exists_bounds
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.Cones.ExistsDensityGe
 /-!
 # Cones over spread points: `measurable_indicator_chart`
 
-One step towards `a`; see `Cones.lean`.
+One step towards `fam_cone`; see `Cones.lean`.
 
 Archimedean step: T2 measurable_indicator_chart
 -/

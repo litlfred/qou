@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.EdgeSums
 /-!
 # Filling a loop by small cells: `fill_of_edges`
 
-One step towards `a`; see `Fill.lean`.
+One step towards `exists_cells`; see `Fill.lean`.
 
 Archimedean step: T2 fill_of_edges
 -/

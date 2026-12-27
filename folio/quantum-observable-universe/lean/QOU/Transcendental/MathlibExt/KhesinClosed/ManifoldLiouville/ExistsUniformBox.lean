@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ManifoldLiouville.ExistsBoxPre
 /-!
 # Liouville's theorem on a closed 3-manifold: `exists_uniform_box`
 
-One step towards `a`; see `ManifoldLiouville.lean`.
+One step towards `continuous_flow_manifold`; see `ManifoldLiouville.lean`.
 
 Archimedean step: T2 exists_uniform_box
 -/

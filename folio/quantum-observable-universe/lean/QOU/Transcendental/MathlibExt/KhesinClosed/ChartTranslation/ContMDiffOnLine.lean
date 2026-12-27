@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.ChartTranslation.HasMFDerivAtL
 /-!
 # Moving a small set by a translation in a chart: `contMDiffOn_line`
 
-One step towards `a`; see `ChartTranslation.lean`.
+One step towards `exists_translation`; see `ChartTranslation.lean`.
 
 Archimedean step: T2 contMDiffOn_line
 -/

@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.KhesinClosed.SplitOne.MemTrc
 /-!
 # The linking number of a loop with a closed orbit: `tm_mem`
 
-One step towards `the`; see `SplitOne.lean`.
+One step towards `split_one`; see `SplitOne.lean`.
 
 Archimedean step: T1 tm_mem
 -/

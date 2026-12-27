@@ -4,7 +4,7 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 /-!
 # The linking number is a measurable function of the loops: `countable_ratTimes`
 
-One step towards `the`; see `LinkMeasurable.lean`.
+One step towards `measurableSet_link`; see `LinkMeasurable.lean`.
 
 Archimedean step: T1 countable_ratTimes
 -/

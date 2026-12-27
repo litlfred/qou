@@ -7,8 +7,7 @@ The density of a volume form in a chart onto `ℝ³` is continuous and has no ze
 sign (`exists_chart_sign`). Every neighbourhood of an interior point contains the domain of such a
 chart around the point (`exists_smoothChart`).
 
-Archimedean step: T2 exists_smoothChart continuous function without zeros on a connected space has
-one sign
+Archimedean step: T2 a continuous function without zeros on a connected space has one sign
 -/
 
 set_option autoImplicit false
