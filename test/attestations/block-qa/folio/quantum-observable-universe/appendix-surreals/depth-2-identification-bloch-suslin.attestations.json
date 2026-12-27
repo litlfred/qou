@@ -53,6 +53,20 @@
         },
         "reviewed_tree": "5e6005a6ed0c60e25db7f9ce661ad3168fc39ae2",
         "evidence": "Author review (not independent). depth_two_identification_bloch_suslin has five conjuncts, one for each item: item 1 not Module.Finite of the span of liClass and IsEmpty of the isomorphism with RationalKInd K 3; item 2 finrank = pairCount K; item 3 for OnlyFiveTerm models an equivalence onto M.primitive given by the Bloch map, with its dimension; item 4 existence; item 5 the limit to blochD, in Lean also for z = 0. K is the fraction field of an order R, which covers every number field. The two closing sentences follow from item 1 (linearIndependent_li at p = 3) and from the definition of the primitive part. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "8b78c090b324",
+          "ts": "58b4d967f4f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "555840b9b865082d166bd57ec71a6e7ccb9fbb41",
+        "evidence": "Author review (not independent) after the proof's citation of Suslin's theorem became a link to thm:suslin-bloch-group. The Lean proof of item 3 uses SuslinTheorem.indBloch, the same theorem; statement and the other items are unchanged."
       }
     ],
     "proof-statement-integrity": [

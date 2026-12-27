@@ -36,6 +36,6 @@ $$
 
 **Derived from the Markov axioms.** The three values equal the unique $n = 3$ Markov weights solved from $\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(\sigma_1) = q^3/(q^2+1)$, and the Markov relation, matching the $n = 3$ slice of the general-$n$ Ocneanu formula ([Reconciliation of the Markov parameter $z$](markov-z-reconciliation.md)).
 
-**The normalisation is an identity, not a constraint that had to be arranged.** The normalisation $y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = 1$ reduces to $(q^4+1) + 2q^2 = (q^2+1)^2$, which holds for every $q$ with no positivity hypothesis — equivalently $[4]_q = ([2]_q^2 - 2)[2]_q$, so $[4]_q/[2]_q^3 = 1 - 2/[2]_q^2$.
+**The normalisation is an identity, not a constraint that had to be arranged.** The normalisation $y_{(3)} + 2y_{(2,1)} + y_{(1^3)} = 1$ reduces to $(q^4+1) + 2q^2 = (q^2+1)^2$, which holds for every $q$ with no positivity hypothesis. Equivalently, $[4]_q = ([2]_q^2 - 2)[2]_q$, so $[4]_q/[2]_q^3 = 1 - 2/[2]_q^2$.
 
-**The explicit $\sqrt q$-bearing choice is not wrong.** It satisfies the normalisation because $z + 2(\tfrac12 - z) + z = 1$ for *any* $z$ — which is precisely why it satisfies the hypothesis without being the Jones–Wenzl Markov weights. It differs from the canonical set on all three blocks. $\square$
+**The explicit $\sqrt q$-bearing choice is not wrong.** It satisfies the normalisation because $z + 2(\tfrac12 - z) + z = 1$ for *any* $z$, which is precisely why it satisfies the hypothesis without being the Jones–Wenzl Markov weights. It differs from the canonical set on all three blocks. $\square$

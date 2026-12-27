@@ -1,7 +1,7 @@
 The pseudoscalar octet of [the meson-octet
 proposition](#prop:meson-octet-decomposition) is one of two nonets with
-identical $\mathrm{SU}(3)_{\mathrm{f}}$ content.  The other is the vector nonet $1^-$ ---
-$\rho$, $K^*$, $\omega$, $\phi$ --- obtained from the same
+identical $\mathrm{SU}(3)_{\mathrm{f}}$ content.  The other is the vector nonet $1^-$
+($\rho$, $K^*$, $\omega$, $\phi$), obtained from the same
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$ with the
 quark spins aligned rather than anti-aligned.  **The two nonets mix their
 octet and singlet almost oppositely, and no $\mathrm{SU}(3)_{\mathrm{f}}$-symmetric
@@ -21,8 +21,8 @@ $s\bar{s}$ probability of the heavy state is convention-independent, and
 | pseudoscalar $0^-$ | $\eta'$ | $50.3\%$ | $49.7$ pp |
 | vector $1^-$ | $\phi$ | $\mathbf{99.5\%}$ | $\mathbf{0.5}$ pp |
 
-The vector nonet is **ideally mixed** --- the $\phi$ is $s\bar{s}$ to within
-half a percentage point --- while the pseudoscalar nonet sits about as far
+The vector nonet is **ideally mixed** (the $\phi$ is $s\bar{s}$ to within
+half a percentage point), while the pseudoscalar nonet sits about as far
 from ideal as it can.  PDG \cite{pdg2024} central values are comparators, and nothing here is fitted.
 
 This is also why Gell-Mann--Okubo appears to *fail* on the vector nonet.
@@ -37,8 +37,7 @@ $\omega$ is not the octet member at all, because the nonet is ideally mixed.
 first-order octet-breaking ansatz: it holds for every choice of the breaking
 parameters, so reproducing it is evidence for nothing.
 
-The mixing is the opposite case, and this too is a theorem
-.  Holding fixed the
+The mixing is the opposite case, and this too is a theorem.  Holding fixed the
 octet member $m_8$ that Gell-Mann--Okubo determines, *every* pair of physical
 masses is realisable by choosing the singlet entry and the octet--singlet
 mixing:
@@ -58,13 +57,13 @@ one parameter --- the parameter on which the two nonets disagree.
 **Availability of the nonet in the framework**
 
 **Open, and not currently attemptable.**  The nonet needs the singlet, which is
-unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$
-, so the $\eta'$ and its vector counterpart do not
+unavailable at $\dim V = 2$: the alternating channel vanishes below $N = 3$,
+so the $\eta'$ and its vector counterpart do not
 exist framework-side.  The vector nonet therefore inherits the $N = 3$ problem
 of [the open-problems ledger](#sec:eightfold-open-problems) in full.
 
 What is recorded here is a statement about the **target**, not about prospects.
-Of the eightfold way's three headline quantitative successes, two are now proved
+Of the eightfold way's three headline quantitative successes, two are proved
 content-free as derivation targets and this one is proved content-bearing, which
 makes its derivation the highest-value open item in this chapter.
 

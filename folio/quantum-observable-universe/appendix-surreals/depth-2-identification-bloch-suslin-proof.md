@@ -18,7 +18,7 @@ $$
 \mathfrak{P}(F) \otimes \mathbb{Q} \to \Lambda^2 F^\times \otimes \mathbb{Q}, \qquad \{z\} \mapsto z \wedge (1 - z) .
 $$
 
-This kernel is the rational Bloch group. By Suslin's theorem \cite{suslin1991} the Bloch map is an isomorphism of $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto it. This is a theorem for fields with enough elements, and a number field is infinite. The composite is the isomorphism of the statement, and the dimension is that of item 2.
+This kernel is the rational Bloch group. By [Suslin's theorem](#thm:suslin-bloch-group) the Bloch map is an isomorphism of $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto it. That theorem holds for every ring with many units, and an infinite field such as $F$ is one. The composite is the isomorphism of the statement, and the dimension is that of item 2.
 
 **Item 4.** Put
 

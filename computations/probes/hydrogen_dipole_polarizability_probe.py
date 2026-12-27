@@ -9,6 +9,7 @@ import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 r = symbols("r", positive=True)
 
@@ -72,5 +73,5 @@ for n in range(2, 51):
     dE = (1 - mp.mpf(1) / n**2) / 2
     tot += 2 * mp.mpf(sq(n).p) / mp.mpf(sq(n).q) / 3 / dE
 out["D5"] = {"bound_sum_n_le_50": mp.nstr(tot, 12), "fraction_of_9_over_2": mp.nstr(tot / mp.mpf("4.5"), 8)}
-print(json.dumps(out, indent=1))
-json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hdp.json", "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else "/tmp/hdp.json", "w"), indent=1, default=_mpf_strict_json_default)

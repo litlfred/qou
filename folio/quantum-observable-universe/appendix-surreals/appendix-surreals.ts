@@ -28,6 +28,8 @@ export default chapter({
             "k-theory-period-rosetta",
             "borel-rank-theorem",
             "borel-rank-theorem-proof",
+            "suslin-bloch-group-theorem",
+            "suslin-bloch-group-theorem-proof",
             "borel-partial-resolution",
             "borel-partial-resolution-proof",
             "borel-partial-resolution-table2-data",

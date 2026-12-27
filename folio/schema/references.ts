@@ -473,6 +473,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Suslin 1991 ───────────────────────────────────────────────
   { id: "suslin1991" },
+  { id: "loday1976" },
 
   // ── Bloch 2000 ────────────────────────────────────────────────
   { id: "bloch2000" },
@@ -4837,12 +4838,16 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "ree1958" },
   { id: "atiyah1971" },
   { id: "johnson1980" },
+  // 2026-12-26: lattice power counting and Symanzik effective action, cited by thm:lattice-weight-cut.
+  { id: "giedt2007" },
+  { id: "weisz2010" },
   { id: "bloch-nordsieck1937" },
   { id: "glauber1951" },
   { id: "pusz-woronowicz1989" },
   { id: "bozejko-speicher1994" },
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
+  { id: "suarez-alvarez-vivas2015" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

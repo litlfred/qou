@@ -6,6 +6,7 @@ from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.witness import q0_stamped
 import mpmath as mp
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = q_at(mp.mp.dps); n = lambda k: (q**k-q**-k)/(q-1/q)
 y11 = q**2/(q**2+1)**2; y2 = 1-y11
 e = mp.mpf("2.953"); AMEW = json.load(open(os.path.join(REPO, "computations", "ame-2020-binding-energies.witness.json")))
@@ -24,4 +25,4 @@ c2 = rel(e*d10/s, ame) < 0.01 and rel(d01/s, y2) < 0.02
 c3 = rel(e*w10, ame) < 0.01 and rel(w01, y2) < 0.02
 r["B1_pass"], r["B2_pass"], r["B3_pass"] = bool(c1), bool(c2), bool(c3)
 r["any_pass"] = bool(c1 or c2 or c3)
-print(json.dumps(r, indent=1)); json.dump(q0_stamped(r, "proton"), open(os.path.join(HERE, "stbranch.witness.json"), "w"), indent=1)
+print(json.dumps(r, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(r, "proton"), open(os.path.join(HERE, "stbranch.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

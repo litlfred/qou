@@ -16,10 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-depth-2-identification-bloch-suslin",
     "papers/quantum-observable-universe/blocks/def-weight-two-dilogarithm-model",
-    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem"
-  ],
-  "cites": [
-    "references/suslin1991"
+    "papers/quantum-observable-universe/blocks/thm-borel-rank-theorem",
+    "papers/quantum-observable-universe/blocks/thm-suslin-bloch-group"
   ],
   "text": "depth-2-identification-bloch-suslin-proof.md",
   "provenance": "authored"

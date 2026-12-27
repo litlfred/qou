@@ -4,13 +4,13 @@ curvature $F_q$ over a spanning Seifert surface $\Sigma$,
 $$
   \mathrm{Hol}(\partial\Sigma) \;=\; \overset{\rightarrow}{\mathcal{P}}\!\!\int_{\Sigma} F_q .
 $$
-Discretizing $\Sigma$ — tessellating it into cells that each carry
-quantum-group data, with the surface-ordered product in the role of the
-$2$-holonomy — realizes a $q$-deformed lattice gauge theory on the surface.
+Discretizing $\Sigma$ realizes a $q$-deformed lattice gauge theory on the
+surface: tessellate it into cells that each carry quantum-group data, with the
+surface-ordered product in the role of the $2$-holonomy.
 
 Two points about the displayed formula. When $\partial\Sigma$ bounds a disk it is the operator form of the non-Abelian Stokes theorem \cite[§2.1.3]{broda2002}. A Seifert surface of a nontrivial knot has genus $g \geq 1$ and is not a disk; there the theorem in its original form does not apply, and the holonomy is instead written as a product of surface-ordered factors over topologically trivial pieces of $\Sigma$ \cite[§2.3.1]{broda2002}. The single surface-ordered integral above is exact only in the disk case.
 
-Two features separate it from a naive lattice regularization. First, the
+Two features separate this discretization from a naive lattice regularization. First, the
 $q$-deformed surface state-sum is triangulation-invariant: refining the
 tessellation leaves the holonomy unchanged, so no continuum limit in the cell
 size is required and no per-cell coupling is free to tune. Second, the
@@ -25,6 +25,6 @@ plaquette product of the Wilson action, analogous in the gravitational sector to
 
 This correspondence is a structural observation, not a theorem. Agreement
 between a $q$-deformed surface state-sum and a lattice-gauge computation is an
-empirical cross-check — of the same evidential tier as agreement with an
-experimental datum, and strictly weaker than a formal derivation. A proof of
+empirical cross-check. It has the same evidential tier as agreement with an
+experimental datum, and is strictly weaker than a formal derivation. A proof of
 the state-sum / lattice-gauge correspondence remains open.

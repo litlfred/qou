@@ -133,6 +133,24 @@
         "reviewed_at": "2026-12-09T23:25:40.002Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Verified 1-to-1 against QOU.physical_units_gap_linear and gap_bound_vanishes_at_one (physical-units-gap-linear.lean:16,27, sorry-free): exact identity Delta_q / hbar_q^2 = q(q-1)(q+1)/2 for q != 0, 1 and vanishing at q = 1."
+      },
+      {
+        "field_hash": {
+          "md": "48e11a10aa04",
+          "ts": "91ca2068a882",
+          "lean": "2cc29789b4d2",
+          "lean_statement": "0d7e188e8e16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.physical_units_gap_linear (read from folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.lean). Lean: for real q != 0, 1, (crossingEnergyGap q (q-1)^2)/((q-1)/q)^2 = q(q-1)(q+1)/2, stated over R. The edit rewords the archimedean-specialisation note ('The proposition treats q as a real physical scale'; 'The categorical identities it draws on'); the real specialisation is what the Lean states, and nothing else changes.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ],
     "proof-statement-integrity": [
