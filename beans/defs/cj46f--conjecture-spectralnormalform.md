@@ -1,14 +1,13 @@
 ---
 # cj46f
-$schema: bean/1.0.0
 title: 'Conjecture carrier: SpectralNormalForm (SpectralNormalForm.lean) — §3b, framework/substrate §3b carrier'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-29T10:25:36Z
+updated_at: 2026-12-27T03:04:01Z
 parent: qou-5p7n
 ---
 
@@ -25,3 +24,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
 The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
+
+
+
+## 2026-12-27 03:05Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' to audit the carrier: find it on main, test for a trivial instance, check the literature, then prove it, refute it or restate it.
