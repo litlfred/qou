@@ -128,6 +128,7 @@ import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
 import BraidKnotOctonion.KohnoUqCommute
 import BraidKnotOctonion.BMWVectorUqAction
+import BraidKnotOctonion.BraidTraceNeverZero
 import BraidKnotOctonion.MassClassNotVacuumVolumeScale
 import BraidKnotOctonion.QuantumSerreBinomial
 import BraidKnotOctonion.LevelLocalPathSumSupport
@@ -1489,6 +1490,10 @@ import MathlibExt.LieCohomology.UnitaryFormCount.Product
 import MathlibExt.LieCohomology.UnitaryFormCount.SplitVector
 import MathlibExt.LieCohomology.UnitaryInvariance
 import MathlibExt.LieCohomology.VanishingPlaces
+import MathlibExt.LieCohomology.CasimirHomotopy
+import MathlibExt.LieCohomology.ExactSequence
+import MathlibExt.LieCohomology.SemisimpleCasimir
+import MathlibExt.LieCohomology.Whitehead
 import MathlibExt.LieRankBaseChange
 import MathlibExt.CartanCriterion
 import MathlibExt.CartanCriterionDomain
@@ -1528,6 +1533,7 @@ import MathlibExt.MagnusChenAndAssociatorConjugation
 import MathlibExt.ManifoldLocalHomology
 import MathlibExt.ManifoldRestrictScalars
 import MathlibExt.MapGenusNonneg
+import MathlibExt.MatrixUnitsDivide
 import MathlibExt.MayerVietorisChains
 import MathlibExt.MayerVietorisEuler
 import MathlibExt.MayerVietorisFinite
@@ -1934,6 +1940,7 @@ import QCalculus.HabiroTrefoil
 import QCalculus.HabiroTrefoilUniversal
 import QCalculus.MasbaumHabiroFormula
 import QCalculus.MasbaumTwistCoefficient
+import QCalculus.MasbaumTwistPowers
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
 import QCalculus.QDifferenceConfluentObstruction
@@ -2373,7 +2380,6 @@ import QOU.BraidsAndKnots.YoungChannelVertexAlgebraic
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.BraidsAndKnots.eigenvalue_product_expansion
 import QOU.BraidsAndKnots.ew_interface_knot
-import QOU.BraidsAndKnots.geom_universality
 import QOU.BraidsAndKnots.joint_tower_sdp_confinement
 import QOU.BraidsAndKnots.knot_operator_transition
 import QOU.BraidsAndKnots.mobius_frobenius_kernel
@@ -3472,6 +3478,9 @@ import QOU.EightfoldWay.DecupletEqualSpacing
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.EightfoldWay.DualityIntertwinerIsHermitianForm
 import QOU.EightfoldWay.FanoOctonionRestrictionSeibergWittenDiscAndBringSpan
+import QOU.EightfoldWay.FanoSignedLifts
+import QOU.EightfoldWay.FanoOctonionLift
+import QOU.EightfoldWay.OctahedralQuartics
 import QOU.EightfoldWay.FermiPairWedge
 import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
@@ -3746,6 +3755,8 @@ import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.SurrealBudgetGrade
 import QOU.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
+import QOU.InformationTheory.ToffoliExtraStrands
+import QOU.InformationTheory.ToffoliFlipAndPart
 import QOU.InformationTheory.TuringSuspension
 import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
@@ -4280,6 +4291,7 @@ import QOU.MassTheory.ThreeRowSpringerFintypeAndBraidTwist
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
 import QOU.MassTheory.TopDownProtonMassRatioBridge
 import QOU.MassTheory.TorusInflection
+import QOU.MassTheory.TorusKnotInflections
 import QOU.MassTheory.TotalSpinShellNoGo
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.TraceReadingsDiffer
@@ -8195,6 +8207,9 @@ import QOU.Core.LayeredGluing.FlatLayers
 import QOU.Core.LayeredGluing.Folded
 import QOU.Core.LayeredGluing.FoldedBend
 import QOU.Core.LayeredGluing.FoldedCyclic
+import QOU.Core.FanSlope
+import QOU.Core.LayeredGluing.FoldedSurface
+import QOU.Core.PillowSquares
 import QOU.Core.LayeredGluing.FoldedEdges
 import QOU.Core.LayeredGluing.FoldedShapes
 import QOU.Core.LayeredGluing.PositiveAngles
@@ -8211,6 +8226,7 @@ import QOU.Core.PolygonMoves.Check
 import QOU.Core.PolygonMoves.Sound
 import QOU.Core.HeckeTowerRates
 import QOU.Core.LaplaceProductObstruction
+import QOU.Core.MomentTransformUnique
 import QOU.Core.QHarmonicFlowAction
 import QOU.Core.ThermalCircleNotLine
 import QOU.Core.ThermalReflectionPositivity
@@ -9367,6 +9383,8 @@ import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCy
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicDilogIFourIsZeta4Faithful
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicFaddeevPhiIsZeta4Faithful
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
+import QOU.Transcendental.MassTheory.DepthTwoIdentification
+import QOU.Transcendental.MassTheory.DepthTwoRegulator
 import QOU.Transcendental.MassTheory.DilogNaStokesOrdering
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly
 import QOU.Transcendental.MassTheory.DilogPartBAEAssembly.EpsBCSummable
@@ -13707,6 +13725,7 @@ import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
+import QOU.Transcendental.QCalculus.CLiTwoClosedDisc
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.DifferentiableCanonicalProduct
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.DifferentiableCanonicalProductOfSummableInvPow
@@ -14679,6 +14698,11 @@ import QOU.Transcendental.SimplexGluing.WordThick
 import QOU.Transcendental.SimplexGluing.Zip
 import QOU.Transcendental.SimplexGluing.ZipFormula
 import QOU.Transcendental.SimplexGluing.ZipModel
+import QOU.Transcendental.SimplexGluing.FanBridge
+import QOU.Transcendental.SimplexGluing.FoldedStack
+import QOU.Transcendental.SimplexGluing.SquareEnd
+import QOU.Transcendental.SimplexGluing.SquareFan
+import QOU.Transcendental.SimplexGluing.SquareFold
 import QOU.Transcendental.SimplexShift
 import QOU.Transcendental.SimplexShift.Defs
 import QOU.Transcendental.SimplexShift.HasFDerivSoftmax
@@ -15582,11 +15606,18 @@ import QOU.Transcendental.LayeredGluing.PillowDraw
 import QOU.Transcendental.LayeredGluing.WordBundle
 import QOU.Transcendental.LayeredGluing.WordClosedBraid
 import QOU.Transcendental.LayeredGluing.WordBraidAxis
+import QOU.Transcendental.LayeredGluing.EightEleven
+import QOU.Transcendental.LayeredGluing.FoldedComplement
+import QOU.Transcendental.LayeredGluing.FoldedLink
+import QOU.Transcendental.LayeredGluing.FoldedThick
+import QOU.Transcendental.LayeredGluing.FoldedVolume
+import QOU.Transcendental.LayeredGluing.FoldedVolumeConjecture
 import QOU.Transcendental.MassTheory.LeptonEquipartitionIndependenceReal
 import QOU.Transcendental.MassTheory.PlacedTets.FaceConditions
 import QOU.Transcendental.MassTheory.PlacedTets.FaceForms
 import QOU.Transcendental.MassTheory.PlacedTets.FaceStep
 import QOU.Transcendental.MassTheory.PlacedTets.VertexData
+import QOU.Transcendental.MassTheory.TendstoBlochD
 import MathlibExt.QuantumTensorSquare.Basic
 import MathlibExt.QuantumTensorSquare.Classification
 import MathlibExt.QuantumTensorSquare.Coefficients
