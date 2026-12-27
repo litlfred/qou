@@ -61,3 +61,6 @@ Claimed by thread "Drain stability beans, slice 2 of 5" (coordinator split of th
 
 ## 2026-12-27 15:30Z released (thread "Drain stability beans, slice 2 of 5")
 Not worked: still held by the owner for accuracy (2026-12-23 ruling: a card before any PR, since it changes how a predicted value is derived). Claim released.
+
+## 2026-12-27 17:40Z result (thread "Drain stability beans, slice 2 of 5")
+Owner chose "Probe a volume-free premise" (16:58Z). Preregistered per-unit test: a fixed mass per crossing / strand / component / writhe unit, rate set by the electron word, gives 4 / 2 / 3 / 0, never 12. Null, scope (a). Lean QOU/MassTheory/ProtonConstantPerUnit.lean (sorry-free); audit docs/audits/2026-12-27-proton-twelve-volume-free-premise.md; PR #20817. #12471 and #12518 closed as null. Still open: a volume-free term whose rate differs between lepton and nucleon sectors would itself need deriving. Stays todo; claim released.
