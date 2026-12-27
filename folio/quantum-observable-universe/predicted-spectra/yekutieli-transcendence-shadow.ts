@@ -13,7 +13,7 @@ export default remark({
     "brane-tower",
     "algebraic-independence",
   ],
-  uses: ["conj:cosimplicial-crossed-groupoid"],
+  uses: ["conj:cosimplicial-crossed-groupoid", "rem:tangent-tower-evaluation"],
   cites: ["yekutieli2010"],
   authorNotes: [
     {

@@ -123,7 +123,7 @@ differ by a KNOWN, n-DEPENDENT factor, so figures computed under one are
 not comparable to figures computed under the other, and the corpus
 currently contains both.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Bean: qou-7o7h.  Registry: docs/coordination/trace-convention-registry.md row B.
 
 Usage:

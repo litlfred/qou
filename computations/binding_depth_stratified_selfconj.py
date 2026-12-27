@@ -17,7 +17,7 @@ uniform ~w_λ over all partitions.
 Empirical falsifiability: if variance drops vs uniform, the
 self-conjugate restriction IS the categorical ideal at low k.
 
-Ref: prop:plancherel-term-7-formulation
+Ref: `plancherel-term-7-formulation` (retired; record docs/audits/2026-10-11-retired-label-records.md §E)
 Ref: notation-collisions.md (Wenzl bridge — y_λ = w_λ on
      self-conjugate stratum)
 """

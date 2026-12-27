@@ -1,4 +1,4 @@
-The electron configuration of atoms is derived from the **closed sub-Hopf link structure** of the multi-electron chain. This yields the shell capacities $2, 8, 18, 32, \ldots = 2n^2$.
+This remark models the electron configuration of atoms by the **closed sub-Hopf link structure** of the multi-electron chain. The target is the shell capacities $2, 8, 18, 32, \ldots = 2n^2$.
 
 **The electron link.**
 
@@ -31,7 +31,7 @@ The conjecture is that the maximum number of electrons in a closed sub-Hopf link
 | 3 | 18 | 28 | Ni (**not** noble) | $18 \cdot e^-$ |
 | 4 | 32 | 60 | Nd (**not** noble) | $32 \cdot e^-$ |
 
-**Caveat — the pure-$2n^2$ closures are not the chemical noble gases.**
+**Caveat: the pure-$2n^2$ closures are not the chemical noble gases.**
 The cumulative pure-$2n^2$ count $[2, 10, 28, 60, \ldots]$ maps the closed-shell sequence of a pure-Coulomb atom. The chemical noble gases $[2, 10, 18, 36, 54, 86]$ follow the **Madelung / $n+\ell$ (Aufbau)** ordering driven by electron–electron screening. The two sequences match only at He and Ne. They diverge at $n = 3$. Reproducing the physical noble gases requires both the $2n^2$ derivation and a categorical screening mechanism. The noble-gas identifications are stated as a target.
 
 The noble gases (He, Ne, Ar, Kr, Xe, Rn) define atoms whose electron cloud reduces to a **union of closed sub-links**. Every electron belongs to a complete shell.

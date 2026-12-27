@@ -164,6 +164,24 @@
     "reviewed_sha": "65aafcb5adcdb90fac1da14c22517372bb642891",
     "evidence": "Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.",
     "notes": "Vol I particle-name sweep"
+   },
+   {
+    "field_hash": {
+     "md": "d68f63fa56b9",
+     "ts": "ec8c6e074e90",
+     "lean": "a0c374ae84e7",
+     "lean_statement": "e755cff696a1"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:claude-opus-5-5",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-12-27T14:08:23.000Z",
+    "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+    "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.Mass.selection_rule_c3_anchor_derived (with selection_rule_c1_anchor_derived) (read from folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3.lean). Lean states both anchors for 0 < q in an ordered field. The edit retitles 'q-usage discipline' as 'Range of $q$', sets c=1 in math mode and drops the parenthesis 'an infinite set of constraints'; the range q > 0 and both identities are unchanged, so the narrative still states exactly the Lean claim.",
+    "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
    }
   ],
   "proof-statement-integrity": [
