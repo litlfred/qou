@@ -1,7 +1,7 @@
 ---
 # cj2d5
 title: 'Conjecture carrier: BorelZagierQouVolumes (BorelZagierQouVolumes.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -51,3 +51,4 @@ The class BorelZagierQouVolumes took free real numbers, so any three independent
 
 ## 2026-12-27 — PR 20609 merged
 The class BorelZagierQouVolumes is retired and the four texts are corrected on main (f41fe76ab8). Issue #20542 closed. The conjecture itself, linear independence of the volumes over Q (QOUVolumesLinIndep), stays open. https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD
+This is the only work item that tracks conj:borel-zagier-qou-volumes (qou-9595 was folded into it), so it stays open. Claim released.
