@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T12:00:00Z
-updated_at: 2026-12-27T08:44:00Z
+updated_at: 2026-12-27T09:11:37Z
 parent: b9cj
 ---
 
@@ -30,3 +30,21 @@ Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-re
 
 ## 2026-12-27 08:46Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations'.
+
+
+
+# qou-e9sy: update from thread "Prove so(N) and sp(N) braid relations", 2026-12-27
+
+Result (local branch wip/aeon, head d28b404493d610f837884c88fa700634f6b46fb2; bundle, diff and draft in /mnt/project-files/aeon-inheritance/). No PR yet: the definition change is on an owner card.
+
+- Construction: the boundary datum of an aeon at Y is the colimit of the sections of A_k/A_0 along an approach (a cofiltered diagram inside that aeon with limit Y).
+- Proved in Lean, no sorry (QOU.AeonInheritance.inheritance): if A_k is continuous along both approaches, the data of two adjacent aeons at Y agree by exactly one isomorphism over the value at Y. Continuity of A_0 is not needed.
+- Proved in Lean (QOU.AeonInheritance.Sharp.inheritance_fails): without that hypothesis the identity is false; the two data can be any two objects X, X'.
+- continuous_one: the hypothesis is satisfiable by two different aeons with any datum X.
+- Bundle: QOU.AeonInheritance.Sharp.aeon_boundary_inheritance. Axioms: propext, Classical.choice, Quot.sound.
+- Not settled: whether the concrete brane tower of a given QOU chart is continuous at its horizons.
+- Gates: 16 ratchets clean, KG pass, preflight pass, deletion guard OK.
+
+Two side findings, not fixed here:
+- folio-assistant-sci/pipeline/generate-index.ts still writes to index-of-definitions/ (the folder is now notation/), so it stops with ENOENT.
+- notation/definition-index.md on main is stale: 2027 entries listed, 2342 generated, with shifted chapter numbers.
