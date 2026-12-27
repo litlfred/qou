@@ -21,6 +21,15 @@ crossing-additive (state-sum) energy, as in the ropelength / crossing-energy
 literature (Moffatt–Ricca 1992, held as `library/procrsoclondona92/`). Nothing new is
 claimed about these objects.
 
+## Prior corpus
+
+`docs/audits/2026-11-21-proton-two-twelve-count-survey.md` (Lean
+`ProtonTwoTwelveCounts.lean`) counts the Borromean word on its own: crossings per component
+pair 2, components 3, Seifert χ −3, index 24. None is 12. `ProtonThreeColours.lean` reads 6 as
+the number of colour orders. `docs/audits/2026-12-13-proton-twelve-higgs-results.md` shows a
+Yukawa-type self-energy cancels between proton and electron. None of these fixes a per-unit
+rate by the electron word, which is what this test adds.
+
 ## Objects (ruled, not chosen here)
 
 - Electron: `σ₀σ₁σ₀ ∈ B₃` with closure (owner ruling, AGENTS.md headline rulings).
@@ -74,4 +83,31 @@ un-normalised column cannot score a hit. Otherwise report a null.
 
 ## Findings
 
-*(filled in after the run; the preregistration above is committed first)*
+Run after the preregistration commit `f86dc726ae`. Probe
+`proton_twelve_per_unit_probe.py` (exact integers and `Fraction`, no q, no measured value),
+output `proton_twelve_per_unit_probe.out.json`; Lean
+`QOU/MassTheory/ProtonConstantPerUnit.lean`, `lean`-direct exit 0, sorry-free, axioms
+`propext`, `Classical.choice`, `Quot.sound` only.
+
+**P1 held.** The electron word has 3 crossings, writhe 3, permutation `(0 2)` and 2 closure
+components; the Borromean word has 6 crossings, writhe 0, trivial permutation and 3
+components. Every count matches the table.
+
+**P2 held: zero hits.** The normalised constants are 4 (crossing), 0 (writhe), 2 (strand)
+and 3 (component). None is 12. The only 12 in the table is the un-normalised crossing rule,
+`ε = m_e` per crossing, which gives the electron word the mass `3 m_e`.
+
+**P3 held.** `perUnit_constant` gives `n_e · (2 n_β ε) = 2 n_β m_e` for any count over any
+commutative ring; `crossing_rule_constant` gives `4 m_e`;
+`crossing_rule_eq_twelve_iff` shows it equals `12 m_e` only when `8 m_e = 0`;
+`writhe_rule_constant` gives 0 at any rate.
+
+## Verdict
+
+Null, scope (a). A fixed rest mass per crossing, strand, closure component or unit of writhe,
+with its rate set by the framework's electron word, gives a proton constant of 4, 2, 3 or 0, not
+12. This narrows the no-go of `ProtonConstantNoGo.lean`: the volume-free term the derivation needs
+is not a constant per unit of the braid word normalised by the electron. It does not exclude a
+volume-free term of another kind, for example one whose rate per unit differs between the lepton
+and the nucleon sector, but such a rate would itself have to be derived. The 12 stays a labelled
+fit. Nothing is wired; no paper content changes.
