@@ -62,6 +62,9 @@ def sideOf (s A B D E α β : M) (c : Fin 2) (v k : Fin 4) : M :=
 
 theorem isTop_values : isTop 0 = true ∧ isTop 1 = true ∧ isTop 2 = false ∧ isTop 3 = false := ⟨rfl, rfl, rfl, rfl⟩
 
+/-- The entries of a list of two. -/
+theorem entries_two {α : Type*} (x y : α) : ![x, y] 0 = x ∧ ![x, y] 1 = y := ⟨rfl, rfl⟩
+
 theorem eq_of_add {x y u : M} (hu : u = 0) (h : x = y + u) : x = y := by rw [h, hu, add_zero]
 
 set_option maxHeartbeats 1000000 in
@@ -82,7 +85,7 @@ theorem sideOf_up {s A B D E α β : M} (hα : α + α = 0) (hβ : β + β = 0) 
       | skip
   all_goals
     simp only [sideOf, cross, lenOf, others, isTop_values, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, entries_four,
-      cond_true, cond_false, Matrix.cons_val_zero, Matrix.cons_val_one]
+      cond_true, cond_false, entries_two]
     first
     | abel1
     | exact eq_of_add hα (by abel1)
@@ -108,7 +111,7 @@ theorem sideOf_fold {t A B D E α β : M} (ht : t + t + (t + t) = 0) (hα : α +
       | skip
   all_goals
     simp only [sideOf, fold, otherFace, cross, lenOf, others, isTop_values, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, entries_four,
-      cond_true, cond_false, if_true, if_false, Bool.false_eq_true, Matrix.cons_val_zero, Matrix.cons_val_one]
+      cond_true, cond_false, if_true, if_false, Bool.false_eq_true, entries_two]
     first
     | abel1
     | exact eq_of_add ht (by abel1)
