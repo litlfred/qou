@@ -1,4 +1,4 @@
-Lithium-6 ($Z = 3$, $N = 3$, $A = 6$) is the lightest bound :refterm[nucleus]{#stable-nucleus} beyond the doubly-magic helium-4 core; no $A = 5$ nucleus is bound. Its construction demonstrates the operator transition from Regime II ($L_\pm$, whose closure in $B_3$ is the unknot) back to Regime III (bare crossing) after the He-4 magic shell closes.
+Lithium-6 ($Z = 3$, $N = 3$, $A = 6$) is the lightest bound :refterm[nucleus]{#stable-nucleus} beyond the doubly-magic helium-4 core; no $A = 5$ nucleus is bound. Its construction shows the operator transition from Regime II ($L_\pm$, whose closure in $B_3$ is the unknot) back to Regime III (bare crossing) after the He-4 magic shell closes.
 
 **Inductive construction**
 
@@ -12,7 +12,7 @@ $$
   +0.087\,\mathbf{1} + 0.130\sigma_0 + 0.455\sigma_1 + 0.205 L_+ + 1.288 L_- + 0.589 e^-
 $$
 
-These are coordinates in the basis $T_w$. The invariants are the characters $\chi_\lambda$ of $H_3(q)$ with the convention-D Markov weights $y_\lambda$ ([hydrogen](#ex:hydrogen-derived-nf) gives the weights). At $q_0$:
+These are coordinates in the basis $T_w$. The invariants are the characters $\chi_\lambda$ of $H_3(q)$ with the Markov weights $y_\lambda$ at $z = q^3/(q^2+1)$ ([hydrogen](#ex:hydrogen-derived-nf) gives the weights). At $q_0$:
 
 $$
   \chi_{(3)} \approx 3.381, \qquad
