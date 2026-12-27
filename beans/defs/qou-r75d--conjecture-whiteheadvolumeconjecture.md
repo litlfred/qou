@@ -1,14 +1,13 @@
 ---
 # qou-r75d
-$schema: bean/1.0.0
 title: 'Conjecture: WhiteheadVolumeConjecture'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:49:55Z
-updated_at: 2026-12-22T16:08:00Z
+updated_at: 2026-12-27T10:52:19Z
 parent: qou-n4nr
 ---
 
@@ -83,3 +82,8 @@ P5-generalisation: Whitehead complement is an ideal octahedron; once P5 lands fo
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Correction to the 2026-11-22 note: `VdVWhiteheadLemma4` is no longer open. `QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture` (`QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjectureUnconditional.lean`), with `instance vdVWhiteheadLemma4_holds` and no hypotheses. Its 301-module import cone was rebuilt from source at main b8421f26e5; `#print axioms`: propext, Classical.choice, Quot.sound. What keeps this bean open is the earlier list: the statement for every presentation of the link (Markov theorem or a diagram invariant).
+
+
+
+## 2026-12-27 10:53Z claimed
+Claimed by 'Build knot-theory Lean layer': the statement for every presentation of the link, through its Markov layer.

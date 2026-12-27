@@ -9,7 +9,7 @@ tags:
     - hadron
     - fix22-2026-12-26
 created_at: 2026-12-26T12:00:00Z
-updated_at: 2026-12-26T21:33:42Z
+updated_at: 2026-12-27T10:52:19Z
 ---
 
 Tracks the Lean formalisation of rem:hadron-exists-non-split
@@ -52,3 +52,8 @@ Claimed by 'Build knot-theory Lean layer'.
 
 ## 2026-12-26: item 2 done in PR #20229
 Each component of the hadron closure is proved Δ-equivalent to the left trefoil (`GeomBraid.closureLink_hadronWord_comp_trefoil`), and the prf:hadron-exists narrative now matches it. Item 1 (the sphere form of "split", which needs 3D PL Schönflies and PL isotopy ⇒ Δ) is still open.
+
+
+
+## 2026-12-27 10:52Z both items proved
+The knot-layer thread reports both items proved. The text change waits on the owner's card for litlfred/qou#20229.
