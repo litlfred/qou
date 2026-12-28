@@ -9,6 +9,5 @@ export default proof({
     "prop:temperley-lieb-comodule-maps",
     "prop:transcription-fibre-rank-two",
     "prop:quantum-observable-universe-exists",
-    "prop:causal-chirality-sheaf",
   ],
 });

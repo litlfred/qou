@@ -34,7 +34,7 @@ universe w
 
 /-- **Existence of a quantum observable universe over a commutative ring.**  Let `R` be a commutative
     Noetherian ring and `q` a unit of `R` with `q ^ 2 ≠ 1`.  Then there is a quantum observable
-    universe over `R` with twist `q` on its fundamental object.  Its Hopf–Haar object is a finite
+    universe over `R` with twist `q` on its fundamental object.  Its Hopf–Haar object has a finite fibre and is a finite
     truncation of itself on which the left and right traces agree, and the causal axioms hold on every
     causal prefix lattice. -/
 
@@ -44,8 +44,9 @@ theorem QuantumObservableUniverse.exists_model
     (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ) (hq : (q : R) ^ 2 ≠ 1) :
     ∃ M : QOUModel.{w + 1, w, w + 1, w, w} R, M.twistScalar = (q : R) ∧
       Nonempty (PeterWeylFrobeniusTruncation M.transcribedHopfHaar) ∧
-      ∀ (α : Type) [DistribLattice α] [OrderBot α],
-        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M.toQUModel α) :=
+      (∀ (α : Type) [DistribLattice α] [OrderBot α],
+        Nonempty (QUModel.CausalChirality.{w + 1, w, w + 1, w, w, 0, w} M.toQUModel α)) ∧
+      Module.Finite R (M.fibre.obj M.transcribedHopfHaar.obj) :=
   QOU.GroupAlgebraObservableUniverse.exists_qouModel R q hq
 
 end QOU

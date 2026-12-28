@@ -181,7 +181,7 @@ object is `(1, 𝟙)`, and its volume form and its coform are the cap and the cu
 basis with two elements, the loop is `-(a² + a⁻²)`, and the twist is `a³`. (3) The transcribed crossings differ exactly if
 `a² ≠ 1`. (4) `(a² + a⁻²)² - 4 = a⁻⁴ (a⁴ - 1)²`, and the one is a zero divisor exactly if `a⁴ - 1` is. (5) `X ↦ (0, X)` is a
 functor that is bijective on morphisms, and the double crossing with the fundamental object is the identity. (6) If the
-Hopf–Haar object of `Q` has a finite-rank truncation, so has that of `P`, and with the constant vacuum presheaf `P` satisfies
+fibre of the Hopf–Haar object of `Q` is finitely generated, or if that object has a finite-rank truncation, so has that of `P`, and with the constant vacuum presheaf `P` satisfies
 the causal condition on every causal prefix lattice. -/
 theorem model_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : AchiralQOUModel.{u, v, u', v', w} R) :
     let P := modelOfUnit a Q
@@ -211,6 +211,7 @@ theorem model_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : AchiralQOUMode
     (∃ J : Q.D ⥤ P.D, (∀ X, J.obj X = (⟨𝟙_ (strandTL a).C, X⟩ : LinTensor R (strandTL a).C Q.D)) ∧
       (∀ X Y, Function.Bijective (J.map : (X ⟶ Y) → _)) ∧
       ∀ X, (β_ V (J.obj X)).hom ≫ (β_ (J.obj X) V).hom = 𝟙 _) ∧
+    (Module.Finite R (Q.fibre.obj Q.transcribedHopfHaar.obj) → Module.Finite R (P.fibre.obj P.transcribedHopfHaar.obj)) ∧
     (Nonempty (PeterWeylFrobeniusTruncation Q.transcribedHopfHaar) →
       Nonempty (PeterWeylFrobeniusTruncation P.transcribedHopfHaar)) ∧
     ∀ (α : Type) [DistribLattice α] [OrderBot α],
@@ -220,8 +221,11 @@ theorem model_with_given_loop_value [Nontrivial R] (a : Rˣ) (Q : AchiralQOUMode
   refine ⟨⟨rfl, rfl, fun Z => rfl, P.fibreFaithful, rfl, rfl, rfl, rfl, rfl, rfl, (str (strandTL a) (unitIso Q.toQUModel)).symm,
       Category.comp_id _, rfl⟩,
     ⟨⟨basisOfIso P.fibre (str (strandTL a) (unitIso Q.toQUModel)) ((strandTL a).strandBasis Q.D Q.fibre)⟩, loop_extendA _ _ Q (cupH_capH 0), P.twist_fundamental⟩, ?_,
-    ⟨loop_sq_sub_four a, loop_nonZeroDivisor_iff a⟩, old_objects_extendA _ _ Q, fun ⟨t⟩ => ⟨truncation _ _ Q t⟩,
+    ⟨loop_sq_sub_four a, loop_nonZeroDivisor_iff a⟩, old_objects_extendA _ _ Q, fun h => ?_, fun ⟨t⟩ => ⟨truncation _ _ Q t⟩,
     fun α _ _ => ⟨.ofRingGluing _ (constVacuum R α δ) fun _ _ _ _ xa _ hab => ⟨xa, ⟨rfl, hab⟩, fun _ hy => hy.1⟩, rfl⟩⟩
+  swap
+  · haveI := h
+    exact inferInstanceAs (Module.Finite R (TensorProduct R ((Fin 0 → Fin 2) → R) (Q.fibre.obj Q.transcribedHopfHaar.obj)))
   refine (chirality_extendA (strandTL a) (unitSummand_strandTL a) Q).trans ⟨fun h ha => h (braiding_eq_inv a rfl ha), fun ha =>
     braiding_ne_inv a rfl ha⟩
 
@@ -239,11 +243,13 @@ theorem rational_model : ∃ Q : QOUModel.{1, 0, 1, 0, 0} ℚ, Q.twistScalar = 2
     ∃ P : QOUModel.{1, 0, 1, 0, 0} ℚ, P.toAchiralQOUModel = modelOfUnit (Units.mk0 (2 : ℚ) two_ne_zero) Q.toAchiralQOUModel ∧
       P.coform ≫ P.exteriorSquareProj ≫ P.volumeIso.hom = (-17 / 4 : ℚ) • 𝟙 (𝟙_ P.D) ∧
       (-17 / 4 : ℚ) ^ 2 - 4 = 225 / 16 ∧
+      Module.Finite ℚ (P.fibre.obj P.transcribedHopfHaar.obj) ∧
       Nonempty (PeterWeylFrobeniusTruncation P.transcribedHopfHaar) := by
   let a : ℚˣ := Units.mk0 (2 : ℚ) two_ne_zero
-  obtain ⟨Q, hQ, ht, -⟩ := GroupAlgebraObservableUniverse.exists_qouModel ℚ a (by norm_num [a])
+  obtain ⟨Q, hQ, ht, -, hf⟩ := GroupAlgebraObservableUniverse.exists_qouModel ℚ a (by norm_num [a])
   have h := model_with_given_loop_value a Q.toAchiralQOUModel
-  refine ⟨Q, hQ, chiralModelOfUnit a (by norm_num [a]) Q.toAchiralQOUModel, rfl, h.2.1.2.1.trans ?_, by norm_num, h.2.2.2.2.2.1 ht⟩
+  refine ⟨Q, hQ, chiralModelOfUnit a (by norm_num [a]) Q.toAchiralQOUModel, rfl, h.2.1.2.1.trans ?_, by norm_num, h.2.2.2.2.2.1 hf,
+    h.2.2.2.2.2.2.1 ht⟩
   exact congrArg (fun r : ℚ => r • 𝟙 _) (by norm_num [a])
 
 end Model
