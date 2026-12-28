@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T23:15:16Z",
- "generatedBy": "preview-index.yml run 52406286039",
+ "generatedAt": "2026-12-28T23:18:39Z",
+ "generatedBy": "preview-index.yml run 52406701623",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-borromean-least-action-2026-12-28": {
+   "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+   "builtAt": "2026-12-28T23:13:40Z",
+   "newPages": 7
+  },
   "claude-project-thread-dhqf0z": {
    "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
    "builtAt": "2026-12-28T22:54:06Z",
@@ -31,11 +36,6 @@
    "commit": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
    "builtAt": "2026-12-28T22:27:12Z",
    "newPages": 83
-  },
-  "claude-borromean-least-action-2026-12-28": {
-   "commit": "72cbf1274d070629fbbfabf924b8552580837e6d",
-   "builtAt": "2026-12-28T22:08:15Z",
-   "newPages": 85
   },
   "claude-project-thread-5nyo59": {
    "commit": "a12c08f1c556328354061bea31ddebfdad540a53",

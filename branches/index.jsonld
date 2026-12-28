@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T23:15:16Z",
+  "prov:generatedAtTime": "2026-12-28T23:18:39Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-borromean-least-action-2026-12-28/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
+      },
+      "slug": "claude-borromean-least-action-2026-12-28",
+      "branch": "claude/borromean-least-action-2026-12-28",
+      "commit": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+      "builtAt": "2026-12-28T23:13:40Z",
+      "newPages": 7,
+      "pr": 21374,
+      "title": "Borromean word has least action among linking-free three-braids"
+    },
     {
       "@id": "./claude-project-thread-dhqf0z/",
       "@type": [
@@ -103,23 +120,6 @@
       "newPages": 83,
       "pr": 21418,
       "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)"
-    },
-    {
-      "@id": "./claude-borromean-least-action-2026-12-28/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
-      },
-      "slug": "claude-borromean-least-action-2026-12-28",
-      "branch": "claude/borromean-least-action-2026-12-28",
-      "commit": "72cbf1274d070629fbbfabf924b8552580837e6d",
-      "builtAt": "2026-12-28T22:08:15Z",
-      "newPages": 85,
-      "pr": 21374,
-      "title": "Borromean word has least action among linking-free three-braids"
     },
     {
       "@id": "./claude-project-thread-5nyo59/",
