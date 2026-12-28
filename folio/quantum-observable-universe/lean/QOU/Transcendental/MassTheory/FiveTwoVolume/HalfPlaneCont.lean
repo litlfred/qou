@@ -12,7 +12,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt.CyclicPoch ComplexConjugate
+open Complex _root_.MathlibExt.CyclicPoch ComplexConjugate
 
 /-- The summands on the horizontal sides and the integrand on the vertical sides are continuous. -/
 theorem continuous_sides {N : ℕ} (hN : N ≠ 0) :

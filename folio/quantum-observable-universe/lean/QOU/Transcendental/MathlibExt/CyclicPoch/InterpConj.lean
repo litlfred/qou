@@ -11,7 +11,7 @@ Archimedean step: T3 interp_conj
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex ComplexConjugate
 
@@ -48,4 +48,4 @@ theorem interp_conj {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 : z.
   simp only [e0] at h
   rwa [← div_eq_mul_inv, div_eq_one_iff_eq (mul_ne_zero (nE z) (nR z))] at h
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

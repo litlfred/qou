@@ -15,7 +15,7 @@ namespace QOU.Mass.FiveTwoVolume
 open Complex Set QOU.MathlibExt
 
 /-- **The critical point is the only maximum of `Re Ψ` on its line over `[-1/2, 1]`.** The derivative `2πη + 3 log |1 - X|` increases with `|1 - X|`,
-that is with the distance of `t` from `1/2`. The values over `[-1/2, 0]` are those over `[1/2, 1]` lowered by `2πη`. -/
+that is with the distance of `t` from the nearest integer. The values over `[-1/2, 0]` are those over `[1/2, 1]` lowered by `2πη`. -/
 theorem re_phase_lt {t₀ η : ℝ} (h1 : 1 / 2 < t₀) (h2 : t₀ < 1) (hη : 0 < η)
     (hs : Real.pi * I * (1 - 2 * (t₀ + η * I)) + 3 * log (1 - cexp (2 * Real.pi * I * (t₀ + η * I))) = 0) {t : ℝ} (ht : t ∈ Icc (-(1 / 2)) 1)
     (hne : t ≠ t₀) : (phase (t + η * I)).re < (phase (t₀ + η * I)).re ∧ (phase (1 + η * I)).re = Real.pi * η := by

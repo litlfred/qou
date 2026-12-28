@@ -15,15 +15,36 @@ namespace QOU.Mass.FiveTwoVolume
 open Complex
 
 /-- **The critical point**: there is `τ₀ = t₀ + iη` with `1/2 < t₀ < 1` and `η > 0` such that `X = e^{2πiτ₀}` satisfies `(1 - X)³ = -X` and `Im X < 0`,
-and the derivative of the phase vanishes at `τ₀`. The cubic has one real root `r ∈ (2, 3)`, and `X` has norm `r^{-1/2}`. -/
+and the derivative of the phase vanishes at `τ₀`. Here `r = 1 + ((9 + √69)/18)^{1/3} + ((9 - √69)/18)^{1/3}` is the real root of `r³ - 3r² + 2r - 1`, and `X` has norm `r^{-1/2}`. -/
 theorem exists_saddle : ∃ t₀ η : ℝ, 1 / 2 < t₀ ∧ t₀ < 1 ∧ 0 < η ∧ (cexp (2 * Real.pi * I * (t₀ + η * I))).im < 0 ∧
     (1 - cexp (2 * Real.pi * I * (t₀ + η * I))) ^ 3 = -cexp (2 * Real.pi * I * (t₀ + η * I)) ∧
     Real.pi * I * (1 - 2 * (t₀ + η * I)) + 3 * log (1 - cexp (2 * Real.pi * I * (t₀ + η * I))) = 0 := by
-  -- the real root
-  obtain ⟨r, ⟨hr1, hr2⟩, hr⟩ : ∃ r ∈ Set.Icc (2 : ℝ) 3, r ^ 3 - 3 * r ^ 2 + 2 * r - 1 = 0 :=
-    intermediate_value_Icc (by norm_num) (f := fun r : ℝ => r ^ 3 - 3 * r ^ 2 + 2 * r - 1) (by fun_prop) (by norm_num)
-  have hr1 : 2 < r := lt_of_le_of_ne hr1 (by rintro rfl; norm_num at hr)
-  have hr2 : r < 3 := lt_of_le_of_ne hr2 (by rintro rfl; norm_num at hr)
+  -- the real root, by Cardano's formula
+  obtain ⟨r, hr1, hr2, hr⟩ : ∃ r : ℝ, 2 < r ∧ r < 3 ∧ r ^ 3 - 3 * r ^ 2 + 2 * r - 1 = 0 := by
+    have h69 : √69 ^ 2 = (69 : ℝ) := Real.sq_sqrt (by norm_num)
+    have h69' : √69 < (9 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    have ha : 0 < (9 + √69) / 18 := by positivity
+    have hb : 0 < (9 - √69) / 18 := by linarith
+    have cube : ∀ {a : ℝ}, 0 < a → (a ^ (1 / 3 : ℝ)) ^ 3 = a := fun {a} h => by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul h.le]; norm_num
+    obtain ⟨u, hu⟩ : ∃ u, u = ((9 + √69) / 18) ^ (1 / 3 : ℝ) := ⟨_, rfl⟩
+    obtain ⟨v, hv⟩ : ∃ v, v = ((9 - √69) / 18) ^ (1 / 3 : ℝ) := ⟨_, rfl⟩
+    have hu0 : 0 < u := hu ▸ Real.rpow_pos_of_pos ha _
+    have hv0 : 0 < v := hv ▸ Real.rpow_pos_of_pos hb _
+    have hu3 : u ^ 3 = (9 + √69) / 18 := hu ▸ cube ha
+    have hv3 : v ^ 3 = (9 - √69) / 18 := hv ▸ cube hb
+    have huv : u * v = 1 / 3 := by
+      refine (pow_left_inj₀ (by positivity) (by norm_num) three_ne_zero).1 ?_
+      rw [mul_pow, hu3, hv3]; linear_combination (-1 / 324) * h69
+    have hs : (u + v) ^ 3 = (u + v) + 1 := by linear_combination hu3 + hv3 + 3 * (u + v) * huv
+    have h0 : 0 < u + v := by positivity
+    generalize u + v = s at hs h0
+    refine ⟨1 + s, ?_, ?_, by linear_combination hs⟩
+    · by_contra h
+      nlinarith [mul_nonneg h0.le (sub_nonneg.2 (show s ≤ 1 by linarith)), mul_nonneg (sq_nonneg s) (sub_nonneg.2 (show s ≤ 1 by linarith))]
+    · by_contra h
+      have h2 : 2 ≤ s := by linarith
+      nlinarith [mul_nonneg (sq_nonneg s) (sub_nonneg.2 h2), mul_nonneg h0.le (sub_nonneg.2 h2)]
   have hd : 0 < 4 * (r ^ 2 - 3 * r + 2) - (3 - r) ^ 2 := by nlinarith
   obtain ⟨s, hs⟩ : ∃ s : ℝ, s = √(4 * (r ^ 2 - 3 * r + 2) - (3 - r) ^ 2) := ⟨_, rfl⟩
   have hs0 : 0 < s := hs ▸ Real.sqrt_pos.2 hd

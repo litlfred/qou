@@ -10,7 +10,7 @@ Archimedean step: T3 B_conj
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset ComplexConjugate Topology Filter
 
@@ -57,4 +57,4 @@ theorem B_conj {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 : z.re < 
     exact key w hw2.1 hw2.2 hw
   · exact key z h1 h2 h0
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

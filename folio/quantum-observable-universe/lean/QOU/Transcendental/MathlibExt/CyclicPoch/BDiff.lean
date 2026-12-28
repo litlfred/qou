@@ -9,7 +9,7 @@ Archimedean step: T3 differentiableOn_B
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset
 
@@ -65,4 +65,4 @@ theorem differentiableOn_B {N : ℕ} (hN : N ≠ 0) : DifferentiableOn ℂ (B N)
         rw [abs_mul, Nat.abs_cast] at h4
         nlinarith
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

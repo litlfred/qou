@@ -8,7 +8,7 @@ Archimedean step: T3 Q_eq_one_iff
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex
 
@@ -23,4 +23,4 @@ theorem Q_eq_one_iff {N : ℕ} (hN : N ≠ 0) (u : ℂ) : cexp (2 * Real.pi * I 
     rw [div_eq_iff hN'] at this; exact this
   · rw [h, div_mul_eq_mul_div, mul_comm (n : ℂ) N, ← mul_assoc, mul_right_comm, mul_div_assoc, div_self hN']; ring
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

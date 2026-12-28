@@ -10,7 +10,7 @@ Archimedean step: T3 tendsto_second_order
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Filter Topology Metric
 
@@ -46,4 +46,4 @@ theorem tendsto_second_order {f f' : ℂ → ℂ} {z₀ c : ℂ} (hf : ∀ᶠ z 
     rw [mem_closedBall, dist_eq_norm] at hz
     gcongr
 
-end QOU.MathlibExt
+end MathlibExt

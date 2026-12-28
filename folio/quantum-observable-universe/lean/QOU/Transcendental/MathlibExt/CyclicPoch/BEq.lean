@@ -8,7 +8,7 @@ Archimedean step: T3 B_eq
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Finset
 
@@ -30,4 +30,4 @@ theorem B_eq {N : ℕ} (hN : N ≠ 0) {s : ℂ} (hs : s ≠ 0) :
   field_simp
   ring
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

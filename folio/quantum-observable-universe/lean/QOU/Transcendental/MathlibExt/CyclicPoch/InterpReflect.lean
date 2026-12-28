@@ -10,7 +10,7 @@ Archimedean step: T3 interp_reflect
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex ComplexConjugate Finset Topology Filter
 
@@ -79,4 +79,4 @@ theorem interp_reflect {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 :
     rw [← hHK t (by simpa using ht.1) (by simpa using ht.2), hc t (by simpa using ht.1) (by simpa using ht.2)]
   exact tendsto_nhds_unique t2 t1
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

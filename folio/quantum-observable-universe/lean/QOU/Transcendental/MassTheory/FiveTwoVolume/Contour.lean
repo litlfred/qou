@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex Set QOU.MathlibExt.CyclicPoch MathlibExt.FigureEightGrowth
+open Complex Set _root_.MathlibExt.CyclicPoch MathlibExt.FigureEightGrowth
 
 /-- **The sum is a contour integral**: `poly 0 = ∮ integrand` around the rectangle `[-1/2, 1/2] × [-b, a]`. The only pole is at `0`. -/
 theorem poly_zero_eq_rectInt {N : ℕ} (hN : N ≠ 0) {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :

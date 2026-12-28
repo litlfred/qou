@@ -9,7 +9,7 @@ Archimedean step: T3 interp_eq_upper
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex
 
@@ -31,4 +31,4 @@ theorem interp_eq_upper {N : ℕ} (hN : N ≠ 0) :
   unfold interp at h ⊢
   rw [← h, mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

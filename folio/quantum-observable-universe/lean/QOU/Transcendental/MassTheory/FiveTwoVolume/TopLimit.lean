@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex Filter Topology Set QOU.MathlibExt QOU.MathlibExt.CyclicPoch
+open Complex Filter Topology Set QOU.MathlibExt _root_.MathlibExt _root_.MathlibExt.CyclicPoch
 
 /-- **The saddle point estimate**: the integral over the upper side, taken through the critical point `τ₀ = t₀ + iη`, is
 `(K + o(1)) √N e^{N Ψ τ₀}` with `K ≠ 0`. -/

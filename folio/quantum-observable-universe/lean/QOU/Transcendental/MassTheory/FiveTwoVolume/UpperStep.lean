@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt.CyclicPoch ComplexConjugate
+open Complex _root_.MathlibExt.CyclicPoch ComplexConjugate
 
 /-- `upper (z + 1) = upper z · step (z + 1)` for `Im z > 0`, and the same for `lower` when `Im z < 0`. -/
 theorem upper_lower_step {N : ℕ} (hN : N ≠ 0) (z : ℂ) :

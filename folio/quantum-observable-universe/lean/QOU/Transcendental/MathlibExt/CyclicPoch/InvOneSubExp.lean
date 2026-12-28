@@ -9,7 +9,7 @@ Archimedean step: T3 norm_inv_one_sub_exp_le
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex
 
@@ -42,4 +42,4 @@ theorem norm_inv_one_sub_exp_le {w : ℂ} (h0 : w ≠ 0) (h1 : ‖w‖ ≤ 1) : 
   have c4 : 3 * ‖w‖ * (‖w‖ * (‖w‖ / 4)) ≤ 3 * ‖w‖ * (‖w‖ * ‖1 - cexp (-w)‖) := by gcongr
   nlinarith [pow_pos hp 3]
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

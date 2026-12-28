@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 namespace QOU.Mass.FiveTwoVolume
 
-open Complex QOU.MathlibExt QOU.MathlibExt.CyclicPoch
+open Complex QOU.MathlibExt _root_.MathlibExt.CyclicPoch
 
 /-- `amp N τ = exp (-πiτ + (3/2) log (1 - e^{2πiτ}) + ε)/(e^{2πiNτ} - 1)` with `|ε| ≤ C/N`, uniformly for `|τ| ≤ A` on a horizontal line. -/
 theorem amp_eq {η : ℝ} (hη : 0 < η) {A : ℝ} (hA : 0 ≤ A) :

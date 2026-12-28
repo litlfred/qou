@@ -11,7 +11,7 @@ Archimedean step: T3 interp_add_one
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex Set
 
@@ -46,4 +46,4 @@ theorem interp_add_one {N : ℕ} (hN : N ≠ 0) {z : ℂ} (h1 : -1 < z.re) (h2 :
   rw [← sub_eq_zero.1 h] at this
   simp at this
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch

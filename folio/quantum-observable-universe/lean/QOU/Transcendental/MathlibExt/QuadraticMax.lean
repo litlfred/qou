@@ -10,7 +10,7 @@ Archimedean step: T3 exists_quadratic_max
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Filter Topology Set
 
@@ -42,4 +42,4 @@ theorem exists_quadratic_max {f : ℝ → ℝ} {l r t₀ c : ℝ} (ht : t₀ ∈
     rw [this, div_le_iff₀ h2] at h1
     linarith
 
-end QOU.MathlibExt
+end MathlibExt

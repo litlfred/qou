@@ -8,7 +8,7 @@ Archimedean step: T3 norm_interp_edge
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.CyclicPoch
+namespace MathlibExt.CyclicPoch
 
 open Complex ComplexConjugate
 
@@ -25,4 +25,4 @@ theorem norm_interp_edge {N : ℕ} (hN : N ≠ 0) (y : ℝ) :
   rw [e1, e2, e3, mul_conj, normSq_eq_norm_sq, sub_neg_eq_add] at h
   exact_mod_cast h
 
-end QOU.MathlibExt.CyclicPoch
+end MathlibExt.CyclicPoch
