@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "constant-def-under-axiom",
+  "title": "A `def` that discards its argument under an axiom",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-shape-audits.py --root folio/quantum-observable-universe --audit constant-def",
+  "verdict": "unknown",
+  "reason": "could not run (exit 2)",
+  "exit_code": 2,
+  "seconds": 0.0,
+  "output_sha256": "fbb36ae062e2a0ec9aa8402d7c08886abdadb2b835ab46da1c5720896cac2660",
+  "output_head": "python3: can't open file '/tmp/wt-site/folio-assistant-sci/scripts/lean-shape-audits.py': [Errno 2] No such file or directory",
+  "counts": {
+    "unknown": 1
+  }
+}

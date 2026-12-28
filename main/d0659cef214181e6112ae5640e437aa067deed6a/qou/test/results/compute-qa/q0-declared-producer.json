@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-declared-producer",
+  "node": "Task_Staleness",
+  "title": "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 1.9,
+  "output_sha256": "bd8afa5d847130cc80804968bd7d4352f3aea6a6a74d178319f36b3483ad7a29",
+  "output_head": "NEW computations/probes/bulk_gap_surface_share/surface_share_arms.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_ln_arm4_dec_bases.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_ln_arm4_snapshot.py  undeclared-q0-anchor\nNEW computations/probes/comparison_bases/extract_mass_table_snapshot.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage1_selfenergy_realstate.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage2b_virtuality_dispersion.py  undeclared-q0-anchor\nNEW computations/probes/lamb_selfenergy_a50_realstate/stage3_realstate_cut.py  undeclared-q0-anchor\nNEW computations/proton_twelve/qanalog_of_twelve_probe.py  undeclared-q0-anchor\nq0-declared: 1370 undeclared, baseline 1598, 8 new, 236 drained\nDeclare each NEW producer: list its stem under physical_proton / ideal_muon in computations/q0_anchor_manifest.json (from the evidence of its witness), or stamp q0Anchor in its save(). Never grow the baseline. Bean qou-po7i.",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-value-drift",
+  "node": "Task_Staleness",
+  "title": "q0-value drift ratchet",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 3.4,
+  "output_sha256": "34ea4ce33cbd4c68d266713da55289c728637fe7a8adf2a77e9fd91ff447ae5a",
+  "output_head": "==========================================================================\nq0-VALUE DRIFT AUDIT\n==========================================================================\n  canonical       75  (CAL-2 muon pin \u2014 the computations/ convention)\n  proton-pin    4748  (documented physical-observations layer \u2014 legitimate)\n  labelled-retired     3  (field path names a retired/frozen pin \u2014 deliberate record)\n  STALE            0\n  unknown         15\n  TOTAL         4841 q0-bearing fields in *.witness.json\n\n  \u26a0 15 value(s) matching no anchor \u2014 needs a human look:\n    computations/knot-operator-census-group-actions.witness.json  parameters.q0 = 1.10998\n    computations/option-e-canonical-reeb-v5.witness.json  scale.q_0 = 1.1097090249\n    computations/option-e-deuteron-param-free-residual.witness.json  inputs_provenance.q_0 = 1.1097090249",
+  "counts": {
+    "pass": 1
+  }
+}

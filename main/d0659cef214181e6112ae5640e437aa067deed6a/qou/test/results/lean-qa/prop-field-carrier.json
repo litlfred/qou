@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "prop-field-carrier",
+  "title": "Bare `Prop` fields beside a sibling that asserts them",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-assertion-audits.py --root folio/quantum-observable-universe --audit self-proved-field",
+  "verdict": "unknown",
+  "reason": "could not run (exit 2)",
+  "exit_code": 2,
+  "seconds": 0.0,
+  "output_sha256": "80ce758ba534467e4c3ccceeb54d82728e8f7ee222312c83675ea907bf23c4d9",
+  "output_head": "python3: can't open file '/tmp/wt-site/folio-assistant-sci/scripts/lean-assertion-audits.py': [Errno 2] No such file or directory",
+  "counts": {
+    "unknown": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-existential",
+  "title": "Vacuous existentials (`∃ x, x = e := ⟨e, rfl⟩`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 folio-assistant-sci/scripts/lean-restatement-audits.py --root folio/quantum-observable-universe --audit vacuous-existential",
+  "verdict": "unknown",
+  "reason": "could not run (exit 2)",
+  "exit_code": 2,
+  "seconds": 0.0,
+  "output_sha256": "c6a8fbbe7da920d3328a18dbfbc7e99701ede7c7d16c415a2263d67662269599",
+  "output_head": "python3: can't open file '/tmp/wt-site/folio-assistant-sci/scripts/lean-restatement-audits.py': [Errno 2] No such file or directory",
+  "counts": {
+    "unknown": 1
+  }
+}

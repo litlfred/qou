@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 18.0,
+  "output_sha256": "5fd009d9c9d5e6a5ef64d69db4cffba87995afb7ab62409670e4af58018b4ce7",
+  "output_head": "NEW  MathlibExt/Electrical/FacetLidCone.lean  field-class: 0 -> 3\nNEW  MathlibExt/Electrical/FacetLidCone.lean  field-tactic: 0 -> 7\nNEW  QOU/Core/HorizonCorpusArea.lean  field-class: 0 -> 1\nSTALE HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean  field-class: 2 -> 1  (run --shrink)\nSTALE QOU/FluidDynamics/q_ns_gamma_sign_law.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/FluidDynamics/q_ns_spin_chain.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/FluidDynamics/q_ns_triad_eigen_signs.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/FluidDynamics/q_ns_triple_product_positivity.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Observations/QPlancherelAsymptoticSkeleton.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/StandardModel/Su3Su2U1Z6GroupAndCommutant.lean  field-class: 3 -> 1  (run --shrink)\nalgebraic side: 1062 files (baseline 473, field-bound exceptions 595); totals {'field-class': 2104, 'field-tactic': 55}; grew 3, stale 7",
+  "counts": {
+    "fail": 1
+  }
+}

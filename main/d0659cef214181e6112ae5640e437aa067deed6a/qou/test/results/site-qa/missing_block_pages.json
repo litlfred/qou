@@ -1,0 +1,154 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "ffaef3e3347b23f0f649b14d2e4331c287798755",
+  "written_at": "2026-12-28T21:55:28Z",
+  "count": 31,
+  "baseline": 1,
+  "state": "worse",
+  "counts": {
+    "warn": 31
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-higgs-pair-bottom-tau/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-standard-model/higgs-pair-bottom-tau.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-standard-part-of-universe/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-standard-part-of-universe/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-surreals/standard-part-of-a-universe.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-surreal-power-series/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-surreals/surreal-power-series-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-surreal-power-series/",
+          "detail": "no page for folio/quantum-observable-universe/appendix-surreals/surreal-power-series.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-trace-fixing-symmetric-group-action/",
+          "detail": "no page for folio/quantum-observable-universe/knots-particles-confinement/trace-fixing-symmetric-group-action-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-trace-fixing-symmetric-group-action/",
+          "detail": "no page for folio/quantum-observable-universe/knots-particles-confinement/trace-fixing-symmetric-group-action.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-categorical-linking-operation/",
+          "detail": "no page for folio/quantum-observable-universe/mass-archimedean-realisation/categorical-linking-operation-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-categorical-linking-operation/",
+          "detail": "no page for folio/quantum-observable-universe/mass-archimedean-realisation/categorical-linking-operation.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-borromean-point-reflection-fcc/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-borromean-point-reflection-fcc/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/borromean-point-reflection-fcc.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-exchange-statistics-at-one/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/exchange-statistics-at-one-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-exchange-statistics-at-one/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/exchange-statistics-at-one.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-alternating-word-degree/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/alternating-word-degree-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-alternating-word-degree/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/alternating-word-degree.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-dirac-action-minimum/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/dirac-action-minimum-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-dirac-action-minimum/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/dirac-action-minimum.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-priced-least-action/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/priced-least-action-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-priced-least-action/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/priced-least-action.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-reeb-derivation-weights/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-reeb-derivation-weights/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/reeb-derivation-weights.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-stokes-least-action/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/stokes-least-action-remark.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-super-time-meeting/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time-meeting-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-super-time-meeting/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time-meeting.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-super-time-open/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time-open-remark.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-super-time-square/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time-square-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-super-time-square/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time-square.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/def-super-time/",
+          "detail": "no page for folio/quantum-observable-universe/quantum-observable-universes/super-time.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "warn",
+      "findings": [
+        "rose 1 -> 31 (warn-only)"
+      ]
+    }
+  }
+}

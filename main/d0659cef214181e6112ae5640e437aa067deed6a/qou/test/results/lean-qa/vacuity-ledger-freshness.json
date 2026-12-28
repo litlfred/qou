@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger-freshness",
+  "title": "Ledger verdicts not older than the file they judge",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-vacuity-ledger-freshness-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 79.6,
+  "output_sha256": "87b77c2d41f599205e1c2c7e8d1209ca3ed462ebe0576df1c816ba6406760a93",
+  "output_head": "entries                                   : 320\n  invariant holds                         : 0\n  STALE (verdict predates the sha it cites): 5\n  file_sha matches no revision of the file : 140\n  no reviewed_at (freshness uncheckable)   : 175\nby verdict: {'advisory': 3, 'legit': 2}\nworst 15 by lead time (verdict written N hours BEFORE the sha):\n    2986.5h  borromean_crossing_minimal               KauffmanTL3.lean\n    2781.5h  leptonNumber_not_markov_invariant        ChiralFermionBraidWords.lean\n    2781.5h  leptonNumber_collapses_at_minimal_level  WritheLevelParity.lean\n     214.7h  tannaka_krein_isomorphism                tannaka-krein-isomorphism.lean\n     209.9h  tannaka_krein_isomorphism                tannaka-krein-isomorphism.lean",
+  "counts": {
+    "warn": 1
+  }
+}

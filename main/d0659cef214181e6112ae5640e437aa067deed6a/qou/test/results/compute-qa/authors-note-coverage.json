@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "authors-note-coverage",
+  "node": "Task_Staleness",
+  "title": "Author-note Lean-coverage drift gate",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 0.0,
+  "output_sha256": "d4dd2233af496d87d3ece63b17625f156fe692c9d475939f63d59bb3b5de550d",
+  "output_head": "error: Cannot find module '../../cat-harness-tools/scripts/lean-coverage' from '/home/claude/qou/folio-assistant-sci/scripts/refresh-authors-note.ts'\n\nBun v1.4.4 (Linux x64)",
+  "counts": {
+    "fail": 1
+  }
+}

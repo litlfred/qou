@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-hidden-dof",
+ "family": "other",
+ "commit": "d0659cef214181e6112ae5640e437aa067deed6a",
+ "counts": {
+  "pass": 176,
+  "warn": 3,
+  "fail": 1,
+  "unknown": 2362
+ },
+ "stale": 2362,
+ "by_reviewer": {
+  "agent:unknown": 2362,
+  "agent:pass": 176,
+  "agent:warn": 3,
+  "agent:fail": 1
+ }
+}

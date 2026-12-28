@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger",
+  "title": "Vacuity candidates carry a fresh agent verdict (review ledger)",
+  "mode": "warn",
+  "because": "",
+  "command": "bun run folio/pipeline/lean-vacuity-axiom-audit.ts --check-ledger --quiet",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 35.2,
+  "output_sha256": "35bd739ab7dcf5416c838a7bc3fa14ee164c1c179c5f753f7ac562ae8ff741c8",
+  "output_head": "  folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.lean:49 [proof-no-self-assuming-projection/tuple-projection] ccg_cosimplicial_identities\n  folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.lean:43 [proof-no-self-assuming-projection/applied-tuple-projection] ccg_crossed_module_structure\n  folio/quantum-observable-universe/mass-archimedean-realisation/crystal-basis-resolves-mass-tower-open-problems.lean:129 [proof-no-self-assuming-projection/applied-tuple-projection] crystal_basis_reduction\n  folio/quantum-observable-universe/mass-habiro-plancherel/binding-closure-conditional.lean:39 [proof-claims-unencoded/product-underdetermined-fields] BindingClosureInput\n  folio/quantum-observable-universe/mass-habiro-plancherel/binding-manybody-jet-filtration.lean:36 [proof-claims-unencoded/product-underdetermined-fields] BindingManyBodyJetFiltration\n  folio/quantum-observable-universe/mass-habiro-plancherel/confinement-sdp.lean:22 [proof-claims-unencoded/product-underdetermined-fields] ConfinementSDPData\n  folio/quantum-observable-universe/mass-habiro-plancherel/he4-channel-active-set.lean:77 [proof-claims-unencoded/product-underdetermined-fields] HasHe4ChannelActiveSet\n  folio/quantum-observable-universe/mass-habiro-plancherel/he4-channel-active-set.lean:160 [proof-no-self-assuming-projection/field-projection] he4_strong_duality_value\n  folio/quantum-observable-universe/mechanics-of-the-aether/acoustic-horizon-conditions.lean:48 [proof-no-self-assuming-projection/tuple-projection] acoustic_horizon_regularity\n  folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.lean:48 [proof-no-self-assuming-projection/field-projection] opening_eq_holonomy_of_conj\n  folio/quantum-observable-universe/quantum-observable-universes/balanced-dualizing-rigid.lean:21 [proof-no-self-assuming-projection/applied-tuple-projection] balanced_dualizing_rigid\n  folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean:102 [proof-no-self-assuming-projection/anonymous-binder-projection] tannaka_krein_isomorphism\n  folio/quantum-observable-universe/mass-theory/feynman-classical-limit.lean:54 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.FeynmanClassicalLimit.ConditionalAudit.ClassicalLimitStpart\n  folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.lean:181 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.TransferMatrixLevel.ConditionalAudit.CrystalGraphRealization",
+  "counts": {
+    "warn": 1
+  }
+}

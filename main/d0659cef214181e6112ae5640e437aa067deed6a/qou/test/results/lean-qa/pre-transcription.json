@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 23.3,
+  "output_sha256": "e4fa24bcf09e3e545778587b618ea163188c04ef59f65a35efc40cf497f0fb96",
+  "output_head": "NEW  QOU/Confinement/SkewAdjointRankHyperbolic.lean  post-transcription: T4\nNEW  QOU/Confinement/SkewAdjointRankOdd.lean  post-transcription: T4\nNEW  QOU/Core/HorizonCorpusArea.lean  post-transcription: T4\nNEW  QOU/Core/SpinChainSymmetric.lean  post-transcription: T3\nNEW  QOU/StandardModel/FluxFieldCharge.lean  post-transcription: T3\nNEW  QOU/StandardModel/StrandSumQuantisation.lean  post-transcription: T3\nNEW  QOU/StandardModel/TorusWilsonKernel.lean  post-transcription: T3\nDRAINED  QOU/BringsSurface/JointGaloisBraidDischarged.lean  stage: 3 -> 0  (run --shrink)\nDRAINED  QOU/FluidDynamics/q_ns_gamma_sign_law.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/FluidDynamics/q_ns_spin_chain.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/FluidDynamics/q_ns_triad_eigen_signs.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/FluidDynamics/q_ns_triple_product_positivity.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/RankTwoColourJunction/DeligneFactorInstance.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=1140 T1=44 T2=3890 T3=449 T4=1022 T5=19730; zone violations 0, new 16, grew 0, drained 6",
+  "counts": {
+    "fail": 1
+  }
+}

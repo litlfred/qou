@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "dead-lean-pointer",
+  "title": "Content-block .lean pointing at a missing library file",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/dead-lean-pointer-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 54.1,
+  "output_sha256": "b7fbb35ee2e4d5298ac58662e8410fcf5dc504c1cdfaf6a5f65f572f8691f7fc",
+  "output_head": "ROT        folio/quantum-observable-universe/appendix-surreals/b1-hyperbolic-rows-theorem.lean:7\n           -> lean/QOU/AppendixSurreals/B1HyperbolicRowsTheorem.lean\nROT        folio/quantum-observable-universe/braids-and-knots/knot-eigenbasis-complete-proof.lean:10\n           -> folio/quantum-observable-universe/lean/QOU/PathIntegrals.lean\nRECORD     folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-planck-constant.lean:10\n           -> folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/ArchimedeanAetherField.lean\nRECORD     folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-planck-constant.lean:11\n           -> folio/quantum-observable-universe/lean/QOU/AppendixSurreals/collatz_substrate_link.lean\nRECORD     folio/quantum-observable-universe/dynamics-of-the-vacuum/quantum-planck-constant.lean:12\n           -> folio/quantum-observable-universe/lean/QOU/QuantumObservableUniverse/AetherParameter.lean\nROT        folio/quantum-observable-universe/lean/BraidKnotOctonion/ContentSumNStatistic.lean:22\n           -> folio/quantum-observable-universe/lean/QOU/Common/HookSumComplete.lean\nROT        folio/quantum-observable-universe/lean/BraidKnotOctonion/MilnorMagnusCoefficient.lean:70\n           -> folio/quantum-observable-universe/lean/QOU/MassTheory/MilnorVassilievGrading.lean",
+  "counts": {
+    "warn": 1
+  }
+}

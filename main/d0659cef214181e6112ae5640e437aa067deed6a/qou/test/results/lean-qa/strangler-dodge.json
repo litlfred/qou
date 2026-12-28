@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "strangler-dodge",
+  "title": "No hidden strangled uses (Matrix aliases, open-Matrix unqualified names, export Matrix)",
+  "mode": "strict",
+  "because": "owner 2026-12-13: \"add QA to check for open audit dodging\"",
+  "command": "python3 scripts/strangler-dodge-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 22.3,
+  "output_sha256": "608ba96e5a98e0588c71ea2707ec30cb3605dc129f015813223938fbde3fd768",
+  "output_head": "WARN lean/QOU/Transcendental/MathlibExt/RiemannSphere/NatOrder.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/MathlibExt/SerreCubePairBridge/IsSerreFibrationPiRangeEqKer.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/MathlibExt/SimplyConnectedCover.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/MathlibExt/StableTraceForm/CommuteFinOne.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/RadoBridge/EdgeLiftRegular.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/RadoBridge/EdgeMap.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/RadoBridge/FaceLiftRegular.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/RadoBridge/FaceMap.lean  location  (advisory: is this file analytic?)\nWARN lean/QOU/Transcendental/RadoBridge/RegularFactor.lean  location  (advisory: is this file analytic?)\nSHRANK lean/QOU/Transcendental/BringsSurface/ScratchZeta5/GaussSum5Reduced.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/BringsSurface/ScratchZeta5/Zeta5Reductions.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean  location: 1 -> 0\nSHRANK lean/QOU/Transcendental/MassTheory/VolumeTranscendental/VolTranscendentalImpIrrational.lean  location: 1 -> 0\nstrangler-dodge: 0 new or grown",
+  "counts": {
+    "pass": 1
+  }
+}

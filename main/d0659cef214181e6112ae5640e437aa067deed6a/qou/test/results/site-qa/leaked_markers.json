@@ -1,0 +1,29 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "leaked_markers",
+  "subject": {
+    "kind": "site",
+    "id": "Headings that start with a margin marker"
+  },
+  "ghPages": "ffaef3e3347b23f0f649b14d2e4331c287798755",
+  "written_at": "2026-12-28T21:55:28Z",
+  "count": 0,
+  "baseline": 0,
+  "state": "same",
+  "counts": {
+    "pass": 1
+  },
+  "criteria": {
+    "leaked_markers": {
+      "result": "pass",
+      "findings": []
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "0, baseline 0"
+      ]
+    }
+  }
+}

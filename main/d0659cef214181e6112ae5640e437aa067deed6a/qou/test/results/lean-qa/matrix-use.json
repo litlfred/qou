@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 20.8,
+  "output_sha256": "a604e2e3c4f6a4618c8f2f2cd4ae70dace9e621eb4e976b6a8ccd3da327b7d17",
+  "output_head": "NEW  lean/MathlibExt/HyperbolicReflection/Wall.lean  literal: 0 -> 1  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/MathlibExt/HyperbolicReflection/Wall.lean  type: 0 -> 6  (restate over Module.End, see skills/local/matrix-to-end.md)\nNEW  lean/MathlibExt/IharaBass/SylvesterBridge.lean  type: 0 -> 20  (restate over Module.End, see skills/local/matrix-to-end.md)\nSHRANK lean/QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean  type: 26 -> 21  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean  type: 38 -> 16  (run --shrink to lower the baseline)\nSHRANK lean/QOU/StandardModel/su2_emergence_dagger_unitarity.lean  type: 7 -> 5  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/Observations/QCltMarkovJonesRoot.lean  type: 6 -> 1  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean  type: 13 -> 8  (run --shrink to lower the baseline)\nSHRANK lean/TwistedFrobeniusHopf/FrobeniusSchurExpectationCancellation.lean  type: 58 -> 57  (run --shrink to lower the baseline)\nSHRANK mass-archimedean-realisation/alpha-k-derivation-procedure.lean  literal: 1 -> 0  (run --shrink to lower the baseline)\nSHRANK mass-archimedean-realisation/alpha-k-derivation-procedure.lean  type: 10 -> 3  (run --shrink to lower the baseline)\nmatrix uses: 21563 in 1062 files (baseline 21584 in 1060); new/grew 3, shrank 8",
+  "counts": {
+    "fail": 1
+  }
+}
