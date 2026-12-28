@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.TargetMem
 
 The overview is in `QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler`.
 
-Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantNK.hasFDerivAt_coframe`
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantHermitian.hasFDerivAt_coframe`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -13,10 +13,10 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
-namespace InvariantNK
+namespace InvariantHermitian
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}
-  (D : InvariantNK C)
+  (D : InvariantHermitian C)
 
 theorem hasFDerivAt_coframe (v : E6) :
     HasFDerivAt (fun u => D.Θ u v) ((fderiv ℝ D.Θ 0).flip v) 0 := by
@@ -25,6 +25,6 @@ theorem hasFDerivAt_coframe (v : E6) :
   ext1 a
   simp
 
-end InvariantNK
+end InvariantHermitian
 
 end QOU.Eightfold.ButruilleNK

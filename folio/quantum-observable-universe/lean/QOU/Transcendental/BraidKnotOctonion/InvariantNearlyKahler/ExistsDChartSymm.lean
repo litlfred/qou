@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ExtG
 
 The overview is in `QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler`.
 
-Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantNK.exists_dChartSymm`
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantHermitian.exists_dChartSymm`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -13,10 +13,10 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
-namespace InvariantNK
+namespace InvariantHermitian
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}
-  (D : InvariantNK C)
+  (D : InvariantHermitian C)
 
 /-- The inverse chart at `x` moves the coframe `Θ` by an element of the stabiliser. -/
 theorem exists_dChartSymm (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) :
@@ -47,6 +47,6 @@ theorem exists_dChartSymm (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) :
   change C.φ _ = C.φ (h • C.φ.symm (C.φ ((D.σ u)⁻¹ • C.φ.symm u')))
   rw [C.φ.left_inv hu'.2, smul_smul, hh, mul_inv_cancel_right]
 
-end InvariantNK
+end InvariantHermitian
 
 end QOU.Eightfold.ButruilleNK
