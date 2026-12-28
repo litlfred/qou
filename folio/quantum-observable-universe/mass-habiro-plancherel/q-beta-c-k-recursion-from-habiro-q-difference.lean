@@ -344,4 +344,34 @@ theorem cyclotomic_bar_stable_general {R : Type*} [CommRing R] [IsDomain R]
   rw [cyclotomic_self_reverse n hn] at h
   simpa [eval₂_id, natDegree_cyclotomic, invOf_units] using h
 
+/-- **Conjecture carrier** for `conj:q-beta-c-k-recursion-from-habiro-q-difference`
+    (draft for owner review, bean qou-prop3b).
+
+    The open claim, for a GIVEN ladder `c : ℕ → R` (`c k` is the
+    coefficient `c_k`) and a GIVEN kernel `rec` (the coefficients `a_j`
+    extracted from the Habiro q-difference kernel `R(q, ξ)`): the
+    structural seed `c₂ = -1` holds, and from index `rec.depth + 2` on,
+    every `c_{k+1}` is the recursion applied to the previous `depth`
+    values, `c_{k+1} = Σ_j a_{j+1} · c_{k-j}`.
+
+    Not vacuous: the ladder and kernel are parameters, not existentially
+    chosen, and the seed field excludes the zero ladder. Which kernel the
+    Habiro element supplies is part of what stays open. -/
+-- Ref: [leitner2026] conj:q-beta-c-k-recursion-from-habiro-q-difference
+-- Ref: [habiro2004] https://doi.org/10.4310/MRL.2004.v11.n4.a4
+class HabiroLadderRecursion {R : Type u} [CommRing R]
+    (c : ℕ → R) (rec : CKRecursion R) : Prop where
+  seed : c 2 = -1
+  recurs : ∀ k, rec.depth + 1 ≤ k →
+    c (k + 1) = rec.applyRecursion (fun j => c (k - (j : ℕ)))
+
+/-- Under the conjecture, the ladder is not identically zero. -/
+theorem HabiroLadderRecursion.ladder_ne_zero {R : Type u} [CommRing R]
+    [Nontrivial R] (c : ℕ → R) (rec : CKRecursion R)
+    [h : HabiroLadderRecursion c rec] : c ≠ 0 := by
+  intro hc
+  have h2 := h.seed
+  rw [hc, Pi.zero_apply] at h2
+  exact one_ne_zero (neg_eq_zero.mp h2.symm)
+
 end QOU.QBeta.CKRecursion

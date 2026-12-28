@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-causal-chirality-sheaf"
   ],
+  "leanRef": "qou:QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.causal_chirality_sheaf",
   "text": "causal-chirality-sheaf-proof.md",
   "provenance": "authored"
 }
