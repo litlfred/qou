@@ -16759,4 +16759,12 @@ import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.VerticalConnection
+import MathlibExt.WeakBialgebraCounit
+import MathlibExt.InternalEndFrobenius
+import MathlibExt.StrandTowerTrace
+import MathlibExt.TwistedDual
+import MathlibExt.FreeFiniteDual
+import HeckeTemperleyLieb.MarkovQuotientWeakCounit
+import BraidKnotOctonion.BraidMassTrace
+import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
