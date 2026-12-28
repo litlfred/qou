@@ -224,4 +224,32 @@ theorem dq_squared_operator_converse_of_degree [IsDomain R] [Algebra ℚ R]
   rw [hL, hw] at h0
   rw [hL, B.omega_mul_injective_of_rat hk hx (hφ (h0.trans (map_zero φ).symm)), map_zero]
 
+/-- **Every item of `prop:dq-squared`.** The formula for `d_q²`; `d_q² = 0` at `q = 1`; `d_q² α = 0`
+for a Reeb-invariant form; the converse over a domain when `Ω` has no torsion and wedging with `dΘ`
+is injective on `𝓛_ξ α`; and that injectivity in degree `k < n` for a Darboux frame of rank `2n`. -/
+theorem dq_squared_every_item {M V ι : Type*} [AddCommGroup M] [Module E M] [Module R M]
+    [IsScalarTower R E M] [AddCommGroup V] [Module R V] [Fintype ι] [DecidableEq ι]
+    (c : ContactOperators E) (q : Rˣ) :
+    c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)
+        = ((↑q⁻¹ : R) * (1 - ↑q⁻¹)) • (c.w * c.L) ∧
+    (q = 1 → c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) = 0) ∧
+    (∀ α : M, c.L • α = 0 →
+      (c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)) • α = 0) ∧
+    (IsDomain R → NoZeroSMulDivisors R M → q ≠ 1 → ∀ α : M,
+      (c.w • (c.L • α) = 0 → c.L • α = 0) →
+      (c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹) * c.dq (↑q⁻¹ : R) (1 - ↑q⁻¹)) • α = 0 → c.L • α = 0) ∧
+    (∀ [Algebra ℚ R] (B : MathlibExt.SymplecticLefschetz.Darboux R V ι)
+      (φ : ExteriorAlgebra R V →ₗ[R] M), Function.Injective φ →
+      (∀ x, c.w • φ x = φ (B.omega * x)) → ∀ (α : M) (k : ℕ), k < Fintype.card ι →
+      ∀ x ∈ MathlibExt.SymplecticLefschetz.deg R V k, c.L • α = φ x →
+      c.w • (c.L • α) = 0 → c.L • α = 0) := by
+  refine ⟨dq_squared_operator c q, ?_, dq_squared_operator_reeb_invariant c q, ?_, ?_⟩
+  · rintro rfl
+    exact dq_squared_operator_classical c
+  · intro _ _ hq α hinj h
+    exact dq_squared_operator_converse c q hq α hinj h
+  · intro _ B φ hφ hw α k hk x hx hL h0
+    rw [hL, hw] at h0
+    rw [hL, B.omega_mul_injective_of_rat hk hx (hφ (h0.trans (map_zero φ).symm)), map_zero]
+
 end QOU

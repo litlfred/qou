@@ -5,5 +5,5 @@ export default proof({
   of: "prop:q-pochhammer-todd-expansion",
   title: "Proof: The Todd expansion of the logarithm of the infinite q-Pochhammer product",
   uses: ["prop:q-pochhammer-todd-expansion", "thm:divided-power-generating-functions"],
-  lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion" },
+  lean: { ref: "qou:QOU.QBeta.ToddDilogExpansion.todd_expansion_every_item" },
 });

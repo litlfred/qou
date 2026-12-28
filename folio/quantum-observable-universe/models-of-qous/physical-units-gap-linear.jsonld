@@ -21,7 +21,7 @@
     "mass-gap",
     "crossing-energy"
   ],
-  "leanRef": "qou:QOU.physical_units_gap_linear",
+  "leanRef": "qou:QOU.physical_units_gap_every_item",
   "text": "physical-units-gap-linear.md",
   "leanSource": "physical-units-gap-linear.lean",
   "provenance": "authored"

@@ -25,7 +25,7 @@
     "euler-characteristic",
     "crossing-energy"
   ],
-  "leanRef": "qou:QOU.Archimedean.torus_hopf_stability",
+  "leanRef": "qou:QOU.Archimedean.torus_hopf_every_item",
   "text": "torus-hopf-stability.md",
   "leanSource": "torus-hopf-stability.lean",
   "provenance": "authored"

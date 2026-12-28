@@ -12,7 +12,7 @@ export default proposition({
     "eisenstein",
   ],
   lean: {
-    ref: "qou:QOU.Knot.FigureEightTri.figureEightTriangulation_volume",
+    ref: "qou:QOU.Knot.FigureEightTri.figure_eight_triangulation_every_item",
     validation: "leanok",
   },
   uses: [
@@ -24,6 +24,7 @@ export default proposition({
   ],
   cites: ["thurston1978", "riley1972", "ratcliffe"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Knot.FigureEightTri.figure_eight_triangulation_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21253." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"that is a one-line computation and not stated in the formalisation.\". Not stated in the formalisation." },
     {
       kind: "note",

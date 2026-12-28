@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-physical-units-gap-linear"
   ],
+  "leanRef": "qou:QOU.physical_units_gap_every_item",
   "text": "physical-units-gap-linear-proof.md",
   "provenance": "authored"
 }

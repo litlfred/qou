@@ -538,6 +538,22 @@
         "reviewed_sha": "a831a88108172d187612ccadd041c89a21353f70",
         "evidence": "Full read (proof, ~0.8kB). Verified the computation line by line; it is exact. Nine categories clean after one inline fix; trap-meta-commentary recorded separately. Two defects in the cited evidence are reported as anomalies (the witness carries zero assertions and is flagged exploratory)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4bab68ceb41d",
+          "ts": "b2fdc7d48310"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "257c916ba1735a7bdb34bcebee26d67927debcce",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

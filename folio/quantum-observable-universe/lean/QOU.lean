@@ -16787,6 +16787,7 @@ import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
 import MathlibExt.Electrical.ElectricalBraidStatements
+import MathlibExt.Electrical.OhmEveryItem
 import CompactQuantumMetrics.BringCanonicalRing.Statement
 import CompactQuantumMetrics.ComponentVacuumPresheaf
 import CompactQuantumMetrics.OqSU2CoendStatements
@@ -16825,3 +16826,4 @@ import QOU.Transcendental.Core.BetaDictionary
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
 import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.EveryItem
 import QOU.Transcendental.Nuclear.FiveTwoTransport.EveryItem
+import QOU.Transcendental.BraidKnotOctonion.FigureEightTriangulation.EveryItem

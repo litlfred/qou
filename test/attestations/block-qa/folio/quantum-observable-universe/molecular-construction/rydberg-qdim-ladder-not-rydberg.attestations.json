@@ -40,6 +40,22 @@
         "reviewed_at": "2026-12-14T21:12:11.703Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) moved the parenthetical '(Lean: knLevel_two_ne_four, kn_ratio_ne_rydberg)' after the Kibler-Negadi sentence (rydberg-qdim-ladder-not-rydberg.md:17) to a .ts author note; both lemmas exist (lean/QOU/Observations/RydbergContentLadder.lean:184, :215). The block's hypotheses q > 0, q != 1 (line 1) and every formula are unchanged; the statement and inline proof still match qdim_ladder_ne_rydberg (:147), deriving (q^2-1)^2 = 0, q^2 = 1, q = 1 as the narrative does. Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "525a9e23a184",
+          "ts": "28d3daf8a31c",
+          "lean": "845989582272",
+          "lean_statement": "a59b5ea6ca27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "257c916ba1735a7bdb34bcebee26d67927debcce",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
