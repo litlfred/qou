@@ -27,7 +27,7 @@
     "ordered-ring",
     "lp-dual"
   ],
-  "leanRef": "qou:ToricConicOpt.OrderedRing.farkas",
+  "leanRef": "qou:ToricConicOpt.OrderedRing.farkas_motzkin_every_item",
   "text": "ordered-ring-farkas.md",
   "provenance": "authored"
 }

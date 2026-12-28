@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-fibre-functors-from-forms",
     "papers/quantum-observable-universe/blocks/prop-temperley-lieb-comodule-maps"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functors_from_forms_every_item",
   "text": "fibre-functors-from-forms-proof.md",
   "provenance": "authored"
 }

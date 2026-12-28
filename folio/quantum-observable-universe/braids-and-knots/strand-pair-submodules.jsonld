@@ -23,7 +23,7 @@
     "colour",
     "braid-group"
   ],
-  "leanRef": "qou:MathlibExt.QuantumTensorSquare.stable_iff",
+  "leanRef": "qou:MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item",
   "text": "strand-pair-submodules.md",
   "provenance": "authored"
 }
