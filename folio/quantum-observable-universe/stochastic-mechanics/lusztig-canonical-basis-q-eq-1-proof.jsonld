@@ -15,7 +15,8 @@
   "title": "Proof of the Kazhdan–Lusztig basis theorem and its value at $q = 1$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lusztig-canonical-basis-q-eq-1",
-    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
   ],
   "leanRef": "qou:QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis",
   "leanVerified": true,
