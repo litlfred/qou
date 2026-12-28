@@ -4,8 +4,7 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.CenterIm
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.SmallNome
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpReal
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.JumpSum
-import QOU.Transcendental.MathlibExt.CauchyHeine.SectorsConj
-import QOU.Transcendental.QCalculus.FiveTwoResurgence.LfConj
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LfSectors
 import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSeries
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -42,33 +41,10 @@ theorem borel_minus {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ
   have a1 : r ≤ r₁ := hr.trans ((min_le_left _ _).trans (min_le_left _ _))
   have a2 : r ≤ r₂ := hr.trans ((min_le_left _ _).trans (min_le_right _ _))
   have a3 : r ≤ r₃ := hr.trans (min_le_right _ _)
-  have cj : ∀ τ : ℂ, τ ≠ 0 → τ.re ≤ 0 → ‖τ‖ < 1 → lf G 0 ((starRingEnd ℂ) (expo z)) τ =
-      (starRingEnd ℂ) (lf G' 0 (expo z) ((starRingEnd ℂ) τ)) := fun τ h0 hr hn => by
-    have := (lf_conj (by norm_num) one_ne_zero two_ne_zero hG' hG 0 (expo z) h0 hr hn).2
-    rw [this, conj_conj, neg_zero]
-  have S₀ := Complex.CauchyHeine.sectors_conj (hS r r0 a1) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-  have S' : Complex.CauchyHeine.Sectors r δ δ (lf G 0 ((starRingEnd ℂ) (expo z)))
-      (fun τ => (starRingEnd ℂ) (secD G (expo z) ((starRingEnd ℂ) τ)))
-      (fun τ => (starRingEnd ℂ) (secU G (expo z) ((starRingEnd ℂ) τ))) := by
-    obtain ⟨K, C, T⟩ := S₀.tempered
-    obtain ⟨C₁, b⟩ := S₀.bounded
-    obtain ⟨C₂, j1⟩ := S₀.jumpI
-    obtain ⟨C₃, j2⟩ := S₀.jumpNegI
-    have nI : ∀ t ∈ Ioc 0 r, (t * I : ℂ) ≠ 0 ∧ ‖(t * I : ℂ)‖ < 1 := fun t ht => by
-      rw [norm_mul, norm_I, mul_one, norm_real, Real.norm_of_nonneg ht.1.le]
-      exact ⟨mul_ne_zero (by exact_mod_cast ht.1.ne') I_ne_zero, by linarith [ht.2]⟩
-    exact { S₀ with
-      diffL := fun τ h0 hn hr =>
-        (lf_conj (by norm_num) two_ne_zero one_ne_zero hG hG' 0 ((starRingEnd ℂ) (expo z)) h0 hr (by linarith)).1
-      tempered := ⟨K, C, fun τ h0 hn => ⟨fun hr => by rw [cj τ h0 hr (by linarith)]; exact (T τ h0 hn).1 hr, (T τ h0 hn).2⟩⟩
-      bounded := ⟨C₁, fun t ht => by
-        rw [cj _ (neg_ne_zero.2 (by exact_mod_cast ht.1.ne')) (by simpa using ht.1.le)
-          (by rw [norm_neg, norm_real, Real.norm_of_nonneg ht.1.le]; linarith [ht.2])]
-        exact b t ht⟩
-      jumpI := ⟨C₂, fun t ht => by
-        rw [cj _ (nI t ht).1 (by simp) (nI t ht).2]; exact j1 t ht⟩
-      jumpNegI := ⟨C₃, fun t ht => by
-        rw [cj _ (neg_ne_zero.2 (nI t ht).1) (by simp) (by rw [norm_neg]; exact (nI t ht).2)]; exact j2 t ht⟩ }
+  have H := lf_sectors (by norm_num) two_ne_zero one_ne_zero hG hG' 0 (expo z) (by linarith : r < 1)
+    (by rw [neg_zero]; exact hS r r0 a1)
+  rw [neg_zero] at H
+  obtain ⟨S', cj⟩ := H
   refine Complex.CauchyHeine.borel_eq_sum_series S' le_rfl h3 (fun t ht => ?_) (hΦ 2) hΦ
     (fun j τ h0 hn hr => (hC j τ h0 (by linarith) hr).2.1) (fun j => ⟨10, C, fun τ h0 hn hr => (hC j τ h0 (by linarith) hr).2.2⟩)
     (by positivity) (fun j => (hs j).2) (fun t ht => hr₃ t ht.1 (by linarith [ht.2])) (fun j => (center_im h h1 h2 j).2) (fun t ht => ?_)
