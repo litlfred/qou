@@ -106,7 +106,7 @@ lemma phi_apex (k : Bool → ℝ) (i : Bool × Bool × Bool) : C.phi N k i (c - 
   ring
 
 /-- Outside of `Inside N` the push does not move the points. -/
-lemma push_outside {k : Bool → ℝ} (hk : ∀ s, 0 < k s) {e x : Fin 3 → ℝ} (h : ¬C.Inside N x) : push (C.phi N k) (C.con N k) e x = x := by
+lemma push_outside {k : Bool → ℝ} (hk : ∀ s, 0 < k s) {e x : Fin 3 → ℝ} (h : ¬C.Inside N x) : tentPush (C.phi N k) (C.con N k) e x = x := by
   unfold Inside at h
   push_neg at h
   obtain ⟨σ, hσ, τ, hτ, h⟩ := h
@@ -134,13 +134,13 @@ lemma tent_plane {k : Bool → ℝ} {x : Fin 3 → ℝ} (hW : C.W (x - a) = 0) (
   rw [tent_eq (i := (s, true, r)) (fun j => by rw [e, e]; exact h _ _) (by rw [e]; exact h0), e]
 
 /-- The push along `c - m`. -/
-noncomputable def up (C : Coords a b c) (N : ℝ) : (Fin 3 → ℝ) → Fin 3 → ℝ := push (C.phi N fun _ => 1) (C.con N fun _ => 1) (c - pt a b (1 / 2))
+noncomputable def up (C : Coords a b c) (N : ℝ) : (Fin 3 → ℝ) → Fin 3 → ℝ := tentPush (C.phi N fun _ => 1) (C.con N fun _ => 1) (c - pt a b (1 / 2))
 
 /-- The factors for the inverse. -/
 noncomputable def kInv (N : ℝ) (s : Bool) : ℝ := if s then 1 / (N + 1) else N + 1
 
 /-- The push along `m - c`. -/
-noncomputable def down (C : Coords a b c) (N : ℝ) : (Fin 3 → ℝ) → Fin 3 → ℝ := push (C.phi N (kInv N)) (C.con N (kInv N)) (pt a b (1 / 2) - c)
+noncomputable def down (C : Coords a b c) (N : ℝ) : (Fin 3 → ℝ) → Fin 3 → ℝ := tentPush (C.phi N (kInv N)) (C.con N (kInv N)) (pt a b (1 / 2) - c)
 
 lemma kInv_pos (hN : 1 ≤ N) (s : Bool) : 0 < kInv N s := by
   cases s
@@ -177,13 +177,13 @@ lemma up_pt {κ : ℝ} (h0 : 0 ≤ κ) (h1 : κ ≤ 1) : (κ ≤ 1 / 2 → C.up 
   have eA : ∀ s, C.A (sg s) (pt a b κ) = 1 + sg s * (2 * κ - 1) := fun s => by unfold A; rw [eU, eV, add_zero]
   constructor
   · intro h
-    rw [up, push, tent_plane eW true true (fun s' r' => by
+    rw [up, tentPush, tent_plane eW true true (fun s' r' => by
       rw [eA, eA, eV]; cases s' <;> simp only [sg, if_true, Bool.false_eq_true, if_false] <;> linarith) (by rw [eA, eV]; simp only [sg, if_true]; linarith),
       eA, eV]
     simp only [sg, if_true]
     unfold pt; module
   · intro h
-    rw [up, push, tent_plane eW false true (fun s' r' => by
+    rw [up, tentPush, tent_plane eW false true (fun s' r' => by
       rw [eA, eA, eV]; cases s' <;> simp only [sg, if_true, Bool.false_eq_true, if_false] <;> linarith)
       (by rw [eA, eV]; simp only [sg, Bool.false_eq_true, if_false]; linarith), eA, eV]
     simp only [sg, Bool.false_eq_true, if_false]
@@ -216,7 +216,7 @@ lemma down_pt_left (hN : 1 ≤ N) {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) : C.do
   have eV : C.V (pt a c t - a) = t := by rw [e, map_smul, C.Vc, smul_eq_mul, mul_one]
   have eW : C.W (pt a c t - a) = 0 := by rw [e, map_smul, C.Wc, smul_zero]
   have eA : ∀ s, C.A (sg s) (pt a c t) = 1 + sg s * (t - 1) := fun s => by unfold A; rw [eU, eV]; ring
-  rw [down, push, down_tent hN eW (by rw [eV]; exact h0) true (by rw [eA, eV]; simp only [sg, if_true]; ring)
+  rw [down, tentPush, down_tent hN eW (by rw [eV]; exact h0) true (by rw [eA, eV]; simp only [sg, if_true]; ring)
     (fun s' => by rw [eA, eV]; cases s' <;> simp only [sg, if_true, Bool.false_eq_true, if_false] <;> linarith), eV]
   unfold pt; module
 
@@ -226,7 +226,7 @@ lemma down_pt_right (hN : 1 ≤ N) {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) : C.d
   have eV : C.V (pt c b t - a) = 1 - t := by rw [e, map_add, map_smul, map_smul, C.Vc, C.Vb]; simp
   have eW : C.W (pt c b t - a) = 0 := by rw [e, map_add, map_smul, map_smul, C.Wc, C.Wb]; simp
   have eA : ∀ s, C.A (sg s) (pt c b t) = 1 + sg s * t := fun s => by unfold A; rw [eU, eV]; ring
-  rw [down, push, down_tent hN eW (by rw [eV]; linarith) false (by rw [eA, eV]; simp only [sg, Bool.false_eq_true, if_false]; ring)
+  rw [down, tentPush, down_tent hN eW (by rw [eV]; linarith) false (by rw [eA, eV]; simp only [sg, Bool.false_eq_true, if_false]; ring)
     (fun s' => by rw [eA, eV]; cases s' <;> simp only [sg, if_true, Bool.false_eq_true, if_false] <;> linarith), eV]
   unfold pt; module
 

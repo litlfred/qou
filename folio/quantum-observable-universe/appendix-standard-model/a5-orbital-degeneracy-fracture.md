@@ -9,9 +9,9 @@ If the archimedean truncation of [the truncation conjecture](#conj:sm-gauge-trun
 | $g$ | $9$ | $\mathbf{4} \oplus \mathbf{5}$ |
 | $h$ | $11$ | $\mathbf{3} \oplus \mathbf{3}' \oplus \mathbf{5}$ |
 
-The $s$, $p$, $d$ degeneracies are *native* — they are exactly the dimensions $1, 3, 5$ of $A_5$ irreducibles and restrict irreducibly. Every degeneracy above five fractures: the group has no irreducible of dimension greater than $5$, so the $f$ orbital's seven states are, under the truncated symmetry, a composite of a $\mathbf{3}'$ and a $\mathbf{4}$ that a continuous rotation group would hold together. The branching arithmetic is standard finite-group representation theory, computed exactly.
+The $s$, $p$, $d$ degeneracies are *native*: they are exactly the dimensions $1, 3, 5$ of $A_5$ irreducibles and restrict irreducibly. Every degeneracy above five fractures: the group has no irreducible of dimension greater than $5$, so the $f$ orbital's seven states are, under the truncated symmetry, a composite of a $\mathbf{3}'$ and a $\mathbf{4}$ that a continuous rotation group would hold together. The branching arithmetic is standard finite-group representation theory, computed exactly.
 
-The physical reading — that $f$-shell degeneracy is only approximate, with a fine-structure split along the $\mathbf{3}' \oplus \mathbf{4}$ seam — is conditional on the truncation conjecture and is recorded here as an interpretive consequence, not a prediction wired to any computation.
+The physical reading, that $f$-shell degeneracy is only approximate with a fine-structure split along the $\mathbf{3}' \oplus \mathbf{4}$ seam, is conditional on the truncation conjecture and is recorded here as an interpretive consequence, not a prediction wired to any computation.
 
 **No falsifiability claim is made.** One might argue that a truncated discrete symmetry *cannot* hold seven states exactly degenerate, while exact $\mathrm{SO}(3)$ can, so the two pictures differ "at some resolution" on lanthanide-scale spectroscopy. Two objections. First, free-atom $f$-shell structure is already described to spectroscopic precision by rotationally invariant theory: states are labelled by $J$ with $(2J+1)$ degeneracy exact by isotropy, and the observed lifting is spin--orbit, in a $J$ pattern rather than along a $\mathbf{3}' \oplus \mathbf{4}$ seam. Second, and more fundamental, "at some resolution" names no resolution. The statement is compatible with every null result, which makes it untestable rather than falsifiable.
 
@@ -22,4 +22,4 @@ The physical reading — that $f$-shell degeneracy is only approximate, with a f
 
 Until that is specified one cannot choose the experiment, let alone compute a bound. Supplying it is the open item here, ahead of any spectroscopic campaign.
 
-This objection bears only on the falsifiability reading, not on the branching arithmetic: the six rows above were re-derived independently by $\mathrm{SO}(3) \downarrow A_5$ character arithmetic and reproduce exactly. Nothing here excludes the truncation picture. What is withdrawn is the claim that this block's value lies in falsifiability.
+This objection bears only on the falsifiability reading, not on the branching arithmetic, which is exact $\mathrm{SO}(3) \downarrow A_5$ character arithmetic. Nothing here excludes the truncation picture.

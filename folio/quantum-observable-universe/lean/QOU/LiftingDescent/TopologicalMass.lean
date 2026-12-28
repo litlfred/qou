@@ -227,7 +227,7 @@ theorem categorical_mass_pos_of_transient (cmd : CategoricalMassDecomposition)
 structure DimensionOneReduction (M : Type*) where
   dim : ℕ := 1
   holonomyAngle : M → ℝ
-  no_bosonic_modes : ∀ (b : Boson M), ¬ b.toQHarmonicForm.toReebDecomposition.isPurelyHorizontal → False
+  no_bosonic_modes : ∀ (b : Boson M), ¬ b.toReebDecomposition.isPurelyHorizontal → False
 
 /-- **Remark (Reduction at dimension 0).**
     LaTeX: `\label{rem:descent-reduction-zero}` -/

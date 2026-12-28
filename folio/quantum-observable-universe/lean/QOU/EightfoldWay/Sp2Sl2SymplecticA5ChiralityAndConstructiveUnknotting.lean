@@ -712,6 +712,54 @@ theorem torusLinkBraid_exact_minimum_steps :
   rw [hg, h0] at hb
   omega
 
+/-- The distance between two words with the same tail: `σ₀^{m+2k} v` is joined to `σ₀^m v` by a
+chain of `k` crossing changes, and every chain between them, in either direction, has at least `k`
+steps. -/
+theorem repeatS0_append_distance (v : List BraidLetter3) (m k : Nat) :
+    BraidReachableIn BraidCrossingChangeModFree k (repeatS0 (m + 2 * k) ++ v) (repeatS0 m ++ v) ∧
+      ∀ n : Nat,
+        (BraidReachableIn BraidCrossingChangeModFree n (repeatS0 (m + 2 * k) ++ v)
+            (repeatS0 m ++ v) → k ≤ n) ∧
+          (BraidReachableIn BraidCrossingChangeModFree n (repeatS0 m ++ v)
+            (repeatS0 (m + 2 * k) ++ v) → k ≤ n) := by
+  have hbound : ∀ {n : Nat} {x y : List BraidLetter3},
+      BraidReachableIn BraidCrossingChangeModFree n x y →
+        twiceS0Linking x - twiceS0Linking y ≤ 2 * (n : Int) := by
+    intro _ _ _ hr
+    induction hr with
+    | refl _ => omega
+    | step _ hbc ih =>
+        have hs := (torusLinkBraid_exact_minimum_steps.2.1 hbc).1
+        omega
+  have hdown : ∀ n : Nat, BraidReachableIn BraidCrossingChangeModFree n
+      (repeatS0 (m + 2 * k) ++ v) (repeatS0 m ++ v) → k ≤ n := by
+    intro n hr
+    have h := hbound hr
+    rw [twiceS0Linking_append, twiceS0Linking_append, twiceS0Linking_repeatS0,
+      twiceS0Linking_repeatS0] at h
+    omega
+  refine ⟨?_, fun n => ⟨hdown n, fun h =>
+    hdown n (BraidReachableIn.symm (fun _ _ h => braidCrossingChangeModFree_symm h) h)⟩⟩
+  clear hdown hbound
+  induction k with
+  | zero => exact BraidReachableIn.refl _
+  | succ k ih => exact BraidReachableIn.head (s0_pair_prefix_one_step_descent _) ih
+
+/-- **The two-strand ladder.** For `β_g = σ₀^{2g} σ₁⁻¹` and `κ_g = σ₀^{2g+1} σ₁⁻¹` and `h ≤ g`, a
+chain of `g - h` crossing changes joins `β_g` to `β_h`, and `κ_g` to `κ_h`, and every such chain,
+in either direction, has at least `g - h` steps. -/
+theorem two_strand_ladder_distance {g h : Nat} (hgh : h ≤ g) :
+    ∀ w ∈ [torusLinkBraid, torusKnotBraid],
+      BraidReachableIn BraidCrossingChangeModFree (g - h) (w g) (w h) ∧
+        ∀ n : Nat, (BraidReachableIn BraidCrossingChangeModFree n (w g) (w h) → g - h ≤ n) ∧
+          (BraidReachableIn BraidCrossingChangeModFree n (w h) (w g) → g - h ≤ n) := by
+  have h1 : 2 * g = 2 * h + 2 * (g - h) := by omega
+  have h2 : 2 * g + 1 = 2 * h + 1 + 2 * (g - h) := by omega
+  intro w hw
+  rcases List.mem_pair.1 hw with rfl | rfl
+  · unfold torusLinkBraid; rw [h1]; exact repeatS0_append_distance _ _ _
+  · unfold torusKnotBraid; rw [h2]; exact repeatS0_append_distance _ _ _
+
 /-- 6-basis normal-form `H₃(R, q)` evaluation for Section 3 Conway–Hecke skein invariance (`qou-fk8s`). -/
 @[ext]
 structure H3SkeinElem (R : Type*) where

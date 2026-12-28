@@ -20,7 +20,7 @@ namespace QOU.ConjectureAudit.ChunkS
 open QOU.AppendixSurreals
 open QOU.AppendixSurreals.SurrealField
 
-/-! ## `conj:infinitesimal-observability` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 2 -/
 
 /-- **In words.** In an ordered field, if a natural number `n` satisfies
 `n ≤ ε` for some `ε < 1`, then `n = 0`.
@@ -37,7 +37,7 @@ theorem natCast_le_infinitesimal_eq_zero {K : Type*} [CommRing K] [LinearOrder K
     have h1 : (1 : K) ≤ (n : K) := by exact_mod_cast hpos
     linarith
 
-/-! ## `conj:local-infinitesimal-field` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 3 -/
 
 universe u
 
@@ -78,7 +78,7 @@ theorem orthogonal_projection_systems_degenerate {R : Type*} [Ring R]
         rw [Finset.sum_eq_zero (fun i hi => Finset.sum_eq_zero
           (fun j hj => horth i hi j hj)), zero_mul]
 
-/-! ## `conj:on-p-modular-hecke` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 4 -/
 
 /-- **In words.** Let `p ≥ 2`. For any finite type `Cells` that is the image of
 the symmetric group `S₁` (one element) under some surjection, there is no

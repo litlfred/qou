@@ -177,7 +177,6 @@ export default chapter({
         "alpha-em-shift-multiplicative-chain-proof",
         "alpha-em-shift-multiplicative-chain-comparison",
         "alpha-em-shift-multiplicative-chain-significance",
-        "schwinger-measure-computational-time",
         "schrodinger-color-falsifiability",
         "schrodinger-color-falsifiability-table4-data",
         "schrodinger-color-falsifiability-table3-data",
@@ -259,7 +258,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume",
+      title: "Atomic shell eigenvalues, Rydberg scaling, and three volumes of a knot",
       label: "sec:atomic-shells-foundations",
       blocks: [
         "atomic-shells-intro",
@@ -268,8 +267,6 @@ export default chapter({
         "shell-structure-eigenvalues-comparison",
         "shell-eigenvalue-properties",
         "p-shell-term-ratio-comparison",
-        "quantum-dilogarithm-binding-energy",
-        "quantum-dilogarithm-volume-consequences",
         "quantum-dilogarithm-volume-motivation",
       ],
       subsections: [
@@ -416,7 +413,8 @@ export default chapter({
         "knot-formula-table-table5-data",
         "single-volume-irrationality",
         "borel-zagier-qou-volumes",
-        "three-knot-jet-order-independence",
+        "truncated-invariants-not-independent",
+        "truncated-invariants-not-independent-proof",
       ],
     }),
     section({
@@ -458,6 +456,7 @@ export default chapter({
         "gauge-conformal-invariance-interpretation",
         "three-phase-balmer-cutoff",
         "gabriels-horn-differential-redshift-comparison",
+        "lrd-throat-sim",
         "outro-predicted-spectra",
       ],
     }),

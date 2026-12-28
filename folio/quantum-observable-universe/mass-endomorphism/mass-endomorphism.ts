@@ -3,9 +3,9 @@ import { chapter, section } from "../../schema/builders";
 /**
  * The Mass Endomorphism.
  *
- * States the mass endomorphism conjecture and develops its algebraic
- * core: the categorical mass identity (existence + uniqueness), the
- * topological decomposition theorem (eigenspace, holonomy, transient,
+ * Develops the algebraic core of the mass endomorphism: the
+ * categorical mass identity (existence + uniqueness), the topological
+ * decomposition theorem (eigenspace, holonomy, transient,
  * dilogarithm), the Markov-trace endomorphism, and the Hecke
  * character closed-forms. Three-calibration discipline is a
  * categorical constraint stated here.
@@ -31,13 +31,20 @@ export default chapter({
       blocks: [
         "mass-endomorphism-opener-intro",
         "mass-endomorphism-chapter-thread",
-        "mass-endomorphism-conjecture",
         "pairing-gauge-fluctuation-massless",
         "pairing-gauge-fluctuation-massless-proof",
         "mass-identity",
         "mass-identity-unique",
         "mass-identity-unique-proof",
         "mass-identity-C",
+        "braid-trace-never-zero",
+        "braid-trace-never-zero-proof",
+        "log-mass-slope-not-volume",
+        "log-mass-slope-not-volume-proof",
+        "mass-not-multiple-of-q-minus-one",
+        "mass-not-multiple-of-q-minus-one-proof",
+        "trace-energy-rule",
+        "trace-energy-rule-proof",
       ],
     }),
     section({
@@ -46,14 +53,16 @@ export default chapter({
       blocks: [
         "topological-mass-decomposition-intro",
         "topological-mass-upper-bound",
-        "quantum-dilogarithm",
+        "quantum-dilogarithm-disambiguation",
         "topological-mass",
         "topological-mass-proportional",
         "topological-mass-proportional-proof",
         "topological-mass-jet-level",
         "topological-mass-jet-level-proof",
-        "topological-mass-conjecture",
-        "topological-mass-conjecture-proof",
+        "transient-trace-not-dilogarithm",
+        "transient-trace-not-dilogarithm-proof",
+        "mass-not-holonomy-plus-dilogarithm",
+        "mass-not-holonomy-plus-dilogarithm-proof",
         "topological-mass-eigenspace-decomp",
         "topological-mass-eigenspace-decomp-proof",
         "topological-mass-cat-eigenspace",
@@ -68,7 +77,6 @@ export default chapter({
         "topological-mass-proof",
         "algebraic-quantum-volume",
         "habiro-ring",
-        "quantum-dilogarithm-disambiguation",
         "quantum-bloch-group",
         "quantum-bloch-group-literature",
         "quantum-bloch-group-framework-connection",
@@ -106,6 +114,8 @@ export default chapter({
         "categorical-mass-foundations-intro",
         "topological-mass-cat-descended",
         "topological-mass-cat-descended-proof",
+        "descended-integrand-density",
+        "descended-integrand-density-proof",
         "topological-mass-cat-descended-mass-reading",
         "topological-mass-categorical-proof",
         "drinfeld-kohno-theorem",
@@ -202,7 +212,8 @@ export default chapter({
         "t-beta-markov-frobenius-collapse-general-proof",
         "explicit-alpha-k-h4",
         "explicit-alpha-k-h4-full-proof",
-        "quantum-dilogarithm-stratified",
+        "dilogarithm-truncation-fails",
+        "dilogarithm-truncation-fails-proof",
         "finite-q-product-shift-and-weyl-square",
         "finite-q-product-shift-and-weyl-square-proof",
         "light-nuclei-a2-bond-tail",
@@ -234,9 +245,9 @@ export default chapter({
         "whipple-rotation-intertwining",
         "color-spacetime-s5-factorization",
         "color-spacetime-s5-factorization-proof",
-        "volume-tower-decomposition",
-        "cs-evaluation-faithfulness",
-        "cs-evaluation-faithfulness-corollaries",
+        "tangent-tower-evaluation",
+        "tangent-tower-evaluation-proof",
+        "tangent-tower-evaluation-remark",
       ],
     }),
     section({

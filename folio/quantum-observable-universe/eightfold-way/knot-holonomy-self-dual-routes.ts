@@ -2,13 +2,14 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:knot-holonomy-self-dual-routes",
-  title: "The symmetric square of a knot holonomy cannot supply a complex three-dimensional object",
+  title: "The symmetric square of a knot holonomy fails the symmetric-square gate",
   lean: {
-    ref: "qou:QOU.Eightfold.KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes",
+    ref: "qou:MathlibExt.SymSq.exists_symm_invariant_form_of_rank_two",
   },
   uses: ["prop:color-su3-from-g2"],
   tags: ["eightfold-way", "holonomy", "frobenius-schur", "higher-teichmuller"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Proved without hypotheses (bean qou-khsd). The inputs (a)--(d) of the previous version (self-duality, Sym^2 and duals, Frobenius--Schur types, even dimension of quaternionic simples) are gone, and the conclusion is stronger: the symmetric square never passes the gate. Lean in MathlibExt/SymSquareInvariantForm.lean: item 1 is SymSq.exists_symm_invariant_form, item 2 SymSq.exists_symm_invariant_form_of_rank_two, item 3 traceForm_symm_invariant_ne_zero, item 4 SymSq.no_invariant_form_twist (any rank) and SymSq.twist_rank_two (rank two, with the determinant; SymSq.det_map); the form is SymSq.form, the rank of the symmetric square SymSq.finrank_eq. The composed theorem KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes stays in place and is no longer cited by this block. Item 4 also corrects the closing sentence of the previous version, which said that a surviving representation must lie in the PGL(3,C) character variety away from the image of PGL(2,C): twisting by a character does not change the class in PGL(3,C) but can change the answer of the gate." },
     { kind: "status", date: "2026-12-25", body: "KG backfill (bean qou-8imb). Covers SymSquareHolonomyIsRealType (statement), AmphichiralHolonomyIsSelfDual (proof), AmbientInvolutionDoesNotDecideType (scope remark). Sorry-free; axioms propext, Classical.choice, Quot.sound." },
     { kind: "note", date: "2026-12-26", body: "Restated under standing rule 2026-12-11 case 2 after the 2026-12-26 agreement fail: SelfDualSource, SymSquareDualCompatible, the Frobenius--Schur reading, QuaternionicEvenDim and MirrorConjugate are named inputs (a)-(e) in the statement; lean.ref is the new composed theorem KnotHolonomySelfDualRoutes.knot_holonomy_self_dual_routes; proof rewritten as an explanation." },
     { kind: "note", date: "2026-12-26", body: "Standing rule 2026-12-11 case 4 after the 2026-12-26 round-2 review (v-reviewers): the amphichiral route was wrong (mirroring gives conj(rho_K) ~ rho_K o h_*, not rho_K; 4_1 is a counterexample, trace field Q(sqrt-3)), so it is dropped from the statement, proof and Lean, and the counterexample is rem:knot-holonomy-amphichiral-route-fails. The proved symmetric-square route is kept. Lean: SelfDualSource replaced by a source predicate src with hsrc : forall V, src V -> self-dual; hread is now a hypothesis on the candidate Sym^2 V for src V only; (c) is no longer called a standard fact. The module AmphichiralHolonomyIsSelfDual.lean is no longer cited by this block and is left in place (nothing retired). Old statement and amphichiral proof paragraph follow in the next two notes." },

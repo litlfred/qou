@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-habiro-plancherel/garsia-procesi-springer-proof",
+    "path": "folio/quantum-observable-universe/mass-habiro-plancherel/garsia-procesi-springer-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a01c0fc06d10",
+          "ts": "c48c065ec40f",
+          "lean": "91f782584d6e",
+          "lean_statement": "75e9bd3d8bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44b6790b31b8520e79349527468c882c3b4e1f0c",
+        "evidence": "Step by step: mons, step, pow_mem_J, le_span_mons (spanning); card_words, exists_lower, ev_independent, descent to Z (independence); hilb_cons and card_hypAt_eq (flags); finrank_top_deg; sum_bump_eq_zero in its two cases, toDualPoly_surjective, topEquiv; dual_specht by the recognition theorem; repEquivalent_iff_conj, exists_unipotent."
+      },
+      {
+        "field_hash": {
+          "md": "130ac1953c38",
+          "ts": "c48c065ec40f",
+          "lean": "91f782584d6e",
+          "lean_statement": "75e9bd3d8bcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1bdc6b5b944469771bdb0730f211d73f3c383c4",
+        "evidence": "Only the target of one link changed, to the proof that counts the hyperplanes; text and Lean as reviewed."
+      }
+    ]
+  }
+}

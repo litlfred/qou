@@ -136,14 +136,14 @@ noncomputable def SurrealEpsilonQOU.standardPartTuple {K : Type u} [SurrealField
 
 /-! ## §2 — Open Opaque-Functional Classes -/
 
-/-- **Conjecture: Infinitesimal Frobenius deviation (`conj:infinitesimal-frobenius`).** -/
+/-- **Infinitesimal Frobenius deviation.** Such a pairing is perfect in the strict sense (`prop:infinitesimal-relaxations-collapse`, part 1). -/
 class InfinitesimalFrobenius where
   exists_nontrivial_deviation :
     ∃ (SQ : QOU_Surreal K),
       QOU_FrobeniusPairing SQ ≠ 1
       ∧ SurrealField.IsInfinitesimal (QOU_FrobeniusPairing SQ - 1)
 
-/-- **Conjecture: Infinitesimal observability (`conj:infinitesimal-observability`).** -/
+/-- **Infinitesimal observability norm.** For a dimension the relaxed bound forces zero (`prop:infinitesimal-relaxations-collapse`, part 2). -/
 class InfinitesimalObservability where
   exists_nontrivial_observability :
     ∃ (SQ : QOU_Surreal K),
@@ -604,7 +604,7 @@ theorem JonesBirthday.coincident_pair_requires_two_birthdays
     have hn2 : α ∉ h.supp k₂ := fun hm => hα (Finset.mem_singleton.mp (hsub (Finset.mem_union_right _ hm)))
     rw [h.zero_outside_supp k₁ α hn1, h.zero_outside_supp k₂ α hn2]
 
-/-! ## §7 — Upgraded Kernel 5: `OnPModularHecke` (`conj:on-p-modular-hecke`, `qou-g4x1` §D) -/
+/-! ## §7 — Upgraded Kernel 5: `OnPModularHecke` (ruled out by `prop:infinitesimal-relaxations-collapse`, part 4; `qou-g4x1` §D) -/
 
 /-- Characteristic-`p` depth-`≤ n` nimber carrier `(Fin n → ZMod p)`, equipped with genuine
 digit-wise mod-`p` nim-addition (`AddCommGroup`, `p • x = 0`), replacing `abbrev Fin (p^n)`. -/
@@ -622,7 +622,7 @@ theorem nimberDepthVector_char_p_and_card (p n : ℕ) [NeZero p] :
   ext i
   simp [Pi.smul_apply, nsmul_eq_mul]
 
-/-- **Upgraded `OnPModularHecke` (`appendix-surreals/on-p-modular-hecke.md`, `0` self-`id` vacuity):**
+/-- **Upgraded `OnPModularHecke` (`0` self-`id` vacuity; ruled out for `n = 1` by `prop:infinitesimal-relaxations-collapse`):**
 Given a family of modular Kazhdan–Lusztig cell carriers `Cell : ℕ → Type` equipped with a
 `(ZMod p)ˣ`-action `frobCell` and cell complexity depth `cellDepth`, asserts at every strand rank `n`
 a bijection `φ : Cell n ≃ NimberDepthVector p n` intertwining `frobCell` with coordinatewise `(ZMod p)ˣ`

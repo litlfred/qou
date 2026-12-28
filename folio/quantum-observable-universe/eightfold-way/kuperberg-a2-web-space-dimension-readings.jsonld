@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Classical dimension readings of the $A_2$ coend slices and the $n = 3, 4$ web endomorphism spaces",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality",
     "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",

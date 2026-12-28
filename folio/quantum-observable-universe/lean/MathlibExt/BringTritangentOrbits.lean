@@ -28,7 +28,7 @@ private theorem perm_apply_inv_self' {α : Type*} (σ : Equiv.Perm α) (x : α) 
 variable {K : Type*} [Field K]
 
 /-- The plane `Σ lₖ xₖ = 0` in `{Σ xₖ = 0}`, as a set of vectors. -/
-def plane (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
+def plane {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Fin 5 → K) := {x | ∑ k, x k = 0 ∧ ∑ k, l k * x k = 0}
 
 /-- Two forms that give the same plane differ by a scalar and a multiple of `Σ xₖ`. -/
 theorem exists_of_plane_eq {l l' : Fin 5 → K} (hl : ¬ ∃ m, ∀ k, l k = m)
@@ -303,7 +303,7 @@ theorem planeOne_ne_planeTwo (τ τ' : Perm (Fin 5)) :
 
 omit h30 h in
 /-- The planes that `S₅` obtains from the plane of `l`. -/
-def orbit (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
+def orbit {K : Type*} [CommRing K] (l : Fin 5 → K) : Set (Set (Fin 5 → K)) :=
   Set.range fun τ : Perm (Fin 5) => plane fun k => l (τ k)
 
 omit h30 h in
@@ -415,11 +415,11 @@ their three points of contact are Weierstrass points; all planes
 their points of contact is a Weierstrass point. These are orbits of `S₅` with 20, 20, 20 and 60
 elements, which are disjoint, so there are 120 planes.
 
-Cited result: s40879-023-00706-0#proposition:5.6 (part; missing: that there are no other
-tritangent planes)
+Cited result: s40879-023-00706-0#proposition:5.6 (part; the rest, that there are no other
+tritangent planes, is `BringTritangentPlanes.tritangents_eq` in `QOU/MathlibExt/RiemannHurwitz/BringTritangentComplete.lean`)
 
-Cited result: s40879-023-00706-0#corollary:5.7 (part; missing: that the odd theta
-characteristics correspond to these planes) -/
+Cited result: s40879-023-00706-0#corollary:5.7 (part; the rest, that the odd theta
+characteristics correspond to these planes, is `RiemannRoch.IsBring.tritangent_theta` in the same file) -/
 theorem tritangent_planes {u v : K} (huv : u + v = 1) (huv' : u * v = 4) :
     (∀ l ∈ ({planeOne β γ, planeOne γ α, planeOne α β} : Set (Fin 5 → K)), ∀ τ : Perm (Fin 5),
       ∃ w, IsTritangent (fun k => l (τ k)) w ∧ ∀ i, IsHyperflex (w i)) ∧

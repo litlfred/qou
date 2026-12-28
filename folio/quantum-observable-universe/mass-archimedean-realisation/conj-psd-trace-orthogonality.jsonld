@@ -5,16 +5,20 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-psd-trace-orthogonality",
+  "@id": "papers/quantum-observable-universe/blocks/prop-psd-trace-orthogonality",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:psd-trace-orthogonality",
-  "kind": "conjecture",
-  "title": "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$",
+  "label": "prop:psd-trace-orthogonality",
+  "kind": "proposition",
+  "title": "No Wedderburn block of a nuclear braid is both trace-dominant and PSD-dominant",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-atom-braid-word-commutative"
+    "papers/quantum-observable-universe/blocks/def-dominant-blocks",
+    "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-psd-trace-orthogonality"
   ],
   "tags": [
     "tier:S",
@@ -22,13 +26,9 @@
     "wedderburn-decomposition",
     "markov-trace",
     "psd-cone",
-    "shape-class-orthogonality",
-    "hecke-algebra",
-    "open-conjecture",
-    "bar-involution"
+    "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.BraidKnot.PSDTraceOrthogonality.psd_trace_orthogonality_holds_for_all_atoms",
+  "leanRef": "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal",
   "text": "conj-psd-trace-orthogonality.md",
-  "leanSource": "conj-psd-trace-orthogonality.lean",
   "provenance": "authored"
 }

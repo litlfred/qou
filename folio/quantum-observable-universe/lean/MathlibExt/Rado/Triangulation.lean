@@ -3,26 +3,29 @@ import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Homeomorph.Defs
 
 /-!
-# `MathlibExt.Rado.Triangulation` — finite triangulations of a space
+# Radó's triangulation interface, mirrored into QOU, and the branch-vertex hypothesis
 
-Bean `qou-0nr6` (parent `qou-qhcr`), issue #16026: Radó's theorem in Lean.
+The structure `FiniteTriangulation`, `edges`, `eulerChar`, `vertexPt` and `HasVertices` below
+are copied word for word from `tools/lean-rado/Rado/Triangulation.lean`, the standalone Radó
+package. That package proves (sorry-free) that every compact connected Riemann surface has a
+`FiniteTriangulation` (`MathlibExt.Rado.nonempty_finiteTriangulation`), but it is built on
+Lean v4.32.2 and QOU is on v4.24.0, so QOU cannot import it yet (owner card 2026-12-27:
+build the Riemann–Hurwitz bridge in QOU, conditional on Radó). At the toolchain bump this file
+is retired to fsh-guts and the import of `Rado.Triangulation` takes its place.
 
-A **finite 2-dimensional triangulation** of a topological space `X` is a finite set `V` of
-vertices, a finite family of triangles (three-element subsets of `V`), and a homeomorphism
-from the geometric realization to `X`. The realization is the union, inside the vector space
-`V → ℝ`, of the convex hulls of the coordinate vectors `e_v` of each triangle's vertices. Edges
-are not stored: they are the two-element subsets of the triangles.
-
-The **Euler characteristic** `eulerChar T = #V − #E + #F` is attached to the triangulation, not
-to `X`. Its independence of the triangulation is not proved here; the Riemann–Hurwitz work is
-stated relative to a triangulation and does not need it.
-
-This file is the shared interface between the Radó proof and the Riemann–Hurwitz work
-(`MathlibExt/RiemannHurwitzCount.lean` and its bridge), agreed 2026-12-19.
+The one statement QOU does not yet have is carried by the class `BranchTriangulable X`: for
+every finite set `B` of points of `X` there is a finite triangulation with `B` among its
+vertices. It is a real proposition (false for any space that is not a compact surface), and
+it is the Radó theorem together with stellar subdivision at the points of `B`. The standalone
+package proves exactly this field, for every compact connected Riemann surface, as
+`MathlibExt.Rado.exists_finiteTriangulation_hasVertices` (qou PR #20552, standard axioms only);
+the instance waits only for the QOU toolchain bump to v4.32. No instance is given here.
 
 No axiom, no `sorry`.
--/
 
+-- Ref: [leitner2026] beans qou-0nr6, qou-gu23 (T. Radó, Acta Sci. Math. Szeged 2 (1925)
+-- 101–121, is not yet in the bibliography)
+-/
 namespace MathlibExt.Rado
 
 open Set
@@ -86,5 +89,11 @@ theorem edge_card (e) (he : e ∈ T.edges) : e.card = 2 := by
   exact (Finset.mem_powersetCard.1 he).2
 
 end FiniteTriangulation
+
+/-- **Radó with prescribed vertices.** Every finite set of points of `X` lies among the
+vertices of some finite triangulation of `X`. For a compact connected Riemann surface this is
+Radó's theorem followed by subdivision at the given points. -/
+class BranchTriangulable (X : Type*) [TopologicalSpace X] : Prop where
+  exists_hasVertices : ∀ B : Set X, B.Finite → ∃ T : FiniteTriangulation X, T.HasVertices B
 
 end MathlibExt.Rado

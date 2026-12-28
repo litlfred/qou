@@ -15,14 +15,14 @@ set_option backward.isDefEq.respectTransparency false
 /-!
 # Valuation-Ring Units, Constructive `ω⁻¹` Models & Falsification Non-Rigidity of `LocalInfinitesimalField`, `[CommRing R]` Formal Jets, and Universal Limit-Transfer Converse No-Go (`cj52`, `hypr`)
 
-This module advances both [`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md)
+This module advances both [`prop:infinitesimal-relaxations-collapse`](../../../appendix-surreals/infinitesimal-relaxations-collapse.md)
 (`cj52`) and the birthday-free / Conway-birthday algebraic layer of
 [`conj:surreal-limit-transfer`](../../../appendix-surreals/surreal-limit-transfer.md) (`hypr`)
 with `0 sorry`, `0` custom axioms, zero `[Field]` / `field_simp` binders, and zero
 `QOU/Transcendental/` or analytic imports, while strictly preserving `AGENTS.md` §3b-tax
 (`0` global instances on `LocalInfinitesimalField` or `SurrealLimitTransfer`):
 
-1. **§1 Valuation-Subring Units & Maximal Infinitesimal Ideal (`Steps 1–2` of `local-infinitesimal-field.md`):**
+1. **§1 Valuation-Subring Units & Maximal Infinitesimal Ideal (`Steps 1–2`):**
    - Proves over any `[SurrealBase K]` (`isFinite_inv_of_not_isInfinitesimal` and
      `finiteSubring_isUnit_iff_not_isInfinitesimal`) that $u \in \mathcal{O}_K = \mathrm{finiteSubring}(K)$
      is a unit in $\mathcal{O}_K$ **if and only if** $\neg\,\mathrm{IsInfinitesimal}(u)$
@@ -39,7 +39,7 @@ with `0 sorry`, `0` custom axioms, zero `[Field]` / `field_simp` binders, and ze
      global `instance`) for $\varepsilon_\delta(x) = (q_0 - 1)\omega^{-1} + \delta(x)\omega^{-2}$
      whenever $\delta : X \to \mathbb{R}$ is non-constant.
    - Proves **`falsification_infinite_family_without_rigidity`**: directly realizes the second half
-     of `local-infinitesimal-field.md`'s **Falsification path** ("infinitely many such sections
+     of the falsification path ("infinitely many such sections
      exist without rigidity"): over any `[SurrealBase K]` and `q₀ : ℝ`, there is an injective
      `ℕ`-indexed family of sections $\varepsilon_n : \mathrm{Bool} \to K$, all satisfying
      `LocalInfinitesimalField Bool K (ε_n) omegaInvLeadingCoeff q₀` with identical `st = 0` and
@@ -280,7 +280,7 @@ theorem localInfinitesimalField_omegaInv_model {X : Type v} (q₀ : ℝ) (δ : X
 def indexedFluctuation (n : ℕ) (b : Bool) : ℝ :=
   if b then (n : ℝ) else (n : ℝ) + 1
 
-/-- **Falsification-Path Non-Rigidity Theorem (`local-infinitesimal-field.md` Falsification Path):**
+/-- **Falsification-Path Non-Rigidity Theorem (`prop:infinitesimal-relaxations-collapse`, part 3):**
 Over **every** `[SurrealBase K]` and for every `q₀ : ℝ`, there exist infinitely many (`ℕ`-indexed,
 pairwise distinct) sections `ε_n : Bool → K` that **all** satisfy
 `LocalInfinitesimalField Bool K (ε_n) omegaInvLeadingCoeff q₀` — sharing `standardPart = 0` and

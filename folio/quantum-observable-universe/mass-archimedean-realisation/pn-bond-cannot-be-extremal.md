@@ -38,7 +38,7 @@ prediction:
 | $2n$ | $nn$ | $0.907262$ | $3.7978$ | unbound, no bound dineutron |
 
 Exactly one of the three binds, and it is $pn$. A constant that ranks binding
-strength must therefore put $pn$ at an **extreme** — and a convex combination
+strength must therefore put $pn$ at an **extreme**, and a convex combination
 is never an extreme. The deuteron is assigned the middle value, and is also
 overshot by $1.274\times$.
 
@@ -48,7 +48,7 @@ $q_0 = 1.10998$ — before the convexity even breaks.
 
 **The caveat, before the conclusion**
 
-This arc's $L$ carries no spin, and the real distinction *is* a spin one: the
+The bond constant $L$ carries no spin, and the real distinction *is* a spin one: the
 deuteron binds in the $^3S_1$ triplet channel, and every $^1S_0$ two-body
 system — $pp$, $pn$, $nn$ alike — is unbound. A spinless bond constant cannot
 be expected to separate bound from unbound, and no claim is made that it
@@ -59,12 +59,12 @@ and would survive into a spin-resolved theory that kept the same letter.
 
 **Not a contradiction with the $np$-pairing channel**
 
-The corpus's $np$ preference does not live in the bond constants. It lives in
+The model's $np$ preference does not live in the bond constants. It lives in
 the self-conjugate $(2,2) \vdash 4$ partition, as the categorical Wigner energy
 $\Delta_{(2,2)} = m_e [3]_q [2]_q^2 = 6.2894$ MeV of
 [$np$ pairing](#rem:wigner-np-pairing). That is a level-four object and there
 is no $(2,2)$ partition of $2$, so it supplies nothing at $A = 2$. The two
-statements are consistent — which is the difficulty, because it leaves the
+statements are consistent, which is the difficulty, because it leaves the
 two-body ordering with nothing to rescue it.
 
 The ordering result above constrains $L$, which is a free-energy difference;

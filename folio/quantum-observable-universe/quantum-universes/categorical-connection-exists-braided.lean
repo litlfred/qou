@@ -1,6 +1,7 @@
 import Mathlib.CategoryTheory.Monoidal.Bimod
 import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.CategoryTheory.Limits.Shapes.Kernels
+import MathlibExt.UnitScalars
 import QOU.Core.LeibnizConnectionCurvature
 import QOU.Core.AntipodeDetermined
 
@@ -39,6 +40,8 @@ when `C` is abelian): exactly one bimodule morphism carries `d` to `δ`, and it 
 `derivation_affine` is the affine statement of `prop:categorical-connection-unique` in the
 same generality: any two derivations `A ⟶ M` into a bimodule object differ by exactly one
 derivation.
+`connections_affine_space` is the whole of that proposition when `C` is braided: the derivations are
+a submodule over `End 𝟙`, and the connections a nonempty affine space over it.
 
 LaTeX: `\label{prop:categorical-connection-exists-braided}`
 
@@ -529,4 +532,49 @@ theorem derivation_affine (M : Bimod A A) (δ₁ δ₂ : A.X ⟶ M.X)
     sub_whiskerRight', Preadditive.sub_comp, h₁, h₂]
   abel
 
+omit [HasKernel μ[A.X]] in
+/-- **The space of categorical connections** (`prop:categorical-connection-unique`). Let `C` be
+braided and `R = End 𝟙`, acting on morphisms by `MathlibExt.UnitScalars.act`. For every
+bimodule object `M` the morphisms `A ⟶ M` that satisfy the Leibniz rule form an `R`-submodule `D`
+of the module of all morphisms. Any two of them differ by exactly one element of `D`, and adding an
+element of `D` to one of them gives another, so they are an affine space over `D`; it is not
+empty, since the zero morphism satisfies the rule. For `M = A ⊗ Ω` the rule is the braided
+Leibniz rule of categorical connections. -/
+theorem connections_affine_space [BraidedCategory C] :
+    (∀ M : Bimod A A,
+      letI := MathlibExt.UnitScalars.homModule A.X M.X
+      ∃ D : Submodule (End (𝟙_ C)) (A.X ⟶ M.X),
+        (∀ (r : End (𝟙_ C)) (f : A.X ⟶ M.X), r • f = MathlibExt.UnitScalars.act r A.X ≫ f) ∧
+        (∀ ω : A.X ⟶ M.X, ω ∈ D ↔ IsDerivation A M ω) ∧
+        (∀ δ₁ δ₂ : A.X ⟶ M.X, IsDerivation A M δ₁ → IsDerivation A M δ₂ →
+          ∃! ω : A.X ⟶ M.X, ω ∈ D ∧ δ₂ = δ₁ + ω) ∧
+        (∀ δ ω : A.X ⟶ M.X, IsDerivation A M δ → ω ∈ D → IsDerivation A M (δ + ω)) ∧
+        IsDerivation A M 0) ∧
+    ∀ (Ω : C) (d : A.X ⟶ A.X ⊗ Ω),
+      MathlibExt.ModuleConnection.IsDerivation (A := toUnitalAlgebra A) d ↔
+        IsDerivation A (freeBimod A Ω) d := by
+  refine ⟨fun M => ?_, fun Ω d => isDerivation_free_iff A Ω d⟩
+  letI := MathlibExt.UnitScalars.homModule A.X M.X
+  have hadd : ∀ {f g : A.X ⟶ M.X}, IsDerivation A M f → IsDerivation A M g →
+      IsDerivation A M (f + g) := fun {f g} hf hg => by
+    rw [IsDerivation] at *
+    simp only [Preadditive.comp_add, MonoidalPreadditive.whiskerLeft_add,
+      MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp, hf, hg]
+    abel
+  have hzero : IsDerivation A M 0 := by simp [IsDerivation]
+  have hsmul : ∀ (r : End (𝟙_ C)) {f : A.X ⟶ M.X}, IsDerivation A M f →
+      IsDerivation A M (MathlibExt.UnitScalars.act r A.X ≫ f) := fun r {f} hf => by
+    rw [IsDerivation] at *
+    rw [← Category.assoc, ← MathlibExt.UnitScalars.act_naturality, Category.assoc, hf,
+      Preadditive.comp_add]
+    congr 1
+    · rw [MathlibExt.UnitScalars.act_tensor_right, MonoidalCategory.whiskerLeft_comp,
+        Category.assoc]
+    · rw [MathlibExt.UnitScalars.act_tensor_left, comp_whiskerRight, Category.assoc]
+  refine ⟨{ carrier := {ω | IsDerivation A M ω}, add_mem' := hadd, zero_mem' := hzero,
+            smul_mem' := fun r f hf => hsmul r hf },
+    fun _ _ => rfl, fun _ => Iff.rfl, fun δ₁ δ₂ h₁ h₂ => derivation_affine A M δ₁ δ₂ h₁ h₂,
+    fun δ ω hδ hω => hadd hδ hω, hzero⟩
+
 end QOU.CategoricalConnection.UniversalCalculus
+

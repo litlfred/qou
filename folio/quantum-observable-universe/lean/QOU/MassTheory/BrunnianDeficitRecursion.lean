@@ -13,9 +13,9 @@ whose solution from the proved A=3 base is the closed form
 
 This file proves, sorry-free, that **the recursion implies the exact-order tight slice for all
 A** (nonzero leading coefficient `(3/4)(−2)^{A−3}` at every A ≥ 3). It thereby **reduces**
-`MilnorExactOrderConjecture` (the open ∀A nonvanishing, which classically needs the Bar-Natan /
-Habegger–Masbaum weight-system bridge Mathlib lacks) to the single concrete hypothesis that the
-deficit obeys this recursion.
+the ∀A nonvanishing of the real-valued deficit to the single concrete hypothesis that the deficit
+obeys this recursion. (The ring-level exact law is proved, without the recursion, as
+`MilnorOrderLawGeneral.milnor_exact_order`.)
 
 **That hypothesis is now proved MATHEMATICALLY (2026-08-30, bean qou-v7ro).** The recursion
 `D_{A+1}=−h²(h²+2)D_A` holds ∀A by structural induction on the Temperley–Lieb Markov trace:
@@ -125,7 +125,7 @@ theorem deficit_eq_closed_of_recursion {D : ℕ → ℝ → ℝ} [hR : BrunnianD
 /-- **(CONDITIONAL on `BrunnianDeficitRecursion`.)  The exact-order tight slice for ALL A ≥ 3.**
 If the deficit family obeys the strand-addition recursion, then at every `A ≥ 3` the deficit has
 order exactly `2(A−1)` with nonzero leading coefficient `(3/4)(−2)^{A−3}` — i.e. the ∀A
-nonvanishing content of `MilnorExactOrderConjecture` holds. Fully verified modulo the single
+nonvanishing of the leading coefficient holds, with this value. Fully verified modulo the single
 open class instance (§3b-cond conditional result). -/
 theorem tight_slice_of_recursion {D : ℕ → ℝ → ℝ} [BrunnianDeficitRecursion D]
     (A : ℕ) (hA : 3 ≤ A) :

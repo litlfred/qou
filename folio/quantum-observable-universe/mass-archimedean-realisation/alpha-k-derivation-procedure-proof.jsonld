@@ -12,7 +12,7 @@
   ],
   "label": "prf:alpha-k-derivation-procedure-sketch",
   "kind": "proof",
-  "title": "Proof sketch: alpha k derivation procedure",
+  "title": "Proof: alpha k derivation procedure",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-alpha-k-derivation-procedure"
   ],

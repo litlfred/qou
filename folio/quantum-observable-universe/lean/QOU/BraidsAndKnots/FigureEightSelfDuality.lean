@@ -12,7 +12,7 @@
   algebraic step proved here over any (R, σ) is that a σ-fixed element has zero
   bar-odd part, and (§6) that amphichirality forces CS to be 0 or half its
   period. Which of the two holds for 4_1 is Neumann's computed value
-  CS(4_1) = 0 (cited [neumann2004], not formalised here).
+  CS(4_1) = 0, proved in `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`.
 
   This is the (R,σ)-generalization the literature's ℂ-results need (owner's
   "not just ℂ"): bar-involution σ replaces complex conjugation; the elementary
@@ -49,7 +49,7 @@ theorem barEven_add_barOdd (V : R) : barEven σ V + barOdd σ V = 2 * V := by
 /-- **Self-duality kills the imaginary face.** A σ-fixed (amphichiral /
     self-dual) element — the figure-eight 4_1 / Higgs — has zero bar-ODD part.
     This is the algebraic step behind CS(4_1) = 0; the value itself is
-    Neumann's computation (cited, not formalised). -/
+    the computation in `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 theorem selfDual_barOdd_zero (V : R) (hV : σ V = V) : barOdd σ V = 0 := by
   simp only [barOdd, hV, sub_self]
 
@@ -351,7 +351,7 @@ Orientation reversal negates the Chern–Simons invariant modulo its period
 isometric to its own reverse, so `CS ≡ −CS`, i.e. `2·CS` is a multiple of the
 period. This section proves the arithmetic consequence: `CS` is a multiple of
 half the period, so modulo the period it is `0` or `p/2`. Which of the two
-holds for `4₁` is Neumann's computed value `CS(4₁) = 0` (cited, not formalised). -/
+holds for `4₁` is the value `CS(4₁) = 0` of `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 
 /-- If `cs ≡ −cs` modulo `p`, then `cs` is an integer multiple of `p/2`. -/
 theorem cs_half_period_of_amphichiral (cs p : ℝ) (h : ∃ k : ℤ, cs + cs = k * p) :
@@ -373,7 +373,7 @@ self-dual Higgs statement: the `4₁` braid word is carried to its mirror by
 rotation and the diagram flip; its Jones polynomial is bar-fixed with zero
 bar-odd part; the trefoil's is not (so bar-fixedness detects chirality); and an
 amphichiral Chern–Simons value is `0` or half the period modulo the period.
-That `CS(4₁)` is the `0` branch is Neumann's cited value. -/
+That `CS(4₁)` is the `0` branch is `QOU.HyperbolicVolume.Neumann.figureEight_chernSimons`. -/
 theorem figure_eight_self_dual_real_volume :
     ((mirrorBraidWord figureEightBraidWord = [-1, 2, -1, 2] ∧
       (mirrorBraidWord figureEightBraidWord).rotate 1 =

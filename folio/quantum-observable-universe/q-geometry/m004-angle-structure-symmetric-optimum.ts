@@ -6,7 +6,8 @@ export default proposition({
   lean: { ref: "qou:QOU.Knot.M004AngleStructure.fixed_iff_line",
     validation: "not_checked",
   },
-  cites: ["thurston1978", "rivin1994", "futer-gueritaud-angled", "garoufalidis2012"],
+  uses: ["thm:figure-eight-complement"],
+  cites: ["rivin1994", "futer-gueritaud-angled", "garoufalidis2012"],
   proofs: ["prf:m004-angle-structure-symmetric-optimum"],
   tags: ["angle-structures", "casson-rivin", "figure-eight", "ideal-tetrahedron", "symmetry", "linear-programming"],
   authorNotes: [

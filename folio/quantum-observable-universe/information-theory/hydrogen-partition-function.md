@@ -1,13 +1,13 @@
-**Setup.** Consider a monatomic hydrogen gas comprising $N$ atoms of $\mathcal{A}(1,0)$ at :refterm[quantum temperature]{#quantum-temperature} $T_q = \hbar_q$ in a region $U$ with :refterm[quantum volume]{#quantum-volume} $V_q$. Each hydrogen atom combines a :refterm[proton]{#categorical-proton} (Borromean link $\mathcal{B}_3$ with Hopf binding $\mathcal{L}_H$) and an :refterm[electron]{#electron-knot} (the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link $T(2,2)$; in the backup reading, the trefoil $T_{2,3}$). One treats the atom as a single composite link $K_H = \mathcal{A}(1,0)$. This supplies the simplest non-trivial gas.
+**Setup.** Consider a monatomic hydrogen gas comprising $N$ atoms of $\mathcal{A}(1,0)$ at :refterm[quantum temperature]{#quantum-temperature} $T_q = \hbar_q$ in a region $U$ with :refterm[quantum volume]{#quantum-volume} $V_q$. Each hydrogen atom combines a :refterm[proton]{#categorical-proton} (Borromean link $\mathcal{B}_3$ with Hopf binding $\mathcal{L}_H$) and an :refterm[electron]{#electron-knot} (the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link $T(2,2)$; in the backup reading, the trefoil $T_{2,3}$). We treat the atom as a single composite link $K_H = \mathcal{A}(1,0)$. This gives the simplest non-trivial gas.
 
-**Single-atom partition function.** The atom $K_H$ resides in an $S^3$ fibre. Its internal degrees of freedom dictate the partition function:
+**Single-atom partition function.** The atom $K_H$ sits in an $S^3$ fibre. Its internal degrees of freedom dictate the partition function:
 
 1. **Translational**: the :refterm[brane]{#brane} point $p \in U$ where the atom sits, yielding a factor of $|U|$.
 2. **Rotational**: the $\mathrm{SU}_q(2)$ orientation of the Borromean link within the fibre. The $q$-angular momentum eigenvalues are $J_q^2 = [j]_q [j+1]_q$. The rotational partition function is
 $$
   z_q^{(\mathrm{rot})} = \sum_{j=0}^{j_{\max}} [2j+1]_q e^{-\beta_q \, [j]_q [j+1]_q \, \hbar_q}.
 $$
-3. **Vibrational**: the writhe of the braid closure governing $q$-momentum $p_q(\beta)$. The amphichiral Borromean link exhibits writhe $w(\mathcal{B}_3) = 0$. The electron word has writhe $3$ and the Hopf binding writhe $\pm 2$, so the total writhe of $K_H$ is odd and hence not zero.
+3. **Vibrational**: the writhe of the braid closure governing $q$-momentum $p_q(\beta)$. The amphichiral Borromean link has writhe $w(\mathcal{B}_3) = 0$. The electron word has writhe $3$ and the Hopf binding writhe $\pm 2$, so the total writhe of $K_H$ is odd and hence not zero.
 4. **Internal (action)**: the :refterm[categorical action]{#categorical-action} $\mathfrak{S}_q(K_H) = \mathrm{tr}_\tau(\rho(\beta_H))$. Its role here is the Boltzmann weight of the internal state; its relation to the framing-corrected mass of [mass identity](#def:mass-identity) is not used.
 
 The single-atom partition function evaluates to:
@@ -23,7 +23,7 @@ $$
 where $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. This form is not derived. The partition function above is volume-independent apart from the site factor $|U|$, so if the law is extended to $K_H$ the correction for this gas is zero and $P_q V_q = N \hbar_q$; this extension is not proved. The excess action fixes only the zero point of the proposed correction: it vanishes on the vacuum $0_1$, which carries no pressure because it is not counted in $N$.
 
 **Simplicity of hydrogen.** Among all atoms $\mathcal{A}(Z, N)$:
-- Hydrogen possesses the simplest link: one Borromean link $\mathcal{B}_3$ ($6$ crossings), its Hopf binding $\mathcal{L}_H$, and one electron word of $3$ crossings (in either reading).
+- Hydrogen has the simplest link: one Borromean link $\mathcal{B}_3$ ($6$ crossings), its Hopf binding $\mathcal{L}_H$, and one electron word of $3$ crossings (in either reading).
 - The amphichiral Borromean link has $w = 0$.
 - The proton mass dominates the atomic mass. This dominance is not read off the volume term: $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ alone does not give the proton-to-electron mass ratio. The electron's closure is a torus link (the Hopf link $T(2,2)$, or the trefoil $T_{2,3}$ in the backup reading), so its volume is $0$ and the volume term $\mathrm{Vol}/\hbar_q^2$ assigns it zero mass. Its mass is not produced by the volume term.
 

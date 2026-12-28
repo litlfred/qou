@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cantini-degier-wheeler2015",
+  "type": "article-journal",
+  "title": "Matrix product formula for Macdonald polynomials",
+  "author": [
+    {
+      "given": "Luigi",
+      "family": "Cantini"
+    },
+    {
+      "given": "Jan de",
+      "family": "Gier"
+    },
+    {
+      "given": "Michael",
+      "family": "Wheeler"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "48",
+  "page": "384001",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1088/1751-8113/48/38/384001",
+  "URL": "https://arxiv.org/abs/1505.00287",
+  "note": "arXiv:1505.00287v2; journal ref and DOI from the arXiv record. Related to bufetov2020 (multispecies ASEP and Macdonald polynomials). ACCESS (checked 2026-12-27): free to read on arXiv, licence non-exclusive (not open). Light ingest: citation only. PDF kept in litlfred/qou-private uploads/1505.00287v2.pdf."
+}

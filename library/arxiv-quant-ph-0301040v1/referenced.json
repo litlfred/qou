@@ -1,0 +1,65 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal",
+    "version": "v1",
+    "document_number": "arXiv:quant-ph/0301040v1",
+    "date": "2003",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-quant-ph-0301040v1.pdf",
+    "sha256": "377bac7435aee33c7a468e38c2215b57f3f37ccb3bc090b7b130ae77da0ba900",
+    "bytes": 102247,
+    "mtime": "2026-12-27T18:37:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2 Preliminaries",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "3 Universality",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "4 Proof",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "5 Concluding Remarks",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "6 Acknowledgements",
+      "page": 4
+    }
+  ],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/quant-ph/0301040v1"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record. The outline was read from the section headings in the text, not from an outline embedded in the file."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv's assumed licence for 1991-2003 submissions gives no right to redistribute. The knowledge graph holds the identity, the outline, and short statements in our own words of the results the folio formalises, each linked back to the source."
+  }
+}

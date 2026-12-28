@@ -675,7 +675,8 @@ theorem SerreFamily.commute_exp (h : SerreFamily t ε) (E : ∀ i, DivPow (ε i)
 /-- **Lam–Pylyavskyy, Theorem 4.1 (3)** (`t = 1`) and **Remark 4.1** (every `t`):
 `uᵢ(a) uⱼ(b) uᵢ(c) = uⱼ(bc/S) uᵢ(S) uⱼ(ab/S)` with `S = a + c + t a b c`, when `|i - j| = 1`.
 Ref: [lam-pylyavskyy2015] Theorem 4.1, Remark 4.1.
-Cited result: arxiv-1103.3475v3#theorem:4.1 -/
+Cited result: arxiv-1103.3475v3#theorem:4.1
+Cited result: arxiv-1103.3475v3#remark:4.1 -/
 theorem SerreFamily.braid (h : SerreFamily t ε) (E : ∀ i, DivPow (ε i)) {i j : Fin m}
     (hij : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) (a b c : k) {Si : k}
     (hS : (a + c + t * a * b * c) * Si = 1) :

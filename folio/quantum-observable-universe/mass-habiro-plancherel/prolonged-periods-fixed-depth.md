@@ -17,11 +17,4 @@ $$
 
 with **$n$-independent** kernel $c$, for every $n$.
 
-This **proves the existence half** of
-[The q-difference kernel R is the jet-prolongation symbol, carried by the binding q-lift module](#conj:qdifference-kernel-prolongation-symbol):
-a fixed-depth recurrence on the prolonged periods *necessarily* exists, with
-depth bounded by the rank of the Gauss--Manin local system. What remains is the
-**identification half** — that $d$ and the kernel $c$ are *exactly* the Bring
-Picard--Fuchs operator (so the kernel is the prolongation symbol, not a generic recurrence). That is fixed by computing the SW connection's local monodromy
-at the branch points and matching it against the residue weights $a_D^{(n)}$ — a consistency
-test that requires the per-knot weights at $n = 2, 3$.
+The terms of the binding recurrence do not satisfy a recurrence of this kind, so [they are not prolonged periods](#prop:binding-terms-not-prolonged-periods) of such an operator.

@@ -38,6 +38,54 @@
         "reviewed_tree": "480d01249944b9cec0968ea13f4f8fc04c129ecd",
         "evidence": "Items 1, 2 and 3 are the three conjuncts of QOU.Archimedean.FiveTwoTriangulationDifference.five_two_comparison_statement, for a nontrivial commutative ring and a root y (DecidableEq is a formal artefact); layeredClass and fiveTwoClass are 2[theta]+2[eps] and 3[y]. The C sentence is item 2 at a root of x^2-x+1. Proof route is that of the Lean: reflSum_eq, invSum_mul, two_smul_invSum_of_aux; layeredClass_eq_add; six_smul_cls_cube_eq_theta; layeredClass_eq_fiveTwoClass; modFive, exists_hom_of_place, shapeResidue_eq_zero_iff, exists_traceField_place. Lean exit 0, axioms propext, Classical.choice, Quot.sound.",
         "notes": "Read by the author of the change, not by an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "8d61a6050870",
+          "ts": "f7453114681e",
+          "lean": "be27a328c1f8",
+          "lean_statement": "34506ec62290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "59749df80a21127d9d270b6860510c09164a5092",
+        "evidence": "Item 1 names the two classes by their tetrahedra (link to prop:five-two-four-ideal-tetrahedra) instead of 'layered'; formulas unchanged and equal to five_two_comparison_statement: 2[theta]+2[eps] = 3[y]+2([y]+[1-y]), 6([y]+[1-y])=0; items 2, 3 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "b698a8b85f71",
+          "ts": "f7453114681e",
+          "lean": "be27a328c1f8",
+          "lean_statement": "34506ec62290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:voice-restale-review-2026-12-27b",
+          "version": "v1"
+        },
+        "reviewed_tree": "47b0c70d40eef97ab31625736124e03038c8b75b",
+        "evidence": "Voice-only edit on top of current main text; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6f9bc1a87dad",
+          "ts": "e0a9f241ffc2",
+          "lean": "be27a328c1f8",
+          "lean_statement": "34506ec62290"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a59145a9d42920146d9b71a1e86aecd771cee3d0",
+        "evidence": "Read the Lean statement fiveTwo_complement and its cone against the page; compiled with lean-direct, standard axioms; the pairings of the four and three tetrahedra checked by a program and by hand"
       }
     ]
   }

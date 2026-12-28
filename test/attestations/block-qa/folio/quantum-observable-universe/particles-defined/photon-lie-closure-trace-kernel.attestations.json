@@ -42,6 +42,23 @@
         "reviewed_sha": "c16669e1e224f1082c66cf7066bcdf10fc6e0054",
         "evidence": "QOU.StandardModel.PhotonLieClosure.{D_from_W, gW_bracket_closed, gW_le_of_bracket_closed, gW_basis_independent, elem_mem_gW_iff, one_not_mem_gW} in HeckeH3Model.lean; any commutative ring R, any h, as in the .md.",
         "notes": "Mechanical change after the independent pass by agent:independent-reviewer-14247 (same session): Lean moved to stage T2 for the pre-transcription ratchet (LinearMap τ replaced by additive, R-homogeneous τ; Lie-closure section moved into the tracked module HeckeH3Model.lean, same namespace and statements). Statements and .md unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "0221604909b0",
+          "ts": "c48b2ec70bc6",
+          "lean": "f4f128898902"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.StandardModel.PhotonLieClosure.elem_mem_gW_iff (read from folio/quantum-observable-universe/lean/QOU/StandardModel/HeckeH3Model.lean). Lean (variable {R} [CommRing R]): an element lies in gW iff its identity coefficient c 0 is 0. The edit drops the history phrase 'formerly an exact computation over Q(q)' and adds 'not only over Q(q)'; the claim that the closure holds over every commutative ring matches the CommRing variable, and the photon element and electron word are unchanged (photon 1 + phi0 sigma0 + phi1 sigma1 + phi01 sigma0 sigma1^-1).",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
       }
     ]
   }

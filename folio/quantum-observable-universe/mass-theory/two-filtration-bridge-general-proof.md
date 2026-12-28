@@ -34,8 +34,8 @@ the bar involution acts on the period side by:
  — bar-INVARIANT (orientation-reversal preserves the metric).
  Lives in $\mathcal{P}_2^+$ (real, bar-fixed).
 - **Chern–Simons**: $\mathrm{CS}(K) = -\mathrm{CS}(\overline{K})$ mod
- $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT (CS picks up the
- orientation sign). Lives in $\mathcal{P}_2^-$: the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}.
+ $\pi^2 \mathbb{Z}$ — bar-ANTI-INVARIANT ([CS picks up the
+ orientation sign](#prop:chern-simons-orientation)). Lives in $\mathcal{P}_2^-$: the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, [proved when the complement has a geometric ideal triangulation](#thm:complex-volume-rogers).
 
 Both bar-types occur at depth 2, so the depth of a period does not fix its
 sign. For odd depth the argument below assumes (H-parity), that every
@@ -100,4 +100,4 @@ The argument is *structural*, not case-by-case:
 See [Table](#tbl:two-filtration-bridge-general-table-data).
 
 (Self-conjugate partitions of $n$ are in bijection with partitions of
-$n$ into distinct odd parts — a classical result.)
+$n$ into distinct odd parts, a classical result.)

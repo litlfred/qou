@@ -8,4 +8,5 @@ export default proof({
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): The Lean module proves all of this without `sorry` and without real numbers: the tier implications, the uniqueness of $V$, $c_0$ and every $\\omega_k$, the reflection split, the parity and quadratic relation for the eight stored values, the slope-gap obstruction and the pairwise non-isomorphism of the five model cuts. $\\square$" },
   ],
+  citedSteps: [{ cite: "zagier2010" }],
 });

@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Tactic
 
 /-!
@@ -32,7 +33,10 @@ Proved here, for a general `n` (the octet is `n = 3`):
 * `traceless_scalar_disjoint` — the two summands meet only in `0`, i.e. the sum is direct;
 * `trace_one_of_eq_zero` — where `n = 0` in `R` the identity matrix is itself traceless;
 * `meson_split_dims` — the dimension bookkeeping `n² = (n² − 1) + 1` **stated as a
-  consequence**, not as the content.
+  consequence**, not as the content;
+* `label_commute` — an operator on the strands commutes with every operator on a separate label;
+* `pair_operator_on_kernel` — an operator `a + b c∘e` on a pair is the scalar `a` on `ker e`, so
+  it does not separate two mesons of the octet.
 
 ## Honest scope
 
@@ -111,5 +115,27 @@ arithmetic is a **consequence** of the decomposition and not a substitute for it
 theorem meson_split_dims (hn : 1 ≤ n) : n ^ 2 = (n ^ 2 - 1) + 1 := by
   have : 1 ≤ n ^ 2 := Nat.one_le_pow 2 n hn
   omega
+
+/-! ### Operators on the strands, on a label, and on the pair -/
+
+section Label
+
+open TensorProduct
+
+variable {R M G : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup G] [Module R G]
+
+/-- Operators on the strands commute with operators on the label. -/
+theorem label_commute (X : Module.End R M) (S : Module.End R G) :
+    (TensorProduct.map X LinearMap.id) ∘ₗ (TensorProduct.map (LinearMap.id : M →ₗ[R] M) S)
+      = (TensorProduct.map LinearMap.id S) ∘ₗ (TensorProduct.map X LinearMap.id) := by
+  ext m g
+  simp
+
+/-- An operator `a + b c∘e` on a pair acts on `ker e` by the scalar `a`. -/
+theorem pair_operator_on_kernel (e : M →ₗ[R] R) (c : R →ₗ[R] M) (a b : R) (v : M) (hv : e v = 0) :
+    (a • (LinearMap.id : M →ₗ[R] M) + b • (c ∘ₗ e)) v = a • v := by
+  simp [hv]
+
+end Label
 
 end QOU.EightfoldWay.MesonOctetTracelessSplit

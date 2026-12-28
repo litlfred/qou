@@ -22,10 +22,5 @@ The count is a sum of natural numbers, so it is zero exactly when each term is: 
 $2j$ is even, and $m_j \le 1$ whenever $2j$ is odd. Then $W$ is a sum of distinct $V_j$ with $2j$ odd,
 each of even dimension $2j+1$, and $\dim W$ is even, so it is not $3$.
 
-The Clebsch--Gordan rule and the Frobenius--Schur types are the cited input, encoded in the index
-model `sym2Indices`; the counting is formalised. The single-simple criterion is
-`Sym2GateParity.gate_fails_iff_odd_dim` (with `self_duality_does_not_decide_gate`); the vanishing
-criterion is `Sym2GateMultiplicity.sym2SingletCount_eq_zero_iff`, the parity is
-`even_dimOfMult_of_gate`, and `dimOfMult_ne_three_of_gate` excludes $3$. The Lean, like this
-proof, uses the classical fusion and Frobenius--Schur data, which the quantisation keeps at
+The Clebsch--Gordan rule and the Frobenius--Schur types are the cited input. The proof uses the classical fusion and Frobenius--Schur data, which the quantisation keeps at
 generic $q$; it does not treat a root of unity.
