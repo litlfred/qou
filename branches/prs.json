@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T18:22:27Z",
- "generatedBy": "preview-index.yml run 52356989431",
+ "generatedAt": "2026-12-28T18:24:54Z",
+ "generatedBy": "preview-index.yml run 52357208221",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,21 @@
  },
  "prs": [
   {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "749c75474a9db0edd69dc9ffc29e718bd3620633",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T18:22:33Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
    "number": 21364,
    "title": "Two particles: interaction, the nucleon bond and the cost of joining",
    "stage": "draft",
@@ -44,21 +59,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0c75369b7e0df4a8fd0a57c957734302a9d0500d",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T18:18:40Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -154,21 +154,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "ready",
-   "labels": [],
-   "head": "c56ae048bb54e9f2fb10075b0ac4adc840d2092d",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T17:57:07Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
    }
   },
   {
@@ -353,21 +338,6 @@
    }
   },
   {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "ready",
-   "labels": [],
-   "head": "a478261060c8d14a44e09a27af5be4145ea28943",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T17:21:45Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
    "number": 21343,
    "title": "Correct what six Lean files say about when the Hecke algebra is semisimple",
    "stage": "ready",
@@ -413,36 +383,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (210 files)",
-   "stage": "ready",
-   "labels": [],
-   "head": "f01e9717c6a1d1baad0aac498cf2685b855c532f",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T17:20:03Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
-   }
-  },
-  {
-   "number": 21296,
-   "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
-   "stage": "ready",
-   "labels": [],
-   "head": "97930214bc9766b606583620d9655b82acc2048a",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T17:17:50Z",
-   "createdAt": "2026-12-28T13:26:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
    }
   },
   {
@@ -499,21 +439,6 @@
    "createdAt": "2026-12-28T17:02:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21294,
-   "title": "Lean v4.35 port: analysis files, second half, and the files behind them",
-   "stage": "ready",
-   "labels": [],
-   "head": "d7e232e9f3b556976fd0297b5ad97a74dd24b70c",
-   "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T16:58:21Z",
-   "createdAt": "2026-12-28T13:25:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
   },
   {
    "number": 21333,
