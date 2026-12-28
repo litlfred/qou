@@ -203,6 +203,8 @@ export default chapter({
         "muon-lepton-relation",
         "sign-of-q-from-lepton-relation",
         "sign-of-q-from-lepton-relation-proof",
+        "q-above-one-from-mass-relations",
+        "q-above-one-from-mass-relations-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
