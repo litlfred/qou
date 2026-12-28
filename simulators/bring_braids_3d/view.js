@@ -161,6 +161,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       outline: false,
       flags: true,
       qtet: true,
+      qstep: 0,
       num: false,
       only: false,
       spin: false,
@@ -986,6 +987,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
               }
             };
           shown.letters.forEach((l, i) => {
+            if (S.qstep > 0 && colOf[i] >= S.qstep) return; // only the fold steps up to this Wick tick
             const u = (colOf[i] + 0.5) / st.n,
               j = Math.abs(l) - 0.5,
               [cx, cy] = flagPt(u, j),
@@ -1848,6 +1850,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
       for (const k of ["num", "only", "ghost", "guide", "simple", "dom", "outline", "flags", "qtet"]) if (k in q) S[k] = q[k] === "1";
+      if (Number(q.qstep) > 0) S.qstep = Number(q.qstep);
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
