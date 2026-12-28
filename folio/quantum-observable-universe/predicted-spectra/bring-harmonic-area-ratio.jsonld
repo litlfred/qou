@@ -19,13 +19,16 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-harmonic-area-ratio"
   ],
+  "cites": [
+    "references/martelli2016",
+    "references/farkas-kra1992"
+  ],
   "tags": [
     "bring-surface",
     "hodge",
     "gauss-bonnet",
     "harmonic-forms"
   ],
-  "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
   "text": "bring-harmonic-area-ratio.md",
   "provenance": "authored"
 }

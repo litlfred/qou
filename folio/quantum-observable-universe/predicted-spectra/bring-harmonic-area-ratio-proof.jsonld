@@ -16,7 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-harmonic-area-ratio"
   ],
-  "leanRef": "qou:QOU.Archimedean.PhotonIRZeroMode.photonZeroModeShiftP_eq",
+  "cites": [
+    "references/martelli2016",
+    "references/farkas-kra1992"
+  ],
   "text": "bring-harmonic-area-ratio-proof.md",
   "provenance": "authored"
 }
