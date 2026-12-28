@@ -208,11 +208,9 @@ Let A = Ω₁₂ and A* = Ω₂₃ act on the depth-n highest-weight space H_n.
    So A is diagonalisable at both endpoints. Its eigenvectors are the L_i, they depend
    holomorphically on t through the Riesz projectors, and no explicit construction is needed. The
    same holds for A* and the R_j.
-3. **Leonard pair at both endpoints (OPEN: rests on the q-Racah form, which is not yet proved at
-   every depth).** *If* the q-Racah form holds, A* acts tridiagonally in the L-basis, because the
-   three-term recurrence of the polynomials is that matrix. A proof of tridiagonality that does not
-   use the form would come from the Askey–Wilson relations of (Ω₁₂, Ω₂₃) in U_q(sl₂)^{⊗3}, or from a
-   q-Wigner–Eckart argument. Neither is done. The products of its off-diagonal entries do not depend on the basis, and they equal the
+3. **Leonard pair at both endpoints.** Tridiagonality and the q-Racah form are proved in the next
+   section from the Askey–Wilson relations. The off-diagonal products are then the q-Racah recurrence
+   products A_k C_{k+1}: The products of its off-diagonal entries do not depend on the basis, and they equal the
    q-Racah recurrence products A_k C_{k+1}:
    - A_k = (1−αb^{k+1})(1−αβb^{k+1})(1−βδb^{k+1})(1−γb^{k+1}) / ((1−αβb^{2k+1})(1−αβb^{2k+2}));
    - C_k = b(1−b^k)(1−βb^k)(γ−αβb^k)(δ−αb^k) / ((1−αβb^{2k})(1−αβb^{2k+1})).
@@ -228,20 +226,65 @@ Let A = Ω₁₂ and A* = Ω₂₃ act on the depth-n highest-weight space H_n.
    C_{j,0} ≠ 0, so the normalisation N = D_r C D_c is invertible at t = q^n and t = q^{−1}, at every
    depth.
 
-### Remaining step: the q-Racah form itself (OPEN)
+### The q-Racah form at every depth, from the Askey–Wilson relations (2026-12-28)
 
-Both N(t) and the q-Racah matrix are rational in t. At t = q^ℓ for integer ℓ ≥ n, the depth-n
-highest-weight space is that of V_ℓ^{⊗3}, compatibly with Ω₁₂ and Ω₂₃. There the normalised matrix
-is the finite-dimensional q-6j symbol, which Kirillov–Reshetikhin identify with q-Racah polynomials.
-(The q-Racah polynomials were introduced as these 6j symbols by Askey–Wilson, SIAM J. Math. Anal. 10
-(1979) 1008–1016.) Two rational functions that agree at infinitely many points are equal, so the form
-holds for all t.
+Notation: Ω = FE + (qK + q^{−1}K^{−1})/(q − q^{−1})², with the coproduct ΔE = E⊗K + 1⊗E,
+ΔF = F⊗1 + K^{−1}⊗F (the probe's). Write Ω_i for Ω on factor i, A = Ω₁₂, B = Ω₂₃, Ω_T for Ω on the
+whole triple product, β = q² + q^{−2} and ρ = ((q + q^{−1})/(q − q^{−1}))².
 
-What is left is a reading check, not new mathematics. Under λ = ℓ, the Kirillov–Reshetikhin
-parameters must match α = β = b^{−ℓ−1}, γ = b^{−n−1} and δ = b^{n−1−2ℓ} in base b = q². The exact
-computation confirms this match for n ≤ 8. The two sources fetched so far (Koelink's lectures,
-q-alg/9608018, and Groenevelt, math/0501511) cut off before the relevant section, and Solovyev
-(arXiv:2410.18463) Theorem 6.1 is illegible in text extraction.
+**Askey–Wilson relations (proved).** In U_q(sl₂)^{⊗3}, with q a formal variable:
+- (AW1) A²B − βABA + BA² + ρB = −(q − q^{−1})²(Ω₁Ω₃ + Ω₂Ω_T)A + (q + q^{−1})(Ω₁Ω_T + Ω₂Ω₃);
+- (AW2) B²A − βBAB + AB² + ρA = −(q − q^{−1})²(Ω₁Ω₃ + Ω₂Ω_T)B + (q + q^{−1})(Ω₃Ω_T + Ω₁Ω₂).
+
+Proof: an exact computation in the PBW basis F^aK^kE^c of each factor, with coefficients in ℚ(q)
+(`integral_weights/askey_wilson_relations_check.py`); the residual is zero for both relations. The
+coefficients were found by a linear fit at q = 2 and q = 3 and then verified symbolically.
+
+**Tridiagonality.** Take the commutator of (AW2) with B. The right side commutes with B, so
+[B, B²A − βBAB + AB² + ρA] = 0. In an eigenbasis of B with eigenvalues θ_j, this gives
+(θ_j − θ_k)P(θ_j, θ_k)A_{jk} = 0, where P(x, y) = x² − βxy + y² + ρ. For θ_j = c(u_j + u_j^{−1}) with
+u_j = q^{2λ−2j+1}, P factors as
+(r − b)(r − b^{−1})·(stuff), with r = u_k/u_j and b = q², and the second factor vanishes only if
+2λ = j + k or 2λ = j + k − 2. So at λ = −1, at λ = n, and at generic λ, A is tridiagonal in the
+B-eigenbasis. The same argument with (AW1) gives the symmetric statement, and the eigenvalues are
+distinct (2λ ≠ j + k − 1). The tridiagonality was also confirmed directly
+(`tridiagonality_check.py`, q = 2 and 3, n up to 9, generic t and both endpoints).
+
+**The recurrence is the q-Racah recurrence.** On H_n the Casimirs act as scalars:
+Ω₁ = Ω₂ = Ω₃ = ω(λ) and Ω_T = ω(3λ − 2n). Then the (j, j) entry of (AW2) gives the diagonal entries
+of A in the B-eigenbasis,
+ã_j = (ω² + ωω_T)((q + q^{−1}) − (q − q^{−1})²θ_j) / ((2 − β)θ_j² + ρ).
+The (j, j) entry of (AW1) gives a first-order recursion for x̃_j = A_{j,j−1}A_{j−1,j}, starting
+from x̃₀ = 0. Both agree identically, as rational functions of q, t, q^{2j} and q^{2n}, with the
+q-Racah recurrence data ã_j = κ(1 + γδb − A_j − C_j) and x̃_j = κ²A_{j−1}C_j. Here κ = q^{2λ+1}/(q − q^{−1})²,
+and the parameters are base b = q², α = β = b^{−λ−1}, γ = b^{−n−1}, δ = b^{n−1−2λ}
+(`qracah_dictionary_from_aw.py`, sympy `simplify` to 0). A tridiagonal matrix with these entries has
+eigenvectors whose coordinates are q-Racah polynomials R_j(μ(i)), and A's eigenvectors are the L_i.
+So the normalised recoupling matrix is the q-Racah matrix at every depth. This is a derivation, not
+a citation, and it agrees with the exact checks at n = 2, …, 8.
+
+**Orthogonality** (fact 2) then follows from the finite orthogonality of q-Racah polynomials
+(Koekoek–Lesky–Swarttouw (14.2.2)). At λ = −1 every weight factor is nonzero for 0 ≤ x ≤ n:
+(b; b)_x, (b^{−n}; b)_x, (b^{n+2}; b)_x and 1 − b^{2x+1}.
+
+### The whole chain
+
+For every depth n, at λ = −1:
+1. AW relations, which give tridiagonality and the q-Racah form.
+2. Two Sears transformations, which give the reflection C(q^{n−1}/t) ≐ C(t) with both indices reversed.
+3. Nonzero prefactors and scalings at λ = −1 and at λ = n.
+4. Berenstein–Zwicknagl at λ = n, so the even/odd block has full rank there.
+5. Transfer of the full rank to λ = −1: directly for even n, and through Jacobi plus orthogonality
+   for odd n.
+
+So Λ³_σ M(−1) = 0 at every depth, i.e. statement (V). Statement (V′) for the other integer weights
+λ = −m ≤ −1 needs step 3 at λ = −m and λ = n − 1 + m. It is the same kind of exponent check and has
+not yet been written out.
+
+**Caveats.** The AW proof is a computer-algebra computation and should be checked independently,
+for example by a second implementation or in Lean. The endpoint nonvanishing in step 3 was checked
+by hand on the exponents and numerically for n ≤ 9.
+
 Tracked in bean `qou-vm1x`.
 
 ## Status
