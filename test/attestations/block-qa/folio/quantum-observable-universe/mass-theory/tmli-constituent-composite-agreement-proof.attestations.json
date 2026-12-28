@@ -534,6 +534,24 @@
         "evidence": "Prose is speakable.",
         "notes": "TWO MATH FLAGS for the report. (1) TYPE ERROR: 'the product prod hat-V_i and the direct trace tr_M(rho(beta)) evaluate the same element of H_N(q)' - a Markov trace is a SCALAR in R, not an element of H_N(q), and so is a product of scalars. The statement sibling repeats it. (2) CONTRADICTION WITH A SIBLING IN THIS SAME CHAPTER: prf:spin-involution-lp-dual-invariance states that the product convention |V_shell| = prod_i |V_i| 'does NOT respect the Hecke-algebra structure of the shell sub-braid, while the canonical Markov trace does', and attributes a 1.326x discrepancy to exactly that product-versus-trace gap. This lemma asserts the two are equal exactly. At least one of the two needs its scope narrowed."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "245e02037984",
+          "ts": "b31e7d7e4a86",
+          "lean": "e591b405b1f4",
+          "lean_statement": "a0fc380aaf9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c129eb759eb189cbf1a694932e8f4f26f970f0f3",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

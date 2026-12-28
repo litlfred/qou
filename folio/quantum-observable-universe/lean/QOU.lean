@@ -17370,6 +17370,7 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import BraidKnotOctonion.MonotoneMarkovProduct
 import MathlibExt.GroupAlgebraCharacterInversion
 import MathlibExt.BlockSchurLemmas
 import QOU.BringsSurface.BringSymmetryPresentation

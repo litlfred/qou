@@ -15,5 +15,6 @@ $$
 $$
 
 *Without the monotone hypothesis the two differ in general; for
-$\beta = \sigma_0\sigma_1\sigma_0\sigma_1 \in B_3$ the difference is
+$\beta = \sigma_0\sigma_1\sigma_0\sigma_1 \in B_3$ and $z = q^3/(q^2 + 1)$ the
+composite trace minus the constituent product is
 $-(q^4 + q^2 + 1)/(q^2 + 1)^2$.*
