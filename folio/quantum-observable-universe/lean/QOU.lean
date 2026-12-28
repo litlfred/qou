@@ -16638,6 +16638,7 @@ import ToricConicOpt.OperatorSelectionStrongDuality
 import ToricConicOpt.OrderedRingFarkas
 import ToricConicOpt.OrderedRingDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
+import TwistedFrobeniusHopf.DistributionAlgebra
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.NakayamaStatements
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
@@ -16748,8 +16749,10 @@ import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
+import MathlibExt.QuantumTensorSquare.EveryItem
 import QCalculus.HabiroCyclotomicStatements
 import QCalculus.QuantumIntegerZeros
+import QCalculus.SteinbergFactorisation
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.SquareZeroCommuting
 import MathlibExt.SymSquareGate

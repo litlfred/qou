@@ -77,6 +77,22 @@
         "reviewed_at": "2026-12-14T21:14:55.869Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Change (line 11, remark after the proof): the Lean citation QOU.HeckeH3Model.commutator_not_mem_F1 (moved to .ts) was replaced by its mathematical reason: in the standard basis of H_3(q), sigma0 sigma1 - sigma1 sigma0 has coefficient -1 on sigma1 sigma0, while span{1} + W = span{1, sigma0, sigma1, sigma0 sigma1} (V = sigma0 sigma1 - h sigma0). Checked against lean/QOU/StandardModel/HeckeH3Model.lean:141-147, which compares coordinate 4 against c0 + c1 sigma0 + c2 sigma1 + c3 V. Statement, proof and lean.ref bracket_lands_in_W unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "9261b66ba941",
+          "ts": "1a3c977be7d8",
+          "lean": "b7aee69d929e",
+          "lean_statement": "a3e4a8df6da7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

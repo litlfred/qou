@@ -5,5 +5,5 @@ export default proof({
   of: "prop:strand-pair-submodules",
   title: "Proof that two coloured strands split into two simple parts",
   uses: ["prop:strand-pair-submodules"],
-  lean: { ref: "qou:MathlibExt.QuantumTensorSquare.stable_iff" },
+  lean: { ref: "qou:MathlibExt.QuantumTensorSquare.strand_pair_submodules_every_item" },
 });

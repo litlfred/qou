@@ -54,6 +54,38 @@
         },
         "reviewed_tree": "7dde70d4b820a4e2f5e545bda3d0ae5fc4ce6523",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "d35e9cb544cd",
+          "lean": "fe4cfc40a3bb",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "a9828ce1c8b1",
+          "ts": "d35e9cb544cd",
+          "lean": "2f955a75866d",
+          "lean_statement": "228df49662d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c3a24e572dc6b57d1d22058c37a446b163cc5be",
+        "evidence": "The theorem named in lean.ref states each item of the page, now with the twist of V_k and with the symmetric form of (n)_q; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
