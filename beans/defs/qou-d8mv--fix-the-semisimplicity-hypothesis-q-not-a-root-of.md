@@ -12,3 +12,5 @@ Found by qou-56m5 (PR 21313). quantum-observable-universe-exists.lean takes 'q i
 
 ## 2026-12-28 17:01Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+2026-12-28 17:50Z: comments corrected in PR 21343 (waiting to merge). Every statement checked. The existence theorem now needs only a unit q with q^2 != 1 (owner card 17:09Z), the Chern-Simons paragraph is corrected (card 17:26Z), and the finite model M_2(R), which has no invariant Haar integral, is replaced by the group algebra of a dihedral group, proved in Lean as `QOU.GroupAlgebraObservableUniverse.exists_qouModel` (card 17:26Z). Both go into one second PR once 21343 has merged. Follow-on: qou-lv7q.
