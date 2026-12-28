@@ -28,7 +28,7 @@
     "partial-trace",
     "transcription"
   ],
-  "leanRef": "qou:MathlibExt.PairingMatrix.matrix_statement",
+  "leanRef": "qou:MathlibExt.PairingInBases.pairing_statement",
   "text": "categorical-pairing-matrices.md",
   "provenance": "authored"
 }

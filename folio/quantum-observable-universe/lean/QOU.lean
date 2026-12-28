@@ -17269,8 +17269,9 @@ import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit
 import MathlibExt.CategoricalTime
 import MathlibExt.CategoricalPairing
-import MathlibExt.PairingMatrix
 import MathlibExt.PairProduction
 import MathlibExt.ThreeStrandPairs
+import MathlibExt.PairingInBases
+import MathlibExt.HeckePlaneReading
 import QOU.PhotonReading
-import QOU.ElectronReading
+import MathlibExt.MarkovTraceReading
