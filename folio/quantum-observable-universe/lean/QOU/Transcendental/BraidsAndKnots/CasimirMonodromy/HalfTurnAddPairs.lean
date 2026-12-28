@@ -31,7 +31,7 @@ variable (D : BraidedResidues m A) (κ : ℂ) {w : Fin (m + 1) → Fin (m + 1) �
 /-- The transport of the shifted connection is the transport of the original one times the
 exponential of the logarithms. -/
 theorem halfTurn_addPairs (h : D.Pairs w) (j : Fin m) :
-    (((D.addPairs h).cocycle κ).halfTurn j : A) = NormedSpace.exp ℂ
+    (((D.addPairs h).cocycle κ).halfTurn j : A) = NormedSpace.exp
       (pairLogSum κ w (basePt (adjSwap j)) - pairLogSum κ w (basePt 1)) *
           (D.cocycle κ).halfTurn j := by
   obtain ⟨U, hU⟩ := exists_isFundSol (continuousOn_coeffOf κ D.fourT j)
@@ -44,7 +44,7 @@ theorem halfTurn_addPairs (h : D.Pairs w) (j : Fin m) :
       pairLogSum κ w (genPath j t) - pairLogSum κ w (genPath j 0) := fun t => by
     simp only [pairLogSum, ← Finset.sum_sub_distrib, hc, hv, sub_smul]
   have hT : IsTransport (kzFormOf (D.addPairs h).Ω κ) (genPath j) (genPath' j)
-      (fun t => NormedSpace.exp ℂ (∑ p, c p t • v p) * U t) := by
+      (fun t => NormedSpace.exp (∑ p, c p t • v p) * U t) := by
     refine ⟨by simp [hc, hU.1], fun t ht => ?_⟩
     have hd := hasDerivWithinAt_exp_sum Finset.univ v hvv (c := c) (I := Icc 0 1) (t := t)
       (c' := fun p => κ * dlogPair (genPath j t) (genPath' j t) p.1 p.2) fun p =>
@@ -58,7 +58,7 @@ theorem halfTurn_addPairs (h : D.Pairs w) (j : Fin m) :
       simp only [General.kzOpOf, addPairs, smul_add, Finset.sum_add_distrib, Finset.smul_sum,
         smul_smul, hv]
       abel
-    have hcomm : Commute (NormedSpace.exp ℂ (∑ p, c p t • v p))
+    have hcomm : Commute (NormedSpace.exp (∑ p, c p t • v p))
         (kzFormOf D.Ω κ (genPath j t) (genPath' j t)) := by
       refine Commute.exp_left ℂ (Commute.sum_left _ _ _ fun p _ => Commute.smul_left ?_ _)
       rw [kzFormOf_apply]

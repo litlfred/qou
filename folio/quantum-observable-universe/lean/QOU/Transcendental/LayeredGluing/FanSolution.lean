@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Order.MonotoneContinuity
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # An angle for the fan of the word `RⁿL`

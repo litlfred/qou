@@ -3,6 +3,7 @@ import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Finset.NatAntidiagonal
 
 /-!
 # No product on endomorphisms makes the Laplace transform multiplicative

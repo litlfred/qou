@@ -108,7 +108,7 @@ theorem acts_sq (hJ : ∀ f : J ⊗ J ⟶ J, f = 0) : ∃ t : J ⊗ J ⟶ 𝟙_ 
     rw [show (u ⊗ₘ u) ≫ μ[A] ≫ q ≫ u = ((u ⊗ₘ u) ≫ μ[A] ≫ q) ≫ u by simp only [Category.assoc], this,
       Limits.zero_comp, add_zero]
   have h2 := congrArg (fun x => (u ⊗ₘ u) ▷ M.X ≫ x) (mul_act M)
-  dsimp only at h2
+  try dsimp only at h2
   rw [← comp_whiskerRight_assoc, h1, comp_whiskerRight_assoc, one_act] at h2
   have h3 : (u ⊗ₘ u) ▷ M.X ≫ (α_ A A M.X).hom ≫ A ◁ act M ≫ act M =
       (α_ J J M.X).hom ≫ J ◁ (u ▷ M.X ≫ act M) ≫ u ▷ M.X ≫ act M := by

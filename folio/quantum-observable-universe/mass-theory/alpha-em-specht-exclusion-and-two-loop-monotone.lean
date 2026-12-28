@@ -202,7 +202,7 @@ theorem alpha_em_specht_exclusion_and_two_loop_monotone_statement
     have hq1 : (1 : ℚ) ≤ (p : ℚ) := by linarith
     have hinv := unit_inv_pos_and_le_one' p hq1
     have hq2_le3 : qIntBalU p 2 ≤ 3 := by
-      unfold qIntBalU; simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+      unfold qIntBalU; try simp only [Finset.sum_range_succ, Finset.sum_range_zero]
       linarith [hhi, hinv.2]
     have hH : qIntBalU p 2 * μ₁ ≤ 1 := by nlinarith
     have hmain := emClearedCubicDerivA_pos_and_strictMono_above hT hH

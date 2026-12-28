@@ -65,6 +65,6 @@ theorem triple_smul (w a b c : Fin 3 → A) (i : Fin 3) :
     dot w (cross b c) * a i + dot w (cross c a) * b i + dot w (cross a b) * c i
       = triple a b c * w i := by
   simp only [triple, dot, cross_apply]
-  fin_cases i <;> (simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]; ring)
+  fin_cases i <;> ((try simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]); ring)
 
 end QOU.FluidDynamics.FrozenVortex

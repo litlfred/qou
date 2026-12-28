@@ -71,7 +71,7 @@ noncomputable def scale (ε : Fin 3 → R) : MvPolynomial (Fin 3) R →ₐ[R] Mv
   bind₁ fun i => C (ε i) * X i
 
 theorem coeff_scale (ε : Fin 3 → R) (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo i j k) (scale ε f) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * coeff (expo i j k) f := by
+    (scale ε f).coeff (expo i j k) = ε 0 ^ i * ε 1 ^ j * ε 2 ^ k * (fun p => p.coeff (expo i j k)) f := by
   induction f using MvPolynomial.induction_on' with
   | monomial d a =>
     have : scale ε (monomial d a) = monomial d (ε 0 ^ d 0 * ε 1 ^ d 1 * ε 2 ^ d 2 * a) := by
@@ -94,7 +94,7 @@ noncomputable def cyc : MvPolynomial (Fin 3) R →ₐ[R] MvPolynomial (Fin 3) R 
   rename (finRotate 3)
 
 theorem coeff_cyc (f : MvPolynomial (Fin 3) R) (i j k : ℕ) :
-    coeff (expo k i j) (cyc f) = coeff (expo i j k) f := by
+    (cyc f).coeff (expo k i j) = (fun p => p.coeff (expo i j k)) f := by
   have : expo k i j = Finsupp.mapDomain (finRotate 3) (expo i j k) := by
     simp only [expo, Finsupp.mapDomain_add, Finsupp.mapDomain_single]
     change _ = Finsupp.single 1 i + Finsupp.single 2 j + Finsupp.single 0 k
@@ -120,28 +120,28 @@ theorem squares_eq :
 theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomial (Fin 3) R}
     (hf : f.IsHomogeneous 4) (h1 : scale ![-1, -1, 1] f = f) (h1' : scale ![1, -1, -1] f = f)
     (hc : cyc f = f) :
-    f = C (coeff (expo 4 0 0) f) * fermat R + C (coeff (expo 2 2 0) f) * squares R := by
-  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * coeff (expo i j k) f = coeff (expo i j k) f := by
+    f = C ((fun p => p.coeff (expo 4 0 0)) f) * fermat R + C ((fun p => p.coeff (expo 2 2 0)) f) * squares R := by
+  have odd1 : ∀ i j k, (-1 : R) ^ (i + j) * (fun p => p.coeff (expo i j k)) f = (fun p => p.coeff (expo i j k)) f := by
     intro i j k
     conv_rhs => rw [← h1, coeff_scale]
     change _ = (-1 : R) ^ i * (-1) ^ j * 1 ^ k * _
     rw [one_pow, pow_add, mul_one]
-  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * coeff (expo i j k) f = coeff (expo i j k) f := by
+  have odd2 : ∀ i j k, (-1 : R) ^ (j + k) * (fun p => p.coeff (expo i j k)) f = (fun p => p.coeff (expo i j k)) f := by
     intro i j k
     conv_rhs => rw [← h1', coeff_scale]
     change _ = (1 : R) ^ i * (-1) ^ j * (-1) ^ k * _
     rw [one_pow, pow_add, one_mul]
-  have rot : ∀ i j k, coeff (expo k i j) f = coeff (expo i j k) f := fun i j k => by
+  have rot : ∀ i j k, (fun p => p.coeff (expo k i j)) f = (fun p => p.coeff (expo i j k)) f := fun i j k => by
     conv_lhs => rw [← hc]
     exact coeff_cyc f i j k
-  have z1 : ∀ i j k, Odd (i + j) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z1 : ∀ i j k, Odd (i + j) → (fun p => p.coeff (expo i j k)) f = 0 := fun i j k h => by
     have := odd1 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have z2 : ∀ i j k, Odd (j + k) → coeff (expo i j k) f = 0 := fun i j k h => by
+  have z2 : ∀ i j k, Odd (j + k) → (fun p => p.coeff (expo i j k)) f = 0 := fun i j k h => by
     have := odd2 i j k; rw [h.neg_one_pow] at this
     exact h2 _ (by linear_combination -this)
-  have r1 : coeff (expo 0 0 4) f = coeff (expo 4 0 0) f := (rot 0 4 0).trans (rot 4 0 0)
-  have r2 : coeff (expo 2 0 2) f = coeff (expo 2 2 0) f := (rot 0 2 2).trans (rot 2 2 0)
+  have r1 : (fun p => p.coeff (expo 0 0 4)) f = (fun p => p.coeff (expo 4 0 0)) f := (rot 0 4 0).trans (rot 4 0 0)
+  have r2 : (fun p => p.coeff (expo 2 0 2)) f = (fun p => p.coeff (expo 2 2 0)) f := (rot 0 2 2).trans (rot 2 2 0)
   ext d
   rw [expo_eta d]
   generalize d 0 = i
@@ -159,7 +159,7 @@ theorem invariant_quartic (h2 : ∀ a : R, 2 * a = 0 → a = 0) {f : MvPolynomia
       | (rw [z2 _ _ _ (by decide)]; simp)
       | (simp [rot 4 0 0, r1]; done)
       | simp [rot 2 2 0, r2]
-  · have : coeff (expo i j k) f = 0 := by
+  · have : (fun p => p.coeff (expo i j k)) f = 0 := by
       by_contra hne
       apply hs
       have := hf hne

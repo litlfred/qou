@@ -56,7 +56,7 @@ theorem integral_partial_corner {n : ℕ} (i : Fin (n + 1)) {g : (Fin (n + 1) �
     rw [h3, integral_indicator measurableSet_Icc, integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le h2]
     refine intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t => g (i.insertNth t r)) (fun t ht => ?_) ?_
     · rw [uIcc_of_le h2] at ht
-      exact ((hg.contDiffAt (hU.mem_nhds (hin t ht))).differentiableAt le_rfl).hasFDerivAt.comp_hasDerivAt t (hline t)
+      exact ((hg.contDiffAt (hU.mem_nhds (hin t ht))).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t (hline t)
     · refine ContinuousOn.intervalIntegrable ?_
       rw [uIcc_of_le h2]
       exact hc.comp (fun t _ => (hline t).continuousAt.continuousWithinAt) hin
