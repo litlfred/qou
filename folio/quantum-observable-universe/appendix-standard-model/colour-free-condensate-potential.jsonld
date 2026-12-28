@@ -12,7 +12,7 @@
   ],
   "label": "rem:colour-free-condensate-potential",
   "kind": "remark",
-  "title": "A potential whose minimum is the colour-free projector",
+  "title": "A potential with a local minimum at the colour-free projector",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-colour-free-projector"
   ],

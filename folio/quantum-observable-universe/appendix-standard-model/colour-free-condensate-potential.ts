@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:colour-free-condensate-potential",
-  title: "A potential whose minimum is the colour-free projector",
+  title: "A potential with a local minimum at the colour-free projector",
   interprets: "prop:colour-free-projector",
   uses: ["prop:colour-free-projector"],
   computation: {

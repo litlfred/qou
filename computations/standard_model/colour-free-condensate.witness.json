@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-28T05:59:20.843422+00:00",
-  "commitSha": "d2fa299a5bf2e846d4abf1f4a59020b9d9eef8f5",
+  "computedAt": "2026-12-28T06:05:20.190839+00:00",
+  "commitSha": "282089f80afa881701b183196b7ad8f929ad3913",
   "assertions": [
     {
       "name": "M_at_phi0_is_the_colour_free_projector",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 17,
   "computation": "colour-free-condensate",
   "scriptFile": "colour_free_condensate_probe.py",
-  "scriptHash": "95fa139b2ffe",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c6b6eda554e4",
+  "scriptCommitSha": "282089f80afa881701b183196b7ad8f929ad3913",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -82,6 +82,7 @@
     "coefficient_of_phi_squared": "1152/5",
     "flat_directions_beyond_the_orbit_at_kappa_zero": 36,
     "kappa_max": "5/2304",
+    "kappa_bounded_below": "5/6912",
     "hessian_table": [
       {
         "first_part": "0",

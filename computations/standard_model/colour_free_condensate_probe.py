@@ -10,7 +10,7 @@ Q_ab = sum_{c,d,e} phi_acde phi_bcde with its trace part removed,
 
 At phi_0 (value 1 on the three products of two colour planes) M is the projector P onto the colour-free sets. The probe
 computes the Hessian of both parts at phi_0 with integers only, their joint eigenvalues with multiplicity, and the
-range of kappa for which the Hessian is positive on everything transverse to the SO(10) orbit.
+range of kappa for which the Hessian is positive on everything transverse to the SO(10) orbit. It also gives the bound on kappa below which V is bounded below.
 
 Usage: python3 computations/standard_model/colour_free_condensate_probe.py
 """
@@ -140,6 +140,13 @@ def main() -> int:
     left = np.einsum("ab,iac->ibc", t0, eq).reshape(210, -1)
     h2 = 2 * np.einsum("iab,jab->ij", first_t, first_t) + 40 * (left @ eq.reshape(210, -1).T)
     h2 = h2 - int(200 * lam) * np.eye(210, dtype=np.int64)
+    # both quartic parts at a single product e1^e2^e3^e4: tr (hat phi / 4)^4 and |Q|^2 decide where V is bounded below
+    assert not imag[0].any()
+    square = real[0] @ real[0]
+    quartic = Fraction(int(np.trace(square @ square)), 256)
+    q1 = eq[0] @ eq[0].T
+    q1_norm = Fraction(int((q1 * q1).sum())) - Fraction(int(np.trace(q1)) ** 2, 10)
+    kappa_bounded = quartic / q1_norm
     # tangent space of the orbit
     tensor0, orbit = np.tensordot(phi0, basis, 1), []
     for a, b in combinations(range(10), 2):
@@ -176,10 +183,11 @@ def main() -> int:
     wb.add_data("coefficient_of_phi_squared", str(lam))
     wb.add_data("flat_directions_beyond_the_orbit_at_kappa_zero", hess[(Fraction(0), Fraction(-576))])
     wb.add_data("kappa_max", str(kappa_max))
+    wb.add_data("kappa_bounded_below", str(kappa_bounded))
     wb.add_data("hessian_table", [
         {"first_part": str(x), "second_part": str(y), "multiplicity": n} for (x, y), n in sorted(hess.items())])
     path = wb.save({"q0Anchor": "independent", "arithmetic": "integers"})
-    print(checks, orbit_dim, lam, kappa_max, {f"{x},{y}": n for (x, y), n in sorted(hess.items())}, path)
+    print(checks, orbit_dim, lam, kappa_max, kappa_bounded, {f"{x},{y}": n for (x, y), n in sorted(hess.items())}, path)
     return 0 if all(checks.values()) else 1
 
 
