@@ -38,4 +38,4 @@ Garoufalidis, Gu and Mariño conjectured the resurgent structure of the series a
 
 **Non-claims**
 
-Only the singularity nearest to $0$ is treated. The further singularities are not described. Borel summability along other directions is not stated.
+Only the singularity nearest to $0$ is treated here. [The next theorem](#thm:figure-eight-borel-all-singularities) describes the further ones. Borel summability along other directions is not stated.
