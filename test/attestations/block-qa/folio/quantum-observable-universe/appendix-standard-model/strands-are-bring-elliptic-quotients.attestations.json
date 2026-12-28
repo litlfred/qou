@@ -75,6 +75,22 @@
         },
         "reviewed_tree": "c412fa68843853a75751665d184dd04501e1aa1f",
         "evidence": "Items 1 to 3 are unchanged: stab_conj, alt_conj, u_fixed_by_alt, u_flipped_by_odd_stab, alt0_invariants. The consequence now rests on Lean: invariant_forms (invariant differentials are those of the quotient), bring_quotient_genus (B/A4 genus 1, B/S4 genus 0) and strand_forms (the form of u_i is a pullback from B/Alt(i)). That the physical strands are these quotients stays marked as a modelling identification."
+      },
+      {
+        "field_hash": {
+          "md": "cd2ec8f63bc7",
+          "ts": "6cf23c60ff1e",
+          "lean": "db28c5145cce",
+          "lean_statement": "32b6377ade24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

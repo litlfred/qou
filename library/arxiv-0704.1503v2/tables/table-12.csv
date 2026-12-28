@@ -1,0 +1,63 @@
+,"Next,weresolvetheremainingsquaresusingEquation(5.6.6),obtaining"
+,
+,= + + +
+,
+, −
+,
+, 
+,[2]2 +[2] +[2] +
+,q q q
+,− !
+,
+,
+,"andthenresolvethenewlycreatedsquaresusingEquation(5.6.5)again,andresolve"
+,thenewlycreatedbigonsusingEquation(5.6.2)
+,
+,= + 1+[3] [2]2+1
+,q q
+,− −
+,(cid:16) (cid:17)
+,
+,= + .
+,
+,−
+,
+,Isthereanyevidencethatthiscontinuestohappen? PerhapsalltheKekule´ relations
+,followinasimilarmannerfrom‘square-switch’relations?
+,
+,TrytodothesamethingfortheothersimpleLiealgebras. EachLiealgebrahasaset
+,
+•,
+,"of fundamental representations, correspondingto the nodesof its Dynkin diagram."
+,"You should first look for intertwiners amongst these fundamental representations,"
+,untilyou’resure(probablybyavariationoftheSchur-Weyldualityproofgivenhere)
+,"that they generate the entire representation theory. After that, describe some rela-"
+,"tions, and perhaps prove that you have all of them. I have a quite useful computer"
+,"programfordiscoveringrelations,which is generalenoughtoattemptthisproblem"
+,"foranysimpleLiealgebra. Ontheotherhand,themethodsofproofusedhere,based"
+,
+,"on the multiplicity free branching rule for sl , will need considerable modification. n"
+,"ForthenotionofGel‘fand-Tsetlinbasisintheorthogonalandsymplecticgroups,see"
+,[36].
+,
+,Describetherepresentationtheoryoftherestrictedquantumgroupatarootunityin
+,
+•,
+,terms ofdiagrams; in particular find a diagrammatic expressionfor theidempotent
+,ma
+,"in V which picks outthe irrep of high weight m λ , for each high weight."
+,a a<n a a a
+,⊗ U (sl )
+,Kimsolvedthisproblemfor inhisPh.D.thesis[22]. Itwouldbenicetostart q 3
+,P
+,"simply by describing the ‘lowest root of unity’ quotients, in which only the funda-"
+,"mental representations survive. After this, one might learn how to use these cate-"
+,"goriesof trivalent graphsto give a discussion, parallel to that in [3], ofthe modular"
+,tensorcategoriesappearingatrootsofunity.
+,
+,Categorify everything in sight! Bar-Natan’s work [1] on local Khovanov homology
+,
+•,
+,provides a categorification of the U (sl ) theory. Khovanov’s work [18] on a foam q 2
+,
+,"modelfor sl link homologycategorifiesthe U (sl ) theory,although it’s only made 3 q 3"

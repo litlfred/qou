@@ -31,7 +31,7 @@
     "tilting-modules",
     "weyl-module"
   ],
-  "leanRef": "qou:MathlibExt.TiltingSl2.isTilting_iff",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TiltingTL.tilting_modules_tensor_powers",
   "text": "tilting-modules-tensor-powers.md",
   "provenance": "authored"
 }

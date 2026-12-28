@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-action-bring-cone"
   ],
-  "leanRef": "qou:QOU.BringsSurface.DemazureLusztig.T_bringIdeal",
+  "leanRef": "qou:QOU.BringsSurface.DemazureLusztig.hecke_action_bring_cone",
   "text": "hecke-action-bring-cone-proof.md",
   "provenance": "authored"
 }

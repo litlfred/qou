@@ -230,6 +230,22 @@
         "reviewed_at": "2026-12-08T00:06:02.661Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md, -proof.md and euler-char-stability-C.md; Lean trace_id_tower in sibling (exit 0 sorry-free) proves additivity tr(id_{A_{n+1}}) = tr(id_{A_n}) + tr(id_{C_n}) and constancy when complements have trace 0, in the finite-free module model, as the proof says; pivotal-category additivity cited to egno2015; part 2 and doubling (Leray-Serre multiplicativity) argued in the C proof and disclosed as not formalised. Correct."
+      },
+      {
+        "field_hash": {
+          "md": "d208f29369b6",
+          "ts": "62aafe749eaf",
+          "lean": "bd50d0377b1e",
+          "lean_statement": "5680c53965df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "053d4a0473ab0c58d79f173117a870baa357c1c5",
+        "notes": "Reviewed 2026-12-28 at c975fc0845e: statement, proof and Lean agree (bean qou-pzx7)."
       }
     ],
     "proof-rater-strategy-clarity": [

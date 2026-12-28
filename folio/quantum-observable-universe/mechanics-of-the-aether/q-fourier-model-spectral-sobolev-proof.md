@@ -2,7 +2,7 @@ Everything follows from one fact about the sequence $[k]_q$: it grows at least g
 
 *(a)* A diagonal operator with real entries is self-adjoint on its maximal domain, and it is non-negative because its entries $[k]_q^2$ are. Its spectrum is the closure of the set of entries, which is the set $\{[k]_q^2 : k \ge 0\}$ itself, because that set has no finite accumulation point. Since $[-k]_q = -[k]_q$, so that $[-k]_q^2 = [k]_q^2$, and since for $q > 1$ the values $[k]_q^2$ for $k \ge 0$ are distinct, the eigenspace of $[k]_q^2$ is spanned by $z^k$ and $z^{-k}$ when $k \ge 1$, and by $z^0$ when $k = 0$. For $\lambda$ off the spectrum the resolvent is diagonal with entries $(\lambda - [k]_q^2)^{-1}$. These tend to $0$ as $|k| \to \infty$, so the resolvent is the norm limit of its finite-rank truncations, and it is compact.
 
-*(c)* Let $v \in H^1_q$. Writing $|\hat v_k| = (1 + [k]_q^2)^{-1/2} \cdot (1 + [k]_q^2)^{1/2} |\hat v_k|$ and applying Cauchy--Schwarz to the sum over $k$ gives
+*(b)* Let $v \in H^1_q$. Writing $|\hat v_k| = (1 + [k]_q^2)^{-1/2} \cdot (1 + [k]_q^2)^{1/2} |\hat v_k|$ and applying Cauchy--Schwarz to the sum over $k$ gives
 
 ```tex
 \[

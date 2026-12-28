@@ -5,7 +5,7 @@ export default proof({
   title: "Proof of the jet decomposition of the Archimedean realisation",
   uses: [
     "prop:jet-sw-tau-decomposition",
-    "conj:mi-sw-abelianisation",
+    "prop:mi-sw-abelianisation",
     "prop:sw-period-residue-sum",
   ],
   authorNotes: [

@@ -22,7 +22,7 @@
     "casimir",
     "complete-reducibility"
   ],
-  "leanRef": "qou:LieCohomology.whitehead_two",
+  "leanRef": "qou:LieCohomology.whitehead_lemmas",
   "text": "whitehead-lemmas.md",
   "provenance": "authored"
 }

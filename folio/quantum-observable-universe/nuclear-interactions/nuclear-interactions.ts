@@ -378,6 +378,7 @@ export default chapter({
         "hadron-q-self-correction-sign",
         "hadron-q-self-correction-proof",
         "nucleon-elements-gamma-gamma-base",
+        "qbeta-cvc-ward-reading",
         "lowering-operator-pivotal-weight",
         "lowering-operator-pivotal-weight-proof",
         "reversal-forces-bar-invariant-factor",
@@ -484,7 +485,6 @@ export default chapter({
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
       blocks: [
         "atomic-braid-mass-crossing-locality-cpt-intro",
-        "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
         "c-from-color-flavor-swap",
         "cpt-d6-d7-d8-closure-proof",

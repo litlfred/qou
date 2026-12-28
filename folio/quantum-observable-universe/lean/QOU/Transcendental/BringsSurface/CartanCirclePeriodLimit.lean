@@ -8,7 +8,7 @@ import QOU.Transcendental.BringsSurface.CirclePeriodResidue
 For a connection `f(z) dz · H` in one fixed direction `H`, with
 `f = g + ∑ᵢ cᵢ (z - wᵢ)^(nᵢ)`, `g` holomorphic on the disc and every pole `wᵢ` inside the circle
 `γ`, the ordered products around `γ` converge to `exp ((2πi ∑ residues) H)`. This is
-`conj:mi-sw-abelianisation` for a circle `γ`, granted its Cartan hypothesis and with the
+`prop:mi-sw-abelianisation` for a circle `γ`, granted its Cartan hypothesis and with the
 multiplicative integral read as the path-ordered one along `γ`. The Cartan hypothesis, and the
 reduction of the surface-ordered integral to the path-ordered one, are not derived here.
 

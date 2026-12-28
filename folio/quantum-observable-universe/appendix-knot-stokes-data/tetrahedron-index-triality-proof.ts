@@ -5,5 +5,5 @@ export default proof({
   of: "prop:tetrahedron-index-triality",
   title: "Proof: The threefold symmetry of the tetrahedron index",
   uses: ["prop:tetrahedron-index-triality"],
-  lean: { ref: "qou:QOU.QBeta.TetIndexTriality.triality_holds" },
+  lean: { ref: "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_triality" },
 });

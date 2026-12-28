@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tarski1955",
+  "type": "article-journal",
+  "title": "A lattice-theoretical fixpoint theorem and its applications",
+  "author": [
+    {
+      "family": "Tarski",
+      "given": "Alfred"
+    }
+  ],
+  "container-title": "Pacific Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1955
+      ]
+    ]
+  },
+  "volume": "5",
+  "issue": "2",
+  "page": "285-309",
+  "DOI": "10.2140/pjm.1955.5.285",
+  "URL": "https://doi.org/10.2140/pjm.1955.5.285",
+  "note": "verified 2026-12-27 on the MSP article page (title, author, volume, issue, pages, date 1 Jun 1955, DOI)."
+}

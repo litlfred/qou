@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lee2020-eotwash",
+  "type": "article-journal",
+  "title": "New test of the gravitational 1/r^2 law at separations down to 52 μm",
+  "author": [
+    {
+      "family": "Lee",
+      "given": "J. G."
+    },
+    {
+      "family": "Adelberger",
+      "given": "E. G."
+    },
+    {
+      "family": "Cook",
+      "given": "T. S."
+    },
+    {
+      "family": "Fleischer",
+      "given": "S. M."
+    },
+    {
+      "family": "Heckel",
+      "given": "B. R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "124",
+  "page": "101101",
+  "DOI": "10.1103/PhysRevLett.124.101101",
+  "URL": "https://doi.org/10.1103/PhysRevLett.124.101101",
+  "note": "verified 2026-12-27 on the arXiv API record 2002.11761 (title, authors, DOI). Volume, article number and year are from the Lean site and match the DOI."
+}

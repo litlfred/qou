@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pauli-ladder-vacuum-scalar"
   ],
-  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.two_mul_sum_ge",
+  "leanRef": "qou:QOU.Nuclear.PauliLadderVacuumScalar.pauli_ladder_every_item",
   "text": "pauli-ladder-vacuum-scalar-proof.md",
   "provenance": "authored"
 }
