@@ -43,7 +43,7 @@ export default proposition({
   uses: [
     "prop:schur-weyl-eightfold",
   ],
-  lean: { ref: "qou:QOU.EightfoldWay.SymmetricChannelDimension.quadruplet_dim" },
+  lean: { ref: "qou:QOU.EightfoldWay.SymmetricChannelDimension.delta_quartet_every_item" },
   computation: {
     engine: "python+mpmath",
     script:
@@ -54,6 +54,7 @@ export default proposition({
     requires: ["mpmath", "sympy"],
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.EightfoldWay.SymmetricChannelDimension.delta_quartet_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21237." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): **Lean.**  `QOU.EightfoldWay.SymmetricChannelDimension`:\n`quadruplet_dim` (the dimension, as a consequence of the general\n`finrank_homogeneousSubmodule`), `twoI3_quartetPoint` (attained),\n`twoI3_mem_ladder` (closed), `twoI3_odd` (odd) and `twoI3_injOn` (faithful)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): This is the opposite of the situation for the octet, where the weight\nmap is proved non-injective\n([Proposition](#prop:baryon-octet-decomposition))." },
   ],

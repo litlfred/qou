@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:field-sum-quantum-pressure",
   lean: {
-    ref: "qou:QOU.FluidDynamics.FieldSumPressure.causal_truncation",
+    ref: "qou:QOU.FluidDynamics.FieldSumPressure.field_sum_every_item",
     validation: "not_checked",
   },
   title: "The field-sum quantum pressure: finite, causally truncated, and exact under Kron reduction",
@@ -17,6 +17,7 @@ export default proposition({
   cites: ["doyle-snell1984", "lyons-peres2016", "dorfler-bullo2013", "jones1985"],
   tags: ["quantum-pressure", "fluid-dynamics", "electrical-network", "kron-reduction", "divided-powers", "causal-cone"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.FluidDynamics.FieldSumPressure.field_sum_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21237." },
     {
       kind: "note",
       date: "2026-12-07",
