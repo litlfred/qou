@@ -50,10 +50,12 @@ theorem ChamberIntegrals.hasIntegral_loop (a : Fin 5 → ℂ) (s o t : Bool) (k 
         else I.β * (a k.castSucc - a 4)) := by
   have h1 := B.triangulation.hasIntegral_path (exists_isPrim (B.hol a)) (v := I.val a)
     (fun i => I.isPrimAlong_val a i) ((loop o t k).withSign s)
+  have hJ : ∑ j ∈ range (len t), I.jmp a (leave o t k j).1 (leave o t k j).2 = _ :=
+    sum_across (mul_div_cancel₀ I.α three_ne_zero) (mul_div_cancel₀ I.β (by norm_num)) a o t k
   have h2 : (loop o t k).eval ((sides o).diff fun d => I.val a d.1 (midT d.2)) =
       if t then (if o then -1 else 1) * I.α * (5 * a k.castSucc - ∑ c, a c)
         else I.β * (a k.castSucc - a 4) := by
-    rw [Sides.Curve.eval_diff, neg_eq_iff_eq_neg, ← I.sum_jmp a o t k]
+    rw [Sides.Curve.eval_diff, neg_eq_iff_eq_neg, ← hJ]
     refine sum_congr rfl fun j hj => ?_
     have hj' := mem_range.1 hj
     change (sides o).change _ ((sides o).exit (turn o t k j)

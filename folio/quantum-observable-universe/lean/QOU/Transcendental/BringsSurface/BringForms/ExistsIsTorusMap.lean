@@ -34,12 +34,23 @@ theorem exists_isTorusMap {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ}
   -- the changes across the sides are exact modulo `Λ`
   have hs : ∀ (N : ℕ) (g : ℕ → ℂ), ∑ j ∈ range N, ((g j : ℂ) : ℂ ⧸ Λ) =
       ((∑ j ∈ range N, g j : ℂ) : ℂ ⧸ Λ) := fun N g => (map_sum (QuotientAddGroup.mk' Λ) g _).symm
+  have hT : ∀ i f e, f ≠ e → I.val a (nb f i) (cor e) = I.val a i (cor e) + I.jmp a i f :=
+    fun i _ _ hf => I.val_nb a i (corner_ne hf)
   obtain ⟨k, hk⟩ := exists_potential_of_loops (fun i f => ((I.jmp a i f : ℂ) : ℂ ⧸ Λ))
-    (fun i f => by dsimp only; rw [I.jmp_nb]; rfl)
-    (fun i f e he => by dsimp only; rw [hs, I.jmp_orb a i f e he]; rfl)
+    (fun i f => by
+      dsimp only
+      rw [change_nb (J := I.jmp a) (T := fun i e => I.val a i (cor e)) hT]
+      rfl)
+    (fun i f e he => by
+      dsimp only
+      rw [hs, orb_sum (J := I.jmp a) (T := fun i e => I.val a i (cor e)) hT i f e he]
+      rfl)
     (fun t c => by
       dsimp only
-      rw [hs, I.sum_jmp, QuotientAddGroup.eq_zero_iff, neg_mem_iff]
+      have h1 : ∑ j ∈ range (len t), I.jmp a (leave false t c j).1 (leave false t c j).2 = _ :=
+        sum_across (mul_div_cancel₀ I.α three_ne_zero) (mul_div_cancel₀ I.β (by norm_num)) a
+          false t c
+      rw [hs, h1, QuotientAddGroup.eq_zero_iff, neg_mem_iff]
       cases t
       · exact hA c
       · simpa using hB c)

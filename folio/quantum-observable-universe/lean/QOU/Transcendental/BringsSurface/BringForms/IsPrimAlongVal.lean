@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.BringsSurface.CurveTriangulation.ChamberAcross
 import QOU.Transcendental.BringsSurface.BringForms.SideIntegrals
 
 /-!
@@ -50,7 +51,7 @@ noncomputable def val (a : Fin 5 → ℂ) (i : Fin 240) (t : Tri) : ℂ :=
 
 /-- The change across the side `e`. -/
 noncomputable def jmp (a : Fin 5 → ℂ) (i : Fin 240) (e : Fin 3) : ℂ :=
-  if e = 0 then jump (fun j => I.α * (cA j / 3) + I.β * (cB j / 15)) a i else 0
+  across (fun j => I.α / 3 * cA j + I.β / 15 * cB j) a i e
 
 theorem isPrimAlong_val (a : Fin 5 → ℂ) (i : Fin 240) :
     IsPrimAlong (form B.F B.r a) (fun t : Tri => B.S.curvePoint B.s i t) (I.val a i) := by

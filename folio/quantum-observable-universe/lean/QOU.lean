@@ -17951,11 +17951,9 @@ import QOU.Transcendental.BringsSurface.BringForms.BringSetupSubMemAct
 import QOU.Transcendental.BringsSurface.BringForms.CbLApply
 import QOU.Transcendental.BringsSurface.BringForms.ExistsIsTorusMap
 import QOU.Transcendental.BringsSurface.BringForms.IsPrimAlongVal
-import QOU.Transcendental.BringsSurface.BringForms.JmpNb
-import QOU.Transcendental.BringsSurface.BringForms.JmpOrb
 import QOU.Transcendental.BringsSurface.BringForms.MidTSelf
 import QOU.Transcendental.BringsSurface.BringForms.NbEq
-import QOU.Transcendental.BringsSurface.BringForms.SumJmp
+import QOU.BringsSurface.CurveTriangulation.ChamberAcross
 import QOU.Transcendental.BringsSurface.BringForms.ValNb
 import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupCoordOneNe
 import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupExistsConj

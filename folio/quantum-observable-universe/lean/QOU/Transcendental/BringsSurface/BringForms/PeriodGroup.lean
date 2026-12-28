@@ -85,7 +85,9 @@ theorem period_mem {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ} {u : X.X → ℂ}
       exact h2 _ _
     rw [sum_congr rfl h4, sum_range_sub fun j => κ (enter false t k j).1 (cor 0), enter_len,
         sub_self]
-  rw [I.sum_jmp, QuotientAddGroup.eq_zero_iff, neg_mem_iff] at h3
+  have h4 : ∑ j ∈ range (len t), I.jmp a (leave false t k j).1 (leave false t k j).2 = _ :=
+    sum_across (mul_div_cancel₀ I.α three_ne_zero) (mul_div_cancel₀ I.β (by norm_num)) a false t k
+  rw [h4, QuotientAddGroup.eq_zero_iff, neg_mem_iff] at h3
   cases t
   · exact h3
   · simpa using h3
