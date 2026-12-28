@@ -154,6 +154,22 @@
         },
         "reviewed_tree": "ab744662cd5eede97e9a0cb69b6a003d9a6fecf0",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "928d31c0af95",
+          "ts": "47d2ef9f9d4e",
+          "lean": "3966bbe44898",
+          "lean_statement": "8f6385d9a0ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "af0783388695a209ad99fdc1721abecf0feac6c9",
+        "evidence": "The theorem named in lean.ref states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [
