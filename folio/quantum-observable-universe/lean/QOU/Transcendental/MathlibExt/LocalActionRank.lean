@@ -1,5 +1,4 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import MathlibExt.LocalActionJet
+import QOU.Transcendental.MathlibExt.LocalActionRank.EventuallyEquiv
 
 /-!
 # The orbit map of a local group action has constant rank
@@ -12,6 +11,8 @@ Fix `a` and differentiate `A (a, A (b, o)) = A (m (a, b), o)` in `b` at `b = 0`.
 the orbit map at `a`, after the derivative of `b ↦ m (a, b)`, is the derivative of the orbit map at
 `0`, followed by the derivative of `u ↦ A (a, u)`. For `a = 0` the two factors are the identity, so
 they are invertible for `a` near `0`.
+
+Archimedean step: T3 `MathlibExt.LocalAction.finrank_range_orbit`
 -/
 
 namespace MathlibExt.LocalAction
@@ -20,37 +21,6 @@ open Filter Topology Module
 
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup E]
   [NormedSpace ℝ E] {A : V × E → E} {m : V × V → V} {o : E}
-
-/-- If `T ∘ w = u ∘ S` with `u`, `w` invertible, then `T` and `S` have the same rank. -/
-theorem finrank_range_eq_of_comp {T S : V →L[ℝ] E} (u : E ≃L[ℝ] E) (w : V ≃L[ℝ] V)
-    (h : T.comp (w : V →L[ℝ] V) = (u : E →L[ℝ] E).comp S) :
-    finrank ℝ (LinearMap.range T.toLinearMap) = finrank ℝ (LinearMap.range S.toLinearMap) := by
-  have h1 : LinearMap.range T.toLinearMap =
-      (LinearMap.range S.toLinearMap).map u.toLinearEquiv.toLinearMap := by
-    ext y
-    constructor
-    · rintro ⟨x, rfl⟩
-      refine ⟨S (w.symm x), ⟨_, rfl⟩, ?_⟩
-      have := DFunLike.congr_fun h (w.symm x)
-      change T (w (w.symm x)) = u (S (w.symm x)) at this
-      rw [w.apply_symm_apply] at this
-      exact this.symm
-    · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
-      exact ⟨w x, DFunLike.congr_fun h x⟩
-  rw [h1]
-  exact LinearEquiv.finrank_map_eq u.toLinearEquiv _
-
-omit [NormedSpace ℝ V] in
-theorem continuousAt_comp_right {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G] {B : V → F →L[ℝ] G} {a : V} (hB : ContinuousAt B a)
-    (i : E →L[ℝ] F) : ContinuousAt (fun a => (B a).comp i) a :=
-  ((ContinuousLinearMap.compL ℝ E F G).flip i).continuous.continuousAt.comp hB
-
-omit [NormedSpace ℝ V] in
-theorem eventually_equiv [CompleteSpace E] {B : V → E →L[ℝ] E} (hB : ContinuousAt B 0)
-    (h0 : B 0 = ContinuousLinearMap.id ℝ E) :
-    ∀ᶠ a in 𝓝 0, ∃ u : E ≃L[ℝ] E, (u : E →L[ℝ] E) = B a :=
-  hB.eventually (by rw [h0]; exact ContinuousLinearEquiv.nhds (ContinuousLinearEquiv.refl ℝ E))
 
 /-- **The orbit map has constant rank near the unit.** -/
 theorem finrank_range_orbit [CompleteSpace V] [CompleteSpace E] (hA : ContDiffAt ℝ 2 A (0, o))

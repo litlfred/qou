@@ -1,9 +1,4 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.MeasureTheory.Function.Jacobian
+import QOU.Transcendental.MathlibExt.ConstantRank.ContinuousAtCompProd
 
 /-!
 # The image of a map of constant rank
@@ -17,6 +12,8 @@ kernel. The map `(P ∘ f, q)` has an invertible derivative at `a`, so it is a c
 chart, a vector tangent to the second factor has no component in the image of `P`. The rank is
 constant, so the derivative of `f` kills this vector. So `f` depends only on the first factor, and
 its image is the image of a map from a space of smaller dimension. That image has measure zero.
+
+Archimedean step: T3 `MathlibExt.ConstantRank.exists_compact_interior_image_eq_empty`
 -/
 
 namespace MathlibExt.ConstantRank
@@ -25,43 +22,6 @@ open Filter Topology Module MeasureTheory
 
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-
-/-- A map that factors differentiably through a proper quotient has an image with empty interior. -/
-theorem interior_image_eq_empty {R : Type*} [NormedAddCommGroup R] [NormedSpace ℝ R]
-    [FiniteDimensional ℝ R] (hR : finrank ℝ R < finrank ℝ E) (P : E →L[ℝ] R)
-    {φ : R → E} {s : Set R} (hφ : ∀ y ∈ s, DifferentiableAt ℝ φ y) :
-    interior ((fun e => φ (P e)) '' (P ⁻¹' s)) = ∅ := by
-  let _ : MeasurableSpace E := borel E
-  have : BorelSpace E := ⟨rfl⟩
-  let μ : Measure E := Measure.addHaar
-  have h0 : μ ((fun e => φ (P e)) '' (P ⁻¹' s)) = 0 := by
-    refine addHaar_image_eq_zero_of_det_fderivWithin_eq_zero μ
-      (f' := fun e => (fderiv ℝ φ (P e)).comp P)
-      (fun e he => ((hφ _ he).hasFDerivAt.comp e P.hasFDerivAt).hasFDerivWithinAt) fun e _ => ?_
-    by_contra h
-    have h1 : LinearMap.ker ((fderiv ℝ φ (P e)).comp P).toLinearMap = ⊥ := by
-      by_contra h2
-      exact h (LinearMap.det_eq_zero_iff_ker_ne_bot.mpr h2)
-    have h2 : Function.Injective P := fun x y hxy => LinearMap.ker_eq_bot.mp h1 (by
-      change fderiv ℝ φ (P e) (P x) = fderiv ℝ φ (P e) (P y)
-      rw [hxy])
-    exact absurd (LinearMap.finrank_le_finrank_of_injective (f := P.toLinearMap) h2)
-      (not_le.mpr hR)
-  exact (isOpen_interior.measure_eq_zero_iff μ).mp (measure_mono_null interior_subset h0)
-
-omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ E] in
-theorem continuousAt_comp_prod {R N : Type*} [NormedAddCommGroup R] [NormedSpace ℝ R]
-    [NormedAddCommGroup N] [NormedSpace ℝ N] (P : E →L[ℝ] R) (q : V →L[ℝ] N) {A : V → V →L[ℝ] E}
-    {a : V} (hA : ContinuousAt A a) : ContinuousAt (fun b => (P.comp (A b)).prod q) a := by
-  have h1 : (fun b => (P.comp (A b)).prod q) = fun b =>
-      (((ContinuousLinearMap.inl ℝ R N).comp P).comp (A b)) +
-        (ContinuousLinearMap.inr ℝ R N).comp q := by
-    funext b
-    ext v <;> simp
-  rw [h1]
-  exact ((ContinuousLinearMap.compL ℝ V E (R × N)
-    ((ContinuousLinearMap.inl ℝ R N).comp P)).continuous.continuousAt.comp hA).add
-      continuousAt_const
 
 /-- **The image of a map of constant rank.** -/
 theorem exists_compact_interior_image_eq_empty {f : V → E} {a : V} (hf : ContDiffAt ℝ 1 f a)

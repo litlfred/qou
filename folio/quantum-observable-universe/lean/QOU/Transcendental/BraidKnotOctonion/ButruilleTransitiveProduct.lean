@@ -1,4 +1,4 @@
-import BraidKnotOctonion.ButruilleTransitiveSpan
+import QOU.Transcendental.BraidKnotOctonion.ButruilleTransitiveSpan
 
 /-!
 # Transitive groups of dimension at most 7 contain a local copy of `S³ × S³`
@@ -12,6 +12,8 @@ manifold is near this point the group `S³ × S³`. This is the case of Butruill
 ## References
 
 * J.-B. Butruille, *Homogeneous nearly Kähler manifolds*, §5.
+
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.exists_so3_prod_of_finrank_le_seven`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
