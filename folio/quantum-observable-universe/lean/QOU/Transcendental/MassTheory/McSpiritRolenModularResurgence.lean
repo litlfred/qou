@@ -131,7 +131,7 @@ change from them is listed above. Added 2026-11-29.
 group is `SL₂(ℤ)` and `Γ₀(N) ⊂ SL₂(ℤ)`, as in the source; Gevrey constants and the geodesic
 parameter are real.
 
-The named hypothesis `McSpiritRolenCor16` is stated for an abstract `ResurgenceTheory`; no axiom,
+The form `McSpiritRolenCor16`, which nothing assumes, is stated for an abstract `ResurgenceTheory`; no axiom,
 no `sorry`. For the concrete notions of (f) the corollary is proved: `mcSpirit_rolen_corollary_1_6`,
 in `McSpiritRolenModularResurgence/Corollary16.lean`.
 
@@ -318,9 +318,10 @@ def McSpiritRolenCor16c (R : ResurgenceTheory) : Prop :=
       ∀ z ∈ upperHalf, type6 z = type6Singular z + R.medianResum φ (π / 2) z) ∧
   IsHolQMF type6 1 Set.univ (fun _ => 1)
 
-/-- **McSpirit–Rolen, Corollary 1.6** (named hypothesis): (a), (b) and (c).
-
-Cited result: arxiv-2505.00799v2#corollary:1.6 -/
+/-- The form of McSpirit–Rolen, Corollary 1.6, for an abstract `ResurgenceTheory`: (a), (b) and (c).
+Nothing assumes it. The corollary is proved for the concrete notions of a modular resurgent series and
+of a median sum: `mcSpirit_rolen_corollary_1_6`, in `McSpiritRolenModularResurgence/Corollary16.lean`.
+That theorem carries the link to the cited result. -/
 def McSpiritRolenCor16 (R : ResurgenceTheory) : Prop :=
   McSpiritRolenCor16a R ∧ McSpiritRolenCor16b R ∧ McSpiritRolenCor16c R
 
