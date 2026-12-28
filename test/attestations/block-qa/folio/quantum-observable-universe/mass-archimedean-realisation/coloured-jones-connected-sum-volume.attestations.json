@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume",
+    "path": "folio/quantum-observable-universe/mass-archimedean-realisation/coloured-jones-connected-sum-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a5b19cb7886d",
+          "ts": "b72a11cbd58b",
+          "lean": "e23438c0ac29",
+          "lean_statement": "7920382872f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "77b7572c46611fb8fd8e4309b7d2097078d4a1da",
+        "evidence": "Compared with volume_conjecture_connectedSums. Part 1 is the first conjunct (every commutative ring, unit r = q^{1/4}, N >= 1); existence of connected sums is the second; the third is the limit and non-vanishing by induction on VolumeSum, whose generators are the figure-eight braid, the Borromean braid, torus braids and the unknot with volumes 2 Cl2(pi/3), 8 Cl2(pi/2), 0, 0. The four proof steps are colouredJones_split, colouredJonesR3_connectedSum, exists_connectedSum and the induction. The non-hyperbolicity of composite knots is stated as a remark and not claimed in Lean."
+      }
+    ]
+  }
+}

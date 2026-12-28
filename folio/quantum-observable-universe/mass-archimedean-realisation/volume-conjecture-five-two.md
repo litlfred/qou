@@ -29,11 +29,11 @@ $$
 
 $$
 N^2 q\, J_N \;=\; S \cdot (T - \varphi) + E, \qquad
-S = \sum_{l<N} (q)_l^2\, (\bar q)_l, \quad T = \sum_{j<N} (q)_j, \quad \varphi = \sum_{j<N/6} (q)_j .
+S = \sum_{l<N} (q)_l^2\, (\bar q)_l, \quad T = \sum_{j<N} (q)_j, \quad \varphi = \sum_{j<\lfloor N/6 \rfloor} (q)_j .
 $$
 
 The factor $|1-q^j| = 2\sin(\pi j/N)$ is at most $1$ for $j \le N/6$ and for $j \ge 5N/6$, and at least $1$ in between. So $|(q)_l|$ decreases, then increases, then decreases.
-Together with $|(q)_l|\,|(q)_{N-1-l}| = N$ this bounds every term that was left out by $N^3$ times some $|(q)_l|^2$, and it gives
+Together with $|(q)_l|\,|(q)_{N-1-l}| = N$ this bounds every term that was left out by $N^3 \sum_l |(q)_l|^2$, and it gives
 
 $$
 |\varphi| \le N, \qquad |E| \le 2 N^5 \sum_{l<N} |(q)_l|^2 = 2N^5\, \langle 4_1 \rangle_N .
@@ -58,7 +58,8 @@ $$
 $$
 
 The critical point $\tau_0 = t_0 + i\eta$ satisfies $(1-X)^3 = -X$ with $X = e^{2\pi i \tau_0}$. On the line $\operatorname{Im}\tau = \eta$ the
-derivative of $\operatorname{Re}\Psi$ changes sign once, so $\operatorname{Re}\Psi$ has its only maximum at $\tau_0$. Laplace's method gives $|S| \sim c\, N^2 e^{N \operatorname{Re}\Psi(\tau_0)}$ with
+derivative of $\operatorname{Re}\Psi$ in the direction of the line is $2\pi\eta + 3\log|1-e^{2\pi i\tau}|$, which grows with the distance of $\operatorname{Re}\tau$ from the nearest integer. So
+$\operatorname{Re}\Psi$ has its only maximum over $-\tfrac12 \le \operatorname{Re}\tau \le 1$ at $\tau_0$. Laplace's method gives $|S| \sim c\, N^2 e^{N \operatorname{Re}\Psi(\tau_0)}$ with
 $c > 0$, once the other sides are shown to be smaller. The vertical sides are at most $e^{\pi \eta N}$ up to a power of $N$, and $\pi\eta$ is the value of $\operatorname{Re}\Psi$ at the end $1 + i\eta$ of the line, which is
 below the maximum. The lower side can be moved down until its contribution is at most $e^{\varepsilon N}$ up to a power of $N$, for any $\varepsilon > 0$.
 

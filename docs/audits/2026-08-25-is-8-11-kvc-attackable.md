@@ -1,6 +1,6 @@
 # Is KVC for 8₁₁ attackable with existing infrastructure?
 
-**Date:** 2026-08-25 · **PR:** [#5765](https://github.com/litlfred/qou/pull/5765) · **Bean:** `qou-b5h9`
+**Date:** 2026-08-25, updated 2026-12-28 (section 7) · **PR:** [#5765](https://github.com/litlfred/qou/pull/5765) · **Bean:** `qou-b5h9`
 
 Owner question, after the KVC discharge survey found 8₁₁ the one genuinely open case
 among the knots QOU takes volumes of.
@@ -175,3 +175,35 @@ open conjecture seeded by volume matching.
    against the volume**. The 19-in-1200 measurement is why.
 3. **Only then** run the tower to N ≈ 61–79 (10–50 min) and Richardson-extrapolate. Expect
    ~1 % — a **two-significant-figure numerical check, not a proof.**
+
+## 7. Update 2026-12-28: how far the proof for 5₂ goes
+
+Section 5 says that the corpus proves the volume conjecture only by a squeeze of a positive sum. That is no longer so. The case of 5₂ is proved in Lean without a positive
+sum and without a hypothesis: `QOU.Mass.FiveTwoVolume.volume_conjecture_fiveTwo_diagram`
+([module directory](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoVolume)). The question here is which steps of that proof carry over to 8₁₁.
+
+**Literature.** No proof of the volume conjecture for 8₁₁, or for any other knot with eight crossings, was found in a search up to December 2026. The published cases with at most
+seven crossings are listed in [the statement of the conjecture](../../folio/quantum-observable-universe/mass-archimedean-realisation/kashaev-volume-conjecture.md).
+
+| Step for 5₂ | What it uses | For 8₁₁ |
+|---|---|---|
+| Explicit sum for `J_N` | the twist-knot formula of Masbaum (`eval_cj_fiveTwo`) | **missing.** 8₁₁ is not a twist knot. The corpus has the state sum of a diagram, but no sum over `q`-factorials for it |
+| Double sum to a product `S (T - φ) + E` | `q`-Vandermonde at a root of unity (`fiveTwo_sum`, `fiveTwo_single`) | **missing.** The step works because the inner sum of the formula for 5₂ is a `q`-Vandermonde sum. Already the twist knots with more twists have further inner sums, and no reduction to one variable is known here |
+| `E` is negligible | the figure-eight invariant bounds it, and `Vol(4₁) < Vol(5₂)` | depends on the first two steps |
+| Contour integral in one variable | `contour_formula`, for the recursion of `S` | the interpolation of `(q)_l` in `QOU.MathlibExt.CyclicPoch` holds for every `N` and can be reused; a sum in several variables needs a contour in several variables |
+| One maximum on a horizontal line | the derivative of `Re Ψ` is explicit (`re_phase_lt`) | this replaces the homotopy of Ohtsuki and Yokota for 5₂. It is special to one variable |
+| Critical value is the volume | `two_pi_re_phase` | the volume of 8₁₁ is defined (`IsFoldedVolume`), but no phase function is available to compare it with |
+
+So the proof stops at the first row. Without an explicit sum there is no phase function, and none of the later steps can start.
+
+**Why one variable is not to be expected.** The shape of the tetrahedra of 5₂ is the root of a cubic, and the critical equation of `Ψ` is that cubic. For the 2-bridge knot `27/10` Riley's polynomial for parabolic
+representations has degree 13 and factors over the rationals into irreducible polynomials of degrees 3 and 10. (Exact computation in sympy, exploratory and not in Lean.) This does not exclude a sum in one variable. But unless the complete
+hyperbolic structure belongs to the factor of degree 3, the critical equation would have degree at least 10.
+
+**What would have to be proved first**, in this order:
+
+1. a formula for the coloured Jones polynomials of the diagram of 8₁₁ as a finite sum of products of `q`-binomials, over a commutative ring;
+2. its reduction at a root of unity to as few variables as possible;
+3. a saddle point estimate in that number of variables, with a contour that contains the critical point.
+
+The statement itself is `QOU.Core.LayeredGluing.EightElevenVolumeConjecture`. It stays open.
