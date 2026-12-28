@@ -1224,5 +1224,75 @@ theorem multi_source_ladder_uniform (β k : ℕ → K) (ν θ lam B : K)
           exact le_of_le_of_eq hsum1 hrefl
       _ ≤ θ * B := hlast
 
+/-- **The tail of the shell ladder collapses, all parts.** `rungBound ν P k n` is the composed
+bound `B_n`, with `B_0 = P` and `B_{n+1} = B_n² / (ν k_{n+1})`; `rungBound2` is its analogue for
+two sources.
+(1) One rung driven by a constant force stays below `F / (ν k)`.
+(2) A family of rungs, each driven by the square of the rung below, stays below `B_n`.
+(3) If moreover `B_n ≤ θ ν k_{n+1}`, the bound is `θⁿ P`.
+(4) With two sources of weights `1` and `γ`: the equilibrium of one rung, the composed bound of
+the family, and decay of the pairwise maxima by `θ`; with every pair of rungs coupled with
+weight `λ^{n-m-1}`: the equilibrium of one rung, and suppression by `θ` beyond the band. -/
+theorem shell_tail_collapse (k : ℕ → K) (δ ν : K) (hδ : 0 ≤ δ) (hν : 0 < ν)
+    (hk : ∀ n, 0 < k n) (hδk : ∀ n, δ * (ν * k n ^ 2) ≤ 1) :
+    (∀ (n : ℕ) (u : ℕ → K) (F : K), 0 ≤ F → u 0 = 0 →
+      (∀ t, u (t + 1) ≤ u t + δ * (k n * F - ν * k n ^ 2 * u t)) →
+      ∀ t, u t ≤ F / (ν * k n)) ∧
+    (∀ (u : ℕ → ℕ → K) (P : K), (∀ n t, 0 ≤ u n t) → (∀ n, u (n + 1) 0 = 0) →
+      (∀ t, u 0 t ≤ P) →
+      (∀ n t, u (n + 1) (t + 1) ≤ u (n + 1) t
+        + δ * (k (n + 1) * u n t ^ 2 - ν * k (n + 1) ^ 2 * u (n + 1) t)) →
+      (rungBound ν P k 0 = P ∧
+        ∀ n, rungBound ν P k (n + 1) = rungBound ν P k n ^ 2 / (ν * k (n + 1))) ∧
+      (∀ n t, u n t ≤ rungBound ν P k n) ∧
+      ∀ θ : K, 0 ≤ θ → θ ≤ 1 → (∀ n, rungBound ν P k n ≤ θ * (ν * k (n + 1))) →
+        ∀ n t, u n t ≤ θ ^ n * P) ∧
+    ((∀ (n : ℕ) (u : ℕ → K) (P₁ P₂ γ : K), 0 ≤ γ → u 0 = 0 →
+        (∀ t, u (t + 1) ≤ u t
+          + δ * (k n * (P₁ ^ 2 + γ * P₂ ^ 2) - ν * k n ^ 2 * u t)) →
+        ∀ t, u t ≤ (P₁ ^ 2 + γ * P₂ ^ 2) / (ν * k n)) ∧
+      (∀ (u : ℕ → ℕ → K) (P₀ P₁ γ : K), 0 ≤ γ → (∀ n t, 0 ≤ u n t) →
+        (∀ n, u (n + 2) 0 = 0) → (∀ t, u 0 t ≤ P₀) → (∀ t, u 1 t ≤ P₁) →
+        (∀ n t, u (n + 2) (t + 1) ≤ u (n + 2) t
+          + δ * (k (n + 2) * (u (n + 1) t ^ 2 + γ * u n t ^ 2)
+             - ν * k (n + 2) ^ 2 * u (n + 2) t)) →
+        ∀ n t, u n t ≤ rungBound2 ν P₀ P₁ γ k n) ∧
+      (∀ (β : ℕ → K) (θ γ : K), 0 ≤ θ → θ ≤ 1 → 0 ≤ γ → (∀ j, 0 ≤ β j) →
+        (∀ j, β (j + 2) ≤ (β (j + 1) ^ 2 + γ * β j ^ 2) / (ν * k (j + 2))) →
+        (∀ j, (1 + γ) * max (β j) (β (j + 1)) ≤ θ * (ν * k (j + 2))) →
+        ∀ m, max (β (2 * m)) (β (2 * m + 1)) ≤ θ ^ m * max (β 0) (β 1)) ∧
+      (∀ (n : ℕ) (u β : ℕ → K) (lam : K), 0 ≤ lam → u 0 = 0 →
+        (∀ t, u (t + 1) ≤ u t
+          + δ * (k n * (∑ m ∈ Finset.range n, lam ^ (n - 1 - m) * β m ^ 2)
+            - ν * k n ^ 2 * u t)) →
+        ∀ t, u t ≤ (∑ m ∈ Finset.range n, lam ^ (n - 1 - m) * β m ^ 2) / (ν * k n)) ∧
+      (∀ (β : ℕ → K) (θ lam B : K), 0 ≤ θ → θ ≤ 1 → 0 ≤ lam → lam < 1 → (∀ n, 0 ≤ β n) →
+        β 0 ≤ B →
+        (∀ n, 1 ≤ n → β n
+          ≤ (∑ m ∈ Finset.range n, lam ^ (n - 1 - m) * β m ^ 2) / (ν * k n)) →
+        (∀ n, 1 ≤ n → B ≤ θ * ((1 - lam) * (ν * k n))) →
+        ∀ n, 1 ≤ n → β n ≤ θ * B)) := by
+  refine ⟨fun n u F hF h0 hs => rung_equilibrium_forced u δ F ν (k n) hδ hν (hk n) hF (hδk n) h0 hs,
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro u P hnn h0 hP hs
+    refine ⟨⟨rfl, fun n => rfl⟩, trajectory_ladder_bounds u k δ ν P hδ hν hk hnn
+      (fun n => hδk (n + 1)) h0 hP hs, fun θ hθ _ hsub => ?_⟩
+    exact trajectory_tail_collapse u k δ ν P θ hδ hν hk hθ ((hnn 0 0).trans (hP 0)) hnn
+      (fun n => hδk (n + 1)) h0 hP hs hsub
+  · intro n u P₁ P₂ γ hγ h0 hs
+    exact rung_equilibrium_two_source u δ P₁ P₂ γ ν (k n) hδ hν (hk n) hγ (hδk n) h0 hs
+  · intro u P₀ P₁ γ hγ hnn h0 hP0 hP1 hs
+    exact trajectory_two_source_bounds u k δ ν γ P₀ P₁ hδ hν hγ hk hnn
+      (fun n => hδk (n + 2)) h0 hP0 hP1 hs
+  · intro β θ γ hθ hθ1 hγ hβ hrec hsub
+    exact two_source_ladder_collapse β (fun j => k (j + 2)) ν θ γ hθ hθ1 hν hγ
+      (fun j => hk _) hβ hrec hsub
+  · intro n u β lam hl h0 hs
+    exact rung_equilibrium_forced u δ _ ν (k n) hδ hν (hk n)
+      (Finset.sum_nonneg fun m _ => mul_nonneg (pow_nonneg hl _) (sq_nonneg _)) (hδk n) h0 hs
+  · intro β θ lam B hθ hθ1 hl0 hl1 hβ hB hrec hsub
+    exact multi_source_ladder_uniform β k ν θ lam B hθ hθ1 hν hl0 hl1 hk hβ hB
+      ((hβ 0).trans hB) hrec hsub
+
 end QOU.FluidDynamics.PhysicalLayerLeray
 
