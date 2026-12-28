@@ -133,6 +133,20 @@
         },
         "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
         "evidence": "Only the sentence on hyperbolic knots changed: it now links to thm:complex-volume-cusped, which Lean proves for every manifold with cusps. The proposition and its Lean statement are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "39d7fbd16370",
+          "ts": "2b3e9f023762"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
+        "evidence": "Only the label of a linked theorem changed (thm:complex-volume-finite-volume). The statement still matches the Lean statement."
       }
     ],
     "proof-statement-integrity": [

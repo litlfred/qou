@@ -3,24 +3,24 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped-proof",
-    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped-proof"
+    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-finite-volume-proof",
+    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-finite-volume-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "fd3f560c99e4",
-          "ts": "a4db589efba8"
+          "md": "36b0e884ff62",
+          "ts": "e78b2686c211"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:clear-stalled-items-2026-12-27",
+          "id": "agent:clear-stalled-items-2026-12-28",
           "version": "v1"
         },
-        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
-        "evidence": "Read against Lean. Statement: exists_rogers_eq_complexVolume (free action, fundamental domain of finite volume, no compact set meets every orbit, any value x of IsChernSimons). Proof steps 1 to 5 agree with Kleinian.exists_integral_cycle, exists_sum_sub_mem_rel, CuspSystem.exists_developed, CuspSystem.exists_degree, sum_wint_of_degree, DevelopedGluing.exists_extendedClass. Axioms: propext, Classical.choice, Quot.sound."
+        "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
+        "evidence": "Same steps as in Lean: ideal points (IdealOrbits, exists_idealOrbit, eq_one_of_fixes_orbit), ideal cycle (exists_integral_cycle with cusps, exists_idealCycle_of_compact without), gluing (exists_gluing_of_cycle, IdealOrbits.exists_developed), degree one (exists_degree, exists_idealCycle_degree_one), sum over flags (exists_labelData, im_value), Dehn invariant (exists_dep_of_cyclic, sum_alternating_eq_zero_of_dep)."
       }
     ]
   }

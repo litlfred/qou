@@ -3,24 +3,24 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped",
-    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-cusped"
+    "id": "folio/quantum-observable-universe/appendix-surreals/complex-volume-finite-volume",
+    "path": "folio/quantum-observable-universe/appendix-surreals/complex-volume-finite-volume"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "e5c99e864c72",
-          "ts": "1e06d3425670"
+          "md": "efd6ccb049c1",
+          "ts": "7621794978ed"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:clear-stalled-items-2026-12-27",
+          "id": "agent:clear-stalled-items-2026-12-28",
           "version": "v1"
         },
-        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
-        "evidence": "Read against Lean. Statement: exists_rogers_eq_complexVolume (free action, fundamental domain of finite volume, no compact set meets every orbit, any value x of IsChernSimons). Proof steps 1 to 5 agree with Kleinian.exists_integral_cycle, exists_sum_sub_mem_rel, CuspSystem.exists_developed, CuspSystem.exists_degree, sum_wint_of_degree, DevelopedGluing.exists_extendedClass. Axioms: propext, Classical.choice, Quot.sound."
+        "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
+        "evidence": "Lean exists_rogers_eq_complexVolume: for a countable subgroup of SL(2,C) that acts freely with a fundamental domain D of finite volume and every Chern-Simons value x, there is beta in extendedBloch with rogers beta = i (Vol + i x) modulo pi^2. No compactness or triangulation hypothesis. Discrete torsion-free subgroups of finite covolume satisfy the hypotheses by exists_isFundamentalDomain_of_torsionFree."
       }
     ]
   }

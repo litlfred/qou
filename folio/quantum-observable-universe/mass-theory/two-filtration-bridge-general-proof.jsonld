@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general",
     "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation",
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-cusped"
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general",
   "text": "two-filtration-bridge-general-proof.md",

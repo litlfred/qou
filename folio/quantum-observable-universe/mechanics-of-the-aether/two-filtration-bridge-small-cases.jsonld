@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
     "papers/quantum-observable-universe/blocks/prop-figure-eight-chern-simons-zero",
-    "papers/quantum-observable-universe/blocks/thm-complex-volume-cusped"
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
     "references/thurston1978"
