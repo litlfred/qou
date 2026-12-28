@@ -61,12 +61,13 @@ theorem partition_three (p : Nat.Partition (2 + 1)) :
   · exact Or.inl (Nat.Partition.ext he)
 
 theorem shape_hook : shape hook = hookShape 1 := by
-  have h : ∀ (l l' : List ℕ) (hl : l.Pairwise (· ≥ ·)) (hl' : l'.Sorted (· ≥ ·)), l = l' →
+  have h : ∀ (l l' : List ℕ) (hl : l.SortedGE) (hl' : l'.SortedGE), l = l' →
       YoungDiagram.ofRowLens l hl = YoungDiagram.ofRowLens l' hl' := by
     rintro l _ hl hl' rfl; rfl
-  exact Subtype.ext (h _ _ (Multiset.pairwise_sort _ _) (hookRows_sorted 1)
-    (List.eq_of_perm_of_sorted (Multiset.coe_eq_coe.1 (Multiset.sort_eq _ _))
-      (Multiset.pairwise_sort _ _) (hookRows_sorted 1)))
+  exact Subtype.ext (h _ _ (List.sortedGE_iff_pairwise.2 (Multiset.pairwise_sort _ _))
+    (List.sortedGE_iff_pairwise.2 (hookRows_sorted 1))
+    (List.Perm.eq_of_pairwise' (Multiset.pairwise_sort _ _) (hookRows_sorted 1)
+      (Multiset.coe_eq_coe.1 (Multiset.sort_eq _ _))))
 
 /-- `x_{(2,1)} = 1 + σ_0`. -/
 theorem xl_hook : xl K q hook = 1 + σ K q 2 0 := by
