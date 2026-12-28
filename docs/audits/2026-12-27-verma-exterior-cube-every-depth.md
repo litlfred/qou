@@ -194,6 +194,51 @@ step 2 only on (i, λ, n), so the two series agree up to rescaling rows and colu
 
 So the Sears step is done. What fails is the input to it: the q-6j closed form, with its
 normalisations, at every depth.
+
+### Scalings at both endpoints, without the closed form (Leonard-pair argument, 2026-12-28)
+
+Let A = Ω₁₂ and A* = Ω₂₃ act on the depth-n highest-weight space H_n.
+1. **dim H_n = n + 1 at both endpoints.** At λ = −1 the Verma module is irreducible. At λ = n,
+   E e_k = [k][λ − k + 1] e_{k−1} is nonzero for 1 ≤ k ≤ n, so on depths ≤ n the structure is the
+   generic one (this is the identification with V_ℓ used above). Hence E is onto from depth n to
+   depth n − 1.
+2. **Eigenbases exist.** The eigenvalues of A are the Casimir values on M(2λ − 2i), affine in
+   θ_i = b^{−i} + b^{i−2λ−1}, i = 0, …, n. They are pairwise distinct at λ = −1
+   (b^{−i} + b^{i+1}) and at λ = n, where b^{−i} = b^{i′−2n−1} would need i + i′ = 2n + 1.
+   So A is diagonalisable at both endpoints. Its eigenvectors are the L_i, they depend
+   holomorphically on t through the Riesz projectors, and no explicit construction is needed. The
+   same holds for A* and the R_j.
+3. **Leonard pair at both endpoints.** Wherever the q-Racah form holds, A* acts tridiagonally in the
+   L-basis. The products of its off-diagonal entries do not depend on the basis, and they equal the
+   q-Racah recurrence products A_k C_{k+1}:
+   - A_k = (1−αb^{k+1})(1−αβb^{k+1})(1−βδb^{k+1})(1−γb^{k+1}) / ((1−αβb^{2k+1})(1−αβb^{2k+2}));
+   - C_k = b(1−b^k)(1−βb^k)(γ−αβb^k)(δ−αb^k) / ((1−αβb^{2k})(1−αβb^{2k+1})).
+
+   At λ = −1 (α = β = 1, γ = b^{−n−1}, δ = b^{n+1}) and at λ = n (α = β = γ = δ = b^{−n−1}), every
+   factor is nonzero for 0 ≤ k ≤ n − 1 in A_k and 1 ≤ k ≤ n in C_k: each exponent avoids 0 in that
+   range. Tridiagonality is a closed condition, so it persists at the endpoints by continuity. So
+   (A, A*) is an irreducible tridiagonal pair, and with the symmetric statement a Leonard pair, at
+   both endpoints.
+4. **Hence the scalings are nonzero.** In a Leonard system, E*₀E_i ≠ 0 and E₀E*_j ≠ 0 for all i and
+   j (Terwilliger, "Two linear transformations each tridiagonal with respect to an eigenbasis of the
+   other", Linear Algebra Appl. 330 (2001) 149–203). That says exactly that C_{0,i} ≠ 0 and
+   C_{j,0} ≠ 0, so the normalisation N = D_r C D_c is invertible at t = q^n and t = q^{−1}, at every
+   depth.
+
+### Remaining citation: the q-Racah form itself
+
+Both N(t) and the q-Racah matrix are rational in t. At t = q^ℓ for integer ℓ ≥ n, the depth-n
+highest-weight space is that of V_ℓ^{⊗3}, compatibly with Ω₁₂ and Ω₂₃. There the normalised matrix
+is the finite-dimensional q-6j symbol, which Kirillov–Reshetikhin identify with q-Racah polynomials.
+(The q-Racah polynomials were introduced as these 6j symbols by Askey–Wilson, SIAM J. Math. Anal. 10
+(1979) 1008–1016.) Two rational functions that agree at infinitely many points are equal, so the form
+holds for all t.
+
+What is left is a reading check, not new mathematics. Under λ = ℓ, the Kirillov–Reshetikhin
+parameters must match α = β = b^{−ℓ−1}, γ = b^{−n−1} and δ = b^{n−1−2ℓ} in base b = q². The exact
+computation confirms this match for n ≤ 8. The two sources fetched so far (Koelink's lectures,
+q-alg/9608018, and Groenevelt, math/0501511) cut off before the relevant section, and Solovyev
+(arXiv:2410.18463) Theorem 6.1 is illegible in text extraction.
 Tracked in bean `qou-vm1x`.
 
 ## Status
