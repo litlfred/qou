@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-colourless-particle-blind",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:colourless-particle-blind",
+  "kind": "proof",
+  "title": "A colourless particle feels no whole meeting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind",
+    "papers/quantum-observable-universe/blocks/prop-categorical-interaction-calculus"
+  ],
+  "leanRef": "qou:QOU.BondCommutator.colourless_blind",
+  "text": "colourless-particle-blind-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/bond-commutator-of-meetings",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/bond-commutator-of-meetings"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "70d1db099ec8",
+          "ts": "f36d4f5db3a5",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "bond_two_meetings: hypothesis aba = bab, both displayed equalities as the two conjuncts; the braid case is the substitution a = sigma_2, b = sigma_3."
+      },
+      {
+        "field_hash": {
+          "md": "71daca164ef6",
+          "ts": "f36d4f5db3a5",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "bond_two_meetings: hypothesis aba = bab, both displayed equalities as the two conjuncts; the braid case is the substitution a = sigma_2, b = sigma_3."
+      }
+    ]
+  }
+}

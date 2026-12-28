@@ -1,0 +1,1 @@
+Over an ordered commutative :refterm[ring]{#ring} with $q > q^{-1} > 0$, the :refterm[colour reading]{#colour-reading} of two :refterm[nucleons]{#nucleon} with the bond $(\sigma_2\sigma_3^{-1})^3$ between them is strictly below that of the two nucleons side by side, and with the mirror bond $(\sigma_2^{-1}\sigma_3)^3$ it is strictly above.

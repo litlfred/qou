@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/colourless-particle-blind",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/colourless-particle-blind"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca3b454b0fa3",
+          "ts": "bd5c298b8e4a",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "colourless_blind: any integer n, P = p then i through the unit; conjunct 1 is the flow, conjunct 2 the trace, as items 1 and 2."
+      },
+      {
+        "field_hash": {
+          "md": "ab3b15cc3359",
+          "ts": "bd5c298b8e4a",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "colourless_blind: any integer n, P = p then i through the unit; conjunct 1 is the flow, conjunct 2 the trace, as items 1 and 2."
+      }
+    ]
+  }
+}

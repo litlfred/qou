@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-joining-cost",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:joining-cost",
+  "kind": "proof",
+  "title": "Joining two particles costs at least four crossings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-joining-cost",
+    "papers/quantum-observable-universe/blocks/def-joined-pair"
+  ],
+  "leanRef": "qou:QOU.JoiningCost.joining_cost",
+  "text": "joining-cost-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,3 @@
+The crossings inside the first :refterm[nucleon]{#nucleon} are the letters of the word left when the second is deleted. By assumption this word is not trivial and is unlinked, so it has at least six letters. This is the finite check behind [the minimality of the Borromean word](#thm:borromean-word-minimal). The same holds for the second nucleon. The two kinds of crossings are different letters of $w$, so $w$ has at least $6 + 6 = 12$.
+
+In the displayed word the letter $\sigma_2^{\pm1}$ does not occur, so the nucleons never cross. Deleting either one leaves the core of the other, which has six letters. $\square$

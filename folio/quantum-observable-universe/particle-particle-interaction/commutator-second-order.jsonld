@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-commutator-second-order",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:commutator-second-order",
+  "kind": "lemma",
+  "title": "A commutator of meetings departs from the identity in second order",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-commutator-second-order"
+  ],
+  "tags": [
+    "commutator",
+    "curvature"
+  ],
+  "leanRef": "qou:QOU.BondCommutator.commutator_sub_one",
+  "text": "commutator-second-order.md",
+  "provenance": "authored"
+}

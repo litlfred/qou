@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-third-order-between-nucleons",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:third-order-between-nucleons",
+  "kind": "remark",
+  "title": "Colourless nucleons feel each other in third order",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-two-nucleon-readings",
+    "papers/quantum-observable-universe/blocks/lem-commutator-second-order"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-two-nucleon-readings",
+  "tags": [
+    "nucleon-bond",
+    "reading"
+  ],
+  "text": "third-order-between-nucleons.md",
+  "provenance": "authored"
+}

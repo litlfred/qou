@@ -1,0 +1,3 @@
+Number the :refterm[quark]{#quark} strands of the first :refterm[nucleon]{#nucleon} $0, 1, 2$ and those of the second $3, 4, 5$, so that $\sigma_i$ crosses the strands at the places $i$ and $i+1$. The bond between the two nucleons is the word $(\sigma_2\sigma_3^{-1})^3$ on the strands $2, 3, 4$. It is built from the :refterm[photon]{#photon} vertex $\sigma_2\sigma_3^{-1}$, and it is a Borromean braid again, now shared by the two nucleons.
+
+Two meetings between the nucleons involve these strands: strand $2$ with strand $3$, and strand $2$ with strand $4$. The section shows that the bond is the commutator of the first with the inverse of the second. It then reads this commutator as a holonomy, and shows that it departs from the identity only in second order.

@@ -2,7 +2,7 @@
 
 **Three cases.** The pairing covers three situations, which differ in what $P$ and $Q$ are and in the power of $D_\beta$.
 
-- In an *interaction* both are particles, and the flow is $D_\beta^2$.
+- In an *interaction* both are particles, and the flow is $D_\beta^2$. The chapter [Two Particles: Interaction](#chap:particle-particle-interaction) treats this case.
 - In an *observation* the second is a photon, and the flow is $D_\beta^2$. The strand of the photon is closed, and the reading closes both.
 - In a *production* both are photons on equal strands, and the flow is one factor $D_\beta$, as in [the pairing with one exchange](#prop:pairing-one-exchange).
 

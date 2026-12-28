@@ -5476,6 +5476,7 @@ import QOU.Nuclear.BlockSimilarityInvariants
 import QOU.Nuclear.BogutaBodmerUnifiedRMFCouplings
 import QOU.Nuclear.BohrWheelerFissilityAndFissionBarrierBridge
 import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Nuclear.BondCommutator
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
@@ -5790,6 +5791,7 @@ import QOU.Nuclear.BondGraphUndetermined
 import QOU.Nuclear.CountEnergyMaps
 import QOU.Nuclear.EmissionPositive
 import QOU.Nuclear.FilledLevelIsospinEnergy
+import QOU.Nuclear.JoiningCost
 import QOU.Nuclear.PairBlockingWigner
 import QOU.Nuclear.OctahedralWeightRules
 import QOU.Nuclear.OctahedronCosetClasses
@@ -5963,6 +5965,7 @@ import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
 import QOU.Nuclear.TurnbackTraceShare
 import QOU.Nuclear.TwoBodyIsovectorCount
 import QOU.Nuclear.TwoEndedProjectorShare
+import QOU.Nuclear.TwoParticleReading
 import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation

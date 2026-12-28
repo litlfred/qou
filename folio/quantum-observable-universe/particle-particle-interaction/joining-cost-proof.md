@@ -1,0 +1,7 @@
+Every crossing is inside the first particle, inside the second, or between the two. The first two kinds are the letters of $w_1$ and $w_2$, so the claim is that there are at least four crossings between the particles. Call these the mixed crossings. Each has a sign, and the signs add up to zero, so the number of mixed crossings is even. It remains to exclude $0$ and $2$.
+
+*No mixed crossing.* Then the two sets of strands keep their places, the letter $\sigma_{m-1}^{\pm1}$ never occurs, and the particles are side by side. The pair is not joined.
+
+*Two mixed crossings.* The first one must happen at the border, so it is a letter $\sigma_{m-1}^{\pm1}$. It sends one strand of the first particle across the border and brings one strand of the second particle back. Until the next mixed crossing, each of these two strands has only strands of the other particle as neighbours. A letter that touches the places $m-1$ or $m$ would therefore be a mixed crossing. So all letters between the two mixed crossings act on places far from the border, and they commute with $\sigma_{m-1}$.
+
+The second mixed crossing has to return every strand to its own side, so it happens at the border again. The two signs add up to zero, so the second letter is the inverse of the first. Slide the first letter through the letters in between and cancel it against the second. What remains is an equal braid in which the particles never cross, and again the pair is not joined. $\square$

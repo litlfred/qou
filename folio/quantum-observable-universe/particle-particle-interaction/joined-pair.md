@@ -1,0 +1,3 @@
+Let $w$ be a braid word on $m + n$ strands, with the $m$ strands of the first particle at the first $m$ places and the $n$ strands of the second particle after them. The two particles are *side by side* in $w$ if $w$ has no letter $\sigma_{m-1}^{\pm1}$, so that they never cross. The pair is **:defterm[joined]{#joined-pair}** by $w$ if $w$ is not equal in the braid :refterm[group]{#group} to any word in which the two particles are side by side.
+
+The pair is *neutral* if the signs of the crossings between a strand of the first particle and a strand of the second add up to zero. *Deleting* a particle from $w$ means removing its strands together with all their crossings.

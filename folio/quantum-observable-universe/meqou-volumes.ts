@@ -110,6 +110,7 @@ export const meqouVolumes: MeqouVolume[] = [
       "mass-theory",
       "mass-habiro-plancherel",
       "mass-archimedean-realisation",
+      "particle-particle-interaction",
       "nuclear-interactions",
       "molecular-construction",
       "organic-chemistry",

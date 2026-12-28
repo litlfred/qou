@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-facing-loop-reading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:facing-loop-reading",
+  "kind": "proposition",
+  "title": "One loop between two nucleons does not lower the reading",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-colourless-pair-reading"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-facing-loop-reading"
+  ],
+  "tags": [
+    "reading",
+    "loop",
+    "framing"
+  ],
+  "leanRef": "qou:QOU.TwoParticleReading.one_loop",
+  "text": "facing-loop-reading.md",
+  "provenance": "authored"
+}
