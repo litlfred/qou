@@ -72,7 +72,8 @@ read as the field, this response has no second-order part, so `δ = 0`. The next
 This does not prove that `2/(3π)` is absent. It says that no source looked at gives it.
 
 **The photon weights are not the field of premise 1.** Proved in Lean for every `q` over any
-commutative ring; the file is not in the repository yet. A field that charges feel must be able to make up for a separate choice of charge phase on each strand. Take one
+commutative ring ([`PhotonLocalPhase.lean`](../../folio/quantum-observable-universe/lean/QOU/Electromagnetism/PhotonLocalPhase.lean),
+`no_local_phase`). A field that charges feel must be able to make up for a separate choice of charge phase on each strand. Take one
 proton among neutrons on three strands. If `φ₀ + q⁻¹φ₀₁` and `φ₁ + qφ₀₁` are not zero divisors, a photon seen with phases `t₀, t₁, t₂` is again
 a photon, with the same value on three protons, only if the three phases are equal. *Why:* every photon commutes with isospin, so it has
 the state of isospin 3/2 as an eigenvector; separate phases turn that state into another one. So the reading "weights = field", used for the pairs
