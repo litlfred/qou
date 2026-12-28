@@ -78,9 +78,17 @@ theorem brane_tower_every_item [MeasurableSpace S3] [BorelSpace S3] (μ : Measur
       -- `Aₙ` is a polynomial algebra over `A₀` in `3 (2ⁿ − 1)` variables
       (∀ n, ∃ Φ : MvPolynomial (Fin (3 * (2 ^ n - 1))) (O ℂ) ≃ₐ[ℂ] (tower (hopfO ℂ) n).carrier,
         ∀ a, Φ (MvPolynomial.C a) = ascent (hopfO ℂ) n a) ∧
-      -- the points of `Aₙ₊₁` are the points of `Aₙ` over the dual numbers, as groups
-      ∀ n (B : Type w) [CommRing B] [Algebra ℂ B],
-        Nonempty (Pts ℂ (tower (hopfO ℂ) (n + 1)).carrier B ≃* Pts ℂ (tower (hopfO ℂ) n).carrier (DualNumber B))) := by
+      -- `Aₙ₊₁` represents the tangent group: its points over `B` are the points of `Aₙ` over the dual numbers `B[ε]`, as groups;
+      -- the part without `ε` is the composite with the inclusion, and the isomorphisms are natural in `B`
+      ∀ n, ∃ Θ : ∀ (B : Type w) [CommRing B] [Algebra ℂ B],
+          Pts ℂ (tower (hopfO ℂ) (n + 1)).carrier B ≃* Pts ℂ (tower (hopfO ℂ) n).carrier (DualNumber B),
+        (∀ (B : Type w) [CommRing B] [Algebra ℂ B] (F : Pts ℂ (tower (hopfO ℂ) (n + 1)).carrier B) a,
+          ((Θ B F).toAlgHom a).fst = F.toAlgHom (towerIncl (hopfO ℂ) n a) ∧
+          ((Θ B F).toAlgHom a).snd = F.toAlgHom (diff ℂ (A := (tower (hopfO ℂ) n).carrier) a)) ∧
+        ∀ (B B' : Type w) [CommRing B] [Algebra ℂ B] [CommRing B'] [Algebra ℂ B'] (φ : B →ₐ[ℂ] B')
+          (F : Pts ℂ (tower (hopfO ℂ) (n + 1)).carrier B) a,
+          ((Θ B' (φ.comp F.toAlgHom)).toAlgHom a).fst = φ ((Θ B F).toAlgHom a).fst ∧
+          ((Θ B' (φ.comp F.toAlgHom)).toAlgHom a).snd = φ ((Θ B F).toAlgHom a).snd) := by
   obtain ⟨H, h1, h2, h3, P, hP⟩ := haar_mean μ
   obtain ⟨f1, f2⟩ := fun_items P quat_mem quat_surj hP H
   obtain ⟨p1, p2⟩ := peter_weyl P quat_mem quat_surj hP H
