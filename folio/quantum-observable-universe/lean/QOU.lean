@@ -267,6 +267,9 @@ import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumMatrixHighestWeight
 import BraidKnotOctonion.QuantumPairDecomposition
 import MathlibExt.QMat.Coaction
+import MathlibExt.QMellin.Basic
+import MathlibExt.QMellin.Torus
+import MathlibExt.QuantumLanglands.BettiTorus
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances
 import BraidKnotOctonion.RademacherReversible
@@ -1102,6 +1105,9 @@ import MathlibExt.CategoricalPolyJets
 import MathlibExt.CategoryTheory.EigenobjectSkyscraper
 import MathlibExt.CategoryTheory.Monoidal.InternalEnd
 import MathlibExt.CategoryTheory.Monoidal.TwistedCommAlgebra
+import MathlibExt.CategoryTheory.ModuleCategoryRigidity
+import MathlibExt.CategoryTheory.LinearDeformation
+import MathlibExt.CategoryTheory.NormalisingObject
 import MathlibExt.CauchyBinet
 import MathlibExt.CausalSite
 import MathlibExt.CechAveragedCochain
