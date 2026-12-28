@@ -219,8 +219,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1706 | 1686 | **1686 sorry-free (98.8%)** |
-| | Conjectures (open) | 259 | 222 | **176 class-axiomatised (68%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1708 | 1688 | **1688 sorry-free (98.8%)** |
+| | Conjectures (open) | 258 | 221 | **175 class-axiomatised (67.8%)** |
 | | Definitions | 373 | 367 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -289,6 +289,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AlternatingMapShift` | `AlternatingMapShift.lean` |
 | `MathlibExt.AlternatingPairing` | `AlternatingPairing.lean` |
 | `MathlibExt.AlternatingQuad` | `AlternatingQuad.lean` |
+| `MathlibExt.AlternatingThree` | `AlternatingThree.lean` |
 | `MathlibExt.AmalgamFirstLetter` | `AmalgamFirstLetter.lean` |
 | `MathlibExt.AmalgamGates` | `AmalgamGates.lean` |
 | `MathlibExt.AnnulusOneStrand` | `AnnulusOneStrand.lean` |
@@ -395,7 +396,6 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CechColimit` | `CechColimit.lean` |
 | `MathlibExt.CechColimitConverse` | `CechColimitConverse.lean` |
 | `MathlibExt.CechDuality` | `CechDuality.lean` |
-| `MathlibExt.CechGenus4Degree` | `CechGenus4Degree.lean` |
 | `MathlibExt.CechGenus4Nerve` | `CechGenus4Nerve.lean` |
 | `MathlibExt.CechGerbe` | `CechGerbe.lean` |
 | `MathlibExt.CechGermBand` | `CechGermBand.lean` |

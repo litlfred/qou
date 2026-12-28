@@ -105,6 +105,20 @@
         },
         "reviewed_tree": "fc63deb3b6c79ba443daf3466ba48235f2e3f56d",
         "evidence": "Re-read after one sentence was added to the last remark (a pointer to thm:fivetwo-stokes-connection; the sentence is that theorem's part 3). The statement itself is unchanged and matches fiveTwo_stokes_all_orders: determinants 2 and 1, the pairing for all m >= 0, S+^T S- = 1, constant terms. The constant term of S+ was recomputed from the q-series in exact rational arithmetic mod q^6 and agrees."
+      },
+      {
+        "field_hash": {
+          "md": "0a69ea336e08",
+          "ts": "5efef0848bf0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a72411bb9a628a1330f21a9c259dd6405698e08",
+        "evidence": "Statement unchanged; only the non-claims paragraph now points to the two analytic theorems of the chapter and to the proof of Fantini and Wheeler."
       }
     ],
     "trap-negation-contrast": [
