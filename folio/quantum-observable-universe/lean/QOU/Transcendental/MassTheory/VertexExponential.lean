@@ -1,8 +1,7 @@
 import QOU.MassTheory.Backing.PhotonVertexRoots
+import QOU.Transcendental.MassTheory.EulerImaginaryUnit
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # An elliptic vertex is the exponential of a traceless element
@@ -51,23 +50,11 @@ theorem vertex_eq_exp {h : ℝ} (B : HeckeBlock h) (hh : h ^ 2 < 1) :
     rw [hJ, smul_mul_smul_comm, h1, smul_smul]
     rw [show (Real.sin θ)⁻¹ * (Real.sin θ)⁻¹ * Real.sin θ ^ 2 = 1 by field_simp, one_smul]
   have hJt : J.trace = 0 := by
-    rw [hJ, Matrix.trace_smul, Matrix.trace_sub, htr, Matrix.trace_smul, Matrix.trace_one]
-    simp only [Fintype.card_fin, smul_eq_mul]; push_cast; ring
+    rw [hJ, (V - c • 1).trace_smul, V.trace_sub, htr]
+    simp [mul_comm c 2]
   have hV : V = Real.cos θ • 1 + Real.sin θ • J := by rw [hcos, hsJ]; abel
-  refine ⟨θ, J, hJJ, hJt, by rw [Matrix.trace_smul, hJt, smul_zero], Real.arccos_nonneg c,
+  refine ⟨θ, J, hJJ, hJt, by rw [J.trace_smul, hJt, smul_zero], Real.arccos_nonneg c,
     Real.arccos_le_pi c, by rw [hcos, htr], hV, ?_⟩
-  letI : NormedRing (type_of% V) := Matrix.linftyOpNormedRing
-  letI : NormedAlgebra ℝ (type_of% V) := Matrix.linftyOpNormedAlgebra
-  let f : ℂ →ₐ[ℝ] (type_of% V) := Complex.lift ⟨J, hJJ⟩
-  have hf : Continuous f := LinearMap.continuous_of_finiteDimensional f.toLinearMap
-  have h1 : f (NormedSpace.exp ℝ ((θ : ℂ) * Complex.I)) = NormedSpace.exp ℝ (f ((θ : ℂ) * Complex.I)) :=
-    NormedSpace.map_exp ℝ f hf _
-  have h2 : f ((θ : ℂ) * Complex.I) = θ • J := by
-    simp [f, Complex.lift_apply, Complex.liftAux_apply]
-  have h3 : NormedSpace.exp ℝ ((θ : ℂ) * Complex.I) = (Real.cos θ : ℂ) + Real.sin θ * Complex.I := by
-    rw [NormedSpace.exp_eq_exp ℝ ℂ, ← Complex.exp_eq_exp_ℂ, Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
-  rw [← h2, ← h1, h3, hV]
-  simp [f, Complex.lift_apply, Complex.liftAux_apply, Algebra.algebraMap_eq_smul_one, Complex.cos_ofReal_re,
-    Complex.sin_ofReal_re, Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+  exact hV.trans (exp_smul_of_mul_self hJJ θ).symm
 
 end QOU.Transcendental.MassTheory

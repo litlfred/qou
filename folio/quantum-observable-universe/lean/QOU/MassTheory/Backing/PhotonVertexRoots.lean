@@ -1,4 +1,5 @@
 import QOU.MassTheory.Backing.PhotonVertexSl2
+import MathlibExt.SL2ChebyshevTrace
 
 /-!
 # The vertex on the two-dimensional block: roots, unipotent and hyperbolic cases
@@ -20,22 +21,30 @@ universe u
 theorem cayley {K : Type u} [CommRing K] {h : K} (B : HeckeBlock h) :
     vertex B * vertex B = -(1 + h ^ 2) • vertex B - 1 ∧
       (vertex B + 1) * (vertex B + 1) = (1 - h ^ 2) • vertex B := by
-  have ht := trace_vertex B
-  have hd := det_vertex B
-  set V := vertex B
-  have hCH : V * V = -(1 + h ^ 2) • V - 1 := by
-    rw [Matrix.trace_fin_two] at ht
-    rw [Matrix.det_fin_two] at hd
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> grind
+  have hCH : vertex B * vertex B = -(1 + h ^ 2) • vertex B - 1 := by
+    rw [← pow_two, SL2ChebyshevTrace.sq_eq_trace_smul_sub_det_smul, trace_vertex B, det_vertex B, one_smul]
   refine ⟨hCH, ?_⟩
-  have e : (V + 1) * (V + 1) = V * V + (2 : K) • V + 1 := by
+  have e : (vertex B + 1) * (vertex B + 1) = vertex B * vertex B + (2 : K) • vertex B + 1 := by
     simp only [add_mul, mul_add, one_mul, mul_one]; module
   rw [e, hCH]; module
 
+/-- In the Specht form the vertex is not `-1`: from `V = -1` one gets `S₀ = -S₁`, but `S₀` has the entry `1`
+where `S₁` has the entry `0`. -/
+theorem specht_vertex_ne {K : Type u} [CommRing K] [Nontrivial K] {q q' : K} (hq : q * q' = 1) :
+    vertex (PhotonVertexSl2.spechtBlock hq) ≠ -1 := by
+  intro h
+  have h1 : PhotonVertexSl2.S0 q q' = -PhotonVertexSl2.S1 q q' := by
+    have h3 : ((PhotonVertexSl2.spechtBlock hq).S1 - (q - q') • 1) * (PhotonVertexSl2.spechtBlock hq).S1 = 1 := by
+      rw [sub_mul, (PhotonVertexSl2.spechtBlock hq).hecke1, smul_mul_assoc, one_mul, add_sub_cancel_left]
+    have h4 := congrArg (· * (PhotonVertexSl2.spechtBlock hq).S1) h
+    simp only [vertex, mul_assoc, h3, mul_one, neg_mul, one_mul] at h4
+    exact h4
+  have h5 := congrFun (congrFun h1 0) 1
+  simp [PhotonVertexSl2.S0, PhotonVertexSl2.S1] at h5
+
 /-- **No square root at or beyond the boundary.** Over an ordered commutative ring let `V` be the vertex of
 a block with `h² ≥ 1`, and `W` with `W² = V`. Then `V = -1` and `h² = 1`. In the Specht form
-`V` is never `-1`, so there no such `W` exists. -/
+`V` is never `-1`, so no such `W` exists there. -/
 theorem no_square_root {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
     (∀ {h : K} (B : HeckeBlock h), 1 ≤ h ^ 2 → ∀ W : type_of% (vertex B), W * W = vertex B →
       h ^ 2 = 1 ∧ vertex B = -1) ∧
@@ -45,39 +54,20 @@ theorem no_square_root {K : Type u} [CommRing K] [LinearOrder K] [IsStrictOrdere
   have key : ∀ {h : K} (B : HeckeBlock h), 1 ≤ h ^ 2 → ∀ W : type_of% (vertex B),
       W * W = vertex B → h ^ 2 = 1 ∧ vertex B = -1 := by
     intro h B hh W hWV
-    have ht := trace_vertex B
-    have hsq : (W * W).trace = W.trace ^ 2 - 2 * W.det := by
-      rw [Matrix.det_fin_two]
-      simp only [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-      ring
+    have hsq := SL2ChebyshevTrace.trace_sq_fin2 W
+    have hCH := SL2ChebyshevTrace.sq_eq_trace_smul_sub_det_smul W
+    rw [pow_two, hWV] at hsq hCH
+    rw [trace_vertex B] at hsq
     have h0 := sq_nonneg W.trace
     have hW : W.det = 1 := by
-      have hd : W.det * W.det = 1 := by rw [← Matrix.det_mul, hWV, det_vertex B]
+      have hd : W.det * W.det = 1 := by rw [← W.det_mul, hWV, det_vertex B]
       rcases mul_self_eq_one_iff.1 hd with h | h
       · exact h
-      · rw [hWV, ht, h] at hsq; linarith
-    rw [hWV, ht, hW] at hsq
+      · rw [h] at hsq; linarith
+    rw [hW] at hsq
     have h1 : h ^ 2 = 1 := by linarith
-    have h2 : W.trace = 0 := by
-      have : W.trace ^ 2 = 0 := by linarith
-      exact pow_eq_zero_iff (two_ne_zero) |>.1 this
-    refine ⟨h1, ?_⟩
-    rw [← hWV]
-    rw [Matrix.trace_fin_two] at h2
-    rw [Matrix.det_fin_two] at hW
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · linear_combination W 0 0 * h2 - hW
-    · linear_combination W 0 1 * h2
-    · linear_combination W 1 0 * h2
-    · linear_combination W 1 1 * h2 - hW
-  refine ⟨key, fun {q q'} hq hh ⟨W, hWV⟩ => ?_⟩
-  have h1 := congrFun (congrFun (key _ hh W hWV).2 0) 1
-  have h2 : q' = 0 := by
-    simp [vertex, PhotonVertexSl2.spechtBlock, PhotonVertexSl2.S0, PhotonVertexSl2.S1,
-      Matrix.mul_apply, Fin.sum_univ_two] at h1
-    exact h1
-  rw [h2, mul_zero] at hq
-  exact zero_ne_one hq
+    have h2 : W.trace = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by linarith)
+    exact ⟨h1, by rw [hCH, h2, hW, zero_smul, one_smul, zero_sub]⟩
+  exact ⟨key, fun hq hh ⟨W, hWV⟩ => specht_vertex_ne hq (key _ hh W hWV).2⟩
 
 end QOU.MassTheory.Backing.PhotonVertexRoots
