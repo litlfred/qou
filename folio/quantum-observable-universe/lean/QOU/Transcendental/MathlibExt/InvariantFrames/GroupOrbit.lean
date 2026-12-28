@@ -36,7 +36,6 @@ theorem Geometry.exists_orbit_map [FiniteDimensional ℝ E] [FiniteDimensional �
       ∀ a b c, v c = v a * v b - v b * v a →
         j c = structureFn (frameField Γ) u₀ (j a) (j b) := by
   haveI := FiniteDimensional.complete ℝ 𝔸
-  let _ : NormedAlgebra ℚ 𝔸 := NormedAlgebra.restrictScalars ℚ ℝ 𝔸
   obtain ⟨op, smE, inv⟩ := G.frameField_smooth
   obtain ⟨e, he⟩ := inv u₀ h₀
   obtain ⟨ϑ, sϑ, ϑ0, hϑ, mc⟩ := exists_maurerCartan_form_normed v hv hS
@@ -54,7 +53,7 @@ theorem Geometry.exists_orbit_map [FiniteDimensional ℝ E] [FiniteDimensional �
     filter_upwards [act] with a ha
     obtain ⟨σ, h1, h2⟩ := ha
     have m1 : exp (-v a) * exp (v a) = 1 := by
-      rw [← exp_add_of_commute (Commute.refl (v a)).neg_left, neg_add_cancel, exp_zero]
+      rw [← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (v a)).neg_left (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), neg_add_cancel, exp_zero]
     have h3 : lift σ u₀ = q a := by
       have := h2.self_of_nhds
       rwa [m1, P1] at this

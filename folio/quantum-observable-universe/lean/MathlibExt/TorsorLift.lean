@@ -151,7 +151,7 @@ theorem torsorQuot_inv {T : Cᵒᵖ} (y z : P.carrier.obj T) :
     (torsorQuot P y z)⁻¹ = torsorQuot P z y := by
   symm; apply torsorQuot_eq
   nth_rewrite 2 [← torsorQuot_spec P y z]
-  rw [← P.isMulAction.mul_smul, inv_mul_cancel, P.isMulAction.one_smul]
+  rw [← P.ismul_smul, inv_mul_cancel, P.isMulAction.one_smul]
 
 variable (hE : IsPresheafOfGroups E) (hEs : Presheaf.IsSheaf J E)
 
