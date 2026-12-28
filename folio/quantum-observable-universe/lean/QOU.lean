@@ -11357,6 +11357,7 @@ import QOU.Transcendental.MathlibExt.HomogeneousRepresentation
 import QOU.Transcendental.MathlibExt.HyperbolicAngle
 import QOU.Transcendental.MathlibExt.HyperbolicAngle.Napier
 import QOU.Transcendental.MathlibExt.HyperrealInfiniteIndex
+import QOU.Transcendental.MathlibExt.HyperrealSingleIndex
 import QOU.Transcendental.MathlibExt.IdealLimit
 import QOU.Transcendental.MathlibExt.IdealLimit.CoeActPt
 import QOU.Transcendental.MathlibExt.IdealLimit.ColVecMkU
