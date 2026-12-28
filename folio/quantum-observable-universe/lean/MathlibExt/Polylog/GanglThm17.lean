@@ -2912,7 +2912,8 @@ theorem B17_units : ∀ c ∈ B17 (var (0 : Fin 3)) (var 1) (var 2), IsUnit c :=
       simpa [var] using this)⟩
 
 /-- **Gangl, Theorem 17** holds: the witness is the list of the `122` terms, with coefficients
-`-cⱼ / 4`. -/
+`-cⱼ / 4`.
+Cited result: arxiv-1609.05557v1#theorem:17 -/
 theorem thm17 : Thm17 := by
   set B := B17 (var (0 : Fin 3)) (var 1) (var 2)
   have h := thm17_of (var (0 : Fin 3)) (var 1) (var 2) B17_units

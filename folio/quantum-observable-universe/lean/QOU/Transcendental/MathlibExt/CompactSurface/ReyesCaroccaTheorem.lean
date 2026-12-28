@@ -19,7 +19,8 @@ open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCor
 
 namespace CompactSurface
 
-/-- **Reyes-Carocca 2022, Theorem 2**, corrected at `t = 3`. -/
+/-- **Reyes-Carocca 2022, Theorem 2**, corrected at `t = 3`.
+Cited result: arxiv-2211.08164v2#theorem:2 -/
 theorem reyesCaroccaThm2 : ReyesCaroccaThm2 := by
   intro X hg
   obtain ⟨_, _, _, _, _, _, _⟩ := exists_functionField X.X
