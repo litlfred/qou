@@ -381,4 +381,62 @@ def toRankDecomposition
 
 end PanelImageStructure
 
+/-! ## The within-μ nesting is not a theorem about Hecke algebras
+
+With a test panel that spans the Hecke algebra, the column spaces of different ν-blocks are
+spans of matrix coefficients of different irreducibles, and they are not nested. The smallest
+case is `H_1 ⊗ H_2 ⊂ H_3` with `λ = (2,1)`, `μ = (1)`: the two ν-blocks are the trivial and
+sign representations of `H_2 = ⟨T | (T - q)(T + 1) = 0⟩`, with `T ↦ q` and `T ↦ -1`. On the
+spanning panel `{1, T}` their coefficient vectors are `(1, q)` and `(1, -1)`. Neither lies in
+the span of the other unless `q = -1`, so no `νStar` dominates both blocks, the joint rank is
+`2`, and `max_ν` is `1`. The nesting used for `λ = [7, 2]` is therefore a property of the
+particular test panel of the probe, not a consequence of the Mackey filtration or of
+Wedderburn's theorem. -/
+
+/-- Coefficient vector of the trivial representation `T ↦ q` on the panel `{1, T}`. -/
+def trivCoeff {R : Type u} [CommRing R] (q : R) : Fin 2 → R := ![1, q]
+
+/-- Coefficient vector of the sign representation `T ↦ -1` on the panel `{1, T}`. -/
+def signCoeff {R : Type u} [CommRing R] : Fin 2 → R := ![1, -1]
+
+/-- **The sign block is not in the trivial block (standard).** -/
+theorem signCoeff_not_mem_span_trivCoeff {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    signCoeff ∉ Submodule.span R {trivCoeff q} := by
+  intro h
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h
+  have h0 := congrFun hc 0
+  have h1 := congrFun hc 1
+  simp [trivCoeff, signCoeff] at h0 h1
+  subst h0
+  exact hq (by simpa using h1)
+
+/-- **The trivial block is not in the sign block (standard).** -/
+theorem trivCoeff_not_mem_span_signCoeff {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    trivCoeff q ∉ Submodule.span R {(signCoeff : Fin 2 → R)} := by
+  intro h
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp h
+  have h0 := congrFun hc 0
+  have h1 := congrFun hc 1
+  simp [trivCoeff, signCoeff] at h0 h1
+  subst h0
+  exact hq (by simpa using h1.symm)
+
+/-- **No within-μ nesting on a spanning panel (standard).** For `q ≠ -1` there is no
+`PanelImageStructure` on the two ν-blocks spanned by the trivial and sign coefficient vectors:
+neither block contains the other, so no `νStar` exists. -/
+theorem no_panelImageStructure_trivial_sign {R : Type u} [CommRing R] (q : R) (hq : q ≠ -1) :
+    IsEmpty (PanelImageStructure (K := R) (V := Fin 2 → R) Unit (fun _ => Bool)
+      (fun _ b => if b then Submodule.span R {trivCoeff q} else Submodule.span R {signCoeff})) := by
+  refine ⟨fun P => ?_⟩
+  have h := P.νStar_max ()
+  cases hs : P.νStar () with
+  | false =>
+    have := h true; rw [hs] at this
+    exact trivCoeff_not_mem_span_signCoeff q hq
+      (this (Submodule.subset_span (by simp)))
+  | true =>
+    have := h false; rw [hs] at this
+    exact signCoeff_not_mem_span_trivCoeff q hq
+      (this (Submodule.subset_span (by simp)))
+
 end QOU.BraidKnot
