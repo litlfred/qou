@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+import BraidKnotOctonion.QuantumSl2RMatrixEnd
 
 /-!
 # QOU.AlgebraicSubstrate.quantum_gap_collapse
@@ -13,7 +14,9 @@ polynomial → its ordinary derivative; item 4, Reeb period → +∞
 (`quantum_gap_collapse`). Item 3, braiding trivialization: a monoidal
 functor into a symmetric category that sends each braiding to the
 symmetric swap (clause 3 of `ClassicalLimitFunctor`) kills the double
-braiding (`braiding_monodromy_collapse`).
+braiding (`braiding_monodromy_collapse`), and the `R`-matrix of `U_q(sl₂)`
+is the identity at `q = 1` (`rMat_one`). `quantum_gap_collapse_every_item`
+states all four items.
 
 LaTeX label: `thm:quantum-gap-collapse`
 
@@ -213,5 +216,51 @@ theorem braiding_monodromy_collapse
     SymmetricCategory.symmetry_assoc, Iso.inv_hom_id]
 
 end Braiding
+
+section EveryItem
+
+open QOU.Mass.QuantumSl2 QOU.Mass.QuantumSl2.Alg CategoryTheory MonoidalCategory BraidedCategory
+open scoped TensorProduct
+
+/-- At `q = 1` the `R`-matrix of `U_q(sl₂)` on `V_m ⊗ V_m'` is the identity, over every commutative ring. -/
+theorem rMat_one {R : Type*} [CommRing R] (m m' : ℕ) : rMat (1 : R) 1 (mul_one 1) m m' = 1 := by
+  have h : rSum (1 : R) 1 (irrepE ((1 : R) ^ 2) (1 ^ 2) m) (irrepF ((1 : R) ^ 2) (1 ^ 2) m') (rOrder m m') = 1 := by
+    unfold rSum
+    rw [Finset.sum_range_succ', Finset.sum_eq_zero fun n _ => ?_]
+    · simp [rcoefOf, qfactOf, Algebra.TensorProduct.one_def]
+    · simp [rcoefOf]
+  unfold rMat
+  have h1 : emb (R := R) m m' (rSum (1 : R) 1 (irrepE ((1 : R) ^ 2) (1 ^ 2) m) (irrepF ((1 : R) ^ 2) (1 ^ 2) m') (rOrder m m')) = 1 :=
+    (congrArg _ h).trans (map_one (emb (R := R) m m').toRingHom)
+  rw [h1, mul_one]
+  have h2 : Units.mkOfMulEqOne (1 : R) 1 (mul_one 1) = 1 := Units.ext rfl
+  refine ext_tb fun p r => ?_
+  rw [cartanTheta_tb, zpowOf, h2, one_zpow, Units.val_one, one_smul]
+  rfl
+
+universe u v
+
+/-- **Every item of `thm:quantum-gap-collapse`.** (1) `ħ_q → 0` for `q → 1⁺`. (2) The Jackson derivative of a polynomial tends to
+its derivative at every `z ≠ 0`. (3) A monoidal functor that sends each braiding to the symmetric swap sends the double braiding to
+the identity. For `U_q(sl₂)`, the `R`-matrix at `q = 1` is the identity, and the braiding is the flip. (4) `Ω_q → ∞`. -/
+theorem quantum_gap_collapse_every_item :
+    Tendsto (fun q : ℝ => 1 - q⁻¹) (𝓝[>] 1) (𝓝 0) ∧
+    (∀ (p : Polynomial ℝ) (z : ℝ), z ≠ 0 →
+      Tendsto (fun q => (p.eval (q * z) - p.eval z) / ((q - 1) * z)) (𝓝[≠] 1) (𝓝 (p.derivative.eval z))) ∧
+    ((∀ {Cq : Type u} [Category.{v} Cq] [MonoidalCategory Cq] [BraidedCategory Cq] {C1 : Type u} [Category.{v} C1]
+        [MonoidalCategory C1] [SymmetricCategory C1] (F : Cq ⥤ C1) [F.Monoidal],
+        (∀ X Y : Cq, F.map (β_ X Y).hom =
+          (Functor.Monoidal.μIso F X Y).inv ≫ (β_ (F.obj X) (F.obj Y)).hom ≫ (Functor.Monoidal.μIso F Y X).hom) →
+        ∀ X Y : Cq, F.map ((β_ X Y).hom ≫ (β_ Y X).hom) = 𝟙 _) ∧
+      ∀ {R : Type*} [CommRing R], (∀ m m' : ℕ, rMat (1 : R) 1 (mul_one 1) m m' = 1) ∧
+        ∀ (d : ℕ) (x y : V R d), rCheck (1 : R) 1 (mul_one 1) d (x ⊗ₜ[R] y) = y ⊗ₜ[R] x) ∧
+    Tendsto (fun q : ℝ => (1 - q⁻¹)⁻¹) (𝓝[>] 1) atTop := by
+  refine ⟨planck_tendsto_zero, fun p z hz => jacksonDeriv_polynomial_tendsto p hz,
+    ⟨fun F _ h X Y => braiding_monodromy_collapse F h X Y, fun {R} _ => ⟨rMat_one, fun d x y => ?_⟩⟩, reebPeriod_tendsto_atTop⟩
+  unfold rCheck
+  rw [rMat_one, mul_one]
+  rfl
+
+end EveryItem
 
 end QOU.AlgebraicSubstrate
