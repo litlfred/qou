@@ -746,6 +746,24 @@
         "evidence": "Full-context read of the block (proof, construction / verification / conclusion / non-uniqueness sections). reads aloud without stalling; proof, construction / verification / conclusion / non-uniqueness sections.",
         "notes": "clean"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ebc63ef2c33b",
+          "ts": "ba146bad8194",
+          "lean": "569fae8a3c9b",
+          "lean_statement": "06d8db68f02f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

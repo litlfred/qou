@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/lem-su2-emergence-dagger-unitarity",
     "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth"
   ],
+  "leanRef": "qou:MathlibExt.ExteriorSquareRank.transcription_fibre_every_item",
   "text": "transcription-fibre-rank-two-proof.md",
   "provenance": "authored"
 }

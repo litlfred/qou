@@ -190,6 +190,22 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "QOU.Archimedean.chebyshev_degree_genus_in_u (chebyshev_degree_genus.lean:185) proves a_p = expand 2 g, g monic of degree (p-1)/2, by induction; sorry-free. Minor drift: Lean doc s=q^{1/2}+q^{-1/2} vs proof s=q-q^{-1}.",
         "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "f201ffde2a3c",
+          "ts": "026ba53fa220",
+          "lean": "9434873504b5",
+          "lean_statement": "da6d9164ddc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

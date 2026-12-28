@@ -517,6 +517,24 @@
         "reviewed_sha": "d4ce06fd0061165588c4dcba2e9a2f33d938d30f",
         "evidence": "recurrence-degree proof; plain mathematical prose"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3bef4016a1f1",
+          "ts": "735ebae15157",
+          "lean": "9434873504b5",
+          "lean_statement": "da6d9164ddc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

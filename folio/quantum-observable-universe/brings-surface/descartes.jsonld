@@ -32,7 +32,7 @@
     "terminal-object",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.BringsSurface.DescartesTheorem.descartes_universes",
+  "leanRef": "qou:QOU.BringsSurface.BringUniverseObject.descartes_every_item",
   "text": "descartes.md",
   "leanSource": "descartes.lean",
   "provenance": "authored"

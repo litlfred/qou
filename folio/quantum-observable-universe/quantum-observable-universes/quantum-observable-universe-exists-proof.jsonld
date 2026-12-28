@@ -23,6 +23,7 @@
     "references/woronowicz1988",
     "references/kassel1995"
   ],
+  "leanRef": "qou:QOU.CartanUniverse.universe_exists_every_item",
   "text": "quantum-observable-universe-exists-proof.md",
   "provenance": "authored"
 }

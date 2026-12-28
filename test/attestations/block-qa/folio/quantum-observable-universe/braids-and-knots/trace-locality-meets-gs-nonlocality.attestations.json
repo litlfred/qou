@@ -293,6 +293,22 @@
         "reviewed_at": "2026-12-11T14:31:50.411Z",
         "reviewed_sha": "5af65be7e3c17e2328f039e2f7436039a8c3fd1e",
         "evidence": "markov_locality_single_crossing: from the Hecke relation sigma^2 = (q - q^-1) sigma + 1, sigma^-1 sigma = 1 and tr(x sigma) = z tr(x), tr(x sigma^-1) = (z - (q - q^-1)) tr(x); hecke_inv_eq gives sigma^-1 = sigma - (q - q^-1). This is exactly the narrative (positive clause = Markov property, negative clause by the quadratic relation and linearity). Ring-first, K-linear tr. Reviewer dropped a stale 'Part (1)' label. Compiled rc=0, axioms propext, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "e096f2a01c24",
+          "ts": "5ff95cd07df7",
+          "lean": "d857751d0fd6",
+          "lean_statement": "71a1b7a62f4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

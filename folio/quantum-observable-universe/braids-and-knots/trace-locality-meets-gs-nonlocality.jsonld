@@ -27,7 +27,7 @@
     "issue-649",
     "established"
   ],
-  "leanRef": "qou:QOU.Braiding.markov_locality_single_crossing",
+  "leanRef": "qou:QOU.SchurWeyl.MarkovLocality.markov_locality_every_item",
   "text": "trace-locality-meets-gs-nonlocality.md",
   "leanSource": "trace-locality-meets-gs-nonlocality.lean",
   "provenance": "authored"
