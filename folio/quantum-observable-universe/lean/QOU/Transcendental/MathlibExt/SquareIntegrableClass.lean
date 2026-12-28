@@ -26,6 +26,8 @@ open Set MeasureTheory SmoothForms ManifoldForms HermitianSquares SmoothVectors
   LieCohomology
 open scoped Topology ContDiff ENNReal InnerProductSpace
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable {A : Type} [NormedRing A] [NormedAlgebra ℝ A] [FiniteDimensional ℝ A] [CompleteSpace A]
   [MeasurableSpace A] [BorelSpace A] {Λ : Subgroup Aˣ} [MeasurableSpace (Aˣ ⧸ Λ)]
   [BorelSpace (Aˣ ⧸ Λ)] [MeasurableSMul Aˣ (Aˣ ⧸ Λ)] {ν : Measure (Aˣ ⧸ Λ)} [IsFiniteMeasure ν]
@@ -43,7 +45,7 @@ theorem sum_inner_formDelta [CompleteSpace E] (hη : d η = 0) {β : Type*} [Fin
     (ψ : Herm A [⋀^Fin (n + 1)]→ₗ[ℝ] smoothVectors (rep Aˣ E ν 2)) :
     ∑ z : Fin n → β, ⟪h.toForm fun i => e (z i),
       (formDelta e ψ fun i => e (z i) : smoothVectors (rep Aˣ E ν 2)).1⟫_ℝ = 0 := by
-  have h₁ := AlternatingPairing.sum_removeNth (R := ℝ) (bilinFormOfRealInner (F := Lp E 2 ν)) e
+  have h₁ := AlternatingPairing.sum_removeNth (R := ℝ) (innerₗ (Lp E 2 ν)) e
     (fun b z => h.derivClass (fun i => e (z i)) (e b))
     ((smoothVectors (rep Aˣ E ν 2)).subtype.compAlternatingMap ψ)
   have h₂ (x : Fin (n + 1) → β) : ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) •

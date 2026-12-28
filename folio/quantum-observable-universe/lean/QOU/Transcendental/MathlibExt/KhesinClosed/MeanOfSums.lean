@@ -63,7 +63,7 @@ theorem exists_mean_limit {φ ψ : Ω → Ω} {Λ : Ω → ℝ} (hφ : MeasurePr
   have hsum := (b1.add b2).add b3
   simp only [add_zero] at hsum
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun _ => zero_le) ?_
   filter_upwards [hN, t1.eventually_ge_atTop 1, t2.eventually_ge_atTop 1] with T hT h1 h2
   have p1 : 0 < T.1 := by linarith
   have p2 : 0 < T.2 := by linarith
@@ -87,7 +87,7 @@ theorem exists_mean_limit {φ ψ : Ω → Ω} {Λ : Ω → ℝ} (hφ : MeasurePr
   refine (n1_add_le (m1.add m2)).trans (add_le_add ((n1_add_le m1).trans (add_le_add ?_ ?_)) ?_)
   · simp only [Pi.sub_apply]
     rw [n1_const_mul, Real.enorm_eq_ofReal (by positivity)]
-    refine (mul_le_mul_left' hT.2 _).trans (le_of_eq ?_)
+    refine (mul_le_mul_right hT.2 _).trans (le_of_eq ?_)
     rw [← ENNReal.ofReal_mul (by positivity)]
     congr 1
     rw [div_eq_inv_mul]

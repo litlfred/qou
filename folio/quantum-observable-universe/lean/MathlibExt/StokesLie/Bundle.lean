@@ -165,7 +165,9 @@ theorem shift_iff (q z : Rˣ) (f : Rˣ → ∀ i j : ι, V j →L[R] V i) (i j :
   · intro h
     ext v
     have := DFunLike.congr_fun h ((M.phi z j).symm v)
-    simpa using this
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+      ContinuousLinearEquiv.apply_symm_apply] at this
+    exact this
   · intro h
     ext v
     rw [h]

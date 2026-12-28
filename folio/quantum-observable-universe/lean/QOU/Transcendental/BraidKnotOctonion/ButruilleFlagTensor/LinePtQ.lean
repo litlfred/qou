@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagTensor.LinePtP
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # The invariant tensors of the flag manifold, step 26 of 31: `line_ptQ`

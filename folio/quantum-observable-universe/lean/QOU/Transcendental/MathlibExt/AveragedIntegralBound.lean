@@ -52,7 +52,7 @@ theorem exists_primitive_of_tendsto_lintegral [CompleteSpace F] [FiniteDimension
       B.cochain (μ := μ) (q + 1) (homog U (q + 1) η) γ =
         B.cochain (μ := μ) (q + 1) (homog U (q + 1) (d (φ i) - η)) γ := by
     unfold cochain
-    rw [map_sub (homog U (q + 1)), map_sub (B.coneProd (μ := μ) F (q + 1) (Fin.init γ)),
+    rw [map_sub (homog (F := F) U (q + 1)), map_sub (B.coneProd (μ := μ) F (q + 1) (Fin.init γ)),
       Pi.sub_apply, map_sub]
   change edist _ _ ≤ _
   rw [edist_eq_enorm_sub, h₁]

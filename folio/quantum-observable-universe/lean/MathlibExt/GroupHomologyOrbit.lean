@@ -2,6 +2,9 @@ import Mathlib.Algebra.Homology.ShortComplex.Linear
 import MathlibExt.GroupHomologyNormal
 import MathlibExt.RationalKGroup
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Group homology classes carried by a fixed vector, and Shapiro's lemma for an orbit
 
@@ -20,9 +23,34 @@ Let `S` be a subgroup of `G` and `C` a representation of `G` over a commutative 
 
 open CategoryTheory Rep Representation Finsupp MonoidalCategory KTheory
 
-namespace groupHomology
-
 universe u
+
+/-- The permutation representation of `G` on `X →₀ k`, for an action of `G` on `X`: `g` sends the
+basis vector at `x` to the one at `g • x`.  (This is what `Representation.ofMulAction k G X` was
+before Mathlib moved it onto `MonoidAlgebra k X`.) -/
+noncomputable def Representation.ofMulActionFinsupp (k G X : Type*) [CommSemiring k] [Monoid G]
+    [MulAction G X] : Representation k G (X →₀ k) where
+  toFun g := Finsupp.lmapDomain k k (g • ·)
+  map_one' := by ext x y; simp
+  map_mul' g h := by ext x y; simp [mul_smul]
+
+theorem Representation.ofMulActionFinsupp_single {k G X : Type*} [CommSemiring k] [Monoid G]
+    [MulAction G X] (g : G) (x : X) (r : k) :
+    Representation.ofMulActionFinsupp k G X g (single x r) = single (g • x) r :=
+  mapDomain_single
+
+theorem Representation.ofMulActionFinsupp_apply {k G X : Type*} [CommSemiring k] [Group G]
+    [MulAction G X] (g : G) (f : X →₀ k) (x : X) :
+    Representation.ofMulActionFinsupp k G X g f x = f (g⁻¹ • x) := by
+  conv_lhs => rw [← smul_inv_smul g x]
+  exact mapDomain_apply_of_injective (MulAction.injective g) _ _
+
+/-- The permutation representation of `G` on `X →₀ k`, as an object of `Rep k G`. -/
+noncomputable abbrev Rep.ofMulActionFinsupp (k G : Type u) [CommRing k] [Monoid G] (X : Type u)
+    [MulAction G X] : Rep k G :=
+  Rep.of (Representation.ofMulActionFinsupp k G X)
+
+namespace groupHomology
 
 variable {k G : Type u} [CommRing k] [Group G]
 
@@ -37,11 +65,10 @@ def fixedBy (S : Subgroup G) (C : Rep k G) : Submodule k C where
 
 /-- The map `k → C`, `1 ↦ x`, for a vector `x` fixed by `S`. -/
 def fixedHom (S : Subgroup G) (C : Rep k G) (x : fixedBy S C) :
-    Rep.trivial k S k ⟶ resSub S C where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k C x)
-  comm s := ModuleCat.hom_ext <| LinearMap.ext fun c => by
+    Rep.trivial k S k ⟶ resSub S C :=
+  Rep.ofHom ⟨LinearMap.toSpanSingleton k C x, fun s => LinearMap.ext fun c => by
     change c • (x : C) = C.ρ (s : G) (c • (x : C))
-    rw [map_smul, x.2 s s.2]
+    rw [map_smul, x.2 s s.2]⟩
 
 theorem fixedHom_apply (S : Subgroup G) (C : Rep k G) (x : fixedBy S C) (c : k) :
     (fixedHom S C x).hom c = c • (x : C) := rfl
@@ -87,11 +114,11 @@ def fixedMap (S : Subgroup G) (C : Rep k G) (n : ℕ) :
   toFun x := (groupHomology.map S.subtype (fixedHom S C x) n).hom
   map_add' x y := by
     have h : fixedHom S C (x + y) = fixedHom S C x + fixedHom S C y := by
-      ext1; exact ModuleCat.hom_ext <| LinearMap.ext fun c => smul_add c (x : C) (y : C)
+      exact Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun c => smul_add c (x : C) (y : C)
     rw [h, map_add_right]; rfl
   map_smul' c x := by
     have h : fixedHom S C (c • x) = c • fixedHom S C x := by
-      ext1; exact ModuleCat.hom_ext <| LinearMap.ext fun d => smul_comm d c (x : C)
+      exact Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun d => smul_comm d c (x : C)
     rw [h, map_smul_right]; rfl
 
 theorem map_fixedMap (S : Subgroup G) {C D : Rep k G} (f : C ⟶ D) (n : ℕ) (x : fixedBy S C)
@@ -100,11 +127,10 @@ theorem map_fixedMap (S : Subgroup G) {C D : Rep k G} (f : C ⟶ D) (n : ℕ) (x
   have e := groupHomology.map_comp (A := Rep.trivial k S k) (B := C) (C := D) S.subtype
     (MonoidHom.id G) (fixedHom S C x) f n
   refine (congrArg (fun φ => φ.hom z) e).symm.trans ?_
-  have : fixedHom S C x ≫ (Action.res _ S.subtype).map f = fixedHom S D y := by
-    ext1
-    refine ModuleCat.hom_ext <| LinearMap.ext fun c => ?_
+  have : fixedHom S C x ≫ (Rep.resFunctor S.subtype).map f = fixedHom S D y := by
+    refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun c => ?_
     change f.hom (c • (x : C)) = c • (y : D)
-    rw [← h]; exact map_smul f.hom.hom c (x : C)
+    rw [← h]; exact map_smul f.hom c (x : C)
   exact congrArg (fun φ => (groupHomology.map S.subtype φ n).hom z) this
 
 theorem fixedMap_homologyMap {S T : Subgroup G} (h : S ≤ T) (C : Rep k G) (n : ℕ)
@@ -119,8 +145,7 @@ theorem fixedMap_homologyMap {S T : Subgroup G} (h : S ≤ T) (C : Rep k G) (n :
 theorem fixedMap_one (S : Subgroup G) (n : ℕ) (x : fixedBy S (Rep.trivial k G k))
     (hx : (x : k) = 1) : fixedMap S (Rep.trivial k G k) n x = homologyMap k S.subtype n := by
   have : fixedHom S (Rep.trivial k G k) x = 𝟙 (Rep.trivial k S k) := by
-    ext1
-    refine ModuleCat.hom_ext <| LinearMap.ext fun c => ?_
+    refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext fun c => ?_
     change c * (x : k) = c
     rw [hx, mul_one]
   exact congrArg (fun φ => (groupHomology.map S.subtype φ n).hom) this
@@ -141,12 +166,12 @@ theorem fixedMap_smul (S : Subgroup G) (C : Rep k G) (n : ℕ) (g : G)
     change (s : G) = g * s * g⁻¹
     rw [hg s s.2, mul_inv_cancel_right]
   have key : ∀ (f : S →* G) (_ : S.subtype = f) (φ : Rep.trivial k S k ⟶ (Rep.res f C)),
-      φ.hom.hom (1 : k) = (y : C) → (groupHomology.map S.subtype (fixedHom S C y) n).hom z =
+      φ.hom (1 : k) = (y : C) → (groupHomology.map S.subtype (fixedHom S C y) n).hom z =
         (groupHomology.map f φ n).hom z := by
     rintro _ rfl φ hφ
     refine congrArg (fun ψ => (groupHomology.map S.subtype ψ n).hom z) ?_
-    ext1
-    refine ModuleCat.hom_ext <| LinearMap.ext_ring ?_
+    refine Rep.hom_ext <| Representation.IntertwiningMap.toLinearMap_injective _ _ <|
+      LinearMap.ext_ring ?_
     refine Eq.trans ?_ hφ.symm
     exact one_smul k (y : C)
   refine key _ hf _ ?_
@@ -208,7 +233,7 @@ theorem chainsMap_fixedHom_comp_iso :
   rw [inhomogeneousChainsIso_single]
   refine (congrArg _ (chainsMap_f_single S.subtype (fixedHom S C x) n y a)).trans ?_
   refine (inhomogeneousChainsIso_single C n _ _).trans ?_
-  change _ = Coinvariants.mk _ ((a • (x : C)) ⊗ₜ[k] (barMapX k S n).hom (single y (single 1 1)))
+  change _ = Coinvariants.mk _ ((a • (x : C)) ⊗ₜ[k] (barMapX k S n).hom (single y (.single 1 1)))
   rw [barMapX_single]
   rfl
 
@@ -246,15 +271,15 @@ theorem orbitInvAux_single (r : X → G) (P : Rep k G) (y : X) (c : k) (p : P) :
 omit [DecidableEq G] in
 theorem orbitInvAux_ρ (r : X → G) (hr : ∀ y : X, r y • x₀ = y)
     (hS : ∀ g : G, g • x₀ = x₀ → g ∈ S) (P : Rep k G) (g : G) :
-    orbitInvAux S r P ∘ₗ (Rep.ofMulAction k G X ⊗ P : Rep k G).ρ g = orbitInvAux S r P := by
+    orbitInvAux S r P ∘ₗ (Rep.ofMulActionFinsupp k G X ⊗ P : Rep k G).ρ g = orbitInvAux S r P := by
   refine TensorProduct.ext' fun f p => ?_
   induction f using Finsupp.induction_linear with
   | zero => rw [TensorProduct.zero_tmul, map_zero, map_zero]
   | add a b ha hb => rw [TensorProduct.add_tmul, map_add, map_add, ha, hb]
   | single y c =>
     change orbitInvAux S r P
-      ((Representation.ofMulAction k G X g (single y c)) ⊗ₜ[k] P.ρ g p) = _
-    rw [Representation.ofMulAction_single, orbitInvAux_single]
+      ((Representation.ofMulActionFinsupp k G X g (single y c)) ⊗ₜ[k] P.ρ g p) = _
+    rw [Representation.ofMulActionFinsupp_single, orbitInvAux_single]
     refine Eq.trans ?_ (orbitInvAux_single S r P y c p).symm
     have hm : (r (g • y))⁻¹ * g * r y ∈ S := by
       refine hS _ ?_
@@ -263,20 +288,20 @@ theorem orbitInvAux_ρ (r : X → G) (hr : ∀ y : X, r y • x₀ = y)
       ← map_mul, ← map_mul, mul_inv_cancel_right]
 
 omit [DecidableEq G] in
-theorem orbitLinear_mk (x : fixedBy S (Rep.ofMulAction k G X))
+theorem orbitLinear_mk (x : fixedBy S (Rep.ofMulActionFinsupp k G X))
     (hx : (x : X →₀ k) = single x₀ 1) (P : Rep k G) (c : k) (p : P) :
-    orbitLinear S (Rep.ofMulAction k G X) x P
+    orbitLinear S (Rep.ofMulActionFinsupp k G X) x P
       (Coinvariants.mk (resSub S (Rep.trivial k G k ⊗ P)).ρ (c ⊗ₜ[k] p)) =
-        Coinvariants.mk (Rep.ofMulAction k G X ⊗ P : Rep k G).ρ (single x₀ c ⊗ₜ[k] p) := by
+        Coinvariants.mk (Rep.ofMulActionFinsupp k G X ⊗ P : Rep k G).ρ (single x₀ c ⊗ₜ[k] p) := by
   change Coinvariants.mk _ ((c • (x : X →₀ k)) ⊗ₜ[k] p) = _
   rw [hx, Finsupp.smul_single, smul_eq_mul, mul_one]
   rfl
 
 omit [DecidableEq G] in
 theorem orbitLinear_bijective (hX : ∀ y : X, ∃ g : G, g • x₀ = y)
-    (hS : ∀ g : G, g • x₀ = x₀ → g ∈ S) (x : fixedBy S (Rep.ofMulAction k G X))
+    (hS : ∀ g : G, g • x₀ = x₀ → g ∈ S) (x : fixedBy S (Rep.ofMulActionFinsupp k G X))
     (hx : (x : X →₀ k) = single x₀ 1) (P : Rep k G) :
-    Function.Bijective (orbitLinear S (Rep.ofMulAction k G X) x P) := by
+    Function.Bijective (orbitLinear S (Rep.ofMulActionFinsupp k G X) x P) := by
   choose r hr using hX
   constructor
   · refine Function.LeftInverse.injective
@@ -308,28 +333,28 @@ theorem orbitLinear_bijective (hX : ∀ y : X, ∃ g : G, g • x₀ = y)
       | single y c =>
         refine ⟨Coinvariants.mk _ (c ⊗ₜ[k] P.ρ (r y)⁻¹ p), ?_⟩
         refine (orbitLinear_mk S x hx P c _).trans ?_
-        refine (Coinvariants.mk_self_apply (Rep.ofMulAction k G X ⊗ P : Rep k G).ρ
+        refine (Coinvariants.mk_self_apply (Rep.ofMulActionFinsupp k G X ⊗ P : Rep k G).ρ
           (r y) _).symm.trans (congrArg _ ?_)
-        change (Representation.ofMulAction k G X (r y) (single x₀ c)) ⊗ₜ[k]
+        change (Representation.ofMulActionFinsupp k G X (r y) (single x₀ c)) ⊗ₜ[k]
           P.ρ (r y) (P.ρ (r y)⁻¹ p) = _
-        rw [Representation.ofMulAction_single, hr, ← Module.End.mul_apply, ← map_mul,
+        rw [Representation.ofMulActionFinsupp_single, hr, ← Module.End.mul_apply, ← map_mul,
           mul_inv_cancel, map_one, Module.End.one_apply]
 
 /-- **Shapiro's lemma for an orbit.**  If `G` acts transitively on `X` and `S` is the stabiliser of
 `x₀`, the inclusion of `S` and `1 ↦ x₀` induce a bijection `H_n(S; k) → H_n(G; k[X])`. -/
 theorem fixedMap_bijective (hX : ∀ y : X, ∃ g : G, g • x₀ = y)
-    (hS : ∀ g : G, g • x₀ = x₀ → g ∈ S) (x : fixedBy S (Rep.ofMulAction k G X))
+    (hS : ∀ g : G, g • x₀ = x₀ → g ∈ S) (x : fixedBy S (Rep.ofMulActionFinsupp k G X))
     (hx : (x : X →₀ k) = single x₀ 1) (n : ℕ) :
-    Function.Bijective (fixedMap S (Rep.ofMulAction k G X) n x) := by
-  have h1 : IsIso (orbitChains S (Rep.ofMulAction k G X) x) := by
-    have (n : ℕ) : IsIso ((orbitChains S (Rep.ofMulAction k G X) x).f n) :=
+    Function.Bijective (fixedMap S (Rep.ofMulActionFinsupp k G X) n x) := by
+  have h1 : IsIso (orbitChains S (Rep.ofMulActionFinsupp k G X) x) := by
+    have (n : ℕ) : IsIso ((orbitChains S (Rep.ofMulActionFinsupp k G X) x).f n) :=
       (ConcreteCategory.isIso_iff_bijective _).2 (orbitLinear_bijective S hX hS x hx _)
     exact HomologicalComplex.Hom.isIso_of_components _
-  have h2 : IsIso (groupHomology.map S.subtype (fixedHom S (Rep.ofMulAction k G X) x) n) := by
-    have e : chainsMap S.subtype (fixedHom S (Rep.ofMulAction k G X) x) =
+  have h2 : IsIso (groupHomology.map S.subtype (fixedHom S (Rep.ofMulActionFinsupp k G X) x) n) := by
+    have e : chainsMap S.subtype (fixedHom S (Rep.ofMulActionFinsupp k G X) x) =
         (inhomogeneousChainsIso (resSub S (Rep.trivial k G k))).hom ≫
-        compareChains S (Rep.trivial k G k) ≫ orbitChains S (Rep.ofMulAction k G X) x ≫
-          (inhomogeneousChainsIso (Rep.ofMulAction k G X)).inv := by
+        compareChains S (Rep.trivial k G k) ≫ orbitChains S (Rep.ofMulActionFinsupp k G X) x ≫
+          (inhomogeneousChainsIso (Rep.ofMulActionFinsupp k G X)).inv := by
       rw [← Category.assoc (compareChains S _), ← Category.assoc, ← chainsMap_fixedHom_comp_iso,
         Category.assoc, Iso.hom_inv_id, Category.comp_id]
     change IsIso (HomologicalComplex.homologyMap _ n)

@@ -21,6 +21,8 @@ namespace MathlibExt.ThreeSymmetric
 
 open Module
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section ring
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -100,14 +102,14 @@ theorem IsSu3List.comap {B : LinearMap.BilinForm R L'} (hB : IsSu3List B) (Φ : 
   refine ⟨fun x y => hB _ _, fun x y z => ?_, fun x hx => ?_, fun H => ?_⟩
   · change B (Φ ⁅x, y⁆) (Φ z) = -B (Φ y) (Φ ⁅x, z⁆)
     rw [LieHom.map_lie, LieHom.map_lie, hinv]
-  · exact hΦ ((han _ hx).trans Φ.map_zero.symm)
+  · exact hΦ ((han _ hx).trans (map_zero Φ).symm)
   · have hr : finrank R (H.map Φ) = finrank R H :=
       (LinearEquiv.finrank_eq (Submodule.equivMapOfInjective (Φ : L →ₗ[R] L') hΦ
         H.toSubmodule)).symm
     have hm : ∀ x ∈ H, Φ x ∈ H.map Φ := fun x hx => ⟨x, hx, rfl⟩
     have hl : ∀ x y, ⁅x, y⁆ = 0 ↔ ⁅Φ x, Φ y⁆ = 0 := fun x y => by
       rw [← LieHom.map_lie]
-      exact ⟨fun h => by rw [h, Φ.map_zero], fun h => hΦ (h.trans Φ.map_zero.symm)⟩
+      exact ⟨fun h => by rw [h, map_zero], fun h => hΦ (h.trans (map_zero Φ).symm)⟩
     have hd : ∀ x y, LinearIndependent R ![x, y] → LinearIndependent R ![Φ x, Φ y] :=
         fun x y k => by
       have := k.map' (Φ : L →ₗ[R] L') (LinearMap.ker_eq_bot.2 hΦ)
@@ -120,7 +122,7 @@ theorem IsSu3List.comap {B : LinearMap.BilinForm R L'} (hB : IsSu3List B) (Φ : 
     refine ⟨a1, fun e x hx y hy => (hl x y).2 (a2 e _ (hm x hx) _ (hm y hy)),
       fun e x hx y hy h0 k => a3 e _ (hm x hx) _ (hm y hy) ((hl x y).1 h0) (hd x y k), fun e => ?_⟩
     obtain ⟨_, ⟨c, hc, rfl⟩, c0, c1, c2⟩ := a4 e
-    exact ⟨c, hc, fun h => c0 (by rw [h]; exact Φ.map_zero),
+    exact ⟨c, hc, fun h => c0 (by rw [h]; exact map_zero Φ),
       fun x hx => (hl c x).2 (c1 _ (hm x hx)), fun x hx y hy bx by' h0 k =>
       c2 _ (hm x hx) _ (hm y hy) bx by' ((hl x y).1 h0) (hd x y k)⟩
 

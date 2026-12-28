@@ -40,6 +40,15 @@ def CupCap.unit (C : Type u) [Category.{v} C] [MonoidalCategory C] : CupCap (�
   zig := by monoidal
   zag := by monoidal
 
+/-- An object that is its own dual. -/
+def CupCap.ofPairing (Y : C) [ExactPairing Y Y] : CupCap Y Y where
+  u := η_ Y Y
+  u' := η_ Y Y
+  e := ε_ Y Y
+  e' := ε_ Y Y
+  zig := by rw [← ExactPairing.coevaluation_evaluation Y Y]; monoidal
+  zag := by rw [← ExactPairing.evaluation_coevaluation Y Y]; monoidal
+
 /-- Nesting. -/
 def CupCap.nest {Y Y' A B : C} (c : CupCap Y Y') (d : CupCap A B) : CupCap (Y ⊗ A) (B ⊗ Y') where
   u := nestU c.u d.u
@@ -304,7 +313,13 @@ theorem cw_add (a b : ℕ) (c : Fin 2) : cw (a + b) c = Fin.append (cw a c) (cw 
   rw [word_ext, wl_append, wr_append]; exact ⟨rfl, rfl⟩
 
 /-- One strand. -/
-noncomputable def cupOne (δ : K) : CupCap (obj δ 1) (obj δ 1) := ⟨cupU, cupU, capU, capU, zig, zag⟩
+noncomputable def cupOne (δ : K) : CupCap (obj δ 1) (obj δ 1) where
+  u := cupU
+  u' := cupU
+  e := capU
+  e' := capU
+  zig := (CupCap.ofPairing (obj δ 1)).zig
+  zag := (CupCap.ofPairing (obj δ 1)).zag
 
 theorem word_two (x y : Fin 1 → Fin 2) : (Fin.append x y : Fin (1 + 1) → Fin 2) = (sn (sn Fin.elim0 (x 0)) (y 0) : Fin (0 + 2) → Fin 2) := by
   funext i; fin_cases i <;> rfl
@@ -468,17 +483,17 @@ theorem ent_scalar_low (a : Fin 2) : ∀ {N : ℕ} (f : obj δ N ⟶ obj δ N),
           show cupX q a a = 0
           rcases (show a = 0 ∨ a = 1 by omega) with h | h <;> rw [h] <;> simp [cupX]
         rw [this]; simp
-    have hT : ∀ x : TLFin K δ n, S (toEnd δ n x) := by
+    have hT : ∀ x : TLFin K δ n, S (toEnd δ n x).asHom := by
       intro x
       induction mem_adjoin_e x using Algebra.adjoin_induction with
       | mem y hy => obtain ⟨i, rfl⟩ := hy; rw [toEnd_e]; exact hU _ _
-      | algebraMap r => rw [Algebra.algebraMap_eq_smul_one, map_smul, toEnd_one]; exact hsmul r _ hone
-      | add x y _ _ hx hy => rw [map_add]; exact hadd _ _ hx hy
+      | algebraMap r => rw [Algebra.algebraMap_eq_smul_one, map_smul, End.smul_asHom, toEnd_one]; exact hsmul r _ hone
+      | add x y _ _ hx hy => rw [map_add, toEnd_add_asHom]; exact hadd _ _ hx hy
       | mul x y _ _ hx hy =>
         rw [toEnd_mul]
         exact hmul _ _ hy hx
-    obtain ⟨x, hx⟩ := toEnd_surjective δ n f
-    rw [← hx]; exact hT x
+    obtain ⟨x, hx⟩ := toEnd_surjective δ n (End.of f)
+    rw [show f = (toEnd δ n x).asHom from (congrArg End.asHom hx).symm]; exact hT x
 
 end Rules
 

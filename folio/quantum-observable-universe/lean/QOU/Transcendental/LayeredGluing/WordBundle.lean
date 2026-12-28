@@ -2,6 +2,8 @@ import QOU.Transcendental.LayeredGluing.PillowDraw
 import QOU.Transcendental.SimplexGluing.ClosedStack
 import QOU.Transcendental.SimplexGluing.PillowAction
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # LayeredGluing: the layered triangulation of a cyclic word triangulates a bundle over the circle
 

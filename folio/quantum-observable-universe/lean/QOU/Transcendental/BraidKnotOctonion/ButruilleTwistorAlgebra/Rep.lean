@@ -20,6 +20,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativ
 open scoped Quaternion
 open MathlibExt.TwistorFrame NormedSpace
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- The algebra of the continuous complex linear maps of `ℂ⁴`. -/
 abbrev End4 := C4 →L[ℂ] C4
 

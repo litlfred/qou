@@ -43,7 +43,7 @@ namespace GromovNorm
 def toTopObjHomeo (x : SimplexCategory) : x.toTopObj ≃ₜ stdSimplex ℝ (Fin (x.len + 1)) where
   toFun f := ⟨fun i => (f i : ℝ), fun i => (f i).2, by
     simp only []; rw [← NNReal.coe_sum, show ∑ i, f i = 1 from f.2, NNReal.coe_one]⟩
-  invFun g := ⟨fun i => ⟨g.1 i, g.2.1 i⟩, NNReal.eq (by rw [NNReal.coe_sum]; simpa using g.2.2)⟩
+  invFun g := ⟨fun i => ⟨g.1 i, g.2.1 i⟩, NNReal.eq ((NNReal.coe_sum _ _).trans g.2.2)⟩
   left_inv f := by ext; rfl
   right_inv g := by ext; rfl
   continuous_toFun := by

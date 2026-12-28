@@ -36,7 +36,7 @@ theorem splitDeg_of_mem (hG : DirectSum.IsInternal G) {d : ℤ} {x : X} (hx : x 
     splitDeg hG x = Finsupp.single d x := by
   have h1 : (LinearEquiv.ofBijective (DirectSum.coeLinearMap G) hG).symm x =
       DirectSum.lof k ℤ (fun d => G d) d ⟨x, hx⟩ := by
-    rw [LinearEquiv.symm_apply_eq, LinearEquiv.ofBijective_apply]
+    rw [LinearEquiv.symm_apply_eq]
     exact (DirectSum.coeLinearMap_of (R := k) G d ⟨x, hx⟩).symm
   rw [splitDeg, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, DirectSum.toModule_lof]
   rfl
@@ -219,13 +219,15 @@ variable {c Q} (hc : ∀ i j, c i j = c j i) (hQ : IsHomog c Q)
 noncomputable def indSplit₀ (hG : DirectSum.IsInternal G) :
     KLRAlgebra Q S ⊗[k] W →ₗ[k] (ℤ →₀ Ind Q S h₁ h₂ W) :=
   TensorProduct.lift ((convDeg (indMkₗ Q S h₁ h₂)).compl₁₂
-    (degMap (S := S) hc hQ).toLinearMap (splitDeg hG))
+    ((AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap ∘ₗ (degMap (S := S) hc hQ).toLinearMap)
+    (splitDeg hG))
 
 omit [IsScalarTower k (KLRAlgebra Q S₁ ⊗[k] KLRAlgebra Q S₂) W] in
 theorem indSplit₀_tmul (hG : DirectSum.IsInternal G) {a b : ℤ} {r : KLRAlgebra Q S} {x : W}
     (hr : r ∈ KLRAlgebra.homog Q S c a) (hx : x ∈ G b) :
     indSplit₀ S h₁ h₂ hc hQ hG (r ⊗ₜ x) = Finsupp.single (a + b) (indMk Q S h₁ h₂ r x) := by
-  have h3 : (degMap (S := S) hc hQ).toLinearMap r = Finsupp.single a r := degMap_homog hc hQ _ hr
+  have h3 : ((AddMonoidAlgebra.coeffLinearEquiv k).toLinearMap ∘ₗ (degMap (S := S) hc hQ).toLinearMap) r =
+      Finsupp.single a r := congrArg AddMonoidAlgebra.coeff (degMap_homog hc hQ _ hr)
   rw [indSplit₀, TensorProduct.lift.tmul, LinearMap.compl₁₂_apply, splitDeg_of_mem hG hx]
   refine (congrArg (fun z => convDeg (indMkₗ Q S h₁ h₂) z (Finsupp.single b x)) h3).trans ?_
   exact convDeg_single _ _ _ _ _
@@ -287,6 +289,7 @@ theorem indSplit₀_rel (hG : IsGradedPair c Q S₁ S₂ G) {x : KLRAlgebra Q S 
       intro s
       rw [smul_sub, TensorProduct.smul_tmul', TensorProduct.smul_tmul', smul_eq_mul, smul_eq_mul,
         ← mul_assoc, map_sub, indSplit₀_gen S h₁ h₂ hc hQ hG, sub_self]
+    | zero => intro s; rw [smul_zero, map_zero]
     | add a b _ _ ha hb => intro s; rw [smul_add, map_add, ha, hb, add_zero]
     | smul t a _ ha => intro s; rw [smul_smul]; exact ha _
   simpa using key 1

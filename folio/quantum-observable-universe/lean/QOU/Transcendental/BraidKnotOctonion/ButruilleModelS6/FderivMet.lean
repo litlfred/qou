@@ -16,6 +16,8 @@ open MathlibExt.CrossSeven
 
 variable (g : G2) {u : E6}
 
+-- `3` is the value in Mathlib's own build.
+set_option maxSynthPendingDepth 3 in
 theorem fderiv_met : fderiv ℝ metE 0 = 0 := by
   have h1 := (contDiff_met.differentiable (by simp) 0).hasFDerivAt
   have h2 : (fun u => metE (-u)) = metE := by
@@ -30,8 +32,8 @@ theorem fderiv_met : fderiv ℝ metE 0 = 0 := by
   have h7 := h6.unique h1
   refine ContinuousLinearMap.ext fun a => ?_
   have h8 := DFunLike.congr_fun h7 a
-  have h9 : -(fderiv ℝ metE 0 a) = fderiv ℝ metE 0 a := by
-    rw [← map_neg]; exact h8
+  have h9 : -(fderiv ℝ metE 0 a) = fderiv ℝ metE 0 a :=
+    (map_neg (fderiv ℝ metE 0) a).symm.trans h8
   have h10 : (2 : ℝ) • fderiv ℝ metE 0 a = 0 := by linear_combination (norm := module) -h9
   exact (smul_eq_zero_iff_right (two_ne_zero (α := ℝ))).mp h10
 

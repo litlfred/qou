@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLRectFibreComodule
 import Mathlib.RingTheory.Finiteness.Nakayama
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The invariants of `(K²)^{⊗N}` under `O(SU_p(2))`, over any commutative ring
 
@@ -102,17 +105,21 @@ theorem borelQuad : OqSU2.IsOqSU2Quadruple (R := K) p (bA p) bB 0 (bD p) where
   gd := by simp
   bg := by simp
   det_left := by
-    refine Finsupp.lhom_ext fun l c => ?_
-    simp only [mul_zero, smul_zero, sub_zero, Module.End.mul_apply, bD_single, bA_single,
-      Module.End.one_apply]
-    congr 1
-    linear_combination c * pow_mul_inv_pow p l
+    have h : bA p * bD p = 1 := by
+      refine Finsupp.lhom_ext fun l c => ?_
+      simp only [Module.End.mul_apply, bD_single, bA_single, Module.End.one_apply]
+      congr 1
+      linear_combination c * pow_mul_inv_pow p l
+    simp only [mul_zero, smul_zero]
+    exact (sub_zero _).trans h
   det_right := by
-    refine Finsupp.lhom_ext fun l c => ?_
-    simp only [mul_zero, smul_zero, sub_zero, Module.End.mul_apply, bD_single, bA_single,
-      Module.End.one_apply]
-    congr 1
-    linear_combination c * pow_mul_inv_pow p l
+    have h : bD p * bA p = 1 := by
+      refine Finsupp.lhom_ext fun l c => ?_
+      simp only [Module.End.mul_apply, bD_single, bA_single, Module.End.one_apply]
+      congr 1
+      linear_combination c * pow_mul_inv_pow p l
+    simp only [mul_zero, smul_zero]
+    exact (sub_zero _).trans h
 
 /-- The Borel point `O(SU_p(2)) → End(K^{(ℕ)})`. -/
 noncomputable def borelPt : OqSU2 K p →ₐ[K] Module.End K (ℕ →₀ K) :=
@@ -201,7 +208,9 @@ theorem ES_sn_zero (k l : ℕ) {n : ℕ} (y : (Fin (n + 1) → Fin 2) → K) (u 
   rw [sum_sn, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun v _ => ?_
   have h : ∀ c : K, Finsupp.single l c = c • Finsupp.single l (1 : K) := fun c => by simp
-  simp only [Fin.sum_univ_two, tpow_sn, Module.End.mul_apply, Mb_apply]
+  have ht : ∀ a, tpow (Mb p) (n + 1) (sn u 0) (sn v a) = tpow (Mb p) n u v * Mb p 0 a :=
+    fun a => tpow_sn (Mb p) u v 0 a
+  simp only [Fin.sum_univ_two, ht, Module.End.mul_apply, Mb_apply]
   (try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, bA_single, bB_single, one_mul])
   rw [h, map_smul, Finsupp.smul_apply, smul_eq_mul]
   ring
@@ -212,7 +221,9 @@ theorem ES_sn_one (k l : ℕ) {n : ℕ} (y : (Fin (n + 1) → Fin 2) → K) (u :
   rw [sum_sn, Finset.mul_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   have h : ∀ c : K, Finsupp.single l c = c • Finsupp.single l (1 : K) := fun c => by simp
-  simp only [Fin.sum_univ_two, tpow_sn, Module.End.mul_apply, Mb_apply]
+  have ht : ∀ a, tpow (Mb p) (n + 1) (sn u 1) (sn v a) = tpow (Mb p) n u v * Mb p 1 a :=
+    fun a => tpow_sn (Mb p) u v 1 a
+  simp only [Fin.sum_univ_two, ht, Module.End.mul_apply, Mb_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, bD_single, one_mul,
     LinearMap.zero_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply, mul_zero, zero_add]
   rw [h, map_smul, Finsupp.smul_apply, smul_eq_mul]
@@ -415,7 +426,7 @@ abbrev w0 : Fin 0 → Fin 2 := ![]
 theorem eq_zero_of_ballot {N : ℕ} {F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((Fin N → Fin 2) → K)}
     (hF : IsComod (QOU.AlgebraicSubstrate.OqSU2 K p) (oqMatrix p) F)
     (hb : ∀ w, balanced (toL w) = true → coeff F w w0 = 0) : F = 0 := by
-  have hu := isComod_map (borelPt p) hF
+  have hu := isComod_map (B := Module.End K (ℕ →₀ K)) (borelPt p) hF
   have ht := isComod_map (torusPt p) hF
   rw [isComod_iff] at hu ht
   have hy : (fun w => coeff F w w0) = 0 := by
@@ -430,12 +441,11 @@ theorem eq_zero_of_ballot {N : ℕ} {F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((F
       simp only [tpow_torus, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ,
         if_true] at h
       by_contra h0
-      have h2 := congrArg (fun f : LaurentPolynomial K => f 0) h
-      have e1 : ∀ (c : K) (z : ℤ), (c • (LaurentPolynomial.T z : LaurentPolynomial K)) 0 =
+      have h2 := congrArg (fun f : LaurentPolynomial K => f.coeff 0) h
+      have e1 : ∀ (c : K) (z : ℤ), (c • (LaurentPolynomial.T z : LaurentPolynomial K)).coeff 0 =
           if z = 0 then c else 0 := fun c z => by
         rw [LaurentPolynomial.smul_eq_C_mul, ← LaurentPolynomial.single_eq_C_mul_T,
-          Finsupp.single_apply]
-      dsimp only at h2
+          AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
       rw [e1, e1, if_pos rfl, if_neg (by simpa using h0)] at h2
       exact hne h2
     · have h := congrArg (fun G => (G (Finsupp.single l (1 : K))) k) (hu w w0)

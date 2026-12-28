@@ -112,10 +112,8 @@ theorem cF_shift {n N M : ℕ} (hM : 0 < M) (hr : ∀ a, 0 < a → a < M + N →
       congr 1; simp only [wz]; push_cast; ring
     have h4 := amp_shift r N M (n + 1) w hw' f (fun f' => gau r N (n + 1) f * dl (n + 1) (fun j => f j + N) f') (dl (n + 1) f)
       (fun f' j hj hj' => by
-        dsimp only
         rw [dl, if_neg fun h => by have := h j hj; omega, mul_zero])
       (fun f' => by
-        dsimp only
         unfold dl
         by_cases h : ∀ j < n + 1, f' j = f j
         · rw [if_pos h, if_pos fun j hj => congrArg (· + N) (h j hj), gau, gau]

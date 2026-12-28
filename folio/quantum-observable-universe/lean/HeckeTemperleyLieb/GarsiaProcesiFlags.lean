@@ -97,7 +97,7 @@ theorem flagCount_eq_hilb {σ : Type*} : ∀ (l : List σ) (c : ℕ → ℕ), Is
             rw [Function.onFun, Set.Finite.disjoint_toFinset]
             exact hypAt_disjoint N W hij) := by
       ext U
-      rw [Set.Finite.mem_toFinset, Finset.mem_disjiUnion]
+      refine (Set.Finite.mem_toFinset _).trans (Iff.trans ?_ Finset.mem_disjiUnion.symm)
       constructor
       · intro h
         obtain ⟨j, hj⟩ := exists_hypAt N hJ h
@@ -109,7 +109,8 @@ theorem flagCount_eq_hilb {σ : Type*} : ∀ (l : List σ) (c : ℕ → ℕ), Is
       · rintro ⟨j, _, hj⟩
         have := ((Set.Finite.mem_toFinset _).1 hj).1
         exact ⟨le_sup_left.trans this.1, this.2⟩
-    rw [hsplit, Finset.sum_disjiUnion]
+    rw [hsplit]
+    refine (Finset.sum_disjiUnion _ _ _).trans ?_
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.sum_congr rfl fun U h => (hU j U ((Set.Finite.mem_toFinset _).1 h)).2,
       Finset.sum_const, smul_eq_mul, ← card_hypAt_eq N hW hJ hc.anti, Nat.card_coe_set_eq,

@@ -35,8 +35,8 @@ def straightH3 {Γ : Type} [Group Γ] [MulAction Γ H3]
   smul n a v t := by
     obtain ⟨g, hg⟩ := hlift a
     show straight (ι := Fin (n + 1)) (a • v) t = a • straight (ι := Fin (n + 1)) v t
-    rw [← hg, straight, straight, smulH_rayPt]
-    refine rayPt_congr ?_ _ _ _ _
+    rw [← hg]
+    refine Eq.trans (rayPt_congr ?_ _ _ _ _) (smulH_rayPt g _ _ _).symm
     have : a • v = fun i => smulH g (v i) := funext fun i => (hg _).symm
     rw [this]
     simp only [comb, hyp_smulH]

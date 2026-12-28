@@ -27,6 +27,8 @@ def fluxDens (ξ : Field I M) (k : OpenPartialHomeomorph M R3) (η : ℝ → R3)
   k.source.indicator fun x =>
     cdens (circleMap k 1 η x) * gfield η (k x) (mfderiv I 𝓘(ℝ, R3) k x (ξ x))
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The turn of the flat angle along an integral curve.** -/
 theorem flatTurn_orbit {ξ : Field I M} {k : OpenPartialHomeomorph M R3} (hk : SmoothChart I k)
     {η : ℝ → R3} (hη : ClosedCurve 1 η) {a : ℝ → M} (hap : PiecewiseC1 I a 1)
@@ -39,7 +41,10 @@ theorem flatTurn_orbit {ξ : Field I M} {k : OpenPartialHomeomorph M R3} (hk : S
   obtain ⟨θ, t1, t2⟩ := exists_lift hk.target hη hac hd
   have hkd : ∀ s, a s ∈ k.source →
       HasDerivAt (fun t => k (a t)) (mfderiv I 𝓘(ℝ, R3) k (a s) (ξ (a s))) s := fun s hs => by
-    have h1 := ((hk.mdiff hs).hasMFDerivAt.comp s (hda s)).hasFDerivAt.hasDerivAt
+    have h0 : HasFDerivAt (fun t => k (a t)) ((mfderiv I 𝓘(ℝ, R3) k (a s)).comp
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (ξ (a s))) : ℝ →L[ℝ] R3) s :=
+      ((hk.mdiff hs).hasMFDerivAt.comp s (hda s)).hasFDerivAt
+    have h1 := h0.hasDerivAt
     refine h1.congr_deriv ?_
     exact congrArg _ (one_smul ℝ (ξ (a s)))
   have hfar : ∀ s, s ∈ Icc (0 : ℝ) 1 → (a s ∈ k.source → R ≤ nrm (k (a s))) →
@@ -68,7 +73,9 @@ theorem flatTurn_orbit {ξ : Field I M} {k : OpenPartialHomeomorph M R3} (hk : S
       have h7 : HasDerivAt θ (L (mfderiv I 𝓘(ℝ, R3) k (a s) (ξ (a s)))) s :=
         (h4.add_const _).congr_of_eventuallyEq h6
       refine ((hasDerivAt_flat (θ s)).comp s h7).congr_deriv ?_
-      rw [fluxDens, indicator_of_mem hsk, t2 s hsI, cdens_exp, h3]; ring
+      rw [fluxDens, indicator_of_mem hsk, t2 s hsI, cdens_exp]
+      refine (congrArg (flatDens (θ s) * ·) (h3 _)).trans ?_
+      ring
     · have h1 := hfar s hsI fun h => absurd h hsk
       have h2 := eventually_flat_eq (t1 s hsI) h1
       rw [nhdsWithin_eq_nhds.2 hn] at h2
@@ -84,14 +91,15 @@ theorem flatTurn_orbit {ξ : Field I M} {k : OpenPartialHomeomorph M R3} (hk : S
     have h3 : IntegrableOn (fun s => cdens (circleMap k 1 η (a s)) *
         lineDens 1 (fun t => k (a t)) η s) (inBall k R a) :=
       Integrable.bdd_mul h1 ((h2.mono fun s hs => hs.1).aestronglyMeasurable hms)
-        ⟨4, fun s => by
+        (c := 4) (Eventually.of_forall fun s => by
           have := cdens_mem (circleMap k 1 η (a s))
-          rw [Real.norm_eq_abs, abs_of_nonneg this.1]; exact this.2⟩
+          rw [Real.norm_eq_abs, abs_of_nonneg this.1]; exact this.2)
     have h4 := (h3.integrable_indicator hms).integrableOn (s := Icc (0 : ℝ) 1)
     refine h4.congr_fun (fun s hs => ?_) measurableSet_Icc
     by_cases hsB : s ∈ inBall k R a
-    · rw [indicator_of_mem hsB, fluxDens, indicator_of_mem hsB.2.1, lineDens, gfield,
+    · rw [indicator_of_mem hsB, fluxDens, indicator_of_mem hsB.2.1, lineDens,
         (hkd s hsB.2.1).deriv]
+      rfl
     · rw [indicator_of_notMem hsB, fluxDens]
       by_cases hsk : a s ∈ k.source
       · have h5 := hfar s hs fun h => by

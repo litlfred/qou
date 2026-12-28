@@ -1,6 +1,8 @@
 import BraidKnotOctonion.TensorTowerDecomposition
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The two spellings of the `R`-matrix action on `V^{⊗n}` agree after swapping the letters
 

@@ -56,8 +56,8 @@ lemma exists_form {ι α R : Type*} [Fintype ι] [Fintype α] [LinearOrder α] [
   have key : ∀ s : Finset ι, ∃ w : α → R, ∀ i ∈ s, ∑ a, w a * v i a = φ i := by
     intro s
     induction s using Finset.induction_on_max_value lead with
-    | h0 => exact ⟨0, by simp⟩
-    | step i s hi hmax ih =>
+    | empty => exact ⟨0, by simp⟩
+    | insert i s hi hmax ih =>
       obtain ⟨w, hw⟩ := ih
       obtain ⟨u, hu⟩ := h.diag_unit i
       refine ⟨fun a => w a + if a = lead i then ((u⁻¹ : Rˣ) : R) * (φ i - ∑ a, w a * v i a) else 0,
@@ -331,7 +331,7 @@ lemma toDualPoly_rename (σ : Perm (Fin (nOf μ))) (p : MvPolynomial (Fin (nOf �
     rw [toDualPoly_monomial, spechtRep_apply_coe, atRow_rep]
     congr 2
     funext i
-    have := Finsupp.mapDomain_apply σ.injective e (σ⁻¹ i)
+    have := Finsupp.mapDomain_apply_of_injective (f := σ) σ.injective e (σ⁻¹ i)
     rw [Equiv.Perm.inv_def, Equiv.apply_symm_apply] at this
     exact this
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, map_add]
@@ -395,7 +395,7 @@ theorem toDual_top_bijective [Nontrivial R] :
   have hd : finrank R (Dual R (SpechtSubmodule (k := R) μ)) =
       finrank R (GP.deg (n := nOf μ) R μ.colLen (nStat μ)) := by
     rw [show finrank R (Dual R (SpechtSubmodule (k := R) μ)) =
-      finrank R (SpechtSubmodule (k := R) μ) from Module.finrank_linearMap_self R R _,
+      finrank R (SpechtSubmodule (k := R) μ) from Module.finrank_linearMap_self R R (SpechtSubmodule (k := R) μ),
       finrank_top_deg R rfl,
       QOU.BraidKnot.SpechtCharFreeStandardBasis.specht_finrank_eq_numSYT_charFree]
     exact QOU.BraidKnot.numSYT_eq_numStandardYoungTableaux μ

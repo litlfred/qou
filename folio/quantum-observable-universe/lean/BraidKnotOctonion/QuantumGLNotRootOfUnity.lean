@@ -166,8 +166,8 @@ theorem braidEnd_apply_word {R : Type*} [CommRing R] {d m : ℕ} (q qi : R) (a :
     rcases eq_or_ne k a.castSucc with rfl | h2
     · simp [hij]
     · simp [h1, h2, Equiv.swap_apply_of_ne_of_ne h2 h1]
-  rw [QuantumGLRing.braidEnd, QuantumGLRing.endOf_apply,
-    sum_collapse hij w _ fun c hc => by
+  refine (QuantumGLRing.endOf_apply (strandBraid q qi a) v w).trans ?_
+  rw [sum_collapse hij w _ fun c hc => by
       rw [strandBraid, braidAt, embedPair_apply, if_neg hc, zero_mul]]
   simp only [strandBraid, braidAt, embedPair_apply_update hij, rCheckN_apply]
   have hside : (w a.castSucc, w a.succ) ≠ (w a.succ, w a.castSucc) →
@@ -612,7 +612,7 @@ theorem exists_hwProj (μ : Fin d → ℕ) :
     refine rho_eq_zero_of_hw q hq hq2 m fun v hv => ?_
     refine Submodule.iSup_induction (motive := fun v => rho d q hq m (x * x - x) v = 0)
       (fun ν => hwSpaceOf q q⁻¹ m ν) hv (fun ν w hw => ?_) (map_zero _)
-      (fun a b ha hb => by simp only at ha hb ⊢; rw [map_add, ha, hb, add_zero])
+      (fun a b ha hb => by rw [map_add, ha, hb, add_zero])
     show rho d q hq m (x * x - x) w = 0
     rw [map_sub, map_mul, LinearMap.sub_apply, Module.End.mul_apply]
     by_cases hν : ν = μ

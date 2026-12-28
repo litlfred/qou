@@ -19,7 +19,7 @@ variable {k : Type u} [Ring k] {m n l : ℕ}
 theorem sd_mem_span (v : Fin (m + 1) → simplex.{u} n) (δ : ℝ)
     (h : ∀ a b i, coord (v a) i - coord (v b) i ≤ δ) :
     SSet.indiscrete.sd k (centre n) m (SSet.single v) ∈ Submodule.span k
-      (SSet.single '' {w : Fin (m + 1) → simplex.{u} n | Fine v (m / (m + 1) * δ) w}) := by
+      (SSet.single '' {w | Fine v (m / (m + 1) * δ) w}) := by
   have hδ : 0 ≤ δ := by simpa using h 0 0 0
   induction m generalizing δ with
   | zero =>

@@ -35,11 +35,10 @@ theorem exists_degree {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → �
   let Z : Set (Fin 3 → ℝ) := {p ∈ K | G p = 0}
   have hZ : Z.Finite := by
     have h1 : ∀ p ∈ K, ∃ V ∈ 𝓝 p, V ∩ Z ⊆ {p} := fun p hp => by
-      have hd : DifferentiableAt ℝ G p := (hG.contDiffAt (hO.mem_nhds (hKO hp))).differentiableAt le_rfl
+      have hd : DifferentiableAt ℝ G p := (hG.contDiffAt (hO.mem_nhds (hKO hp))).differentiableAt one_ne_zero
       by_cases h0 : G p = 0
       · let e : (Fin 3 → ℝ) ≃L[ℝ] (Fin 3 → ℝ) := (fderiv ℝ G p).toContinuousLinearEquivOfDetNeZero (hreg p (hKO hp) h0)
-        have h2 := hd.hasFDerivAt.eventually_ne (c := 0) ⟨_, fun z => e.antilipschitz.le_mul_norm_sub (x := z) (y := 0) |>.trans_eq' (by simp)
-          |>.trans_eq (by simp; rfl)⟩
+        have h2 := hd.hasFDerivAt.eventually_ne (c := 0) ⟨_, e.antilipschitz⟩
         rw [eventually_nhdsWithin_iff] at h2
         exact ⟨_, h2, fun q ⟨hq, hqZ⟩ => by_contra fun hne => hq hne hqZ.2⟩
       · exact ⟨_, hd.continuousAt.eventually_ne h0, fun q ⟨hq, hqZ⟩ => (hq hqZ.2).elim⟩
@@ -99,7 +98,7 @@ theorem exists_degree {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → �
   · exact fun z hz => hfi z (hRf.mem_toFinset.1 hz)
   · intro γ p hp
     by_cases hpO : p ∈ O
-    · have h1 := det_fderiv_smul (G := G) (γ := (γ : SL2C)) hp ((hG.contDiffAt (hO.mem_nhds (hOΓ γ p hpO))).differentiableAt le_rfl)
+    · have h1 := det_fderiv_smul (G := G) (γ := (γ : SL2C)) hp ((hG.contDiffAt (hO.mem_nhds (hOΓ γ p hpO))).differentiableAt one_ne_zero)
         (by filter_upwards [hO.mem_nhds hpO] with q hq using hGΓ γ q hq)
       rw [hf p hpO, hf _ (hOΓ γ p hpO), hGΓ γ p hpO]
       have h2 : ((γ • p) 2) ^ 3 * (g (G p) * (fderiv ℝ G (γ • p)).det) = (p 2) ^ 3 * (g (G p) * (fderiv ℝ G p).det) := by

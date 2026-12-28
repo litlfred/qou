@@ -60,9 +60,9 @@ theorem flat_gauge_of_generators (hD : IsOpen D) (h₁ : IsFlatOn ω₁ ω₁' D
   have hconj : LocalCocycle.ConjMonodromy (flatCocycle hD h₁) (flatCocycle hD h₂) x₀ c' := by
     refine LocalCocycle.conjMonodromy_of_closure _ ?_ hgen
     rintro _ ⟨j, rfl⟩
-    simp only [FundamentalGroup.fromPath, FundamentalGroup.fromArrow, LocalCocycle.transportQ_mk]
     set p := pathOfMap (γ j) (fun t ht => (hγd j t ht).continuousWithinAt) (hγD j) (hγ0 j)
       (hγ1 j)
+    show ((flatCocycle hD h₁).transport p)⁻¹ * c' * (flatCocycle hD h₂).transport p = c'
     have e₁ := transport_flatCocycle_eq hD h₁ (hγd j) (hγ'c j) (hU₁ j) p fun _ => rfl
     have e₂ := transport_flatCocycle_eq hD h₂ (hγd j) (hγ'c j) (hU₂ j) p fun _ => rfl
     apply MulOpposite.unop_injective; apply Units.ext

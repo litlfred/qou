@@ -3,7 +3,7 @@ import QOU.Transcendental.MathlibExt.ExponentOfConvergence.SummableDivisorFloorG
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth.IsEntireOfOrderLECanonicalProduct
 import QOU.Transcendental.MathlibExt.HadamardZeroFree
 import QOU.Transcendental.MathlibExt.HadamardZeroFree.ExistsPolynomialOfZeroFree
-import Mathlib.Analysis.NormedSpace.MultipliableUniformlyOn
+import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.NormalForm
 
@@ -282,7 +282,7 @@ open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 /-- The (finite) set of indices listing the zero `u`. -/
 noncomputable def fiber (f : ℂ → ℂ) (u : ℂ) : Finset (zeroIndex f) :=
   ((Finset.range (zeroDivisor f u).toNat).map
-    ⟨fun k => (u, k), fun k l h => by simpa using h⟩).subtype _
+    ⟨fun k => (u, k), Prod.mk_right_injective u⟩).subtype _
 
 
 end Enumeration
@@ -297,7 +297,8 @@ open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 theorem mem_fiber {f : ℂ → ℂ} {u : ℂ} {i : zeroIndex f} :
     i ∈ fiber f u ↔ zeroSeq f i = u := by
   obtain ⟨⟨v, k⟩, hk⟩ := i
-  rw [fiber, Finset.mem_subtype, Finset.mem_map]
+  refine Finset.mem_subtype.trans ?_
+  rw [Finset.mem_map]
   simp only [Finset.mem_range, Function.Embedding.coeFn_mk, Prod.mk.injEq, zeroSeq]
   constructor
   · rintro ⟨l, -, rfl, -⟩; rfl
@@ -315,7 +316,8 @@ open ExponentOfConvergence (zeroDivisor zeroDivisor_nonneg divisor_ball_eq)
 
 theorem card_fiber (f : ℂ → ℂ) (u : ℂ) : (fiber f u).card = (zeroDivisor f u).toNat := by
   classical
-  rw [fiber, Finset.card_subtype, Finset.filter_true_of_mem, Finset.card_map,
+  refine (Finset.card_subtype _ _).trans ?_
+  rw [Finset.filter_true_of_mem, Finset.card_map,
     Finset.card_range]
   intro x hx
   simp only [Finset.mem_map, Finset.mem_range, Function.Embedding.coeFn_mk] at hx

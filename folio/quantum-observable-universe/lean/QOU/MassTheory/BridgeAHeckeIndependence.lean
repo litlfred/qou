@@ -71,7 +71,7 @@ theorem no_normalForm (h4 : (u : R) ^ 4 ≠ 1) (c q' : Rˣ) :
     generalize (c : R) * ↑q'⁻¹ = y at hq ⊢
     rw [sub_smul, mul_comm x y, ← smul_smul, ← sub_eq_zero, ← hq]
     abel
-  exact hB
+  exact congrArg End.asHom hB
 
 variable [IsNoetherianRing R] (q qinv : R) (hq : q * qinv = 1) (hcasimir : IsUnit (q - qinv))
   (hsix : IsUnit (6 : R)) (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1)

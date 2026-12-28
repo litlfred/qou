@@ -254,6 +254,7 @@ theorem exists_presBasis (hgs : IsGrobnerShirshovBasis X R P.ord P.sys) :
     Submodule.mapQ_apply, Submodule.mkQ_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, AlgHom.toLinearMap_apply,
     LinearEquiv.coe_toLinearMap, freeAlgEquivMA_mk, toMA_single]
+  rfl
 
 end PresBasis
 

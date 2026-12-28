@@ -62,7 +62,8 @@ theorem lintegral_frames_lt_top [Nonempty ι] {m : ℕ} (hm : m < n * ∑ i, fin
     (fun i => measurable_pi_iff.2 fun j => measurable_radius j) hf hf' (fun i F hF => ?_)
     hF).trans_lt ?_
   · refine (h₁ i F hF).trans_eq ?_
-    rw [← lintegral_const_mul _ ((measurable_density _ _ _).mul hF), ← lintegral_indicator hI]
+    refine (lintegral_const_mul (C₁ i) ((measurable_density _ _ _).mul hF)).symm.trans ?_
+    rw [← lintegral_indicator hI]
     refine lintegral_congr fun r => ?_
     by_cases hr : r ∈ I
     · simp only [f, indicator_of_mem hr, mul_assoc]
@@ -97,7 +98,7 @@ theorem lintegral_frames_lt_top [Nonempty ι] {m : ℕ} (hm : m < n * ∑ i, fin
         refine congrArg _ ?_
         ring
       · simp only [F, indicator_of_notMem hr', mul_zero]
-        exact zero_le _
+        exact zero_le
     · refine Measurable.indicator (Measurable.ennreal_ofReal (Measurable.const_mul
         ((((hr _ _).mul (hr _ _).inv).pow_const _).mul ?_) _)) hmeas
       exact Finset.measurable_prod _ fun i _ => Finset.measurable_prod _ fun j _ =>

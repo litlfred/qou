@@ -350,11 +350,11 @@ theorem span_threeWebs [NeZero d] (hq : GenericUnits q) :
     rintro _ ⟨i, rfl⟩
     fin_cases i
     · exact m []
-    · simpa using m [0]
-    · simpa using m [1]
-    · simpa using m [0, 1]
-    · simpa using m [1, 0]
-    · simpa [mul_assoc] using sub_mem (m [0, 1, 0]) (m [0])
+    · simpa [threeWebs] using m [0]
+    · simpa [threeWebs] using m [1]
+    · simpa [threeWebs] using m [0, 1]
+    · simpa [threeWebs] using m [1, 0]
+    · simpa [threeWebs, mul_assoc] using sub_mem (m [0, 1, 0]) (m [0])
   · rintro _ ⟨w, rfl⟩
     induction w with
     | nil => exact Submodule.subset_span ⟨0, rfl⟩

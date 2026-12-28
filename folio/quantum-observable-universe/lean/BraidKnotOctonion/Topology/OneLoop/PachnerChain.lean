@@ -109,7 +109,7 @@ theorem gluingRow_rowChange {s : J → Fin 3 → Aˣ} (hs : ∀ j, IsShape (s j)
   funext j
   have h0 := TwoThree.sum_zeta (hs j)
   have h1 : (b j : A) * ∑ q, (zeta (s j) q : A) = 0 := by rw [h0, mul_zero]
-  simp only [gluingRow, rowChange, Pi.add_apply, Pi.smul_apply, sum_apply, smul_eq_mul, Int.cast_add,
+  simp only [gluingRow, rowChange, Pi.add_apply, Pi.smul_apply, Finset.sum_apply, smul_eq_mul, Int.cast_add,
     Int.cast_mul, Int.cast_sum, add_mul, sum_add_distrib, sum_mul, mul_assoc]
   rw [← mul_sum univ _ (b j : A), h1, add_zero, sum_comm]
   simp only [mul_sum]
