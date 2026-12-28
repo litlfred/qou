@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k",
     "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k"
   ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLPathPresheaf.exceptional_algebras",
   "text": "exceptional-algebras-level-k-proof.md",
   "provenance": "authored"
 }
