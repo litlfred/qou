@@ -68,6 +68,22 @@
         },
         "reviewed_tree": "8e0b83e2e9e1ee51d718428912d93cd5a7c22e76",
         "evidence": "Rename-only re-review, 2026-12-27. The statement differs from the version reviewed before only by the names that replace the word gluon (owner card tap 2026-12-27 14:00Z); undoing the renames gives the earlier text byte for byte. The Lean file is unchanged. Each new name denotes the same braid word as before. The mathematics was not reviewed again."
+      },
+      {
+        "field_hash": {
+          "md": "f146d905a0d0",
+          "ts": "5e62f19ffc74",
+          "lean": "0d35eb59fa66",
+          "lean_statement": "e6e933408884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e8a87bc2422d8a7244585d79d4971e7f83f855a7",
+        "evidence": "The theorem in lean.ref states every item of the page as one conjunction, and the proof page names the same theorem. I compared each item with its conjunct (quantifiers, hypotheses, ranges, finiteness of the sums) and each step of the narrative proof with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

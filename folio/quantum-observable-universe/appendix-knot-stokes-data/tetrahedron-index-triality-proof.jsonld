@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-triality"
   ],
-  "leanRef": "qou:QOU.QBeta.TetIndexTriality.triality_holds",
+  "leanRef": "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_triality",
   "text": "tetrahedron-index-triality-proof.md",
   "provenance": "authored"
 }
