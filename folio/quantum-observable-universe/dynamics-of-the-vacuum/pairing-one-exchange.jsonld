@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pairing-one-exchange",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pairing-one-exchange",
+  "kind": "proposition",
+  "title": "The pairing with one exchange",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing",
+    "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-pairing-one-exchange"
+  ],
+  "cites": [
+    "references/turaev1994"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pairing",
+    "dirac",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalPairing.one_exchange",
+  "text": "pairing-one-exchange.md",
+  "provenance": "authored"
+}
