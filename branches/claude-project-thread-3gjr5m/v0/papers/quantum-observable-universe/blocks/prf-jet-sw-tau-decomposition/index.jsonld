@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jet-sw-tau-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jet-sw-tau-decomposition",
+  "kind": "proof",
+  "title": "Proof of the jet decomposition of the Archimedean realisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jet-sw-tau-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation",
+    "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum"
+  ],
+  "text": "jet-sw-tau-decomposition-proof.md",
+  "provenance": "authored"
+}

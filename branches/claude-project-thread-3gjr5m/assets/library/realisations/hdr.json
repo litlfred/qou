@@ -26,16 +26,7 @@
       "layer": "L2",
       "text": "**Theorem 6.20 of Chlouveraki** (Juyumaya's trace): for each choice of the parameters\n`z, x_1, …, x_{d-1}` there is one and only one Markov trace on the union of the Yokonuma–Hecke\nalgebras. The base `R` and the ring of values `K` are any commutative rings."
      },
-     "usedBy": [
-      {
-       "label": "conj:wenzl-bridge-applicability-qou",
-       "title": "Applicability of the Wenzl bridge in QOU: Temperley--Lieb fullness",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/wenzl-bridge-applicability-qou.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:wenzl-bridge-applicability-qou"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "The Markov trace on the Yokonuma-Hecke algebras",
@@ -474,17 +465,12 @@
    "remark": 28
   },
   "citedBy": {
-   "files": 6,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/1289022e21f70d9d57508c1dd9945e2adc115151/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
-    },
-    {
-     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/1289022e21f70d9d57508c1dd9945e2adc115151/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/bbe684917a4acde20d51d034be16da02b503893d/folio/quantum-observable-universe/lean/BraidKnotOctonion/YokonumaMarkov"
     }
    ]
   }
