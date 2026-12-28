@@ -29,7 +29,7 @@
     "hecke-quadratic-relation",
     "negative-result"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation",
+  "leanRef": "qou:HeckeTemperleyLieb.HeckeNoScalarCommutation.no_scalar_commutation_every_item",
   "text": "hecke-no-scalar-commutation.md",
   "provenance": "authored"
 }

@@ -23,7 +23,7 @@
     "hopf-braid",
     "binomial-series"
   ],
-  "leanRef": "qou:QOU.Braiding.trM_sigma1_sq_closed_form",
+  "leanRef": "qou:QOU.Braiding.trM_sigma1_sq_every_item",
   "text": "trm-hopf-sigma1-sq-closed-form.md",
   "leanSource": "trm-hopf-sigma1-sq-closed-form.lean",
   "provenance": "authored"

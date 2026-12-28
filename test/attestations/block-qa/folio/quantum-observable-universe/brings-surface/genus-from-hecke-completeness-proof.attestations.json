@@ -517,6 +517,24 @@
         "reviewed_sha": "10306c29732d9fda968177a50dc3b55046f4a32b",
         "evidence": "full-block agent read (proof); prose parses aloud; noun-chain density normal for technical register"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fde1b026aae1",
+          "ts": "cb7eaa2a2d1c",
+          "lean": "5e083e95d57b",
+          "lean_statement": "ce076cfdb504"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1053056ad7a02b584c2818131a36d42c18c6e796",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

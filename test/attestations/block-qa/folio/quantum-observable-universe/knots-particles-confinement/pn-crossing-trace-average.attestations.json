@@ -60,6 +60,22 @@
         "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
         "evidence": "Changes in #15034: uses[] def:atom-knot -> def:atom-word, and the reading paragraph after the statement now says a pn pair is one crossing whose sign is averaged, so the atom is an atom word, the mean of its branch links, not a single closed braid. The italic lemma statement, the proof and pn-crossing-trace-average.lean are unchanged; the new reading is what the lemma (2 tr(b m b') = tr(b sigma b') + tr(b sigma^-1 b')) says. Prior pass stands.",
         "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
+      },
+      {
+        "field_hash": {
+          "md": "6b035ae9bb1d",
+          "ts": "2288f3135cd0",
+          "lean": "e42dee839d5b",
+          "lean_statement": "62b6ba040f50"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1053056ad7a02b584c2818131a36d42c18c6e796",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

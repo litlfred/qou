@@ -26,7 +26,7 @@
     "pn-crossing",
     "linearity"
   ],
-  "leanRef": "qou:QOU.Confinement.PnCrossing.pn_trace_average",
+  "leanRef": "qou:QOU.Confinement.PnCrossing.pn_crossing_every_item",
   "text": "pn-crossing-trace-average.md",
   "leanSource": "pn-crossing-trace-average.lean",
   "provenance": "authored"
