@@ -93,9 +93,9 @@ theorem repr_mul_self {deg : S → ℕ} (h : Raises r e deg) (x : B) (s : S) :
 theorem trace_eq [Fintype S] {deg : S → ℕ} (h : Raises r e deg) (x : B) :
     Algebra.trace A B x = Fintype.card S * r x := by
   classical
-  rw [Algebra.trace_eq_matrix_trace e, Matrix.trace]
-  simp only [Matrix.diag_apply, Algebra.leftMulMatrix_eq_repr_mul,
-    repr_mul_self h, sum_const, card_univ, nsmul_eq_mul]
+  rw [Algebra.trace_eq_matrix_trace e]
+  change ∑ s, Algebra.leftMulMatrix e x s s = _
+  simp only [Algebra.leftMulMatrix_eq_repr_mul, repr_mul_self h, sum_const, card_univ, nsmul_eq_mul]
 
 /-- **The form splits as a value; the traces do not compute it.** -/
 theorem mass_split {R : Type*} [CommRing R] {deg : S → ℕ} (h : Raises r e deg) (J : B →+ R)
