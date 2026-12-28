@@ -11,8 +11,7 @@ set_option linter.unusedSimpArgs false
 
 The first brick of the `T_w` basis programme (beans `qou-lrz1` / `qou-twwf`).
 The `T_w` basis of `H_n(q)` is what `det(Gram)` must be stated against, and it is
-the standing Mathlib gap behind the `WenzlCriterion` / `SchurElementCriterion`
-discharge.
+not in Mathlib.
 
 ## What the standing audits say, and what is actually true
 

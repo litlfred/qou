@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Meromorphic.Divisor
 import Mathlib.Analysis.Meromorphic.Order
+import QOU.Transcendental.Nuclear.MeromorphicSameOrder
 import Mathlib.Analysis.Calculus.LogDeriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Shift
@@ -41,9 +42,8 @@ identically, killing the elliptic-freedom obstruction.
 * `meromorphicOrderAt_translate` / `divisor_translate` — **the divisor is
   lattice-periodic**: `ord_p f` and hence `(divisor f).p` are invariant under
   each period, so the divisor is determined by its restriction to one cell. (The
-  translation brick `meromorphicOrderAt_comp_add` is reproved locally, namespaced,
-  to keep this file's dependency cone Mathlib-only and `lean`-direct verifiable;
-  the un-namespaced original lives in `QOU.QBeta.MeromorphicSameOrder`.)
+  translation brick `meromorphicOrderAt_comp_add` is in
+  `QOU.Transcendental.Nuclear.MeromorphicSameOrder`, whose imports are Mathlib only.)
 
 **Proved elsewhere (the analytic core):** `elliptic_divisor_degree_zero`, the
 degree-zero theorem itself, is proved sorry-free in `LiouvilleThird`.
@@ -121,65 +121,7 @@ def fundamentalParallelogram (ω₁ ω₂ : ℂ) : Set ℂ :=
 /-! ### The divisor is lattice-periodic (a provable structural brick)
 
 `meromorphicOrderAt_comp_add` is the translation invariance of the meromorphic
-order, reproved locally (namespaced) so this file needs only the Mathlib cone. -/
-
-/-- Translation `z ↦ z + c` tends within punctured neighborhoods. -/
-private theorem tendsto_add_right_nhdsWithin_ne (x c : ℂ) :
-    Tendsto (fun z => z + c) (𝓝[≠] x) (𝓝[≠] (x + c)) := by
-  rw [tendsto_nhdsWithin_iff]
-  refine ⟨((continuous_id.add continuous_const).continuousAt).mono_left nhdsWithin_le_nhds, ?_⟩
-  filter_upwards [self_mem_nhdsWithin] with z hz
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hz ⊢
-  exact fun h => hz (add_right_cancel h)
-
-/-- Meromorphy is preserved by the translation `z ↦ z + c`. -/
-private theorem meromorphicAt_comp_add {g : ℂ → ℂ} {x c : ℂ}
-    (hg : MeromorphicAt g (x + c)) : MeromorphicAt (fun z => g (z + c)) x := by
-  obtain ⟨n, hn⟩ := hg
-  refine ⟨n, ?_⟩
-  have hshift : AnalyticAt ℂ (fun z : ℂ => z + c) x := by fun_prop
-  have hcomp : AnalyticAt ℂ (fun z : ℂ => ((z + c) - (x + c)) ^ n • g (z + c)) x :=
-    AnalyticAt.comp (g := fun w : ℂ => (w - (x + c)) ^ n • g w)
-      (f := fun z : ℂ => z + c) hn hshift
-  have hfun : (fun z : ℂ => (z - x) ^ n • g (z + c))
-      = (fun z : ℂ => ((z + c) - (x + c)) ^ n • g (z + c)) := by
-    funext z; congr 2; ring
-  rw [hfun]
-  exact hcomp
-
-private theorem meromorphicAt_comp_add_iff {g : ℂ → ℂ} {x c : ℂ} :
-    MeromorphicAt (fun z => g (z + c)) x ↔ MeromorphicAt g (x + c) := by
-  constructor
-  · intro hF
-    have h := meromorphicAt_comp_add (g := fun z => g (z + c)) (x := x + c) (c := -c)
-      (by simpa using hF)
-    simpa using h
-  · exact meromorphicAt_comp_add
-
-/-- **Translation invariance of the meromorphic order** (local copy of
-`QOU.QBeta.MeromorphicSameOrder.meromorphicOrderAt_comp_add`). -/
-private theorem meromorphicOrderAt_comp_add (g : ℂ → ℂ) (x c : ℂ) :
-    meromorphicOrderAt (fun z => g (z + c)) x = meromorphicOrderAt g (x + c) := by
-  by_cases hg : MeromorphicAt g (x + c)
-  · have hFm : MeromorphicAt (fun z => g (z + c)) x := meromorphicAt_comp_add hg
-    rcases eq_or_ne (meromorphicOrderAt g (x + c)) ⊤ with htop | hfin
-    · rw [htop, meromorphicOrderAt_eq_top_iff]
-      rw [meromorphicOrderAt_eq_top_iff] at htop
-      exact (tendsto_add_right_nhdsWithin_ne x c).eventually htop
-    · obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp hfin
-      rw [← hn, meromorphicOrderAt_eq_int_iff hFm]
-      obtain ⟨G, hGan, hGne, hGeq⟩ := (meromorphicOrderAt_eq_int_iff hg).mp hn.symm
-      refine ⟨fun z => G (z + c), ?_, ?_, ?_⟩
-      · exact AnalyticAt.comp (g := G) (f := fun z => z + c) hGan (by fun_prop)
-      · exact hGne
-      · have h2 := (tendsto_add_right_nhdsWithin_ne x c).eventually hGeq
-        filter_upwards [h2] with z hz
-        show g (z + c) = (z - x) ^ n • G (z + c)
-        rw [hz]
-        have hb : (z + c) - (x + c) = z - x := by ring
-        rw [hb]
-  · rw [meromorphicOrderAt_of_not_meromorphicAt (mt meromorphicAt_comp_add_iff.mp hg),
-        meromorphicOrderAt_of_not_meromorphicAt hg]
+order (`QOU.Transcendental.Nuclear.MeromorphicSameOrder`). -/
 
 /-- **The meromorphic order is invariant under a period.** If `f` is periodic
 under `c`, then `ord_{z+c} f = ord_z f`. Hence the order — the local

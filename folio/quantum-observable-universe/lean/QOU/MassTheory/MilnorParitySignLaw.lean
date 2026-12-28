@@ -43,15 +43,15 @@ input as a proved premise — a "conditional-proved ≠ premise-established" /
 Free parameters introduced: **0** (no fitted constant; the crossing pattern is a
 hypothesis discharged by proved/measured facts, not a wired number).
 
-Self-contained (imports `Mathlib.Tactic` only); the two source objects are restated
-as local `def`s and cited by PR number rather than imported (matches #4378 style,
-avoids building sibling oleans).
+The A=3 trace `tauBorromean`, its deficit closed form and its bound `< 1` are imported
+from `QOU.MassTheory.BorromeanThreeBodyCluster`; the A=4 value is a local `def`.
 
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanThreeBodyCluster.lean (#4360; A=3 proved)
 -- Ref: [leitner2026] computations/deltalambda/a4-h12-brunnian-deficit-measure.witness.json (#4378; A=4 measured τ_L₄>1)
 -/
 import Mathlib.Tactic
 import MathlibExt.NestedCommutatorExactOrder
+import QOU.MassTheory.BorromeanThreeBodyCluster
 
 namespace QOU.MassTheory.MilnorParitySignLaw
 
@@ -64,19 +64,6 @@ theorem leadingOrder_three : leadingOrder 3 = 4 := rfl
 theorem leadingOrder_four : leadingOrder 4 = 6 := rfl
 
 /-! ### 2. A=3 (Borromean, #4360): order + sign PROVED from the closed form -/
-
-/-- The Borromean `H₃` Markov-trace closed form (restated from #4360's
-`QOU.MassTheory.BorromeanThreeBodyCluster.tauBorromean`):
-`τ_Borr(h) = (4 + h² − 3h⁴ − h⁶)/(h²+4)`, `h = q − q⁻¹`. -/
-noncomputable def tauBorromean (h : ℝ) : ℝ := (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) / (h ^ 2 + 4)
-
-/-- **Trace-deficit closed form** (from #4360): `1 − τ_Borr = h⁴(3 + h²)/(h² + 4)`. -/
-theorem one_sub_tauBorromean (h : ℝ) :
-    1 - tauBorromean h = h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := by
-  unfold tauBorromean
-  have hd : h ^ 2 + 4 ≠ 0 := by positivity
-  rw [eq_div_iff hd, sub_mul, one_mul, div_mul_cancel₀ _ hd]
-  ring
 
 /-- **A=3 order law, PROVED.**  The deficit factors as `h^(leadingOrder 3) · r(h)`
 with cofactor `r(h) = (3 + h²)/(h² + 4)` — the leading power is exactly
@@ -91,17 +78,6 @@ theorem borromean_deficit_order (h : ℝ) :
 Milnor order is genuine, not an accidental extra vanishing. -/
 theorem borromean_cofactor_pos_at_zero :
     (0 : ℝ) < (3 + (0 : ℝ) ^ 2) / ((0 : ℝ) ^ 2 + 4) := by norm_num
-
-/-- **A=3 sign, PROVED.**  `τ_Borr < 1` for `h ≠ 0` (physical regime `q ≠ 1`);
-hence the deficit `1 − τ_Borr > 0` and the cluster sign is `+`. -/
-theorem tauBorromean_lt_one {h : ℝ} (hh : h ≠ 0) : tauBorromean h < 1 := by
-  have hdef : 1 - tauBorromean h = h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := one_sub_tauBorromean h
-  have hh2 : 0 < h ^ 2 := by positivity
-  have h4 : 0 < h ^ 4 := by nlinarith [mul_pos hh2 hh2]
-  have hnum : 0 < h ^ 4 * (3 + h ^ 2) := mul_pos h4 (by positivity)
-  have hden : 0 < h ^ 2 + 4 := by positivity
-  have hpos : 0 < h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := div_pos hnum hden
-  linarith
 
 /-! ### 3. A=4 (Helium, #4378): the MEASURED inputs (cited, NOT proved) -/
 

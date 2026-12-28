@@ -234,7 +234,7 @@
         "rem:three-calibration-inputs-context"
       ]
     },
-    "conj:topological-mass": {
+    "prop:topological-mass": {
       "derived": [
         "prf:topological-mass"
       ],
@@ -3019,14 +3019,14 @@
     },
     "sec:mass-endomorphism-opener-intro": {
       "derived": [
-        "conj:topological-mass",
+        "prop:topological-mass",
         "def:mass-identity",
         "prop:topological-mass-upper-bound",
         "prose:notation-collisions"
       ],
       "declared": [],
       "effective": [
-        "conj:topological-mass",
+        "prop:topological-mass",
         "def:mass-identity",
         "prop:topological-mass-upper-bound",
         "prose:notation-collisions"

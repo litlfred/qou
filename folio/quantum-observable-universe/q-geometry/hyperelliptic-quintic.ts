@@ -9,10 +9,7 @@ export default definition({
   defines: ["hyperelliptic-quintic"],
   // Was `qou:QOU.HyperellipticQuintic` — that names the *directory*
   // `QOU/HyperellipticQuintic/`, not a declaration, so it matched two files and
-  // resolved to neither reliably. Pointed at the substantive module: both it and
-  // the 94-line `ScratchZeta5.lean` declare `HyperellipticQuintic`/`zeta5`/
-  // `Zeta5MonodromyContext` in the SAME namespace, but nothing imports Scratch
-  // and this file is the fuller one (124 lines, incl. the monodromy content).
+  // resolved to neither reliably. Pointed at the substantive module.
   lean: {
     ref: "qou:QOU.HyperellipticQuintic",
     validation: "not_checked",
