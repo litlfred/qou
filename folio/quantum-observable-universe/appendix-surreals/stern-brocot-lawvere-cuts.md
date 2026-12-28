@@ -38,4 +38,4 @@ Stern–Brocot birthdays are not compatible with Conway's genetic arithmetic \ci
 
 **Sources**
 
-Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices, the $q$-deformed rational numbers and their stabilisation at irrational numbers to Morier-Genoud and Ovsienko. Items 1–6 hold over every commutative ring $R$ and use no division.
+Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices, the $q$-deformed rational numbers and their stabilisation at irrational numbers to Morier-Genoud and Ovsienko. Items 1–6 hold over every commutative ring $R$. The only division is in item 5, by power series with constant term $1$.

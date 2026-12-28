@@ -69,17 +69,17 @@ theorem four_strands {d ν : R} (hd : η ≫ e = d • 𝟙 _) (hν : zigzag η 
     rw [h, hd, MonoidalLinear.smul_whiskerRight, id_whiskerRight, Linear.smul_comp, Category.id_comp, Linear.comp_smul, Iso.inv_hom_id,
       MonoidalLinear.whiskerLeft_smul, whiskerLeft_id, Linear.smul_comp, Category.id_comp, Linear.comp_smul, hd, smul_smul, sq]
 
-/-- **Independence.** If scalars act faithfully on the unit object and the determinant is a unit, the two states are independent. -/
+/-- **Independence.** If scalars act faithfully on the unit object and the determinant is a unit, a combination of the two states that
+pairs to zero with both costates is zero in both coefficients. -/
 theorem states_independent {d ν : R} (hd : η ≫ e = d • 𝟙 _) (hν : zigzag η e = ν • 𝟙 X) (hsq : ν ^ 2 = 1)
-    (hf : ∀ a : R, a • 𝟙 (𝟙_ C) = 0 → a = 0) (hu : IsUnit (d * (d ^ 2 - 1))) (x y : R) (h : x • stateS η + y • stateT η = 0) :
+    (hf : ∀ a : R, a • 𝟙 (𝟙_ C) = 0 → a = 0) (hu : IsUnit (d * (d ^ 2 - 1))) (x y : R)
+    (hS : (x • stateS η + y • stateT η) ≫ costateS e = 0) (hT : (x • stateS η + y • stateT η) ≫ costateT e = 0) :
     x = 0 ∧ y = 0 := by
   obtain ⟨g1, g2, g3, g4⟩ := four_strands η e hd hν
   have h1 : x * d ^ 2 + y * (ν * d) = 0 := hf _ (by
-    have := congrArg (· ≫ costateS e) h
-    simpa only [Preadditive.add_comp, Linear.smul_comp, g1, g2, smul_smul, ← add_smul, Limits.zero_comp] using this)
+    simpa only [Preadditive.add_comp, Linear.smul_comp, g1, g2, smul_smul, ← add_smul] using hS)
   have h2 : x * (ν * d) + y * d ^ 2 = 0 := hf _ (by
-    have := congrArg (· ≫ costateT e) h
-    simpa only [Preadditive.add_comp, Linear.smul_comp, g3, g4, smul_smul, ← add_smul, Limits.zero_comp] using this)
+    simpa only [Preadditive.add_comp, Linear.smul_comp, g3, g4, smul_smul, ← add_smul] using hT)
   obtain ⟨w, hw⟩ := hu.exists_right_inv
   constructor
   · linear_combination (w * d) * h1 - (w * ν) * h2 - x * hw + (w * d * x) * hsq
@@ -99,7 +99,8 @@ theorem universal_temperley_lieb_every_item :
       (stateS η ≫ costateS e = d ^ 2 • 𝟙 _ ∧ stateT η ≫ costateS e = (ν * d) • 𝟙 _ ∧ stateS η ≫ costateT e = (ν * d) • 𝟙 _ ∧
         stateT η ≫ costateT e = d ^ 2 • 𝟙 _) ∧ d ^ 2 * d ^ 2 - (ν * d) * (ν * d) = d ^ 2 * (d ^ 2 - 1) ∧
       ((∀ a : R, a • 𝟙 (𝟙_ C) = 0 → a = 0) → IsUnit (d * (d ^ 2 - 1)) →
-        IsUnit (d ^ 2 * (d ^ 2 - 1)) ∧ ∀ x y : R, x • stateS η + y • stateT η = 0 → x = 0 ∧ y = 0)) ∧
+        IsUnit (d ^ 2 * (d ^ 2 - 1)) ∧ ∀ x y : R, (x • stateS η + y • stateT η) ≫ costateS e = 0 →
+          (x • stateS η + y • stateT η) ≫ costateT e = 0 → x = 0 ∧ y = 0)) ∧
     -- `2 n` strands
     (∀ (R : Type w) [CommRing R] (δ : R) (n : ℕ),
       (∀ D E : TLDiagram 0 (2 * n), dg (δ := δ) D ≫ dg (reflect E) = δ ^ loops D E • 𝟙 (obj δ 0)) ∧

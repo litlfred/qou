@@ -12,4 +12,4 @@ For the unlink, use induction on the number of strands. If the permutation of $\
 
 *Item 5.* The six words $1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0$ have the six different permutations of three strands. Build the given word letter by letter from its end. If one of the six is multiplied by a further letter, then free cancellation, the braid relation and at most one crossing change give another of the six, so $\ell$ changes are enough. If the result is $\sigma_0\sigma_1\sigma_0$, one more change gives $\sigma_0\sigma_1\sigma_0^{-1}$. The closures follow from Markov moves, which remove a strand whenever a generator occurs only once.
 
-*Item 6.* By Alexander's theorem, every nonempty link in $\mathbb{R}^3$ is the closure of a braid. A crossing change of the braid is a crossing change of the link, so item 4 gives the claim.
+*Item 6.* By Alexander's theorem, every nonempty polygonal link in $\mathbb{R}^3$ is the closure of a braid. A crossing change of the braid is a crossing change of the link, so item 4 gives the claim.
