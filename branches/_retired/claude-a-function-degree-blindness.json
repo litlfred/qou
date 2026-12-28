@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-a-function-degree-blindness",
+  "branch": "claude/a-function-degree-blindness",
+  "pr": 21241,
+  "prClosedAt": "2026-12-28T07:34:35Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T08:15:26Z",
+    "commit": "79b22c456c9ce44f2b994801b09c4f06343ce61b",
+    "base": "fe3cccedd239ae0bcd52a09af8dc8bf1ab711cca",
+    "builder": "agent"
+  }
+}
