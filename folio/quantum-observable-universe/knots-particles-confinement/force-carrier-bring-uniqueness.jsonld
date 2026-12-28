@@ -24,7 +24,7 @@
     "uniqueness",
     "number-theoretic"
   ],
-  "leanRef": "qou:QOU.Archimedean.force_carrier_bring_uniqueness_statement",
+  "leanRef": "qou:QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item",
   "text": "force-carrier-bring-uniqueness.md",
   "provenance": "authored"
 }

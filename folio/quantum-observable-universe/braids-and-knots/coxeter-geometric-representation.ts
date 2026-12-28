@@ -37,9 +37,6 @@ export default proposition({
     "chebyshev",
     "hecke-algebra",
   ],
-  uses: [
-    "prop:coxeter-tits-residue-collapse",
-    "prop:coxeter-parabolic-transversal",
-  ],
+  uses: [],
   cites: ["kassel1995", "jones1987"],
 });

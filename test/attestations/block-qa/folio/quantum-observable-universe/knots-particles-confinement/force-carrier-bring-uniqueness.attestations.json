@@ -101,6 +101,22 @@
         "severity": "minor",
         "evidence": "force_carrier_bring_uniqueness_statement (lean/BraidKnotOctonion/ForceCarrierBringUniqueness.lean:53; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: for every TorusKnot K (2<=m<=n, gcd 1), IsBringSaturating K (genus = 4) iff (m,n)=(2,9) or (3,5) -- now the 'exactly' of the md, both directions; both T_{2,9} and T_{3,5} exist as torus knots; a saturating knot has 2g(K)=8, the rank of H_1(Sigma_4,Z)=Z^8. The selection rule g(K)=g(Sigma_4)=4 is a definition in both md and Lean, as the proof block says. The Seifert-homology rank 2g is encoded as the arithmetic 2*genus=8 (standard fact, not formalised as homology). 'Force-carrier sector of any QOU on Sigma_4' is the definitional naming, not a further claim. Proof block solves (m-1)(n-1)=8 as the Lean does; its crossing-number paragraph goes beyond the statement (sibling corollary force_carrier_categorical_complexity).",
         "notes": "The library olean for BraidKnotOctonion.ForceCarrierBringUniqueness is stale: importing the module does not yet expose the _statement decl (checked by compiling the source directly). Rebuild/contribute the cache so lean.ref resolves for importers. .ts still has validation: not_checked."
+      },
+      {
+        "field_hash": {
+          "md": "5fafaac5c5f6",
+          "ts": "e845170bd528",
+          "lean": "fd6bfa416e6f",
+          "lean_statement": "572bb74d156f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "38e08c6ed33e523745640a28496d7f11c8f96877",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

@@ -31,7 +31,7 @@
     "braid-relation",
     "coset-decomposition"
   ],
-  "leanRef": "qou:QOU.Machinery.CoxeterParabolic.coxeter_parabolic_transversal",
+  "leanRef": "qou:QOU.Machinery.CoxeterParabolicPair.coxeter_parabolic_every_item",
   "text": "coxeter-parabolic-transversal.md",
   "provenance": "authored"
 }

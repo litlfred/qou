@@ -5,7 +5,7 @@ export default proposition({
   title:
     "$(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots",
   lean: {
-    ref: "qou:QOU.Archimedean.force_carrier_bring_uniqueness_statement",
+    ref: "qou:QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item",
     validation: "not_checked",
   },
   uses: ["prop:torus-knot-genus-four-unique"],
@@ -16,5 +16,8 @@ export default proposition({
     "brings-surface",
     "uniqueness",
     "number-theoretic",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21264." },
   ],
 });

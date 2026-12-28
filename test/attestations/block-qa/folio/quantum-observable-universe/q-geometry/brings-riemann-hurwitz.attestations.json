@@ -240,6 +240,22 @@
         },
         "reviewed_tree": "1ac8dfa922b5df8cb58f8b4405a3a10c41a17bbd",
         "evidence": "brings_riemann_hurwitz.lean:331 brings_riemann_hurwitz_explicit (compiled, std axioms). Hypotheses C:BranchedCoverData (:166: deg>0, fibres FiberProfile = partitions with e>=1 summing to deg, all_branched m_k<deg, riemann_hurwitz field) + g_X=4, g_Y=0, d=4 — exactly the statement's 'Assume the Riemann–Hurwitz formula' and fibre shape; the RH formula stays an explicit, stated hypothesis (not the conclusion: the conclusions are R_tot=14, 5<=b<=14, and the triple classification). Items 2-3 are faithful to Lean conjuncts (brings_cover_ramification_forced :212 bounds; six_branch_ramification_classification :233 via count_by_ramification_deg_four). b=6 enters only as hypothesis of item 3, as stated. Not vacuous: bringsCanonicalCover witnesses the structure."
+      },
+      {
+        "field_hash": {
+          "md": "1ec8ac2390aa",
+          "ts": "bbd4b842cb97",
+          "lean": "949c584ad96d",
+          "lean_statement": "f9e54f690631"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "38e08c6ed33e523745640a28496d7f11c8f96877",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [
