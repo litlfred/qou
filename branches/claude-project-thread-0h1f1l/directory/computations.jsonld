@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-0h1f1l",
-    "sha": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
+    "sha": "707cc82dd7195461d02d30228a8ba53930021bbf",
     "pr": "claude/project-thread-0h1f1l",
-    "run": "52360347095"
+    "run": "52381401430"
   },
   "@graph": [
     {
@@ -24,7 +24,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 17912,
+      "fileCount": 17914,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     }
   ]

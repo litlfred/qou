@@ -7,8 +7,36 @@
    "claim": "arxiv-math-0611399v4#theorem:1.2",
    "kind": "theorem",
    "number": "1.2",
-   "rung": "partial",
+   "rung": "proved",
    "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Theorem.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Theorem",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Theorem/QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
+     "description": {
+      "layer": "L2",
+      "text": "**Costantino's theorem**: the growth of the quantum `6j`-symbols of hyperbolic type is twice the\nvolume of a truncated tetrahedron."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-cell-fcc-deficit-closed-form",
+       "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/q-geometry/q-cell-fcc-deficit-closed-form.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-cell-fcc-deficit-closed-form"
+      }
+     ]
+    },
     {
      "layer": "L3",
      "form": "lean",
@@ -42,7 +70,7 @@
      "form": "lean",
      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
      "keyword": "theorem",
-     "status": "partial",
+     "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ/TendstoGrowth.lean",
       "line": 33
@@ -52,7 +80,7 @@
      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth/QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
      "description": {
       "layer": "L2",
-      "text": "**The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ x`, where\n`x` is the point of `racahInterval θ` at which the phase function is largest.\n\nProved in part. Missing: the volume formula for truncated tetrahedra."
+      "text": "**The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ x`, where\n`x` is the point of `racahInterval θ` at which the phase function is largest.\ntruncated tetrahedra, is in `sixJVolume`)"
      },
      "usedBy": [
       {
@@ -86,10 +114,15 @@
    {
     "claim": "arxiv-math-0611399v4#theorem:1.2",
     "kind": "theorem",
-    "status": "stated",
+    "status": "proved",
     "number": "1.2",
     "pages": "2",
     "lean": [
+     {
+      "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.Theorem/QOU.HyperbolicVolume.TruncatedTetrahedron.sixJVolume"
+     },
      {
       "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.SixJVolume",
       "status": "stated",
@@ -97,7 +130,7 @@
      },
      {
       "name": "QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth",
-      "status": "partial",
+      "status": "proved",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.TruncatedTetrahedron.SixJ.TendstoGrowth/QOU.HyperbolicVolume.TruncatedTetrahedron.tendsto_growth"
      }
     ]
@@ -228,7 +261,7 @@
    }
   ],
   "tally": {
-   "stated": 1,
+   "proved": 1,
    "none": 19
   },
   "notListed": {},
@@ -238,27 +271,27 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ",
      "files": 42,
-     "href": "https://github.com/litlfred/qou/tree/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ"
+     "href": "https://github.com/litlfred/qou/tree/707cc82dd7195461d02d30228a8ba53930021bbf/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/SixJ"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
+     "href": "https://github.com/litlfred/qou/tree/707cc82dd7195461d02d30228a8ba53930021bbf/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core/HyperbolicVolume",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9/folio/quantum-observable-universe/lean/QOU/Core/HyperbolicVolume"
+     "href": "https://github.com/litlfred/qou/tree/707cc82dd7195461d02d30228a8ba53930021bbf/folio/quantum-observable-universe/lean/QOU/Core/HyperbolicVolume"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume"
+     "href": "https://github.com/litlfred/qou/tree/707cc82dd7195461d02d30228a8ba53930021bbf/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/TruncatedTetrahedron/Volume"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/779a67dc1a04d68d3b03fd2466ef892ff4edb3d9/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/707cc82dd7195461d02d30228a8ba53930021bbf/folio/quantum-observable-universe/q-geometry"
     }
    ]
   }
