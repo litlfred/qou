@@ -1,4 +1,5 @@
 import QOU.StandardModel.FixedStrandQILP
+import QOU.PreTranscription.ConfinementILPPartition
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Tactic.LinearCombination
@@ -196,5 +197,77 @@ theorem thermal_factor_ne_one (q : K) (hq : 1 < q) (d : ℤ) (hd : d ≠ 0) : ((
   · exact absurd h (ne_of_lt (zpow_lt_one₀ hpos h1 hp))
 
 end Thermal
+
+section Elimination
+
+open Polynomial QOU.PreTranscription.ConfinementConeILP
+
+variable {α β : Type*}
+
+/-- **Eliminating one level is composition of partition functions.** States of two levels: an outer
+state `a ∈ A` and, over it, inner states `T a`, with additive cost `c₁ a + c₂ a b`. The partition
+function of the whole is the sum over outer states of `X^{c₁ a}` times the inner partition function.
+Recursively, eliminating ring by ring computes the same `Z` as eliminating all at once. -/
+theorem partitionFn_sigma (A : Finset α) (T : α → Finset β) (c₁ : α → ℕ) (c₂ : α → β → ℕ) :
+    partitionFn (A.sigma T) (fun x => c₁ x.1 + c₂ x.1 x.2)
+      = ∑ a ∈ A, X ^ c₁ a * partitionFn (T a) (c₂ a) := by
+  unfold partitionFn
+  rw [Finset.sum_sigma]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [pow_add]
+
+/-- Adding a constant commutes with the minimum over a finite set, in `WithTop ℕ` (the empty
+minimum is `⊤`, and `a + ⊤ = ⊤`). -/
+theorem inf_const_add (T : Finset β) (a : ℕ) (g : β → ℕ) :
+    T.inf (fun b => ((a + g b : ℕ) : WithTop ℕ)) = (a : WithTop ℕ) + T.inf (fun b => (g b : WithTop ℕ)) := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => simp
+  | insert b T hb ih =>
+    rw [Finset.inf_insert, Finset.inf_insert, ih, Nat.cast_add]
+    exact min_add_add_left _ _ _
+
+/-- **Bellman: eliminating one level is exact in the min-plus semiring.** The least cost over all
+two-level states is the least, over outer states, of the outer cost plus the least inner cost. No
+convexity is used: this is dynamic programming, the crystal limit (`X → 0`, trailing degree) of
+`partitionFn_sigma`. Recursively, the inward walk that eliminates ring by ring ends at the exact
+integer optimum. -/
+theorem min_sigma (A : Finset α) (T : α → Finset β) (c₁ : α → ℕ) (c₂ : α → β → ℕ) :
+    (A.sigma T).inf (fun x => ((c₁ x.1 + c₂ x.1 x.2 : ℕ) : WithTop ℕ))
+      = A.inf (fun a => (c₁ a : WithTop ℕ) + (T a).inf (fun b => (c₂ a b : WithTop ℕ))) := by
+  rw [Finset.inf_sigma]
+  exact Finset.inf_congr rfl fun a _ => inf_const_add (T a) (c₁ a) (c₂ a)
+
+/-- **Product feasible sets split.** When the feasible set is a product, the optimum is the sum of
+the per-factor optima. This is the shape of the reading-3 feasible set (probe
+`qilp_lnat_convexity`: `{3,6}³ × M`, 40 states), where elimination is exact even though the set
+fails discrete midpoint convexity. -/
+theorem min_product (A : Finset α) (B : Finset β) (c₁ : α → ℕ) (c₂ : β → ℕ) :
+    (A.sigma fun _ => B).inf (fun x => ((c₁ x.1 + c₂ x.2 : ℕ) : WithTop ℕ))
+      = A.inf (fun a => (c₁ a : WithTop ℕ)) + B.inf (fun b => (c₂ b : WithTop ℕ)) := by
+  rw [min_sigma (c₂ := fun _ b => c₂ b)]
+  classical
+  induction A using Finset.induction_on with
+  | empty => simp
+  | insert a A ha ih =>
+    rw [Finset.inf_insert, Finset.inf_insert, ih]
+    exact min_add_add_right _ _ _
+
+end Elimination
+
+section Conjectures
+
+/-- **Open (gap 2): the walk's end point is a tetrahedral folding.** On a feasible set `S` with
+cost `c`, a state minimises the cost exactly when it is a folded state. The predicate `folded` is
+left abstract: the corpus has the q-tetrahedron fold chain (`QTetFoldRibbon`) and the Kennelly
+star–mesh identities (`FacetStellarCotan`), but no theorem that ties the minimum of the q-ILP cost
+to a folding. The literature link that would supply it (star–triangle / Y–Δ moves as 2–3 Pachner
+moves, Kashaev's tetrahedron equation) is recorded in the audit. No instance is given. -/
+class WalkFoldingAgreement {σ : Type*} (S : Finset σ) (c : σ → ℕ) (folded : σ → Prop) : Prop where
+  agree : ∀ s ∈ S, ((∀ t ∈ S, c s ≤ c t) ↔ folded s)
+
+end Conjectures
 
 end QOU.FluidDynamics.WickStepPressure

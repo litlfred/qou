@@ -98,3 +98,77 @@ Convex Analysis*, SIAM 2003, ch. 7 and 10).
 What would make it work for the integer problem: prove the q-ILP cost is L♮-convex in the move variables of the walk
 (then the walk is exact), or use the walk only as the relaxation that orders the search, with the integer pick made by
 the q-ILP rule as now.
+
+## 8. The two gaps, worked (2026-12-28, later)
+
+### 8.1 Gap 1: does the walk end at the q-ILP answer?
+
+**As local descent: no.** Probe `computations/probes/qilp_lnat_convexity/` (preregistered).
+The reading-3 cost fails discrete midpoint convexity (Murota 2003, Thm 7.7) on 716 of 780
+feasible pairs, and 14 of 16 local minima are not global. The feasible strand values sit on
+the lattice 3ℤ, so every unit step out of a feasible state is infeasible. Scope (a): this
+construction, read as a local walk, does not reach the optimum on this set.
+
+**As elimination: yes, proved.** In `QOU/FluidDynamics/WickStepPressure.lean`:
+
+| theorem | statement |
+|---|---|
+| `partitionFn_sigma` | Z of a two-level state space = Σ over outer states of X^{c₁}·(inner Z) |
+| `min_sigma` | min over two levels of c₁ + c₂ = min over outer of (c₁ + min over inner of c₂) (Bellman, in `WithTop ℕ`) |
+| `min_product` | on a product feasible set, the optimum is the sum of the factor optima |
+
+`min_sigma` is the crystal limit (trailing degree) of `partitionFn_sigma`. Neither uses
+convexity. Iterating either one level at a time is the recursive rule across confinement
+levels: the order of elimination does not change the answer (Haynsworth quotient formula
+for Schur complements; associativity of composition below). Cost: the walk is exact, but each
+step carries the whole table of interface states, not one point. The reading-3 set is a
+product, so its interface is trivial and the walk gives 30 at once.
+
+Axioms of the three theorems: `propext`, `Classical.choice`, `Quot.sound`; no `sorry`.
+
+### 8.2 Boundary: values or gradients
+
+Probe addendum A (`wick_ring_relaxation/RESULTS_boundary.md`). Elimination is exact for both.
+They give the same interior only when the currents are the Dirichlet-to-Neumann image of the
+values; uniform currents ±1/5 give a different interior. The Dirichlet solution's own
+boundary currents are 877, 404, 142, 404, 877 / 615 on arc A. Which boundary the two braid
+words set is a choice.
+
+### 8.3 Gap 2: is the walk's end point a tetrahedral folding?
+
+Literature (not held in `library/`; cited, not ingested):
+- Kashaev, Korepanov, Sergeev, *Functional tetrahedron equation*, solv-int/9801015, and
+  Korepanov–Sergeev–Kashaev solv-int/9512005: the star–triangle (Y–Δ) move of an electrical
+  network is a local Yang–Baxter relation, and its consistency is the tetrahedron equation.
+- Lam, Pylyavskyy, *Electrical networks and Lie theory*, arXiv:1103.3475: Y–Δ moves generate an
+  "electrical" Lie group, with a braid-like relation.
+- Kenyon, Pemantle, *Double-dimers, the Ising model and the hexahedron recurrence*,
+  arXiv:1308.2998; Lam, *Electroid varieties*, arXiv:1402.6261.
+
+Corpus: Kennelly star–mesh (`FacetStellarCotan`), q-tetrahedron fold chain (`QTetFoldRibbon`).
+Neither states that the least-cost state of the q-ILP is a folded state. The literature gives
+"Y–Δ moves = 2–3 Pachner moves on the dual tetrahedra, consistent by the tetrahedron
+equation", which is a statement about moves, not about which state minimises the cost.
+
+Lean: `class WalkFoldingAgreement S c folded` (a state is a minimiser iff it is folded), no
+instance. Status: open conjecture. What would settle it: a definition of `folded` in terms of
+the fold chain, and a proof (or a counterexample on the 40-state set).
+
+### 8.4 Categorical draft (no paper change)
+
+1. **Networks compose.** Open networks with boundary form a category (Baez–Fong, *A
+   compositional framework for passive linear networks*, 2018): objects are boundary sets,
+   morphisms are networks glued along boundaries; Kron reduction is the black-box functor.
+2. **Z is a functor.** Send a level to its set of interface states and a ring to the matrix
+   Z[a,b] = Σ over interior states of X^{cost}, entries in ℕ[X]. Gluing rings is matrix
+   product; `partitionFn_sigma` is this for one level. Associativity is the recursion: eliminate
+   ring by ring or all at once, same Z.
+3. **The Wick step is a grading automorphism.** It multiplies weight n by u^n
+   (`thermalStep`); it acts on every hom-set and commutes with composition, so it can be applied
+   per step without changing the composite's structure, only its weights.
+4. **The q-ILP is the transcription.** The crystal limit, trailing degree ℕ[X] → (ℕ ∪ {∞}, min, +),
+   is a semiring map on polynomials with nonnegative coefficients (no cancellation). Applied to
+   Z it gives the min-plus matrices; `min_sigma` says the map respects composition. So the fixed
+   q-ILP is the image of the composite under this map, and a solver is the walk in the target.
+5. **What is not yet categorical:** feasibility (the character sign test at q₀) is a predicate
+   on states, not a morphism; and the folding reading of the end point (gap 2).
