@@ -114,3 +114,7 @@ int main(int c,char**v){int a=atoi(v[1]),b=atoi(v[2]),st=atoi(v[3]);
 - A general increasing tilt is already refuted in Lean at k = 18.
 - The one-step Kerov transition-measure inequality fails at the diagram (3,3,2).
 That makes 16 recorded failed routes. Do not queue this bean again until the explicit edge-term constant exists (qou-tvok).
+
+## 2026-12-28 (later): one more route excluded, and a correction (session_01Qmmkt9PdEQ9PEGgumienYD)
+- Correction: qou-tvok is not a prerequisite. It fed only M_1 > 0, which is proved for every n >= 3 (`m1_pos`, litlfred/qou#20618).
+- Murnaghan-Nakayama form: up to a positive factor the kernel is the sum over mu of size k-3 of f^mu times sum over 3-ribbons lambda/mu of (-1)^height (f^lambda)^2. The inner sum has the wanted sign for every mu with |mu| <= 5 but not for mu = (3,2,1), and then for a few staircase-like mu at each size (20 of 231 at |mu| = 16). So this cannot be proved mu by mu; only an averaged version could hold.

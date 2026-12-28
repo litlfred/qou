@@ -1,7 +1,7 @@
 ---
 # qou-tvok
 title: 'M1 machinery: explicit theta^-1 Euler-Maclaurin constant C_A for Var(Sum|c|) via CompositeEulerMaclaurin'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -189,3 +189,12 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-28 06:35Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD). It is the prerequisite for qou-085a.
+
+## 2026-12-28: the purpose of this item is already met; findings recorded; claim released (session_01Qmmkt9PdEQ9PEGgumienYD)
+**M_1 > 0 no longer needs C_A.** This constant was one input of the Cauchy-Schwarz margin route to M_1 > 0 (qou-h315, m1_pos_all_of_cs_inputs). M_1(n) > 0 for every n >= 3 is proved in Lean without it: `m1_pos` in BraidKnotOctonion/FirstOddMomentPositive.lean, from an exact finite formula (litlfred/qou#20618, merged; qou-k5r5 closed). C_A also does not prove the kernel conjecture qou-085a: that needs all odd moments, or another argument. Recommendation: retire this item and its siblings under qou-h315 as superseded; decision left to the backlog owner.
+
+Findings, for anyone who wants the constant itself. Poissonised Plancherel measure, t = 2 sqrt(theta), V_A = Var(sum |c|). Derived on paper and checked in floating point; nothing below is in Lean.
+- Exact formula: V_A = sum over half-integers a > 0 > b of M_ab^2, with M_ab = sum_x g(x) J_{x+a}(t) J_{x+b}(t), g(x) = sgn(x)(x^2/2 - 1/8) (up to the sign convention of the index).
+- Expansion: V_A/theta^2 = 8/pi^2 - 2/(3 pi^2) / theta + (oscillating terms of smaller size). The derivation is formal (termwise expansion of M_ab, then summed), not a proof with error terms.
+- Check: theta (V_A/theta^2 - 8/pi^2) = -0.0687, -0.0657, -0.0624, -0.0703, -0.0705, -0.0678, -0.0688, -0.0670, -0.06735 at theta = 1, 4, 25, 79, 100, 400, 1600, 6400, 25600, against -2/(3 pi^2) = -0.06755. So the earlier rejection of the candidate -2/(3 pi^2) on this bean is wrong, and these values show no separate Airy-edge term at order 1/theta.
+- No explicit bound C_A was proved.
