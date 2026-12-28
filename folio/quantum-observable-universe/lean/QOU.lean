@@ -6047,6 +6047,7 @@ import QOU.StandardModel.ColourBridge
 import QOU.StandardModel.ColourCharacterExpansionOrder
 import QOU.StandardModel.ColourContentMesonProbe
 import QOU.StandardModel.ColourDeterminantCrossing
+import QOU.StandardModel.ColourFreeProjector
 import QOU.StandardModel.ColourHaarBalancedAllDegrees
 import QOU.StandardModel.ColourHaarDegreeThree
 import QOU.StandardModel.ColourHaarLinkGluing
