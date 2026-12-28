@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:59:31Z",
- "generatedBy": "preview-index.yml run 52243804270",
+ "generatedAt": "2026-12-28T07:09:54Z",
+ "generatedBy": "preview-index.yml run 52245283459",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,35 @@
   }
  },
  "prs": [
+  {
+   "number": 21234,
+   "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
+   "stage": "draft",
+   "labels": [],
+   "head": "75f73473f69b0b9618b1b1e2fb2254da25d1d438",
+   "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
+   "updatedAt": "2026-12-28T07:06:37Z",
+   "createdAt": "2026-12-28T06:40:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21181,
+   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2f1dca4e8ac6cdd3bf2da4e25d9d68a4b67d0f16",
+   "branch": "claude/langlands-sketches",
+   "updatedAt": "2026-12-28T07:05:46Z",
+   "createdAt": "2026-12-28T04:34:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
@@ -193,21 +222,6 @@
    }
   },
   {
-   "number": 21234,
-   "title": "Twenty-two pages: one Lean theorem states every item (three batches)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7cc1dbdf7064f088b51accb7d4dfb8772e1db3d9",
-   "branch": "claude/twenty-two-pages-one-theorem-each-g0novz",
-   "updatedAt": "2026-12-28T06:40:42Z",
-   "createdAt": "2026-12-28T06:40:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21196,
    "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
    "stage": "merge",
@@ -223,34 +237,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21218,
-   "title": "Settle the last ten proof sketches: five proved, five kept with a reason",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b56ffa89aeb7704bdd28fbb89a77b1bfa3da5395",
-   "branch": "claude/last-sketches",
-   "updatedAt": "2026-12-28T06:28:53Z",
-   "createdAt": "2026-12-28T05:53:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21181,
-   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1757919b571fc3aa00038422b0d39a16954829f8",
-   "branch": "claude/langlands-sketches",
-   "updatedAt": "2026-12-28T06:28:52Z",
-   "createdAt": "2026-12-28T04:34:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21230,

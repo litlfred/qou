@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-ckm-coupling-line-positivity",
+  "branch": "claude/ckm-coupling-line-positivity",
+  "pr": 21216,
+  "prClosedAt": "2026-12-28T06:21:26Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T07:01:35Z",
+    "commit": "4b6596cbde4bb8116a0a1d8520dd3375a80a8b09",
+    "base": "924ed03eecd9d32d335c464b97abe4267d3787f0",
+    "builder": "agent"
+  }
+}
