@@ -39,6 +39,22 @@
         "reviewed_at": "2026-12-11T20:59:14.599Z",
         "reviewed_sha": "48548fdf7fa3a6b15cace26a38455bbb070204d4",
         "evidence": "QOU/Transcendental/Probability/TLBratteliWalkReversals.lean tl_bratteli_walk_statement (compiled with privately built Mathlib IonescuTulcea/Martingale oleans; axioms standard): at real q>1 items 1-3 (specialisation of the ordered-field tl_bratteli_walk, whose general versions the .ts note names) and item 4: walkKernel has weights pDown/pUp, walkMeasure = Kernel.traj from vertex 0 is a probability measure, and a.e. path has infinitely many n with omega(n+1)+1 = omega n. Clipping dn is removed by the kernel identity conjunct. Hypothesis q>1 real is stated in item 4. Proof explains uniform bound p_down >= 1/[2]^2, Ionescu-Tulcea, Levy conditional Borel-Cantelli, the 0->1 step: matches the Lean route. One archimedean decl in Transcendental."
+      },
+      {
+        "field_hash": {
+          "md": "8374b25015e5",
+          "ts": "b7f3f2f2957a",
+          "lean": "f1cbfc023fa4",
+          "lean_statement": "09138684ed7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

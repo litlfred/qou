@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "1ebdfd3bceb0debcd0acbca149413e1779e8a720",
         "evidence": "Read the statement and proof against the Lean theorem named in lean.ref: every item of the page is a conjunct of that theorem, compiled with no sorry and standard axioms only (2026-12-27, bean qou-evtw)."
+      },
+      {
+        "field_hash": {
+          "md": "b0e00ffdb1ef",
+          "ts": "30a302b4504a",
+          "lean": "b555c650d4f2",
+          "lean_statement": "c627667aa001"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "100f8a1a8139759970c130f8759f068a8a67004b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

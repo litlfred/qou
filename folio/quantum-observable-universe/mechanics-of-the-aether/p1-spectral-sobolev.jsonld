@@ -32,7 +32,7 @@
     "left-covariant",
     "multiplicity"
   ],
-  "leanRef": "qou:Coalgebra.covariant_every_item",
+  "leanRef": "qou:MathlibExt.Covariant.covariant_multiplicity_every_item",
   "text": "p1-spectral-sobolev.md",
   "provenance": "authored"
 }

@@ -130,4 +130,45 @@ theorem stokes_area_on_bring :
     (fun f => (holonomy_x a b _).2.trans (hb f))]
   simp only [handleHolA, handleHolB, (holonomy_x a b _).1, (holonomy_x a b _).2]
 
+universe u
+
+/-- **`prop:stokes-area-on-bring`, every item.** The edge matrix run backwards is `(-a, -b, ab)`. For fields
+closed on a triangle its holonomy is `E₁₃(a₀₁ b₁₂)`. For fields closed on the faces of a tetrahedron, the
+two sides of the law of the four faces, with the face `123` carried to the vertex `0`, are
+`E₁₃(a₀₁ b₁₂) E₁₃(a₀₂ b₂₃)` and `E₁₃(a₁₂ b₂₃) E₁₃(a₀₁ b₁₃)`, and they are equal. On Bring's surface the
+holonomy of each pentagon is central, the eight loops are closed edge loops at one vertex, and the centres
+add up to the pairing of the periods over the four handles. -/
+theorem stokes_area_every_item (R : Type u) [CommRing R] :
+    (∀ x y : R, (edge x y)⁻¹ = ⟨-x, -y, x * y⟩) ∧
+    (∀ a01 a02 a12 b01 b02 b12 : R, a01 + a12 - a02 = 0 → b01 + b12 - b02 = 0 →
+      edge a01 b01 * edge a12 b12 * (edge a02 b02)⁻¹ = stokesE13 (a01 * b12)) ∧
+    (∀ (a01 a02 a03 a12 a13 a23 b01 b02 b03 b12 b13 b23 : R),
+      a01 + a12 - a02 = 0 → a02 + a23 - a03 = 0 → a12 + a23 - a13 = 0 → a01 + a13 - a03 = 0 →
+      b01 + b12 - b02 = 0 → b02 + b23 - b03 = 0 → b12 + b23 - b13 = 0 → b01 + b13 - b03 = 0 →
+      (edge a01 b01 * edge a12 b12 * (edge a02 b02)⁻¹) * (edge a02 b02 * edge a23 b23 * (edge a03 b03)⁻¹)
+          = stokesE13 (a01 * b12) * stokesE13 (a02 * b23) ∧
+      (edge a01 b01 * (edge a12 b12 * edge a23 b23 * (edge a13 b13)⁻¹) * (edge a01 b01)⁻¹)
+            * (edge a01 b01 * edge a13 b13 * (edge a03 b03)⁻¹)
+          = stokesE13 (a12 * b23) * stokesE13 (a01 * b13) ∧
+      stokesE13 (a01 * b12) * stokesE13 (a02 * b23) = stokesE13 (a12 * b23) * stokesE13 (a01 * b13)) ∧
+    (∀ j, isEdgeWalk 0 0 (handleLoopA j) = true ∧ isEdgeWalk 0 0 (handleLoopB j) = true) ∧
+    ∀ a b : Fin 60 → R,
+      (∀ f, ((pentagonCycle f).map (signedVal a)).sum = 0) →
+      (∀ f, ((pentagonCycle f).map (signedVal b)).sum = 0) →
+      ∃ w : Fin 24 → R,
+        (∀ f, faceHolonomy (fun e => edge (a e) (b e)) (pentagonCycle f) = stokesE13 (w f)) ∧
+        ∑ f, w f = ∑ j : Fin 4,
+          (((handleLoopA j).map (signedVal a)).sum * ((handleLoopB j).map (signedVal b)).sum
+            - ((handleLoopB j).map (signedVal a)).sum * ((handleLoopA j).map (signedVal b)).sum) := by
+  have tri : ∀ a01 a02 a12 b01 b02 b12 : R, a01 + a12 - a02 = 0 → b01 + b12 - b02 = 0 →
+      edge a01 b01 * edge a12 b12 * (edge a02 b02)⁻¹ = stokesE13 (a01 * b12) :=
+    fun a01 a02 a12 b01 b02 b12 ha hb => by
+      rw [← sub_eq_zero.1 ha, ← sub_eq_zero.1 hb]; exact triangle_centre _ _ _ _
+  refine ⟨fun x y => ?_, tri, ?_, isClosedWalk_handleLoops, fun a b ha hb => ⟨_, stokes_area_on_bring.2.2 a b ha hb⟩⟩
+  · ext <;> simp [edge]
+  · intro a01 a02 a03 a12 a13 a23 b01 b02 b03 b12 b13 b23 h1 h2 h3 h4 k1 k2 k3 k4
+    refine ⟨by rw [tri _ _ _ _ _ _ h1 k1, tri _ _ _ _ _ _ h2 k2], ?_, ?_⟩
+    · rw [tri _ _ _ _ _ _ h3 k3, tri _ _ _ _ _ _ h4 k4, conj_central rfl rfl]
+    · rw [← sub_eq_zero.1 h1, ← sub_eq_zero.1 k3]; exact tetrahedron_centre _ _ _ _
+
 end QOU.StandardModel.BringStokesArea

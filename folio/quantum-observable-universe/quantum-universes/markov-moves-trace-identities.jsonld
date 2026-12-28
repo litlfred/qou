@@ -33,7 +33,7 @@
     "trace",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T0BraidClosureMarkov.markov_moves_trace_identities",
+  "leanRef": "qou:QOU.PreTranscription.T0BraidClosureMarkov.markov_moves_every_item",
   "text": "markov-moves-trace-identities.md",
   "provenance": "authored"
 }

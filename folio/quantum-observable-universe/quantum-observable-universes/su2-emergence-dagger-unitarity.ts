@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.su2_emergence_gauge_group_unitary. Axioms propext, Classical.choice, Quot.sound at most. Issue #21258." },
     {
       kind: "status",
       date: "2026-12-01",
@@ -9,7 +10,7 @@ export default lemma({
     },
   ],
   label: "lem:su2-emergence-dagger-unitarity",
-  lean: { ref: "qou:QOU.su2_emergence_dagger_unitarity",
+  lean: { ref: "qou:QOU.su2_emergence_gauge_group_unitary",
     validation: "leanok",
   },
   title: "Inner-product-preserving $2 \\times 2$ matrices lie in $\\mathrm{U}(2)$",

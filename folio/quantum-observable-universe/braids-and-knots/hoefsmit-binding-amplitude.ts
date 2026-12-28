@@ -4,9 +4,10 @@ export default proposition({
   label: "prop:hoefsmit-binding-amplitude",
   title:
     "Hoefsmit binding amplitude $b^2 = [3]_q / [2]_q^2$",
-  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_block_hecke_iff" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.hoefsmit_binding_every_item" },
   uses: ["prop:frobenius-lepton-meson-bridge"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidsAndKnots.hoefsmit_binding_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21258." },
     { kind: "note", date: "2026-12-10", body: "lean.ref is `hoefsmit_block_hecke_iff`: over a commutative ring with $1 - q^4$ a unit and the seminormal diagonal entries given by their defining equations, the symmetric block `!![a₊, b; b, a₋]` satisfies $T^2 = hT + 1$ if and only if $b^2 [2]_q^2 = [3]_q$. Helpers `seminormal_diag_solve` and `seminormal_diag_trace_prod` give $a_+ + a_- = h$ and $a_+ a_- [2]_q^2 = -1$. This replaces the 2026-11-29 caveat that the identification of $b$ was not formalised (bean qou-kmab review)." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling states the identity in terms of $[2]_q$ alone and needs only $[2]_q \\neq 0$." },
     {
