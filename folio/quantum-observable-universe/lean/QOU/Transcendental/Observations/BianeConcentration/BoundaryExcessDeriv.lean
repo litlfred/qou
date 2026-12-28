@@ -8,7 +8,7 @@ Away from the integers `σ'` is the sum of the slopes of the tents.
 
 Archimedean step: T1 deriv_boundaryExcess_ae
 
--- Ref: [biane2001] eq. (1.1) (arXiv math/0006111v2)
+-- Ref: [biane2000] eq. (1.1) (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false
