@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xpmj",
+  "dcterms:title": "Discharge the MISWAbelianisation and HabiroLadderRecursion premises",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T10:51:20Z",
+  "dcterms:modified": "2026-12-28T10:51:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xpmj--discharge-the-miswabelianisation-and-habiroladderr.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BringsSurface.MISWAbelianisation (yekutieli2015, QOU/BringsSurface/BringsSurfaceRoot.lean). PR 21181 proved the mi-sw-abelianisation sketch; check whether that discharges it.\n- QOU.QBeta.CKRecursion.HabiroLadderRecursion (habiro2004, mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.lean).\nProve each in Lean over a commutative ring and discharge it in its user, or correct the statement.\n\n## 2026-12-28 10:51Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo)."
+}
