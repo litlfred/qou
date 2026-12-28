@@ -5,6 +5,16 @@ Never reads q0."""
 import json, itertools
 from pathlib import Path
 import sympy as sp
+
+
+def _stamp(d):  # provenance stamp (bean qou-7aum): engine, scriptFile, commitSha
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/qou-substrate/python"))
+    from qou_substrate.witness import WitnessBuilder as _WB
+    d.setdefault("scriptFile", Path(__file__).name)
+    _WB.stamp_staleness_metadata(d, script_path=__file__, engine="sympy " + sp.__version__,
+                                 q0_anchor=False, q0_anchor_reason=d.get("q0AnchorReason"))
+    return d
 src = Path(__file__).with_name('photon_jet_probe.py').read_text().split('res = {}')[0]
 ns = {}; exec(src, ns)
 S0, S1, V, I6, h, q, vec, trM, B, idx = (ns[k] for k in ('S0', 'S1', 'V', 'I6', 'h', 'q', 'vec', 'trM', 'B', 'idx'))
@@ -77,7 +87,7 @@ Gc = sp.Matrix(2, 2, lambda i, j: sp.factor((K[i].T*G*K[j])[0]))
 out['P13_det_G_on_complement'] = str(sp.factor(Gc.det()))
 for qv in (sp.Rational(111, 100), sp.Rational(3, 2)):
     d = Gc.det().subs(q, qv); out[f'P13_sign_det_complement_q={qv}'] = int(sp.sign(d))
-Path(__file__).with_name('photon-symmetry.witness.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
+Path(__file__).with_name('photon-symmetry.witness.json').write_text(json.dumps(_stamp(out), indent=1, ensure_ascii=False))
 for k, val in out.items(): print(k, ':', val)
 
 # P13b (exploratory): the infinitesimal generator J of O(G) cap Stab(l) on W, and whether it
@@ -112,5 +122,5 @@ out['P13b_theta_rho_on_colour_weights'] = [str(sp.factor(cc[i])) for i in range(
 Wp = [vec(S0), vec(S1), vec(S1*S0i)]
 out['P13b_theta_W_equals_mirror'] = inside([theta(x) for x in W], Wp) and inside(Wp, [theta(x) for x in W])
 out['P13b_W_equals_mirror'] = inside(Wp, W)
-Path(__file__).with_name('photon-symmetry.witness.json').write_text(json.dumps(out, indent=1, ensure_ascii=False))
+Path(__file__).with_name('photon-symmetry.witness.json').write_text(json.dumps(_stamp(out), indent=1, ensure_ascii=False))
 for k in [k for k in out if k.startswith('P13b')]: print(k, ':', out[k])

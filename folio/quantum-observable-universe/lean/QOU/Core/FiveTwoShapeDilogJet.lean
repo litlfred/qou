@@ -59,7 +59,7 @@ vertex part: it lies in `ℤ[t]`, and folding kills one pair at every order. The
 Numerical cross-checks (evidence, not proof): `computations/probes/five_two_exact_jet/`.
 
 -- Ref: [ohtsuki2016] T. Ohtsuki, On the asymptotic expansion of the Kashaev invariant of the 5₂ knot, Quantum Topol. 7 (2016), doi:10.4171/QT/83.
--- Ref: [andersen-kashaev2011] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
+-- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
 -/
 

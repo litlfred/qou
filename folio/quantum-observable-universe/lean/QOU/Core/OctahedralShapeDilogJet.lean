@@ -40,7 +40,7 @@ lies in `ℚ·i` and equals `B_{2n}(1/2)/(2n)! · (−1)^{n−1} A_{2n−2}/2 ·
 state integrals are signed sums of these per-tetrahedron closed forms; the signs and the
 shape-parameter choice per tetrahedron come from the gluing and are not derived here.
 
--- Ref: [andersen-kashaev2011] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
+-- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
 -- Ref: [thurston1979] W. P. Thurston, The Geometry and Topology of Three-Manifolds, ch. 6 (Whitehead link and Borromean rings as octahedra).
 -- Ref: [oeis-A000111] Euler zigzag numbers, https://oeis.org/A000111

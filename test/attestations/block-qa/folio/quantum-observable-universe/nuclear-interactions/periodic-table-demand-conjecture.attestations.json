@@ -496,6 +496,24 @@
         "evidence": "Full read (conjecture + 3 subsidiary conjectures + verification recipe + table) + .ts. Verified the magic-number list {2,8,20,28,50,82,126} and the noble-gas Z list {2,10,18,36,54,86} are both correct. Recomputed the C_pp/C_nn transfer identities (see trap-superlative).",
         "notes": "Sentences parse aloud; no noun-chain stall."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6cdca270a937",
+          "ts": "9ef0420a8e49",
+          "lean": "66389e1ec800",
+          "lean_statement": "2c0262f0f5fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "091aed2dafba3bd29f59da6a6ee4bf3bd64cc4de",
+        "notes": "Notation-only change: the derived atom is written A^der(Z,N) on H_{3A+Z}(q); statements and proofs are otherwise unchanged and agree with their Lean as before."
+      }
     ]
   }
 }

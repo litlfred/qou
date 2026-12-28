@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-frobenius-dual-twisted-bimodule"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverse.Nakayama.frobenius_dual_twisted_bimodule",
   "text": "frobenius-dual-twisted-bimodule-proof.md",
   "provenance": "authored"
 }
