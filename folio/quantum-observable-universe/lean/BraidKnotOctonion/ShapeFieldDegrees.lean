@@ -453,6 +453,10 @@ theorem shape_field_degrees_every_item :
     -- a solution of the edge and cusp equations on four tetrahedra whose shape field has degree five
     (∃ (t : ℂ) (ht : GeneratedGluing.K72.minpoly t = 0),
       (GeneratedCertified.Cert72.triangulation ht).SatisfiesEdgeEquations GeneratedCertified.Cert72.gluing ∧
+        SatisfiesCuspEquation (GeneratedCertified.Cert72.triangulation ht)
+          ![![0, 0, 0], ![-1, 0, 0], ![0, 1, 0], ![0, 0, 0]] ∧
+        SatisfiesCuspEquation (GeneratedCertified.Cert72.triangulation ht)
+          ![![0, -2, -1], ![-2, 2, 2], ![0, 3, -2], ![0, 0, 0]] ∧
         4 < finrank ℚ (ShapeField (GeneratedCertified.Cert72.triangulation ht))) := by
   refine ⟨⟨monic41, irr41, disc41.1, fdisc41, fun t ht => field41 ht⟩,
     ⟨monic52, irr52, disc52.1, fdisc52, fun t ht => field52 ht⟩,
@@ -466,7 +470,8 @@ theorem shape_field_degrees_every_item :
     simp only [eq_intCast] at h'
     unfold GeneratedGluing.K72.minpoly
     push_cast at h'; linear_combination h'
-  refine ⟨t, ht, (hyperbolic_knot_shape_fields.2.2.2 ht).1, ?_⟩
+  refine ⟨t, ht, (hyperbolic_knot_shape_fields.2.2.2 ht).1,
+    (hyperbolic_knot_shape_fields.2.2.2 ht).2.1, (hyperbolic_knot_shape_fields.2.2.2 ht).2.2, ?_⟩
   rw [(field72 ht).2.1]; norm_num
 
 end QOU.BraidKnot.ShapeFieldDegrees

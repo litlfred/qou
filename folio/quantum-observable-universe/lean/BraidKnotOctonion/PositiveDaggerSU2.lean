@@ -12,7 +12,7 @@ import Mathlib.Tactic.LinearCombination
 
 Over a commutative ring `R` with an involution, the free module `R^ι` has the form
 `⟨v, w⟩ = ∑ v̄ᵢ wᵢ`, and a map `f : R^ι → R^κ` has the conjugate transpose `f†`. Then
-(`positive_dagger_every_item`):
+(`positive_dagger_algebra`):
 
 * `f†` is the unique map with `⟨f v, w⟩ = ⟨v, f† w⟩`. The dagger is involutive, reverses products, fixes
   identities, is conjugate-linear and is compatible with tensor products;
@@ -226,10 +226,10 @@ theorem su_schur (f : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ))
   · simp [o2, mul_comm]
   · simp [o1, e3, mul_comm]
 
-/-- **The positive dagger, every item.** -/
-theorem positive_dagger_every_item :
+/-- **The algebra of the positive dagger.** -/
+theorem positive_dagger_algebra.{u, v} :
     -- the dagger over a commutative ring with involution
-    (∀ (R : Type) [CommRing R] [StarRing R] (ι κ μ : Type) [Fintype ι] [Fintype κ] [Fintype μ] [DecidableEq ι]
+    (∀ (R : Type u) [CommRing R] [StarRing R] (ι κ μ : Type v) [Fintype ι] [Fintype κ] [Fintype μ] [DecidableEq ι]
       [DecidableEq κ] [DecidableEq μ] (f : (ι → R) →ₗ[R] (κ → R)),
       (∀ i j, dag f (Pi.single i 1) j = star (f (Pi.single j 1) i)) ∧
       (∀ v w, herm (f v) w = herm v (dag f w)) ∧
@@ -237,11 +237,11 @@ theorem positive_dagger_every_item :
       dag (dag f) = f ∧ (∀ g : (κ → R) →ₗ[R] (μ → R), dag (g ∘ₗ f) = dag f ∘ₗ dag g) ∧
       dag (LinearMap.id : (ι → R) →ₗ[R] (ι → R)) = LinearMap.id ∧
       (∀ (c : R) (g : (ι → R) →ₗ[R] (κ → R)), dag (c • f + g) = star c • dag f + dag g) ∧
-      (∀ g : (μ → R) →ₗ[R] (μ → R), dag (tens f g) = tens (dag f) (dag g)) ∧
+      (∀ (ν : Type v) [Fintype ν] [DecidableEq ν] (g : (μ → R) →ₗ[R] (ν → R)), dag (tens f g) = tens (dag f) (dag g)) ∧
       (∀ (U : (ι → R) →ₗ[R] (ι → R)) (U' : (κ → R) →ₗ[R] (κ → R)), U ∘ₗ dag U = LinearMap.id →
         dag U' ∘ₗ U' = LinearMap.id → f ∘ₗ U = U' ∘ₗ f → dag f ∘ₗ U' = U ∘ₗ dag f)) ∧
     -- positivity over `ℂ`
-    (∀ (ι κ : Type) [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (f : (ι → ℂ) →ₗ[ℂ] (κ → ℂ)),
+    (∀ (ι κ : Type v) [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (f : (ι → ℂ) →ₗ[ℂ] (κ → ℂ)),
       (∀ v, herm (dag f (f v)) v = (sq (f v) : ℂ) ∧ 0 ≤ sq (f v)) ∧
       (∀ (c : ℂ) (v : ι → ℂ), v ≠ 0 → dag f (f v) = c • v → ∃ r : ℝ, 0 ≤ r ∧ c = r) ∧
       (dag f ∘ₗ f = 0 → f = 0) ∧
@@ -256,7 +256,7 @@ theorem positive_dagger_every_item :
     (¬∃ N : (Fin 2 → ℂ) → ℝ, (∀ (c : ℂ) v, N (c • v) = Complex.normSq c * N v) ∧ (∀ v, v ≠ 0 → 0 < N v) ∧
       ∀ a b c d : ℂ, a * d - b * c = 1 → ∀ v, N (act a b c d v) = N v) := by
   refine ⟨fun R _ _ ι κ μ _ _ _ _ _ _ f => ⟨dag_single f, herm_dag f, dag_unique f, dag_dag f, fun g => dag_comp f g, dag_id,
-      fun c g => dag_add_smul c f g, fun g => dag_tens f g, fun U U' => dag_intertwines f U U'⟩,
+      fun c g => dag_add_smul c f g, fun ν _ _ g => dag_tens f g, fun U U' => dag_intertwines f U U'⟩,
     fun ι κ _ _ _ _ f => ⟨fun v => ⟨dag_self f v, sq_nonneg' _⟩, fun c v hv hc => ?_, fun h => ?_, cstar f⟩,
     fun a b h => su_preserves h, fun f h => ?_, ⟨act 1 0 0 0, fun c h => ?_⟩, ?_⟩
   · have h1 := dag_self f v

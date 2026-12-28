@@ -8,6 +8,7 @@ export default remark({
   uses: ["prop:hyperbolic-knot-shape-fields"],
   tags: ["shape-field", "invariant-trace-field", "hyperbolic-knots"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Second reading: the last item states both cusp equations of 7_2 as well as the edge equations." },
     { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Lean: BraidKnotOctonion/ShapeFieldDegrees.lean and MathlibExt/IrreducibleDiscriminant.lean. The discriminants are computed as norms of P'(theta); each is squarefree, so it is also the discriminant of the number field." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"Nothing forces the degree below the number of simplices, and a formalisation sized to the tetrahedron count will be wrong for it.\"" },
     {
