@@ -28,13 +28,16 @@ $$
   \mathrm{tr}\!\bigl(A_\lambda A_\lambda^{*}\bigr),
 $$
 
-and on each $M_d$ the sesquilinear trace $\mathrm{tr}(AA^{*})$ is the sum of the
-squares of the matrix entries. A nonnegative combination of sums of squares is
+and in an orthonormal basis of the block $M_d$ the trace $\mathrm{tr}(AA^{*})$ is the sum of the
+squares of the matrix entries. No square root is needed: in the seminormal basis of $(2,1)$ the star
+is the adjoint for the diagonal form $\mathrm{diag}(1, 1 - [2]_q^{-2})$, whose entries are positive, and
+the trace is a sum of squares with weights $1$ and $1 - [2]_q^{-2}$. A nonnegative combination of sums of squares is
 nonnegative, and it vanishes only when every block with $y_\lambda > 0$ vanishes.
 This is the second statement. At $z = q^3/(q^2+1)$ the [three-strand weights](#prop:h3-markov-wenzl-weights) of $(3)$ and $(2,1)$
 are positive and the weight of $(1^3)$ is zero, and the one-dimensional kernel of the
 first statement is that block: the antisymmetriser spans the sign representation.
-The signature of $S$ is $(5,0,1)$.
+The signature of $S$ is $(5,0,1)$: in six independent coordinates the form has five positive
+weights and one weight zero.
 
 That kernel is the row cap seen through the pairing. Quotienting by
 it leaves a genuine inner product, which is what a Rieffel Lipschitz seminorm
