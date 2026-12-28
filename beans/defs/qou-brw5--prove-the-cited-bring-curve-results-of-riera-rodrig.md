@@ -8,7 +8,7 @@ tags:
     - lean-formalisation
     - library
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-28T20:10:00Z
+updated_at: 2026-12-28T20:55:00Z
 parent: qou-pcit
 ---
 
@@ -94,3 +94,7 @@ Next target for 'Complete the mass theory results, I–P': prove that the period
 
 ## 2026-12-28 20:10Z
 PR #21354 merged 19:21Z. The period matrix of Bring's curve is proved on branch claude/project-thread-e5cdx0-nk32 (session_01Qmmkt4y4ks9fy9jda4aR4p), with the orientation of the complex curve, the lattice of all closed paths, Riera-Rodriguez Theorems 1-3 for the curve itself, and the Jacobian (Prop. 4.6). Axioms propext, Classical.choice, Quot.sound only. The checks run now; the owner card for the PR follows.
+
+
+## 2026-12-28 20:55Z
+PR #21404 (owner card, DR-3664) is with the merge manager: the period matrix, Theorems 1-3 and Prop. 4.6, complete.
