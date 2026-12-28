@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwe",
+  "dcterms:title": "One Lean theorem for every item: Coxeter transversal, tractable Jones orders, force carriers, Riemann-Hurwitz, U(1) reduction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T12:25:09Z",
+  "dcterms:modified": "2026-12-28T12:25:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwe--one-lean-theorem-coxeter-transversal-riemann-hurwitz-and-more.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21264\n\nPages: coxeter-parabolic-transversal (every pair, no reducedness hypothesis); jvw-tractable-orders; force-carrier-bring-uniqueness (the knots and Bring's surface, not only arithmetic); brings-riemann-hurwitz (formula and existence of the cover proved); u1-equivariant-reduction (orbit space, bundle, functions).\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading; owner card; merged."
+}

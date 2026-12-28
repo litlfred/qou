@@ -1,0 +1,214 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1001.2180v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1001.2180v2#proposition:2.1",
+   "kind": "proposition",
+   "number": "2.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QPlancherelProcess.feray_meliot_proposition_2_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QPlancherelProcess.lean",
+      "line": 341
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.QPlancherelProcess",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.QPlancherelProcess/QOU.QPlancherelProcess.feray_meliot_proposition_2_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Féray–Méliot 2012, Definition–Proposition 2.1**, over every commutative ring in which the\nq-integers `{n}_q`, `n ≥ 1`, are units (this includes `q = 1` over `ℚ`, the Plancherel process).\nThe weights `p_q(λ, Λ)` that leave a diagram sum to one, so they are the transition function of a\nchain; the law of its `n`-th diagram is `M_{n,q}(λ) = D_λ(q) dim λ / {n!}_q`, of total mass one."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-1001.2180v2#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QPlancherelRowLaw.feray_meliot_theorem_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/QPlancherelFirstOrder.lean",
+      "line": 33
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.QPlancherelFirstOrder",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.QPlancherelFirstOrder/QOU.QPlancherelRowLaw.feray_meliot_theorem_1",
+     "description": {
+      "layer": "L2",
+      "text": "**First order asymptotics of the q-Plancherel measure.** For `0 < q < 1` and every row `i`, the\nrescaled row `λ_i / n` converges in probability to `(1 - q) q^i`: for all `ε, δ > 0` and all large\n`n`, the probability of `|λ_i / n - (1 - q) q^i| ≥ ε` is less than `δ`."
+     },
+     "usedBy": [
+      {
+       "label": "thm:q-plancherel-row-law",
+       "title": "Rows of a $q$-Plancherel random diagram: law of large numbers with a rate",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/observations/q-plancherel-row-law.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#thm:q-plancherel-row-law"
+      }
+     ]
+    }
+   ],
+   "name": "First order asymptotics",
+   "pages": "2-4",
+   "section": "Results",
+   "sectionFile": "sections/sec-002-12-results.md",
+   "excerpt": {
+    "text": "Let q < 1 and let lambda have the q-Plancherel law on Young diagrams of size n. Then for every i >= 1 the rescaled row lambda_i / n converges in probability to (1 - q) q^(i-1).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1001.2180v2#theorem:2",
+   "kind": "theorem",
+   "number": "2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.QPlancherelProcess.tendsto_jointLaw",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Probability/QPlancherelJointLimit.lean",
+      "line": 31
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.Probability.QPlancherelJointLimit",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Probability.QPlancherelJointLimit/QOU.QPlancherelProcess.tendsto_jointLaw",
+     "description": {
+      "layer": "L2",
+      "text": "**Second order asymptotics of the q-Plancherel measure**: the rescaled rows converge jointly in\nlaw to a Gaussian vector."
+     },
+     "usedBy": [
+      {
+       "label": "conj:q-plancherel-asymptotic-skeleton",
+       "title": "Asymptotic skeleton of the q-Plancherel measure $\\\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/observations/q-plancherel-asymptotic-skeleton.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:q-plancherel-asymptotic-skeleton"
+      },
+      {
+       "label": "thm:q-plancherel-row-law",
+       "title": "Rows of a $q$-Plancherel random diagram: law of large numbers with a rate",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/observations/q-plancherel-row-law.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#thm:q-plancherel-row-law"
+      }
+     ]
+    }
+   ],
+   "name": "Second order asymptotics",
+   "pages": "2-4",
+   "section": "Results",
+   "sectionFile": "sections/sec-002-12-results.md",
+   "excerpt": {
+    "text": "Let q < 1. The finite-dimensional laws of the process sqrt(n) (lambda_i / n - (1 - q) q^(i-1)), i >= 1, converge to those of a centred Gaussian process with covariance delta_ij (1 - q) q^(i-1) - (1 - q)^2 q^(i+j-2).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1001.2180v2#theorem:1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1",
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "QOU.QPlancherelRowLaw.feray_meliot_theorem_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.QPlancherelFirstOrder/QOU.QPlancherelRowLaw.feray_meliot_theorem_1"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1001.2180v2#theorem:2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "2",
+    "pages": "2-4",
+    "lean": [
+     {
+      "name": "QOU.QPlancherelProcess.tendsto_jointLaw",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.Probability.QPlancherelJointLimit/QOU.QPlancherelProcess.tendsto_jointLaw"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 22,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Probability",
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/lean/QOU/Transcendental/Probability"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/812cfef19fa482a7d0ba2bcb2d0ef7cf91b409ce/folio/quantum-observable-universe/mass-archimedean-realisation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Asymptotics of $q$-Plancherel measures",
+  "reference": "feray-meliot2012",
+  "authors": [
+   "Valentin Féray",
+   "Pierre-Loïc Méliot"
+  ],
+  "issued": "2012",
+  "container": "Probability Theory and Related Fields",
+  "url": "https://doi.org/10.1007/s00440-010-0331-6"
+ }
+}
