@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-jones-prime-power-level",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-prime-power-level",
+  "kind": "proposition",
+  "title": "The Jones polynomial is not zero at odd prime power levels",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-flw-jones-wenzl-density"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-jones-prime-power-level"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/mroczkowski2021"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "root-of-unity",
+    "cyclotomic",
+    "braid-closure"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_prime_power_level",
+  "text": "jones-prime-power-level.md",
+  "provenance": "authored"
+}

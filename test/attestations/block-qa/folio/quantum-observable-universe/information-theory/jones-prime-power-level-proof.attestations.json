@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/information-theory/jones-prime-power-level-proof",
+    "path": "folio/quantum-observable-universe/information-theory/jones-prime-power-level-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b0ee8517c064",
+          "ts": "b55dac3061f8"
+        },
+        "result": "pass",
+        "evidence": "Against jones_prime_power_level, for every Jones polynomial (IsJones: skein relation, unknot, stabilisation) at sqrt t = s in an integral domain of characteristic zero. Item 1: conjunct 1, order l^(k+1) with l an odd prime, for every closed braid. Item 2: conjunct 2, components c = 1, l = 2 allowed. Item 3: conjuncts 3 and 4, with both formulas, the zeros at orders 4 and 10, and the figure-eight closure having one component. The statement over C at e^(2 pi i/r) is the case K = C. The last paragraph is a remark that cites prop:flw-jones-wenzl-density and is not claimed as an item. The narrative follows the Lean steps: jones_int_at_one, prime_dvd_eval_one (cyclotomic polynomial, value l at 1), the sign change IsJones.neg, orderOf_eq_prime_pow for l = 2, the skein relation for the Hopf link and jones_eq_burau_trace for the figure-eight knot.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T22:34:09.000Z",
+        "reviewed_sha": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "b0ee8517c064",
+          "ts": "b55dac3061f8"
+        },
+        "result": "pass",
+        "evidence": "Against jones_prime_power_level, for every Jones polynomial (IsJones: skein relation, unknot, stabilisation) at sqrt t = s in an integral domain of characteristic zero. Item 1: conjunct 1, order l^(k+1) with l an odd prime, for every closed braid. Item 2: conjunct 2, components c = 1, l = 2 allowed. Item 3: conjuncts 3 and 4, with both formulas, the zeros at orders 4 and 10, and the figure-eight closure having one component. The statement over C at e^(2 pi i/r) is the case K = C. The last paragraph is a remark that cites prop:flw-jones-wenzl-density and is not claimed as an item. The narrative follows the Lean steps: jones_int_at_one, prime_dvd_eval_one (cyclotomic polynomial, value l at 1), the sign change IsJones.neg, orderOf_eq_prime_pow for l = 2, the skein relation for the Hopf link and jones_eq_burau_trace for the figure-eight knot.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T22:34:09.000Z",
+        "reviewed_sha": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

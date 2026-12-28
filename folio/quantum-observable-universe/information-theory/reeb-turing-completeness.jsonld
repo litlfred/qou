@@ -20,7 +20,7 @@
     "papers/quantum-observable-universe/blocks/def-observable-mtc",
     "papers/quantum-observable-universe/blocks/rem-skein-turing-machine"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-quantum-computational-universality",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
   "cites": [
     "references/cardona2021",
     "references/cardona2023",

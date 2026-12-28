@@ -6,13 +6,10 @@ import QOU.InformationTheory.ToffoliHadamardUniversality
 
 **Proposition** ([`prop:reeb-turing-completeness-classical`](../../../quantum-observable-universe/information-theory/reeb-turing-completeness-classical.md)).
 
-The proved classical anchor for
-[`conj:quantum-computational-universality`](../../../quantum-observable-universe/information-theory/quantum-computational-universality.md):
 Cardona–Miranda–Peralta-Salas–Presas construct, on a closed Riemannian
 3-manifold, a steady Euler / Reeb field whose first-return map simulates an
 arbitrary Turing machine — so the trajectory (reachability) problem of its flow
-is **undecidable**. This is a *theorem* at `q = 1`; the QOU only *conjectures*
-its lift to arbitrary substrate parameter `q`.
+is **undecidable**. This is a *theorem* at `q = 1`.
 
 ## Formalization note — the previous encoding was FALSE as stated (2026-08-01)
 
@@ -70,8 +67,7 @@ namespace QOU.Information
     computational shadow: there exists a predicate on the countable type of
     program codes that is **not** `ComputablePred` — the halting problem.
 
-    This is an **external theorem** (published proof), realised here as the
-    proved `q = 1` anchor of `conj:quantum-computational-universality`. Unlike
+    This is an **external theorem** (published proof), realised here. Unlike
     the prior encoding it is a genuine, **sorry-free** theorem: the
     undecidability is the Mathlib halting problem `ComputablePred.halting_problem`
     — and, crucially, it quantifies non-decidability over **computable**

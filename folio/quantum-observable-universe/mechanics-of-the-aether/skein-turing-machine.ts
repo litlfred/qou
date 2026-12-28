@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:quantum-computational-universality",
+  interprets: "prop:jones-prime-power-level",
   label: "rem:skein-turing-machine",
   title: "A Turing machine is a braid; its Skein decomposition is the path integral",
   tags: [

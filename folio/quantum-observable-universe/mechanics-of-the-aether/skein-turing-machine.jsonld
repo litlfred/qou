@@ -13,7 +13,7 @@
   "label": "rem:skein-turing-machine",
   "kind": "remark",
   "title": "A Turing machine is a braid; its Skein decomposition is the path integral",
-  "interprets": "papers/quantum-observable-universe/blocks/conj-quantum-computational-universality",
+  "interprets": "papers/quantum-observable-universe/blocks/prop-jones-prime-power-level",
   "tags": [
     "turing-machine",
     "braid",
