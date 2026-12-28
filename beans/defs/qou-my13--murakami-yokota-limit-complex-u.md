@@ -67,3 +67,6 @@ session_01Qmmkt4y4ks9fy9jda4aR4p, branch claude/project-thread-e5cdx0-nk33 (155f
 - `kirkKlassen_section`: exp(2/(pi i) CS_u) is the only section with the Kirk-Klassen variation formula and the value given by i Vol at u = 0.
 - `figureEight_surgery_chernSimons`: i(Vol + i CS) = CS_u - (pi i/2) lambda mod pi^2 for every hyperbolic surgery with small u.
 Still missing: (1) the variation formula for the invariant defined by the integral of the Chern-Simons form over a manifold with torus boundary; (2) existence of hyperbolic surgeries for u != 0 near 0.
+
+## 2026-12-28 22:05Z
+PR #21431 (owner card, DR-3665) is with the merge manager, after #21404. The two missing points above stay open.
