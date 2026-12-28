@@ -17821,7 +17821,8 @@ import HeckeTemperleyLieb.SpechtHookDual
 import HeckeTemperleyLieb.SpechtRecognitionEveryItem
 import MathlibExt.ReversibleGates.PairStep
 import MathlibExt.ReversibleGates.BinaryCounter
-import QOU.InformationTheory.QGameOfLifeEveryItem
+import HeckeTemperleyLieb.QGameOfLifeEveryItem
+import MathlibExt.ReversibleGates.TypedCrossing
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.QThetaCDivOrder
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.C1ThetaEntryFacts
 import QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.C1ChiClosedFormOrders
