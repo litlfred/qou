@@ -153,3 +153,22 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   Trace and det only give the eigenvalues (−2 and 0 at X = 1). A bound on S needs an explicit Floquet solution near X = 1.
 - PR 20193 (m015 angle polytope, strict volume maximum) closes no step here. The 5₂ terms have phases, so the termwise modulus
   bound (0.4846) stays above Vol/2π = 0.4501. PR 20193 only supplies the target value of a contour-shift argument.
+
+## Dec 28: Floquet step: reduction and precise obstruction
+
+- At a root of unity q^N = 1, so the "loop" sends x back to x: a solution vector v(x) = (T(x), T(qx)) of the
+  inhomogeneous equation must satisfy v = L(x)v + w(x), where w is the affine part of the loop.
+  The homogeneous equation has no Floquet solutions, so T is unique: v = (I − L)⁻¹w.
+- det(I − L) = 1 − tr L + det L = 1 + 2X, using the trace and determinant above (exact, all N). At X = 1 it equals 3.
+  So S = −T′(1) is an explicit combination of the entries of L(1), L′(1), w(1) and w′(1), divided by 3 or 9.
+  This explains the earlier formula S = −(D₁₂·T(q) + D₁₃)/3.
+- L(1): its entries are r-type sequences at full length N, given in closed form by finite Rogers–Ramanujan sums.
+  They collapse at roots of unity, so they are bounded.
+- L′(1) (numerics only, not for proofs): d_N = ∂_x r_N(x)|_{x=1} = −4N + e_N, with |e_N| ≈ 0.7√N and a sign pattern of period 8 in N.
+  This looks like a quadratic Gauss sum. The partial derivative sequences d_j for j < N reach 10²⁰ at N = 160.
+- Obstruction: there is no closed form for the x-derivative sequences.
+  - The ansätze Σ_k p^{k²+ek}[j+δ, k+ε]_p·{1, k, j} with e ∈ {0, ±1, 2} and shifts δ, ε ∈ {0, −1} fail.
+  - Adding the weights k, j, k², jk, p^{±k}, p^j and the q-harmonic sums H(j), H(k), H(j−k) also fails (checked for j ≤ 9).
+  - Without a closed form that collapses at roots of unity, a polynomial bound on L′(1), and hence on S, is not available,
+    because termwise bounds are exponential.
+- Next candidates: a q-holonomic (Zeilberger) certificate for d_j directly at roots, or a two-variable closed form for r_j(x).
