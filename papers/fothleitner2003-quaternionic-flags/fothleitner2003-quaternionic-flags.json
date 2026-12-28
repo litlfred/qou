@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "fothleitner2003-quaternionic-flags",
-  "commit": "bbfb787efe7f90b0f8ab1ca8e3348ba530cc8932",
-  "commitDate": "2026-12-27T20:30:31-05:00",
+  "commit": "729bc19a6d21cf744276e82605420031d0436137",
+  "commitDate": "2026-12-27T21:35:22-05:00",
   "pages": 28,
-  "bytes": 753128,
+  "bytes": 753597,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
