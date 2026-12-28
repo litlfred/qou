@@ -302,12 +302,13 @@ theorem three_occurs (a b m : R) :
 /-- **A sum over the surface is invariant.** The pieces `F c` may weigh the strands unequally. If
 relabelling the strands by `g` and moving the piece by `e` cancel, the sum does not change. -/
 theorem sum_inv {S : Type*} [Fintype S] (F : S → (Fin 5 → R) → (Fin 5 → R) → R)
-    (g : Perm (Fin 5)) (e : S ≃ S) (h : ∀ c x y, F (e c) (act g x) (act g y) = F c x y) :
+    (g : Perm (Fin 5)) (e : S ≃ S)
+    (h : ∀ c x y, ZeroSum x → ZeroSum y → F (e c) (act g x) (act g y) = F c x y) :
     Inv (fun x y => ∑ c, F c x y) g := by
-  intro x y _ _
+  intro x y hx hy
   show ∑ c, F c (act g x) (act g y) = _
   rw [← Equiv.sum_comp e]
-  exact sum_congr rfl fun c _ => h c x y
+  exact sum_congr rfl fun c _ => h c x y hx hy
 
 /-- The three couplings in one: `5 |T₃|² = 3 |Y|²` and equal colour and isospin norms. -/
 theorem one_coupling {B : (Fin 5 → R) → (Fin 5 → R) → R} (hB : Form B)
@@ -336,7 +337,8 @@ theorem one_more_symmetry :
       len (three a b m) 0 1 = 2 * a ∧ len (three a b m) 3 4 = 2 * b ∧
       len (three a b m) 0 3 = 2 * m) ∧
     (∀ (S : Type) [Fintype S] (F : S → (Fin 5 → R) → (Fin 5 → R) → R) (g : Perm (Fin 5))
-      (e : S ≃ S), (∀ c x y, F (e c) (act g x) (act g y) = F c x y) →
+      (e : S ≃ S),
+      (∀ c x y, ZeroSum x → ZeroSum y → F (e c) (act g x) (act g y) = F c x y) →
       Inv (fun x y => ∑ c, F c x y) g) :=
   ⟨fun _ hB hg => ⟨three_lengths hB hg, fun _ _ hx hy => polar hB hx hy, norms hB hg,
       fun g hi c hc hgc => ⟨one_more hB hg g hi c hc hgc,
