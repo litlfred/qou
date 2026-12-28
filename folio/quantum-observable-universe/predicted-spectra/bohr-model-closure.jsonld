@@ -34,5 +34,6 @@
     "open"
   ],
   "text": "bohr-model-closure.md",
+  "leanSource": "bohr-model-closure.lean",
   "provenance": "authored"
 }

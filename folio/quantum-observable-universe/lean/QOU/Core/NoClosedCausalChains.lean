@@ -1,3 +1,4 @@
+import HeckeTemperleyLieb.BraidedStrandAction
 import Mathlib.Logic.Relation
 import Mathlib.Order.WellFounded
 import HeckeTemperleyLieb.BraidGroup
@@ -143,5 +144,95 @@ theorem perm_closedChainAt (n : ℕ) (g : Equiv.Perm (Fin (n + 2))) :
     ClosedChainAt (Tick (fun i : Fin (n + 1) => Equiv.swap i.castSucc i.succ)) g :=
   closedChainAt_of_sq_eq_one (fun i : Fin (n + 1) => Equiv.swap i.castSucc i.succ)
     (i := 0) (Equiv.swap_mul_self (0 : Fin (n + 1)).castSucc (0 : Fin (n + 1)).succ) g
+
+/-- **Closed chains of crossing applications.**
+(a) Appending a letter to a word is a strict step of the degree-lexicographic order, and no word
+lies on a closed chain.
+(b) If a homomorphism to `ℤ` sends every crossing to `1`, no state lies on a closed chain. The braid
+group has such a homomorphism, the exponent sum.
+(c) If some crossing has finite order, every state lies on a closed chain. In the symmetric group,
+the image of the braid group under `σ_i ↦ (i, i+1)`, every crossing squares to `1`.
+(d) Neither hypothesis covers every state monoid: in `ℤ` with crossings `1, 2`, and in `ℤ` with
+crossings `1, -1`, both fail. The first has no closed chain; in the second every state is on one. -/
+theorem crossing_application_chains :
+    (∀ {ι : Type*} [LT ι], (∀ (w : List ι) (i : ι),
+        w.length < (w ++ [i]).length ∨
+          (w.length = (w ++ [i]).length ∧ List.Lex (· < ·) w (w ++ [i]))) ∧
+      ∀ w : List ι, ¬ ClosedChainAt (fun w w' : List ι => ∃ i, w' = w ++ [i]) w) ∧
+    ((∀ {G ι : Type*} [Monoid G] (s : ι → G) (χ : G →* Multiplicative ℤ),
+        (∀ i, χ (s i) = Multiplicative.ofAdd (1 : ℤ)) → ∀ g, ¬ ClosedChainAt (Tick s) g) ∧
+      ∀ n : ℕ, (∃ χ : QOU.MathlibExt.Braid.BraidGroup n →* Multiplicative ℤ,
+          ∀ i, χ (QOU.MathlibExt.Braid.σ i) = Multiplicative.ofAdd (1 : ℤ)) ∧
+        ∀ g, ¬ ClosedChainAt (Tick (QOU.MathlibExt.Braid.σ (n := n))) g) ∧
+    ((∀ {G ι : Type*} [Monoid G] (s : ι → G) (i : ι) (k : ℕ), s i ^ (k + 1) = 1 →
+        ∀ g, ClosedChainAt (Tick s) g) ∧
+      ∀ n : ℕ, (∃ φ : QOU.MathlibExt.Braid.BraidGroup (n + 1) →* Equiv.Perm (Fin (n + 2)),
+          Function.Surjective φ ∧
+          ∀ i, φ (QOU.MathlibExt.Braid.σ i) = Equiv.swap i.castSucc i.succ) ∧
+        (∀ i : Fin (n + 1), Equiv.swap i.castSucc i.succ ^ 2 = 1) ∧
+        ∀ g, ClosedChainAt (Tick (fun i : Fin (n + 1) => Equiv.swap i.castSucc i.succ)) g) ∧
+    ∀ c : ℤ, c = 2 ∨ c = -1 →
+      let s : Bool → Multiplicative ℤ := fun i => Multiplicative.ofAdd (cond i 1 c)
+      (¬ ∃ χ : Multiplicative ℤ →* Multiplicative ℤ, ∀ i, χ (s i) = Multiplicative.ofAdd (1 : ℤ)) ∧
+      (∀ i k, s i ^ (k + 1) ≠ 1) ∧
+      (c = 2 → ∀ g, ¬ ClosedChainAt (Tick s) g) ∧ (c = -1 → ∀ g, ClosedChainAt (Tick s) g) := by
+  refine ⟨fun {ι _} => ⟨fun w i => Or.inl (by simp), fun w H => ?_⟩,
+    ⟨fun s χ h g => not_closedChainAt_tick s h g, fun n =>
+      ⟨⟨QOU.MathlibExt.Braid.exponentSum n, fun i => QOU.MathlibExt.Braid.exponentSum_σ i⟩,
+        braid_no_closedChainAt n⟩⟩,
+    ⟨fun s i k h g => closedChainAt_of_pow_eq_one s h g, fun n =>
+      ⟨⟨QOU.HeckeTemperleyLieb.BraidedStrandAction.braidPerm (n + 1), ?_, fun i => QOU.HeckeTemperleyLieb.BraidedStrandAction.braidPerm_σ i⟩,
+        fun i => by rw [sq, Equiv.swap_mul_self], perm_closedChainAt n⟩⟩, ?_⟩
+  · have key : ∀ w w' : List ι, Relation.TransGen (fun w w' : List ι => ∃ i, w' = w ++ [i]) w w' →
+        w.length < w'.length := by
+      intro w w' h
+      induction h with
+      | single h => obtain ⟨i, rfl⟩ := h; simp
+      | tail _ h ih => obtain ⟨i, rfl⟩ := h; simp; omega
+    exact lt_irrefl _ (key w w H)
+  · rw [← MonoidHom.mrange_eq_top, eq_top_iff, ← Equiv.Perm.mclosure_swap_castSucc_succ,
+      Submonoid.closure_le]
+    rintro _ ⟨i, rfl⟩
+    exact ⟨QOU.MathlibExt.Braid.σ i, QOU.HeckeTemperleyLieb.BraidedStrandAction.braidPerm_σ i⟩
+  · intro c hc s
+    have hval : ∀ (χ : Multiplicative ℤ →* Multiplicative ℤ) (m : ℤ),
+        Multiplicative.toAdd (χ (Multiplicative.ofAdd m))
+          = m * Multiplicative.toAdd (χ (Multiplicative.ofAdd 1)) := by
+      intro χ m
+      have := map_zsmul (MonoidHom.toAdditive χ) m (Additive.ofMul (Multiplicative.ofAdd (1 : ℤ)))
+      have h1 := map_zpow χ (Multiplicative.ofAdd (1 : ℤ)) m
+      rw [← ofAdd_zsmul, smul_eq_mul, mul_one] at h1
+      rw [h1, toAdd_zpow, smul_eq_mul]
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · rintro ⟨χ, hχ⟩
+      have h1 := hχ true
+      have h2 := hval χ c
+      simp only [s, cond_true] at h1
+      have h3 := hχ false
+      simp only [s, cond_false] at h3
+      rw [h1, h3, toAdd_ofAdd, mul_one] at h2
+      omega
+    · intro i k h
+      have h1 := congrArg Multiplicative.toAdd h
+      rw [toAdd_pow, toAdd_one, toAdd_ofAdd, nsmul_eq_mul, mul_eq_zero] at h1
+      rcases h1 with h1 | h1
+      · push_cast at h1; omega
+      · cases i <;> simp only [cond_true, cond_false] at h1 <;> omega
+    · rintro rfl g H
+      have key : ∀ a b : Multiplicative ℤ, Relation.TransGen (Tick s) a b →
+          Multiplicative.toAdd a < Multiplicative.toAdd b := by
+        have step : ∀ a b, Tick s a b → Multiplicative.toAdd a < Multiplicative.toAdd b := by
+          rintro a _ ⟨i, rfl⟩
+          rw [toAdd_mul]
+          cases i <;> simp [s]
+        intro a b h
+        induction h with
+        | single h => exact step _ _ h
+        | tail _ h ih => exact ih.trans (step _ _ h)
+      exact lt_irrefl _ (key g g H)
+    · rintro rfl g
+      refine Relation.TransGen.tail (Relation.TransGen.single ⟨true, rfl⟩) ⟨false, ?_⟩
+      apply Multiplicative.toAdd.injective
+      simp [s]
 
 end QOU.Chronology

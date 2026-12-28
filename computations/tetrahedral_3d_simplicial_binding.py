@@ -815,7 +815,7 @@ class TetrahedralSimplicialEvaluator:
                 return (q**n - q ** (-n)) / h0
 
             slot = _k2_slot1_balls(to_fraction(self.q0))
-            alpha = _form_b_alpha_ball(to_fraction(self.q0))
+            alpha = _form_c_alpha_ball(to_fraction(self.q0))
             from qhankel_shape_exact import qhankel_shape_factor_ball
             f_s = qhankel_shape_factor_ball(Fraction(1, 2), to_fraction(self.q0), self._prec)
             rho = (qn(2) * qn(3) / qn(4)).sqrt()

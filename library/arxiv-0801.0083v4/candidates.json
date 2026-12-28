@@ -21,12 +21,12 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 3,
+  "candidates": 4,
   "by_kind": {
-   "definition": 1,
+   "definition": 2,
    "theorem": 2
   },
-  "formalization_candidates": 3
+  "formalization_candidates": 4
  },
  "candidates": [
   {
@@ -79,6 +79,22 @@
    "route_to": "formalizer",
    "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
    "added_by_hand": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "3.21",
+   "name": "central extension of gerbes",
+   "statement": "A central extension of gerbes is an extension of gerbes 1 -> N -> G -> H -> 1 such that N is a central subgroupoid of G.",
+   "section_file": "sections/sec-003-3-extensions-of-gerbes.md",
+   "section_title": "Extensions of gerbes",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved as `centralExtension_laws` in `MathlibExt/FibredGerbe/CentralExtensionDefinition.lean`. The structure is `CentralExtension`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
   }
  ]
 }
