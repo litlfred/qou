@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-burau-cusp-elliptic-monodromy"
   ],
+  "leanRef": "qou:QOU.GaussManin.HeckeBurauCusp.hecke_burau_every_item",
   "text": "hecke-burau-cusp-elliptic-monodromy-proof.md",
   "provenance": "authored"
 }

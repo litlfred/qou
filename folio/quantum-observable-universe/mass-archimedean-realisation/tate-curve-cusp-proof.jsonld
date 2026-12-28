@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tate-curve-cusp"
   ],
+  "leanRef": "qou:QOU.GaussManin.TateCurveCusp.tate_curve_every_item",
   "text": "tate-curve-cusp-proof.md",
   "provenance": "authored"
 }

@@ -23,6 +23,22 @@
         "reviewed_at": "2026-12-24T15:25:39.753Z",
         "evidence": "Independent check of QOU/GaussManin/TateCurveCusp.lean against tate-curve-cusp.md: over PowerSeries ℤ, twelve_dvd (item 1), tate_c₄ & tate_c₆ (item 2), tate_Δ_coeff_zero & tate_Δ_coeff_one (item 3), cusp_fibre & cusp_Δ (item 4), and over [CommRing K] with IsUnit (1-t), cusp_param & cusp_invariant_differential (item 5) match verbatim. 0 sorry.",
         "notes": "Independent narrative-Lean verification by Antigravity W7 (did not author PR #16024): narrative statement matches the QOU.GaussManin Lean module verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "55a6c1ce021d",
+          "ts": "f69f4a167f4e",
+          "lean": "94907b18f9fd",
+          "lean_statement": "49af5d17c07e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b3f9eb24555492280843ea8b27c4bbe89cbe0ac1",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

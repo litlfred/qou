@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lowering-inverse-opposite-weights"
   ],
-  "leanRef": "qou:QOU.Nuclear.LoweringBijective.Phi_F",
+  "leanRef": "qou:QOU.Nuclear.LoweringBijective.lowering_every_item",
   "text": "lowering-inverse-opposite-weights-proof.md",
   "provenance": "authored"
 }

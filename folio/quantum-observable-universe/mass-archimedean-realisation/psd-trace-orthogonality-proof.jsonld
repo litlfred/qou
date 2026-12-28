@@ -21,7 +21,7 @@
   "cites": [
     "references/mathas1999"
   ],
-  "leanRef": "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal",
+  "leanRef": "qou:QOU.MassTheory.DominantBlocks.dominant_blocks_every_item",
   "leanVerified": true,
   "text": "psd-trace-orthogonality-proof.md",
   "provenance": "authored"
