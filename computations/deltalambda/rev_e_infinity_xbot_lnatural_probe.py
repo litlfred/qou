@@ -714,6 +714,12 @@ _wit = {
     "open_gaps": [] if LEMMAS_OK else ["tail lemma or all-pe lemma check failed; see checks"],
     "checks": [{"name": n, "ok": o, "detail": d} for n, o, d in CHECKS],
 }
+# Provenance stamp (bean qou-7aum): engine, scriptFile, commitSha.
+sys.path.insert(0, os.path.join(_COMPUTATIONS, os.pardir, "tools", "qou-substrate", "python"))
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
+_wit.setdefault("scriptFile", os.path.basename(__file__))
+_WB.stamp_staleness_metadata(_wit, script_path=__file__, engine="mpmath " + __import__("mpmath").__version__,
+                             q0_anchor="proton", q0_value=Q_50_DIGIT_STR)
 _out = os.path.join(_HERE, "rev-e-infinity-xbot-lnatural.witness.json")
 with open(_out, "w") as fh:
     json.dump(_wit, fh, indent=2)

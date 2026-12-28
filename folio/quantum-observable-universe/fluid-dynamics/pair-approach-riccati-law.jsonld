@@ -26,7 +26,7 @@
     "riccati",
     "biot-savart"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.Om_closed_form",
+  "leanRef": "qou:QOU.FluidDynamics.PairPhase1.pair_approach_riccati_law",
   "text": "pair-approach-riccati-law.md",
   "provenance": "authored"
 }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-conditioned-expectation-scale-free"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.conditioned_expectation_scale_free",
   "text": "conditioned-expectation-scale-free-proof.md",
   "provenance": "authored"
 }

@@ -14,7 +14,7 @@ the strands before it.
 *Proof.* `σ_{j+1} · cox (k+1) = cox (k+1) · σ_j` for `j < k`. So the last letters of the `n + 1` factors can be collected on the
 right, where they form `σ_{n-1} ⋯ σ_0`, and induction on `n` applies. ∎
 
--- Ref: [kassel-turaev2008] Kassel, Turaev, "Braid Groups", §1.3.
+-- Ref: [kassel2008] Kassel, Turaev, "Braid Groups", §1.3.
 -/
 
 set_option autoImplicit false

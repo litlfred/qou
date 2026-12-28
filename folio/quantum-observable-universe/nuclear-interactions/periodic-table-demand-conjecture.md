@@ -5,14 +5,14 @@ $$
   (Z_*, N_*)
   =
   \arg\min_{Z + N = A}
-  |\mathrm{dem}(\mathcal{A}(Z, N))|
+  |\mathrm{dem}(\mathcal{A}^{\mathrm{der}}(Z, N))|
 $$
 
-*where $\mathcal{A}(Z, N)$ is the derived atom ([derived atom](#def:derived-atom)) and $|\mathrm{dem}|$ is the demand magnitude ([demand stability](#prop:demand-stability)).*
+*where $\mathcal{A}^{\mathrm{der}}(Z, N)$ is the derived atom ([derived atom](#def:derived-atom)) and $|\mathrm{dem}|$ is the demand magnitude ([demand stability](#prop:demand-stability)).*
 
 **Formal statement**
 
-Let $\mathcal{V} \subset \mathbb{Z}_{\geq 0}^2$ be the set of pairs $(Z, N)$ such that $\mathcal{A}(Z, N)$ minimizes demand at fixed $A$:
+Let $\mathcal{V} \subset \mathbb{Z}_{\geq 0}^2$ be the set of pairs $(Z, N)$ such that $\mathcal{A}^{\mathrm{der}}(Z, N)$ minimizes demand at fixed $A$:
 
 $$
   \mathcal{V}
@@ -20,9 +20,9 @@ $$
   \left\{
     (Z, N) \in \mathbb{Z}_{\geq 0}^2
     :
-    |\mathrm{dem}(\mathcal{A}(Z, N))|
+    |\mathrm{dem}(\mathcal{A}^{\mathrm{der}}(Z, N))|
     \leq
-    |\mathrm{dem}(\mathcal{A}(Z', N'))|
+    |\mathrm{dem}(\mathcal{A}^{\mathrm{der}}(Z', N'))|
     \text{ for all } Z' + N' = Z + N
   \right\}.
 $$
@@ -35,7 +35,7 @@ $$
 *The nuclear magic numbers $\{2, 8, 20, 28, 50, 82, 126\}$ are the values of $Z$ (or $N$) at which the nucleus $\mathcal{N}(Z, N)$ achieves demand closure $\mathrm{dem}(\mathcal{N}) = \varnothing$ for at least one value of the complementary quantum number.*
 
 **(ii) Shell closure from electron demand.**
-*The atomic noble gases ($Z = 2, 10, 18, 36, 54, 86$) are the values of $Z$ at which the atom $\mathcal{A}(Z, N_*)$ achieves $\mathrm{dem}(\mathcal{A}) = \varnothing$ for the most abundant stable isotope $N_*$.*
+*The atomic noble gases ($Z = 2, 10, 18, 36, 54, 86$) are the values of $Z$ at which the atom $\mathcal{A}^{\mathrm{der}}(Z, N_*)$ achieves $\mathrm{dem}(\mathcal{A}^{\mathrm{der}}) = \varnothing$ for the most abundant stable isotope $N_*$.*
 
 **(iii) Drip lines from Layer-2 binomial dissociation.**
 *Microscopic braid reduction ([Unique nuclear normal form via Gröbner reduction in $H_n(q)$](#prop:nuclear-groebner-reduction)) terminates with a finite normal form for every braid word. The proton and neutron drip lines arise instead in the macroscopic toric layer ([Physical cluster chamber, drip-line monomer reduction, and the Hoyle triple-alpha bottleneck](#prop:nuclear-chamber-groebner-basis)): crossing the drip wall flips the binomial orientation $x_{(Z, N \pm 1)} \to x_{(Z, N)} x_{p/n}$, so the normal form ceases to be a connected degree-$1$ nuclide monomial ([LP-confined element of $H_3(q)$](#def:lp-confined)) and reduces to a disconnected product $x_{\mathrm{core}} x_{p/n}^k$ (or exceeds the finite hole capacity $u_s + w_s = C_s$ of the active Mayer--Jensen shells).*
@@ -44,7 +44,7 @@ $$
 
 This conjecture is verified computationally by inductive Gröbner--Shirshov reduction ([derived atom](#def:derived-atom)). For each $A$:
 
-1. Compute $\mathcal{A}(Z, A - Z)$ for all $0 \leq Z \leq A$.
+1. Compute $\mathcal{A}^{\mathrm{der}}(Z, A - Z)$ for all $0 \leq Z \leq A$.
 2. Evaluate $|\mathrm{dem}|$ for each.
 3. Check that the minimizer matches the known stable isotope(s).
 
