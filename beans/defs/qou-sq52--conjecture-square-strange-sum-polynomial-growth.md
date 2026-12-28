@@ -172,3 +172,20 @@ L(x) = ∏_{k<N} [[b(qᵏx), c(qᵏx)], [1, 0]] is the loop matrix around μ_N, 
   - Without a closed form that collapses at roots of unity, a polynomial bound on L′(1), and hence on S, is not available,
     because termwise bounds are exponential.
 - Next candidates: a q-holonomic (Zeilberger) certificate for d_j directly at roots, or a two-variable closed form for r_j(x).
+
+## Dec 28 (later): the two-variable system, and both closed-form routes ruled out
+
+- New, exact for every j and x: with U_j(x) = (−1)^j p^{−j(j−1)/2} x^{−j} r_j(x) and a_j = x p^j,
+  U_j = (1 + p − a_j + a_j² p^{−1}) U_{j−1} − p(1 − a_j p^{−1}) U_{j−2}. This is the x = 1 recurrence with p^j replaced by a_j.
+  In first-order form, U_j = U_{j−1} + a_j V_{j−1} and V_j = a_j U_j + (1 − a_j) V_{j−1}, with U_0 = 1 and V_0 = (1 − x + x²)/x.
+  The step matrix factors: M(a) = [[1, 0], [a, 1]]·[[1, a], [0, 1 − a]], with det M(a) = 1 − a.
+  The loop P(x) = ∏ M(x p^j) over a full orbit satisfies P(px) = M(px)P(x)M(px)⁻¹.
+  So its x-coefficients obey (p^m − 1)P_m = (terms in P_{m−1}, P_{m−2}), and only P_N and P_{2N} are free.
+  The divisions by 1 − ζ^m bring back the same exponential partial products.
+- Route 1, a two-variable closed form for r_j(x), is ruled out in a broad family. Exact rational checks for j ≤ 6–7 found no single sum
+  Σ_k p^{Ak²+Bk+Cjk} x^{Dk} (x^F p^E; p)_k^{±1} [j+δ, k]_p for U_j or for any loop entry P_ab. The grid was
+  A ∈ {0, ½, 1}, B, D, E ∈ [−2, 2], C ∈ {0, ±1}, F ∈ {±1, ±2}, δ ∈ {0, ±1}.
+- Route 2, a q-Zeilberger certificate for d_j, needs a hypergeometric sum representing d_j. The only sum available is S = Σ(ζ;ζ)_n² itself,
+  and it has no free parameter: ζ is tied to N. So route 2 reduces to route 1, or is circular.
+- Status: the bound on S reduces exactly to polynomial bounds on L′(1) and w′(1) at a root of unity.
+  These hold numerically (d_N = −4N + O(√N)) but are unproved.
