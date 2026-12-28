@@ -30,7 +30,7 @@ def main():
                 if lo <= A <= hi:
                     for a, Bv in rows.items(): E[k][a].append(100 * (Bv - Ba) / Ba)
         out = {"Delta": mp.nstr(Delta, 20), "Delta_rel_dev_from_half_pct": mp.nstr(100 * (mp.mpf(1) / 2 - Delta) / (mp.mpf(1) / 2), 6),
-               "cell_MeV": mp.nstr(cell, 15), "rows": {}}
+               "cell_MeV_Delta": mp.nstr(cellL, 15), "rows": {}}
         for k in bands:
             out["rows"][k] = {a: {"n": len(v), "mean_abs_pct": float(mp.fsum(abs(x) for x in v) / len(v)), "median_signed_pct": float(median(v))} for a, v in E[k].items()}
         p = out["rows"]

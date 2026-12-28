@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-28T00:46:09.610138+00:00",
-  "commitSha": "00f9498d0544473be2c577b93380d87e58750e14",
+  "computedAt": "2026-12-28T21:03:46.993592+00:00",
+  "commitSha": "e84991de1f91634ea8bf8150e62df7a64abf2d1a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "3d0631c67f3e",
-  "scriptCommitSha": "690c9005ae730d92bd7f83c4a172f0d028433c77",
+  "scriptHash": "69b21d0eb43b",
+  "scriptCommitSha": "108543242f2d04c22efc3df853f20799ad4ebaf2",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,14 +29,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -848,7 +848,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
         "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commit 38992a6721); production unchanged",
+        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
         "conjectures": [
           {
             "label": "conj:quartet-bonds-close-loop",
@@ -942,7 +942,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
         "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged",
+        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
         "conjectures": [
           {
             "label": "conj:quartet-bonds-close-loop",
@@ -1440,7 +1440,7 @@
             "label": "conj:hbar-derivative-reading",
             "md": "folio/quantum-observable-universe/observations/hbar-derivative-reading.md",
             "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
-            "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared"
+            "title": "The hbar-derivative of the stripped log-mass of Kashaev's sequence reads as Vol over hbar squared"
           }
         ],
         "rests_on": [

@@ -1,7 +1,7 @@
 {
  "Delta": "0.49998531771376191518",
  "Delta_rel_dev_from_half_pct": "0.00293646",
- "cell_MeV": "6.35206715311151",
+ "cell_MeV_Delta": "6.35188062737522",
  "rows": {
   "all": {
    "QL-H": {
