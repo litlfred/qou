@@ -18,7 +18,7 @@ Pages: appendix-surreals/stern-brocot-lawvere-cuts, brings-surface/crossing-chan
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at b5f208b010cb, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at aad44e933a4b); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -45,3 +45,9 @@ Small, no signature waits on these:
 - `stern-brocot-lawvere-cuts`: "Items 1-6 ... use no division" does not fit item 5 (inverse of a power series with constant
   term 1). "(at each step one of them is unchanged)" is not in the Lean theorem.
 - `tower-quantum-pressure`: `V` is called a finite set, but (e) and (f) are about the infinite Young lattice.
+
+Settled at aad44e933a4b, no open clause. I read the difference from b5f208b010cb in the texts and the Lean files. Item 6 of
+the crossing-change page and its proof speak of polygonal (tame) links. The vacuum-ring page introduces `R`, `d`, `nu`, `x`, `y`
+and states that scalars act faithfully on the unit object, and its Lean theorem now has the pairing form of the independence.
+That theorem compiles here, on the standard axioms only. The small points are done too, except that the Stern-Brocot remark
+"(at each step one of them is unchanged)" is still not in the Lean theorem; no signature waits on it.
