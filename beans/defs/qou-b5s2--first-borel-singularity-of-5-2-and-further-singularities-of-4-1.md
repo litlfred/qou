@@ -1,11 +1,11 @@
 ---
 # qou-b5s2
 title: First Borel singularity of 5_2, and the further singularities of 4_1, in Lean
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T17:12:59Z
+updated_at: 2026-12-28T18:53:09Z
 parent: qou-rtxm
 ---
 
@@ -45,3 +45,5 @@ Plan for the 5_2 connection theorem in Lean (branch to be made: claude/five-two-
 2026-12-28: PR 21325 (all Borel singularities, head 9e060ebcaf95) approved and handed to the merge thread. Leading coefficient at the real saddle point proved: c_{3,0} = -i sqrt(p/(2p+3)) (FiveTwoResurgence.third_lead, clause in fiveTwo_borel), branch claude/five-two-third-coefficient-2026-12-28; paper text updated there; needs its own card and PR. Method: Gaussian limit on b^2 = it along the steepest direction (Complex.StateAxis.bent_limit), then Cauchy theorem in log coordinates for equality of limits on the two axes (rays_agree).
 
 2026-12-28: PR 21335 (leading coefficient at the real saddle point, head bc087c3ce8) approved and handed to the merge thread, after 21325. Also proved: -2 Re e_0 = Vol(5_2)/pi (FiveTwoResurgence.expo_volume, VolumeTriple.volFiveTwoBloch_eq_vol), clause in fiveTwo_borel, paper Step 8; branch claude/five-two-gap-is-volume-2026-12-28 head 9dccd08eac, checks clean, decision card open. Still open: continuation of the Borel transforms across the rays; agreement with the perturbative series from a triangulation.
+
+2026-12-28T18:52Z: PRs 21325, 21335 and 21353 merged; head 9dccd08eac68 is an ancestor of main. Evidence: QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel (all singular points above the rays, integer Stokes constants, both leading coefficients, first real singular point = VOL_5_2/pi), axioms propext, Classical.choice, Quot.sound; paper thm:fivetwo-borel-singularities. Not covered, and listed as non-claims there: continuation across the rays to further sheets; agreement with the perturbative series of a triangulation.
