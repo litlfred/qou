@@ -116,3 +116,9 @@ Plan for the two open cases (not proved yet):
 2026-12-28 (15): the last model ℂP³ = Sp(2)/U(1)Sp(1) and its uniqueness are proved on branch claude/project-thread-e5cdx0-nk24 (it contains nk23): `modelCP3`, `uniqueInvariant_modelCP3`. All four models are done. `butruilleThm1_iff` (`ButruilleFourModels`): for `fourModels`, Theorem 1 is equivalent to its classification clause. The owner is asked on one card whether to open and merge both models.
 - Invariant metrics have two weights x (vertical), y (horizontal) and two signs; nearly Kähler and strict give y = 2x and opposite signs.
 - Still missing for Theorem 1: the classification clause only (each homogeneous strict nearly Kähler 6-manifold is a finite quotient of a model): the isometry group acts as a Lie group, the list of the pairs (g, h), coverings.
+
+2026-12-28 (16): the owner card for the last two models (nk24) is open. First step of the classification clause, on branch claude/project-thread-e5cdx0-nk25: all four models are simply connected (`simplyConnected_modelS3S3`, `simplyConnected_modelS6`, `simplyConnected_modelCP3`, `simplyConnected_modelFlag`). General pieces: `simplyConnectedSpace_of_cover`, `ChartedAction.simplyConnectedSpace`, `Gauge.simplyConnectedSpace`.
+Plan for the rest (not proved yet):
+- The germs of local nearly Kähler maps from a model Y to a homogeneous X form a covering space of Y. Y is simply connected, so a germ extends to a map Y → X (`exists_label_of_cocycle` in `SimplyConnectedCocycle`, or `IsCoveringMap.existsUnique_continuousMap_lifts`). Y is compact, so the map is a finite covering. The same argument for Y → Y gives the finite group of automorphisms.
+- A local nearly Kähler map near one point: from the list of Lie algebras (`lieAlgebra_of_transitive_action`, `exists_so3_prod_of_finrank_le_seven`) and the uniqueness on each model.
+- The group of automorphisms of X is a Lie group that acts transitively (Myers-Steenrod). Not in Mathlib.
