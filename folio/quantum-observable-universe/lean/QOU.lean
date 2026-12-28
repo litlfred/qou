@@ -3943,6 +3943,7 @@ import QOU.Core.PolynomialCut
 import QOU.Core.PositiveImaginaryPart
 import QOU.Core.PressureRadiusGrowth
 import QOU.Core.PretzelRemainderFromPtolemy
+import QOU.Core.ProductLadderBounds
 import QOU.Core.ProtonMassEMSignBlock
 import QOU.Core.ProtonMassSpectralActionBridge
 import QOU.Core.ProtonMassSubstrateIdentity
