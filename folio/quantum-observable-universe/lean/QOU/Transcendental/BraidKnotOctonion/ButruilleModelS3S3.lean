@@ -14,8 +14,8 @@ At the unit element the metric and the almost complex structure on `𝔰𝔲(2) 
 `MathlibExt.SquareNK` proves the identities of these tensors for each Lie algebra with an invariant
 form, and `InvariantNK.model` gives the manifold.
 
-This is the first of the four models in Theorem 1 of Butruille. That the invariant structure is
-unique up to homothety is not proved here.
+This is the first of the four models in Theorem 1 of Butruille. `ButruilleUniqueS3S3` proves that the
+invariant structure is unique up to homothety.
 
 ## References
 
