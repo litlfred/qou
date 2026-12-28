@@ -10404,6 +10404,7 @@ import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaExistsIsVolMax
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaExistsPosGlue
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaGlueRows
 import QOU.Transcendental.MassTheory.NZVolumeInteriorMax.RaPosOfDichotomy
+import QOU.Transcendental.MassTheory.Li2qLogProduct
 import QOU.Transcendental.MassTheory.NegLi2qPositive
 import QOU.Transcendental.MassTheory.OcneanuCoherentTowerReal
 import QOU.Transcendental.MassTheory.OrthoschemeBaseIntegral
@@ -12446,6 +12447,7 @@ import QOU.Transcendental.MathlibExt.LocalCocycleTransport.TransportQMk
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.TransportRefl
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.TransportSymm
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.TransportTrans
+import QOU.Transcendental.MathlibExt.LogQPochhammer
 import QOU.Transcendental.MathlibExt.MahlerJensen
 import QOU.Transcendental.MathlibExt.MahlerJensen.MahlerMeasureCMulXSubC
 import QOU.Transcendental.MathlibExt.MahlerJensen.MahlerMeasureEqLeadingCoeffMulProdRoots

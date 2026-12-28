@@ -265,6 +265,22 @@
         "reviewed_at": "2026-12-07T18:21:33.000Z",
         "reviewed_sha": "3fa167cfb114d465f6322c5e13bf43a3b63d71a3",
         "evidence": "tower-pair-equality-fixed-level.lean: TowerPairEqualityFixedLevel (N : ℕ) (zSq) (T Φ) (hI : ∀ p ∈ pairCentres N, T p = zSq * Φ p) : pairsAtLevel N T = zSq * ∑ p ∈ pairCentres N, Φ p, proved by Finset.mul_sum + sum_congr; hypotheses (I) and finite N_n match the statement."
+      },
+      {
+        "field_hash": {
+          "md": "a59fc38bdd39",
+          "ts": "decf56c1d9b7",
+          "lean": "100ba2625579",
+          "lean_statement": "88c623b10b2f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "93633c9718df9cb9c5e9a30ccb380fe14f9303dd",
+        "notes": "Reviewed 2026-12-28 after the tower terms were written with Li_2^q: statement, proof and Lean agree (bean qou-qz4w)."
       }
     ],
     "proof-rater-strategy-clarity": [
