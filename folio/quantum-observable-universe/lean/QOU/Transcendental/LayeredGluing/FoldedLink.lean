@@ -32,6 +32,8 @@ namespace QOU.Core.LayeredGluing
 
 open SimplexGluing SimplexGluing.Point
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 1000000 in
 /-- **The folded layers of a 2-bridge word are the closed-up product without the link.** -/
 theorem folded_link {n : ℕ} {w : Fin (n + 1 + 1) → Bool} (hR : ∃ i, w i = true) (hL : ∃ i, w i = false) :
@@ -218,9 +220,8 @@ theorem folded_link {n : ℕ} {w : Fin (n + 1 + 1) → Bool} (hR : ∃ i, w i = 
     (fun j hj s a => (sM j (Nat.lt_succ_of_le hj) s a).1) (fun j hj s a => (sM j (Nat.lt_succ_of_le hj) s a).2) (fun j hj c p => by
       rcases (by decide : ∀ c : Fin 2, c = 0 ∨ c = 1) c with rfl | rfl
       · exact (hq (2 * j) (by omega) p).1
-      · exact (hq (2 * j + 1) (by omega) p).1) (by dsimp only; rw [M0']; exact m2) (by dsimp only; rw [M0']; exact r2) (by dsimp only; rw [M0']; exact p2)
+      · exact (hq (2 * j + 1) (by omega) p).1) (by rw [M0']; exact m2) (by rw [M0']; exact r2) (by rw [M0']; exact p2)
     m₁ r₁ p₁ (ex _ hL) (ex _ hR)
-  dsimp only at E₁
   rw [M0'] at E₁
   obtain ⟨e₁, ce₁, ce₁'⟩ := E₁
   -- The linear maps.
@@ -273,11 +274,11 @@ theorem folded_link {n : ℕ} {w : Fin (n + 1 + 1) → Bool} (hR : ∃ i, w i = 
   have hQ : ∀ {x y : ℝ × ℝ}, PillowRel x y → PillowRel (Q x) (Q y) := fun {x y} h => by
     have := h.linear 0 1 (-1) 0
     push_cast at this
-    simpa only [zero_mul, one_mul, zero_add, add_zero, neg_mul] using this
+    simpa only [zero_mul, one_mul, zero_add, add_zero, neg_mul] using! this
   have hQ' : ∀ {x y : ℝ × ℝ}, PillowRel x y → PillowRel (Q.symm x) (Q.symm y) := fun {x y} h => by
     have := h.linear 0 (-1) 1 0
     push_cast at this
-    simpa only [zero_mul, one_mul, zero_add, add_zero, neg_mul] using this
+    simpa only [zero_mul, one_mul, zero_add, add_zero, neg_mul] using! this
   obtain ⟨T₀, cT₀, -, hT₀, x₀, s₀⟩ := exists_pillow_map Q (c2.prodMk c1.neg) (c2.neg.prodMk c1) hQ hQ' fun x => by
     rw [Pillowcase.isCorner_mk, Pillowcase.isCorner_mk]
     constructor
