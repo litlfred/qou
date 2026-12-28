@@ -979,6 +979,7 @@ import HeckeTemperleyLieb.TLExceptionalModules
 import HeckeTemperleyLieb.TLTypeDDuality
 import HeckeTemperleyLieb.TLExceptionalSix
 import HeckeTemperleyLieb.TLGenericCommAlgebra
+import HeckeTemperleyLieb.TLAlgebraStatements
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
 import HeckeTemperleyLieb.TLPositiveTraceComplex
@@ -1257,6 +1258,7 @@ import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
 import MathlibExt.ReversibleGates.ExtraWire
 import MathlibExt.ReversibleGates.Parity
+import MathlibExt.ReversibleGates.Statements
 import MathlibExt.ReversibleGates.Constants
 import MathlibExt.SingleLinkHolonomy
 import MathlibExt.FiniteGeneratingSubset
@@ -1370,6 +1372,7 @@ import MathlibExt.FlatOfRegularComplete
 import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.AlexanderOneVariable
+import MathlibExt.AlexanderTorusStatements
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FreeSubgroupFiniteIndex
@@ -2354,6 +2357,7 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQBase
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
 import QOU.BraidsAndKnots.LevelIndependence
+import QOU.BraidsAndKnots.WritheNormalised
 import QOU.BraidsAndKnots.LinkCarrierComponents
 import QOU.BraidsAndKnots.LinkCarrierConway
 import QOU.BraidsAndKnots.LinkCarrierLinking
@@ -3696,6 +3700,7 @@ import QOU.FluidDynamics.AetherJonesTrace
 import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherTLCellMarkovJW
 import QOU.FluidDynamics.AetherTLCellMarkovTower
+import QOU.FluidDynamics.JonesTraceFormStatements
 import QOU.FluidDynamics.AetherTLCellTower
 import QOU.FluidDynamics.BackwardDSS
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
@@ -6067,6 +6072,7 @@ import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VacuumRingStatements
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VertexInsertion
 import QOU.StandardModel.FixedStrandQILP
@@ -16101,3 +16107,7 @@ import HeckeTemperleyLieb.FlagStatements
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
+import HeckeTemperleyLieb.TLModularStatements
+import MathlibExt.IharaBass.EulerStatements
+import QCalculus.HabiroCyclotomicStatements
+import MathlibExt.RibbonScaledTwist
