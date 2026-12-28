@@ -120,6 +120,6 @@ Coordinator's pick (not an owner tap): look for a derivation from the colour axi
 Under (S):
 - the proton V³ (three components, colour count 6) takes the disk, so n = 2;
 - the muon connector (one component, colour count 0) takes the torus, so n = 1;
-- the electron σ₀σ₁σ₀ (two components, colour count 0) and the tau σ₀⁶σ₁⁻¹ (two components, colour count 0) take the torus, so n = 1. Neither word's own bundle is pseudo-Anosov: σ₀σ₁σ₀ is periodic (its square is central), and the tau word is reducible. So (S) gives them n = 1 with no volume of their own. This matches the electron being the unit, and says nothing new about the tau, whose law already fails (#19859).
+- the electron σ₀σ₁σ₀ (two components, colour count 0) and the tau σ₀⁶σ₁⁻¹ (two components, colour count 0) take the torus, so n = 1. The electron word is periodic (its square is the central Δ²), so its bundle has no volume, which matches the electron being the unit. The tau word maps to the matrix with rows (7, 6) and (1, 1) in SL(2, ℤ), of trace 8, so it is Anosov and its torus bundle is hyperbolic. (S) gives it n = 1. That changes nothing for the tau, whose law already fails (#19859).
 
 (S) also ties the slope integer to the colour count: both are nonzero exactly for words whose closure has one component per colour. That would explain why n multiplies the colour count in the bracketed form. But (S) is a new premise, chosen after seeing the targets 1 and 2, so it is a candidate and not a derivation. The slope integer stays open.
