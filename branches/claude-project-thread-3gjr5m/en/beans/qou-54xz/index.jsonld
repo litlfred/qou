@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-54xz",
+  "dcterms:title": "Extend thm:descartes to universes whose Hopf algebra is not O_q(SU(2))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T23:41:31Z",
+  "dcterms:modified": "2026-12-28T06:31:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-54xz--extend-thmdescartes-to-universes-whose-hopf-algebr.md"
+  },
+  "dcterms:description": "Split from qou-olms (PR 21059). The classification of lifts and terminality up to gauge are proved only for O_q(SU(2)).\n\n\n\n## 2026-12-28 02:38Z claimed\nClaimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).\n\n2026-12-28 04:15Z: done and checked, waiting for the owner's card (message cmsg_01H9cBvdoT3vcjHkS7QAyTqgNpTSKoZxJ3J7hMVzQ8b4A9). New block thm:descartes-hopf-algebras. The Lean was rewritten without matrices or a field, for any category of bases; bilinear forms on any finitely generated projective module. Independent review PASS, ratchets clean and preflight pass at 4ada7dd12bc on main cd992e7833e. Commit saved as /mnt/project-files/bloch-group-drafts/descartes-hopf-algebras/commit.patch. Open the PR only after the tap and after PR 21159 has merged.\n\n2026-12-28 05:10Z: owner tap 04:31Z \"Open it, merge when green\". PR 21159 has merged; the PR for this bean is opened from branch claude/project-thread-9aspad, issue #21184.\n\n\n\n## 2026-12-28 05:18Z\nApproved, all checks pass: litlfred/qou#21194, with the merge thread. Close this bean when it merges.\n\n## Merged 2026-12-28\nPR 21194 merged 05:58Z (d6140fa0a53): thm:descartes-hopf-algebras with proof and Lean.\n\n\n\n## 2026-12-28 06:32Z: litlfred/qou#21194 merged\nClosed."
+}

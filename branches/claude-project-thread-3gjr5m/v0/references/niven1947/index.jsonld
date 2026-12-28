@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/niven1947",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A simple proof that π is irrational",
+  "dcterms:creator": [
+    "Niven, Ivan"
+  ],
+  "dcterms:issued": "1947",
+  "dcterms:isPartOf": "Bulletin of the American Mathematical Society",
+  "bibo:volume": "53",
+  "bibo:issue": "6",
+  "bibo:pages": "509",
+  "dcterms:identifier": "https://heuklyd.github.io/papers/pdf/Niven-1947.pdf"
+}

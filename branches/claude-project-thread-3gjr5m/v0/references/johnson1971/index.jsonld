@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/johnson1971",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Evidence for a \"singularity\" in the nuclear rotational band structure",
+  "dcterms:creator": [
+    "Johnson, A.",
+    "Ryde, H.",
+    "Sztarkier, J."
+  ],
+  "dcterms:issued": "1971-04-12",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "34",
+  "bibo:issue": "7",
+  "bibo:pages": "605-608",
+  "bibo:doi": "10.1016/0370-2693(71)90150-X",
+  "dcterms:identifier": "https://doi.org/10.1016/0370-2693(71)90150-X"
+}
