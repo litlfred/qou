@@ -257,3 +257,33 @@ Choices, not derived: that the 20 level-0 facets are read as the photon's initia
 centre 5 for φ₀, φ₁; that φ₀₁ is the face datum h of the tetrahedron; that the photon is the loop B
 for mass. The Lean results hold for any crossed module and any face data, so they do not select
 these readings.
+
+## 11. Twisted Dirac operator per sector on Bring's surface
+
+Owner chose candidate 3 (card, 2026-12-28 06:03Z). Natural twists: the 256 spin structures
+(theta characteristics θ, K^{1/2} twists). Corpus: `prop:bring-theta-characteristic-orbits` gives the
+S₅ orbits: odd 20, 20, 20, 60; even 1, 5, 5, 5, 10, 10, 10, 30, 30, 30.
+
+Literature (not held in library/): Hitchin, *Harmonic spinors* (1974): on a Riemann surface,
+dim ker D_θ = 2·h⁰(θ). Atiyah, *Riemann surfaces and spin structures* (1971): h⁰(θ) mod 2 is the Arf
+invariant. Hartshorne IV Ex. 5.2 / ACGH: a canonical genus-4 curve lies on a unique quadric, and has a
+vanishing even theta-null iff that quadric is a cone.
+
+Derived:
+- Bring's quadric Σx² = 0 on Σx = 0 has rank 4 (det 5), so it is smooth
+  (`computations/probes/bring_twisted_dirac/quadric_rank.py`, exact). So h⁰(θ) = 0 for all 136
+  even θ: **no even spin structure on Bring has harmonic spinors**.
+- For odd θ, h⁰(θ) is odd and at most 2 (Clifford, degree 3), so h⁰(θ) = 1: **every odd spin
+  structure has exactly a 2-dimensional kernel**, one spinor of each chirality, cut out by its
+  tritangent plane.
+- So the twists with zero modes are exactly the four odd S₅ orbits (20, 20, 20, 60). The one
+  S₅-invariant spin structure is even and has none.
+
+Choices, not derived: which orbit goes with which sector. The three orbits of equal size 20
+(stabiliser order 6) against one of size 60 (stabiliser order 2) is suggestive of a three-fold
+structure, but nothing here assigns it to colour or to generations.
+
+Not done: the character of each stabiliser on its 1-dimensional H⁰(θ). That needs a lift of the
+stabiliser to θ and the explicit tritangent planes (Edge 1978); it would say whether a sector's
+zero mode is charged under its stabiliser. Not in Lean: the rank check is trivial; the theta-null
+criterion and Hitchin's formula are cited, not formalised.
