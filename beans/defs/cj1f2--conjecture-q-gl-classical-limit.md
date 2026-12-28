@@ -1,13 +1,13 @@
 ---
 # cj1f2
 title: 'Conjecture carrier: q_gl_classical_limit (q_gl_classical_limit.lean) — §3b, framework/substrate §3b carrier'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-28T07:33:51Z
+updated_at: 2026-12-28T08:15:47Z
 parent: qou-m9o4
 ---
 
@@ -50,3 +50,15 @@ The corrected statement is merged in litlfred/qou#20367. This bean stays open, b
 
 ## 2026-12-28 07:34Z claimed
 Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo). The rank-one torus case on P¹ is proved for every unit q (local branch, owner card pending); next is the general statement.
+
+
+
+## 2026-12-28 08:16Z: proved as far as it can be (session_01Qmmkt96R8sZagXRxRgRnJo)
+This is on a local branch, in one PR together with the two qou-skf0 sketches. The owner card is open, and all 16 ratchets are clean.
+
+Proved in Lean, over any commutative ring and any unit q:
+- tori of any rank on P¹, by the q-Mellin transform;
+- the Betti correspondence for a torus of any rank on a curve of any genus, in the sense of Ben-Zvi–Nadler (arXiv 1606.08523 §4.3, §4.10). At q = 1 this is QCoh of the classical stack of local systems, so objects at q = 1 are in general not limits;
+- a formal family of linear functors around q = 1, with complete, separated and torsion-free morphism modules, is an equivalence exactly when its value at q = 1 is. This holds for ordinary categories, not derived ones.
+
+The bean stays open for non-tori and for D-modules on curves of positive genus. For q ≠ 1 the equivalence is open in the literature; only the functor exists (Bogdanova, arXiv 2606.29585). The two Lean classes with trivial instances are untouched. Claim released.
