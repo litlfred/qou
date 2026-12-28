@@ -31,7 +31,7 @@ export default chapter({
         "volume-conjecture-five-two",
         "volume-conjecture-well-posed",
         "coloured-jones-five-two-braid",
-        "volume-conjecture-figure-eight-five-two",
+        "volume-conjecture-four-one-five-two",
         "coloured-jones-connected-sum-volume",
         "torus-knot-kashaev-invariants",
         "torus-knot-kashaev-invariants-proof",
