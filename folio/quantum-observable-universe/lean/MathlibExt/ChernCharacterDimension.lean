@@ -226,6 +226,26 @@ theorem exists_basis : ∃ b : Module.Basis Λ R (CatHH0 R C), ∀ l, b l = cls 
     | add x y hx hy => exact Submodule.add_mem _ hx hy
   exact ⟨Module.Basis.mk hli hsp, fun l => Module.Basis.mk_apply hli hsp l⟩
 
+omit [DecidableEq C] in
+/-- **The projections of a direct sum of all simple objects, each once**, are orthogonal central idempotents. -/
+theorem central_projections [Fintype Λ] {W : C} (i : ∀ l, V l ⟶ W) (p : ∀ l, W ⟶ V l) (h1 : ∀ l, i l ≫ p l = 𝟙 _)
+    (h2 : ∑ l, p l ≫ i l = 𝟙 W) (l : Λ) : (p l ≫ i l) ≫ p l ≫ i l = p l ≫ i l ∧
+      (∀ m, l ≠ m → (p l ≫ i l) ≫ p m ≫ i m = 0) ∧ ∀ f : W ⟶ W, (p l ≫ i l) ≫ f = f ≫ p l ≫ i l := by
+  have key : ∀ (a b : Λ) (f : W ⟶ W), a ≠ b → (p a ≫ i a) ≫ f ≫ p b ≫ i b = 0 := fun a b f h => by
+    have := H.orth a b h (i a ≫ f ≫ p b)
+    calc (p a ≫ i a) ≫ f ≫ p b ≫ i b = p a ≫ (i a ≫ f ≫ p b) ≫ i b := by simp only [Category.assoc]
+      _ = 0 := by rw [this, Limits.zero_comp, Limits.comp_zero]
+  refine ⟨?_, fun m h => ?_, fun f => ?_⟩
+  · rw [Category.assoc, ← Category.assoc (i l), h1, Category.id_comp]
+  · simpa using key l m (𝟙 W) h
+  · have e1 : (p l ≫ i l) ≫ f = (p l ≫ i l) ≫ f ≫ p l ≫ i l := by
+      conv_lhs => rw [← Category.comp_id f, ← h2, Preadditive.comp_sum, Preadditive.comp_sum]
+      exact Finset.sum_eq_single l (fun m _ h => key l m f h.symm) (by simp)
+    have e2 : f ≫ p l ≫ i l = (p l ≫ i l) ≫ f ≫ p l ≫ i l := by
+      conv_lhs => rw [← Category.id_comp (f ≫ p l ≫ i l), ← h2, Preadditive.sum_comp]
+      exact Finset.sum_eq_single l (fun m _ h => key m l f h) (by simp)
+    rw [e1, ← e2]
+
 end Semisimple
 
 /-- A map between binary forms that commutes with `SU(2)` is zero, or a scalar when the degrees agree. -/
@@ -297,6 +317,9 @@ theorem chern_dimension_every_item (R : Type r) [CommRing R] :
     (∀ (C : Type u) [Category.{v} C] [Preadditive C] [Linear R C] [DecidableEq C] (Λ : Type w) (V : Λ → C),
       Semisimple R V → ∃ b : Module.Basis Λ R (CatHH0 R C), (∀ l, b l = cls R (V l) (𝟙 (V l))) ∧
         (∀ (l : Λ) (X : C) (i : V l ⟶ X) (p : X ⟶ V l), i ≫ p = 𝟙 _ → cls R X (p ≫ i) = b l) ∧
+        (∀ [Fintype Λ] (W : C) (i : ∀ l, V l ⟶ W) (p : ∀ l, W ⟶ V l), (∀ l, i l ≫ p l = 𝟙 _) → ∑ l, p l ≫ i l = 𝟙 W →
+          ∀ l, (p l ≫ i l) ≫ p l ≫ i l = p l ≫ i l ∧ (∀ m, l ≠ m → (p l ≫ i l) ≫ p m ≫ i m = 0) ∧
+            (∀ f : W ⟶ W, (p l ≫ i l) ≫ f = f ≫ p l ≫ i l) ∧ cls R W (p l ≫ i l) = b l) ∧
         (∀ n : Λ →₀ ℤ, chern R (n.sum fun l k => k • k0 (V l)) = n.sum (fun l k => k • b l) ∧
           ∀ l, b.repr (chern R (n.sum fun l k => k • k0 (V l))) l = (n l : R)) ∧
         ∀ (ev : CatHH0 R C →ₗ[R] R) (x : CatHH0 R C),
@@ -327,7 +350,9 @@ theorem chern_dimension_every_item (R : Type r) [CommRing R] :
     have hc : ∀ n : Λ →₀ ℤ, chern R (n.sum fun l k => k • k0 (V l)) = n.sum (fun l k => k • b l) := fun n => by
       rw [Finsupp.sum, map_sum]
       exact Finset.sum_congr rfl fun l _ => by simp only [map_zsmul, chern_k0, hb]
-    refine ⟨b, hb, fun l X i p h => by rw [cls_comm, h, hb], fun n => ⟨hc n, fun l => ?_⟩, fun ev x => ?_⟩
+    refine ⟨b, hb, fun l X i p h => by rw [cls_comm, h, hb], fun W i p h1 h2 l => ?_, fun n => ⟨hc n, fun l => ?_⟩, fun ev x => ?_⟩
+    · obtain ⟨a1, a2, a3⟩ := central_projections H i p h1 h2 l
+      exact ⟨a1, a2, a3, by rw [cls_comm, h1, hb]⟩
     · rw [hc, Finsupp.sum, map_sum, Finsupp.finset_sum_apply]
       simp only [map_zsmul, Module.Basis.repr_self, Finsupp.smul_apply]
       rw [Finset.sum_eq_single l (fun m _ hm => by rw [Finsupp.single_eq_of_ne (Ne.symm hm), smul_zero])
