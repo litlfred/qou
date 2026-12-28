@@ -67,7 +67,7 @@ Pure Stage-T2 constructive ring-first formalization (`[CommRing R]` and `[CommRi
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388.
 -- Ref: [frohman-gelca2000] C. Frohman & R. Gelca, Trans. Amer. Math. Soc. 352 (2000) 4877–4888.
--- Ref: [koide1983] Y. Koide, Phys. Rev. D 28 (1983) 252–254.
+-- Ref: [koide1983prd] Y. Koide, Phys. Rev. D 28 (1983) 252–254.
 -- Ref: [aczel1966] J. Aczél, Lectures on Functional Equations and Their Applications (1966).
 -/
 

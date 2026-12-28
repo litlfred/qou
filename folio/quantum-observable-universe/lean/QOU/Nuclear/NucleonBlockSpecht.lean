@@ -27,7 +27,7 @@ the same difference identifies the two traces of the model with `χ^{(2,1)}` and
 No cited input remains: quantum Schur–Weyl duality enters through Ram's Theorem 3.8, which is proved
 in `BraidKnotOctonion.HeckeTensorFrobenius`.
 
--- Ref: [jimbo1986]; [ram1991-frobenius-formula] Theorem 3.8; [geckpfeiffer2000] Ch. 9.
+-- Ref: [jimbo1986]; [ram1991] Theorem 3.8; [geckpfeiffer2000] Ch. 9.
 -/
 
 set_option autoImplicit false

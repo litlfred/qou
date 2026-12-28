@@ -65,7 +65,7 @@ while `q₀` denotes solely our local ambient patch benchmark):
 
 -- Ref: [gross-wilczek1973] D. J. Gross & F. Wilczek, Phys. Rev. Lett. 30 (1973), 1343–1346
 -- Ref: [politzer1973] H. D. Politzer, Phys. Rev. Lett. 30 (1973), 1346–1349
--- Ref: [osterwalder-schrader1973] K. Osterwalder & R. Schrader, Commun. Math. Phys. 31 (1973), 83–112; 42 (1975), 281–305
+-- Ref: [osterwalder1973] K. Osterwalder & R. Schrader, Commun. Math. Phys. 31 (1973), 83–112; 42 (1975), 281–305
 -- Ref: [blitvic2012] N. Blitvić, J. Funct. Anal. 263 (2012), 3270–3305
 -- Ref: [milnor1954] J. Milnor, Ann. of Math. (2) 59 (1954), 177–195
 -/

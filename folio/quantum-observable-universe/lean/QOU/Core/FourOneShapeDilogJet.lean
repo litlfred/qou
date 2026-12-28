@@ -40,7 +40,7 @@ in this file.
 
 -- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
--- Ref: [faddeev-kashaev1994] L. D. Faddeev, R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994).
+-- Ref: [faddeev_kashaev1994] L. D. Faddeev, R. M. Kashaev, Quantum dilogarithm, Mod. Phys. Lett. A 9 (1994).
 -/
 
 namespace QOU.Core.FourOneShapeDilogJet
