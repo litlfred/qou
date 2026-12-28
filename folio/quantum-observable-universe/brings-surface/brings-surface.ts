@@ -321,6 +321,8 @@ export default chapter({
         "descartes-theorem-intro",
         "descartes",
         "descartes-proof",
+        "descartes-hopf-algebras",
+        "descartes-hopf-algebras-proof",
       ],
     }),
     section({

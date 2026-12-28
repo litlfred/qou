@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `LatticeBondNoGo` (`bound_condition_iff`, `no_bound_state_of_nonneg`, `bound_weight_negative`), `HeckeGibbsVolumeFactor` (`bound_condition_channels`, `single_channel_no_bound_state`, `second_channel_needed`), `BoundKnotWeightLinear` (`B_linear`, `equilibrium_linear`). The classes `TwoChannelGibbsFactor` and `DiatomicWeightIsChannelSum` have no instance: that a physical bond has one of these weights is open."
+      },
+      {
+        "field_hash": {
+          "md": "936f4b828ee5",
+          "ts": "156916fafd55",
+          "lean": "edc1fc20d05f",
+          "lean_statement": "ea950a11f45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }

@@ -1,3 +1,4 @@
+import CompactQuantumMetrics.UniversesOverHopfAlgebras
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
 import QOU.BringsSurface.UniverseGaugeCategory
 import QOU.MathlibExt.BringGenus.SymmetricFive
@@ -131,6 +132,16 @@ theorem descartes :
 theorem isTerminal_curve (Y : SymmetricFiveCurve.{u, v} k) : Nonempty (Limits.IsTerminal Y) := by
   choose m _ hm using fun X : SymmetricFiveCurve.{u, v} k => existsUnique_map X Y
   exact ⟨Limits.IsTerminal.ofUniqueHom m fun X f => hm X f⟩
+
+open MathlibExt.FundamentalComoduleMaps in
+/-- **Terminal universes over any bialgebras.** A universe over a family of bialgebras is terminal up to
+gauge if and only if every member of the family receives a map from its bialgebra, unique up to conjugation
+by a point (`QOU.AlgebraicSubstrate.UniversesOverHopfAlgebras.universes_over_hopf_algebras`). -/
+theorem isTerminal_universe_iff {R : Type w} [CommRing R] {F : Family.{w, v, v, w'} R}
+    (Y : Pair (SymmetricFiveCurve.{u, v} k) F) :
+    Nonempty (Limits.IsTerminal ((Quotient.functor gaugeRel).obj Y)) ↔
+      ∀ a : F.ι, (∃ φ : (F.H Y.idx).A →ₐ[R] (F.H a).A, F.IsMap φ) ∧ F.GaugeRigid Y.idx a :=
+  AlgebraicSubstrate.UniversesOverHopfAlgebras.isTerminal_gauge_iff_of_base isTerminal_curve Y
 
 open UniverseGaugeCategory in
 /-- **The Descartes theorem for universes over `O_q(SU(2))`.** (1) Every curve of genus 4 with a faithful
