@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
         "evidence": "matrix_statement: entry formula with K inserted on the closed strand, and Tr((LP x KQ)T) for both strands closed. Cap convention K_{kj} on e_j x e^k agrees (capM)."
+      },
+      {
+        "field_hash": {
+          "md": "abeed1c4748a",
+          "ts": "cf43ccfabd76",
+          "lean": "2e360254f5d5",
+          "lean_statement": "60b9776db986"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0129a4970870668e2323a203e348b77e88b42953",
+        "evidence": "pairing_statement: same free modules with finite bases, cup, weighted cap y⊗f↦f(Ky), entries as diagonal sum with K before Q, and closed reading as trace of (LP⊗KQ)T; the Lean proof moves K onto the closed strand and sums coordinates, as in the text."
       }
     ]
   }

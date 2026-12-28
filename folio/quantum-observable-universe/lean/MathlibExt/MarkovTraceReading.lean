@@ -4,7 +4,6 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
@@ -26,7 +25,7 @@ stands for the full turn of the joined strands; take `t = 1` for the reading wit
 No measured value enters.
 -/
 
-namespace QOU.ElectronReading
+namespace MathlibExt.MarkovTraceReading
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
@@ -103,16 +102,6 @@ theorem trace_delta_mul {a b : A} {c z : R} (h2 : a * a = c • a + 1) (ha : τ 
     hb1, smul_eq_mul, smul_eq_mul]
   ring
 
-omit hτ in
-/-- At `c = q - q⁻¹` and `z = q³/(q² + 1)` the two traces are `q³(q⁴+1)/(q²+1)²` and
-`q²(q⁶+q²-1)/(q²+1)²`. As functions of `q` they have degree 3 and 4. -/
-theorem values {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let c := q - q⁻¹
-    let z := q ^ 3 / (q ^ 2 + 1)
-    z * (c * z + 1) = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 ∧
-      z * ((c ^ 2 + 1) * z + c) = q ^ 2 * (q ^ 6 + q ^ 2 - 1) / (q ^ 2 + 1) ^ 2 := by
-  constructor <;> field_simp <;> ring
-
 /-- **The electron joined to a photon** (`prop:electron-photon-reading`): the reading, the two pairs
 of terms that read the same, and when two photons read the same. -/
 theorem electron_reading_statement {a b bi t : A} (h : a * b * a = b * a * b) (hb : bi * b = 1)
@@ -127,16 +116,20 @@ theorem electron_reading_statement {a b bi t : A} (h : a * b * a = b * a * b) (h
   ⟨electron_reads τ hτ h hb ht, vertex_unread τ hτ h hb ht, letters_same τ hτ h ht,
     fun _ _ _ _ _ e => electron_same_reading τ hτ h hb ht rfl e⟩
 
-omit hτ in
 /-- **The two numbers of the electron** (`prop:electron-reading-values`), for a Markov trace on the
-Hecke algebra with parameter `z = q³/(q² + 1)`. -/
-theorem electron_values {K B : Type*} [Field K] [Ring B] [Algebra K B] (tr : B →ₗ[K] K)
-    (htr : ∀ x y, tr (x * y) = tr (y * x)) (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {a b : B}
-    (h2 : a * a = (q - q⁻¹) • a + 1) (ha : tr a = q ^ 3 / (q ^ 2 + 1))
-    (hb : tr b = q ^ 3 / (q ^ 2 + 1)) (hab : tr (a * b) = q ^ 3 / (q ^ 2 + 1) * tr a) :
-    tr (a * b * a) = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 ∧
-      tr (a * b * a * a) = q ^ 2 * (q ^ 6 + q ^ 2 - 1) / (q ^ 2 + 1) ^ 2 := by
-  have hv := values q hq hq2
-  exact ⟨(trace_delta tr htr h2 ha hb hab).trans hv.1, (trace_delta_mul tr htr h2 ha hb hab).trans hv.2⟩
+Hecke algebra over a commutative ring, with parameter `z` given by `(q² + 1) z = q³`. -/
+theorem electron_values {q qi z : R} (hq : q * qi = 1) (hz : (q ^ 2 + 1) * z = q ^ 3) {a b : A}
+    (h2 : a * a = (q - qi) • a + 1) (ha : τ a = z) (hb : τ b = z) (hab : τ (a * b) = z * τ a) :
+    (q ^ 2 + 1) ^ 2 * τ (a * b * a) = q ^ 3 * (q ^ 4 + 1) ∧
+      (q ^ 2 + 1) ^ 2 * τ (a * b * a * a) = q ^ 2 * (q ^ 6 + q ^ 2 - 1) := by
+  have e : (q ^ 2 + 1) * ((q - qi) * z + 1) = q ^ 4 + 1 := by
+    linear_combination (q - qi) * hz - q ^ 2 * hq
+  have e' : (q ^ 2 + 1) * (((q - qi) ^ 2 + 1) * z + (q - qi)) = q * (q ^ 4 - q ^ 2 + 1) + (q ^ 3 - qi) := by
+    linear_combination ((q - qi) ^ 2 + 1) * hz + (-2 * q ^ 3 + q ^ 2 * qi) * hq
+  rw [trace_delta τ hτ h2 ha hb hab, trace_delta_mul τ hτ h2 ha hb hab]
+  refine ⟨?_, ?_⟩
+  · linear_combination ((q ^ 2 + 1) * ((q - qi) * z + 1)) * hz + q ^ 3 * e
+  · linear_combination ((q ^ 2 + 1) * (((q - qi) ^ 2 + 1) * z + (q - qi))) * hz + q ^ 3 * e'
+      - q ^ 2 * hq
 
-end QOU.ElectronReading
+end MathlibExt.MarkovTraceReading

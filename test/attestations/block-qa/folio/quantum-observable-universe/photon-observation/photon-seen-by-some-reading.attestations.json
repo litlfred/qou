@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "46675e9583473f751c2b165489f53fea142915bb",
         "evidence": "unread_iff: same matrices s0, s1, s1^-1, hypothesis q*qi=1 only, quantifier over all P; the narrative solves the same four entries (photon_eq_one_iff, trace_separates)."
+      },
+      {
+        "field_hash": {
+          "md": "944e09756f80",
+          "ts": "14c59f0f9332",
+          "lean": "6d805d571bf0",
+          "lean_statement": "d5e4a235591e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0129a4970870668e2323a203e348b77e88b42953",
+        "evidence": "unread_iff: operators on R×R with the same coordinates as the displayed matrices, photon 1+φ₀σ₀+φ₁σ₁+φ₀₁σ₀σ₁⁻¹; rank-one readings give the coordinates of γ-1, whose vanishing forces the weights to vanish, as in the text."
       }
     ]
   }
