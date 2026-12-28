@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
         "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "34addad913a9",
+          "lean": "626ec400e9de",
+          "lean_statement": "a375d2fe6a3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9605b5c9c266db2c3129873f1799c6d25e69520b",
+        "evidence": "Second reader's clause: basic_module_crystal_base item 2 now contains Integrable for the module of the empty partition (weight shifts of E i and F i, E_i F_i - F_i E_i = [<h_i, mu>] on weight mu, local nilpotence). Compiled from source; axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
