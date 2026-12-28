@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T11:18:14Z",
- "generatedBy": "preview-index.yml run 52283641381",
+ "generatedAt": "2026-12-28T12:24:58Z",
+ "generatedBy": "preview-index.yml run 52294203909",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -13,9 +13,9 @@
  "mergeTrain": null,
  "previews": {
   "claude-project-thread-3gjr5m": {
-   "commit": "bbe684917a4acde20d51d034be16da02b503893d",
-   "builtAt": "2026-12-28T10:30:56Z",
-   "newPages": 35
+   "commit": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
+   "builtAt": "2026-12-28T12:03:10Z",
+   "newPages": 5
   },
   "claude-project-thread-woydgz": {
    "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
@@ -44,9 +44,9 @@
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "78c3e035c5fe90d6ea06ecbad632865ed6bc22f4",
+   "head": "85ba7a7a3d24c2431db5a3dbc45d12e47f28206c",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T11:18:03Z",
+   "updatedAt": "2026-12-28T12:15:19Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
