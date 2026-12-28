@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/prop-bar-self-dual-confinement-band",
     "papers/quantum-observable-universe/blocks/rem-t-duality-elliptic"
   ],
+  "leanRef": "qou:MathlibExt.BarDuality.bar_t_duality_every_item",
   "text": "bar-t-duality-substrate-proof.md",
   "provenance": "authored"
 }

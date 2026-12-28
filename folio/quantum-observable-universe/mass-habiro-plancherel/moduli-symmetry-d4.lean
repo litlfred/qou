@@ -6,6 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
 import Mathlib.Logic.Function.Iterate
+import MathlibExt.GroupTheory.DihedralTranslationInversion
 
 
 /-!
@@ -329,5 +330,131 @@ theorem moduli_symmetry_d4_statement :
       · exact ⟨3, true, by simp [d4Act, pow_succ, hI]; linear_combination h4⟩
   · rintro ⟨k, e, rfl⟩
     exact hroots k e
+
+/-- The unit `i` of `ℂ`. -/
+noncomputable def iU : ℂˣ := Units.mk0 I I_ne_zero
+
+theorem iU_sq : iU ^ 2 = -1 := by
+  apply Units.ext
+  rw [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one]
+  exact I_sq
+
+theorem iU_pow_four : iU ^ 4 = 1 := by
+  rw [show 4 = 2 * 2 from rfl, pow_mul, iU_sq, neg_one_sq]
+
+theorem orderOf_iU : orderOf iU = 4 := by
+  refine orderOf_eq_prime_pow (p := 2) (n := 1) ?_ iU_pow_four
+  rw [pow_one, iU_sq]
+  intro h
+  have := congrArg (fun u : ℂˣ => (u : ℂ).re) h
+  norm_num at this
+
+/-- The square of a unit is a power of `i` exactly when the unit is an eighth root of unity. -/
+theorem sq_mem_zpowers_iU (x : ℂˣ) : x ^ 2 ∈ Subgroup.zpowers iU ↔ x ^ 8 = 1 := by
+  constructor
+  · rintro ⟨k, hk⟩
+    have hk : iU ^ k = x ^ 2 := hk
+    rw [show 8 = 2 * 4 from rfl, pow_mul, ← hk, ← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul,
+      zpow_natCast, iU_pow_four, one_zpow]
+  · intro h
+    have h' : ((x : ℂ) ^ 2 - 1) * ((x : ℂ) ^ 2 + 1) * (((x : ℂ) ^ 2 - I) * ((x : ℂ) ^ 2 + I)) = 0 := by
+      have h8 : (x : ℂ) ^ 8 = 1 := by
+        rw [← Units.val_pow_eq_pow_val, h, Units.val_one]
+      linear_combination h8 - ((x : ℂ) ^ 4 - 1) * I_sq
+    have v : ∀ k : ℕ, (x : ℂ) ^ 2 = I ^ k → x ^ 2 ∈ Subgroup.zpowers iU := fun k hk =>
+      ⟨k, by
+        apply Units.ext
+        show ((iU ^ (k : ℤ) : ℂˣ) : ℂ) = ((x ^ 2 : ℂˣ) : ℂ)
+        rw [zpow_natCast, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, hk]; rfl⟩
+    rcases mul_eq_zero.mp h' with h | h <;> rcases mul_eq_zero.mp h with h | h
+    · exact v 0 (by linear_combination h)
+    · exact v 2 (by rw [I_sq]; linear_combination h)
+    · exact v 1 (by linear_combination h)
+    · exact v 3 (by linear_combination h - I * I_sq)
+
+/-- **`thm:moduli-symmetry-d4`, every item.** The first eight clauses are
+    `moduli_symmetry_d4_statement`. The last clause is the group: there is a homomorphism `ρ` from
+    the dihedral group of order `8` to the permutations of `ℂ^×` in which the rotation acts by
+    `σ(q) = i q` and the reflection by `τ(q) = q⁻¹`. It is injective, so the action is faithful.
+    The orbit of `φ` is the golden octet, and the orbit of `x` is free exactly when `x⁸ ≠ 1`; this
+    holds for `φ`. -/
+theorem moduli_symmetry_d4_every_item :
+    (((∀ q : ℂ, sigma (sigma (sigma (sigma q))) = q) ∧
+      (∀ q : ℂ, q ≠ 0 → tau (tau q) = q) ∧
+      (∀ q : ℂ, q ≠ 0 → sigma (tau (sigma (tau q))) = q)) ∧
+    (∀ (k : Fin 4) (e : Bool) (q : ℂ),
+      d4Act k e q = sigma^[k] (if e then tau q else q)) ∧
+    Function.Injective
+      (fun p : Fin 4 × Bool => d4Act p.1 p.2 (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ∧
+    (∀ k : Fin 4,
+      (∀ e : Bool, sigma (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ))
+          = d4Act (k + 1) e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ∧
+      tau (d4Act k false (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ))
+          = d4Act (-k) true (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ∧
+    (∀ (k : Fin 4) (e : Bool),
+      ((d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)).im = 0 ↔ (k = 0 ∨ k = 2)) ∧
+      ((d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)).re = 0 ↔ (k = 1 ∨ k = 3))) ∧
+    (∀ z : ℂ, (z ^ 4 - 3 * z ^ 2 + 1) * (z ^ 4 + 3 * z ^ 2 + 1) = z ^ 8 - 7 * z ^ 4 + 1 ∧
+      (z * I⁻¹) ^ 4 - 3 * (z * I⁻¹) ^ 2 + 1 = z ^ 4 + 3 * z ^ 2 + 1) ∧
+    (∀ (k : Fin 4) (e : Bool),
+      (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ^ 8
+        - 7 * (d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ)) ^ 4 + 1 = 0) ∧
+    (∀ z : ℂ,
+      z ^ 8 - 7 * z ^ 4 + 1 = 0 ↔
+        ∃ (k : Fin 4) (e : Bool),
+          z = d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ))) ∧
+    ∃ ρ : DihedralGroup 4 →* Equiv.Perm ℂˣ,
+      (∀ u, ((ρ (.r 1) u : ℂˣ) : ℂ) = sigma u) ∧ (∀ u, ((ρ (.sr 0) u : ℂˣ) : ℂ) = tau u) ∧
+      Function.Injective ρ ∧
+      (∀ x : ℂˣ, (Function.Injective fun g => ρ g x) ↔ x ^ 8 ≠ 1) ∧
+      ∀ x : ℂˣ, (x : ℂ) = (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ) → x ^ 8 ≠ 1 ∧
+        ∀ z : ℂ, (∃ g, ((ρ g x : ℂˣ) : ℂ) = z) ↔
+          ∃ (k : Fin 4) (e : Bool), z = d4Act k e (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ) := by
+  refine ⟨moduli_symmetry_d4_statement, ?_⟩
+  obtain ⟨ρ, h1, h2, h3, h4, h5⟩ :=
+    MathlibExt.DihedralUnits.dihedral_translation_inversion iU_pow_four
+  refine ⟨ρ, fun u => ?_, fun u => ?_, h4.mpr ⟨orderOf_iU, iU, ?_⟩, fun x => ?_, fun x hx => ⟨?_, ?_⟩⟩
+  · rw [h1]; rfl
+  · rw [h2, Units.val_inv_eq_inv_val]; rfl
+  · rw [iU_sq]
+    intro h
+    have := congrArg (fun u : ℂˣ => (u : ℂ).re) h
+    norm_num at this
+  · rw [h5 orderOf_iU, sq_mem_zpowers_iU]
+  · intro h8
+    have h9 : (((1 + Real.sqrt 5) / 2 : ℝ) : ℂ) ^ 8 = 1 := by
+      rw [← hx, ← Units.val_pow_eq_pow_val, h8, Units.val_one]
+    have h10 : ((1 + Real.sqrt 5) / 2 : ℝ) ^ 8 = 1 := by exact_mod_cast h9
+    have h11 : (1 : ℝ) < (1 + Real.sqrt 5) / 2 := by
+      have : (1 : ℝ) < Real.sqrt 5 := by
+        rw [Real.lt_sqrt zero_le_one]; norm_num
+      linarith
+    exact absurd h10 (one_lt_pow₀ h11 (by norm_num)).ne'
+  · intro z
+    have hp : ∀ k : ℕ, ((iU ^ (k : ℤ) : ℂˣ) : ℂ) = I ^ k := fun k => by
+      rw [zpow_natCast, Units.val_pow_eq_pow_val]; rfl
+    constructor
+    · rintro ⟨g, rfl⟩
+      obtain ⟨k, hk⟩ := (h3 x (ρ g x)).mp ⟨g, rfl⟩
+      obtain ⟨m, hm, hm4⟩ : ∃ m : ℕ, iU ^ k = iU ^ (m : ℤ) ∧ m < 4 := by
+        refine ⟨(k % 4).toNat, ?_, by omega⟩
+        rw [Int.toNat_of_nonneg (by omega)]
+        have := zpow_mod_orderOf iU k
+        rw [orderOf_iU] at this
+        exact this.symm
+      rw [hm] at hk
+      rcases hk with hk | hk
+      · refine ⟨⟨m, hm4⟩, false, ?_⟩
+        rw [hk, Units.val_mul, hp, hx]; simp [d4Act]
+      · refine ⟨⟨m, hm4⟩, true, ?_⟩
+        rw [hk, Units.val_mul, hp, Units.val_inv_eq_inv_val, hx]; simp [d4Act]
+    · rintro ⟨k, e, rfl⟩
+      cases e
+      · obtain ⟨g, hg⟩ := (h3 x (iU ^ ((k : ℕ) : ℤ) * x)).mpr ⟨_, Or.inl rfl⟩
+        refine ⟨g, ?_⟩
+        rw [hg, Units.val_mul, hp, hx]; simp [d4Act]
+      · obtain ⟨g, hg⟩ := (h3 x (iU ^ ((k : ℕ) : ℤ) * x⁻¹)).mpr ⟨_, Or.inr rfl⟩
+        refine ⟨g, ?_⟩
+        rw [hg, Units.val_mul, hp, Units.val_inv_eq_inv_val, hx]; simp [d4Act]
 
 end QOU.Archimedean.ModuliSymmetryD4

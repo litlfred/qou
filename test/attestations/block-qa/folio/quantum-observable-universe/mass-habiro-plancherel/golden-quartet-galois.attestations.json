@@ -170,6 +170,22 @@
         "severity": "minor",
         "evidence": "golden_quartet_galois_statement (golden-quartet-galois.lean:174; lean-verify exit 0, sorry-free; axioms propext/Classical.choice/Quot.sound) states: {x:R | x^4-3x^2+1=0} = {phiInv,-phi,phi,-phiInv} (completeness both ways, via the linear factorisation quartic_eq_prod_golden), P=(x^2-x-1)(x^2+x-1) for all x, phi*phiInv=1, and the two sqrt5 -> -sqrt5 substitution identities. This is every claim of the md formal statement; the orbit/iota/transitive-action structure is explicitly outside the statement in the md and in the Lean docstring. 'Root set over Q' is captured as the real root set; since P splits into four linear factors over R, there are no further roots in any extension field, so this is faithful.",
         "notes": "Ring-first note (not an agreement fail): everything here holds in any commutative ring containing s with s^2=5 and 2 invertible (e.g. Q(sqrt5)); the Lean uses R and Real.sqrt. A generic-ring version would remove the transcendental-base dependency. The proof block's Galois-orbit, discriminant and irreducibility arguments remain informal by design."
+      },
+      {
+        "field_hash": {
+          "md": "28974228ee7a",
+          "ts": "4b2cdcb37ceb",
+          "lean": "9534881655a3",
+          "lean_statement": "aa39376ed53d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d88fd29b95634ca8d08dbeae101954537648a00b",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "milnor-amalgamated-flow": [
