@@ -12,8 +12,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # QOU.Archimedean.descartes
 
-Descartes theorem: Bring's surface Σ₄ is the terminal object in the
-category C_{-6} of Descartes universes (QOUs with χ(A) = -6).
+Elementary steps of the Descartes theorem: the genus and the other numbers of Bring's surface Σ₄, and facts
+about S₅. The theorem itself, with terminality up to gauge equivalence, is
+`QOU.BringsSurface.DescartesTheorem.descartes_universes`.
 
 LaTeX label: `thm:descartes`
 -/
@@ -46,7 +47,6 @@ theorem DescartesUniverse.genus_eq_four (D : DescartesUniverse) :
   linarith
 
 /-- **Bring's surface** as a Descartes universe: genus 4, |Aut| = 120 = |S₅|.
-    This is the terminal object in C_{-6}.
 
     Ref: [leitner2026] Chapter 6, §Descartes theorem -/
 def bringsSurface : DescartesUniverse where
@@ -69,15 +69,8 @@ theorem brings_aut_order : bringsSurface.autOrder = 120 := rfl
 -- Ref: [leitner2026] Chapter 6, §Descartes theorem
 theorem brings_hurwitz_bound : (120 : ℤ) ≤ 84 * (4 - 1) := by norm_num
 
-/-- **Terminality criterion**: Bring's surface is terminal in C_{-6} because
-    it is the unique genus-4 curve with automorphism group S₅.
-
-    For any Descartes universe D, the genus is forced to be 4
-    (by genus_eq_four), and the S₅ symmetry of Bring's curve
-    means there is a unique morphism D → Bring's QOU preserving χ.
-
-    We encode uniqueness as: any two Descartes universes with the same
-    Euler characteristic have the same genus. -/
+/-- Any two Descartes universes have the same genus. This is the numerical first step only; terminality is
+    `QOU.BringsSurface.DescartesTheorem.descartes_universes`. -/
 -- Ref: [leitner2026] Chapter 6, §Descartes theorem
 theorem descartes_terminal_genus (D₁ D₂ : DescartesUniverse) :
     D₁.genus = D₂.genus := by

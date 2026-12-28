@@ -29,6 +29,6 @@ So $Q(Z) = Q(\gamma) = 0$ forces $x = y = 0$, and $Q(Z)^2 + Q(\gamma)^2 = x^2 + 
 
 **The $\sigma_5^8$ bar-grading follows from the sector labels**
 
-The Weinberg-angle block reads the Hoefsmit slot $\sigma_5^8$ as the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$. The triplet block reads $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is the $A_+$ (bar-even, scalar) part; the hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
+The Weinberg-angle block reads the Hoefsmit slot $\sigma_5^8$ as the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$. The triplet block reads $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is matched with the $A_+$ (bar-even, scalar) part; the hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
 
 This bar-grading follows from the two carriers' sector labels. The map from sector to label is injective and inverts, so the label determines the sector. Reading the Higgs as scalar and $B$ as vector, as independent inputs, forces $H \in A_+$ and $B \in A_-$. The residual postulate is that both $H$ and $B$ inhabit the one $\sigma_5^8$ slot.

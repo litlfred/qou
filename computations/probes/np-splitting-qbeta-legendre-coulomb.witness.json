@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T23:46:13.115020+00:00",
-  "commitSha": "7c64a8f696cfe2d92b7b19c53b81fbda13ea7491",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T11:06:49.703170+00:00",
+  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
   "assertions": [
     {
       "name": "sympy_legendre_two_channel_and_all_pairs_identities_exact",
@@ -62,7 +62,7 @@
     },
     {
       "name": "proton_all_pairs_V3_alphaB_mp_cottingham_sign_and_window",
-      "computed": "-0.757125074322804016556378195443",
+      "computed": "-0.757125074064538327759100105472",
       "expected": "-0.757125074322804017",
       "passed": true,
       "tolerance": "0.05"
@@ -76,18 +76,18 @@
     },
     {
       "name": "cross_anchor_proton_vs_muon_stability_sub_ppm",
-      "computed": "3.3933391300510881218e-7",
+      "computed": "3.3933391295587099877e-7",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-6"
     }
   ],
   "allPassed": true,
-  "durationMs": 3857,
+  "durationMs": 3319,
   "computation": "np-splitting-qbeta-legendre-coulomb",
   "scriptFile": "np_splitting_qbeta_legendre_coulomb_probe.py",
-  "scriptHash": "921c09dafe72",
-  "scriptCommitSha": "7c64a8f696cfe2d92b7b19c53b81fbda13ea7491",
+  "scriptHash": "4e8cb90d85a4",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -95,8 +95,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -170,7 +170,7 @@
           "dm_np_scored_MeV": "0.836432879424691707290965643899700432308723968",
           "F_req_on_V3_base": "2.40397048442909376221430533652881414982089201"
         },
-        "legendre_recoil_constituent_MeV": "0.000308421355798773866360751278457",
+        "legendre_recoil_constituent_MeV": "0.000308421355588360404746577047754",
         "strong_catalog_MeV": {
           "S01_V3_qtrace_twr_plus_me": {
             "value_MeV": "0.83643287942469170729096564389970043",
@@ -237,39 +237,39 @@
             "formula": "E_0^twr * Delta t_raw(Q_12+Q_23+Q_13, V^3)"
           },
           "E04_alphaB_mp_Qpair_unweighted_div3": {
-            "value_MeV": "-2.2823007467745847831393919727754065",
+            "value_MeV": "-2.2823007459960608715710245323104257",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/3)  [whole-baryon Compton]"
           },
           "E05_alphaB_mp_constituent_div9": {
-            "value_MeV": "-0.76076691559152826104646399092513550",
+            "value_MeV": "-0.76076691533202029052367484410347524",
             "formula": "-alpha_EM^FormB(q_0) * (m_p(q_0)/3) * (1/3)  [constituent Compton 1/9]"
           },
           "E06_alphaB_mp_coherent_div6": {
-            "value_MeV": "-1.1411503733872923915696959863877033",
+            "value_MeV": "-1.1411503729980304357855122661552129",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/6)  [coherent self+pair 1/6]"
           },
           "E07_alphaB_mp_qtrace_Qpair_raw": {
-            "value_MeV": "-0.75712507432280401655637819544323745",
+            "value_MeV": "-0.75712507406453832775910010547178308",
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_12+Q_23+Q_13, V^3)"
           },
           "E08_alphaB_mp_qtrace_Qself_raw": {
-            "value_MeV": "-1.2842032691462046587363119335778038",
+            "value_MeV": "-1.2842032687081454092015995709836091",
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_1^2+Q_2^2+Q_3^2, V^3)"
           },
           "E09_alphaB_mp_Jackson_qinv2_div9": {
-            "value_MeV": "-0.61747932323712167341344642710894314",
+            "value_MeV": "-0.61747932302649105485078614217243802",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * q_0^{-2} / 9  [Jackson bwd step]"
           },
           "E10_alphaB_mmu_Qpair_div3": {
-            "value_MeV": "-0.25700886016444794683070820416261270",
+            "value_MeV": "-0.25700886007677871944876774482605248",
             "formula": "-alpha_EM^FormB(q_0) * m_mu(q_0) * (1/3)"
           },
           "E11_hadron_line_2lnt_E0twr": {
-            "value_MeV": "-0.030849436517134935009081674589215823",
+            "value_MeV": "-0.030849436506611771477307216216045706",
             "formula": "(2 ln t) * E_0^twr * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * E_0^twr"
           },
           "E12_hadron_line_2lnt_me": {
-            "value_MeV": "-0.0037289395045502439657313681284087082",
+            "value_MeV": "-0.0037289395032782518441028015274106151",
             "formula": "(2 ln t) * m_e * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * m_e"
           }
         },
@@ -315,13 +315,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29941282476142031291085655821",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.29568388525687006894512519008",
-            "qbeta_pred_MeV": "0.784684934566870068945125190079",
-            "residual_MeV": "0.00235137525687006894512519007940",
-            "residual_ppm": "1818.07480960180066",
-            "sigma_exp": "4192.87214021222338",
-            "net_digits_after_entropy": "0.360177008815",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.29568388525814206106675375668",
+            "qbeta_pred_MeV": "0.784684934568142061066753756680",
+            "residual_MeV": "0.00235137525814206106675375668040",
+            "residual_ppm": "1818.07481058530035",
+            "sigma_exp": "4192.87214248038551",
+            "net_digits_after_entropy": "0.360177008580",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -329,13 +329,13 @@
             "strong_status": "retired_z_eq_1_counit_excluded_by_two_row_ruling",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29464477806462121307493975134",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.29091583856007096910920838321",
-            "qbeta_pred_MeV": "0.779916887870070969109208383213",
-            "residual_MeV": "-0.00241667143992903089079161678701",
-            "residual_ppm": "-1868.56158122015420",
-            "sigma_exp": "-4309.30551085785453",
-            "net_digits_after_entropy": "0.348281343048",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.29091583856134296123083694981",
+            "qbeta_pred_MeV": "0.779916887871342961230836949814",
+            "residual_MeV": "-0.00241667143865703876916305018601",
+            "residual_ppm": "-1868.56158023665451",
+            "sigma_exp": "-4309.30550858969239",
+            "net_digits_after_entropy": "0.348281343276",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -357,13 +357,13 @@
             "strong_status": "conditional_conjecture_ansatz",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29167954210971190755550295746",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.28795060260516166358977158933",
-            "qbeta_pred_MeV": "0.776951651915161663589771589333",
-            "residual_MeV": "-0.00538190739483833641022841066670",
-            "residual_ppm": "-4161.27125331314560",
-            "sigma_exp": "-9596.78788448981620",
-            "net_digits_after_entropy": "0.000562731998576",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.28795060260643365571140015593",
+            "qbeta_pred_MeV": "0.776951651916433655711400155934",
+            "residual_MeV": "-0.00538190739356634428859984406571",
+            "residual_ppm": "-4161.27125232964591",
+            "sigma_exp": "-9596.78788222165406",
+            "net_digits_after_entropy": "0.000562732101219",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -385,13 +385,13 @@
             "strong_status": "conditional_conjecture_ansatz",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29079105335706383675010346344",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.28706211385251359278437209532",
-            "qbeta_pred_MeV": "0.776063163162513592784372095315",
-            "residual_MeV": "-0.00627039614748640721562790468493",
-            "residual_ppm": "-4848.24753031717050",
-            "sigma_exp": "-11181.1031599804680",
-            "net_digits_after_entropy": "-0.0657960266129",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.28706211385378558490600066192",
+            "qbeta_pred_MeV": "0.776063163163785584906000661916",
+            "residual_MeV": "-0.00627039614621441509399933808393",
+            "residual_ppm": "-4848.24752933367081",
+            "sigma_exp": "-11181.1031577123058",
+            "net_digits_after_entropy": "-0.0657960265248",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -399,13 +399,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.30722956920397476982116910386",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.30350062969942452585543773574",
-            "qbeta_pred_MeV": "0.792501679009424525855437735737",
-            "residual_MeV": "0.0101681196994245258554377357365",
-            "residual_ppm": "7861.95322610774383",
-            "sigma_exp": "18131.3576731304388",
-            "net_digits_after_entropy": "-0.275741697412",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.30350062970069651797706630234",
+            "qbeta_pred_MeV": "0.792501679010696517977066302338",
+            "residual_MeV": "0.0101681197006965179770663023375",
+            "residual_ppm": "7861.95322709124352",
+            "sigma_exp": "18131.3576753986010",
+            "net_digits_after_entropy": "-0.275741697467",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -429,13 +429,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29941282476142031291085655821",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.29568388525687006894512519008",
-            "qbeta_pred_MeV": "0.784684934566870068945125190079",
-            "residual_MeV": "0.00235137525687006894512519007940",
-            "residual_ppm": "1818.07480960180066",
-            "sigma_exp": "4192.87214021222338",
-            "net_digits_after_entropy": "0.360177008815",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.29568388525814206106675375668",
+            "qbeta_pred_MeV": "0.784684934568142061066753756680",
+            "residual_MeV": "0.00235137525814206106675375668040",
+            "residual_ppm": "1818.07481058530035",
+            "sigma_exp": "4192.87214248038551",
+            "net_digits_after_entropy": "0.360177008580",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -457,13 +457,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.30722956920397476982116910386",
-            "dm_em_MeV": "-0.00372893950455024396573136812841",
-            "dm_pred_MeV": "1.30350062969942452585543773574",
-            "qbeta_pred_MeV": "0.792501679009424525855437735737",
-            "residual_MeV": "0.0101681196994245258554377357365",
-            "residual_ppm": "7861.95322610774383",
-            "sigma_exp": "18131.3576731304388",
-            "net_digits_after_entropy": "-0.275741697412",
+            "dm_em_MeV": "-0.00372893950327825184410280152741",
+            "dm_pred_MeV": "1.30350062970069651797706630234",
+            "qbeta_pred_MeV": "0.792501679010696517977066302338",
+            "residual_MeV": "0.0101681197006965179770663023375",
+            "residual_ppm": "7861.95322709124352",
+            "sigma_exp": "18131.3576753986010",
+            "net_digits_after_entropy": "-0.275741697467",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -485,13 +485,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E11_hadron_line_2lnt_E0twr",
             "dm_strong_MeV": "1.30722956920397476982116910386",
-            "dm_em_MeV": "-0.0308494365171349350090816745892",
-            "dm_pred_MeV": "1.27638013268683983481208742928",
-            "qbeta_pred_MeV": "0.765381181996839834812087429276",
-            "residual_MeV": "-0.0169523773131601651879125707243",
-            "residual_ppm": "-13107.5165760428965",
-            "sigma_exp": "-30228.7566984645943",
-            "net_digits_after_entropy": "-0.497731657316",
+            "dm_em_MeV": "-0.0308494365066117714773072162160",
+            "dm_pred_MeV": "1.27638013269736299834386188765",
+            "qbeta_pred_MeV": "0.765381182007362998343861887649",
+            "residual_MeV": "-0.0169523773026370016561381123511",
+            "residual_ppm": "-13107.5165679064247",
+            "sigma_exp": "-30228.7566797001376",
+            "net_digits_after_entropy": "-0.497731657046",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -499,13 +499,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E11_hadron_line_2lnt_E0twr",
             "dm_strong_MeV": "1.29941282476142031291085655821",
-            "dm_em_MeV": "-0.0308494365171349350090816745892",
-            "dm_pred_MeV": "1.26856338824428537790177488362",
-            "qbeta_pred_MeV": "0.757564437554285377901774883619",
-            "residual_MeV": "-0.0247691217557146220982251163814",
-            "residual_ppm": "-19151.3949925488397",
-            "sigma_exp": "-44167.2422313828098",
-            "net_digits_after_entropy": "-0.662411655290",
+            "dm_em_MeV": "-0.0308494365066117714773072162160",
+            "dm_pred_MeV": "1.26856338825480854143354934199",
+            "qbeta_pred_MeV": "0.757564437564808541433549341992",
+            "residual_MeV": "-0.0247691217451914585664506580082",
+            "residual_ppm": "-19151.3949844123678",
+            "sigma_exp": "-44167.2422126183531",
+            "net_digits_after_entropy": "-0.662411655106",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -541,13 +541,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E07_alphaB_mp_qtrace_Qpair_raw",
             "dm_strong_MeV": "1.99136968605067521722728009910",
-            "dm_em_MeV": "-0.757125074322804016556378195443",
-            "dm_pred_MeV": "1.23424461172787120067090190366",
-            "qbeta_pred_MeV": "0.723245661037871200670901903655",
-            "residual_MeV": "-0.0590878982721287993290980963447",
-            "residual_ppm": "-45686.5483665363050",
-            "sigma_exp": "-105363.021816722614",
-            "net_digits_after_entropy": "-1.03999958992",
+            "dm_em_MeV": "-0.757125074064538327759100105472",
+            "dm_pred_MeV": "1.23424461198613688946817999363",
+            "qbeta_pred_MeV": "0.723245661296136889468179993627",
+            "residual_MeV": "-0.0590878980138631105318200063733",
+            "residual_ppm": "-45686.5481668462123",
+            "sigma_exp": "-105363.021356194245",
+            "net_digits_after_entropy": "-1.03999958802",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -555,13 +555,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E05_alphaB_mp_constituent_div9",
             "dm_strong_MeV": "1.99136968605067521722728009910",
-            "dm_em_MeV": "-0.760766915591528261046463990925",
-            "dm_pred_MeV": "1.23060277045914695618081610817",
-            "qbeta_pred_MeV": "0.719603819769146956180816108173",
-            "residual_MeV": "-0.0627297395408530438191838918266",
-            "residual_ppm": "-48502.4068101814311",
-            "sigma_exp": "-111856.997948390649",
-            "net_digits_after_entropy": "-1.06597453162",
+            "dm_em_MeV": "-0.760766915332020290523674844103",
+            "dm_pred_MeV": "1.23060277071865492670360525500",
+            "qbeta_pred_MeV": "0.719603820028654926703605254995",
+            "residual_MeV": "-0.0627297392813450732963947450050",
+            "residual_ppm": "-48502.4066095308107",
+            "sigma_exp": "-111856.997485647096",
+            "net_digits_after_entropy": "-1.06597452983",
             "passes_1digit_entropy_bar": false
           }
         ],
@@ -570,13 +570,13 @@
           "strong_status": "derived_operator_candidate",
           "em_id": "E07_alphaB_mp_qtrace_Qpair_raw",
           "dm_strong_MeV": "1.99136968605067521722728009910",
-          "dm_em_MeV": "-0.757125074322804016556378195443",
-          "dm_pred_MeV": "1.23424461172787120067090190366",
-          "qbeta_pred_MeV": "0.723245661037871200670901903655",
-          "residual_MeV": "-0.0590878982721287993290980963447",
-          "residual_ppm": "-45686.5483665363050",
-          "sigma_exp": "-105363.021816722614",
-          "net_digits_after_entropy": "-1.03999958992",
+          "dm_em_MeV": "-0.757125074064538327759100105472",
+          "dm_pred_MeV": "1.23424461198613688946817999363",
+          "qbeta_pred_MeV": "0.723245661296136889468179993627",
+          "residual_MeV": "-0.0590878980138631105318200063733",
+          "residual_ppm": "-45686.5481668462123",
+          "sigma_exp": "-105363.021356194245",
+          "net_digits_after_entropy": "-1.03999958802",
           "passes_1digit_entropy_bar": false
         },
         "cottingham_scale_pair_S04_E05": {
@@ -584,13 +584,13 @@
           "strong_status": "derived_operator_candidate",
           "em_id": "E05_alphaB_mp_constituent_div9",
           "dm_strong_MeV": "1.99136968605067521722728009910",
-          "dm_em_MeV": "-0.760766915591528261046463990925",
-          "dm_pred_MeV": "1.23060277045914695618081610817",
-          "qbeta_pred_MeV": "0.719603819769146956180816108173",
-          "residual_MeV": "-0.0627297395408530438191838918266",
-          "residual_ppm": "-48502.4068101814311",
-          "sigma_exp": "-111856.997948390649",
-          "net_digits_after_entropy": "-1.06597453162",
+          "dm_em_MeV": "-0.760766915332020290523674844103",
+          "dm_pred_MeV": "1.23060277071865492670360525500",
+          "qbeta_pred_MeV": "0.719603820028654926703605254995",
+          "residual_MeV": "-0.0627297392813450732963947450050",
+          "residual_ppm": "-48502.4066095308107",
+          "sigma_exp": "-111856.997485647096",
+          "net_digits_after_entropy": "-1.06597452983",
           "passes_1digit_entropy_bar": false
         }
       },
@@ -627,7 +627,7 @@
           "dm_np_scored_MeV": "0.836432873072005371050017089520127856436081546",
           "F_req_on_V3_base": "2.40397053135619446941357941564839492669574724"
         },
-        "legendre_recoil_constituent_MeV": "0.000308421231632351425775460196745",
+        "legendre_recoil_constituent_MeV": "0.000308421231421938079242990588337",
         "strong_catalog_MeV": {
           "S01_V3_qtrace_twr_plus_me": {
             "value_MeV": "0.83643287307200537105001708952012786",
@@ -694,39 +694,39 @@
             "formula": "E_0^twr * Delta t_raw(Q_12+Q_23+Q_13, V^3)"
           },
           "E04_alphaB_mp_Qpair_unweighted_div3": {
-            "value_MeV": "-2.2823000090811222389401838279218446",
+            "value_MeV": "-2.2823000083025986913846174769237003",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/3)  [whole-baryon Compton]"
           },
           "E05_alphaB_mp_constituent_div9": {
-            "value_MeV": "-0.76076666969370741298006127597394820",
+            "value_MeV": "-0.76076666943419956379487249230790011",
             "formula": "-alpha_EM^FormB(q_0) * (m_p(q_0)/3) * (1/3)  [constituent Compton 1/9]"
           },
           "E06_alphaB_mp_coherent_div6": {
-            "value_MeV": "-1.1411500045405611194700919139609223",
+            "value_MeV": "-1.1411500041512993456923087384618502",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/6)  [coherent self+pair 1/6]"
           },
           "E07_alphaB_mp_qtrace_Qpair_raw": {
-            "value_MeV": "-0.75712481740458991231545632082717608",
+            "value_MeV": "-0.75712481714632434843566812954177052",
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_12+Q_23+Q_13, V^3)"
           },
           "E08_alphaB_mp_qtrace_Qself_raw": {
-            "value_MeV": "-1.2842028983752762857051802742225742",
+            "value_MeV": "-1.2842028979372172258768524123869178",
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_1^2+Q_2^2+Q_3^2, V^3)"
           },
           "E09_alphaB_mp_Jackson_qinv2_div9": {
-            "value_MeV": "-0.61747910931035283675713164034124785",
+            "value_MeV": "-0.61747910909972232157114129103752529",
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * q_0^{-2} / 9  [Jackson bwd step]"
           },
           "E10_alphaB_mmu_Qpair_div3": {
-            "value_MeV": "-0.25700878548558648264271321893819750",
+            "value_MeV": "-0.25700878539791729338930581641881907",
             "formula": "-alpha_EM^FormB(q_0) * m_mu(q_0) * (1/3)"
           },
           "E11_hadron_line_2lnt_E0twr": {
-            "value_MeV": "-0.030849430159052930831925522563244036",
+            "value_MeV": "-0.030849430148529770987938550503172595",
             "formula": "(2 ln t) * E_0^twr * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * E_0^twr"
           },
           "E12_hadron_line_2lnt_me": {
-            "value_MeV": "-0.0037289392086089006722119458644350026",
+            "value_MeV": "-0.0037289392073369088351378828241168016",
             "formula": "(2 ln t) * m_e * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * m_e"
           }
         },
@@ -772,13 +772,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29941280210834235920573622557",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.29568386289973345853352427970",
-            "qbeta_pred_MeV": "0.784684912209733458533524279703",
-            "residual_MeV": "0.00235135289973345853352427970317",
-            "residual_ppm": "1818.05752314496334",
-            "sigma_exp": "4192.83227391910201",
-            "net_digits_after_entropy": "0.360181138154",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.29568386290100545037059834274",
+            "qbeta_pred_MeV": "0.784684912211005450370598342743",
+            "residual_MeV": "0.00235135290100545037059834274349",
+            "residual_ppm": "1818.05752412846281",
+            "sigma_exp": "4192.83227618726364",
+            "net_digits_after_entropy": "0.360181137919",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -786,13 +786,13 @@
             "strong_status": "retired_z_eq_1_counit_excluded_by_two_row_ruling",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29464475443074883745817700758",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.29091581522213993678596506172",
-            "qbeta_pred_MeV": "0.779916864532139936785965061717",
-            "residual_MeV": "-0.00241669477786006321403493828259",
-            "residual_ppm": "-1868.57962602367678",
-            "sigma_exp": "-4309.34712606178666",
-            "net_digits_after_entropy": "0.348277149062",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.29091581522341192862303912476",
+            "qbeta_pred_MeV": "0.779916864533411928623039124758",
+            "residual_MeV": "-0.00241669477658807137696087524227",
+            "residual_ppm": "-1868.57962504017731",
+            "sigma_exp": "-4309.34712379362503",
+            "net_digits_after_entropy": "0.348277149290",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -814,13 +814,13 @@
             "strong_status": "conditional_conjecture_ansatz",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29167964607542417209568968768",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.28795070686681527142347774182",
-            "qbeta_pred_MeV": "0.776951756176815271423477741819",
-            "residual_MeV": "-0.00538180313318472857652225818116",
-            "residual_ppm": "-4161.19063858120181",
-            "sigma_exp": "-9596.60196955283304",
-            "net_digits_after_entropy": "0.000571145502584",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.28795070686808726326055180486",
+            "qbeta_pred_MeV": "0.776951756178087263260551804859",
+            "residual_MeV": "-0.00538180313191273673944819514084",
+            "residual_ppm": "-4161.19063759770234",
+            "sigma_exp": "-9596.60196728467141",
+            "net_digits_after_entropy": "0.000571145605230",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -842,13 +842,13 @@
             "strong_status": "conditional_conjecture_ansatz",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29079115696328042496304699305",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.28706221775467152429083504718",
-            "qbeta_pred_MeV": "0.776063267064671524290835047185",
-            "residual_MeV": "-0.00627029224532847570916495281515",
-            "residual_ppm": "-4848.16719354597814",
-            "sigma_exp": "-11180.9178860808528",
-            "net_digits_after_entropy": "-0.0657888301764",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.28706221775594351612790911023",
+            "qbeta_pred_MeV": "0.776063267065943516127909110225",
+            "residual_MeV": "-0.00627029224405648387209088977483",
+            "residual_ppm": "-4848.16719256247867",
+            "sigma_exp": "-11180.9178838126912",
+            "net_digits_after_entropy": "-0.0657888300883",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -856,13 +856,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.30722954799361296275717157640",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.30350060878500406208495963054",
-            "qbeta_pred_MeV": "0.792501658095004062084959630537",
-            "residual_MeV": "0.0101680987850040620849596305372",
-            "residual_ppm": "7861.93705515379188",
-            "sigma_exp": "18131.3203794272602",
-            "net_digits_after_entropy": "-0.275740804128",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.30350060878627605392203369358",
+            "qbeta_pred_MeV": "0.792501658096276053922033693578",
+            "residual_MeV": "0.0101680987862760539220336935776",
+            "residual_ppm": "7861.93705613729135",
+            "sigma_exp": "18131.3203816954219",
+            "net_digits_after_entropy": "-0.275740804182",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -886,13 +886,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.29941280210834235920573622557",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.29568386289973345853352427970",
-            "qbeta_pred_MeV": "0.784684912209733458533524279703",
-            "residual_MeV": "0.00235135289973345853352427970317",
-            "residual_ppm": "1818.05752314496334",
-            "sigma_exp": "4192.83227391910201",
-            "net_digits_after_entropy": "0.360181138154",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.29568386290100545037059834274",
+            "qbeta_pred_MeV": "0.784684912211005450370598342743",
+            "residual_MeV": "0.00235135290100545037059834274349",
+            "residual_ppm": "1818.05752412846281",
+            "sigma_exp": "4192.83227618726364",
+            "net_digits_after_entropy": "0.360181137919",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -914,13 +914,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E12_hadron_line_2lnt_me",
             "dm_strong_MeV": "1.30722954799361296275717157640",
-            "dm_em_MeV": "-0.00372893920860890067221194586444",
-            "dm_pred_MeV": "1.30350060878500406208495963054",
-            "qbeta_pred_MeV": "0.792501658095004062084959630537",
-            "residual_MeV": "0.0101680987850040620849596305372",
-            "residual_ppm": "7861.93705515379188",
-            "sigma_exp": "18131.3203794272602",
-            "net_digits_after_entropy": "-0.275740804128",
+            "dm_em_MeV": "-0.00372893920733690883513788282412",
+            "dm_pred_MeV": "1.30350060878627605392203369358",
+            "qbeta_pred_MeV": "0.792501658096276053922033693578",
+            "residual_MeV": "0.0101680987862760539220336935776",
+            "residual_ppm": "7861.93705613729135",
+            "sigma_exp": "18131.3203816954219",
+            "net_digits_after_entropy": "-0.275740804182",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -942,13 +942,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E11_hadron_line_2lnt_E0twr",
             "dm_strong_MeV": "1.30722954799361296275717157640",
-            "dm_em_MeV": "-0.0308494301590529308319255225632",
-            "dm_pred_MeV": "1.27638011783456003192524605384",
-            "qbeta_pred_MeV": "0.765381167144560031925246053838",
-            "residual_MeV": "-0.0169523921654399680747539461616",
-            "residual_ppm": "-13107.5280597717041",
-            "sigma_exp": "-30228.7831824169206",
-            "net_digits_after_entropy": "-0.497732037809",
+            "dm_em_MeV": "-0.0308494301485297709879385505032",
+            "dm_pred_MeV": "1.27638011784508319176923302590",
+            "qbeta_pred_MeV": "0.765381167155083191769233025898",
+            "residual_MeV": "-0.0169523921549168082307669741015",
+            "residual_ppm": "-13107.5280516352351",
+            "sigma_exp": "-30228.7831636524705",
+            "net_digits_after_entropy": "-0.497732037539",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -956,13 +956,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E11_hadron_line_2lnt_E0twr",
             "dm_strong_MeV": "1.29941280210834235920573622557",
-            "dm_em_MeV": "-0.0308494301590529308319255225632",
-            "dm_pred_MeV": "1.26856337194928942837381070300",
-            "qbeta_pred_MeV": "0.757564421259289428373810703004",
-            "residual_MeV": "-0.0247691380507105716261892969956",
-            "residual_ppm": "-19151.4075917805326",
-            "sigma_exp": "-44167.2712879250788",
-            "net_digits_after_entropy": "-0.662411941002",
+            "dm_em_MeV": "-0.0308494301485297709879385505032",
+            "dm_pred_MeV": "1.26856337195981258821779767506",
+            "qbeta_pred_MeV": "0.757564421269812588217797675064",
+            "residual_MeV": "-0.0247691380401874117822023249356",
+            "residual_ppm": "-19151.4075836440636",
+            "sigma_exp": "-44167.2712691606287",
+            "net_digits_after_entropy": "-0.662411940818",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -998,13 +998,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E07_alphaB_mp_qtrace_Qpair_raw",
             "dm_strong_MeV": "1.99136979530551889874079861780",
-            "dm_em_MeV": "-0.757124817404589912315456320827",
-            "dm_pred_MeV": "1.23424497790092898642534229697",
-            "qbeta_pred_MeV": "0.723246027210928986425342296974",
-            "residual_MeV": "-0.0590875320990710135746577030259",
-            "residual_ppm": "-45686.2652428577811",
-            "sigma_exp": "-105362.368872532613",
-            "net_digits_after_entropy": "-1.03999689855",
+            "dm_em_MeV": "-0.757124817146324348435668129542",
+            "dm_pred_MeV": "1.23424497815919455030513048826",
+            "qbeta_pred_MeV": "0.723246027469194550305130488260",
+            "residual_MeV": "-0.0590875318408054496948695117405",
+            "residual_ppm": "-45686.2650431677850",
+            "sigma_exp": "-105362.368412004467",
+            "net_digits_after_entropy": "-1.03999689665",
             "passes_1digit_entropy_bar": false
           },
           {
@@ -1012,13 +1012,13 @@
             "strong_status": "derived_operator_candidate",
             "em_id": "E05_alphaB_mp_constituent_div9",
             "dm_strong_MeV": "1.99136979530551889874079861780",
-            "dm_em_MeV": "-0.760766669693707412980061275974",
-            "dm_pred_MeV": "1.23060312561181148576073734183",
-            "qbeta_pred_MeV": "0.719604174921811485760737341827",
-            "residual_MeV": "-0.0627293843881885142392626581726",
-            "residual_ppm": "-48502.1322074309523",
-            "sigma_exp": "-111856.364655296202",
-            "net_digits_after_entropy": "-1.06597207280",
+            "dm_em_MeV": "-0.760766669434199563794872492308",
+            "dm_pred_MeV": "1.23060312587131933494592612549",
+            "qbeta_pred_MeV": "0.719604175181319334945926125493",
+            "residual_MeV": "-0.0627293841286806650540738745066",
+            "residual_ppm": "-48502.1320067804257",
+            "sigma_exp": "-111856.364192552866",
+            "net_digits_after_entropy": "-1.06597207100",
             "passes_1digit_entropy_bar": false
           }
         ],
@@ -1027,13 +1027,13 @@
           "strong_status": "derived_operator_candidate",
           "em_id": "E07_alphaB_mp_qtrace_Qpair_raw",
           "dm_strong_MeV": "1.99136979530551889874079861780",
-          "dm_em_MeV": "-0.757124817404589912315456320827",
-          "dm_pred_MeV": "1.23424497790092898642534229697",
-          "qbeta_pred_MeV": "0.723246027210928986425342296974",
-          "residual_MeV": "-0.0590875320990710135746577030259",
-          "residual_ppm": "-45686.2652428577811",
-          "sigma_exp": "-105362.368872532613",
-          "net_digits_after_entropy": "-1.03999689855",
+          "dm_em_MeV": "-0.757124817146324348435668129542",
+          "dm_pred_MeV": "1.23424497815919455030513048826",
+          "qbeta_pred_MeV": "0.723246027469194550305130488260",
+          "residual_MeV": "-0.0590875318408054496948695117405",
+          "residual_ppm": "-45686.2650431677850",
+          "sigma_exp": "-105362.368412004467",
+          "net_digits_after_entropy": "-1.03999689665",
           "passes_1digit_entropy_bar": false
         },
         "cottingham_scale_pair_S04_E05": {
@@ -1041,18 +1041,18 @@
           "strong_status": "derived_operator_candidate",
           "em_id": "E05_alphaB_mp_constituent_div9",
           "dm_strong_MeV": "1.99136979530551889874079861780",
-          "dm_em_MeV": "-0.760766669693707412980061275974",
-          "dm_pred_MeV": "1.23060312561181148576073734183",
-          "qbeta_pred_MeV": "0.719604174921811485760737341827",
-          "residual_MeV": "-0.0627293843881885142392626581726",
-          "residual_ppm": "-48502.1322074309523",
-          "sigma_exp": "-111856.364655296202",
-          "net_digits_after_entropy": "-1.06597207280",
+          "dm_em_MeV": "-0.760766669434199563794872492308",
+          "dm_pred_MeV": "1.23060312587131933494592612549",
+          "qbeta_pred_MeV": "0.719604175181319334945926125493",
+          "residual_MeV": "-0.0627293841286806650540738745066",
+          "residual_ppm": "-48502.1320067804257",
+          "sigma_exp": "-111856.364192552866",
+          "net_digits_after_entropy": "-1.06597207100",
           "passes_1digit_entropy_bar": false
         }
       },
       "cross_anchor_rel_shift_scored_dm_np": "7.5949744354985188172e-9",
-      "cross_anchor_rel_shift_all_pairs_em": "3.3933391300510881218e-7"
+      "cross_anchor_rel_shift_all_pairs_em": "3.3933391295587099877e-7"
     }
   },
   "q0Anchor": "comparison"

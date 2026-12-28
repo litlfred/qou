@@ -3,7 +3,9 @@
 
 Each entry follows the layout of the existing ``codata-2022`` entry (skill
 ``reference-dataset-ingestion``): ``values.json`` keyed by slug, ``tabular.jsonld``,
-``manifest.jsonld``, ``licence.json`` and ``blocks/table-001.jsonld``. Prose addresses a
+``manifest.jsonld``, ``licence.json`` and ``blocks/table-001.jsonld``. The structure of
+each ``values.json`` (JSON Schema, class diagram, readers, consumers) is generated from it by
+``scripts/gen-dataset-schemas.py``; re-run that script with ``--check`` after re-ingesting. Prose addresses a
 value as ``{{ qou.library.<entry>.<slug>.value }}``; ``scripts/gen-qou-constants.py`` turns
 the same files into the Rust ``qou-constants`` crate.
 
