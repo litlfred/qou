@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T04:01:44Z
-updated_at: 2026-12-28T19:16:48Z
+updated_at: 2026-12-28T19:22:40Z
 parent: qou-r9ih
 ---
 
@@ -146,3 +146,11 @@ On main through PR #17790 (merged 2026-12-23 00:20 UTC, merge commit c57bf30b20,
 3. sum_{s<=l} 1/(qbar)_s = D - (1/N) sum_{j<N-1-l} (q)_j with D = (1/N) sum_{j<N} (q)_j, the trefoil sum, |D| ~ sqrt N; the partial sum may be cut at j < J0 N up to terms with exponent <= 2.66/2pi.
 4. So <5_2>_N = S_N (D/N - phi/N^2) + O(exp(N*2.67/2pi)), phi bounded, S_N = sum_l |(q)_l|^2 (q)_l, with exact phase: arg (q)_l = pi l(l+1)/(2N) - pi l/2.
 What is left is ONE one-variable saddle point for S_N (critical point (1-X)^2(1-1/X) = 1, the 5_2 cubic) and the lower bound for the trefoil sum. Throwaway numerical check at N = 25..200, 80 digits: |<5_2>_N|/|D S_N/N| = 0.994, 0.997, 0.999, 0.9996, 0.9999. Steps 1 to 4 are derived on paper, not yet in Lean.
+
+2026-12-28, second note, same claim: complete paper proof plan for the volume conjecture of 5_2 with ONE one-variable saddle point. x = q = e^{2 pi i/N}, n = N-1, (a)_r = prod_{t<r}(1 - a q^t), (q)_l = prod_{j<=l}(1-q^j).
+A. Masbaum's sum equals Kashaev's sum up to a unit: M = sum_i (q)_i^2 q^i sum_j q^{j^2+j}[i,j] = q^{-1} sum_l (q)_l^2 sum_{k<=l} q^{-k(l+1)}/(qbar)_k. Proof: swap the sums, put a = q^{j+1} (so a terminates the sum, a q^{N-1-j} = 1), expand one factor (a)_r = sum_k [r,k](-1)^k q^{k(k-1)/2} a^k, and use the terminating q-Chu-Vandermonde sum_r (q^{-m})_r (b)_r q^r/(q)_r = b^m. The same argument gives the trefoil: sum_i (q)_i^2 q^i = q^{-1} sum_k (qbar)_k.
+B. The exact reduction of the previous note: M = unit*S_N*(D/N - phi/N^2) + exponentially smaller terms, S_N = sum_l |(q)_l|^2 (q)_l = sum_l (-1)^l q^{-l(l+1)/2} (q)_l^3.
+C. Holomorphic interpolation, elementary: Lam(z) = int_{Re w = c} log(1-q^w)/(e^{2 pi i (w-z)}-1) dw, Re z < c < Re z + 1, has Lam(z+1) - Lam(z) = +-log(1-q^{z+1}), and Lam(z) = (iN/2pi) Li2(q^{z+1/2}) + O(1/N) for z/N in a compact part of 0 < Re < 1, because the rest is -i int_0^oo [phi(s-iy) - phi(s+iy)]/(1+e^{2 pi y}) dy.
+D. S_N = contour integral with kernel 1/(e^{2 pi i z}-1). Upper line Im z/N = height of the critical point X = 0.3376-0.5623i, (1-X)^3 = -X: on a horizontal line d Re f/du = 3 log|1-X| - log|X| changes sign only where |1-X|^3 = |X|, so the critical point is the only maximum for Re z/N in (1/2,1). Lower line: exponent drops at rate 5pi/3 from the real maximum 3Cl2(pi/3)/2pi, so it is below the volume.
+E. Lower bound for D: D = trefoil sum / N, and QOU.BraidsAndKnots.torus_knot_kashaev gives |K_N(T(2,3))| >= 1/2.
+The identities in A were checked numerically for N = 5, 8, 11 (40 digits).
