@@ -1,0 +1,30 @@
+---
+# qou-st7m
+$schema: bean/1.0.0
+title: 'Super time: the q-deformed operator, the price of a crossing, more strands (rem:super-time-open)'
+status: todo
+type: task
+priority: normal
+tags:
+    - least-action
+    - dirac
+    - time
+created_at: 2026-12-28T17:35:00Z
+updated_at: 2026-12-28T17:35:00Z
+parent: b9cj
+targets:
+    - 'def:super-time'
+    - 'rem:super-time-open'
+---
+
+Issue #21355. Owner card 2026-12-28 17:13Z, "Definition, results and Lean".
+
+Proved (branch claude/project-thread-xf5u5g): D² = Casimir + 1 for sl2 with the constant forced; the generator of a meeting is the anticommutator of two Dirac symbols; action = crossings − 2 for three-strand words in σ0, σ1⁻¹ with at least two inverse letters; a price per crossing gives the order "crossings, then action"; a stationary Dirac operator has least action iff the trace of a² is not negative on the variations.
+
+Open:
+1. Whether the square of the q-Kostant operator of thm:woronowicz-3d-kostant-quillen-bismut-spinor acts on the particle alone and depends only on the twist.
+2. Where the price of a crossing comes from; the number of active pairs in def:fixed-strand-q-ilp.
+3. The crossing count for inverse letters on more than three strands.
+4. Higher rank for the meeting formula.
+
+Do not close while any of these is open.
