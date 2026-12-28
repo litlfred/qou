@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-five-two-three-saddles-2026-12-28",
+  "branch": "claude/five-two-three-saddles-2026-12-28",
+  "pr": 21325,
+  "prClosedAt": "2026-12-28T18:21:19Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T17:51:13Z",
+    "commit": "9e060ebcaf958fa9694d529153f248d258e30412",
+    "base": "c25bb58da15ac370b82f62fcc0b458cb8b85a12d",
+    "builder": "agent"
+  }
+}

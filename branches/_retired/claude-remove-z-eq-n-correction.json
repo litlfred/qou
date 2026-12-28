@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-remove-z-eq-n-correction",
+  "branch": "claude/remove-z-eq-n-correction",
+  "pr": 21315,
+  "prClosedAt": "2026-12-28T17:02:06Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T17:52:00Z",
+    "commit": "066ddf8cdd9b1cddab84ff494f02fe43472ba10e",
+    "base": "c25bb58da15ac370b82f62fcc0b458cb8b85a12d",
+    "builder": "agent"
+  }
+}

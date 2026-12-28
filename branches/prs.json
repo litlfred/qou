@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T17:30:39Z",
- "generatedBy": "preview-index.yml run 52347872297",
+ "generatedAt": "2026-12-28T18:22:27Z",
+ "generatedBy": "preview-index.yml run 52356989431",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,13 +30,204 @@
  },
  "prs": [
   {
-   "number": 21354,
-   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
+   "number": 21364,
+   "title": "Two particles: interaction, the nucleon bond and the cost of joining",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
+   "branch": "claude/project-thread-dhqf0z",
+   "updatedAt": "2026-12-28T18:21:56Z",
+   "createdAt": "2026-12-28T18:04:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "0c75369b7e0df4a8fd0a57c957734302a9d0500d",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T18:18:40Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "f3d79241a5cdf1c8bf62fb531b2b3961f66447ea",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T18:16:39Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "b15ebd9270291d2cfb784b6130a0f04f359786c7",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T18:16:09Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21367,
+   "title": "Lean 4.35 port: repair 28 geometry files (into #20482)",
    "stage": "draft",
    "labels": [],
+   "head": "0d8eabd59f794ab6162425c048b94690cea6b4b0",
+   "branch": "claude/lean-435-geometry-2026-12-28",
+   "updatedAt": "2026-12-28T18:13:42Z",
+   "createdAt": "2026-12-28T18:05:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21358,
+   "title": "Super time: the Dirac operator that generates the clock, and when least action selects",
+   "stage": "draft",
+   "labels": [],
+   "head": "519b46e8362ed985b332597cbde3abfa361c85e2",
+   "branch": "claude/project-thread-xf5u5g",
+   "updatedAt": "2026-12-28T18:10:41Z",
+   "createdAt": "2026-12-28T17:50:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg7g6ARHn9u3fzpzPQa4WwtF"
+   }
+  },
+  {
+   "number": 21327,
+   "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "033b41214d7684ccdca6fdd8fdbbb3d7634bbc8d",
+   "branch": "claude/twenty-nine-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T18:08:59Z",
+   "createdAt": "2026-12-28T16:41:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21340,
+   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b08a7b2add2192f9c499ee321579d87aea762144",
+   "branch": "claude/nineteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T17:58:11Z",
+   "createdAt": "2026-12-28T17:06:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "ready",
+   "labels": [],
+   "head": "c56ae048bb54e9f2fb10075b0ac4adc840d2092d",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T17:57:07Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21357,
+   "title": "Non-abelian Stokes for the exchange of strands, and one lattice Stokes proof instead of two",
+   "stage": "draft",
+   "labels": [],
+   "head": "aa5ad626086e5ce03f061409288cebc131e380e7",
+   "branch": "claude/project-thread-sgjxdq",
+   "updatedAt": "2026-12-28T17:48:11Z",
+   "createdAt": "2026-12-28T17:48:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSzd4XeasocD9Hfv5bKeTjX"
+   }
+  },
+  {
+   "number": 21334,
+   "title": "Use MathlibContrib for 268 more general Lean files",
+   "stage": "draft",
+   "labels": [],
+   "head": "c93b62e5ba4054a6b58887f5dbfe46d900540657",
+   "branch": "claude/project-thread-jap8e4-batch-2",
+   "updatedAt": "2026-12-28T17:46:40Z",
+   "createdAt": "2026-12-28T16:57:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
+   }
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d68983ea248351e666ed1eb8ed3359c5e1ef4602",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T17:33:23Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   }
+  },
+  {
+   "number": 21354,
+   "title": "Lean: the Murakami\u2013Yokota limit for complex u, and Theorem 3 of Riera\u2013Rodr\u00edguez",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "d18581a70b11b557949731a883cf631d9add081c",
    "branch": "claude/project-thread-e5cdx0-nk29",
-   "updatedAt": "2026-12-28T17:28:26Z",
+   "updatedAt": "2026-12-28T17:32:54Z",
    "createdAt": "2026-12-28T17:28:18Z",
    "author": "litlfred",
    "thread": {
@@ -143,20 +334,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "d68983ea248351e666ed1eb8ed3359c5e1ef4602",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T17:24:21Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21339,
@@ -269,21 +446,6 @@
    }
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b8de909ee12eee83b489a913efd3a47b49dd99e5",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T17:13:51Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
    "number": 21332,
    "title": "Link three cited results to their proofs and fix the external-input inventory",
    "stage": "merge",
@@ -327,18 +489,6 @@
    }
   },
   {
-   "number": 21340,
-   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
-   "stage": "draft",
-   "labels": [],
-   "head": "11d68e0244d45e294c15671213c14accbfbb017b",
-   "branch": "claude/nineteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T17:06:31Z",
-   "createdAt": "2026-12-28T17:06:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21338,
    "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
    "stage": "draft",
@@ -349,39 +499,6 @@
    "createdAt": "2026-12-28T17:02:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "8bb0d1ac78b8aa1e650ef388c82ce4915cfad4a4",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T17:02:27Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21335,
-   "title": "Leading coefficient at the real saddle point of 5\u2082",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "bc087c3ce802f942a5cf4914a09108009ccc773a",
-   "branch": "claude/five-two-third-coefficient-2026-12-28",
-   "updatedAt": "2026-12-28T17:00:40Z",
-   "createdAt": "2026-12-28T17:00:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21294,
@@ -396,21 +513,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
-  },
-  {
-   "number": 21334,
-   "title": "Use MathlibContrib for 268 more general Lean files",
-   "stage": "draft",
-   "labels": [],
-   "head": "c93b62e5ba4054a6b58887f5dbfe46d900540657",
-   "branch": "claude/project-thread-jap8e4-batch-2",
-   "updatedAt": "2026-12-28T16:57:14Z",
-   "createdAt": "2026-12-28T16:57:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
    }
   },
   {
@@ -465,56 +567,6 @@
    }
   },
   {
-   "number": 21327,
-   "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
-   "stage": "draft",
-   "labels": [],
-   "head": "21cc4110e2ce85d628f9c836e84978a7383737b5",
-   "branch": "claude/twenty-nine-pages-every-item-g0novz",
-   "updatedAt": "2026-12-28T16:49:31Z",
-   "createdAt": "2026-12-28T16:41:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21326,
-   "title": "Bring's curve: j-values, Schottky zeros, face centres and vertices in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "18b51babe1b13c554456c42d77966f29e2682197",
-   "branch": "claude/project-thread-e5cdx0-nk28",
-   "updatedAt": "2026-12-28T16:40:54Z",
-   "createdAt": "2026-12-28T16:40:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21325,
-   "title": "All Borel singularities of the 5\u2082 state integrals, with integer Stokes constants",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "9e060ebcaf958fa9694d529153f248d258e30412",
-   "branch": "claude/five-two-three-saddles-2026-12-28",
-   "updatedAt": "2026-12-28T16:39:09Z",
-   "createdAt": "2026-12-28T16:39:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
    "number": 21317,
    "title": "Use MathlibContrib from the mathlib4 fork for 43 general Lean files",
    "stage": "draft",
@@ -527,23 +579,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
-   }
-  },
-  {
-   "number": 21305,
-   "title": "Correct the easy points of the Jones polynomial: eight, not six",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "672e7535178e9c02a4bb84df8b3037902be2a181",
-   "branch": "claude/jones-easy-points-g0novz",
-   "updatedAt": "2026-12-28T15:54:27Z",
-   "createdAt": "2026-12-28T15:52:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
