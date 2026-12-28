@@ -11,7 +11,7 @@ open Informal
 
 :::group "freefin_core"
 Free modules of finite rank over a commutative ring $`R`, as a rigid monoidal
-category (source: `QOU/Core/FreeFinRigid.lean`).
+category (sources: `QOU/Core/FreeFinRigid.lean` and `MathlibExt/FreeFiniteDual.lean`).
 :::
 
 :::definition "freefin_cat" (parent := "freefin_core") (lean := "QOU.FreeFin.FreeFinModuleCat")
@@ -19,13 +19,13 @@ category (source: `QOU/Core/FreeFinRigid.lean`).
 modules that are free of finite rank.
 :::
 
-:::definition "freefin_coeval" (parent := "freefin_core") (lean := "QOU.FreeFin.coevalFree")
+:::definition "freefin_coeval" (parent := "freefin_core") (lean := "Module.coevalFree")
 Coevaluation over a commutative ring, for a free finite module:
 $`1 \mapsto \sum_i b_i \otimes b_i^*` for the chosen basis $`(b_i)`.
 It uses {uses "freefin_cat"}[].
 :::
 
-:::theorem "freefin_zigzag" (parent := "freefin_core") (lean := "QOU.FreeFin.contractLeft_assoc_coevalFree, QOU.FreeFin.contractLeft_assoc_coevalFree'")
+:::theorem "freefin_zigzag" (parent := "freefin_core") (lean := "Module.contractLeft_assoc_coevalFree, Module.contractLeft_assoc_coevalFree'")
 The two zig-zag identities hold for {uses "freefin_coeval"}[] and the
 contraction `contractLeft`.
 :::
