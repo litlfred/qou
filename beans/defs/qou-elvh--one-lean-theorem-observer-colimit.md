@@ -20,7 +20,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21176.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
-**Signed at 079f80aa24, on three clauses.** I read the five pages, the five theorems and the definitions they use, and three of the proofs in full. I compiled the changed files, the sidecar, the importer `BringStokesArea` and the imports that belong to this repository, 17 files, without an error. I did not compile `QOU.lean`. The five theorems use only `propext`, `Classical.choice`, `Quot.sound`.
+**Signed at 079f80aa24, on three clauses.** I read the five pages, the five theorems and the definitions they use, and the written proofs of the nucleon and gap-collapse pages in full, the others not or only in part. I compiled the changed files, the sidecar, the importer `BringStokesArea` and the imports that belong to this repository, 17 files, without an error. I did not compile `QOU.lean`. The five theorems use only `propext`, `Classical.choice`, `Quot.sound`.
 
 Every item is stated except for the three points below. For each of them I wrote a Lean proof that compiles with the same three axioms. The files are in the project folder `second-readings/`.
 
