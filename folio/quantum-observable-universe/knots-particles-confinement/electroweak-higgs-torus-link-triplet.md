@@ -38,7 +38,7 @@ Given the sector assignment ($H$ singlet, $W^\pm, Z$ doublets), spin and charge 
 
 **The $\sigma_5^8$ bar-grading is derived from spin.**
 
-In the Weinberg-angle construction the Hoefsmit slot $\sigma_5^8$ represents the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$, whereas here $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is the $A_+$ (bar-even, scalar) part. The hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
+In the Weinberg-angle construction the Hoefsmit slot $\sigma_5^8$ represents the $\mathrm{U}(1)_Y$ hypercharge gauge boson $B$, whereas here $\sigma_5^8$ ($= T(2,8)$, strands $5$–$6$) as the Higgs. There is no conflict: $\sigma_5^8$ carries both, bar-graded by the spin involution. The Higgs boson $H$ is matched with the $A_+$ (bar-even, scalar) part. The hypercharge gauge boson $B$ is the $A_-$ (bar-odd, vector) part.
 
 This bar-grading is derived from the two carriers' spins. The sector$\to$spin map is injective and inverts. Spin determines the sector. The Higgs is a scalar and $B$ a vector as independent physical inputs, so $H \in A_+$ and $B \in A_-$ are forced. The residual postulate is that both $H$ and $B$ inhabit the one $\sigma_5^8$ slot. The self-dual figure-eight $4_1$ is the Higgs mass mechanism, not the $125\,$GeV Higgs boson. For the Higgs, the electroweak-slot link $T(2,8)$ gives the mass and not the doublet, which is [one strand of the bidoublet](#prop:higgs-doublet-one-strand). The part $A_+$ of $\sigma_5^8$ is the one matched with the boson, because the bar involution fixes it, as it must for a particle that is its own antiparticle. It does not fix the chiral word $\sigma_5^8$.
 

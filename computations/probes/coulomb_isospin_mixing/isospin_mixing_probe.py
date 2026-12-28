@@ -32,7 +32,7 @@ def main():
     hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
               / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    ahc = hbar_c / P.ALPHA.solve_form_b_alpha_inv(q0)
+    ahc = hbar_c / P.ALPHA.solve_form_c_alpha_inv(q0)
     d = mp.mpf(3) / 2 * lam
     rows = []
     for nm, z1, z2, A in MIR.PAIRS:

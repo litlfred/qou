@@ -25,7 +25,7 @@
     "crossing-change",
     "unknotting"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.torusLinkBraid_exact_minimum_steps",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.two_strand_ladder_distance",
   "text": "crossing-changes-on-two-strand-ladder.md",
   "provenance": "authored"
 }

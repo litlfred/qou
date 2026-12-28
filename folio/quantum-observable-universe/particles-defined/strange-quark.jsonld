@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Strange quark",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quark"
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin"
   ],
   "tags": [
     "quark",

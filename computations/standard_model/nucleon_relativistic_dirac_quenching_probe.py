@@ -271,8 +271,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     ew_path = _ROOT / "computations" / "standard_model" / "electroweak-unitarity-triangle.witness.json"
     ew_witness = json.loads(ew_path.read_text(encoding="utf-8"))
     ew_cal = ew_witness["data"]["calibration_and_electroweak_scales"]
-    alpha_inv_b = mp.mpf(ew_cal["alpha_em_inv_0_form_b_85dps"])
-    a2pi = one / (two * mp.pi * alpha_inv_b)
+    alpha_inv_c = mp.mpf(ew_cal["alpha_em_inv_0_form_c_85dps"])  # Form C (owner tap 2026-12-27)
+    a2pi = one / (two * mp.pi * alpha_inv_c)
     k_beta_s = mp.mpf(ew_cal["K_beta_s_85dps"])
     delta_rv = mp.mpf(ew_cal["Delta_R_V_qou_85dps"])
     delta_out = mp.mpf(ew_cal["delta_out_sirlin_neutron"])

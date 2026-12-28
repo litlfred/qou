@@ -1,8 +1,8 @@
 {
   "engine": "flint.arb",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:48:07.899072+00:00",
-  "commitSha": "d10250aef6b074c62b33f43ef60f04380a4f04fe",
+  "computedAt": "2026-12-27T13:42:03.724074+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "stage_t2_sympy_identities_exact",
@@ -128,11 +128,11 @@
       "passed": true,
       "tolerance": "0",
       "unit": "flag",
-      "source": "flint.arb vs mpmath 115-dps cross-check rel diff = 2.456e-115"
+      "source": "flint.arb vs mpmath 115-dps cross-check rel diff = 1.701e-115"
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 11,
   "computation": "charm-d0-mixing-double-gim-and-uspin-cp-bridge",
   "scriptFile": "charm_d0_mixing_double_gim_and_uspin_cp_probe.py",
   "scriptHash": "2a323b68e111",
@@ -148,11 +148,8 @@
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -163,13 +160,13 @@
   "description": "Neutral charm D0 - D0bar mixing (Cloudy-Bag f_D & 1L HQET B_D), exact Double-GIM (m_s^2 - m_d^2)^2 quartic suppression, and U-spin Delta A_CP(K+ K- / pi+ pi-) bridge certified at 115/85-dps. Measured inputs (tier-1 remedy #27): the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit.",
   "parameters": {
     "q0_proton_80dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483",
-    "m_s_2GeV_QOU_MeV": "95.84056975934080852473521",
-    "m_d_2GeV_QOU_MeV": "4.090076159362567606421276",
-    "m_c_MSbar_QOU_GeV": "1.275709391048190985487589",
-    "m_b_MSbar_QOU_GeV": "4.096561420265805688663721",
-    "m_t_MSbar_QOU_GeV": "163.4125378739320745536185",
-    "f_D_QOU_CloudyBag_GeV": "0.2101077831235441029476153",
-    "B_D_QOU_1L_HQET": "0.8922327433936688498304791",
+    "m_s_2GeV_QOU_MeV": "95.84056976063222545843314",
+    "m_d_2GeV_QOU_MeV": "4.090076159447315960119784",
+    "m_c_MSbar_QOU_GeV": "1.275709390877264464672211",
+    "m_b_MSbar_QOU_GeV": "4.096561420322832477696295",
+    "m_t_MSbar_QOU_GeV": "163.4125378487447929693946",
+    "f_D_QOU_CloudyBag_GeV": "0.2101077831153196986242127",
+    "B_D_QOU_1L_HQET": "0.8922327433852148946758162",
     "fitted_parameters": 0,
     "selected": "none",
     "measured_inputs": "the measured PDG M_D0 and M_B set f_D (HQET normalisation) and Lambda-bar, and the measured tau_D0 sets Gamma_D0 in x_D (row F23, External input); f_D is not pure-QOU and x_D is not zero-fit."
@@ -231,10 +228,10 @@
     },
     "double_gim_quark_mass_hierarchy": {
       "M_W_plancherel_torus_link_GeV": "80.23967240",
-      "f_D_QOU_CloudyBag_GeV_85dps": "0.2101077831235441029476152819577980873704269886429055555918366049416589872891557476412",
+      "f_D_QOU_CloudyBag_GeV_85dps": "0.2101077831153196986242126742632324498126962283732095872931224649910800818112574553914",
       "f_D_QOU_CloudyBag_MeV_short": "210.10778",
       "f_D_QOU_rel_pct_vs_FLAG24": "-0.89256",
-      "B_D_QOU_1L_HQET_85dps": "0.8922327433936688498304790900166149585216690247014508510378296701999033103206891638985",
+      "B_D_QOU_1L_HQET_85dps": "0.8922327433852148946758162068508698616591859130785785024796683300197592805956378606741",
       "B_D_QOU_1L_HQET_short": "0.89223274",
       "m_d_2GeV_QOU_MeV": "4.0900762",
       "m_s_2GeV_QOU_MeV": "95.840570",
@@ -247,7 +244,7 @@
       "S0_xt_top_box": "2.3261729",
       "lhcb_A_KK_plus_A_pipi_1e3": "3.00000",
       "lhcb_uspin_breaking_sum_sigma": "3.6229",
-      "flint_vs_mpmath_rel_diff": "2.4563e-115"
+      "flint_vs_mpmath_rel_diff": "1.70052e-115"
     },
     "charm_mixing_and_cp_arms": {
       "stage2_wave14_jm_h5_unframed": {
@@ -259,7 +256,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00063075534",
         "jarlskog_charm_cp_identity_rel_resid": "[3.0207016339441059616696244040e-85 +/- 2.52e-114]",
         "cp_suppression_Bd_over_charm": "1199.39",
-        "Delta_m_D_SD_ps_inv_85dps": "5.868089686805456247707266046983728499299665532281557751998028372369024100187510402240e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "5.868089688178906528368804509984661554272734399182666427108358879010532364420669527995e-7",
         "Delta_m_D_SD_ps_inv_short": "5.8680897e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.4832759e-10",
         "x_D_SD_pct_short": "2.4076772e-5",
@@ -279,7 +276,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062205035",
         "jarlskog_charm_cp_identity_rel_resid": "[1.403465217596840394362374427e-86 +/- 2.89e-114]",
         "cp_suppression_Bd_over_charm": "1197.25",
-        "Delta_m_D_SD_ps_inv_85dps": "6.404911125153517291278574958506021981562288957505394624139759660038169493842445220390e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.404911126652612815028695871802592175649981489998961037302794759103211689871938700716e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4049111e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6189682e-10",
         "x_D_SD_pct_short": "2.6279350e-5",
@@ -299,7 +296,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062227296",
         "jarlskog_charm_cp_identity_rel_resid": "[1.7295674792107805271477196234e-85 +/- 3.17e-114]",
         "cp_suppression_Bd_over_charm": "1197.31",
-        "Delta_m_D_SD_ps_inv_85dps": "6.390296512171918428904896119404408362105115461237197475154523128651408386130803741469e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.390296513667593342989409824127397822945226668668133688626484088108026354719069878056e-7",
         "Delta_m_D_SD_ps_inv_short": "6.3902965e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6152741e-10",
         "x_D_SD_pct_short": "2.6219387e-5",
@@ -319,7 +316,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00065006616",
         "jarlskog_charm_cp_identity_rel_resid": "[1.2974455843381552680429885460e-85 +/- 4.58e-114]",
         "cp_suppression_Bd_over_charm": "1166.15",
-        "Delta_m_D_SD_ps_inv_85dps": "6.404340894916427908744932443016042588688606425111201662535775311000532796206737912838e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.404340896415389967786609462894383484869274426097471098284616139753267564992882822569e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4043409e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6188241e-10",
         "x_D_SD_pct_short": "2.6277011e-5",
@@ -339,7 +336,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00069051039",
         "jarlskog_charm_cp_identity_rel_resid": "[1.5442559578824209651173296535e-85 +/- 4.11e-114]",
         "cp_suppression_Bd_over_charm": "1078.65",
-        "Delta_m_D_SD_ps_inv_85dps": "6.403417198360109397755912942410121653332208834884417709181138619317686685922746577590e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.403417199858855261858140698403695126257322873024807312163468483915229541892506805662e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4034172e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6185906e-10",
         "x_D_SD_pct_short": "2.6273221e-5",
@@ -359,7 +356,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00062207409",
         "jarlskog_charm_cp_identity_rel_resid": "[8.591125156646965298884959338e-86 +/- 2.75e-114]",
         "cp_suppression_Bd_over_charm": "1197.25",
-        "Delta_m_D_SD_ps_inv_85dps": "6.403349622771770194818071419888137283278909544475683995199119616582086852970138203330e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.403349624270500242578742734392503589725929812332969055220113908045421798625895029114e-7",
         "Delta_m_D_SD_ps_inv_short": "6.4033496e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6185735e-10",
         "x_D_SD_pct_short": "2.6272944e-5",
@@ -379,7 +376,7 @@
         "Im_lambda_b_over_lambda_s_short": "-0.00065026287",
         "jarlskog_charm_cp_identity_rel_resid": "[+/- 2.45e-114]",
         "cp_suppression_Bd_over_charm": "1096.23",
-        "Delta_m_D_SD_ps_inv_85dps": "6.353935531504314623271312878632132493292108765048318779628618455513346571416332314886e-7",
+        "Delta_m_D_SD_ps_inv_85dps": "6.353935532991479101802099356706680422327477181701773567551981515156337719568766009808e-7",
         "Delta_m_D_SD_ps_inv_short": "6.3539355e-7",
         "Delta_m_D_MW_box_ps_inv_short": "1.6060831e-10",
         "x_D_SD_pct_short": "2.6070197e-5",
