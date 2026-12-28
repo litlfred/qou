@@ -26,7 +26,7 @@
     "representation-theory",
     "spectral-geometry"
   ],
-  "leanRef": "qou:QOU.BringsSurface.SymmetryGroup.char_table_row_orthogonality",
+  "leanRef": "qou:QOU.BringsSurface.SymmetryGroup.bring_symmetry_every_item",
   "text": "bring-symmetry-character-table.md",
   "provenance": "authored"
 }

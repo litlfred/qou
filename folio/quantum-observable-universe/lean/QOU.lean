@@ -17370,6 +17370,12 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import MathlibExt.GroupAlgebraCharacterInversion
+import MathlibExt.BlockSchurLemmas
+import QOU.BringsSurface.BringSymmetryPresentation
+import BraidKnotOctonion.BringSymmetryRepresentations
+import BraidKnotOctonion.BringSymmetryModels
+import BraidKnotOctonion.BringSymmetryEveryItem
 import HeckeTemperleyLieb.CrossingChain
 import BraidKnotOctonion.HeckeExtremalBlocks
 import QOU.Transcendental.MassTheory.WedderburnFunctionalEveryItem

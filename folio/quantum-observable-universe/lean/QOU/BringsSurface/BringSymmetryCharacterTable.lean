@@ -36,9 +36,11 @@ in the real line), and GAP reports `Order = 240`, `StructureDescription = "C2 x 
   (Table E.1) are each a single degree; that comparison is a reading of numerical data and is
   not a theorem.
 
-## Not proved here
-That the presented group has order exactly 240 (coset enumeration; GAP result cited from
-Cook). Combined with `relations_hold` and generation, it gives the isomorphism with `S₅ × C₂`.
+## Where the rest is proved
+That the presented group is isomorphic to `S₅ × C₂` is proved by hand in
+`QOU/BringsSurface/BringSymmetryPresentation.lean`. That the rows are the characters of fourteen
+representations, and that these are all the irreducible ones, is proved in
+`BraidKnotOctonion/BringSymmetryRepresentations.lean` and `BraidKnotOctonion/BringSymmetryEveryItem.lean`.
 No measured value enters.
 -/
 
