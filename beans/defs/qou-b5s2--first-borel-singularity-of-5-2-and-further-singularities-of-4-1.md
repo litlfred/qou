@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-28T05:34:55Z
-updated_at: 2026-12-28T16:48:32Z
+updated_at: 2026-12-28T17:12:59Z
 parent: qou-rtxm
 ---
 
@@ -43,3 +43,5 @@ Plan for the 5_2 connection theorem in Lean (branch to be made: claude/five-two-
 2026-12-28: theorem on all Borel singularities of 5_2 complete in Lean (QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel, three saddle points, knot and mirror image), leading coefficient at the complex saddle points c0^2 = xi/(3-2xi), relations between the Stokes constants (QCalculus.FiveTwoStokesQSeries.jump_relations, any commutative ring). Paper text on branch claude/five-two-three-saddles-2026-12-28, all checks pass, decision card posted. Open: leading coefficient at the real saddle point. Plan: b^2 = it, the broken contour of StateAxis with a horizontal piece through -1+ic (steepest direction, second derivative is real and negative), q-Pochhammer asymptotics with error O(t) for |Y|<1, then equality of limits on two rays of the quadrant (Lindelof type).
 
 2026-12-28: PR 21325 (all Borel singularities, head 9e060ebcaf95) approved and handed to the merge thread. Leading coefficient at the real saddle point proved: c_{3,0} = -i sqrt(p/(2p+3)) (FiveTwoResurgence.third_lead, clause in fiveTwo_borel), branch claude/five-two-third-coefficient-2026-12-28; paper text updated there; needs its own card and PR. Method: Gaussian limit on b^2 = it along the steepest direction (Complex.StateAxis.bent_limit), then Cauchy theorem in log coordinates for equality of limits on the two axes (rays_agree).
+
+2026-12-28: PR 21335 (leading coefficient at the real saddle point, head bc087c3ce8) approved and handed to the merge thread, after 21325. Also proved: -2 Re e_0 = Vol(5_2)/pi (FiveTwoResurgence.expo_volume, VolumeTriple.volFiveTwoBloch_eq_vol), clause in fiveTwo_borel, paper Step 8; branch claude/five-two-gap-is-volume-2026-12-28 head 9dccd08eac, checks clean, decision card open. Still open: continuation of the Borel transforms across the rays; agreement with the perturbative series from a triangulation.
