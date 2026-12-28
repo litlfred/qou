@@ -17700,6 +17700,7 @@ import QOU.BringsSurface.BringSymmetryPresentation
 import BraidKnotOctonion.BringSymmetryRepresentations
 import BraidKnotOctonion.BringSymmetryModels
 import BraidKnotOctonion.BringSymmetryEveryItem
+import HeckeTemperleyLieb.ChainedTransfer
 import HeckeTemperleyLieb.CrossingChain
 import BraidKnotOctonion.HeckeExtremalBlocks
 import QOU.Transcendental.MassTheory.WedderburnFunctionalEveryItem
