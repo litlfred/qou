@@ -294,6 +294,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AnnulusStrand` | `AnnulusStrand.lean` |
 | `MathlibExt.AntiInvolutionPalindrome` | `AntiInvolutionPalindrome.lean` |
 | `MathlibExt.ArrayThree` | `ArrayThree.lean` |
+| `MathlibExt.AssociatedGradedAlgebra` | `AssociatedGradedAlgebra.lean` |
 | `MathlibExt.AssociatorGammaRelations` | `AssociatorGammaRelations.lean` |
 | `MathlibExt.AtomWordShadow` | `AtomWordShadow.lean` |
 | `MathlibExt.AverageProjection` | `AverageProjection.lean` |
@@ -1411,6 +1412,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SplitSphereEssential` | `SplitSphereEssential.lean` |
 | `MathlibExt.SquarefreeDiscriminant` | `SquarefreeDiscriminant.lean` |
 | `MathlibExt.SquareNearlyKahler` | `SquareNearlyKahler.lean` |
+| `MathlibExt.SquareZeroCommuting` | `SquareZeroCommuting.lean` |
 | `MathlibExt.StableBlochMap` | `StableBlochMap.lean` |
 | `MathlibExt.StableGLBaseChange` | `StableGLBaseChange.lean` |
 | `MathlibExt.StableGLFunctor` | `StableGLFunctor.lean` |
@@ -1452,6 +1454,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SymmetricDifferentials` | `SymmetricDifferentials.lean` |
 | `MathlibExt.SymmetricGroupPoincare` | `SymmetricGroupPoincare.lean` |
 | `MathlibExt.SymplecticLefschetz` | `SymplecticLefschetz.lean` |
+| `MathlibExt.SymSquareGate` | `SymSquareGate.lean` |
 | `MathlibExt.SymSquareInvariantForm` | `SymSquareInvariantForm.lean` |
 | `MathlibExt.TangentAlgebraTruncation` | `TangentAlgebraTruncation.lean` |
 | `MathlibExt.TangentBundleFibre` | `TangentBundleFibre.lean` |
@@ -1725,7 +1728,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumKoszul.*` | `16 files` |
 | `MathlibExt.QuantumSixJ.*` | `16 files` |
 | `MathlibExt.QuantumSL2.*` | `19 files` |
-| `MathlibExt.QuantumTensorSquare.*` | `5 files` |
+| `MathlibExt.QuantumTensorSquare.*` | `6 files` |
 | `MathlibExt.Rado.*` | `2 files` |
 | `MathlibExt.RepresentationTheory.*` | `1 files` |
 | `MathlibExt.ReversibleGates.*` | `6 files` |
