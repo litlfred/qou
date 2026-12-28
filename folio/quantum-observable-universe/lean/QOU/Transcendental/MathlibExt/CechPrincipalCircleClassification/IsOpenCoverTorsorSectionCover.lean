@@ -88,7 +88,7 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
           apply torsorQuot_eq P
           dsimp only [s']
           rw [P.torsor.action.map_smul, P.torsor.action.map_smul,
-            ← P.isMulAction.mul_smul, hh i j a b]
+            ← P.ismul_smul, hh i j a b]
           have hmul :
               ((contPresheaf X G).map a.op (h i) * c₁.ev i j a b *
                   ((contPresheaf X G).map b.op (h j))⁻¹) *
@@ -96,7 +96,7 @@ noncomputable def cechH1EquivSheafTorsor (X : Type) [TopologicalSpace X]
               (contPresheaf X G).map a.op (h i) * c₁.ev i j a b := by
             group
           erw [hmul]
-          rw [P.isMulAction.mul_smul, ← contTorsor_transition h𝒰 c₁ i j a b]
+          rw [P.ismul_smul, ← contTorsor_transition h𝒰 c₁ i j a b]
           exact rfl
         show SheafTorsorIsoRel X G _ _
         simpa only [htr_eq] using sheafTorsorIsoRel_descent P h𝒰 s')
