@@ -2,7 +2,7 @@
 # qou-tnpg
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -16,7 +16,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21093.
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items. Head 63df3e49358b9043d9534314ca6ae8893902cac3.
-- [ ] Second reading (signed 2026-12-28, on three clauses); owner card; merged.
+- [x] Second reading (signed 2026-12-28, on three clauses); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 

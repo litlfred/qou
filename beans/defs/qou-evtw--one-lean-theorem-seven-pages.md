@@ -2,7 +2,7 @@
 # qou-evtw
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,7 +18,7 @@ New results: the number of walks (QOU/FluidDynamics/JonesTraceLinkStates.lean), 
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items. Head 3198ac682715e576558e0c47618166c8de58193d.
-- [ ] Second reading (signed 2026-12-28, on two clauses); owner card; merged.
+- [x] Second reading (signed 2026-12-28, on two clauses); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
