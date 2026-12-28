@@ -20828,12 +20828,6 @@
    "new": "ElectricalNetworks.Exhaustion",
    "why": "import shim left at the old path by a theme move"
   },
-  "MathlibExt.Electrical.FacetSqrt3Flip": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.FacetSqrt3Flip",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
   "MathlibExt.Electrical.FacetStellarCotan": {
    "lib": "MathlibExt",
    "target": "QOU",
@@ -47166,6 +47160,12 @@
    "lib": "QOU",
    "target": "QOU",
    "new": "QOU.Electrical.FacetBrocardSpiral",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.FacetSqrt3Flip": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetSqrt3Flip",
    "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "QOU.Electrical.FacetSqrt3FlipEnergy": {

@@ -43,7 +43,7 @@ CORE_PREFIXES = ("QOU.MathlibExt", "QOU.Transcendental.MathlibExt")
 # current path until their strangler debt is cleared, because moving them into
 # QOU/ would add new strangler crossings to the paper tree (bean qou-en17).
 PAPER_PREFIXES = ("QOU.Electrical.",)
-_EN = ("FacetStellarCotan FacetSqrt3Flip TetFlipWindow MarkovKron MarkovKronBlock "
+_EN = ("FacetStellarCotan TetFlipWindow MarkovKron MarkovKronBlock "
        "MarkovKronLadder TopologicalFoldingRebound CartanMaxwellContinuumLimit "
        "ConstructiveStrataClassification").split()
 PAPER_MODULES = {"MathlibExt.Electrical." + u: "QOU.Electrical." + u for u in _EN}

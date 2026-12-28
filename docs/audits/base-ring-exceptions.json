@@ -732,11 +732,6 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/Electrical/FacetSqrt3Flip.lean": {
-   "field-class": 1,
-   "pr": "#11432",
-   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
-  },
   "MathlibExt/Electrical/FacetStellarCotan.lean": {
    "field-class": 1,
    "field-tactic": 4,
