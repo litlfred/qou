@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T13:18:39Z",
+  "prov:generatedAtTime": "2026-12-28T13:20:56Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,23 +36,6 @@
     }
   },
   "@graph": [
-    {
-      "@id": "./claude-project-thread-3gjr5m/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-3gjr5m/_build-record.json"
-      },
-      "slug": "claude-project-thread-3gjr5m",
-      "branch": "claude/project-thread-3gjr5m",
-      "commit": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
-      "builtAt": "2026-12-28T12:03:10Z",
-      "newPages": 5,
-      "pr": 21233,
-      "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)"
-    },
     {
       "@id": "./claude-project-thread-woydgz/",
       "@type": [

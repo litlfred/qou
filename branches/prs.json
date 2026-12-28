@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T13:18:39Z",
- "generatedBy": "preview-index.yml run 52303078948",
+ "generatedAt": "2026-12-28T13:20:56Z",
+ "generatedBy": "preview-index.yml run 52303376097",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-project-thread-3gjr5m": {
-   "commit": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
-   "builtAt": "2026-12-28T12:03:10Z",
-   "newPages": 5
-  },
   "claude-project-thread-woydgz": {
    "commit": "d27809c83b6fd0d734319917cb52bf50259cbd0e",
    "builtAt": "2026-12-28T08:27:33Z",
@@ -39,6 +34,54 @@
   }
  },
  "prs": [
+  {
+   "number": 21291,
+   "title": "RSK correspondence on words: proved, and the surjectivity statement corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "cb6e266e3478aba2aa3041bb8fe32d50818222bb",
+   "branch": "claude/rsk-premises",
+   "updatedAt": "2026-12-28T13:20:36Z",
+   "createdAt": "2026-12-28T13:20:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21286,
+   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
+   "stage": "draft",
+   "labels": [],
+   "head": "62b4a209e59746e25d456887819c3dbe46d47d03",
+   "branch": "claude/type-b-fold",
+   "updatedAt": "2026-12-28T13:20:11Z",
+   "createdAt": "2026-12-28T13:13:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21280,
+   "title": "Brane tower smoothness by successive lifts; the five-term relation on the unit circle; the dilogarithm series",
+   "stage": "draft",
+   "labels": [],
+   "head": "623735fdba9cacadfd6cd234f3a6e7e854293767",
+   "branch": "claude/three-premises",
+   "updatedAt": "2026-12-28T13:19:49Z",
+   "createdAt": "2026-12-28T13:10:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21272,
+   "title": "Figure-eight knot: the transfer lemmas are proved, in a corrected form",
+   "stage": "draft",
+   "labels": [],
+   "head": "9b219c1bbad4a6932a8ee0c63652e5984a329df6",
+   "branch": "claude/figure-eight-transfer",
+   "updatedAt": "2026-12-28T13:19:28Z",
+   "createdAt": "2026-12-28T13:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21243,
    "title": "Time 1 of 4: the order of the braid word is the arrow; the mirror reverses the clock",
@@ -152,18 +195,6 @@
    "thread": {}
   },
   {
-   "number": 21286,
-   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
-   "stage": "draft",
-   "labels": [],
-   "head": "6583823c80111b57793ff65d41821bab539a0241",
-   "branch": "claude/type-b-fold",
-   "updatedAt": "2026-12-28T13:13:18Z",
-   "createdAt": "2026-12-28T13:13:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21284,
    "title": "Remove the conjecture that special knots weight the low-rank mass terms",
    "stage": "merge",
@@ -212,18 +243,6 @@
    }
   },
   {
-   "number": 21280,
-   "title": "Brane tower smoothness by successive lifts; the five-term relation on the unit circle; the dilogarithm series",
-   "stage": "draft",
-   "labels": [],
-   "head": "0b10feb9081596db7cc8314ec03de3155967ff1f",
-   "branch": "claude/three-premises",
-   "updatedAt": "2026-12-28T13:10:38Z",
-   "createdAt": "2026-12-28T13:10:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21275,
    "title": "One Lean theorem for every item on 147 pages",
    "stage": "draft",
@@ -246,18 +265,6 @@
    "branch": "claude/project-thread-eajhj5",
    "updatedAt": "2026-12-28T13:08:38Z",
    "createdAt": "2026-12-28T13:08:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21272,
-   "title": "Figure-eight knot: the transfer lemmas are proved, in a corrected form",
-   "stage": "draft",
-   "labels": [],
-   "head": "f018c16ec0db2fdbff544912985c6915aefd074b",
-   "branch": "claude/figure-eight-transfer",
-   "updatedAt": "2026-12-28T13:04:44Z",
-   "createdAt": "2026-12-28T13:04:44Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -292,25 +299,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
-  },
-  {
-   "number": 21233,
-   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "fbb0e9e654d561472d0047be7d4cfc07585217f8",
-   "branch": "claude/project-thread-3gjr5m",
-   "updatedAt": "2026-12-28T12:57:20Z",
-   "createdAt": "2026-12-28T06:35:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
-   },
-   "preview": "claude-project-thread-3gjr5m"
   },
   {
    "number": 21261,
