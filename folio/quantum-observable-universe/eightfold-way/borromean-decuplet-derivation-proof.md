@@ -38,7 +38,10 @@ one factor $q$, $e_{(3)}(\cdots v_b \otimes v_a \cdots) = q\,e_{(3)}(\cdots v_a 
 for $a < b$, so the images of the ten words with sorted letters span it. They are
 independent: the functional that adds the coefficients of the words with given
 letters, each multiplied by $q$ to the number of inversions, is multiplied by $c$ under $e_{(3)}$ and
-separates the ten images. At $q = 1$ the
+separates the ten images. On two flavours, the crossings map words in two
+of the letters to combinations of such words, so the symmetriser does too. The four images of the
+sorted words $000, 001, 011, 111$ therefore span the part of the channel on these words, and they are
+independent because they are four of the ten: the channel at $\dim V = 2$ is free of rank four. At $q = 1$ the
 constant is $6$, which is not invertible in characteristic $2$ or $3$.
 
 *Quantum dimensions.* For $U_q(\mathfrak{sl}_3)$,

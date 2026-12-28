@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-transfer-commutes-q-laplacian"
   ],
+  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.transfer_commutes_every_item",
   "text": "transfer-commutes-q-laplacian-proof.md",
   "provenance": "authored"
 }

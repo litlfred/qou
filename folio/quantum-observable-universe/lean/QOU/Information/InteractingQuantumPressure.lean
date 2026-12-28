@@ -453,14 +453,27 @@ theorem pressure_every_item :
               (boltz hI (pairEnergy G
                   (fun u => source e (k : Multiset (Option U × S)) (some u))) *
                 boltz hI ((d - pairEnergy G b) *
-                  field G' (source e (k : Multiset (Option U × S))) none ^ 2))) := by
+                  field G' (source e (k : Multiset (Option U × S))) none ^ 2))) ∧
+    ∀ (A : (U → R) →+ (U → R)) (M : (U → R) → (U → R)), (∀ v, M (A v) = v) →
+      (∀ (c : R) v, A (c • v) = c • A v) → (∀ u v, dot u (A v) = dot (A u) v) →
+      ∀ (b w : U → R) (d : R), A w = b → d - dot b w ∈ I →
+      ∀ (wt : S → R) (J : Multiset (Option U × S) → U → R) (Jv : Multiset (Option U × S) → R)
+        (φ X : Multiset (Option U × S) → U → R) (xv : Multiset (Option U × S) → R),
+      (∀ k, A (φ k) = J k) → (∀ k, A (X k) + xv k • b = J k) →
+      (∀ k, dot b (X k) + d * xv k = Jv k) → (∀ k, dot (J k) (φ k) ∈ I) → ∀ N : ℕ,
+      interactingZ hI wt (fun k => dot (J k) (X k) + Jv k * xv k) N =
+        ∑ k ∈ (univ : Finset (Option U × S)).sym N,
+          PowerSeries.C (dpWeight hI wt (k : Multiset (Option U × S))) *
+            (boltz hI (dot (J k) (φ k)) * boltz hI ((d - dot b w) * xv k ^ 2)) := by
   refine ⟨⟨fun E hE E' hE' => boltz_add hI hE hE', fun G hG J => ?_⟩,
     ⟨fun w e hw N => pairZ_zero hI w e hw N, fun tr b e hw N n => ?_⟩,
     ⟨fun G hG J y a => pairEnergy_add_single G hG J y a,
       fun G L h J X hX => pairEnergy_of_solve G L h J X hX⟩,
     ⟨fun A M hM hAs hA b J φ w X d xv Jv hφ hw h1 h2 => ?_,
       fun L G hL hLG hGL b d G' h1 h2 hG hs wt e N =>
-        pairZ_add_site hI L G hL hLG hGL b d G' h1 h2 hG hs wt e N⟩⟩
+        pairZ_add_site hI L G hL hLG hGL b d G' h1 h2 hG hs wt e N⟩,
+    fun A M hM hAs hA b w d hw hs wt J Jv φ X xv hφ h1 h2 hE N =>
+      interactingZ_step hI A M hM hAs hA b w d hw hs wt J Jv φ X xv hφ h1 h2 hE N⟩
   · rw [pairEnergy, ← Fintype.sum_prod_type']
     exact boltz_sum hI _ _ fun p _ => I.mul_mem_right _ (I.mul_mem_left _ (hG _ _))
   · rw [pairZ_zero hI _ e hw, ← interactingZ_free hI (V := Fin n) _ hw,

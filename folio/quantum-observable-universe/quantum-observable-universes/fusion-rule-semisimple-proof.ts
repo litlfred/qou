@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:fusion-rule-semisimple",
   title: "Proof of the fusion rule with semisimplicity",
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_every_item" },
   uses: [
     "prop:fusion-rule-semisimple",
     "def:quantum-gauge-group",

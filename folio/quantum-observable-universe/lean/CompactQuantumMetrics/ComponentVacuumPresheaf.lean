@@ -100,4 +100,31 @@ theorem component_vacuum :
         value δ f x = value δ f y :=
   ⟨componentPresheaf_isJoinSheaf δ, componentPresheaf_roots_isJoinSheaf δ, fun _ f _ _ h => eq_of_connected δ f h⟩
 
+/-- **`thm:component-vacuum-sheaf`, every item.** The vacuum rings form a sheaf of rings for finite
+joins, with `V_∅ = 0` and loop value the constant function `δ`, and `V_U` is the product of one copy of
+`R` for each connected component of `U`. The roots of `u² + δ u + 1` form a sheaf of sets. A root takes
+one value on each connected component, so a root on `U` that extends to a later prefix `W` takes the
+same value at any two events of `U` that `W` connects. -/
+theorem component_vacuum_every_item :
+    ((componentPresheaf P R δ).toPresheaf.IsJoinSheaf ∧
+      (∀ f g : compRing P R (⊥ : LowerSet P), f = g) ∧
+      ∀ U : LowerSet P, ∃ e : compRing P R U ≃+* (Quot (fun x y : U => x ≤ y) → R),
+        ∀ f x, e f (Quot.mk _ x) = f.1 x) ∧
+    (componentPresheaf P R δ).roots.IsJoinSheaf ∧
+    (∀ (U : LowerSet P) (f : (componentPresheaf P R δ).Root U) (x y : U),
+      Relation.EqvGen (· ≤ ·) x y → value δ f x = value δ f y) ∧
+    ∀ (U W : LowerSet P) (h : U ≤ W) (f : (componentPresheaf P R δ).Root U)
+      (g : (componentPresheaf P R δ).Root W), (∀ x : U, value δ g ⟨x.1, h x.2⟩ = value δ f x) →
+      ∀ x y : U, Relation.EqvGen (· ≤ ·) (⟨x.1, h x.2⟩ : W) ⟨y.1, h y.2⟩ → value δ f x = value δ f y := by
+  refine ⟨⟨componentPresheaf_isJoinSheaf δ,
+    fun f g => Subtype.ext (funext fun x => (x.2 : False).elim), fun U => ?_⟩,
+    componentPresheaf_roots_isJoinSheaf δ, fun _ f _ _ h => eq_of_connected δ f h,
+    fun U W h f g hg x y hxy => by rw [← hg, ← hg]; exact eq_of_connected δ g hxy⟩
+  exact ⟨{ toFun := fun f => Quot.lift f.1 fun x y hxy => f.2 x y hxy
+           invFun := fun g => ⟨fun x => g (Quot.mk _ x), fun x y hxy => congrArg g (Quot.sound hxy)⟩
+           left_inv := fun f => rfl
+           right_inv := fun g => funext fun c => Quot.inductionOn c fun _ => rfl
+           map_mul' := fun f g => funext fun c => Quot.inductionOn c fun _ => rfl
+           map_add' := fun f g => funext fun c => Quot.inductionOn c fun _ => rfl }, fun f x => rfl⟩
+
 end QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum

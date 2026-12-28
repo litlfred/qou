@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:component-vacuum-sheaf",
   title: "One chirality for each connected component of a causal prefix",
-  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum",
+  lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum_every_item",
     validation: "leanok",
   },
   uses: ["def:quantum-universe", "def:quantum-universe-model", "prop:causal-chirality-sheaf", "prop:component-chirality-gluing"],
@@ -11,6 +11,7 @@ export default proposition({
   proofs: ["prf:component-vacuum-sheaf"],
   tags: ["causal", "chirality", "sheaf", "component", "filtration"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21255." },
     {
       kind: "status",
       date: "2026-12-28",

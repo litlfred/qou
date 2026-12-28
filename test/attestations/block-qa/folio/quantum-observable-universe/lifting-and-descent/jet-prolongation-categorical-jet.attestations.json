@@ -349,6 +349,22 @@
         "reviewed_at": "2026-12-08T00:06:48.974Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, proof and MathlibExt/JetModuleSplitting.lean. jetRetract_comp_jetSection (r o l = id, both R-algebra maps by construction), jet_split, ker_jetRetract (ker r = image of I) and kaehlerEquivKerJetRetract (ker r = I/I^2 = Omega) cover every clause, for any commutative R-algebra S."
+      },
+      {
+        "field_hash": {
+          "md": "3b05ca4547f1",
+          "ts": "576008e53fc6",
+          "lean": "2d6af1296be0",
+          "lean_statement": "5e20cfffa739"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0804733f3edd338a969f76e3b1a08d78fc5550e9",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [

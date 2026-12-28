@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-component-vacuum-sheaf",
     "papers/quantum-observable-universe/blocks/prop-causal-chirality-sheaf"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.ComponentVacuum.component_vacuum_every_item",
   "text": "component-vacuum-sheaf-proof.md",
   "provenance": "authored"
 }
