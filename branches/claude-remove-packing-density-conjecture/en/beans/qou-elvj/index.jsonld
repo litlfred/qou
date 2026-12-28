@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elvj",
+  "dcterms:title": "One Lean theorem stating every item: eight pages (q-heat, fibre functors, singlet criterion, braid labellings, strand count, Hecke at two, hypercharge sign, closure order)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T05:32:00Z",
+  "dcterms:modified": "2026-12-28T05:32:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elvj--one-lean-theorem-eight-pages.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21205.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading (signed 2026-12-28 at 75af8c75d0, on 1 clause); owner card; merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 75af8c75d0, the changes against 1eee0659fc: the eight pages against the eight `*_every_item` statements and the definitions they use. I compiled the eight files and what they build on, and two files that import the hypercharge file (not the importers of `ClassicalMarkovTrace` and `SpecialUnitary`, where only new theorems were added). Each of the eight theorems uses only propext, Classical.choice and Quot.sound.\n\n- Item 4 of `fibre-functors-from-forms`: `formOf` and `coformOf` are the right reading. They pass through the tensor and unit isomorphisms of the functor, so they are its values on the cap and the cup in the basis b.\n- `classical-closure-order`: the cost as points minus cycles, with fixed points counted, and as the least number of transpositions, is what the page says.\n- The changed Scope sentence of `hecke-algebra-at-two-counts-flags` is true.\n\nOne clause, on item 1 of `fibre-functors-from-forms`: the page gives F(cap)(e_a ⊗ e_b) = E_ab. The theorem gives the values in some coordinates of F(2) that are not tied to the tensor structure of F, and only says separately that a tensor structure exists. It should say that the `formOf` and `coformOf` of F in a basis are E and its inverse, the same reading as in item 4. Proof: `formOf_formFunctor` in `/mnt/project-files/second-readings/form-functor-values.lean`, which compiles against this head with the three standard axioms. No page text has to change.\n\n**Clause settled, read at c6e1c62a94.** Item 1 of `fibre_functors_from_forms_every_item` now gives a monoidal functor and a basis in which `formOf` is E and `coformOf` is its inverse. I compiled the seven modules of the batch at this head; this theorem uses only the three standard axioms. Among the files of the batch, only this Lean file differs from the head read before."
+}

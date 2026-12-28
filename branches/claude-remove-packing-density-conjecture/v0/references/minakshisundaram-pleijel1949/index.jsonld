@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/minakshisundaram-pleijel1949",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Some properties of the eigenfunctions of the Laplace-operator on Riemannian manifolds",
+  "dcterms:creator": [
+    "Minakshisundaram, S.",
+    "Pleijel, Å."
+  ],
+  "dcterms:issued": "1949",
+  "dcterms:isPartOf": "Canadian Journal of Mathematics",
+  "bibo:volume": "1",
+  "bibo:issue": "3",
+  "bibo:pages": "242-256",
+  "bibo:doi": "10.4153/CJM-1949-021-5",
+  "dcterms:identifier": "https://doi.org/10.4153/CJM-1949-021-5"
+}

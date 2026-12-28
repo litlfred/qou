@@ -1,0 +1,30 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/simulators.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/remove-packing-density-conjecture",
+    "sha": "34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea",
+    "pr": "claude/remove-packing-density-conjecture",
+    "run": "52238437048"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/simulators",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "simulators",
+      "path": "simulators/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/simulations"
+      ],
+      "description": "The interactive simulations: one HTML page per simulator, each the page of a `sim:` content block, with its runtime, engines and provenance helpers under lib/ and the generated registry index.json (bun scripts/simulators-index.ts). The site lists them on the Simulations page, en/simulations/, beside the built double-slit simulations. The kind is `typologies/simulations.json`.",
+      "readmePath": "simulators/README.md",
+      "fileCount": 53,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/simulators"
+    }
+  ]
+}

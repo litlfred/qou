@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/symanzik1983",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Continuum limit and improved action in lattice theories: (I). Principles and φ⁴ theory",
+  "dcterms:creator": [
+    "Symanzik, K."
+  ],
+  "dcterms:issued": "1983",
+  "dcterms:isPartOf": "Nuclear Physics B",
+  "bibo:volume": "226",
+  "bibo:issue": "1",
+  "bibo:pages": "187-204",
+  "bibo:doi": "10.1016/0550-3213(83)90468-6",
+  "dcterms:identifier": "https://doi.org/10.1016/0550-3213(83)90468-6"
+}

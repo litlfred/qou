@@ -1,0 +1,26 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/hasse1936",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Theorie der höheren Differentiale in einem algebraischen Funktionenkörper",
+  "dcterms:creator": [
+    "Hasse, Helmut"
+  ],
+  "dcterms:issued": "1936",
+  "dcterms:isPartOf": "Journal für die reine und angewandte Mathematik",
+  "bibo:volume": "175",
+  "bibo:pages": "50-54"
+}

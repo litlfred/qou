@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/williams2004-llr",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Progress in Lunar Laser Ranging Tests of Relativistic Gravity",
+  "dcterms:creator": [
+    "Williams, James G.",
+    "Turyshev, Slava G.",
+    "Boggs, Dale H."
+  ],
+  "dcterms:issued": "2004",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "93",
+  "bibo:pages": "261101",
+  "bibo:doi": "10.1103/PhysRevLett.93.261101",
+  "dcterms:identifier": "https://arxiv.org/abs/gr-qc/0411113"
+}

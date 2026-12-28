@@ -1,0 +1,216 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0605314v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0605314v1#proposition:6.5",
+   "kind": "proposition",
+   "number": "6.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HabiroReducedJones.lean",
+      "line": 115
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HabiroReducedJones",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HabiroReducedJones/QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+     "description": {
+      "layer": "L2",
+      "text": "**`J_K(V_d)` is determined modulo `{2d+1}_{2d}` by `J_K(V_0), …, J_K(V_{d-1})`.** If two knots\nhave the same first `d` values, their values at `d` differ by an element of `{2d+1}_{2d} ℤ[q^{±1}]`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "coloured Jones polynomials modulo the lower ones",
+   "section": "The reduced Jones polynomials of knots",
+   "sectionFile": "sections/sec-023-62-the-reduced-jones-polynomials-of-knots.md",
+   "excerpt": {
+    "text": "If K is a knot, then for each n the n-th coloured Jones polynomial J_K(V_n) is determined modulo {2n+1}_{2n} by J_K(V_0), ..., J_K(V_{n-1}).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0605314v1/proposition-6-5.png",
+    "page": 22,
+    "width": 805,
+    "height": 405,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0605314v1#lemma:8.5",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "8.5",
+    "pages": "29-30",
+    "block": "lem-sec-031-01"
+   },
+   {
+    "claim": "arxiv-math-0605314v1#lemma:8.7",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "8.7",
+    "pages": "30-31",
+    "block": "lem-sec-032-01"
+   },
+   {
+    "claim": "arxiv-math-0605314v1#lemma:8.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "8.8",
+    "pages": "30-31",
+    "block": "lem-sec-032-02"
+   },
+   {
+    "claim": "arxiv-math-0605314v1#proposition:12.14",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "12.14",
+    "pages": "44-45",
+    "block": "prop-sec-053-01"
+   },
+   {
+    "claim": "arxiv-math-0605314v1#proposition:6.5",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "6.5",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HabiroReducedJones/QOU.BraidKnot.HabiroReducedJones.jonesV_congr"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 4
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 50,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/mass-habiro-plancherel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/HabiroKnot",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/MathlibExt/HabiroKnot"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/Transcendental"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+    },
+    {
+     "path": "folio/speculative-open-problems/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea/folio/speculative-open-problems/introduction"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "A unified Witten-Reshetikhin-Turaev invariant for integral homology spheres",
+  "reference": "habiro2004",
+  "authors": [
+   "Kazuo Habiro"
+  ],
+  "issued": "2008",
+  "container": "Inventiones Mathematicae",
+  "url": "https://arxiv.org/abs/math/0605314"
+ }
+}

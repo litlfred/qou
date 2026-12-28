@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:left-right-one-coupling-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-left-right-one-coupling-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:left-right-one-coupling-comparison",
+  "kind": "remark",
+  "title": "Comparison: the value 3/8 run down to the Z mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free",
+    "papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel",
+    "papers/quantum-observable-universe/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/rem-weinberg-rg-and-strange-meson-channel-comparison",
+    "papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-left-right-one-coupling",
+  "cites": [
+    "references/pdg2024",
+    "references/chamseddine-connes-1997"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification",
+    "left-right",
+    "comparison"
+  ],
+  "text": "left-right-one-coupling-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-left-right-one-coupling-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:left-right-one-coupling-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-left-right-one-coupling-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:left-right-one-coupling-comparison">en/quantum-observable-universe/#rem:left-right-one-coupling-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.92</span> <strong>Comparison: the value 3/8 run down to the Z mass.</strong> This remark compares with measured couplings. Nothing here enters a proof. Suppose that all gauge couplings are equal at one high energy, so that <code class="language-math math-inline">\sin^2\theta_W = \tfrac38</code> there. What does this give at the <code class="language-math math-inline">Z</code> mass?</p>
+<ul>
+<li><em>With colour, isospin and hypercharge alone, and one Higgs doublet, the one-loop value is too low.</em> Put the slopes of the Standard Model into item 1 of <a href="../../../../../en/quantum-observable-universe/#prop:btest-weinberg-unification-scale-free">the two-stage law</a> with <code class="language-math math-inline">f = 0</code>. At one loop this gives <code class="language-math math-inline">402\,\sin^2\theta_W = 69 + 218\,\alpha_{\mathrm{EM}}/\alpha_s</code>, with all quantities at <code class="language-math math-inline">M_Z</code>. The number of generations cancels. The measured couplings give <code class="language-math math-inline">\sin^2\theta_W \approx 0.2076</code>, as noted <a href="../../../../../en/quantum-observable-universe/#rem:weinberg-rg-and-strange-meson-channel-comparison">in an earlier comparison</a>, against the measured <code class="language-math math-inline">0.23122(4)</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>. Chamseddine and Connes start from the same value <code class="language-math math-inline">\tfrac38</code> and find <code class="language-math math-inline">0.206</code> to <code class="language-math math-inline">0.210</code> <span class="cite" data-keys="chamseddine-connes-1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chamseddine-connes-1997/">Chamseddine and Connes 1997</a>]</span>. The gap is about a tenth of the value, and the error of <code class="language-math math-inline">\alpha_s</code> is far too small to close it.</li>
+<li><em>With a left--right stage the measured value can be reached.</em> The stage begins at an energy <code class="language-math math-inline">M_R</code>, which is one more number. The higher energy at which all couplings meet is then found together with it. Take the content with one bidoublet and one pair of doublets. Then the measured couplings, with <a href="../../../../../en/quantum-observable-universe/#conj:wz-carrier-fibre-surface-mass">the paper's value of <code class="language-math math-inline">M_Z</code></a>, require <code class="language-math math-inline">\log_{10}(M_R/\mathrm{GeV}) \approx 10.7</code> at one loop and <code class="language-math math-inline">11.0</code> at two loops. Here <code class="language-math math-inline">M_R</code> is computed from the measured angle. So the agreement tests neither <code class="language-math math-inline">\tfrac38</code> nor the stage.</li>
+</ul>
+<p>No proved statement of the paper gives <code class="language-math math-inline">M_R</code>. <a href="../../../../../en/quantum-observable-universe/#ident:two-stage-weinberg-chiral-threshold-rg">The threshold identification</a> tries <code class="language-math math-inline">M_R = M_Z(q_0^2 - 1)^{-14}</code>, but the exponent <code class="language-math math-inline">14</code> is a fit. Until <code class="language-math math-inline">M_R</code> is derived, <code class="language-math math-inline">\tfrac38</code> is a value at high energy, and it is not a prediction of the measured angle. Yukawa couplings and mass splittings at the thresholds are not included.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/left-right-one-coupling-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:left-right-one-coupling-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Comparison: the value 3/8 run down to the Z mass</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-left-right-one-coupling</li><li>papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free</li><li>papers/quantum-observable-universe/blocks/thm-weinberg-rg-and-strange-meson-channel</li><li>papers/quantum-observable-universe/blocks/ident-two-stage-weinberg-chiral-threshold-rg</li><li>papers/quantum-observable-universe/blocks/rem-weinberg-rg-and-strange-meson-channel-comparison</li><li>papers/quantum-observable-universe/blocks/conj-wz-carrier-fibre-surface-mass</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-left-right-one-coupling</dd>
+<dt>cites</dt><dd><ul><li>references/pdg2024</li><li>references/chamseddine-connes-1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>weinberg-angle</li><li>unification</li><li>left-right</li><li>comparison</li></ul></dd>
+<dt>text</dt><dd>left-right-one-coupling-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
