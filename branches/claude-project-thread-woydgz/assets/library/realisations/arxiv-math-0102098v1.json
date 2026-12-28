@@ -1,0 +1,224 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0102098v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0102098v1#theorem:3.9",
+   "kind": "theorem",
+   "number": "3.9",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.OrientedSkein.OS.morton_powerSum_skein",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/MortonPowerSums.lean",
+      "line": 59
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.OS.MortonPowerSums",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.MortonPowerSums/QOU.OrientedSkein.OS.morton_powerSum_skein",
+     "description": {
+      "layer": "L2",
+      "text": "**Morton 2001, Theorem 3.9, in the Homfly skein**:\n`ψ_n(P_m) - ψ_0(P_m) = (s^m - s^{-m}) v^{-m} ∑_j T(j)^m`, with `q = s` and `t = v⁻¹`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "13-16",
+   "section": "Symmetric functions of the Murphy operators.",
+   "sectionFile": "sections/sec-005-32-symmetric-functions-of-the-murphy-operators.md",
+   "excerpt": {
+    "text": "For any n we have ψn(Pm) −ψ0(Pm) = (sm −s−m)v−m n X j=1 T(j)m. This is particularly satisfactory in that Pm itself arises as a power sum, although not of any identiﬁable objects in the ring C itself. Since any element X ∈C+ can be written as a polynomial in {Pm} we can then express ψ(X) as a symmetric function of the Murphy operators T(j). It is useful to be able to write the elements ψ(hi) in ter",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-math-0102098v1#theorem:4.1",
+   "kind": "theorem",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.OrientedSkein.OS.morton_annulus_comm",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/OS/MortonAnnulus.lean",
+      "line": 439
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.OS.MortonAnnulus",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.MortonAnnulus/QOU.OrientedSkein.OS.morton_annulus_comm",
+     "description": {
+      "layer": "L2",
+      "text": "**Morton 2001, Theorem 4.1: the algebra `𝒜` is commutative.**"
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "17-18",
+   "section": "Algebraic properties of A.",
+   "sectionFile": "sections/sec-007-41-algebraic-properties-of-a.md",
+   "excerpt": {
+    "text": "The algebra A is commutative.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0102098v1#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:2.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-8"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-10"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#corollary:3.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.4",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#corollary:3.8",
+    "kind": "corollary",
+    "status": "none",
+    "number": "3.8",
+    "pages": "10-13"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:3.9",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "3.9",
+    "pages": "13-16",
+    "lean": [
+     {
+      "name": "QOU.OrientedSkein.OS.morton_powerSum_skein",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.MortonPowerSums/QOU.OrientedSkein.OS.morton_powerSum_skein"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "4.1",
+    "pages": "17-18",
+    "lean": [
+     {
+      "name": "QOU.OrientedSkein.OS.morton_annulus_comm",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.OS.MortonAnnulus/QOU.OrientedSkein.OS.morton_annulus_comm"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "17-18"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#theorem:4.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.3",
+    "pages": "18-21"
+   },
+   {
+    "claim": "arxiv-math-0102098v1#corollary:4.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4",
+    "pages": "18-21"
+   }
+  ],
+  "tally": {
+   "proved": 2,
+   "none": 12
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d27809c83b6fd0d734319917cb52bf50259cbd0e/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d27809c83b6fd0d734319917cb52bf50259cbd0e/folio/quantum-observable-universe/knots-particles-confinement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Skein theory and the Murphy operators",
+  "reference": "morton-2001-skein-murphy",
+  "authors": [
+   "Hugh R. Morton"
+  ],
+  "issued": "2001",
+  "url": "https://arxiv.org/abs/math/0102098"
+ }
+}
