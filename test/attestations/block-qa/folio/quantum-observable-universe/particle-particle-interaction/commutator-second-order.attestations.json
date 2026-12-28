@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/commutator-second-order",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/commutator-second-order"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a882667d741e",
+          "ts": "8cfaeb3de8b3",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "commutator_sub_one: same identity for units of any ring."
+      },
+      {
+        "field_hash": {
+          "md": "eeae8cf5bb96",
+          "ts": "8cfaeb3de8b3",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "commutator_sub_one: same identity for units of any ring."
+      }
+    ]
+  }
+}

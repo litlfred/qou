@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-bond-as-curvature",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bond-as-curvature",
+  "kind": "remark",
+  "title": "The bond as curvature",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-commutator-second-order",
+    "papers/quantum-observable-universe/blocks/prop-bond-commutator-of-meetings"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/lem-commutator-second-order",
+  "tags": [
+    "curvature",
+    "nucleon-bond"
+  ],
+  "text": "bond-as-curvature.md",
+  "provenance": "authored"
+}

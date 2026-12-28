@@ -297,7 +297,7 @@ theorem colour_sideBySide {w : Word} (h : SideBySide 3 w) (c : ℕ → ℤ) (hc 
 
 /-- **Sixteen is reached by the bond of the paper**, and that word meets every condition of `sixteen_le_of_joined`. -/
 theorem bond_spec : bond.length = 16 ∧ after (first 3) bond = first 3 ∧ net (first 3) bond = 0 ∧ Joined 3 bond ∧
-    del (first 3) bond = nucleon ∧ BraidEq (del (fun j => !first 3 j) bond) nucleon := by
+    del (first 3) bond = nucleon ∧ del (fun j => !first 3 j) bond = nucleon := by
   refine ⟨by decide, ?_, by decide +kernel, ?_, by decide +kernel, ?_⟩
   · funext j
     by_cases hj : j < 6
@@ -317,8 +317,12 @@ theorem bond_spec : bond.length = 16 ∧ after (first 3) bond = first 3 ∧ net 
     have h1 := congrFun (colour_braidEq he fun j => if j = 4 then 1 else 0) 2
     rw [colour_sideBySide hw' _ (fun j hj => by simp; omega) 2 (by omega)] at h1
     revert h1; decide +kernel
-  · have h' : del (fun j => !first 3 j) bond = nucleon := by decide +kernel
-    rw [h']; exact Relation.EqvGen.refl _
+  · decide +kernel
+
+/-- The core of a nucleon is unlinked in pairs, and it is not trivial. -/
+theorem nucleon_core : ZeroLinking nucleon ∧ ¬ BraidEq nucleon [] := by
+  refine ⟨?_, nucleon_not_trivial⟩
+  unfold ZeroLinking; decide +kernel
 
 /-- **The joined pair of nucleons.** At least sixteen crossings, and the two cores with the bond between them reach sixteen
 and satisfy every hypothesis of the bound. -/
@@ -327,8 +331,11 @@ theorem two_nucleons :
       ZeroLinking (del (first 3) w) → ¬ BraidEq (del (first 3) w) [] →
       ZeroLinking (del (fun j => !first 3 j) w) → ¬ BraidEq (del (fun j => !first 3 j) w) [] → 16 ≤ w.length) ∧
     BraidEq bonded bond ∧ bond.length = 16 ∧ after (first 3) bond = first 3 ∧ net (first 3) bond = 0 ∧
-      Joined 3 bond ∧ del (first 3) bond = nucleon ∧ BraidEq (del (fun j => !first 3 j) bond) nucleon :=
-  ⟨fun _ h1 h2 h3 h4 h5 h6 h7 => sixteen_le_of_joined h1 h2 h3 h4 h5 h6 h7, bonded_eq_bond, bond_spec⟩
+      Joined 3 bond ∧ del (first 3) bond = nucleon ∧ del (fun j => !first 3 j) bond = nucleon ∧
+      ZeroLinking nucleon ∧ ¬ BraidEq nucleon [] := by
+  obtain ⟨b1, b2, b3, b4, b5, b6⟩ := bond_spec
+  exact ⟨fun _ h1 h2 h3 h4 h5 h6 h7 => sixteen_le_of_joined h1 h2 h3 h4 h5 h6 h7, bonded_eq_bond, b1, b2, b3, b4, b5, b6,
+    nucleon_core⟩
 
 /-- Both cores with no crossing between them. -/
 def apart : Word := triple 0 ++ triple 3
@@ -339,8 +346,8 @@ theorem apart_least :
     (∀ w : Word, ZeroLinking (del (first 3) w) → ¬ BraidEq (del (first 3) w) [] →
       ZeroLinking (del (fun j => !first 3 j) w) → ¬ BraidEq (del (fun j => !first 3 j) w) [] → 12 ≤ w.length) ∧
     apart.length = 12 ∧ SideBySide 3 apart ∧ del (first 3) apart = nucleon ∧
-      del (fun j => !first 3 j) apart = nucleon := by
-  refine ⟨fun w hA hA' hB hB' => ?_, by decide, ?_, by decide +kernel, by decide +kernel⟩
+      del (fun j => !first 3 j) apart = nucleon ∧ ZeroLinking nucleon ∧ ¬ BraidEq nucleon [] := by
+  refine ⟨fun w hA hA' hB hB' => ?_, by decide, ?_, by decide +kernel, by decide +kernel, nucleon_core⟩
   · have h1 : 6 ≤ (del (first 3) w).length := by
       by_contra h; exact hA' (short_trivial hA (by omega))
     have h2 : 6 ≤ (del (fun j => !first 3 j) w).length := by

@@ -1,0 +1,3 @@
+The bond is a braid, and a braid has no number attached to it until its crossings act on states. This section lets the crossings act on the colour states of six :refterm[quark]{#quark} strands that are colourless together, and asks for the amplitude to find both :refterm[nucleons]{#nucleon} colourless again.
+
+Crossings inside a colourless nucleon act by a scalar, because a colour singlet is an [eigenvector of its crossings](#prop:colour-singlet-flavour-generator). The cores of the two nucleons therefore drop out, and only the strands between the nucleons are seen. The section computes the reading for the bond, for its mirror and for a single loop.

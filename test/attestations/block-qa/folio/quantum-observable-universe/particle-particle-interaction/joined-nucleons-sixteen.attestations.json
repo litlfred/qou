@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/joined-nucleons-sixteen",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/joined-nucleons-sixteen"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e73d08b5be75",
+          "ts": "bf3e5c8090a1",
+          "lean": "cf9597abbb6f",
+          "lean_statement": "6a7ba10411e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "two_nucleons: item 1 is the bound with the same hypotheses; item 2 is the braid equality, length 16 and every hypothesis, with both deletions equal to the core."
+      },
+      {
+        "field_hash": {
+          "md": "9fccff98bb79",
+          "ts": "bf3e5c8090a1",
+          "lean": "cf9597abbb6f",
+          "lean_statement": "6a7ba10411e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "two_nucleons: item 1 is the bound with the same hypotheses; item 2 is the braid equality, length 16 and every hypothesis, with both deletions equal to the core."
+      }
+    ]
+  }
+}

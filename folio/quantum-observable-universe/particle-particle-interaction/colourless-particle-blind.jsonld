@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:colourless-particle-blind",
+  "kind": "proposition",
+  "title": "A colourless particle feels no whole meeting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/def-categorical-interaction",
+    "papers/quantum-observable-universe/blocks/prop-categorical-interaction-calculus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colourless-particle-blind"
+  ],
+  "cites": [
+    "references/joyal1993"
+  ],
+  "tags": [
+    "key-result",
+    "interaction",
+    "ribbon",
+    "colour-singlet"
+  ],
+  "leanRef": "qou:QOU.BondCommutator.colourless_blind",
+  "text": "colourless-particle-blind.md",
+  "provenance": "authored"
+}

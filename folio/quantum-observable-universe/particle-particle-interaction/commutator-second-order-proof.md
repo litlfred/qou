@@ -1,0 +1,1 @@
+Subtracting $1$ from an element does not change its commutator in the :refterm[ring]{#ring}, because $1$ commutes with everything: $(s-1)(t-1) - (t-1)(s-1) = st - ts$. Multiply on the right by $s^{-1}t^{-1} = (ts)^{-1}$. The first term becomes $s\,t\,s^{-1}t^{-1} = [s, t]$ and the second becomes $1$. $\square$

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-two-nucleon-reading-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-nucleon-reading-order",
+  "kind": "proof",
+  "title": "The bond reads below side by side, its mirror above",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/cor-two-nucleon-reading-order",
+    "papers/quantum-observable-universe/blocks/prop-two-nucleon-readings"
+  ],
+  "leanRef": "qou:QOU.TwoParticleReading.nucleon_order",
+  "text": "two-nucleon-reading-order-proof.md",
+  "provenance": "authored"
+}

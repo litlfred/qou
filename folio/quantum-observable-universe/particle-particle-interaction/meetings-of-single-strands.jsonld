@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-meetings-of-single-strands",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:meetings-of-single-strands",
+  "kind": "remark",
+  "title": "Meetings of single strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-colourless-particle-blind",
+  "tags": [
+    "interaction",
+    "convention"
+  ],
+  "text": "meetings-of-single-strands.md",
+  "provenance": "authored"
+}

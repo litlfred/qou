@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/facing-loop-reading",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/facing-loop-reading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "79389e8457b4",
+          "ts": "94d4021fefe0",
+          "lean": "afecd3ea7273",
+          "lean_statement": "57318f984fd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "one_loop: q = u^3 and p = v^3 with u v = 1 and u > 0; two readings and two inequalities."
+      },
+      {
+        "field_hash": {
+          "md": "d47ba00a5c83",
+          "ts": "94d4021fefe0",
+          "lean": "afecd3ea7273",
+          "lean_statement": "57318f984fd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "one_loop: q = u^3 and p = v^3 with u v = 1 and u > 0; two readings and two inequalities."
+      }
+    ]
+  }
+}

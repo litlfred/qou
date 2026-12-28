@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-two-nucleon-readings",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-nucleon-readings",
+  "kind": "proposition",
+  "title": "The colour readings of two nucleons",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-colourless-pair-reading",
+    "papers/quantum-observable-universe/blocks/prop-bond-commutator-of-meetings"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-two-nucleon-readings"
+  ],
+  "tags": [
+    "key-result",
+    "nucleon-bond",
+    "colour-singlet",
+    "reading"
+  ],
+  "leanRef": "qou:QOU.TwoParticleReading.nucleon_readings",
+  "text": "two-nucleon-readings.md",
+  "provenance": "authored"
+}

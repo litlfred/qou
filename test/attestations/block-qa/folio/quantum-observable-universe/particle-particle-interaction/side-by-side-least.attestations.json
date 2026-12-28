@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/side-by-side-least",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/side-by-side-least"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f6ce7029ec3a",
+          "ts": "69d4f3550e6e",
+          "lean": "cf9597abbb6f",
+          "lean_statement": "6a7ba10411e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "apart_least: bound 12, length 12, side by side, each deletion is the core, and the core is unlinked and not trivial."
+      },
+      {
+        "field_hash": {
+          "md": "417d53f36abd",
+          "ts": "69d4f3550e6e",
+          "lean": "cf9597abbb6f",
+          "lean_statement": "6a7ba10411e8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "apart_least: bound 12, length 12, side by side, each deletion is the core, and the core is unlinked and not trivial."
+      }
+    ]
+  }
+}

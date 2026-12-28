@@ -1,0 +1,3 @@
+The three readings differ by multiples of $h^3$. A single meeting differs from the identity in first order in $h$, and [the commutator of two meetings](#lem:commutator-second-order) in second order. The second order does not reach the reading: two colourless :refterm[nucleons]{#nucleon} first feel each other in third order. Near $q = 1$, where $h$ is small, the effect of the bond on colourless nucleons is weak compared with the effect of one meeting on coloured strands.
+
+The reading counts colour only. It is not an energy, and it does not distinguish a :refterm[proton]{#proton} from a :refterm[neutron]{#neutron}.

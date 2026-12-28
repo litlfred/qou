@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particle-particle-interaction/bond-stokes-cell",
+    "path": "folio/quantum-observable-universe/particle-particle-interaction/bond-stokes-cell"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a86a52fe096b",
+          "ts": "8a67436d5bcb",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "bond_stokes: conjunct 1 is one cell for all i j, conjunct 2 the m by n grid; the product order and the paths g_ij match GridStokes.surface."
+      },
+      {
+        "field_hash": {
+          "md": "96250fa76858",
+          "ts": "8a67436d5bcb",
+          "lean": "116a110fa146",
+          "lean_statement": "c116566c2a06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17c7020bd2616bfc6e1db1360e89f60c40c009ef",
+        "evidence": "bond_stokes: conjunct 1 is one cell for all i j, conjunct 2 the m by n grid; the product order and the paths g_ij match GridStokes.surface."
+      }
+    ]
+  }
+}

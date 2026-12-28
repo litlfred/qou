@@ -163,6 +163,7 @@ export default paper({
     chapterRef({ dir: "mass-theory" }), // 12A Mass Analysis: pre-Archimedean Wedderburn, transfer and skein spine
     chapterRef({ dir: "mass-habiro-plancherel" }), // 12B Habiro completion, Plancherel–Wenzl measure and the crystal tower
     chapterRef({ dir: "mass-archimedean-realisation" }), // 12C post-wall Archimedean period and three-calibration realisation
+    chapterRef({ dir: "particle-particle-interaction" }), // Two particles: the pairing, the nucleon bond as a commutator of two meetings, its colour reading, the cost of joining
     chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
     chapterRef({ dir: "molecular-construction" }), // Molecular braids: H₂ → benzene
     chapterRef({ dir: "organic-chemistry" }), // Organic chemistry (covalent / Hopf-ring)
