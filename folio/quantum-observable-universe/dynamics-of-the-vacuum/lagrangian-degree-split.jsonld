@@ -24,7 +24,7 @@
     "degree-split",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.categoricalHamiltonianVel_eq",
+  "leanRef": "qou:QOU.Core.CategoricalHamiltonianLegendre.degree_split_every_item",
   "text": "lagrangian-degree-split.md",
   "provenance": "authored"
 }

@@ -530,9 +530,32 @@ theorem one_not_mem_gW [Nontrivial R] (h : R) : (1 : M6 R) ∉ gW h := by
   rw [this, elem_mem_gW_iff]
   simp
 
+/-- The commutator of any two elements of `H₃` has no `T_e`-coefficient: it lies in `𝔤_W`. -/
+theorem commutator_mem_gW (h : R) (c d : Fin 6 → R) :
+    elem h c * elem h d - elem h d * elem h c ∈ gW h := by
+  have split : ∀ c : Fin 6 → R, ∃ x ∈ gW h, elem h c = c 0 • 1 + x := fun c => by
+    refine ⟨elem h (Function.update c 0 0), (elem_mem_gW_iff h _).2 (by simp), ?_⟩
+    simp only [elem, Function.update_self, zero_smul, zero_add,
+      Function.update_of_ne (show (1 : Fin 6) ≠ 0 by decide),
+      Function.update_of_ne (show (2 : Fin 6) ≠ 0 by decide),
+      Function.update_of_ne (show (3 : Fin 6) ≠ 0 by decide),
+      Function.update_of_ne (show (4 : Fin 6) ≠ 0 by decide),
+      Function.update_of_ne (show (5 : Fin 6) ≠ 0 by decide)]
+    abel
+  obtain ⟨x, hx, ex⟩ := split c
+  obtain ⟨y, hy, ey⟩ := split d
+  have : elem h c * elem h d - elem h d * elem h c = x * y - y * x := by
+    rw [ex, ey]
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_add,
+      smul_smul, mul_comm (d 0) (c 0)]
+    abel
+  rw [this]
+  exact gW_bracket_closed h hx hy
+
 /-- **Every item of the page.** `𝔤_W` contains `σ₀`, `σ₁`, `V`, is closed under the commutator and is
 the smallest such submodule; its five spanning elements are linearly independent; an element
-`∑ c_w T_w` lies in it exactly when `c_e = 0`; and `1` does not when the ring is nontrivial. -/
+`∑ c_w T_w` lies in it exactly when `c_e = 0`; the commutator of any two elements `∑ c_w T_w`,
+`∑ d_w T_w` lies in it; and `1` does not when the ring is nontrivial. -/
 theorem photon_trace_kernel_every_item (h : R) :
     (s0 h ∈ gW h ∧ s1 h ∈ gW h ∧ modelV h ∈ gW h ∧
       ∀ x ∈ gW h, ∀ y ∈ gW h, x * y - y * x ∈ gW h) ∧
@@ -544,11 +567,13 @@ theorem photon_trace_kernel_every_item (h : R) :
       x₄ • (s0 h * s1 h - s1 h * s0 h) + x₅ • (s0 h * s1 h * s0 h) = 0 →
       x₁ = 0 ∧ x₂ = 0 ∧ x₃ = 0 ∧ x₄ = 0 ∧ x₅ = 0) ∧
     (∀ c : Fin 6 → R, elem h c ∈ gW h ↔ c 0 = 0) ∧
+    (∀ c d : Fin 6 → R, elem h c * elem h d - elem h d * elem h c ∈ gW h) ∧
     (Nontrivial R → (1 : M6 R) ∉ gW h) :=
   ⟨⟨Submodule.subset_span (by simp [gens]), Submodule.subset_span (by simp [gens]),
       Submodule.subset_span (by simp [gens]), fun _ hx _ hy => gW_bracket_closed h hx hy⟩,
     fun S h0 h1 hV hbr => gW_le_of_bracket_closed h S h0 h1 hV hbr, rfl,
     fun _ _ _ _ _ hz => gW_basis_independent h hz, elem_mem_gW_iff h,
+    commutator_mem_gW h,
     fun _ => one_not_mem_gW h⟩
 
 end QOU.StandardModel.PhotonLieClosure

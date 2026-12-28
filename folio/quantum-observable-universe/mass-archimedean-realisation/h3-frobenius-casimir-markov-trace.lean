@@ -542,6 +542,99 @@ theorem blockElt_act (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsU
     | (ext <;> simp [actRefl, eTriv, eRefl, eSign, blockElt, invIdx, chiTriv, chiRefl, chiSign,
         Fin.sum_univ_succ, rT, r1, r2, hh] <;> grind)
 
+/-- `τ₀(x T_{w_j⁻¹})` is the coefficient of `T_{w_j}` in `x`. -/
+theorem coeff_dual (q : K) (x : V K) (j : Fin 6) : (mul q x (b (invIdx j))) 0 = x j := by
+  have h : ∀ i, (LT q i (b (invIdx j))) 0 = if i = j then 1 else 0 := fun i => by
+    rw [← mul_b]; exact tau0_dual q i j
+  simp [mul, h]
+
+/-- The `T_e`-coefficient of an element that acts by zero on the three blocks is zero. -/
+theorem coeff_zero_blocks (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q))
+    (y : V K) (ht : evalChar (chiTriv q) y = 0) (hs : evalChar (chiSign q) y = 0)
+    (hr : ∀ v, actRefl q y v = 0) : y 0 = 0 := by
+  have hc : evalChar (chiRefl q) y = (actRefl q y (1, 0)).1 + (actRefl q y (0, 1)).2 := by
+    have h := Ring.mul_inverse_cancel q hq
+    simp [evalChar, actRefl, chiRefl, Fin.sum_univ_succ, rT, r1, r2, hh]
+    grind
+  have hc0 : evalChar (chiRefl q) y = 0 := by rw [hc, hr, hr]; simp
+  have h0 : y 0 = ∑ i, y i * tau0val i := by simp [tau0val, Fin.sum_univ_succ]
+  have e : ∑ i, y i * tau0val i = evalChar (chiTriv q) y * (inv (q ^ 2 + 1) * inv (d3 q)) +
+      evalChar (chiRefl q) y * (q ^ 2 * inv (d3 q)) +
+      evalChar (chiSign q) y * (q ^ 6 * (inv (q ^ 2 + 1) * inv (d3 q))) := by
+    simp only [evalChar, Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [tau0_schur q hq h2 h3 i]; ring
+  rw [h0, e, ht, hs, hc0]; ring
+
+/-- An element that acts by zero on the three blocks is zero. -/
+theorem blocks_faithful (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q))
+    (x : V K) (ht : evalChar (chiTriv q) x = 0) (hs : evalChar (chiSign q) x = 0)
+    (hr : ∀ v, actRefl q x v = 0) : x = 0 := by
+  have hz : ∀ v, actRefl q (0 : V K) v = 0 := fun v => by simp [actRefl]
+  funext j
+  rw [← coeff_dual q x j]
+  refine coeff_zero_blocks q hq h2 h3 _ ?_ ?_ fun v => ?_
+  · rw [evalChar_triv_mul q hq, ht, zero_mul]
+  · rw [evalChar_sign_mul q hq, hs, zero_mul]
+  · rw [actRefl_mul q hq, hr]
+
+/-- Two elements with the same action on the three blocks are equal. -/
+theorem eq_of_blocks (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q))
+    (x y : V K) (ht : evalChar (chiTriv q) x = evalChar (chiTriv q) y)
+    (hs : evalChar (chiSign q) x = evalChar (chiSign q) y)
+    (hr : ∀ v, actRefl q x v = actRefl q y v) : x = y := by
+  have hl : ∀ χ : Fin 6 → K, evalChar χ (x - y) = evalChar χ x - evalChar χ y := fun χ => by
+    simp [evalChar, sub_mul, Finset.sum_sub_distrib]
+  refine sub_eq_zero.1 (blocks_faithful q hq h2 h3 _ (by rw [hl, ht, sub_self])
+    (by rw [hl, hs, sub_self]) fun v => ?_)
+  have : actRefl q (x - y) v = actRefl q x v - actRefl q y v := by
+    simp [actRefl, sub_smul, Finset.sum_sub_distrib]
+  rw [this, hr, sub_self]
+
+/-- The `e_λ` are orthogonal idempotents. -/
+theorem blockElt_orthogonal (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (d3 q)) :
+    (mul q (eTriv q) (eTriv q) = eTriv q ∧ mul q (eRefl q) (eRefl q) = eRefl q ∧
+      mul q (eSign q) (eSign q) = eSign q) ∧
+    mul q (eTriv q) (eRefl q) = 0 ∧ mul q (eTriv q) (eSign q) = 0 ∧
+      mul q (eRefl q) (eSign q) = 0 := by
+  obtain ⟨⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, ⟨c1, c2, c3⟩⟩ := blockElt_act q hq h2 h3
+  have z1 : ∀ χ : Fin 6 → K, evalChar χ 0 = 0 := fun χ => by simp [evalChar]
+  have z2 : ∀ v, actRefl q (0 : V K) v = 0 := fun v => by simp [actRefl]
+  have z3 : ∀ x : V K, actRefl q x 0 = 0 := fun x => by
+    have := actRefl_mul q hq x 0 0
+    rw [z2] at this
+    rw [← this, show mul q x 0 = 0 from ?_, z2]
+    funext j
+    have hL : ∀ i, LT q i (0 : V K) = 0 := fun i => by
+      fin_cases i <;> funext k <;> fin_cases k <;> simp [LT, L1, L2]
+    simp [mul, hL]
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> refine eq_of_blocks q hq h2 h3 _ _ ?_ ?_ fun v => ?_ <;>
+    simp [evalChar_triv_mul q hq, evalChar_sign_mul q hq, actRefl_mul q hq, a1, a2, a3, b1, b2, b3,
+      c1, c2, c3, z1, z2, z3]
+
+/-- `c_λ = q^{κ(λ)} ∏ [h_x]_q` and `dim_q λ = [3]_q! / ∏ [h_x]_q`, with `[2] = q + q⁻¹` and
+`[3] = q² + 1 + q⁻²`; hooks `3,2,1`, `3,1,1`, `3,2,1` and content sums `3, 0, -3`. -/
+theorem schur_hooks (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q)) :
+    let two := q + inv q
+    let three := q ^ 2 + 1 + inv q ^ 2
+    (q ^ 2 + 1) * d3 q = q ^ 3 * (three * two * 1) ∧
+      d3 q * inv q ^ 2 = three * 1 * 1 ∧
+      (q ^ 2 + 1) * d3 q * inv q ^ 6 = inv q ^ 3 * (three * two * 1) ∧
+      IsUnit two ∧ IsUnit three ∧
+      three * two * inv (three * two * 1) = 1 ∧ three * two * inv (three * 1 * 1) = two := by
+  have h := Ring.mul_inverse_cancel q hq
+  have u2 := (inv_two hq h2).1
+  have e3 : q ^ 2 + 1 + inv q ^ 2 = d3 q * inv q ^ 2 := by unfold d3; grind
+  have u3 : IsUnit (q ^ 2 + 1 + inv q ^ 2) := by
+    rw [e3]; exact h3.mul ((IsUnit.ringInverse hq).pow 2)
+  refine ⟨?_, ?_, ?_, u2, u3, ?_, ?_⟩
+  · unfold d3; grind
+  · unfold d3; grind
+  · unfold d3; grind
+  · rw [mul_one]; exact Ring.mul_inverse_cancel _ (u3.mul u2)
+  · have := Ring.mul_inverse_cancel _ u3
+    rw [mul_one, mul_one]; linear_combination (q + inv q) * this
+
 /-- **Items 1 to 5 of the page.** -/
 theorem h3_casimir_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
     (h3 : IsUnit (d3 q)) :
@@ -561,8 +654,14 @@ theorem h3_casimir_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
       evalChar (chiTriv q) (C0 q) = (q ^ 2 + 1) * d3 q ∧
       (∀ v, actRefl q (C0 q) v = (d3 q * inv q ^ 2 * 2) • v) ∧
       evalChar (chiSign q) (C0 q) = (q ^ 2 + 1) * d3 q * inv q ^ 6 ∧
-      ∀ i, tau0val i = chiTriv q i * (inv (q ^ 2 + 1) * inv (d3 q)) +
+      (∀ i, tau0val i = chiTriv q i * (inv (q ^ 2 + 1) * inv (d3 q)) +
         chiRefl q i * q ^ 2 * inv (d3 q) + chiSign q i * q ^ 6 * (inv (q ^ 2 + 1) * inv (d3 q))) ∧
+      -- `c_λ = q^κ ∏ [h]` and `dim_q λ = [3]! / ∏ [h]`, hooks `3,2,1`, `3,1,1`, `3,2,1`
+      let two := q + inv q
+      let three := q ^ 2 + 1 + inv q ^ 2
+      (q ^ 2 + 1) * d3 q = q ^ 3 * (three * two * 1) ∧ d3 q * inv q ^ 2 = three * 1 * 1 ∧
+        (q ^ 2 + 1) * d3 q * inv q ^ 6 = inv q ^ 3 * (three * two * 1) ∧ IsUnit two ∧ IsUnit three ∧
+        three * two * inv (three * two * 1) = 1 ∧ three * two * inv (three * 1 * 1) = two) ∧
     -- 2. the Markov weights
     ((∀ z i, tval q z i =
         yTriv q z * chiTriv q i + yRefl q z * chiRefl q i + ySign q z * chiSign q i) ∧
@@ -593,6 +692,10 @@ theorem h3_casimir_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
           ∀ v, actRefl q (eSign q) v = 0)) ∧
       (∀ x : V K, mul q x (eTriv q) = mul q (eTriv q) x ∧ mul q x (eRefl q) = mul q (eRefl q) x ∧
         mul q x (eSign q) = mul q (eSign q) x) ∧
+      ((mul q (eTriv q) (eTriv q) = eTriv q ∧ mul q (eRefl q) (eRefl q) = eRefl q ∧
+          mul q (eSign q) (eSign q) = eSign q) ∧
+        mul q (eTriv q) (eRefl q) = 0 ∧ mul q (eTriv q) (eSign q) = 0 ∧
+          mul q (eRefl q) (eSign q) = 0) ∧
       (∀ t : V K →ₗ[K] K, IsUnit (t (eTriv q)) → IsUnit (t (eRefl q)) → IsUnit (t (eSign q)) →
         t (inv (1 * t (eTriv q)) • eTriv q + inv ((q + inv q) * t (eRefl q)) • eRefl q +
           inv (1 * t (eSign q)) • eSign q) = inv 1 + inv (q + inv q) + inv 1) ∧
@@ -605,11 +708,12 @@ theorem h3_casimir_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
       ⟨?_, tr_comm q z, tr_markov q z⟩⟩,
     ⟨by rw [casimir_coords, e3], casimir_central_all q, ⟨evalChar_triv_mul q hq,
       evalChar_sign_mul q hq, actRefl_mul q hq⟩, casimir_triv q hq, casimir_refl q hq,
-      casimir_sign q hq, tau0_schur q hq h2 h3⟩,
+      casimir_sign q hq, tau0_schur q hq h2 h3, schur_hooks q hq h2 h3⟩,
     ⟨fun z => markov_weights q z hq h2 h3, yTriv_D q h2 h3, ?_, ySign_D q h2⟩,
     ⟨fun z => ?_, tr_casimir_D q hq h2, tr_casimir_D_sub q hq h2, tr_casimir_q1 _, ?_⟩,
     ⟨inv_qdim_sum_three q, inv_qdim_eq_schur_sum q hq h2 h3, inv_qdim_sum_three_D q hq h2⟩,
     ⟨blockElt_sum q hq h2 h3, blockElt_act q hq h2 h3⟩, blockElt_central q hq,
+    blockElt_orthogonal q hq h2 h3,
     fun t t1 t2 t3 => ?_, fun z => tr_blockElt q z hq h2 h3, ?_⟩
   · funext j; fin_cases j <;> simp [mul, b, Fin.sum_univ_succ, LT, L1, Pi.single_apply]
   · funext j; fin_cases j <;> simp [mul, b, Fin.sum_univ_succ, LT, L2, Pi.single_apply]

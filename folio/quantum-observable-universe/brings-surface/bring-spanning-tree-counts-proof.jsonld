@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bring-spanning-tree-counts"
   ],
+  "leanRef": "qou:QOU.Brings.SpanningTreeCount.spanning_trees_every_item",
   "text": "bring-spanning-tree-counts-proof.md",
   "provenance": "authored"
 }

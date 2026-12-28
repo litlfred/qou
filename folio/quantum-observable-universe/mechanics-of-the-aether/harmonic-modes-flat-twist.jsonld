@@ -26,7 +26,7 @@
     "flat-connection",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos",
+  "leanRef": "qou:QOU.FluidDynamics.TwistedHarmonic.flat_twist_every_item",
   "text": "harmonic-modes-flat-twist.md",
   "provenance": "authored"
 }

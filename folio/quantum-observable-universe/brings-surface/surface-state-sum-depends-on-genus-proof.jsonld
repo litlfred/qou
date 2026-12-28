@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-surface-state-sum-depends-on-genus"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.fhk_pachner_22_flip_invariance",
+  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.state_sum_every_item",
   "text": "surface-state-sum-depends-on-genus-proof.md",
   "provenance": "authored"
 }

@@ -5,7 +5,7 @@ export default proposition({
   title:
     "First-order contiguity recurrence for the Jackson first- and second-kind $q$-Bessel coefficients (fibre-level)",
   lean: {
-    ref: "qou:QBesselContiguityRecurrence.qbessel_first_kind_coeff_closed_form",
+    ref: "qou:QBesselContiguityRecurrence.jackson_every_item",
     validation: "validated",
   },
   uses: [],
@@ -13,6 +13,7 @@ export default proposition({
   cites: ["jackson1905"],
   tags: ["q-bessel", "su-q-1-1", "contiguity-recurrence", "fibre-level"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QBesselContiguityRecurrence.jackson_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21247." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration qbessel_first_kind_coeff_closed_form proves the first-kind uniqueness clause; the forward recurrences and the second-kind clause are proved separately as jacksonFirstCoeff_recurrence, jacksonSecondCoeff_recurrence and qbessel_second_kind_coeff_closed_form in the same file." },
     {
       kind: "note",

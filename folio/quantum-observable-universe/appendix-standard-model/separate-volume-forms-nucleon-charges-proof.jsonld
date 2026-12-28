@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-separate-volume-forms-nucleon-charges"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.ChargeVersusVolumeForms.fibre_charge",
+  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.separate_forms_every_item",
   "text": "separate-volume-forms-nucleon-charges-proof.md",
   "provenance": "authored"
 }

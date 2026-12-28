@@ -61,4 +61,40 @@ theorem bring_twisted_H1_pos (r : ℕ) (hr : 0 < r) (d0 : C0 →ₗ[K] C1) (d1 :
   rw [h0, h1, h2] at this
   refine ⟨by push_cast at this ⊢; linarith, by omega⟩
 
+/-- **Every item of the page.** For linear maps `C⁰ → C¹ → C²` of finitely generated modules over a
+domain, `rk ker d₁ - rk im d₀ ≥ rk C¹ - rk C⁰ - rk C²`; for the ranks `30r`, `60r`, `24r` of the
+Bring map the left side is at least `6r`, and positive for `r ≥ 1`. If `d₁ d₀ = 0`, the left side is
+the rank of `H¹ = ker d₁ / im d₀`, so this rank is at least `6r`. -/
+theorem flat_twist_every_item
+    (d0 : C0 →ₗ[K] C1) (d1 : C1 →ₗ[K] C2) :
+    ((Module.finrank K C1 : ℤ) - Module.finrank K C0 - Module.finrank K C2
+      ≤ (Module.finrank K (LinearMap.ker d1) : ℤ) - Module.finrank K (LinearMap.range d0)) ∧
+    (d1 ∘ₗ d0 = 0 →
+      (Module.finrank K (LinearMap.ker d1 ⧸ (LinearMap.range d0).submoduleOf (LinearMap.ker d1)) : ℤ) =
+        Module.finrank K (LinearMap.ker d1) - Module.finrank K (LinearMap.range d0)) ∧
+    ∀ r : ℕ, 1 ≤ r → Module.finrank K C0 = 30 * r → Module.finrank K C1 = 60 * r →
+      Module.finrank K C2 = 24 * r →
+      (6 * r : ℤ) ≤ (Module.finrank K (LinearMap.ker d1) : ℤ) - Module.finrank K (LinearMap.range d0) ∧
+      (d1 ∘ₗ d0 = 0 → 6 * r ≤
+        Module.finrank K (LinearMap.ker d1 ⧸ (LinearMap.range d0).submoduleOf (LinearMap.ker d1))) := by
+  have hq : d1 ∘ₗ d0 = 0 →
+      (Module.finrank K (LinearMap.ker d1 ⧸ (LinearMap.range d0).submoduleOf (LinearMap.ker d1)) : ℤ) =
+        Module.finrank K (LinearMap.ker d1) - Module.finrank K (LinearMap.range d0) := fun h => by
+    have hle : LinearMap.range d0 ≤ LinearMap.ker d1 := by
+      rintro _ ⟨x, rfl⟩; exact LinearMap.congr_fun h x
+    have hk : Module.rank K (LinearMap.ker d1) < Cardinal.aleph0 :=
+      (Submodule.rank_le _).trans_lt (Module.rank_lt_aleph0 K C1)
+    have h1 := Submodule.rank_quotient_add_rank
+      ((LinearMap.range d0).submoduleOf (LinearMap.ker d1))
+    have ha := (le_self_add.trans h1.le).trans_lt hk
+    have hb := (le_add_self.trans h1.le).trans_lt hk
+    have h2 := congrArg Cardinal.toNat h1
+    rw [Cardinal.toNat_add ha hb] at h2
+    change Module.finrank K _ + Module.finrank K _ = Module.finrank K _ at h2
+    rw [(Submodule.submoduleOfEquivOfLe hle).finrank_eq] at h2
+    omega
+  refine ⟨finrank_H1_lower d0 d1, hq, fun r hr h0 h1 h2 => ?_⟩
+  have h := (bring_twisted_H1_pos r hr d0 d1 h0 h1 h2).1
+  exact ⟨h, fun hd => by have := hq hd; omega⟩
+
 end QOU.FluidDynamics.TwistedHarmonic

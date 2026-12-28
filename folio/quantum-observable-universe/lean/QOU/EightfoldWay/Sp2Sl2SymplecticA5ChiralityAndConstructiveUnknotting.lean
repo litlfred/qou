@@ -10,6 +10,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 set_option autoImplicit false
 
@@ -1151,5 +1153,57 @@ theorem crossingChangesTo_iff_strandPerm_eq (w₁ w₂ : List BraidLetter3) :
     exact ⟨m + n, h₁.trans h₂.symm⟩
 
 end ConstructiveBraidUnknotting
+
+/-- **Every item of the sign page.** Let `f : S₅ → Rˣ` be a homomorphism and `ε = f (0 1)`. Then
+`ε² = 1`; a product of `n` transpositions goes to `1` if `n` is even and to `ε` if `n` is odd; so `f`
+is trivial on `A₅`, and it depends on the sign of the permutation only. -/
+theorem units_see_sign_every_item {R : Type*} [CommRing R] (f : Equiv.Perm (Fin 5) →* Rˣ) :
+    f (Equiv.swap 0 1) ^ 2 = 1 ∧
+    (∀ ts : List (Fin 5 × Fin 5), (∀ p ∈ ts, p.1 ≠ p.2) →
+      (Even ts.length → f (ts.map fun p => Equiv.swap p.1 p.2).prod = 1) ∧
+      (Odd ts.length → f (ts.map fun p => Equiv.swap p.1 p.2).prod = f (Equiv.swap 0 1))) ∧
+    (∀ g ∈ alternatingGroup (Fin 5), f g = 1) ∧
+    ∀ g h : Equiv.Perm (Fin 5), Equiv.Perm.sign g = Equiv.Perm.sign h → f g = f h := by
+  have hp : ∀ ts : List (Fin 5 × Fin 5),
+      (ts.map fun p => Equiv.swap p.1 p.2).prod = prodTranspositions5 ts := by
+    intro ts
+    induction ts with
+    | nil => rfl
+    | cons p rest ih => rcases p with ⟨x, y⟩; simp [prodTranspositions5, ih]
+  have hl : ∀ ts : List (Fin 5 × Fin 5), (∀ p ∈ ts, p.1 ≠ p.2) →
+      Equiv.Perm.sign (ts.map fun p => Equiv.swap p.1 p.2).prod = (-1) ^ ts.length := by
+    intro ts hts
+    induction ts with
+    | nil => simp
+    | cons p rest ih =>
+      have h1 := hts p List.mem_cons_self
+      simp only [List.map_cons, List.prod_cons, map_mul, Equiv.Perm.sign_swap h1, List.length_cons,
+        ih fun x hx => hts x (List.mem_cons_of_mem _ hx), pow_succ']
+  have hw : ∀ g : Equiv.Perm (Fin 5), ∃ ts : List (Fin 5 × Fin 5), (∀ p ∈ ts, p.1 ≠ p.2) ∧
+      (ts.map fun p => Equiv.swap p.1 p.2).prod = g := by
+    intro g
+    induction g using Equiv.Perm.swap_induction_on with
+    | one => exact ⟨[], by simp, rfl⟩
+    | swap_mul g x y hxy ih =>
+      obtain ⟨ts, h1, h2⟩ := ih
+      refine ⟨(x, y) :: ts, ?_, by simp [h2]⟩
+      intro p hp
+      rcases List.mem_cons.mp hp with rfl | h
+      · exact hxy
+      · exact h1 p h
+  have hA : ∀ g : Equiv.Perm (Fin 5), Equiv.Perm.sign g = 1 → f g = 1 := by
+    intro g hg
+    obtain ⟨ts, h1, rfl⟩ := hw g
+    rw [hl ts h1] at hg
+    rw [hp, s5_hom_to_units_even_odd_dichotomy f ts h1, if_pos]
+    by_contra ho
+    rw [(Nat.odd_iff.mpr (by omega) : Odd ts.length).neg_one_pow] at hg
+    exact absurd hg (by decide)
+  refine ⟨by rw [sq, ← map_mul, Equiv.swap_mul_self, map_one], fun ts hts => ⟨fun h => ?_, fun h => ?_⟩,
+    fun g hg => hA g (Equiv.Perm.mem_alternatingGroup.mp hg), fun g h e => ?_⟩
+  · rw [hp, s5_hom_to_units_even_odd_dichotomy f ts hts, if_pos (Nat.even_iff.mp h)]
+  · rw [hp, s5_hom_to_units_even_odd_dichotomy f ts hts, if_neg (by have := Nat.odd_iff.mp h; omega)]
+  · have := hA (g * h⁻¹) (by rw [map_mul, map_inv, e, mul_inv_cancel])
+    rwa [map_mul, map_inv, mul_inv_eq_one] at this
 
 end QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting

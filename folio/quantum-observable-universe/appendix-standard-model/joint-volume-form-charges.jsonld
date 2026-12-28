@@ -22,7 +22,7 @@
     "hypercharge",
     "volume-form"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.nucleon_joint",
+  "leanRef": "qou:QOU.EightfoldWay.JointVolumeForm.joint_forms_every_item",
   "text": "joint-volume-form-charges.md",
   "provenance": "authored"
 }

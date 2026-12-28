@@ -245,4 +245,28 @@ theorem twistedDerivation_cartan_unique (hpiv : 1 - (q : R) * u ∈ nonZeroDivis
 
 end cartanField
 
+/-- **Every item of the Cartan-functional page.** For every unit `u` the functional `ε − χ_u`
+satisfies the twisted Leibniz rule `φ(xy) = φ(x) χ_u(y) + ε(x) φ(y)`. If `1 − q u` is not a zero
+divisor and `1 − u` is a unit, the linear maps with this rule are exactly the scalar multiples of
+`ε − χ_u`, and each such `φ` is `φ(α) / (1 − u) · (ε − χ_u)`. -/
+theorem cartan_every_item (q u : Rˣ) :
+    (∀ x y : OqSU2 R q,
+      (counit q (x * y) - diagCharAlgHom q u (x * y)) =
+        (counit q x - diagCharAlgHom q u x) * diagCharAlgHom q u y +
+          counit q x * (counit q y - diagCharAlgHom q u y)) ∧
+    (1 - (q : R) * u ∈ nonZeroDivisors R → IsUnit (1 - (u : R)) → ∀ φ : OqSU2 R q →ₗ[R] R,
+      ((∀ x y : OqSU2 R q, φ (x * y) = φ x * diagCharAlgHom q u y + counit q x * φ y) →
+        φ = (φ (α q) * Ring.inverse (1 - (u : R))) •
+          ((counit q).toLinearMap - (diagCharAlgHom q u).toLinearMap)) ∧
+      ((∀ x y : OqSU2 R q, φ (x * y) = φ x * diagCharAlgHom q u y + counit q x * φ y) ↔
+        ∃ c : R, φ = c • ((counit q).toLinearMap - (diagCharAlgHom q u).toLinearMap))) := by
+  refine ⟨fun x y => epsSubChar_twisted q u x y, fun hp h1 φ =>
+    ⟨twistedDerivation_cartan_unique q u hp h1 φ, fun h =>
+      ⟨_, twistedDerivation_cartan_unique q u hp h1 φ h⟩, ?_⟩⟩
+  rintro ⟨c, rfl⟩ x y
+  have e := epsSubChar_twisted q u x y
+  simp only [LinearMap.smul_apply, smul_eq_mul]
+  rw [e]
+  ring
+
 end QOU.AlgebraicSubstrate.OqSU2

@@ -93,4 +93,65 @@ theorem append_pos (q qi : R) (hq : q * qi = 1) (hM : ∀ i j, M i j = M j i)
   simp [toWord, wordElt, List.map_append, List.prod_append, map_mul, offset,
     chiAlt_sig, chiSym_sig q qi hq]
 
+/-- **Every item of the writhe-ratio page.** Let `q` be a unit and `β` a braid word with `P` positive
+and `N` negative letters. The characters take the values `q` and `−q⁻¹` on `σ_i`, and
+1. `χ_alt(β) q^{2P} = (−1)^{P + N} χ_sym(β) q^{2N}`;
+2. `χ_sym(β)` is a unit and `χ_alt(β) = (−1)^{P + N} q^{−2(P − N)} χ_sym(β)`, so the ratio depends on
+   the length and the writhe of the word alone;
+3. one more positive letter multiplies `χ_alt` by `−q⁻¹` and `χ_sym` by `q`, so it multiplies the
+   ratio by `−q⁻²`. -/
+theorem writhe_ratio_every_item (q : Rˣ) (hM : ∀ i j, M i j = M j i) :
+    (∀ i, chiSym M (q : R) hM (sig M (q : R) (↑q⁻¹ : R) i) = q ∧
+      chiAlt M (q : R) hM (sig M (q : R) (↑q⁻¹ : R) i) = -(↑q⁻¹ : R)) ∧
+    ∀ β : List (B × Bool),
+      let A := fun b : List (B × Bool) => chiAlt M (q : R) hM (wordElt M (q : R) (↑q⁻¹ : R) (toWord (q : R) (↑q⁻¹ : R) b))
+      let S := fun b : List (B × Bool) => chiSym M (q : R) hM (wordElt M (q : R) (↑q⁻¹ : R) (toWord (q : R) (↑q⁻¹ : R) b))
+      nPos β + nNeg β = β.length ∧
+      A β * (q : R) ^ (2 * nPos β) = (-1) ^ β.length * S β * (q : R) ^ (2 * nNeg β) ∧
+      IsUnit (S β) ∧
+      A β = (-1) ^ β.length * ↑(q ^ (-2 * ((nPos β : ℤ) - nNeg β))) * S β ∧
+      ∀ j : B, A (β ++ [(j, true)]) = A β * -(↑q⁻¹ : R) ∧ S (β ++ [(j, true)]) = S β * q ∧
+        A (β ++ [(j, true)]) = -(↑(q ^ (-2 : ℤ)) : R) *
+          ((-1) ^ β.length * ↑(q ^ (-2 * ((nPos β : ℤ) - nNeg β)))) * S (β ++ [(j, true)]) := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := q.mul_inv
+  refine ⟨fun i => ⟨chiSym_sig _ _ hq hM i, chiAlt_sig _ _ hM i⟩, fun β => ?_⟩
+  intro A S
+  have h1 : A β * (q : R) ^ (2 * nPos β) = (-1) ^ β.length * S β * (q : R) ^ (2 * nNeg β) := by
+    rw [← nPos_add_nNeg β]; exact alt_mul_pow_pos _ _ hq hM β
+  have h2 : A β = (-1) ^ β.length * ↑(q ^ (-2 * ((nPos β : ℤ) - nNeg β))) * S β := by
+    have e : (↑(q ^ (-2 * ((nPos β : ℤ) - nNeg β))) : R) * (q : R) ^ (2 * nPos β) =
+        (q : R) ^ (2 * nNeg β) := by
+      rw [← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.val_mul, ← zpow_natCast,
+        ← zpow_natCast, ← zpow_add]
+      congr 2; push_cast; ring
+    refine (q.isUnit.pow (2 * nPos β)).mul_right_cancel ?_
+    rw [h1]
+    linear_combination -(-1 : R) ^ β.length * S β * e
+  have h3 : IsUnit (S β) := by
+    simp only [S]
+    clear h1 h2
+    induction β with
+    | nil => simp [toWord, wordElt]
+    | cons x β ih =>
+      have e : chiSym M (q : R) hM (wordElt M (q : R) (↑q⁻¹ : R) (toWord (q : R) (↑q⁻¹ : R) (x :: β))) =
+          ((q : R) + offset (q : R) (↑q⁻¹ : R) x.2) *
+            chiSym M (q : R) hM (wordElt M (q : R) (↑q⁻¹ : R) (toWord (q : R) (↑q⁻¹ : R) β)) := by
+        simp only [toWord, wordElt, List.map_cons, List.prod_cons, map_mul, map_add,
+          AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, chiSym_sig _ _ hq]
+      rw [e]
+      refine IsUnit.mul ?_ ih
+      cases x.2
+      · simpa [offset] using (q⁻¹).isUnit
+      · simp [offset]
+  refine ⟨nPos_add_nNeg β, h1, h3, h2, fun j => ?_⟩
+  obtain ⟨a, b⟩ := append_pos (M := M) (q : R) (↑q⁻¹ : R) hq hM β j
+  refine ⟨a, b, ?_⟩
+  have e2 : (↑(q ^ (-2 : ℤ)) : R) * q = ↑q⁻¹ := by
+    rw [← Units.val_mul]; congr 1; group
+  show chiAlt M (q : R) hM _ = _ * chiSym M (q : R) hM _
+  rw [a, b]
+  change A β * _ = _ * (S β * q)
+  rw [h2]
+  linear_combination (-1 : R) ^ β.length * ↑(q ^ (-2 * ((nPos β : ℤ) - nNeg β))) * S β * e2
+
 end QOU.Observations.CPWritheRatio

@@ -48,4 +48,14 @@ theorem oddPart_anti (σ : V →ₗ[R] V) (hσ : ∀ y, σ (σ y) = y) (x : V) :
     σ (oddPart σ x) = - oddPart σ x := by
   simp only [oddPart, map_sub, hσ]; abel
 
+/-- **Every item of the parity-decomposition page.** Let `σ` be an `R`-linear map with `σ² = id`.
+Then `even(x) = x + σx` and `odd(x) = x − σx` satisfy `even(x) + odd(x) = 2x`,
+`σ(even(x)) = even(x)` and `σ(odd(x)) = −odd(x)`. -/
+theorem parity_decomposition_every_item (σ : V →ₗ[R] V) (hσ : σ ∘ₗ σ = LinearMap.id) (x : V) :
+    (evenPart σ x = x + σ x ∧ oddPart σ x = x - σ x) ∧
+    evenPart σ x + oddPart σ x = (2 : ℕ) • x ∧ σ (evenPart σ x) = evenPart σ x ∧
+    σ (oddPart σ x) = -oddPart σ x :=
+  have h : ∀ y, σ (σ y) = y := fun y => by simpa using LinearMap.congr_fun hσ y
+  ⟨⟨rfl, rfl⟩, evenPart_add_oddPart σ x, evenPart_fixed σ h x, oddPart_anti σ h x⟩
+
 end QOU.Mass

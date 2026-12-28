@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-h1-cup-form-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-h1-cup-form-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8e840fc89a53",
+          "ts": "1b86057c2afb",
+          "lean": "3f0c5b1c7c90",
+          "lean_statement": "058cb0ba3de2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "98c1aec3ca3d63b8212ba88c9d079842dfbfdcd6",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}
