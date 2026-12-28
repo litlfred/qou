@@ -14,4 +14,4 @@ $$
   \bigl\lVert \varphi(\mathrm{tr}_{\mathrm{trans}}(\varrho, p_i)) \bigr\rVert .
 $$
 
-The ground ring carries no order and no norm, so the inequality is a statement about the transcribed values only. Hypothesis (T) is a hypothesis: the mass of [the mass identity](#def:mass-identity) is $\int_A(u \cdot \varrho)$, and the categorical trace of left multiplication by the integrand differs from it in general. On a level cut at first order that carries a nondegenerate form and has a nonzero new part, (T) fails for some cycle ([the splitting of the mass](#prop:topological-mass)).
+The ground ring carries no order and no norm, so the inequality is a statement about the transcribed values only. Hypothesis (T) is a hypothesis: the mass of [the mass identity](#def:mass-identity) is $\int_A(u \cdot \varrho)$, and the categorical trace of left multiplication by the integrand differs from it in general. Let the level be cut at first order over a commutative algebra that is free of finite rank over $R$, with differentials that are free. If the mass of some transient cycle is not zero, then (T) fails for that cycle ([the splitting of the mass](#prop:topological-mass)).

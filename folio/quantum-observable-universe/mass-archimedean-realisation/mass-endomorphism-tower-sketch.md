@@ -66,4 +66,4 @@ size one and two. This is a choice of the model:
   dilogarithm absorbed them, as proposed in the
   [jet-tower reformulation](#rem:mass-endomorphism-jet-tower); that is not proved.
 
-Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs that the mass of $\varrho$ is the value of this trace, which [fails for some cycles](#prop:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on both.
+Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs three things: that the transient part splits over the blow-up centres, which is hypothesis (K) of [the localisation lemma](#lem:topological-mass-cat-transient); that the mass of $\varrho$ is the value of this trace, which [fails for some cycles](#prop:topological-mass); and a proof that generator subsets of size at least $3$ contribute nothing at level $n$. The formula is at best conditional on all three.

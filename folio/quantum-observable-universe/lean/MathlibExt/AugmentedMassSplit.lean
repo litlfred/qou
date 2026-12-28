@@ -24,8 +24,9 @@ kernel.
   Then the diagonal coefficient of left multiplication by `x` at every basis element is `r x`. So a trace of
   left multiplication, taken over any finite set of basis elements, only sees `r x`, and it is zero on the
   kernel. `A` can have any rank over the ground ring.
-* `mass_split`: these statements together. No function of the diagonal coefficients that vanishes at zero
-  gives the form on every cycle, while the traces themselves split exactly, also after absolute values.
+* `mass_split`: these statements together. If the form does not vanish on the kernel, its value is not a
+  function of the diagonal coefficients, while the traces themselves split exactly, also after absolute
+  values.
 * `raises_of_sq_zero`: a level cut at first order satisfies the degree hypothesis.
 * `mvPolynomial_raises`: the polynomial algebra, which is the symmetric algebra of a free module, satisfies
   the degree hypothesis with its monomials.
@@ -102,20 +103,24 @@ theorem mass_split {R : Type*} [CommRing R] {deg : S → ℕ} (h : Raises r e de
     -- the value splits
     (∀ (x : B) (ι : Type v) [Fintype ι] (c : ι → B), ∑ i, c i = x - algebraMap A B (r x) →
       J (u * x) = J (u * algebraMap A B (r x)) + ∑ i, J (u * c i)) ∧
-    -- a transient cycle with vanishing traces and nonzero value
+    -- a transient cycle that the form sees changes every value and no trace
+    (∀ w ∈ RingHom.ker r, J (u * w) ≠ 0 → ∀ x, J (u * (x + w)) ≠ J (u * x) ∧
+      ∀ s, e.repr (u * (x + w) * e s) s = e.repr (u * x * e s) s) ∧
+    -- a nondegenerate form sees one
     ((∀ a, (∀ b, J (a * b) = 0) → a = 0) → RingHom.ker r ≠ ⊥ → IsUnit u →
-      ∃ x ∈ RingHom.ker r, J (u * x) ≠ 0 ∧ ∀ s, e.repr (u * x * e s) s = 0) ∧
+      ∃ w ∈ RingHom.ker r, J (u * w) ≠ 0) ∧
     -- the traces split exactly
     ∀ (T : A →+ R) (K : Type w) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (φ : R →+* K)
       (x : B) (ι : Type v) [Fintype ι] (F : ι → Finset S),
       (∀ i, T (∑ s ∈ F i, e.repr (x * e s) s) = (F i).card * T (r x)) ∧
       |φ (∑ i, T (∑ s ∈ F i, e.repr (x * e s) s))|
         = ∑ i, |φ (T (∑ s ∈ F i, e.repr (x * e s) s))| := by
-  refine ⟨fun x ι _ c hc => form_split r J u x c hc, fun hJ hr hu => ?_,
-    fun T K _ _ _ φ x ι _ F => ?_⟩
-  · obtain ⟨x, hx, hne⟩ := exists_ker_form_ne_zero r J hJ hr hu
-    refine ⟨x, hx, hne, fun s => ?_⟩
-    rw [repr_mul_self h, map_mul, (RingHom.mem_ker (f := r)).1 hx, mul_zero]
+  refine ⟨fun x ι _ c hc => form_split r J u x c hc, fun w hw hne x => ⟨?_, fun s => ?_⟩,
+    fun hJ hr hu => exists_ker_form_ne_zero r J hJ hr hu, fun T K _ _ _ φ x ι _ F => ?_⟩
+  · rw [mul_add, map_add]
+    exact fun h1 => hne (left_eq_add.1 h1.symm)
+  · rw [repr_mul_self h, repr_mul_self h, map_mul, map_mul, map_add, (RingHom.mem_ker (f := r)).1 hw,
+      add_zero]
   · have h1 : ∀ i, T (∑ s ∈ F i, e.repr (x * e s) s) = (F i).card * T (r x) := fun i => by
       simp only [repr_mul_self h, sum_const]
       rw [map_nsmul, nsmul_eq_mul]
