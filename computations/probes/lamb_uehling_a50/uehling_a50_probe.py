@@ -3,7 +3,8 @@
 Exact sympy; units m = 1, κ = Zα. The Uehling potential in spectral form,
     V_U(r) = -(κ/r)(2α/3π) ∫₁^∞ du e^{-2ur} w(u)/u²,  w(u) = (1 + 1/(2u²)) √(u² - 1),
 is averaged over the exact Schrödinger-Coulomb densities |ψ_nl|² and expanded in κ.
-No measured value enters P2. P3 converts to MHz with comparison-scale constants, mpmath only.
+No measured value enters P2. P3 converts to MHz with comparison-scale constants, in `arb` balls (python-flint), so its
+error bound is proved.
 """
 import json
 import sympy as sp
@@ -53,16 +54,17 @@ states = {"1S": (1, 0), "2S": (2, 0), "3S": (3, 0), "2P": (2, 1)}
 co = {name: coeffs(*nl) for name, nl in states.items()}
 
 # P3: size for 2S1/2 - 2P1/2 in hydrogen, comparison scale only.
-import mpmath as mp
-mp.mp.dps = 40
-inv_alpha = mp.mpf("137.03599917369576068")   # corpus Form C value
+from flint import arb, ctx
+ctx.dps = 40
+inv_alpha = arb("137.03599917369576068")   # corpus Form C value
 alpha = 1 / inv_alpha
-mp_me = mp.mpf("1836.15267343")               # CODATA 2022, comparison scale
-mec2_h_Hz = mp.mpf("1.2355899651e20")         # m_e c^2 / h, CODATA 2022, comparison scale
+mp_me = arb("1836.15267343")               # CODATA 2022, comparison scale
+mec2_h_Hz = arb("1.2355899651e20")         # m_e c^2 / h, CODATA 2022, comparison scale
 red = (mp_me / (1 + mp_me)) ** 3
-unit5_MHz = alpha * alpha**5 * mec2_h_Hz * red / (mp.pi * 8) / mp.mpf(10) ** 6
-dE5 = unit5_MHz * mp.mpf(sp.N(co["2S"][5] - co["2P"][5], 40))
-lamb_lo = mp.mpf("1050.559")                  # repo-derived α(Zα)⁴ order (thread budget)
+unit5_MHz = alpha * alpha**5 * mec2_h_Hz * red / (arb.pi() * 8) / arb(10) ** 6
+ratio = sp.Rational(sp.simplify((co["2S"][5] - co["2P"][5]) / sp.pi))      # 5/48, exact
+dE5 = unit5_MHz * arb.pi() * arb(ratio.p) / ratio.q
+lamb_lo = arb("1050.559")                  # repo-derived α(Zα)⁴ order (thread budget)
 
 out = {
     "q0Anchor": "independent",
@@ -71,9 +73,10 @@ out = {
     "cert_L2": [bool(cert1), str(end1), bool(cert2), str(end2)],
     "cert_L2_F2_as_preregistered": bool(cert2_prereg),
     "coefficients": {n: {"Za4": str(v[4]), "Za5": str(v[5])} for n, v in co.items()},
-    "dE5_2S_minus_2P_MHz": mp.nstr(dE5, 12),
-    "lamb_derived_before_MHz": str(lamb_lo),
-    "lamb_derived_after_MHz": mp.nstr(lamb_lo + dE5, 10),
+    "dE5_2S_minus_2P_MHz": dE5.str(12, radius=False),
+    "dE5_arithmetic_error_bound_MHz": (dE5.rad() * arb("1.01")).str(3, radius=False),
+    "lamb_derived_before_MHz": lamb_lo.str(7, radius=False),
+    "lamb_derived_after_MHz": (lamb_lo + dE5).str(10, radius=False),
     "experiment_MHz": "1057.845(9)",
 }
 five = 5 * sp.pi / 48
@@ -82,7 +85,7 @@ out["P2_held"] = (J == 5 * sp.pi / 64 and A == sp.pi / 16 and B == sp.pi / 32 an
                   and all(sp.simplify(co[n][5] - five) == 0 for n in ("1S", "2S", "3S"))
                   and all(co[n][4] == sp.Rational(-4, 15) for n in ("1S", "2S", "3S"))
                   and co["2P"][4] == 0 and co["2P"][5] == 0)
-out["P3_held"] = abs(dE5 - mp.mpf("0.2425")) <= mp.mpf("0.0005")
+out["P3_held"] = bool(abs(dE5 - arb("0.2425")) <= arb("0.0005"))
 print(json.dumps(out, indent=2, ensure_ascii=False))
 with open(__file__.replace("uehling_a50_probe.py", "uehling-a50.witness.json"), "w") as fh:
     json.dump(out, fh, indent=2, ensure_ascii=False)

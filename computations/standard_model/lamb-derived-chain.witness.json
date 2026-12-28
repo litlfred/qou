@@ -3,8 +3,8 @@
   "description": "H 2S1/2-2P1/2 Lamb shift: derived chain, leading order plus the alpha(Z alpha)^5 vacuum-polarisation (5 pi/48) and real-state self-energy ((139/32 - 2 ln 2) pi) terms",
   "producer": "computations/standard_model/lamb_derived_chain_probe.py",
   "scriptFile": "lamb_derived_chain_probe.py",
-  "scriptHash": "1450cb35a340",
-  "computedAt": "2026-12-27T16:49:29+00:00",
+  "scriptHash": "9ca69ad53c23",
+  "computedAt": "2026-12-28T01:44:32+00:00",
   "inputs": {
     "source_witness": "computations/standard_model/bound-state-qed-positronium-lamb-bridge.witness.json",
     "E_H_1L_Bethe_MHz": "1050.55914543429190876927826824",
@@ -19,10 +19,17 @@
   "lamb_before_MHz": "1050.55914543",
   "lamb_with_vp_MHz": "1050.80169235",
   "lamb_derived_MHz": "1057.68798097",
+  "lamb_derived_MHz_30_digits": "1057.68798096589473400729646514",
   "experiment_MHz": "1057.845(9)",
   "residual_MHz": "-0.15701903",
   "residual_rel_pct": "-0.0148433",
   "residual_sigma_exp": "-17.4466",
+  "error_bounds": {
+    "scope": "arithmetic and the last recorded digit of each input; not the uncertainty of the theory",
+    "lamb_derived_MHz": "3.26e-58",
+    "residual_MHz": "3.45e-58",
+    "residual_sigma_exp": "3.83e-56"
+  },
   "status": "Conditional",
   "conditional_on": [
     "QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",

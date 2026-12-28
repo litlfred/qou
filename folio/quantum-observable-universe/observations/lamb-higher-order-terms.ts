@@ -14,7 +14,7 @@ export default conjecture({
   computation: {
     script: "computations/standard_model/lamb_higher_order_terms_probe.py",
     witness: "computations/standard_model/lamb-higher-order-terms.witness.json",
-    engine: "python+mpmath",
+    engine: "python",
     status: "verified",
   },
   tags: ["lamb-shift", "hydrogen", "radiative-shifts", "recoil", "finite-size"],

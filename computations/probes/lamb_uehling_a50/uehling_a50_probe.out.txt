@@ -31,6 +31,7 @@
     }
   },
   "dE5_2S_minus_2P_MHz": "0.242546911455",
+  "dE5_arithmetic_error_bound_MHz": "7.80e-41",
   "lamb_derived_before_MHz": "1050.559",
   "lamb_derived_after_MHz": "1050.801547",
   "experiment_MHz": "1057.845(9)",

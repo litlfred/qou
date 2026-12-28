@@ -11,6 +11,10 @@ taken only from the real on-shell e+γ two-body state, matches the textbook form
 6·10⁻⁴² at p² = 0.9, 0, −3, −100 (photon mass 10⁻³ m). Witness:
 `stage1_selfenergy_realstate.witness.json`.
 
+Update 2026-12-28: stage 1 now encloses both integrals rigorously (`acb.integral`, Arb balls, 50 digits), with
+the dispersion integral mapped exactly to [0, 1], so nothing is cut off. At each of the four points the
+difference of the two sides is proved to be below 3·10⁻⁴¹. The values are unchanged.
+
 ## Stage 2 harness (scratch, float64, limited by that arithmetic; not committed)
 
 The scripts for this section run in float64 and stay out of `computations/` under

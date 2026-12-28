@@ -2,12 +2,12 @@
   "description": "H Lamb shift 2S1/2-2P1/2: higher-order terms beyond alpha(Z alpha)^5, each labelled closed-form / tabulated / model / empirical (CODATA 2010 theory, arXiv:1203.5425). Wired as the Conditional scorecard row 'H Lamb shift, all orders' (owner card 2026-12-27 16:51Z).",
   "producer": "computations/standard_model/lamb_higher_order_terms_probe.py",
   "scriptFile": "lamb_higher_order_terms_probe.py",
-  "scriptHash": "2478b1108df8",
-  "computedAt": "2026-12-27T16:52:29+00:00",
+  "scriptHash": "a44339f72631",
+  "computedAt": "2026-12-28T01:44:32+00:00",
   "q0Anchor": "proton",
   "inputs": {
     "alpha_inv_formC": "137.03599917369576068",
-    "m_p_over_m_e": "1836.152673426",
+    "m_p_over_m_e": "1836.15267342600",
     "rE_p_fm_cloudy_bag_mid": "0.841433323607679",
     "derived_chain_MHz": "1057.68798097"
   },
@@ -39,7 +39,7 @@
     {
       "term": "VP_G1_all_order",
       "class": "tabulated",
-      "MHz": "-0.00402865975",
+      "MHz": "-0.004028659750",
       "source": "G_VP^(1) 2S -0.808872, 2P1/2 -0.064006; Table VIII"
     },
     {
@@ -69,7 +69,7 @@
     {
       "term": "TwoLoop_B50",
       "class": "tabulated",
-      "MHz": "-0.0371082022",
+      "MHz": "-0.03710820220",
       "source": "B50 = -21.55447(13); Eq. 55"
     },
     {
@@ -87,7 +87,7 @@
     {
       "term": "TwoLoop_B61",
       "class": "tabulated",
-      "MHz": "0.00507614265",
+      "MHz": "0.005076142650",
       "source": "B61 2S 41.06216431, 2P1/2 0.004400847 (contain the numerical N(nS)); Table IX"
     },
     {
@@ -159,7 +159,7 @@
     {
       "term": "Polarizability",
       "class": "empirical",
-      "MHz": "-8.75e-6",
+      "MHz": "-8.750000000e-6",
       "source": "E_P(H) = -0.070(13) kHz/n^3; Eq. 34"
     }
   ],
@@ -172,8 +172,8 @@
   "cumulative": {
     "closed-form": {
       "lamb_MHz": "1057.900377",
-      "residual_MHz": "0.055377",
-      "residual_sigma": "6.153"
+      "residual_MHz": "0.0553770",
+      "residual_sigma": "6.1530"
     },
     "model": {
       "lamb_MHz": "1058.038781",
@@ -182,7 +182,7 @@
     },
     "tabulated": {
       "lamb_MHz": "1057.838508",
-      "residual_MHz": "-0.00649209",
+      "residual_MHz": "-0.00649210",
       "residual_sigma": "-0.72134"
     },
     "empirical": {
@@ -196,6 +196,12 @@
   "residual_MHz": "-0.00688478",
   "residual_sigma_exp": "-0.76498",
   "not_included": "three-photon C40 (order alpha^3 (Z alpha)^4, about 1 kHz) and four-photon terms",
+  "error_bounds": {
+    "scope": "arithmetic and the last recorded digit of each witness input; not the published uncertainties of the tabulated and empirical coefficients",
+    "lamb_total_MHz": "1.01e-26",
+    "residual_MHz": "1.01e-26",
+    "residual_sigma_exp": "1.12e-24"
+  },
   "status": "Conditional",
   "conditional_on": [
     "QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment (via the derived chain)",

@@ -15,7 +15,9 @@ repository derives instead:
 The alpha(Z alpha)^5 unit alpha^6 m_e c^2 (m_r/m_e)^3 / (8h) is read from the same producer's
 `E_H_BBF_a6_MHz`, which is that unit times (427/96 - 2 ln 2); so all three terms share one set of
 inputs. Terms of higher order (two-loop, recoil, (Z alpha)^6, proton size) are not added; they are
-listed in the witness as the open remainder. mpmath only, no float arithmetic.
+listed in the witness as the open remainder. Every number is an `arb` ball (python-flint), so each printed digit is proved,
+given the recorded inputs; the bounds are in `error_bounds`. They cover arithmetic and the rounding of
+the recorded inputs, not the physics left out.
 """
 from __future__ import annotations
 
@@ -24,35 +26,54 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-import mpmath as mp
+from flint import arb, ctx
 
-mp.mp.dps = 60
+ctx.dps = 60
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "bound-state-qed-positronium-lamb-bridge.witness.json"
 OUT = HERE / "lamb-derived-chain.witness.json"
 
-EXP_MHZ = mp.mpf("1057.845")       # Lundeen & Pipkin 1981, comparison only
-EXP_SIGMA_MHZ = mp.mpf("0.009")
+EXP_MHZ = arb("1057.845")       # Lundeen & Pipkin 1981, comparison only
+EXP_SIGMA_MHZ = arb("0.009")
+
+
+def read_decimal(s: str, digits: int) -> arb:
+    """A value recorded to `digits` significant digits, as a ball: plus or minus one unit in the
+    last of them. `digits` is passed because the witnesses strip trailing zeros."""
+    head = s.lstrip("-").partition(".")[0].lstrip("0")
+    return arb(arb(s).mid(), arb(10) ** (len(head) - digits))
+
+
+def fmt(x: arb, digits: int) -> str:
+    """`digits` significant digits, refused unless the ball proves them all."""
+    if x.rad() != 0 and not x.rad() * arb(10) ** digits < abs(x):
+        raise ArithmeticError(f"ball too wide for {digits} digits: {x}")
+    return x.str(digits, radius=False)
+
+
+def bound(x: arb) -> str:
+    """A proved upper bound for the arithmetic error of the ball's midpoint."""
+    return (x.rad() * arb("1.01")).str(3, radius=False)   # 1.01 covers rounding to 3 digits
 
 
 def main() -> None:
     w = json.loads(SRC.read_text())["data"]["lamb_shift_muH_and_H_85dps"]
-    e_lo = mp.mpf(w["E_H_1L_Bethe_MHz"])
-    e_bbf = mp.mpf(w["E_H_BBF_a6_MHz"])
-    ln2 = mp.log(2)
-    c_total = mp.mpf(427) / 96 - 2 * ln2          # (427/96 - 2 ln 2), Lean total_a50
-    c_se = mp.mpf(139) / 32 - 2 * ln2             # (139/32 - 2 ln 2), Lean selfEnergy_a50_eq
-    c_vp = mp.mpf(5) / 48                         # 5/48, Lean cusp_chain
+    e_lo = read_decimal(w["E_H_1L_Bethe_MHz"], 85)
+    e_bbf = read_decimal(w["E_H_BBF_a6_MHz"], 85)
+    ln2 = arb(2).log()
+    c_total = arb(427) / 96 - 2 * ln2          # (427/96 - 2 ln 2), Lean total_a50
+    c_se = arb(139) / 32 - 2 * ln2             # (139/32 - 2 ln 2), Lean selfEnergy_a50_eq
+    c_vp = arb(5) / 48                         # 5/48, Lean cusp_chain
     unit = e_bbf / c_total
     e_vp = unit * c_vp
     e_se = unit * c_se
     total = e_lo + e_vp + e_se
     resid = total - EXP_MHZ
     checks = {
-        "split_adds_up": abs((c_se + c_vp) - c_total) < mp.mpf(10) ** -55,
-        "se_size_about_6p89": abs(e_se - mp.mpf("6.886")) < mp.mpf("0.01"),
-        "vp_size_about_0p2425": abs(e_vp - mp.mpf("0.2425")) < mp.mpf("0.0005"),
+        "split_adds_up": ((c_se + c_vp) - c_total).contains(0) and (c_se + c_vp - c_total).rad() < arb(10) ** -55,
+        "se_size_about_6p89": abs(e_se - arb("6.886")) < arb("0.01"),
+        "vp_size_about_0p2425": abs(e_vp - arb("0.2425")) < arb("0.0005"),
     }
     out = {
         "q0Anchor": "independent",
@@ -64,22 +85,29 @@ def main() -> None:
         "computedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "inputs": {
             "source_witness": str(SRC.relative_to(HERE.parent.parent)),
-            "E_H_1L_Bethe_MHz": mp.nstr(e_lo, 30),
-            "E_H_BBF_a6_MHz": mp.nstr(e_bbf, 30),
+            "E_H_1L_Bethe_MHz": fmt(e_lo, 30),
+            "E_H_BBF_a6_MHz": fmt(e_bbf, 30),
         },
-        "alpha_Za5_unit_MHz": mp.nstr(unit, 30),
+        "alpha_Za5_unit_MHz": fmt(unit, 30),
         "terms_MHz": {
-            "leading_alpha_Za4": mp.nstr(e_lo, 20),
-            "vacuum_polarisation_5pi_over_48": mp.nstr(e_vp, 20),
-            "self_energy_real_state": mp.nstr(e_se, 20),
+            "leading_alpha_Za4": fmt(e_lo, 20),
+            "vacuum_polarisation_5pi_over_48": fmt(e_vp, 20),
+            "self_energy_real_state": fmt(e_se, 20),
         },
-        "lamb_before_MHz": mp.nstr(e_lo, 12),
-        "lamb_with_vp_MHz": mp.nstr(e_lo + e_vp, 12),
-        "lamb_derived_MHz": mp.nstr(total, 12),
+        "lamb_before_MHz": fmt(e_lo, 12),
+        "lamb_with_vp_MHz": fmt(e_lo + e_vp, 12),
+        "lamb_derived_MHz": fmt(total, 12),
+        "lamb_derived_MHz_30_digits": fmt(total, 30),
         "experiment_MHz": "1057.845(9)",
-        "residual_MHz": mp.nstr(resid, 8),
-        "residual_rel_pct": mp.nstr(100 * resid / EXP_MHZ, 6),
-        "residual_sigma_exp": mp.nstr(resid / EXP_SIGMA_MHZ, 6),
+        "residual_MHz": fmt(resid, 8),
+        "residual_rel_pct": fmt(100 * resid / EXP_MHZ, 6),
+        "residual_sigma_exp": fmt(resid / EXP_SIGMA_MHZ, 6),
+        "error_bounds": {
+            "scope": "arithmetic and the last recorded digit of each input; not the uncertainty of the theory",
+            "lamb_derived_MHz": bound(total),
+            "residual_MHz": bound(resid),
+            "residual_sigma_exp": bound(resid / EXP_SIGMA_MHZ),
+        },
         "status": "Conditional",
         "conditional_on": [
             "QOU.StandardModel.LambSelfEnergyRealState.RealStateCutMoment",
