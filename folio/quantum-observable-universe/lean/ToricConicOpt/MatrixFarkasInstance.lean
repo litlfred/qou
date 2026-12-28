@@ -75,4 +75,15 @@ theorem lp_strong_duality_uncond {A : Fin m → Fin n → ℝ} {a : Fin m → �
     ∃ l, DualOptimal A a c l ∧ dualObj a l = primalObj c x :=
   lp_strong_duality hx
 
+/-- **Strong duality in standard form**, every item of `prop:lp-strong-duality`: (1) a lower bound of the primal is
+reached by a dual point, (2) and (3) a primal optimum has a dual optimum with the same value, so with gap zero. -/
+theorem lp_strong_duality_items (A : Fin m → Fin n → ℝ) (a : Fin m → ℝ) (c : Fin n → ℝ) :
+    (∀ v : ℝ, (∃ x₀, PrimalFeasible A a x₀) → (∀ x, PrimalFeasible A a x → v ≤ primalObj c x) →
+      ∃ l, DualFeasible A c l ∧ v ≤ dualObj a l) ∧
+    ∀ x, PrimalOptimal A a c x →
+      ∃ l, DualOptimal A a c l ∧ dualObj a l = primalObj c x ∧ dualityGap c x a l = 0 :=
+  ⟨fun v h0 h => lp_dual_feasible_of_lower_bound h0 v h, fun x hx =>
+    let ⟨l, hl, he⟩ := lp_strong_duality_uncond hx
+    ⟨l, hl, he, by rw [dualityGap, he, sub_self]⟩⟩
+
 end QOU.Optimization

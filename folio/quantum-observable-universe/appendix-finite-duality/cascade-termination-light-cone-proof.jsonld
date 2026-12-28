@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cascade-termination-light-cone"
   ],
+  "leanRef": "qou:QOU.Optimization.ChainReaction.cascade_termination_light_cone",
   "text": "cascade-termination-light-cone-proof.md",
   "provenance": "authored"
 }

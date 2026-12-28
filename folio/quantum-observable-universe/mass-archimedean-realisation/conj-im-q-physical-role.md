@@ -1,7 +1,7 @@
 *The :refterm[aether deformation parameter]{#aether-parameter} $q$ admits a complex extension
 ([complex base-ring polymorphism of the pre-archimedean aether](../mass-theory/q-zero-complex-extension.md)).
-The current QOU framework's observables (categorical masses
-$\mathfrak{m}_{q,\mathcal{K}} = |\mathrm{tr}_M|$ and per-braid
+The current QOU framework's observables (the absolute values
+$|\mathfrak{m}_{q,\mathcal{K}}| = |\mathrm{tr}_M|$ of the categorical masses, and per-braid
 mass tower) are real-valued and **insensitive to $\mathrm{Im}(q)$
 at leading order** under modulus projection ($\mathrm{Im}(q)$
 shifts both numerator and denominator of mass ratios in tandem
@@ -24,14 +24,14 @@ below.*
 Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md), Im(q) is **NOT**:
 - The EM / $P_{\mathrm{skew}}$ channel (this is a real-q mechanism)
 - A fourth calibration input (the three-calibration count is cohomologically forced)
-- An observable in the current framework (mass formula uses $|\cdot|$)
+- An observable in the current framework (the comparison with a measured mass uses $|\cdot|$)
 - Equal to $\mathrm{Im}(\mathrm{tr}_M(\rho(\beta)))$ — Im(q) is a parameter; Im(tr_M) is the value induced
 
 **Reality of $\mathfrak{Q}_\beta$ at the aether**
 
 The framework does possess an $\mathrm{Im}(q)$-sensitive observable:
 the decay Q-value $\mathfrak{Q}_\beta$. Its closed form carries the modulus on
-a single factor, so unlike the mass formula it does **not** project
+a single factor, so unlike the compared mass $|\mathfrak{m}|$ it does **not** project
 $\mathrm{Im}(q)$ away. Since $\mathfrak{Q}_\beta$ is a measured Q-value it is
 real, and $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one real equation on
 $(\mathrm{Re}\,q, \mathrm{Im}\,q)$.
@@ -119,7 +119,7 @@ whose Markov traces give hyperbolic volumes (Kashaev volume
 conjecture). For complex $q = |q| e^{i \arg q}$ near the unit
 circle, $\arg q$ is naturally a **chirality coordinate** —
 positive arg gives clockwise braid orientation; negative arg
-gives counterclockwise. The categorical mass formula is invariant
+gives counterclockwise. The compared mass $|\mathfrak{m}|$ is invariant
 under $q \mapsto \bar q$ (complex conjugation under modulus
 projection), consistent with mass being chirality-invariant.
 
@@ -196,8 +196,8 @@ present; the third is not.
   orders of magnitude, and the rate's overall scale is imported, because
   the weak-scale crossing count $N_v$ has not been derived.
 
-The framework's mass formula explicitly **projects away** Im(q)
-content via $|\cdot|$, so no mass observable can detect Im(q)
+The comparison of a mass with a measured value **projects away** Im(q)
+content via $|\cdot|$, so no compared mass can detect Im(q)
 directly. The candidate roles are all in **non-mass observables**.
 
 **Connection to other conjectures**
@@ -233,4 +233,4 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 - [The pre-Archimedean aether is polymorphic in its base ring](../mass-theory/q-zero-complex-extension.md) — aether polymorphism
 - [Lusztig bar vs Hermitian-$\ast$](../mass-theory/lusztig-vs-hermitian-bar.md) — involution split for complex q
 - [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md) — the distinction from P_skew
-- [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — modulus projection
+- [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md) — the mass as the Markov trace

@@ -121,6 +121,7 @@ export default chapter({
         "q-difference-rational-obstruction-and-hypertranscendence-proof",
         "delta-lambda-dt-index-unification",
         "delta-lambda-dt-index-unification-proof",
+        "a-function-degree-blindness",
         "fake-degree-euler-not-concentrated",
         "fake-degree-euler-not-concentrated-proof",
       ],

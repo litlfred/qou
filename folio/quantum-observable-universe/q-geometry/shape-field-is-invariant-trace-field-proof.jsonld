@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shape-field-is-invariant-trace-field"
   ],
+  "leanRef": "qou:MathlibExt.InvariantTraceField.shape_field_is_invariant_trace_field",
   "text": "shape-field-is-invariant-trace-field-proof.md",
   "provenance": "authored"
 }
