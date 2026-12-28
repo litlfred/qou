@@ -52,6 +52,7 @@
     [jones1987] Jones, Ann. Math. 126 (1987) — the Markov trace.
 -/
 
+import HeckeTemperleyLieb.OcneanuTraceAnyRing
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.Algebra.Prod
 import Mathlib.Algebra.Module.Basic
@@ -62,85 +63,49 @@ import Mathlib.Tactic.Ring
 
 namespace QOU.BraidsAndKnots
 
-/--
-  **Markov-trace cyclicity (axiomatised typeclass).** A type-level
-  carrier `T` for the Markov trace `tr_M : T → R` together with the
-  cyclicity identity `tr_M (A * B) = tr_M (B * A)` for all `A B : T`.
+/-! ## Cyclicity of the Markov trace
 
-  This is the categorical content of `prop:frobenius-gram-matrix`'s
-  symmetry clause: the Gram matrix `G_{ij} = tr_M (b_i * b_j)` is
-  symmetric *because of* Markov-trace cyclicity. The post-trace
-  cyclicity rewrite below takes this class as an explicit hypothesis
-  (§3b-cond conditional pattern); any concrete substrate
-  `T = H_n(q)` satisfies `MarkovTraceCyclic` by the standard Markov-
-  property argument (peel boundary generator from the right; cite
-  prop:frobenius-gram-matrix §"Markov trace of NF basis elements").
--/
+`R` is a commutative ring, `q`, `qi` and `z` are any elements of `R`, and `H_{n+1}` is the Hecke algebra
+with generators `σ_1, …, σ_n` and `σ_i² = (q - qi) σ_i + q qi`. `OcneanuTraceAnyRing.tr q qi z n` is the
+Markov trace of `H_{n+1}` with parameter `z`: it is `1` on `1`, it is compatible with the inclusions, and
+`tr (x σ_n) = z tr x` for `x ∈ H_n`. It exists over every commutative ring, and it is the only one
+(`OcneanuTraceAnyRing.eq_ocneanuTrace`). The statements below are about this trace. -/
+
+section MarkovTrace
+
+open QOU.SchurWeyl
+
+variable {R : Type*} [CommRing R] (q qi z : R) (n : ℕ)
+
+/-- **The Markov trace is cyclic**: `tr (A B) = tr (B A)` on `H_{n+1}`, over every commutative ring and
+    for every parameter `z`. So the Gram matrix `tr (b_i b_j)` of `prop:frobenius-gram-matrix` is
+    symmetric. -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [jones1987] DOI:10.2307/1971403 (Markov-trace cyclicity for H_n)
-class MarkovTraceCyclic
-    (T : Type*) [Mul T] (R : Type*) (tr_M : T → R) : Prop where
-  /-- Cyclicity: `tr_M (A * B) = tr_M (B * A)` for all `A B : T`. -/
-  tr_cyclic : ∀ A B : T, tr_M (A * B) = tr_M (B * A)
+-- Ref: [jones1987] DOI:10.2307/1971403 (the Markov trace of H_n)
+theorem markov_trace_swap (A B : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (A * B) = OcneanuTraceAnyRing.tr q qi z n (B * A) :=
+  (OcneanuTraceAnyRing.ocneanuTraceFamily q qi z).tr_cyclic n A B
 
-/-- **Two-factor Markov-trace swap (sorry-free, conditional on
-    `MarkovTraceCyclic`).** Direct restatement of the class field
-    `tr_cyclic`. The conclusion is exactly the two-factor swap,
-    not the full post-trace multiplicativity-in-`k` identity; the
-    latter follows from this swap *plus* the pre-trace integer-power
-    group law of `c_{A,A}` and is captured by
-    `markov_trace_cyclic_three_factor` below. -/
--- Ref: [leitner2026] prop:frobenius-gram-matrix § "Markov trace
---      of NF basis elements"
-theorem markov_trace_swap
-    {T : Type*} [Mul T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (A B : T) :
-    tr_M (A * B) = tr_M (B * A) :=
-  hC.tr_cyclic A B
-
-/-- **Three-factor cyclic rotation (sorry-free).** With `[Semigroup T]`
-    providing associativity, the two-factor Markov-trace swap lifts
-    to the cyclic-rotation identity
-        `tr_M (A * B * C) = tr_M (B * C * A)`
-    which is the structural shape `tr_M (c^{k_1} * X * c^{k_2}) =
-    tr_M (c^{k_2} * c^{k_1} * X)` mentioned in the linking-operation
-    post-trace discussion (with `A := c^{k_1}`, `B := X`,
-    `C := c^{k_2}` and one extra application of the two-factor swap
-    on the inner factors). The Hecke-power group law lifts a
-    concrete `c^{k_1} * c^{k_2}` to `c^{k_1 + k_2}`; combined with
-    this rotation, that is the cyclicity half of the post-trace
-    multiplicativity step flagged as open in
+/-- **Three-factor rotation**: `tr (A B C) = tr (B C A)`. With `A = c^{k₁}`, `B = X`, `C = c^{k₂}` it moves
+    the powers of the braiding together, which is the cyclicity step in
     `categorical-linking-operation.md` §"Proof of Property 3". -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
 -- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 3"
-theorem markov_trace_cyclic_three_factor
-    {T : Type*} [Semigroup T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (A B C : T) :
-    tr_M (A * B * C) = tr_M (B * C * A) := by
-  -- View `A * B * C` as `(A) * (B * C)` (mul_assoc), then swap.
+theorem markov_trace_cyclic_three_factor (A B C : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (A * B * C) = OcneanuTraceAnyRing.tr q qi z n (B * C * A) := by
   rw [mul_assoc]
-  exact hC.tr_cyclic A (B * C)
+  exact markov_trace_swap q qi z n A (B * C)
 
-/-- **Conditional trace-cut substitution lemma (sorry-free).** Under
-    `[MarkovTraceCyclic T R tr_M]`, the trace-cut transformation
-    underlying property 4 reduces (after strand-swap) to a single
-    application of the two-factor cyclicity identity:
-        `tr_M ((a * b) * c) = tr_M (c * (a * b))`.
-    The full trace-cut symmetry statement (with the `k → -k`
-    exponent shift) requires *additionally* the ribbon-category
-    braiding-inversion identity `c⁻¹ = c̄`, which is downstream
-    structure not exposed in this Hecke-level lemma. The lemma
-    here records the cyclicity half of the discharge sorry-free. -/
+/-- **The cyclicity step of the trace cut** in property 4: `tr ((a b) c) = tr (c (a b))`. The change of
+    sign `k ↦ -k` in that property needs the inversion of the braiding as well, which is not a
+    statement about the trace. -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
 -- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 4"
-theorem trace_cut_cyclicity_step
-    {T : Type*} [Semigroup T] {R : Type*} (tr_M : T → R)
-    [hC : MarkovTraceCyclic T R tr_M]
-    (a b c : T) :
-    tr_M ((a * b) * c) = tr_M (c * (a * b)) :=
-  hC.tr_cyclic (a * b) c
+theorem trace_cut_cyclicity_step (a b c : Hecke R q qi n) :
+    OcneanuTraceAnyRing.tr q qi z n (a * b * c) = OcneanuTraceAnyRing.tr q qi z n (c * (a * b)) :=
+  markov_trace_swap q qi z n (a * b) c
+
+end MarkovTrace
 
 /-! ## The substrate the linking operation is defined over -/
 

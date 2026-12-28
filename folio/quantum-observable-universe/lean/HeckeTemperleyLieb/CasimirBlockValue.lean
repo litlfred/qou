@@ -31,13 +31,12 @@ would be wrong by the block dimension — see `CasimirBlockScalar`, where the
 factor is traced to a summation whose summand does not depend on its second
 index.
 
-## What this still is not
+## The criterion
 
 It is the classical step *"the Casimir acts on the `λ`-block by a scalar"*,
-made precise and proved.  The remaining steps to Geck–Pfeiffer are `s_λ` as a
-character sum, and then (Wenzl) the hook-length product — the latter verified
-by `computations/hecke/tau_weights_vs_wenzl_schur_probe.py` only for `n ≤ 3`.
-`SchurElementCriterion` still has **no instance**.
+made precise and proved.  The hook-length product for the Schur elements and the
+Geck–Pfeiffer criterion (the algebra is semisimple exactly when they are units)
+are in `BraidKnotOctonion.SchurElementSemisimple`.
 
 `Ref: [geckpfeiffer2000]` §7.2 — attribution.
 -/

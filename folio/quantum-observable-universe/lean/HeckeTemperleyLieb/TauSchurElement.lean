@@ -7,7 +7,7 @@ import MathlibExt.TraceWeightsOfAlgEquiv
 Option 2 of the `qou-kwoa` fork, completed.  The **abstract** Schur element is
 `s_λ = 1 / c_λ`, where `c_λ` is the weight of `τ` on the `λ`-block of a splitting
 `H_n(q) ≅ ∏_λ M_{d_λ}(K)`.  That is their definition, not a formula; the
-identification with Wenzl's hook-length product `schurElement Q X` is option 3
+hook-length product is `schurElt`, in `BraidKnotOctonion.SchurElementSemisimple`,
 and is **not** here.
 
 ## The chain
@@ -28,12 +28,11 @@ elements of `H_n(q)` do not vanish where the algebra splits.  Read
 contrapositively it is the statement the arc has been aiming at — *a candidate
 weight system with a zero is realised by no splitting*.
 
-It is **not** the criterion itself.  `SchurElementCriterion` asserts the
-converse implication (`all s_λ ≠ 0 ⟹ semisimple`), which is Tits deformation
-and is not here; and it is stated with Wenzl's two-parameter `schurElement Q X`,
-a different object from `s_λ` until the identification of option 3 is made.
-`SchurElementCriterion` therefore still has **no instance**, and the
-`heckeWedderburn` shortcut is still refused (see `WeightedTraceGram`).
+It is **not** the criterion itself, which also needs the converse implication
+(`all s_λ` units `⟹` semisimple). Both directions, over a commutative ring, are
+`isSemisimpleRing_hecke_iff_schur` in `BraidKnotOctonion.SchurElementSemisimple`.
+Wenzl's two-parameter `schurElement Q X` is a different object: it depends on the
+Markov parameter `X`, and `s_λ` does not.
 
 Splittings are taken as a **hypothesis** `E` rather than produced here, so
 nothing below depends on which `q` admit one; that is deliberate — the
@@ -106,9 +105,8 @@ theorem traceWeight_tau_ne_zero [Nontrivial K] (hq : IsUnit q)
 /-- **The abstract Schur element** of the block `i`, relative to a splitting:
     the reciprocal of `τ`'s weight there.
 
-    This is the *definition* of the Schur element.  Identifying it with Wenzl's
-    hook-length product `QOU.MathlibExt.schurElement Q X` is a separate theorem
-    (option 3) and is not available here. -/
+    This is the *definition* of the Schur element.  The hook-length product is
+    `QOU.SchurWeyl.schurElt`. -/
 noncomputable def abstractSchurElement
     (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
     (a : ∀ i, J i) (i : ι) : K :=
