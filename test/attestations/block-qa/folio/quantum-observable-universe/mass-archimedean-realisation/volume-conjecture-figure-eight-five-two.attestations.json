@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "f9d1ceb0590782c280e58c16bab8b53a3be569ca",
         "evidence": "Compared item by item with QOU.VolumeConjecture.volumeConjecture_figureEight_fiveTwo: item 1 = first conjunct (every Word n, every HalfTwists, carrier of w.edges scaled by 1/2), item 2 = second conjunct (DeltaEquiv to the closure of figureEightWord, HasHyperbolicVolume 2 Cl_2(pi/3) and VolumeConjectureFor), item 3 = third conjunct (fiveTwoWord, VOL_5_2). Steps 1-4 follow exists_corner_slide/bridge_space, smul_mem_carrier_closureEdges/exists_homeomorph_of_agree, hasHyperbolicVolume_of_placed, volumeConjectureFor_iff with the braid Jones theorems. Axioms: propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "6015b9355583",
+          "ts": "9ac86a810d6f",
+          "lean": "f86b05d85e1c",
+          "lean_statement": "eeff6b3ce362"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "060024ed021d8ba3fe4e151e8410fa2fb30c8136",
+        "evidence": "Compared item by item with QOU.VolumeConjecture.volumeConjecture_figureEight_fiveTwo: item 1 = first conjunct (every Word n, every HalfTwists, carrier of w.edges scaled by 1/2); item 2 = second conjunct (colouredJonesR3 of L.map refl3 at r is that of L at r inverse over every CommRing, HasHyperbolicVolume iff, VolumeConjectureFor iff); item 3 = third conjunct (figureEightWord); item 4 = fourth conjunct (fiveTwoWord, L or its mirror image). Steps 1-5 follow exists_corner_slide/bridge_space, smul_mem_carrier_closureEdges/exists_homeomorph_of_agree, hasHyperbolicVolume_of_placed, volumeConjectureFor_iff, turn_jonesOp/mirror_openInv. Axioms: propext, Classical.choice, Quot.sound."
       }
     ]
   }

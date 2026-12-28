@@ -12,7 +12,7 @@
   ],
   "label": "thm:volume-conjecture-four-one-five-two",
   "kind": "theorem",
-  "title": "The volume conjecture for the knots 4_1 and 5_2, with both sides defined for the same polygonal knot",
+  "title": "The volume conjecture for the knots 4_1 and 5_2 and for mirror images, with both sides defined for the same polygonal knot",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-volume-conjecture-well-posed",
     "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
