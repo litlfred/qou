@@ -126,6 +126,36 @@ no such symmetry. The 4F3 here is balanced and terminating, so a Sears transform
 candidate, and its q-analogue for q-Racah polynomials (Koekoek–Lesky–Swarttouw §14.2) is the next
 thing to check. This route is open.
 
+### The reflection at the level of the recoupling matrix (2026-12-28)
+
+Let L_0, …, L_n be the left-coupled highest-weight vectors of depth n in M(λ)^{⊗3}: L_i comes from the
+component of M(λ) ⊗ M(λ) at depth i. Let R_0, …, R_n be the right-coupled ones, and write
+R_j = Σ_i C_{j,i}(t) L_i. Then A = span{L_i : i even} and B = span{R_j : j even}, and Λ³ vanishes at
+depth n exactly when the block C[even, odd] has full column rank.
+
+Three facts reduce the reflection of the determinant to one identity for C.
+1. **Reflection identity (checked, not proved).** Up to rescaling rows and columns,
+   C(q^{n−1}/t)_{n−j, n−i} = C(t)_{j,i}. This was checked through the cross-ratios
+   C_{ij}C_{kl}/(C_{il}C_{kj}), exactly mod 10⁹+7 at random t, for q = 2 at n = 3, 5, 7, 8 and q = 3 at
+   n = 3, 4, 5, 6 (`integral_weights/recoupling_reflection*.py`).
+2. **Orthogonality.** The tensor Shapovalov form makes the L_i pairwise orthogonal, and the R_j as
+   well, so C⁻¹ equals Cᵀ up to rescaling (also checked numerically).
+3. **Parity.** For even n the reversal i ↦ n − i keeps parity, so the identity in (1) maps the block
+   C[even, odd] at t to the same block at q^{n−1}/t. For odd n it swaps the parities, and Jacobi's
+   complementary-minor identity together with (2) gives det C(q^{n−1}/t)[E, O] ≐ det C(t) · det C(t)[E, O].
+
+At t = q^n and t = q^{−1} every entry of C is nonzero, and (1) holds there (same depths and primes),
+so for those depths BZ at λ = n carries over to λ = −1.
+
+**What a proof of (1) needs.** The entries of C are q-Racah polynomials in the recoupling index, with
+γq = q^{−n}. For that family, the reversal x ↦ n − x is the standard consequence of Sears' transformation
+of a balanced terminating 4φ3, and the reversal of the degree follows from the duality
+R_y(μ(x)) = R_x(μ̃(y)). The open step is to write C's entries as q-Racah polynomials with explicit
+parameters, and then check that the composite of the two reversals acts on the parameters as
+λ ↦ n − 1 − λ. The parameters were first guessed from Groenevelt's classical formula. That guess
+does not reproduce the depth-5 quartic, so the normalised entries are now being extracted from the
+probe directly.
+
 Tracked in bean `qou-vm1x`.
 
 ## Status
