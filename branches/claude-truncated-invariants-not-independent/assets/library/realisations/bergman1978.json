@@ -1,0 +1,167 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bergman1978",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "bergman1978#theorem:1.2",
+   "kind": "theorem",
+   "number": "1.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "BergmanDiamond.diamond_lemma",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/BergmanDiamondLemma.lean",
+      "line": 830
+     },
+     "package": "qou",
+     "module": "MathlibExt.BergmanDiamondLemma",
+     "href": "en/lean/qou/#/m/MathlibExt.BergmanDiamondLemma/BergmanDiamond.diamond_lemma",
+     "description": {
+      "layer": "L2",
+      "text": "**Bergman's Diamond Lemma.** Let `S` be a set of rules `W ↦ f` in the free algebra `k⟨X⟩` over\na commutative ring, and `<` a semigroup partial order on the words with the descending chain\ncondition, compatible with `S`. Then these are equivalent: all ambiguities of `S` are resolvable;\nall are resolvable relative to `<`; every element of `k⟨X⟩` is reduction-unique; the irreducible\nelements are a set of representatives of `k⟨X⟩ / (W - f)`."
+     },
+     "usedBy": [
+      {
+       "label": "rem:torus-knot-shell-binding",
+       "title": "The withdrawn torus-knot shell-binding proposal: $T_{2,3} \\\\to T_{2,5} \\\\to T_{2,7} \\\\to T_{2,9}$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/predicted-spectra/torus-knot-shell-binding.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#rem:torus-knot-shell-binding"
+      }
+     ]
+    }
+   ],
+   "name": "Diamond Lemma",
+   "section": "Section 1, Theorem 1.2",
+   "excerpt": {
+    "text": "Diamond Lemma: over a commutative ring k, for a set S of rules rewriting a word to an element of the free algebra, and a semigroup partial order on words that is compatible with S and has the descending chain condition, these are equivalent: every overlap and inclusion ambiguity of S resolves; every ambiguity resolves relative to the order; every element has a unique reduced form; the irreducible ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "bergman1978#theorem:1.2",
+    "kind": "theorem",
+    "status": "proved",
+    "number": "1.2",
+    "lean": [
+     {
+      "name": "BergmanDiamond.diamond_lemma",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.BergmanDiamondLemma/BergmanDiamond.diamond_lemma"
+     }
+    ]
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   },
+   {
+    "claim": "bergman1978#result:",
+    "kind": "result",
+    "status": "none"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 26,
+   "places": [
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/GrobnerShirshov",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/unital-groebner-bases/lean/UGB/GrobnerShirshov"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/GrobnerShirshov",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/QOU/GrobnerShirshov"
+    },
+    {
+     "path": "folio/leitner2005-formal-groups/lean/Leitner2005/Thesis",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lifting-and-descent",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lifting-and-descent"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/unital-groebner-bases/lean/UGB/UnitalGroebner"
+    },
+    {
+     "path": "folio/unital-groebner-bases/unital-groebner-bases-chapter",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/unital-groebner-bases/unital-groebner-bases-chapter"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/notation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/unital-groebner-bases/lean/UGB/UnitalGroebner/Adic"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The diamond lemma for ring theory",
+  "reference": "bergman1978",
+  "authors": [
+   "George M. Bergman"
+  ],
+  "issued": "1978",
+  "container": "Advances in Mathematics",
+  "url": "https://doi.org/10.1016/0001-8708(78)90010-5"
+ }
+}

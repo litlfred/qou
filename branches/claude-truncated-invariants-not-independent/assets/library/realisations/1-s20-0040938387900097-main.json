@@ -1,0 +1,206 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1-s20-0040938387900097-main",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "1-s20-0040938387900097-main#lemma:2.3",
+   "kind": "lemma",
+   "number": "2.3",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "KauffmanStateBracket.kauffman_lemma_2_3",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/KauffmanStateBracket.lean",
+      "line": 335
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.KauffmanStateBracket",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.KauffmanStateBracket/KauffmanStateBracket.kauffman_lemma_2_3",
+     "description": {
+      "layer": "L2",
+      "text": "**Kauffman, Lemma 2.3.** Let a diagram have a bigon of two crossings with the same strand on\ntop. Let `⟨)(⟩` be the bracket of the diagram with two vertical strands in place of the bigon, and\n`⟨≍⟩` that with two horizontal strands. Then\n`⟨bigon⟩ = A B ⟨)(⟩ + (A B d + A² + B²) ⟨≍⟩`.\nSo the bracket does not change under the second Reidemeister move if `A B = 1` and `d = -A² - B²`.\n\n`A`, `B` and `d` are in any commutative ring."
+     },
+     "usedBy": [
+      {
+       "label": "thm:crossing-from-loop-value",
+       "title": "The loop value forces the crossing",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/crossing-from-loop-value.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#thm:crossing-from-loop-value"
+      },
+      {
+       "label": "thm:kauffman-crossing",
+       "title": "A crossing spanned by the identity and the cup-cap is the Kauffman crossing",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/quantum-observable-universes/kauffman-crossing.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#thm:kauffman-crossing"
+      }
+     ]
+    }
+   ],
+   "name": "The bracket of a bigon",
+   "pages": "398",
+   "section": "Page 4",
+   "sectionFile": "sections/page-004.md",
+   "excerpt": {
+    "text": "For three diagrams that differ only in a bigon of two crossings with the same strand on top: the bracket of the bigon is AB times the bracket with two vertical strands plus (ABd + A^2 + B^2) times the bracket with two horizontal strands. So the bracket is invariant under the type II move if AB = 1 and d = -A^2 - A^(-2).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "1-s20-0040938387900097-main#lemma:2.3",
+    "kind": "lemma",
+    "status": "proved",
+    "number": "2.3",
+    "pages": "398",
+    "lean": [
+     {
+      "name": "KauffmanStateBracket.kauffman_lemma_2_3",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.KauffmanStateBracket/KauffmanStateBracket.kauffman_lemma_2_3"
+     }
+    ]
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#lemma:2.4",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.4",
+    "pages": "4-4",
+    "block": "lem-page-004-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.6",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.6",
+    "pages": "5-5",
+    "block": "thm-page-005-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.8",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.8",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#proposition:2.9",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "2.9",
+    "pages": "6-6",
+    "block": "prop-page-006-03"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:2.10",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.10",
+    "pages": "8-8",
+    "block": "thm-page-008-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#theorem:3.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.1",
+    "pages": "9-9",
+    "block": "thm-page-009-01"
+   },
+   {
+    "claim": "1-s20-0040938387900097-main#conj-page-011-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "11-11",
+    "block": "conj-page-011-01"
+   }
+  ],
+  "tally": {
+   "proved": 1,
+   "paper-cited": 6,
+   "none": 1
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 28,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/dd208e01a429ab58ac79f74dda83995b53e4caf3/folio/quantum-observable-universe/mass-archimedean-realisation"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "State models and the Jones polynomial",
+  "reference": "kauffman1987",
+  "authors": [
+   "Louis H. Kauffman"
+  ],
+  "issued": "1987",
+  "container": "Topology",
+  "url": "https://doi.org/10.1016/0040-9383(87)90009-7"
+ }
+}
