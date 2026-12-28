@@ -1,0 +1,83 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3663",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Put the chart forms of operators in one section after the particle definitions",
+  "decides": "Choose where the chart forms of operators go",
+  "statement": "The written forms of the particles' operators go into one section after the particle definitions, starting with the general definition of an operator on a chart.",
+  "topics": [
+    "decision-cards",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:photon-pilot-wave-thread",
+      "name": "Photon pilot-wave thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "One section after the definitions",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFXSbDKpBL2LVsX71CHVQfF"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFLVk7JTvyxzG61ipFKQGxh"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Put the chart forms of operators in one section after the particle definitions",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "photon-pilot-wave-thread",
+        "displayName": "Photon pilot-wave thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

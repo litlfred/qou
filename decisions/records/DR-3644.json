@@ -3,12 +3,12 @@
   "id": "DR-3644",
   "status": "decided",
   "kind": "ruling",
-  "title": "Define the photon as a natural operator on three copies of a particle",
-  "decides": "Formalise the categorical description of the photon, prove it in Lean and update the definition?",
-  "statement": "The photon is defined as a natural operator on three copies of a particle, up to scale and braid conjugation. The facts about it are proved in Lean and stated with a volume form. The four-term form stays as the photon on its chart.",
+  "title": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice.",
+  "decides": "Open a pull request with which wording for N48?",
+  "statement": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice. The merge is a separate question.",
   "topics": [
-    "lean",
-    "paper"
+    "decision-cards",
+    "named-choices"
   ],
   "participants": [
     {
@@ -18,17 +18,36 @@
       "role": "decider"
     },
     {
-      "id": "agent:photon-pilot-wave-thread",
-      "name": "Photon pilot-wave thread agent",
+      "id": "agent:fcc-bring-thread",
+      "name": "Combine FCC with Bring's surface thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Point reflection of the rings",
+      "chosen": true
+    },
+    {
+      "label": "Twelve turns from Bring",
+      "chosen": false
+    },
+    {
+      "label": "Leave the paper as is",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgF2LKYDJAaHaLqn3DYyfGZf"
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2649",
+      "quote": "Point reflection of the rings"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPxirUGhrzJWJ9aBYSa2PuZ"
     }
   ],
   "effects": [],
@@ -42,10 +61,11 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Define the photon as a natural operator on three copies of a particle",
+  "summary": "N48 is stated through the nucleon: its contacts are kept by the point reflection of its Borromean rings. This gives FCC sites and stays a choice.",
   "createdAt": "2026-12-28",
   "priority": "high",
   "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2649",
   "tags": {
     "roles": [
       "adjudicator",
@@ -63,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "photon-pilot-wave-thread",
-        "displayName": "Photon pilot-wave thread agent"
+        "id": "fcc-bring-thread",
+        "displayName": "Combine FCC with Bring's surface thread agent"
       }
     ],
     "references": [],

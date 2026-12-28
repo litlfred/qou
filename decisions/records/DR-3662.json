@@ -1,0 +1,73 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3662",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Define the photon as a natural operator on three copies of a particle",
+  "decides": "Formalise the categorical description of the photon, prove it in Lean and update the definition?",
+  "statement": "The photon is defined as a natural operator on three copies of a particle, up to scale and braid conjugation. The facts about it are proved in Lean and stated with a volume form. The four-term form stays as the photon on its chart.",
+  "topics": [
+    "lean",
+    "paper"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:photon-pilot-wave-thread",
+      "name": "Photon pilot-wave thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgF2LKYDJAaHaLqn3DYyfGZf"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Define the photon as a natural operator on three copies of a particle",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "photon-pilot-wave-thread",
+        "displayName": "Photon pilot-wave thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
