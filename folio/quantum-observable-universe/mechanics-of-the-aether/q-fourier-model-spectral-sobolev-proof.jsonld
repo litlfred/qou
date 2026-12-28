@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-q-fourier-model-spectral-sobolev",
     "papers/quantum-observable-universe/blocks/def-q-fourier-model"
   ],
+  "leanRef": "qou:MathlibExt.DiagonalOperator.QFourier.q_fourier_model_every_item",
   "text": "q-fourier-model-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

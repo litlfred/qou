@@ -27,7 +27,7 @@
     "seifert-surface",
     "braid-closure"
   ],
-  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus",
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus_every_item",
   "text": "torus-link-t2n-genus.md",
   "provenance": "authored"
 }
