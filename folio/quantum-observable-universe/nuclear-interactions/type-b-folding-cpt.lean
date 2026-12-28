@@ -55,7 +55,9 @@ behave this way (refutability theorems at the end).
   `θ`-fixed. Uses the braid relation. These two, with the fixed generator `T (n/2)` for
   even `n` (`typeBFold_fixed_root`), are the images of the generators of the folded Coxeter
   group of type `B_{⌊n/2⌋}`: the longest elements of the `ι`-orbits, of lengths 2, 3 and 1.
-  That the fixed subalgebra is a Hecke algebra with these weights is **not** derived here.
+  That the fixed subgroup of `S_n` is of type `B` with these weights is
+  `QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution`. The fixed subalgebra is a
+  different object, of larger dimension.
 * `typeBFold_gen_anti_iff` — a generator `T i` is antimatter exactly when `n ≠ 2i`. So for
   odd `n` every generator is antimatter, and the stable elements produced by the fold are
   products such as the two above.
@@ -69,10 +71,10 @@ behave this way (refutability theorems at the end).
 
 ## What is NOT encoded, and why
 
-* **The weight function and type `B`.** The corpus has no Coxeter-group type, so the
-  identification of the folded group as type `B_{⌊n/2⌋}` with weights 1, 2, 3 (Lusztig 2003
-  §16.2) is stated in the block and checked numerically
-  (`computations/probes/bridge_b/h15_*`, `h19_*`), not formalised.
+* **The weight function and type `B`.** The class does not mention them. That the folded group is
+  of type `B_{⌊n/2⌋}` with weights 1, 2, 3 (Lusztig 2003 §16.2) is proved separately:
+  `QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution`
+  (`HeckeTemperleyLieb.TypeBFixedSubgroup`).
 * **Bar-invariance of the GS normal forms.** Carried by
   `QOU.BraidKnot.SymmetricCrystalPairProduction` (block
   `conj:symmetric-crystal-pair-production`); restating it here would duplicate a carrier.

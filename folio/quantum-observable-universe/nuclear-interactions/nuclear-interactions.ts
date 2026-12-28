@@ -493,6 +493,8 @@ export default chapter({
         "type-b-folding-cpt",
         "type-b-folding-half-twist",
         "type-b-folding-half-twist-proof",
+        "diagram-fold-fixed-subgroup",
+        "diagram-fold-fixed-subgroup-proof",
         "bar-involution-plancherel",
         "bar-involution-plancherel-proof",
         "bar-fixed-normal-forms",

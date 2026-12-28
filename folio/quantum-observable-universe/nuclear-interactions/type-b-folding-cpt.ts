@@ -9,6 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
+    "prop:diagram-fold-fixed-subgroup",
     "prop:type-b-folding-half-twist",
     "prop:cpt-d6-d7-d8-closure",
     "conj:c-from-color-flavor-swap",
