@@ -241,6 +241,20 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "evidence": "Statement against observation_energy_sharp: exact increase of hbar and its sign; |S(q+d)-S(q)-d S'(q)| <= L d^2/2 for S differentiable on [q,q+d] with |S'(x)-S'(q)| <= L(x-q), which is all that the Lipschitz hypothesis is used for; classical energies of either sign. Equality case: quadratic_remainder. Reviewed by the thread that made the edit, not independently."
+      },
+      {
+        "field_hash": {
+          "md": "7e0619c29c25",
+          "ts": "b04ce82926cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c4337041914b44cda7d02f6414099d12ff44dc2",
+        "evidence": "Re-read after the pair (w, dq) was renamed from observation to probe increment. The diff to the last reviewed text changes that name and its link only; no formula, hypothesis or conclusion changed, so the last verdict against the Lean stands."
       }
     ],
     "proof-rater-strategy-clarity": [

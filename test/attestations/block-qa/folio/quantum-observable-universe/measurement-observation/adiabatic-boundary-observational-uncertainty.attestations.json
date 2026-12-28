@@ -85,6 +85,20 @@
         },
         "reviewed_tree": "5d0445c09574ce9e5541d004d83db50d15499921",
         "evidence": "The Lean theorem named in lean.ref states every item of the page, including the clauses of the second reading, and the narrative proof follows the same steps. Compiled with exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "709472b7c9de",
+          "ts": "948d54de6983"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c4337041914b44cda7d02f6414099d12ff44dc2",
+        "evidence": "Re-read after the pair (w, dq) was renamed from observation to probe increment. The diff to the last reviewed text changes that name and its link only; no formula, hypothesis or conclusion changed, so the last verdict against the Lean stands."
       }
     ]
   }

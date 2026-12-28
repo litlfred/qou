@@ -310,6 +310,21 @@
         },
         "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
         "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      },
+      {
+        "field_hash": {
+          "md": "df4e2a93175c",
+          "ts": "3a19d58e36bf",
+          "lean": "6fc872fd569d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c4337041914b44cda7d02f6414099d12ff44dc2",
+        "evidence": "Re-read after the pair (w, dq) was renamed from observation to probe increment. The diff to the last reviewed text changes that name and its link only; no formula, hypothesis or conclusion changed, so the last verdict against the Lean stands."
       }
     ],
     "proof-rater-strategy-clarity": [

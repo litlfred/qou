@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/observation-calculus",
+    "path": "folio/quantum-observable-universe/quantum-universes/observation-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4153edc49c22",
+          "ts": "36f199737f33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c4337041914b44cda7d02f6414099d12ff44dc2",
+        "evidence": "Compared all six items with observation_statement. Item 6 has two conjuncts, a whole with a part and two disjoint parts with any strands left, between and right. Item 3 uses that End(1) is commutative. Item 4 states both conjugations. Same statements; the closing sentence is a reading of items 5 and 6."
+      }
+    ]
+  }
+}

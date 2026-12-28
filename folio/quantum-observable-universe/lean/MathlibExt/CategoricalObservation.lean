@@ -112,11 +112,12 @@ theorem whole_part_comm (I J : Intention C) (A X B : C) :
     probe I.meetings I.proc ((A ⊗ X) ⊗ B) ≫ atPart J A X B
       = atPart J A X B ≫ probe I.meetings I.proc ((A ⊗ X) ⊗ B) := probe_naturality _ _ _
 
-/-- Observations of two parts that share no strand can be made in either order. -/
-theorem disjoint_comm (I J : Intention C) (X Y : C) :
-    probe I.meetings I.proc X ▷ Y ≫ X ◁ probe J.meetings J.proc Y
-      = X ◁ probe J.meetings J.proc Y ≫ probe I.meetings I.proc X ▷ Y :=
-  (whisker_exchange _ _).symm
+/-- Observations of two parts `X` and `Y` that share no strand can be made in either order. Any
+strands `A`, `B` and `D` may stand to the left, between and to the right. -/
+theorem disjoint_comm (I J : Intention C) (A X B Y D : C) :
+    (atPart I A X B ▷ Y) ▷ D ≫ atPart J ((A ⊗ X) ⊗ B) Y D
+      = atPart J ((A ⊗ X) ⊗ B) Y D ≫ (atPart I A X B ▷ Y) ▷ D := by
+  rw [atPart, atPart, ← comp_whiskerRight, ← comp_whiskerRight, whisker_exchange]
 
 /-- Every item of the proposition. -/
 theorem observation_statement :
@@ -133,9 +134,9 @@ theorem observation_statement :
       (∀ (I J : Intention C) (A X B : C),
         probe I.meetings I.proc ((A ⊗ X) ⊗ B) ≫ atPart J A X B
           = atPart J A X B ≫ probe I.meetings I.proc ((A ⊗ X) ⊗ B)) ∧
-      ∀ (I J : Intention C) (X Y : C),
-        probe I.meetings I.proc X ▷ Y ≫ X ◁ probe J.meetings J.proc Y
-          = X ◁ probe J.meetings J.proc Y ≫ probe I.meetings I.proc X ▷ Y) :=
+      ∀ (I J : Intention C) (A X B Y D : C),
+        (atPart I A X B ▷ Y) ▷ D ≫ atPart J ((A ⊗ X) ⊗ B) Y D
+          = atPart J ((A ⊗ X) ⊗ B) Y D ≫ (atPart I A X B ▷ Y) ▷ D) :=
   ⟨observe_eq_interaction, observe_empty, reading_no_meeting, ⟨observe_conj, reading_conj⟩,
     observe_comm, whole_part_comm, disjoint_comm⟩
 
