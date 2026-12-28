@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Deterministic cellular-automaton models of Peña et al. and 't Hooft",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-game-of-life"
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
   "cites": [

@@ -25,7 +25,7 @@
     "energy-transfer",
     "quantum-su2"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.HaarTriadWeight.coupling_plus_skew_on_support",
+  "leanRef": "qou:QOU.FluidDynamics.HaarTriadWeight.triad_weight_selection",
   "text": "triad-weight-selection-twisted-skew.md",
   "provenance": "authored"
 }

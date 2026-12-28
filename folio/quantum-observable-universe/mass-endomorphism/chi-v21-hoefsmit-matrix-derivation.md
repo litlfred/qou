@@ -1,4 +1,4 @@
-**V_(2,1) Hoefsmit 2$\times$2 matrix derivation — partial closure.**
+**The $V_{(2,1)}$ character difference via the Hoefsmit $2 \times 2$ matrices.**
 
 $V_{(2,1)}$ provides the 2-dimensional Hoefsmit irrep of $H_3(q)$. Unlike
 $V_{(3)}$ and $V_{(1,1,1)}$ (1-d, scalar arithmetic), $V_{(2,1)}$ requires the

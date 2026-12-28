@@ -10,7 +10,7 @@ export default proof({
     "def:snake-identity",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.faithful_on_end_of_faithful_on_end_tensor",
+    ref: "qou:QOU.StandardModel.fundamental_object_simple_observable_quotient",
     validation: "leanok",
   },
   authorNotes: [

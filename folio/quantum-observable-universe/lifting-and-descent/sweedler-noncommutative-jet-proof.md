@@ -1,4 +1,4 @@
-Write $e_{11} = 1 \otimes 1$, $e_{1g} = 1 \otimes g$, $e_{g1} = g \otimes 1$, $e_{gg} = g \otimes g$; every element of $A \otimes A$ is a combination $p\,e_{11} + q\,e_{1g} + r\,e_{g1} + s\,e_{gg}$. Since $(g \otimes 1)(1 \otimes g - g \otimes 1) = e_{gg} - e_{11}$ and $(1 \otimes g)(1 \otimes g - g \otimes 1) = e_{11} - e_{gg}$, we get $g \cdot dg = e_{gg} - e_{11} = -\,dg \cdot g$, which is the relation needed for the map to exist.
+Write $e_{11} = 1 \otimes 1$, $e_{1g} = 1 \otimes g$, $e_{g1} = g \otimes 1$, $e_{gg} = g \otimes g$; every element of $A \otimes A$ is a combination $p\,e_{11} + q\,e_{1g} + r\,e_{g1} + s\,e_{gg}$. Since $(g \otimes 1)(1 \otimes g - g \otimes 1) = e_{gg} - e_{11}$ and $(1 \otimes g)(1 \otimes g - g \otimes 1) = e_{11} - e_{gg}$, one gets $g \cdot dg = e_{gg} - e_{11} = -\,dg \cdot g$, which is the relation needed for the map to exist.
 
 By part 1 of [Sweedler's algebra](#prop:sweedler-hopf-algebra), every element of $H_4$ is $a + bG + cX + dGX$ for some $a, b, c, d \in k$, and the map sends it to
 $$

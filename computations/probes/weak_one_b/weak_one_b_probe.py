@@ -6,6 +6,7 @@ from qou_substrate.witness import atomic_write_json, q0_stamped
 import mpmath as mp
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 q0 = q_at(mp.mp.dps); bottle = mp.mpf("878.4"); Vpdg = mp.mpf("0.97373"); gl = mp.mpf("1.2630")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
@@ -114,5 +115,5 @@ for arm in tau0:
         out["T2"][f"{arm}_{read}"] = {"tau_at_bV": mp.nstr(t, 7), "rel_vs_bottle": mp.nstr((t-bottle)/bottle, 4),
             "g_A_at_bV": mp.nstr(g(arm, bv), 6), "g_A_vs_lattice": mp.nstr((g(arm, bv)-gl)/gl, 4),
             "tau_q0": mp.nstr(tau(arm, q0, read), 7)}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 atomic_write_json(os.path.join(_HERE, "weak_one_b.witness.json"), q0_stamped(out, "proton"), indent=1)

@@ -26,7 +26,7 @@
     "vorticity-direction",
     "integrability"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.CoreLevi.core_levi_form",
+  "leanRef": "qou:QOU.FluidDynamics.PlaneField.core_levi_form_every_item",
   "text": "core-levi-form.md",
   "leanSource": "core-levi-form.lean",
   "provenance": "authored"

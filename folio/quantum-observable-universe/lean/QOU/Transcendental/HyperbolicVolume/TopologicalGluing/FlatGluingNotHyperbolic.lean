@@ -38,9 +38,9 @@ theorem flatGluing_not_hyperbolic : ¬ IsHyperbolicOfFiniteVolume (GluedSimplice
   let e23 : IdealSimplex := ⟨![0, 0, 1/2, 1/2], mem _ (by intro k; fin_cases k <;> norm_num) (by simp; norm_num) (by intro k; fin_cases k <;> norm_num)⟩
   -- lifts of the two tetrahedra that agree on the face `0`
   obtain ⟨y₀, hy₀⟩ := hq.surj (Quot.mk _ (0, e12))
-  obtain ⟨s0, hs0, h00, hq0⟩ := exists_simplex_lift hq 0 e12 y₀ hy₀
+  obtain ⟨s0, hs0, h00, hq0⟩ := exists_simplex_lift hq.cov 0 e12 y₀ hy₀
   have g0 : FaceGlue flatGluing 0 (0, e12) (1, e12) := ⟨rfl, rfl, fun m => by fin_cases m <;> rfl⟩
-  obtain ⟨s1, hs1, h10, hq1⟩ := exists_simplex_lift hq 1 e12 y₀ (hy₀.trans (Quot.sound ⟨0, g0⟩))
+  obtain ⟨s1, hs1, h10, hq1⟩ := exists_simplex_lift hq.cov 1 e12 y₀ (hy₀.trans (Quot.sound ⟨0, g0⟩))
   let s : Fin 2 × IdealSimplex → H3 := fun p => (![s0, s1] : Fin 2 → IdealSimplex → H3) p.1 p.2
   have hs : Continuous s := continuous_prod_of_discrete_left.2 fun i => by fin_cases i; exacts [hs0, hs1]
   have hqs : ∀ p, q (s p) = Quot.mk _ p := by

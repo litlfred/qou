@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:43:04.183903+00:00",
-  "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+  "computedAt": "2026-12-27T23:36:07.555259+00:00",
+  "commitSha": "cc3be7e4ee614d447c2e0cf77a1036418e133eae",
   "assertions": [
     {
       "name": "lean_stage_t2_ring_identities_zero_resid",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "double-lambda-xi-hypernuclei-and-octet-ns",
   "scriptFile": "double_lambda_xi_hypernuclei_and_octet_ns_probe.py",
-  "scriptHash": "afceb5b6510d",
-  "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+  "scriptHash": "32e556bfe40c",
+  "scriptCommitSha": "3d81935510ac6f957623813592716a804dc8f0ad",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -106,7 +106,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -121,7 +121,7 @@
     "eos_dps": 35,
     "spec_dps": 35,
     "output_dps": 85,
-    "duration_ms": 40861,
+    "duration_ms": 33192,
     "engine_version": "python-flint 0.9.0 + mpmath 1.4.1",
     "lean_module": "QOU.Nuclear.DoubleLambdaXiHypernucleiAndOctetNS"
   },
@@ -147,8 +147,8 @@
       "z_m_q0": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
       "M_N_QOU_MeV": "938.9101341452438722593367000000000000000000000000000000000000000000000000000000000000",
       "M_Lambda_QOU_MeV": "1115.963451849859967259336700000000000000000000000000000000000000000000000000000000000",
-      "M_Sigma_QOU_MeV": "1177.393087146694603185395192976760490807647217827956816110977791531027162360245586705",
-      "M_Xi_QOU_MeV": "1328.799162278531427885356045516166951611198047531763457378844172009178983227371152974",
+      "M_Sigma_QOU_MeV": "1177.393087151095548904043220574749870229920558725425554352908305558643024553652864649",
+      "M_Xi_QOU_MeV": "1328.799162281060470688830630388673895439310198520486047364599247648710439665635732127",
       "m_sigma_4mpi_MeV": "558.2815600000000000000000000000000000000000000000000000000000000000000000000000000000",
       "m_sigma_star_GMO_MeV": "871.8672625694491407479918925811013646742174750333859161395804628610997763117358146613",
       "m_omega_KSRF_MeV": "826.0706337876368838273969795740275425674523698049354411355922834664400048473940183257",
@@ -161,7 +161,7 @@
       "U_Sigma_rho0_Pauli_Rw1_MeV": "67.41792773700976629318494932866858917925528969390702835522959398798697741673781597742",
       "flint_vs_mpmath_max_diff": "6.00049922897e-83",
       "max_lean_ring_resid": "0e-101",
-      "max_7species_euler_resid": "5.65847907842e-21"
+      "max_7species_euler_resid": "5.65847912859e-21"
     },
     "pillar1_double_lambda_6LLHe_nagara": {
       "selected": "none",
@@ -287,9 +287,9 @@
           "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
           "U_Xi_rho0_MeV_85dps": "-14.32534947800712028871404322133479537154608212214717190909701273706618773038965936344",
           "15_Xi_C": {
-            "B_1s_full_MeV": "7.74887345746",
+            "B_1s_full_MeV": "7.74887345749",
             "B_1s_nuclear_only_MeV": "3.80641082867",
-            "B_1p_full_MeV": "1.15974726632",
+            "B_1p_full_MeV": "1.15974726635",
             "B_1p_nuclear_only_MeV": null,
             "ibuki_1p_sigma_pull": "-0.52501302",
             "kiso_1p_sigma_pull": "0.72081815",
@@ -310,14 +310,14 @@
           "15_Xi_C": {
             "B_1s_full_MeV": "6.11230490845",
             "B_1s_nuclear_only_MeV": "2.34644606242",
-            "B_1p_full_MeV": "0.715773662702",
+            "B_1p_full_MeV": "0.715773662727",
             "B_1p_nuclear_only_MeV": null,
             "ibuki_1p_sigma_pull": "-2.6391730",
             "kiso_1p_sigma_pull": "-1.7457019",
             "kinka_1s_sigma_pull": "-2.4515521"
           },
           "12_Xi_Be": {
-            "B_1s_full_MeV": "4.36699482250",
+            "B_1s_full_MeV": "4.36699482252",
             "B_1s_nuclear_only_MeV": "1.66730323462",
             "B_1p_full_MeV": "0.179362602321",
             "B_1p_nuclear_only_MeV": null
@@ -325,22 +325,22 @@
         },
         "qou_1over3_sqrt_MN_MXi": {
           "description": "Kinematic Dirac scaling R_{sigma Xi} = (1/3) sqrt(M_N / M_Xi^QOU)",
-          "R_sigma_Xi_85dps": "0.2801954546045341471756220756891434698510459901865183183447229835354574481784062784094",
+          "R_sigma_Xi_85dps": "0.2801954546042675055648545866737676834071255874794416699605607545994470646351941927347",
           "R_omega_Xi_85dps": "0.333333333333333333333333333333333333",
-          "U_Xi_rho0_MeV_85dps": "-2.886998290077014083806790390466423100950796907195827855166688424715588306626381163978",
+          "U_Xi_rho0_MeV_85dps": "-2.886998289960375159048823537163172157411038464353461208165721434901286082725197040800",
           "15_Xi_C": {
-            "B_1s_full_MeV": "1.92798311263",
+            "B_1s_full_MeV": "1.92798311260",
             "B_1s_nuclear_only_MeV": null,
-            "B_1p_full_MeV": "0.383805843624",
+            "B_1p_full_MeV": "0.383805843622",
             "B_1p_nuclear_only_MeV": null,
             "ibuki_1p_sigma_pull": "-4.2199722",
             "kiso_1p_sigma_pull": "-3.5899675",
             "kinka_1s_sigma_pull": "-7.8857362"
           },
           "12_Xi_Be": {
-            "B_1s_full_MeV": "1.07515923675",
+            "B_1s_full_MeV": "1.07515923673",
             "B_1s_nuclear_only_MeV": null,
-            "B_1p_full_MeV": "0.123694835733",
+            "B_1p_full_MeV": "0.123694835732",
             "B_1p_nuclear_only_MeV": null
           }
         },
@@ -361,8 +361,8 @@
           "12_Xi_Be": {
             "B_1s_full_MeV": "13.3515009306",
             "B_1s_nuclear_only_MeV": "10.1059262864",
-            "B_1p_full_MeV": "3.02774409951",
-            "B_1p_nuclear_only_MeV": "0.635297324794"
+            "B_1p_full_MeV": "3.02774409955",
+            "B_1p_nuclear_only_MeV": "0.635297324831"
           }
         }
       }
@@ -457,21 +457,21 @@
           "mu_n_MeV": 1400,
           "rho_over_rho0": "4.668589736",
           "Y_p": "0.1278409577",
-          "Y_Lambda": "0.2312876079",
+          "Y_Lambda_hyperon": "0.2312876079",
           "Y_Xi_minus": "0.05823017937",
-          "Y_leptons": "0.06961077834",
+          "Y_leptons": "0.06961077835",
           "mu_e_with_Xi_MeV": "190.8314957",
           "mu_e_without_Xi_MeV": "212.2665319",
-          "Delta_mu_e_deleptonization_MeV": "21.43503615",
-          "d_Sigma_excess_U61_MeV": "4.422523548",
+          "Delta_mu_e_deleptonization_MeV": "21.43503614",
+          "d_Sigma_excess_U61_MeV": "4.422523550",
           "d_Sigma_excess_Pauli_Rw1_MeV": "-91.43579940",
-          "euler_7species_rel_resid": "5.658479078e-21"
+          "euler_7species_rel_resid": "5.658479129e-21"
         },
         {
           "mu_n_MeV": 1500,
           "rho_over_rho0": "5.700935880",
           "Y_p": "0.1300913195",
-          "Y_Lambda": "0.2620287315",
+          "Y_Lambda_hyperon": "0.2620287315",
           "Y_Xi_minus": "0.07193081364",
           "Y_leptons": "0.05816050583",
           "mu_e_with_Xi_MeV": "191.9338742",
@@ -479,13 +479,13 @@
           "Delta_mu_e_deleptonization_MeV": "29.84440329",
           "d_Sigma_excess_U61_MeV": "21.73492984",
           "d_Sigma_excess_Pauli_Rw1_MeV": "-96.23037655",
-          "euler_7species_rel_resid": "4.900636397e-23"
+          "euler_7species_rel_resid": "4.900636385e-23"
         },
         {
           "mu_n_MeV": 1600,
           "rho_over_rho0": "6.769697831",
           "Y_p": "0.1326602169",
-          "Y_Lambda": "0.2753747851",
+          "Y_Lambda_hyperon": "0.2753747851",
           "Y_Xi_minus": "0.08241762020",
           "Y_leptons": "0.05024259666",
           "mu_e_with_Xi_MeV": "193.3460255",
@@ -493,7 +493,7 @@
           "Delta_mu_e_deleptonization_MeV": "37.53113432",
           "d_Sigma_excess_U61_MeV": "37.45409942",
           "d_Sigma_excess_Pauli_Rw1_MeV": "-104.8488666",
-          "euler_7species_rel_resid": "1.78106717e-25"
+          "euler_7species_rel_resid": "1.78106716e-25"
         }
       ]
     },

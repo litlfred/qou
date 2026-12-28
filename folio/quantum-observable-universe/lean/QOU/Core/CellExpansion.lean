@@ -522,4 +522,19 @@ theorem cellTerm_map_equiv (O : Finset ι → M) (g : ι ≃ ι)
   · intro T _
     rw [← map_sdiff, card_map, hO]
 
+/-- **The cell expansion is exhaustive.**
+1. An observable is the sum of its cell terms on every cluster.
+2. The cell terms are the only family with this property.
+3. A model that sums weights `w` over a family `P` has cell terms `w` on `P` and `0` off `P`, and on
+   a cluster outside `P` the observable and the residual have the same cell term. -/
+theorem cell_expansion_exhaustive (O : Finset ι → M) :
+    (∀ X, O X = ∑ S ∈ X.powerset, cellTerm O S) ∧
+    (∀ ψ : Finset ι → M, (∀ X, O X = ∑ S ∈ X.powerset, ψ S) → ψ = cellTerm O) ∧
+    ∀ (w : Finset ι → M) (P : Finset ι → Prop) [DecidablePred P] (S : Finset ι),
+      cellTerm (fun X => ∑ C ∈ X.powerset.filter P, w C) S = (if P S then w S else 0) ∧
+      (¬ P S → cellTerm O S = cellTerm (fun X => O X - ∑ C ∈ X.powerset.filter P, w C) S) :=
+  ⟨fun X => (sum_cellTerm O X).symm,
+    fun ψ h => funext fun S => (cellTerm_unique O ψ (fun X => (h X).symm) S).symm,
+    fun w P _ S => ⟨cellTerm_cellSum w P S, fun h => (cellTerm_residual_off_family O w P h).symm⟩⟩
+
 end QOU.Core.CellExpansion

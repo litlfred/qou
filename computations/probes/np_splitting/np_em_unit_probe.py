@@ -41,20 +41,12 @@ with mp.workdps(max(60, mp.mp.dps)):
         return (q**n - q**(-n)) / (q - 1 / q)
 
 
-    def alpha_form_b(q):
-        """Form-B alpha_EM(q), EmFermionLoopFourTopology #9360 (conditional), as in ka_b4 probe."""
-        h2 = (q - 1 / q) ** 2
-        t = q * qint(9, q) * qint(10, q) + mp.mpf(2) / (3 * mp.pi)
-        hh = qint(2, q) / (8 * mp.pi)
-        a = 1 / t
-        for _ in range(80):
-            f = -hh * h2 * a**3 + hh * a**2 + t * a - 1
-            fp = -3 * hh * h2 * a**2 + 2 * hh * a + t
-            s = f / fp
-            a -= s
-            if abs(s) < mp.mpf(10) ** -55:
-                break
-        return a
+    def alpha_form_c(q):
+        """alpha_EM(q) on the Form C cubic. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+        Was Form B (c_2 = 0) until 2026-12-27."""
+        from alpha_em_form_c import alpha_form_c as _alpha_form_c
+
+        return _alpha_form_c(q)
 
 
     def m_p_model(q):
@@ -179,22 +171,22 @@ with mp.workdps(max(60, mp.mp.dps)):
 
 
     # ------------------------------------------------------------ 1. the unit
-    say("== 1. Unit U_C = alpha_EM^FormB * m_p(model) ==")
+    say("== 1. Unit U_C = alpha_EM^FormC * m_p(model) ==")
     for lab, q in (("muon pin (derived)", Q_MU), ("proton pin (recorded)", Q_P)):
-        a = alpha_form_b(q)
+        a = alpha_form_c(q)
         mp_ = m_p_model(q)
         say(f"  {lab}: q = {mp.nstr(q, 20)}  1/alpha = {mp.nstr(1 / a, 16)}  "
             f"m_p(model) = {mp.nstr(mp_, 14)} MeV  U_C = {mp.nstr(a * mp_, 14)} MeV")
     q = Q_P
-    U = alpha_form_b(q) * m_p_model(q)
+    U = alpha_form_c(q) * m_p_model(q)
     say("  difference of U_C between the two pins (ppb):",
-        mp.nstr((alpha_form_b(Q_MU) * m_p_model(Q_MU) / U - 1) * 10**9, 6))
+        mp.nstr((alpha_form_c(Q_MU) * m_p_model(Q_MU) / U - 1) * 10**9, 6))
 
     say("")
     say("== other corpus units, for scale (they fail criterion C: not the nucleon's own length) ==")
     hb = 1 - 1 / q
     E0 = M_E / (q * (q - 1))
-    for lab, val in (("alpha*m_e", alpha_form_b(q) * M_E), ("m_e", M_E), ("m_e/hbar_q^2", M_E / hb**2),
+    for lab, val in (("alpha*m_e", alpha_form_c(q) * M_E), ("m_e", M_E), ("m_e/hbar_q^2", M_E / hb**2),
                      ("E0 = m_e/(q(q-1))", E0)):
         say(f"  {lab:18s} = {mp.nstr(val, 12)} MeV")
 

@@ -1,7 +1,7 @@
 **On the hypothesis.**
 
-The hypothesis $|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)$
-— uniform boundedness of per-level binding across the :refterm[brane]{#brane} tower —
+The hypothesis $|\Delta^{(n)}(\varrho)| \leq \Delta_{\max}(\varrho)$,
+uniform boundedness of per-level binding across the :refterm[brane]{#brane} tower,
 is the named conjecture
 [uniform per-level binding bound](#conj:jet-tower-uniform-delta-max).
 This proposition therefore
@@ -10,9 +10,7 @@ statement**: once $\Delta^{(n)}$ is shown to be bounded (uniformly
 or with growth slower than $\hbar_q^{-2n}$), the tail decays as a
 geometric series.
 
-Empirically (see
-the canonical formalism
-and the formal derivation) the per-level terms for $\mathrm{D}$,
+Empirically, the per-level terms for $\mathrm{D}$,
 $\mathrm{T}$, $\mathrm{^{3}He}$ satisfy
 $|\hbar_q^{2n} \Delta^{(n)}| \leq |\hbar_q^{2(n-1)} \Delta^{(n-1)}|
 \cdot \hbar_q^2$ to three significant figures, and the

@@ -21,8 +21,7 @@
     "papers/quantum-observable-universe/blocks/prf-kl-bar-hecke-anti-involution"
   ],
   "cites": [
-    "references/kazhdan-lusztig1979",
-    "references/kassel1995"
+    "references/kazhdan-lusztig1979"
   ],
   "tags": [
     "frobenius",
@@ -32,7 +31,7 @@
     "markov-trace",
     "chirality"
   ],
-  "leanRef": "qou:QOU.MassTheory.KLBarMarkovRingFirst.kl_bar_hecke_anti_involution",
+  "leanRef": "qou:QOU.Hecke.BarAntiLaurent.kl_bar_hecke_anti_involution",
   "text": "kl-bar-hecke-anti-involution.md",
   "provenance": "authored"
 }

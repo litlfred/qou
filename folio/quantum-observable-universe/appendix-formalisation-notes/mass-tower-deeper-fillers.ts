@@ -2,6 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-dlx3: `Cl_2_PentagonIdentity` asked for the five-term relation for any three angles, which is false. It is restated for five angles that close a pentagon and has an instance (`instCl_2_PentagonIdentity`)." },
     {
       kind: "caveat",
       date: "2026-11-24",
@@ -23,14 +24,14 @@ export default remark({
         "homomorphism, so typing it over $\\mathbb{R}$ had mislabelled a " +
         "pre-archimedean operation as archimedean.\n\n" +
         "What forces the residual $\\mathbb{R}$ is (E) alone: " +
-        "`Cl_2_PentagonIdentity.pentagon_holds_modulo_2pi` quantifies over " +
-        "`α β γ : ℝ` because `Cl_2` is the *real* Clausen function " +
+        "`Cl_2_PentagonIdentity.pentagon_holds` quantifies over five real " +
+        "angles because `Cl_2` is the *real* Clausen function " +
         "$\\mathrm{Cl}_2(\\theta) = \\sum_{k\\ge1}\\sin(k\\theta)/k^2$ " +
         "(`QOU.Archimedean.ClausenFunctionMathlibFiller`), i.e. the " +
         "Bloch–Wigner dilogarithm restricted to the unit circle. A Fourier " +
         "sine series has no statement over a generic `CommRing`: the " +
         "five-term functional equation is an identity of real-analytic " +
-        "functions, and the \"modulo $2\\pi$\" qualifier is itself " +
+        "functions, and the reduction of angles modulo $2\\pi$ is itself " +
         "archimedean. The same applies to " +
         "`Cl_2_zero_consistent_with_pentagon`, which evaluates `Cl_2` at $0$.",
       see: "folio/quantum-observable-universe/mass-theory/mass-tower-deeper-fillers.lean",

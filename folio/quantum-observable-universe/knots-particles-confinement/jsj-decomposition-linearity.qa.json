@@ -35,8 +35,22 @@
         "reviewed_at": "2026-12-15T19:44:00.314Z",
         "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
         "notes": "Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "3aa20c06d795"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-a7a6e471",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T02:56:53.400Z",
+        "reviewed_sha": "3c69c6d759e1d471e5455203c9e9c568d38f5617",
+        "notes": "Blind review of prop:branch-mean-volume-linearity against QOU.MassTheory.BranchMeanVolume.branch_mean_linkVol: statements equivalent for m >= 1 (Lean multiplies both sides by card beta); shared branch set beta and arbitrary joining signs are explicit; proof steps match linkVol_atom (two_species + linkVol_join) and branch_mean_two_species; no sorry, no self-assuming hypothesis; hyperbolic identification correctly marked unused. Three nits (m >= 1, connected-sum sentence marked as geometric gloss, joining averaged letters double branch count without changing the mean) were fixed in the .md before this entry was recorded."
       }
     ]
   },
-  "updated_at": "2026-12-15T19:44:00.314Z"
+  "updated_at": "2026-12-27T02:56:53.400Z"
 }

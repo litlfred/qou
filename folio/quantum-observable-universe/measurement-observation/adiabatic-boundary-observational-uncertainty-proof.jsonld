@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-adiabatic-boundary-observational-uncertainty",
     "papers/quantum-observable-universe/blocks/def-observation"
   ],
-  "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.observational_uncertainty_decomposition",
+  "leanRef": "qou:QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty.adiabatic_boundary_observational_uncertainty",
   "text": "adiabatic-boundary-observational-uncertainty-proof.md",
   "provenance": "authored"
 }

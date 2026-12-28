@@ -26,7 +26,7 @@
     "no-fitting",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.BraidKnot.pn_averaging_unique",
+  "leanRef": "qou:QOU.BraidKnot.pn_averaging_bar_statement",
   "text": "pn-averaging-uniqueness.md",
   "leanSource": "pn-averaging-uniqueness.lean",
   "provenance": "authored"

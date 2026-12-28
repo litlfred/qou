@@ -14,11 +14,12 @@
   "kind": "conjecture",
   "title": "Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\\to$ 2, chiral pair $\\to$ 3) for all partitions",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
+    "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration",
+    "papers/quantum-observable-universe/blocks/prop-chern-simons-orientation",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
-    "references/bloch2000",
-    "references/neumann2004"
+    "references/bloch2000"
   ],
   "tags": [
     "two-filtration-bridge",

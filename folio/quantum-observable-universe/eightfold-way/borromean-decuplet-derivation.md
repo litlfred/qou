@@ -10,7 +10,7 @@ partition $\lambda = (3)$ to the fully symmetric subspace of
 $V^{\otimes 3}$, which has dimension $\binom{N+n-1}{n} = \binom{5}{3}
 = 10$.  The $10$ states correspond to the $10$ elements of the weight
 diagram, a triangle with vertices at $(3,0,0)$, $(0,3,0)$, $(0,0,3)$ in
-quark-count coordinates $(n_u, n_d, n_s)$ --- that is, the corners
+quark-count coordinates $(n_u, n_d, n_s)$, that is, the corners
 $\Delta^{++}\ (uuu)$, $\Delta^{-}\ (ddd)$ and $\Omega^{-}\ (sss)$.  The
 remaining seven states fill the edges and the centre, with
 $\Sigma^{*0}\ (uds)$ at the centre:
@@ -33,7 +33,7 @@ Each decuplet state is a Borromean baryon: three quark-unknots joined
 by the Borromean link $\mathcal{B}_3$.  The symmetric partition
 $\lambda = (3)$ corresponds to the Hecke symmetrizer
 $e_{(3)} = \sum_{\sigma \in S_3} q^{\ell(\sigma)} T_\sigma$ (in the normalisation
-$(T_i - q)(T_i + q^{-1}) = 0$), which --- once normalized ---
+$(T_i - q)(T_i + q^{-1}) = 0$), which, once normalized,
 projects onto the subspace where all three strands are interchangeable.
 The normalization is not bookkeeping: $e_{(3)}$ satisfies
 $e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{2\ell(\sigma)} = (1 + q^2)(1 + q^2 + q^4)$,
@@ -47,8 +47,8 @@ The Borromean link carries an $S_3$ symmetry permuting its three
 components, so it is a *consistent* carrier for the symmetric channel.
 It does not, however, *select* that channel: the octet $(2,1)$ and the
 singlet $(1^3)$ live on the same three strands and are equally available
-to the same link.  Brunnian-ness --- that removing any one component
-frees the other two --- is a statement about sublink triviality, and no
+to the same link.  Brunnian-ness, the property that removing any one component
+frees the other two, is a statement about sublink triviality, and no
 argument in this framework connects it to the Young-symmetriser
 decomposition of $V^{\otimes 3}$.  The channel
 selection is carried entirely by the Hecke projector, not by the

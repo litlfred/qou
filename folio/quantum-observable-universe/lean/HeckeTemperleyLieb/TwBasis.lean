@@ -6,8 +6,7 @@ import Mathlib.Tactic
 # QOU.Hecke.TwBasis — the `T_w` right-multiplication operators
 
 Toward the `T_w` basis of `H_n(q)` (bean `qou-twwf`), which is what `det(Gram)`
-must be stated against and hence what the `WenzlCriterion` /
-`SchurElementCriterion` discharge ultimately needs.
+must be stated against.
 
 ## Why this route, and not reduced words
 

@@ -8,6 +8,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
@@ -339,22 +340,6 @@ theorem braidGroupoidFunctor_laws {R : Type*} [CommRing R] {Obj : Type*} (h : R)
   simp only [evalWord3, evalGen3, H3NF.mul_one, ← H3NF.mul_assoc]
   exact H3NF.t0_t1_braid_relation h
 
-/-- For `1 < q` with `q * qinv = 1` in `[IsStrictOrderedRing R]`, `0 < qinv`, `qinv < 1`, and the
-Hecke skein parameter `h = q - q⁻¹` is strictly positive (`qou-4wjm`, `qou-abzr`). -/
-theorem skein_param_pos_of_one_lt_q {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {q qinv : R} (hq : q * qinv = 1) (hq1 : 1 < q) :
-    0 < qinv ∧ qinv < 1 ∧ 0 < q - qinv := by
-  have hq_pos : 0 < q := lt_trans zero_lt_one hq1
-  have hqinv_pos : 0 < qinv := by
-    by_contra hle
-    push_neg at hle
-    have hmul : q * qinv ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq_pos) hle
-    linarith [hq]
-  have hqinv_lt_one : qinv < 1 := by
-    have hmul : 1 * qinv < q * qinv := mul_lt_mul_of_pos_right hq1 hqinv_pos
-    linarith [hq]
-  exact ⟨hqinv_pos, hqinv_lt_one, by linarith⟩
-
 /-- Coordinate invariants for `T₀^(m + 1)` in `[IsStrictOrderedRing R]`: for `0 < h`, `T₀^(m + 1)`
 lies in `span{1, T₀}` with `0 ≤ c₀` and `0 < c_{T₀}` (`qou-4wjm`). -/
 theorem t0_pow_succ_cs0_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -399,7 +384,7 @@ theorem b2_t0_pow_succ_ne_one_of_one_lt_q
     {q qinv : R} (hq : q * qinv = 1) (hq1 : 1 < q) (m : Nat) :
     H3NF.pow (q - qinv) H3NF.t0 (m + 1) ≠ H3NF.one := by
   intro heq
-  have hh : 0 < q - qinv := (skein_param_pos_of_one_lt_q hq hq1).2.2
+  have hh : 0 < q - qinv := (UnitGtOneDichotomy.bounds_of_one_lt hq hq1).2.2
   have hpos : 0 < (H3NF.pow (q - qinv) H3NF.t0 (m + 1)).cs0 :=
     (t0_pow_succ_cs0_pos hh m).2.1
   rw [heq] at hpos
@@ -563,7 +548,7 @@ theorem jmSu3_discrete_step_sign_flips_ordered
     {q qinv : R} (hq : q * qinv = 1) (hq1 : 1 < q) (k : R) :
     jmSu3Num (k + 1) q * jmSu3Den k q - jmSu3Num k q * jmSu3Den (k + 1) q < 0 ∧
       0 < jmSu3Num (k + 1) qinv * jmSu3Den k qinv - jmSu3Num k qinv * jmSu3Den (k + 1) qinv := by
-  obtain ⟨hqinv_pos, hqinv_lt1, _⟩ := skein_param_pos_of_one_lt_q hq hq1
+  obtain ⟨hqinv_pos, hqinv_lt1, _⟩ := UnitGtOneDichotomy.bounds_of_one_lt hq hq1
   have hq_pos : 0 < q := lt_trans zero_lt_one hq1
   have hq2_gt1 : 1 < q ^ 2 := by
     have : 1 * 1 < q * q := mul_lt_mul hq1 (le_of_lt hq1) zero_lt_one (le_of_lt hq_pos)

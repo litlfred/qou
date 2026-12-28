@@ -15,8 +15,7 @@
   "title": "Kashaev–Murakami–Murakami volume conjecture",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
-    "papers/quantum-observable-universe/blocks/def-quantum-bloch-group"
+    "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization"
   ],
   "cites": [
     "references/kashaev1997",
@@ -45,6 +44,5 @@
   ],
   "leanRef": "qou:QOU.Kashaev.VolumeConjecture",
   "text": "kashaev-volume-conjecture.md",
-  "leanSource": "kashaev-volume-conjecture.lean",
   "provenance": "authored"
 }

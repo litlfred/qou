@@ -5,5 +5,5 @@ export default proof({
   of: "prop:skew-symmetrised-advection",
   title: "Proof: The skew-symmetrised advection conserves energy and isolates the defect",
   uses: ["prop:skew-symmetrised-advection"],
-  lean: { ref: "qou:QOU.FluidDynamics.SkewAdvection.skewC_energy" },
+  lean: { ref: "qou:QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection" },
 });

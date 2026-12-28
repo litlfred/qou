@@ -209,6 +209,22 @@
           "reviewed_at": "2026-12-11T15:22:19.354Z",
           "md": "1791aba31e7c"
         }
+      },
+      {
+        "field_hash": {
+          "md": "9ddf6bfe85ce",
+          "ts": "55e78f1b9bff",
+          "lean": "c873aa6af212",
+          "lean_statement": "8c594cff95ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "23c09960b08c0841343c94e8b18d63dc70d1ab02",
+        "notes": "Second review of the change that takes the Markov trace itself, not its absolute value, as the single-level mass: statement, narrative proof and Lean declaration agree."
       }
     ],
     "proof-statement-integrity": [

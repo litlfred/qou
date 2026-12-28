@@ -191,6 +191,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "4832770ca376",
+          "ts": "4a625724a11d",
+          "lean": "ebcd84b172cf",
+          "lean_statement": "ebe768f5586f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "395fb669f0ce3cc76412ba639574d9d80bc009ec",
+        "evidence": "QOU.Molecular.SelectionStatements.co2_bond_orders_and_tie",
+        "notes": "Bond orders at most 2 sum to at most 4, equality only at (2,2); block orders tie when joining letters agree."
       }
     ],
     "proof-rater-strategy-clarity": [

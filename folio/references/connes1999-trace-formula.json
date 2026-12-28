@@ -20,5 +20,10 @@
   "volume": "5",
   "page": "29-106",
   "URL": "https://arxiv.org/abs/math/9811068",
-  "note": "Referenced source (text withheld, fair use): library/connes1999-trace-formula/. Uploaded copy: 9811068v1.pdf."
+  "note": "Referenced source (text withheld, fair use): library/connes1999-trace-formula/. Uploaded copy: 9811068v1.pdf.",
+  "library": {
+    "docId": "connes1999-trace-formula",
+    "dir": "library/connes1999-trace-formula",
+    "stage": "candidates"
+  }
 }

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Growth estimates for discrete quantum groups",
+    "version": "v3",
+    "document_number": "arXiv:math/0611232v3",
+    "date": "2008-12-17",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0611232v3.pdf",
+    "sha256": "0687ceb8a05ec002d10f3fced62d02fa79eca882a233d336a954dd13d38985d5",
+    "bytes": 214099,
+    "mtime": "2026-12-27T20:08:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0611232"
+      }
+    },
+    "note": "Authors: Teodor Banica, Roland Vergnioux. Text withheld; the bytes identified by `source.sha256` were read to take this record and to state the results that the corpus cites."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

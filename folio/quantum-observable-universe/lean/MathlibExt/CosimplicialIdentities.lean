@@ -84,4 +84,33 @@ theorem tangentGroup_coaugmentation (A : CommHopf.{u, v} R) :
   congrArg Quiver.Hom.op
     (Comonad.face_face (G := tangentComonad R) (X := A) 0 0 0 le_rfl le_rfl).symm
 
+/-- **The cosimplicial group of iterated tangent groups: the full statement.** (1) `r` and `ν` are the
+counit and the comultiplication of a comonad. On points in an algebra `S`, composition with `r` gives
+the tangent vector `0` at a point, and composition with `ν` adds the two tangent vectors. (2) The
+iterates are the levels of the tower; they satisfy the cosimplicial identities, and the zero section
+is a coaugmentation. (3) The mixed identity for `ℓ` and `r` holds only when `Ω[A⁄R] = 0`. -/
+theorem tangent_cosimplicial_group :
+    ((∀ B : CommHopf.{u, v} R, (tangentComonad R).ε.app B = retrHom R B.carrier ∧
+        (tangentComonad R).δ.app B = lift₂Hom R B.carrier ∧
+        (retrHom R B.carrier : TangentAlgebra R B.carrier →ₐ[R] B.carrier) = retr R ∧
+        (lift₂Hom R B.carrier : TangentAlgebra R B.carrier →ₐ[R] _) = lift₂ R B.carrier) ∧
+      ∀ {A S : Type v} [CommRing A] [Algebra R A] [CommRing S] [Algebra R S],
+        (∀ (x : A →ₐ[R] S) (a : A), x.comp (retr R) (incl R a) = x a ∧ x.comp (retr R) (diff R a) = 0) ∧
+        ∀ (x : TangentAlgebra R (TangentAlgebra R A) →ₐ[R] S) (a : A),
+          x.comp (lift₂ R A) (incl R a) = x (incl R (incl R a)) ∧
+          x.comp (lift₂ R A) (diff R a) = x (diff R (incl R a)) + x (incl R (diff R a))) ∧
+    (∀ A : CommHopf.{u, v} R,
+      (∀ n, (tangentComonad R).iter A n = tower A n) ∧
+      CosimplicialIdentities (fun n => op ((tangentComonad R).iter A (n + 1)))
+        (fun n i => ((tangentComonad R).face A (n + 1) i).op)
+        (fun n j => ((tangentComonad R).degen A n j).op) ∧
+      ((tangentComonad R).face A 0 0).op ≫ ((tangentComonad R).face A 1 0).op =
+        ((tangentComonad R).face A 0 0).op ≫ ((tangentComonad R).face A 1 1).op) ∧
+    ∀ {A : Type v} [CommRing A] [Algebra R A],
+      (retr R (A := TangentAlgebra R A)).comp (incl R) = (incl R (A := A)).comp (retr R) ↔
+        Subsingleton (Ω[A⁄R]) :=
+  ⟨⟨fun _ => ⟨rfl, rfl, rfl, rfl⟩, ⟨fun x a => by simp, fun x a => by simp⟩⟩,
+    fun A => ⟨tangentComonad_iter R A, tangentGroup_cosimplicial R A, tangentGroup_coaugmentation R A⟩,
+    tower_mixed_identity_iff⟩
+
 end TangentAlgebra

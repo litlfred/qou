@@ -9,6 +9,7 @@ export default proposition({
   cites: ["braden-disney-hogg-2022"],
   tags: ["brings-surface", "theta-characteristics", "spin-structures", "symmetric-group", "orbits"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "On the Riemann surface itself: `RiemannSurfaceField.bring_theta_orbits` (fourteen orbits, their sizes, and the dimensions 0 and 1) and `RiemannSurfaceField.bring_theta_count` (120 odd, 136 even). Not formalised: the correspondence between the elements of H and the theta characteristics." },
     { kind: "status", date: "2026-12-26", body: "KG backfill (bean qou-8imb, cluster 8). Covers Section 3 of GaugeHeckeGroupoidRgScaleAndBringTritangents. BringTritangentThreeBodyPremise has no instance. Sorry-free; finite check by decide." },
   ],
 });

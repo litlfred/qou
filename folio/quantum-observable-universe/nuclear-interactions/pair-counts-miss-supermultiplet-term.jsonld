@@ -26,7 +26,7 @@
     "symmetry-energy",
     "no-go"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSU4.pairClass_not_su4_even",
+  "leanRef": "qou:QOU.Nuclear.PairClassEnergyRing.pairClass_not_su4_even",
   "text": "pair-counts-miss-supermultiplet-term.md",
   "provenance": "authored"
 }

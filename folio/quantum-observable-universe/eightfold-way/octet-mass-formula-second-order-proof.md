@@ -7,11 +7,11 @@ Parts 1 and 2 are polynomial identities in the coefficients (`gmo_second_order`,
 (`gmo_blind_to_Yd`). Part 3 is two integer witnesses, $(e, f, g) = (3, 4, 0)$ and $(3, -4, 4)$
 (`gmo_zero_decuplet_nonzero`, `decuplet_zero_gmo_nonzero`). For part 4, $Y \cdot 4d = 2Y$ on every octet state, so
 $b \mapsto b + g/2$ removes $g$; on the decuplet $Y \cdot 4d = 8Y + 6Y^2$, so $b \mapsto b + 2g$, $e \mapsto e + 3g/2$
-removes it (`meson_octet_g_absorbed`, `decuplet_g_absorbed`).
+removes it (`meson_octet_g_absorbedR`, `decuplet_g_absorbedR`).
 
-For part 5 the coefficients are written explicitly. For targets $p, h, k$ take $b = c = g = 0$,
+For part 5 the coefficients are written explicitly; the only denominators are powers of $2$. For targets $p, h, k$ take $b = c = g = 0$,
 $a = h/16$, $f = (p - h)/64$ and $e = (k - h)/16 - (p - h)/256$; these reproduce the pion, eta and both kaons
-(`meson_octet_second_order_surjective`). The baryon octet has a fourth independent mass because $N$ and $\Xi$ are not
+(`meson_octet_second_order_surjectiveR`). The baryon octet has a fourth independent mass because $N$ and $\Xi$ are not
 charge-conjugate, and the odd coefficient $b$ supplies the matching fourth parameter
-(`baryon_octet_second_order_surjective`). Surjectivity of each combination follows (`gmo_combination_surjective`,
-`gmo_baryon_surjective`).
+(`baryon_octet_second_order_surjectiveR`). Surjectivity of each combination follows (`gmo_combination_surjectiveR`,
+`gmo_baryon_surjectiveR`).

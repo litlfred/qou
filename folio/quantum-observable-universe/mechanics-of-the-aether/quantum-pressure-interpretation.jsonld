@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Pressure from Frobenius pairing, not billiard balls",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-site-count-power-law",
     "papers/quantum-observable-universe/blocks/def-quantum-pressure"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-pressure",

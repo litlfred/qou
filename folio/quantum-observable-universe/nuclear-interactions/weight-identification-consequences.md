@@ -1,4 +1,4 @@
-*The categorical weight identification unifies several threads in this paper. Three consequences follow.*
+The categorical weight identification has three consequences.
 
 1. **Computability of the spectral coordinate $w_1$.** The evaluation in spectral coordinates refers to the first Lagrange resolvent $w_1$ on :refterm[Bring's surface]{#brings-surface}. The weight identification canonically equates every such evaluation with the evaluation of the affine coordinate $x$ on the :refterm[hyperelliptic quintic]{#hyperelliptic-quintic} $\mathcal{X}_5 \colon y^2 = x^5 - 1$. The $\mathcal{X}_5$ formulation is computationally and formally simpler.
 

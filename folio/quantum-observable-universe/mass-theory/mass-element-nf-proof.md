@@ -8,7 +8,7 @@ $$
 $$
 the last by the braid relation. The orbits are $\{\gamma\}$, $\{\sigma_0, \sigma_1\}$, $\{L_+, L_-\}$ and $\{e^-\}$.
 
-**Step 2 — the descended part is a multiple of $\gamma$.** The [definition of the Hecke mass element](#def:hecke-mass-element) splits $\Phi_{\mathrm{mass}}(\beta)$ into $\Phi^{\mathrm{desc}}(\beta)$ and $\Phi^{\mathrm{trans}}(\beta)$ through the descent maps $\hat\tau_n$. As in the Lean statement, hypothesis 1 is used for these two parts at level $0$: it gives $\Phi^{\mathrm{desc}}(\beta) = a_0\,\gamma$ for some $a_0 \in R$, and puts $\Phi^{\mathrm{trans}}(\beta)$ in the span of $\sigma_0, \sigma_1, L_+, L_-, e^-$. Since these six words are a basis, this already says that the $\gamma$ coefficient of the transient part is zero, which is the first half of the conclusion.
+**Step 2 — the descended part is a multiple of $\gamma$.** The [definition of the Hecke mass element](#def:hecke-mass-element) splits $\Phi_{\mathrm{mass}}(\beta)$ into $\Phi^{\mathrm{desc}}(\beta)$ and $\Phi^{\mathrm{trans}}(\beta)$ through the descent maps $\hat\tau_n$. Hypothesis 1 is used for these two parts at level $0$: it gives $\Phi^{\mathrm{desc}}(\beta) = a_0\,\gamma$ for some $a_0 \in R$, and puts $\Phi^{\mathrm{trans}}(\beta)$ in the span of $\sigma_0, \sigma_1, L_+, L_-, e^-$. Since these six words are a basis, this already says that the $\gamma$ coefficient of the transient part is zero, which is the first half of the conclusion.
 
 **Step 3 — the transient part is symmetric.** Step 2 is what lets the symmetry of the whole element pass to its transient part. As $s(\gamma) = \gamma$, the descended part is fixed by $s$, and by hypothesis 2 so is $\Phi_{\mathrm{mass}}(\beta)$. Hence
 $$

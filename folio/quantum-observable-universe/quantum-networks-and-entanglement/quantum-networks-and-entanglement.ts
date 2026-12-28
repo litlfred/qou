@@ -55,11 +55,28 @@ export default chapter({
       blocks: [
         "confinement-ilp-intro",
         "confinement-ilp",
+        "fixed-strand-q-ilp",
         "confinement-ilp-cone",
         "confinement-ilp-cone-proof",
         "q-ilp-crystal-limit",
         "q-ilp-crystal-limit-proof",
         "confinement-ilp-transcription-remark",
+      ],
+    }),
+    section({
+      title: "Active pairs and the order of the states",
+      label: "sec:active-pairs-order",
+      blocks: [
+        "active-pairs-intro",
+        "pair-activation",
+        "pair-activation-proof",
+        "active-pair-crossings",
+        "active-pair-crossings-proof",
+        "active-pair-emission-test",
+        "active-pair-emission-test-proof",
+        "active-pair-order",
+        "active-pair-order-proof",
+        "active-pair-order-remark",
       ],
     }),
     section({

@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-bring-closed-surface-braid",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:bring-closed-surface-braid",
+  "kind": "diagram",
+  "title": "Bring's surface as a closed surface in space, with a closed braid on one pentagon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/fig-bring-round-one-corner",
+    "papers/quantum-observable-universe/blocks/def-brings-surface",
+    "papers/quantum-observable-universe/blocks/def-braid-closure"
+  ],
+  "tags": [
+    "brings-surface",
+    "regular-map",
+    "braid-closure",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "bring-closed-surface-braid-figure.md",
+  "meta": {
+    "file": "figures/bring-closed-surface-braid.png",
+    "generator": "simulators/bring_braids_3d.html",
+    "provenance": "figures/bring-closed-surface-braid.provenance.json",
+    "lean": [
+      "qou:QOU.BringsSurface.BringPentagonsFiveCycles.proj_fibre"
+    ]
+  },
+  "provenance": "authored"
+}

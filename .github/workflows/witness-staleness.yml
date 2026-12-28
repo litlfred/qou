@@ -290,7 +290,9 @@ jobs:
         # bpmn-node: Task_Precision (processes/tools/compute-qa.bpmn); gate `no-free-parameter`, warn.
         run: python3 scripts/compute-qa.py --gate no-free-parameter
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4  # the platform's version; without one the step asks bun.sh for the latest
       - name: Author-note Lean-coverage drift gate (strict)
         # The introduction's advertised proved-counts (PR #3490 mechanism:
         # scripts/refresh-authors-note.ts) drift whenever a proof or

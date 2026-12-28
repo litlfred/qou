@@ -28,7 +28,7 @@
     "bar-involution",
     "photon"
   ],
-  "leanRef": "qou:QOU.StandardModel.VacuumRingDescent.qint_eq",
+  "leanRef": "qou:QOU.StandardModel.VacuumRingDescent.q_integers_over_vacuum_ring",
   "text": "q-integers-over-vacuum-ring.md",
   "provenance": "authored"
 }

@@ -34,7 +34,7 @@
     "amphichirality",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.level2_and_level3_gluonZPow_bar_odd_zero",
+  "leanRef": "qou:QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing.garside_amphichirality_and_bar_odd_trace",
   "text": "garside-amphichirality-and-strong-cp-vanishing.md",
   "provenance": "authored"
 }

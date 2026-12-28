@@ -4,12 +4,12 @@ For the [derived atom](#def:derived-atom) at large $A$, the unreduced braid word
 
 **NF characterization.**
 
-The derived atom $\mathcal{A}(Z, N)$ is a unique element of $H_A(q)$ in Gröbner--Shirshov normal form:
+The derived atom $\mathcal{A}^{\mathrm{der}}(Z, N)$ is a unique element of $H_{3A+Z}(q)$ in Gröbner--Shirshov normal form:
 
 $$
-  \mathcal{A}(Z, N)
+  \mathcal{A}^{\mathrm{der}}(Z, N)
   \;=\;
-  \sum_{w \in \mathrm{NF}(B_A)}
+  \sum_{w \in \mathrm{NF}(B_{3A+Z})}
   c_w(q, Z, N) \cdot w
 $$
 

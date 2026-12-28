@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lie-series-and-shuffles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lie-series-and-shuffles",
+  "kind": "proposition",
+  "title": "Lie series are the series that vanish on shuffles",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lie-series-and-shuffles"
+  ],
+  "cites": [
+    "references/ree1958"
+  ],
+  "tags": [
+    "shuffle-algebra",
+    "lie-series"
+  ],
+  "leanRef": "qou:MathlibExt.FreeLie.ree_theorem",
+  "text": "lie-series-and-shuffles.md",
+  "provenance": "authored"
+}

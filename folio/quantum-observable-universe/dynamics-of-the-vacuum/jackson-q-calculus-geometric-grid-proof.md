@@ -3,15 +3,15 @@ $$
   (r-1)\,t_k = t_{k+1} - t_k .
 $$
 
-*Part 1.* Suppose $t_0 \ne 0$, $r \ne 0$ and $r \ne 1$. Then every $t_k = t_0 r^k$ is nonzero, so the denominator $(r-1)t_k$ of $D_r^{+}F(t_k)$ is nonzero and it cancels against the weight:
+*Part 1.* Suppose $t_0$ and $r - 1$ are units. Then every $t_k = t_0 r^k$ is a unit, so the denominator $(r-1)t_k$ of $D_r^{+}F(t_k)$ is a unit and it cancels against the weight:
 $$
   D_r^{+}F(t_k)\,(r-1)\,t_k = F(r t_k) - F(t_k) = F(t_{k+1}) - F(t_k).
 $$
-Summing over $k < N$ telescopes to $F(t_N) - F(t_0)$; formally this is an induction on $N$ that adds one such term at each step. The backward rule works the same way on the shifted grid $r t_0, r^2 t_0, \ldots, r^N t_0$. There $(1 - r^{-1}) \ne 0$ because $r \ne 1$, and the backward neighbour of $r^{k+1}t_0$ is $r^{-1} \cdot r^{k+1} t_0 = t_k$, so the term at $r^{k+1}t_0$ is $F(t_{k+1}) - F(t_k)$, and the sum is again $F(t_N) - F(t_0)$. The third identity is the second one applied with starting point $r^{-1}t_0$ and $N+1$ terms: the shifted grid then starts at $t_0$ and ends at $r^{-1}t_0 \cdot r^{N+1} = t_N$, and the lower endpoint is $r^{-1}t_0$.
+Summing over $k < N$ telescopes to $F(t_N) - F(t_0)$; formally this is an induction on $N$ that adds one such term at each step. The backward rule works the same way on the shifted grid $r t_0, r^2 t_0, \ldots, r^N t_0$. There $1 - r^{-1} = r^{-1}(r-1)$ is a unit, and the backward neighbour of $r^{k+1}t_0$ is $r^{-1} \cdot r^{k+1} t_0 = t_k$, so the term at $r^{k+1}t_0$ is $F(t_{k+1}) - F(t_k)$, and the sum is again $F(t_N) - F(t_0)$. The third identity is the second one applied with starting point $r^{-1}t_0$ and $N+1$ terms: the shifted grid then starts at $t_0$ and ends at $r^{-1}t_0 \cdot r^{N+1} = t_N$, and the lower endpoint is $r^{-1}t_0$.
 
-*Part 2.* For $r \ne 0$ the backward weight is a fixed multiple of the forward one, $(1 - r^{-1})\,t_k = r^{-1}(r-1)\,t_k$, that is $\Delta_- = r^{-1}\Delta_+$. Pulling the constant $r^{-1}$ out of the finite sum gives $I^{-}_{t_0,N}(f) = r^{-1} I^{+}_{t_0,N}(f)$, whatever $f$ is.
+*Part 2.* The backward weight is a fixed multiple of the forward one, $(1 - r^{-1})\,t_k = r^{-1}(r-1)\,t_k$, that is $\Delta_- = r^{-1}\Delta_+$. Pulling the constant $r^{-1}$ out of the finite sum gives $I^{-}_{t_0,N}(f) = r^{-1} I^{+}_{t_0,N}(f)$, whatever $f$ is.
 
-*Part 3.* With $r \ne 0, 1$ and $x \ne 0$, in each rule the three derivatives share one nonzero denominator, $(r-1)x$ for $D_r^+$ and $(1-r^{-1})x$ for $D_r^-$, so it suffices to compare numerators. Adding and subtracting $F(rx)G(x)$,
+*Part 3.* In each rule the three derivatives share one denominator, a unit, $(r-1)x$ for $D_r^+$ and $(1-r^{-1})x$ for $D_r^-$, so it suffices to compare numerators. Adding and subtracting $F(rx)G(x)$,
 $$
   F(rx)G(rx) - F(x)G(x) = \bigl(F(rx) - F(x)\bigr)G(x) + F(rx)\bigl(G(rx) - G(x)\bigr),
 $$

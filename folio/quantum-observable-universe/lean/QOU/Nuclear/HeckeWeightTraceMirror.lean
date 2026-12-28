@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Tactic.Ring
 
@@ -14,6 +15,8 @@ gives `Y = Δ⁻¹F`, which commutes with the generated subalgebra, so `τ(P_m X
 
 namespace QOU.Nuclear.HeckeWeightTraceMirror
 
+open ConsecutiveWord (asc asc_zero_succ)
+
 section Garside
 
 variable {M : Type*} [Monoid M] (s : ℕ → M)
@@ -23,30 +26,16 @@ structure BraidRel (n : ℕ) : Prop where
   braid : ∀ i, i + 1 < n → s i * s (i + 1) * s i = s (i + 1) * s i * s (i + 1)
   far : ∀ i j, i + 2 ≤ j → j < n → s i * s j = s j * s i
 
-/-- `cyc s k = s 0 * s 1 * ⋯ * s (k-1)`. -/
-def cyc : ℕ → M
-  | 0 => 1
-  | k + 1 => cyc k * s k
-
-/-- `sc s k = s 1 * s 2 * ⋯ * s k`, the shifted product. -/
-def sc : ℕ → M
-  | 0 => 1
-  | k + 1 => sc k * s (k + 1)
-
-/-- The half twist on the generators `s 0, …, s (k-1)`: `delta s (k+1) = cyc s (k+1) * delta s k`. -/
+/-- The half twist on the generators `s 0, …, s (k-1)`: `delta s (k+1) = asc s 0 (k+1) * delta s k`. -/
 def delta : ℕ → M
   | 0 => 1
-  | k + 1 => cyc s (k + 1) * delta k
+  | k + 1 => asc s 0 (k + 1) * delta k
 
 variable {s} {n : ℕ} (h : BraidRel s n)
 include h
 
-theorem cyc_comm {j i : ℕ} (hji : j + 1 ≤ i) (hi : i < n) : cyc s j * s i = s i * cyc s j := by
-  induction j with
-  | zero => simp [cyc]
-  | succ j ih =>
-    simp only [cyc]
-    rw [mul_assoc, h.far j i (by omega) hi, ← mul_assoc, ih (by omega), mul_assoc]
+theorem cyc_comm {j i : ℕ} (hji : j + 1 ≤ i) (hi : i < n) : asc s 0 j * s i = s i * asc s 0 j :=
+  (ConsecutiveWord.commute_asc fun l _ hl => (h.far l i (by omega) hi).symm).symm
 
 theorem delta_comm {j i : ℕ} (hji : j + 1 ≤ i) (hi : i < n) : delta s j * s i = s i * delta s j := by
   induction j with
@@ -55,70 +44,47 @@ theorem delta_comm {j i : ℕ} (hji : j + 1 ≤ i) (hi : i < n) : delta s j * s 
     simp only [delta]
     rw [mul_assoc, ih (by omega), ← mul_assoc, cyc_comm h hji hi, mul_assoc]
 
-/-- The shift: `cyc s k * s j = s (j+1) * cyc s k` for `j + 2 ≤ k`. -/
+/-- The shift: `asc s 0 k * s j = s (j+1) * asc s 0 k` for `j + 2 ≤ k`. -/
 theorem cyc_shift {k j : ℕ} (hjk : j + 2 ≤ k) (hk : k ≤ n) :
-    cyc s k * s j = s (j + 1) * cyc s k := by
-  induction k with
-  | zero => omega
-  | succ k ih =>
-    simp only [cyc]
-    rcases Nat.lt_or_ge (j + 2) (k + 1) with hlt | hge
-    · rw [mul_assoc, ← h.far j k (by omega) (by omega), ← mul_assoc, ih (by omega) (by omega),
-        mul_assoc]
-    · have hj : j + 1 = k := by omega
-      subst hj
-      cases j with
-      | zero =>
-        simp only [cyc, one_mul]
-        rw [h.braid 0 (by omega), mul_assoc]
-      | succ j =>
-        have e1 : cyc s (j + 1 + 1) = cyc s (j + 1) * s (j + 1) := rfl
-        rw [e1, mul_assoc, mul_assoc, ← mul_assoc (s (j + 1)),
-          h.braid (j + 1) (by omega), ← mul_assoc, ← mul_assoc, ← mul_assoc,
-          cyc_comm h (le_refl _) (by omega)]
-        simp only [mul_assoc]
-
-omit h in
-theorem s0_sc (k : ℕ) : s 0 * sc s k = cyc s (k + 1) := by
-  induction k with
-  | zero => simp [sc, cyc]
-  | succ k ih => rw [sc, ← mul_assoc, ih]; rfl
+    asc s 0 k * s j = s (j + 1) * asc s 0 k :=
+  (ConsecutiveWord.gen_mul_asc (Nat.zero_le j) (by omega) (h.braid j (by omega))
+    (fun i _ hi => (h.far i (j + 1) (by omega) (by omega)).symm)
+    fun i hi hi' => h.far j i hi (by omega)).symm
 
 theorem cyc_mul_cyc {k j : ℕ} (hjk : j + 1 ≤ k) (hk : k ≤ n) :
-    cyc s k * cyc s j = sc s j * cyc s k := by
-  induction j with
-  | zero => simp [cyc, sc]
-  | succ j ih =>
-    simp only [cyc, sc]
-    rw [← mul_assoc, ih (by omega), mul_assoc, cyc_shift h (by omega) hk, ← mul_assoc]
+    asc s 0 k * asc s 0 j = asc s 1 j * asc s 0 k := by
+  rw [← ConsecutiveWord.asc_shift s 0 1]
+  exact ConsecutiveWord.mul_asc_of_semiconj fun i _ hi => by
+    rw [add_comm 1 i]; exact cyc_shift h (by omega) hk
 
 /-- Step (ii): `c_{m+2}² = c_{m+1} c_{m+2} s_m`. -/
 theorem cyc_sq_step (m : ℕ) (hm : m + 2 ≤ n) :
-    cyc s (m + 2) * cyc s (m + 2) = cyc s (m + 1) * cyc s (m + 2) * s m := by
-  have e2 : cyc s (m + 2) = cyc s m * s m * s (m + 1) := rfl
-  have e1 : cyc s (m + 1) = cyc s m * s m := rfl
-  have hc : s (m + 1) * cyc s m = cyc s m * s (m + 1) := (cyc_comm h (le_refl _) (by omega)).symm
-  calc cyc s (m + 2) * cyc s (m + 2)
-      = cyc s (m + 1) * (s (m + 1) * cyc s m) * s m * s (m + 1) := by
+    asc s 0 (m + 2) * asc s 0 (m + 2) = asc s 0 (m + 1) * asc s 0 (m + 2) * s m := by
+  have e2 : asc s 0 (m + 2) = asc s 0 m * s m * s (m + 1) := by
+    rw [asc_zero_succ, asc_zero_succ]
+  have e1 : asc s 0 (m + 1) = asc s 0 m * s m := asc_zero_succ s m
+  have hc : s (m + 1) * asc s 0 m = asc s 0 m * s (m + 1) := (cyc_comm h (le_refl _) (by omega)).symm
+  calc asc s 0 (m + 2) * asc s 0 (m + 2)
+      = asc s 0 (m + 1) * (s (m + 1) * asc s 0 m) * s m * s (m + 1) := by
         rw [e2, e1]; simp only [mul_assoc]
-    _ = cyc s (m + 1) * cyc s m * (s (m + 1) * s m * s (m + 1)) := by
+    _ = asc s 0 (m + 1) * asc s 0 m * (s (m + 1) * s m * s (m + 1)) := by
         rw [hc]; simp only [mul_assoc]
-    _ = cyc s (m + 1) * cyc s m * (s m * s (m + 1) * s m) := by
+    _ = asc s 0 (m + 1) * asc s 0 m * (s m * s (m + 1) * s m) := by
         rw [h.braid m (by omega)]
-    _ = cyc s (m + 1) * cyc s (m + 2) * s m := by
+    _ = asc s 0 (m + 1) * asc s 0 (m + 2) * s m := by
         rw [e2]; simp only [mul_assoc]
 
 /-- The key identity `c_k² = s_0 c_k c_{k-1}`, written for `k = m + 1`. -/
 theorem cyc_sq (m : ℕ) (hm : m + 1 ≤ n) :
-    cyc s (m + 1) * cyc s (m + 1) = s 0 * cyc s (m + 1) * cyc s m := by
+    asc s 0 (m + 1) * asc s 0 (m + 1) = s 0 * asc s 0 (m + 1) * asc s 0 m := by
   cases m with
-  | zero => simp [cyc]
+  | zero => simp [asc, zero_add]
   | succ m =>
     rw [cyc_sq_step h m (by omega)]
-    have hi : s 0 * cyc s (m + 2) * cyc s m = cyc s (m + 1) * cyc s (m + 2) := by
-      rw [mul_assoc, cyc_mul_cyc h (by omega) (by omega), ← mul_assoc, s0_sc]
+    have hi : s 0 * asc s 0 (m + 2) * asc s 0 m = asc s 0 (m + 1) * asc s 0 (m + 2) := by
+      rw [mul_assoc, cyc_mul_cyc h (by omega) (by omega), ← mul_assoc, ← ConsecutiveWord.asc_succ']
     rw [← hi]
-    have e1 : cyc s (m + 1) = cyc s m * s m := rfl
+    have e1 : asc s 0 (m + 1) = asc s 0 m * s m := asc_zero_succ s m
     rw [e1]; simp only [mul_assoc]
 
 /-- **Garside.** The half twist conjugates `s i` to `s (k-1-i)`. -/
@@ -139,12 +105,12 @@ theorem delta_mul {k : ℕ} (hk : k ≤ n) :
         have hi : i = k := by omega
         subst hi
         cases i with
-        | zero => simp [delta, cyc]
+        | zero => simp [delta, asc, zero_add]
         | succ m =>
-          have ed : delta s (m + 2) = cyc s (m + 2) * cyc s (m + 1) * delta s m := by
+          have ed : delta s (m + 2) = asc s 0 (m + 2) * asc s 0 (m + 1) * delta s m := by
             simp only [delta, mul_assoc]
           rw [ed, mul_assoc, delta_comm h (le_refl _) (by omega), ← mul_assoc,
-            mul_assoc (cyc s (m + 2)), show cyc s (m + 1) * s (m + 1) = cyc s (m + 2) from rfl,
+            mul_assoc (asc s 0 (m + 2)), ← asc_zero_succ s (m + 1),
             cyc_sq h (m + 1) hk]
           simp only [mul_assoc]
 
@@ -156,20 +122,16 @@ variable {R E : Type*} [CommRing R] [Ring E] [Algebra R E]
 
 theorem delta_isUnit {G : ℕ → E} {n : ℕ} (hG : ∀ i, i < n → IsUnit (G i)) :
     ∀ k, k ≤ n → IsUnit (delta G k) := by
-  have hc : ∀ k, k ≤ n → IsUnit (cyc G k) := by
-    intro k; induction k with
-    | zero => intro _; exact isUnit_one
-    | succ k ih => intro hk; exact (ih (by omega)).mul (hG k (by omega))
+  have hc : ∀ k, k ≤ n → IsUnit (asc G 0 k) := fun k hk =>
+    ConsecutiveWord.asc_mem (H := IsUnit.submonoid E) fun i _ hi => hG i (by omega)
   intro k; induction k with
   | zero => intro _; exact isUnit_one
   | succ k ih => intro hk; exact (hc (k + 1) hk).mul (ih (by omega))
 
 theorem delta_commute {G : ℕ → E} {X : E} {n : ℕ}
     (hX : ∀ i, i < n → Commute X (G i)) : ∀ k, k ≤ n → Commute X (delta G k) := by
-  have hc : ∀ k, k ≤ n → Commute X (cyc G k) := by
-    intro k; induction k with
-    | zero => intro _; exact Commute.one_right X
-    | succ k ih => intro hk; exact (ih (by omega)).mul_right (hX k (by omega))
+  have hc : ∀ k, k ≤ n → Commute X (asc G 0 k) := fun k hk =>
+    ConsecutiveWord.commute_asc fun i _ hi => hX i (by omega)
   intro k; induction k with
   | zero => intro _; exact Commute.one_right X
   | succ k ih => intro hk; exact (hc (k + 1) hk).mul_right (ih (by omega))

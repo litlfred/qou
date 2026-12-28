@@ -147,4 +147,53 @@ theorem exists_obstruction_eq {𝓐 𝓔 𝒢 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}}
 
 end Contraction
 
+/-! ### Splitting over a set of open sets -/
+
+/-- The 1-cocycles of the cover `U` with values in `𝒜`, given over the open sets in `B`, split. -/
+def SplitsOne (𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}) (U : I → Opens X) (B : Set (Opens X)) : Prop :=
+  ∀ c : ∀ (i j : I) ⦃T : Opens X⦄, T ∈ B → (T ⟶ U i) → (T ⟶ U j) → 𝒜.obj (op T),
+    (∀ (i j : I) ⦃T T' : Opens X⦄ (hT : T ∈ B) (hT' : T' ∈ B) (f : T ⟶ T') (a : T' ⟶ U i)
+      (b : T' ⟶ U j), 𝒜.map f.op (c i j hT' a b) = c i j hT (f ≫ a) (f ≫ b)) →
+    (∀ (i j k : I) ⦃T : Opens X⦄ (hT : T ∈ B) (a : T ⟶ U i) (b : T ⟶ U j) (d : T ⟶ U k),
+      c i j hT a b * c j k hT b d = c i k hT a d) →
+    ∃ h : ∀ i, 𝒜.obj (op (U i)), ∀ (i j : I) ⦃T : Opens X⦄ (hT : T ∈ B) (a : T ⟶ U i)
+      (b : T ⟶ U j), c i j hT a b = (𝒜.map a.op (h i))⁻¹ * 𝒜.map b.op (h j)
+
+/-- The 2-cocycles of the cover `U` with values in `𝒜`, given over the open sets in `B`, split. -/
+def SplitsTwo (𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}) (U : I → Opens X) (B : Set (Opens X)) : Prop :=
+  ∀ c : ∀ (i j k : I) ⦃T : Opens X⦄, T ∈ B → (T ⟶ U i) → (T ⟶ U j) → (T ⟶ U k) → 𝒜.obj (op T),
+    (∀ (i j k : I) ⦃T T' : Opens X⦄ (hT : T ∈ B) (hT' : T' ∈ B) (f : T ⟶ T') (a : T' ⟶ U i)
+      (b : T' ⟶ U j) (d : T' ⟶ U k),
+      𝒜.map f.op (c i j k hT' a b d) = c i j k hT (f ≫ a) (f ≫ b) (f ≫ d)) →
+    (∀ (i j k l : I) ⦃T : Opens X⦄ (hT : T ∈ B) (a : T ⟶ U i) (b : T ⟶ U j) (d : T ⟶ U k)
+      (e : T ⟶ U l), c i j k hT a b d * c i k l hT a d e = c j k l hT b d e * c i j l hT a b e) →
+    ∃ β : PresheafOfGroups.OneCochain 𝒜 U, ∀ (i j k : I) ⦃T : Opens X⦄ (hT : T ∈ B)
+      (a : T ⟶ U i) (b : T ⟶ U j) (d : T ⟶ U k),
+      c i j k hT a b d = β.ev i j a b * β.ev j k b d * (β.ev i k a d)⁻¹
+
+/-- The members of the cover `U`, and their double and triple intersections, are in `B`. -/
+structure MeetsIn (B : Set (Opens X)) (U : I → Opens X) : Prop where
+  one (i : I) : U i ∈ B
+  two (i j : I) : U i ⊓ U j ∈ B
+  three (i j k : I) : U i ⊓ U j ⊓ U k ∈ B
+
+theorem MeetsIn.univ (U : I → Opens X) : MeetsIn Set.univ U :=
+  ⟨fun _ => trivial, fun _ _ => trivial, fun _ _ _ => trivial⟩
+
+theorem Contraction.splitsOne {𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}} {U : I → Opens X}
+    (K : Contraction 𝒜 U) : SplitsOne 𝒜 U Set.univ := fun c hc hc' => by
+  obtain ⟨h, hh⟩ := K.exists_split_one
+    { ev := fun i j T a b => c i j (Set.mem_univ T) a b
+      ev_precomp := fun i j _ _ f a b => hc i j _ _ f a b
+      ev_trans := fun i j k _ a b d => hc' i j k _ a b d }
+  exact ⟨h, fun i j _ _ a b => hh i j a b⟩
+
+theorem Contraction.splitsTwo {𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}} {U : I → Opens X}
+    (K : Contraction 𝒜 U) : SplitsTwo 𝒜 U Set.univ := fun c hc hc' => by
+  let σ : TwoCocycle U 𝒜 :=
+    { ev := fun i j k T a b d => c i j k (Set.mem_univ T) a b d
+      ev_precomp := fun i j k _ _ f a b d => hc i j k _ _ f a b d
+      cocycle := fun i j k l _ a b d e => hc' i j k l _ a b d e }
+  exact ⟨K.oneCochain σ, fun i j k _ _ a b d => K.split_two σ i j k a b d⟩
+
 end CentralExtension.Cech

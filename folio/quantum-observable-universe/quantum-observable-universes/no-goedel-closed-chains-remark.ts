@@ -13,6 +13,7 @@ export default remark({
     "prop:braiding-induced-ordering",
     "prf:braiding-induced-ordering",
     "lem:crossing-application-chains",
+    "def:categorical-time",
   ],
   cites: ["goedel1949"],
   tags: [

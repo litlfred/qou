@@ -975,7 +975,7 @@ noncomputable def branchingFraction
     (partitions_k.sum fun ν => mult lam ν))
   if den ≠ 0 then num / den else 0
 
-/-! **Convergence bound** (conj:jet-convergence-classical-limit).
+/-! **Convergence bound** (prop:jet-convergence-classical-limit).
 
     For the branching H_k(q) → H_3(q), the fraction f_μ^{(k)}
     converges to its limit with rate O(1/k).
@@ -1055,7 +1055,7 @@ instance convergenceBound_refl (k : ℕ) (hk : k ≥ 4) (C_q : ℝ) (hC : C_q > 
 -- Bound follows from `ConvergenceBound.bound` applied to each branching
 -- fraction, then propagated through the linear combination defining
 -- a_k.  Mathlib gap: q-Plancherel CLT.
--- Ref: [conj:jet-filtered-knot-factor]
+-- Ref: [prop:jet-filtered-knot-factor]
 
 /-- **Knot-invariant convergence — typeclass (Pattern 4).**
 
@@ -1112,7 +1112,7 @@ instance knotInvariantConvergence_refl (k : ℕ) (hk : k ≥ 4)
     `n`-th harmonic number. The full proof reduces to summing the
     `O(1/(k-3))` per-level bound; the harmonic bound is the
     closed-form result. -/
--- Ref: [conj:jet-convergence-classical-limit]
+-- Ref: [prop:jet-convergence-classical-limit]
 class CumulativeErrorHarmonic (K : ℕ) (_hK : K ≥ 4)
     (C_q : ℝ) (cumError harmK_minus_3 : ℝ) : Prop where
   /-- `|cumError| ≤ H_{K-3} · C_q`. -/
@@ -1164,7 +1164,7 @@ instance branchingAtK3_refl (μ : Partition) (x : ℝ) :
     The rigorous statement is the O(1/(k-3)) `ConvergenceBound`
     typeclass above; this class records the heuristic exponent at
     a chosen `k`. -/
--- Ref: [conj:jet-convergence-classical-limit]
+-- Ref: [prop:jet-convergence-classical-limit]
 class SquaredToLinearTransition (k : ℕ) (_hk : 4 ≤ k)
     (α_k effective_exp : ℝ) : Prop where
   /-- Effective exponent agreement at level `k`. -/

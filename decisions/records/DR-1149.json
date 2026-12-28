@@ -1,15 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1149",
-  "status": "closed",
+  "status": "raised",
   "kind": "named-choice",
   "milestone": "qou-nt00",
-  "title": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any…",
+  "title": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows f…",
   "decides": "Can named choice N48 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron.",
+  "statement": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing). It is [equivalent to a simpler choice](#prop:straight-contacts-force-fcc): in the endless close packing, every contact is matched by the opposite one.",
   "topics": [
     "named-choices",
-    "retired"
+    "reopened"
   ],
   "participants": [
     {
@@ -39,27 +39,31 @@
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from the N-table register, row 50"
+    },
+    {
+      "at": "2026-12-27",
+      "transition": "reopen",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "DR-3470; issue #21015"
     }
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
     "order": 46,
     "groupCell": "",
-    "group": "Retired",
+    "group": "Reopened",
     "idCell": ":defterm[N48]{#named-choice-n48}",
-    "statementCell": "Derived from :refterm[N46]{#named-choice-n46} and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron.",
-    "restsOnCell": ":refterm[N46]{#named-choice-n46}",
+    "statementCell": "**Reopened**: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows four different spin–isospin states on every tetrahedron](#prop:four-states-on-every-close-packing). It is [equivalent to a simpler choice](#prop:straight-contacts-force-fcc): in the endless close packing, every contact is matched by the opposite one.",
+    "restsOnCell": "—",
     "ids": [
       "N48"
     ],
-    "counted": false,
+    "counted": true,
     "epic": "qou-nt00"
   },
-  "outcome": "derived",
-  "authority": "unrecorded",
-  "decidedAt": "2026-12-11",
-  "context": "Rests on or refers to N46.",
-  "summary": "N48: Derived from N46 and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any…",
+  "context": "Reopened by DR-3470: the earlier closure used an argument that holds for every close packing.",
+  "summary": "N48: Reopened: nucleon sites lie on the FCC lattice. This is a choice: every close-packed stacking has the same density \\cite{hales2017} and [allows f…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",

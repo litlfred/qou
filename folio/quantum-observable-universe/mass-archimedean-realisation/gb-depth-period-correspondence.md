@@ -59,7 +59,7 @@ products.
 The classical Mikusiński operational calculus on $C[0,\infty)$ takes
 $f * g \mapsto \tilde f \cdot \tilde g$ under Laplace, turning ODEs
 into algebra. The categorical analog already in this paper —
-[Uniqueness of the categorical Laplace transform](#conj:categorical-laplace-unique) (conjectured),
+[Uniqueness of the categorical Laplace transform](#prop:categorical-laplace-unique),
 [`q-resolvent`](#def:q-resolvent) — does exactly this for $\mathcal{H}_q$.
 What it does *not* yet pin down is **which algebraic relations on
 $\mathcal{H}_q$ survive $\tau_{\mathrm{arch}}$ and which do not**. The
@@ -108,9 +108,9 @@ period theory:
 
 1. **Inclusion $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$:**
    reduces to showing $\tau_{\mathrm{arch}}$ commutes with iterated
-   integration; for the categorical Laplace transform this is the
-   [monoidality conjecture](#conj:categorical-laplace-monoidal)
-   (with the [uniqueness conjecture](#conj:categorical-laplace-unique)).
+   integration; the product rule of the categorical Laplace
+   transform holds [on sequences of moments](#prop:categorical-laplace-dual),
+   but not on endomorphisms of finite rank.
 2. **Sharpness ($\mathcal{P}_n / \mathcal{P}_{n-1}$ non-trivial in
    image):** depth-2 case is the Bloch–Wigner regulator
    \cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.
@@ -122,11 +122,9 @@ period theory:
 - *Cellular vs iterated-integral depth.* Defining cellular depth on
   $Z(H_n(q))$ directly by the partition maximum hook length
   $\max_{\square \in \lambda} h(\square)$ gives a filtration on central
-  idempotents that is separate both from the word-level curvature-rank
-  filtration of
-  [curvature-rank stratification of the GB spectral sequence](#conj:curvature-rank-gb-stratification)
-  (which mentions no partition, leaving the word-to-partition bridge
-  unestablished) and from the iterated-integral depth $G^{(n)}$ used
+  idempotents that is separate both from the word-level curvature rank,
+  which [gives every standard basis word rank $\infty$](#prop:curvature-rank-no-gb-stratification)
+  and so indexes no filtration of $H_n(q)$, and from the iterated-integral depth $G^{(n)}$ used
   here. Their precise relationship — e.g. whether amphichiral
   self-conjugate cells correspond to *even* iterated-integral depths —
   remains open.

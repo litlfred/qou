@@ -50,7 +50,7 @@ Lambert-Series Bridge (`fitted_parameters = 0`, `selected = "none"`, `fake_retir
    - `QTowerSDualityOpenPremises` records the refutation of higher-order saddle closure and
      forced `c = 1` Casimir closure, while keeping `c = 6` (`q₀^{-1/4}`) strictly unmotivated/open.
 
--- Ref: [dglz2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363
+-- Ref: [dimofte-gukov-lenells-zagier-2009] T. Dimofte, S. Gukov, J. Lenells, D. Zagier, Commun. Num. Theor. Phys. 3 (2009) 363
 -- Ref: [garoufalidis2015] S. Garoufalidis, R. Kashaev, Res. Math. Sci. 2 (2015) 11
 -- Ref: [apostol1976] T. M. Apostol, Modular Functions and Dirichlet Series in Number Theory (1976)
 -/

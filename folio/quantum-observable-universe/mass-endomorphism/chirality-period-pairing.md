@@ -28,7 +28,7 @@ where $G^{(n), \pm}$ are the $\pm 1$ eigenspaces of $*$. Under the archimedean c
 - $G^{(n), +} \to \mathcal{P}_n(\mathbb{R})$ produces real periods.
 - $G^{(n), -} \to i \cdot \mathcal{P}_n(\mathbb{R})$ produces imaginary periods. Geometrically, these correspond to Chern–Simons-style invariants paired with a $(2\pi i)^n$-factor from the Tate motive.
 
-Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$, because the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}. Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
+Each Goncharov period class $\mathcal{P}_n / \mathcal{P}_{n-1}$ inherits a bar-grading. Hyperbolic volume resides in $\mathcal{P}_2^+$ and Chern–Simons in $\mathcal{P}_2^-$: [an isometry that reverses the orientation keeps the volume and changes the sign of the Chern–Simons invariant](#prop:chern-simons-orientation), and the number $i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))$ is [a single value of the Rogers dilogarithm on the extended Bloch group](#thm:complex-volume-finite-volume). Depth $2$ therefore carries both signs, and the sign of a period under orientation reversal is not determined by its depth. Multiple polylog values split according to the amphichirality of the underlying motive.
 
 **Provenance**
 
@@ -36,10 +36,10 @@ The bar involution's role remains structural. It organises period classes by the
 
 **Falsifiability**
 
-One proposes a test using a chiral hyperbolic knot $K$ with known $\mathrm{CS}(K) \neq 0$. The simplest such knot is $5_2$, which has $\mathrm{Vol} \approx 2.8281$ and $\mathrm{CS} \approx -0.1530\,\pi^2 \pmod{\pi^2}$. One verifies three points:
+A test uses a chiral hyperbolic knot $K$ with known $\mathrm{CS}(K) \neq 0$. The simplest such knot is $5_2$, which has $\mathrm{Vol} \approx 2.8281$ and $\mathrm{CS} \approx -0.1530\,\pi^2 \pmod{\pi^2}$. It checks three points:
 
 1. The dominant cell of $5_2$ in $H_4(q)$ (or $H_5(q)$) forms a chiral pair, rather than a self-conjugate cell.
 2. The depth-$2$ pairing produces the real $\mathrm{Vol}(5_2)$.
 3. The odd part of the depth-$2$ pairing on the same cell produces the chirality-twisted $\mathrm{CS}(5_2)$.
 
-Discharge remains open. The cell identification at $H_5(q)$ presents the primary technical obstacle.
+The test has not been carried out. The cell identification at $H_5(q)$ presents the primary technical obstacle.

@@ -24,7 +24,7 @@
     "braided-fusion",
     "witt-group"
   ],
-  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_sign_blind",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class",
   "text": "hypercharge-glue-witt-class.md",
   "provenance": "authored"
 }
