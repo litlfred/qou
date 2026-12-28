@@ -138,4 +138,33 @@ theorem infSym_b2 (x y : ℝ) (p q r : ℂ) :
     infSym x y p q r b2 = ![-star q, -star r, -((x + y) * Complex.I)] := by
   refine funext3 ?_ ?_ ?_ <;> simp [infSym, b2]
 
+/-- **An infinitesimal symmetry that is zero to first order at the base point is zero.** -/
+theorem IsInfSym.eq_zero {a : C3 →ₗ[ℂ] C3} (h : IsInfSym a) (h1 : a b0 1 = 0) (h2 : a b0 2 = 0)
+    (h3 : a b2 1 = 0) (hw : ∀ w : C3, a (dP w) 1 = a b0 0 * w 0 ∧ a (dP w) 2 = a b0 0 * w 1) :
+    a = 0 := by
+  have h4 := h.eq_infSym
+  rw [h1, h2] at h4
+  generalize (a b0 0).im = x at h4
+  generalize (a b1 1).im = y at h4
+  generalize a b1 2 = r at h4
+  subst h4
+  have r0 : r = 0 := by
+    rw [infSym_b2] at h3
+    exact star_eq_zero.mp (neg_eq_zero.mp h3)
+  subst r0
+  have m1 := (hw ![1, 0, 0]).1
+  have m2 := (hw ![0, 1, 0]).2
+  have j1 : dP ![(1 : ℂ), 0, 0] = b1 := funext3 rfl rfl rfl
+  have j2 : dP ![(0 : ℂ), 1, 0] = b2 := funext3 rfl rfl rfl
+  rw [j1, infSym_b1, infSym_b0] at m1
+  rw [j2, infSym_b2, infSym_b0] at m2
+  have k1 := congrArg Complex.im m1
+  have k2 := congrArg Complex.im m2
+  simp at k1 k2
+  have x0 : x = 0 := by linarith
+  have y0 : y = 0 := by linarith
+  subst x0 y0
+  refine LinearMap.ext fun v => ?_
+  refine funext3 ?_ ?_ ?_ <;> simp [infSym]
+
 end QOU.Eightfold.ButruilleNK.Flag
