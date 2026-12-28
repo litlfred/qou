@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3410",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Correct hypothesis (H1) of the Stokes singular count to an assumption on the count itself.",
+  "decides": "Correct the hypothesis (H1) in the Stokes singular count file?",
+  "statement": "Hypothesis (H1) is stated as: the number of bad kites is at least 9A + 1 for all large A. The constants quoted from Yekutieli's Lemma 4.4.13 become a₀ = 0 and a₁ = 3l. Two related Lean comments and three audit pages carry the same correction. The pull request is merged when its checks pass.",
+  "topics": [
+    "decision-cards",
+    "citations"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:cited-quantum-group-lean-thread",
+      "name": "Prove cited quantum-group results in Lean thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Correct it, then merge",
+      "chosen": true
+    },
+    {
+      "label": "Correct it, I review first",
+      "chosen": false
+    },
+    {
+      "label": "Leave it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L407",
+      "quote": "Correct it, then merge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3B9mBnT5TwzsAqWMBJu64o"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-nzd1"
+    }
+  ],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Correct hypothesis (H1) of the Stokes singular count to an assumption on the count itself.",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L407",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "cited-quantum-group-lean-thread",
+        "displayName": "Prove cited quantum-group results in Lean thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
