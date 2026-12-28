@@ -20,6 +20,8 @@
   3. The mirror normal form (basis `{1, σ₀⁻¹, σ₁⁻¹, σ₀⁻¹σ₁⁻¹, σ₁⁻¹σ₀⁻¹, σ₀⁻¹σ₁⁻¹σ₀⁻¹}`),
      unitriangular over the standard one: the coefficient of the positron's word
      `σ₀⁻¹σ₁⁻¹σ₀⁻¹` is the electron's, `φ₀₁·ψ₀ + φ₁·ψ₀₁` (`breitWheelerProduct_mirror_ce`).
+  4. The lepton channel (`breitWheeler_reading`): the trace of the electron's word with the product
+     on the two-dimensional block, which does not depend on a basis. The coefficients of 2 and 3 do.
 
   Ref: [leitner2026] Chapter 6, §3b; def:photon, def:breit-wheeler-pair-production
   Ref: [jones1987] https://doi.org/10.2307/1971403
@@ -28,6 +30,7 @@ import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic
 import QOU.StandardModel.Photon
+import MathlibExt.ThreeStrandPairs
 
 namespace QOU.Archimedean
 
@@ -503,5 +506,118 @@ theorem breitWheeler_channels {R : Type*} [CommRing R] (h : R) :
   · simp [breitWheelerProduct, colourToH3, bare]
   · rintro rfl; exact (BWHecke3.mirrorCoords_ofMirror h b).symm
   · rintro rfl; exact BWHecke3.ofMirror_mirrorCoords h x
+
+/-! ### What a lepton word reads in the product
+
+A coefficient in one basis is not the same for conjugate elements: `σ₁(σ₀σ₁⁻¹)` is conjugate to the
+crossing `σ₀`, but its coefficient on `σ₀σ₁σ₀` is `1` and that of `σ₀` is `0`. The number that does
+not depend on the basis is a trace. `BWHecke3.chi21` is the character of the two-dimensional block,
+and the lepton channel is `chi21 (σ₀σ₁σ₀ · γ(φ)γ(ψ))`.
+-/
+
+namespace BWHecke3
+
+section Character
+
+variable {R : Type*} [CommRing R] {h : R}
+
+/-- The character of the two-dimensional block, in the normal-form basis. -/
+def chi21 (x : BWHecke3 R h) : R := 2 * x.c1 + h * (x.c0 + x.c1s) - x.cLp - x.cLm
+
+open MathlibExt.ThreeStrandPairs in
+/-- `chi21` is the trace on the two-dimensional block: `σ₀ ↦ A`, `σ₁ ↦ B`, with `h = q - q⁻¹`. -/
+theorem trace_block (q p : R) (hq : q * p = 1) (x : BWHecke3 R (q - p)) :
+    (x.c1 • (1 : Matrix (Fin 2) (Fin 2) R) + x.c0 • A q p + x.c1s • B q p +
+      x.cLp • (A q p * B q p) + x.cLm • (B q p * A q p) + x.ce • E q p).trace = chi21 x := by
+  rw [E_eq hq]
+  simp only [A, B, chi21, Matrix.trace_fin_two, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+    Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.of_apply, Matrix.cons_val',
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp
+  linear_combination (-2 * x.cLp - 2 * x.cLm) * hq
+
+/-- The character is a trace. -/
+theorem chi21_mul_comm (x y : BWHecke3 R h) : chi21 (x * y) = chi21 (y * x) := by
+  dsimp [chi21, mul, mulRightS0, mulRightS1]; ring
+
+/-- Conjugate elements have the same character. -/
+theorem chi21_conj (u v x : BWHecke3 R h) (hu : v * u = 1) : chi21 (u * x * v) = chi21 x := by
+  rw [chi21_mul_comm, ← mul_assoc, hu, one_mul]
+
+/-- `σ₁` followed by the vertex is conjugate to `σ₀`. Their coefficients on `σ₀σ₁σ₀` are `1` and
+`0`, so that coefficient is not a function of the conjugacy class. -/
+theorem ce_not_class_function (h : R) :
+    (σ₁Inv : BWHecke3 R h) * (σ₁ * (σ₀ * σ₁Inv)) * σ₁ = σ₀ ∧
+      ((σ₁ : BWHecke3 R h) * (σ₀ * σ₁Inv)).ce = 1 ∧ (σ₀ : BWHecke3 R h).ce = 0 := by
+  have hinv : (σ₁Inv : BWHecke3 R h) * σ₁ = 1 := by
+    ext <;> dsimp [σ₁, σ₁Inv, mul, mulRightS0, mulRightS1] <;> ring
+  refine ⟨?_, ?_, rfl⟩
+  · rw [← mul_assoc, hinv, one_mul, mul_assoc, hinv, mul_one]
+  · rw [borromeanStep_eq]
+    dsimp [σ₀, σ₁, Lplus, mul, mulRightS0, mulRightS1]; ring
+
+/-- The electron's word is `σ₀σ₁σ₀`. -/
+theorem electronWord_eq (h : R) : (σ₀ : BWHecke3 R h) * σ₁ * σ₀ = Tw0 := by
+  ext <;> dsimp [σ₀, σ₁, Tw0, mul, mulRightS0, mulRightS1] <;> ring
+
+/-- What the electron's word reads in an element, in coordinates. -/
+theorem chi21_Tw0_mul (x : BWHecke3 R h) :
+    chi21 (Tw0 * x) = -(x.c0 + x.c1s) - h * (x.cLp + x.cLm) + 2 * x.ce := by
+  dsimp [chi21, Tw0, mul, mulRightS0, mulRightS1]; ring
+
+/-- On the two-dimensional block the positron's word reads what the electron's word reads. -/
+theorem chi21_positron (x : BWHecke3 R h) :
+    chi21 (σ₀Inv * σ₁Inv * σ₀Inv * x) = chi21 (Tw0 * x) := by
+  have hp : (σ₀Inv : BWHecke3 R h) * σ₁Inv * σ₀Inv =
+      ⟨-(h * (1 + h ^ 2)), h ^ 2, h ^ 2, -h, -h, 1⟩ := by
+    rw [positronWord_eq]
+    ext <;> dsimp [σ₀, σ₁, Tw0, Lplus, Lminus] <;> ring
+  rw [chi21_Tw0_mul, hp]
+  dsimp [chi21, mul, mulRightS0, mulRightS1]; ring
+
+end Character
+
+end BWHecke3
+
+/-- A photon in coordinates. -/
+theorem colourToH3_eq {R : Type*} [CommRing R] (h : R) (φ : Colour R) :
+    colourToH3 h φ = ⟨1, φ.phi0 - h * φ.phi01, φ.phi1, φ.phi01, 0, 0⟩ := by
+  rw [colourToH3, BWHecke3.borromeanStep_eq]
+  ext <;> dsimp [BWHecke3.σ₀, BWHecke3.σ₁, BWHecke3.Lplus] <;> ring
+
+/-- **The lepton channel of the product of `def:breit-wheeler-pair-production`.** With `chi21` the
+character of the two-dimensional block:
+
+1. two bare photons fuse to the identity;
+2. the electron's word reads the stated polynomial in the product of two photons;
+3. the positron's word reads the same;
+4. the reading is a trace, so it is the same for conjugate elements;
+5. the coefficient of the product on `σ₀σ₁σ₀` is `φ₀₁ψ₀ + φ₁ψ₀₁`, and a coefficient on this word
+   differs between the conjugate elements `σ₁σ₀σ₁⁻¹` and `σ₀`. -/
+theorem breitWheeler_reading {R : Type*} [CommRing R] (h : R) :
+    breitWheelerProduct h (bare : Colour R) bare = 1 ∧
+    (∀ φ ψ : Colour R,
+      BWHecke3.chi21 (BWHecke3.σ₀ * BWHecke3.σ₁ * BWHecke3.σ₀ * breitWheelerProduct h φ ψ) =
+        -(φ.phi0 + φ.phi1) - (ψ.phi0 + ψ.phi1) - h * (φ.phi0 + φ.phi1) * (ψ.phi0 + ψ.phi1)
+          - φ.phi0 * ψ.phi01 - φ.phi01 * ψ.phi1
+          + (h ^ 2 + 2) * (φ.phi1 * ψ.phi01 + φ.phi01 * ψ.phi0)) ∧
+    (∀ φ ψ : Colour R,
+      BWHecke3.chi21 (BWHecke3.σ₀Inv * BWHecke3.σ₁Inv * BWHecke3.σ₀Inv *
+          breitWheelerProduct h φ ψ) =
+        BWHecke3.chi21 (BWHecke3.σ₀ * BWHecke3.σ₁ * BWHecke3.σ₀ * breitWheelerProduct h φ ψ)) ∧
+    (∀ x y : BWHecke3 R h, BWHecke3.chi21 (x * y) = BWHecke3.chi21 (y * x)) ∧
+    (∀ φ ψ : Colour R,
+      (breitWheelerProduct h φ ψ).ce = φ.phi01 * ψ.phi0 + φ.phi1 * ψ.phi01) ∧
+    ((BWHecke3.σ₁Inv : BWHecke3 R h) * (BWHecke3.σ₁ * (BWHecke3.σ₀ * BWHecke3.σ₁Inv)) *
+        BWHecke3.σ₁ = BWHecke3.σ₀ ∧
+      ((BWHecke3.σ₁ : BWHecke3 R h) * (BWHecke3.σ₀ * BWHecke3.σ₁Inv)).ce = 1 ∧
+      (BWHecke3.σ₀ : BWHecke3 R h).ce = 0) := by
+  refine ⟨(breitWheeler_channels h).1, fun φ ψ => ?_, fun φ ψ => ?_, BWHecke3.chi21_mul_comm,
+    breitWheelerProduct_ce h, BWHecke3.ce_not_class_function h⟩
+  · rw [BWHecke3.electronWord_eq, BWHecke3.chi21_Tw0_mul, breitWheelerProduct, colourToH3_eq,
+      colourToH3_eq]
+    dsimp [BWHecke3.mul, BWHecke3.mulRightS0, BWHecke3.mulRightS1]
+    ring
+  · rw [BWHecke3.chi21_positron, BWHecke3.electronWord_eq]
 
 end QOU.Archimedean
