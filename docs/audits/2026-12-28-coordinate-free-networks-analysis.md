@@ -24,7 +24,7 @@ Yes for reducing a network, with one condition: the resistance must be *defined*
 Let a network have boundary vertices `B` and interior vertices `I`, over a commutative ring `R`. Its **response** is the set of pairs `(f, g)`, boundary potentials and boundary currents, for which some interior potentials lose no current at any interior vertex. It is a submodule of `R^B × R^B`. This definition has no order, no pivot, no ground vertex and no positivity.
 
 - **It is already in Lean:** `Response` in `MathlibExt/Electrical/LocalMoves.lean`, and `Net.behaviour` in `ElectricalResponse.lean`. `response_congr` proves that a part of a network may be replaced by any part with the same response.
-- **Resistance is read from it.** `R(a, b) = r` when, with boundary `{a, b}`, unit current in at `a` and out at `b` forces the potential difference `r`. If no such `r` exists or it is not unique, the resistance is not defined, and the response still is.
+- **Resistance is read from it.** `R(a, b) = r` when, with boundary `{a, b}`, unit current in at `a` and out at `b` has potential difference `r`. It is unique whenever such potentials exist, over any commutative ring, because the Laplacian is symmetric: if `Δφ = Δψ = 1_a − 1_b`, then `ψ(a) − ψ(b) = Σ ψ Δφ = Σ φ Δψ = φ(a) − φ(b)`. If no such potentials exist, the resistance is not defined, and the response still is.
 - **Order independence is then immediate.** The interior potentials are bound by "there exist". Removing them one at a time, in any order, or in blocks, gives the same statement because existential quantifiers commute.
 - **Matrices are charts of it.** When the interior block of the Laplacian is invertible, the response is the graph of the Schur complement (`hasResponse_schur`).
 
