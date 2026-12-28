@@ -7,4 +7,4 @@ This remark follows the trajectory of each of the six canonical braid words acro
 
 The six boundary permutations are pairwise distinct, establishing a bijection onto $S_3$. This constructs the $S_3$ holonomy of $\rho: B_3 \to \mathrm{SU}(2)$ as Reeb-bundle trajectories.
 
-The 3-cycle trajectories lie on a Heegaard torus. Their complement is Seifert-fibered with $V_{\mathrm{hyp}} = 0$. The Garside trajectory crosses between Heegaard tori, yielding a hyperbolic piece with positive volume.
+The 3-cycle trajectories lie on a Heegaard torus. Their complement is Seifert-fibered with $V_{\mathrm{hyp}} = 0$. The Garside trajectory crosses between Heegaard tori, but its closure is the Hopf link, whose complement $T^2 \times (0,1)$ is also Seifert-fibered with $V_{\mathrm{hyp}} = 0$.

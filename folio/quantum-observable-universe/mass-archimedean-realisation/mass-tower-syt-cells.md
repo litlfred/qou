@@ -68,9 +68,9 @@ Using JM / SYT cells, the per-jet-level contribution becomes:
   \mathfrak{m}^{(n)}(\varrho)
   =
   \bigl\lvert\textstyle\prod_{k=1}^{n} \hat V_k^{\mathrm{JM}}\bigr\rvert
-  + \textstyle\sum_{k=1}^n \Phi_q(|\hat V_k^{\mathrm{JM}}|)
-  + z^2 \textstyle\sum_{1 \leq k_1 < k_2 \leq n}
-      \Phi_q(|\hat V_{k_1}^{\mathrm{JM}} \hat V_{k_2}^{\mathrm{JM}}|),
+  - \textstyle\sum_{k=1}^n \mathrm{Li}_2^q(-|\hat V_k^{\mathrm{JM}}|)
+  - z^2 \textstyle\sum_{1 \leq k_1 < k_2 \leq n}
+      \mathrm{Li}_2^q(-|\hat V_{k_1}^{\mathrm{JM}} \hat V_{k_2}^{\mathrm{JM}}|),
 \end{equation}
 ```
 
@@ -120,7 +120,7 @@ factorization theorem.
  (from the seminormal matrix representation).
 2. Build $\hat V_k^{\mathrm{JM}}$ via Plancherel-weighted sum
  over SYTs.
-3. Sum cell-pair $\Phi_q$ contributions (all $\binom{n}{2}$ pairs,
+3. Sum the cell-pair terms $-\mathrm{Li}_2^q(-|\hat V_{k_1}^{\mathrm{JM}} \hat V_{k_2}^{\mathrm{JM}}|)$ (all $\binom{n}{2}$ pairs,
  no distance filter).
 4. Iterate over jet levels $n = 0, 1, \ldots, N$ and sum.
 

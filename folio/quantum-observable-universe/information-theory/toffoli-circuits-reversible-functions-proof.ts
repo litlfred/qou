@@ -5,5 +5,5 @@ export default proof({
   of: "prop:toffoli-circuits-reversible-functions",
   title: "Proof that Toffoli circuits compute every reversible function",
   uses: ["prop:toffoli-circuits-reversible-functions"],
-  lean: { ref: "qou:MathlibExt.ReversibleGates.reversible_toffoli" },
+  lean: { ref: "qou:MathlibExt.ReversibleGates.toffoli_circuits" },
 });

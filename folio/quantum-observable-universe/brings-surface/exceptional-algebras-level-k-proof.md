@@ -36,4 +36,6 @@ If an element commutes with two others, it commutes with their product. Every el
 $$1 + [7] = \delta^2 + 1, \qquad 1 + [11] + [19] + [29] = 2\delta^4 - 4\delta^2 + 4,$$
 and
 $$(\delta^2 + 1)(5 - \delta^2) = 6, \qquad (2\delta^4 - 4\delta^2 + 4)(2\delta^6 - 13\delta^4 + 19\delta^2 + 6) = 30.$$
-The numbers $6$ and $30$ are invertible, because they divide $2(k+2)$, which is $24$ or $60$. $\blacksquare$
+The numbers $6$ and $30$ are invertible, because they divide $2(k+2)$, which is $24$ or $60$.
+
+*The conditions at a primitive root of unity.* Let $R$ be a field with $2(k+2) \neq 0$, let $\zeta = -q^2$ have order exactly $2(k+2)$, and put $n = k+2$. Then $\zeta^n$ has square $1$ and is not $1$, so $\zeta^n = -1$. With $\delta = q^2 + q^{-2}$ we have $(q^2 - q^{-2})\,[j]\,q^{2j} = q^{4j} - 1 = \zeta^{2j} - 1$. Since $\zeta^2$ has order $n$, the right side is nonzero for $0 < j < n$ and is $0$ for $j = n$. The case $j = 1$ shows that $q^2 - q^{-2} \neq 0$. So $[1], \dots, [k+1]$ are invertible and $[k+2] = 0$. $\blacksquare$
