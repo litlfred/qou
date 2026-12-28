@@ -14,7 +14,7 @@ updated_at: 2026-12-28T14:40:00Z
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21299
 
-Pages: pontryagin-dual-coxeter-character; photon-filtration-depth-bounds; hecke-markov-transition.
+Pages: pontryagin-dual-coxeter-character; hecke-markov-transition; macdonald-hook-telescope; fcc-up-tetrahedra-count; casimir-polynomial-n-strands.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items.
