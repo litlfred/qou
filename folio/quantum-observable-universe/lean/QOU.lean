@@ -17941,6 +17941,7 @@ import BraidKnotOctonion.S5IntegralSplitting
 import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
+import BraidKnotOctonion.TorusEvaluationRanks
 import MathlibExt.CategoricalTime
 import MathlibExt.ExteriorSquareRank
 import MathlibExt.IntegralSplitting
