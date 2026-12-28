@@ -243,6 +243,8 @@ export default chapter({
         "descent-condition-proof",
         "p3-blowup-yekutieli-intro",
         "p3-blowup-yekutieli",
+        "tower-lifting-obstruction",
+        "tower-lifting-obstruction-proof",
         "weak-equiv-invariance",
         "weak-equiv-invariance-proof",
         "weak-equiv-gns-vectors",
