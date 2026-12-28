@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-27T23:18:31Z
+updated_at: 2026-12-28T02:36:08Z
 parent: qou-trd0
 ---
 
@@ -195,3 +195,6 @@ By agreement with the epic owner thread: 4he-binding-full-pipeline, dense-permut
 ### 2026-12-27 23:20Z — second sibling
 - The four >1 h re-runs (one-density-three-radii, leray-dss-galerkin-search, binding-scale-tl, gg-ntower) were stopped when the container idled, with no result. Still open; each needs a run longer than 1 h.
 - PR 20804 (public-release thread) took the Not-tried slice; its provenance baseline conflicts with PR 20787: take the union of removals.
+
+### 2026-12-28 02:40Z — H9 caches not done (thread "Drain public release and backlog epics")
+The from-scratch rebuild of chi-helium-3-h9 / chi-tritium-h9 was stopped with the container session at 5/30 partitions (about 27 min wall); files restored from git, nothing committed. per_irrep_pole_atom.py on PR #20804 already stamps provenance, so a full run (`load_or_build_chi_atom(2,1,"helium-3",q)` and `(1,2,"tritium")` after deleting each cache) drains both; it needs several hours per atom on 4 cores and should be run where it cannot be stopped. Not claimed by me any more.
