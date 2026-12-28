@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aue6",
+  "dcterms:title": "Prove arXiv 0906.1500 Theorem 14 in Lean (3-manifolds that are not link exteriors)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T20:02:29Z",
+  "dcterms:modified": "2026-12-28T21:01:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aue6--prove-arxiv-09061500-theorem-14-in-lean-3-manifold.md"
+  },
+  "dcterms:description": "Listed by 'Complete the mass theory results, I–P' (2026-12-28) as a cited result with no complete Lean proof on main. Prove Theorem 14 of arXiv 0906.1500 as generally as possible, building on the PL and 3-manifold layers already on main.\n\n## 2026-12-28 20:03Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 21:01Z\nProved in litlfred/qou#21414 (issue 21412): Dehn surgeries on closed braids, closed manifolds included, over any commutative ring, with the chain complex behind the formula. The merge waits for the Lean 4.35 port. Not in Lean: that every 3-manifold bounded by tori is such a surgery (Lickorish–Wallace) with this cell structure. That part is split off. Close this bean when the PR merges."
+}
