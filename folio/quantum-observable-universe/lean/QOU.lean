@@ -2369,6 +2369,9 @@ import QOU.Transcendental.MathlibExt.FiniteDeckGroup
 import QOU.Transcendental.MathlibExt.TotalDifferential
 import QOU.Transcendental.MathlibExt.TotalDifferential.Smooth
 import QOU.Transcendental.MathlibExt.TotalDifferential.Unique
+import QOU.Transcendental.MathlibExt.ExpLogDeriv
+import QOU.Transcendental.MathlibExt.LeftInvariantField
+import QOU.Transcendental.MathlibExt.LocalGroupMap
 import QOU.Transcendental.MathlibExt.NonvanishingPathConnected
 import QOU.Transcendental.MathlibExt.ChartSimplyConnected
 import QOU.Transcendental.MathlibExt.HomeomorphSimplyConnected
