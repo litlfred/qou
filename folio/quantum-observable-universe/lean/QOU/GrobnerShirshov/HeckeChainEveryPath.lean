@@ -27,7 +27,7 @@ from `Ξ` reaches a normal form: `Ξ` has two non-normal words, `σ₀σ₀σ₁
 of block multiplications in the transfer-matrix computation (`heckeStepBound` in
 `QOU/BraidsAndKnots/GSNormalForm.lean`), not a bound on rewriting steps.
 
--- Ref: [leitner2026] folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.md
+-- Ref: [leitner2026] folio/quantum-observable-universe/appendix-transfer-matrices/tm-gs-normal-form.md
 -/
 
 set_option linter.unusedSectionVars false

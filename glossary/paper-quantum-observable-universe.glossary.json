@@ -5897,7 +5897,7 @@
       "definition": "The **carbon-12 Pauli witness** is the Pauli witness for ${}^{12}\\mathrm{C}$ ($Z=6$, $N=6$, $A=12$). The nucleus element in $H_{12}(q)$ has $15$ proton pairs, $15$ neutron pairs and $36$ mixed pairs, so the like pairs cancel in pairs and the mixed pairs contribute $(-1)^{36} = 1$:",
       "notation": "witness-12c",
       "scopeNote": "Defined at def:witness-12c (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_12C.",
-      "source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-12c.md#def:witness-12c",
+      "source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-12c.md#def:witness-12c",
       "status": "authored"
     },
     {
@@ -5906,7 +5906,7 @@
       "definition": "The **Pauli witness** of a nucleus is the pair of values that the two one-dimensional characters of $H_A(q)$ take on its nucleus element, the symmetric character $\\chi_{(A)}$ ($\\sigma_i \\mapsto q$) and the alternating character $\\chi_{(1^A)}$ ($\\sigma_i \\mapsto -q^{-1}$), together with their ratio $F_{\\mathrm{Pauli}} = \\chi_{(1^A)}/\\chi_{(A)}$. The nucleus element is the product of one crossing factor per pair of strands: $\\sigma$ for a proton pair, $\\sigma^{-1} = \\sigma - (q - q^{-1})$ for a neutron pair, and $\\tfrac12(\\sigma + \\sigma^{-1})$ for a mixed pair.",
       "notation": "witness-4he",
       "scopeNote": "Defined at def:witness-4he (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_4He.",
-      "source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-4he.md#def:witness-4he",
+      "source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-4he.md#def:witness-4he",
       "status": "authored"
     },
     {
@@ -5915,7 +5915,7 @@
       "definition": "The **beryllium-8 Pauli witness** is the Pauli witness for ${}^8\\mathrm{Be}$ ($Z=4$, $N=4$, $A=8$). The nucleus element in $H_8(q)$ has $6$ proton pairs, $6$ neutron pairs and $16$ mixed pairs. Each proton pair and neutron pair together contribute the ratio $(-q^{-2})(-q^{2}) = 1$, and an even number of mixed pairs contributes $1$, so the two one-dimensional characters agree:",
       "notation": "witness-8be",
       "scopeNote": "Defined at def:witness-8be (definition) in \"Computational, Dual-Certificate, and Transfer-Matrix Algorithms\", section \"Interaction matrices, inductive Gröbner--Shirshov normal forms, and Pauli witnesses\"; Lean: qou:QOU.MassTheory.PauliWitness.witness_8Be.",
-      "source": "folio/quantum-observable-universe/appendix-mass-binding-algorithms/witness-8be.md#def:witness-8be",
+      "source": "folio/quantum-observable-universe/appendix-transfer-matrices/witness-8be.md#def:witness-8be",
       "status": "authored"
     },
     {
