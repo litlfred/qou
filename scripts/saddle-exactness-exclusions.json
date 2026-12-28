@@ -43,6 +43,33 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FigureEightGrowth/GrowthFunction.lean": {
    "compact": "growthG_quadratic: no saddle is located by compactness; the saddle is the closed form 2 pi - arccos(cosh u - 1/2), proved to be the only maximiser in growthG_lt; compactness gives the largest value of the difference quotient, which is the constant of the quadratic bound"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentLe.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentLeft.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentLow.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentRight.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentSeg.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/SaddleNegOne.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/RateSum.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: the points are z with (1 + e^(pi i z))^3 = e^(pi i z), that is a root of the Z-polynomial X^3 - X + 1 at X = 1 + e^(pi i z), and -1 + ic with c = (3/pi) log p, p^3 = p + 1 (1.32 < p < 1.33); the critical equations are proved in StateHeight/ExistsCrit.lean and SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/SaddleRate.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: the points are z with (1 + e^(pi i z))^3 = e^(pi i z), that is a root of the Z-polynomial X^3 - X + 1 at X = 1 + e^(pi i z), and -1 + ic with c = (3/pi) log p, p^3 = p + 1 (1.32 < p < 1.33); the critical equations are proved in StateHeight/ExistsCrit.lean and SaddleNegOne.lean."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoResurgence/CritDefs.lean": {
+   "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: the points are z with (1 + e^(pi i z))^3 = e^(pi i z), that is a root of the Z-polynomial X^3 - X + 1 at X = 1 + e^(pi i z), and -1 + ic with c = (3/pi) log p, p^3 = p + 1 (1.32 < p < 1.33); the critical equations are proved in StateHeight/ExistsCrit.lean and SaddleNegOne.lean."
   }
  },
  "compute": {
