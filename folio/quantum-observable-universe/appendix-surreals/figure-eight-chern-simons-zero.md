@@ -1,4 +1,4 @@
-The complement $M = S^3 \setminus 4_1$ of the figure-eight knot with [its complete hyperbolic structure](#thm:figure-eight-complement) has the Chern–Simons invariant
+The complement $M = S^3 \setminus 4_1$ of the figure-eight knot with [its complete hyperbolic structure](#thm:figure-eight-complement) has [a Chern–Simons invariant](#thm:chern-simons-exists), and it is
 $$
   \mathrm{CS}(4_1) = 0 \quad \text{in } \mathbb{R}/\pi^2\mathbb{Z} .
 $$

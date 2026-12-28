@@ -444,7 +444,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
             w0_a1_str = w_pa["Pathway_A1_W0"]
             w0_kin_str = w_pa["Pathway_A1_W0_kinematic_recoil"]
-            alpha_inv_b_str = w_bs["alpha_em_inv_form_b"]
+            alpha_inv_b_str = w_bs["alpha_em_inv_form_c_bloch_b3"]
             d_out_str = w_bs["delta_out_sirlin_model"]
 
             w0_stat_a = arb(w0_a1_str)
