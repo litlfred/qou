@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "cc66024b6e0107c839425c47167509e545c64dfa",
+    "sha": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52155845363"
+    "run": "52388491544"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/typologies"
       ],
       "description": "The graph typologies qou owns, one folio-graph-typology/v1 node per file. There is no central registry for subgraph types (owner, 2026-10-04): a harness declares its own. Today it holds `wheel-cache`, the kind of the directory above.",
-      "fileCount": 5,
+      "fileCount": 6,
       "inSubgraph": "https://litlfred.github.io/qou/directory/qou-typologies"
     }
   ]

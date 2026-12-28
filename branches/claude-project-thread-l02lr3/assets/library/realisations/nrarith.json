@@ -32,7 +32,7 @@
        "title": "The shapes of an ideal triangulation generate the invariant trace field",
        "document": "quantum-observable-universe",
        "path": "folio/quantum-observable-universe/q-geometry/shape-field-is-invariant-trace-field.ts",
-       "how": "formalises",
+       "how": "cites",
        "href": "en/quantum-observable-universe/#prop:shape-field-is-invariant-trace-field"
       }
      ]
@@ -294,27 +294,27 @@
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
-     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-knot-stokes-data"
     },
     {
      "path": "folio/quantum-observable-universe/braids-and-knots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/braids-and-knots"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/braids-and-knots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/q-geometry"
     }
    ]
   }

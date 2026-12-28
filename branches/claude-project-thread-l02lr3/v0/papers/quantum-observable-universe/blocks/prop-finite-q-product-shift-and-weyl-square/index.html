@@ -24,7 +24,7 @@
   "kind": "proposition",
   "title": "The shift equation of finite q-products and the square of a q-commuting sum",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified"
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-finite-q-product-shift-and-weyl-square"
@@ -88,9 +88,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <li><em>If <code class="language-math math-inline">U, V</code> are elements of an <code class="language-math math-inline">R</code>-algebra with <code class="language-math math-inline">UV = q\,VU</code>, then <code class="language-math math-inline">(U + V)^2 = U^2 + (1 + q)VU + V^2</code> and <code class="language-math math-inline">(1 - U)(1 - V) - (1 - V)(1 - U) = (q - 1)VU</code>.</em></li>
 </ol>
 <p>The quantum dilogarithm is built from the infinite product <code class="language-math math-inline">(x; q)_\infty</code>. It is characterised by its shift equation and satisfies a pentagon relation for a pair with <code class="language-math math-inline">UV = q\,VU</code> <span class="cite" data-keys="faddeev_kashaev1994">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/faddeev_kashaev1994/">Faddeev and Kashaev 1994</a>]</span>. Item 1 is the finite form of the shift equation. Item 3 is elementary: it is the first power at which <code class="language-math math-inline">UV = q\,VU</code> enters the <code class="language-math math-inline">q</code>-binomial theorem, and the commutator of the first factors <code class="language-math math-inline">1 - U</code> and <code class="language-math math-inline">1 - V</code>. It is not a truncation of the pentagon relation, whose coefficients contain powers of <code class="language-math math-inline">(1 - q)^{-1}</code>.</p>
-<blockquote>
-<p><strong>Scope.</strong> Nothing here concerns traces or central strata, so <a href="../../../../../en/quantum-observable-universe/#conj:quantum-dilogarithm-stratified">the stratification conjecture</a> is not advanced beyond its elementary part. That part is the following. If a sequence of pairings vanishes beyond an index <code class="language-math math-inline">k_\star</code>, its partial sums are constant from <code class="language-math math-inline">k_\star</code> on. If instead the pairing at <code class="language-math math-inline">k_\star + 1</code> is not zero, the partial sums up to <code class="language-math math-inline">k_\star</code> and up to <code class="language-math math-inline">k_\star + 1</code> differ. The Lean class <code>QuantumDilogarithmGbDepthStratificationPremise</code> asks for the vanishing beyond <code class="language-math math-inline">k_\star</code> and for the partial sum to equal a given element called the analytic trace. It does not define that trace or the pairings, and it has no instance.</p>
-</blockquote>
+<p>For real <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">z \neq 0</code> and <code class="language-math math-inline">z &#x3C; q</code>, <a href="../../../../../en/quantum-observable-universe/#prop:dilogarithm-truncation-fails">no truncation of the product <code class="language-math math-inline">\prod_{j \geq 1}(1 - q^{-j}z)^{-1}</code></a> gives the trace of the full product.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -101,7 +99,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>prop:finite-q-product-shift-and-weyl-square</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>The shift equation of finite q-products and the square of a q-commuting sum</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-finite-q-product-shift-and-weyl-square</dd>
 <dt>cites</dt><dd>references/faddeev_kashaev1994</dd>
 <dt>tags</dt><dd><ul><li>quantum-dilogarithm</li><li>q-pochhammer</li><li>weyl-algebra</li></ul></dd>

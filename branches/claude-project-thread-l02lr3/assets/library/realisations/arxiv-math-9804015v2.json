@@ -52,14 +52,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten/SpectrumOfCharacter.lean",
-      "line": 44
+      "line": 46
      },
      "package": "qou",
      "module": "QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter",
      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.Kesten.SpectrumOfCharacter/MathlibExt.CompactQuantumGroup.amenable_iff_mem_spectrum",
      "description": {
       "layer": "L2",
-      "text": "**Banica 1998, Theorem 6.1 (Skandalis).** The spectrum of `Re χ(u)` in the reduced C*-algebra is in\n`[-n, n]`, and the quantum group is amenable exactly when `n` is in it. The last part says that this is also the definition through the counit that\n`PositiveHaarAlgebra.banica` uses."
+      "text": "**Banica 1998, Theorem 6.1 (Skandalis).** The spectrum of `Re χ(u)` in the reduced C*-algebra is\nin `[-n, n]`, and the quantum group is amenable exactly when `n` is in it. The last part says that\nthis is also the definition through the counit that `PositiveHaarAlgebra.banica` uses."
      },
      "usedBy": []
     }
@@ -409,22 +409,22 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 12,
+   "files": 15,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+    },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Kesten"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt/CompactQuantum"
     },
     {
      "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mechanics-of-the-aether"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mechanics-of-the-aether"
     }
    ]
   }

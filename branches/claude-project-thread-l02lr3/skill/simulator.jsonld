@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "cc66024b6e0107c839425c47167509e545c64dfa",
+    "sha": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52155845363"
+    "run": "52388491544"
   },
   "@graph": [
     {
@@ -16,7 +16,7 @@
       "title": "Simulator Skill (qou overlay)",
       "description": "qou overlay of the folio-assistant-sci `simulator` skill: add an interactive simulator and attach it to blocks. Holds only where qou keeps its simulators, their library and the provenance record of a figure drawn by one.",
       "instructionsPath": "skills/local/simulator.md",
-      "instructionLines": 92,
+      "instructionLines": 98,
       "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

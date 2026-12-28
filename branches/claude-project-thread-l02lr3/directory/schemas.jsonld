@@ -4,9 +4,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "cc66024b6e0107c839425c47167509e545c64dfa",
+    "sha": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52155845363"
+    "run": "52388491544"
   },
   "@graph": [
     {
@@ -22,7 +22,7 @@
         "https://litlfred.github.io/bootstrap/v0/ns/graphTypology/schemas"
       ],
       "description": "The folio's own schemas: JSON Schemas for decision cards and records, feedback records, the particle catalogue, the simulator scene and computation witnesses, and two TypeScript modules (qou-types.ts, lean-packages.ts). The platform's schemas are in cat-harness and cat-harness-tools. Bean qou-pjfi.",
-      "fileCount": 20,
+      "fileCount": 22,
       "inSubgraph": "https://litlfred.github.io/qou/directory/schemas"
     }
   ]

@@ -25,7 +25,8 @@
   "title": "Separated supports do not split",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
-    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction"
+    "papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction",
+    "papers/quantum-observable-universe/blocks/prop-separated-support-count"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction",
   "cites": [
@@ -85,7 +86,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
   \qquad
   T_u \cdot 1 \cdot T_v = T_{u v},</code></pre>
 <p>each a single basis word. Two choices may give the same basis word, which only lowers the count. The product therefore has at most <code class="language-math math-inline">|\mathcal{N}_{\le k}| \cdot 2 \cdot 6</code> terms, and the division algorithm <code class="language-math math-inline">r(\cdot, G)</code> of the <a href="../../../../../en/quantum-observable-universe/#prop:nuclear-groebner-reduction">nuclear Gröbner–Shirshov reduction</a>, which only rewrites the result in the normal-form basis, does not increase that number.</p>
-<p>The separation of supports is what makes the count multiplicative. If a factor reused a generator already present in <code class="language-math math-inline">\mathcal{N}_{\le k}</code>, a single product word could split into two under the Hecke relation, and only the dimension bound <code class="language-math math-inline">n!</code> would remain.</p>
+<p>This argument is proved in full in <a href="../../../../../en/quantum-observable-universe/#prop:separated-support-count">the separated-support count</a>, which also shows that the count is exact over a ring with no zero divisors. The separation of supports is what makes the count multiplicative. If a factor reused a generator already present in <code class="language-math math-inline">\mathcal{N}_{\le k}</code>, a single product word could split into two under the Hecke relation, and only the dimension bound <code class="language-math math-inline">n!</code> would remain.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -96,7 +97,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <dt>label</dt><dd>rem:inductive-gb-reduction-separation</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Separated supports do not split</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction</li><li>papers/quantum-observable-universe/blocks/prop-nuclear-groebner-reduction</li><li>papers/quantum-observable-universe/blocks/prop-separated-support-count</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-inductive-gb-reduction</dd>
 <dt>cites</dt><dd>references/humphreys1990</dd>
 <dt>tags</dt><dd><ul><li>groebner-shirshov</li><li>hecke-algebra</li><li>normal-form</li></ul></dd>

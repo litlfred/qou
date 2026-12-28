@@ -288,17 +288,22 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 5,
+   "files": 6,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt/PimsnerPopa"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Confinement"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

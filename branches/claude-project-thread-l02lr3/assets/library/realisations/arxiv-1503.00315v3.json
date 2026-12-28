@@ -625,27 +625,27 @@
    "remark": 26
   },
   "citedBy": {
-   "files": 6,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/appendix-surreals"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/ConjecturesReal",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/ConjecturesReal"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/ConjecturesReal"
     }
    ]
   }

@@ -24,7 +24,7 @@
      "href": "en/lean/qou/#/m/BraidKnotOctonion.HeckeTensorFrobenius/QOU.SchurWeyl.HeckeTensorFrobenius.trace_diag_eq",
      "description": {
       "layer": "L2",
-      "text": "**Ram 1991, Theorem 3.8.** Let `H_{n+1}(q)` act on `V^{⊗(n+1)}`, `V = R^N`, by the Jimbo\nbraiding, and let `D = diag(x_1, …, x_N)^{⊗(n+1)}`. For every `h` in `H_{n+1}(q)`,\n`tr(D h) = ∑_{λ ⊢ n+1} χ^λ(h) s_λ(x_1, …, x_N)`.\nRef: [ram1991-frobenius-formula] Theorem 3.8."
+      "text": "**Ram 1991, Theorem 3.8.** Let `H_{n+1}(q)` act on `V^{⊗(n+1)}`, `V = R^N`, by the Jimbo\nbraiding, and let `D = diag(x_1, …, x_N)^{⊗(n+1)}`. For every `h` in `H_{n+1}(q)`,\n`tr(D h) = ∑_{λ ⊢ n+1} χ^λ(h) s_λ(x_1, …, x_N)`.\nRef: [ram1991] Theorem 3.8."
      },
      "usedBy": []
     }
@@ -261,47 +261,47 @@
    "remark": 5
   },
   "citedBy": {
-   "files": 20,
+   "files": 22,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
-     "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "files": 11,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
      "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
     },
     {
      "path": "folio/quantum-observable-universe/knots-particles-confinement",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/knots-particles-confinement"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/knots-particles-confinement"
     },
     {
      "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-habiro-plancherel"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-habiro-plancherel"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/quantum-observable-universes"
     }
    ]
   }

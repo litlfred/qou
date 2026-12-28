@@ -36,12 +36,12 @@
        "href": "en/quantum-observable-universe/#prop:habiro-tail-archimedean-action"
       },
       {
-       "label": "conj:kashaev-surreal",
-       "title": "Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity",
+       "label": "thm:torus-knot-kashaev-resurgence",
+       "title": "The conjecture of Costin and Garoufalidis for torus knots",
        "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/kashaev-surreal.ts",
+       "path": "folio/quantum-observable-universe/mass-archimedean-realisation/torus-knot-kashaev-resurgence.ts",
        "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:kashaev-surreal"
+       "href": "en/quantum-observable-universe/#thm:torus-knot-kashaev-resurgence"
       }
      ]
     }
@@ -260,16 +260,7 @@
       "layer": "L2",
       "text": "**Theorem 1.4** of S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence,\nHabiro elements and strange identities*.\nHere `χ = chi ℂ s t n m` is the function `χ_{s,t}^{(n,m)}`,\n`formalSeries M b χ` with `M = 2st`, `b = 4st` is the series `𝓕_χ`, and `S` is its median\nresummation.\n\nFor a rational number `α ≠ 0`, the radial limit of `S` at `-1/(2πiα)` exists, the limit of the\npartial\ntheta series `θ^{(1)}_{0,4st,χ}` at `α` exists, and the two are equal. The source takes `(n, m)`\nin a set `𝒟(s,t)` of pairs with distinct functions `χ`; the proof holds for all `0 < n < s` and\n`0 < m < t`. No strange identity is assumed."
      },
-     "usedBy": [
-      {
-       "label": "conj:kashaev-surreal",
-       "title": "Kashaev–Murakami–Murakami volume conjecture as a surreal standard-part identity",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/appendix-surreals/kashaev-surreal.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#conj:kashaev-surreal"
-      }
-     ]
+     "usedBy": []
     }
    ],
    "name": "Median resummation for torus knots",
@@ -372,22 +363,32 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 8,
+   "files": 9,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta"
     },
     {
      "path": "folio/quantum-observable-universe/appendix-surreals",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/appendix-surreals"
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/CrewPartialTheta/Corollary15"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }

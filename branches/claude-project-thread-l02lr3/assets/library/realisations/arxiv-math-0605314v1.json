@@ -2,7 +2,56 @@
  "$schema": "library-realisation/v1",
  "id": "arxiv-math-0605314v1",
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
- "statements": [],
+ "statements": [
+  {
+   "claim": "arxiv-math-0605314v1#proposition:6.5",
+   "kind": "proposition",
+   "number": "6.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/HabiroReducedJones.lean",
+      "line": 115
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.HabiroReducedJones",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.HabiroReducedJones/QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+     "description": {
+      "layer": "L2",
+      "text": "**`J_K(V_d)` is determined modulo `{2d+1}_{2d}` by `J_K(V_0), …, J_K(V_{d-1})`.** If two knots\nhave the same first `d` values, their values at `d` differ by an element of `{2d+1}_{2d} ℤ[q^{±1}]`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "coloured Jones polynomials modulo the lower ones",
+   "section": "The reduced Jones polynomials of knots",
+   "sectionFile": "sections/sec-023-62-the-reduced-jones-polynomials-of-knots.md",
+   "excerpt": {
+    "text": "If K is a knot, then for each n the n-th coloured Jones polynomial J_K(V_n) is determined modulo {2n+1}_{2n} by J_K(V_0), ..., J_K(V_{n-1}).",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-math-0605314v1/proposition-6-5.png",
+    "page": 22,
+    "width": 805,
+    "height": 405,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
  "overview": {
   "results": [
    {
@@ -36,56 +85,120 @@
     "number": "12.14",
     "pages": "44-45",
     "block": "prop-sec-053-01"
+   },
+   {
+    "claim": "arxiv-math-0605314v1#proposition:6.5",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "6.5",
+    "lean": [
+     {
+      "name": "QOU.BraidKnot.HabiroReducedJones.jonesV_congr",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.HabiroReducedJones/QOU.BraidKnot.HabiroReducedJones.jonesV_congr"
+     }
+    ]
    }
   ],
   "tally": {
+   "proved": 1,
    "paper-cited": 4
   },
   "notListed": {
    "remark": 1
   },
   "citedBy": {
-   "files": 14,
+   "files": 50,
    "places": [
     {
-     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-habiro-plancherel",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-habiro-plancherel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QCalculus"
     },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-archimedean-realisation"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/HabiroKnot",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt/HabiroKnot"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/quantum-observable-universes",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/quantum-observable-universes"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/quantum-observable-universes"
     },
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
-     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+    },
+    {
+     "path": "folio/speculative-open-problems/introduction",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/speculative-open-problems/introduction"
     }
    ]
   }

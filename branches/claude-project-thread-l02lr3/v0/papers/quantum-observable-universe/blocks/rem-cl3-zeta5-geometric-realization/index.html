@@ -24,15 +24,14 @@
   "kind": "remark",
   "title": "Geometric realisation of $\\mathrm{Cl}_3(2\\pi/5)$ as a Bring-natural depth-3 invariant",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action",
-    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting"
+    "papers/quantum-observable-universe/blocks/rem-transcendental-accounting",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
     "references/bloch2000",
     "references/kontsevich1995",
     "references/zagier1986",
-    "references/zhao2010-standard-relations",
-    "references/neumann2004"
+    "references/zhao2010-standard-relations"
   ],
   "tags": [
     "tier:S",
@@ -91,7 +90,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-cl3-zeta5-geometric-realization</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:cl3-zeta5-geometric-realization">en/quantum-observable-universe/#rem:cl3-zeta5-geometric-realization</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.11.20</span> <strong>Geometric realisation of <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code> as a Bring-natural depth-3 invariant.</strong> The depth-3 canonical witness
+<p><span class="fa-block-kind">Remark II.11.22</span> <strong>Geometric realisation of <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code> as a Bring-natural depth-3 invariant.</strong> The depth-3 canonical witness
 <a href="../../../../../en/quantum-observable-universe/#conj:bring-trilog-depth-3-witness">Bring trilog at <code class="language-math math-inline">\zeta_5</code> as depth-3 grouplike value (50-digit functional-equation cross-validated witness)</a>
 established that</p>
 <pre><code class="language-math math-display">  \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) \;=\; \mathrm{Re}\,\mathrm{Li}_3(\zeta_5)
@@ -140,7 +139,7 @@ relations are conjectured to generate all <code class="language-math math-inline
 period evaluates to <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code> for the right contour
 <code class="language-math math-inline">\gamma</code> and form <code class="language-math math-inline">\omega</code>.</p>
 <p><strong>Not a candidate: Chern–Simons invariants of knots</strong></p>
-<p>For a hyperbolic knot <code class="language-math math-inline">K</code> the complexified volume <code class="language-math math-inline">\mathrm{CS}(K) + i\,\mathrm{Vol}(K)</code> is a single value of the Rogers dilogarithm on the extended Bloch group <span class="cite" data-keys="neumann2004">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/neumann2004/">Neumann 2004</a>]</span>.
+<p>For a hyperbolic knot <code class="language-math math-inline">K</code> the number <code class="language-math math-inline">i(\mathrm{Vol}(K) + i\,\mathrm{CS}(K))</code> is <a href="../../../../../en/quantum-observable-universe/#thm:complex-volume-finite-volume">a single value of the Rogers dilogarithm on the extended Bloch group</a>.
 Its real part, the Chern–Simons invariant, therefore has weight 2, the same as
 the volume, whatever the shape parameters are; for torus knots it is a rational
 multiple of <code class="language-math math-inline">\pi^2</code>. Since periods of different weights are expected to be
@@ -166,11 +165,10 @@ currently has the figure-8 row at depth 2 verified and the trilog
 canonical witness at depth 3, but no geometric image for the
 trilog value. Identification would make the depth-3 prediction
 <em>as concrete as the depth-2 prediction</em>.</li>
-<li><strong>Test joint-action commutativity at depth 3.</strong> The Galois action
+<li><strong>Compare the Galois actions at depth 3.</strong> The Galois action
 on <code class="language-math math-inline">\mathrm{Cl}_3(2\pi/5)</code> via <code class="language-math math-inline">\zeta_5 \mapsto \zeta_5^a</code> should
 match the action on the geometric side (4-manifold cusps
-or marked-point permutations) — a sharp test of
-<a href="../../../../../en/quantum-observable-universe/#conj:joint-galois-braid-action">Joint motivic-Galois <code class="language-math math-inline">\times</code> braid-group action on the bi-filtration <code class="language-math math-inline">\mathcal{H}_q^{(n, K)}</code></a>.</li>
+or marked-point permutations).</li>
 <li><strong>Provide the Bring-natural depth-3 witness target.</strong> The witness
 formalism
 currently records the algebraic value; geometric identification
@@ -187,8 +185,8 @@ of a specific 4-manifold) and verify equality at 50 dps.</li>
 <dt>label</dt><dd>rem:cl3-zeta5-geometric-realization</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$ as a Bring-natural depth-3 invariant</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action</li><li>papers/quantum-observable-universe/blocks/rem-transcendental-accounting</li></ul></dd>
-<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/kontsevich1995</li><li>references/zagier1986</li><li>references/zhao2010-standard-relations</li><li>references/neumann2004</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-transcendental-accounting</li><li>papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/bloch2000</li><li>references/kontsevich1995</li><li>references/zagier1986</li><li>references/zhao2010-standard-relations</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>depth-3</li><li>Cl_3</li><li>zeta-5</li><li>bring</li><li>S5-symmetry</li><li>hyperbolic-4-manifold</li><li>chern-simons</li><li>moduli-space-iterated-integral</li><li>graded-mikusinski</li><li>open-problem</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BraidKnot.Cl3Zeta5GeometricRealization</dd>
 <dt>text</dt><dd>cl3-zeta5-geometric-realization.md</dd>

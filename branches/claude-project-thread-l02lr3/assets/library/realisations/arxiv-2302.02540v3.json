@@ -34,6 +34,14 @@
        "path": "folio/quantum-observable-universe/brings-surface/bring-first-eigenvalue-cuts.ts",
        "how": "cites",
        "href": "en/quantum-observable-universe/#rem:bring-first-eigenvalue-cuts"
+      },
+      {
+       "label": "prop:triangle-surface-one-dimensional-representations",
+       "title": "One-dimensional representations in the first eigenspace of a triangle surface",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/brings-surface/triangle-surface-one-dimensional-representations.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:triangle-surface-one-dimensional-representations"
       }
      ]
     }
@@ -276,17 +284,17 @@
    "remark": 13
   },
   "citedBy": {
-   "files": 2,
+   "files": 4,
    "places": [
     {
      "path": "folio/quantum-observable-universe/brings-surface",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/brings-surface"
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/TriangleSurface"
     }
    ]
   }

@@ -4,6 +4,162 @@
  "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
  "statements": [
   {
+   "claim": "arxiv-1109.1919v3#definition:1.2",
+   "kind": "definition",
+   "number": "1.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.crossedGroupoid_laws",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoidDefinitions.lean",
+      "line": 33
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoidDefinitions",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.crossedGroupoid_laws",
+     "description": {
+      "layer": "L2",
+      "text": "**Yekutieli, the definition of a crossed groupoid.** The twisting is an action of the groupoid\n`G₁` on the groups `G₂(x)`. (i) The feedback is equivariant: `D(Ad(g)(a)) = g ∘ D(a) ∘ g⁻¹`.\n(ii) `Ad(D(a))` is the conjugation by `a`, as an automorphism of `G₂(x)`."
+     },
+     "usedBy": [
+      {
+       "label": "prf:ccg-crossed-module-structure",
+       "title": "Proof of the crossed-module structure",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prf:ccg-crossed-module-structure"
+      },
+      {
+       "label": "lem:ccg-crossed-module-structure",
+       "title": "Crossed-module structure on $(\\\\mathrm{SU}_{q_n}(2), \\\\mathcal{O}_M^{\\\\times})$",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#lem:ccg-crossed-module-structure"
+      },
+      {
+       "label": "conj:cosimplicial-crossed-groupoid",
+       "title": "Cosimplicial crossed groupoid",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid"
+      }
+     ]
+    }
+   ],
+   "name": "crossed groupoid",
+   "section": "Combinatorial Descent Data",
+   "sectionFile": "sections/sec-000-1-combinatorial-descent-data.md",
+   "excerpt": {
+    "text": "A crossed groupoid is a groupoid G1, a totally disconnected groupoid G2 with the same objects, an action of G1 on G2 (the twisting) and a functor D from G2 to G1 (the feedback) that is the identity on objects. D is equivariant for the adjoint action of G1, and the twisting by D(a) is conjugation by a.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1109.1919v3#definition:1.4",
+   "kind": "definition",
+   "number": "1.4",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.hom_laws",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoidDefinitions.lean",
+      "line": 46
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoidDefinitions",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.hom_laws",
+     "description": {
+      "layer": "L2",
+      "text": "**Yekutieli, the definition of a morphism of crossed groupoids.** It is a functor on `G₁` and a\nfamily of homomorphisms on `G₂` over the same map of objects, and it respects the twistings and the\nfeedbacks. Such morphisms are the morphisms of a category, with the composition on both parts."
+     },
+     "usedBy": [
+      {
+       "label": "def:ccg-cosimplicial-identities",
+       "title": "Cosimplicial identities",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#def:ccg-cosimplicial-identities"
+      },
+      {
+       "label": "conj:cosimplicial-crossed-groupoid",
+       "title": "Cosimplicial crossed groupoid",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid"
+      }
+     ]
+    }
+   ],
+   "name": "morphism of crossed groupoids",
+   "section": "Combinatorial Descent Data",
+   "sectionFile": "sections/sec-000-1-combinatorial-descent-data.md",
+   "excerpt": {
+    "text": "A morphism of crossed groupoids is a pair of functors on G1 and G2 that agree on objects and respect the twistings and the feedbacks. These are the morphisms of the category CrGrpd.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1109.1919v3#definition:1.5",
+   "kind": "definition",
+   "number": "1.5",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CrossedGroupoid.exists_descent_iff",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CrossedGroupoidDefinitions.lean",
+      "line": 62
+     },
+     "package": "qou",
+     "module": "MathlibExt.CrossedGroupoidDefinitions",
+     "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.exists_descent_iff",
+     "description": {
+      "layer": "L2",
+      "text": "**Yekutieli, the definition of a combinatorial descent datum** in a cosimplicial crossed\ngroupoid `G`. Let `x` be an object of `G⁰`, `g : x₍₀₎ → x₍₁₎` a 1-morphism of `G¹` and `a` a\n2-morphism of `G²` at `x₍₀₎`. Then `(x, g, a)` is a descent datum if and only if\n\n* (i) `g₀₂⁻¹ ∘ g₁₂ ∘ g₀₁ = D(a)` on the triangle, and\n* (ii) `a₀₁₃⁻¹ a₀₂₃ a₀₁₂ = Ad(g₀₁⁻¹)(a₁₂₃)` on the tetrahedron."
+     },
+     "usedBy": [
+      {
+       "label": "conj:cosimplicial-crossed-groupoid",
+       "title": "Cosimplicial crossed groupoid",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#conj:cosimplicial-crossed-groupoid"
+      }
+     ]
+    }
+   ],
+   "name": "combinatorial descent datum",
+   "section": "Combinatorial Descent Data",
+   "sectionFile": "sections/sec-000-1-combinatorial-descent-data.md",
+   "excerpt": {
+    "text": "A combinatorial descent datum in a cosimplicial crossed groupoid is a triple (x, g, a) that satisfies the failure of the 1-cocycle condition by D(a) on the triangle, and the twisted 2-cocycle condition on the tetrahedron.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
    "claim": "arxiv-1109.1919v3#proposition:1.7",
    "kind": "proposition",
    "number": "1.7",
@@ -223,36 +379,75 @@
       "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDescent/MathlibExt.CrossedGroupoid.gauge_equivalence"
      }
     ]
+   },
+   {
+    "claim": "arxiv-1109.1919v3#definition:1.2",
+    "kind": "definition",
+    "status": "proved",
+    "number": "1.2",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.crossedGroupoid_laws",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.crossedGroupoid_laws"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1109.1919v3#definition:1.4",
+    "kind": "definition",
+    "status": "proved",
+    "number": "1.4",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.hom_laws",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.hom_laws"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-1109.1919v3#definition:1.5",
+    "kind": "definition",
+    "status": "proved",
+    "number": "1.5",
+    "lean": [
+     {
+      "name": "MathlibExt.CrossedGroupoid.exists_descent_iff",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/MathlibExt.CrossedGroupoidDefinitions/MathlibExt.CrossedGroupoid.exists_descent_iff"
+     }
+    ]
    }
   ],
   "tally": {
-   "proved": 3
+   "proved": 6
   },
   "notListed": {
    "remark": 1
   },
   "citedBy": {
-   "files": 10,
+   "files": 11,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lifting-and-descent",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lifting-and-descent"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lifting-and-descent"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
-     "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/MathlibExt"
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/LiftingDescent",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/QOU/LiftingDescent"
     },
     {
      "path": "folio/quantum-observable-universe/notation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/notation"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/notation"
     }
    ]
   }

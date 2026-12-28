@@ -363,9 +363,9 @@
   "partOf": "https://litlfred.github.io/qou/qou.jsonld",
   "staging": {
     "branch": "claude/project-thread-l02lr3",
-    "sha": "cc66024b6e0107c839425c47167509e545c64dfa",
+    "sha": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
     "pr": "claude/project-thread-l02lr3",
-    "run": "52155845363"
+    "run": "52388491544"
   },
   "@graph": [
     {
@@ -373,7 +373,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-probes-composite-beta-halflives-and-benchmark-qbeta-probe",
       "title": "Produce composite-beta-halflives-and-benchmark-qbeta-probe.witness.json",
-      "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/appendix-mass-binding-algorithms/qvalue-derivation-chain.ts`, `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`, `folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts`, `folio/quantum-observable-universe/observations/qvalue-observation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/probes/composite_beta_halflives_and_benchmark_qbeta_probe.py`, which writes `computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`. Wired from 4 content block(s): `folio/quantum-observable-universe/appendix-transfer-matrices/qvalue-derivation-chain.ts`, `folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts`, `folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts`, `folio/quantum-observable-universe/observations/qvalue-observation.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

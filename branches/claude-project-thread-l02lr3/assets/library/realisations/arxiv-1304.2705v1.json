@@ -21,29 +21,35 @@
    "remark": 1
   },
   "citedBy": {
-   "files": 2,
+   "files": 5,
    "places": [
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-archimedean-realisation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-knot-stokes-data",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/appendix-knot-stokes-data"
     },
     {
      "path": "folio/speculative-open-problems/q-geometric-langlands",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/speculative-open-problems/q-geometric-langlands"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/speculative-open-problems/q-geometric-langlands"
     }
    ]
   }
  },
  "source": {
-  "title": "FROM STATE INTEGRALS TO q-SERIES",
-  "reference": "garoufalidis2013",
+  "title": "From State Integrals to q-Series",
+  "reference": "garoufalidis-kashaev2017",
   "authors": [
    "Stavros Garoufalidis",
-   "Rinat Kashaev"
+   "Rinat M. Kashaev"
   ],
-  "issued": "2013",
+  "issued": "2017",
+  "container": "Mathematical Research Letters",
   "url": "https://arxiv.org/abs/1304.2705"
  }
 }

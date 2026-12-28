@@ -25,7 +25,8 @@
   "title": "Proof of the Brunnian property of the Borromean link",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean",
-    "papers/quantum-observable-universe/blocks/def-borromean-baryon"
+    "papers/quantum-observable-universe/blocks/def-borromean-baryon",
+    "papers/quantum-observable-universe/blocks/prop-milnor-triple-number"
   ],
   "cites": [
     "references/kawauchi1996",
@@ -74,7 +75,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-brunnian-property-of-borromean</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:brunnian-property-of-borromean">en/quantum-observable-universe/#prf:brunnian-property-of-borromean</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the Brunnian property of the Borromean link.</strong> The braid word makes the property visible. Each strand of
+<p><span class="fa-block-kind">Proof</span> <strong>of the Brunnian property of the Borromean link.</strong> The braid word makes the property visible. Each strand of
 <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> is its own component, so deleting a component is
 deleting a strand. Every strand takes part in four of the six crossings, and
 the two crossings that remain between the other two strands have opposite
@@ -98,8 +99,8 @@ symmetry. So every two-component sub-link is <code class="language-math math-inl
 property <span class="cite" data-keys="kawauchi1996">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kawauchi1996/">Kawauchi 1996</a>]</span>.</p>
 <p>The remarks in the statement on linking numbers are consistent with this: all
 pairwise linking numbers vanish because each pair has crossings of total sign
-<code class="language-math math-inline">0</code>. The value <code class="language-math math-inline">\mu_{123} = \pm 1</code> and its relation to Pontryagin's
-<code class="language-math math-inline">\nu</code>-invariant are cited <span class="cite" data-keys="dgkmsv2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dgkmsv2009/">DeTurck et al. 2009</a>]</span> and are not used here.</p>
+<code class="language-math math-inline">0</code>. The value <code class="language-math math-inline">\mu_{123} = \pm 1</code> is <a href="../../../../../en/quantum-observable-universe/#prop:milnor-triple-number">proved separately</a>; its relation to
+Pontryagin's <code class="language-math math-inline">\nu</code>-invariant is cited <span class="cite" data-keys="dgkmsv2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dgkmsv2009/">DeTurck et al. 2009</a>]</span> and is not used here.</p>
 <p>The count can be checked by following each strand through the word with
 Artin's strand-forgetting map. The two remaining crossings are <code class="language-math math-inline">\sigma_0\sigma_0^{-1}</code> (strands <code class="language-math math-inline">0</code> and <code class="language-math math-inline">2</code>) or <code class="language-math math-inline">\sigma_0^{-1}\sigma_0</code>
 (strand <code class="language-math math-inline">1</code>), and one Reidemeister II move closes them to <code class="language-math math-inline">U_2</code> in the
@@ -107,8 +108,10 @@ closed-braid equivalence, the Reidemeister and Markov moves, which by Markov's
 theorem give equivalence of the closed links. Following the strand matters:
 a strand changes column as it passes through the word, and deleting a fixed
 column instead leaves <code class="language-math math-inline">(\sigma_0^{-1})^3</code>, which is not the sub-link.</p>
-<p>The link itself is non-trivial, since <code class="language-math math-inline">\mu_{123} = \pm 1</code> <span class="cite" data-keys="dgkmsv2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/dgkmsv2009/">DeTurck et al. 2009</a>]</span>; so it is Brunnian.
-<code class="language-math math-inline">\square</code></p>
+<p>The link itself is non-trivial. Up to sign, the <a href="../../../../../en/quantum-observable-universe/#prop:milnor-triple-number">triple linking number</a> does not
+depend on the order of the components, and braids whose closures have the same link type have the same value
+up to sign. It is <code class="language-math math-inline">\pm 1</code> here, while for the three-component unlink, the closure of the identity braid, every
+longitude is <code class="language-math math-inline">1</code> and the number is <code class="language-math math-inline">0</code>. So <code class="language-math math-inline">\mathcal{B}_3</code> is Brunnian.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -119,7 +122,7 @@ column instead leaves <code class="language-math math-inline">(\sigma_0^{-1})^3<
 <dt>label</dt><dd>prf:brunnian-property-of-borromean</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of the Brunnian property of the Borromean link</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-brunnian-property-of-borromean</li><li>papers/quantum-observable-universe/blocks/def-borromean-baryon</li><li>papers/quantum-observable-universe/blocks/prop-milnor-triple-number</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kawauchi1996</li><li>references/dgkmsv2009</li></ul></dd>
 <dt>text</dt><dd>brunnian-property-of-borromean-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

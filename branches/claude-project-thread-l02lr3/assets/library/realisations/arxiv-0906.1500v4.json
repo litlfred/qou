@@ -155,12 +155,17 @@
    "remark": 3
   },
   "citedBy": {
-   "files": 1,
+   "files": 3,
    "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/lean/MathlibExt/TwistedTorsion"
+    },
     {
      "path": "folio/quantum-observable-universe/mass-archimedean-realisation",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/cc66024b6e0107c839425c47167509e545c64dfa/folio/quantum-observable-universe/mass-archimedean-realisation"
+     "href": "https://github.com/litlfred/qou/tree/d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c/folio/quantum-observable-universe/mass-archimedean-realisation"
     }
    ]
   }
