@@ -34,3 +34,5 @@ Signed on two clauses:
 2. **Force carriers.** (a) The page speaks of the first homology of `Σ₄` of rank 8. The theorem has the first cohomology of the Bring map, over rings in which 30 is a unit. Say this on the page, or prove the rank of the singular homology. (b) The proof gives the crossing number of a torus knot without a proof or a citation. Cite it (Murasugi) in a remark outside the proof, or remove the paragraph; the statement does not use it.
 
 The file is in the project folder `second-readings/`, with the same three axioms.
+
+Checked in the paper afterwards: section 6 says "Except when a is one of the 8 values", with exactly these eight. The hardness at all other points is (6-8), called a conjecture there and said to be proved by Vertigan. So cite Vertigan for the hardness as well.
