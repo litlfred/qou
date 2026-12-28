@@ -1,18 +1,15 @@
 ---
 # qou-w14g
-$schema: bean/1.0.0
 title: 'GAP: prf:quantum-universe-exists says Rep(SU(2)) establishes existence; ex:quantum-universe-su2 says it satisfies only axioms 2-4'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - part-1-foundations
     - quantum-universe-axioms
 created_at: 2026-11-20T17:30:00Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-28T05:08:41Z
 parent: qou-d4kh
-targets:
-    - 'ex:quantum-universe-su2'
 ---
 
 Found by W14b while draining Ch 1 (PR #8577), not changed.
@@ -31,3 +28,8 @@ Still live on main; owner decision (which reading of axiom 1).
 Report: docs/audits/2026-11-21-paper-structure-bean-drain.md on branch claude/paper-structure-drain-2026-11-21.
 
 Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded premise (photon L±, virtual photons, old γγ letters, T(2,n_s), convention C, single-term trace, trefoil electron, c_2 = −1, χ = 2 − h⁴, fitted values in proofs) is used by this bean's finding.
+
+
+
+## 2026-12-28 05:09Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).

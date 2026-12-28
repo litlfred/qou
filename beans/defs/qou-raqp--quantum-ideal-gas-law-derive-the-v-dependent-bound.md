@@ -1,13 +1,13 @@
 ---
 # qou-raqp
 title: 'quantum-ideal-gas-law: derive the V-dependent boundary term for the q-anomaly correction'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:52Z
-updated_at: 2026-12-28T03:41:00Z
+updated_at: 2026-12-28T05:08:41Z
 parent: qou-uisz
 ---
 
@@ -19,3 +19,12 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 ## 2026-12-28 03:41Z claimed
 Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
+
+
+
+# qou-raqp: PR 21179 merged; bean stays open on the conjecture
+- Proved (QOU/Information/SiteCountPowerLaw.lean, prop:site-count-power-law): a polynomial site count f with U f' = (1+c) f is a U^d, 1+c = d. So no count of sites, boundary sites included, gives a constant non-integer correction to PV = NT.
+- The correction ħ²⟨S^ex⟩/[2] stays a conjecture in prop:quantum-ideal-gas-law. Every quoting block links the obstruction. Closing the bean needs a mechanism other than site counting, or retiring the conjecture (owner's call).
+
+## 2026-12-28 05:09Z
+litlfred/qou#21179 merged. It proves that a site count with U f′ = (1+c) f is a single monomial, so no site count gives the corrected gas law. The blocks that quote the law are relabelled. The bean stays open on the conjecture itself. Claim released.
