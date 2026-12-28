@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Computational spacetime and the observer",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
     "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
     "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains",
     "papers/quantum-observable-universe/blocks/def-brings-surface",

@@ -2410,8 +2410,8 @@
     },
     {
       "id": "information-theoretic-time",
-      "prefLabel": "information-theoretic time",
-      "definition": "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:",
+      "prefLabel": "step count",
+      "definition": "The **step count**, also called information-theoretic time, at aether deformation parameter $q$ is the number of Reeb operations:",
       "notation": "information-theoretic-time",
       "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.informationTheoreticTime.",
       "source": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md#def:information-theoretic-time",

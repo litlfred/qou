@@ -1,13 +1,13 @@
-**Time relative to the observer and causal acyclicity.**
-In the QOU formalism, time is not an absolute background coordinate but is measured operationally relative to an observer: temporal separation counts the discrete crossing applications required to advance the state space from one configuration to the next. Because each crossing tick strictly increments the writhe degree on braid words and on the braid group $B_n$ ([crossing-application chains](#lem:crossing-application-chains)), the precedence relation is well-founded and admits no closed causal loops ([no closed causal chains](#rem:no-goedel-closed-chains)), ruling out fixed-level self-referential causal cycles before any continuum metric is introduced.
+**The step count relative to the observer, and causal acyclicity.**
+The [clock](#def:categorical-time) of the category needs no observer. The step count does: the separation in steps between two configurations counts the discrete crossing applications required to advance the state space from one configuration to the next. Because each crossing strictly increments the writhe degree on braid words and on the braid group $B_n$ ([crossing-application chains](#lem:crossing-application-chains)), the precedence relation is well-founded and admits no closed causal loops ([no closed causal chains](#rem:no-goedel-closed-chains)), ruling out fixed-level self-referential causal cycles before any continuum metric is introduced.
 
 **Categorical dynamics**
 
-At the Planck length, geometric coordinates give way to a purely categorical framing of the observer and the time step. Let the observable universe $M$ be an object in a category $\mathbf{C}$ with a terminal object $\mathrm{pt}$.
+At the scale of single steps, geometric coordinates give way to a purely categorical framing of the observer and the time step. Let the observable universe $M$ be an object in a category $\mathbf{C}$ with a terminal object $\mathrm{pt}$.
 
 **Point morphisms and particles.** A geometric "point" is a morphism $p : \mathrm{pt} \to M$. A particle is not a point but a section over points: a morphism $s : M \to E$ into a bundle $E \to M$ whose composition with the projection is the identity. The state of the particle at a point is the composition of $p$ with $s$.
 
-**Functorial evolution.** Dynamical evolution is modeled as an endofunctor on the category, or equivalently as an endomorphism $\mathrm{TimeStep} : M \to M$. The "flowed" state of a point under one Planck time step is the composition
+**Functorial evolution.** Dynamical evolution is modeled as an endofunctor on the category, or equivalently as an endomorphism $\mathrm{TimeStep} : M \to M$. The "flowed" state of a point under one Planck step is the composition
 
 $$
   p \;\mapsto\; p \circ \mathrm{TimeStep} .
