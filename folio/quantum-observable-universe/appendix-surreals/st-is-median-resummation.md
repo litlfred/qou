@@ -3,8 +3,7 @@
 resummation $\mathcal{L}^{\mathrm{med}}$ of
 [Écalle–Borel resummation](#def:ecalle-borel-resummation) compute the
 same value wherever both are defined. The identification
-is stated here; elsewhere it appears only in
-passing inside the [surreal Kashaev reformulation](#conj:kashaev-surreal).
+is stated here.
 
 Concretely: let $\tilde f$ be a Gevrey-1 transseries whose Borel
 transform admits lateral Laplace sums along a Stokes ray. The two
@@ -38,13 +37,11 @@ Three consequences:
    transseries) may cite this result when they take a real value of a
    resummed series; the surreal appendix does not restate the
    analytic machinery.
-2. **The Kashaev application.** In the
-   [surreal Kashaev statement](#conj:kashaev-surreal) the map
-   $\mathrm{st}$ applied to
-   $2\pi \log |J_K(\zeta_\omega, \omega)| / \omega$ is the median
-   resummation of the Kashaev transseries at the root of unity. This is the
-   asymptotic-limit content of the volume conjecture in resummation
-   form.
+2. **The Kashaev application.** The volume conjecture is equivalent to
+   [a standard-part identity at every infinite index](#prop:kashaev-standard-part).
+   Where the Kashaev invariants have a transseries expansion, the identification
+   above reads that standard part as the leading term of the median
+   resummation.
 3. **Scope.** The identification is language-level: it names one
    operation consistently across the two vocabularies. It does not
    enlarge the class of summable series and does not touch the genuinely
