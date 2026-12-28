@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:54:32Z",
- "generatedBy": "preview-index.yml run 52205226036",
+ "generatedAt": "2026-12-28T02:12:50Z",
+ "generatedBy": "preview-index.yml run 52207615609",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,226 @@
  },
  "prs": [
   {
+   "number": 19854,
+   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b299110dac3646856c2004d90e49ee4b858a1cf9",
+   "branch": "claude/project-thread-6y4fbw",
+   "updatedAt": "2026-12-28T02:12:36Z",
+   "createdAt": "2026-12-26T12:28:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
+   }
+  },
+  {
+   "number": 21136,
+   "title": "lake-cache-refresh: free runner disk before the build",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ee1908363494a291f1349aa350a32cac23148aad",
+   "branch": "claude/project-thread-b5ouqy",
+   "updatedAt": "2026-12-28T02:09:13Z",
+   "createdAt": "2026-12-28T02:09:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7d4b00c817aba2b1d4d986b41c1f63666b6c6e3c",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-28T02:09:13Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   }
+  },
+  {
+   "number": 21128,
+   "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
+   "stage": "ready",
+   "labels": [],
+   "head": "c8861b488e0a9cc996c362ccce2aa57c7cb3068c",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T02:07:36Z",
+   "createdAt": "2026-12-28T01:50:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21106,
+   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce",
+   "branch": "claude/eleven-pages-g0novz",
+   "updatedAt": "2026-12-28T02:07:06Z",
+   "createdAt": "2026-12-28T01:10:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "f29c09d8710f537ca3e2be66791d2629d1144224",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-28T02:06:51Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
+  {
+   "number": 21133,
+   "title": "Write the mass tower with the symmetric q-dilogarithm in every text",
+   "stage": "ready",
+   "labels": [],
+   "head": "f5ee323b21daeca93e2fe17bf74f93b7ee683706",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T02:03:46Z",
+   "createdAt": "2026-12-28T01:59:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21129,
+   "title": "Register 4 bibliography entries for dangling Lean -- Ref: keys (qou-m8gh)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dec17e123d64b5c0e88ae0db02288699bd7fb3bf",
+   "branch": "claude/cite-queue-2026-12-28-c",
+   "updatedAt": "2026-12-28T02:03:16Z",
+   "createdAt": "2026-12-28T01:53:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
+   }
+  },
+  {
+   "number": 21131,
+   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
+   "stage": "draft",
+   "labels": [],
+   "head": "f6b39a0a553b1827725d170be1e25ed5c6032dad",
+   "branch": "claude/unknot-closure-g0novz",
+   "updatedAt": "2026-12-28T02:02:28Z",
+   "createdAt": "2026-12-28T01:58:37Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20840,
+   "title": "alpha: move the remaining Form B producers to Form C",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9a724048bf1e62e2b55bcaa34e49b9ca2a72878e",
+   "branch": "claude/project-thread-h70ah0",
+   "updatedAt": "2026-12-28T02:01:30Z",
+   "createdAt": "2026-12-27T15:19:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "967b8e5704f67085ec716652e476d7317da6cbbc",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T01:59:27Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21130,
+   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
+   "stage": "draft",
+   "labels": [],
+   "head": "71c9468df08be9103f5900d5f1c63b75105c8853",
+   "branch": "claude/nine-pages-advection-g0novz",
+   "updatedAt": "2026-12-28T01:58:23Z",
+   "createdAt": "2026-12-28T01:58:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4fcbf4b113a38b671350b6133e3d6e53608db99a",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-28T01:57:00Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
+  {
+   "number": 21108,
+   "title": "One Lean theorem stating every item for ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fdb852097bec7903ff57071ab0812032632cb900",
+   "branch": "claude/ten-pages-g0novz",
+   "updatedAt": "2026-12-28T01:55:04Z",
+   "createdAt": "2026-12-28T01:10:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
    "number": 19850,
    "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
    "stage": "merge",
@@ -44,49 +264,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
-   }
-  },
-  {
-   "number": 21129,
-   "title": "Register 26 bibliography entries for dangling Lean -- Ref: keys (qou-m8gh batch 3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bda9d960a8d60d0e7425faca702eb6dd9d929fda",
-   "branch": "claude/cite-queue-2026-12-28-c",
-   "updatedAt": "2026-12-28T01:53:07Z",
-   "createdAt": "2026-12-28T01:53:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21128,
-   "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
-   "stage": "draft",
-   "labels": [],
-   "head": "66a46ef710c60bc650727ba077198be2a99f222e",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T01:50:36Z",
-   "createdAt": "2026-12-28T01:50:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 19854,
-   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b0b5c3e7d5e9effbc084c649d09288a1ce4b9254",
-   "branch": "claude/project-thread-6y4fbw",
-   "updatedAt": "2026-12-28T01:49:33Z",
-   "createdAt": "2026-12-26T12:28:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
    }
   },
   {
@@ -163,20 +340,6 @@
    }
   },
   {
-   "number": 20860,
-   "title": "Register row F38: list every reading tested against the even bond split",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1f889c23e6782fbb9146eb5dbe1b1f1a3516c6a4",
-   "branch": "claude/6ldx-f38-evidence-17983880156195",
-   "updatedAt": "2026-12-28T01:40:13Z",
-   "createdAt": "2026-12-27T16:14:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21114,
    "title": "Retire the false Reeb-bundle volume conjecture to fsh-guts",
    "stage": "draft",
@@ -201,33 +364,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21108,
-   "title": "One Lean theorem stating every item for ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)",
-   "stage": "draft",
-   "labels": [],
-   "head": "fdb852097bec7903ff57071ab0812032632cb900",
-   "branch": "claude/ten-pages-g0novz",
-   "updatedAt": "2026-12-28T01:28:09Z",
-   "createdAt": "2026-12-28T01:10:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "e0991d3d1d3e8409278cc9a8cdcc8e71929f3de5",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-28T01:22:55Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
    }
   },
   {
@@ -302,52 +438,6 @@
    "createdAt": "2026-12-28T01:12:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "25116fa9c8a1bcaff3880da8c9939e994c740a29",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T01:11:50Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
-   }
-  },
-  {
-   "number": 21106,
-   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
-   "stage": "draft",
-   "labels": [],
-   "head": "36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce",
-   "branch": "claude/eleven-pages-g0novz",
-   "updatedAt": "2026-12-28T01:10:18Z",
-   "createdAt": "2026-12-28T01:10:17Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bd4b6ff809a796e98b8674a666ebf086a97ccf44",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-28T01:09:41Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
-   }
   },
   {
    "number": 21100,
@@ -439,23 +529,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   }
-  },
-  {
-   "number": 20840,
-   "title": "alpha: move the remaining Form B producers to Form C",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
-   "branch": "claude/project-thread-h70ah0",
-   "updatedAt": "2026-12-27T23:33:56Z",
-   "createdAt": "2026-12-27T15:19:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuA1zEN1er3cr26wMZfV8csm"
    }
   },
   {
@@ -688,27 +761,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7a3780b49820527a37355e3da23d480cbb48b3a1",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-27T18:39:51Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
