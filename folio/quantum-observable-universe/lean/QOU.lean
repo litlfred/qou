@@ -10979,6 +10979,8 @@ import QOU.Transcendental.MathlibExt.CauchyHeine.SeriesTail
 import QOU.Transcendental.MathlibExt.CauchyHeine.SeveralSeries
 import QOU.Transcendental.MathlibExt.CauchyHeine.BorelDefs
 import QOU.Transcendental.MathlibExt.CauchyHeine.SectorsOfSmall
+import QOU.Transcendental.MathlibExt.CauchyHeine.BorelConj
+import QOU.Transcendental.MathlibExt.CauchyHeine.BorelLocal
 import QOU.Transcendental.MathlibExt.StateHeight.ActionLine
 import QOU.Transcendental.MathlibExt.StateHeight.ConcaveBound
 import QOU.Transcendental.MathlibExt.StateHeight.Defs
@@ -17056,3 +17058,6 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSectors
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSmall
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdSum
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdUp
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.ExistsIsCrit
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.FiveTwoBorel
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.FourSectors
