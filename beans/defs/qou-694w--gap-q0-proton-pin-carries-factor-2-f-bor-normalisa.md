@@ -8,7 +8,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-28T07:55:38Z
+updated_at: 2026-12-28T16:33:00Z
 parent: qou-myts
 targets:
     - 'prop:proton-identity-second-mass-functional'
@@ -56,3 +56,5 @@ PR #14842 (six negative probes) and PR #16084 (rem:proton-twelve-weight-zero-sea
 - 2026-12-27T19:33Z: the two uses of the colour singlet are compared (PR #20929, merged 19:32Z; issue #20914; owner tap "Add proof and wording"). The labelled mass trace uses the projector and the proton relation uses the singlet with coefficient 1 on the identity braid; they differ by one factor [3]_q!/q^3 per baryon, independent of the word (prop:colour-factor-per-baryon, Lean T2BaryonFactor.baryon_factor). The factor cancels in baryon-to-baryon ratios and stays in baryon-to-lepton ratios. Which scaling is right is still chosen. The factor 2 and the 12 are untouched.
 
 - 2026-12-28T07:55Z: the mass relations exclude one of the three normalisers (PR #21213, merged 07:54Z; issue #21211; owner tap "Add proof and wording"). prop:normaliser-power-from-mass-relations, Lean T2NormaliserPower.normaliser_power: with m_mu >= 16 Vol(4_1) m_e and m_p + 12 m_e < 12 m_mu, the lepton and proton relations have no solution with [3]_q!; with q^-3 they give q > 1, with q^3 they give q < 1. Both relations are conjectures. Open: q^-3 or q^3, that is, why the singlet is scaled as S.
+
+- 2026-12-28T16:33Z: the choice between q^-3 and q^3 is the choice of root in N32 (PR #21268, merged 16:32Z; issue #21265; owner tap "Add proof and wording"). prop:normaliser-at-the-two-roots, Lean T2NormaliserRoot.normaliser_root: the two are one normaliser at q and 1/q, with the same trace; the projector (colour factor 1) has no solution of the two mass relations when m_mu >= 16 Vol(4_1) m_e and m_p + 12 m_e > 2 m_mu. That the normaliser and hbar_q share a root is the reading of N32, not proved. Open: why the singlet has coefficient 1 on the identity braid (the scaling S).
