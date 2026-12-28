@@ -10990,6 +10990,12 @@ import QOU.Transcendental.MathlibExt.StateHeight.RadialPrimitive
 import QOU.Transcendental.MathlibExt.StateHeight.ReTanNeg
 import QOU.Transcendental.MathlibExt.StateHeight.SinhRatioAverage
 import QOU.Transcendental.MathlibExt.StateHeight.SinhTerms
+import QOU.Transcendental.MathlibExt.StripRecursionN.Defs
+import QOU.Transcendental.MathlibExt.StripRecursionN.ExistsExtension
+import QOU.Transcendental.MathlibExt.StripRecursionN.GoodWiden
+import QOU.Transcendental.MathlibExt.StripRecursionN.RightExtension
+import QOU.Transcendental.MathlibExt.PowerStateExtension.ExistsPowerExtension
+import QOU.Transcendental.MathlibExt.PowerStateExtension.PowLineIndep
 import QOU.Transcendental.MathlibExt.TranslateLossInterval
 import QOU.Transcendental.MathlibExt.TranslateLossFibre
 import QOU.Transcendental.MathlibExt.TranslateLossLayers
