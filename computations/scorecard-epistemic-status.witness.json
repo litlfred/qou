@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T23:32:30.185959+00:00",
-  "commitSha": "690c9005ae730d92bd7f83c4a172f0d028433c77",
+  "computedAt": "2026-12-28T00:46:09.610138+00:00",
+  "commitSha": "00f9498d0544473be2c577b93380d87e58750e14",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,10 +14,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f3b46099bc59",
+  "scriptHash": "3d0631c67f3e",
   "scriptCommitSha": "690c9005ae730d92bd7f83c4a172f0d028433c77",
   "precisionMetadata": {
     "compute_dps": 15,
@@ -2558,9 +2558,9 @@
             "note": "the Coulomb-phase-space lifetime divided by the outer correction"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "the basis says 'the model alpha' without naming the form"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "outer correction uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ],
         "name": "neutron lifetime with outer correction"
@@ -2649,9 +2649,9 @@
             "note": "Cabibbo matrix element at the base point"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "Dirac-Coulomb phase space uses the one-loop Form B alpha"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ]
       },
@@ -2699,9 +2699,9 @@
             "note": "Cabibbo matrix element at the base point"
           },
           {
-            "row": "alpha_form_b",
-            "verified": false,
-            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the one-loop Form B alpha"
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "Behrens-Buhring 1u Dirac-Coulomb phase space uses the Form C alpha (moved from Form B, owner tap 2026-12-26)"
           }
         ]
       },
@@ -2840,9 +2840,9 @@
         ],
         "depends_on": [
           {
-            "row": "alpha_form_b",
+            "row": "alpha_form_c",
             "verified": true,
-            "note": "uses the Form B fine-structure constant"
+            "note": "uses the Form C fine-structure constant (moved from Form B, owner tap 2026-12-26)"
           }
         ],
         "name": "beryllium-8 width"
