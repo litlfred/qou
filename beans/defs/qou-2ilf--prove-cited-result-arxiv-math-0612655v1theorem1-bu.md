@@ -93,3 +93,5 @@ Plan for the two open cases (not proved yet):
 - A Lie group with a countable base acts transitively, by automorphisms and with no infinitesimal kernel, on a connected strict nearly Kähler 6-manifold. Then its Lie algebra is su(3), so(3)^3, sp(2) or g2, or it has dimension at most 7 and contains a local copy of S3 x S3 (ButruilleTransitiveSpan, ButruilleTransitiveProduct). No compactness.
 - Used on the way: Killing fields are determined by their 1-jet (KillingRigidity), a map of constant rank below the dimension has an image with empty interior (ConstantRank), the invariant complement from the Killing form (ThreeSymmetricComplement).
 - Still missing for Theorem 1: the automorphism group is a Lie group (Myers-Steenrod), coverings, and the four model manifolds with their structures.
+
+2026-12-28 (10): the first manifold step is on main: PR #21102 (DR-3607). Still missing for Theorem 1: Myers-Steenrod, coverings, the four model manifolds.
