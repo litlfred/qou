@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T13:39:45Z",
- "generatedBy": "preview-index.yml run 52306607442",
+ "generatedAt": "2026-12-28T13:42:19Z",
+ "generatedBy": "preview-index.yml run 52306790974",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,6 +35,38 @@
  },
  "prs": [
   {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "3e68931005976a25b589d5bc2dd8770489e853e6",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T13:42:05Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 21276,
+   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a91851f86b5f627459c1b2b55232961e1e80343f",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-28T13:39:55Z",
+   "createdAt": "2026-12-28T13:08:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt85o9mGYu9PrgLAgNF"
+   }
+  },
+  {
    "number": 21295,
    "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
    "stage": "draft",
@@ -62,21 +94,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "c28fb1fdb61574fed727b05e3ac46cc1a056822b",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T13:34:00Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
    }
   },
   {
@@ -108,20 +125,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
    }
-  },
-  {
-   "number": 21276,
-   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a91851f86b5f627459c1b2b55232961e1e80343f",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-28T13:28:45Z",
-   "createdAt": "2026-12-28T13:08:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21278,
