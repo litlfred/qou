@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5qgy",
+  "dcterms:title": "Prove the Hecke representation premises PanelRankDecomposition and CrystalBasisCorrespondence",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-28T13:15:30Z",
+  "dcterms:modified": "2026-12-28T13:15:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5qgy--prove-the-hecke-representation-premises-panelrankd.md"
+  },
+  "dcterms:description": "From scripts/lean-external-input-inventory.py on main (2026-12-28), these are open Prop premises, each with 1 user:\n- QOU.BraidKnot.PanelRankDecomposition (geckpfeiffer2000, hu-mathas2012graded, mathas2004mackey).\n- QOU.Archimedean.CrystalBasisCorrespondence (brundankleshchev2009, lecouvey2007).\nProve each one in Lean over a commutative ring and discharge it in its user, or correct the statement.\n\n## 2026-12-28 13:15Z claimed\nClaimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw)."
+}

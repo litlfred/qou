@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lodm",
+  "dcterms:title": "Prove the type-B folding premise TypeBFoldingCpt (Lusztig 2003)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T11:44:20Z",
+  "dcterms:modified": "2026-12-28T13:27:13Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lodm--prove-the-type-b-folding-premise-typebfoldingcpt-l.md"
+  },
+  "dcterms:description": "QOU.BraidsAndKnots.TypeBFoldingCpt (lusztig2003) is the open Prop premise with the most users, 7, in scripts/lean-external-input-inventory.py on main (2026-12-28). Prove it in Lean over a commutative ring, with unequal parameters as Lusztig has them, and discharge it in all 7 users, or correct the statement.\n\n## 2026-12-28 11:44Z claimed\nClaimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).\n\n\n\n## 2026-12-28 12:02Z: done on a local branch (owner card pending)\nTypeBFoldingCpt now has an instance, TypeBFold.instTypeBFoldingCpt: the type A_{n−1} Hecke algebra with T_i² = h T_i + 1, for any n, any h and any nonzero commutative ring. So the seven users hold without the assumption.\nThe general part, over any commutative ring and any Coxeter system with unequal parameters, is in three new modules under HeckeTemperleyLieb: GenericHeckeAlgebra, GenericHeckeBasis (the T_w basis, when conjugate simple reflections have equal parameters) and DiagramFold.\nNot proved: that the fixed subgroup of S_n is Coxeter of type B with Lusztig's weights. That stays a citation, and the C, P, T reading stays a conjecture. Next: prove the type-B statement.\nAll checks pass. Close this bean when the PR merges.\n\n\n\n## 2026-12-28 12:26Z: second part proved, same branch (one replacement card covers both)\nProved in Lean, under HeckeTemperleyLieb:\n- CoxeterCriterion: a group with involutions and a suitable length function is a Coxeter group, and the length is its weight function.\n- DiagramFixedSubgroup: Steinberg's theorem for any Coxeter system and any diagram involution, with weights M i (f i).\n- TypeBFixedSubgroup: the centraliser of the longest element of S_n is Coxeter of type B_m, m = ⌊n/2⌋, with weights 2, ending in 1 for even n and 3 for odd n.\nThe paper gains prop:diagram-fold-fixed-subgroup, and conj:type-b-folding-cpt links to it. Its C, P, T reading stays a conjecture. All checks pass.\n\n\n\n## 2026-12-28 13:27Z\nThe owner approved the card. litlfred/qou#21286 is open, ready and with the merge manager."
+}
