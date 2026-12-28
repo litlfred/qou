@@ -44,7 +44,7 @@ theorem homothety_eq_of_jet [FiniteDimensional ℝ E] (hC : 0 < C)
     exact (mul_pos hc (hpos v hne)).ne h1
   let L : E ≃L[ℝ] E := (LinearEquiv.ofInjectiveEndo _ inj).toContinuousLinearEquiv
   have hL : HasStrictFDerivAt F' (L : E →L[ℝ] E) a := by
-    have h1 := hF'.hasStrictFDerivAt one_le_two
+    have h1 := hF'.hasStrictFDerivAt two_ne_zero
     exact h1
   let φ := hL.toOpenPartialHomeomorph F'
   have ha : a ∈ φ.source := hL.mem_toOpenPartialHomeomorph_source
