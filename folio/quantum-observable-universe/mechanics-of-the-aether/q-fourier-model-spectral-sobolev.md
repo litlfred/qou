@@ -2,7 +2,7 @@
 
 *(a) $\Delta_q$ is self-adjoint and non-negative, and its resolvent $(\lambda - \Delta_q)^{-1}$ is compact for every $\lambda \notin \mathrm{spec}(\Delta_q)$. The spectrum is $\{[k]_q^2 : k \ge 0\}$, the eigenvalue $0$ is simple, and each eigenvalue $[k]_q^2$ with $k \ge 1$ has multiplicity two, with eigenvectors $z^k$ and $z^{-k}$.*
 
-*(c) Every $v \in H^1_q$ is a bounded continuous function, and*
+*(b) Every $v \in H^1_q$ is a bounded continuous function, and*
 
 ```tex
 \[
