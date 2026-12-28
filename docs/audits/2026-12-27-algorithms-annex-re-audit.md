@@ -77,9 +77,10 @@ could move with no outside edits except the chapter-level `app:` link.
 
 ## Defects and flags found
 
-1. **One unresolved Lean ref.** `alg:tetrahedral-simplicial-nuclear-binding`
-   names `qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation`; no
-   declaration with that name exists under `lean/`.
+1. ~~**One unresolved Lean ref.**~~ Withdrawn 2026-12-28: `alg:tetrahedral-simplicial-nuclear-binding`
+   names `qou:QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation`, which is declared in
+   the content-block sibling `nuclear-interactions/tetrahedral-simplicial-network-saturation.lean`.
+   The search here covered only `lean/`. See the addendum.
 2. **A convention-C lemma as an algorithm's Lean ref.**
    `alg:q-beta-chirality-jet-evaluation` cites
    `QOU.QBeta.decayLadder_zC_threeRow_ne_zero`, the lemma that the
@@ -126,13 +127,17 @@ case the moved copy was equal to the older one or a superset of it, so the moved
 and no entry was lost.
 
 The flags:
-1. `alg:tetrahedral-simplicial-nuclear-binding` → `QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation`
-   is still unresolved. Its `uses[]` names `prop:tetrahedral-simplicial-network-saturation`, and no
-   such block exists either. Candidate declarations exist, for example
-   `QOU.Nuclear.SimplicialRegimeBoundary.pShell_four_tetrahedra_saturation` and the
-   `ThreeDimTetrahedralVsOneDimChainSaturation` module cited by
-   `observations/tetrahedral-electrical-stokes-binding-benchmark`. Picking one is a statement about
-   what the algorithm rests on, so it is left for a read, not guessed.
+1. `alg:tetrahedral-simplicial-nuclear-binding` → `QOU.QuantumNetworks.tetrahedral_simplicial_network_saturation`:
+   **resolves; this flag was wrong** (corrected 2026-12-28). Both the block
+   `prop:tetrahedral-simplicial-network-saturation`
+   (`nuclear-interactions/tetrahedral-simplicial-network-saturation.ts`) and the declaration exist.
+   The declaration is in the block's content-block sibling
+   `nuclear-interactions/tetrahedral-simplicial-network-saturation.lean`, not in the library tree
+   `lean/QOU/`, and the re-audit searched only the library tree. The earlier text said that no such
+   block exists either; that was also wrong. `gen-volume-indices.ts --unresolved` does not list this
+   ref, and `definition-index.md` already links it. No change is needed. What else this error
+   reached: the addendum note on PR 20828 and the thread's report. No content block, bean or Lean
+   file repeated it.
 2. `alg:q-beta-chirality-jet-evaluation` citing `decayLadder_zC_threeRow_ne_zero`: **intentional**.
    The block's own text says three-row vanishing on `TL_3(q₀)` precludes transferring the legacy
    (convention-C) coefficients, and that is exactly what the lemma proves. No change.

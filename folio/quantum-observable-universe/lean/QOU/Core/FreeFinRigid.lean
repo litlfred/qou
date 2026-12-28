@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
 import Mathlib.CategoryTheory.Monoidal.Subcategory
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
-import Mathlib.LinearAlgebra.Contraction
+import MathlibExt.FreeFiniteDual
 import Mathlib.RingTheory.TensorProduct.Finite
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 
@@ -11,8 +11,8 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 `FreeFinModuleCat R` is the full monoidal subcategory of `ModuleCat R` on the
 modules that are free of finite rank.  Mathlib's `FGModuleCat` is rigid only over
 a field (its coevaluation is built from `Basis.ofVectorSpace`); this file
-repeats that construction over an arbitrary commutative ring, using
-`Module.Free.chooseBasis` in place of a vector-space basis.  Duals are
+uses the coevaluation over an arbitrary commutative ring built in
+`MathlibExt.FreeFiniteDual`.  Duals are
 `Module.Dual R V`, evaluation is `contractLeft`, coevaluation is
 `1 ↦ Σ bᵢ ⊗ bᵢ*`.  The left-rigid half comes from the symmetric braiding.
 
@@ -42,51 +42,6 @@ instance : (isFreeFin R).IsMonoidal where
 abbrev FreeFinModuleCat := (isFreeFin R).FullSubcategory
 
 variable {R}
-
-section coev
-variable (V : Type w) [AddCommGroup V] [Module R V] [Module.Free R V] [Module.Finite R V]
-
-/-- Coevaluation over a commutative ring, for a free finite module. -/
-noncomputable def coevalFree : R →ₗ[R] V ⊗[R] Module.Dual R V :=
-  LinearMap.toSpanSingleton R _
-    (∑ i, (Module.Free.chooseBasis R V) i ⊗ₜ[R] (Module.Free.chooseBasis R V).coord i)
-
-theorem coevalFree_one : coevalFree V 1 =
-    ∑ i, (Module.Free.chooseBasis R V) i ⊗ₜ[R] (Module.Free.chooseBasis R V).coord i := by
-  simp [coevalFree]
-
-theorem contractLeft_assoc_coevalFree :
-    (contractLeft R V).rTensor _ ∘ₗ
-        (TensorProduct.assoc R _ _ _).symm.toLinearMap ∘ₗ
-          (coevalFree V).lTensor (Module.Dual R V) =
-      (TensorProduct.lid R _).symm.toLinearMap ∘ₗ (TensorProduct.rid R _).toLinearMap := by
-  apply TensorProduct.ext
-  apply (Module.Free.chooseBasis R V).dualBasis.ext; intro j; apply LinearMap.ext_ring
-  rw [LinearMap.compr₂_apply, LinearMap.compr₂_apply, TensorProduct.mk_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
-  rw [rid_tmul, one_smul, lid_symm_apply]
-  simp only [LinearMap.lTensor_tmul, coevalFree_one]
-  rw [TensorProduct.tmul_sum, map_sum]; simp only [assoc_symm_tmul]
-  rw [map_sum]; simp only [LinearMap.rTensor_tmul, contractLeft_apply]
-  simp only [Basis.coe_dualBasis, Basis.coord_apply, Basis.repr_self_apply, TensorProduct.ite_tmul]
-  rw [Finset.sum_ite_eq']; simp only [Finset.mem_univ, if_true]
-
-theorem contractLeft_assoc_coevalFree' :
-    (contractLeft R V).lTensor _ ∘ₗ
-        (TensorProduct.assoc R _ _ _).toLinearMap ∘ₗ (coevalFree V).rTensor V =
-      (TensorProduct.rid R _).symm.toLinearMap ∘ₗ (TensorProduct.lid R _).toLinearMap := by
-  apply TensorProduct.ext
-  apply LinearMap.ext_ring; apply (Module.Free.chooseBasis R V).ext; intro j
-  rw [LinearMap.compr₂_apply, LinearMap.compr₂_apply, TensorProduct.mk_apply]
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
-  rw [lid_tmul, one_smul, rid_symm_apply]
-  simp only [LinearMap.rTensor_tmul, coevalFree_one]
-  rw [TensorProduct.sum_tmul, map_sum]; simp only [assoc_tmul]
-  rw [map_sum]; simp only [LinearMap.lTensor_tmul, contractLeft_apply]
-  simp only [Basis.coord_apply, Basis.repr_self_apply, TensorProduct.tmul_ite]
-  rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, if_true]
-
-end coev
 
 variable (V : FreeFinModuleCat R)
 
