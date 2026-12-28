@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-kashaev-standard-part",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kashaev-standard-part",
+  "kind": "proof",
+  "title": "Proof that the volume conjecture is an identity at infinite indices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-kashaev-standard-part"
+  ],
+  "text": "kashaev-standard-part-proof.md",
+  "provenance": "authored"
+}

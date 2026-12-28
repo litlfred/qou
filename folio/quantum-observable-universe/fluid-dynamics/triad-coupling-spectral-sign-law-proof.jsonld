@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-triad-coupling-spectral-sign-law",
     "papers/quantum-observable-universe/blocks/prop-haar-energy-budget-q-laplacian"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.GammaSignLaw.gamma_pos_top",
+  "leanRef": "qou:QOU.FluidDynamics.GammaSignLaw.triad_coupling_sign_law",
   "text": "triad-coupling-spectral-sign-law-proof.md",
   "provenance": "authored"
 }

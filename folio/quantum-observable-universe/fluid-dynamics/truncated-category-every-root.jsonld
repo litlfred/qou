@@ -31,7 +31,7 @@
     "jones-wenzl",
     "fusion-rules"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.isSumOf_obj_tensor_root",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLGluedBraided.truncated_category_every_root",
   "text": "truncated-category-every-root.md",
   "provenance": "authored"
 }

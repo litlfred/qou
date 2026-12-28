@@ -16,6 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals",
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/thm-aether-filtration",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-3",
     "papers/quantum-observable-universe/blocks/thm-qu-to-qou",
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting",
     "papers/quantum-observable-universe/blocks/prop-tangent-torsor-lifting",
@@ -23,12 +27,12 @@
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-brings-is-qou",
   "cites": [
-    "references/woronowicz1987-twisted-su2"
+    "references/woronowicz1987-twisted-su2",
+    "references/majid1995"
   ],
   "tags": [
     "brings-surface",
-    "qou",
-    "conditional"
+    "qou"
   ],
   "text": "brings-is-qou-passage.md",
   "provenance": "authored"
