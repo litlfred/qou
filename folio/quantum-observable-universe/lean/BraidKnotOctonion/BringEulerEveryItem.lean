@@ -66,8 +66,8 @@ set_option maxHeartbeats 1000000 in
 1. Bring's curve in `ℙ⁴(ℂ)` is a compact Riemann surface. It has genus `4`, and its Euler characteristic in singular homology is
    `2 - 2 · 4 = -6`.
 2. Over every field in which `10` is a unit, and for every coordinate of the function field, the curve has genus `4` and a canonical
-   divisor `W` of degree `6`, so the tangent bundle has degree `-6`. Its Hochschild homology has the dimensions `4, 2, 4` in the degrees `-1, 0, 1` and `0` in
-   all others, with the alternating sum `-6`. -/
+   divisor `W` of degree `6`, so the tangent bundle has degree `-6`. Its Hochschild homology has the dimensions `4, 2, 4` in the
+   degrees `-1, 0, 1` and `0` in all others, with the alternating sum `-6`. -/
 theorem bring_euler_every_item :
     ((∃ X : CompactRiemannSurface, IsCurve X bringEqs) ∧
       ∀ X : CompactRiemannSurface, IsCurve X bringEqs → genus X = 4 ∧

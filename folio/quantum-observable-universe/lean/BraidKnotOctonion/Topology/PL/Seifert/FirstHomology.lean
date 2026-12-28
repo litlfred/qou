@@ -206,7 +206,8 @@ theorem range_d₁ (ho : S.IsOrientation o) (hc : S.Connected) :
       have h0 := hside (i, 0)
       have h1 := hside (i, 1)
       have h2 := hside (i, 2)
-      have e : ∀ a b, δ (S.tri i a) - δ (S.tri i b) = (δ (S.tri i a) - δ (S.tri i 0)) - (δ (S.tri i b) - δ (S.tri i 0)) := fun a b => by abel
+      have e : ∀ a b, δ (S.tri i a) - δ (S.tri i b) =
+          (δ (S.tri i a) - δ (S.tri i 0)) - (δ (S.tri i b) - δ (S.tri i 0)) := fun a b => by abel
       have z : ∀ a, δ (S.tri i a) - δ (S.tri i 0) ∈ LinearMap.range (S.d₁ R o) := fun a => by
         have : a = 0 ∨ a = 1 ∨ a = 2 := by revert a; decide
         rcases this with rfl | rfl | rfl
