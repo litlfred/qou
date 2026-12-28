@@ -1,7 +1,7 @@
 ---
 # qou-tmeq
 title: 'GAP: equality in lem:topological-mass-eigenspace-decomp (norm additivity of the multiplicative integral over the descent split)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-20T16:45:00Z
@@ -59,3 +59,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 Settled, pending the owner's tap. The conjecture is false for the mass: a transient cycle of nonzero mass changes the mass but none of the traces, and the brane tower contains such a cycle. For the trace value the equality is true, on the full tower and for an algebra of any rank. The replacement theorem is proved in Lean, has been reviewed independently twice, and passes the merge checks. Two owner cards are open in 'Prove Bloch group and Borel regulator results'; nothing is pushed until they are answered.
 
 ## 2026-12-28 afternoon UTC: approved by the owner; PR 21282 ready, checks green on 0b3dbf42b21, handed to the merge manager. Close this bean when it merges.
+
+2026-12-28: PR 21282 merged (8330a638f4a). The equality is settled: false for the mass, proved for the trace value (prop:topological-mass). Done.

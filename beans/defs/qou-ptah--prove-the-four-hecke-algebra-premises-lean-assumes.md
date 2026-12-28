@@ -1,7 +1,7 @@
 ---
 # qou-ptah
 title: Prove the four Hecke-algebra premises Lean assumes from the literature (Lusztig q=1, Markov cyclicity, Schur criterion, Wenzl recipe)
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-28T09:11:55Z
 updated_at: 2026-12-28T09:11:55Z
@@ -29,3 +29,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 - Same kind, still open: MathlibExt.PNeqNpEquivalence.WenzlCriterion (its predicate is free too).
 
 ## 2026-12-28 afternoon UTC: approved by the owner; PR 21282 ready, checks green on 0b3dbf42b21, handed to the merge manager. Close this bean when it merges.
+
+2026-12-28: PR 21282 merged (8330a638f4a). All four premises are gone. Same kind, still open: PNeqNpEquivalence.WenzlCriterion, whose predicate is free. Done.
