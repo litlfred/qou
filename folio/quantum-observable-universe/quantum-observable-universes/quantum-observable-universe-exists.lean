@@ -8,9 +8,8 @@ set_option autoImplicit false
 /-!
 # QOU.QuantumObservableUniverse.exists_instance — existence of QOU
 
-A QOU structure exists over every commutative Noetherian ring `R` carrying a unit `q` that
-satisfies the hypotheses below:
-constructed explicitly (`0 sorry`, standard 3 axioms only) in
+A QOU structure exists over every commutative Noetherian ring `R` carrying a unit `q`
+with `q² ≠ 1`: constructed explicitly (`0 sorry`, standard 3 axioms only) in
 [`QOU/Core/QFaithfulObservableUniverseWitness.lean`](../lean/QOU/Core/QFaithfulObservableUniverseWitness.lean)
 via the Lorentzian Cartan–torus ribbon category `CartanCat R u` (`u = q`), with
 `q`-faithful balancing twist `θ_V = q • 𝟙_V`, strictly non-symmetric braiding
@@ -18,38 +17,20 @@ via the Lorentzian Cartan–torus ribbon category `CartanCat R u` (`u = q`), wit
 null-cone matrix Frobenius–Hopf substrate `A = End(U) ≅ M₂(R)` equipped with the
 symplectic adjugate antipode `S([[a, b], [c, d]]) = [[d, -b], [-c, a]]`, rank-12
 universal differential forms `Ω¹(A) = ker μ`, and reduced root-space adjoint
-`Ad(A) = R E_{01} ⊕ R E_{10}` with vanishing `Hom_C(𝟙, Ad(A))` and non-trivial `q⁴`
-monodromy against `V`.
+`Ad(A) = R E_{01} ⊕ R E_{10}` with vanishing `Hom_C(𝟙, Ad(A))` and monodromy `q^(±4)`
+against `V`.
 
 ## The hypotheses are ring conditions, not a field
 
-This statement asked for `[Field k]` and quantified over **every** field until
-2026-08-16.  Both halves were wrong, in opposite directions.
+The proof uses that `R` is Noetherian, that `q` is a unit, and that `q² ≠ 1`.  `R` must be Noetherian
+because it is the degree-zero quotient of the vacuum algebra, which observability (b) asks to be
+Noetherian.  `q² ≠ 1` gives `R ≠ 0` and the chirality of the braiding on `V`.  Neither a field, nor
+`6` invertible, nor `q − q⁻¹` invertible is needed, and `q` may be a root of unity of order at least 3.
 
-*Too strong*, because the field is not load-bearing.  The conditions on `R` and `q` in the
-constructions related to this one are:
-
-| ingredient | condition | source |
-|---|---|---|
-| `U_q(sl₂)` Hopf algebra | `q − q⁻¹` invertible in `R` | `prop:q-casimir-exists` |
-| `H_n(q)` semisimple | `R` semisimple, `q^(2k) − 1` a unit for `1 ≤ k ≤ n` (sufficient) | `SemisimpleCriterion.isSemisimpleRing_hecke_of_isUnit` |
-| the same over a field | `WenzlGeneric (q²) n` (sufficient) | `SemisimpleCriterion.isSemisimpleRing_hecke_of_wenzlGeneric` |
-| the algebra's home | Lusztig integral form over `ℤ[q,q⁻¹]` | `substrate-parameter-limits-and-lusztig` |
-
-None of the constructions needs a field; the third row is the field case of the second.
-Semisimplicity of `H_n(q)` does ask that `R` be a semisimple ring, since `R` is a quotient of
-`H_n(q)`; over such a ring it is not enough that `q` is no root of unity: the elements
-`1 + q² + ⋯ + q^(2(k−1))`, `2 ≤ k ≤ n`, must be units.  It suffices that the `q^(2k) − 1`,
-`1 ≤ k ≤ n`, are units.  The theorem below neither assumes nor concludes that `H_n(q)` is
-semisimple, and `QuantumUniverse` does not require it.
-
-Of the hypotheses below, the proof uses `q * qinv = 1`, that `R` is Noetherian, and `q² ≠ 1`
-(which gives `R ≠ 0`).  The hypotheses `hcasimir`, `hsix` and the cases `k ≥ 3` of `hgeneric` are
-not used by it; `hcasimir` and `hsix` serve the block data
-`QOU.QFaithfulWitness.qFaithfulSemisimpleBlockData` of the same witness.
-
-*Too weak*, because `∀ k, [Field k]` is false where no generic `q` exists —
-the only unit of `𝔽₂` is `1`, so there is no unit `q` with `q² ≠ 1` there.
+The hypotheses do not make the Hecke algebra `H_n(q)` semisimple, and the theorem does not claim it.
+That needs `R` semisimple and the elements `1 + q² + ⋯ + q^(2(k−1))`, `2 ≤ k ≤ n`, units; it suffices
+that `R` is semisimple and the `q^(2k) − 1`, `1 ≤ k ≤ n`, are units
+(`QOU.SchurWeyl.SemisimpleCriterion.isSemisimpleRing_hecke_of_isUnit`).
 
 ## Resolution of Prior Structural Obstructions (`qou-6qbv`, `qou-b5w7`)
 
@@ -61,8 +42,8 @@ augmentation ideal vanishes), nor from `ModuleCat R`
 on the null-cone doublet `U = R_{(1,1)} ⊕ R_{(-1,-1)}` in `CartanCat R u` while
 placing `V = R_{(1,0)} ⊕ R_{(-1,0)}` on the spin-`1/2` weight axis resolves
 `EndVAntipodeObstruction` (`S² = 𝟙` holds identically via the symplectic adjugate)
-while preserving `θ_V = q • 𝟙_V`, `β_{V,V}² ≠ 𝟙`, and `q⁴ ≠ 1` mutual monodromy
-between `V` and `Ad(A)`.
+while preserving `θ_V = q • 𝟙_V`, `β_{V,V}² ≠ 𝟙`, and mutual monodromy
+`q^(±4)` between `V` and `Ad(A)`, which is non-trivial when `q⁴ ≠ 1`.
 
 LaTeX: `\label{prop:quantum-observable-universe-exists}`
 
@@ -71,38 +52,27 @@ LaTeX: `\label{prop:quantum-observable-universe-exists}`
 - [leitner2026] §2-quantum-observable-universes/quantum-observable-universe-exists
 - [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993)
 - [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2))
-- [wenzl1988] https://doi.org/10.1007/BF01404457
 -/
 
 namespace QOU
 
 universe w
 
-/-- **Existence of a quantum observable universe over a commutative ring.**
+/-- **Existence of a quantum observable universe over a commutative ring.**  Let `R` be a
+    commutative Noetherian ring and `q` a unit of `R` with `q ^ 2 ≠ 1`.  Then there is a quantum
+    observable universe over `R` with twist `q` on its fundamental object `V` that is two-strand
+    chiral: the transcribed crossing of `V` with itself differs from its inverse (condition 5).
 
-    `R` is a commutative Noetherian ring carrying a parameter `q` with named
-    inverse `qinv`, such that `q − qinv` and `6` are invertible and `q ^ k ≠ 1` for `k ≥ 2`.
-    The proof uses `hgeneric` only at `k = 2`, and does not use `hcasimir` or `hsix`.
-
-    `hgeneric` is `∀ n, PNeqNpEquivalence.WenzlGeneric q n` written out.  Together with `hsix`
-    it does not make `H_n(q)` semisimple over a ring: that needs `R` semisimple, and
-    `q^(2k) − 1` a unit for `1 ≤ k ≤ n` suffices
-    (`QOU.SchurWeyl.SemisimpleCriterion.isSemisimpleRing_hecke_of_isUnit`).
-
-    Proved sorry-free in `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`
-    (`QOU/Core/QFaithfulObservableUniverseWitness.lean`); `#print axioms`
-    reports only `[propext, Classical.choice, Quot.sound]`. -/
+    The model is `QOU.QFaithfulWitness.unitQOU`
+    (`QOU/Core/QFaithfulObservableUniverseWitness.lean`). -/
 
 -- Ref: [kassel1995] Quantum Groups (Springer GTM 155), §IX (quantum SU(2))
 -- Ref: [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993), Theorem 3.3
--- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 theorem QuantumObservableUniverse.exists_instance
-    (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R)
-    (hq : q * qinv = 1)
-    (hcasimir : IsUnit (q - qinv))
-    (hsix : IsUnit (6 : R))
-    (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) :
-    Nonempty (QuantumObservableUniverse.{w + 1, w, w} R) :=
-  QOU.QFaithfulWitness.nonempty_qFaithfulQOU R q qinv hq hcasimir hsix hgeneric
+    (R : Type w) [CommRing R] [IsNoetherianRing R] (q : Rˣ) (hq : (q : R) ^ 2 ≠ 1) :
+    ∃ Q : QOU.QuantumObservableUniverse.{w + 1, w, w} R,
+      Q.twistScalar = (q : R) ∧ Q.TwoStrandChiral :=
+  haveI : Nontrivial R := ⟨⟨_, _, hq⟩⟩
+  ⟨QOU.QFaithfulWitness.unitQOU R q, rfl, QOU.QFaithfulWitness.unitQOU_twoStrandChiral R q hq⟩
 
 end QOU
