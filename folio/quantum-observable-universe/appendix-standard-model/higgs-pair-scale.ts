@@ -1,0 +1,27 @@
+import { conjecture } from "../../schema/builders";
+
+export default conjecture({
+  label: "conj:higgs-pair-scale",
+  title: "The left--right stage begins where the Higgs self-coupling vanishes",
+  lean: {
+    ref: "qou:QOU.StandardModel.HiggsPairOnStrandSets.HiggsPairScalePremise",
+    validation: "not_checked",
+  },
+  uses: [
+    "prop:higgs-pair-on-strand-sets",
+    "prop:swap-pair-flat-direction",
+    "prop:left-right-one-coupling",
+    "conj:majorana-condensate-scale",
+  ],
+  cites: ["hall-harigaya2018", "hall-harigaya2019"],
+  tracking: ["qou-hgpr"],
+  tags: ["electroweak", "left-right", "higgs", "weinberg-angle", "open-problem"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-28",
+      body:
+        "Owner card tap 2026-12-28 04:51Z, option 'Yes, open a draft PR' (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgViLtUhsoHfXNVRao88YJ4o). Tracked by bean qou-hgpr. Lean: class `HiggsPairScalePremise`, no instance, with the proved consequence `self_coupling_vanishes`.",
+    },
+  ],
+});
