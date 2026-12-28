@@ -3979,6 +3979,7 @@ import QOU.GrobnerShirshov.UqSu2PBWCorollary
 import QOU.GrothendieckChern
 import QOU.Information.AdjointTraceSpinOne
 import QOU.Information.IdealGasSiteCounting
+import QOU.Information.SiteCountPowerLaw
 import QOU.Information.VacuumZeroPoint
 import QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty
 import QOU.InformationTheory.AeonInheritance
