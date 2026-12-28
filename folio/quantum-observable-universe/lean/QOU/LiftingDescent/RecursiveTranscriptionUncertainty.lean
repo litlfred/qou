@@ -4,7 +4,6 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 
 /-!
 # A recursive uncertainty for transcription, built from the central leftover
@@ -159,13 +158,12 @@ end Recursion
 section Unseen
 
 /-- **What no photon sees.** Let `e` be an element on which every `x` acts by a scalar `χ x`, and
-let `T` be a trace functional with `T e = 0`. Then adding any multiple of `e` to the particle `p`
-changes no reading `T (x * p)`. -/
-theorem reading_unchanged {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (T : A →ₗ[R] R)
-    (e : A) (χ : A → R) (he : ∀ x, x * e = χ x • e) (hT : T e = 0) (x p : A) (c : R) :
-    T (x * (p + c • e)) = T (x * p) := by
-  rw [mul_add, mul_smul_comm, he, map_add, map_smul, map_smul, hT]
-  simp
+let `T` be an additive reading that vanishes on every multiple of `e`. Then adding any multiple of
+`e` to the particle `p` changes no reading `T (x * p)`. -/
+theorem reading_unchanged {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (T : A →+ R)
+    (e : A) (χ : A → R) (he : ∀ x, x * e = χ x • e) (hT : ∀ r : R, T (r • e) = 0) (x p : A)
+    (c : R) : T (x * (p + c • e)) = T (x * p) := by
+  rw [mul_add, mul_smul_comm, he, smul_smul, map_add, hT, add_zero]
 
 end Unseen
 
