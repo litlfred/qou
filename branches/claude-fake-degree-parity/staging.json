@@ -1,0 +1,32 @@
+{
+  "branch": "claude/fake-degree-parity",
+  "sha": "4479a64",
+  "built": "2026-12-28T15:51:43Z (built locally by an agent)",
+  "pr": "n/a",
+  "prUrl": "https://github.com/litlfred/qou/pulls?q=head%3Aclaude%2Ffake-degree-parity",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/fake-degree-parity",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/4479a64967e27a9b659750d88ae0ac256c02c3e2",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/fake-degree-euler-not-concentrated-proof.html",
+    "attestation/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/fake-degree-euler-not-concentrated.html",
+    "en/beans/qou-56m5/index.html",
+    "en/beans/qou-elwj/index.html",
+    "en/beans/qou-elwk/index.html",
+    "en/beans/qou-elwl/index.html",
+    "en/beans/qou-elwm/index.html",
+    "en/beans/qou-yoqw/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/fake-degree-euler-not-concentrated-proof.attestations/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-habiro-plancherel/fake-degree-euler-not-concentrated.attestations/index.html",
+    "en/folio-assistant-core/bibliography/references/billey-konvalinka-swanson2020/index.html",
+    "folio-assistant-core/bibliography/references/billey-konvalinka-swanson2020/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-fake-degree-euler-not-concentrated/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-fake-degree-euler-not-concentrated/index.html",
+    "v0/references/billey-konvalinka-swanson2020/index.html"
+  ]
+}
