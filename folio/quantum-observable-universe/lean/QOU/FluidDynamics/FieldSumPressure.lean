@@ -527,4 +527,96 @@ theorem causal_truncation (κ : V → V → K) (hκ : ∀ A B, 0 ≤ κ A B) (m2
 
 end Ordered
 
+/-! ## §6 The page in one statement -/
+
+/-- **The shunt of a quantum-dimension amplitude.** If `∑_B κ_AB δ_B = d δ_A` and `δ_A` is a unit,
+then `δ` has no source at `A` exactly when `m² = d - deg A`. -/
+theorem shunt_forced {K : Type*} [CommRing K] {V : Type*} [Fintype V] (κ : V → V → K) (m2 d : K)
+    (δ : V → K) (A : V) (hδ : ∑ B, κ A B * δ B = d * δ A) (hA : IsUnit (δ A)) :
+    screened κ m2 δ A = 0 ↔ m2 = d - ∑ B, κ A B := by
+  have e : screened κ m2 δ A = (m2 - (d - ∑ B, κ A B)) * δ A := by
+    simp only [screened, lap, mul_sub, sum_sub_distrib, hδ, ← sum_mul]; ring
+  rw [e, hA.mul_left_eq_zero, sub_eq_zero]
+
+/-- **Every item (a) to (f) of the page.** -/
+theorem field_sum_every_item {V : Type*} [Fintype V] [DecidableEq V] :
+    -- (a) the Madelung pressure of a field sum; the shunt of a quantum-dimension amplitude
+    (∀ {K : Type*} [CommRing K] (κ : V → V → K) (m2 : K) (P J : V → K) (A : V), IsUnit (P A) →
+      screened κ m2 P A = J A → qp κ P A = J A * Ring.inverse (P A) - m2 ∧
+        (J A = 0 → qp κ P A = -m2 ∧ ∀ d, m2 = d - 2 → qp κ P A = 2 - d)) ∧
+    (∀ {K : Type*} [CommRing K] (κ : V → V → K) (m2 d : K) (δ : V → K) (A : V),
+      ∑ B, κ A B * δ B = d * δ A → IsUnit (δ A) →
+        (screened κ m2 δ A = 0 ↔ m2 = d - ∑ B, κ A B)) ∧
+    -- (b) the total field of unit charges; the minimum principle; the bound
+    (∀ {K : Type*} [CommRing K] (κ : V → V → K) (m2 : K) (G : V → V → K),
+      (∀ y A, screened κ m2 (G y) A = if A = y then 1 else 0) →
+      (∀ φ : V → K, (∀ A, screened κ m2 φ A = 0) → φ = 0) →
+      (∀ x, m2 * ∑ y, G y x = 1) ∧
+      ∀ J P : V → K, (∀ A, screened κ m2 P A = J A) → ∀ x, P x = ∑ y, G y x * J y) ∧
+    (∀ {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (κ : V → V → K),
+      (∀ A B, 0 ≤ κ A B) → ∀ m2 : K, 0 < m2 →
+      (∀ φ : V → K, (∀ A, 0 ≤ screened κ m2 φ A) → ∀ A, 0 ≤ φ A) ∧
+      (∀ (P : V → K) (M : K), (∀ A, |screened κ m2 P A| ≤ M) → ∀ A, m2 * |P A| ≤ M) ∧
+      -- (c) the truncation to a causal cone
+      ∀ (P P' J J' : V → K), (∀ A, screened κ m2 P A = J A) → (∀ A, screened κ m2 P' A = J' A) →
+        ∀ M : K, (∀ A, |J A - J' A| ≤ M) → ∀ D : K, (∀ A, ∑ B, κ A B ≤ D) → 0 ≤ D →
+        ∀ (k : ℕ) (A : V), ¬ Reach (causalAdj κ) (fun B => J B - J' B ≠ 0) k A →
+          m2 * (D + m2) ^ k * |P A - P' A| ≤ D ^ k * M) ∧
+    -- (d) walks, the Green kernel and the heat kernel in divided powers
+    (∀ {R : Type*} [CommRing R] (B : V → V → R),
+      (∀ (n : ℕ) (x y : V), ¬ Reach (adjOf B) (· = y) n x → walk B n x y = 0) ∧
+      (∀ (G : V → V → R) (c : R),
+        (∀ x y, c * G x y - ∑ j, B x j * G j y = if x = y then 1 else 0) →
+        ∀ (N : ℕ) (x y : V), (∀ n < N, ¬ Reach (adjOf B) (· = y) n x) →
+          c ^ N * G x y = ∑ j, walk B N x j * G j y) ∧
+      ∀ {I : Ideal R} (hI : DividedPowers I) (t : R) (N d : ℕ) (x y : V),
+        (∀ n < d, ¬ Reach (adjOf B) (· = y) n x) →
+        heatKernel hI B t N x y ∈ Ideal.span {a | ∃ n, d ≤ n ∧ a = hI.dpow n t} ∧
+        (t ∈ I → 1 ≤ d → heatKernel hI B t N x y ∈ I)) ∧
+    -- (e) elimination of an interior that carries sources, and the trace
+    (∀ {E : Type*} [Ring E] (L_BB L_BU L_UB L_UU M phiB phiU JB JU : E), M * L_UU = 1 →
+      (L_UU * phiU + L_UB * phiB = JU → L_BB * phiB + L_BU * phiU = JB →
+        (L_BB - L_BU * M * L_UB) * phiB = JB - L_BU * M * JU) ∧
+      ∀ tr : E →+ E, (∀ x, tr (L_BU * M * x) = L_BU * M * tr x) →
+        tr (JB - L_BU * M * JU) = tr JB - L_BU * M * tr JU) ∧
+    -- (f) one more vertex
+    ∀ {E : Type*} [Ring E] [StarRing E] (A M b J φ w X d xv : E), M * A = 1 → star A = A →
+      A * φ = J → A * w = b → A * X + b * xv = J → star b * X + d * xv = 0 →
+      (d - star b * w) * xv = -(star b * φ) ∧
+      star J * X = star J * φ - (star φ * b) * xv ∧
+      ((d - star b * w) * (star φ * b) = (star φ * b) * (d - star b * w) →
+        star φ * b = star b * φ →
+        (d - star b * w) * (star J * X) = (d - star b * w) * (star J * φ) + (star b * φ) ^ 2) := by
+  refine ⟨fun {K} _ κ m2 P J A hA h => ⟨qp_fieldSum κ m2 P J A hA h, fun hJ =>
+      ⟨qp_fieldSum_of_source_eq_zero κ m2 P J A hA h hJ, fun d hd => ?_⟩⟩,
+    fun {K} _ κ m2 d δ A hδ hA => shunt_forced κ m2 d δ A hδ hA,
+    fun {K} _ κ m2 G hG hinj => ⟨rowSum_mul_shunt κ m2 G hG hinj, fun J P hP x => ?_⟩,
+    fun {K} _ _ _ κ hκ m2 hm => ⟨screened_nonneg κ hκ m2 hm, shunt_mul_abs_le κ hκ m2 hm,
+      fun P P' J J' hP hP' M hM D hD hD0 k A hf =>
+        causal_truncation κ hκ m2 hm P P' J J' hP hP' M hM D hD hD0 k A hf⟩,
+    fun {R} _ B => ⟨walk_eq_zero_of_not_reach B, fun G c hG N x y h => green_causal B G c hG N x y h,
+      fun {I} hI t N d x y h => ⟨heatKernel_mem_span hI B t N d x y h, fun ht hd =>
+        heatKernel_mem_ideal hI B t ht N d hd x y h⟩⟩,
+    fun {E} _ L_BB L_BU L_UB L_UU M phiB phiU JB JU hM => ⟨fun h1 h2 =>
+      reduced_system L_BB L_BU L_UB L_UU M phiB phiU JB JU hM h1 h2, fun tr htr =>
+      trace_effCharge tr L_BU M JB JU (htr JU)⟩,
+    fun {E} _ _ A M b J φ w X d xv hM hA hφ hw h1 h2 =>
+      ⟨(schur_pivot_field A M b J φ w X d xv hM hφ hw h1 h2).1,
+        schur_quadratic_field A M b J φ w X d xv hM hA hφ hw h1 h2, fun hc hs =>
+        schur_quadratic_increment A M b J φ w X d xv hM hA hφ hw h1 h2 hc hs⟩⟩
+  · subst hd; exact qp_fieldSum_bulk κ d P J A hA h hJ
+  · have hs : ∀ (T : Finset V) (A : V), screened κ m2 (fun B => ∑ y ∈ T, G y B * J y) A =
+        ∑ y ∈ T, screened κ m2 (G y) A * J y := by
+      intro T A
+      induction T using Finset.induction_on with
+      | empty => simp [screened_const]
+      | insert z T hz ih =>
+        have e : (fun B => ∑ y ∈ insert z T, G y B * J y) =
+            (fun B => J z * G z B) + fun B => ∑ y ∈ T, G y B * J y := by
+          funext B; rw [sum_insert hz, Pi.add_apply, mul_comm]
+        rw [e, screened_add, ih, screened_smul, sum_insert hz, mul_comm]
+    have h0 := hinj (P - fun B => ∑ y, G y B * J y) fun A => by
+      rw [screened_sub, hP, hs]; simp [hG]
+    exact sub_eq_zero.mp (congrFun h0 x)
+
 end QOU.FluidDynamics.FieldSumPressure

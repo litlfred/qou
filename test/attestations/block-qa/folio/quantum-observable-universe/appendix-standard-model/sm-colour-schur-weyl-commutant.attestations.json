@@ -74,6 +74,22 @@
         "reviewed_at": "2026-12-17T02:17:07.272Z",
         "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
         "notes": "Re-review after jargon purge (#15325): .md:15 Scope paragraph replaced 'convention-D Markov trace' with 'two-row Markov trace (z = q^3/(q^2 + 1))'. Italic statement, proof steps, and QOU/StandardModel/SchurWeylCommutantQ.lean (schurWeyl_commutant) / SchurWeylCommutantJimbo.lean (jimbo_schurWeyl_commutant) are unchanged; agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "08d850259e11",
+          "ts": "b0636dcad21c",
+          "lean": "5fdd6ac8653c",
+          "lean_statement": "6e13d1e49ea9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "010ad14da477a5da45d0c960b5bd37d77c7fd027",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-substantive": [

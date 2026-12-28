@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-basis"
   ],
+  "leanRef": "qou:QOU.PawLeiBasis.ballot_every_item",
   "text": "pawlowski-leitner-basis-proof.md",
   "provenance": "authored"
 }

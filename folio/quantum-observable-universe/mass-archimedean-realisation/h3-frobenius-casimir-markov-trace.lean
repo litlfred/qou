@@ -437,4 +437,190 @@ theorem casimir_refl (q : K) (hq : IsUnit q) (v : K × K) :
   rw [casimir_coords]
   ext <;> simp [actRefl, Fin.sum_univ_succ, rT, r1, r2, hh, d3] <;> grind
 
+/-! ### The two characters and the block idempotents -/
+
+/-- A character on a one-dimensional block is multiplicative as soon as each generator acts by a
+scalar on the left. -/
+theorem evalChar_mul (q : K) (χ : Fin 6 → K) (h0 : χ 0 = 1) (h3 : χ 3 = χ 1 * χ 2)
+    (h4 : χ 4 = χ 2 * χ 1) (h5 : χ 5 = χ 1 * (χ 2 * χ 1))
+    (e1 : ∀ x, evalChar χ (L1 q x) = χ 1 * evalChar χ x)
+    (e2 : ∀ x, evalChar χ (L2 q x) = χ 2 * evalChar χ x) (x y : V K) :
+    evalChar χ (mul q x y) = evalChar χ x * evalChar χ y := by
+  have hT : ∀ i, evalChar χ (LT q i y) = χ i * evalChar χ y := by
+    intro i
+    fin_cases i
+    · change evalChar χ y = χ 0 * _; rw [h0, one_mul]
+    · exact e1 y
+    · exact e2 y
+    · change evalChar χ (L1 q (L2 q y)) = χ 3 * _; rw [e1, e2, h3, mul_assoc]
+    · change evalChar χ (L2 q (L1 q y)) = χ 4 * _; rw [e2, e1, h4, mul_assoc]
+    · change evalChar χ (L1 q (L2 q (L1 q y))) = χ 5 * _; rw [e1, e2, e1, h5]; ring
+  have hl : evalChar χ (mul q x y) = ∑ i, x i * evalChar χ (LT q i y) := by
+    simp only [evalChar, mul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul,
+      Finset.mul_sum]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  rw [hl]
+  simp only [hT]
+  rw [show evalChar χ x = ∑ i, x i * χ i from rfl, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem evalChar_triv_mul (q : K) (hq : IsUnit q) (x y : V K) :
+    evalChar (chiTriv q) (mul q x y) = evalChar (chiTriv q) x * evalChar (chiTriv q) y := by
+  have h := Ring.mul_inverse_cancel q hq
+  refine evalChar_mul q _ rfl ?_ ?_ ?_ (fun x => ?_) (fun x => ?_) x y <;>
+    simp [evalChar, Fin.sum_univ_succ, chiTriv, L1, L2, hh] <;> grind
+
+theorem evalChar_sign_mul (q : K) (hq : IsUnit q) (x y : V K) :
+    evalChar (chiSign q) (mul q x y) = evalChar (chiSign q) x * evalChar (chiSign q) y := by
+  have h := Ring.mul_inverse_cancel q hq
+  refine evalChar_mul q _ rfl ?_ ?_ ?_ (fun x => ?_) (fun x => ?_) x y <;>
+    simp [evalChar, Fin.sum_univ_succ, chiSign, L1, L2, hh] <;> grind
+
+/-- The central element `s ∑_w χ(T_w) T_{w⁻¹}`; for `s = 1/c_λ` it is the block idempotent `e_λ`. -/
+def blockElt (s : K) (χ : Fin 6 → K) : V K := fun j => s * χ (invIdx j)
+
+/-- `e_(3)`. -/
+noncomputable def eTriv (q : K) : V K := blockElt (inv (q ^ 2 + 1) * inv (d3 q)) (chiTriv q)
+/-- `e_(2,1)`. -/
+noncomputable def eRefl (q : K) : V K := blockElt (q ^ 2 * inv (d3 q)) (chiRefl q)
+/-- `e_(1³)`. -/
+noncomputable def eSign (q : K) : V K :=
+  blockElt (q ^ 6 * (inv (q ^ 2 + 1) * inv (d3 q))) (chiSign q)
+
+/-- **The Casimir is central.** -/
+theorem casimir_central_all (q : K) (x : V K) : mul q x (C0 q) = mul q (C0 q) x := by
+  rw [casimir_coords]
+  funext j; fin_cases j <;> simp [mul, Fin.sum_univ_succ, LT, L1, L2] <;> ring
+
+theorem blockElt_central (q : K) (hq : IsUnit q) (x : V K) :
+    mul q x (eTriv q) = mul q (eTriv q) x ∧ mul q x (eRefl q) = mul q (eRefl q) x ∧
+      mul q x (eSign q) = mul q (eSign q) x := by
+  have h := Ring.mul_inverse_cancel q hq
+  refine ⟨?_, ?_, ?_⟩ <;> funext j <;> fin_cases j <;>
+    simp [mul, eTriv, eRefl, eSign, blockElt, invIdx, chiTriv, chiRefl, chiSign,
+      Fin.sum_univ_succ, LT, L1, L2, hh] <;> grind
+
+theorem blockElt_sum (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q)) :
+    eTriv q + eRefl q + eSign q = b 0 := by
+  funext j
+  have h := tau0_schur q hq h2 h3 (invIdx j)
+  have hj : tau0val (K := K) (invIdx j) = b 0 j := by
+    fin_cases j <;> simp [tau0val, invIdx, b]
+  rw [← hj, h]
+  simp only [eTriv, eRefl, eSign, blockElt, Pi.add_apply]; ring
+
+/-- The trace of the block idempotents is `d_λ y_λ(z)`. -/
+theorem tr_blockElt (q z : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q)) :
+    tr q z (eTriv q) = yTriv q z ∧ tr q z (eRefl q) = 2 * yRefl q z ∧
+      tr q z (eSign q) = ySign q z := by
+  have h := Ring.mul_inverse_cancel q hq
+  refine ⟨?_, ?_, ?_⟩
+  · simp [tr, eTriv, blockElt, invIdx, chiTriv, tval, Fin.sum_univ_succ, yTriv, hh]
+    grind
+  · simp [tr, eRefl, blockElt, invIdx, chiRefl, tval, Fin.sum_univ_succ, yRefl, hh]
+    grind
+  · simp [tr, eSign, blockElt, invIdx, chiSign, tval, Fin.sum_univ_succ, ySign, hh]
+    grind
+
+/-- **How the idempotents act on the three blocks**: `e_λ` is `1` on the block `λ` and `0` on the
+other two. -/
+theorem blockElt_act (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) (h3 : IsUnit (d3 q)) :
+    (evalChar (chiTriv q) (eTriv q) = 1 ∧ evalChar (chiSign q) (eTriv q) = 0 ∧
+      ∀ v, actRefl q (eTriv q) v = 0) ∧
+    (evalChar (chiTriv q) (eRefl q) = 0 ∧ evalChar (chiSign q) (eRefl q) = 0 ∧
+      ∀ v, actRefl q (eRefl q) v = v) ∧
+    (evalChar (chiTriv q) (eSign q) = 0 ∧ evalChar (chiSign q) (eSign q) = 1 ∧
+      ∀ v, actRefl q (eSign q) v = 0) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have h2' := Ring.mul_inverse_cancel _ h2
+  have h3' : (q ^ 4 + q ^ 2 + 1) * inv (d3 q) = 1 := Ring.mul_inverse_cancel _ h3
+  refine ⟨⟨?_, ?_, fun v => ?_⟩, ⟨?_, ?_, fun v => ?_⟩, ⟨?_, ?_, fun v => ?_⟩⟩
+  all_goals first
+    | (simp [evalChar, eTriv, eRefl, eSign, blockElt, invIdx, chiTriv, chiRefl, chiSign,
+        Fin.sum_univ_succ, hh]; grind)
+    | (ext <;> simp [actRefl, eTriv, eRefl, eSign, blockElt, invIdx, chiTriv, chiRefl, chiSign,
+        Fin.sum_univ_succ, rT, r1, r2, hh] <;> grind)
+
+/-- **Items 1 to 5 of the page.** -/
+theorem h3_casimir_every_item (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (h3 : IsUnit (d3 q)) :
+    -- the model: an associative unital algebra, `T_{w⁻¹}` dual to `T_w` for `τ₀`, and the trace
+    ((∀ x y w : V K, mul q (mul q x y) w = mul q x (mul q y w)) ∧
+      (∀ x : V K, mul q (b 0) x = x ∧ mul q x (b 0) = x) ∧
+      (mul q (b 1) (b 1) = b 0 + hh q • b 1 ∧ mul q (b 2) (b 2) = b 0 + hh q • b 2) ∧
+      (∀ i j, (mul q (b i) (b (invIdx j))) 0 = if i = j then 1 else 0) ∧
+      ∀ z : K, tr q z (b 0) = 1 ∧ (∀ i j, tr q z (mul q (b i) (b j)) = tr q z (mul q (b j) (b i))) ∧
+        ∀ a c : K, tr q z (mul q (a • b 0 + c • b 1) (b 2)) = z * tr q z (a • b 0 + c • b 1)) ∧
+    -- 1. the Casimir: coordinates, centrality, blocks, Schur elements
+    (C0 q = ![6, 3 * hh q, 3 * hh q, hh q ^ 2, hh q ^ 2, q ^ 3 - inv q ^ 3] ∧
+      (∀ x, mul q x (C0 q) = mul q (C0 q) x) ∧
+      ((∀ x y, evalChar (chiTriv q) (mul q x y) = evalChar (chiTriv q) x * evalChar (chiTriv q) y) ∧
+        (∀ x y, evalChar (chiSign q) (mul q x y) = evalChar (chiSign q) x * evalChar (chiSign q) y) ∧
+        ∀ x y v, actRefl q (mul q x y) v = actRefl q x (actRefl q y v)) ∧
+      evalChar (chiTriv q) (C0 q) = (q ^ 2 + 1) * d3 q ∧
+      (∀ v, actRefl q (C0 q) v = (d3 q * inv q ^ 2 * 2) • v) ∧
+      evalChar (chiSign q) (C0 q) = (q ^ 2 + 1) * d3 q * inv q ^ 6 ∧
+      ∀ i, tau0val i = chiTriv q i * (inv (q ^ 2 + 1) * inv (d3 q)) +
+        chiRefl q i * q ^ 2 * inv (d3 q) + chiSign q i * q ^ 6 * (inv (q ^ 2 + 1) * inv (d3 q))) ∧
+    -- 2. the Markov weights
+    ((∀ z i, tval q z i =
+        yTriv q z * chiTriv q i + yRefl q z * chiRefl q i + ySign q z * chiSign q i) ∧
+      yTriv q (zD q) = (q ^ 4 + 1) * inv (q ^ 2 + 1) ^ 2 ∧
+      yRefl q (zD q) = inv (q + inv q) ^ 2 ∧ ySign q (zD q) = 0) ∧
+    -- 3. the trace of the Casimir
+    ((∀ z, tr q z (C0 q) =
+        6 + 6 * hh q * z + 2 * hh q ^ 2 * z ^ 2 + (q ^ 3 - inv q ^ 3) * (hh q * z ^ 2 + z)) ∧
+      tr q (zD q) (C0 q) =
+        (q ^ 4 + q ^ 2 + 1) * (q ^ 6 + q ^ 4 + q ^ 2 + 5) * inv (q ^ 2 + 1) ^ 2 ∧
+      tr q (zD q) (C0 q) - (2 + inv (q + inv q)) =
+        (q ^ 10 + 2 * q ^ 8 + 3 * q ^ 6 + 5 * q ^ 4 - q ^ 3 + 2 * q ^ 2 - q + 3)
+          * inv (q ^ 2 + 1) ^ 2 ∧
+      tr (1 : ℚ) (zD 1) (C0 1) = 6 ∧ 2 + inv ((1 : ℚ) + inv (1 : ℚ)) = 5 / 2) ∧
+    -- 4. the inverse `q`-dimension sum
+    (inv 1 + inv (q + inv q) + inv 1 = 2 + inv (q + inv q) ∧
+      (inv q ^ 3 * ((q ^ 2 + 1) * d3 q) + d3 q * inv q ^ 2 +
+          q ^ 3 * ((q ^ 2 + 1) * d3 q * inv q ^ 6)) * (inv (q + inv q) * (q ^ 2 * inv (d3 q)))
+        = 2 + inv (q + inv q) ∧
+      inv 1 + inv (q + inv q) = (q ^ 2 + q + 1) * inv (q ^ 2 + 1)) ∧
+    -- 5. the central idempotents, the element `C_{dim_q}`, and `tr(e_(1³)) = 0` at `z₀`
+    ((eTriv q + eRefl q + eSign q = b 0 ∧
+        (evalChar (chiTriv q) (eTriv q) = 1 ∧ evalChar (chiSign q) (eTriv q) = 0 ∧
+          ∀ v, actRefl q (eTriv q) v = 0) ∧
+        (evalChar (chiTriv q) (eRefl q) = 0 ∧ evalChar (chiSign q) (eRefl q) = 0 ∧
+          ∀ v, actRefl q (eRefl q) v = v) ∧
+        (evalChar (chiTriv q) (eSign q) = 0 ∧ evalChar (chiSign q) (eSign q) = 1 ∧
+          ∀ v, actRefl q (eSign q) v = 0)) ∧
+      (∀ x : V K, mul q x (eTriv q) = mul q (eTriv q) x ∧ mul q x (eRefl q) = mul q (eRefl q) x ∧
+        mul q x (eSign q) = mul q (eSign q) x) ∧
+      (∀ t : V K →ₗ[K] K, IsUnit (t (eTriv q)) → IsUnit (t (eRefl q)) → IsUnit (t (eSign q)) →
+        t (inv (1 * t (eTriv q)) • eTriv q + inv ((q + inv q) * t (eRefl q)) • eRefl q +
+          inv (1 * t (eSign q)) • eSign q) = inv 1 + inv (q + inv q) + inv 1) ∧
+      (∀ z, tr q z (eTriv q) = yTriv q z ∧ tr q z (eRefl q) = 2 * yRefl q z ∧
+        tr q z (eSign q) = ySign q z) ∧
+      tr q (zD q) (eSign q) = 0) := by
+  have h := Ring.mul_inverse_cancel q hq
+  have e3 : hh q ^ 3 + 3 * hh q = q ^ 3 - inv q ^ 3 := by simp only [hh]; grind
+  refine ⟨⟨mul_assoc' q, fun x => ⟨one_mul' q x, mul_one' q x⟩, ⟨?_, ?_⟩, tau0_dual q, fun z =>
+      ⟨?_, tr_comm q z, tr_markov q z⟩⟩,
+    ⟨by rw [casimir_coords, e3], casimir_central_all q, ⟨evalChar_triv_mul q hq,
+      evalChar_sign_mul q hq, actRefl_mul q hq⟩, casimir_triv q hq, casimir_refl q hq,
+      casimir_sign q hq, tau0_schur q hq h2 h3⟩,
+    ⟨fun z => markov_weights q z hq h2 h3, yTriv_D q h2 h3, ?_, ySign_D q h2⟩,
+    ⟨fun z => ?_, tr_casimir_D q hq h2, tr_casimir_D_sub q hq h2, tr_casimir_q1 _, ?_⟩,
+    ⟨inv_qdim_sum_three q, inv_qdim_eq_schur_sum q hq h2 h3, inv_qdim_sum_three_D q hq h2⟩,
+    ⟨blockElt_sum q hq h2 h3, blockElt_act q hq h2 h3⟩, blockElt_central q hq,
+    fun t t1 t2 t3 => ?_, fun z => tr_blockElt q z hq h2 h3, ?_⟩
+  · funext j; fin_cases j <;> simp [mul, b, Fin.sum_univ_succ, LT, L1, Pi.single_apply]
+  · funext j; fin_cases j <;> simp [mul, b, Fin.sum_univ_succ, LT, L2, Pi.single_apply]
+  · simp [tr, b, Fin.sum_univ_succ, tval, Pi.single_apply]
+  · rw [yRefl_D q h2 h3, (inv_two hq h2).2]; ring
+  · rw [casimir_coords, e3]
+    simp [tr, Fin.sum_univ_succ, tval]; ring
+  · rw [Ring.inverse_one, Ring.inverse_eq_inv']; norm_num
+  · have k : ∀ a c : K, IsUnit c → inv (a * c) * c = inv a := fun a c hc => by
+      rw [Ring.mul_inverse_rev, mul_right_comm, Ring.inverse_mul_cancel _ hc, one_mul]
+    simp only [map_add, map_smul, smul_eq_mul, k _ _ t1, k _ _ t2, k _ _ t3]
+  · rw [(tr_blockElt q _ hq h2 h3).2.2, ySign_D q h2]
+
 end QOU.MassCore.H3FrobeniusCasimir
