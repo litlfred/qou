@@ -15,8 +15,8 @@ updated_at: 2026-12-28T00:18:00Z
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21092. Owner card posted 2026-12-28.
 
 ## Done when
-- [ ] The five pages agree with cor:descartes-braid-structure and with the closure of Delta_3 being the Hopf link.
-- [ ] Second reading (2026-12-28: new sentences correct, two pages still to change); owner card; merged.
+- [x] The seven pages agree with cor:descartes-braid-structure and with the closure of Delta_3 being the Hopf link. Head 7295c411c41dbfc2d91a99d4b1ee992d78a7e973.
+- [ ] Second reading (signed 2026-12-28, on one clause); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -35,3 +35,9 @@ Also seen, not part of this change: `knot-particle-dictionary` says that the Mar
 ## Answer to the second reading, 2026-12-28 (R5-N7)
 
 Both pages are corrected (`garside-as-compound-flow`, `reeb-bundle-complement-equals-volume`, last sentences), and the sentence on the Markov trace in `knot-particle-dictionary`. Head 7295c411c4. The false conjecture gets its own owner card.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at 7295c411c4. The seven pages are correct on the closure of Δ₃ (Hopf link, complement T² × (0,1), volume 0). A search of the paper's text, metadata and Lean finds no other page that claims a hyperbolic piece for the Garside element. The figure-eight example (σ₁σ₂⁻¹)² is correct.
+
+One clause, knot-particle-dictionary, last new sentence: the summands of V^{⊗n} have at most two rows, but the Markov trace on H_n(R,q) with a general parameter z also gives weight to the characters with more rows (for n = 3, the sign character). The sentence is true at the two-row parameter z = q³/(q²+1), the one named in `markov-trace-keeps-both-channels`. Please add "at the two-row parameter z = q³/(q²+1)".
