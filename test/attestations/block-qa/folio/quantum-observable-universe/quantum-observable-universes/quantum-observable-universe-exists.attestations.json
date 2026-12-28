@@ -179,6 +179,22 @@
         "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
         "evidence": "lean ref of thm:quantum-observable-universe-exists; statement and witness proof unchanged",
         "notes": "Only the second remark and the comparison section changed; the proved statement and its proof by the finite model still match Lean."
+      },
+      {
+        "field_hash": {
+          "md": "89ca2ca0007e",
+          "ts": "812196c4d966",
+          "lean": "44fe89cdcf96",
+          "lean_statement": "1613971c9950"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "b5651fe0f291af676913dd05a1c655aa56255d08",
+        "notes": "Hypotheses (R commutative Noetherian, q a unit, q^2 != 1) and conclusion (the four conditions and two-strand chirality) match exists_instance; the proof explains each condition as unitQOU and unitQOU_twoStrandChiral prove it."
       }
     ],
     "voice-branch-jargon": [

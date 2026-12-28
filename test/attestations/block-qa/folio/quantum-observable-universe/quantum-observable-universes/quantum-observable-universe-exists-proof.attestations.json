@@ -746,6 +746,22 @@
         "evidence": "Full-context read of the block (proof, construction / verification / conclusion / non-uniqueness sections). reads aloud without stalling; proof, construction / verification / conclusion / non-uniqueness sections.",
         "notes": "clean"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5f286aa303b6",
+          "ts": "27e849cf1e9a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "b5651fe0f291af676913dd05a1c655aa56255d08",
+        "notes": "Hypotheses (R commutative Noetherian, q a unit, q^2 != 1) and conclusion (the four conditions and two-strand chirality) match exists_instance; the proof explains each condition as unitQOU and unitQOU_twoStrandChiral prove it."
+      }
     ]
   }
 }
