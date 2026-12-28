@@ -292,6 +292,13 @@ not us) is **recorded by reference**, not copied. Only a source whose licence
 allows redistribution (CC BY, CC0, public domain, or the owner's written
 permission, as for the Fothleitner corpus) gets `sections/` and `blocks/`.
 
+In the platform's terms (skill `ingestion-depth`, cat-harness): a **light**
+ingestion is metadata and provenance only, enough for a paper that is just
+listed or cited as a whole. Both rows below are **deep** ingestions of a paper.
+The first imports its content; the second is deep by reference, because the
+result index says where each result is while the text stays at the source.
+Without `candidates.json` the second row is light.
+
 | licence | what the entry holds |
 |---|---|
 | CC BY / CC0 / public domain / written permission | the full paged ingest: `structure.json`, `sections/`, `blocks/`, `candidates.json` |
