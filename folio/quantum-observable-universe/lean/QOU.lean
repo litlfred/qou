@@ -4181,6 +4181,7 @@ import QOU.Core.SqueezeModulus
 import QOU.Core.StagedSurrealLawvereCut
 import QOU.Core.SternBrocotCut
 import QOU.Core.StrandRelation
+import QOU.Core.StrandModel
 import QOU.Core.StrandUniverse
 import QOU.Core.StrongCPWritheCancellationAndStringTension
 import QOU.Core.SubRealNonzero
@@ -16554,6 +16555,7 @@ import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
+import MathlibExt.LinearTensorPairs
 import MathlibExt.LinearTensorFibre
 import MathlibExt.LinearTensorUnit
 import MathlibExt.QuantumSL2.CrossingChannels

@@ -746,16 +746,15 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
 
 /-! ## §3 Clean, Light `QOUModel R` & Canonical Two-Layer Readout (`closedEval` + `fibreTrace`) -/
 
-/-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):**
+/-- **Model of a quantum observable universe, without two-strand chirality (`AchiralQOUModel R`):**
 Extends `QUModel R` with rigidity on `D_R`, non-degenerate Haar pairing `ker τ(ev_A)^♭ = 0`,
-reduced-adjoint observability, a Noetherian vacuum algebra, antisymmetric rank-2 exterior volume
-`Λ²_R τ(V₀) ≅ 𝟙_ D`, and local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero**
-Hilbert-space, dagger, or unitarity assumptions!
+reduced-adjoint observability, a Noetherian vacuum algebra, and an antisymmetric exterior volume
+`Λ²_R τ(V₀) ≅ 𝟙_ D`. A model may be chiral or not; chirality is the last condition, in `QOUModel`.
 
 Rigidity is asked of the objects whose fibre is finitely generated and projective. No other object can
 have a dual (`MathlibExt.DualizableFibre.finite_of_exactPairing`, `projective_of_exactPairing`), so the
 Hopf–Haar object may have infinite rank. -/
-structure QOUModel (R : Type w) [CommRing R]
+structure AchiralQOUModel (R : Type w) [CommRing R]
     extends QUModel.{u, v, u', v', w} R where
   /-- **Rigidity:** every object of `D_R` with finitely generated projective fibre has left and right
   duals. -/
@@ -801,6 +800,12 @@ structure QOUModel (R : Type w) [CommRing R]
   vacuumNoetherian :
     MathlibExt.VacuumAlgebra.IsNoetherianAlg
       (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))
+
+/-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):** an `AchiralQOUModel R` with
+local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero** Hilbert-space, dagger, or
+unitarity assumptions! -/
+structure QOUModel (R : Type w) [CommRing R]
+    extends AchiralQOUModel.{u, v, u', v', w} R where
   /-- **Local 2-strand chirality:** the transcribed braiding on `V₀ ⊗ V₀` differs from its inverse. -/
   two_strand_chirality :
     toQUModel.compositeFibre.map (β_ fundamentalSource fundamentalSource).hom ≠
