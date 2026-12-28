@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:03:19Z",
- "generatedBy": "preview-index.yml run 52374111561",
+ "generatedAt": "2026-12-28T20:18:07Z",
+ "generatedBy": "preview-index.yml run 52377220633",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,15 +55,71 @@
  },
  "prs": [
   {
+   "number": 21338,
+   "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "43a3267fe2773398756fa791b11909eae07c09b6",
+   "branch": "claude/project-thread-he1xi8",
+   "updatedAt": "2026-12-28T20:14:20Z",
+   "createdAt": "2026-12-28T17:02:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21398,
+   "title": "Lean 4.35 port: second round of repairs, batch 3 (85 files, with main merged in)",
+   "stage": "draft",
+   "labels": [],
+   "head": "976d7f612b43fd66901bbe38c5add5614200360f",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T20:12:04Z",
+   "createdAt": "2026-12-28T20:12:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2026-12-28T20:11:21Z",
+   "createdAt": "2026-12-28T18:56:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   }
+  },
+  {
+   "number": 21380,
+   "title": "Refresh the audit of published theorems that Lean assumes",
+   "stage": "ready",
+   "labels": [],
+   "head": "e2340eb74b125956975503629ec7ee9bb7185720",
+   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
+   "updatedAt": "2026-12-28T20:09:12Z",
+   "createdAt": "2026-12-28T19:02:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
    "number": 21393,
    "title": "\u03b3 = \u03a6 (Kuniba\u2013Okado\u2013Yamada, Theorem 5) for all types A to G, over a commutative ring",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "9eaa3fa05df170d7fd4c650e2221f3dd3fd9e425",
+   "head": "f7cdcbd60baa5f63dc48ecea0e64d21af1f475c0",
    "branch": "claude/kuniba-okado-yamada-g2",
-   "updatedAt": "2026-12-28T20:01:34Z",
+   "updatedAt": "2026-12-28T20:06:06Z",
    "createdAt": "2026-12-28T20:01:31Z",
    "author": "litlfred",
    "thread": {}
@@ -75,10 +131,31 @@
    "labels": [],
    "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
    "branch": "claude/nine-pages-gram-torus-life-g0novz",
-   "updatedAt": "2026-12-28T20:00:45Z",
+   "updatedAt": "2026-12-28T20:04:32Z",
    "createdAt": "2026-12-28T20:00:42Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21395,
+   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
+   "branch": "claude/circle-modes-miss-shells",
+   "updatedAt": "2026-12-28T20:03:50Z",
+   "createdAt": "2026-12-28T20:03:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
   },
   {
    "number": 21369,
@@ -110,23 +187,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21378,
-   "title": "Define the photon as a natural operator, with chart forms in one section",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "b9ba5cf44d05d284a65357a6dd106da2f3677b7b",
-   "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2026-12-28T19:57:01Z",
-   "createdAt": "2026-12-28T18:56:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    }
   },
   {
@@ -202,21 +262,6 @@
    "author": "litlfred",
    "thread": {},
    "preview": "claude-borromean-least-action-2026-12-28"
-  },
-  {
-   "number": 21380,
-   "title": "Refresh the audit of published theorems that Lean assumes",
-   "stage": "ready",
-   "labels": [],
-   "head": "78be844bfaa5ccf208d150f251c454b1c58f9285",
-   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
-   "updatedAt": "2026-12-28T19:35:57Z",
-   "createdAt": "2026-12-28T19:02:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21360,
@@ -465,18 +510,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
    }
-  },
-  {
-   "number": 21338,
-   "title": "Lean: braid words walk on triangulated surfaces; closing the proton strip gives Bring's surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "71c138c6393cd7d70d8da6db3795908f571a8af2",
-   "branch": "claude/project-thread-he1xi8",
-   "updatedAt": "2026-12-28T17:02:33Z",
-   "createdAt": "2026-12-28T17:02:33Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21333,
