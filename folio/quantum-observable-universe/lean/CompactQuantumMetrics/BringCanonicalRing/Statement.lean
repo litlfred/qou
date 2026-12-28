@@ -143,9 +143,9 @@ differentials on the charts `x₄ = 1` and `x₃ = 1` that agree on the overlap:
 degree goes to degree. (3) `H¹(ω^m)` is the overlap modulo `im₄ + im₃ m`, and `H⁰(ω^n)` is `im₄ ∩ im₃ n`:
 for `m ≥ 0` these are the sections of the `m`-th symmetric power that extend to one chart, written in a
 generator, and a negative power is the dual of the positive one on each chart: a section of it is a function
-that multiplies the sections of the positive power into the regular functions. The residue is an isomorphism `H¹(ω) ≅ k`; the product followed by the residue is the duality for
-every integer `n`; `H¹(𝒪)` has a basis dual to the basis `x₀, x₁, x₃, x₄` of `H⁰(ω)`; and `H¹(ω^m) = 0`
-for `m ≥ 2`. -/
+that multiplies the sections of the positive power into the regular functions. The residue is an isomorphism
+`H¹(ω) ≅ k`; the product followed by the residue is the duality for every integer `n`; `H¹(𝒪)` has a basis
+dual to the basis `x₀, x₁, x₃, x₄` of `H⁰(ω)`; and `H¹(ω^m) = 0` for `m ≥ 2`. -/
 theorem bring_canonical_ring_serre_duality (k : Type*) [CommRing k] (h10 : IsUnit (10 : k)) :
     (∃ η : Ω[Chart k⁄k],
       ((Function.Bijective fun f : Chart k => f • η) ∧
