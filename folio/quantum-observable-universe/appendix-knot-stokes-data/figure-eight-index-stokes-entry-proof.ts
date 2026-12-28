@@ -5,5 +5,5 @@ export default proof({
   of: "prop:figure-eight-index-stokes-entry",
   title: "Proof: The index of the figure-eight knot is its first Stokes entry, to all orders",
   uses: ["prop:figure-eight-index-stokes-entry", "prop:ggm-figure-eight-wronskian-all-indices"],
-  lean: { ref: "qou:QOU.QBeta.FourOneIndex.rotIndex_eq_stokes" },
+  lean: { ref: "qou:QOU.QBeta.FourOneIndex.figure_eight_index_stokes_entry" },
 });

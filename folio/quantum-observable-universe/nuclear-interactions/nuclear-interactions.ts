@@ -485,7 +485,6 @@ export default chapter({
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
       blocks: [
         "atomic-braid-mass-crossing-locality-cpt-intro",
-        "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
         "c-from-color-flavor-swap",
         "cpt-d6-d7-d8-closure-proof",

@@ -21,7 +21,7 @@
     "vortex",
     "conservation"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortexLine_flow",
+  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortex_lines_move",
   "text": "vortex-lines-move-with-the-fluid.md",
   "provenance": "authored"
 }

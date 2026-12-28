@@ -6207,6 +6207,7 @@ import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
 import QOU.StandardModel.AdamsLucasVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
+import QOU.StandardModel.HiggsPairOnStrandSets
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
@@ -8271,6 +8272,7 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.ParticlesDistinct
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
+import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
