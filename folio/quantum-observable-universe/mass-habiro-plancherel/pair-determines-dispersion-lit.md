@@ -38,11 +38,11 @@ $$
 \frac{c_{k+1}}{c_k}\,[k+1]_q \;=\; -\frac{1}{1 - q^{2}} \quad\text{for all } k \qquad\Longleftrightarrow\qquad a = -q ,
 $$
 
-and the forward implication already follows from the steps $k = 0$ and $k = 1$. So the Hahn–Exton series is a single heat mode exactly when $q^\nu = -1$, and for no other order $\nu$. Consequently, the hypothesis of [the $c_k$ recursion conjecture](#conj:q-beta-c-k-recursion-from-habiro-q-difference) that the heat trace is a Hahn–Exton function holds at fixed $n$ only in this one-mode case; a genuine $q$-Bessel function needs infinitely many modes, which is the $E_q(2)$ contraction of the literature. That a sum of two or more modes is never of Hahn–Exton type is checked exactly up to recursion order $30$, not proved.
+and the forward implication already follows from the steps $k = 0$ and $k = 1$. So the Hahn–Exton series is a single heat mode exactly when $q^\nu = -1$, and for no other order $\nu$. Consequently, the heat trace of [the $c_k$ recursion conjecture](#conj:q-beta-c-k-recursion-from-habiro-q-difference) could be a Hahn–Exton function at fixed $n$ only in this one-mode case; a genuine $q$-Bessel function needs infinitely many modes, which is the $E_q(2)$ contraction of the literature. That a sum of two or more modes is never of Hahn–Exton type is checked exactly up to recursion order $30$, not proved.
 
 **Knot type is not the deciding datum**
 
-No source assigns a dispersion family to a knot by the geometry of its complement. The colored Jones function of every knot satisfies a linear $q$-recursion in the colour \cite{garoufalidis-le-2005}, and the colored Jones function of a torus knot is a finite Gaussian sum \cite{rosso-jones1993}. The shape of the colour recursion does not separate torus knots from hyperbolic ones:
+No source assigns a dispersion family to a knot by the geometry of its complement. The colored Jones function of every knot satisfies a linear $q$-recursion in the colour \cite{garoufalidis-le-2005}, and the colored Jones function of a torus knot is [a finite Gaussian sum](#thm:torus-knot-coloured-jones) \cite{rosso-jones1993}. The shape of the colour recursion does not separate torus knots from hyperbolic ones:
 
 | knot | minimal homogeneous recursion order in the colour |
 |---|---|

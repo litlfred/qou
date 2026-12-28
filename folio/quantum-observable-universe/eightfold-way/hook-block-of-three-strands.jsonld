@@ -24,7 +24,7 @@
     "hecke-algebra",
     "idempotent"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.HookBlock.hook_block",
+  "leanRef": "qou:QOU.EightfoldWay.HookBlock.hook_block_of_three_strands",
   "text": "hook-block-of-three-strands.md",
   "provenance": "authored"
 }

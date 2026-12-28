@@ -5,7 +5,7 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 
 Let `f = g + ∑ᵢ cᵢ (z - wᵢ)^(nᵢ)` on a circle, with `g` holomorphic on the disc and every `wᵢ`
 inside it. Its period is `2πi` times the sum of the residues, the `cᵢ` with `nᵢ = -1`. This is the
-period of the prolonged Seiberg-Witten differential in `conj:mi-sw-abelianisation` for a circle
+period of the prolonged Seiberg-Witten differential in `prop:mi-sw-abelianisation` for a circle
 `γ`: it depends only on the residues at the poles that `γ` encloses.
 
 Archimedean step: the circle integral of a finite principal part plus a holomorphic function.

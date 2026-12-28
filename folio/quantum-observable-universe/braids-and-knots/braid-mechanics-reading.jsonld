@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
     "papers/quantum-observable-universe/blocks/prop-colour-ladder-massive-kenyon-chain",
-    "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain"
+    "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/lem-full-turn-reversal"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
   "cites": [

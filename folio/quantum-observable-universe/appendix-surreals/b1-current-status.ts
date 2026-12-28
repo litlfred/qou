@@ -7,7 +7,7 @@ export default remark({
   interprets: "conj:gb-depth-period-correspondence",
   uses: [
     "conj:b1-hyperbolic-rows-theorem",
-    "prop:joint-galois-braid-discharged",
+    "thm:joint-galois-braid-cells",
     "prop:cl3-zeta5-orbit-sum-identity",
     "rem:jones-faithfulness-crossing-8",
   ],

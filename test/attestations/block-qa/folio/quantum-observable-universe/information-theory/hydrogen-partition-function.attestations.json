@@ -511,6 +511,22 @@
         },
         "reviewed_tree": "bff7e879f6eb1f92e224e61d8eb8907bc5ce89f5",
         "notes": "Example block; claims match sources. Electron given as sigma0 sigma1 sigma0 in B3 (Hopf-link closure) with trefoil as backup, matching electron-knot. Writhe arithmetic 0+3+-2 odd, 6 and 3 crossing counts, zero volume of torus closures all correct. Ideal gas law use is explicitly flagged as beyond the hypothesis of prop:quantum-ideal-gas-law (N nontrivial knots, V_q-independent single-fibre Z); the anomaly-corrected form is marked conjectural/not derived and the zero-correction remark matches the prop's own statement. z_vib explicitly not computed. Heat-capacity analysis (C = N beta^2 Var E, both limits zero for finite j_max >= 1, gap [1][2]hbar, max not located) is correct. Lean sibling (z_rot definition with beta = q/(q-1), ground-state positivity, monotonicity in j_max) is consistent and not overclaimed."
+      },
+      {
+        "field_hash": {
+          "md": "b82598b1df4a",
+          "ts": "62060d0c39e2",
+          "lean": "bfaaf77e58a4",
+          "lean_statement": "3f8512916e27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae3284ad9381e27d718eedbad7366880e45e0604",
+        "notes": "Statement and narrative match SiteCountPowerLaw.lean (coeff_X_mul_derivative, eq_natCast_of_coeff_ne_zero, power_law, correction_natCast, free_gas); edited blocks now link the obstruction and keep the correction conjectural."
       }
     ]
   }

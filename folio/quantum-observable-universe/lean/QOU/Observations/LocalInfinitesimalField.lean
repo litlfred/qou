@@ -1,14 +1,15 @@
 import QOU.Observations.StandardPart
 
 /-!
-# QOU.AppendixSurreals.LocalInfinitesimalField — conjecture carrier
+# QOU.AppendixSurreals.LocalInfinitesimalField: a parameter that varies infinitesimally
 
 **§3b-cond class axiomatisation** for content block
-[`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md):
+[`prop:infinitesimal-relaxations-collapse`](../../../appendix-surreals/infinitesimal-relaxations-collapse.md):
 *Substrate parameter as a local infinitesimal field `ε(x)`*.
 
-Primary conjecture carrier with **no instance** — the honest open state per
-AGENTS.md §3b-tax.
+The class has no global instance. Part 3 of the proposition shows that the constant `q₀ - 1`
+cannot be the standard part of `ε(x)` unless it is `0`. Read as the coefficient at `ω⁻¹` it can be
+anything, and `LocalInfinitesimalJetAndHaloRigidity.lean` constructs the models.
 
 ## What changed (bean `qou-ffwk`)
 
@@ -83,8 +84,8 @@ universe u v
 
 /-- **The substrate parameter is a local infinitesimal field.**
 
-The conjecture of
-[`conj:local-infinitesimal-field`](../../../appendix-surreals/local-infinitesimal-field.md):
+The former conjecture, settled by part 3 of
+[`prop:infinitesimal-relaxations-collapse`](../../../appendix-surreals/infinitesimal-relaxations-collapse.md):
 `q(x) = 1 + ε(x)` fluctuates from point to point, every fluctuation is
 infinitesimal, and the leading surreal coefficient is nevertheless globally
 constant.

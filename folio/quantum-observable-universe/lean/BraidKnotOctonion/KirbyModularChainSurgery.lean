@@ -68,7 +68,7 @@ hypotheses is vacuous; `tlDatum_zmod17` is a concrete instance over `𝔽₁₇`
 
 -- Ref: [kirby1978] R. Kirby, Invent. Math. 45 (1978) 35–56, https://doi.org/10.1007/BF01406222
 -- Ref: [fennrourke1979] R. Fenn, C. Rourke, Topology 18 (1979) 1–15, https://doi.org/10.1016/0040-9383(79)90010-7
--- Ref: [reshetikhinturaev1991] N. Reshetikhin, V. Turaev, Invent. Math. 103 (1991) 547–597, https://doi.org/10.1007/BF01239527
+-- Ref: [reshetikhin1991] N. Reshetikhin, V. Turaev, Invent. Math. 103 (1991) 547–597, https://doi.org/10.1007/BF01239527
 -- Ref: [turaev1994] V. Turaev, Quantum invariants of knots and 3-manifolds, de Gruyter 1994, ch. II
 -- Ref: [kirbymelvin1991] R. Kirby, P. Melvin, Invent. Math. 105 (1991) 473–545, https://doi.org/10.1007/BF01232277
 -- Ref: [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., Lectures on tensor categories and modular functors, AMS 2001, ch. 3–4

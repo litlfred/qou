@@ -22,7 +22,7 @@ chosen.
 * `sum_swap`: `∑_w β(b_w, w) = ∑_w β(w, b_w)`.
 * `exists_dualSystem`: over a field there is a dual system.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Ch. 4
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Ch. 4
 -/
 
 namespace QuantumWeight.WordForm

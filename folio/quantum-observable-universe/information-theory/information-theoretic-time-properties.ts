@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:information-theoretic-time-properties",
   interprets: "def:information-theoretic-time",
-  title: "Reeb time coordinate, three regimes, and the arrow of time",
+  title: "Step count, phase, and the continuous limit",
   tags: [
     "information-theory",
     "planck-time",
@@ -17,15 +17,12 @@ export default remark({
     "prop:reeb-operations-per-planck",
     "prop:local-aether-q",
     "def:planck-time",
-    "ex:q-reeb-flow",
-    "rem:information-theoretic-time-julia-microscopic",
+    "def:categorical-time",
+    "rem:jet-planck-steps",
     "rem:information-theoretic-time-arrow",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-28", body: "Time clean-up (issue #21231, owner card 06:10Z, verbatim: All four, in order). Merges sec:time-info, rem:statistical-mechanical-time and its table into this remark. The letter s is the phase (circuits) and the step count is written T; the heat equation keeps t for the step count. The statement that sums of about ten steps obey a central limit theorem was not carried over, since the steps are iterates of one map and are not independent. Earlier texts: fsh-guts/retired-blocks/time-wording-2026-12-28." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): One treats its microscopic Julia-set dynamics ([Julia-set iteration as the microscopic theory](#rem:information-theoretic-time-julia-microscopic)) and its arrow of time ([arrow of time from the braiding order](#rem:information-theoretic-time-arrow)) separately." },
-  ],
-  foreshadows: [
-    "rem:information-theoretic-time-julia-microscopic",
-    "rem:information-theoretic-time-arrow",
   ],
 });

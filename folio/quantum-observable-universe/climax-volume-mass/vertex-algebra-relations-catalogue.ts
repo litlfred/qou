@@ -4,6 +4,7 @@ export default remark({
   label: "rem:vertex-algebra-relations-catalogue",
   title: "The QU and QUO axioms as relations on Hecke generators",
   uses: [
+    "prop:quantum-hodge-square",
     "prop:vertex-algebra-relations",
     "thm:jones-markov-trace",
     "prop:frobenius-relation",

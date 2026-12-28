@@ -6,7 +6,7 @@ export default conjecture({
   title:
     "Crystal-basis correspondence (Brundan-Kleshchev + Type-B folding) reduces three mass-tower open problems to crystal-graph combinatorics",
   uses: [
-    "conj:kazhdan-lusztig-classical-limit",
+    "prop:lusztig-canonical-basis-q-eq-1",
   ],
   cites: [
     "brundankleshchev2009",
@@ -32,6 +32,7 @@ export default conjecture({
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "`conj:kazhdan-lusztig-classical-limit` is retired. The part used here, the value of the Kazhdan–Lusztig basis at $q = 1$, is `prop:lusztig-canonical-basis-q-eq-1`, proved in Lean, and `uses` points there. The status of this block is unchanged: its reductions are still not proved." },
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:kazhdan-lusztig-classical-limit` (owner: propagation runs both ways). Flip back when `conj:kazhdan-lusztig-classical-limit` is proved." },
     {
       kind: "status",

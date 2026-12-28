@@ -89,6 +89,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "7aab19b6aa66",
+          "ts": "e7899595cd32",
+          "lean": "18c953c5d2b9",
+          "lean_statement": "f8095fe66f9f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "author-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "89ad3f696e3f993f5a87b01e6e98db1422abaa2e",
+        "evidence": "The statement now assumes that A has a dual, which the rigidity condition no longer supplies. The Lean theorem is about a finite free algebra with its linear trace, where the dual exists, so the agreement is as before.",
+        "notes": "Author review by the session that wrote the change, not an independent review."
       }
     ],
     "voice-branch-jargon": [

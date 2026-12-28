@@ -388,6 +388,23 @@
         },
         "reviewed_tree": "1c3fe13ee52669fa5447eb290f40adb40db68d34",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "bba102b68708",
+          "ts": "420bb73e6d9f",
+          "lean": "07322a2a854a",
+          "lean_statement": "29c9de1f70bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f908ce4199b33ed1c950d95e5e401236b169400",
+        "evidence": "QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum",
+        "notes": "Refreshes a verdict that was stale because the text changed. Only the pointer to the abelianisation block was reworded; hypotheses and conclusion are unchanged. Written by the author of the text change, not an independent reading."
       }
     ],
     "proof-rater-strategy-clarity": [

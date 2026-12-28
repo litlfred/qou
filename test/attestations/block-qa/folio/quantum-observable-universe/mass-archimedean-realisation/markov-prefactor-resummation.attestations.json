@@ -23,6 +23,23 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d0ac4060144f",
+          "ts": "f2c3aa590c4a",
+          "lean": "845c101964fe",
+          "lean_statement": "d6cb0c4fa657"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
+        "evidence": "markov_prefactor_resummation",
+        "notes": "Items 1 to 4 are the four parts of the Lean theorem. Only the remark on the prefactors changed."
       }
     ],
     "proof-substantive": [

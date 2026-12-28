@@ -174,13 +174,13 @@ theorem induction {P : O → Prop} (h_alg : ∀ r : K, P (algebraMap K O r))
   | add a b ha hb => rw [map_add]; exact h_add _ _ ha hb
 
 /-- `ε α = 1`. -/
-@[simp] theorem counit_alpha : counit p (α p) = 1 := by simp [counit, diagCharAlgHom]
+@[simp] theorem counitK_alpha : counit p (α p) = 1 := by simp [counit, diagCharAlgHom]
 /-- `ε β = 0`. -/
-@[simp] theorem counit_beta : counit p (β p) = 0 := by simp [counit, diagCharAlgHom]
+@[simp] theorem counitK_beta : counit p (β p) = 0 := by simp [counit, diagCharAlgHom]
 /-- `ε γ = 0`. -/
-@[simp] theorem counit_gamma : counit p (γ p) = 0 := by simp [counit, diagCharAlgHom]
+@[simp] theorem counitK_gamma : counit p (γ p) = 0 := by simp [counit, diagCharAlgHom]
 /-- `ε δ = 1`. -/
-@[simp] theorem counit_delta : counit p (δ p) = 1 := by simp [counit, diagCharAlgHom]
+@[simp] theorem counitK_delta : counit p (δ p) = 1 := by simp [counit, diagCharAlgHom]
 
 /-! ### The left antipode axiom -/
 
@@ -234,19 +234,19 @@ theorem sL_coprod (x : O) : sL p (coprod p x) = algebraMap K O (counit p x) := b
   | h_gen i =>
     fin_cases i
     · show sL p (coprod p (α p)) = algebraMap K O (counit p (α p))
-      simp only [coprod_alpha, map_add, sL_tmul, antipode_alpha, antipode_beta, counit_alpha,
+      simp only [coprod_alpha, map_add, sL_tmul, antipode_alpha, antipode_beta, counitK_alpha,
         map_one, smul_mul_assoc]
       rw [← rel_det_right p]; module
     · show sL p (coprod p (β p)) = algebraMap K O (counit p (β p))
-      simp only [coprod_beta, map_add, sL_tmul, antipode_alpha, antipode_beta, counit_beta,
+      simp only [coprod_beta, map_add, sL_tmul, antipode_alpha, antipode_beta, counitK_beta,
         map_zero, neg_smul, neg_mul, smul_mul_assoc, rel_bd, smul_smul, pi_mul_p, one_smul,
         add_neg_cancel]
     · show sL p (coprod p (γ p)) = algebraMap K O (counit p (γ p))
-      simp only [coprod_gamma, map_add, sL_tmul, antipode_gamma, antipode_delta, counit_gamma,
+      simp only [coprod_gamma, map_add, sL_tmul, antipode_gamma, antipode_delta, counitK_gamma,
         map_zero, smul_mul_assoc, rel_ag]
       module
     · show sL p (coprod p (δ p)) = algebraMap K O (counit p (δ p))
-      simp only [coprod_delta, map_add, sL_tmul, antipode_gamma, antipode_delta, counit_delta,
+      simp only [coprod_delta, map_add, sL_tmul, antipode_gamma, antipode_delta, counitK_delta,
         map_one, smul_mul_assoc, ← rel_bg]
       rw [← rel_det_left p]; module
   | h_add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
@@ -307,20 +307,20 @@ theorem sR_coprod (x : O) : sR p (coprod p x) = algebraMap K O (counit p x) := b
   | h_gen i =>
     fin_cases i
     · show sR p (coprod p (α p)) = algebraMap K O (counit p (α p))
-      simp only [coprod_alpha, map_add, sR_tmul, antipode_alpha, antipode_gamma, counit_alpha,
+      simp only [coprod_alpha, map_add, sR_tmul, antipode_alpha, antipode_gamma, counitK_alpha,
         map_one, mul_smul_comm]
       rw [← rel_det_left p]; module
     · show sR p (coprod p (β p)) = algebraMap K O (counit p (β p))
-      simp only [coprod_beta, map_add, sR_tmul, antipode_beta, antipode_delta, counit_beta,
+      simp only [coprod_beta, map_add, sR_tmul, antipode_beta, antipode_delta, counitK_beta,
         map_zero, mul_smul_comm, rel_ab, smul_smul, 
         ]
       rw [neg_mul, pi_mul_p]; module
     · show sR p (coprod p (γ p)) = algebraMap K O (counit p (γ p))
-      simp only [coprod_gamma, map_add, sR_tmul, antipode_alpha, antipode_gamma, counit_gamma,
+      simp only [coprod_gamma, map_add, sR_tmul, antipode_alpha, antipode_gamma, counitK_gamma,
         map_zero, mul_smul_comm, rel_gd]
       module
     · show sR p (coprod p (δ p)) = algebraMap K O (counit p (δ p))
-      simp only [coprod_delta, map_add, sR_tmul, antipode_beta, antipode_delta, counit_delta,
+      simp only [coprod_delta, map_add, sR_tmul, antipode_beta, antipode_delta, counitK_delta,
         map_one, mul_smul_comm, ← rel_bg]
       rw [← rel_det_right p]; module
   | h_add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]

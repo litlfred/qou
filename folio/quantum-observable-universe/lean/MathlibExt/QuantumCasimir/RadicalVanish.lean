@@ -19,7 +19,7 @@ It lowers weights by `β`, and `β_i > 0` for some `i`. So `F_x = 0` by `eq_zero
 The quantum Serre relations are not used. They are a consequence, since the Serre elements lie in the
 radical.
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", Ch. 1, 3
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", Ch. 1, 3
 -/
 
 namespace QuantumWeight

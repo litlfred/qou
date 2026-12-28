@@ -38,6 +38,38 @@
         "reviewed_sha": "1d6b41a250028f05c0fd4cb0ceb6a841c989892f",
         "evidence": "Statement: in the Habiro evaluation (geometric families continued, constants by zeta(0)) every transient trace is 0. Lean even_regular_sum_eq_zero proves: an even exponential sum with f(0)=0 regularises to 0 under w_m+w_{-m}=-1 (geometric_regular_pair) and 2c=-1; the narrative proof reduces each Habiro term of J_A and J_{A⊗A} to exactly that case (evenness of P_k, [0]=0, channel-sum oddness as finite prose steps).",
         "notes": "Evenness/oddness steps are prose; the Lean covers the regularisation identity, matching the narrative's split."
+      },
+      {
+        "field_hash": {
+          "md": "fa575299674a",
+          "ts": "d72617a68ccc",
+          "lean": "98d688f9867c",
+          "lean_statement": "faeb93d8dda8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cafc46200d80347919969a606b9b90a801b5d49",
+        "evidence": "Read statement, proof and Lean together. habiro_transients states the expansion for a knot with coefficients in Z[q,1/q], the unique expansion of every function of the colour, and reg(term i Ms) = 0 for all i and all lists Ms, where term is [N] times the iterated channel sum of [j] P_i(j) (v = r^2 = q^(1/2)). The narrative steps are ev_chan and invert_chan (channel sums stay odd), wt_add_neg and two_mul_reg (even sums), reg_shift (the forced value), exists_unique_expansion (links). A_(n+1) has the character of A_n tensor A_n, so level n carries 2^n factors. The page now says that both sides of the display are 0 in this evaluation. lean-direct exit 0, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "abe6da695d73",
+          "ts": "d72617a68ccc",
+          "lean": "98d688f9867c",
+          "lean_statement": "faeb93d8dda8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "612d0b3596c42a2f265af5996a00a66e7f94ccad",
+        "evidence": "Read against the Lean statement habiro_transients: the statement names the invertible elements and the definition of the transient trace as a difference of levels; the remark states the proposition as proved for the regularised traces and names which trace each uses."
       }
     ],
     "milnor-amalgamated-flow": [

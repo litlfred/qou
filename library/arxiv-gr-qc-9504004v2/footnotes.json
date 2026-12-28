@@ -1,0 +1,215 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-gr-qc-9504004v2",
+ "status": "determined",
+ "body_size": 10.9,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "horizonareainunits ofl"
+  },
+  {
+   "page": 3,
+   "mark": "38",
+   "context": "blackhole,theradiusofcurvatureis10"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "Inparticular,thereisanapproximateKillingﬁeldχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "whichthenormofχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "ofthematter,Tabχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "rescalingofχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "(SeeFig.1.)Letχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "thishorizon,withthedirectionofχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "Tabχ"
+  },
+  {
+   "page": 4,
+   "mark": "b",
+   "context": "TabχadΣ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "the“inside”pasthorizonHofP.Ifk"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "thepastofP,thenχ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "thepastofP,thenχa=−κλk"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "thepastofP,thenχa=−κλkaanddΣ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "thepastofP,thenχa=−κλkaanddΣa=k"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "λ Tabk"
+  },
+  {
+   "page": 4,
+   "mark": "b",
+   "context": "λ Tabkak"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "2θ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "2θ2 −σ"
+  },
+  {
+   "page": 5,
+   "mark": "k",
+   "context": "2θ2 −σ2 −Rab"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "2θ2 −σ2 −Rabk"
+  },
+  {
+   "page": 5,
+   "mark": "k",
+   "context": "2θ2 −σ2 −Rabka"
+  },
+  {
+   "page": 5,
+   "mark": "b",
+   "context": "2θ2 −σ2 −Rabkak"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "whereσ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "atP,so that θand σvanish atP.Therefore the θ"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "atP,so that θand σvanish atP.Therefore the θ2and σ"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "integratingtoﬁndθnearP.Thisintegrationyieldsθ=−λ Rabk"
+  },
+  {
+   "page": 5,
+   "mark": "b",
+   "context": "integratingtoﬁndθnearP.Thisintegrationyieldsθ=−λ Rabkak"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "λ Rabk"
+  },
+  {
+   "page": 5,
+   "mark": "b",
+   "context": "λ Rabkak"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "canonlybevalidifTabk"
+  },
+  {
+   "page": 5,
+   "mark": "b",
+   "context": "canonlybevalidifTabkak"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "canonlybevalidifTabkakb=(¯hη/2π)Rabk"
+  },
+  {
+   "page": 5,
+   "mark": "b",
+   "context": "canonlybevalidifTabkakb=(¯hη/2π)Rabkak"
+  },
+  {
+   "page": 5,
+   "mark": "a",
+   "context": "canonlybevalidifTabkakb=(¯hη/2π)Rabkakbforallnullk"
+  },
+  {
+   "page": 5,
+   "mark": "g",
+   "context": "2Rgab + Λ"
+  },
+  {
+   "page": 6,
+   "mark": "1",
+   "context": "η−1/2astwicethePlancklength(¯hG)"
+  },
+  {
+   "page": 6,
+   "mark": "0",
+   "context": "polynomialintheRicciscalarα"
+  },
+  {
+   "page": 6,
+   "mark": "1",
+   "context": "polynomialintheRicciscalarα0+ α"
+  },
+  {
+   "page": 8,
+   "mark": "a",
+   "context": "acceleratedworldline,andχ"
+  },
+  {
+   "page": 9,
+   "mark": "a",
+   "context": "χ"
+  }
+ ]
+}

@@ -21,7 +21,7 @@
     "reversible-computation",
     "universality"
   ],
-  "leanRef": "qou:MathlibExt.ReversibleGates.reversible_toffoli",
+  "leanRef": "qou:MathlibExt.ReversibleGates.toffoli_circuits",
   "text": "toffoli-circuits-reversible-functions.md",
   "provenance": "authored"
 }

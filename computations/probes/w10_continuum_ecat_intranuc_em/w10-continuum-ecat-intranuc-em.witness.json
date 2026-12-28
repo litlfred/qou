@@ -1,23 +1,23 @@
 {
   "engine": "mpmath (80 dps)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T02:28:07.388193+00:00",
-  "commitSha": "548967480cc819ded349122e8ecbd8ab6635cc29",
+  "computedAt": "2026-12-27T15:19:30.394970+00:00",
+  "commitSha": "a88d0ba8a3385426ba1ec63f6b54379198e5d160",
   "assertions": [
     {
       "name": "q0_at_80_matches_Q_MP",
-      "computed": "7.7371835869339141800537452711683021760592669107032849756987107952944826886127401e-72",
+      "computed": "7.73718358693391418005374527116830217605926691070328497569871e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants"
     },
     {
       "name": "lean_discretePairSum_toeplitz_matches_double_sum",
-      "computed": "3.0361530076503906886123893267657654742204688781221301744223957512311455557992908e-79",
+      "computed": "3.03615300765039068861238932676576547422046887812213017442240e-79",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "ContinuumECatIntraNucleonEM.discretePairSum"
     },
     {
@@ -25,47 +25,47 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "ContinuumECatIntraNucleonEM.subdivision_riemann_error_bound & regPairKernel_dyadic_step_bound"
     },
     {
       "name": "ecat_box_richardson_delta_half_lt_1e_12",
-      "computed": "0.000000000000000014301450893758112600000000000000000000000000000000000000000000000000000000000000",
+      "computed": "0.0000000000000000143014508937581126000000000000000000000000000000000000000000",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "N=16..256 Romberg-Richardson vs exact closed form"
     },
     {
       "name": "ecat_periodic_S1_poisson_identity_and_shanks_lt_1e_12",
-      "computed": "0.00000000000000030652015694533093500000000000000000000000000000000000000000000000000000000000000",
+      "computed": "0.000000000000000306520156945330935000000000000000000000000000000000000000000",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.0000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "Exact finite-N Poisson identity + Shanks/N=256 periodic S^1 convergence < 10^-12"
     },
     {
       "name": "lean_schurH3_duality_molien_and_sign_k_minus3_exact",
-      "computed": "8.4337583545844185794788592410160152061679691058948060400622104200865154327758077e-81",
+      "computed": "8.43375835458441857947885924101601520616796910589480604006221e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "ContinuumECatIntraNucleonEM.schurH3_conj_duality, schurH3_molien_sum_eq_one, schurH3_balanced_forms"
     },
     {
       "name": "non_circular_qmu_grid_selects_k_minus3_2_12",
-      "computed": "243.86021194309045833037793791390227464951361003682627142090860425226537813842507",
-      "expected": "244.40000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "computed": "243.860211943090458330377937913902274649513610036826271420909",
+      "expected": "244.400000000000000000000000000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "5.0000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "tolerance": "5.00000000000000000000000000000000000000000000000000000000000",
       "source": "Independent muon-pin evaluation of k2*(Vol(4_1)/hbar_q^2)*tr_M*q^{k1}*[3]_q! - k3"
     },
     {
       "name": "lean_quark_charge_pair_and_self_identities_exact",
-      "computed": "5.2710989716152616121742870256350095038549806911842537750388815125540721454848798e-82",
+      "computed": "5.27109897161526161217428702563500950385498069118425377503888e-82",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "ContinuumECatIntraNucleonEM.pn_pair_charge_diff_eq_third & pn_self_charge_diff_eq_third"
     },
     {
@@ -73,7 +73,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-74",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-74",
       "source": "Exact cancellation of m_e in sqrt(E_osc(q_0) / m_model(q_0))"
     },
     {
@@ -81,7 +81,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "ContinuumECatIntraNucleonEM.strong_md_sub_mu_decomposition & route1_self_consistent_em_pos"
     },
     {
@@ -89,29 +89,28 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0000000000000000000000000000000000000000000000000000000000000000000000000000000e-70",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-70",
       "source": "ContinuumECatIntraNucleonEM.o2_neutralized_h3_green_positivity_window"
     }
   ],
   "allPassed": true,
-  "durationMs": 1735,
+  "durationMs": 1661,
   "computation": "w10-continuum-ecat-intranuc-em",
   "scriptFile": "w10_continuum_ecat_intranuc_em_probe.py",
-  "scriptHash": "babbb4b7a76b",
-  "scriptCommitSha": "548967480cc819ded349122e8ecbd8ab6635cc29",
+  "scriptHash": "80dcfed56b2a",
+  "scriptCommitSha": "a88d0ba8a3385426ba1ec63f6b54379198e5d160",
   "precisionMetadata": {
     "compute_dps": 80,
-    "output_dps": 80,
-    "guard_digits": 0,
-    "truncation_bound": "1e-80"
+    "output_dps": 60,
+    "guard_digits": 20,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -127,7 +126,7 @@
     "lean_companion_commit": "406133dcc7c",
     "q0_proton_50dps": "1.1099785827513808075916690956107688798744991218736",
     "q_muon_comparison_50dps": "1.1099785956427390466817951293800017527000655610290",
-    "inv_alpha_form_b_q0": "137.03541544437177808907128375560483097764260804073",
+    "inv_alpha_form_c_q0": "137.03599917369576068487082888165490093696745523010",
     "m_model_q0_MeV": "938.27208942732424736394000000000000000000000000000",
     "Vol_B3_8Catalan": "7.3277247534177521204368281194590728861931949942534",
     "R_B3_ball_radius": "1.1104271075825964069784937246539789882941841972178",
@@ -400,11 +399,11 @@
       "scope_note": "k1=-3 = sign Schur exponent c_{(1^3)}(q^2) = [3]_q!/q^3; k2=2 = dim S^{(2,1)} (unique Molien multiplicity and self-dual Specht dim); k3=12 = 2*c_{(1^3)}(1). Algebraic characterization proved in Lean; linear assembly subtraction remains conditional on ProtonBorromeanAssembly."
     },
     "part_c_intranucleon_borromean_em_and_route1": {
-      "em_scale_alpha_times_m_model_MeV": "6.8469314037159019443317180176242516798273490990877",
+      "em_scale_alpha_times_m_model_MeV": "6.8469022379881826147130735969312771874839146018881",
       "codata_np_mass_diff_MeV_comparison": "1.29333251",
       "empirical_benchmarks_comparison_only": {
-        "cottingham_0p76_MeV_f_emp": "0.110998629194",
-        "bmw_2015_1p00_MeV_f_emp": "0.146050827887",
+        "cottingham_0p76_MeV_f_emp": "0.110999102015",
+        "bmw_2015_1p00_MeV_f_emp": "0.14605145002",
         "pdg_md_sub_mu_MSbar_2GeV_MeV": "2.52(17)"
       },
       "primary_route1_no_mpi_candidates": [
@@ -412,121 +411,121 @@
           "id": "f_R1_1a",
           "description": "3-strand equal-partition constituent Compton (1/3) * pairwise (+1/3) = 1/9",
           "f_dimensionless": "0.11111111111111111111111111111111111111111111111111",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.76077015596843354937019089084713907553637212212086",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.7607699100690548",
-          "implied_md_sub_mu_MeV": "2.0541026659684335493701908908471390755363721221209",
-          "diff_vs_BMW_1p00_MeV": "-0.239229844",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.465897334",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.76076691533202029052367484410347524305376828909867",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.7607666694341996",
+          "implied_md_sub_mu_MeV": "2.0540994253320202905236748441034752430537682890987",
+          "diff_vs_BMW_1p00_MeV": "-0.2392330847",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.4659005747",
           "within_0p76_to_1p04_MeV_band": true
         },
         {
           "id": "f_R1_1b",
           "description": "q-deformed (2,1) Schur [3]_{q0} constituent Compton 1 / (3 * [3]_{q0})",
           "f_dimensionless": "0.10951560712360772776572126558728045458034587764448",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.74984584961164268996705128098931594348490477763307",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.7498456072432649",
-          "implied_md_sub_mu_MeV": "2.0431783596116426899670512809893159434849047776331",
-          "diff_vs_BMW_1p00_MeV": "-0.2501541504",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.4768216404",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.74984265550926430574890033869389604855493280644888",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.7498424131424222",
+          "implied_md_sub_mu_MeV": "2.0431751655092643057489003386938960485549328064489",
+          "diff_vs_BMW_1p00_MeV": "-0.2501573445",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.4768248345",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_1c",
           "description": "3-strand constituent Compton (1/3) * coherent (1s)^3 self+pair (+1/2) = 1/6",
           "f_dimensionless": "0.16666666666666666666666666666666666666666666666667",
-          "Delta_EM_p_minus_n_MeV_at_q0": "1.1411552339526503240552863362707086133045581831813",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "1.141154865103582",
-          "implied_md_sub_mu_MeV": "2.4344877439526503240552863362707086133045581831813",
-          "diff_vs_BMW_1p00_MeV": "0.141155234",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.08551225605",
+          "Delta_EM_p_minus_n_MeV_at_q0": "1.1411503729980304357855122661552128645806524336480",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "1.141150004151299",
+          "implied_md_sub_mu_MeV": "2.4344828829980304357855122661552128645806524336480",
+          "diff_vs_BMW_1p00_MeV": "0.141150373",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.085517117",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_2a",
           "description": "O2-neutralized H^3 Green on S^3\\B_3 at half-ball alpha=R_{B3}/2: (1/9)*(coth(R_{B3}/2) - c0(B_3))",
           "f_dimensionless": "0.045838665932796895928838263786160993235000638649233",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.31385420127970934442294694417185208589135663123571",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.313854099834414",
-          "implied_md_sub_mu_MeV": "1.6071867112797093444229469441718520858913566312357",
-          "diff_vs_BMW_1p00_MeV": "-0.6861457987",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.9128132887",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.31385286436165973115824922847393782851982213170294",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.3138527629170072",
+          "implied_md_sub_mu_MeV": "1.6071853743616597311582492284739378285198221317029",
+          "diff_vs_BMW_1p00_MeV": "-0.6861471356",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.9128146256",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_2b",
           "description": "Inverse Borromean hyperbolic volume (1/3) / Vol(B_3) = 1 / (24 G)",
           "f_dimensionless": "0.045489335987662754227256644722245513541085421725344",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.31146236310811203657200107741371528878544550820305",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.3114622624359169",
-          "implied_md_sub_mu_MeV": "1.6047948731081120365720010774137152887854455082031",
-          "diff_vs_BMW_1p00_MeV": "-0.6885376369",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.9152051269",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.31146103637852448729803482377932514422936492818319",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.3114609357069672",
+          "implied_md_sub_mu_MeV": "1.6047935463785244872980348237793251442293649281832",
+          "diff_vs_BMW_1p00_MeV": "-0.6885389636",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.9152064536",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_2c",
           "description": "Carrier-to-baryon hyperbolic volume ratio (1/3) * Vol(4_1) / Vol(B_3)",
           "f_dimensionless": "0.092338039483653806697897281260874704316823744066738",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.63223222229818813626245133698025885353413790630120",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.6322320179453892",
-          "implied_md_sub_mu_MeV": "1.9255647322981881362624513369802588535341379063012",
-          "diff_vs_BMW_1p00_MeV": "-0.3677677777",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.5944352677",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.63222952919207041930783452518327135013271270641017",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.6322293248405663",
+          "implied_md_sub_mu_MeV": "1.9255620391920704193078345251832713501327127064102",
+          "diff_vs_BMW_1p00_MeV": "-0.3677704708",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.5944379608",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_3a",
           "description": "Self-consistent Compton-HO bare pairwise (1/3) * sqrt(E_osc / m_model) [m_e & m_pi free]",
           "f_dimensionless": "0.070732047810331165542282166256385449188504412255100",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.48429747940169105573502340780536494435072144187420",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.4842973228649915",
-          "implied_md_sub_mu_MeV": "1.7776299894016910557350234078053649443507214418742",
-          "diff_vs_BMW_1p00_MeV": "-0.5157025206",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.7423700106",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.48429541645004358901149226534771847887372768480510",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.4842952599143359",
+          "implied_md_sub_mu_MeV": "1.7776279264500435890114922653477184788737276848051",
+          "diff_vs_BMW_1p00_MeV": "-0.5157045835",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.7423720735",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_3b",
           "description": "Self-consistent (1s)^2 spherical HO Slater pairwise (1/3) * sqrt(2/pi) * sqrt(E_osc / m_model)",
           "f_dimensionless": "0.056436008901833356210346043000482127756463397747805",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.38641348165035299941264804118736141171901124663910",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.3864133567521372",
-          "implied_md_sub_mu_MeV": "1.6797459916503529994126480411873614117190112466391",
-          "diff_vs_BMW_1p00_MeV": "-0.6135865183",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.8402540083",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.38641183565308380287842014756050804917959878269568",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.3864117107556594",
+          "implied_md_sub_mu_MeV": "1.6797443456530838028784201475605080491795987826957",
+          "diff_vs_BMW_1p00_MeV": "-0.6135881643",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.8402556543",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_3c",
           "description": "Self-consistent (1s)^3 spherical HO Slater coherent self+pair (1/2) * sqrt(2/pi) * sqrt(E_osc / m_model)",
           "f_dimensionless": "0.084654013352750034315519064500723191634695096621707",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.57962022247552949911897206178104211757851686995865",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.5796200351282058",
-          "implied_md_sub_mu_MeV": "1.8729527324755294991189720617810421175785168699587",
-          "diff_vs_BMW_1p00_MeV": "-0.4203797775",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-0.6470472675",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.57961775347962570431763022134076207376939817404351",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.5796175661334891",
+          "implied_md_sub_mu_MeV": "1.8729502634796257043176302213407620737693981740435",
+          "diff_vs_BMW_1p00_MeV": "-0.4203822465",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-0.6470497365",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_3d",
           "description": "Pure Hecke O(hbar_q^4) connected Borromean trace |tr_conn(p, V^3)| on W_p",
           "f_dimensionless": "0.00043068052000266024235560236898394814154521611023594",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.0029488399773749090785798643941759389369155596165791",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.002948839024238258",
-          "implied_md_sub_mu_MeV": "1.2962813499773749090785798643941759389369155596166",
-          "diff_vs_BMW_1p00_MeV": "-0.99705116",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-1.22371865",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.0029488274162641286616977510024500564259200113677687",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.002948826463133517",
+          "implied_md_sub_mu_MeV": "1.2962813374162641286616977510024500564259200113678",
+          "diff_vs_BMW_1p00_MeV": "-0.9970511726",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-1.223718663",
           "within_0p76_to_1p04_MeV_band": false
         },
         {
           "id": "f_R1_3e",
           "description": "Planck-defect O(hbar_q) scale hbar_q / 3 = (1 - q_0^-1) / 3",
           "f_dimensionless": "0.033027238681419502613059039172968687995086124463149",
-          "Delta_EM_p_minus_n_MeV_at_q0": "0.22613523770583176944593044194961198587882992081947",
-          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.2261351646134345",
-          "implied_md_sub_mu_MeV": "1.5194677477058317694459304419496119858788299208195",
-          "diff_vs_BMW_1p00_MeV": "-0.7738647623",
-          "diff_vs_PDG_md_mu_2p52_MeV": "-1.000532252",
+          "Delta_EM_p_minus_n_MeV_at_q0": "0.22613427444238106585373916993249006869320053907931",
+          "Delta_EM_p_minus_n_MeV_at_q_mu": "0.2261342013504469",
+          "implied_md_sub_mu_MeV": "1.5194667844423810658537391699324900686932005390793",
+          "diff_vs_BMW_1p00_MeV": "-0.7738657256",
+          "diff_vs_PDG_md_mu_2p52_MeV": "-1.000533216",
           "within_0p76_to_1p04_MeV_band": false
         }
       ],
@@ -534,32 +533,32 @@
         {
           "id": "D1a_pion_bare_pair",
           "description": "[SECONDARY: uses CAL-3 m_pi] (1/3) * alpha_q(q0) * m_pi",
-          "Delta_EM_p_minus_n_MeV": "0.33949956062430511060409033402377343275167236739020",
-          "implied_md_sub_mu_MeV": "1.6328320706243051106040903340237734327516723673902"
+          "Delta_EM_p_minus_n_MeV": "0.33949811446526507308645057423591089241909299594214",
+          "implied_md_sub_mu_MeV": "1.6328306244652650730864505742359108924190929959421"
         },
         {
           "id": "D1b_pion_O2_H3_2lnq0",
           "description": "[SECONDARY: uses CAL-3 m_pi] (1/3) * alpha_q(q0) * m_pi * (coth(2 ln q0) - c0(B_3))",
-          "Delta_EM_p_minus_n_MeV": "1.1174340935312782698421519217206871644973971578092",
-          "implied_md_sub_mu_MeV": "2.4107666035312782698421519217206871644973971578092"
+          "Delta_EM_p_minus_n_MeV": "1.1174293336210944841817854978103730807603270657686",
+          "implied_md_sub_mu_MeV": "2.4107618436210944841817854978103730807603270657686"
         },
         {
           "id": "D1c_pion_O2_H3_lnq0",
           "description": "[SECONDARY: uses CAL-3 m_pi] (1/3) * alpha_q(q0) * m_pi * (coth(ln q0) - c0(B_3))",
-          "Delta_EM_p_minus_n_MeV": "2.7325654475768827752190435015913370798200768027712",
-          "implied_md_sub_mu_MeV": "4.0258979575768827752190435015913370798200768027712"
+          "Delta_EM_p_minus_n_MeV": "2.7325538077261058238256462147310832118422699320457",
+          "implied_md_sub_mu_MeV": "4.0258863177261058238256462147310832118422699320457"
         },
         {
           "id": "D2a_codata_rp_uniform_born",
           "description": "[COMPARISON-ONLY: uses CODATA r_p] (3/5) * alpha_q(q0) * hbar*c / (sqrt(5/3) * r_p)",
-          "Delta_EM_p_minus_n_MeV": "0.79600106553872831010501308156886100642732476368450",
-          "implied_md_sub_mu_MeV": "2.0893335755387283101050130815688610064273247636845"
+          "Delta_EM_p_minus_n_MeV": "0.79599767482996070082833302045476741599830993327570",
+          "implied_md_sub_mu_MeV": "2.0893301848299607008283330204547674159983099332757"
         },
         {
           "id": "D2b_codata_rp_pairwise",
           "description": "[COMPARISON-ONLY: uses CODATA r_p] (1/3) * alpha_q(q0) * hbar*c / r_p",
-          "Delta_EM_p_minus_n_MeV": "0.57090719822126913419793675892826856864976940160126",
-          "implied_md_sub_mu_MeV": "1.8642397082212691341979367589282685686497694016013"
+          "Delta_EM_p_minus_n_MeV": "0.57090476634004898786403525700105087713138148802531",
+          "implied_md_sub_mu_MeV": "1.8642372763400489878640352570010508771313814880253"
         }
       ]
     }

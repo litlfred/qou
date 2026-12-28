@@ -30,7 +30,7 @@ No ring, no `q`, no category, no `classical` tactic, no `sorry`; axioms: `propex
 
 ## References
 
-* [kassel-turaev2008] C. Kassel, V. Turaev, *Braid Groups*, GTM 247, Springer 2008, §1.3 (the
+* [kassel2008] C. Kassel, V. Turaev, *Braid Groups*, GTM 247, Springer 2008, §1.3 (the
   permutation of a braid; pure braids as its kernel).
 * [etingof2015] P. Etingof et al., *Tensor Categories*, AMS 2015, Lemma 1.5.2 (Schur's lemma).
 -/

@@ -1,0 +1,824 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-nucl-th-0501044v2",
+ "source": {
+  "file": "nucl-th-0501044v2.pdf",
+  "sha256": "f4e73e2cbfb26ef7545ebf205d46c302102a76db3d5ccb5e585416de693311ec",
+  "bytes": 331716,
+  "pages": 31,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-27T17:47:13Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "nucl-th/0501044",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "25 May 2005"
+  },
+  "doi": null,
+  "title": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+  "authors_raw": "Hrayr H. Matevosyan",
+  "title_lines": [
+   "NT@UW-04-030",
+   "Comparison of Nucleon Form Factors from Lattice QCD Against",
+   "the Light Front Cloudy Bag Model and Extrapolation to the",
+   "Physical Mass Regime"
+  ],
+  "abstract": "We explore the possibility of extrapolating state of the art lattice QCD calculations of nucleon form factors to the physical regime. We \ufb01nd that the lattice r esults can be reproduced using the Light Front Cloudy Bag Model by letting its parameters be ana lytic functions of the quark mass. We then use the model to extend the lattice calculations to la rge values of Q2 of interest to current and planned experiments. These functions are also used to de \ufb01ne extrapolations to the physical value of the pion mass, thereby allowing us to study how the pr edicted zero in GE(Q2)/GM (Q2) varies as a function of quark mass. PACS numbers: 13.40.Gp; 11.15.Ha; 12.38.Gc",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20210801172335-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "NT@UW-04-030 Comparison of Nucleon Form Factors from Lattice QCD Against the Light Front Cloudy Bag Model and Extrapolation to the Physical Mass Regime",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Review of the LFCBM",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Fitting the QCDSF Form Factors and Extrapolating to the Physical Pion Mass.",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "QCDSF Data and Its Analysis",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Lattice Data Fit and Extrapolation",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Results at the Physical Pion Mass and Comparison With Experiment",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 27,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 1,
+   "title": "Conclusion",
+   "page": 28,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 1,
+   "title": "Acknowledgements",
+   "page": 30,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 30,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Diagrams",
+   "page": 5,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "5"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "(Color online) LFCBM \ufb01t to QCDSF data for GP a = 0.26 GeV\u22121, MP = 1.80 GeV and m\u03c0 = 0.93 GeV",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "8"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "(Color online) LFCBM \ufb01t to QCDSF data for GP spacing a = 0.26 GeV\u22121, MP = 1.80 GeV and m\u03c0 = 0.93 GeV",
+   "page": 9,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "9"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "(Color online) LFCBM \ufb01t to QCDSF data for GN a = 0.26 GeV\u22121, MP = 1.80 GeV and m\u03c0 = 0.93 GeV",
+   "page": 10,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "(Color online) LFCBM \ufb01t to QCDSF data for GN spacing a = 0.26 GeV\u22121, MP = 1.80 GeV and m\u03c0 = 0.93 GeV",
+   "page": 11,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "11"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "(Color online) Polynomial extrapolation of \u03b3 vs. m\u03c0 for lattice spacing a = 0.47 GeV \u22121",
+   "page": 13,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "(Color online) Polynomial extrapolation of \u03b3 vs. m\u03c0 for lattice spacing a = 0.26 GeV \u22121",
+   "page": 13,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "(Color online) Variation of M\u03c7with lattice spacing a.The best-\ufb01t values of M\u03c7 for physical m\u03c0 using LFCBM and AcessQM models are presented as well",
+   "page": 14,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "14"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "(Color online) LFCBM calculations using parameters (Figs. 6, 7 and 8) obtained by \ufb01tting the lattice results for the proton electric form factor, GE, at lattice spacing a = 0.26 GeV \u22121",
+   "page": 15,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "15"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "(Color online) LFCBM calculations using parameters (Figs. 6, 7 and 8) obtained by \ufb01tting the lattice results for the proton magnetic form factor, GM , at lattice spacing a = 0.26 GeV \u22121",
+   "page": 16,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "(Color online) LFCBM calculations using parameters (Figs.6, 7 and 8) obtained by \ufb01tting the lattice results for the neutron electric form factor, GE, at lattice spacing a = 0.26 GeV \u22121",
+   "page": 17,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "(Color online) LFCBM calculations using parameters (Figs.6, 7 and 8) obtained by \ufb01tting the lattice results for the neutron magnetic form factor, GM , at lattice spacing a = 0.26 GeV \u22121",
+   "page": 18,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "(Color online) LFCBM calculations using parameters (Figs.6, 7 and 8) obtained by spacing",
+   "page": 19,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "19"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "(Color online) LFCBM calculations using parameters (Figs.6, 7 and 8) obtained by spacing",
+   "page": 20,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "(Color online) Extrapolated calculations for the proton electric form factor, GE, for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 21,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "21"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "(Color online) Extrapolated calculations for the proton magnetic form factor, GM , for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 22,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "(Color online) Extrapolated calculations for the ratio of proton form factors, \u00b50GE/GM , for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 23,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "23"
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "(Color online) Extrapolated calculations for the neutron electric form factor, GE, for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 24,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "24"
+  },
+  {
+   "kind": "figure",
+   "number": "19",
+   "title": "(Color online) Extrapolated calculations for the neutron magnetic form factor, GM , for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 25,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "25"
+  },
+  {
+   "kind": "figure",
+   "number": "20",
+   "title": "(Color online) Extrapolated calculations for the ratio of neutron form factors, \u00b50GE/GM , for lattice spacing a = 0.26 GeV \u22121. The dashed and dotted curves show the upper and lower limits of variation of the calculated values due to the uncertainties of the parameters \u03b3 and M\u03c7",
+   "page": 26,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "26"
+  },
+  {
+   "kind": "figure",
+   "number": "21",
+   "title": "(Color online) Extrapolation of Q2 spacing a = 0.26 GeV \u22121",
+   "page": 27,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "27"
+  },
+  {
+   "kind": "figure",
+   "number": "22",
+   "title": "(Color online) Linear \ufb01t of Q2 a = 0.26 GeV \u22121",
+   "page": 29,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "29"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1325,
+   "n_words": 209,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 3953,
+   "n_words": 700,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-review-of-the-lfcbm",
+   "number": null,
+   "title": "Review of the LFCBM",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 8508,
+   "n_words": 1646,
+   "label_start": "3",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-fitting-the-qcdsf-form-factors-and-extrapolating",
+   "number": null,
+   "title": "Fitting the QCDSF Form Factors and Extrapolating to the Physical Pion Mass.",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1272,
+   "n_words": 218,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-003-qcdsf-data-and-its-analysis",
+   "number": null,
+   "title": "QCDSF Data and Its Analysis",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1226,
+   "n_words": 237,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-004-lattice-data-fit-and-extrapolation",
+   "number": null,
+   "title": "Lattice Data Fit and Extrapolation",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 14,
+   "n_chars": 6542,
+   "n_words": 1294,
+   "label_start": "7",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-005-results-at-the-physical-pion-mass-and-comparison",
+   "number": null,
+   "title": "Results at the Physical Pion Mass and Comparison With Experiment",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 27,
+   "n_chars": 5691,
+   "n_words": 1125,
+   "label_start": "14",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-006-discussion",
+   "number": null,
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 27,
+   "page_end": 28,
+   "n_chars": 3387,
+   "n_words": 662,
+   "label_start": "27",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-007-conclusion",
+   "number": null,
+   "title": "Conclusion",
+   "level": 1,
+   "page_start": 28,
+   "page_end": 30,
+   "n_chars": 2711,
+   "n_words": 505,
+   "label_start": "28",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-008-acknowledgements",
+   "number": null,
+   "title": "Acknowledgements",
+   "level": 1,
+   "page_start": 30,
+   "page_end": 31,
+   "n_chars": 3301,
+   "n_words": 598,
+   "label_start": "30",
+   "label_end": "31"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 10,
+  "toc_inferred_entries": 0,
+  "figure_entries": 22,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 10,
+  "chars_total": 37916,
+  "furniture_lines_stripped": 31
+ }
+}

@@ -37,7 +37,7 @@ namespace QOU.StandardModel.BringTwist
 open Equiv
 
 /-- The twisted action `g · y = sgn(g) · (y ∘ g⁻¹)` on charge vectors. -/
-def twist (g : Perm (Fin 5)) (y : Fin 5 → ℚ) : Fin 5 → ℚ :=
+def twist {R : Type*} [CommRing R] (g : Perm (Fin 5)) (y : Fin 5 → R) : Fin 5 → R :=
   fun i => ((Perm.sign g : ℤˣ) : ℤ) * y (g⁻¹ i)
 
 /-- Hypercharge in units of `1/6`. -/
@@ -65,5 +65,33 @@ theorem twisted_colour_invariant_eq_zero (y : Fin 5 → ℚ)
   have e1 := e 1
   simp [twist, swap_apply_def] at e1
   funext i; fin_cases i <;> simp <;> linarith
+
+/-- **Bring's sign twist exchanges `Y` and `-Y`**, every item of `prop:bring-twist-flips-hypercharge`,
+for charges in any commutative ring `R`. Item 3 needs that `2` is not a zero divisor in `R`: over
+`ℤ/2` the twist is plain relabelling, which fixes `Y`. -/
+theorem bring_twist_flips_hypercharge {R : Type*} [CommRing R] :
+    let Y : Fin 5 → R := ![-2, -2, -2, 3, 3]
+    ((fun i => Y ((swap (0 : Fin 5) 1)⁻¹ i)) = Y ∧ (fun i => Y ((swap (3 : Fin 5) 4)⁻¹ i)) = Y) ∧
+    (twist (swap 0 1) Y = -Y ∧ twist (swap 3 4) Y = -Y ∧ twist (swap 0 1 * swap 3 4) Y = Y) ∧
+    ((∀ r : R, 2 * r = 0 → r = 0) → ∀ y : Fin 5 → R, twist (swap 0 1) y = y →
+      twist (swap 1 2) y = y → y = 0) := by
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, fun h2 y h01 h12 => ?_⟩
+  · funext i; fin_cases i <;> simp [swap_apply_def]
+  · funext i; fin_cases i <;> simp [swap_apply_def]
+  · funext i; fin_cases i <;> simp [twist, Perm.sign_swap', swap_apply_def]
+  · funext i; fin_cases i <;> simp [twist, Perm.sign_swap', swap_apply_def]
+  · funext i; fin_cases i <;> simp [twist, swap_apply_def]
+  · have e0 := congrFun h01 0; have e2 := congrFun h01 2; have e3 := congrFun h01 3
+    have e4 := congrFun h01 4; have f0 := congrFun h12 0
+    simp [twist, Perm.sign_swap', swap_apply_def] at e0 e2 e3 e4 f0
+    have z : ∀ r : R, -r = r → r = 0 := fun r hr => h2 r (by linear_combination -hr)
+    have y0 := z _ f0
+    have y1 : y 1 = 0 := by rw [y0] at e0; exact neg_eq_zero.1 e0
+    funext i; fin_cases i
+    · exact y0
+    · exact y1
+    · exact z _ e2
+    · exact z _ e3
+    · exact z _ e4
 
 end QOU.StandardModel.BringTwist

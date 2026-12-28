@@ -15,7 +15,7 @@
   "title": "The GS-depth / period-depth correspondence: what is theorem-level and what is open",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-b1-hyperbolic-rows-theorem",
-    "papers/quantum-observable-universe/blocks/prop-joint-galois-braid-discharged",
+    "papers/quantum-observable-universe/blocks/thm-joint-galois-braid-cells",
     "papers/quantum-observable-universe/blocks/prop-cl3-zeta5-orbit-sum-identity",
     "papers/quantum-observable-universe/blocks/rem-jones-faithfulness-crossing-8"
   ],

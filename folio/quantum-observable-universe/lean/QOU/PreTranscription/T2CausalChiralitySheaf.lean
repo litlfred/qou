@@ -169,6 +169,26 @@ theorem eq_or_partner {a : α} [IsDomain (V.ring a)] (x y : V.Root a) :
   · exact Or.inl (Subtype.ext (sub_eq_zero.mp h))
   · exact Or.inr (Subtype.ext (sub_eq_zero.mp h))
 
+/-- **Chirality roots form a sheaf on the causal prefix site.**
+1. `a ↦ Root(δ_a)`, with the restriction maps of the rings, is a presheaf of sets.
+2. If the rings glue along binary joins and the ring at `⊥` is zero, the presheaf of roots is a
+   sheaf for the finite-join coverage; in particular two roots that agree on `a ⊓ b` come from
+   exactly one root on `a ⊔ b`. -/
+theorem causal_chirality_sheaf :
+    (∃ F : PrefixPresheaf.{u, v} α, ∃ e : ∀ a, F.obj a ≃ {u : V.ring a // u ^ 2 + V.δ a * u + 1 = 0},
+      ∀ {a b : α} (h : a ≤ b) (x : F.obj b), (e a (F.res h x)).1 = V.res h (e b x).1) ∧
+    (V.toPresheaf.BinaryGluing → Subsingleton (V.ring ⊥) →
+      V.roots.IsJoinSheaf ∧
+      ∀ (a b : α) (x : V.Root a) (y : V.Root b),
+        V.res (inf_le_left : a ⊓ b ≤ a) x.1 = V.res (inf_le_right : a ⊓ b ≤ b) y.1 →
+        ∃! z : V.Root (a ⊔ b), V.res le_sup_left z.1 = x.1 ∧ V.res le_sup_right z.1 = y.1) := by
+  refine ⟨⟨V.roots, fun _ => Equiv.refl _, fun _ _ => rfl⟩, fun hG hs => ⟨?_, fun a b x y h => ?_⟩⟩
+  · rw [PrefixPresheaf.isJoinSheaf_iff]
+    exact ⟨V.roots_uniqueInitial ⟨(0 : V.ring ⊥), fun z => hs.elim z _⟩, V.roots_binaryGluing hG⟩
+  · obtain ⟨z, ⟨h1, h2⟩, hz⟩ := V.roots_binaryGluing hG a b _ rfl x y (Subtype.ext h)
+    exact ⟨z, ⟨congrArg Subtype.val h1, congrArg Subtype.val h2⟩,
+      fun w hw => hz w ⟨Subtype.ext hw.1, Subtype.ext hw.2⟩⟩
+
 end VacuumPresheaf
 
 end QOU.PreTranscription.T2CausalChiralitySheaf
