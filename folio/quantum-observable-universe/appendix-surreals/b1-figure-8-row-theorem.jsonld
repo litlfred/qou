@@ -26,7 +26,7 @@
     "temperley-lieb",
     "quantum-dilogarithm"
   ],
-  "leanRef": "qou:QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.trace_evaluation",
+  "leanRef": "qou:QOU.Transcendental.MassTheory.FigureEightTraceEvaluation.figure_eight_row_every_item",
   "text": "b1-figure-8-row-theorem.md",
   "provenance": "authored"
 }

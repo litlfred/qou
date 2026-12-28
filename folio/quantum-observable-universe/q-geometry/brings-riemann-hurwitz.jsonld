@@ -13,6 +13,9 @@
   "label": "lem:brings-riemann-hurwitz",
   "kind": "lemma",
   "title": "Riemann--Hurwitz count for a degree-4 covering $\\Sigma_4 \\to \\mathbb{P}^1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
+  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brings-riemann-hurwitz"
   ],
