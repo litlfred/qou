@@ -446,11 +446,11 @@
     },
     "def:reeb-thermal-circle": {
       "derived": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ],
       "declared": [],
       "effective": [
-        "def:reeb-charge-circle"
+        "def:reeb-time-loop"
       ]
     },
     "def:tau-lepton": {
