@@ -98,7 +98,8 @@ theorem real_iff {w : ℂ} (hw : w ≠ 0) : ((w + 2 + w⁻¹) / 2).im = 0 ↔ w.
   have hn : Complex.normSq w ≠ 0 := by simpa using hw
   have e : ((w + 2 + w⁻¹) / 2).im = w.im * (Complex.normSq w - 1) / (2 * Complex.normSq w) := by
     rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.div_ofReal_im, Complex.add_im, Complex.add_im, Complex.inv_im, Complex.ofReal_im]
-    field_simp; ring
+    rw [div_eq_div_iff two_ne_zero (mul_ne_zero two_ne_zero hn)]
+    linear_combination 2 * div_mul_cancel₀ (-w.im) hn
   rw [e, div_eq_zero_iff, or_iff_left (by positivity), mul_eq_zero, sub_eq_zero, Complex.normSq_eq_norm_sq,
     pow_eq_one_iff_of_nonneg (norm_nonneg w) two_ne_zero]
 
@@ -147,7 +148,9 @@ theorem colour_ratio_branch_every_item :
     -- at every branch point the matrix is loxodromic
     (∀ r z C₀ w : ℂ, T r z = 0 → Tc r z = 0 → C₀ ^ 2 * (3 * r + 4 * z + 1) = -Tz r z → w * C₀ = r →
       (w ^ 2).im ≠ 0 ∧ w.im ≠ 0 ∧ ‖w‖ ≠ 1 ∧ ((1 + w) ^ 2 / (2 * w)).im ≠ 0 ∧ (1 + w) ^ 2 - 4 * (2 * w) ≠ 0) := by
-  have real : ∀ w : ℂ, w ≠ 0 → (1 + w) ^ 2 / (2 * w) = (w + 2 + w⁻¹) / 2 := fun w hw => by field_simp; ring
+  have real : ∀ w : ℂ, w ≠ 0 → (1 + w) ^ 2 / (2 * w) = (w + 2 + w⁻¹) / 2 := fun w hw => by
+    rw [div_eq_div_iff (mul_ne_zero two_ne_zero hw) two_ne_zero]
+    linear_combination (-2) * mul_inv_cancel₀ hw
   refine ⟨fun R _ z => by unfold D; ring, sextic_irreducible, mem_roots, sextic_six_roots, fun K _ _ hK => ⟨collide hK, ?_⟩,
     fun r z C₀ w h0 h1 hC hw => degree_le (D_zero h0 h1) (omega_sq h0 h1 hC hw), fun w s hs => ⟨by ring, ?_⟩,
     fun w hw => ⟨real w hw, by rw [real w hw]; exact real_iff hw⟩, fun r z C₀ w h0 h1 hC hw => ?_⟩
