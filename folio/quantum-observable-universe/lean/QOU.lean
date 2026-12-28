@@ -1414,6 +1414,7 @@ import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.AlexanderOneVariable
 import MathlibExt.AlexanderTorusStatements
+import MathlibExt.AssociatedGradedAlgebra
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FreeSubgroupFiniteIndex
@@ -16725,6 +16726,9 @@ import MathlibExt.LaurentGroupLike
 import MathlibExt.FibredGerbe.ClassUnique
 import QOU.LiftingDescent.ChenSignatureStatements
 import HeckeTemperleyLieb.FlagStatements
+import HeckeTemperleyLieb.GradedHecke
+import HeckeTemperleyLieb.KirillovOstrikTypeDStatement
+import HeckeTemperleyLieb.TLComoduleMaps
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
@@ -16741,5 +16745,8 @@ import QOU.LiftingDescent.GmPrimitiveStatements
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
+import QCalculus.QuantumIntegerZeros
 import MathlibExt.RibbonScaledTwist
+import MathlibExt.SquareZeroCommuting
+import MathlibExt.SymSquareGate
 import MathlibExt.VerticalConnection
