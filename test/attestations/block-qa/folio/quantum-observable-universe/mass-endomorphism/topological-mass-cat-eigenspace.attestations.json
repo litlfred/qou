@@ -78,6 +78,22 @@
         "reviewed_at": "2026-12-09T23:26:58.482Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Repointed lean.ref to QOU.TopologicalMass.cat_eigenspace_decomposition and verified 1-to-1 against cat_eigenspace_decomposition, cat_eigenspace_mass_sq, and trace_orthogonality_needed (QOU/MassTheory/cat_eigenspace_decomposition.lean:74,92,108, sorry-free)."
+      },
+      {
+        "field_hash": {
+          "md": "623b5ee3df01",
+          "ts": "50fec137f6ee",
+          "lean": "4ca01d868d5d",
+          "lean_statement": "c1c44247a385"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "37a6bd6e83f0a660b1dd36c7ae4e4bdf0caac35e",
+        "notes": "The second identity is for the squared absolute value of tr(alpha), not for the mass. Statement, narrative proof, cat_eigenspace_decomposition and cat_eigenspace_trace_sq agree."
       }
     ],
     "proof-statement-integrity": [
