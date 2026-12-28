@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:54:40.884494+00:00",
-  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "computedAt": "2026-12-27T14:46:23.233376+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "neutrino_b2_length_le_two_uniqueness_and_genus_zero",
@@ -62,7 +62,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 120,
+  "durationMs": 11,
   "computation": "ntable-tier1-n5-lepton-cutoff",
   "scriptFile": "ntable_tier1_n5_lepton_cutoff_probe.py",
   "scriptHash": "c89fee1a8542",
@@ -74,7 +74,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

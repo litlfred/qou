@@ -24,7 +24,7 @@ def main() -> int:
     c_fm_s = c_m * mp.mpf(10) ** 15
     u_mev = cd("atomic mass constant energy equivalent in mev").value
     m_e = +mp.mpf(str(P.M_E_MEV))
-    alpha_q = P.solve_form_b_alpha(q0)
+    alpha_q = P.solve_form_c_alpha(q0)
     lam = hbar_c / m_pi
     l_bond = three / two * lam
     r0 = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * l_bond

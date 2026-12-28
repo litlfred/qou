@@ -471,9 +471,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── Zero-fit Bring-Schwinger electroweak scales at proton-pinned q_0 ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    alpha_em = _solve_real_cubic_closed_form(
-        (h0 ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
-    )
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the Form B cubic
+    # plus the c2 = H (zeta(3) - Li3(q^-2)) / (8 pi) alpha^3 term; shared solver.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from alpha_em_form_c import alpha_form_c
+    alpha_em = alpha_form_c(q0)
     a2pi = alpha_em / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
@@ -584,8 +586,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
     phase_space_cases: dict[str, Any] = {}
     for case_key, w0_val, al_val, desc in [
-        ("bare_endpoint_qou_alpha", w0_bare, alpha_em, "Bare endpoint W_0 = (m_n - m_p)/m_e with QOU Form-B alpha_EM"),
-        ("recoil_endpoint_qou_alpha", w0_rec, alpha_em, "Recoil endpoint W_0^rec = (m_n^2 - m_p^2 + m_e^2)/(2 m_n m_e) with QOU Form-B alpha_EM"),
+        ("bare_endpoint_qou_alpha", w0_bare, alpha_em, "Bare endpoint W_0 = (m_n - m_p)/m_e with QOU Form-C alpha_EM"),
+        ("recoil_endpoint_qou_alpha", w0_rec, alpha_em, "Recoil endpoint W_0^rec = (m_n^2 - m_p^2 + m_e^2)/(2 m_n m_e) with QOU Form-C alpha_EM"),
         ("bare_endpoint_codata_alpha", w0_bare, alpha_codata, "Bare endpoint with CODATA alpha_EM (comparison cross-check)"),
         ("recoil_endpoint_codata_alpha", w0_rec, alpha_codata, "Recoil endpoint with CODATA alpha_EM (comparison cross-check)"),
         ("cottingham_A1_bare_qou_alpha", w0_cott_bare, alpha_em, "Zero-fit QOU Pathway-A1 Cottingham Delta m_np (+35.4 eV) bare endpoint"),
@@ -1030,7 +1032,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         "q0_electroweak_and_reeb_scales": {
             "q0_proton": fmt(q0, OUT_DPS),
             "ln_q0": fmt(ln_q0, OUT_DPS),
-            "alpha_em_inv_form_b": fmt(one / alpha_em, OUT_DPS),
+            "alpha_em_inv_form_c_bloch_b3": fmt(one / alpha_em, OUT_DPS),
             "M_W_sirlin_GeV": fmt(mw_gev, 30),
             "M_Z_sirlin_GeV": fmt(mz_gev, 30),
             "MZ_over_mp": fmt(mz_over_mp, OUT_DPS),
