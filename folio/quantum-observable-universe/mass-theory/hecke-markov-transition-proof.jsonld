@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-markov-transition"
   ],
+  "leanRef": "qou:QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition_every_item",
   "text": "hecke-markov-transition-proof.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fcc-up-tetrahedra-count"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccUpTetrahedraCounting.card_upTets_le",
+  "leanRef": "qou:QOU.Nuclear.FccUpTetrahedraCounting.fcc_up_tetrahedra_every_item",
   "text": "fcc-up-tetrahedra-count-proof.md",
   "provenance": "authored"
 }
