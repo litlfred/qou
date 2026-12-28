@@ -58,6 +58,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "015a6d06b6de",
+          "ts": "e348f6cddc1d",
+          "lean": "078c1f525cd9",
+          "lean_statement": "67bdd3a399a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1bfd96602a412f6c4a93b643ccd67137fd55e1fa",
+        "evidence": "lean.ref names one theorem that states every item of the page, now including the last sentence: exactly one function on link types has the normalised trace of a braid as its value at the closure. Compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
       }
     ],
     "proof-substantive": [

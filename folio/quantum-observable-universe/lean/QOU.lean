@@ -980,6 +980,7 @@ import HeckeTemperleyLieb.TLExceptionalModules
 import HeckeTemperleyLieb.TLTypeDDuality
 import HeckeTemperleyLieb.TLExceptionalSix
 import HeckeTemperleyLieb.TLGenericCommAlgebra
+import HeckeTemperleyLieb.TLAlgebraStatements
 import HeckeTemperleyLieb.TLGluedTypeD
 import HeckeTemperleyLieb.TLPathRepresent
 import HeckeTemperleyLieb.TLPositiveTraceComplex
@@ -1253,10 +1254,12 @@ import MathlibExt.PlaneCrossRatio
 import MathlibExt.PlaneFiveTerm
 import MathlibExt.PlaneLines
 import MathlibExt.PlaneTorus
+import MathlibExt.RetractEndomorphisms
 import MathlibExt.ReversibleGates.Basic
 import MathlibExt.ReversibleGates.Edges
 import MathlibExt.ReversibleGates.ExtraWire
 import MathlibExt.ReversibleGates.Parity
+import MathlibExt.ReversibleGates.Statements
 import MathlibExt.ReversibleGates.Constants
 import MathlibExt.SingleLinkHolonomy
 import MathlibExt.FiniteGeneratingSubset
@@ -1370,6 +1373,7 @@ import MathlibExt.FlatOfRegularComplete
 import MathlibExt.FormalBorelDividedPower
 import MathlibExt.FormalWeierstrassLaurentODE
 import MathlibExt.AlexanderOneVariable
+import MathlibExt.AlexanderTorusStatements
 import MathlibExt.FoxCalculusClosedBraid
 import MathlibExt.FreeGradedCommutative
 import MathlibExt.FreeSubgroupFiniteIndex
@@ -1559,6 +1563,7 @@ import MathlibExt.LittlewoodRichardson
 import MathlibExt.LocalClassExtension
 import MathlibExt.LocalHomology
 import MathlibExt.LocalMayerVietoris
+import MathlibExt.LocalRingPerturbation
 import MathlibExt.LocalSections
 import MathlibExt.LocalSmallChains
 import MathlibExt.LoopWeightRealSymmReduction
@@ -1836,6 +1841,7 @@ import MathlibExt.SpinLabelsClassification
 import MathlibExt.SplitSphereCover
 import MathlibExt.SplitSphereEssential
 import MathlibExt.SquarefreeDiscriminant
+import MathlibExt.StableRankCyclotomic
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.StarConvexRay
 import MathlibExt.StarGramSchmidtTriangular
@@ -2035,6 +2041,7 @@ import QCalculus.QuantumTorusQDifference
 import QCalculus.RogersPolynomialTransform
 import QCalculus.RogersSzegoInhabited
 import QCalculus.ThomaeJacksonCalculus
+import QCalculus.JacksonGridStatements
 import QCalculus.ThreeTermRecurrence
 import QCalculus.VacuumVolumeScaleNotMass
 import QOU.Algebra.BlockDetProd
@@ -2352,6 +2359,7 @@ import QOU.BraidsAndKnots.LengthSpectralSequenceH4SpecialQBase
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
 import QOU.BraidsAndKnots.LevelIndependence
+import QOU.BraidsAndKnots.WritheNormalised
 import QOU.BraidsAndKnots.LinkCarrierComponents
 import QOU.BraidsAndKnots.LinkCarrierConway
 import QOU.BraidsAndKnots.LinkCarrierLinking
@@ -3694,6 +3702,7 @@ import QOU.FluidDynamics.AetherJonesTrace
 import QOU.FluidDynamics.AetherNetworkShunt
 import QOU.FluidDynamics.AetherTLCellMarkovJW
 import QOU.FluidDynamics.AetherTLCellMarkovTower
+import QOU.FluidDynamics.JonesTraceFormStatements
 import QOU.FluidDynamics.AetherTLCellTower
 import QOU.FluidDynamics.BackwardDSS
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
@@ -3908,6 +3917,7 @@ import QOU.LiftingDescent.UqSl2Center
 import CompactQuantumMetrics.UqSl2Statements
 import QOU.LiftingDescent.UqSl2InvariantForm
 import QOU.LiftingDescent.YekutieliGerbeTower
+import QOU.LiftingDescent.GerbeLiftingCriterion
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
@@ -5321,6 +5331,7 @@ import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
 import QOU.Observations.StaticLatticeReduction
 import QOU.Observations.SubstrateParameterLocality
+import QOU.Observations.SurrealRelaxations
 import QOU.Observations.TableauBirthdayGrading
 import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.TorusLinkT2nConway
@@ -6066,6 +6077,7 @@ import QOU.StandardModel.VacuumMagneticVertex
 import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
+import QOU.StandardModel.VacuumRingStatements
 import QOU.StandardModel.VectorMesonLeptonicRadiativeAndKSRFBridge
 import QOU.StandardModel.VertexInsertion
 import QOU.StandardModel.FixedStrandQILP
@@ -9634,6 +9646,10 @@ import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCy
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicDilogIFourIsZeta4Faithful
 import QOU.Transcendental.MassTheory.CyclicFaddeevZeta4PartnerBridge.VModelMulCyclicFaddeevPhiIsZeta4Faithful
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
+import QOU.Transcendental.MassTheory.DepthNPolylogLimit
+import QOU.Transcendental.MassTheory.DepthNPolylogLimit.QPolylogConvergesTo
+import QOU.Transcendental.MassTheory.DepthNPolylogLimit.TendstoCorrectedQPolylog
+import QOU.Transcendental.MassTheory.DepthNPolylogLimit.TendstoQPolylog
 import QOU.Transcendental.MassTheory.DepthTwoIdentification
 import QOU.Transcendental.MassTheory.DepthTwoRegulator
 import QOU.Transcendental.MassTheory.DilogNaStokesOrdering
@@ -12462,6 +12478,29 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn.LobEqHorn
 import QOU.Transcendental.MathlibExt.Polylog.Sign
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CoeffEqZeroOfIsLittleO
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CoeffRadialPolyOdd
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CoeffRadialPolyOddOfExpansion
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CorrectedPolylogConj
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CorrectedPolylogEqSum
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.CorrectedPolylogRadialTaylor
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ExistsSvPartNeZero
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.IsLittleOPowSucc
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.IsLittleOPuncturedOfEven
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormExpMul
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.NormSvPartLe
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.OneSubMemSlitPlane
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.PolylogRadialTaylor
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogEqSum
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogExpNeg
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogInv
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogLeft
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.ReflectedPolylogThreeGoncharov
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SingleValuedEqBlochRamakrishnan
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SingleValuedRadialTaylor
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.SvPartBoundaryPolylogZero
+import QOU.Transcendental.MathlibExt.Polylog.SingleValued.TendstoPolylogBoundary
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
 import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
@@ -12973,13 +13012,6 @@ import QOU.Transcendental.MathlibExt.SaddleExpansion.VerticalSegment
 import QOU.Transcendental.MathlibExt.ScaledGroup
 import QOU.Transcendental.MathlibExt.SchlafliBessel
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayNorm
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayStart
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousRayU
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.ContinuousWCoord
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePhiApply
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiApply
-import QOU.Transcendental.MathlibExt.SerreCubePairBridge.CubePsiCompCubePhi
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge.IsSerreFibrationPiRangeEqKer
 import QOU.Transcendental.MathlibExt.SiegelBump
 import QOU.Transcendental.MathlibExt.SiegelComparison
@@ -15996,6 +16028,7 @@ import TwistedFrobeniusHopf.PairingGaugeFluctuation
 import TwistedFrobeniusHopf.TangentHopf
 import TwistedFrobeniusHopf.TangentHopfNoIntegral
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
+import TwistedFrobeniusHopf.FrobeniusComultiplicationStatements
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
 
@@ -16072,6 +16105,10 @@ import MathlibExt.CurvePieces.OrbitSum
 import MathlibExt.CurvePieces.Times
 import MathlibExt.TangentTowerEvaluation
 import MathlibExt.EndCocycleTransfer
+import MathlibExt.LaurentGroupLike
+import MathlibExt.FibredGerbe.ClassUnique
+import QOU.LiftingDescent.ChenSignatureStatements
+import HeckeTemperleyLieb.FlagStatements
 import MathlibExt.HabiroKnot.ColourSum
 import MathlibExt.HabiroKnot.Knot
 import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
@@ -16079,3 +16116,7 @@ import CompactQuantumMetrics.OqSU2CoendStatements
 import QCalculus.HabiroStatements
 import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
+import HeckeTemperleyLieb.TLModularStatements
+import MathlibExt.IharaBass.EulerStatements
+import QCalculus.HabiroCyclotomicStatements
+import MathlibExt.RibbonScaledTwist

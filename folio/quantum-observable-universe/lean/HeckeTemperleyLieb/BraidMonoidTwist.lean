@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Tactic.NoncommRing
 
@@ -72,6 +73,15 @@ theorem murphyProd_succ (k : ℕ) : murphyProd s (k + 1) = murphyProd s k * murp
 
 variable {s} {N : ℕ}
 
+/-- The two words are those of `MathlibExt.ConsecutiveWord` that start at `s₀`. -/
+theorem asc_eq : ∀ k, asc s k = ConsecutiveWord.asc s 0 k
+  | 0 => rfl
+  | k + 1 => by rw [asc, asc_eq k, ConsecutiveWord.asc_zero_succ]
+
+theorem desc_eq : ∀ k, desc s k = ConsecutiveWord.desc s 0 k
+  | 0 => rfl
+  | k + 1 => by rw [desc, desc_eq k, ConsecutiveWord.desc_zero_succ]
+
 /-- `L_k = (s_{k−1}⋯s₀)(s₀⋯s_{k−1})`; no relations needed. -/
 theorem murphy_eq_desc_asc : ∀ k, murphy s k = desc s k * asc s k
   | 0 => by simp [murphy, desc, asc]
@@ -85,11 +95,10 @@ variable (hbraid : ∀ i, i + 1 < N → s i * s (i + 1) * s i = s (i + 1) * s i 
 include hfar
 
 /-- A generator far above commutes with the descending word. -/
-theorem desc_comm : ∀ k j, k + 1 ≤ j → j < N → s j * desc s k = desc s k * s j
-  | 0, _, _, _ => by simp [desc]
-  | k + 1, j, hk, hj => by
-      simp only [desc]
-      rw [← mul_assoc, hfar j k (by omega) hj, mul_assoc, desc_comm k j (by omega) hj, mul_assoc]
+theorem desc_comm (k j : ℕ) (hk : k + 1 ≤ j) (hj : j < N) :
+    s j * desc s k = desc s k * s j := by
+  rw [desc_eq]
+  exact ConsecutiveWord.commute_desc fun i _ hi => hfar j i (by omega) hj
 
 /-- A generator `s_j` with `j ≥ k` commutes with `Δ_k`. -/
 theorem halfTwist_comm_gen : ∀ k j, k ≤ j → j < N → s j * halfTwist s k = halfTwist s k * s j
@@ -149,6 +158,16 @@ theorem murphy_comm_down : ∀ k j, j + 2 ≤ k → k ≤ N → s j * murphy s k
           _ = t * (u * B * u) * t * u := by noncomm_ring
 
 include hbraid in
+/-- The Murphy elements commute. -/
+theorem murphy_comm {k : ℕ} (hk : k ≤ N) : ∀ m, m ≤ k → Commute (murphy s m) (murphy s k)
+  | 0, _ => Commute.one_left _
+  | m + 1, hm => by
+      rcases hm.eq_or_lt with rfl | hlt
+      · exact Commute.refl _
+      · have hs : Commute (s m) (murphy s k) := murphy_comm_down hbraid hfar k m (by omega) hk
+        exact (hs.mul_left (murphy_comm hk m (by omega))).mul_left hs
+
+include hbraid in
 /-- The descending word `s_{m−1}⋯s₀` commutes with `L_k` when `m + 1 ≤ k`. -/
 theorem desc_comm_murphy : ∀ m k, m + 1 ≤ k → k ≤ N → desc s m * murphy s k = murphy s k * desc s m
   | 0, _, _, _ => by simp [desc]
@@ -206,29 +225,15 @@ variable (hbraid : ∀ i, i + 1 < N → s i * s (i + 1) * s i = s (i + 1) * s i 
   (hfar : ∀ i j, j + 2 ≤ i → i < N → s i * s j = s j * s i)
 include hfar
 
-theorem gen_comm_asc : ∀ k j, k + 1 ≤ j → j < N → s j * asc s k = asc s k * s j
-  | 0, _, _, _ => by simp [asc]
-  | k + 1, j, hk, hj => by
-      rw [asc, ← mul_assoc, gen_comm_asc k j (by omega) hj, mul_assoc, hfar j k (by omega) hj,
-        mul_assoc]
-
 include hbraid
 
 /-- Moving a generator through `s₀ ⋯ s_{p-1}` lowers its index by one. -/
-theorem gen_mul_asc (j : ℕ) : ∀ p, j + 2 ≤ p → p ≤ N → s (j + 1) * asc s p = asc s p * s j
-  | 0, h, _ => by omega
-  | p + 1, h, hp => by
-      rcases Nat.eq_or_lt_of_le h with h | h
-      · obtain rfl : p = j + 1 := by omega
-        rw [asc, asc]
-        calc s (j + 1) * (asc s j * s j * s (j + 1))
-            = (s (j + 1) * asc s j) * s j * s (j + 1) := by simp only [mul_assoc]
-          _ = asc s j * (s (j + 1) * s j * s (j + 1)) := by
-              rw [gen_comm_asc hfar j (j + 1) le_rfl (by omega)]; simp only [mul_assoc]
-          _ = asc s j * s j * s (j + 1) * s j := by
-              rw [← hbraid j (by omega)]; simp only [mul_assoc]
-      · rw [asc, ← mul_assoc, gen_mul_asc j p (by omega) (by omega), mul_assoc, mul_assoc,
-          hfar p j (by omega) (by omega)]
+theorem gen_mul_asc (j p : ℕ) (hj : j + 2 ≤ p) (hp : p ≤ N) :
+    s (j + 1) * asc s p = asc s p * s j := by
+  rw [asc_eq]
+  exact ConsecutiveWord.gen_mul_asc (Nat.zero_le j) (by omega) (hbraid j (by omega))
+    (fun i _ hi => hfar (j + 1) i (by omega) (by omega))
+    fun i hi _ => (hfar i j hi (by omega)).symm
 
 theorem descFrom_mul_asc {p : ℕ} (hp : p ≤ N) : ∀ k m, k ≤ m + 1 → m + 2 ≤ p →
     descFrom s (m + 1) k * asc s p = asc s p * descFrom s m k

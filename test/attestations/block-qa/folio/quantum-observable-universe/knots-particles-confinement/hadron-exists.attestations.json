@@ -382,6 +382,23 @@
         "reviewed_at": "2026-12-26T17:28:41.282058Z",
         "reviewed_sha": "f560f2489aa1f01f2f02c602ed27fd381def65ef",
         "evidence": "Statement re-checked at f560f2489aa: every claim (q>0 in ordered comm. ring; two left-handed trefoils sigma1^-3 linked by sigma1^-2; two components; lk=-1; non-split; E_cross=-2q^-1<0; constituents -3q^-1<0 and prime) is a conjunct of hadron_exists_stable and is argued in prf:hadron-exists, which passes this review. Non-split is the plane form in Lean; the sphere wording of def:hadron is linked by the cited Alexander 1924 / Reidemeister 1932 facts, stated as not formalised in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "933bdcdd7e4f",
+          "ts": "adf430d3f738",
+          "lean": "c27d4a4678d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:58:39.000Z",
+        "reviewed_sha": "403afa199806c781013d3a101d1ce220e8444c2f",
+        "evidence": "Read hadron-exists.md, prf:hadron-exists and hadron-exists.lean after the pure-braid rewrite (owner card 2026-12-27 14:06Z). hadron_exists_stable states, for an ordered commutative ring with 0 < q and q*qi = 1, that there is H : Hadron with H.word = negHopf (sigma_0^{-2} on 2 strands), H.word.IsPure, H.constituents = [unknot, unknot], word components = closure components = 2 = number of constituents, linkNumL (closureOnTwo H.word) = -1, not IsSplitLink, crossingEnergy = -(2*qi) and < 0. That is the .md claim: closure of the pure word sigma_0^{-2}, two unknot constituents, two components, lk = -1, non-split, energy -2 q^{-1} < 0. The proof narrative's purity step (each crossing swaps the strands, two crossings return them) is negHopf_isPure, decided on the finite strand map BraidWord.strandEnd; the energy step is crossingEnergy_neg_of_all_negative; non-split is GeomBraid.closure_negHopf_not_split. QOU.Hadron now requires word_pure, so the witness is a hadron in the sense of def:hadron. Unknottedness of each component is argued in the narrative (closure of a one-strand braid) and encoded in Lean only as Hadron.constituents being the unknot word, not as a PL statement. lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms hadron_exists_stable: propext, Classical.choice, Quot.sound (no sorryAx).",
+        "notes": "pure-braid hadron rule, new sigma_0^{-2} witness"
       }
     ],
     "proof-rater-strategy-clarity": [

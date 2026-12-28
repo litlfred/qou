@@ -56,35 +56,11 @@ variable {A : Type*} [Ring A] (g : ℕ → A)
 include hbr hfar
 
 /-- A descending layer shifts a generator one step *down* when it passes from the right:
-`cDesc a len * g (a+i+1) = g (a+i) * cDesc a len` for `i + 2 ≤ len`. -/
-theorem cDesc_nat (a : ℕ) : ∀ len i, i + 2 ≤ len →
-    cDesc g a len * g (a + i + 1) = g (a + i) * cDesc g a len := by
-  intro len
-  induction len with
-  | zero => intro i h; omega
-  | succ len ih =>
-    intro i h
-    by_cases h2 : i + 2 ≤ len
-    · have h1 : g (a + len) * g (a + i) = g (a + i) * g (a + len) :=
-        hfar (a + i) (a + len) (by omega)
-      calc cDesc g a (len + 1) * g (a + i + 1)
-          = g (a + len) * (cDesc g a len * g (a + i + 1)) := by simp only [cDesc, mul_assoc]
-        _ = g (a + len) * (g (a + i) * cDesc g a len) := by rw [ih i h2]
-        _ = g (a + i) * (g (a + len) * cDesc g a len) := by rw [← mul_assoc, h1, mul_assoc]
-        _ = g (a + i) * cDesc g a (len + 1) := by simp only [cDesc]
-    · obtain rfl : len = i + 1 := by omega
-      have hc : g (a + i + 1) * cDesc g a i = cDesc g a i * g (a + i + 1) :=
-        comm_cDesc g hfar (a + i + 1) a i (by omega)
-      have hb := hbr (a + i)
-      calc cDesc g a (i + 1 + 1) * g (a + i + 1)
-          = g (a + i + 1) * (g (a + i) * (cDesc g a i * g (a + i + 1))) := by
-            simp only [cDesc, mul_assoc, Nat.add_assoc]
-        _ = g (a + i + 1) * (g (a + i) * (g (a + i + 1) * cDesc g a i)) := by rw [← hc]
-        _ = (g (a + i + 1) * g (a + i) * g (a + i + 1)) * cDesc g a i := by
-            simp only [mul_assoc]
-        _ = (g (a + i) * g (a + i + 1) * g (a + i)) * cDesc g a i := by rw [hb]
-        _ = g (a + i) * cDesc g a (i + 1 + 1) := by
-            simp only [cDesc, mul_assoc, Nat.add_assoc]
+`desc a len * g (a+i+1) = g (a+i) * desc a len` for `i + 2 ≤ len`. -/
+theorem cDesc_nat (a len i : ℕ) (h : i + 2 ≤ len) :
+    ConsecutiveWord.desc g a len * g (a + i + 1) = g (a + i) * ConsecutiveWord.desc g a len :=
+  ConsecutiveWord.desc_mul_gen (Nat.le_add_right a i) (by omega) (hbr (a + i)).symm
+    (fun j _ hj => hfar j (a + i + 1) (by omega)) fun j hj _ => (hfar (a + i) j hj).symm
 
 /-- **Square naturality, `n` strands across `l`:** the generators of the second block
 (`n + j`, `j + 2 ≤ l`) slide through the cable to the first-block generators `j`. -/
@@ -95,10 +71,10 @@ theorem cabL_square_nat (n l : ℕ) : ∀ j, j + 2 ≤ l →
   | succ n ih =>
     intro j hj
     calc cabL g (n + 1) l * g (n + 1 + j)
-        = cabL g n l * (cDesc g n l * g (n + j + 1)) := by
+        = cabL g n l * (ConsecutiveWord.desc g n l * g (n + j + 1)) := by
           rw [show n + 1 + j = n + j + 1 by omega]; simp only [cabL, mul_assoc]
-      _ = cabL g n l * (g (n + j) * cDesc g n l) := by rw [cDesc_nat g hbr hfar n l j hj]
-      _ = (g j * cabL g n l) * cDesc g n l := by rw [← mul_assoc, ih j hj]
+      _ = cabL g n l * (g (n + j) * ConsecutiveWord.desc g n l) := by rw [cDesc_nat g hbr hfar n l j hj]
+      _ = (g j * cabL g n l) * ConsecutiveWord.desc g n l := by rw [← mul_assoc, ih j hj]
       _ = g j * cabL g (n + 1) l := by simp only [cabL, mul_assoc]
 
 /-- **(1) Square naturality for the `k`-strand cable `C = cabL g k k`:**
@@ -311,19 +287,19 @@ def probeWordRev (g : ℕ → A) (k : ℕ) : A := (((probeIdx k).reverse).map g)
 def probeNeg (ginv : ℕ → A) (k : ℕ) : A := (((probeIdx k).reverse).map ginv).prod
 
 theorem prod_range_cAsc (g : ℕ → A) (a : ℕ) :
-    ∀ r, (((List.range r).map (fun s => a + s)).map g).prod = cAsc g a r := by
+    ∀ r, (((List.range r).map (fun s => a + s)).map g).prod = ConsecutiveWord.asc g a r := by
   intro r
   induction r with
-  | zero => simp [cAsc]
+  | zero => simp [ConsecutiveWord.asc]
   | succ r ih =>
     rw [List.range_succ, List.map_append, List.map_append, List.prod_append, ih]
-    simp [cAsc]
+    simp [ConsecutiveWord.asc]
 
 theorem prod_range_cDesc (g : ℕ → A) (a : ℕ) :
-    ∀ r, ((((List.range r).reverse).map (fun s => a + s)).map g).prod = cDesc g a r := by
+    ∀ r, ((((List.range r).reverse).map (fun s => a + s)).map g).prod = ConsecutiveWord.desc g a r := by
   intro r
   induction r with
-  | zero => simp [cDesc]
+  | zero => simp [ConsecutiveWord.desc]
   | succ r ih =>
     rw [List.range_succ, List.reverse_append]
     simp only [List.reverse_singleton, List.singleton_append, List.map_cons, List.prod_cons, ih]
