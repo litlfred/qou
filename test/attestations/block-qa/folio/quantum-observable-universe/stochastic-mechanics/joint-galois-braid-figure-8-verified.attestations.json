@@ -91,6 +91,38 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6a5af9f744eb",
+          "ts": "5569b76c510a",
+          "lean": "bbadda49d4ab",
+          "lean_statement": "d1c653ebbfd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "139738675b125c4a5a64872d95d3b0ba3aee3711",
+        "notes": "Twisted identity matches the Lean ref; non-commutation stated for q^2 != 1 with a correct example."
+      },
+      {
+        "field_hash": {
+          "md": "c27af28f63ff",
+          "ts": "5569b76c510a",
+          "lean": "bbadda49d4ab",
+          "lean_statement": "d1c653ebbfd2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-ab121d28",
+          "version": "v1"
+        },
+        "reviewed_tree": "b32a1e9a80aa9544255a9e702483fc2c33025ab0",
+        "notes": "Twisted identity matches the Lean ref; link to the general law acceptable since its parts 1 and 2 use only tau(q)=q^-1."
       }
     ],
     "proof-statement-integrity": [

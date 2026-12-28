@@ -1116,6 +1116,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1995" },
   { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
@@ -1371,6 +1372,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Mostow 1968 (rigidity for hyperbolic manifolds) ───────────
   { id: "mostow1968" },
+
+  // ── Meyerhoff 1986 (Chern–Simons invariant of cusped manifolds) ─
+  { id: "meyerhoff1986" },
 
   // ── Gromov 1982 (Volume and bounded cohomology) ───────────────
   { id: "gromov1982" },
