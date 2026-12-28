@@ -2793,6 +2793,15 @@ import QOU.BringsSurface.CombinatorialRiemannHurwitz
 import QOU.BringsSurface.DegreeThreeFromQuadric
 import QOU.BringsSurface.DemazureLusztigBring
 import QOU.BringsSurface.DescartesTheorem
+import CompactQuantumMetrics.UniversesOverHopfAlgebras
+import CompactQuantumMetrics.OqSLFundamentalMaps
+import CompactQuantumMetrics.OqSLGaugeRigid
+import MathlibExt.FundamentalComoduleMaps
+import MathlibExt.GaugeTerminal
+import MathlibExt.FreeComoduleMaps
+import MathlibExt.TensorBialgebra
+import MathlibExt.BilinearFormHopf
+import MathlibExt.TorusGaugeCounterexample
 import QOU.BringsSurface.DescentComptonOrthogonalSplit
 import QOU.BringsSurface.DualFrameGaussianExponents
 import QOU.BringsSurface.EmbeddabilityClosure
