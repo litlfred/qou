@@ -24,6 +24,7 @@
     "references/shi2002",
     "references/aharonov2003"
   ],
+  "leanRef": "qou:QOU.Information.GameOfLife.q_game_of_life_every_item",
   "text": "q-game-of-life-proof.md",
   "provenance": "authored"
 }
