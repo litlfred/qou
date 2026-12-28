@@ -7,7 +7,7 @@ import MathlibExt.TraceWeightsOfAlgEquiv
 Option 2 of the `qou-kwoa` fork, completed.  The **abstract** Schur element is
 `s_λ = 1 / c_λ`, where `c_λ` is the weight of `τ` on the `λ`-block of a splitting
 `H_n(q) ≅ ∏_λ M_{d_λ}(K)`.  That is their definition, not a formula; the
-hook-length product is `schurElt`, in `BraidKnotOctonion.SchurElementSemisimple`,
+hook-length product is `schurElt`, in `BraidKnotOctonion.HeckeSchurElements`,
 and is **not** here.
 
 ## The chain

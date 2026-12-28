@@ -989,7 +989,8 @@ theorem yLambdaRecipe_steps (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partition
     rw [Finset.mem_range, List.getElem?_eq_getElem this]
     exact hpos _ (List.getElem_mem this)
 
-/-- The recipe value is the block weight `s_λ(q, q⁻¹)/(q + q⁻¹)^n` of the Markov trace. -/
+/-- The recipe value is the block weight `s_λ(q, q⁻¹)/(q + q⁻¹)^n` of the Markov trace,
+    for a partition `λ` of `n ≥ 1`, when `q² + 1 ≠ 0` and `q^{2k} ≠ 1` for `1 ≤ k ≤ n`. -/
 theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R) ^ 2 + 1 ≠ 0) (n : ℕ)
     (lam : List ℕ) (hne : lam ≠ []) (hlam : lam ∈ partitionsOf n) (hs : lam.Sorted (· ≥ ·))
     (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → (q : R) ^ (2 * k) ≠ 1) :
@@ -1050,8 +1051,11 @@ theorem yLambdaRecipe_eq_schurTwo {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R
       `tr x = Σ_{λ ⊢ n + 1} y_λ(q) · tr(x | V_λ)`,
 
     with `V_λ` the seminormal representations and `y_λ(q)` the value of the recipe. Over a commutative
-    ring in which `q` is not a root of unity the same statement, without division by hook lengths, is
-    `QOU.SchurWeyl.MarkovWeights.y_lambda_recipe`. -/
+    ring in which `1 - q^m` is a unit for every `m ≠ 0`, the same statement is
+    `QOU.SchurWeyl.MarkovWeights.y_lambda_recipe`. With the weight written as
+    `s_λ(q, q⁻¹)/(q + q⁻¹)^{n+1}`, which has no division by hook factors, it is
+    `QOU.SchurWeyl.MarkovBlockWeights.markov_trace_blocks`, and there only `[1], …, [n+1]` and
+    `q + q⁻¹` have to be units. -/
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors," Invent. Math. 92 (1988), Thm 3.6
 theorem y_lambda_recipe_correct {R : Type u} [Field R] (q : Rˣ) (h21 : (q : R) ^ 2 + 1 ≠ 0) (n : ℕ)
     (h : QOU.SchurWeyl.UniformSplitting.QIntUnits q (n + 1))

@@ -33,8 +33,8 @@ index.
 
 ## The criterion
 
-It is the classical step *"the Casimir acts on the `λ`-block by a scalar"*,
-made precise and proved.  The hook-length product for the Schur elements and the
+This file proves the classical step *"the Casimir acts on the `λ`-block by a
+scalar"*.  The hook-length product for the Schur elements and the
 Geck–Pfeiffer criterion (the algebra is semisimple exactly when they are units)
 are in `BraidKnotOctonion.SchurElementSemisimple`.
 

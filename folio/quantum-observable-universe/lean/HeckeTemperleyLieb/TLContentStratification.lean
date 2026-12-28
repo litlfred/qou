@@ -129,7 +129,7 @@ theorem numCols_and_length_of_hasContentCell {lam : Partition} {N : ℤ}
 
 /-- **The Temperley–Lieb quotient, explicitly (`N ≥ 0`).**  At the physical
     Markov parameter `X = Q^{-N}` with `Q > 1`, the Schur element of a
-    partition `lam` is nonzero iff `lam` has at most `N` columns**. So the
+    partition `lam` is nonzero iff `lam` has at most `N` columns. So the
     partitions that survive at `X = Q^{-N}` are `{lam ⊢ n : lam₁ ≤ N}`. -/
 theorem schurElement_tl_ne_zero_iff_numCols_le {Q : ℝ} (hQ : 1 < Q) {N : ℤ}
     (hN : 0 ≤ N) {lam : Partition} (hs : lam.Sorted (· ≥ ·)) :

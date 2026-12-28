@@ -86,21 +86,20 @@ theorem markov_trace_swap (A B : Hecke R q qi n) :
     OcneanuTraceAnyRing.tr q qi z n (A * B) = OcneanuTraceAnyRing.tr q qi z n (B * A) :=
   (OcneanuTraceAnyRing.ocneanuTraceFamily q qi z).tr_cyclic n A B
 
-/-- **Three-factor rotation**: `tr (A B C) = tr (B C A)`. With `A = c^{k₁}`, `B = X`, `C = c^{k₂}` it moves
-    the powers of the braiding together, which is the cyclicity step in
-    `categorical-linking-operation.md` §"Proof of Property 3". -/
+/-- **Three-factor rotation**: `tr (A B C) = tr (B C A)`. With `A = c^{k₁}`, `B = X`, `C = c^{k₂}` it reads
+    `tr (c^{k₁} X c^{k₂}) = tr (X c^{k₂} c^{k₁})`, so the powers of the braiding come together under the
+    trace. It does not give the post-trace half of property 3, which fails for some data
+    (`postTraceMultiplicative_fails`). -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 3"
 theorem markov_trace_cyclic_three_factor (A B C : Hecke R q qi n) :
     OcneanuTraceAnyRing.tr q qi z n (A * B * C) = OcneanuTraceAnyRing.tr q qi z n (B * C * A) := by
   rw [mul_assoc]
   exact markov_trace_swap q qi z n A (B * C)
 
-/-- **The cyclicity step of the trace cut** in property 4: `tr ((a b) c) = tr (c (a b))`. The change of
-    sign `k ↦ -k` in that property needs the inversion of the braiding as well, which is not a
-    statement about the trace. -/
+/-- **Cyclicity for a product of two factors**: `tr ((a b) c) = tr (c (a b))`. This does not give
+    property 4 of `categorical-linking-operation.md`: that property is false even for bar-compatible
+    traces (`traceCutSymmetric_fails`). -/
 -- Ref: [leitner2026] prop:frobenius-gram-matrix
--- Ref: [leitner2026] categorical-linking-operation.md §"Proof of Property 4"
 theorem trace_cut_cyclicity_step (a b c : Hecke R q qi n) :
     OcneanuTraceAnyRing.tr q qi z n (a * b * c) = OcneanuTraceAnyRing.tr q qi z n (c * (a * b)) :=
   markov_trace_swap q qi z n (a * b) c
@@ -243,10 +242,9 @@ theorem preLk_add (D : LinkingData R A) (k₁ k₂ : ℤ) (a b : A) :
     exhibits data for which this field is **false**, so it is a genuine
     constraint.
   * `traceCutSymmetric` — Property 4: cutting the other component
-    produces the `ι`-conjugate with reversed linking sign.  Conditional
-    on Markov-trace cyclicity (whose half is proved above as
-    `trace_cut_cyclicity_step`) *and* ribbon braiding inversion
-    `ι(c) = c⁻¹`, which is not part of `LinkingData`.
+    produces the `ι`-conjugate with reversed linking sign.  It is a
+    condition on the data: `traceCutSymmetric_fails` gives bar-compatible
+    data for which it does not hold.
   * `barCompatible` — Property 5: `ι(Lk^{(k)}(a,b)) = Lk^{(-k)}(ι a, ι b)`,
     conditional on bar-functoriality of `c` and `τ_R`.
 

@@ -253,7 +253,7 @@ theorem klInt_isKL (w : Perm (Fin (n + 1))) : IsKL ℤ n w (klInt n w) :=
   (existsUnique_int w).choose_spec.1
 
 /-- **The Kazhdan–Lusztig coefficient** `p_{y,w} ∈ ℤ[q, q⁻¹]`. In terms of the Kazhdan–Lusztig
-polynomial, `p_{y,w} = q^{ℓ(y) - ℓ(w)} P_{y,w}(q²)`. -/
+polynomial, `p_{y,w} = q^{ℓ(y) - ℓ(w)} P_{y,w}(q²)` (from the literature, not proved here). -/
 noncomputable def klPoly (y w : Perm (Fin (n + 1))) : ℤ[T;T⁻¹] :=
   (stdBasisAny (T 1 : ℤ[T;T⁻¹]) (T (-1)) n).repr (klInt n w) y
 
