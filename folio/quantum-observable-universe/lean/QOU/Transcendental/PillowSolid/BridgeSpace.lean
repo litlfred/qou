@@ -81,7 +81,7 @@ theorem bridge_space {L : ℝ} (hL : 1 ≤ L) (c : Bool) {k : ℤ × ℤ} (hk : 
           exact ⟨x.swap, x'.swap, by rw [← ss z, h]; rfl, by rw [← ss z', h']; rfl, by simpa using e⟩
         · rintro ⟨x, x', rfl, rfl, h⟩
           exact ⟨x.swap, x'.swap, rfl, rfl, by simpa using h⟩
-      rw [this]; rfl
+      rw [this]
   have C2 : ∀ z, ∀ s ∈ Icc (0 : ℝ) 1, solidNorm (endMap c s z) ≤ 1 ∧ (solidNorm (endMap c s z) = 1 ↔ s = 1) := by
     intro z s hs
     cases c
@@ -233,8 +233,10 @@ theorem bridge_space {L : ℝ} (hL : 1 ≤ L) (c : Bool) {k : ℤ × ℤ} (hk : 
       exact ⟨Quotient.mk _ x, hx⟩
   haveI : CompactSpace (Under fun _ : Pillowcase ℝ => (1 : ℝ)) := by
     refine isCompact_iff_compactSpace.1 ?_
-    have : {x : Pillowcase ℝ × ℝ | 0 ≤ x.2 ∧ x.2 ≤ 1} = univ ×ˢ Icc (0 : ℝ) 1 := by ext x; simp
-    exact this ▸ isCompact_univ.prod isCompact_Icc
+    have : IsCompact {x : Pillowcase ℝ × ℝ | 0 ≤ x.2 ∧ x.2 ≤ 1} := by
+      have e : {x : Pillowcase ℝ × ℝ | 0 ≤ x.2 ∧ x.2 ≤ 1} = univ ×ˢ Icc (0 : ℝ) 1 := by ext x; simp
+      rw [e]; exact isCompact_univ.prod isCompact_Icc
+    exact this
   haveI : CompactSpace (Bridge ℝ 0 1 k.1 k.2) := inferInstanceAs (CompactSpace (Quotient _))
   exact ⟨(cF'.isClosedEmbedding bF.1).isEmbedding.toHomeomorphOfSurjective bF.2, fun x => rfl⟩
 
