@@ -70,7 +70,7 @@ theorem eq_C {f : ℤ[T;T⁻¹]} (hf : IsIntegral ℤ f) : ∃ c : ℤ, f = Laur
   have h3 := natDegree_comp (p := P) (q := g)
   rw [h2, natDegree_zero] at h3
   rcases mul_eq_zero.1 h3.symm with h | h
-  · rw [hP.natDegree_eq_zero_iff_eq_one.1 h, one_comp] at h2; exact absurd h2 one_ne_zero
+  · rw [Polynomial.eq_one_of_monic_natDegree_zero hP h, one_comp] at h2; exact absurd h2 one_ne_zero
   · obtain ⟨c, hc⟩ := natDegree_eq_zero.1 h
     exact ⟨c, by rw [← hc, toLaurent_C]⟩
 
@@ -142,7 +142,7 @@ theorem exists_const (hp : 0 < p) (hG : G ^ (p + 1) = φ (T n) • G) (hτ : Lin
     rw [LinearMap.trace_eq_sum_trace_restrict' hint hfin hf]
     refine IsIntegral.sum _ fun μ hμ => ?_
     have h1 : LinearMap.trace L _ (B.restrict (hf μ)) = μ * finrank L (B.maxGenEigenspace μ) := by
-      have hn : IsNilpotent (B.restrict (hf μ) - algebraMap L _ μ) := by
+      have hn : IsNilpotent ((B.restrict (hf μ) : Module.End L (B.maxGenEigenspace μ)) - algebraMap L (Module.End L (B.maxGenEigenspace μ)) μ) := by
         have := End.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap B μ
         convert this using 1
       have h2 := LinearMap.isNilpotent_trace_of_isNilpotent hn

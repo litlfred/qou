@@ -147,11 +147,11 @@ theorem hookRows_sorted (m : ℕ) : (hookRows m).Pairwise (· ≥ ·) := by
 
 /-- The diagram with row lengths `2, 1, …, 1`. -/
 def hookShape (m : ℕ) : PartOf (m + 2) :=
-  ⟨YoungDiagram.ofRowLens (hookRows m) (hookRows_sorted m), by
+  ⟨YoungDiagram.ofRowLens (hookRows m) (List.sortedGE_iff_pairwise.2 (hookRows_sorted m)), by
     rw [QOU.Mathlib.card_cells_ofRowLens]; simp [hookRows, add_comm]⟩
 
 theorem rowLens_hookShape (m : ℕ) : (hookShape m).1.rowLens = hookRows m :=
-  YoungDiagram.rowLens_ofRowLens_eq_self (hw := hookRows_sorted m) fun x hx => by
+  YoungDiagram.rowLens_ofRowLens_eq_self (hw := List.sortedGE_iff_pairwise.2 (hookRows_sorted m)) fun x hx => by
     rcases List.mem_cons.1 hx with rfl | h
     · exact two_pos
     · rw [List.eq_of_mem_replicate h]; exact one_pos

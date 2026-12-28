@@ -271,7 +271,7 @@ theorem card_hasLeft (hP : IsSkew P) (hB : ¬ HasBlock P) (K : (boxGraph P).Conn
     refine Finset.card_eq_one.2 ⟨x, Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_filter.2 ⟨hx, he⟩,
       fun y hy => ?_⟩⟩
     exact end_unique hP (Finset.mem_filter.1 hy).1 hx (Finset.mem_filter.1 hy).2 he
-  have h3 := Finset.filter_card_add_filter_neg_card_eq_card (s := (strip P K).filter fun b => ¬ HasUp P b)
+  have h3 := Finset.card_filter_add_card_filter_not (s := (strip P K).filter fun b => ¬ HasUp P b)
     (fun b => b.right ∈ P)
   rw [Finset.filter_filter, Finset.filter_filter] at h3
   rw [h1, ← h3, ← h2]
@@ -283,8 +283,8 @@ theorem card_hasUp (hP : IsSkew P) (hB : ¬ HasBlock P) (K : (boxGraph P).Connec
   have h1 := card_hasLeft hP hB K
   rw [← card_cols hP] at h1
   rw [← card_rows hP]
-  have h2 := Finset.filter_card_add_filter_neg_card_eq_card (s := strip P K) (HasLeft P)
-  have h3 := Finset.filter_card_add_filter_neg_card_eq_card (s := strip P K) (HasUp P)
+  have h2 := Finset.card_filter_add_card_filter_not (s := strip P K) (HasLeft P)
+  have h3 := Finset.card_filter_add_card_filter_not (s := strip P K) (HasUp P)
   omega
 
 /-- A product over the shape is the product over the components of the products over the strips. -/
