@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-12-28T02:23:37Z
+updated_at: 2026-12-28T03:07:49Z
 parent: c7vs
 ---
 
@@ -53,3 +53,5 @@ Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeL
 Working on the three open steps: continuation up to the gap, singularity, Stokes constant 3. Route: J_m(tau) = state integral at shift m/b, b^2 = tau. J_1 + J_-1 = J_0 (difference equation); the lateral sums are J_0 + J_-1 and J_0 + J_1, and they add to 3 J_0. Then a Cauchy integral over three sectors. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 2026-12-28 02:25Z: the Lean proof is complete on branch claude/figure-eight-borel-2026-12-28 (issue #21098): figureEight_borel_singularity. Borel transform converges for |zeta| < V/pi, pole plus logarithm at V/pi, Stokes constant 3, leading coefficient 3^(-1/4). Checks and paper text next. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+PR #21151 opened and handed to the merge thread at head e42159ab53 (owner card 2026-12-28 03:07Z). Lean figureEight_borel_singularity, paper thm:figure-eight-borel-singularity. Close when merged.
