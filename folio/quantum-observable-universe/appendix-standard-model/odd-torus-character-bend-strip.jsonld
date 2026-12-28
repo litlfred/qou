@@ -30,7 +30,7 @@
     "mass-ratio",
     "no-go"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21",
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.bend_strip_every_item",
   "text": "odd-torus-character-bend-strip.md",
   "provenance": "authored"
 }

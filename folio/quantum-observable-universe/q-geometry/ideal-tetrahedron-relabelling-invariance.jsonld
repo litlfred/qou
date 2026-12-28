@@ -29,7 +29,7 @@
     "shape-parameter",
     "law-of-sines"
   ],
-  "leanRef": "qou:QOU.MathlibExt.IdealTetrahedron.volume_rotate",
+  "leanRef": "qou:QOU.MathlibExt.relabelling_every_item",
   "text": "ideal-tetrahedron-relabelling-invariance.md",
   "provenance": "authored"
 }

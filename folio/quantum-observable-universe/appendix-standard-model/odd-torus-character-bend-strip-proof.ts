@@ -5,5 +5,5 @@ export default proof({
   of: "prop:odd-torus-character-bend-strip",
   title: "Proof: The characters of three odd torus knots bend by less than 25/21",
   uses: ["prop:odd-torus-character-bend-strip"],
-  lean: { ref: "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_bend_strip_and_chebyshev_exact" },
+  lean: { ref: "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.bend_strip_every_item" },
 });

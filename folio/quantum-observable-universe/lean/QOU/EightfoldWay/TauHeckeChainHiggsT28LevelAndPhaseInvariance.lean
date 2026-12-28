@@ -426,4 +426,38 @@ class BarEvenMassFactorAndCpReadingPremise (R : Type*) [CommRing R] where
   rhoMirror : R
   rho_bar_even : rhoParticle = rhoMirror
 
+/-- **Every item of the page on the bend strip.** Let `χ n = q ^ n − q⁻¹ ^ n` and `h = q − q⁻¹`. For
+odd `n`, `χ n` is the sum of the `n`-th powers of the two characters `q` and `−q⁻¹`, for which the
+quadratic relation of the Hecke algebra holds. (1) The two identities over every commutative ring.
+(2) The order of `χ 3, χ 5, χ 7` and the strip, for `q > 1` in a strictly ordered ring. (3) The
+values at `w, w + 2, w + 4` of a sum of two positive exponentials are log-convex. -/
+theorem bend_strip_every_item :
+    (∀ {R : Type*} [CommRing R] (q : Rˣ),
+      let χ : ℕ → R := fun n => (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n
+      let h : R := q - ((q⁻¹ : Rˣ) : R)
+      (∀ x : R, x = q ∨ x = -((q⁻¹ : Rˣ) : R) → x ^ 2 = h * x + 1) ∧
+      (∀ n : ℕ, Odd n → (q : R) ^ n + (-((q⁻¹ : Rˣ) : R)) ^ n = χ n) ∧
+      χ 5 ^ 2 - χ 3 * χ 7 = ((q : R) ^ 2 - ((q⁻¹ : Rˣ) : R) ^ 2) ^ 2 ∧
+      25 * χ 3 * χ 7 - 21 * χ 5 ^ 2
+        = h ^ 4 * (4 * h ^ 6 + 40 * h ^ 4 + 140 * h ^ 2 + 175)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q : Rˣ), 1 < (q : R) →
+      let χ : ℕ → R := fun n => (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n
+      0 < χ 3 ∧ χ 3 < χ 5 ∧ χ 5 < χ 7 ∧ χ 3 * χ 7 < χ 5 ^ 2 ∧
+        21 * χ 5 ^ 2 < 25 * χ 3 * χ 7) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (c d g u : R),
+      0 ≤ c → 0 ≤ d → 0 < g → 0 < u →
+      let x : ℕ → R := fun w => c * g ^ w + d * u ^ w
+      ∀ w, x (w + 2) ^ 2 ≤ x w * x (w + 4)) := by
+  refine ⟨fun {R} _ q => ?_, fun {R} _ _ _ q hq => ?_, fun {R} _ _ _ c d g u hc hd hg hu => ?_⟩
+  · have e := q.mul_inv
+    obtain ⟨-, h2, h3⟩ := h2_lepton_bend_strip_and_chebyshev_exact e
+    refine ⟨?_, fun n hn => ?_, h2, h3⟩
+    · rintro x (rfl | rfl)
+      · linear_combination e
+      · linear_combination e
+    · change _ = (q : R) ^ n - ((q⁻¹ : Rˣ) : R) ^ n
+      rw [hn.neg_pow, sub_eq_add_neg]
+  · exact h2_lepton_character_bend_lt_25_over_21 q.mul_inv hq
+  · exact fun w => (two_mode_log_convexity_commring_exclusion c d g u hc hd hg hu w).2
+
 end QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance

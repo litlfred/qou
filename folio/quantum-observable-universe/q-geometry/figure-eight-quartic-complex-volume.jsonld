@@ -25,7 +25,7 @@
     "figure-eight",
     "deformed-volume"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightQuarticCoefficient.a₄_eq_neg_v₃_div_eight",
+  "leanRef": "qou:QOU.Knot.FigureEightQuarticCoefficient.quartic_every_item",
   "text": "figure-eight-quartic-complex-volume.md",
   "provenance": "authored"
 }

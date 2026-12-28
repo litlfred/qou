@@ -27,7 +27,7 @@
     "two-row",
     "no-second-su2"
   ],
-  "leanRef": "qou:QOU.Observations.RydbergContentLadder.murphyProd_twoRow_pauli",
+  "leanRef": "qou:QOU.Observations.RydbergContentLadder.content_ladder_every_item",
   "text": "rydberg-content-ladder.md",
   "provenance": "authored"
 }

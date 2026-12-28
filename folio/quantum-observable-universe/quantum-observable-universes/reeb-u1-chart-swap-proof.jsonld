@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap"
   ],
+  "leanRef": "qou:QOU.Transcendental.QuantumGroup.ReebChartSwapCircle.reeb_chart_swap_every_item",
   "text": "reeb-u1-chart-swap-proof.md",
   "provenance": "authored"
 }

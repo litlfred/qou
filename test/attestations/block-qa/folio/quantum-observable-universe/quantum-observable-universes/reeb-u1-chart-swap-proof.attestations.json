@@ -715,6 +715,24 @@
         "evidence": "Full-context read of the block (proof, four steps + explicit-parameterisation corollary). reads aloud without stalling; proof, four steps + explicit-parameterisation corollary.",
         "notes": "clean"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "71b12eb919c0",
+          "ts": "55b8145f08d4",
+          "lean": "a0ee9c0429d8",
+          "lean_statement": "74c4a3e78b7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b00aec6b0f5eb1d607d1476ae6fd7834e33caf34",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
     ]
   }
 }

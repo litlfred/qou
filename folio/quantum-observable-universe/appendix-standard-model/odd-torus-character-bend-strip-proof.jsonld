@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-odd-torus-character-bend-strip"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_bend_strip_and_chebyshev_exact",
+  "leanRef": "qou:QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.bend_strip_every_item",
   "text": "odd-torus-character-bend-strip-proof.md",
   "provenance": "authored"
 }

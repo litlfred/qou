@@ -26,7 +26,7 @@
     "generations",
     "key-result"
   ],
-  "leanRef": "qou:QOU.StandardModel.QuarkWords.up_mem_of_down_mem",
+  "leanRef": "qou:QOU.StandardModel.QuarkWords.top_row_every_item",
   "text": "quark-top-row-from-weight-symmetry.md",
   "provenance": "authored"
 }

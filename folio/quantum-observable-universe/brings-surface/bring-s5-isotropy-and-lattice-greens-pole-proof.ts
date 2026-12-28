@@ -10,7 +10,7 @@ export default proof({
     "thm:hyperelliptic-z5-classification",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65.decaying_greens_mode_step_ratio_and_uniqueness",
+    ref: "qou:QOU.StandardModel.BringS5IsotropyEveryItem.bring_isotropy_green_every_item",
     validation: "leanok",
   },
   authorNotes: [

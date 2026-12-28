@@ -9,11 +9,12 @@ export default proposition({
   title: "The colour point of the Ocneanu trace keeps three rows and the colour singlet",
   uses: ["prop:sm-colour-schur-weyl-commutant", "prop:quantum-schur-weyl-duality"],
   lean: {
-    ref: "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
+    ref: "qou:QOU.SchurWeyl.colour_point_every_item",
   },
   cites: ["wenzl1988", "orellana1998", "crampe-poulain-dandecy2020"],
   tags: ["appendix", "standard-model", "color", "hecke", "markov-trace"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.SchurWeyl.colour_point_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21250." },
     {
       kind: "status",
       date: "2026-12-23",
