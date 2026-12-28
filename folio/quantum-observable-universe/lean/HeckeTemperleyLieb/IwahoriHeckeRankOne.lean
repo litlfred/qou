@@ -57,9 +57,9 @@ No invariant forbade the inverse; only the obvious lemma did not apply.
 
 ## What this still does NOT do
 
-**This file does not, and cannot, discharge `WenzlCriterion`.**  The consumer
-`QOU.Information.PNeqNpEquivalence.counting_faithfulness_of_one_lt` instantiates
-the cited layer's `semisimple` parameter at `(∀ n, ss n)` — *every* rank — and
+**This file does not prove semisimplicity at every rank.**  That is
+`BraidKnotOctonion.HeckeSemisimpleCriterion`. Its consumer
+`counting_faithfulness_hecke` needs *every* rank, because
 Jaeger–Vertigan–Welsh genuinely needs unbounded rank, since the `#P`-hard link
 family has unboundedly many strands.  No finite collection of proved ranks
 entails a `∀ n` statement.  See
