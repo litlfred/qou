@@ -55,7 +55,8 @@ theorem exists_subalgebra_of_finrank_three {M : Type} [TopologicalSpace M] [Char
       lie_mem' := fun {a b} ha _ => by
         change φ ⁅a, b⁆ 2 = 0
         rw [LieEquiv.map_lie, Triple.lie_apply, show φ a 2 = 0 from ha, zero_lie] }
-  refine ⟨L', j ∘ₗ (L'.incl : L' →ₗ[ℝ] L), ⟨fun a => hj.mem _, fun a b => hj.lie _ _⟩, inj.comp Subtype.val_injective,
+  refine ⟨L', j ∘ₗ (L'.incl : L' →ₗ[ℝ] L), ⟨fun a => hj.mem _, fun a b => hj.lie _ _⟩,
+    inj.comp Subtype.val_injective,
     fun v => ?_, ?_⟩
   · obtain ⟨a, ha⟩ := sur v
     let d : L := φ.symm (fun _ => φ a 2 : Triple (So3 ℝ))
