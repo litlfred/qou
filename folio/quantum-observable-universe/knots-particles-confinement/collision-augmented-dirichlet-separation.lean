@@ -1,6 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import ToricConicOpt.ElectricalCollisionSaddle
-
+import QOU.Electrical.ElectricalCollisionSaddle
 /-!
 # Content-Block Formalisation: `prop:collision-augmented-dirichlet-separation`
 

@@ -19996,9 +19996,9 @@
   },
   "MathlibExt.Electrical.CartanMaxwellContinuumLimit": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.CartanMaxwellContinuumLimit",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.CartanMaxwellContinuumLimit",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.CellDiracBridge": {
    "lib": "MathlibExt",
@@ -20020,33 +20020,33 @@
   },
   "MathlibExt.Electrical.ConstructiveStrataClassification": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.ConstructiveStrataClassification",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.ConstructiveStrataClassification",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.DiracConeAbsorbance": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.DiracConeAbsorbance",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeAbsorbance",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.DiracConeCount": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.DiracConeCount",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeCount",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.DiracConeGoldenRule": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.DiracConeGoldenRule",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeGoldenRule",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.DoubletChargeTrace": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.DoubletChargeTrace",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.DoubletChargeTrace",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.EfficientPerm": {
    "lib": "MathlibExt",
@@ -20236,27 +20236,27 @@
   },
   "MathlibExt.Electrical.FacetBrocardSpiral": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.FacetBrocardSpiral",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetBrocardSpiral",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.FacetSqrt3Flip": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.FacetSqrt3Flip",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetSqrt3Flip",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.FacetSqrt3FlipEnergy": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.FacetSqrt3FlipEnergy",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetSqrt3FlipEnergy",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.FacetStellarCotan": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.FacetStellarCotan",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetStellarCotan",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.ForestExpansion": {
    "lib": "MathlibExt",
@@ -20284,9 +20284,9 @@
   },
   "MathlibExt.Electrical.HoneycombGapless": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.HoneycombGapless",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.HoneycombGapless",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.IncoherentTransmission": {
    "lib": "MathlibExt",
@@ -20374,21 +20374,21 @@
   },
   "MathlibExt.Electrical.MarkovKron": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.MarkovKron",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.MarkovKron",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.MarkovKronBlock": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.MarkovKronBlock",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.MarkovKronBlock",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.MarkovKronLadder": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.MarkovKronLadder",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.MarkovKronLadder",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.MatrixTree": {
    "lib": "MathlibExt",
@@ -20560,15 +20560,15 @@
   },
   "MathlibExt.Electrical.TetFlipWindow": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.TetFlipWindow",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.TetFlipWindow",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.TopologicalFoldingRebound": {
    "lib": "MathlibExt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.Electrical.TopologicalFoldingRebound",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.TopologicalFoldingRebound",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "MathlibExt.Electrical.VacuumPrinciples": {
    "lib": "MathlibExt",
@@ -179794,9 +179794,9 @@
   },
   "ToricConicOpt.ElectricalCollisionSaddle": {
    "lib": "ToricConicOpt",
-   "target": "ElectricalNetworks",
-   "new": "ElectricalNetworks.ElectricalCollisionSaddle",
-   "why": "core library"
+   "target": "QOU",
+   "new": "QOU.Electrical.ElectricalCollisionSaddle",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "ToricConicOpt.FusionResonance": {
    "lib": "ToricConicOpt",

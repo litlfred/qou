@@ -36,6 +36,10 @@ LIBS = ["MathlibExt", "QCalculus", "TwistedFrobeniusHopf", "ToricConicOpt",
 CORE_LIBS = set(LIBS) - {"QOU"}
 # Prefixes inside QOU that were always meant as core (Mathlib extensions).
 CORE_PREFIXES = ("QOU.MathlibExt", "QOU.Transcendental.MathlibExt")
+# Prefixes inside QOU the owner keeps in the paper even when model-free by the
+# vocabulary test: QOU.Electrical holds the 17 QOU-specific network modules moved
+# back from ElectricalNetworks (volume-structure card, 2026-12-28).
+PAPER_PREFIXES = ("QOU.Electrical.",)
 BASE_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
               "ProofWidgets", "ImportGraph", "Plausible", "LeanSearchClient"}
 
@@ -160,6 +164,10 @@ def plan():
     rows = {}
     for m in sorted(mods):
         cur_lib = m.split(".")[0]
+        if m.startswith(PAPER_PREFIXES):
+            rows[m] = {"lib": cur_lib, "target": "QOU", "new": m,
+                       "why": "paper: QOU model content (volume-structure card, 2026-12-28)"}
+            continue
         if m not in core:
             why = "sorry" if re.search(r"\bsorry\b", strip(src[m])) else (
                 "imports a paper module" if any(x in mods and x not in core for x in imp[m])

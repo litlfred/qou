@@ -1307,8 +1307,8 @@ import MathlibExt.DualQuasiBialgebra.Quasitriangular
 import MathlibExt.DualQuasiBialgebra.Twist
 import MathlibExt.DualSurjective
 import MathlibExt.Electrical.AlternatingContraction
-import MathlibExt.Electrical.CartanMaxwellContinuumLimit
-import MathlibExt.Electrical.ConstructiveStrataClassification
+import QOU.Electrical.CartanMaxwellContinuumLimit
+import QOU.Electrical.ConstructiveStrataClassification
 import MathlibExt.Electrical.EfficientPerm
 import MathlibExt.Electrical.ElectricalBigCell
 import MathlibExt.Electrical.ElectricalCellRegular
@@ -1343,7 +1343,7 @@ import MathlibExt.Electrical.SerreRoots
 import MathlibExt.Electrical.SerreStrings
 import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.StarTriangleResponse
-import MathlibExt.Electrical.TopologicalFoldingRebound
+import QOU.Electrical.TopologicalFoldingRebound
 import MathlibExt.EmbeddingLocalHomology
 import MathlibExt.EndDeterminant
 import MathlibExt.EndEntries
@@ -16119,7 +16119,7 @@ import QOU.VariationalBicomplex.PointDerivationLeibniz
 import QOU.VariationalBicomplex.UniversalCalculusContraction
 import QOU.VariationalBicomplex.WeylAveraging
 import ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty
-import ToricConicOpt.ElectricalCollisionSaddle
+import QOU.Electrical.ElectricalCollisionSaddle
 import ToricConicOpt.FusionResonance
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure

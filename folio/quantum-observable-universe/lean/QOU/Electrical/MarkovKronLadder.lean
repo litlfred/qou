@@ -1,5 +1,4 @@
-import ElectricalNetworks.MarkovKron
-
+import QOU.Electrical.MarkovKron
 /-!
 # The traced inverse of a new-strand pivot, in exact spectral form, and the ladder
 

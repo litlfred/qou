@@ -1,5 +1,4 @@
-import ElectricalNetworks.MarkovKron
-
+import QOU.Electrical.MarkovKron
 /-!
 # The Markov trace and Kron reduction of a block
 

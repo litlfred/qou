@@ -10,7 +10,7 @@ This file is the reading order of the Lean library `ElectricalNetworks` (Lake li
 
 Within a chapter, modules keep the import order of `lean-library-ingest` (revision `57031e895f`). The import outline is in `outline.md` beside this file; it is a fallback, not the book: the library's single directory gives it 119 one-module chapters.
 
-Coverage: 120 modules; 103 placed, 17 unplaced.
+Coverage: the library had 120 modules when this file was written; 103 are placed below and 17 moved to the paper (last section).
 
 ## Part I. Networks and their laws
 
@@ -230,32 +230,6 @@ Coverage: 120 modules; 103 placed, 17 unplaced.
 - `ElectricalNetworks.KahlerDiracLattice`: The Kähler–Dirac operator on the cubical lattice, in difference-operator form
 - `ElectricalNetworks.KahlerDiracOddPair`: The Kähler–Dirac lattice operator is an odd Dirac operator
 
-## Unplaced
+## Moved to the paper
 
-These modules fit no heading above. They are grouped, flagged, and not narrated until the owner decides where they live. Most are about QOU's own objects rather than electrical networks in general, so the paper-light rule suggests moving them back to the paper.
-
-### Physics comparison files (Dirac cones, Landauer factor). Candidates to return to the QOU paper.
-
-- `ElectricalNetworks.DiracConeCount`: Four Dirac cones: `e²/(16ħ)` each give `e²/(4ħ)`
-- `ElectricalNetworks.DiracConeGoldenRule`: Golden-rule step of the Dirac-cone conductivity
-- `ElectricalNetworks.DiracConeAbsorbance`: Dirac-cone optical conductivity and the absorbance `π α`
-- `ElectricalNetworks.HoneycombGapless`: The honeycomb tight-binding band function has a zero (graphite has no gap)
-- `ElectricalNetworks.DoubletChargeTrace`: Which doublet carries Landauer's factor two (owner review, 2026-12-13, gap B)
-
-### Files about the QOU model's own objects (chiral q-tetrahedron, Hecke-tower Markov trace, collision and folding mechanics, the electroweak continuum limit). Candidates to return to the QOU paper.
-
-- `ElectricalNetworks.FacetStellarCotan`: Stellar 1 → 3 refinement of a triangular facet: cotangent (P1) identities
-- `ElectricalNetworks.FacetBrocardSpiral`: The equal-pitch (q-spiral) rule for a cotangent facet: the Brocard angle is forced
-- `ElectricalNetworks.FacetSqrt3Flip`: The √3 flip mesh of the chiral q-tetrahedron has positive cotangent weights for every q
-- `ElectricalNetworks.FacetSqrt3FlipEnergy`: Energy lost by the √3 hinge flip of the chiral q-tetrahedron
-- `ElectricalNetworks.TetFlipWindow`: The tetrahedron flip pairs opposite edges; the window element of a matrix block
-- `ElectricalNetworks.MarkovKron`: The Markov trace and non-abelian Kron reduction
-- `ElectricalNetworks.MarkovKronBlock`: The Markov trace and Kron reduction of a block
-- `ElectricalNetworks.MarkovKronLadder`: The traced inverse of a new-strand pivot, in exact spectral form, and the ladder
-- `ElectricalNetworks.ElectricalCollisionSaddle`: Electrical Collision Saddle, Kennelly Invariance, Augmented Dirichlet Lift, & Rebound Force
-- `ElectricalNetworks.TopologicalFoldingRebound`: Topological Folding, Network Pleating, and Two-Stage Fold-Then-Rebound Mechanics
-- `ElectricalNetworks.CartanMaxwellContinuumLimit`: Electroweak Cartan Projection and Discrete-to-Continuum Reeb Hodge–Maxwell Limit
-
-### Bookkeeping file (a bean resolution, not a subject).
-
-- `ElectricalNetworks.ConstructiveStrataClassification`: Constructive Strata & Base-Ring Classification of Discrete Electrical Network Theory
+The first draft of this file listed 17 modules here as Unplaced: they are about QOU's own objects (Dirac cones and Landauer's factor, the chiral q-tetrahedron facets, the Hecke-tower Markov trace, collision and folding mechanics, the electroweak continuum limit, and a bean-resolution file) rather than about networks in general. On the volume-structure card of 2026-12-28 (option C) they moved to the paper, under `QOU/Electrical/` in the `QOU` library, and this volume does not narrate them. `scripts/lean-placement-plan.py` keeps them there (`PAPER_PREFIXES`).
