@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Series.ExpSgn
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Series.ThetaEq
 
 /-!

@@ -11366,6 +11366,7 @@ import QOU.Transcendental.MathlibExt.BringPeriodStabilizer
 import QOU.Transcendental.MathlibExt.BringPeriodUnique
 import QOU.Transcendental.MathlibExt.BringPoincareHopf
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros
+import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Evaluation.ConvergesToEvl
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Evaluation.EvlEq
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Evaluation.EvlIsBigO
 import QOU.Transcendental.MathlibExt.BringSchottkyZeros.Evaluation.EvlLe

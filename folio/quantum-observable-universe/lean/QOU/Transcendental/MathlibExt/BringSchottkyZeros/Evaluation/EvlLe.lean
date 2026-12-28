@@ -23,14 +23,16 @@ noncomputable section
 /-- A series that begins with the exponent `N` is `O(z ^ N)`. -/
 theorem evl_le {f : convS} {N : ℕ} (h : X ^ N ∣ (f : PowerSeries ℤ)) :
     ∃ C, ∀ z : ℂ, ∀ hz : ‖z‖ < 1, ‖z‖ ≤ 1 / 2 → ‖evl z hz f‖ ≤ C * ‖z‖ ^ N := by
-  have ha : ∀ n < N, coeff n (f : PowerSeries ℤ) = 0 := X_pow_dvd_iff.1 h
+  obtain ⟨f, F, hF⟩ := f
+  have ha : ∀ n < N, coeff n f = 0 := X_pow_dvd_iff.1 h
   have hr : ‖(1 / 2 : ℂ)‖ < 1 := by norm_num
-  have hs := (f.2.choose_spec _ hr).summable.norm
-  refine ⟨(∑' n, ‖((coeff n (f : PowerSeries ℤ) : ℤ) : ℂ) * (1 / 2) ^ n‖) * 2 ^ N,
+  have hs := (hF _ hr).summable.norm
+  refine ⟨(∑' n, ‖((coeff n f : ℤ) : ℂ) * (1 / 2) ^ n‖) * 2 ^ N,
     fun z hz h2 => ?_⟩
-  have hv : HasSum _ (evl z hz f) := f.2.choose_spec z hz
-  have hle : ∀ n, ‖((coeff n (f : PowerSeries ℤ) : ℤ) : ℂ) * z ^ n‖ ≤
-      ‖((coeff n (f : PowerSeries ℤ) : ℤ) : ℂ) * (1 / 2) ^ n‖ * (2 ^ N * ‖z‖ ^ N) := fun n => by
+  have hv : HasSum (fun n => ((coeff n f : ℤ) : ℂ) * z ^ n) (evl z hz ⟨f, F, hF⟩) := by
+    rw [evl_eq hz hF]; exact hF z hz
+  have hle : ∀ n, ‖((coeff n f : ℤ) : ℂ) * z ^ n‖ ≤
+      ‖((coeff n f : ℤ) : ℂ) * (1 / 2) ^ n‖ * (2 ^ N * ‖z‖ ^ N) := fun n => by
     rcases lt_or_ge n N with hn | hn
     · simp [ha n hn]
     · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
