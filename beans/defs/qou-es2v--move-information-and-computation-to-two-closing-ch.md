@@ -1,0 +1,18 @@
+---
+# qou-es2v
+title: Move information and computation to two closing chapters of Volume I (issue 21446)
+status: in-progress
+type: feature
+priority: high
+created_at: 2026-12-28T22:38:53Z
+updated_at: 2026-12-28T22:38:53Z
+---
+
+Owner approval 2026-12-28 22:32Z, card cmsg_01H9cBvdoT3vcjHkS7QAyTqg2WBYQMLBgGLBzVLuhquEaC, option 'Approve, Information first'. Issue https://github.com/litlfred/qou/issues/21446. Plan https://claude.ai/artifact/SEqREPDFXzyFf2VELnRRhh.
+
+- [ ] Information chapter (16 results), branch claude/project-thread-wzqxy9
+- [ ] Computation: normal forms, confinement, binding, circuits
+- [ ] Computation: electrical networks, after PR 21410
+- [ ] Computation: finite duality
+- [ ] Volume II: one-line applications in place of moved proofs
+- [ ] After the Lean 4.35 port: path comments in QOU/Core/ObservableSubcategory.lean and QOU/InformationTheory/{ComputationalHorizon,JetHorizonTransfer,p_bandwidth_bound}.lean
