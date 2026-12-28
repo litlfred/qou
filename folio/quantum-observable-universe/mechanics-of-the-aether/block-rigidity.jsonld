@@ -19,7 +19,7 @@
     "derivation",
     "Wedderburn"
   ],
-  "leanRef": "qou:QOU.Information.block_rigidity",
+  "leanRef": "qou:QOU.GoldmanIwahori.block_rigidity_every_item",
   "text": "block-rigidity.md",
   "provenance": "authored"
 }

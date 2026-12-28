@@ -24,7 +24,7 @@
     "malcev",
     "lie-algebra"
   ],
-  "leanRef": "qou:QOU.MassTheory.Backing.PhotonVertexLieInvisible.photon_vertex_lie_invisible",
+  "leanRef": "qou:HeckeTemperleyLieb.PhotonVertexAugmentation.photon_vertex_lie_invisible_every_item",
   "text": "photon-vertex-lie-invisible.md",
   "provenance": "authored"
 }
