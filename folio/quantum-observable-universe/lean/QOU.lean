@@ -196,6 +196,14 @@ import BraidKnotOctonion.OS.Letters
 import BraidKnotOctonion.OS.Monoidal
 import BraidKnotOctonion.OS.MortonAnnulus
 import BraidKnotOctonion.OS.MortonPowerSums
+import BraidKnotOctonion.OS.LukacMeridian
+import BraidKnotOctonion.OS.LukacIdempotent
+import BraidKnotOctonion.HabiroReducedJones
+import MathlibExt.CrossedGroupoidDefinitions
+import MathlibExt.TetrahedronIndex.Definition
+import MathlibExt.FibredGerbe.CentralExtensionDefinition
+import MathlibExt.FundamentalGroupProd
+import MathlibExt.KLDiagram
 import BraidKnotOctonion.OS.NonVacuity
 import BraidKnotOctonion.OS.Ribbon
 import BraidKnotOctonion.OS.Rotate

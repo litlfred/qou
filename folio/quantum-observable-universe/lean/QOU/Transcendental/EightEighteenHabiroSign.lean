@@ -33,7 +33,7 @@ apply to `8₁₈` through its Habiro expansion. The roots of `x² − 3x + 1` a
 
 Audit: `docs/audits/2026-11-27-knot-volume-conjecture.md` §4 (Q4).
 
--- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Invent. Math. 171 (2008), Thm 4.2 (cyclotomic expansion of the coloured Jones polynomial)
+-- Ref: [habiro2008] Habiro, "A unified Witten–Reshetikhin–Turaev invariant for integral homology spheres", Invent. Math. 171 (2008), Section 6.2, formula (6.5) (cyclotomic expansion of the coloured Jones polynomial)
 -- Ref: [arxiv-2209.06973v1] §5, R-matrix state model of the coloured Jones polynomial
 
 Archimedean step: T3 `c1EightEighteen_exp`. The remaining 3 statement(s) of this file are one per module in the `EightEighteenHabiroSign/` chain; import `QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev` for all of them.

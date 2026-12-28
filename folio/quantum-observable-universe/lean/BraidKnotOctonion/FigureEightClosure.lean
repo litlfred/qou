@@ -17,8 +17,8 @@ clasp `X̄`, and what is left is a trace on `V ⊗ V` of `Ř² X̄` with the wei
 (`trace_kInvK`). On the summands of `V ⊗ V` the operators `Ř²` and `X̄` are scalars, and they are the scalars of `Ř⁻²` and `X`
 with `s` and `s⁻¹` exchanged. That is the sum already computed for the twist knot.
 
--- Ref: [habiro2008]
 -- Ref: [masbaum2003] Theorem 5.1
+-- Ref: [habiro2008] Section 6.2
 -/
 
 set_option autoImplicit false
