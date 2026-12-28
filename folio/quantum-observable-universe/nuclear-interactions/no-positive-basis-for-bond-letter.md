@@ -1,4 +1,4 @@
-*Let $K$ be an ordered field, $q \in K$ with $q > 0$, and $d = q + q^{-1}$. On $K^2$ let*
+*Let $K$ be an ordered commutative ring, $q \in K$ a unit with $q > 0$, and $d = q + q^{-1}$. On $K^2$ let*
 $$
   e_1 = \begin{pmatrix} d & 1 \\ 0 & 0 \end{pmatrix}, \qquad
   e_2 = \begin{pmatrix} 0 & 0 \\ 1 & d \end{pmatrix}, \qquad

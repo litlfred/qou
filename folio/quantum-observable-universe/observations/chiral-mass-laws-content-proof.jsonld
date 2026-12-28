@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-chiral-mass-laws-content"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.PionKaonMassLaws.pair_form_iff",
+  "leanRef": "qou:QOU.EightfoldWay.PionKaonMassLaws.chiral_mass_laws_every_item",
   "text": "chiral-mass-laws-content-proof.md",
   "provenance": "authored"
 }

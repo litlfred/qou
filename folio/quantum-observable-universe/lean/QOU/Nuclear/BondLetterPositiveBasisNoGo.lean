@@ -14,11 +14,11 @@ The bond letters are `V(s) = σ_s σ_{s+1}⁻¹` with `σ = q - e`, `σ⁻¹ = q
 `σ - σ⁻¹ = h = q - q⁻¹`, loop value `d = q + q⁻¹`). On the two-dimensional `(2,1)` block of `TL_3`
 (the `p21` nucleon block) the generators act by `e₁ = !![d, 1; 0, 0]`, `e₂ = !![0, 0; 1, d]`.
 
-What this file proves, over a commutative ring and then over an ordered field:
+What this file proves, over a commutative ring and then over an ordered commutative ring:
 
 * `trace_V`: the `(2,1)` character of one letter is `tr V = 1 - q² - q⁻² = -(1 + h²)`, and
-  `det V = 1`; so `tr V < 0` for every real `q > 0`.
-* `trace_nonneg_of_cone`: a nonnegative combination of matrices with nonnegative trace has
+  `det V = 1`; so `tr V < 0` in every ordered commutative ring.
+* A nonnegative combination of matrices with nonnegative trace has
   nonnegative trace. Hence (`V_not_in_cone`) no basis whose members have nonnegative `(2,1)`
   character can expand a letter `V(s)` with nonnegative coefficients.
 * The Temperley–Lieb diagram basis `1, e₁, e₂, e₁e₂, e₂e₁` and the Kazhdan–Lusztig basis
@@ -138,7 +138,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A nonnegative combination of matrices with nonnegative trace has nonnegative trace. -/
 theorem trace_nonneg_of_cone {ι : Type*} (s : Finset ι) (b : ι → Matrix (Fin 2) (Fin 2) K)
@@ -148,21 +148,21 @@ theorem trace_nonneg_of_cone {ι : Type*} (s : Finset ι) (b : ι → Matrix (Fi
   exact Finset.sum_nonneg fun i hi => by
     rw [Matrix.trace_smul, smul_eq_mul]; exact mul_nonneg (hc i hi) (hb i hi)
 
-/-- One bond letter has negative `(2,1)` character at every real `q > 0`. -/
-theorem trace_V_neg (q : K) (hq : 0 < q) : (V q q⁻¹).trace < 0 := by
-  rw [trace_V_eq_neg q q⁻¹ (mul_inv_cancel₀ hq.ne')]
-  have : 0 ≤ (q - q⁻¹) ^ 2 := sq_nonneg _
+/-- One bond letter has negative `(2,1)` character over every ordered commutative ring. -/
+theorem trace_V_neg (q qi : K) (hqi : q * qi = 1) : (V q qi).trace < 0 := by
+  rw [trace_V_eq_neg q qi hqi]
+  have : 0 ≤ (q - qi) ^ 2 := sq_nonneg _
   linarith
 
 /-- No-go: a bond letter is not a nonnegative combination of any family of `(2,1)`-block matrices
 with nonnegative trace. -/
-theorem V_not_in_cone (q : K) (hq : 0 < q) {ι : Type*} (s : Finset ι)
+theorem V_not_in_cone (q qi : K) (hqi : q * qi = 1) {ι : Type*} (s : Finset ι)
     (b : ι → Matrix (Fin 2) (Fin 2) K) (c : ι → K) (hb : ∀ i ∈ s, 0 ≤ (b i).trace)
-    (hc : ∀ i ∈ s, 0 ≤ c i) : V q q⁻¹ ≠ ∑ i ∈ s, c i • b i := by
+    (hc : ∀ i ∈ s, 0 ≤ c i) : V q qi ≠ ∑ i ∈ s, c i • b i := by
   intro h
-  have := trace_nonneg_of_cone s b c hb hc
-  rw [← h] at this
-  exact absurd (trace_V_neg q hq) (not_lt.mpr this)
+  have h1 := trace_nonneg_of_cone s b c hb hc
+  rw [← h] at h1
+  exact absurd (trace_V_neg q qi hqi) (not_lt.mpr h1)
 
 /-- The Temperley–Lieb diagram basis of `TL_3` on the `(2,1)` block. -/
 def tlBasis (d : K) : Fin 5 → Matrix (Fin 2) (Fin 2) K :=
@@ -173,31 +173,58 @@ def klBasis (d : K) : Fin 6 → Matrix (Fin 2) (Fin 2) K :=
   ![1, C1 d, C2 d, C1 d * C2 d, C2 d * C1 d, C1 d * C2 d * C1 d - C1 d]
 
 theorem tlBasis_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 5) : 0 ≤ (tlBasis d i).trace := by
-  fin_cases i <;> simp [tlBasis, e1, e2, Matrix.trace_fin_two, hd]
+  fin_cases i <;> simp [tlBasis, e1, e2, trace_fin_two, hd]
 
 theorem klBasis_trace_nonneg (d : K) (hd : 0 ≤ d) (i : Fin 6) : 0 ≤ (klBasis d i).trace := by
   fin_cases i <;>
     simp [klBasis, trace_C1, trace_C2, trace_C1C2, trace_C2C1, C_w0_zero, hd]
 
+/-- The inverse of a positive element is positive. -/
+theorem inv_pos_of_mul {q qi : K} (hq : 0 < q) (hqi : q * qi = 1) : 0 < qi :=
+  (pos_iff_pos_of_mul_pos (hqi ▸ one_pos)).1 hq
+
 /-- No nonnegative expansion of a bond letter in the Temperley–Lieb diagram basis. -/
-theorem V_not_TL_positive (q : K) (hq : 0 < q) (c : Fin 5 → K) (hc : ∀ i, 0 ≤ c i) :
-    V q q⁻¹ ≠ ∑ i, c i • tlBasis (q + q⁻¹) i :=
-  V_not_in_cone q hq Finset.univ _ c
-    (fun i _ => tlBasis_trace_nonneg _ (add_pos hq (inv_pos.mpr hq)).le i) (fun i _ => hc i)
+theorem V_not_TL_positive (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) (c : Fin 5 → K)
+    (hc : ∀ i, 0 ≤ c i) : V q qi ≠ ∑ i, c i • tlBasis (q + qi) i :=
+  V_not_in_cone q qi hqi Finset.univ _ c
+    (fun i _ => tlBasis_trace_nonneg _ (add_pos hq (inv_pos_of_mul hq hqi)).le i) (fun i _ => hc i)
 
 /-- No nonnegative expansion of a bond letter in the Kazhdan–Lusztig basis `C'_w`. -/
-theorem V_not_KL_positive (q : K) (hq : 0 < q) (c : Fin 6 → K) (hc : ∀ i, 0 ≤ c i) :
-    V q q⁻¹ ≠ ∑ i, c i • klBasis (q + q⁻¹) i :=
-  V_not_in_cone q hq Finset.univ _ c
-    (fun i _ => klBasis_trace_nonneg _ (add_pos hq (inv_pos.mpr hq)).le i) (fun i _ => hc i)
+theorem V_not_KL_positive (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) (c : Fin 6 → K)
+    (hc : ∀ i, 0 ≤ c i) : V q qi ≠ ∑ i, c i • klBasis (q + qi) i :=
+  V_not_in_cone q qi hqi Finset.univ _ c
+    (fun i _ => klBasis_trace_nonneg _ (add_pos hq (inv_pos_of_mul hq hqi)).le i) (fun i _ => hc i)
 
 /-- The nucleon factor `V³` is positive on the `(2,1)` block exactly in the window
 `(1 + h²)² < 3`; one letter is negative there. -/
-theorem trace_V_cube_pos (q : K) (hq : 0 < q) (hw : (1 + (q - q⁻¹) ^ 2) ^ 2 < 3) :
-    0 < ((V q q⁻¹) ^ 3).trace := by
-  rw [trace_V_cube q q⁻¹ (mul_inv_cancel₀ hq.ne')]
-  have : 0 < 1 + (q - q⁻¹) ^ 2 := by positivity
+theorem trace_V_cube_pos (q qi : K) (hqi : q * qi = 1) (hw : (1 + (q - qi) ^ 2) ^ 2 < 3) :
+    0 < ((V q qi) ^ 3).trace := by
+  rw [trace_V_cube q qi hqi]
+  have : 0 < 1 + (q - qi) ^ 2 := by positivity
   exact mul_pos this (by linarith)
+
+/-- **No positive basis for a bond letter**, every item: the determinant and the trace of the letter,
+no expansion with nonnegative coefficients in any family with nonnegative traces, in particular in
+the diagram basis or the Kazhdan–Lusztig basis, and the trace of the cube. The letter is
+`V = (q - e₁)(q⁻¹ - e₂)`, over an ordered commutative ring. -/
+theorem bond_letter_every_item (q qi : K) (hq : 0 < q) (hqi : q * qi = 1) :
+    ((∀ e ∈ [e1 (q + qi), e2 (q + qi)], e * e = (q + qi) • e) ∧
+      e1 (q + qi) * e2 (q + qi) * e1 (q + qi) = e1 (q + qi) ∧
+      e2 (q + qi) * e1 (q + qi) * e2 (q + qi) = e2 (q + qi) ∧
+      V q qi = (q • 1 - e1 (q + qi)) * (qi • 1 - e2 (q + qi))) ∧
+    ((V q qi).det = 1 ∧ (V q qi).trace = 1 - q ^ 2 - qi ^ 2 ∧
+      (V q qi).trace = -(1 + (q - qi) ^ 2) ∧ (V q qi).trace < 0) ∧
+    (∀ (m : ℕ) (b : Fin m → Matrix (Fin 2) (Fin 2) K) (c : Fin m → K), (∀ i, 0 ≤ (b i).trace) →
+      (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • b i) ∧
+    (∀ c : Fin 5 → K, (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • tlBasis (q + qi) i) ∧
+    (∀ c : Fin 6 → K, (∀ i, 0 ≤ c i) → V q qi ≠ ∑ i, c i • klBasis (q + qi) i) ∧
+    (((V q qi) ^ 3).trace = (1 + (q - qi) ^ 2) * (3 - (1 + (q - qi) ^ 2) ^ 2) ∧
+      ((1 + (q - qi) ^ 2) ^ 2 < 3 → 0 < ((V q qi) ^ 3).trace)) :=
+  ⟨⟨by simp [e1_sq, e2_sq], e1_e2_e1 _, e2_e1_e2 _, rfl⟩,
+    ⟨det_V q qi hqi, trace_V q qi, trace_V_eq_neg q qi hqi, trace_V_neg q qi hqi⟩,
+    fun _ b c hb hc => V_not_in_cone q qi hqi _ b c (fun i _ => hb i) (fun i _ => hc i),
+    V_not_TL_positive q qi hq hqi, V_not_KL_positive q qi hq hqi,
+    trace_V_cube q qi hqi, trace_V_cube_pos q qi hqi⟩
 
 end Ordered
 

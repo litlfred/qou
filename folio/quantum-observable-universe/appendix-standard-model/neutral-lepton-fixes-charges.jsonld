@@ -25,7 +25,7 @@
     "hypercharge",
     "charge-quantisation"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_iff",
+  "leanRef": "qou:QOU.EightfoldWay.NeutralLeptonFixesCharges.neutral_lepton_every_item",
   "text": "neutral-lepton-fixes-charges.md",
   "provenance": "authored"
 }

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-bag-pressure-balance-leaves-radius-free"
   ],
-  "leanRef": "qou:QOU.Nuclear.BagRadiusUndetermined.bag_radius_not_function",
+  "leanRef": "qou:QOU.Nuclear.BagRadiusUndetermined.bag_balance_every_item",
   "text": "bag-pressure-balance-leaves-radius-free-proof.md",
   "provenance": "authored"
 }

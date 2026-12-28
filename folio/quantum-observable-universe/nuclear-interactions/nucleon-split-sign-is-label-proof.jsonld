@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-nucleon-split-sign-is-label",
     "papers/quantum-observable-universe/blocks/prop-nucleon-word-sector-trace"
   ],
-  "leanRef": "qou:QOU.Nuclear.NPSplittingSign.np_sign_gammaGamma",
+  "leanRef": "qou:QOU.Nuclear.NPSplittingSign.nucleon_split_sign_every_item",
   "text": "nucleon-split-sign-is-label-proof.md",
   "provenance": "authored"
 }

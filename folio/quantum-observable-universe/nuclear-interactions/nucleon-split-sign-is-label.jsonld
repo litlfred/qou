@@ -27,7 +27,7 @@
     "mass-split",
     "sign"
   ],
-  "leanRef": "qou:QOU.Nuclear.NPSplittingSign.np_sign_gammaGamma",
+  "leanRef": "qou:QOU.Nuclear.NPSplittingSign.nucleon_split_sign_every_item",
   "text": "nucleon-split-sign-is-label.md",
   "provenance": "authored"
 }

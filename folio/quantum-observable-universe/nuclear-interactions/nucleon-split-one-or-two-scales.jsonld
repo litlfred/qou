@@ -24,7 +24,7 @@
     "energy-scale",
     "coulomb"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonSplitTwoScale.ratio_sq_two_scale",
+  "leanRef": "qou:QOU.Nuclear.NucleonSplitTwoScale.nucleon_split_scales_every_item",
   "text": "nucleon-split-one-or-two-scales.md",
   "provenance": "authored"
 }

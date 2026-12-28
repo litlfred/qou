@@ -6,10 +6,11 @@ export default proposition({
   proofs: ["prf:type-b-folding-half-twist"],
   cites: ["garside1969"],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_mul_eq_fold_mul",
+    ref: "qou:QOU.BraidsAndKnots.HalfTwist.half_twist_every_item",
     validation: "not_checked",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.BraidsAndKnots.HalfTwist.half_twist_every_item (QOU/BraidsAndKnots/HalfTwistEveryItem.lean); before, it named halfTwist_mul_eq_fold_mul only. Item 1 is stated for every monoid with the braid relations and far commutation. Axioms propext, Classical.choice, Quot.sound at most. Issue #21321." },
     {
       kind: "status",
       date: "2026-12-15",

@@ -30,7 +30,7 @@
     "ring-level",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_varying_every_item",
   "text": "dirac-square-varying-parameter.md",
   "provenance": "authored"
 }

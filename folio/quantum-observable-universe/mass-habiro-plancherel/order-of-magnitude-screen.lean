@@ -17,7 +17,7 @@
       some mu ≤ lam, every candidate rejected at lam differs from it.
       (The premise is a comparison with measurement and is not established here;
       see rem:q-beta-direction-sanity-gate.)
-  §4  the finite precision-ladder product ∏(1 + a_k) with |a_k| ≤ 1/2
+  §4  the finite precision-ladder product ∏(1 + a_k) with 2|a_k| ≤ 1
       lies in the window of width ∏(1 + 2|a_k|) around 1 — the
       algebraic core of proof Step 1 (no logarithms, no limits).
   §5  diagnosis of the additive form: it never rejects any
@@ -30,11 +30,11 @@
       geometric-decay family is eventually rejected at EVERY finite
       threshold — the value 10 only moves the first rejected m.
 
-  Generic over a linearly ordered field K; nothing here uses ℝ.
+  Generic over a linearly ordered commutative ring K; nothing here uses ℝ.
 -/
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Rat
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
@@ -42,7 +42,7 @@ import Mathlib.Tactic.Ring
 
 namespace QOU.MassCore.OrderOfMagnitudeScreen
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-! ## §1 Definitions -/
 
@@ -166,9 +166,9 @@ theorem ne_of_not_screen_of_screen {lam mu t xstar x : K} (hml : mu ≤ lam)
 
 /-! ## §4 The finite ladder product (algebraic core of proof Step 1) -/
 
-/-- A single ladder factor `1 + a` with `|a| ≤ 1/2` is within
+/-- A single ladder factor `1 + a` with `2|a| ≤ 1` is within
     `1 + 2|a|` of `1`. -/
-theorem screen_one_add {a : K} (ha : |a| ≤ 1 / 2) :
+theorem screen_one_add {a : K} (ha : 2 * |a| ≤ 1) :
     Screen (1 + 2 * |a|) 1 (1 + a) := by
   have hn : 0 ≤ |a| := abs_nonneg a
   have hlo : -|a| ≤ a := neg_abs_le a
@@ -184,10 +184,10 @@ theorem screen_one_add {a : K} (ha : |a| ≤ 1 / 2) :
   linarith
 
 /-- **Finite precision-ladder bound.**  For any finite family with
-    `|a k| ≤ 1/2`, the product `∏ (1 + a k)` passes the screen around
+    `2 |a k| ≤ 1`, the product `∏ (1 + a k)` passes the screen around
     `1` at threshold `∏ (1 + 2|a k|)`. -/
 theorem screen_ladder_prod {ι : Type*} (s : Finset ι) (a : ι → K)
-    (ha : ∀ k ∈ s, |a k| ≤ 1 / 2) :
+    (ha : ∀ k ∈ s, 2 * |a k| ≤ 1) :
     Screen (∏ k ∈ s, (1 + 2 * |a k|)) 1 (∏ k ∈ s, (1 + a k)) := by
   refine screen_prod_one s _ _ (fun k _ => by positivity) (fun k hk => ?_)
     (fun k hk => screen_one_add (ha k hk))
@@ -282,14 +282,58 @@ theorem not_screen_pow_of_le {lam t B z : K} (hl : 0 ≤ lam) (hB : 0 ≤ B)
 theorem eventually_not_screen_pow [Archimedean K] {lam t B z : K}
     (hl : 0 ≤ lam) (ht : 0 < t) (hB : 0 ≤ B) (hz0 : 0 ≤ z) (hz1 : z < 1) :
     ∃ n : ℕ, ∀ m, n ≤ m → ¬ Screen lam t (B * z ^ m) := by
-  have hc : 0 < lam * B + 1 := by positivity
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos ht hc) hz1
+  have hd : 0 < 1 - z := sub_pos.2 hz1
+  have hb : ∀ n : ℕ, z ^ n * (1 + n * (1 - z)) ≤ 1 := fun n => by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      refine le_trans ?_ ih
+      have : 0 ≤ z ^ n * (((n : K) + 1) * (1 - z) ^ 2) := by positivity
+      push_cast
+      rw [pow_succ]
+      nlinarith
+  obtain ⟨n, hn⟩ := Archimedean.arch (lam * B) (mul_pos ht hd)
   refine ⟨n, fun m hm => not_screen_pow_of_le hl hB hz0 hz1.le hm ?_⟩
-  have hzn : 0 ≤ z ^ n := pow_nonneg hz0 n
-  have h1 : (lam * B + 1) * z ^ n < t := by
-    have := mul_lt_mul_of_pos_left hn hc
-    rwa [mul_div_cancel₀ _ hc.ne'] at this
+  rw [nsmul_eq_mul] at hn
+  by_contra hc
+  have h0 : 0 ≤ lam * B := mul_nonneg hl hB
+  have h1 := mul_le_mul_of_nonneg_left (hb n) h0
+  have h2 := mul_le_mul_of_nonneg_right (not_lt.1 hc)
+    (by positivity : (0 : K) ≤ 1 + n * (1 - z))
   nlinarith
+
+/-- **The order-of-magnitude screen**, every item of the page. -/
+theorem order_of_magnitude_screen_every_item :
+    ((∀ lam lam' t x : K, 0 ≤ t → lam ≤ lam' → Screen lam t x → Screen lam' t x) ∧
+      (∀ lam t : K, 0 ≤ t → 1 ≤ lam → Screen lam t t) ∧
+      (∀ lam t x : K, 0 ≤ t → (Screen lam t x ↔ Screen lam t |x|) ∧
+        (Screen lam t |x| ↔ Screen lam |x| t)) ∧
+      (∀ lam mu a b c : K, 0 ≤ lam → 0 ≤ mu → 0 ≤ b → Screen lam a b → Screen mu b c →
+        Screen (lam * mu) a c) ∧
+      ∀ lam mu a b c d : K, 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d → Screen lam a b → Screen mu c d →
+        Screen (lam * mu) (a * c) (b * d)) ∧
+    (∀ lam mu t xs x : K, mu ≤ lam → 0 ≤ t → Screen mu t xs → ¬ Screen lam t x → x ≠ xs) ∧
+    (∀ {ι : Type*} (s : Finset ι) (a : ι → K), (∀ k ∈ s, 2 * |a k| ≤ 1) →
+      Screen (∏ k ∈ s, (1 + 2 * |a k|)) 1 (∏ k ∈ s, (1 + a k))) ∧
+    (∀ B t z : K, 0 ≤ z → z ≤ 1 → 0 ≤ B → B < t → ∀ m : ℕ, B * z ^ m < t) ∧
+    (∀ lam t B z : K, 0 ≤ lam → 0 ≤ B → 0 ≤ z →
+      (z ≤ 1 → ∀ n m : ℕ, n ≤ m → lam * (B * z ^ n) < t → ¬ Screen lam t (B * z ^ m)) ∧
+      (Archimedean K → z < 1 → 0 < t → ∃ n : ℕ, ∀ m, n ≤ m → ¬ Screen lam t (B * z ^ m))) ∧
+    (∀ lam t : K, 1 ≤ lam → 0 ≤ t → AdditiveScreen lam t 0 ∧
+      ∀ x, 0 ≤ x → (AdditiveScreen lam t x ↔ x ≤ (lam + 1) * t) ∧
+        (Screen lam t x → AdditiveScreen lam t x)) ∧
+    Screen (10 : ℚ) 1 (-19 / 2) ∧ ¬ AdditiveScreen (10 : ℚ) 1 (-19 / 2) :=
+  ⟨⟨fun _ _ _ _ ht hl h => screen_mono hl ht h, fun _ _ ht hl => screen_refl hl ht,
+      fun _ _ _ ht => ⟨screen_abs_iff.symm, screen_abs_iff.trans (screen_symm ht)⟩,
+      fun _ _ _ _ _ hl hm hb h1 h2 => screen_trans hl hm hb h1 h2,
+      fun _ _ _ _ _ _ ha hb hc hd h1 h2 => screen_mul ha hb hc hd h1 h2⟩,
+    fun _ _ _ _ _ hml ht h1 h2 => ne_of_not_screen_of_screen hml ht h1 h2, screen_ladder_prod,
+    fun _ _ _ h0 h1 hB hBt m => mul_pow_lt_of_lt h0 h1 hB hBt m,
+    fun _ _ _ _ hl hB h0 => ⟨fun h1 _ _ hnm hn => not_screen_pow_of_le hl hB h0 h1 hnm hn,
+      fun _ h1 ht => eventually_not_screen_pow hl ht hB h0 h1⟩,
+    fun _ _ hl ht => ⟨additive_admits_zero hl ht, fun _ hx =>
+      ⟨additive_iff_le_of_nonneg hl ht hx, additive_of_screen_of_nonneg hl ht hx⟩⟩,
+    operational_test_not_sufficient⟩
 
 end QOU.MassCore.OrderOfMagnitudeScreen
 

@@ -21,7 +21,7 @@
     "edge-share",
     "wigner-quartet"
   ],
-  "leanRef": "qou:QOU.Nuclear.QuartetLoopHalf.loop_increment_le_half",
+  "leanRef": "qou:QOU.Nuclear.QuartetLoopHalf.quartet_loop_every_item",
   "text": "quartet-loop-half.md",
   "provenance": "authored"
 }

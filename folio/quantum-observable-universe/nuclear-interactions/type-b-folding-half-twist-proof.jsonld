@@ -19,6 +19,7 @@
   "cites": [
     "references/garside1969"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.HalfTwist.half_twist_every_item",
   "text": "type-b-folding-half-twist-proof.md",
   "provenance": "authored"
 }

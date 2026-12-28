@@ -27,7 +27,7 @@
     "linking-number",
     "nucleon"
   ],
-  "leanRef": "qou:QOU.Nuclear.NucleonDownQuarkStrand.wordChar_gammaGamma",
+  "leanRef": "qou:QOU.Nuclear.NucleonDownQuarkStrand.vertex_words_every_item",
   "text": "vertex-words-carry-no-strand-sign.md",
   "provenance": "authored"
 }

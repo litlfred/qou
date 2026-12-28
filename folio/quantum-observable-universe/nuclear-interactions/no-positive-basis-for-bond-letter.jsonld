@@ -25,7 +25,7 @@
     "kazhdan-lusztig",
     "positivity"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondLetterPositiveBasisNoGo.V_not_in_cone",
+  "leanRef": "qou:QOU.Nuclear.BondLetterPositiveBasisNoGo.bond_letter_every_item",
   "text": "no-positive-basis-for-bond-letter.md",
   "provenance": "authored"
 }
