@@ -119,6 +119,16 @@ noncomputable def qouModel [Nontrivial R] [IsNoetherianRing R]
       exact coform_nondegenerate
     two_strand_chirality := fun h => braid_ne_inv s h2 (congrArg ModuleCat.Hom.hom h) }
 
+/-- **The comodules of `O_q(SU(2))` form a quantum observable universe.** The fibre of the Hopf–Haar object is
+`O_q(SU(2))`, `q = s²`, the fibre of the fundamental object is `R²`, and the twist on it is `s³`. -/
+theorem comodule_universe [Nontrivial R] [IsNoetherianRing R]
+    (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) :
+    ∃ M : QOUModel.{u + 1, u, u + 1, u, u} R,
+      Nonempty (M.fibre.obj M.transcribedHopfHaar.obj ≃ₗ[R] OqSU2 R (s ^ 2)) ∧
+      Nonempty (M.fibre.obj (M.transcribe.obj M.fundamentalSource) ≃ₗ[R] (Fin 2 → R)) ∧
+      M.twistScalar = (s : R) ^ 3 :=
+  ⟨qouModel hq, ⟨LinearEquiv.refl R _⟩, ⟨LinearEquiv.refl R _⟩, rfl⟩
+
 /-- **An observable universe over `ℚ`**, with `s = 2` and `q = 4`. -/
 noncomputable def qouModelRat : QOUModel.{1, 0, 1, 0, 0} ℚ :=
   qouModel (s := Units.mk0 (2 : ℚ) two_ne_zero) fun n hn => by

@@ -15,7 +15,10 @@
   "title": "Existence of quantum observable universes",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-qou-su2",
-    "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe"
+    "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/thm-aether-filtration",
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-quantum-observable-universe-exists"

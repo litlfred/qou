@@ -264,6 +264,88 @@ theorem aObj_no_dual [Nontrivial R] (Y : Cat s) : IsEmpty (ExactPairing (aObj s)
   MathlibExt.DualizableFibre.not_exactPairing_of_infinite_basis (Comod.forget (ofBialgebra R (SU2 s))) _ Y
     (pbwBasis (R := R) (s ^ 2))
 
+/-! ### Every level is self-dual under the Haar pairing -/
+
+/-- The operator `W` with `h(a ·̲ b) = h(W(a) b)` preserves each level. -/
+theorem untw_mem_lev {n : ℕ} {x : SU2 s} (hx : x ∈ lev s n) : untw s x ∈ lev s n :=
+  lev_le s (P := (lev s n).comap (untw s)) (fun k hk v w => by
+    have hC : IsCorep (K := R) (s ^ 2 : Rˣ) (tpow (fund (s ^ 2)) k) := isCorep_tpow k
+    change actL (upsF' s) (mid s (rF s) (tpow (fund (s ^ 2)) k v w : SU2 s)) ∈ lev s n
+    rw [show mid s (rF s) (tpow (fund (s ^ 2)) k v w : SU2 s) = _ from mid_corep hC (rF s) v w]
+    simp only [map_sum, map_smul]
+    refine Submodule.sum_mem _ fun a _ => Submodule.sum_mem _ fun b _ => Submodule.smul_mem _ _ ?_
+    rw [show actL (upsF' s) (tpow (fund (s ^ 2)) k a b : SU2 s) = _ from actL_corep hC (upsF' s) a b]
+    exact Submodule.sum_mem _ fun c _ => Submodule.smul_mem _ _ (tpow_mem_lev s hk c b)) hx
+
+/-- The inverse of `W`. -/
+noncomputable def untwInv : SU2 s →ₗ[R] SU2 s := mid s ((rF s).compl₂ (aS s)) ∘ₗ actL (upsUnit s)⁻¹.1
+
+theorem untwInv_untw (a : SU2 s) : untwInv s (untw s a) = a := by
+  have h1 : ∀ a, actL (upsUnit s)⁻¹.1 (actL (upsF' s) a) = a := fun a => by
+    rw [← upsUnit_val, ← actL_mul, ← Units.val_mul, mul_inv_cancel]; exact LinearMap.congr_fun actL_one a
+  change mid s _ (actL (upsUnit s)⁻¹.1 (actL (upsF' s) (mid s (rF s) a))) = a
+  rw [h1, mid_mid_apply]
+
+theorem untwInv_mem_lev {n : ℕ} {x : SU2 s} (hx : x ∈ lev s n) : untwInv s x ∈ lev s n :=
+  lev_le s (P := (lev s n).comap (untwInv s)) (fun k hk v w => by
+    have hC : IsCorep (K := R) (s ^ 2 : Rˣ) (tpow (fund (s ^ 2)) k) := isCorep_tpow k
+    change mid s ((rF s).compl₂ (aS s)) (actL (upsUnit s)⁻¹.1 (tpow (fund (s ^ 2)) k v w : SU2 s)) ∈ lev s n
+    rw [show actL (upsUnit s)⁻¹.1 (tpow (fund (s ^ 2)) k v w : SU2 s) = _ from actL_corep hC _ v w]
+    simp only [map_sum, map_smul]
+    refine Submodule.sum_mem _ fun c _ => Submodule.smul_mem _ _ ?_
+    rw [show mid s ((rF s).compl₂ (aS s)) (tpow (fund (s ^ 2)) k c w : SU2 s) = _ from mid_corep hC _ c w]
+    exact Submodule.sum_mem _ fun a _ => Submodule.sum_mem _ fun b _ => Submodule.smul_mem _ _
+      (tpow_mem_lev s hk a b)) hx
+
+/-- `W` on a level is bijective: it has a left inverse on a finitely generated module. -/
+theorem untw_restrict_bijective (n : ℕ) :
+    Function.Bijective ((untw s).restrict fun _ => untw_mem_lev s (n := n)) := by
+  have hf : Module.Finite R (lev s n) := wordFiltration_finite (R := R) (s ^ 2) n
+  have h : Function.LeftInverse ((untwInv s).restrict fun _ => untwInv_mem_lev s (n := n))
+      ((untw s).restrict fun _ => untw_mem_lev s (n := n)) := fun x => Subtype.ext (untwInv_untw s x)
+  have hb := OrzechProperty.injective_of_surjective_endomorphism _ h.surjective
+  exact ⟨h.injective, fun y => ⟨_, hb (h _)⟩⟩
+
+/-- The pairing `(a, b) ↦ h(a ·̲ b)` of a level with itself. -/
+noncomputable def levelPairing (n : ℕ) : lev s n →ₗ[R] Module.Dual R (lev s n) :=
+  ((TensorProduct.mk R (SU2 s) (SU2 s)).compl₁₂ (lev s n).subtype (lev s n).subtype).compr₂
+    (haarState (s ^ 2) ∘ₗ mulL s)
+
+/-- **Every level is self-dual**: the Haar pairing of the braided product is perfect on it. -/
+theorem levelPairing_bijective (hq : ∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) (n : ℕ) :
+    Function.Bijective (levelPairing s n) := by
+  have gen : ∀ F : Submodule R (OqSU2 R (s ^ 2)), SpinCorep.spinTrunc (K := R) (s ^ 2) (n + 1) = F →
+      Function.Bijective (((LinearMap.mul R (OqSU2 R (s ^ 2))).compl₁₂ F.subtype F.subtype).compr₂
+        (haarState (s ^ 2))) := by
+    rintro _ rfl
+    exact SpinCorep.truncPairing_bijective (s ^ 2) hq (n + 1)
+  have h := gen (lev s n) (by
+    rw [SpinCorep.spinTrunc_eq_low (s ^ 2) hq]
+    refine .trans ?_ (wordFiltration_eq_pbwFiltration (R := R) (s ^ 2) n).symm
+    simp only [SpinCorep.low, pbwFiltration, Nat.lt_succ_iff])
+  refine (congrArg Function.Bijective (funext fun a => LinearMap.ext fun b => ?_)).mpr
+    (h.comp (untw_restrict_bijective s n))
+  exact haar_bmul (isHaar_haarState hq) a.1 b.1
+
+/-- **The aether is a union of levels with compatible duals.** -/
+theorem aether_filtration :
+    (∀ x : (aObj s).carrier, ∃ (n : ℕ) (y : (level s n).carrier), (levelIncl s n).lin y = x) ∧
+    (∀ n, Module.Finite R (level s n).carrier ∧ Module.Projective R (level s n).carrier ∧
+      Nonempty (HasLeftDual (level s n)) ∧ Nonempty (HasRightDual (level s n))) ∧
+    (∀ (d : ∀ n, HasRightDual (level s n)) (k m n : ℕ) (h : k ≤ m) (h' : m ≤ n),
+      ((levelStep s h')ᘁ ▷ level s m ≫ ε_ (level s m) (level s m)ᘁ =
+        (level s n)ᘁ ◁ levelStep s h' ≫ ε_ (level s n) (level s n)ᘁ) ∧
+      (levelStep s (h.trans h'))ᘁ = (levelStep s h')ᘁ ≫ (levelStep s h)ᘁ) ∧
+    (∀ m n, levelMul s m n ≫ levelIncl s (m + n) = (levelIncl s m ⊗ₘ levelIncl s n) ≫ mulC s) ∧
+    (∀ m n, wordFiltration (R := R) (s ^ 2) m * wordFiltration (s ^ 2) n = wordFiltration (s ^ 2) (m + n)) ∧
+    (Disjoint (Submodule.span R (oqGenerators (R := R) (s ^ 2))) (wordFiltration (s ^ 2) 0) ∧
+      wordFiltration (R := R) (s ^ 2) 0 ≤ Submodule.span R (oqGenerators (R := R) (s ^ 2)) *
+        Submodule.span R (oqGenerators (R := R) (s ^ 2))) ∧
+    ((∀ n : ℕ, 0 < n → IsUnit (((s ^ 2 : Rˣ) : R) ^ n - 1)) → ∀ n, Function.Bijective (levelPairing s n)) :=
+  ⟨exists_level s, fun n => ⟨level_finite s n, level_projective s n, level_hasDual s n⟩,
+    fun d _ _ _ h h' => level_duals_agree s d h h', levelMul_incl s, wordFiltration_mul _, generators_scalars _,
+    levelPairing_bijective s⟩
+
 end Transmutation
 
 end QOU.AlgebraicSubstrate.OqSU2
