@@ -18,7 +18,7 @@ Pages: information-theory/q-game-of-life.
 
 ## Done when
 - [ ] The page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at de86804c94ca, six clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 38c21dbe74f4); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -50,3 +50,12 @@ Six clauses. The Lean for 1 to 3 is in `/mnt/project-files/second-readings/game-
 
 Small, no signature waits on it: the proof places the gates in `H_3(q) x ... x H_3(q)` (tensor product), but gates on overlapping
 triples of sites do not lie in one such product.
+
+Settled at 38c21dbe74f4, no open clause. I read the difference from de86804c94ca in the texts and the Lean files. The theorem, now in
+`HeckeTemperleyLieb/QGameOfLifeEveryItem.lean`, states that products of typed crossings are units, that no gate with three typed
+crossings is unitary for `q` other than 1, that `H_3(q)` contains both one-dimensional representations, and the braid clause for any
+neighbours and further strands returned unchanged. It compiles here on the standard axioms only. On the page the wires of the
+counter, the premise of the bandwidth bound and the overlap for `q_c <= q < 1` are stated. I checked the eigenvector formula of the
+proof by hand. Clauses 1 to 3 use Lean that I supplied, so for those three proofs I am not an independent author; Lean checks them.
+
+Small, no signature waits on it: the unitarity clause takes `V : Type`. With `V : Type*` it also covers `R` in higher universes.

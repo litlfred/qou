@@ -18,7 +18,7 @@ Pages: mass-habiro-plancherel/c1-theta-zero-locus-and-pole-divisor.
 
 ## Done when
 - [ ] The page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at de86804c94ca, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 38c21dbe74f4); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -36,3 +36,7 @@ Two clauses, both about words on the page:
    not under a general change of basis of the two solution spaces. Say "unchanged when the solutions are rescaled".
 2. Item 4 says that `P` is meromorphic and `P(pz) = P(z)` without a domain. `Y_0` uses the series `G_t`, so there `P` is defined for
    `0 < |z| < 1/p` only, and the identity is for `0 < |z| < p^(-2)`, as in Lean. The continuation comes in item 5. Name the domain.
+
+Settled at 38c21dbe74f4, no open clause. I read the difference from de86804c94ca. Item 4 names the domain of `P` and of its
+periodicity, as in Lean, and "basis-invariant" is gone from item 6. The Lean files of this page did not change; the theorem was
+checked again in a build of this head, on the standard axioms only.
