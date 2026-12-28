@@ -145,6 +145,40 @@ class A3CrossTermMagnitudeClosed {R : Type*} [CommRing R]
   geom_offblock_gives_magnitude :
     evenFaceCorrection A (crossTerm B_geom C D) = κ_phys ∧ κ_phys ≠ 1
 
+/-- **What the A=3 magnitude class asserts (bean `qou-ew5q`).** For an off-block `B_geom`, the
+    class holds exactly when `κ_phys` is the even-face correction of `B_geom` and the cross-term
+    `B_geom · D⁻¹ · C` is non-zero. With `C` a unit this is `B_geom ≠ 0`
+    (`a3CrossTermMagnitudeClosed_iff_ne_zero`). So the class carries no content beyond the
+    choice of `B_geom`: the open problem is to derive that off-block, which is not stated here. -/
+theorem a3CrossTermMagnitudeClosed_iff {R : Type*} [CommRing R]
+    (A : Rˣ) (C : R) (D : Rˣ) (B_geom κ_phys : R) :
+    A3CrossTermMagnitudeClosed A C D B_geom κ_phys ↔
+      κ_phys = evenFaceCorrection A (crossTerm B_geom C D) ∧ crossTerm B_geom C D ≠ 0 := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1.symm, fun h0 => h2 ?_⟩
+    rw [← h1, (evenFaceCorrection_eq_one_iff A _).mpr h0]
+  · rintro ⟨h1, h2⟩
+    exact ⟨h1.symm, fun h => h2 ((evenFaceCorrection_eq_one_iff A _).mp (h1 ▸ h))⟩
+
+/-- **With a unit `C`, the class is `B_geom ≠ 0` (bean `qou-ew5q`).** -/
+theorem a3CrossTermMagnitudeClosed_iff_ne_zero {R : Type*} [CommRing R]
+    (A C D : Rˣ) (B_geom : R) :
+    A3CrossTermMagnitudeClosed A (C : R) D B_geom
+        (evenFaceCorrection A (crossTerm B_geom (C : R) D)) ↔ B_geom ≠ 0 := by
+  rw [a3CrossTermMagnitudeClosed_iff]
+  simp only [true_and]
+  constructor
+  · intro h hB; exact h (by simp [crossTerm, hB])
+  · intro hB h
+    apply hB
+    have : B_geom * (↑D⁻¹ : R) * (C : R) * (↑C⁻¹ : R) * (D : R) = 0 := by
+      unfold crossTerm at h; rw [h]; ring
+    calc B_geom = B_geom * ((↑D⁻¹ : R) * (D : R)) * ((C : R) * (↑C⁻¹ : R)) := by
+          rw [D.inv_mul, C.mul_inv]; ring
+      _ = B_geom * (↑D⁻¹ : R) * (C : R) * (↑C⁻¹ : R) * (D : R) := by ring
+      _ = 0 := this
+
 /-! ### Inverse recovery and gauge-scale invariance of the even-face correction (`qou-6r6d`) -/
 
 /-- **Exact left-inverse recovery of the off-block (`qou-6r6d`).** -/

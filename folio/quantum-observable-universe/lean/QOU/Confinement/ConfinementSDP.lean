@@ -180,6 +180,21 @@ class ScalarLPProjection (n : ℕ) [HasSDPBindingMultiplicity n]
   /-- Primal optimum agrees with the scalar LP optimum. -/
   agrees : primalOpt n = nTarget n * y0Star n
 
+/-- **`ScalarLPProjection` is not a theorem about the class data (bean `qou-ew5q`).**
+    `primalOpt`, `nTarget` and `y0Star` are free fields of `HasConfinementSDPData`, tied
+    neither to `sdpCost` nor to `Feasible`, so the identity `primalOpt = nTarget · y0Star`
+    fails for data with `primalOpt = 1` and `nTarget = 0`, even at binding multiplicity `1`.
+    This is the same freedom that refuted the retired strong-duality class. The real
+    program is `realConfinementSDP` in `mass-habiro-plancherel/confinement-sdp.lean`. -/
+theorem not_forall_scalarLPProjection (n : ℕ) :
+    ¬ ∀ (hμ : HasSDPBindingMultiplicity n) (hd : HasConfinementSDPData n)
+        (h : @bindingMultiplicity n hμ = 1), @ScalarLPProjection n hμ hd h := by
+  intro hall
+  have := (hall ⟨1⟩
+    { sdpCost := 0, primalOpt := 1, nTarget := 0, y0Star := 0,
+      PosDef := fun _ => True, Feasible := fun _ => True } rfl).agrees
+  simp [primalOpt, nTarget, y0Star] at this
+
 -- `scalarLPProjection_of_strongDuality`, which discharged `ScalarLPProjection` from the
 -- retired class `HasConfinementSDPStrongDuality`, was retired with it (2026-12-07).
 

@@ -15056,6 +15056,7 @@ import QOU.Transcendental.Probability.QPlancherelWordLimit
 import QOU.Transcendental.Observations.CouplingRange
 import QOU.Transcendental.Probability.TLBratteliWalkReversals
 import QOU.Transcendental.QBeta.EigenphaseAlgebraicNoGo
+import QOU.Transcendental.QBeta.ProductTailExpDecay
 import QOU.Transcendental.QCalculus.BraidKnot.TowerRatioSign
 import QOU.Transcendental.QCalculus.CLiTwoClosedDisc
 import QOU.Transcendental.QCalculus.CanonicalProductGrowth

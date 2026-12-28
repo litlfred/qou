@@ -132,6 +132,12 @@ class QbetaC3StructuralFormClass : Prop where
     intro _q _hq
     rfl
 
+/-- **The `N = 3` class holds by definition (bean `qou-ew5q`).** `qBetaC3Categorical` is defined
+to be `jonesHopfClassicalLimit`, so the field is `rfl` and the class is no hypothesis. The
+content, that the categorical `N = 3` coefficient is the Jones–Hopf classical limit, is the
+definition itself: an input of the ladder, not a derived statement. -/
+instance : QbetaC3StructuralFormClass := {}
+
 /-- Abstract true categorical `N = 7` coefficient `c_7(q)`. -/
 -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
 def qBetaC7Categorical (_q : ℝ) : ℝ := jonesHopfClassicalLimit ^ 3
@@ -143,5 +149,9 @@ class QbetaC7StructuralFormClass : Prop where
     ∀ (q : ℝ), q > 0 → qBetaC7Categorical q = jonesHopfClassicalLimit ^ 3 := by
     intro _q _hq
     rfl
+
+/-- **The `N = 7` class holds by definition (bean `qou-ew5q`).** As for `N = 3`, the content is
+the definition of `qBetaC7Categorical`. -/
+instance : QbetaC7StructuralFormClass := {}
 
 end QOU.BraidKnot
