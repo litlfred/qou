@@ -17,7 +17,7 @@ The range `0 ≤ k < K` of the indices is a second, independent parameter. `amp 
 * `amp_shift`: for paths on which all indices are at least `N`, put `k = k' + N`. Then `N` turns into `-N`, up to a change of
   the basis vectors `e_{k'}` by the factors `[k'+N]!/[k']!`.
 
--- Ref: [habiro2008] Theorem 3.1
+-- Ref: [habiro2008] Section 6.2, formula (6.5)
 -/
 
 namespace MathlibExt.HabiroKnot

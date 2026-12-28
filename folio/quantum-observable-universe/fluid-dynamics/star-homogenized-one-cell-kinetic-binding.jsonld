@@ -32,5 +32,6 @@
     "pairing"
   ],
   "text": "star-homogenized-one-cell-kinetic-binding.md",
+  "leanSource": "star-homogenized-one-cell-kinetic-binding.lean",
   "provenance": "authored"
 }

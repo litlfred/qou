@@ -224,6 +224,11 @@ def main() -> int:
             "outcome_description": outcome_msg,
         },
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        # bean qou-6irj: q0 here is SOLVED from the CAL-2 relation on the
+        # CODATA-2022 muon ratio (the real-axis intercept), i.e. the ideal
+        # CAL-2 muon layer (exception E2 of the 2026-08-30 ruling).
+        "q0Anchor": "muon",
+        "q0AnchorReason": "q0 is the real intercept of the CAL-2 (m_mu/m_e) Apollonius circle",
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)

@@ -20,7 +20,7 @@
    $z = q^3 u^{-1}$ because $u z = q^3$, and $h = q - q^{-1}$; so each term $c\,z^k$ lies in
    the subring, and the sum does too, by induction over the sum.
 2. **The specialisation.** $\tau_{\mathrm{arch}}$ evaluates this element at
-   $q = q_0$, which is defined because $q_0^{2} + 1 \neq 0$. Only then are the
+   $q = q_0$, which is defined because $q_0^{2} + 1 \neq 0$. Only then is the
    archimedean readout applied: $\Phi_1(\beta)$ is the regulator readout of the
    Bloch class of $\beta$ (for $4_1$ the class $2[\zeta]$, which reads out
    $\mathrm{Vol}(4_1)$, as in the [muon premise](#prop:muon-lepton-relation-pre-archimedean));
@@ -29,7 +29,7 @@
 
 For item 2, if $\hbar_q^2$ is a unit then multiplying $\mathfrak{m}\,\hbar_q^{2} = \Phi_1$ by its inverse gives $\mathfrak{m} = \Phi_1 \hbar_q^{-2}$, and conversely; so the closed form is the only solution. The displayed identity is thus a well-defined definition of
 $\mathfrak{m}_{\mathrm{alg}}$, and item 1 says its only pre-$\tau$
-input is algebraic. The tower terms $\Phi_q(|\hat V_i|)$ of the
+input is algebraic. The tower terms $-\mathrm{Li}_2^q(-|\hat V_i|)$ of the
 [unified knot mass formula](#conj:knot-mass-formula-unified) are not used: they
 contain an absolute value and are themselves archimedean.
 

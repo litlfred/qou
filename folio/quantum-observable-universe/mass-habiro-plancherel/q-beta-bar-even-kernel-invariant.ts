@@ -9,8 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:q-beta-c-2-eq-neg-one-structural",
-    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+    "prop:q-beta-c-2-eq-neg-one-structural"
   ],
   cites: ["jones1987", "wenzl1988", "habiro2004"],
   computation: {

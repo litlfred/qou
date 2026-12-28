@@ -34,8 +34,8 @@ namespace QOU.BraidKnot
     in the QOU narrative). `Pn` is the index set of pair blow-up
     centres at jet level `n` (the full set of unordered pairs
     `{(i, j) : i < j ∧ i, j < n_factors}`).
-    `pairContrib (i, j)` is the value `Φ_q(|V̂_i V̂_j|)` for the
-    given pair. `zSq` is `z²` from the Markov parameter. -/
+    `pairContrib (i, j)` is the value `-Li₂^q(-|V̂_i V̂_j|)` for
+    the given pair. `zSq` is `z²` from the Markov parameter. -/
 structure JetLevelPairData (R : Type*) [CommRing R] where
   Pn : Type*
   PnFinset : Finset Pn
@@ -43,7 +43,7 @@ structure JetLevelPairData (R : Type*) [CommRing R] where
   zSq : R
 
 /-- The level-$n$ pair contribution as a Finset sum:
-    `pairs_n = z² · Σ_{(i,j) ∈ P_n} Φ_q(|V̂_i V̂_j|)`. -/
+    `pairs_n = z² · Σ_{(i,j) ∈ P_n} (-Li₂^q(-|V̂_i V̂_j|))`. -/
 def pairContribTotal {R : Type*} [CommRing R]
     (D : JetLevelPairData R) : R :=
   D.zSq * ∑ p ∈ D.PnFinset, D.pairContrib p
@@ -62,7 +62,7 @@ def pairsAtLevel {R : Type*} [CommRing R] (N : ℕ) (T : Fin N × Fin N → R) :
 
     Let `N_n = N` be the (finite) number of blow-up centres at level `n`,
     `T (i, j)` the two-factor subset term of the level-`n` Markov trace and
-    `Φ (i, j) = Φ_q(|V̂_i^{(n)} V̂_j^{(n)}|)`.  Under the pair-term
+    `Φ (i, j) = -Li₂^q(-|V̂_i^{(n)} V̂_j^{(n)}|)`.  Under the pair-term
     identification
     (I) `T (i, j) = z² · Φ (i, j)` for every `(i, j) ∈ P_n`,
     the pair contribution is exactly `z² · Σ_{(i,j) ∈ P_n} Φ (i, j)`. -/
