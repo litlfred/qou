@@ -14,7 +14,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 # Categorical Poly-Jet & Bring `{5,4}` Gauge Bridges for $q$-Geometric Langlands (`qou-m9o4`)
 
 Upgrades and bridges the four conjecture carriers under epic `qou-m9o4` (`prop:q-gl-kummer-filtration`
-`cj05`, `conj:q-gl-classical-limit` `cj1f2`, `conj:q-gl-fiber-functor` `cj463`, `conj:q-oper-hecke`
+`cj05`, `conj:q-gl-classical-limit` `cj1f2`, `prop:q-gl-fiber-functor` `cj463`, `conj:q-oper-hecke`
 `cj7c`) strictly under Rule 13a / §3b-tax (`0 sorry`, `0` custom axioms, `0` fabricated global
 instances on open §3b classes, `0` `[Field]` binders, `0` `Real.*` imports):
 

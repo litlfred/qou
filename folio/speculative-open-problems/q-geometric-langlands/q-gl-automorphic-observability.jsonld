@@ -13,7 +13,7 @@
   "label": "rem:q-gl-automorphic-observability",
   "kind": "remark",
   "title": "Automorphic--spectral duality as observability",
-  "interprets": "papers/speculative-open-problems/blocks/conj-q-gl-fiber-functor",
+  "interprets": "papers/speculative-open-problems/blocks/prop-q-gl-fiber-functor",
   "tags": [
     "geometric-langlands",
     "observability",
