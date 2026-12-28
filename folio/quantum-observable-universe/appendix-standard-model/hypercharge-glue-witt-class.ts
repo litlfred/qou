@@ -14,10 +14,11 @@ export default proposition({
     "prop:hypercharge-sign-is-bring-orientation",
   ],
   lean: {
-    ref: "qou:QOU.StandardModel.HyperchargeWitt.glue_sign_blind",
+    ref: "qou:QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class",
   },
   tags: ["appendix", "standard-model", "braided-fusion", "witt-group"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.HyperchargeWitt.hypercharge_glue_witt_class. Axioms propext, Classical.choice, Quot.sound at most. Issue #21150." },
     {
       kind: "status",
       date: "2026-12-04",

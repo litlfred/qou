@@ -5,5 +5,5 @@ export default proof({
   of: "prop:period-weight-grading",
   title: "Proof of the period-weight grading",
   uses: ["prop:period-weight-grading"],
-  lean: { ref: "qou:QOU.EightfoldWay.PeriodWeightGrading.realise_rescale" },
+  lean: { ref: "qou:QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading" },
 });
