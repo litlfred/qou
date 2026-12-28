@@ -84,9 +84,8 @@ theorem fixed_prod_rank (h30 : IsUnit (30 : R)) [Nontrivial R] [∀ r, Module.Fr
 which `30` is a unit.
 0. `T = (2 4)` is the only element with `T S T⁻¹ = S⁻¹`, `T A T⁻¹ = A` and `T² = 1`. The automorphisms of the Bring map, with those that
    reverse the orientation, are the group `S₅ × {1, -1}` of order `240`: `(g, 1)` is `x ↦ g x` and `(g, -1)` is `x ↦ g x T`. The conformal
-   and
-   anticonformal maps of a Riemann surface of Bring's curve to itself are the group `S₅ × ⟨c⟩` of order `240`, where `c` is the conjugation
-   of the coordinates.
+   and anticonformal maps of a Riemann surface of Bring's curve to itself are the group `S₅ × ⟨c⟩` of order `240`, where `S₅` permutes the
+   coordinates `F` of the curve and `c` conjugates them.
 1. `c` fixes no vertex, edge or face of the map. The quotient has `15` vertices, `30` edges and `12` faces, so `χ = -3`; it is connected and
    not orientable. The conjugation of the curve has no fixed point.
 2. The products of the reflections in two sides of the triangle are `S⁻¹`, `A` and `S A`. The types of rank one are `[5]^±` and `[1⁵]^±`,
@@ -103,7 +102,11 @@ theorem bring_reflection_parity_every_item (h30 : IsUnit (30 : R)) :
       (∀ f, f ∈ mapAut ↔ (f * σ = σ * f ∨ f * σ = σ⁻¹ * f) ∧ f * α = α * f) ∧
       (∃ Φ : Perm (Fin 5) × ℤˣ ≃* mapAut, ∀ g x, (Φ (g, 1)).1 x = g * x ∧ (Φ (g, -1)).1 x = g * x * T) ∧ Nat.card mapAut = 240 ∧
       ∀ X : CompactRiemannSurface, IsCurve X bringEqs →
-        ∃ (Φ : Perm (Fin 5) ≃* RiemannSurfaceField.biholo X.X) (c : Perm X.X), RiemannSurfaceField.Antiholo c ∧ c * c = 1 ∧ (∀ p, c p ≠ p) ∧
+        ∃ (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm (Fin 5) ≃* RiemannSurfaceField.biholo X.X) (c : Perm X.X),
+          RiemannSurfaceField.IsEmbedding F ∧
+          (∀ v : Fin 5 → ℂ, v ≠ 0 → ((∀ P ∈ bringEqs, MvPolynomial.eval v P = 0) ↔ ∃ x, ∃ a : ℂ, a ≠ 0 ∧ v = a • F x x)) ∧
+          (∀ π p, ∃ a : ℂ, a ≠ 0 ∧ ∀ i, F (Φ π • p) (Φ π • p) (π i) = a * F p p i) ∧
+          (∀ p, ∃ a : ℂ, a ≠ 0 ∧ ∀ i, F (c p) (c p) i = a * (starRingEnd ℂ) (F p p i)) ∧ RiemannSurfaceField.Antiholo c ∧ c * c = 1 ∧ (∀ p, c p ≠ p) ∧
           (∃ Ψ : Perm (Fin 5) × Subgroup.zpowers c ≃* RiemannSurfaceField.conformalGroup X.X, ∀ π γ p, (Ψ (π, γ)).1 p = Φ π • γ.1 p) ∧
           Nat.card (RiemannSurfaceField.conformalGroup X.X) = 240) ∧
     ((∀ x : Perm (Fin 5), (QuotientGroup.mk (x * T) : Perm (Fin 5) ⧸ Subgroup.zpowers S) ≠ QuotientGroup.mk x ∧
@@ -152,8 +155,8 @@ theorem bring_reflection_parity_every_item (h30 : IsUnit (30 : R)) :
     ⟨⟨splitting.signed.decomposition ρ u hu, splitting.signed.decomposition_equivariant ρ u hu⟩, fun r => ⟨splitting.multRes ρ w hw r⟩,
       fun hK => ⟨splitting.signed.std_simple hK u hu, splitting.signed.exists_std hK u hu (fun r => d_pos r.1) ρ⟩, harmonic_parity,
       vertex_parity h30⟩, fun _ _ _ d d' hd hd' ε D hD => ?_⟩
-  · obtain ⟨-, Φ, c, -, -, -, -, h1, h2, h3, -, -, h4, -, h5⟩ := RiemannSurfaceField.bring_conjugation X hX
-    exact ⟨Φ, c, h1, h2, h3, h4, h5⟩
+  · obtain ⟨F, Φ, c, f1, f2, f3, f4, h1, h2, h3, -, -, h4, -, h5⟩ := RiemannSurfaceField.bring_conjugation X hX
+    exact ⟨F, Φ, c, f1, f2, f3, f4, h1, h2, h3, h4, h5⟩
   · intro r
     change rk (typ r) = 1 ↔ _
     revert r; decide

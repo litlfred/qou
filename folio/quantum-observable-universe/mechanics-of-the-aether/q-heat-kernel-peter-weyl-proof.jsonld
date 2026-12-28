@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.ContentCasimir.content_casimir_every_item",
   "text": "q-heat-kernel-peter-weyl-proof.md",
   "provenance": "authored"
 }

@@ -5,7 +5,7 @@ export default theorem({
   renamedFrom: ["thm:substrate-parameter-unique"],
   title: "Uniqueness of the aether deformation parameter",
   lean: {
-    ref: "qou:QOU.AetherParameterAlgebra.aether_parameter_unique'",
+    ref: "qou:QOU.AetherParameterAlgebra.aether_parameter_every_item",
     validation: "not_checked", // Lean proof is tautological: SameQouOrigin := field equality, then unique returns h_same_qou. Narrative proof is real (3-step spectral argument) but Lean is a stub.
   },
   uses: [
@@ -16,6 +16,7 @@ export default theorem({
   proofs: ["prf:aether-parameter-unique"],
   tags: ["uniqueness", "substrate", "deformation"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.AetherParameterAlgebra.aether_parameter_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21289." },
     {
       kind: "caveat",
       date: "2026-11-29",

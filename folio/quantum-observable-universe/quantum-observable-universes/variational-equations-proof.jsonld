@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-variational-equations",
     "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
+  "leanRef": "qou:QOU.VariationalEquations.variational_equations",
   "text": "variational-equations-proof.md",
   "provenance": "authored"
 }

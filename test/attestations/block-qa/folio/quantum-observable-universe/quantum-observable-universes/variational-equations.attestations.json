@@ -141,6 +141,22 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Only change: the trailing sentence pointing to the Einstein/Yang-Mills conjecture is removed; it was outside the claim. Statement unchanged.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "98978a5ce242",
+          "ts": "a34f95670822",
+          "lean": "9a5f4d694896",
+          "lean_statement": "fbb2e2b5deb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "c5c0ed1c65083276df7c8f563798951ba9d406b5",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-statement-integrity": [

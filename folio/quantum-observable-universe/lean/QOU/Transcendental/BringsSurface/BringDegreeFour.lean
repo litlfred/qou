@@ -26,8 +26,11 @@ namespace RiemannSurfaceField
 open Set Topology Manifold ContDiff MulAction Equiv MathlibExt.RiemannHurwitzHolomorphic
 open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
 
-theorem bring_degree_four (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) : ∃ (Y : CompactRiemannSurface) (π : X.X → Y.X),
-    genus Y = 0 ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) π ∧ ∀ y, ∑ᶠ x ∈ π ⁻¹' {y}, mult π x = 4 := by
+theorem bring_degree_four (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) : ∃ (Y : CompactRiemannSurface) (π : X.X → Y.X)
+    (F : X.X → X.X → Fin 5 → ℂ) (Φ : Perm (Fin 5) ≃* biholo X.X),
+    genus Y = 0 ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) π ∧ (∀ y, ∑ᶠ x ∈ π ⁻¹' {y}, mult π x = 4) ∧ IsEmbedding F ∧
+      (∀ τ p, ∃ a : ℂ, a ≠ 0 ∧ ∀ i, F (Φ τ • p) (Φ τ • p) (τ i) = a * F p p i) ∧
+      ∀ x y, π x = π y ↔ ∃ τ ∈ QOU.BraidKnotOctonion.BringCover.four, x = Φ τ • y := by
   have hg : genus X = 4 := (QOU.BraidKnotOctonion.BringEuler.bring_surface_euler.2 X hX).1
   obtain ⟨F, Φ, _, hF, -, hΦ, -, hfix, -⟩ := bring_fixed_points X hX
   let G := QOU.BraidKnotOctonion.BringCover.four
@@ -122,6 +125,10 @@ theorem bring_degree_four (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) 
     rw [← (h6 (q x)).2, h9, finsum_mem_eq_finite_toFinset_sum _ (hof x), ← Finset.card_eq_sum_ones,
       ← Set.ncard_eq_toFinset_card _ (hof x), horb, ← index_stabilizer,
       h4 x (hx1 x rfl).1, Subgroup.index_bot, hG]
-  exact ⟨Y, q, hY, h1, fun y => (h6 y).2.trans hd⟩
+  refine ⟨Y, q, F, Φ, hY, h1, fun y => (h6 y).2.trans hd, hF, hΦ, fun x y => (h3 x y).trans ⟨?_, ?_⟩⟩
+  · rintro ⟨⟨_, τ, hτ, rfl⟩, h9⟩
+    exact ⟨τ, hτ, h9.symm⟩
+  · rintro ⟨τ, hτ, h9⟩
+    exact ⟨e ⟨τ, hτ⟩, h9.symm⟩
 
 end RiemannSurfaceField

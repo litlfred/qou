@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
     "papers/quantum-observable-universe/blocks/prop-positive-definite-dagger"
   ],
+  "leanRef": "qou:QOU.AetherParameterAlgebra.aether_parameter_every_item",
   "text": "substrate-parameter-unique-proof.md",
   "provenance": "authored"
 }
