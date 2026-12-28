@@ -24,7 +24,7 @@ Both nucleons are **dominated by virtual content**: the $\sigma_1$ term carries 
 
 **Location of $\sigma_1$: the color tube fiber**
 
-The generator $\sigma_1$ acts on the crossing within the color tube fiber between the red and green color coordinates. The dominance of $\sigma_1$ implies: the nucleon's internal energy resides overwhelmingly in the relative motion of color charges within the tube, not in the coupling between color and spacetime. This provides the algebraic expression of **color confinement**.
+The generator $\sigma_1$ acts on the crossing within the color tube fiber between the red and green color coordinates. The dominance of $\sigma_1$ implies: the nucleon's internal energy resides overwhelmingly in the relative motion of color charges within the tube, not in the coupling between color and the pair coordinates. This provides the algebraic expression of **color confinement**.
 
 **Sign pattern and beta decay**
 

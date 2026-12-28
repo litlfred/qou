@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Three stratified layers of aether grain, metric moduli, and empirical unit bridges",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
     "papers/quantum-observable-universe/blocks/prop-reeb-coefficient-is-hbar-q",
     "papers/quantum-observable-universe/blocks/rem-planck-length-share-vs-total",
     "papers/quantum-observable-universe/blocks/rem-connes-distance-not-reeb-step-count",

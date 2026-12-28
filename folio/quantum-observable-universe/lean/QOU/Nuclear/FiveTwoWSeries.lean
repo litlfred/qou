@@ -2,6 +2,7 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Tactic
 import QOU.Nuclear.TetIndexTriality
 import Mathlib.RingTheory.LaurentSeries
+import QOU.Nuclear.TetBlockFactorisation
 
 /-!
 # QOU.QBeta.FiveTwoWSeries — the 5₂ q-series `H⁺_{k,m}` and their q-difference equation
@@ -45,6 +46,7 @@ of GGM Theorem 6.
 namespace QOU.QBeta.FiveTwoWSeries
 
 open PowerSeries Finset QOU.QBeta.TetIndexTriality
+open QOU.QBeta.TetBlockFactorisation (cz_X_pow_mul)
 
 /-! ### The Eisenstein-type series of GGM eq (eq:Eln) -/
 
@@ -130,17 +132,6 @@ theorem cz_int_mul (c : ℤ) (F : PowerSeries ℤ) (i : ℤ) :
   split_ifs
   · rw [show ((c : PowerSeries ℤ)) = C c by simp, coeff_C_mul]
   · ring
-
-theorem cz_X_pow_mul (a : ℕ) (G : PowerSeries ℤ) (i : ℤ) :
-    cz (X ^ a * G) i = cz G (i - a) := by
-  unfold cz
-  rw [mul_comm, coeff_mul_X_pow']
-  by_cases hi : 0 ≤ i
-  · by_cases ha : (a : ℤ) ≤ i
-    · rw [if_pos hi, if_pos (by omega), if_pos (by omega),
-        show (i - (a : ℤ)).toNat = i.toNat - a by omega]
-    · rw [if_pos hi, if_neg (by omega), if_neg (by omega)]
-  · rw [if_neg hi, if_neg (by omega)]
 
 /-! ### The summand identity -/
 

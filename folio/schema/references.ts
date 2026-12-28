@@ -1180,6 +1180,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "frenkel2007" },
   { id: "arinkin-gaitsgory2015" },
   { id: "gaitsgory-raskin2024-glc1" },
+  { id: "laumon1996" },
+  { id: "benzvi-nadler2016-betti" },
+  { id: "bogdanova2026-quantum-betti" },
 
   // ── Aganagic–Frenkel–Okounkov 2017 ─────────────────────────────
   { id: "aganagic2018" },
@@ -3365,6 +3368,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "majid2017-hodge-braided-fourier" },
   { id: "zampini2012-hodge-quantum-spheres" },
   { id: "freedman-gukelberger-hastings-trebst-troyer-wang2012" },
+  { id: "billey-konvalinka-swanson2020" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
@@ -3491,6 +3495,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brodsky1994" },
   { id: "kaplan1996" },
   { id: "cheng1996" },
+  { id: "cheng1976" },
+  { id: "courant-hilbert1953" },
   { id: "mehen1999" },
   { id: "vassilevich2003" },
   { id: "lachowska2001" },
@@ -5096,6 +5102,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "weinberg-treiman1959" },
   { id: "whitney1937" },
   { id: "witten1982" },
+  // 2026-12-28: next batch of dangling Lean -- Ref: keys (check-citation-keys.py), bean qou-m8gh.
+  { id: "grojnowski-vazirani2001" },
+  { id: "frenkel1957" },
+  { id: "milnor1994" },
+  { id: "demazure1974" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

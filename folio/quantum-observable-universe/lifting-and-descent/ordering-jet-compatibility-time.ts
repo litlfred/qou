@@ -5,5 +5,5 @@ export default remark({
   title: "The temporal ordering through the jet tower",
   interprets: "prop:ordering-jet-compatibility",
   tags: ["time", "physical-interpretation"],
-  uses: ["prop:ordering-jet-compatibility"],
+  uses: ["prop:ordering-jet-compatibility", "def:categorical-time"],
 });

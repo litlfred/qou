@@ -56,8 +56,8 @@ this and the split decomposition: on a split semisimple `A ≅ ∏_λ M_{d_λ}(K
 `WeightedTraceGram.weightedGram_det_ne_zero_iff` says a weighted trace's Gram is
 nondegenerate iff every weight is nonzero, and `τ`'s weights are `1/s_λ`.  So
 the two together give **`s_λ = 0` for some `λ` ⟹ `H_n(q)` is not split
-semisimple**.  The converse — the direction `SchurElementCriterion` is usually
-wanted for — is a separate argument (Tits deformation) and is not here.
+semisimple**.  The converse is not here: both directions, over a commutative ring,
+are `isSemisimpleRing_hecke_iff_schur` in `BraidKnotOctonion.SchurElementSemisimple`.
 
 ## The induction, and why it is smaller than the textbook statement
 
