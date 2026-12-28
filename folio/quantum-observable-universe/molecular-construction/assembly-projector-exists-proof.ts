@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:assembly-projector-exists",
   title: "Proof of Existence of the symmetric-block assembly projector",
+  lean: { ref: "qou:QOU.BraidKnotOctonion.AssemblyProjector.assembly_projector_every_item" },
   uses: [
     "prop:assembly-projector-exists",
     "def:molecular-assembly-projector",

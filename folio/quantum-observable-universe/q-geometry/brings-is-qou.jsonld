@@ -24,7 +24,7 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-brings-is-qou"
   ],
-  "leanRef": "qou:QOU.Brings.brings_qou_data",
+  "leanRef": "qou:QOU.Brings.brings_qou_every_item",
   "text": "brings-is-qou.md",
   "leanSource": "brings-is-qou.lean",
   "provenance": "authored"

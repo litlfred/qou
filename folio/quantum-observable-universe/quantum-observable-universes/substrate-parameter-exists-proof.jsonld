@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
+  "leanRef": "qou:QOU.Core.ParameterOrdered.parameter_exists_every_item",
   "text": "substrate-parameter-exists-proof.md",
   "provenance": "authored"
 }

@@ -17,7 +17,7 @@ export default theorem({
     "selection-rules",
   ],
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete",
+    ref: "qou:QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_every_item",
     validation: "leanok",
   },
   computation: {
@@ -42,6 +42,7 @@ export default theorem({
   ],
   proofs: ["prf:two-component-seifert-orbital-and-spin-stats"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21263." },
     {
       kind: "status",
       date: "2026-12-09",
