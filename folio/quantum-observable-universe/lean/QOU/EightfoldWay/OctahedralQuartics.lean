@@ -5,6 +5,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.MvPolynomial.Rename
+import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.FinCases
@@ -321,7 +322,130 @@ theorem eval_pderiv_pencil (t : R) (v : Fin 3 → R) :
     simp [pencil, dq, pderiv_X, Derivation.leibniz, Derivation.leibniz_pow] <;>
     ring
 
-/-- **The plane quartics with octahedral symmetry.** Part 1: the invariant quartic forms. Part 2:
+/-! ### The rotations of the cube as the permutations of four letters
+
+The six quarter turns about the signed axes are the six cycles of length four: the turn about the
+axis `i` is `turnCycle i` and the turn about its negative is the inverse. A permutation `σ` of the
+four diagonals moves the signed axes by conjugation. -/
+
+/-- The quarter turns about the three axes, as permutations of the four diagonals. -/
+def turnCycle : Fin 3 → Equiv.Perm (Fin 4)
+  | 0 => Equiv.swap 0 1 * Equiv.swap 1 3 * Equiv.swap 3 2
+  | 1 => Equiv.swap 1 2 * Equiv.swap 2 0 * Equiv.swap 0 3
+  | 2 => Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
+
+/-- The signed axis `σ⁻¹ · i`: its index, and `true` for the negative direction. -/
+def axisOf (σ : Equiv.Perm (Fin 4)) (i : Fin 3) : Fin 3 × Bool :=
+  let c := σ⁻¹ * turnCycle i * σ
+  if c = turnCycle 0 then (0, false) else if c = (turnCycle 0)⁻¹ then (0, true)
+  else if c = turnCycle 1 then (1, false) else if c = (turnCycle 1)⁻¹ then (1, true)
+  else if c = turnCycle 2 then (2, false) else (2, true)
+
+theorem axisOf_mul : ∀ (σ τ : Equiv.Perm (Fin 4)) (i : Fin 3), axisOf (σ * τ) i =
+    ((axisOf τ (axisOf σ i).1).1, xor (axisOf σ i).2 (axisOf τ (axisOf σ i).1).2) := by
+  decide +kernel
+
+/-- The rotation `v ↦ (± v_{j})` that a permutation of the diagonals gives. -/
+def rotate (σ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) (i : Fin 3) : R :=
+  if (axisOf σ i).2 then -v (axisOf σ i).1 else v (axisOf σ i).1
+
+theorem rotate_mul (σ τ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) :
+    rotate (σ * τ) v = rotate σ (rotate τ v) := by
+  funext i
+  simp only [rotate, axisOf_mul]
+  cases (axisOf σ i).2 <;> cases (axisOf τ (axisOf σ i).1).2 <;> simp
+
+theorem rotate_one (v : Fin 3 → R) : rotate 1 v = v := by
+  have h : ∀ i, axisOf 1 i = (i, false) := by decide +kernel
+  funext i; simp [rotate, h]
+
+/-- The symmetric group on the four diagonals as a group of bijections of `R³`. -/
+def rotateHom (R : Type*) [CommRing R] : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R) where
+  toFun σ := ⟨rotate σ, rotate σ⁻¹, fun v => by rw [← rotate_mul, inv_mul_cancel, rotate_one],
+    fun v => by rw [← rotate_mul, mul_inv_cancel, rotate_one]⟩
+  map_one' := Equiv.ext rotate_one
+  map_mul' σ τ := Equiv.ext (rotate_mul σ τ)
+
+theorem rotateHom_apply (σ : Equiv.Perm (Fin 4)) (v : Fin 3 → R) :
+    rotateHom R σ v = rotate σ v := rfl
+
+/-- The half turns about two axes and the turn that permutes the axes cyclically. -/
+def halfA : Equiv.Perm (Fin 4) := turnCycle 2 * turnCycle 2
+
+@[inherit_doc halfA] def halfB : Equiv.Perm (Fin 4) := turnCycle 0 * turnCycle 0
+
+@[inherit_doc halfA] def thirdTurn : Equiv.Perm (Fin 4) := Equiv.swap 0 2 * Equiv.swap 2 1
+
+theorem axisOf_gens :
+    (∀ i, axisOf halfA i = (![(0, true), (1, true), (2, false)] : Fin 3 → _) i) ∧
+    (∀ i, axisOf halfB i = (![(0, false), (1, true), (2, true)] : Fin 3 → _) i) ∧
+    (∀ i, axisOf thirdTurn i = (![(2, false), (0, false), (1, false)] : Fin 3 → _) i) ∧
+    ∀ i, axisOf (turnCycle 2) i = (![(1, true), (0, false), (2, false)] : Fin 3 → _) i := by
+  decide +kernel
+
+theorem even_word : ∀ σ : Equiv.Perm (Fin 4), Equiv.Perm.sign σ = 1 →
+    ∃ i j : Fin 2, ∃ k : Fin 3, σ = halfA ^ i.1 * halfB ^ j.1 * thirdTurn ^ k.1 := by
+  decide +kernel
+
+theorem all_word : ∀ σ : Equiv.Perm (Fin 4), ∃ i j : Fin 2, ∃ k : Fin 3, ∃ l : Fin 2,
+    σ = halfA ^ i.1 * halfB ^ j.1 * thirdTurn ^ k.1 * turnCycle 2 ^ l.1 := by
+  decide +kernel
+
+theorem sign_gens : Equiv.Perm.sign halfA = 1 ∧ Equiv.Perm.sign halfB = 1 ∧
+    Equiv.Perm.sign thirdTurn = 1 := by decide +kernel
+
+theorem eq_one_of_axisOf : ∀ σ : Equiv.Perm (Fin 4), (∀ i, axisOf σ i = (i, false)) → σ = 1 := by
+  decide +kernel
+
+/-- **The substitutions generate `A₄`, and `S₄` with the quarter turn.** An action of `S₄` on `R³`
+in which four permutations act by the two sign changes, the cyclic permutation and the quarter turn.
+The first three generate `A₄` and all four generate `S₄`; the action is faithful when `2 ≠ 0`. -/
+theorem substitutions_generate :
+    ∃ (φ : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R)) (a b c t : Equiv.Perm (Fin 4)),
+      (∀ v, φ a v = ![-v 0, -v 1, v 2]) ∧ (∀ v, φ b v = ![v 0, -v 1, -v 2]) ∧
+      (∀ v, φ c v = ![v 2, v 0, v 1]) ∧ (∀ v, φ t v = ![-v 1, v 0, v 2]) ∧
+      Subgroup.closure {a, b, c} = alternatingGroup (Fin 4) ∧
+      Subgroup.closure {a, b, c, t} = ⊤ ∧ ((2 : R) ≠ 0 → Function.Injective φ) := by
+  obtain ⟨ha, hb, hc, ht⟩ := axisOf_gens
+  refine ⟨rotateHom R, halfA, halfB, thirdTurn, turnCycle 2, fun v => ?_, fun v => ?_,
+    fun v => ?_, fun v => ?_,
+    le_antisymm ((Subgroup.closure_le _).2 ?_) fun σ hσ => ?_,
+    eq_top_iff.2 fun σ _ => ?_, fun h2 => (injective_iff_map_eq_one _).2 fun σ hσ => ?_⟩
+  · funext i; rw [rotateHom_apply, rotate, ha]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, hb]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, hc]; fin_cases i <;> simp
+  · funext i; rw [rotateHom_apply, rotate, ht]; fin_cases i <;> simp
+  · rintro σ (rfl | rfl | rfl)
+    exacts [Equiv.Perm.mem_alternatingGroup.2 sign_gens.1,
+      Equiv.Perm.mem_alternatingGroup.2 sign_gens.2.1,
+      Equiv.Perm.mem_alternatingGroup.2 sign_gens.2.2]
+  · obtain ⟨i, j, k, rfl⟩ := even_word σ (Equiv.Perm.mem_alternatingGroup.1 hσ)
+    have m : ∀ x ∈ ({halfA, halfB, thirdTurn} : Set _),
+        x ∈ Subgroup.closure ({halfA, halfB, thirdTurn} : Set _) :=
+      fun x hx => Subgroup.subset_closure hx
+    exact mul_mem (mul_mem (pow_mem (m halfA (by simp)) _) (pow_mem (m halfB (by simp)) _))
+      (pow_mem (m thirdTurn (by simp)) _)
+  · obtain ⟨i, j, k, l, rfl⟩ := all_word σ
+    have m : ∀ x ∈ ({halfA, halfB, thirdTurn, turnCycle 2} : Set _),
+        x ∈ Subgroup.closure ({halfA, halfB, thirdTurn, turnCycle 2} : Set _) :=
+      fun x hx => Subgroup.subset_closure hx
+    exact mul_mem (mul_mem (mul_mem (pow_mem (m halfA (by simp)) _) (pow_mem (m halfB (by simp)) _))
+      (pow_mem (m thirdTurn (by simp)) _)) (pow_mem (m (turnCycle 2) (by simp)) _)
+  · have key : ∀ i, axisOf σ i = (i, false) := fun i => by
+      have h := congrFun (DFunLike.congr_fun hσ (Pi.single i (1 : R))) i
+      rw [rotateHom_apply, Equiv.Perm.one_apply] at h
+      have h10 : (1 : R) ≠ 0 := fun h => h2 (by linear_combination 2 * h)
+      rw [Pi.single_eq_same, rotate] at h
+      by_cases hj : (axisOf σ i).1 = i
+      · rw [hj, Pi.single_eq_same] at h
+        cases hs : (axisOf σ i).2
+        · exact Prod.ext hj hs
+        · rw [hs, if_pos rfl] at h; exact absurd (by linear_combination -h) h2
+      · rw [Pi.single_eq_of_ne hj, neg_zero, ite_self] at h; exact absurd h.symm h10
+    exact eq_one_of_axisOf σ key
+
+/-- **The plane quartics with octahedral symmetry.** Part 1: the invariant quartic forms, and the
+group that the substitutions generate. Part 2:
 the partial derivatives of the forms `f_t`, and the three singular curves. Part 3: no line and no
 pair of lines is preserved. -/
 theorem octahedral_quartic_pencil :
@@ -330,6 +454,11 @@ theorem octahedral_quartic_pencil :
         ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +
           C b * (X 0 ^ 2 * X 1 ^ 2 + X 1 ^ 2 * X 2 ^ 2 + X 2 ^ 2 * X 0 ^ 2)) ∧
       (scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f → turnForm f = f)) ∧
+    (∃ (φ : Equiv.Perm (Fin 4) →* Equiv.Perm (Fin 3 → R)) (a b c t : Equiv.Perm (Fin 4)),
+      (∀ v, φ a v = ![-v 0, -v 1, v 2]) ∧ (∀ v, φ b v = ![v 0, -v 1, -v 2]) ∧
+      (∀ v, φ c v = ![v 2, v 0, v 1]) ∧ (∀ v, φ t v = ![-v 1, v 0, v 2]) ∧
+      Subgroup.closure {a, b, c} = alternatingGroup (Fin 4) ∧
+      Subgroup.closure {a, b, c, t} = ⊤ ∧ ((2 : R) ≠ 0 → Function.Injective φ)) ∧
     ((∀ (t : R) (v : Fin 3 → R), (∀ i, eval v (pderiv i (pencil t)) = 0) →
         ∀ i, 8 * ((t + 1) * (t + 2) * (t - 2) ^ 2) * v i ^ 7 = 0) ∧
       (IsReduced R → ∀ t : R, IsUnit (2 : R) → IsUnit (t + 1) → IsUnit (t + 2) → IsUnit (t - 2) →
@@ -361,7 +490,7 @@ theorem octahedral_quartic_pencil :
       ring
     · simp only [turnForm, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right]
       simp; ring
-  refine ⟨fun h2 f hf => ?_, ⟨fun t v h i => ?_, fun _ t h2 h1 hp hm v h => ?_, ⟨?_, fun i => ?_⟩,
+  refine ⟨fun h2 f hf => ?_, substitutions_generate, ⟨fun t v h i => ?_, fun _ t h2 h1 hp hm v h => ?_, ⟨?_, fun i => ?_⟩,
     ?_, ?_⟩, fun v w h1 h2 => ⟨no_stable_pair h1 h2, no_stable_pair (w := v) ?_ ?_⟩⟩
   · have form : scale ![-1, -1, 1] f = f → scale ![1, -1, -1] f = f → cyc f = f →
         ∃ a b : R, f = C a * (X 0 ^ 4 + X 1 ^ 4 + X 2 ^ 4) +

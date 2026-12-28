@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
         "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "53aec51ad789",
+          "ts": "20d76947d05c",
+          "lean": "16b34edb69fe",
+          "lean_statement": "cb318082ca11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e06ee7e1aab035f801b02075f2e4586a2acc17d",
+        "evidence": "Second-reading clauses proved in the bundling Lean theorem; compiled with lean-direct, standard axioms only (issue 21093)"
       }
     ]
   }
