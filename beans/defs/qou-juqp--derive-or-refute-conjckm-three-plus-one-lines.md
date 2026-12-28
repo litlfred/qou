@@ -1,8 +1,7 @@
 ---
 # qou-juqp
-$schema: bean/1.0.0
-title: 'Derive or refute conj:ckm-three-plus-one-lines (four C5 lines of H^{1,0}(Bring) = three generations + one coupling)'
-status: todo
+title: Derive or refute conj:ckm-three-plus-one-lines (four C5 lines of H^{1,0}(Bring) = three generations + one coupling)
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,12 +10,8 @@ tags:
     - sm-26
     - ckm
 created_at: 2026-12-18T18:50:00Z
-updated_at: 2026-12-18T18:50:00Z
+updated_at: 2026-12-28T05:36:05Z
 parent: qou-8lxd
-targets:
-    - 'conj:ckm-three-plus-one-lines'
-    - 'conj:common-scale-skew-cayley-ckm-texture'
-    - 'rem:ckm-coupling-line-stabiliser'
 ---
 
 Tracking bean for conj:ckm-three-plus-one-lines (folio/quantum-observable-universe/appendix-standard-model/ckm-three-plus-one-lines.ts), added on PR #15461 after owner card 2026-12-18 18:36Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu, verbatim option "Name both, keep attacking"). Premise: the four non-zero C5 charges on H^{1,0}(Bring) split as three generation lines plus one coupling line, the quark spurion carrying the charge of the coupling line. Proved around it: `zmod5_no_negation_stable_triple` (no A5/D5 or real reason picks the triple), `zmod5_dropped_charge_is_step`, `zmod5_unit_scaling_adj` (the split is unique up to S5). Lean class `QOU.StandardModel.CkmCyclicSelectionRuleTexture.ThreePlusOneLinesPremise` (zero instances). Dossier: /mnt/project-files/sm-conditionals-s2-2026-12-18/B-ckm.md §6b-§6c; audit docs/audits/2026-12-18-sm-conditional-ckm.md.
@@ -46,3 +41,8 @@ Branch claude/ckm-linking-charge-ladder-2026-12-18 (d638043) is kept with no PR,
 4. The branch's route to the three-plus-one lines uses EquivariantGenerationBridge, which main now labels
    a numerical order test (realisation fails for k = 2, 3).
 Note: /mnt/project-files/ckm-linking-charge-2026-12-26/note.md.
+
+
+
+## 2026-12-28 05:37Z claimed
+Claimed by 'Prove so(N) and sp(N) braid relations' (session_01Qmmkt6dpvByZmfxNxuzADw).
