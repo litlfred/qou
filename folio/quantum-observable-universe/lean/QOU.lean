@@ -17953,6 +17953,13 @@ import QOU.VariationalBicomplex.ObservabilityDualityEveryItem
 import BraidKnotOctonion.FrobeniusPairingHypotheses
 import BraidKnotOctonion.TrefoilOperatorAlgebra
 import QOU.Transcendental.TrefoilOperators
+import MathlibExt.TangentDerivations
+import BraidKnotOctonion.SL2CoordinateDerivations
+import BraidKnotOctonion.SL2TangentForms
+import BraidKnotOctonion.SL2TangentDescent
+import BraidKnotOctonion.SL2JetAlgebra
+import BraidKnotOctonion.SL2JetEveryItem
+import BraidKnotOctonion.AntipodeTwistDagger
 import QOU.Transcendental.MathlibExt.UnitarianTrick
 import BraidKnotOctonion.TrefoilOperatorUnitary
 import QOU.Transcendental.BraidKnotOctonion.PositiveDaggerEveryItem
