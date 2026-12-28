@@ -111,4 +111,38 @@ theorem cubic_cancel_iff (a c : ℚ) : a * cubic5bar + c * cubicWedge = 0 ↔ a 
 theorem cubic_5_add_5bar : cubic5 + cubic5bar = 0 := by
   rw [cubic_5, cubic_5bar]; norm_num
 
+/-- **Two-strand Fermi states on `5 = C ⊕ V`.**
+1. A Fermi state vanishes on equal labels, and every assignment of values to the pairs `i < j`
+   extends to exactly one Fermi state. There are ten such pairs.
+2. The ten wedges are the disjoint union of `3` colour–colour, `6` colour–isospin and `1`
+   isospin–isospin wedge.
+3. At `α = 1/6` the symmetric pair `e₃ ⊗ e₃` has charge `2`, and the isospin–isospin wedge
+   `e₃ ∧ e₄` has charge `1`.
+4. The cubic traces of `Y₀` on `5̄`, `Λ²5`, `5`, `Sym²5`, and the cancellation condition. -/
+theorem fermi_pair_wedge :
+    ((∀ f, IsFermi f → ∀ i, f i i = 0) ∧
+      (∀ v : Fin 5 → Fin 5 → ℚ, ∃! f, IsFermi f ∧ ∀ i j, i < j → f i j = v i j) ∧
+      wedges.card = 10) ∧
+    (wedges = colourColour ∪ colourIso ∪ isoIso ∧ Disjoint colourColour colourIso ∧
+      Disjoint (colourColour ∪ colourIso) isoIso ∧
+      colourColour.card = 3 ∧ colourIso.card = 6 ∧ isoIso.card = 1) ∧
+    (qWeight10 (1 / 6 : ℚ) 3 3 = 2 ∧ qWeight10 (1 / 6 : ℚ) 3 4 = 1 ∧
+      isoIso = {((3 : Fin 5), (4 : Fin 5))}) ∧
+    (cubic5bar = -30 ∧ cubicWedge = 30 ∧ cubic5 = 30 ∧ cubicSym = 270 ∧
+      ∀ a c : ℚ, a * cubic5bar + c * cubicWedge = 0 ↔ a = c) := by
+  refine ⟨⟨fun f hf i => fermi_diag_zero hf i, fun v => ?_, card_wedges⟩,
+    ⟨by decide, by decide, by decide, card_colourColour, card_colourIso, card_isoIso⟩,
+    fermi_removes_charge_two, cubic_5bar, cubic_wedge, cubic_5, cubic_sym, cubic_cancel_iff⟩
+  refine ⟨fun i j => if i < j then v i j else if j < i then -v j i else 0, ⟨fun i j => ?_,
+    fun i j h => if_pos h⟩, fun g hg => fermi_ext hg.1 (fun i j => ?_) fun i j h => ?_⟩
+  · rcases lt_trichotomy i j with h | rfl | h
+    · simp [h, h.not_gt]
+    · simp
+    · simp [h, h.not_gt]
+  · rcases lt_trichotomy i j with h | rfl | h
+    · simp [h, h.not_gt]
+    · simp
+    · simp [h, h.not_gt]
+  · rw [hg.2 i j h, if_pos h]
+
 end QOU.EightfoldWay.FermiPairWedge

@@ -14,7 +14,7 @@
 
   No field, no order, no numerics.
 
-  -- Ref: [kauffman1994] Kauffman, Lins, Temperley–Lieb recoupling theory (1994)
+  -- Ref: [kauffman-lins1994] Kauffman, Lins, Temperley–Lieb recoupling theory (1994)
 -/
 import Mathlib.Data.Sym.Sym2
 import Mathlib.Combinatorics.SimpleGraph.Basic

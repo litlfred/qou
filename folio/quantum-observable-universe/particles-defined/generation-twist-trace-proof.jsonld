@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-generation-twist-trace"
   ],
-  "leanRef": "qou:QOU.MassTheory.GenerationTwistTrace.trace_step",
+  "leanRef": "qou:QOU.MassTheory.GenerationTwistTrace.generation_twist_trace",
   "text": "generation-twist-trace-proof.md",
   "provenance": "authored"
 }

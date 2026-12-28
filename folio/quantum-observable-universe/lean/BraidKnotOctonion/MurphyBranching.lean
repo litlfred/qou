@@ -20,7 +20,7 @@ simplicity of the modules.
 
 -- Ref: [kleshchev2005linear] A. Kleshchev, Linear and Projective Representations of Symmetric
 --   Groups, Theorems 11.2.7 and 11.2.8
--- Ref: [grojnowski1999affine] I. Grojnowski, Theorem 14.3
+-- Ref: [grojnowski1999] I. Grojnowski, Theorem 14.3
 -- Ref: [ariki2007finite] S. Ariki, Theorem 3.31
 -/
 

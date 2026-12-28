@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "will2014-livingrev",
+  "type": "article-journal",
+  "title": "The Confrontation between General Relativity and Experiment",
+  "author": [
+    {
+      "family": "Will",
+      "given": "Clifford M."
+    }
+  ],
+  "container-title": "Living Reviews in Relativity",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "volume": "17",
+  "page": "4",
+  "DOI": "10.12942/lrr-2014-4",
+  "URL": "https://arxiv.org/abs/1403.7377",
+  "note": "verified 2026-12-27 on the arXiv record 1403.7377 (title, author, journal-ref Living Rev. Relativity 17 (2014), 4, DOI). Article number 4, not a page."
+}
