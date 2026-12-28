@@ -38,7 +38,9 @@ edge); none carries an instance. Concrete evidence at the proved rungs:
 HONESTY (STRICT): nothing here proves the tower step. The classes state
 the open induction hypotheses; the proved layer is only the local
 idempotent algebra. No instance is declared for any OPEN class; nothing
-is wired; general-`n` semisimplicity remains open.
+is wired. Semisimplicity at every `n` is proved by another route, in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`; what stays open here is the
+tower step itself.
 
 Base ring (§7c): generic `[Field R]` (needs `q⁻¹`, `(q+q⁻¹)⁻¹`), never
 `ℝ`; no ordering, no archimedean construct.
