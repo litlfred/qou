@@ -36,7 +36,7 @@ Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)
 
 **4. Pair creation ($\gamma\gamma \to e^- e^+$)**
 
-Pair creation is not a crossing replacement. Two photons fuse by the product $\gamma(\varphi)\,\gamma(\psi)$ in $H_3(q)$ ([Breit--Wheeler process](#def:breit-wheeler-pair-production)). The operator is $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$. The coefficient of the electron word $e^- = \sigma_0\sigma_1\sigma_0$ in the product is $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$, so pair creation needs the vertex term of at least one photon.
+Pair creation is not a crossing replacement. Two photons fuse by the product $\gamma(\varphi)\,\gamma(\psi)$ in $H_3(q)$ ([Breit--Wheeler process](#def:breit-wheeler-pair-production)). The operator is $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$. The lepton channel is the trace of the electron word $e^- = \sigma_0\sigma_1\sigma_0$ with this product on the two-dimensional block. The product makes a pair whenever it is [not a number](#prop:pair-inactive).
 
 The initial state carries no crossing matrix (§3), so a difference $T_{e^-e^+} - T_{\gamma\gamma}$ is not defined. The identity $T_{\mathrm{mix}} - T_{pp} = -\Delta_\beta$ still holds between crossing matrices. It compares the $e^-e^+$ crossing with a same-chirality crossing, and it is not the pair-creation operator.
 

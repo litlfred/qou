@@ -17,7 +17,8 @@
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator",
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production",
-    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part"
+    "papers/quantum-observable-universe/blocks/prop-flip-amplitude-and-part",
+    "papers/quantum-observable-universe/blocks/prop-pair-inactive"
   ],
   "tags": [
     "transfer-matrix",

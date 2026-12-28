@@ -3,7 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "tm-interactions",
   title: "Interaction and decay matrices",
-  uses: ["def:transfer-matrix-operator", "def:photon", "def:breit-wheeler-pair-production", "prop:flip-amplitude-and-part"],
+  uses: ["def:transfer-matrix-operator", "def:photon", "def:breit-wheeler-pair-production", "prop:flip-amplitude-and-part", "prop:pair-inactive"],
   authorNotes: [
     {
       kind: "note",

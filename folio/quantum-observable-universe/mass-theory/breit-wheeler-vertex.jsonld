@@ -16,12 +16,10 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-vertex-operator",
     "papers/quantum-observable-universe/blocks/def-photon",
-    "papers/quantum-observable-universe/blocks/prop-photon-polarization"
+    "papers/quantum-observable-universe/blocks/prop-photon-polarization",
+    "papers/quantum-observable-universe/blocks/rem-breit-wheeler-positron-amplitude"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-exceptional-divisor",
-  "cites": [
-    "references/kazhdan-lusztig1979"
-  ],
   "tags": [
     "breit-wheeler",
     "photon",

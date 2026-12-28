@@ -15,7 +15,8 @@
   "title": "Term-by-term interpretation of the trivial knot operator on colored photons",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content",
-    "papers/quantum-observable-universe/blocks/rem-knot-operator-basis-table"
+    "papers/quantum-observable-universe/blocks/rem-knot-operator-basis-table",
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/rem-knot-basis-color-content",
   "tags": [

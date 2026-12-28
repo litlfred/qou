@@ -16,6 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-two-photon-crystal-pressure",
     "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-breit-wheeler-pair-production",
+    "papers/quantum-observable-universe/blocks/prop-pair-inactive",
     "papers/quantum-observable-universe/blocks/def-quantum-pressure",
     "papers/quantum-observable-universe/blocks/prop-interacting-quantum-pressure"
   ],

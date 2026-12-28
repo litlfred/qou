@@ -7,5 +7,5 @@ Completeness here means that the seven rows below exhaust the interaction catalo
 | 3 | $\beta^+$ decay ($\mathfrak{u} \to \mathfrak{d}$) | $-\Delta_\beta$ | [tm-interactions §2](#sec:tm-interactions) |
 | 4 | Photon absorption (append $\gamma$) | $L_\gamma$ on $H_3(q)$ | [tm-interactions §3](#sec:tm-interactions) |
 | 5 | Photon emission (remove $\gamma$) | $L_\gamma^{-1}$ where $\gamma$ is invertible | [tm-interactions §3](#sec:tm-interactions) |
-| 6 | Pair creation ($\gamma\gamma \to e^- e^+$) | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$; $e^-$ coefficient $\varphi_{01}\psi_0 + \varphi_1\psi_{01}$ | [tm-interactions §4](#sec:tm-interactions) |
+| 6 | Pair creation ($\gamma\gamma \to e^- e^+$) | $L_{\gamma(\varphi)} L_{\gamma(\psi)}$ on $H_3(q)$; trace with $e^- = \sigma_0\sigma_1\sigma_0$ on the two-dimensional block | [tm-interactions §4](#sec:tm-interactions) |
 | 7 | Pair annihilation ($e^- e^+ \to \gamma\gamma$) | the reverse process in $H_3(q)$; no $2 \times 2$ operator | [tm-interactions §4](#sec:tm-interactions) |

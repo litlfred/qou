@@ -11,7 +11,8 @@ export default example({
     "def:quantum-pressure",
     "prop:crystal-photon-collision-invariant",
     "prop:relational-quantum-pressure-gradient",
-    "rem:trivial-knot-photon-interpretation",
+    "def:breit-wheeler-pair-production",
+    "prop:pair-inactive",
   ],
   tags: ["zadachi", "photon", "two-photon", "quantum-pressure", "crystal", "colour-weights", "worked-problem"],
 });

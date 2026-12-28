@@ -8,6 +8,8 @@ export default example({
   uses: [
     "ex:two-photon-crystal-pressure",
     "def:electron-knot",
+    "def:breit-wheeler-pair-production",
+    "prop:pair-inactive",
     "def:quantum-pressure",
     "prop:interacting-quantum-pressure",
   ],
