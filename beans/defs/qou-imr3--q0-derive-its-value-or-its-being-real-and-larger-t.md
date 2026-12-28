@@ -8,7 +8,7 @@ priority: normal
 tags:
     - implicit-rules
 created_at: 2026-12-27T04:35:00Z
-updated_at: 2026-12-28T01:31:03Z
+updated_at: 2026-12-28T03:41:10Z
 parent: qou-imr0
 targets:
     - 'def:quantum-observable-universe'
@@ -33,3 +33,5 @@ Thread "Drain the exposition backlog lane": Lean proof of positivity on every st
 2026-12-27, merged in PR 20538 (owner's card, 10:41Z). Closed by the third clause of "Done when": both the value of q0 (a fit) and its being real (strict positivity of the trace) are recorded as choices in row F35. An equation that fixes the value stays unknown.
 
 - 2026-12-28T01:31Z: the sign of q0 is not a separate premise (PR #21054, merged 01:30Z; issue #21051; owner tap "Add proof and wording"). prop:sign-of-q-from-lepton-relation, Lean T2SignOfQ.sign_of_q: braid words, the normaliser of F_Bor and the coupling do not distinguish q from -q, up to the sign of a word; the lepton relation with m_mu/m_e > Vol(4_1) forces q0 > 0. It rests on the lepton relation, a conjecture (F33). Open: q0 > 1 rather than q0 < 1, and the value.
+
+- 2026-12-28T03:41Z: q0 > 1 is not a separate premise (PR #21128, merged 03:40Z; issue #21125; owner tap "Add proof and wording"). prop:q-above-one-from-mass-relations, Lean T2QAboveOne.q_above_one: the lepton and proton relations with m_mu >= 4 Vol(4_1) m_e and m_p + 12 m_e < 12 m_mu force q0 > 1. It rests on both relations, which are conjectures (F33), and on the normaliser of F_Bor (F32). Open: that q0 is real, and its value.
