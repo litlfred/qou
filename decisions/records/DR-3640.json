@@ -1,0 +1,86 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-3640",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Clean up the pages about time in four separate drafts",
+  "decides": "Start the time clean-ups as draft pull requests?",
+  "statement": "The pages about time follow the two definitions of time and interaction, in four separate drafts: the order of the braid word is the arrow, and the mirror reverses the clock; the fibre loop is the time loop, with charge left open and the thermal circle second; one step is a share 1−1/q of a turn, and six pages become two; Bring's x₀, x₁ are pair coordinates.",
+  "topics": [
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:time-cleanup-thread",
+      "name": "Time clean-up thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "All four, in order",
+      "chosen": true
+    },
+    {
+      "label": "All except the names",
+      "chosen": false
+    },
+    {
+      "label": "Wait for now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTRt4ynSFWoxpuB4rzR1Nmw"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-28",
+  "raisedAt": "2026-12-28",
+  "history": [
+    {
+      "at": "2026-12-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Clean up the pages about time in four separate drafts",
+  "createdAt": "2026-12-28",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "time-cleanup-thread",
+        "displayName": "Time clean-up thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

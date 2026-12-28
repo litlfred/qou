@@ -1,19 +1,10 @@
-Assume the [$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands), and let $\mathbb{L}_q$ be linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. There is an object $\mathcal{P}_q$ of $\mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_{G_q}(X))$, constructed from the automorphic side alone, with
+Let $\mathcal{A}$ be a monoidal category that acts on a category $\mathcal{D}$. An object $P$ of $\mathcal{D}$ is *normalising* if there is a linear equivalence $L \colon \mathcal{D} \to \mathcal{A}$ with $L(P) \simeq \mathbf{1}$.
 
-$$
-  \mathbb{L}_q(\mathcal{P}_q) \simeq \mathcal{O}_{\mathrm{LocSys}_{\check{G}_q}(X)}.
-$$
+1. *(Without an equivalence.) $P$ is normalising if and only if the functor $\mathcal{A} \to \mathcal{D}$, $E \mapsto E \cdot P$, is an equivalence.*
+2. *(How many there are.) Let $P$ be normalising. The normalising objects are the objects isomorphic to $E \cdot P$ for an invertible object $E$ of $\mathcal{A}$, and $E$ is unique up to isomorphism.*
+3. *(The action does not single one out.) For any two normalising objects some linear self-equivalence of $\mathcal{D}$ sends one to an object isomorphic to the other. So if $\mathcal{A}$ has an invertible object that is not isomorphic to $\mathbf{1}$, then every normalising object is sent by some linear self-equivalence to an object that is not isomorphic to it.*
+4. *(What singles one out.) Let $L \colon \mathcal{D} \to \mathcal{A}$ be an equivalence. Then $L(P) \simeq \mathbf{1}$ if and only if $P$ represents the functor $\mathcal{M} \mapsto \mathrm{Hom}(\mathbf{1}, L(\mathcal{M}))$, that is, $\mathrm{Hom}(P, \mathcal{M}) \simeq \mathrm{Hom}(\mathbf{1}, L(\mathcal{M}))$ naturally in $\mathcal{M}$.*
 
-At $q = 1$ the corresponding object is the vacuum Poincaré sheaf, which normalises the Langlands functor by its first Whittaker coefficient \cite{gaitsgory-raskin2024-glc1}.
+**For the $q$-Langlands correspondence.** Assume the [$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands) with $\mathbb{L}_q$ linear for the Hecke action of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$, and read the statement on underlying ordinary categories. A normalising object $\mathcal{P}_q$ exists, namely $\mathbb{L}_q^{-1}(\mathcal{O})$. By item 1 it can be recognised on the automorphic side alone. But by item 3 it cannot be constructed there from the category and the Hecke action alone, as soon as $\mathrm{LocSys}_{\check{G}_q}(X)$ has a line bundle that is not trivial. By item 4 the datum that is missing is the functor $\mathcal{M} \mapsto \Gamma(\mathbb{L}_q(\mathcal{M}))$. At $q = 1$ this functor is known on the automorphic side: it is the first Whittaker coefficient, and the vacuum Poincaré sheaf represents it \cite{gaitsgory-raskin2024-glc1}. For $q \neq 1$ the choice of such a functor is part of the data of the correspondence. In [rank one](#prop:q-gl-rank-one) it is the choice of a point.
 
-**What follows.** Given $\mathcal{P}_q$, the equivalence is determined by its values:
-
-$$
-  \mathrm{Hom}\bigl(\mathcal{E},\, \mathbb{L}_q(\mathcal{M})\bigr)
-  \simeq
-  \mathrm{Hom}\bigl(\mathcal{E} \cdot \mathcal{P}_q,\, \mathcal{M}\bigr),
-$$
-
-where $\mathcal{E} \cdot \mathcal{P}_q$ is the Hecke action of $\mathcal{E} \in \mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$. On underlying ordinary categories, two equivalences with the same normalisation are isomorphic by exactly one isomorphism that respects it ([uniqueness](#prop:normalised-linear-equivalence)).
-
-**The fibre functor is not enough.** Compatibility with the Hecke action and with the fibre functor $\tau$ does not determine $\mathbb{L}_q$. Already for a torus, the tensor product with a character of non-zero weight respects both and is [not isomorphic to the identity](#prop:fibre-functor-not-normalisation).
+Given $\mathcal{P}_q$, the equivalence is [determined up to a unique isomorphism](#prop:normalised-linear-equivalence), and $\mathrm{Hom}(\mathcal{E}, \mathbb{L}_q(\mathcal{M})) \simeq \mathrm{Hom}(\mathcal{E} \cdot \mathcal{P}_q, \mathcal{M})$, because $\mathbb{L}_q(\mathcal{E} \cdot \mathcal{P}_q) \simeq \mathcal{E}$.
