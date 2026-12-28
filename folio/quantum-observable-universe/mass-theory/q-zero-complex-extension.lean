@@ -124,20 +124,42 @@ theorem complex_q_generic (q : ℂ) (hq : 1 < ‖q‖) :
     rw [← norm_zpow, ← hu.unit_spec, ← Units.val_zpow_eq_zpow_val, ← h, norm_one]
   exact hm (zpow_right_injective₀ (by linarith) hq.ne' (h2.trans (zpow_zero _).symm))
 
+/-- For `q ≠ 0`, complex conjugation exchanges `q` and `q⁻¹` exactly when `|q| = 1`. -/
+theorem conj_eq_inv_iff {q : ℂ} (hq : q ≠ 0) : starRingEnd ℂ q = q⁻¹ ↔ ‖q‖ = 1 := by
+  rw [← mul_eq_one_iff_eq_inv₀ hq, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  norm_cast
+  exact pow_eq_one_iff_of_nonneg (norm_nonneg q) two_ne_zero
+
+/-- On the unit circle the Hecke algebra has a conjugate-linear ring endomorphism with `σ_i ↦ σ_i⁻¹`. -/
+theorem unit_circle_bar {q : ℂ} (hq : ‖q‖ = 1) (n : ℕ) :
+    ∃ b : QOU.SchurWeyl.Hecke ℂ q q⁻¹ n →+* QOU.SchurWeyl.Hecke ℂ q q⁻¹ n,
+      (∀ (c : ℂ) x, b (c • x) = starRingEnd ℂ c • b x) ∧
+      ∀ i, b (QOU.SchurWeyl.Hecke.σ ℂ q q⁻¹ n i) = QOU.SchurWeyl.Hecke.σInv ℂ q q⁻¹ n i := by
+  have h0 : q ≠ 0 := by rintro rfl; simp at hq
+  have h1 := (conj_eq_inv_iff h0).2 hq
+  exact (HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring (mul_inv_cancel₀ h0)).2.2.1 (starRingEnd ℂ) h1
+    (by rw [← h1, Complex.conj_conj]) n
+
 /-- **`prop:q-zero-complex-extension`, every item.** The identities of the Hecke algebra
     (`HeckeAnyRing.Identities`: quadratic relation, bar involution, Markov trace and Frobenius
     pairing, for every number of strands and every Markov parameter) hold over every commutative
     ring and every unit `q`. If `q` is a complex number with `|q| > 1`, then `q` and `q² + 1` are
-    units, `1 - q^m` is a unit for every `m ≠ 0`, and the identities hold at `q`. -/
+    units, `1 - q^m` is a unit for every `m ≠ 0`, and the identities hold at `q`. Complex conjugation exchanges `q` and
+    `q⁻¹` exactly on the unit circle, and there the bar involution is a conjugate-linear ring endomorphism. -/
 theorem q_zero_complex_extension_every_item :
     (∀ {K : Type} [CommRing K] {q qi : K} (hqi : q * qi = 1),
       HeckeTemperleyLieb.HeckeAnyRing.Identities hqi) ∧
-    ∀ q : ℂ, 1 < ‖q‖ → IsUnit q ∧ IsUnit (q ^ 2 + 1) ∧
+    (∀ q : ℂ, 1 < ‖q‖ → IsUnit q ∧ IsUnit (q ^ 2 + 1) ∧
       QOU.SchurWeyl.GenericParameter.GenericUnits q ∧
-      ∃ hqi : q * q⁻¹ = 1, HeckeTemperleyLieb.HeckeAnyRing.Identities hqi :=
+      ∃ hqi : q * q⁻¹ = 1, HeckeTemperleyLieb.HeckeAnyRing.Identities hqi) ∧
+    (∀ q : ℂ, q ≠ 0 → (starRingEnd ℂ q = q⁻¹ ↔ ‖q‖ = 1)) ∧
+    ∀ (q : ℂ) (_ : ‖q‖ = 1) (n : ℕ),
+      ∃ b : QOU.SchurWeyl.Hecke ℂ q q⁻¹ n →+* QOU.SchurWeyl.Hecke ℂ q q⁻¹ n,
+        (∀ (c : ℂ) x, b (c • x) = starRingEnd ℂ c • b x) ∧
+        ∀ i, b (QOU.SchurWeyl.Hecke.σ ℂ q q⁻¹ n i) = QOU.SchurWeyl.Hecke.σInv ℂ q q⁻¹ n i :=
   ⟨fun hqi => HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring hqi, fun q hq =>
     ⟨complex_q_is_unit q hq, isUnit_iff_ne_zero.mpr (complex_q_sq_add_one_ne_zero q hq),
       complex_q_generic q hq, mul_inv_cancel₀ (complex_q_ne_zero q hq),
-      HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring _⟩⟩
+      HeckeTemperleyLieb.HeckeAnyRing.hecke_any_ring _⟩, fun _ hq => conj_eq_inv_iff hq, fun _ hq n => unit_circle_bar hq n⟩
 
 end QOU.BraidKnot.QZeroComplexExtension

@@ -12,4 +12,9 @@ For $q \in \mathbb{C}$ with $\lvert q \rvert > 1$, one has $\lvert q \rvert > 0$
 $q \in \mathbb{C}^\times$ is a unit, and $\lvert q^2 + 1 \rvert \ge \lvert q \rvert^2 - 1 > 0$
 so $q^2 + 1 \in \mathbb{C}^\times$ is also invertible. Instantiating the polymorphic
 commutative-ring constructions at $R = \mathbb{C}$ therefore transfers the Hecke
-quadratic, the bar involution, the Frobenius pairing, and the Markov trace verbatim. $\quad\square$
+quadratic, the bar involution, the Frobenius pairing, and the Markov trace verbatim.
+
+For $q \neq 0$, $\bar q = q^{-1}$ means $q\bar q = 1$, that is $\lvert q \rvert = 1$. In that case
+conjugation is a ring endomorphism of $\mathbb{C}$ that exchanges $q$ and $q^{-1}$, so the quadratic
+relation for $\sigma_i$ at $q$ becomes the one for $\sigma_i^{-1}$, and the bar involution is a
+conjugate-linear endomorphism of the same algebra. $\quad\square$
