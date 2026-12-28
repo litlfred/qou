@@ -5,6 +5,7 @@ import BraidKnotOctonion.BMWVectorFamily
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Algebra.Module.ULift
 
+
 /-!
 # `Ř` of `so(N)` and `sp(N)` commutes with the quantum group generators
 
@@ -140,6 +141,22 @@ lemma root_mul_diagOp {a b : Fin N} {m : Fin N → K} {w u : K}
     rw [Fin.rev_rev]; module
   · obtain ⟨e1, e2⟩ := h1 h
     rw [if_neg h, smul_smul, e1, e2, smul_sub]
+
+/-- `lOp_rMat_lt` times a diagonal operator, over any ring. -/
+private lemma lOp_rMat_lt_mul_diagOp {a b : Fin N} (hab : a < b) (q q' : K) (d : Fin N → Kˣ)
+    {m : Fin N → K} {n : K}
+    (h1 : b ≠ a.rev → m a = n ∧ ((d a.rev * (d b.rev)⁻¹ : Kˣ) : K) * m b.rev = n)
+    (h2 : b = a.rev → (1 - ((d a.rev * (d b.rev)⁻¹ : Kˣ) : K)) * m a = n) :
+    lOp (rMat q q' d) a b * diagOp m = ((q - q') * n) • root K a b := by
+  rw [lOp_rMat_lt hab, smul_mul_assoc, root_mul_diagOp h1 h2, smul_smul]
+
+/-- `lOp_rInv_gt` times a diagonal operator, over any ring. -/
+private lemma lOp_rInv_gt_mul_diagOp {a b : Fin N} (hab : b < a) (q q' : K) (d : Fin N → Kˣ)
+    {m : Fin N → K} {n : K}
+    (h1 : b ≠ a.rev → m a = n ∧ ((d a.rev * (d b.rev)⁻¹ : Kˣ) : K) * m b.rev = n)
+    (h2 : b = a.rev → (1 - ((d a.rev * (d b.rev)⁻¹ : Kˣ) : K)) * m a = n) :
+    lOp (rInvMat q q' d) a b * diagOp m = (-(q - q') * n) • root K a b := by
+  rw [lOp_rInv_gt hab, smul_mul_assoc, root_mul_diagOp h1 h2, smul_smul]
 
 end Core
 
@@ -291,7 +308,7 @@ lemma commute_cop_generic {d : Fin N → GRing.{u}ˣ} {r r' : GRing.{u}}
     norm_num
   have reg {u : GRing.{u}} (hu : u ≠ 0)
       (y : Module.End GRing.{u} ((Fin N → GRing.{u}) ⊗[GRing.{u}] (Fin N → GRing.{u})))
-      (h : u • y = 0) : y = 0 := (eq_zero_or_eq_zero_of_smul_eq_zero h).resolve_left hu
+      (h : u • y = 0) : y = 0 := (smul_eq_zero.1 h).resolve_left hu
   have hgg (w w' : Fin N → ℤ) : (fun k => (((gs ^ 2) ^ w k : GRing.{u}ˣ) : GRing.{u})) *
       (fun k => ((gs ^ w' k : GRing.{u}ˣ) : GRing.{u})) =
       fun k => ((gs ^ (2 * w k + w' k) : GRing.{u}ˣ) : GRing.{u}) := funext fun k => by
@@ -309,8 +326,9 @@ lemma commute_cop_generic {d : Fin N → GRing.{u}ˣ} {r r' : GRing.{u}}
   constructor
   · have h := commute_cop_of_lOp (fun a b => commute_lOp₂ hbr a b) hab.ne (fun k hka hkb => ?_)
       (lOp_rMat_self a (gs ^ 2) d) (lOp_rMat_self b (gs ^ 2) d) (m := fun k =>
-        ((gs ^ (-(wt₁ a k + wt₁ b k)) : GRing.{u}ˣ) : GRing.{u})) (x := root GRing.{u} a b) (u := _)
-      (by rw [lOp_rMat_lt hab, smul_mul_assoc, root_mul_diagOp hf.1 hf.2, smul_smul])
+        ((gs ^ (-(wt₁ a k + wt₁ b k)) : GRing.{u}ˣ) : GRing.{u})) (x := root GRing.{u} a b)
+      (u := (((gs ^ 2 : GRing.{u}ˣ) : GRing.{u}) - ((gs ^ 2)⁻¹ : GRing.{u}ˣ)) * n₁)
+      (lOp_rMat_lt_mul_diagOp hab _ _ d hf.1 hf.2)
       (reg (mul_ne_zero hz hn₁)) (commute_diagOp _ _ d fun k => ?_)
     · rw [hgg, hgg] at h
       convert h using 2
@@ -331,8 +349,9 @@ lemma commute_cop_generic {d : Fin N → GRing.{u}ˣ} {r r' : GRing.{u}}
     have h := commute_cop_of_lOp (fun a b => commute_lOp₂ (intertwine_inv hbr i1 i2) a b) hab.ne'
       (fun k hka hkb => ?_)
       (lOp_rInv_self b (gs ^ 2) d) (lOp_rInv_self a (gs ^ 2) d) (m := fun k =>
-        ((gs ^ (wt₁ a k + wt₁ b k) : GRing.{u}ˣ) : GRing.{u})) (x := root GRing.{u} b a) (u := _)
-      (by rw [lOp_rInv_gt hab, smul_mul_assoc, root_mul_diagOp he.1 he.2, smul_smul])
+        ((gs ^ (wt₁ a k + wt₁ b k) : GRing.{u}ˣ) : GRing.{u})) (x := root GRing.{u} b a)
+      (u := -(((gs ^ 2 : GRing.{u}ˣ) : GRing.{u}) - ((gs ^ 2)⁻¹ : GRing.{u}ˣ)) * n₂)
+      (lOp_rInv_gt_mul_diagOp hab _ _ d he.1 he.2)
       (reg (mul_ne_zero (neg_ne_zero.2 hz) hn₂)) (commute_diagOp _ _ d fun k => ?_)
     · rw [hgg (fun k => -wt₁ b k), hgg (fun k => -wt₁ a k)] at h
       convert h using 2
