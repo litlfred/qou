@@ -190,8 +190,8 @@ theorem transition_cocycleRel (s s' : ∀ i, P.carrier.obj (op (U i))) :
   have hP := P.torsor.isPseudoTorsor (op V) (P.carrier.map b.op (s j))
     (P.carrier.map a.op (s' i))
   apply hP.unique
-  · rw [P.ismul_smul, transition_spec, ← P.torsor.action.map_smul, torsorQuot_spec]
-  · rw [P.ismul_smul, ← P.torsor.action.map_smul, torsorQuot_spec, transition_spec]
+  · rw [P.isMulAction.mul_smul, transition_spec, ← P.torsor.action.map_smul, torsorQuot_spec]
+  · rw [P.isMulAction.mul_smul, ← P.torsor.action.map_smul, torsorQuot_spec, transition_spec]
 
 /-- **The class does not depend on the sections.** -/
 theorem transitionClass_indep (s s' : ∀ i, P.carrier.obj (op (U i))) :
