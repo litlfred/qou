@@ -25,7 +25,7 @@
     "binding-energy",
     "wigner-supermultiplet"
   ],
-  "leanRef": "qou:QOU.Nuclear.isobaric_beta_exothermic_iff",
+  "leanRef": "qou:QOU.Nuclear.isobaric_line_every_item",
   "text": "isobaric-line-with-wigner-term.md",
   "provenance": "authored"
 }

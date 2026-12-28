@@ -24,7 +24,7 @@
     "markov-weight",
     "sigma-shell"
   ],
-  "leanRef": "qou:QOU.MassTheory.StaircaseShellWeight.shell_expression_eq_zero",
+  "leanRef": "qou:QOU.MassTheory.StaircaseShellWeight.staircase_shell_every_item",
   "text": "staircase-shell-weight.md",
   "provenance": "authored"
 }

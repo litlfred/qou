@@ -26,7 +26,7 @@
     "chebyshev",
     "isospin"
   ],
-  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.jmPow_spectral",
+  "leanRef": "qou:QOU.Nuclear.SpectralDualityTransfer.jucys_murphy_power_sums_every_item",
   "text": "jucys-murphy-power-sums-casimir.md",
   "provenance": "authored"
 }

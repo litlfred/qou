@@ -30,7 +30,7 @@
     "duality-d6-d7-d8",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.cpt_every_item",
   "text": "cpt-d6-d7-d8-closure.md",
   "leanSource": "cpt-d6-d7-d8-closure.lean",
   "provenance": "authored"

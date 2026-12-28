@@ -26,7 +26,7 @@
     "cup-cap",
     "cycle"
   ],
-  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.tr_ggE_neg",
+  "leanRef": "qou:QOU.Nuclear.BondWordReadingsTrace.closed_bond_cycle_every_item",
   "text": "closed-bond-cycle-negative-trace.md",
   "provenance": "authored"
 }

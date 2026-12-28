@@ -24,7 +24,7 @@
     "family-a",
     "lean"
   ],
-  "leanRef": "qou:QOU.Mass.selection_rule_c3_anchor_derived",
+  "leanRef": "qou:QOU.Mass.SelectionRule.selection_rule_every_item",
   "text": "selection-rule-anchors-c1-c3.md",
   "leanSource": "selection-rule-anchors-c1-c3.lean",
   "provenance": "authored"

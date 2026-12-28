@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/cpt-d6-d7-d8-closure-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80acef797d8a",
+          "ts": "1fd6b8893245",
+          "lean": "11e3a011e02f",
+          "lean_statement": "d9af6ff93ff0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dac44c0aa917f267c4c4d16ce0aaf25071104927",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

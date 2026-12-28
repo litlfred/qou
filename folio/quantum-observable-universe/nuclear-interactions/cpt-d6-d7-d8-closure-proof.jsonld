@@ -22,7 +22,7 @@
     "references/jones1987",
     "references/kassel1995"
   ],
-  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.cpt_every_item",
   "leanVerified": true,
   "text": "cpt-d6-d7-d8-closure-proof.md",
   "provenance": "authored"

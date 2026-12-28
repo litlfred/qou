@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-alpha-q-value-isospin-blind"
   ],
-  "leanRef": "qou:QOU.Nuclear.AlphaQInheritance.qalpha_const_of_affine_isospin",
+  "leanRef": "qou:QOU.Nuclear.AlphaQInheritance.alpha_q_value_every_item",
   "text": "alpha-q-value-isospin-blind-proof.md",
   "provenance": "authored"
 }

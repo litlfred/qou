@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fcc-octahedral-holes"
   ],
-  "leanRef": "qou:QOU.Nuclear.FccOctahedralCavities.euler_density_with_octahedra",
+  "leanRef": "qou:QOU.Nuclear.FccOctahedralCavities.fcc_octahedral_holes_every_item",
   "text": "fcc-octahedral-holes-proof.md",
   "provenance": "authored"
 }

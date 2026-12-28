@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fake-degree-euler-not-concentrated"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated",
+  "leanRef": "qou:QOU.BraidsAndKnots.FakeDegreeParity.fake_degree_every_item",
   "leanVerified": true,
   "text": "fake-degree-euler-not-concentrated-proof.md",
   "provenance": "authored"

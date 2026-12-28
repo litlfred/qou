@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fixed-occupation-no-hopping"
   ],
-  "leanRef": "qou:CAR.hop_compression",
+  "leanRef": "qou:QOU.Nuclear.PackedNetwork.fixed_occupation_every_item",
   "text": "fixed-occupation-no-hopping-proof.md",
   "provenance": "authored"
 }
