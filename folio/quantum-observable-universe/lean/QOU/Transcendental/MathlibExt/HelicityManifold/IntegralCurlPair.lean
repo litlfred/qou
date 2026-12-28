@@ -41,7 +41,7 @@ theorem setIntegral_curl_pair {U K : Set V3} (hU : IsOpen U) (hK : IsCompact K) 
       · exact (hF k).contDiffAt (hU.mem_nhds (hKU hx))
       · exact contDiffAt_const.congr_of_eventuallyEq (hz x hx)
     have h2 : Continuous fun x => fderiv ℝ (F k) x (ee k) :=
-      (h1.continuous_fderiv le_rfl).clm_apply continuous_const
+      (h1.continuous_fderiv one_ne_zero).clm_apply continuous_const
     exact (h2.integrable_of_hasCompactSupport
       ((HasCompactSupport.intro hK (hF0 k)).fderiv_apply (𝕜 := ℝ) (ee k))).integrableOn
   have hsum : ∫ x in U, ∑ k, fderiv ℝ (F k) x (ee k) = 0 := by
@@ -53,10 +53,10 @@ theorem setIntegral_curl_pair {U K : Set V3} (hU : IsOpen U) (hK : IsCompact K) 
   have db : DifferentiableAt ℝ b x := (hb.contDiffAt (hU.mem_nhds hx)).differentiableAt one_ne_zero
   have dai : ∀ i, HasFDerivAt (fun y => a y i) (fderiv ℝ (fun y => a y i) x) x := fun i =>
     ((((contDiffOn_piLp 2).1 ha i).contDiffAt (hU.mem_nhds hx)).differentiableAt
-      le_rfl).hasFDerivAt
+      one_ne_zero).hasFDerivAt
   have dbi : ∀ i, HasFDerivAt (fun y => b y i) (fderiv ℝ (fun y => b y i) x) x := fun i =>
     ((((contDiffOn_piLp 2).1 hb i).contDiffAt (hU.mem_nhds hx)).differentiableAt
-      le_rfl).hasFDerivAt
+      one_ne_zero).hasFDerivAt
   have hm : ∀ i j i' j' v, fderiv ℝ (fun y => a y i * b y j - a y i' * b y j') x v =
       a x i * fderiv ℝ b x v j + b x j * fderiv ℝ a x v i -
         (a x i' * fderiv ℝ b x v j' + b x j' * fderiv ℝ a x v i') := fun i j i' j' v => by
