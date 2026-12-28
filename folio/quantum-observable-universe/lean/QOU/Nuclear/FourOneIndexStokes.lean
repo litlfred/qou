@@ -540,6 +540,7 @@ theorem stokes_ne_of_nonneg {p : PowerSeries ℤ} (hp : ∀ k, 0 ≤ coeff k p) 
 
 /-! ### Every item in one statement -/
 
+/-- The sum that gives a coefficient of the product of two tetrahedron indices is finite. -/
 theorem finite_support_mul (m e m' e' k : ℤ) : (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite := by
   refine (Finset.Icc (0 : ℤ) k).finite_toSet.subset fun x hx => ?_
   rw [Function.mem_support] at hx
@@ -548,6 +549,7 @@ theorem finite_support_mul (m e m' e' k : ℤ) : (Function.support fun x => tetC
   · exact hx (by rw [tet_degree_bound_proved m e x (lt_of_lt_of_le (not_le.1 h) (deg2_nonneg m e)), zero_mul])
   · exact hx (by rw [tet_degree_bound_proved m' e' (k - x) (lt_of_lt_of_le (by omega) (deg2_nonneg m' e')), mul_zero])
 
+/-- For a fixed power only finitely many pairs `(m, e)` contribute. -/
 theorem finite_support_pairs (k : ℤ) :
     (Function.support fun p : ℤ × ℤ => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c)).Finite := by
   by_cases hk : Even k
@@ -557,6 +559,7 @@ theorem finite_support_pairs (k : ℤ) :
   · convert Set.finite_empty (α := ℤ × ℤ)
     exact Function.support_eq_empty_iff.2 (funext fun p => finsum_eq_zero_of_forall_eq_zero fun c => term_odd _ _ _ _ hk)
 
+/-- The sum over all pairs is the rotated index `rotIndex`. -/
 theorem sum_pairs_eq_rotIndex (k : ℤ) :
     ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c) = rotIndex k := by
   let e : ℤ × ℤ ≃ ℤ × ℤ :=
@@ -573,7 +576,8 @@ theorem sum_pairs_eq_rotIndex (k : ℤ) :
 `cz s j` is the coefficient of `q^j` in `s`, which is `0` for `j < 0`. -/
 theorem figure_eight_index_stokes_entry :
     let L := fun i j : ℤ => ∑ᶠ p : ℤ × ℤ, (Q (-(p.1 * p.2)) * (Fs (p.1 - i) p.2 * Fs p.2 p.1)).coeff j
-    ((∀ k : ℤ, (Function.support fun p : ℤ × ℤ => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c)).Finite) ∧
+    ((∀ m e m' e' k : ℤ, (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite) ∧
+      (∀ k : ℤ, (Function.support fun p : ℤ × ℤ => ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c)).Finite) ∧
       (∀ j : ℤ, ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (2 * j - c) = cz (stokesPlus ℤ).m00 j) ∧
       (∀ k : ℤ, ¬ Even k → ∑ᶠ p : ℤ × ℤ, ∑ᶠ c : ℤ, tetCoeff p.1 p.2 c * tetCoeff p.2 p.1 (k - c) = 0) ∧
       (stokesPlus ℤ).m00 = G ℤ 0 1 * G ℤ 1 1) ∧
@@ -584,7 +588,7 @@ theorem figure_eight_index_stokes_entry :
   intro L
   have hL : ∀ i j : ℤ, SS (-i) 0 j = L i j := fun i j => by
     simp only [SS, tt, add_zero, L, sub_eq_add_neg]
-  refine ⟨⟨finite_support_pairs, fun j => (sum_pairs_eq_rotIndex _).trans (rotIndex_eq_stokes j),
+  refine ⟨⟨finite_support_mul, finite_support_pairs, fun j => (sum_pairs_eq_rotIndex _).trans (rotIndex_eq_stokes j),
     fun k hk => (sum_pairs_eq_rotIndex _).trans (rotIndex_odd hk), ?_⟩, ⟨fun i j => ?_, fun i j => ?_⟩, fun j => ?_,
     coeff_one_stokes, fun p hp => stokes_ne_of_nonneg hp⟩
   · simp only [stokesPlus, halfGram, QCalculus.FigureEightRotated3DIndexConvention.Mat2.mul]; ring
@@ -614,6 +618,7 @@ theorem term_shift (a b j : ℤ) :
     obtain ⟨r, hr⟩ := h'
     exact ⟨r, by simp only; omega⟩
 
+/-- `finite_support_pairs` for the sum with one shift. -/
 theorem finite_support_shift (k : ℤ) : (Function.support fun p : ℤ × ℤ =>
     ∑ᶠ x : ℤ, tetCoeff (1 - p.2) (1 + p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (k - 1 - p.1 - x)).Finite := by
   have h0 : ∀ a b y c : ℤ, ¬ Even y → tetCoeff (a + 1) b c * tetCoeff (b + -1) a (y - b + a - c) = 0 := fun a b y c hy => by
@@ -645,6 +650,7 @@ open QOU.QBeta.StokesIndexCount41 in
 pairs `p = (e, c)` are the indices of the two sums of (c), and the sum over `x` is the coefficient of a product of two series.
 In (d) `mul` is the product of `2 × 2` matrices, written as four entries. -/
 theorem figure_eight_constant_from_index :
+    (∀ m e m' e' k : ℤ, (Function.support fun x => tetCoeff m e x * tetCoeff m' e' (k - x)).Finite) ∧
     (∀ k : ℤ, (Function.support fun p : ℤ × ℤ =>
         ∑ᶠ x : ℤ, tetCoeff (-p.2) (p.1 - p.2) x * tetCoeff (p.1 - p.2) (-p.2) (k - x)).Finite ∧
       (Function.support fun p : ℤ × ℤ =>
@@ -666,7 +672,7 @@ theorem figure_eight_constant_from_index :
     fun e c a h => fourone_N12_support_proved e c a (by simpa [term41] using h)
   have v1 : tetCoeff 0 0 0 * tetCoeff 0 0 0 = 1 := by simpa [term41] using fourone_i00
   have v2 : tetCoeff 1 (-1) 1 * tetCoeff (-2) 0 0 = -1 := by simpa [term41] using fourone_i1 triality_holds
-  refine ⟨fun k => ⟨?_, finite_support_shift k⟩, fun e c a => ⟨h1 e c a, h2 e c a⟩, ⟨v1, v2⟩, ⟨?_, ?_, by norm_num⟩,
+  refine ⟨finite_support_mul, fun k => ⟨?_, finite_support_shift k⟩, fun e c a => ⟨h1 e c a, h2 e c a⟩, ⟨v1, v2⟩, ⟨?_, ?_, by norm_num⟩,
     fun x q _ _ _ N => ⟨stokes11_eq_index x q N, stokes12_eq x q N⟩⟩
   · have hi : Function.Injective fun p : ℤ × ℤ => ((-p.2, p.1 - p.2) : ℤ × ℤ) := fun p r h => by
       simp only [Prod.mk.injEq] at h
