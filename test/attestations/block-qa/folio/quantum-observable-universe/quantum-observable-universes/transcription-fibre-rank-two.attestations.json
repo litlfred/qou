@@ -185,6 +185,22 @@
         },
         "reviewed_tree": "fde85ef29f2ade197e5fb99bc4051c5f9f900763",
         "evidence": "The three items are unchanged and match transcription_fibre_rank_two_statement. Only the remark, marked as not part of the statement, changed: every rank n >= 3 is exists_fibre_three_le and the bound n <= |delta| for a unitary functor is card_sq_le_normSq_loop."
+      },
+      {
+        "field_hash": {
+          "md": "c07e789a4500",
+          "ts": "03dad330586a",
+          "lean": "2d06df4b8f1d",
+          "lean_statement": "f4b7724a7d69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

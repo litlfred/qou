@@ -12,7 +12,7 @@
   ],
   "label": "prop:q-exponential-unique",
   "kind": "proposition",
-  "title": "Uniqueness of the $q$-exponential grouplike (conditional)",
+  "title": "Uniqueness of the $q$-exponential grouplike",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-exponential-exists"
   ],
@@ -25,7 +25,7 @@
     "grouplike",
     "hopf-algebra"
   ],
-  "leanRef": "qou:QOU.QExponential.unique_of_flow_rigid",
+  "leanRef": "qou:QOU.QCalculus.QExponentialUnique.q_exponential_unique_every_item",
   "text": "q-exponential-unique.md",
   "leanSource": "q-exponential-unique.lean",
   "provenance": "authored"

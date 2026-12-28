@@ -2,14 +2,15 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-exponential-unique",
-  title: "Uniqueness of the $q$-exponential grouplike (conditional)",
-  lean: { ref: "qou:QOU.QExponential.unique_of_flow_rigid",
-    validation: "not_checked",
+  title: "Uniqueness of the $q$-exponential grouplike",
+  lean: { ref: "qou:QOU.QCalculus.QExponentialUnique.q_exponential_unique_every_item",
+    validation: "leanok",
   },
   uses: ["prop:q-exponential-exists"],
   proofs: ["prf:q-exponential-unique"],
   tags: ["uniqueness", "q-exponential", "grouplike", "hopf-algebra"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QCalculus.QExponentialUnique.q_exponential_unique_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21259." },
     {
       kind: "status",
       date: "2026-09-06",

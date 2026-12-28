@@ -32,7 +32,7 @@
     "volume-constraint",
     "key-result"
   ],
-  "leanRef": "qou:MathlibExt.TranscriptionFibreRankTwo.transcription_fibre_rank_two",
+  "leanRef": "qou:MathlibExt.ExteriorSquareRank.transcription_fibre_every_item",
   "text": "transcription-fibre-rank-two.md",
   "provenance": "authored"
 }

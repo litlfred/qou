@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sign-line-bar-normaliser"
   ],
-  "leanRef": "qou:QOU.MassTheory.ProtonNormaliserBarSchur.bar_normaliser_vs_production",
+  "leanRef": "qou:QOU.SchurWeyl.SignLineBar.sign_line_every_item",
   "text": "sign-line-bar-normaliser-proof.md",
   "provenance": "authored"
 }

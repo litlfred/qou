@@ -4,13 +4,14 @@ export default proposition({
   label: "prop:brings-smoothness-resolution",
   title: "Smoothness of Bring's surface",
   tags: ["brings-surface", "smooth", "resolution", "branch-point", "color"],
-  lean: { ref: "qou:QOU.BringsSurface.bring_transverse_in_P4",
+  lean: { ref: "qou:QOU.BraidKnotOctonion.BringSmoothRing.bring_smooth_every_item",
     validation: "not_checked",
   },
   uses: [
     "rem:color-bundles",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.BraidKnotOctonion.BringSmoothRing.bring_smooth_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21259." },
     {
       kind: "status",
       date: "2026-12-11",

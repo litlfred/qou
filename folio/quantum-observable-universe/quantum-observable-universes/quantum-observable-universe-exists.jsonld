@@ -38,7 +38,7 @@
     "reshetikhin-turaev",
     "woronowicz"
   ],
-  "leanRef": "qou:QOU.Core.QuantumObservableUniverse.exists_instance",
+  "leanRef": "qou:QOU.CartanUniverse.universe_exists_every_item",
   "text": "quantum-observable-universe-exists.md",
   "leanSource": "quantum-observable-universe-exists.lean",
   "provenance": "authored"

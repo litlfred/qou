@@ -249,6 +249,22 @@
         "reviewed_at": "2026-12-11T15:39:03.830Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "md smoothness vs brings-smoothness-resolution.lean:183-188 bring_transverse_in_P4 (every nonzero point of p1=p2=p3=0 in C^5 has a nonzero 3x3 Jacobian minor); proof explains Vandermonde factorisation and the two-value case. Intrinsic resolution moved to rem:brings-intrinsic-resolution. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "fa22f0638ad0",
+          "ts": "9bb7df0196bc",
+          "lean": "27c82fe78b6c",
+          "lean_statement": "b09703d82c0d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b3809c8068c9e8ab06a799592ccf1146017648e",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ],
     "proof-rater-strategy-clarity": [
