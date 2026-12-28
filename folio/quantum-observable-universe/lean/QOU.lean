@@ -1474,6 +1474,7 @@ import MathlibExt.InjectiveSquareRegular
 import MathlibExt.IntegerGroup
 import MathlibExt.IntegerLattice
 import MathlibExt.InvariantTensor
+import MathlibExt.InvariantTraceFieldStatements
 import MathlibExt.InverseCosetFunction
 import MathlibExt.JetProlongationTheorem
 import MathlibExt.KLR.Grading
@@ -5918,6 +5919,7 @@ import QOU.PreTranscription.TraceMonoid.PositiveBraids
 import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
+import QOU.QBeta.HabiroDigitExpansion
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
@@ -6226,6 +6228,7 @@ import QOU.StandardModel.HiggsCharmLockVacuumRingBridge
 import QOU.StandardModel.AdamsLucasVacuumRingBridge
 import QOU.StandardModel.HiggsCovariantShadowObstruction
 import QOU.StandardModel.HiggsGaugeVertexWordsCustodialRho
+import QOU.StandardModel.HiggsPairOnStrandSets
 import QOU.StandardModel.HiggsPlancherelAndSpectralTrace
 import QOU.StandardModel.HiggsS5EquivarianceTest
 import QOU.StandardModel.HiggsSelfConjugacyTest
@@ -8288,6 +8291,7 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.ParticlesDistinct
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
+import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
@@ -16766,8 +16770,10 @@ import CompactQuantumMetrics.OqSU2CoendStatements
 import QCalculus.HabiroStatements
 import TwistedFrobeniusHopf.PairingStatements
 import QOU.LiftingDescent.GmPrimitiveStatements
+import QOU.LiftingDescent.RecursiveTranscriptionUncertainty
 import HeckeTemperleyLieb.TLModularStatements
 import MathlibExt.IharaBass.EulerStatements
 import QCalculus.HabiroCyclotomicStatements
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.VerticalConnection
+import MathlibExt.CategoricalTime

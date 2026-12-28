@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Modularity of a pair of fundamental solutions is checked on $S$ and $T$, and a cocycle trivial at $T$ extends from $S$ to every $\\gamma$",
   lean: {
-    ref: "qou:QCalculus.ModularCocycle.gw_theorem_1_2_a",
+    ref: "qou:QOU.QCalculus.GaroufalidisWheelerSlash.modularity_on_generators",
     validation: "not_checked",
   },
   cites: ["garoufalidis-wheeler-modular"],
@@ -18,6 +18,7 @@ export default proposition({
     "garoufalidis-wheeler",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.QCalculus.GaroufalidisWheelerSlash.modularity_on_generators. Axioms propext, Classical.choice, Quot.sound at most. Issue #21174." },
     {
       kind: "status",
       date: "2026-12-26",
