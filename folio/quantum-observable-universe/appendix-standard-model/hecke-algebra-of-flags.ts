@@ -3,12 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:hecke-algebra-of-flags",
   title: "The Hecke algebra is the algebra of operators on complete flags",
-  lean: { ref: "qou:QOU.FlagHecke.mem_range_iff_equivariant" },
+  lean: { ref: "qou:QOU.FlagHecke.hecke_algebra_of_flags" },
   proofs: ["prf:hecke-algebra-of-flags"],
   uses: [],
   cites: ["iwahori1964"],
   tags: ["hecke-algebra", "bruhat-decomposition", "flags", "modular-lattice"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-pgbd: lean.ref is now `hecke_algebra_of_flags` (`lean/HeckeTemperleyLieb/FlagStatements.lean`), which states all seven items; before, it named one clause of item 5." },
     {
       kind: "status",
       date: "2026-12-27",
