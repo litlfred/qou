@@ -76,19 +76,6 @@ private lemma lt_of_mul_lt_mul_left_pos {R : Type*} [CommRing R] [LinearOrder R]
   · have hrev : c * b < c * a := mul_lt_mul_of_pos_left hgt hc
     linarith
 
-/-- Strict monotonicity of the square map on positive ring elements. -/
-private lemma lt_of_sq_lt {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 < b ^ 2) : a < b := by
-  have hsum : 0 < b + a := by linarith
-  have hfac : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hprod : 0 < (b - a) * (b + a) := by linarith
-  rcases lt_trichotomy a b with hlt | heq | hgt
-  · exact hlt
-  · subst heq
-    linarith
-  · have hneg : (b - a) * (b + a) < 0 := mul_neg_of_neg_of_pos (by linarith) hsum
-    linarith
-
 /-- Balanced quantum factorial `[3]_q! = [2]_q * [3]_q = (q + p) * (q^2 + 1 + p^2)`. -/
 def qFac3 {R : Type*} [CommRing R] (q p : R) : R :=
   (q + p) * (q ^ 2 + 1 + p ^ 2)
@@ -419,14 +406,14 @@ theorem dglz_amphicheiral_parity_projection_and_s2_bracket
       rw [hr, hb2_sq]
       norm_num
     have hsq : (88 : R) ^ 2 < (1000 * b_2) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (by norm_num) (mul_pos (by norm_num) hb2_pos) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_pos (by norm_num) hb2_pos).le hsq
   have hb2_hi : 1000 * b_2 < (89 : R) := by
     have hm : 15552 * (1000 * b_2) ^ 2 < 15552 * (89 : R) ^ 2 := by
       have hl : 15552 * (1000 * b_2) ^ 2 = 1000 ^ 2 * (15552 * b_2 ^ 2) := by ring
       rw [hl, hb2_sq]
       norm_num
     have hsq : (1000 * b_2) ^ 2 < (89 : R) ^ 2 := lt_of_mul_lt_mul_left_pos h15552 hm
-    exact lt_of_sq_lt (mul_pos (by norm_num) hb2_pos) (by norm_num) hsq
+    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) hsq
   exact ⟨hodd_re, heven_im, hb2_lo, hb2_hi⟩
 
 /-- **Pillar 5 (Sizes of the figure-eight series terms):**

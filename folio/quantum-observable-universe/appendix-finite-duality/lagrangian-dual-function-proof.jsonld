@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-lagrangian-dual-function"
   ],
+  "leanRef": "qou:QOU.Optimization.LagrangianCollisionFlow.lagrangian_dual_function",
   "text": "lagrangian-dual-function-proof.md",
   "provenance": "authored"
 }

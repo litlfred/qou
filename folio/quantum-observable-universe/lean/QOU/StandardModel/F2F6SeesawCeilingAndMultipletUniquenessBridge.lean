@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F2` + `F6` Unified Seesaw-Ceiling, `Markov²` Retirement & Global Infinite-Lattice `(1, 1, 1, 0)` Multiplet Uniqueness Bridge
@@ -174,20 +175,6 @@ section OrderedHelpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hp
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hq0) hle
-    rw [hinv] at h1
-    linarith [zero_lt_one (α := R)]
-  · exact hp
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqi0
-  rw [one_mul, hinv] at h1
-  linarith
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos ha n) ha
@@ -315,7 +302,7 @@ theorem bring_sweedler_tower_recurrence_and_hankel_discriminant
     rw [pow_add q (2 * m) 4, pow_add q (2 * m) 2]
     ring
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hh0 : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hh0 : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hqm1 : 0 < q - 1 := sub_pos.mpr hq1
   have hqn : 0 < q ^ n := pow_pos_of_pos hq0 n
   have hq2m : 0 < q ^ (2 * m) := pow_pos_of_pos hq0 (2 * m)
@@ -378,7 +365,7 @@ theorem f2_markov_sq_exact_algebraic_collapse_and_retirement_below_k12
     (25 * MMark < M14 ↔ 25 * sweedlerStep q ^ 14 < typeBMarkovTraceP1 q qi z ^ 2) ∧
     (q ^ 2 < 2 → M12 < M14) := by
   have hq0 : (0 : R) < q := lt_trans zero_lt_one hq1
-  have hqi0 : (0 : R) < qi := inv_pos_of_gt_one hinv hq1
+  have hqi0 : (0 : R) < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   -- (1) Exact polynomial collapse of z * (z^2 - h*z - 1)
   have hcore : (q ^ 2 + 1) ^ 3 * (z * (z ^ 2 - (q - qi) * z - 1)) =
       -(q ^ 3 * (q ^ 4 + q ^ 2 + 1)) := by
@@ -557,7 +544,7 @@ theorem f2_bring_even_ceiling_retires_markov_12_15_and_locks_14_7
     unfold bringDenom; rw [pow_succ]; linear_combination q ^ n * hinv
   have hD15_pos : 0 < bringDenom q qi 15 := by rw [hD 14]; exact sub_pos.mpr h15
   have hD16_neg : bringDenom q qi 16 < 0 := by rw [hD 15]; exact sub_neg.mpr h16
-  have hh0 : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hh0 : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hanti : ∀ {a b : ℕ}, a ≤ b → bringDenom q qi b ≤ bringDenom q qi a := by
     intro a b hab
     unfold bringDenom

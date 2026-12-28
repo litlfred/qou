@@ -75,6 +75,70 @@ theorem old_objects (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
   · change second _ (f ≫ g) = second _ f ≫ second _ g
     rw [second, second, second, pure_comp, Category.comp_id]
 
+section Items
+
+attribute [local instance] StrandCategory.cat StrandCategory.mon StrandCategory.pre StrandCategory.lin StrandCategory.monPre
+  StrandCategory.monLin
+
+/-- The object `X` goes to the pair of the empty diagram and `X`: a functor that is bijective on morphisms, and the double
+crossing of every such object with the fundamental object is the identity. -/
+theorem old_objects_functor (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
+    let P := universeOfUnit a Q
+    ∃ J : Q.C ⥤ P.C, (∀ X, J.obj X = (⟨𝟙_ (strandTL a).C, X⟩ : LinTensor R (strandTL a).C Q.C)) ∧
+      (∀ X Y, Function.Bijective (J.map : (X ⟶ Y) → _)) ∧
+      ∀ X, (β_ P.fundamentalObj (J.obj X)).hom ≫ (β_ (J.obj X) P.fundamentalObj).hom = 𝟙 _ := by
+  letI := (strandTL a).cat; letI := (strandTL a).pre; letI := (strandTL a).lin; letI := (strandTL a).mon
+  letI := (strandTL a).monPre; letI := (strandTL a).monLin; letI := (strandTL a).braided
+  haveI := Q.fibreFaithful
+  letI := Q.fibreMonoidal; letI := Q.fibreAdditive; letI := Q.fibreLinear
+  haveI := monoidalPreadditive_of_faithful Q.fibreFunctor
+  haveI := monoidalLinearOfFaithful (R := R) Q.fibreFunctor
+  refine ⟨{ obj := fun X => inr R (strandTL a).C X, map := fun g => second (𝟙_ (strandTL a).C) g, map_id := fun X => rfl,
+            map_comp := fun f g => ?_ }, fun X => rfl, fun X Y => ⟨pure_injective (strandTL a).scalarUnit, fun f => ?_⟩,
+    fun X => (strandTL a).double_braiding_strand Q.C X⟩
+  · change second _ (f ≫ g) = second _ f ≫ second _ g
+    rw [second, second, second, pure_comp, Category.comp_id]
+  · obtain ⟨g, hg⟩ := exists_pure (strandTL a).scalarUnit f
+    exact ⟨g, hg.symm⟩
+
+/-- **A universe with the loop value of any unit**, every item of `thm:universe-with-given-loop-value`, for the universe `P` of
+the unit `a` and the universe `Q`. (1) The functor of `P` to the modules is faithful, its Hopf–Haar object and its adjoint
+object are the pairs `(0, A)` and `(0, Ad A)`, its fundamental object is the pair `(1, 𝟙)`, and its volume form and its coform
+are the cap and the cup. (2) The fibre of the fundamental object has a basis with two elements, the loop value is `-(a² + a⁻²)`,
+and the twist is `a³`. (3) The two crossings differ exactly if `a² ≠ 1`. (4) `δ² - 4 = a⁻⁴ (a⁴ - 1)²`, and the one is a zero
+divisor exactly if `a⁴ - 1` is. (5) `X ↦ (0, X)` is a functor that is bijective on morphisms, and the double crossing with the
+fundamental object is the identity. -/
+theorem universe_with_given_loop_value_items [Nontrivial R] (a : Rˣ) (Q : QuantumObservableUniverse.{u, v, w} R) :
+    let P := universeOfUnit a Q
+    (P.C = LinTensor R (strandTL a).C Q.C ∧ P.fibreFunctor.Faithful ∧
+      P.frobHopf.obj = (⟨𝟙_ (strandTL a).C, Q.frobHopf.obj⟩ : LinTensor R (strandTL a).C Q.C) ∧
+      P.adjointObj = (⟨𝟙_ (strandTL a).C, Q.adjointObj⟩ : LinTensor R (strandTL a).C Q.C) ∧
+      P.fundamentalObj = (⟨(strandTL a).V, 𝟙_ Q.C⟩ : LinTensor R (strandTL a).C Q.C) ∧
+      P.exteriorSquareProj ≫ P.volumeIso.hom =
+        pure (X := P.fundamentalObj ⊗ P.fundamentalObj) (Y := 𝟙_ P.C) (strandTL a).cap (λ_ (𝟙_ Q.C)).hom ∧
+      P.coform = pure (X := 𝟙_ P.C) (Y := P.fundamentalObj ⊗ P.fundamentalObj) (strandTL a).cup (λ_ (𝟙_ Q.C)).inv) ∧
+    (Nonempty (Module.Basis (Fin 2) R (P.fibreFunctor.obj P.fundamentalObj)) ∧
+      P.loopScalar = -((a : R) ^ 2 + ((a⁻¹ : Rˣ) : R) ^ 2) ∧
+      BalancedCategory.twist P.fundamentalObj = (a : R) ^ 3 • 𝟙 P.fundamentalObj) ∧
+    ((β_ P.fundamentalObj P.fundamentalObj).hom ≠ (β_ P.fundamentalObj P.fundamentalObj).inv ↔ (a : R) ^ 2 ≠ 1) ∧
+    (P.loopScalar ^ 2 - 4 = ((a⁻¹ : Rˣ) : R) ^ 4 * ((a : R) ^ 4 - 1) ^ 2 ∧
+      (P.loopScalar ^ 2 - 4 ∈ nonZeroDivisors R ↔ (a : R) ^ 4 - 1 ∈ nonZeroDivisors R)) ∧
+    ∃ J : Q.C ⥤ P.C, (∀ X, J.obj X = (⟨𝟙_ (strandTL a).C, X⟩ : LinTensor R (strandTL a).C Q.C)) ∧
+      (∀ X Y, Function.Bijective (J.map : (X ⟶ Y) → _)) ∧
+      ∀ X, (β_ P.fundamentalObj (J.obj X)).hom ≫ (β_ (J.obj X) P.fundamentalObj).hom = 𝟙 _ := by
+  intro P
+  obtain ⟨⟨h1, h2⟩, h3, h4, h5⟩ := universe_with_given_loop_value a Q
+  letI := P.catInst; letI := P.monInst; letI := P.braidedInst; letI := P.balancedInst
+  haveI := P.fibreFaithful
+  refine ⟨⟨rfl, P.fibreFaithful, rfl, rfl, rfl, Category.comp_id _, rfl⟩, ⟨h3, h1, ?_⟩, ?_, ⟨?_, h5⟩, ?_⟩
+  · exact P.twist_fundamental
+  · rw [← h4]
+    exact not_congr ⟨fun h => congrArg P.fibreFunctor.map h, fun h => P.fibreFunctor.map_injective h⟩
+  · rw [h1]; exact loop_sq_sub_four a
+  · exact old_objects_functor a Q
+
+end Items
+
 /-- **Example.** Over the rational numbers there is a quantum observable universe with two different crossings and loop value
 `-17/4`, so that `δ² - 4 = 225/16` is not a zero divisor. -/
 theorem rational_example : ∃ P : QuantumObservableUniverse.{1, 0, 0} ℚ,

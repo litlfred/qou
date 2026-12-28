@@ -282,4 +282,19 @@ theorem neutral_iff_decomposition (a b : ℕ) :
   · rintro ⟨m, n, n', rfl, rfl⟩
     exact decomposition_neutral m n n'
 
+/-- **Colour neutrality is a grading by `ℤ/3`**, every item of `prop:colour-triality-selection`. -/
+theorem colour_triality_selection :
+    ((∀ a b : ℕ, Neutral a b ↔ a ≡ b [MOD 3]) ∧
+      (∀ a b c d : ℕ, triality (a + c) (b + d) = triality a b + triality c d) ∧
+      ∀ a b c d : ℕ, Neutral a b → Neutral c d → Neutral (a + c) (b + d)) ∧
+    (∀ a b : ℕ, Neutral a b ↔ ∃ m n n' : ℕ, (a, b) = m • (1, 1) + n • (3, 0) + n' • (0, 3)) ∧
+    ((¬ Neutral 1 0 ∧ ¬ Neutral 2 0 ∧ ¬ Neutral 4 0) ∧ Neutral 2 2 ∧ Neutral 4 1) ∧
+    ∀ a b : ℕ, 2 * triality a b = 0 ↔ Neutral a b := by
+  refine ⟨⟨neutral_iff_mod, triality_add, fun _ _ _ _ => neutral_add⟩, fun a b => ?_,
+    ⟨⟨single_quark_not_neutral, diquark_not_neutral, four_quark_not_neutral⟩, tetraquark_neutral, pentaquark_neutral⟩,
+    fun a b => trialityWeighted_eq_zero_iff (k := 2) (by decide) a b⟩
+  rw [neutral_iff_decomposition]
+  refine exists_congr fun m => exists_congr fun n => exists_congr fun n' => ?_
+  simp [mul_comm]
+
 end QOU.Eightfold.TrialitySelectionRule

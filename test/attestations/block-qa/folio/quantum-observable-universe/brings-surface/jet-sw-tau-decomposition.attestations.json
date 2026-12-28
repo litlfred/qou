@@ -324,6 +324,23 @@
         "reviewed_sha": "ee48aad2c110cb797911dd48a59d92c6327a819b",
         "evidence": "lean.ref jet_sw_tau_linear_residue_expansion: for a C-linear tau on a finite sum of jet pieces (hypothesis 1 is mi_eq_jet_sum), with tau of each piece equal to 2 pi i times the enclosed residue sum (hypothesis 2 combined with prop:sw-period-residue-sum, field tau_piece_eq_residue), it derives the graded sum and the interchange of the two finite sums, as displayed. The change of 2026-12-22 touches only the comparison with conj:mi-sw-abelianisation, which neither the statement nor the Lean uses.",
         "notes": "Refreshes a verdict that was stale because the statement text changed. Written by the author of that text change."
+      },
+      {
+        "field_hash": {
+          "md": "dcee6151bc34",
+          "ts": "daeed3536872",
+          "lean": "adaad5040c6f",
+          "lean_statement": "e73bbbfa9106"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f908ce4199b33ed1c950d95e5e401236b169400",
+        "evidence": "jet_sw_tau_linear_residue_expansion: linear tau on a finite sum of jet pieces, each with tau equal to the enclosed residue sum, gives the graded sum and the interchange.",
+        "notes": "Refreshes a verdict that was stale because the text changed. Only the comparison with the abelianised multiplicative integral was reworded; neither the statement nor the Lean uses it. Written by the author of the text change, not an independent reading."
       }
     ],
     "proof-rater-strategy-clarity": [
