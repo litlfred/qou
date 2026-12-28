@@ -30,3 +30,5 @@ Signed on two clauses:
 2. **Photon trace kernel.** The closing text says every commutator of H₃ lies in the kernel; the theorem says it only for commutators of elements of `𝔤_W`. `photon-commutator-traceless.lean` proves it for any two elements (`commutator_mem_gW`). Add it, or cite it beside that sentence.
 
 Both files are in the project folder `second-readings/`, compiled against this head, with the same three axioms.
+
+**Both clauses settled, read at 1a2778cd1c.** `h3_casimir_every_item` now states that the `e_λ` are orthogonal idempotents and gives the hook forms of `c_λ` and `dim_q λ`; `photon_trace_kernel_every_item` states that the commutator of any two elements lies in `𝔤_W`. Both files were compiled whole here; the axioms are propext, Classical.choice, Quot.sound. (The faithfulness of the blocks is a lemma in the file, `blocks_faithful`, not an item of the theorem; the page does not need it as one.)
