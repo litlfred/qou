@@ -329,6 +329,35 @@ Fixes adopted from the review (they supersede the text above where the two diffe
 The "Gaps that remain (a), (b)" paragraph and the λ = −1 status lines earlier in this note record
 the state before this section and are superseded by it.
 
+### Fixed q: the statement fails at special real q (2026-12-28)
+
+The block at λ = n, i.e. the q-Racah matrix with α = β = γ = δ = b^{−n−1}, was computed exactly as a
+rational function of q (`integral_weights/fixed_q_block_det.py`). For even n the Gram determinant was
+used.
+- n = 3: −q⁴(q−1)²(q+1)²Φ₁₀(q)Φ₅(q) over cyclotomic factors. It vanishes only at q = ±1.
+- n = 4: cyclotomic factors times a degree-72 polynomial with positive coefficients. No real root
+  except at roots of unity.
+- **n = 5:** the numerator contains **q⁶ + q⁵ − q⁴ − q³ − q² + q + 1**, which has the real roots
+  q ≈ 1.5560302 and q ≈ 0.6426611 (reciprocal).
+- n = 6: positive real roots only at q = 1.
+- **n = 7:** further real roots q ≈ 1.4452257 and 1.6635204, and their reciprocals.
+
+At a root of the n = 5 factor, Λ³_σ M(−1) is **nonzero** at depth 5: the deficit is 1 at λ = −1 and at
+λ = 5. This was checked exactly mod p at two roots for each of p = 10009, 10037 and 10061, with
+deficit 0 at q = 3 as a control (`fixed_q_counterexample_modp.py`). So BZ's vanishing over ℂ(q) does
+not specialise to every real q.
+
+**Corrected statement.** Let Z be the set of q > 0, q ≠ 1, at which some depth-n block determinant
+vanishes. Z is a countable set of algebraic numbers. Then Λ³_σ M(−1) = 0 at every depth if and only
+if q ∉ Z. The "if" direction is the proof above, run at fixed q. The "only if" direction holds
+because the transfer is an equivalence at λ = −1.
+
+**At q₀ ≈ 1.10997858.** The relative smallest singular value of the λ = −1 block is nonzero at every
+depth n ≤ 23, at 60-digit precision (`q0_block_scan.py`). It shrinks slowly, down to ~10⁻³ at n = 23,
+with a dip of 4.7·10⁻⁵ at n = 16. Whether q₀ ∉ Z is **open**. It depends on what q₀ is as a number,
+and the numbers alone cannot settle it. Until then the slot premise at q₀ is the named condition
+q₀ ∉ Z.
+
 Tracked in bean `qou-vm1x`.
 
 ## Status
