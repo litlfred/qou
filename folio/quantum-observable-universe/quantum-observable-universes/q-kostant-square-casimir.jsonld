@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-kostant-square-casimir",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-kostant-square-casimir",
+  "kind": "proposition",
+  "title": "The square of the q-Kostant operator under a third relation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-woronowicz-3d-kostant-quillen-bismut-spinor",
+    "papers/quantum-observable-universe/blocks/def-super-time"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-kostant-square-casimir"
+  ],
+  "cites": [
+    "references/kostant1999"
+  ],
+  "tags": [
+    "time",
+    "dirac",
+    "casimir",
+    "q-deformation"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.QKostantSquare.q_kostant_square_casimir",
+  "text": "q-kostant-square-casimir.md",
+  "provenance": "authored"
+}

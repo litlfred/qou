@@ -851,6 +851,8 @@ export default chapter({
         "super-time-square-proof",
         "super-time-meeting",
         "super-time-meeting-proof",
+        "q-kostant-square-casimir",
+        "q-kostant-square-casimir-proof",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
         "degree-max-plus-homomorphism",

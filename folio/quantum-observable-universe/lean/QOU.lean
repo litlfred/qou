@@ -6219,6 +6219,7 @@ import QOU.LeastAction.AlternatingWordDegree
 import QOU.LeastAction.DiracActionMinimum
 import QOU.LeastAction.PricedOrder
 import QOU.QuantumGroup.OverUnder
+import QOU.QuantumGroup.QKostantSquare
 import QOU.QuantumGroup.SuperTime
 import QOU.QuantumGroup.PairInteraction
 import QOU.QuantumGroup.PodlesFields

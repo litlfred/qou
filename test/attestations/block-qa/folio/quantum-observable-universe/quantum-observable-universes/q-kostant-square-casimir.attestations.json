@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/q-kostant-square-casimir",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/q-kostant-square-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "687c05c9c3ce",
+          "ts": "5ad8ef556f45",
+          "lean": "6e47d3d64065",
+          "lean_statement": "d37758b5a712"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e64726161915079b57892dbc8b59c8953a6d855c",
+        "evidence": "Item 1 is blocks_agree_iff, item 2 qKostant_sq through coupled and blocks_eq, item 3 casimir_central through common_mul_e, f_mul_common, common_comm_d, item 4 highest_weight. The prose uses the same steps: difference of the corrected blocks, block-diagonal square, W written through U and through V, and the value on ev = 0 from W = q(V-1). Same hypotheses on both sides."
+      }
+    ]
+  }
+}
