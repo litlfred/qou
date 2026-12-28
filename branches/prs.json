@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T20:40:16Z",
- "generatedBy": "preview-index.yml run 52380963302",
+ "generatedAt": "2026-12-28T20:43:11Z",
+ "generatedBy": "preview-index.yml run 52381168440",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -65,6 +65,21 @@
  },
  "prs": [
   {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "707cc82dd7195461d02d30228a8ba53930021bbf",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T20:41:32Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -126,21 +141,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
    },
    "preview": "claude-project-thread-ll301m"
-  },
-  {
-   "number": 21380,
-   "title": "Refresh the audit of published theorems that Lean assumes",
-   "stage": "ready",
-   "labels": [],
-   "head": "e2340eb74b125956975503629ec7ee9bb7185720",
-   "branch": "claude/refresh-lean-external-inputs-2026-12-28",
-   "updatedAt": "2026-12-28T20:09:12Z",
-   "createdAt": "2026-12-28T19:02:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
   },
   {
    "number": 21393,
@@ -300,21 +300,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBjZwD3Rh1JR6dvrE8twyRe"
    }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T19:06:33Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21317,
