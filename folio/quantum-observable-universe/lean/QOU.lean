@@ -5506,6 +5506,9 @@ import QOU.Nuclear.NucleonFlavourIsDetermined
 import QOU.Nuclear.NucleonFlavourTypedLetters
 import QOU.Nuclear.NucleonMotion
 import QOU.Nuclear.NucleonPairSums
+import QOU.Nuclear.FourEqualRows
+import QOU.Nuclear.SpechtStates
+import QOU.Nuclear.WignerCoefficientEveryItem
 import QOU.Nuclear.NucleonSU4Characters
 import QOU.Nuclear.NucleonSU4TwoCoupling
 import QOU.Nuclear.NucleonSectorCountRigidity
