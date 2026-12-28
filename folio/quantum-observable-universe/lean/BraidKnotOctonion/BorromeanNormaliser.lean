@@ -1,4 +1,5 @@
 import BraidKnotOctonion.BorromeanTraceExpansion
+import BraidKnotOctonion.ThreeStrandStarForm
 import HeckeTemperleyLieb.SignLineBar
 import HeckeTemperleyLieb.HeckeH3AlgebraLaws
 
@@ -29,6 +30,25 @@ def inv₀ (h : R) : Fin 6 → R := ![-h, 1, 0, 0, 0, 0]
 
 /-- The weight of the trivial partition, `[4]_q / [2]_q³`. -/
 def y3 (q qi u : R) : R := (q ^ 3 + q + qi + qi ^ 3) * u ^ 3
+
+/-- The coefficient of `1` in a product: `σ_w` and `σ_{w⁻¹}` are dual bases (the coordinates 3 and 4 are inverse to each other). -/
+theorem coeff_one_mul (h : R) (v w : Fin 6 → R) :
+    mulNF h v w 0 = v 0 * w 0 + v 1 * w 1 + v 2 * w 2 + v 3 * w 4 + v 4 * w 3 + v 5 * w 5 := by
+  simp [mulNF, mulσ₀, mulσ₁]; ring
+
+/-- The form `(v, w) ↦ τ(v w)` is perfect. -/
+theorem perfect (h : R) (f : (Fin 6 → R) →ₗ[R] R) : ∃! w : Fin 6 → R, ∀ v, f v = mulNF h v w 0 := by
+  let e : Fin 6 → Fin 6 → R := fun i => Pi.single i 1
+  have hf : ∀ v, f v = v 0 * f (e 0) + v 1 * f (e 1) + v 2 * f (e 2) + v 3 * f (e 3) + v 4 * f (e 4) + v 5 * f (e 5) := fun v => by
+    conv_lhs => rw [← Finset.univ_sum_single v]
+    rw [map_sum, Fin.sum_univ_six]
+    have : ∀ i, f (Pi.single i (v i)) = v i * f (e i) := fun i => by
+      rw [← smul_eq_mul, ← map_smul]; congr 1; funext j; simp [e, Pi.single_apply]
+    simp only [this]
+  refine ⟨![f (e 0), f (e 1), f (e 2), f (e 4), f (e 3), f (e 5)], fun v => ?_, fun w hw => ?_⟩
+  · rw [coeff_one_mul, hf]; simp
+  · funext i
+    fin_cases i <;> simp [hw, coeff_one_mul, e]
 
 /-- The decomposition of the symmetrising trace, without denominators. -/
 theorem decomposition (q qi u : R) (hq : q * qi = 1) (hu : (q + qi) * u = 1) (v : Fin 6 → R) :
@@ -319,6 +339,12 @@ theorem normaliser_every_item :
     (∀ (R : Type*) [CommRing R] (q qi u : R), q * qi = 1 → (q + qi) * u = 1 →
       -- the coefficient of `1` is a symmetrising trace, and its Schur elements are the three constants and no others
       (∀ v w : Fin 6 → R, mulNF (q - qi) v w 0 = mulNF (q - qi) w v 0) ∧
+      (∀ v w : Fin 6 → R, mulNF (q - qi) v w 0 = v 0 * w 0 + v 1 * w 1 + v 2 * w 2 + v 3 * w 4 + v 4 * w 3 + v 5 * w 5) ∧
+      (∀ f : (Fin 6 → R) →ₗ[R] R, ∃! w : Fin 6 → R, ∀ v, f v = mulNF (q - qi) v w 0) ∧
+      -- the three characters come from representations
+      (∀ v w : Fin 6 → R, chi1 q (mulNF (q - qi) v w) = chi1 q v * chi1 q w ∧
+        chi1 (-qi) (mulNF (q - qi) v w) = chi1 (-qi) v * chi1 (-qi) w ∧
+        rho21 q qi u (mulNF (q - qi) v w) = rho21 q qi u v * rho21 q qi u w) ∧
       (∀ v : Fin 6 → R, fac q qi * v 0 = qi ^ 3 * chi1 q v + q ^ 3 * chi1 (-qi) v + (q + qi) * (rho21 q qi u v).trace) ∧
       (∀ a b c : R, (∀ v : Fin 6 → R, v 0 = a * chi1 q v + b * chi1 (-qi) v + c * (rho21 q qi u v).trace) ↔
         q ^ 3 * fac q qi * a = 1 ∧ qi ^ 3 * fac q qi * b = 1 ∧ (q ^ 2 + 1 + qi ^ 2) * c = 1) ∧
@@ -386,12 +412,16 @@ theorem normaliser_every_item :
     -- the two integers
     (Fintype.card (Equiv.Perm (Fin 3)) = 6 ∧ (1 + 1) * (1 + 1 + 1 ^ 2) = Fintype.card (Equiv.Perm (Fin 3)) ∧
       12 = 2 * Fintype.card (Equiv.Perm (Fin 3))) := by
-  refine ⟨fun R _ q qi u hq hu => ⟨fun v w => ?_, decomposition q qi u hq hu, fun a b c => schur q qi u a b c hq hu, anti_sq q qi hq,
+  refine ⟨fun R _ q qi u hq hu => ⟨fun v w => ?_, coeff_one_mul _, perfect _,
+      fun v w => ⟨ThreeStrandGram.chi1_mul (by linear_combination hq) v w,
+        ThreeStrandGram.chi1_mul (by linear_combination hq) v w, ThreeStrandGram.rho21_mul hq hu v w⟩,
+      decomposition q qi u hq hu, fun a b c => schur q qi u a b c hq hu, anti_sq q qi hq,
       ⟨(weights q qi u hq hu).1, jones_normalisation q qi u hq hu⟩, ?_, (h3_markov_wenzl_weights q qi u hq hu).1,
       (weights q qi u hq hu).2.1, (weights q qi u hq hu).2.2, ⟨by ring, by linear_combination hq, by linear_combination hu, fun v =>
         ⟨by rw [neg_neg], ?_⟩, by simp only [fac]; ring, by simp only [fac]; ring, fun a ha => ?_⟩, ?_⟩,
     fun R _ k => ?_, fun R _ q k hf => exponent q k hf, fun S _ _ _ q k h1 => ?_, fun S _ _ _ q qi u hq hu => ⟨fun h => ?_,
-      fun a ha h => ?_⟩, ⟨by decide, fun G _ φ h => ?_⟩, fun K _ q => ?_, fun R _ e he => ⟨exists_q he, fun q p q' p' a b c d f g => q_unique he a b c d f g,
+      fun a ha h => ?_⟩, ⟨by decide, fun G _ φ h => ?_⟩, fun K _ q => ?_, fun R _ e he => ⟨exists_q he,
+      fun q p q' p' a b c d f g => q_unique he a b c d f g,
       fun q qi u h0 hq hX hu => ⟨?_, expansion he h0 hq hX hu⟩⟩, fun q qi u h0 hq hX hu => ?_, by decide, by decide, by decide⟩
   · simp [mulNF, mulσ₀, mulσ₁]; try ring
   · exact word_cube _ _
