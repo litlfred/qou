@@ -28,7 +28,7 @@
     "markov-trace",
     "provable"
   ],
-  "leanRef": "qou:QOU.LeastAction.PositiveWordDegree.trace_degree",
+  "leanRef": "qou:QOU.LeastAction.PositiveWordDegree.positive_word_every_item",
   "text": "positive-word-degree.md",
   "leanSource": "positive-word-degree.lean",
   "provenance": "authored"

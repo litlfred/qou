@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-decuplet",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
   ],
+  "leanRef": "qou:QuantumWeight.QWt.decuplet_every_item",
   "text": "borromean-decuplet-derivation-proof.md",
   "provenance": "authored"
 }

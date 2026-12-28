@@ -24,7 +24,7 @@
     "frobenius-pairing",
     "quantum-universe"
   ],
-  "leanRef": "qou:QOU.FrobeniusPairing.pairing_bijective",
+  "leanRef": "qou:QOU.FrobeniusPairing.frobenius_pairing_every_item",
   "text": "frobenius-pairing-exists.md",
   "leanSource": "frobenius-pairing-exists.lean",
   "provenance": "authored"

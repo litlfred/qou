@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-murphy-octet-q-deformed-gmo"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.gmo_isospin_symmetric",
+  "leanRef": "qou:QOU.EightfoldWay.MurphyOctetQDeformedGmo.q_deformed_gmo_every_item",
   "text": "murphy-octet-q-deformed-gmo-proof.md",
   "provenance": "authored"
 }
