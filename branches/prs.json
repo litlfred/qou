@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T19:59:48Z",
- "generatedBy": "preview-index.yml run 52373942903",
+ "generatedAt": "2026-12-28T20:03:19Z",
+ "generatedBy": "preview-index.yml run 52374111561",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -54,6 +54,32 @@
   }
  },
  "prs": [
+  {
+   "number": 21393,
+   "title": "\u03b3 = \u03a6 (Kuniba\u2013Okado\u2013Yamada, Theorem 5) for all types A to G, over a commutative ring",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "9eaa3fa05df170d7fd4c650e2221f3dd3fd9e425",
+   "branch": "claude/kuniba-okado-yamada-g2",
+   "updatedAt": "2026-12-28T20:01:34Z",
+   "createdAt": "2026-12-28T20:01:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21391,
+   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
+   "stage": "draft",
+   "labels": [],
+   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
+   "branch": "claude/nine-pages-gram-torus-life-g0novz",
+   "updatedAt": "2026-12-28T20:00:45Z",
+   "createdAt": "2026-12-28T20:00:42Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21369,
    "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
