@@ -29,6 +29,23 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
+/-- The data of an invariant strict nearly Kähler structure: the data of an invariant almost
+Hermitian structure, and the covariant derivative of the almost complex structure at the base
+point. -/
+structure InvariantNK {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M]
+    (C : ChartedAction G M) extends InvariantHermitian C where
+  nJ : E6 →L[ℝ] (E6 →L[ℝ] E6)
+  /-- `nJ` is the derivative of `J₀` for the Levi-Civita connection. -/
+  hnJ : ∀ X v w, g₀ (nJ X v) w =
+    g₀ (J₀ (fderiv ℝ Θ 0 X v) - fderiv ℝ Θ 0 X (J₀ v)) w +
+      (metricDeriv g₀ (fderiv ℝ Θ 0) X (J₀ v) w + metricDeriv g₀ (fderiv ℝ Θ 0) (J₀ v) X w -
+        metricDeriv g₀ (fderiv ℝ Θ 0) w X (J₀ v)) / 2 +
+      (metricDeriv g₀ (fderiv ℝ Θ 0) X v (J₀ w) + metricDeriv g₀ (fderiv ℝ Θ 0) v X (J₀ w) -
+        metricDeriv g₀ (fderiv ℝ Θ 0) (J₀ w) X v) / 2
+  nearly : ∀ X, nJ X X = 0
+  anti : ∀ X v, nJ X (J₀ v) = -(J₀ (nJ X v))
+  strict : nJ ≠ 0
+
 namespace InvariantNK
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}

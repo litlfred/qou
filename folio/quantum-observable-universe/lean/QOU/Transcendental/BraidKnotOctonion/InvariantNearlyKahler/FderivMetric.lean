@@ -5,7 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler.ContDiffAtEndo
 
 The overview is in `QOU.Transcendental.BraidKnotOctonion.InvariantNearlyKahler`.
 
-Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantNK.fderiv_metric`
+Archimedean step: T3 `QOU.Eightfold.ButruilleNK.InvariantHermitian.fderiv_metric`
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -13,10 +13,10 @@ namespace QOU.Eightfold.ButruilleNK
 open scoped Manifold ContDiff Topology
 open Filter
 
-namespace InvariantNK
+namespace InvariantHermitian
 
 variable {G M : Type} [Group G] [TopologicalSpace M] [MulAction G M] {C : ChartedAction G M}
-  (D : InvariantNK C)
+  (D : InvariantHermitian C)
 
 theorem fderiv_metric (x : C.Space) (a v w : E6) :
     fderiv ℝ (chartMetric (fun _ : C.Space => D.g₀) x v w) 0 a =
@@ -27,6 +27,6 @@ theorem fderiv_metric (x : C.Space) (a v w : E6) :
   refine h2.trans ?_
   simp [D.Θ_zero, metricDeriv, add_comm]
 
-end InvariantNK
+end InvariantHermitian
 
 end QOU.Eightfold.ButruilleNK
