@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.OS.Datum
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -77,19 +80,23 @@ theorem paMap_rels {x y : Word} {f : PA P} (hf : f ∈ rels q qi t δ x y) :
 /-- the object over the new ring -/
 abbrev OSCat.bcObj (X : OSCat q qi t δ) : OSCat (ψ q) (ψ qi) (ψ t) (ψ δ) := ⟨X.w⟩
 
+/-- `ψ` on the valid linear combinations of strings, followed by the class map -/
+def bcAux (X Y : OSCat q qi t δ) : supp P X.w Y.w →ₛₗ[ψ] (X.bcObj ψ ⟶ Y.bcObj ψ) where
+  toFun f := homMk (paMap ψ f.1) (paMap_mem ψ f.2)
+  map_add' f g := mk_congr (map_add (paMap ψ) f.1 g.1) _ _
+  map_smul' c f := mk_congr (paMap_smul ψ c f.1) _ _
+
 /-- **Change of rings** on morphisms -/
 def bc {X Y : OSCat q qi t δ} : (X ⟶ Y) →ₛₗ[ψ] (X.bcObj ψ ⟶ Y.bcObj ψ) :=
-  (relsIn q qi t δ X.w Y.w).liftQ
-    ({ toFun := fun f => homMk (paMap ψ f.1) (paMap_mem ψ f.2)
-       map_add' := fun f g => mk_congr (map_add (paMap ψ) f.1 g.1) _ _
-       map_smul' := fun c f => mk_congr (paMap_smul ψ c f.1) _ _ } :
-      supp P X.w Y.w →ₛₗ[ψ] (X.bcObj ψ ⟶ Y.bcObj ψ))
+  (relsIn q qi t δ X.w Y.w).liftQ (bcAux ψ X Y)
     (fun _ hf => (Submodule.Quotient.mk_eq_zero _).2 (paMap_rels ψ hf))
 
 variable {X Y Z : OSCat q qi t δ}
 
 theorem bc_homMk {f : PA P} (hf : f ∈ supp P X.w Y.w) :
-    bc ψ (homMk f hf : X ⟶ Y) = homMk (paMap ψ f) (paMap_mem ψ hf) := rfl
+    bc ψ (homMk f hf : X ⟶ Y) =
+      (homMk (paMap ψ f) (paMap_mem ψ hf) : X.bcObj ψ ⟶ Y.bcObj ψ) := 
+  Submodule.liftQ_apply (relsIn q qi t δ X.w Y.w) (bcAux ψ X Y) ⟨f, hf⟩
 
 theorem bc_comp (f : X ⟶ Y) (g : Y ⟶ Z) : bc ψ (f ≫ g) = bc ψ f ≫ bc ψ g := by
   obtain ⟨f, hf, rfl⟩ := homMk_surjective f
@@ -124,8 +131,9 @@ private instance decValid : (x : Word) → (π : List Step) → (y : Word) → D
 
 /-- the values on the paths -/
 def facAux (l : (X ⟶ Y) →+ M) : PA R →ₗ[R] M :=
-  Finsupp.linearCombination R fun m : FreeMonoid Step =>
-    if h : Valid X.w m.toList Y.w then l (homMk (pth m.toList) (pth_mem_supp h)) else 0
+  (Finsupp.linearCombination R fun m : FreeMonoid Step =>
+    if h : Valid X.w m.toList Y.w then l (homMk (pth m.toList) (pth_mem_supp h)) else 0) ∘ₗ
+    (MonoidAlgebra.coeffLinearEquiv R).toLinearMap
 
 variable {ψ}
 
@@ -176,23 +184,24 @@ theorem fac_bc (l : (X ⟶ Y) →+ M) (hl : ∀ (c : P) f, l (c • f) = ψ c �
 theorem bc_induction {p : (X.bcObj ψ ⟶ Y.bcObj ψ) → Prop} (h0 : p 0) (hadd : ∀ f g, p f → p g → p (f + g))
     (h : ∀ (c : R) (f : X ⟶ Y), p (c • bc ψ f)) (f : X.bcObj ψ ⟶ Y.bcObj ψ) : p f := by
   obtain ⟨f, hf, rfl⟩ := homMk_surjective f
-  rw [supp, Finsupp.mem_supported] at hf
+  rw [supp, MonoidAlgebra.mem_supported] at hf
   have key : ∀ S : Finset (FreeMonoid Step), (∀ m ∈ S, Valid X.w m.toList Y.w) → ∀ g : PA R,
-      ∃ hg : ∑ m ∈ S, (MonoidAlgebra.single m (g m) : PA R) ∈ supp R X.w Y.w,
-        p (homMk (∑ m ∈ S, MonoidAlgebra.single m (g m)) hg) := by
+      ∃ hg : ∑ m ∈ S, (MonoidAlgebra.single m (g.coeff m) : PA R) ∈ supp R X.w Y.w,
+        p (homMk (∑ m ∈ S, MonoidAlgebra.single m (g.coeff m)) hg) := by
     intro S hS g
     induction S using Finset.cons_induction with
     | empty => exact ⟨Submodule.zero_mem _, h0⟩
     | cons m S hm ih =>
       obtain ⟨h1, h2⟩ := ih fun m hm => hS m (Finset.mem_cons_of_mem hm)
       have h3 := hS m (Finset.mem_cons_self m S)
-      have h4 := h (g m) (homMk (pth m.toList) (pth_mem_supp h3))
-      have e : (MonoidAlgebra.single m (g m) : PA R) = g m • paMap ψ (pth m.toList) := by
+      have h4 := h (g.coeff m) (homMk (pth m.toList) (pth_mem_supp h3))
+      have e : (MonoidAlgebra.single m (g.coeff m) : PA R) = g.coeff m • paMap ψ (pth m.toList) := by
         rw [paMap_pth, single_eq_smul_pth]
       rw [Finset.sum_cons, e]
       exact ⟨_, hadd _ _ h4 h2⟩
-  obtain ⟨h1, h2⟩ := key f.support (fun m hm => hf hm) f
-  have e : ∑ m ∈ f.support, (MonoidAlgebra.single m (f m) : PA R) = f := MonoidAlgebra.sum_single f
+  obtain ⟨h1, h2⟩ := key f.coeff.support (fun m hm => hf hm) f
+  have e : ∑ m ∈ f.coeff.support, (MonoidAlgebra.single m (f.coeff m) : PA R) = f :=
+    MonoidAlgebra.sum_coeff_single f
   simp only [e] at h2
   exact h2
 

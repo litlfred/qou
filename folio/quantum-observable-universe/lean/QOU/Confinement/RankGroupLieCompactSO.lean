@@ -115,10 +115,11 @@ theorem bar_mem_so (hσ : ∀ z, σ (σ z) = z) (A : Module.End L V)
 
 omit [Fintype ι] in
 theorem form_nondegenerate : (form b).Nondegenerate := by
-  intro x hx
-  refine b.ext_elem fun i => ?_
-  rw [map_zero, Finsupp.zero_apply, ← Basis.toDual_apply_left]
-  exact hx (b i)
+  refine ⟨fun x hx => b.ext_elem fun i => ?_, fun x hx => b.ext_elem fun i => ?_⟩
+  · rw [map_zero, Finsupp.zero_apply, ← Basis.toDual_apply_left]
+    exact hx (b i)
+  · rw [map_zero, Finsupp.zero_apply, ← Basis.toDual_apply_right]
+    exact hx (b i)
 
 
 section Generic
