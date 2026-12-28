@@ -175,7 +175,8 @@ theorem sp_comm_skew (hg : Commute g.1 μ)
     have := congrArg ((h⁻¹).1 * ·) hx
     simp only [mul_assoc] at this
     rw [this, ← mul_assoc, Units.inv_mul, one_mul]
-  rw [e1, e2, add_sub_cancel_right]
+  rw [e1, e2]
+  exact add_sub_cancel_right (A * sp (f * lst μ)) (H * sp (f * lst ((g⁻¹).1 * (μ * x))))
 
 theorem openTr_comm (hg : Commute g.1 μ) (hμ : Commute h.1 μ)
     (hx : x * (g⁻¹).1 * μ * h.1 = h.1 * (g⁻¹).1 * μ * x) (n : ℕ) : ∀ f : Op R (Strand ι (n + 1)),
