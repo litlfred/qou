@@ -71,3 +71,30 @@ the tie classes of a scored process: then it should count, per Wick step, how ma
   whether the components of a nucleon differ in it. If they do not, the per-step recomputation is empty for the nucleon.
 - Putting the pressure into the first cost component instead would change ground states; that is a different choice,
   for the owner.
+
+## 7. The inward "lightning" walk as a q-ILP solver (owner, 04:19Z)
+
+Owner: *"model it like lightning = reeb circuit ... moving both up and down ... two divisions / two wick steps ...
+recursive rule moving always towards center trying to get the Pentagon midpoint on the kth step ... each step is like
+doing a correction to get to minimized action = qilps solution = tetrahedral folding. two braid words sets the gradient
+conditions of the qILP. does that work?"*
+
+Literature. Lightning as harmonic-potential growth is the dielectric breakdown model (Niemeyer, Pietronero, Wiesmann,
+PRL 52 (1984) 1033). It is stochastic and grows fractal branches, so it does not minimise anything; its deterministic
+limit is greedy steepest descent. Ring-by-ring elimination toward the centre and back is nested dissection / Kron
+reduction (George, SIAM J. Numer. Anal. 10 (1973) 345; Dörfler and Bullo, IEEE TCAS-I 60 (2013) 150), and the down-up
+pass is a multigrid V-cycle (Briggs, Henson, McCormick, *A Multigrid Tutorial*, SIAM 2000). For integer problems, local
+steepest descent reaches the global optimum exactly when the cost is discrete-convex (L♮-convex; Murota, *Discrete
+Convex Analysis*, SIAM 2003, ch. 7 and 10).
+
+| Part of the proposal | Verdict |
+|---|---|
+| Down k steps to the midpoint, then up k steps, for the quadratic action with the two words as boundary data | **works, exact** (probe `wick_ring_relaxation`, R1), if each down step is a Kron elimination, not a local average |
+| Each local step lowers the action | **works**, monotone, but local averaging reaches the minimum only in the limit (R2, R3) |
+| The walk's end point is the q-ILP solution | **not shown**. The q-ILP is integer and lexicographic (crossings first). Its feasible set is not convex in the power: `V^{3m}` is confined for `m ≤ 20` at `q₀`, then not, then again with period `4L` (`BaryonPressureLadder`, audit 2026-12-15 §3). A local descent can stop at a non-optimal integer point. |
+| q-ILP solution = tetrahedral folding | **not shown**; open in issue #20592 ("least action in a stated class") |
+| Two braid words as "gradient conditions" | **a choice**: values on the boundary (Dirichlet) give a unique answer; gradients (Neumann) give one only up to a constant and need the two words' fluxes to balance |
+
+What would make it work for the integer problem: prove the q-ILP cost is L♮-convex in the move variables of the walk
+(then the walk is exact), or use the walk only as the relaxation that orders the search, with the integer pick made by
+the q-ILP rule as now.

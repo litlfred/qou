@@ -1,0 +1,13 @@
+{
+ "E_min": "2704/615",
+ "centre_exact": "7/15",
+ "R1_down_up_exact": true,
+ "GS_energy_after_steps": [
+  "9",
+  "18567541/3779136",
+  "15762231121841/3526387384320"
+ ],
+ "R2_exact_after_2": false,
+ "R3_monotone": true,
+ "GS_gap_after_20_lt_1e-15": true
+}
