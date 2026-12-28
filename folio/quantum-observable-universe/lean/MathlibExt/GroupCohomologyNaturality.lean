@@ -1,5 +1,8 @@
 import MathlibExt.GroupCohomologyResolution
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Naturality in the group of the comparison with acyclic resolutions
 
@@ -26,8 +29,8 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H] (α : H →* G)
 groups. -/
 theorem δ_res {S : ShortComplex (Rep k G)} {S' : ShortComplex (Rep k H)}
     (τ₁ : (Rep.res α S.X₁) ⟶ S'.X₁) (τ₂ : (Rep.res α S.X₂) ⟶ S'.X₂)
-    (τ₃ : (Rep.res α S.X₃) ⟶ S'.X₃) (h₁ : τ₁ ≫ S'.f = (Action.res _ α).map S.f ≫ τ₂)
-    (h₂ : τ₂ ≫ S'.g = (Action.res _ α).map S.g ≫ τ₃) (hS : S.ShortExact) (hS' : S'.ShortExact)
+    (τ₃ : (Rep.res α S.X₃) ⟶ S'.X₃) (h₁ : τ₁ ≫ S'.f = (Rep.resFunctor α).map S.f ≫ τ₂)
+    (h₂ : τ₂ ≫ S'.g = (Rep.resFunctor α).map S.g ≫ τ₃) (hS : S.ShortExact) (hS' : S'.ShortExact)
     (i j : ℕ) (hij : i + 1 = j) :
     δ hS i j hij ≫ map α τ₁ j = map α τ₃ i ≫ δ hS' i j hij := by
   let φ : S.map (cochainsFunctor k G) ⟶ S'.map (cochainsFunctor k H) :=
@@ -48,7 +51,7 @@ representations of `H`. -/
 structure ResMap (C : CochainComplex (Rep k G) ℕ) (C' : CochainComplex (Rep k H) ℕ) where
   /-- The map in degree `n`. -/
   f (n : ℕ) : (Rep.res α (C.X n)) ⟶ C'.X n
-  comm (n : ℕ) : f n ≫ C'.d n (n + 1) = (Action.res _ α).map (C.d n (n + 1)) ≫ f (n + 1)
+  comm (n : ℕ) : f n ≫ C'.d n (n + 1) = (Rep.resFunctor α).map (C.d n (n + 1)) ≫ f (n + 1)
 
 variable {α} {C : CochainComplex (Rep k G) ℕ} {C' : CochainComplex (Rep k H) ℕ} (φ : ResMap α C C')
 
@@ -56,16 +59,16 @@ namespace ResMap
 
 /-- The map on the cycles. -/
 noncomputable def cycles (n : ℕ) : (Rep.res α (C.cycles n)) ⟶ C'.cycles n :=
-  C'.liftCycles ((Action.res _ α).map (C.iCycles n) ≫ φ.f n) (n + 1) (by simp) (by
+  C'.liftCycles ((Rep.resFunctor α).map (C.iCycles n) ≫ φ.f n) (n + 1) (by simp) (by
     rw [Category.assoc, φ.comm, ← Category.assoc, ← Functor.map_comp, C.iCycles_d]
-    exact (congrArg (· ≫ φ.f (n + 1)) (show (Action.res _ α).map 0 = 0 from rfl)).trans zero_comp)
+    exact (congrArg (· ≫ φ.f (n + 1)) (show (Rep.resFunctor α).map 0 = 0 from rfl)).trans zero_comp)
 
 theorem cycles_i (n : ℕ) :
-    φ.cycles n ≫ C'.iCycles n = (Action.res _ α).map (C.iCycles n) ≫ φ.f n :=
+    φ.cycles n ≫ C'.iCycles n = (Rep.resFunctor α).map (C.iCycles n) ≫ φ.f n :=
   C'.liftCycles_i _ _ _ _
 
 theorem toCycles (n : ℕ) : φ.f n ≫ C'.toCycles n (n + 1) =
-    (Action.res _ α).map (C.toCycles n (n + 1)) ≫ φ.cycles (n + 1) := by
+    (Rep.resFunctor α).map (C.toCycles n (n + 1)) ≫ φ.cycles (n + 1) := by
   rw [← cancel_mono (C'.iCycles (n + 1)), Category.assoc, C'.toCycles_i, Category.assoc,
     φ.cycles_i, ← Category.assoc, ← Functor.map_comp, C.toCycles_i, φ.comm]
 
@@ -190,7 +193,7 @@ theorem resolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j) (i + 1)
 theorem augmentedResolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j) (i + 1)))
     (hH : ∀ i j, IsZero (groupCohomology (C'.X j) (i + 1))) {B : Rep k G} {B' : Rep k H}
     (ε : B ⟶ C.X 0) (ε' : B' ⟶ C'.X 0) (ψ : (Rep.res α B) ⟶ B')
-    (hψ : ψ ≫ ε' = (Action.res _ α).map ε ≫ φ.f 0)
+    (hψ : ψ ≫ ε' = (Rep.resFunctor α).map ε ≫ φ.f 0)
     (hε : Function.Injective ε.hom) (w : ε ≫ C.d 0 1 = 0)
     (h : ∀ x : C.X 0, (C.d 0 1).hom x = 0 → ∃ b : B, ε.hom b = x)
     (hε' : Function.Injective ε'.hom) (w' : ε' ≫ C'.d 0 1 = 0)
@@ -205,10 +208,10 @@ theorem augmentedResolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j
     IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
   let e := cyclesZeroIso ε hε w h
   let e' := cyclesZeroIso ε' hε' w' h'
-  have h₁ : ψ ≫ e'.hom = (Action.res _ α).map e.hom ≫ φ.cycles 0 := by
+  have h₁ : ψ ≫ e'.hom = (Rep.resFunctor α).map e.hom ≫ φ.cycles 0 := by
     rw [← cancel_mono (C'.iCycles 0), Category.assoc, h₀, hψ, Category.assoc, φ.cycles_i,
       ← Category.assoc, ← Functor.map_comp, h₀]
-  have h₂ : φ.cycles 0 ≫ e'.inv = (Action.res _ α).map e.inv ≫ ψ := by
+  have h₂ : φ.cycles 0 ≫ e'.inv = (Rep.resFunctor α).map e.inv ≫ ψ := by
     rw [Iso.comp_inv_eq, Category.assoc, h₁, ← Category.assoc, ← Functor.map_comp, e.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
   have h₃ : map α (φ.cycles 0) n ≫ map (MonoidHom.id H) e'.inv n =
@@ -223,7 +226,7 @@ theorem augmentedResolutionIso_res (hG : ∀ i j, IsZero (groupCohomology (C.X j
 /-- A commutative square of coefficients gives a commutative square in cohomology. -/
 theorem map_square {B T : Rep k G} {B' T' : Rep k H} (i : B ⟶ T) (i' : B' ⟶ T')
     (ψ : (Rep.res α B) ⟶ B') (θ : (Rep.res α T) ⟶ T')
-    (h : (Action.res _ α).map i ≫ θ = ψ ≫ i') (n : ℕ) :
+    (h : (Rep.resFunctor α).map i ≫ θ = ψ ≫ i') (n : ℕ) :
     map (MonoidHom.id G) i n ≫ map α θ n = map α ψ n ≫ map (MonoidHom.id H) i' n :=
   (map_comp (MonoidHom.id G) α i θ n).symm.trans
     ((congrArg (fun f => map α f n) h).trans (map_comp α (MonoidHom.id H) ψ i' n))

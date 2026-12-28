@@ -1,5 +1,8 @@
 import MathlibExt.LineHomology
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Detection of homology classes on lines
 
@@ -28,11 +31,11 @@ section Vector
 variable (k : Type u) [CommRing k] {G K : Type u} [Group G] [Group K] (f : K →* G) {C D : Rep k G} (q : ℕ)
 
 /-- The map `k → C`, `1 ↦ v`, for a vector fixed by the image of `f`. -/
-def vecHom (v : C) (h : ∀ s, C.ρ (f s) v = v) : Rep.trivial k K k ⟶ (Action.res _ f).obj C where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k C v)
-  comm s := ModuleCat.hom_ext (LinearMap.ext_ring (by
+def vecHom (v : C) (h : ∀ s, C.ρ (f s) v = v) : Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C :=
+  Rep.ofHom ⟨LinearMap.toSpanSingleton k C v,
+    fun s => (LinearMap.ext_ring (by
     change (1 : k) • v = C.ρ (f s) ((1 : k) • v)
-    rw [one_smul, h s]))
+    rw [one_smul, h s]))⟩
 
 /-- The map on homology given by a vector fixed by the image of `f`. -/
 def vecClass (v : C) (h : ∀ s, C.ρ (f s) v = v) : groupHomology (Rep.trivial k K k) q →ₗ[k] groupHomology C q :=
@@ -65,10 +68,9 @@ theorem vecClass_sum {ι : Type*} (s : Finset ι) (c : ι → k) (v : ι → C) 
     (h' : ∀ t, C.ρ (f t) (∑ i ∈ s, c i • v i) = ∑ i ∈ s, c i • v i) (z) :
     vecClass k f q (∑ i ∈ s, c i • v i) h' z = ∑ i ∈ s, c i • vecClass k f q (v i) (h i) z := by
   have e : vecHom k f (∑ i ∈ s, c i • v i) h' = ∑ i ∈ s, c i • vecHom k f (v i) (h i) := by
-    let F : (Rep.trivial k K k ⟶ (Action.res _ f).obj C) →+ C :=
-      AddMonoidHom.mk' (fun φ => φ.hom.hom (1 : k)) fun a b => rfl
-    ext1
-    refine ModuleCat.hom_ext (LinearMap.ext_ring ?_)
+    let F : (Rep.trivial k K k ⟶ (Rep.resFunctor f).obj C) →+ C :=
+      AddMonoidHom.mk' (fun φ => φ.hom (1 : k)) fun a b => rfl
+    refine Rep.hom_ext <| Representation.IntertwiningMap.ext <| LinearMap.ext_ring ?_
     refine Eq.trans ?_ (map_sum F _ _).symm
     refine (one_smul k _).trans (Finset.sum_congr rfl fun i _ => ?_)
     exact congrArg (c i • ·) (one_smul k (v i)).symm
@@ -79,12 +81,12 @@ theorem vecClass_sum {ι : Type*} (s : Finset ι) (c : ι → k) (v : ι → C) 
     rw [map_smul_right]; rfl
   rw [vecClass, e, e₂, LinearMap.sum_apply]; rfl
 
-theorem hmap_vecClass (φ : C ⟶ D) (v : C) (h : ∀ s, C.ρ (f s) v = v) (w : D) (hw : φ.hom.hom v = w)
+theorem hmap_vecClass (φ : C ⟶ D) (v : C) (h : ∀ s, C.ρ (f s) v = v) (w : D) (hw : φ.hom v = w)
     (h' : ∀ s, D.ρ (f s) w = w) (z) : hmap φ q (vecClass k f q v h z) = vecClass k f q w h' z := by
   have e := groupHomology.map_comp (A := Rep.trivial k K k) (B := C) (C := D) f (MonoidHom.id G) (vecHom k f v h) φ q
   refine (congrArg (fun φ => φ.hom z) e).symm.trans ?_
   refine congrArg (fun φ => φ.hom z) (map_congr k (C := D) (f := f) q rfl _ (vecHom k f w h') ?_)
-  change φ.hom.hom ((1 : k) • v) = (1 : k) • w
+  change φ.hom ((1 : k) • v) = (1 : k) • w
   rw [one_smul, one_smul, hw]
 
 end Vector

@@ -4,6 +4,9 @@ import MathlibExt.HomologicalStability
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Wang sequence: a normal subgroup with quotient `ℤ`
 
@@ -81,7 +84,7 @@ theorem shiftSub_injective : Function.Injective (shiftSub k) := by
     have := (x.support.image ULift.down).le_max' (m + 1)
       (Finset.mem_image.2 ⟨⟨m + 1⟩, Finsupp.mem_support_iff.2 h, rfl⟩)
     omega
-  have h1 : (Finsupp.mapDomain sh x) (sh ⟨m⟩) = x ⟨m⟩ := Finsupp.mapDomain_apply sh_injective x _
+  have h1 : (Finsupp.mapDomain sh x) (sh ⟨m⟩) = x ⟨m⟩ := Finsupp.mapDomain_apply_of_injective sh_injective x _
   have h2 : Finsupp.mapDomain sh x = x := by
     have : shiftSub k x = Finsupp.mapDomain sh x - x := rfl
     rw [this, sub_eq_zero] at hx; exact hx
@@ -198,6 +201,15 @@ variable (k) in
 noncomputable def lineHom : rep k (q'.comp f) ⟶ (Rep.res f (rep k q')) :=
   Rep.ofHom ⟨LinearMap.id, fun _ => rfl⟩
 
+/-- A commutative square of coefficients along `f` gives a commutative square of chain maps. -/
+theorem chainsMap_comm {A B : Rep.{u} k G} {A' B' : Rep.{u} k G'} (a : A ⟶ B) (a' : A' ⟶ B')
+    (φ : A ⟶ Rep.res f A') (ψ : B ⟶ Rep.res f B') (h : φ ≫ (Rep.resFunctor f).map a' = a ≫ ψ) :
+    groupHomology.chainsMap f φ ≫ groupHomology.chainsMap (MonoidHom.id G') a' =
+      groupHomology.chainsMap (MonoidHom.id G) a ≫ groupHomology.chainsMap f ψ :=
+  (groupHomology.chainsMap_comp f (MonoidHom.id G') φ a').symm.trans
+    ((congrArg (groupHomology.chainsMap f) h).trans
+      (groupHomology.chainsMap_comp (MonoidHom.id G) f a ψ))
+
 variable (k) in
 /-- The morphism of short complexes of chain complexes induced by `f`. -/
 noncomputable def compare :
@@ -206,29 +218,8 @@ noncomputable def compare :
   τ₁ := groupHomology.chainsMap f (lineHom k f q')
   τ₂ := groupHomology.chainsMap f (lineHom k f q')
   τ₃ := groupHomology.chainsMap f (𝟙 _)
-  comm₁₂ := by
-    refine HomologicalComplex.hom_ext _ _ fun n => ?_
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun x a => ?_)
-    change ((groupHomology.chainsMap (MonoidHom.id G') (subMap k q')).f n).hom
-        (((groupHomology.chainsMap f (lineHom k f q')).f n).hom (single x a)) =
-      ((groupHomology.chainsMap f (lineHom k f q')).f n).hom
-        (((groupHomology.chainsMap (MonoidHom.id G) (subMap k (q'.comp f))).f n).hom (single x a))
-    erw [groupHomology.chainsMap_f_single, groupHomology.chainsMap_f_single,
-      groupHomology.chainsMap_f_single, groupHomology.chainsMap_f_single]
-    rfl
-  comm₂₃ := by
-    refine HomologicalComplex.hom_ext _ _ fun n => ?_
-    refine ModuleCat.hom_ext (Finsupp.lhom_ext fun x a => ?_)
-    change ((groupHomology.chainsMap (A := rep k q') (B := Rep.trivial k G' k) (MonoidHom.id G')
-          (augMap k q')).f n).hom
-        (((groupHomology.chainsMap f (lineHom k f q')).f n).hom (single x a)) =
-      ((groupHomology.chainsMap f (𝟙 (Rep.trivial k G k))).f n).hom
-        (((groupHomology.chainsMap (A := rep k (q'.comp f)) (B := Rep.trivial k G k)
-          (MonoidHom.id G)
-          (augMap k (q'.comp f))).f n).hom (single x a))
-    erw [groupHomology.chainsMap_f_single, groupHomology.chainsMap_f_single,
-      groupHomology.chainsMap_f_single, groupHomology.chainsMap_f_single]
-    rfl
+  comm₁₂ := chainsMap_comm f (subMap k (q'.comp f)) (subMap k q') _ _ rfl
+  comm₂₃ := chainsMap_comm f (augMap k (q'.comp f)) (augMap k q') _ _ rfl
 
 /-- **The five lemma for the Wang sequence**, with `k[ℤ]` coefficients still in place: if
 `H_t(G; k[ℤ]) → H_t(G'; k[ℤ])` is bijective for `t ≤ n`, then so is `H_t(G; k) → H_t(G'; k)`. -/
@@ -289,6 +280,7 @@ theorem shapiro_bijective [DecidableEq G] (q : G →* Multiplicative ℤ)
   have e := le_antisymm (ker_le_stabilizer q hq m) (stabilizer_le_ker q hq m)
   have := homologyMap_equiv_bijective k (MulEquiv.subgroupCongr e) n
   convert this using 2
+  rfl
 
 /-- The map `ker q → ker q'` induced by `f`, when `q' ∘ f = q`. -/
 def kerMap (q : G →* Multiplicative ℤ) (hc : q'.comp f = q) : q.ker →* q'.ker :=

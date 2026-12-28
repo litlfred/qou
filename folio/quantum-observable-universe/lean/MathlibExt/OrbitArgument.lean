@@ -3,6 +3,9 @@ import MathlibExt.GroupHomologyPermutation
 import MathlibExt.InvariantComplex
 import MathlibExt.ListComplex
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The orbit argument for a group acting on an acyclic complex
 
@@ -264,12 +267,11 @@ theorem eq_nilF (σ : Simp F.r F.Y 0) : σ = S.nilF :=
   Subtype.ext ((List.length_eq_zero_iff.1 σ.2.2.2).trans rfl)
 
 /-- `k → C 0`, `1 ↦ []`, an isomorphism of representations. -/
-def ι0 : Rep.trivial k G k ⟶ F.C k 0 where
-  hom := ModuleCat.ofHom (LinearMap.toSpanSingleton k _ (single S.nilF 1))
-  comm g := ModuleCat.hom_ext <| LinearMap.ext fun c => by
+def ι0 : Rep.trivial k G k ⟶ F.C k 0 :=
+  Rep.ofHom ⟨(LinearMap.toSpanSingleton k _ (single S.nilF 1)), fun g => LinearMap.ext fun c => by
     change c • single S.nilF (1 : k) =
       Representation.ofMulActionFinsupp k G (Simp F.r F.Y 0) g (c • single S.nilF 1)
-    rw [map_smul, Representation.ofMulActionFinsupp_single, S.eq_nilF (g • S.nilF)]
+    rw [map_smul, Representation.ofMulActionFinsupp_single, S.eq_nilF (g • S.nilF)]⟩
 
 omit [DecidableEq W] [DecidableEq G] in
 theorem ι0_bijective : Function.Bijective (S.ι0 k).hom := by
@@ -287,7 +289,7 @@ theorem ι0_bijective : Function.Bijective (S.ι0 k).hom := by
 
 omit [DecidableEq W] [DecidableEq G] in
 theorem hmap_ι0_bijective (t : ℕ) : Function.Bijective (hmap (S.ι0 k) t) := by
-  have : IsIso (S.ι0 k).hom := (ConcreteCategory.isIso_iff_bijective _).2 (S.ι0_bijective k)
+  have : IsIso (S.ι0 k) := (ConcreteCategory.isIso_iff_bijective _).2 (S.ι0_bijective k)
   exact (ConcreteCategory.isIso_iff_bijective _).1 inferInstance
 
 /-! ### The theorem -/
@@ -339,9 +341,10 @@ theorem homologyMap_bijective (hF : ∀ l, Acyclic k F.r F.Y l)
       obtain ⟨w, hw⟩ := hexq _ hb
       obtain ⟨x, rfl⟩ := hΦ2.2 w
       rw [hmap_d_Φ] at hw
-      have h1 := congrArg (bdA k B 0 q) (hΦ1.1 hw)
-      rw [bdA_bdA, bdA_vertW] at h1
-      exact (single_eq_zero.1 h1.symm)
+      have h1 : bdA k B (0 + 1) q x = single (vertW w₀) b := hΦ1.1 hw
+      have h2 := bdA_bdA k B 0 q x
+      rw [h1] at h2
+      exact single_eq_zero.1 ((bdA_vertW k B w₀ b).symm.trans h2)
     · intro y
       obtain ⟨x, rfl⟩ := hsurj y
       obtain ⟨f, rfl⟩ := hΦ1.2 x
