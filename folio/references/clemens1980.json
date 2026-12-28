@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "clemens1980",
+  "type": "book",
+  "title": "A Scrapbook of Complex Curve Theory",
+  "author": [
+    {
+      "family": "Clemens",
+      "given": "C. Herbert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "publisher": "Springer",
+  "ISBN": "9781468470000",
+  "DOI": "10.1007/978-1-4684-7000-0",
+  "URL": "https://doi.org/10.1007/978-1-4684-7000-0",
+  "publisher-place": "New York",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1007/978-1-4684-7000-0 (api.crossref.org/works/10.1007/978-1-4684-7000-0). Crossref dates the book record 1981 and its chapters 1980; the key's 1980 is kept as the issued year (Plenum original). Publisher given as in Crossref (Springer US); the original 1980 imprint (Plenum) is not recorded here."
+}

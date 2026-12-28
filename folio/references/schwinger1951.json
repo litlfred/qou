@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schwinger1951",
+  "type": "article-journal",
+  "title": "On Gauge Invariance and Vacuum Polarization",
+  "author": [
+    {
+      "family": "Schwinger",
+      "given": "Julian"
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1951
+      ]
+    ]
+  },
+  "volume": "82",
+  "issue": "5",
+  "page": "664-679",
+  "DOI": "10.1103/physrev.82.664",
+  "URL": "https://doi.org/10.1103/physrev.82.664",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1103/physrev.82.664 (api.crossref.org/works/10.1103/physrev.82.664)."
+}

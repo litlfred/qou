@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "misra-miwa1990",
+  "type": "article-journal",
+  "title": "Crystal base for the basic representation of $U_q(\\widehat{\\mathfrak{sl}}(n))$",
+  "author": [
+    {
+      "family": "Misra",
+      "given": "Kailash C."
+    },
+    {
+      "family": "Miwa",
+      "given": "Tetsuji"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "134",
+  "issue": "1",
+  "page": "79-88",
+  "DOI": "10.1007/bf02102090",
+  "URL": "https://doi.org/10.1007/bf02102090",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1007/bf02102090 (api.crossref.org/works/10.1007/bf02102090)."
+}

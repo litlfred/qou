@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "epstein-petronio1994",
+  "type": "article-journal",
+  "title": "An exposition of Poincaré's polyhedron theorem",
+  "author": [
+    {
+      "family": "Epstein",
+      "given": "David B. A."
+    },
+    {
+      "family": "Petronio",
+      "given": "Carlo"
+    }
+  ],
+  "container-title": "L'Enseignement Mathématique. 2e Série",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "volume": "40",
+  "issue": "1-2",
+  "page": "113-170",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Authors, title, journal, volume, issue, pages and year verified 2026-12-28 against zbMATH Zbl 0808.52011 (Enseign. Math., II. Sér. 40, No. 1-2, 113-170 (1994)). No DOI recorded."
+}

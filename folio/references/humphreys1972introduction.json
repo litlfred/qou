@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "humphreys1972introduction",
+  "type": "book",
+  "title": "Introduction to Lie Algebras and Representation Theory",
+  "author": [
+    {
+      "family": "Humphreys",
+      "given": "James E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "publisher": "Springer",
+  "ISBN": "9781461263982",
+  "DOI": "10.1007/978-1-4612-6398-2",
+  "URL": "https://doi.org/10.1007/978-1-4612-6398-2",
+  "collection-title": "Graduate Texts in Mathematics",
+  "publisher-place": "New York",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1007/978-1-4612-6398-2 (api.crossref.org/works/10.1007/978-1-4612-6398-2). Graduate Texts in Mathematics volume number not in the Crossref record (UNVERIFIED: GTM 9). The key humphreys1972lie, also dangling, names the same book."
+}

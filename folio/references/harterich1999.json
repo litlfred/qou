@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "harterich1999",
+  "type": "article-journal",
+  "title": "Murphy bases of generalized Temperley-Lieb algebras",
+  "author": [
+    {
+      "family": "Härterich",
+      "given": "Martin"
+    }
+  ],
+  "container-title": "Archiv der Mathematik",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "volume": "72",
+  "issue": "5",
+  "page": "337-345",
+  "DOI": "10.1007/s000130050341",
+  "URL": "https://doi.org/10.1007/s000130050341",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1007/s000130050341 (api.crossref.org/works/10.1007/s000130050341). Author surname given with an encoding fault in Crossref; written Härterich as in the citing Lean comments."
+}

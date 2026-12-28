@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mumford1972",
+  "type": "article-journal",
+  "title": "An Analytic Construction of Degenerating Curves over Complete Local Rings",
+  "author": [
+    {
+      "family": "Mumford",
+      "given": "David"
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "volume": "24",
+  "page": "129-174",
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Journal, volume, year and pages verified 2026-12-28 against zbMATH Zbl 0228.14011 (Compos. Math. 24, 129-174 (1972)). No DOI recorded; Crossref holds only the reprint in Mumford's Selected Papers (DOI 10.1007/978-1-4757-4265-7_5). Author given name from that Crossref reprint record."
+}

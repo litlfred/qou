@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "frenkel1957",
+  "type": "article-journal",
+  "title": "Cohomologie non abélienne et espaces fibrés",
+  "author": [
+    {
+      "family": "Frenkel",
+      "given": "Jean"
+    }
+  ],
+  "container-title": "Bulletin de la Société Mathématique de France",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "volume": "85",
+  "page": "135-220",
+  "DOI": "10.24033/bsmf.1485",
+  "URL": "https://doi.org/10.24033/bsmf.1485",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.24033/bsmf.1485 (api.crossref.org/works/10.24033/bsmf.1485). Crossref gives volume 79; the DOI landing page (Numdam) gives Tome 85 (1957), pp. 135-220. Volume set from the landing page."
+}

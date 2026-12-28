@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "askey1978",
+  "type": "article-journal",
+  "title": "The q-Gamma and q-Beta Functions",
+  "author": [
+    {
+      "family": "Askey",
+      "given": "Richard"
+    }
+  ],
+  "container-title": "Applicable Analysis",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "volume": "8",
+  "issue": "2",
+  "page": "125-141",
+  "DOI": "10.1080/00036817808839221",
+  "URL": "https://doi.org/10.1080/00036817808839221",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Title, authors, venue, volume, pages and year verified 2026-12-28 against the Crossref record for DOI 10.1080/00036817808839221 (api.crossref.org/works/10.1080/00036817808839221)."
+}
