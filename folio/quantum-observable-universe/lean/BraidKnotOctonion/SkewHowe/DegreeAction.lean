@@ -37,8 +37,8 @@ theorem moveEnd_ket (μ : Move n) {K : ℕ} (x : Fin K → Fin n) :
       rw [raiseEnd]
       erw [endOf_apply]
       rw [Finset.sum_eq_single x]
-      · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.raiseOp, QuantumGL.siteOp,
-          Matrix.sum_apply]
+      · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.raiseOp, QuantumGL.siteOp]
+        erw [Finset.sum_apply, Finset.sum_apply]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp only [QuantumGL.siteTerm, QuantumGL.single_apply', h1, h2]
         rfl
@@ -49,8 +49,8 @@ theorem moveEnd_ket (μ : Move n) {K : ℕ} (x : Fin K → Fin n) :
       rw [lowerEnd]
       erw [endOf_apply]
       rw [Finset.sum_eq_single x]
-      · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.lowerOp, QuantumGL.siteOp,
-          Matrix.sum_apply]
+      · rw [ket, Pi.single_eq_same, mul_one, QuantumGL.lowerOp, QuantumGL.siteOp]
+        erw [Finset.sum_apply, Finset.sum_apply]
         refine Finset.sum_congr rfl fun k _ => ?_
         simp only [QuantumGL.siteTerm, QuantumGL.single_apply', h1, h2]
         rfl

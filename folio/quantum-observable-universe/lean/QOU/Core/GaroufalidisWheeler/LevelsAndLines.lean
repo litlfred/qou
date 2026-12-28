@@ -404,10 +404,13 @@ theorem cut_slit {γ : SL(2, ℤ)} (h : γ 1 0 = 0 → γ 1 1 = 1) {τ : ℂ} (h
 def invShift (k : ℤ) : SL(2, ℤ) := ModularGroup.S * ModularGroup.T ^ k
 
 theorem invShift_entries (k : ℤ) : invShift k 0 0 = 0 ∧ invShift k 0 1 = -1 ∧ invShift k 1 0 = 1 ∧ invShift k 1 1 = k := by
-  have hT : ((ModularGroup.T ^ k : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, k; 0, 1] :=
-    ModularGroup.coe_T_zpow k
-  simp [invShift, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, hT, Matrix.mul_apply,
-    Fin.sum_univ_two]
+  have hT : ∀ i j, (ModularGroup.T ^ k : SL(2, ℤ)) i j = _ := fun i j =>
+    congrFun (congrFun (ModularGroup.coe_T_zpow k) i) j
+  have hm : ∀ i j, invShift k i j = ModularGroup.S i 0 * (ModularGroup.T ^ k : SL(2, ℤ)) 0 j +
+      ModularGroup.S i 1 * (ModularGroup.T ^ k : SL(2, ℤ)) 1 j := fun i j =>
+    Fin.sum_univ_two fun l => ModularGroup.S i l * (ModularGroup.T ^ k : SL(2, ℤ)) l j
+  simp only [hm, hT]
+  simp [ModularGroup.S]
 
 theorem jfac_invShift (k : ℤ) (τ : ℂ) : jfac (invShift k) τ = τ + k := by
   obtain ⟨-, -, h1, h2⟩ := invShift_entries k

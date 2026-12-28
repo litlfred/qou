@@ -2,7 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import MathlibExt.Rado.JordanDisc
+import QOU.Transcendental.MathlibExt.Rado.JordanDisc
 import Schoenflies.ArcComplementPrep
 import Schoenflies.SquareMover
 import Mathlib.Analysis.Convex.GaugeRescale

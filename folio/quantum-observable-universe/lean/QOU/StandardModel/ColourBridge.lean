@@ -112,8 +112,8 @@ theorem smul_lie_eq_zero_of_primDelta_commute {K : Type*} [CommRing K] {g : Type
   apply hinj
   rw [map_smul, LieHom.map_lie, map_zero, Ring.lie_def]
   ext a b
-  rw [smul_apply (A := _), sub_apply (A := _), mul_apply, mul_apply, zero_apply (m := _), smul_eq_mul,
-    mul_sub]
+  rw [smul_apply (A := _), sub_apply (A := _), zero_apply (m := _)]
+  simp only [mul_apply, smul_eq_mul, mul_sub]
   exact sub_eq_zero.mpr (smul_commutator_entry_eq_of_offdiag _ _ _
     (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ x) a b hab).1)
     (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ y) a b hab).1) a b)

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import Mathlib.Data.Nat.Find
+import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Basic
 import Mathlib.Tactic.Linarith
 
@@ -19,8 +19,6 @@ No axiom, no `sorry`.
 -/
 
 namespace MathlibExt.Rado
-
-open Classical
 
 section
 
@@ -54,17 +52,16 @@ theorem runs_nat (h0 : ¬ inS 0) (hn : ¬ inS n)
     have := runs_const H le_rfl hno (n - a) (by omega)
     rw [show a + (n - a) = n by omega] at this
     exact hn (this.2 ha)
-  let e : ℕ → ℕ := fun a => if h : ∃ b, a < b ∧ br b then Nat.find h else 0
-  have he : ∀ a, inS a → a ≤ n →
-      a < e a ∧ e a ≤ n ∧ br (e a) ∧ ∀ t, a < t → t < e a → ¬ br t := by
-    intro a ha han
-    obtain ⟨b, hb, hbn⟩ := hex a ha han
-    have hE : ∃ b, a < b ∧ br b := ⟨b, hb⟩
-    have hspec := Nat.find_spec hE
-    have hmin : ∀ t, t < Nat.find hE → ¬ (a < t ∧ br t) := fun t ht => Nat.find_min hE ht
-    simp only [e, dif_pos hE]
-    exact ⟨hspec.1, (Nat.find_min' hE hb).trans hbn, hspec.2,
-      fun t h1 h2 hbt => hmin t h2 ⟨h1, hbt⟩⟩
+  have hne : ∀ a, ∃ b, inS a → a ≤ n →
+      a < b ∧ b ≤ n ∧ br b ∧ ∀ t, a < t → t < b → ¬ br t := by
+    intro a
+    by_cases h : inS a ∧ a ≤ n
+    · obtain ⟨b, hb, hbn⟩ := hex a h.1 h.2
+      obtain ⟨c, hc, hmin⟩ := WellFounded.has_min Nat.lt_wfRel.wf {b | a < b ∧ br b} ⟨b, hb⟩
+      exact ⟨c, fun _ _ => ⟨hc.1, (not_lt.1 (hmin b hb)).trans hbn, hc.2,
+        fun t h1 h2 hbt => hmin t ⟨h1, hbt⟩ h2⟩⟩
+    · exact ⟨0, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose e he using hne
   refine ⟨e, fun a ha hba han => ?_, fun c hc hic => ?_⟩
   · obtain ⟨h1, h2, h3, h4⟩ := he a ha han
     refine ⟨h1, h2, h3, fun t hat hte => ?_, h4⟩
@@ -77,17 +74,17 @@ theorem runs_nat (h0 : ¬ inS 0) (hn : ¬ inS n)
       rcases Nat.eq_zero_or_pos c with h | h
       · exact absurd (h ▸ hic) h0
       · exact h
-    set a := Nat.findGreatest (fun t => 1 ≤ t ∧ br t) c with ha
-    have hac : a ≤ c := Nat.findGreatest_le c
+    obtain ⟨a, ⟨hac, hP'⟩, hmax⟩ := Set.exists_max_image {t | t ≤ c ∧ (t = 0 ∨ br t)} id
+      ((Set.finite_le_nat c).subset fun t ht => ht.1) ⟨0, Nat.zero_le c, Or.inl rfl⟩
     have hno : ∀ t, a < t → t ≤ c → ¬ br t := fun t h1 h2 hb =>
-      Nat.findGreatest_is_greatest h1 h2 ⟨by omega, hb⟩
+      absurd (hmax t ⟨h2, Or.inr hb⟩) (not_le.2 h1)
     have hconst := runs_const H hc hno (c - a) (by omega)
     rw [show a + (c - a) = c by omega] at hconst
     have hia : inS a := hconst.1 hic
     have ha1 : a ≠ 0 := by
       intro h0'
       exact h0 (h0' ▸ hia)
-    have hP : 1 ≤ a ∧ br a := Nat.findGreatest_of_ne_zero rfl ha1
+    have hP : 1 ≤ a ∧ br a := ⟨Nat.one_le_iff_ne_zero.2 ha1, hP'.resolve_left ha1⟩
     obtain ⟨h1, h2, h3, _⟩ := he a hia (hac.trans hc)
     refine ⟨a, hP.1, hac, ?_, hia, hP.2⟩
     by_contra hle

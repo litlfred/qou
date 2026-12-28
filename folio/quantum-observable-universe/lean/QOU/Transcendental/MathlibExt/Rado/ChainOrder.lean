@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChainCut
-import MathlibExt.Rado.ChainLoop
+import QOU.Transcendental.MathlibExt.Rado.ChainCut
+import QOU.Transcendental.MathlibExt.Rado.ChainLoop
 
 /-!
 # Cutting along a path in pieces

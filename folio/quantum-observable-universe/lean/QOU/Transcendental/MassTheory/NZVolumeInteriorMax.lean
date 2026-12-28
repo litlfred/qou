@@ -418,8 +418,8 @@ theorem glue_adjugate {ι : Type*} [Fintype ι] [DecidableEq ι]
       rw [hk, mul_zero]
   have hCB : ∀ j : ι, ((B.adjugate * B) i j : ℝ) = if i = j then (B.det : ℝ) else 0 := by
     intro j
-    have hij := congrArg (fun M => M i j) (adjugate_mul B)
-    simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at hij
+    have hij := congrFun (congrFun (adjugate_mul B) i) j
+    rw [smul_apply (i := i) (j := j), one_apply (i := i), smul_eq_mul] at hij
     rw [hij]
     split_ifs <;> simp
   have hexp : ∑ k, (B.adjugate i k : ℝ) *

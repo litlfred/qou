@@ -57,11 +57,12 @@ theorem one_mem_lengthFiltration_zero : (1 : MonoidAlgebra R W) ∈ lengthFiltra
 theorem mul_mem_lengthFiltration {a b : ℕ} {f g : MonoidAlgebra R W}
     (hf : f ∈ lengthFiltration cs R a) (hg : g ∈ lengthFiltration cs R b) :
     f * g ∈ lengthFiltration cs R (a + b) := by
-  classical
-  rw [mem_lengthFiltration] at hf hg ⊢
-  intro w hw
-  obtain ⟨u, hu, v, hv, rfl⟩ := Finset.mem_mul.mp (MonoidAlgebra.support_coeff_mul_subset f g hw)
-  exact le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv))
+  rw [mem_lengthFiltration] at hf hg
+  rw [MonoidAlgebra.mul_def]
+  refine Submodule.sum_mem _ fun u hu => Submodule.sum_mem _ fun v hv => ?_
+  exact lengthFiltration_mono
+    (le_trans (cs.length_mul_le u v) (add_le_add (hf u hu) (hg v hv)))
+    (single_mem_lengthFiltration (u * v) (f.coeff u * g.coeff v))
 
 /-- Exhaustive: every element lies in some `F_k`. -/
 theorem exists_mem_lengthFiltration (f : MonoidAlgebra R W) :

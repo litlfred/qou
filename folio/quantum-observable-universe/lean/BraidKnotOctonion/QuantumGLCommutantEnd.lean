@@ -184,7 +184,7 @@ theorem lowerOp_apply_swap {R : Type*} [CommRing R] {d n : ℕ} (q qi : R) (i j 
       QuantumGL.siteOp (n := n) X w a b = ∑ s, QuantumGL.siteTerm X w s a b := by
     intro X w a b
     show (∑ s, QuantumGL.siteTerm X w s) a b = _
-    rw [Matrix.sum_apply]
+    erw [Finset.sum_apply, Finset.sum_apply]
   rw [QuantumGL.lowerOp, QuantumGL.raiseOp, hs, hs]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [siteTerm_apply_swap]

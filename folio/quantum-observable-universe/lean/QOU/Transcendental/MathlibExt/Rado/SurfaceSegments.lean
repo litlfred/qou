@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChartDisc
-import MathlibExt.Rado.CircleSegments
+import QOU.Transcendental.MathlibExt.Rado.ChartDisc
+import QOU.Transcendental.MathlibExt.Rado.CircleSegments
 
 /-!
 # The segments of a family of chart circles
@@ -84,7 +84,6 @@ include hfin
 theorem exists_T (i : ι) :
     ∃ (T : ℕ → ℝ) (n : ℕ), 6 ≤ n ∧ n % 2 = 0 ∧ (∀ k < n, T k < T (k + 1)) ∧
       T n = T 0 + 1 ∧ ∀ u ∈ marks d i, ∃ a ≤ n, a % 2 = 0 ∧ T a = u := by
-  classical
   have hf := marks_finite d hfin i
   obtain ⟨T, n, h6, h2, hT, hn, hM⟩ := exists_marks hf.toFinset (by
     intro u hu

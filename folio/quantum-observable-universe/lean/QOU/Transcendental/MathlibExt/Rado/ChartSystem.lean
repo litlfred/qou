@@ -1,9 +1,9 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.SurfaceSegments
-import MathlibExt.Rado.ChainVertices
-import MathlibExt.Rado.JordanFan
+import QOU.Transcendental.MathlibExt.Rado.SurfaceSegments
+import QOU.Transcendental.MathlibExt.Rado.ChainVertices
+import QOU.Transcendental.MathlibExt.Rado.JordanFan
 
 /-!
 # The segments seen in one chart

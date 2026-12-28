@@ -1,8 +1,8 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.ChartSystem
-import MathlibExt.Rado.RunsNat
+import QOU.Transcendental.MathlibExt.Rado.ChartSystem
+import QOU.Transcendental.MathlibExt.Rado.RunsNat
 
 /-!
 # The runs of a circle through a disc
@@ -20,7 +20,7 @@ No axiom, no `sorry`.
 
 namespace MathlibExt.Rado
 
-open Set Metric Complex Arcs Schoenflies Classical
+open Set Metric Complex Arcs Schoenflies
 
 namespace Segs
 
@@ -61,15 +61,21 @@ include hfin
 
 variable [T2Space X] (m : ι)
 
+/-- Every segment has an edge of the chart system at `m` that is this segment when it lies in the
+closed disc. -/
+theorem exists_toE (σ : S d hfin) :
+    ∃ e : Em d hfin m, π d hfin σ '' Icc 0 1 ⊆ (d m).E → e.1 = σ := by
+  by_cases h : π d hfin σ '' Icc 0 1 ⊆ (d m).E
+  · exact ⟨⟨σ, h⟩, fun _ => rfl⟩
+  · exact ⟨cE d hfin m ⟨0, by have := six_le d hfin m; omega⟩, fun h' => absurd h' h⟩
+
 /-- A segment as an edge of the chart system at `m` (a fixed default when it does not lie in the
 closed disc). -/
-noncomputable def toE (σ : S d hfin) : Em d hfin m :=
-  if h : π d hfin σ '' Icc 0 1 ⊆ (d m).E then ⟨σ, h⟩
-  else cE d hfin m ⟨0, by have := six_le d hfin m; omega⟩
+noncomputable def toE (σ : S d hfin) : Em d hfin m := (exists_toE d hfin m σ).choose
 
 theorem toE_val {σ : S d hfin} (h : π d hfin σ '' Icc 0 1 ⊆ (d m).E) :
-    (toE d hfin m σ).1 = σ := by
-  simp [toE, h]
+    (toE d hfin m σ).1 = σ :=
+  (exists_toE d hfin m σ).choose_spec h
 
 /-- The segment of circle `j` at position `t` past `o`. -/
 noncomputable def seg (j : ι) (o t : ℕ) : S d hfin :=
@@ -148,12 +154,13 @@ theorem circle_runs (j : ι) (hj : j ≠ m) (o : ℕ) (ho : o < n d hfin j)
       have ht : t = e a - 1 + 1 := by omega
       rw [ht, ← seg_one]; exact hinE _ (hall _ (by omega) (by omega)) ⟨1, hone, rfl⟩
   -- the starts and the runs
-  let starts : List ℕ := (List.range (N + 1)).filter fun a => decide (inS a ∧ br a)
+  have hfinS : {a | a ≤ N ∧ inS a ∧ br a}.Finite := (finite_le_nat N).subset fun a ha => ha.1
+  let starts : List ℕ := hfinS.toFinset.sort (· ≤ ·)
   let ds : ℕ → List (Em d hfin m × Bool) := fun a =>
     (List.range (e a - a)).map fun t => (toE d hfin m (seg d hfin j o (a + t)), true)
   let v : ℕ → ℕ → Plane := fun a t => cplx ((d m).φ (vert d hfin j o (a + t)))
   have hmem : ∀ a, a ∈ starts ↔ a ≤ N ∧ inS a ∧ br a := by
-    intro a; simp [starts, Nat.lt_succ_iff]
+    intro a; simp [starts]
   have hsrc : ∀ x ∈ (d m).E, x ∈ (d m).φ.source := fun x hx => E_subset_source d m hx
   refine ⟨starts.map fun a => (ds a, v a 0, v a (e a - a)), ?_, ?_, ?_, ?_⟩
   · -- each run is a path from the boundary circle to itself through the open disc
@@ -257,7 +264,7 @@ theorem circle_runs (j : ι) (hj : j ≠ m) (o : ℕ) (ho : o < n d hfin j)
       have := res_inj (N := N) (o := o) (x := a + s) (y := a + t) (by omega) (by omega)
         (by omega) (by omega) h1
       omega
-    · have hp : starts.Pairwise (· < ·) := (List.pairwise_lt_range).filter _
+    · have hp : starts.Pairwise (· < ·) := (Finset.sortedLT_sort _).pairwise
       refine hp.imp_of_mem fun {a a'} ha ha' haa' => ?_
       obtain ⟨haN, hia, hba⟩ := (hmem a).1 ha
       obtain ⟨haN', hia', hba'⟩ := (hmem a').1 ha'

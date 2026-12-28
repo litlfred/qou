@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
-import MathlibExt.Rado.Cutting
+import QOU.Transcendental.MathlibExt.Rado.Cutting
 
 /-!
 # Paths and cycles of arcs in the plane

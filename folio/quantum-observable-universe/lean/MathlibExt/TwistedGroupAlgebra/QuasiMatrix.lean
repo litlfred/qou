@@ -247,10 +247,9 @@ theorem mem_homogeneous {g : G} {α : QuasiMatrix φ deg} :
 
 theorem sum_apply {κ : Type*} (s : Finset κ) (f : κ → QuasiMatrix φ deg) (i j : ι) :
     (∑ k ∈ s, f k) i j = ∑ k ∈ s, f k i j := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s h ih => rw [Finset.sum_insert h, Finset.sum_insert h, add_apply, ih]
+  | cons a s h ih => rw [Finset.sum_cons, Finset.sum_cons, add_apply, ih]
 
 variable [Fintype ι]
 

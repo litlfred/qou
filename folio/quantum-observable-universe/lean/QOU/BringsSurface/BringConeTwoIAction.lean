@@ -186,7 +186,8 @@ theorem trace_mulLeft_mulRight (a b : BringCone R) :
 
 theorem det_conjEnd : LinearMap.det (conjEnd R) = -1 := by
   rw [← LinearMap.det_toMatrix (coneBasis R)]
-  refine Eq.trans (congrArg Matrix.det ?_) (star_coord_det (R := R))
+  refine Eq.trans ?_ (star_coord_det (R := R))
+  congr 1
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [LinearMap.toMatrix_apply, coneBasis_repr, coneBasis_apply, conjEnd]
