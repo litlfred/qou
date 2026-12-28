@@ -198,7 +198,9 @@ open QOU.Mass.QuantumSl2.WhiteheadChain (Tangle Edge chainCode num lab framedVal
 /-- **van der Veen's formula is the coloured Jones polynomial of the Whitehead chain.** Let `w` be any
 composition of tangles with at least one belt and one clasp, and `W_{a,b,c,d}` its closure, with
 `a` twists (counted with sign), `b` belts, `c` clasps and `d` mirror clasps. The state sum of the diagram
-in the `N`-coloured `U_q(sl₂)` model, with framing zero on every component, is `[N] · chainJones`. -/
+in the `N`-coloured `U_q(sl₂)` model, with framing zero on every component, is `[N] · chainJones`.
+
+Cited result: arxiv-math-0611181v2#definition:1 -/
 theorem framedValue_eq_chainJones {k : ℕ} {σ : ℂ} (hσ : σ ≠ 0) (m : ℕ) (hq2 : σ ^ 2 - (σ ^ 2)⁻¹ ≠ 0)
     (hint : ∀ i, 0 < i → i ≤ 2 * m + 1 → qint (σ ^ 2) i ≠ 0) (w : Fin k → Tangle) (hb : 1 ≤ num w .belt)
     (hp : 1 ≤ num w (.clasp false) + num w (.clasp true)) {C : Type*} [DecidableEq C] (c : Edge w → C)

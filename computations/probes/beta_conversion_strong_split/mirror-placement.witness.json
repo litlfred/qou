@@ -181,8 +181,8 @@
   }
  },
  "engine": "python",
- "computedAt": "2026-12-23T09:04:59.421406+00:00",
+ "computedAt": "2026-12-27T14:12:10.689810+00:00",
  "scriptFile": "mirror_placement_probe.py",
  "scriptHash": "3d136e2368d3",
- "commitSha": "e7d3415818704158ffea5659de9188df4d925bc0"
+ "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
 }
