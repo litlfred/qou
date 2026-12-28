@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof",
+    "path": "folio/quantum-observable-universe/quantum-universes/self-dual-loop-sign-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ee60e0f019c",
+          "ts": "10b2269e9d58",
+          "lean": "90d7da3fedfc",
+          "lean_statement": "79f87e44f55a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d4ad4dc1099d8621b2524934ca2bfedda904f53",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

@@ -21,6 +21,7 @@
   "cites": [
     "references/dipper-james1986"
   ],
+  "leanRef": "qou:QOU.BraidKnot.MurphyRestricted.simple_modules_every_item",
   "leanVerified": true,
   "text": "hecke-simple-modules-restricted-proof.md",
   "provenance": "authored"

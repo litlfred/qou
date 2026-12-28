@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-vdw-pskew-isolation",
     "papers/quantum-observable-universe/blocks/prop-hopf-link-symmetric-decomposition"
   ],
+  "leanRef": "qou:QOU.VdwPskew.vdw_pskew_every_item",
   "text": "vdw-pskew-isolation-proof.md",
   "provenance": "authored"
 }
