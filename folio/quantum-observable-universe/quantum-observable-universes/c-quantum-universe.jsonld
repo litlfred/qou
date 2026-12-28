@@ -15,6 +15,7 @@
   "title": "Archimedean realisation: quantum universe",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
     "papers/quantum-observable-universe/blocks/def-categorical-reeb",
     "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],

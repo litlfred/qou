@@ -37,9 +37,9 @@ theorem exists_maurerCartan_form_normed {𝔸 W : Type*} [NormedRing 𝔸] [Norm
   have sκ : ContDiff ℝ ∞ κ := se.comp v.contDiff
   have sκ' : ContDiff ℝ ∞ κ' := se.comp v.contDiff.neg
   have m1 (a : W) : κ' a * κ a = 1 := by
-    rw [← exp_add_of_commute (Commute.refl (v a)).neg_left, neg_add_cancel, exp_zero]
+    rw [← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (v a)).neg_left (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), neg_add_cancel, exp_zero]
   have m2 (a : W) : κ a * κ' a = 1 := by
-    rw [← exp_add_of_commute (Commute.refl (v a)).neg_right, add_neg_cancel, exp_zero]
+    rw [← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (v a)).neg_right (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), add_neg_cancel, exp_zero]
   have mem (a h : W) : ∃ c, v c = logDeriv κ κ' a h := by
     have h1 : fderiv ℝ κ a = (fderiv ℝ exp (v a)).comp v :=
       ((se.differentiable (by simp) _).hasFDerivAt.comp a v.hasFDerivAt).fderiv

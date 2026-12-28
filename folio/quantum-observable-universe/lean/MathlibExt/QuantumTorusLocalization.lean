@@ -42,13 +42,13 @@ theorem mapCoef_single (y : Ldeg) (a : A) : mapCoef φ hφ (single y a) = single
 theorem coeff_mapCoef (f : QuantumTorus A) (y : Ldeg) :
     (mapCoef φ hφ f).coeff y = φ (f.coeff y) := by
   induction f using SkewMonoidAlgebra.induction_on with
-  | zero => rw [map_zero, coeff_zero, coeff_zero, map_zero]
+  | zero => simp
   | single g a =>
     rw [mapCoef_single, coeff_single_apply, coeff_single_apply]
     split_ifs
     · rfl
     · exact (map_zero φ).symm
-  | add f g hf hg => rw [map_add, coeff_add, coeff_add, hf, hg, map_add]
+  | add f g hf hg => simp only [map_add, coeff_add, Finsupp.add_apply, hf, hg]
 
 /-- Coefficients commute. -/
 theorem emb_mul_comm {R : Type*} [CommRing R] [MulSemiringAction Ldeg R] (a b : R) :
@@ -110,13 +110,13 @@ abbrev fractionAction (A : Type*) [CommRing A] [MulSemiringAction Ldeg A] :
         refine RingEquiv.toRingHom_injective (IsLocalization.ringHom_ext (nonZeroDivisors A) ?_)
         ext a
         simp
-        rfl
+        try rfl
       map_mul' := fun x y => by
         refine RingEquiv.toRingHom_injective (IsLocalization.ringHom_ext (nonZeroDivisors A) ?_)
         ext a
-        change IsFractionRing.ringEquivOfRingEquiv _ (algebraMap A (FractionRing A) a) =
-          IsFractionRing.ringEquivOfRingEquiv _
-            (IsFractionRing.ringEquivOfRingEquiv _ (algebraMap A (FractionRing A) a))
+        simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
+          RingEquiv.coe_toRingHom, MulEquiv.toMonoidHom_eq_coe, map_mul]
+        erw [RingHom.comp_apply, RingHom.comp_apply]
         simp only [IsFractionRing.ringEquivOfRingEquiv_algebraMap]
         exact congrArg _ (mul_smul x y a) }
 

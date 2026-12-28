@@ -6,26 +6,28 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # QOU.Core.ReebStepReadings
 
-Two readings of the Reeb step sit in the corpus: the Reeb circle as the charge (EM) circle,
-and the Reeb step as the time step. On the grading form of `def:categorical-reeb-derivation`
+Two readings of the Reeb step sit in the corpus: the Reeb circle as a loop with steps of
+finite order, and the Reeb step as the thermal step. Since 2026-12-28 the loop is read as the shadow of
+time (the twist) after transcription and no longer as an electromagnetic circle; the declaration names
+keep the word `charge`, which here means the weight. On the grading form of `def:categorical-reeb-derivation`
 (`QOU.Core.ReebWeightGrading`) both are a step `φ_u` (multiply weight `n` by `uⁿ`). They differ in
 the unit `u` and, in the two definitions, in the grading: half the sum of the left and right torus
-weights for the thermal step, the right torus weight alone for a charge step.
+weights for the thermal step, the right torus weight alone for a loop step.
 
 This file proves the following about that choice, and names the two readings as `chargeStep`
-(`def:reeb-charge-circle`) and `thermalStep` (`def:reeb-thermal-circle`). None uses a numerical
+(`def:reeb-time-loop`) and `thermalStep` (`def:reeb-thermal-circle`). None uses a numerical
 value of `q`.
 
 * `step_comm`: any two steps commute, so both readings can live on one algebra.
 * `zpow_eq_one_of_step_periodic`: a step that returns a nonzero weight-`n` element to itself
-  after `Ω` applications has `(u ^ Ω) ^ n = 1`. Periodicity on a charged element forces `u`
+  after `Ω` applications has `(u ^ Ω) ^ n = 1`. Periodicity on an element of nonzero weight forces `u`
   to have finite order there.
 * `step_not_periodic_of_one_lt`, `step_not_periodic_of_lt_one`: over an ordered field, a step
   with `1 < u`, or `0 < u < 1`, is never periodic on a nonzero element of nonzero weight.
-* `chargeStep_periodic`, `thermalStep_not_periodic`, `thermalStep_chargeStep_comm`: the charge
+* `chargeStep_periodic`, `thermalStep_not_periodic`, `thermalStep_chargeStep_comm`: the loop
   step of finite order is periodic, the thermal step `φ_{q⁻²}` (`1 < q`) is not, and they commute.
 * `thermalStep_chargeStep_comm_of_preserves`: they also commute when they belong to two gradings and
-  the thermal step preserves each charge.
+  the thermal step preserves each weight.
 
 So on a nonzero weight the periodic reading and the `u = q > 1` reading are different steps, even
 within one grading. The theorems below take one grading unless they name two.
@@ -68,11 +70,11 @@ theorem zpow_eq_one_of_step_periodic [NoZeroSMulDivisors R A] (u : Rˣ) {n : ℤ
   · exact sub_eq_zero.mp h
   · exact absurd h ha0
 
-/-- The **charge step** for a unit `ζ`: the Reeb step at `ζ`. On the charge circle
-(`def:reeb-charge-circle`) `ζ` has finite order. -/
+/-- The **loop step** for a unit `ζ`: the Reeb step at `ζ`. On the time loop
+(`def:reeb-time-loop`) `ζ` has finite order. -/
 def chargeStep (ζ : Rˣ) : A →ₐ[R] A := step 𝒜 ζ
 
-/-- A charge step of order `Ω` returns every element after `Ω` applications. -/
+/-- A loop step of order `Ω` returns every element after `Ω` applications. -/
 theorem chargeStep_periodic (ζ : Rˣ) {Ω : ℕ} (hζ : ζ ^ Ω = 1) (a : A) :
     (⇑(chargeStep 𝒜 ζ))^[Ω] a = a :=
   step_iterate_eq_id 𝒜 ζ hζ a
@@ -85,13 +87,13 @@ theorem thermalStep_of_mem (q : Rˣ) {n : ℤ} {a : A} (ha : a ∈ 𝒜 n) :
     thermalStep 𝒜 q a = ((((q ^ 2)⁻¹ ^ n : Rˣ)) : R) • a := by
   rw [thermalStep, step_apply, stepMap_of_mem 𝒜 _ ha]
 
-/-- Thermal and charge steps commute. -/
+/-- Thermal and loop steps commute. -/
 theorem thermalStep_chargeStep_comm (q ζ : Rˣ) (a : A) :
     thermalStep 𝒜 q (chargeStep 𝒜 ζ a) = chargeStep 𝒜 ζ (thermalStep 𝒜 q a) :=
   step_comm 𝒜 _ _ a
 
-/-- The thermal step of one grading commutes with the charge steps of another, if it preserves each
-charge. The two gradings of `def:reeb-thermal-circle` and `def:reeb-charge-circle` are of this kind,
+/-- The thermal step of one grading commutes with the loop steps of another, if it preserves each
+weight. The two gradings of `def:reeb-thermal-circle` and `def:reeb-time-loop` are of this kind,
 since the left and right torus actions commute. -/
 theorem thermalStep_chargeStep_comm_of_preserves (ℬ : ℤ → Submodule R A) [GradedAlgebra ℬ]
     (q ζ : Rˣ) (h : ∀ (n : ℤ) (a : A), a ∈ ℬ n → thermalStep 𝒜 q a ∈ ℬ n) (a : A) :
@@ -244,7 +246,7 @@ theorem step_not_periodic_of_lt_one [NoZeroSMulDivisors R A] (u : Rˣ) (hu0 : 0 
   rw [inv_zpow, h1, inv_one]
 
 /-- **The thermal step is never periodic on a charged sector** when `1 < q`: the thermal
-circle and the charge circle are different steps. -/
+circle and the time loop are different steps. -/
 theorem thermalStep_not_periodic [NoZeroSMulDivisors R A] (q : Rˣ) (hq : 1 < (q : R))
     {n : ℤ} (hn : n ≠ 0) {a : A} (ha : a ∈ 𝒜 n) (ha0 : a ≠ 0) {Ω : ℕ} (hΩ : Ω ≠ 0) :
     (⇑(thermalStep 𝒜 q))^[Ω] a ≠ a := by

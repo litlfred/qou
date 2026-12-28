@@ -218,8 +218,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1696 | 1677 | **1677 sorry-free (98.9%)** |
-| | Conjectures (open) | 261 | 224 | **178 class-axiomatised (68.2%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1706 | 1686 | **1686 sorry-free (98.8%)** |
+| | Conjectures (open) | 259 | 222 | **176 class-axiomatised (68%)** |
 | | Definitions | 373 | 367 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 7 | 6 | **6 sorry-free (85.7%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -297,6 +297,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.AssociatedGradedAlgebra` | `AssociatedGradedAlgebra.lean` |
 | `MathlibExt.AssociatorGammaRelations` | `AssociatorGammaRelations.lean` |
 | `MathlibExt.AtomWordShadow` | `AtomWordShadow.lean` |
+| `MathlibExt.AugmentedMassSplit` | `AugmentedMassSplit.lean` |
 | `MathlibExt.AverageProjection` | `AverageProjection.lean` |
 | `MathlibExt.AveragingCocycle` | `AveragingCocycle.lean` |
 | `MathlibExt.AveragingZigzag` | `AveragingZigzag.lean` |
@@ -637,6 +638,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.FinitelyGeneratedConeClosed` | `FinitelyGeneratedConeClosed.lean` |
 | `MathlibExt.FiniteOrderTrace` | `FiniteOrderTrace.lean` |
 | `MathlibExt.FirstCoordinateShift` | `FirstCoordinateShift.lean` |
+| `MathlibExt.FiveTermUnitCircle` | `FiveTermUnitCircle.lean` |
 | `MathlibExt.FiveTwoCubicRational` | `FiveTwoCubicRational.lean` |
 | `MathlibExt.FiveTwoCubicSignature` | `FiveTwoCubicSignature.lean` |
 | `MathlibExt.FiveTwoFiveTermArguments` | `FiveTwoFiveTermArguments.lean` |
@@ -1205,6 +1207,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumTensorRule` | `QuantumTensorRule.lean` |
 | `MathlibExt.QuantumThreeStrands` | `QuantumThreeStrands.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
+| `MathlibExt.QuantumTorusLocalization` | `QuantumTorusLocalization.lean` |
 | `MathlibExt.QuantumVectorModule` | `QuantumVectorModule.lean` |
 | `MathlibExt.QuantumWeightCounting` | `QuantumWeightCounting.lean` |
 | `MathlibExt.QuantumWeightDual` | `QuantumWeightDual.lean` |
@@ -1569,6 +1572,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TransvectionDet` | `TransvectionDet.lean` |
 | `MathlibExt.TriangleGroupOrder420` | `TriangleGroupOrder420.lean` |
 | `MathlibExt.TriangleGroupsOrder60And72` | `TriangleGroupsOrder60And72.lean` |
+| `MathlibExt.TriangularBarBasis` | `TriangularBarBasis.lean` |
 | `MathlibExt.TriangularBasis` | `TriangularBasis.lean` |
 | `MathlibExt.TripleChains` | `TripleChains.lean` |
 | `MathlibExt.TruncatedEdgeProduct` | `TruncatedEdgeProduct.lean` |
@@ -1670,11 +1674,12 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.BraidThreeDimThree.*` | `10 files` |
 | `MathlibExt.BringResidueForm.*` | `2 files` |
 | `MathlibExt.CasimirRoots.*` | `5 files` |
-| `MathlibExt.CategoryTheory.*` | `11 files` |
+| `MathlibExt.CategoryTheory.*` | `13 files` |
 | `MathlibExt.Cellular.*` | `2 files` |
 | `MathlibExt.Cluster.*` | `22 files` |
 | `MathlibExt.ColemanPolylog.*` | `2 files` |
 | `MathlibExt.CompactQuantum.*` | `8 files` |
+| `MathlibExt.CoxeterChamber.*` | `2 files` |
 | `MathlibExt.CurveDifferential.*` | `4 files` |
 | `MathlibExt.CurvePieces.*` | `6 files` |
 | `MathlibExt.CuspChains.*` | `14 files` |
@@ -1692,6 +1697,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.HodgeTheory.*` | `1 files` |
 | `MathlibExt.HolonomyBraiding.*` | `7 files` |
 | `MathlibExt.Hyperbolic.*` | `3 files` |
+| `MathlibExt.HyperbolicReflection.*` | `2 files` |
 | `MathlibExt.IharaBass.*` | `9 files` |
 | `MathlibExt.KanComplex.*` | `20 files` |
 | `MathlibExt.KashaevJones.*` | `18 files` |
@@ -1723,9 +1729,11 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QDifferenceModule.*` | `12 files` |
 | `MathlibExt.QHolonomic.*` | `3 files` |
 | `MathlibExt.QMat.*` | `17 files` |
+| `MathlibExt.QMellin.*` | `2 files` |
 | `MathlibExt.QuantumCasimir.*` | `34 files` |
 | `MathlibExt.QuantumExterior.*` | `7 files` |
 | `MathlibExt.QuantumKoszul.*` | `16 files` |
+| `MathlibExt.QuantumLanglands.*` | `1 files` |
 | `MathlibExt.QuantumSixJ.*` | `16 files` |
 | `MathlibExt.QuantumSL2.*` | `19 files` |
 | `MathlibExt.QuantumTensorSquare.*` | `6 files` |

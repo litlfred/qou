@@ -12,18 +12,14 @@
   ],
   "label": "rem:information-theoretic-time-properties",
   "kind": "remark",
-  "title": "Reeb time coordinate, three regimes, and the arrow of time",
+  "title": "Step count, phase, and the continuous limit",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
     "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
     "papers/quantum-observable-universe/blocks/prop-local-aether-q",
     "papers/quantum-observable-universe/blocks/def-planck-time",
-    "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic",
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow"
-  ],
-  "foreshadows": [
-    "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-julia-microscopic",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/rem-jet-planck-steps",
     "papers/quantum-observable-universe/blocks/rem-information-theoretic-time-arrow"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-information-theoretic-time",

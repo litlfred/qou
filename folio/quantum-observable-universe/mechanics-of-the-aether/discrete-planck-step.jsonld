@@ -12,12 +12,12 @@
   ],
   "label": "rem:discrete-planck-step",
   "kind": "remark",
-  "title": "Discrete time at the Big Bang: one Planck step of Reeb flow",
+  "title": "The Planck step: a share of one Reeb circuit",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-julia-set-reeb",
-    "papers/quantum-observable-universe/blocks/def-bundle-initial-conditions",
-    "papers/quantum-observable-universe/blocks/prop-aether-radial-coordinate",
-    "papers/quantum-observable-universe/blocks/rem-witt-lift-qou"
+    "papers/quantum-observable-universe/blocks/def-planck-time",
+    "papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck",
+    "papers/quantum-observable-universe/blocks/ex-q-reeb-flow",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-planck-time",
   "cites": [

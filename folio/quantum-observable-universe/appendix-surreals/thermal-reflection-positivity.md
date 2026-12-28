@@ -9,6 +9,6 @@ $$
 $$
 for every finite list $F$ of words in it.
 
-For $A = \mathcal{O}_q(\mathrm{SU}(2))$ with $q > 1$, its star and its Haar state $h$, the flow is the Reeb flow and the :refterm[thermal circle]{#reeb-thermal-circle} runs over $q^{-2} \le u \le 1$. The half circle consists of the words with $q^{-1} \le u_k \le \dots \le u_1 \le 1$.
+For $A = \mathcal{O}_q(\mathrm{SU}(2))$ with $q > 1$, its star and its Haar state $h$, the flow is the Reeb flow of the two-sided grading, not the one along the Hopf fibre, and the :refterm[thermal circle]{#reeb-thermal-circle} runs over $q^{-2} \le u \le 1$. The half circle consists of the words with $q^{-1} \le u_k \le \dots \le u_1 \le 1$.
 
 The reflection sends weight $n$ to weight $-n$. A rotation of the circle does not: the half turn $Z \mapsto -Z$ is the step $\varphi_{-1}$ of the flow and keeps every weight.

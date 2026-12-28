@@ -3,7 +3,7 @@ Take the [winding form](#prop:winding-form) as the form of an oriented closed br
 - a **knot** (odd $n$, 1 component) is a **fermion**: $\alpha_{\neq 0} \neq 0$;
 - a **link** (even $n$, 2 components) with antiparallel strands is a sum of **bosons**: $\alpha_{\neq 0} = 0$.
 
-This is what the [eigenform proposition](#prop:winding-eigenforms) proves, for a circle with $r + s \neq 0$, such as the [charge circle](#def:reeb-charge-circle).
+This is what the [eigenform proposition](#prop:winding-eigenforms) proves, for a circle with $r + s \neq 0$, such as the [time loop](#def:reeb-time-loop).
 
 **What the rule takes as given.** That the winding form represents the particle of the braid is a definition. The antiparallel orientation of a link is a choice too. With the parallel orientation of the standard torus link, the two windings agree and the weights add, so the link has non-zero weight. Under the adjoint action, $(r,s) = (1,-1)$, every closed braid has weight zero and the rule fails.
 
