@@ -2,14 +2,14 @@
 # qou-elvg
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: five pages (invariant trace field, Garoufalidis-Wheeler, figure-eight Wronskian, Lambda-Sigma, infinitesimals)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - cited-result
     - stabilization
 created_at: 2026-12-28T04:16:00Z
-updated_at: 2026-12-28T04:16:00Z
+updated_at: 2026-12-28T07:40:00Z
 ---
 
 Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21174. Pages shape-field-is-invariant-trace-field, garoufalidis-wheeler-modularity-on-generators, ggm-figure-eight-wronskian-all-indices, lambda-sigma-diquark-commutant-and-borromean-ratio, infinitesimal-relaxations-collapse.
@@ -29,3 +29,4 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21174.
 - **Modularity on generators.** The listed inclusions, the closure rules for "regular" and the excluded lower row `(0, -1)` are the same in the page and in Lean. The action is a real group action.
 - **Figure-eight Wronskian.** All five items, both values of `s`, the convergence, the matrix form of the symmetry, the failure of the printed form when `4 ≠ 0`, and the comparison with the power series for `m ≥ 0` are in the statement. The basis remark follows from the last part of (5) when 2 is a unit.
 - **Diquark commutant.** The matrices are those of the page, `V σ₂ = σ₁` is proved from `q q⁻¹ = 1`, and items 1 and 2 do not assume that relation, as on the page. The statement concerns matrices only and compares nothing with a measured value.
+- Merged, PR #21196.
