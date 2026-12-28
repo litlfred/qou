@@ -28,7 +28,7 @@
     "anomaly",
     "key-result"
   ],
-  "leanRef": "qou:QOU.StandardModel.OddExterior.evenExterior_cubic",
+  "leanRef": "qou:QOU.StandardModel.OddExterior.even_strand_generation",
   "text": "even-strand-generation.md",
   "provenance": "authored"
 }
