@@ -30,7 +30,7 @@
     "three-term-recurrence",
     "quantum-su2"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.QLegendreNorm.H_eq_prod",
+  "leanRef": "qou:QOU.FluidDynamics.QLegendreRecurrence.little_q_legendre_norm_recurrence",
   "text": "little-q-legendre-norm-recurrence.md",
   "provenance": "authored"
 }

@@ -29,7 +29,7 @@
     "explicit-witnesses",
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.StochasticMechanics.JacksonDepthBaerStar.projection_eq_zero_or_one",
+  "leanRef": "qou:QOU.StochasticMechanics.JacksonDepthBaerStar.jackson_depth_baer_star",
   "text": "graded-baer-star-Hq.md",
   "leanSource": "graded-baer-star-Hq.lean",
   "provenance": "authored"
