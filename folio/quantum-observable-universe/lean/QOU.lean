@@ -851,6 +851,7 @@ import HeckeTemperleyLieb.HabiroBorromean
 import HeckeTemperleyLieb.HabiroProp71
 import HeckeTemperleyLieb.HeckeBraidedCategoryScaffoldInstances
 import HeckeTemperleyLieb.ColouredHeckeTrace
+import HeckeTemperleyLieb.CoxeterParabolicPair
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.HeckeCarrierEquiv
@@ -4329,6 +4330,7 @@ import QOU.InformationTheory.JetHorizon
 import QOU.InformationTheory.JetHorizonScaffold
 import QOU.InformationTheory.JetHorizonTransfer
 import QOU.InformationTheory.JonesTractableOrders
+import QOU.InformationTheory.JonesTractableOrdersSets
 import QOU.InformationTheory.MagnitudeAxisBoundary
 import QOU.InformationTheory.MagnitudeTraceCommutator
 import QOU.InformationTheory.ObstructionGenericity
@@ -7811,6 +7813,8 @@ import QOU.Transcendental.BringsSurface.BringForms.StrandForms
 import QOU.Transcendental.BringsSurface.BringHasseLocalZeta
 import QOU.Transcendental.BringsSurface.BringLatticeSpanReal
 import QOU.Transcendental.BringsSurface.BringCoverSideReal
+import QOU.Transcendental.BringsSurface.BringDegreeFour
+import QOU.Transcendental.BringsSurface.BringRiemannHurwitzEveryItem
 import QOU.Transcendental.BringsSurface.BringSurfaceExists
 import QOU.Transcendental.BringsSurface.BringSurfaceExists.SmoothAndConnectedBring
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
@@ -13419,10 +13423,12 @@ import QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtClock
 import QOU.Transcendental.MathlibExt.ReebFlow.TimeSlots.HasDerivAtF
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.AnalyticChart
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Degree
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.DegreeFourCover
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FibreCharts
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FiniteOrder
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.FiniteSupport
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Formula
+import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.GenusFormula
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.Glue
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.LocalForm
 import QOU.Transcendental.MathlibExt.RiemannHurwitzHolomorphic.OverField
@@ -16845,6 +16851,7 @@ import BraidKnotOctonion.ColourRelabelEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
 import BraidKnotOctonion.ElectronShellSurface
+import BraidKnotOctonion.ForceCarrierEveryItem
 import BraidKnotOctonion.FourierEveryItem
 import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
@@ -16863,6 +16870,7 @@ import MathlibExt.CategoricalTime
 import MathlibExt.ExteriorSquareRank
 import MathlibExt.InvariantQuadraticFormZeroSum
 import MathlibExt.QuantumDecuplet
+import MathlibExt.SixBranchPoints
 import MathlibExt.VolumeCharge
 import QOU.Transcendental.Core.BetaDictionary
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.Relabelling
@@ -16884,3 +16892,4 @@ import MathlibExt.DiagonalOperator.QFourier
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
+import QOU.Transcendental.QuantumObservableUniverses.EquivariantReduction

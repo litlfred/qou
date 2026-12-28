@@ -3,5 +3,6 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:force-carrier-bring-uniqueness",
   title: "Proof of $(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots",
-  uses: ["prop:force-carrier-bring-uniqueness", "prop:torus-knot-genus-four-unique"],
+  lean: { ref: "qou:QOU.BraidKnotOctonion.ForceCarrier.force_carrier_bring_every_item" },
+  uses: ["prop:force-carrier-bring-uniqueness", "prop:torus-knot-genus-four-unique", "lem:brings-euler-characteristic", "lem:bring-map-euler-characteristic"],
 });
