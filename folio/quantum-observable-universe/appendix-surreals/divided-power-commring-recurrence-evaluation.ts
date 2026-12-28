@@ -5,6 +5,7 @@ export default remark({
   title:
     "Computational consequence of commutative-ring divided-power recurrences: " +
     "exact integer ladders versus transcendental series evaluation",
+  lean: { ref: "qou:QOU.Transcendental.AppendixSurreals.DividedPowerLadderEvaluation.divided_power_ladder_every_item" },
   tags: [
     "surreals",
     "commutative-ring",
@@ -19,6 +20,7 @@ export default remark({
   ],
   cites: ["berthelot1974", "habiro2008"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxc. Lean: QCalculus/DividedPowerLadders.lean (over every commutative ring) and QOU/Transcendental/AppendixSurreals/DividedPowerLadderEvaluation.lean. Corrected: item 1 had the recurrence of the coefficients 1/(p;p)_n with the identity of p^n/(p;p)_n, which is the one the evaluator uses; item 2 lacked the factor p^n; item 3 named the partial sums of q^(-j)/[j+1], but the recurrence, the closed tail and the benchmark are those of [j+1]/[2]^j. The benchmark factors are measurements and are not part of the theorem." },
     {
       kind: "note",
       date: "2026-12-01",

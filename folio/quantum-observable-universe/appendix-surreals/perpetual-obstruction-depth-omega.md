@@ -2,9 +2,8 @@ The [motivic perpetual obstruction conjecture, Euler form](#conj:motivic-perpetu
 asserts that the :refterm[aether]{#aether}'s :refterm[motivic Galois character]{#motivic-galois-character} is non-trivial at
 every finite place $p \nmid \chi(A)$, so the obstruction $\kappa_n$ is
 non-trivial at every Kummer level $n \nmid \chi(A)$, an infinite
-(cofinite-density) set of levels; it vanishes at the finitely many $n \mid \chi(A)$. Under the surreal lift, this infinite
-family of non-vanishing statements is the shadow of a single graded
-coefficient.
+(cofinite-density) set of levels; it vanishes at the finitely many $n \mid \chi(A)$. One can ask whether the surreal lift
+collects this infinite family of statements in a single graded coefficient. It does not.
 
 Recall the aether identification $\varepsilon = q - 1
 \leftrightarrow 1/\omega$ ([surreal blow-up
@@ -18,32 +17,26 @@ $$
   \quad\text{for every finite } n,
 $$
 
-is the unique grade lying beneath the entire finite tower — the
-**depth-$\omega$** slot of the [Conway normal
-form](#rem:conway-normal-form). It exists in $\mathbf{No}$ precisely
-because $\mathbf{No}$ admits Hahn expansions with *surreal* exponents,
-and has no counterpart in the archimedean Hahn line
-$\mathbb{R}((\varepsilon^{\mathbb{Q}}))$, whose exponents are finite.
+lies beneath the entire finite tower. It exists in $\mathbf{No}$ because $\mathbf{No}$ admits Hahn expansions with
+*surreal* exponents ([Conway normal form](#rem:conway-normal-form)). It has no counterpart in the archimedean Hahn line
+$\mathbb{R}((\varepsilon^{\mathbb{Q}}))$, where no exponent lies above every natural number. It is not the only such
+element: $\varepsilon^{\omega + c}$ for $c \ge 0$ and $\varepsilon^{\omega - n}$ also lie below every finite power, and
+$\varepsilon^{\omega} < \varepsilon^{\omega - 1} < \varepsilon^{\omega - 2} < \cdots$. So there is neither a unique nor a
+largest grade beneath the tower.
 
-**Interpretation.** Perpetuity of the obstruction is equivalent to the
-surreal-lifted obstruction $\widehat{\kappa}$ carrying a non-zero
-component at the depth-$\omega$ grade:
+**The coefficient at depth $\omega$ does not detect perpetuity.** The coefficients of a Hahn series at different exponents are
+independent. For every sequence $(\kappa_n)$ and every value $c$ there is a surreal lift $\widehat{\kappa}$ with
 
 $$
-  \kappa_n \neq 0 \ \ (\forall\, n \in \mathbb{N})
-  \qquad\Longleftrightarrow\qquad
-  [\varepsilon^{\omega}]\,\widehat{\kappa} \;\neq\; 0 .
+  [\varepsilon^{n}]\,\widehat{\kappa} = \kappa_n \ \ (\forall\, n \in \mathbb{N})
+  \qquad\text{and}\qquad
+  [\varepsilon^{\omega}]\,\widehat{\kappa} = c .
 $$
 
-The universally-quantified family collapses to one non-vanishing
-graded coefficient. The surreal field thereby gives an obstruction
-*beyond every finite order* an explicit home as a single element of the
-value group: a non-perturbative datum, invisible to each
-$\varepsilon^{n}$ truncation, like a beyond-all-orders term of a
-transseries.
+So all $\kappa_n$ with $n \nmid \chi(A)$ can be non-zero while the coefficient at depth $\omega$ is zero, and the coefficient at
+depth $\omega$ can be non-zero while every $\kappa_n$ vanishes. Perpetuity is a statement about the infinitely many finite
+grades. The depth-$\omega$ slot can hold a further datum, invisible to each $\varepsilon^{n}$ truncation, like a
+beyond-all-orders term of a transseries, but the finite grades do not determine it.
 
-**Scope.** The equivalence is a re-grading, not a new theorem. It says
-nothing about hyperbolic volumes: a volume has [no contributions above
-level 0](#rem:tangent-tower-evaluation) of the brane tower. The depth-$\omega$ statement is a single graded
-witness for perpetuity, not an archimedean
-obligation.
+**Scope.** This says nothing about hyperbolic volumes: a volume has
+[no contributions above level 0](#rem:tangent-tower-evaluation) of the brane tower.
