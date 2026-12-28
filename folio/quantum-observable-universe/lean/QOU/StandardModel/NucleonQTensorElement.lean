@@ -188,4 +188,92 @@ theorem undeformed_rank_one_iff {q qi : R} (h : q * qi = 1) :
     have hqi : qi = q := by linear_combination -(qi * hq) + q * h
     constructor <;> intro i <;> fin_cases i <;> simp [undeformed, hqi]
 
+/-! ## Every item in one statement -/
+
+/-- The diagonal of `K`. -/
+def kd (q qi : R) : Fin 2 → R := ![q, qi]
+
+/-- **The nucleon block has one q-tensor element**, every item of `prop:nucleon-q-tensor-element`, over a commutative ring.
+(0) In any algebra with a system `e` of 2 × 2 units, `K = diag(q, q⁻¹)`, `E = e₁₂` and `F = e₂₁` give `ad_E F = Z = diag(q⁻¹, -q)` and
+`ad_E Z = -q [2] E`. The kernel of the quantum trace is stable under the adjoint action, and if `[2]` is a unit it is a complement
+of the scalars, so it is the adjoint part. (1) An operator `a` on the block, with the entry `a s t s' t'` from `(s', t')` to `(s, t)`,
+that has weight `(0, 0)` and lies in the kernel of both partial quantum traces is `β Z ⊗ Z`. This needs that `q² - 1` is not a zero
+divisor. Two such operators have proportional elements. (2) The neutron element is `-q²` times the proton element, and it is minus the
+proton element exactly when `(q² - 1) β = 0`. (3) The undeformed operator is in the (adjoint, adjoint) part exactly when `q² = 1`. -/
+theorem nucleon_q_tensor_element {q qi : R} (h : q * qi = 1) :
+    (∀ {A : Type*} [Ring A] [Algebra R A] (e : Fin 2 → Fin 2 → A), (∀ i j k l, e i j * e k l = if j = k then e i l else 0) →
+      e 0 0 + e 1 1 = 1 →
+      let K := q • e 0 0 + qi • e 1 1
+      let Ki := qi • e 0 0 + q • e 1 1
+      let Z := qi • e 0 0 - q • e 1 1
+      (K * Ki = 1 ∧ Ki * K = 1) ∧ adE Ki (e 0 1) (e 1 0) = Z ∧ adE Ki (e 0 1) Z = -((q * (q + qi)) • e 0 1) ∧
+      ∀ τ : A →+ R, (∀ x y, τ (x * y) = τ (y * x)) → (∀ (r : R) x, τ (r • x) = r * τ x) → τ (e 0 0) = 1 → τ (e 1 1) = 1 →
+        (∀ x, qtr τ K (adE Ki (e 0 1) x) = 0 ∧ qtr τ K (adF K Ki (e 1 0) x) = 0 ∧ qtr τ K (adK K Ki x) = qtr τ K x) ∧
+        qtr τ K 1 = q + qi ∧
+        (IsUnit (q + qi) → ∀ x, ∃! p : R × A, x = p.1 • (1 : A) + p.2 ∧ qtr τ K p.2 = 0)) ∧
+    ((∀ r : R, (q * q - 1) * r = 0 → r = 0) → ∀ a : Fin 2 → Fin 2 → Fin 2 → Fin 2 → R,
+      (∀ s t s' t', kd q qi s * a s t s' t' * kd qi q s' = a s t s' t') →
+      (∀ s t s' t', kd q qi t * a s t s' t' * kd qi q t' = a s t s' t') →
+      (∀ t t', ∑ s, kd q qi s * a s t s t' = 0) → (∀ s s', ∑ t, kd q qi t * a s t s' t = 0) →
+      ∃ β : R, (∀ s t s' t', a s t s' t' = if s = s' ∧ t = t' then β * (z q qi s * z q qi t) else 0) ∧
+        a 0 0 0 0 = β * qi ^ 2 ∧ a 0 1 0 1 = β * (-1) ∧ a 1 0 1 0 = β * (-1) ∧ a 1 1 1 1 = β * q ^ 2 ∧
+        a 0 1 0 1 = -q ^ 2 * a 0 0 0 0 ∧ (a 0 1 0 1 = -a 0 0 0 0 ↔ (q ^ 2 - 1) * β = 0)) ∧
+    (∀ a b : Fin 2 → Fin 2 → R, SpinQtrZero q qi a → IsoQtrZero q qi a → SpinQtrZero q qi b → IsoQtrZero q qi b →
+      ∀ s t, b 0 0 * a s t = a 0 0 * b s t) ∧
+    ((SpinQtrZero q qi undeformed ∧ IsoQtrZero q qi undeformed) ↔ q ^ 2 = 1) := by
+  have h' : qi * q = 1 := (mul_comm _ _).trans h
+  refine ⟨fun {A} _ _ e he h1 => ?_, fun hreg a ws wi ts ti => ?_,
+    fun a b h1 h2 h3 h4 => nucleon_elements_proportional h a b h1 h2 h3 h4, by rw [sq]; exact undeformed_rank_one_iff h⟩
+  · intro K Ki Z
+    have e2 : ∀ x y z w : R, (x • e 0 0 + y • e 1 1) * (z • e 0 0 + w • e 1 1) = (x * z) • e 0 0 + (y * w) • e 1 1 := by
+      intro x y z w
+      simp [add_mul, mul_add, he, smul_smul, mul_comm]
+    have k1 : K * Ki = 1 := by rw [e2, h, h', one_smul, one_smul, h1]
+    have k2 : Ki * K = 1 := by rw [e2, h, h', one_smul, one_smul, h1]
+    refine ⟨⟨k1, k2⟩, ?_, ?_, fun τ hc hs t0 t1 => ?_⟩
+    · simp [adE, Ki, Z, add_mul, mul_add, he, sub_eq_add_neg]
+    · simp [adE, Ki, Z, sub_mul, mul_add, mul_sub, he, smul_smul, ← sub_smul, ← neg_smul]
+      ring_nf
+    · have q1 : qtr τ K 1 = q + qi := by simp [qtr, K, map_add, hs, t0, t1]
+      refine ⟨fun x => ⟨qtr_adE τ hc K Ki _ k2 x, qtr_adF τ hc K Ki _ k1 x, qtr_adK τ hc K Ki k2 x⟩, q1, fun hu x => ?_⟩
+      obtain ⟨u, hu⟩ := hu.exists_right_inv
+      have ql : ∀ (r : R) (y : A), qtr τ K (r • (1 : A) + y) = r * (q + qi) + qtr τ K y := fun r y => by
+        rw [← q1]; simp only [qtr, mul_add, map_add, mul_smul_comm, hs]
+      refine ⟨(u * qtr τ K x, x - (u * qtr τ K x) • (1 : A)), ⟨by simp, ?_⟩, ?_⟩
+      · have := ql (u * qtr τ K x) (x - (u * qtr τ K x) • (1 : A))
+        rw [add_sub_cancel] at this
+        linear_combination (-1 : R) * this - qtr τ K x * hu
+      · rintro ⟨r, y⟩ ⟨h3, h4⟩
+        have h5 := ql r y
+        rw [h4, add_zero, ← h3] at h5
+        have h6 : r = u * qtr τ K x := by rw [h5]; linear_combination (-r) * hu
+        exact Prod.ext h6 (by rw [← h6]; exact eq_sub_of_add_eq' h3.symm)
+  · have r1 : ∀ r : R, q * r * q = r → r = 0 := fun r hr => hreg r (by linear_combination hr)
+    have r2 : ∀ r : R, qi * r * qi = r → r = 0 := fun r hr => hreg r (by linear_combination (-(q * q)) * hr + r * (q * qi + 1) * h)
+    have o : ∀ (f : Fin 2 → Fin 2 → R), (∀ s s', kd q qi s * f s s' * kd qi q s' = f s s') → ∀ s s', s ≠ s' → f s s' = 0 := by
+      intro f hf s s' hne
+      have := hf s s'
+      fin_cases s <;> fin_cases s' <;> simp [kd] at hne this ⊢
+      · exact r1 _ this
+      · exact r2 _ this
+    have o1 : ∀ s t s' t', s ≠ s' → a s t s' t' = 0 := fun s t s' t' => o (fun s s' => a s t s' t') (fun s s' => ws s t s' t') s s'
+    have o2 : ∀ s t s' t', t ≠ t' → a s t s' t' = 0 := fun s t s' t' => o (fun t t' => a s t s' t') (fun t t' => wi s t s' t') t t'
+    have hs : SpinQtrZero q qi fun s t => a s t s t := fun t => by simpa [Fin.sum_univ_two, kd] using ts t t
+    have hi : IsoQtrZero q qi fun s t => a s t s t := fun s => by simpa [Fin.sum_univ_two, kd] using ti s s
+    have m := nucleon_block_rank_one h _ hs hi
+    have n := neutron_up_eq h _ hs hi
+    refine ⟨q * q * a 0 0 0 0, fun s t s' t' => ?_, ?_, ?_, ?_, ?_, by linear_combination n, ?_⟩
+    · split_ifs with c
+      · obtain ⟨rfl, rfl⟩ := c
+        exact m s t
+      · by_cases c1 : s = s'
+        · exact o2 _ _ _ _ fun c2 => c ⟨c1, c2⟩
+        · exact o1 _ _ _ _ c1
+    · have := m 0 0; simp [z] at this; linear_combination this
+    · have := m 0 1; simp [z] at this; linear_combination this - q * q * a 0 0 0 0 * h
+    · have := m 1 0; simp [z] at this; linear_combination this - q * q * a 0 0 0 0 * h
+    · have := m 1 1; simp [z] at this; linear_combination this
+    · refine (neutron_up_eq_neg_iff h _ hs hi).trans ⟨fun k => by linear_combination (q * q) * k, fun k => ?_⟩
+      linear_combination (qi * qi) * k - (q * q - 1) * a 0 0 0 0 * (q * qi + 1) * h
+
 end QOU.StandardModel.NucleonQTensorElement

@@ -10,6 +10,7 @@ import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
+import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
@@ -773,5 +774,80 @@ theorem h3_berry_frobenius_norm_sq {R : Type*} [CommRing R] (q s : Rˣ) (β : R)
 
 
 end H3BerryCommutator
+
+section EveryItem
+
+/-- **Every item of `prop:adiabatic-boundary-observational-uncertainty`.** (1) The telescoping identity, and that the boundary sum
+vanishes if all differences up to order `k` vanish at `0` and `N`. (2) Too many boundary conditions force the window to vanish. The
+binomial window meets them if `2(k + 1) ≤ N`, and is positive at `k + 1`. (3) The sequence `k! Λ^(M-k)` decreases strictly below
+`Λ - 1`, has its positive minimum there and at `Λ`, and increases strictly above. (4) The product of the two truncated exponentials
+and their loop. The commutator scales by `h²`, in every algebra, and on the elementary pair it vanishes exactly when `h² = 0`. The
+squared Frobenius norm for the representation of `H₃(q)`. The total uncertainty does not increase, is at least the floor, and equals
+it exactly when the dynamical error is `0`. -/
+theorem adiabatic_boundary_observational_uncertainty :
+    (∀ {R : Type*} [CommRing R] (k N : ℕ) (V u : ℕ → R) (lam : R), (∀ t : ℕ, u (t + 1) - u t = lam * u t) →
+      lam ^ (k + 1) * (∑ t ∈ Finset.range N, V t * u t) =
+          (∑ r ∈ Finset.range (k + 1), (-1 : R) ^ r * lam ^ (k - r) *
+            (iterFwdDiff r V N * u (N + r) - iterFwdDiff r V 0 * u r)) +
+          (-1 : R) ^ (k + 1) * (∑ t ∈ Finset.range N, iterFwdDiff (k + 1) V t * u (t + k + 1)) ∧
+        ((∀ r ≤ k, iterFwdDiff r V 0 = 0 ∧ iterFwdDiff r V N = 0) →
+          ∑ r ∈ Finset.range (k + 1), (-1 : R) ^ r * lam ^ (k - r) *
+            (iterFwdDiff r V N * u (N + r) - iterFwdDiff r V 0 * u r) = 0)) ∧
+    (∀ {R : Type*} [CommRing R] (N k : ℕ),
+      (∀ V : ℕ → R, N < 2 * (k + 1) → (∀ r ≤ k, iterFwdDiff r V 0 = 0) → (∀ r ≤ k, iterFwdDiff r V (N - r) = 0) →
+        ∀ t ≤ N, V t = 0) ∧
+      ((∀ t ≤ N, binomialWindow N k t = t.choose (k + 1) * (N - t).choose (k + 1)) ∧ ∀ t, N < t → binomialWindow N k t = 0) ∧
+      (2 * (k + 1) ≤ N → (∀ r ≤ k, iterFwdDiff r (fun t => (binomialWindow N k t : R)) 0 = 0 ∧
+          iterFwdDiff r (fun t => (binomialWindow N k t : R)) (N - r) = 0 ∧
+          iterFwdDiff r (fun t => (binomialWindow N k t : R)) N = 0) ∧
+        k + 1 < N ∧ 0 < binomialWindow N k (k + 1) ∧ binomialWindow (2 * (k + 1)) k (k + 1) = 1)) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (Λ M : ℕ), 0 < Λ → Λ ≤ M →
+      let T : ℕ → R := fun k => (k.factorial : R) * (Λ : R) ^ (M - k)
+      (∀ k, k + 1 < Λ → T (k + 1) < T k) ∧ (0 < T (Λ - 1) ∧ ∀ k ≤ M, T (Λ - 1) ≤ T k) ∧ T Λ = T (Λ - 1) ∧
+        ∀ k, Λ < k + 1 → k + 1 ≤ M → T k < T (k + 1)) ∧
+    (∀ {A : Type*} [Ring A] (X Y : A), exp2Plus X = ⟨2, 2 * X, X * X⟩ ∧ exp2Minus X = ⟨2, -(2 * X), X * X⟩ ∧
+      exp2Plus X * exp2Minus X = ⟨4, 0, 0⟩ ∧
+      exp2Plus X * exp2Plus Y * exp2Minus X * exp2Minus Y = ⟨16, 0, 16 * (X * Y - Y * X)⟩) ∧
+    (∀ {R : Type*} [CommRing R] (h : R),
+      (∀ {A : Type*} [Ring A] [Algebra R A] (X Y : A), (h • X) * (h • Y) - (h • Y) * (h • X) = h ^ 2 • (X * Y - Y * X)) ∧
+      ((h • probeGenDiag R) * (h • probeGenRaise R) - (h • probeGenRaise R) * (h • probeGenDiag R) = 0 ↔ h ^ 2 = 0) ∧
+      (IsReduced R → (h ^ 2 = 0 ↔ h = 0))) ∧
+    (∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q s : Rˣ) (β : R), 1 < (q : R) →
+      (s : R) = q + ((q⁻¹ : Rˣ) : R) → β ^ 2 = (q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2 →
+      let h : R := (q : R) - ((q⁻¹ : Rˣ) : R)
+      let C := (h • h3RhoSigma0 q) * (h • h3RhoSigma1 q s β) - (h • h3RhoSigma1 q s β) * (h • h3RhoSigma0 q)
+      ∑ i : Fin 2, ∑ j : Fin 2, C i j ^ 2 = 2 * h ^ 4 * ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2) ∧
+        0 < 2 * h ^ 4 * ((q : R) ^ 2 + 1 + ((q⁻¹ : Rˣ) : R) ^ 2)) ∧
+    ∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (dyn : ℕ → R) (B : R), (∀ N, 0 ≤ dyn N) → Antitone dyn →
+      0 ≤ B → (∀ N M : ℕ, N ≤ M → dyn M + B ≤ dyn N + B) ∧ ∀ N, B ≤ dyn N + B ∧ (dyn N + B = B ↔ dyn N = 0) := by
+  refine ⟨fun k N V u lam hu => ⟨discrete_abel_kato_boundary_telescoping k N V u lam hu, fun hv => ?_⟩,
+    fun {R} _ N k => ⟨fun V h1 h2 h3 => (window_vanishes_of_oversmoothed_boundaries N k V h1 h2 h3).1,
+      ⟨fun t ht => if_pos ht, fun t ht => if_neg (not_le.2 ht)⟩, fun hN => ?_⟩,
+    fun {R} _ _ _ Λ M h0 hM => ?_, fun X Y => ⟨rfl, rfl, exp2_mul_inv_eq_four X, observation_parallelogram_berry_commutator X Y⟩,
+    fun h => ⟨fun X Y => ?_, (berry_holonomy_nonvanishing_iff h).2.2, fun hr => ⟨fun k => hr.eq_zero _ ⟨2, k⟩, fun k => by rw [k, sq, zero_mul]⟩⟩,
+    fun q s β hq hs hβ => ?_, fun dyn B _ hm _ => ⟨fun N M h => by have := hm h; linarith, fun N => ⟨?_, by simp⟩⟩⟩
+  · refine Finset.sum_eq_zero fun r hr => ?_
+    have := hv r (Nat.lt_succ_iff.1 (Finset.mem_range.1 hr))
+    rw [this.1, this.2]
+    ring
+  · obtain ⟨h1, h2, h3, h4, h5, h6⟩ := binomialWindow_pos_at_interior (R := R) N k hN
+    exact ⟨fun r hr => ⟨h1 r hr, h2 r hr, h3 r hr⟩, h4, h5, h6⟩
+  · intro T
+    have hT : ∀ k, T k = (stokesTermCleared Λ M k : R) := fun k => by simp [T, stokesTermCleared]
+    simp only [hT]
+    refine ⟨fun k hk => Nat.cast_lt.2 (stokes_strict_decrease_below_optimal Λ M k hk (by omega)),
+      ⟨(stokes_optimal_floor_pos_and_minimal (R := R) Λ M 0 h0 hM (Nat.zero_le _)).1,
+        fun k hk => (stokes_optimal_floor_pos_and_minimal (R := R) Λ M k h0 hM hk).2⟩,
+      congrArg _ (stokes_plateau_at_optimal Λ M h0 hM),
+      fun k hk hk' => Nat.cast_lt.2 (stokes_strict_increase_above_optimal Λ M k h0 hk hk')⟩
+  · rw [smul_mul_smul_comm, smul_mul_smul_comm, ← smul_sub, sq]
+  · have h1 := h3_berry_frobenius_norm_sq q s β hs hβ
+    have h2 := h3_photon_berry_floor_pos q hq
+    unfold halfH3BerryNormSq at h1 h2
+    exact ⟨h1.trans (by ring), by linarith⟩
+  · have := ‹∀ N, 0 ≤ dyn N› N
+    linarith
+
+end EveryItem
 
 end QOU.InformationTheory.AdiabaticBoundaryObservationalUncertainty

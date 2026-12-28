@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-nucl-th-0501044v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-nucl-th-0501044v2",
+  "contains": [
+    "library/arxiv-nucl-th-0501044v2/sections/sec-front-matter",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-000",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-001",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-002",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-003",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-004",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-005",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-006",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-007",
+    "library/arxiv-nucl-th-0501044v2/sections/sec-008"
+  ],
+  "provenance": "ingested",
+  "meta": {
+    "doc_id": "arxiv-nucl-th-0501044v2",
+    "source_file": "nucl-th-0501044v2.pdf",
+    "source_sha256": "f4e73e2cbfb26ef7545ebf205d46c302102a76db3d5ccb5e585416de693311ec",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}
