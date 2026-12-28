@@ -1,13 +1,13 @@
 ---
 # qou-3jgd
 title: '2A: Borel singularity = period of A-polynomial for 4_1'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-12-28T03:07:49Z
+updated_at: 2026-12-28T05:33:38Z
 parent: c7vs
 ---
 
@@ -55,3 +55,5 @@ Working on the three open steps: continuation up to the gap, singularity, Stokes
 2026-12-28 02:25Z: the Lean proof is complete on branch claude/figure-eight-borel-2026-12-28 (issue #21098): figureEight_borel_singularity. Borel transform converges for |zeta| < V/pi, pole plus logarithm at V/pi, Stokes constant 3, leading coefficient 3^(-1/4). Checks and paper text next. https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 
 PR #21151 opened and handed to the merge thread at head e42159ab53 (owner card 2026-12-28 03:07Z). Lean figureEight_borel_singularity, paper thm:figure-eight-borel-singularity. Close when merged.
+
+Merged as PR #21151 (2026-12-28). Evidence: QOU.QCalculus.FigureEightResurgence.figureEight_borel_singularity, standard axioms only; paper thm:figure-eight-borel-singularity; audit note section 6. Not covered: further singularities, GGM Conjecture 10 in full, 5_2.
