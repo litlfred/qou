@@ -17,3 +17,5 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21256.
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.
 - [ ] Second reading; owner card; merged.
+
+Note: eight of the nine pages are done. `su2-emergence-dagger-unitarity` (U(2)) is not part of this batch; it stays open.
