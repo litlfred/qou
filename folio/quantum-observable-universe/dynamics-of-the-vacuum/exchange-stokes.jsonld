@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exchange-stokes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exchange-stokes",
+  "kind": "proposition",
+  "title": "Non-abelian Stokes for the exchange of strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-exchange-stokes"
+  ],
+  "cites": [
+    "references/artin1925",
+    "references/yekutieli2015"
+  ],
+  "tags": [
+    "braiding",
+    "monodromy",
+    "pure-braid",
+    "non-abelian-stokes",
+    "crossed-module",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ExchangeStokes.exchange_stokes",
+  "text": "exchange-stokes.md",
+  "provenance": "authored"
+}
