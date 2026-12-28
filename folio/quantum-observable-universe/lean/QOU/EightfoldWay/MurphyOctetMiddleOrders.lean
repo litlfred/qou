@@ -247,6 +247,7 @@ theorem isoFUSD_intertwines_s2 (q : R) :
     mul663 (blk6S2USD q) (isoFUSD q) = mul633 (isoFUSD q) (uusS2USD q) := by
   funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFUSD, blk6S2USD, uusS2USD, mk6, mk3] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetSing6USD_eq (q : R) :
     mul6 (octetProj6USD q) (singlet6USD q) =
       mk6 (q ^ 8 + q ^ 4, q ^ 7, -q ^ 7 - q ^ 3, -q ^ 4, -q ^ 6, q ^ 5)
@@ -263,6 +264,7 @@ theorem octetSing6USD_idem (q : R) :
   rw [octetSing6USD_eq]
   funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetTrip6USD_eq (q : R) :
     mul6 (octetProj6USD q) (triplet6USD q) =
       mk6 (q ^ 6 + q ^ 2, -q ^ 3, q ^ 7 + q ^ 3, -q ^ 6, -q ^ 4, -q ^ 5)
@@ -654,6 +656,7 @@ theorem isoFDSU_intertwines_s2 (q : R) :
     mul663 (blk6S2DSU q) (isoFDSU q) = mul633 (isoFDSU q) (uusS2DSU q) := by
   funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFDSU, blk6S2DSU, uusS2DSU, mk6, mk3] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetSing6DSU_eq (q : R) :
     mul6 (octetProj6DSU q) (singlet6DSU q) =
       mk6 (q ^ 6 + q ^ 2, q ^ 3, -q ^ 7 - q ^ 3, -q ^ 6, -q ^ 4, q ^ 5)
@@ -670,6 +673,7 @@ theorem octetSing6DSU_idem (q : R) :
   rw [octetSing6DSU_eq]
   funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetTrip6DSU_eq (q : R) :
     mul6 (octetProj6DSU q) (triplet6DSU q) =
       mk6 (q ^ 8 + q ^ 4, -q ^ 7, q ^ 7 + q ^ 3, -q ^ 4, -q ^ 6, -q ^ 5)

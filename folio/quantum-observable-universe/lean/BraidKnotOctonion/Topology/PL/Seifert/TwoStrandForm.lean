@@ -200,6 +200,7 @@ lemma exists_revComps_off (hM : M.dedges ⊆ N.dedges) {C : Set ((Fin 3 → ℝ)
   have hs : ∀ i, s i → ∀ e ∈ (N.comp i).dedges, e ∈ Prod.swap '' C := fun i hi e he =>
     (hN ▸ (⟨i, he⟩ : e ∈ N.dedges) : e ∈ M.dedges ∪ _).resolve_left fun h => (hb i).1 hi (comp_subset_part hM he h)
   haveI hd : DecidablePred s := fun i => inferInstanceAs (Decidable (b i = true))
+  letI hd' : DecidablePred (α := Fin (N.revComps s).k) s := hd
   refine ⟨N.revComps s, s, hd, ?_, deltaEquiv_of_dedges_eq ?_⟩
   · ext ⟨a, b⟩
     rw [mem_dedges_revComps]
@@ -216,7 +217,7 @@ lemma exists_revComps_off (hM : M.dedges ⊆ N.dedges) {C : Set ((Fin 3 → ℝ)
         obtain ⟨i, hi⟩ : (b, a) ∈ N.dedges := hN ▸ .inr h'
         exact ⟨i, .inl ⟨(hb i).2 fun h1 => hC.le_bot ⟨h1 hi, h'⟩, hi⟩⟩
   · ext ⟨a, b⟩
-    refine Iff.trans ?_ (@mem_dedges_revComps _ _ _ _ _ _ (N.revComps s) s hd a b).symm
+    refine Iff.trans ?_ (mem_dedges_revComps (L := N.revComps s) (s := s) (a := a) (b := b)).symm
     constructor
     · rintro ⟨i, hi⟩
       refine ⟨i, ?_⟩

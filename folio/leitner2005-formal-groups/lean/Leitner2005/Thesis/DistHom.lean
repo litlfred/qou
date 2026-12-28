@@ -285,9 +285,11 @@ def comul (G : FormalGroupLaw R ι) : DistConvAlg G →ₐ[R] DistConvAlg G ⊗[
         change comulLin R ι (conv G (Finsupp.single d 1) (Finsupp.single e 1)) = u d * u e
         refine ext_coeff2 fun A B => ?_
         rw [coeff2_comulLin, conv_single_single_add, hu, hu, Finset.sum_mul_sum]
-        rw [map_sum, Finsupp.finset_sum_apply]
+        refine Eq.trans ?_ (((DFunLike.congr_fun (map_sum (coeff2 R ι) _ _) (A, B)).trans
+          (Finsupp.finsetSum_apply _ _ _)).symm)
         refine Finset.sum_congr rfl fun x _ => ?_
-        rw [map_sum, Finsupp.finset_sum_apply]
+        refine Eq.trans ?_ (((DFunLike.congr_fun (map_sum (coeff2 R ι) _ _) (A, B)).trans
+          (Finsupp.finsetSum_apply _ _ _)).symm)
         refine Finset.sum_congr rfl fun y _ => ?_
         rw [Algebra.TensorProduct.tmul_mul_tmul]
         exact (coeff2_tmul (conv G (Finsupp.single x.1 1) (Finsupp.single y.1 1))

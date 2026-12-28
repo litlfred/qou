@@ -232,8 +232,8 @@ theorem torusSum_one (x y : R) : torusSum x y 1 = x + y := by simp [torusSum, su
 /-- A combination of characters on the torus is the combination of the polynomials `S_n`. -/
 theorem diagChar_comb (z : Rˣ) (c : ℕ →₀ R) : diagCharAlgHom P.q z ((haarAlgebra P).comb c) =
     (Finsupp.linearCombination R (chebyS R) c).eval (((z⁻¹ : Rˣ) : R) + (z : R)) := by
-  rw [HaarAlgebra.comb, Finsupp.linearCombination_apply, Finsupp.linearCombination_apply, Finsupp.sum, map_sum, Finsupp.sum,
-    eval_finset_sum]
+  refine (congrArg (diagCharAlgHom P.q z) (Finsupp.linearCombination_apply (α := ℕ) R c)).trans ?_
+  rw [Finsupp.linearCombination_apply, Finsupp.sum, map_sum, Finsupp.sum, eval_finset_sum]
   refine sum_congr rfl fun n _ => ?_
   rw [map_smul, eval_smul, eval_chebyS (Units.inv_mul _)]
   exact congrArg _ (diagChar_character P z n)
@@ -249,7 +249,8 @@ theorem mult_eq [IsDomain R] (a b : ℕ) :
       rw [X_mul_chebyS, map_add, Finsupp.linearCombination_single, one_smul]
       split_ifs <;> simp
     have h1 := congrArg (diagCharAlgHom P.q (P.q ^ k)) ((haarAlgebra P).character_eq ((spin P 1).tensor (spin P a).toCorep))
-    rw [Corep.character_tensor, map_mul, diagChar_character, diagChar_character, diagChar_comb] at h1
+    rw [Corep.character_tensor, map_mul, diagChar_character, diagChar_character] at h1
+    replace h1 := h1.trans (diagChar_comb P _ _)
     change eval _ _ = eval _ _
     rw [he, eval_mul, eval_X, ← h1, eval_chebyS (Units.inv_mul _), torusSum_one]
   have h : ∀ b : ℕ, e b = if a = b + 1 ∨ b = a + 1 then 1 else 0 := fun b => by
@@ -314,6 +315,8 @@ variable [IsDomain R] {q : Kˣ} (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n
 theorem fusion (a b : ℕ) :
     (((positive P hq h hR).fusionGraph (u := spin P 1) (star_character P)).N a) b = if a = b + 1 ∨ b = a + 1 then 1 else 0 := by
   apply PositiveHaarAlgebra.injective_algebraMap K R
+  letI : ∀ a : ℕ, Fintype ((positive P hq h hR).J a) := fun a => (positive P hq h hR).fintypeJ a
+  letI : ∀ a : ℕ, DecidableEq ((positive P hq h hR).J a) := fun a => (positive P hq h hR).decJ a
   refine ((positive P hq h hR).algebraMap_multK _ _).trans ((mult_eq P a b).trans ?_)
   split_ifs <;> simp
 
