@@ -31,7 +31,7 @@ Most of these words are named choices (N5, N12). V = σ₀σ₁⁻¹ is the phot
 
 ## 2. Two special values of q
 
-In the two-dimensional block of three strands the electron word x = σ₀σ₁σ₀ and the step y = σ₀σ₁ satisfy x² = 1 and y² + y + 1 = 0 at every q (`electron_sq`, `Model.coxeter`). Their norm form is a² - b² + c² + ac - hbc (`strand_norm`), h = q - 1/q. It is the FCC form exactly when q⁴ - q² + 1 = 0 (`fcc_value_iff`), and no ordered ring has such a q (`no_ordered_fcc`) **[Lean]**. This is the value where the photon letter is a quarter turn, already singled out in `kenyon-angle-divided-powers`.
+In the two-dimensional block of three strands the electron word x = σ₀σ₁σ₀ and the step y = σ₀σ₁ satisfy x² = 1 and y² + y + 1 = 0 at every q (`electron_sq`, `HeckeH3Model.Block.coxeter`). Their norm form is a² - b² + c² + ac - hbc (`strand_norm`), h = q - 1/q. It is the FCC form exactly when q⁴ - q² + 1 = 0 (`fcc_value_iff`), and no ordered ring has such a q (`no_ordered_fcc`) **[Lean]**. This is the value where the photon letter is a quarter turn, already singled out in `kenyon-angle-divided-powers`.
 
 Sizes of the group made by the two crossings, scaled to determinant 1 **[C]**: 12 at q = 1, 48 at exp(iπ/4), 24 at exp(iπ/6) (Hurwitz units, FCC), 120 at exp(iπ/10) (icosians, whose A₅ is Bring's).
 

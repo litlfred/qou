@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 `s0`, `s1` are the two crossings in any algebra `A` over a commutative ring `k`, with the Hecke
 relation `s² = h s + 1`, the braid relation, and the relation `y² + y + 1 = 0` for `y = s0 s1`,
-which holds in the two-dimensional block (`Model.coxeter`). `h` is `q - q⁻¹`.
+which holds in the two-dimensional block (`QOU.HeckeH3Model.Block.coxeter`). `h` is `q - q⁻¹`.
 
 * The electron word `x = s0 s1 s0` has `x² = 1` and `y` has `y² + y + 1 = 0`, for every `h`.
 * The norm of `a + b x - c y` is `a² - b² + c² + a c - h b c` (`strand_norm`). With `i² = -1` in
@@ -98,45 +98,6 @@ theorem photon_letter (h1 : s1 * s1 = h • s1 + 1) (h0 : s0 * s0 = h • s0 + 1
   have e' : s1 * s0 = -(s0 * s1) - 1 + h • s1 + h • s0 - (h * h) • (1 : A) := by rw [← e]; abel
   rw [e']; module
 end Strands
-
-/-! ### The block exists for every unit `q` -/
-namespace Model
-variable {k : Type*} [CommRing k] (q p : k)
-
-def s0 : Module.End k (k × k) :=
-  ((q • LinearMap.fst k k k + LinearMap.snd k k k).prod (-p • LinearMap.snd k k k))
-def s1 : Module.End k (k × k) :=
-  ((-p • LinearMap.fst k k k).prod (LinearMap.fst k k k + q • LinearMap.snd k k k))
-
-theorem hecke (hq : q * p = 1) : s0 q p * s0 q p = (q - p) • s0 q p + 1 ∧
-    s1 q p * s1 q p = (q - p) • s1 q p + 1 := by
-  constructor <;> ext <;> simp [s0, s1] <;> first | ring1 | linear_combination hq
-theorem braid (hq : q * p = 1) : s0 q p * s1 q p * s0 q p = s1 q p * s0 q p * s1 q p := by
-  ext <;> simp [s0, s1] <;>
-    first
-      | ring1
-      | linear_combination hq
-      | linear_combination (-1 : k) * hq
-      | linear_combination (q + p) * hq
-      | linear_combination (-(q + p)) * hq
-theorem coxeter (hq : q * p = 1) :
-    s0 q p * s1 q p * (s0 q p * s1 q p) + s0 q p * s1 q p + 1 = 0 := by
-  ext <;> simp [s0, s1] <;>
-    first
-      | ring1
-      | linear_combination hq
-      | linear_combination (-1 : k) * hq
-      | linear_combination (q * p - 3) * hq
-      | linear_combination (q * p - 1) * hq
-      | linear_combination (q * p - 2) * hq
-      | linear_combination q * hq
-      | linear_combination (-q) * hq
-      | linear_combination p * hq
-      | linear_combination (-p) * hq
-      | linear_combination (2 * p) * hq
-      | linear_combination (2 * q) * hq
-      | linear_combination (-2 * q) * hq
-end Model
 
 section Forms
 variable {R : Type*} [CommRing R]
