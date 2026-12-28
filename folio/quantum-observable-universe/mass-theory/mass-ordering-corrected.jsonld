@@ -12,7 +12,7 @@
   ],
   "label": "rem:mass-ordering-corrected",
   "kind": "remark",
-  "title": "Mass ordering $\\mathfrak{m}_{\\mathfrak{n}} > \\mathfrak{m}_{\\mathfrak{p}}$ with corrected trace",
+  "title": "Mass ordering $|\\mathfrak{m}_{\\mathfrak{n}}| > |\\mathfrak{m}_{\\mathfrak{p}}|$ with corrected trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-corrected-markov-trace"
   ],
