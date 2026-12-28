@@ -547,6 +547,22 @@
       &quot;reviewed_tree&quot;: &quot;66ba66eb40909a09dbd92a6296ae81b0613b6328&quot;,
       &quot;evidence&quot;: &quot;lean-direct (v4.24.0, restored oleans) of MarkovTracePoleStructure.lean at PR #19552 head 35673da1 merged onto main e3e9ea04: exit 0, no sorry; #print axioms gb_residue_spectral_sum_decomposition and mass_eq_abs_partialFraction = [propext, Classical.choice, Quot.sound]. Non-vacuity: instantiated the headline at K=ℝ, u=2, ui=1/2, w=1/17, z=64/17, m=2, x=1 (scalar hypotheses by norm_num) and discharged CategoricalMassMarkovIdentity with φ=id, 𝔪=|tr|, intA=tr; a Markov trace family exists over every commutative ring at every z (HeckeTemperleyLieb.OcneanuTraceAnyRing.ocneanuTraceFamily, no hypotheses), so the theorem covers every q0&gt;0 (K=ℝ, φ=id) and the rational function f_w (K=ℚ(u)).&quot;,
       &quot;notes&quot;: &quot;Claim/step map. Claim 1: conjunct 1 (u^e(u^4+1)^m tr = N(u), markovTrace_cleared) and conjunct 2 (tr = P + A u^-e + B w^m, deg A&lt;e, deg B&lt;4m, P,A,B∈ℤ[X]); pole statement = conjunct 3 (u^4+1 = Φ8 over ℤ, squarefree; over any domain with 2≠0 roots = primitive 8th roots, nodup, card 4 once one exists; (u^4+1)^m ≠ 0 off them; (u^4+1)^m = (u-ζ)^m g, g(ζ)≠0, so order ≤ m=n-1). Hecke K q qi m = H_{m+1}, so m = n-1; braid images are in the integral adjoin (braidWordImage_mem, σ_i^-1 = σ_i - h). Claim 2: conjunct 4, with the owner-sanctioned hypothesis CategoricalMassMarkovIdentity holding only 𝔪=|∫_A ρ(β)| and the descent ∫_A ρ(β)=tr_M over L; Step 1&#39;s evaluation of the generic trace is proved (markovTrace_baseChange, coset induction over the integral span), Step 4 is the transport along φ; &#39;cyclotomic term is real&#39; is that it lies in L. Claim 3: conjuncts 5 (n=2: u^4+1 = (u-ζ)g, g(ζ)≠0) and 6 (tr σ1 = u^2 - u^2 w). Proof Step 2 = tr_mem_zSpan + clearedBy_of_mem_zSpan; Step 3 = isCoprime_X_pow_cyc (witness -X^3, 1, as in the narrative) + partialFraction_int (monic division) + cyclotomic lemmas; Step 5 = conjuncts 5-6. The principal-part and confinement paragraphs are flagged as outside the proposition and not claimed proved. Nothing misstated found. Non-blocking: the module docstring still says the trace exists &#39;over a field with q^2 not a root of unity&#39; (stale: ocneanuTraceFamily gives every ring); pole claims are formalised on the denominator (upper bounds), which matches &#39;only poles ... at most n-1&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;dd5aab9a8261&quot;,
+        &quot;ts&quot;: &quot;b8d70fe0f5fe&quot;,
+        &quot;lean&quot;: &quot;3467551b7054&quot;,
+        &quot;lean_statement&quot;: &quot;7d9d08cdbae8&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-reviewer-ab121d28&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_tree&quot;: &quot;23c09960b08c0841343c94e8b18d63dc70d1ab02&quot;,
+      &quot;notes&quot;: &quot;Second review of the change that takes the Markov trace itself, not its absolute value, as the single-level mass: statement, narrative proof and Lean declaration agree.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

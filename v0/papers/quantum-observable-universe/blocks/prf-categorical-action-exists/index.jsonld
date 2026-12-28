@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-categorical-action-exists"
   ],
+  "leanRef": "qou:QOU.CategoricalActionExists.categorical_action_every_item",
   "text": "categorical-action-exists-proof.md",
   "provenance": "authored"
 }

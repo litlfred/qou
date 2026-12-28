@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elvy",
+  "dcterms:title": "One Lean theorem stating every item: nine pages (Wess-Zumino, Hopf bar split, colour swap, Laplace obstruction, loop sign, bar folding, SU(N) framing, U(2), Hecke simple modules)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T09:42:05Z",
+  "dcterms:modified": "2026-12-28T09:42:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elvy--one-lean-theorem-nine-further-pages.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21256.\n\n## Done when\n- [ ] Each page has one Lean theorem that states all of its items, over a commutative ring where the statement allows it.\n- [ ] Second reading; owner card; merged."
+}

@@ -60409,6 +60409,29 @@
     "note": "arXiv:math/0111205 [math.CT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-math-0111205v1/. Rated supporting in the bean qou-jl8h library relevance triage (Muger centre, Drinfeld double)."
   },
   {
+    "id": "mueger2003",
+    "type": "article-journal",
+    "title": "From subfactors to categories and topology I. Frobenius algebras in and Morita equivalence of tensor categories",
+    "author": [
+      {
+        "family": "Mueger",
+        "given": "Michael"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "180",
+    "page": "81-157",
+    "URL": "https://arxiv.org/abs/math/0111204",
+    "note": "arXiv:math/0111204 [math.CT]. ACCESS: arXiv PDF opened 2026-12-28 (Lemma 3.4 read); light ingest, citation only, nothing placed in library/."
+  },
+  {
     "id": "muger2000-galois",
     "type": "article-journal",
     "title": "Galois theory for braided tensor categories and the modular closure",

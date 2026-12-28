@@ -76,19 +76,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights",
+     "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
      "keyword": "theorem",
      "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CuspWeightsSolve.lean",
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/EdgeAtlas.lean",
       "line": 30
      },
      "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve/QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
      "description": {
       "layer": "L2",
-      "text": "**The shapes of a complete metric solve the completeness equations.**\n\nProved in part. Missing: that solutions of the equations give a complete metric; the whole proposition is `futer_gueritaud_proposition_2_5`."
+      "text": "**Futer–Guéritaud, Proposition 2.5, with the metric.** If the shapes of an angle structure solve\nthe edge equations, then the ideal tetrahedra with these angles, placed in `ℍ³` and glued along their\nfaces, have a hyperbolic structure in whose charts each tetrahedron is its ideal tetrahedron in `ℍ³`.\nThe structure is complete, that is, its developing map is a bijection to `ℍ³`, exactly when the shapes\nsolve the completeness equations.\n\nProved in part. Missing: when this structure is complete; the whole proposition is `futer_gueritaud_proposition_2_5`."
      },
      "usedBy": [
       {
@@ -104,16 +104,16 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
+     "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights",
      "keyword": "theorem",
      "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CompleteSolves.lean",
-      "line": 28
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CuspWeightsSolve.lean",
+      "line": 30
      },
      "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves/QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve/QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights",
      "description": {
       "layer": "L2",
       "text": "**The shapes of a complete metric solve the completeness equations.**\n\nProved in part. Missing: that solutions of the equations give a complete metric; the whole proposition is `futer_gueritaud_proposition_2_5`."
@@ -160,19 +160,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+     "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
      "keyword": "theorem",
      "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/EdgeAtlas.lean",
-      "line": 30
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CompleteSolves.lean",
+      "line": 28
      },
      "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves/QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
      "description": {
       "layer": "L2",
-      "text": "**Futer–Guéritaud, Proposition 2.5, with the metric.** If the shapes of an angle structure solve\nthe edge equations, then the ideal tetrahedra with these angles, placed in `ℍ³` and glued along their\nfaces, have a hyperbolic structure in whose charts each tetrahedron is its ideal tetrahedron in `ℍ³`.\nThe structure is complete, that is, its developing map is a bijection to `ℍ³`, exactly when the shapes\nsolve the completeness equations.\n\nProved in part. Missing: when this structure is complete; the whole proposition is `futer_gueritaud_proposition_2_5`."
+      "text": "**The shapes of a complete metric solve the completeness equations.**\n\nProved in part. Missing: that solutions of the equations give a complete metric; the whole proposition is `futer_gueritaud_proposition_2_5`."
      },
      "usedBy": [
       {
@@ -216,19 +216,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
+     "name": "QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff",
      "keyword": "theorem",
-     "status": "proved",
+     "status": "partial",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/GluedMetric.lean",
-      "line": 50
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompletenessCriterion.lean",
+      "line": 35
      },
      "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric/QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion/QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff",
      "description": {
       "layer": "L2",
-      "text": "**Futer–Guéritaud, Proposition 2.5.** Let shape parameters `z` with positive imaginary part on a connected gluing `G` of\nideal tetrahedra solve the edge equations. Then the glued tetrahedra without their vertices have a hyperbolic structure `A`,\nin whose charts each simplex is an ideal tetrahedron with the dihedral angles `arg z`; and `A` is complete if and only if\nthere are two simple closed normal curves in each component of the vertex links, all with holonomy zero, that together span\nthe first homology of the links. Moreover this can be\ntested on any simple closed curves that are not zero in the homology and span it, and closed curves that span, with\nholonomy zero, give a complete `A` also when they cross themselves."
+      "text": "**Futer–Guéritaud, Proposition 2.5.** Let the shapes of an angle structure `p` on a connected gluing `G`\nof ideal tetrahedra solve the edge equations. Then the glued tetrahedra without their vertices have a\nhyperbolic structure `A`, in whose charts each simplex is an ideal tetrahedron with the angles given by\n`p`; and `A` is complete if and only if the shapes solve the completeness equations.\n\nProved in part. Missing: shapes that are not given by angles, and the completeness equations on spanning curves; both are in `futer_gueritaud_proposition_2_5`."
      },
      "usedBy": [
       {
@@ -244,19 +244,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff",
+     "name": "QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
      "keyword": "theorem",
-     "status": "partial",
+     "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/CompletenessCriterion.lean",
-      "line": 35
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric/GluedMetric.lean",
+      "line": 50
      },
      "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion/QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric/QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
      "description": {
       "layer": "L2",
-      "text": "**Futer–Guéritaud, Proposition 2.5.** Let the shapes of an angle structure `p` on a connected gluing `G`\nof ideal tetrahedra solve the edge equations. Then the glued tetrahedra without their vertices have a\nhyperbolic structure `A`, in whose charts each simplex is an ideal tetrahedron with the angles given by\n`p`; and `A` is complete if and only if the shapes solve the completeness equations.\n\nProved in part. Missing: shapes that are not given by angles, and the completeness equations on spanning curves; both are in `futer_gueritaud_proposition_2_5`."
+      "text": "**Futer–Guéritaud, Proposition 2.5.** Let shape parameters `z` with positive imaginary part on a connected gluing `G` of\nideal tetrahedra solve the edge equations. Then the glued tetrahedra without their vertices have a hyperbolic structure `A`,\nin whose charts each simplex is an ideal tetrahedron with the dihedral angles `arg z`; and `A` is complete if and only if\nthere are two simple closed normal curves in each component of the vertex links, all with holonomy zero, that together span\nthe first homology of the links. Moreover this can be\ntested on any simple closed curves that are not zero in the homology and span it, and closed curves that span, with\nholonomy zero, give a complete `A` also when they cross themselves."
      },
      "usedBy": [
       {
@@ -286,44 +286,6 @@
    "number": "1.2",
    "rung": "proved",
    "realisations": [
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Statement.lean",
-      "line": 68
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Statement",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization",
-     "description": {
-      "layer": "L2",
-      "text": "**Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations."
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
-     "keyword": "theorem",
-     "status": "partial",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CriticalIsHyperbolic.lean",
-      "line": 25
-     },
-     "package": "qou",
-     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic",
-     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
-     "description": {
-      "layer": "L2",
-      "text": "**A critical point gives a complete hyperbolic structure.** If the volume of the angle\nstructures of a connected gluing has a critical point, then the glued tetrahedra without their\nvertices have a complete hyperbolic structure of finite volume.\n\nProved in part. Missing: the converse, that the angles of a complete metric are a critical point; the whole theorem is `isCritical_iff_exists_cover`."
-     },
-     "usedBy": []
-    },
     {
      "layer": "L3",
      "form": "lean",
@@ -359,6 +321,44 @@
      "description": {
       "layer": "L2",
       "text": "**Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations.\n\nProved in part. Missing: that the solutions of the gluing equations are the complete metrics; the whole theorem is `isCritical_iff_exists_cover`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Statement.lean",
+      "line": 68
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.Statement",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization",
+     "description": {
+      "layer": "L2",
+      "text": "**Futer–Guéritaud, Theorem 1.2**, with the metric replaced by the gluing equations."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+     "keyword": "theorem",
+     "status": "partial",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/CriticalIsHyperbolic.lean",
+      "line": 25
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+     "description": {
+      "layer": "L2",
+      "text": "**A critical point gives a complete hyperbolic structure.** If the volume of the angle\nstructures of a connected gluing has a critical point, then the glued tetrahedra without their\nvertices have a complete hyperbolic structure of finite volume.\n\nProved in part. Missing: the converse, that the angles of a complete metric are a critical point; the whole theorem is `isCritical_iff_exists_cover`."
      },
      "usedBy": []
     },
@@ -412,16 +412,6 @@
     "block": "thm-sec-000-02",
     "lean": [
      {
-      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
-     },
-     {
-      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
-     },
-     {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_complete",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete/QOU.HyperbolicVolume.Angled.isCritical_iff_complete"
@@ -430,6 +420,16 @@
       "name": "QOU.HyperbolicVolume.Angled.volumeMaximization",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization/QOU.HyperbolicVolume.Angled.volumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      },
      {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_exists_cover",
@@ -476,14 +476,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.GluingEquations"
      },
      {
+      "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas"
+     },
+     {
       "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CuspWeightsSolve/QOU.HyperbolicVolume.Angled.completenessEquations_of_cuspWeights"
-     },
-     {
-      "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves/QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions"
      },
      {
       "name": "QOU.HyperbolicVolume.Angled.gluingEquations",
@@ -491,9 +491,9 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.GluingEquations/QOU.HyperbolicVolume.Angled.gluingEquations"
      },
      {
-      "name": "QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas",
+      "name": "QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions",
       "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.EdgeAtlas/QOU.HyperbolicVolume.Angled.exists_hyperbolicAtlas"
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteSolves/QOU.HyperbolicVolume.Angled.completenessEquations_of_conditions"
      },
      {
       "name": "QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev",
@@ -501,14 +501,14 @@
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CompleteIffBijective/QOU.HyperbolicVolume.Angled.completenessEquations_iff_bijective_dev"
      },
      {
-      "name": "QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
-      "status": "proved",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric/QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5"
-     },
-     {
       "name": "QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.CompletenessCriterion/QOU.HyperbolicVolume.Angled.exists_atlas_complete_iff"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Metric.GluedMetric/QOU.HyperbolicVolume.Angled.futer_gueritaud_proposition_2_5"
      }
     ]
    },
@@ -607,16 +607,6 @@
     "block": "thm-sec-004-03",
     "lean": [
      {
-      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
-     },
-     {
-      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
-     },
-     {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_complete",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete/QOU.HyperbolicVolume.Angled.isCritical_iff_complete"
@@ -625,6 +615,16 @@
       "name": "QOU.HyperbolicVolume.Angled.volumeMaximization",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization/QOU.HyperbolicVolume.Angled.volumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      },
      {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_exists_cover",
@@ -642,16 +642,6 @@
     "block": "thm-sec-005-01",
     "lean": [
      {
-      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
-      "status": "stated",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
-     },
-     {
-      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
-      "status": "partial",
-      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
-     },
-     {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_complete",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalComplete/QOU.HyperbolicVolume.Angled.isCritical_iff_complete"
@@ -660,6 +650,16 @@
       "name": "QOU.HyperbolicVolume.Angled.volumeMaximization",
       "status": "partial",
       "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.VolumeMaximization/QOU.HyperbolicVolume.Angled.volumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.VolumeMaximization",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.Statement/QOU.HyperbolicVolume.Angled.VolumeMaximization"
+     },
+     {
+      "name": "QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical",
+      "status": "partial",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Angled.CriticalIsHyperbolic/QOU.HyperbolicVolume.Angled.isHyperbolic_of_isCritical"
      },
      {
       "name": "QOU.HyperbolicVolume.Angled.isCritical_iff_exists_cover",
@@ -726,47 +726,47 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled",
      "files": 23,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
      "files": 15,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Core"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Angled/Metric"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/LayeredGluing"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/q-geometry",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/q-geometry"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/q-geometry"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/Transcendental/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/babdb1a7d75819a7eccb935c7e8e5f294b7542ec/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/73ea2386e37bca131d07187fc8cfa2e7e1b22284/folio/quantum-observable-universe/lean/QOU/MassTheory"
     }
    ]
   }

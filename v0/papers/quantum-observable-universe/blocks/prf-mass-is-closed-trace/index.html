@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:mass-is-closed-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mass-is-closed-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-is-closed-trace",
+  "kind": "proof",
+  "title": "Proof that the mass on an inner endomorphism algebra is the closed trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace"
+  ],
+  "text": "mass-is-closed-trace-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-mass-is-closed-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:mass-is-closed-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-mass-is-closed-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:mass-is-closed-trace">en/quantum-observable-universe/#prf:mass-is-closed-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the mass on an inner endomorphism algebra is the closed trace.</strong> All four items are pictures of strands. The dual <code class="language-math math-inline">W'</code> is a strand running the other way, the cups and caps bend a strand, and the <em>snake identities</em> say that a strand bent twice in opposite directions can be pulled straight.</p>
+<p><strong>Item 1.</strong> The product of <code class="language-math math-inline">A</code> joins the inner two strands of <code class="language-math math-inline">W \otimes W' \otimes W \otimes W'</code> by a cap. In a product of three factors the two caps are disjoint, so it does not matter which is drawn first, and the product is associative. The unit <code class="language-math math-inline">\eta</code> puts a cup next to that cap, and a snake identity straightens the result. The same pictures upside down, with <code class="language-math math-inline">\eta'</code> and <code class="language-math math-inline">\epsilon'</code>, give the coproduct and its counit. For the Frobenius relation, both sides are the picture in which the inner strands of the two factors are joined by a cap <code class="language-math math-inline">\epsilon</code> and separated again by a cup <code class="language-math math-inline">\eta'</code>. The cap and the cup are disjoint, so they can be drawn in either order.</p>
+<p>The name of <code class="language-math math-inline">f</code> is the cup <code class="language-math math-inline">\eta</code> with <code class="language-math math-inline">f</code> on its left strand. Bending the right strand of a morphism <code class="language-math math-inline">\mathbf{1} \to W \otimes W'</code> down with <code class="language-math math-inline">\epsilon</code> recovers an endomorphism of <code class="language-math math-inline">W</code>, and the snake identities show that the two operations are inverse to each other. In the product <code class="language-math math-inline">\ulcorner f \urcorner \cdot \ulcorner g \urcorner</code> the inner cap joins the strand carrying <code class="language-math math-inline">f</code> to the strand carrying <code class="language-math math-inline">g</code>; straightening it leaves one cup that carries <code class="language-math math-inline">g</code> and then <code class="language-math math-inline">f</code>.</p>
+<p><strong>Item 2.</strong> The integrand is the coproduct followed by <code class="language-math math-inline">\epsilon'</code> on the first factor. The coproduct puts a cup <code class="language-math math-inline">\eta'</code> between the two strands of <code class="language-math math-inline">A</code>, and <code class="language-math math-inline">\epsilon'</code> caps the left strand of <code class="language-math math-inline">A</code> with the first leg of this cup. The picture is a snake on the left strand and a straight right strand, so it is the identity. Hence <code class="language-math math-inline">\mathfrak{m}(\ulcorner f \urcorner) = \epsilon' \circ \ulcorner f \urcorner</code>. This is <code class="language-math math-inline">\epsilon' \circ (f \otimes 1) \circ \eta = \operatorname{tr}(f)</code>, by the definition of the name.</p>
+<p><strong>Item 3.</strong> As in item 1, bending the right strand of a morphism <code class="language-math math-inline">A \to \mathbf{1}</code> with <code class="language-math math-inline">\eta'</code> gives an endomorphism <code class="language-math math-inline">g</code> of <code class="language-math math-inline">W</code>, and this is inverse to <code class="language-math math-inline">g \mapsto \epsilon'_g</code>. The value on <code class="language-math math-inline">\ulcorner f \urcorner</code> has <code class="language-math math-inline">f</code> and then <code class="language-math math-inline">g</code> on the closed strand, so it is <code class="language-math math-inline">\operatorname{tr}(g \circ f)</code>.</p>
+<p>If <code class="language-math math-inline">g</code> is an isomorphism, the copairing is drawn by nesting the cup <code class="language-math math-inline">\eta'</code>, with <code class="language-math math-inline">g^{-1}</code> on its right strand, inside the cup <code class="language-math math-inline">\eta</code>. In both snake identities for the pairing, <code class="language-math math-inline">g</code> meets <code class="language-math math-inline">g^{-1}</code> and the strands straighten. Conversely, let the pairing of <code class="language-math math-inline">g</code> be perfect. The pairing of the identity is perfect too, by what was just shown, and the pairing of <code class="language-math math-inline">g</code> is obtained from it by applying <code class="language-math math-inline">g \otimes 1</code> to the first factor. Two perfect pairings of <code class="language-math math-inline">A</code> with itself differ by an isomorphism of the first factor, and only by one morphism. So <code class="language-math math-inline">g \otimes 1</code> is an isomorphism of <code class="language-math math-inline">A</code>. By item 1 there is <code class="language-math math-inline">h</code> with <code class="language-math math-inline">\ulcorner h \urcorner = (g \otimes 1)^{-1} \circ \eta</code>. Then <code class="language-math math-inline">\ulcorner g \circ h \urcorner = \eta = \ulcorner 1 \urcorner</code>, so <code class="language-math math-inline">g \circ h = 1</code>. By the first part of item 3 there is <code class="language-math math-inline">h'</code> with <code class="language-math math-inline">\epsilon'_{h'} = \epsilon' \circ (g \otimes 1)^{-1}</code>. Then <code class="language-math math-inline">\epsilon'_{h' \circ g} = \epsilon' = \epsilon'_1</code>, so <code class="language-math math-inline">h' \circ g = 1</code>. An endomorphism with a right inverse and a left inverse is an isomorphism.</p>
+<p><strong>Item 4.</strong> The caps of <code class="language-math math-inline">V^{\otimes n}</code> are nested: closing <code class="language-math math-inline">W \otimes V</code> means closing <code class="language-math math-inline">V</code> first and then <code class="language-math math-inline">W</code>. If the last strand is closed with an endomorphism <code class="language-math math-inline">k</code> inserted, and the others with <code class="language-math math-inline">g</code> inserted, the result is the closing with <code class="language-math math-inline">g \otimes k</code> inserted. By item 3 a morphism <code class="language-math math-inline">V \otimes V' \to \mathbf{1}</code> is the cap <code class="language-math math-inline">\epsilon'_V</code> with some <code class="language-math math-inline">k \in \mathrm{End}(V)</code> inserted. If <code class="language-math math-inline">k</code> is a scalar <code class="language-math math-inline">c</code>, the morphism is <code class="language-math math-inline">c\,\epsilon'_V</code>, which is the first claim. Now let <code class="language-math math-inline">\kappa_n = c_{n+1}\,\epsilon'_V</code> for every <code class="language-math math-inline">n</code>. On no strands <code class="language-math math-inline">\lambda_0(\ulcorner 1 \urcorner) = 1</code> says <code class="language-math math-inline">\lambda_0 = \epsilon'</code>. By induction on <code class="language-math math-inline">n</code>, <code class="language-math math-inline">\lambda_n = c_1 \cdots c_n\, \epsilon'</code>.</p>
+<p>An empty closed strand contributes the factor <code class="language-math math-inline">\operatorname{tr}(1_V) = d</code>, so <code class="language-math math-inline">\operatorname{tr}(1) = d^{\,n} \cdot 1</code> on <code class="language-math math-inline">V^{\otimes n}</code>, and the normalisation <code class="language-math math-inline">\lambda_n(\ulcorner 1 \urcorner) = 1</code> reads <code class="language-math math-inline">c_1 \cdots c_n\, d^{\,n} \cdot 1 = 1</code> in <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. Therefore</p>
+<pre><code class="language-math math-display">  d^{\,n}\, \lambda_n(\ulcorner f \urcorner) = d^{\,n} c_1 \cdots c_n\, \epsilon'(\ulcorner f \urcorner) = \operatorname{tr}(f).</code></pre>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-is-closed-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/mass-is-closed-trace-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:mass-is-closed-trace</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the mass on an inner endomorphism algebra is the closed trace</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-mass-is-closed-trace</dd>
+<dt>text</dt><dd>mass-is-closed-trace-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

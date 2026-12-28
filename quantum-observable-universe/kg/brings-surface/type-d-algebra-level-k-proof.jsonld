@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-type-d-algebra-level-k",
     "papers/quantum-observable-universe/blocks/prop-separable-algebras-level-k"
   ],
+  "leanRef": "qou:HeckeTemperleyLieb.KirillovOstrik.type_d_algebra_level_k_every_item",
   "text": "type-d-algebra-level-k-proof.md",
   "provenance": "authored"
 }
