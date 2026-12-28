@@ -46,3 +46,5 @@ Next routes:
 - The preregistered mod-p test (H4) failed as written, because the λ = 1/2 point has no partner. Recorded in PREREGISTRATION.md on PR 20405.
 - Literature: the classical recoupling coefficients are Racah polynomials R_y(x; 2k−1, 2k−1, −n−1, 4k+n−1) with λ = −2k (Groenevelt, math/0501511 §2.3). The 4F3 is balanced. No reflection is stated in Groenevelt or in Liskova–Kirillov (hep-th/9212064).
 - Next: test whether a Sears transformation (q-Racah version, Koekoek–Lesky–Swarttouw §14.2) carries k to (1 − n)/2 − k.
+- 2026-12-28 later: the recoupling matrix is a q-Racah ₄φ₃ in base q², with α = β = b^{−λ−1}, γ = b^{−n−1} and δ = b^{n−1−2λ}. This was checked exactly at n = 4 and 5.
+- Two Sears transformations prove the matrix reflection (i, j, λ) ↦ (n − i, n − j, n − 1 − λ). With orthogonality and Jacobi's identity this gives λ = −1, and every integer λ ≤ −1, at every depth, subject to two gaps: (a) a citation or proof of the q-6j identification, with its normalisations nonzero at t = q^n and t = q^{−1}; (b) the written orthogonality. See the audit on PR 20405.
