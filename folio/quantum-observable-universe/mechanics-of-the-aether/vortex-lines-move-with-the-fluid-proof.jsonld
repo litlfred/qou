@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vortex-lines-move-with-the-fluid"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortexLine_flow",
+  "leanRef": "qou:QOU.FluidDynamics.FrozenVortex.vortex_lines_move",
   "text": "vortex-lines-move-with-the-fluid-proof.md",
   "provenance": "authored"
 }
