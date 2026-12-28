@@ -11,9 +11,11 @@ Over any group `G` (§7c). No measured value enters.
 1. **Flip per step is the Stokes cancellation.** A fan of cells around the centre, cell `i` read as
    `h_{i+1} · g_i · h_i⁻¹` (spoke `i+1` out, boundary edge, spoke `i` back: each spoke is used once
    in each orientation), has ordered product `h_n · hol g · h_0⁻¹`; on a closed fan that is a
-   conjugate of the boundary holonomy (corpus `NonabelianStokesTrace.gaugeHol_closed`). If the
+   conjugate of the boundary holonomy (corpus `QOU.BringsSurface.NonabelianStokesTrace.gaugeHol_closed`). If the
    orientation does not flip, so a spoke is used twice the same way, the spokes do not cancel:
-   `noflip_fails` gives an `S₃` example.
+   `noflip_fails` gives an `S₃` example. The flip does not by itself make the leftover trivial:
+   `fan_leftover` shows it is the commutator of the basepoint spoke with the boundary, trivial
+   exactly when they commute (`fan_leftover_eq_one_iff`), and not always (`fan_leftover_ne_one`).
 2. **The fold chain flips** (`QTetFoldRibbon.fold_orientation`); its readout signs alternate and an
    even chain has writhe `0` (`ruleQ_writhe_even`).
 3. **Pure braids have period 3.** The even fold chain `(σ₀σ₁⁻¹)^m` has trivial strand permutation
@@ -33,6 +35,29 @@ of the boundary holonomy, whatever the spoke holonomies are. -/
 theorem fan_stokes {G : Type*} [Group G] (h g : ℕ → G) (n : ℕ) (hc : h n = h 0) :
     hol (gauge h g) n = h 0 * hol g n * (h 0)⁻¹ :=
   gaugeHol_closed h g n hc
+
+/-- **The leftover of a flipped fan is a commutator.** With the cells' ordered product `P` and the
+boundary holonomy `B`, the leftover `P · B⁻¹` equals `h₀ B h₀⁻¹ B⁻¹`. So the flip cancels every
+interior spoke except the basepoint spoke `h₀`, and what is left is its commutator with `B`. -/
+theorem fan_leftover {G : Type*} [Group G] (h g : ℕ → G) (n : ℕ) (hc : h n = h 0) :
+    hol (gauge h g) n * (hol g n)⁻¹ = h 0 * hol g n * (h 0)⁻¹ * (hol g n)⁻¹ := by
+  rw [fan_stokes h g n hc]
+
+/-- **The flip trivialises the leftover exactly when the basepoint spoke commutes with the
+boundary.** In particular when the basepoint spoke is gauged to `1`. Otherwise the leftover is a
+nontrivial commutator, invisible to every class function (trace). -/
+theorem fan_leftover_eq_one_iff {G : Type*} [Group G] (h g : ℕ → G) (n : ℕ) (hc : h n = h 0) :
+    hol (gauge h g) n * (hol g n)⁻¹ = 1 ↔ Commute (h 0) (hol g n) := by
+  rw [fan_leftover h g n hc, mul_inv_eq_one, mul_inv_eq_iff_eq_mul]
+  rfl
+
+/-- A flipped fan whose leftover is not trivial: one spoke carries a transposition, the boundary a
+3-cycle (`S₃`). -/
+theorem fan_leftover_ne_one :
+    ∃ (h g : ℕ → Perm (Fin 3)), h 1 = h 0 ∧
+      hol (QOU.BringsSurface.NonabelianStokesTrace.gauge h g) 1 * (hol g 1)⁻¹ ≠ 1 := by
+  refine ⟨fun _ => swap 0 1, fun _ => swap 0 1 * swap 1 2, rfl, ?_⟩
+  simp only [hol, QOU.BringsSurface.NonabelianStokesTrace.gauge]; decide
 
 /-- Same-orientation cells `h_{i+1} · g_i · h_i` (no flip). -/
 def noflip {G : Type*} [Group G] (h g : ℕ → G) (i : ℕ) : G := h (i + 1) * g i * h i

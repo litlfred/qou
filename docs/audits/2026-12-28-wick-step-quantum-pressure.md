@@ -206,3 +206,11 @@ suggest a definition: folded = hinge orientations alternate. With that definitio
 preregistered): the cause is scale. The Chebyshev rows admit only pure strand blocks (k ∈ 3ℤ).
 Unit steps always leave the feasible set; pure-braid steps V^{±3} give 0 false local minima
 (against 14). Braid-word changes were not tested.
+
+**Does the flip make the central leftover trivial?** (question from a parallel discussion.) Not by
+itself. For a flipped fan the leftover (cell product)·(boundary)⁻¹ is h₀ B h₀⁻¹ B⁻¹, the
+commutator of the basepoint spoke with the boundary holonomy (`fan_leftover`). It is trivial
+exactly when they commute (`fan_leftover_eq_one_iff`), for instance when the basepoint spoke is
+gauged to 1, and an S₃ example shows it need not be (`fan_leftover_ne_one`). Every trace is
+blind to it. This is the 2-dimensional (surface) statement; Yekutieli's 3-dimensional version
+with a crossed module was not formalised here.
