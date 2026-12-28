@@ -9,7 +9,7 @@ tags:
     - cited-result
     - stabilization
 created_at: 2026-12-27T18:41:59Z
-updated_at: 2026-12-27T23:54:46Z
+updated_at: 2026-12-28T00:16:57Z
 parent: qou-5vkl
 ---
 
@@ -153,3 +153,8 @@ InteriorSimplyConnected.lean: simplyConnectedSpace_interiorOpens_of_halfSpace, n
 - Split: slice 4 has Gauge x3, GeodesicUniform x2, CircleMap/EventuallyFar, Cones/IsCompactNrmLe, Punctures/ExistsFill, DiscExists/ExistsDiscMap, WindingBound/IntegrableOnInBall.
 - BLOCKER (design, not math): Legs, Families, TwoFamilies, LinkLe, SmoothApproximation and MeanHelicity feed the Fam structure, whose fields quantify over EVERY point (rho x 0 = x, rho x 1 in W, ...). An on-K lemma cannot produce a Fam. The fix is to make Fam (and exists_legs / exists_moves) quantify over a set S, then instantiate S = orbitsIn g K with nu restricted to S. That touches the Fam chain; it is a refactor, not new mathematics. Next step: measure how many files consume Fam fields.
 - Measured: 21 KhesinClosed files mention Fam.
+
+## 2026-12-28 00:25Z: Fam analysis
+- GaugeOn and GeodesicUniformOn landed (slice 4). Seven of that half's files needed nothing.
+- Fam (Families/AeAffine.lean) is fine for constant paths: they are smooth, spread with C = 1, have speed 0, are equicontinuous, and miss a curve a.e. So Fam itself need not change.
+- The global requirement is in exists_legs: rho x 1 in W for EVERY x. Without compactness, points far from K cannot be routed into W with uniform speed. Plan: exists_legs_on, with legs from x in an open neighbourhood N of K and constant paths elsewhere, and with the Fam property taken for nu.restrict S, S = orbitsIn g K subset N. Then check each downstream consumer of 'rho x 1 in W' (21 files mention Fam) to see whether it needs all x or only nu-a.e. x in S.
