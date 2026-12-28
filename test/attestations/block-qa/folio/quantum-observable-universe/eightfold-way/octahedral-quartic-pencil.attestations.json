@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/octahedral-quartic-pencil",
+    "path": "folio/quantum-observable-universe/eightfold-way/octahedral-quartic-pencil"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2afafbbcbc5f",
+          "ts": "f5d86a6cbc3b",
+          "lean": "8e97b3b41f0b",
+          "lean_statement": "5ae16be8d9f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8fa26cde0f76d39b536f7b846d9d9889e29e72a3",
+        "evidence": "Item 1 invariant_quartic with 2 not a zero divisor; item 2 singular_pow with the same factor 8(t+1)(t+2)(t-2)^2 and exponent 7, smooth_of_isUnit, three singular points; item 3 no_stable_pair, symmetric in v and w."
+      },
+      {
+        "field_hash": {
+          "md": "a22d65642c1b",
+          "ts": "b2b8f2f38525",
+          "lean": "bf0f81d3befc",
+          "lean_statement": "de9959058271"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "da8c88c547c7eee1a0b0f638af445147d285760c",
+        "evidence": "Read after the change: quartic_two and quartic_neg_two give the two factorisations, singular_neg_one the point (1:1:1); the rest is unchanged."
+      }
+    ]
+  }
+}

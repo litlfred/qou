@@ -27,7 +27,7 @@
     "snake-identity",
     "universality"
   ],
-  "leanRef": "qou:QOU.DynamicsOfTheVacuum.TLStrand.e₁_e₂_e₁",
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.TLStrand.tl_relations",
   "text": "tl-relations-from-self-dual-strand.md",
   "leanSource": "tl-relations-from-self-dual-strand.lean",
   "provenance": "authored"

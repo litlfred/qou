@@ -7,6 +7,5 @@ export default remark({
   tags: ["geom", "non-abelian-stokes", "open-problem", "bring-surface"],
   uses: [
     "prop:crossed-module-euler-characteristic",
-    "conj:geom-universality",
   ],
 });

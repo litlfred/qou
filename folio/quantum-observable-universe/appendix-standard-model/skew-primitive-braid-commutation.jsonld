@@ -13,6 +13,9 @@
   "label": "prop:skew-primitive-braid-commutation",
   "kind": "proposition",
   "title": "Skew-primitive coproducts commute with braid generators on any number of strands",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-schur-weyl-duality"
+  ],
   "cites": [
     "references/jimbo1986",
     "references/kassel1995"

@@ -9,8 +9,8 @@ export default conjecture({
     validation: "leanok",
   },
   uses: [
+    "thm:borromean-complement",
     "prop:q-rogers-pentagon-archimedean",
-    "conj:quantum-dilogarithm-stratified",
     "def:quantum-dilogarithm-disambiguation",
     "def:borromean-baryon",
     "prop:atom-word-exists",
@@ -18,7 +18,6 @@ export default conjecture({
   ],
   cites: [
     "pachner1991",
-    "adams1985hyperbolic",
     "faddeev_kashaev1994",
     "kashaev1997",
     "turaev-viro1992",

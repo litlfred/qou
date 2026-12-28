@@ -473,6 +473,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Suslin 1991 ───────────────────────────────────────────────
   { id: "suslin1991" },
+  { id: "loday1976" },
 
   // ── Bloch 2000 ────────────────────────────────────────────────
   { id: "bloch2000" },
@@ -1115,6 +1116,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1995" },
   { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
@@ -1370,6 +1372,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Mostow 1968 (rigidity for hyperbolic manifolds) ───────────
   { id: "mostow1968" },
+
+  // ── Meyerhoff 1986 (Chern–Simons invariant of cusped manifolds) ─
+  { id: "meyerhoff1986" },
 
   // ── Gromov 1982 (Volume and bounded cohomology) ───────────────
   { id: "gromov1982" },
@@ -2889,6 +2894,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "machleidt2001" },
   { id: "kraemer-dissertation" },
   { id: "springer1976" },
+  { id: "garsia-procesi1992" },
+  { id: "deconcini-procesi1981" },
+  { id: "tanisaki1982" },
   { id: "xi2005" },
 
   // ═══════════════════════════════════════════════════════════════
@@ -3269,6 +3277,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
   { id: "leibniz-clarke1717" },
   { id: "temperley-lieb1971" },
+  { id: "bhmv1992" },
   { id: "bhmv1995" },
   { id: "gelfand-naimark1943" },
   { id: "segal1947" },
@@ -3343,6 +3352,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
   { id: "mesland-rennie2024" },
+  { id: "majid2017-hodge-braided-fourier" },
+  { id: "zampini2012-hodge-quantum-spheres" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
@@ -3670,6 +3681,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "quillen1968" },
   { id: "quillen1969" },
   { id: "malcev1949" },
+  { id: "hain1994" },
   { id: "hain1997-malcev" },
   { id: "papadima-suciu2004" },
   { id: "vershik-okounkov2005" },
@@ -4127,6 +4139,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
+  { id: "neshveyev-tuset2010-autoequivalences" },
   { id: "neshveyev-tuset2014-cqg" },
   { id: "roche1990" },
   { id: "soltan2007-bohr" },
@@ -4847,6 +4860,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
   { id: "suarez-alvarez-vivas2015" },
+  { id: "przytycki1999" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

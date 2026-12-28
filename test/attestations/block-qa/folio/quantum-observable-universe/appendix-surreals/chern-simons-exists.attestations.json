@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-surreals/chern-simons-exists",
+    "path": "folio/quantum-observable-universe/appendix-surreals/chern-simons-exists"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75d9f924054b",
+          "ts": "17927c2df96b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "70a5b558c6f1a8e2ef5629c547fca49dfebabf9d",
+        "evidence": "Read against QOU.HyperbolicVolume.Neumann.exists_isChernSimons: hypotheses are 1 isolated in Gamma, torsion-free, finite covolume; conclusion is existence and uniqueness modulo pi^2. The five steps of the proof follow the overview in Neumann/Existence.lean: cusp signs (exists_cusp_normal), cusp model with w (exists_turn_function, exists_cusp_model), section in C^2 without zeros (exists_equivariant_ne_zero, CuspFrame.exists_section), corrected density (FrameField.exists_density), uniqueness (IsChernSimons.exists_sub_eq). The lift from PSL is a citation and is marked so."
+      }
+    ]
+  }
+}

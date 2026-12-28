@@ -595,10 +595,11 @@ theorem frobeniusPartialSum_truncation_and_tail_sensitivity {R : Type*} [CommRin
     apply hnz
     linear_combination heq
 
-/-- Zero-instance premise carrier for `conj:quantum-dilogarithm-stratified` (`qou-reya`,
+/-- Zero-instance premise carrier for a truncation of the quantum dilogarithm by depth (`qou-reya`,
 `selected = "none"`): asserts that the analytic quantum-dilogarithm Markov trace `analyticTrace`
 agrees with the finite `kstar`-truncated Frobenius partial sum of `pairing`, where `pairing k`
-vanishes for all `k > kstar`. Per `AGENTS.md` §3b-cond, **no global instance is declared**. -/
+vanishes for all `k > kstar`. With the infinite product itself as the scalar no truncation
+holds (`prop:dilogarithm-truncation-fails`). Per `AGENTS.md` §3b-cond, **no global instance is declared**. -/
 class QuantumDilogarithmGbDepthStratificationPremise
     {R : Type*} [CommRing R] (analyticTrace : R) (pairing : Nat → R) (kstar : Nat) : Prop where
   vanishes_above_kstar : ∀ k : Nat, kstar < k → pairing k = 0

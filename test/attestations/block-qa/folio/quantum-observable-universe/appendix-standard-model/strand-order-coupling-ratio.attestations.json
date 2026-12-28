@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/strand-order-coupling-ratio",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/strand-order-coupling-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8b3427bc302",
+          "ts": "8ae7d81e3c20",
+          "lean": "66a77f6388e8",
+          "lean_statement": "4279f59112ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "ceec957f113e7b76f85473ecd7e07e92d1211dd5",
+        "evidence": "All six items and the table are conjuncts of StrandOrderMixingAngle.strand_order_coupling_ratio with the same hypotheses; 3T + rYY' gives the five entries; the steps were redone by hand. The exchange reading is worded as a reading.",
+        "notes": "Blind review in two rounds; the faults of the first round were fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "755a8581f22a",
+          "ts": "8ae7d81e3c20",
+          "lean": "320d59042c88",
+          "lean_statement": "d3d349c9a6d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "5ec9fec75b40fbe1b9682bd122730c1f4f38cdfa",
+        "evidence": "All six items and the table are conjuncts of StrandOrderMixingAngle.strand_order_coupling_ratio with the same hypotheses (item 1 now in an associative algebra); 3T + rYY' gives the five entries; the steps were redone by hand.",
+        "notes": "Blind review in three rounds; the last one re-checked item 1 after it was restated for algebra elements."
+      }
+    ]
+  }
+}

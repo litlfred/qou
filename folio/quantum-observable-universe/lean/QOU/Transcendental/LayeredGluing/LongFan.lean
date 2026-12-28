@@ -11,6 +11,8 @@ the layer before it moves with the speed `s`. The slope of the volume is
 the layer before `h`. For the best `s` this is `g' - g + log (1 + exp M) + log (1 + exp (-M))`. By `fan_bound`, `g < log (1 + exp M)`. On the other side,
 `0 ≤ g'` if the next letter is `R`, and `-g' < log (1 + exp (-M))` by `fan_bound` for the mirror image if it is `L`. So the slope is positive.
 
+One layer may be a fold (`P`), whose number stays a quarter turn. For a cyclic word `P` is empty.
+
 Archimedean step: T3 `no_flat_after_fan`
 
 -- Ref: [gueritaud2006] F. Guéritaud, On canonical triangulations of once-punctured torus bundles and two-bridge link complements,
@@ -22,41 +24,47 @@ set_option autoImplicit false
 namespace QOU.Core.LayeredGluing
 
 /-- **No flat layer after `R R` and before `L`** at a maximum of the volume. -/
-theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool} {W U : Fin m → ℝ}
-    (hσ : ∀ i j : Fin m, Relation.ReflTransGen (fun a b => σ a = b) i j) (hW : IsBendMax σ w W)
-    (hU : ∀ i j, 0 < layerAngle σ w Real.pi U i j) (hne : ∃ i, ∀ j, 0 < layerAngle σ w Real.pi W i j)
-    {h : Fin m} (hp : w (σ.symm h) = true) (hq : w h = false) (hpp : w (σ.symm (σ.symm h)) = true) :
+theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Bool} {P : Fin m → Prop} {W U : Fin m → ℝ}
+    (hone : ∀ i j, P i → P j → i = j) (hσ : ∀ i j : Fin m, Relation.ReflTransGen (fun a b => σ a = b) i j) (hW : IsBendMax σ w P W)
+    (hU : ∀ i, ¬ P i → ∀ j, 0 < layerAngle σ w Real.pi U i j) (hUn : ∀ i j, 0 ≤ layerAngle σ w Real.pi U i j) (hUP : ∀ i, P i → U i = Real.pi / 2) (hne : ∃ i, ∀ j, 0 < layerAngle σ w Real.pi W i j)
+    {h : Fin m} (hPh : ¬ P h) (hp : w (σ.symm h) = true) (hq : w h = false) (hpp : w (σ.symm (σ.symm h)) = true) :
     ∀ j, 0 < layerAngle σ w Real.pi W h j := by
   by_contra hflat
   have hsum : ∀ i, layerAngle σ w Real.pi W i 0 + layerAngle σ w Real.pi W i 1 + layerAngle σ w Real.pi W i 2 = Real.pi := fun i => by
     rw [← Fin.sum_univ_three]; exact sum_layerAngle _ _ _
-  have hd := dichotomy_of_max hW hU
-  have iso := fun {i : Fin m} => flat_isolated (i := i) hσ hW.nonneg hd hne
+  have hd := fun i (hi : ¬ P i) => dichotomy_of_max hW hU hUn hUP hi
+  have hP2 : ∀ i, P i → 2 * W i = Real.pi := fun i hi => by rw [hW.fold i hi]; ring
+  have iso := fun {i : Fin m} => flat_isolated (i := i) hone hP2 hσ hW.nonneg hd hne
   have h1 := fun i => (layerAngle_eq (σ := σ) (w := w) Real.pi W i).2.1
   have h2 := fun i => (layerAngle_eq (σ := σ) (w := w) Real.pi W i).2.2
   have hposW : ∀ i, (∀ j, 0 < layerAngle σ w Real.pi W i j) → 0 < W i := fun i hi => by linarith [hi 1, hi 2, h1 i, h2 i]
-  have hd' : ∀ i, (∀ j, 0 < layerAngle σ w Real.pi W i j) ∨ W i = 0 := fun i => or_iff_not_imp_left.2 fun hi => (iso hi).1
-  obtain ⟨hh, -, -, hj, hi⟩ := iso hflat
+  have hd' : ∀ i, ¬ P i → (∀ j, 0 < layerAngle σ w Real.pi W i j) ∨ W i = 0 := fun i hPi => or_iff_not_imp_left.2 fun hi => (iso hPi hi).1
+  obtain ⟨hh, -, -, hj, hi, hPj, hPi⟩ := iso hPh hflat
   -- names: the layers `i`, `h`, `j` and their neighbours
   obtain ⟨i, hieq⟩ : ∃ i, σ.symm h = i := ⟨_, rfl⟩
   obtain ⟨j, hjeq⟩ : ∃ j, σ h = j := ⟨_, rfl⟩
   have hih : σ i = h := by rw [← hieq, Equiv.apply_symm_apply]
   have hjh : σ.symm j = h := by rw [← hjeq, Equiv.symm_apply_apply]
-  rw [hieq] at hp hpp hi
-  rw [hjeq] at hj
+  rw [hieq] at hp hpp hi hPi
+  rw [hjeq] at hj hPj
   have hij : i ≠ j := fun e => by rw [e, hjh, hq] at hpp; exact Bool.false_ne_true hpp
-  have hi' : ∀ k, 0 < layerAngle σ w Real.pi W (σ.symm i) k := by
-    by_contra hf
+  -- a layer that is flat and not a fold
+  let Fl : Fin m → Prop := fun k => ¬ P k ∧ ¬ ∀ l, 0 < layerAngle σ w Real.pi W k l
+  have hi' : ¬ Fl (σ.symm i) := fun hf => by
     have a := hi 1
-    rw [h1, hpp, hp, hih, hh, (iso hf).1] at a
+    rw [h1, hpp, hp, hih, hh, (iso hf.1 hf.2).1] at a
     simp [slopeTerm] at a
+  -- the last two angles of a fold are positive, because its neighbours are not flat
+  have hfold := fun k (hk : P k) => fold_pos_of_flat hone hP2 hσ hW.nonneg hd hne hPh hk
   -- the slopes in the directions that do not change a flat layer
-  have slope : ∀ v : Fin m → ℝ, (∀ k, (¬ ∀ l, 0 < layerAngle σ w Real.pi W k l) → ∀ l, layerAngle σ w 0 v k l = 0) →
-      ∑ k, v k * layerSlope σ w (logSines σ w W) k ≤ 0 := fun v hv => by
-    have := slope_nonpos hW v 0 fun k => by
+  have slope : ∀ v : Fin m → ℝ, (∀ k, P k → v k = 0) → (∀ k, Fl k → ∀ l, layerAngle σ w 0 v k l = 0) →
+      ∑ k, v k * layerSlope σ w (logSines σ w W) k ≤ 0 := fun v hv0 hv => by
+    have := slope_nonpos hW v 0 hv0 fun k => by
       by_cases hk : ∀ l, 0 < layerAngle σ w Real.pi W k l
       · exact .inl ⟨hk, rfl⟩
-      · exact .inr (.inl ⟨hv k hk, rfl⟩)
+      · by_cases hPk : P k
+        · exact .inr (.inl ⟨⟨hPk, hfold k hPk⟩, rfl⟩)
+        · exact .inr (.inr (.inl ⟨hv k ⟨hPk, hk⟩, rfl⟩))
     simpa using this
   have zero : ∀ (v : Fin m → ℝ) k, v k = 0 → v (σ.symm k) = 0 → v (σ k) = 0 → ∀ l, layerAngle σ w 0 v k l = 0 := fun v k a b c l => by
     obtain ⟨e0, e1, e2⟩ := layerAngle_eq (σ := σ) (w := w) 0 v k
@@ -70,13 +78,12 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
   have hWj := hposW j hj
   have hihne : i ≠ h := fun e => by rw [e, hh] at hWi; exact lt_irrefl _ hWi
   have hjhne : j ≠ h := fun e => by rw [e, hh] at hWj; exact lt_irrefl _ hWj
-  have hWne : ∀ {k}, W k ≠ 0 → ∀ l, 0 < layerAngle σ w Real.pi W k l := fun {k} hk => (hd' k).resolve_right hk
   set S := logSines σ w W with hS
   -- a layer between two layers that are not flat is critical
-  have crit : ∀ k, W (σ.symm k) ≠ 0 → W k ≠ 0 → W (σ k) ≠ 0 → layerSlope σ w S k = 0 := fun k a b c => by
+  have crit : ∀ k, ¬ P k → W (σ.symm k) ≠ 0 → W k ≠ 0 → W (σ k) ≠ 0 → layerSlope σ w S k = 0 := fun k hPk a b c => by
     have hv : ∀ r : ℝ, r * layerSlope σ w S k ≤ 0 := fun r => by
-      have := slope (Pi.single k r) fun l hl => by
-        have hl0 := (iso hl).1
+      have := slope (Pi.single k r) (fun l hl => Pi.single_eq_of_ne (fun e => hPk (by rw [← e]; exact hl)) _) fun l hl => by
+        have hl0 := (iso hl.1 hl.2).1
         refine zero _ l (Pi.single_eq_of_ne (fun e => b (by rw [← e]; exact hl0)) _) (Pi.single_eq_of_ne (fun e => c ?_) _) (Pi.single_eq_of_ne (fun e => a ?_) _)
         · rw [← e, Equiv.apply_symm_apply]; exact hl0
         · rw [← e, Equiv.symm_apply_apply]; exact hl0
@@ -84,7 +91,7 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
     linarith [hv 1, hv (-1)]
   have hSh : S h 0 = 0 ∧ S h 1 = 0 ∧ S h 2 = 0 := by
     have a : layerAngle σ w Real.pi W h 0 = Real.pi := by show Real.pi - 2 * W h = _; rw [hh]; ring
-    obtain ⟨b, c⟩ := (hd h).resolve_left hflat
+    obtain ⟨b, c⟩ := (hd h hPh).resolve_left hflat
     have := hsum h
     have hπ := Real.pi_pos
     have b' : layerAngle σ w Real.pi W h 1 = 0 := by rcases b with b | b <;> rcases c with c | c <;> linarith
@@ -101,7 +108,7 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
           exact ⟨n + 1, by rw [Function.iterate_succ_apply, ← e, Equiv.symm_apply_apply, hn]⟩
       obtain ⟨n, hn⟩ := this
       exact ⟨n, by rw [hn, hq]⟩
-    have := fan_bound hW.nonneg hd' (fun k _ _ => crit k) hL hp (by rw [hih, hh]) hWi.ne'
+    have := fan_bound hW.fold hW.nonneg hd' (fun k hk _ _ => crit k hk) hL hp (by rw [hih, hh]) hWi.ne'
     rw [Real.lt_log_iff_exp_lt (by positivity)]
     refine this.trans_eq ?_
     congr 2
@@ -111,18 +118,17 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
   have hbj : -(S j 1 - S j 2) < Real.log (1 + Real.exp (-layerSlope σ w S i)) := by
     cases hqq : w j
     · -- the letters `L L`
-      have hj' : ∀ k, 0 < layerAngle σ w Real.pi W (σ j) k := by
-        by_contra hf
+      have hj' : ¬ Fl (σ j) := fun hf => by
         have a := hj 2
-        rw [h2, hjh, hq, hqq, hh, (iso hf).1] at a
+        rw [h2, hjh, hq, hqq, hh, (iso hf.1 hf.2).1] at a
         simp [slopeTerm] at a
         linarith
       have hsum0 : layerSlope σ w S i + layerSlope σ w S j = 0 := by
         have hv : ∀ r : ℝ, r * (layerSlope σ w S i + layerSlope σ w S j) ≤ 0 := fun r => by
-          have := slope (Pi.single i r + Pi.single j r) fun l hl => by
-            have hl0 := (iso hl).1
-            have li : l ≠ i := fun e => by rw [e] at hl; exact hl hi
-            have lj : l ≠ j := fun e => by rw [e] at hl; exact hl hj
+          have := slope (Pi.single i r + Pi.single j r) (fun l hl => by
+            simp [show l ≠ i from fun e => hPi (e ▸ hl), show l ≠ j from fun e => hPj (e ▸ hl)]) fun l hl => by
+            have li : l ≠ i := fun e => by rw [e] at hl; exact hl.2 hi
+            have lj : l ≠ j := fun e => by rw [e] at hl; exact hl.2 hj
             by_cases hlh : l = h
             · subst hlh
               obtain ⟨e0, e1, e2⟩ := layerAngle_eq (σ := σ) (w := w) (0 : ℝ) (Pi.single i r + Pi.single j r) l
@@ -135,8 +141,8 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
               · simpa using e1
               · simpa using e2
             · have l1 : σ.symm l ≠ i := fun e => hlh (by rw [← hih, ← e, Equiv.apply_symm_apply])
-              have l2 : σ.symm l ≠ j := fun e => hl (by rw [show l = σ j by rw [← e, Equiv.apply_symm_apply]]; exact hj')
-              have l3 : σ l ≠ i := fun e => hl (by rw [show l = σ.symm i by rw [← e, Equiv.symm_apply_apply]]; exact hi')
+              have l2 : σ.symm l ≠ j := fun e => hj' (by rw [show σ j = l by rw [← e, Equiv.apply_symm_apply]]; exact hl)
+              have l3 : σ l ≠ i := fun e => hi' (by rw [show σ.symm i = l by rw [← e, Equiv.symm_apply_apply]]; exact hl)
               have l4 : σ l ≠ j := fun e => hlh (by rw [← hjh, ← e, Equiv.symm_apply_apply])
               exact zero _ l (by simp [li, lj]) (by simp [l1, l2]) (by simp [l3, l4])
           simpa [Pi.single_apply, ite_mul, add_mul, Finset.sum_add_distrib, Finset.sum_ite_eq', mul_add] using this
@@ -157,10 +163,10 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
           exact gen (hσ k h)
         obtain ⟨n, hn⟩ := this
         exact ⟨n, by rw [Equiv.symm_symm, hn]; simp only [hieq, hp, Bool.not_true]⟩
-      have := fan_bound (σ := σ.symm) (w := fun k => !w (σ.symm k)) (W := W) (i := j)
+      have := fan_bound (σ := σ.symm) (w := fun k => !w (σ.symm k)) (W := W) (i := j) hW.fold
         (fun k l => by obtain ⟨a, b, c⟩ := hm k; have := hW.nonneg k; fin_cases l; exacts [a ▸ this 0, b ▸ this 2, c ▸ this 1])
-        (fun k => (hd' k).imp_left fun hk l => by obtain ⟨a, b, c⟩ := hm k; fin_cases l; exacts [a ▸ hk 0, b ▸ hk 2, c ▸ hk 1])
-        (fun k _ _ a b c => by rw [layerSlope_mirror hS']; exact crit k c b a) hL (by simp only [hjh, hq, Bool.not_false]) (by rw [hjh, hh]) hWj.ne'
+        (fun k hk => (hd' k hk).imp_left fun hk l => by obtain ⟨a, b, c⟩ := hm k; fin_cases l; exacts [a ▸ hk 0, b ▸ hk 2, c ▸ hk 1])
+        (fun k hk _ _ a b c => by rw [layerSlope_mirror hS']; exact crit k hk c b a) hL (by simp only [hjh, hq, Bool.not_false]) (by rw [hjh, hh]) hWj.ne'
       rw [Real.lt_log_iff_exp_lt (by positivity), neg_eq_of_add_eq_zero_right hsum0]
       simp only [Equiv.symm_symm, hS'] at this
       rw [neg_sub]
@@ -172,7 +178,7 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
       have a1 := h1 j; have a2 := h2 j
       rw [hjh, hq, hqq, hh] at a1 a2
       simp only [slopeTerm, cond_true, cond_false, sub_zero] at a1 a2
-      have hu : 0 ≤ W (σ j) := by rcases hd' (σ j) with h' | h'; exacts [(hposW _ h').le, h'.ge]
+      have hu : 0 ≤ W (σ j) := by linarith [hW.nonneg (σ j) 1, hW.nonneg (σ j) 2, h1 (σ j), h2 (σ j)]
       have p0 : 2 * W j < Real.pi := by have := hj 0; rw [show layerAngle σ w Real.pi W j 0 = Real.pi - 2 * W j from rfl] at this; linarith
       have p2 := hj 2
       have b2 : 0 < Real.sin (layerAngle σ w Real.pi W j 2) := Real.sin_pos_of_pos_of_lt_pi p2 (by linarith)
@@ -201,14 +207,15 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
       rw [s1, Real.log_div (by positivity) (by positivity), Real.log_mul two_ne_zero hQ0.ne', hlog]
     have b : Real.log (1 - s) = Real.log 2 - Real.log (Q + 1) := by rw [s2, Real.log_div two_ne_zero (by positivity)]
     rw [flatSlope, a, b]; ring
-  have hopen := slope_nonpos hW (Pi.single h 1 + Pi.single i s) (Pi.single h (flatSlope s)) fun k => by
+  have hopen := slope_nonpos hW (Pi.single h 1 + Pi.single i s) (Pi.single h (flatSlope s)) (fun k hk => by
+      simp [show k ≠ h from fun e => hPh (e ▸ hk), show k ≠ i from fun e => hPi (e ▸ hk)]) fun k => by
     by_cases hk : ∀ l, 0 < layerAngle σ w Real.pi W k l
     · exact .inl ⟨hk, Pi.single_eq_of_ne (fun e => hflat (by rw [← e]; exact hk)) _⟩
     · have ki : k ≠ i := fun e => hk (e ▸ hi)
       have kj : k ≠ j := fun e => hk (e ▸ hj)
       by_cases hkh : k = h
       · subst hkh
-        obtain ⟨b, c⟩ := (hd k).resolve_left hk
+        obtain ⟨b, c⟩ := (hd k hPh).resolve_left hk
         have hπ := Real.pi_pos
         have a : layerAngle σ w Real.pi W k 0 = Real.pi := by show Real.pi - 2 * W k = _; rw [hh]; ring
         have := hsum k
@@ -216,14 +223,16 @@ theorem no_flat_after_fan {m : ℕ} {σ : Equiv.Perm (Fin m)} {w : Fin m → Boo
         rw [hieq, hjeq, hp, hq] at e1 e2
         simp only [Pi.add_apply, Pi.single_eq_same, Pi.single_eq_of_ne ki, Pi.single_eq_of_ne ki.symm, Pi.single_eq_of_ne kj.symm,
           Pi.single_eq_of_ne hij.symm, slopeTerm, cond_true, cond_false] at e1 e2
-        refine .inr (.inr ⟨?_, ?_, s, hs, e1.trans (by ring), e2.trans (by ring), Pi.single_eq_same _ _⟩)
+        refine .inr (.inr (.inr ⟨?_, ?_, s, hs, e1.trans (by ring), e2.trans (by ring), Pi.single_eq_same _ _⟩))
         · rcases b with b | b <;> rcases c with c | c <;> linarith
         · rcases b with b | b <;> rcases c with c | c <;> linarith
-      · have l1 : σ.symm k ≠ i := fun e => hkh (by rw [← hih, ← e, Equiv.apply_symm_apply])
+      · by_cases hPk : P k
+        · exact .inr (.inl ⟨⟨hPk, hfold k hPk⟩, Pi.single_eq_of_ne hkh _⟩)
+        have l1 : σ.symm k ≠ i := fun e => hkh (by rw [← hih, ← e, Equiv.apply_symm_apply])
         have l2 : σ.symm k ≠ h := fun e => kj (by rw [← hjeq, ← e, Equiv.apply_symm_apply])
-        have l3 : σ k ≠ i := fun e => hk (by rw [show k = σ.symm i by rw [← e, Equiv.symm_apply_apply]]; exact hi')
+        have l3 : σ k ≠ i := fun e => hi' (by rw [show σ.symm i = k by rw [← e, Equiv.symm_apply_apply]]; exact ⟨hPk, hk⟩)
         have l4 : σ k ≠ h := fun e => ki (by rw [← hieq, ← e, Equiv.symm_apply_apply])
-        exact .inr (.inl ⟨zero _ k (by simp [ki, hkh]) (by simp [l1, l2]) (by simp [l3, l4]), Pi.single_eq_of_ne hkh _⟩)
+        exact .inr (.inr (.inl ⟨zero _ k (by simp [ki, hkh]) (by simp [l1, l2]) (by simp [l3, l4]), Pi.single_eq_of_ne hkh _⟩))
   have hslopeh : layerSlope σ w S h = (S j 1 - S j 2) - (S i 1 - S i 2) := by
     simp only [layerSlope, hieq, hjeq, hp, hq, slopeTerm, cond_true, cond_false, hSh]; ring
   have hopen' : layerSlope σ w S h + s * M + flatSlope s ≤ 0 := by
