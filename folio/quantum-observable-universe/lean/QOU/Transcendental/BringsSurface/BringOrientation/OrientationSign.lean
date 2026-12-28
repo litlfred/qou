@@ -8,11 +8,11 @@ import QOU.Transcendental.BringsSurface.BringOrientation.FifthRoot
 Let `(l², 1, l⁴, l³, l)` be the first corner of the fundamental triangle, with `l⁵ = 1`. Then
 `l = exp (± 2πi/5)`, and the sign determines the sign of the imaginary part of `α/β`.
 
-**Why.** Let `m` be the integral of the form of `x₁` along the third side, and `N` the integral of the form
-of `x₀ + x₄`. The first is real, and `α = m + 2 N`, `β = 5 (N - m)`, `2 Re N = -m`. So the sign of `Im (α/β)` is
-the opposite of the sign of `m Im N`. The real part of `x₀/x₁ + 1/4` and the imaginary part of
-`(x₀ + x₄)/x₁` have no zeros on the side, by the equations of the curve. So their signs at the corner are
-the signs of the integrals.
+**Why.** Let `m` be the integral of the form of `x₁` along the third side, and `N` the integral of
+the form of `x₀ + x₄`. The first is real, and `α = m + 2 N`, `β = 5 (N - m)`, `2 Re N = -m`. So the
+sign of `Im (α/β)` is the opposite of the sign of `m Im N`. The real part of `x₀/x₁ + 1/4` and the
+imaginary part of `(x₀ + x₄)/x₁` have no zeros on the side, by the equations of the curve. So their
+signs at the corner are the signs of the integrals.
 
 Archimedean step: T3 `ChamberIntegrals.sign_im_ratio`
 -/
@@ -21,7 +21,8 @@ set_option autoImplicit false
 
 open Set ComplexConjugate
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Brings.TriangleSides
 
@@ -94,10 +95,14 @@ theorem ChamberIntegrals.sign_im_ratio : ∃ l : ℂ, (∃ c : ℂ, c ≠ 0 ∧
     fun j => by
       rw [← I.side2 (cor 1) c12 j]
       exact I.side0 (cor 1) c10 j
-  have a0 : I.P 3 (cor 1) + I.P 0 (cor 1) = I.α * (((-3 : ℤ) : ℂ) / 3) + I.β * (((6 : ℤ) : ℂ) / 15) := c0 0
-  have a1 : I.P 1 (cor 1) + I.P 1 (cor 1) = I.α * (((2 : ℤ) : ℂ) / 3) + I.β * (((-4 : ℤ) : ℂ) / 15) := c0 1
-  have a2 : I.P 4 (cor 1) + I.P 2 (cor 1) = I.α * (((2 : ℤ) : ℂ) / 3) + I.β * (((-4 : ℤ) : ℂ) / 15) := c0 2
-  have a3 : I.P 0 (cor 1) + I.P 4 (cor 1) = I.α * (((1 : ℤ) : ℂ) / 3) + I.β * (((1 : ℤ) : ℂ) / 15) := c0 3
+  have a0 : I.P 3 (cor 1) + I.P 0 (cor 1) = I.α * (((-3 : ℤ) : ℂ) / 3) + I.β *
+      (((6 : ℤ) : ℂ) / 15) := c0 0
+  have a1 : I.P 1 (cor 1) + I.P 1 (cor 1) = I.α * (((2 : ℤ) : ℂ) / 3) + I.β *
+      (((-4 : ℤ) : ℂ) / 15) := c0 1
+  have a2 : I.P 4 (cor 1) + I.P 2 (cor 1) = I.α * (((2 : ℤ) : ℂ) / 3) + I.β *
+      (((-4 : ℤ) : ℂ) / 15) := c0 2
+  have a3 : I.P 0 (cor 1) + I.P 4 (cor 1) = I.α * (((1 : ℤ) : ℂ) / 3) + I.β *
+      (((1 : ℤ) : ℂ) / 15) := c0 3
   have b0 : conj (I.P 0 (cor 1)) = I.P 3 (cor 1) := c2 0
   have b1 : conj (I.P 1 (cor 1)) = I.P 1 (cor 1) := c2 1
   have b4 : conj (I.P 4 (cor 1)) = I.P 2 (cor 1) := c2 4
@@ -156,6 +161,7 @@ theorem ChamberIntegrals.sign_im_ratio : ∃ l : ℂ, (∃ c : ℂ, c ≠ 0 ∧
     exact neg_neg_of_pos (mul_pos hN' ((mul_pos_iff_of_pos_left h).1 g2))
   · refine Or.inr ⟨e, ?_⟩
     rw [him]
-    exact mul_pos_of_neg_of_neg (neg_neg_of_pos hN') ((mul_pos_iff.1 g2).resolve_left fun k => lt_asymm h k.1).2
+    exact mul_pos_of_neg_of_neg (neg_neg_of_pos hN') ((mul_pos_iff.1 g2).resolve_left fun k =>
+        lt_asymm h k.1).2
 
 end RiemannSurfaceField

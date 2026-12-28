@@ -7,12 +7,13 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.PathIntegral
 /-!
 # Paths through the chambers of a surface
 
-`ChamberTriangulation X` is a triangulation of a space `X` by the 240 chambers. A closed curve of the
-combinatorial surface `sides o` gives a closed path in `X` (`ChamberTriangulation.path`): in each
-chamber it is the segment from the midpoint of the side of entry to the midpoint of the side of exit.
+`ChamberTriangulation X` is a triangulation of a space `X` by the 240 chambers. A closed curve of
+the combinatorial surface `sides o` gives a closed path in `X` (`ChamberTriangulation.path`): in
+each chamber it is the segment from the midpoint of the side of entry to the midpoint of the side of
+exit.
 
-If `v i` is a primitive of a form along the chamber `i`, then the integral of the form along this path
-is the value on the curve of the cochain `diff V`, with `V` the values of `v` at the midpoints
+If `v i` is a primitive of a form along the chamber `i`, then the integral of the form along this
+path is the value on the curve of the cochain `diff V`, with `V` the values of `v` at the midpoints
 (`hasIntegral_path`).
 
 Archimedean step: T2 `ChamberTriangulation.hasIntegral_path`
@@ -31,8 +32,8 @@ open QOU.Core.AngledGluing MathlibExt.FormPrimitive
 namespace RiemannSurfaceField
 
 /-- **A triangulation of `X` by the 240 chambers.** Two points of chambers are the same point of `X`
-exactly when they have the same weights and the chambers have the same vertices where the weights are
-positive. -/
+exactly when they have the same weights and the chambers have the same vertices where the weights
+are positive. -/
 structure ChamberTriangulation (X : Type*) [TopologicalSpace X] where
   /-- The chambers. -/
   T : Fin 240 → C(Tri, X)
@@ -59,7 +60,8 @@ namespace ChamberTriangulation
 variable {X : Type*} [TopologicalSpace X] (K : ChamberTriangulation X) (o : Bool)
 
 theorem nb_eq (i : Fin 240) {e : Fin 3} {t : Tri} (h : t.1 e = 0) : K.T (nb e i) t = K.T i t :=
-  (K.eq_iff _ _ _ _).2 ⟨rfl, fun k hk => wt_nb e k (fun h1 => by rw [h1, h] at hk; exact lt_irrefl _ hk) i⟩
+  (K.eq_iff _ _ _ _).2 ⟨rfl, fun k hk => wt_nb e k (fun h1 => by
+      rw [h1, h] at hk; exact lt_irrefl _ hk) i⟩
 
 /-- The midpoint of a side of a chamber. -/
 noncomputable def point (d : Fin 240 × Fin 3) : X := K.T d.1 (midT d.2)
@@ -78,7 +80,8 @@ noncomputable def walkPath (d : Fin 240 × Fin 3) (b : ℕ → Bool) :
   | N + 1 => (walkPath d b N).trans (K.seg o (b N) _)
 
 /-- **The closed path of a closed curve.** -/
-noncomputable def path {o : Bool} (C : (sides o).Curve) : Path (K.point C.start) (K.point C.start) :=
+noncomputable def path {o : Bool} (C : (sides o).Curve) :
+    Path (K.point C.start) (K.point C.start) :=
   (K.walkPath o C.start C.turns C.length).cast rfl (by rw [C.closed])
 
 variable [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ}

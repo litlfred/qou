@@ -6,9 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Log
 /-!
 # A function that is locally constant modulo a group near a puncture
 
-A punctured disc is connected: it is the image of a half-plane under `z ↦ c + exp z`. So a function on a
-surface that is locally constant modulo a group on a punctured neighbourhood of a point is constant modulo the
-group near that point.
+A punctured disc is connected: it is the image of a half-plane under `z ↦ c + exp z`. So a function
+on a surface that is locally constant modulo a group on a punctured neighbourhood of a point is
+constant modulo the group near that point.
 
 Archimedean step: T2 `exists_eventually_sub_mem`
 -/

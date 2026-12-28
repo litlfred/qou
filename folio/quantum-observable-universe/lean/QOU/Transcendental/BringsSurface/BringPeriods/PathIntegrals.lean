@@ -16,7 +16,8 @@ open unitInterval
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.TriangleSides MathlibExt.FormPrimitive
 

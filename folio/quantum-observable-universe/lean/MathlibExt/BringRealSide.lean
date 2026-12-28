@@ -6,10 +6,9 @@ import Mathlib.Tactic.Linarith
 /-!
 # Points of Bring's curve that are fixed by a reflection
 
-Let `(p + iq, 1, r + is, p - iq, r - is)` be a point of Bring's curve `Σ xᵢ = Σ xᵢ² = Σ xᵢ³ = 0`, with
-`p, q, r, s` in an ordered commutative ring. The three equations are polynomial equations with
-integral coefficients in `p, q, r, s`. They exclude `4 p = -1` and `q = s`.
--/
+Let `(p + iq, 1, r + is, p - iq, r - is)` be a point of Bring's curve `Σ xᵢ = Σ xᵢ² = Σ xᵢ³ = 0`,
+with `p, q, r, s` in an ordered commutative ring. The three equations are polynomial equations with
+integral coefficients in `p, q, r, s`. They exclude `4 p = -1` and `q = s`. -/
 
 set_option autoImplicit false
 

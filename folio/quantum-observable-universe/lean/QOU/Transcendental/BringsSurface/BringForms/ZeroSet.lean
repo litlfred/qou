@@ -5,8 +5,8 @@ import QOU.Transcendental.BringsSurface.BringForms.EventuallyLinearNe
 /-!
 # The zeros of a linear form on Bring's curve
 
-A linear form `Σ aᵢ xᵢ` whose coefficients are not all equal is nonzero near every point of the curve,
-except perhaps at the point itself.
+A linear form `Σ aᵢ xᵢ` whose coefficients are not all equal is nonzero near every point of the
+curve, except perhaps at the point itself.
 
 Archimedean step: T3 `BringSetup.eventually_lin_ne`
 -/
@@ -17,7 +17,8 @@ open Filter Topology
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 namespace RiemannSurfaceField
 

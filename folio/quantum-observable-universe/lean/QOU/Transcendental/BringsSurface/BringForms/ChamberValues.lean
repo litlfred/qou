@@ -4,10 +4,10 @@ import QOU.Transcendental.BringsSurface.BringForms.SideIntegrals
 /-!
 # Primitives of the holomorphic forms on the chambers of Bring's curve
 
-`ChamberIntegrals B` has the primitives of the five coordinate forms along the fundamental triangle and
-its mirror image, with the two numbers `α` and `β`. From these, `val a i` is a primitive of the form with
-the coefficients `a` along the chamber `i`, and it changes across a side of the kind `e` by the
-constant `jmp a i e`, a combination of `α` and `β`.
+`ChamberIntegrals B` has the primitives of the five coordinate forms along the fundamental triangle
+and its mirror image, with the two numbers `α` and `β`. From these, `val a i` is a primitive of the
+form with the coefficients `a` along the chamber `i`, and it changes across a side of the kind `e`
+by the constant `jmp a i e`, a combination of `α` and `β`.
 
 Archimedean step: T2 `ChamberIntegrals.isPrimAlong_val`
 -/
@@ -18,9 +18,11 @@ open Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
-open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive QOU.Brings.TriangleSides
+open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive
+    QOU.Brings.TriangleSides
 
 namespace RiemannSurfaceField
 

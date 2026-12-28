@@ -7,9 +7,9 @@ import QOU.Transcendental.BringsSurface.BringForms.ExistsIntegrals
 # The integrals over the fundamental triangle and its mirror image
 
 Let `P j` and `Q j` be the primitives of the form of the coordinate `xⱼ` along the fundamental
-triangle and along its mirror image, with the value `0` at the corner of order 5. On the two sides at
-this corner they agree up to the reflections. On the third side they differ by constants, and these
-five constants depend linearly on two complex numbers `α` and `β`.
+triangle and along its mirror image, with the value `0` at the corner of order 5. On the two sides
+at this corner they agree up to the reflections. On the third side they differ by constants, and
+these five constants depend linearly on two complex numbers `α` and `β`.
 
 **Why.** On a side the mirror image of the triangle is its image under a permutation, so the two
 primitives differ by a constant there. The five constants are of the two forms `p ∘ s₂ + p ∘ s₅` and
@@ -24,9 +24,11 @@ open Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
-open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive QOU.Brings.TriangleSides
+open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive
+    QOU.Brings.TriangleSides
 
 namespace RiemannSurfaceField
 
@@ -53,8 +55,10 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
   have hsum := B.sum_integrals B.cont hP hP0
   -- the two primitives on a side
   have side : ∀ e : Fin 3, ∀ j : Fin 5, ∀ t t' : Tri, t.1 e = 0 → t'.1 e = 0 →
-      Q j t - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) * P (QOU.Brings.ChamberTable.std e j) t =
-        Q j t' - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) * P (QOU.Brings.ChamberTable.std e j) t' := fun e j t t' ht ht' => by
+      Q j t - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) *
+          P (QOU.Brings.ChamberTable.std e j) t =
+        Q j t' - ((Perm.sign (QOU.Brings.ChamberTable.std e) : ℤ) : ℂ) *
+            P (QOU.Brings.ChamberTable.std e j) t' := fun e j t t' ht ht' => by
     let D := {t : Tri // t.1 e = 0}
     haveI : PreconnectedSpace D := by
       have h1 : Convex ℝ {t : Fin 3 → ℝ | t ∈ Tri ∧ t e = 0} := by
@@ -68,12 +72,14 @@ theorem BringSetup.exists_side_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscret
     have hv : Continuous (Subtype.val : D → Tri) := continuous_subtype_val
     have h1 := (hQ j).comp hv
     have h2 := (B.isPrimAlong_act hP (QOU.Brings.ChamberTable.std e) (Pi.single j 1)).comp hv
-    have h3 : (fun z : Tri => B.S.act (QOU.Brings.ChamberTable.std e) (B.s z)) ∘ (Subtype.val : D → Tri) =
+    have h3 : (fun z : Tri => B.S.act (QOU.Brings.ChamberTable.std e) (B.s z)) ∘ (Subtype.val : D →
+        Tri) =
         (fun t : Tri => B.S.kappa (B.s t)) ∘ (Subtype.val : D → Tri) :=
       funext fun z : D => (B.std e z.1 z.1.2 z.2).symm
     rw [h3] at h2
     have h4 := h1.sub_eq (hk.comp hv) h2 ⟨t, ht⟩ ⟨t', ht'⟩
-    have h5 : ∀ t : Tri, ∑ i, (Pi.single j 1 : Fin 5 → ℂ) (QOU.Brings.ChamberTable.std e i) * P i t = P (QOU.Brings.ChamberTable.std e j) t := by
+    have h5 : ∀ t : Tri, ∑ i, (Pi.single j 1 : Fin 5 → ℂ) (QOU.Brings.ChamberTable.std e i) *
+        P i t = P (QOU.Brings.ChamberTable.std e j) t := by
       intro t
       rw [Finset.sum_eq_single (QOU.Brings.ChamberTable.std e j)]
       · rw [← Perm.mul_apply, std_sq, Perm.one_apply, Pi.single_eq_same, one_mul]

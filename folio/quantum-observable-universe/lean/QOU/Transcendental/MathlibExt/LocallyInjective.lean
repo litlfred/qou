@@ -18,11 +18,13 @@ theorem strict_of_locally_injective {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 
     (h : ∀ c ∈ Ico (0 : ℝ) 1, ∃ U ∈ 𝓝 c, InjOn f (U ∩ Ico 0 1)) :
     (StrictMonoOn f (Ico 0 1) ∧ f 0 < f 1) ∨ (StrictAntiOn f (Ico 0 1) ∧ f 1 < f 0) := by
   have inj : InjOn f (Ico 0 1) := by
-    have key : ∀ a ∈ Ico (0 : ℝ) 1, ∀ b ∈ Ico (0 : ℝ) 1, a < b → f a ≠ f b := fun a ha b hb hab e => by
+    have key : ∀ a ∈ Ico (0 : ℝ) 1, ∀ b ∈ Ico (0 : ℝ) 1, a < b → f a ≠ f b :=
+        fun a ha b hb hab e => by
       obtain ⟨c, hc, hext⟩ := exists_isLocalExtr_Ioo hab
         (hf.mono (Icc_subset_Icc ha.1 hb.2.le)) e
       obtain ⟨U, hU, hinj⟩ := h c ⟨ha.1.trans hc.1.le, hc.2.trans hb.2⟩
-      have hW : ∀ᶠ x in 𝓝 c, x ∈ U ∧ x ∈ Ioo a b := (eventually_mem_set.2 hU).and (Ioo_mem_nhds hc.1 hc.2)
+      have hW : ∀ᶠ x in 𝓝 c, x ∈ U ∧ x ∈ Ioo a b :=
+          (eventually_mem_set.2 hU).and (Ioo_mem_nhds hc.1 hc.2)
       have main : ∀ {p : ℝ → Prop}, (∀ᶠ x in 𝓝 c, p x) →
           ∃ δ > 0, Icc (c - δ) (c + δ) ⊆ U ∩ Ico 0 1 ∧ p (c - δ) ∧ p (c + δ) := fun {p} hp => by
         obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.1 (hW.and hp)
@@ -33,7 +35,8 @@ theorem strict_of_locally_injective {f : ℝ → ℝ} (hf : ContinuousOn f (Icc 
         obtain ⟨⟨h1, h2⟩, -⟩ := hball (hm x hx)
         exact ⟨h1, ha.1.trans h2.1.le, h2.2.trans hb.2⟩
       have no : ∀ δ > 0, Icc (c - δ) (c + δ) ⊆ U ∩ Ico 0 1 →
-          (f (c - δ) < f c ∧ f c < f (c + δ)) ∨ (f c < f (c - δ) ∧ f (c + δ) < f c) := fun δ hδ hs => by
+          (f (c - δ) < f c ∧ f c < f (c + δ)) ∨ (f c < f (c - δ) ∧ f (c + δ) < f c) :=
+              fun δ hδ hs => by
         have hc' : c ∈ Icc (c - δ) (c + δ) := ⟨by linarith, by linarith⟩
         have h1 : c - δ ∈ Icc (c - δ) (c + δ) := ⟨le_rfl, by linarith⟩
         have h2 : c + δ ∈ Icc (c - δ) (c + δ) := ⟨by linarith, le_rfl⟩

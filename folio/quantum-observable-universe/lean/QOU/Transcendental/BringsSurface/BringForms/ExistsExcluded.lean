@@ -13,14 +13,15 @@ open Filter Topology
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open BringEllipticQuotients
 
 namespace RiemannSurfaceField
 
-/-- Near each point of the curve, the coordinates `x₄`, `b` and `y` are nonzero, except perhaps at the
-point. -/
+/-- Near each point of the curve, the coordinates `x₄`, `b` and `y` are nonzero, except perhaps at
+the point. -/
 theorem BringSetup.exists_excluded {X : CompactRiemannSurface} (B : BringSetup X) :
     ∃ S : Set X.X, (∀ p, ∀ᶠ x in 𝓝[≠] p, x ∉ S) ∧
       ∀ x ∉ S, B.F x x 4 ≠ 0 ∧ cb (B.F x x) ≠ 0 ∧ cy (B.F x x) ≠ 0 := by

@@ -6,8 +6,8 @@ import Mathlib.Analysis.Complex.Basic
 /-!
 # Local primitives of a form on a Riemann surface
 
-`IsPrim ω W p`: near `p` the function `W` has the derivative `ω`. Two primitives differ by a constant
-near `p`.
+`IsPrim ω W p`: near `p` the function `W` has the derivative `ω`. Two primitives differ by a
+constant near `p`.
 
 Archimedean step: T2 `IsPrim.eventually_sub_eq`
 -/

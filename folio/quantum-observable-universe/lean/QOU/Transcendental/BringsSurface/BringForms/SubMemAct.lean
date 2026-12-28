@@ -5,8 +5,8 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.FixedPoint
 /-!
 # A primitive modulo a lattice is invariant under a permutation with a fixed point
 
-Let the form with the coefficients `a` be invariant under a permutation of the coordinates that has a
-fixed point on the curve. Then its primitive modulo a group `Λ` is invariant, modulo `Λ`.
+Let the form with the coefficients `a` be invariant under a permutation of the coordinates that has
+a fixed point on the curve. Then its primitive modulo a group `Λ` is invariant, modulo `Λ`.
 
 Archimedean step: T2 `BringSetup.sub_mem_act`
 -/
@@ -17,7 +17,8 @@ open Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open MathlibExt.FormPrimitive QOU.Brings.CurveChambers QOU.Brings.QuinticRoots
 
@@ -43,7 +44,8 @@ theorem BringSetup.sub_mem_act {X : CompactRiemannSurface} (B : BringSetup X) {a
   simp only [← mul_assoc, ha]
 
 /-- Two points whose coordinates, scaled to `x₄ = -1`, agree up to a permutation. -/
-theorem BringSetup.sub_mem_of_comp {X : CompactRiemannSurface} (B : BringSetup X) {Λ : AddSubgroup ℂ}
+theorem BringSetup.sub_mem_of_comp {X : CompactRiemannSurface} (B : BringSetup X) {Λ :
+    AddSubgroup ℂ}
     {u : X.X → ℂ} {σ : Perm (Fin 5)} (h : ∀ x, u (B.S.act σ⁻¹ x) - u x ∈ Λ) {x y : X.X}
     (x4 : B.F x x 4 ≠ 0)
     (e : -(B.F y y 4)⁻¹ • B.F y y = (-(B.F x x 4)⁻¹ • B.F x x) ∘ ⇑σ) : u x - u y ∈ Λ := by

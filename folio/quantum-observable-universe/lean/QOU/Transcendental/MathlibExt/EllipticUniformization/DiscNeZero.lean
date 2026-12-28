@@ -6,8 +6,8 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 /-!
 # The discriminant of a lattice is not zero
 
-With `g₂ = 60 G₄` and `g₃ = 140 G₆`, suppose that `g₂³ = 27 g₃²`. Then `4 x³ - g₂ x - g₃` has a double
-root `e`. At a point where `℘ = e` also `℘' = 0`, and `℘ - e` satisfies the linear equation
+With `g₂ = 60 G₄` and `g₃ = 140 G₆`, suppose that `g₂³ = 27 g₃²`. Then `4 x³ - g₂ x - g₃` has a
+double root `e`. At a point where `℘ = e` also `℘' = 0`, and `℘ - e` satisfies the linear equation
 `d'' = 6 (℘ + e) d`. So `℘` is constant, but `℘` takes every value.
 
 Archimedean step: T2 `IsLattice.disc_ne_zero`
@@ -28,7 +28,8 @@ theorem IsLattice.disc_ne_zero (h : IsLattice ω) :
   intro h0
   haveI := h.countable
   have hUc : IsPreconnected (off ω) := by
-    refine (Set.Countable.isConnected_compl_of_one_lt_rank ?_ (Set.countable_range ω)).isPreconnected
+    refine (Set.Countable.isConnected_compl_of_one_lt_rank ?_
+        (Set.countable_range ω)).isPreconnected
     rw [Complex.rank_real_complex]; norm_num
   obtain ⟨e, h2, h3⟩ : ∃ e : ℂ, 60 * eis ω 4 = 12 * e ^ 2 ∧ 140 * eis ω 6 = -8 * e ^ 3 := by
     obtain ⟨e, he⟩ := IsAlgClosed.exists_pow_nat_eq (5 * eis ω 4) (n := 2) (by norm_num)

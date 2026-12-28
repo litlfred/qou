@@ -6,9 +6,9 @@ import Mathlib.Algebra.Module.Submodule.Lattice
 /-!
 # Integrals of a form modulo a lattice
 
-`IsTorusMap Λ ω u`: the function `u` is locally a primitive of `ω` modulo the group `Λ`. So `u` is a map to
-`ℂ / Λ`, and all integrals of `ω` along closed curves lie in `Λ`. Along a map from a simply connected space,
-`u` lifts to a primitive of `ω`, because the plane covers `ℂ / Λ`.
+`IsTorusMap Λ ω u`: the function `u` is locally a primitive of `ω` modulo the group `Λ`. So `u` is a
+map to `ℂ / Λ`, and all integrals of `ω` along closed curves lie in `Λ`. Along a map from a simply
+connected space, `u` lifts to a primitive of `ω`, because the plane covers `ℂ / Λ`.
 
 Archimedean step: T3 `IsTorusMap.exists_lift`
 -/
@@ -34,7 +34,8 @@ theorem IsPrim.continuousAt {W : X → ℂ} {p : X} (h : IsPrim ω W p) : Contin
   h.self_of_nhds.continuousAt
 
 /-- **A lift along a map from a simply connected space.** -/
-theorem IsTorusMap.exists_lift [SimplyConnectedSpace Z] [LocPathConnectedSpace Z] (hΛ : IsDiscreteGroup Λ)
+theorem IsTorusMap.exists_lift [SimplyConnectedSpace Z] [LocPathConnectedSpace Z] (hΛ :
+    IsDiscreteGroup Λ)
     (h : IsTorusMap Λ ω u) {f : Z → X} (hf : Continuous f) :
     ∃ G : Z → ℂ, Continuous G ∧ IsPrimAlong ω f G ∧ ∀ z, G z - u (f z) ∈ Λ := by
   obtain ⟨ε, hε, hΛ⟩ := hΛ
@@ -54,7 +55,8 @@ theorem IsTorusMap.exists_lift [SimplyConnectedSpace Z] [LocPathConnectedSpace Z
     · exact fun hab => ⟨Multiplicative.ofAdd ⟨a - b, hab⟩, by rw [hsmul]; exact sub_add_cancel a b⟩
   have hcov : IsCoveringMap π := by
     refine MathlibExt.FreeQuotientCovering.isCoveringMap_quotient_of_disjoint fun e =>
-      ⟨Metric.ball e (ε / 2), Metric.isOpen_ball, Metric.mem_ball_self (half_pos hε), fun g v h1 h2 => ?_⟩
+      ⟨Metric.ball e (ε / 2), Metric.isOpen_ball, Metric.mem_ball_self (half_pos hε),
+          fun g v h1 h2 => ?_⟩
     have h3 : ((g.toAdd : Λ) : ℂ) = 0 := by
       refine hΛ _ g.toAdd.2 ?_
       have h4 : ((g.toAdd : Λ) : ℂ) = (g • v - e) - (v - e) := by rw [hsmul]; ring

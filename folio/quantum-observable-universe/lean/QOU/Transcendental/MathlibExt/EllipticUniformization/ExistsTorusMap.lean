@@ -6,13 +6,15 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 /-!
 # A map to an elliptic curve, as a map to the plane modulo a lattice
 
-Let `A`, `B` be functions on a Riemann surface with `B² = 4 A³ - 60 G₄ A - 140 G₆`, outside a set `S` without
-accumulation points, and let `dA = B ω` for a form `ω` with local primitives everywhere. Then there is a
-function `u` that is locally a primitive of `ω` modulo the lattice, with `A = ℘(u)` and `B = ℘'(u)` outside `S`.
+Let `A`, `B` be functions on a Riemann surface with `B² = 4 A³ - 60 G₄ A - 140 G₆`, outside a set
+`S` without accumulation points, and let `dA = B ω` for a form `ω` with local primitives everywhere.
+Then there is a function `u` that is locally a primitive of `ω` modulo the lattice, with `A = ℘(u)`
+and `B = ℘'(u)` outside `S`.
 
-Outside `S` the point `(A, B)` determines `u` modulo the lattice, and `u` is `℘⁻¹(A)` for a local inverse of `℘`.
-Its derivative is `dA / ℘'(u) = ω`. Near a point of `S` the difference of `u` and a primitive of `ω` is locally
-constant modulo the lattice on the punctured disc, so it is constant there, and `u` extends.
+Outside `S` the point `(A, B)` determines `u` modulo the lattice, and `u` is `℘⁻¹(A)` for a local
+inverse of `℘`. Its derivative is `dA / ℘'(u) = ω`. Near a point of `S` the difference of `u` and a
+primitive of `ω` is locally constant modulo the lattice on the punctured disc, so it is constant
+there, and `u` extends.
 
 Archimedean step: T3 `exists_isTorusMap`
 -/
@@ -65,8 +67,10 @@ theorem exists_isTorusMap (hL : IsLattice ω₀) (hω : ∀ p, ∃ W, IsPrim ω 
     have hAc : ContinuousAt A p := (hA p hp).continuousAt
     have hVc : ContinuousAt (fun x => E.symm (A x)) p := (E.continuousAt_symm hpt).comp hAc
     have hwc : ContinuousAt (wp ω₀) (E.symm (A p)) := by rw [hVp]; exact an₀.continuousAt
-    have hdc : ContinuousAt (deriv (wp ω₀)) (E.symm (A p)) := by rw [hVp]; exact an₀.deriv.continuousAt
-    have hdc' : ContinuousAt (fun x => deriv (wp ω₀) (E.symm (A x))) p := hdc.comp (f := fun x => E.symm (A x)) hVc
+    have hdc : ContinuousAt (deriv (wp ω₀)) (E.symm (A p)) := by
+        rw [hVp]; exact an₀.deriv.continuousAt
+    have hdc' : ContinuousAt (fun x => deriv (wp ω₀) (E.symm (A x))) p :=
+        hdc.comp (f := fun x => E.symm (A x)) hVc
     have hoff : ∀ᶠ x in 𝓝 p, E.symm (A x) ∈ off ω₀ :=
       hVc.eventually (by
         show off ω₀ ∈ 𝓝 (E.symm (A p))
@@ -82,7 +86,8 @@ theorem exists_isTorusMap (hL : IsLattice ω₀) (hω : ∀ p, ∃ W, IsPrim ω 
       filter_upwards [hoff, hwp, hsum, hnear p hp] with x a1 a2 a3 a4
       have a5 := hL.deriv_sq a1
       rw [a2, ← hAB x a4] at a5
-      have a6 : (deriv (wp ω₀) (E.symm (A x)) + B x) * (deriv (wp ω₀) (E.symm (A x)) - B x) = 0 := by
+      have a6 : (deriv (wp ω₀) (E.symm (A x)) + B x) * (deriv (wp ω₀) (E.symm (A x)) - B x) =
+          0 := by
         linear_combination a5
       exact sub_eq_zero.1 ((mul_eq_zero.1 a6).resolve_left a3)
     refine ⟨fun x => E.symm (A x), ?_, ?_⟩
@@ -96,7 +101,8 @@ theorem exists_isTorusMap (hL : IsLattice ω₀) (hω : ∀ p, ∃ W, IsPrim ω 
       refine b2.congr_mfderiv ?_
       refine ContinuousLinearMap.ext fun t => ?_
       show ((B x • ω x : TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) t) * (B x)⁻¹ = ω x t
-      rw [ContinuousLinearMap.smul_apply, smul_eq_mul, mul_right_comm, mul_inv_cancel₀ (hB0 x a4), one_mul]
+      rw [ContinuousLinearMap.smul_apply, smul_eq_mul, mul_right_comm, mul_inv_cancel₀ (hB0 x a4),
+          one_mul]
     · filter_upwards [hoff, hwp, hder, hnear p hp] with x a1 a2 a3 a4
       obtain ⟨b1, b2, b3⟩ := hv x a4
       obtain ⟨g, hg⟩ := hL.exists_sub_eq b1 a1 (b2.trans a2.symm) (b3.trans a3.symm)
@@ -109,7 +115,8 @@ theorem exists_isTorusMap (hL : IsLattice ω₀) (hω : ∀ p, ∃ W, IsPrim ω 
     · obtain ⟨W, hW, e⟩ := reg p hp
       exact ⟨W, hW, nhdsWithin_le_nhds e, fun _ => e.self_of_nhds⟩
     obtain ⟨W, hW⟩ := hω p
-    obtain ⟨c, hc⟩ := exists_eventually_sub_mem (Λ := ω₀.range) (g := fun x => v x - W x) (p := p) (by
+    obtain ⟨c, hc⟩ := exists_eventually_sub_mem (Λ := ω₀.range) (g := fun x => v x - W x) (p :=
+        p) (by
       have h1 : ∀ᶠ q in 𝓝[≠] p, IsPrim ω W q := by
         filter_upwards [nhdsWithin_le_nhds hW.eventually_nhds] with q hq using hq
       filter_upwards [h1, hS p] with q hq hqS

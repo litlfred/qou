@@ -4,8 +4,8 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Homothety.ExistsHomo
 # The modular invariant takes every value
 
 Suppose that `j` misses the value `w`. Then `f = 32 E³ - w D`, a form of weight 12, has no zero, and
-`D / f` is an invariant function that tends to `0` at the cusp. An invariant function that is bounded
-at the cusp is constant, so `D / f = 0`. But `D` has no zero.
+`D / f` is an invariant function that tends to `0` at the cusp. An invariant function that is
+bounded at the cusp is constant, so `D / f = 0`. But `D` has no zero.
 
 Archimedean step: T2 `exists_jInv_eq`
 -/
@@ -48,7 +48,8 @@ theorem exists_jInv_eq (w : ℂ) : ∃ τ : ℂ, 0 < τ.im ∧ jInv τ = w := by
     refine h1.congr' ?_
     filter_upwards [eventually_im_pos] with τ h using (serD_nome h).symm
   obtain ⟨c, hc, hE⟩ := tendsto_thE_ne
-  have h0 : Tendsto (fun τ => thD τ / (thE τ ^ 3 - w / 32 * thD τ)) (comap Complex.im atTop) (𝓝 0) := by
+  have h0 : Tendsto (fun τ => thD τ / (thE τ ^ 3 - w / 32 * thD τ)) (comap Complex.im atTop)
+      (𝓝 0) := by
     have := hD.div ((hE.pow 3).sub (hD.const_mul (w / 32))) (by simpa using hc)
     simpa using this
   have hb : ∀ᶠ τ : ℂ in comap Complex.im atTop, ‖thD τ / (thE τ ^ 3 - w / 32 * thD τ)‖ ≤ 1 := by

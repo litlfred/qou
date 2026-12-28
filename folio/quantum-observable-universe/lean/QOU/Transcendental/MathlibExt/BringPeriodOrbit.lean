@@ -8,9 +8,9 @@ import QOU.Transcendental.MathlibExt.EllipticUniformization.JInvOfRange
 
 The Riemann matrices of a curve are the orbit of one of them under `Sp(8, ℤ)`: another symplectic
 basis of the homology changes the matrix by an element of this group. Let `τ₀ P` have the values
-`j(τ₀) = -5 · 29³ / 2⁵` and `j(5 τ₀) = -25/2`, as the period matrix of Bring's curve. Then all matrices
-`τ₁ P` in its orbit have the same two values, and each element of `Sp(8, ℤ)` that maps such a matrix into
-Bring's half-plane stabilizes the half-plane.
+`j(τ₀) = -5 · 29³ / 2⁵` and `j(5 τ₀) = -25/2`, as the period matrix of Bring's curve. Then all
+matrices `τ₁ P` in its orbit have the same two values, and each element of `Sp(8, ℤ)` that maps such
+a matrix into Bring's half-plane stabilizes the half-plane.
 
 Archimedean step: T2 `riemann_matrix_values`
 -/
@@ -96,7 +96,8 @@ theorem smul_polEnd_mem_halfPlane_iff {τ : ℂ} : τ • polEnd ∈ halfPlane I
     have h4 : ∃ r : ℝ, 0 < r ∧ stdH v (polEnd v) = (r : ℂ) := by
       rw [stdH_polC_self]
       simp only [hs]
-      refine ⟨Complex.normSq (v 0) + Complex.normSq (v 1) + Complex.normSq (v 2) + Complex.normSq (v 3) +
+      refine ⟨Complex.normSq (v 0) + Complex.normSq (v 1) + Complex.normSq (v 2) +
+          Complex.normSq (v 3) +
         (Complex.normSq (v 0 + v 1) + Complex.normSq (v 0 + v 2) + Complex.normSq (v 0 - v 3) +
           Complex.normSq (v 1 - v 2) + Complex.normSq (v 1 + v 3) + Complex.normSq (v 2 + v 3)), ?_,
         by push_cast; rfl⟩
@@ -108,7 +109,8 @@ theorem smul_polEnd_mem_halfPlane_iff {τ : ℂ} : τ • polEnd ∈ halfPlane I
       have hsum : 0 < Complex.normSq (v 0) + Complex.normSq (v 1) + Complex.normSq (v 2) +
           Complex.normSq (v 3) := by
         fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] at h3 <;> linarith
-      linarith [n (v 0 + v 1), n (v 0 + v 2), n (v 0 - v 3), n (v 1 - v 2), n (v 1 + v 3), n (v 2 + v 3)]
+      linarith [n (v 0 + v 1), n (v 0 + v 2), n (v 0 - v 3), n (v 1 - v 2), n (v 1 + v 3),
+          n (v 2 + v 3)]
     obtain ⟨r, hr, e⟩ := h4
     have h5 : I * ((star τ - τ) * stdH v (polEnd v)) = ((2 * τ.im * r : ℝ) : ℂ) := by
       rw [e]
@@ -117,8 +119,8 @@ theorem smul_polEnd_mem_halfPlane_iff {τ : ℂ} : τ • polEnd ∈ halfPlane I
     rw [h5]
     exact Complex.zero_lt_real.2 (by positivity)
 
-/-- **All Riemann matrices of Bring's curve in Bring's half-plane** have the same two values of `j`, and
-Theorem 1 of Riera and Rodríguez holds for each of them. -/
+/-- **All Riemann matrices of Bring's curve in Bring's half-plane** have the same two values of `j`,
+and Theorem 1 of Riera and Rodríguez holds for each of them. -/
 theorem riemann_matrix_values {τ₀ τ₁ : ℂ} (h0 : 0 < τ₀.im) (hj : jInv τ₀ = -5 * 29 ^ 3 / 2 ^ 5)
     (hj5 : jInv (5 * τ₀) = -25 / 2) {N : Blocks E} (hN : IsSymplecticFor stdS N)
     (e : act (bc N) (τ₀ • polEnd) = τ₁ • (polEnd : Module.End ℂ (Fin 4 → ℂ))) (h1 : 0 < τ₁.im) :

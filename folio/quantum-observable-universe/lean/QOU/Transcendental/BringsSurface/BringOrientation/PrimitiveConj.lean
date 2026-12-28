@@ -9,8 +9,8 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.ConjPrimitive
 If `G` is a primitive of a coordinate form along a map `f` to Bring's curve, then the complex
 conjugate of `G` is a primitive of the same form along the mirror image of `f`.
 
-**Why.** The form is a coordinate times the residue of the coordinates, and the residue is a rational
-expression with real coefficients in the coordinates and their derivatives.
+**Why.** The form is a coordinate times the residue of the coordinates, and the residue is a
+rational expression with real coefficients in the coordinates and their derivatives.
 
 Archimedean step: T2 `BringSetup.isPrimAlong_conj`
 -/
@@ -21,7 +21,8 @@ open Filter Topology MathlibExt.BringResidueForm Equiv ComplexConjugate
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers MathlibExt.FormPrimitive
 
@@ -84,7 +85,8 @@ theorem BringSetup.isPrimAlong_conj {Z : Type*} [TopologicalSpace Z] {f : Z → 
     have hs : ((Perm.sign π : ℤ) : ℂ) ≠ 0 := left_ne_zero_of_mul hd'
     have hr := B.rnz (B.S.kappa x)
     obtain ⟨c, hc, hc'⟩ := B.S.kappa_spec x
-    have hv : ∀ i, B.F (B.S.kappa x) (B.S.kappa x) i = c * conj (B.F x x i) := fun i => congrFun hc' i
+    have hv : ∀ i, B.F (B.S.kappa x) (B.S.kappa x) i = c * conj (B.F x x i) := fun i =>
+        congrFun hc' i
     have hx0 : B.F x x (π 0) ≠ 0 := fun h => hb (by rw [hv, h, map_zero, mul_zero])
     have hvan : van (B.F (B.S.kappa x) (B.S.kappa x) ∘ π) = c ^ 3 * conj (van (B.F x x ∘ π)) := by
       simp only [van, Function.comp_apply, hv, map_mul, map_sub]

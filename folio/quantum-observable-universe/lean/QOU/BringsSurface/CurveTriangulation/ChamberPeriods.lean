@@ -5,11 +5,10 @@ import QOU.BringsSurface.CurveTriangulation.ChamberPotential
 # The periods of the coordinate forms over the eight curves
 
 The changes of the primitives across the third sides are `α cA / 3 + β cB / 15`, with two numbers
-`α, β` and two integral vectors `cA, cB`, moved by the permutations of the chambers. This file adds up
-these changes along the eight curves (`sum_jump`): the curve `loop o false k` has the period
-`β (a k - a 4)`, and the curve `loop o true k` has the period `± α (5 a k - Σ a)`, for the
-form with the coefficients `a`, where the sign is the orientation.
--/
+`α, β` and two integral vectors `cA, cB`, moved by the permutations of the chambers. This file adds
+up these changes along the eight curves (`sum_jump`): the curve `loop o false k` has the period
+`β (a k - a 4)`, and the curve `loop o true k` has the period `± α (5 a k - Σ a)`, for the form with
+the coefficients `a`, where the sign is the orientation. -/
 
 set_option autoImplicit false
 
@@ -116,7 +115,8 @@ theorem sum_jump (α β : K) (a : Fin 5 → K) (o t : Bool) (k : Fin 4) :
         β / 15 * ((if (leave o t k j).2 = 0 then jz cB c (leave o t k j).1 else 0 : ℤ) : K)) =
       a c * (α / 3 * ((if t then -(3 * (if o then -1 else 1) * (if c = k.castSucc then 4 else -1))
         else 0 : ℤ) : K) + β / 15 * ((if t then 0 else
-          -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) : ℤ) : K)) := fun c => by
+          -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) : ℤ) : K)) :=
+              fun c => by
     rw [← mul_sum, sum_add_distrib, ← mul_sum, ← mul_sum, ← sum_jz_A o t k c, ← sum_jz_B o t k c]
     push_cast
     rfl
@@ -137,7 +137,8 @@ theorem sum_jump (α β : K) (a : Fin 5 → K) (o t : Bool) (k : Fin 4) :
     simp
   · have h4 : ∀ c, a c * (α / 3 * ((-(3 * (if o then -1 else 1) *
         (if c = k.castSucc then 4 else -1)) : ℤ) : K) + β / 15 * ((0 : ℤ) : K)) =
-        -((if o then -1 else 1) * α * (5 * (if c = k.castSucc then a c else 0) - a c)) := fun c => by
+        -((if o then -1 else 1) * α * (5 * (if c = k.castSucc then a c else 0) - a c)) :=
+            fun c => by
       push_cast
       split <;> split <;> field_simp <;> ring
     simp only [if_true, h4]

@@ -4,10 +4,11 @@ import QOU.Core.SurfacePeriods
 /-!
 # Cochains from values on the sides of the triangles
 
-Let `V` be a function on the sides of the triangles of a surface. The cochain `diff V` has on the arc
-from one side of a triangle to another the difference of the two values. It is the integral of a form,
-when `V` has the values of primitives on the triangles. The period of `diff V` over a closed curve is
-minus the sum of the changes `V (cross e) - V e` where the curve crosses the sides `e` (`eval_diff`).
+Let `V` be a function on the sides of the triangles of a surface. The cochain `diff V` has on the
+arc from one side of a triangle to another the difference of the two values. It is the integral of a
+form, when `V` has the values of primitives on the triangles. The period of `diff V` over a closed
+curve is minus the sum of the changes `V (cross e) - V e` where the curve crosses the sides `e`
+(`eval_diff`).
 
 The cochain is closed when the changes around each vertex add up to `0` (`isClosed_diff`).
 -/
@@ -60,7 +61,8 @@ theorem isClosed_diff [Finite D] {V T : D → M}
       simp only [Function.iterate_succ_apply', Function.iterate_minimalPeriod,
         Function.iterate_zero_apply, sub_self] at h3
       exact h3
-    simp only [h1, sum_sub_distrib (f := fun j => T (S.around (S.around^[j] e)) - T (S.around^[j] e))]
+    simp only [h1, sum_sub_distrib (f := fun j => T (S.around (S.around^[j] e)) -
+        T (S.around^[j] e))]
     rw [h2 T, h2 fun e => V (S.rot (S.rot e)), sub_zero]
 
 end Sides

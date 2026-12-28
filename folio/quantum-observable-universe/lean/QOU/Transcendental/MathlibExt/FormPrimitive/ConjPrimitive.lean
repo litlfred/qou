@@ -60,7 +60,8 @@ theorem hasMFDerivAt_conj_comp {W q : X → ℂ} {κ : X → X} {x : X} {A D D' 
     exact (isBigO_self_const_mul hD _ _).trans h2.isBigO
   have h3 : (fun y => W y - W (κ x) - A / D * (q y - q (κ x))) =o[𝓝 (κ x)]
       fun y => q y - q (κ x) := by
-    refine IsLittleO.congr_left ((hW.2.sub (hq.2.const_mul_left (A / D))).trans_isBigO h1) fun y => ?_
+    refine IsLittleO.congr_left ((hW.2.sub (hq.2.const_mul_left (A / D))).trans_isBigO h1)
+        fun y => ?_
     field_simp
     ring
   have h4 := h3.comp_tendsto hκ
@@ -75,7 +76,8 @@ theorem hasMFDerivAt_conj_comp {W q : X → ℂ} {κ : X → X} {x : X} {A D D' 
       simp only [Function.comp_apply]
       rw [hy, e.self_of_nhds, ← map_sub, Complex.norm_conj]
   have h6 : (fun y => q y - q x) =O[𝓝 x] fun y => chartAt ℂ x y - chartAt ℂ x x := by
-    have := hq'.2.isBigO.add (isBigO_const_mul_self D' (fun y => chartAt ℂ x y - chartAt ℂ x x) (𝓝 x))
+    have := hq'.2.isBigO.add (isBigO_const_mul_self D' (fun y =>
+        chartAt ℂ x y - chartAt ℂ x x) (𝓝 x))
     simpa using this
   refine ((h5.trans_isBigO h6).add (hq'.2.const_mul_left (conj (A / D)))).congr_left fun y => ?_
   ring

@@ -5,10 +5,9 @@ import QOU.Core.SurfacePeriods
 # The reversed curve on a triangulated surface
 
 `Curve.reverse` runs through the same segments in the opposite direction. Its periods and its
-intersection numbers are the negatives (`eval_reverse`, `reverse_crossing`, `crossing_reverse`). So a
-symplectic basis stays one when both curves of some of the pairs are reversed
-(`IsSymplecticBasis.signs`).
--/
+intersection numbers are the negatives (`eval_reverse`, `reverse_crossing`, `crossing_reverse`). So
+a symplectic basis stays one when both curves of some of the pairs are reversed
+(`IsSymplecticBasis.signs`). -/
 
 set_option autoImplicit false
 
@@ -29,7 +28,8 @@ def Curve.reverse (C : S.Curve) : S.Curve where
   turns j := !C.turns (C.length - 1 - j)
   length := C.length
   closed := by
-    have h : ∀ j ≤ C.length, walk S.move (S.cross C.start) (fun j => !C.turns (C.length - 1 - j)) j =
+    have h : ∀ j ≤ C.length, walk S.move (S.cross C.start) (fun j =>
+        !C.turns (C.length - 1 - j)) j =
         S.cross (walk S.move C.start C.turns (C.length - j)) := fun j => by
       induction j with
       | zero => intro _; rw [Nat.sub_zero, C.closed]; rfl
@@ -60,7 +60,8 @@ theorem Curve.eval_reverse (C : S.Curve) (c : D → M) : C.reverse.eval c = -C.e
       cases b <;> simp [exit, S.rot_rot_rot]
     rw [arc, arc, Bool.not_not, h2]
     cases b <;> simp [sgn]
-  have h3 : C.eval c = ∑ j ∈ range C.length, S.arc c (C.turns j) (walk S.move C.start C.turns j) := rfl
+  have h3 : C.eval c = ∑ j ∈ range C.length, S.arc c (C.turns j) (walk S.move C.start C.turns j) :=
+      rfl
   have h4 : C.reverse.eval c = ∑ j ∈ range C.length,
       S.arc c (C.reverse.turns j) (walk S.move C.reverse.start C.reverse.turns j) := rfl
   rw [h4, h3, ← sum_range_reflect, ← sum_neg_distrib]

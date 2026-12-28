@@ -8,8 +8,9 @@ import QOU.Transcendental.BringsSurface.BringForms.PeriodGroup
 # The integrals over the eight curves on Bring's curve
 
 `BringSetup.triangulation` is the triangulation of Bring's curve by the images of the fundamental
-triangle and its mirror image. For the form with the coefficients `a`, the integral over the closed path
-of the curve `loop o false k` is `β (a k - a 4)`, and over `loop o true k` it is `± α (5 a k - Σ a)`.
+triangle and its mirror image. For the form with the coefficients `a`, the integral over the closed
+path of the curve `loop o false k` is `β (a k - a 4)`, and over `loop o true k` it is
+`± α (5 a k - Σ a)`.
 
 Archimedean step: T2 `ChamberIntegrals.hasIntegral_loop`
 -/
@@ -20,7 +21,8 @@ open Finset
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Brings.TriangleSides
 

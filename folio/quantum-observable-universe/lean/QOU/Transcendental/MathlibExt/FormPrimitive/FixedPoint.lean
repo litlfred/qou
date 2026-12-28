@@ -7,7 +7,8 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.ExistsLift
 If `φ` preserves the form `ω` and has a fixed point, then a primitive `u` of `ω` modulo `Λ` has the
 same value modulo `Λ` at `x` and at `φ x`.
 
-**Why.** The difference `u ∘ φ - u` is locally constant modulo `Λ`, and it is `0` at the fixed point.
+**Why.** The difference `u ∘ φ - u` is locally constant modulo `Λ`, and it is `0` at the fixed
+point.
 
 Archimedean step: T2 `IsTorusMap.sub_mem_of_fixed`
 -/

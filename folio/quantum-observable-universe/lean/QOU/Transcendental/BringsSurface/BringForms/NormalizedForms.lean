@@ -5,9 +5,10 @@ import QOU.Transcendental.BringsSurface.BringForms.BringSetup
 /-!
 # The normalized basis of the holomorphic forms on Bring's curve
 
-The forms with the coefficients `normCoeff β c`, `c < 4`, are a basis of the holomorphic forms. Over the
-curves with the integrals `β (a k - a 4)` they have the identity matrix, and over the curves with the
-integrals `α (5 a k - Σ a)` they have the matrix `(α / β) P`, `P = 5 - e eᵀ`, `e = (1, -1, -1, 1)`.
+The forms with the coefficients `normCoeff β c`, `c < 4`, are a basis of the holomorphic forms. Over
+the curves with the integrals `β (a k - a 4)` they have the identity matrix, and over the curves
+with the integrals `α (5 a k - Σ a)` they have the matrix `(α / β) P`, `P = 5 - e eᵀ`,
+`e = (1, -1, -1, 1)`.
 
 Archimedean step: T3 `BringSetup.linearIndependent_normCoeff`
 -/
@@ -18,7 +19,8 @@ open Finset
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open BringPolarizationForm
 
@@ -62,7 +64,8 @@ theorem normCoeff_sum {β : ℂ} (hβ : β ≠ 0) (c k : Fin 4) {s α : ℂ} :
     (if rev k then -1 else 1) * (s * (α * (5 * normCoeff β c k.castSucc - ∑ i, normCoeff β c i))) =
       s * α / β * polEnd (Pi.single c 1) k := by
   have h1 : ∑ i, normCoeff β c i = sgn4 c / β := by simp [normCoeff]
-  have h2 : (polEnd (Pi.single c 1) : Fin 4 → ℂ) k = 5 * (if c = k then 1 else 0) - sgn4 c * sgn4 k := by
+  have h2 : (polEnd (Pi.single c 1) : Fin 4 → ℂ) k = 5 * (if c = k then 1 else 0) - sgn4 c *
+      sgn4 k := by
     change polC _ k = _
     fin_cases c <;> fin_cases k <;> simp [polC, sgn4] <;> norm_num
   rw [rev_eq, normCoeff_castSucc, h1, h2]

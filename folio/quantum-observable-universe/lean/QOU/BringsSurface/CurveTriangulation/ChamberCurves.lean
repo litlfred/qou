@@ -7,8 +7,8 @@ import QOU.Core.SurfaceSideValues
 
 `sides o` is the surface of the 240 chambers as a set of triangles with glued sides, with the
 orientation `o`. The curves `loopA o k` and `loopB o k`, `k < 4`, pass through 36 and 44 chambers.
-They have the intersection numbers of a symplectic basis: `loopA o k` meets `loopB o k` once, and all
-other intersection numbers are `0` (`crossing_AB`, `crossing_AA`, `crossing_BB`; the function
+They have the intersection numbers of a symplectic basis: `loopA o k` meets `loopB o k` once, and
+all other intersection numbers are `0` (`crossing_AB`, `crossing_AA`, `crossing_BB`; the function
 `crossing` is twice the intersection number).
 
 The curves are tables: `enT` has the sides of entry, `exT` the sides of exit, `thT` the third sides,

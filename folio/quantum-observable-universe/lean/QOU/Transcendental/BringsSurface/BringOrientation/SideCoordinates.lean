@@ -6,9 +6,10 @@ import QOU.Transcendental.BringsSurface.BringForms.BringSetup
 /-!
 # The coordinates on a side of the fundamental triangle
 
-On the third side of the fundamental triangle the complex conjugation is the permutation `(0 3)(2 4)` of
-the coordinates. So with `x₁ = 1` the coordinates are `z, 1, w, z̄, w̄`. The coordinate `x₁` vanishes only
-at the second corner. At the first corner the coordinates are the powers of a fifth root of unity.
+On the third side of the fundamental triangle the complex conjugation is the permutation
+`(0 3)(2 4)` of the coordinates. So with `x₁ = 1` the coordinates are `z, 1, w, z̄, w̄`. The
+coordinate `x₁` vanishes only at the second corner. At the first corner the coordinates are the
+powers of a fifth root of unity.
 
 Archimedean step: T3 `BringSetup.exists_side_coordinates`
 -/
@@ -17,9 +18,11 @@ set_option autoImplicit false
 
 open Equiv ComplexConjugate
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
-open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Brings.QuinticRoots QOU.Brings.TriangleSides
+open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Brings.QuinticRoots
+    QOU.Brings.TriangleSides
 
 open BringRealSide
 
@@ -73,7 +76,8 @@ theorem BringSetup.exists_side_coordinates {t : Fin 3 → ℝ} (ht : t ∈ Tri) 
     simp only [Complex.add_re, Complex.conj_re, Complex.one_re, Complex.zero_re] at this
     linear_combination this
   · have := congrArg Complex.re b2
-    simp only [pow_two, Complex.add_re, Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.one_re,
+    simp only [pow_two, Complex.add_re, Complex.mul_re, Complex.conj_re, Complex.conj_im,
+        Complex.one_re,
       Complex.one_im, Complex.zero_re] at this
     linear_combination this
   · have := congrArg Complex.re b3

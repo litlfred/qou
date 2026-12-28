@@ -15,7 +15,8 @@ open Filter Topology MathlibExt.BringResidueForm
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open MathlibExt.ModularInvariantOrbits MathlibExt.FormPrimitive BringEllipticQuotients
 
@@ -34,12 +35,15 @@ theorem exists_elliptic_A {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding 
       ∃ u : X.X → ℂ, IsTorusMap ((AddMonoidHom.mulLeft l).comp (per τ)).range (form F r coeffA) u ∧
         ∀ x ∉ S, u x ∈ off ((AddMonoidHom.mulLeft l).comp (per τ)) ∧
           wp ((AddMonoidHom.mulLeft l).comp (per τ)) (u x) = (cb (F x x) / F x x 4) ^ 2 + 10 / 3 ∧
-          deriv (wp ((AddMonoidHom.mulLeft l).comp (per τ))) (u x) = -(8 * cb (F x x) * cy (F x x)) / F x x 4 ^ 3 := by
+          deriv (wp ((AddMonoidHom.mulLeft l).comp (per τ))) (u x) =
+              -(8 * cb (F x x) * cy (F x x)) / F x x 4 ^ 3 := by
   have hq : ∀ x ∉ S, HasMFDerivAt 𝓘(ℂ) 𝓘(ℂ) (fun x => cb (F x x) / F x x 4) x
-      ((2 * cy (F x x) * cb (F x x) * r x / F x x 4 ^ 2) • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) := fun x hx => by
+      ((2 * cy (F x x) * cb (F x x) * r x / F x x 4 ^ 2) • ContinuousLinearMap.id ℂ ℂ :
+          ℂ →L[ℂ] ℂ) := fun x hx => by
     obtain ⟨h4, hb, -⟩ := hS0 x hx
     have h1 := hasMFDerivAt_ratio hF cbL (LinearMap.proj 4) (p := x) h4
-    refine h1.congr_mfderiv (congrArg (fun c : ℂ => (c • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ)) ?_)
+    refine h1.congr_mfderiv (congrArg (fun c : ℂ =>
+        (c • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ)) ?_)
     have h2 := minor_cb (hr x)
     simp only [cbL_apply, LinearMap.proj_apply]
     field_simp
@@ -54,13 +58,16 @@ theorem exists_elliptic_A {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding 
     obtain ⟨h4, hb, hy⟩ := hS0 x hx
     have c : ∀ e : (Fin 5 → ℂ) →ₗ[ℂ] ℂ, ContinuousAt (fun x => e (F x x) / F x x 4) x := fun e =>
       (hasMFDerivAt_ratio hF e (LinearMap.proj 4) h4).continuousAt
-    refine ((continuousAt_const (y := (-8 : ℂ))).mul (((c cbL).mul (c ((LinearMap.proj 0 : (Fin 5 → ℂ) →ₗ[ℂ] ℂ) - LinearMap.proj 1))).mul
+    refine ((continuousAt_const (y :=
+        (-8 : ℂ))).mul (((c cbL).mul (c ((LinearMap.proj 0 : (Fin 5 → ℂ) →ₗ[ℂ] ℂ) -
+        LinearMap.proj 1))).mul
       (c ((LinearMap.proj 2 : (Fin 5 → ℂ) →ₗ[ℂ] ℂ) - LinearMap.proj 3)))).congr
       (Eventually.of_forall fun x => ?_)
     simp only [cbL_apply, LinearMap.sub_apply, LinearMap.proj_apply, cy]
     ring
   have k2 : ∀ x ∉ S, (-(8 * cb (F x x) * cy (F x x)) / F x x 4 ^ 3) ^ 2 =
-      4 * ((cb (F x x) / F x x 4) ^ 2 + 10 / 3) ^ 3 - 100 / 3 * ((cb (F x x) / F x x 4) ^ 2 + 10 / 3) - 11800 / 27 := by
+      4 * ((cb (F x x) / F x x 4) ^ 2 + 10 / 3) ^ 3 - 100 / 3 *
+          ((cb (F x x) / F x x 4) ^ 2 + 10 / 3) - 11800 / 27 := by
     intro x hx
     obtain ⟨h4, hb, hy⟩ := hS0 x hx
     have e := genus_two (by norm_num) (hv x)
@@ -70,12 +77,14 @@ theorem exists_elliptic_A {F : X.X → X.X → Fin 5 → ℂ} (hF : IsEmbedding 
       ((-(8 * cb (F x x) * cy (F x x)) / F x x 4 ^ 3) • form F r coeffA x) := by
     intro x hx
     obtain ⟨h4, hb, hy⟩ := hS0 x hx
-    have h7 : HasDerivAt (fun z : ℂ => z ^ 2 + 10 / 3) (2 * (cb (F x x) / F x x 4)) (cb (F x x) / F x x 4) := by
+    have h7 : HasDerivAt (fun z : ℂ =>
+        z ^ 2 + 10 / 3) (2 * (cb (F x x) / F x x 4)) (cb (F x x) / F x x 4) := by
       have := ((hasDerivAt_id (cb (F x x) / F x x 4)).pow 2).add_const (10 / 3 : ℂ)
       simpa [mul_assoc] using this
     refine (h7.hasFDerivAt.hasMFDerivAt.comp x (hq x hx)).congr_mfderiv ?_
     refine ContinuousLinearMap.ext_ring (R₁ := ℂ) (M₁ := ℂ) ?_
-    show ((2 * cy (F x x) * cb (F x x) * r x / F x x 4 ^ 2) * 1) * (2 * (cb (F x x) / F x x 4)) = _ * (((∑ i, coeffA i * F x x i) * r x) * 1)
+    show ((2 * cy (F x x) * cb (F x x) * r x / F x x 4 ^ 2) * 1) * (2 * (cb (F x x) / F x x 4)) =
+        _ * (((∑ i, coeffA i * F x x i) * r x) * 1)
     rw [Fin.sum_univ_five]
     simp only [coeffA, Matrix.cons_val, cb]
     ring

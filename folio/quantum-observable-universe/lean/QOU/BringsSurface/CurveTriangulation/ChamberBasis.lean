@@ -6,10 +6,9 @@ import QOU.BringsSurface.CurveTriangulation.ChamberPotential
 # The eight curves are a symplectic basis
 
 A closed cochain on the chambers is the cochain of differences of a function on the sides, since the
-values in each chamber add up to `0`. Around the corners it is the change of a function on the corners. So
-`exists_potential_of_loops` applies, and a closed cochain without periods over the eight curves has no
-periods.
--/
+values in each chamber add up to `0`. Around the corners it is the change of a function on the
+corners. So `exists_potential_of_loops` applies, and a closed cochain without periods over the eight
+curves has no periods. -/
 
 set_option autoImplicit false
 
@@ -25,7 +24,8 @@ theorem around_sides (o : Bool) (i : Fin 240) (e : Fin 3) :
   have h2 : ∀ x, ((sides o).rot x) = (x.1, if sg x.1 = o then x.2 + 1 else x.2 + 2) := fun _ => rfl
   rw [Sides.around, h2, h2]
   change (nb (if sg i = o then e + 1 else e + 2) i,
-    if sg (nb (if sg i = o then e + 1 else e + 2) i) = o then (if sg i = o then e + 1 else e + 2) + 1
+    if sg (nb (if sg i = o then e + 1 else e + 2) i) = o then (if sg i = o then e + 1 else e + 2) +
+        1
       else (if sg i = o then e + 1 else e + 2) + 2) = _
   rw [sg_nb]
   cases o <;> cases sg i <;> simp [h1]
@@ -51,13 +51,15 @@ theorem sum_loop_of {J : Fin 240 → Fin 3 → R} (o : Bool) (hn : ∀ i f, J (n
   cases o
   · exact h
   cases t
-  · have h1 : ∀ k, ∀ j < len false, leave false false k j = leave true false k j := by decide +kernel
+  · have h1 : ∀ k, ∀ j < len false, leave false false k j = leave true false k j := by
+      decide +kernel
     rw [← h]
     exact sum_congr rfl fun j hj => by rw [h1 k j (mem_range.1 hj)]
   · have h1 : ∀ k, ∀ j < len true, leave false true k (len true - 1 - j) =
         (nb (leave true true k j).2 (leave true true k j).1, (leave true true k j).2) := by
       decide +kernel
-    have h2 : ∑ j ∈ range (len true), J (leave false true k (len true - 1 - j)).1 (leave false true k (len true - 1 - j)).2 =
+    have h2 : ∑ j ∈ range (len true),
+        J (leave false true k (len true - 1 - j)).1 (leave false true k (len true - 1 - j)).2 =
         -∑ j ∈ range (len true), J (leave true true k j).1 (leave true true k j).2 := by
       rw [← sum_neg_distrib]
       exact sum_congr rfl fun j hj => by rw [h1 k j (mem_range.1 hj), hn]

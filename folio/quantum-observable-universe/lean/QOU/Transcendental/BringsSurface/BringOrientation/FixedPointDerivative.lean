@@ -4,11 +4,11 @@ import QOU.Transcendental.BringsSurface.BringForms.BringSetup
 /-!
 # The derivative of a symmetry at a fixed point
 
-Let an even permutation `g` fix the point `p` of Bring's curve, and let it multiply the coordinates of
-`p` by `l`. Then the derivative of the symmetry at `p` is the multiplication by `l`.
+Let an even permutation `g` fix the point `p` of Bring's curve, and let it multiply the coordinates
+of `p` by `l`. Then the derivative of the symmetry at `p` is the multiplication by `l`.
 
-**Why.** The symmetry permutes the coordinate forms, so it multiplies the values of all forms at `p` by
-`l`, and some form is not zero at `p`.
+**Why.** The symmetry permutes the coordinate forms, so it multiplies the values of all forms at `p`
+by `l`, and some form is not zero at `p`.
 
 Archimedean step: T2 `BringSetup.hasMFDerivAt_act`
 -/
@@ -19,7 +19,8 @@ open Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 namespace RiemannSurfaceField
 
@@ -46,7 +47,8 @@ theorem BringSetup.hasMFDerivAt_act {g : Perm (Fin 5)} (hg : Perm.sign g = 1) {p
     rw [← hl, ← Equiv.sum_comp g⁻¹]
     simp [Pi.single_apply]
   rw [hp, hg, h4] at h3
-  simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+  simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+      if_true,
     Units.val_one, Int.cast_one, mul_one] at h3
   show m = l * 1
   refine mul_left_cancel₀ (mul_ne_zero hj (B.rnz p)) ?_

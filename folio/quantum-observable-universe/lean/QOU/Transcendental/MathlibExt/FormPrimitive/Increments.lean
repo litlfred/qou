@@ -6,9 +6,9 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.Along
 /-!
 # The increments of two primitives near a point
 
-Let `W` and `W₁` be primitives of two holomorphic forms near a point `p`, with the ratio `ρ` of the forms
-at `p`, and the second form nonzero at `p`. Then `W x - W y` is `ρ (W₁ x - W₁ y)` up to a smaller error,
-for `x, y` near `p`, and `W₁` is injective near `p`.
+Let `W` and `W₁` be primitives of two holomorphic forms near a point `p`, with the ratio `ρ` of the
+forms at `p`, and the second form nonzero at `p`. Then `W x - W y` is `ρ (W₁ x - W₁ y)` up to a
+smaller error, for `x, y` near `p`, and `W₁` is injective near `p`.
 
 Archimedean step: T2 `IsPrim.increments`
 -/
@@ -25,7 +25,8 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {ω ω₁ : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {W W₁ : X → ℂ} {p : X} {a ρ : ℂ}
 
 /-- A primitive has a strict derivative in the chart. -/
-theorem IsPrim.isLittleO (h : IsPrim ω W p) (ha : ω p = (a • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ)) :
+theorem IsPrim.isLittleO (h : IsPrim ω W p) (ha : ω p = (a • ContinuousLinearMap.id ℂ ℂ :
+    ℂ →L[ℂ] ℂ)) :
     (fun q : X × X => W q.1 - W q.2 - a * (chartAt ℂ p q.1 - chartAt ℂ p q.2)) =o[𝓝 (p, p)]
       fun q => chartAt ℂ p q.1 - chartAt ℂ p q.2 := by
   set c := chartAt ℂ p with hc
@@ -43,7 +44,8 @@ theorem IsPrim.isLittleO (h : IsPrim ω W p) (ha : ω p = (a • ContinuousLinea
     rw [ha] at h1
     have h2 := h1.2
     simp only [writtenInExtChartAt, extChartAt, mfld_simps, hasFDerivWithinAt_univ] at h2
-    have h3 : HasDerivAt (fun z => W (c.symm z)) ((a • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) 1) (c p) :=
+    have h3 : HasDerivAt (fun z => W (c.symm z)) ((a • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) 1)
+        (c p) :=
       HasFDerivAt.hasDerivAt h2
     simpa using h3
   have h1 := han.hasStrictFDerivAt

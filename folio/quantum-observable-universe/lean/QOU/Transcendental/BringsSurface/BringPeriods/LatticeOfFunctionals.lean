@@ -49,7 +49,8 @@ theorem jacLattice_le {τ : ℂ} {H : AddSubgroup (Fin 4 → ℂ)}
     have h2 : ∀ k, (m k • (fun c => if c = k then (1 : ℂ) else 0) +
         n k • fun c => τ * (polEnd (Pi.single c 1) : Fin 4 → ℂ) k) i =
         ((m k * (if i = k then 1 else 0) : ℤ) : ℂ) +
-          ((n k * ((if i = k then 5 else 0) - bringSigns i * bringSigns k) : ℤ) : ℂ) * τ := fun k => by
+          ((n k * ((if i = k then 5 else 0) - bringSigns i * bringSigns k) : ℤ) : ℂ) * τ :=
+              fun k => by
       show m k • (if i = k then (1 : ℂ) else 0) + n k • (τ * _) = _
       rw [polEnd_single, zsmul_eq_mul, zsmul_eq_mul]
       push_cast
@@ -58,7 +59,8 @@ theorem jacLattice_le {τ : ℂ} {H : AddSubgroup (Fin 4 → ℂ)}
     congr 3
     · simp
     · rw [pol_apply]
-      simp only [mul_sub, sum_sub_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ, if_true, sum_mul]
+      simp only [mul_sub, sum_sub_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ, if_true,
+          sum_mul]
       congr 1
       · push_cast; ring
       · exact sum_congr rfl fun j _ => by ring
@@ -82,7 +84,8 @@ theorem mem_jacLattice_of_functionals {τ : ℂ} (hτ : 0 < τ.im) {v : Fin 4 �
       · exact ⟨0, by simp [e]⟩
     · refine ⟨0, ?_⟩
       rw [sum_eq_single k (fun c _ hc => by rw [Pi.single_eq_of_ne hc, zero_mul]) (by simp),
-        Pi.single_eq_same, polEnd_single, ← mul_assoc, ← Complex.ofReal_intCast, Complex.re_mul_ofReal, r1,
+        Pi.single_eq_same, polEnd_single, ← mul_assoc, ← Complex.ofReal_intCast,
+            Complex.re_mul_ofReal, r1,
         zero_mul, Int.cast_zero]
   -- the coordinates along `τ P ℤ⁴`
   set w : ℂ := ⟨0, -(1 / τ.im)⟩ with hw
@@ -90,7 +93,8 @@ theorem mem_jacLattice_of_functionals {τ : ℂ} (hτ : 0 < τ.im) {v : Fin 4 �
     rw [hw, Complex.mul_re]; field_simp; ring
   have hn : ∀ k, ∃ n : ℤ, (∑ c, ((if k = c then 1 else 0) + bringSigns k * bringSigns c : ℤ) *
       (v c).im) / (5 * τ.im) = n := fun k => by
-    have h1 := h (fun c => w * ((((if k = c then 1 else 0) + bringSigns k * bringSigns c : ℤ) / 5 : ℝ) : ℂ))
+    have h1 := h (fun c =>
+        w * ((((if k = c then 1 else 0) + bringSigns k * bringSigns c : ℤ) / 5 : ℝ) : ℂ))
       (fun j => ⟨0, by rw [Complex.re_mul_ofReal, hw]; simp⟩) fun j => ?_
     · obtain ⟨n, e⟩ := h1
       refine ⟨n, ?_⟩
@@ -100,7 +104,8 @@ theorem mem_jacLattice_of_functionals {τ : ℂ} (hτ : 0 < τ.im) {v : Fin 4 �
       field_simp
       ring
     · refine ⟨if k = j then 1 else 0, ?_⟩
-      have e : ∑ c, w * ((((if k = c then 1 else 0) + bringSigns k * bringSigns c : ℤ) / 5 : ℝ) : ℂ) *
+      have e : ∑ c, w * ((((if k = c then 1 else 0) + bringSigns k * bringSigns c : ℤ) / 5 : ℝ) :
+          ℂ) *
           (τ * (polEnd (Pi.single c 1) : Fin 4 → ℂ) j) =
           w * τ * (((if k = j then 1 else 0 : ℤ) : ℝ) : ℂ) := by
         simp only [polEnd_single, Fin.sum_univ_four]

@@ -7,10 +7,10 @@ import QOU.Transcendental.MathlibExt.EllipticUniformization.DiscNeZero
 
 With `g₂ = 60 G₄` and `g₃ = 140 G₆`: `j (g₂³ - 27 g₃²) = 1728 g₂³`.
 
-`G₄` is a multiple of `E`, and `G₆²` is a combination `b E³ + c D`, so `g₂³ - 27 g₃² = α E³ + β D`. If `α`
-were not zero, the ratio `E³ / D` would take the value `-β / α`, because `j` takes every value, and there the
-discriminant of a lattice would be zero. So `α = 0`. At `τ = i` the sum `G₆` is zero and `E³ = 54 D` by
-Jacobi's identity, so `c = -54 b`.
+`G₄` is a multiple of `E`, and `G₆²` is a combination `b E³ + c D`, so `g₂³ - 27 g₃² = α E³ + β D`.
+If `α` were not zero, the ratio `E³ / D` would take the value `-β / α`, because `j` takes every
+value, and there the discriminant of a lattice would be zero. So `α = 0`. At `τ = i` the sum `G₆` is
+zero and `E³ = 54 D` by Jacobi's identity, so `c = -54 b`.
 
 Archimedean step: T2 `jInv_mul_disc`
 -/
@@ -33,12 +33,14 @@ theorem jInv_mul_disc {τ : ℂ} (h : 0 < τ.im) :
   have hEI : thE I ^ 3 = 54 * thD I := by
     have h2 : th2 I = th4 I := by
       have := th2_inv I_ne_zero
-      rwa [show -1 / I = I by rw [div_eq_iff I_ne_zero, I_mul_I], neg_mul, I_mul_I, neg_neg, one_cpow,
+      rwa [show -1 / I = I by rw [div_eq_iff I_ne_zero, I_mul_I], neg_mul, I_mul_I, neg_neg,
+          one_cpow,
         div_one, one_mul] at this
     have h3 := jacobi_quartic hI
     rw [h2] at h3
     simp only [thE, thD]
-    rw [h2, mul_pow, mul_pow, show th3 I ^ 8 = (2 * th4 I ^ 4) ^ 2 by rw [← two_mul] at h3; rw [h3]; ring]
+    rw [h2, mul_pow, mul_pow, show th3 I ^ 8 = (2 * th4 I ^ 4) ^ 2 by
+        rw [← two_mul] at h3; rw [h3]; ring]
     ring
   have h6I : eis (per I) 6 = 0 := by
     have := (isForm_eis (k := 6) (by norm_num)).inv I hI

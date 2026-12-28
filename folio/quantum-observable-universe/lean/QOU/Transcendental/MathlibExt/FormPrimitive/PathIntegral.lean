@@ -23,7 +23,8 @@ namespace MathlibExt.FormPrimitive
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {x y z : X} {c d : ℂ}
 
-theorem IsPrim.add_const {W : X → ℂ} (h : IsPrim ω W x) (c : ℂ) : IsPrim ω (fun x => W x + c) x := by
+theorem IsPrim.add_const {W : X → ℂ} (h : IsPrim ω W x) (c : ℂ) : IsPrim ω (fun x =>
+    W x + c) x := by
   filter_upwards [h] with y hy
   have := hy.add (hasMFDerivAt_const (I := 𝓘(ℂ)) (I' := 𝓘(ℂ)) c y)
   rwa [add_zero] at this
@@ -38,10 +39,12 @@ theorem HasIntegral.refl (hω : ∃ W, IsPrim ω W x) : HasIntegral ω (Path.ref
   obtain ⟨W, hW⟩ := hω
   exact ⟨fun _ => W x, fun _ => ⟨W, hW, Eventually.of_forall fun _ => rfl⟩, sub_self _⟩
 
-theorem HasIntegral.cast {x' y' : X} {γ : Path x y} (h : HasIntegral ω γ c) (hx : x' = x) (hy : y' = y) :
+theorem HasIntegral.cast {x' y' : X} {γ : Path x y} (h : HasIntegral ω γ c) (hx : x' = x) (hy : y' =
+    y) :
     HasIntegral ω (γ.cast hx hy) c := h
 
-theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path y z} (h : HasIntegral ω γ c)
+theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path y z} (h :
+    HasIntegral ω γ c)
     (h' : HasIntegral ω γ' d) : HasIntegral ω (γ.trans γ') (c + d) := by
   obtain ⟨G, hG, rfl⟩ := h
   obtain ⟨G', hG', rfl⟩ := h'
@@ -68,7 +71,8 @@ theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path
     · obtain ⟨W, hW, e⟩ := hG (a t)
       rw [← l t h.le] at hW
       refine ⟨_, IsPrim.add_const hW (-G 1), ?_⟩
-      filter_upwards [ha.continuousAt.eventually e, hc.continuousAt.eventually_lt continuousAt_const h]
+      filter_upwards [ha.continuousAt.eventually e,
+          hc.continuousAt.eventually_lt continuousAt_const h]
         with w h1 h2
       rw [h1, b0 w h2.le, l w h2.le]
       ring
@@ -84,7 +88,8 @@ theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path
         (by rw [l t h.le]; exact hW.eventually_sub_eq hW')
       rw [← l t h.le] at hW
       refine ⟨_, IsPrim.add_const hW (-G 1), ?_⟩
-      filter_upwards [ha.continuousAt.eventually e, hb.continuousAt.eventually e', h2] with w h3 h4 h5
+      filter_upwards [ha.continuousAt.eventually e, hb.continuousAt.eventually e',
+          h2] with w h3 h4 h5
       rcases le_total (w : ℝ) (1 / 2) with h6 | h6
       · rw [h3, b0 w h6, l w h6]
         ring
@@ -97,7 +102,8 @@ theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path
     · obtain ⟨W, hW, e⟩ := hG' (b t)
       rw [← r t h.le] at hW
       refine ⟨_, IsPrim.add_const hW (-G' 0), ?_⟩
-      filter_upwards [hb.continuousAt.eventually e, continuousAt_const.eventually_lt hc.continuousAt h]
+      filter_upwards [hb.continuousAt.eventually e,
+          continuousAt_const.eventually_lt hc.continuousAt h]
         with w h1 h2
       rw [h1, a1 w h2.le, r w h2.le]
       ring

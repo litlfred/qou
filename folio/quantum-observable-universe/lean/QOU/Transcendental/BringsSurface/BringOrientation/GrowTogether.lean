@@ -7,11 +7,12 @@ import QOU.Transcendental.MathlibExt.LocallyInjective
 # Two integrals along a curve that grow together
 
 Along an injective curve let the integral of the form of `x₁` be real, and let the ratio of a linear
-form `Σ aⱼ xⱼ` to `x₁` have a positive real part. Then the integral of the form of `x₁` and the real part
-of the integral of the form with the coefficients `a` both increase or both decrease.
+form `Σ aⱼ xⱼ` to `x₁` have a positive real part. Then the integral of the form of `x₁` and the real
+part of the integral of the form with the coefficients `a` both increase or both decrease.
 
-**Why.** Near a point of the curve the increment of the second integral is the ratio at this point times
-the increment of the first one, up to a smaller error, and the first integral is injective there.
+**Why.** Near a point of the curve the increment of the second integral is the ratio at this point
+times the increment of the first one, up to a smaller error, and the first integral is injective
+there.
 
 Archimedean step: T3 `BringSetup.grow_together`
 -/
@@ -22,7 +23,8 @@ open Filter Topology Set MathlibExt.BringResidueForm
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers MathlibExt.FormPrimitive
 
@@ -32,7 +34,8 @@ variable {X : CompactRiemannSurface} (B : BringSetup X)
 
 theorem BringSetup.grow_together {f : ℝ → X.X} (hf : Continuous f) (hinj : InjOn f (Icc 0 1))
     {G G₁ : ℝ → ℂ} {a : Fin 5 → ℂ} (h : IsPrimAlong (form B.F B.r a) f G)
-    (h₁ : IsPrimAlong (form B.F B.r (Pi.single 1 1)) f G₁) (hre : ∀ u ∈ Icc (0 : ℝ) 1, (G₁ u).im = 0)
+    (h₁ : IsPrimAlong (form B.F B.r (Pi.single 1 1)) f G₁) (hre : ∀ u ∈ Icc (0 : ℝ) 1, (G₁ u).im =
+        0)
     (hx : ∀ u ∈ Ico (0 : ℝ) 1, B.F (f u) (f u) 1 ≠ 0)
     (hpos : ∀ u ∈ Ico (0 : ℝ) 1, 0 < ((∑ j, a j * B.F (f u) (f u) j) / B.F (f u) (f u) 1).re) :
     0 < ((G₁ 1).re - (G₁ 0).re) * ((G 1).re - (G 0).re) := by
@@ -41,7 +44,8 @@ theorem BringSetup.grow_together {f : ℝ → X.X} (hf : Continuous f) (hinj : I
     obtain ⟨W, hW, e⟩ := hG u
     refine ContinuousAt.congr ?_ (e.mono fun _ h => h.symm)
     exact ContinuousAt.comp (g := W) hW.self_of_nhds.continuousAt hf.continuousAt
-  refine MathlibExt.LocallyInjective.mul_pos_of_locally (M := fun u => (G₁ u).re) (N := fun u => (G u).re)
+  refine MathlibExt.LocallyInjective.mul_pos_of_locally (M := fun u => (G₁ u).re) (N := fun u =>
+      (G u).re)
     (Complex.continuous_re.comp (hcont h₁)).continuousOn
     (Complex.continuous_re.comp (hcont h)).continuousOn fun c hc => ?_
   obtain ⟨W, hW, e⟩ := h c
@@ -50,7 +54,8 @@ theorem BringSetup.grow_together {f : ℝ → X.X} (hf : Continuous f) (hinj : I
   have hA : form B.F B.r (Pi.single 1 1) (f c) =
       ((B.F (f c) (f c) 1 * B.r (f c)) • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) := by
     show (((∑ i, (Pi.single 1 1 : Fin 5 → ℂ) i * _) * _) • _ : ℂ →L[ℂ] ℂ) = _
-    simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+        if_true]
   have hB : form B.F B.r a (f c) =
       ((ρ * (B.F (f c) (f c) 1 * B.r (f c))) • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) := by
     rw [hρ, ← mul_assoc, div_mul_cancel₀ _ (hx c hc)]
@@ -60,7 +65,8 @@ theorem BringSetup.grow_together {f : ℝ → X.X} (hf : Continuous f) (hinj : I
   have h4 := h2.def (half_pos hδ)
   rw [nhds_prod_eq] at h4
   obtain ⟨V, hV, h5⟩ := (𝓝 (f c)).basis_sets.prod_self.eventually_iff.1 h4
-  refine ⟨_, (e.and (e₁.and (hf.continuousAt.eventually (inter_mem hU hV)))), fun x hx' y hy' hxy => ?_⟩
+  refine ⟨_, (e.and (e₁.and (hf.continuousAt.eventually (inter_mem hU hV)))),
+      fun x hx' y hy' hxy => ?_⟩
   obtain ⟨⟨x1, x2, x3, x4⟩, x5⟩ := hx'
   obtain ⟨⟨y1, y2, y3, y4⟩, y5⟩ := hy'
   have h6 := h5 (show (f x, f y) ∈ V ×ˢ V from ⟨x4, y4⟩)

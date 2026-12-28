@@ -24,7 +24,8 @@ theorem IsLattice.deriv_sq (h : IsLattice ω) {z : ℂ} (hz : z ∈ off ω) :
     deriv (wp ω) z ^ 2 = 4 * wp ω z ^ 3 - 60 * eis ω 4 * wp ω z - 140 * eis ω 6 := by
   haveI := h.countable
   have hUc : IsPreconnected (off ω) := by
-    refine (Set.Countable.isConnected_compl_of_one_lt_rank ?_ (Set.countable_range ω)).isPreconnected
+    refine (Set.Countable.isConnected_compl_of_one_lt_rank ?_
+        (Set.countable_range ω)).isPreconnected
     rw [Complex.rank_real_complex]; norm_num
   set F : ℂ → ℂ := fun z => deriv (wp ω) z ^ 2 - 4 * wp ω z ^ 3 + 60 * eis ω 4 * wp ω z with hF
   have hd : ∀ w ∈ off ω, HasDerivAt F 0 w := fun w hw => by

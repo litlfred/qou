@@ -69,7 +69,8 @@ def periodSubgroup [IsManifold 𝓘(ℂ) 1 X] {n : ℕ} (ω : Fin n → ∀ x : 
     exact ⟨γ.symm, fun c => (h c).symm⟩
 
 /-- The periods do not depend on the point. -/
-theorem periodSubgroup_le [IsManifold 𝓘(ℂ) 1 X] {n : ℕ} {ω : Fin n → ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ}
+theorem periodSubgroup_le [IsManifold 𝓘(ℂ) 1 X] {n : ℕ} {ω : Fin n → ∀ x : X,
+    TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ}
     (hω : ∀ c x, ∃ W, IsPrim (ω c) W x) {δ : Path x y} {d : Fin n → ℂ}
     (hd : ∀ c, HasIntegral (ω c) δ (d c)) : periodSubgroup ω hω y ≤ periodSubgroup ω hω x := by
   rintro v ⟨γ, h⟩

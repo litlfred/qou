@@ -7,10 +7,10 @@ import QOU.Transcendental.BringsSurface.BringOrientation.OrientationSign
 # The orientation of the chambers
 
 `K.IsClockwise o` says that in the orientation `o` the sides of the triangles follow one another
-clockwise on the complex curve. It is stated at the corners of order 5: two steps around the
-corner are a holomorphic map that fixes the corner with the derivative `exp (-2πi/5)`. The intersection
-number of `Sides.crossing` then counts a crossing from left to right as `+1`, as for the coordinate axes
-of the complex plane.
+clockwise on the complex curve. It is stated at the corners of order 5: two steps around the corner
+are a holomorphic map that fixes the corner with the derivative `exp (-2πi/5)`. The intersection
+number of `Sides.crossing` then counts a crossing from left to right as `+1`, as for the coordinate
+axes of the complex plane.
 
 For Bring's curve this is the orientation `o` for which `± α/β` lies in the upper half plane.
 
@@ -23,14 +23,15 @@ open Equiv ComplexConjugate
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Brings.TriangleSides QOU.Core.AngledGluing
 
 namespace RiemannSurfaceField
 
-/-- **The sides of the triangles follow one another clockwise.** Two steps around a corner of order 5
-are a rotation by `-2π/5`. -/
+/-- **The sides of the triangles follow one another clockwise.** Two steps around a corner of order
+5 are a rotation by `-2π/5`. -/
 def ChamberTriangulation.IsClockwise {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
     (K : ChamberTriangulation X) (o : Bool) : Prop :=
   ∀ i, ∃ φ : X → X, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) φ ∧
@@ -52,7 +53,8 @@ theorem ChamberIntegrals.isClockwise {o : Bool}
   have hlo : (if o then conj l else l) = Complex.exp (-(2 * Real.pi * Complex.I / 5)) := by
     have hconj : conj (Complex.exp (2 * Real.pi * Complex.I / 5)) =
         Complex.exp (-(2 * Real.pi * Complex.I / 5)) := by
-      rw [← Complex.exp_conj, show (2 * Real.pi * Complex.I / 5 : ℂ) = ((2 * Real.pi / 5 : ℝ) : ℂ) * Complex.I by
+      rw [← Complex.exp_conj, show (2 * Real.pi * Complex.I / 5 : ℂ) = ((2 * Real.pi / 5 : ℝ) : ℂ) *
+          Complex.I by
         push_cast; ring, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
     cases o
     · simp only [Bool.false_eq_true, if_false, one_mul] at ho ⊢
@@ -138,7 +140,8 @@ theorem ChamberIntegrals.isClockwise {o : Bool}
   refine ⟨_, B.diff _, hact, hfix, ?_⟩
   rw [← hlo]
   refine B.hasMFDerivAt_act ?_ hfix fun j => ?_
-  · rw [Perm.sign_mul, Perm.sign_mul, Perm.sign_inv, mul_right_comm, Int.units_mul_self, one_mul, he]
+  · rw [Perm.sign_mul, Perm.sign_mul, Perm.sign_inv, mul_right_comm, Int.units_mul_self, one_mul,
+      he]
     split <;> decide
   · obtain ⟨j, rfl⟩ := (pm i).surjective j
     have h1 : (pm i * e * (pm i)⁻¹)⁻¹ (pm i j) = pm i (e⁻¹ j) := by

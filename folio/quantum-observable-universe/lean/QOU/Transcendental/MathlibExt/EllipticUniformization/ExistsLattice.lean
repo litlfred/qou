@@ -5,9 +5,10 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Homothety.EisSmul
 /-!
 # Every elliptic curve comes from a lattice
 
-For `g₂`, `g₃` with `g₂³ ≠ 27 g₃²` there are `τ` in the upper half-plane and `l ≠ 0` such that the lattice
-`l (ℤ τ + ℤ)` has these invariants. For `τ` take a point where `j` has the value `1728 g₂³ / (g₂³ - 27 g₃²)`.
-Then the invariants of `ℤ τ + ℤ` are proportional to `g₂`, `g₃` with weights 4 and 6.
+For `g₂`, `g₃` with `g₂³ ≠ 27 g₃²` there are `τ` in the upper half-plane and `l ≠ 0` such that the
+lattice `l (ℤ τ + ℤ)` has these invariants. For `τ` take a point where `j` has the value
+`1728 g₂³ / (g₂³ - 27 g₃²)`. Then the invariants of `ℤ τ + ℤ` are proportional to `g₂`, `g₃` with
+weights 4 and 6.
 
 Archimedean step: T2 `exists_lattice`
 -/
@@ -19,8 +20,8 @@ namespace MathlibExt.ModularInvariantOrbits
 
 noncomputable section
 
-/-- **The uniformization theorem for elliptic curves**: every pair `g₂`, `g₃` with nonzero discriminant is
-the pair of invariants of a lattice. -/
+/-- **The uniformization theorem for elliptic curves**: every pair `g₂`, `g₃` with nonzero
+discriminant is the pair of invariants of a lattice. -/
 theorem exists_lattice {g₂ g₃ : ℂ} (hg : g₂ ^ 3 - 27 * g₃ ^ 2 ≠ 0) :
     ∃ τ : ℂ, 0 < τ.im ∧ jInv τ * (g₂ ^ 3 - 27 * g₃ ^ 2) = 1728 * g₂ ^ 3 ∧ ∃ l : ℂ, l ≠ 0 ∧
       IsLattice ((AddMonoidHom.mulLeft l).comp (per τ)) ∧

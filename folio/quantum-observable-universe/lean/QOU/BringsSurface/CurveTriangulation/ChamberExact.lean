@@ -5,17 +5,17 @@ import QOU.BringsSurface.CurveTriangulation.ChamberCurves
 # The eight curves carry all periods
 
 Let `J` be a function on the sides of the chambers that changes sign from one side to the other of a
-common edge, and whose values around each corner add up to `0`. Then `J` is the change of a function on
-the chambers, plus a combination `Σ zₘ tₘ` of eight integral functions (`exists_potential`). The sums
-of these eight functions along the eight curves are an invertible integral matrix (`mat_inv`), so `J`
-is the change of a function if its sums along the eight curves are `0` (`exists_potential_of_loops`).
+common edge, and whose values around each corner add up to `0`. Then `J` is the change of a function
+on the chambers, plus a combination `Σ zₘ tₘ` of eight integral functions (`exists_potential`). The
+sums of these eight functions along the eight curves are an invertible integral matrix (`mat_inv`),
+so `J` is the change of a function if its sums along the eight curves are `0`
+(`exists_potential_of_loops`).
 
 **Why.** Subtract the change of the function that adds up `J` along a spanning tree of the chambers.
 Then `J = 0` on the tree. If all but one of the values around a corner are known, then the relation
-of the corner gives the last value. Eight values are left free, and each other side has a rank such that
-the other sides around one of its corners have smaller ranks. The spanning tree, the ranks and
-the functions `tₘ` are tables that the kernel checks.
--/
+of the corner gives the last value. Eight values are left free, and each other side has a rank such
+that the other sides around one of its corners have smaller ranks. The spanning tree, the ranks and
+the functions `tₘ` are tables that the kernel checks. -/
 
 set_option autoImplicit false
 
@@ -123,7 +123,8 @@ def dpT : List ℕ := [
     0xc9dac9bccdbaad98a9baa9bc8798c9becbd88b9a]
 
 /-- The rank of a side. -/
-def rk (i : Fin 240) (f : Fin 3) : ℕ := ent rkT 6 ((3 * i.val + f.val) / 40) ((3 * i.val + f.val) % 40)
+def rk (i : Fin 240) (f : Fin 3) : ℕ :=
+    ent rkT 6 ((3 * i.val + f.val) / 40) ((3 * i.val + f.val) % 40)
 
 /-- The corner that gives the value on a side. -/
 def ce (i : Fin 240) (f : Fin 3) : Fin 3 :=
@@ -162,7 +163,8 @@ theorem ho_orb : ∀ m i f, 0 < rk i f →
 
 theorem ho_nb : ∀ m i f, ho m (nb f i) f = -ho m i f := by decide +kernel
 
-theorem zero_check : ∀ i f, rk i f = 0 → (0 < dp i ∧ f = pa i) ∨ (0 < dp (nb f i) ∧ f = pa (nb f i)) ∨
+theorem zero_check : ∀ i f, rk i f = 0 → (0 < dp i ∧ f = pa i) ∨
+    (0 < dp (nb f i) ∧ f = pa (nb f i)) ∨
     ∃ m, f = 0 ∧ (i = fre m ∨ nb 0 i = fre m) := by decide +kernel
 
 theorem ho_tree : ∀ m i, 0 < dp i → ho m i (pa i) = 0 := by decide +kernel
@@ -180,13 +182,15 @@ variable {M : Type*} [AddCommGroup M]
 /-- The function that adds up `J` along the tree. -/
 theorem exists_tree (J : Fin 240 → Fin 3 → M) :
     ∃ k : Fin 240 → M, ∀ i, 0 < dp i → J i (pa i) = k (nb (pa i) i) - k i := by
-  have h : ∀ n, ∃ k : Fin 240 → M, ∀ i, 0 < dp i → dp i ≤ n → J i (pa i) = k (nb (pa i) i) - k i := by
+  have h : ∀ n, ∃ k : Fin 240 → M, ∀ i, 0 < dp i → dp i ≤ n → J i (pa i) = k (nb (pa i) i) -
+      k i := by
     intro n
     induction n with
     | zero => exact ⟨0, fun i h1 h2 => absurd h1 (by omega)⟩
     | succ n ih =>
       obtain ⟨k, hk⟩ := ih
-      refine ⟨fun i => if dp i = n + 1 then k (nb (pa i) i) - J i (pa i) else k i, fun i h1 h2 => ?_⟩
+      refine ⟨fun i => if dp i = n + 1 then k (nb (pa i) i) - J i (pa i) else k i,
+          fun i h1 h2 => ?_⟩
       have h3 := dp_parent i h1
       dsimp only
       rw [if_neg (by omega : ¬ dp (nb (pa i) i) = n + 1)]
@@ -210,7 +214,8 @@ theorem exists_potential (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J (nb f i)
   have hstep : ∀ e i f n, k (nb (orb e i f n).2 (orb e i f n).1) = k (orb e i f (n + 1)).1 :=
     fun _ _ _ _ => rfl
   have hGo : ∀ i f, 0 < rk i f →
-      ∑ n ∈ range (nc (ce i f)), G (orb (ce i f) i f n).1 (orb (ce i f) i f n).2 = 0 := fun i f hr => by
+      ∑ n ∈ range (nc (ce i f)), G (orb (ce i f) i f n).1 (orb (ce i f) i f n).2 = 0 :=
+          fun i f hr => by
     have h1 := sum_range_sub (fun n => k (orb (ce i f) i f n).1) (nc (ce i f))
     have h2 : orb (ce i f) i f (nc (ce i f)) = (i, f) :=
       orb_nc _ _ _ (orb_check i f hr).1
@@ -231,7 +236,8 @@ theorem exists_potential (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J (nb f i)
       have tree : ∀ i, 0 < dp i → G i (pa i) = 0 := fun i hi => by
         simp only [G, hk i hi, ho_tree _ i hi, zero_smul, sum_const_zero]; abel
       have free : ∀ m, G (fre m) 0 = 0 := fun m => by
-        simp only [G, ho_fre, ite_smul, one_smul, zero_smul, sum_ite_eq', mem_univ, if_true, z]; abel
+        simp only [G, ho_fre, ite_smul, one_smul, zero_smul, sum_ite_eq', mem_univ, if_true,
+            z]; abel
       have cross : ∀ i f, G (nb f i) f = 0 → G i f = 0 := fun i f h => by
         rw [hGn] at h; exact neg_eq_zero.1 h
       rcases zero_check i f (by omega) with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨m, h1, h2 | h2⟩
@@ -254,7 +260,8 @@ theorem exists_potential (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J (nb f i)
         rw [hc, sum_range_succ', sum_eq_zero, zero_add] at h1
         · exact h1
         · intro m hm
-          exact ih _ _ (by have := h2 (m + 1) (by rw [hc]; have := mem_range.1 hm; omega) (by omega); omega)
+          have h3 := mem_range.1 hm
+          exact ih _ _ (by have := h2 (m + 1) (by rw [hc]; omega) (by omega); omega)
   refine ⟨k, z, fun i f => ?_⟩
   have := hG _ i f le_rfl
   simp only [G] at this

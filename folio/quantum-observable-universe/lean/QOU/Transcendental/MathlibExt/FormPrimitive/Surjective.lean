@@ -5,8 +5,8 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.ExistsLift
 /-!
 # A map from a compact surface to a plane modulo a lattice is onto
 
-**Why.** The image in the plane modulo the lattice is compact, so it is closed. A primitive of a form
-that is not zero near a point is open there, so the image is open. The plane is connected.
+**Why.** The image in the plane modulo the lattice is compact, so it is closed. A primitive of a
+form that is not zero near a point is open there, so the image is open. The plane is connected.
 
 Archimedean step: T3 `IsTorusMap.surjective`
 -/
@@ -17,10 +17,12 @@ open scoped Manifold
 
 namespace MathlibExt.FormPrimitive
 
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] {Λ : AddSubgroup ℂ}
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] {Λ :
+    AddSubgroup ℂ}
   {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {u : X → ℂ}
 
-/-- A primitive takes all values near its value at a point, unless the form is zero near the point. -/
+/-- A primitive takes all values near its value at a point, unless the form is zero near the point.
+-/
 theorem IsPrim.nhds_le_map {W : X → ℂ} {p : X} (h : IsPrim ω W p) (hω : ∃ᶠ x in 𝓝 p, ω x ≠ 0) :
     𝓝 (W p) ≤ map W (𝓝 p) := by
   set c := chartAt ℂ p with hc

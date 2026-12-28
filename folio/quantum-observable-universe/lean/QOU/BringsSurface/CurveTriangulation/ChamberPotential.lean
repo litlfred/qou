@@ -4,14 +4,13 @@ import QOU.BringsSurface.CurveTriangulation.ChamberExact
 /-!
 # A function on the sides without periods over the eight curves is exact
 
-`exists_potential` writes a closed function `J` on the sides as the change of a function on the chambers
-plus a combination of eight integral functions. The sums of the eight functions along the eight curves
-are an integral matrix with an integral inverse (`inv_sums`), so the combination is `0` if the sums of
-`J` along the eight curves are `0`.
+`exists_potential` writes a closed function `J` on the sides as the change of a function on the
+chambers plus a combination of eight integral functions. The sums of the eight functions along the
+eight curves are an integral matrix with an integral inverse (`inv_sums`), so the combination is `0`
+if the sums of `J` along the eight curves are `0`.
 
-`orb_sum`: the values of `J` around each corner add up to `0`, if `J` is the change of a function on the
-corners of the chambers.
--/
+`orb_sum`: the values of `J` around each corner add up to `0`, if `J` is the change of a function on
+the corners of the chambers. -/
 
 set_option autoImplicit false
 
@@ -71,7 +70,8 @@ theorem exists_potential_of_loops (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J
   obtain ⟨k, z, h⟩ := exists_potential J hn ho'
   refine ⟨k, fun i f => ?_⟩
   -- the sums along a curve
-  have h1 : ∀ t c, ∑ m, (∑ j ∈ range (len t), ho m (leave false t c j).1 (leave false t c j).2) • z m = 0 :=
+  have h1 : ∀ t c, ∑ m, (∑ j ∈ range (len t), ho m (leave false t c j).1 (leave false t c j).2) •
+      z m = 0 :=
     fun t c => by
       have h2 := hl t c
       have h3 : ∑ j ∈ range (len t),
@@ -90,10 +90,12 @@ theorem exists_potential_of_loops (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J
     · simpa only [sums_A] using h1 false c
     · simpa only [sums_B] using h1 true c
   have hz : ∀ n, z n = 0 := fun n => by
-    have h3 : ∑ l, invT n l • ∑ m, sumsT l m • z m = 0 := by simp only [h2, smul_zero, sum_const_zero]
+    have h3 : ∑ l, invT n l • ∑ m, sumsT l m • z m = 0 := by
+        simp only [h2, smul_zero, sum_const_zero]
     simp only [smul_sum, smul_smul] at h3
     rw [sum_comm] at h3
-    simp only [← sum_smul, inv_sums, ite_smul, one_smul, zero_smul, sum_ite_eq, mem_univ, if_true] at h3
+    simp only [← sum_smul, inv_sums, ite_smul, one_smul, zero_smul, sum_ite_eq, mem_univ,
+        if_true] at h3
     exact h3
   rw [h i f]
   simp only [hz, smul_zero, sum_const_zero, add_zero]
@@ -108,7 +110,8 @@ theorem orb_sum {J : Fin 240 → Fin 3 → M} {T : Fin 240 → Fin 3 → M}
     | succ n ih => exact (by decide : ∀ f e : Fin 3, f ≠ e → oth f e ≠ e) _ _ ih
   have h2 := sum_range_sub (fun n => T (orb e i f n).1 e) (nc e)
   rw [orb_nc e i f he] at h2
-  have h3 : ∀ n, T (orb e i f (n + 1)).1 e - T (orb e i f n).1 e = J (orb e i f n).1 (orb e i f n).2 :=
+  have h3 : ∀ n, T (orb e i f (n + 1)).1 e - T (orb e i f n).1 e =
+      J (orb e i f n).1 (orb e i f n).2 :=
     fun n => by
       show T (nb (orb e i f n).2 (orb e i f n).1) e - _ = _
       rw [h _ _ _ (h1 n), add_sub_cancel_left]

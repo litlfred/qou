@@ -9,11 +9,11 @@ import QOU.Transcendental.BringsSurface.BringPeriods.PathIntegrals
 The vectors of the integrals of the four normalized forms along the closed paths through a point of
 Bring's curve are the lattice `ℤ⁴ + τ P ℤ⁴`.
 
-**Why.** Let a real linear functional have integral values at the periods along the eight closed curves
-of the symplectic basis. Then the corresponding form has a primitive modulo the numbers with an
-integral real part, so the functional has an integral value at the periods along every closed path.
-Eight such functionals are the coordinates of the lattice. Conversely the eight vectors that generate
-the lattice are periods along closed paths.
+**Why.** Let a real linear functional have integral values at the periods along the eight closed
+curves of the symplectic basis. Then the corresponding form has a primitive modulo the numbers with
+an integral real part, so the functional has an integral value at the periods along every closed
+path. Eight such functionals are the coordinates of the lattice. Conversely the eight vectors that
+generate the lattice are periods along closed paths.
 
 Archimedean step: T2 `ChamberIntegrals.periodSubgroup_eq`
 -/
@@ -24,7 +24,8 @@ open Finset
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.ChamberTable QOU.Core.AngledGluing MathlibExt.FormPrimitive
 
@@ -55,12 +56,14 @@ theorem BringSetup.form_sum (B : BringSetup X) (b : Fin 4 → ℂ) (N : Fin 4 �
   ring
 
 /-- **The period lattice.** -/
-theorem ChamberIntegrals.periodSubgroup_eq {Λ : AddSubgroup ℂ} (hΛ : IsDiscreteGroup Λ) {u : X.X → ℂ}
+theorem ChamberIntegrals.periodSubgroup_eq {Λ : AddSubgroup ℂ} (hΛ : IsDiscreteGroup Λ) {u : X.X →
+    ℂ}
     (hu : IsTorusMap Λ (form B.F B.r coeffB) u) (hβ : I.β ≠ 0) {o : Bool} {τ : ℂ}
     (hτ : τ = (if o then -1 else 1) * I.α / I.β) (hT : 0 < τ.im) (x : X.X) :
     periodSubgroup (fun c => form B.F B.r (normCoeff I.β c)) (fun _ => exists_isPrim (B.hol _)) x =
       jacLattice (k := 3) τ bringSigns := by
-  have hs : (if o then (-1 : ℂ) else 1) = 1 ∨ (if o then (-1 : ℂ) else 1) = -1 := by cases o <;> simp
+  have hs : (if o then (-1 : ℂ) else 1) = 1 ∨ (if o then (-1 : ℂ) else 1) = -1 := by
+      cases o <;> simp
   have hs2 : (if o then (-1 : ℂ) else 1) * (if o then (-1 : ℂ) else 1) = 1 := by cases o <;> simp
   apply le_antisymm
   · rintro v ⟨γ, hγ⟩
@@ -107,7 +110,8 @@ theorem ChamberIntegrals.periodSubgroup_eq {Λ : AddSubgroup ℂ} (hΛ : IsDiscr
         τ * (polEnd (Pi.single c 1) : Fin 4 → ℂ) k else if c = k then 1 else 0) ∈
         periodSubgroup (fun c => form B.F B.r (normCoeff I.β c))
           (fun _ => exists_isPrim (B.hol _)) x := fun t k => by
-      let δ := PathConnectedSpace.somePath x (B.triangulation.point ((loop o t k).withSign (rev k)).start)
+      let δ := PathConnectedSpace.somePath x
+          (B.triangulation.point ((loop o t k).withSign (rev k)).start)
       choose d hd using fun c => B.exists_hasIntegral hΛ hu δ (normCoeff I.β c)
       refine periodSubgroup_le _ hd
         ⟨B.triangulation.path ((loop o t k).withSign (rev k)), fun c => ?_⟩

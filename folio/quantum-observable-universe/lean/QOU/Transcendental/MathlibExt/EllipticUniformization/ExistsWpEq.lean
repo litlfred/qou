@@ -3,8 +3,8 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Equation.IsLatticeDe
 /-!
 # The Weierstrass function takes every value
 
-If `℘` misses the value `c`, then `1 / (℘ - c)`, extended by zero to the lattice, is an entire periodic
-function. It is constant by Liouville's theorem, and it is zero at `0`.
+If `℘` misses the value `c`, then `1 / (℘ - c)`, extended by zero to the lattice, is an entire
+periodic function. It is constant by Liouville's theorem, and it is zero at `0`.
 
 Archimedean step: T2 `IsLattice.exists_wp_eq`
 -/
@@ -27,7 +27,8 @@ theorem IsLattice.exists_wp_eq (h : IsLattice ω) (c : ℂ) : ∃ z ∈ off ω, 
     by_cases hz : z ∈ off ω
     · have h1 : F =ᶠ[𝓝 z] fun z => (wp ω z - c)⁻¹ := by
         filter_upwards [h.isOpen_off.mem_nhds hz] with v hv using Set.indicator_of_mem hv _
-      exact (((h.differentiableAt_wp hz).sub_const c).inv (sub_ne_zero.2 (hc z hz))).congr_of_eventuallyEq h1
+      exact (((h.differentiableAt_wp hz).sub_const c).inv
+          (sub_ne_zero.2 (hc z hz))).congr_of_eventuallyEq h1
     · obtain ⟨a, rfl⟩ := not_not.1 hz
       obtain ⟨f, hf, e⟩ := h.exists_reg a
       have hf1 := hf.differentiableAt

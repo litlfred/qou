@@ -5,13 +5,15 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.ExistsLift
 /-!
 # The lattice of the integrals of a form
 
-Let `u` be a primitive of `ω` modulo a lattice `Λ` on a compact surface, and `u'` one modulo a group `Λ'`.
-Suppose that `u` takes every value, and that `u'` has the same value modulo `Λ'` at two points where `u` has
-the same value modulo `Λ`, except at the points of a set `S` with countably many values. Then `Λ ≤ Λ'`.
+Let `u` be a primitive of `ω` modulo a lattice `Λ` on a compact surface, and `u'` one modulo a group
+`Λ'`. Suppose that `u` takes every value, and that `u'` has the same value modulo `Λ'` at two points
+where `u` has the same value modulo `Λ`, except at the points of a set `S` with countably many
+values. Then `Λ ≤ Λ'`.
 
-For `z ∈ ℂ` take a point `x` with `u(x) = z` modulo `Λ`, and put `d(z) = u'(x) - z` modulo `Λ'`. This does not
-depend on `x`, and it is locally constant, since `u` and `u'` have the same derivative. So `d` is constant. A
-number `l ∈ Λ` has the same points `x` as `0`, so `d(l) = d(0) - l`, and `l ∈ Λ'`.
+For `z ∈ ℂ` take a point `x` with `u(x) = z` modulo `Λ`, and put `d(z) = u'(x) - z` modulo `Λ'`.
+This does not depend on `x`, and it is locally constant, since `u` and `u'` have the same
+derivative. So `d` is constant. A number `l ∈ Λ` has the same points `x` as `0`, so
+`d(l) = d(0) - l`, and `l ∈ Λ'`.
 
 Archimedean step: T3 `IsTorusMap.le_of_factor`
 -/
@@ -25,7 +27,8 @@ namespace MathlibExt.FormPrimitive
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X]
   {Λ Λ' : AddSubgroup ℂ} {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {u u' : X → ℂ}
 
-theorem IsTorusMap.le_of_factor (hΛ : IsDiscreteGroup Λ) (h : IsTorusMap Λ ω u) (h' : IsTorusMap Λ' ω u')
+theorem IsTorusMap.le_of_factor (hΛ : IsDiscreteGroup Λ) (h : IsTorusMap Λ ω u) (h' :
+    IsTorusMap Λ' ω u')
     {S : Set X} (hD : {z : ℂ | ∃ s ∈ S, u s - z ∈ Λ}.Countable) (hs : ∀ z : ℂ, ∃ x, u x - z ∈ Λ)
     (hf : ∀ x ∉ S, ∀ y ∉ S, u x - u y ∈ Λ → u' x - u' y ∈ Λ') : Λ ≤ Λ' := by
   obtain ⟨ε, hε, hΛ⟩ := hΛ
@@ -43,7 +46,8 @@ theorem IsTorusMap.le_of_factor (hΛ : IsDiscreteGroup Λ) (h : IsTorusMap Λ ω
     obtain ⟨W, hW, e⟩ := h x
     obtain ⟨W', hW', e'⟩ := h' x
     -- points near `x` in the image of points near `z₀`
-    have hfr : ∀ s ∈ 𝓝 x, ∀ t ∈ 𝓝 z₀, ∃ z ∈ t, p z ∈ s ∧ ¬ (u' (p z) - z) - (u' (p z₀) - z₀) ∈ Λ' := by
+    have hfr : ∀ s ∈ 𝓝 x, ∀ t ∈ 𝓝 z₀, ∃ z ∈ t, p z ∈ s ∧ ¬ (u' (p z) - z) - (u' (p z₀) - z₀) ∈
+        Λ' := by
       intro s hs t ht
       have h1 : ∃ᶠ z in l, p z ∈ s := by
         have := (mapClusterPt_iff_frequently.1 hx) s hs
@@ -68,7 +72,8 @@ theorem IsTorusMap.le_of_factor (hΛ : IsDiscreteGroup Λ) (h : IsTorusMap Λ ω
       rw [Metric.mem_ball, dist_eq_norm] at h1
       have : W (p z) - z - a = (W (p z) - W x) - (z - z₀) := by rw [ha]; ring
       rw [this]; linarith [norm_sub_le (W (p z) - W x) (z - z₀)]
-    have huniq : ∀ v ∈ Λ, ∀ w ∈ Λ, ‖v - a‖ < ε / 2 → ‖w - a‖ < ε / 2 → v = w := fun v hv w hw h1 h2 => by
+    have huniq : ∀ v ∈ Λ, ∀ w ∈ Λ, ‖v - a‖ < ε / 2 → ‖w - a‖ < ε / 2 → v = w :=
+        fun v hv w hw h1 h2 => by
       refine sub_eq_zero.1 (hΛ _ (Λ.sub_mem hv hw) ?_)
       have : v - w = (v - a) - (w - a) := by ring
       rw [this]; linarith [norm_sub_le (v - a) (w - a)]

@@ -17,7 +17,8 @@ open Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers MathlibExt.FormPrimitive
 
@@ -45,7 +46,8 @@ theorem BringSetup.exists_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscreteGrou
     have h3 := h1.lin h1 (2 * ((Perm.sign g : ℤ) : ℂ)) 0
     have h5 : ((Perm.sign g : ℤ) : ℂ) * ((Perm.sign g : ℤ) : ℂ) = 1 := by
       rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]; simp
-    suffices h8 : (2 * ((Perm.sign g : ℤ) : ℂ)) • ((Perm.sign g : ℤ) : ℂ) • form B.F B.r (coeffB ∘ g) +
+    suffices h8 : (2 * ((Perm.sign g : ℤ) : ℂ)) • ((Perm.sign g : ℤ) : ℂ) •
+        form B.F B.r (coeffB ∘ g) +
         (0 : ℂ) • ((Perm.sign g : ℤ) : ℂ) • form B.F B.r (coeffB ∘ g) =
         form B.F B.r (Pi.single j 1) by
       rw [h8] at h3
@@ -70,7 +72,8 @@ theorem BringSetup.exists_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscreteGrou
   exact ⟨fun j z => G j z + -G j t₀, fun j => (hG j).add_const _, fun j => add_neg_cancel _⟩
 
 /-- The primitives of the coordinate forms that vanish at one point add up to `0`. -/
-theorem BringSetup.sum_integrals {Z : Type*} [TopologicalSpace Z] [PreconnectedSpace Z] {f : Z → X.X}
+theorem BringSetup.sum_integrals {Z : Type*} [TopologicalSpace Z] [PreconnectedSpace Z] {f : Z →
+    X.X}
     (hf : Continuous f) {z₀ : Z} {G : Fin 5 → Z → ℂ}
     (hG : ∀ j, IsPrimAlong (form B.F B.r (Pi.single j 1)) f (G j)) (h0 : ∀ j, G j z₀ = 0) (z : Z) :
     ∑ j, G j z = 0 := by

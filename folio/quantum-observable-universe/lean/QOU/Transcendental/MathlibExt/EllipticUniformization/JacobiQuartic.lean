@@ -4,9 +4,9 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Eisenstein.IsFormPow
 /-!
 # Jacobi's identity `θ₂⁴ + θ₄⁴ = θ₃⁴`
 
-Let `P = θ₃⁴ - θ₂⁴ - θ₄⁴`. Its square is a form of weight 4 that vanishes at the cusp, so it is there of
-the order of `D = (θ₂ θ₃ θ₄)⁸`. The form `P⁶` of weight 12 is a multiple `κ D`, but it is of the order of
-`D³`. So `κ = 0`.
+Let `P = θ₃⁴ - θ₂⁴ - θ₄⁴`. Its square is a form of weight 4 that vanishes at the cusp, so it is
+there of the order of `D = (θ₂ θ₃ θ₄)⁸`. The form `P⁶` of weight 12 is a multiple `κ D`, but it is
+of the order of `D³`. So `κ = 0`.
 
 Archimedean step: T2 `jacobi_quartic`
 -/

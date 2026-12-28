@@ -4,9 +4,9 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Equation.IsLatticeRa
 /-!
 # The Weierstrass function and its derivative separate the points modulo the lattice
 
-If `℘` and `℘'` agree at `a` and `b`, then `℘(z + a) = ℘(z + b)` near `0`, because the difference `d`
-satisfies `d'' = 6 (℘(z + a) + ℘(z + b)) d`. So `a - b` is a period of `℘`, and the poles of `℘` are the
-points of the lattice.
+If `℘` and `℘'` agree at `a` and `b`, then `℘(z + a) = ℘(z + b)` near `0`, because the difference
+`d` satisfies `d'' = 6 (℘(z + a) + ℘(z + b)) d`. So `a - b` is a period of `℘`, and the poles of `℘`
+are the points of the lattice.
 
 Archimedean step: T2 `IsLattice.exists_sub_eq`
 -/
@@ -93,7 +93,8 @@ theorem IsLattice.exists_sub_eq (h : IsLattice ω) {a b : ℂ} (ha : a ∈ off �
     rw [zero_pow two_ne_zero, zero_mul] at h3
     exact h3.mono_left nhdsWithin_le_nhds
   refine one_ne_zero (tendsto_nhds_unique (tendsto_const_nhds.congr' ?_) h2)
-  filter_upwards [self_mem_nhdsWithin, h.eventually_off, nhdsWithin_le_nhds (ev _ hδ)] with z hz h3 h4
+  filter_upwards [self_mem_nhdsWithin, h.eventually_off, nhdsWithin_le_nhds (ev _ hδ)] with z hz h3
+      h4
   have h5 : z ≠ 0 := hz
   have h6 : wp ω (z + (a - b)) = wp ω z := hE (hUi z h3 h4)
   rw [h6, e]

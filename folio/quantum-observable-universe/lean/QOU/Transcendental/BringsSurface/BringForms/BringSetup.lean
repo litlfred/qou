@@ -8,9 +8,9 @@ import QOU.Transcendental.MathlibExt.RiemannSurfaceField.IsEmbeddingContinuousAt
 /-!
 # Coordinates, forms, symmetries and a fundamental triangle of Bring's curve
 
-`BringSetup X` collects, for a Riemann surface `X` of Bring's curve: homogeneous coordinates `F` with
-their residue `r`, the permutations of the coordinates and the complex conjugation as maps of `X`, and
-the fundamental triangle `s` whose three sides are fixed by three reflections.
+`BringSetup X` collects, for a Riemann surface `X` of Bring's curve: homogeneous coordinates `F`
+with their residue `r`, the permutations of the coordinates and the complex conjugation as maps of
+`X`, and the fundamental triangle `s` whose three sides are fixed by three reflections.
 
 Archimedean step: T2 `nonempty_bringSetup`
 -/
@@ -21,7 +21,8 @@ open Filter Topology MathlibExt.BringResidueForm MvPolynomial Equiv
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
 open QOU.Brings.CurveChambers QOU.Brings.ChamberTable BringEllipticQuotients
 
@@ -52,12 +53,14 @@ structure BringSetup (X : CompactRiemannSurface) where
 
 theorem nonempty_bringSetup (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
     Nonempty (BringSetup X) := by
-  obtain ⟨F, Φ, L, hF, hI, hΦ, -, -, hL0, hLz, hLp, r, hr0, hr, hL⟩ := bring_forms_representation X hX
+  obtain ⟨F, Φ, L, hF, hI, hΦ, -, -, hL0, hLz, hLp, r, hr0, hr, hL⟩ :=
+      bring_forms_representation X hX
   have hF0 : ∀ p, F p p ≠ 0 := fun p e => by
     obtain ⟨-, j, hj, -⟩ := hF.immersion p
     exact hj (congrFun e j)
   have hs : ∀ v : Fin 5 → ℂ, (∀ P ∈ bringEqs, eval v P = 0) ↔ OnCurve v := fun v => by
-    simp only [bringEqs, Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, map_sum,
+    simp only [bringEqs, Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq,
+        map_sum,
       map_pow, eval_X, OnCurve]
   have hv : ∀ x, OnCurve (F x x) := fun x =>
     (hs _).1 ((hI _ (hF0 x)).2 ⟨x, 1, one_ne_zero, (one_smul _ _).symm⟩)

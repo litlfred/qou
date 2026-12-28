@@ -5,12 +5,12 @@ import QOU.Transcendental.MathlibExt.FormPrimitive.ExistsLift
 # Gluing primitives along the pieces of a surface
 
 A compact surface is covered by the images of finitely many compact pieces, and `v i` is a primitive
-of `ω` along the piece `i`. If the values of the functions `v i` at the same point of the surface agree
-modulo `Λ`, then they define a primitive of `ω` modulo `Λ` on the surface.
+of `ω` along the piece `i`. If the values of the functions `v i` at the same point of the surface
+agree modulo `Λ`, then they define a primitive of `ω` modulo `Λ` on the surface.
 
-**Why.** Near a point `p` take a primitive `W`. On the piece `i` the function `v i` differs from `W` by
-a constant near each point over `p`, and this constant does not depend on the point modulo `Λ`. The
-rest of the piece is compact, so its image stays away from `p`.
+**Why.** Near a point `p` take a primitive `W`. On the piece `i` the function `v i` differs from `W`
+by a constant near each point over `p`, and this constant does not depend on the point modulo `Λ`.
+The rest of the piece is compact, so its image stays away from `p`.
 
 Archimedean step: T2 `exists_isTorusMap_of_pieces`
 -/

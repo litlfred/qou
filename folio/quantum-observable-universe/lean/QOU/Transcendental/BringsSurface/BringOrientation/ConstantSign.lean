@@ -8,9 +8,9 @@ import QOU.Transcendental.BringsSurface.BringOrientation.SideCoordinates
 /-!
 # The sign of an integral along a side of the fundamental triangle
 
-The integral of the form of `x₁` is real along the third side of the fundamental triangle. If the real
-part of the ratio of a linear form to `x₁` has no zero on this side, then its sign at the first corner is
-the sign of the product of the two integrals along the side.
+The integral of the form of `x₁` is real along the third side of the fundamental triangle. If the
+real part of the ratio of a linear form to `x₁` has no zero on this side, then its sign at the first
+corner is the sign of the product of the two integrals along the side.
 
 Archimedean step: T3 `ChamberIntegrals.sign_of_ratio`
 -/
@@ -21,9 +21,11 @@ open Filter Topology Set ComplexConjugate MathlibExt.BringResidueForm
 
 open scoped Manifold
 
-open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected CompactSurface
+open QOU.BringsSurface.ReyesCaroccaWeierstrass QOU.BringsSurface.ReyesCaroccaCorrected
+    CompactSurface
 
-open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive QOU.Brings.TriangleSides
+open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive
+    QOU.Brings.TriangleSides
 
 namespace RiemannSurfaceField
 
@@ -41,7 +43,8 @@ theorem ChamberIntegrals.Q_eq (j : Fin 5) (t : Tri) : I.Q j t = conj (I.P j t) :
 /-- The third side, from the first corner to the second. -/
 noncomputable def sideT (u : ℝ) : Tri :=
   ⟨AffineMap.lineMap (corner ℝ 0) (corner ℝ 1) (projIcc 0 1 zero_le_one u : ℝ),
-    (convex_stdSimplex ℝ (Fin 3)).lineMap_mem (corner_mem 0) (corner_mem 1) (projIcc 0 1 zero_le_one u).2⟩
+    (convex_stdSimplex ℝ (Fin 3)).lineMap_mem (corner_mem 0) (corner_mem 1)
+        (projIcc 0 1 zero_le_one u).2⟩
 
 theorem sideT_apply {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
     (sideT u).1 0 = 1 - u ∧ (sideT u).1 2 = 0 := by
@@ -83,16 +86,19 @@ theorem ChamberIntegrals.sign_of_ratio (a : Fin 5 → ℂ)
       0 < (I.P 1 (cor 1)).re * (∑ j, b j * I.P j (cor 1)).re := fun b hb => by
     have h1 := IsPrimAlong.sum I.hP b
     rw [← B.form_eq_sum b] at h1
-    have h2 := B.grow_together hf hinj (h1.comp continuous_sideT) ((I.hP 1).comp continuous_sideT) hre hx hb
+    have h2 := B.grow_together hf hinj (h1.comp continuous_sideT) ((I.hP 1).comp continuous_sideT)
+        hre hx hb
     simpa [sideT_zero, sideT_one, (I.zero _).1] using h2
   have hcont : ContinuousOn (fun u => ((∑ j, a j * B.F (B.s (sideT u)) (B.s (sideT u)) j) /
       B.F (B.s (sideT u)) (B.s (sideT u)) 1).re) (Ico 0 1) := fun u hu => by
-    have h1 := (hasMFDerivAt_ratio B.emb (lin a) (LinearMap.proj 1) (p := B.s (sideT u)) (hx u hu)).continuousAt
+    have h1 := (hasMFDerivAt_ratio B.emb (lin a) (LinearMap.proj 1) (p :=
+        B.s (sideT u)) (hx u hu)).continuousAt
     exact (Complex.continuous_re.continuousAt.comp
       (ContinuousAt.comp (f := fun u => B.s (sideT u)) h1 hf.continuousAt)).continuousWithinAt
   have h0 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, zero_lt_one⟩
   have hs : ∀ u ∈ Ico (0 : ℝ) 1, ∀ v ∈ Ico (0 : ℝ) 1,
-      ((∑ j, a j * B.F (B.s (sideT u)) (B.s (sideT u)) j) / B.F (B.s (sideT u)) (B.s (sideT u)) 1).re < 0 →
+      ((∑ j, a j * B.F (B.s (sideT u)) (B.s (sideT u)) j) / B.F (B.s (sideT u)) (B.s (sideT u))
+          1).re < 0 →
       ¬ 0 < ((∑ j, a j * B.F (B.s (sideT v)) (B.s (sideT v)) j) /
         B.F (B.s (sideT v)) (B.s (sideT v)) 1).re := fun u hu v hv h1 h2 => by
     obtain ⟨w, hw, e⟩ := isPreconnected_Ico.intermediate_value hu hv hcont ⟨h1.le, h2.le⟩

@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Expansion.DerivDeriv
 /-!
 # A linear differential equation of second order with zero initial values
 
-If `d'' = s d` near `0` with `d` analytic, `s` continuous at `0` and `d(0) = d'(0) = 0`, then `d = 0`
-near `0`. Otherwise `d` has a zero of finite order `n ≥ 2` at `0`; then `d''` has a zero of order
-`n - 2`, and `s d` one of order at least `n`.
+If `d'' = s d` near `0` with `d` analytic, `s` continuous at `0` and `d(0) = d'(0) = 0`, then
+`d = 0` near `0`. Otherwise `d` has a zero of finite order `n ≥ 2` at `0`; then `d''` has a zero of
+order `n - 2`, and `s d` one of order at least `n`.
 
 Archimedean step: T2 `eventually_eq_zero_of_deriv_deriv`
 -/
