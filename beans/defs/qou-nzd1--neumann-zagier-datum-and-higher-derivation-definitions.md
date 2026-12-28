@@ -1,6 +1,6 @@
 ---
 title: 'Cited definitions: Dimofte-Garoufalidis 1.1, 1.2, 2.1 (Neumann-Zagier datum, one-loop invariant, flattening) and Vojta 1.1 (higher derivation)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ is on a decision card for the owner; it touches comments in three Lean files and
 2026-12-28: PR #21120, head 02738992df, handed to the merge steward (DR-3409). The owner also approved the (H1) correction (card tap 01:26:00Z); it follows as its own PR.
 
 2026-12-28: (H1) correction is PR #21127, head 0f2e5433ad (DR-3410), handed to the merge steward, to merge after #21120.
+
+2026-12-28: closed. PR #21120 merged 01:51:43Z (084c6b2e2b): `exists_ncard_bad_le` (Yekutieli, Lemma 4.4.13) and the eight definitions are on main, listed as proved by the cited-result audit, standard axioms only. PR #21127 merged 02:14:08Z (934e1cacc0): (H1) corrected. Left open, not part of this bean: the reference key `biane2001` in about ten Lean files has no bibliography entry (the entry is `biane2000`).
