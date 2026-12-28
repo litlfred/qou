@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/dispatch-merge.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/five-two-three-saddles-2026-12-28",
+    "sha": "9e060ebcaf958fa9694d529153f248d258e30412",
+    "pr": "claude/five-two-three-saddles-2026-12-28",
+    "run": "52338931657"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/dispatch-merge",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "dispatch-merge",
+      "title": "/dispatch-merge",
+      "description": "Run the /prepare-merge workflow in a background agent (rebase, integrate, one-voice, Lean, request reviews) so the main session stays free; the agent stops before the merge and reports readiness for the human's go.",
+      "instructionsPath": "skills/local/dispatch-merge.md",
+      "instructionLines": 17,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

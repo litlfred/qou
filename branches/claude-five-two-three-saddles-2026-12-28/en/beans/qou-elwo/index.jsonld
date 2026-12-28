@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-elwo",
+  "dcterms:title": "One Lean theorem for every item: 19 pages, from the two-ended bond share to the selection rule",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T16:38:00Z",
+  "dcterms:modified": "2026-12-28T16:38:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-elwo.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue: https://github.com/litlfred/qou/issues/21324\n\nPages whose Lean reference named one part only: observations/two-ended-share-half, nuclear-interactions/uniform-ball-against-separated-charges, nuclear-interactions/tower-trace-weights-quantum-dimensions, nuclear-interactions/lowering-operator-pivotal-weight, nuclear-interactions/jucys-murphy-power-sums-casimir, nuclear-interactions/isobaric-line-with-wigner-term, nuclear-interactions/fixed-occupation-no-hopping, nuclear-interactions/fcc-tetrahedron-two-proton-sites, nuclear-interactions/fcc-octahedral-holes, nuclear-interactions/coherent-pair-overlap, nuclear-interactions/closed-bond-cycle-negative-trace, nuclear-interactions/alpha-q-value-isospin-blind, mass-theory/no-volume-mass-element, nuclear-interactions/cpt-d6-d7-d8-closure, mass-habiro-plancherel/fake-degree-euler-not-concentrated, mass-archimedean-realisation/staircase-shell-weight, predicted-spectra/bohr-kinetic-scale-from-dirac, appendix-standard-model/charm-lock-coefficient-from-bar-even-mass, climax-volume-mass/selection-rule-anchors-c1-c3.\n\n## Done when\n- [x] Each page has one Lean theorem that states all of its items.\n- [ ] Second reading (read 2026-12-28 at 24444db6d4, two clauses open); owner card; merged.\n\n## Second reading, 2026-12-28 (thread \"Prove cited formal-group results in Lean\")\n\nRead at 24444db6d4: the 19 pages (statement, proof, note of today) against the theorem that each page names. All 19 theorems\ncompile here, and each uses only `propext`, `Classical.choice`, `Quot.sound`. The four changed wordings of issue 21324\nare included.\n\n17 pages are signed as they stand. Two need a change:\n\n1. `staircase-shell-weight`, item 2. The page asks that `q^2 + 1` and the products of the `[h]_q` are units. This allows\n   `q = 1`, for example over the rationals. The Lean weight `ocneanuWeight` divides by `prod (q^(2h) - 1)` with\n   `Ring.inverse`, so at `q = 1` it is `0` by convention only, and the theorem says nothing about the weight of the page\n   there. The cited formula for `y_lambda` also needs `1 - q^m` to be units. The general statement is true: cancel\n   `q^2 - 1` in every cell. Say on the page that `q` is a unit and that `y_lambda` is a power of `q` times\n   `prod P_(j-i)(z) / prod [h]_q`, with `P_s` from the page on the vanishing order, and add\n   `prod P_(j-i)(z) = 0` to the Lean theorem. Lean for this (`cell_numerator`, `reduced_numerator_eq_zero`, standard\n   axioms) is in the project file `second-readings/reduced-markov-weight.lean`. The narrower way is to ask that\n   the numbers `q^(2h) - 1` are units.\n2. `selection-rule-anchors-c1-c3`, proof. `[m]_q` is given as `(q^m - q^(-m))/(q - q^(-1))`. This has no value at `q = 1`,\n   which the statement includes, and `q - q^(-1)` need not be a unit in the ring. Write\n   `[m]_q = q^(m-1) + q^(m-3) + ... + q^(1-m)`, as in Lean, and take `[4]_q = [2]_q (q^2 + q^(-2))` from this form.\n\nOptional, same page: \"Range of q\" and \"They hold once the q^(-1) denominators are cleared\" still speak of real `q` only."
+}

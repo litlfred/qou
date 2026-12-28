@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fivetwo-borel-singularities</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-borel-singularities",
+  "kind": "proof",
+  "title": "Proof that the Borel transforms of the $5_2$ state integrals are sums of translates of four functions",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities",
+    "papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities"
+  ],
+  "tags": [
+    "five-two",
+    "state-integral",
+    "resurgence",
+    "stokes-constant",
+    "laplace-integral",
+    "saddle-point",
+    "q-series"
+  ],
+  "text": "fivetwo-borel-singularities-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fivetwo-borel-singularities</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fivetwo-borel-singularities</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fivetwo-borel-singularities">en/quantum-observable-universe/#prf:fivetwo-borel-singularities</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the Borel transforms of the <code class="language-math math-inline">5_2</code> state integrals are sums of translates of four functions.</strong> <strong>Idea.</strong> The proof for <a href="../../../../../en/quantum-observable-universe/#thm:figure-eight-borel-all-singularities">the figure-eight knot</a> uses one function on three sectors around <code class="language-math math-inline">\tau = 0</code>. Neighbouring sectors differ by exponentially small terms, and each term gives one singular point. For <code class="language-math math-inline">5_2</code> the same works with several functions at once. The difference between neighbouring sectors for one saddle point contains the functions of the other two. The new work is to find these differences exactly and to bound all functions near <code class="language-math math-inline">\tau = 0</code>.</p>
+<p>Write <code class="language-math math-inline">\tau = b^2</code> and</p>
+<pre><code class="language-math math-display">  g_m(\tau) = N(\sqrt\tau)\, J(\sqrt\tau; m/\sqrt\tau), \qquad g'_m(\tau) = N(\sqrt\tau)\, J'(\sqrt\tau; m/\sqrt\tau) \qquad (\operatorname{Re}\tau \ge 0,\ \tau \neq 0) .</code></pre>
+<p>These functions exist up to and on the imaginary axis, because the <code class="language-math math-inline">q</code>-difference equation in <code class="language-math math-inline">\zeta</code> continues the integrals to all <code class="language-math math-inline">\zeta</code> for <code class="language-math math-inline">\operatorname{Re} b > 0</code>, <code class="language-math math-inline">|b| &#x3C; 1</code>.</p>
+<p><strong>Step 1: three sectors for each saddle point</strong></p>
+<p>For the complex saddle point of the mirror image put</p>
+<pre><code class="language-math math-display">  L_1(\tau) = g'_0(-\tau)\, e^{e_0/\tau}, \qquad U_1(\tau) = (3 g_0 - g_1)(\tau)\, e^{e_0/\tau}, \qquad D_1(\tau) = -(g_0 + g_1)(\tau)\, e^{e_0/\tau}</code></pre>
+<p>on the left half plane, on the upper right quadrant and on the lower right quadrant. Then <code class="language-math math-inline">F_1(t) = L_1(-t)</code>. On the positive real axis</p>
+<pre><code class="language-math math-display">  (U_1 - D_1)(t) = 4\, g_0(t)\, e^{e_0/t} = 4\, e^{-a/t}\, F_2(t) .</code></pre>
+<p>This is where the constant <code class="language-math math-inline">4</code> comes from. For the real saddle point of the knot put</p>
+<pre><code class="language-math math-display">  L_3(\tau) = g_{-1}(-\tau)\, e^{is/\tau}, \qquad U_3(\tau) = D_3(\tau) = -g'_1(\tau)\, e^{is/\tau} .</code></pre>
+<p>Here one function serves for the whole right half plane, so there is no singular point on the positive real axis. The functions for <code class="language-math math-inline">F_2</code> and <code class="language-math math-inline">F_4</code> are the complex conjugates: <code class="language-math math-inline">L_2(\tau) = \overline{L_1(\bar\tau)}</code> and so on.</p>
+<p><strong>Step 2: the differences on the imaginary axis</strong></p>
+<p>Let <code class="language-math math-inline">\tau = it</code> with <code class="language-math math-inline">t > 0</code> and <code class="language-math math-inline">\tilde q = e^{-2\pi i/\tau} = e^{-2\pi/t}</code>. The <a href="../../../../../en/quantum-observable-universe/#thm:fivetwo-stokes-connection">connection formula</a> expresses the values at <code class="language-math math-inline">-\tau</code> through the values at <code class="language-math math-inline">\tau</code>. Its first and third columns are</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  g'_0(-\tau) &#x26;= S^{+}_{31}\, g_{-1} - (S^{+}_{21} - 3 S^{+}_{11})\, g_0 - S^{+}_{11}\, g_1, \\
+  g'_1(-\tau) &#x26;= -S^{+}_{33}\, g_{-1} + (S^{+}_{23} - 3 S^{+}_{13})\, g_0 + S^{+}_{13}\, g_1,
+\end{aligned}</code></pre>
+<p>where the entries are evaluated at <code class="language-math math-inline">\tilde q</code> and the functions on the right at <code class="language-math math-inline">\tau</code>. The factor in front of the connection formula has become part of <code class="language-math math-inline">N</code>. There is a second pair of formulas, with <code class="language-math math-inline">S^{-}</code>, for the exchanged roles of the knot and its mirror image.</p>
+<p><em>The complex saddle point.</em> The first formula contains <code class="language-math math-inline">S^{+}_{11}(3 g_0 - g_1)</code>. Solve for this combination and subtract:</p>
+<pre><code class="language-math math-display">  g'_0(-\tau) - (3 g_0 - g_1) = \Bigl( 1 - \frac{1}{S^{+}_{11}} \Bigr)\, g'_0(-\tau) + \frac{S^{+}_{31}}{S^{+}_{11}}\, g_{-1} - \frac{S^{+}_{21}}{S^{+}_{11}}\, g_0 .</code></pre>
+<p>The three coefficients are the series with the integers <code class="language-math math-inline">p_n</code>, <code class="language-math math-inline">k_n</code>, <code class="language-math math-inline">l_n</code>. For <code class="language-math math-inline">\tau = it</code> we have <code class="language-math math-inline">g'_0(-\tau) = \overline{g_0(\tau)}</code>, by conjugation of the integral. So all three functions on the right are, up to exponential factors, boundary values of <code class="language-math math-inline">L_1</code>, <code class="language-math math-inline">L_3</code> and <code class="language-math math-inline">L_2</code>.</p>
+<p><em>The real saddle point.</em> The second formula and the first one contain the same combination <code class="language-math math-inline">3 g_0 - g_1</code>. Eliminate it. The result expresses <code class="language-math math-inline">g'_1(-\tau) + g_{-1}</code> through <code class="language-math math-inline">g_{-1}</code>, <code class="language-math math-inline">g'_0(-\tau)</code> and <code class="language-math math-inline">g_0</code>, with the coefficients</p>
+<pre><code class="language-math math-display">  \frac{S^{+}_{11} (1 - S^{+}_{33}) + S^{+}_{13} S^{+}_{31}}{S^{+}_{11}}, \qquad -\frac{S^{+}_{13}}{S^{+}_{11}}, \qquad
+  \frac{S^{+}_{23} S^{+}_{11} - S^{+}_{13} S^{+}_{21}}{S^{+}_{11}} .</code></pre>
+<p>The same formulas with <code class="language-math math-inline">S^{-}</code> belong to <code class="language-math math-inline">L_3</code>.</p>
+<p><strong>Step 3: relations between the integers</strong></p>
+<p>The definitions of <code class="language-math math-inline">S^{+}</code> and <code class="language-math math-inline">S^{-}</code> use the same rows of the same two matrices, with a symmetric form between them. This gives</p>
+<pre><code class="language-math math-display">  S^{-}_{22} = S^{+}_{11}, \qquad S^{-}_{23} = S^{+}_{31}, \qquad S^{-}_{32} = S^{+}_{13} .</code></pre>
+<p>Moreover <code class="language-math math-inline">(S^{+})^{\mathsf T} S^{-} = I</code> and both determinants are <code class="language-math math-inline">1</code>. So each matrix consists of the cofactors of the other one. The entry <code class="language-math math-inline">S^{-}_{22}</code> is the cofactor <code class="language-math math-inline">S^{+}_{11} S^{+}_{33} - S^{+}_{13} S^{+}_{31}</code>, and it is also <code class="language-math math-inline">S^{+}_{11}</code>. Hence the first numerator above vanishes: the real saddle point does not appear in its own difference. The third numerator is <code class="language-math math-inline">-S^{-}_{32}</code>, again a cofactor, so the third coefficient equals the second. For <code class="language-math math-inline">S^{-}</code> one finds in the same way the coefficients <code class="language-math math-inline">0</code>, <code class="language-math math-inline">-S^{+}_{31}/S^{+}_{11}</code> and <code class="language-math math-inline">-S^{+}_{31}/S^{+}_{11}</code>. All this holds for formal power series over any commutative ring.</p>
+<p>The series converge for small <code class="language-math math-inline">\tilde q</code>, since the <code class="language-math math-inline">n</code>-th terms of the defining <code class="language-math math-inline">q</code>-series start at an order that grows quadratically in <code class="language-math math-inline">n</code>, and the denominators have constant term <code class="language-math math-inline">1</code>.</p>
+<p><strong>Step 4: the size of the functions</strong></p>
+<p>The theorem on several saddle points needs that each function grows at most like a power of <code class="language-math math-inline">1/|\tau|</code> in its closed sector.</p>
+<p><em>Real <code class="language-math math-inline">\tau</code>.</em> The integrand at <code class="language-math math-inline">\tau = b^2</code> is <code class="language-math math-inline">e^{S(u)/b^2}</code> up to a bounded factor, where <code class="language-math math-inline">S</code> is the action in the variable <code class="language-math math-inline">u = 2bx - 1 - b^2</code> for the argument <code class="language-math math-inline">x</code>. On the vertical line through the critical point <code class="language-math math-inline">z</code> the real part of <code class="language-math math-inline">S</code> has its maximum at <code class="language-math math-inline">z</code>, because the second derivative of <code class="language-math math-inline">\operatorname{Re} S</code> along the line is negative. So <code class="language-math math-inline">g'_0(t)\, e^{-e_0/t}</code> is bounded. For the real saddle point the critical point lies on the boundary <code class="language-math math-inline">\operatorname{Re} u = -1</code> of the strip. There the integrand has absolute value about <code class="language-math math-inline">1</code>. The line <code class="language-math math-inline">\operatorname{Re} x = \tfrac{23}{48} b</code>, close to the boundary <code class="language-math math-inline">\operatorname{Re} x = \tfrac12 b</code>, gives a bound by a power of <code class="language-math math-inline">1/b</code>.</p>
+<p><em>Imaginary <code class="language-math math-inline">\tau</code>.</em> The integral along the line is not small enough. Instead one uses the formulas of Step 2, which express the function on the imaginary axis through itself and the others, and the exponents satisfy the inequality <code class="language-math math-inline">s + \operatorname{Im} e_0 &#x3C; 0</code>.</p>
+<p><em>Between the axes.</em> By the residue formula each integral is a bilinear expression in <code class="language-math math-inline">q</code>-series and <code class="language-math math-inline">\tilde q</code>-series, and this gives a crude bound <code class="language-math math-inline">e^{C/|\tau|}</code> in the whole quadrant. In the variable <code class="language-math math-inline">1/\tau</code> the crude bound is of exponential order one in an angle of <code class="language-math math-inline">\pi/2</code>. By the theorem of Phragmén and Lindelöf the bound on the two axes then holds in the quadrant.</p>
+<p><strong>Step 5: from the differences to the singular points</strong></p>
+<p>Define <code class="language-math math-inline">\Phi_j</code> for <code class="language-math math-inline">\operatorname{Re}\zeta > 0</code> and a small <code class="language-math math-inline">r > 0</code> by</p>
+<pre><code class="language-math math-display">  \Phi_j(\zeta) = \int_0^{r} F_j(t)\, e^{-\zeta/t}\, \frac{dt}{t^2} .</code></pre>
+<p>As for the figure-eight knot, the ray of integration may be turned by a quarter turn in both directions, so <code class="language-math math-inline">\Phi_j</code> extends to <code class="language-math math-inline">\mathbb{C} \smallsetminus (-\infty, 0]</code>. Its behaviour at <code class="language-math math-inline">0</code> is <code class="language-math math-inline">c_{j,0}/\zeta + B_j(\zeta) \log\zeta</code> plus a holomorphic function. This is part 3.</p>
+<p>The Cauchy integral of the triple <code class="language-math math-inline">L, U, D</code> over the boundaries of the three sectors gives the function <code class="language-math math-inline">L</code> up to a function that is holomorphic at <code class="language-math math-inline">0</code>. Expand the Cauchy kernel. This gives the asymptotic series, and its coefficients are the moments of the three differences. Since the differences are <code class="language-math math-inline">O(e^{-\delta/|\tau|})</code>, the Borel transform converges for <code class="language-math math-inline">|\zeta| &#x3C; \delta</code>, and <code class="language-math math-inline">2\pi i\, B</code> is a sum of integrals of <code class="language-math math-inline">e^{\pm\zeta/t}</code> against the differences.</p>
+<p>Insert Step 2. A term <code class="language-math math-inline">x\, \tilde q^{\,n} L_j</code> in the difference on the positive imaginary axis gives <code class="language-math math-inline">\pm x\, \Phi_j</code>, shifted by <code class="language-math math-inline">2\pi i n</code> and by the difference of the two exponents. The four exponents are <code class="language-math math-inline">e_0</code>, <code class="language-math math-inline">\bar e_0</code>, <code class="language-math math-inline">is</code> and <code class="language-math math-inline">-is</code>, so for <code class="language-math math-inline">B_1</code> the shifts are <code class="language-math math-inline">0</code>, <code class="language-math math-inline">w</code> and <code class="language-math math-inline">a</code>. The term is a function of <code class="language-math math-inline">\zeta</code> if the boundary value of <code class="language-math math-inline">L_j</code> is taken at <code class="language-math math-inline">\tau</code>, and of <code class="language-math math-inline">-\zeta</code> if it is taken at <code class="language-math math-inline">-\tau</code>. This explains the arguments <code class="language-math math-inline">\zeta - 2\pi i n</code> and <code class="language-math math-inline">w + 2\pi i n - \zeta</code>. The difference on the positive real axis gives <code class="language-math math-inline">\pm 4\, \Phi(a - \zeta)</code>. The remainder after <code class="language-math math-inline">M</code> terms gives a function that is holomorphic for <code class="language-math math-inline">\operatorname{Im}\zeta &#x3C; 2\pi M</code>, and the negative imaginary axis gives one that is holomorphic for <code class="language-math math-inline">\operatorname{Im}\zeta > -\delta</code>. This is part 4. The coefficients of the conjugate functions are conjugate, since a function has only one asymptotic series. This completes part 1.</p>
+<p><strong>Step 6: the leading coefficient</strong></p>
+<p>By part 1, <code class="language-math math-inline">c_{1,0} = \lim_{t \to 0} F_1(t)</code>. Take the integral over the line through the critical point <code class="language-math math-inline">z</code>, and let <code class="language-math math-inline">y</code> be the parameter on it, so that <code class="language-math math-inline">u = z + 2iby</code>. After division by its value at <code class="language-math math-inline">y = 0</code> the integrand tends to <code class="language-math math-inline">e^{-2 S''(z) y^2}</code>. Indeed the square of the quotient is <code class="language-math math-inline">\exp\bigl(2(S(u) - S(z))/b^2 + O(b^2)\bigr)</code>, and <code class="language-math math-inline">S(u) - S(z) = -2 S''(z)\, b^2 y^2 + o(b^2)</code> because <code class="language-math math-inline">S'(z) = 0</code>. The sign of the root is <code class="language-math math-inline">+1</code> at <code class="language-math math-inline">y = 0</code> and does not change along the line, by continuity. The bound of Step 4 is an integrable majorant, so the integrals converge to</p>
+<pre><code class="language-math math-display">  \int_{-\infty}^{\infty} e^{-2 S''(z) y^2}\, dy = \Bigl( \frac{\pi}{2 S''(z)} \Bigr)^{1/2} .</code></pre>
+<p>Here <code class="language-math math-inline">\operatorname{Re} S''(z) > 0</code>. The square of the value at <code class="language-math math-inline">y = 0</code>, multiplied by <code class="language-math math-inline">N^2 e^{-2e_0/b^2}</code>, tends to <code class="language-math math-inline">-i</code>. So <code class="language-math math-inline">c_{1,0}^2 = -\pi i/(2 S''(z))</code>.</p>
+<p>Now <code class="language-math math-inline">S'(z) = 0</code> says <code class="language-math math-inline">3 \log \xi = \pi i z</code> for <code class="language-math math-inline">\xi = 1 + e^{\pi i z}</code>. Hence <code class="language-math math-inline">\xi^3 = e^{\pi i z} = \xi - 1</code>. The second derivative is</p>
+<pre><code class="language-math math-display">  S''(z) = -\frac{3\pi}{4} \tan\frac{\pi z}{2} + \frac{\pi i}{4} = \frac{\pi i}{2} \cdot \frac{2 e^{\pi i z} - 1}{e^{\pi i z} + 1} = \frac{\pi i}{2} \cdot \frac{2\xi - 3}{\xi} .</code></pre>
+<p>This gives <code class="language-math math-inline">c_{1,0}^2 = \xi/(3 - 2\xi)</code>, which is part 2. If <code class="language-math math-inline">c_{1,0}</code> were <code class="language-math math-inline">0</code>, then <code class="language-math math-inline">\xi = 0</code>, and this contradicts <code class="language-math math-inline">\xi^3 = \xi - 1</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fivetwo-borel-singularities</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Borel transforms of the $5_2$ state integrals are sums of translates of four functions</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-fivetwo-borel-singularities</li><li>papers/quantum-observable-universe/blocks/thm-fivetwo-stokes-connection</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-stokes-unimodular</li><li>papers/quantum-observable-universe/blocks/thm-figure-eight-borel-all-singularities</li></ul></dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>state-integral</li><li>resurgence</li><li>stokes-constant</li><li>laplace-integral</li><li>saddle-point</li><li>q-series</li></ul></dd>
+<dt>text</dt><dd>fivetwo-borel-singularities-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
