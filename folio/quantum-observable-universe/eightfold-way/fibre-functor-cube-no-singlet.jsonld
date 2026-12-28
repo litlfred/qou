@@ -22,7 +22,7 @@
     "fibre-functor",
     "exclusion"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.no_summand_of_rank_one",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functor_cube_no_singlet",
   "text": "fibre-functor-cube-no-singlet.md",
   "provenance": "authored"
 }
