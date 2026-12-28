@@ -338,6 +338,71 @@ theorem nondegenerate_braided_massless (h : d.Nondegenerate) :
 
 end Braided
 
+/-- **Pure-gauge changes of a pairing are zero modes, all parts.** `Q.variation e g` is the
+derivative of the quadratic action `Q` at `e` in the direction `g`, and
+`(contractionAction d η ε).value T = ε(T ∘ η)²`.
+(1) `g` is an invariant direction exactly when `Q` vanishes at `g` and so does every derivative
+in the direction `g`; the invariant directions form a submodule.
+(2) If `D ∘ η = 0`, then `λ ∘ D` is an invariant direction of the contraction action.
+(3) If `η` is the coevaluation of an exact pairing `V ⊗ V^∨ → 𝟙`, then for every endomorphism `f`
+of `V^∨` the operator `D_f = f ⊗ id - id ⊗ f^♮`, with `f^♮` the mate of `f` written out in the
+statement, satisfies `D_f ∘ η = 0`, so every `λ ∘ D_f` is an invariant direction.
+(4) In a braided category a non-degenerate pairing `d.eval`, with its copairing `coev`, is an
+exact pairing; with `η' = c ∘ coev` and the mate for this pairing, `D'_f ∘ η' = 0`, so every
+`λ ∘ D'_f` is an invariant direction. -/
+theorem pure_gauge_zero_modes {V : Type*} [AddCommGroup V] [Module R V]
+    (Q : QuadraticAction R V) (ε : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) :
+    ((∀ g : V, (∀ e : V, Q.value (e + g) = Q.value e) ↔
+        Q.value g = 0 ∧ ∀ e : V, Q.variation e g = 0) ∧
+      ∃ W : Submodule R V, ∀ g : V, g ∈ W ↔ ∀ e : V, Q.value (e + g) = Q.value e) ∧
+    (∀ (η : 𝟙_ C ⟶ d.dual ⊗ d.obj) (D : d.dual ⊗ d.obj ⟶ d.dual ⊗ d.obj), η ≫ D = 0 →
+      ∀ lam : fieldSpace d,
+        (∀ T : fieldSpace d, (contractionAction (R := R) d η ε).value (T + D ≫ lam) =
+          (contractionAction (R := R) d η ε).value T) ∧
+        (contractionAction (R := R) d η ε).value (D ≫ lam) = 0 ∧
+        ∀ T : fieldSpace d, (contractionAction (R := R) d η ε).variation T (D ≫ lam) = 0) ∧
+    (∀ [ExactPairing d.dual d.obj] (f : d.dual ⟶ d.dual),
+      η_ d.dual d.obj ≫ (f ▷ d.obj - d.dual ◁
+          ((ρ_ d.obj).inv ≫ d.obj ◁ η_ d.dual d.obj ≫ d.obj ◁ f ▷ d.obj ≫
+            (α_ _ _ _).inv ≫ ε_ d.dual d.obj ▷ d.obj ≫ (λ_ d.obj).hom)) = 0 ∧
+      ∀ lam T : fieldSpace d,
+        (contractionAction (R := R) d (η_ d.dual d.obj) ε).value
+            (T + (f ▷ d.obj - d.dual ◁
+              ((ρ_ d.obj).inv ≫ d.obj ◁ η_ d.dual d.obj ≫ d.obj ◁ f ▷ d.obj ≫
+                (α_ _ _ _).inv ≫ ε_ d.dual d.obj ▷ d.obj ≫ (λ_ d.obj).hom)) ≫ lam) =
+          (contractionAction (R := R) d (η_ d.dual d.obj) ε).value T) ∧
+    (∀ [BraidedCategory C] (coev : 𝟙_ C ⟶ d.obj ⊗ d.dual),
+      d.dual ◁ coev ≫ (α_ _ _ _).inv ≫ d.eval ▷ d.dual =
+        (ρ_ d.dual).hom ≫ (λ_ d.dual).inv →
+      coev ▷ d.obj ≫ (α_ _ _ _).hom ≫ d.obj ◁ d.eval =
+        (λ_ d.obj).hom ≫ (ρ_ d.obj).inv →
+      (∃ E : ExactPairing d.obj d.dual, E.coevaluation' = coev ∧ E.evaluation' = d.eval) ∧
+      ∀ f : d.dual ⟶ d.dual,
+        (coev ≫ (β_ d.obj d.dual).hom) ≫ (f ▷ d.obj - d.dual ◁
+            ((λ_ d.obj).inv ≫ coev ▷ d.obj ≫ (d.obj ◁ f) ▷ d.obj ≫
+              (α_ _ _ _).hom ≫ d.obj ◁ d.eval ≫ (ρ_ d.obj).hom)) = 0 ∧
+        ∀ lam T : fieldSpace d,
+          (contractionAction (R := R) d (coev ≫ (β_ d.obj d.dual).hom) ε).value
+              (T + (f ▷ d.obj - d.dual ◁
+                ((λ_ d.obj).inv ≫ coev ▷ d.obj ≫ (d.obj ◁ f) ▷ d.obj ≫
+                  (α_ _ _ _).hom ≫ d.obj ◁ d.eval ≫ (ρ_ d.obj).hom)) ≫ lam) =
+            (contractionAction (R := R) d (coev ≫ (β_ d.obj d.dual).hom) ε).value T) := by
+  refine ⟨⟨Q.isInvariantAlong_iff, Q.invariantSubmodule, fun g => Iff.rfl⟩,
+    fun η D h lam => ⟨contractionAction_isInvariantAlong d η ε D h lam,
+      contractionAction_massless d η ε D h lam⟩, ?_, ?_⟩
+  · intro _ f
+    have h := coevaluation_comp_mateGenerator d f
+    exact ⟨h, fun lam T => contractionAction_isInvariantAlong d _ ε _ h lam T⟩
+  · intro _ coev h₁ h₂
+    let E : ExactPairing d.obj d.dual :=
+      { coevaluation' := coev
+        evaluation' := d.eval
+        coevaluation_evaluation' := h₁
+        evaluation_coevaluation' := h₂ }
+    refine ⟨⟨E, rfl, rfl⟩, fun f => ?_⟩
+    have h := @braidedCoevaluation_comp_leftMateGenerator C _ _ _ d _ E f
+    exact ⟨h, fun lam T => contractionAction_isInvariantAlong d _ ε _ h lam T⟩
+
 end Categorical
 
 end QOU.Variational

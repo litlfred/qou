@@ -30,7 +30,7 @@
     "character",
     "schur-weyl"
   ],
-  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.wtrace_eq_characters",
+  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum",
   "text": "vertex-sum-is-weighted-character-sum.md",
   "provenance": "authored"
 }
