@@ -1756,6 +1756,7 @@ import MathlibExt.QuantumSixJ.TwoColour
 import MathlibExt.QuantumSixJ.ZeroColour
 import MathlibExt.QuantumStrings
 import MathlibExt.QuantumTorus
+import MathlibExt.QuantumTorusLocalization
 import MathlibExt.QuantumVectorModule
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -2920,6 +2921,8 @@ import QOU.BraidsAndKnots.StripTurn
 import QOU.BraidsAndKnots.StrongAJFigureEight
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import QOU.BraidsAndKnots.StrongAJFigureEightTheorem
+import QOU.BraidsAndKnots.StrongAJFigureEightTransfer
+import QOU.BraidsAndKnots.RecurrenceIdealLength
 import QOU.BraidsAndKnots.Su2SchurWeylForeclosure
 import QOU.BraidsAndKnots.SubstrateEWHypotheses
 import QOU.BraidsAndKnots.TFromTraceCyclicity

@@ -104,7 +104,7 @@ Bean `qou-fpjy`. Measured on `5aeaa30991` with [`scripts/lean-external-input-inv
 | `QOU.BraidsAndKnots.WenzlRecipeSpec` | wenzl1988 | open | 1 | none |
 | `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | open | 2 | none |
 | `QOU.BringsSurface.MISWAbelianisation` | yekutieli2015 | open | 1 | `conj:mi-sw-abelianisation` |
-| `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | open | 1 | none |
+| `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | nguyen-tran-2021 | concluded over a localisation of the coefficients: `QOU.BraidsAndKnots.FigureEightJones.transferLemmas_recOp`, 2026-12-28; over the Laurent polynomials it fails for this operator (`not_transferLemmas_recOp`) | 1 | none |
 | `QOU.MassTheory.NucleonSplittingLegendreCoulomb.TwoChannelNucleonSplittingHypothesis` | cottingham1963 | open | 1 | none |
 | `QOU.MathlibExt.SDPRealUniqueness.SDPSlaterUniqueness` | alizadeh-haeberly-overton-1997, boyd-vandenberghe-2004 | concluded | 2 | none |
 | `QOU.MathlibExt.WenzlSchurElement.SchurElementCriterion` | geckpfeiffer2000 | open | 1 | none |
