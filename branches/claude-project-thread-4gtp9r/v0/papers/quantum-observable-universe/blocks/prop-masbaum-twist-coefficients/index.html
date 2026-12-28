@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:masbaum-twist-coefficients</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-masbaum-twist-coefficients",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:masbaum-twist-coefficients",
+  "kind": "proposition",
+  "title": "Masbaum's twist coefficients solve the node evaluation system, uniquely",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-masbaum-twist-coefficients"
+  ],
+  "cites": [
+    "references/masbaum2003",
+    "references/bhmv1992"
+  ],
+  "tags": [
+    "twist-knot",
+    "habiro",
+    "newton-interpolation",
+    "divided-differences",
+    "quantum-integer",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QCalculus.MasbaumTwist.masbaum_theorem_3_2",
+  "text": "masbaum-twist-coefficients.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-masbaum-twist-coefficients/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:masbaum-twist-coefficients</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-masbaum-twist-coefficients</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:masbaum-twist-coefficients">en/quantum-observable-universe/#prop:masbaum-twist-coefficients</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.87</span> <strong>Masbaum's twist coefficients solve the node evaluation system, uniquely.</strong> Let <code class="language-math math-inline">K</code> be a commutative ring and <code class="language-math math-inline">A \in K^\times</code>. Following <span class="cite" data-keys="masbaum2003">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/masbaum2003/">Masbaum 2003</a>]</span>, §1–§2, put <code class="language-math math-inline">a = A^2</code> and <code class="language-math math-inline">\{n\} = a^n - a^{-n}</code>, and suppose that <code class="language-math math-inline">\{n\}</code> is a unit for every <code class="language-math math-inline">n \ge 1</code>. If <code class="language-math math-inline">K</code> is a field, this holds when <code class="language-math math-inline">A</code> is not a root of unity, for instance in <code class="language-math math-inline">K = \mathbb{Q}(A)</code>. Put <code class="language-math math-inline">[n] = \{n\}/\{1\}</code> and <code class="language-math math-inline">[n]! = [1][2]\cdots[n]</code>, and</p>
+<pre><code class="language-math math-display">  \mu_i = (-1)^i A^{i^2 + 2i}, \qquad \lambda_i = -a^{i+1} - a^{-i-1}, \qquad R_n(z) = \prod_{i=0}^{n-1} \bigl(z - \lambda_{2i}\bigr).</code></pre>
+<p>For <code class="language-math math-inline">p \in \mathbb{Z}</code> and <code class="language-math math-inline">n \ge 0</code> let</p>
+<pre><code class="language-math math-display">  c_{n,p} = \frac{1}{(a - a^{-1})^{2n}} \sum_{k=0}^{n} \frac{(-1)^k\, \mu_{2k}^{\,p}\, [2k+1]}{[n+k+1]!\,[n-k]!} .</code></pre>
+<ol>
+<li>For every <code class="language-math math-inline">m \ge 0</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{n=0}^{m} c_{n,p}\, R_n(\lambda_{2m}) = \mu_{2m}^{\,p} .</code></pre>
+<ol start="2">
+<li>If <code class="language-math math-inline">(d_n)_{n \ge 0}</code> is a sequence in <code class="language-math math-inline">K</code> with <code class="language-math math-inline">\sum_{n=0}^{m} d_n\, R_n(\lambda_{2m}) = \mu_{2m}^{\,p}</code> for every <code class="language-math math-inline">m \ge 0</code>, then <code class="language-math math-inline">d_n = c_{n,p}</code> for every <code class="language-math math-inline">n</code>.</li>
+</ol>
+<p>Since <code class="language-math math-inline">R_n(\lambda_{2m}) = 0</code> for <code class="language-math math-inline">n > m</code>, the sums over <code class="language-math math-inline">n \le m</code> are the values at <code class="language-math math-inline">\lambda_{2m}</code> of the formal expansion <code class="language-math math-inline">\sum_n d_n R_n</code>.</p>
+<p>The next parts say what these values mean for strands. For <code class="language-math math-inline">s \ge 1</code> let <code class="language-math math-inline">\mathrm{TL}_s</code> be the Temperley–Lieb algebra on <code class="language-math math-inline">s</code> strands over <code class="language-math math-inline">K</code>, with generators <code class="language-math math-inline">e_1, \ldots, e_{s-1}</code>, loop value <code class="language-math math-inline">-a - a^{-1}</code> and crossings <code class="language-math math-inline">\sigma_i = A + A^{-1}e_i</code>. Let <code class="language-math math-inline">f_s \in \mathrm{TL}_s</code> be the Jones–Wenzl projector, which exists because every <code class="language-math math-inline">[n]</code> is a unit. Let <code class="language-math math-inline">z_s \in \mathrm{TL}_s</code> be the closed loop around all <code class="language-math math-inline">s</code> strands: it is what remains when a strand that goes once around <code class="language-math math-inline">s</code> others is closed, and <a href="../../../../../en/quantum-observable-universe/#prf:masbaum-twist-coefficients">the proof</a> gives a recursion for it. Let <code class="language-math math-inline">t_s = (-A^3)^s (\sigma_1 \cdots \sigma_{s-1})^s</code> be the framed twist: the full twist of the <code class="language-math math-inline">s</code> strands, with one curl on every strand. Closing a strand through one crossing gives the factor <code class="language-math math-inline">-A^3</code> of a curl.</p>
+<ol start="3">
+<li>For every <code class="language-math math-inline">s \ge 1</code>, <code class="language-math math-inline">z_s f_s = \lambda_s f_s</code> and <code class="language-math math-inline">t_s f_s = \mu_s f_s</code>.</li>
+<li>For all <code class="language-math math-inline">m \ge 1</code>, <code class="language-math math-inline">p \in \mathbb{Z}</code> and <code class="language-math math-inline">N \ge m</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  \sum_{n=0}^{N} c_{n,p}\, R_n(z_{2m})\, f_{2m} = t_{2m}^{\,p}\, f_{2m} .</code></pre>
+<ol start="5">
+<li>If <code class="language-math math-inline">d_0 = 1</code> and <code class="language-math math-inline">\sum_{n=0}^{m} d_n\, R_n(z_{2m})\, f_{2m} = t_{2m}^{\,p}\, f_{2m}</code> for every <code class="language-math math-inline">m \ge 1</code>, then <code class="language-math math-inline">d_n = c_{n,p}</code> for every <code class="language-math math-inline">n</code>.</li>
+</ol>
+<p>This is Masbaum's Theorem 3.2, eq. (33). He works in the skein algebra of the solid torus, with <code class="language-math math-inline">z</code> its core and <code class="language-math math-inline">t</code> the twist map. The element <code class="language-math math-inline">\omega = \omega_+</code> is the series in the <code class="language-math math-inline">R_n</code> with <code class="language-math math-inline">\langle \omega, x \rangle = \langle t(x) \rangle</code> for every even <code class="language-math math-inline">x</code>, a condition of Habiro, and <code class="language-math math-inline">\omega^p = \sum_n c_{n,p} R_n</code> is its <code class="language-math math-inline">p</code>-th power as a series. The even <code class="language-math math-inline">x</code> are spanned by the closures <code class="language-math math-inline">e_{2m}</code> of the projectors <code class="language-math math-inline">f_{2m}</code>. So for <code class="language-math math-inline">p = 1</code>, parts 4 and 5 say that <code class="language-math math-inline">\sum_n c_{n,1} R_n</code> is the only such series, that is, it is <code class="language-math math-inline">\omega</code>. For general <code class="language-math math-inline">p</code>, evaluation at a node <code class="language-math math-inline">\lambda_{2m}</code> is a ring homomorphism on these series, because only finitely many <code class="language-math math-inline">R_n</code> do not vanish there. So <code class="language-math math-inline">\omega^p</code> takes the value <code class="language-math math-inline">\mu_{2m}^p</code> at <code class="language-math math-inline">\lambda_{2m}</code>, and by part 2 its coefficients are the <code class="language-math math-inline">c_{n,p}</code>. The condition <code class="language-math math-inline">d_0 = 1</code> is the case of no strands.</p>
+<p>Masbaum takes <code class="language-math math-inline">\lambda_i</code> and <code class="language-math math-inline">\mu_i</code>, the eigenvalues of the loop and of the twist, from Blanchet, Habegger, Masbaum and Vogel <span class="cite" data-keys="bhmv1992">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bhmv1992/">Blanchet et al. 1992</a>]</span>. Part 3 proves them.</p>
+<p>Written with braces, and with <code class="language-math math-inline">\{m\}! = \{1\}\{2\}\cdots\{m\}</code>, <code class="language-math math-inline">c_{n,p}=\sum_{k}(-1)^k\mu_{2k}^{\,p}\{2k+1\}/(\{n+k+1\}!\{n-k\}!)</code>, and with <code class="language-math math-inline">a</code> written <code class="language-math math-inline">q</code> this is the inner sum in the proof of Theorem <a href="../../../../../en/quantum-observable-universe/#thm:coloured-jones-twist-knots">thm:coloured-jones-twist-knots</a>, where <code class="language-math math-inline">f_{p,i}=q^{i(i+3)/2}\{i\}!\,c_{i,p}</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/masbaum-twist-coefficients.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-habiro-plancherel/masbaum-twist-coefficients.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:masbaum-twist-coefficients</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Masbaum's twist coefficients solve the node evaluation system, uniquely</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-masbaum-twist-coefficients</dd>
+<dt>cites</dt><dd><ul><li>references/masbaum2003</li><li>references/bhmv1992</li></ul></dd>
+<dt>tags</dt><dd><ul><li>twist-knot</li><li>habiro</li><li>newton-interpolation</li><li>divided-differences</li><li>quantum-integer</li><li>commutative-ring</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QCalculus.MasbaumTwist.masbaum_theorem_3_2</dd>
+<dt>text</dt><dd>masbaum-twist-coefficients.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

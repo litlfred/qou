@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sec-vacuum-pairing-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:vacuum-pairing-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-interaction",
+    "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect"
+  ],
+  "text": "vacuum-pairing-intro.md",
+  "provenance": "authored"
+}

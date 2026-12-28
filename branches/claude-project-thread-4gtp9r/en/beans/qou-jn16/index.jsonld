@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jn16",
+  "dcterms:title": "Two particles: derive the condition that the pair is joined",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-28T17:35:28Z",
+  "dcterms:modified": "2026-12-28T17:35:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-imr0/",
+    "dcterms:identifier": "qou-imr0",
+    "dcterms:title": "EPIC: Implicit rules, each tracked, and derived where possible"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jn16--two-particles-derive-the-joining-condition.md"
+  },
+  "dcterms:description": "rem:joined-pair-is-assumed. Counting crossings alone leaves two nucleons side by side (12, prop:side-by-side-least); a joined neutral pair needs at least 16 (thm:joined-nucleons-sixteen). So the q-ILP does not select the bond unless the pair is required to be joined. That is a stated assumption (litlfred's card, 2026-12-28 17:26Z).\n\nTried: a price per crossing makes side by side win by more; the colour reading is compared only after crossings, so it cannot decide.\n\n## Done when\n\nAn event condition in the category forces the pair to be joined, or litlfred rules it a named choice."
+}

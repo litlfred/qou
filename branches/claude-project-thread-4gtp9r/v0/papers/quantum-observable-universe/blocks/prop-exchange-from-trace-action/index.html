@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:exchange-from-trace-action</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:exchange-from-trace-action",
+  "kind": "proposition",
+  "title": "Exchange in a trace action: one factor for like pairs means equal weights",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio"
+  ],
+  "cites": [
+    "references/chamseddine-connes-1997"
+  ],
+  "tags": [
+    "electroweak",
+    "weinberg-angle",
+    "unification"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ExchangeFromTraceAction.exchange_from_trace_action",
+  "text": "exchange-from-trace-action.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:exchange-from-trace-action</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-exchange-from-trace-action</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:exchange-from-trace-action">en/quantum-observable-universe/#prop:exchange-from-trace-action</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition C.105</span> <strong>Exchange in a trace action: one factor for like pairs means equal weights.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring. A field <code class="language-math math-inline">A</code> has finitely many components in <code class="language-math math-inline">R</code>. Let <code class="language-math math-inline">K</code> be a symmetric matrix over <code class="language-math math-inline">R</code> with inverse <code class="language-math math-inline">G</code>, and let <code class="language-math math-inline">b</code> be a unit with inverse <code class="language-math math-inline">c</code>. For a source <code class="language-math math-inline">J</code> put</p>
+<pre><code class="language-math math-display">  S_J(A) = b\,\langle A, K A\rangle - 2\,\langle A, J\rangle .</code></pre>
+<p>Here <code class="language-math math-inline">b</code> is the <em>norm</em> of the charge that the field couples to, which is one over the squared coupling, and <code class="language-math math-inline">K</code> is the <em>kinetic kernel</em>.</p>
+<ol>
+<li><strong>The exchange.</strong> For every <code class="language-math math-inline">B</code>, <code class="language-math math-inline">\;S_J(c\,G J + B) = -c\,\langle J, G J\rangle + b\,\langle B, K B\rangle</code>. If <code class="language-math math-inline">J = t\,j + t'\,j'</code> is made by two strands with charges <code class="language-math math-inline">t</code> and <code class="language-math math-inline">t'</code>, the part of <code class="language-math math-inline">c\,\langle J, GJ\rangle</code> that contains both strands is <code class="language-math math-inline">2\,c\,t\,t'\,\langle j, G j'\rangle</code>.</li>
+</ol>
+<p>Take several fields with the same kernel <code class="language-math math-inline">K</code>, coupled to charges that are orthogonal. Their action is a sum of actions as above, so their exchanges add. The factor <code class="language-math math-inline">\langle j, G j'\rangle</code> is common to all, and each charge is exchanged with the <em>strength</em> <code class="language-math math-inline">c</code>, one over its norm.</p>
+<p>Now let the norms come from one trace over the five strands, with weight <code class="language-math math-inline">\mu</code> on the two weak isospin strands and weight <code class="language-math math-inline">\nu</code> on the three colour strands. Let <code class="language-math math-inline">T_3 = \mathrm{diag}(\tfrac12, -\tfrac12, 0, 0, 0)</code>, <code class="language-math math-inline">Y = \mathrm{diag}(\tfrac12, \tfrac12, -\tfrac13, -\tfrac13, -\tfrac13)</code> and <code class="language-math math-inline">C = \mathrm{diag}(0, 0, \tfrac12, -\tfrac12, 0)</code>. The weight is constant on each kind of strand, so all generators of colour, normalised like <code class="language-math math-inline">C</code>, have the norm of <code class="language-math math-inline">C</code>, and those of isospin have the norm of <code class="language-math math-inline">T_3</code>. The statements on norms are free of fractions when read for <code class="language-math math-inline">2T_3</code>, <code class="language-math math-inline">6Y</code> and <code class="language-math math-inline">2C</code>.</p>
+<ol start="2">
+<li><strong>Norms.</strong> <code class="language-math math-inline">T_3</code>, <code class="language-math math-inline">Y</code> and <code class="language-math math-inline">C</code> have the norms <code class="language-math math-inline">\tfrac{\mu}{2}</code>, <code class="language-math math-inline">\tfrac{2\nu + 3\mu}{6}</code> and <code class="language-math math-inline">\tfrac{\nu}{2}</code>, and each two of them are orthogonal.</li>
+<li><strong>One factor means equal weights.</strong> Let <code class="language-math math-inline">R</code> be linearly ordered and <code class="language-math math-inline">\mu, \nu > 0</code>. Suppose that the three norms are units, and let <code class="language-math math-inline">r</code> and <code class="language-math math-inline">s</code> be the strengths of <code class="language-math math-inline">Y</code> and of <code class="language-math math-inline">C</code>, divided by the strength of <code class="language-math math-inline">T_3</code>. Then <code class="language-math math-inline">r\,(2\nu + 3\mu) = 3\mu</code> and <code class="language-math math-inline">s\,\nu = \mu</code>. Take the entries of <a href="../../../../../en/quantum-observable-universe/#prop:strand-order-coupling-ratio">the table of exponents</a> at this <code class="language-math math-inline">r</code>, and give the part of the colour entries that comes from the simple factor the weight <code class="language-math math-inline">s</code>. The following are equivalent:
+<ul>
+<li>the antisymmetric entries <code class="language-math math-inline">9(r - 3)</code> and <code class="language-math math-inline">4r - 24s</code> of like pairs agree;</li>
+<li>the symmetric entries <code class="language-math math-inline">9(1 + r)</code> and <code class="language-math math-inline">12s + 4r</code> of like pairs agree;</li>
+<li><code class="language-math math-inline">5r = 3</code>;</li>
+<li><code class="language-math math-inline">\mu = \nu</code>.</li>
+</ul>
+</li>
+<li><strong>Averaged quantum weights are not equal.</strong> Let <code class="language-math math-inline">d > 2</code> in a linearly ordered ring. Then <code class="language-math math-inline">2(d^2 - 1) \ne 3d</code>. With <code class="language-math math-inline">d = [2]_q</code> these are six times the averages <code class="language-math math-inline">[3]_q/3</code> and <code class="language-math math-inline">[2]_q/2</code> of the quantum trace over a colour strand and over an isospin strand.</li>
+</ol>
+<p>That a trace over the fermions relates the couplings as in <code class="language-math math-inline">SU(5)</code> is due to Chamseddine and Connes <span class="cite" data-keys="chamseddine-connes-1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/chamseddine-connes-1997/">Chamseddine and Connes 1997</a>]</span>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exchange-from-trace-action.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/exchange-from-trace-action.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:exchange-from-trace-action</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Exchange in a trace action: one factor for like pairs means equal weights</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-strand-order-coupling-ratio</dd>
+<dt>cites</dt><dd>references/chamseddine-connes-1997</dd>
+<dt>tags</dt><dd><ul><li>electroweak</li><li>weinberg-angle</li><li>unification</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.ExchangeFromTraceAction.exchange_from_trace_action</dd>
+<dt>text</dt><dd>exchange-from-trace-action.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

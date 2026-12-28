@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex:hydrogen-partition-function</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-hydrogen-partition-function",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:hydrogen-partition-function",
+  "kind": "example",
+  "title": "Partition function for monatomic hydrogen",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-site-count-power-law",
+    "papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law"
+  ],
+  "tags": [
+    "hydrogen",
+    "partition-function",
+    "statistical-mechanics",
+    "knot-gas",
+    "borromean"
+  ],
+  "text": "hydrogen-partition-function.md",
+  "leanSource": "hydrogen-partition-function.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-hydrogen-partition-function/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ex:hydrogen-partition-function</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-hydrogen-partition-function</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:hydrogen-partition-function">en/quantum-observable-universe/#ex:hydrogen-partition-function</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example II.19.38</span> <strong>Partition function for monatomic hydrogen.</strong> <strong>Setup.</strong> Consider a monatomic hydrogen gas comprising <code class="language-math math-inline">N</code> atoms of <code class="language-math math-inline">\mathcal{A}(1,0)</code> at <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-temperature">quantum temperature</a> <code class="language-math math-inline">T_q = \hbar_q</code> in a region <code class="language-math math-inline">U</code> with <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-volume">quantum volume</a> <code class="language-math math-inline">V_q</code>. Each hydrogen atom combines a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> (Borromean link <code class="language-math math-inline">\mathcal{B}_3</code> with Hopf binding <code class="language-math math-inline">\mathcal{L}_H</code>) and an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> (the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 \in B_3</code>, whose closure is the Hopf link <code class="language-math math-inline">T(2,2)</code>; in the backup reading, the trefoil <code class="language-math math-inline">T_{2,3}</code>). We treat the atom as a single composite link <code class="language-math math-inline">K_H = \mathcal{A}(1,0)</code>. This gives the simplest non-trivial gas.</p>
+<p><strong>Single-atom partition function.</strong> The atom <code class="language-math math-inline">K_H</code> sits in an <code class="language-math math-inline">S^3</code> fibre. Its internal degrees of freedom dictate the partition function:</p>
+<ol>
+<li><strong>Translational</strong>: the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brane">brane</a> point <code class="language-math math-inline">p \in U</code> where the atom sits, yielding a factor of <code class="language-math math-inline">|U|</code>.</li>
+<li><strong>Rotational</strong>: the <code class="language-math math-inline">\mathrm{SU}_q(2)</code> orientation of the Borromean link within the fibre. The <code class="language-math math-inline">q</code>-angular momentum eigenvalues are <code class="language-math math-inline">J_q^2 = [j]_q [j+1]_q</code>. The rotational partition function is</li>
+</ol>
+<pre><code class="language-math math-display">  z_q^{(\mathrm{rot})} = \sum_{j=0}^{j_{\max}} [2j+1]_q e^{-\beta_q \, [j]_q [j+1]_q \, \hbar_q}.</code></pre>
+<ol start="3">
+<li><strong>Vibrational</strong>: the writhe of the braid closure governing <code class="language-math math-inline">q</code>-momentum <code class="language-math math-inline">p_q(\beta)</code>. The amphichiral Borromean link has writhe <code class="language-math math-inline">w(\mathcal{B}_3) = 0</code>. The electron word has writhe <code class="language-math math-inline">3</code> and the Hopf binding writhe <code class="language-math math-inline">\pm 2</code>, so the total writhe of <code class="language-math math-inline">K_H</code> is odd and hence not zero.</li>
+<li><strong>Internal (action)</strong>: the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-action">categorical action</a> <code class="language-math math-inline">\mathfrak{S}_q(K_H) = \mathrm{tr}_\tau(\rho(\beta_H))</code>. Its role here is the Boltzmann weight of the internal state; its relation to the framing-corrected mass of <a href="../../../../../en/quantum-observable-universe/#def:mass-identity">mass identity</a> is not used.</li>
+</ol>
+<p>The single-atom partition function evaluates to:</p>
+<pre><code class="language-math math-display">  z_q = |U| \cdot e^{-\beta_q \, \mathfrak{S}_q(K_H)} \cdot z_q^{(\mathrm{rot})} \cdot z_q^{(\mathrm{vib})},</code></pre>
+<p>where the vibrational factor <code class="language-math math-inline">z_q^{(\mathrm{vib})}</code> is not computed here.</p>
+<p><strong><code class="language-math math-inline">N</code>-atom gas.</strong> The <a href="../../../../../en/quantum-observable-universe/#prop:quantum-ideal-gas-law">quantum ideal gas law</a> is stated for <code class="language-math math-inline">N</code> non-interacting nontrivial knots; applied to the composite link <code class="language-math math-inline">K_H</code>, beyond that hypothesis, it gives <code class="language-math math-inline">P_q V_q = N \hbar_q</code>, with <code class="language-math math-inline">T_q = \hbar_q</code>. The conjectured anomaly-corrected form would read</p>
+<pre><code class="language-math math-display">  P_q \, V_q = N \, \hbar_q \left( 1 + \frac{\hbar_q^2}{[2]_q} \,\mathfrak{S}^{\mathrm{ex}}_q(K_H) \right),</code></pre>
+<p>where <code class="language-math math-inline">\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(0_1) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1</code> is the excess action over the vacuum. A single species has one fixed action, so its thermal expectation is this value. This form is not derived, and by <a href="../../../../../en/quantum-observable-universe/#prop:site-count-power-law">the site-count power law</a> no count of sites gives a constant correction that is not an integer. The partition function above is volume-independent apart from the site factor <code class="language-math math-inline">|U|</code>, so if the law is extended to <code class="language-math math-inline">K_H</code> the correction for this gas is zero and <code class="language-math math-inline">P_q V_q = N \hbar_q</code>; this extension is not proved. The excess action fixes only the zero point of the proposed correction: it vanishes on the vacuum <code class="language-math math-inline">0_1</code>, which carries no pressure because it is not counted in <code class="language-math math-inline">N</code>.</p>
+<p><strong>Simplicity of hydrogen.</strong> Among all atoms <code class="language-math math-inline">\mathcal{A}(Z, N)</code>:</p>
+<ul>
+<li>Hydrogen has the simplest link: one Borromean link <code class="language-math math-inline">\mathcal{B}_3</code> (<code class="language-math math-inline">6</code> crossings), its Hopf binding <code class="language-math math-inline">\mathcal{L}_H</code>, and one electron word of <code class="language-math math-inline">3</code> crossings (in either reading).</li>
+<li>The amphichiral Borromean link has <code class="language-math math-inline">w = 0</code>.</li>
+<li>The proton mass dominates the atomic mass. This dominance is not read off the volume term: <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2</code> alone does not give the proton-to-electron mass ratio. The electron's closure is a torus link (the Hopf link <code class="language-math math-inline">T(2,2)</code>, or the trefoil <code class="language-math math-inline">T_{2,3}</code> in the backup reading), so its volume is <code class="language-math math-inline">0</code> and the volume term <code class="language-math math-inline">\mathrm{Vol}/\hbar_q^2</code> assigns it zero mass. Its mass is not produced by the volume term.</li>
+</ul>
+<p><strong>Heat capacity.</strong> Treat <code class="language-math math-inline">\beta_q</code> as a free parameter here; the setup's <code class="language-math math-inline">T_q = \hbar_q</code> is one value of it. Since <code class="language-math math-inline">z_{\mathrm{vib}}</code> is not computed, take the rotational part only: <code class="language-math math-inline">C_V^{\mathrm{rot}} = N \beta_q^2 \, \partial^2 \ln z_{\mathrm{rot}} / \partial \beta_q^2</code>, which is <code class="language-math math-inline">\beta_q^2</code> times the variance of the energy and so is non-negative. At low temperature only the <code class="language-math math-inline">j = 0</code> level is populated and <code class="language-math math-inline">C_V^{\mathrm{rot}} \to 0</code>. For <code class="language-math math-inline">j_{\max} \geq 1</code>, as <code class="language-math math-inline">\beta_q \to 0</code> the energy variance tends to a positive constant, because the sum stops at <code class="language-math math-inline">j_{\max}</code>, so the factor <code class="language-math math-inline">\beta_q^2</code> sends <code class="language-math math-inline">C_V^{\mathrm{rot}} \to 0</code> there too. Between the two limits <code class="language-math math-inline">C_V^{\mathrm{rot}}</code> is positive; the natural temperature scale is the gap to the first excited level, <code class="language-math math-inline">[1]_q [2]_q \, \hbar_q</code>, but the location of the maximum is not computed here. A classical equipartition plateau would need the limit <code class="language-math math-inline">j_{\max} \to \infty</code>, which is not taken here.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/hydrogen-partition-function.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/hydrogen-partition-function.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ex:hydrogen-partition-function</dd>
+<dt>kind</dt><dd>example</dd>
+<dt>title</dt><dd>Partition function for monatomic hydrogen</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-site-count-power-law</li><li>papers/quantum-observable-universe/blocks/prop-quantum-ideal-gas-law</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hydrogen</li><li>partition-function</li><li>statistical-mechanics</li><li>knot-gas</li><li>borromean</li></ul></dd>
+<dt>text</dt><dd>hydrogen-partition-function.md</dd>
+<dt>leanSource</dt><dd>hydrogen-partition-function.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

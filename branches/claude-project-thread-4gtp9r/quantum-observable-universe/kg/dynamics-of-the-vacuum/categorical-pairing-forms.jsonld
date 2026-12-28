@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-pairing-forms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-pairing-forms",
+  "kind": "proposition",
+  "title": "Equivalent forms of the pairing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-pairing",
+    "papers/quantum-observable-universe/blocks/def-categorical-interaction",
+    "papers/quantum-observable-universe/blocks/def-categorical-time",
+    "papers/quantum-observable-universe/blocks/prop-braiding-dirac-twist-defect"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-pairing-forms"
+  ],
+  "cites": [
+    "references/turaev1994"
+  ],
+  "tags": [
+    "category-theory",
+    "ribbon",
+    "pairing",
+    "dirac",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.CategoricalPairing.pairing_forms",
+  "text": "categorical-pairing-forms.md",
+  "provenance": "authored"
+}

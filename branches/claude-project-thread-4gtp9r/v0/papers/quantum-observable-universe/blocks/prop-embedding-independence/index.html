@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:embedding-independence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-embedding-independence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:embedding-independence",
+  "kind": "proposition",
+  "title": "The trace of a hadron does not depend on the embeddings of its constituents",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-embedding-independence"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hadron",
+    "markov-trace",
+    "pawlei",
+    "embedding",
+    "coloured-braid"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.ColouredHeckeTrace.embedding_independence",
+  "text": "embedding-independence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-embedding-independence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:embedding-independence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-embedding-independence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:embedding-independence">en/quantum-observable-universe/#prop:embedding-independence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.10.92</span> <strong>The trace of a hadron does not depend on the embeddings of its constituents.</strong> A constituent of a hadron is an object <code class="language-math math-inline">W</code> that sits inside a tensor power <code class="language-math math-inline">V^{\otimes n}</code> of the <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental object</a>. An <em>embedding</em> of <code class="language-math math-inline">W</code> into an object <code class="language-math math-inline">X</code> is a map <code class="language-math math-inline">f \colon W \to X</code> together with a map <code class="language-math math-inline">g \colon X \to W</code> such that <code class="language-math math-inline">g f = \mathrm{id}_W</code>. Then <code class="language-math math-inline">e = f g</code> is an idempotent of <code class="language-math math-inline">X</code>, and the constituent is recorded on its strands by <code class="language-math math-inline">e</code>.</p>
+<p>Let <code class="language-math math-inline">\mathbf{C}</code> be a braided monoidal category. Let <code class="language-math math-inline">\mathrm{tr}</code> assign to every endomorphism of an object of <code class="language-math math-inline">\mathbf{C}</code> an element of a set, with <code class="language-math math-inline">\mathrm{tr}(ab) = \mathrm{tr}(ba)</code> for all <code class="language-math math-inline">b \colon X \to Y</code> and <code class="language-math math-inline">a \colon Y \to X</code>. A coloured braid <code class="language-math math-inline">\beta</code> has a colour <code class="language-math math-inline">a</code> on each strand. For a family of objects <code class="language-math math-inline">(X_a)</code> it acts as a map <code class="language-math math-inline">\beta_X</code> between tensor products of the <code class="language-math math-inline">X_a</code>. If its lists of colours at the bottom and at the top are equal, it can be closed, and each component of the closed braid has one colour.</p>
+<ol>
+<li>
+<p><em>(One embedding for each component.) Let <code class="language-math math-inline">(f_a, g_a)</code> be an embedding of <code class="language-math math-inline">W_a</code> into <code class="language-math math-inline">X_a</code> for each colour <code class="language-math math-inline">a</code>, and let <code class="language-math math-inline">e</code> be the tensor product of the idempotents <code class="language-math math-inline">f_a g_a</code> over the strands of <code class="language-math math-inline">\beta</code>. Then</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}(\beta_X\, e) = \mathrm{tr}(\beta_W).</code></pre>
+<p><em>The right side does not contain the embeddings. So two choices of embeddings, even into different powers <code class="language-math math-inline">V^{\otimes n}</code>, give the same trace.</em></p>
+</li>
+<li>
+<p><em>(Hecke algebras.) Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">q \in R</code> a unit, and let <code class="language-math math-inline">\mathrm{tr}_n \colon H_n(q) \to R</code> be linear with <code class="language-math math-inline">\mathrm{tr}_n(xy) = \mathrm{tr}_n(yx)</code> for each <code class="language-math math-inline">n</code>, for example a <a href="../../../../../en/quantum-observable-universe/#prop:markov-trace-hecke-functional">Markov trace</a> with any parameter. Let <code class="language-math math-inline">u_a, v_a \in H_{n_a}(q)</code>, and replace each strand of colour <code class="language-math math-inline">a</code> by <code class="language-math math-inline">n_a</code> parallel strands. Then the elements <code class="language-math math-inline">v_a u_a</code> on the cables give the same trace of the closed braid as the elements <code class="language-math math-inline">u_a v_a</code>.</em></p>
+</li>
+<li>
+<p><em>(Two embeddings on one component.) Let <code class="language-math math-inline">(f_1, g_1)</code> and <code class="language-math math-inline">(f_2, g_2)</code> be embeddings of <code class="language-math math-inline">W</code> into <code class="language-math math-inline">X</code>, and let <code class="language-math math-inline">c</code> be the braiding. Then</em></p>
+<pre><code class="language-math math-display">  \mathrm{tr}\bigl(c_{X,X}\,(f_1 g_1 \otimes f_2 g_2)\bigr) = \mathrm{tr}\bigl(c_{W,W}\,(g_1 f_2 \otimes g_2 f_1)\bigr).</code></pre>
+<p><em>For <code class="language-math math-inline">X = R^2</code>, <code class="language-math math-inline">W = R</code> and the flip, the first coordinate embedding on both strands gives <code class="language-math math-inline">1</code>, and the two coordinate embeddings, one on each strand, give <code class="language-math math-inline">0</code>.</em></p>
+</li>
+<li>
+<p><em>(Central differences.) If <code class="language-math math-inline">z \colon X \to X</code> commutes with <code class="language-math math-inline">f g</code>, then <code class="language-math math-inline">z f = f\,(g z f)</code>, so <code class="language-math math-inline">z f</code> has its image inside the image of <code class="language-math math-inline">f</code>.</em></p>
+</li>
+</ol>
+<p>The transfer matrix of a hadron is therefore independent of the embeddings of its constituents, provided that every component of its closed braid uses a single embedding. By item 3 this condition cannot be dropped. For two embeddings <code class="language-math math-inline">f, f'</code> of <code class="language-math math-inline">W</code> into <code class="language-math math-inline">X</code> one always has <code class="language-math math-inline">f' = (f' g)\,f</code> with an endomorphism <code class="language-math math-inline">f' g</code> of <code class="language-math math-inline">X</code>. By item 4, no endomorphism that commutes with <code class="language-math math-inline">f g</code> takes <code class="language-math math-inline">f</code> to <code class="language-math math-inline">f'</code> when the image of <code class="language-math math-inline">f'</code> is not inside that of <code class="language-math math-inline">f</code>. The writhe normalisation of the trace, with its ground ring, is in the <a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-level-independence">level independence of the Markov trace</a>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/embedding-independence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/embedding-independence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:embedding-independence</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The trace of a hadron does not depend on the embeddings of its constituents</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/def-categorical-transfer-matrix</li><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-level-independence</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-embedding-independence</dd>
+<dt>tags</dt><dd><ul><li>transfer-matrix</li><li>hadron</li><li>markov-trace</li><li>pawlei</li><li>embedding</li><li>coloured-braid</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.HeckeTemperleyLieb.ColouredHeckeTrace.embedding_independence</dd>
+<dt>text</dt><dd>embedding-independence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
