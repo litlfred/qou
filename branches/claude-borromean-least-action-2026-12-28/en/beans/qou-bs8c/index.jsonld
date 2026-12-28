@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bs8c",
+  "dcterms:title": "GAP: from least categorical action to the q-ILP, folding and non-abelian Stokes, for the pairing of two particles",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-28T17:50:44Z",
+  "dcterms:modified": "2026-12-28T18:39:12Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bs8c--gap-from-least-categorical-action-to-the-q-ilp-fol.md"
+  },
+  "dcterms:description": "Tracks what the pairing page (`sec:vacuum-pairing`, dynamics-of-the-vacuum) and the observation chapter (`chap:photon-observation`) leave underived. Owner 2026-12-28 16:40Z, verbatim: \"to we have folding <--> q-ILP <--> non-abelian Stokes/yekutieli fully derived from minimizing categorical action, cap, cup, transcription and R matrix formulation for a photon/particle interaction? for a particle/particle interfation?\"\n\nOpen:\n1. The pairing gives a value to each motion of the strands and does not select one. Exponent sum zero and zero pairwise linking are put in by hand for the photon vertex and the Borromean core.\n2. Action (degree in q of the full Markov trace) is not the crossing count once inverse letters occur: electron 3 and 3, muon 1 and 5, photon vertex -2 and 2, core 4 and 6 (action, crossings). For words in s0 and s1^-1 with at least two inverse letters action = length - 2. The q-ILP objective therefore needs its own argument; on the vertex and core families the two orders have the same winner.\n3. More than three strands: no statement relating action and crossings.\n4. Folding is available for two families only.\n5. Stokes: the filling of the triangle by a two-cell is not derived from the action, and the smooth limit is open. See PR 21357 for the braiding Stokes page.\n6. The colour weights of the photon stay free. With free weights a reading has no minimum, and on a simplex the minimum is at a single word (QOU.PhotonReading.least_reading_iff, least_on_simplex), so minimising the reading does not give mixed weights.\n7. The relation between the braiding Dirac operator and the categorical Dirac operator of the Lagrangian is not decided.\n\nNext honest step: item 1, a proof that among non-trivial three-strand braids with zero pairwise linking the Borromean core has least action 4 (hand proof exists, Lean in progress).\n\n2026-12-28: item 1 partly closed. linkingFree_action and core_action (LinkingFreeLeastAction.lean, sorry-free, in the project folder, not in the repo) prove action >= 4 for non-trivial pure three-strand braids with zero pairwise linking, with equality at the core. Still open in item 1: longer words also reach 4, so action alone does not select the core, and zero linking is an input. Pairing page and chapter: draft PR 21360, issue 21359.\n\n2026-12-28, later: the last entry was wrong that action alone does not select the core. borromean_core_least_action (draft PR 21374, issue 21373, sorry-free) proves that action 4 happens exactly for the conjugates of the core; the longer words of action 4 are conjugates of it. Still open in item 1: zero linking is an input."
+}

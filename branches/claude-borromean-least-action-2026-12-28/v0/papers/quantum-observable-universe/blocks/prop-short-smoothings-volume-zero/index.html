@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:short-smoothings-volume-zero</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-short-smoothings-volume-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:short-smoothings-volume-zero",
+  "kind": "proposition",
+  "title": "The first terms of the mass tower are not volumes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume",
+    "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower",
+    "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
+    "papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-short-smoothings-volume-zero"
+  ],
+  "tags": [
+    "simplicial-volume",
+    "closed-braid",
+    "q-dilogarithm",
+    "mass-tower"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.TowerTermsNotVolumes.tower_terms_not_volumes",
+  "text": "short-smoothings-volume-zero.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-short-smoothings-volume-zero/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:short-smoothings-volume-zero</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-short-smoothings-volume-zero</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:short-smoothings-volume-zero">en/quantum-observable-universe/#prop:short-smoothings-volume-zero</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.102</span> <strong>The first terms of the mass tower are not volumes.</strong> The <a href="../../../../../en/quantum-observable-universe/#ident:mass-endomorphism-tower">mass tower</a>, <a href="../../../../../en/quantum-observable-universe/#rem:phi-q-tower-algebraic-stratification">read on the letters of a braid word</a>, attaches to one letter the term <code class="language-math math-inline">-\mathrm{Li}_2^q(-x)</code> and to a pair of letters the term <code class="language-math math-inline">-z^2\, \mathrm{Li}_2^q(-x)</code>. Here <code class="language-math math-inline">x \ge 0</code> is a norm, <code class="language-math math-inline">z = q^3/(q^2+1)</code> is the Markov parameter, and <code class="language-math math-inline">\mathrm{Li}_2^q(x) = \sum_{m \ge 1} x^m / (m\, [m]_q)</code> is the <a href="../../../../../en/quantum-observable-universe/#def:quantum-dilogarithm-disambiguation">symmetric <code class="language-math math-inline">q</code>-dilogarithm</a>. For a set <code class="language-math math-inline">S</code> of letters let <code class="language-math math-inline">L_S</code> be the closure of the word that is left when the letters outside <code class="language-math math-inline">S</code> are smoothed, that is, deleted. This proposition shows that for <code class="language-math math-inline">0 &#x3C; x &#x3C; \max(q, q^{-1})</code> such a term is not a multiple of the volume of <code class="language-math math-inline">L_S</code>.</p>
+<p><strong>Statement.</strong></p>
+<ol>
+<li><em>Let <code class="language-math math-inline">\beta</code> be a product of powers <code class="language-math math-inline">\sigma_i^{k_i}</code> with <code class="language-math math-inline">k_i \in \mathbb{Z}</code>, in any order, with at most one factor for each <code class="language-math math-inline">i</code>. Then the closure <code class="language-math math-inline">\overline{\beta}</code> has <a href="../../../../../en/quantum-observable-universe/#thm:closed-braid-simplicial-volume">simplicial volume</a> <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">\operatorname{Vol}(\overline{\beta}) = 0</code>.</em></li>
+<li><em>In particular <code class="language-math math-inline">\operatorname{Vol}(L_S) = 0</code> for every braid word and every set <code class="language-math math-inline">S</code> of at most two of its letters. The same holds for a set <code class="language-math math-inline">S</code> of any size if all its letters are <code class="language-math math-inline">\sigma_i^{\pm 1}</code> with the same <code class="language-math math-inline">i</code>.</em></li>
+<li><em>Let <code class="language-math math-inline">q > 0</code> be real and <code class="language-math math-inline">0 &#x3C; x &#x3C; \max(q, q^{-1})</code>. Then the series <code class="language-math math-inline">\mathrm{Li}_2^q(-x)</code> converges absolutely, and <code class="language-math math-inline">-\mathrm{Li}_2^q(-x) > 0</code>.</em></li>
+<li><em>So for <code class="language-math math-inline">x</code> as in 3 and every real <code class="language-math math-inline">c \ne 0</code>, no real number <code class="language-math math-inline">\rho</code> satisfies <code class="language-math math-inline">-c\, \mathrm{Li}_2^q(-x) = \rho \cdot \operatorname{Vol}(L_S)</code> with <code class="language-math math-inline">|S| \le 2</code>. In the tower <code class="language-math math-inline">c = 1</code> for one letter and <code class="language-math math-inline">c = z^2 > 0</code> for two.</em></li>
+</ol>
+<p>The bound on the letters is needed in 2. The word <code class="language-math math-inline">(\sigma_1 \sigma_2^{-1})^3</code> has six letters, and its closure, the Borromean rings, has <a href="../../../../../en/quantum-observable-universe/#thm:closed-braid-simplicial-volume">volume <code class="language-math math-inline">8G</code></a>. The terms for one and for two letters do not see such links. For generators in place of letters only the terms of a single generator are covered: the <a href="../../../../../en/quantum-observable-universe/#def:phi-q-piece"><code class="language-math math-inline">\Phi_q</code>-piece</a> of two generators keeps all their letters, and can be the Borromean rings.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/short-smoothings-volume-zero.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-archimedean-realisation/short-smoothings-volume-zero.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:short-smoothings-volume-zero</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The first terms of the mass tower are not volumes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-closed-braid-simplicial-volume</li><li>papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower</li><li>papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation</li><li>papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-short-smoothings-volume-zero</dd>
+<dt>tags</dt><dd><ul><li>simplicial-volume</li><li>closed-braid</li><li>q-dilogarithm</li><li>mass-tower</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Transcendental.MassTheory.TowerTermsNotVolumes.tower_terms_not_volumes</dd>
+<dt>text</dt><dd>short-smoothings-volume-zero.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
