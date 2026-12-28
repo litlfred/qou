@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.MathlibExt.FormPrimitive.HasIntegralCast
 import Mathlib.Topology.Path
 import QOU.Transcendental.MathlibExt.FormPrimitive.Along
 
@@ -23,25 +24,7 @@ namespace MathlibExt.FormPrimitive
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {x y z : X} {c d : ℂ}
 
-theorem IsPrim.add_const {W : X → ℂ} (h : IsPrim ω W x) (c : ℂ) : IsPrim ω (fun x =>
-    W x + c) x := by
-  filter_upwards [h] with y hy
-  have := hy.add (hasMFDerivAt_const (I := 𝓘(ℂ)) (I' := 𝓘(ℂ)) c y)
-  rwa [add_zero] at this
-
 open unitInterval
-
-/-- **The integral of `ω` along the path `γ` is `c`.** -/
-def HasIntegral (ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) (γ : Path x y) (c : ℂ) : Prop :=
-  ∃ G : I → ℂ, IsPrimAlong ω γ G ∧ G 1 - G 0 = c
-
-theorem HasIntegral.refl (hω : ∃ W, IsPrim ω W x) : HasIntegral ω (Path.refl x) 0 := by
-  obtain ⟨W, hW⟩ := hω
-  exact ⟨fun _ => W x, fun _ => ⟨W, hW, Eventually.of_forall fun _ => rfl⟩, sub_self _⟩
-
-theorem HasIntegral.cast {x' y' : X} {γ : Path x y} (h : HasIntegral ω γ c) (hx : x' = x) (hy : y' =
-    y) :
-    HasIntegral ω (γ.cast hx hy) c := h
 
 theorem HasIntegral.trans [IsManifold 𝓘(ℂ) 1 X] {γ : Path x y} {γ' : Path y z} (h :
     HasIntegral ω γ c)

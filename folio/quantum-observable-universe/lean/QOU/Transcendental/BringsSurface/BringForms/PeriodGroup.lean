@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.BringForms.ExistsIsTorusMap
 import QOU.Transcendental.BringsSurface.BringForms.ChamberValues
 import QOU.Transcendental.BringsSurface.CurveTriangulation.ExistsCurvePoint
 import QOU.Transcendental.MathlibExt.FormPrimitive.Glue
@@ -15,7 +16,7 @@ these constants along the eight curves are in `Λ`, then the constants are the c
 on the chambers modulo `Λ`, by `exists_potential_of_loops`. Subtract this function: then the
 primitives agree modulo `Λ` at the common points of the chambers, and they glue.
 
-Archimedean step: T2 `ChamberIntegrals.exists_isTorusMap`
+Archimedean step: T2 `period_mem`
 -/
 
 set_option autoImplicit false
@@ -34,59 +35,9 @@ namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface} {B : BringSetup X}
 
-/-- The chambers are continuous. -/
-theorem BringSetup.continuous_curvePoint (B : BringSetup X) (i : Fin 240) :
-    Continuous fun t : Tri => B.S.curvePoint B.s i t := by
-  refine ((B.model.continuous_symmetries B.S).1 (pm i)).comp ?_
-  cases hi : sg i
-  · simpa [hi] using B.cont
-  · simpa [hi] using (B.model.continuous_symmetries B.S).2.comp B.cont
-
 namespace ChamberIntegrals
 
 variable (I : ChamberIntegrals B)
-
-theorem exists_isTorusMap {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ}
-    (hA : ∀ k : Fin 4, I.β * (a k.castSucc - a 4) ∈ Λ)
-    (hB : ∀ k : Fin 4, I.α * (5 * a k.castSucc - ∑ c, a c) ∈ Λ) :
-    ∃ u : X.X → ℂ, IsTorusMap Λ (form B.F B.r a) u := by
-  -- the changes across the sides are exact modulo `Λ`
-  have hs : ∀ (N : ℕ) (g : ℕ → ℂ), ∑ j ∈ range N, ((g j : ℂ) : ℂ ⧸ Λ) =
-      ((∑ j ∈ range N, g j : ℂ) : ℂ ⧸ Λ) := fun N g => (map_sum (QuotientAddGroup.mk' Λ) g _).symm
-  obtain ⟨k, hk⟩ := exists_potential_of_loops (fun i f => ((I.jmp a i f : ℂ) : ℂ ⧸ Λ))
-    (fun i f => by dsimp only; rw [I.jmp_nb]; rfl)
-    (fun i f e he => by dsimp only; rw [hs, I.jmp_orb a i f e he]; rfl)
-    (fun t c => by
-      dsimp only
-      rw [hs, I.sum_jmp, QuotientAddGroup.eq_zero_iff, neg_mem_iff]
-      cases t
-      · exact hA c
-      · simpa using hB c)
-  choose m hm using fun i => QuotientAddGroup.mk_surjective (k i)
-  have hm' : ∀ i f, I.jmp a i f - (m (nb f i) - m i) ∈ Λ := fun i f => by
-    have h1 := hk i f
-    rw [← hm, ← hm, ← QuotientAddGroup.mk_sub, eq_comm, QuotientAddGroup.eq, neg_add_eq_sub] at h1
-    exact h1
-  haveI : CompactSpace Tri := isCompact_iff_compactSpace.1 (isCompact_stdSimplex (Fin 3))
-  obtain ⟨u, hu, -⟩ := exists_isTorusMap_of_pieces (Λ := Λ) (ω := form B.F B.r a)
-    (exists_isPrim (B.hol a)) (q := fun (i : Fin 240) (t : Tri) => B.S.curvePoint B.s i t)
-    B.continuous_curvePoint
-    (fun x => by
-      obtain ⟨i, t, ht, e⟩ := B.model.exists_curvePoint B.S B.tri x
-      exact ⟨i, ⟨t, ht⟩, e⟩)
-    (v := fun i t => I.val a i t + -m i) (fun i => (I.isPrimAlong_val a i).add_const _)
-    fun i j z w h => by
-      obtain ⟨h1, h2⟩ := (B.model.curvePoint_eq_iff B.S B.tri B.std z.2 w.2).1 h
-      obtain rfl : z = w := Subtype.ext h1
-      have h3 := eq_of_wt (fun i => ((I.val a i z + -m i : ℂ) : ℂ ⧸ Λ)) z.2 (fun e he i => by
-        rw [QuotientAddGroup.eq, neg_add_eq_sub, I.val_nb a i he]
-        have h4 : I.val a i z + -m i - (I.val a i z + I.jmp a i e + -m (nb e i)) =
-            -(I.jmp a i e - (m (nb e i) - m i)) := by ring
-        rw [h4]
-        exact Λ.neg_mem (hm' i e)) h2
-      rw [eq_comm, QuotientAddGroup.eq, neg_add_eq_sub] at h3
-      exact h3
-  exact ⟨u, hu⟩
 
 theorem period_mem {a : Fin 5 → ℂ} {Λ : AddSubgroup ℂ} {u : X.X → ℂ}
     (hu : IsTorusMap Λ (form B.F B.r a) u) (t : Bool) (k : Fin 4) :

@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupHasMFDerivAtCoord
 import QOU.Transcendental.BringsSurface.BringForms.BringSetup
 import QOU.Transcendental.BringsSurface.BringForms.HasMFDerivAtRatio
 import QOU.Transcendental.MathlibExt.FormPrimitive.ConjPrimitive
@@ -29,26 +30,6 @@ open QOU.Brings.CurveChambers MathlibExt.FormPrimitive
 namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface} (B : BringSetup X)
-
-theorem BringSetup.kappa_kappa (x : X.X) : B.S.kappa (B.S.kappa x) = x := by
-  obtain ⟨c, -, h1⟩ := B.S.kappa_spec x
-  obtain ⟨d, -, h2⟩ := B.S.kappa_spec (B.S.kappa x)
-  refine B.model.inj _ _ (d * conj c) (h2.trans ?_)
-  rw [h1]
-  funext i
-  simp only [conjugate, Pi.smul_apply, smul_eq_mul, map_mul, Complex.conj_conj]
-  ring
-
-/-- The derivative of a ratio of two coordinates. -/
-theorem BringSetup.hasMFDerivAt_coord (π : Perm (Fin 5)) {x : X.X} (h : B.F x x (π 0) ≠ 0) :
-    HasMFDerivAt 𝓘(ℂ) 𝓘(ℂ) (fun x => B.F x x (π 1) / B.F x x (π 0)) x
-      (((Perm.sign π : ℤ) * (van (B.F x x ∘ π) * B.r x) / B.F x x (π 0) ^ 2) •
-        ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ) := by
-  have h1 := hasMFDerivAt_ratio B.emb (LinearMap.proj (π 1)) (LinearMap.proj (π 0)) (p := x) h
-  rw [← B.res x π]
-  convert h1 using 3
-  simp only [minor, Function.comp_apply, LinearMap.proj_apply]
-  ring
 
 theorem BringSetup.isPrimAlong_conj {Z : Type*} [TopologicalSpace Z] {f : Z → X.X}
     {G : Z → ℂ} {j : Fin 5} (h : IsPrimAlong (form B.F B.r (Pi.single j 1)) f G) :

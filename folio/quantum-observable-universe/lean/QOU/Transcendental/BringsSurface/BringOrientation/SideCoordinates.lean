@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupExistsSideCoordinates
 import MathlibExt.BringRealSide
 import QOU.BringsSurface.CurveTriangulation.TriangleSides
 import QOU.Transcendental.BringsSurface.BringForms.BringSetup
@@ -11,7 +12,7 @@ On the third side of the fundamental triangle the complex conjugation is the per
 coordinate `x₁` vanishes only at the second corner. At the first corner the coordinates are the
 powers of a fifth root of unity.
 
-Archimedean step: T3 `BringSetup.exists_side_coordinates`
+Archimedean step: T3 `BringSetup.exists_corner_root`
 -/
 
 set_option autoImplicit false
@@ -29,62 +30,6 @@ open BringRealSide
 namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface} (B : BringSetup X)
-
-/-- On a side the complex conjugation permutes the coordinates. -/
-theorem BringSetup.exists_conj {t : Fin 3 → ℝ} (ht : t ∈ Tri) {e : Fin 3} (he : t e = 0) :
-    ∃ c : ℂ, c ≠ 0 ∧ ∀ i, conj (B.F (B.s t) (B.s t) i) =
-      c * B.F (B.s t) (B.s t) (QOU.Brings.ChamberTable.std e i) := by
-  obtain ⟨c, hc, h1⟩ := B.S.kappa_spec (B.s t)
-  obtain ⟨d, -, h2⟩ := B.S.act_spec (QOU.Brings.ChamberTable.std e) (B.s t)
-  rw [← B.std e t ht he, h1] at h2
-  have h0 : ∀ i, conj (B.F (B.s t) (B.s t) i) =
-      c⁻¹ * d * B.F (B.s t) (B.s t) (QOU.Brings.ChamberTable.std e i) := fun i => by
-    have h3 : c * conj (B.F (B.s t) (B.s t) i) =
-        d * B.F (B.s t) (B.s t) ((QOU.Brings.ChamberTable.std e)⁻¹ i) := congrFun h2 i
-    rw [inv_eq_of_mul_eq_one_left (std_sq e)] at h3
-    rw [mul_assoc, ← h3, inv_mul_cancel_left₀ hc]
-  refine ⟨c⁻¹ * d, fun h => B.model.ne (B.s t) (funext fun i => ?_), h0⟩
-  have h3 := h0 i
-  rw [h, zero_mul] at h3
-  exact (map_eq_zero _).1 h3
-
-theorem BringSetup.coord_one_ne {t : Fin 3 → ℝ} (ht : t ∈ Tri) (h2 : t 2 = 0) (h0 : t 0 ≠ 0) :
-    B.F (B.s t) (B.s t) 1 ≠ 0 := fun h => h0 (by
-  have h1 := (forms_zero (B.model.isB (B.s t)) (B.model.ne (B.s t))).2.1.1 (by
-    simp [formQ, e5, h])
-  rw [(B.tri t ht).1, h2, add_zero] at h1
-  exact h1)
-
-/-- The coordinates on the third side. -/
-theorem BringSetup.exists_side_coordinates {t : Fin 3 → ℝ} (ht : t ∈ Tri) (h2 : t 2 = 0)
-    (h0 : t 0 ≠ 0) : ∃ p q r s : ℝ, IsReal p q r s ∧
-      B.F (B.s t) (B.s t) 0 / B.F (B.s t) (B.s t) 1 = ⟨p, q⟩ ∧
-      B.F (B.s t) (B.s t) 4 / B.F (B.s t) (B.s t) 1 = ⟨r, -s⟩ := by
-  have hx := B.coord_one_ne ht h2 h0
-  obtain ⟨c, hc, hj⟩ := B.exists_conj ht h2
-  set x := B.F (B.s t) (B.s t) with hxd
-  have k1 : conj (x 1) = c * x 1 := hj 1
-  have k0 : conj (x 0) = c * x 3 := hj 0
-  have k2 : conj (x 2) = c * x 4 := hj 2
-  have e3 : x 3 / x 1 = conj (x 0 / x 1) := by rw [map_div₀, k0, k1, mul_div_mul_left _ _ hc]
-  have e4 : x 4 / x 1 = conj (x 2 / x 1) := by rw [map_div₀, k2, k1, mul_div_mul_left _ _ hc]
-  obtain ⟨b1, b2, b3⟩ := (B.model.isB (B.s t)).smul (x 1)⁻¹
-  simp only [Pi.smul_apply, smul_eq_mul, Fin.sum_univ_five, ← hxd, inv_mul_eq_div, div_self hx, e3,
-    e4] at b1 b2 b3
-  refine ⟨(x 0 / x 1).re, (x 0 / x 1).im, (x 2 / x 1).re, (x 2 / x 1).im, ⟨?_, ?_, ?_⟩, rfl, ?_⟩
-  · have := congrArg Complex.re b1
-    simp only [Complex.add_re, Complex.conj_re, Complex.one_re, Complex.zero_re] at this
-    linear_combination this
-  · have := congrArg Complex.re b2
-    simp only [pow_two, Complex.add_re, Complex.mul_re, Complex.conj_re, Complex.conj_im,
-        Complex.one_re,
-      Complex.one_im, Complex.zero_re] at this
-    linear_combination this
-  · have := congrArg Complex.re b3
-    simp only [pow_succ, pow_zero, one_mul, Complex.add_re, Complex.mul_re, Complex.mul_im,
-      Complex.conj_re, Complex.conj_im, Complex.one_re, Complex.zero_re] at this
-    linear_combination this
-  · rw [e4]; rfl
 
 /-- **The coordinates at the first corner.** -/
 theorem BringSetup.exists_corner_root : ∃ l : ℂ, l ^ 5 = 1 ∧ l ≠ 1 ∧ ∃ c : ℂ, c ≠ 0 ∧

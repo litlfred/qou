@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.BringsSurface.CurveTriangulation.AroundTwice
 import QOU.Transcendental.BringsSurface.BringForms.LoopIntegral
 import QOU.Transcendental.BringsSurface.BringOrientation.FixedPointDerivative
 import QOU.Transcendental.BringsSurface.BringOrientation.OrientationSign
@@ -39,11 +40,6 @@ def ChamberTriangulation.IsClockwise {X : Type*} [TopologicalSpace X] [ChartedSp
     φ (K.T i (cor 0)) = K.T i (cor 0) ∧
     HasMFDerivAt 𝓘(ℂ) 𝓘(ℂ) φ (K.T i (cor 0))
       (Complex.exp (-(2 * Real.pi * Complex.I / 5)) • ContinuousLinearMap.id ℂ ℂ : ℂ →L[ℂ] ℂ)
-
-theorem around_around (o : Bool) (i : Fin 240) : ((sides o).around ((sides o).around (i, 0))).1 =
-    if sg i = o then nb 2 (nb 1 i) else nb 1 (nb 2 i) := by
-  cases o <;> cases h : sg i <;>
-    simp [Sides.around, sides, sg_nb, h]
 
 variable {X : CompactRiemannSurface} {B : BringSetup X} (I : ChamberIntegrals B)
 

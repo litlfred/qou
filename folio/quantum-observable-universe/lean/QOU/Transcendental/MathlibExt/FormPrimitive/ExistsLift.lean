@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.FormPrimitive.IsPrimContinuousAt
 import QOU.Transcendental.MathlibExt.FormPrimitive.Along
 import QOU.Transcendental.MathlibExt.QuotientCovering
 import Mathlib.Topology.Homotopy.Lifting
@@ -21,17 +22,7 @@ namespace MathlibExt.FormPrimitive
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {Z : Type*} [TopologicalSpace Z]
 
-/-- **`u` is a primitive of `ω` modulo the group `Λ`.** -/
-def IsTorusMap (Λ : AddSubgroup ℂ) (ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ) (u : X → ℂ) : Prop :=
-  ∀ p, ∃ W, IsPrim ω W p ∧ ∀ᶠ x in 𝓝 p, u x - W x ∈ Λ
-
-/-- A group of complex numbers in which zero is isolated. -/
-def IsDiscreteGroup (Λ : AddSubgroup ℂ) : Prop := ∃ ε : ℝ, 0 < ε ∧ ∀ l ∈ Λ, ‖l‖ < ε → l = 0
-
 variable {Λ : AddSubgroup ℂ} {ω : ∀ x : X, TangentSpace 𝓘(ℂ) x →L[ℂ] ℂ} {u : X → ℂ}
-
-theorem IsPrim.continuousAt {W : X → ℂ} {p : X} (h : IsPrim ω W p) : ContinuousAt W p :=
-  h.self_of_nhds.continuousAt
 
 /-- **A lift along a map from a simply connected space.** -/
 theorem IsTorusMap.exists_lift [SimplyConnectedSpace Z] [LocPathConnectedSpace Z] (hΛ :

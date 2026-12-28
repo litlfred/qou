@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.MathlibExt.EllipticUniformization.EisEqOfRange
 import QOU.Transcendental.MathlibExt.EllipticUniformization.DiscNeZero
 import QOU.Transcendental.MathlibExt.EllipticUniformization.JInvFormula
 import QOU.Transcendental.MathlibExt.ModularInvariantOrbits.Homothety.EisSmul
@@ -20,20 +21,6 @@ open MathlibExt.SingularModuli
 
 namespace MathlibExt.ModularInvariantOrbits
 
-theorem eis_eq_of_range {G G' : Type*} [AddCommGroup G] [AddCommGroup G'] {ω : G →+ ℂ} {ω' :
-    G' →+ ℂ}
-    (h : Function.Injective ω) (h' : Function.Injective ω') (hr : Set.range ω = Set.range ω') (k :
-        ℕ) :
-    eis ω k = eis ω' k := by
-  let e : G ≃ G' := (Equiv.ofInjective ω h).trans
-    ((Equiv.setCongr hr).trans (Equiv.ofInjective ω' h').symm)
-  have he : ∀ g, ω' (e g) = ω g := fun g => by
-    have h1 := (Equiv.ofInjective ω' h').apply_symm_apply
-        (Equiv.setCongr hr (Equiv.ofInjective ω h g))
-    exact congrArg Subtype.val h1
-  rw [eis, eis, ← e.tsum_eq]
-  exact tsum_congr fun g => by rw [he]
-
 theorem jInv_eq_of_range {τ α β l : ℂ} (hτ : 0 < τ.im) (hl : l ≠ 0) (hβ : β ≠ 0) (h : 0 <
     (α / β).im)
     (hr : ∀ z, z ∈ ((AddMonoidHom.mulLeft l).comp (per τ)).range ↔ ∃ m n : ℤ, z = m * α + n * β) :
@@ -54,8 +41,10 @@ theorem jInv_eq_of_range {τ α β l : ℂ} (hτ : 0 < τ.im) (hl : l ≠ 0) (h�
       refine ⟨![m, n], ?_⟩
       show β * (m * (α / β) + n) = _
       field_simp
-  have h4 := eis_eq_of_range (inj hβ h) (inj hl hτ) h1 4
-  have h6 := eis_eq_of_range (inj hβ h) (inj hl hτ) h1 6
+  have h4 : eis ((AddMonoidHom.mulLeft β).comp (per (α / β))) 4 =
+      eis ((AddMonoidHom.mulLeft l).comp (per τ)) 4 := eis_eq_of_range (inj hβ h) (inj hl hτ) h1 4
+  have h6 : eis ((AddMonoidHom.mulLeft β).comp (per (α / β))) 6 =
+      eis ((AddMonoidHom.mulLeft l).comp (per τ)) 6 := eis_eq_of_range (inj hβ h) (inj hl hτ) h1 6
   rw [eis_smul, eis_smul] at h4 h6
   have d := (isLattice_per h).disc_ne_zero
   have e := jInv_mul_disc h

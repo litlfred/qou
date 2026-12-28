@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.ExistsBringSchottky
 import MathlibExt.BringPolarizationForm
 import QOU.Transcendental.BringsSurface.BringForms.JInvRatio
 import QOU.Transcendental.BringsSurface.BringForms.NormalizedForms
@@ -42,7 +43,7 @@ belongs to `Im τ > 0`. It is the orientation of the complex curve.
 -- Ref: [braden-disney-hogg-2023] Braden and Disney-Hogg, *Bring's curve: old and new*, Proposition
   4.6.
 
-Archimedean step: T3 `exists_bring_period_matrix`
+Archimedean step: T3 `exists_bring_jacobian`
 -/
 
 set_option autoImplicit false
@@ -72,93 +73,6 @@ open MathlibExt.SingularModuli (jInv)
 namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface}
-
-/-- **The period matrix of Bring's curve** is `τ P`, with `P = 5 - e eᵀ`, `e = (1, -1, -1, 1)`
-(`polEnd`), and `j(τ) = -5 · 29³ / 2⁵`, `j(5τ) = -25/2`. The triangles `K` have the orientation of
-the complex curve, the curves `A, B` are a symplectic basis, the forms `ω` are normalized on `A`,
-and the integrals of `ω` along all closed paths through a point are the lattice `ℤ⁴ + τ P ℤ⁴`. The
-two values of `j` determine `τ` modulo `Γ₀(5)` by `BringPeriodUnique.period_unique`.
-
-Cited result: pjm-v154-n1-p09-s#theorem:2 (corrected: the source prints the two values of `j` in the
-opposite order) -/
-theorem exists_bring_period_matrix (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
-    ∃ (K : ChamberTriangulation X.X) (o : Bool) (A B : Fin 4 → (sides o).Curve)
-      (ω : Module.Basis (Fin 4) ℂ (holomorphicForms X)) (τ : ℂ),
-      K.IsClockwise o ∧ Sides.IsSymplecticBasis ℤ A B ∧ 0 < τ.im ∧
-      jInv τ = -5 * 29 ^ 3 / 2 ^ 5 ∧ jInv (5 * τ) = -25 / 2 ∧
-      (∀ c k, HasIntegral (ω c).1 (K.path (A k)) (if c = k then 1 else 0) ∧
-        HasIntegral (ω c).1 (K.path (B k)) ((τ • polEnd) (Pi.single c 1) k)) ∧
-      ∀ (x : X.X) (v : Fin 4 → ℂ), (∃ γ : Path x x, ∀ c, HasIntegral (ω c).1 γ (v c)) ↔
-        v ∈ jacLattice (k := 3) τ bringSigns := by
-  obtain ⟨S⟩ := nonempty_bringSetup X hX
-  obtain ⟨-, -, -, -, -, -, hfin, -⟩ := bring_forms_representation X hX
-  obtain ⟨T, hT, hS0⟩ := S.exists_excluded
-  obtain ⟨_, _, _, l, _, h4, u, hu, -⟩ := exists_elliptic_B S.emb S.res S.curve (S.hol _) hT hS0
-  obtain ⟨I⟩ := S.nonempty_chamberIntegrals h4.isDiscreteGroup hu
-  obtain ⟨hβ, o, τ, hτ, h1, h2, h3⟩ := I.jInv_ratio
-  refine ⟨S.triangulation, o, fun k => (loop o false k).withSign (rev k),
-    fun k => (loop o true k).withSign (rev k),
-    S.normBasis hfin hβ, τ,
-    I.isClockwise (by rw [← hτ]; exact h1), (isSymplecticBasis_loop o).signs rev, h1, h2, h3,
-    fun c k => ?_, fun x v => ?_⟩
-  swap
-  · simp only [S.normBasis_apply hfin hβ]
-    exact SetLike.ext_iff.1 (I.periodSubgroup_eq h4.isDiscreteGroup hu hβ hτ h1 x) v
-  rw [S.normBasis_apply hfin hβ]
-  constructor
-  · have h := I.hasIntegral_loop (normCoeff I.β c) (rev k) o false k
-    rw [if_neg Bool.false_ne_true, normCoeff_sub hβ c k] at h
-    exact h
-  · have h := I.hasIntegral_loop (normCoeff I.β c) (rev k) o true k
-    rw [if_pos rfl, mul_assoc, normCoeff_sum hβ c k] at h
-    convert h using 1
-    rw [LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul, hτ]
-
-/-- **Riera–Rodríguez, Theorem 1, for the curve.** The period matrix `τ₀ P` of Bring's curve is in
-Bring's half-plane. Let `τ₁ P` be a Riemann matrix of the curve, that is, the image of `τ₀ P` under
-a change `N` of the symplectic basis. Then `τ₁` has the same values of `j`, and each element of
-`Sp(8, ℤ)` that maps `τ₁ P` into the half-plane is in `S₅ · Γ₀(5)` and stabilizes the half-plane.
-The half-plane and its stabilizer are `mem_halfPlane_iff` and `stabilizer_iff`.
-
-Cited result: pjm-v154-n1-p09-s#theorem:1 -/
-theorem exists_bring_riemann_matrix (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
-    ∃ (K : ChamberTriangulation X.X) (o : Bool) (A B : Fin 4 → (sides o).Curve)
-      (ω : Module.Basis (Fin 4) ℂ (holomorphicForms X)) (τ₀ : ℂ),
-      K.IsClockwise o ∧ Sides.IsSymplecticBasis ℤ A B ∧
-      (∀ c k, HasIntegral (ω c).1 (K.path (A k)) (if c = k then 1 else 0) ∧
-        HasIntegral (ω c).1 (K.path (B k)) ((τ₀ • polEnd) (Pi.single c 1) k)) ∧
-      τ₀ • polEnd ∈ halfPlane Complex.I ∧
-      ∀ (N : Blocks E) (τ₁ : ℂ), IsSymplecticFor stdS N → 0 < τ₁.im →
-        act (bc N) (τ₀ • polEnd) = τ₁ • (polEnd : Module.End ℂ (Fin 4 → ℂ)) →
-        jInv τ₁ = -5 * 29 ^ 3 / 2 ^ 5 ∧ jInv (5 * τ₁) = -25 / 2 ∧
-        ∀ M : Blocks E, IsSymplecticFor stdS M → act (bc M) (τ₁ • polEnd) ∈ halfPlane Complex.I →
-          (∃ (σ : Equiv.Perm (Fin 5)) (a b c d : ℤ), a * d - 5 * b * c = 1 ∧ M = sE σ *
-              gE a b c d) ∧
-            ∀ Z ∈ halfPlane Complex.I, act (bc M) Z ∈ halfPlane Complex.I := by
-  obtain ⟨K, o, A, B, ω, τ, h0, hs, h1, h2, h3, h4, -⟩ := exists_bring_period_matrix X hX
-  exact ⟨K, o, A, B, ω, τ, h0, hs, h4, smul_polEnd_mem_halfPlane_iff.2 h1,
-    fun N τ₁ hN h5 e => riemann_matrix_values h1 h2 h3 hN e h5⟩
-
-/-- **The Schottky relation on Bring's half-plane** is an equation `√r₁ = √r₂ + √r₃` between
-products of theta constants of `τ` and `5τ`. It is not an identity, and it holds exactly at the
-periods of Bring's curve: at the images under `Γ₀(5)` of the number `τ₀` for which `ℤ⁴ + τ₀ P ℤ⁴` is
-the lattice of the integrals of a basis of the holomorphic forms along the closed paths.
-
-Cited result: pjm-v154-n1-p09-s#theorem:3 -/
-theorem exists_bring_schottky (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
-    ∃ (ω : Module.Basis (Fin 4) ℂ (holomorphicForms X)) (τ₀ : ℂ), 0 < τ₀.im ∧
-      (∀ (x : X.X) (v : Fin 4 → ℂ), (∃ γ : Path x x, ∀ c, HasIntegral (ω c).1 γ (v c)) ↔
-        v ∈ jacLattice (k := 3) τ₀ bringSigns) ∧
-      (∃ τ : ℂ, 0 < τ.im ∧
-        norm3 (prodP ![0, 0, 0, 0] 0 τ) (prodP ![0, 0, 0, 1] 0 τ) (prodP ![0, 0, 0, 0] 1 τ) ≠ 0) ∧
-      ∀ τ : ℂ, 0 < τ.im →
-        ((∃ x y z : ℂ, x ^ 2 = prodP ![0, 0, 0, 0] 0 τ ∧ y ^ 2 = prodP ![0, 0, 0, 1] 0 τ ∧
-          z ^ 2 = prodP ![0, 0, 0, 0] 1 τ ∧ x = y + z) ↔
-        ∃ a b c d : ℤ, a * d - 5 * b * c = 1 ∧ τ * (5 * c * τ₀ + d) = a * τ₀ + b) := by
-  obtain ⟨-, -, -, -, ω, τ₀, -, -, h1, h2, h3, -, h4⟩ := exists_bring_period_matrix X hX
-  obtain ⟨_, t1, t2, t3, t4⟩ := MathlibExt.BringSchottkyZeros.schottky_zeros
-  refine ⟨ω, τ₀, h1, h4, MathlibExt.BringSchottkyZeros.schottky_ne, fun τ hτ =>
-    (t4 τ hτ).trans ((gamma_iff t1 t2 t3 hτ).trans (gamma_iff h1 h2 h3 hτ).symm)⟩
 
 /-- **The Jacobian of Bring's curve is `E₂³ × E₁`**, as a complex torus: the quotient of `ℂ⁴` by the
 lattice `Λ` of the integrals of a basis of the holomorphic forms along the closed paths. The

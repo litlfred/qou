@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.BringOrientation.SideTOne
 import QOU.Transcendental.BringsSurface.BringForms.ChamberValues
 import QOU.Transcendental.BringsSurface.BringForms.ZeroSet
 import QOU.Transcendental.BringsSurface.BringOrientation.GrowTogether
@@ -30,34 +31,6 @@ open QOU.Brings.CurveChambers QOU.Brings.ChamberTable MathlibExt.FormPrimitive
 namespace RiemannSurfaceField
 
 variable {X : CompactRiemannSurface} {B : BringSetup X} (I : ChamberIntegrals B)
-
-theorem ChamberIntegrals.Q_eq (j : Fin 5) (t : Tri) : I.Q j t = conj (I.P j t) := by
-  haveI : PreconnectedSpace Tri :=
-    isPreconnected_iff_preconnectedSpace.1 (convex_stdSimplex ℝ (Fin 3)).isPreconnected
-  have hk : Continuous fun t : Tri => B.S.kappa (B.s t) :=
-    (B.model.continuous_symmetries B.S).2.comp B.cont
-  have h := (I.hQ j).sub_eq hk (B.isPrimAlong_conj (I.hP j)) t (cor 0)
-  rw [(I.zero j).1, (I.zero j).2, map_zero, sub_zero] at h
-  exact sub_eq_zero.1 h
-
-/-- The third side, from the first corner to the second. -/
-noncomputable def sideT (u : ℝ) : Tri :=
-  ⟨AffineMap.lineMap (corner ℝ 0) (corner ℝ 1) (projIcc 0 1 zero_le_one u : ℝ),
-    (convex_stdSimplex ℝ (Fin 3)).lineMap_mem (corner_mem 0) (corner_mem 1)
-        (projIcc 0 1 zero_le_one u).2⟩
-
-theorem sideT_apply {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) :
-    (sideT u).1 0 = 1 - u ∧ (sideT u).1 2 = 0 := by
-  simp [sideT, projIcc_of_mem zero_le_one hu, AffineMap.lineMap_apply, corner]
-  ring
-
-theorem continuous_sideT : Continuous sideT :=
-  Continuous.subtype_mk (AffineMap.lineMap_continuous.comp
-    (continuous_subtype_val.comp continuous_projIcc)) _
-
-theorem sideT_zero : sideT 0 = cor 0 := Subtype.ext (by simp [sideT, cor])
-
-theorem sideT_one : sideT 1 = cor 1 := Subtype.ext (by simp [sideT, cor])
 
 theorem ChamberIntegrals.sign_of_ratio (a : Fin 5 → ℂ)
     (ha : ∀ u ∈ Ico (0 : ℝ) 1, ((∑ j, a j * B.F (B.s (sideT u)) (B.s (sideT u)) j) /

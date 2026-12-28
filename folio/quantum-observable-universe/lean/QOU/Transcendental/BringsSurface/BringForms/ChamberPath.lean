@@ -1,4 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import QOU.Transcendental.BringsSurface.BringForms.NbEq
 import QOU.BringsSurface.CurveTriangulation.ChamberCurves
 import QOU.BringsSurface.CurveTriangulation.TriangleSides
 import QOU.Transcendental.BringsSurface.CurveTriangulation.FormsZero
@@ -16,7 +17,7 @@ If `v i` is a primitive of a form along the chamber `i`, then the integral of th
 path is the value on the curve of the cochain `diff V`, with `V` the values of `v` at the midpoints
 (`hasIntegral_path`).
 
-Archimedean step: T2 `ChamberTriangulation.hasIntegral_path`
+Archimedean step: T2 `hasIntegral_path`
 -/
 
 set_option autoImplicit false
@@ -31,37 +32,9 @@ open QOU.Core.AngledGluing MathlibExt.FormPrimitive
 
 namespace RiemannSurfaceField
 
-/-- **A triangulation of `X` by the 240 chambers.** Two points of chambers are the same point of `X`
-exactly when they have the same weights and the chambers have the same vertices where the weights
-are positive. -/
-structure ChamberTriangulation (X : Type*) [TopologicalSpace X] where
-  /-- The chambers. -/
-  T : Fin 240 → C(Tri, X)
-  surj : ∀ x, ∃ i t, T i t = x
-  eq_iff : ∀ i j t u, T i t = T j u ↔ t = u ∧ ∀ k, 0 < t.1 k → wt k i = wt k j
-
-/-- The midpoint of a side. -/
-noncomputable def midT (e : Fin 3) : Tri := ⟨mid (1 / 2) e, (mid_mem (by norm_num) e).1⟩
-
-theorem midT_self (e : Fin 3) : (midT e).1 e = 0 := (mid_mem (R := ℝ) (by norm_num) e).2.1
-
-/-- The segment between two points of the triangle. -/
-noncomputable def segT (a b : Tri) : Path a b where
-  toFun t := ⟨AffineMap.lineMap a.1 b.1 (t : ℝ),
-    (convex_stdSimplex ℝ (Fin 3)).lineMap_mem a.2 b.2 t.2⟩
-  continuous_toFun := by
-    refine Continuous.subtype_mk ?_ _
-    exact AffineMap.lineMap_continuous.comp continuous_subtype_val
-  source' := Subtype.ext (by simp)
-  target' := Subtype.ext (by simp)
-
 namespace ChamberTriangulation
 
 variable {X : Type*} [TopologicalSpace X] (K : ChamberTriangulation X) (o : Bool)
-
-theorem nb_eq (i : Fin 240) {e : Fin 3} {t : Tri} (h : t.1 e = 0) : K.T (nb e i) t = K.T i t :=
-  (K.eq_iff _ _ _ _).2 ⟨rfl, fun k hk => wt_nb e k (fun h1 => by
-      rw [h1, h] at hk; exact lt_irrefl _ hk) i⟩
 
 /-- The midpoint of a side of a chamber. -/
 noncomputable def point (d : Fin 240 × Fin 3) : X := K.T d.1 (midT d.2)
