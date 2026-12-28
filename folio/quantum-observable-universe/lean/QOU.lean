@@ -844,6 +844,7 @@ import HeckeTemperleyLieb.H4RouteBBranchingPrune
 import HeckeTemperleyLieb.HabiroBorromean
 import HeckeTemperleyLieb.HabiroProp71
 import HeckeTemperleyLieb.HeckeBraidedCategoryScaffoldInstances
+import HeckeTemperleyLieb.ColouredHeckeTrace
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.HeckeCarrierEquiv
@@ -1295,6 +1296,7 @@ import MathlibExt.ReversibleGates.Parity
 import MathlibExt.ReversibleGates.Statements
 import MathlibExt.ReversibleGates.Constants
 import MathlibExt.SingleLinkHolonomy
+import MathlibExt.StaticEnergyQuadraticAction
 import MathlibExt.SingularBaseChange
 import MathlibExt.FiniteGeneratingSubset
 import MathlibExt.HalfSimplex
@@ -2440,6 +2442,7 @@ import MathlibExt.WeightedGraph.Amenable
 import MathlibExt.WeightedGraph.Cayley
 import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
+import MathlibExt.ColouredBraidRetract
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
 import MathlibExt.CompactQuantum.FusionAmenable
@@ -6001,6 +6004,7 @@ import QOU.StandardModel.CharmD0MixingDoubleGIMAndUSpinCPBridge
 import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.ChiralProbeSplitReduction
+import QOU.StandardModel.CkmCouplingLinePositivity
 import QOU.StandardModel.CkmCouplingLineStabiliser
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.CkmLinkingChargeLadder
@@ -6051,6 +6055,7 @@ import QOU.StandardModel.CubicalClosedSurfaceSix
 import QOU.StandardModel.CubicalMinimalSurface
 import QOU.StandardModel.CubicalNeighbourhoods
 import QOU.StandardModel.CubicalPlaquetteWords
+import QOU.StandardModel.AStarAreaLaw
 import QOU.StandardModel.CupLineWordArtefacts
 import QOU.StandardModel.DISSumRulesAndCrewtherBridge
 import QOU.StandardModel.DebyePhononT3DulongPetitAndZPEBridge
@@ -7955,6 +7960,8 @@ import QOU.Transcendental.Confinement.SU3TraceMoments
 import QOU.Transcendental.Confinement.SU3UnitaryDesign
 import QOU.Transcendental.Confinement.SU3WilsonAreaLaw
 import QOU.Transcendental.Confinement.SU3WilsonAreaLawExplicit
+import QOU.Transcendental.Confinement.SU3AStarAreaLaw
+import QOU.Transcendental.Confinement.SU3AStarAreaLawExplicit
 import QOU.Transcendental.Confinement.SU3WilsonRatio
 import QOU.Transcendental.Confinement.SecondMomentPositive
 import QOU.Transcendental.Confinement.TorusChargeExact
