@@ -26,6 +26,7 @@
     "references/hermann1926",
     "references/shirshov1962"
   ],
+  "leanRef": "qou:QOU.GrobnerShirshov.HeckeNormalFormCompletion.normal_form_completion_every_item",
   "text": "hecke-normal-form-completion.md",
   "provenance": "authored"
 }

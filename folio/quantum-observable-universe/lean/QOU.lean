@@ -17942,6 +17942,12 @@ import BraidKnotOctonion.SlNFramingEveryItem
 import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
+import QCalculus.DividedPowerLadders
+import MathlibExt.RootsOfUnityLevels
+import MathlibExt.HahnOmegaCoefficient
+import BraidKnotOctonion.BringResolventContext
+import HeckeTemperleyLieb.HeckeNormalFormCompletion
+import QOU.Transcendental.AppendixSurreals.DividedPowerLadderEvaluation
 import MathlibExt.CategoricalTime
 import MathlibExt.ExteriorSquareRank
 import MathlibExt.IntegralSplitting

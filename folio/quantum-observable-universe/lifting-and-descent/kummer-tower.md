@@ -1,9 +1,12 @@
-Stacking the Kummer sequences for all $n$ gives the **Kummer tower**. This filters $\mathbb{G}_m$ by its torsion subgroups:
+Stacking the Kummer sequences for all $n$ gives the **Kummer tower**. This filters $\mathbb{G}_m$ by its torsion subgroups, ordered by divisibility:
 $$
-  \mu_1 \subset \mu_2 \subset \mu_3
+  \mu_m \subset \mu_n \quad\text{for } m \mid n,
+  \qquad
+  \mu_{1!} \subset \mu_{2!} \subset \mu_{3!}
   \subset \cdots \subset
   \mu_\infty \subset \mathbb{G}_m.
 $$
+Levels that do not divide each other are not nested: $\mu_2 \not\subset \mu_3$.
 The subgroup $\mu_\infty = \bigcup_{n \geq 1} \mu_n$ contains all roots of unity. On a closed surface $\mathcal{S}$ the obstruction does not live in $H^2(\mathcal{S}, \mathbb{G}_m)$; on a curve that group is zero. It lives at each finite level. The Kummer sequence $1 \to \mu_n \to \mathrm{U}(1) \xrightarrow{(\cdot)^n} \mathrm{U}(1) \to 1$ assigns to a circle bundle $\xi$ the obstruction to an $n$-th root, a class in $H^2(\mathcal{S}, \mu_n) \cong \mathbb{Z}/n$.
 
 **The Euler class and divisibility.** Item 2 of the [theorem on structural properties](#thm:qu-to-qou) identifies the first obstruction of the :refterm[Reeb bundle]{#reeb-bundle} with its Euler class, $\kappa_0 = c_1(\xi) = e(\xi)$. Assume from here on that $\xi$ is the unit tangent bundle of $\mathcal{S}$, so that $\kappa_0 = \chi(\mathcal{S})$ under $H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z}$. Item 3 identifies its image at Kummer level $n$:
