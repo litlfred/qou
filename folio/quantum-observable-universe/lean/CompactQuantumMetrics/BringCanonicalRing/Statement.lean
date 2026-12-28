@@ -108,6 +108,32 @@ theorem global_one : ∃ B : Module.Basis (Fin 4) k ↥(im₄ k ⊓ im₃ k 1),
   rw [Module.Basis.reindex_apply, Equiv.symm_symm, Equiv.ofBijective_apply, hB]
   fin_cases i <;> simp [g, xfam, bas, uu]
 
+/-- A function is regular on the chart `x₄ = 1` exactly when it multiplies the regular functions into
+themselves. -/
+theorem mem_im₄_iff (b : Overlap k) : b ∈ im₄ k ↔ ∀ c ∈ im₄ k, b * c ∈ im₄ k := by
+  refine ⟨?_, fun h => ?_⟩
+  · rintro ⟨f, rfl⟩ _ ⟨g, rfl⟩
+    exact ⟨f * g, map_mul (res₄ k) f g⟩
+  · have := h 1 ⟨1, map_one (res₄ k)⟩
+    rwa [mul_one] at this
+
+/-- On the chart `x₃ = 1` the sections of the `n`-th power are the functions that multiply the sections of
+the `(-n)`-th power into the regular functions. -/
+theorem mem_im₃_iff (n : ℤ) (b : Overlap k) : b ∈ im₃ k n ↔ ∀ c ∈ im₃ k (-n), b * c ∈ im₃ k 0 := by
+  have e : ((trans k ^ n : (Overlap k)ˣ) : Overlap k) * ((trans k ^ (-n) : (Overlap k)ˣ) : Overlap k) = 1 := by
+    rw [← Units.val_mul, ← zpow_add, add_neg_cancel, zpow_zero, Units.val_one]
+  refine ⟨fun hb c hc => ?_, fun h => ?_⟩
+  · obtain ⟨f, rfl⟩ := (mem_im₃ k).1 hb
+    obtain ⟨g, rfl⟩ := (mem_im₃ k).1 hc
+    refine (mem_im₃ k).2 ⟨f * g, ?_⟩
+    rw [zpow_zero, Units.val_one, one_mul, map_mul]
+    linear_combination (-(res₃ k f * res₃ k g)) * e
+  · obtain ⟨g, hg⟩ := (mem_im₃ k).1 (h _ ((mem_im₃ k).2 ⟨1, rfl⟩))
+    refine (mem_im₃ k).2 ⟨g, ?_⟩
+    rw [zpow_zero, Units.val_one, one_mul, map_one, mul_one] at hg
+    rw [hg]
+    linear_combination b * e
+
 end Global
 
 /-- **All items of the page**, for a commutative ring `k` in which `10` is invertible.
@@ -116,7 +142,8 @@ end Global
 differentials on the charts `x₄ = 1` and `x₃ = 1` that agree on the overlap: `x_i` goes to `x_i η`, and
 degree goes to degree. (3) `H¹(ω^m)` is the overlap modulo `im₄ + im₃ m`, and `H⁰(ω^n)` is `im₄ ∩ im₃ n`:
 for `m ≥ 0` these are the sections of the `m`-th symmetric power that extend to one chart, written in a
-generator. The residue is an isomorphism `H¹(ω) ≅ k`; the product followed by the residue is the duality for
+generator, and a negative power is the dual of the positive one on each chart: a section of it is a function
+that multiplies the sections of the positive power into the regular functions. The residue is an isomorphism `H¹(ω) ≅ k`; the product followed by the residue is the duality for
 every integer `n`; `H¹(𝒪)` has a basis dual to the basis `x₀, x₁, x₃, x₄` of `H⁰(ω)`; and `H¹(ω^m) = 0`
 for `m ≥ 2`. -/
 theorem bring_canonical_ring_serre_duality (k : Type*) [CommRing k] (h10 : IsUnit (10 : k)) :
@@ -140,6 +167,8 @@ theorem bring_canonical_ring_serre_duality (k : Type*) [CommRing k] (h10 : IsUni
         symRes (res₄ k) s = b • SymmetricAlgebra.ι (Overlap k) _ η ^ m) ∧
       ∀ b, b ∈ im₃ k m ↔ ∃ s ∈ LinearMap.range (SymmetricAlgebra.ι (Chart k) (Ω[Chart k⁄k])) ^ m,
         symRes (res₃ k) s = b • SymmetricAlgebra.ι (Overlap k) _ η ^ m) ∧
+    ((∀ b, b ∈ im₄ k ↔ ∀ c ∈ im₄ k, b * c ∈ im₄ k) ∧
+      ∀ (n : ℤ) (b), b ∈ im₃ k n ↔ ∀ c ∈ im₃ k (-n), b * c ∈ im₃ k 0) ∧
     (∃ e : (Overlap k ⧸ (im₄ k ⊔ im₃ k 1)) ≃ₗ[k] k, ∀ a, e (Submodule.Quotient.mk a) = residue k a) ∧
     (∀ n : ℤ, ∃ e : (Overlap k ⧸ (im₄ k ⊔ im₃ k (1 - n))) ≃ₗ[k] Module.Dual k ↥(im₄ k ⊓ im₃ k n),
       ∀ a b, e (Submodule.Quotient.mk a) b = residue k (a * b)) ∧
@@ -150,7 +179,8 @@ theorem bring_canonical_ring_serre_duality (k : Type*) [CommRing k] (h10 : IsUni
     ∀ m : ℤ, 2 ≤ m → im₄ k ⊔ im₃ k m = ⊤ := by
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.1 h10
   refine ⟨⟨gen k w, ⟨gen_bijective hw, d_cx hw 0, d_cx hw 1, d_cx hw 2, d_cx hw 3⟩, canonicalEquiv hw,
-    canonicalEquiv_coord hw, mem_piece_iff_sections hw⟩, exists_power_generator hw, ?_, serre_duality k, ?_,
+    canonicalEquiv_coord hw, mem_piece_iff_sections hw⟩, exists_power_generator hw, ⟨mem_im₄_iff k, mem_im₃_iff k⟩,
+    ?_, serre_duality k, ?_,
     fun m hm => ?_⟩
   · have hs := serre_duality k 0
     rw [sub_zero] at hs

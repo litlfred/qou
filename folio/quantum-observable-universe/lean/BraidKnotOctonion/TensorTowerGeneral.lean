@@ -341,7 +341,10 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
       T.tr m x = ((u⁻¹ : Rˣ) : R) ^ (m + 1)
           * LinearMap.trace R _ (cartanEnd (kSl2 ((q⁻¹ : Rˣ) : R) (q : R)) * act 2 m q x) ∧
       T.tr m x = ∑ lam, ((u⁻¹ : Rˣ) : R) ^ (m + 1) * (weight q lam * character h lam x)) ∧
-    Nonempty (MarkovTraceFamily R (q : R) ((q⁻¹ : Rˣ) : R) (((u⁻¹ : Rˣ) : R) * (q : R) ^ 2)) ∧
+    -- there is exactly one of them on the whole tower
+    (∃ T : MarkovTraceFamily R (q : R) ((q⁻¹ : Rˣ) : R) (((u⁻¹ : Rˣ) : R) * (q : R) ^ 2),
+      ∀ T' : MarkovTraceFamily R (q : R) ((q⁻¹ : Rˣ) : R) (((u⁻¹ : Rˣ) : R) * (q : R) ^ 2),
+        ∀ k x, T'.tr k x = T.tr k x) ∧
     -- at the identity a component is a unit times the number of standard tableaux, or `0`
     (∀ lam : Nat.Partition (m + 1),
       ((partitionShape lam).colLen 0 ≤ 2 → ∃ w : Rˣ,
@@ -405,7 +408,8 @@ theorem knot_eigenbasis_general (hq : ∀ k : ℕ, 0 < k → k ≤ m + 2 →
       exact ⟨fun h => ⟨hl, h⟩, And.right⟩
     · exact ⟨fun h => absurd (h0 lam (not_le.1 hl)) h, fun h => absurd h.1 hl⟩
   refine ⟨h, u, hu, ?_, fun _ lam => ⟨fun h0 => ?_, mult_eq_bot⟩, adjoin_gl_eq_sl h, hU,
-    fun lam hl => ?_, fun T x => ⟨?_, ?_⟩, ⟨markovFamily q u hu⟩, fun lam => ⟨h1 lam, h0 lam⟩,
+    fun lam hl => ?_, fun T x => ⟨?_, ?_⟩, ⟨markovFamily q u hu, fun T' => HeckeCoset.markovTrace_unique T' _⟩,
+    fun lam => ⟨h1 lam, h0 lam⟩,
     sum_proj h, fun lam hl => proj_eq_zero h hl, hne, fun hq' => ?_, fun hF => ⟨?_, ?_, ?_, ?_⟩⟩
   · obtain ⟨Φ, h3, h4⟩ := exists_isotypic h
     exact ⟨Φ, h3, fun u hu => h4 u (comm_sl hu), proj_isotypic h h3⟩
