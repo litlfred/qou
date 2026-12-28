@@ -3,12 +3,12 @@
   "id": "DR-3611",
   "status": "decided",
   "kind": "change-set",
-  "title": "Open a pull request that states the sign of the Reeb term in N64 and adds N72",
-  "decides": "Open a pull request with this N64 sign wording?",
-  "statement": "N64 states the plus sign of the Reeb second difference on ordinary strands, and a new row N72 states the minus sign on the Higgs strand. Both signs are chosen, not derived; N72 does not fix the size of the Higgs term. The answer covers opening the pull request, not merging it.",
+  "title": "Merge the flag manifold and CP3 models with their uniqueness proofs",
+  "decides": "Open and merge the flag manifold and ℂP³ models together?",
+  "statement": "The Lean proofs of the homogeneous nearly Kähler models SU(3)/U(1)² and ℂP³ = Sp(2)/U(1)Sp(1), each with uniqueness, and the reduction of Butruille's Theorem 1 to its classification clause go to main in one pull request.",
   "topics": [
     "decision-cards",
-    "named-choices"
+    "lean"
   ],
   "participants": [
     {
@@ -18,23 +18,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:gluon-higgs-lattices-thread",
-      "name": "Find the gluon and Higgs lattices thread agent",
+      "id": "agent:mass-theory-i-p-thread",
+      "name": "Mass theory I–P thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open it with this wording",
+      "label": "Open and merge it",
       "chosen": true
     },
     {
-      "label": "State only the plus sign",
+      "label": "Open it, don't merge",
       "chosen": false
     },
     {
-      "label": "Hold, look for Higgs spacing",
+      "label": "Hold it",
       "chosen": false
     }
   ],
@@ -42,7 +42,7 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVRYZukqx1ErYcNnaUGtds3"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgP64dQ9zAJ23AYUNsEvDzbc"
     }
   ],
   "effects": [],
@@ -56,7 +56,7 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open a pull request that states the sign of the Reeb term in N64 and adds N72",
+  "summary": "Merge the flag manifold and CP3 models with their uniqueness proofs",
   "createdAt": "2026-12-28",
   "priority": "high",
   "origin": "human",
@@ -77,8 +77,8 @@
       },
       {
         "provider": "agent",
-        "id": "gluon-higgs-lattices-thread",
-        "displayName": "Find the gluon and Higgs lattices thread agent"
+        "id": "mass-theory-i-p-thread",
+        "displayName": "Mass theory I–P thread agent"
       }
     ],
     "references": [],
