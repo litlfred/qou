@@ -9676,6 +9676,7 @@ import QOU.BraidsAndKnots.NeumannFrames.Transl
 import QOU.BraidsAndKnots.ThreeStrandRings
 import QOU.BraidsAndKnots.algebraic_quantum_volume_specialization
 import QOU.BraidsAndKnots.ColouredJonesConnectedSum
+import QOU.BraidsAndKnots.ColouredJonesMirror
 import QOU.Core.AngledGluingAlternating
 import QOU.Core.AngledGluingDual
 import QOU.Core.FigureEightCusp
@@ -17931,16 +17932,16 @@ import QOU.Transcendental.VolumeConjecture.FiveTwo
 import QOU.Transcendental.VolumeConjecture.OfPlacedGluing
 import QOU.Transcendental.VolumeConjecture.TwoBridgeKnots
 import QOU.Transcendental.VolumeConjecture.TwoBridgeLink
+import QOU.Transcendental.VolumeConjecture.Mirror
 import QOU.Core.TwoBridgeMoves.FigureEight
 import QOU.Core.TwoBridgeMoves.FiveTwo
 import QOU.Core.WordPolygon
+import QOU.Core.CornerCoord
 import QOU.Transcendental.PillowSolid.BridgeSpace
 import QOU.Transcendental.PillowSolid.CapSlide
 import QOU.Transcendental.PillowSolid.Coordinates
 import QOU.Transcendental.PillowSolid.CornerCoord
 import QOU.Transcendental.PillowSolid.CornerPath
-import QOU.Transcendental.PillowSolid.CornerValues
-import QOU.Transcendental.PillowSolid.CrossPoint
 import QOU.Transcendental.PillowSolid.Inversion
 import QOU.Transcendental.PillowSolid.LinkPolygon
 import QOU.Transcendental.PillowSolid.Solid

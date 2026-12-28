@@ -1,8 +1,7 @@
+import QOU.Core.CornerCoord
 import QOU.Core.WordPolygon
 import QOU.Transcendental.PillowSolid.BridgeSpace
 import QOU.Transcendental.PillowSolid.CornerCoord
-import QOU.Transcendental.PillowSolid.CornerValues
-import QOU.Transcendental.PillowSolid.CrossPoint
 
 /-!
 # The strands of a word in the middle
@@ -29,8 +28,7 @@ theorem strand_middle {n : ℕ} (w : Word n) (i : Fin (n + 1)) (j : Fin 4) {k : 
   have iN : (i.val : ℝ) ≤ n := Nat.cast_le.2 (Nat.lt_succ_iff.1 i.isLt)
   have hτ : (4 * (n : ℝ) + 3 + 1) * x.1.2 = 4 * i.val + k + u := by linear_combination 4 * ht
   have hσ : (4 * (n : ℝ) + 3 + 1) * (1 - x.1.2) = 4 * n + 4 - (4 * i.val + k + u) := by linear_combination -4 * ht
-  obtain ⟨c, d, hc, hd, hcd, h1, m1, m2⟩ := slide_values i0 u0 u1 hk
-  have hz := pillowCoord_slideStrand (w.letter i) hc hd hcd h1 j
+  obtain ⟨c, d, hc, hd, m1, m2, hz⟩ := pillowCoord_slideStrand (w.letter i) i0 u0 u1 hk j
   rw [← hx] at hz
   have t1 : 1 ≤ 4 * (i.val : ℝ) + k + u := by
     have : 1 ≤ 4 * i.val + k := by omega
