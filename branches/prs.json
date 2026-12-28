@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T05:59:13Z",
- "generatedBy": "preview-index.yml run 52235512735",
+ "generatedAt": "2026-12-28T06:01:20Z",
+ "generatedBy": "preview-index.yml run 52235672591",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,33 +30,50 @@
  },
  "prs": [
   {
-   "number": 21183,
-   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "d2213298c84fb126f471b5080bca3242c84854a8",
-   "branch": "claude/facet-lid-bipyramid-2026-12-28",
-   "updatedAt": "2026-12-28T05:58:47Z",
-   "createdAt": "2026-12-28T04:34:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
-   }
-  },
-  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "27f4ebd65173fb7c2deb5f34f0563a822f334818",
+   "head": "9b62f381e226ba300f51e45779f532c6058a6372",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T05:58:46Z",
+   "updatedAt": "2026-12-28T06:00:58Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21192,
+   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b589febf7886012b0059df5c6ae2c6add0709948",
+   "branch": "claude/seven-pages-finite-duality-g0novz",
+   "updatedAt": "2026-12-28T06:00:16Z",
+   "createdAt": "2026-12-28T05:03:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21183,
+   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "ca586ce30f2ba2cab0540dae6de5d2c76fde8be1",
+   "branch": "claude/facet-lid-bipyramid-2026-12-28",
+   "updatedAt": "2026-12-28T06:00:02Z",
+   "createdAt": "2026-12-28T04:34:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
    }
   },
   {
@@ -333,18 +350,6 @@
    "branch": "claude/six-pages-hecke-gerbe-g0novz",
    "updatedAt": "2026-12-28T05:05:33Z",
    "createdAt": "2026-12-28T05:05:32Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21192,
-   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
-   "stage": "draft",
-   "labels": [],
-   "head": "b589febf7886012b0059df5c6ae2c6add0709948",
-   "branch": "claude/seven-pages-finite-duality-g0novz",
-   "updatedAt": "2026-12-28T05:03:57Z",
-   "createdAt": "2026-12-28T05:03:55Z",
    "author": "litlfred",
    "thread": {}
   },
