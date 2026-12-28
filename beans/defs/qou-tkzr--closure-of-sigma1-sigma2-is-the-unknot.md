@@ -25,3 +25,5 @@ Read at 5be58474c9. The new sentences are correct. With T(n,k) the closure of (Ï
 **Clause.** The next paragraph says of any torus knot that its complement "supports no hyperbolic structure". Now that the page names the unknot, this is false for its own example: the complement of the unknot is an open solid torus, and that is the quotient of hyperbolic space by one loxodromic isometry, a complete hyperbolic manifold of infinite volume. Proposed: "It supports no complete hyperbolic structure of finite volume, and its volume is zero, ...". This holds for every torus knot, the unknot included.
 
 Remark, no change needed: `thm:torus-knot-kashaev-invariants` is for 1 < s < t. For the unknot the normalised coloured Jones polynomials are all 1, so the statement on the growth holds there too.
+
+**Clause settled, read at f6b39a0a55.** The page has the proposed words "no complete hyperbolic structure of finite volume".
