@@ -1,7 +1,7 @@
 ---
 # qou-54xz
 title: Extend thm:descartes to universes whose Hopf algebra is not O_q(SU(2))
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-27T23:41:31Z
@@ -24,3 +24,6 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 
 ## 2026-12-28 05:18Z
 Approved, all checks pass: litlfred/qou#21194, with the merge thread. Close this bean when it merges.
+
+## Merged 2026-12-28
+PR 21194 merged 05:58Z (d6140fa0a53): thm:descartes-hopf-algebras with proof and Lean.
