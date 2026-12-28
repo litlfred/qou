@@ -20,6 +20,6 @@ $$
 
 Under the trace, $f_2 \otimes f_1$ moves to the right of $g_1 \otimes g_2$, which gives $g_1 f_2 \otimes g_2 f_1$. So the map $f_2$ meets $g_1$ and not its own $g_2$.
 
-For the example, the trace of $A \otimes B$ followed by the flip of $R^n \otimes R^n$ is $\sum_{i,j} A_{ij} B_{ji} = \mathrm{tr}(AB)$. The idempotents of the two coordinate embeddings are the diagonal matrices $E_1 = \mathrm{diag}(1, 0)$ and $E_2 = \mathrm{diag}(0, 1)$. Then $\mathrm{tr}(E_1 E_1) = 1$ and $\mathrm{tr}(E_1 E_2) = 0$.
+For the example, let $X = R^2$ and $W = R$. If both strands carry the first coordinate embedding, then $g_1 f_2$ and $g_2 f_1$ are the identity of $R$. What remains is the trace of the flip of $R \otimes R$. This flip is the identity of a free module of rank one, so the trace is $1$. If the strands carry the two coordinate embeddings, then $g_1 f_2$ is the first coordinate of a vector in the second summand, which is $0$. So the trace is $0$.
 
 **Item 4.** Since $f = f g f$ and $z$ commutes with $f g$, we get $z f = z\, f g\, f = f g\, z f = f\,(g z f)$. $\square$

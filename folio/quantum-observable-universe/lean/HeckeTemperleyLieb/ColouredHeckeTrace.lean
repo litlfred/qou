@@ -18,7 +18,7 @@ set_option autoImplicit false
 
 namespace QOU.HeckeTemperleyLieb.ColouredHeckeTrace
 
-open CategoryTheory MonoidalCategory QOU.MathlibExt.ColouredBraid
+open CategoryTheory MonoidalCategory CategoryTheory.ColouredBraid
 open _root_.HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 
 universe u
@@ -56,7 +56,6 @@ theorem hecke_trace_slide (t : ∀ n, StrandHecke R q n →ₗ[R] R) (ht : ∀ n
   rw [e, e] at h
   exact h
 
-open Matrix Kronecker in
 /-- **When the trace of a closed braid is independent of the embedding of its constituents.**
 
 1. In a braided category let `f a : W a ⟶ X a` have the left inverse `g a`, one pair for each colour. For every trace the closed
@@ -75,14 +74,14 @@ theorem embedding_independence :
     (∀ (t : ∀ n, StrandHecke R q n →ₗ[R] R), (∀ n x y, t n (x * y) = t n (y * x)) → ∀ {κ : Type} (n : κ → ℕ)
       (u v : ∀ a, StrandHecke R q (n a)) {l : List κ} (β : CBraid κ l l),
       t _ (cabled n (fun a => v a * u a) β) = t _ (cabled n (fun a => u a * v a) β)) ∧
-    ((∀ i : Fin 2, (coordIncl R i)ᵀ * coordIncl R i = 1) ∧
-      (∀ i : Fin 2, (((coordIncl R i * (coordIncl R i)ᵀ) ⊗ₖ (coordIncl R i * (coordIncl R i)ᵀ)) *
-        flipMatrix R (Fin 2)).trace = 1) ∧
-      (((coordIncl R 0 * (coordIncl R 0)ᵀ) ⊗ₖ (coordIncl R 1 * (coordIncl R 1)ᵀ)) * flipMatrix R (Fin 2)).trace = 0) ∧
+    (LinearMap.trace R _ ((TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ TensorProduct.map
+        (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R) (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R)) = 1 ∧
+      LinearMap.trace R _ ((TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ TensorProduct.map
+        (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R) (LinearMap.inr R R R ∘ₗ LinearMap.snd R R R)) = 0) ∧
     (∀ {D : Type u} [Category.{u} D] {W X : D} (f : W ⟶ X) (g : X ⟶ W), f ≫ g = 𝟙 W → ∀ z : X ⟶ X,
       (g ≫ f) ≫ z = z ≫ g ≫ f → f ≫ z = (f ≫ z ≫ g) ≫ f) :=
   ⟨fun tr htr => ⟨fun f g h _ β => trace_retract tr htr f g h β, trace_crossing_mixed tr htr⟩,
     fun t ht _ n u v _ β => hecke_trace_slide t ht n u v β,
-    ⟨coordIncl_retract, flip_trace_same, flip_trace_orthogonal⟩, fun f g h z hz => factors_of_commute f g h z hz⟩
+    ⟨flip_trace_same R, flip_trace_orthogonal R⟩, fun f g h z hz => factors_of_commute f g h z hz⟩
 
 end QOU.HeckeTemperleyLieb.ColouredHeckeTrace

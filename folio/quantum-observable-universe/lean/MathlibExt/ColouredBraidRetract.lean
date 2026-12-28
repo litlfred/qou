@@ -3,8 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-!
@@ -23,7 +22,7 @@ every commutative ring.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.ColouredBraid
+namespace CategoryTheory.ColouredBraid
 
 open CategoryTheory MonoidalCategory
 
@@ -146,39 +145,43 @@ end Trace
 
 section Flip
 
-open Matrix Kronecker
+open scoped TensorProduct
 
-variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
+variable (R : Type*) [CommRing R]
 
-/-- The flip of `R^n ⊗ R^n`. -/
-def flipMatrix (R n : Type*) [CommRing R] [DecidableEq n] : Matrix (n × n) (n × n) R :=
-  Matrix.of fun i j => if i.1 = j.2 ∧ i.2 = j.1 then 1 else 0
+/-- The flip on the image of two embeddings of `R` in `R × R`. -/
+theorem flip_trace_slide (f₁ f₂ : R →ₗ[R] R × R) (g₁ g₂ : R × R →ₗ[R] R) :
+    LinearMap.trace R _ ((TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ TensorProduct.map (f₁ ∘ₗ g₁) (f₂ ∘ₗ g₂)) =
+      LinearMap.trace R _ ((TensorProduct.comm R R R).toLinearMap ∘ₗ TensorProduct.map (g₁ ∘ₗ f₂) (g₂ ∘ₗ f₁)) := by
+  have h : (TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ TensorProduct.map (f₁ ∘ₗ g₁) (f₂ ∘ₗ g₂) =
+      TensorProduct.map f₂ f₁ ∘ₗ (TensorProduct.comm R R R).toLinearMap ∘ₗ TensorProduct.map g₁ g₂ :=
+    TensorProduct.ext' fun x y => by simp
+  rw [h, LinearMap.trace_comp_comm', LinearMap.comp_assoc, ← TensorProduct.map_comp]
 
-/-- The trace of two matrices on the strands of one crossing is the trace of their product. -/
-theorem trace_kronecker_flip (A B : Matrix n n R) : ((A ⊗ₖ B) * flipMatrix R n).trace = (A * B).trace := by
-  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply, flipMatrix, of_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_comm]
-  simp [ite_and, Finset.sum_ite_eq, Finset.sum_ite_eq']
-
-/-- The `i`-th coordinate embedding `R → R²` and its retraction. -/
-def coordIncl (R : Type*) [CommRing R] (i : Fin 2) : Matrix (Fin 2) (Fin 1) R := Matrix.of fun j _ => if j = i then 1 else 0
-
-theorem coordIncl_retract (i : Fin 2) : (coordIncl R i)ᵀ * coordIncl R i = 1 := by
-  ext a b; fin_cases i <;> fin_cases a <;> fin_cases b <;> simp [coordIncl, Matrix.mul_apply]
+/-- The flip of `R ⊗ R` is the identity, so its trace is `1`. -/
+theorem trace_flip_one : LinearMap.trace R _ (TensorProduct.comm R R R).toLinearMap = 1 := by
+  have h : (TensorProduct.comm R R R).toLinearMap = LinearMap.id :=
+    TensorProduct.ext' fun x y => by
+      have e : ∀ a b : R, a ⊗ₜ[R] b = (a * b) • ((1 : R) ⊗ₜ[R] (1 : R)) := fun a b => by
+        rw [mul_smul, ← TensorProduct.tmul_smul, TensorProduct.smul_tmul', smul_eq_mul, smul_eq_mul, mul_one, mul_one]
+      simp only [LinearEquiv.coe_coe, TensorProduct.comm_tmul, LinearMap.id_apply]
+      rw [e y x, e x y, mul_comm]
+  rw [h, ← LinearMap.lTensor_id, LinearMap.lTensor, LinearMap.trace_tensorProduct']
+  have h1 : LinearMap.trace R R LinearMap.id = 1 := by
+    nontriviality R
+    rw [← Module.End.one_eq_id, LinearMap.trace_one, Module.finrank_self, Nat.cast_one]
+  rw [h1, mul_one]
 
 /-- One embedding on both strands of a crossing: the trace is `1`. -/
-theorem flip_trace_same (i : Fin 2) :
-    (((coordIncl R i * (coordIncl R i)ᵀ) ⊗ₖ (coordIncl R i * (coordIncl R i)ᵀ)) * flipMatrix R (Fin 2)).trace = 1 := by
-  rw [trace_kronecker_flip]
-  fin_cases i <;> simp [coordIncl, Matrix.trace, Matrix.mul_apply]
+theorem flip_trace_same : LinearMap.trace R _ ((TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ
+    TensorProduct.map (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R) (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R)) = 1 := by
+  rw [flip_trace_slide, LinearMap.fst_comp_inl, TensorProduct.map_id, LinearMap.comp_id, trace_flip_one]
 
 /-- Two embeddings with orthogonal images on the strands of a crossing: the trace is `0`. -/
-theorem flip_trace_orthogonal :
-    (((coordIncl R 0 * (coordIncl R 0)ᵀ) ⊗ₖ (coordIncl R 1 * (coordIncl R 1)ᵀ)) * flipMatrix R (Fin 2)).trace = 0 := by
-  rw [trace_kronecker_flip]
-  simp [coordIncl, Matrix.trace, Matrix.mul_apply]
+theorem flip_trace_orthogonal : LinearMap.trace R _ ((TensorProduct.comm R (R × R) (R × R)).toLinearMap ∘ₗ
+    TensorProduct.map (LinearMap.inl R R R ∘ₗ LinearMap.fst R R R) (LinearMap.inr R R R ∘ₗ LinearMap.snd R R R)) = 0 := by
+  rw [flip_trace_slide, LinearMap.fst_comp_inr, TensorProduct.map_zero_left, LinearMap.comp_zero, map_zero]
 
 end Flip
 
-end QOU.MathlibExt.ColouredBraid
+end CategoryTheory.ColouredBraid
