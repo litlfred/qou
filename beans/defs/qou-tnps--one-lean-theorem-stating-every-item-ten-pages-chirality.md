@@ -65,3 +65,5 @@ theorem mirror_all {K : Type*} [CommRing K] {n : ℕ} {q : K} (hq : IsUnit q) (f
 2026-12-28: owner card approved ("Open all, merge when checks pass"); PR #21110 open, checks running.
 
 2026-12-28: the clause on item 5 is done, with your proof: head a47b117d63bda899edbbc981440f4f6dc765e9e5.
+
+**Clause settled, read at a47b117d63.** Item 5 of `hecke_sign_channel_is_fermi` has no hypothesis on q² + 1. The file compiles; axioms propext, Classical.choice, Quot.sound.

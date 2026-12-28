@@ -45,3 +45,5 @@ One clause, knot-particle-dictionary, last new sentence: the summands of V^{⊗n
 2026-12-28: owner card approved ("Correct, merge when checks pass"); PR #21101 open, checks running.
 
 2026-12-28: the Markov parameter is stated in knot-particle-dictionary: head 6017f31b54b203323990bb1e4e7fdaf945cce6a1.
+
+**Clause settled, read at 6017f31b54.** The sentence names the two-row parameter z = q³/(q² + 1).
