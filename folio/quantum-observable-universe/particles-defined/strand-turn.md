@@ -1,0 +1,1 @@
+A **:defterm[turn]{#strand-turn}** of two strands is the braid $\sigma_0^2$, in $B_2$ or in $B_3$: the two strands wind once round each other and return to their places. The *inverse turn* is $\sigma_0^{-2}$. The **:defterm[full twist of three strands]{#three-strand-full-twist}** is $\Delta^2 = (\sigma_0\sigma_1)^3 \in B_3$, in which all three strands together wind once round.

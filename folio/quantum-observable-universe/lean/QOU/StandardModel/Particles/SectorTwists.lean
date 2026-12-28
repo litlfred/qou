@@ -415,4 +415,103 @@ theorem stabilise_adds_V :
     tauWord = stabilise zBosonWord ∧ HoldsV (toBraid (stabilise zBosonWord)) 1 :=
   ⟨rfl, muon_one_V.1, rfl, tau_one_V.1⟩
 
+/-! ## The antimuon and the antitau -/
+
+/-- **Antimuon** (`def:antimuon`): the mirror word `σ₀⁻⁴σ₁` of the muon. -/
+def antimuonWord : BraidWord 3 := crossingReversal muonWord
+
+/-- **Antitau** (`def:antitau`): the mirror word `σ₀⁻⁶σ₁` of the tau. -/
+def antitauWord : BraidWord 3 := crossingReversal tauWord
+
+/-- The antimuon and the antitau have the opposite writhes of the muon and the tau, `-3` and `-5`,
+and their closures have linking numbers `-2` and `-3` (`linkingSum` is twice the linking number). -/
+theorem antilepton_readouts :
+    BraidWord.writhe antimuonWord = -3 ∧ linkingSum antimuonWord = -4 ∧
+    BraidWord.writhe antitauWord = -5 ∧ linkingSum antitauWord = -6 := by decide
+
+/-! ## The three statements of the paper -/
+
+/-- **The turns of the particle words** (`prop:particle-word-turns`).
+Items 1 and 2: on two strands the pion, `W`, `Z` and Higgs words are 1, 2, 3 and 4 turns, their
+mirrors the inverse turns, and two neutrino words are one turn. Item 3: the muon and the tau are 2
+and 3 turns followed by `σ₁⁻¹`, their mirrors the inverse turns followed by `σ₁`. Item 4: two
+electron words are one full twist of three strands. Item 5: `k` turns multiply an eigenvector of the
+crossing for `q` by `q^{2k}` and one for `-q⁻¹` by `q^{-2k}`, and inverse turns do the inverse. -/
+theorem particle_turns {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {q qi : R}
+    (hq : qi * q = 1) {g gi t s : A} (hg : gi * g = 1) (ht : g * t = q • t)
+    (hs : g * s = (-qi) • s) :
+    (toBraid pionPlusWord = (σ 0 : BraidGroup 1) ^ 2 ∧
+      toBraid wBosonWord = ((σ 0 : BraidGroup 1) ^ 2) ^ 2 ∧
+      toBraid zBosonWord = ((σ 0 : BraidGroup 1) ^ 2) ^ 3 ∧
+      toBraid higgsBosonWord = ((σ 0 : BraidGroup 1) ^ 2) ^ 4 ∧
+      toBraid neutrinoWord ^ 2 = (σ 0 : BraidGroup 1) ^ 2) ∧
+    (toBraid (crossingReversal pionPlusWord) = ((σ 0 : BraidGroup 1) ^ 2)⁻¹ ∧
+      toBraid (crossingReversal wBosonWord) = (((σ 0 : BraidGroup 1) ^ 2) ^ 2)⁻¹ ∧
+      toBraid (crossingReversal zBosonWord) = (((σ 0 : BraidGroup 1) ^ 2) ^ 3)⁻¹ ∧
+      toBraid (crossingReversal higgsBosonWord) = (((σ 0 : BraidGroup 1) ^ 2) ^ 4)⁻¹) ∧
+    (toBraid muonWord = turn ^ 2 * (σ 1)⁻¹ ∧ toBraid antimuonWord = (turn ^ 2)⁻¹ * σ 1 ∧
+      toBraid tauWord = turn ^ 3 * (σ 1)⁻¹ ∧ toBraid antitauWord = (turn ^ 3)⁻¹ * σ 1) ∧
+    (toBraid electronWord ^ 2 = fullTwist ∧ toBraid positronWord ^ 2 = fullTwist⁻¹) ∧
+    ∀ k : ℕ, (g ^ 2) ^ k * t = q ^ (2 * k) • t ∧ (g ^ 2) ^ k * s = qi ^ (2 * k) • s ∧
+      (gi ^ 2) ^ k * t = qi ^ (2 * k) • t ∧ (gi ^ 2) ^ k * s = q ^ (2 * k) • s := by
+  refine ⟨⟨?_, (boson_turns 2).1, (boson_turns 3).1, (boson_turns 4).1, ?_⟩,
+    ⟨?_, (boson_turns 2).2, (boson_turns 3).2, (boson_turns 4).2⟩,
+    ⟨muon_turns.1, muon_turns.2.2.1, tau_turns.1, tau_turns.2.2.1⟩, electron_sq, fun k => ?_⟩
+  · have := (boson_turns 1).1; rwa [pow_one] at this
+  · simp [toBraid, neutrinoWord, torusWord2, letter]
+  · have := (boson_turns 1).2; rwa [pow_one] at this
+  · refine ⟨turn_scalar ht k, turn_scalar_singlet hs k, turn_scalar_mirror ht hg hq k, ?_⟩
+    have h := turn_scalar_mirror (c' := -q) hs hg (by rw [neg_mul_neg, mul_comm, hq]) k
+    have e : (-q) ^ (2 * k) = q ^ (2 * k) := by rw [pow_mul, neg_sq, ← pow_mul]
+    rwa [e] at h
+
+/-- `g` **holds no letter `V`**: no conjugate of `g` has a non-empty product of full blocks as its
+image. -/
+def HoldsNoV (g : BraidGroup 2) : Prop :=
+  ∀ (l : List (ℕ × ℕ)) (h : BraidGroup 2), Full l → l ≠ [] → IsConj g h →
+    (burauNeg h : Matrix (Fin 2) (Fin 2) ℤ) ≠ blocks l
+
+/-- **The letters `V` of the particle words** (`prop:particle-word-vertex-letters`).
+Item 1: runs `σ₀^k` and their inverses hold none. Item 2: neither do the electron and the positron.
+Item 3: the muon and the tau, which are the runs `σ₀⁴` and `σ₀⁶` followed by `σ₁⁻¹`, and their
+antiparticles hold exactly one. Item 4: full twists change the trace only by a sign. -/
+theorem particle_letters :
+    (∀ k : ℕ, HoldsNoV (σ 0 ^ k) ∧ HoldsNoV (σ 0 ^ k)⁻¹) ∧
+    (HoldsNoV (toBraid electronWord) ∧ HoldsNoV (toBraid positronWord)) ∧
+    (toBraid muonWord = σ 0 ^ 4 * (σ 1)⁻¹ ∧ toBraid tauWord = σ 0 ^ 6 * (σ 1)⁻¹ ∧
+      HoldsV (toBraid muonWord) 1 ∧ HoldsV (toBraid antimuonWord) 1 ∧
+      HoldsV (toBraid tauWord) 1 ∧ HoldsV (toBraid antitauWord) 1) ∧
+    ∀ (g : BraidGroup 2) (k : ℕ), tr (g * fullTwist ^ k) = (-1) ^ k * tr g :=
+  ⟨fun k => ⟨fun l h hl hne => (run_no_V k l h hl hne).1, fun l h hl hne => (run_no_V k l h hl hne).2⟩,
+    ⟨fun l h hl hne => (electron_no_V l h hl hne).1, fun l h hl hne => (electron_no_V l h hl hne).2⟩,
+    ⟨by rw [muon_turns.1, turn, ← pow_mul], by rw [tau_turns.1, turn, ← pow_mul],
+      muon_one_V.1, muon_one_V.2, tau_one_V.1, tau_one_V.2⟩,
+    turned_trace⟩
+
+/-- **Which particle words are conjugate to their mirrors** (`prop:particle-word-mirrors`).
+Item 1: no word of non-zero writhe is. Item 2: this covers the electron, muon, tau, neutrino, pion,
+`W`, `Z` and Higgs words. Item 3: every power of `V` is, and the words `V²` and `V³` are those of the
+Higgs mass mechanism and of the nucleon. -/
+theorem particle_mirrors :
+    (∀ (m : ℕ) (w : BraidWord (m + 1)), BraidWord.writhe w ≠ 0 →
+      ¬ IsConj (toBraid w) (toBraid (crossingReversal w))) ∧
+    (¬ IsConj (toBraid electronWord) (toBraid positronWord) ∧
+      ¬ IsConj (toBraid muonWord) (toBraid antimuonWord) ∧
+      ¬ IsConj (toBraid tauWord) (toBraid antitauWord) ∧
+      ¬ IsConj (toBraid neutrinoWord) (toBraid antineutrinoWord) ∧
+      ¬ IsConj (toBraid pionPlusWord) (toBraid (crossingReversal pionPlusWord)) ∧
+      ¬ IsConj (toBraid wBosonWord) (toBraid (crossingReversal wBosonWord)) ∧
+      ¬ IsConj (toBraid zBosonWord) (toBraid (crossingReversal zBosonWord)) ∧
+      ¬ IsConj (toBraid higgsBosonWord) (toBraid (crossingReversal higgsBosonWord))) ∧
+    (∀ n : ℕ, IsConj (V ^ n) (Vbar ^ n)) ∧
+    (toBraid higgsFieldWord = V ^ 2 ∧ toBraid (crossingReversal higgsFieldWord) = Vbar ^ 2 ∧
+      toBraid borromeanBraidWord3 = V ^ 3 ∧
+      toBraid (crossingReversal borromeanBraidWord3) = Vbar ^ 3) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := particles_not_conj_mirror
+  refine ⟨fun m w h => not_conj_mirror w h,
+    ⟨h1, h2, h3, not_conj_mirror neutrinoWord (by decide), h4, h5, h6, h7⟩, V_pow_conj_mirror,
+    ?_, ?_, ?_, ?_⟩ <;>
+    simp [toBraid, higgsFieldWord, borromeanBraidWord3, letter, flipSign, V, Vbar, pow_succ,
+      mul_assoc]
+
 end QOU.StandardModel.Particles.SectorTwists

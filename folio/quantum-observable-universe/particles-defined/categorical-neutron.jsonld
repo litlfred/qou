@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Neutron (categorical)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-proton"
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "neutron",
