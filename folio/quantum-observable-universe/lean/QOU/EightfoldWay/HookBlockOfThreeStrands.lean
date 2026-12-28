@@ -291,9 +291,12 @@ theorem hook_block_of_three_strands {q qi : R} (hq : q * qi = 1) :
       (∀ x, H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = blockElt q qi (rho q qi x)) ∧
       (∀ M, rho q qi (blockElt q qi M) = Op2.smul (qBracket3 q qi) M) ∧
       rho q qi (hookIdemp21 (q - qi)) = Op2.smul (qBracket3 q qi) 1) ∧
-    (IsUnit (qBracket3 q qi) → ∀ M : Op2 R, ∃! x : H3NF R,
-      H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = H3NF.smul (qBracket3 q qi) x ∧
-        rho q qi x = M) ∧
+    (IsUnit (qBracket3 q qi) →
+      (∀ x : H3NF R, (∃ y, x = H3NF.mul (q - qi) (hookIdemp21 (q - qi)) y) ↔
+        H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = H3NF.smul (qBracket3 q qi) x) ∧
+      ∀ M : Op2 R, ∃! x : H3NF R,
+        H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = H3NF.smul (qBracket3 q qi) x ∧
+          rho q qi x = M) ∧
     ∀ u : R, u * (q + qi) = 1 →
       ((∃ S' : Op2 R, (⟨1, 1, 0, -(q + qi)⟩ : Op2 R) * S' = 1 ∧ S' * ⟨1, 1, 0, -(q + qi)⟩ = 1) ∧
         rho q qi H3NF.s0 * ⟨1, 1, 0, -(q + qi)⟩ = ⟨1, 1, 0, -(q + qi)⟩ * ⟨-qi, 0, 0, q⟩ ∧
@@ -329,7 +332,15 @@ theorem hook_block_of_three_strands {q qi : R} (hq : q * qi = 1) :
       simp only [hookIdemp21]; ring
     · change _ = qBracket3 q qi * 1
       simp only [hookIdemp21, qBracket3]; linear_combination (-2 : R) * hq
-  · rintro ⟨w, hw⟩ M
+  · rintro ⟨w, hw⟩
+    have hs : ∀ (r : R) (M : Op2 R),
+        blockElt q qi (Op2.smul r M) = H3NF.smul r (blockElt q qi M) := fun r M => by
+      ext <;> simp only [blockElt, H3NF.smul, Op2.smul] <;> ring
+    refine ⟨fun x => ⟨?_, fun hx => ⟨H3NF.smul ((w⁻¹ : Rˣ) : R) x, ?_⟩⟩, fun M => ?_⟩
+    · rintro ⟨y, rfl⟩
+      rw [hook_mul_eq hq, hook_mul_eq hq, rho_blockElt hq, hs]
+    · rw [hook_mul_eq hq, rho_smul hq, hs, ← hook_mul_eq hq, hx, ← hw]
+      ext <;> simp only [H3NF.smul, ← mul_assoc, Units.inv_mul, one_mul]
     exact hook_block hq (u := ((w⁻¹ : Rˣ) : R)) (by rw [← hw]; exact w.inv_mul) M
   · rw [h0, h1]
     exact ⟨triangular_diagonal_equivalent hq hu, trace_image_diag hq hu,
