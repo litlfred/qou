@@ -1,11 +1,11 @@
 ---
 # qou-5zag
 title: Carry the corrected Habiro ladder recursion into KernelConstraints and the q-Bessel table row
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T11:10:25Z
-updated_at: 2026-12-28T13:27:12Z
+updated_at: 2026-12-28T14:27:44Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,8 @@ So the heat traces over Irr H₂ and Irr H₃ are not the ladder. The old theore
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21293 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z: litlfred/qou#21293 merged
+Closed.

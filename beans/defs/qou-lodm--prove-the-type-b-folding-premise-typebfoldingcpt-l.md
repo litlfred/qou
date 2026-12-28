@@ -1,11 +1,11 @@
 ---
 # qou-lodm
 title: Prove the type-B folding premise TypeBFoldingCpt (Lusztig 2003)
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T11:44:20Z
-updated_at: 2026-12-28T13:27:13Z
+updated_at: 2026-12-28T14:27:45Z
 parent: qou-5vkl
 ---
 
@@ -35,3 +35,8 @@ The paper gains prop:diagram-fold-fixed-subgroup, and conj:type-b-folding-cpt li
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21286 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z: litlfred/qou#21286 merged
+Closed.

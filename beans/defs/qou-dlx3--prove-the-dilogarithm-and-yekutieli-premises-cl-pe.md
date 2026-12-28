@@ -1,11 +1,11 @@
 ---
 # qou-dlx3
 title: 'Prove the dilogarithm and Yekutieli premises: Cl₂ pentagon, complex Li₂ summability, BlowupYekutieli'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T11:26:10Z
-updated_at: 2026-12-28T13:27:12Z
+updated_at: 2026-12-28T14:27:44Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,8 @@ All 16 ratchets, the KG check and the paper preflight pass, with no growth in th
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21280 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z: litlfred/qou#21280 merged
+Closed.

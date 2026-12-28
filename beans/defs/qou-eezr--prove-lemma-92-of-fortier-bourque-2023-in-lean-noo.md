@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-28T08:17:30Z
-updated_at: 2026-12-28T13:27:13Z
+updated_at: 2026-12-28T14:27:45Z
 parent: qou-5vkl
 ---
 
@@ -25,3 +25,8 @@ The bean stays open for a Lean proof of Courant's theorem, which needs Sobolev s
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21271 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z
+litlfred/qou#21271 merged. The bean stays open for the rest of the work.

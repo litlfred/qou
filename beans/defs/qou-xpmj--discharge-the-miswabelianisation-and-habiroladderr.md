@@ -1,11 +1,11 @@
 ---
 # qou-xpmj
 title: Discharge the MISWAbelianisation and HabiroLadderRecursion premises
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T10:51:20Z
-updated_at: 2026-12-28T13:27:12Z
+updated_at: 2026-12-28T14:27:43Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,8 @@ Standard axioms; 16 ratchets clean. Close this bean when the PR merges.
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21293 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z: litlfred/qou#21293 merged
+Closed.

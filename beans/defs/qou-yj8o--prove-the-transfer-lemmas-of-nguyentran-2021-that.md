@@ -1,11 +1,11 @@
 ---
 # qou-yj8o
 title: Prove the transfer lemmas of Nguyen–Tran 2021 that StrongAJFigureEight assumes
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T10:21:50Z
-updated_at: 2026-12-28T13:27:11Z
+updated_at: 2026-12-28T14:27:43Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,8 @@ Close this bean when the PR merges.
 
 ## 2026-12-28 13:27Z
 The owner approved the card. litlfred/qou#21272 is open, ready and with the merge manager.
+
+
+
+## 2026-12-28 14:28Z: litlfred/qou#21272 merged
+Closed.
