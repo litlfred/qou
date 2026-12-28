@@ -66,7 +66,7 @@ theorem openInduction_gtri {m : ℕ} {Ω : Set (Fin m → ℝ)} (S₀ : GTri Ω)
     · exact Or.inl (by simp only [P, h0, preimage_empty])
   · refine eq_univ_of_forall fun q => ?_
     obtain ⟨v, hv⟩ := stars_cover S.T.F (H.symm q)
-    exact mem_iUnion.2 ⟨Fintype.equivFin S.T.V v, by simpa [P, piece] using hv⟩
+    exact mem_iUnion.2 ⟨Fintype.equivFin S.T.V v, by simpa [P, piece, PL.star] using hv⟩
 
 end MathlibExt.FibreEulerTower
 
