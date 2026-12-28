@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/elliott-skyrme1955",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Centre-of-mass effects in the nuclear shell-model",
+  "dcterms:creator": [
+    "Elliott, J. P.",
+    "Skyrme, T. H. R."
+  ],
+  "dcterms:issued": "1955",
+  "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+  "bibo:volume": "232",
+  "bibo:issue": "1191",
+  "bibo:pages": "561-566",
+  "bibo:doi": "10.1098/rspa.1955.0239",
+  "dcterms:identifier": "https://doi.org/10.1098/rspa.1955.0239"
+}

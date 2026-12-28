@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gravity-spectral-prefactor",
+  "kind": "proposition",
+  "title": "The prefactor of the deep tail is not the Borromean energy scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-binding-scale-catalan",
+    "papers/quantum-observable-universe/blocks/prop-unified-curvature-rank-mass-formula",
+    "papers/quantum-observable-universe/blocks/prop-molien-weight-probability",
+    "papers/quantum-observable-universe/blocks/def-deep-block-trace-mass",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-term-7-rescaling",
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gravity-spectral-prefactor"
+  ],
+  "tags": [
+    "catalan-constant",
+    "borromean-volume",
+    "universal-residue",
+    "plancherel",
+    "macroscopic-stratum"
+  ],
+  "leanRef": "qou:QOU.MassTheory.TailPrefactor.tail_prefactor_ne",
+  "text": "gravity-spectral-prefactor.md",
+  "leanSource": "gravity-spectral-prefactor.lean",
+  "provenance": "authored"
+}

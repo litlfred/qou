@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/yako2005",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Determination of the Gamow–Teller quenching factor from charge exchange reactions on ⁹⁰Zr",
+  "dcterms:creator": [
+    "Yako, K.",
+    "Sakai, H.",
+    "Greenfield, M. B.",
+    "Hatanaka, K.",
+    "Hatano, M.",
+    "Kamiya, J.",
+    "Kato, H.",
+    "Kitamura, Y.",
+    "Maeda, Y.",
+    "Morris, C. L.",
+    "Okamura, H.",
+    "Rapaport, J.",
+    "Saito, T.",
+    "Sakemi, Y.",
+    "Sekiguchi, K.",
+    "Shimizu, Y.",
+    "Suda, K.",
+    "Tamii, A.",
+    "Uchigashima, N.",
+    "Wakasa, T."
+  ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "Physics Letters B",
+  "bibo:volume": "615",
+  "bibo:pages": "193-199",
+  "bibo:doi": "10.1016/j.physletb.2005.04.032",
+  "dcterms:identifier": "https://arxiv.org/abs/nucl-ex/0411011"
+}
