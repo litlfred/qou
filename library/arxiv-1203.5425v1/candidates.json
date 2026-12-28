@@ -1,0 +1,29 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "arxiv-1203.5425v1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "902f2779ecd5d694990cb5838bfb05c4623e8e2ba14bfa4464aa898518bb8e77",
+  "file": "1203.5425v1.pdf"
+ },
+ "provenance": {
+  "title": "CODATA Recommended Values of the Fundamental Physical Cons tants: 2010\u2217",
+  "authors": "Peter J. Mohr \u2020, Barry N. Taylor \u2021, and David B. Newell \u00a7",
+  "arxiv": {
+   "id": "1203.5425",
+   "version": "1",
+   "primary_class": "physics.atom-ph",
+   "stamp_date": "24 Mar 2012"
+  },
+  "doi": null
+ },
+ "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": []
+}

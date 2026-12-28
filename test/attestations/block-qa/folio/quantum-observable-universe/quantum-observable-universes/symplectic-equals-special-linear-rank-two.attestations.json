@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
         "evidence": "Items 1-2 = omega2_lie_deriv_eq_tr_mul, inSp2_iff_inSl2, inSp2Group_iff_det_eq_one; item 3 = sp2_cartanH_centralizer_one_param. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "b401e2a2a571",
+          "ts": "8d7729f51d2b",
+          "lean": "17dcc2d59ab7",
+          "lean_statement": "11babcb2b0d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "afa7e86563f441743e9c2c48bd57a48b975267b7",
+        "evidence": "Every item of the statement compared with the conjuncts of the single Lean theorem now named by lean.ref (bean qou-tnpg); compiled, axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

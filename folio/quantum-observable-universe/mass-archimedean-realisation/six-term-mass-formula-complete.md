@@ -6,9 +6,9 @@ $$
   \;=\;&
   \underbrace{|\mathrm{tr}_M(T_w)|}_{\text{Term 1}}
   \;+\;
-  \underbrace{\sum_{i=0}^{n-2} \Phi_q(|\hat V_i^{\mathrm{full}}|)}_{\text{Term 2}}
+  \underbrace{\Bigl(-\sum_{i=0}^{n-2} \mathrm{Li}_2^q(-|\hat V_i^{\mathrm{full}}|)\Bigr)}_{\text{Term 2}}
   \;+\;
-  \underbrace{z^2 \sum_{i < j} \Phi_q(|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|)}_{\text{Term 3}}
+  \underbrace{\Bigl(-z^2 \sum_{i < j} \mathrm{Li}_2^q(-|\hat V_i^{\mathrm{full}} \hat V_j^{\mathrm{full}}|)\Bigr)}_{\text{Term 3}}
   \\[2pt]
   &+\;
   \underbrace{m_e \cdot \tau(C_{\dim_q})}_{\text{Term 4}}
@@ -19,4 +19,4 @@ $$
 \end{aligned}
 $$
 
-Term 1 carries the core topological invariant. Terms 2 and 3 evaluate the specific knot's processing cost on the :refterm[aether]{#aether}. Term 4 captures the universal vacuum representation overhead. Term 5 measures the chirality of the knot, separating particles from antiparticles. Term 6 adds the higher-stratum cyclotomic poles.
+Here $\mathrm{Li}_2^q$ is the [symmetric q-dilogarithm](#def:quantum-dilogarithm-disambiguation). Term 1 carries the core topological invariant. Terms 2 and 3 evaluate the specific knot's processing cost on the :refterm[aether]{#aether}. Term 4 captures the universal vacuum representation overhead. Term 5 measures the chirality of the knot, separating particles from antiparticles. Term 6 adds the higher-stratum cyclotomic poles.
