@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - lcc
 created_at: 2026-12-28T01:32:09Z
-updated_at: 2026-12-28T01:32:09Z
+updated_at: 2026-12-28T16:10:00Z
 parent: qou-5vkl
 ---
 
@@ -28,3 +28,7 @@ Scope:
 LCC is the second index: lists per scheme, first entry shelves. Papers: qou folio/classifications.json, checked by scripts/check-paper-classifications.py (PR #21091). Ingest skills: folio-assistant-core PR #1028.
 
 Thread: "Propose Lean package hierarchy and refactor" in the QOU project. Branch claude/project-thread-qyour9.
+
+## 2026-12-28 16:10Z — MathlibContrib lives in the fork litlfred/mathlib4 (issue #21316)
+
+Owner: "This includes the split to the little Fred mathlib fork" (12:59Z); card tap 15:52Z "Now, only port-free files". MathlibContrib is a Lake package in the `MathlibContrib/` directory of litlfred/mathlib4, required by commit from the qou paper lakefile. Batch 1 is 43 files: litlfred/mathlib4#36 and the qou branch claude/project-thread-jap8e4. Of 1,951 candidates, 790 are not touched by the 4.35 port (#20482); the other 1,161 wait for it. Each later batch is asked before its pull requests open. For lean-direct, build the package with scripts/lean-mathlib-contrib-direct.sh.
