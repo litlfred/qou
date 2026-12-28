@@ -1,4 +1,4 @@
-import MathlibExt.TopologicalSimplex
+import QOU.Transcendental.MathlibExt.TopologicalSimplex
 import Mathlib.Topology.MetricSpace.ProperSpace
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Analysis.Convex.Combination

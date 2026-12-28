@@ -1,6 +1,6 @@
 import MathlibExt.ConeAcyclic
 import MathlibExt.SimplicialChains
-import MathlibExt.TopologicalSimplex
+import QOU.Transcendental.MathlibExt.TopologicalSimplex
 import Mathlib.AlgebraicTopology.SingularSet
 import Mathlib.Topology.Homotopy.Contractible
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
