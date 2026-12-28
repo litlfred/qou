@@ -28,8 +28,8 @@ variable {θ : Fin 6 → ℝ} {c : ℕ → Fin 6 → ℕ}
 
 /-- **The growth of the `6j`-symbols** of hyperbolic type at `exp(2πi/n)` is `sixJRate θ x`, where
 `x` is the point of `racahInterval θ` at which the phase function is largest.
-Cited result: arxiv-math-0611399v4#theorem:1.2 (part; missing: the volume formula for truncated
-tetrahedra) -/
+Cited result: arxiv-math-0611399v4#theorem:1.2 (part; the rest, the volume formula for
+truncated tetrahedra, is in `sixJVolume`) -/
 theorem tendsto_growth (hθ : IsHyperbolicType θ) (hc : ∀ n i, Admissible (c n ∘ triple i))
     (h : ∀ i, Tendsto (fun n : ℕ => (c n i : ℝ) / 2 / n) atTop (𝓝 (θ i))) {x : ℝ}
     (hx : x ∈ racahInterval θ) (hmax : IsMaxOn (phase θ) (racahInterval θ) x) :

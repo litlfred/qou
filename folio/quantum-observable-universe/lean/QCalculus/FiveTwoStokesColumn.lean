@@ -17,6 +17,8 @@ coefficients are the columns of `T S⁺` with `T = [[0,0,-1],[-3,1,0],[1,0,0]]`:
 
 This is the algebraic half of the statement that `S⁺` connects the state integral of `5₂` with the state integral of
 its mirror image. The analytic half is in `QOU.Transcendental.QCalculus.FiveTwoConnection`.
+
+`stokesMinus_connection` is the same statement for `S⁻` and the series `z`, with other matrices of integers.
 -/
 
 namespace QCalculus.FiveTwoStokesQSeries
@@ -44,5 +46,26 @@ theorem stokesPlus_connection : mul (tr (mul (rowMatrix R) (stokesPlus R))) (A R
   rw [e, h1]
   simp only [ArrayThree.Mat3.mul_assoc]
   rw [tr_B_con_A, h2]
+
+/-- The rows of coefficients in terms of the entries of `S⁻`. -/
+noncomputable def rowsMinus : Mat3 R⟦X⟧ := ⟨0, -1, 0, -1, -1, 0, 0, 0, 1⟩
+
+/-- The sign change of the middle column, in the integral basis of the series `z`. -/
+noncomputable def signMinus : Mat3 R⟦X⟧ := ⟨1, 1, 0, 0, -1, 0, 0, 0, 1⟩
+
+/-- **`(T S⁻)ᵀ B = (F R)ᵀ B N`**, over any commutative ring and to all orders in `q`. Here `R` is the right factor of
+`S⁻` and `F` is the row reversal. -/
+theorem stokesMinus_connection : mul (tr (mul (rowsMinus R) (stokesMinus R))) (B R 0) =
+    mul (mul (tr (mul (flip R) (rightMinus R))) (B R 0)) (signMinus R) := by
+  have h1 : mul (tr (leftMinus R)) (tr (rowsMinus R)) = con R 0 := by
+    apply Mat3.ext <;> simp only [mul, tr, leftMinus, rowsMinus, con, pow_zero] <;> ring1
+  have h2 : mul (tr (stokesForm R)) (gram R) = signMinus R := by
+    apply Mat3.ext <;> simp only [mul, tr, stokesForm, gram, signMinus] <;> ring1
+  have e : tr (mul (rowsMinus R) (stokesMinus R)) = mul (tr (mul (flip R) (rightMinus R))) (mul (B R 0)
+      (mul (tr (stokesForm R)) (mul (tr (A R 0)) (mul (tr (leftMinus R)) (tr (rowsMinus R)))))) := by
+    simp only [stokesMinus, tr_mul, tr_tr, ArrayThree.Mat3.mul_assoc]
+  rw [e, h1]
+  simp only [ArrayThree.Mat3.mul_assoc]
+  rw [tr_A_con_B, h2]
 
 end QCalculus.FiveTwoStokesQSeries
