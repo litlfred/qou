@@ -2,14 +2,14 @@
 # qou-en17
 $schema: bean/1.0.0
 title: Clear strangler debt of the 17 paper-assigned electrical modules, then move each into QOU/Electrical
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean-hierarchy
     - strangler
 created_at: 2026-12-28T03:50:00Z
-updated_at: 2026-12-28T03:50:00Z
+updated_at: 2026-12-28T03:52:00Z
 parent: qou-tcvs
 ---
 
@@ -21,3 +21,6 @@ Under `QOU/Transcendental/Electrical/` instead: `transcendental-per-theorem` (co
 The other seven (DiracConeCount, DiracConeGoldenRule, DiracConeAbsorbance, HoneycombGapless, DoubletChargeTrace, FacetBrocardSpiral, FacetSqrt3FlipEnergy) cross nothing and can move now.
 
 Done when: each of the 17 lives under `QOU/` (or `QOU/Transcendental/`) with strangler-ratchet-diff clean, importers rewritten, ledgers re-keyed (`scripts/lean-move-theme.py rekey_ledgers`), and `PAPER_MODULES` emptied. Per file: restate over a generic ring / End, or split the analytic step into one Transcendental statement; never grow a baseline.
+
+
+## 2026-12-28T03:52Z claimed by slice 4 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ, branch claude/project-thread-ss4mbr, on top of #21091)
