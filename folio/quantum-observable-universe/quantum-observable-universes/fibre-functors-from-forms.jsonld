@@ -28,7 +28,7 @@
     "temperley-lieb",
     "loop-value"
   ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.exists_fibre_three_le",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functors_from_forms_every_item",
   "text": "fibre-functors-from-forms.md",
   "provenance": "authored"
 }
