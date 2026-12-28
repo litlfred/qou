@@ -1,4 +1,3 @@
-import QOU.Transcendental.Observations.ConwaySurrealField
 import QOU.Observations.Conjectures
 
 /-!
@@ -9,16 +8,20 @@ For every sequence `a : ℕ → ℝ`, convergent or not, there is a surreal numb
 all others: it is the number Conway writes `∑ a_k ω^{-k}`. The expansion does not determine the
 number, because a number smaller than all powers of `ε` can be added.
 
+The theorems are stated for a field `K` of surreal numbers in which two sequences, the first below
+the second, have a simplest number between them (`CountableCuts K`). Conway's surreal numbers have
+this property: `countableCutsConway`, in
+`QOU/Transcendental/Observations/SurrealCountableCuts.lean`.
+
 * `IsExpansion a x`: the condition above;
+* `isExpansion_iff_between`: the numbers with a given expansion fill the gap between two sequences;
 * `exists_simplest_expansion`: existence, with the simplest solution;
 * `exists_pos_lt_all_pow`: a positive number below every power of `ε`;
-* `IsExpansion.add_flat`, `not_unique_expansion`: the expansion does not determine the number;
+* `not_unique_expansion`: the expansion does not determine the number;
 * `surreal_power_series`: these statements together;
-* `hahnSubstrate_surreal`: the class `HahnSubstrate` holds for the surreal numbers and every
-  transcendental power series with constant term `0` and linear term `1`;
+* `hahnSubstrate_surreal`: the class `HahnSubstrate` holds for every transcendental power series
+  with constant term `0` and linear term `1`;
 * `hahnSubstrate_logSeries`: an example, `-log (1 - X)`.
-
-Archimedean step: the embedding of `ℝ` (T3, `MathlibExt.SurrealNumbers.ofReal`).
 
 -- Ref: [conway1976] Ch. 3 (the normal form); [gonshor1986] Ch. 5; [ehrlich2012] §4.
 -/
@@ -153,68 +156,77 @@ theorem IsExpansion.add_flat {a : ℕ → ℝ} {x y : K} (hx : IsExpansion a x)
 
 end Expansion
 
-/-- **There is a positive surreal number below every power of `ε`**, for example `ω^{-ω}`. -/
-theorem exists_pos_lt_all_pow :
-    ∃ y : Surreal.{u}, 0 < y ∧ ∀ N : ℕ, y < (epsilonSurreal Surreal.{u}) ^ N := by
-  obtain ⟨y, hy⟩ := SurrealNumbers.exists_isCut (fun _ : PUnit.{u + 1} => (0 : Surreal.{u}))
-    (fun N : ULift.{u} ℕ => (epsilonSurreal Surreal.{u}) ^ N.down)
-    fun _ N => pow_pos (epsilonSurreal_pos _) _
-  exact ⟨y, hy.left_lt ⟨⟩, fun N => hy.lt_right ⟨N⟩⟩
+section Cuts
 
-/-- **Every real power series is the expansion of a surreal number at `ε`, and among the numbers
-with this expansion one is born before all the others.** No convergence is assumed. -/
+/-- **Countable cuts**: between two sequences, the first below the second, there is a number that is
+born before every other number between them. -/
+class CountableCuts (K : Type u) [SurrealField K] : Prop where
+  /-- The simplest number of the gap. -/
+  exists_simplest : ∀ L R : ℕ → K, (∀ m n, L m < R n) → ∃ x : K, (∀ m, L m < x) ∧ (∀ n, x < R n) ∧
+    ∀ z : K, (∀ m, L m < z) → (∀ n, z < R n) → z ≠ x →
+      BirthdayField.birthday x < BirthdayField.birthday z
+
+variable {K : Type u} [SurrealField K] [CountableCuts K]
+
+/-- **There is a positive number below every power of `ε`**, for example `ω^{-ω}`. -/
+theorem exists_pos_lt_all_pow : ∃ y : K, 0 < y ∧ ∀ N : ℕ, y < (epsilonSurreal K) ^ N := by
+  obtain ⟨y, h1, h2, -⟩ := CountableCuts.exists_simplest (fun _ => (0 : K))
+    (fun N => (epsilonSurreal K) ^ N) fun _ N => pow_pos (epsilonSurreal_pos K) N
+  exact ⟨y, h1 0, h2⟩
+
+/-- **Every real power series is the expansion of a number at `ε`, and among the numbers with this
+expansion one is born before all the others.** No convergence is assumed. -/
 theorem exists_simplest_expansion (a : ℕ → ℝ) :
-    ∃ x : Surreal.{u}, IsExpansion a x ∧ ∀ z : Surreal.{u}, IsExpansion a z → z ≠ x →
-      SurrealNumbers.birthday x < SurrealNumbers.birthday z := by
-  obtain ⟨x, hx⟩ := SurrealNumbers.exists_isCut
-    (fun N : ULift.{u} ℕ => bound Surreal.{u} (-1) a N.down)
-    (fun N : ULift.{u} ℕ => bound Surreal.{u} 1 a N.down) fun m n => lower_lt_upper a _ _
-  refine ⟨x, (isExpansion_iff_between a x).2 ⟨fun N => hx.left_lt ⟨N⟩, fun N => hx.lt_right ⟨N⟩⟩,
-    fun z hz hne => ?_⟩
-  obtain ⟨h1, h2⟩ := (isExpansion_iff_between a z).1 hz
-  exact hx.birthday_lt_of_ne (fun i => h1 i.down) (fun j => h2 j.down) hne
+    ∃ x : K, IsExpansion a x ∧ ∀ z : K, IsExpansion a z → z ≠ x →
+      BirthdayField.birthday x < BirthdayField.birthday z := by
+  obtain ⟨x, h1, h2, h3⟩ := CountableCuts.exists_simplest (bound K (-1) a) (bound K 1 a)
+    (lower_lt_upper a)
+  refine ⟨x, (isExpansion_iff_between a x).2 ⟨h1, h2⟩, fun z hz hne => ?_⟩
+  obtain ⟨h4, h5⟩ := (isExpansion_iff_between a z).1 hz
+  exact h3 z h4 h5 hne
 
 /-- **The expansion does not determine the number.** -/
 theorem not_unique_expansion (a : ℕ → ℝ) :
-    ∃ x z : Surreal.{u}, x ≠ z ∧ IsExpansion a x ∧ IsExpansion a z := by
-  obtain ⟨x, hx, -⟩ := exists_simplest_expansion.{u} a
-  obtain ⟨y, hy, hy'⟩ := exists_pos_lt_all_pow.{u}
+    ∃ x z : K, x ≠ z ∧ IsExpansion a x ∧ IsExpansion a z := by
+  obtain ⟨x, hx, -⟩ := exists_simplest_expansion (K := K) a
+  obtain ⟨y, hy, hy'⟩ := exists_pos_lt_all_pow (K := K)
   exact ⟨x, x + y, by simpa using hy.ne', hx, hx.add_flat fun N => by
     rw [abs_of_pos hy]; exact hy' N⟩
 
 /-- **`prop:surreal-power-series`.** Let `a` be any sequence of real numbers.
 
-1. There is a surreal number `x` with the expansion `∑ a_k ε^k`, and it is born before every other
+1. There is a number `x` with the expansion `∑ a_k ε^k`, and it is born before every other
    number with this expansion.
 2. The numbers with this expansion are those between the bounds `∑_{k ≤ N} a_k ε^k ± ε^N`.
 3. If `|y| < ε^N` for every `N`, then `x + y` has the same expansion as `x`, and there is such a
    number `y > 0`. -/
 theorem surreal_power_series (a : ℕ → ℝ) :
-    (∃ x : Surreal.{u}, IsExpansion a x ∧ ∀ z : Surreal.{u}, IsExpansion a z → z ≠ x →
-      SurrealNumbers.birthday x < SurrealNumbers.birthday z) ∧
-    (∀ x : Surreal.{u}, IsExpansion a x ↔
-      (∀ N, bound Surreal.{u} (-1) a N < x) ∧ ∀ N, x < bound Surreal.{u} 1 a N) ∧
-    (∀ x y : Surreal.{u}, IsExpansion a x → (∀ N, |y| < (epsilonSurreal Surreal.{u}) ^ N) →
+    (∃ x : K, IsExpansion a x ∧ ∀ z : K, IsExpansion a z → z ≠ x →
+      BirthdayField.birthday x < BirthdayField.birthday z) ∧
+    (∀ x : K, IsExpansion a x ↔
+      (∀ N, bound K (-1) a N < x) ∧ ∀ N, x < bound K 1 a N) ∧
+    (∀ x y : K, IsExpansion a x → (∀ N, |y| < (epsilonSurreal K) ^ N) →
       IsExpansion a (x + y)) ∧
-    ∃ y : Surreal.{u}, 0 < y ∧ ∀ N : ℕ, |y| < (epsilonSurreal Surreal.{u}) ^ N :=
+    ∃ y : K, 0 < y ∧ ∀ N : ℕ, |y| < (epsilonSurreal K) ^ N :=
   ⟨exists_simplest_expansion a, isExpansion_iff_between a, fun _ _ hx hy => hx.add_flat hy,
     exists_pos_lt_all_pow.imp fun _ h => ⟨h.1, fun N => by rw [abs_of_pos h.1]; exact h.2 N⟩⟩
 
-/-- **`HahnSubstrate` holds for the surreal numbers**, for every transcendental power series with
-constant term `0` and linear term `1`. The function is constant because the class only evaluates
-it at `1 + ε`. -/
+/-- **`HahnSubstrate` holds** for every transcendental power series with constant term `0` and
+linear term `1`. The function is constant because the class only evaluates it at `1 + ε`. -/
 theorem hahnSubstrate_surreal (f : PowerSeries ℚ) (h0 : PowerSeries.constantCoeff f = 0)
     (h1 : PowerSeries.coeff 1 f = 1)
     (hf : MathlibExt.CategoricalPolyJets.IsTranscendentalFormalJet f) :
-    ∃ x : Surreal.{u}, HahnSubstrate Surreal.{u} f fun _ => x := by
-  obtain ⟨x, hx, -⟩ := exists_simplest_expansion.{u} fun k => ((PowerSeries.coeff k f : ℚ) : ℝ)
+    ∃ x : K, HahnSubstrate K f fun _ => x := by
+  obtain ⟨x, hx, -⟩ := exists_simplest_expansion (K := K) fun k => ((PowerSeries.coeff k f : ℚ) : ℝ)
   exact ⟨x, h0, h1, hf, hx⟩
 
 /-- **The series `-log (1 - X)` at `X = ε`** gives an instance of `HahnSubstrate`. -/
-theorem hahnSubstrate_logSeries : ∃ x : Surreal.{u},
-    HahnSubstrate Surreal.{u} MathlibExt.CategoricalPolyJets.logSeries fun _ => x :=
+theorem hahnSubstrate_logSeries : ∃ x : K,
+    HahnSubstrate K MathlibExt.CategoricalPolyJets.logSeries fun _ => x :=
   hahnSubstrate_surreal _
     (by simp [CategoricalPolyJets.logSeries, ← PowerSeries.coeff_zero_eq_constantCoeff_apply])
     (by simp [CategoricalPolyJets.logSeries]) CategoricalPolyJets.logSeries_transcendental
+
+end Cuts
 
 end QOU.AppendixSurreals
