@@ -4191,6 +4191,7 @@ import QOU.MassTheory.BondWeightIsospinSplit
 import QOU.MassTheory.BorelProperTimeMoment
 import QOU.MassTheory.BorromeanA4TightSlice
 import QOU.MassTheory.BorromeanLPStability
+import QOU.MassTheory.BorromeanTraceConvolution
 import QOU.MassTheory.BorromeanMagnitudeLift
 import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.BorromeanNormaliserAndMuonSeriesBridge
