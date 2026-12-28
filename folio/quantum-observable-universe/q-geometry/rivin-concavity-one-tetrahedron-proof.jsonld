@@ -16,9 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-rivin-concavity-one-tetrahedron"
   ],
-  "cites": [
-    "references/milnor1982"
-  ],
   "text": "rivin-concavity-one-tetrahedron-proof.md",
   "provenance": "authored"
 }

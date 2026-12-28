@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general",
     validation: "leanok",
   },
-  uses: [ "prop:cellular-depth-filtration"],
+  uses: ["prop:cellular-depth-filtration", "prop:chern-simons-orientation"],
   cites: ["bloch2000", "neumann2004"],
   tags: [
     "two-filtration-bridge",

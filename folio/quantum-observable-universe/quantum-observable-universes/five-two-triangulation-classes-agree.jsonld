@@ -15,7 +15,8 @@
   "title": "The two $5_2$ triangulation classes differ by an element of order $3$ over the trace field",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
-    "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra"
+    "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra",
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement"
   ],
   "cites": [
     "references/suslin1991",

@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "cites": [
-    "references/kassel2008",
-    "references/turaev1994"
+    "references/kassel2008"
   ],
   "tags": [
     "hecke-algebra",

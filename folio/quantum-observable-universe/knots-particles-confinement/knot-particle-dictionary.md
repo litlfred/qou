@@ -9,7 +9,7 @@ See [Table 1](#tbl:knot-particle-dictionary-table1-data).
 
 **Table 2: Boson sector** (links, 2 components).
 
-See [Table 2](#tbl:knot-particle-dictionary-table2-data). The $W$ boson and $\mu^-$ share the $T(2,4)$ link class, and the $Z$ boson and the tau lepton share the $T(2,6)$ link class: in each pair the lepton word is the Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{-1}$ of the boson word. The members of a pair differ by the module and strand data that carry the gauge numbers, not by the link.
+See [Table 2](#tbl:knot-particle-dictionary-table2-data). The mass word of the $W$ boson and the word of $\mu^-$ share the $T(2,4)$ link class, and the $Z$ boson and the tau lepton share the $T(2,6)$ link class: in each pair the lepton word is the Markov stabilisation $\beta \mapsto \beta\,\sigma_1^{-1}$ of the boson's word. The members of a pair differ by the module and strand data that carry the gauge numbers, not by the link.
 
 **One class, several particles.** The class of $\sigma_0^2$ in $B_2$, whose closure is the Hopf link $T(2,2)$ that the electron word also closes to, is the mass word of the [pion](#def:pion) $\pi^+$ and of the [kaon](#def:kaon) $K^+$. The class alone does not decide the particle. The strands do: the electron has lepton strands, and $\pi^+ = u\bar d$ and $K^+ = u\bar s$ are a quark strand and an antiquark strand in the colour singlet, which differ in the generation of the antiquark.
 
@@ -19,7 +19,7 @@ See [Table 3](#tbl:knot-particle-dictionary-table3-data).
 
 **Table 4: Quark sector** (on the exceptional divisor).
 
-Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand ($T_3 = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual antiparticle weight; reversing crossings is the parity part of the antiparticle map, and a quark strand has no self-crossing, so the dual weight is the whole difference. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
+Each quark is an **unknot** ($0_1$) within the Borromean braid $\mathcal{B}_3$. Up vs down flavour is the weight of the strand (its [flavour weight](#def:nuclear-isospin) $f = \pm\tfrac12$), not knot type and not crossing orientation. Quark and antiquark differ by the dual antiparticle weight; reversing crossings is the parity part of the antiparticle map, and a quark strand has no self-crossing, so the dual weight is the whole difference. The table below shows which lepton's torus link each quark descends from on the exceptional divisor; the generation of a quark is the linking number of that link. This is a descent relationship, not the quark's own knot type:
 
 See [Table 4](#tbl:knot-particle-dictionary-table4-data).
 

@@ -134,22 +134,19 @@ def _verify_symbolic_stage_t2() -> dict[str, Any]:
     }
 
 
-def _solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Exact 95-dps Newton-Raphson cubic root for Form-B alpha_EM^-1(q)."""
-    one, two, three, eight = mp.mpf(1), mp.mpf(2), mp.mpf(3), mp.mpf(8)
-    qi = one / q_val
-    hv = q_val - qi
-    q2 = q_val + qi
-    q9 = (q_val**9 - q_val ** (-9)) / hv
-    q10 = (q_val**10 - q_val ** (-10)) / hv
-    t0 = q_val * q9 * q10 + two / (three * mp.pi)
-    hab = q2 / (eight * mp.pi)
-    a_inv = t0
-    for _ in range(45):
-        fv = a_inv**3 - t0 * (a_inv**2) - hab * a_inv + (hv**2) * hab
-        dfv = three * (a_inv**2) - two * t0 * a_inv - hab
-        a_inv = a_inv - fv / dfv
-    return a_inv
+def _solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_inv_form_c(q_val)
 
 
 def _cottingham_wl_kernels(kap: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
@@ -189,7 +186,7 @@ def _cottingham_wl_kernels(kap: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
 def _pathway_a1_split_of_q(q_val: mp.mpf, m_p: mp.mpf, alpha_override: mp.mpf | None = None) -> dict[str, mp.mpf]:
     """Evaluate zero-fit Two-Sector Pathway A1 splitting at modulus q_val."""
     one, two, five, ninety_six = mp.mpf(1), mp.mpf(2), mp.mpf(5), mp.mpf(96)
-    alpha = alpha_override if alpha_override is not None else (one / _solve_form_b_alpha_inv(q_val))
+    alpha = alpha_override if alpha_override is not None else (one / _solve_form_c_alpha_inv(q_val))
     i_e_wl, i_m_wl = _cottingham_wl_kernels(one / (two * q_val))
     dm_strong = ((q_val**2 - one) ** 4) * m_p
     dm_em_wl = (alpha / (two * mp.pi)) * m_p * (-i_e_wl - (five / (q_val**2)) * i_m_wl)
@@ -396,12 +393,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         tr_wn_v3 = three - (h0**4) * q3_int
         dm_r2 = m_e_mev * (q0**2) * q2_int * (tr_wn_v3 / three) / (one - hbar_q0**2)
         pa1 = _pathway_a1_split_of_q(q0, m_p_mev)
-        alpha_form_b = pa1["alpha"]
+        alpha_form_c = pa1["alpha"]
         dm_a1 = pa1["dm_a1"]
 
-        ps_r2 = _phase_space_and_derivatives(dm_r2 / m_e_mev, alpha_form_b)
-        ps_a1 = _phase_space_and_derivatives(dm_a1 / m_e_mev, alpha_form_b)
-        ps_cod = _phase_space_and_derivatives(dm_exp_mev / m_e_mev, alpha_form_b)
+        ps_r2 = _phase_space_and_derivatives(dm_r2 / m_e_mev, alpha_form_c)
+        ps_a1 = _phase_space_and_derivatives(dm_a1 / m_e_mev, alpha_form_c)
+        ps_cod = _phase_space_and_derivatives(dm_exp_mev / m_e_mev, alpha_form_c)
 
         # Verify exact match of f_sym(A1) against upstream beta-symbolic witness (< 1e-84)
         f_sym_a1_upstream = mp.mpf(
@@ -469,7 +466,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         # ── 4. Rigorous python-flint arb ball certification of both chiral arms ──
         arb_va = _flint_arb_certify_tau_n(
             fmt(ps_a1["W0"], WORK_DPS),
-            fmt(alpha_form_b, WORK_DPS),
+            fmt(alpha_form_c, WORK_DPS),
             fmt(k_beta, WORK_DPS),
             fmt(v_ud_star, WORK_DPS),
             fmt(lam_star, WORK_DPS),
@@ -482,7 +479,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         arb_reeb = _flint_arb_certify_tau_n(
             fmt(ps_a1["W0"], WORK_DPS),
-            fmt(alpha_form_b, WORK_DPS),
+            fmt(alpha_form_c, WORK_DPS),
             fmt(k_beta, WORK_DPS),
             fmt(v_ud_star, WORK_DPS),
             fmt(lam_star, WORK_DPS),
@@ -501,8 +498,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         pa1_cod_alpha = _pathway_a1_split_of_q(q0, m_p_mev, alpha_override=alpha_codata)
         shift_alpha_ev = (pa1_cod_alpha["dm_a1"] - dm_a1) * ten_6
         second_order_fd_ev = (pa1["dm_static"] / ((ninety_six * (q0**2)) ** 2)) * ten_6
-        qed_2loop_em_ev = ((alpha_form_b / mp.pi) ** 2) * pa1["dm_em_wl"] * ten_6
-        qed_1loop_schwinger_em_ev = (alpha_form_b / (two * mp.pi)) * pa1["dm_em_wl"] * ten_6
+        qed_2loop_em_ev = ((alpha_form_c / mp.pi) ** 2) * pa1["dm_em_wl"] * ten_6
+        qed_1loop_schwinger_em_ev = (alpha_form_c / (two * mp.pi)) * pa1["dm_em_wl"] * ten_6
         ope_ct_ev = mp.mpf(cott_w["unit_exact_inelastic_polarizability_audit"]["dm_ope_high_Q2_counterterm_MeV"]) * ten_6
         inel_pol_dip4_ev = mp.mpf(cott_w["unit_exact_inelastic_polarizability_audit"]["dm_pol_dipole4_at_LambdaD_Reeb_MeV"]) * ten_6
 
@@ -555,7 +552,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "residual_35p37eV_diagnostic_budget": {
                 "Pathway_A1_residual_eV": fmt(err_a1_ev, 12),
                 "shift_q0_TypeB_muon_pin_eV": fmt(shift_q0_tb_ev, 12),
-                "shift_FormB_vs_CODATA_alpha_eV": fmt(shift_alpha_ev, 12),
+                "shift_FormC_vs_CODATA_alpha_eV": fmt(shift_alpha_ev, 12),
                 "second_order_foldy_darwin_eV": fmt(second_order_fd_ev, 12),
                 "two_loop_QED_alpha_over_pi_sq_EM_eV": fmt(qed_2loop_em_ev, 12),
                 "one_loop_Schwinger_QED_EM_eV": fmt(qed_1loop_schwinger_em_ev, 12),

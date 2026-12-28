@@ -33,6 +33,8 @@ export default chapter({
         "inductive-gb-reduction",
         "inductive-gb-reduction-proof",
         "inductive-gb-reduction-separation",
+        "separated-support-count",
+        "separated-support-count-proof",
         "nucleon-ordering-factorization",
         "nucleon-ordering-factorization-proof",
         "nucleon-ordering-factorization-channels",
@@ -478,11 +480,10 @@ export default chapter({
     }),
 
     section({
-      title: "Atomic Braid Mass: Crossing-Graded Locality and CPT Closure",
+      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
       label: "sec:atomic-braid-mass-crossing-locality-cpt",
       blocks: [
         "atomic-braid-mass-crossing-locality-cpt-intro",
-        "q-holonomy-locality-derivation",
         "cpt-orbit-closure-density",
         "cpt-d6-d7-d8-closure",
         "c-from-color-flavor-swap",
@@ -611,6 +612,10 @@ export default chapter({
         "tetrahedral-simplicial-network-saturation-proof",
         "fcc-tetrahedron-two-proton-sites",
         "fcc-tetrahedron-two-proton-sites-proof",
+        "four-states-on-every-close-packing",
+        "four-states-on-every-close-packing-proof",
+        "straight-contacts-force-fcc",
+        "straight-contacts-force-fcc-proof",
         "simplicial-jm4-topological-regime-boundary",
         "simplicial-jm4-topological-regime-boundary-proof",
         "droplet-isobaric-and-davies-nix-slope-laws",
