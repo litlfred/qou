@@ -113,25 +113,25 @@ theorem exists_hom {A : Type*} [Ring A] [Algebra R A] {h : R} {a b : A} (H : Hec
   · simp [pres]
   · simp [pres]
 
-/-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy `σ_i² = h σ_i + 1` and the braid relation, and put
-`V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of `σ₁`. (2) `[σ₀ + σ₁, V - h σ₁] = σ₁ - σ₀`. The two elements and their commutator lie in
-the span `W` of `σ₀`, `σ₁`, `V`. (3) In the presented algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`; so the two elements do not
-commute there. -/
+/-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy
+`σ_i² = h σ_i + 1` and the braid relation, and `V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of
+`σ₁`. (2) `[σ₀ + σ₁, V - h σ₁] = σ₁ - σ₀`; the two elements and their commutator are
+`R`-combinations of `σ₀`, `σ₁`, `V`, that is, they lie in the span `W`. (3) In the presented
+algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`, so the two elements do not commute there. -/
 theorem photon_lie_closure_every_item (h : R) :
     (∀ {A : Type*} [Ring A] [Algebra R A] {a b : A}, HeckeH3Rel h a b →
       (b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1) ∧ vertex h a b = a * (b - h • 1) ∧
       (a + b) * (vertex h a b - h • b) - (vertex h a b - h • b) * (a + b) = b - a ∧
-      a + b ∈ Submodule.span R {a, b, vertex h a b} ∧ vertex h a b - h • b ∈ Submodule.span R {a, b, vertex h a b} ∧
-      b - a ∈ Submodule.span R {a, b, vertex h a b}) ∧
+      (∃ x y z : R, a + b = x • a + y • b + z • vertex h a b) ∧
+      (∃ x y z : R, vertex h a b - h • b = x • a + y • b + z • vertex h a b) ∧
+      ∃ x y z : R, b - a = x • a + y • b + z • vertex h a b) ∧
     HeckeH3Rel h (pres h 0) (pres h 1) ∧
     (Nontrivial R → pres h 1 - pres h 0 ≠ 0 ∧
       (pres h 0 + pres h 1) * (vertex h (pres h 0) (pres h 1) - h • pres h 1)
         ≠ (vertex h (pres h 0) (pres h 1) - h • pres h 1) * (pres h 0 + pres h 1)) := by
   refine ⟨fun {A} _ _ a b H => ?_, pres_rel h, fun _ => ?_⟩
-  · have ha : a ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
-    have hb : b ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
-    have hv : vertex h a b ∈ Submodule.span R {a, b, vertex h a b} := Submodule.subset_span (by simp)
-    exact ⟨⟨H.mul_inv, H.inv_mul⟩, rfl, bracket_lands_in_W H, add_mem ha hb, sub_mem hv (Submodule.smul_mem _ _ hb), sub_mem hb ha⟩
+  · exact ⟨⟨H.mul_inv, H.inv_mul⟩, rfl, bracket_lands_in_W H, ⟨1, 1, 0, by simp⟩,
+      ⟨0, -h, 1, by simp [sub_eq_neg_add]⟩, ⟨-1, 1, 0, by simp [sub_eq_neg_add]⟩⟩
   · have h0 : pres h 1 - pres h 0 ≠ 0 := fun e => by
       obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
       refine model_s1_sub_s0_ne_zero h ?_
