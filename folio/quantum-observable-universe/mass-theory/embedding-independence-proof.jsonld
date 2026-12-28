@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-embedding-independence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:embedding-independence",
+  "kind": "proof",
+  "title": "Proof that the trace does not depend on the embeddings",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-embedding-independence",
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "text": "embedding-independence-proof.md",
+  "provenance": "authored"
+}
