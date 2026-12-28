@@ -390,7 +390,8 @@ theorem braidEnd_E_of_not_swap (h : QIntUnits (R := R) q (m + 1)) (lam : Nat.Par
         intro hST
         have h1 : T.1 = S.1 ∘ Equiv.swap a.castSucc a.succ := by rw [← hST]
         exact hs (by rw [h1, comp_swap_swap]; exact S.2)
-      rw [Pi.single_eq_of_ne hST, mul_zero, zero_smul]
+      rw [show (Pi.single T 1 : SeminormalGeneral.SYT (partitionShape lam) (m + 1) → R) ⟨_, hs'⟩ = 0 from Pi.single_eq_of_ne hST 1,
+        mul_zero, zero_smul]
     · rw [zero_smul]
   · exact fun hn => absurd (Finset.mem_univ _) hn
 
