@@ -56,3 +56,7 @@ t ↦ q^{n−1}/t:
 - n = 7: λ = −0.5118, −0.2284, 2.6667, 3.3333, 6.2284, 6.5118.
 The known factorisations at n = 1, 3, 5 are reflection-symmetric except for the even-multiplicity
 factor (t² − q)(t² + q) at λ = 1/2, which has no partner.
+
+Full mod-p classification (post hoc, `classify.py` → `classify.out.txt`): at p = 10007 and 10009,
+n = 5, 7, 9, 11, every positive-deficit point outside the reducibility filter (16 points in all,
+all at n = 9) has its reflected image in the set. No intrinsic point failed closure.
