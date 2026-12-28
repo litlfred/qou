@@ -9,18 +9,22 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
 # Helmholtz's theorem on vortex lines, all items
 
 One statement for `prop:vortex-lines-move-with-the-fluid`: the transport of `ω / ρ`, of vortex lines
-and of links, and the invertibility of the flow and of its derivative.
+and of links, the invertibility of the flow and of its derivative, and the invariance
+of the vorticity form in a normed space.
 
 Archimedean step: T3 vortex_lines_move
 -/
 
 namespace QOU.FluidDynamics.FrozenVortex
 
+universe u
+
 open Set
 
 /-- **Vortex lines move with an ideal fluid.** (1) `ω / ρ` is carried by the flow. (2) Vortex lines go
 to vortex lines. (3) The flow moves a compact set by an ambient isotopy. (4) The flow is injective, and
-its derivative is bijective at every point. -/
+its derivative is bijective at every point. (5) In every real normed space, with a symmetric continuous bilinear form in place
+of the scalar product, the form `Ω` built from the derivative of the velocity is constant along the flow. -/
 theorem vortex_lines_move {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) (h0 : (0 : ℝ) ∈ I)
     {φ V : ℝ × (Fin 3 → ℝ) → Fin 3 → ℝ} {ρ h : ℝ × (Fin 3 → ℝ) → ℝ}
     (hφ : ∀ t ∈ I, ∀ y, ContDiffAt ℝ 2 φ (t, y)) (hV : ∀ t ∈ I, ∀ y, ContDiffAt ℝ 2 V (t, y))
@@ -41,15 +45,26 @@ theorem vortex_lines_move {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I) 
       ∃ Ψ : Icc a b → (Fin 3 → ℝ) ≃ₜ (Fin 3 → ℝ),
         Continuous (fun p : Icc a b × (Fin 3 → ℝ) => Ψ p.1 p.2) ∧ (∀ x, Ψ ⟨0, hab⟩ x = x) ∧
         ∀ s : Icc a b, ∀ x ∈ S, Ψ s x = φ (s, x)) ∧
-    ∀ t ∈ I, Function.Injective (fun x => φ (t, x)) ∧
-      ∀ x, Function.Bijective fun a : Fin 3 → ℝ => fderiv ℝ φ (t, x) (0, a) := by
+    (∀ t ∈ I, Function.Injective (fun x => φ (t, x)) ∧
+      ∀ x, Function.Bijective fun a : Fin 3 → ℝ => fderiv ℝ φ (t, x) (0, a)) ∧
+    ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ),
+      (∀ a b, B a b = B b a) → ∀ (ψ W : ℝ × E → E) (g : ℝ × E → ℝ),
+      (∀ t ∈ I, ∀ y, ContDiffAt ℝ 2 ψ (t, y)) → (∀ t ∈ I, ∀ y, ContDiffAt ℝ 2 W (t, y)) →
+      (∀ t ∈ I, ∀ y, ContDiffAt ℝ 2 g (t, y)) →
+      (∀ t ∈ I, ∀ y, fderiv ℝ ψ (t, y) (1, 0) = W (t, ψ (t, y))) →
+      (∀ t ∈ I, ∀ y c, B (fderiv ℝ W (t, y) (1, W (t, y))) c = -fderiv ℝ g (t, y) (0, c)) →
+      ∀ s ∈ I, ∀ t ∈ I, ∀ x a b,
+        vform B W (t, ψ (t, x)) (fderiv ℝ ψ (t, x) (0, a)) (fderiv ℝ ψ (t, x) (0, b)) =
+          vform B W (s, ψ (s, x)) (fderiv ℝ ψ (s, x) (0, a)) (fderiv ℝ ψ (s, x) (0, b)) := by
   have hφ1 : ∀ t ∈ I, ∀ y, DifferentiableAt ℝ φ (t, y) := fun t ht y =>
     (hφ t ht y).differentiableAt one_le_two
   have hV1 : ∀ t ∈ I, ∀ y, ContDiffAt ℝ 1 V (t, y) := fun t ht y => (hV t ht y).of_le one_le_two
   refine ⟨fun t ht x => ?_, fun t ht γ s hγ =>
     vortexLine_flow hI hc h0 hφ hV hh hρ pos start flow euler mass ht hγ,
     fun a b hab sub S hS => link_isotopy hφ1 hV1 start flow hab sub hS, fun t ht =>
-    ⟨fun x y hxy => particles_distinct hc h0 hφ1 hV1 start flow ht hxy, fun x => ?_⟩⟩
+    ⟨fun x y hxy => particles_distinct hc h0 hφ1 hV1 start flow ht hxy, fun x => ?_⟩,
+    fun B hB ψ W g h1 h2 h3 h4 h5 s hs t ht x a b =>
+      vform_flow hB hI hc h1 h2 h3 h4 h5 hs ht x a b⟩
   · have k := vorticity_flow hI hc h0 hφ hV hh hρ start flow euler mass ht x
     have e : ((0 : ℝ), (ρ (0, x))⁻¹ • vorticity V (0, x)) =
         (ρ (0, x))⁻¹ • ((0 : ℝ), vorticity V (0, x)) := by simp

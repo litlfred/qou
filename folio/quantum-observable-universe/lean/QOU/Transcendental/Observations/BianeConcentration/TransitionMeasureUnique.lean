@@ -10,7 +10,7 @@ Biane defines the transition measure of a diagram as the probability measure `m`
 
 Archimedean step: T1 equation_iff_eq_transitionMeasure
 
--- Ref: [biane2001] eq. (1.1) (arXiv math/0006111v2)
+-- Ref: [biane2000] eq. (1.1) (arXiv math/0006111v2)
 -/
 
 set_option autoImplicit false
