@@ -7,7 +7,7 @@ $$
 $$
 
 the $q$-analogue of the count of standard tableaux, with $[m]_q$ the balanced
-$q$-integer $(q^m - q^{-m})/(q - q^{-1})$. Conjugating $\lambda$ transposes its
+$q$-integer $q^{m-1} + q^{m-3} + \cdots + q^{1-m}$. Conjugating $\lambda$ transposes its
 Young diagram and permutes its boxes' hook lengths without changing them, so
 $\lambda$ and its conjugate always have the same $q$-dimension. This halves the
 work.
@@ -36,7 +36,7 @@ $$
   = \frac{[4]_q}{[2]_q} = q^2 + q^{-2},
 $$
 
-the last step because $q^4 - q^{-4} = (q^2 - q^{-2})(q^2 + q^{-2})$. Adding
+the last step because $[4]_q = q^3 + q + q^{-1} + q^{-3} = (q + q^{-1})(q^2 + q^{-2})$. Adding
 the five values, the pairs contribute $2 \cdot 1 + 2(q^2 + 1 + q^{-2})$ and the
 middle shape $q^2 + q^{-2}$, a total of $4 + 3q^2 + 3q^{-2}$. Dividing by
 $c + 1 = 4$ gives the first form,
@@ -47,5 +47,5 @@ $q^2 + q^{-2} = h^2 + 2$. Substituting,
 $(4 + 3(h^2 + 2))/4 = (10 + 3h^2)/4 = \tfrac52 + \tfrac34 h^2$.
 
 Every step is an identity of Laurent polynomials in $\mathbb{Z}[q, q^{-1}]$;
-the hypothesis $q > 0$ is used only to make the $q$-integers in the
-denominators nonzero. $\square$
+the hypothesis $q > 0$ is used only to cancel the $q$-integers in the
+denominators, which are positive. $\square$

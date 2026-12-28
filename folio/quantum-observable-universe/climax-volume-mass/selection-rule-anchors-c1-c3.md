@@ -37,11 +37,11 @@ The proof consists of two purely algebraic identities at the symbolic level:
 
    Their sum is $1 + (q^2{+}1{+}q^{-2}) + (q^2{+}q^{-2}) + (q^2{+}1{+}q^{-2}) + 1 = 4 + 3q^2 + 3q^{-2}$. Dividing by 4 yields the stated form. The $h^2$ form follows from $q^2 + q^{-2} = h^2 + 2$.
 
-   Both steps operate as pure polynomial identities in $\mathbb{Z}[q, q^{-1}]$. They hold once the $q^{-1}$ denominators are cleared.
+   Both steps operate as pure polynomial identities in $\mathbb{Z}[q, q^{-1}]$. They need only that $q$ is a unit.
 
 **Range of $q$**
 
-This holds over real $q > 0$ (the aether-anchor regime). Both identities are q-rational, fibre-level constructs. The $c=1$ case holds for all $q > 0$, not only at a single point.
+This holds for every positive unit $q$ of the ring, in particular over real $q > 0$ (the aether-anchor regime). Both identities are q-rational, fibre-level constructs. The $c=1$ case holds for all $q > 0$, not only at a single point.
 
 **Cross-references**
 
