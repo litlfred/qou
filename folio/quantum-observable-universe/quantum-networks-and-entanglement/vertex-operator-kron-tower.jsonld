@@ -32,7 +32,7 @@
     "conditional-expectation",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.mode_zero_elim",
+  "leanRef": "qou:QOU.QuantumObservableUniverses.VertexOperatorTowerGraph.vertex_operator_kron_tower",
   "text": "vertex-operator-kron-tower.md",
   "provenance": "authored"
 }
