@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T05:57:07Z",
- "generatedBy": "preview-index.yml run 52235343854",
+ "generatedAt": "2026-12-28T05:59:13Z",
+ "generatedBy": "preview-index.yml run 52235512735",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,13 +30,28 @@
  },
  "prs": [
   {
+   "number": 21183,
+   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "d2213298c84fb126f471b5080bca3242c84854a8",
+   "branch": "claude/facet-lid-bipyramid-2026-12-28",
+   "updatedAt": "2026-12-28T05:58:47Z",
+   "createdAt": "2026-12-28T04:34:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
+   }
+  },
+  {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "0d25f5a27ef22977143f5c7858473649061548b4",
+   "head": "27f4ebd65173fb7c2deb5f34f0563a822f334818",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T05:56:22Z",
+   "updatedAt": "2026-12-28T05:58:46Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
@@ -45,18 +60,20 @@
    }
   },
   {
-   "number": 21183,
-   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
-   "stage": "ready",
-   "labels": [],
-   "head": "d4ab9a101f811a526ef4522b21c2cce35b562887",
-   "branch": "claude/facet-lid-bipyramid-2026-12-28",
-   "updatedAt": "2026-12-28T05:55:15Z",
-   "createdAt": "2026-12-28T04:34:43Z",
+   "number": 21197,
+   "title": "Put the pair of Higgs doublets on the strand sets",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "d2fa299a5bf2e846d4abf1f4a59020b9d9eef8f5",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T05:57:19Z",
+   "createdAt": "2026-12-28T05:10:33Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -272,40 +289,6 @@
    }
   },
   {
-   "number": 21204,
-   "title": "Lean: the nearly K\u00e4hler models SU(3)/U(1)\u00b2 and \u2102P\u00b3, with uniqueness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "70ea529499eda28e99e2ab5d00e90a25d9710cc7",
-   "branch": "claude/project-thread-e5cdx0-nk24",
-   "updatedAt": "2026-12-28T05:33:27Z",
-   "createdAt": "2026-12-28T05:32:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 21197,
-   "title": "Put the pair of Higgs doublets on the strand sets",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1317e4e75ed046523cec69e52c48a63147521a2c",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T05:26:19Z",
-   "createdAt": "2026-12-28T05:10:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
    "stage": "ready",
@@ -316,39 +299,6 @@
    "createdAt": "2026-12-28T04:09:26Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21194,
-   "title": "Extend the Descartes theorem to universes over any Hopf algebra",
-   "stage": "ready",
-   "labels": [],
-   "head": "5ed60266e583302650e5079f1c13108f8982e262",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T05:17:10Z",
-   "createdAt": "2026-12-28T05:07:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
-   "number": 21199,
-   "title": "State the bar-invariant normaliser of the colour-singlet line as a theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "3648da22da27947340678ef46fd9d50a56735e2f",
-   "branch": "claude/sign-line-bar-normaliser",
-   "updatedAt": "2026-12-28T05:15:37Z",
-   "createdAt": "2026-12-28T05:10:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
   },
   {
    "number": 21196,
