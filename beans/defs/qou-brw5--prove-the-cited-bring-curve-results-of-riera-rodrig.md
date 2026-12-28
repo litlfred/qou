@@ -8,7 +8,7 @@ tags:
     - lean-formalisation
     - library
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-28T17:25:00Z
+updated_at: 2026-12-28T17:21:16Z
 parent: qou-pcit
 ---
 
@@ -77,3 +77,8 @@ Still missing: that the period matrix of Bring's curve has these values (it need
 
 ## 2026-12-28 17:25Z
 Theorem 3 of Riera and Rodriguez, on branch claude/project-thread-e5cdx0-nk29 (local; owner card posted): the subgroup N of index 4 exists (`GammaZeroFiveQuotient.exists_epi`). The statement that the relation with square roots is a differential form for N is false (`BringSchottkyZeros.no_holomorphic_root`): the product r1 changes sign on Re tau = 1/2. Still missing for Theorems 1-3: that tau_0 is the period of Bring's curve.
+
+
+
+## 2026-12-28 17:21Z
+The rest of Theorem 3 is proved. It shares an owner card with qou-my13.

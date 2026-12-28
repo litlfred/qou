@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T17:25:00Z
+updated_at: 2026-12-28T17:21:16Z
 parent: qou-sfms
 ---
 
@@ -46,3 +46,8 @@ Still missing from the printed theorem: that S(u) is the SL(2, C) Chern-Simons i
 
 ## 2026-12-28 17:25Z
 One local branch (claude/project-thread-e5cdx0-nk29) now holds this theorem and the rest of Theorem 3 of Riera and Rodriguez (qou-brw5). The checks are running and the owner card for the PR is posted.
+
+
+
+## 2026-12-28 17:21Z
+Proved in Lean. The owner card for the PR is pending, together with the rest of Riera–Rodríguez Theorem 3 (qou-brw5).
