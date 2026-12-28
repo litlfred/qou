@@ -1,3 +1,4 @@
+import BraidKnotOctonion.BorromeanJonesValue
 import BraidKnotOctonion.VirtualSubwordEntanglement
 import Mathlib.Topology.Order.IntermediateValue
 import QOU.BraidsAndKnots.BorromeanConnectedPart
@@ -14,7 +15,7 @@ Archimedean step: T1 virtual_subword_remark_every_item (the logarithm, and the z
 
 namespace QOU.Transcendental.Observations.VirtualSubwordRemark
 
-open Finset QOU.BraidKnot.VirtualSubwords QOU.StandardModel.ThreeStrandPureBraidMilnor
+open Finset QOU QOU.BraidKnot QOU.BraidKnot.VirtualSubwords QOU.StandardModel.ThreeStrandPureBraidMilnor
 
 /-- **Every item of the page.**
 
@@ -29,11 +30,12 @@ open Finset QOU.BraidKnot.VirtualSubwords QOU.StandardModel.ThreeStrandPureBraid
 6. The word `(σ₀σ₁⁻¹)³` is pure, has no signed crossings at any cut, all its pairwise linking numbers vanish, its Milnor number
    `μ(123)` is `1`, and its image under the reduced Burau action at `t = 2` is not the identity.
 7. The connected part of `F` on a pair is `F(ab) - F(a) - F(b) + F(∅)`, and it vanishes on `T₁ ∪ T₂` when `F` is additive there.
-8. The Jones value `t + t⁻¹ + tr ψ(w)` of a closed three-strand word of writhe `0` is `V` at `(σ₀σ₁⁻¹)³`, and `δ²` at the empty word.
+8. Over every commutative ring, at a unit `s = √t`, there is exactly one Jones polynomial of closed braids. At the closure of
+   `(σ₀σ₁⁻¹)³` it is `V = -t³ + 3t² - 2t + 4 - 2t⁻¹ + 3t⁻² - t⁻³`. If `w` is the inverse of `u + 4 = δ²`, `u = t + t⁻¹ - 2`, then
+   `V w = 1 - y` with `y = u² (u + 3) w`, `y t² (t + 1)² = (t - 1)⁴ (t² + t + 1)` and `4 y = 3 u² + u³ w`.
    A function `F(T) = log (G(T) / δ^|T|)` is additive on disjoint sets where `G` is multiplicative and not zero. Let `G` be a
-   function that is `dᵏ` on every proper subset of `k` strands, and `d V` on all three, where `d² = t + 2 + t⁻¹` and `V` is the
-   Jones polynomial of the Borromean rings. Then the connected part of `F(T) = log (G(T) / d^|T|)` is `log (1 - y)`, with `y` in
-   its three forms.
+   function that is `dᵏ` on every proper subset of `k` strands, and `d V` on all three, where `d² = t + 2 + t⁻¹`. Then the connected
+   part of `F(T)` is `log (1 - y)`, with `y` in its three forms.
 9. With `u = t + t⁻¹ - 2`, the condition `y < 1` is `u³ + 3u² < u + 4`. It holds for `0 ≤ u ≤ 1`. There is `u₀` between `1` and `2` with
    `V > 0` for `u < u₀`, `V = 0` for `u = u₀`, and `V < 0` for `u > u₀`.
 10. For `u ≤ 1` the bounds of the page hold, the connected part is `0` at `t = 1`, and it is negative for every other `t > 0`. -/
@@ -59,9 +61,14 @@ theorem virtual_subword_remark_every_item :
       (∀ a b, a ≠ b → connected F {a, b} = F {a, b} - F {a} - F {b} + F ∅) ∧
       ∀ T₁ T₂ : Finset ι, Disjoint T₁ T₂ → T₁.Nonempty → T₂.Nonempty → (∀ U ⊆ T₁ ∪ T₂, F U = F (U ∩ T₁) + F (U ∩ T₂)) →
         connected F (T₁ ∪ T₂) = 0) ∧
-    ((∀ {R : Type*} [CommRing R] (t : Rˣ), t + ↑t⁻¹ + pairTrace ((burau0 t * (burau1 t)⁻¹) ^ 3) =
-        -(t : R) ^ 3 + 3 * t ^ 2 - 2 * t + 4 - 2 * ↑t⁻¹ + 3 * (↑t⁻¹ : R) ^ 2 - (↑t⁻¹ : R) ^ 3 ∧
-        (t : R) + ↑t⁻¹ + pairTrace (1 : Equiv.Perm (R × R)) = t + 2 + ↑t⁻¹) ∧
+    ((∀ {R : Type*} [CommRing R] (s : Rˣ), (∃! V : LinkCarrier.BraidClosure → R, LinkCarrier.IsJones s V) ∧
+        (∀ V : LinkCarrier.BraidClosure → R, LinkCarrier.IsJones s V → V (LinkCarrier.close ⟨2, BorromeanJones.bor⟩) =
+          -(s ^ 2 : R) ^ 3 + 3 * (s ^ 2 : R) ^ 2 - 2 * s ^ 2 + 4 - 2 * (↑s⁻¹ : R) ^ 2 + 3 * ((↑s⁻¹ : R) ^ 2) ^ 2 -
+            ((↑s⁻¹ : R) ^ 2) ^ 3) ∧
+        ∀ (t : Rˣ) (u w : R), u = t + ↑t⁻¹ - 2 → w * (u + 4) = 1 →
+          w * (-(t : R) ^ 3 + 3 * t ^ 2 - 2 * t + 4 - 2 * ↑t⁻¹ + 3 * (↑t⁻¹ : R) ^ 2 - (↑t⁻¹ : R) ^ 3) = 1 - w * (u ^ 2 * (u + 3)) ∧
+          w * (u ^ 2 * (u + 3)) * (t ^ 2 * (t + 1) ^ 2) = (t - 1) ^ 4 * (t ^ 2 + t + 1) ∧
+          4 * (w * (u ^ 2 * (u + 3))) = 3 * u ^ 2 + w * u ^ 3) ∧
       ∀ {ι : Type*} [DecidableEq ι] (d : ℝ) (G : Finset ι → ℝ) (T₁ T₂ : Finset ι), d ≠ 0 → Disjoint T₁ T₂ → G (T₁ ∪ T₂) = G T₁ * G T₂ →
         G T₁ ≠ 0 → G T₂ ≠ 0 →
           Real.log (G (T₁ ∪ T₂) / d ^ (T₁ ∪ T₂).card) = Real.log (G T₁ / d ^ T₁.card) + Real.log (G T₂ / d ^ T₂.card)) ∧
@@ -87,7 +94,9 @@ theorem virtual_subword_remark_every_item :
     fun f u y v => by simp, ⟨fun a b h => ?_, by decide, by decide⟩,
     ⟨fun {n} A w => ⟨writhe_split A w 1, fun q => ⟨?_, ?_⟩⟩, by decide, by decide⟩,
     fun A w h => ?_, ⟨by decide, by decide +kernel, by decide +kernel, burau_braid, fun h => ?_⟩,
-    fun F => ⟨fun a b => connected_pair F, fun T₁ T₂ d h1 h2 h => connected_split F d h1 h2 h⟩, ⟨fun t => ⟨borromean_burau_trace t, ?_⟩,
+    fun F => ⟨fun a b => connected_pair F, fun T₁ T₂ d h1 h2 h => connected_split F d h1 h2 h⟩, ⟨fun s => ⟨LinkCarrier.existsUnique_isJones s,
+      fun V hV => BorromeanJones.jones_bor hV,
+      fun t u w hu hw => BorromeanJones.ratio_forms t hu hw⟩,
       fun d G T₁ T₂ hd hT h h1 h2 => ?_⟩, ?_, ⟨fun u hu => ⟨?_, fun h1 => ?_⟩, ?_⟩, ?_⟩
   · have := h x (y * x)
     rw [← this]; group
@@ -105,7 +114,6 @@ theorem virtual_subword_remark_every_item :
   · have := congrArg (fun p : Equiv.Perm (ℚ × ℚ) => p (1, 0)) h
     simp [pow_succ, burau0, burau1, Equiv.Perm.mul_apply, Equiv.Perm.inv_def] at this
     norm_num at this
-  · simp [pairTrace]; ring
   · rw [h, card_union_of_disjoint hT, pow_add, mul_div_mul_comm,
       Real.log_mul (div_ne_zero h1 (pow_ne_zero _ hd)) (div_ne_zero h2 (pow_ne_zero _ hd))]
   · intro t d u y V G ht hd hu hy hV hG hG3

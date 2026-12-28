@@ -138,17 +138,6 @@ def burau1 {R : Type*} [CommRing R] (t : Rˣ) : Perm (R × R) where
   left_inv v := by ext <;> simp [mul_sub]
   right_inv v := by ext <;> simp [mul_sub]
 
-/-- The trace of a map of pairs, for a linear map the usual one. -/
-def pairTrace {R : Type*} [CommRing R] (f : Perm (R × R)) : R := (f (1, 0)).1 + (f (0, 1)).2
-
-/-- Jones's value `t + t⁻¹ + tr ψ` of a closed three-strand braid of writhe zero, at the word `(σ₀σ₁⁻¹)³`. -/
-theorem borromean_burau_trace {R : Type*} [CommRing R] (t : Rˣ) :
-    t + ↑t⁻¹ + pairTrace ((burau0 t * (burau1 t)⁻¹) ^ 3) =
-      -(t : R) ^ 3 + 3 * t ^ 2 - 2 * t + 4 - 2 * ↑t⁻¹ + 3 * (↑t⁻¹ : R) ^ 2 - (↑t⁻¹ : R) ^ 3 := by
-  have h : (t : R) * ↑t⁻¹ = 1 := t.mul_inv
-  simp [pairTrace, pow_succ, Perm.mul_apply, Perm.inv_def, burau0, burau1]
-  linear_combination 2 * h
-
 theorem burau_braid {R : Type*} [CommRing R] (t : Rˣ) : burau0 t * burau1 t * burau0 t = burau1 t * burau0 t * burau1 t := by
   ext v <;> simp [burau0, burau1] <;> ring
 
