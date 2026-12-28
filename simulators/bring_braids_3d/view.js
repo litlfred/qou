@@ -731,7 +731,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           moves = w.given ? simplest(w.given, 1).moves : [],
           tops = moves.filter((m) => m.side === "top").length,
           bots = moves.length - tops,
-          mark = COL.pink;
+          marks = [];
         for (const [k, j] of ends.entries()) {
           const d = r00 + j * step,
             from = made.find((r) => r.pts.some((p) => Math.abs(p[0] - 1) < 1e-9 && Math.abs(p[1] - j) < 1e-6)),
@@ -758,13 +758,33 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
                 const a = a0 + ((a1 - a0) * i) / 40;
                 return [cx + d * Math.cos(a), d * Math.sin(a)];
               });
-          part(arc(Lb, PI / 2, -PI / 2), gone ? mark : c);
+          part(arc(Lb, PI / 2, -PI / 2), c);
           part(
             Array.from({ length: 21 }, (_, i) => [Lb - (2 * Lb * i) / 20, -d]),
             c,
           );
-          part(arc(-Lb, -PI / 2, -1.5 * PI), gone ? mark : c);
+          part(arc(-Lb, -PI / 2, -1.5 * PI), c);
+          // Closing adds an evaluation (a cap) and a coevaluation (a cup) to every strand and no crossing
+          // (rem:braid-closure-physical-reading): a filled dot marks the cap, an open ring the cup. A strand a
+          // Markov move takes away gets larger marks: its cup, its one crossing and its cap are one curl.
+          const R0 = hw * (gone ? 2.6 : 1.8),
+            disc = (x, y, r0, r1) => {
+              const l = [],
+                q = [],
+                col = [];
+              for (let i = 0; i <= 24; i++) {
+                const a = (2 * PI * i) / 24;
+                l.push(E(x + r0 * Math.cos(a), y + r0 * Math.sin(a)));
+                q.push(E(x + r1 * Math.cos(a), y + r1 * Math.sin(a)));
+                col.push([0.08, 0.08, 0.1]);
+              }
+              marks.push({ l, r: q, col });
+            };
+          disc(Lb + d, 0, 0, R0);
+          disc(-Lb - d, 0, R0 * 0.5, R0);
         }
+        // drawn first, so the marks sit over the strands 
+        paths.unshift(...marks.reverse());
       } else if (w.moves && w.moves.length) {
         let top = 0,
           bot = 0;
@@ -1321,7 +1341,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       tell(b);
       const inTile = S.where === "tile";
       $("whereNote").textContent = S.where === "box"
-        ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept and their cap and cup are drawn in pink: remove that strand with its one crossing and the rest is the smaller braid."
+        ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
         : S.dict === "fcc"
         ? "The loops follow sides of the tiling, so this setting does not move them."
         : inTile
