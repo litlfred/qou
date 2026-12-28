@@ -1,6 +1,5 @@
-*Let $\varepsilon \in \mathrm{Der}(A)$ be the
-Reeb infinitesimal
-([Reeb infinitesimal](#def:reeb-epsilon))
+*Let $\varepsilon$ be the
+[Reeb infinitesimal](#def:reeb-epsilon) $1/\omega$
 and let $\delta > 0$ be a standard real number.  Then, inside the
 ordered field $\mathbb{R}(\varepsilon) \subset \mathbf{No}$,*
 
