@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T21:10:05Z",
- "generatedBy": "preview-index.yml run 52386009218",
+ "generatedAt": "2026-12-28T22:02:39Z",
+ "generatedBy": "preview-index.yml run 52394751883",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,40 +12,45 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-project-thread-4gtp9r": {
+   "commit": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
+   "builtAt": "2026-12-28T21:56:49Z",
+   "newPages": 108
+  },
+  "claude-project-thread-ll301m": {
+   "commit": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
+   "builtAt": "2026-12-28T21:52:41Z",
+   "newPages": 90
+  },
+  "claude-project-thread-kgqssd": {
+   "commit": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
+   "builtAt": "2026-12-28T21:52:14Z",
+   "newPages": 87
+  },
+  "claude-project-thread-dhqf0z": {
+   "commit": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
+   "builtAt": "2026-12-28T21:17:18Z",
+   "newPages": 105
+  },
+  "claude-circle-modes-miss-shells": {
+   "commit": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
+   "builtAt": "2026-12-28T21:14:53Z",
+   "newPages": 57
+  },
   "claude-borromean-least-action-2026-12-28": {
    "commit": "198df05f816bd05fafbd908f7a95f198b3e14039",
    "builtAt": "2026-12-28T20:50:40Z",
    "newPages": 59
-  },
-  "claude-project-thread-4gtp9r": {
-   "commit": "877907e3999283a6536e5d82503b05d5605bce6c",
-   "builtAt": "2026-12-28T20:46:26Z",
-   "newPages": 63
   },
   "claude-project-thread-0h1f1l": {
    "commit": "779a67dc1a04d68d3b03fd2466ef892ff4edb3d9",
    "builtAt": "2026-12-28T20:34:25Z",
    "newPages": 103
   },
-  "claude-project-thread-kgqssd": {
-   "commit": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
-   "builtAt": "2026-12-28T20:31:58Z",
-   "newPages": 28
-  },
   "claude-project-thread-5nyo59": {
    "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
    "builtAt": "2026-12-28T20:28:06Z",
    "newPages": 20
-  },
-  "claude-project-thread-ll301m": {
-   "commit": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
-   "builtAt": "2026-12-28T20:17:16Z",
-   "newPages": 36
-  },
-  "claude-project-thread-dhqf0z": {
-   "commit": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
-   "builtAt": "2026-12-28T19:36:20Z",
-   "newPages": 123
   },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
@@ -65,30 +70,333 @@
  },
  "prs": [
   {
-   "number": 20370,
-   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a52f9bb7ed7ad59503ee4dde2ffedb8a856524cb",
-   "branch": "claude/h1e0-layer-spacing-cojh",
-   "updatedAt": "2026-12-28T21:09:37Z",
-   "createdAt": "2026-12-27T02:47:18Z",
+   "number": 21431,
+   "title": "S(u) of the figure-eight knot gives the Chern\u2013Simons invariant: Lean proofs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3d9e0c3627362932c0897dade271cd6f96f13a65",
+   "branch": "claude/project-thread-e5cdx0-nk33",
+   "updatedAt": "2026-12-28T22:01:29Z",
+   "createdAt": "2026-12-28T22:01:24Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
   },
   {
    "number": 20482,
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "a06ea3771d46d4b569767eee68a266edaf77dbba",
+   "head": "ca0fbdfe7faba85ea0efe8e434633f82c5e1bb99",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T21:08:45Z",
+   "updatedAt": "2026-12-28T22:01:12Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21410,
+   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
+   "stage": "draft",
+   "labels": [],
+   "head": "7384e038014aa350f6893e6a9999ef140a5a3178",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2026-12-28T22:00:37Z",
+   "createdAt": "2026-12-28T20:58:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
+   }
+  },
+  {
+   "number": 21423,
+   "title": "Correct wrong claims on six pages, each fully proved in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ef04d62e1b9ce24541891298e602332f3a78a959",
+   "branch": "claude/correct-six-pages-fully-proved-g0novz",
+   "updatedAt": "2026-12-28T22:00:16Z",
+   "createdAt": "2026-12-28T21:43:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21429,
+   "title": "Ideal q-tetrahedron and the figure-eight complement",
+   "stage": "draft",
+   "labels": [],
+   "head": "c5423221135a5585f1865de63927dce76ffbad57",
+   "branch": "claude/project-thread-og7oqt",
+   "updatedAt": "2026-12-28T21:51:17Z",
+   "createdAt": "2026-12-28T21:51:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21425,
+   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
+   "branch": "claude/link-complement-first-homology",
+   "updatedAt": "2026-12-28T21:48:39Z",
+   "createdAt": "2026-12-28T21:48:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21415,
+   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+   "branch": "claude/volume-conjecture-connected-sums-five-two",
+   "updatedAt": "2026-12-28T21:41:12Z",
+   "createdAt": "2026-12-28T21:00:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "338fff6ad661c3d345e85dd6224f0aa65a9b6a2b",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-28T21:40:03Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 21422,
+   "title": "document-intake: name the two paper paths in light and deep terms",
+   "stage": "ready",
+   "labels": [],
+   "head": "ab696488d5c4ed9eb7b7e3fd70e7e24a9c982b1c",
+   "branch": "claude/ingestion-depth-2026-12-28",
+   "updatedAt": "2026-12-28T21:38:05Z",
+   "createdAt": "2026-12-28T21:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMYFvJXWwBGdPcGPF5eXhAAM"
+   }
+  },
+  {
+   "number": 20370,
+   "title": "Layer spacing: the exact FCC layer ladder against conj:layer-spacing-law (qou-cojh)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8b66ff781827a3c090a4280dc45520a1dafbb9ea",
+   "branch": "claude/h1e0-layer-spacing-cojh",
+   "updatedAt": "2026-12-28T21:29:51Z",
+   "createdAt": "2026-12-27T02:47:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21421,
+   "title": "Muon gap: five leads tested, and no map joins the muon and tau words (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9a2eae6d99d803781fd9bb0d7c2aeb24f3e8de6a",
+   "branch": "claude/muon-five-leads",
+   "updatedAt": "2026-12-28T21:28:16Z",
+   "createdAt": "2026-12-28T21:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 21364,
+   "title": "Two particles: interaction, the nucleon bond and the cost of joining",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
+   "branch": "claude/project-thread-dhqf0z",
+   "updatedAt": "2026-12-28T21:26:01Z",
+   "createdAt": "2026-12-28T18:04:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
+   },
+   "preview": "claude-project-thread-dhqf0z"
+  },
+  {
+   "number": 20474,
+   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
+   "stage": "draft",
+   "labels": [],
+   "head": "4544b2327581215bb0d87d6893850f52d2c19e4d",
+   "branch": "claude/project-thread-mdeuy4",
+   "updatedAt": "2026-12-28T21:25:43Z",
+   "createdAt": "2026-12-27T05:36:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
+   }
+  },
+  {
+   "number": 20052,
+   "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d32efe82a6d1e85f9a37bfd16b79256ae3d9ee5c",
+   "branch": "claude/project-thread-l02lr3",
+   "updatedAt": "2026-12-28T21:23:05Z",
+   "createdAt": "2026-12-26T16:29:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
+   },
+   "preview": "claude-project-thread-l02lr3"
+  },
+  {
+   "number": 21403,
+   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "8ec04bb468974545082afb38829745c1ddb1e93a",
+   "branch": "claude/fifteen-pages-traces-duals-g0novz",
+   "updatedAt": "2026-12-28T21:21:50Z",
+   "createdAt": "2026-12-28T20:51:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20390,
+   "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "d80c2722508e65f0a0008ce2bf99aa2ee1b1652e",
+   "branch": "claude/linking-charge-braid-character-2026-12-27",
+   "updatedAt": "2026-12-28T21:20:48Z",
+   "createdAt": "2026-12-27T03:14:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 20476,
+   "title": "Area law at strong coupling for SU_q(3), uniform in q",
+   "stage": "ready",
+   "labels": [],
+   "head": "0f4ce2f4c78d087b94d526922a58b7e7cc918bc2",
+   "branch": "claude/confinement-suq3-instance-2026-12-27",
+   "updatedAt": "2026-12-28T21:19:34Z",
+   "createdAt": "2026-12-27T05:45:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 21408,
+   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
+   "stage": "ready",
+   "labels": [],
+   "head": "319a8976e9f7a75c5be94158566697680b79cab1",
+   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
+   "updatedAt": "2026-12-28T21:18:51Z",
+   "createdAt": "2026-12-28T20:58:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
+   "number": 21374,
+   "title": "Borromean word has least action among linking-free three-braids",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "f4b4bcc3c3a493bd0da27f26af1abdc7371e08c5",
+   "branch": "claude/borromean-least-action-2026-12-28",
+   "updatedAt": "2026-12-28T21:18:17Z",
+   "createdAt": "2026-12-28T18:38:59Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-borromean-least-action-2026-12-28"
+  },
+  {
+   "number": 21406,
+   "title": "Quartet cell share exactly \u00bd: score and wire into the closed-loop rows",
+   "stage": "ready",
+   "labels": [],
+   "head": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
+   "branch": "claude/h1e0-quartet-half-score",
+   "updatedAt": "2026-12-28T21:14:11Z",
+   "createdAt": "2026-12-28T20:57:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPe44wk91h2BTDLJ3dd"
+   }
+  },
+  {
+   "number": 21418,
+   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "18b7ad26a07e0a115bb77ff3bbcb2e8b47eef70e",
+   "branch": "claude/spin-isospin-in-su4",
+   "updatedAt": "2026-12-28T21:13:53Z",
+   "createdAt": "2026-12-28T21:13:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
@@ -107,21 +415,6 @@
    }
   },
   {
-   "number": 20390,
-   "title": "Linking-charge bridge: additivity from a braid character (Lean + audit)",
-   "stage": "ready",
-   "labels": [],
-   "head": "81d15e946e9302e5e620847eaff5052a80d2359c",
-   "branch": "claude/linking-charge-braid-character-2026-12-27",
-   "updatedAt": "2026-12-28T21:05:35Z",
-   "createdAt": "2026-12-27T03:14:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 19765,
    "title": "audit: proton 12, the unit question (docs)",
    "stage": "ready",
@@ -132,21 +425,6 @@
    "createdAt": "2026-12-26T11:11:22Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21374,
-   "title": "Borromean word has least action among linking-free three-braids",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "72cbf1274d070629fbbfabf924b8552580837e6d",
-   "branch": "claude/borromean-least-action-2026-12-28",
-   "updatedAt": "2026-12-28T21:05:07Z",
-   "createdAt": "2026-12-28T18:38:59Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-borromean-least-action-2026-12-28"
   },
   {
    "number": 21360,
@@ -177,81 +455,6 @@
    "branch": "claude/dehn-surgery-torsion",
    "updatedAt": "2026-12-28T21:00:39Z",
    "createdAt": "2026-12-28T21:00:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21415,
-   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "c3a65adeb8c2bf58a8f6e163922f7b691d4b9ea8",
-   "branch": "claude/volume-conjecture-connected-sums-five-two",
-   "updatedAt": "2026-12-28T21:00:31Z",
-   "createdAt": "2026-12-28T21:00:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 21410,
-   "title": "Analyse which network calculations depend on the order",
-   "stage": "draft",
-   "labels": [],
-   "head": "2af0415e43a58547ccdac1205146c70c50ab22d4",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2026-12-28T20:58:42Z",
-   "createdAt": "2026-12-28T20:58:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
-   }
-  },
-  {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0cec30740f9d087e13f3d66781da59586f3c035e",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2026-12-28T20:58:06Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "draft",
-   "labels": [],
-   "head": "484fa39c33afb030fdb4a0f9216d75c3a817f25c",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-28T20:58:03Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21406,
-   "title": "Score quartet rows with cell share exactly \u00bd (probe only)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0948b34c9cca6480cad764443b7b0a0115d540e5",
-   "branch": "claude/h1e0-quartet-half-score",
-   "updatedAt": "2026-12-28T20:57:43Z",
-   "createdAt": "2026-12-28T20:57:43Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -415,7 +618,8 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
+   },
+   "preview": "claude-circle-modes-miss-shells"
   },
   {
    "number": 21369,
@@ -527,24 +731,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21364,
-   "title": "Two particles: interaction, the nucleon bond and the cost of joining",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
-   "branch": "claude/project-thread-dhqf0z",
-   "updatedAt": "2026-12-28T18:21:56Z",
-   "createdAt": "2026-12-28T18:04:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
-   },
-   "preview": "claude-project-thread-dhqf0z"
   },
   {
    "number": 21327,
@@ -1128,24 +1314,6 @@
    }
   },
   {
-   "number": 20052,
-   "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "cc66024b6e0107c839425c47167509e545c64dfa",
-   "branch": "claude/project-thread-l02lr3",
-   "updatedAt": "2026-12-27T18:55:57Z",
-   "createdAt": "2026-12-26T16:29:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
-   },
-   "preview": "claude-project-thread-l02lr3"
-  },
-  {
    "number": 20950,
    "title": "memory/: agent-memory traps and stable facts as KG nodes, tagged by process",
    "stage": "merge",
@@ -1280,21 +1448,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 20474,
-   "title": "The Borromean braid builds every neutral three-braid; tile holonomy and twisted Dirac traces",
-   "stage": "draft",
-   "labels": [],
-   "head": "025514838b1f44bce574549316fed21da046fa2c",
-   "branch": "claude/project-thread-mdeuy4",
-   "updatedAt": "2026-12-27T11:06:54Z",
-   "createdAt": "2026-12-27T05:36:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt7GZn56LgRXmDx59mY"
    }
   },
   {
@@ -1532,27 +1685,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20476,
-   "title": "Area law at strong coupling for SU_q(3), uniform in q",
-   "stage": "ready",
-   "labels": [],
-   "head": "3d87683bf0171bd618540d7032d8ba967943c761",
-   "branch": "claude/confinement-suq3-instance-2026-12-27",
-   "updatedAt": "2026-12-27T05:50:21Z",
-   "createdAt": "2026-12-27T05:45:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1826,27 +1958,6 @@
     "qa": "",
     "build": "",
     "anyFail": true
-   }
-  },
-  {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "39b7951b9ceb73fa43304a0487167b31a96019fb",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-27T04:11:41Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {

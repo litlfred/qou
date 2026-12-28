@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T21:10:05Z",
+  "prov:generatedAtTime": "2026-12-28T22:02:39Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,91 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-project-thread-4gtp9r/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
+      },
+      "slug": "claude-project-thread-4gtp9r",
+      "branch": "claude/project-thread-4gtp9r",
+      "commit": "6f6aa60ea56a44c87550ac035c64dc73de9e8909",
+      "builtAt": "2026-12-28T21:56:49Z",
+      "newPages": 108,
+      "pr": 21360,
+      "title": "The pairing of two particles, and the observation chapter"
+    },
+    {
+      "@id": "./claude-project-thread-ll301m/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-ll301m/_build-record.json"
+      },
+      "slug": "claude-project-thread-ll301m",
+      "branch": "claude/project-thread-ll301m",
+      "commit": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
+      "builtAt": "2026-12-28T21:52:41Z",
+      "newPages": 90,
+      "pr": 21378,
+      "title": "Define the photon as a natural operator, with chart forms in one section"
+    },
+    {
+      "@id": "./claude-project-thread-kgqssd/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-kgqssd/_build-record.json"
+      },
+      "slug": "claude-project-thread-kgqssd",
+      "branch": "claude/project-thread-kgqssd",
+      "commit": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
+      "builtAt": "2026-12-28T21:52:14Z",
+      "newPages": 87,
+      "pr": 21350,
+      "title": "Define intention and observation in the category"
+    },
+    {
+      "@id": "./claude-project-thread-dhqf0z/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-dhqf0z/_build-record.json"
+      },
+      "slug": "claude-project-thread-dhqf0z",
+      "branch": "claude/project-thread-dhqf0z",
+      "commit": "0b37000c197b466557c39ecb792ce6edcb2e9a2f",
+      "builtAt": "2026-12-28T21:17:18Z",
+      "newPages": 105,
+      "pr": 21364,
+      "title": "Two particles: interaction, the nucleon bond and the cost of joining"
+    },
+    {
+      "@id": "./claude-circle-modes-miss-shells/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-circle-modes-miss-shells/_build-record.json"
+      },
+      "slug": "claude-circle-modes-miss-shells",
+      "branch": "claude/circle-modes-miss-shells",
+      "commit": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
+      "builtAt": "2026-12-28T21:14:53Z",
+      "newPages": 57,
+      "pr": 21395,
+      "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count"
+    },
     {
       "@id": "./claude-borromean-least-action-2026-12-28/",
       "@type": [
@@ -52,23 +137,6 @@
       "newPages": 59,
       "pr": 21374,
       "title": "Borromean word has least action among linking-free three-braids"
-    },
-    {
-      "@id": "./claude-project-thread-4gtp9r/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-4gtp9r/_build-record.json"
-      },
-      "slug": "claude-project-thread-4gtp9r",
-      "branch": "claude/project-thread-4gtp9r",
-      "commit": "877907e3999283a6536e5d82503b05d5605bce6c",
-      "builtAt": "2026-12-28T20:46:26Z",
-      "newPages": 63,
-      "pr": 21360,
-      "title": "The pairing of two particles, and the observation chapter"
     },
     {
       "@id": "./claude-project-thread-0h1f1l/",
@@ -88,23 +156,6 @@
       "title": "New chapter: two photons make a particle pair"
     },
     {
-      "@id": "./claude-project-thread-kgqssd/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-kgqssd/_build-record.json"
-      },
-      "slug": "claude-project-thread-kgqssd",
-      "branch": "claude/project-thread-kgqssd",
-      "commit": "733307e8148deaf65d84253cc2cc388ffe9b0d32",
-      "builtAt": "2026-12-28T20:31:58Z",
-      "newPages": 28,
-      "pr": 21350,
-      "title": "Define intention and observation in the category"
-    },
-    {
       "@id": "./claude-project-thread-5nyo59/",
       "@type": [
         "prov:Entity",
@@ -120,40 +171,6 @@
       "newPages": 20,
       "pr": 21352,
       "title": "Particle words: turns, photon vertices, and antiparticles"
-    },
-    {
-      "@id": "./claude-project-thread-ll301m/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-ll301m/_build-record.json"
-      },
-      "slug": "claude-project-thread-ll301m",
-      "branch": "claude/project-thread-ll301m",
-      "commit": "92d142dd16b10aaa4ee075ef3a037d19bd5bf0bd",
-      "builtAt": "2026-12-28T20:17:16Z",
-      "newPages": 36,
-      "pr": 21378,
-      "title": "Define the photon as a natural operator, with chart forms in one section"
-    },
-    {
-      "@id": "./claude-project-thread-dhqf0z/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-dhqf0z/_build-record.json"
-      },
-      "slug": "claude-project-thread-dhqf0z",
-      "branch": "claude/project-thread-dhqf0z",
-      "commit": "cff710590025ffa970e43f00d93c7ac9f1749cdf",
-      "builtAt": "2026-12-28T19:36:20Z",
-      "newPages": 123,
-      "pr": 21364,
-      "title": "Two particles: interaction, the nucleon bond and the cost of joining"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",
