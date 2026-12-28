@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "f28a803a64f61c0681f5068358c425bb62888ff9",
         "evidence": "Items 1-4 match particle_letters: trace comparison, block traces 2+ab and 2+(a+c)(b+d)+abcd, three or more blocks at least 18 (entrywise bound), conjugator for the mirror, image of the full twist is -1. Definition matches HoldsV and HoldsNoV."
+      },
+      {
+        "field_hash": {
+          "md": "6ecb85a370d7",
+          "ts": "155aa4d968b1",
+          "lean": "21f45354ce9a",
+          "lean_statement": "118b1ce7c73f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "51a7d326f376a55f8f1023c434556e7568466701",
+        "evidence": "Items 1-4 match particle_letters. Lean uses the action of B_3 on Z x Z whose values at (1,0),(0,1) are the columns of the matrices R, L of the text; traces 2+ab, 2+(a+c)(b+d)+abcd, bound 18 for three or more blocks, same conjugator, full twist acts as -1."
       }
     ]
   }

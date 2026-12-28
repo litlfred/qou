@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "f28a803a64f61c0681f5068358c425bb62888ff9",
         "evidence": "Items 1-4 match particle_mirrors: exponent-sum homomorphism, writhes 3,3,5,1,2,4,6,8 non-zero, conjugator sigma_0^{-1}Delta for V and its powers, words V^2 and V^3. The closing paragraph on Z and Higgs is a reading and is marked as physics."
+      },
+      {
+        "field_hash": {
+          "md": "2b6f3caa72ed",
+          "ts": "06255f03e042",
+          "lean": "21f45354ce9a",
+          "lean_statement": "118b1ce7c73f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "51a7d326f376a55f8f1023c434556e7568466701",
+        "evidence": "Items 1-4 match particle_mirrors: exponent-sum homomorphism, non-zero writhes, conjugator sigma_0^{-1}Delta for V and its powers, words V^2 and V^3. The closing paragraph on Z and Higgs is a reading marked as physics."
       }
     ]
   }

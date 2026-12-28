@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "f28a803a64f61c0681f5068358c425bb62888ff9",
         "evidence": "Items 1-5 match the five conjuncts of particle_turns: words and mirrors as powers of sigma_0^2 (torusWord2 count), muon/tau/mirrors, electron and positron squares by one use of the braid relation, scalars q^{2k}, q^{-2k} by induction on g^m. No hypothesis is hidden; gi*g=1 is the stated inverse."
+      },
+      {
+        "field_hash": {
+          "md": "6e5b0aff8bec",
+          "ts": "c4963e650039",
+          "lean": "21f45354ce9a",
+          "lean_statement": "118b1ce7c73f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "51a7d326f376a55f8f1023c434556e7568466701",
+        "evidence": "Items 1-5 match the five conjuncts of particle_turns: words and mirrors as powers of sigma_0^2, muon/tau/mirrors, electron and positron squares by one use of the braid relation, scalars q^{2k}, q^{-2k} by induction. gi*g=1 is the stated inverse."
       }
     ]
   }
