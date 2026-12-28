@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T06:46:00Z",
- "generatedBy": "preview-index.yml run 52241938429",
+ "generatedAt": "2026-12-28T06:48:04Z",
+ "generatedBy": "preview-index.yml run 52242154284",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,38 @@
   }
  },
  "prs": [
+  {
+   "number": 21238,
+   "title": "The colour-free projector as the source of the exchange symmetry",
+   "stage": "draft",
+   "labels": [],
+   "head": "46c3061e9e1aeff6b5d3fd22072ae9ad1f051e60",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T06:47:11Z",
+   "createdAt": "2026-12-28T06:47:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21233,
+   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "192c56bee844dd01fc245425b7e95d4ab2acb9a4",
+   "branch": "claude/project-thread-3gjr5m",
+   "updatedAt": "2026-12-28T06:46:47Z",
+   "createdAt": "2026-12-28T06:35:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
+   }
+  },
   {
    "number": 21236,
    "title": "Prove the bounds on an inverse once instead of in 65 files",
@@ -129,23 +161,6 @@
    }
   },
   {
-   "number": 21233,
-   "title": "N28 lists both real forms, SU_q(2) and SU_q(1,1)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "0329b68f76d4306f74feb316adf7948aed00f504",
-   "branch": "claude/project-thread-3gjr5m",
-   "updatedAt": "2026-12-28T06:35:33Z",
-   "createdAt": "2026-12-28T06:35:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5D51DN39cqQszEG1XVnCnj"
-   }
-  },
-  {
    "number": 21196,
    "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
    "stage": "merge",
@@ -206,23 +221,6 @@
    "thread": {}
   },
   {
-   "number": 21191,
-   "title": "One Lean theorem for every item on seven pages: vortex lines, channel ranks, hypercharge glue",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f8cafe6f7c093c580b49e1dd59a3413d79c0d40c",
-   "branch": "claude/seven-pages-vortex-ranks-g0novz",
-   "updatedAt": "2026-12-28T06:23:49Z",
-   "createdAt": "2026-12-28T05:02:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21219,
    "title": "Eight pages: one Lean theorem that states every item (q-heat equation, fibre functors, singlet criterion, tubes, strand count, Hecke at two, hypercharge sign, closure order)",
    "stage": "draft",
@@ -268,41 +266,6 @@
    "thread": {}
   },
   {
-   "number": 21226,
-   "title": "Remove the conjecture that crystal structure fixes the packing density",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "34c6720b4c266a07f0b4a77b26cff1bdc4a3b0ea",
-   "branch": "claude/remove-packing-density-conjecture",
-   "updatedAt": "2026-12-28T06:19:18Z",
-   "createdAt": "2026-12-28T06:19:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21195,
-   "title": "One Lean theorem for every item on six pages: tetrahedron index, figure-eight index, Garside amphichirality",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4bbc4888a72ca28cac83f81cc6b768829681bd68",
-   "branch": "claude/six-pages-tetrahedron-index-g0novz",
-   "updatedAt": "2026-12-28T06:19:15Z",
-   "createdAt": "2026-12-28T05:07:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20776,
    "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
    "stage": "ready",
@@ -315,23 +278,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21197,
-   "title": "Put the pair of Higgs doublets on the strand sets",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "deaf083f29ee56636dd1b0366c8a37d69015b8fa",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T06:12:41Z",
-   "createdAt": "2026-12-28T05:10:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -349,23 +295,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
-   "number": 21193,
-   "title": "One Lean theorem for every item on six pages: Hecke action on Bring's cone, fibre-functor gerbe, colour triality",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e6826db76d509d2b2f20231e64d1a0b2671f9b37",
-   "branch": "claude/six-pages-hecke-gerbe-g0novz",
-   "updatedAt": "2026-12-28T06:09:50Z",
-   "createdAt": "2026-12-28T05:05:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
   },
   {
