@@ -49,7 +49,7 @@ Formalizes over generic commutative counting rings `[CommRing R]` and ordered fi
      `QOU.QuantumUniverse R` (`CategoricalFoundations.lean`).
 
 3. **§3 Clean, Light `QOUModel R` & Canonical Two-Layer Readout (`closedEval` + `fibreTrace`):**
-   - `QOUModel R`: imposes rigidity, non-degenerate Haar pairing `Function.Injective haarPairingMap`
+   - `QOUModel R`: imposes duals for objects with finitely generated projective fibre, non-degenerate Haar pairing `Function.Injective haarPairingMap`
      (`ker τ(ev_A)^♭ = 0`), reduced-adjoint observability, antisymmetric volume `Λ²_R V ≅ 𝟙_ D`
      (proving `transcribed_exteriorSquare_iso_unit`), and local 2-strand chirality
      `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)` (proving `two_strand_braiding_sq_ne_id`).
@@ -745,13 +745,19 @@ def toQUModelFromLegacy {R : Type w} [CommRing R]
 
 /-- **Clean, Light Model of a Quantum Observable Universe (`QOUModel R`):**
 Extends `QUModel R` with rigidity on `D_R`, non-degenerate Haar pairing `ker τ(ev_A)^♭ = 0`,
-reduced-adjoint observability, antisymmetric rank-2 exterior volume `Λ²_R τ(V₀) ≅ 𝟙_ D`, and local
-2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero** Hilbert-space, dagger, or
-unitarity assumptions! -/
+reduced-adjoint observability, a Noetherian vacuum algebra, antisymmetric rank-2 exterior volume
+`Λ²_R τ(V₀) ≅ 𝟙_ D`, and local 2-strand chirality `τ(β_{V₀,V₀}) ≠ τ(β_{V₀,V₀}⁻¹)`. Contains **zero**
+Hilbert-space, dagger, or unitarity assumptions!
+
+Rigidity is asked of the objects whose fibre is finitely generated and projective. No other object can
+have a dual (`MathlibExt.DualizableFibre.finite_of_exactPairing`, `projective_of_exactPairing`), so the
+Hopf–Haar object may have infinite rank. -/
 structure QOUModel (R : Type w) [CommRing R]
     extends QUModel.{u, v, u', v', w} R where
-  /-- Rigidity on the transcribed target category `D_R`. -/
-  [dRigidInst : @RigidCategory D dCatInst dMonInst]
+  /-- **Rigidity:** every object of `D_R` with finitely generated projective fibre has left and right
+  duals. -/
+  rigid : ∀ W : D, Module.Finite R (fibre.obj W) → Module.Projective R (fibre.obj W) →
+    Nonempty (HasLeftDual W) ∧ Nonempty (HasRightDual W)
   /-- Non-degeneracy of the transcribed Haar pairing (`ker τ(ev_A)^♭ = 0`). -/
   haarPairing_nondeg : Function.Injective toQUModel.haarPairingMap
   /-- Reduced adjoint object `Ad(τ A)` in `D_R`. -/
@@ -778,14 +784,26 @@ structure QOUModel (R : Type w) [CommRing R]
     (β_ (transcribe.obj fundamentalSource) (transcribe.obj fundamentalSource)).hom ≫
         exteriorSquareProj =
       (-twistScalarInv) • exteriorSquareProj
+  /-- The transcribed coform `η : 𝟙 ⟶ V ⊗ V`, adjoint to the volume form. -/
+  coform : 𝟙_ D ⟶ transcribe.obj fundamentalSource ⊗ transcribe.obj fundamentalSource
+  coform_snake_left :
+    (λ_ (transcribe.obj fundamentalSource)).inv ≫ coform ▷ transcribe.obj fundamentalSource ≫
+      (α_ _ _ _).hom ≫ transcribe.obj fundamentalSource ◁ (exteriorSquareProj ≫ volumeIso.hom) ≫
+      (ρ_ (transcribe.obj fundamentalSource)).hom = 𝟙 (transcribe.obj fundamentalSource)
+  coform_snake_right :
+    (ρ_ (transcribe.obj fundamentalSource)).inv ≫ transcribe.obj fundamentalSource ◁ coform ≫
+      (α_ _ _ _).inv ≫ (exteriorSquareProj ≫ volumeIso.hom) ▷ transcribe.obj fundamentalSource ≫
+      (λ_ (transcribe.obj fundamentalSource)).hom = 𝟙 (transcribe.obj fundamentalSource)
+  /-- **Observability (b):** the transcribed vacuum algebra `R⟨τ(V)⟩/(τ(η))` is Noetherian. -/
+  vacuumNoetherian :
+    MathlibExt.VacuumAlgebra.IsNoetherianAlg
+      (MathlibExt.VacuumAlgebra.Vac R (MathlibExt.VacuumAlgebra.transcribedCoform fibre coform))
   /-- **Local 2-strand chirality:** the transcribed braiding on `V₀ ⊗ V₀` differs from its inverse. -/
   two_strand_chirality :
     toQUModel.compositeFibre.map (β_ fundamentalSource fundamentalSource).hom ≠
       toQUModel.compositeFibre.map (β_ fundamentalSource fundamentalSource).inv
 
 namespace QOUModel
-
-attribute [instance] QOUModel.dRigidInst
 
 variable {R : Type w} [CommRing R] (M : QOUModel.{u, v, u', v', w} R)
 

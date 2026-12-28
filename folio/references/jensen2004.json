@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jensen2004",
+  "type": "article-journal",
+  "title": "Structure and reactions of quantum halos",
+  "author": [
+    {
+      "family": "Jensen",
+      "given": "A. S."
+    },
+    {
+      "family": "Riisager",
+      "given": "K."
+    },
+    {
+      "family": "Fedorov",
+      "given": "D. V."
+    },
+    {
+      "family": "Garrido",
+      "given": "E."
+    }
+  ],
+  "container-title": "Reviews of Modern Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "76",
+  "page": "215-261",
+  "DOI": "10.1103/RevModPhys.76.215",
+  "URL": "https://doi.org/10.1103/RevModPhys.76.215",
+  "note": "verified 2026-12-27 on the Zhenzhi record (title, authors, pages, DOI) and the APS DOI page (copyright 2004)."
+}

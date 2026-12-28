@@ -683,7 +683,7 @@ theorem OnPModularHecke.not_of_pos_depth
   obtain ⟨x₀, hx₀, _⟩ := @OnPModularHecke.unique_depth_zero_cell p _ Cell _ frobCell (fun _ _ => 1) h 0
   exact one_ne_zero hx₀
 
-/-! ## §8 — Upgraded Kernel 6: `KashaevSurreal` (`conj:kashaev-surreal`, `qou-g4x1` §E) -/
+/-! ## §8 — Upgraded Kernel 6: `KashaevSurreal` (`prop:kashaev-standard-part`, `qou-g4x1` §E) -/
 
 /-- **Unconditional Subleading Remainder Grade & Divergence Theorem (`kashaev-surreal.md` C1 & C2, `0 sorry`):**
 For any infinite `logOmega : K` (`∀ n : ℕ, (n : K) < logOmega`) in the Berarducci–Mantova grade

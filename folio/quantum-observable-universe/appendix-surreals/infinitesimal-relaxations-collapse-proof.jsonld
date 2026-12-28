@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-infinitesimal-relaxations-collapse"
   ],
+  "leanRef": "qou:QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse",
   "text": "infinitesimal-relaxations-collapse-proof.md",
   "provenance": "authored"
 }

@@ -48,7 +48,8 @@ the `3`-dimensional proton `(2,1)` and neutron `(1,2)` weight spaces of `(K^2)^{
 -- Ref: [geer-patureau-mirand-turaev-2009] Lemma 1, Lemma 2, Theorem 3, Lemma 11, Lemma 16, Corollary 17.
 -- Ref: [geer-patureau-mirand-turaev-2013] Lemma 1, Lemma 2, Theorem 3, Lemma 11, Lemma 16, Corollary 17.
 -- Ref: [hadji-morton-2009] Corollary 1.3, Theorem 3.1, Theorem 3.4, Theorem 3.5.
--- Ref: [morton-2001-skein-murphy] Theorem 3.9; [lukac-2001] Lemma 4.1, Theorem 7.2.
+-- Ref: [morton-2001-skein-murphy] Theorem 3.9.
+-- Ref: [lukac-2001] Lemma 4.1, Theorem 7.2.
 -/
 
 namespace QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace

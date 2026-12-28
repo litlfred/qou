@@ -11,7 +11,7 @@ import QOU.Transcendental.Observations.BianeConcentration.SecondMomentBound
 
 Archimedean step: T3 `bianeTheorem2`
 
-Proof of `BianeTheorem2` ([biane2001], Theorem 2). Biane's proof goes through the transition measure
+Proof of `BianeTheorem2` ([biane2000], Theorem 2). Biane's proof goes through the transition measure
 and non-commutative moments. For characters alone the second moment is enough: by Schur's lemma the
 mean square deviation of `χ^λ(ρ)` from `ψ(ρ)` is the average of `ψ(ρ⁻¹ τ ρ τ⁻¹) - |ψ(ρ)|²` over `τ`,
 which `norm_sum_sub_le` bounds by `O(δ + q⁻¹) q^{-|ρ|}`. Chebyshev's inequality for each of the

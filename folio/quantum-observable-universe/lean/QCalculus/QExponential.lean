@@ -445,4 +445,38 @@ theorem qDilogInv_eq_psi :
 
 end Formal
 
+/-- **The series `Ψ_q`, all parts**: the difference equation and its uniqueness, the inverse, the
+finite products, the inversion of `q`, the logarithmic derivative, and the case `q = X`. -/
+theorem formal_q_exponential_psi (A : Type*) [CommRing A] :
+    (∀ q : A, Generic q →
+      (rescale (q ^ 2) (psi q) = (1 + C q * X) * psi q ∧
+        ∀ f : A⟦X⟧, rescale (q ^ 2) f = (1 + C q * X) * f ↔ f = C (constantCoeff f) * psi q) ∧
+      psi q * psiInv q = 1 ∧
+      (∀ N : ℕ, (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) * psi q =
+          rescale (q ^ (2 * N)) (psi q) ∧
+        C (q ^ (2 * N)) ∣ (∏ a ∈ range N, (1 + C q ^ (2 * a + 1) * X)) - psiInv q) ∧
+      X * d⁄dX A (psi q) = psi q * logDerivSeries q ∧
+      ((∀ m : ℕ, 1 ≤ m → ∀ a : A, (m : A) * a = 0 → a = 0) →
+        ∀ f : A⟦X⟧, constantCoeff f = 1 → X * d⁄dX A f = f * logDerivSeries q → f = psi q)) ∧
+    (∀ q : A, (∀ k : ℕ, IsLeftRegular (1 - q ^ (2 * (k + 1)))) → ∀ f g : A⟦X⟧,
+      rescale (q ^ 2) f = (1 + C q * X) * f → rescale (q ^ 2) g = (1 + C q * X) * g →
+        constantCoeff f = constantCoeff g → f = g) ∧
+    (∀ q : Aˣ, Generic (q : A) →
+      (Generic ((q⁻¹ : Aˣ) : A) ∧ psi ((q⁻¹ : Aˣ) : A) = psiInv (q : A) ∧
+        psi (q : A) * psi ((q⁻¹ : Aˣ) : A) = 1) ∧
+      ∀ n : ℕ, (∏ k ∈ range n, ((q : A) ^ (k + 1) - ((q⁻¹ : Aˣ) : A) ^ (k + 1))) *
+        ((-(q : A)) ^ n * invFac (q : A) n) = ((q⁻¹ : Aˣ) : A) ^ (n.choose 2)) ∧
+    (Generic (X : A⟦X⟧) ∧ ∀ n m N : ℕ, m < 2 * N →
+      coeff m (coeff n (∏ a ∈ range N, (1 + C (X : A⟦X⟧) ^ (2 * a + 1) * X))) =
+        coeff m (coeff n (psiInv (X : A⟦X⟧)))) := by
+  refine ⟨fun q h => ⟨⟨rescale_psi h, eq_const_mul_psi h⟩, psi_mul_psiInv h, fun N =>
+      ⟨prod_mul_psi h N, dvd_prod_sub_psiInv h N⟩, theta_psi h, fun ht f h0 hf =>
+        eq_psi_of_logDeriv h (fun n a ha => ht (n + 1) (Nat.succ_pos n) a ha) h0 hf⟩,
+    fun q h f g hf hg h0 => eq_of_rescale h hf hg h0,
+    fun q h => ⟨⟨generic_inv h, psi_inv h, by rw [psi_inv h]; exact psi_mul_psiInv h⟩,
+      fun n => ?_⟩,
+    generic_X A, fun n m N hm => coeff_prod_eq n m N hm⟩
+  have := prod_mul_coeff_psi h n
+  rwa [psi, coeff_mk] at this
+
 end QCalculus.QExponential

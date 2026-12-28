@@ -5,5 +5,5 @@ export default proof({
   of: "prop:vortex-lines-move-with-the-fluid",
   title: "Proof that vortex lines move with an ideal fluid",
   uses: ["prop:vortex-lines-move-with-the-fluid"],
-  lean: { ref: "qou:QOU.FluidDynamics.FrozenVortex.vortexLine_flow" },
+  lean: { ref: "qou:QOU.FluidDynamics.FrozenVortex.vortex_lines_move" },
 });

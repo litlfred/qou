@@ -191,4 +191,26 @@ theorem qHeisenberg_maximal (J : R) :
   have h := qHeisenberg_relation_inv J (0 : R)
   rwa [zero_smul, sub_zero, hbarQ_maximal_uncertainty, mul_one] at h
 
+/-- **The `q`-deformed Heisenberg relation**, every item of `prop:heisenberg-commutator`. `X̂` is
+multiplication by `x`, `P̂ = J D_u` with `x · (D_u f)(x) = f(x) - f(ux)`; then
+`P̂ X̂ - u X̂ P̂ = J (1 - u)` for every `u`, in particular for `u = q⁻¹`; at `q = 1` the two commute, and at
+`u = 0` one has `P̂ X̂ = J`. -/
+theorem heisenberg_commutator_relation (J : R) :
+    (∀ (u : R) (f : R[X]), posOp f = X * f ∧ X * momOp J u f = C J * (f - f.comp (C u * X))) ∧
+    (∀ q : Rˣ, momOp J ((q⁻¹ : Rˣ) : R) ∘ₗ posOp -
+        ((q⁻¹ : Rˣ) : R) • (posOp ∘ₗ momOp J ((q⁻¹ : Rˣ) : R)) =
+      (J * (1 - ((q⁻¹ : Rˣ) : R))) • LinearMap.id) ∧
+    (∀ u : R, momOp J u ∘ₗ posOp - u • (posOp ∘ₗ momOp J u) = (J * (1 - u)) • LinearMap.id) ∧
+    (1 - (((1 : Rˣ)⁻¹ : Rˣ) : R) = 0 ∧
+      momOp J (((1 : Rˣ)⁻¹ : Rˣ) : R) ∘ₗ posOp = posOp ∘ₗ momOp J (((1 : Rˣ)⁻¹ : Rˣ) : R)) ∧
+    ((1 : R) - 0 = 1 ∧ momOp J 0 ∘ₗ posOp = J • (LinearMap.id : R[X] →ₗ[R] R[X])) := by
+  refine ⟨fun u f => ⟨rfl, ?_⟩, qHeisenberg_relation J, qHeisenberg_relation_inv J, ⟨by simp, ?_⟩,
+    sub_zero 1, qHeisenberg_maximal J⟩
+  · change X * (C J * jacksonStep u f) = _
+    rw [mul_left_comm, X_mul_jacksonStep]
+  · have h := qHeisenberg_classical J
+    rw [inv_one, Units.val_one, one_smul, sub_eq_zero] at h
+    rw [inv_one, Units.val_one]
+    exact h
+
 end QOU.ArchimedeanUniverse

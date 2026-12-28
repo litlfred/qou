@@ -10,21 +10,21 @@ import Mathlib.Tactic.Abel
 # Algebraic stratification of the Φ_q tower
 
 Narrative anchor for the Hecke-tower / GS-filtration reformulation of
-the Φ_q tower. The JSJ identification is a separate τ-image conjecture
-(see `phi-q-tower-jsj-bridge`). The algebraic stratification is
-conditional on pentagon ascension only.
+the q-dilogarithm tower. It is conditional on pentagon ascension only.
 
 The mass formula sums over algebraic strata indexed by subsets
 `S ⊆ {0, …, n-2}`, computed entirely within `H_n(R, q)`:
 
   𝔪(ϱ) = ‖tr_M(ρ(β_∅))‖_F
-       + Σ_{|S|=1} Φ_q(‖V̂_S‖_F)
-       + Σ_{|S|=2} z² Φ_q(‖V̂_S‖_F).
+       - Σ_{|S|=1} Li₂^q(-‖V̂_S‖_F)
+       - Σ_{|S|=2} z² Li₂^q(-‖V̂_S‖_F).
 
-No 3-manifold language; everything is a Laurent polynomial in
-`q^{±1/2}` (or, generically, an element of `R = ℚ(q^{1/2})`).  The
-norm `‖·‖_F` is the **Frobenius norm** valued in `R` — *not* the
-Archimedean absolute value.
+No 3-manifold language.  The inputs `V̂_S` are Laurent polynomials in
+`q^{±1/2}`.  The summands are not: the coefficients `1/(m [m]_q)` of
+`Li₂^q` have denominators, the series is infinite, and the Frobenius
+norm needs a square root.  So `R` below is any commutative ring in which
+the caller has these values, such as a completion of `ℚ(q^{1/2})` with
+square roots adjoined, and not the ground ring `ℤ[q^{±1/2}]`.
 
 This stub upgrades the previous `: True := trivial` placeholder to
 a class-axiomatised statement, so the proposition has actual Lean
@@ -50,7 +50,7 @@ universe u
     decomposition of the mass formula by GS-filtration depth.  Caller
     supplies:
 
-    * `R` — ground ring (typically `R ⊇ ℤ[q^{±1/2}]`),
+    * `R` — a commutative ring that contains the values of the summands,
     * `q v : R` with `v² = q`,
     * `frobeniusNorm : R → R` — the categorical Frobenius norm on
       the Hecke algebra,
@@ -70,9 +70,8 @@ universe u
     τ_arch hypothesis. It does depend on pentagon ascension: the field
     `pentagon_ascension` carries the vanishing form, and
     `phi_q_tower_algebraic_stratification_of_regrouping` gives the
-    regrouping form.  Compare
-    `QOU.PhiQJSJ.bridge` (the conjectural Archimedean bridge), which
-    *does* depend on `[VolumeConjecture q]`. -/
+    regrouping form.  The strata are not hyperbolic volumes of the
+    smoothed links: see `TowerTermsNotVolumes.tower_terms_not_volumes`. -/
 class PhiQTowerAlgebraicStratification (R : Type u) [CommRing R] where
   q : R
   v : R

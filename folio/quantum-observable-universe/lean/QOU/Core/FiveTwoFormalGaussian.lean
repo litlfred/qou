@@ -62,7 +62,7 @@ denominator satisfies `(2y + 1)(4y² − 14y + 15) = 23` (`cubic_two_mul_add_one
 unit exactly where `23` is one; `6` is inverted in the Wick coefficients.
 
 -- Ref: [ohtsuki2016] Ohtsuki, On the asymptotic expansion of the Kashaev invariant of the 5₂ knot, Quantum Topol. 7 (2016) 669-735, doi:10.4171/QT/83.
--- Ref: [dimofte-garoufalidis2013] Dimofte, Garoufalidis, The quantum content of the gluing equations, Geom. Topol. 17 (2013) 1253-1315.
+-- Ref: [dimofte-garoufalidis-2013] Dimofte, Garoufalidis, The quantum content of the gluing equations, Geom. Topol. 17 (2013) 1253-1315.
 -/
 
 namespace QOU.Core.FiveTwoFormalGaussian

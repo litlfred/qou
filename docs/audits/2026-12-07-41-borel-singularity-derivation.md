@@ -154,3 +154,35 @@ Borel singularity is a period of the A-polynomial. The table of §4 is otherwise
 Borel transform continues holomorphically up to that position, that it is singular there, that (b)
 is not reached, and the value 3 of the Stokes constant are not proved here. The identification of
 the integral from `α` with the volume of a cone-manifold is cited, not proved in Lean.
+
+## 6. The singularity and the constant 3 are proved (2026-12-28, bean `qou-3jgd`)
+
+The open rows of the table in §4 are now theorems. Paper: `thm:figure-eight-borel-singularity`. Lean:
+`QOU/Transcendental/QCalculus/FigureEightResurgence.lean` and its folder, theorem
+`figureEight_borel_singularity`, with no `sorry` and only the three standard axioms.
+
+**Literature.** Garoufalidis, Gu and Mariño (arXiv 2007.10190, 2012.00062) conjectured the resurgent
+structure. Fantini and Wheeler (arXiv 2410.20973) proved Borel summability for `4₁` and `5₂` with steepest
+descent contours. The route here is different: three sectors, given by the state integral itself and by the
+`q`-series, and Cauchy's formula on their boundary.
+
+**Normalisation.** The variable is `t = b²`, and `J₀(√t) e^{V/(2πt)} ~ ∑ cₙ (−t)ⁿ`. The Borel transform is
+`B(ζ) = ∑ c_{n+1} ζⁿ/n!`, and the first singularity is at `V/π`. In the variable `ħ = 2πt` of §3 this is
+`2V`, the gap `2 Vol(4₁)` of (a).
+
+| Piece of §4 | Status |
+|---|---|
+| Holomorphic until (a) | proved: `B` is holomorphic on `|ζ| < V/π` |
+| (b) is not reached on the principal sheet | proved: the point `V` in `ħ` lies inside the disc where `B` is holomorphic |
+| (c) lies beyond (a) | proved in the form needed: on `|ζ − V/π| < V/π` the only singular part is the one at `V/π` |
+| Stokes constant at (a) | proved: exactly `3` |
+| Leading coefficient | proved: `c₀ = 3^{−1/4}` |
+
+**Why 3.** On the positive axis the two right-hand sectors give `i(J₀ + J₋₁)` and its complex conjugate
+`−i(J₀ + J₁)`. Their difference is `i(2J₀ + J₁ + J₋₁)`, and the `q`-difference equation at the symmetric
+point says `J₁ + J₋₁ = J₀`.
+
+**What stays open.** The further singularities and their constants, and the identification of the whole
+`q`-series `S^±(q)` with Stokes data (GGM Conjecture 10). `5₂` is not treated.
+
+No measured value is used, and no prediction changes.

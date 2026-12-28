@@ -202,4 +202,21 @@ theorem alexanderTorus2_bar_symm (q : R) (n : ℕ) :
   rw [Finset.sum_congr rfl key]
   exact Finset.sum_range_reflect (fun j => (-q : R) ^ j) (2 * n + 1)
 
+/-- **All items of the page**, for `⟨m⟩ = framedQInt q m` and `Δ_m = alexanderTorus2 q m`:
+(1) `⟨n+1⟩ - q⟨n⟩ = Δ_{2n+1}`; (2) `(1 + q) Δ_m = 1 - (-q)^m` and its two odd cases; (3) the palindromic
+form; (4) the cases `n = 1` and `n = 2`. The last part: `⟨n+1⟩ = q⟨n⟩` exactly at the roots of `Δ_{2n+1}`. -/
+theorem framed_q_integer_torus_alexander (q : R) :
+    (∀ n, framedQInt q (n + 1) - q * framedQInt q n = alexanderTorus2 q (2 * n + 1)) ∧
+    ((∀ m, (1 + q) * alexanderTorus2 q m = 1 - (-q) ^ m) ∧
+      ∀ n, (1 + q) * alexanderTorus2 q (2 * n + 1) = 1 + q ^ (2 * n + 1) ∧
+        (1 + q) * (framedQInt q (n + 1) - q * framedQInt q n) = 1 + q ^ (2 * n + 1)) ∧
+    (∀ n, ∑ j ∈ range (2 * n + 1), (-1 : R) ^ j * q ^ (2 * n - j) = alexanderTorus2 q (2 * n + 1)) ∧
+    (framedQInt q 2 - q * framedQInt q 1 = 1 - q + q ^ 2 ∧
+      framedQInt q 3 - q * framedQInt q 2 = 1 - q + q ^ 2 - q ^ 3 + q ^ 4) ∧
+    ∀ n, framedQInt q (n + 1) = q * framedQInt q n ↔ alexanderTorus2 q (2 * n + 1) = 0 :=
+  ⟨framedQInt_sub_eq_alexanderTorus2 q, ⟨one_add_mul_alexanderTorus2 q, fun n =>
+      ⟨one_add_mul_alexanderTorus2_odd q n, one_add_mul_framedQInt_sub q n⟩⟩, alexanderTorus2_bar_symm q,
+    ⟨alexanderTorus2_trefoil q, alexanderTorus2_five_one q⟩,
+    fun n => sub_eq_zero.symm.trans (framedQInt_sub_eq_zero_iff_alexander_root q n)⟩
+
 end QOU.BraidsAndKnots.QIntegerAlexanderTorus

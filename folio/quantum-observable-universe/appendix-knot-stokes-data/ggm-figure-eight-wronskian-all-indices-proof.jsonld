@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-ggm-figure-eight-wronskian-all-indices",
     "papers/quantum-observable-universe/blocks/prop-figure-eight-stokes-leading"
   ],
+  "leanRef": "qou:QCalculus.GGMFigureEight.AllIndices.figure_eight_wronskian_all_indices",
   "text": "ggm-figure-eight-wronskian-all-indices-proof.md",
   "provenance": "authored"
 }

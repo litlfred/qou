@@ -1,4 +1,4 @@
-*Let $K$ be an ordered field and $\Omega_n \ge 0$ in $K$ for $n \ge 0$. Let $\delta, c \ge 0$ in $K$.*
+*Let $K$ be an ordered commutative ring and $\Omega_n \ge 0$ in $K$ for $n \ge 0$. Let $\delta, c \ge 0$ in $K$.*
 
 *(a) If $\Omega_{n+1} \le G\,\Omega_n$ for all $n$ with $G \ge 0$, then $\Omega_n \le G^n\,\Omega_0$.*
 

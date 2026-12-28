@@ -76,8 +76,9 @@ error of the multiplicative integral by a **good** term counted by the `4^k` squ
 said the bad term is "counted by the singular points of the surface map"; that is the
 1-dimensional string case, `:2280`):** in the 2-dimensional case the kite map is linear by
 definition and the bad set is where the connection **forms** `(α, β)` fail to be smooth
-(Def 4.4.12), with `a₀ = 2m` for `m` segments covering their singular locus and `a₁` a *length*
-(Lemma 4.4.13). Smooth forms give no bad set at all. So, precisely:
+(Def 4.4.12), with `a₀ = 0` and `a₁ = 3l` for `l` segments covering their singular locus
+(Lemma 4.4.13; the constants printed in its proof fail for small kites). Smooth forms give
+no bad set at all. So, precisely:
 
 * **the surface of kites is the BULK** of the Stokes estimate, not its surface term;
 * **the surface term is the singular locus**, and `2026-08-30-nonabelian-stokes-and-the-surface-term.md`

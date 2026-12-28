@@ -34,7 +34,7 @@ with `q qi = 1` this file builds the Wess–Zumino covariant action of `U_q(sl�
 
 Ring arithmetic only. No measured value enters.
 
--- Ref: [wesszumino1990] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18B (1990) 302–312
+-- Ref: [wess-zumino1991] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18B (1991) 302–312
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII
 -/
 

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-skew-symmetrised-advection"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.SkewAdvection.skewC_energy",
+  "leanRef": "qou:QOU.FluidDynamics.SkewAdvection.skew_symmetrised_advection",
   "text": "skew-symmetrised-advection-proof.md",
   "provenance": "authored"
 }

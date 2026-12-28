@@ -28,7 +28,7 @@ sign and a power of `t`.
 * `adjointTorsion w ρ e`: the torsion for `t ^ eᵢ Ad ρ(xᵢ)` over the field of rational functions in `t`.
 * `TwistedTorsionDuality`: the statement of Dubois and Yamaguchi, equation (32), for closed braids.
 
--- Ref: [dubois-yamaguchi2012-multivariable-torsion] J. Dubois, Y. Yamaguchi, arXiv:0906.1500, Theorem 14 and
+-- Ref: [dubois-yamaguchi2012] J. Dubois, Y. Yamaguchi, arXiv:0906.1500, Theorem 14 and
 equations (32), (33).
 -/
 

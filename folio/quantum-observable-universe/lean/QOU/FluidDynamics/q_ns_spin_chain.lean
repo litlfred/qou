@@ -14,6 +14,9 @@ in the form
 * `k E = q⁻² E k`, `k F = q² F k` (`tw_fieldPlus`, `tw_fieldMinus`),
 * `(1 − q⁻²)(E F − q² F E) = 1 − k²` (`comm_rel`).
 
+* `D F = q⁴ F D − q²(1 + q²) F`, `D E = q⁻⁴ E D + (1 + q⁻²) E` for `D = E F − q² F E`
+  (`commD_fieldMinus`, `commD_fieldPlus`), which carry the weight also where `q² = 1`.
+
 Starting from a `k`-invariant eigenvector `p` of the Casimir `L = E F` with eigenvalue `λ`
 (for example a little q-Legendre polynomial in `ζ`), the vectors `F^i p` and `E^i p` form the two
 halves of a spin chain:
@@ -22,9 +25,11 @@ halves of a spin chain:
 * `E (F^{i+1} p) = μ_i F^i p` with `μ_i = q^{2i} (λ − λ_i)` (`fieldPlus_chainF`);
 * `F (E^{i+1} p) = ν_i E^i p` with `ν_i = q^{−2i−2} (λ − λ_i)` (`fieldMinus_chainE`);
 
+over any commutative ring, with no hypothesis on `q` beyond being a unit, for `p` killed by
+`D = E F − q² F E`, as every `P(ζ)` is (`commD_ev`),
 where `λ_i = lam q i = [i]_{q⁻²}[i+1]_{q²}` is the Casimir spectrum. So `μ_m = ν_m = 0` when
 `λ = λ_m`. Finally `lap_mul_of_weight` is the Leibniz rule of `L` on a product whose right factor
-is a `k`-weight vector, and `counit_eq_zero_of_chain` says the counit kills `F^i p` and `E^i p`
+is a `k`-weight vector, and `counit_chainF`, `counit_chainE` say the counit kills `F^i p` and `E^i p`
 for `i ≥ 1`.
 
 Everything is algebraic. No empirical value enters any proof. Sorry-free.
@@ -118,6 +123,131 @@ theorem comm_rel (x : OqSU2 R q) :
       smul_neg]
   all_goals (match_scalars; first | ring1 | linear_combination ((q : R) * qiR + 1) * hqq)
 
+/-- `D` commutes with `k`. -/
+theorem commD_tw (x : OqSU2 R q) : commD q (twR x) = twR (commD q x) := by
+  have hqq : (q : R) * q * (qiR * qiR) = 1 := by
+    rw [show (q : R) * q * (qiR * qiR) = ((q : R) * qiR) * ((q : R) * qiR) by ring]; simp
+  have h1 := fieldPlus_tw q (fieldMinus q x)
+  have h2 := tw_fieldMinus q (fieldPlus q x)
+  have h3 : fieldMinus q (twR x) = (qiR * qiR) • twR (fieldMinus q x) := by
+    rw [tw_fieldMinus, smul_smul, mul_comm, hqq, one_smul]
+  rw [commD_apply, commD_apply, h3, map_smul, h1, fieldPlus_tw, map_smul, map_sub, map_smul, h2,
+    smul_smul, mul_comm (qiR * qiR), hqq, one_smul]
+
+/-- `D F = q⁴ F D − q²(1 + q²) F`. No hypothesis on `q`: the relation stays true at `q² = 1`,
+where `k` no longer determines the weight. -/
+theorem commD_fieldMinus (x : OqSU2 R q) :
+    commD q (fieldMinus q x) = ((q : R) ^ 4) • fieldMinus q (commD q x) -
+      ((q : R) ^ 2 * (1 + (q : R) ^ 2)) • fieldMinus q x := by
+  obtain ⟨pa, pb, pg, pd⟩ := fieldPlus_generators (R := R) q
+  obtain ⟨ma, mb, mg, md⟩ := fieldMinus_generators (R := R) q
+  have hqq : (q : R) * qiR = 1 := by simp
+  have key := twistedLeibniz_ext q (AlgHom.id R (OqSU2 R q)) (AlgHom.comp twR tw2)
+    (commD q ∘ₗ fieldMinus q - ((q : R) ^ 4) • (fieldMinus q ∘ₗ commD q) +
+      ((q : R) ^ 2 * (1 + (q : R) ^ 2)) • fieldMinus q) 0
+    (fun f g => by
+      have e1 : ∀ f g : OqSU2 R q, fieldMinus q (f * g) =
+          fieldMinus q f * twR g + f * fieldMinus q g := field_leibniz q 0 0 1
+      have hr := comm_rel q (twR g)
+      have t1 : twR (twR (fieldMinus q g)) =
+          ((q : R) ^ 4) • fieldMinus q (twR (twR g)) := by
+        rw [tw_fieldMinus, map_smul, tw_fieldMinus, smul_smul]; congr 1; ring
+      simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+        LinearMap.comp_apply, AlgHom.comp_apply, AlgHom.id_apply, e1, commD_leibniz, map_add, t1]
+      have h5 : fieldMinus q f * commD q (twR g) =
+          ((q : R) ^ 4) • (fieldMinus q f * commD q (twR g)) -
+          ((q : R) ^ 2 * (1 + (q : R) ^ 2)) •
+            (fieldMinus q f * (twR g - twR (twR (twR g)))) := by
+        have hs : (1 : R) = (q : R) ^ 4 - (q : R) ^ 2 * (1 + (q : R) ^ 2) * (1 - qiR * qiR) := by
+          linear_combination (-((q : R) * qiR + 1) * (1 + (q : R) ^ 2)) * hqq
+        rw [← hr, mul_smul_comm, smul_smul]
+        conv_lhs => rw [← one_smul R (fieldMinus q f * commD q (twR g)), hs, sub_smul]
+      rw [← commD_tw]
+      simp only [mul_add, mul_sub, add_mul, sub_mul, smul_add, smul_sub, smul_mul_assoc,
+        mul_smul_comm] at h5 ⊢
+      linear_combination (norm := module) h5)
+    (fun f g => by simp) ?_ ?_ ?_ ?_ x
+  · have h := key
+    simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+      LinearMap.comp_apply, LinearMap.zero_apply] at h
+    linear_combination (norm := module) h
+  all_goals
+    simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+      LinearMap.comp_apply, LinearMap.zero_apply, commD_apply, pa, pb, pg, pd, ma, mb, mg, md,
+      map_zero, map_neg, map_smul, smul_zero, sub_zero, zero_sub, add_zero, neg_zero]
+  all_goals (try module)
+
+/-- `D E = q⁻⁴ E D + (1 + q⁻²) E`. -/
+theorem commD_fieldPlus (x : OqSU2 R q) :
+    commD q (fieldPlus q x) = (qiR ^ 4) • fieldPlus q (commD q x) +
+      (1 + qiR ^ 2) • fieldPlus q x := by
+  obtain ⟨pa, pb, pg, pd⟩ := fieldPlus_generators (R := R) q
+  obtain ⟨ma, mb, mg, md⟩ := fieldMinus_generators (R := R) q
+  have hqq : (q : R) * qiR = 1 := by simp
+  have key := twistedLeibniz_ext q (AlgHom.id R (OqSU2 R q)) (AlgHom.comp twR tw2)
+    (commD q ∘ₗ fieldPlus q - (qiR ^ 4) • (fieldPlus q ∘ₗ commD q) -
+      (1 + qiR ^ 2) • fieldPlus q) 0
+    (fun f g => by
+      have e1 : ∀ f g : OqSU2 R q, fieldPlus q (f * g) =
+          fieldPlus q f * twR g + f * fieldPlus q g := field_leibniz q 0 1 0
+      have hr := comm_rel q (twR g)
+      have t1 : twR (twR (fieldPlus q g)) = (qiR ^ 4) • fieldPlus q (twR (twR g)) := by
+        rw [tw_fieldPlus, map_smul, tw_fieldPlus, smul_smul]; congr 1; ring
+      simp only [LinearMap.sub_apply, LinearMap.smul_apply,
+        LinearMap.comp_apply, AlgHom.comp_apply, AlgHom.id_apply, e1, commD_leibniz, map_add, t1]
+      have h5 : fieldPlus q f * commD q (twR g) =
+          (qiR ^ 4) • (fieldPlus q f * commD q (twR g)) +
+          (1 + qiR ^ 2) •
+            (fieldPlus q f * (twR g - twR (twR (twR g)))) := by
+        have hs : (1 : R) = qiR ^ 4 + (1 + qiR ^ 2) * (1 - qiR * qiR) := by ring
+        rw [← hr, mul_smul_comm, smul_smul]
+        conv_lhs => rw [← one_smul R (fieldPlus q f * commD q (twR g)), hs, add_smul]
+      rw [← commD_tw]
+      simp only [mul_sub, sub_mul, smul_add, smul_sub, smul_mul_assoc,
+        mul_smul_comm] at h5 ⊢
+      linear_combination (norm := module) h5)
+    (fun f g => by simp) ?_ ?_ ?_ ?_ x
+  · have h := key
+    simp only [LinearMap.sub_apply, LinearMap.smul_apply,
+      LinearMap.comp_apply, LinearMap.zero_apply] at h
+    linear_combination (norm := module) h
+  all_goals
+    simp only [LinearMap.sub_apply, LinearMap.smul_apply,
+      LinearMap.comp_apply, LinearMap.zero_apply, commD_apply, pa, pb, pg, pd, ma, mb, mg, md,
+      map_zero, map_smul, smul_zero, sub_zero, zero_sub, smul_neg, smul_smul, map_neg]
+  all_goals (try (match_scalars; first
+    | ring1
+    | linear_combination (-(((q : R) * qiR + 1) * qiR ^ 2)) * hqq
+    | linear_combination ((((q : R) * qiR + 1) * qiR ^ 2)) * hqq))
+
+/-- `D` kills the Cartan block `R[ζ]`. -/
+theorem commD_ev (P : Polynomial R) : commD q (ev q P) = 0 := by
+  have hz : commD q (zetaB q) = 0 := by
+    obtain ⟨pa, pb, pg, pd⟩ := fieldPlus_generators (R := R) q
+    obtain ⟨ma, mb, mg, md⟩ := fieldMinus_generators (R := R) q
+    obtain ⟨ta, tb, tg, td⟩ := field_twist_generators (R := R) q
+    have hqq : (q : R) * qiR = 1 := by simp
+    have hs : (-((q : R) * q)) * (qiR * qiR) + 1 = 0 := by
+      linear_combination (-((q : R) * qiR + 1)) * hqq
+    have h1 : commD q (β (R := R) q) = (-((q : R) * q)) • β q := by
+      rw [commD_apply, mb, pb, ma, map_zero]
+      exact (zero_sub _).trans (neg_smul (R := R) (M := OqSU2 R q) _ _).symm
+    have h2 : commD q (γ (R := R) q) = γ q := by
+      rw [commD_apply, mg, pd, pg, map_zero, smul_zero, sub_zero]
+    rw [zetaB, commD_leibniz, h1, h2, tg, map_smul, tg, smul_smul, smul_mul_smul_comm]
+    conv_lhs => rw [← one_smul R (β (R := R) q * γ q), smul_smul, ← add_smul]
+    rw [mul_one, hs, zero_smul]
+  have hp : ∀ n : ℕ, commD q (zetaB (R := R) q ^ n) = 0 := by
+    intro n
+    induction n with
+    | zero =>
+      rw [pow_zero, commD_apply, fieldPlus_one, fieldMinus_one, map_zero, map_zero, smul_zero,
+        sub_zero]
+    | succ n ih => rw [pow_succ, commD_leibniz, ih, hz, zero_mul, mul_zero, add_zero]
+  induction P using Polynomial.induction_on' with
+  | add P Q hP hQ => rw [map_add, map_add, hP, hQ, add_zero]
+  | monomial n c => rw [ev_monomial, map_smul, hp, smul_zero]
+
 end General
 
 /-! ## The Leibniz rule of `L = E F` on a weight product -/
@@ -150,7 +280,7 @@ end Leibniz
 
 section Chain
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 local notation "qi" => (((q⁻¹ : Kˣ) : K))
 local notation "tw" => torusScaleAlgHom q q⁻¹ q⁻¹⁻¹
@@ -203,90 +333,97 @@ end Weights
 
 section Counit
 
-/-- The torus `θ_{1,b}` preserves the counit. -/
-theorem counit_torus_one (b : Kˣ) (x : OqSU2 K q) :
-    counit q (torusScaleAlgHom q 1 b x) = counit q x := by
-  have h : (counit q).comp (torusScaleAlgHom q 1 b) = counit q := by
-    apply algHom_ext <;> simp [torusScaleAlgHom, counit, diagCharAlgHom]
-  exact AlgHom.congr_fun h x
-
-variable (p : OqSU2 K q) (hθ : torusScaleAlgHom q 1 q p = p)
-include hθ
-
-theorem torus_chainF (i : ℕ) :
-    torusScaleAlgHom q 1 q (chainF q p i) = (q : K) ^ i • chainF q p i := by
+/-- `F^i (P(ζ)) = (βδ)^i Q(ζ)`. -/
+theorem chainF_ev (P : Polynomial K) (i : ℕ) :
+    ∃ Q : Polynomial K, chainF q (ev q P) i = (β q * δ q) ^ i * ev q Q := by
   induction i with
-  | zero => simpa [chainF_zero] using hθ
+  | zero => exact ⟨P, by rw [chainF_zero, pow_zero, one_mul]⟩
   | succ i ih =>
-    rw [chainF_succ, torus_fieldMinus, ih, map_smul, smul_smul, pow_succ]
-    simp [mul_comm]
+    obtain ⟨Q, hQ⟩ := ih
+    rw [chainF_succ, hQ]
+    clear hQ
+    induction Q using Polynomial.induction_on' with
+    | add Q₁ Q₂ h₁ h₂ =>
+      obtain ⟨S₁, e₁⟩ := h₁; obtain ⟨S₂, e₂⟩ := h₂
+      exact ⟨S₁ + S₂, by rw [map_add, mul_add, map_add, e₁, e₂, map_add, mul_add]⟩
+    | monomial n c =>
+      cases n with
+      | zero =>
+        refine ⟨0, ?_⟩
+        rw [ev_monomial, pow_zero, mul_smul_comm, mul_one, map_smul,
+          BlockLadderNeg.fieldMinus_betaDelta_pow, smul_zero, map_zero, mul_zero]
+      | succ k =>
+        refine ⟨Polynomial.monomial k (c * jk ((q : K) * q) (k + 1)), ?_⟩
+        rw [ev_monomial, mul_smul_comm, map_smul, BlockLadderNeg.fieldMinus_ladder, ev_monomial,
+          mul_smul_comm, smul_smul]
 
-theorem torus_chainE (i : ℕ) :
-    torusScaleAlgHom q 1 q (chainE q p i) = qi ^ i • chainE q p i := by
+/-- `E^i (P(ζ)) = (αγ)^i Q(ζ)`. -/
+theorem chainE_ev (P : Polynomial K) (i : ℕ) :
+    ∃ Q : Polynomial K, chainE q (ev q P) i = (α q * γ q) ^ i * ev q Q := by
   induction i with
-  | zero => simpa [chainE_zero] using hθ
+  | zero => exact ⟨P, by rw [chainE_zero, pow_zero, one_mul]⟩
   | succ i ih =>
-    rw [chainE_succ, torus_fieldPlus, ih, map_smul, smul_smul, pow_succ]
-    simp [mul_comm]
+    obtain ⟨Q, hQ⟩ := ih
+    rw [chainE_succ, hQ]
+    clear hQ
+    induction Q using Polynomial.induction_on' with
+    | add Q₁ Q₂ h₁ h₂ =>
+      obtain ⟨S₁, e₁⟩ := h₁; obtain ⟨S₂, e₂⟩ := h₂
+      exact ⟨S₁ + S₂, by rw [map_add, mul_add, map_add, e₁, e₂, map_add, mul_add]⟩
+    | monomial n c =>
+      cases n with
+      | zero =>
+        refine ⟨0, ?_⟩
+        rw [ev_monomial, pow_zero, mul_smul_comm, mul_one, map_smul,
+          BlockLadder.fieldPlus_alphaGamma_pow, smul_zero, map_zero, mul_zero]
+      | succ k =>
+        refine ⟨Polynomial.monomial k (c * (qi * jk (qi * qi) (k + 1))), ?_⟩
+        rw [ev_monomial, mul_smul_comm, map_smul, BlockLadder.fieldPlus_ladder, ev_monomial,
+          mul_smul_comm, smul_smul]
 
-variable (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
-include hp
+/-- `ε(F^{i+1} P(ζ)) = 0`. -/
+theorem counit_chainF (P : Polynomial K) (i : ℕ) :
+    counit q (chainF q (ev q P) (i + 1)) = 0 := by
+  obtain ⟨Q, hQ⟩ := chainF_ev q P (i + 1)
+  rw [hQ, map_mul, map_pow, map_mul, show counit q (β (R := K) q) = 0 by
+    simp [counit, diagCharAlgHom], zero_mul, pow_succ, mul_zero, zero_mul]
 
-omit hθ in
-theorem q_pow_ne_one (i : ℕ) : (q : K) ^ (i + 1) ≠ 1 := by
-  intro h
-  apply hp i
-  rw [mul_pow, h, one_mul]
-
-/-- `ε(F^{i+1} p) = 0`. -/
-theorem counit_chainF (i : ℕ) : counit q (chainF q p (i + 1)) = 0 := by
-  have h := counit_torus_one q q (chainF q p (i + 1))
-  rw [torus_chainF q p hθ, map_smul, smul_eq_mul] at h
-  have h' : ((q : K) ^ (i + 1) - 1) * counit q (chainF q p (i + 1)) = 0 := by
-    linear_combination h
-  exact (mul_eq_zero.mp h').resolve_left (sub_ne_zero.mpr (q_pow_ne_one q hp i))
-
-/-- `ε(E^{i+1} p) = 0`. -/
-theorem counit_chainE (i : ℕ) : counit q (chainE q p (i + 1)) = 0 := by
-  have h := counit_torus_one q q (chainE q p (i + 1))
-  rw [torus_chainE q p hθ, map_smul, smul_eq_mul] at h
-  have hne : qi ^ (i + 1) ≠ 1 := by
-    intro h1
-    apply q_pow_ne_one q hp i
-    have : (q : K) ^ (i + 1) * qi ^ (i + 1) = 1 := by rw [← mul_pow]; simp
-    rw [h1, mul_one] at this
-    exact this
-  have h' : (qi ^ (i + 1) - 1) * counit q (chainE q p (i + 1)) = 0 := by
-    linear_combination h
-  exact (mul_eq_zero.mp h').resolve_left (sub_ne_zero.mpr hne)
+/-- `ε(E^{i+1} P(ζ)) = 0`. -/
+theorem counit_chainE (P : Polynomial K) (i : ℕ) :
+    counit q (chainE q (ev q P) (i + 1)) = 0 := by
+  obtain ⟨Q, hQ⟩ := chainE_ev q P (i + 1)
+  rw [hQ, map_mul, map_pow, map_mul, show counit q (γ (R := K) q) = 0 by
+    simp [counit, diagCharAlgHom], mul_zero, pow_succ, mul_zero, zero_mul]
 
 end Counit
 
-variable (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1)
-include hp
+/-- The number by which `D` acts on `F^i p`. -/
+theorem commD_chainF (p : OqSU2 K q) (hD : commD q p = 0) (i : ℕ) :
+    commD q (chainF q p i) = (-(PP * jk PP (2 * i))) • chainF q p i := by
+  induction i with
+  | zero => rw [chainF_zero, hD]; simp
+  | succ i ih =>
+    rw [chainF_succ, commD_fieldMinus, ih, map_smul, smul_smul, ← sub_smul]
+    congr 1
+    rw [show 2 * (i + 1) = 2 * i + 1 + 1 by ring, jk_succ', jk_succ']
+    ring
 
-theorem one_sub_ne : 1 - qi * qi ≠ 0 := by
-  intro h
-  apply hp 0
-  have h1 : qi * qi = 1 := by linear_combination -h
-  have := qi_sq_mul q
-  rw [h1, one_mul] at this
-  rw [zero_add, pow_one, this]
-
-omit hp in
-/-- `(1 − q⁻²) q^{2i+2} (λ_{i+1} − λ_i) = q^{4i+4} − 1`. -/
-theorem lam_gap (i : ℕ) :
-    (1 - qi * qi) * PP ^ (i + 1) * (lam q (i + 1) - lam q i) = (PP ^ (i + 1)) ^ 2 - 1 := by
-  have h1 := QLegendreNorm.pow_mul_lam_succ_sub q i
-  have h2 := jk_mul_sub_one PP (2 * i + 2)
-  rw [← h1] at h2
-  linear_combination h2 - PP ^ i * (lam q (i + 1) - lam q i) * qi_sq_mul q
+/-- The number by which `D` acts on `E^i p`. -/
+theorem commD_chainE (p : OqSU2 K q) (hD : commD q p = 0) (i : ℕ) :
+    commD q (chainE q p i) = jk (qi * qi) (2 * i) • chainE q p i := by
+  induction i with
+  | zero => rw [chainE_zero, hD]; simp
+  | succ i ih =>
+    rw [chainE_succ, commD_fieldPlus, ih, map_smul, smul_smul, ← add_smul]
+    congr 1
+    rw [show 2 * (i + 1) = 2 * i + 1 + 1 by ring, jk_succ', jk_succ']
+    ring
 
 section Eigen
 
-variable (p : OqSU2 K q) (hk : torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ p = p) (lamv : K)
+variable (p : OqSU2 K q) (hD : commD q p = 0) (lamv : K)
   (hL : fieldPlus q (fieldMinus q p) = lamv • p)
-include hk hL
+include hD hL
 
 /-- **Lowering then raising along the `F`-chain.** `E (F^{i+1} p) = μ_i F^i p`. -/
 theorem fieldPlus_chainF (i : ℕ) :
@@ -294,13 +431,12 @@ theorem fieldPlus_chainF (i : ℕ) :
   induction i with
   | zero => rw [chainF_succ, chainF_zero, hL, muC, pow_zero, lam_zero, sub_zero, one_mul]
   | succ i ih =>
-    have hc := comm_rel q (chainF q p (i + 1))
-    rw [commD_apply, ← chainF_succ, ih, map_smul, ← chainF_succ, tw_chainF q p hk, map_smul,
-      tw_chainF q p hk, smul_smul] at hc
-    apply smul_right_injective (OqSU2 K q) (one_sub_ne q hp)
-    have g := lam_gap q i
+    have hc := commD_chainF q p hD (i + 1)
+    rw [commD_apply, ← chainF_succ, ih, map_smul, ← chainF_succ] at hc
+    have g := QLegendreNorm.pow_mul_lam_succ_sub q i
+    rw [show 2 * i + 2 = 2 * (i + 1) by ring] at g
     simp only [muC] at *
-    linear_combination (norm := module) hc + g • chainF q p (i + 1)
+    linear_combination (norm := module) hc + (PP * g) • chainF q p (i + 1)
 
 /-- **Raising then lowering along the `E`-chain.** `F (E^{i+1} p) = ν_i E^i p`. -/
 theorem fieldMinus_chainE (i : ℕ) :
@@ -308,26 +444,23 @@ theorem fieldMinus_chainE (i : ℕ) :
   have hr := qi_sq_mul q
   induction i with
   | zero =>
-    have hc := comm_rel q p
-    rw [commD_apply, hL, hk, hk, sub_self] at hc
+    have hc := hD
+    rw [commD_apply, hL] at hc
     rw [chainE_succ, chainE_zero, nuC, zero_add, pow_one, lam_zero, sub_zero]
-    have h0 := (smul_eq_zero.1 hc).resolve_left (one_sub_ne q hp)
-    linear_combination (norm := module) (-(qi * qi)) • h0 - hr • fieldMinus q (fieldPlus q p)
+    linear_combination (norm := module) (-(qi * qi)) • hc - hr • fieldMinus q (fieldPlus q p)
   | succ i ih =>
-    have hc := comm_rel q (chainE q p (i + 1))
-    rw [commD_apply, ih, map_smul, ← chainE_succ, ← chainE_succ, tw_chainE q p hk, map_smul,
-      tw_chainE q p hk, smul_smul] at hc
-    have g := lam_gap q i
-    have h2 : PP ^ (i + 1) * (qi * qi) ^ (i + 1) = 1 := by
-      rw [← mul_pow, mul_comm, hr, one_pow]
-    apply smul_right_injective (OqSU2 K q)
-      (mul_ne_zero (one_sub_ne q hp) (mul_ne_zero q.ne_zero q.ne_zero))
+    have hc := commD_chainE q p hD (i + 1)
+    rw [commD_apply, ih, map_smul, ← chainE_succ, ← chainE_succ] at hc
+    have g := QLegendreNorm.pow_mul_lam_succ_sub q i
+    have h2 : (qi * qi) ^ i * PP ^ i = 1 := by rw [← mul_pow, hr, one_pow]
+    have h3 : (qi * qi) ^ (2 * i + 1) * jk PP (2 * i + 2) = jk (qi * qi) (2 * (i + 1)) :=
+      jk_reverse hr (2 * i + 1)
+    have h4 : (qi * qi) ^ (i + 1) * (lam q (i + 1) - lam q i) = jk (qi * qi) (2 * (i + 1)) := by
+      rw [← h3, ← g]
+      linear_combination (-((qi * qi) ^ (i + 1) * (lam q (i + 1) - lam q i))) * h2
     simp only [nuC] at *
-    linear_combination (norm := module) -hc - ((-((qi * qi) ^ (i + 1) * (qi * qi) ^ (i + 1))) * g
-      + ((1 - qi * qi) * (qi * qi) ^ (i + 1) * (lamv - lam q (i + 1))) * hr
-      + (-(lam q i * (1 - qi * qi) * (qi * qi) ^ (i + 1)) +
-          (1 - qi * qi) * lam q (i + 1) * (qi * qi) ^ (i + 1) -
-          ((qi * qi) ^ (i + 1) * PP ^ (i + 1) + 1)) * h2) • chainE q p (i + 1)
+    linear_combination (norm := module) (-(qi * qi)) • hc -
+      hr • fieldMinus q (chainE q p (i + 1 + 1)) + (qi * qi * h4) • chainE q p (i + 1)
 
 end Eigen
 

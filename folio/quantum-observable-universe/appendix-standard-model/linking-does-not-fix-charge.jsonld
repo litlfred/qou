@@ -22,7 +22,7 @@
     "chirality",
     "linking-number"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.LinkingDoesNotFixCharge.charge_not_function_of_linkSum",
+  "leanRef": "qou:QOU.EightfoldWay.LinkingDoesNotFixCharge.linking_does_not_fix_charge",
   "text": "linking-does-not-fix-charge.md",
   "provenance": "authored"
 }

@@ -37,6 +37,8 @@ export default chapter({
             "chern-simons-exists-proof",
             "complex-volume-rogers",
             "complex-volume-rogers-proof",
+            "complex-volume-finite-volume",
+            "complex-volume-finite-volume-proof",
             "chern-simons-exact-constant",
             "chern-simons-exact-constant-proof",
             "figure-eight-chern-simons-zero",
@@ -182,13 +184,14 @@ export default chapter({
       ],
     }),
     section({
-      title: "Conjectural reformulations",
+      title: "Two reformulations",
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
         "spectral-normal-form",
         "spectral-normal-form-proof",
-        "kashaev-surreal",
+        "kashaev-standard-part",
+        "kashaev-standard-part-proof",
       ],
     }),
     section({

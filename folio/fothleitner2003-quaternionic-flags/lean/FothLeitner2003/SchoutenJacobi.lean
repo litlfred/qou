@@ -21,7 +21,7 @@ rule both sides are determined in `R` by their values on vectors (`jac_of_vec`).
 moves the vector to the front, so three rounds of this reduction bring `P`, `Q`, `R` down to
 vectors, where the identity is the Jacobi identity of `L`.
 
--- Ref: [fothleitner2003, Prop. 3.2], recalled there from [vaisman1994].
+-- Ref: [fothleitner2003] Prop. 3.2, recalled there from [vaisman1994].
 -/
 
 namespace FothLeitner2003.SchoutenLie

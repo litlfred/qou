@@ -73,7 +73,7 @@ solar/galactic patch benchmark):
      deriving the Georgi–Jarlskog factor `-3` (`F11`) from `rank W = 3`.
 
 -- Ref: [bott1954] R. Bott, On torsion in Lie groups, Proc. Natl. Acad. Sci. USA 40 (1954) 586; L. Solomon, The orders of the finite Chevalley groups, J. Algebra 3 (1966) 376
--- Ref: [georgi1979] H. Georgi, Towards a grand unified theory of flavor, Nucl. Phys. B 156 (1979) 126
+-- Ref: [georgi1979-flavor] H. Georgi, Towards a grand unified theory of flavor, Nucl. Phys. B 156 (1979) 126
 -- Ref: [georgi-jarlskog1979] H. Georgi and C. Jarlskog, A new lepton-quark mass relation in a unified theory, Phys. Lett. B 86 (1979) 297
 -- Ref: [dipper-james1986] R. Dipper and G. James, Representations of Hecke algebras of general linear groups, Proc. London Math. Soc. (3) 52 (1986) 20
 -/

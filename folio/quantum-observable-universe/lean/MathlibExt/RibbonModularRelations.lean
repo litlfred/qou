@@ -32,7 +32,7 @@ Such data exist for every modular family over a local ring, in particular over a
 (`IsModularFamily.exists_isModularData`).
 
 -- Ref: [turaev1994] Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter 1994, II.3
--- Ref: [bakalov-kirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
+-- Ref: [bakalovkirillov2001] Bakalov–Kirillov, Lectures on Tensor Categories and Modular
 --   Functors, AMS 2001, §3.1
 -/
 

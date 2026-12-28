@@ -10,7 +10,7 @@ the HOMFLY polynomial of the closure of any signed braid word, so here they are 
 `P(w) ≠ 0`, `mfwWitness` builds the witness with `dmin`, `dmax` the least and greatest
 `v`-exponents of `P(w)`, and `braid_index_bound` is the MFW braid-index bound for that word.
 
--- Ref: [franks-williams1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2
+-- Ref: [franks1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2
 -/
 
 namespace QOU.SchurWeyl.HomflyMFW

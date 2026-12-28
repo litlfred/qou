@@ -24,7 +24,7 @@ import QOU.Observations.Conjectures
 
 Fulfils the owner directive (*"formalize Grothendieck's Period Conjecture in QOU; downstream are
 existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` (`cj21f`, `cj2d5`,
-`cj27e`, `cj3fb`, `cj4df`, `conj:hyperbolic-volume-transcendence`, `conj:kashaev-surreal`) with
+`cj27e`, `cj3fb`, `cj4df`, `conj:hyperbolic-volume-transcendence`, `prop:kashaev-standard-part`) with
 `0 sorry`, **zero `axiom` declarations**, and **zero global instances** (`AGENTS.md` §3b-tax).
 
 ## Summary of Downstream Conditional & Unconditional Discharges (`0 sorry`)
@@ -60,7 +60,7 @@ existing conjectures we can make contingent on it"*) and drains epic `qou-cv7z` 
      `LinearIndependent ℚ ![W.cl3_2pi5, W.cl3_4pi5]`, and
      **`QouInfraDischargesGoncharovZeta5 ℝ ![W.cl3_2pi5, W.cl3_4pi5, W.cl3_4pi5, W.cl3_2pi5]`**.
 
-5. **`conj:kashaev-surreal` (`KashaevSurreal`) + GPC & `SchanuelConjecture` Torsion Logarithm:**
+5. **`prop:kashaev-standard-part` (`KashaevSurreal`) + GPC & `SchanuelConjecture` Torsion Logarithm:**
    - `kashaevSurreal_volume_transcendental_of_gpc`: under `[KashaevSurreal K KnotType kashaevLogModulus vol]`
      and GPC, the surreal standard-part Kashaev volumes at `k41` and `k52` are transcendental and
      irrational over `ℚ`.

@@ -56,7 +56,7 @@ the mate calculus used here (`rightAdjointMate`, `coevaluation_comp_rightAdjoint
 * [turaev1994] V. G. Turaev, *Quantum invariants of knots and 3-manifolds*, de Gruyter 1994, Ch. I.
 * [barrett-westbury1999] J. W. Barrett, B. W. Westbury, *Spherical categories*, Adv. Math. 143
   (1999).
-* [bakalov-kirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
+* [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., *Lectures on tensor categories and modular
   functors*, AMS 2001, Ch. 2.
 -/
 

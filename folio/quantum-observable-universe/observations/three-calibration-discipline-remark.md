@@ -21,8 +21,11 @@ Induction along the 19-link derivation chain. At each step:
   ([jones-markov-trace](#thm:jones-markov-trace)).
 * **Tower.** The mass-tower formula
   ([mass-endomorphism-tower](#ident:mass-endomorphism-tower)) is
-  built from Markov-trace expressions, $\Phi_q$-tower terms, and
-  rational coefficients in $z$ — all in $\mathbb{Q}(q)$.
+  built from Markov-trace expressions and rational coefficients in $z$,
+  which are in $\mathbb{Q}(q)$, and from the terms
+  $-\mathrm{Li}_2^q(-|V|)$, where $V$ is a Markov-trace expression. Such a
+  term is an infinite series in $|V|$ with coefficients in $\mathbb{Q}(q)$.
+  It is dimensionless, but it need not be in $\mathbb{Q}(q)$.
 * **Meson sector.** The orthogonal $\mathrm{Vol}(\mathrm{Hopf}) = 0$
   class supplies the single meson scale $m_\pi$, independent of
   $(m_e, q_0)$ (the Hopf-link complement has zero hyperbolic volume).
@@ -39,15 +42,15 @@ reporting step
 multiplying the dimensionless tower expression to give a value in
 energy units. The composite functional is therefore
 $\mathfrak{m}(X) = m_e^a m_\pi^c \cdot Q_X(q_0)$ with
-$Q_X \in \mathbb{Q}(q_0)$ and $a, c \in \mathbb{Z}_{\geq 0}$.
+$a, c \in \mathbb{Z}_{\geq 0}$ and $Q_X(q_0)$ dimensionless. If $X$ has no
+tower terms, then $Q_X \in \mathbb{Q}(q)$.
 
 The discipline is a **structural assumption**, not a derived result: its
 content is the mass-factorisation hypothesis of the three-calibration
 discipline. What the walk above shows is
 that the assumption is **consistent with** the chain as far as the chain is
 realised.
-The open step along the chain,
-the [phi-q-tower-jsj-bridge](#rem:phi-q-tower-jsj-bridge),
-does not affect the dimensional-discipline statement: every step
-that *is* realised respects $m_e^a m_\pi^c \cdot \mathbb{Q}(q_0)$
-homogeneity, and any future closure of the chain inherits this.
+The chain does not pass through hyperbolic volumes at the tower step:
+[the first terms of the tower are not volumes](#prop:short-smoothings-volume-zero).
+Every step that *is* realised is homogeneous: it is $m_e^a m_\pi^c$ times a
+dimensionless function of $q_0$.

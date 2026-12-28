@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Doubly-magic light-nucleus binding formula: $\\mathfrak{B}(^A_Z\\mathfrak{X}) = \\rho_F \\cdot \\mathfrak{m}_e \\cdot A \\cdot 8G$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
+    "papers/quantum-observable-universe/blocks/def-binding-scale-catalan",
     "papers/quantum-observable-universe/blocks/rem-binding-alpha-shift-extension",
     "papers/quantum-observable-universe/blocks/rem-strutinsky-from-graded-trace"
   ],

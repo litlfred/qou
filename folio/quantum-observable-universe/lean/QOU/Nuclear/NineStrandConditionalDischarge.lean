@@ -126,7 +126,7 @@ and linear trace readouts fail:
 - [jones1987] https://doi.org/10.2307/1971343
 - [schwinger1948] https://doi.org/10.1103/PhysRev.73.416
 - [balasubramanian2017] https://doi.org/10.1007/JHEP04(2017)061
-- [thurston1979] Geometry and Topology of Three-Manifolds, Ch. 7 (Borromean octahedral decomposition)
+- [thurston1978] Geometry and Topology of Three-Manifolds, Ch. 7 (Borromean octahedral decomposition)
 -/
 
 set_option autoImplicit false

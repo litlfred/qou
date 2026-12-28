@@ -14,20 +14,13 @@ Zero `sorry`, zero custom axioms.
 -- Ref: [kassel1995] Kassel, Quantum Groups, Springer GTM 155 (1995), Ch. VI
 -/
 import QOU.Observations.Category6Cal3PionScaleMap
+import MathlibExt.UnitGtOneDichotomy
 
 set_option autoImplicit false
 
 namespace QOU.Observations.DeconfinementRootOrderFromHSq
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- `h = q - q⁻¹` is positive for `q > 1`. -/
-theorem h_pos {q qInv : R} (hinv : q * qInv = 1) (hq : 1 < q) : 0 < q - qInv := by
-  have hq0 : 0 < q := by linarith
-  have hqi : 0 < qInv := by
-    by_contra h; push_neg at h; nlinarith
-  have : qInv < 1 := by nlinarith
-  linarith
 
 /-- `h = q - q⁻¹` is monotone on `q > 1`. -/
 theorem h_mono {a aInv b bInv : R} (ha : a * aInv = 1) (hb : b * bInv = 1)
@@ -53,7 +46,7 @@ theorem lt_of_hSq_lt {qD qDInv qN qNInv xD xN : R}
   by_contra hle
   push_neg at hle
   have hm := h_mono hN hD hN1 hle
-  have hpN := h_pos hN hN1
+  have hpN := UnitGtOneDichotomy.sub_pos_of_one_lt hN hN1
   have : (qN - qNInv) ^ 2 ≤ (qD - qDInv) ^ 2 := by
     have := mul_le_mul hm hm hpN.le (by linarith)
     nlinarith

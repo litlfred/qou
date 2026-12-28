@@ -81,10 +81,9 @@ This appendix does **not**:
 - claim a physical interpretation of non-archimedean values (the
   work is purely mathematical);
 - replace any main-text proof (the paper's results stand without it);
-- solve the Kashaev–Murakami–Murakami volume conjecture (though it offers a
-  reformulation that separates the algebraic from the
-  transcendental parts; see the [Kashaev surreal
-  reformulation](#conj:kashaev-surreal));
+- solve the Kashaev–Murakami–Murakami volume conjecture (its form as
+  [an identity at infinite indices](#prop:kashaev-standard-part)
+  is equivalent to the limit form);
 - construct a canonical Lebesgue-like measure on $\mathbf{No}$
   (it has none; the appendix sidesteps this rather than
   solving it).

@@ -14,7 +14,7 @@ circle is `exp ((2πi c) H)`, with `c` the sum of the enclosed residues. The Car
 `H = (1, -1)`. The residues `0` and `1` give the same element, the identity, while the periods `0`
 and `2πi` have different absolute values. So no function of the multiplicative integral returns
 the absolute value of the period (`no_period_norm_of_holonomy`), and
-`conj:mi-sw-abelianisation` compares group elements.
+`prop:mi-sw-abelianisation` compares group elements.
 
 Archimedean step: T3 no_period_norm_of_holonomy
 

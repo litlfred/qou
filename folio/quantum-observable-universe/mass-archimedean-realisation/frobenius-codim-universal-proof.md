@@ -138,7 +138,7 @@ $\sigma_w$ representing $\varrho$.  This has two consequences:*
 three tiers:*
 
 1. *Vortex-specific: descended $|\mathrm{tr}_M(\sigma_w)|$ and :refterm[brane]{#brane}
-   tower $\sum \Phi_q$.*
+   tower $-\sum_i \mathrm{Li}_2^q(-|\hat V_i|) - z^2 \sum_{i<j} \mathrm{Li}_2^q(-|\hat V_i \hat V_j|)$.*
 2. *Algebra-specific (but vortex-independent): Frobenius
    co-Casimir $\tau(C_{\dim_q}^{(A)})$.*
 3. *Isotope-specific (vortex-dependent but structural):

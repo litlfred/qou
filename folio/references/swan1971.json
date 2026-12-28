@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "swan1971",
+  "title": "Generators and relations for certain special linear groups",
+  "author": [
+    {
+      "family": "Swan",
+      "given": "Richard G."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1971
+      ]
+    ]
+  },
+  "volume": "6",
+  "DOI": "10.1016/0001-8708(71)90027-2",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/0001-8708(71)90027-2",
+  "container-title": "Advances in Mathematics",
+  "note": "verified 2026-12-27 on the MaRDI portal record (title, author, journal, 1971, DOI). Volume 6 is from the Lean site; pages were not checked. The 1968 Bull. AMS 74 announcement with the same title is a different item."
+}

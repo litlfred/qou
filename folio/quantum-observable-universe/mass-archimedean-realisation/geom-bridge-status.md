@@ -3,7 +3,7 @@ A three-layer pathway is conjectured to link the algebraic $Q_8$ trace to the bo
 1. **Algebraic trace:** $\mathrm{tr}(h^2\text{ curvature}) = -12$. (Proved).
 2. **Geometric volume bridge:** $-12 \cdot (2G/3) = -8G$. (Proved).
 3. **Topological volume:** $\mathrm{Vol}(\mathcal{B}_3) = 8G$. (Proved).
-4. **Boundary normalisation:** Division by $-64$ to reach $\kappa = 3/16$. (**Disproved as structural**).
-5. **Categorical alignment:** The fibre functor $\tau$ maps the algebraic Euler count to the geometric volume. (**Open conjecture**).
+4. **Boundary normalisation:** No constant, and no polynomial in $h$, multiplies the algebraic trace into the [Markov trace](#prop:borromean-markov-trace-closed-form) of the braid. (**Proved**, [the convolution between the two traces](#prop:borromean-trace-convolution).)
+5. **Categorical alignment:** The fibre functor $\tau$ maps the algebraic Euler count to the geometric volume. (**Open**).
 
-The constant $-64$ normalization fails at the $h^4$ order, proving the $\Phi_0$ feedback map cannot act by constant scalar division across all orders. The open challenge remains determining whether $\tau$ bridges the algebraic and boundary $h$-expansions via an order-mixing relation, or if the two sides track distinct invariants.
+The two $h$-expansions are related by exactly one convolution, whose kernel has infinite support. At order $h^2$ the algebraic trace has coefficient $-12$ and the Markov trace has coefficient $0$, so the two differ at the first order where the braid enters. What remains open is step 5.

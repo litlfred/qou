@@ -157,4 +157,53 @@ theorem oddDirac_massive_sq {V₀ V₁ : C} (b : BinaryBicone V₀ V₁)
 
 end Categorical
 
+/-- The odd-mass propagator, stated with an inverse `G` instead of a unit. -/
+theorem odd_mass_propagator {R : Type*} [Ring R] (D γ m : R) (hγ : γ * γ = 1)
+    (hodd : D * γ + γ * D = 0) (hD : m * D = D * m) (hm : m * γ = γ * m) :
+    (D + m * γ) * (D + m * γ) = D * D + m * m ∧
+      ∀ G : R, (D * D + m * m) * G = 1 → G * (D * D + m * m) = 1 →
+        (D + m * γ) * ((D + m * γ) * G) = 1 ∧ (D + m * γ) * G * (D + m * γ) = 1 :=
+  ⟨odd_mass_sq hodd hγ hD hm, fun G h1 h2 =>
+    oddPropagator_two_sided hodd hγ hD hm ⟨_, G, h1, h2⟩ rfl⟩
+
+open CategoryTheory CategoryTheory.Limits MathlibExt.OddDirac in
+/-- **The Dirac propagator from the square of the Dirac operator.**
+1. If `D m = m D` and `G` is a two-sided inverse of `D² - m²`, then `(D - m) G` is a two-sided
+   inverse of `D + m`.
+2. If `γ² = 1`, `D γ + γ D = 0` and `m` commutes with `D` and `γ`, then `(D + m γ)² = D² + m²`, and
+   for a two-sided inverse `G` of `D² + m²`, `(D + m γ) G` is a two-sided inverse of `D + m γ`.
+3. The odd Dirac operator `D` of an odd pair on a biproduct, with its grading `γ`, satisfies the
+   hypotheses `γ² = 1` and `D γ + γ D = 0` of part 2 in the endomorphism ring, and
+   `D² = Δ₀ ⊕ Δ₁`. So for a mass `m` commuting with `D` and `γ` and a two-sided inverse `G` of
+   `(Δ₀ ⊕ Δ₁) + m²`, `(D + m γ) G` is a two-sided inverse of `D + m γ`. -/
+theorem dirac_propagator :
+    (∀ {R : Type*} [Ring R] (D m G : R), D * m = m * D →
+      (D * D - m * m) * G = 1 → G * (D * D - m * m) = 1 →
+      (D + m) * ((D - m) * G) = 1 ∧ (D - m) * G * (D + m) = 1) ∧
+    (∀ {R : Type*} [Ring R] (D γ m : R), γ * γ = 1 → D * γ + γ * D = 0 → m * D = D * m →
+      m * γ = γ * m → (D + m * γ) * (D + m * γ) = D * D + m * m ∧
+      ∀ G : R, (D * D + m * m) * G = 1 → G * (D * D + m * m) = 1 →
+        (D + m * γ) * ((D + m * γ) * G) = 1 ∧ (D + m * γ) * G * (D + m * γ) = 1) ∧
+    ∀ {C : Type*} [Category C] [Preadditive C] {V₀ V₁ : C} (b : BinaryBicone V₀ V₁),
+      b.fst ≫ b.inl + b.snd ≫ b.inr = 𝟙 b.pt → ∀ (xPlus : V₀ ⟶ V₁) (xMinus : V₁ ⟶ V₀),
+      let D : End b.pt := oddDirac b xPlus xMinus
+      let γ : End b.pt := grading b
+      let Δ : End b.pt := b.fst ≫ (xPlus ≫ xMinus) ≫ b.inl + b.snd ≫ (xMinus ≫ xPlus) ≫ b.inr
+      γ * γ = 1 ∧ D * γ + γ * D = 0 ∧ D * D = Δ ∧
+      ∀ m : End b.pt, m * D = D * m → m * γ = γ * m →
+        (D + m * γ) * (D + m * γ) = Δ + m * m ∧
+        ∀ G : End b.pt, (Δ + m * m) * G = 1 → G * (Δ + m * m) = 1 →
+          (D + m * γ) * ((D + m * γ) * G) = 1 ∧ (D + m * γ) * G * (D + m * γ) = 1 := by
+  refine ⟨fun D m G h h1 h2 => propagator_two_sided h ⟨_, G, h1, h2⟩ rfl,
+    fun D γ m => odd_mass_propagator D γ m, ?_⟩
+  intro C _ _ V₀ V₁ b htot xPlus xMinus D γ Δ
+  have hγ : γ * γ = 1 := grading_sq b htot
+  have hodd : D * γ + γ * D = 0 := by
+    change grading b ≫ oddDirac b xPlus xMinus + oddDirac b xPlus xMinus ≫ grading b = 0
+    rw [add_comm]; exact oddDirac_anticomm_grading b xPlus xMinus
+  have hD : D * D = Δ := oddDirac_sq b xPlus xMinus
+  refine ⟨hγ, hodd, hD, fun m h1 h2 => ?_⟩
+  rw [← hD]
+  exact odd_mass_propagator D γ m hγ hodd h1 h2
+
 end MathlibExt.DiracPropagator

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-quantum-hodge-square",
     "papers/quantum-observable-universe/blocks/prop-categorical-hodge-star-unique"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.inv_add_inv",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.quantum_hodge_square",
   "text": "quantum-hodge-square-proof.md",
   "provenance": "authored"
 }

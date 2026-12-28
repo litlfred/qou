@@ -81,9 +81,9 @@ companion 85-dps witness as our local proton-pinned ambient patch benchmark.
 
 -- Ref: [deligne-milne1982] P. Deligne & J. S. Milne, Tannakian Categories, LNM 900 (1982), 101–228
 -- Ref: [bourbaki-lie1975] N. Bourbaki, Lie Groups and Lie Algebras, Ch. VIII §13 (C₁ = A₁)
--- Ref: [klein1884] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (1884)
+-- Ref: [klein1884ikosaeder] F. Klein, Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade (1884)
 -- Ref: [kauffman1991] L. H. Kauffman, Knots and Physics, World Scientific (1991)
--- Ref: [franks-williams1987] J. Franks & R. F. Williams, Trans. Amer. Math. Soc. 303 (1987), 97–108
+-- Ref: [franks1987] J. Franks & R. F. Williams, Trans. Amer. Math. Soc. 303 (1987), 97–108
 -- Ref: [morton1986] H. R. Morton, Math. Proc. Camb. Phil. Soc. 99 (1986), 107–109
 -/
 
@@ -297,6 +297,25 @@ theorem not_tannakianPremise_of_finite_or_rank_two :
   · intro gr hPrem
     have h := hPrem.tannakian_symplectic_lie_bound
     omega
+
+/-- **In rank two the symplectic condition is the special linear one**, over every commutative ring:
+the two identities with the trace and the determinant, the two equivalences, and the centraliser of
+`H` among the traceless elements when `2` is not a zero divisor. -/
+theorem symplectic_eq_special_linear {R : Type*} [CommRing R] :
+    ((∀ (A : End2 R) (u v : R × R),
+        omega2 (A.apply u) v + omega2 u (A.apply v) = A.tr * omega2 u v) ∧
+      ∀ (A : End2 R) (u v : R × R),
+        omega2 (A.apply u) (A.apply v) = A.det * omega2 u v) ∧
+    ((∀ A : End2 R, inSp2 A ↔ A.tr = 0) ∧ ∀ A : End2 R, inSp2Group A ↔ A.det = 1) ∧
+    ((∀ x : R, 2 * x = 0 → x = 0) → ∀ A : End2 R, A.tr = 0 →
+      (End2.comp A End2.cartanH = End2.comp End2.cartanH A ↔
+        A = End2.smul A.a11 End2.cartanH)) := by
+  refine ⟨⟨omega2_lie_deriv_eq_tr_mul, fun A => (inSp2Group_iff_det_eq_one A).1⟩,
+    ⟨inSp2_iff_inSl2, fun A => (inSp2Group_iff_det_eq_one A).2⟩, fun h2 A hA => ?_⟩
+  rw [← sp2_cartanH_centralizer_one_param h2 ((inSp2_iff_inSl2 A).2 hA)]
+  simp only [End2.ext_iff, End2.lieBracket, End2.sub, End2.zero, sub_eq_zero]
+  exact ⟨fun ⟨a, b, c, d⟩ => ⟨a.symm, b.symm, c.symm, d.symm⟩,
+    fun ⟨a, b, c, d⟩ => ⟨a.symm, b.symm, c.symm, d.symm⟩⟩
 
 end Sp2Sl2AndTannakianTriage
 

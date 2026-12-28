@@ -39,7 +39,7 @@ and `m+1`.  At the bottom, `Hecke 0 = K`, and `Sym 0` is commutativity of scalar
 Generic `[CommRing K]`; no hypothesis on `q`, `qi` or `z`, no `ℝ`, no division, no field.
 
 -- Ref: [jones1987] https://doi.org/10.2307/1971403 (§5, the Ocneanu trace)
--- Ref: [kasselturaev2008] https://doi.org/10.1007/978-0-387-68548-9 (Thm 4.21)
+-- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9 (Thm 4.21)
 -/
 
 namespace QOU.SchurWeyl.OcneanuTraceAnyRing

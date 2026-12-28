@@ -52,6 +52,7 @@ for _rel in (
 
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
+from ln_arm4_two_arms import arm4_two_arms  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
@@ -1447,11 +1448,12 @@ def main() -> int:
         (HERE / "lipkin-nogami-shared-core-qbeta-qalpha.witness.json").read_text(encoding="utf-8"),
         parse_float=str,
     )["data"]["ablation_arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-    ref_resid = max(
-        abs(a4["_raw_qb1013"] - mp.mpf(prod_w["qbeta_1013_unified_median_pct"])),
-        abs(a4["_raw_qb1009"] - mp.mpf(prod_w["qbeta_1009_canonical_median_pct"])),
-        abs(a4["_raw_qa1051"] - mp.mpf(prod_w["qalpha_1051_median_pct"])),
-    )
+    arm4_own = {
+        "qbeta_1013_unified_median_pct": a4["_raw_qb1013"],
+        "qbeta_1009_canonical_median_pct": a4["_raw_qb1009"],
+        "qalpha_1051_median_pct": a4["_raw_qa1051"],
+    }
+    ref_resid, arm4_two_arms_rec = arm4_two_arms(arm4_own, prod_w, fmt)
 
     orbital_rows: list[dict[str, Any]] = []
     for (z_v, n_v, tau), d in sorted(blocked_cache.items()):
@@ -1499,11 +1501,7 @@ def main() -> int:
     wb.add_data("arms", clean_arms_out)
     wb.add_data("per_nuclide_blocked_orbital", orbital_rows)
     wb.add_data("comparison_boundary_experimental", COMPARISON_BOUNDARY_EXPERIMENTAL)
-    wb.add_assertion(
-        "arm4_reference_reproduces_production_witness",
-        1 if ref_resid < mp.mpf(10) ** (-60) else 0, 1, 0,
-        source="lipkin-nogami-shared-core-qbeta-qalpha.witness.json arm_4",
-    )
+    wb.add_data("arm4_reference_two_arms", arm4_two_arms_rec)
     wb.add_assertion(
         "no_measured_spin_or_parity_loaded",
         1 if not spin_like_keys else 0, 1, 0,

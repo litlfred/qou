@@ -123,7 +123,7 @@
         "rem:mass-endomorphism-tower-phi-q-history"
       ]
     },
-    "conj:mass-tower-coefficient-stratification": {
+    "prop:mass-tower-coefficient-stratification": {
       "derived": [
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ],
@@ -3186,14 +3186,14 @@
     },
     "sec:surreal-appendix-intro": {
       "derived": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ],
       "declared": [],
       "effective": [
-        "conj:kashaev-surreal",
         "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
         "rem:analytic-obstructions"
       ]
     },

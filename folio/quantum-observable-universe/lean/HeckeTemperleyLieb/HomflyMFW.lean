@@ -30,7 +30,7 @@ its Markov parameter `t` (`OcneanuTracePolynomial`), `z = q − qi`, and `ρ` se
 Conjugation invariance (Markov move II) holds because the trace is cyclic at every value of the
 parameter; its polynomial form is not needed for the window and is not stated here.
 
--- Ref: [franks-williams1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2 (Cor. 2.4)
+-- Ref: [franks1987] https://doi.org/10.1090/S0002-9947-1987-0896009-2 (Cor. 2.4)
 -- Ref: [morton1988] https://doi.org/10.1017/S0305004100064057
 -/
 

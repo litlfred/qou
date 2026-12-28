@@ -8,7 +8,7 @@ import BraidKnotOctonion.HabiroElementOfKnot
 By `exists_habiro_element` such an element exists for every knot, so the statement holds without a hypothesis on the knot.
 
 -- Ref: [crew2023] S. Crew, V. Fantini, A. Goswami, R. Osburn, C. Wheeler, *Resurgence, Habiro
--- elements and strange identities*, arXiv:2304.07001v3, Conjecture 1.1 and Corollary 1.5; [habiro2008] Theorem 3.1.
+-- elements and strange identities*, arXiv:2304.07001v3, Conjecture 1.1 and Corollary 1.5; [habiro2008] Section 6.2, formula (6.5).
 
 Archimedean step: T2 costin_garoufalidis_all_torus_knots
 -/
