@@ -8,7 +8,7 @@ priority: high
 tags:
     - cited-result
 created_at: 2026-12-23T17:43:31Z
-updated_at: 2026-12-28T17:40:00Z
+updated_at: 2026-12-28T20:10:00Z
 parent: qou-5vkl
 ---
 
@@ -51,3 +51,7 @@ The missing module isomorphism D ≅ Dist(H) is proved on branch claude/project-
 
 ## 2026-12-28 18:57Z
 Proposition 6.2.13 is proved on the branch of 'Complete the mass theory results, I–P' (session_01Qmmkt4y4ks9fy9jda4aR4p). The PR card follows once the checks pass.
+
+
+## 2026-12-28 20:10Z
+PR #21370 (owner card, DR-3661) merged 19:21Z: Proposition 6.2.13 is proved in Lean, with the module isomorphism.

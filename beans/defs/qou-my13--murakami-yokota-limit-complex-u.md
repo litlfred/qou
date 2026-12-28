@@ -7,7 +7,7 @@ priority: normal
 tags:
     - cited-results
 created_at: 2026-12-27T19:55:00Z
-updated_at: 2026-12-28T17:40:00Z
+updated_at: 2026-12-28T20:10:00Z
 parent: qou-sfms
 ---
 
@@ -55,3 +55,7 @@ Proved in Lean. The owner card for the PR is pending, together with the rest of 
 
 ## 2026-12-28 17:40Z
 PR #21354 (owner card, DR-3660) is with the merge manager. Left: S(u) is the Kirk–Klassen Chern–Simons invariant.
+
+
+## 2026-12-28 20:10Z
+PR #21354 merged 19:21Z. Still open: S(u) is the Kirk-Klassen Chern-Simons invariant.
