@@ -3,8 +3,9 @@
 title: Prove Kuniba–Okado–Yamada Theorem 5 (Γ = Φ) beyond type A2, starting with C2
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-28T16:54:52Z
-updated_at: 2026-12-28T16:54:52Z
+updated_at: 2026-12-28T20:02:16Z
 parent: qou-5vkl
 ---
 
@@ -12,3 +13,8 @@ Split from qou-w2k8 (PR 21332). koy_gamma_eq_phi proves arXiv 1302.6298v3 Theore
 
 ## 2026-12-28 16:55Z claimed
 Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo).
+
+
+
+## 2026-12-28 20:02Z
+Theorem 5 is proved for every type in the paper (A to G), over a commutative ring, in litlfred/qou#21393. The owner approved it, and it lands after the Lean 4.35 port. Close this bean only when the PR merges.

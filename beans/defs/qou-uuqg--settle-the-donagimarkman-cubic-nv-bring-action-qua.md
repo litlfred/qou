@@ -1,11 +1,11 @@
 ---
 # qou-uuqg
 title: Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T16:02:55Z
-updated_at: 2026-12-28T16:54:52Z
+updated_at: 2026-12-28T20:02:15Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,8 @@ The prefactor 120 stays open under qou-5lib.
 
 ## 2026-12-28 16:55Z
 The owner approved it: litlfred/qou#21329.
+
+
+
+## 2026-12-28 20:02Z: litlfred/qou#21329 merged
+Closed.

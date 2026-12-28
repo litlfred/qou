@@ -1,11 +1,11 @@
 ---
 # qou-juij
 title: Settle the surreal-appendix premises (Conway/Ehrlich/Robinson/Kashaev) and the Reeb ε premises
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-28T13:27:34Z
-updated_at: 2026-12-28T16:02:54Z
+updated_at: 2026-12-28T20:02:15Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,8 @@ Close this bean when the PR merges.
 
 ## 2026-12-28 16:03Z
 The owner approved it: litlfred/qou#21311 is ready and with the merge manager.
+
+
+
+## 2026-12-28 20:02Z: litlfred/qou#21311 merged
+Closed.
