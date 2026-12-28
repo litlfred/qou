@@ -16,6 +16,8 @@ export default remark({
   uses: [
     "prop:categorical-mass-markov",
     "def:categorical-action",
+    "def:three-calibration-discipline",
+    "def:f-bor-borromean-observable",
   ],
   tags: [
     "calibration",
@@ -28,6 +30,7 @@ export default remark({
     "named-reading",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "The CAL-2 row, the equation solved for $q_0$ and the sentences that depend on them now use the proton ratio (owner card tap 2026-12-27 23:19:14Z, verbatim \"Fix both, merge when checks pass\", on \"Make both calibration pages say CAL 2 uses the proton?\"). The muon relation stays as the alternative pin on hold. The CODATA-2018 muon literal discussed in the 2026-09-05 note is gone from the table. No computed number changes." },
     { kind: "note", date: "2026-12-04", body: "Named reading (owner tap 2026-12-04 23:25Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMAYP92djTURCH7WfpE4ZMk4, \"Yes, as a named reading\"): the factor $a = 2$ in the proton pin is a theorem plus one named reading. Theorem: $\\mathrm{Vol}(M_V) = 2\\,\\mathrm{Vol}(4_1)$ for the mapping torus $M_V$ of the letter $V = \\sigma_1\\sigma_2^{-1}$ (closure$(V)\\cup$axis $=$ m203; algebraic half in Lean, `QOU/MassTheory/MappingTorusLetterVolume.lean`, PR #11608). Named reading: the pin's volume factor is the per-letter mapping-torus volume $\\mathrm{Vol}(M_V)$. No number changes; the $q^{-3}$ normaliser and the fitted $12$ are untouched." },
     { kind: "caveat", date: "2026-12-04", body: "Fitted input (owner ruling 2026-12-04, \"Label as fitted; derive later\"): the active proton pin $m_p/m_e = 2(\\mathrm{Vol}(4_1)/\\hbar_q^2)F_{\\mathrm{Bor}}(q) - 12$ carries the offset $12$ as a fitted input beside CAL-1/2/3; it is not derived (the factor $2$ and the $q^{-3}$ normaliser are asserted readings). $q_0$ keeps its value. Derivation is tracked in bean `qou-694w`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ; see [rem:breit-wheeler-vertex](#rem:breit-wheeler-vertex)" },

@@ -3,12 +3,13 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:ihara-euler-product",
   title: "The Euler product of the Ihara zeta function",
-  lean: { ref: "qou:IharaBass.Graph.ihara_euler_product" },
+  lean: { ref: "qou:IharaBass.euler_product" },
   uses: ["prop:ihara-bass-formula", "prop:hashimoto-trace-walk-count", "prop:ihara-newton-identities"],
   cites: ["ihara1966", "bass1992"],
   tags: ["brings-surface", "ihara-zeta", "non-backtracking", "euler-product", "determinant"],
   proofs: ["prf:ihara-euler-product"],
   authorNotes: [
+    { kind: "status", date: "2026-12-27", body: "Bean qou-olta. lean.ref now names one theorem that states every item, in lean/MathlibExt/IharaBass/EulerStatements.lean; no sorry, standard axioms only." },
     {
       kind: "status",
       date: "2026-12-27",

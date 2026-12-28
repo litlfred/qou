@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Mathematical content of \"isospin\": the Z/2 grading of any Frobenius spin involution",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance"
+    "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance",
+    "papers/quantum-observable-universe/blocks/def-nuclear-isospin"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-spin-involution-lp-dual-invariance",
   "text": "spin-involution-lp-dual-invariance-interpretation.md",

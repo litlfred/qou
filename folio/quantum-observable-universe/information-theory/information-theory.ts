@@ -173,7 +173,8 @@ export default chapter({
       label: "sec:speed-of-light",
       blocks: [
         "speed-of-light-intro",
-        "braid-boost-inertial-equivalence",
+        "braid-inertial-mass",
+        "braid-inertial-mass-routes",
         "braid-rest-energy",
         "braid-rest-energy-proof",
         "mass-energy-equivalence-proof",
