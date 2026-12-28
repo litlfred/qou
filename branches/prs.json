@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T04:45:36Z",
- "generatedBy": "preview-index.yml run 52226330905",
+ "generatedAt": "2026-12-28T04:47:47Z",
+ "generatedBy": "preview-index.yml run 52226566126",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,18 @@
   }
  },
  "prs": [
+  {
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c546b2a36444fa75bdb25a06793b3024f8f7294f",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T04:46:14Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21179,
    "title": "A constant correction to the ideal gas law needs a power law in the site count",
@@ -218,38 +230,6 @@
    }
   },
   {
-   "number": 21178,
-   "title": "The volume conjecture at infinite indices: a theorem in place of the surreal restatement",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "61252190a1631c60313ffdcfc5789276ac44e970",
-   "branch": "claude/kashaev-standard-part",
-   "updatedAt": "2026-12-28T04:23:32Z",
-   "createdAt": "2026-12-28T04:23:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21131,
-   "title": "The closure of sigma_1 sigma_2 is the unknot, not the trefoil",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5fa2d5c7c0e3562af4510faf17e77948665ae0c2",
-   "branch": "claude/unknot-closure-g0novz",
-   "updatedAt": "2026-12-28T04:22:57Z",
-   "createdAt": "2026-12-28T01:58:37Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21091,
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
    "stage": "ready",
@@ -278,18 +258,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
    }
-  },
-  {
-   "number": 21168,
-   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2a9be24b521b3bdfd4c16ae91eebd24a33a89c17",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T04:09:26Z",
-   "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21154,
