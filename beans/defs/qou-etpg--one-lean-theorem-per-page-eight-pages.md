@@ -2,7 +2,7 @@
 # qou-etpg
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: eight pages (Haar energy budget for every q > 0, enstrophy bounds, vacuum moments, half twist, twisted Dolbeault)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -25,3 +25,5 @@ Read at 27c15f836c. Signed, no clause. The eight theorems were compared with the
 - **Haar energy budget, (d).** `fieldPlus_compactStar` is the relation X₊(x*) = −T((X₋x)*) of the written proof. It gives X₊u = −q⁻²(X₋u)* and with it the sign for every q > 0, q ≠ 1. The old hypothesis, q the inverse of a square, is gone.
 - **Enstrophy step bounds.** No step divides, so an ordered commutative ring is enough; the four older theorems keep their statements.
 - **Photon gauge, item 1.** The universal property is the right reading of "in H₃(R, q)". The algebra given by the generators and relations lives in the universe of R, so testing against that universe is no restriction. The hypothesis is used once, for the map to the regular representation.
+
+2026-12-28: merged, PR #21153.
