@@ -16,4 +16,4 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21134.
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items; all compile, axioms at most propext, Classical.choice, Quot.sound. The triad sign law no longer assumes a field or q² ≠ 1.
-- [ ] Second reading; owner card; merged.
+- [ ] Second reading (head 7717cbd337); owner card; merged.
