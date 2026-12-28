@@ -789,7 +789,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         return { dessin: true, legs: d && d.legs, strands: g.strands };
       }
       // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
-      const box = S.where === "box",
+      const flag = S.where === "flag",
+        box = S.where === "box" || flag,
         shown = box && w.given ? { ...w.given, title: w.title } : w,
         comp = components(shown),
         colour = strandColour(shown, comp),
@@ -803,7 +804,29 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       const Lb = 0.3,
         r00 = 0.07,
         E = (x, y) => B.polar(Math.hypot(x, y), Math.atan2(y, x));
-      if (box) {
+      // On the flag triangles (the owner's proposal, drawn as asked, not derived): the braid runs along one side of
+      // the tile, from corner A to corner B; each strand closes by a spoke from B in to the centre and a spoke from
+      // the centre out to A. Strand j sits on its own nested triangle, all of them meeting at the centre.
+      // Positions are in the Klein model of the tile, where the sides and spokes are straight.
+      const K0 = Math.tanh(B.outR),
+        fS = (j) => 0.95 - (0.22 * j) / Math.max(1, n - 1 || 1),
+        fA = (j) => (PI / 5) * (0.96 - (0.3 * j) / Math.max(1, n - 1 || 1)),
+        KL = (x, y) => {
+          const z = 1 / Math.sqrt(Math.max(1e-9, 1 - x * x - y * y));
+          return [x * z, y * z, z];
+        },
+        flagPt = (u, j) => {
+          const r = fS(j) * K0,
+            a = fA(j);
+          return [r * Math.cos(a), r * Math.sin(a) * (2 * u - 1)];
+        };
+      if (flag) {
+        const x0 = flagPt(0, 0)[0],
+          x1 = flagPt(0, Math.max(1, n - 1))[0];
+        step = (n > 1 ? (x0 - x1) / (n - 1) : 0.12) / (1 - x0 * x0);
+        colLen = Math.acosh(-B.lor(KL(...flagPt(0, 0)), KL(...flagPt(1, 0)))) / st.n;
+        at = (u, j) => KL(...flagPt(u, j));
+      } else if (box) {
         step = Math.min(0.12 * sp, 0.26 / Math.max(1, n - 1));
         colLen = (2 * Lb) / st.n;
         at = (u, j) => E(-Lb + 2 * Lb * u, r00 + j * step);
@@ -885,7 +908,55 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       }
       // Each strand the Markov moves removed is drawn as what it became: a small loop on the strand next to it,
       // a cap and a cup joined by the one crossing it had, at the seam where the word closes up.
-      if (box) {
+      if (flag) {
+        const ends = [...new Set(seamJ.map((j) => +j.toFixed(6)))].sort((a, b) => a - b),
+          marks = [],
+          kw = hw * (1 - K0 * K0 * 0.6),
+          part = (pts, cc, out) => {
+            const l = [],
+              q = [],
+              col = [];
+            pts.forEach((p, i) => {
+              const a = pts[Math.max(0, i - 1)],
+                b2 = pts[Math.min(pts.length - 1, i + 1)],
+                dx = b2[0] - a[0],
+                dy = b2[1] - a[1],
+                m = Math.hypot(dx, dy) || 1;
+              l.push(KL(p[0] + (dy / m) * kw, p[1] - (dx / m) * kw));
+              q.push(KL(p[0] - (dy / m) * kw, p[1] + (dx / m) * kw));
+              col.push(cc);
+            });
+            out.push({ l, r: q, col });
+          },
+          seg = (a, b) => Array.from({ length: 31 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / 30, a[1] + ((b[1] - a[1]) * i) / 30]),
+          disc = (x, y, r0, r1) => {
+            const pts = [];
+            for (let i = 0; i <= 24; i++) {
+              const a = (2 * PI * i) / 24;
+              pts.push([x + ((r0 + r1) / 2) * Math.cos(a), y + ((r0 + r1) / 2) * Math.sin(a)]);
+            }
+            const save = kw;
+            part(pts, [0.08, 0.08, 0.1], marks);
+            return save;
+          };
+        for (const j of ends) {
+          const from = made.find((r) => r.pts.some((p) => Math.abs(p[0] - 1) < 1e-9 && Math.abs(p[1] - j) < 1e-6)),
+            c = from ? colour(from.s) : [0.3, 0.3, 0.3],
+            A = flagPt(0, j),
+            Bp = flagPt(1, j),
+            C = [0, 0];
+          part(seg(Bp, C), c, paths); // cup: in from the side to the centre
+          part(seg(C, A), c, paths); // cap: out from the centre to the side
+          const mid = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
+          const dot = mid(C, A, 0.55),
+            ring = mid(Bp, C, 0.45);
+          // filled dot on the cap spoke, open ring on the cup spoke
+          for (let k = 1; k <= 3; k++) disc(dot[0], dot[1], 0, (1.5 * kw * k) / 3);
+          disc(ring[0], ring[1], 2.0 * kw, 2.6 * kw);
+        }
+        disc(0, 0, 2.4 * kw, 3.2 * kw); // the centre, where every cap starts and every cup ends
+        paths.unshift(...marks.reverse());
+      } else if (box) {
         // the return arcs: down round the right end (a cap on its side), back along the bottom, up round the left
         // end (a cup). The strands the Markov moves take away are marked, so their cap and cup show.
         const ends = [...new Set(seamJ.map((j) => +j.toFixed(6)))].sort((a, b) => a - b),
@@ -1090,7 +1161,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     function home() {
       cam.x = cam.y = 0;
-      cam.z = plane() && (S.where === "tile" || S.where === "box") ? 1.7 : S.where === "dessin" ? 1.2 : 1;
+      cam.z = plane() && (S.where === "tile" || S.where === "box" || S.where === "flag") ? 1.7 : S.where === "dessin" ? 1.2 : 1;
       view.V = B.I3;
       view.G = B.id5;
       cam.R =
@@ -1407,6 +1478,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     fill($("where"), [
       ["tile", "Round the middle of one tile"],
       ["box", "Across one tile, closed round the outside"],
+      ["flag", "On the flag triangles: cap and cup on spokes to the centre"],
       ["dessin", "Walk on the dessin, along the sides (3 strands)"],
       ...bring.loops.map((l) => [l.id, `${l.name}, length ${l.length.toFixed(2)}`]),
     ]);
@@ -1520,6 +1592,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ? b && b.legs
           ? `Derived, and proved in Lean with no sorry (hurwitz-dart-walk-and-chevalley-weil-a5, item 2). The sides of the tiling, each with a direction, are the 120 elements of S₅: the dessin of Bring's surface. The word acts on the triple (A, S, L⁻¹) by Hurwitz moves and gives three sides h₀, h₁, h₂; each has one shortest walk (straight on, a turn round a pentagon, or back). Blue, orange, green and purple are the walks of h₀, h₁, h₂ and (h₀h₁h₂)⁻¹, which is always 1 because Hurwitz moves keep the product, so its walk is empty. Together they come back, on Bring's surface, to the side they started on, marked with a ring; in this covering picture the end can land on another copy of that side, so the drawing need not close up here. Moves: ${b.legs.map((x) => x || "none").join(" · ")}. Only the starting side is free, and every side is like every other. A side gone along twice is drawn twice, side by side. The paper does not say which part is a cap or a cup, and this walk is not a drawing of the link.`
           : `The walk is proved for words on three strands only; this word has ${b ? b.strands : "more"} strands.`
+        : S.where === "flag"
+        ? "Your proposal, drawn as asked; not derived and not in the paper. The pentagon is cut into its flag triangles. The braid runs along one side of the tile, from one corner to the next, one crossing per tick. Each strand then closes through the centre: a spoke from the far corner in to the centre (the cup, open ring) and a spoke from the centre out to the near corner (the cap, filled dot). Every strand sits on its own triangle with its corner at the centre, nested so they do not overlap. Which side, and the sizes, are choices."
         : S.where === "box"
         ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
         : S.dict === "fcc"
@@ -1704,7 +1778,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
         }
       if (["cube", "one", "free"].includes(q.bond)) S.bond = q.bond;
-      if (loopById(q.loop) || q.loop === "box" || q.loop === "dessin") S.where = q.loop;
+      if (loopById(q.loop) || q.loop === "box" || q.loop === "flag" || q.loop === "dessin") S.where = q.loop;
       for (const k of Object.keys(PATH)) {
         const el = $("r-" + k),
           n = Number(q[k]);
