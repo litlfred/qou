@@ -82,7 +82,9 @@ Def. 1.2 there. Every change from them is listed above. Added 2026-11-29.
 §7c: the base field is `ℝ` (Riemannian 6-manifolds, `G₂ ⊂ GL(7, ℝ)`); `SU(n)` are complex,
 `Sp(2)` quaternionic matrix groups, as in the source.
 
-The cited result is the named hypothesis `ButruilleThm1`; no axiom, no `sorry`.
+The statement of the cited result is `ButruilleThm1`. It is proved for the four models
+`fourModels` in `QOU/Transcendental/BraidKnotOctonion/ButruilleClassification.lean`
+(`butruilleThm1_fourModels`).
 -/
 
 namespace QOU.Eightfold.ButruilleNK
@@ -333,9 +335,9 @@ structure ButruilleTheory where
   flag : HomogeneousModel (SU 3) torusSU3
 
 -- Errata (a)–(c) apply: strict nearly Kähler; homogeneous under NK automorphisms; homothety with `J' = ±J`.
-/-- **Butruille, Theorem 1** (named hypothesis): every homogeneous strict nearly Kähler
-6-manifold is a finite quotient of one of the four models, and each model's invariant nearly
-Kähler structure is unique up to homothety.
+/-- **Butruille, Theorem 1** (the statement; `butruilleThm1_fourModels` is the proof): every
+homogeneous strict nearly Kähler 6-manifold is a finite quotient of one of the four models, and each
+model's invariant nearly Kähler structure is unique up to homothety.
 
 Cited result: arxiv-math-0612655v1#theorem:1 -/
 def ButruilleThm1 (T : ButruilleTheory) : Prop :=

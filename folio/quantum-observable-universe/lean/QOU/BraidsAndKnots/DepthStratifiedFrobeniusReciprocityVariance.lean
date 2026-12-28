@@ -25,7 +25,7 @@ Ref: docs/audits/2026-09-04-plancherel-convention-gap.md
 Ref: docs/audits/2026-09-05-phi-k-weight-family.md
 Ref: docs/audits/2026-09-05-k3-weight-family-labelling.md
 
-Ref: conj:depth-stratified-frobenius-reciprocity.md
+Ref: fsh-guts/retired-blocks/depth-stratified-frobenius-reciprocity (retired page)
 -/
 
 import Mathlib.Data.Real.Basic
