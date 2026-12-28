@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:02:59Z",
- "generatedBy": "preview-index.yml run 52310408410",
+ "generatedAt": "2026-12-28T14:05:15Z",
+ "generatedBy": "preview-index.yml run 52310788149",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -34,6 +34,20 @@
   }
  },
  "prs": [
+  {
+   "number": 21286,
+   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6d4445b17b622e6e7d1ef914ce7e4eb5ca1dec88",
+   "branch": "claude/type-b-fold",
+   "updatedAt": "2026-12-28T14:05:06Z",
+   "createdAt": "2026-12-28T13:13:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21295,
    "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
@@ -135,48 +149,6 @@
    "branch": "claude/two-premises",
    "updatedAt": "2026-12-28T13:26:29Z",
    "createdAt": "2026-12-28T13:21:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21286,
-   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "62b4a209e59746e25d456887819c3dbe46d47d03",
-   "branch": "claude/type-b-fold",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:13:18Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21280,
-   "title": "Brane tower smoothness by successive lifts; the five-term relation on the unit circle; the dilogarithm series",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "623735fdba9cacadfd6cd234f3a6e7e854293767",
-   "branch": "claude/three-premises",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:10:38Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21274,
-   "title": "q-geometric Langlands: the correspondence for tori, what fixes the normalisation, and formal families",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b2e62b9b214b47797c65ecc84212f1abaa3a5fe2",
-   "branch": "claude/q-gl-torus-limit",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:07:27Z",
    "author": "litlfred",
    "thread": {}
   },
