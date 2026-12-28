@@ -6253,7 +6253,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$N_{{\\mathrm{{gen}}}}=3$ light neutrino species (LEP $Z$-width `2.9840 ± 0.0082`); Fano $\\mathrm{{PSL}}(2,7)$ order `168` vs Bring $\\lvert S_5\\rvert = 120$; Furey `1 + 3 + 3 + 1 = 8` minimal ideal | "
         f"**Exact `{t29_counts[0]} > {t29_counts[1]} > {t29_counts[2]}` strict filter nesting** ($7 \\nmid 120$), exact Sturm `0`-real-root positivity of $\\mathrm{{disc}}(E_q)$ across locally varying $q(x) > 1$ patches, weight-$(4,6)$ cubic branch-locus invariance, & division-free $R[i]\\otimes\\mathbb{{O}}_R$ singlet/$G$-parity isolation | "
         f"**[Conditional]({gl_rel})** on [`def:octonion-algebra`](folio/quantum-observable-universe/eightfold-way/octonion-algebra.md), "
-        f"[`conj:quantum-dilogarithm-stratified`](folio/quantum-observable-universe/mass-endomorphism/quantum-dilogarithm-stratified.md), "
         f"[`rem:linking-words-particle-reading`](folio/quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.md) (`0` fit, `selected = none`) |"
     )
 

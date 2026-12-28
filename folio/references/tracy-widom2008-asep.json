@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tracy-widom2008-asep",
+  "type": "article-journal",
+  "title": "Integral formulas for the asymmetric simple exclusion process",
+  "author": [
+    {
+      "given": "Craig A.",
+      "family": "Tracy"
+    },
+    {
+      "given": "Harold",
+      "family": "Widom"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "279",
+  "page": "815-844",
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-008-0443-3",
+  "URL": "https://arxiv.org/abs/0704.2633",
+  "note": "arXiv:0704.2633v3; journal ref and DOI from the arXiv record, which also lists an erratum, Commun. Math. Phys. 304 (2011) 875-878. Related to bufetov2020. ACCESS (checked 2026-12-27): free to read on arXiv, licence non-exclusive (not open). Light ingest: citation only. PDF kept in litlfred/qou-private uploads/0704.2633v3.pdf."
+}

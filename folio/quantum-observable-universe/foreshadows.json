@@ -132,15 +132,6 @@
         "tbl:mass-tower-coefficient-stratification-table1-data"
       ]
     },
-    "conj:on-p-modular-hecke": {
-      "derived": [
-        "tbl:on-p-modular-hecke-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:on-p-modular-hecke-table-data"
-      ]
-    },
     "conj:p-from-braid-mirror": {
       "derived": [
         "def:positron-knot"
@@ -250,15 +241,6 @@
       "declared": [],
       "effective": [
         "prf:topological-mass"
-      ]
-    },
-    "conj:topological-mass-formula": {
-      "derived": [
-        "rem:topological-mass-formula-context"
-      ],
-      "declared": [],
-      "effective": [
-        "rem:topological-mass-formula-context"
       ]
     },
     "cor:spectral-decomposition-qvalue": {
@@ -1436,11 +1418,11 @@
     },
     "prose:chapter-overview": {
       "derived": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",
@@ -1453,11 +1435,11 @@
       ],
       "declared": [],
       "effective": [
-        "conj:topological-mass-formula",
         "def:categorical-action",
         "def:categorical-lagrangian",
         "def:frobenius-hopf-aether",
         "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
         "prop:dirac-power-expansion",
         "prop:mass-energy",
         "prop:qou-canonical-action",

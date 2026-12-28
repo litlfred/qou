@@ -12,9 +12,10 @@
   ],
   "label": "rem:categorical-hodge-star-remark",
   "kind": "remark",
-  "title": "Involutivity of the categorical Hodge star",
+  "title": "The square of the categorical Hodge star",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-categorical-hodge-star"
+    "papers/quantum-observable-universe/blocks/def-categorical-hodge-star",
+    "papers/quantum-observable-universe/blocks/prop-quantum-hodge-square"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-categorical-hodge-star",
   "tags": [

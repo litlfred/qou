@@ -6,5 +6,5 @@ export default definition({
   tags: ["pion", "meson", "hopf-link"],
   defines: ["pion"],
   lean: { ref: "qou:QOU.StandardModel.Particles.pionPlus", validation: "not_checked" },
-  uses: ["def:categorical-meson", "def:quark"],
+  uses: ["def:categorical-meson", "def:quark", "def:antiparticle", "def:labelled-mass-trace"],
 });

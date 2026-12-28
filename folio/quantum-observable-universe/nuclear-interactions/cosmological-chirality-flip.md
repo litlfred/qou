@@ -8,7 +8,7 @@ Here, $q$ acquires an imaginary part $\theta \neq 0$. The [complex aether interp
 
 This meets Sakharov's conditions:
 1. Frobenius degeneration enables baryon number violation.
-2. The deformation magnitude $r = \lvert q\rvert$ supplies CP violation. **Not the phase:** the framework's matter-antimatter discriminant is $\delta_{\mathrm{CP}} = (r^2-1)/(r^2+1)$ for every $\theta$, so $\theta$ is absent from it — see [CP violation evidence](#sec:cp-violation-evidence). In this regime that strengthens the condition rather than weakening it: as $q \to \infty$ the discriminant tends to $1$, its maximum, whereas the phase-based reading would have needed an imperfect projection to leave a residual $\theta_{\mathrm{res}}$.
+2. The deformation magnitude $r = \lvert q\rvert$ supplies CP violation. **Not the phase:** the framework's matter-antimatter discriminant is $\delta_{\mathrm{CP}} = (r^2-1)/(r^2+1)$ for every $\theta$, so $\theta$ is absent from it (see [CP violation evidence](#sec:cp-violation-evidence)). In this regime that strengthens the condition rather than weakening it: as $q \to \infty$ the discriminant tends to $1$, its maximum, whereas the phase-based reading would have needed an imperfect projection to leave a residual $\theta_{\mathrm{res}}$.
 3. The Big Bang provides non-equilibrium.
 
 Condition 2 being satisfied *maximally* does not close baryogenesis; it sharpens what remains. The framework's asymmetry at the :refterm[aether]{#aether} anchor already exceeds the observed baryon-to-photon ratio by $\approx 1.7\times10^{8}$, so the open object is a suppression, not a further source of asymmetry (again [CP violation evidence](#sec:cp-violation-evidence)).
@@ -22,7 +22,7 @@ The Hopf algebra becomes cocommutative. The [quantum Planck constant](#def:aethe
 This requires a category of QOU degenerations $\mathbf{QOU}_{\mathrm{deg}}$ with morphisms preserving structure while selectively degrading axioms:
 
 - The **initial object** represents the Big Bang ($q = \infty$, degenerate Frobenius form).
-- The **terminal object** is [Bring's surface](#thm:descartes) ($q = 1$); even in $\mathbf{C}_{-6}$ its terminality is conditional on the existence of the Bring QOU ([Bring's surface as a QOU](#rem:brings-is-qou-passage)) and on the lifting hypothesis of the theorem.
+- The **terminal object** is [Bring's surface](#thm:descartes) ($q = 1$); the theorem proves terminality among universes over $\mathcal{O}_q(\mathrm{SU}(2))$ up to gauge equivalence, for $q^2 - 1$ invertible and provided that the Bring QOU exists ([Bring's surface as a QOU](#rem:brings-is-qou-passage)), so it does not cover $q = 1$.
 - The **observable era** is the full subcategory with $1 < q < \infty$.
 
 **The :refterm[aeon boundary]{#aeon-boundary}.**

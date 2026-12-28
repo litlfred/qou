@@ -7,4 +7,4 @@ $$
 
 *where $V_{\mathrm{hyp}}$ is the Thurston volume and $\rho_F(P_i)$ is the Frobenius packing density.*
 
-This presents the geometric face of the mass-volume factorisation conjecture. The observable evaluates inside the Reeb bundle. Its value equals the hyperbolic volume of its complement. Pure-rotation 3-cycles trace Heegaard torus trajectories, leaving a Seifert-fibered complement where $V_{\mathrm{hyp}} = 0$. Non-torus compositions cross Heegaard tori, leaving a hyperbolic complement with positive volume.
+This presents the geometric face of the mass-volume factorisation conjecture. The observable evaluates inside the Reeb bundle. Its value equals the hyperbolic volume of its complement. Pure-rotation 3-cycles trace Heegaard torus trajectories, leaving a Seifert-fibered complement where $V_{\mathrm{hyp}} = 0$. Other compositions can leave a hyperbolic complement with positive volume, as $(\sigma_1\sigma_2^{-1})^2$ does, whose closure is the figure-eight knot. Crossing between the Heegaard tori is not enough for this: the closure of $\Delta_3$ is the Hopf link, whose complement has volume $0$.

@@ -9,9 +9,9 @@ defect of two large, nearly equal masses. For the light nuclei
 | ${}^3\mathrm{He}$ | $\approx 2808.4$ | $\approx 7.718$ | $\approx 364$ |
 | ${}^4\mathrm{He}$ | $\approx 3727.4$ | $\approx 28.296$ | $\approx 132$ |
 
-A bound-state mass predicted to $0.1\%$ — already a demanding target for a
+A bound-state mass predicted to $0.1\%$, already a demanding target for a
 dimensionless nuclear mass ratio
-(with the chosen [Borromean energy scale](#def:binding-scale-catalan)) —
+(with the chosen [Borromean energy scale](#def:binding-scale-catalan)),
 therefore yields a binding energy wrong by tens of percent
 ($0.1\% \times 843 \approx 84\%$ for the deuteron). The amplification is
 worst for the lightest, most weakly bound nuclei.
@@ -29,6 +29,6 @@ This also explains why computing binding as a difference of two large
 Markov traces $\mathrm{tr}_M(W_{\mathrm{free}}) - \mathrm{tr}_M(W_{\mathrm{atom}})$
 is numerically hostile: it subjects the small binding signal to the same
 catastrophic cancellation, so any systematic in the trace is magnified by
-$\mathcal{A}$. Forming the difference object *before* evaluating — so that
+$\mathcal{A}$. Forming the difference object *before* evaluating, so that
 binding is computed as a single quantity rather than a cancellation of two
-large ones — is the structural way to avoid the amplification.
+large ones, is the structural way to avoid the amplification.

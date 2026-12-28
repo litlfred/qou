@@ -3,6 +3,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import MathlibExt.QStep
 
 /-!
 # The colour tail as a cut (mass-tower open question Q8, thread M3)
@@ -33,6 +34,8 @@ No `sorry`, no axiom, no field.
 set_option autoImplicit false
 
 namespace QOU.MTower.ColourTailCut
+
+open QStep (qIntSym)
 
 open Finset
 
@@ -76,40 +79,35 @@ theorem inverse_anti {a b : K} (ha : 0 < a) (hab : a ≤ b) (hua : IsUnit a) (hu
       (by linarith)
   linarith
 
-/-- The symmetric `q`-integer, division-free: `[0] = 0`, `[n+1] = q [n] + q^{−n}`. -/
-def qint (q : Kˣ) : ℕ → K
-  | 0 => 0
-  | n + 1 => (q : K) * qint q n + (↑q⁻¹ : K) ^ n
-
 theorem qinv_pos {q : Kˣ} (hq : 1 ≤ (q : K)) : 0 < (↑q⁻¹ : K) := by
   have e : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
   by_contra h; push_neg at h
   have : (q : K) * ↑q⁻¹ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) h
   rw [e] at this; linarith
 
-theorem qint_nonneg {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : 0 ≤ qint q n := by
+theorem qint_nonneg {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : 0 ≤ qIntSym (q : K) (↑q⁻¹ : K) n := by
   induction n with
-  | zero => simp [qint]
+  | zero => simp [qIntSym]
   | succ n ih =>
-    simp only [qint]
+    rw [QStep.qIntSym_succ]
     have := qinv_pos hq
     have : 0 ≤ (↑q⁻¹ : K) ^ n := pow_nonneg this.le n
     nlinarith
 
-theorem qint_pos {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : 0 < qint q (n + 1) := by
-  simp only [qint]
+theorem qint_pos {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : 0 < qIntSym (q : K) (↑q⁻¹ : K) (n + 1) := by
+  rw [QStep.qIntSym_succ]
   have := qint_nonneg hq n
   have : 0 < (↑q⁻¹ : K) ^ n := pow_pos (qinv_pos hq) n
   nlinarith
 
-theorem qint_mono {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : qint q n ≤ qint q (n + 1) := by
-  simp only [qint]
+theorem qint_mono {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : qIntSym (q : K) (↑q⁻¹ : K) n ≤ qIntSym (q : K) (↑q⁻¹ : K) (n + 1) := by
+  rw [QStep.qIntSym_succ]
   have := qint_nonneg hq n
   have : 0 ≤ (↑q⁻¹ : K) ^ n := pow_nonneg (qinv_pos hq).le n
   nlinarith
 
 /-- The slot denominator `(n+1) [n+1]` (0-indexed). -/
-def slotDen (q : Kˣ) (n : ℕ) : K := ((n : K) + 1) * qint q (n + 1)
+def slotDen (q : Kˣ) (n : ℕ) : K := ((n : K) + 1) * qIntSym (q : K) (↑q⁻¹ : K) (n + 1)
 
 theorem slotDen_pos {q : Kˣ} (hq : 1 ≤ (q : K)) (n : ℕ) : 0 < slotDen q n := by
   unfold slotDen
@@ -147,7 +145,7 @@ theorem slotTerm_antitone {q : Kˣ} {x : K} (hq : 1 ≤ (q : K)) (hx0 : 0 ≤ x)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem slotTerm_zero (q : Kˣ) (x : K) : slotTerm q x 0 = x := by
-  have h : slotDen q 0 = 1 := by simp [slotDen, qint]
+  have h : slotDen q 0 = 1 := by simp [slotDen, qIntSym]
   simp [slotTerm, h]
 
 /-- **Slot bound.** For `q ≥ 1`, `0 ≤ x ≤ 1`, every partial sum of `f(x) = −Li₂^q(−x)` lies in `[0, x]`. -/

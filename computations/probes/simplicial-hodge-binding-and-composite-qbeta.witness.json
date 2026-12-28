@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T16:28:23.668940+00:00",
-  "commitSha": "aab15f84ccd65393124f786989073a2c88817eef",
+  "computedAt": "2026-12-27T23:54:10.958580+00:00",
+  "commitSha": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
   "assertions": [
     {
       "name": "nu_q0_over_nu1_enclosure_1_004536_to_1_004538",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "simplicial-hodge-binding-and-composite-qbeta",
   "scriptFile": "simplicial_hodge_binding_and_composite_qbeta_probe.py",
   "scriptHash": "c0ab78cb3e0d",
-  "scriptCommitSha": "a88d0ba8a3385426ba1ec63f6b54379198e5d160",
+  "scriptCommitSha": "3cf260d7ed2046e168298e40e3a1264af62ef486",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -75,7 +75,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -101,8 +101,8 @@
       "m_n_pred_MeV": "939.548178863163497154733500000000000000000000000000000000000",
       "m_pi_pm_MeV": "139.57039",
       "qn_t3_MeV": "0.765090485149249790793450339633060718126421813608166112240123",
-      "precompute_ms": "69216.2275380000000000000000000000000000000000000000000000000",
-      "o1_sweep_eval_ms": "113.433369000000000000000000000000000000000000000000000000000"
+      "precompute_ms": "76651.8944360000000000000000000000000000000000000000000000000",
+      "o1_sweep_eval_ms": "126.219412000000000000000000000000000000000000000000000000000"
     },
     "equatorial_polar_diffusivity_and_kinetic_scales": {
       "nu_q0_over_nu1": "1.00453673777898037128755258920151636154799430021675459772277",

@@ -10,7 +10,7 @@ via the modulus operation). The physical role of $\mathrm{Im}(q)$
 in the framework.*
 
 *This remark catalogues three candidate roles, each
-testable against a specific observable class. All three are now
+testable against a specific observable class. All three are
 settled on the **archimedean** side of the algebraic→archimedean wall — the
 evaluation at $q_0$ — and all three remain open on the **fibre**,
 where $q$ is a formal variable and $\mathrm{Im}(q)$ is
@@ -29,8 +29,7 @@ Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p
 
 **Reality of $\mathfrak{Q}_\beta$ at the aether**
 
-The framework does possess an $\mathrm{Im}(q)$-sensitive observable, which
-the opening paragraph's "not currently in the framework" did not anticipate:
+The framework does possess an $\mathrm{Im}(q)$-sensitive observable:
 the decay Q-value $\mathfrak{Q}_\beta$. Its closed form carries the modulus on
 a single factor, so unlike the mass formula it does **not** project
 $\mathrm{Im}(q)$ away. Since $\mathfrak{Q}_\beta$ is a measured Q-value it is
@@ -129,15 +128,11 @@ surviving question is whether $\arg q$ is a chirality coordinate on the
 fibre, in the Kashaev regime $\lvert q\rvert = 1$ where $\bar q = q^{-1}$
 and the two candidate operations coincide. There the identification is
 correct, and the open part is whether a fibre-level chirality-sensitive
-element has an archimedean image at all. Superseded archimedean form: does
-the framework's prediction for an explicitly
-chirality-sensitive observable (e.g., parity-violating decay
-asymmetry; CP violation in $K^0$-$\bar K^0$ mixing) require
-$\arg q \neq 0$?
+element has an archimedean image at all.
 
 **Candidate (ii) — phase coordinate dual to $\mathrm{Cal}_q$**
 
-$\mathrm{Cal}_q$ ($m_\mu/m_e = 206.7682830$) gives **one real equation** on
+The muon pin for $\mathrm{Cal}_q$ ($m_\mu/m_e = 206.7682830$), an alternative to the proton pin that is [on hold](#def:three-calibration-discipline), gives **one real equation** on
 two real unknowns ($\mathrm{Re}(q), \mathrm{Im}(q)$). The solution
 set is an **Apollonius circle** in the complex q-plane (center
 $\approx 1.010$, radius $\approx 0.100$ per the formal derivation).
@@ -154,8 +149,8 @@ $y \cdot (\text{branch})$ with every branch empty on
 $\mathrm{Re}\,q > 1/2$, and the Apollonius circle above lies entirely in
 that half-plane: its centre is $1.0099145$ and its radius $0.1000641$, so
 its leftmost point is $0.9098504$ — closed forms $1/(1-k^2)$, $k/(1-k^2)$ and
-$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: $\mathrm{Cal}_q$ is the equation that
-*defines* $q_0$, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
+$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: the muon relation is the equation that
+*defines* $q_0$ under this pin, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
 these three numbers. Only the two real intersections survive,
 and the circle's arc coordinate is not a live degree of freedom. The
 surviving question is the fibre one: whether $\mathrm{Im}(q)$ parametrises
@@ -173,8 +168,8 @@ resonance widths).
 
 **Testable**. Open. The exhibit asked for — a $\Gamma$ the reciprocal
 mechanism fails to produce — is the neutron's own, by $24.02$ orders of
-magnitude (see the section above), so this candidate's obstacle is not
-retired. Original form: do decay widths (Γ for unstable particles — W, Z,
+magnitude (see the section above), so this candidate's obstacle still
+stands. The question: do decay widths (Γ for unstable particles — W, Z,
 top, resonances) correlate with the Im(q) needed to make Hecke
 representations describe their non-Hermitian dynamics? Most decay
 widths in the Standard Model have categorical interpretations open
@@ -225,12 +220,9 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
   $\mathrm{tr}_M$, real masses.
 - **Empirically sufficient**: all known mass observables fit
   with real $q_0$ to the documented per-observable precision.
-- **Structurally forced at the archimedean layer**, and no longer a
-  convention. The zero-locus factorization derives
+- **Structurally forced at the archimedean layer**. The zero-locus factorization derives
   $\mathrm{Im}(q_0) = 0$ from the reality of $\mathfrak{Q}_\beta$ on
   $\mathrm{Re}\,q > 1/2$, which contains the whole $\mathrm{Cal}_q$ admissible set.
-  The Im-sensitive measurement this clause was waiting for is
-  $\mathfrak{Q}_\beta$ itself.
 - **NOT forced on the fibre**: nothing in the framework's cohomological
   discipline requires $\mathrm{Im}(q) = 0$ for the formal variable, and the
   fibre-vs-observable separation makes that the layer where the three

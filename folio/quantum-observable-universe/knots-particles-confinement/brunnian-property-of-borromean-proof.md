@@ -25,18 +25,19 @@ property \cite{kawauchi1996}.
 
 The remarks in the statement on linking numbers are consistent with this: all
 pairwise linking numbers vanish because each pair has crossings of total sign
-$0$. The value $\mu_{123} = \pm 1$ and its relation to Pontryagin's
-$\nu$-invariant are cited \cite{dgkmsv2009} and are not used here.
+$0$. The value $\mu_{123} = \pm 1$ is [proved separately](#prop:milnor-triple-number); its relation to
+Pontryagin's $\nu$-invariant is cited \cite{dgkmsv2009} and is not used here.
 
-The Lean theorem `QOU.KnotTheory.Brunnian.borromean_brunnian` checks this
-argument. It follows each strand through the word with Artin's
-strand-forgetting map, finds by computation that the two remaining crossings
-are $\sigma_0\sigma_0^{-1}$ (strands $0$ and $2$) or $\sigma_0^{-1}\sigma_0$
-(strand $1$), and closes them to $U_2$ by one Reidemeister II move in its
+The count can be checked by following each strand through the word with
+Artin's strand-forgetting map. The two remaining crossings are $\sigma_0\sigma_0^{-1}$ (strands $0$ and $2$) or $\sigma_0^{-1}\sigma_0$
+(strand $1$), and one Reidemeister II move closes them to $U_2$ in the
 closed-braid equivalence, the Reidemeister and Markov moves, which by Markov's
 theorem give equivalence of the closed links. Following the strand matters:
 a strand changes column as it passes through the word, and deleting a fixed
 column instead leaves $(\sigma_0^{-1})^3$, which is not the sub-link.
 
-The link itself is non-trivial, since $\mu_{123} = \pm 1$ \cite{dgkmsv2009}; so it is Brunnian.
+The link itself is non-trivial. Up to sign, the [triple linking number](#prop:milnor-triple-number) does not
+depend on the order of the components, and braids whose closures have the same link type have the same value
+up to sign. It is $\pm 1$ here, while for the three-component unlink, the closure of the identity braid, every
+longitude is $1$ and the number is $0$. So $\mathcal{B}_3$ is Brunnian.
 $\square$

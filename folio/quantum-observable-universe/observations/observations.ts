@@ -152,6 +152,10 @@ export default chapter({
         "folded-yukawa-shell-term",
         "folded-yukawa-well-volume-and-matching",
         "folded-yukawa-well-volume-and-matching-proof",
+        "bond-fall-off-along-a-line",
+        "bond-fall-off-along-a-line-proof",
+        "bond-layer-and-point-response",
+        "bond-layer-and-point-response-proof",
         "coulomb-cell-fibre-steps",
         "fcc-site-sum-ball-limit-conjectures",
         "watson-fcc-thomson-blob-coulomb",
@@ -197,6 +201,8 @@ export default chapter({
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "muon-lepton-relation",
+        "sign-of-q-from-lepton-relation",
+        "sign-of-q-from-lepton-relation-proof",
         "cone-sum-figure-eight-volume",
         "cone-sum-figure-eight-volume-proof",
         "rem-hbar-square-cone-jackson",
@@ -333,12 +339,8 @@ export default chapter({
         "magic-numbers-from-q-computation",
         "spin-orbit-ladder-ribbon-exclusion",
         "spin-orbit-ladder-ribbon-exclusion-proof",
-        // Relocated from quantum-observable-universes/
-        // sec:algebraic-layer-reeb (2026-07-07): the conjectured
-        // full-seven-magic-numbers ↔ S₅-stable Bring period-lattice
-        // ranks, sibling to conj:magic-numbers-from-q's {2,8,20,28}
-        // derivation.
-        "magic-numbers-bring",
+        "bring-lattice-ranks",
+        "bring-lattice-ranks-proof",
         "k12-barrier-bypass",
         "q-deformed-nuclear-models-comparison",
         "shell-threading-conjecture",
@@ -404,16 +406,10 @@ export default chapter({
       ],
     }),
     section({
-      title: "Colour-flavour-locked equation of state and neutron-star signatures",
+      title: "Strangelets in neutron-star mergers",
       label: "sec:strangelet-cfl-eos-signatures",
       blocks: [
         "strangelet-cfl-eos-signatures-intro",
-        "borromean-hopf-energy-crossover-factor-250",
-        "eos-borromean-cfl",
-        "eos-borromean-cfl-proof",
-        "eos-borromean-cfl-comparison",
-        "eos-borromean-cfl-table-data",
-        "cfl-neutron-star-observables",
         "strangelet-merger-signature",
         "strangelet-double-beta",
         "strangelet-double-beta-minimal-path",

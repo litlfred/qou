@@ -43,6 +43,36 @@
         "reviewed_at": "2026-12-08T00:38:54.018Z",
         "reviewed_sha": "4610fb7932719b257d6993713be2a0f0b073f54b",
         "evidence": "gamma-gamma-endpoint-selection.lean:174-347 (gamma_gamma_endpoint_selection_full) states every clause at the stated ranges: Reading3Confined = ∀ l, 0<y l → 0 ≤ χ_l (GammaGammaEndpointSelection.lean:83) matches 'block-character confined'; invariance (congr, conj via U_inv*U=1, full twist q>0); Borromean iff (1+h²)²≤3 for unit q; V^k table/islands/endpoint runs/no stepwise path over any ordered comm ring with 0<h², 10h²≤1 (vtx_poly_signs_ring, linarith from 10x^{n+2}≤x^{n+1}) and 1<q≤23/20 as instance; χ_(2,1)(Δ₃^±1)=0 over comm rings; OnZeroBoundary at h3MarkovWeight = y^(3); electron_not_two_photon with photonMat = 1+aσ0+bσ1+cσ0σ1⁻¹ (correct photon), triv l·q³, sign -l/q³; TL factorisation q≠1; neutral pair; two_photon_neutral_ring for any b with (1+h²)b=-h; Hopf meson chars, H2 Markov weights, σ0⁻²σ1 trace h(2+h²), T(2,5) word -(1+h²). Block identities are the statement's own 'in all three blocks' hypotheses. Sorry-free. Only (q²+q⁻²)=2+h² is unstated in Lean (definitional algebra of h)."
+      },
+      {
+        "field_hash": {
+          "md": "79f193659a3d",
+          "ts": "cb9fc29766cd",
+          "lean": "79f473b8dcb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "437aa349113170aa9914b7d9fafdb0b2cbcd0145",
+        "evidence": "Item 3 renamed only (Hopf meson -> mass words of the charged mesons, owner card 2026-12-27 16:47Z). Read QOU.Confinement.gamma_gamma_endpoint_selection_full: clause (3) states for sigma_0^{+-2} (hopfMesonPos/Neg) strict interiority at y^(2) for q>0, characters in {q^2,q^-2}, chi_(1,1)(sigma_0)=-q^-1, endpoint confinement of 1->sigma_0->sigma_0^2, the stabilisations sigma_0^2 sigma_1 = sigma_0 Delta_3 sigma_0^-1 and chi_(2,1)(sigma_0^-2 sigma_1)=h(2+h^2) with interiority for q>1, and the neutral two-photon identities; matches the statement unchanged in content."
+      },
+      {
+        "field_hash": {
+          "md": "79f193659a3d",
+          "ts": "cb9fc29766cd",
+          "lean": "79f473b8dcb3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3fcec9baa898b0d472d47efcbd55b3d03276cc3b",
+        "evidence": "Re-reviewed after merging main (b4dca8b5b3); md, ts and Lean unchanged by the merge. Item 3 renamed only (Hopf meson -> mass words of the charged mesons, owner card 2026-12-27 16:47Z). QOU.Confinement.gamma_gamma_endpoint_selection_full clause (3) (gamma-gamma-endpoint-selection.lean:250-263) states for sigma_0^{+-2} (hopfMesonPos/Neg) sigma_0^2 = 1 + h sigma_0, sigma_0^-2 = (1+h^2) - h sigma_0, the two-photon factorisations, the neutral sum (2+h^2)*1, strict interiority at y^(2) for q>0, chi_(1,1)(sigma_0) = -q^-1, the stabilisations and chi_(2,1)(sigma_0^-2 sigma_1) = h(2+h^2); matches the statement, content unchanged."
       }
     ]
   }

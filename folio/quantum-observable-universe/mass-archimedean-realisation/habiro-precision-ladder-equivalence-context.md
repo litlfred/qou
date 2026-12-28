@@ -1,4 +1,4 @@
-While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the strictly finite nature of this algebraic ladder to eliminate arbitrary truncation choices in evaluating physical mass differences, anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.
+While the existence of the Habiro expansion for quantum invariants with integer coefficients is a standard result in quantum topology, its application here uses the finite nature of this algebraic ladder to eliminate arbitrary truncation choices in evaluating physical mass differences, anchoring the observable spectrum directly to the exact cyclotomic integrality of the trace.
 
 **Proton Habiro coefficients (verified integral)**
 
@@ -25,7 +25,7 @@ coefficients. The deuteron has $M = 13$ at $z = q^3/(q^2+1)$.
 
 **Uniqueness of the archimedean evaluation**
 
-The archimedean realisation is not an arbitrary map — it is the unique
+The archimedean realisation is not an arbitrary map: it is the unique
 evaluation $\widehat{\mathbb{Z}[q]} \to \mathbb{R}$ that:
 
 1. Sends $\mathrm{tr}_M(T_w) = p_w/d_w$ to its value at $q = q_0$.
@@ -33,13 +33,13 @@ evaluation $\widehat{\mathbb{Z}[q]} \to \mathbb{R}$ that:
 3. Terminates at finite $M$ (no truncation needed).
 
 The integrality and finiteness of the $a_m$ require no fitting and no
-free parameters beyond $(m_e, q_0)$ — the Habiro evaluation of
+free parameters beyond $(m_e, q_0)$. The Habiro evaluation of
 $\mathrm{tr}_M$ at $q_0$ is determined.
 
 **Scope of the exact evaluation**
 
 Since the Habiro expansion is **finite** ($M = 8$ for proton), the
-evaluation $\mathrm{tr}_M(\beta_K, q_0)$ is **exact** — a
+evaluation $\mathrm{tr}_M(\beta_K, q_0)$ is **exact**: a
 well-defined element of $\mathbb{Q}(q_0)$, not a truncated series.
 
 What this does **not** give is experiment-grade agreement with

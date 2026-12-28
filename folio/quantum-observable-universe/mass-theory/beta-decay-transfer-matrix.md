@@ -1,4 +1,4 @@
-:refterm[Beta decay]{#beta-decay-skein} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The $T_{3,5}$ insertion at the converting quark produces a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every :refterm[nucleus]{#stable-nucleus}. The :refterm[transfer matrix]{#transfer-matrix-operator} captures the effect of the $10$-crossing weak vertex on each nucleon pair.
+:refterm[Beta decay]{#beta-decay-skein} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The difference of the crossing transfer matrices before and after a neutron becomes a proton is a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every :refterm[nucleus]{#stable-nucleus}. The :refterm[transfer matrix]{#transfer-matrix-operator} records the crossing weight of each nucleon pair. The matrix $\Delta_\beta$ is computed from these weights alone; no relation between it and the $T_{3,5}$ insertion is proved.
 
 **The three crossing transfer matrices**
 

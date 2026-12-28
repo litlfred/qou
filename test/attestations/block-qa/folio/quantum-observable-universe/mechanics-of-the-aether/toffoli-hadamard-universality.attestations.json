@@ -38,6 +38,22 @@
         },
         "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
         "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      },
+      {
+        "field_hash": {
+          "md": "45b403c62cc4",
+          "ts": "c7287d346c52",
+          "lean": "ea47cc40bb4b",
+          "lean_statement": "24e614e3b581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "85f1768e61e4f4764a2af362ed87ee86b03a0f71",
+        "evidence": "Review of a change of one sentence. The statement and Steps 1 to 7 are unchanged since the review of 2026-12-23, and the Lean declaration toffoli_hadamard_universality changed only in its doc comment. I compared the statement again: m >= 2, gates on at most two wires, a unit initial state, 0 < eps <= 1, length at most c T (1 + log(T/eps))^d, total variation at most eps, c and d first. The sentence that changed gives credit only: Shi (arXiv:quant-ph/0205115v2, proof of the completeness of Toffoli and Hadamard) uses the rotation with cosine -3/4; Aharonov (arXiv:quant-ph/0301040v1) gives the real form of a gate and no rotation. Checked against both papers."
       }
     ]
   }

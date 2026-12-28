@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mpmath import iv, mp  # noqa: E402
 from _certified import I, vol41, enclose_1d, bracket_1d, ends, show  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 iv.dps = 60
 VOL = vol41()
@@ -61,5 +62,5 @@ for k, (fm, fp) in R.items():
     qp = iv.mpf([I(lo).a, I(hi).b])
     out[k] = {'q_mu': show(qm), 'q_p': show(qp), 'q_p/q_mu-1': show(qp / qm - 1),
               'proton_miss_at_q_mu_ppb': show((fp(qm) / P - 1) * 10**9)}
-print(json.dumps(out, indent=1))
-json.dump(out, open(Path(__file__).resolve().parent / 'result.json', 'w'), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open(Path(__file__).resolve().parent / 'result.json', 'w'), indent=1, default=_mpf_strict_json_default)

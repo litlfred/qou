@@ -57,6 +57,12 @@ archimedean and live over `ℝ`.
 --      docs/audits/2026-08-01-ksel2id-tropical-transport.md §3;
 --      docs/audits/2026-08-01-ksel2id-u1-promotion.md §4 gap 2;
 --      bean qou-k16h.
+-- Ref: [morita-t2011] §2 pp. 4–5 (Jacobi's triple product identity
+--      θ(x) = (q, −x, −q/x; q)_∞ in the paper's normalisation, 0 < |q| < 1)
+--      and the connection formula of §1, proved in §4, which writes the
+--      Ramanujan function A_q exactly through θ and the q-Airy function Ai_q.
+--      Cited for the unformalised theta-limit step named above; it is not used
+--      by any declaration here.
 -/
 
 import Mathlib.Algebra.BigOperators.Field

@@ -9,4 +9,5 @@ export default proof({
     "prop:closed-braid-connected-sum",
   ],
   cites: ["birman1974", "baader-blair-kjuchukova2021"],
+  citedSteps: [{ cite: "birman1974" }],
 });

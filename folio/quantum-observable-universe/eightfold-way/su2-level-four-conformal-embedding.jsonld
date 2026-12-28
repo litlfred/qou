@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Why level four: the conformal embedding into SU(3) at level one",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-su2-level-four-local-modules"
+    "papers/quantum-observable-universe/blocks/prop-su2-level-four-local-modules",
+    "papers/quantum-observable-universe/blocks/prop-commutative-algebras-away-from-roots"
   ],
   "cites": [
     "references/kirillov-ostrik2002"

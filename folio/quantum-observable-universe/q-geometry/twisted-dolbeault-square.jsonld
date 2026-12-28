@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-dolbeault-square",
+  "kind": "proposition",
+  "title": "The curvature term of a twisted Dolbeault operator on a surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dolbeault-reading-square"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-dolbeault-square"
+  ],
+  "cites": [
+    "references/huybrechts2005-complex-geometry",
+    "references/lawson-michelsohn1989"
+  ],
+  "tags": [
+    "lichnerowicz",
+    "dolbeault",
+    "spin-c",
+    "kahler-identity",
+    "ring-first"
+  ],
+  "leanRef": "qou:MathlibExt.DolbeaultTwist.two_dolbeaultDirac_sq",
+  "text": "twisted-dolbeault-square.md",
+  "provenance": "authored"
+}

@@ -12,10 +12,11 @@
   ],
   "label": "rem:hyperbolic-knot-positive-volume-via-reeb",
   "kind": "remark",
-  "title": "Garside / Borromean trajectories have positive hyperbolic volume via Reeb",
+  "title": "Borromean trajectories have positive hyperbolic volume via Reeb, Garside trajectories volume zero",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
-    "papers/quantum-observable-universe/blocks/rem-garside-as-compound-flow"
+    "papers/quantum-observable-universe/blocks/rem-garside-as-compound-flow",
+    "papers/quantum-observable-universe/blocks/thm-borromean-complement"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume",
   "tags": [

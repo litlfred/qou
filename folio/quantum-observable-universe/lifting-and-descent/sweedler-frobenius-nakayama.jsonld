@@ -29,7 +29,7 @@
     "sweedler-algebra",
     "nakayama-automorphism"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.Sweedler.frob_mul_eq_frob_mul_nakayama",
+  "leanRef": "qou:QOU.LiftingDescent.Sweedler.sweedler_frobenius_nakayama",
   "text": "sweedler-frobenius-nakayama.md",
   "provenance": "authored"
 }

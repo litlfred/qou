@@ -10,5 +10,5 @@ $$
 
 *where $w_{[2,2]}(4) = \dim_q([2,2])^2 / [4]_q!$ is the
 Wedderburn-Artin weight of the partition $[2,2]$ in $H_4(R, q)$,
-the baryon's internal Hecke algebra (3 quarks + gluon =
+the baryon's internal Hecke algebra (3 quarks + stabiliser =
 4 strands).*

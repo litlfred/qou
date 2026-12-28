@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T16:29:20.709733+00:00",
-  "commitSha": "aab15f84ccd65393124f786989073a2c88817eef",
+  "computedAt": "2026-12-27T23:52:59.682532+00:00",
+  "commitSha": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
   "assertions": [
     {
       "name": "skein_quadratic_identity_two_q_sq_minus_hq_sq_eq_4",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 8,
   "computation": "spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe",
   "scriptFile": "spin_orbit_magic_shell_and_yukawa_mirror_coulomb_probe.py",
   "scriptHash": "07178456d53f",
-  "scriptCommitSha": "a88d0ba8a3385426ba1ec63f6b54379198e5d160",
+  "scriptCommitSha": "3cf260d7ed2046e168298e40e3a1264af62ef486",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -91,7 +91,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",

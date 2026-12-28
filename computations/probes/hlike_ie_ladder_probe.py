@@ -5,6 +5,7 @@ from mpmath import mp, mpf, sqrt
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 # Read from the table, not pasted (bean qou-q5pf); the digits are the same.
 AINV = mpf(_codata_value("inverse fine-structure constant")); EH = mpf(_codata_value("Hartree energy in eV"))
 ME_U = mpf(_codata_value("electron mass in u"))
@@ -30,6 +31,6 @@ ratio = rows[19]["nr_err_pct"]/rows[9]["nr_err_pct"]
 p2 = p2a and 3.6 <= ratio <= 4.4
 out = dict(rows=rows, P1=p1, P2_all_gt_0p1=p2a, P2_ratio_Z20_Z10=ratio, P2=p2,
            max_abs_dirac_err_pct=max(abs(r["dirac_err_pct"]) for r in rows))
-json.dump(out, open("computations/probes/hlike_ie_ladder.out.json", "w"), indent=1)
+json.dump(out, open("computations/probes/hlike_ie_ladder.out.json", "w"), indent=1, default=_mpf_strict_json_default)
 for r in rows: print(r["Z"], r["nist_eV"], r["nr_err_pct"], r["dirac_err_pct"])
 print({k: v for k, v in out.items() if k != "rows"})

@@ -3,6 +3,13 @@
 Exact identities with sympy; numbers with mpmath at 60 dps at the proton-pinned q0.
 Measured values enter only in compare().  No float arithmetic.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import itertools, json, sys
 from fractions import Fraction
 from pathlib import Path
@@ -15,6 +22,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(60)
 sys.path.insert(0, "tools/qou-substrate/python")
 import qou_substrate.constants as C  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 Q0 = mp.mpf(C.q_at())
 
@@ -128,5 +136,5 @@ out["V2"] = cnt
 a, b, c3 = sp.symbols("a b c")
 out["V3_symmetric"] = all(sp.simplify(a*b*c3 - sp.Mul(*p)) == 0 for p in itertools.permutations((a, b, c3)))
 
-json.dump(out, open("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", "w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

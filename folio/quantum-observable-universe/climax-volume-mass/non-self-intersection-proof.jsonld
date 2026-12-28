@@ -19,6 +19,5 @@
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.non_self_intersection_of_uniform_contact",
   "text": "non-self-intersection-proof.md",
-  "leanSource": "non-self-intersection-proof.lean",
   "provenance": "authored"
 }
