@@ -9,7 +9,7 @@ import MathlibExt.WeylSimplicity
 *Proof.* `a_{ij} = Σ_c B_{ic} B_{jc}` with `B_{ic} = δ_{c,i} − δ_{c,i+1}`, `c = 0, …, m`. So `Σ n_i a_{ij} n_j = Σ_c (Σ_i n_i B_{ic})²`, and
 if all `Σ_i n_i B_{ic}` vanish then `n = 0`, by induction on the index. ∎
 
--- Ref: [humphreys1972lie] J. E. Humphreys, Introduction to Lie algebras and representation theory, §11.4.
+-- Ref: [humphreys1972introduction] J. E. Humphreys, Introduction to Lie algebras and representation theory, §11.4.
 -/
 
 set_option autoImplicit false

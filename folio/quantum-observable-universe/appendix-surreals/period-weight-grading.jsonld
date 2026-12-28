@@ -28,7 +28,7 @@
     "meson",
     "scope"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.PeriodWeightGrading.amplitude_weight",
+  "leanRef": "qou:QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading",
   "text": "period-weight-grading.md",
   "provenance": "authored"
 }

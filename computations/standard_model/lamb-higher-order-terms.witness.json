@@ -2,8 +2,8 @@
   "description": "H Lamb shift 2S1/2-2P1/2: higher-order terms beyond alpha(Z alpha)^5, each labelled closed-form / tabulated / model / empirical (CODATA 2010 theory, arXiv:1203.5425). Wired as the Conditional scorecard row 'H Lamb shift, all orders' (owner card 2026-12-27 16:51Z).",
   "producer": "computations/standard_model/lamb_higher_order_terms_probe.py",
   "scriptFile": "lamb_higher_order_terms_probe.py",
-  "scriptHash": "a44339f72631",
-  "computedAt": "2026-12-28T01:44:32+00:00",
+  "scriptHash": "6d6d80423210",
+  "computedAt": "2026-12-28T04:38:01.627308+00:00",
   "q0Anchor": "proton",
   "inputs": {
     "alpha_inv_formC": "137.03599917369576068",
@@ -220,5 +220,10 @@
     "lean_anS": true,
     "size_leading_matches_bridge_coefficient": true
   },
-  "allPassed": true
+  "allPassed": true,
+  "scriptCommitSha": "5cbe82090f3cb15ffd04402a943d98801ec8df18",
+  "commitSha": "bf044ee933a1bc18034795994add3ba7c3af2097",
+  "engine": "python-flint",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

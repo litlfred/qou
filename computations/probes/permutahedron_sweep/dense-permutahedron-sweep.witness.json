@@ -3,6 +3,8 @@
     "computation": "dense-permutahedron-sweep",
     "scriptFile": "crates/gs-basis/examples/dense_permutahedron_bench.rs",
     "engine": "rust gs-basis",
+    "scriptFile": "crates/gs-basis/examples/dense_permutahedron_bench.rs",
+    "commitSha": "1c94239a652c119441bdb8495963165f2f007d3b",
     "switch_divisor": 50,
     "coefficients": "i64, h = q0 = 1",
     "seed": 12345,
@@ -17,9 +19,9 @@
             "max_support": 248,
             "perm_count": 720,
             "max_support_fraction": "31/90",
-            "sparse_ns_per_word": 76935,
-            "hybrid_ns_per_word": 22915,
-            "speedup": "3.36",
+            "sparse_ns_per_word": 77172,
+            "hybrid_ns_per_word": 21635,
+            "speedup": "3.57",
             "identical": true
         },
         {
@@ -29,9 +31,9 @@
             "max_support": 720,
             "perm_count": 720,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 1876310,
-            "hybrid_ns_per_word": 105454,
-            "speedup": "17.79",
+            "sparse_ns_per_word": 1805634,
+            "hybrid_ns_per_word": 91800,
+            "speedup": "19.67",
             "identical": true
         },
         {
@@ -41,9 +43,9 @@
             "max_support": 720,
             "perm_count": 720,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 6332147,
-            "hybrid_ns_per_word": 111778,
-            "speedup": "56.65",
+            "sparse_ns_per_word": 6033283,
+            "hybrid_ns_per_word": 103904,
+            "speedup": "58.07",
             "identical": true
         },
         {
@@ -53,9 +55,9 @@
             "max_support": 556,
             "perm_count": 5040,
             "max_support_fraction": "139/1260",
-            "sparse_ns_per_word": 213340,
-            "hybrid_ns_per_word": 155479,
-            "speedup": "1.37",
+            "sparse_ns_per_word": 208943,
+            "hybrid_ns_per_word": 137199,
+            "speedup": "1.52",
             "identical": true
         },
         {
@@ -65,9 +67,9 @@
             "max_support": 4632,
             "perm_count": 5040,
             "max_support_fraction": "193/210",
-            "sparse_ns_per_word": 12269039,
-            "hybrid_ns_per_word": 772922,
-            "speedup": "15.87",
+            "sparse_ns_per_word": 9911823,
+            "hybrid_ns_per_word": 552965,
+            "speedup": "17.92",
             "identical": true
         },
         {
@@ -77,9 +79,9 @@
             "max_support": 5040,
             "perm_count": 5040,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 48097750,
-            "hybrid_ns_per_word": 842668,
-            "speedup": "57.08",
+            "sparse_ns_per_word": 38578850,
+            "hybrid_ns_per_word": 742527,
+            "speedup": "51.96",
             "identical": true
         },
         {
@@ -89,9 +91,9 @@
             "max_support": 984,
             "perm_count": 40320,
             "max_support_fraction": "41/1680",
-            "sparse_ns_per_word": 1464593,
-            "hybrid_ns_per_word": 1039214,
-            "speedup": "1.41",
+            "sparse_ns_per_word": 1191911,
+            "hybrid_ns_per_word": 781679,
+            "speedup": "1.52",
             "identical": true
         },
         {
@@ -101,9 +103,9 @@
             "max_support": 35412,
             "perm_count": 40320,
             "max_support_fraction": "2951/3360",
-            "sparse_ns_per_word": 109439062,
-            "hybrid_ns_per_word": 6213640,
-            "speedup": "17.61",
+            "sparse_ns_per_word": 84957307,
+            "hybrid_ns_per_word": 4342647,
+            "speedup": "19.56",
             "identical": true
         },
         {
@@ -113,9 +115,9 @@
             "max_support": 40320,
             "perm_count": 40320,
             "max_support_fraction": "1/1",
-            "sparse_ns_per_word": 477917796,
-            "hybrid_ns_per_word": 10365032,
-            "speedup": "46.11",
+            "sparse_ns_per_word": 358138550,
+            "hybrid_ns_per_word": 6663498,
+            "speedup": "53.75",
             "identical": true
         },
         {
@@ -125,9 +127,9 @@
             "max_support": 3776,
             "perm_count": 362880,
             "max_support_fraction": "59/5670",
-            "sparse_ns_per_word": 4048454,
-            "hybrid_ns_per_word": 4149641,
-            "speedup": "0.98",
+            "sparse_ns_per_word": 2995059,
+            "hybrid_ns_per_word": 2984908,
+            "speedup": "1.00",
             "identical": true
         },
         {
@@ -137,9 +139,9 @@
             "max_support": 95040,
             "perm_count": 362880,
             "max_support_fraction": "11/42",
-            "sparse_ns_per_word": 479387156,
-            "hybrid_ns_per_word": 47752954,
-            "speedup": "10.04",
+            "sparse_ns_per_word": 331242048,
+            "hybrid_ns_per_word": 32291944,
+            "speedup": "10.26",
             "identical": true
         },
         {
@@ -149,9 +151,9 @@
             "max_support": 354240,
             "perm_count": 362880,
             "max_support_fraction": "41/42",
-            "sparse_ns_per_word": 3634429408,
-            "hybrid_ns_per_word": 92410052,
-            "speedup": "39.33",
+            "sparse_ns_per_word": 2738779193,
+            "hybrid_ns_per_word": 64542007,
+            "speedup": "42.43",
             "identical": true
         }
     ]
