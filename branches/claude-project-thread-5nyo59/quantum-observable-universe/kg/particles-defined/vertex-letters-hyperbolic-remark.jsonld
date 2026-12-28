@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-vertex-letters-hyperbolic",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:vertex-letters-hyperbolic",
+  "kind": "remark",
+  "title": "Vertex letters and hyperbolic volume",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-particle-word-vertex-letters",
+    "papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-particle-word-vertex-letters",
+  "cites": [
+    "references/gueritaud2006"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "vertex",
+    "muon",
+    "tau"
+  ],
+  "text": "vertex-letters-hyperbolic-remark.md",
+  "provenance": "authored"
+}

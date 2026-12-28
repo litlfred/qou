@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-particle-word-mirrors",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-word-mirrors",
+  "kind": "proposition",
+  "title": "Which particle words are conjugate to their mirrors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-particle-conjugacy-class",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/def-muon",
+    "papers/quantum-observable-universe/blocks/def-antimuon",
+    "papers/quantum-observable-universe/blocks/def-tau-lepton",
+    "papers/quantum-observable-universe/blocks/def-antitau",
+    "papers/quantum-observable-universe/blocks/def-neutrino-knot",
+    "papers/quantum-observable-universe/blocks/def-antineutrino-knot",
+    "papers/quantum-observable-universe/blocks/def-pion",
+    "papers/quantum-observable-universe/blocks/def-w-boson",
+    "papers/quantum-observable-universe/blocks/def-z-boson",
+    "papers/quantum-observable-universe/blocks/def-higgs-boson",
+    "papers/quantum-observable-universe/blocks/def-higgs-field",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-particle-word-mirrors"
+  ],
+  "tags": [
+    "antiparticle",
+    "braid-group",
+    "conjugation",
+    "chirality",
+    "writhe"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_mirrors",
+  "text": "particle-word-mirrors.md",
+  "provenance": "authored"
+}

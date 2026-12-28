@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-particle-word-vertex-letters",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:particle-word-vertex-letters",
+  "kind": "proposition",
+  "title": "The muon and the tau hold one vertex letter, the electron and the pure windings none",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-vertex-letter-count",
+    "papers/quantum-observable-universe/blocks/def-strand-turn",
+    "papers/quantum-observable-universe/blocks/def-muon",
+    "papers/quantum-observable-universe/blocks/def-tau-lepton",
+    "papers/quantum-observable-universe/blocks/def-antimuon",
+    "papers/quantum-observable-universe/blocks/def-antitau",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-positron-knot"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-particle-word-vertex-letters"
+  ],
+  "tags": [
+    "braid-group",
+    "photon",
+    "vertex",
+    "muon",
+    "tau",
+    "electron",
+    "sl2z"
+  ],
+  "leanRef": "qou:QOU.StandardModel.Particles.SectorTwists.particle_letters",
+  "text": "particle-word-vertex-letters.md",
+  "provenance": "authored"
+}

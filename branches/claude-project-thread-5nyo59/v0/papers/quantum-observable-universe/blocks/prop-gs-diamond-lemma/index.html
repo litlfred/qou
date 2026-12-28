@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:gs-diamond-lemma</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gs-diamond-lemma",
+  "kind": "proposition",
+  "title": "Diamond lemma for Gröbner--Shirshov bases over a commutative ring",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/bokutchenli2011"
+  ],
+  "tags": [
+    "groebner-shirshov",
+    "diamond-lemma",
+    "normal-form",
+    "rewriting"
+  ],
+  "leanRef": "ugb:UGB.GrobnerShirshov.Diamond.diamond_lemma",
+  "text": "gs-diamond-lemma.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:gs-diamond-lemma</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-gs-diamond-lemma</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:gs-diamond-lemma">en/quantum-observable-universe/#prop:gs-diamond-lemma</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Diamond lemma for Gröbner--Shirshov bases over a commutative ring.</strong> <strong>Proposition (Diamond lemma).</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, <code class="language-math math-inline">X</code> a set, and <code class="language-math math-inline">&#x3C;</code> a monomial order on the free monoid <code class="language-math math-inline">X^{*}</code>. Let <code class="language-math math-inline">S</code> be a set of reduction rules in the free algebra <code class="language-math math-inline">R\langle X\rangle</code>, each with a unit leading coefficient. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">S</code> is a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-groebner-shirshov-basis">Gröbner--Shirshov basis</a>, that is, every overlap and inclusion composition of two rules of <code class="language-math math-inline">S</code> reduces to zero, if and only if every composition is trivial modulo its word;</em></li>
+<li><em>if <code class="language-math math-inline">S</code> is a Gröbner--Shirshov basis, any two normal forms of the same element <code class="language-math math-inline">f \in R\langle X\rangle</code> are equal as elements of <code class="language-math math-inline">R\langle X\rangle</code>.</em></li>
+</ol>
+<p><strong>Proof.</strong> The argument follows Bergman <span class="cite" data-keys="bergman1978">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bergman1978/">Bergman 1978</a>]</span>. After division of each rule by its leading coefficient, <code class="language-math math-inline">s = \mathrm{lm}(s) + t_s</code> with every word of <code class="language-math math-inline">t_s</code> below <code class="language-math math-inline">\mathrm{lm}(s)</code>. For a word <code class="language-math math-inline">w</code> let <code class="language-math math-inline">J_{&#x3C;w}</code> be the span of the products <code class="language-math math-inline">a\,s\,b</code> with <code class="language-math math-inline">s \in S</code> and <code class="language-math math-inline">a\,\mathrm{lm}(s)\,b &#x3C; w</code>. A composition with word <code class="language-math math-inline">w</code> is <em>trivial modulo <code class="language-math math-inline">w</code></em> if it lies in <code class="language-math math-inline">J_{&#x3C;w}</code>.</p>
+<p><em>Steps are linear operators.</em> The reduction step at a site <code class="language-math math-inline">(a, s, b)</code> is <code class="language-math math-inline">f \mapsto f - f_w\,a\,s\,b</code>, where <code class="language-math math-inline">w = a\,\mathrm{lm}(s)\,b</code> and <code class="language-math math-inline">f_w</code> is the coefficient of <code class="language-math math-inline">w</code> in <code class="language-math math-inline">f</code>. It is <code class="language-math math-inline">R</code>-linear and fixes normal forms. So one sequence of steps can be applied to two summands at once: if <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code> each have a unique normal form, then every normal form of <code class="language-math math-inline">f + g</code> is the sum of the two, and the same holds for <code class="language-math math-inline">c f</code>.</p>
+<p><em>Elements of <code class="language-math math-inline">J_{&#x3C;w}</code>.</em> Suppose every element with all words below <code class="language-math math-inline">w</code> has a unique normal form. One step at <code class="language-math math-inline">(a, s, b)</code> takes <code class="language-math math-inline">a\,s\,b</code> to <code class="language-math math-inline">0</code>, so <code class="language-math math-inline">0</code> is its normal form when <code class="language-math math-inline">a\,\mathrm{lm}(s)\,b &#x3C; w</code>. By additivity every element of <code class="language-math math-inline">J_{&#x3C;w}</code> has normal form <code class="language-math math-inline">0</code>.</p>
+<p><em>Two steps from one word.</em> Suppose every composition is trivial modulo its word, and let <code class="language-math math-inline">w = a_1\,\mathrm{lm}(s_1)\,b_1 = a_2\,\mathrm{lm}(s_2)\,b_2</code>. The two steps take <code class="language-math math-inline">w</code> to elements that differ by <code class="language-math math-inline">a_1 s_1 b_1 - a_2 s_2 b_2</code>, and this lies in <code class="language-math math-inline">J_{&#x3C;w}</code>. If the two leading words are disjoint in <code class="language-math math-inline">w</code>, with <code class="language-math math-inline">y</code> between them, then up to a common left and right factor the difference is</p>
+<pre><code class="language-math math-display">  s_1\, y\, \mathrm{lm}(s_2) - \mathrm{lm}(s_1)\, y\, s_2 = t_{s_1}\, y\, s_2 - s_1\, y\, t_{s_2},</code></pre>
+<p>whose terms lie in <code class="language-math math-inline">J_{&#x3C;w}</code>. If they overlap or one contains the other, the difference is the corresponding composition with a word multiplied on each side, and this stays in the span because the order is compatible with multiplication. Commutativity of <code class="language-math math-inline">R</code> is used here, and only here: for rules that are not monic the composition is <code class="language-math math-inline">\mathrm{lc}(s_2)\,s_1 c - \mathrm{lc}(s_1)\,a\,s_2</code>, or its analogue for an inclusion, and it is a unit multiple of the monic one because the two leading coefficients commute.</p>
+<p><em>Uniqueness.</em> Keep the assumption on compositions. By well-founded induction on <code class="language-math math-inline">v</code>, every element whose words are at most <code class="language-math math-inline">v</code> has a unique normal form. For elements with all words below <code class="language-math math-inline">v</code> this is the induction hypothesis, applied to the largest word. The word <code class="language-math math-inline">v</code> itself is either normal, or a first step takes it to an element with all words below <code class="language-math math-inline">v</code>. Two first steps give elements that differ by an element of <code class="language-math math-inline">J_{&#x3C;v}</code>, whose normal form is <code class="language-math math-inline">0</code>, so by additivity they have the same normal form. A general element is a multiple of <code class="language-math math-inline">v</code> plus an element with words below <code class="language-math math-inline">v</code>, and additivity applies again.</p>
+<p><em>Conclusion.</em> If a composition with word <code class="language-math math-inline">w</code> reduces to zero, it is the sum of the terms <code class="language-math math-inline">c\,a\,s\,b</code> subtracted on the way. The two leading terms of the composition cancel, so all its words are below <code class="language-math math-inline">w</code>, and so are those of the subtracted terms: the composition is trivial modulo <code class="language-math math-inline">w</code>. Conversely, if all compositions are trivial, every element has a unique normal form, so elements of <code class="language-math math-inline">J_{&#x3C;w}</code> reduce to zero, and the compositions among them. This is the first claim. The second follows: a Gröbner--Shirshov basis has trivial compositions, hence unique normal forms. <code class="language-math math-inline">\square</code></p>
+<p>In the one-object case this is the composition--diamond lemma of Bokut, Chen and Li <span class="cite" data-keys="bokutchenli2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/bokutchenli2011/">Bokut et al. 2011</a>]</span>, Thm. 4.4. It is the uniqueness statement behind the completed Hecke rewriting system of <a href="../../../../../en/quantum-observable-universe/#def:hecke-normal-form">Hecke normal form</a>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/gs-diamond-lemma.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/braids-and-knots/gs-diamond-lemma.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:gs-diamond-lemma</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Diamond lemma for Gröbner--Shirshov bases over a commutative ring</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-hecke-normal-form</dd>
+<dt>cites</dt><dd><ul><li>references/bergman1978</li><li>references/bokutchenli2011</li></ul></dd>
+<dt>tags</dt><dd><ul><li>groebner-shirshov</li><li>diamond-lemma</li><li>normal-form</li><li>rewriting</li></ul></dd>
+<dt>leanRef</dt><dd>ugb:UGB.GrobnerShirshov.Diamond.diamond_lemma</dd>
+<dt>text</dt><dd>gs-diamond-lemma.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
