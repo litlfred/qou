@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:comodule-universe</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-comodule-universe",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:comodule-universe",
+  "kind": "proof",
+  "title": "Proof that the comodules of $\\mathcal{O}_q(\\mathrm{SU}(2))$ form a quantum observable universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-comodule-universe",
+    "papers/quantum-observable-universe/blocks/prop-objects-with-duals",
+    "papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+  ],
+  "cites": [
+    "references/majid1995",
+    "references/kassel1995",
+    "references/klimyk-schmudgen1997",
+    "references/woronowicz1988"
+  ],
+  "text": "comodule-universe-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-comodule-universe/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:comodule-universe</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-comodule-universe</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:comodule-universe">en/quantum-observable-universe/#prf:comodule-universe</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the comodules of <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> form a quantum observable universe.</strong> Everything is built from one bilinear form <code class="language-math math-inline">r</code> on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, the universal <code class="language-math math-inline">r</code>-form. It braids the comodules, it changes the ordinary product into one that respects the adjoint coaction, and it gives the twist. The conditions on duals, invariants and volume then reduce to the four-dimensional comodule <code class="language-math math-inline">V \otimes V</code>. Write <code class="language-math math-inline">\Delta(a) = a_{(1)} \otimes a_{(2)}</code> for the coproduct, <code class="language-math math-inline">x \mapsto x_{(0)} \otimes x_{(1)}</code> for a coaction, <code class="language-math math-inline">\varepsilon</code> for the counit and <code class="language-math math-inline">S</code> for the antipode.</p>
+<p><strong>The braiding and the twist.</strong> The form <code class="language-math math-inline">r</code> is determined by its values on generators,</p>
+<pre><code class="language-math math-display">  r(u_{00}, u_{00}) = r(u_{11}, u_{11}) = s, \qquad r(u_{00}, u_{11}) = r(u_{11}, u_{00}) = s^{-1}, \qquad r(u_{10}, u_{01}) = s - s^{-3},</code></pre>
+<p>and zero on the other pairs, together with the rules</p>
+<pre><code class="language-math math-display">  r(ab, c) = r(a, c_{(1)})\, r(b, c_{(2)}), \qquad r(a, bc) = r(a_{(1)}, c)\, r(a_{(2)}, b).</code></pre>
+<p>The square root <code class="language-math math-inline">s</code> of <code class="language-math math-inline">q</code> normalises <code class="language-math math-inline">r</code> so that these rules respect the determinant relation <span class="cite" data-keys="klimyk-schmudgen1997">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/klimyk-schmudgen1997/">Klimyk and Schmüdgen 1997</a>]</span>. The braiding of two comodules is <code class="language-math math-inline">x \otimes y \mapsto r(x_{(1)}, y_{(1)})\, y_{(0)} \otimes x_{(0)}</code>; the two rules are the hexagon identities, and <code class="language-math math-inline">r</code> has a convolution inverse, so the braiding is invertible <span class="cite" data-keys="kassel1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kassel1995/">Kassel 1995</a>]</span>.</p>
+<p>For the twist one needs a functional on <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code> that commutes with every element for the convolution action. The functional <code class="language-math math-inline">\upsilon'(a) = r(a_{(1)}, S(a_{(2)}))</code> satisfies <code class="language-math math-inline">a_{(1)}\, \upsilon'(a_{(2)}) = \upsilon'(a_{(1)})\, S^2(a_{(2)})</code>. The algebra map <code class="language-math math-inline">\chi</code> with <code class="language-math math-inline">\chi(u_{00}) = q^{-1}</code>, <code class="language-math math-inline">\chi(u_{11}) = q</code> and <code class="language-math math-inline">\chi(u_{01}) = \chi(u_{10}) = 0</code> undoes the square of the antipode: <code class="language-math math-inline">S^2(a_{(1)})\, \chi(a_{(2)}) = \chi(a_{(1)})\, a_{(2)}</code>. So the convolution product <code class="language-math math-inline">\upsilon' * \chi</code> is central. Let <code class="language-math math-inline">\theta</code> be its inverse and let the twist of a comodule be <code class="language-math math-inline">x \mapsto \theta(x_{(1)})\, x_{(0)}</code>. Since <code class="language-math math-inline">\upsilon'</code> of a product is the product of the values of <code class="language-math math-inline">\upsilon'</code> up to the square of the braiding, the twist satisfies the balancing identity <code class="language-math math-inline">\theta_{X \otimes Y} = c_{Y,X}\, c_{X,Y}\, (\theta_X \otimes \theta_Y)</code>.</p>
+<p><strong>The Hopf object <code class="language-math math-inline">A</code>.</strong> The ordinary product is not a map of comodules for the adjoint coaction. The transmuted product</p>
+<pre><code class="language-math math-display">  a \mathbin{\underline{\cdot}} b = r\bigl(S(a_{(1)})\, a_{(3)},\, S(b_{(1)})\bigr)\; a_{(2)}\, b_{(2)} \tag{1}</code></pre>
+<p>is one, and with the old coproduct, unit and counit and with a corresponding antipode it makes <code class="language-math math-inline">A</code> a Hopf algebra inside the braided category <code class="language-math math-inline">\mathbf{C}</code> <span class="cite" data-keys="majid1995">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/majid1995/">Majid 1995</a>]</span>. Each identity is checked on the entries <code class="language-math math-inline">a = C_{ij}</code>, <code class="language-math math-inline">b = D_{kl}</code> of two matrices of coefficients. That is enough, since the entries of the tensor powers of <code class="language-math math-inline">(u_{ij})</code> span <code class="language-math math-inline">\mathcal{O}_q(\mathrm{SU}(2))</code>, and it turns each identity into a finite sum in which the rules for <code class="language-math math-inline">r</code> and the antipode law apply term by term.</p>
+<p>The coproduct has not changed, so <code class="language-math math-inline">h</code> stays invariant on both sides. It is also a map of comodules <code class="language-math math-inline">A \to \mathbf{1}</code>. Indeed, invariance gives <code class="language-math math-inline">a_{(1)} \otimes h(a_{(2)}) \otimes a_{(3)} = h(a)\, 1 \otimes 1</code>, and applying <code class="language-math math-inline">S</code> to the first factor and multiplying gives <code class="language-math math-inline">h(a_{(2)})\, S(a_{(1)})\, a_{(3)} = h(a)\, 1</code>.</p>
+<p><strong>The coaction of <code class="language-math math-inline">A</code> on every object.</strong> The coaction of a comodule <code class="language-math math-inline">X</code>, read as a map <code class="language-math math-inline">X \to X \otimes A</code> with the adjoint coaction on <code class="language-math math-inline">A</code>, is a map of comodules: the factors <code class="language-math math-inline">x_{(1)}\, S(x_{(2)})</code> that appear between the two sides cancel. Every map of comodules commutes with it, so it is natural in <code class="language-math math-inline">X</code>. The braiding <code class="language-math math-inline">X \otimes A \to A \otimes X</code> followed by the antipode turns it into a left coaction of the Hopf object <code class="language-math math-inline">A</code>. The forgetful functor <code class="language-math math-inline">\tau</code> is faithful, linear and monoidal, and the endomorphisms of the unit comodule are the scalars. The unit of <code class="language-math math-inline">A</code> gives the section <code class="language-math math-inline">a \mapsto a \otimes 1</code> of the product, which is a map of comodules, so the kernel of the product is a direct summand of <code class="language-math math-inline">A \otimes A</code> and a subcomodule. This proves item 1.</p>
+<p><strong>Duals.</strong> Let <code class="language-math math-inline">X</code> be a comodule whose underlying module is finitely generated and projective, with dual basis <code class="language-math math-inline">(x_k, x_k^*)</code>. The coaction on the linear dual,</p>
+<pre><code class="language-math math-display">  f \longmapsto \sum_k x_k^* \otimes S\bigl(f(x_{k(0)})\, x_{k(1)}\bigr),</code></pre>
+<p>makes the evaluation and <code class="language-math math-inline">\sum_k x_k \otimes x_k^*</code> maps of comodules, by the two antipode laws. So <code class="language-math math-inline">X</code> has a right dual, and by the braiding also a left one. The object <code class="language-math math-inline">A</code> has infinite rank and <a href="../../../../../en/quantum-observable-universe/#prop:objects-with-duals">has no dual</a>, and none is required.</p>
+<p><strong>The Haar pairing.</strong> When every <code class="language-math math-inline">q^n - 1</code> is a unit, <code class="language-math math-inline">h</code> exists and the pairing <code class="language-math math-inline">(a, b) \mapsto h(ab)</code> of the ordinary product is perfect on every Peter–Weyl truncation (<a href="../../../../../en/quantum-observable-universe/#lem:qou-exists-axiom-1">axiom 1</a>). The truncations exhaust the algebra, so the pairing has trivial radical <span class="cite" data-keys="woronowicz1988">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>. The pairing of the transmuted product differs from it by an injective change of the first variable. By invariance, <code class="language-math math-inline">h(a\, b_{(2)})\, b_{(1)} = S(a_{(1)})\, h(a_{(2)}\, b)</code>, which moves the <code class="language-math math-inline">r</code>-form in (1) from <code class="language-math math-inline">b</code> to <code class="language-math math-inline">a</code>:</p>
+<pre><code class="language-math math-display">  h(a \mathbin{\underline{\cdot}} b) = h\bigl(W(a)\, b\bigr), \qquad W(a) = \upsilon'(c_{(1)})\, c_{(2)} \quad \text{with} \quad c = r(a_{(3)}, a_{(1)})\, a_{(2)} .</code></pre>
+<p>The step from <code class="language-math math-inline">a</code> to <code class="language-math math-inline">c</code> is undone by <code class="language-math math-inline">c \mapsto r(c_{(3)}, S(c_{(1)}))\, c_{(2)}</code>, and the step from <code class="language-math math-inline">c</code> to <code class="language-math math-inline">W(a)</code> by the convolution inverse of <code class="language-math math-inline">\upsilon'</code>. So <code class="language-math math-inline">W</code> is injective. If <code class="language-math math-inline">h(a \mathbin{\underline{\cdot}} b) = 0</code> for all <code class="language-math math-inline">b</code>, then <code class="language-math math-inline">W(a) = 0</code> and <code class="language-math math-inline">a = 0</code>.</p>
+<p><strong>The volume constraint.</strong> The relations of the generators and the determinant equation say that <code class="language-math math-inline">\sum_{k,l} \omega(e_k \otimes e_l)\, u_{ki}\, u_{lj} = \omega(e_i \otimes e_j)\, 1</code>, so <code class="language-math math-inline">\omega</code> is a map of comodules. The same relations make <code class="language-math math-inline">\eta = e_1 \otimes e_0 - q^{-1}\, e_0 \otimes e_1</code> an invariant vector. The coefficient matrices of <code class="language-math math-inline">\omega</code> and <code class="language-math math-inline">\eta</code> are inverse to each other, which is the pair of snake identities. On <code class="language-math math-inline">V \otimes V</code> the braiding is</p>
+<pre><code class="language-math math-display">  c_{V,V} = s + s^{-1}\, \eta\, \omega , \tag{2}</code></pre>
+<p>as the four basis vectors show. Since <code class="language-math math-inline">\omega(\eta) = -(q + q^{-1})</code>, this gives <code class="language-math math-inline">\omega \circ c_{V,V} = -s^{-3}\, \omega</code>. The functional <code class="language-math math-inline">\theta</code> takes the value <code class="language-math math-inline">s^3 \delta_{ij}</code> on <code class="language-math math-inline">u_{ij}</code>, so the twist of <code class="language-math math-inline">V</code> is <code class="language-math math-inline">s^3</code>. Hence the braiding acts on the volume form by minus the inverse of the twist, as the condition asks. By (2) the braiding multiplies <code class="language-math math-inline">e_0 \otimes e_0</code> by <code class="language-math math-inline">s</code> and its inverse multiplies it by <code class="language-math math-inline">s^{-1}</code>. These differ because <code class="language-math math-inline">s^2 = q \neq 1</code>, and this is chirality.</p>
+<p><strong>Observability.</strong> Let <code class="language-math math-inline">\mathrm{Ad} \subset V \otimes V</code> be the kernel of <code class="language-math math-inline">\omega</code>. The scalar <code class="language-math math-inline">\omega(\eta) = -(q + q^{-1})</code> is a unit, because <code class="language-math math-inline">q^4 - 1 = (q^2 - 1)(q^2 + 1)</code> is one. So <code class="language-math math-inline">\mathrm{Ad}</code> is a direct summand of <code class="language-math math-inline">V \otimes V</code>. The map</p>
+<pre><code class="language-math math-display">  V \otimes V \to A, \qquad e_i \otimes e_j \mapsto \sum_m \omega(e_i \otimes e_m)\, u_{mj}</code></pre>
+<p>is a map of comodules, it is injective because the four generators are linearly independent, and its composite with the counit is <code class="language-math math-inline">\omega</code>. So <code class="language-math math-inline">\mathrm{Ad}</code> is a nonzero subobject of <code class="language-math math-inline">A</code> on which the counit vanishes.</p>
+<p>It has no nonzero invariant vector. By (2) the braiding is multiplication by <code class="language-math math-inline">s</code> on <code class="language-math math-inline">\mathrm{Ad}</code>. The balancing identity gives the twist there: <code class="language-math math-inline">s^2</code> from the square of the braiding and <code class="language-math math-inline">s^6</code> from the two twists of <code class="language-math math-inline">V</code>, so <code class="language-math math-inline">s^8 = q^4</code>. An invariant vector <code class="language-math math-inline">x</code> is the image of a map from the unit object, whose twist is <code class="language-math math-inline">1</code>. The twist is natural, so <code class="language-math math-inline">q^4 x = x</code>, and <code class="language-math math-inline">x = 0</code> because <code class="language-math math-inline">q^4 - 1</code> is a unit.</p>
+<p>The transcribed <a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">vacuum algebra</a> is the free algebra on two generators <code class="language-math math-inline">x_0, x_1</code> modulo the one relation <code class="language-math math-inline">\eta = 0</code>, that is, <code class="language-math math-inline">x_1 x_0 = q^{-1} x_0 x_1</code>. This is the quantum plane, an iterated skew polynomial ring over <code class="language-math math-inline">R</code>, and it is Noetherian because <code class="language-math math-inline">R</code> is.</p>
+<p>This proves item 2. For <code class="language-math math-inline">R = \mathbb{Q}</code> and <code class="language-math math-inline">s = 2</code>, every <code class="language-math math-inline">4^n - 1</code> is a nonzero rational number.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/comodule-universe-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/comodule-universe-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:comodule-universe</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the comodules of $\mathcal{O}_q(\mathrm{SU}(2))$ form a quantum observable universe</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-comodule-universe</li><li>papers/quantum-observable-universe/blocks/prop-objects-with-duals</li><li>papers/quantum-observable-universe/blocks/lem-qou-exists-axiom-1</li><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/majid1995</li><li>references/kassel1995</li><li>references/klimyk-schmudgen1997</li><li>references/woronowicz1988</li></ul></dd>
+<dt>text</dt><dd>comodule-universe-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
