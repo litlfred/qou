@@ -1,11 +1,11 @@
 ---
 # qou-cvcl
 title: Complex volume as a Rogers dilogarithm for compact hyperbolic manifolds
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-27T23:43:05Z
-updated_at: 2026-12-28T01:07:54Z
+updated_at: 2026-12-28T02:23:37Z
 parent: qou-rtxm
 ---
 
@@ -26,3 +26,5 @@ The theorem is proved in Lean for compact M, the block covers every hyperbolic 3
 The complex volume formula is proved in Lean for every finite-volume hyperbolic 3-manifold, compact or cusped. It is in litlfred/qou#21086, which waits on the owner's card. Close this bean when that PR merges.
 
 2026-12-28 01:06Z: litlfred approved the merge of litlfred/qou#21086 (head 3915a4d777); handed to the merge thread.
+
+Merged in PR 21086 (01:30Z, 2026-12-28): closed manifolds are included.
