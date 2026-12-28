@@ -28,3 +28,5 @@ Read at 974dfd6c15: the six pages against their theorems, with the definitions u
 
 Checked closely, figure-eight-constant-from-index (c): with J(m,e) = Σ_c I(m−c, m+e−c) I(e−c, −c), the first sum is [t⁰] of Σ_e J(0,e), and in the second the exponent −1−e is the right one for [t⁰] of t Σ_e t^e J(1,e). Both sums over (e,c) are stated to be finite for every power of t. The values 1 and −1 and the four matrix entries in (d) agree with the page.
 Triality, degree and block product: every item is stated, and the exponents agree.
+
+**Clauses settled, read at e6a1bb023a.** The Garside theorem states that the mirror map is additive, R-linear and unital, and that the two explicit traces are those of level 2 and 3. The Stokes-entry theorem states that every L_i has finitely many terms for each power of q. Both files compile; axioms propext, Classical.choice, Quot.sound. No other page or Lean text of this work has changed since 974dfd6c15.
