@@ -33,7 +33,8 @@ theorem Geometry.exists_horizontal [FiniteDimensional ℝ E] (G : Geometry T g J
   have db : ∀ᶠ a in 𝓝 0, ContDiffAt ℝ ∞ b a ∧ ∀ h, fderiv ℝ b a h = (fderiv ℝ p a h).1 := by
     filter_upwards [ps] with a ha
     refine ⟨contDiffAt_fst.comp a ha, fun h => ?_⟩
-    have h1 : HasFDerivAt b _ a := hasFDerivAt_fst.comp a (ha.differentiableAt (by simp)).hasFDerivAt
+    have h1 : HasFDerivAt b _ a :=
+      hasFDerivAt_fst.comp a (ha.differentiableAt (by simp)).hasFDerivAt
     rw [h1.fderiv]; rfl
   obtain ⟨e₀, he₀⟩ := h₀.2
   have d0 (h : L) : fderiv ℝ b 0 h = e₀ (π h) := by

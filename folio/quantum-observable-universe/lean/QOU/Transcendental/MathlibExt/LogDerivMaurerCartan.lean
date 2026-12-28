@@ -31,7 +31,8 @@ theorem logDeriv_maurerCartan {κ κ' : W → 𝔸} {a : W} (hκ : ContDiffAt �
   have d2 : HasFDerivAt (fderiv ℝ κ) (fderiv ℝ (fderiv ℝ κ) a) a :=
     ((hκ.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt
   have e1 (h : W) : fderiv ℝ κ' a h = -(κ' a * fderiv ℝ κ a h * κ' a) := by
-    have k1 := (hκ'.hasFDerivAt.mul' d1).unique ((hasFDerivAt_const (1 : 𝔸) a).congr_of_eventuallyEq h1)
+    have k1 := (hκ'.hasFDerivAt.mul' d1).unique
+      ((hasFDerivAt_const (1 : 𝔸) a).congr_of_eventuallyEq h1)
     have k2 : κ' a * fderiv ℝ κ a h + fderiv ℝ κ' a h * κ a = 0 := by
       simpa using DFunLike.congr_fun k1 h
     have k3 := congrArg (· * κ' a) k2

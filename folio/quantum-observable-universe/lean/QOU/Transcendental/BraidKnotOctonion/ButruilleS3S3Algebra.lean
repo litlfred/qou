@@ -12,8 +12,8 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleS3S3Algebra.ExistsModelAlge
 `SU(2) × SU(2)` acts simply transitively on the nearly Kähler manifold `S³ × S³` by left
 multiplications. `SU(2)` is the group of the unit quaternions, and its Lie algebra is the algebra of
 the left multiplications by the vectors of `ℝ³` (`exists_exp_one`). So the Lie algebra `lieSS` of
-the product maps to the algebra of infinitesimal automorphisms of the unit frame at the base point, and
-its projection to the tangent space is a bijection (`exists_model_algebra`).
+the product maps to the algebra of infinitesimal automorphisms of the unit frame at the base point,
+and its projection to the tangent space is a bijection (`exists_model_algebra`).
 
 A homogeneous strict nearly Kähler 6-manifold whose isotropy has dimension at most one is a finite
 quotient of `S³ × S³`, by the uniqueness of the nearly Kähler pair of that dimension. If the

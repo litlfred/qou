@@ -65,7 +65,7 @@ theorem FrameSystem.exists_level [CompleteSpace N] (S : FrameSystem E 𝓕 I) {u
       change x ξ = 0
       rw [← h4]; exact (hTi u₀ h₀ ξ ⟨x, hx⟩).symm.trans h3
     exact h2 h1
-  classical
+  letI : DecidableEq b := (Finite.equivFin b).decidableEq
   have hTs : Function.Surjective (T u₀) := by
     have h1 : LinearIndependent ℝ fun i : b => LinearMap.proj (R := ℝ) i ∘ₗ (T u₀).toLinearMap := by
       convert hlin using 2 with i

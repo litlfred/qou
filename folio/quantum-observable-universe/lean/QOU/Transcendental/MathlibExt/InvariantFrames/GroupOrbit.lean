@@ -7,10 +7,10 @@ import QOU.Transcendental.MathlibExt.InvariantFrames.PullBack
 # The Lie algebra of a group of automorphisms maps to the algebra of a frame
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantFrames`. Let a Lie algebra `v : W → 𝔸` of
-elements of an algebra be given, and let the exponentials of its elements act by local automorphisms.
-Let `P x` be the image of a frame `u₀` for the element `x` of the group. If `P` is the restriction of
-a smooth map near `1` in `𝔸`, then the derivative of `P` at `1` gives a map of `W` to the algebra of
-`u₀` that takes the commutator to the structure functions.
+elements of an algebra be given, and let the exponentials of its elements act by local
+automorphisms. Let `P x` be the image of a frame `u₀` for the element `x` of the group. If `P` is
+the restriction of a smooth map near `1` in `𝔸`, then the derivative of `P` at `1` gives a map of
+`W` to the algebra of `u₀` that takes the commutator to the structure functions.
 
 Archimedean step: T3 `MathlibExt.InvariantFrames.Geometry.exists_orbit_map`
 -/

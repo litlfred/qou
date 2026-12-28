@@ -1,5 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagAlgebra.Rep
-import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagTensor
+import QOU.Transcendental.BraidKnotOctonion.ButruilleFlagAlgebra.Conj3Rep
 
 /-!
 # The action of `SU(3)` near the base point as a function of the linear map
@@ -13,23 +12,6 @@ namespace QOU.Eightfold.ButruilleNK.Flag
 
 open scoped ContDiff Topology
 open Filter MathlibExt.FlagFrame
-
-/-- The coordinates of the tangent space. -/
-noncomputable def coordT : E6 ≃L[ℝ] C3 :=
-  ContinuousLinearEquiv.equivOfInverse toCL ofCL ofC_toC toC_ofC
-
-theorem coordT_apply (v : E6) : coordT v = toC v := rfl
-
-/-- The complex conjugate of a linear map. -/
-def conj3 (A : End3) : C3 →ₗ[ℂ] C3 where
-  toFun x := star (A (star x))
-  map_add' x y := by rw [star_add, map_add, star_add]
-  map_smul' c x := by rw [star_smul, map_smul, star_smul, star_star]; rfl
-
-theorem conj3_apply (A : End3) (x : C3) (i : Fin 3) : conj3 A x i = star (A (star x) i) := rfl
-
-theorem conj3_rep (g : SU 3) : conj3 (rep3 g) = lin' g := LinearMap.ext fun x =>
-  (star_lin g (star x)).trans (by rw [star_star])
 
 /-- The image of the base point. -/
 noncomputable def mvPt (A : End3) : C3 :=
@@ -47,11 +29,6 @@ noncomputable def mvDiff (A : End3) : C3 →ₗ[ℝ] C3 where
       (k := (conj3 A b2 2)⁻¹) (u := 0) v 0 0 (c : ℂ) 0 0
     simp only [zero_smul, add_zero] at this
     exact this
-
-theorem ptP_zero : ptP (0 : C3) = b0 := funext3 rfl rfl rfl
-
-theorem ptQ_zero : ptQ (0 : C3) = b2 := by
-  refine funext3 ?_ ?_ ?_ <;> simp [ptQ, b2]
 
 /-- **Near the identity the action in the chart is given by `mvPt` and `mvDiff`.** -/
 theorem eventually_coord : ∀ᶠ A in 𝓝 (1 : End3), ∀ g, rep3 g = A →

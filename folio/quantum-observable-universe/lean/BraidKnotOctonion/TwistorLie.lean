@@ -5,10 +5,9 @@ import BraidKnotOctonion.TwistorSymplectic
 
 `Sp(2)` is the group of the complex linear maps of `ℂ⁴` that preserve the symplectic form `om` and
 commute with the quaternionic structure `jhat` (`exists_lin4`). An infinitesimal symmetry
-(`IsInfSym`) has ten real coordinates. Six of them are the entries of the first column below the
-diagonal, which are the tangent vector at the base point of the twistor space
-(`IsInfSym.exists_col`), and the other four are the coordinates `isoCoord` of the isotropy algebra
-`𝔲(1) ⊕ 𝔰𝔭(1)`.
+(`IsInfSym`) has ten real coordinates (`IsInfSym.eq_infSym`). Six of them are the entries of the
+first column below the diagonal, which are the tangent vector at the base point of the twistor
+space. The other four are the coordinates of the isotropy algebra `𝔲(1) ⊕ 𝔰𝔭(1)`.
 
 ## References
 
@@ -27,8 +26,6 @@ def e0 : C4 := ![1, 0, 0, 0]
 
 theorem vec_eq (x : C4) : x = x 0 • e0 + x 1 • jhat e0 + (x 2 • e2 + x 3 • jhat e2) := by
   refine funext4 ?_ ?_ ?_ ?_ <;> simp [e0, e2, jhat]
-
-theorem om_smul_smul (c : ℂ) (x y : C4) : om (c • x) y = c * om x y := om_smul_left c x y
 
 /-- In an algebra of finite dimension a left inverse is a right inverse. -/
 theorem mul_eq_one_swap {R : Type*} [Ring R] [Algebra ℝ R] [FiniteDimensional ℝ R] {x y : R}
@@ -53,7 +50,8 @@ theorem exists_lin4 {B : C4 →ₗ[ℂ] C4} (h1 : ∀ x y, om (B x) (B y) = om x
   have k5 := h1 e0 e2
   have k6 := h1 e2 e0
   rw [h2] at k1 k2 k3 k4
-  have ent (i j : Fin 2) : star (A 0 i) * A 0 j + star (A 1 i) * A 1 j = if i = j then 1 else 0 := by
+  have ent (i j : Fin 2) :
+      star (A 0 i) * A 0 j + star (A 1 i) * A 1 j = if i = j then 1 else 0 := by
     fin_cases i <;> fin_cases j <;> refine cc_ext ?_ ?_ <;>
       simp [A, cz_add, cw_add, cz_mul, cw_mul, cz_star, cw_star, cz_ofCC, cw_ofCC, cz_one, cw_one,
         cz_zero, cw_zero, om, jhat, e0, e2] at k1 k2 k3 k4 k5 k6 ⊢
@@ -125,22 +123,27 @@ theorem IsInfSym.eq_infSym {a : C4 →ₗ[ℂ] C4} (h : IsInfSym a) :
   rw [← e] at m1
   rw [← e'] at m2
   refine funext4 ?_ ?_ ?_ ?_
-  · change x 0 * a e0 0 + x 1 * -starRingEnd ℂ (a e0 1) + (x 2 * a e2 0 + x 3 * -starRingEnd ℂ (a e2 1)) =
+  · change x 0 * a e0 0 + x 1 * -starRingEnd ℂ (a e0 1) +
+        (x 2 * a e2 0 + x 3 * -starRingEnd ℂ (a e2 1)) =
       (a e0 0).im * Complex.I * x 0 - starRingEnd ℂ (a e0 1) * x 1 - starRingEnd ℂ (a e0 2) * x 2 -
         starRingEnd ℂ (a e0 3) * x 3
     rw [m1]
     have := congrArg star k5
     simp at this
     linear_combination x 2 * k3 - x 3 * this
-  · change x 0 * a e0 1 + x 1 * starRingEnd ℂ (a e0 0) + (x 2 * a e2 1 + x 3 * starRingEnd ℂ (a e2 0)) =
+  · change x 0 * a e0 1 + x 1 * starRingEnd ℂ (a e0 0) +
+        (x 2 * a e2 1 + x 3 * starRingEnd ℂ (a e2 0)) =
       a e0 1 * x 0 - (a e0 0).im * Complex.I * x 1 + a e0 3 * x 2 - a e0 2 * x 3
     rw [m1]
     linear_combination x 1 * k1 + x 2 * k5 + x 3 * k2
-  · change x 0 * a e0 2 + x 1 * -starRingEnd ℂ (a e0 3) + (x 2 * a e2 2 + x 3 * -starRingEnd ℂ (a e2 3)) =
-      a e0 2 * x 0 - starRingEnd ℂ (a e0 3) * x 1 + (a e2 2).im * Complex.I * x 2 - starRingEnd ℂ (a e2 3) * x 3
+  · change x 0 * a e0 2 + x 1 * -starRingEnd ℂ (a e0 3) +
+        (x 2 * a e2 2 + x 3 * -starRingEnd ℂ (a e2 3)) =
+      a e0 2 * x 0 - starRingEnd ℂ (a e0 3) * x 1 + (a e2 2).im * Complex.I * x 2 -
+        starRingEnd ℂ (a e2 3) * x 3
     rw [m2]
     ring
-  · change x 0 * a e0 3 + x 1 * starRingEnd ℂ (a e0 2) + (x 2 * a e2 3 + x 3 * starRingEnd ℂ (a e2 2)) =
+  · change x 0 * a e0 3 + x 1 * starRingEnd ℂ (a e0 2) +
+        (x 2 * a e2 3 + x 3 * starRingEnd ℂ (a e2 2)) =
       a e0 3 * x 0 + starRingEnd ℂ (a e0 2) * x 1 + a e2 3 * x 2 - (a e2 2).im * Complex.I * x 3
     rw [m2]
     linear_combination x 3 * k4
@@ -179,5 +182,8 @@ theorem IsInfSym.eq_zero {a : C4 →ₗ[ℂ] C4} (h : IsInfSym a) (h1 : a e0 1 =
   subst s0 m3
   refine LinearMap.ext fun x => ?_
   refine funext4 ?_ ?_ ?_ ?_ <;> simp [infSym]
+
+theorem ptZ_zero : ptZ (0 : Fin 3 → ℂ) = e0 := by
+  refine funext4 ?_ ?_ ?_ ?_ <;> rfl
 
 end QOU.Eightfold.ButruilleNK.Twistor

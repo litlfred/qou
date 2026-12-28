@@ -7,8 +7,8 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 # A map of constant rank that is open at a point is a submersion there
 
 Let `b` be smooth near `0`, and let the rank of `Db(a)` be at most the rank of `Db(0)` for `a` near
-`0`. Let `q` be a projection onto the range of `Db(0)`. Then `b` is constant on the fibres of `q ∘ b`
-near `0`. So no point `b(0) + t z` with `q z = 0`, `t z ≠ 0` is a value of `b` near `0`.
+`0`. Let `q` be a projection onto the range of `Db(0)`. Then `b` is constant on the fibres of
+`q ∘ b` near `0`. So no point `b(0) + t z` with `q z = 0`, `t z ≠ 0` is a value of `b` near `0`.
 
 Archimedean step: T3 `MathlibExt.surjective_fderiv_of_open`
 -/

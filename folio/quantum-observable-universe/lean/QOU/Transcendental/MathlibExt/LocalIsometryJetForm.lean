@@ -13,7 +13,8 @@ namespace MathlibExt.LocalAction
 
 open Filter Topology
 
-/-- **A local homothety is determined by its first jet at a point**, for metrics written as bilinear forms. -/
+/-- **A local homothety is determined by its first jet at a point**, for metrics written as bilinear
+forms. -/
 theorem homothety_eq_of_jet_form {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {g₀ g : E → E →L[ℝ] E →L[ℝ] ℝ} {F F' : E → E} {a : E} {c : ℝ}
     (hc : 0 < c) (hg : ContDiffAt ℝ 2 g₀ a) (hsymm : ∀ u v w, g₀ u v w = g₀ u w v)

@@ -10,8 +10,8 @@ Let `g₀` and `g` be metrics of class `C²` on a finite-dimensional real vector
 and `F'` have the same value and the same derivative at `a`, then they agree near `a`
 (`homothety_eq_of_jet`).
 
-Near `a` the map `F'` has an inverse, and `F'⁻¹ ∘ F` is an isometry of `g₀` with the first jet of the
-identity at `a`, so it is the identity (`isometry_eq_id`).
+Near `a` the map `F'` has an inverse, and `F'⁻¹ ∘ F` is an isometry of `g₀` with the first jet of
+the identity at `a`, so it is the identity (`isometry_eq_id`).
 
 Archimedean step: T3 `MathlibExt.LocalAction.homothety_eq_of_jet`
 -/

@@ -1,7 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.ChartGeometry
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.ChartHom
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.OfPairs
-import QOU.Transcendental.MathlibExt.InvariantFrames.ExistsLie
+import QOU.Transcendental.MathlibExt.InvariantFrames
 import QOU.Transcendental.MathlibExt.InvariantFrames.Horizontal
 
 /-!

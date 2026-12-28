@@ -78,7 +78,8 @@ theorem FrameSystem.exists_map [CompleteSpace N] (S : FrameSystem E 𝓕 I) {u�
         exact ContinuousLinearMap.ext fun h => (j2 h).2)
       ((S.frame.contDiffAt (S.isOpen.mem_nhds k4.1)).differentiableAt (by simp))
       (ContDiffAt.differentiableAt k3 (by simp)) (S.inv _ k4.1) h k
-    rw [fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), ← map_sub, h1,
+    rw [fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)),
+      fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), ← map_sub, h1,
       map_neg, cst k4.2.1]
     congr 3
     · exact (hP (k2.self_of_nhds h).1).symm
@@ -86,7 +87,8 @@ theorem FrameSystem.exists_map [CompleteSpace N] (S : FrameSystem E 𝓕 I) {u�
   have mcΘ : ∀ᶠ a in 𝓝 a₀, ∀ h k, fderiv ℝ Θ' a h k - fderiv ℝ Θ' a k h =
       -P (structureFn E u₀ (Θ' a h) (Θ' a k)) := by
     filter_upwards [mc, hΘL, hΘ] with a k1 k2 k3 h k
-    rw [fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), ← map_sub, k1,
+    rw [fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)),
+      fderiv_clm_comp_const P (ContDiffAt.differentiableAt k3 (by simp)), ← map_sub, k1,
       map_neg]
     congr 3
     · exact (hP (k2 h)).symm

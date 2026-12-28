@@ -23,8 +23,6 @@ noncomputable def rep2 : SS →* EndQQ := rep1.prodMap rep1
 noncomputable def lmulCC : V3 × V3 →ₗ[ℝ] EndQQ :=
   (lmulC ∘ₗ LinearMap.inr ℝ ℝ V3).prodMap (lmulC ∘ₗ LinearMap.inr ℝ ℝ V3)
 
-theorem lmulCC_apply (v : V3 × V3) : lmulCC v = (lmulC (0, v.1), lmulC (0, v.2)) := rfl
-
 /-- The Lie algebra of `SU(2) × SU(2)`. -/
 noncomputable def lieSS : LieSubalgebra ℝ EndQQ where
   toSubmodule := LinearMap.range lmulCC

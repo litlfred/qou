@@ -44,7 +44,8 @@ theorem Geometry.frameSystem [FiniteDimensional ℝ E] (G : Geometry T g J Γ)
         map_smul' := fun c x => Prod.ext (map_smul _ _ _)
           (ContinuousLinearMap.ext fun z => map_smul h.symm c _) }
     have hF : Function.Injective F := fun x y hxy => by
-      refine Prod.ext (h.symm.injective (congrArg Prod.fst hxy)) (ContinuousLinearMap.ext fun z => ?_)
+      refine Prod.ext (h.symm.injective (congrArg Prod.fst hxy))
+        (ContinuousLinearMap.ext fun z => ?_)
       have := DFunLike.congr_fun (congrArg Prod.snd hxy) (h.symm z)
       change h.symm (x.2 (h (h.symm z))) = h.symm (y.2 (h (h.symm z))) at this
       rw [h.apply_symm_apply] at this

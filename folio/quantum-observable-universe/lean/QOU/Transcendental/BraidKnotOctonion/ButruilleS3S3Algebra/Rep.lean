@@ -1,8 +1,4 @@
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import BraidKnotOctonion.SU2Quaternion
-import QOU.Transcendental.MathlibExt.ExpInvariant
-import QOU.Transcendental.MathlibExt.ExpMemSubalgebra
+import QOU.Transcendental.BraidKnotOctonion.ButruilleS3S3Algebra.QdotC
 
 /-!
 # The exponential of a vector of `ℝ³` in the unit quaternions
@@ -15,28 +11,6 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.SU2.exists_exp_one`
 namespace QOU.Eightfold.ButruilleNK.SU2
 
 open NormedSpace
-
-/-- The algebra of the continuous linear maps of the quaternions. -/
-abbrev EndQ := Quat →L[ℝ] Quat
-
-/-- The left multiplication as a continuous linear map. -/
-noncomputable def lmulC : Quat →ₗ[ℝ] EndQ := LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ lmul
-
-theorem lmulC_apply (x y : Quat) : lmulC x y = lmul x y := rfl
-
-/-- The representation of `SU(2)` on the quaternions. -/
-noncomputable def rep1 : SU 2 →* EndQ where
-  toFun p := lmulC (quat p)
-  map_one' := ContinuousLinearMap.ext fun x => by rw [quat_one]; exact lmul_one x
-  map_mul' p q := ContinuousLinearMap.ext fun x => by rw [quat_mul]; exact lmul_lmul _ _ x
-
-/-- The scalar product as a continuous bilinear map. -/
-noncomputable def qdotC : Quat →L[ℝ] Quat →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-  (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ LinearMap.mk₂ ℝ qdot
-    (fun x y z => by simp [qdot]; ring) (fun c x y => by simp [qdot]; ring)
-    (fun x y z => by simp [qdot]; ring) fun c x y => by simp [qdot]; ring)
-
-theorem qdotC_apply (x y : Quat) : qdotC x y = qdot x y := rfl
 
 /-- **The exponential of a vector is a unit quaternion.** -/
 theorem exists_exp_one (v : Fin 3 → ℝ) : ∃ p, rep1 p = exp ℝ (lmulC (0, v)) := by

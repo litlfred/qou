@@ -167,4 +167,23 @@ theorem IsInfSym.eq_zero {a : C3 →ₗ[ℂ] C3} (h : IsInfSym a) (h1 : a b0 1 =
   refine LinearMap.ext fun v => ?_
   refine funext3 ?_ ?_ ?_ <;> simp [infSym]
 
+theorem her_add_left (x y z : C3) : her (x + y) z = her x z + her y z := by
+  simp only [her_eq, Pi.add_apply]; ring
+
+theorem her_add_right (x y z : C3) : her x (y + z) = her x y + her x z := by
+  simp only [her_eq, Pi.add_apply, star_add]; ring
+
+theorem her_smul_left (c : ℝ) (x y : C3) : her (c • x) y = c • her x y := by
+  simp only [her_eq, Pi.smul_apply, Complex.real_smul]; ring
+
+theorem her_smul_right (c : ℝ) (x y : C3) : her x (c • y) = c • her x y := by
+  simp only [her_eq, Pi.smul_apply, Complex.real_smul, star_mul',
+    show star (c : ℂ) = c from Complex.conj_ofReal c]
+  ring
+
+theorem ptP_zero : ptP (0 : C3) = b0 := funext3 rfl rfl rfl
+
+theorem ptQ_zero : ptQ (0 : C3) = b2 := by
+  refine funext3 ?_ ?_ ?_ <;> simp [ptQ, b2]
+
 end QOU.Eightfold.ButruilleNK.Flag

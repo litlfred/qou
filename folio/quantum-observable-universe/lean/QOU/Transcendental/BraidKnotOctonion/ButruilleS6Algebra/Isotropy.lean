@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidKnotOctonion.ButruilleS6Algebra.Rep
+import QOU.Transcendental.BraidKnotOctonion.ButruilleS6Algebra.LieElt
 
 /-!
 # The tangent space and the isotropy algebra of the sphere
@@ -11,13 +11,6 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.S6.le_finrank_isotropy`
 namespace QOU.Eightfold.ButruilleNK.S6
 
 open MathlibExt.CrossSeven Module
-
-/-- The element of the Lie algebra with given coordinates. -/
-noncomputable def lieElt (v : Fin 6 → ℝ) (s : Fin 8 → ℝ) : lieG2 :=
-  ⟨LinearMap.toContinuousLinearMap (G2.infG2 v s), G2.isInfSym_infG2 v s⟩
-
-theorem lieElt_apply (v : Fin 6 → ℝ) (s : Fin 8 → ℝ) (x : V7 ℝ) :
-    (lieElt v s : End7) x = G2.infG2 v s x := rfl
 
 /-- **The isotropy algebra of the sphere has dimension at least eight.** -/
 theorem le_finrank_isotropy (S : Submodule ℝ lieG2) (hS : ∀ a, a ∈ S ↔ (a : End7) e1 = 0) :

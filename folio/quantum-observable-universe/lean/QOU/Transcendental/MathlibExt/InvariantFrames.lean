@@ -3,9 +3,28 @@ import QOU.Transcendental.MathlibExt.InvariantFrames.Closed
 import QOU.Transcendental.MathlibExt.InvariantFrames.Jacobi
 
 /-!
-# The Lie algebra of a frame
+# Local automorphisms of a metric with an endomorphism field, by their frames
 
-The overview is in `QOU.Transcendental.MathlibExt.InvariantFrames`.
+Let `g` be a metric and `J` a field of endomorphisms on an open set `U` of a finite-dimensional real
+vector space, and assume that `U` is homogeneous under local automorphisms of `(g, J)`. The space
+`N` of the frames `(y, A)` has a parallelism `E`, given by the Levi-Civita connection of `g`
+(`FrameField`, `ExistsConnection`). A local automorphism lifts to `N` and preserves `E` (`Lift`).
+
+**The algebra of a frame.** The invariant functions are the smooth functions on `N` that the lifts
+preserve (`Invariants`). The vectors `ξ` for which `E ξ` annihilates each of them at the frame `u`
+are the algebra `stab E I u`. Its dimension does not depend on `u`, so the level sets of the
+invariant functions are submanifolds with these tangent spaces (`Level`). The algebra is closed
+under the structure functions of `E` (`Closed`) and satisfies the Jacobi identity (`Jacobi`), so it
+is a Lie algebra (`FrameSystem.exists_lie`). It acts transitively on the tangent space
+(`Horizontal`), and it is a nearly Kähler pair if `(g, J)` is nearly Kähler (`Pair`).
+
+**Maps with a given algebra.** Let `j` be an injective map from the Lie algebra of a linear group to
+the algebra of a frame that preserves the bracket. The Maurer–Cartan form of the group and the
+Frobenius theorem give a family of frames with the form `j` (`ExistsFrameFamily`), and a map between
+two spaces with the same algebra which is a local homothety (`BaseMap`, `UniformBaseMap`). The
+domain does not depend on the frame, because the frames at a point with given invariants form a
+compact set (`CompactFrames`). So each germ of a homothety extends to a domain of a uniform size
+(`UniformHomothety`).
 
 Archimedean step: T3 `MathlibExt.InvariantFrames.FrameSystem.exists_lie`
 -/

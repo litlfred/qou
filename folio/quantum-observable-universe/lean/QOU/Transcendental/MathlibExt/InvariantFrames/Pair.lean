@@ -8,8 +8,8 @@ import QOU.Transcendental.MathlibExt.ThreeSymmetricAction.ExistsPairOfAction
 
 The overview is in `QOU.Transcendental.MathlibExt.InvariantFrames`. Let `j` be an injective map from
 a Lie algebra `𝔤` to the algebra of a frame `u₀` that respects the brackets, and let its first
-component be onto. If the geometry is nearly Kähler at the point of `u₀`, but not Kähler, then `𝔤` is
-a nearly Kähler pair.
+component be onto. If the geometry is nearly Kähler at the point of `u₀`, but not Kähler, then `𝔤`
+is a nearly Kähler pair.
 
 Archimedean step: T3 `MathlibExt.InvariantFrames.Geometry.exists_pair`
 -/
@@ -64,7 +64,8 @@ theorem Geometry.exists_pair [FiniteDimensional ℝ E] (G : Geometry T g J Γ) {
   have hbr' (a b : 𝔤) : u₀.2 (j ⁅a, b⁆).1 = D a (u₀.2 (j b).1) - D b (u₀.2 (j a).1) := by
     rw [hbr, G.bracket_fst h₀, hD, hD, he', he']
   refine exists_pair_of_jet (g := formMap (g u₀.1)) (J := endoMap (J u₀.1))
-    (dg := formMap ∘ₗ (fderiv ℝ g u₀.1).toLinearMap) (dJ := endoMap ∘ₗ (fderiv ℝ J u₀.1).toLinearMap)
+    (dg := formMap ∘ₗ (fderiv ℝ g u₀.1).toLinearMap)
+    (dJ := endoMap ∘ₗ (fderiv ℝ J u₀.1).toLinearMap)
     (D := D) (G.symm _ h₀.1) (G.pos _ h₀.1) hsq hskew ?_ hnJ nearly strict ?_ hbr' hkill hhol ?_
   · intro u v w
     have h1 (v w : E) := (dg.clm_apply (hasFDerivAt_const v u₀.1)).clm_apply

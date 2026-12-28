@@ -1,7 +1,7 @@
 import BraidKnotOctonion.ButruilleModelHomogeneous
 import QOU.Transcendental.BraidKnotOctonion.ButruilleCompact
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.ChartGeometry
-import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.MatchLarge
+import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap
 import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorAlgebra.ExistsModelAlgebra
 import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorSimplyConnected
 
@@ -10,8 +10,8 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorSimplyConnected
 
 `Sp(2)` acts on the twistor space `ℂP³ = Sp(2)/U(1)Sp(1)` by automorphisms of its nearly Kähler
 structure. Its Lie algebra `lieSp2` maps to the algebra of infinitesimal automorphisms of the unit
-frame at the base point (`ChartedAction.exists_coord_algebra`). The map is injective, its projection to
-the tangent space is onto, and the isotropy has dimension four (`finrank_isotropy`). So a
+frame at the base point (`ChartedAction.exists_coord_algebra`). The map is injective, its projection
+to the tangent space is onto, and the isotropy has dimension four (`finrank_isotropy`). So a
 homogeneous strict nearly Kähler 6-manifold with isotropy of dimension four is a finite quotient of
 the twistor space, by the uniqueness of the nearly Kähler pair of that dimension.
 

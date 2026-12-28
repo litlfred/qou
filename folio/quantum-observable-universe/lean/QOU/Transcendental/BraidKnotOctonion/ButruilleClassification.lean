@@ -10,8 +10,8 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleTwistorAlgebra
 # Butruille's classification of homogeneous strict nearly Kähler 6-manifolds
 
 `butruilleThm1_fourModels` proves Butruille's Theorem 1. Each homogeneous strict nearly Kähler
-6-manifold is a finite quotient of `S³ × S³`, `S⁶`, `ℂP³` or the flag manifold `SU(3)/U(1)²`, and the
-invariant structure of each of the four models is unique up to homothety.
+6-manifold is a finite quotient of `S³ × S³`, `S⁶`, `ℂP³` or the flag manifold `SU(3)/U(1)²`, and
+the invariant structure of each of the four models is unique up to homothety.
 
 The proof does not use a transitive Lie group. The infinitesimal automorphisms of the unit frame at
 a point form a Lie algebra of finite dimension (`exists_algebra`). It carries a nearly Kähler pair,
@@ -40,7 +40,9 @@ open Module MathlibExt.ThreeSymmetric
 
 /-- **Butruille's Theorem 1.** Each homogeneous strict nearly Kähler 6-manifold is a finite quotient
 of `S³ × S³`, `S⁶`, `ℂP³` or the flag manifold, and the invariant structure of each model is unique
-up to homothety. -/
+up to homothety.
+
+Cited result: arxiv-math-0612655v1#theorem:1 -/
 theorem butruilleThm1_fourModels {t : ℝ} (ht : 3 * t ^ 2 = 1) : ButruilleThm1 (fourModels ht) := by
   refine (butruilleThm1_iff ht).mpr fun X hX => ?_
   obtain ⟨x, hx⟩ := X.nk.strict

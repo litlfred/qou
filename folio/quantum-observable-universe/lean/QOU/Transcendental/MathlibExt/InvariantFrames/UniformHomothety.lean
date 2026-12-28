@@ -9,8 +9,8 @@ import QOU.Transcendental.MathlibExt.LocalIsometryJetForm
 The overview is in `QOU.Transcendental.MathlibExt.InvariantFrames`. Let `q` be a family of frames
 over a second geometry `(g', J')` in which the tensors `g'` and `J'` are the constant tensors `g₀`
 and `J₀`. Let `Θ` be a form with values in the algebra of the frame `(x₀, 1)` of `(g, J)` that
-corresponds to `q` by a linear homothety `U`. Then there is a homothety from a domain `V` to `T`, and
-each germ of a homothety at a point of `V` with the value `x₀` extends to `V`.
+corresponds to `q` by a linear homothety `U`. Then there is a homothety from a domain `V` to `T`,
+and each germ of a homothety at a point of `V` with the value `x₀` extends to `V`.
 
 Archimedean step: T3 `MathlibExt.InvariantFrames.Geometry.exists_uniform_homothety`
 -/

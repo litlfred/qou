@@ -79,8 +79,6 @@ noncomputable def omL : C4 →L[ℝ] C4 →L[ℝ] ℂ := LinearMap.toContinuousL
   (LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ LinearMap.mk₂ ℝ om om_add_left
     (fun c x y => om_smul_left (c : ℂ) x y) om_add_right (fun c x y => om_smul_right (c : ℂ) x y))
 
-theorem omL_apply (x y : C4) : omL x y = om x y := rfl
-
 /-- **The exponentials of the Lie algebra lie in the group.** -/
 theorem exists_exp {a : End4} (ha : a ∈ lieSp2) : ∃ g, rep4 g = exp ℝ a := by
   -- the form

@@ -19,8 +19,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The change of the frame by `h`. -/
 def translate (h : E →L[ℝ] E) (u : E × (E →L[ℝ] E)) : E × (E →L[ℝ] E) := (u.1, u.2.comp h)
 
-/-- **A change of the frame**: the composition of an invariant function with it is invariant, and the
-algebras of `u` and of `u h` correspond under `(v, A) ↦ (h v, h A h⁻¹)`. -/
+/-- **A change of the frame**: the composition of an invariant function with it is invariant, and
+the algebras of `u` and of `u h` correspond under `(v, A) ↦ (h v, h A h⁻¹)`. -/
 theorem Geometry.mem_stab_mul [FiniteDimensional ℝ E] (G : Geometry T g J Γ) (h : E ≃L[ℝ] E) :
     (∀ φ ∈ invariants T g J, (fun u => φ (translate h u)) ∈ invariants T g J) ∧
       ∀ u ∈ frames T, ∀ (v : E) (A : E →L[ℝ] E),

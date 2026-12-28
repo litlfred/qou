@@ -1,7 +1,7 @@
 import BraidKnotOctonion.ButruilleModelHomogeneous
 import QOU.Transcendental.BraidKnotOctonion.ButruilleCompact
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.ChartGeometry
-import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.MatchLarge
+import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS6Algebra.ExistsModelAlgebra
 import QOU.Transcendental.BraidKnotOctonion.ButruilleS6SimplyConnected
 

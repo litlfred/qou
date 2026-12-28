@@ -21,8 +21,6 @@ noncomputable def mvPt (A : End7) : E6 := proj (A e1)
 noncomputable def mvDiff (A : End7) : E6 →ₗ[ℝ] E6 :=
   dproj (A e1) ∘ₗ (A : V7 ℝ →ₗ[ℝ] V7 ℝ) ∘ₗ ins
 
-theorem aff_zero_eq : aff 0 = e1 := by rw [aff, map_zero, add_zero]
-
 /-- **Near the identity the action in the chart is given by `mvPt` and `mvDiff`.** -/
 theorem eventually_coord : ∀ᶠ A in 𝓝 (1 : End7), ∀ g, rep7 g = A →
     g • charted.o ∈ charted.φ.source ∧
@@ -35,6 +33,7 @@ theorem eventually_coord : ∀ᶠ A in 𝓝 (1 : End7), ∀ g, rep7 g = A →
     (isOpen_lt continuous_const c).mem_nhds (by
       change 0 < e1 0
       simp [e1])
+  have aff_zero_eq : aff 0 = e1 := by rw [aff, map_zero, add_zero]
   filter_upwards [h1] with A hA g hg
   subst hg
   have h2 : G2.lin g (aff 0) 0 = rep7 g e1 0 := by rw [aff_zero_eq]; rfl
