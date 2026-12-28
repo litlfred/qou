@@ -262,7 +262,7 @@ def evaluate_anchor(pin_name: str, q: mpf) -> dict:
     scales = model_baryon_scales(q, M_E_MEV)
     alphas = alpha_em_ladder(q)
 
-    a_b = alphas["alpha_form_b"]
+    a_em = alphas["alpha_form_c"]  # Form C (canonical; owner tap "Move them all to Form C", 2026-12-27)
     a_c = alphas["alpha_form_c"]
     m_p_mod = scales["m_p_model_MeV"]
     m_mu_mod = scales["m_mu_MeV"]
@@ -297,8 +297,8 @@ def evaluate_anchor(pin_name: str, q: mpf) -> dict:
     dm_np_scored = qbeta_scored + M_E_MEV
     f_req_on_v3_base = QBETA_EXP / qbeta_scored
 
-    # Legendre recoil diagnostic at constituent 1/9 EM coupling: a1_p = 0, a1_n = k_em/3 = a_b * m_p / 9
-    a1_n_const = a_b * m_p_mod / mpf(9)
+    # Legendre recoil diagnostic at constituent 1/9 EM coupling: a1_p = 0, a1_n = k_em/3 = a_em * m_p / 9
+    a1_n_const = a_em * m_p_mod / mpf(9)
     recoil_const_mev = (a1_n_const ** 2) / (mpf(4) * (m_p_mod / mpf(2)))
 
     # ── Strictly pre-committed zero-parameter finite catalog (10 Strong x 12 All-Pairs EM = 120) ──
@@ -370,39 +370,39 @@ def evaluate_anchor(pin_name: str, q: mpf) -> dict:
             "formula": "E_0^twr * Delta t_raw(Q_12+Q_23+Q_13, V^3)",
         },
         "E04_alphaB_mp_Qpair_unweighted_div3": {
-            "val": -a_b * m_p_mod / mpf(3),
+            "val": -a_em * m_p_mod / mpf(3),
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/3)  [whole-baryon Compton]",
         },
         "E05_alphaB_mp_constituent_div9": {
-            "val": -a_b * m_p_mod / mpf(9),
+            "val": -a_em * m_p_mod / mpf(9),
             "formula": "-alpha_EM^FormB(q_0) * (m_p(q_0)/3) * (1/3)  [constituent Compton 1/9]",
         },
         "E06_alphaB_mp_coherent_div6": {
-            "val": -a_b * m_p_mod / mpf(6),
+            "val": -a_em * m_p_mod / mpf(6),
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * (1/6)  [coherent self+pair 1/6]",
         },
         "E07_alphaB_mp_qtrace_Qpair_raw": {
-            "val": a_b * m_p_mod * dt_all_raw,
+            "val": a_em * m_p_mod * dt_all_raw,
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_12+Q_23+Q_13, V^3)",
         },
         "E08_alphaB_mp_qtrace_Qself_raw": {
-            "val": a_b * m_p_mod * dt_self_raw,
+            "val": a_em * m_p_mod * dt_self_raw,
             "formula": "alpha_EM^FormB(q_0) * m_p(q_0) * Delta t_raw(Q_1^2+Q_2^2+Q_3^2, V^3)",
         },
         "E09_alphaB_mp_Jackson_qinv2_div9": {
-            "val": -a_b * m_p_mod * (q ** (-2)) / mpf(9),
+            "val": -a_em * m_p_mod * (q ** (-2)) / mpf(9),
             "formula": "-alpha_EM^FormB(q_0) * m_p(q_0) * q_0^{-2} / 9  [Jackson bwd step]",
         },
         "E10_alphaB_mmu_Qpair_div3": {
-            "val": -a_b * m_mu_mod / mpf(3),
+            "val": -a_em * m_mu_mod / mpf(3),
             "formula": "-alpha_EM^FormB(q_0) * m_mu(q_0) * (1/3)",
         },
         "E11_hadron_line_2lnt_E0twr": {
-            "val": -a_b * e0_twr,
+            "val": -a_em * e0_twr,
             "formula": "(2 ln t) * E_0^twr * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * E_0^twr",
         },
         "E12_hadron_line_2lnt_me": {
-            "val": -a_b * M_E_MEV,
+            "val": -a_em * M_E_MEV,
             "formula": "(2 ln t) * m_e * (Q_n^2 - Q_p^2) = -alpha_EM^FormB(q_0) * m_e",
         },
     }

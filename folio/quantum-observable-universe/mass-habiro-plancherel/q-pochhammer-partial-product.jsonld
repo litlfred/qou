@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "$q$-Pochhammer partial product $\\Phi_n(x; q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
