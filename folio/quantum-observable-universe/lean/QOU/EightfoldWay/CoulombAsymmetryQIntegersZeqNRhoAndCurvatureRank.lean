@@ -36,7 +36,7 @@ Epic `qou-8lxd`:
      cosmic patches `1 < q₁ ≤ q₂`, and isolates the zero-instance premise carrier
      `CoulombAsymmetryQIntegerPremise` (`selected = "none"`).
 
-2. **Bean `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis (Lemma L-3 Settled,
+2. **Bean `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis (Lemma L-3 Settled,
    Discrete Second-Difference Quantum-Pressure Anomaly Law, and Satisfiability/Refutability):**
    - Proves Lemma L-3 (`zeqN_isospin_asymmetry_decoupling_L3`): every `Z ↔ N` odd-factor
      isospin-asymmetry term `(Z - N) · F(Z, N)` — including `(N - Z)²`, `(Z + N)² - 4 Z N`,
@@ -396,7 +396,7 @@ class CoulombAsymmetryQIntegerPremise (R : Type*) [CommRing R] where
   /-- Explicit selection of one canonical asymmetry denominator (`1` or `4`). -/
   canonical_scale_choice : asymDenominatorScale = 1 ∨ asymDenominatorScale = 4
 
-/-! ## Section 2: `qou-o3qr` — `conj:z-eq-n-rho-correction` Stage-`T2` Analysis -/
+/-! ## Section 2: `qou-o3qr` — the retired `Z = N` correction Stage-`T2` Analysis -/
 
 /-- Dimensional anomaly polynomial `Δ_dim(q, A) = A - [A]_q` over any `[CommRing R]`. -/
 def dimAnomalyPoly {R : Type*} [CommRing R] (q q_inv : R) (A : ℕ) : R :=
@@ -617,7 +617,7 @@ theorem dimensional_anomaly_and_qfactor_patch_monotonicity {R : Type*}
       mul_le_mul h32_mono h7_pair.2.2.1 (le_of_lt h7_pos) h2_2_nonneg
     exact ⟨h_pos, h_mono⟩
 
-/-- Non-tautological Stage-`T2` `[CommRing R]` model for `conj:z-eq-n-rho-correction`:
+/-- Non-tautological Stage-`T2` `[CommRing R]` model for the retired `Z = N` correction:
 separates an independently specified binding functional `B_actual q q_inv` satisfying the
 classical `q = 1` integer Kashaev limit from the conjectural finite-`q` anomaly law. -/
 structure ZeqNRhoAnomalyModel (R : Type*) [CommRing R] where
@@ -679,7 +679,7 @@ theorem zeqN_rho_anomaly_satisfiable_and_refutable :
     rw [hval] at h_at_minus_one
     omega
 
-/-- Zero-instance premise carrier for Bean `qou-o3qr` (`conj:z-eq-n-rho-correction`,
+/-- Zero-instance premise carrier for Bean `qou-o3qr` (the retired `Z = N` correction,
 `selected = "none"`): isolates open Lemma L-1 (Markov-trace derivation of `[A]_q` and
 canonical branch-link selection `K_A`). -/
 class ZeqNRhoCorrectionPremise (R : Type*) [CommRing R] where

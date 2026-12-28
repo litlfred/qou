@@ -46,11 +46,8 @@ in the QOU formalization.  Its purpose is twofold:
 > `exteriorSquare` is an unconstrained parameter.  **It mentions neither
 > `SU(2)` nor the rank of the fundamental object**, so what this synthesis
 > node checks is that a group acts trivially on some object, not that the
-> gauge group is `SU(2)`.  The two supporting lemmas
-> (`SU2EmergenceVolumeDeterminant`, `SU2EmergenceDaggerUnitarity`) are
-> single-field classes restating their own conclusions, with docstrings
-> recording the witness as pending a categorical-determinant formalisation in
-> Mathlib.
+> gauge group is `SU(2)`.  The two supporting lemmas are proved in
+> `su2_emergence_volume_determinant.lean` and `su2_emergence_dagger_unitarity.lean`.
 >
 > This is a gap in the *formalisation*, not a claim that the theorem is
 > wrong — `prf:su2-emergence` is a real argument, but it takes the rank as an
