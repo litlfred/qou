@@ -12,7 +12,7 @@ For the Hecke tower $H_0(q) \subset H_1(q) \subset \cdots$ the vertices of level
 
 *(d)* If $\omega$ is Markov-consistent from a level $s$ to a level $t$ and $f$ obeys the branching rule from $t$ to $s$, then $\sum_{A \in s} f_A\,\omega_A = \sum_{B \in t} f_B\,\omega_B$.
 
-*(e)* On the Young lattice, $\sum_{\mu = \lambda + \square} \dim_q(\mu) = [N]_q \dim_q(\lambda)$ (Pieri), $\sum_{\mu = \lambda+\square} \omega_\mu = \omega_\lambda$, and $\sum_{\nu = \lambda - \square} f^\nu = f^\lambda$ for $\lambda \neq \emptyset$ (branching). So the pressures at $\lambda$ are
+*(e)* On the Young lattice, where every vertex has finitely many neighbours, $\sum_{\mu = \lambda + \square} \dim_q(\mu) = [N]_q \dim_q(\lambda)$ (Pieri), $\sum_{\mu = \lambda+\square} \omega_\mu = \omega_\lambda$, and $\sum_{\nu = \lambda - \square} f^\nu = f^\lambda$ for $\lambda \neq \emptyset$ (branching). So the pressures at $\lambda$ are
 $$
   Q^{\uparrow}(\dim_q) = \deg^{\uparrow}(\lambda) - [N]_q, \qquad Q^{\uparrow}(\omega) = \deg^{\uparrow}(\lambda) - 1, \qquad Q^{\downarrow}(f) = \deg^{\downarrow}(\lambda) - 1 = Q^{\uparrow}(\omega) - 1 ,
 $$

@@ -6,7 +6,7 @@
 3. *The closure of $\kappa_g$ is the torus knot $T(2, 2g+1)$ and the closure of $\beta_g$ is the torus link $T(2, 2g)$. In particular $\kappa_0$ closes to the unknot and $\beta_0$ to the unlink of two components.*
 4. *For every number of strands, two braids are joined by a chain of crossing changes, each of which replaces one letter $\sigma_i^{\pm1}$ by its inverse in some word for the braid, exactly when they permute the strands in the same way. Every braid can be changed in this way into one whose closure is the unlink with as many components as the closure of the first braid.*
 5. *For three strands, a word of length $\ell$ reaches one of the six words $1, \sigma_0, \sigma_1, \sigma_0\sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1\sigma_0^{-1}$ in at most $\ell + 1$ crossing changes, when the braid relation is also allowed. Each of the six closes to the unlink with one component for each cycle of its permutation.*
-6. *Every nonempty link in $\mathbb{R}^3$ becomes, after finitely many crossing changes, the unlink with the same number of components.*
+6. *Every nonempty polygonal (tame) link in $\mathbb{R}^3$ becomes, after finitely many crossing changes, the unlink with the same number of components.*
 
 The route in item 1 is explicit. For $g \leq 4$ it passes only through $T(2,1), T(2,3), \dots, T(2, 2g+1)$, which stay within the genus bound of Bring's surface. That crossing changes connect all knots is also part of [generation completeness](#thm:generation-completeness).
 

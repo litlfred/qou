@@ -19,9 +19,7 @@ This file proves the two facts behind that coefficient, over any commutative rin
   `tr(Y g₁ ⋯ gₖ) tr(Y)^(k-1) - ∏ tr(Y gᵢ)`, vanishes when the variance vanishes.
 
 Together: the defect, as a polynomial in `(h, z)`, vanishes on the curve `z² - h z - 1 = 0`,
-which is monic in `z`; that is the divisibility by `1 + h z - z²` checked exactly in
-`computations/probes/light_nuclei_a2_a3/sequential_capture_variance_probe.py`. The polynomial
-divisibility itself is that probe's statement, not a Lean statement here.
+which is monic in `z`; so it is divisible by `1 + h z - z²`, which is proved at the end of this file.
 
 Generic over `[CommRing R]` (§7c). Everything here is proved; nothing is assumed.
 -/
