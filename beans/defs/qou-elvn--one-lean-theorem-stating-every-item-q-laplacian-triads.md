@@ -16,7 +16,7 @@ Thread "Prove cited information and knot results in Lean" (R5-N7). Issue #21134.
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items; all compile, axioms at most propext, Classical.choice, Quot.sound. The triad sign law no longer assumes a field or q² ≠ 1.
-- [ ] Second reading (signed 2026-12-28 at 7717cbd337, on one clause); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 8da87baea1); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -29,3 +29,5 @@ Read at 7717cbd337. Signed on one clause. The nine theorems were compared with t
 **Baer star page.** Compared with `def:jackson-depth-filtration`: the integral J, the operators J_1 and J_0, the order of composition in a word, the condition that the last letter is 1, the depth, the span, and the bar involution on coefficients all agree. J_0 is applied only to series with zero constant term, because an admissible non-empty word ends in 1. The theorem holds over any commutative domain with an involution; the page is K = ℚ(q).
 
 Remark, no change needed: the pair condition (1 + γ) max(B_j, B_{j+1}) ≤ θνk_{j+2} of item 4 is in the written proof but not in the statement of the shell page.
+
+**Clause settled, read at 8da87baea1.** Item (4) of `shell_tail_collapse` now states both decay results for the trajectories u_n(t). Only this file and an attestation changed since 7717cbd337 (generated nodes apart); the file compiles, axioms propext, Classical.choice, Quot.sound. Signed, nothing open.
