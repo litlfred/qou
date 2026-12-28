@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T05:31:56Z",
- "generatedBy": "preview-index.yml run 52232143583",
+ "generatedAt": "2026-12-28T05:33:50Z",
+ "generatedBy": "preview-index.yml run 52232327529",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,53 @@
  },
  "prs": [
   {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "2baacd4963374c85e2cfe7258cfa87586354310a",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-28T05:33:39Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
+  {
+   "number": 21204,
+   "title": "Lean: the nearly K\u00e4hler models SU(3)/U(1)\u00b2 and \u2102P\u00b3, with uniqueness",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "70ea529499eda28e99e2ab5d00e90a25d9710cc7",
+   "branch": "claude/project-thread-e5cdx0-nk24",
+   "updatedAt": "2026-12-28T05:33:27Z",
+   "createdAt": "2026-12-28T05:32:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4c46d5bcb27b4a16c8ee6457407f51d1249fbc46",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T05:32:38Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
    "number": 21154,
    "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
    "stage": "merge",
@@ -47,21 +94,6 @@
    }
   },
   {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "5c4ec2db3dc405a6ffc49fa601b002c63310eca0",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-28T05:31:00Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
-   }
-  },
-  {
    "number": 21201,
    "title": "Recursive uncertainty of a transcription, from the central leftover (Lean and note)",
    "stage": "draft",
@@ -74,21 +106,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "abdd247c169ca182915778d7933ceaff2bdd9628",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T05:28:32Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -210,20 +227,6 @@
    "thread": {}
   },
   {
-   "number": 21187,
-   "title": "Three proof sketches on the mass spectrum: proofs and corrected statements",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dd70bdc3250e62d2d405cf46c2aba83b97f9af6b",
-   "branch": "claude/mass-spectra-sketches",
-   "updatedAt": "2026-12-28T05:06:00Z",
-   "createdAt": "2026-12-28T04:58:01Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21193,
    "title": "One Lean theorem for every item on six pages: Hecke action on Bring's cone, fibre-functor gerbe, colour triality",
    "stage": "draft",
@@ -270,23 +273,6 @@
    "createdAt": "2026-12-28T04:58:45Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21175,
-   "title": "Row F35: q\u2080 is real by the lepton relation",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c5eee00c7121e2541220c2b7bd96fd26c029d3e4",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T04:54:40Z",
-   "createdAt": "2026-12-28T04:17:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
   },
   {
    "number": 20776,
