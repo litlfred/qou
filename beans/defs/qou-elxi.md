@@ -17,7 +17,7 @@ Pages: frobenius-pairing-su2, frobenius-relation-su2.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (signed 2026-12-28 at be3281c41969); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at be3281c41969, also valid at cd68b678a223); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -37,3 +37,7 @@ a finite group. The factor `|G|` is right for the mean value.
 Suggestions, not clauses: state that `quat` is a homeomorphism onto `SU(2)`, so that Haar measure on the unit quaternions is visibly the
 one of `SU(2)` (it follows, because the entries are continuous and the sphere is compact); and take `R` and `X` in any universe in the
 finite-group item, where they are now in `Type`.
+
+Also valid at cd68b678a223: in the finite-group item of `frobenius_relation_every_item` the ring and the set are now in any universes.
+Nothing else in that statement changed, no page of this bean changed, and the theorem compiles here on the standard axioms. That the unit
+quaternions are homeomorphic to `SU(2)` is now the first item of `brane_tower_every_item` (bean qou-elxj).
