@@ -17,7 +17,7 @@ set_option autoImplicit false
 namespace QOU.LinkCarrier.KashaevJones
 
 open QOU.MathlibExt.PL QOU.MathlibExt.PL.GeomBraid PolygonalLink QOU.Knot.FigureEightVolume
-  QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.TorusJones QOU.MassTheory.CrewPartialTheta
+  QOU.Mass.QuantumSl2.Alg QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.TorusJones QOU.MassTheory.CrewPartialTheta
 
 /-- **`L` is a connected sum of figure-eight knots, Borromean rings, torus knots and unknots, and `v` is the sum of the volumes of
 the summands.** -/

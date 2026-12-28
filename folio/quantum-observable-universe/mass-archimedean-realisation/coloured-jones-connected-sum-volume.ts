@@ -2,15 +2,16 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:coloured-jones-connected-sum-volume",
-  title: "Coloured Jones polynomials and the volume conjecture for connected sums of figure-eight knots",
+  title: "Coloured Jones polynomials and the volume conjecture for connected sums",
   tags: ["volume-conjecture", "kashaev", "coloured-jones", "connected-sum", "hyperbolic-volume"],
   lean: {
-    ref: "qou:QOU.LinkCarrier.KashaevJones.connectedSum_figureEight",
+    ref: "qou:QOU.LinkCarrier.KashaevJones.volume_conjecture_connectedSums",
     validation: "leanok",
   },
   uses: [
     "conj:kashaev-volume-conjecture",
     "thm:volume-conjecture-figure-eight-borromean",
+    "thm:torus-knot-kashaev-invariants",
     "prop:connected-sum-multiplicativity",
     "prop:closed-braid-connected-sum",
   ],
@@ -19,7 +20,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-28",
-      body: "Lean: `QOU.LinkCarrier.KashaevJones.connectedSum_figureEight` proves both parts for links in $\\mathbb{R}^3$ with no citation and no hypothesis on the links. Part 1 is `colouredJonesR3_connectedSum` (every commutative ring, every unit), part 2 uses `volume_conjecture_figureEightBraid`; the connected sums exist by `exists_connectedPower`. The remark that a composite knot is not hyperbolic is classical and is not part of the Lean statement.",
+      body: "Lean: `QOU.LinkCarrier.KashaevJones.volume_conjecture_connectedSums` proves both parts for links in $\\mathbb{R}^3$ with no citation. Part 1 is `colouredJonesR3_connectedSum` (every commutative ring, every unit), the existence of connected sums is `exists_connectedSum`, and the limit is by induction on `VolumeSum`. The remark that a composite knot is not hyperbolic is classical and is not part of the Lean statement.",
     },
     {
       kind: "note",

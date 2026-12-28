@@ -1,3 +1,5 @@
+import QOU.Transcendental.BraidKnotOctonion.CatalanValueBounds.Cl2PiDivTwoPos
+import QOU.Transcendental.BraidKnotOctonion.Clausen.Cl2PiDivThreePos
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.GrowthRate
 import QOU.Transcendental.BraidKnotOctonion.ConnectedSumVolume.VolumeSums
 
@@ -21,13 +23,15 @@ set_option autoImplicit false
 
 namespace QOU.LinkCarrier.KashaevJones
 
+universe u
+
 open QOU.MathlibExt.PL QOU.MathlibExt.PL.GeomBraid PolygonalLink Filter QOU.Knot.FigureEightVolume
-  QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.TorusJones QOU.MassTheory.CrewPartialTheta
+  QOU.Mass.QuantumSl2.Alg QOU.Mass.QuantumSl2.FigureEightClosure MathlibExt.TorusJones QOU.MassTheory.CrewPartialTheta
 
 /-- **The coloured Jones polynomials multiply under connected sum, and the limit in the volume conjecture is the sum of the volumes**
 for every connected sum of figure-eight knots, Borromean rings and torus knots. -/
 theorem volume_conjecture_connectedSums :
-    (∀ {R : Type} [CommRing R] (N : ℕ) [NeZero N] (r : Rˣ) {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}, IsConnectedSum L L₁ L₂ →
+    (∀ {R : Type u} [CommRing R] (N : ℕ) [NeZero N] (r : Rˣ) {L L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}, IsConnectedSum L L₁ L₂ →
       ∀ (h0 : 0 < L.k) (h1 : 0 < L₁.k) (h2 : 0 < L₂.k),
         colouredJonesR3 N r ⟨⟦L⟧, h0⟩ = colouredJonesR3 N r ⟨⟦L₁⟧, h1⟩ * colouredJonesR3 N r ⟨⟦L₂⟧, h2⟩) ∧
     (∀ {L₁ L₂ : PolygonalLink ℝ (Fin 3 → ℝ)}, 0 < L₁.k → 0 < L₂.k →
@@ -39,7 +43,7 @@ theorem volume_conjecture_connectedSums :
   refine ⟨fun N _ r _ _ _ h h0 h1 h2 => colouredJonesR3_connectedSum N r h h0 h1 h2, exists_connectedSum, fun {L v} hL => ?_⟩
   have val : ∀ (n : ℕ) (b : QOU.MathlibExt.Braid.BraidGroup n) (N : ℕ),
       colouredJonesR3 (N + 1) (quarterRoot (N + 1)) (linkTypes.close ⟨n, (libraryEquiv n).symm b⟩) =
-        colouredJones (N + 1) (quarterRoot (N + 1)) ⟨n, b⟩ := fun n b N => by
+        MathlibExt.KashaevJones.colouredJones (N + 1) (quarterRoot (N + 1)) ⟨n, b⟩ := fun n b N => by
     rw [colouredJonesR3_close, lib, MulEquiv.apply_symm_apply]
   have nz : ∀ {f : ℕ → ℂ} {v : ℝ}, 0 < v → Tendsto (fun N : ℕ => (2 * Real.pi / ((N + 1 : ℕ) : ℝ)) * Real.log ‖f N‖) atTop (nhds v) →
       ∀ᶠ N : ℕ in atTop, f N ≠ 0 := fun {f v} hv h => by
@@ -54,10 +58,10 @@ theorem volume_conjecture_connectedSums :
     exact ⟨Eventually.of_forall fun _ => one_ne_zero, tendsto_const_nhds⟩
   | figureEight =>
     simp only [val]
-    exact ⟨nz (mul_pos two_pos QOU.Knot.X.Cl_2_pi_div_three_pos) volume_conjecture_figureEightBraid, volume_conjecture_figureEightBraid⟩
+    exact ⟨nz (mul_pos two_pos QOU.Knot.Cl_2_pi_div_three_pos) volume_conjecture_figureEightBraid, volume_conjecture_figureEightBraid⟩
   | borromean =>
     simp only [val]
-    exact ⟨nz (mul_pos (by norm_num) QOU.Knot.X.Cl_2_pi_div_two_pos) volume_conjecture_borromeanBraid, volume_conjecture_borromeanBraid⟩
+    exact ⟨nz (mul_pos (by norm_num) QOU.Knot.Cl_2_pi_div_two_pos) volume_conjecture_borromeanBraid, volume_conjecture_borromeanBraid⟩
   | @torus s t n m h hs =>
     simp only [val]
     have hr : ∀ d : ℕ, ((quarterRoot (d + 1) : ℂˣ) : ℂ) = Complex.exp (Real.pi * Complex.I / (2 * (d + 1 : ℕ))) := fun d => by

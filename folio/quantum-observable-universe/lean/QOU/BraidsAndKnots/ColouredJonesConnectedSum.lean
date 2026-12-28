@@ -134,14 +134,19 @@ theorem colouredJonesR3_connectedSum {L L₁ L₂ : PolygonalLink ℝ (Fin 3 →
   rw [colouredJonesR3_of_closureLink N r h0 a, colouredJonesR3_of_closureLink N r h1 a₁,
     colouredJonesR3_of_closureLink N r h2 a₂, hs, colouredJones_split]
 
+/-- The closure of the braid with one strand has value `1`. -/
+theorem colouredJonesR3_close_one : colouredJonesR3 N r (linkTypes.close ⟨0, 1⟩) = 1 := by
+  rw [colouredJonesR3_close]
+  refine smul_one_injective (J := Strand (Fin N) 1) ((jonesEnh_openInv N r 0 (libraryEquiv 0 1)).symm.trans ?_)
+  rw [_root_.map_one, Enhanced.openInv, _root_.map_one, jonesEnh_be]
+  simp [MarkovMoveInvariance.writhe, openTr]
+
 /-- The unknot has value `1`. -/
 theorem colouredJonesR3_unknot {U : PolygonalLink ℝ (Fin 3 → ℝ)} (h0 : 0 < U.k) (h : DeltaEquiv U QOU.MathlibExt.PL.unknot) :
     colouredJonesR3 N r ⟨⟦U⟧, h0⟩ = 1 := by
-  rw [colouredJonesR3_of_closureLink N r h0 (m := 0) (M := []) (Relation.EqvGen.trans _ _ _ h (Relation.EqvGen.symm _ _ closureLink_one_deltaEquiv_unknot))]
-  refine smul_one_injective (J := Strand (Fin N) 1) ((jonesEnh_openInv N r 0 (libraryEquiv 0 (ofWord []))).symm.trans ?_)
-  have e : (ofWord [] : Braid 0) = 1 := rfl
-  rw [e, _root_.map_one, Enhanced.openInv, _root_.map_one, jonesEnh_be]
-  simp [MarkovMoveInvariance.writhe, openTr]
+  rw [colouredJonesR3_of_closureLink N r h0 (m := 0) (M := []) (Relation.EqvGen.trans _ _ _ h (Relation.EqvGen.symm _ _ closureLink_one_deltaEquiv_unknot)),
+    ← colouredJonesR3_close]
+  exact colouredJonesR3_close_one N r
 
 /-- A closed braid word has a component. -/
 theorem closureLink_k_pos {m : ℕ} (w : BraidWord (m + 1)) : 0 < (closureLink w).k := by

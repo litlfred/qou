@@ -51,4 +51,4 @@ proved here for ideal tetrahedra, the tetrahedra tile $\mathbb{H}^3$ under $\Gam
 $\mathbb{H}^3/\Gamma$ is $\mathrm{V}_{5_2}$. This is proved too. The group $\Gamma$ is isomorphic to the knot group, since
 [the representation is injective](#prop:ideal-gluing-presentation). The quotient $\mathbb{H}^3/\Gamma$ is
 [the complement $S^3 \setminus 5_2$](#thm:five-two-complement) with its complete hyperbolic structure, so $\mathrm{V}_{5_2}$ is its hyperbolic
-volume. The volume conjecture for $5_2$ \cite{ohtsuki2016} is cited.
+volume. [The volume conjecture for $5_2$](#thm:volume-conjecture-five-two) is a separate theorem.
