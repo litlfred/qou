@@ -21,14 +21,14 @@ variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸]
 noncomputable def cubeIntegral (τ : 𝔸 →L[ℂ] ℂ) (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) (t : ℝ) : ℂ :=
   ∫ x in Icc (0 : Fin 3 → ℝ) 1, density τ.toLinearMap (a (t, x)) (jet a (t, x))
 
-/-- The integral of the flux through the face of the unit cube on which the coordinate `i` is `c`. -/
+/-- The integral of the flux through the face `xᵢ = c` of the unit cube. -/
 noncomputable def faceIntegral (τ : 𝔸 →L[ℂ] ℂ) (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) (t : ℝ)
     (i : Fin 3) (c : ℝ) : ℂ :=
   ∫ y in Icc (0 : Fin 2 → ℝ) 1,
     flux τ.toLinearMap (a (t, i.insertNth c y)) (velocity a (t, i.insertNth c y)) i
 
-/-- **The derivative of the Chern–Simons integral over a cube**, for a family of flat connections, is
-the flux of `-τ (A ∧ ∂ₜA)` through the faces. -/
+/-- **The derivative of the Chern–Simons integral over a cube**, for a family of flat connections,
+is the flux of `-τ (A ∧ ∂ₜA)` through the faces. -/
 theorem hasDerivAt_cubeIntegral (τ : 𝔸 →L[ℂ] ℂ) (hτ : ∀ x y, τ (x * y) = τ (y * x))
     {a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸} (ha : ∀ j, ContDiff ℝ 2 fun p => a p j) (hf : IsFlat a)
     (t : ℝ) : HasDerivAt (cubeIntegral τ a)
@@ -58,7 +58,8 @@ theorem hasDerivAt_cubeIntegral (τ : 𝔸 →L[ℂ] ℂ) (hτ : ∀ x y, τ (x 
         (ContinuousLinearMap.inr ℝ ℝ (Fin 3 → ℝ))) x := fun i x =>
     HasFDerivAt.comp x ((hW i).differentiable le_rfl (t, x)).hasFDerivAt
       ((hasFDerivAt_const t x).prodMk (hasFDerivAt_id x))
-  have key := hasDerivAt_setIntegral (μ := volume) (isCompact_Icc (a := (0 : Fin 3 → ℝ)) (b := 1)) hg t
+  have key := hasDerivAt_setIntegral (μ := volume)
+    (isCompact_Icc (a := (0 : Fin 3 → ℝ)) (b := 1)) hg t
   refine key.congr_deriv ?_
   have hdiv := integral_divergence_of_hasFDerivAt_off_countable' (0 : Fin 3 → ℝ) 1 zero_le_one
     (fun i x => flux τ.toLinearMap (a (t, x)) (velocity a (t, x)) i) _ ∅ countable_empty

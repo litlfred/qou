@@ -25,8 +25,10 @@ theorem hasDerivAt_setIntegral {X E : Type*} [NormedAddCommGroup X] [NormedSpace
     HasDerivAt (fun s => ∫ x in K, g (s, x) ∂μ) (∫ x in K, fderiv ℝ g (t, x) (1, 0) ∂μ) t := by
   have hc : Continuous fun p : ℝ × X => fderiv ℝ g p (1, 0) :=
     (hg.continuous_fderiv le_rfl).clm_apply continuous_const
-  obtain ⟨C, hC⟩ := ((isCompact_closedBall t 1).prod hK).exists_bound_of_continuousOn hc.continuousOn
-  have hs : ∀ s : ℝ, Continuous fun x : X => (s, x) := fun s => continuous_const.prodMk continuous_id
+  obtain ⟨C, hC⟩ := ((isCompact_closedBall t 1).prod hK).exists_bound_of_continuousOn
+      hc.continuousOn
+  have hs : ∀ s : ℝ, Continuous fun x : X => (s, x) := fun s =>
+      continuous_const.prodMk continuous_id
   have hd : ∀ (x : X) (s : ℝ), HasDerivAt (fun r => g (r, x)) (fderiv ℝ g (s, x) (1, 0)) s :=
     fun x s => by
       have h1 := (hg.differentiable le_rfl (s, x)).hasFDerivAt

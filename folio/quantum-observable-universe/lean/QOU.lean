@@ -17954,6 +17954,7 @@ import QOU.Transcendental.BringsSurface.BringForms.IsPrimAlongVal
 import QOU.Transcendental.BringsSurface.BringForms.MidTSelf
 import QOU.Transcendental.BringsSurface.BringForms.NbEq
 import QOU.BringsSurface.CurveTriangulation.ChamberAcross
+import QOU.Core.ChernSimonsVariation
 import QOU.Core.FigureEightHolonomy
 import QOU.Transcendental.BringsSurface.BringForms.ValNb
 import QOU.Transcendental.BringsSurface.BringOrientation.BringSetupCoordOneNe
@@ -17973,6 +17974,16 @@ import QOU.Transcendental.BringsSurface.ExistsBringSchottky
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.DeformationIff
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SimplicialSumEq
 import QOU.Transcendental.HyperbolicVolume.Neumann.FigureEight.SurgeryChernSimons
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.CubedManifold
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.FderivDensity
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.FderivFlux
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.HasDerivAtCube
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.HasDerivAtDensity
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.HasDerivAtLine
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.HasDerivAtSetIntegral
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.HasDerivAtTotal
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.SolidTorus
+import QOU.Transcendental.MathlibExt.ChernSimonsForm.SumFaceIntegral
 import QOU.Transcendental.MathlibExt.EllipticUniformization.EisEqOfRange
 import QOU.Transcendental.MathlibExt.FormPrimitive.HasIntegralCast
 import QOU.Transcendental.MathlibExt.FormPrimitive.HasIntegralRefl
@@ -18004,4 +18015,5 @@ import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDeriv
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.HasDerivAtDilog
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.IsFlatSection
 import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.Theorem
+import QOU.Transcendental.MathlibExt.MurakamiYokota.Complex.KirkKlassen.TotalIntegralSub
 import QOU.Transcendental.MathlibExt.StrictOfLocallyInjective

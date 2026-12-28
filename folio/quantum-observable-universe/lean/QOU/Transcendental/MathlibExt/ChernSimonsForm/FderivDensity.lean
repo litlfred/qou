@@ -22,7 +22,8 @@ noncomputable def jet (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) (p : ℝ �
   fderiv ℝ (fun q => a q j) p (0, Pi.single i 1)
 
 /-- The derivative in time of a family of connections. -/
-noncomputable def velocity (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) (p : ℝ × (Fin 3 → ℝ)) (j : Fin 3) : 𝔸 :=
+noncomputable def velocity (a : ℝ × (Fin 3 → ℝ) → Fin 3 → 𝔸) (p : ℝ × (Fin 3 → ℝ)) (j : Fin 3) :
+    𝔸 :=
   fderiv ℝ (fun q => a q j) p (1, 0)
 
 /-- A family of flat connections. -/
@@ -53,7 +54,8 @@ theorem fderiv_density_eq (τ : 𝔸 →L[ℂ] ℂ) (hτ : ∀ x y, τ (x * y) =
   have h1 := hasDerivAt_line (hg p) (1, 0)
   have h2 := hasDerivAt_density τ (A := fun s => a (p + s • (1, 0)))
     (D := fun s => jet a (p + s • (1, 0))) (t := 0) (B := velocity a p)
-    (E := jet (velocity a) p) (fun j => hasDerivAt_line (((ha j).differentiable (by norm_num)) p) (1, 0)) fun i j => by
+    (E := jet (velocity a) p) (fun j =>
+        hasDerivAt_line (((ha j).differentiable (by norm_num)) p) (1, 0)) fun i j => by
       rw [← hsymm]
       exact hasDerivAt_line ((hd j p).clm_apply (differentiableAt_const _)) (1, 0)
   rw [h1.unique h2]
