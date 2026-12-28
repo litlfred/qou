@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (85-dps boundary-factored q-6j recoupling + 105-digit exact fixed-point core)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T14:45:07.349324+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-27T22:22:45.224593+00:00",
+  "commitSha": "4b6e66dc1763e182f437cd7bc23cc3a7184e849e",
   "assertions": [
     {
       "name": "fusion_matches_f6b_k_1_to_3",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 779603,
+  "durationMs": 408145,
   "computation": "k4-colour-tower-slots-k2",
   "scriptFile": "k4_colour_tower_slots_k2_probe.py",
-  "scriptHash": "c1a8a49e979b",
-  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
+  "scriptHash": "5f7a1e815995",
+  "scriptCommitSha": "d512712e70b64a5e63fe9b5ad2b953fbd1aef8f2",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -63,7 +63,9 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [

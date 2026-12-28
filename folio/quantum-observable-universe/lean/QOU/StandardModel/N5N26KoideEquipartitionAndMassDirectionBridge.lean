@@ -71,19 +71,6 @@ namespace QOU.StandardModel.N5N26KoideEquipartitionAndMassDirectionBridge
 
 /-! ## Constructive Ordered-Ring Helpers -/
 
-private lemma lt_of_sq_lt_sq_nonneg
-    {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    {a b : R} (ha : 0 ≤ a) (hb : 0 ≤ b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  rcases lt_or_ge a b with hlt | hge
-  · exact hlt
-  · exfalso
-    have h1 : b * b ≤ a * b := mul_le_mul_of_nonneg_right hge hb
-    have h2 : a * b ≤ a * a := mul_le_mul_of_nonneg_left hge ha
-    have h3 : b ^ 2 ≤ a ^ 2 := by
-      have : b * b ≤ a * a := le_trans h1 h2
-      simpa [sq] using this
-    exact not_lt_of_ge h3 hsq
-
 private lemma sq_lt_sq_of_lt_nonneg
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {a b : R} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 < b ^ 2 := by
@@ -278,7 +265,7 @@ theorem koide_two_rule_sharp_obstruction
     have h2 : (17 * sm) ^ 2 = 289 * sm ^ 2 := by ring
     linarith
   have h17 : 17 * sm < 10 * (st - 2 * (se + sm)) :=
-    lt_of_sq_lt_sq_nonneg (by linarith) (by linarith) h17_sq
+    lt_of_pow_lt_pow_left₀ 2 (by linarith) h17_sq
   have h37 : 37 * sm < 10 * st := by linarith
   have h7 : 7 * sm < 2 * st := by linarith
   have h49 : 49 * sm ^ 2 < 4 * st ^ 2 := by

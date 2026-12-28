@@ -1,3 +1,4 @@
+import QOU.FluidDynamics.ReebSpectralTransform
 import QOU.FluidDynamics.ReebPressureFusionGraph
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -65,5 +66,43 @@ theorem shellCap_classical (n : ℕ) : shellCap (1 : R) 1 n = 2 * (n : R) * n :=
   | succ k ih =>
     rw [Finset.sum_range_succ, mul_add, ih]
     push_cast; ring
+
+/-- **The symbol of the weighted second difference**, every item of `prop:reeb-lattice-symbol`, with
+`P = q + q⁻¹ - 2`. (a) The symbol is a square. (b) Its inverse series and the one-sided one. (c) The
+symmetric integers and the shell capacities `c_n = 2 Σ_{l<n} [2l+1]`. -/
+theorem reeb_lattice_symbol (q : Rˣ) :
+    (∀ z : R, (q : R) * z ^ 2 - 2 * z + ((q⁻¹ : Rˣ) : R) = ((q⁻¹ : Rˣ) : R) * ((q : R) * z - 1) ^ 2 ∧
+      ((q⁻¹ : Rˣ) : R) * z ^ 2 - 2 * z + (q : R) = (q : R) * (((q⁻¹ : Rˣ) : R) * z - 1) ^ 2) ∧
+    (q : R) * 1 ^ 2 - 2 * 1 + ((q⁻¹ : Rˣ) : R) = (q : R) + ((q⁻¹ : Rˣ) : R) - 2 ∧
+    ((1 - PowerSeries.C (q : R) * PowerSeries.X) ^ 2 *
+        PowerSeries.mk (fun p : ℕ => ((p : R) + 1) * (q : R) ^ p) = 1 ∧
+      (1 - PowerSeries.X) * (1 - PowerSeries.C (q : R) * PowerSeries.X) *
+        PowerSeries.mk (fun p : ℕ => ∑ j ∈ Finset.range (p + 1), (q : R) ^ j) = 1) ∧
+    ∀ br : ℕ → R, br 0 = 0 → br 1 = 1 →
+      (∀ m, br (m + 2) = ((q : R) + ((q⁻¹ : Rˣ) : R)) * br (m + 1) - br m) →
+      let P := (q : R) + ((q⁻¹ : Rˣ) : R) - 2
+      br 3 = 3 + P * (P + 4) ∧
+      2 * ∑ l ∈ Finset.range 2, br (2 * l + 1) = 8 + 2 * P * (P + 4) ∧
+      (q = 1 → ∀ n : ℕ, 2 * ∑ l ∈ Finset.range n, br (2 * l + 1) = 2 * (n : R) ^ 2) := by
+  refine ⟨fun z => ⟨ReebSpectralTransform.symbol_eq _ _ z q.mul_inv,
+    ReebSpectralTransform.symbol_dual _ _ z q.mul_inv⟩, by ring,
+    ⟨ReebSpectralTransform.double_pole_response _, ReebSpectralTransform.one_sided_response _⟩,
+    fun br h0 h1 hr => ?_⟩
+  have hb : ∀ m, br m = qInt ((q : R) + ((q⁻¹ : Rˣ) : R)) m ∧
+      br (m + 1) = qInt ((q : R) + ((q⁻¹ : Rˣ) : R)) (m + 1) := by
+    intro m
+    induction m with
+    | zero => exact ⟨h0, h1⟩
+    | succ m ih => exact ⟨ih.2, by rw [hr, ih.1, ih.2]; rfl⟩
+  have hs : ∀ n, 2 * ∑ l ∈ Finset.range n, br (2 * l + 1) =
+      shellCap (q : R) ((q⁻¹ : Rˣ) : R) n := fun n => by
+    unfold shellCap
+    exact congrArg _ (Finset.sum_congr rfl fun l _ => (hb _).1)
+  refine ⟨((hb 3).1).trans (qint_three _ _), ?_, fun hq n => ?_⟩
+  · rw [hs, shellCap_two]; ring
+  · subst hq
+    rw [hs]
+    have h := shellCap_classical (R := R) n
+    rw [inv_one, Units.val_one, h]; ring
 
 end QOU.FluidDynamics.ValenceShellCapacity

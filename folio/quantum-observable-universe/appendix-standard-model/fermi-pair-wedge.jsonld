@@ -22,7 +22,7 @@
     "hypercharge",
     "fermi-statistics"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.FermiPairWedge.fermi_ext",
+  "leanRef": "qou:QOU.EightfoldWay.FermiPairWedge.fermi_pair_wedge",
   "text": "fermi-pair-wedge.md",
   "provenance": "authored"
 }

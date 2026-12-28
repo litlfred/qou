@@ -1,0 +1,44 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zagier2007",
+  "type": "chapter",
+  "title": "The Dilogarithm Function",
+  "author": [
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Cartier",
+      "given": "Pierre"
+    },
+    {
+      "family": "Moussa",
+      "given": "Pierre"
+    },
+    {
+      "family": "Julia",
+      "given": "Bernard"
+    },
+    {
+      "family": "Vanhove",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Frontiers in Number Theory, Physics, and Geometry II",
+  "publisher": "Springer",
+  "publisher-place": "Berlin, Heidelberg",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "page": "3-65",
+  "DOI": "10.1007/978-3-540-30308-4_1",
+  "URL": "https://doi.org/10.1007/978-3-540-30308-4_1",
+  "note": "verified 2026-12-27 on the RePEc/IDEAS record of the Springer chapter (title, author, book, editors, year, pages, DOI)."
+}

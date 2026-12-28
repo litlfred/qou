@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:photon-gauge-blind-readout",
   title: "Trace readouts of a photon do not see its conjugation gauge",
-  lean: { ref: "qou:QOU.StandardModel.PhotonGaugeBlindReadout.trace_photon_vertex_gauge" },
+  lean: { ref: "qou:QOU.StandardModel.PhotonGaugeBlindReadout.photon_gauge_blind" },
   uses: ["def:photon", "prop:hecke-relations-from-braiding", "prop:photon-response-determines-q"],
   cites: ["kassel2008"],
   tags: ["photon", "hecke-algebra", "trace", "conjugation", "tangent-space"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.PhotonGaugeBlindReadout.photon_gauge_blind. Axioms propext, Classical.choice, Quot.sound at most. Issue #21145." },
     {
       kind: "status",
       date: "2026-12-14",

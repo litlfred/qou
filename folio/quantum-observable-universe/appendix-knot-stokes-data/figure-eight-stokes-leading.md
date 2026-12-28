@@ -64,8 +64,8 @@ term $1$. No Borel transform, no Laplace integral and no sector enters. The
 Stokes matrices are elements of a matrix ring over $\mathbb{Z}[[q]]$.
 
 **The constants are the $4_1$ Stokes constants.** The off-diagonal entries
-$\pm 3$ are the Stokes constants of the figure-eight knot at the trivial
-saddle, and both leading matrices are unimodular. This is the $4_1$ companion
+$\pm 3$ are the Stokes constants between the two saddles of the figure-eight
+knot, and both leading matrices are unimodular. This is the $4_1$ companion
 of [the $5_2$ Stokes matrices](#prop:fivetwo-stokes-unimodular).
 
 **The left factor of $S^{+}$**
@@ -84,4 +84,6 @@ $1 - 8q - 9q^{2} + 18q^{3} + \cdots$, with leading coefficient $+1$.
 **Non-claims**
 
 That these $q$-series *are* the Stokes matrices of the resummed perturbative
-series of $4_1$ is a conjecture of the source, and is analytic.
+series of $4_1$ is a conjecture of the source, and is analytic. For the entry
+$3$ of $S^{+}(0)$ the analytic statement is
+[the theorem on the Borel transform](#thm:figure-eight-borel-singularity).

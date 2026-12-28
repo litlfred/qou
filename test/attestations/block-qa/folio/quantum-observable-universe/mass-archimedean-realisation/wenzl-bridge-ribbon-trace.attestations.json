@@ -39,6 +39,23 @@
         "reviewed_at": "2026-12-27T12:00:00Z",
         "reviewed_tree": "7dc68617074b0bd759be954a74bffe0765c648c2",
         "evidence": "Re-reviewed after the .md gained one paragraph on the rescaled form. Earlier paragraphs unchanged; the R12 verdict for wenzl_bridge_ribbon_trace (:339) still holds (theorem unchanged, recompiled exit 0, axioms propext/Classical.choice/Quot.sound). New paragraph matches wenzl_bridge_ribbon_trace_scaled (:481): hypothesis hβ is the Hecke relation for c•β; heckeRepScaled sends σ_i to c times the braiding (gens_braid_scaled, gens_comm_scaled: homogeneous relations survive rescaling); conclusion is existence and uniqueness of the MarkovTraceFamily with parameter c*θ*δi given by the normalised ribbon trace. Compiled lean -DautoImplicit=false -s 65536 exit 0, same three axioms. Not vacuous: c=1 recovers the original theorem."
+      },
+      {
+        "field_hash": {
+          "md": "7f3592a18533",
+          "ts": "bdf4a0d17ffb",
+          "lean": "c48ebb8568ac",
+          "lean_statement": "5cb149e497c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a80f84d7672cc39490461f721337238fe96904a5",
+        "evidence": "WenzlBridgeRibbonTrace",
+        "notes": "Statement unchanged; only a cross-reference and a docstring changed."
       }
     ]
   }

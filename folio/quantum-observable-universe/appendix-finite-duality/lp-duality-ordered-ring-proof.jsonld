@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-lp-duality-ordered-ring",
     "papers/quantum-observable-universe/blocks/prop-ordered-ring-farkas"
   ],
-  "leanRef": "qou:ToricConicOpt.OrderedRing.strong_duality",
+  "leanRef": "qou:ToricConicOpt.OrderedRing.lp_duality_ordered_ring",
   "text": "lp-duality-ordered-ring-proof.md",
   "provenance": "authored"
 }

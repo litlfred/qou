@@ -22,7 +22,7 @@
     "standard-model",
     "brings-surface"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringTwist.twist_flips_Y_isospin",
+  "leanRef": "qou:QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge",
   "text": "bring-twist-flips-hypercharge.md",
   "provenance": "authored"
 }

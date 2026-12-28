@@ -42,7 +42,7 @@ The other archimedean statements are one per module in the `KashaevEpsJetCut/` c
 (`EpsConjDivEpsLead`, `AbsKashaevDivLeadSubLe`); import
 `QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe` for all of them.
 
--- Ref: [garoufalidis-gu-marino2020] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
+-- Ref: [garoufalidis-gu-marino2021] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
 -- Ref: [garoufalidis-zagier2021] S. Garoufalidis, D. Zagier, Knots, perturbative series and quantum modularity, arXiv:2111.06645.
 -- Ref: [andersen-hansen2006] J. E. Andersen, S. K. Hansen, Asymptotics of the quantum invariants for surgeries on the figure 8 knot, J. Knot Theory Ramifications 15 (2006) 479-548.
 -- Ref: [bettin-drappeau2019] S. Bettin, S. Drappeau, Modularity and value distribution of quantum invariants of hyperbolic knots, arXiv:1905.02045.

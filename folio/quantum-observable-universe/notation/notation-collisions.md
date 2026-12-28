@@ -47,7 +47,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 - **"depth"** = **seven** distinct filtration/cutoff indices share this English word (or the companion level letter $n$), and the register had never claimed it — which is why the name stayed available to be taken repeatedly. One never writes a bare "depth"; each sense carries its own symbol and is named in full on first use in a block.
     - **transcendence depth** $n$ — the iterated-integral index of $\mathcal{H}_q^{(n,K)}$, where $G^{(n)}$ adjoins $\mathrm{Li}_n^q$ and $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$. This is the sense moved *additively* by the $q$-shuffle ($\mathcal{H}^{(n_1)} \ast_q \mathcal{H}^{(n_2)} \subseteq \bigoplus \mathcal{H}^{(n_1+n_2)}$), and the sense the $K$-theory period rosetta indexes.
     - **cell** $\lambda_K \vdash n_K$ — the Hecke/knot partition cell of an atom's braid. A partition, not an integer; write the partition, never "the depth of $K$".
-    - **:refterm[curvature-rank]{#curvature-rank}** $k$ — the combinatorial partition-hook index, $k = \mathrm{depth}(\lambda) - 1$ with $\mathrm{depth}(\lambda)$ the *partition* depth (max hook length; [unified curvature-rank mass formula](#conj:unified-curvature-rank-mass-formula), a conjecture). **Scope note**: all three candidate readings of an underlying algebra filtration $J^\bullet$ fail — the image of the $\ell$-th power of the presentation ideal vanishes identically for every $\ell \ge 1$, the Coxeter-length span fails the centre dimension count for every $n \ge 2$, and the rewrite-step count is not well defined on normal forms — so this index is not yet attached to a well-defined filtration. Renaming it does not supply one.
+    - **:refterm[curvature-rank]{#curvature-rank}** $k$ — the combinatorial partition-hook index, $k = \mathrm{depth}(\lambda) - 1$ with $\mathrm{depth}(\lambda)$ the *partition* depth (max hook length; [curvature-rank mass](#prop:unified-curvature-rank-mass-formula)). **Scope note**: all three candidate readings of an underlying algebra filtration $J^\bullet$ fail — the image of the $\ell$-th power of the presentation ideal vanishes identically for every $\ell \ge 1$, the Coxeter-length span fails the centre dimension count for every $n \ge 2$, and the rewrite-step count is not well defined on normal forms — so this index is not yet attached to a well-defined filtration. Renaming it does not supply one.
     - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}(N)^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
     - **Kummer divisibility level** $n$ — the torsion/monodromy divisibility index of $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)$ ([Kummer filtration on $q$-local systems](speculative-open-problems:prop:q-gl-kummer-filtration), [the Kummer tower](#rem:kummer-tower)), ordered by the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$ rather than the linear order $(\mathbb{N}, \le)$: $m \mid n$ implies $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
     - **triangulation size** $n$ — the number of ideal tetrahedra in a hyperbolic
@@ -164,7 +164,7 @@ third is the observable.
 |---|---|---|---|
 | $\mathcal{M}(K)$ | the **endomorphism** of the knot object | $\mathrm{End}_{\mathbf{C}}(X_K)$, i.e. $X_K \to X_K$ | **mass endomorphism** |
 | $\Phi_{\mathrm{mass}}(\beta)$ | the **Hecke mass element** | an element of $H_n(R, q)$ | **Hecke mass element** (never "endomorphism") |
-| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar from $\lvert\mathrm{tr}_M(\rho(\beta))\rvert$ ($\mathrm{VolDensity}$ in relative binding ratios; $\mathrm{Vol}(4_1)/\hbar_q^2$ carrier on nucleons) | **categorical mass functional** |
+| $\mathfrak{m}(\varrho)$ | the observable mass | a scalar from $\mathrm{tr}_M(\rho(\beta))$ ($\mathrm{VolDensity}$ in relative binding ratios; $\mathrm{Vol}(4_1)/\hbar_q^2$ carrier on nucleons) | **categorical mass functional** |
 
 - **Reserve "mass endomorphism" for $\mathcal{M}(K)$.** It is a genuine
   endomorphism only in the Reshetikhin–Turaev **long-knot (1–1 tangle)** sense
@@ -186,7 +186,7 @@ third is the observable.
   left-regular map is faithful unconditionally.
 - **$\mathfrak{m}$ is a functional, not an endomorphism.** The Markov trace
   $\mathrm{tr}_M \colon H_n \to R$ is a trace functional \cite{jones1987,
-  geckpfeiffer2000}; the modulus collapses $\mathcal{M}$ to a number. Note
+  geckpfeiffer2000}; the trace collapses $\mathcal{M}$ to a number. Note
   $\mathrm{tr}_M(a) \neq \mathrm{tr}(L_a)$: the Markov trace is the *quantum*
   trace, not the regular-representation trace.
 
