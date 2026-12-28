@@ -3812,6 +3812,7 @@ import QOU.Core.GrothendieckChern
 import QOU.Core.GrothendieckPeriodConjecture
 import QOU.Core.GrothendieckPeriodDischargeAlgebra
 import QOU.Core.GrothendieckPeriodDownstreamConjectures
+import QOU.Core.GroupAlgebraObservableUniverse
 import QOU.Core.GroupAlgebraQuantumUniverse
 import QOU.Core.GroupoidLoops
 import QOU.Core.GrowthExponentTrichotomy
