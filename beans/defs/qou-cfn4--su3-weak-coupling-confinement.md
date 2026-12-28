@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-8fold-open
 created_at: 2026-12-26T16:40:00Z
-updated_at: 2026-12-26T16:40:00Z
+updated_at: 2026-12-28T21:40:00Z
 parent: qou-f2xg
 ---
 
@@ -19,3 +19,5 @@ Done when: a statement at weak coupling is proved, or a precise reduction to a n
 Owner thread: "Prove confinement beyond strong coupling". Note: docs/audits/2026-12-26-confinement-volume-uniform-area-law.md. Rules: no fitting, no measured values, literature first.
 
 - 2026-12-28: two results that narrow the question, in Lean, with no claim at weak coupling. An action quadratic in the field gives no pull in three space dimensions (`StaticEnergyQuadraticAction.static_pair_le`), so a proof has to use the terms beyond quadratic order. The strong-coupling area law holds on the lattice A₄* of row N64 for 0 ≤ beta ≤ 1/18 (`SU3AStarAreaLaw.su3_astar_area_law`). Note: docs/audits/2026-12-28-gauge-action-and-the-pull.md.
+
+- 2026-12-28: the area law for SU(3) holds at every beta ≥ 0 on a lattice of fixed width n, with base 1 - e^(-3 beta n/2) (`SU3SlabAreaLaw.su3_slab_area_law`, branch claude/confinement-every-coupling-slab-2026-12-28, no PR yet). The rate tends to zero with n. What is missing for the full lattice is a bound on the cost of a centre vortex that does not grow with the width (Mack and Petkova 1979). Note: docs/audits/2026-12-28-confinement-every-coupling-fixed-width.md.
