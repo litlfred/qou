@@ -6,7 +6,7 @@ $$
 $$
 because $\tau_1\tau_2 = \tau_2\tau_1$. Now write $\tau_2 s = \nabla_2 s + A_2 s$ and $\tau_1 s = \nabla_1 s + A_1 s$: the right side becomes $\sigma_2(A_1)\nabla_2 s - \sigma_1(A_2)\nabla_1 s + (\sigma_2(A_1)A_2 - \sigma_1(A_2)A_1)s$, and the last bracket is $K$. If $s$ is flat in both directions, $\nabla_1 s = \nabla_2 s = 0$, every term but $Ks$ vanishes on both sides, and $Ks = 0$.
 
-*(b) The germ curvature.* In the [two-observer parallelogram](#rem:two-observer-parallelogram) the [observations](#def:observation) at $p$ transport the fibre to first order by $1 + \delta q_i$, which are the connection matrices. Since the shifts are ring maps fixing $\delta q_1, \delta q_2$, $\sigma_2(1 + \delta q_1) = 1 + \delta q_1$ and $\sigma_1(1 + \delta q_2) = 1 + \delta q_2$, so
+*(b) The germ curvature.* In the [two-observer parallelogram](#rem:two-observer-parallelogram) the [probe increments](#def:probe-increment) at $p$ transport the fibre to first order by $1 + \delta q_i$, which are the connection matrices. Since the shifts are ring maps fixing $\delta q_1, \delta q_2$, $\sigma_2(1 + \delta q_1) = 1 + \delta q_1$ and $\sigma_1(1 + \delta q_2) = 1 + \delta q_2$, so
 $$
   K = (1 + \delta q_1)(1 + \delta q_2) - (1 + \delta q_2)(1 + \delta q_1) = F_q .
 $$

@@ -8,7 +8,7 @@ export default remark({
     "observation",
     "braid",
     "open-map",
-    "intent",
+    "intention",
     "crossing",
     "input",
     "turing-machine",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
     "papers/quantum-observable-universe/blocks/def-photon",
-    "papers/quantum-observable-universe/blocks/def-observation"
+    "papers/quantum-observable-universe/blocks/def-probe-increment"
   ],
   "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
   "text": "crystal-photon-collision-invariant-proof.md",

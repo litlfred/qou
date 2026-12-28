@@ -6,7 +6,7 @@ export default remark({
   title: "Two scattering modes and band-width anomalies",
   uses: [
     "rem:double-slit-massive-pattern",
-    "def:observation",
+    "def:probe-increment",
     "rem:knot-basis-color-content",
   ],
   tags: ["double-slit", "scattering", "band-width", "observation", "anomaly", "color-content"],

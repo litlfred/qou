@@ -12,15 +12,15 @@
   ],
   "label": "rem:observation-intent-energy",
   "kind": "remark",
-  "title": "Intent and the energetic cost of observation",
+  "title": "Probe increments and the energetic cost of observation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/def-crossing-energy"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-observation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-probe-increment",
   "tags": [
     "observation",
-    "intent",
+    "probe-increment",
     "energy",
     "crossing",
     "entropy"

@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The braid is not predetermined: flow versus observation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/def-bundle-initial-conditions"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-observation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-probe-increment",
   "tags": [
     "observation",
     "braid",

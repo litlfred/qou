@@ -15,6 +15,7 @@
   "title": "Observations are read out through closed diagrams",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/thm-categorical-trace-properties",
     "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence"
   ],

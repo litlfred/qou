@@ -18,7 +18,7 @@
       γ(φ₀, φ₁, φ₀₁) = 1 + φ₀·σ₀ + φ₁·σ₁ + φ₀₁·σ₀σ₁⁻¹.
 
   **Collisions.** An elastic collision is conjugation `ψ ↦ γ ψ γ⁻¹` of the
-  crystal's state operator `ψ`, as in `def:observation` (`QOU.Core.Intent`),
+  crystal's state operator `ψ`, as in `def:probe-increment` (`QOU.Core.Intent`),
   where an observation acts by conjugation. An absorption is `x ↦ γ x` on a
   state vector.
 

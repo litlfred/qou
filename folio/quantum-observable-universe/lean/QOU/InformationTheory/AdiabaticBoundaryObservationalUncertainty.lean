@@ -53,7 +53,7 @@ algebraic theory of finite-duration observation switching and observational unce
      (`stokes_strict_increase_above_optimal`), and strict positivity + global optimality of the
      Stokes floor over any `[IsStrictOrderedRing R]` (`stokes_optimal_floor_pos_and_minimal`).
 
-4. **§4 Non-Abelian `def:observation` Parallelogram Holonomy (`[w₁, w₂]`) & Uncertainty Split (`[Ring A]`):**
+4. **§4 Non-Abelian `def:probe-increment` Parallelogram Holonomy (`[w₁, w₂]`) & Uncertainty Split (`[Ring A]`):**
    - Constructs the second-order jet ring `Jet2 A` (`A[ε]/(ε³)`) and doubled truncated exponentials
      `exp2Plus X = (2, 2X, X²)` and `exp2Minus X = (2, -2X, X²)` over **every `[Ring A]`**, proving
      `exp2_mul_inv_eq_four` (`= (4, 0, 0)`) and `observation_parallelogram_berry_commutator`
@@ -537,7 +537,7 @@ theorem stokes_optimal_floor_pos_and_minimal
 
 end GevreyStokesOptimalTruncation
 
-/-! ## §4 Non-Abelian `def:observation` Parallelogram Holonomy (`[w₁, w₂]`) & Uncertainty Split -/
+/-! ## §4 Non-Abelian `def:probe-increment` Parallelogram Holonomy (`[w₁, w₂]`) & Uncertainty Split -/
 
 section NonAbelianObservationHolonomyAndUncertainty
 
@@ -584,10 +584,10 @@ theorem exp2_mul_inv_eq_four {A : Type*} [Ring A] (X : A) :
   · simp [exp2Plus, exp2Minus]
     noncomm_ring
 
-/-- **Denominator-Free Non-Abelian `def:observation` Parallelogram Holonomy (`[Ring A]`):**
+/-- **Denominator-Free Non-Abelian `def:probe-increment` Parallelogram Holonomy (`[Ring A]`):**
 Over **every** (possibly non-commutative) `[Ring A]`, the doubled two-observer parallelogram loop
 `exp2Plus X₁ * exp2Plus X₂ * exp2Minus X₁ * exp2Minus X₂` equals `(16, 0, 16 * (X₁ * X₂ - X₂ * X₁))`,
-establishing `e^{w₁} e^{w₂} e^{-w₁} e^{-w₂} = 1 + [w₁, w₂] + O(h³)` (`def:observation`) with zero division! -/
+establishing `e^{w₁} e^{w₂} e^{-w₁} e^{-w₂} = 1 + [w₁, w₂] + O(h³)` (`def:probe-increment`) with zero division! -/
 theorem observation_parallelogram_berry_commutator {A : Type*} [Ring A] (X₁ X₂ : A) :
     exp2Plus X₁ * exp2Plus X₂ * exp2Minus X₁ * exp2Minus X₂ =
       ⟨16, 0, 16 * (X₁ * X₂ - X₂ * X₁)⟩ := by
@@ -608,7 +608,7 @@ def probeGenRaise (R : Type*) [CommRing R] : Matrix (Fin 2) (Fin 2) R :=
   fun i j => if i = 0 ∧ j = 1 then 1 else 0
 
 /-- **`h²` Scaling & Non-Vanishing Equivalence of Berry Commutator Holonomy (`[CommRing R]`):**
-For `wᵢ = h • Mᵢ` (`h = q - q⁻¹` in `def:observation`), `[h • M₁, h • M₂] = (h ^ 2) • [M₁, M₂]`,
+For `wᵢ = h • Mᵢ` (`h = q - q⁻¹` in `def:probe-increment`), `[h • M₁, h • M₂] = (h ^ 2) • [M₁, M₂]`,
 and on the canonical $2 \times 2$ probe pair `(probeGenDiag, probeGenRaise)` over any commutative
 ring `R`, the Berry commutator vanishes **if and only if** `h² = 0`; in a reduced ring this says
 `h = 0` (`pow_eq_zero_iff`). -/
@@ -682,7 +682,7 @@ def totalObsUncSq {R : Type*} [CommRing R]
 /-- **Dynamical-vs-Berry Observational Uncertainty Decomposition (`[IsStrictOrderedRing R]`):**
 When dynamical boundary leakage `dynBoundaryErrSq N ≥ 0` is monotonically non-increasing in the
 observation tick budget `N` and `berryHolonomySq ≥ 0` is the rate-independent two-observer
-`def:observation` holonomy floor, total squared uncertainty:
+`def:probe-increment` holonomy floor, total squared uncertainty:
 1. decreases monotonically with `N` (`N ≤ M → totalObsUncSq M ≤ totalObsUncSq N`);
 2. is bounded below **for all `N`** by `berryHolonomySq`;
 3. achieves `berryHolonomySq` **if and only if** `dynBoundaryErrSq N = 0`. -/
@@ -730,7 +730,7 @@ end NonAbelianObservationHolonomyAndUncertainty
 
 section H3BerryCommutator
 
-/-- `ρ(σ₀)` in the two-dimensional representation of `H_3(q)` (`def:observation`). -/
+/-- `ρ(σ₀)` in the two-dimensional representation of `H_3(q)` (`def:probe-increment`). -/
 def h3RhoSigma0 {R : Type*} [CommRing R] (q : Rˣ) : Matrix (Fin 2) (Fin 2) R :=
   Matrix.of ![![(q : R), 0], ![0, -((q⁻¹ : Rˣ) : R)]]
 

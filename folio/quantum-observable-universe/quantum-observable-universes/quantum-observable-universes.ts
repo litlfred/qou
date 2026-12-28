@@ -521,7 +521,7 @@ export default chapter({
       label: "sec:observation-observer-colimit",
       blocks: [
         "observation-observer-colimit-intro",
-        "observation",
+        "probe-increment",
         "observation-photon-probe",
         "observation-closure-reading",
         "observation-energy",

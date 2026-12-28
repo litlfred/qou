@@ -1,4 +1,4 @@
-The $\mathrm{Ad}$ component of an observation acts directly on fermions via the eigenspace decomposition of the Hecke generator $\sigma$:
+The $\mathrm{Ad}$ component of a [probe increment](#def:probe-increment) acts directly on fermions via the eigenspace decomposition of the Hecke generator $\sigma$:
 
 $$
   V \otimes V = \underbrace{\mathrm{Sym}^2(V)}_{\text{bosonic, } q} \oplus \underbrace{\textstyle\bigwedge^2(V)}_{\text{fermionic, } {-q^{-1}}}

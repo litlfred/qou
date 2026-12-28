@@ -4,7 +4,7 @@ $$
   \sigma_i e_i = e_{i+1}, \qquad \sigma_i e_{i+1} = e_i + h\, e_{i+1}, \qquad \sigma_i e_j = q\, e_j \quad (j \notin \{i, i+1\}).
 $$
 
-This is the permutation module of $H_3(R, q)$. Translation by one site is $T = \sigma_0\sigma_1$. The :refterm[photon]{#photon} $\gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$ acts on states $\psi \in \mathrm{End}(R^3)$ by the elastic collision $\psi \mapsto \gamma\psi\gamma^{-1}$, as an :refterm[observation]{#observation} does. The observable is the trace $\operatorname{tr}\psi$.
+This is the permutation module of $H_3(R, q)$. Translation by one site is $T = \sigma_0\sigma_1$. The :refterm[photon]{#photon} $\gamma = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\,\sigma_0\sigma_1^{-1}$ acts on states $\psi \in \mathrm{End}(R^3)$ by the elastic collision $\psi \mapsto \gamma\psi\gamma^{-1}$, as a :refterm[probe increment]{#probe-increment} does. The observable is the trace $\operatorname{tr}\psi$.
 
 Let $v = (1, q, q^2)$, so that $v$ has amplitude $q^j$ at site $j$. Let $N = v v^{\mathsf T}$ and $\mathcal{I}(\psi) = \operatorname{tr}(N\psi)$. Then the following hold.
 

@@ -29,7 +29,7 @@
 
   Generic: any `Group G`, any type `V`; no ring, no `ℝ`.
 
-  -- Ref: [leitner2026] def:observation, rem:two-observer-parallelogram
+  -- Ref: [leitner2026] def:probe-increment, rem:two-observer-parallelogram
 -/
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.Group.Basic

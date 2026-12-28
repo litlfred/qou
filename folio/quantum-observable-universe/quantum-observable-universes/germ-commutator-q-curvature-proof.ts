@@ -7,7 +7,7 @@ export default proof({
   uses: [
     "prop:germ-commutator-q-curvature",
     "rem:two-observer-parallelogram",
-    "def:observation",
+    "def:probe-increment",
     "speculative-open-problems:def:q-flat-connection",
   ],
 });

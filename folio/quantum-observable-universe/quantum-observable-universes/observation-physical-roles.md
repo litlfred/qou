@@ -1,4 +1,4 @@
-The two components of an observation correspond to its two
+The two components of a [probe increment](#def:probe-increment) correspond to its two
 physical roles:
 
 - **Receiving**: the $J^1$ (jet) component reads the field
@@ -15,4 +15,4 @@ physical roles:
   observation perturbs $q$, which shifts the Reeb flow,
   which changes what the next observation reads.
 
-The direction $w_p \in h\,W_1[[h]]$ of an observation determines which combination of the crossings $\sigma_0$, $\sigma_1$ and the vertex $\sigma_0\sigma_1^{-1}$ the probe injects at $p$. A forward crossing $\sigma_i$ and a backward crossing $\sigma_i^{-1} = \sigma_i - h$ differ by a multiple of the identity, so as probe directions they act identically by conjugation.
+The direction $w_p \in h\,W_1[[h]]$ of a probe increment determines which combination of the crossings $\sigma_0$, $\sigma_1$ and the vertex $\sigma_0\sigma_1^{-1}$ the probe injects at $p$. A forward crossing $\sigma_i$ and a backward crossing $\sigma_i^{-1} = \sigma_i - h$ differ by a multiple of the identity, so as probe directions they act identically by conjugation.

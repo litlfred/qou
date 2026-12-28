@@ -5,7 +5,7 @@ export default theorem({
   title:
     "Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
   uses: [
-    "def:observation",
+    "def:probe-increment",
     "rem:two-observer-parallelogram",
     "rem:observation-intent-energy",
     "prop:sorting-color-energy",

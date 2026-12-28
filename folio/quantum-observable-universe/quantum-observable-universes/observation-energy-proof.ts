@@ -6,7 +6,7 @@ export default proof({
   of: "prop:observation-energy",
   uses: [
     "prop:observation-energy",
-    "def:observation",
+    "def:probe-increment",
     "def:quantum-planck-constant",
     "def:categorical-action",
   ],

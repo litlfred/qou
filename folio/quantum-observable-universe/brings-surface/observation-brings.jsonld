@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-observation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-probe-increment",
   "tags": [
     "archimedean-universe",
     "observation",

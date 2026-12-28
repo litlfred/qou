@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A photon collision on a three-site crystal preserves a hidden $q$-tower invariant",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
   "tags": [
@@ -23,7 +23,7 @@
     "collision",
     "observation",
     "resonance",
-    "intent"
+    "probe-increment"
   ],
   "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
   "text": "crystal-photon-collision-invariant.md",

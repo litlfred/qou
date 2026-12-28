@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-germ-commutator-q-curvature",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram",
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
   "leanRef": "qou:QOU.LocalQ.germ_commutator_q_curvature",

@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "def:observation",
+    "def:probe-increment",
     "def:photon",
   ],
   authorNotes: [
@@ -28,5 +28,5 @@ export default proposition({
         "collisions preserve every block character, so they never change confinement.",
     },
   ],
-  tags: ["crystal", "photon", "collision", "observation", "resonance", "intent"],
+  tags: ["crystal", "photon", "collision", "observation", "resonance", "probe-increment"],
 });

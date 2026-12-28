@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The probe space $W_1$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/def-photon"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-observation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-probe-increment",
   "tags": [
     "observation",
     "photon"

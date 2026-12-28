@@ -1,4 +1,4 @@
-Let $\mathfrak{O}$ be an observation that moves the :refterm[aether]{#aether} parameter from $q > 0$ to $q + \delta q$ with positive perturbation $\delta q > 0$. Measure the quantum energy of the system by the :refterm[quantum Planck constant]{#quantum-planck-constant} $\hbar_q = 1 - q^{-1}$. Then
+Let $\mathfrak{O}$ be an observation with a [probe increment](#def:probe-increment) that moves the :refterm[aether]{#aether} parameter from $q > 0$ to $q + \delta q$ with positive perturbation $\delta q > 0$. Measure the quantum energy of the system by the :refterm[quantum Planck constant]{#quantum-planck-constant} $\hbar_q = 1 - q^{-1}$. Then
 
 $$
   \hbar_{q + \delta q} - \hbar_q =  \frac{\delta q}{q(q + \delta q)} >  0,

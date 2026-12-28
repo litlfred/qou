@@ -12,12 +12,12 @@
   ],
   "label": "rem:observation-physical-roles",
   "kind": "remark",
-  "title": "Physical roles of the observation components",
+  "title": "Physical roles of the components of a probe increment",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/rem-observation-photon-probe"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/def-observation",
+  "interprets": "papers/quantum-observable-universe/blocks/def-probe-increment",
   "tags": [
     "observation",
     "interpretation",

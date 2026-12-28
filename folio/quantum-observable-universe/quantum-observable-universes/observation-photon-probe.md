@@ -1,4 +1,4 @@
-For electromagnetic observation the [probe space](#def:observation) is
+For electromagnetic observation the [probe space](#def:probe-increment) is
 
 $$
   W_1 = \mathrm{span}\{\sigma_0,\ \sigma_1,\ \sigma_0\sigma_1^{-1}\} \subset H_3,

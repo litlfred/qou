@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Observation increases quantum energy and deforms the action",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant",
     "papers/quantum-observable-universe/blocks/def-categorical-action"
   ],
@@ -26,7 +26,7 @@
     "energy",
     "substrate-perturbation",
     "action",
-    "intent"
+    "probe-increment"
   ],
   "leanRef": "qou:QOU.Transcendental.Core.ObservationRemainderSharp.observation_energy_sharp",
   "text": "observation-energy.md",

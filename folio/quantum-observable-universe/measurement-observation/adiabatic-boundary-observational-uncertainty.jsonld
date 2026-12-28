@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-probe-increment",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram",
     "papers/quantum-observable-universe/blocks/rem-observation-intent-energy",
     "papers/quantum-observable-universe/blocks/prop-sorting-color-energy"

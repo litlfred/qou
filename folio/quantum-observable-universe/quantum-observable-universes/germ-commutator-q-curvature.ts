@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Germ-commutator of two observations equals the $q$-curvature on the loop",
   uses: [
-    "def:observation",
+    "def:probe-increment",
     "speculative-open-problems:def:q-flat-connection",
     "rem:two-observer-parallelogram",
   ],

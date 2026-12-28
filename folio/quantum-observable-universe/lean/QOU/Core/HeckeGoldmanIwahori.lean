@@ -29,7 +29,7 @@
     (`convD_theta_forces`). So `θ` fails to preserve `tr_D` already at `n = 2`,
     not only for `n ≥ 3` as the discussion stated.
 
-  -- Ref: [leitner2026] def:observation, rem:two-observer-parallelogram
+  -- Ref: [leitner2026] def:probe-increment, rem:two-observer-parallelogram
   -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
 -/
 import Mathlib.Algebra.FreeAlgebra
