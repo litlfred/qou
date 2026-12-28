@@ -8,6 +8,7 @@ import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import QOU.Transcendental.MathlibExt.LatticeGreen.Decay.Tilt.CoshSubOneLe
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Tilted Fourier coefficients and the heat kernel of a walk
@@ -52,7 +53,7 @@ theorem abs_heat_le [DecidableEq ι] {t : ℝ} (ht : 0 ≤ t) (x : ι → ℤ) (
     rw [← mul_sub]
     refine mul_le_mul_of_nonneg_left ?_ (W.nonneg y)
     have h1 := cosh_sub_one_le (hl y hy)
-    have h2 := one_le_cosh (dot y l)
+    have h2 := Real.one_le_cosh (dot y l)
     have h3 := cos_le_one (dot y θ)
     nlinarith
   have := mul_le_mul_of_nonneg_left hs ht

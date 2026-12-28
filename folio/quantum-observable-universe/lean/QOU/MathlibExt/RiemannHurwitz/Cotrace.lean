@@ -136,8 +136,8 @@ theorem traceSup_ne_zero {R S : Type*} [CommRing R] [IsDedekindDomain R] [Algebr
   have h2 : chartIdeal (K := F) W ≤ traceSup E D' W := fun x hx => by
     show x ∈ ((⟨traceImage R F (chartIdeal (K := E) D'), isFractional_traceImage _⟩ + chartIdeal W :
       FractionalIdeal R⁰ F) : Submodule R F)
-    rw [coe_add]
-    exact Submodule.mem_sup_right hx
+    exact (coe_add (⟨traceImage R F (chartIdeal (K := E) D'), isFractional_traceImage _⟩ :
+      FractionalIdeal R⁰ F) (chartIdeal W)).ge (Submodule.mem_sup_right hx)
   rw [h] at h2
   exact chartIdeal_ne_zero W (le_antisymm h2 (FractionalIdeal.zero_le _))
 
@@ -147,8 +147,9 @@ theorem mem_traceSup {R S : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R 
     [IsIntegralClosure S R E] {D' : HeightOneSpectrum S →₀ ℤ} {W : HeightOneSpectrum R →₀ ℤ}
     {x : F} (hx : x ∈ traceSup (F := F) E D' W) :
     ∃ y ∈ chartIdeal (K := E) D', ∃ w ∈ chartIdeal (K := F) W, x = Algebra.trace F E y + w := by
-  rw [traceSup, ← FractionalIdeal.mem_coe, coe_add] at hx
-  obtain ⟨t, ht, w, hw, rfl⟩ := Submodule.mem_sup.1 hx
+  have hx' := (coe_add (⟨traceImage R F (chartIdeal (K := E) D'), isFractional_traceImage _⟩ :
+    FractionalIdeal R⁰ F) (chartIdeal W)).le hx
+  obtain ⟨t, ht, w, hw, rfl⟩ := Submodule.mem_sup.1 hx'
   obtain ⟨y, hy, rfl⟩ := ht
   exact ⟨y, hy, w, hw, rfl⟩
 
@@ -179,13 +180,13 @@ theorem cotrace_mem_Ω_iff {W : Divisor R₁ R₂} {ω : Module.Dual k F}
   · rw [hD₁]
     show _ ∈ ((⟨traceImage R₁ F (chartIdeal (K := E) D'.1), isFractional_traceImage _⟩ +
       chartIdeal W.1 : FractionalIdeal R₁⁰ F) : Submodule R₁ F)
-    rw [coe_add]
-    exact Submodule.mem_sup_left ⟨y, hy, rfl⟩
+    exact (coe_add (⟨traceImage R₁ F (chartIdeal (K := E) D'.1), isFractional_traceImage _⟩ :
+      FractionalIdeal R₁⁰ F) (chartIdeal W.1)).ge (Submodule.mem_sup_left ⟨y, hy, rfl⟩)
   · rw [hD₂]
     show _ ∈ ((⟨traceImage R₂ F (chartIdeal (K := E) D'.2), isFractional_traceImage _⟩ +
       chartIdeal W.2 : FractionalIdeal R₂⁰ F) : Submodule R₂ F)
-    rw [coe_add]
-    exact Submodule.mem_sup_left ⟨y, hy, rfl⟩
+    exact (coe_add (⟨traceImage R₂ F (chartIdeal (K := E) D'.2), isFractional_traceImage _⟩ :
+      FractionalIdeal R₂⁰ F) (chartIdeal W.2)).ge (Submodule.mem_sup_left ⟨y, hy, rfl⟩)
 
 /-- The cotrace of a nonzero differential is nonzero. -/
 theorem cotrace_ne_zero {ω : Module.Dual k F} (hω : ω ≠ 0) : cotrace F E ω ≠ 0 := by

@@ -46,9 +46,10 @@ theorem exists_lintegral_le_sum [ν.IsOpenPosMeasure] [l.IsMulRightInvariant] [l
   have hm : Measurable fun x => ‖ζ.1 x‖ₑ := by
     refine measurable_of_restrict_of_restrict_compl (cone A).isOpen.measurableSet
       ζ.2.1.continuousOn.restrict.enorm.measurable ?_
-    have h : (cone A : Set (Herm A))ᶜ.restrict (fun x => ‖ζ.1 x‖ₑ) = fun _ => 0 :=
+    have h : (cone A : Set (Herm A))ᶜ.domRestrict (fun x => ‖ζ.1 x‖ₑ) = fun _ => 0 :=
       funext fun x => by
-        rw [restrict_apply, ζ.2.2 x x.2]
+        change ‖ζ.1 x‖ₑ = 0
+        rw [ζ.2.2 x x.2]
         rw [enorm_eq_nnnorm, nnnorm_zero, ENNReal.coe_zero]
     rw [h]
     exact measurable_const
