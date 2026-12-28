@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-virtual-subword"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-virtual-subword",
+  "cites": [
+    "references/jones1987"
+  ],
   "tags": [
     "definition-commentary"
   ],

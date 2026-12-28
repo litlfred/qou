@@ -17943,6 +17943,7 @@ import BraidKnotOctonion.TransferCommutesEveryItem
 import BraidKnotOctonion.VacuumRingModule
 import BraidKnotOctonion.TorusEvaluationRanks
 import BraidKnotOctonion.VirtualSubwordEntanglement
+import BraidKnotOctonion.BorromeanJonesValue
 import QOU.Transcendental.Observations.VirtualSubwordRemark
 import QCalculus.DividedPowerLadders
 import MathlibExt.RootsOfUnityLevels

@@ -31,7 +31,13 @@ The shift therefore splits into an entangled part and a self-twist part. A shift
 
 The natural choice of $F$ comes from a knot invariant that turns split union into a product. For the Jones polynomial, $G(L) = \delta\, V_L(t)$ with $\delta = -(t^{1/2} + t^{-1/2})$ satisfies $G(L_1 \sqcup L_2) = G(L_1)\, G(L_2)$ and $G(\text{unknot}) = \delta$. Take $F(T) = \log\bigl(G(L_T)/\delta^{|T|}\bigr)$ for nonempty $T$ where this ratio is positive, with $L_T$ the closure of the sub-braid on the strands of $T$, and set $F(\varnothing) = 0$. Since $\delta < 0$, only the logarithm of the ratio is defined, not $\log \delta$ itself. Then $F$ vanishes on every unlink and is additive on split sublinks. The case $|T| = 2$ is the pairwise (Bell) level, and the case $|T| = 3$ with every pair contribution zero is the three-party (GHZ) level. The connected part has the same Möbius form as the connected three-body term of the binding sum. Whether the two are the same object is pending.
 
-For $V^3$ every sublink with at most two components is an unlink, so all single and pair contributions vanish. With $u = t + t^{-1} - 2$,
+For $V^3$ every sublink with at most two components is an unlink, so all single and pair contributions vanish. The word has writhe $0$, and for the closure of such a three-strand braid $\beta$ the Jones polynomial is $t + t^{-1} + \mathrm{tr}\,\psi(\beta)$, with $\psi$ the reduced Burau representation \cite{jones1987}. This gives
+
+$$
+  V_{\mathrm{Bor}}(t) = -t^3 + 3t^2 - 2t + 4 - 2t^{-1} + 3t^{-2} - t^{-3} .
+$$
+
+With $u = t + t^{-1} - 2$, so that $\delta^2 = u + 4$,
 
 $$
   \phi_F(\{1,2,3\}) = \log \frac{V_{\mathrm{Bor}}(t)}{\delta^2} = \log(1 - y),
@@ -39,7 +45,7 @@ $$
   y = \frac{(t-1)^4 (t^2+t+1)}{t^2 (t+1)^2} = \frac{u^2(u+3)}{u+4} = \tfrac34 u^2 + \frac{u^3}{4(u+4)} .
 $$
 
-The formula for $y$ is exact, by algebra over the ring $\mathbb{Z}[t^{\pm 1}]$ with $u + 4$ inverted. The logarithm needs $y < 1$, that is $u^3 + 3u^2 < u + 4$, which holds for $0 \le u \le 1$; at larger $u$ the value $V_{\mathrm{Bor}}(t)$ reaches zero and then turns negative. For $t > 0$ and $u \le 1$,
+The formula for $y$ is exact, by algebra over the ring $\mathbb{Z}[t^{\pm 1}]$ with $u + 4$ inverted, and also $2$ for the last form. The logarithm needs $y < 1$, that is $u^3 + 3u^2 < u + 4$, which holds for $0 \le u \le 1$; at larger $u$ the value $V_{\mathrm{Bor}}(t)$ reaches zero and then turns negative. For $t > 0$ and $u \le 1$,
 
 $$
   \tfrac34 (\log t)^4 \;\le\; y \;\le\; -\phi_F(\{1,2,3\}) \;\le\; \frac{y}{1-y} .
