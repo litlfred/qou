@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:05:15Z",
- "generatedBy": "preview-index.yml run 52310788149",
+ "generatedAt": "2026-12-28T14:07:28Z",
+ "generatedBy": "preview-index.yml run 52311172446",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,16 +35,16 @@
  },
  "prs": [
   {
-   "number": 21286,
-   "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
+   "number": 21293,
+   "title": "Ladder recursion: the conjecture corrected, two propositions proved; abelianisation of path integrals",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "6d4445b17b622e6e7d1ef914ce7e4eb5ca1dec88",
-   "branch": "claude/type-b-fold",
-   "updatedAt": "2026-12-28T14:05:06Z",
-   "createdAt": "2026-12-28T13:13:18Z",
+   "head": "95831df0d4838fc7abaf8d96baa2892602b92ba1",
+   "branch": "claude/two-premises",
+   "updatedAt": "2026-12-28T14:07:15Z",
+   "createdAt": "2026-12-28T13:21:00Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -137,34 +137,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
    }
-  },
-  {
-   "number": 21293,
-   "title": "Ladder recursion: the conjecture corrected, two propositions proved; abelianisation of path integrals",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b7ba09cd4d8340bd9ff5de6f391464c7ce785996",
-   "branch": "claude/two-premises",
-   "updatedAt": "2026-12-28T13:26:29Z",
-   "createdAt": "2026-12-28T13:21:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21291,
-   "title": "RSK correspondence on words: proved, and the surjectivity statement corrected",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cb6e266e3478aba2aa3041bb8fe32d50818222bb",
-   "branch": "claude/rsk-premises",
-   "updatedAt": "2026-12-28T13:26:28Z",
-   "createdAt": "2026-12-28T13:20:36Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21243,
