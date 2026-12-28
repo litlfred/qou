@@ -281,6 +281,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "142202f05776",
+          "ts": "0856cf1a5a0d",
+          "lean": "cc23cfc9cf74",
+          "lean_statement": "f3d8aeb30116"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:calibration-pages-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "96893f246d4b2228beafde319c6c487f43d8e361",
+        "evidence": "Read the statement, the narrative proof and QOU.Experimental.local_aether_q_unique_root. For real 0 < V < r the Lean proves that (1 - q^-1)^2 = V/r has exactly one root q > 1 and that every such root equals (1 - sqrt(V/r))^-1. The statement says the same for V = Vol(4_1), with r > V as its hypothesis; positivity of Vol(4_1) is a hypothesis in the Lean, as the block's caveat note says. The narrative proof uses the same monotonicity argument. The edit of 2026-12-27 only relabels the muon ratio as the alternative pin, on hold; the mathematics is unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [

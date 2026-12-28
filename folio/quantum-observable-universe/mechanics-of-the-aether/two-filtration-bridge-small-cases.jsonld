@@ -15,11 +15,11 @@
   "title": "Two-filtration bridge map compared with knot periods at small partitions ($n \\leq 4$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
-    "papers/quantum-observable-universe/blocks/prop-figure-eight-chern-simons-zero"
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-chern-simons-zero",
+    "papers/quantum-observable-universe/blocks/thm-complex-volume-finite-volume"
   ],
   "cites": [
-    "references/thurston1978",
-    "references/neumann2004"
+    "references/thurston1978"
   ],
   "tags": [
     "two-filtration-bridge",

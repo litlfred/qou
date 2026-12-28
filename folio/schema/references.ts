@@ -416,6 +416,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── CODATA 2018 (superseded; comparison vintage) ──────────────
   { id: "codata2018" },
+  { id: "codata2010" },
 
   // ── Kronheimer and Mrowka 2004 ────────────────────────────────
   { id: "kronheimer2004" },
@@ -1323,6 +1324,12 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bufetov 2020 (ASEP and Hecke algebras) ──────────────────
   { id: "bufetov2020" },
+  { id: "borodin-corwin-sasamoto2014" },
+  { id: "tracy-widom2008-asep" },
+  { id: "corteel-williams2011" },
+  { id: "cantini-degier-wheeler2015" },
+  { id: "radford1994" },
+  { id: "carlson1916" },
 
   // ── Hoefsmit 1974 (seminormal Hecke representations) ──────────
   { id: "hoefsmit1974" },
@@ -5071,6 +5078,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "freedgompf1991" },
   { id: "gilkey1975" },
   { id: "elliott-skyrme1955" },
+  // 2026-12-27: keys cited by Lean -- Ref: lines with no entry (check-citation-keys.py), bean qou-m8gh.
+  { id: "yukawa1935" },
+  { id: "wigner1934" },
+  { id: "ward1950" },
+  { id: "weinberg1979" },
+  { id: "weinberg-treiman1959" },
+  { id: "whitney1937" },
+  { id: "witten1982" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

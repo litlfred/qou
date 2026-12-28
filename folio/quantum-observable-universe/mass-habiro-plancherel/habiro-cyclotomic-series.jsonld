@@ -33,7 +33,7 @@
     "kashaev-invariant",
     "ring-generic"
   ],
-  "leanRef": "qou:QCalculus.HabiroSeries.evalRoot_series",
+  "leanRef": "qou:QCalculus.HabiroSeries.habiro_cyclotomic_series",
   "text": "habiro-cyclotomic-series.md",
   "provenance": "authored"
 }

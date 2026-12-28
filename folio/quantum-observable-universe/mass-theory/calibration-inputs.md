@@ -1,11 +1,11 @@
-The QOU framework requires three calibration inputs from experiment, denoted $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$: the leptonic mass scale $m_e$ ($\mathrm{Cal}_e$), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ ($\mathrm{Cal}_q$), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ ($\mathrm{Cal}_\pi$). Their numerical proxies are $m_e$, the dimensionless ratio $m_{\mathfrak{p}}/m_e$ in active evaluations (or $m_\mu/m_e$ in the on-hold ideal formulation, pinning $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the $\mathrm{Cal}_q$ proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
+The QOU framework requires three calibration inputs from experiment, denoted $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$: the leptonic mass scale $m_e$ ($\mathrm{Cal}_e$), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ ($\mathrm{Cal}_q$), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ ($\mathrm{Cal}_\pi$). Their numerical proxies are $m_e$, the dimensionless ratio $m_{\mathfrak{p}}/m_e$ (which pins $q_0$; the alternative pin $m_\mu/m_e$ is on hold), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the $\mathrm{Cal}_q$ proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
 
 **The three inputs**
 
 | Input (proxy) | Calibration | Canonical observable | What it fixes | Rel. precision |
 |-------|:--:|-------|--------------|:-:|
 | $m_e = 0.51099895000 \pm 0.00000000015$ MeV | $\mathrm{Cal}_e$ | $m_e$ (leptonic mass scale) | the MeV unit + cohomological period | $2.9 \times 10^{-10}$ |
-| $m_\mu / m_e = 206.7682830 \pm 0.0000045$ | $\mathrm{Cal}_q$ | $P_{\mathrm{skew}}^{\beta}$ ($n$ $\beta$-sector bar-skew channel) | aether $q_0$ ($W$-plane modulus) | $2.2 \times 10^{-8}$ |
+| $m_{\mathfrak{p}} / m_e = 1836.152673426 \pm 0.000000032$ | $\mathrm{Cal}_q$ | $P_{\mathrm{skew}}^{\beta}$ ($n$ $\beta$-sector bar-skew channel) | aether $q_0$ ($W$-plane modulus) | $1.7 \times 10^{-11}$ |
 | $m_\pi = 139.57039 \pm 0.00018$ MeV | $\mathrm{Cal}_\pi$ | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | orthogonal meson scale ($\mathrm{Vol}(\mathrm{Hopf})=0$) | $1.3 \times 10^{-6}$ |
 
 > **$\mathrm{Cal}_q$ cross-check (not a separate input).** The free-neutron
@@ -22,23 +22,28 @@ The QOU framework requires three calibration inputs from experiment, denoted $(\
 > an unscored comparison. Either way it is a cross-check, not a
 > fourth calibration.
 
-The first input is a **dimensionless ratio**. It fixes $q_0$
-via the **leading-order aether-truncation** of the canonical
-operator-valued mass formula (see the note on the aether density refinement
-below):
+The $\mathrm{Cal}_q$ input is a **dimensionless ratio**. It fixes $q_0$
+as the root $q > 1$ of the [proton relation](#def:three-calibration-discipline)
 
 $$
-\frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
+\frac{m_{\mathfrak{p}}}{m_e} \;=\; \frac{2\,\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12 .
 $$
 
-This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under $\mathrm{Cal}_q$. It does not come from the muon word: the muon closes to $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
+This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under $\mathrm{Cal}_q$. The integer $12$ in it is a fitted input, and the factor $2$ and the normaliser of $F_{\mathrm{Bor}}$ are readings.
 
 Here
 $\mathrm{Vol}(4_1) \approx 2.0299$ is the topological constant
-(hyperbolic volume of the figure-eight knot) and
-$\hbar_q = (q-1)/q$.  No units are involved.  The precision
-is limited by the muon mass ($2.2 \times 10^{-8}$), not
-the electron ($2.9 \times 10^{-10}$).
+(hyperbolic volume of the figure-eight knot),
+$\hbar_q = (q-1)/q$, and $F_{\mathrm{Bor}}$ is the
+[Borromean observable](#def:f-bor-borromean-observable) of the proton's word.  No units are involved.
+
+The muon ratio gives an alternative pin, which is on hold: the **leading-order aether-truncation** of the canonical operator-valued mass formula,
+
+$$
+\frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2} .
+$$
+
+It does not come from the muon word: the muon closes to $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
 
 > **Aether density refinement.**
 > The dimensional factor $1/\hbar_q^2$ forms the leading-order scalar aether density.
@@ -165,8 +170,8 @@ No further parameters exist because:
 - Muon mass: $m_\mu = m_e \times \mathrm{Vol}(4_1)/\hbar_q^2$
   (:refterm[conditional]{#estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation); at the proton pin it is
   $211$ ppb above the measured value)
-- Proton mass: via Skein pair formula + dressed quark masses
-  from Skein resolution tree (tractable computation)
+- Proton mass: not a prediction, since $m_{\mathfrak{p}}/m_e$ is the $\mathrm{Cal}_q$ input; the Skein pair
+  formula with dressed quark masses would be a cross-check (tractable computation)
 - Neutron mass: $m_n = m_p + \mathfrak{Q}_\beta$ (Hecke engine)
 - Deuteron binding energy: $\Delta E_D \approx 2.224$ MeV
 - Beta decay Q-values: 6 benchmarks at 4.4% MAE
@@ -190,7 +195,7 @@ No further parameters exist because:
 
 The Standard Model has nineteen free parameters if the neutrinos are massless. Adding neutrino masses and lepton mixing raises the count to twenty-six, and twenty-six is the count used throughout this paper ([parameter ledger](#tbl:intro-sm-26-parameters)). Every one of them is an input that the Standard Model does not explain.
 
-The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic $\chi = -6$ of the Bring surface $\Sigma_4$, so the list of species is not a free choice. Second, mass ratios are values of the Markov trace $\mathrm{tr}_M$, so a ratio is computed rather than measured; the ratio $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the exception, a calibration and not a computed ratio. Third, couplings are eigenvalues of the $R$-matrix of the Iwahori--Hecke algebra $H_n(R, q)$, so they are fixed once $q$ is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.
+The framework starts from fewer numbers because three kinds of quantity that the Standard Model chooses are here not chosen at all. First, the particle content is topological: it comes from the Euler characteristic $\chi = -6$ of the Bring surface $\Sigma_4$, so the list of species is not a free choice. Second, mass ratios are values of the Markov trace $\mathrm{tr}_M$, so a ratio is computed rather than measured; the ratio $m_{\mathfrak{p}}/m_e$ is the exception, a calibration and not a computed ratio. Third, couplings are eigenvalues of the $R$-matrix of the Iwahori--Hecke algebra $H_n(R, q)$, so they are fixed once $q$ is fixed. In the same way, mixing angles are meant to arise as Clebsch--Gordan coefficients of the knot eigenbasis.
 
 What remains is a single dimensionless ratio and two scales: the three calibration inputs above. How far each of the twenty-six parameters has actually been derived from them is recorded sector by sector in the parameter ledger; several sectors, including quark and lepton mixing, are still open.
 
