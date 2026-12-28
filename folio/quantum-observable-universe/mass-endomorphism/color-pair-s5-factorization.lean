@@ -5,9 +5,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.GroupTheory.OrderOfElement
 
 /-!
-# Color–spacetime `S₅` factorization of the mass trace
+# The `S₅` factorization into color and pair coordinates of the mass trace
 
-Formalisation of [`prop:color-spacetime-s5-factorization`](color-spacetime-s5-factorization.md).
+Formalisation of [`prop:color-pair-s5-factorization`](color-pair-s5-factorization.md).
 
 On the categorical Markov trace `tr_M` of a Bring-embeddable knot, three
 observables are three structures on the *one* trace object `H₂(q) ⊕ H₃(q)`
@@ -16,14 +16,14 @@ observables are three structures on the *one* trace object `H₂(q) ⊕ H₃(q)`
 * **mass** `= ‖tr_M‖` — the modulus;
 * **electromagnetism** `= arg tr_M` — a continuous `U(1)` framing /
   Chern–Simons phase (the imaginary channel of the complex volume `𝔙`),
-  carried by the *spacetime* sector;
+  carried by the *pair* sector;
 * **color** `=` the discrete `S₃` irreducible-representation grading,
   carried by the *color* sector.
 
 Bring's five homogeneous coordinates split as
-`(x₀,x₁) = spacetime | (x₂,x₃,x₄) = color`, and the substrate Galois group
+`(x₀,x₁) = pair coordinates | (x₂,x₃,x₄) = color`, and the substrate Galois group
 is `S₅ ⊇ S₂ × S₃`. The factorisation is faithful and the color factor fixes
-the spacetime coordinates: color and electromagnetism are orthogonal at the
+the pair coordinates: color and electromagnetism are orthogonal at the
 `S₂ × S₃` level, so the discrete color label is not a function of the
 continuous phase. They are related only by the `S₅` generators outside
 `S₂ × S₃`.
@@ -41,42 +41,42 @@ namespace QOU.MassEndomorphism
 
 open Equiv
 
-/-! ## 1. The `2 + 3 = 5` index split (spacetime ⊕ color) -/
+/-! ## 1. The `2 + 3 = 5` index split (pair ⊕ color) -/
 
-/-- The Bring index decomposition `(spacetime ⊕ color) ≃ Fin 5`. -/
+/-- The Bring index decomposition `(pair ⊕ color) ≃ Fin 5`. -/
 abbrev brIdx : Fin 2 ⊕ Fin 3 ≃ Fin 5 := finSumFinEquiv
 
 /-- The trace algebra `H₂ ⊕ H₃` carries `2 + 3 = 5` irreps — the Bring
     fivefold. -/
-theorem spacetime_color_card : Fintype.card (Fin 2 ⊕ Fin 3) = 5 := by decide
+theorem pair_color_card : Fintype.card (Fin 2 ⊕ Fin 3) = 5 := by decide
 
-/-! ## 2. `S₂ × S₃ ↪ S₅`, with the color factor fixing spacetime -/
+/-! ## 2. `S₂ × S₃ ↪ S₅`, with the color factor fixing the pair coordinates -/
 
-/-- The Galois embedding `S₂ × S₃ → S₅`: block-permute spacetime ⊕ color,
+/-- The Galois embedding `S₂ × S₃ → S₅`: block-permute pair ⊕ color,
     then relabel along `Fin 2 ⊕ Fin 3 ≃ Fin 5`. -/
-def colorSpacetimeEmbed : Perm (Fin 2) × Perm (Fin 3) → Perm (Fin 5) :=
+def colorPairEmbed : Perm (Fin 2) × Perm (Fin 3) → Perm (Fin 5) :=
   fun p => brIdx.permCongr (Equiv.Perm.sumCongrHom (Fin 2) (Fin 3) p)
 
 /-- **The factorisation is faithful:** `S₂ × S₃ ↪ S₅`. -/
-theorem colorSpacetimeEmbed_injective :
-    Function.Injective colorSpacetimeEmbed := by
+theorem colorPairEmbed_injective :
+    Function.Injective colorPairEmbed := by
   intro a b h
   apply Equiv.Perm.sumCongrHom_injective
   exact brIdx.permCongr.injective h
 
-/-- **Color fixes spacetime.** With the spacetime factor trivial, the color
-    permutation `τ ∈ S₃` acts on `Fin 5` fixing every spacetime index
-    `brIdx (Sum.inl i)`. This is "the `S₃ ⊂ S₅` keeps the spacetime
+/-- **Color fixes the pair coordinates.** With the pair factor trivial, the color
+    permutation `τ ∈ S₃` acts on `Fin 5` fixing every pair index
+    `brIdx (Sum.inl i)`. This is "the `S₃ ⊂ S₅` keeps the pair
     coordinates invariant". -/
-theorem color_fixes_spacetime (τ : Perm (Fin 3)) (i : Fin 2) :
-    colorSpacetimeEmbed (1, τ) (brIdx (Sum.inl i)) = brIdx (Sum.inl i) := by
-  simp [colorSpacetimeEmbed, Equiv.permCongr_apply, Equiv.Perm.sumCongrHom]
+theorem color_fixes_pair (τ : Perm (Fin 3)) (i : Fin 2) :
+    colorPairEmbed (1, τ) (brIdx (Sum.inl i)) = brIdx (Sum.inl i) := by
+  simp [colorPairEmbed, Equiv.permCongr_apply, Equiv.Perm.sumCongrHom]
 
-/-- **Spacetime fixes color.** Dually, the spacetime factor `S₂` fixes every
+/-- **The pair factor fixes color.** Dually, the pair factor `S₂` fixes every
     color index — the two sectors are orthogonal inside `S₅`. -/
-theorem spacetime_fixes_color (ρ : Perm (Fin 2)) (j : Fin 3) :
-    colorSpacetimeEmbed (ρ, 1) (brIdx (Sum.inr j)) = brIdx (Sum.inr j) := by
-  simp [colorSpacetimeEmbed, Equiv.permCongr_apply, Equiv.Perm.sumCongrHom]
+theorem pair_fixes_color (ρ : Perm (Fin 2)) (j : Fin 3) :
+    colorPairEmbed (ρ, 1) (brIdx (Sum.inr j)) = brIdx (Sum.inr j) := by
+  simp [colorPairEmbed, Equiv.permCongr_apply, Equiv.Perm.sumCongrHom]
 
 /-! ## 3. mass = modulus, electromagnetism = phase (polar decomposition) -/
 

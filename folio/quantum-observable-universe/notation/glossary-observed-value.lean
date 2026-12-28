@@ -2,9 +2,9 @@ import Mathlib.Data.Real.Basic
 
 
 /-!
-# QOU.ObservedValue — Glossary: observed spacetime value
+# QOU.ObservedValue — Glossary: observed pair ratio
 
-The spacetime coordinate z recovered from color tube coordinates
+The pair ratio z recovered from color tube coordinates
 via the Vieta identity z = S/D.
 
 LaTeX label: `rem:glossary-observed-value`
@@ -17,12 +17,12 @@ See `GroundRingAnnotations.lean`.
 
 namespace QOU
 
-/-- The observed spacetime value: the element of 𝔸¹ recovered
+/-- The observed pair ratio: the element of 𝔸¹ recovered
     from color tube coordinates by the Vieta identity z = S/D,
     where S = Σ cᵢ and D = Σ cᵢcⱼ. -/
 -- Ref: [leitner2026] Ch. 8 Glossary
 structure ObservedValue where
-  /-- The spacetime coordinate z. -/
+  /-- The pair ratio z. -/
   z : ℝ
   /-- Sum of color coordinates S. -/
   color_sum : ℝ

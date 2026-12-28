@@ -12,7 +12,7 @@
   ],
   "label": "rem:glossary-observed-value",
   "kind": "remark",
-  "title": "Observed spacetime value",
+  "title": "Observed pair ratio",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-color-tube-fibers",
     "papers/quantum-observable-universe/blocks/rem-brings-smoothness"

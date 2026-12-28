@@ -20,7 +20,7 @@ their component.
 * `closureForm_ne_zero`: the form is not zero, since it restricts to a unit on the torus.
 * Two weight vectors, of weights `1` and `-1`: a labelling is an orientation. The circle that acts
   `r` times on the left and `s` times on the right gives the weight `(r + s)` times the winding
-  (`orientedForm_mem`). The charge circle has `(r, s) = (0, 1)`. The thermal grading is half of
+  (`orientedForm_mem`). The time loop has `(r, s) = (0, 1)`. The thermal grading is half of
   `(1, 1)`. Both give the winding. The adjoint action has `r + s = 0` and gives zero.
 * `fermion_boson_rule`: if `r + s ≠ 0`, then `T(2,n)` is a fermion for odd `n` and every
   orientation; for even `n` it is a boson exactly for the antiparallel orientations.

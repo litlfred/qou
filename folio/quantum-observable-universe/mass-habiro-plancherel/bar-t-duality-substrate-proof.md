@@ -1,4 +1,4 @@
-The whole duality is visible in one variable. The Descartes curve depends on $q$ only through the spacetime ratio $z = s - s^{-1}$ with $s = \sqrt{q}$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)), and the bar involution $q \mapsto q^{-1}$ sends $s \mapsto s^{-1}$, hence $z \mapsto -z$. So $\iota_*$ is the reflection $z \mapsto -z$ of the family, and each claim of the proposition is a statement about how the Weierstrass coefficients behave under that reflection.
+The whole duality is visible in one variable. The Descartes curve depends on $q$ only through the pair ratio $z = s - s^{-1}$ with $s = \sqrt{q}$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)), and the bar involution $q \mapsto q^{-1}$ sends $s \mapsto s^{-1}$, hence $z \mapsto -z$. So $\iota_*$ is the reflection $z \mapsto -z$ of the family, and each claim of the proposition is a statement about how the Weierstrass coefficients behave under that reflection.
 
 **The family in $z$.** In the variable $z$ the Weierstrass coefficients are polynomials,
 
