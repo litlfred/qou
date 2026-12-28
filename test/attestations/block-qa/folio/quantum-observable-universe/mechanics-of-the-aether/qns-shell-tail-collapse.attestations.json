@@ -210,6 +210,22 @@
         },
         "reviewed_tree": "1912f6bb7d20f6f5f227ff99ad5309339f880201",
         "evidence": "The named Lean theorem states every item of the block, with the page's hypotheses; compiled in this checkout; axioms propext, Classical.choice, Quot.sound at most (issue #21134)"
+      },
+      {
+        "field_hash": {
+          "md": "9451e325ef1a",
+          "ts": "ff73d79a5a9a",
+          "lean": "95daeb06a36b",
+          "lean_statement": "f3a87d2e83e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "13d0781b270b968a16fb18712d599cf62f4cc5cb",
+        "evidence": "shell_tail_collapse now states item 4 for the trajectories u n t of a coupled family (trajectory_two_source_collapse, trajectory_multi_source_uniform); compiled, axioms propext, Classical.choice, Quot.sound"
       }
     ]
   }
