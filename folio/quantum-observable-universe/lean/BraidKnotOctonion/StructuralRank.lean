@@ -29,16 +29,16 @@ Two structural ingredients enter as **class hypotheses** (per
 §3b-cond conditional-class pattern):
 
 1. **Within-μ nesting (max over ν).** For fixed μ, the column spaces
-   of the (μ, ν)-blocks vary with ν as a *nested chain*, not a
-   direct sum.  Joint column-span rank = `max_ν rank(block μ ν)`.
-   Closest published precedent: the Mackey filtration on induced
-   modules for cyclotomic Hecke algebras
-   ([Mathas 2004](https://doi.org/10.1016/S0021-8693(02)00075-3))
-   and its graded refinement
-   ([Hu–Mathas 2012](https://arxiv.org/abs/1008.1462)).  Neither
-   states the column-span / fitting-matrix rank consequence
-   explicitly, but both establish the underlying nested-filtration
-   structure.
+   of the (μ, ν)-blocks of the probe's test panel vary with ν as a
+   *nested chain*, not a direct sum, so the joint column-span rank is
+   `max_ν rank(block μ ν)`.  This is a property of that particular
+   test panel, observed at λ = [7, 2]; it is **not** a theorem about
+   Hecke algebras.  On a panel that spans the Hecke algebra the
+   blocks are spans of matrix coefficients of different irreducibles
+   and are not nested: `no_panelImageStructure_trivial_sign` below
+   gives the smallest counterexample, `H_1 ⊗ H_2 ⊂ H_3` at
+   λ = (2,1).  The Mackey filtration (Mathas 2004; Hu–Mathas 2012)
+   does not imply it.
 
 2. **Across-μ independence (sum over μ).** Different μ-blocks
    contribute orthogonal column spaces, so total rank = `Σ_μ` of
@@ -76,15 +76,12 @@ open scoped DirectSum
     (a) within-μ nesting (joint = max), and
     (b) across-μ independence (total = sum of joints).
 
-    Conjectural status: §3b-cond.  The within-μ nesting field is
-    the Mackey-filtration / Specht-filtration nesting (Mathas 2004;
-    Hu–Mathas 2012), specialized to test-panel column spaces.  Not
-    explicitly stated in the published literature for the
-    fitting-matrix / column-rank shape used here, but mechanically
-    a corollary of those filtration results once the column spaces
-    are identified with Specht-filtration layers. -/
--- Ref: [mathas2004mackey] Filtrations on the Mackey decomposition for cyclotomic Hecke algebras
--- Ref: [hu-mathas2012graded] Graded induction for Specht modules
+    Status: hypothesis about a given test panel.  The across-μ field
+    holds for a spanning panel by Wedderburn's theorem (Geck–Pfeiffer
+    §8–9).  The within-μ field does not hold in general: it fails on
+    a spanning panel (`no_panelImageStructure_trivial_sign`), so it is
+    a property of the probe's panel at λ = [7, 2], not a consequence
+    of the Mackey or Specht filtrations. -/
 -- Ref: [geckpfeiffer2000] Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras §8-9
 class PanelRankDecomposition
     (μIdx : Type) [Fintype μIdx]
@@ -92,8 +89,8 @@ class PanelRankDecomposition
     (blockRank : (μ : μIdx) → νIdx μ → ℕ)
     (jointRankMu : μIdx → ℕ)
     (totalRank : ℕ) : Prop where
-  /-- **Within-μ nesting** (Mackey/Specht filtration; cf. Mathas
-      2004, Hu–Mathas 2012).  The joint column-span rank across
+  /-- **Within-μ nesting** (a property of the test panel; false on a
+      spanning panel, see `no_panelImageStructure_trivial_sign`).  The joint column-span rank across
       all ν-blocks for a fixed μ equals the maximum of the
       individual ν-block ranks — column spaces vary as a nested
       chain in ν, not as a direct sum. -/
@@ -217,8 +214,6 @@ universe u v
        `W μ ν ≤ W μ (νStar μ)` for all ν (within-μ chain).
     2. The per-μ joint sub-spaces `W μ (νStar μ)` are
        complete-lattice-independent (across-μ orthogonality). -/
--- Ref: [mathas2004mackey] Mackey filtration on cyclotomic Hecke induction
--- Ref: [hu-mathas2012graded] Graded induction for Specht modules
 class PanelImageStructure
     {K : Type u} [CommRing K]
     {V : Type v} [AddCommGroup V] [Module K V]
