@@ -115,7 +115,7 @@ theorem powLine_eq {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {
     have t0 : t ≠ 0 := by rintro rfl; simp [S] at ht
     obtain ⟨g1, g2, g3, g4⟩ := good t ht.1
     have base : AnalyticAt ℂ (fun s => powLine A D (H t) s (Z s)) t :=
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => powLine A D (H t) p.2 p.1) (f := fun s => (Z s, s))
+      AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => powLine A D (H t) p.2 p.1) (f := fun s => (Z s, s))
         (powLine_analyticAt ht.1 (goodLine_right ht.1 g1) g4) ((aZ t t0).prod analyticAt_id)
     refine base.congr ?_
     have c1 : ContinuousAt (fun s : ℂ => s⁻¹) t := continuousAt_inv₀ t0

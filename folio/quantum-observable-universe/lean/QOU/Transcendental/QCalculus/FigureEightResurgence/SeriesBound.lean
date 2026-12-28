@@ -54,7 +54,7 @@ theorem series_bound {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) {q x : ℂ} (hq0 : q
     refine inv_anti₀ (Finset.prod_pos fun i _ => sub_pos.2 (pow_lt_one₀ r0.le r1 (Nat.succ_ne_zero i))) ?_
     unfold qPochFin
     rw [norm_prod]
-    refine Finset.prod_le_prod (fun i _ => (sub_pos.2 (pow_lt_one₀ r0.le r1 (Nat.succ_ne_zero i))).le)
+    refine Finset.prod_le_prod₀ (fun i _ => (sub_pos.2 (pow_lt_one₀ r0.le r1 (Nat.succ_ne_zero i))).le)
       fun i _ => ?_
     have h1 := norm_sub_norm_le (1 : ℂ) (q * q ^ i)
     rw [norm_one, ← pow_succ', norm_pow] at h1

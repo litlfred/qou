@@ -53,7 +53,7 @@ theorem state_neg_eq {G : ℂ → ℂ → ℂ} (hG : IsState G) {b h : ℝ} (hb 
       _ = _ := by rw [← mul_assoc, mul_assoc (4 * K), ← Real.exp_add]; ring_nf
   have dK : ∀ w : ℂ, 0 < w.re ∨ 0 < w.im → DifferentiableAt ℂ (Complex.Faddeev.stateKernel b 0) w := by
     intro w hw
-    refine (AnalyticAt.comp' (g := fun p : ℂ × ℂ × ℂ => Complex.Faddeev.stateKernel p.2.1 p.1 p.2.2)
+    refine (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ × ℂ => Complex.Faddeev.stateKernel p.2.1 p.1 p.2.2)
       (f := fun w : ℂ => (0, (b : ℂ), w)) (Complex.Faddeev.stateKernel_analyticAt hbc fun m n e => ?_)
       (analyticAt_const.prod (analyticAt_const.prod analyticAt_id))).differentiableAt
     have e2 : w * (b : ℂ) = ((-(m + n * (b * b)) : ℝ) : ℂ) := by rw [e]; push_cast; ring
@@ -72,7 +72,7 @@ theorem state_neg_eq {G : ℂ → ℂ → ℂ} (hG : IsState G) {b h : ℝ} (hb 
     (G := fun z => G (z / (2 * Real.pi * I)) b) (a := h - b⁻¹) (b := h) (v := b / 2) (C := 4 * K)
     (A := 2 * Real.pi * (b⁻¹ / 3)) (B := 2 * Real.pi * (b⁻¹ / 3 + b⁻¹)) (B' := 2 * Real.pi * (b⁻¹ / 3))
     (δ := 2 * Real.pi * (b⁻¹ / 3)) (by linarith) (by positivity) (by positivity) (by positivity) (by positivity)
-    (fun z => AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), (b : ℂ)))
+    (fun z => AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun z : ℂ => (z / (2 * Real.pi * I), (b : ℂ)))
       (hG.ana _ _ hbc) ((analyticAt_id.div analyticAt_const c2).prod analyticAt_const))
     (fun z hz => ?_) ?_ (fun s s1 s2 s3 => (dK s (Or.inr (by linarith))))
     (fun s s1 s2 s3 => (up s s1 s2 s3).trans ?_)
