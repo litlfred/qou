@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T13:20:56Z",
- "generatedBy": "preview-index.yml run 52303376097",
+ "generatedAt": "2026-12-28T13:39:45Z",
+ "generatedBy": "preview-index.yml run 52306607442",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -35,25 +35,133 @@
  },
  "prs": [
   {
-   "number": 21291,
-   "title": "RSK correspondence on words: proved, and the surjectivity statement corrected",
+   "number": 21295,
+   "title": "Lean 4.35 port: repair endomorphism, functor and tensor files",
    "stage": "draft",
    "labels": [],
-   "head": "cb6e266e3478aba2aa3041bb8fe32d50818222bb",
-   "branch": "claude/rsk-premises",
-   "updatedAt": "2026-12-28T13:20:36Z",
-   "createdAt": "2026-12-28T13:20:36Z",
+   "head": "8e4ce0b092b4666cbd4fd891ff49a1889aa808fc",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T13:38:21Z",
+   "createdAt": "2026-12-28T13:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c7f8a15a318289519cdd4c7b45f5f367dbefa1e2",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T13:37:41Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "c28fb1fdb61574fed727b05e3ac46cc1a056822b",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T13:34:00Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 21296,
+   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
+   "stage": "draft",
+   "labels": [],
+   "head": "afd872c97befd90633c2e717e16e93739741be5c",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T13:32:34Z",
+   "createdAt": "2026-12-28T13:26:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21294,
+   "title": "Lean 4.35 port: fix parked analysis files, second half",
+   "stage": "draft",
+   "labels": [],
+   "head": "2170db144e7e7b4fd8e8ea349919083c6a764dac",
+   "branch": "claude/project-thread-n18hsm",
+   "updatedAt": "2026-12-28T13:29:02Z",
+   "createdAt": "2026-12-28T13:25:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
+   }
+  },
+  {
+   "number": 21276,
+   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "a91851f86b5f627459c1b2b55232961e1e80343f",
+   "branch": "claude/project-thread-eajhj5",
+   "updatedAt": "2026-12-28T13:28:45Z",
+   "createdAt": "2026-12-28T13:08:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "3f7b18f9ff05cd403152815e4ddda02e29075c46",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T13:26:58Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21293,
+   "title": "Ladder recursion: the conjecture corrected, two propositions proved; abelianisation of path integrals",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b7ba09cd4d8340bd9ff5de6f391464c7ce785996",
+   "branch": "claude/two-premises",
+   "updatedAt": "2026-12-28T13:26:29Z",
+   "createdAt": "2026-12-28T13:21:00Z",
    "author": "litlfred",
    "thread": {}
   },
   {
    "number": 21286,
    "title": "Type B folding: the fold on Hecke algebras, and the fixed subgroup of a diagram involution",
-   "stage": "draft",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "62b4a209e59746e25d456887819c3dbe46d47d03",
    "branch": "claude/type-b-fold",
-   "updatedAt": "2026-12-28T13:20:11Z",
+   "updatedAt": "2026-12-28T13:26:29Z",
    "createdAt": "2026-12-28T13:13:18Z",
    "author": "litlfred",
    "thread": {}
@@ -61,26 +169,87 @@
   {
    "number": 21280,
    "title": "Brane tower smoothness by successive lifts; the five-term relation on the unit circle; the dilogarithm series",
-   "stage": "draft",
-   "labels": [],
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
    "head": "623735fdba9cacadfd6cd234f3a6e7e854293767",
    "branch": "claude/three-premises",
-   "updatedAt": "2026-12-28T13:19:49Z",
+   "updatedAt": "2026-12-28T13:26:29Z",
    "createdAt": "2026-12-28T13:10:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21274,
+   "title": "q-geometric Langlands: the correspondence for tori, what fixes the normalisation, and formal families",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b2e62b9b214b47797c65ecc84212f1abaa3a5fe2",
+   "branch": "claude/q-gl-torus-limit",
+   "updatedAt": "2026-12-28T13:26:29Z",
+   "createdAt": "2026-12-28T13:07:27Z",
    "author": "litlfred",
    "thread": {}
   },
   {
    "number": 21272,
    "title": "Figure-eight knot: the transfer lemmas are proved, in a corrected form",
-   "stage": "draft",
-   "labels": [],
-   "head": "9b219c1bbad4a6932a8ee0c63652e5984a329df6",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7345f30188c74988502fe3c0a1ae5aed251fd942",
    "branch": "claude/figure-eight-transfer",
-   "updatedAt": "2026-12-28T13:19:28Z",
+   "updatedAt": "2026-12-28T13:26:29Z",
    "createdAt": "2026-12-28T13:04:44Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21271,
+   "title": "Triangle surfaces: one-dimensional representations in the first eigenspace, from Courant's theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "46cabf688ccb9db00ae084cd0462dc04187f8d48",
+   "branch": "claude/triangle-surface-courant",
+   "updatedAt": "2026-12-28T13:26:29Z",
+   "createdAt": "2026-12-28T13:04:44Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21291,
+   "title": "RSK correspondence on words: proved, and the surjectivity statement corrected",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cb6e266e3478aba2aa3041bb8fe32d50818222bb",
+   "branch": "claude/rsk-premises",
+   "updatedAt": "2026-12-28T13:26:28Z",
+   "createdAt": "2026-12-28T13:20:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21282,
+   "title": "Splitting the mass, the Kazhdan\u2013Lusztig basis, and four Hecke-algebra facts proved",
+   "stage": "ready",
+   "labels": [],
+   "head": "0b3dbf42b217f874f3ebbfea5c59a206177f1bd0",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T13:20:58Z",
+   "createdAt": "2026-12-28T13:12:56Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
   },
   {
    "number": 21243,
@@ -141,93 +310,6 @@
    "thread": {}
   },
   {
-   "number": 21288,
-   "title": "Prove the coinvariant Euler characteristic of V_\u03bb is concentrated only for (2,2)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
-   "branch": "claude/fake-degree-parity",
-   "updatedAt": "2026-12-28T13:14:41Z",
-   "createdAt": "2026-12-28T13:14:30Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "9c7976488e4d07f1be754f8fc010c05f176bc386",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T13:14:34Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21271,
-   "title": "Triangle surfaces: one-dimensional representations in the first eigenspace, from Courant's theorem",
-   "stage": "draft",
-   "labels": [],
-   "head": "46cabf688ccb9db00ae084cd0462dc04187f8d48",
-   "branch": "claude/triangle-surface-courant",
-   "updatedAt": "2026-12-28T13:14:27Z",
-   "createdAt": "2026-12-28T13:04:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21274,
-   "title": "q-geometric Langlands: the correspondence for tori, what fixes the normalisation, and formal families",
-   "stage": "draft",
-   "labels": [],
-   "head": "b2e62b9b214b47797c65ecc84212f1abaa3a5fe2",
-   "branch": "claude/q-gl-torus-limit",
-   "updatedAt": "2026-12-28T13:14:01Z",
-   "createdAt": "2026-12-28T13:07:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21284,
-   "title": "Remove the conjecture that special knots weight the low-rank mass terms",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "f5f112037cfadafb1d347c5e23c0b0c7b5adf947",
-   "branch": "claude/remove-knot-weight-conjecture",
-   "updatedAt": "2026-12-28T13:13:08Z",
-   "createdAt": "2026-12-28T13:13:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
-   "number": 21282,
-   "title": "Splitting the mass, the Kazhdan\u2013Lusztig basis, and four Hecke-algebra facts proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "0b3dbf42b217f874f3ebbfea5c59a206177f1bd0",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T13:12:56Z",
-   "createdAt": "2026-12-28T13:12:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 21268,
    "title": "Row F32: the powers q\u207b\u00b3 and q\u207a\u00b3 are one normaliser at the two roots of N32",
    "stage": "ready",
@@ -253,52 +335,6 @@
    "createdAt": "2026-12-28T13:07:56Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21276,
-   "title": "Lean: quote one proof where a whole proof was written out twice (Refs #18078)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d4a2c74eaeb22d68e12c1665e9317fe581ae8073",
-   "branch": "claude/project-thread-eajhj5",
-   "updatedAt": "2026-12-28T13:08:38Z",
-   "createdAt": "2026-12-28T13:08:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21267,
-   "title": "Lean: Butruille's Theorem 1, the classification of homogeneous nearly K\u00e4hler 6-manifolds",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c62d505681820f3cc6ad87fef04fadc218788473",
-   "branch": "claude/project-thread-e5cdx0-nk26",
-   "updatedAt": "2026-12-28T12:59:41Z",
-   "createdAt": "2026-12-28T12:59:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a16a6f366f66c8f60daf5f13315d2eb477a01bee",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T12:58:02Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
   },
   {
    "number": 21261,
