@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T05:09:14Z",
- "generatedBy": "preview-index.yml run 52229132843",
+ "generatedAt": "2026-12-28T05:31:56Z",
+ "generatedBy": "preview-index.yml run 52232143583",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,6 +30,174 @@
  },
  "prs": [
   {
+   "number": 21154,
+   "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1eee0659fcbd59b9050af771009a9129a81dd7cb",
+   "branch": "claude/eleven-pages-growth-bounds-g0novz",
+   "updatedAt": "2026-12-28T05:31:11Z",
+   "createdAt": "2026-12-28T03:16:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "5c4ec2db3dc405a6ffc49fa601b002c63310eca0",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-28T05:31:00Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
+  {
+   "number": 21201,
+   "title": "Recursive uncertainty of a transcription, from the central leftover (Lean and note)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e50a36c313482681f0a64a2ac16eebb10413b1a0",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2026-12-28T05:30:00Z",
+   "createdAt": "2026-12-28T05:21:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgH57bm24BRmzWjXhnoEY1K1"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "abdd247c169ca182915778d7933ceaff2bdd9628",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T05:28:32Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21197,
+   "title": "Put the pair of Higgs doublets on the strand sets",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1317e4e75ed046523cec69e52c48a63147521a2c",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T05:26:19Z",
+   "createdAt": "2026-12-28T05:10:33Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21168,
+   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a5a2feeab7c59b9f04c66110c7f2cc4651fc3cde",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T05:25:54Z",
+   "createdAt": "2026-12-28T04:09:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21194,
+   "title": "Extend the Descartes theorem to universes over any Hopf algebra",
+   "stage": "ready",
+   "labels": [],
+   "head": "5ed60266e583302650e5079f1c13108f8982e262",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T05:17:10Z",
+   "createdAt": "2026-12-28T05:07:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21199,
+   "title": "State the bar-invariant normaliser of the colour-singlet line as a theorem",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "3648da22da27947340678ef46fd9d50a56735e2f",
+   "branch": "claude/sign-line-bar-normaliser",
+   "updatedAt": "2026-12-28T05:15:37Z",
+   "createdAt": "2026-12-28T05:10:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21190,
+   "title": "Prove how the two trace expansions of the Borromean braid are related",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "aa58f38506522de92fe9b8a4a8cd6a275f55e089",
+   "branch": "claude/borromean-trace-convolution",
+   "updatedAt": "2026-12-28T05:15:36Z",
+   "createdAt": "2026-12-28T05:02:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21173,
+   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3e2d7030b2f74e998f69b9424bd6311c28e00c80",
+   "branch": "claude/pawlei-embedding-independence",
+   "updatedAt": "2026-12-28T05:12:51Z",
+   "createdAt": "2026-12-28T04:15:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21196,
+   "title": "One Lean theorem for every item on five pages: invariant trace field, figure-eight Wronskian, diquark commutant",
+   "stage": "draft",
+   "labels": [],
+   "head": "95f9049cb6a21836a3fd5acf0f2096d4a8111f26",
+   "branch": "claude/five-pages-trace-field-g0novz",
+   "updatedAt": "2026-12-28T05:09:34Z",
+   "createdAt": "2026-12-28T05:09:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 21195,
    "title": "One Lean theorem for every item on six pages: tetrahedron index, figure-eight index, Garside amphichirality",
    "stage": "draft",
@@ -40,21 +208,6 @@
    "createdAt": "2026-12-28T05:07:59Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21194,
-   "title": "Extend the Descartes theorem to universes over any Hopf algebra",
-   "stage": "draft",
-   "labels": [],
-   "head": "5ed60266e583302650e5079f1c13108f8982e262",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T05:07:47Z",
-   "createdAt": "2026-12-28T05:07:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
   },
   {
    "number": 21187,
@@ -107,24 +260,6 @@
    "thread": {}
   },
   {
-   "number": 21190,
-   "title": "Prove how the two trace expansions of the Borromean braid are related",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "149d6625804954f7a9f7edfbe27004087ab55a6c",
-   "branch": "claude/borromean-trace-convolution",
-   "updatedAt": "2026-12-28T05:02:23Z",
-   "createdAt": "2026-12-28T05:02:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21188,
    "title": "One Lean theorem for every item on five pages: gap collapse, nucleon tensor element, shaped tetrahedra",
    "stage": "draft",
@@ -133,20 +268,6 @@
    "branch": "claude/five-pages-gap-collapse-g0novz",
    "updatedAt": "2026-12-28T04:58:47Z",
    "createdAt": "2026-12-28T04:58:45Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21173,
-   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "124854b5c12ae328a9fd6a413f279b2533e45c7b",
-   "branch": "claude/pawlei-embedding-independence",
-   "updatedAt": "2026-12-28T04:56:07Z",
-   "createdAt": "2026-12-28T04:15:10Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -168,23 +289,6 @@
    }
   },
   {
-   "number": 21154,
-   "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "80d6a7bf41679688309c28cd0353f8c03df7e1e0",
-   "branch": "claude/eleven-pages-growth-bounds-g0novz",
-   "updatedAt": "2026-12-28T04:53:53Z",
-   "createdAt": "2026-12-28T03:16:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 20776,
    "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
    "stage": "ready",
@@ -197,35 +301,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21168,
-   "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c546b2a36444fa75bdb25a06793b3024f8f7294f",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-28T04:46:14Z",
-   "createdAt": "2026-12-28T04:09:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "42c7f5befb6f72dc974b2836036bb6dc4e5dfd18",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-28T04:40:10Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
@@ -255,21 +330,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
-   }
-  },
-  {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e6deec2d23897fedf20990ba70e92800b4d3f8c",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-28T04:34:06Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
    }
   },
   {
@@ -317,24 +377,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
-   }
-  },
-  {
-   "number": 21151,
-   "title": "Prove the first Borel singularity of the figure-eight knot, with Stokes constant 3",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "e42159ab53544e9732b78eed2505a91595f990f5",
-   "branch": "claude/figure-eight-borel-2026-12-28",
-   "updatedAt": "2026-12-28T03:07:27Z",
-   "createdAt": "2026-12-28T03:07:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
    }
   },
   {
@@ -394,21 +436,6 @@
    "createdAt": "2026-12-28T01:18:32Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "36af01e1517c8a6a7cee07b09d16a793305135b3",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T01:16:31Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
   },
   {
    "number": 21100,
