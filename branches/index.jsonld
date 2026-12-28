@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2026-12-28T22:07:26Z",
+  "prov:generatedAtTime": "2026-12-28T22:13:38Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,40 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-borromean-least-action-2026-12-28/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
+      },
+      "slug": "claude-borromean-least-action-2026-12-28",
+      "branch": "claude/borromean-least-action-2026-12-28",
+      "commit": "72cbf1274d070629fbbfabf924b8552580837e6d",
+      "builtAt": "2026-12-28T22:08:15Z",
+      "newPages": 85,
+      "pr": 21374,
+      "title": "Borromean word has least action among linking-free three-braids"
+    },
+    {
+      "@id": "./claude-project-thread-5nyo59/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-project-thread-5nyo59/_build-record.json"
+      },
+      "slug": "claude-project-thread-5nyo59",
+      "branch": "claude/project-thread-5nyo59",
+      "commit": "a12c08f1c556328354061bea31ddebfdad540a53",
+      "builtAt": "2026-12-28T22:06:12Z",
+      "newPages": 97,
+      "pr": 21352,
+      "title": "Particle words: turns, photon vertices, and antiparticles"
+    },
     {
       "@id": "./claude-project-thread-0h1f1l/",
       "@type": [
@@ -137,40 +171,6 @@
       "newPages": 57,
       "pr": 21395,
       "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count"
-    },
-    {
-      "@id": "./claude-borromean-least-action-2026-12-28/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-borromean-least-action-2026-12-28/_build-record.json"
-      },
-      "slug": "claude-borromean-least-action-2026-12-28",
-      "branch": "claude/borromean-least-action-2026-12-28",
-      "commit": "198df05f816bd05fafbd908f7a95f198b3e14039",
-      "builtAt": "2026-12-28T20:50:40Z",
-      "newPages": 59,
-      "pr": 21374,
-      "title": "Borromean word has least action among linking-free three-braids"
-    },
-    {
-      "@id": "./claude-project-thread-5nyo59/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-5nyo59/_build-record.json"
-      },
-      "slug": "claude-project-thread-5nyo59",
-      "branch": "claude/project-thread-5nyo59",
-      "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
-      "builtAt": "2026-12-28T20:28:06Z",
-      "newPages": 20,
-      "pr": 21352,
-      "title": "Particle words: turns, photon vertices, and antiparticles"
     },
     {
       "@id": "./claude-project-thread-l02lr3/",

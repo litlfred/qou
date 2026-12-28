@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T22:07:26Z",
- "generatedBy": "preview-index.yml run 52395417334",
+ "generatedAt": "2026-12-28T22:13:38Z",
+ "generatedBy": "preview-index.yml run 52396595615",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,16 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-borromean-least-action-2026-12-28": {
+   "commit": "72cbf1274d070629fbbfabf924b8552580837e6d",
+   "builtAt": "2026-12-28T22:08:15Z",
+   "newPages": 85
+  },
+  "claude-project-thread-5nyo59": {
+   "commit": "a12c08f1c556328354061bea31ddebfdad540a53",
+   "builtAt": "2026-12-28T22:06:12Z",
+   "newPages": 97
+  },
   "claude-project-thread-0h1f1l": {
    "commit": "707cc82dd7195461d02d30228a8ba53930021bbf",
    "builtAt": "2026-12-28T22:00:04Z",
@@ -42,16 +52,6 @@
    "builtAt": "2026-12-28T21:14:53Z",
    "newPages": 57
   },
-  "claude-borromean-least-action-2026-12-28": {
-   "commit": "198df05f816bd05fafbd908f7a95f198b3e14039",
-   "builtAt": "2026-12-28T20:50:40Z",
-   "newPages": 59
-  },
-  "claude-project-thread-5nyo59": {
-   "commit": "64fb58dcfa9347c62f658b5dac9fe0fc960f2577",
-   "builtAt": "2026-12-28T20:28:06Z",
-   "newPages": 20
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -69,6 +69,99 @@
   }
  },
  "prs": [
+  {
+   "number": 20405,
+   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
+   "stage": "ready",
+   "labels": [],
+   "head": "cd27ed7984c11140523b944e3a7c0d9f0c66e58c",
+   "branch": "claude/verma-every-depth-generic",
+   "updatedAt": "2026-12-28T22:13:26Z",
+   "createdAt": "2026-12-27T03:29:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c7f5290b12073639fb545f1ea8c63d4d5b9e7cbc",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T22:13:03Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21429,
+   "title": "Ideal q-tetrahedron and the figure-eight complement",
+   "stage": "draft",
+   "labels": [],
+   "head": "66ff1d7b56625dd5d22cca9664cfb7eddb6dc565",
+   "branch": "claude/project-thread-og7oqt",
+   "updatedAt": "2026-12-28T22:12:02Z",
+   "createdAt": "2026-12-28T21:51:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5fwec6HRwLSZcopGC"
+   }
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "51d824687ccd58343369d71cec18fb0c5ae7b444",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2026-12-28T22:11:00Z",
+   "createdAt": "2026-12-28T17:51:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21433,
+   "title": "Link three proved cited results to their theorems (qou-im0j)",
+   "stage": "ready",
+   "labels": [],
+   "head": "620d420e39c01d0295dc5673d9ef0b717299b38c",
+   "branch": "claude/cited-results-proved-links-2026-12-28",
+   "updatedAt": "2026-12-28T22:09:37Z",
+   "createdAt": "2026-12-28T22:09:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "d7896a75845f20ec6755f9f2ee207df6c02bcab5",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2026-12-28T22:09:05Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
   {
    "number": 21410,
    "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
@@ -102,21 +195,6 @@
    }
   },
   {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ca0fbdfe7faba85ea0efe8e434633f82c5e1bb99",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T22:01:12Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
-   }
-  },
-  {
    "number": 21423,
    "title": "Correct wrong claims on six pages, each fully proved in Lean",
    "stage": "merge",
@@ -132,18 +210,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21429,
-   "title": "Ideal q-tetrahedron and the figure-eight complement",
-   "stage": "draft",
-   "labels": [],
-   "head": "c5423221135a5585f1865de63927dce76ffbad57",
-   "branch": "claude/project-thread-og7oqt",
-   "updatedAt": "2026-12-28T21:51:17Z",
-   "createdAt": "2026-12-28T21:51:17Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21425,
@@ -179,21 +245,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 20405,
-   "title": "audit(n18): Verma exterior cube vanishes at every depth for almost every weight; \u03bb = \u22121 exact to depth 40",
-   "stage": "ready",
-   "labels": [],
-   "head": "338fff6ad661c3d345e85dd6224f0aa65a9b6a2b",
-   "branch": "claude/verma-every-depth-generic",
-   "updatedAt": "2026-12-28T21:40:03Z",
-   "createdAt": "2026-12-27T03:29:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
@@ -427,24 +478,6 @@
    "thread": {}
   },
   {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "794d09f9d17c67a139acfc2e30be741b00c01451",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T21:01:26Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
-  },
-  {
    "number": 21414,
    "title": "Torsion polynomial of Dehn surgeries: chain complex and duality with sign",
    "stage": "merge",
@@ -524,21 +557,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "707cc82dd7195461d02d30228a8ba53930021bbf",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T20:41:32Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21350,
