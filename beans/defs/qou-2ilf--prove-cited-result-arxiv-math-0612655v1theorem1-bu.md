@@ -88,3 +88,8 @@ Plan for the two open cases (not proved yet):
 - Still missing: the manifold part (a homogeneous space G/H gives such a pair, isometry groups, coverings). Theorem 1 and Lemma 5.1 stay cited.
 
 2026-12-27 (8): all of this is on main: PRs #20585, #20693, #20750, #20829, #20847 (DR-3601 to DR-3606). Only the manifold part is left.
+
+2026-12-28 (9): the first manifold step, on branch claude/project-thread-e5cdx0-nk18 (owner tap 2026-12-27 23:45Z). The owner is asked on one card whether to open and merge it.
+- A Lie group with a countable base acts transitively, by automorphisms and with no infinitesimal kernel, on a connected strict nearly Kähler 6-manifold. Then its Lie algebra is su(3), so(3)^3, sp(2) or g2, or it has dimension at most 7 and contains a local copy of S3 x S3 (ButruilleTransitiveSpan, ButruilleTransitiveProduct). No compactness.
+- Used on the way: Killing fields are determined by their 1-jet (KillingRigidity), a map of constant rank below the dimension has an image with empty interior (ConstantRank), the invariant complement from the Killing form (ThreeSymmetricComplement).
+- Still missing for Theorem 1: the automorphism group is a Lie group (Myers-Steenrod), coverings, and the four model manifolds with their structures.
