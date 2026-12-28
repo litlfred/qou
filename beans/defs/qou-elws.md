@@ -18,7 +18,7 @@ Pages: brings-surface/bring-systole-torus-skein.
 
 ## Done when
 - [ ] The page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at c74603dd187a, three clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 2ed368a0cffc); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -45,3 +45,8 @@ Three clauses:
 Small, no signature waits on it: "Two shortest closed geodesics" and "congruent to 1 modulo sqrt 5" can link to
 `prop:bring-length-spectrum-traces`, which defines the order and proves that `2 + 5 phi` is the smallest trace, given the
 cited identification of Bring's group.
+
+Settled at 2ed368a0cffc, no open clause. I read the difference from c74603dd187a in the text and the Lean file. The theorem states
+the three shear formulas, and they are the ones on the page. The page names `B`, `D_0` and `D_1` and defines `omega`. The theorem
+compiles here on the standard axioms only. The new link for "congruent to 1 modulo sqrt 5" is right: I checked in exact
+arithmetic that `A` and `B` have norm 1 and lie in `1 + sqrt 5 O` for the order `O` of `prop:bring-length-spectrum-traces`.
