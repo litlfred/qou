@@ -16747,7 +16747,7 @@ import MathlibExt.WeakBialgebraCounit
 import MathlibExt.InternalEndFrobenius
 import MathlibExt.StrandTowerTrace
 import MathlibExt.TwistedDual
-import QOU.PreTranscription.T3WeightedDual
+import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
-import QOU.PreTranscription.T3BraidMassTrace
+import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.QuantumTraceWeakCounit

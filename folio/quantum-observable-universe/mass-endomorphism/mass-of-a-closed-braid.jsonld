@@ -30,7 +30,7 @@
     "ring-level",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.T3BraidMassTrace.mass_of_closed_braid",
+  "leanRef": "qou:BraidKnotOctonion.BraidMassTrace.mass_of_closed_braid",
   "text": "mass-of-a-closed-braid.md",
   "provenance": "authored"
 }

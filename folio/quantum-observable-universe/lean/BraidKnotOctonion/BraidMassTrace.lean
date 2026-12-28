@@ -1,5 +1,5 @@
 import BraidKnotOctonion.BraidClosureQuantumTrace
-import QOU.PreTranscription.T3WeightedDual
+import MathlibExt.FreeFiniteDual
 
 /-!
 # The mass of a closed braid is its quantum trace
@@ -23,19 +23,22 @@ set_option autoImplicit false
 
 universe w
 
-namespace QOU.PreTranscription.T3BraidMassTrace
+namespace BraidKnotOctonion.BraidMassTrace
 
-open CategoryTheory MonoidalCategory PLDiagram QOU.FreeFin MathlibExt.InternalEndFrobenius
+open CategoryTheory MonoidalCategory PLDiagram ModuleCat MathlibExt.InternalEndFrobenius
 open QOU.SchurWeyl QOU.SchurWeyl.JimboGLEnd QOU.SchurWeyl.QuantumGLEnd
 open QOU.IwahoriHecke.TensorEmbedGLEnd BraidKnotOctonion.BraidClosureQuantumTrace
 open QOU.SchurWeyl.JonesPolynomialClosure (heckeWord)
 
 variable {R : Type w} [CommRing R] {d : ℕ}
 
-/-- `V^{⊗ n}` as an object of the category of free modules of finite rank. -/
-def tensorObj (R : Type w) [CommRing R] (d n : ℕ) : FreeFinModuleCat R :=
-  ⟨ModuleCat.of R ((Fin n → Fin d) → R), inferInstanceAs (Module.Free R ((Fin n → Fin d) → R)),
-    inferInstanceAs (Module.Finite R ((Fin n → Fin d) → R))⟩
+/-- `V^{⊗ n}` as an object of `ModuleCat R`. -/
+abbrev tensorObj (R : Type w) [CommRing R] (d n : ℕ) : ModuleCat.{w} R :=
+  of R ((Fin n → Fin d) → R)
+
+/-- The dual of `V^{⊗ n}`. -/
+abbrev dualObj (R : Type w) [CommRing R] (d n : ℕ) : ModuleCat.{w} R :=
+  of R (Module.Dual R ((Fin n → Fin d) → R))
 
 theorem cartanE_mul_eq_one {n : ℕ} {b c : Fin d → R} (h : ∀ i, b i * c i = 1) :
     (cartanE b * cartanE c : Module.End R ((Fin n → Fin d) → R)) = 1 := by
@@ -47,25 +50,25 @@ theorem cartanE_mul_eq_one {n : ℕ} {b c : Fin d → R} (h : ∀ i, b i * c i =
 
 /-- The operator `K̃^{⊗ n}`, for any diagonal `K̃` with unit entries. -/
 noncomputable def weight (n : ℕ) (k : Fin d → Rˣ) :
-    (tensorObj R d n).obj ≃ₗ[R] (tensorObj R d n).obj :=
+    ((Fin n → Fin d) → R) ≃ₗ[R] ((Fin n → Fin d) → R) :=
   LinearEquiv.ofLinear (cartanE fun i => (k i : R)) (cartanE fun i => ((k i)⁻¹ : Rˣ))
     (cartanE_mul_eq_one fun i => (k i).mul_inv) (cartanE_mul_eq_one fun i => (k i).inv_mul)
 
 /-- The mass of a cycle `x : R → W ⊗ W*`, the value of the counit on it. -/
 noncomputable def mass (n : ℕ) (k : Fin d → Rˣ)
-    (x : 𝟙_ (FreeFinModuleCat R) ⟶ tensorObj R d n ⊗ dual (tensorObj R d n)) : R :=
-  letI := weightedDual (tensorObj R d n) (weight n k)
-  (x ≫ ε_ (dual (tensorObj R d n)) (tensorObj R d n)).hom (1 : R)
+    (x : 𝟙_ (ModuleCat.{w} R) ⟶ tensorObj R d n ⊗ dualObj R d n) : R :=
+  letI := weightedDual (weight n k)
+  (x ≫ ε_ (dualObj R d n) (tensorObj R d n)).hom (1 : R)
 
 /-- **The mass of the cycle that names `f` is the weighted trace of `f`.** -/
 theorem mass_name (n : ℕ) (k : Fin d → Rˣ) (f : Module.End R ((Fin n → Fin d) → R)) :
-    mass n k (name (dual (tensorObj R d n)) (fh (X := tensorObj R d n) (Y := tensorObj R d n) f)) =
+    mass n k (name (dualObj R d n) (ofHom f)) =
       LinearMap.trace R _ (cartanE (fun i => (k i : R)) * f) := by
-  have h := closedTrace_weighted (tensorObj R d n) (weight n k) f
-  letI := weightedDual (tensorObj R d n) (weight n k)
-  have h2 := (name_counit (dual (tensorObj R d n))
-    (fh (X := tensorObj R d n) (Y := tensorObj R d n) f)).trans h
-  refine (congrArg (fun g : 𝟙_ (FreeFinModuleCat R) ⟶ 𝟙_ _ => g.hom (1 : R)) h2).trans ?_
+  have h := closedTrace_weighted (weight n k) f
+  letI := weightedDual (weight n k)
+  have h2 := (name_counit (dualObj R d n)
+    (ofHom f)).trans h
+  refine (congrArg (fun g : 𝟙_ (ModuleCat.{w} R) ⟶ 𝟙_ _ => g.hom (1 : R)) h2).trans ?_
   exact mul_one _
 
 /-- The entries `q^{2i+1-d}` of the balanced weight. -/
@@ -73,8 +76,8 @@ def balancedUnit (d : ℕ) (q : Rˣ) (i : Fin d) : Rˣ := q ^ (2 * (i : ℤ) + 1
 
 /-- The cycle of an element of the Hecke algebra: the name of its action on `V^{⊗ (m+1)}`. -/
 noncomputable def cycle (d : ℕ) (q : Rˣ) (m : ℕ) (x : Hecke R (q : R) (↑q⁻¹ : R) m) :
-    𝟙_ (FreeFinModuleCat R) ⟶ tensorObj R d (m + 1) ⊗ dual (tensorObj R d (m + 1)) :=
-  name (dual (tensorObj R d (m + 1))) (fh (X := tensorObj R d (m + 1)) (Y := tensorObj R d (m + 1))
+    𝟙_ (ModuleCat.{w} R) ⟶ tensorObj R d (m + 1) ⊗ dualObj R d (m + 1) :=
+  name (dualObj R d (m + 1)) (ofHom
     (jimboE d (q : R) (↑q⁻¹ : R) (Units.mul_inv q) m x))
 
 /-- **The mass of the cycle of `x` is the quantum trace of `x`.** -/
@@ -182,15 +185,15 @@ and `d ≥ 1`, and let `W = (R^d)^{⊗ (m+1)}`.
 4. An operator on `R^d` that commutes with every `E_i` and `F_i` is a scalar. -/
 theorem mass_of_closed_braid [NeZero d] (q : Rˣ) :
     (∀ (n : ℕ) (w : (Fin n → Fin d) → R) (φ : Module.Dual R ((Fin n → Fin d) → R)),
-      (letI := weightedDual (tensorObj R d n) (weight n (balancedUnit d q))
-       (ε_ (dual (tensorObj R d n)) (tensorObj R d n)).hom (w ⊗ₜ[R] φ)) =
+      (letI := weightedDual (weight n (balancedUnit d q))
+       (ε_ (dualObj R d n) (tensorObj R d n)).hom (w ⊗ₜ[R] φ)) =
         φ (cartanE (fun i : Fin d => ((q ^ (2 * (i : ℤ) + 1 - d) : Rˣ) : R)) w)) ∧
-    (∀ (n : ℕ) (x : 𝟙_ (FreeFinModuleCat R) ⟶ tensorObj R d n ⊗ dual (tensorObj R d n)),
+    (∀ (n : ℕ) (x : 𝟙_ (ModuleCat.{w} R) ⟶ tensorObj R d n ⊗ dualObj R d n),
       mass n (balancedUnit d q) x =
-        (letI := weightedDual (tensorObj R d n) (weight n (balancedUnit d q))
-         x ≫ (comul (tensorObj R d n) (dual (tensorObj R d n)) ≫
-          ε_ (dual (tensorObj R d n)) (tensorObj R d n) ▷ _ ≫ (λ_ _).hom) ≫
-            ε_ (dual (tensorObj R d n)) (tensorObj R d n)).hom (1 : R)) ∧
+        (letI := weightedDual (weight n (balancedUnit d q))
+         x ≫ (comul (tensorObj R d n) (dualObj R d n) ≫
+          ε_ (dualObj R d n) (tensorObj R d n) ▷ _ ≫ (λ_ _).hom) ≫
+            ε_ (dualObj R d n) (tensorObj R d n)).hom (1 : R)) ∧
     (∀ (m : ℕ) (x : Hecke R (q : R) (↑q⁻¹ : R) m),
       mass (m + 1) (balancedUnit d q) (cycle d q m x) = heckeTrace d q m x) ∧
     (∀ (m : ℕ) (w : List (Fin m × Bool)),
@@ -207,8 +210,8 @@ theorem mass_of_closed_braid [NeZero d] (q : Rˣ) :
   refine ⟨fun n w φ => rfl, fun n x => ?_, mass_eq q, mass_braid q,
     fun z hz T m x => mass_eq_markov q hz T m x, fun k h =>
       scalar_of_commute _ _ k (fun i j hij => (h i j hij).1) fun i j hij => (h i j hij).2⟩
-  letI := weightedDual (tensorObj R d n) (weight n (balancedUnit d q))
+  letI := weightedDual (weight n (balancedUnit d q))
   rw [← form_id, integrand_form, id_whiskerRight, Category.id_comp, form_id]
   rfl
 
-end QOU.PreTranscription.T3BraidMassTrace
+end BraidKnotOctonion.BraidMassTrace
