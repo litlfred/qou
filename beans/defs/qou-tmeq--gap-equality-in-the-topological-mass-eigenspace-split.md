@@ -45,3 +45,10 @@ Smaller, same topic: topological-mass-eigenspace-decomp-proof.md says "by the ma
 
 ## 2026-12-28 08:28Z claimed
 Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD), to restate conj:topological-mass to fit the closed-trace mass (PRs 21221, 21248). Note: litlfred/qou#20881 (merged) retired conj:topological-mass-formula, so restate on top of it.
+
+## 2026-12-28 (later): the conjecture is settled; replacement written, waiting for the owner's card (session_01Qmmkt9PdEQ9PEGgumienYD)
+- For the mass of def:mass-identity the equality is FALSE. If a transient cycle w (r(w) = 0) has J(u w) != 0, then for every cycle x the mass of x + w differs from that of x, while every diagonal entry of left multiplication stays the same. Such w exists for every nondegenerate form with unit density when the new part is not zero. Tower example: A = R[t,1/t], level A + A dt, J = constant coefficient of the dt part; dt has mass 1 and traces 0.
+- For the trace value the equality is TRUE on the full tower (Sym of a free module) and for A of any rank, taken relative to A. This removes the "infinite rank" gap of docs/audits/2026-12-27-topological-mass-equality.md.
+- Lean: MathlibExt/AugmentedMassSplit.lean (mass_split, trace_eq, raises_of_sq_zero, mvPolynomial_raises), no sorry, axioms propext, Classical.choice, Quot.sound. Two independent reviews, PASS.
+- Not on a branch on GitHub yet. Patches: project files mass-trace/cat-eigenspace-trace.patch, then mass-trace/mass-splitting.patch.
+- On approval: retire topological-mass.{md,ts,lean} of main to fsh-guts with --no-remove (class TopologicalMassExact leaves the Lean file), owner-rulings row, issue, PR.
