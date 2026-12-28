@@ -14694,7 +14694,9 @@ import QOU.Transcendental.QCalculus.FigureEightResurgence.StateNegLe
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateSectors
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateStep
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateZeroLe
+import QOU.Transcendental.QCalculus.FigureEightResurgence.StateStokes
 import QOU.Transcendental.QCalculus.FigureEightResurgence.StateZeroSeries
+import QOU.Transcendental.QCalculus.FigureEightResurgence.StokesSeries
 import QOU.Transcendental.QCalculus.FigureEightResurgence.SummableEul
 import QOU.Transcendental.QCalculus.FigureEightResurgence.TrigCube
 import QOU.Transcendental.QCalculus.FigureEightResurgence.VolRBounds
