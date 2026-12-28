@@ -61,7 +61,7 @@ bean `qou-w5e5`:
 
 -- Ref: [leitner2026] thm:two-stage-weinberg-chiral-threshold-rg — Wave-5 Phase 5C (qou-w5e5)
 -- Ref: [georgi-quinn-weinberg1974] Phys. Rev. Lett. 33 (1974), 451–454
--- Ref: [mohapatra-senjanovic1975] Phys. Rev. Lett. 34 (1975), 962–965
+-- Ref: [senjanovic-mohapatra1975] Phys. Rev. D 12 (1975), 1502–1505
 -- Ref: [amaldi-deboer-furstenau1991] Phys. Lett. B 260 (1991), 447–455
 -- Ref: [yue-dewey-gilliam2013] Phys. Rev. Lett. 111 (1991/2013), 222501
 -- Ref: [gonzalez-ucntau2021] Phys. Rev. Lett. 127 (2021), 162501
