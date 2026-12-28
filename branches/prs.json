@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:49:54Z",
- "generatedBy": "preview-index.yml run 52318921524",
+ "generatedAt": "2026-12-28T15:07:48Z",
+ "generatedBy": "preview-index.yml run 52322103965",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,11 +12,6 @@
  },
  "mergeTrain": null,
  "previews": {
-  "claude-pair-coordinates-20261228": {
-   "commit": "479dc8a542be90b072358ca9a9642a78e92f6dcc",
-   "builtAt": "2026-12-28T14:32:28Z",
-   "newPages": 24
-  },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
    "builtAt": "2026-12-27T20:41:39Z",
@@ -35,34 +30,108 @@
  },
  "prs": [
   {
-   "number": 21246,
-   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "c9fb70a7b44050cf426673d6162d3095ac878436",
-   "branch": "claude/pair-coordinates-20261228",
-   "updatedAt": "2026-12-28T14:49:00Z",
-   "createdAt": "2026-12-28T07:18:13Z",
+   "number": 21295,
+   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
+   "stage": "draft",
+   "labels": [],
+   "head": "597c71c3df29f1289c435845f116f3807a31a94c",
+   "branch": "claude/lean435-endo-categories-2026-12-28",
+   "updatedAt": "2026-12-28T15:06:54Z",
+   "createdAt": "2026-12-28T13:25:40Z",
    "author": "litlfred",
-   "thread": {},
-   "preview": "claude-pair-coordinates-20261228"
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
+   }
   },
   {
    "number": 21278,
    "title": "Lean 4.35 port: fix parked analysis files, first half",
    "stage": "draft",
    "labels": [],
-   "head": "25cac707a210a2f0b106953507e71c633df3dc36",
+   "head": "50d78ece0f6d8b85779b2d472c48b4cabaa1a794",
    "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T14:47:26Z",
+   "updatedAt": "2026-12-28T15:06:38Z",
    "createdAt": "2026-12-28T13:10:03Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 21296,
+   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
+   "stage": "draft",
+   "labels": [],
+   "head": "c4b0968cf22923c5a9e120ce196a0929ca7183e1",
+   "branch": "claude/project-thread-8i0qd2",
+   "updatedAt": "2026-12-28T15:03:09Z",
+   "createdAt": "2026-12-28T13:26:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21294,
+   "title": "Lean 4.35 port: fix parked analysis files, second half",
+   "stage": "draft",
+   "labels": [],
+   "head": "151cc180d2dddcad6442418453f1d558996080cf",
+   "branch": "claude/project-thread-n18hsm",
+   "updatedAt": "2026-12-28T14:58:33Z",
+   "createdAt": "2026-12-28T13:25:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "167f368559a98c07a664b6eb594a9f2b1c879441",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T14:58:28Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21303,
+   "title": "strangler-ratchet-diff: --fast by default after the 2-day shadow",
+   "stage": "ready",
+   "labels": [],
+   "head": "2860a279e222e8e22931cce3e51221f05b1f0ef4",
+   "branch": "claude/strangler-fast-default-2026-12-28",
+   "updatedAt": "2026-12-28T14:57:30Z",
+   "createdAt": "2026-12-28T14:57:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 20084,
+   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
+   "stage": "ready",
+   "labels": [],
+   "head": "097db973763d0734eeee4acc8c8ec4ce0f7d5052",
+   "branch": "claude/half-power-last-three-2026-12-26",
+   "updatedAt": "2026-12-28T14:52:25Z",
+   "createdAt": "2026-12-26T16:58:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
   },
   {
@@ -78,51 +147,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
-   "number": 21296,
-   "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
-   "stage": "draft",
-   "labels": [],
-   "head": "6d3803aa16b178b467e454be261e3fef1f99a7c2",
-   "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T14:40:31Z",
-   "createdAt": "2026-12-28T13:26:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
-   }
-  },
-  {
-   "number": 21294,
-   "title": "Lean 4.35 port: fix parked analysis files, second half",
-   "stage": "draft",
-   "labels": [],
-   "head": "54fb69fa480bdec8b6ed7f8b4eba34972eeb3301",
-   "branch": "claude/project-thread-n18hsm",
-   "updatedAt": "2026-12-28T14:39:16Z",
-   "createdAt": "2026-12-28T13:25:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgBF4YJcJmhT5tcRgPxEv7Yb"
-   }
-  },
-  {
-   "number": 21295,
-   "title": "Lean 4.35 port: endomorphism and category files (47 files)",
-   "stage": "draft",
-   "labels": [],
-   "head": "23eba1d650824f0c3b606ef51626114f1b09758e",
-   "branch": "claude/lean435-endo-categories-2026-12-28",
-   "updatedAt": "2026-12-28T14:37:51Z",
-   "createdAt": "2026-12-28T13:25:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEquQHTY8jweB8TgKNF1LCK"
    }
   },
   {
@@ -153,21 +177,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "167f368559a98c07a664b6eb594a9f2b1c879441",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T14:21:33Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -1598,27 +1607,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20084,
-   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
-   "stage": "ready",
-   "labels": [],
-   "head": "20d1bff502b08886faed508aa16d4ab14019f1ff",
-   "branch": "claude/half-power-last-three-2026-12-26",
-   "updatedAt": "2026-12-27T02:18:40Z",
-   "createdAt": "2026-12-26T16:58:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    },
    "checks": {
     "preflight": "ok",

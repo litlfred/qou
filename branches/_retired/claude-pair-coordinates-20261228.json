@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-pair-coordinates-20261228",
+  "branch": "claude/pair-coordinates-20261228",
+  "pr": 21246,
+  "prClosedAt": "2026-12-28T15:06:27Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T14:32:28Z",
+    "commit": "479dc8a542be90b072358ca9a9642a78e92f6dcc",
+    "base": "ff07d77cefacff22b61cf84cb42925cf4c96012e",
+    "builder": "agent"
+  }
+}
