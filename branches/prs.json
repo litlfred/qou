@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:02:41Z",
- "generatedBy": "preview-index.yml run 52199162331",
+ "generatedAt": "2026-12-28T01:09:18Z",
+ "generatedBy": "preview-index.yml run 52199954037",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,81 @@
   }
  },
  "prs": [
+  {
+   "number": 21104,
+   "title": "The first terms of the mass tower are not volumes: replace the false bridge conjecture",
+   "stage": "draft",
+   "labels": [],
+   "head": "d73805e147d296b691e990bfec688cc3239f3b64",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T01:07:53Z",
+   "createdAt": "2026-12-28T01:07:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21086,
+   "title": "Prove that the complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "3915a4d7778363a4226cfb93defbb0a1be33ba02",
+   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
+   "updatedAt": "2026-12-28T01:07:17Z",
+   "createdAt": "2026-12-27T23:53:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   }
+  },
+  {
+   "number": 21102,
+   "title": "Lie algebras of transitive groups on nearly K\u00e4hler 6-manifolds (Butruille, Theorem 1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "4443ac8e6fbbc2ae58d055b62545d9d2a33b7880",
+   "branch": "claude/project-thread-e5cdx0-nk18",
+   "updatedAt": "2026-12-28T01:07:08Z",
+   "createdAt": "2026-12-28T01:07:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
+   }
+  },
+  {
+   "number": 21101,
+   "title": "Correct the Garside volume claims (the closure is the Hopf link) and the faithfulness of the braid action",
+   "stage": "draft",
+   "labels": [],
+   "head": "7295c411c41dbfc2d91a99d4b1ee992d78a7e973",
+   "branch": "claude/garside-hopf-link-g0novz",
+   "updatedAt": "2026-12-28T01:05:53Z",
+   "createdAt": "2026-12-28T01:05:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21100,
+   "title": "ex:crossing-energy-trefoil: hadron binding on the pure-braid rule",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "df62ceee3b0061c2ed3de46cf415edf97fecf8f6",
+   "branch": "claude/hadron-binding-example-2026-12-28",
+   "updatedAt": "2026-12-28T01:02:43Z",
+   "createdAt": "2026-12-28T01:02:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
@@ -140,21 +215,6 @@
    "thread": {}
   },
   {
-   "number": 21086,
-   "title": "Prove that the complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
-   "stage": "draft",
-   "labels": [],
-   "head": "3915a4d7778363a4226cfb93defbb0a1be33ba02",
-   "branch": "claude/complex-volume-all-triangulations-2026-12-27",
-   "updatedAt": "2026-12-28T00:45:57Z",
-   "createdAt": "2026-12-27T23:53:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
    "number": 21096,
    "title": "Name the proton ratio as CAL 2 on the 11 other pages",
    "stage": "ready",
@@ -226,20 +286,6 @@
    "branch": "claude/thirteen-pages-g0novz",
    "updatedAt": "2026-12-28T00:30:48Z",
    "createdAt": "2026-12-27T23:06:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21073,
-   "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "701357b1e27400b0b1f494cdfb30906aaebb421c",
-   "branch": "claude/torus-links-hecke-trace-g0novz",
-   "updatedAt": "2026-12-28T00:26:51Z",
-   "createdAt": "2026-12-27T23:24:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -951,29 +997,6 @@
    "createdAt": "2026-12-26T13:05:58Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20591,
-   "title": "Stamp the F18 Higgs-doublet witness q0-independent (qou-2tcm small red 1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e740c2aaa49ca0e17b513fe7810ab35bfb188445",
-   "branch": "claude/precision-gates-small-reds-2026-12-27",
-   "updatedAt": "2026-12-27T11:25:49Z",
-   "createdAt": "2026-12-27T11:25:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRSdxwo7DTar8u7hwffdivF"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
