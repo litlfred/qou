@@ -6,6 +6,6 @@ export default remark({
   interprets: "def:phi-q-piece",
   uses: [
     "def:phi-q-piece",
-    "def:quantum-bloch-group",
+    "prop:short-smoothings-volume-zero",
   ],
 });

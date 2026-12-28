@@ -32,7 +32,7 @@
     "euler-product",
     "determinant"
   ],
-  "leanRef": "qou:IharaBass.Graph.ihara_euler_product",
+  "leanRef": "qou:IharaBass.euler_product",
   "text": "ihara-euler-product.md",
   "provenance": "authored"
 }

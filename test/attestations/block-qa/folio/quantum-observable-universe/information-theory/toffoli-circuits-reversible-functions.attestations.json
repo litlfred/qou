@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
         "evidence": "Compared with the Lean: item 1 = circuits_eq_top and circuits_eq_alternating; item 2 = extend_mem; item 3 = reversible_toffoli (two wires at 1, only gates with exactly two controls) and one_wire (one constant wire: f 0 = 0); item 4 = function_toffoli."
+      },
+      {
+        "field_hash": {
+          "md": "37873c64d29f",
+          "ts": "16bc3186d51e",
+          "lean": "fde81c26ad6b",
+          "lean_statement": "a60b9ab8f83e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b76772b59d84492717b85c061e5043863ab8685",
+        "evidence": "lean.ref names one theorem that states every item of the page, read conjunct by conjunct against the statement; compiled from source with axioms propext, Classical.choice, Quot.sound only. The narrative proof establishes the same items."
       }
     ]
   }

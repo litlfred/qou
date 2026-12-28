@@ -32,7 +32,7 @@
     "hecke-algebra",
     "branching"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MurphyContents.branching",
+  "leanRef": "qou:QOU.BraidKnot.MurphyContents.modular_branching_rule",
   "text": "modular-branching-rule.md",
   "provenance": "authored"
 }
