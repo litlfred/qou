@@ -8,6 +8,8 @@ $$
 
 the only input beyond $*(q) = q^{-1}$ is $*\bigl((q^2+1)^{-1}\bigr) = (q^{-2}+1)^{-1} = q^2 (q^2+1)^{-1}$. With it each entry of $*(S)$ equals the corresponding entry of $S - h$. For example, the top-left entry becomes $-q \cdot q^2 (q^2+1)^{-1} = -q^3/(q^2+1)$, and $-q^{-1}/(q^2+1) - h = -q^3/(q^2+1)$ as well. So $*(S) = S^{-1}$.
 
+The generators satisfy the relations of $H_4(q)$, so $\rho$ is a representation: the quadratic relation is the one above, and the two braid relations and the commutation of $\sigma_1$ with $\sigma_3$ are identities between products of these $2 \times 2$ matrices, checked entry by entry with $q\,q^{-1} = 1$ and $(q^2+1)(q^2+1)^{-1} = 1$. The same check on $(3,1)$ and $(2,1,1)$ also uses the inverse of $q^4+q^2+1$.
+
 The reason it works is that $*$ exchanges the two eigenvalues of $S$ with those of $S^{-1}$. It sends $q$ to $q^{-1}$ and $-q^{-1}$ to $-q$, and the seminormal entries are built from $q$ in a way that $*$ carries into the same formulas for $S^{-1}$.
 
 **From generators to words.** Write $*$ on matrices entry by entry. It is multiplicative, $*(AB) = *(A)\,*(B)$, because $*$ is a ring map. Then $*(\rho(\sigma_i)) = \rho(\sigma_i)^{-1} = \rho(\bar\sigma_i)$, and $*(\rho(\sigma_i^{-1})) = \rho(\sigma_i) = \rho(\bar{\sigma_i^{-1}})$. Both sides of $*(\rho(w)) = \rho(\bar w)$ are multiplicative in $w$, so they agree on every word.

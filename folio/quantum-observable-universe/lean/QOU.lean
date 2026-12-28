@@ -16812,11 +16812,13 @@ import MathlibExt.TwistedDual
 import MathlibExt.FreeFiniteDual
 import HeckeTemperleyLieb.MarkovQuotientWeakCounit
 import HeckeTemperleyLieb.ProductCrossingEveryItem
+import HeckeTemperleyLieb.TLRectFibreFusionEveryItem
 import BraidKnotOctonion.BraidMassTrace
 import BraidKnotOctonion.BringThetaOrbits
 import BraidKnotOctonion.ColourPointEveryItem
 import BraidKnotOctonion.ConfinementLevelOfBlocks
 import BraidKnotOctonion.QuantumTraceWeakCounit
+import BraidKnotOctonion.TransferCommutesEveryItem
 import MathlibExt.CategoricalTime
 import MathlibExt.InvariantQuadraticFormZeroSum
 import MathlibExt.QuantumDecuplet

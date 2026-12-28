@@ -5,7 +5,7 @@ export default proposition({
   title: "Fusion rule with semisimplicity: the two-strand centraliser is R × R",
   proofs: ["prf:fusion-rule-semisimple"],
   lean: {
-    ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_of_monoidal_fibre",
+    ref: "qou:QOU.HeckeTemperleyLieb.TLRectFibre.fusion_every_item",
     validation: "leanok",
   },
   uses: [
@@ -15,6 +15,7 @@ export default proposition({
   ],
   tags: ["fusion", "temperley-lieb", "semisimple", "conditional"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.HeckeTemperleyLieb.TLRectFibre.fusion_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21255." },
     {
       kind: "status",
       date: "2026-12-23",
