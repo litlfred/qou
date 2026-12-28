@@ -44,6 +44,7 @@ trace of a *different* element, the monotone reordering.
   = h\,\sigma_0\sigma_1\sigma_0 + \sigma_1\sigma_0$, so
   $\mathrm{tr}_M = h(hz^2 + z) + z^2$, while the grouped product is
   $(hz + 1)^2$. The trace minus the grouped product is
-  $z^2 - hz - 1 = -(q^4 + q^2 + 1)/(q^2 + 1)^2 \neq 0$. The same value
+  $z^2 - hz - 1 = -(q^4 + q^2 + 1)/(q^2 + 1)^2$, which is nonzero
+  unless $q^4 + q^2 + 1 = 0$. The same value
   follows from the Wedderburn weights $y_{(3)}$, $y_{(2,1)}$ and the
   seminormal $(2,1)$ representation. $\square$

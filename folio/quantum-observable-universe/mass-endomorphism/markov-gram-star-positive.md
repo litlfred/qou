@@ -19,8 +19,9 @@ $\varphi_\lambda(a) = 0$ for every $\lambda$ with $y_\lambda > 0$.*
 
 **Positivity is a block computation, not a measurement**
 
-Wedderburn decomposes $H_3(q)$ into matrix algebras, one per partition, and the
-Markov trace acts on the block of $\lambda$ as $y_\lambda$ times the matrix trace.
+$H_3(q)$ maps to matrix algebras, one per partition (an isomorphism when $[2]_q$ and
+$[3]_q$ are units), and the Markov trace is the sum over $\lambda$ of $y_\lambda$ times the
+matrix trace on the block of $\lambda$.
 The star form therefore splits as
 
 $$
@@ -31,7 +32,8 @@ $$
 and in an orthonormal basis of the block $M_d$ the trace $\mathrm{tr}(AA^{*})$ is the sum of the
 squares of the matrix entries. No square root is needed: in the seminormal basis of $(2,1)$ the star
 is the adjoint for the diagonal form $\mathrm{diag}(1, 1 - [2]_q^{-2})$, whose entries are positive, and
-the trace is a sum of squares with weights $1$ and $1 - [2]_q^{-2}$. A nonnegative combination of sums of squares is
+the trace is a sum of squares: the diagonal entries of the matrix of $a$ with weight $1$, and
+the upper right entries of the matrices of $a$ and of $a^*$ with weight $1 - [2]_q^{-2}$. A nonnegative combination of sums of squares is
 nonnegative, and it vanishes only when every block with $y_\lambda > 0$ vanishes.
 This is the second statement. At $z = q^3/(q^2+1)$ the [three-strand weights](#prop:h3-markov-wenzl-weights) of $(3)$ and $(2,1)$
 are positive and the weight of $(1^3)$ is zero, and the one-dimensional kernel of the

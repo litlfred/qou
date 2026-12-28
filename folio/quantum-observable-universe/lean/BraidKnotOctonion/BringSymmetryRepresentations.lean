@@ -10,9 +10,8 @@ import Mathlib.Data.Fintype.Perm
 # The fourteen irreducible representations of `S₅ × C₂` by integer tables
 
 Four representations of `S₅` of degrees `1, 4, 5, 6` are given by integer tables for the four Coxeter
-generators: the trivial one, the permutations of five points modulo the constants, the permutations of six
-points modulo the constants (through the exotic action of `S₅` on six points), and the exterior square of
-the second. Twisting by the sign of `S₅` and by the sign of `C₂` gives fourteen representations `rep i`
+generators: the trivial one, the vectors with coordinate sum `0` on five points, the vectors with coordinate
+sum `0` on six points (through the exotic action of `S₅` on six points), and the exterior square of the second. Twisting by the sign of `S₅` and by the sign of `C₂` gives fourteen representations `rep i`
 over every commutative ring.
 
 * `isConj_classRep`: every element is conjugate to exactly one of fourteen elements `classRep j`.
