@@ -6,7 +6,8 @@ import QOU.LiftingDescent.FormalGroupLaw
 4.1.1.5 of the thesis asks for `inv` with `ev ∘ F(x, inv(x)) = 0`, evaluation at `0`. That is the
 constant coefficient of `F(x, inv(x))`, which vanishes for **every** tuple `inv` without
 constant term (`printedInverseCondition_vacuous`). The intended condition is
-`F(x, inv(x)) = 0` as power series (`IsInverse`).
+`F(x, inv(x)) = 0` as power series (`IsInverse`); with it there is exactly one inverse
+(`FormalGroups.existsUnique_inverse`).
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, Def. 4.1.1.5.
 -/
