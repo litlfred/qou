@@ -14,7 +14,7 @@ export default proposition({
     "golden-octet",
   ],
   lean: {
-    ref: "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement",
+    ref: "qou:QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_every_item",
     validation: "not_checked",
   },
   uses: [
@@ -22,6 +22,7 @@ export default proposition({
     "prop:bar-t-duality-aether",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21300." },
     {
       kind: "caveat",
       date: "2026-11-29",

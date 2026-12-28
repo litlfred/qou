@@ -59,3 +59,7 @@ $$
 $$
 
 over $\mathbb{Q}(i)$, where $P(z) = z^4 - 3z^2 + 1$ is the quartic of the golden quartet.
+
+**Which orbits are free.** The orbit of $q \in \mathbb{C}^\times$ has eight elements exactly when $q^8 \neq 1$, and this holds for $q = \varphi$.
+
+**In a commutative group.** Let $G$ be a commutative group and $\zeta \in G$ with $\zeta^n = 1$. Then $u \mapsto \zeta u$ and $u \mapsto u^{-1}$ define an action of the dihedral group of order $2n$ on $G$. It is faithful exactly when $\zeta$ has order $n$ and some $u \in G$ has $u^2 \neq 1$. If $\zeta$ has order $n$, the orbit of $u$ is free exactly when $u^2$ is not a power of $\zeta$. The case above is $G = \mathbb{C}^\times$, $\zeta = i$, $n = 4$.

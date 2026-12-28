@@ -5699,6 +5699,7 @@ import QOU.Nuclear.TwoRowContentSum
 import QOU.Nuclear.TwoRowFrobeniusPullbackWeights
 import QOU.Nuclear.TwoRowRootsAndAugmentation
 import QOU.Nuclear.TwoRowSpinDuality
+import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TypeBHiggsPoleSplit
 import QOU.Nuclear.UDeformFamilyPruning
 import QOU.Nuclear.URungCasoratianAndH4Leakage
@@ -16808,6 +16809,7 @@ import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
 import QOU.Core.ParameterOrdered
+import QOU.Core.QHankelInversionEveryItem
 import MathlibExt.Electrical.ElectricalBraidStatements
 import MathlibExt.Electrical.OhmEveryItem
 import CompactQuantumMetrics.BringCanonicalRing.Statement
@@ -16910,6 +16912,9 @@ import QOU.Transcendental.MathlibExt.DiagonalOperator.CompactResolvent
 import QOU.Transcendental.MathlibExt.DiagonalOperator.Sobolev
 import MathlibExt.DiagonalOperator.QFourier
 import MathlibExt.GroupTheory.SymmetricSignCharacter
+import MathlibExt.GoldenRing.Quartet
+import MathlibExt.GroupTheory.DihedralTranslationInversion
+import MathlibExt.EllipticCurve.DescartesBarDuality
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierSummable
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierConstant
 import QOU.Transcendental.MathlibExt.DiagonalOperator.QFourierModel
