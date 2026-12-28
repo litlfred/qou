@@ -1,0 +1,43 @@
+---
+# qou-qilp
+$schema: bean/1.0.0
+title: 'q-ILP for particle interactions: terms, constraints, strands, and the quantum pressure'
+status: todo
+type: feature
+priority: high
+tags:
+    - q-ilp
+    - interactions
+created_at: 2026-12-28T04:20:00Z
+updated_at: 2026-12-28T04:20:00Z
+parent: qou-f2xg
+---
+
+Work item asked for by litlfred, 2026-12-28 04:14Z: *"should be workitem on this or in corpus. was work to fix up the q-ILP terms/constrains and strands for better particle interactions."*
+
+One place for the open q-ILP work on particle interactions. Before this bean, the items were spread over issues and PRs and no bean tracked them.
+
+## Already done (corpus)
+- `def:fixed-strand-q-ilp`: a fixed number of strands, inactive and active pairs, and a one-strand neutrino. PR #20738, Lean `QOU/StandardModel/FixedStrandQILP.lean`, audit `docs/audits/2026-12-27-q-ilp-with-a-fixed-number-of-strands.md`.
+- Active pairs and the order of the nucleon's states: PR #20875.
+- Bond split under the q-ILP cost order: PR #20832 (bean qou-6ldx).
+- q-ILP partition function and crystal limit: `def:q-ilp-crystal-limit`, `ConfinementILPPartition.lean`.
+- Twist-exponent cost for the reading-3 ILP: PR #14301.
+
+## Open
+- [ ] Issue #20592, "Put the vertex operators through the q-ILP":
+  - state each vertex operator's insertion as a q-ILP;
+  - fold W, Z, the Higgs and the gluon pair as tetrahedra;
+  - prove or refute least action of the q-ILP braid in a stated class;
+  - link the T(3,5) insertion and the matrix Δ_β.
+- [ ] **Quantum pressure in the q-ILP** (issue #21165, PR #21166, Lean `QOU/FluidDynamics/WickStepPressure.lean`):
+  - Today the cost has no pressure term.
+  - At each Wick step the pressure between linked components changes exactly when their Reeb weights differ. This is proved.
+  - Open choice for the owner: where the pressure goes in the cost.
+    - In the action (third component): it can only reorder states already tied on crossings and active pairs (proved, `tie_of_order_change`).
+    - As a first-class term: it would change ground states.
+  - Open: which Reeb weight a linked component carries.
+- [ ] A q-ILP solver that evaluates the action, so the per-step pressure can be scored. No producer has one yet.
+
+## Done when
+Every open box above is either proved, refuted with its scope, or put to the owner as a decision.
