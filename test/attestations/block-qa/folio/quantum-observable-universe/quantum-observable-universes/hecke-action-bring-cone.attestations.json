@@ -23,6 +23,22 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/BringsSurface/DemazureLusztigBring.lean, MathlibExt/MvPolynomialSubRegular.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. Any commutative ring: DL_poly, T_add, T_esymm_mul (item 1), T_quadratic, T_braid, T_far_comm (item 2, in the localisation, disc_mem_nonZeroDivisors), T_symmIdeal and T_bringIdeal (item 3), T_classical (item 4)."
+      },
+      {
+        "field_hash": {
+          "md": "cd38642ed703",
+          "ts": "7ce05e78c491",
+          "lean": "4aaf61477dca",
+          "lean_statement": "3eefd669079c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89af11ab449ff4cbb24a8304e5cd226571e8f957",
+        "evidence": "Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines"
       }
     ]
   }

@@ -5,5 +5,5 @@ export default proof({
   of: "prop:fibre-functor-cube-no-singlet",
   title: "Proof that no fibre functor gives the singlet",
   uses: ["prop:fibre-functor-cube-no-singlet"],
-  lean: { ref: "qou:QOU.HeckeTemperleyLieb.FormFibre.rank_summand" },
+  lean: { ref: "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functor_cube_no_singlet" },
 });
