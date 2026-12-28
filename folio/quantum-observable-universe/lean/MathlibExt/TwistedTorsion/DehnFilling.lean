@@ -27,6 +27,8 @@ boundary map between them is `1 - c`, for the core `c`. So the torsion of the su
 
   `det (1 - B)₀₀ / (det (1 - X₀) ∏ⱼ det (1 - cⱼ))`.
 
+The file `SurgeryComplex` has the chain complex and proves that this quotient is its torsion.
+
 **The sign.** Each `det (1 - cⱼ)` changes by the sign `(-1) ^ d` under duality, where `d` is the rank of the module. A
 component of the link gives the same sign. So the filled components cancel, and `((-1) ^ d) ^ b` is left, where `b` is
 the number of boundary tori.
@@ -367,16 +369,17 @@ noncomputable def surgeryTorsion {w : Word n} {x : Fin (n + 1) → G} (F : Filli
     ∏ j, LinearMap.det (1 - (scaledAd (tUnit k ^ (φ (F.core j)).toAdd)
       (SL2.map (algebraMap k (RatFunc k)) (ρ (F.core j))) : Module.End (RatFunc k) (Fin 3 → RatFunc k)))
 
-/-- The powers of `t`. -/
-private noncomputable def power (φ : G →* Multiplicative ℤ) : G →* (RatFunc k)ˣ := (zpowersHom _ (tUnit k)).comp φ
+/-- The powers `t ^ φ(g)` of the variable. -/
+noncomputable def tPower (φ : G →* Multiplicative ℤ) : G →* (RatFunc k)ˣ := (zpowersHom _ (tUnit k)).comp φ
 
-private theorem power_inv (φ : G →* Multiplicative ℤ) : (power φ⁻¹ : G →* (RatFunc k)ˣ) = (power φ)⁻¹ :=
-  MonoidHom.ext fun g => by simp [power, zpowersHom_apply]
+theorem tPower_inv (φ : G →* Multiplicative ℤ) : (tPower φ⁻¹ : G →* (RatFunc k)ˣ) = (tPower φ)⁻¹ :=
+  MonoidHom.ext fun g => by simp [tPower, zpowersHom_apply]
 
-private theorem surgeryTorsion_eq {w : Word n} {x : Fin (n + 1) → G} (F : Filling w x J) (ρ : G →* SL2 k)
+/-- The torsion as a quotient. -/
+theorem surgeryTorsion_eq {w : Word n} {x : Fin (n + 1) → G} (F : Filling w x J) (ρ : G →* SL2 k)
     (φ : G →* Multiplicative ℤ) : surgeryTorsion F ρ φ =
-      surgeryNumerator w x (power φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) /
-        surgeryDenominator F (power φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) := by
+      surgeryNumerator w x (tPower φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) /
+        surgeryDenominator F (tPower φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) := by
   rw [surgeryTorsion, adjointTorsion, div_div]
   rfl
 
@@ -395,8 +398,8 @@ private theorem factor_ne_zero {m : ℕ} (hm : 0 < m) (g : SL2 k) :
   rw [map_sub, map_pow, map_add, map_ofNat] at h
   exact h
 
-private theorem det_power_ne_zero {φ : G →* Multiplicative ℤ} {g : G} (hg : φ g ≠ 1) (ρ : G →* SL2 k) :
-    LinearMap.det (1 - (adjointRep (power φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) g :
+theorem det_tPower_ne_zero {φ : G →* Multiplicative ℤ} {g : G} (hg : φ g ≠ 1) (ρ : G →* SL2 k) :
+    LinearMap.det (1 - (adjointRep (tPower φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) g :
       Module.End (RatFunc k) (Fin 3 → RatFunc k))) ≠ 0 := by
   have hj0 : (φ g).toAdd ≠ 0 := fun h => hg (Multiplicative.toAdd.injective h)
   show LinearMap.det (1 - ((scaledAd (tUnit k ^ (φ g).toAdd) (SL2.map (algebraMap k (RatFunc k)) (ρ g)) :
@@ -408,10 +411,10 @@ private theorem det_power_ne_zero {φ : G →* Multiplicative ℤ} {g : G} (hg :
   · exact fun h => factor_ne_zero (by omega) (ρ g) (flip_step (unit_cancel (tUnit k) m) h)
 
 private theorem power_cancel (φ : G →* Multiplicative ℤ) (g : G) :
-    (RatFunc.X : RatFunc k) ^ (-((φ g).toAdd * 3)) * ((power φ g : (RatFunc k)ˣ) : RatFunc k) ^ 3 = 1 := by
+    (RatFunc.X : RatFunc k) ^ (-((φ g).toAdd * 3)) * ((tPower φ g : (RatFunc k)ˣ) : RatFunc k) ^ 3 = 1 := by
   have h1 : ((tUnit k ^ (-((φ g).toAdd * 3)) : (RatFunc k)ˣ) : RatFunc k) = RatFunc.X ^ (-((φ g).toAdd * 3)) :=
     Units.val_zpow_eq_zpow_val (tUnit k) _
-  have h2 : (power φ g : (RatFunc k)ˣ) ^ 3 = tUnit k ^ ((φ g).toAdd * 3) := (zpow_mul (tUnit k) (φ g).toAdd 3).symm
+  have h2 : (tPower φ g : (RatFunc k)ˣ) ^ 3 = tUnit k ^ ((φ g).toAdd * 3) := (zpow_mul (tUnit k) (φ g).toAdd 3).symm
   rw [← h1, ← Units.val_pow_eq_pow_val, h2, mul_comm]
   exact unit_cancel (tUnit k) _
 
@@ -425,7 +428,7 @@ homomorphism `φ` to the integers is not trivial on the meridian of the first st
 For `b = 0` the manifold is closed and the sign is `1`.
 
 Cited result: arxiv-0906.1500v4#theorem:14 (part; missing: that every three-manifold with toral boundary is a surgery on a
-closed braid, and that the quotient of determinants is the torsion of its chain complex) -/
+closed braid, with the cell structure of `SurgeryComplex`) -/
 theorem surgeryTorsion_inv (h2 : (2 : k) ≠ 0) {w : Word n} {x : Fin (n + 1) → G} (hx : acts w x = x)
     (F : Filling w x J) (ρ : G →* SL2 k) (φ : G →* Multiplicative ℤ) (h0 : φ (x 0) ≠ 1)
     (hc : ∀ j, φ (F.core j) ≠ 1) :
@@ -433,15 +436,15 @@ theorem surgeryTorsion_inv (h2 : (2 : k) ≠ 0) {w : Word n} {x : Fin (n + 1) �
   have h2' : (2 : RatFunc k) ∈ nonZeroDivisors (RatFunc k) := mem_nonZeroDivisors_of_ne_zero (by
     have h := RatFunc.algebraMap_ne_zero (K := k) (Polynomial.C_ne_zero.2 h2)
     rwa [show Polynomial.C (2 : k) = 2 from map_ofNat _ 2, map_ofNat] at h)
-  obtain ⟨g, hg⟩ := surgery_duality_adjoint h2' hx F (power φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ)
+  obtain ⟨g, hg⟩ := surgery_duality_adjoint h2' hx F (tPower φ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ)
   have hD : ∀ {ψ : G →* Multiplicative ℤ}, ψ (x 0) ≠ 1 → (∀ j, ψ (F.core j) ≠ 1) →
-      surgeryDenominator F (power ψ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) ≠ 0 := fun h0 hc =>
-    mul_ne_zero (det_power_ne_zero h0 ρ) (Finset.prod_ne_zero_iff.2 fun j _ => det_power_ne_zero (hc j) ρ)
+      surgeryDenominator F (tPower ψ) ((SL2.map (algebraMap k (RatFunc k))).comp ρ) ≠ 0 := fun h0 hc =>
+    mul_ne_zero (det_tPower_ne_zero h0 ρ) (Finset.prod_ne_zero_iff.2 fun j _ => det_tPower_ne_zero (hc j) ρ)
   have hD1 := hD h0 hc
   have hD2 := hD (ψ := φ⁻¹) (by simpa using h0) fun j => by simpa using hc j
   refine ⟨-((φ g).toAdd * 3), ?_⟩
-  rw [surgeryTorsion_eq, surgeryTorsion_eq, power_inv]
-  rw [power_inv] at hD2
+  rw [surgeryTorsion_eq, surgeryTorsion_eq, tPower_inv]
+  rw [tPower_inv] at hD2
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact div_step hg (power_cancel φ g) (mul_inv_cancel₀ hD1) (mul_inv_cancel₀ hD2)
 
