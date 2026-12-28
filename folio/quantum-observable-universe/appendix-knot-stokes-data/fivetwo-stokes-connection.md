@@ -34,7 +34,7 @@ The two sides belong to opposite half planes. The integrand of $J'(b'; 0)$ does 
 
 **Known results**
 
-Garoufalidis, Gu and Mariño found $S^{+}(q)$ in their study of the Borel sums of the perturbative series of $5_2$ \cite{garoufalidis-gu-marino2023peacock}. The bilinear expression of a state integral in $q$-series and $\tilde q$-series is due to Garoufalidis and Kashaev \cite{garoufalidis2013}. The proof here includes all constants.
+The bilinear expression of $J(b; 0)$ in $q$-series and $\tilde q$-series is due to Garoufalidis and Kashaev \cite{garoufalidis2013}. Garoufalidis, Gu and Mariño \cite{garoufalidis-gu-marino2023peacock} extend it to integer shifts of $\zeta$, and they note that these integrals are entire functions of the shift. They obtain $S^{+}(q)$ in another way: they compare the $q$-series with numerical Borel sums of the perturbative series of $5_2$ as $\tau \to 0$. The theorem starts from the integrals and uses no Borel sums. Its proof includes all constants.
 
 **Non-claims**
 
