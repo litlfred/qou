@@ -5,5 +5,5 @@ export default proof({
   of: "prop:twisted-dolbeault-square",
   title: "Proof: The curvature term of a twisted Dolbeault operator on a surface",
   uses: ["prop:twisted-dolbeault-square"],
-  lean: { ref: "qou:MathlibExt.DolbeaultTwist.two_dolbeaultDirac_sq" },
+  lean: { ref: "qou:MathlibExt.DolbeaultTwist.twisted_dolbeault_square" },
 });
