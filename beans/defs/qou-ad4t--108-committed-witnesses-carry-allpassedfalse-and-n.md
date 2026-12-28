@@ -573,3 +573,14 @@ Next: remaining ad4t reds from /tmp/reds.tsv (excluding the a-K group and the qb
 
 ## 2026-12-28 group claimed (thread "Drain stability beans, slice 1 of 5")
 Slice 1 takes the 14 reds outside the claimed folders: computations/{alpha_em, habiro (3), meson, nuclear (4), phase5 (4), substrate}. Method is the same as the other slices: re-run on the branch (merged with main), then classify each as honest red, stale or bug. Plain bugs go to PR #20831; value changes go to the owner.
+
+## 2026-12-28 last unclaimed group of 14: outcome (slice 1, PR #20831)
+- Fixed: phase1c proton H3 decomposition (`7819b10b5e`). Path bug after the move to phase5/; now exactly the Lean form. Green.
+- Converted: blocked and two-sided quasiparticle Q_β (`c2ed5ce4d9`). P1 is recorded as a verdict through `preregistered_outcome.record_outcomes`. PRECISION FLAG: arm values differ by up to 3.8e-13 relative between identical runs, so a float64 step sits in the producer cone. Not yet traced.
+- Left red, expected negatives with a single assertion each (converting them would make the witness hollow per witness_hollowness_audit): habiro x3, phase2c `q_deformation_improves`, phase3 `h2_cancellation_extends`. habiro_normalization_bridge also compares via float().
+- Left red, intentional: wlambda `qplancherel_sum_dq2_eq_qfact` (source says "Do not 'fix' it").
+- Need an owner or author call, because each changes a checked value:
+  1. alpha_em V3: range check wants q15 in (0.6, 0.65), but the root search runs on [3, 4] and finds 3.732. Convention change, or a wrong window?
+  2. meson binding_cut_entropy `overshoot_band_lower_edge`: hardcoded 1.6878, but min ratio is now -0.0351 (W2 born-deuteron weighting went negative). A1 `no_derived_weighting_reaches_ame` computes 1, because W2 E0*S_vN is below B_AME by being negative.
+  3. phase2 m_e Hecke `approach_C_path_a_lands_at_minus_m_e`: path_a ratio 0.9855 against 1835.15 (-9.99e8 ppb). The witness `finding` text ("hits to ~470 ppb") is stale; the placeholder values it relied on have changed.
+  4. dn2m stage20 mw24/mw98: the producer reads `QOU_DN2M_S8_DIR`, default `/tmp/s19`, so it cannot be reproduced from the repo. The inputs need committing or pinning.
