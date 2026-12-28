@@ -1,19 +1,19 @@
 Above an energy $M_R$ the gauge group is $\mathrm{SU}(3) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L}$, and the Higgs field is [the pair of doublets on the sets of isospin strands](#prop:higgs-pair-on-strand-sets):
 
 1. $H_L$ lives on $\Lambda^1 V$, $H_R$ on $\Lambda^0 V \oplus \Lambda^2 V$, and there is no bidoublet;
-2. their potential does not change when $H_L$ and $H_R$ are exchanged;
+2. this gauge group is what is left of $\mathrm{SO}(10)$ after a condensate that separates only [the colour-free sets of strands from the others](#prop:colour-free-projector);
 3. $H_R$ condenses in the empty set at the energy $M_R$, and the mass term of $H_L$ is negligible there.
 
-Then, by [the proposition on the flat direction](#prop:swap-pair-flat-direction) and at tree level, $M_R$ is the energy at which the self-coupling of the light Higgs doublet vanishes. No exponent and no further number enters.
+By point 2 the conjugate exchange is a symmetry that is left over, if nothing else breaks $\mathrm{SO}(10)$ above $M_R$. So the potential of the pair does not change when $H_L$ and $H_R$ are exchanged. Then, by [the proposition on the flat direction](#prop:swap-pair-flat-direction) and at tree level, $M_R$ is the energy at which the self-coupling of the light Higgs doublet vanishes. No exponent and no further number enters.
 
-**What supports it.** If the Higgs field takes values in all of $\Lambda^\bullet V$, it contains the partner of the doublet. The exchange can come from an $\mathrm{SO}(10)$ gauge symmetry, by [the conjugate exchange](#prop:higgs-pair-on-strand-sets). [The gauge norms](#prop:left-right-one-coupling) with one strand symmetry, $p\sum_i x_i y_i$, are unchanged by it. The empty set is neutral for exactly the charges that add up to zero over the strands. The mechanism itself is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}. The strand sets are the new part.
+**What supports it.** If the Higgs field takes values in all of $\Lambda^\bullet V$, it contains the partner of the doublet. The condensate in point 2 leaves the left--right group with the exchange and nothing else, and it separates the pair from the coloured states of the same half. [It can be a local minimum](#rem:colour-free-condensate-potential) of an invariant potential. [The gauge norms](#prop:left-right-one-coupling) with one strand symmetry, $p\sum_i x_i y_i$, are unchanged by the exchange. The empty set is neutral for exactly the charges that add up to zero over the strands. The mechanism itself is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}. The strand sets are the new part.
 
 **What is not derived.**
 
-- That the left--right stage exists.
+- The $\mathrm{SO}(10)$ symmetry, and that it is broken by a field in its $210$-dimensional representation. These replace the exchange symmetry as a premise. The left--right group alone does not supply the exchange symmetry.
+- That the pair is light. The condensate separates its mass from that of the coloured states, but one coefficient must still be adjusted to make it small.
 - That the Higgs field fills all of $\Lambda^\bullet V$. The part $\Lambda^1 V$ alone is a representation of the gauge group too.
 - That the Higgs field is a set of strands. The named choices :refterm[N12]{#named-choice-n12} and :refterm[N46]{#named-choice-n46} place the doublet in $V$, as a strand of the bidoublet. That is the other reading, a strand with its dual, and this conjecture departs from it. The other reading gives a gauged bidoublet, as in row `F6` of the [named choices](#sec:introduction-named-choices), and no condition on $M_R$. Under this conjecture [the bidoublet vacuum](#def:higgs-bidoublet-vacuum) is only the custodial form of the one light doublet.
-- The exchange symmetry of the potential. The left--right gauge group does not supply it. An $\mathrm{SO}(10)$ gauge symmetry can, if its breaking leaves the exchange intact, and that breaking is not derived here.
 - Why the pair is a boson. $H_R$ sits on the empty set and the set of two strands, and the matter states $\nu^c$ and $e^c$ sit on the same sets.
 - The fermion masses. The product of a left and a right matter doublet needs both $H_L$ and $H_R$ to form an invariant. So every quark and lepton mass, the top's included, comes from an operator of dimension five or more.
 
