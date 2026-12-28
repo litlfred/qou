@@ -16571,7 +16571,6 @@ import QOU.BraidsAndKnots.FibreFPdimTypeA
 import QOU.BraidsAndKnots.FlavourSplitBarParity
 import QOU.BraidsAndKnots.FlavourSplitThreeChannelWeight
 import QOU.BraidsAndKnots.FlowSolution
-import QOU.BraidsAndKnots.GeomUniversalityRefutation
 import QOU.BraidsAndKnots.HeckeASEPMultiState
 import QOU.BraidsAndKnots.HeckeCharacterTableDet
 import QOU.BraidsAndKnots.HeckeFoldHalfTwist
@@ -16595,7 +16594,6 @@ import QOU.BraidsAndKnots.KeystoneWLambdaContinuation
 import QOU.BraidsAndKnots.KeystoneWLambdaPhysicalBlocks
 import QOU.BraidsAndKnots.KnotComplement
 import QOU.BraidsAndKnots.LengthSpectralSequenceH3H4Obstruction
-import QOU.BraidsAndKnots.Li2qPhiqBarSymmetrization
 import QOU.BraidsAndKnots.LinkCarrierB3Bridge
 import QOU.BraidsAndKnots.LongTranspositionTrace
 import QOU.BraidsAndKnots.MasbaumHabiroExpansion
@@ -16850,7 +16848,6 @@ import QOU.MassTheory.MTower.SlotStatisticSwap
 import QOU.MassTheory.MTower.SlotTransport
 import QOU.MassTheory.MTower.VermaWeightFromBar
 import QOU.MassTheory.MassDescentAtomReadout
-import QOU.MassTheory.MassEndomorphismTrivial
 import QOU.MassTheory.MatterTraceWeightVector
 import QOU.MassTheory.MaxContactSimplex
 import QOU.MassTheory.MergeComponentAdditivity
@@ -16944,7 +16941,6 @@ import QOU.MassTheory.archimedean_braid_structure
 import QOU.MassTheory.archimedean_hartree_derivation
 import QOU.MassTheory.beta_decay_transfer_matrix
 import QOU.MassTheory.bohr_radius_categorical
-import QOU.MassTheory.borromean_hopf_energy_crossover
 import QOU.MassTheory.cat_descended_is_base_mass
 import QOU.MassTheory.cat_eigenspace_decomposition
 import QOU.MassTheory.cat_transient_localises_blowup
@@ -17460,7 +17456,6 @@ import QOU.BraidsAndKnots.QBetaHabiroGeneratorRigidity
 import QOU.BraidsAndKnots.RationalAssociator.HexagonRigidity
 import QOU.BraidsAndKnots.RationalAssociator.NaturalDenominatorsTen
 import QOU.BraidsAndKnots.RationalAssociator.U4NormalFormSort
-import QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume
 import QOU.BraidsAndKnots.ReebChiralitySeparation
 import QOU.BraidsAndKnots.RootOfUnityMTCTruncation
 import QOU.BraidsAndKnots.SixTermPerDerivationWeights
@@ -17469,7 +17464,6 @@ import QOU.BraidsAndKnots.SymmetricCrystalPairProduction
 import QOU.BraidsAndKnots.Term6BindingDensity
 import QOU.BraidsAndKnots.Vassiliev
 import QOU.BraidsAndKnots.e_infinity_identifications
-import QOU.BraidsAndKnots.geom_yekutieli_alignment
 import QOU.BraidsAndKnots.recursive_atom_atlas
 import QOU.BraidsAndKnots.tmli_constituent_composite_agreement
 import QOU.BraidsAndKnots.volume_perturbation
@@ -17629,7 +17623,6 @@ import QOU.MassTheory.chirality_residue_mass_term
 import QOU.MassTheory.confinement_categorical
 import QOU.MassTheory.knot_operator_selection
 import QOU.MassTheory.spectrahedral_phase_collapse
-import QOU.MassTheory.yekutieli_leading_coefficient
 import QOU.Nuclear.BlochFiveTerm
 import QOU.Nuclear.BondStrandDecay
 import QOU.Nuclear.ContinuumECatIntraNucleonEM
