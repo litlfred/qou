@@ -193,6 +193,7 @@ export default chapter({
         "colour-free-projector-proof",
         "colour-free-condensate-potential",
         "higgs-pair-scale",
+        "higgs-pair-fermion-masses",
         "higgs-pair-scale-comparison",
         "stokes-area-on-bring",
         "stokes-area-on-bring-proof",
