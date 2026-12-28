@@ -7549,6 +7549,7 @@ import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.Bridges.Periods.MZVPeriodConjecture
 import QOU.Transcendental.BringsSurface.CartanAbelianisation
+import QOU.Transcendental.BringsSurface.CartanExpKernel
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.RiemannHypothesis50a1OfPersistence
