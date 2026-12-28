@@ -46,8 +46,7 @@ content is the mass-factorisation hypothesis of the three-calibration
 discipline. What the walk above shows is
 that the assumption is **consistent with** the chain as far as the chain is
 realised.
-The open step along the chain,
-the [phi-q-tower-jsj-bridge](#rem:phi-q-tower-jsj-bridge),
-does not affect the dimensional-discipline statement: every step
-that *is* realised respects $m_e^a m_\pi^c \cdot \mathbb{Q}(q_0)$
-homogeneity, and any future closure of the chain inherits this.
+The chain does not pass through hyperbolic volumes at the tower step:
+[the first terms of the tower are not volumes](#prop:short-smoothings-volume-zero).
+Every step that *is* realised respects $m_e^a m_\pi^c \cdot \mathbb{Q}(q_0)$
+homogeneity.
