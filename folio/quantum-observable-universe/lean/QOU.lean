@@ -2801,6 +2801,7 @@ import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.BraidsAndKnots.FreeProductWords
 import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 import QOU.BraidsAndKnots.FuchsianFormal
+import QOU.BraidsAndKnots.FullTurnReversal
 import QOU.BraidsAndKnots.GBSpectralSequenceConvergence
 import QOU.BraidsAndKnots.GBSpectralSequenceDSquared
 import QOU.BraidsAndKnots.GBSpectralSequenceE1
@@ -3156,6 +3157,7 @@ import QOU.BringsSurface.DirectionSphere
 import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
 import QOU.BringsSurface.BringsSurfaceRoot
+import QOU.BringsSurface.MISWAbelianisationDiscrete
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
@@ -6083,6 +6085,8 @@ import QOU.PreTranscription.TraceMonoid.Prefix
 import QOU.PreTranscription.TraceMonoid.Site
 import QOU.QBeta.ClaspTrace
 import QOU.QBeta.HabiroDigitExpansion
+import QOU.QBeta.LadderKernelConstraints
+import QOU.QBeta.QDifferenceLadder
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.BringSharedCircle
 import QOU.QuantumGroup.CayleyArgWrap
@@ -7944,6 +7948,7 @@ import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.Bridges.Periods.ZetaPeriodConjecture
 import QOU.Transcendental.Bridges.Periods.MZVPeriodConjecture
 import QOU.Transcendental.BringsSurface.CartanAbelianisation
+import QOU.Transcendental.BringsSurface.CartanMISW
 import QOU.Transcendental.BringsSurface.CartanExpKernel
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL.DatumHasseOnTable

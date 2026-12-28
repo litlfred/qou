@@ -14,6 +14,8 @@ export default remark({
   uses: [
     "def:information-theoretic-time",
     "prop:ordering-jet-compatibility",
+    "lem:crossing-application-chains",
+    "def:categorical-time",
   ],
   cites: ["grandis2026", "nikolic2017"],
 });

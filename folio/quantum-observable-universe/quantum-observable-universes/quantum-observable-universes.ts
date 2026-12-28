@@ -31,6 +31,8 @@ export default chapter({
         "braiding-induced-ordering-proof",
         "crossing-application-chains",
         "crossing-application-chains-proof",
+        "full-turn-reversal",
+        "full-turn-reversal-proof",
         "frobenius-integration",
         "yekutieli-stokes-remark",
         "qou-su2",
