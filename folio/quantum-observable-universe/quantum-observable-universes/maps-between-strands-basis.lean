@@ -148,4 +148,50 @@ theorem maps_between_strands_basis_example {K : Type u} [CommRing K] (A : Kˣ) (
       linear_combination (2 * ((A : K) * ((A⁻¹ : Kˣ) : K)) + 2) * hi - ((A : K) ^ 4 - 2) * e]
     exact mul_mem ((A⁻¹).isUnit.pow 4).mem_nonZeroDivisors (mul_mem hA hA)
 
+open MassTheory.BridgeALoopValue MassTheory.BridgeAHeckePremise in
+/-- **Maps between strands**, every item of `prop:maps-between-strands-basis`: the number of noncrossing
+diagrams, their independence (item 1), the basis for an even and the vanishing for an odd number of ends (items 2 and 3),
+and the same in a quantum observable universe (item 4). -/
+theorem maps_between_strands_items :
+    (∀ (n m : ℕ),
+    (∀ l : ℕ, n + m = 2 * l → Fintype.card (Arc (n + m) 0) = catalan l) ∧ ((n + m) % 2 = 1 → IsEmpty (Arc (n + m) 0))) ∧
+    (∀ {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+    (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) (b : Module.Basis (Fin 2) R (F.obj X))
+    (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C)
+    (h : coev ▷ X ≫ (α_ X X X).hom ≫ X ◁ ev = (λ_ X).hom ≫ (ρ_ X).inv) (n m : ℕ),
+    LinearIndependent R fun D => (strandMap F X (diagramHom coev ev n m (n + m) rfl D)).hom) ∧
+    (∀ {R : Type u} [CommRing R] {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
+    [BraidedCategory C] (F : C ⥤ ModuleCat.{u} R) [F.Monoidal] (X : C) (b : Module.Basis (Fin 2) R (F.obj X))
+    (coev : 𝟙_ C ⟶ X ⊗ X) (ev : X ⊗ X ⟶ 𝟙_ C)
+    (h : coev ▷ X ≫ (α_ X X X).hom ≫ X ◁ ev = (λ_ X).hom ≫ (ρ_ X).inv)
+    (δ : R) (hδ : ε F ≫ F.map (coev ≫ ev) ≫ η F = δ • 𝟙 _)
+    (l : R) (hl : F.map ((β_ X X).hom ≫ ev) = l • F.map ev) (h4 : δ ^ 2 - 4 ∈ nonZeroDivisors R) (n m : ℕ),
+    (∀ l : ℕ, n + m = 2 * l →
+      (∀ j : ℕ, 2 * (j + 2) ≤ l + 1 → (Chebyshev.S R (j + 1)).eval δ ∈ nonZeroDivisors R) →
+      (∀ f : strands X n ⟶ strands X m, (strandMap F X f).hom ∈
+        Submodule.span R (Set.range fun D => (strandMap F X (diagramHom coev ev n m (n + m) rfl D)).hom)) ∧
+      ∀ [Preadditive C] [Linear R C] [F.Additive] [F.Linear R],
+        (∀ f g : strands X n ⟶ strands X m, F.map f = F.map g → f = g) →
+        ∃ B : Module.Basis (Arc (n + m) 0) R (strands X n ⟶ strands X m),
+          ∀ D, B D = diagramHom coev ev n m (n + m) rfl D) ∧
+    ((n + m) % 2 = 1 →
+      (∀ j : ℕ, 3 * (2 * j + 3) ≤ n + m + 2 →
+        (Chebyshev.S R (j + 1)).eval δ - (Chebyshev.S R j).eval δ ∈ nonZeroDivisors R) →
+      ∀ f : strands X n ⟶ strands X m, strandMap F X f = 0)) ∧
+    (∀ {R : Type u} [CommRing R] (Q : QuantumObservableUniverse.{u₁, v₁, u} R)
+    (hχ : Q.TwoStrandChiral) {r : ℕ}
+    (b : letI := Q.catInst; Module.Basis (Fin r) R (Q.fibreFunctor.obj Q.fundamentalObj))
+    (h4 : Q.loopScalar ^ 2 - 4 ∈ nonZeroDivisors R) (n m : ℕ),
+    letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst
+    (∀ l : ℕ, n + m = 2 * l →
+      (∀ j : ℕ, 2 * (j + 2) ≤ l + 1 → (Chebyshev.S R (j + 1)).eval Q.loopScalar ∈ nonZeroDivisors R) →
+      (∃ B : Module.Basis (Arc (n + m) 0) R (strands Q.fundamentalObj n ⟶ strands Q.fundamentalObj m),
+        ∀ D, B D = diagramHom Q.coform (Q.exteriorSquareProj ≫ Q.volumeIso.hom) n m (n + m) rfl D) ∧
+      Nonempty (Module.Basis (Fin (catalan l)) R (strands Q.fundamentalObj n ⟶ strands Q.fundamentalObj m))) ∧
+    ((n + m) % 2 = 1 →
+      (∀ j : ℕ, 3 * (2 * j + 3) ≤ n + m + 2 →
+        (Chebyshev.S R (j + 1)).eval Q.loopScalar - (Chebyshev.S R j).eval Q.loopScalar ∈ nonZeroDivisors R) →
+      ∀ f : strands Q.fundamentalObj n ⟶ strands Q.fundamentalObj m, f = 0)) :=
+  ⟨@card_noncrossing_diagrams, @noncrossing_diagrams_independent, @maps_between_strands_basis, @maps_between_fundamental_strands⟩
+
 end QOU.QuantumObservableUniverses

@@ -55,6 +55,38 @@
         },
         "reviewed_tree": "5f98a9f945361db16a9f247f3259ba8728f51c26",
         "evidence": "Items 1 to 4 read against vorticity_flow, vortexLine_flow, link_isotopy, particles_distinct with mass_flow, and vform_flow; the narrative of item 3 follows ambient_isotopy (nearest point of a cube) and bounded_flow"
+      },
+      {
+        "field_hash": {
+          "md": "deed773f6b32",
+          "ts": "10610e994c96",
+          "lean": "80e3cdaed1c1",
+          "lean_statement": "6a49e6827b32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
+      },
+      {
+        "field_hash": {
+          "md": "deed773f6b32",
+          "ts": "10610e994c96",
+          "lean": "508cbc2b7adb",
+          "lean_statement": "24b754612321"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "01743534cc5d75a866107fdb19ff339dae4ec29c",
+        "evidence": "The theorem in lean.ref states every statement of the page as one conjunction, including the one the second reader asked for; the proof page names the same theorem. I compared each statement with its conjunct and the proof steps with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

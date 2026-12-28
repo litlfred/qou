@@ -30,7 +30,7 @@
     "q-pochhammer",
     "stokes"
   ],
-  "leanRef": "qou:QOU.QBeta.TetBlockFactorisation.tet_block",
+  "leanRef": "qou:QOU.QBeta.TetBlockFactorisation.tetrahedron_index_block_product",
   "text": "tetrahedron-index-block-product.md",
   "provenance": "authored"
 }
