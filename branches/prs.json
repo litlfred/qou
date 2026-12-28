@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:40:43Z",
- "generatedBy": "preview-index.yml run 52196478189",
+ "generatedAt": "2026-12-28T00:43:51Z",
+ "generatedBy": "preview-index.yml run 52196667806",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,21 @@
   }
  },
  "prs": [
+  {
+   "number": 21085,
+   "title": "CAL 2 uses the proton ratio on both calibration pages",
+   "stage": "ready",
+   "labels": [],
+   "head": "ce6583a2d38fb6dd50e3cdb00479c6d2bd7614fe",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T00:43:41Z",
+   "createdAt": "2026-12-27T23:48:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
+   }
+  },
   {
    "number": 21095,
    "title": "Probe: Lorenz (modular) knots, Markov-trace Jones vs hyperbolic volume (Bring tiling route)",
@@ -158,20 +173,6 @@
    }
   },
   {
-   "number": 21055,
-   "title": "One Lean theorem stating every item for eight pages of lifting-and-descent",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8fc8f0c09c8cba27ebbf2a7e5f71822e589b15c6",
-   "branch": "claude/lifting-nine-pages-g0novz",
-   "updatedAt": "2026-12-28T00:07:36Z",
-   "createdAt": "2026-12-27T22:48:19Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21091,
    "title": "Lean placement by LCC Subclass QA: owner ruling, skill and requirement",
    "stage": "ready",
@@ -182,24 +183,6 @@
    "createdAt": "2026-12-28T00:04:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21083,
-   "title": "Symmetric lattices on Bring's surface have rank divisible by four: a theorem replaces the magic-numbers conjecture",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "f070f0724f09acf5c1ff20cf90b13df189d63dda",
-   "branch": "claude/bring-lattice-ranks",
-   "updatedAt": "2026-12-28T00:03:50Z",
-   "createdAt": "2026-12-27T23:44:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
   },
   {
    "number": 21086,
@@ -234,35 +217,6 @@
    }
   },
   {
-   "number": 21085,
-   "title": "CAL 2 uses the proton ratio on both calibration pages",
-   "stage": "ready",
-   "labels": [],
-   "head": "27985b63931fe62ea513b8daae34dc28ea05fe52",
-   "branch": "claude/project-thread-hum21x",
-   "updatedAt": "2026-12-27T23:55:01Z",
-   "createdAt": "2026-12-27T23:48:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt4qLfavSBs5DSunitn"
-   }
-  },
-  {
-   "number": 21050,
-   "title": "Complete the Lean proofs of the descent projection, of quantum characteristic classes and of the lifting criterion",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "45f811c7cad54ea506ce7fe1029221188cd19562",
-   "branch": "claude/descent-and-classes-g0novz",
-   "updatedAt": "2026-12-27T23:51:23Z",
-   "createdAt": "2026-12-27T22:45:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21077,
    "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
    "stage": "ready",
@@ -290,24 +244,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21075,
-   "title": "Axioms relaxed by an infinitesimal are the strict axioms: one proposition replaces four surreal conjectures",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "53217aaa1c18c73d72d73d2ad7600b6cb4ce1f5f",
-   "branch": "claude/surreal-relaxations-collapse",
-   "updatedAt": "2026-12-27T23:45:51Z",
-   "createdAt": "2026-12-27T23:27:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    }
   },
   {
