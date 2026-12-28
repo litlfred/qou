@@ -11025,6 +11025,14 @@ import QOU.Transcendental.MathlibExt.StateHeight.NormPowLineThree
 import QOU.Transcendental.MathlibExt.StateHeight.PowKernelHalf
 import QOU.Transcendental.MathlibExt.StateHeight.PowKernelStrip
 import QOU.Transcendental.MathlibExt.StateHeight.PowKernelThree
+import QOU.Transcendental.MathlibExt.StateHeight.ActionDeriv
+import QOU.Transcendental.MathlibExt.StateHeight.ContinuousPowKernel
+import QOU.Transcendental.MathlibExt.StateHeight.KernelHeight
+import QOU.Transcendental.MathlibExt.StateHeight.PowKernelSq
+import QOU.Transcendental.MathlibExt.StateHeight.RootNearOne
+import QOU.Transcendental.MathlibExt.StateHeight.SaddleLimit
+import QOU.Transcendental.MathlibExt.StateHeight.SaddleRatio
+import QOU.Transcendental.MathlibExt.StateHeight.SecondOrder
 import QOU.Transcendental.MathlibExt.StripRecursionN.Defs
 import QOU.Transcendental.MathlibExt.StripRecursionN.ExistsExtension
 import QOU.Transcendental.MathlibExt.StripRecursionN.GoodWiden
@@ -17061,3 +17069,5 @@ import QOU.Transcendental.QCalculus.FiveTwoResurgence.ThirdUp
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.ExistsIsCrit
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.FiveTwoBorel
 import QOU.Transcendental.QCalculus.FiveTwoResurgence.FourSectors
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadCoeff
+import QOU.Transcendental.QCalculus.FiveTwoResurgence.LeadLimit
