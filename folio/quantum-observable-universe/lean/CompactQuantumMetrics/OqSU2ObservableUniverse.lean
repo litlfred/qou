@@ -12,7 +12,8 @@ comodules of `O_q(SU(2))`, `q = s²`, satisfy every axiom of a quantum observabl
 
 set_option autoImplicit false
 
-open TensorProduct DualQuasiBialgebra CategoryTheory MonoidalCategory
+open TensorProduct DualQuasiBialgebra DualQuasiBialgebra.DualComodule CategoryTheory MonoidalCategory
+  QOU.Core.FunctorialModels
 
 namespace QOU.AlgebraicSubstrate.OqSU2.Transmutation
 
@@ -46,6 +47,14 @@ theorem isAntipode : IsAntipode R (aS s) where
       refine (mul_antipode_corep hC i j).trans ?_
       split_ifs <;> simp)
 
+theorem snake_left' : (λ_ (vObj s)).inv ≫ cupC s ▷ vObj s ≫ (α_ _ _ _).hom ≫
+    vObj s ◁ (capC s ≫ (Iso.refl (𝟙_ (Cat s))).hom) ≫ (ρ_ (vObj s)).hom = 𝟙 (vObj s) := by
+  rw [Iso.refl_hom, Category.comp_id]; exact snake_left s
+
+theorem snake_right' : (ρ_ (vObj s)).inv ≫ vObj s ◁ cupC s ≫ (α_ _ _ _).inv ≫
+    (capC s ≫ (Iso.refl (𝟙_ (Cat s))).hom) ▷ vObj s ≫ (λ_ (vObj s)).hom = 𝟙 (vObj s) := by
+  rw [Iso.refl_hom, Category.comp_id]; exact snake_right s
+
 variable {s}
 
 theorem coform_nondegenerate : MathlibExt.VacuumAlgebra.Nondegenerate (Pi.basisFun R (Fin 2))
@@ -53,8 +62,13 @@ theorem coform_nondegenerate : MathlibExt.VacuumAlgebra.Nondegenerate (Pi.basisF
   refine ⟨capM s, fun i k => ?_⟩
   rw [← cupM_capM s i k]
   refine Finset.sum_congr rfl fun j _ => congrArg (· * capM s j k) ?_
-  simp [MathlibExt.VacuumAlgebra.coformCoeffs, Module.Basis.tensorProduct_repr_tmul_apply, Pi.single_apply]
-  sorry
+  have h : ∀ a b : Fin 2, ((Pi.basisFun R (Fin 2)).tensorProduct (Pi.basisFun R (Fin 2))).repr
+      (bv R a ⊗ₜ[R] bv R b) (i, j) = (if i = a then 1 else 0) * (if j = b then 1 else 0) := fun a b => by
+    rw [Module.Basis.tensorProduct_repr_tmul_apply]
+    simp [Pi.single_apply, mul_comm]
+  simp only [MathlibExt.VacuumAlgebra.coformCoeffs, map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply,
+    Finsupp.smul_apply, h]
+  simp
 
 /-- **Bring's quantum observable universe.** Every axiom of `QOUModel` holds for the comodules of `O_q(SU(2))` over a
 Noetherian nontrivial commutative ring in which every `(s²)ⁿ - 1`, `n > 0`, is a unit, `q = s²`. -/
@@ -94,14 +108,15 @@ noncomputable def qouModel [Nontrivial R] [IsNoetherianRing R]
     exteriorSquare_antisym := braid_capC s
     coform := cupC s
     coform_snake_left := by
-      refine .trans ?_ (snake_left s)
-      sorry
+      exact snake_left' s
     coform_snake_right := by
-      refine .trans ?_ (snake_right s)
-      sorry
+      exact snake_right' s
     vacuumNoetherian := by
       refine MathlibExt.VacuumAlgebra.isNoetherianAlg_of_le_two le_rfl (Pi.basisFun R (Fin 2)) ?_
-      sorry
+      change MathlibExt.VacuumAlgebra.Nondegenerate _
+        ((1 : R) • ∑ i, ∑ j, cupM s i j • (bv R i ⊗ₜ[R] bv R j))
+      rw [one_smul]
+      exact coform_nondegenerate
     two_strand_chirality := fun h => braid_ne_inv s h2 (congrArg ModuleCat.Hom.hom h) }
 
 end QOU.AlgebraicSubstrate.OqSU2.Transmutation
