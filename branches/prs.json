@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T11:09:19Z",
- "generatedBy": "preview-index.yml run 52282189550",
+ "generatedAt": "2026-12-28T11:18:14Z",
+ "generatedBy": "preview-index.yml run 52283641381",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -44,14 +44,46 @@
    "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
    "stage": "ready",
    "labels": [],
-   "head": "29c52464b184dd2d9fa3681ef56078c284c5b0b3",
+   "head": "78c3e035c5fe90d6ea06ecbad632865ed6bc22f4",
    "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T11:07:22Z",
+   "updatedAt": "2026-12-28T11:18:03Z",
    "createdAt": "2026-12-27T06:25:19Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21261,
+   "title": "lake-cache-refresh: stop lake build at 5 h 20 min so the seed step still runs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "72e626d635e6e2bd129aa8e837a51e1c7752ea3b",
+   "branch": "claude/project-thread-b5ouqy",
+   "updatedAt": "2026-12-28T11:15:19Z",
+   "createdAt": "2026-12-28T11:15:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJyDxRyy1w45icFfNFC"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "692abeb0ff8edb02ad2b08ed6abd1bac11d324b5",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-28T11:12:46Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
    }
   },
   {
@@ -160,27 +192,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "313722411641f666f52610511501b2d42a49765f",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-28T06:15:57Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
