@@ -90,9 +90,8 @@ theorem repr_mul_self {deg : S → ℕ} (h : Raises r e deg) (x : B) (s : S) :
   exact h0
 
 /-- For a finite basis the trace of `B` over `A` is the rank times the retraction. -/
-theorem trace_eq [Fintype S] {deg : S → ℕ} (h : Raises r e deg) (x : B) :
+theorem trace_eq [Fintype S] [DecidableEq S] {deg : S → ℕ} (h : Raises r e deg) (x : B) :
     Algebra.trace A B x = Fintype.card S * r x := by
-  classical
   rw [Algebra.trace_eq_matrix_trace e]
   change ∑ s, Algebra.leftMulMatrix e x s s = _
   simp only [Algebra.leftMulMatrix_eq_repr_mul, repr_mul_self h, sum_const, card_univ, nsmul_eq_mul]
@@ -154,10 +153,9 @@ theorem raises_of_sq_zero (s₀ : S) (h0 : e s₀ = 1) (h1 : ∀ s ≠ s₀, r (
   simp [hs, htne]
 
 /-- The monomials of a polynomial algebra, graded by total degree, satisfy the hypothesis. -/
-theorem mvPolynomial_raises (σ A : Type*) [CommRing A] :
+theorem mvPolynomial_raises (σ A : Type*) [DecidableEq σ] [CommRing A] :
     Raises (MvPolynomial.aeval (fun _ : σ => (0 : A))) (MvPolynomial.basisMonomials σ A)
       Finsupp.degree := by
-  classical
   intro x hx s t ht
   have hx0 : MvPolynomial.constantCoeff x = 0 := by
     have h : MvPolynomial.aeval (fun _ : σ => (0 : A)) x = 0 := hx
