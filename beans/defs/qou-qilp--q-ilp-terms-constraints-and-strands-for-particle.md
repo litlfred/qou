@@ -47,3 +47,4 @@ Every open box above is either proved, refuted with its scope, or put to the own
 - Elimination IS exact, proved: min_sigma (Bellman, min-plus), min_product, partitionFn_sigma (WickStepPressure.lean). Solver need = interface-table DP, not local search.
 - Boundary from two braid words: values vs currents are different problems unless a Dirichlet-to-Neumann map is chosen (owner choice, open).
 - Open: walk end point = tetrahedral folding (class WalkFoldingAgreement, no instance). Still open: where pressure enters the cost (owner choice).
+- 2026-12-28 later (2e6deec2d2): neighbour-walk failure = scale mismatch. Chebyshev rows force each strand count into 3Z (pure braid, ruleQ_pure_iff); with pure-braid steps V^{±3}, 0 false local minima (vs 14). Ribbon flip per step = non-abelian Stokes spoke cancellation (RibbonFlipStokes.lean). WalkFoldingAgreement still open; braid-word avenue untested.
