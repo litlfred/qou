@@ -17,7 +17,7 @@ Pages: valuation-ring-finite-surreals, fundamental-object-su2, chern-character-d
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-28 at ea38864cc264, one clause open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2026-12-28 at b3319f405729); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -58,3 +58,8 @@ One clause, on new sentences of `chern-character-dimension-factorisation` that t
 
 `trefoil-operator-algebra` (bean qou-elxe): three lemmas moved to `TrefoilOperatorUnitary.lean` over general rings. The statement of
 `trefoil_operators_every_item` is unchanged and it compiles, so the signature on qou-elxe stands at this head for that page.
+
+Settled at b3319f405729. Clause 5: the theorem now states that the projections of the direct sum of the `V_lambda`, each once, are
+idempotent, pairwise orthogonal, commute with every endomorphism and have the class of `id_{V_lambda}`; the page says "A second pivotal
+structure". `chern_dimension_every_item` compiles here on `propext`, `Classical.choice`, `Quot.sound`. The other four pages did not
+change since ea38864cc264.
