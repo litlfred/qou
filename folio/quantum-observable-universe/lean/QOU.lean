@@ -1836,6 +1836,7 @@ import MathlibExt.SpinLabelsClassification
 import MathlibExt.SplitSphereCover
 import MathlibExt.SplitSphereEssential
 import MathlibExt.SquarefreeDiscriminant
+import MathlibExt.StableRankCyclotomic
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.StarConvexRay
 import MathlibExt.StarGramSchmidtTriangular
