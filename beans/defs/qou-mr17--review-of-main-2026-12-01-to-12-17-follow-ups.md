@@ -2,14 +2,14 @@
 # qou-mr17
 $schema: bean/1.0.0
 title: Review of main 2026-12-01 to 12-17 — follow-ups from the digest
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - needs-owner
     - post-merge-review
 created_at: 2026-12-17T13:25:32Z
-updated_at: 2026-12-27T22:44:51Z
+updated_at: 2026-12-28T05:31:23Z
 parent: qou-xip2
 ---
 
@@ -91,3 +91,6 @@ Item 4 re-measured on main 801f7d798f. The nine-strand witness it named is no lo
 ## 2026-12-27T22:44:51Z — thread "Drain stability epic, fourth sibling"
 
 Item 4 re-measured after merging main: --check red on three SELF-stale witnesses (k4-colour-tower-slots-k2, dn2m-stage8, dn2m-stage20). All three producers changed only in d512712e70 (strict mpf JSON encoder), which cannot change the output. k4 was re-run with the full environment, payload identical (PR #20804, 1c94239a65). The two dn2m witnesses need the stage-19 precompute, so they are left to the dn2m arc. The digest items are settled once #20804 merges. A red --check from new witnesses is ongoing hygiene, not this bean.
+
+## 2026-12-28T05:31:23Z — completed (thread "Drain public release and backlog epics")
+PR #20804 merged 2026-12-28 05:30Z with the weinberg and k4 refreshes. The two dn2m stage witnesses stay with the dn2m arc (need the stage-19 precompute); nothing else in this digest is open here.
