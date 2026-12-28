@@ -79,7 +79,7 @@ of the QOU architecture with strict scientific honesty (`fake_retirements = 0`):
    `q` are probe facts, not Lean theorems.)
 
 -- Ref: [georgi-quinn-weinberg1974] Phys. Rev. Lett. 33 (1974) 451–454.
--- Ref: [mohapatra-senjanovic1975] Phys. Rev. Lett. 34 (1975) 962–965.
+-- Ref: [senjanovic-mohapatra1975] Phys. Rev. D 12 (1975) 1502–1505.
 -- Ref: [giveon-hall-sarid1991] Phys. Lett. B 271 (1991) 138–144.
 -- Ref: [leitner2026] intro-named-choices.md (N20, F5, N70, N32, N34, F18).
 -/

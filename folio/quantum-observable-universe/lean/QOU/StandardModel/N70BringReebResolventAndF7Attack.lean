@@ -59,7 +59,7 @@ fine-structure coupling `Δ_{B₃}(q) = ζ(3) - Li₃(q⁻²)`):
 5. **§5. Concrete `ℤ` Non-Vacuity Witnesses & Capstone Package.**
 
 -- Ref: [bring1786] E. S. Bring (1786); F. Klein (1884), Bring's genus-4 S_5 algebraic curve.
--- Ref: [riera-rodriguez1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992) 179–200.
+-- Ref: [riera-rodriguez-1992] G. Riera & R. E. Rodríguez, Pacific J. Math. 154 (1992) 179–200.
 -- Ref: [ruelle1976] D. Ruelle, Zeta-functions for expanding maps and Anosov flows, Inv. Math. 34 (1976).
 -- Ref: [faddeev-kashaev1994] L. D. Faddeev & R. M. Kashaev, Mod. Phys. Lett. A 9 (1994) 427–434.
 -/

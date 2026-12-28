@@ -8,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # QOU.Observations.BianeConcentration — Biane's concentration theorem for characters of `S_q`
 
--- Ref: [biane2001] Def. 1.3 and Theorems 1–2, §1.3, p. 4 (arXiv math/0006111v2).
+-- Ref: [biane2000] Def. 1.3 and Theorems 1–2, §1.3, p. 4 (arXiv math/0006111v2).
 
 The foundations the statement needs, none of which Mathlib or the corpus had as functions:
 
