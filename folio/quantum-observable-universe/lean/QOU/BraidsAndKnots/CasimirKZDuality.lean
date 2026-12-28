@@ -163,9 +163,8 @@ theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   DD p i q j := by
     refine AddMonoidHom.ext fun f => ?_
     erw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul]
-    simp only [Function.comp_apply, derivOp]
-    erw [LinearMap.toAddMonoidHom_coe, LinearMap.toAddMonoidHom_coe]
-    simp only [Derivation.coeFn_coe]
+    have hd : ∀ p i g, derivOp κ ι R p i g = MvPolynomial.pderiv (p, i) g := fun _ _ _ => rfl
+    simp only [Function.comp_apply, hd]
     induction f using MvPolynomial.induction_on with
     | C a => simp
     | add f g hf hg => simp only [map_add, hf, hg]
@@ -178,9 +177,9 @@ theorem polynomialWeyl : MatrixWeyl (coordOp κ ι R) (derivOp κ ι R) where
   DX p i q j := by
     refine AddMonoidHom.ext fun f => ?_
     erw [AddMonoid.End.coe_mul, AddMonoidHom.add_apply, AddMonoid.End.coe_mul]
-    simp only [Function.comp_apply, derivOp, coordOp]
-    erw [LinearMap.toAddMonoidHom_coe, AddMonoidHom.coe_mulLeft]
-    simp only [Derivation.coeFn_coe]
+    have hd : ∀ p i g, derivOp κ ι R p i g = MvPolynomial.pderiv (p, i) g := fun _ _ _ => rfl
+    simp only [Function.comp_apply, hd, coordOp]
+    erw [AddMonoidHom.coe_mulLeft]
     rw [Derivation.leibniz, MvPolynomial.pderiv_X, smul_eq_mul, smul_eq_mul]
     by_cases e : p = q ∧ i = j
     · obtain ⟨rfl, rfl⟩ := e; simp; rfl

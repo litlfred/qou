@@ -25,7 +25,7 @@ found and stated rather than assumed.
 **Siegel's height bound is stated with a `private` constant.**  `c₁` in
 `Mathlib/NumberTheory/NumberField/House.lean` is `private def`, so the bound in
 `exists_ne_zero_int_vec_house_le`'s conclusion cannot be named by a downstream statement in the
-ordinary way.  `MathlibExt.HouseConstants` gives it the public name `houseSiegelConst`
+ordinary way.  `MathlibExt.RothHouseBound` gives it the public name `houseSiegelConst`
 (definitionally Mathlib's `c₁`; Lean v4.35 removed `open private`), and `auxHeightBound` below is
 that expression given a name.  Without it the height clause would have had to be dropped or weakened
 to a contentless `∃ C`.
@@ -36,7 +36,7 @@ to a contentless `∃ C`.
 -/
 import MathlibExt.RothAuxiliaryConstruction
 import Mathlib.NumberTheory.NumberField.House
-import MathlibExt.HouseConstants
+import MathlibExt.RothHouseBound
 
 namespace MvPolynomial
 open NumberField Finset

@@ -39,7 +39,8 @@ theorem kohnoUqTypeA (d N : ℕ) : KohnoUqTypeA d N := by
     ext a b <;> rw [toMatrix'_apply_δ]
   all_goals first
     | rw [cartanE_δ_apply]; rfl
-    | rw [coprodE_δ_apply, multiDiag, Matrix.sum_apply]
+    | rw [coprodE_δ_apply, multiDiag]
+      erw [Finset.sum_apply, Finset.sum_apply]
       refine Finset.sum_congr rfl fun t _ => ?_
       rw [siteProd_apply]
       refine Finset.prod_congr rfl fun l _ => ?_

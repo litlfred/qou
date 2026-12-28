@@ -21,19 +21,16 @@ namespace QOU.Transcendental.BraidsAndKnots.ConfigurationSpace
 
 open CategoryTheory
 
-/-- `⟦P₀ ⬝ P₁⟧ = ⟦P₀⟧ ⬝ ⟦P₁⟧` (the Lean v4.35 port: Mathlib's `comp_lift'` is now
-`Path.Homotopic.Quotient.mk_trans`, stated with `Quotient.mk` rather than `⟦⟧`). -/
-theorem comp_lift' {X : Type*} [TopologicalSpace X] {x₀ x₁ x₂ : X} (P₀ : Path x₀ x₁)
-    (P₁ : Path x₁ x₂) :
-    (⟦P₀.trans P₁⟧ : Path.Homotopic.Quotient x₀ x₂) = Path.Homotopic.Quotient.trans ⟦P₀⟧ ⟦P₁⟧ :=
-  rfl
-
 variable {n : ℕ} (i i' i'' : Fin n)
 
 /-- **The braid relation.** `σᵢ₊₁ σᵢ σᵢ₊₁ ≃ σᵢ σᵢ₊₁ σᵢ` rel end points. -/
 theorem halfTwist_braid (hi : (i' : ℕ) = i + 1) (hi' : (i'' : ℕ) = i' + 1) :
     ((halfTwist i' i'' hi').trans ((halfTwist i i' hi).trans (halfTwist i' i'' hi'))).Homotopic
       ((halfTwist i i' hi).trans ((halfTwist i' i'' hi').trans (halfTwist i i' hi))) := by
+  -- Mathlib states `mk_trans` with `Quotient.mk`; here the classes are written `⟦·⟧`
+  have hc : ∀ {x₀ x₁ x₂ : UConf n ℂ} (P₀ : Path x₀ x₁) (P₁ : Path x₁ x₂),
+      (⟦P₀.trans P₁⟧ : Path.Homotopic.Quotient x₀ x₂) = Path.Homotopic.Quotient.trans ⟦P₀⟧ ⟦P₁⟧ :=
+    fun _ _ => rfl
   let x : FundamentalGroupoid (UConf n ℂ) := ⟨UConf.mk (stdConf n)⟩
   let f : x ⟶ x := ⟦halfTwist i i' hi⟧
   let g : x ⟶ x := ⟦halfTwist i' i'' hi'⟧
@@ -42,12 +39,12 @@ theorem halfTwist_braid (hi : (i' : ℕ) = i + 1) (hi' : (i'' : ℕ) = i' + 1) :
     have : (⟦(halfTwist i i' hi).trans ((halfTwist i' i'' hi').trans (halfTwist i i' hi))⟧ :
         Path.Homotopic.Quotient _ _) = ⟦blockTurn i i' i'' hi hi'⟧ :=
       Quotient.sound (halfTwist_braid_turn i i' i'' hi hi')
-    rwa [comp_lift', comp_lift'] at this
+    rwa [hc, hc] at this
   have hC : d ≫ g = f ≫ d := by
     have : (⟦(blockTurn i i' i'' hi hi').trans (halfTwist i' i'' hi')⟧ :
         Path.Homotopic.Quotient _ _) = ⟦(halfTwist i i' hi).trans (blockTurn i i' i'' hi hi')⟧ :=
       Quotient.sound (blockTurn_conj i i' i'' hi hi')
-    rwa [comp_lift', comp_lift'] at this
+    rwa [hc, hc] at this
   have key : g ≫ (f ≫ g) = f ≫ (g ≫ f) := by
     rw [← cancel_epi f]
     calc f ≫ g ≫ f ≫ g = (f ≫ g ≫ f) ≫ g := by simp only [Category.assoc]
@@ -58,8 +55,8 @@ theorem halfTwist_braid (hi : (i' : ℕ) = i + 1) (hi' : (i'' : ℕ) = i' + 1) :
       Path.Homotopic.Quotient _ _) =
       ⟦(halfTwist i i' hi).trans ((halfTwist i' i'' hi').trans (halfTwist i i' hi))⟧ from
     Quotient.exact h
-  rw [comp_lift', comp_lift', comp_lift',
-    comp_lift']
+  rw [hc, hc, hc,
+    hc]
   exact key
 
 end QOU.Transcendental.BraidsAndKnots.ConfigurationSpace

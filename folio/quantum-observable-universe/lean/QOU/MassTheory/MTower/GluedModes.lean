@@ -51,7 +51,8 @@ theorem rowY_blockDiag_colOnes (n : ℕ) (Y Z : Matrix ι ι K) :
     smul_eq_mul]
   simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_comm]
-  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_apply]
+  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rfl
 
 /-- **Block Sylvester identity.** `det(blockDiag X − (𝟙 ⊗ I)(𝟙ᵀ ⊗ Y)) = (det X)^{n} ·
 det(1 − n Y X⁻¹)`, and so `= (det X)^{n−1} det(X − n Y)` for `n ≥ 1`. -/

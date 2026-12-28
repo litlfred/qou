@@ -279,7 +279,6 @@ def windowFiltration : ZFiltration S[T;T⁻¹] where
   neg_mem {j x} hx i h := hx i fun hxi => h (by rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hxi, neg_zero])
   mono {j j'} hj x hx i h := by have := hx i h; omega
   mul_mem {j j' x y} hx hy i h := by
-    classical
     have hs := AddMonoidAlgebra.support_coeff_mul_subset x y (Finsupp.mem_support_iff.2 h)
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 hs
     have h1 := hx a (Finsupp.mem_support_iff.1 ha)

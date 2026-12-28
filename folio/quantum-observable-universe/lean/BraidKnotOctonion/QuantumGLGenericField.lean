@@ -73,7 +73,7 @@ variable {K L : Type*} [CommRing K] [CommRing L] (f : K →+* L) {d n : ℕ}
 theorem siteOp_map (X : Matrix (Fin d) (Fin d) K) (w : Fin d → K) :
     (siteOp (n := n) X w).map f = siteOp (X.map f) (f ∘ w) := by
   ext a b
-  simp [siteOp, siteTerm, Matrix.sum_apply, Finset.sum_apply, map_sum, apply_ite, map_prod]
+  simp [siteOp, siteTerm, sum_apply (i := a) (j := b), Finset.sum_apply, map_sum, apply_ite, map_prod]
 
 theorem kap_map (q qi : K) (i j : Fin d) : f ∘ kap q qi i j = kap (f q) (f qi) i j := by
   funext x
