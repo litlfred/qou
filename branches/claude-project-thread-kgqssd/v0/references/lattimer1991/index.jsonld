@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/lattimer1991",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Direct URCA process in neutron stars",
+  "dcterms:creator": [
+    "Lattimer, James M.",
+    "Pethick, C. J.",
+    "Prakash, Madappa",
+    "Haensel, Pawel"
+  ],
+  "dcterms:issued": "1991-05-27",
+  "dcterms:isPartOf": "Physical Review Letters",
+  "bibo:volume": "66",
+  "bibo:issue": "21",
+  "bibo:pages": "2701-2704",
+  "bibo:doi": "10.1103/PhysRevLett.66.2701",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.66.2701"
+}

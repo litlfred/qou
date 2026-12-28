@@ -1,0 +1,39 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/wakasa1997",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Gamow-Teller strength of ⁹⁰Nb in the continuum studied via multipole decomposition analysis of the ⁹⁰Zr(p,n) reaction at 295 MeV",
+  "dcterms:creator": [
+    "Wakasa, T.",
+    "Sakai, H.",
+    "Okamura, H.",
+    "Otsu, H.",
+    "Fujita, S.",
+    "Ishida, S.",
+    "Sakamoto, N.",
+    "Uesaka, T.",
+    "Satou, Y.",
+    "Greenfield, M. B.",
+    "Hatanaka, K."
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:isPartOf": "Physical Review C",
+  "bibo:volume": "55",
+  "bibo:issue": "6",
+  "bibo:pages": "2909-2922",
+  "bibo:doi": "10.1103/PhysRevC.55.2909",
+  "dcterms:identifier": "https://doi.org/10.1103/PhysRevC.55.2909"
+}
