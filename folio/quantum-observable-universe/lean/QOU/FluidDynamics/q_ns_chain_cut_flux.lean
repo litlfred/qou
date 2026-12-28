@@ -252,16 +252,13 @@ theorem flux_not_infinitesimal_window (N n : ℕ) (hn : n ≤ N) (τ : ℕ → �
     hrate (dissipation_le_of_shallow (range n) u a hδ hδ1 hνδ hu hη) hL0 hL
     (hηi.mul_finite hE)
 
-end Ordered
-
 /-- **The flux through a cut of a forward chain.**
 1. The transfers below the cut sum to `-Π`, those above to `Π`, all to `0`; and `Π ≥ 0` when all
    direct transfers are not negative.
 2. If the dissipation below the cut is at most `κ`, the flux is at least the loss below minus `κ`.
 3. For the dissipation of the modes below the window, a loss that is positive and not infinitesimal
    forces a flux that is not infinitesimal. -/
-theorem forward_chain_cut_flux {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (N n : ℕ) (hn : n ≤ N) (τ : ℕ → ℕ → K) (e' d : ℕ → K)
+theorem forward_chain_cut_flux (N n : ℕ) (hn : n ≤ N) (τ : ℕ → ℕ → K) (e' d : ℕ → K)
     (hrate : ∀ j, e' j = netTransfer N τ j - d j) :
     (∑ j ∈ range n, netTransfer N τ j = -cutFlux N τ n ∧
       ∑ j ∈ Ico n N, netTransfer N τ j = cutFlux N τ n ∧
@@ -280,5 +277,7 @@ theorem forward_chain_cut_flux {K : Type*} [Field K] [LinearOrder K] [IsStrictOr
   · refine flux_not_infinitesimal_window N n hn τ e' u a (fun j => ?_) hδ hδ1 hνδ hu hη hηi hE
       hL0 hL
     rw [hrate j, hd j, lamz, add_sub_cancel_left, add_sub_cancel_left]
+
+end Ordered
 
 end QOU.FluidDynamics.ChainCutFlux
