@@ -489,11 +489,11 @@
           "heading": false
         },
         {
-          "term": "old black",
+          "term": "mathcal otimes",
           "heading": false
         },
         {
-          "term": "mathcal otimes",
+          "term": "old black",
           "heading": false
         },
         {
@@ -1121,11 +1121,11 @@
           "heading": false
         },
         {
-          "term": "initial entropy",
+          "term": "equiv frac",
           "heading": false
         },
         {
-          "term": "equiv frac",
+          "term": "initial entropy",
           "heading": false
         },
         {
@@ -1213,11 +1213,11 @@
           "heading": false
         },
         {
-          "term": "adm energy",
+          "term": "frac ell",
           "heading": false
         },
         {
-          "term": "frac ell",
+          "term": "adm energy",
           "heading": false
         },
         {
@@ -1457,11 +1457,11 @@
       "heading": true
     },
     {
-      "term": "ads black",
+      "term": "alice quantum",
       "heading": true
     },
     {
-      "term": "alice quantum",
+      "term": "ads black",
       "heading": true
     },
     {
@@ -1469,12 +1469,12 @@
       "heading": false
     },
     {
-      "term": "hole evaporation",
-      "heading": false
-    },
-    {
       "term": "alice computation",
       "heading": true
+    },
+    {
+      "term": "hole evaporation",
+      "heading": false
     },
     {
       "term": "schwarzschild black",
@@ -1485,11 +1485,11 @@
       "heading": false
     },
     {
-      "term": "hole complementarity",
+      "term": "alice theory",
       "heading": false
     },
     {
-      "term": "alice theory",
+      "term": "hole complementarity",
       "heading": false
     },
     {

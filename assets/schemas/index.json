@@ -121075,13 +121075,23 @@
             "boolean": "https://zod.dev/api#booleans"
           },
           "doc": "The Markdown is a proof SKETCH: the shape of the argument, not intended"
+        },
+        {
+          "name": "citedSteps",
+          "type": "ProvedIn[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "The steps of this proof that rest on an external work instead of being"
         }
       ],
       "extendsNames": [
         "BlockBase"
       ],
       "values": [],
-      "refs": [],
+      "refs": [
+        "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProvedIn"
+      ],
       "unresolved": [],
       "external": [
         "BlockBase",
@@ -121149,13 +121159,23 @@
           "links": {
             "boolean": "https://zod.dev/api#booleans"
           }
+        },
+        {
+          "name": "citedSteps",
+          "type": "z.array(ProvedInSchema).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "ProvedInSchema[]"
         }
       ],
       "extendsNames": [
         "BlockBaseSchema"
       ],
       "values": [],
-      "refs": [],
+      "refs": [
+        "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProvedInSchema"
+      ],
       "unresolved": [],
       "external": [
         "BlockBaseSchema",
@@ -164376,6 +164396,22 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProofBlock",
+      "to": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProvedIn",
+      "via": "citedSteps",
+      "kind": "field",
+      "optional": true,
+      "array": true
+    },
+    {
+      "from": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProofSchema",
+      "to": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#ProvedInSchema",
+      "via": "citedSteps",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#PropositionBlock",

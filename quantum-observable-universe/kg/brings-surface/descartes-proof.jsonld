@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-descartes",
     "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage",
-    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz"
+    "papers/quantum-observable-universe/blocks/lem-riemann-hurwitz",
+    "papers/quantum-observable-universe/blocks/thm-riemann-surface-euler-characteristic"
   ],
   "cites": [
     "references/edge1978",

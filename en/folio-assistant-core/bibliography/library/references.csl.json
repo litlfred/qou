@@ -438,6 +438,11 @@
     }
   },
   {
+    "id": "arxiv-math-0009181v3",
+    "type": "document",
+    "title": "A Kohno-Drinfeld theorem for quantum Weyl groups"
+  },
+  {
     "id": "brown1960-schoenflies",
     "type": "document",
     "title": "A proof of the generalized Schoenflies theorem"
@@ -456,6 +461,11 @@
     "id": "lax-phillips1974-scattering",
     "type": "document",
     "title": "A scattering theory for automorphic functions"
+  },
+  {
+    "id": "arxiv-quant-ph-0301040v1",
+    "type": "document",
+    "title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal"
   },
   {
     "id": "cherednik1991-kz-dunkl",
@@ -1500,6 +1510,38 @@
     },
     "URL": "https://arxiv.org/abs/math/9703215",
     "note": "arXiv:math/9703215"
+  },
+  {
+    "id": "arxiv-gr-qc-9710007v1",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/9710007v1 1 Oct 1997",
+    "author": [
+      {
+        "family": "Ashtekar1",
+        "given": "A."
+      },
+      {
+        "family": "Baez2",
+        "given": "J."
+      },
+      {
+        "family": "Corichi1",
+        "given": "A."
+      },
+      {
+        "family": "3"
+      },
+      {
+        "family": "Krasnov1",
+        "given": "K."
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/9710007",
+    "abstract": "A ‘black hole sector’ of non-perturbative canonical quantum gravity is introduced. The quantum black hole degrees of freedom are shown to be described by a Chern-Simons ﬁeld theory on the horizon. It is shown that the entropy of a large non-rotating black hole is proportional to its horizon area. The constant of proportionality depends upon the Immirzi parameter, which ﬁxes the spectrum of the area operator in loop quantum gravity; an appropriate choice of this parameter gives the Bekenstein-Hawking formula S = A/4ℓ2 P . With the same choice of the Immirzi parameter, this result also holds for black holes carrying electric or dilatonic charge, which are not necessarily near extremal. PACS: 04.60.-m, 04.70.Dy Typeset using REVTEX 1",
+    "note": "arXiv:gr-qc/9710007"
   },
   {
     "id": "symmetry-11-01298",
@@ -3273,6 +3315,11 @@
     "note": "arXiv:hep-th/9811173"
   },
   {
+    "id": "arxiv-quant-ph-0205115v2",
+    "type": "document",
+    "title": "Both Toffoli and Controlled-NOT need little help to do universal quantum computation"
+  },
+  {
     "id": "arxiv-2608.15898v1",
     "type": "article-journal",
     "title": "Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes",
@@ -3746,6 +3793,23 @@
       "raw": "D:20250516"
     },
     "abstract": "These notes are designed to accompany my mini-course on hyperbolic 3-manifolds at IHP in May 2025. The goal is to develop enough understanding of hyperbolic 3-manifolds to understand the background statements and some consequences of the Tameness Theorem, the Ending Lamination Theorem and the Density Theorem. The notes contain much more material than we will be able to cover in the actual mini-course. I left the four lane highway took a blacktop seven miles Down by the old country school I went to as a child Two miles down a gravel road I could see the proud old home A tribute to a way of life that’s almost come and gone. The roots of my raising run deep I come back for the strength that I need And hope comes no matter how far down I sink The roots of my raising run deep. —————–Tommy Collins1 0. Background material This section consists of background material on hyperbolic space and Teichm¨uller space. We will not cover this material in the lectures, but we include the material for any participants who are not familiar with this material or would like a reminder. 0.1. The hyperbolic plane Recall that the upper half-plane model for the hyperbolic plane is given by H2 = {z ∈C | Im(z) > 0} with Riemannian metric ds2 hyp = 1 y2 dxdy. Prosaically, if⃗v ∈T(x,y)H2, then its hyperbolic length ||⃗v||hyp = |⃗v| y where |⃗v| is the Eucliden length of⃗v One may easily check that the y-axis L is a geodesic in this metric, since if p : H2 →L is Euclidean perpendicular projection, then ||Dp(⃗v)||hyp ≤||⃗v||hyp with equality if and only if⃗v is vertical. Moreover, segments of L are the only geodesic joining points on L. One may check that M¨obius transformations with real co-efficients act as orientation-preserving isometries of H2, by Date: May 16, 2025. 1The most famous version of this song is sung by Merle Haggard 1"
+  },
+  {
+    "id": "arxiv-gr-qc-0005017v3",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/0005017v3 22 Aug 2000",
+    "author": [
+      {
+        "family": "Carlip∗",
+        "given": "S."
+      }
+    ],
+    "issued": {
+      "raw": "D:20180529"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/0005017",
+    "abstract": "Many recent attempts to calculate black hole entropy from ﬁrst principles rely on conformal ﬁeld theory techniques. By examining the logarithmic cor- rections to the Cardy formula, I compute the ﬁrst-order quantum correction to the Bekenstein-Hawking entropy in several models, including those based on asymptotic symmetries, horizon symmetries, and certain string theories. Despite very diﬀerent physical assumptions, these models all give a correc- tion proportional to the logarithm of the horizon size, and agree qualitatively with recent results from “quantum geometry” in 3+1 dimensions. There are some indications that even the coeﬃcient of the correction may be universal, up to diﬀerences that depend on the treatment of angular momentum and conserved charges. ∗email: carlip@dirac.ucdavis.edu",
+    "note": "arXiv:gr-qc/0005017"
   },
   {
     "id": "arxiv-0809.4303v2",
@@ -6033,6 +6097,26 @@
     }
   },
   {
+    "id": "arxiv-1110.4055v2",
+    "type": "article-journal",
+    "title": "A local ﬁrst law for black hole thermodynamics",
+    "author": [
+      {
+        "family": "Ernesto Frodden1",
+        "given": "3, Amit Ghosh2"
+      },
+      {
+        "family": "Perez3",
+        "given": "Alejandro"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181029"
+    },
+    "URL": "https://arxiv.org/abs/1110.4055",
+    "note": "arXiv:1110.4055"
+  },
+  {
     "id": "arxiv-math-0203003v2",
     "type": "article-journal",
     "title": "arXiv:math/0203003v2 [math.QA] 24 Apr 2002",
@@ -8281,6 +8365,11 @@
     "note": "arXiv:math/9905032"
   },
   {
+    "id": "arxiv-math-0611232v3",
+    "type": "document",
+    "title": "Growth estimates for discrete quantum groups"
+  },
+  {
     "id": "arxiv-2208.14188v2",
     "type": "article-journal",
     "title": "Resurgence in complex Chern-Simons theory at generic levels",
@@ -9466,6 +9555,23 @@
     "note": "arXiv:math/0502543"
   },
   {
+    "id": "arxiv-gr-qc-9504004v2",
+    "type": "article-journal",
+    "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+    "author": [
+      {
+        "family": "Jacobson",
+        "given": "Ted"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/9504004",
+    "abstract": "The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with δQ and T interpreted as the energy ﬂux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air. The four laws of black hole mechanics, which are analogous to those of thermodynamics, were originally derived from the classical Einstein equation[1]. With the discovery of the quantum Hawking radiation[2], it became clear that the analogy is in fact an identity. How did classical General Relativity know that horizon area would turn out to be a form of entropy, and that surface gravity is a temperature? In this letter I will answer that question by turning the logic around and deriving the Einstein equation from the propor- tionality of entropy and horizon area together with the fundamental relation δQ = TdS connecting heat Q, entropy S, and temperature T. Viewed in this way, the Einstein equation is an equation of state. It is born in the 1",
+    "note": "arXiv:gr-qc/9504004"
+  },
+  {
     "id": "04procbryden",
     "type": "document",
     "title": "Some computations of Ohtsuki series",
@@ -10043,6 +10149,26 @@
     "URL": "https://arxiv.org/abs/1603.07827",
     "abstract": "This paper is an introduction to relationships between topology, quantum computing and the properties of fermions. In particular we study the remarkable unitary braid group representations associated with Majorana fermions.",
     "note": "arXiv:1603.07827"
+  },
+  {
+    "id": "arxiv-gr-qc-0002040v3",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+    "author": [
+      {
+        "family": "Kaul",
+        "given": "Romesh K."
+      },
+      {
+        "family": "Majumdar∗",
+        "given": "Parthasarathi"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181023"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/0002040",
+    "note": "arXiv:gr-qc/0002040"
   },
   {
     "id": "arxiv-1908.11677v1",
@@ -10711,6 +10837,11 @@
     "issued": {
       "raw": "D:20070117"
     }
+  },
+  {
+    "id": "arxiv-0704.1582v4",
+    "type": "document",
+    "title": "L^2-Betti numbers of coamenable quantum groups"
   },
   {
     "id": "1172-2",

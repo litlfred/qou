@@ -596,12 +596,12 @@
           "heading": false
         },
         {
-          "term": "transmission model",
-          "heading": false
-        },
-        {
           "term": "evaluation",
           "heading": true
+        },
+        {
+          "term": "transmission model",
+          "heading": false
         },
         {
           "term": "theta",

@@ -915,11 +915,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "electric charge",
+          "term": "dehn twist",
           "heading": true
         },
         {
-          "term": "dehn twist",
+          "term": "electric charge",
           "heading": true
         },
         {
@@ -1195,11 +1195,11 @@
           "heading": false
         },
         {
-          "term": "intersection form",
+          "term": "alpha cdot",
           "heading": false
         },
         {
-          "term": "alpha cdot",
+          "term": "intersection form",
           "heading": false
         },
         {
@@ -1259,7 +1259,7 @@
           "heading": false
         },
         {
-          "term": "grav",
+          "term": "quantum gravity",
           "heading": false
         }
       ],
@@ -1313,11 +1313,11 @@
       "heading": false
     },
     {
-      "term": "electric charge",
+      "term": "knot link",
       "heading": true
     },
     {
-      "term": "knot link",
+      "term": "electric charge",
       "heading": true
     },
     {

@@ -1092,11 +1092,11 @@
           "heading": false
         },
         {
-          "term": "btz black",
+          "term": "ref cond",
           "heading": false
         },
         {
-          "term": "ref cond",
+          "term": "btz black",
           "heading": false
         },
         {
@@ -1887,7 +1887,7 @@
           "heading": false
         },
         {
-          "term": "semiclassical gravity",
+          "term": "narain ensemble",
           "heading": false
         }
       ],

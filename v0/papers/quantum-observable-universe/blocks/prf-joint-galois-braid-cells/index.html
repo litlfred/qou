@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:joint-galois-braid-cells</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-joint-galois-braid-cells",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:joint-galois-braid-cells",
+  "kind": "proof",
+  "title": "Proof: the bar involution and the braid action on the cells of the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-joint-galois-braid-cells",
+    "papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion"
+  ],
+  "text": "joint-galois-braid-cells-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-joint-galois-braid-cells/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:joint-galois-braid-cells</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-joint-galois-braid-cells</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:joint-galois-braid-cells">en/quantum-observable-universe/#prf:joint-galois-braid-cells</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof:</span> <strong>the bar involution and the braid action on the cells of the Hecke algebra.</strong> The bar involution inverts each generator, so it exchanges the action of a braid with the action of its mirror. The two agree at <code class="language-math math-inline">x</code> only if <code class="language-math math-inline">T_i^2</code> acts on <code class="language-math math-inline">\bar x</code> trivially, and the quadratic relation turns a condition on <code class="language-math math-inline">T_i^2</code> into the same condition on <code class="language-math math-inline">T_i</code>.</p>
+<p><strong>Parts 1 and 2.</strong> Bar is a ring homomorphism with <code class="language-math math-inline">\overline{T_i} = T_i^{-1}</code>. So it sends the image of a braid word to the image of the mirror word, and the image of <code class="language-math math-inline">\beta^{-1}</code> to the inverse of the image of <code class="language-math math-inline">\bar\beta</code>. Apply it to the products <code class="language-math math-inline">\beta x</code> and <code class="language-math math-inline">\beta x \beta^{-1}</code>.</p>
+<p><strong>Part 6.</strong> The map of coefficients is a ring homomorphism that sends <code class="language-math math-inline">T_i</code> to <code class="language-math math-inline">T_i</code>, so it sends the image of <code class="language-math math-inline">\beta</code> to the image of the same word. Apply it to the same two products.</p>
+<p><strong>Part 7.</strong> Conjugation by an invertible element fixes every central element. So both sides are <code class="language-math math-inline">g(x)</code>.</p>
+<p><strong>Part 3.</strong> Put <code class="language-math math-inline">y = \bar x</code>. The equality says <code class="language-math math-inline">T_i^{-1} y = T_i y</code>, that is <code class="language-math math-inline">y = T_i^2 y = (q - q^{-1})T_i y + y</code>. So <code class="language-math math-inline">(q - q^{-1})T_i y = 0</code>. The algebra <code class="language-math math-inline">H</code> is a free <code class="language-math math-inline">R</code>-module, and <code class="language-math math-inline">q - q^{-1}</code> is not a zero divisor in <code class="language-math math-inline">R</code>, so <code class="language-math math-inline">T_i y = 0</code>. Since <code class="language-math math-inline">T_i</code> is invertible, <code class="language-math math-inline">y = 0</code>. Bar is injective, so <code class="language-math math-inline">x = 0</code>.</p>
+<p><strong>Part 4.</strong> Put <code class="language-math math-inline">y = \bar x</code> again. By part 2 the equality for <code class="language-math math-inline">i</code> says <code class="language-math math-inline">T_i^{-1} y T_i = T_i y T_i^{-1}</code>, that is <code class="language-math math-inline">y T_i^2 = T_i^2 y</code>. By the quadratic relation this is <code class="language-math math-inline">(q - q^{-1})(y T_i - T_i y) = 0</code>. As in part 3 the scalar can be cancelled, so <code class="language-math math-inline">y</code> commutes with <code class="language-math math-inline">T_i</code>. Apply bar: <code class="language-math math-inline">x</code> commutes with <code class="language-math math-inline">T_i^{-1}</code>, hence with <code class="language-math math-inline">T_i</code>. Every step can be reversed. So the equalities hold for all <code class="language-math math-inline">i</code> exactly when <code class="language-math math-inline">x</code> commutes with all the generators, that is when <code class="language-math math-inline">x</code> is in the center of <code class="language-math math-inline">H</code>.</p>
+<p>It remains to find the central elements of <code class="language-math math-inline">e_\lambda H</code>. Since the sums <code class="language-math math-inline">1 + q^2 + \cdots + q^{2(k-1)}</code> are units, <code class="language-math math-inline">H</code> is <a href="../../../../../en/quantum-observable-universe/#prop:hecke-semisimple-criterion">the product of the algebras <code class="language-math math-inline">\mathrm{End}_R(V_\lambda)</code></a>, where <code class="language-math math-inline">V_\lambda</code> is the free module on the standard Young tableaux of shape <code class="language-math math-inline">\lambda</code>. So <code class="language-math math-inline">e_\lambda H</code> is the algebra of matrices over <code class="language-math math-inline">R</code> whose rows and columns are indexed by these tableaux. An element of <code class="language-math math-inline">e_\lambda H</code> is central in <code class="language-math math-inline">H</code> exactly when its matrix commutes with all matrices, that is when the matrix is scalar. The identity matrix is <code class="language-math math-inline">e_\lambda</code>, so these are the elements <code class="language-math math-inline">c\,e_\lambda</code>.</p>
+<p><strong>Part 5.</strong> By part 4 the equalities hold on the whole cell exactly when every matrix of the cell is central. If <code class="language-math math-inline">\lambda</code> has only one standard tableau, the matrices have size one and commute. If it has two different tableaux <code class="language-math math-inline">S</code> and <code class="language-math math-inline">T</code>, the matrix with the single entry <code class="language-math math-inline">1</code> in position <code class="language-math math-inline">(S, T)</code> is not scalar, because <code class="language-math math-inline">1 \neq 0</code> in <code class="language-math math-inline">R</code>. So the condition is that <code class="language-math math-inline">\lambda</code> has exactly one standard tableau.</p>
+<p>A single row has one standard tableau, because the entries increase along it, and so has a single column. If <code class="language-math math-inline">\lambda</code> is neither, it contains both the second cell of the first row and the second cell of the first column. The tableau filled row by row has <code class="language-math math-inline">2</code> in the first of these cells, and the tableau filled column by column has <code class="language-math math-inline">2</code> in the second, so the two are different.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/joint-galois-braid-cells-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/joint-galois-braid-cells-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:joint-galois-braid-cells</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof: the bar involution and the braid action on the cells of the Hecke algebra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-joint-galois-braid-cells</li><li>papers/quantum-observable-universe/blocks/prop-hecke-semisimple-criterion</li></ul></dd>
+<dt>text</dt><dd>joint-galois-braid-cells-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

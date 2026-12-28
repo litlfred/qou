@@ -551,12 +551,12 @@
           "heading": false
         },
         {
-          "term": "mad rev",
-          "heading": false
-        },
-        {
           "term": "semisimple module",
           "heading": true
+        },
+        {
+          "term": "mad rev",
+          "heading": false
         }
       ],
       "extract": "\\label{subsec:semisimple} We focus on {\\em finite semisimple} $(\\mac,\\mad)$-bimodule categories over {\\em fusion categories} $\\mac$, $\\mad$ and on $(\\mac,\\mad)$-bimodule functors and natural transformations between them. In this case all categories $\\Fun_{(\\mac,\\mad)}(\\mam,\\man)$ are finite $\\C$-linear abelian categories \\cite[Prop.~7.11.6]{EGNO} and semisimple, see \\cite[Th.~2.16]{ENO} by Etingof et al. Moreover,",
@@ -742,7 +742,7 @@
           "heading": false
         },
         {
-          "term": "fill black",
+          "term": "style dashed",
           "heading": false
         }
       ],
@@ -893,11 +893,11 @@
           "heading": false
         },
         {
-          "term": "color black",
+          "term": "scope node",
           "heading": false
         },
         {
-          "term": "scope node",
+          "term": "color black",
           "heading": false
         },
         {

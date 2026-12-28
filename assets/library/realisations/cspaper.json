@@ -219,27 +219,32 @@
    "remark": 4
   },
   "citedBy": {
-   "files": 13,
+   "files": 20,
    "places": [
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Core",
-     "files": 6,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/Core"
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Core"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann",
-     "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-surreals"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/HyperbolicVolume/Neumann/Compare"
     },
     {
      "path": "folio/quantum-observable-universe/mass-endomorphism",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/mass-endomorphism"
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/mass-endomorphism"
     }
    ]
   }

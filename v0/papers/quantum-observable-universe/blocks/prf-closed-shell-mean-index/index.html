@@ -62,13 +62,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-closed-shell-mean-index</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:closed-shell-mean-index">en/quantum-observable-universe/#prf:closed-shell-mean-index</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof: The mean shell index of filled oscillator shells.</strong> <strong>The two sums.</strong> By induction on <code class="language-math math-inline">n</code>, <code class="language-math math-inline">3\sum_{N \le n}(N+1)(N+2) = (n+1)(n+2)(n+3)</code> and <code class="language-math math-inline">4\sum_{N \le n}N(N+1)(N+2) = n(n+1)(n+2)(n+3)</code>. The first says <code class="language-math math-inline">3A = (x-1)x(x+1) = x^3 - x</code>. Dividing the second by the first gives <code class="language-math math-inline">\langle N \rangle = \tfrac34n</code>, so <code class="language-math math-inline">\langle N \rangle + \tfrac32 = \tfrac34(n+2)</code>.</p>
+<p><span class="fa-block-kind">Proof:</span> <strong>The mean shell index of filled oscillator shells.</strong> <strong>The two sums.</strong> By induction on <code class="language-math math-inline">n</code>, <code class="language-math math-inline">3\sum_{N \le n}(N+1)(N+2) = (n+1)(n+2)(n+3)</code> and <code class="language-math math-inline">4\sum_{N \le n}N(N+1)(N+2) = n(n+1)(n+2)(n+3)</code>. The first says <code class="language-math math-inline">3A = (x-1)x(x+1) = x^3 - x</code>. Dividing the second by the first gives <code class="language-math math-inline">\langle N \rangle = \tfrac34n</code>, so <code class="language-math math-inline">\langle N \rangle + \tfrac32 = \tfrac34(n+2)</code>.</p>
 <p><strong>The bounds.</strong> From <code class="language-math math-inline">x^3 - y^3 = x</code> one gets <code class="language-math math-inline">x > y</code>, because <code class="language-math math-inline">x > 0</code>, and</p>
 <pre><code class="language-math math-display">  x - y = \frac{x}{x^2 + xy + y^2} .</code></pre>
 <p>Put <code class="language-math math-inline">\delta = x/y - 1 > 0</code>. Then</p>
 <pre><code class="language-math math-display">  3y^2\delta = \frac{3xy}{x^2 + xy + y^2} \le 1,</code></pre>
 <p>since <code class="language-math math-inline">x^2 + y^2 \ge 2xy</code>. This is the upper bound, <code class="language-math math-inline">\delta \le \epsilon</code> with <code class="language-math math-inline">\epsilon = 1/(3y^2)</code>. For the lower bound divide numerator and denominator by <code class="language-math math-inline">y^2</code>:</p>
-<pre><code class="language-math math-display">  \frac{1}{3y^2\delta} = \frac{3 + 3\delta + \delta^2}{3(1+\delta)} = 1 + \frac{\delta^2}{3(1+\delta)} \le 1 + \epsilon^2 \le (1 + \epsilon)^2 . \qquad \square</code></pre>
+<pre><code class="language-math math-display">  \frac{1}{3y^2\delta} = \frac{3 + 3\delta + \delta^2}{3(1+\delta)} = 1 + \frac{\delta^2}{3(1+\delta)} \le 1 + \epsilon^2 \le (1 + \epsilon)^2 .</code></pre>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

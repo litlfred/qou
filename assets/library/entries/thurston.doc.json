@@ -4573,11 +4573,11 @@
           "heading": true
         },
         {
-          "term": "geodesic arc",
+          "term": "convex hull",
           "heading": false
         },
         {
-          "term": "convex hull",
+          "term": "geodesic arc",
           "heading": false
         },
         {

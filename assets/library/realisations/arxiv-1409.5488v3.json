@@ -17,8 +17,26 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-standard-model"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Connecting the Hadron Mass Scale to the Fundamental Mass Scale of Quantum Chromodynamics",
+  "reference": "deur-brodsky-deteramond2015",
+  "authors": [
+   "Alexandre Deur",
+   "Stanley J. Brodsky",
+   "Guy F. de Teramond"
+  ],
+  "issued": "2015",
+  "container": "Physics Letters B",
+  "url": "https://doi.org/10.1016/j.physletb.2015.09.063"
  }
 }

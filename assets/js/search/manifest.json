@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "d88394a05a12511e8f1bde159c197c1e515dc2402619314daa3a7f8a0a9ce4c3",
-    "entries": 13801,
-    "bytes": 81188472
+    "sha256": "51e34f4bb0d82a28989622e0862d4ef06765118c4f70f0133e75e92c1da15426",
+    "entries": 14182,
+    "bytes": 78622346
   },
   "scopes": [
     {
@@ -19,31 +19,31 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 10851,
-      "bytes": 58225609
+      "bytes": 58238889
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
       "kind": "document",
       "path": "assets/js/search/doc-en-fothleitner2003-quaternionic-flags.json",
       "entries": 17,
-      "bytes": 118256
+      "bytes": 118121
     },
     {
       "id": "doc-en-leitner2005-formal-groups",
       "kind": "document",
       "path": "assets/js/search/doc-en-leitner2005-formal-groups.json",
       "entries": 20,
-      "bytes": 309890
+      "bytes": 309554
     },
     {
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
-      "entries": 135,
-      "bytes": 18545954,
+      "entries": 516,
+      "bytes": 15969841,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 43089340
+        "bytes": 44261749
       }
     },
     {
@@ -51,14 +51,14 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 373221
+      "bytes": 373129
     },
     {
       "id": "doc-en-unital-groebner-bases",
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 4,
-      "bytes": 60020
+      "bytes": 59969
     },
     {
       "id": "doc-en-visualizer",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2710,
-      "bytes": 3626157,
+      "bytes": 3626145,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 11024604
+        "bytes": 11023142
       }
     },
     {
@@ -104,5 +104,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/027069309d47f4e09475616b170df2a3713efe9e/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/6a315e0d6eeddb721d8b142386edd54d36279ef5/search-index/"
 }

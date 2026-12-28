@@ -1122,11 +1122,11 @@
           "heading": true
         },
         {
-          "term": "fictitious entropy",
+          "term": "maximum complexity",
           "heading": false
         },
         {
-          "term": "maximum complexity",
+          "term": "fictitious entropy",
           "heading": false
         },
         {
@@ -1178,11 +1178,11 @@
           "heading": false
         },
         {
-          "term": "thermal equilibrium",
+          "term": "complexity",
           "heading": false
         },
         {
-          "term": "complexity",
+          "term": "thermal equilibrium",
           "heading": false
         },
         {
@@ -1676,12 +1676,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "rindler",
-          "heading": true
-        },
-        {
           "term": "ref expgro",
           "heading": false
+        },
+        {
+          "term": "rindler",
+          "heading": true
         },
         {
           "term": "rindler time",

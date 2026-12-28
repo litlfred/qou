@@ -107,8 +107,29 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Transcendental/EightfoldWay"
+    }
+   ]
   }
  },
  "source": {

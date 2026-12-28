@@ -266,12 +266,12 @@
           "heading": false
         },
         {
-          "term": "hypersurface singularities",
-          "heading": true
-        },
-        {
           "term": "ahler-einstein orbifold",
           "heading": false
+        },
+        {
+          "term": "hypersurface singularities",
+          "heading": true
         },
         {
           "term": "fano ahler-einstein",

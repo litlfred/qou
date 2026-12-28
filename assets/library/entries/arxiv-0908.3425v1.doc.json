@@ -1699,11 +1699,11 @@
           "heading": false
         },
         {
-          "term": "external momenta",
+          "term": "cal",
           "heading": false
         },
         {
-          "term": "cal",
+          "term": "external momenta",
           "heading": false
         },
         {
@@ -2178,7 +2178,7 @@
           "heading": false
         },
         {
-          "term": "bare quantities",
+          "term": "bare parameters",
           "heading": false
         }
       ],
@@ -2345,12 +2345,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "master integral",
-          "heading": true
-        },
-        {
           "term": "frac mbox",
           "heading": false
+        },
+        {
+          "term": "master integral",
+          "heading": true
         },
         {
           "term": "int mbox",
@@ -2629,12 +2629,12 @@
           "heading": false
         },
         {
-          "term": "mass dependence",
-          "heading": false
-        },
-        {
           "term": "chiral",
           "heading": true
+        },
+        {
+          "term": "mass dependence",
+          "heading": false
         },
         {
           "term": "leading non-analytic",
@@ -2860,11 +2860,11 @@
           "heading": false
         },
         {
-          "term": "annals phys",
+          "term": "chiral perturbation",
           "heading": false
         },
         {
-          "term": "chiral perturbation",
+          "term": "annals phys",
           "heading": false
         },
         {

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:braid-closure-quantum-trace</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-braid-closure-quantum-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-closure-quantum-trace",
+  "kind": "proof",
+  "title": "Proof that the closure of a braid is its quantum trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-braid-closure-quantum-trace"
+  ],
+  "text": "braid-closure-quantum-trace-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-braid-closure-quantum-trace/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:braid-closure-quantum-trace</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-braid-closure-quantum-trace</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:braid-closure-quantum-trace">en/quantum-observable-universe/#prf:braid-closure-quantum-trace</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the closure of a braid is its quantum trace.</strong> Put <code class="language-math math-inline">\rho_\beta = \rho(\beta)</code>, and write words <code class="language-math math-inline">a = (a_1, \dots, a_n)</code> for the basis vectors <code class="language-math math-inline">e_{a_1} \otimes \cdots \otimes e_{a_n}</code> of <code class="language-math math-inline">V^{\otimes n}</code>.</p>
+<p><strong>Item 1.</strong> Cut the closed diagram along the horizontal levels between consecutive crossings. A labelling gives a word at every level, <code class="language-math math-inline">s_0, s_1, \dots, s_\ell</code> for a braid word with <code class="language-math math-inline">\ell</code> letters. Only two strands pass through the <code class="language-math math-inline">k</code>-th crossing; the others run straight from one level to the next, so a labelling has <code class="language-math math-inline">s_{k-1}</code> and <code class="language-math math-inline">s_k</code> equal away from these two places. The <code class="language-math math-inline">k</code>-th crossing then weighs exactly the coefficient of <code class="language-math math-inline">s_{k-1}</code> in <code class="language-math math-inline">\rho(\sigma_{i_k}^{\pm 1}) s_k</code>: the operator <code class="language-math math-inline">\check R^{\pm 1}</code> at two places has this coefficient when the words agree elsewhere, and coefficient zero when they do not. For the inverse one uses <code class="language-math math-inline">\check R^{-1} = \check R - (q - q^{-1})</code>, which is the quadratic relation.</p>
+<p>Summing the products of these coefficients over <code class="language-math math-inline">s_1, \dots, s_{\ell - 1}</code> is multiplication of matrices. It gives the coefficient of <code class="language-math math-inline">s_0</code> in <code class="language-math math-inline">\rho_\beta\, s_\ell</code>. The closing arcs join the last level to the first, so <code class="language-math math-inline">s_\ell = s_0</code>, and they weigh <code class="language-math math-inline">\prod_p q^{2 s_0(p) - 1 - d}</code>, the eigenvalue of <code class="language-math math-inline">K^{\otimes n}</code> on the word <code class="language-math math-inline">s_0</code>. The sum over <code class="language-math math-inline">s_0</code> is therefore the sum of the diagonal coefficients of <code class="language-math math-inline">K^{\otimes n}\rho_\beta</code>, which is its trace.</p>
+<p><strong>Item 2.</strong> The operator <code class="language-math math-inline">\check R</code> keeps the letters of a word, up to their order, so it commutes with <code class="language-math math-inline">K \otimes K</code>. Hence <code class="language-math math-inline">K^{\otimes n}</code> commutes with <code class="language-math math-inline">\rho(x)</code> for every <code class="language-math math-inline">x</code>, and</p>
+<pre><code class="language-math math-display">  \operatorname{Tr}(K^{\otimes n}\rho(x)\rho(y)) = \operatorname{Tr}(\rho(y)K^{\otimes n}\rho(x)) = \operatorname{Tr}(K^{\otimes n}\rho(y)\rho(x)).</code></pre>
+<p>On <code class="language-math math-inline">n + 1</code> strands an element <code class="language-math math-inline">x</code> of <code class="language-math math-inline">H_n(R, q)</code> acts as <code class="language-math math-inline">\rho(x) \otimes 1</code>, and the trace of <code class="language-math math-inline">K</code> over the last factor is <code class="language-math math-inline">[d]</code>. For <code class="language-math math-inline">x\sigma_n</code>, sum over the last letter first. The element <code class="language-math math-inline">x</code> acts on the first <code class="language-math math-inline">n</code> places only, and <code class="language-math math-inline">\check R</code> keeps its two letters up to their order. So in a diagonal coefficient, where the last letter is the same before and after, the letter at place <code class="language-math math-inline">n</code> is unchanged by <code class="language-math math-inline">\check R</code> too, and only the diagonal coefficients of <code class="language-math math-inline">\check R</code> count. Given the letter <code class="language-math math-inline">u</code> at place <code class="language-math math-inline">n</code>, a last letter <code class="language-math math-inline">b</code> contributes the diagonal coefficient of <code class="language-math math-inline">\check R</code> at <code class="language-math math-inline">e_u \otimes e_b</code>, which is <code class="language-math math-inline">q</code> for <code class="language-math math-inline">b = u</code>, <code class="language-math math-inline">q - q^{-1}</code> for <code class="language-math math-inline">b > u</code> and <code class="language-math math-inline">0</code> for <code class="language-math math-inline">b &#x3C; u</code>. With the weights of <code class="language-math math-inline">K</code> the sum is</p>
+<pre><code class="language-math math-display">  q \cdot q^{2u - 1 - d} + (q - q^{-1}) \sum_{b = u + 1}^{d} q^{2b - 1 - d}
+  = q^{2u - d} + \bigl(q^{d} - q^{2u - d}\bigr) = q^{d},</code></pre>
+<p>because the second sum telescopes. It does not depend on <code class="language-math math-inline">u</code>, so it comes out as a factor, and what remains is the quantum trace of <code class="language-math math-inline">x</code> on <code class="language-math math-inline">n</code> strands. For the inverse, <code class="language-math math-inline">\sigma_n^{-1} = \sigma_n - (q - q^{-1})</code> gives the factor <code class="language-math math-inline">q^{d} - (q - q^{-1})[d]</code>. This is <code class="language-math math-inline">q^{-d}</code>, since <code class="language-math math-inline">(q - q^{-1})[d] = q^d - q^{-d}</code>, again by telescoping.</p>
+<p><strong>Item 3.</strong> If <code class="language-math math-inline">z\,[d] = q^d</code>, then <code class="language-math math-inline">[d]</code> divides a unit, so it is a unit. Conversely let <code class="language-math math-inline">[d]</code> be a unit and put <code class="language-math math-inline">z = q^d [d]^{-1}</code>. Then <code class="language-math math-inline">\operatorname{qtr}_n(x)/[d]^n</code> is <code class="language-math math-inline">1</code> at <code class="language-math math-inline">x = 1</code>, because <code class="language-math math-inline">\rho(1) = 1</code> and <code class="language-math math-inline">\operatorname{Tr}(K^{\otimes n}) = [d]^n</code>. By item 2 it is cyclic, it does not change when a strand is added, and it takes <code class="language-math math-inline">x\sigma_n</code> to <code class="language-math math-inline">z</code> times the value of <code class="language-math math-inline">x</code>. So it is a Markov trace with parameter <code class="language-math math-inline">z</code>. Over any commutative ring there is at most one Markov trace with a given parameter: every element of <code class="language-math math-inline">H_{n+1}(R, q)</code> is a sum of elements <code class="language-math math-inline">x</code> and <code class="language-math math-inline">x\sigma_n y</code> with <code class="language-math math-inline">x, y \in H_n(R, q)</code>, and on these the axioms give the value from the values on <code class="language-math math-inline">H_n(R, q)</code>. Hence every Markov trace with parameter <code class="language-math math-inline">z</code> is <code class="language-math math-inline">\operatorname{qtr}_n/[d]^n</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/braid-closure-quantum-trace-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/braid-closure-quantum-trace-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:braid-closure-quantum-trace</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the closure of a braid is its quantum trace</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-braid-closure-quantum-trace</dd>
+<dt>text</dt><dd>braid-closure-quantum-trace-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

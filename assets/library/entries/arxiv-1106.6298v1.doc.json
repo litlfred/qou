@@ -787,8 +787,8 @@
           "heading": false
         },
         {
-          "term": "main",
-          "heading": true
+          "term": "evaluation",
+          "heading": false
         }
       ],
       "extract": "Let us state our main results announced in the introduction. For any positive integer b, we deﬁne the cyclotomic completion ring Rb to be (9) Rb := lim ←−− k Z[1/b][q] ((q; q2)k), where (q; q2)k = (1 −q)(1 −q3) . . . (1 −q2k−1). For any f(q) ∈Rb and a root of unity ξ of odd order, the evaluation evξ(f(q)) := f(ξ) is well–deﬁned. Similarly, we put Sb := lim ←−− k Z[1/b][q] ((q; q)k) . Here the evaluation at any root",

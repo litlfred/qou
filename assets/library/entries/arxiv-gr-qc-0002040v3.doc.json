@@ -1,0 +1,243 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-gr-qc-0002040v3",
+  "title": "arxiv-gr-qc-0002040v3",
+  "variant": "pdf",
+  "pages": 4,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "Logarithmic correction to the Bekenstein-Hawking entropy",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": 0.6,
+      "evidence": [
+        "style"
+      ],
+      "source": "inferred",
+      "section": "sec-000-logarithmic-correction-to-the-bekenstein-hawking"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 4,
+      "summary": null,
+      "keywords": [],
+      "extract": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+      "extractCut": false,
+      "blocks": [
+        "library/arxiv-gr-qc-0002040v3/blocks/prose-sec-front-matter"
+      ]
+    },
+    {
+      "id": "sec-000-logarithmic-correction-to-the-bekenstein-hawking",
+      "number": null,
+      "title": "Logarithmic correction to the Bekenstein-Hawking entropy",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 4,
+      "labelStart": "1",
+      "labelEnd": "4",
+      "words": 2595,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "logarithmic correction",
+          "heading": true
+        },
+        {
+          "term": "horizon area",
+          "heading": false
+        },
+        {
+          "term": "non-rotating black",
+          "heading": false
+        },
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "semiclassical area",
+          "heading": false
+        },
+        {
+          "term": "entropy",
+          "heading": true
+        },
+        {
+          "term": "area law",
+          "heading": false
+        },
+        {
+          "term": "extremal black",
+          "heading": false
+        }
+      ],
+      "extract": "Romesh K. Kaul and Parthasarathi Majumdar∗ The Institute of Mathematical Sciences, Chennai 600 113, India. The exact formula derived by us earlier for the entropy of a four dimensional non-rotating black hole within the quantum geometry formulation of the event horizon in terms of boundary states of a three dimensional Chern-Simons theory, is reexamined for large horizon areas. In addition to the semiclassical",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "horizon area",
+      "heading": false
+    },
+    {
+      "term": "non-rotating black",
+      "heading": false
+    },
+    {
+      "term": "black hole",
+      "heading": false
+    },
+    {
+      "term": "semiclassical area",
+      "heading": false
+    },
+    {
+      "term": "hole entropy",
+      "heading": false
+    },
+    {
+      "term": "area law",
+      "heading": false
+    },
+    {
+      "term": "extremal black",
+      "heading": false
+    },
+    {
+      "term": "classical horizon",
+      "heading": false
+    },
+    {
+      "term": "event horizon",
+      "heading": false
+    },
+    {
+      "term": "sbh",
+      "heading": false
+    },
+    {
+      "term": "dimensional non-rotating",
+      "heading": false
+    },
+    {
+      "term": "semiclassical approximation",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Diagrammatic representation of composition of spins ji for SU(2)k",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.7,
+      "evidence": [
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 1,
+      "note": "contents from inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 2
+    },
+    {
+      "kind": "figures",
+      "state": "none",
+      "count": 0,
+      "note": "1 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "none",
+      "count": 0,
+      "note": "backend pdfplumber 0.11.11; 4 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no reference list in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "partial",
+      "note": "no footnote linked to a mark; 41 mark(s) with no note found, kept for a reader to judge"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 2 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-gr-qc-0002040v3"
+  }
+}

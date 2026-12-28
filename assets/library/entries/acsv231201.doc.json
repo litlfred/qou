@@ -2079,11 +2079,11 @@
           "heading": false
         },
         {
-          "term": "maximum modulus",
+          "term": "univariate asymptotics",
           "heading": false
         },
         {
-          "term": "univariate asymptotics",
+          "term": "maximum modulus",
           "heading": false
         },
         {
@@ -4742,11 +4742,11 @@
           "heading": true
         },
         {
-          "term": "ﬂowing",
+          "term": "pulled",
           "heading": false
         },
         {
-          "term": "pulled",
+          "term": "ﬂowing",
           "heading": false
         },
         {
@@ -5382,11 +5382,11 @@
           "heading": false
         },
         {
-          "term": "analytic hypersurface",
+          "term": "smooth poles",
           "heading": false
         },
         {
-          "term": "smooth poles",
+          "term": "analytic hypersurface",
           "heading": false
         },
         {
@@ -5901,8 +5901,8 @@
       "heading": false
     },
     {
-      "term": "generating function",
-      "heading": false
+      "term": "smooth function",
+      "heading": true
     },
     {
       "term": "smooth analytic",
@@ -5925,8 +5925,8 @@
       "heading": false
     },
     {
-      "term": "algebraic generating",
-      "heading": true
+      "term": "smooth algebraic",
+      "heading": false
     }
   ],
   "pageLabels": [

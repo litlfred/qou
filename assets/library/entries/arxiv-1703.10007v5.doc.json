@@ -3591,12 +3591,12 @@
       "heading": true
     },
     {
-      "term": "stochastic interacting",
-      "heading": false
-    },
-    {
       "term": "continuous-time markov",
       "heading": true
+    },
+    {
+      "term": "stochastic interacting",
+      "heading": false
     },
     {
       "term": "contact process",

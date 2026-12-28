@@ -430,6 +430,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/1992evansberger"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0009181v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A Kohno-Drinfeld theorem for quantum Weyl groups",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0009181v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0009181v3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/brown1960-schoenflies",
       "@type": [
         "fabio:Work",
@@ -468,6 +478,16 @@
       "dcterms:title": "A scattering theory for automorphic functions",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/lax-phillips1974-scattering/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/lax-phillips1974-scattering"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-quant-ph-0301040v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-0301040v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-0301040v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cherednik1991-kz-dunkl",
@@ -3429,6 +3449,26 @@
       "bibo:pages": "904-907",
       "bibo:doi": "10.1103/PhysRevLett.80.904",
       "dcterms:identifier": "https://arxiv.org/abs/gr-qc/9710007"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-gr-qc-9710007v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:gr-qc/9710007v1 1 Oct 1997",
+      "dcterms:creator": [
+        "Ashtekar1, A.",
+        "Baez2, J.",
+        "Corichi1, A.",
+        "3",
+        "Krasnov1, K."
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/gr-qc/9710007",
+      "dcterms:abstract": "A ‘black hole sector’ of non-perturbative canonical quantum gravity is introduced. The quantum black hole degrees of freedom are shown to be described by a Chern-Simons ﬁeld theory on the horizon. It is shown that the entropy of a large non-rotating black hole is proportional to its horizon area. The constant of proportionality depends upon the Immirzi parameter, which ﬁxes the spectrum of the area operator in loop quantum gravity; an appropriate choice of this parameter gives the Bekenstein-Hawking formula S = A/4ℓ2 P . With the same choice of the Immirzi parameter, this result also holds for black holes carrying electric or dilatonic charge, which are not necessarily near extremal. PACS: 04.60.-m, 04.70.Dy Typeset using REVTEX 1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-9710007v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-9710007v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/askey1989qhermite",
@@ -8293,6 +8333,27 @@
       "dcterms:identifier": "https://arxiv.org/abs/2011.12932"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bhmv1992",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Three-manifold invariants derived from the Kauffman bracket",
+      "dcterms:creator": [
+        "Blanchet, Christian",
+        "Habegger, Nathan",
+        "Masbaum, Gregor",
+        "Vogel, Pierre"
+      ],
+      "dcterms:issued": "1992",
+      "dcterms:isPartOf": "Topology",
+      "bibo:volume": "31",
+      "bibo:issue": "4",
+      "bibo:pages": "685-699",
+      "bibo:doi": "10.1016/0040-9383(92)90002-Y",
+      "dcterms:identifier": "https://doi.org/10.1016/0040-9383(92)90002-Y"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bhmv1995",
       "@type": [
         "fabio:Work",
@@ -9733,6 +9794,16 @@
       "bibo:issue": "3",
       "bibo:pages": "411-457",
       "bibo:doi": "10.1007/BF01589495"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-quant-ph-0205115v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Both Toffoli and Controlled-NOT need little help to do universal quantum computation",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-0205115v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-quant-ph-0205115v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2608.15898v1",
@@ -12060,6 +12131,22 @@
         "Tong, K."
       ],
       "dcterms:issued": "2008"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-gr-qc-0005017v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:gr-qc/0005017v3 22 Aug 2000",
+      "dcterms:creator": [
+        "Carlip∗, S."
+      ],
+      "dcterms:issued": "D:20180529",
+      "dcterms:identifier": "https://arxiv.org/abs/gr-qc/0005017",
+      "dcterms:abstract": "Many recent attempts to calculate black hole entropy from ﬁrst principles rely on conformal ﬁeld theory techniques. By examining the logarithmic cor- rections to the Cardy formula, I compute the ﬁrst-order quantum correction to the Bekenstein-Hawking entropy in several models, including those based on asymptotic symmetries, horizon symmetries, and certain string theories. Despite very diﬀerent physical assumptions, these models all give a correc- tion proportional to the logarithm of the horizon size, and agree qualitatively with recent results from “quantum geometry” in 3+1 dimensions. There are some indications that even the coeﬃcient of the correction may be universal, up to diﬀerences that depend on the treatment of angular momentum and conserved charges. ∗email: carlip@dirac.ucdavis.edu",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0005017v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0005017v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/carlitz1935",
@@ -20583,6 +20670,22 @@
       "bibo:doi": "10.2140/pjm.2007.231.361"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1110.4055v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A local ﬁrst law for black hole thermodynamics",
+      "dcterms:creator": [
+        "Ernesto Frodden1, 3, Amit Ghosh2",
+        "Perez3, Alejandro"
+      ],
+      "dcterms:issued": "D:20181029",
+      "dcterms:identifier": "https://arxiv.org/abs/1110.4055",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1110.4055v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1110.4055v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/esteban-nufit2024",
       "@type": [
         "fabio:Work",
@@ -28485,6 +28588,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9905032v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0611232v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Growth estimates for discrete quantum groups",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611232v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611232v3"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gruber2023",
       "@type": [
         "fabio:Work",
@@ -32749,6 +32862,22 @@
       "dcterms:identifier": "https://doi.org/10.1112/topo.12127"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-gr-qc-9504004v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+      "dcterms:creator": [
+        "Jacobson, Ted"
+      ],
+      "dcterms:issued": "D:20241126",
+      "dcterms:identifier": "https://arxiv.org/abs/gr-qc/9504004",
+      "dcterms:abstract": "The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with δQ and T interpreted as the energy ﬂux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air. The four laws of black hole mechanics, which are analogous to those of thermodynamics, were originally derived from the classical Einstein equation[1]. With the discovery of the quantum Hawking radiation[2], it became clear that the analogy is in fact an identity. How did classical General Relativity know that horizon area would turn out to be a form of entropy, and that surface gravity is a temperature? In this letter I will answer that question by turning the logic around and deriving the Einstein equation from the propor- tionality of entropy and horizon area together with the fundamental relation δQ = TdS connecting heat Q, entropy S, and temperature T. Viewed in this way, the Einstein equation is an equation of state. It is born in the 1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-9504004v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-9504004v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/jacobson1995",
       "@type": [
         "fabio:Work",
@@ -34856,6 +34985,22 @@
       "dcterms:abstract": "This paper is an introduction to relationships between topology, quantum computing and the properties of fermions. In particular we study the remarkable unitary braid group representations associated with Majorana fermions.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1603.07827v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1603.07827v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-gr-qc-0002040v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+      "dcterms:creator": [
+        "Kaul, Romesh K.",
+        "Majumdar∗, Parthasarathi"
+      ],
+      "dcterms:issued": "D:20181023",
+      "dcterms:identifier": "https://arxiv.org/abs/gr-qc/0002040",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0002040v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0002040v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1908.11677v1",
@@ -37928,6 +38073,16 @@
       "dcterms:issued": "D:20070117",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/ecalle-85-05/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/ecalle-85-05"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0704.1582v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "L^2-Betti numbers of coamenable quantum groups",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0704.1582v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0704.1582v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/1172-2",
@@ -41514,6 +41669,21 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0307351"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/majid2017-hodge-braided-fourier",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Hodge Star as Braided Fourier Transform",
+      "dcterms:creator": [
+        "Majid, Shahn"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Algebras and Representation Theory",
+      "bibo:doi": "10.1007/s10468-016-9661-0",
+      "dcterms:identifier": "https://arxiv.org/abs/1511.00190"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/majid-simao2022",
       "@type": [
         "fabio:Work",
@@ -43529,6 +43699,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9404054"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/meyerhoff1986",
+      "@type": [
+        "fabio:Work",
+        "bibo:Chapter"
+      ],
+      "dcterms:title": "Density of the Chern-Simons invariant for hyperbolic 3-manifolds",
+      "dcterms:creator": [
+        "Meyerhoff, Robert"
+      ],
+      "dcterms:issued": "1986",
+      "dcterms:publisher": "Cambridge University Press",
+      "dcterms:isPartOf": "Low-dimensional Topology and Kleinian Groups (Coventry/Durham, 1984)",
+      "bibo:volume": "112",
+      "bibo:pages": "217-239"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/michel1971",
       "@type": [
         "fabio:Work",
@@ -44735,6 +44921,22 @@
       "bibo:issue": "1",
       "bibo:pages": "107-109",
       "bibo:doi": "10.1017/S0305004100063982"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/morton1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The coloured Jones function and Alexander polynomial for torus knots",
+      "dcterms:creator": [
+        "Morton, Hugh R."
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "bibo:volume": "117",
+      "bibo:issue": "1",
+      "bibo:pages": "129-135"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morton1999",
@@ -62575,6 +62777,19 @@
       "bibo:pages": "253-291",
       "bibo:doi": "10.1016/0003-4916(79)90391-9",
       "dcterms:identifier": "https://doi.org/10.1016/0003-4916(79)90391-9"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zampini2012-hodge-quantum-spheres",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Hodge duality operators on left covariant exterior algebras over two and three dimensional quantum spheres",
+      "dcterms:creator": [
+        "Zampini, Alessandro"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:identifier": "https://arxiv.org/abs/1112.6383"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zauner-verstraete2016",

@@ -62,9 +62,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-content-sum-shifted-rows</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-content-sum-shifted-rows">en/quantum-observable-universe/#prf:q-content-sum-shifted-rows</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof: The sum of the <code class="language-math math-inline">q</code>-contents of a shape is, up to a factor and a constant, a symmetric function of its shifted rows.</strong> Take one row, with index <code class="language-math math-inline">i</code> and length <code class="language-math math-inline">l</code>. Its contents are <code class="language-math math-inline">-i, \dots, l - 1 - i</code>, so</p>
+<p><span class="fa-block-kind">Proof:</span> <strong>The sum of the <code class="language-math math-inline">q</code>-contents of a shape is, up to a factor and a constant, a symmetric function of its shifted rows.</strong> Take one row, with index <code class="language-math math-inline">i</code> and length <code class="language-math math-inline">l</code>. Its contents are <code class="language-math math-inline">-i, \dots, l - 1 - i</code>, so</p>
 <pre><code class="language-math math-display">  (q - q^{-1})\sum_{j=0}^{l-1}[j-i]_q = \sum_{j=0}^{l-1}q^{j-i} - \sum_{j=0}^{l-1}q^{i-j}.</code></pre>
-<p>Multiply by <code class="language-math math-inline">q - 1</code>. The first sum becomes <code class="language-math math-inline">q^{l-i} - q^{-i}</code>. The second becomes <code class="language-math math-inline">q^{i+1} - q^{i+1-l}</code>. The difference is <code class="language-math math-inline">(q^{l-i} + q^{1-(l-i)}) - (q^{-i} + q^{1+i})</code>. The sum over the rows is the claim. <code class="language-math math-inline">\square</code></p>
+<p>Multiply by <code class="language-math math-inline">q - 1</code>. The first sum becomes <code class="language-math math-inline">q^{l-i} - q^{-i}</code>. The second becomes <code class="language-math math-inline">q^{i+1} - q^{i+1-l}</code>. The difference is <code class="language-math math-inline">(q^{l-i} + q^{1-(l-i)}) - (q^{-i} + q^{1+i})</code>. The sum over the rows is the claim.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

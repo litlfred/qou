@@ -710,11 +710,11 @@
           "heading": false
         },
         {
-          "term": "fondecyt",
+          "term": "conicyt",
           "heading": false
         },
         {
-          "term": "sentinelli",
+          "term": "fondecyt",
           "heading": false
         }
       ],
@@ -1869,12 +1869,12 @@
           "heading": false
         },
         {
-          "term": "black line",
-          "heading": false
-        },
-        {
           "term": "morphisms",
           "heading": true
+        },
+        {
+          "term": "black line",
+          "heading": false
         },
         {
           "term": "same morphism",

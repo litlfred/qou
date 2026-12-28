@@ -235,6 +235,11 @@ DA  - D:20160204
 ER  - 
 
 TY  - GEN
+ID  - arxiv-math-0009181v3
+TI  - A Kohno-Drinfeld theorem for quantum Weyl groups
+ER  - 
+
+TY  - GEN
 ID  - brown1960-schoenflies
 TI  - A proof of the generalized Schoenflies theorem
 ER  - 
@@ -252,6 +257,11 @@ ER  -
 TY  - GEN
 ID  - lax-phillips1974-scattering
 TI  - A scattering theory for automorphic functions
+ER  - 
+
+TY  - GEN
+ID  - arxiv-quant-ph-0301040v1
+TI  - A Simple Proof that Toffoli and Hadamard are Quantum Universal
 ER  - 
 
 TY  - GEN
@@ -797,6 +807,19 @@ ID  - arxiv-math-9703215v1
 TI  - arXiv:math/9703215v1 [math.CA] 3 Mar 1997
 DA  - D:20180221
 UR  - https://arxiv.org/abs/math/9703215
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-gr-qc-9710007v1
+AU  - Ashtekar1, A.
+AU  - Baez2, J.
+AU  - Corichi1, A.
+AU  - 3
+AU  - Krasnov1, K.
+TI  - arXiv:gr-qc/9710007v1 1 Oct 1997
+DA  - D:20241126
+UR  - https://arxiv.org/abs/gr-qc/9710007
+AB  - A ‘black hole sector’ of non-perturbative canonical quantum gravity is introduced. The quantum black hole degrees of freedom are shown to be described by a Chern-Simons ﬁeld theory on the horizon. It is shown that the entropy of a large non-rotating black hole is proportional to its horizon area. The constant of proportionality depends upon the Immirzi parameter, which ﬁxes the spectrum of the area operator in loop quantum gravity; an appropriate choice of this parameter gives the Bekenstein-Hawking formula S = A/4ℓ2 P . With the same choice of the Immirzi parameter, this result also holds for black holes carrying electric or dilatonic charge, which are not necessarily near extremal. PACS: 04.60.-m, 04.70.Dy Typeset using REVTEX 1
 ER  - 
 
 TY  - JOUR
@@ -1662,6 +1685,11 @@ UR  - https://arxiv.org/abs/hep-th/9811173
 AB  - We identify 998 closed hyperbolic 3-manifolds whose volumes are rationally related to Dedekind zeta values, with coprime integers a and b giving a b vol(M) = (−D)3/2 (2π)2n−4 ζK(2) 2ζ(2) for a manifold M whose invariant trace ﬁeld K has a single complex place, discriminant D, degree n, and Dedekind zeta value ζK(2). The largest numerator of the 998 invariants of Hodgson–Weeks manifolds is, astoundingly, a = 24×23×37×691 = 9, 408, 656; the largest denominator is merely b = 9. We also study the rational invariant a/b for single-complex- place cusped manifolds, complementary to knots and links, both within and beyond the Hildebrand–Weeks census. Within the censi, we identify 152 distinct Dedekind zetas rationally related to volumes. Moreover, 91 census manifolds have volumes reducible to pairs of these zeta values. Motivated by studies of Feynman diagrams, we ﬁnd a 10- component 24-crossing link in the case n = 2 and D = −20. It is one of 5 alternating platonic links, the other 4 being quartic. For 8 of 10 quadratic ﬁelds distinguished by rational relations between Dedekind zeta values and volumes of Feynman orthoschemes, we ﬁnd corresponding links. Feynman links with D = −39 and D = −84 are missing; we expect them to be as beautiful as the 8 drawn here. Dedekind-zeta invariants are obtained for knots from Feynman diagrams with up to 11 loops. We identify a sextic 18-crossing positive Feynman knot whose rational invariant, a/b = 26, is 390 times that of the cubic 16-crossing non-alternating knot with maximal D9 symmetry. Our results are secure, numerically, yet appear very hard to prove by analysis. a) CECM, Simon Fraser University, Burnaby, B.C. V5A 1S6, Canada; jborwein@cecm.sfu.ca; http://www.cecm.sfu.ca/ejborwein b) Physics Department, Open University, Milton Keynes MK7 6AA, UK; D.Broadhurst@open.ac.uk; http://physics.open.ac.uk/edbroadhu
 ER  - 
 
+TY  - GEN
+ID  - arxiv-quant-ph-0205115v2
+TI  - Both Toffoli and Controlled-NOT need little help to do universal quantum computation
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-2608.15898v1
 AU  - Boughezal, Radja
@@ -1899,6 +1927,15 @@ AU  - CANARY, RICHARD D.
 TI  - IHP LECTURES ON HYPERBOLIC 3-MANIFOLDS
 DA  - D:20250516
 AB  - These notes are designed to accompany my mini-course on hyperbolic 3-manifolds at IHP in May 2025. The goal is to develop enough understanding of hyperbolic 3-manifolds to understand the background statements and some consequences of the Tameness Theorem, the Ending Lamination Theorem and the Density Theorem. The notes contain much more material than we will be able to cover in the actual mini-course. I left the four lane highway took a blacktop seven miles Down by the old country school I went to as a child Two miles down a gravel road I could see the proud old home A tribute to a way of life that’s almost come and gone. The roots of my raising run deep I come back for the strength that I need And hope comes no matter how far down I sink The roots of my raising run deep. —————–Tommy Collins1 0. Background material This section consists of background material on hyperbolic space and Teichm¨uller space. We will not cover this material in the lectures, but we include the material for any participants who are not familiar with this material or would like a reminder. 0.1. The hyperbolic plane Recall that the upper half-plane model for the hyperbolic plane is given by H2 = {z ∈C | Im(z) > 0} with Riemannian metric ds2 hyp = 1 y2 dxdy. Prosaically, if⃗v ∈T(x,y)H2, then its hyperbolic length ||⃗v||hyp = |⃗v| y where |⃗v| is the Eucliden length of⃗v One may easily check that the y-axis L is a geodesic in this metric, since if p : H2 →L is Euclidean perpendicular projection, then ||Dp(⃗v)||hyp ≤||⃗v||hyp with equality if and only if⃗v is vertical. Moreover, segments of L are the only geodesic joining points on L. One may check that M¨obius transformations with real co-efficients act as orientation-preserving isometries of H2, by Date: May 16, 2025. 1The most famous version of this song is sung by Merle Haggard 1
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-gr-qc-0005017v3
+AU  - Carlip∗, S.
+TI  - arXiv:gr-qc/0005017v3 22 Aug 2000
+DA  - D:20180529
+UR  - https://arxiv.org/abs/gr-qc/0005017
+AB  - Many recent attempts to calculate black hole entropy from ﬁrst principles rely on conformal ﬁeld theory techniques. By examining the logarithmic cor- rections to the Cardy formula, I compute the ﬁrst-order quantum correction to the Bekenstein-Hawking entropy in several models, including those based on asymptotic symmetries, horizon symmetries, and certain string theories. Despite very diﬀerent physical assumptions, these models all give a correc- tion proportional to the logarithm of the horizon size, and agree qualitatively with recent results from “quantum geometry” in 3+1 dimensions. There are some indications that even the coeﬃcient of the correction may be universal, up to diﬀerences that depend on the treatment of angular momentum and conserved charges. ∗email: carlip@dirac.ucdavis.edu
 ER  - 
 
 TY  - JOUR
@@ -3053,6 +3090,15 @@ DA  - D:20141129
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-1110.4055v2
+AU  - Ernesto Frodden1, 3, Amit Ghosh2
+AU  - Perez3, Alejandro
+TI  - A local ﬁrst law for black hole thermodynamics
+DA  - D:20181029
+UR  - https://arxiv.org/abs/1110.4055
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0203003v2
 AU  - Etingof, Pavel I.
 TI  - arXiv:math/0203003v2 [math.QA] 24 Apr 2002
@@ -4169,6 +4215,11 @@ UR  - https://arxiv.org/abs/math/9905032
 AB  - We consider the asymptotics of the Plancherel mea- sures on partitions of n as n goes to inﬁnity. We prove that the local structure of a Plancherel typical partition in the middle of the limit shape converges to a determinantal point process with the discrete sine kernel. On the edges of the limit shape, we prove that the joint distri- bution of suitably scaled 1st, 2nd, and so on rows of a Plancherel typical diagram converges to the corresponding distribution for eigenvalues of random Hermitian matrices (given by the Airy ker- nel). This proves a conjecture due to Baik, Deift, and Johansson by methods diﬀerent from the Riemann-Hilbert techniques used in their original papers [2, 3] and from the combinatorial proof given in [23]. Our approach is based on an exact determinantal formula for the correlation functions of the poissonized Plancherel measures in terms of a new kernel involving Bessel functions. Our asymptotic analysis relies on the classical asymptotic formulas for the Bessel functions and depoissonization techniques.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-math-0611232v3
+TI  - Growth estimates for discrete quantum groups
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-2208.14188v2
 AU  - Gub, Zhihao Duana Jie
@@ -4792,6 +4843,15 @@ DA  - D:20220421
 UR  - https://arxiv.org/abs/math/0502543
 ER  - 
 
+TY  - JOUR
+ID  - arxiv-gr-qc-9504004v2
+AU  - Jacobson, Ted
+TI  - Thermodynamics of Spacetime: The Einstein Equation of State
+DA  - D:20241126
+UR  - https://arxiv.org/abs/gr-qc/9504004
+AB  - The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with δQ and T interpreted as the energy ﬂux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air. The four laws of black hole mechanics, which are analogous to those of thermodynamics, were originally derived from the classical Einstein equation[1]. With the discovery of the quantum Hawking radiation[2], it became clear that the analogy is in fact an identity. How did classical General Relativity know that horizon area would turn out to be a form of entropy, and that surface gravity is a temperature? In this letter I will answer that question by turning the logic around and deriving the Einstein equation from the propor- tionality of entropy and horizon area together with the fundamental relation δQ = TdS connecting heat Q, entropy S, and temperature T. Viewed in this way, the Einstein equation is an equation of state. It is born in the 1
+ER  - 
+
 TY  - GEN
 ID  - 04procbryden
 AU  - jacoby@hotmail.com), Nori Jacoby (nori
@@ -5073,6 +5133,15 @@ TI  - Braiding With Majorana Fermions
 DA  - D:20160327
 UR  - https://arxiv.org/abs/1603.07827
 AB  - This paper is an introduction to relationships between topology, quantum computing and the properties of fermions. In particular we study the remarkable unitary braid group representations associated with Majorana fermions.
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-gr-qc-0002040v3
+AU  - Kaul, Romesh K.
+AU  - Majumdar∗, Parthasarathi
+TI  - arXiv:gr-qc/0002040v3 14 Jun 2000
+DA  - D:20181023
+UR  - https://arxiv.org/abs/gr-qc/0002040
 ER  - 
 
 TY  - JOUR
@@ -5413,6 +5482,11 @@ ID  - ecalle-85-05
 AU  - L'équation, Tome III :
 TI  - Les fonctions résurgentes, Tome III: L'équation du pont et la classification analytique des objets locaux
 DA  - D:20070117
+ER  - 
+
+TY  - GEN
+ID  - arxiv-0704.1582v4
+TI  - L^2-Betti numbers of coamenable quantum groups
 ER  - 
 
 TY  - GEN

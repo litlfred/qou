@@ -751,12 +751,12 @@
           "heading": false
         },
         {
-          "term": "expansion",
-          "heading": true
-        },
-        {
           "term": "s1m",
           "heading": false
+        },
+        {
+          "term": "expansion",
+          "heading": true
         },
         {
           "term": "expansion coeﬃcients",

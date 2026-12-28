@@ -603,10 +603,6 @@
       "summary": null,
       "keywords": [
         {
-          "term": "critical",
-          "heading": true
-        },
-        {
           "term": "critical weight",
           "heading": false
         },
@@ -620,6 +616,10 @@
         },
         {
           "term": "rhombi",
+          "heading": false
+        },
+        {
+          "term": "rhombus",
           "heading": false
         }
       ],

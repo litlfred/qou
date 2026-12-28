@@ -62,11 +62,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lattice-jacobi-window-identity</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lattice-jacobi-window-identity">en/quantum-observable-universe/#prf:lattice-jacobi-window-identity</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof: A window identity for shifted solutions of a lattice equation.</strong> Put <code class="language-math math-inline">u(k) = F(k+m)</code> and <code class="language-math math-inline">v(k) = F(k+n)</code>. Replace <code class="language-math math-inline">k</code> by <code class="language-math math-inline">k + m</code> and by <code class="language-math math-inline">k + n</code> in the equation:</p>
+<p><span class="fa-block-kind">Proof:</span> <strong>A window identity for shifted solutions of a lattice equation.</strong> Put <code class="language-math math-inline">u(k) = F(k+m)</code> and <code class="language-math math-inline">v(k) = F(k+n)</code>. Replace <code class="language-math math-inline">k</code> by <code class="language-math math-inline">k + m</code> and by <code class="language-math math-inline">k + n</code> in the equation:</p>
 <pre><code class="language-math math-display">  t\,\bigl(u(k+1) + u(k-1)\bigr) - (1 + t^2)u(k) = -Q^{k+m}u(k), \qquad t\,\bigl(v(k+1) + v(k-1)\bigr) - (1 + t^2)v(k) = -Q^{k+n}v(k) .</code></pre>
 <p>Multiply the first equation by <code class="language-math math-inline">v(k)</code> and the second by <code class="language-math math-inline">u(k)</code>, and subtract. The terms with <code class="language-math math-inline">1 + t^2</code> cancel:</p>
 <pre><code class="language-math math-display">  t\,\bigl(u(k+1)v(k) + u(k-1)v(k) - u(k)v(k+1) - u(k)v(k-1)\bigr) = (Q^n - Q^m)\,Q^k\,u(k)v(k) .</code></pre>
-<p>Since <code class="language-math math-inline">D(k) = u(k+1)v(k) - u(k)v(k+1)</code>, the left side is <code class="language-math math-inline">t\,(D(k) - D(k-1))</code>. Sum over <code class="language-math math-inline">k = a, \dots, a+N-1</code>. The left side telescopes. <code class="language-math math-inline">\square</code></p>
+<p>Since <code class="language-math math-inline">D(k) = u(k+1)v(k) - u(k)v(k+1)</code>, the left side is <code class="language-math math-inline">t\,(D(k) - D(k-1))</code>. Sum over <code class="language-math math-inline">k = a, \dots, a+N-1</code>. The left side telescopes.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 

@@ -555,12 +555,12 @@
           "heading": false
         },
         {
-          "term": "order ode",
-          "heading": false
-        },
-        {
           "term": "lattice",
           "heading": true
+        },
+        {
+          "term": "order ode",
+          "heading": false
         },
         {
           "term": "dth power",

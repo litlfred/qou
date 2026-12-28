@@ -35,7 +35,7 @@
   "defines": [
     "categorical-hodge-star"
   ],
-  "leanRef": "qou:QOU.CatHodgeInvolution",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumHodgeSquare.star",
   "text": "categorical-hodge-star.md",
   "leanSource": "categorical-hodge-star.lean",
   "provenance": "authored"
@@ -72,19 +72,10 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-categorical-hodge-star</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">en/quantum-observable-universe/#def:categorical-hodge-star</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.1.68</span> <strong>Categorical Hodge star.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> whose category <code class="language-math math-inline">\mathbf{C}</code> is preadditive with biadditive <code class="language-math math-inline">\otimes</code>, and let <code class="language-math math-inline">R := \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>, a commutative ring, with higher differential forms <code class="language-math math-inline">\Omega^k(A)</code> (<a href="../../../../../en/quantum-observable-universe/#def:higher-forms">higher forms</a>). The <strong><dfn class="defterm" id="term-categorical-hodge-star">categorical Hodge star</dfn></strong> is the involution <code class="language-math math-inline">\star \colon \Omega^k(A) \to \Omega^{n-k}(A)</code> defined by</p>
+<p><span class="fa-block-kind">Definition I.1.68</span> <strong>Categorical Hodge star.</strong> Let <code class="language-math math-inline">(\mathbf{C}, A)</code> be a <a href="../../../../../en/quantum-observable-universe/#def:quantum-universe">quantum universe</a> whose category <code class="language-math math-inline">\mathbf{C}</code> is preadditive with biadditive <code class="language-math math-inline">\otimes</code>, and let <code class="language-math math-inline">R := \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code>, a commutative ring, with higher differential forms <code class="language-math math-inline">\Omega^k(A)</code> (<a href="../../../../../en/quantum-observable-universe/#def:higher-forms">higher forms</a>). The <strong><dfn class="defterm" id="term-categorical-hodge-star">categorical Hodge star</dfn></strong> is the map <code class="language-math math-inline">\star \colon \Omega^k(A) \to \Omega^{n-k}(A)</code> defined by</p>
 <pre><code class="language-math math-display">  \alpha \wedge \star \beta
   = \int_A\!\bigl(\alpha^* \cdot \beta\bigr) \mathrm{vol},</code></pre>
-<div class="fa-tex"><a id="eq:categorical-hodge-diagram"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/categorical-hodge-star-0.svg" alt="\begin{equation}\label{eq:categorical-hodge-diagram}
-\begin{tikzcd}[row sep=2.5em, column sep=3em]
-  \Omega^k(A) \ar[r, &quot;\star&quot;] \ar[d, &quot;\star&quot;']
-  &amp; \Omega^{n-k}(A) \ar[d, &quot;\star&quot;] \\
-  \Omega^{n-k}(A) \ar[r, equal]
-  &amp; \Omega^{n-k}(A)
-\end{tikzcd}
-\qquad (\star^2 = \mathrm{id})
-\end{equation}" loading="lazy"></div>
-<p>where <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> is the Frobenius form, <code class="language-math math-inline">\alpha^* = S(\alpha)</code> is the antipode-conjugate, and <code class="language-math math-inline">\mathrm{vol} \in \Omega^n(A)</code> is the volume form (the unique invariant top form normalised by <code class="language-math math-inline">\int_A(\mathrm{vol}) = 1</code>).</p>
+<p>where <code class="language-math math-inline">\int_A \colon A \to \mathbf{1}</code> is the Frobenius form, <code class="language-math math-inline">\alpha^* = S(\alpha)</code> is the antipode-conjugate, and <code class="language-math math-inline">\mathrm{vol} \in \Omega^n(A)</code> is the volume form (the unique invariant top form normalised by <code class="language-math math-inline">\int_A(\mathrm{vol}) = 1</code>). Its square is computed in <a href="../../../../../en/quantum-observable-universe/#prop:quantum-hodge-square">the square of the Hodge star</a>; classically it is <code class="language-math math-inline">(-1)^{k(n-k)}</code>.</p>
 </div>
 <div class="fa-block fa-block-proposition" markdown="1">
 
@@ -99,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-hodge-su2</dd>
 <dt>tags</dt><dd>hodge-star</dd>
 <dt>defines</dt><dd>categorical-hodge-star</dd>
-<dt>leanRef</dt><dd>qou:QOU.CatHodgeInvolution</dd>
+<dt>leanRef</dt><dd>qou:QOU.QuantumGroup.QuantumHodgeSquare.star</dd>
 <dt>text</dt><dd>categorical-hodge-star.md</dd>
 <dt>leanSource</dt><dd>categorical-hodge-star.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

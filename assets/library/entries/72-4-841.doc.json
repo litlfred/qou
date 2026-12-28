@@ -215,19 +215,19 @@
       "heading": false
     },
     {
-      "term": "einstein gravity",
-      "heading": false
-    },
-    {
       "term": "lattice formulation",
       "heading": false
     },
     {
-      "term": "quantum gravity",
+      "term": "einstein gravity",
       "heading": false
     },
     {
       "term": "vierbein components",
+      "heading": false
+    },
+    {
+      "term": "quantum gravity",
       "heading": false
     },
     {
@@ -239,7 +239,7 @@
       "heading": false
     },
     {
-      "term": "classical gravity",
+      "term": "euclidean formulation",
       "heading": false
     }
   ],

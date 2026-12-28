@@ -24,7 +24,7 @@
   "kind": "proposition",
   "title": "Bar intertwines the braid action on the figure-8 cell with its barred braid action",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action",
+    "papers/quantum-observable-universe/blocks/thm-joint-galois-braid-cells",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration"
   ],
   "cites": [
@@ -78,8 +78,8 @@ addEventListener("DOMContentLoaded", () => {
 <p>Two involutions act. The coefficient bar <code class="language-math math-inline">*</code> is a ring endomorphism with <code class="language-math math-inline">*(q) = q^{-1}</code>, applied to vectors entry by entry. The braid bar <code class="language-math math-inline">w \mapsto \bar w</code> sends each generator <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">\sigma_i^{-1}</code>.</p>
 <p>For every word <code class="language-math math-inline">w</code> in <code class="language-math math-inline">\sigma_1^{\pm 1}, \sigma_2^{\pm 1}, \sigma_3^{\pm 1}</code> and every vector <code class="language-math math-inline">x</code> of the cell,</p>
 <pre><code class="language-math math-display">  *\bigl(\rho(w)\,x\bigr) \;=\; \rho(\bar w)\;*(x).</code></pre>
-<p>So the coefficient bar does not commute with the braid action on the cell. It intertwines the action of <code class="language-math math-inline">w</code> with the action of <code class="language-math math-inline">\bar w</code>. The same identity holds on the other two cells of <code class="language-math math-inline">H_4(q)</code> of dimension greater than one, <code class="language-math math-inline">(3,1)</code> and <code class="language-math math-inline">(2,1,1)</code>, where <code class="language-math math-inline">q^4 + q^2 + 1</code> is also assumed to be a unit.</p>
-<p>This sharpens the figure-8 row of <a href="../../../../../en/quantum-observable-universe/#conj:joint-galois-braid-action">the joint Galois <code class="language-math math-inline">\times</code> braid action conjecture</a>. On this cell the two actions combine through the twist <code class="language-math math-inline">w \mapsto \bar w</code>, not by plain commutation.</p>
+<p>So, if <code class="language-math math-inline">q^2 \neq 1</code>, the coefficient bar does not commute with the braid action on the cell: on the first basis vector <code class="language-math math-inline">e</code>, <code class="language-math math-inline">*(\sigma_1 e) = q^{-1} e</code>, while <code class="language-math math-inline">\sigma_1 {*(e)} = q e</code>. It intertwines the action of <code class="language-math math-inline">w</code> with the action of <code class="language-math math-inline">\bar w</code>. The same identity holds on the other two cells of <code class="language-math math-inline">H_4(q)</code> of dimension greater than one, <code class="language-math math-inline">(3,1)</code> and <code class="language-math math-inline">(2,1,1)</code>, where <code class="language-math math-inline">q^4 + q^2 + 1</code> is also assumed to be a unit.</p>
+<p>This is the matrix form, on one cell, of <a href="../../../../../en/quantum-observable-universe/#thm:joint-galois-braid-cells">the general law for the bar involution and the braid action</a>. On this cell the two actions combine through the twist <code class="language-math math-inline">w \mapsto \bar w</code>, and for <code class="language-math math-inline">q^2 \neq 1</code> not by plain commutation.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -90,7 +90,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:joint-galois-braid-figure-8-verified</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Bar intertwines the braid action on the figure-8 cell with its barred braid action</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-joint-galois-braid-action</li><li>papers/quantum-observable-universe/blocks/def-hq-bi-filtration</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-joint-galois-braid-cells</li><li>papers/quantum-observable-universe/blocks/def-hq-bi-filtration</li></ul></dd>
 <dt>cites</dt><dd>references/hoefsmit1974</dd>
 <dt>tags</dt><dd><ul><li>joint-action</li><li>figure-8-knot</li><li>self-conjugate-cell</li><li>bar-involution</li><li>seminormal-form</li><li>theorem-level</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant</dd>

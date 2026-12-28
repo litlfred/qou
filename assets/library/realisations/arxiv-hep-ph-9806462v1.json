@@ -17,8 +17,26 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-standard-model"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Can the QCD running coupling have a causal analyticity structure?",
+  "reference": "gardi-grunberg-karliner1998",
+  "authors": [
+   "Einan Gardi",
+   "Georges Grunberg",
+   "Marek Karliner"
+  ],
+  "issued": "1998",
+  "container": "Journal of High Energy Physics",
+  "url": "https://doi.org/10.1088/1126-6708/1998/07/007"
  }
 }

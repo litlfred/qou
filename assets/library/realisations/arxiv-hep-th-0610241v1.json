@@ -362,8 +362,19 @@
    "remark": 20
   },
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    }
+   ]
   }
  },
  "source": {

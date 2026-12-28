@@ -621,11 +621,11 @@
           "heading": false
         },
         {
-          "term": "integral affine",
+          "term": "lambda cap",
           "heading": false
         },
         {
-          "term": "lambda cap",
+          "term": "integral affine",
           "heading": false
         }
       ],
@@ -1839,11 +1839,11 @@
       "heading": false
     },
     {
-      "term": "lagrangian boundary",
+      "term": "trivial fibration",
       "heading": false
     },
     {
-      "term": "trivial fibration",
+      "term": "lagrangian boundary",
       "heading": false
     },
     {

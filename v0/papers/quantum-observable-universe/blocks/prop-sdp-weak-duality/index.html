@@ -22,7 +22,7 @@
   ],
   "label": "prop:sdp-weak-duality",
   "kind": "proposition",
-  "title": "Weak duality and the zero-slack optimality certificate for a real semidefinite program",
+  "title": "Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-sdp-weak-duality"
   ],
@@ -37,7 +37,7 @@
     "complementary-slackness",
     "sdp-dual"
   ],
-  "leanRef": "qou:QOU.Mathlib.SDPDuality.weak_duality",
+  "leanRef": "qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality",
   "text": "sdp-weak-duality.md",
   "provenance": "authored"
 }
@@ -73,19 +73,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sdp-weak-duality</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sdp-weak-duality">en/quantum-observable-universe/#prop:sdp-weak-duality</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition B.6</span> <strong>Weak duality and the zero-slack optimality certificate for a real semidefinite program.</strong> Let <code class="language-math math-inline">n, m</code> be natural numbers, let <code class="language-math math-inline">\langle Y, Z \rangle = \operatorname{tr}(Y Z)</code> for real <code class="language-math math-inline">n \times n</code> matrices, and call a real <code class="language-math math-inline">n \times n</code> matrix <code class="language-math math-inline">M</code> positive semidefinite, <code class="language-math math-inline">M \succeq 0</code>, when it is symmetric and <code class="language-math math-inline">v^{\top} M v \ge 0</code> for every <code class="language-math math-inline">v \in \mathbb{R}^n</code>. Fix real <code class="language-math math-inline">n \times n</code> matrices <code class="language-math math-inline">C, A_1, \ldots, A_m</code> and <code class="language-math math-inline">b \in \mathbb{R}^m</code>, and consider the primal program</p>
+<p><span class="fa-block-kind">Proposition B.6</span> <strong>Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring.</strong> Let <code class="language-math math-inline">R</code> be a linearly ordered commutative ring in which the product of two positive elements is positive, for instance <code class="language-math math-inline">\mathbb{Z}</code>, <code class="language-math math-inline">\mathbb{Q}</code> or <code class="language-math math-inline">\mathbb{R}</code>. Let <code class="language-math math-inline">n, m</code> be natural numbers, let <code class="language-math math-inline">\langle Y, Z \rangle = \operatorname{tr}(Y Z)</code> for <code class="language-math math-inline">n \times n</code> matrices over <code class="language-math math-inline">R</code>, and call an <code class="language-math math-inline">n \times n</code> matrix <code class="language-math math-inline">M</code> positive semidefinite, <code class="language-math math-inline">M \succeq 0</code>, when it is symmetric and <code class="language-math math-inline">v^{\top} M v \ge 0</code> for every <code class="language-math math-inline">v \in R^n</code>. Fix <code class="language-math math-inline">n \times n</code> matrices <code class="language-math math-inline">C, A_1, \ldots, A_m</code> over <code class="language-math math-inline">R</code> and <code class="language-math math-inline">b \in R^m</code>, and consider the primal program</p>
 <pre><code class="language-math math-display">  \min\; \langle C, X \rangle \quad\text{subject to}\quad \langle A_i, X \rangle = b_i \ (1 \le i \le m), \quad X \succeq 0,</code></pre>
 <p>and its dual</p>
 <pre><code class="language-math math-display">  \max\; \sum_{i=1}^{m} b_i\, y_i \quad\text{subject to}\quad \sum_{i=1}^{m} y_i\, A_i + S = C, \quad S \succeq 0 .</code></pre>
 <ol>
 <li>If <code class="language-math math-inline">S \succeq 0</code> and <code class="language-math math-inline">X \succeq 0</code>, then <code class="language-math math-inline">\langle S, X \rangle \ge 0</code>.</li>
-<li><em>(Weak duality.)</em> If <code class="language-math math-inline">X</code> is primal feasible and <code class="language-math math-inline">(y, S)</code> with <code class="language-math math-inline">y \in \mathbb{R}^m</code> is dual feasible, then</li>
+<li><em>(Weak duality.)</em> If <code class="language-math math-inline">X</code> is primal feasible and <code class="language-math math-inline">(y, S)</code> with <code class="language-math math-inline">y \in R^m</code> is dual feasible, then</li>
 </ol>
 <pre><code class="language-math math-display">  \sum_{i=1}^{m} b_i\, y_i \;\le\; \langle C, X \rangle .</code></pre>
 <ol start="3">
-<li><em>(Zero-slack certificate.)</em> If moreover <code class="language-math math-inline">\langle S, X \rangle = 0</code>, then <code class="language-math math-inline">\sum_i b_i\, y_i = \langle C, X \rangle</code>.</li>
+<li><em>(Zero-slack certificate.)</em> If moreover <code class="language-math math-inline">\langle S, X \rangle = 0</code>, then <code class="language-math math-inline">\sum_i b_i\, y_i = \langle C, X \rangle</code>, and the pair is optimal on both sides: no primal value lies below <code class="language-math math-inline">\sum_i b_i y_i</code> and no dual value lies above <code class="language-math math-inline">\langle C, X \rangle</code>.</li>
 </ol>
-<p>It follows at once from parts 2 and 3 that a feasible pair with <code class="language-math math-inline">\langle S, X \rangle = 0</code> is optimal on both sides: no primal value lies below <code class="language-math math-inline">\sum_i b_i y_i</code> and no dual value lies above <code class="language-math math-inline">\langle C, X \rangle</code>. Part 3 is a certificate, not an existence statement. It does not say that an optimal pair with zero slack exists; that needs a constraint qualification and is not claimed here.</p>
+<p>Part 3 is a certificate, not an existence statement. It does not say that an optimal pair with zero slack exists; that needs a constraint qualification and is not claimed here.</p>
+<p>Since the statement holds over <code class="language-math math-inline">\mathbb{Q}</code> and over <code class="language-math math-inline">\mathbb{Z}</code>, a certificate with rational or integral entries is checked in exact arithmetic, without any reference to the real numbers.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -95,11 +96,11 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prop:sdp-weak-duality</dd>
 <dt>kind</dt><dd>proposition</dd>
-<dt>title</dt><dd>Weak duality and the zero-slack optimality certificate for a real semidefinite program</dd>
+<dt>title</dt><dd>Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring</dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-sdp-weak-duality</dd>
 <dt>cites</dt><dd><ul><li>references/todd2001</li><li>references/boyd-vandenberghe-2004</li><li>references/horn-johnson-2013</li></ul></dd>
 <dt>tags</dt><dd><ul><li>semidefinite-programming</li><li>weak-duality</li><li>complementary-slackness</li><li>sdp-dual</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Mathlib.SDPDuality.weak_duality</dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.OrderedRing.PositiveForms.sdp_weak_duality</dd>
 <dt>text</dt><dd>sdp-weak-duality.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

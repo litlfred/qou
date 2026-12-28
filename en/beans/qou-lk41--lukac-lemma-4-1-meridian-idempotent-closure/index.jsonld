@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lk41--lukac-lemma-4-1-meridian-idempotent-closure",
+  "dcterms:title": "Lukac (math/0110119) Lemma 4.1: the closure of a Hecke idempotent is an eigenvector of the meridian map",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T23:20:00Z",
+  "dcterms:modified": "2026-12-27T23:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lk41--lukac-lemma-4-1-meridian-idempotent-closure.md"
+  },
+  "dcterms:description": "Lane R5-N1 (stabilization milestone), thread \"Prove cited quantum-group results in Lean\". Issue #17388.\n\nLemma 4.1: Gamma(Q_lambda) = c_lambda Q_lambda, where Q_lambda is the closure in the annulus of the Hecke idempotent of lambda. Theorem 7.2 (the determinant S_lambda) is a separate result and is proved in the batch with DR-3407.\n\n## Done when\n- [ ] Lemma 4.1 in Lean for every Young diagram, over a commutative ring, without sorry\n- [ ] claim record and tag; the audit shows the claim as proved\n\n2026-12-27: Lemma 4.1 is proved (`lukac_idempotent_meridian`, `BraidKnotOctonion/OS/LukacIdempotent.lean`; axioms propext, Classical.choice, Quot.sound), with Theorem 7.2, on local branch claude/cited-results-habiro-definitions, commit 4830ea689b. Audit: proved. Ratchets running, own PR after an owner card."
+}

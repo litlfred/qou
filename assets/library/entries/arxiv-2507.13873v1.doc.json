@@ -620,15 +620,15 @@
           "heading": true
         },
         {
+          "term": "πφh",
+          "heading": false
+        },
+        {
           "term": "horizon",
           "heading": false
         },
         {
           "term": "sbh",
-          "heading": false
-        },
-        {
-          "term": "πφh",
           "heading": false
         },
         {
@@ -756,11 +756,11 @@
           "heading": false
         },
         {
-          "term": "sitter gravity",
+          "term": "syk model",
           "heading": false
         },
         {
-          "term": "syk model",
+          "term": "sitter gravity",
           "heading": false
         },
         {
@@ -854,7 +854,7 @@
       "heading": true
     },
     {
-      "term": "gravity model",
+      "term": "liouville cft",
       "heading": false
     }
   ],

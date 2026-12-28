@@ -2104,7 +2104,7 @@
           "heading": false
         },
         {
-          "term": "density label",
+          "term": "coordinate system",
           "heading": false
         }
       ],
@@ -2316,12 +2316,12 @@
           "heading": false
         },
         {
-          "term": "int dif",
-          "heading": false
-        },
-        {
           "term": "probability",
           "heading": true
+        },
+        {
+          "term": "int dif",
+          "heading": false
         },
         {
           "term": "epsilon right",

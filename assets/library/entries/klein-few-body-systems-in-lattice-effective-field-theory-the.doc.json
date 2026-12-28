@@ -693,11 +693,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "lattice eﬀective",
+          "term": "lattice spacing",
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "lattice eﬀective",
           "heading": false
         },
         {
@@ -1355,11 +1355,11 @@
           "heading": false
         },
         {
-          "term": "angular momenta",
+          "term": "exact discretization",
           "heading": false
         },
         {
-          "term": "exact discretization",
+          "term": "angular momenta",
           "heading": false
         },
         {
@@ -3125,11 +3125,11 @@
           "heading": true
         },
         {
-          "term": "rev",
+          "term": "hep-lat",
           "heading": false
         },
         {
-          "term": "hep-lat",
+          "term": "rev",
           "heading": false
         },
         {
@@ -3183,11 +3183,11 @@
       "heading": true
     },
     {
-      "term": "lattice momentum",
+      "term": "chapter lattice",
       "heading": false
     },
     {
-      "term": "chapter lattice",
+      "term": "lattice momentum",
       "heading": false
     },
     {

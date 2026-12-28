@@ -12,7 +12,7 @@
   ],
   "label": "prf:q-oper-hecke-sketch",
   "kind": "proof",
-  "title": "Proof sketch: $q$-opers produce eigensheaves",
+  "title": "Proof: $q$-opers produce eigensheaves",
   "tags": [
     "geometric-langlands",
     "proof-sketch"

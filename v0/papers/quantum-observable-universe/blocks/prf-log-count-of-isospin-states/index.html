@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-log-count-of-isospin-states</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:log-count-of-isospin-states">en/quantum-observable-universe/#prf:log-count-of-isospin-states</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof: Two bounds for the logarithm of the number of states with given <code class="language-math math-inline">T_z</code>.</strong> Put <code class="language-math math-inline">g(s) = L\binom{2M}{M-s} - L\binom{2M}{M}</code>, so <code class="language-math math-inline">g(0) = 0</code>, and use induction on <code class="language-math math-inline">s</code>. For <code class="language-math math-inline">s &#x3C; M</code>,</p>
+<p><span class="fa-block-kind">Proof:</span> <strong>Two bounds for the logarithm of the number of states with given <code class="language-math math-inline">T_z</code>.</strong> Put <code class="language-math math-inline">g(s) = L\binom{2M}{M-s} - L\binom{2M}{M}</code>, so <code class="language-math math-inline">g(0) = 0</code>, and use induction on <code class="language-math math-inline">s</code>. For <code class="language-math math-inline">s &#x3C; M</code>,</p>
 <pre><code class="language-math math-display">  \binom{2M}{M-s-1} = \binom{2M}{M-s}\,r, \qquad r = \frac{M-s}{M+s+1} > 0,</code></pre>
 <p>so <code class="language-math math-inline">g(s+1) = g(s) + L(r)</code>. Since</p>
 <pre><code class="language-math math-display">  r - 1 = -\frac{2s+1}{M+s+1}, \qquad 1 - r^{-1} = -\frac{2s+1}{M-s},</code></pre>
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><em>Upper bound.</em> By induction <code class="language-math math-inline">g(s) \le -s^2/(M+s) \le -s^2/(M+s+1)</code>. Hence</p>
 <pre><code class="language-math math-display">  g(s+1) \le -\frac{s^2 + 2s + 1}{M+s+1} = -\frac{(s+1)^2}{M + (s+1)} .</code></pre>
 <p><em>Lower bound.</em> By induction <code class="language-math math-inline">g(s) \ge -s^2/(M-s+1) \ge -s^2/(M-s)</code>. Hence</p>
-<pre><code class="language-math math-display">  g(s+1) \ge -\frac{s^2 + 2s + 1}{M-s} = -\frac{(s+1)^2}{M - (s+1) + 1} . \qquad \square</code></pre>
+<pre><code class="language-math math-display">  g(s+1) \ge -\frac{s^2 + 2s + 1}{M-s} = -\frac{(s+1)^2}{M - (s+1) + 1} .</code></pre>
 </div>
 
 </section>

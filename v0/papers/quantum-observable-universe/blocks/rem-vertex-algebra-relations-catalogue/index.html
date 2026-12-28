@@ -24,6 +24,7 @@
   "kind": "remark",
   "title": "The QU and QUO axioms as relations on Hecke generators",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-hodge-square",
     "papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/prop-frobenius-relation",
@@ -293,7 +294,7 @@ addEventListener("DOMContentLoaded", () => {
   (\sigma_i \sigma_j - \sigma_j \sigma_i) dz^i \wedge dz^j.</code></pre>
 <p>Thus <code class="language-math math-inline">d_q^2 = 0</code> if and only if <code class="language-math math-inline">q = 1</code> (classical limit) or <code class="language-math math-inline">\mathrm{wr}(\alpha) = 0</code> (horizontal forms). For generic <code class="language-math math-inline">q \neq 1</code> and non-horizontal <code class="language-math math-inline">\alpha</code>, <code class="language-math math-inline">d_q^2 \neq 0</code>: the <code class="language-math math-inline">q</code>-deformed complex is <strong>not</strong> a cochain complex. The obstruction evaluates to writhe <code class="language-math math-inline">\times</code> curvature.</p>
 <p><strong>C-3: Hodge star and Poincaré duality</strong></p>
-<p>The categorical Hodge star (<a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">categorical Hodge star</a>) <code class="language-math math-inline">\star\colon \Omega^k(A) \to \Omega^{n-k}(A)</code> satisfies <code class="language-math math-inline">\star^2 = \mathrm{id}</code>. In knot coordinates, <code class="language-math math-inline">\star</code> acts on modes via the antipode:</p>
+<p>The categorical Hodge star (<a href="../../../../../en/quantum-observable-universe/#def:categorical-hodge-star">categorical Hodge star</a>) <code class="language-math math-inline">\star\colon \Omega^k(A) \to \Omega^{n-k}(A)</code> has the square computed in <a href="../../../../../en/quantum-observable-universe/#prop:quantum-hodge-square">the square of the Hodge star</a>. In knot coordinates, <code class="language-math math-inline">\star</code> acts on modes via the antipode:</p>
 <pre><code class="language-math math-display">  \star(a_m)
   = 
   S(a_m)^*
@@ -378,7 +379,7 @@ addEventListener("DOMContentLoaded", () => {
   S\!\bigl([\sigma_i, \sigma_j]\bigr)^*
   = 
   [\sigma_i, \sigma_j].</code></pre>
-<p>The curvature is invariant under the combined antipode-conjugation. It is <strong>self-adjoint</strong> in the Frobenius inner product.</p>
+<p>The curvature is invariant under the combined antipode-conjugation. It is <strong>self-adjoint</strong> in the Frobenius inner product. Self-duality <code class="language-math math-inline">\star_q F_\nabla = F_\nabla</code> needs <code class="language-math math-inline">\star_q^2 = 1</code> on <code class="language-math math-inline">F_\nabla</code>; by <a href="../../../../../en/quantum-observable-universe/#prop:quantum-hodge-square">the square of the Hodge star</a> this is a condition on the metric and is not automatic.</p>
 <p><strong>Bogomolny bound</strong> (C-7a): The instanton number equals <code class="language-math math-inline">c_2(A)</code>:</p>
 <pre><code class="language-math math-display">  \lVert F_\nabla \rVert^2
   = 
@@ -457,7 +458,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:vertex-algebra-relations-catalogue</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>The QU and QUO axioms as relations on Hecke generators</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-relation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared</li><li>papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation</li><li>papers/quantum-observable-universe/blocks/prop-cohomological-embedding</li><li>papers/quantum-observable-universe/blocks/rem-instanton-on-shell</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-quantum-hodge-square</li><li>papers/quantum-observable-universe/blocks/prop-vertex-algebra-relations</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/prop-frobenius-relation</li><li>papers/quantum-observable-universe/blocks/prop-categorical-dq-squared</li><li>papers/quantum-observable-universe/blocks/rem-hodge-laplacian-relation</li><li>papers/quantum-observable-universe/blocks/prop-cohomological-embedding</li><li>papers/quantum-observable-universe/blocks/rem-instanton-on-shell</li><li>papers/quantum-observable-universe/blocks/conj-cosimplicial-crossed-groupoid</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/yekutieli2010</li></ul></dd>
 <dt>tags</dt><dd><ul><li>vertex-operator</li><li>hecke-algebra</li><li>knot-coordinates</li><li>relations</li><li>catalogue</li></ul></dd>
 <dt>text</dt><dd>vertex-algebra-relations-catalogue.md</dd>

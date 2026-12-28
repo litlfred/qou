@@ -763,6 +763,10 @@
       "heading": false
     },
     {
+      "term": "zeta function",
+      "heading": true
+    },
+    {
       "term": "bessel function",
       "heading": false
     },
@@ -772,10 +776,6 @@
     },
     {
       "term": "resolvent kernel",
-      "heading": false
-    },
-    {
-      "term": "discrete tori",
       "heading": false
     }
   ],

@@ -556,6 +556,10 @@
           "heading": false
         },
         {
+          "term": "s0r",
+          "heading": false
+        },
+        {
           "term": "log",
           "heading": false
         },
@@ -565,10 +569,6 @@
         },
         {
           "term": "critical point",
-          "heading": false
-        },
-        {
-          "term": "sin",
           "heading": false
         }
       ],

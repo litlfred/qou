@@ -341,12 +341,12 @@
       "heading": false
     },
     {
-      "term": "eigenvalue density",
-      "heading": true
-    },
-    {
       "term": "individual eigenvalue",
       "heading": false
+    },
+    {
+      "term": "eigenvalue density",
+      "heading": true
     },
     {
       "term": "ﬁnite-volume partition",

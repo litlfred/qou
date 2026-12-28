@@ -44,7 +44,7 @@
      "status": "partial",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/QEhrhartSegment.lean",
-      "line": 83
+      "line": 68
      },
      "package": "qou",
      "module": "QOU.MassTheory.QEhrhartSegment",

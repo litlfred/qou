@@ -707,11 +707,11 @@
           "heading": false
         },
         {
-          "term": "worldline",
+          "term": "semidirect product",
           "heading": false
         },
         {
-          "term": "semidirect product",
+          "term": "worldline",
           "heading": false
         },
         {
@@ -835,12 +835,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "string",
-          "heading": true
-        },
-        {
           "term": "infinite-dimensional lie",
           "heading": false
+        },
+        {
+          "term": "string",
+          "heading": true
         },
         {
           "term": "lie superalgebras",

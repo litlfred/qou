@@ -1036,12 +1036,12 @@
           "heading": false
         },
         {
-          "term": "tensorproduct erf",
-          "heading": false
-        },
-        {
           "term": "bundle gerbes",
           "heading": true
+        },
+        {
+          "term": "tensorproduct erf",
+          "heading": false
         },
         {
           "term": "erf defmu",

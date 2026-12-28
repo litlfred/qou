@@ -41,8 +41,23 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Hochschild cohomology of Temperley–Lieb algebras: a Kauffman diagram perspective",
+  "reference": "lopatkin2026",
+  "authors": [
+   "Viktor Lopatkin"
+  ],
+  "issued": "2026",
+  "url": "https://arxiv.org/abs/2611.04022"
  }
 }

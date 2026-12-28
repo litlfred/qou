@@ -204,8 +204,29 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 0,
-   "places": []
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/MathlibExt/Electrical"
+    }
+   ]
   }
+ },
+ "source": {
+  "title": "Electrical varieties as vertex integrable statistical models",
+  "reference": "gorbounov-talalaev2019",
+  "authors": [
+   "Vassily Gorbounov",
+   "Dmitry Talalaev"
+  ],
+  "issued": "2019",
+  "url": "https://arxiv.org/abs/1905.03522"
  }
 }

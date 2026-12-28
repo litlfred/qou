@@ -461,6 +461,11 @@
     }
   },
   {
+    "id": "arxiv-math-0009181v3",
+    "type": "document",
+    "title": "A Kohno-Drinfeld theorem for quantum Weyl groups"
+  },
+  {
     "id": "brown1960-schoenflies",
     "type": "document",
     "title": "A proof of the generalized Schoenflies theorem"
@@ -479,6 +484,11 @@
     "id": "lax-phillips1974-scattering",
     "type": "document",
     "title": "A scattering theory for automorphic functions"
+  },
+  {
+    "id": "arxiv-quant-ph-0301040v1",
+    "type": "document",
+    "title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal"
   },
   {
     "id": "cherednik1991-kz-dunkl",
@@ -4780,6 +4790,38 @@
     "DOI": "10.1103/PhysRevLett.80.904",
     "URL": "https://arxiv.org/abs/gr-qc/9710007",
     "note": "arXiv:gr-qc/9710007. The isolated-horizon U(1) Chern-Simons + puncture state-counting framework. Added 2026-06-08; cited by the QOU<->LQG dictionary (gravity-spacetime/lqg-adm-ashtekar-comparison). HUMAN-REVIEW: unreviewed (DOI/page best-effort; see docs/workplans/2026-06-08-bib-human-review-workflow-design.md)."
+  },
+  {
+    "id": "arxiv-gr-qc-9710007v1",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/9710007v1 1 Oct 1997",
+    "author": [
+      {
+        "family": "Ashtekar1",
+        "given": "A."
+      },
+      {
+        "family": "Baez2",
+        "given": "J."
+      },
+      {
+        "family": "Corichi1",
+        "given": "A."
+      },
+      {
+        "family": "3"
+      },
+      {
+        "family": "Krasnov1",
+        "given": "K."
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/9710007",
+    "abstract": "A ‘black hole sector’ of non-perturbative canonical quantum gravity is introduced. The quantum black hole degrees of freedom are shown to be described by a Chern-Simons ﬁeld theory on the horizon. It is shown that the entropy of a large non-rotating black hole is proportional to its horizon area. The constant of proportionality depends upon the Immirzi parameter, which ﬁxes the spectrum of the area operator in loop quantum gravity; an appropriate choice of this parameter gives the Bekenstein-Hawking formula S = A/4ℓ2 P . With the same choice of the Immirzi parameter, this result also holds for black holes carrying electric or dilatonic charge, which are not necessarily near extremal. PACS: 04.60.-m, 04.70.Dy Typeset using REVTEX 1",
+    "note": "arXiv:gr-qc/9710007"
   },
   {
     "id": "askey1989qhermite",
@@ -12122,6 +12164,43 @@
     "note": "PDF library/arxiv-2011.12932v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "bhmv1992",
+    "type": "article-journal",
+    "title": "Three-manifold invariants derived from the Kauffman bracket",
+    "author": [
+      {
+        "family": "Blanchet",
+        "given": "Christian"
+      },
+      {
+        "family": "Habegger",
+        "given": "Nathan"
+      },
+      {
+        "family": "Masbaum",
+        "given": "Gregor"
+      },
+      {
+        "family": "Vogel",
+        "given": "Pierre"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "container-title": "Topology",
+    "volume": "31",
+    "issue": "4",
+    "page": "685-699",
+    "DOI": "10.1016/0040-9383(92)90002-Y",
+    "URL": "https://doi.org/10.1016/0040-9383(92)90002-Y",
+    "note": "Source of the twist eigenvalues mu_i and the loop eigenvalues lambda_i on the Jones-Wenzl elements of the skein algebra of the solid torus; cited as BHMV1 in masbaum2003."
+  },
+  {
     "id": "bhmv1995",
     "type": "article-journal",
     "title": "Topological quantum field theories derived from the Kauffman bracket",
@@ -14344,6 +14423,11 @@
     "page": "411-457",
     "DOI": "10.1007/BF01589495",
     "note": "Referenced source (text withheld, fair use): library/bost-connes1995/. Uploaded copy: M_95_38.pdf + bostconnesscan.pdf."
+  },
+  {
+    "id": "arxiv-quant-ph-0205115v2",
+    "type": "document",
+    "title": "Both Toffoli and Controlled-NOT need little help to do universal quantum computation"
   },
   {
     "id": "arxiv-2608.15898v1",
@@ -17945,6 +18029,23 @@
     },
     "number": "arXiv:0802.0317v1",
     "note": "ACCESS: not open-licensed or not redistributable in public qou; PDF read for this ingest 2026-12-06 from an owner-supplied copy (qou-private uploads), not placed in library/ (light ingest, owner 2026-12-04). arXiv:0802.0317v1 [math.OA], 4 Feb 2008, 25 pp. UNVERIFIED: journal venue. SU_q(2) admits only non-faithful traces; the Haar state is a KMS state and gives a twisted cyclic cocycle, with index theorems for spectral flow."
+  },
+  {
+    "id": "arxiv-gr-qc-0005017v3",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/0005017v3 22 Aug 2000",
+    "author": [
+      {
+        "family": "Carlip∗",
+        "given": "S."
+      }
+    ],
+    "issued": {
+      "raw": "D:20180529"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/0005017",
+    "abstract": "Many recent attempts to calculate black hole entropy from ﬁrst principles rely on conformal ﬁeld theory techniques. By examining the logarithmic cor- rections to the Cardy formula, I compute the ﬁrst-order quantum correction to the Bekenstein-Hawking entropy in several models, including those based on asymptotic symmetries, horizon symmetries, and certain string theories. Despite very diﬀerent physical assumptions, these models all give a correc- tion proportional to the logarithm of the horizon size, and agree qualitatively with recent results from “quantum geometry” in 3+1 dimensions. There are some indications that even the coeﬃcient of the correction may be universal, up to diﬀerences that depend on the treatment of angular momentum and conserved charges. ∗email: carlip@dirac.ucdavis.edu",
+    "note": "arXiv:gr-qc/0005017"
   },
   {
     "id": "carlitz1935",
@@ -30922,6 +31023,26 @@
     "note": "Upload pjm-v231-n2-p06-p.pdf. Pages not read from the PDF and not added. Ingested 2026-11-15 and held at library/erlijman-wenzl-pjm-231-2/ from the owner upload (commit 890d9e21, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "arxiv-1110.4055v2",
+    "type": "article-journal",
+    "title": "A local ﬁrst law for black hole thermodynamics",
+    "author": [
+      {
+        "family": "Ernesto Frodden1",
+        "given": "3, Amit Ghosh2"
+      },
+      {
+        "family": "Perez3",
+        "given": "Alejandro"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181029"
+    },
+    "URL": "https://arxiv.org/abs/1110.4055",
+    "note": "arXiv:1110.4055"
+  },
+  {
     "id": "esteban-nufit2024",
     "type": "article-journal",
     "title": "NuFit-6.0: updated global analysis of three-flavor neutrino oscillations",
@@ -43083,6 +43204,11 @@
     "note": "arXiv:math/9905032"
   },
   {
+    "id": "arxiv-math-0611232v3",
+    "type": "document",
+    "title": "Growth estimates for discrete quantum groups"
+  },
+  {
     "id": "gruber2023",
     "type": "article",
     "title": "Linkage and translation for tensor products of representations of simple algebraic groups and quantum groups",
@@ -49492,6 +49618,23 @@
     "note": "arXiv:1808.02836 [math.GT]. Crossref-verified DOI 10.1112/topo.12127. Held at library/arxiv-1808.02836v2/. Rated supporting in the bean qou-jl8h library relevance triage (minimal ideal triangulations of cusped hyperbolic 3-manifolds)."
   },
   {
+    "id": "arxiv-gr-qc-9504004v2",
+    "type": "article-journal",
+    "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+    "author": [
+      {
+        "family": "Jacobson",
+        "given": "Ted"
+      }
+    ],
+    "issued": {
+      "raw": "D:20241126"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/9504004",
+    "abstract": "The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with δQ and T interpreted as the energy ﬂux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air. The four laws of black hole mechanics, which are analogous to those of thermodynamics, were originally derived from the classical Einstein equation[1]. With the discovery of the quantum Hawking radiation[2], it became clear that the analogy is in fact an identity. How did classical General Relativity know that horizon area would turn out to be a form of entropy, and that surface gravity is a temperature? In this letter I will answer that question by turning the logic around and deriving the Einstein equation from the propor- tionality of entropy and horizon area together with the fundamental relation δQ = TdS connecting heat Q, entropy S, and temperature T. Viewed in this way, the Einstein equation is an equation of state. It is born in the 1",
+    "note": "arXiv:gr-qc/9504004"
+  },
+  {
     "id": "jacobson1995",
     "type": "article-journal",
     "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
@@ -52632,6 +52775,26 @@
     "URL": "https://arxiv.org/abs/1603.07827",
     "abstract": "This paper is an introduction to relationships between topology, quantum computing and the properties of fermions. In particular we study the remarkable unitary braid group representations associated with Majorana fermions.",
     "note": "arXiv:1603.07827"
+  },
+  {
+    "id": "arxiv-gr-qc-0002040v3",
+    "type": "article-journal",
+    "title": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+    "author": [
+      {
+        "family": "Kaul",
+        "given": "Romesh K."
+      },
+      {
+        "family": "Majumdar∗",
+        "given": "Parthasarathi"
+      }
+    ],
+    "issued": {
+      "raw": "D:20181023"
+    },
+    "URL": "https://arxiv.org/abs/gr-qc/0002040",
+    "note": "arXiv:gr-qc/0002040"
   },
   {
     "id": "arxiv-1908.11677v1",
@@ -57104,6 +57267,11 @@
     "issued": {
       "raw": "D:20070117"
     }
+  },
+  {
+    "id": "arxiv-0704.1582v4",
+    "type": "document",
+    "title": "L^2-Betti numbers of coamenable quantum groups"
   },
   {
     "id": "1172-2",
@@ -64219,6 +64387,28 @@
     "URL": "https://arxiv.org/abs/math/0307351"
   },
   {
+    "id": "majid2017-hodge-braided-fourier",
+    "type": "article-journal",
+    "title": "Hodge Star as Braided Fourier Transform",
+    "author": [
+      {
+        "family": "Majid",
+        "given": "Shahn"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Algebras and Representation Theory",
+    "DOI": "10.1007/s10468-016-9661-0",
+    "URL": "https://arxiv.org/abs/1511.00190",
+    "note": "ACCESS: abstract only (arXiv:1511.00190v2). Used: the Hodge map defined by braided Fourier transform has order 3 in middle degree on k[S_3] and obeys the q-Hecke relation #^2 = 1 + (q - q^-1)# in middle degree on k_q[SL_2]."
+  },
+  {
     "id": "majid-simao2022",
     "type": "article",
     "title": "Quantum Jet Bundles",
@@ -67045,6 +67235,30 @@
     "note": "arXiv:hep-th/9404054. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source. Journal data from Crossref for the DOI. q-exterior derivative, q-Hodge star, q-d'Alembert and q-Maxwell equations with plane-wave solutions. The leads doc first credited this paper to Majid, in error."
   },
   {
+    "id": "meyerhoff1986",
+    "type": "chapter",
+    "title": "Density of the Chern-Simons invariant for hyperbolic 3-manifolds",
+    "author": [
+      {
+        "family": "Meyerhoff",
+        "given": "Robert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "container-title": "Low-dimensional Topology and Kleinian Groups (Coventry/Durham, 1984)",
+    "publisher": "Cambridge University Press",
+    "volume": "112",
+    "page": "217-239",
+    "collection-title": "London Mathematical Society Lecture Note Series",
+    "publisher-place": "Cambridge"
+  },
+  {
     "id": "michel1971",
     "type": "article-journal",
     "title": "Points critiques des fonctions invariantes sur une G-variété",
@@ -68809,6 +69023,28 @@
     "issue": "1",
     "page": "107-109",
     "DOI": "10.1017/S0305004100063982"
+  },
+  {
+    "id": "morton1995",
+    "type": "article-journal",
+    "title": "The coloured Jones function and Alexander polynomial for torus knots",
+    "author": [
+      {
+        "family": "Morton",
+        "given": "Hugh R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "volume": "117",
+    "issue": "1",
+    "page": "129-135"
   },
   {
     "id": "morton1999",
@@ -86663,7 +86899,7 @@
     "container-title": "arXiv",
     "URL": "https://arxiv.org/abs/math/0009181",
     "number": "arXiv:math/0009181",
-    "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
+    "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); result index in library/arxiv-math-0009181v3. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
   },
   {
     "id": "toledanolaredo-xu2022",
@@ -93785,6 +94021,26 @@
     "DOI": "10.1016/0003-4916(79)90391-9",
     "URL": "https://doi.org/10.1016/0003-4916(79)90391-9",
     "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Factorised S-matrices and the Zamolodchikov–Faddeev algebra (survey row E1)."
+  },
+  {
+    "id": "zampini2012-hodge-quantum-spheres",
+    "type": "article",
+    "title": "Hodge duality operators on left covariant exterior algebras over two and three dimensional quantum spheres",
+    "author": [
+      {
+        "family": "Zampini",
+        "given": "Alessandro"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1112.6383",
+    "note": "ACCESS: abstract only (arXiv:1112.6383v2). Used: Hodge operators on left covariant 3d calculi over quantum SU(2), built with non-canonical braidings, and the induced Hodge operators on the 2d calculus of the standard Podles sphere."
   },
   {
     "id": "zauner-verstraete2016",

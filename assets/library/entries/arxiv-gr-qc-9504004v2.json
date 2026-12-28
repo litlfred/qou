@@ -1,0 +1,61 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-gr-qc-9504004v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-gr-qc-9504004v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 7,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:gr-qc/9504004v2  6 Jun 1995\ngr-qc/9504004\nUMDGR-95-114\nThermodynamics of Spacetime:\nThe Einstein Equation of State\nTed Jacobson\nDepartment of Physics, University of Maryland\nCollege Park, MD 20742-4111, USA\njacobson@umdhep.umd.edu\nAbstract\nThe Einstein equation is derived from the proportionality of entropy\nand horizon area together with the fundamental relation δQ = T dS\nconnecting heat, entropy, and temperature. The key idea is to demand\nthat this relation hold for all the local Rindler causal horizons through\neach spacetime point, with δQ and T interpreted as the energy ﬂux\nand Unruh",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-gr-qc-9504004v2/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-gr-qc-9504004v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-000-references.md",
+      "narrative": null,
+      "content": "[1] J.M. Bardeen, B. Carter and S.W. Hawking, Comm. Math. Phys.\n31 161 (1973).\n[2] S.W. Hawking, Comm. Math. Phys. 43 199 (1975).\n[3] J.D. Bekenstein, Phys. Rev. D 7, 2333 (1973).\n[4] L. Bombelli, R.K. Koul, J. Lee, and R.D. Sorkin, Phys. Rev. D 34,\n373 (1986).\n[5] Another argument that might be advanced in support of the\nproportionality of entropy and area comes from the holographic\nhypothesis[6, 7], ie, the idea that the state of the part of the uni-\nverse inside a spatial region can be fully speciﬁed on the boundary\nof that region. However, currently the primary support for this\nhypothesis",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -614,11 +614,11 @@
           "heading": false
         },
         {
-          "term": "covariant",
+          "term": "deformed",
           "heading": false
         },
         {
-          "term": "deformed",
+          "term": "covariant",
           "heading": false
         },
         {
@@ -1089,11 +1089,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "gr-qc",
+          "term": "spinfoam models",
           "heading": false
         },
         {
-          "term": "spinfoam models",
+          "term": "gr-qc",
           "heading": false
         },
         {
@@ -1105,15 +1105,15 @@
           "heading": false
         },
         {
-          "term": "noui",
-          "heading": false
-        },
-        {
           "term": "freidel",
           "heading": false
         },
         {
           "term": "girelli",
+          "heading": false
+        },
+        {
+          "term": "noui",
           "heading": false
         },
         {
@@ -1175,12 +1175,12 @@
       "heading": false
     },
     {
-      "term": "lqg formalism",
-      "heading": true
-    },
-    {
       "term": "operators acting",
       "heading": false
+    },
+    {
+      "term": "lqg formalism",
+      "heading": true
     },
     {
       "term": "operators eij",

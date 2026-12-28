@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-borromean-markov-trace-closed-form</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form">en/quantum-observable-universe/#prf:borromean-markov-trace-closed-form</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of Borromean Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code>.</strong> The trace is computed directly in <code class="language-math math-inline">H_3(q)</code>: multiply the braid word out with the Hecke relation, apply the Markov trace to the resulting normal form, and then impose the Markov parameter. Everything is a polynomial identity until the very last step, where the relation defining <code class="language-math math-inline">z</code> turns <code class="language-math math-inline">(h^2 + 4)\,z(z - h)</code> into <code class="language-math math-inline">1</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>of Borromean Markov trace <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)</code>.</strong> The trace is computed directly in <code class="language-math math-inline">H_3(q)</code>: multiply the braid word out with the Hecke relation, apply the Markov trace to the resulting normal form, and then impose the Markov parameter. Everything is a polynomial identity until the very last step, where the relation defining <code class="language-math math-inline">z</code> turns <code class="language-math math-inline">(h^2 + 4)\,z(z - h)</code> into <code class="language-math math-inline">1</code>.</p>
 <p><strong>Multiplying out the braid</strong></p>
 <p>In <code class="language-math math-inline">H_3(q)</code> the generators satisfy <code class="language-math math-inline">\sigma_i^2 = h\,\sigma_i + 1</code> with <code class="language-math math-inline">h = q - q^{-1}</code>, so <code class="language-math math-inline">\sigma_i^{-1} = \sigma_i - h</code>, and <code class="language-math math-inline">\mathrm{tr}_M</code> is the Markov trace with <code class="language-math math-inline">\mathrm{tr}_M(1) = 1</code> and <code class="language-math math-inline">\mathrm{tr}_M(x\sigma_2) = z\,\mathrm{tr}_M(x)</code> for <code class="language-math math-inline">x \in H_2(q)</code>. Write elements in the normal-form basis <code class="language-math math-inline">1, \sigma_1, \sigma_2, \sigma_2\sigma_1, \sigma_1\sigma_2, \sigma_1\sigma_2\sigma_1</code>, on which the trace takes the values <code class="language-math math-inline">1, z, z, z^2, z^2, hz^2 + z</code>.</p>
 <p>One factor <code class="language-math math-inline">\sigma_1^{-1}\sigma_2 = \sigma_1\sigma_2 - h\sigma_2</code> is already in normal form. Multiplying by a second factor and reducing every <code class="language-math math-inline">\sigma_i^2</code> with the Hecke relation gives</p>
@@ -84,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
   = (h^2 + 4)(1 - h^4) + h^4 \cdot (h^2 + 4) z (z - h)
   = (h^2 + 4)(1 - h^4) + h^4
   = 4 + h^2 - 3h^4 - h^6 ,</code></pre>
-<p>which is the closed form. <code class="language-math math-inline">\square</code></p>
+<p>which is the closed form.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

@@ -9212,6 +9212,43 @@
     "note": "PDF library/arxiv-2011.12932v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "bhmv1992",
+    "type": "article-journal",
+    "title": "Three-manifold invariants derived from the Kauffman bracket",
+    "author": [
+      {
+        "family": "Blanchet",
+        "given": "Christian"
+      },
+      {
+        "family": "Habegger",
+        "given": "Nathan"
+      },
+      {
+        "family": "Masbaum",
+        "given": "Gregor"
+      },
+      {
+        "family": "Vogel",
+        "given": "Pierre"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "container-title": "Topology",
+    "volume": "31",
+    "issue": "4",
+    "page": "685-699",
+    "DOI": "10.1016/0040-9383(92)90002-Y",
+    "URL": "https://doi.org/10.1016/0040-9383(92)90002-Y",
+    "note": "Source of the twist eigenvalues mu_i and the loop eigenvalues lambda_i on the Jones-Wenzl elements of the skein algebra of the solid torus; cited as BHMV1 in masbaum2003."
+  },
+  {
     "id": "bhmv1995",
     "type": "article-journal",
     "title": "Topological quantum field theories derived from the Kauffman bracket",
@@ -52767,6 +52804,28 @@
     "URL": "https://arxiv.org/abs/math/0307351"
   },
   {
+    "id": "majid2017-hodge-braided-fourier",
+    "type": "article-journal",
+    "title": "Hodge Star as Braided Fourier Transform",
+    "author": [
+      {
+        "family": "Majid",
+        "given": "Shahn"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Algebras and Representation Theory",
+    "DOI": "10.1007/s10468-016-9661-0",
+    "URL": "https://arxiv.org/abs/1511.00190",
+    "note": "ACCESS: abstract only (arXiv:1511.00190v2). Used: the Hodge map defined by braided Fourier transform has order 3 in middle degree on k[S_3] and obeys the q-Hecke relation #^2 = 1 + (q - q^-1)# in middle degree on k_q[SL_2]."
+  },
+  {
     "id": "majid-simao2022",
     "type": "article",
     "title": "Quantum Jet Bundles",
@@ -54882,6 +54941,30 @@
     "note": "arXiv:hep-th/9404054. Metadata read 2026-12-07 from the arXiv abstract page by web fetch (arxiv.org is refused by this session's egress, so no full text is held; library ingest still open). Added from the outside citation review of docs/coordination/2026-12-07-open-questions-literature-leads.md; authors checked against the source. Journal data from Crossref for the DOI. q-exterior derivative, q-Hodge star, q-d'Alembert and q-Maxwell equations with plane-wave solutions. The leads doc first credited this paper to Majid, in error."
   },
   {
+    "id": "meyerhoff1986",
+    "type": "chapter",
+    "title": "Density of the Chern-Simons invariant for hyperbolic 3-manifolds",
+    "author": [
+      {
+        "family": "Meyerhoff",
+        "given": "Robert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "container-title": "Low-dimensional Topology and Kleinian Groups (Coventry/Durham, 1984)",
+    "publisher": "Cambridge University Press",
+    "volume": "112",
+    "page": "217-239",
+    "collection-title": "London Mathematical Society Lecture Note Series",
+    "publisher-place": "Cambridge"
+  },
+  {
     "id": "michel1971",
     "type": "article-journal",
     "title": "Points critiques des fonctions invariantes sur une G-variété",
@@ -56329,6 +56412,28 @@
     "issue": "1",
     "page": "107-109",
     "DOI": "10.1017/S0305004100063982"
+  },
+  {
+    "id": "morton1995",
+    "type": "article-journal",
+    "title": "The coloured Jones function and Alexander polynomial for torus knots",
+    "author": [
+      {
+        "family": "Morton",
+        "given": "Hugh R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "volume": "117",
+    "issue": "1",
+    "page": "129-135"
   },
   {
     "id": "morton1999",
@@ -70006,7 +70111,7 @@
     "container-title": "arXiv",
     "URL": "https://arxiv.org/abs/math/0009181",
     "number": "arXiv:math/0009181",
-    "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
+    "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); result index in library/arxiv-math-0009181v3. Casimir-connection monodromy equals the quantum Weyl group action. Bridge A prior art."
   },
   {
     "id": "toledanolaredo-xu2022",
@@ -75802,6 +75907,26 @@
     "DOI": "10.1016/0003-4916(79)90391-9",
     "URL": "https://doi.org/10.1016/0003-4916(79)90391-9",
     "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Factorised S-matrices and the Zamolodchikov–Faddeev algebra (survey row E1)."
+  },
+  {
+    "id": "zampini2012-hodge-quantum-spheres",
+    "type": "article",
+    "title": "Hodge duality operators on left covariant exterior algebras over two and three dimensional quantum spheres",
+    "author": [
+      {
+        "family": "Zampini",
+        "given": "Alessandro"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1112.6383",
+    "note": "ACCESS: abstract only (arXiv:1112.6383v2). Used: Hodge operators on left covariant 3d calculi over quantum SU(2), built with non-canonical braidings, and the induced Hodge operators on the 2d calculus of the standard Podles sphere."
   },
   {
     "id": "zauner-verstraete2016",

@@ -692,7 +692,7 @@
           "heading": false
         },
         {
-          "term": "physical principles",
+          "term": "operator basis",
           "heading": false
         }
       ],
@@ -1656,12 +1656,12 @@
           "heading": false
         },
         {
-          "term": "operators",
-          "heading": true
-        },
-        {
           "term": "tree-level",
           "heading": false
+        },
+        {
+          "term": "operators",
+          "heading": true
         },
         {
           "term": "operator basis",
@@ -1924,11 +1924,11 @@
           "heading": false
         },
         {
-          "term": "inner product",
+          "term": "option",
           "heading": false
         },
         {
-          "term": "option",
+          "term": "inner product",
           "heading": false
         },
         {
@@ -3072,11 +3072,11 @@
           "heading": false
         },
         {
-          "term": "momentum conservation",
+          "term": "scattering frame",
           "heading": false
         },
         {
-          "term": "scattering frame",
+          "term": "polarization tensors",
           "heading": false
         }
       ],

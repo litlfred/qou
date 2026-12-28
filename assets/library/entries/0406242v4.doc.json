@@ -424,12 +424,12 @@
           "heading": false
         },
         {
-          "term": "farey",
-          "heading": true
-        },
-        {
           "term": "standard transvection",
           "heading": false
+        },
+        {
+          "term": "farey",
+          "heading": true
         },
         {
           "term": "word",

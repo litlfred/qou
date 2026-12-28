@@ -706,6 +706,10 @@
       "heading": false
     },
     {
+      "term": "theta function",
+      "heading": false
+    },
+    {
       "term": "ramanujan function",
       "heading": true
     },
@@ -724,10 +728,6 @@
     {
       "term": "airy function",
       "heading": true
-    },
-    {
-      "term": "ramanujan equation",
-      "heading": false
     }
   ],
   "pageLabels": [

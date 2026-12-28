@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-olta",
+  "dcterms:title": "One Lean theorem stating every item: ten pages (torus links, zeta products, modular categories, Hecke trace)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-27T23:40:00Z",
+  "dcterms:modified": "2026-12-27T23:40:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-olta--one-lean-theorem-ten-algebra-topology-pages.md"
+  },
+  "dcterms:description": "Thread \"Prove cited information and knot results in Lean\" (R5-N7). Issue #21069. Pages one-variable-alexander-torus-links, ihara-euler-product, toffoli-circuits-reversible-functions, habiro-cyclotomic-series, commutative-algebras-away-from-roots, exceptional-algebras-local-modules, observable-mtc-modular, q-integers-over-vacuum-ring, jones-trace-form-nondegenerate, writhe-normalised-markov-invariance.\n\nNew results, not only bundles: the second twist of the modular category (MathlibExt/RibbonScaledTwist.lean) and the link invariance of the writhe-normalised Hecke trace (QOU/BraidsAndKnots/WritheNormalised.lean).\n\n## Done when\n- [x] Each page has one Lean theorem that states all of its items. Head 701357b1e27400b0b1f494cdfb30906aaebb421c.\n- [ ] Second reading; owner card; merged."
+}

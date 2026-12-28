@@ -922,11 +922,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "electric charge",
+          "term": "dehn twist",
           "heading": true
         },
         {
-          "term": "dehn twist",
+          "term": "electric charge",
           "heading": true
         },
         {
@@ -1298,11 +1298,11 @@
           "heading": false
         },
         {
-          "term": "grav",
+          "term": "quantum gravity",
           "heading": false
         },
         {
-          "term": "quantum gravity",
+          "term": "grav",
           "heading": false
         },
         {

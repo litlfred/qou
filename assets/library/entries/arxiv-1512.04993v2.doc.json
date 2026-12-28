@@ -559,11 +559,11 @@
           "heading": false
         },
         {
-          "term": "rotating btz",
+          "term": "complexity equals",
           "heading": false
         },
         {
-          "term": "complexity equals",
+          "term": "rotating btz",
           "heading": false
         },
         {
@@ -746,11 +746,11 @@
           "heading": false
         },
         {
-          "term": "black holes",
+          "term": "fastest scramblers",
           "heading": false
         },
         {
-          "term": "fastest scramblers",
+          "term": "black holes",
           "heading": false
         },
         {
@@ -1122,7 +1122,7 @@
           "heading": false
         },
         {
-          "term": "btz",
+          "term": "black",
           "heading": true
         }
       ],
@@ -1734,15 +1734,15 @@
           "heading": false
         },
         {
-          "term": "horizon",
-          "heading": false
-        },
-        {
           "term": "opaque",
           "heading": false
         },
         {
           "term": "transverse directions",
+          "heading": false
+        },
+        {
+          "term": "horizon",
           "heading": false
         },
         {
@@ -2437,12 +2437,12 @@
           "heading": false
         },
         {
-          "term": "horizon jumps",
-          "heading": false
-        },
-        {
           "term": "energy",
           "heading": true
+        },
+        {
+          "term": "horizon jumps",
+          "heading": false
         },
         {
           "term": "u0v",
@@ -2597,11 +2597,11 @@
       "heading": true
     },
     {
-      "term": "rotating black",
+      "term": "complexity growth",
       "heading": true
     },
     {
-      "term": "complexity growth",
+      "term": "rotating black",
       "heading": true
     },
     {

@@ -1797,11 +1797,11 @@
           "heading": false
         },
         {
-          "term": "lattice virasoro",
+          "term": "parasitic matrix",
           "heading": false
         },
         {
-          "term": "parasitic matrix",
+          "term": "lattice virasoro",
           "heading": false
         }
       ],
@@ -2907,11 +2907,11 @@
       "heading": false
     },
     {
-      "term": "virasoro modules",
+      "term": "xxz chain",
       "heading": false
     },
     {
-      "term": "xxz chain",
+      "term": "virasoro modules",
       "heading": false
     },
     {
@@ -2931,7 +2931,7 @@
       "heading": false
     },
     {
-      "term": "virasoro algebra",
+      "term": "bethe roots",
       "heading": true
     }
   ],

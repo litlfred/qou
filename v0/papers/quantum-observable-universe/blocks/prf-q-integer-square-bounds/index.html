@@ -61,7 +61,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-q-integer-square-bounds</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:q-integer-square-bounds">en/quantum-observable-universe/#prf:q-integer-square-bounds</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the two-sided bounds on the square of a <code class="language-math math-inline">q</code>-integer.</strong> The <code class="language-math math-inline">q</code>-integer has two faces, and each gives one bound. As a sum of positive terms it is at least its largest term, which bounds it from below. As a telescoping sum it is a difference of two powers once multiplied by <code class="language-math math-inline">q - q^{-1}</code>, which bounds it from above. No division is needed, so the argument works in any ordered ring that contains <code class="language-math math-inline">q^{-1}</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>of the two-sided bounds on the square of a <code class="language-math math-inline">q</code>-integer.</strong> The <code class="language-math math-inline">q</code>-integer has two faces, and each gives one bound. As a sum of positive terms it is at least its largest term, which bounds it from below. As a telescoping sum it is a difference of two powers once multiplied by <code class="language-math math-inline">q - q^{-1}</code>, which bounds it from above. No division is needed, so the argument works in any ordered ring that contains <code class="language-math math-inline">q^{-1}</code>.</p>
 <p><em>Positivity and monotonicity.</em> Since <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">q \cdot q^{-1} = 1 > 0</code>, the inverse <code class="language-math math-inline">q^{-1}</code> is positive. Every term <code class="language-math math-inline">q^{k-1-j} q^{-j}</code> is then positive, so <code class="language-math math-inline">[k]_q \geq 0</code>. Taking the last term out of the sum for <code class="language-math math-inline">[k+1]_q</code> and a factor <code class="language-math math-inline">q</code> out of the rest gives the recurrence</p>
 <pre><code class="language-math math-display">  [k+1]_q = q\,[k]_q + q^{-k}.</code></pre>
 <p>Its first summand is at least <code class="language-math math-inline">[k]_q</code>, because <code class="language-math math-inline">q > 1</code> and <code class="language-math math-inline">[k]_q \geq 0</code>, and its second is positive. Hence <code class="language-math math-inline">[k]_q \leq [k+1]_q</code>.</p>
@@ -70,7 +70,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  (q - q^{-1})\,[k]_q = q^k - q^{-k}.</code></pre>
 <p>Squaring, and using <code class="language-math math-inline">q^k q^{-k} = 1</code> in the cross term,</p>
 <pre><code class="language-math math-display">  (q - q^{-1})^2\, [k]_q^2 = q^{2k} - 2 + q^{-2k} \leq q^{2k} + q^{-2k}.</code></pre>
-<p>The bound is therefore off by exactly <code class="language-math math-inline">2</code>, whatever <code class="language-math math-inline">k</code> is. <code class="language-math math-inline">\square</code></p>
+<p>The bound is therefore off by exactly <code class="language-math math-inline">2</code>, whatever <code class="language-math math-inline">k</code> is.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:five-two-complement</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-five-two-complement",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:five-two-complement",
+  "kind": "proof",
+  "title": "Proof that the complement of the knot $5_2$ is three ideal tetrahedra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-five-two-complement",
+    "papers/quantum-observable-universe/blocks/thm-figure-eight-complement",
+    "papers/quantum-observable-universe/blocks/prop-gluing-criterion",
+    "papers/quantum-observable-universe/blocks/prop-five-two-volume-constant",
+    "papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra",
+    "papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume",
+    "papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation"
+  ],
+  "text": "five-two-complement-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-five-two-complement/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:five-two-complement</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-five-two-complement</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:five-two-complement">en/quantum-observable-universe/#prf:five-two-complement</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>that the complement of the knot <code class="language-math math-inline">5_2</code> is three ideal tetrahedra.</strong> The method is that of the <a href="../../../../../en/quantum-observable-universe/#thm:figure-eight-complement">figure-eight knot</a>, and we use the pillowcase <code class="language-math math-inline">P</code>, its slopes and its folds from the proof there. The new point is in step 1: the layers between the two ends give four tetrahedra, and three of them, around a common edge, are replaced by two.</p>
+<p><strong>Step 1: the complement is three tetrahedra.</strong> As before, <code class="language-math math-inline">S^3</code> is <code class="language-math math-inline">P \times [0, 1]</code> with the curves and edges of a slope <code class="language-math math-inline">r_0</code> collapsed at one end and those of a slope <code class="language-math math-inline">r_1</code> at the other, and the knot is the union of the four lines over the corners of <code class="language-math math-inline">P</code>. The diagram of <code class="language-math math-inline">5_2</code> has three crossings of the left and the middle strand, then two of the middle and the right strand, and a fourth strand closes it up. After the twists are undone, the slopes are</p>
+<pre><code class="language-math math-display">  r_0 = \tfrac10, \qquad r_1 = \cfrac{1}{3 + \cfrac12} = \tfrac27 .</code></pre>
+<p><em>The folds.</em> Collapsing the slope <code class="language-math math-inline">r</code> at an end and removing the strands is the same as folding the end along <code class="language-math math-inline">s</code>, where <code class="language-math math-inline">r</code> and <code class="language-math math-inline">s</code> are the slopes of the two diagonals of a parallelogram of area <code class="language-math math-inline">1</code>. The slope <code class="language-math math-inline">\frac10</code> is the diagonal opposite to <code class="language-math math-inline">\frac12</code> in the parallelogram with sides of the slopes <code class="language-math math-inline">\frac01</code> and <code class="language-math math-inline">\frac11</code>. The slope <code class="language-math math-inline">\frac27</code> is the diagonal opposite to <code class="language-math math-inline">\frac01</code> in the one with sides of the slopes <code class="language-math math-inline">\frac13</code> and <code class="language-math math-inline">\frac14</code>. So the first end is folded along <code class="language-math math-inline">\frac12</code> and carries the triangulation of <code class="language-math math-inline">P</code> by the edges of the slopes <code class="language-math math-inline">\frac01, \frac12, \frac11</code>, and the second end is folded along <code class="language-math math-inline">\frac01</code> and carries the one by <code class="language-math math-inline">\frac01, \frac13, \frac14</code>.</p>
+<p><em>Two layers.</em> We go from the first triangulation to the second in two steps:</p>
+<pre><code class="language-math math-display">  \{\tfrac01, \tfrac12, \tfrac11\} \;\to\; \{\tfrac01, \tfrac12, \tfrac13\} \;\to\; \{\tfrac01, \tfrac13, \tfrac14\} .</code></pre>
+<p>Each step replaces one diagonal of a parallelogram by the other, in both parallelograms that <code class="language-math math-inline">P</code> is cut into. As for the figure-eight knot, we lay a tetrahedron on each parallelogram. Its two lower faces meet in the old diagonal and its two upper faces in the new one. This gives a lower layer of two tetrahedra <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code> and an upper layer of two tetrahedra <code class="language-math math-inline">C</code>, <code class="language-math math-inline">D</code>. They fill <code class="language-math math-inline">P' \times [0, 1]</code>, if the intervals over the edges that stay are collapsed layer by layer. Neither fold joins two such intervals, so this does not change the folded space.</p>
+<p>Each of the four tetrahedra has one vertex over each corner of <code class="language-math math-inline">P</code>. We write <code class="language-math math-inline">00, 11, 10, 01</code> for the corners and for these vertices. Two corners differ by <code class="language-math math-inline">(1,0)</code>, <code class="language-math math-inline">(0,1)</code> or <code class="language-math math-inline">(1,1)</code> modulo <code class="language-math math-inline">2</code>, and an edge of the slope <code class="language-math math-inline">a/b</code> joins two corners that differ by <code class="language-math math-inline">(b, a)</code> modulo <code class="language-math math-inline">2</code>. So the lower diagonals are the edges <code class="language-math math-inline">00</code>–<code class="language-math math-inline">11</code> of <code class="language-math math-inline">A</code> and <code class="language-math math-inline">10</code>–<code class="language-math math-inline">01</code> of <code class="language-math math-inline">B</code>, of the slope <code class="language-math math-inline">\frac11</code>, and the edges <code class="language-math math-inline">00</code>–<code class="language-math math-inline">01</code> of <code class="language-math math-inline">C</code> and <code class="language-math math-inline">10</code>–<code class="language-math math-inline">11</code> of <code class="language-math math-inline">D</code>, of the slope <code class="language-math math-inline">\frac12</code>. The lower faces of a tetrahedron contain its lower diagonal, and the upper faces contain the opposite edge. Every triangle of a triangulation of <code class="language-math math-inline">P</code> has its vertices at three different corners, and each corner is left out by exactly one triangle. The face pairings follow:</p>
+<ul>
+<li><em>Between the layers</em> an upper face of <code class="language-math math-inline">A</code> or <code class="language-math math-inline">B</code> is glued to the lower face of <code class="language-math math-inline">C</code> or <code class="language-math math-inline">D</code> over the same triangle: <code class="language-math math-inline">(00,10,01)</code> of <code class="language-math math-inline">A</code> is glued to <code class="language-math math-inline">C</code>, <code class="language-math math-inline">(11,10,01)</code> of <code class="language-math math-inline">A</code> to <code class="language-math math-inline">D</code>, <code class="language-math math-inline">(00,11,01)</code> of <code class="language-math math-inline">B</code> to <code class="language-math math-inline">C</code> and <code class="language-math math-inline">(00,11,10)</code> of <code class="language-math math-inline">B</code> to <code class="language-math math-inline">D</code>, each time with the same names of the vertices.</li>
+<li><em>The first fold</em>, along <code class="language-math math-inline">\frac12</code>, fixes the edges <code class="language-math math-inline">00</code>–<code class="language-math math-inline">01</code> and <code class="language-math math-inline">10</code>–<code class="language-math math-inline">11</code> and exchanges the other two corners. It glues <code class="language-math math-inline">(00,01,11)</code> of <code class="language-math math-inline">A</code> to <code class="language-math math-inline">(00,01,10)</code> of <code class="language-math math-inline">B</code>, and <code class="language-math math-inline">(10,11,00)</code> of <code class="language-math math-inline">A</code> to <code class="language-math math-inline">(10,11,01)</code> of <code class="language-math math-inline">B</code>.</li>
+<li><em>The second fold</em>, along <code class="language-math math-inline">\frac01</code>, fixes the edges <code class="language-math math-inline">00</code>–<code class="language-math math-inline">10</code> and <code class="language-math math-inline">01</code>–<code class="language-math math-inline">11</code>. It glues <code class="language-math math-inline">(00,10,11)</code> of <code class="language-math math-inline">C</code> to <code class="language-math math-inline">(00,10,01)</code> of <code class="language-math math-inline">D</code>, and <code class="language-math math-inline">(01,11,10)</code> of <code class="language-math math-inline">C</code> to <code class="language-math math-inline">(01,11,00)</code> of <code class="language-math math-inline">D</code>.</li>
+</ul>
+<p><em>Three tetrahedra become two.</em> Turn around the edge <code class="language-math math-inline">00</code>–<code class="language-math math-inline">01</code> of <code class="language-math math-inline">C</code>, of the slope <code class="language-math math-inline">\frac12</code>. Above it lies <code class="language-math math-inline">C</code>. Through the lower face <code class="language-math math-inline">(00,01,10)</code> of <code class="language-math math-inline">C</code> we come to <code class="language-math math-inline">A</code>, through the face <code class="language-math math-inline">(00,01,11)</code> of <code class="language-math math-inline">A</code> to <code class="language-math math-inline">B</code> by the first fold, and through the face <code class="language-math math-inline">(00,01,11)</code> of <code class="language-math math-inline">B</code> back to <code class="language-math math-inline">C</code>. So exactly the three different tetrahedra <code class="language-math math-inline">A</code>, <code class="language-math math-inline">B</code>, <code class="language-math math-inline">C</code> meet at this edge. Together they form a double pyramid with the apexes <code class="language-math math-inline">00</code> and <code class="language-math math-inline">01</code> over a triangle with the vertices</p>
+<pre><code class="language-math math-display">  E_0 = 10_A = 10_C, \qquad E_1 = 11_A = 10_B, \qquad E_2 = 11_B = 11_C .</code></pre>
+<p>Cut the double pyramid along this triangle instead. Then the complement of <code class="language-math math-inline">K</code> is glued from three tetrahedra, and we name their vertices <code class="language-math math-inline">0, 1, 2, 3</code> in this order:</p>
+<pre><code class="language-math math-display">  T_0 = (E_1, E_2, E_0, 01), \qquad T_1 = D = (10, 00, 11, 01), \qquad T_2 = (E_1, E_0, E_2, 00) .</code></pre>
+<p>The six outer faces of the double pyramid are glued to each other and to <code class="language-math math-inline">D</code> by the pairings above that we have not used yet:</p>
+<table>
+<thead>
+<tr>
+<th>pairing</th>
+<th>becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>second fold, <code class="language-math math-inline">(10, 11, 01)</code> of <code class="language-math math-inline">C</code> and <code class="language-math math-inline">(00, 11, 01)</code> of <code class="language-math math-inline">D</code></td>
+<td><code class="language-math math-inline">(2,1,3)</code> of <code class="language-math math-inline">T_0</code> and <code class="language-math math-inline">(1,2,3)</code> of <code class="language-math math-inline">T_1</code></td>
+</tr>
+<tr>
+<td>layers, <code class="language-math math-inline">(10, 11, 01)</code> of <code class="language-math math-inline">A</code> and <code class="language-math math-inline">(10,11,01)</code> of <code class="language-math math-inline">D</code></td>
+<td><code class="language-math math-inline">(2,0,3)</code> of <code class="language-math math-inline">T_0</code> and <code class="language-math math-inline">(0,2,3)</code> of <code class="language-math math-inline">T_1</code></td>
+</tr>
+<tr>
+<td>first fold, <code class="language-math math-inline">(10, 11, 00)</code> of <code class="language-math math-inline">A</code> and <code class="language-math math-inline">(10,11,01)</code> of <code class="language-math math-inline">B</code></td>
+<td><code class="language-math math-inline">(1,0,3)</code> of <code class="language-math math-inline">T_2</code> and <code class="language-math math-inline">(0,1,3)</code> of <code class="language-math math-inline">T_0</code></td>
+</tr>
+<tr>
+<td>second fold, <code class="language-math math-inline">(00,10,11)</code> of <code class="language-math math-inline">C</code> and <code class="language-math math-inline">(00,10,01)</code> of <code class="language-math math-inline">D</code></td>
+<td><code class="language-math math-inline">(3,1,2)</code> of <code class="language-math math-inline">T_2</code> and <code class="language-math math-inline">(1,0,3)</code> of <code class="language-math math-inline">T_1</code></td>
+</tr>
+<tr>
+<td>layers, <code class="language-math math-inline">(00, 11, 10)</code> of <code class="language-math math-inline">B</code> and <code class="language-math math-inline">(00,11,10)</code> of <code class="language-math math-inline">D</code></td>
+<td><code class="language-math math-inline">(3,2,0)</code> of <code class="language-math math-inline">T_2</code> and <code class="language-math math-inline">(1,2,0)</code> of <code class="language-math math-inline">T_1</code></td>
+</tr>
+</tbody>
+</table>
+<p>With the new triangle, which is <code class="language-math math-inline">(0,1,2)</code> of <code class="language-math math-inline">T_0</code> and <code class="language-math math-inline">(0,2,1)</code> of <code class="language-math math-inline">T_2</code>, these are the six rows of the table. So <code class="language-math math-inline">S^3 \setminus K</code> is homeomorphic to <code class="language-math math-inline">X</code>.</p>
+<p>The Lean proof finds the three tetrahedra in another way. It puts an ideal octahedron at each crossing, cut into four tetrahedra, and collapses the edges at one segment of the diagram. Of the twenty tetrahedra five are left. Two of these undo each other: they are glued along two faces, and without them their other faces can be glued directly. The remaining three are again flips from one diagonal to the other, but now one at a time, between two folded ends.</p>
+<p><strong>Step 2: the hyperbolic structure.</strong> Give all three tetrahedra the shape <code class="language-math math-inline">y</code>. The products of the shape parameters around the three edges of <code class="language-math math-inline">X</code> are <code class="language-math math-inline">1</code> because <code class="language-math math-inline">y^2 = (1-y)^3</code>, and the <a href="../../../../../en/quantum-observable-universe/#prop:gluing-criterion">gluing criterion</a>, item 5, gives the complete hyperbolic structure with finite volume. By <a href="../../../../../en/quantum-observable-universe/#thm:ideal-tetrahedron-volume">the volume formula</a> a tetrahedron of the shape <code class="language-math math-inline">y</code> has the volume <code class="language-math math-inline">D(y)</code>, the sum of the values of <code class="language-math math-inline">\Lambda</code> at its three dihedral angles. So the volumes add up to <code class="language-math math-inline">3\,D(y)</code>, which is the definition of <code class="language-math math-inline">\mathrm{V}_{5_2}</code>.</p>
+<p><strong>Step 3: Riley's group.</strong> The three tetrahedra can be placed in <code class="language-math math-inline">\mathbb{H}^3</code> with their ideal vertices at <code class="language-math math-inline">\infty</code> and at points of <code class="language-math math-inline">\mathbb{Z}[u]</code>, where <code class="language-math math-inline">u = 1 - y</code>, such that the face pairings of the table are words in Riley's two matrices and generate <code class="language-math math-inline">\Gamma</code>. This is item 4 of <a href="../../../../../en/quantum-observable-universe/#prop:five-two-four-ideal-tetrahedra">the triangulations of <code class="language-math math-inline">\mathbb{H}^3/\Gamma</code></a>: <code class="language-math math-inline">T_0</code>, <code class="language-math math-inline">T_1</code>, <code class="language-math math-inline">T_2</code> are its three tetrahedra, in the same order. By Poincaré's theorem the images of the three tetrahedra under <code class="language-math math-inline">\Gamma</code> tile <code class="language-math math-inline">\mathbb{H}^3</code>. Mapping a point of <code class="language-math math-inline">\mathbb{H}^3</code> to the point of <code class="language-math math-inline">T_0</code>, <code class="language-math math-inline">T_1</code> or <code class="language-math math-inline">T_2</code> in its orbit is a quotient map onto the glued space, which is <code class="language-math math-inline">X</code> and by step 1 the complement of <code class="language-math math-inline">K</code>. The three tetrahedra form a fundamental domain of <code class="language-math math-inline">\Gamma</code>, so the volume of the quotient is <code class="language-math math-inline">3\,D(y)</code>.</p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/five-two-complement-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/five-two-complement-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:five-two-complement</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the complement of the knot $5_2$ is three ideal tetrahedra</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-five-two-complement</li><li>papers/quantum-observable-universe/blocks/thm-figure-eight-complement</li><li>papers/quantum-observable-universe/blocks/prop-gluing-criterion</li><li>papers/quantum-observable-universe/blocks/prop-five-two-volume-constant</li><li>papers/quantum-observable-universe/blocks/prop-five-two-four-ideal-tetrahedra</li><li>papers/quantum-observable-universe/blocks/thm-ideal-tetrahedron-volume</li><li>papers/quantum-observable-universe/blocks/prop-ideal-gluing-presentation</li></ul></dd>
+<dt>text</dt><dd>five-two-complement-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

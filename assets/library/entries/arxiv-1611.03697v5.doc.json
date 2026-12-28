@@ -1484,12 +1484,12 @@
           "heading": false
         },
         {
-          "term": "theories",
-          "heading": true
-        },
-        {
           "term": "neitzke",
           "heading": false
+        },
+        {
+          "term": "theories",
+          "heading": true
         },
         {
           "term": "bps",

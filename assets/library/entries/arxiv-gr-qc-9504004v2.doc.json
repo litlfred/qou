@@ -1,0 +1,444 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-gr-qc-9504004v2",
+  "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+  "variant": "pdf",
+  "pages": 9,
+  "tocSource": "inferred",
+  "tocMethod": "font",
+  "toc": [
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 7,
+      "pageLabel": null,
+      "confidence": 0.7,
+      "evidence": [
+        "style",
+        "stock-name"
+      ],
+      "source": "inferred",
+      "section": "sec-000-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 2669,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rindler horizon",
+          "heading": false
+        },
+        {
+          "term": "causal horizon",
+          "heading": false
+        },
+        {
+          "term": "horizon area",
+          "heading": false
+        },
+        {
+          "term": "past horizon",
+          "heading": false
+        },
+        {
+          "term": "heat ﬂux",
+          "heading": false
+        },
+        {
+          "term": "unruh temperature",
+          "heading": false
+        },
+        {
+          "term": "local rindler",
+          "heading": false
+        },
+        {
+          "term": "horizon generators",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:gr-qc/9504004v2 6 Jun 1995 gr-qc/9504004 UMDGR-95-114 Thermodynamics of Spacetime: The Einstein Equation of State Ted Jacobson Department of Physics, University of Maryland College Park, MD 20742-4111, USA jacobson@umdhep.umd.edu Abstract The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation δQ = T dS connecting heat, entropy, and",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-gr-qc-9504004v2/blocks/prose-sec-front-matter",
+        "library/arxiv-gr-qc-9504004v2/blocks/table-001"
+      ]
+    },
+    {
+      "id": "sec-000-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 334,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "black hole",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "gr-qc",
+          "heading": false
+        },
+        {
+          "term": "hawking",
+          "heading": false
+        },
+        {
+          "term": "preprint",
+          "heading": false
+        },
+        {
+          "term": "horizon",
+          "heading": false
+        },
+        {
+          "term": "entropy",
+          "heading": false
+        }
+      ],
+      "extract": "[1] J.M. Bardeen, B. Carter and S.W. Hawking, Comm. Math. Phys. 31 161 (1973). [2] S.W. Hawking, Comm. Math. Phys. 43 199 (1975). [3] J.D. Bekenstein, Phys. Rev. D 7, 2333 (1973). [4] L. Bombelli, R.K. Koul, J. Lee, and R.D. Sorkin, Phys. Rev. D 34, 373 (1986). [5] Another argument that might be advanced in support of the proportionality of entropy and area comes from the holographic hypothesis[6, 7], ie, the idea",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "rindler horizon",
+      "heading": true
+    },
+    {
+      "term": "horizon area",
+      "heading": false
+    },
+    {
+      "term": "causal horizon",
+      "heading": false
+    },
+    {
+      "term": "past horizon",
+      "heading": false
+    },
+    {
+      "term": "heat ﬂux",
+      "heading": true
+    },
+    {
+      "term": "local rindler",
+      "heading": true
+    },
+    {
+      "term": "unruh temperature",
+      "heading": false
+    },
+    {
+      "term": "horizon generators",
+      "heading": false
+    },
+    {
+      "term": "black hole",
+      "heading": false
+    },
+    {
+      "term": "heat ﬂow",
+      "heading": false
+    },
+    {
+      "term": "entropy density",
+      "heading": false
+    },
+    {
+      "term": "tab rab",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Spacetime diagram showing the heat ﬂux δQ across the local Rindler horizon H of a 2-surface element P",
+      "page": 8,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "label": "Table 1",
+      "caption": "",
+      "pages": [
+        1
+      ],
+      "columns": [
+        {
+          "titles": "5"
+        },
+        {
+          "titles": ""
+        }
+      ],
+      "rows": [
+        [
+          "9",
+          "Ted Jacobson"
+        ],
+        [
+          "91",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "n",
+          "Department of Physics, University of Maryland"
+        ],
+        [
+          "u",
+          "College Park, MD 20742-4111, USA"
+        ],
+        [
+          "J",
+          ""
+        ],
+        [
+          "",
+          "jacobson@umdhep.umd.edu"
+        ],
+        [
+          "6",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "2",
+          ""
+        ],
+        [
+          "v",
+          "Abstract"
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "0",
+          "TheEinsteinequationisderivedfromtheproportionalityofentropy"
+        ],
+        [
+          "0",
+          "and horizon area together with the fundamental relation δQ = TdS"
+        ],
+        [
+          "4",
+          "connectingheat,entropy,andtemperature. Thekeyideaistodemand"
+        ],
+        [
+          "0",
+          "thatthisrelationholdforallthelocalRindlercausalhorizonsthrough"
+        ],
+        [
+          "59",
+          "each spacetime point, with δQ and T interpreted as the energy flux"
+        ],
+        [
+          "/",
+          "and Unruh temperature seen by an accelerated observer just inside"
+        ],
+        [
+          "cq",
+          "the horizon. This requires that gravitationallensing by matter energy"
+        ],
+        [
+          "-",
+          "distorts the causal structure of spacetime in just such a way that the"
+        ],
+        [
+          "rg",
+          "Einstein equation holds. Viewed in this way, the Einstein equation"
+        ],
+        [
+          ":",
+          "is an equation of state. This perspective suggests that it may be no"
+        ],
+        [
+          "vi",
+          "more appropriate to canonically quantize the Einstein equation than"
+        ],
+        [
+          "X",
+          "it would be to quantize the wave equation for sound in air."
+        ],
+        [
+          "ra",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "T",
+          "he four laws of black hole mechanics, which are analogous to th"
+        ],
+        [
+          "therm",
+          "odynamics,wereoriginallyderivedfromtheclassicalEinsteinequ"
+        ],
+        [
+          "With",
+          "the discovery of the quantum Hawking radiation[2], it became"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-1.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 1,
+      "note": "contents from inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 2
+    },
+    {
+      "kind": "figures",
+      "state": "none",
+      "count": 0,
+      "note": "1 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "found",
+      "count": 1,
+      "note": "drafts; backend pdfplumber 0.11.11; 2 candidate(s) dropped: under two columns or no row under the header; 4 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "found",
+      "count": 11
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "partial",
+      "note": "no footnote linked to a mark; 41 mark(s) with no note found, kept for a reader to judge"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 2 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-gr-qc-9504004v2"
+  }
+}

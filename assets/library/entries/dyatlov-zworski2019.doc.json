@@ -1380,6 +1380,10 @@
       "summary": null,
       "keywords": [
         {
+          "term": "broken hawk",
+          "heading": false
+        },
+        {
           "term": "scattering resonances",
           "heading": false
         },
@@ -1405,10 +1409,6 @@
         },
         {
           "term": "tiny opening",
-          "heading": false
-        },
-        {
-          "term": "stm",
           "heading": false
         }
       ],
@@ -5098,11 +5098,11 @@
           "heading": false
         },
         {
-          "term": "dimensional subspace",
+          "term": "kix",
           "heading": false
         },
         {
-          "term": "kix",
+          "term": "dimensional subspace",
           "heading": false
         }
       ],
@@ -5693,7 +5693,7 @@
           "heading": false
         },
         {
-          "term": "black box",
+          "term": "box scattering",
           "heading": false
         },
         {

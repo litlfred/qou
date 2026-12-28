@@ -83,29 +83,7 @@
      },
      "usedBy": []
     }
-   ],
-   "pages": "1-2",
-   "section": "The colored Jones polynomial and recurrence ideal",
-   "sectionFile": "sections/sec-002-11-the-colored-jones-polynomial-and-recurrence-i.md",
-   "block": "conj-sec-002-01",
-   "excerpt": {
-    "text": "(AJ conjecture) For every knot K in S3, ε(αK) is equal to the A- polynomial AK(M, L), up to multiplication by a polynomial depending on M only. The A-polynomial of a knot was introduced by Cooper et al. [CCGLS]; it describes the SL2(C)-character variety of the knot complement as viewed from the boundary torus. The A-polynomial always contains the factor L −1 coming from the abelian component of th",
-    "truncated": true,
-    "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2006.02042v1/theorem-1.png",
-    "page": 2,
-    "width": 1005,
-    "height": 494,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
-   }
+   ]
   }
  ],
  "overview": {
@@ -150,17 +128,17 @@
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
      "files": 9,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QCalculus",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/b62506bfc332a4ecc0e2ffbbf962d129e42adc0f/folio/quantum-observable-universe/lean/QCalculus"
+     "href": "https://github.com/litlfred/qou/tree/678c5d31a018ff7dfeb22ff26981c4662124ff09/folio/quantum-observable-universe/lean/QCalculus"
     }
    ]
   }
