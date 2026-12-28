@@ -1,0 +1,22 @@
+{
+  "branch": "claude/retire-four-settled-conjectures",
+  "sha": "d46197c",
+  "built": "2026-12-28T23:21:01Z (built locally by an agent)",
+  "pr": "21436",
+  "prUrl": "https://github.com/litlfred/qou/pull/21436",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/retire-four-settled-conjectures",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/d46197cca6ec6c261e1f49943125781e1e24cbab",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "attestation/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.html",
+    "en/beans/qou-f96s/index.html",
+    "en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-archimedean-realisation/link-complement-first-homology.attestations/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prf-link-complement-first-homology/index.html",
+    "v0/papers/quantum-observable-universe/blocks/prop-link-complement-first-homology/index.html"
+  ]
+}

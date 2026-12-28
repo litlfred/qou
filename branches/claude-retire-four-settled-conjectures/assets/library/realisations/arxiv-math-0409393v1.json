@@ -1,0 +1,91 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0409393v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0409393v1#proposition:4.1",
+   "kind": "proposition",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.StokesLie.Graded.sauloy_proposition_4_1",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StokesLie/Proposition41.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.StokesLie.Proposition41",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.StokesLie.Proposition41/MathlibExt.StokesLie.Graded.sauloy_proposition_4_1",
+     "description": {
+      "layer": "L2",
+      "text": "**Sauloy 2004, Proposition 4.1.** Let `|q| > 1`, and let `M₀ = P₁ ⊕ ⋯ ⊕ P_k` be tamely\nirregular, with `P_i` pure of integral slope `μ_i` and `μ₁ > ⋯ > μ_k`. Let `λ_I(M₀)` be the sheaf on\n`E_q = ℂ* / q^ℤ` of the Lie algebras of the Stokes sheaf: its sections over an open set `D` are the\ngerms at `0` of strictly upper triangular, infinitely flat, holomorphic `f` with\n`(σ_q f) A₀ = A₀ f`, on the sectors with horizon `D`.\n\n1. A section on a sector `U` extends uniquely to the full preimage of its horizon, so germs are\n   sections on the preimage of `D` in `ℂ*`.\n2. `λ_I(M₀)` is the sheaf of holomorphic sections of the vector bundle associated with\n   `End^{>0}(M₀) = ⊕_{μ_i > μ_j} Hom(P_j, P_i)`, by `f ↦ (z ↦ [z, f(z)])`.\n3. The filtration by the level of flatness, defined by any theta function, is the decreasing\n   filtration of the grading by the slopes `d = μ_i - μ_j`: a section is `t`-flat exactly when its\n   components of slope `d < t` vanish.\n4. The component of slope `d` is a section of `λ_I(M₀)`, it is a holomorphic section of the bundle\n   of `End^{(d)}(M₀)`, and a section is the sum of its components."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "The Lie algebra sheaf of the Stokes sheaf is a vector bundle, filtered by the slopes",
+   "sectionFile": "sections/sec-003-4-the-q-gevrey-filtration-on-the-stokes-sheaf.md",
+   "excerpt": {
+    "text": "For a tamely irregular module M_0 with integral slopes mu_1 > ... > mu_k, the sheaf lambda_I(M_0) of the Lie algebras of the Stokes sheaf is the sheaf of sections of the vector bundle over E_q associated with End^{>0}(M_0), and its filtration by the level of flatness is the decreasing filtration of the grading of End^{>0}(M_0) by the slopes.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0409393v1#proposition:4.1",
+    "kind": "proposition",
+    "status": "proved",
+    "number": "4.1",
+    "lean": [
+     {
+      "name": "MathlibExt.StokesLie.Graded.sauloy_proposition_4_1",
+      "status": "proved",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.StokesLie.Proposition41/MathlibExt.StokesLie.Graded.sauloy_proposition_4_1"
+     }
+    ]
+   }
+  ],
+  "tally": {
+   "proved": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 8,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StokesLie",
+     "files": 5,
+     "href": "https://github.com/litlfred/qou/tree/d46197cca6ec6c261e1f49943125781e1e24cbab/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StokesLie"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt/StokesLie",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d46197cca6ec6c261e1f49943125781e1e24cbab/folio/quantum-observable-universe/lean/MathlibExt/StokesLie"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d46197cca6ec6c261e1f49943125781e1e24cbab/folio/quantum-observable-universe/lean/MathlibExt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Algebraic construction of the Stokes sheaf for irregular linear q-difference equations",
+  "reference": "sauloy2004",
+  "authors": [
+   "Jacques Sauloy"
+  ],
+  "issued": "2004",
+  "url": "https://arxiv.org/abs/math/0409393"
+ }
+}

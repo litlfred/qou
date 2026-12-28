@@ -1,0 +1,32 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Merge.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/retire-four-settled-conjectures",
+    "sha": "d46197cca6ec6c261e1f49943125781e1e24cbab",
+    "pr": "claude/retire-four-settled-conjectures",
+    "run": "52397472531"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_PrepareMerge/node/Task_Merge",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/ProcessNode",
+      "name": "Merge: rebase, or a merge commit; never squash",
+      "nodeKind": "activity",
+      "bpmnType": "bpmn:ServiceTask",
+      "partOf": "https://litlfred.github.io/qou/process/Process_PrepareMerge",
+      "inLane": "https://litlfred.github.io/qou/process/Process_PrepareMerge/lane/Lane_Steward",
+      "requires": [],
+      "touchesWorkPlan": false,
+      "relaxable": true,
+      "incoming": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_21"
+      ],
+      "outgoing": [
+        "https://litlfred.github.io/qou/process/Process_PrepareMerge#flow/Flow_22"
+      ],
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

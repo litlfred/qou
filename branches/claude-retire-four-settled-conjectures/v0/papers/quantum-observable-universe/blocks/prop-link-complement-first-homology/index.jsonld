@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-link-complement-first-homology",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:link-complement-first-homology",
+  "kind": "proposition",
+  "title": "First homology of the complement of a closed braid",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-artin-faithful-action"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-link-complement-first-homology"
+  ],
+  "tags": [
+    "link-complement",
+    "fundamental-group",
+    "homology",
+    "borromean"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.ClosedBraidPlane.link_complement_first_homology",
+  "text": "link-complement-first-homology.md",
+  "provenance": "authored"
+}
