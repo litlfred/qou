@@ -844,6 +844,7 @@ import HeckeTemperleyLieb.H4RouteBBranchingPrune
 import HeckeTemperleyLieb.HabiroBorromean
 import HeckeTemperleyLieb.HabiroProp71
 import HeckeTemperleyLieb.HeckeBraidedCategoryScaffoldInstances
+import HeckeTemperleyLieb.ColouredHeckeTrace
 import HeckeTemperleyLieb.HeckeBraidedMonoidalCategory
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import HeckeTemperleyLieb.HeckeCarrierEquiv
@@ -2438,6 +2439,7 @@ import MathlibExt.WeightedGraph.Amenable
 import MathlibExt.WeightedGraph.Cayley
 import MathlibExt.WeightedGraph.Flow
 import MathlibExt.WeightedGraph.HalfLine
+import MathlibExt.ColouredBraidRetract
 import MathlibExt.CompactQuantum.HaarAlgebra
 import MathlibExt.CompactQuantum.Coamenable
 import MathlibExt.CompactQuantum.FusionAmenable
