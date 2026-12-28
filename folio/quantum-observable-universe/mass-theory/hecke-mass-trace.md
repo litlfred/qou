@@ -1,29 +1,13 @@
-Let $(\mathbf{C}, A, \tau)$ be a QOU, let $\varrho \colon \mathbf{1} \to A$
-be a vortex with braid representative $\beta \in B_n$, and let
-$\Phi_{\mathrm{mass}}(\beta) \in H_n(R, q)$ be its Hecke mass element
-([Hecke mass element](#def:hecke-mass-element)).
+Let $\mathrm{tr}_M$ be the [Markov trace](#thm:markov-trace-ring-level) on $H_n(R, q)$ over a commutative ring $R$, and let $\pi \colon H_n(R, q) \to A$ be a surjective algebra map such that $\mathrm{tr}_M$ factors through a linear form $\int_A \colon A \to R$. The case in view is the quotient by the radical of the trace pairing, on which [the form $\int_A$ is nondegenerate](#prop:categorical-mass-markov) over a field. Let $\Delta \colon A \to A \otimes A$ be a map of right $A$-modules, put $\Psi = (\int_A \otimes \mathrm{id}) \circ \Delta$, and let $\varrho_\beta = \pi(\beta)$ be the cycle of a braid $\beta \in B_n$. Its [mass](#def:mass-identity) is $\mathfrak{m}(\varrho_\beta) = \int_A \Psi(\varrho_\beta) \in R$.
 
-The categorical mass
-([mass identity](#def:mass-identity)) equals the Markov
-trace of the Hecke mass element:
-
+1. *There is $u \in H_n(R, q)$ with $\pi(u) = \Psi(1)$, and $\Phi_{\mathrm{mass}}(\beta) = u\,\beta$ is a [Hecke mass element](#def:hecke-mass-element) of $\varrho_\beta$: its image in $A$ is the mass integrand $\Psi(\varrho_\beta)$. For every such $u$*
 $$
-  \mathfrak{m}(\varrho_\beta)
-  \;=\;
-  \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr).
+  \mathfrak{m}(\varrho_\beta) \;=\; \mathrm{tr}_M\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr) \quad \text{in } R .
 $$
-
-Moreover, the splitting into descended and transient parts used in the
-[topological decomposition of mass](#conj:topological-mass) descends to
-$H_n(R, q)$:
-
+2. *If $\Phi_{\mathrm{mass}}(\beta) = \Phi^{\mathrm{desc}}(\beta) + \sum_{i=1}^{N} \Phi^{\mathrm{trans}}_i(\beta)$ in $H_n(R, q)$, then*
 $$
-  \mathrm{tr}_M\!\bigl(\Phi_{\mathrm{mass}}(\beta)\bigr)
-  \;=\;
-  \mathrm{tr}_M\!\bigl(\Phi^{\mathrm{desc}}(\beta)\bigr)
-  \;+\;
-  \sum_{i=1}^{N}
-  \mathrm{tr}_M\!\bigl(\Phi^{\mathrm{trans}}_i(\beta)\bigr).
+  \mathfrak{m}(\varrho_\beta) \;=\; \mathrm{tr}_M\bigl(\Phi^{\mathrm{desc}}(\beta)\bigr) + \sum_{i=1}^{N} \mathrm{tr}_M\bigl(\Phi^{\mathrm{trans}}_i(\beta)\bigr) .
 $$
+3. *If $\int_A$ is the counit of $\Delta$, then $\mathfrak{m}(\varrho_\beta) = \mathrm{tr}_M(\beta)$. Such a $\Delta$ exists when $A$ has finite families $(b_i)$, $(b_i')$ with $\sum_i \int_A(b_i)\, b_i' = 1$, for instance dual bases of a nondegenerate form.*
 
-**Archimedean specialisation.** The categorical mass-squared, the hyperbolic volume $\mathrm{vol} : \mathbb{R}$ and $\hbar : \mathbb{R}$, and the descended trace are the archimedean ($\mathbb{R}$-valued) readouts of the generic Markov-trace mass data; the $R\to\mathbb{R}$ realisation is acknowledged here.
+The equalities hold in $R$. No absolute value and no norm is taken, and none is needed: a comparison with a measured value applies them [after the mass is computed](#def:mass-identity). In particular item 2 is a splitting of the value. It does not split a norm, which is [the topological decomposition of mass](#conj:topological-mass).

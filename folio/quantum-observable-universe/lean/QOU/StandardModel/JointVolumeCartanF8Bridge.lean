@@ -9,6 +9,7 @@ import Mathlib.Tactic.Ring
 import QOU.StandardModel.JointVolumeFormBox
 import QOU.StandardModel.LagrangianBraidingUniqueness
 import QOU.StandardModel.Sector5QEDRunning
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Joint 5D Volume Form, `F8` Cartan Trace Normalization (`a = 3/4`), and Quark-Crossing Degeneracy (`[CommRing R]`)
@@ -279,14 +280,6 @@ variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 private lemma reg_two (x : R) (hx : 2 * x = 0) : x = 0 := by linarith
 private lemma reg_three (x : R) (hx : 3 * x = 0) : x = 0 := by linarith
 
-private lemma pos_of_pos_mul_eq_one {a b : R} (ha : 0 < a) (hab : a * b = 1) : 0 < b := by
-  rcases lt_trichotomy b 0 with h | h | h
-  · have : a * b < 0 := mul_neg_of_pos_of_neg ha h
-    linarith
-  · rw [h, mul_zero] at hab
-    linarith
-  · exact h
-
 /-- **Ordered-ring quark-crossing mixed degeneracy (`quark_mixed_degeneracy_iff_eq`):**
 For positive parameters `0 < qV, 0 < qW` (`qV * qVi = 1`, `qW * qWi = 1`) in any strictly
 ordered commutative ring:
@@ -299,8 +292,8 @@ theorem quark_mixed_degeneracy_iff_eq {qV qVi qW qWi : R}
     (hV : qV * qVi = 1) (hW : qW * qWi = 1) :
     (eigPM qW qVi = eigMP qWi qV ↔ qW = qV) ∧
     (1 < qV → eigMP qV qV < eigPM qVi qVi) := by
-  have hqVi : 0 < qVi := pos_of_pos_mul_eq_one hqV hV
-  have hqWi : 0 < qWi := pos_of_pos_mul_eq_one hqW hW
+  have hqVi : 0 < qVi := UnitGtOneDichotomy.inv_pos_of_mul hV hqV
+  have hqWi : 0 < qWi := UnitGtOneDichotomy.inv_pos_of_mul hW hqW
   have hdiff := (quark_crossing_eigenvalue_diff hV hW).1
   constructor
   · constructor

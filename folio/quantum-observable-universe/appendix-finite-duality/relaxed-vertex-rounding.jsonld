@@ -25,7 +25,7 @@
     "rounding",
     "ordered-ring"
   ],
-  "leanRef": "qou:QOU.Optimization.RelaxedVertexRounding.crossVal_le_of_margin",
+  "leanRef": "qou:QOU.Optimization.RelaxedVertexRounding.relaxed_vertex_rounding",
   "text": "relaxed-vertex-rounding.md",
   "provenance": "authored"
 }

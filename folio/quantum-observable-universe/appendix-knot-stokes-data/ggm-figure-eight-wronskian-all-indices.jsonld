@@ -30,7 +30,7 @@
     "laurent-series",
     "q-series"
   ],
-  "leanRef": "qou:QCalculus.GGMFigureEight.AllIndices.cocycle_SL",
+  "leanRef": "qou:QCalculus.GGMFigureEight.AllIndices.figure_eight_wronskian_all_indices",
   "text": "ggm-figure-eight-wronskian-all-indices.md",
   "provenance": "authored"
 }

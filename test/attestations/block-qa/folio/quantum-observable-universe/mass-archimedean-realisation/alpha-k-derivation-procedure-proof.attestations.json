@@ -696,6 +696,23 @@
         "evidence": "The closing novelty sentence is a 38-word single clause that stalls aloud; the technical paragraphs (CRT probing, witness layout) parse cleanly.",
         "notes": "Not scored separately - the offending sentence is already recorded as fail under trap-closing-aphorism and trap-superlative, and the proposed fix (delete / move to authorNotes) removes it."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5006e4bd6fdc",
+          "ts": "cb19df7bfd14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "17dde51f6cc4c7ee20a7e7fca9edf3937aa89359",
+        "evidence": "StratumTrace.alpha_k_derivation_procedure, trace_eq_sum_stratum, trace_values_stratum",
+        "notes": "Same steps and same hypotheses."
+      }
     ]
   }
 }

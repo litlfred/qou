@@ -23,7 +23,7 @@
     "light-cone",
     "synchronous-update"
   ],
-  "leanRef": "qou:QOU.Optimization.ChainReaction.exists_stable_of_potential",
+  "leanRef": "qou:QOU.Optimization.ChainReaction.cascade_termination_light_cone",
   "text": "cascade-termination-light-cone.md",
   "provenance": "authored"
 }
