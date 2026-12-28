@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/qou-notation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/five-two-third-coefficient-2026-12-28",
+    "sha": "bc087c3ce802f942a5cf4914a09108009ccc773a",
+    "pr": "claude/five-two-third-coefficient-2026-12-28",
+    "run": "52342729109"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/qou-notation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "qou-notation",
+      "title": "QOU notation and naming",
+      "description": "\"QOU's naming convention (LaTeX label to QOU.* declaration), glossary blocks and defterm/refterm, category-theory notation, the notation register and collision rules, and the Hecke-skein σᵢ convention.\"",
+      "instructionsPath": "skills/local/qou-notation.md",
+      "instructionLines": 174,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
