@@ -2,10 +2,12 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:chern-character-dimension-factorisation",
+  lean: { ref: "qou:MathlibExt.ChernCharacterDimension.chern_dimension_every_item" },
   title: "The categorical dimension factors through the Chern character",
   interprets: "def:chern-character",
-  uses: ["def:chern-character", "def:rigid-monoidal-category", "def:categorical-trace"],
+  uses: ["def:chern-character", "def:rigid-monoidal-category", "def:categorical-trace", "rem:glossary-pivotal-category"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Bean qou-elxg. Lean: MathlibExt/ChernCharacterDimension.lean, over every commutative ring; the set of blocks need not be finite. The page now names the pivotal structure that the trace needs." },
     { kind: "status", date: "2026-12-25", body: "Split from def:chern-character (bean cldt, clarity-defn-tight): the factorisation dim = ev ∘ ch (Lean QOU.GrothendieckChern.dimQK0_eq_evDimQ_chernCharacter) and the semisimple block presentation, unchanged." },
   ],
 });
