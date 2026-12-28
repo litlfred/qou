@@ -20642,30 +20642,6 @@
    "new": "QOU.Electrical.ConstructiveStrataClassification",
    "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
-  "MathlibExt.Electrical.DiracConeAbsorbance": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.DiracConeAbsorbance",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
-  "MathlibExt.Electrical.DiracConeCount": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.DiracConeCount",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
-  "MathlibExt.Electrical.DiracConeGoldenRule": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.DiracConeGoldenRule",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
-  "MathlibExt.Electrical.DoubletChargeTrace": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.DoubletChargeTrace",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
   "MathlibExt.Electrical.EfficientPerm": {
    "lib": "MathlibExt",
    "target": "shim",
@@ -20852,22 +20828,10 @@
    "new": "ElectricalNetworks.Exhaustion",
    "why": "import shim left at the old path by a theme move"
   },
-  "MathlibExt.Electrical.FacetBrocardSpiral": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.FacetBrocardSpiral",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
   "MathlibExt.Electrical.FacetSqrt3Flip": {
    "lib": "MathlibExt",
    "target": "QOU",
    "new": "QOU.Electrical.FacetSqrt3Flip",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
-  },
-  "MathlibExt.Electrical.FacetSqrt3FlipEnergy": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.FacetSqrt3FlipEnergy",
    "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.FacetStellarCotan": {
@@ -20899,12 +20863,6 @@
    "target": "shim",
    "new": "ElectricalNetworks.Harmonic",
    "why": "import shim left at the old path by a theme move"
-  },
-  "MathlibExt.Electrical.HoneycombGapless": {
-   "lib": "MathlibExt",
-   "target": "QOU",
-   "new": "QOU.Electrical.HoneycombGapless",
-   "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"
   },
   "MathlibExt.Electrical.IncoherentTransmission": {
    "lib": "MathlibExt",
@@ -47179,6 +47137,48 @@
    "target": "MathlibContrib",
    "new": "MathlibContrib.Algebra.EightfoldWay.beta4_hook",
    "why": "model-free closure"
+  },
+  "QOU.Electrical.DiracConeAbsorbance": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeAbsorbance",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.DiracConeCount": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeCount",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.DiracConeGoldenRule": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.DiracConeGoldenRule",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.DoubletChargeTrace": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.DoubletChargeTrace",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.FacetBrocardSpiral": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetBrocardSpiral",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.FacetSqrt3FlipEnergy": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.FacetSqrt3FlipEnergy",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
+  },
+  "QOU.Electrical.HoneycombGapless": {
+   "lib": "QOU",
+   "target": "QOU",
+   "new": "QOU.Electrical.HoneycombGapless",
+   "why": "paper: QOU model content (volume-structure card, 2026-12-28)"
   },
   "QOU.Electromagnetism.CouplingShift": {
    "lib": "QOU",

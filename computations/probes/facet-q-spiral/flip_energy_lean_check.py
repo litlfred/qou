@@ -1,5 +1,5 @@
 """Rational network form of the hinge flip (weights printed by flip_energy_exact.py) and the harmonic interior
-values used in Lean MathlibExt/Electrical/FacetSqrt3FlipEnergy.lean. Pure rational-function algebra in q."""
+values used in Lean QOU/Electrical/FacetSqrt3FlipEnergy.lean. Pure rational-function algebra in q."""
 import sympy as sp
 q, f0, f1, f2, f3, x4, x5 = sp.symbols('q phi0 phi1 phi2 phi3 x4 x5')
 v = [f0, f1, f2, f3, x4, x5]

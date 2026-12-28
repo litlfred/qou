@@ -1,6 +1,6 @@
 """q-spiral rule for the 1->3 facet split (beans qou-bgho, qou-fvb0). Preregistration:
 computations/probes/facet-q-spiral/preregistration.md. mpmath 60 dps; exact statements are the Lean lemmas in
-MathlibExt/Electrical/FacetBrocardSpiral.lean. Facet (a,b,c), conductances c(ab)=1, c(bc)=q, c(ca)=1/q = kappa*cot(opposite angle)."""
+QOU/Electrical/FacetBrocardSpiral.lean. Facet (a,b,c), conductances c(ab)=1, c(bc)=q, c(ca)=1/q = kappa*cot(opposite angle)."""
 import mpmath as mp
 def cot(t): return mp.cos(t)/mp.sin(t)
 def ang(u, v):  # unsigned angle between vectors
