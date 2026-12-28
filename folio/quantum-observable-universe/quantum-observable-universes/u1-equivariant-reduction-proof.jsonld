@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-u1-equivariant-reduction"
   ],
+  "leanRef": "qou:QOU.U1Reduction.u1_equivariant_reduction",
   "text": "u1-equivariant-reduction-proof.md",
   "provenance": "authored"
 }

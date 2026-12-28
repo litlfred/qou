@@ -225,6 +225,22 @@
         "reviewed_sha": "2e33aa2037e2293044a364e8b32a2177e205b09f",
         "evidence": "QOU.Machinery.CoxeterParabolic.coxeter_parabolic_transversal (lean/HeckeTemperleyLieb/CoxeterCommutingTransversal.lean:364): any CoxeterSystem, for M i j = 3 with [i,j,i] reduced (resp. M i j = 2, [i,j] reduced): parabolic membership <-> image of the 6 (resp. 4) cell words + injectivity [item 1]; uniqueness of IsMinRep in a coset, bijectivity of (minreps x cell) -> W (gives existence), length additivity [item 2]; braid relation (resp. commutation) of mulStep descent actions on W -> R over any CommRing [item 3]. #print axioms: standard three only.",
         "notes": "Independent re-review after the lean.ref bundling fix; reviewer did not author the fix. Bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "60e307d966a3",
+          "ts": "c91787bd3cae",
+          "lean": "a654ac5fa6ab",
+          "lean_statement": "4c5cccd6a501"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "38e08c6ed33e523745640a28496d7f11c8f96877",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }

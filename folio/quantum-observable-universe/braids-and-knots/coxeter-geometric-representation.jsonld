@@ -13,10 +13,6 @@
   "label": "prop:coxeter-geometric-representation",
   "kind": "proposition",
   "title": "The geometric representation: simple-injectivity at every Coxeter system",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/prop-coxeter-tits-residue-collapse",
-    "papers/quantum-observable-universe/blocks/prop-coxeter-parabolic-transversal"
-  ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-coxeter-geometric-representation"
   ],
