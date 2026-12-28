@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-equation-unique"
   ],
+  "leanRef": "qou:QOU.QHeatEquation.q_heat_equation_unique_every_item",
   "text": "q-heat-equation-unique-proof.md",
   "provenance": "authored"
 }
