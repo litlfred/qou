@@ -45,7 +45,11 @@ theorem BringSetup.exists_integrals {Λ : AddSubgroup ℂ} (hΛ : IsDiscreteGrou
     have h3 := h1.lin h1 (2 * ((Perm.sign g : ℤ) : ℂ)) 0
     have h5 : ((Perm.sign g : ℤ) : ℂ) * ((Perm.sign g : ℤ) : ℂ) = 1 := by
       rw [← Int.cast_mul, ← Units.val_mul, Int.units_mul_self]; simp
-    refine ⟨_, (show _ = _ from ?_) ▸ h3⟩
+    suffices h8 : (2 * ((Perm.sign g : ℤ) : ℂ)) • ((Perm.sign g : ℤ) : ℂ) • form B.F B.r (coeffB ∘ g) +
+        (0 : ℂ) • ((Perm.sign g : ℤ) : ℂ) • form B.F B.r (coeffB ∘ g) =
+        form B.F B.r (Pi.single j 1) by
+      rw [h8] at h3
+      exact ⟨_, h3⟩
     have h6 : ∀ i, coeffB (g i) = if i = j then 1 / 2 else 0 := fun i => by
       by_cases e : i = j
       · rw [if_pos e, e, hg, swap_apply_left]; rfl

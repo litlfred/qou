@@ -80,7 +80,7 @@ theorem exists_potential_of_loops (J : Fin 240 → Fin 3 → M) (hn : ∀ i f, J
             k (nb (leave false t c j).2 (leave false t c j).1) - k (leave false t c j).1 =
               k (enter false t c (j + 1)).1 - k (enter false t c j).1 := fun j hj => by
           have h5 := leave_enter false t c (mem_range.1 hj)
-          rw [h5.1, h5.2]
+          rw [h5.2, h5.1]
         rw [sum_congr rfl h4, sum_range_sub fun j => k (enter false t c j).1, enter_len, sub_self]
       simp only [h, sum_add_distrib, h3, zero_add] at h2
       rw [sum_comm] at h2

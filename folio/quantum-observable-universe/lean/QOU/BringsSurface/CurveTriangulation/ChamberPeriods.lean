@@ -135,15 +135,12 @@ theorem sum_jump (α β : K) (a : Fin 5 → K) (o t : Bool) (k : Fin 4) :
     simp only [h4]
     rw [sum_neg_distrib, ← mul_sum, sum_sub_distrib, sum_ite_eq', sum_ite_eq']
     simp
-  · have h4 : ∀ c, a c * (α / 3 * (((if (true : Bool) = true then
-        -(3 * (if o then -1 else 1) * (if c = k.castSucc then 4 else -1)) else 0 : ℤ)) : K) +
-        β / 15 * ((if (true : Bool) = true then 0 else
-          -(15 * ((if c = k.castSucc then 1 else 0) - if c = 4 then 1 else 0)) : ℤ) : K)) =
+  · have h4 : ∀ c, a c * (α / 3 * ((-(3 * (if o then -1 else 1) *
+        (if c = k.castSucc then 4 else -1)) : ℤ) : K) + β / 15 * ((0 : ℤ) : K)) =
         -((if o then -1 else 1) * α * (5 * (if c = k.castSucc then a c else 0) - a c)) := fun c => by
-      simp only [if_true]
       push_cast
       split <;> split <;> field_simp <;> ring
-    simp only [h4]
+    simp only [if_true, h4]
     rw [sum_neg_distrib, ← mul_sum, sum_sub_distrib, ← mul_sum, sum_ite_eq']
     simp
 

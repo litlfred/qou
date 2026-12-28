@@ -39,6 +39,7 @@ structure BringSetup (X : CompactRiemannSurface) where
   s : (Fin 3 → ℝ) → X.X
   emb : IsEmbedding F
   res : ∀ p, IsResidue (F p p) (tangent F p) (r p)
+  rnz : ∀ x, r x ≠ 0
   curve : ∀ x, OnCurve (F x x)
   hol : ∀ a, form F r a ∈ holomorphicForms X
   diff : ∀ g, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (S.act g)
@@ -51,7 +52,7 @@ structure BringSetup (X : CompactRiemannSurface) where
 
 theorem nonempty_bringSetup (X : CompactRiemannSurface) (hX : IsCurve X bringEqs) :
     Nonempty (BringSetup X) := by
-  obtain ⟨F, Φ, L, hF, hI, hΦ, -, -, hL0, hLz, hLp, r, -, hr, hL⟩ := bring_forms_representation X hX
+  obtain ⟨F, Φ, L, hF, hI, hΦ, -, -, hL0, hLz, hLp, r, hr0, hr, hL⟩ := bring_forms_representation X hX
   have hF0 : ∀ p, F p p ≠ 0 := fun p e => by
     obtain ⟨-, j, hj, -⟩ := hF.immersion p
     exact hj (congrFun e j)
@@ -77,7 +78,7 @@ theorem nonempty_bringSetup (X : CompactRiemannSurface) (hX : IsCurve X bringEqs
         rwa [Perm.apply_inv_self] at this
       kappa_spec := S₀.kappa_spec }
   obtain ⟨s, h1, h2, h3⟩ := hM.exists_standard S
-  exact ⟨{ F := F, r := r, S := S, s := s, emb := hF, res := hr, curve := hv
+  exact ⟨{ F := F, r := r, S := S, s := s, emb := hF, res := hr, rnz := hr0, curve := hv
            hol := fun a => hL a ▸ (L a).2
            diff := fun g => (Φ g).2.1
            pull := fun g a => by rw [← hL, ← hL]; exact hLp g a
