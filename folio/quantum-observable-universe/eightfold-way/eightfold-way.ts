@@ -213,6 +213,8 @@ export default chapter({
         "cottingham-inelastic-breit-darwin-proof",
         "primitive-braid-rep-conductor-seven",
         "primitive-braid-rep-conductor-seven-proof",
+        "odd-braid-rep-conductor-seven",
+        "odd-braid-rep-conductor-seven-proof",
         "integer-spin-rank-three-levels",
         "integer-spin-rank-three-levels-proof",
         "su2-level-four-local-modules",

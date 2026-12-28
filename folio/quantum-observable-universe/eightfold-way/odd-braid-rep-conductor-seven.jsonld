@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-odd-braid-rep-conductor-seven",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:odd-braid-rep-conductor-seven",
+  "kind": "proposition",
+  "title": "A non-self-dual three-dimensional braid representation with an odd scalar power has conductor seven",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-primitive-braid-rep-conductor-seven"
+  ],
+  "tags": [
+    "eightfold-way",
+    "braid-group",
+    "conductor"
+  ],
+  "leanRef": "qou:MathlibExt.BraidThreeDimThree.conductor_seven_of_odd",
+  "text": "odd-braid-rep-conductor-seven.md",
+  "provenance": "authored"
+}
