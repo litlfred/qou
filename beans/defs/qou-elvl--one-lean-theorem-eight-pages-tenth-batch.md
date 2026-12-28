@@ -2,7 +2,7 @@
 # qou-elvl
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: eight pages (distribution algebra, categorical action, strand pairs, Sweedler jet, Steinberg factorisation, obstruction class, universal calculus, photon Lie closure)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -34,3 +34,5 @@ Two clauses. Each is a claim in the closing text of a page that its theorem leav
 2. `strand-pair-submodules`: what ΔE and ΔF preserve, ΔK preserves as well. `Stable.cartan_mem` in `strand-pair-cartan-stable.lean`.
 
 **Clauses settled, read at 75f73473f6.** Both additions are in, by coefficients for the first: `photon_lie_closure_every_item` states that [σ₀, σ₁] is no combination of 1, σ₀, σ₁, V in H₃(q) over a nontrivial ring, and `strand_pair_submodules_every_item` gives ΔK = K ⊗ K on the basis and states that it preserves every stable submodule. I read both and compiled both files; standard axioms only. The second reading is complete.
+
+Merged, PR #21234.

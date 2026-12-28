@@ -2,7 +2,7 @@
 # qou-elvm
 $schema: bean/1.0.0
 title: "One Lean theorem stating every item: seven pages (ordered Farkas, cemetery group, descent lemma, plaquette loops, Bernoulli recursion, multiplicative formal group, Pauli ladder)"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -35,3 +35,5 @@ Two clauses. The proofs are in `/mnt/project-files/second-readings/` and compile
 Note, not a condition: in the tower part the counits are not stated. They follow from the other equations, and `tower-counit.lean` has them in two lines.
 
 **Clauses settled, read at 75f73473f6.** Both additions are in. `cemetery_group_modules_every_item`, which the page and its proof page now name, states both parts on graded modules of the KLR algebra over a commutative ring, and that admissible polynomials exist. `descent_lemma_every_item` has the clause for every split pair in a linear category, and the counits of the tower. I read them and compiled the changed files; standard axioms only. The second reading is complete.
+
+Merged, PR #21234.
