@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:twisted-dolbeault-square</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-dolbeault-square",
+  "kind": "proposition",
+  "title": "The curvature term of a twisted Dolbeault operator on a surface",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dolbeault-reading-square"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-dolbeault-square"
+  ],
+  "cites": [
+    "references/huybrechts2005-complex-geometry",
+    "references/lawson-michelsohn1989"
+  ],
+  "tags": [
+    "lichnerowicz",
+    "dolbeault",
+    "spin-c",
+    "kahler-identity",
+    "ring-first"
+  ],
+  "leanRef": "qou:MathlibExt.DolbeaultTwist.twisted_dolbeault_square",
+  "text": "twisted-dolbeault-square.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:twisted-dolbeault-square</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-twisted-dolbeault-square</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:twisted-dolbeault-square">en/quantum-observable-universe/#prop:twisted-dolbeault-square</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.8.18</span> <strong>The curvature term of a twisted Dolbeault operator on a surface.</strong> <em>Setting.</em> Let <code class="language-math math-inline">A</code> be a commutative ring with an involution <code class="language-math math-inline">f \mapsto \bar f</code> and two commuting derivations <code class="language-math math-inline">\partial</code>, <code class="language-math math-inline">\bar\partial</code> with <code class="language-math math-inline">\overline{\partial f} = \bar\partial \bar f</code>. The case to have in mind is the ring of smooth complex functions on a chart <code class="language-math math-inline">z</code> of a surface, with <code class="language-math math-inline">\partial = \partial_z</code> and <code class="language-math math-inline">\bar\partial = \partial_{\bar z}</code>. For a unit <code class="language-math math-inline">u</code> write <code class="language-math math-inline">\partial \log u = u^{-1}\partial u</code>, and the same for <code class="language-math math-inline">\bar\partial</code>.</p>
+<p>A metric <code class="language-math math-inline">\rho\,|dz|^2</code> is a unit <code class="language-math math-inline">\rho = \bar\rho</code>. A holomorphic line bundle <code class="language-math math-inline">E</code> with a Hermitian metric is given in a holomorphic frame by a unit <code class="language-math math-inline">h = \bar h</code>, the squared length of the frame; its sections are elements <code class="language-math math-inline">s \in A</code>, and those of <code class="language-math math-inline">E \otimes \bar K</code> are elements <code class="language-math math-inline">t \in A</code> in the frame <code class="language-math math-inline">d\bar z</code>, with <code class="language-math math-inline">|d\bar z|^2 = 2\rho^{-1}</code>. Put</p>
+<pre><code class="language-math math-display">  \kappa = -2\rho^{-1}\,\bar\partial\,\partial \log\rho, \qquad
+  \Theta_E = -2\rho^{-1}\,\bar\partial\,\partial \log h, \qquad
+  \bar\partial^* t = -2\rho^{-1}\bigl(\partial t + (\partial\log h)\,t\bigr) .</code></pre>
+<p>Here <code class="language-math math-inline">\kappa</code> is the Gaussian curvature, and <code class="language-math math-inline">\Theta_E</code> is the curvature of <code class="language-math math-inline">E</code> against the area form, with integral <code class="language-math math-inline">2\pi \deg E</code> on a closed surface. For a connection <code class="language-math math-inline">\nabla' s = \partial s + a s</code>, <code class="language-math math-inline">\nabla'' s = \bar\partial s + b s</code> let <code class="language-math math-inline">\nabla^*\nabla = -2\rho^{-1}(\nabla'\nabla'' + \nabla''\nabla')</code>. On <code class="language-math math-inline">E</code> take <code class="language-math math-inline">(a, b) = (\partial\log h,\, 0)</code>, and on <code class="language-math math-inline">E \otimes \bar K</code> take <code class="language-math math-inline">(a, b) = (\partial \log h,\, -\bar\partial\log\rho)</code>. These are the Chern connection of <code class="language-math math-inline">E</code> and its product with the Levi-Civita connection.</p>
+<p><em>Statement.</em></p>
+<ol>
+<li><em>(The curvature term.)</em> On <code class="language-math math-inline">E \oplus (E \otimes \bar K)</code>,</li>
+</ol>
+<pre><code class="language-math math-display">  2\,(\bar\partial + \bar\partial^*)^2 = \nabla^*\nabla +
+  \begin{cases} -\,\Theta_E &#x26; \text{on } E, \\ \kappa + \Theta_E &#x26; \text{on } E \otimes \bar K . \end{cases}</code></pre>
+<ol start="2">
+<li><em>(Powers of <code class="language-math math-inline">K</code>.)</em> <code class="language-math math-inline">\Theta_{E \otimes E'} = \Theta_E + \Theta_{E'}</code> and <code class="language-math math-inline">\Theta_{K^n} = -n\kappa</code>. So for <code class="language-math math-inline">E = K^n \otimes L</code>, <code class="language-math math-inline">n \in \mathbb{Z}</code>, the two terms are <code class="language-math math-inline">n\kappa - \Theta_L</code> and <code class="language-math math-inline">(1-n)\kappa + \Theta_L</code>.</li>
+<li><em>(Spin<code class="language-math math-inline">^c</code> form.)</em> Let <code class="language-math math-inline">\Theta_{\det} = 2\Theta_E + \kappa</code> be the curvature of the determinant line <code class="language-math math-inline">E^2 \otimes K^{-1}</code>. Twice the two terms are <code class="language-math math-inline">\kappa - \Theta_{\det}</code> and <code class="language-math math-inline">\kappa + \Theta_{\det}</code>. If <code class="language-math math-inline">E^2 = K</code>, that is <code class="language-math math-inline">h^2 = \rho^{-1}</code>, then twice each of the two terms is <code class="language-math math-inline">\kappa</code>.</li>
+<li><em>(Adjoints.)</em> <code class="language-math math-inline">\bar\partial^*</code> is the formal adjoint of <code class="language-math math-inline">\bar\partial</code>, and <code class="language-math math-inline">\nabla^*\nabla</code> is <code class="language-math math-inline">\nabla</code> followed by its formal adjoint. With the squared lengths above and the area form <code class="language-math math-inline">\rho</code>, <code class="language-math math-inline">\langle \bar\partial s, t\rangle - \langle s, \bar\partial^* t\rangle</code> is the derivative <code class="language-math math-inline">\bar\partial(2 h s\bar t)</code>, and <code class="language-math math-inline">\langle \nabla^*\nabla s, s'\rangle - \langle\nabla s, \nabla s'\rangle</code> is the sum of a <code class="language-math math-inline">\partial</code>- and a <code class="language-math math-inline">\bar\partial</code>-derivative.</li>
+<li><em>(Hyperbolic metric.)</em> If <code class="language-math math-inline">\rho = y^{-2}</code> with <code class="language-math math-inline">\bar\partial\partial y = 0</code>, then <code class="language-math math-inline">\kappa = -4\,\partial y\,\bar\partial y</code>. On the upper half-plane, where <code class="language-math math-inline">\partial y = -\tfrac{i}{2}</code> and <code class="language-math math-inline">\bar\partial y = \tfrac{i}{2}</code>, this is <code class="language-math math-inline">-1</code>.</li>
+</ol>
+<p>With the scalar curvature <code class="language-math math-inline">R = 2\kappa</code>, item 3 is the Lichnerowicz formula of the spin<code class="language-math math-inline">^c</code> Dirac operator in dimension two <span class="cite" data-keys="lawson-michelsohn1989">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lawson-michelsohn1989/">Lawson and Michelsohn 1989</a>]</span>: the two terms are <code class="language-math math-inline">\tfrac14 R \mp \tfrac12\Theta_{\det}</code>. Item 1 is the Bochner–Kodaira–Nakano identity in complex dimension one <span class="cite" data-keys="huybrechts2005-complex-geometry">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/huybrechts2005-complex-geometry/">Huybrechts 2005</a>]</span>. For <code class="language-math math-inline">E</code> trivial the terms are <code class="language-math math-inline">0</code> on functions and <code class="language-math math-inline">\kappa</code> on <code class="language-math math-inline">(0,1)</code>-forms. For a theta characteristic both are <code class="language-math math-inline">\tfrac12\kappa</code>, which is <code class="language-math math-inline">-\tfrac12</code> on a hyperbolic surface. On functions with values in <code class="language-math math-inline">L</code> the term vanishes exactly when the Hermitian connection of <code class="language-math math-inline">L</code> is flat.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/twisted-dolbeault-square.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/q-geometry/twisted-dolbeault-square.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:twisted-dolbeault-square</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The curvature term of a twisted Dolbeault operator on a surface</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-dolbeault-reading-square</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-twisted-dolbeault-square</dd>
+<dt>cites</dt><dd><ul><li>references/huybrechts2005-complex-geometry</li><li>references/lawson-michelsohn1989</li></ul></dd>
+<dt>tags</dt><dd><ul><li>lichnerowicz</li><li>dolbeault</li><li>spin-c</li><li>kahler-identity</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.DolbeaultTwist.twisted_dolbeault_square</dd>
+<dt>text</dt><dd>twisted-dolbeault-square.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
