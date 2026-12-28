@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T01:09:18Z",
- "generatedBy": "preview-index.yml run 52199954037",
+ "generatedAt": "2026-12-28T01:11:35Z",
+ "generatedBy": "preview-index.yml run 52200207987",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,88 @@
   }
  },
  "prs": [
+  {
+   "number": 21108,
+   "title": "One Lean theorem stating every item for ten pages (max-plus degree, q-exponential, hook block, Fano lifts, type E algebras)",
+   "stage": "draft",
+   "labels": [],
+   "head": "efca4d82b55d29d2775bf3bfa744c9033274d565",
+   "branch": "claude/ten-pages-g0novz",
+   "updatedAt": "2026-12-28T01:10:34Z",
+   "createdAt": "2026-12-28T01:10:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21107,
+   "title": "Prove Toledano Laredo's Lemmas 5.2 and 6.1 in Lean",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "ec7eadcb0f38f6e7d6411efbfb33d48e213d712a",
+   "branch": "claude/cited-results-toledano-laredo-6-1",
+   "updatedAt": "2026-12-28T01:10:28Z",
+   "createdAt": "2026-12-28T01:10:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg1QkC2YsUwbUB67f1KrAY5W"
+   }
+  },
+  {
+   "number": 21106,
+   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
+   "stage": "draft",
+   "labels": [],
+   "head": "36956c5b971ef8fc599ab4046b2bf7aa5f1ddbce",
+   "branch": "claude/eleven-pages-g0novz",
+   "updatedAt": "2026-12-28T01:10:18Z",
+   "createdAt": "2026-12-28T01:10:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21105,
+   "title": "One Lean theorem stating every item for seven pages (even twist, electrical braid relation, Bring canonical ring, knot eigenbasis)",
+   "stage": "draft",
+   "labels": [],
+   "head": "1727f29b88b01214b07da2b05cd0ef12f1d583e0",
+   "branch": "claude/seven-pages-g0novz",
+   "updatedAt": "2026-12-28T01:10:02Z",
+   "createdAt": "2026-12-28T01:10:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20787,
+   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "bd4b6ff809a796e98b8674a666ebf086a97ccf44",
+   "branch": "claude/project-thread-0vpsrx",
+   "updatedAt": "2026-12-28T01:09:41Z",
+   "createdAt": "2026-12-27T14:15:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
+   }
+  },
+  {
+   "number": 21101,
+   "title": "Correct the Garside volume claims (the closure is the Hopf link) and the faithfulness of the braid action",
+   "stage": "draft",
+   "labels": [],
+   "head": "6017f31b54b203323990bb1e4e7fdaf945cce6a1",
+   "branch": "claude/garside-hopf-link-g0novz",
+   "updatedAt": "2026-12-28T01:09:21Z",
+   "createdAt": "2026-12-28T01:05:52Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21104,
    "title": "The first terms of the mass tower are not volumes: replace the false bridge conjecture",
@@ -77,18 +159,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
-  },
-  {
-   "number": 21101,
-   "title": "Correct the Garside volume claims (the closure is the Hopf link) and the faithfulness of the braid action",
-   "stage": "draft",
-   "labels": [],
-   "head": "7295c411c41dbfc2d91a99d4b1ee992d78a7e973",
-   "branch": "claude/garside-hopf-link-g0novz",
-   "updatedAt": "2026-12-28T01:05:53Z",
-   "createdAt": "2026-12-28T01:05:52Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21100,
@@ -276,20 +346,6 @@
    }
   },
   {
-   "number": 21062,
-   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0272d455924af8a44a4f6f6fe775bdef9f9b62a2",
-   "branch": "claude/thirteen-pages-g0novz",
-   "updatedAt": "2026-12-28T00:30:48Z",
-   "createdAt": "2026-12-27T23:06:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20814,
    "title": "Speed up the lipkin_nogami probe 122 s to 54 s, no number changes",
    "stage": "merge",
@@ -334,23 +390,6 @@
    "createdAt": "2026-12-28T00:04:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bd4b6ff809a796e98b8674a666ebf086a97ccf44",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-27T23:57:00Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
-   }
   },
   {
    "number": 21077,
@@ -537,34 +576,6 @@
    "thread": {}
   },
   {
-   "number": 21001,
-   "title": "Drop two readings refuted by the mass-not-multiple-of-(q \u2212 1) result",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "53c85d8e2da6d6586e350935140dc5326b812c08",
-   "branch": "claude/defsync-photon-threading-2026-12-27",
-   "updatedAt": "2026-12-27T20:31:17Z",
-   "createdAt": "2026-12-27T20:30:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20999,
-   "title": "The pn pair term is not shared over production's surface (qou-8d6i)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "eaa14c5c0efac95d360ca0fda0ec098569b20a46",
-   "branch": "claude/8d6i-surface-shared-pair-17984023253888",
-   "updatedAt": "2026-12-27T20:23:50Z",
-   "createdAt": "2026-12-27T20:23:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20995,
    "title": "Proton rows: cite the proton relation, not the Borromean volume as mass",
    "stage": "ready",
@@ -583,26 +594,6 @@
    }
   },
   {
-   "number": 20986,
-   "title": "Sync wording with the dense-matter retirement and the corrected Murakami\u2013Yokota limit",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "31f5facfebf79f63ec831c0d9b1f16ea2a293da8",
-   "branch": "claude/defsync-dense-fig8-2026-12-27",
-   "updatedAt": "2026-12-27T19:55:43Z",
-   "createdAt": "2026-12-27T19:55:42Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20980,
    "title": "Separate nuclear from weak isospin in seven statements (Coulomb charge, N34/F8, colour conjecture)",
    "stage": "ready",
@@ -611,112 +602,6 @@
    "branch": "claude/defsync-isospin-statements-2026-12-27",
    "updatedAt": "2026-12-27T19:39:58Z",
    "createdAt": "2026-12-27T19:39:58Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20969,
-   "title": "witness(qou-ad4t): refresh six top-level witnesses whose moves are traced",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c96fdd9864c8d8a86b8c25ea1b51feb03eb3cbd5",
-   "branch": "claude/ad4t-top-level-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T19:22:01Z",
-   "createdAt": "2026-12-27T19:16:16Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20959,
-   "title": "Binding colour-vs-charge probes at canonical precision",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "052d2e2acdc6a11d51339e06216d99f350c7bd3a",
-   "branch": "claude/ad4t-probe-precision-fix-2026-12-27",
-   "updatedAt": "2026-12-27T19:16:50Z",
-   "createdAt": "2026-12-27T18:56:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20957,
-   "title": "Refresh six value-moving probe witnesses",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d05fd160b7251eaf70de0c271195782e0b0d0723",
-   "branch": "claude/ad4t-probe-witness-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T19:16:49Z",
-   "createdAt": "2026-12-27T18:54:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20939,
-   "title": "Where production's extra faces come from (qou-6ldx)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2aac0e1d4b7a845b51905b45d265e7965d3ae288",
-   "branch": "claude/6ldx-face-excess-source-179839538317033",
-   "updatedAt": "2026-12-27T19:10:34Z",
-   "createdAt": "2026-12-27T18:36:01Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20918,
-   "title": "Production's face mass exceeds every fractional port placement (qou-6ldx)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6f1f48291b53a3239c27b72a23be0a9e97a4553b",
-   "branch": "claude/6ldx-fractional-face-optimum-179839178510452",
-   "updatedAt": "2026-12-27T19:10:33Z",
-   "createdAt": "2026-12-27T18:06:58Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -763,29 +648,6 @@
    "preview": "claude-project-thread-l02lr3"
   },
   {
-   "number": 20945,
-   "title": "docs/audits: move 475 unlinked QA reports and surveys to the state branches",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "14ba14ebc5dd7207827e8d2db3d5b259f4b4911f",
-   "branch": "claude/docs-audits-move-unlinked-2026-12-27",
-   "updatedAt": "2026-12-27T18:44:27Z",
-   "createdAt": "2026-12-27T18:39:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMWYrFs3mRpKwphX9fFx68H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20950,
    "title": "memory/: agent-memory traps and stable facts as KG nodes, tagged by process",
    "stage": "merge",
@@ -817,26 +679,6 @@
    "branch": "claude/ad4t-top-level-fixes-2026-12-27",
    "updatedAt": "2026-12-27T18:42:22Z",
    "createdAt": "2026-12-27T18:38:50Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20910,
-   "title": "witness(qou-ad4t): refresh seven qbeta witnesses and two audits that now pass",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a02226655f37c9dbe786e64a84f089767e1bb6d7",
-   "branch": "claude/ad4t-old-c3-refresh-2026-12-27",
-   "updatedAt": "2026-12-27T18:42:21Z",
-   "createdAt": "2026-12-27T17:52:26Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
@@ -883,86 +725,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20932,
-   "title": "computations: _path_bridge bootstrap for 372 scripts that import _precision",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4c331e76251e5066fab639c09ff536084e80eb9e",
-   "branch": "claude/path-bridge-precision-imports-2026-12-27",
-   "updatedAt": "2026-12-27T18:21:44Z",
-   "createdAt": "2026-12-27T18:20:57Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20928,
-   "title": "witness(qou-gjkv): refresh three witnesses whose move is pinned to a ruling",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f3bae6c24e8f81efddf34d77f912b5cc4571c8ce",
-   "branch": "claude/gjkv-refresh-pinned-2026-12-27",
-   "updatedAt": "2026-12-27T18:21:42Z",
-   "createdAt": "2026-12-27T18:09:58Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20870,
-   "title": "Fix two probes that crash before writing their witness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f8314f70d0d2284a6303e3694059992ee333ef14",
-   "branch": "claude/gjkv-probe-crash-fixes-2026-12-27",
-   "updatedAt": "2026-12-27T17:35:16Z",
-   "createdAt": "2026-12-27T16:23:11Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20901,
-   "title": "Compute the ghost Gram probe in mpmath; pin COMPUTE_DPS in two sympy probes",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "21e4c0426c36761eb6b71f1e2a2b8f247016fac5",
-   "branch": "claude/gjkv-producer-dps-2026-12-27",
-   "updatedAt": "2026-12-27T17:35:15Z",
-   "createdAt": "2026-12-27T17:26:23Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
