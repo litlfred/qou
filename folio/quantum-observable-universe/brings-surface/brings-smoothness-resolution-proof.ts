@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:brings-smoothness-resolution",
   title: "Proof of the smoothness of Bring's surface and the intrinsic resolution",
+  lean: { ref: "qou:QOU.BraidKnotOctonion.BringSmoothRing.bring_smooth_every_item" },
   uses: [
     "prop:brings-smoothness-resolution",
     "prop:color-elliptic",

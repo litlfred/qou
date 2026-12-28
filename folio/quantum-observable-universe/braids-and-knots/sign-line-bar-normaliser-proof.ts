@@ -5,5 +5,5 @@ export default proof({
   of: "prop:sign-line-bar-normaliser",
   title: "Proof: The bar-invariant generator of the colour-singlet line has normaliser $[3]_q!$",
   uses: ["prop:sign-line-bar-normaliser"],
-  lean: { ref: "qou:QOU.MassTheory.ProtonNormaliserBarSchur.bar_normaliser_vs_production" },
+  lean: { ref: "qou:QOU.SchurWeyl.SignLineBar.sign_line_every_item" },
 });

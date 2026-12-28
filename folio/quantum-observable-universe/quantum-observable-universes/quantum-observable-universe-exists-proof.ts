@@ -3,6 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:quantum-observable-universe-exists",
   title: "Proof of existence of quantum observable universes",
+  lean: { ref: "qou:QOU.CartanUniverse.universe_exists_every_item" },
   uses: [
     "prop:quantum-observable-universe-exists",
     "def:quantum-observable-universe",

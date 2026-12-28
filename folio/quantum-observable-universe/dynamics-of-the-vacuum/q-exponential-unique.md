@@ -1,15 +1,3 @@
-**Conditional on flow rigidity.**
-Let $H$ be an additive abelian group whose counit $\epsilon$ and
-$q$-Jackson derivative $D_q$ are additive, and suppose the flow equation
-is *rigid* on $H$: an element fixed by $D_q$ with vanishing counit is
-zero.  Then any two grouplikes of $\mathcal{H}_q$ sharing $\epsilon$ and
-$D_q$ coincide.
-
-Both hypotheses are steps the accompanying proof already takes.
-Rigidity is its assertion that the flow equation on primitives has only
-the trivial solution; additivity is what lets it form the difference
-$e_1 - e_2$ and apply $\epsilon$ and $D_q$ to it.  Given them, that
-difference is fixed by $D_q$ and has counit $1 - 1 = 0$, so it vanishes.
-
-Discharging rigidity needs a graded $q$-shuffle Hopf algebra: the degree
-bound is what makes the coefficient-vanishing argument run.
+1. *(In general)* Let $H$ be an abelian group with an additive map $D_q \colon H \to H$ and an additive counit $\epsilon$, and suppose that the flow equation is *rigid* on $H$: the only element fixed by $D_q$ with counit zero is $0$. Then two elements $e_1, e_2$ with $D_q e_i = e_i$ and $\epsilon(e_1) = \epsilon(e_2)$ are equal. In particular two $q$-exponential grouplikes of $H$ coincide.
+2. *(Power series)* Let $R$ be a commutative ring, $q \in R$ and $[n]_q = 1 + q + \cdots + q^{n-1}$. On $R[[x]]$ let $\epsilon$ be the constant coefficient and let $D_q$ be the Jackson derivative, $D_q \sum a_n x^n = \sum [n+1]_q\, a_{n+1} x^n$, so that $(q - 1)\,x\,(D_q f)(x) = f(qx) - f(x)$. If no $[n]_q$ with $n \geq 1$ is a zero divisor in $R$, then the flow equation is rigid on $R[[x]]$, so there is at most one $e$ with $D_q e = e$ and $\epsilon(e) = 1$.
+3. *(Existence)* If every $[n]_q$ with $n \geq 1$ is a unit, there is exactly one such $e$, the series $\sum_n x^n / [n]_q!$.
