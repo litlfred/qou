@@ -2069,6 +2069,7 @@
 | [lem:topological-mass-cat-transient](#lem:topological-mass-cat-transient) | Transient terms localise to blow-up centres (categorical) | Ch 11 | [`QOU.TopologicalMass.cat_transient_localises_blowup_unique`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.cat_transient_localises_blowup/QOU.TopologicalMass.cat_transient_localises_blowup_unique) |
 | [lem:qou-exists-axiom-4](#lem:qou-exists-axiom-4) | Volume constraint (condition 5) via the determinant form | Ch 4 | [`QOU.QuantumObservableUniverse.exists_axiom_4_volume_statement`](https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QouExistsAxiom4/QOU.QuantumObservableUniverse.exists_axiom_4_volume_statement) |
 | [lem:su2-emergence-volume-determinant](#lem:su2-emergence-volume-determinant) | Volume constraint forces $\det(g_V) = 1$ | Ch 4 | [`QOU.StandardModel.su2_emergence_volume_determinant_of_preserves`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.su2_emergence_volume_determinant/QOU.StandardModel.su2_emergence_volume_determinant_of_preserves) |
+| [lem:full-turn-reversal](#lem:full-turn-reversal) | Word reversal fixes a full turn and the mirror inverts it | Ch 4 | [`QOU.BraidsAndKnots.FullTurnReversal.reversal_and_mirror_of_turns`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.FullTurnReversal/QOU.BraidsAndKnots.FullTurnReversal.reversal_and_mirror_of_turns) |
 
 ## Corollaries
 
