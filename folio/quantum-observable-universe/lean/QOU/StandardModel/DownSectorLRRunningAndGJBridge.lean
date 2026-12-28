@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `qou-qd25` Down-Sector Left–Right Running, `m_s / m_d` Flavor-Blind RG Invariance, 4-Arm Georgi–Jarlskog Ordering & Honest `§3b-cond` Premise
@@ -89,10 +90,6 @@ private lemma pos_mul_cancel_left {a x y : R} (ha : 0 < a) (h : a * x = a * y) :
       _ = 0 := by rw [h]; ring
   have hxy := eq_zero_of_pos_mul_eq_zero ha h0
   linarith
-
-private lemma inv_pos_of_gt_one {q qi : R} (hq : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  exact pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
 
 private lemma lt_of_pos_mul_lt_left {a x y : R} (ha : 0 < a) (h : a * x < a * y) : x < y := by
   have hpos : 0 < a * (y - x) := by
@@ -359,7 +356,7 @@ theorem ms_md_threshold_bracket_and_four_arm_gj_ordering
     linarith
   -- 4-arm GJ ordering: 0 < qi^4 * [3]_q < 3 < [3]_q < q^4 * [3]_q
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_gt_one hq hq1
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
   have hq2_gt1 : 1 < q ^ 2 := by
     calc (1 : R) = 1 * 1 := by norm_num
       _ < q * q := mul_lt_mul'' hq1 hq1 zero_le_one zero_le_one

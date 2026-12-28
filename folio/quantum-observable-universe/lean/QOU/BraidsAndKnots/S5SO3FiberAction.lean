@@ -835,7 +835,7 @@ theorem A5_irrep_class_duality :
     
     This section states the structural factorization: the categorical Markov trace 
     splits exactly into the raw topological scale times the left cell Betti sum.
-    It uses the `HeckeMassTraceContext` infrastructure. -/
+    The Markov trace of the Hecke mass element is in `prop:hecke-mass-trace`. -/
 
 /-- The exact Betti sum over the canonical left cell $C_\\lambda$ corresponding
     to the A=4 partition (e.g., $\\lambda = (10, 2)$).

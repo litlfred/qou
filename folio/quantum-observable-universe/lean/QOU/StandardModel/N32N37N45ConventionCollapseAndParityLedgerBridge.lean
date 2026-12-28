@@ -8,6 +8,7 @@ import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active N-Table Conventions `N37` + `N45` Collapse Audit & `N32` Complete 7-Sector Parity Ledger
@@ -188,16 +189,6 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
       rw [pow_succ]
       have h1 : 1 * a < a ^ (k + 1) * a := mul_lt_mul_of_pos_right ih ha0
       linarith
-
-private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
-  have h1 : q * qi < q * 1 := by
-    have : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
-    nlinarith
-  have hqi1 : qi < 1 := by nlinarith
-  exact ⟨hqi0, hqi1⟩
 
 private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
     ∀ n : ℕ, a ^ (n + 1) < 1
@@ -575,7 +566,7 @@ theorem full_convention_group_z2_cubed_and_n37_irreducibility
       qInt (e37.q + e37.qi) 2 = qInt (e.q + e.qi) 2 ∧
       vermaPosSum e37.qi M = vermaPosSum e.qi M ∧
       e37.q ^ 6 = e.q ^ 6)) := by
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have h4q : -q < -qi ∧ -qi < 0 ∧ 0 < qi ∧ qi < q :=
     ⟨by linarith, by linarith, hqi0, by linarith⟩
   have h12ne : (-12 : S) ≠ 12 := by
@@ -851,7 +842,7 @@ theorem n32_seven_sector_unified_parity_ledger
     -- 7. N64 bulk gap |Q| > 0 and h² > 0:
     (0 < bulkGap q qi ∧ 0 < H) := by
   intro h H q3 g gBar
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hh_pos : 0 < h := by show 0 < q - qi; linarith
   have hH_pos : 0 < H := sq_pos_of_ne_zero (ne_of_gt hh_pos)
   have hq0 : (0 : S) < q := by linarith

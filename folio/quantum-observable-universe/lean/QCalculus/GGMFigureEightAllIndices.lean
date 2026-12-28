@@ -638,6 +638,89 @@ theorem two_mul_solution (e : R⸨X⸩) {z : ℤ → R⸨X⸩} (hz : IsSol (coef
   rw [hz.eq_sol m, isSol_G0.eq_sol m, (isSol_G1 e).eq_sol m]
   linear_combination (-(sol (coef (qU R)) (1, 0) m * z 0 + sol (coef (qU R)) (0, 1) m * z 1)) * c
 
+/-- The families behind the two columns at `s = q⁻¹`. -/
+theorem families_inv (m : ℤ) : ∃ s t : SummableFamily ℤ R ℕ, (∀ n, s n = term (qU R)⁻¹ m n) ∧
+    (∀ n, t n = term (qU R)⁻¹ m n * (2 * harm (qU R)⁻¹ n)) ∧ G0 (qU R)⁻¹ m = s.hsum ∧
+    ∀ e, G1 (qU R)⁻¹ e m = (2 * (m : R⸨X⸩) + e) * s.hsum + t.hsum := by
+  obtain ⟨s, t, hs, ht, h0, h1⟩ := families (R := R) (-m)
+  refine ⟨s, -t, fun n => (hs n).trans (term_inv _ isUnit_qU m n).symm, fun n => ?_, (G0_inv m).trans h0, fun e => ?_⟩
+  · rw [SummableFamily.neg_apply, ht, term_inv _ isUnit_qU, harm_inv _ isUnit_qU]
+    ring
+  · have h := G1_inv (R := R) (-e) m
+    rw [neg_neg, h1] at h
+    have k : (-t).hsum = -t.hsum := by
+      rw [← SummableFamily.lsum_apply, map_neg, SummableFamily.lsum_apply]
+    rw [h, k]
+    push_cast
+    ring
+
+/-- `1 - q^{-(j+1)}` is a unit. -/
+theorem isUnit_qU_inv (j : ℕ) : IsUnit (1 - (((qU R)⁻¹ : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1)) := by
+  have h : 1 - (((qU R)⁻¹ : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1) =
+      -((((qU R)⁻¹ ^ (j + 1) : (R⸨X⸩)ˣ) : R⸨X⸩) * (1 - ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1))) := by
+    have k : (((qU R)⁻¹ ^ (j + 1) : (R⸨X⸩)ˣ) : R⸨X⸩) * ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1) = 1 := by
+      rw [← Units.val_pow_eq_pow_val, ← Units.val_mul, ← mul_pow, inv_mul_cancel, one_pow, Units.val_one]
+    rw [mul_sub, k, mul_one, Units.val_pow_eq_pow_val]
+    ring
+  rw [h]
+  exact ((Units.isUnit _).mul (isUnit_qU j)).neg
+
+/-- **The two columns for the figure-eight knot at every integer index**, every item of
+`prop:ggm-figure-eight-wronskian-all-indices`. `qU R` is `q` as a unit of the ring of Laurent series, and `(qU R)⁻¹` is `q⁻¹`.
+(0) The denominators are units, and both columns are sums of summable families, at `q` and at `q⁻¹`. (1) The recurrence. (2) The
+determinant is `2`. (3) The two-index determinant is twice an entry of `P m l`, which has determinant one and is written with the two
+solutions `u`, `v` that start `(1, 0)` and `(0, 1)`. (4) The symmetry, its form for the arrays `W_m`, and that the printed form fails
+if `4 ≠ 0`. (5) The columns are a fundamental solution, and a combination that vanishes has coefficients killed by `2`. (6) For `m ≥ 0`
+and `e = E₁` they are the power series of `GGMFigureEightWronskian.lean`. -/
+theorem figure_eight_wronskian_all_indices :
+    ((∀ j : ℕ, IsUnit (1 - ((qU R : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1)) ∧ IsUnit (1 - (((qU R)⁻¹ : (R⸨X⸩)ˣ) : R⸨X⸩) ^ (j + 1))) ∧
+      ∀ s : (R⸨X⸩)ˣ, s = qU R ∨ s = (qU R)⁻¹ → ∀ m : ℤ, ∃ f g : SummableFamily ℤ R ℕ, (∀ n, f n = term s m n) ∧
+        (∀ n, g n = term s m n * (2 * harm s n)) ∧ G0 s m = f.hsum ∧
+        ∀ e, G1 s e m = (2 * (m : R⸨X⸩) + e) * f.hsum + g.hsum) ∧
+    (∀ (e : R⸨X⸩) (m : ℤ),
+      (G0 (qU R) (m + 1) - (2 - (((qU R) ^ m : (R⸨X⸩)ˣ) : R⸨X⸩)) * G0 (qU R) m + G0 (qU R) (m - 1) = 0 ∧
+        G1 (qU R) e (m + 1) - (2 - (((qU R) ^ m : (R⸨X⸩)ˣ) : R⸨X⸩)) * G1 (qU R) e m + G1 (qU R) e (m - 1) = 0) ∧
+      G0 (qU R)⁻¹ (m + 1) - (2 - (((qU R)⁻¹ ^ m : (R⸨X⸩)ˣ) : R⸨X⸩)) * G0 (qU R)⁻¹ m + G0 (qU R)⁻¹ (m - 1) = 0 ∧
+        G1 (qU R)⁻¹ (-e) (m + 1) - (2 - (((qU R)⁻¹ ^ m : (R⸨X⸩)ˣ) : R⸨X⸩)) * G1 (qU R)⁻¹ (-e) m +
+          G1 (qU R)⁻¹ (-e) (m - 1) = 0) ∧
+    (∀ (e : R⸨X⸩) (m : ℤ), G0 (qU R) m * G1 (qU R) e (m + 1) - G1 (qU R) e m * G0 (qU R) (m + 1) = 2 ∧
+      G0 (qU R)⁻¹ m * G1 (qU R)⁻¹ (-e) (m + 1) - G1 (qU R)⁻¹ (-e) m * G0 (qU R)⁻¹ (m + 1) = 2) ∧
+    (∀ m l : ℤ, P m l 0 0 * P m l 1 1 - P m l 0 1 * P m l 1 0 = 1 ∧
+      (∀ u v : ℤ → ℤ[T;T⁻¹], IsSol polyCoef u → u 0 = 1 → u 1 = 0 → IsSol polyCoef v → v 0 = 0 → v 1 = 1 → ∀ i j : Fin 2,
+        P m l i j = u (m + (i : ℕ)) * v (l + (j : ℕ)) - v (m + (i : ℕ)) * u (l + (j : ℕ))) ∧
+      ∀ (e : R⸨X⸩) (i j : Fin 2),
+        G0 (qU R) (m + (i : ℕ)) * G1 (qU R) e (l + (j : ℕ)) - G1 (qU R) e (m + (i : ℕ)) * G0 (qU R) (l + (j : ℕ)) =
+            2 * ev (qU R) (P m l i j) ∧
+          G0 (qU R)⁻¹ (m + (i : ℕ)) * G1 (qU R)⁻¹ (-e) (l + (j : ℕ)) -
+              G1 (qU R)⁻¹ (-e) (m + (i : ℕ)) * G0 (qU R)⁻¹ (l + (j : ℕ)) = 2 * ev (qU R)⁻¹ (P m l i j)) ∧
+    (∀ (e : R⸨X⸩) (m : ℤ), (G0 (qU R)⁻¹ m = G0 (qU R) (-m) ∧ G1 (qU R)⁻¹ (-e) m = -G1 (qU R) e (-m)) ∧
+      ((G0 (qU R)⁻¹ m = G0 (qU R) (-m - 1 + 1) ∧ G1 (qU R)⁻¹ (-e) m = -G1 (qU R) e (-m - 1 + 1)) ∧
+        G0 (qU R)⁻¹ (m + 1) = G0 (qU R) (-m - 1) ∧ G1 (qU R)⁻¹ (-e) (m + 1) = -G1 (qU R) e (-m - 1)) ∧
+      ((4 : R) ≠ 0 → ¬ ((G0 (qU R)⁻¹ m = G0 (qU R) (-m) ∧ G1 (qU R)⁻¹ (-e) m = -G1 (qU R) e (-m)) ∧
+        G0 (qU R)⁻¹ (m + 1) = G0 (qU R) (-m + 1) ∧ G1 (qU R)⁻¹ (-e) (m + 1) = -G1 (qU R) e (-m + 1)))) ∧
+    (∀ e : R⸨X⸩, (∀ z : ℤ → R⸨X⸩, IsSol (coef (qU R)) z → ∀ m : ℤ,
+        2 * z m = (z 0 * G1 (qU R) e 1 - G1 (qU R) e 0 * z 1) * G0 (qU R) m +
+          (G0 (qU R) 0 * z 1 - z 0 * G0 (qU R) 1) * G1 (qU R) e m) ∧
+      ∀ a b : R⸨X⸩, (∀ m : ℤ, a * G0 (qU R) m + b * G1 (qU R) e m = 0) → 2 * a = 0 ∧ 2 * b = 0) ∧
+    ∀ m : ℕ, G0 (qU R) m = (G0R R m : R⸨X⸩) ∧ G1 (qU R) (E1R R : R⸨X⸩) m = (G1R R m : R⸨X⸩) := by
+  refine ⟨⟨fun j => ⟨isUnit_qU j, isUnit_qU_inv j⟩, ?_⟩,
+    fun e m => ⟨⟨isSol_G0 m, isSol_G1 e m⟩, isSol_G0_inv m, isSol_G1_inv e m⟩, fun e m => ⟨casoratian e m, casoratian_inv e m⟩,
+    fun m l => ⟨det_P m l, fun u v hu u0 u1 hv v0 v1 i j => ?_, fun e i j => cocycle_SL e m l i j⟩,
+    fun e m => ⟨⟨G0_inv m, G1_inv e m⟩, symmetry e m, fun h4 => symmetry_as_printed_false h4 e m⟩,
+    fun e => ⟨fun z hz m => two_mul_solution e hz m, fun a b h => ?_⟩, fun m => ⟨G0_nat m, G1_nat_E1 m⟩⟩
+  · rintro s (rfl | rfl) m
+    · exact families m
+    · exact families_inv m
+  · have hu' : ∀ k, u k = sol polyCoef (1, 0) k := hu.eq_of_eq (isSol_sol _ _) (by simp [u0]) (by simp [u1])
+    have hv' : ∀ k, v k = sol polyCoef (0, 1) k := hv.eq_of_eq (isSol_sol _ _) (by simp [v0]) (by simp [v1])
+    rw [hu', hu', hv', hv', P, conn]
+  · have c := casoratian (R := R) e 0
+    have h0 := h 0
+    have h1 := h 1
+    rw [zero_add] at c
+    exact ⟨by linear_combination (-a) * c + G1 (qU R) e 1 * h0 - G1 (qU R) e 0 * h1,
+      by linear_combination (-b) * c + G0 (qU R) 0 * h1 - G0 (qU R) 1 * h0⟩
+
 end Columns
 
 end QCalculus.GGMFigureEight.AllIndices
