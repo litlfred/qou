@@ -45,13 +45,13 @@ PASS). In a shallow clone it deepens the fetch (`--no-tags`) to find the merge b
 compares against an origin/main that is ahead of HEAD.
 
 Speed (2026-12-26). The ratchets run in a pool of `-j/--jobs` workers (default 4;
-`--jobs 1` is serial), with the same output. `--fast` is **opt-in** until the
-owner approves it as the default. It gives the same verdict in a few minutes: per-file ratchets run on
+`--jobs 1` is serial), with the same output. Since 2026-12-28 `--fast` is the
+**default** (owner card 2026-12-26 14:29Z, "Shadow it 2 days, then switch"; 40 of
+40 shadow runs gave the same verdict as `--full`). It gives the same verdict in a few minutes: per-file ratchets run on
 small base/head trees (scripts/, docs/audits/, the changed files), and cross-file
 ratchets are skipped when no path they scan changed. Any ratchet whose script,
 helper, `lean-qa.py` or config file changed falls back to the full trees.
-The merge gate uses the default (`--full`) until then; a full run on main stays
-the backstop either way.
+Pass `--full` for the old whole-tree run; a full run on main stays the backstop.
 
 ### Scratch & refspec hygiene (`2026-12-16` — STRICT)
 

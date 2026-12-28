@@ -23,7 +23,7 @@ ratchet's baseline JSON, which is the other way a regression hides.
     python3 scripts/strangler-ratchet-diff.py --base <ref>
     python3 scripts/strangler-ratchet-diff.py --base HEAD --warn   # commit hook: this commit's delta
     python3 scripts/strangler-ratchet-diff.py --jobs 1      # serial, as before 2026-12-26
-    python3 scripts/strangler-ratchet-diff.py --fast        # small-tree mode (opt-in, 2026-12-26)
+    python3 scripts/strangler-ratchet-diff.py --full        # whole trees for every ratchet (the default before 2026-12-28)
     python3 scripts/strangler-ratchet-diff.py --selftest
 
 The ratchets run in a pool of `--jobs` worker processes (default 4; 2026-12-26).
@@ -32,8 +32,8 @@ the findings are assembled in the registry order afterwards, so the output and
 the verdict are the same text as a serial run. A ratchet that fails (exit other
 than 0/1, timeout) fails the whole run exactly as before.
 
-`--full` (the default until the owner approves the flip) runs every ratchet on
-the whole working tree and the whole merge-base tree. `--fast` (opt-in) gives
+`--full` runs every ratchet on the whole working tree and the whole merge-base
+tree. `--fast` (the default since 2026-12-28, owner card) gives
 the same verdict in a few minutes: the per-file ratchets run on two small trees
 (scripts/, docs/audits/ and the changed files, at base and at head), the
 cross-file ratchets run on the full trees only when a path they scan changed,
@@ -381,9 +381,9 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--full", action="store_true",
-                   help="whole trees for every ratchet (the default until the owner approves --fast)")
+                   help="whole trees for every ratchet (the default before 2026-12-28)")
     g.add_argument("--fast", action="store_true",
-                   help="small trees for per-file ratchets; skip untouched cross-file ratchets")
+                   help="small trees for per-file ratchets; skip untouched cross-file ratchets (the default)")
     ap.add_argument("-j", "--jobs", type=int, default=4,
                     help="ratchet processes at once (default 4; 1 = serial, as before 2026-12-26)")
     a = ap.parse_args()
@@ -391,7 +391,7 @@ def main() -> int:
         return selftest()
     sha = resolve_base(a.base)
     # FAST MODE extracts the full merge-base tree only if some ratchet needs it.
-    fast = a.fast and not a.full
+    fast = not a.full
     broot = base_tree(sha) if sha and not fast else None
     if sha is None or (broot is None and not fast):
         if a.quiet:
