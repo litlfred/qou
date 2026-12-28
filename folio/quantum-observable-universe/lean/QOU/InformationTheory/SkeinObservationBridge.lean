@@ -43,9 +43,10 @@ contradiction skeleton for a residue-based separation.
 Nothing here proves either conjecture. The separation
 skeleton `separation_of_residue_nonzero` is a modus-tollens *by design* whose
 entire content sits in two **named open hypotheses** — the faithfulness-leg
-equivalence (`QOU.Information.PNeqNpEquivalence`, still `sorry`) and the χ(A)
-residue non-vanishing. It is the machine-checked *shape* of the argument, not a
-resolution of P vs NP (which additionally must clear the algebrization barrier,
+equivalence (the field `faithful` of `PNeqNpEquivalence.ResidueFaithfulness`, of
+which the library has no instance) and the χ(A) residue non-vanishing. It is the
+machine-checked *shape* of the argument, not a resolution of
+P vs NP (which additionally must clear the algebrization barrier,
 Aaronson–Wigderson 2008 — the residue must be a genuinely non-algebraic
 cohomological invariant, not polynomial data).
 
@@ -284,7 +285,8 @@ end SkeinObservationSystem
     residue would vanish, contradicting `hres`.
 
     **Both hypotheses are open inputs.** `hequiv` is the faithfulness leg
-    (`QOU.Information.PNeqNpEquivalence`, still `sorry`); `hres` is the χ(A)
+    (the field `faithful` of `PNeqNpEquivalence.ResidueFaithfulness`, of which the
+    library has no instance); `hres` is the χ(A)
     non-vanishing. This is a modus-tollens *by design* — the machine-checked
     SHAPE of the argument, proving nothing about P vs NP unconditionally, and it
     does NOT by itself clear the algebrization barrier (the residue must be a

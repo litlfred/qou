@@ -19,7 +19,9 @@ set_option autoImplicit false
 namespace QOU.HyperbolicVolume.TruncatedTetrahedron
 
 /-- **Costantino's theorem**: the growth of the quantum `6j`-symbols of hyperbolic type is twice the
-volume of a truncated tetrahedron. -/
+volume of a truncated tetrahedron.
+
+Cited result: arxiv-math-0611399v4#theorem:1.2 -/
 theorem sixJVolume : SixJVolume :=
   sixJVolume_iff.2 fun _ h _ hx hmax =>
     ⟨exists_isTruncated (isAngles_of_hyperbolic h), fun _ hS => two_mul_vol_eq_sixJRate h hx hmax hS⟩

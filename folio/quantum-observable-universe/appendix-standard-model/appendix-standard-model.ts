@@ -195,6 +195,7 @@ export default chapter({
         "higgs-pair-scale",
         "higgs-pair-fermion-masses",
         "higgs-pair-scale-comparison",
+        "higgs-pair-bottom-tau",
         "stokes-area-on-bring",
         "stokes-area-on-bring-proof",
         "weak-triplet-quadratic-extension",

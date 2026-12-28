@@ -217,6 +217,7 @@ export default chapter({
         "knot-indexed-convolution-grid-table2-data",
         "categorical-higgs-mechanism",
         "categorical-linking-operation",
+        "categorical-linking-operation-proof",
         "categorical-linking-operation-ewsb",
         "knot-indexed-convolution-grid-table1-data",
         "wedderburn-as-noncomm-fourier-context",

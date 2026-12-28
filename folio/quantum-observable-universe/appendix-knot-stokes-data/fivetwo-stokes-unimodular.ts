@@ -18,6 +18,7 @@ export default proposition({
   uses: ["prop:fivetwo-dt-spectrum-split"],
   cites: [
     "garoufalidis-gu-marino2023peacock",
+    "fantini-wheeler2024",
     "faddeev_kashaev1994",
     "andersen-kashaev2014",
     "dimofte-gaiotto-gukov2013",

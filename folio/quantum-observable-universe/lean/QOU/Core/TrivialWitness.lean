@@ -28,7 +28,7 @@ augmentation ideal is zero, so `adjoint_nontrivial` (bean `qou-fav8`) cannot be
 satisfied.  That is the intended behaviour: before that field existed, this same
 trivial witness would have satisfied the observability axiom via
 `adjointObj := 0`.  QOU existence requires a non-trivial `A`; that witness is
-`QOU.QFaithfulWitness.nonempty_qFaithfulQOU`.
+`QOU.QFaithfulWitness.unitQOU`.
 
 -- Ref: [leitner2026] §1-quantum-universes/quantum-universe-exists
 -/

@@ -317,19 +317,26 @@ theorem conv_comm_of_isProductLaw (hR : NoNilpotentTorsion R) (hH : DistProduct.
 /-! ### Proposition 6.2.13 without the commutativity hypothesis -/
 
 /-- **Proposition 6.2.13 (Integration), for one-dimensional laws `H_i` over a ring without
-nilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem.
+nilpotent torsion**, for example a field. That the `H_i` are commutative is Lazard's theorem. The
+quotient `D = TX / I` is isomorphic to `Dist(H)` as a module, by the map that takes the word of each
+basis element to its class. It is `Dist(G)` for a formal group law `G`, and the commutator of two
+letters is their bracket, so `D` integrates the deformation.
 
-Cited result: leitner2005-thesis#proposition:6.2.13 (part; missing: the k-module isomorphism of D with Dist(H) itself; this gives D ≅ Dist(G) for a law G that is one-geometric over H) -/
+Cited result: leitner2005-thesis#proposition:6.2.13 -/
 theorem integration (hR : NoNilpotentTorsion R) {p : ℕ} [hp : Fact p.Prime] [CharP R p]
     (hH : DistProduct.IsProductLaw H) {S : DistIntegration.SkewData (R := R) (ι := ι) p}
     (hgs : S.IsGS H) (hm : S.IsStronglyMultiplicative H) :
+    (∃ Γ : DistConvAlg H ≃ₗ[R] (S.data H).PresentedAlg,
+      ∀ J, Γ (DistPresentationFull.ofDist H (DistPresentationFull.mbasis H p J)) =
+        S.q H (ofW (DistPresentationFull.word p J))) ∧
     ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeometric G H ∧
       ∃ e : (S.data H).PresentedAlg ≃ₐ[R] DistConvAlg G,
         (∀ x, e (S.q H (ofW [x])) = DistPresentationFull.gen G p x) ∧
         ∀ η ζ : ι × ℕ, ζ.1 < η.1 → DistPresentationFull.gen G p η * DistPresentationFull.gen G p ζ -
           DistPresentationFull.gen G p ζ * DistPresentationFull.gen G p η =
           DistPresentationData.evalMA R (DistPresentationFull.gen G p) (S.π η ζ) :=
-  DistIntegration.integration hH (conv_comm_of_isProductLaw hR hH) hm hgs
+  ⟨DistIntegration.exists_linearEquiv hgs,
+    DistIntegration.integration hH (conv_comm_of_isProductLaw hR hH) hm hgs⟩
 
 end Product
 
