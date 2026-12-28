@@ -2410,8 +2410,8 @@
     },
     {
       "id": "information-theoretic-time",
-      "prefLabel": "information-theoretic time",
-      "definition": "The **information-theoretic time** at aether deformation parameter $q$ is the cumulative Reeb operation count:",
+      "prefLabel": "step count",
+      "definition": "The **step count**, also called information-theoretic time, at aether deformation parameter $q$ is the number of Reeb operations:",
       "notation": "information-theoretic-time",
       "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.informationTheoreticTime.",
       "source": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md#def:information-theoretic-time",
@@ -3760,8 +3760,8 @@
     },
     {
       "id": "observed-value",
-      "prefLabel": "observed spacetime value",
-      "definition": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed spacetime value** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
+      "prefLabel": "observed pair ratio",
+      "definition": "Let $\\mathbf{r}_z, \\mathbf{g}_z, \\mathbf{b}_z$ be the color tube coordinates at a point of Bring's surface. The **observed pair ratio** is the element of $\\mathbb{A}^1$ recovered from the color tube coordinates by the Vieta identity:",
       "notation": "observed-value",
       "scopeNote": "Defined at rem:glossary-observed-value (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of geometric, information-theoretic, and homological notions\"; Lean: qou:QOU.BringsSurface.observedValue.",
       "source": "folio/quantum-observable-universe/notation/glossary-observed-value.md#rem:glossary-observed-value",
@@ -4596,12 +4596,12 @@
       "status": "authored"
     },
     {
-      "id": "reeb-charge-circle",
-      "prefLabel": "charge circle",
-      "definition": "The **charge circle** of the Reeb grading is the cyclic group of **charge steps**",
-      "notation": "reeb-charge-circle",
-      "scopeNote": "Defined at def:reeb-charge-circle (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md#def:reeb-charge-circle",
+      "id": "reeb-time-loop",
+      "prefLabel": "time loop",
+      "definition": "The **time loop** of the Reeb grading is the cyclic group of **loop steps**",
+      "notation": "reeb-time-loop",
+      "scopeNote": "Defined at def:reeb-time-loop (definition) in \"Quantum Observable Universes\", section \"Quantum gauge group, $q$-steps, and the exceptional divisor\"; Lean: qou:QOU.Core.ReebStepReadings.chargeStep.",
+      "source": "folio/quantum-observable-universe/quantum-observable-universes/reeb-time-loop.md#def:reeb-time-loop",
       "status": "authored"
     },
     {
