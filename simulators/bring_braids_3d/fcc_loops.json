@@ -1,0 +1,308 @@
+{
+ "about": "The six loops of the FCC covering of Bring's surface, from computations/probes/fcc_covering_bring/six_loops.json, in the simulator's numbering. sides: [pentagon, side, +1 if the loop runs from corner side to corner side+1]. Made by scripts/gen-bring-fcc-loops.mjs.",
+ "source": "computations/probes/fcc_covering_bring/six_loops.json",
+ "baseCorner": 0,
+ "note": "Loops share edges of a tree near the base; push them slightly apart in the stated cyclic order and they do not cross. The system is not unique.",
+ "loops": [
+  {
+   "id": "a",
+   "direction": [
+    1,
+    1,
+    0
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    4,
+    17,
+    24,
+    7,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     0,
+     4,
+     -1
+    ],
+    [
+     5,
+     1,
+     1
+    ],
+    [
+     15,
+     3,
+     -1
+    ],
+    [
+     9,
+     1,
+     -1
+    ],
+    [
+     1,
+     4,
+     1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "b",
+   "direction": [
+    1,
+    -1,
+    0
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    4,
+    16,
+    26,
+    8,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     0,
+     4,
+     -1
+    ],
+    [
+     4,
+     4,
+     -1
+    ],
+    [
+     10,
+     2,
+     -1
+    ],
+    [
+     10,
+     1,
+     -1
+    ],
+    [
+     2,
+     1,
+     -1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "c",
+   "direction": [
+    1,
+    0,
+    1
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    5,
+    22,
+    27,
+    17,
+    4,
+    0
+   ],
+   "sides": [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     7,
+     1,
+     1
+    ],
+    [
+     18,
+     3,
+     -1
+    ],
+    [
+     11,
+     3,
+     -1
+    ],
+    [
+     5,
+     1,
+     -1
+    ],
+    [
+     0,
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "d",
+   "direction": [
+    1,
+    0,
+    -1
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    4,
+    16,
+    26,
+    22,
+    5,
+    0
+   ],
+   "sides": [
+    [
+     0,
+     4,
+     -1
+    ],
+    [
+     4,
+     4,
+     -1
+    ],
+    [
+     10,
+     2,
+     -1
+    ],
+    [
+     19,
+     1,
+     -1
+    ],
+    [
+     7,
+     1,
+     -1
+    ],
+    [
+     1,
+     1,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "e",
+   "direction": [
+    0,
+    1,
+    1
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    4,
+    3,
+    14,
+    20,
+    19,
+    0
+   ],
+   "sides": [
+    [
+     0,
+     4,
+     -1
+    ],
+    [
+     0,
+     3,
+     -1
+    ],
+    [
+     4,
+     1,
+     1
+    ],
+    [
+     14,
+     3,
+     -1
+    ],
+    [
+     6,
+     2,
+     -1
+    ],
+    [
+     5,
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "f",
+   "direction": [
+    0,
+    1,
+    -1
+   ],
+   "swapsSheets": true,
+   "corners": [
+    0,
+    19,
+    20,
+    25,
+    8,
+    1,
+    0
+   ],
+   "sides": [
+    [
+     5,
+     4,
+     -1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     14,
+     2,
+     -1
+    ],
+    [
+     9,
+     3,
+     1
+    ],
+    [
+     2,
+     1,
+     -1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ]
+  }
+ ]
+}

@@ -233,6 +233,47 @@ const BringDrawing = (() => {
           }
     return { n: N2, scale: sh.scale, pos: out, grid };
   }
-  return { cube, nucleus, torus, columns, components, strands, toGrid, fromGrid, subdivide };
+  // The same closed link with fewer strands, by Markov moves: rotate the word (a conjugation), cancel a letter
+  // next to its inverse, and remove the top or bottom strand when its generator occurs exactly once.
+  // A strand that no letter touches is a separate unknot and stays.
+  // least: the fewest strands to keep (2 for the ring drawing; 1 lets a lone crossing go too)
+  function simplest(w, least = 2) {
+    let L = w.letters.slice(),
+      n = w.strands,
+      moved = true;
+    const moves = []; // each removed strand: which side, and the sign of the letter that went with it
+    const rot = (i) => L.slice(i).concat(L.slice(0, i));
+    while (moved) {
+      moved = false;
+      for (let i = 0; i < L.length && L.length > 1; i++) {
+        const j = (i + 1) % L.length;
+        if (L[i] === -L[j]) {
+          L = i < j ? L.filter((_, k) => k !== i && k !== j) : L.slice(1, -1);
+          moved = true;
+          break;
+        }
+      }
+      if (moved) continue;
+      if (n > 1) {
+        const top = L.filter((l) => Math.abs(l) === n - 1).length,
+          bot = L.filter((l) => Math.abs(l) === 1).length;
+        if (top === 1 && n > least) {
+          L = rot(L.findIndex((l) => Math.abs(l) === n - 1) + 1);
+          moves.push({ side: "top", sign: Math.sign(L[L.length - 1]) });
+          L = L.slice(0, -1);
+          n--;
+          moved = true;
+        } else if (bot === 1 && n > least) {
+          L = rot(L.findIndex((l) => Math.abs(l) === 1) + 1);
+          moves.push({ side: "bottom", sign: Math.sign(L[L.length - 1]) });
+          L = L.slice(0, -1).map((l) => (l > 0 ? l - 1 : l + 1));
+          n--;
+          moved = true;
+        }
+      }
+    }
+    return { ...w, strands: n, letters: L, moves };
+  }
+  return { cube, nucleus, torus, columns, components, strands, simplest, toGrid, fromGrid, subdivide };
 })();
 globalThis.BringDrawing = BringDrawing;

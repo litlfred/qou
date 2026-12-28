@@ -188,3 +188,88 @@ test("the smooth solid, as drawn, is closed of genus 4 and does not cut through 
   }
   assert.equal(hits, 0);
 });
+
+// Linking numbers between the components of a closed braid: each letter between strands of two different
+// components adds half its sign.
+function linking(w) {
+  const { n, c } = D.components(w),
+    pos = [...Array(w.strands).keys()], // pos[i] = strand at place i
+    L = [...Array(n)].map(() => Array(n).fill(0));
+  for (const l of w.letters) {
+    const i = Math.abs(l) - 1,
+      a = c[pos[i]],
+      b = c[pos[i + 1]];
+    if (a !== b) {
+      L[a][b] += Math.sign(l) / 2;
+      L[b][a] += Math.sign(l) / 2;
+    }
+    [pos[i], pos[i + 1]] = [pos[i + 1], pos[i]];
+  }
+  return L.flat()
+    .filter((_, k) => k % (n + 1))
+    .sort((x, y) => x - y);
+}
+
+test("the simplest form of a word closes up to a link with the same components and linking numbers", () => {
+  for (const w of words.filter((w) => w.strands <= 12)) {
+    const s = D.simplest(w);
+    assert.ok(s.strands <= w.strands);
+    assert.equal(D.components(s).n, D.components(w).n, JSON.stringify(w.letters));
+    assert.deepEqual(linking(s), linking(w), JSON.stringify(w.letters));
+  }
+  const e = D.simplest(PARTICLES.find((p) => p.id === "electron").word);
+  assert.deepEqual([e.strands, e.letters], [2, [1, 1]]); // the Hopf link
+  // down to one strand, the neutrino's lone crossing goes with its strand: one cap and one cup, the unknot
+  const nu = D.simplest(PARTICLES.find((p) => p.id === "neutrino").word, 1);
+  assert.deepEqual([nu.strands, nu.letters, nu.moves.length], [1, [], 1]);
+  for (const w of words.filter((w) => w.strands <= 12)) assert.equal(D.components(D.simplest(w, 1)).n, D.components(w).n);
+});
+
+test("the six loops of the FCC covering close up through one corner along sides of the tiling", () => {
+  const f = read("../simulators/bring_braids_3d/fcc_loops.json");
+  assert.equal(f.loops.length, 6);
+  for (const L of f.loops) {
+    let here = f.baseCorner;
+    for (const [p, k, dir] of L.sides) {
+      const from = B.cornerId[p][dir > 0 ? k : (k + 1) % 5],
+        to = B.cornerId[p][dir > 0 ? (k + 1) % 5 : k];
+      assert.equal(from, here, `loop ${L.id}`);
+      here = to;
+    }
+    assert.equal(here, f.baseCorner, `loop ${L.id} closes`);
+  }
+});
+
+test("the sphere pictures: an icosahedron and Kepler's small stellated dodecahedron, genus 4 as a surface", async () => {
+  globalThis.window = globalThis;
+  await import("../simulators/bring_braids_3d/sphere.js");
+  const S = globalThis.BringSphere;
+  assert.equal(S.edges.length, 30);
+  assert.equal(S.faces.length, 20);
+  assert.equal(S.star.length, 30);
+  // 12 pentagram faces, one on the five neighbours of each corner: V − E + F = 12 − 30 + 12 = −6, genus 4
+  assert.equal(2 - (12 - S.star.length + 12), 8);
+});
+
+test("dessin walk: the table reproduces every dart, and particle walks close on the surface", async () => {
+  const { readFileSync } = await import("node:fs");
+  await import("../simulators/bring_braids_3d/geometry.js");
+  await import("../simulators/bring_braids_3d/dessin.js");
+  const D = globalThis.BringDessin,
+    F = globalThis.Bring.cornerId,
+    t = JSON.parse(readFileSync(new URL("../simulators/bring_braids_3d/dart_walk.json", import.meta.url))).table;
+  const P = [];
+  (function r(a, s) {
+    if (!s.length) P.push(a);
+    s.forEach((x, i) => r([...a, x], s.filter((_, j) => j !== i)));
+  })([], [0, 1, 2, 3, 4]);
+  for (const g of P) assert.ok(D.eq(D.evalWalk(t[D.lehmer(g)]), g));
+  for (const L of [[], [1], [1, 2, 1], [1, 1], [-1, 2, -1, 2, -1, 2]]) {
+    const legs = D.legs({ strands: 3, letters: L }, t);
+    assert.equal(legs[3], "");
+    assert.ok(D.eq(D.evalWalk(legs.join("")), D.id));
+    const W = D.walkOn(F, legs.join(""));
+    assert.deepEqual(W.end, [F[0][0], F[0][1]]);
+  }
+  assert.equal(D.legs({ strands: 4, letters: [1] }, t), null);
+});

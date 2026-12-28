@@ -2,7 +2,7 @@
 {
   const $ = (id) => document.getElementById(id),
     B = Bring,
-    { columns, components, strands, subdivide, nucleus, torus, cube, toGrid, fromGrid } = BringDrawing,
+    { columns, components, strands, simplest, subdivide, nucleus, torus, cube, toGrid, fromGrid } = BringDrawing,
     { sinh, cosh, tanh, PI } = Math;
   const canvas = $("c"),
     gl = canvas.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
@@ -14,14 +14,14 @@
     {
       id: "bowl",
       name: "Hyperboloid",
-      cap: "The hyperbolic plane as a hyperboloid",
-      note: "The whole hyperbolic plane on a curved sheet, cut off at its rim. The pattern repeats: tiles with the same number and kind are the same tile of Bring’s surface. Use Move to slide it for ever.",
+      cap: "The hyperbolic plane that covers Bring’s surface",
+      note: "The hyperbolic plane on a curved sheet, cut off at its rim. It is not Bring’s surface itself but its universal cover: Bring’s surface is this plane divided by a group of isometries, so tiles with the same number and kind are the same tile of Bring’s surface. The 24 tiles nearest the middle, one of each, are drawn bright: they make up one copy of Bring’s surface. Everything else repeats it. Use Move to slide it for ever.",
     },
     {
       id: "disc",
       name: "Flat disc",
-      cap: "The hyperbolic plane as a flat disc",
-      note: "The same tiling pressed flat. Angles are right, sizes shrink towards the rim.",
+      cap: "The covering plane as a flat disc",
+      note: "The same covering plane pressed flat. Angles are right, sizes shrink towards the rim. The 24 bright tiles, one of each, are one copy of Bring’s surface; the dim ones repeat it, and so does the braid, which is drawn in every copy.",
     },
     {
       id: "ring",
@@ -74,15 +74,15 @@ float lamp(){ vec3 n=normalize(vN); float side=dot(n,-normalize(vE)); if(side<0.
   const TILE_F =
     HEAD +
     CUT +
-    `in vec2 vK; flat in vec2 vI; uniform float uNum; uniform sampler2D uAtlas; uniform int uOnly; uniform float uHit[24]; out vec4 o;
-void main(){ cut(); int p=int(vI.x+.5); if(uOnly==1&&uHit[p]<.5) discard;
+    `in vec2 vK; flat in vec2 vI; uniform float uNum; uniform sampler2D uAtlas; uniform int uOnly; uniform float uHit[24]; uniform float uDom; out vec4 o;
+void main(){ cut(); int p=int(vI.x+.5); if(uOnly==1&&uHit[p]<.5) discard; float far=step(63.5,vI.y); float kd=mod(vI.y,64.);
   float q=1./sqrt(max(1e-4,1.-dot(vK,vK))); vec3 h=vec3(vK*q,q); float d=1e9;
   for(int k=0;k<5;k++){ float a=1.2566370614*float(k); d=min(d,${sinh(B.inR).toFixed(9)}*h.z-${cosh(B.inR).toFixed(9)}*(h.x*cos(a)+h.y*sin(a))); }
-  float fw=max(fwidth(d),1e-5); float ram=mod(vI.y,2.); vec3 c=ram>.5?vec3(.77,.78,.80):vec3(.985,.985,.985);
-  if(uNum>.5){ float num=floor(vI.y/2.)-1.; vec2 t=vK/.26*.5+.5; vec2 g=fwidth(t); if(all(greaterThan(t,vec2(0.)))&&all(lessThan(t,vec2(1.)))){ vec2 cell=vec2(mod(num,4.),floor(num/4.));
+  float fw=max(fwidth(d),1e-5); float ram=mod(kd,2.); vec3 c=ram>.5?vec3(.77,.78,.80):vec3(.985,.985,.985);
+  if(uNum>.5){ float num=floor(kd/2.)-1.; vec2 t=vK/.26*.5+.5; vec2 g=fwidth(t); if(all(greaterThan(t,vec2(0.)))&&all(lessThan(t,vec2(1.)))){ vec2 cell=vec2(mod(num,4.),floor(num/4.));
      float a=textureGrad(uAtlas,(cell+vec2(t.x,1.-t.y))/vec2(4.,3.),dFdx(t)/4.,dFdy(t)/3.).a; c=mix(c,vec3(.086,.094,.11),a); } }
   float w=max(.75*fw,min(.011,1.5*fw)); c=mix(vec3(.086,.094,.11),c,smoothstep(w,w+fw,d));
-  o=vec4(c*lamp(),1.); }`;
+  c=mix(c,vec3(.52,.56,.60),.55*far*uDom); o=vec4(c*lamp(),1.); }`;
   const RIB_F =
     HEAD +
     CUT +
@@ -119,7 +119,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     gl.vertexAttribDivisor(i, div || 0);
   };
 
-  function start(params, words, bring, shape) {
+  function start(params, words, bring, shape, fcc, dartTable) {
     const P = {
       tile: prog(
         HEAD +
@@ -156,6 +156,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       iso: "2,2",
       bond: "one",
       where: "tile",
+      simple: false,
+      dom: true,
       num: false,
       only: false,
       spin: false,
@@ -202,6 +204,11 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     // ---------- the plane: which copies of the pentagons to draw, seen from (view matrix, permutation)
     const all = B.tiles(6.3).sort((a, b) => a.d - b.d);
     const view = { V: B.I3, G: B.id5 };
+    // for each pentagon of Bring's surface, the copy nearest the start view, as a matrix from its own coordinates
+    const homeM = [],
+      allCopies = all.map((t) => B.settle(t.raw, t.g));
+    for (const s of allCopies) if (!homeM[s.p]) homeM[s.p] = s.m;
+    const tileName = (p) => `${B.pentagons[p].number} ${B.pentagons[p].ram ? "shaded" : "white"}`;
     const instBuf = gl.createBuffer();
     let nInst = 0;
     const perLabel = [...Array(24)].map(() => ({ b: gl.createBuffer(), n: 0 }));
@@ -210,7 +217,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         G = ring ? B.id5 : view.G,
         F = ring && frameInv();
       const out = [],
-        by = perLabel.map(() => []);
+        by = perLabel.map(() => []),
+        seen = new Set();
       for (const t of all) {
         if (ring) {
           const c = B.ap(F, [t.m[2], t.m[5], t.m[8]]);
@@ -218,7 +226,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         } else if (S.surf === "bowl" && t.d > 4.4 && morph > 0.98) break;
         const s = B.settle(t.raw, B.pm(G, t.g));
         const row = [...s.m];
-        out.push(...row, s.p, kind(s.p));
+        out.push(...row, s.p, kind(s.p) + (!ring && seen.has(s.p) ? 64 : 0));
+        seen.add(s.p);
         if (ring || t.d < 4.6) by[s.p].push(...row);
       }
       nInst = out.length / 11;
@@ -428,15 +437,20 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     // ---------- braid words
     const nucleon = words.particles.find((p) => p.id === "proton");
     function word() {
-      if (S.dict === "none") return null;
+      if (S.dict === "none" || S.dict === "fcc") return null;
       if (S.dict !== "nuclides") {
         const e = (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]];
+        if (S.simple) {
+          const m = simplest(e);
+          return { ...m, title: e.name, given: e, reduced: m.strands < e.strands || m.letters.length < e.letters.length };
+        }
         return { ...e, title: e.name };
       }
       const x = words.nuclides.find((u) => u.z + "," + u.n === S.iso);
       return { title: x.name, symbol: x.symbol, ...nucleus(nucleon.letters, x.z, x.n, S.bond), z: x.z, A: x.z + x.n };
     }
     const TRI = [COL.blue, COL.orange, COL.green];
+    const SIX = [COL.blue, COL.orange, COL.green, COL.pink, COL.purple, [0.55, 0.45, 0.1]];
     function strandColour(w, comp) {
       // paper colours; protons warm and neutrons cool in a nucleus
       if (w.A)
@@ -547,19 +561,163 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     const drop = (r) => r && r.parts.forEach((q) => q.b && gl.deleteBuffer(q.b));
 
+    // ---------- the six loops of the FCC covering, along sides of the tiling
+    function fccPaths() {
+      const paths = [],
+        lift = (v) => {
+          const k = 1 / Math.sqrt(-B.lor(v, v));
+          return v.map((x) => x * k);
+        },
+        geo = (a, b, t) => {
+          const d = Math.acosh(Math.max(1, -B.lor(a, b))),
+            s = Math.sinh(d) || 1;
+          return a.map((x, i) => (Math.sinh((1 - t) * d) * x + Math.sinh(t * d) * b[i]) / s);
+        },
+        ring = (c, rad, th) => lift([c[0] + rad * Math.cos(th), c[1] + rad * Math.sin(th), c[2]]);
+      const near = (a, b) => -B.lor(a, b) < 1 + 1e-6;
+      fcc.loops.forEach((L, i) => {
+        // Walk the loop through the covering plane from the marked corner: each side is drawn in the copy of its
+        // tile that starts where the last side ended, so the loop reads as one path (it ends at a copy of the corner).
+        // The six loops run side by side along a shared side, each at its own small offset across it.
+        const o = (i - 2.5) * 0.05,
+          w = 0.02,
+          c = SIX[i];
+        let here = B.ap(homeM[0], B.corner(fcc.baseCorner));
+        for (const [p, k, dir] of L.sides) {
+          const from = dir > 0 ? k : (k + 1) % 5,
+            to = dir > 0 ? (k + 1) % 5 : k,
+            T = (allCopies.find((s) => s.p === p && near(B.ap(s.m, B.corner(from)), here)) || { m: homeM[p] }).m;
+          here = B.ap(T, B.corner(to));
+          const l = [],
+            r = [],
+            col = [],
+            a = B.corner(k),
+            b = B.corner((k + 1) % 5),
+            m = 40;
+          for (let j = 0; j <= m; j++) {
+            const x = geo(a, b, j / m),
+              at = (u) => B.ap(T, lift([x[0], x[1], x[2] + u]));
+            l.push(at(o - w));
+            r.push(at(o + w));
+            col.push(c);
+          }
+          paths.push({ l, r, col });
+        }
+      });
+      // the corner all six loops pass through
+      const c0 = B.corner(fcc.baseCorner),
+        l = [],
+        r = [],
+        col = [];
+      for (let j = 0; j <= 32; j++) {
+        const th = (2 * PI * j) / 32;
+        l.push(B.ap(homeM[0], ring(c0, 0.1, th)));
+        r.push(B.ap(homeM[0], ring(c0, 0.15, th)));
+        col.push([0.1, 0.1, 0.1]);
+      }
+      paths.push({ l, r, col });
+      return paths;
+    }
+    // ---------- the closed walk of a 3-strand word on the dessin (hurwitz-dart-walk-and-chevalley-weil-a5, item 2)
+    function dessinPaths(w) {
+      const D = globalThis.BringDessin,
+        legs = D.legs(w, dartTable);
+      if (!legs) return null;
+      const lift = (v) => {
+          const k = 1 / Math.sqrt(-B.lor(v, v));
+          return v.map((x) => x * k);
+        },
+        geo = (a, b, t) => {
+          const d = Math.acosh(Math.max(1, -B.lor(a, b))),
+            s = Math.sinh(d) || 1;
+          return a.map((x, i) => (Math.sinh((1 - t) * d) * x + Math.sinh(t * d) * b[i]) / s);
+        },
+        near = (a, b) => -B.lor(a, b) < 1 + 1e-6,
+        paths = [],
+        used = new Map(),
+        LEG = [COL.blue, COL.orange, COL.green, COL.purple];
+      const start = [B.cornerId[0][0], B.cornerId[0][1]];
+      let here = B.ap(homeM[0], B.corner(0)),
+        dart = start;
+      legs.forEach((moves, i) => {
+        const W = D.walkOn(B.cornerId, moves, dart);
+        dart = W.end;
+        for (const [p, k, dir] of W.sides) {
+          const from = dir > 0 ? k : (k + 1) % 5,
+            to = dir > 0 ? (k + 1) % 5 : k,
+            T = (allCopies.find((s) => s.p === p && near(B.ap(s.m, B.corner(from)), here)) || { m: homeM[p] }).m;
+          here = B.ap(T, B.corner(to));
+          // a side gone along more than once is drawn again a little further across, so each pass shows
+          const key = p + ":" + k,
+            n = used.get(key) || 0;
+          used.set(key, n + 1);
+          const o = (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 0.05 * dir,
+            wd = 0.018,
+            l = [],
+            r = [],
+            col = [],
+            a = B.corner(k),
+            b = B.corner((k + 1) % 5);
+          for (let j = 0; j <= 40; j++) {
+            const x = geo(a, b, j / 40),
+              at = (u) => B.ap(T, lift([x[0], x[1], x[2] + u]));
+            l.push(at(o - wd));
+            r.push(at(o + wd));
+            col.push(LEG[i]);
+          }
+          paths.push({ l, r, col });
+        }
+      });
+      // the starting side: a ring at its tail
+      const c0 = B.corner(0),
+        l = [],
+        r = [],
+        col = [];
+      for (let j = 0; j <= 32; j++) {
+        const th = (2 * PI * j) / 32,
+          ring = (rad) => lift([c0[0] + rad * Math.cos(th), c0[1] + rad * Math.sin(th), c0[2]]);
+        l.push(B.ap(homeM[0], ring(0.08)));
+        r.push(B.ap(homeM[0], ring(0.12)));
+        col.push([0.1, 0.1, 0.1]);
+      }
+      paths.push({ l, r, col });
+      return { paths, legs };
+    }
     function braid() {
       drop(ribs.braid);
       ribs.braid = null;
+      if (S.dict === "fcc") {
+        ribs.braid = ribbon(fccPaths());
+        return { fcc: true };
+      }
       const w = word();
       if (!w) return null;
-      const comp = components(w),
-        colour = strandColour(w, comp),
-        st = strands(w),
-        n = w.strands;
+      if (S.where === "dessin") {
+        const g = w.given || w,
+          d = dessinPaths(g);
+        if (d) ribs.braid = ribbon(d.paths);
+        return { dessin: true, legs: d && d.legs, strands: g.strands };
+      }
+      // Across one tile: draw the word as given, so the strand a Markov move takes away keeps its cap and cup
+      const box = S.where === "box",
+        shown = box && w.given ? { ...w.given, title: w.title } : w,
+        comp = components(shown),
+        colour = strandColour(shown, comp),
+        st = strands(shown),
+        n = shown.strands;
       let at, step, colLen;
       const sp = S.space / 100,
         sh = S.slide / 100;
-      if (S.where === "tile") {
+      // the braid runs left to right across the middle of the tile; each strand closes round a stadium,
+      // inner strands on small ones, the last strand on the outside
+      const Lb = 0.3,
+        r00 = 0.07,
+        E = (x, y) => B.polar(Math.hypot(x, y), Math.atan2(y, x));
+      if (box) {
+        step = Math.min(0.12 * sp, 0.26 / Math.max(1, n - 1));
+        colLen = (2 * Lb) / st.n;
+        at = (u, j) => E(-Lb + 2 * Lb * u, r00 + j * step);
+      } else if (S.where === "tile") {
         const r0 = 0.14,
           r1 = 0.56;
         step = Math.min(0.15 * sp, (r1 - r0) / Math.max(1, n - 1));
@@ -579,15 +737,28 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         };
       }
       const hw = (step * S.thick) / 200,
-        len = Math.max(0.12, S.cross / 100),
+        // across a tile a word of one or two letters would stretch its crossing over the whole width
+        len = Math.max(0.12, S.cross / 100) * (box ? Math.min(1, st.n / 3) : 1),
         fine = n > 60 ? 0.06 : 0.022,
         M = Math.max(12, Math.min(n > 60 ? 16 : 64, Math.ceil((len * colLen) / fine)));
-      const paths = [];
-      for (const r of st.make(
-        (sep, slope) => (sep * step) / Math.hypot(1, (slope * step) / (len * colLen)) < 2.15 * hw,
-        len,
-        M,
-      )) {
+      const paths = [],
+        kinkA = (1.1 * step) / (st.n * colLen),
+        // where a removed strand's loop joins the strand next to it, that strand is broken so the loop takes its place
+        made = [
+          ...st.make(
+            (sep, slope) => (sep * step) / Math.hypot(1, (slope * step) / (len * colLen)) < 2.15 * hw,
+            len,
+            M,
+          ),
+        ],
+        // the rings at the seam (the drawing may pull strands in from the integer places)
+        seamJ = made.flatMap((r) => r.pts.filter((p) => p[0] === 0).map((p) => p[1])),
+        topJ = Math.max(...seamJ),
+        botJ = Math.min(...seamJ),
+        gaps = (box ? [] : w.moves || []).map((mv) => (mv.side === "top" ? topJ : botJ)),
+        cut = (p) =>
+          gaps.some((j0) => Math.abs(p[1] - j0) < 1e-6) && Math.min(p[0], 1 - p[0]) < 0.703 * kinkA - 1e-9;
+      for (const r of made) {
         const l = [],
           q = [],
           col = [],
@@ -602,7 +773,13 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
           P.push(p);
         });
+        let seg = { l, r: q, col };
         P.forEach((p, i) => {
+          if (cut(p)) { 
+            if (seg.l.length > 1) paths.push(seg);
+            seg = { l: [], r: [], col: [] };
+            return;
+          }
           const a = P[Math.max(0, i - 1)],
             b = P[Math.min(P.length - 1, i + 1)];
           const du = (b[0] - a[0]) * st.n * colLen,
@@ -610,13 +787,148 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
             k = Math.hypot(du, dj) || 1;
           const nu = ((-dj / k) * hw) / (st.n * colLen),
             nj = ((du / k) * hw) / step;
-          l.push(at(p[0] - nu, p[1] - nj));
-          q.push(at(p[0] + nu, p[1] + nj));
-          col.push(c);
+          seg.l.push(at(p[0] - nu, p[1] - nj));
+          seg.r.push(at(p[0] + nu, p[1] + nj));
+          seg.col.push(c);
         });
-        paths.push({ l, r: q, col });
+        if (seg.l.length > 1) paths.push(seg);
       }
-      if (S.guide && S.where !== "tile") {
+      // Each strand the Markov moves removed is drawn as what it became: a small loop on the strand next to it,
+      // a cap and a cup joined by the one crossing it had, at the seam where the word closes up.
+      if (box) {
+        // the return arcs: down round the right end (a cap on its side), back along the bottom, up round the left
+        // end (a cup). The strands the Markov moves take away are marked, so their cap and cup show.
+        const ends = [...new Set(seamJ.map((j) => +j.toFixed(6)))].sort((a, b) => a - b),
+          moves = w.given ? simplest(w.given, 1).moves : [],
+          tops = moves.filter((m) => m.side === "top").length,
+          bots = moves.length - tops,
+          marks = [];
+        for (const [k, j] of ends.entries()) {
+          const d = r00 + j * step,
+            from = made.find((r) => r.pts.some((p) => Math.abs(p[0] - 1) < 1e-9 && Math.abs(p[1] - j) < 1e-6)),
+            c = from ? colour(from.s) : [0.3, 0.3, 0.3],
+            gone = k >= ends.length - tops || k < bots,
+            part = (pts, cc) => {
+              const l = [],
+                q = [],
+                col = [];
+              pts.forEach((p, i) => {
+                const a = pts[Math.max(0, i - 1)],
+                  b2 = pts[Math.min(pts.length - 1, i + 1)],
+                  dx = b2[0] - a[0],
+                  dy = b2[1] - a[1],
+                  m = Math.hypot(dx, dy) || 1;
+                l.push(E(p[0] + (dy / m) * hw, p[1] - (dx / m) * hw));
+                q.push(E(p[0] - (dy / m) * hw, p[1] + (dx / m) * hw));
+                col.push(cc);
+              });
+              paths.push({ l, r: q, col });
+            },
+            arc = (cx, a0, a1) =>
+              Array.from({ length: 41 }, (_, i) => {
+                const a = a0 + ((a1 - a0) * i) / 40;
+                return [cx + d * Math.cos(a), d * Math.sin(a)];
+              });
+          part(arc(Lb, PI / 2, -PI / 2), c);
+          part(
+            Array.from({ length: 21 }, (_, i) => [Lb - (2 * Lb * i) / 20, -d]),
+            c,
+          );
+          part(arc(-Lb, -PI / 2, -1.5 * PI), c);
+          // Closing adds an evaluation (a cap) and a coevaluation (a cup) to every strand and no crossing
+          // (rem:braid-closure-physical-reading): a filled dot marks the cap, an open ring the cup. A strand a
+          // Markov move takes away gets larger marks: its cup, its one crossing and its cap are one curl.
+          const R0 = hw * (gone ? 2.6 : 1.8),
+            disc = (x, y, r0, r1) => {
+              const l = [],
+                q = [],
+                col = [];
+              for (let i = 0; i <= 24; i++) {
+                const a = (2 * PI * i) / 24;
+                l.push(E(x + r0 * Math.cos(a), y + r0 * Math.sin(a)));
+                q.push(E(x + r1 * Math.cos(a), y + r1 * Math.sin(a)));
+                col.push([0.08, 0.08, 0.1]);
+              }
+              marks.push({ l, r: q, col });
+            };
+          disc(Lb + d, 0, 0, R0);
+          disc(-Lb - d, 0, R0 * 0.5, R0);
+        }
+        // drawn first, so the marks sit over the strands 
+        paths.unshift(...marks.reverse());
+      } else if (w.moves && w.moves.length) {
+        let top = 0,
+          bot = 0;
+        for (const mv of w.moves) {
+          const up = mv.side === "top",
+            j0 = up ? topJ : botJ,
+            h = (up ? 1 : -1) * (1.1 + 0.6 * (up ? top++ : bot++)),
+            u0 = 0, // the seam, between the last crossing and the first
+            A = kinkA,
+            col0 = colour(up ? n - 1 : 0);
+          // an alpha-shaped loop: both legs on the strand, a crossing above it, a round cap; the leg that passes
+          // under is broken, the way the crossing's sign says
+          const T0 = 1.25,
+            gap = mv.sign > 0 ? -1 : 1,
+            pieces = [[], []];
+          for (let i = 0; i <= 120; i++) {
+            const t = -T0 + (2 * T0 * i) / 120;
+            if (Math.abs(t - gap) < 0.12) continue;
+            pieces[t < gap ? 0 : 1].push([u0 + A * (t * t * t - t), j0 + (h * (T0 * T0 - t * t)) / (T0 * T0)]);
+          }
+          for (const pts of pieces) {
+            if (pts.length < 2) continue;
+            const l = [],
+              q = [],
+              col = [];
+            pts.forEach((p, i) => {
+              const a = pts[Math.max(0, i - 1)],
+                b2 = pts[Math.min(pts.length - 1, i + 1)],
+                du = (b2[0] - a[0]) * st.n * colLen,
+                dj = (b2[1] - a[1]) * step,
+                k = Math.hypot(du, dj) || 1;
+              const nu = ((-dj / k) * hw) / (st.n * colLen),
+                nj = ((du / k) * hw) / step;
+              l.push(at(p[0] - nu, p[1] - nj));
+              q.push(at(p[0] + nu, p[1] + nj));
+              col.push(col0);
+            });
+            paths.push({ l, r: q, col });
+          }
+        }
+      }
+      if (S.guide && S.where === "tile") {
+        // The pentagon cut into its 10 flag triangles (centre, corner, middle of a side), and one tick per
+        // crossing round the outside: the angle round the centre is the time of the thermal circle.
+        const line = (pts, c, w) => {
+          const l = [],
+            q = [],
+            col = [];
+          pts.forEach((p, i) => {
+            const a = pts[Math.max(0, i - 1)],
+              b2 = pts[Math.min(pts.length - 1, i + 1)],
+              d = [b2[0] - a[0], b2[1] - a[1]],
+              k = Math.hypot(d[0], d[1]) || 1,
+              o = [(-d[1] / k) * w, (d[0] / k) * w];
+            const lift = (x, y) => [x, y, Math.sqrt(1 + x * x + y * y)];
+            l.push(lift(p[0] + o[0], p[1] + o[1]));
+            q.push(lift(p[0] - o[0], p[1] - o[1]));
+            col.push(c);
+          });
+          paths.unshift({ l, r: q, col });
+        };
+        for (let m = 0; m < 10; m++) {
+          const end = m % 2 ? B.outR : B.inR,
+            pts = [];
+          for (let i = 0; i <= 24; i++) pts.push(B.polar((end * i) / 24, (m * PI) / 5));
+          line(pts, COL.pink, 0.004);
+        }
+        for (let c = 0; c < st.n; c++) {
+          const th = 2 * PI * (c / st.n + sh);
+          line([B.polar(0.585, th), B.polar(0.62, th)], COL.pink, 0.005);
+        }
+      }
+      if (S.guide && loopById(S.where)) {
         const L = loopById(S.where),
           l = [],
           q = [],
@@ -688,7 +1000,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     }
     function home() {
       cam.x = cam.y = 0;
-      cam.z = plane() && S.where === "tile" ? 1.7 : 1;
+      cam.z = plane() && (S.where === "tile" || S.where === "box") ? 1.7 : S.where === "dessin" ? 1.2 : 1;
       view.V = B.I3;
       view.G = B.id5;
       cam.R =
@@ -823,6 +1135,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       gl.uniform1f(t.u("uBias"), 0);
       gl.uniform1f(t.u("uNum"), S.num ? 1 : 0);
       gl.uniform1i(t.u("uOnly"), only ? 1 : 0);
+      gl.uniform1f(t.u("uDom"), plane() && S.dom ? 1 : 0);
       gl.uniform1fv(t.u("uHit"), hit);
       for (let i = 0; i < 8; i++) gl.disableVertexAttribArray(i);
       if (cl) {
@@ -993,6 +1306,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       ["particles", "Particles"],
       ["nuclides", "Nuclides"],
       ["bring", "Links without a particle name"],
+      ["fcc", "Six loops of the FCC covering"],
       ["none", "No braid"],
     ]);
     fill($("bond"), [
@@ -1002,6 +1316,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     ]);
     fill($("where"), [
       ["tile", "Round the middle of one tile"],
+      ["box", "Across one tile, closed round the outside"],
+      ["dessin", "Walk on the dessin, along the sides (3 strands)"],
       ...bring.loops.map((l) => [l.id, `${l.name}, length ${l.length.toFixed(2)}`]),
     ]);
     const els = [...new Set(words.nuclides.map((u) => u.z))].sort((a, b) => a - b);
@@ -1012,7 +1328,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     function lists() {
       const nu = S.dict === "nuclides";
       $("elRow").hidden = $("bondRow").hidden = !nu;
-      $("itRow").hidden = S.dict === "none";
+      $("itRow").hidden = S.dict === "none" || S.dict === "fcc";
       $("dict").value = S.dict;
       $("bond").value = S.bond;
       $("where").value = S.where;
@@ -1025,7 +1341,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           iso.map((u) => [u.z + "," + u.n, `${sup(u.z + u.n)}${u.symbol}  ${u.name}`]),
         );
         $("it").value = S.iso;
-      } else if (S.dict !== "none") {
+      } else if (S.dict !== "none" && S.dict !== "fcc") {
         fill(
           $("it"),
           (S.dict === "bring" ? words.torus : words.particles).map((p, i) => [
@@ -1042,6 +1358,33 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       if (!b) {
         $("word").textContent = "";
         $("info").textContent = S.dict === "none" ? "" : "";
+        return;
+      }
+      if (b.fcc) {
+        $("word").textContent = "";
+        SIX.forEach((c, i) => {
+          const s = document.createElement("span"),
+            e = document.createElement("i");
+          e.style.background = css(c);
+          s.append(e, "loop " + fcc.loops[i].id);
+          k.append(s);
+        });
+        $("info").textContent =
+          "Six closed loops along sides of the tiling, all through the corner marked with a ring. Cut along them, Bring’s surface opens into one face; gluing copies of that face builds a covering on which the FCC contact graph lies with no crossings. Each loop changes sheet, so the covering is the double cover of genus 7. The six loops are one choice among several: the paper does not fix them. Loops share some sides near the corner; they are drawn side by side, each at its own offset.";
+        return;
+      }
+      if (b.dessin) {
+        const w = word();
+        $("word").textContent = w ? (w.given || w).letters.slice(0, 60).map(sg).join(" ") : "";
+        if (b.legs)
+          ["h₀", "h₁", "h₂", "(h₀h₁h₂)⁻¹"].forEach((n, i) => {
+            const s = document.createElement("span"),
+              e = document.createElement("i");
+            e.style.background = css([COL.blue, COL.orange, COL.green, COL.purple][i]);
+            s.append(e, n + ": " + (b.legs[i] || "none"));
+            k.append(s);
+          });
+        $("info").textContent = "";
         return;
       }
       const { w, comp, cols } = b,
@@ -1070,6 +1413,10 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         t +=
           " The paper averages the crossing between a proton and a neutron over σ and σ⁻¹; the drawing shows the branch with σ. Where a bond joins two nucleons, the colour changes at the starting line.";
       if (w.A > 20) t += " Zoom in to follow single strands.";
+      if (w.given)
+        t += w.reduced
+          ? ` Drawn in its simplest form: the paper's word ${w.given.letters.map(sg).join(" ")} on ${w.given.strands} strands closes up to the same link as this one, by Markov moves. Each strand they removed is the small loop at the seam: it came in, crossed once and went back, a cap and a cup joined by one crossing, which the Markov move shrinks away.`
+          : " This word has no shorter form by the Markov moves tried here.";
       if (S.dict === "particles") t += " Particles without a single braid word are not in the list.";
       if (S.dict === "bring") t += " The list has the Borromean link and the six torus knots of genus at most 4.";
       $("info").textContent = t;
@@ -1079,8 +1426,16 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       const b = braid();
       tell(b);
       const inTile = S.where === "tile";
-      $("whereNote").textContent = inTile
-        ? "The circle can shrink to a point, so this is the closed diagram of the braid closure. Its place on the surface is a drawing choice: the value is the same round any other point."
+      $("whereNote").textContent = S.where === "dessin"
+        ? b && b.legs
+          ? `Derived, and proved in Lean with no sorry (hurwitz-dart-walk-and-chevalley-weil-a5, item 2). The sides of the tiling, each with a direction, are the 120 elements of S₅: the dessin of Bring's surface. The word acts on the triple (A, S, L⁻¹) by Hurwitz moves and gives three sides h₀, h₁, h₂; each has one shortest walk (straight on, a turn round a pentagon, or back). Blue, orange, green and purple are the walks of h₀, h₁, h₂ and (h₀h₁h₂)⁻¹, which is always 1 because Hurwitz moves keep the product, so its walk is empty. Together they come back, on Bring's surface, to the side they started on, marked with a ring; in this covering picture the end can land on another copy of that side, so the drawing need not close up here. Moves: ${b.legs.map((x) => x || "none").join(" · ")}. Only the starting side is free, and every side is like every other. A side gone along twice is drawn twice, side by side. The paper does not say which part is a cap or a cup, and this walk is not a drawing of the link.`
+          : `The walk is proved for words on three strands only; this word has ${b ? b.strands : "more"} strands.`
+        : S.where === "box"
+        ? "The braid runs left to right across the middle of the tile, one crossing per tick. Each strand closes up round the outside: down round the right end, back along the bottom, up round the left end. The turn at each end is a cap and a cup. With Fewest strands on, the strands a Markov move takes away are kept, with larger marks: that strand's cup, its one crossing and its cap form a curl, and removing it leaves the smaller braid. Closing the braid adds a cap (filled dot, an evaluation) and a cup (open ring, a coevaluation) to every strand and no crossing. Derived: the strand offsets and one crossing per tick. A choice, not fixed by the paper: which tile, the shape of the return arcs, and the size."
+        : S.dict === "fcc"
+        ? "The loops follow sides of the tiling, so this setting does not move them."
+        : inTile
+        ? `The circle can shrink to a point, so this is the closed diagram of the braid closure. Time runs round the circle: one crossing per tick, the thermal circle of the Wick rotation. Strands sit on rings, from the inside out. Show the ticks to see the tile cut into its 10 flag triangles and one tick for each crossing. The length of a tick is set by the word, so that the ticks fill the circle: the paper does not fix it in this picture's units. The tile is ${tileName(0)}, which holds the middle of the view; the value is the same round any other point.`
         : "The loop goes round a hole and cannot shrink, so this is not the braid closure of the paper, which is a number. All strands run side by side along it. Letters on different strands are drawn at the same height.";
       if (closed[S.surf]) toClosed(S.surf, [ribs.braid]);
       dirty = true;
@@ -1187,6 +1542,16 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
       $("a-" + k).onclick = () => nudge(-1);
       $("b-" + k).onclick = () => nudge(1);
     });
+    $("tSimple").onclick = () => {
+      S.simple = !S.simple;
+      press("tSimple", S.simple);
+      refresh();
+    };
+    $("tDom").onclick = () => {
+      S.dom = !S.dom;
+      press("tDom", S.dom);
+      dirty = true;
+    };
     $("tGuide").onclick = () => {
       S.guide = !S.guide;
       press("tGuide", S.guide);
@@ -1202,7 +1567,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     function getParams() {
       const o = { surface: S.surf };
       if (S.dict === "nuclides") Object.assign(o, { nuclide: S.iso, bond: S.bond });
-      else o.word = S.dict === "none" ? "none" : (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]].id;
+      else o.word = S.dict === "none" || S.dict === "fcc" ? S.dict : (S.dict === "bring" ? words.torus : words.particles)[S.item[S.dict]].id;
       if (S.where !== "tile") o.loop = S.where;
       for (const [k, d] of Object.entries(PATH)) if (S[k] !== d) o[k] = S[k];
       for (const [k, d] of [
@@ -1210,6 +1575,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ["only", false],
         ["ghost", true],
         ["guide", false],
+        ["simple", false],
+        ["dom", true],
       ])
         if (S[k] !== d) o[k] = S[k] ? "1" : "0";
       const h = homeCam;
@@ -1224,7 +1591,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         S.dict = "nuclides";
         S.iso = q.nuclide;
         S.el = +q.nuclide.split(",")[0];
-      } else if (q.word === "none") S.dict = "none";
+      } else if (q.word === "none" || q.word === "fcc") S.dict = q.word;
       else
         for (const [d, list] of [
           ["particles", words.particles],
@@ -1237,13 +1604,13 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
           }
         }
       if (["cube", "one", "free"].includes(q.bond)) S.bond = q.bond;
-      if (loopById(q.loop)) S.where = q.loop;
+      if (loopById(q.loop) || q.loop === "box" || q.loop === "dessin") S.where = q.loop;
       for (const k of Object.keys(PATH)) {
         const el = $("r-" + k),
           n = Number(q[k]);
         if (k in q && n >= +el.min && n <= +el.max) S[k] = n;
       }
-      for (const k of ["num", "only", "ghost", "guide"]) if (k in q) S[k] = q[k] === "1";
+      for (const k of ["num", "only", "ghost", "guide", "simple", "dom"]) if (k in q) S[k] = q[k] === "1";
       setSurf(SURF.some((s) => s.id === q.surface) ? q.surface : S.surf);
       const nums = (s, n) => {
         const m = String(s ?? "")
@@ -1275,6 +1642,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
     press("tSpin", S.spin);
     press("tGhost", S.ghost);
     press("tGuide", S.guide);
+    press("tSimple", S.simple);
+    press("tDom", S.dom);
     mode(S.mode);
     requestAnimationFrame(frame);
     return { S, getParams, refresh, setSurf, draw, cam, zoom, turn, move, home, view, word };
@@ -1283,8 +1652,8 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
   globalThis.startBringBraids = async (params, { PARTICLES, ELEMENT_SYMBOLS }) => {
     try {
       if (!gl) throw Error("this page needs WebGL 2, which this browser does not offer");
-      const [nuclides, loops, shape] = await Promise.all(
-        ["nuclides", "loops", "shape"].map(async (f) => {
+      const [nuclides, loops, shape, fcc, dartWalk] = await Promise.all(
+        ["nuclides", "loops", "shape", "fcc_loops", "dart_walk"].map(async (f) => {
           const r = await fetch(`bring_braids_3d/${f}.json`);
           if (!r.ok) throw Error(f);
           return r.json();
@@ -1310,7 +1679,7 @@ void main(){ cut(); float e=abs(vS); vec3 c=vC*(1.12-.35*e*e); c=mix(c,vec3(.04,
         ],
         nuclides: nuclides.nuclides.map(([z, n, name]) => ({ z, n, name, symbol: ELEMENT_SYMBOLS[z] })),
       };
-      return start(params, words, loops, shape);
+      return start(params, words, loops, shape, fcc, dartWalk.table);
     } catch (e) {
       fail("Could not start: " + e.message);
       throw e;
