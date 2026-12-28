@@ -18,7 +18,7 @@ Pages whose Lean reference named one part only: observations/two-ended-share-hal
 
 ## Done when
 - [x] Each page has one Lean theorem that states all of its items.
-- [ ] Second reading (read 2026-12-28 at 24444db6d4, two clauses open); owner card; merged.
+- [ ] Second reading (signed 2026-12-28 at 11d68e0244); owner card; merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -42,3 +42,7 @@ are included.
    `[m]_q = q^(m-1) + q^(m-3) + ... + q^(1-m)`, as in Lean, and take `[4]_q = [2]_q (q^2 + q^(-2))` from this form.
 
 Optional, same page: "Range of q" and "They hold once the q^(-1) denominators are cleared" still speak of real `q` only.
+
+Settled at 11d68e0244 (PR 21340), no open clause (same reader). I read the difference from 24444db6d4 in the texts and Lean
+files. Both changes are done, and the optional wording too. `staircase_shell_every_item` now covers the weight that the page
+defines, `q = 1` included. It compiles here and uses only the three standard axioms.
