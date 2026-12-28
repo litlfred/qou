@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
         "evidence": "photon_pair_words: four clauses, sigma_0, sigma_1 are BraidModular's sigma1, sigma2; index pairs (1,3), (3,1) match the page."
+      },
+      {
+        "field_hash": {
+          "md": "3883f3c68fe3",
+          "ts": "250333d7adf0",
+          "lean": "1204cc08da10",
+          "lean_statement": "de12826533c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3bc9ade6c85239621913e8b90636f3d4fa94e8b9",
+        "evidence": "photon_pair_words: four clauses, sigma_0, sigma_1 are BraidModular's sigma1, sigma2; index pairs (1,3), (3,1) match. Proof: crossing sum and the action on four points, as in photon_pair_conj_iff."
       }
     ]
   }

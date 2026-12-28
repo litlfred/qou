@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "0c73554f445c3129eca321c93ea37802ae9cd495",
         "evidence": "reading_statement: polynomial, order difference, E^2 = 1 and three characters agree term by term with q p = 1."
+      },
+      {
+        "field_hash": {
+          "md": "bfbae117ef3a",
+          "ts": "ad31a9780656",
+          "lean": "1204cc08da10",
+          "lean_statement": "de12826533c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3bc9ade6c85239621913e8b90636f3d4fa94e8b9",
+        "evidence": "reading_statement: IsBlock carries exactly the page's hypotheses (relations, linear, cyclic, t(1)=2, t(s0)=h, t(s0 s1)=-1); polynomial, order difference, positron word, single words and the operators on R^2 compared clause by clause with q p = 1."
       }
     ]
   }

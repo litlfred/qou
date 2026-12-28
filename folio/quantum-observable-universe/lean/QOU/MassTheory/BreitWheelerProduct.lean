@@ -524,21 +524,32 @@ variable {R : Type*} [CommRing R] {h : R}
 /-- The character of the two-dimensional block, in the normal-form basis. -/
 def chi21 (x : BWHecke3 R h) : R := 2 * x.c1 + h * (x.c0 + x.c1s) - x.cLp - x.cLm
 
-open MathlibExt.ThreeStrandPairs in
-/-- `chi21` is the trace on the two-dimensional block: `σ₀ ↦ A`, `σ₁ ↦ B`, with `h = q - q⁻¹`. -/
-theorem trace_block (q p : R) (hq : q * p = 1) (x : BWHecke3 R (q - p)) :
-    (x.c1 • (1 : Matrix (Fin 2) (Fin 2) R) + x.c0 • A q p + x.c1s • B q p +
-      x.cLp • (A q p * B q p) + x.cLm • (B q p * A q p) + x.ce • E q p).trace = chi21 x := by
-  rw [E_eq hq]
-  simp only [A, B, chi21, Matrix.trace_fin_two, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  simp
-  linear_combination (-2 * x.cLp - 2 * x.cLm) * hq
-
 /-- The character is a trace. -/
 theorem chi21_mul_comm (x y : BWHecke3 R h) : chi21 (x * y) = chi21 (y * x) := by
   dsimp [chi21, mul, mulRightS0, mulRightS1]; ring
+
+/-- The two crossings with `chi21` are a block of two crossings: the character is cyclic, it is `2`
+on the identity, `h` on a crossing and `-1` on `σ₀σ₁`, which are the values of the trace on the
+two-dimensional block (`MathlibExt.ThreeStrandPairs.exists_block`). -/
+theorem chi21_isBlock (h : R) : ∃ a b : (BWHecke3 R h)ˣ, (a : BWHecke3 R h) = σ₀ ∧
+    (b : BWHecke3 R h) = σ₁ ∧ MathlibExt.ThreeStrandPairs.IsBlock h a b chi21 := by
+  refine ⟨⟨σ₀, σ₀Inv, sigma0_mul_inv h, ?_⟩, ⟨σ₁, σ₁Inv, sigma1_mul_inv h, ?_⟩, rfl, rfl,
+    sigma0_sq h, sigma1_sq h, ?_, fun x y => ?_, fun r x => ?_, chi21_mul_comm, ?_, ?_, ?_⟩
+  · ext <;> dsimp [σ₀, σ₀Inv, mul, mulRightS0, mulRightS1] <;> ring
+  · ext <;> dsimp [σ₁, σ₁Inv, mul, mulRightS0, mulRightS1] <;> ring
+  · change (σ₁ : BWHecke3 R h) * (σ₀ * σ₁) = σ₀ * (σ₁ * σ₀)
+    rw [← mul_assoc, ← mul_assoc, braid_rel]
+  · change 2 * (x.c1 + y.c1) + h * ((x.c0 + y.c0) + (x.c1s + y.c1s)) - (x.cLp + y.cLp)
+      - (x.cLm + y.cLm) = chi21 x + chi21 y
+    simp only [chi21]; ring
+  · change 2 * (r * x.c1) + h * (r * x.c0 + r * x.c1s) - r * x.cLp - r * x.cLm = r * chi21 x
+    simp only [chi21]; ring
+  · change chi21 (1 : BWHecke3 R h) = 2
+    dsimp [chi21]; ring
+  · change chi21 (σ₀ : BWHecke3 R h) = h
+    dsimp [chi21, σ₀]; ring
+  · change chi21 ((σ₀ : BWHecke3 R h) * σ₁) = -1
+    dsimp [chi21, σ₀, σ₁, mul, mulRightS0, mulRightS1]; ring
 
 /-- Conjugate elements have the same character. -/
 theorem chi21_conj (u v x : BWHecke3 R h) (hu : v * u = 1) : chi21 (u * x * v) = chi21 x := by
