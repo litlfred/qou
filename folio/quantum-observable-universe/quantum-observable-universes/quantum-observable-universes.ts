@@ -285,7 +285,7 @@ export default chapter({
         "u1-equivariant-reduction-proof",
         "categorical-reeb-derivation",
         "reeb-thermal-circle",
-        "reeb-charge-circle",
+        "reeb-time-loop",
         "categorical-q-lie-bracket",
         "q-lie-bracket",
         "q-reeb-vector-field",

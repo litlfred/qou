@@ -4,9 +4,9 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 set_option autoImplicit false
 
 /-!
-# QOU.Core.ChargeStepRootGauge: the root `ζ` of the charge step is a gauge
+# QOU.Core.ChargeStepRootGauge: the root `ζ` of the loop step is a gauge
 
-Named choice N29 reads the root `ζ`, `ζ^Ω = 1`, of the Reeb charge step `χ_ζ` (weight `n` is
+Named choice N29 reads the root `ζ`, `ζ^Ω = 1`, of the Reeb loop step `χ_ζ` (weight `n` is
 multiplied by `ζⁿ`). This file shows what that choice can and cannot affect, with no use of any
 numerical value:
 
@@ -24,7 +24,7 @@ numerical value:
 Consequence for the register: the charge is the weight `n`, read from `ξ`, and no equation of
 the corpus uses `ζ`; `Ω` enters only as a modulus on what the step can see.
 
-Ref: [leitner2026] `def:reeb-charge-circle`, `def:categorical-reeb-derivation`.
+Ref: [leitner2026] `def:reeb-time-loop`, `def:categorical-reeb-derivation`.
 -/
 
 namespace QOU.Core.ChargeStepRootGauge
@@ -55,7 +55,7 @@ theorem zpow_eq_zpow_iff_dvd {Ω : ℕ} {ζ : Rˣ} (hζ : IsPrimitiveRoot ζ Ω)
     ζ ^ n = ζ ^ m ↔ (Ω : ℤ) ∣ n - m := by
   rw [← hζ.zpow_eq_one_iff_dvd, zpow_sub, mul_inv_eq_one]
 
-/-- Weights equal modulo `Ω` are scaled by the same eigenvalue: the charge step cannot tell
+/-- Weights equal modulo `Ω` are scaled by the same eigenvalue: the loop step cannot tell
 them apart. -/
 theorem chargeStep_same_scalar {Ω : ℕ} {ζ : Rˣ} (hζ : IsPrimitiveRoot ζ Ω) {n m : ℤ}
     (h : (Ω : ℤ) ∣ n - m) {a b : A} (ha : a ∈ 𝒜 n) (hb : b ∈ 𝒜 m) :

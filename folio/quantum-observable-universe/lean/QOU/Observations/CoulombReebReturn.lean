@@ -15,7 +15,7 @@ conjugation, which fixes a real `q`.  The two are related by the thermal step of
    by `q²`.  So the bar (Wick) return is the Reeb return followed by one thermal step at
    weight `−1`: `wick_return_eq_thermal`.  The thermal weight is the grading of
    `def:reeb-thermal-circle`, half the sum `(ℓ + r)/2` of the left and right torus weights.  It is
-   not the charge, which is the right weight `r` alone (`def:reeb-charge-circle`).
+   not the weight on the time loop, which is the right weight `r` alone (`def:reeb-time-loop`).
 3. `bar_ne_reeb_at_real_q`: at a real evaluation `q > 1` the bar map moves `α` (`ᾱ ≠ α`), so the
    bar return is not the conjugation of the evaluated coupling; the Reeb return fixes it, and
    the Reeb round trip of `κ = α ħ c` is `α² (ħ c)²` with no `q²` (`reeb_round_trip`).
