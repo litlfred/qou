@@ -9,7 +9,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-13T23:00:00Z
-updated_at: 2026-12-28T00:51:02Z
+updated_at: 2026-12-28T01:07:32Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -34,7 +34,7 @@ User, 2026-12-13 22:51Z, verbatim: "update/start a handover bean. ask siblongs t
 
 ## Peers (generated at each heartbeat)
 <!-- peers:begin -->
-- none pushed within 30 min as of 2026-12-28T00:51:02Z
+- none pushed within 30 min as of 2026-12-28T01:07:32Z
 <!-- peers:end -->
 
 ## 0. Owner asleep — standing orders (owner 2026-12-19 03:47Z, verbatim)
@@ -65,10 +65,7 @@ Siblings: put a `## Owner questions` block in your section file, with one bullet
 Until you do, the list below lifts your "Open ..." block as it stands.
 
 <!-- open-questions:begin -->
-_Generated 2026-12-28T00:51:02Z from live section files._
-
-**Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)) — from `section-bring-theta-reducible-n5.md`
-- **Open:** non-abelian images for 10 ≤ n ≤ 59.
+_Generated 2026-12-28T01:07:32Z from live section files._
 
 **Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)** ([thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)) — from `section-eightfold-su3-gmo.md` (owner-questions block)
 - Card cmsg_011bkBLBMGfXd4kzKFRJBWKuD99aRL5FmTefWWF98SS6KJ: open the type-B math PR (option 2 adds the SO group-side instance)?
@@ -133,18 +130,6 @@ Merge steward: thread cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2. Queue
 ## 3. Thread sections (generated from section files; do not hand-edit between the markers)
 
 <!-- section-files:begin -->
-<!-- file:section-bring-theta-reducible-n5.md (modified 2026-12-26 01:01Z) -->
-#### Bring theta, non-abelian images with reducible/periodic centraliser, n ≥ 5 (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuSdEsVMhgxHqMWcWZpDTibB)
-
-Updated 2026-12-14T10:40Z.
-
-- **Status:** merged as PR 14235 on 2026-12-21 (includes conj:bring-equivariant-braid-labellings). Thread work done.
-- **Result:** every A5-equivariant map π1(Bring) → B_n is trivial for n ≤ 9, any image (scope b; induction on the canonical reduction system, exponent sum on periodic braids, Δ(2,5,5) has no nontrivial map to a group of order prime to 5). For n ≥ 10 a nontrivial abelian one exists (exact check on B_10). Non-abelian examples by induction from point stabilisers: n = 60 (C3 orbit, genus-2 quotient), n = 90, n = 180.
-- **Open:** non-abelian images for 10 ≤ n ≤ 59.
-- **Files:** `docs/audits/2026-12-14-e4-reducible-centralisers.md`; `computations/probes/bring_theta_vertex_e4_reducible/` (preregistration commit `e15398702`, n = 10 probe + output); Lean `MathlibExt/EquivariantReducibleImages.lean` (sorry-free, lean-direct exit 0, axioms propext/choice/Quot.sound only).
-- **Bean:** qou-60sp stays open.
-- **Siblings:** abelian thread cmsg_011bkBLBMGfXd4kzKFRJBWKuCdMrewCxR2CkyMf5wePGS7 (branch u6aw74, cited); n = 4 thread cmsg_011bkBLBMGfXd4kzKFRJBWKuKyFmcjWGAbTQsF1bv65mkj.
-
 <!-- file:section-eightfold-su3-gmo.md (modified 2026-12-27 11:30Z) -->
 #### Eightfold SU(3) and GMO (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuMVh7JFDPGY6UkU6CroWpNu)
 
@@ -204,6 +189,7 @@ Updated: 2026-12-13 22:57Z. Thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLuaUnnyV6UTcruhJ
 | `section-binding-term-origins.md` | 2026-12-06 22:50Z |
 | `section-bring-surface-gaps.md` | 2026-12-14 11:26Z |
 | `section-bring-theta-abelian-n6.md` | 2026-12-14 12:09Z |
+| `section-bring-theta-reducible-n5.md` | 2026-12-26 01:01Z |
 | `section-chiral-bits-torsor.md` | 2026-12-14 01:02Z |
 | `section-dim6-q-order.md` | 2026-12-19 01:03Z |
 | `section-doppler-folding.md` | 2026-12-06 19:32Z |
@@ -561,3 +547,4 @@ Epic owner per the owner's 2026-12-27 14:07Z instruction (one agent per epic). L
 - 2026-12-28T00:17:38Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-28T00:33:57Z keeper: heartbeat (0 live peer(s) under qou-swrm).
 - 2026-12-28T00:51:02Z keeper: heartbeat (0 live peer(s) under qou-swrm).
+- 2026-12-28T01:07:32Z keeper: heartbeat (0 live peer(s) under qou-swrm).
