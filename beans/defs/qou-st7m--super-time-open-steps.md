@@ -10,7 +10,7 @@ tags:
     - dirac
     - time
 created_at: 2026-12-28T17:35:00Z
-updated_at: 2026-12-28T17:35:00Z
+updated_at: 2026-12-28T18:40:00Z
 parent: b9cj
 targets:
     - 'def:super-time'
@@ -28,3 +28,5 @@ Open:
 4. Higher rank for the meeting formula.
 
 Do not close while any of these is open.
+
+2026-12-28, item 1, partial answer (Lean in the project folder supertime-2026-12-28/QKostantClock.lean, not on main): the block's hypotheses do not relate D₊D₋ to D₋D₊. With q₂⁻¹D₊D₋ − q₂D₋D₊ = 4∂(1 + k), k = 1 − (q₂ − q₂⁻¹)∂, and only then, the two blocks agree after the weights q₂^(±1) are removed, and D² − 1 = 4·(Casimir)·(total weight). A relation linear in ∂ fails on label 2. Open: whether the paper adopts this relation (owner); the Casimir value for every label (checked for labels 0 to 3).
