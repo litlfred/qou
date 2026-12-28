@@ -54,6 +54,8 @@ export default chapter({
         "topological-mass-decomposition-intro",
         "topological-mass-upper-bound",
         "quantum-dilogarithm-disambiguation",
+        "symmetric-dilogarithm-log-product",
+        "symmetric-dilogarithm-log-product-proof",
         "topological-mass",
         "topological-mass-proportional",
         "topological-mass-proportional-proof",

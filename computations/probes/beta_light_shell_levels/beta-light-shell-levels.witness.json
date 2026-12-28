@@ -1,0 +1,78 @@
+{
+  "computation": "beta-light-shell-levels",
+  "scriptFile": "beta_light_shell_levels_probe.py",
+  "preregistration": "computations/probes/beta_light_shell_levels/PREREGISTRATION.md",
+  "producer": "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py",
+  "arm": "arm_4_combined_ln_shared_hf_pauli_y1",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "the cut M <= 28 (chosen after seeing the residual; look-elsewhere hazard, see preregistration)",
+  "readings": {
+    "baseline": {
+      "main_excluding_28_29": {
+        "qbeta_1009_median_pct": "11.7498986082",
+        "qbeta_1009_rms_MeV": "1.10087723527",
+        "n_transitions": 951,
+        "proton_magic_mean_abs_resid_MeV": "1.64585110497",
+        "n_proton_magic": 82,
+        "oxygen_to_fluorine_mean_resid_MeV": "5.70900688103",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.56823449835",
+        "n_nuclides": 2476
+      },
+      "all": {
+        "qbeta_1009_median_pct": "11.9663541431",
+        "qbeta_1009_rms_MeV": "1.11943202254",
+        "n_transitions": 1009,
+        "proton_magic_mean_abs_resid_MeV": "1.62434401284",
+        "n_proton_magic": 111,
+        "oxygen_to_fluorine_mean_resid_MeV": "5.70900688103",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.557108202727",
+        "n_nuclides": 2548
+      }
+    },
+    "L": {
+      "main_excluding_28_29": {
+        "qbeta_1009_median_pct": "11.8928342223",
+        "qbeta_1009_rms_MeV": "0.960780829837",
+        "n_transitions": 951,
+        "proton_magic_mean_abs_resid_MeV": "1.04215036519",
+        "n_proton_magic": 82,
+        "oxygen_to_fluorine_mean_resid_MeV": "2.69440335711",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.611381253347",
+        "n_nuclides": 2476
+      },
+      "all": {
+        "qbeta_1009_median_pct": "12.2210640325",
+        "qbeta_1009_rms_MeV": "1.09308197822",
+        "n_transitions": 1009,
+        "proton_magic_mean_abs_resid_MeV": "1.52235952254",
+        "n_proton_magic": 111,
+        "oxygen_to_fluorine_mean_resid_MeV": "2.69440335711",
+        "n_oxygen_to_fluorine": 7,
+        "binding_median_pct": "0.611381253347",
+        "n_nuclides": 2548
+      }
+    }
+  },
+  "oxygen_to_fluorine_drop_MeV": "3.01460352391",
+  "verdict": {
+    "q_median_lower": false,
+    "proton_magic_lower": true,
+    "binding_median_not_worse": false,
+    "passes": false
+  },
+  "predictions_held": {
+    "P1_oxygen_to_fluorine_drops_2MeV": true,
+    "P2_q_median_lower": false,
+    "P3_binding_worse": true,
+    "fail_predicted": true
+  },
+  "scope": "a: tests this one light-band replacement of the production shell table only",
+  "engine": "python",
+  "computedAt": "2026-12-27T23:53:27.453746+00:00",
+  "scriptHash": "3afd8fde7550",
+  "commitSha": "3bf117a742b956a56cf6be553cc0f7033b75a8bc"
+}

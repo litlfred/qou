@@ -15,11 +15,11 @@ $$
   \mathfrak{m}(\varrho)
   \;=\;
   \underbrace{\bigl|\textstyle\prod_i \hat V_i^{(0)}\bigr|}_{\text{descended (level 0)}}
-  + \sum_{n=0}^{N}
+  - \sum_{n=0}^{N}
       \Bigl(
-        \underbrace{\textstyle\sum_i \Phi_q(|\hat V_i^{(n)}|)}_{\text{singletons}_n}
+        \underbrace{\textstyle\sum_i \mathrm{Li}_2^q(-|\hat V_i^{(n)}|)}_{\text{singletons}_n}
         + \underbrace{z^2 \textstyle\sum_{(i, j) \in \mathcal{P}_n}
-            \Phi_q(|\hat V_i^{(n)} \hat V_j^{(n)}|)}_{\text{pairs}_n}
+            \mathrm{Li}_2^q(-|\hat V_i^{(n)} \hat V_j^{(n)}|)}_{\text{pairs}_n}
       \Bigr).
 $$
 
