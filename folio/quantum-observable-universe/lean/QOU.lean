@@ -17690,6 +17690,7 @@ import BraidKnotOctonion.LaplaceDualEveryItem
 import BraidKnotOctonion.LaplaceObstructionEveryItem
 import BraidKnotOctonion.MarkovLocality
 import BraidKnotOctonion.MassStatesEveryItem
+import HeckeTemperleyLieb.ChainedTransfer
 import HeckeTemperleyLieb.CrossingChain
 import BraidKnotOctonion.HeckeExtremalBlocks
 import QOU.Transcendental.MassTheory.WedderburnFunctionalEveryItem
