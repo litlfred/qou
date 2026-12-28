@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:08:52Z",
- "generatedBy": "preview-index.yml run 52192608508",
+ "generatedAt": "2026-12-28T00:11:03Z",
+ "generatedBy": "preview-index.yml run 52192821337",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,23 @@
   }
  },
  "prs": [
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "1bced388fc352451b48cf5b4f5c292b445226ffd",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T00:10:24Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
   {
    "number": 21055,
    "title": "One Lean theorem stating every item for eight pages of lifting-and-descent",
@@ -246,23 +263,6 @@
    "thread": {}
   },
   {
-   "number": 19855,
-   "title": "alpha: two-loop slot spread vs recoil, plus the four follow-ups",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a44ecc8068e686afb35bda3517a499efb596889a",
-   "branch": "claude/project-thread-f05mqy",
-   "updatedAt": "2026-12-27T23:43:33Z",
-   "createdAt": "2026-12-26T12:28:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWz6nT32GCTgsMu5bu9Pjyk"
-   }
-  },
-  {
    "number": 21073,
    "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
    "stage": "draft",
@@ -306,20 +306,6 @@
    "thread": {}
   },
   {
-   "number": 20854,
-   "title": "Sync meson and pion wording with the #20780 meson definition",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9eb9f2b4a4b255f15f69db551bcec99bbf7c8c33",
-   "branch": "claude/defsync-meson-2026-12-27",
-   "updatedAt": "2026-12-27T23:41:24Z",
-   "createdAt": "2026-12-27T16:09:55Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20860,
    "title": "Register row F38: list every reading tested against the even bond split",
    "stage": "merge",
@@ -344,37 +330,6 @@
    "branch": "claude/defsync-isospin-2026-12-27",
    "updatedAt": "2026-12-27T23:41:22Z",
    "createdAt": "2026-12-27T19:22:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20844,
-   "title": "Match W, Higgs, neutrino and canonical-closure wording to the merged definitions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "946ef86719c43c8b8c7e239bca73a5980bfc8b02",
-   "branch": "claude/defsync-electroweak-2026-12-27",
-   "updatedAt": "2026-12-27T23:41:22Z",
-   "createdAt": "2026-12-27T15:32:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
-   }
-  },
-  {
-   "number": 15875,
-   "title": "Re-scope r* \u2248 1.585 as convention C, grouped word (content block + Lean comments)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0c5c038211c90676634efeec821e45ca6584a572",
-   "branch": "claude/project-thread-pq0col",
-   "updatedAt": "2026-12-27T23:41:21Z",
-   "createdAt": "2026-12-19T11:31:43Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -411,21 +366,6 @@
    }
   },
   {
-   "number": 21071,
-   "title": "The limit of the weight-n q-polylogarithm is D_n, up to products",
-   "stage": "ready",
-   "labels": [],
-   "head": "47f47f4480adf8bc184ad96ba1815c5f5a3e77ef",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-27T23:30:30Z",
-   "createdAt": "2026-12-27T23:19:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
@@ -455,23 +395,6 @@
    "createdAt": "2026-12-27T23:23:45Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "238c8e860d2179098c1ca650650aaf2b1e3e4312",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-27T23:14:15Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
   },
   {
    "number": 21066,
@@ -1139,29 +1062,6 @@
    }
   },
   {
-   "number": 20819,
-   "title": "owner-rulings: paired merge managers; paused ones monitor PRs",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "045b24bad080f5069dff88a0b7fc8370d158bd77",
-   "branch": "claude/project-thread-snju4m",
-   "updatedAt": "2026-12-27T17:02:49Z",
-   "createdAt": "2026-12-27T14:54:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuGXny1V88vjuJmYfyauQWs6"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20830,
    "title": "def:hadron: pure-braid closure, one unknot per strand; prop:hadron-exists witness \u03c3\u2080\u207b\u00b2",
    "stage": "merge",
@@ -1172,46 +1072,6 @@
    "branch": "claude/hadron-pure-braid-2026-12-27",
    "updatedAt": "2026-12-27T16:40:28Z",
    "createdAt": "2026-12-27T15:09:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20820,
-   "title": "Graph weights and q-strand counting do not split a nucleon's bonds evenly",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ef894bb9e8f084a88ce51bba9a3f101d1fee25f2",
-   "branch": "claude/6ldx-graph-weighted-split-179838091513721",
-   "updatedAt": "2026-12-27T15:39:31Z",
-   "createdAt": "2026-12-27T14:55:05Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20832,
-   "title": "Bond split under the q-ILP cost order (qou-6ldx)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fdfb18f0631acee3e695e913aa68873744d29a9a",
-   "branch": "claude/6ldx-qilp-cost-order-179838412914366",
-   "updatedAt": "2026-12-27T15:39:30Z",
-   "createdAt": "2026-12-27T15:11:32Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
