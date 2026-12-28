@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:11:03Z",
- "generatedBy": "preview-index.yml run 52192821337",
+ "generatedAt": "2026-12-28T00:13:20Z",
+ "generatedBy": "preview-index.yml run 52193136383",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,66 @@
   }
  },
  "prs": [
+  {
+   "number": 20908,
+   "title": "Rename the meson label in item 3 of prop:gamma-gamma-endpoint-selection",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "7710756beed7176ee45750eeb7b2cf62d32e3cd3",
+   "branch": "claude/defsync-meson-statement-2026-12-27",
+   "updatedAt": "2026-12-28T00:13:11Z",
+   "createdAt": "2026-12-27T17:46:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 19850,
+   "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "027e93fbc687e5329b139c04d473a8f3df8fdc7b",
+   "branch": "claude/project-thread-562le5",
+   "updatedAt": "2026-12-28T00:13:08Z",
+   "createdAt": "2026-12-26T12:24:50Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
+   }
+  },
+  {
+   "number": 20785,
+   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "26a5c4204441c35a500ea2cd0d472a9d206dc4a3",
+   "branch": "claude/project-thread-ss4mbr",
+   "updatedAt": "2026-12-28T00:12:03Z",
+   "createdAt": "2026-12-27T14:13:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
+   }
+  },
+  {
+   "number": 21062,
+   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
+   "stage": "draft",
+   "labels": [],
+   "head": "0272d455924af8a44a4f6f6fe775bdef9f9b62a2",
+   "branch": "claude/thirteen-pages-g0novz",
+   "updatedAt": "2026-12-28T00:11:52Z",
+   "createdAt": "2026-12-27T23:06:41Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
@@ -251,18 +311,6 @@
    }
   },
   {
-   "number": 21062,
-   "title": "One Lean theorem stating every item for thirteen pages on quantum groups, braids and the Habiro ring",
-   "stage": "draft",
-   "labels": [],
-   "head": "18fbc4da7032cfa38ab6c3d51c0bc62b406f6706",
-   "branch": "claude/thirteen-pages-g0novz",
-   "updatedAt": "2026-12-27T23:44:58Z",
-   "createdAt": "2026-12-27T23:06:41Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21073,
    "title": "One Lean theorem stating every item for ten pages: torus links, zeta products, modular categories, Hecke trace",
    "stage": "draft",
@@ -424,23 +472,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMFGhg11CQyKwe5wqMZM1cL"
-   }
-  },
-  {
-   "number": 20785,
-   "title": "q0 ratchet: count q0_stamped() as a stamp; declare 64 proton producers",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "23188bc8b2a36521e2aa4ca4e880f59f275c0f25",
-   "branch": "claude/project-thread-ss4mbr",
-   "updatedAt": "2026-12-27T23:07:14Z",
-   "createdAt": "2026-12-27T14:13:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSqZmVrmeCzQBd6t8sw8WCJ"
    }
   },
   {
@@ -976,26 +1007,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20908,
-   "title": "Rename the meson label in item 3 of prop:gamma-gamma-endpoint-selection",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a1e63468d8c0f932b14b204fc79a0c67c82f1e0e",
-   "branch": "claude/defsync-meson-statement-2026-12-27",
-   "updatedAt": "2026-12-27T18:18:09Z",
-   "createdAt": "2026-12-27T17:46:20Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2153,26 +2164,6 @@
    }
   },
   {
-   "number": 20215,
-   "title": "Restore the gap 13 note's sections 6-9 and probe; label 8-9 as guesswork",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3c56058837345da6ef0890f17498b85ebf46f3f6",
-   "branch": "claude/proton-twelve-restore-2026-12-26",
-   "updatedAt": "2026-12-26T23:51:57Z",
-   "createdAt": "2026-12-26T22:20:55Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20204,
    "title": "Beta decay remark: compare words only, and state the chosen electron coupling",
    "stage": "ready",
@@ -2265,29 +2256,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19850,
-   "title": "Probe: surface-share attribution on the derived bulk stack (qou-k0za)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "318ed4a50d61451c5ca5cbd61974feb4866f453e",
-   "branch": "claude/project-thread-562le5",
-   "updatedAt": "2026-12-26T22:12:29Z",
-   "createdAt": "2026-12-26T12:24:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWN5K7AQwGmkCJqtCN86SkS"
-   },
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
