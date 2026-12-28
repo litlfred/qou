@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.Transcendental.MathlibExt.BringPeriodStabilizer
+import QOU.Transcendental.MathlibExt.BringPeriodUnique
 import QOU.Transcendental.MathlibExt.EllipticUniformization.JInvOfRange
 
 /-!
@@ -52,6 +53,24 @@ theorem jInv_moebius {τ τ' : ℂ} (h : 0 < τ.im) (h' : 0 < τ'.im) {a b c d :
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     push_cast
     ring
+
+/-- The points with the two values of `j` are one orbit of `Γ₀(5)`. -/
+theorem gamma_iff {τ₀ τ : ℂ} (h0 : 0 < τ₀.im) (hj : jInv τ₀ = -5 * 29 ^ 3 / 2 ^ 5)
+    (hj5 : jInv (5 * τ₀) = -25 / 2) (h : 0 < τ.im) :
+    (∃ a b c d : ℤ, a * d - 5 * b * c = 1 ∧ τ * (5 * c * τ₀ + d) = a * τ₀ + b) ↔
+      jInv τ = -5 * 29 ^ 3 / 2 ^ 5 ∧ jInv (5 * τ) = -25 / 2 := by
+  constructor
+  · rintro ⟨a, b, c, d, hdet, e⟩
+    have im5 : ∀ {t : ℂ}, 0 < t.im → 0 < (5 * t).im := fun {t} ht => by simp; exact ht
+    constructor
+    · rw [← hj]
+      exact jInv_moebius h0 h (a := a) (b := b) (c := 5 * c) (d := d) (by linear_combination hdet)
+        (by push_cast; exact e)
+    · rw [← hj5]
+      exact jInv_moebius (im5 h0) (im5 h) (a := a) (b := 5 * b) (c := c) (d := d)
+        (by linear_combination hdet) (by push_cast; linear_combination 5 * e)
+  · rintro ⟨h1, h2⟩
+    exact BringPeriodUnique.period_unique h h0 h1 hj h2 hj5
 
 theorem smul_polEnd_mem_halfPlane_iff {τ : ℂ} : τ • polEnd ∈ halfPlane I ↔ 0 < τ.im := by
   constructor
@@ -127,14 +146,7 @@ theorem riemann_matrix_values {τ₀ τ₁ : ℂ} (h0 : 0 < τ₀.im) (hj : jInv
       simp [polEnd, polC, eOne]; norm_num
     simpa [h7] using h6
   have h6 : τ₁ * (5 * c * τ₀ + d) = a * τ₀ + b := by rw [← h5, inv_mul_cancel_right₀ hu]
-  have k1 : jInv τ₁ = -5 * 29 ^ 3 / 2 ^ 5 := by
-    rw [← hj]
-    exact jInv_moebius h0 h1 (a := a) (b := b) (c := 5 * c) (d := d) (by linear_combination hdet)
-      (by push_cast; exact h6)
-  have im5 : ∀ {t : ℂ}, 0 < t.im → 0 < (5 * t).im := fun {t} ht => by simp; exact ht
-  refine ⟨k1, ?_, fun M hM hZ => mem_of_act_period (smul_polEnd_mem_halfPlane_iff.2 h1) k1 hM hZ⟩
-  rw [← hj5]
-  exact jInv_moebius (im5 h0) (im5 h1) (a := a) (b := 5 * b) (c := c) (d := d)
-    (by linear_combination hdet) (by push_cast; linear_combination 5 * h6)
+  obtain ⟨k1, k2⟩ := (gamma_iff h0 hj hj5 h1).1 ⟨a, b, c, d, hdet, h6⟩
+  exact ⟨k1, k2, fun M hM hZ => mem_of_act_period (smul_polEnd_mem_halfPlane_iff.2 h1) k1 hM hZ⟩
 
 end MathlibExt.BringPeriodStabilizer
