@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T03:23:26Z",
- "generatedBy": "preview-index.yml run 52216356805",
+ "generatedAt": "2026-12-28T03:41:36Z",
+ "generatedBy": "preview-index.yml run 52218575921",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,16 +30,111 @@
  },
  "prs": [
   {
-   "number": 21156,
-   "title": "Bring's quantum observable universe exists",
+   "number": 21159,
+   "title": "Give the connection on the first jets of the projective state bundle",
+   "stage": "ready",
+   "labels": [],
+   "head": "3b7180ed7357233a94dc24b6ae00d096159f8f6d",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T03:37:41Z",
+   "createdAt": "2026-12-28T03:26:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21161,
+   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
    "stage": "draft",
    "labels": [],
-   "head": "06736a2bb40ce5cfa8ce40046fcbbeaf5835139e",
+   "head": "0ed66b8c004b8882d3eb09f7b76f15dd8de5f502",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T03:37:34Z",
+   "createdAt": "2026-12-28T03:37:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21156,
+   "title": "Bring's quantum observable universe exists",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5242edb5f155ddae31728e18b23445941d559ff2",
    "branch": "claude/bring-universe-exists",
-   "updatedAt": "2026-12-28T03:19:45Z",
+   "updatedAt": "2026-12-28T03:34:28Z",
    "createdAt": "2026-12-28T03:19:45Z",
    "author": "litlfred",
    "thread": {}
+  },
+  {
+   "number": 21130,
+   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e4657d99560acc4a4efaec8ea45bd4a600c3139f",
+   "branch": "claude/nine-pages-advection-g0novz",
+   "updatedAt": "2026-12-28T03:33:58Z",
+   "createdAt": "2026-12-28T01:58:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20831,
+   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
+   "stage": "owner",
+   "labels": [
+    "needs-owner-merge"
+   ],
+   "head": "eb8feaf983a69dd905eb7e632b3b0e51592a6e00",
+   "branch": "claude/project-thread-7rdrue",
+   "updatedAt": "2026-12-28T03:33:48Z",
+   "createdAt": "2026-12-27T15:11:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
+   }
+  },
+  {
+   "number": 21077,
+   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
+   "stage": "ready",
+   "labels": [],
+   "head": "31308f262eee5ca6826163dbc8c23101b78b7912",
+   "branch": "claude/project-thread-0b94ow",
+   "updatedAt": "2026-12-28T03:28:15Z",
+   "createdAt": "2026-12-27T23:28:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
+   }
+  },
+  {
+   "number": 21106,
+   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b64206c3e7f67ca3cfccd780044fb0acb631eb93",
+   "branch": "claude/eleven-pages-g0novz",
+   "updatedAt": "2026-12-28T03:24:43Z",
+   "createdAt": "2026-12-28T01:10:17Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
   },
   {
    "number": 21154,
@@ -145,38 +240,6 @@
    }
   },
   {
-   "number": 21118,
-   "title": "The derived atom lies on 3A+Z strands",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "50dc43daed481e22e5451ecbb7c5884c84d8c31e",
-   "branch": "claude/derived-atom-strands",
-   "updatedAt": "2026-12-28T03:03:24Z",
-   "createdAt": "2026-12-28T01:21:44Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21128,
-   "title": "Row F35: q\u2080 > 1 follows from the lepton and proton relations",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3a31f9e27e5958d546f228bb2be63b51ff6a75c1",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T03:03:14Z",
-   "createdAt": "2026-12-28T01:50:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
-   }
-  },
-  {
    "number": 20804,
    "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
    "stage": "merge",
@@ -211,23 +274,6 @@
    }
   },
   {
-   "number": 20787,
-   "title": "Stability epic qou-trd0: 6 admitted pre-transcription rows; 4 probes stamp provenance",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "841e54310a24d56e39f9341f79e31fabc2823f75",
-   "branch": "claude/project-thread-0vpsrx",
-   "updatedAt": "2026-12-28T03:02:02Z",
-   "createdAt": "2026-12-27T14:15:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbgPMm8QhceYf1btJpcTf"
-   }
-  },
-  {
    "number": 21091,
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
    "stage": "ready",
@@ -243,33 +289,6 @@
    }
   },
   {
-   "number": 21130,
-   "title": "One Lean theorem stating every item for nine pages (advection, triads, network principles, viscosity, quantum pressure)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e4657d99560acc4a4efaec8ea45bd4a600c3139f",
-   "branch": "claude/nine-pages-advection-g0novz",
-   "updatedAt": "2026-12-28T02:54:14Z",
-   "createdAt": "2026-12-28T01:58:21Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21106,
-   "title": "One Lean theorem stating every item for eleven pages (Frobenius forms, Higman norm, restricted partitions, Haar functional, Whitehead, tilting modules)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b051dfd436b0c600da1af6ff5e3f69ca20c82ed0",
-   "branch": "claude/eleven-pages-g0novz",
-   "updatedAt": "2026-12-28T02:51:53Z",
-   "createdAt": "2026-12-28T01:10:17Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21032,
    "title": "references(qou-m8gh): add 214 citation keys checked against Crossref, zbMATH, OpenAlex, Numdam and arXiv",
    "stage": "ready",
@@ -280,23 +299,6 @@
    "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20831,
-   "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
-   "stage": "owner",
-   "labels": [
-    "needs-owner-merge"
-   ],
-   "head": "845508ca136ad60fb1d419dd98af8b1b07016dce",
-   "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T02:24:25Z",
-   "createdAt": "2026-12-27T15:11:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
   },
   {
    "number": 20776,
@@ -311,21 +313,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
-  },
-  {
-   "number": 21077,
-   "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
-   "stage": "ready",
-   "labels": [],
-   "head": "f29c09d8710f537ca3e2be66791d2629d1144224",
-   "branch": "claude/project-thread-0b94ow",
-   "updatedAt": "2026-12-28T02:06:51Z",
-   "createdAt": "2026-12-27T23:28:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJxcH6DVRsrqebXpwZi"
    }
   },
   {
