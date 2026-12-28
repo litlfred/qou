@@ -157,6 +157,23 @@
         },
         "reviewed_tree": "914d06011b7217741de3bc5a054eac186397a888",
         "evidence": "Clause by clause: 'at most once, so no complete hyperbolic structure of finite volume' is the first part of QOU.Photon.support_words_not_hyperbolic; clause 1 (a missing generator: split, no complete structure of any volume, any word) its second part; clause 2 (each once: the unknot) its third part; closure of one crossing = U_(n-1) is one_crossing_unlink; the photon's vertex word is vertex_word_unknot. No hypotheses beyond the statement; axioms propext, Classical.choice, Quot.sound. The proof text follows the Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "5c43352c4ae2",
+          "ts": "17bd2272c5e4",
+          "lean": "4800f36bd227",
+          "lean_statement": "9d79f8207f7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
+        "evidence": "Read page, proof and Lean. support_words_not_hyperbolic: each generator at most once gives non-hyperbolic (statement), a missing generator gives a split closure with no hyperbolic cover (item 1), each generator exactly once gives the unknot (item 2). one_crossing_unlink and vertex_word_unknot cover the support words. The sentence changed on this branch only says the degree-one element has no vertex term; no claim depends on it.",
+        "notes": "Written by the author of the text, not by an independent reviewer."
       }
     ],
     "milnor-amalgamated-flow": [

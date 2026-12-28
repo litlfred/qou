@@ -24,6 +24,23 @@
         "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
         "evidence": "Items 1 to 4 matched to mixed_step, det_step_add_step with det_step, exists_two_steps, and the iff on chartWeights in photon_steps. The witnesses a, b of item 4 are those of the Lean proof. Compiles, no sorry; standard axioms only.",
         "notes": "The closing sentence on ordered wave steps follows from item 4 and prop:wave-step-photon-directions, item 4; it is not a conjunct. The reviewer is the agent that wrote the text and the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "8b91b586dc91",
+          "ts": "7712b6f7a646",
+          "lean": "4d4b800996d3",
+          "lean_statement": "412e128520df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
+        "evidence": "OperatorChart.photon_steps: step a b i j = a i * b j; disc M = M00 M11 - M01 M10 is the page's determinant; clauses 1 to 5 are items 1, 2 (with the single-step case), 3 and 4.",
+        "notes": "Written by the author of the text, not by an independent reviewer."
       }
     ]
   }

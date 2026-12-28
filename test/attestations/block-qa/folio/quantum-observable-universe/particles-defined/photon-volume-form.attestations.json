@@ -24,6 +24,23 @@
         "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
         "evidence": "Items 1 to 4 matched to the four conjuncts of photon_volume (vol_flip, det and form_congr at determinant one, det_smul_sq with form_smul_add, form and det of chartWeights with chartTangent). Compiles, no sorry; standard axioms only.",
         "notes": "That the quotient by det^2 descends to projective space is read off item 3 in the text; it is not a Lean conjunct. The reviewer is the agent that wrote the text and the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "bcb55db18f6c",
+          "ts": "378c86ae100e",
+          "lean": "4d4b800996d3",
+          "lean_statement": "412e128520df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
+        "evidence": "OperatorChart.photon_volume: vol_flip is item 1; change P Q M is A M C^T written as a sum over outcomes and disc P = 1, disc Q = 1 are the determinant-one hypotheses of item 2; the scaling clause is item 3; the chart clause is item 4. form is the 4x4 determinant of the page expanded along its first row in the order 00, 10, 01, 11. Lean proves item 2 one meeting at a time, as the narrative proof does.",
+        "notes": "Written by the author of the text, not by an independent reviewer."
       }
     ]
   }

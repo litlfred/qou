@@ -24,6 +24,23 @@
         "reviewed_tree": "9763e32821dad455226ea77b40bc4816b6733725",
         "evidence": "Three items matched to the three conjuncts of photon_chart. The hypothesis s1 = s1^-1 + h on the three copies of X is stated; in Lean it is not used by items 2 and 3, and the text says so for item 3. M_phi is chartWeights h phi. Compiles, no sorry; standard axioms only.",
         "notes": "The reviewer is the agent that wrote the text and the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "f83d8af2c39d",
+          "ts": "1ce356148cf4",
+          "lean": "4d4b800996d3",
+          "lean_statement": "412e128520df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:photon-pilot-wave-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcf269d9f7f2e44ad2f46ff4eee595f15888e66f",
+        "evidence": "OperatorChart.photon_chart: gamma(phi) at X is the passage with weights chartWeights h phi = [[1+h phi1, phi1],[phi0, phi01]]; for M00 - h M01 a unit there is a unique phi with M = m M_phi; the swap of phi0, phi1 at phi01 = 0 is the same photon.",
+        "notes": "Written by the author of the text, not by an independent reviewer."
       }
     ]
   }

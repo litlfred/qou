@@ -2,7 +2,7 @@ The outcomes of one meeting form a free module of rank two, and its volume form 
 
 **Item 1.** In the new basis the area is $(a_0 + ha_1)a'_1 - a_1(a'_0 + ha'_1)$. The two terms with $h$ cancel, which leaves $a_0a'_1 - a_1a'_0$. The change of basis is a shear, and a shear preserves area.
 
-**Item 2.** The determinant is multiplicative, so $\det(AMC^{\mathsf T}) = \det A\,\det M\,\det C = \det M$. The map $M \mapsto AMC^{\mathsf T}$ is linear in the four weights, and its $4 \times 4$ matrix is the Kronecker product of $A$ and $C$. That matrix has determinant $\det(A)^2\det(C)^2 = 1$. Applying the map to each of the four rows of $\Omega$ multiplies $\Omega$ by this determinant, so $\Omega$ does not change.
+**Item 2.** The determinant is multiplicative, so $\det(AMC^{\mathsf T}) = \det A\,\det M\,\det C = \det M$. For $\Omega$, change one meeting at a time. A change $A$ at the first meeting acts on the pair $(M_{00}, M_{10})$ and on the pair $(M_{01}, M_{11})$, each time by $A$. So the space of weights splits into two copies of the outcomes of the first meeting, and $\Omega$ is multiplied by $\det(A)^2$. A change $C$ at the second meeting acts in the same way on the pairs $(M_{00}, M_{01})$ and $(M_{10}, M_{11})$, and multiplies $\Omega$ by $\det(C)^2$. Both factors are $1$.
 
 **Item 3.** The determinant of a $2 \times 2$ matrix is quadratic, which gives $l^4$ for its square. In $\Omega$, adding a multiple of the first row to another row changes nothing. So the terms $m_iM$ can be removed when $l$ is invertible, and each of the four rows then gives one factor $l$. Both sides are polynomials in $l$, the $m_i$ and the entries, so the identity holds for every $l$.
 
