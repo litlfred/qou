@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring and $A$ a ring with central elements $e_\lambda$, indexed by a finite set $\Lambda$, that are idempotent ($e_\lambda^2 = e_\lambda$) and pairwise orthogonal ($e_\lambda e_\mu = 0$ for $\lambda \neq \mu$). Give each block an additive character $\chi_\lambda(w) = \tau_\lambda(e_\lambda w)$ with values in $R$, and weights $y_\lambda \in R$, and let*
+*Let $R$ be a nonzero commutative ring and $A$ a ring with central elements $e_\lambda$, indexed by a finite set $\Lambda$, that are idempotent ($e_\lambda^2 = e_\lambda$) and pairwise orthogonal ($e_\lambda e_\mu = 0$ for $\lambda \neq \mu$). Give each block an additive character $\chi_\lambda(w) = \tau_\lambda(e_\lambda w)$ with values in $R$, and weights $y_\lambda \in R$, and let*
 
 $$
   t(w) \;=\; \sum_{\lambda \in \Lambda} y_\lambda\, \chi_\lambda(w).

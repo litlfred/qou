@@ -115,4 +115,31 @@ theorem live_character_mod_radical (y : ι → R) (τ : ι → A →+ R) (e : ι
     τ μ (e μ * (w + x)) = τ μ (e μ * w) := by
   rw [mul_add, live_block_audible y τ e hcent hidem horth hlive hnd hx, add_zero]
 
+/-- **The live blocks are the audible blocks**, every item of `prop:live-blocks-audible`, for the
+weighted trace `t(w) = Σ y_λ τ_λ(e_λ w)` of central orthogonal idempotents. A block is silent when its
+weight is `0` and live when its weight is a non-zero-divisor; `x` is inaudible when `t(xz) = 0` for
+every `z`. -/
+theorem live_blocks_audible (y : ι → R) (τ : ι → A →+ R) (e : ι → A)
+    (hcent : ∀ i (w : A), e i * w = w * e i) (hidem : ∀ i, e i * e i = e i)
+    (horth : ∀ i j, i ≠ j → e i * e j = 0) :
+    (∀ μ w, trace y τ e (e μ * w) = y μ * τ μ (e μ * w)) ∧
+    (∀ μ, y μ = 0 → ∀ x z, trace y τ e (e μ * x * z) = 0) ∧
+    (∀ μ, (∀ r : R, y μ * r = 0 → r = 0) →
+      (∀ x, (∀ z, τ μ (e μ * (x * z)) = 0) → e μ * x = 0) →
+      ∀ x, (∀ z, trace y τ e (x * z) = 0) →
+        e μ * x = 0 ∧ ∀ w, τ μ (e μ * (w + x)) = τ μ (e μ * w)) ∧
+    ((1 : R) ≠ 0 → (∀ i, y i = 0 ∨ ((∀ r : R, y i * r = 0 → r = 0) ∧
+        ∀ x, (∀ z, τ i (e i * (x * z)) = 0) → e i * x = 0)) → ∑ i, e i = 1 →
+      ∀ x, (∀ z, trace y τ e (x * z) = 0) ↔
+        ∀ i, (∀ r : R, y i * r = 0 → r = 0) → e i * x = 0) := by
+  refine ⟨trace_block y τ e hidem horth, fun μ hμ => silent_block_inaudible y τ e hidem horth hμ,
+    fun μ hl hn x hx => ⟨live_block_audible y τ e hcent hidem horth hl hn hx,
+      live_character_mod_radical y τ e hcent hidem horth hl hn hx⟩, fun h1 hd hs x => ?_⟩
+  refine radical_iff_live_blocks_vanish y τ e hcent hidem horth hs
+    (fun i => ∀ r : R, y i * r = 0 → r = 0) (fun i => (hd i).symm.imp_left And.left)
+    (fun _ h => h) (fun i hl => ?_) x
+  rcases hd i with h0 | h
+  · exact absurd (hl 1 (by rw [h0, zero_mul])) h1
+  · exact h.2
+
 end QOU.LiveBlocksAudible

@@ -3,8 +3,8 @@ $\sigma^2 = (q - q^{-1})\sigma + 1$, let
 $p_+ = (\sigma + q^{-1})/(q + q^{-1})$ and $p_- = (q - \sigma)/(q + q^{-1})$ be the idempotents
 of the $q$ and $-q^{-1}$ channels of
 [The Hecke sign channel is Fermi exchange](#prop:hecke-sign-channel-is-fermi). Let $\mathrm{tr}_z$ be
-the Markov trace with $\mathrm{tr}_z 1 = 1$ and $\mathrm{tr}_z \sigma = z$. Assume $q \neq 0$
-and $q^2 + 1 \neq 0$. Then
+the Markov trace with $\mathrm{tr}_z 1 = 1$ and $\mathrm{tr}_z \sigma = z$. Assume $q$
+and $q^2 + 1$ are units of the commutative ring of coefficients. Then
 
 1. $\mathrm{tr}_z p_- + \mathrm{tr}_z p_+ = 1$ for every $z$;
 2. $\mathrm{tr}_z p_- = 0$ if and only if $z = q$, and $\mathrm{tr}_z p_+ = 0$ if and only if
