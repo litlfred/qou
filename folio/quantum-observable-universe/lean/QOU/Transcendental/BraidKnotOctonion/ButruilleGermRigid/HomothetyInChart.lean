@@ -60,7 +60,8 @@ theorem homothety_in_chart [IsManifold 𝓘(ℝ, E6) ∞ N] [IsManifold 𝓘(ℝ
     have d3 := ((mdiff_chart x).mdifferentiableAt h3).hasMFDerivAt
     have key : ∀ A B C : E6 →L[ℝ] E6, HasFDerivAt (chartAt E6 x ∘ f ∘ (chartAt E6 y).symm)
         (A.comp (B.comp C)) u →
-        fderiv ℝ (chartAt E6 x ∘ f ∘ (chartAt E6 y).symm) u = A.comp (B.comp C) := fun _ _ _ h => h.fderiv
+        fderiv ℝ (chartAt E6 x ∘ f ∘ (chartAt E6 y).symm) u = A.comp (B.comp C) :=
+      fun _ _ _ h => h.fderiv
     have d4 := key _ _ _ (hasMFDerivAt_iff_hasFDerivAt.mp (d3.comp u (d2.comp u d1)))
     have e (v : E6) : dChartSymm x ((chartAt E6 x ∘ f ∘ (chartAt E6 y).symm) u)
         (fderiv ℝ (chartAt E6 x ∘ f ∘ (chartAt E6 y).symm) u v) =

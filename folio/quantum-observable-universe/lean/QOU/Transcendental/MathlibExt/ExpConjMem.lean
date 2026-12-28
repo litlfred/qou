@@ -21,7 +21,6 @@ theorem exp_conj_mem [FiniteDimensional ℝ 𝔸] {S : Submodule ℝ 𝔸} {a : 
     (hS : ∀ h ∈ S, h * a - a * h ∈ S) {h : 𝔸} (hh : h ∈ S) (t : ℝ) :
     exp (-(t • a)) * h * exp (t • a) ∈ S := by
   haveI := FiniteDimensional.complete ℝ 𝔸
-  letI : NormedAlgebra ℚ (𝔸 →L[ℝ] 𝔸) := NormedAlgebra.restrictScalars ℚ ℝ _
   let D : 𝔸 →L[ℝ] 𝔸 := (ContinuousLinearMap.mul ℝ 𝔸).flip a - ContinuousLinearMap.mul ℝ 𝔸 a
   have hD (x : 𝔸) : D x = x * a - a * x := rfl
   let w (t : ℝ) : 𝔸 := exp (-(t • a)) * h * exp (t • a)
@@ -54,7 +53,8 @@ theorem exp_conj_mem [FiniteDimensional ℝ 𝔸] {S : Submodule ℝ 𝔸} {a : 
     exact this
   have e2 : w t = exp (t • D) h := by
     have h1 : exp (t • D) * exp (t • -D) = 1 := by
-      rw [smul_neg, ← exp_add_of_commute (Commute.refl (t • D)).neg_right, add_neg_cancel, exp_zero]
+      rw [smul_neg, ← exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (Commute.refl (t • D)).neg_right
+        (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top]), add_neg_cancel, exp_zero]
     rw [← e1]
     exact (DFunLike.congr_fun h1 (w t)).symm
   change w t ∈ S

@@ -15,6 +15,8 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.Twistor.exists_exp`
 
 namespace QOU.Eightfold.ButruilleNK.Twistor
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open scoped Quaternion
 open MathlibExt.TwistorFrame NormedSpace
 

@@ -1,15 +1,13 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
-  label: "prf:q-gl-fiber-functor-sketch",
-  renamedFrom: ["rem:q-gl-fiber-functor-sketch"],
-  sketch: true,
-  of: "conj:q-gl-fiber-functor",
-  title: "Sketch: the normalisation determines the equivalence",
+  label: "prf:q-gl-fiber-functor",
+  renamedFrom: ["prf:q-gl-fiber-functor-sketch"],
+  of: "prop:q-gl-fiber-functor",
+  title: "Proof: the normalising objects and the functor they represent",
   uses: [],
-  tags: ["geometric-langlands", "proof-sketch"],
+  tags: ["geometric-langlands", "module-category"],
   authorNotes: [
-    { kind: "status", date: "2026-12-28", body: "Kept as a sketch (bean qou-skf0, 2026-12-28). The missing step is a construction of the normalising object from the automorphic side alone. Steps 2 and 3 are proved in prop:normalised-linear-equivalence." },
-    { kind: "status", date: "2026-12-18", body: "Sketch, not a proof (bean qou-skf0 triage, 2026-12-18). It is a consequence of `conj:q-geometric-langlands` and becomes a proof only with it." },
+    { kind: "status", date: "2026-12-28", body: "Full proof (bean qou-skf0). It replaces a sketch whose first step assumed a spectral action for q and whose second step left the construction of the object open." },
   ],
 });

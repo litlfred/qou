@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
@@ -88,9 +89,12 @@ theorem exists_koszul {g : E → E →L[ℝ] E →L[ℝ] ℝ} {T : Set E} (hT : 
       obtain ⟨e, he⟩ := inv y hy
       have h1 : ContDiffAt ℝ ∞ ContinuousLinearMap.inverse (g y) := he ▸ contDiffAt_map_inverse e
       exact (h1.comp y (hgy y hy)).clm_apply contDiffAt_const
-    · have k1 : ContDiffAt ℝ ∞ (fderiv ℝ (gc i)) y := (hgc i y hy).fderiv_right (m := ∞) (by simp)
-      have k2 : ContDiffAt ℝ ∞ (fun y => fderiv ℝ g y (b i)) y :=
-        ((hgy y hy).fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const
-      exact ((k1.add (contDiffAt_flip k1)).sub k2).const_smul (2⁻¹ : ℝ)
+    · show ContDiffAt ℝ ∞ (fun y => (2⁻¹ : ℝ) • (fderiv ℝ (gc i) y + (fderiv ℝ (gc i) y).flip - fderiv ℝ g y (b i))) y
+      apply ContDiffAt.const_smul
+      apply ContDiffAt.sub
+      · apply ContDiffAt.add
+        · exact (hgc i y hy).fderiv_right (m := ∞) (by simp)
+        · exact contDiffAt_flip ((hgc i y hy).fderiv_right (m := ∞) (by simp))
+      · exact ((hgy y hy).fderiv_right (m := ∞) (by simp)).clm_apply contDiffAt_const
 
 end MathlibExt.InvariantFrames

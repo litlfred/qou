@@ -13,6 +13,8 @@ Archimedean step: T3 `QOU.Eightfold.ButruilleNK.S6.dotL_crossL`
 
 namespace QOU.Eightfold.ButruilleNK.S6
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open MathlibExt.CrossSeven NormedSpace
 
 attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra

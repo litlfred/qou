@@ -3,6 +3,7 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:blowup-yekutieli",
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Corrected (bean qou-dlx3). The definition wrote kappa_n(v) for n >= 1 as if the class were a function of v, and stated that v is smooth exactly when all kappa_n(v) vanish. The class depends on the lifts chosen below level n (`QOU.LiftingDescent.TowerLifting.exists_choice_dependent`). Smoothness is now defined by a compatible sequence of lifts, and the obstruction level by the absence of a lift. The equivalence, under the hypothesis that it needs, is prop:tower-lifting-obstruction." },
     { kind: "status", date: "2026-12-23", body: "Owner, 2026-12-23, card \"Restate the lifting proposition so that every part is proved?\": \"Split it into two theorems\". The central extensions are given data, no longer produced by the brane tower. The brane tower supplies no central extension: the kernel of $TG \\to G$ is $\\mathrm{Lie}(G)$ with the adjoint action, and the extension splits (`prop:tangent-torsor-lifting`; bean qou-plof)." },
     {
       kind: "refined-framing",
@@ -23,7 +24,7 @@ export default definition({
     },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): The [regularity breakdown](#conj:regularity-breakdown) at $q = 1$ is a **cohomological obstruction** in the [Yekutieli lifting](#prop:yekutieli-lifting) framework." },
   ],
-  lean: { ref: "qou:QOU.FluidDynamics.BlowupYekutieli" },
+  lean: { ref: "qou:QOU.LiftingDescent.TowerLifting.LiftsThrough" },
   title:
     "Smoothness through the brane tower and obstruction level",
   uses: [

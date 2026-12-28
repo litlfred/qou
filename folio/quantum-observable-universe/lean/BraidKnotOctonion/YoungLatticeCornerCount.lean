@@ -8,7 +8,7 @@ import HeckeTemperleyLieb.SYTBranchingRule
 
 The rank-level consequence of the two ingredients already proved:
 
-* `sizedCornerAddEquiv` (`YoungLatticeExchange`, on the `YoungDiagramAddable` API) — the pointwise exchange
+* `cornerAddEquiv` (`YoungDiagramAddCell`) — the pointwise exchange
   `(λ, removable corner) ≃ (λ ∖ c, that corner as an addable one)`;
 * `card_addableCells_eq_card_cornerCells_succ` (`YoungDiagramAddable`) —
   `a(μ) = r(μ) + 1`.
@@ -55,18 +55,18 @@ noncomputable instance fintypeSizedDiagram (n : ℕ) :
     Fintype {μ : YoungDiagram // μ.cells.card = n} :=
   Fintype.ofEquiv (Nat.Partition n) (partitionShapeEquiv n)
 
-/-- `SizedCornerPair n` regrouped as a sigma over the diagram. -/
+/-- `CornerPair n` regrouped as a sigma over the diagram. -/
 def sizedCornerPairSigma (n : ℕ) :
-    SizedCornerPair n ≃ Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
+    CornerPair n ≃ Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
         {c : ℕ × ℕ // c ∈ cornerCells μ.1} where
   toFun p := ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, (mem_cornerCells _ _).mpr p.2.2⟩⟩
   invFun q := ⟨(q.1.1, q.2.1), ⟨q.1.2, (mem_cornerCells _ _).mp q.2.2⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `SizedAddPair n` regrouped as a sigma over the diagram. -/
+/-- `AddPair n` regrouped as a sigma over the diagram. -/
 def sizedAddPairSigma (n : ℕ) :
-    SizedAddPair n ≃ Σ ν : {ν : YoungDiagram // ν.cells.card = n},
+    AddPair n ≃ Σ ν : {ν : YoungDiagram // ν.cells.card = n},
         {s : ℕ × ℕ // s ∈ addableCells ν.1} where
   toFun p := ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, (mem_addableCells _ _).mpr p.2.2⟩⟩
   invFun q := ⟨(q.1.1, q.2.1), ⟨q.1.2, (mem_addableCells _ _).mp q.2.2⟩⟩
@@ -86,7 +86,7 @@ theorem sum_cornerCells_succ_eq_sum_addableCells (n : ℕ) :
              {c : ℕ × ℕ // c ∈ cornerCells μ.1})
          ≃ (Σ ν : {ν : YoungDiagram // ν.cells.card = n},
              {s : ℕ × ℕ // s ∈ addableCells ν.1}) :=
-    (sizedCornerPairSigma n).symm.trans ((sizedCornerAddEquiv n).trans (sizedAddPairSigma n))
+    (sizedCornerPairSigma n).symm.trans ((cornerAddEquiv n).trans (sizedAddPairSigma n))
   have hcard := Fintype.card_congr e
   simpa [Fintype.card_sigma, Fintype.card_coe, -mem_cornerCells, -mem_addableCells] using hcard
 
@@ -117,18 +117,18 @@ instance fintypeAddableSubtype (ν : YoungDiagram) :
     Fintype {s : ℕ × ℕ // IsAddableCell ν s} :=
   Fintype.ofFinset (addableCells ν) (fun _ => mem_addableCells _ _)
 
-/-- `SizedCornerPair n` as a sigma, indexed by the branching theorem's corner subtype. -/
+/-- `CornerPair n` as a sigma, indexed by the branching theorem's corner subtype. -/
 def sizedCornerPairSigma' (n : ℕ) :
-    SizedCornerPair n ≃ Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
+    CornerPair n ≃ Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
         {c : ℕ × ℕ // IsCornerCell μ.1 c} where
   toFun p := ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, p.2.2⟩⟩
   invFun q := ⟨(q.1.1, q.2.1), ⟨q.1.2, q.2.2⟩⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- `SizedAddPair n` as a sigma, indexed by `IsAddableCell`. -/
+/-- `AddPair n` as a sigma, indexed by `IsAddableCell`. -/
 def sizedAddPairSigma' (n : ℕ) :
-    SizedAddPair n ≃ Σ ν : {ν : YoungDiagram // ν.cells.card = n},
+    AddPair n ≃ Σ ν : {ν : YoungDiagram // ν.cells.card = n},
         {s : ℕ × ℕ // IsAddableCell ν.1 s} where
   toFun p := ⟨⟨p.1.1, p.2.1⟩, ⟨p.1.2, p.2.2⟩⟩
   invFun q := ⟨(q.1.1, q.2.1), ⟨q.1.2, q.2.2⟩⟩
@@ -141,7 +141,7 @@ so that the weight-matching step can unfold it. -/
 def rankExchange (n : ℕ) :
     (Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, {c : ℕ × ℕ // IsCornerCell μ.1 c})
       ≃ (Σ ν : {ν : YoungDiagram // ν.cells.card = n}, {s : ℕ × ℕ // IsAddableCell ν.1 s}) :=
-  (sizedCornerPairSigma' n).symm.trans ((sizedCornerAddEquiv n).trans (sizedAddPairSigma' n))
+  (sizedCornerPairSigma' n).symm.trans ((cornerAddEquiv n).trans (sizedAddPairSigma' n))
 
 @[simp] theorem rankExchange_fst_fst (n : ℕ)
     (x : Σ μ : {μ : YoungDiagram // μ.cells.card = n + 1}, {c : ℕ × ℕ // IsCornerCell μ.1 c}) :
@@ -291,7 +291,7 @@ theorem sum_numSYT_mul_corners_of_upOperator (h : UpOperatorIdentity) (n : ℕ) 
             (addCell (rankExchange n x).1.1 (rankExchange n x).2.1 (rankExchange n x).2.2) := by
     intro x
     congr 1
-    exact (addCell_eraseCorner' x.2.1 x.2.2 (isAddableCell_eraseCorner' x.2.1 x.2.2)).symm
+    exact (addCell_eraseCorner x.2.1 x.2.2 (isAddableCell_eraseCorner x.2.1 x.2.2)).symm
   calc ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
           numStandardYoungTableaux ν.1 * Fintype.card {c : ℕ × ℕ // IsCornerCell ν.1 c}
       = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
