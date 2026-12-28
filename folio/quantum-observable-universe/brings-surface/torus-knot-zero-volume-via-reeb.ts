@@ -12,6 +12,6 @@ export default remark({
     "3-cycle",
     "reeb-flow",
   ],
-  uses: ["thm:torus-knot-kashaev-invariants"],
+  uses: ["thm:torus-knot-kashaev-invariants", "prop:torus-link-simplicial-volume-zero"],
   cites: ["murakami2004a"],
 });
