@@ -28,7 +28,7 @@ namespace MathlibExt.Rado
 
 variable {V : Type*} [DecidableEq V]
 
-instance (s : Finset V) : LocPathConnectedSpace (punctured s) := by
+instance (s : Finset V) : LocallyPathConnectedSpace (punctured s) := by
   rw [punctured_eq]
   exact locPathConnectedSpace_convex_inter_isOpen (convex_convexHull ℝ _)
     ((s.finite_toSet.image _).isClosed.isOpen_compl)
