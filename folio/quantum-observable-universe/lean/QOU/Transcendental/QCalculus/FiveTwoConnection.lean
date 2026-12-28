@@ -22,7 +22,7 @@ The chain: `EvalsQSum` … `EvalsRing` (values of formal power series), `Connect
 `(A, D) = (1, 2)` belongs to the mirror image: for real `b` the two integrals are complex conjugates. `Line` is the
 case where one vertical line serves for all values of `ζ`.
 
-This is not a statement about Borel sums. The Borel transform of the series of `5₂` is not treated here.
+This is not a statement about Borel sums. The Borel transforms are in `QOU.Transcendental.QCalculus.FiveTwoResurgence`.
 
 Archimedean step: T3 fiveTwo_connection
 -/
