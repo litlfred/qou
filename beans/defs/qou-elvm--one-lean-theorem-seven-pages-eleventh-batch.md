@@ -33,3 +33,5 @@ Two clauses. The proofs are in `/mnt/project-files/second-readings/` and compile
 2. `descent-lemma`: the page has End_C(A_n) in a category C, and the theorem has R-linear endomorphisms of modules only. `descent` in `descent-in-a-linear-category.lean` gives the surjective linear map, and the surjective algebra homomorphism on the commutant of e, for every split pair in a linear category.
 
 Note, not a condition: in the tower part the counits are not stated. They follow from the other equations, and `tower-counit.lean` has them in two lines.
+
+**Clauses settled, read at 75f73473f6.** Both additions are in. `cemetery_group_modules_every_item`, which the page and its proof page now name, states both parts on graded modules of the KLR algebra over a commutative ring, and that admissible polynomials exist. `descent_lemma_every_item` has the clause for every split pair in a linear category, and the counits of the tower. I read them and compiled the changed files; standard axioms only. The second reading is complete.
