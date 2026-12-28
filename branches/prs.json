@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T04:27:06Z",
- "generatedBy": "preview-index.yml run 52223879421",
+ "generatedAt": "2026-12-28T04:45:36Z",
+ "generatedBy": "preview-index.yml run 52226330905",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -30,15 +30,171 @@
  },
  "prs": [
   {
+   "number": 21179,
+   "title": "A constant correction to the ideal gas law needs a power law in the site count",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "cedcca1db9389666c64685c30c542879fd4d0b11",
+   "branch": "claude/site-count-power-law",
+   "updatedAt": "2026-12-28T04:43:04Z",
+   "createdAt": "2026-12-28T04:24:30Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 20804,
+   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "42c7f5befb6f72dc974b2836036bb6dc4e5dfd18",
+   "branch": "claude/project-thread-ydiqqf",
+   "updatedAt": "2026-12-28T04:40:10Z",
+   "createdAt": "2026-12-27T14:31:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
+   }
+  },
+  {
+   "number": 21181,
+   "title": "Five proof sketches replaced by proofs (Langlands, abelianisation, spectral Sobolev)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "19f5bf089407c03110ff94df09cf95c26fc740f9",
+   "branch": "claude/langlands-sketches",
+   "updatedAt": "2026-12-28T04:37:59Z",
+   "createdAt": "2026-12-28T04:34:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21161,
+   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "42bea600037a52650419b7c81b6e7d968dd941ad",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T04:36:55Z",
+   "createdAt": "2026-12-28T03:37:34Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
+   }
+  },
+  {
+   "number": 21153,
+   "title": "One Lean theorem for every item of eight pages (Haar energy budget for every q > 0, enstrophy bounds, twisted Dolbeault)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "79f5eee3540dca6bf31488b990e18e2a3e11aa78",
+   "branch": "claude/eight-pages-haar-energy-g0novz",
+   "updatedAt": "2026-12-28T04:35:21Z",
+   "createdAt": "2026-12-28T03:16:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21124,
+   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1378f6767ca1d4b86d7e5616a58dbc9f2ffd7a38",
+   "branch": "claude/ten-pages-fermi-kron-g0novz",
+   "updatedAt": "2026-12-28T04:35:06Z",
+   "createdAt": "2026-12-28T01:43:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21159,
+   "title": "Give the connection on the first jets of the projective state bundle",
+   "stage": "ready",
+   "labels": [],
+   "head": "1c9429b75be6b670b39eca1a98a8f9b2100769d2",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T04:34:45Z",
+   "createdAt": "2026-12-28T03:26:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21183,
+   "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
+   "stage": "ready",
+   "labels": [],
+   "head": "a9add723cdc2084286ebcd2228ec86ce66355e93",
+   "branch": "claude/facet-lid-bipyramid-2026-12-28",
+   "updatedAt": "2026-12-28T04:34:44Z",
+   "createdAt": "2026-12-28T04:34:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWQoWGdTg6c6xFnE3GigJNV"
+   }
+  },
+  {
+   "number": 21166,
+   "title": "Wick-step quantum pressure between linked components in the q-ILP",
+   "stage": "ready",
+   "labels": [],
+   "head": "2e6deec2d23897fedf20990ba70e92800b4d3f8c",
+   "branch": "claude/project-thread-lptahd",
+   "updatedAt": "2026-12-28T04:34:06Z",
+   "createdAt": "2026-12-28T04:08:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
+   }
+  },
+  {
+   "number": 21173,
+   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6fc73856823b7d050bd188108ef7628dc18cd8cf",
+   "branch": "claude/pawlei-embedding-independence",
+   "updatedAt": "2026-12-28T04:33:53Z",
+   "createdAt": "2026-12-28T04:15:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
    "stage": "owner",
    "labels": [
     "needs-owner-merge"
    ],
-   "head": "b2fe5a02f2ed7c52fb69c8a4e4f8cd6ad38e927c",
+   "head": "10479ef1fb4e9ceed08e661caf31f31d1997d8e9",
    "branch": "claude/project-thread-7rdrue",
-   "updatedAt": "2026-12-28T04:25:58Z",
+   "updatedAt": "2026-12-28T04:28:52Z",
    "createdAt": "2026-12-27T15:11:15Z",
    "author": "litlfred",
    "thread": {
@@ -51,30 +207,15 @@
    "title": "Row F35: q\u2080 is real by the lepton relation",
    "stage": "ready",
    "labels": [],
-   "head": "28fae805e22348759640c83535b53905c4ba811c",
+   "head": "8164212729ba38f23e171a990fedfb6d962eb536",
    "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T04:25:34Z",
+   "updatedAt": "2026-12-28T04:28:01Z",
    "createdAt": "2026-12-28T04:17:05Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
-  },
-  {
-   "number": 21179,
-   "title": "A constant correction to the ideal gas law needs a power law in the site count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "cedcca1db9389666c64685c30c542879fd4d0b11",
-   "branch": "claude/site-count-power-law",
-   "updatedAt": "2026-12-28T04:24:49Z",
-   "createdAt": "2026-12-28T04:24:30Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21178,
@@ -109,21 +250,6 @@
    "thread": {}
   },
   {
-   "number": 21159,
-   "title": "Give the connection on the first jets of the projective state bundle",
-   "stage": "ready",
-   "labels": [],
-   "head": "e6dae308aed235c7e5145b0d79955a43306401af",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T04:22:56Z",
-   "createdAt": "2026-12-28T03:26:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 21091,
    "title": "Lean placement: Lean themes first, LCC as a second index; papers classified",
    "stage": "ready",
@@ -136,67 +262,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_0151ZZJzFSGT7u7VDCMkcUpQ"
-   }
-  },
-  {
-   "number": 21173,
-   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "943998e42934d2e54e434085a19f6fbaab89b516",
-   "branch": "claude/pawlei-embedding-independence",
-   "updatedAt": "2026-12-28T04:21:32Z",
-   "createdAt": "2026-12-28T04:15:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21166,
-   "title": "Wick-step quantum pressure between linked components in the q-ILP",
-   "stage": "ready",
-   "labels": [],
-   "head": "33682aaa21f69ce09fd645c1311f99fca1895996",
-   "branch": "claude/project-thread-lptahd",
-   "updatedAt": "2026-12-28T04:21:05Z",
-   "createdAt": "2026-12-28T04:08:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWdroj8UTDDPXVS1m3vgQKx"
-   }
-  },
-  {
-   "number": 21161,
-   "title": "One coupling in the left\u2013right stage, and what the running of 3/8 needs",
-   "stage": "ready",
-   "labels": [],
-   "head": "d749df3134dfc64fff42712bff924bc9ccb2b246",
-   "branch": "claude/project-thread-r2g0xi",
-   "updatedAt": "2026-12-28T04:14:52Z",
-   "createdAt": "2026-12-28T03:37:34Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
-   }
-  },
-  {
-   "number": 21170,
-   "title": "Butruille Theorem 1: the model S\u2076 = G\u2082/SU(3) and its uniqueness",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "fd711af75b1e894679263c9ecaec2f97c94f0c96",
-   "branch": "claude/project-thread-e5cdx0-nk22",
-   "updatedAt": "2026-12-28T04:13:27Z",
-   "createdAt": "2026-12-28T04:13:23Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqt9D3k3DkS6hHM4oP4WTB"
    }
   },
   {
@@ -227,40 +292,6 @@
    "thread": {}
   },
   {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "95bb2df4bda6e3189dd2456c09a01e44986e133e",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T03:53:13Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21153,
-   "title": "One Lean theorem for every item of eight pages (Haar energy budget for every q > 0, enstrophy bounds, twisted Dolbeault)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "27c15f836c5fd13142b19321dc34da5c82337cfe",
-   "branch": "claude/eight-pages-haar-energy-g0novz",
-   "updatedAt": "2026-12-28T03:48:22Z",
-   "createdAt": "2026-12-28T03:16:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
    "number": 21154,
    "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
    "stage": "draft",
@@ -288,23 +319,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   }
-  },
-  {
-   "number": 20804,
-   "title": "Backlog drain: refresh Weinberg witness, join two references to the library, clear the docstring-label gate",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bf044ee933a1bc18034795994add3ba7c3af2097",
-   "branch": "claude/project-thread-ydiqqf",
-   "updatedAt": "2026-12-28T03:02:19Z",
-   "createdAt": "2026-12-27T14:31:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQjvj5L2Qp7K1SCM5UrzXZm"
    }
   },
   {
