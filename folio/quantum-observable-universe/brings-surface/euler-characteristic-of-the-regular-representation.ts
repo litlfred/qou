@@ -19,7 +19,7 @@ export default remark({
       kind: "status",
       date: "2026-09-15",
       body:
-        "Records a scope-(a) negative: none of the standard regularisations of the divergent Peter–Weyl sum gives `-6` at the substrate parameter, so under the 2026-09-15 ruling `tr(id_X) = dim_q(X)` the number `-6` cannot be the trace of the identity of the Frobenius–Hopf object. No regularisation is selected. The two rational identities behind the schemes are proved for every field in `QOU/Information/DimqRegularisationIdentities.lean` (`zeta_geometric_pair_eq_neg_one`, `hadamard_eq_neg_six_iff`, `qint_two`); the analytic-continuation convention itself is cited, not proved.",
+        "Records a scope-(a) negative: none of the standard regularisations of the divergent Peter–Weyl sum gives `-6` at the substrate parameter, so under the 2026-09-15 ruling `tr(id_X) = dim_q(X)` the number `-6` cannot be the trace of the identity of the Frobenius–Hopf object. No regularisation is selected. The two rational identities behind the schemes are proved for every field in `QOU/InformationTheory/DimqRegularisationIdentities.lean` (`zeta_geometric_pair_eq_neg_one`, `hadamard_eq_neg_six_iff`, `qint_two`); the analytic-continuation convention itself is cited, not proved.",
     },
   ],
 });

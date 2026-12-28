@@ -90,10 +90,23 @@ theorem solve_minor {z : R} (u : IsUnit (leadingMinor z h).det) (c : Fin 5 → R
           rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
       _ = _ := by rw [e, ← mul_assoc, hd, one_mul]
 
+/-- The dual through a left inverse of the Gram table: `K^∨ = ∑ c_i J_ij b_j` when `J G = 1`. -/
+theorem dual_formula (z : R) (J : Fin 6 → Fin 6 → R) (hJ : ∀ i j, ∑ k, J i k * stated z h k j = if i = j then 1 else 0)
+    (c : Fin 6 → R) : IsDual h z (∑ j, (∑ i, c i * J i j) • pB h j) c := by
+  refine ⟨(coords h _).2 ⟨_, rfl⟩, fun j => ?_⟩
+  rw [tr_sum]
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  simp_rw [mul_assoc, ← Finset.mul_sum, hJ]
+  simp [Finset.sum_ite_eq]
+
 /-- **The Frobenius dual on three strands.** -/
 theorem frobenius_dual_every_item :
     -- a determinant that is a unit: exactly one dual for every state, and it reads the coefficients
     (∀ z : R, IsUnit (stated z h).det → ∀ c : Fin 6 → R, ∃! a, IsDual h z a c) ∧
+    -- it is `∑ c_i (G⁻¹)_ij b_j`
+    (∀ (z : R) (J : Fin 6 → Fin 6 → R), (∀ i j, ∑ k, J i k * stated z h k j = if i = j then 1 else 0) → ∀ c,
+      IsDual h z (∑ j, (∑ i, c i * J i j) • pB h j) c) ∧
     (∀ (z : R) (a : HeckeTower R h) (c x : Fin 6 → R), IsDual h z a c →
       towerTr z h (a * ∑ j, x j • pB h j) = ∑ j, x j * c j) ∧
     -- the Markov parameter
@@ -115,7 +128,7 @@ theorem frobenius_dual_every_item :
   have inv : ∀ i, twGen h i * twGenInv h i = 1 := mul_twGenInv h
   have dualOf : ∀ (z : R) (x c : Fin 6 → R), (∀ j, ∑ i, x i * stated z h i j = c j) → IsDual h z (∑ i, x i • pB h i) c :=
     fun z x c e => ⟨(coords h _).2 ⟨x, rfl⟩, fun j => by rw [tr_sum]; exact e j⟩
-  refine ⟨fun z u c => ?_, fun z a c x ha => ?_, fun q qi hq hh z hz => ?_, ⟨rfl, ?_, ?_, rfl, ?_⟩, ?_⟩
+  refine ⟨fun z u c => ?_, dual_formula h, fun z a c x ha => ?_, fun q qi hq hh z hz => ?_, ⟨rfl, ?_, ?_, rfl, ?_⟩, ?_⟩
   · obtain ⟨x, hx, ux⟩ := solve_stated h u c
     refine ⟨_, dualOf z x c hx, ?_⟩
     rintro a ⟨ha, ea⟩
