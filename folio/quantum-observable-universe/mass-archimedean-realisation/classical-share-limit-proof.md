@@ -18,4 +18,4 @@ Conjugation gives the same for the first column. So a long diagram has $(a+2)!\,
 $$\sum_{\lambda \text{ long}} d^3 \;\le\; \max_{\text{long}} d \cdot n! \;\le\; \max_{\text{long}} d \cdot 2^n M^2, \qquad \sum_\lambda d^3 \ge M^3,$$
 the part of the long diagrams is at most $4^n / \sqrt{(a+2)!}$, which tends to $0$.
 
-**Conclusion.** For every $J$ and all large $n$ we get $\Theta/D \le 6/J^2$, and so $\Theta / D \to 0$.
+**Conclusion.** For every $J$ and all large $n$ one gets $\Theta/D \le 6/J^2$, and so $\Theta / D \to 0$.

@@ -32,8 +32,8 @@ A rule used only in a derivation thread, and not by a paper block, has no F row.
 | 5 | Mass is read off as the mass identity's trace, and this is inertia | F34; `conj:braid-boost-inertial-equivalence` | Open | Reeb-clock coefficient fails; the boost group follows from the cone but leaves m free. | qou-2k68 | proton |
 | 6 | Which partition function a braid has | not in a paper block | Open | The knot partition function of L12n2208 has constant (143/648)√−3 plus a rational, so it is not 12. The Ocneanu trace carries no operator and no pole. | qou-694w | proton |
 | 7 | Weight and rest-momentum terms of the action mass | not in a paper block | Open | Existing momentum work, Gukov's potential and Bohr–Sommerfeld fix neither; the last gives π², not a volume. | qou-imr2 | proton |
-| 8 | The value of q₀ | F35; Cal_q | Fit | Solved from m_p/m_e. | qou-imr3 | none |
-| 9 | q₀ is real and larger than 1 | F35 | Open | Complex q₀ with a modulus readout is a fit and does worse on α; |q| = 1 misses the proton by 33 %. | qou-imr3 | none |
+| 8 | The value of q₀ | F35; Cal_q | Fit | Solved from m_p/m_e. Positivity of the trace does not fix it (PR #20538). No equation internal to the model is known. | qou-imr3 | exposition lane |
+| 9 | q₀ is real and larger than 1 | F35 | Open | Complex q₀ with a modulus readout is a fit and does worse on α; |q| = 1 misses the proton by 33 %. PR #20538 proves that q is real exactly when a strictly positive Markov trace exists (`prop:positive-trace-real-parameter`). This positivity is a further condition: the postulates hold for every nonzero complex q. It leaves open the sign of q and the choice between q and 1/q, so q₀ > 1 stays an assumption. | qou-imr3 | exposition lane |
 
 ## Nucleons and forces
 

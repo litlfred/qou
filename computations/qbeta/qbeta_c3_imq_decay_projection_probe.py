@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """qbeta_c3_imq_decay_projection_probe.py
 
+Scope (2026-12-19, owner card "Re-scope with a note"): the target this probe
+chases, a sign flip of S = c_3 + Vol(4_1) between the muon and proton pins,
+came from retired c_3 values (-0.0395 proton, +0.0097 muon). From the live
+extraction (`qbeta_utils.s_leak_targets`, CODATA-2022 inputs) S is about +0.269
+(proton) and +0.319 (muon): the same sign at both pins, and each within the
+extraction's 1-sigma of about 0.79, so S is not resolved from zero. The prose
+below describes the flip as given; read the results as a recorded negative.
+
 Tests the owner lead (2026-07-11): "physically observed things correspond to
 small-ish imaginary q; maybe [the archimedean] projection is this." This is
 exactly **candidate (iii)** of `conj:im-q-physical-role`
@@ -82,7 +90,8 @@ Q_MUON_LIVE_STR = str(_q_muon_at(50))
 mp.mp.dps = 70
 Q = {"muon": mp.mpf(Q_MUON_LIVE_STR),
      "proton": mp.mpf("1.1099785827513808075916690956107688798744991218736")}
-S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
+from qbeta_utils import s_leak_targets  # noqa: E402
+S_TARGET = s_leak_targets()  # live c3 + Vol(4_1); retired typed targets removed (owner ruling 2026-12-06)
 
 
 def eps_required(q0, S):

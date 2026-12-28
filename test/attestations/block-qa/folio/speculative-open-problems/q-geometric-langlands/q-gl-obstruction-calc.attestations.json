@@ -228,6 +228,23 @@
         "reviewed_at": "2026-12-12T02:49:36.578Z",
         "reviewed_sha": "ddfbbaf1b04620a69e01383e3363cb22adaabe5f",
         "evidence": "Items 2 and 4 narrowed to q_flat <-> R_connection = 0 and unboundedly many obstructed levels, matching the conjuncts of q_gl_obstruction_calc (q_gl_obstruction_calc.lean:125-130). The (H-HKR)/(H-tr) conditional framing is unchanged and still not formalised; the Lean takes the Kummer bridge as a context field. Read-only check; not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "143d7c3dc04d",
+          "ts": "0456397e5b42",
+          "lean": "ddfd900bbbe9",
+          "lean_statement": "6433cb85a6cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "39d3dafbcfe93d259740a0be94c341f5321750d3",
+        "evidence": "QOU/Transcendental/InformationTheory/RankOneKummer/LevelSublocus.lean perpetual_obstruction",
+        "notes": "Items 1 and 2 are the conjuncts for the system z^k exp(h), which is every system by level_iff_dvd."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T15:35:56.536234+00:00",
-  "commitSha": "abcb62b7762422aad9fb429ca974d7666aa55291",
+  "computedAt": "2026-12-27T10:55:01.101558+00:00",
+  "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e",
   "assertions": [
     {
       "name": "closed_form_matches_quadrature",
@@ -30,22 +30,22 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1570,
+  "durationMs": 1600,
   "computation": "neutron-phase-space-factor-probe",
   "scriptFile": "neutron_phase_space_factor_probe.py",
-  "scriptHash": "ba5a951259c0",
-  "scriptCommitSha": "b0c6387622edea4dff3816ee9d14b859d0eb2abc",
+  "scriptHash": "c03dcde827d9",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
@@ -66,7 +66,7 @@
       "W0_mass_difference": "2.530988582762484889438394",
       "W0_recoil": "2.529518535652762734843681",
       "alpha_codata": "0.0072973525643",
-      "alpha_model_form_b": "0.007297352566996606733739295",
+      "alpha_model_form_c": "0.007297352564507380249201508",
       "R_charge_radius_over_lambda_e": "0.002177210469591106286670865",
       "R_compton_proton_over_lambda_e": "0.0005446170214872657058868089",
       "kappa_p_minus_kappa_n": "3.70589010463",
@@ -89,11 +89,11 @@
       "step_recoil_shape_weak_magnetism_rel": "0.0017208162704"
     },
     "f_model": {
-      "f_model": "1.68897595069813772733658",
-      "rel_vs_literature": "0.000163410136873",
-      "sensitivity_radius_hbar_mpc_vs_charge_radius": "9.66423547463e-5",
-      "sensitivity_alpha_model_vs_codata": "1.25878445653e-11",
-      "sensitivity_gA_model_vs_lambda": "-6.67613628722e-8"
+      "f_model": "1.688975950678414044785052",
+      "rel_vs_literature": "0.000163410125193",
+      "sensitivity_radius_hbar_mpc_vs_charge_radius": "9.66423546882e-5",
+      "sensitivity_alpha_model_vs_codata": "9.68057488759e-13",
+      "sensitivity_gA_model_vs_lambda": "-6.67613628494e-8"
     },
     "preregistered_predictions": {
       "P1_endpoint_share_of_point_dirac_gap": "1.756886172",
@@ -105,9 +105,9 @@
       "note": "P1 overshoots: the endpoint alone takes f below 1.6887; recoil shape and weak magnetism add it back."
     },
     "tau_n_effect": {
-      "tau_n_with_literal_f_s": "929.817530452802",
-      "tau_n_with_computed_model_f_s": "929.665613667627",
-      "rel_vs_pdg_before_pct": "5.853544",
+      "tau_n_with_literal_f_s": "929.817531010868",
+      "tau_n_with_computed_model_f_s": "929.665614236458",
+      "rel_vs_pdg_before_pct": "5.8535441",
       "rel_vs_pdg_after_pct": "5.8362493",
       "note": "Same G_F, V_ud, g_A^(0) and no radiative factor as the producer's f_C row."
     }

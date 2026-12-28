@@ -49,16 +49,12 @@ theorem singular_map_mem {n : ℕ} {V : Type*} [AddCommGroup V] [Module R V] (f 
   rw [← smul_single_one, map_smul]
   exact Submodule.smul_mem _ _ (h σ)
 
-/-- **The labels of two relative cycles in the same class differ by a boundary.** -/
-theorem labels_sub_mem_bd {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, κ (γ • y) = γ • κ y) {n : ℕ}
-    (hlift : ∀ τ τ' : C(Δ (n + 1), Y), p.comp τ = p.comp τ' → ∃ γ : Γ, ∀ t, τ' t = γ • τ t) {K : Set M}
+omit [MulAction Γ Y] in
+/-- **A chain off `K` has labels that are relations**, if a simplex off `K` has one label. -/
+theorem labels_mem_rel {p : C(Y, M)} {κ : Y → S} {n : ℕ} {K : Set M}
     (hK : ∀ τ : C(Δ (n + 1), Y), (∀ t, p (τ t) ∉ K) → ∀ t t', κ (τ t) = κ (τ t'))
-    {l : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl : ∀ σ, p.comp (l σ) = σ)
-    {l' : C(Δ (n + 2), M) → C(Δ (n + 2), Y)} (hl' : ∀ σ, p.comp (l' σ) = σ)
-    {u u' : SC (singular M) R (n + 1)} {b : SC (singular M) R (n + 2)}
-    (h : u - u' - sbd (n + 1) b ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) :
-    labels R κ l u - labels R κ l u' ∈ bd R Γ S (n + 2) := by
-  -- a simplex off `K` has one label
+    {l : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl : ∀ σ, p.comp (l σ) = σ) {u : SC (singular M) R (n + 1)}
+    (hu : u ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) : labels R κ l u ∈ rel R Γ S (n + 2) := by
   have h1 : (onSetCpx R (inS (Kᶜ : Set M))).N (n + 1) ≤ (rel R Γ S (n + 2)).comap (labels R κ l) := by
     refine le_trans (le_of_eq (Finsupp.supported_eq_span_single R {σ : (singular M).S (n + 1) | (inS (Kᶜ : Set M)).P σ})) (Submodule.span_le.2 ?_)
     rintro _ ⟨σ, ⟨_, hσ⟩, rfl⟩
@@ -68,28 +64,54 @@ theorem labels_sub_mem_bd {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, �
       rw [show p (l σ t) = (show C(Δ (n + 1), M) from σ) t from DFunLike.congr_fun (hl σ) t]
       exact hσ ⟨t, rfl⟩) _ _)
     exact absurd h0 (by simp)
-  -- labels commute with the boundary
-  have h2 : labels R κ l (sbd (n + 1) b) - d R S (n + 2) (labels R κ l' b) ∈ rel R Γ S (n + 2) := by
-    refine singular_map_mem (labels R κ l ∘ₗ sbd (n + 1) - d R S (n + 2) ∘ₗ labels R κ l') _ (fun σ => ?_) b
-    rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.comp_apply, labels_single, d_single, dS, sbd_single, map_sum,
-      ← Finset.sum_sub_distrib]
-    refine Submodule.sum_mem _ fun i _ => ?_
-    rw [map_smul, ← smul_sub]
-    refine Submodule.smul_mem _ _ ?_
-    obtain ⟨γ, hγ⟩ := hlift ((l' σ).comp (linC (fv (n + 1) i))) (l ((singular M).act (fv (n + 1) i) σ)) (by
-      rw [hl, ← ContinuousMap.comp_assoc, hl']; rfl)
-    have e : κ ∘ vts (l ((singular M).act (fv (n + 1) i) σ)) = γ • ((κ ∘ vts (l' σ)) ∘ i.succAbove) := by
-      funext j
-      have e1 : vts ((l' σ).comp (linC (fv (n + 1) i))) j = vts (l' σ) (i.succAbove j) := vts_act (l' σ) (fv (n + 1) i) j
-      show κ (l ((singular M).act (fv (n + 1) i) σ) (vert (n + 1) j)) = γ • κ (vts (l' σ) (i.succAbove j))
-      rw [hγ, hκ, ← e1]; rfl
-    rw [labels_single, e]
-    exact smul_mem_rel _ γ
+  exact h1 hu
+
+/-- **Labels commute with the boundary**, up to translates. -/
+theorem labels_sbd_sub_mem_rel {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, κ (γ • y) = γ • κ y) {n : ℕ}
+    (hlift : ∀ τ τ' : C(Δ n, Y), p.comp τ = p.comp τ' → ∃ γ : Γ, ∀ t, τ' t = γ • τ t)
+    {l : C(Δ n, M) → C(Δ n, Y)} (hl : ∀ σ, p.comp (l σ) = σ)
+    {l' : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl' : ∀ σ, p.comp (l' σ) = σ) (b : SC (singular M) R (n + 1)) :
+    labels R κ l (sbd n b) - d R S (n + 1) (labels R κ l' b) ∈ rel R Γ S (n + 1) := by
+  refine singular_map_mem (labels R κ l ∘ₗ sbd n - d R S (n + 1) ∘ₗ labels R κ l') _ (fun σ => ?_) b
+  rw [LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.comp_apply, labels_single, d_single, dS, sbd_single, map_sum,
+    ← Finset.sum_sub_distrib]
+  refine Submodule.sum_mem _ fun i _ => ?_
+  rw [map_smul, ← smul_sub]
+  refine Submodule.smul_mem _ _ ?_
+  obtain ⟨γ, hγ⟩ := hlift ((l' σ).comp (linC (fv n i))) (l ((singular M).act (fv n i) σ)) (by
+    rw [hl, ← ContinuousMap.comp_assoc, hl']; rfl)
+  have e : κ ∘ vts (l ((singular M).act (fv n i) σ)) = γ • ((κ ∘ vts (l' σ)) ∘ i.succAbove) := by
+    funext j
+    have e1 : vts ((l' σ).comp (linC (fv n i))) j = vts (l' σ) (i.succAbove j) := vts_act (l' σ) (fv n i) j
+    show κ (l ((singular M).act (fv n i) σ) (vert n j)) = γ • κ (vts (l' σ) (i.succAbove j))
+    rw [hγ, hκ, ← e1]; rfl
+  rw [labels_single, e]
+  exact smul_mem_rel _ γ
+
+/-- **The labels of a relative cycle are a cycle** modulo the group. -/
+theorem d_labels_mem_rel {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, κ (γ • y) = γ • κ y) {n : ℕ}
+    (hlift : ∀ τ τ' : C(Δ (n + 1), Y), p.comp τ = p.comp τ' → ∃ γ : Γ, ∀ t, τ' t = γ • τ t) {K : Set M}
+    (hK : ∀ τ : C(Δ (n + 1), Y), (∀ t, p (τ t) ∉ K) → ∀ t t', κ (τ t) = κ (τ t'))
+    {l : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl : ∀ σ, p.comp (l σ) = σ)
+    {l' : C(Δ (n + 2), M) → C(Δ (n + 2), Y)} (hl' : ∀ σ, p.comp (l' σ) = σ) {u : SC (singular M) R (n + 2)}
+    (hu : sbd (n + 1) u ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) : d R S (n + 2) (labels R κ l' u) ∈ rel R Γ S (n + 2) := by
+  have h := Submodule.sub_mem _ (labels_mem_rel (Γ := Γ) hK hl hu) (labels_sbd_sub_mem_rel hκ hlift hl hl' u)
+  rwa [sub_sub_cancel] at h
+
+/-- **The labels of two relative cycles in the same class differ by a boundary.** -/
+theorem labels_sub_mem_bd {p : C(Y, M)} {κ : Y → S} (hκ : ∀ (γ : Γ) y, κ (γ • y) = γ • κ y) {n : ℕ}
+    (hlift : ∀ τ τ' : C(Δ (n + 1), Y), p.comp τ = p.comp τ' → ∃ γ : Γ, ∀ t, τ' t = γ • τ t) {K : Set M}
+    (hK : ∀ τ : C(Δ (n + 1), Y), (∀ t, p (τ t) ∉ K) → ∀ t t', κ (τ t) = κ (τ t'))
+    {l : C(Δ (n + 1), M) → C(Δ (n + 1), Y)} (hl : ∀ σ, p.comp (l σ) = σ)
+    {l' : C(Δ (n + 2), M) → C(Δ (n + 2), Y)} (hl' : ∀ σ, p.comp (l' σ) = σ)
+    {u u' : SC (singular M) R (n + 1)} {b : SC (singular M) R (n + 2)}
+    (h : u - u' - sbd (n + 1) b ∈ (onSetCpx R (inS Kᶜ)).N (n + 1)) :
+    labels R κ l u - labels R κ l u' ∈ bd R Γ S (n + 2) := by
   have e : labels R κ l u - labels R κ l u' = labels R κ l (u - u' - sbd (n + 1) b) +
       (labels R κ l (sbd (n + 1) b) - d R S (n + 2) (labels R κ l' b)) + d R S (n + 2) (labels R κ l' b) := by
     rw [map_sub, map_sub]; abel
   rw [e]
-  exact Submodule.add_mem _ (rel_le_bd _ (Submodule.add_mem _ (h1 h) h2)) (d_mem_bd _)
+  exact Submodule.add_mem _ (rel_le_bd _ (Submodule.add_mem _ (labels_mem_rel hK hl h) (labels_sbd_sub_mem_rel hκ hlift hl hl' b))) (d_mem_bd _)
 
 end MathlibExt.CuspChains
 

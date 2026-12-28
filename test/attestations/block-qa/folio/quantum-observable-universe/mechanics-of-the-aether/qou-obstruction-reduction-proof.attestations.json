@@ -698,6 +698,36 @@
         "evidence": "Full read: three-step proof of (a) plus proofs of (b) and (c). d = dim SU(2) = 3, HH^2 = (HH^1)^v, and the Drinfeld uniqueness citation are all consistent; 'Poincare' accent repaired.",
         "notes": "noun chains parse aloud"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "52064a116b79",
+          "ts": "be957619f7e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2b78ab443e082576b11b6643f7607352ec507c3",
+        "evidence": "Only the citation of Whitehead's lemmas became a link to thm:whitehead-lemmas; the rest is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "60fd23b92312",
+          "ts": "be957619f7e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ab8bb0abc5d6aef22f3d294d2f587504fef058f",
+        "evidence": "Statement, proof and Lean (LieCohomology.whitehead_two and the modules named in authorNotes) agree; the example over the integers is marked as prose only. Read again after the citation change."
+      }
     ]
   }
 }

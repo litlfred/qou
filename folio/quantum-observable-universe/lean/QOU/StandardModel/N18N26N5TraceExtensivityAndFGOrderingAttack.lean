@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Hard-Root Attack #7 — `N18`, `N26`, `N5`: Multiplicative-Trace Extensivity, Minimal Pure-Braid Ground State, & Exhaustive `S₃` Frohman–Gelca Spectral Ordering
@@ -67,7 +68,7 @@ Pure Stage-T2 constructive ring-first formalization (`[CommRing R]` and `[CommRi
 
 -- Ref: [jones1987] V. F. R. Jones, Ann. of Math. 126 (1987) 335–388.
 -- Ref: [frohman-gelca2000] C. Frohman & R. Gelca, Trans. Amer. Math. Soc. 352 (2000) 4877–4888.
--- Ref: [koide1983] Y. Koide, Phys. Rev. D 28 (1983) 252–254.
+-- Ref: [koide1983prd] Y. Koide, Phys. Rev. D 28 (1983) 252–254.
 -- Ref: [aczel1966] J. Aczél, Lectures on Functional Equations and Their Applications (1966).
 -/
 
@@ -80,33 +81,6 @@ namespace QOU.StandardModel.N18N26N5TraceExtensivityAndFGOrderingAttack
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
-
-private lemma h_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < q - qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hq2 : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
-  have hmul : q * (q - qi) = q ^ 2 - 1 := by linear_combination -hinv
-  rcases le_or_gt (q - qi) 0 with hle | hpos
-  · have h1 : q * (q - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hmul] at h1
-    exact False.elim (not_lt_of_ge h1 hq2)
-  · exact hpos
-
-private lemma qi_lt_one_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : qi < 1 := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hdiff : q * (1 - qi) = q - 1 := by linear_combination -hinv
-  rcases le_or_gt (1 - qi) 0 with hle | hpos
-  · have h1 : q * (1 - qi) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hdiff] at h1
-    exact False.elim (not_lt_of_ge h1 (sub_pos.mpr hq1))
-  · exact sub_pos.mp hpos
 
 private lemma pow_strict_mono_of_gt_one {q : R} (hq1 : 1 < q) :
     ∀ {a b : ℕ}, a < b → q ^ a < q ^ b := by
@@ -267,8 +241,8 @@ private lemma plancherel_step_pos {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q)
     (k : ℕ) (hk : 1 ≤ k) :
     pureBraidPlancherel q qi k < pureBraidPlancherel q qi (k + 1) := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi_lt1 : qi < 1 := qi_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq2_sub : 0 < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq1 (by decide : 2 ≠ 0))
   have hq2qi2 : q ^ 2 * qi ^ 2 = 1 := by linear_combination (q * qi + 1) * hinv
   have h2k_ne : 2 * k ≠ 0 := by omega
@@ -303,7 +277,7 @@ theorem n26_minimal_nontrivial_pure_braid_unique {q qi : R} (hinv : q * qi = 1) 
      pureBraidPlancherel q qi 1 - pureBraidPlancherel q qi 0 = (q - qi) ^ 2 ∧
      pureBraidPlancherel q qi 0 < pureBraidPlancherel q qi 1) ∧
     (∀ g : ℕ, 2 ≤ g → pureBraidPlancherel q qi 1 < pureBraidPlancherel q qi g) := by
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hP0 : pureBraidPlancherel q qi 0 = 2 := by unfold pureBraidPlancherel; norm_num
   have hP10 : pureBraidPlancherel q qi 1 - pureBraidPlancherel q qi 0 = (q - qi) ^ 2 := by
     unfold pureBraidPlancherel
@@ -338,7 +312,7 @@ theorem n26_specht_21_meson_vs_electron_separation {q qi : R}
     (0 : R) < (q ^ 2 + qi ^ 2) - 0 ∧
     (1 : R) - (-1 : R) = 2 ∧
     (1 : R) ≠ (-1 : R) := by
-  have hhpos : 0 < q - qi := h_pos_of_gt_one hinv hq1
+  have hhpos : 0 < q - qi := UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have htr : q ^ 2 + qi ^ 2 = 2 + (q - qi) ^ 2 := by linear_combination 2 * hinv
   have hgt2 : (2 : R) < q ^ 2 + qi ^ 2 := by rw [htr]; exact lt_add_of_pos_right 2 (sq_pos_of_pos hhpos)
   have hgt0 : (0 : R) < (q ^ 2 + qi ^ 2) - 0 := by
@@ -386,8 +360,8 @@ theorem n5_fg_strict_monotonicity_both_parities {q qi : R}
      fgOdd q qi 3 - fgOdd q qi 2 = (q - 1) * (q ^ 2 + qi ^ 3) ∧
      0 < fgOdd q qi 1 ∧ fgOdd q qi 1 < fgOdd q qi 2 ∧ fgOdd q qi 2 < fgOdd q qi 3) := by
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
-  have hqi_lt1 : qi < 1 := qi_lt_one_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
+  have hqi_lt1 : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hinv hq1
   have hq_sub : 0 < q - 1 := sub_pos.mpr hq1
   have hq2_gt1 : 1 < q ^ 2 := one_lt_pow₀ hq1 (by decide : 2 ≠ 0)
   have hqi2_lt1 : qi ^ 2 < 1 := pow_lt_one_of_pos_lt_one hqipos hqi_lt1 (by decide)
@@ -413,7 +387,7 @@ theorem n5_fg_strict_monotonicity_both_parities {q qi : R}
     unfold fgOdd; show (q ^ 3 - qi ^ 3) - (q ^ 2 - qi ^ 2) = (q - 1) * (q ^ 2 + qi ^ 3)
     linear_combination -(qi ^ 2) * hinv
   have h0W1 : 0 < fgOdd q qi 1 := by
-    unfold fgOdd; simpa using h_pos_of_gt_one hinv hq1
+    unfold fgOdd; simpa using UnitGtOneDichotomy.sub_pos_of_one_lt hinv hq1
   have hW12 : fgOdd q qi 1 < fgOdd q qi 2 :=
     sub_pos.mp (by rw [hW21]; exact mul_pos hq_sub (add_pos hqpos (sq_pos_of_pos hqipos)))
   have hW23 : fgOdd q qi 2 < fgOdd q qi 3 :=

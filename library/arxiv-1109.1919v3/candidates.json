@@ -21,13 +21,14 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 4,
+  "candidates": 7,
   "by_kind": {
    "theorem": 2,
    "remark": 1,
-   "proposition": 1
+   "proposition": 1,
+   "definition": 3
   },
-  "formalization_candidates": 3,
+  "formalization_candidates": 6,
   "by_domain": {
    "math": 4
   },
@@ -140,6 +141,54 @@
    "lean_status": "unformalized",
    "lean_decls": [],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "1.2",
+   "name": "crossed groupoid",
+   "statement": "A crossed groupoid is a groupoid G1, a totally disconnected groupoid G2 with the same objects, an action of G1 on G2 (the twisting) and a functor D from G2 to G1 (the feedback) that is the identity on objects. D is equivariant for the adjoint action of G1, and the twisting by D(a) is conjugation by a.",
+   "section_file": "sections/sec-000-1-combinatorial-descent-data.md",
+   "section_title": "Combinatorial Descent Data",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved as `crossedGroupoid_laws` in `MathlibExt/CrossedGroupoidDefinitions.lean`. The structure is `CrossedGroupoid`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "1.4",
+   "name": "morphism of crossed groupoids",
+   "statement": "A morphism of crossed groupoids is a pair of functors on G1 and G2 that agree on objects and respect the twistings and the feedbacks. These are the morphisms of the category CrGrpd.",
+   "section_file": "sections/sec-000-1-combinatorial-descent-data.md",
+   "section_title": "Combinatorial Descent Data",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved as `hom_laws` in `MathlibExt/CrossedGroupoidDefinitions.lean`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "1.5",
+   "name": "combinatorial descent datum",
+   "statement": "A combinatorial descent datum in a cosimplicial crossed groupoid is a triple (x, g, a) that satisfies the failure of the 1-cocycle condition by D(a) on the triangle, and the twisted 2-cocycle condition on the tetrahedron.",
+   "section_file": "sections/sec-000-1-combinatorial-descent-data.md",
+   "section_title": "Combinatorial Descent Data",
+   "pages": null,
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Proved as `exists_descent_iff` in `MathlibExt/CrossedGroupoidDefinitions.lean`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
   }
  ]
 }

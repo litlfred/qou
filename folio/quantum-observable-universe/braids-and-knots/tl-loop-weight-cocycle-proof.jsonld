@@ -12,14 +12,11 @@
   ],
   "label": "prf:tl-loop-weight-cocycle",
   "kind": "proof",
-  "title": "Proof that the loop-weight cochain is a cocycle",
+  "title": "Proof that the loop-weight cochain is a cocycle, and not a coboundary on nonsemisimple blocks",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-tl-loop-weight-cocycle"
   ],
-  "cites": [
-    "references/lopatkin2026"
-  ],
-  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightCocycle.phi_cocycle",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.TLLoopWeightBlocks.loop_weight_class",
   "text": "tl-loop-weight-cocycle-proof.md",
   "provenance": "authored"
 }

@@ -15,8 +15,8 @@ export default proof({
       body:
         "Lean (sorry-free): `QOU.BraidKnot.ExplicitCentralIdempotentGeneral.centralIdem_idem`, " +
         "`centralIdem_central`, `centralIdem_orth`, `sum_centralIdem`, `mulProj_eq_proj`. Cross-check 3 " +
-        "(bar-invariance) holds for every map with the bar properties (`IsBar.fixes_centralIdem`); no bar " +
-        "map on a general field is constructed.",
+        "(bar-invariance) holds for every map with the bar properties (`IsBar.fixes_centralIdem`); over the " +
+        "fraction field of R[q, q⁻¹] such a map is constructed in `CentralIdempotentBar` (2026-12-27).",
     },
   ],
 });

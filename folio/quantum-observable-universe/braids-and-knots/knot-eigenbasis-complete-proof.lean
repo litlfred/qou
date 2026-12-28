@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.CasimirShared
 import Mathlib.LinearAlgebra.Span.Basic
+import QOU.StandardModel.PathIntegrals
 
 
 /-!
@@ -21,57 +22,6 @@ namespace QOU.PathIntegrals
 open QOU.Braiding
 open QOU.SchurWeyl (Hecke)
 
-/-- **Completeness of the knot-type eigenbasis** (Proposition 4.x).
-
-    Combines semisimplicity of `H_n(q)`, Alexander surjectivity, and
-    spanning of the algebraic direct limit to establish that knot types
-    form a complete eigenbasis replacing the Feynman path integral.
-
-    Three parts:
-    1. `H_n(q)` is semisimple at generic `q`, giving the complete
-       q-Schur–Weyl decomposition of `V^{⊗n}`.
-    2. Alexander's theorem provides surjectivity of the braid-closure map.
-    3. The algebraic direct limit `V_phys = colim V^{⊗n}` is spanned
-       by the irreducible summands (no metric completion is used).
-
-    LaTeX: `\label{prop:knot-eigenbasis-complete}` -/
--- Ref: [chari1994guide] Chari–Pressley, *A Guide to Quantum Groups*, Ch. 10
--- Ref: [alexander1923] J.W. Alexander, Proc. Natl. Acad. Sci. USA 9 (1923)
--- Ref: [jones1987] V.F.R. Jones, Annals of Mathematics 126 (1987)
-structure KnotEigenbasisComplete (q qi : QOU.Braiding.R_q) (n : ℕ) where
-  /-- Part 1: the q-Schur–Weyl decomposition. -/
-  decomposition : SchurWeylDecomposition q qi n
-  /-- Part 2: Alexander surjectivity. -/
-  alexander : AlexanderSurjectivity
-  /-- Part 3: the Markov trace detects every irreducible summand.
-      It is on the same Hecke algebra `Hecke QOU.Braiding.R_q q qi (n - 1)` as the
-      decomposition by its type (formerly a `consistent` field). -/
-  markov : MarkovTrace q qi n
-  -- The braid-closure map labels irreducible summands: for each partition `λ`
-  -- in the decomposition, there exists a braid `β` whose closure detects `λ` —
-  -- the Markov trace of the Hecke-algebra image of `β`, restricted to the `S_λ`
-  -- summand, is non-zero.  Encoded via the representation map `ρ` below.
-  /-- Representation map: braid → Hecke algebra element. -/
-  braid_rep : alexander.Braid → Hecke QOU.Braiding.R_q q qi (n - 1)
-  /-- For each partition `λ`, there exists a braid whose trace on the
-      corresponding Hecke-summand is non-zero. -/
-  summands_detected : ∀ μ ∈ decomposition.partitions,
-    ∃ (β : alexander.Braid),
-    markov.tr (braid_rep β) ≠ 0
-  /-- The algebraic direct-limit type `V_phys = colim V^{⊗n}`. -/
-  V_phys : Type*
-  /-- The level-`n` embedded subspace: `embed n` is the image of
-      `V^{⊗n}` inside `V_phys` under the direct-limit inclusion. -/
-  embed : ℕ → Set V_phys
-  /-- **Spanning** (Part 3): the union of all level-`n` embedded
-      subspaces is *all* of `V_phys`.  Equivalently, every element
-      of `V_phys` lies in `embed n` for some `n`.
-
-      This is the algebraic-spanning condition (no metric completion
-      is invoked).  Non-vacuous: if `embed` is the constant empty
-      set, this is unprovable; it captures the genuine
-      direct-limit-cover property. -/
-  spanning : (⋃ n, embed n) = (Set.univ : Set V_phys)
 
 /-! ## §2. Explicit `Module K` Isotypic Orthogonal Idempotent Direct-Sum Decomposition -/
 

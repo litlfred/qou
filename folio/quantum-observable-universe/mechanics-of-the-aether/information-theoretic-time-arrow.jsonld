@@ -15,7 +15,9 @@
   "title": "The arrow of time inherited from the braiding order",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
-    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility"
+    "papers/quantum-observable-universe/blocks/prop-ordering-jet-compatibility",
+    "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
+    "papers/quantum-observable-universe/blocks/def-categorical-time"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-information-theoretic-time",
   "cites": [

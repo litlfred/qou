@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kleshchev2005linear",
+  "type": "book",
+  "title": "Linear and Projective Representations of Symmetric Groups",
+  "author": [
+    {
+      "family": "Kleshchev",
+      "given": "Alexander"
+    }
+  ],
+  "collection-title": "Cambridge Tracts in Mathematics",
+  "collection-number": "163",
+  "publisher": "Cambridge University Press",
+  "publisher-place": "Cambridge",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "ISBN": "0521837030",
+  "note": "verified 2026-12-27 on the Santa Clara University library catalogue record (title, author, series and number, publisher, 2005, ISBN)."
+}

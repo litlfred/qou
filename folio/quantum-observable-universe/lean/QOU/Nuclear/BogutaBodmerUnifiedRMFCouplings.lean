@@ -54,7 +54,7 @@ axioms, `0` empirical literals) of the exact Boguta–Bodmer cubic–quartic sca
 -- Ref: [todd-rutel-piekarewicz2005] B. G. Todd-Rutel, J. Piekarewicz, Phys. Rev. Lett. 95 (2005) 122501
 -- Ref: [fattoyev2018] F. J. Fattoyev, J. Piekarewicz, C. J. Horowitz, Phys. Rev. Lett. 120 (2018) 172702
 -- Ref: [abbott2018-gw170817] B. P. Abbott et al., Phys. Rev. Lett. 121 (2018) 161101
--- Ref: [fonseca2021-j0740] E. Fonseca et al., Astrophys. J. Lett. 915 (2021) L12
+-- Ref: [fonseca2021] E. Fonseca et al., Astrophys. J. Lett. 915 (2021) L12
 -/
 
 set_option autoImplicit false

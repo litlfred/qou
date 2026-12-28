@@ -273,10 +273,11 @@ def _tau_n_rate_prefactor_at(m_e: mpf, q: mpf, vol41: mpf, hbar_mev_s: mpf) -> m
 
 
 def _mk_over_mpi_at(q: mpf) -> mpf:
-    """Meson mass ratio m_K / m_pi = sqrt([3]_q*[4]_q + (alpha_em_form_b(q)/pi)*(1 + ln(1+hbar_q)))."""
+    """Meson mass ratio m_K / m_pi = sqrt([3]_q*[4]_q + (alpha_em_form_c(q)/pi)*(1 + ln(1+hbar_q))).
+    Uses the canonical Form C alpha (moved from Form B on owner tap "All four now", 2026-12-26)."""
     hbar_q: mpf = mpf(1) - mpf(1) / q
     strong_core: mpf = _q_int(3, q) * _q_int(4, q)
-    em_inv: mpf = _alpha_em_inv_form_b_at(q)
+    em_inv: mpf = _alpha_em_inv_form_c_bloch_b3_at(q)
     return mp.sqrt(strong_core + (mpf(1) / em_inv) / mp.pi * (mpf(1) + mp.log(mpf(1) + hbar_q)))
 
 
@@ -806,7 +807,7 @@ def compute_master_atlas() -> dict[str, Any]:
             sigma_tau_n_exp,
             "s",
         )
-        # Outer dressing delta_out = (alpha/2pi) gbar, model alpha (Form B), gbar the Sirlin
+        # Outer dressing delta_out = (alpha/2pi) gbar, model alpha (Form C since 2026-12-26), gbar the Sirlin
         # average read from the outer-RC probe witness (it depends on m_N/m_e and E_m/m_e only).
         orc_path = HERE / "probes" / "neutron-outer-rc-and-ft-ratio-probe.witness.json"
         gbar_val: mpf = mpf(json.loads(orc_path.read_text())["data"]["outer_correction"]["gbar"])
@@ -814,7 +815,7 @@ def compute_master_atlas() -> dict[str, Any]:
             "tau_n_outer_s",
             lambda me, q, mpi: mpf(1) / (
                 _tau_n_rate_prefactor_at(me, q, vol41, hbar_mev_s) * f_c_bb
-                * (mpf(1) + gbar_val / (mpf(2) * mp.pi * _alpha_em_inv_form_b_at(q)))
+                * (mpf(1) + gbar_val / (mpf(2) * mp.pi * _alpha_em_inv_form_c_bloch_b3_at(q)))
             ),
             tau_n_exp,
             sigma_tau_n_exp,

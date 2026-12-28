@@ -1,0 +1,30 @@
+== 1 covering
+lifted face closes: True  rotation is one 12-cycle at each vertex; per site V-E+F = -4 (genus 3 piece), plus one handle: -6
+4 bonds 6 equal: True triangles,tetrahedra 4 1
+13 bonds 36 equal: True triangles,tetrahedra 31 4
+40 bonds 150 equal: True triangles,tetrahedra 156 29
+208 bonds 961 equal: True triangles,tetrahedra 1122 257
+== 3 crossings
+A=8 bonds 18 lower 0 projection 5 (2000 directions); per nucleon 0.62; /A^(4/3) 0.313
+A=16 bonds 48 lower 0 projection 40 (2000 directions); per nucleon 2.50; /A^(4/3) 0.992
+A=28 bonds 96 lower 0 projection 128 (2000 directions); per nucleon 4.57; /A^(4/3) 1.505
+A=40 bonds 150 lower 12 projection 267 (1000 directions); per nucleon 6.67; /A^(4/3) 1.952
+A=80 bonds 330 lower 72 projection 924 (200 directions); per nucleon 11.55; /A^(4/3) 2.681
+A=140 bonds 624 lower 186 projection 2376 (60 directions); per nucleon 16.97; /A^(4/3) 3.268
+A=208 bonds 961 lower 319 projection 4347 (25 directions); per nucleon 20.90; /A^(4/3) 3.527
+A=400 bonds 1958 lower 740 projection 12408 (4 directions); per nucleon 31.02; /A^(4/3) 4.210
+== 4 genus search
+A 8 bonds 18 genus at least 0 found 4
+A 10 bonds 25 genus at least 1 found 4
+A 13 bonds 36 genus at least 1 found 4
+A 16 bonds 48 genus at least 1 found 4
+A 18 bonds 55 genus at least 2 found 5
+A 20 bonds 63 genus at least 2 found 8
+A 22 bonds 72 genus at least 2 found 9
+A 24 bonds 79 genus at least 3 found 10
+A 26 bonds 87 genus at least 3 found 12
+A 28 bonds 96 genus at least 3 found 14
+
+real	0m27.025s
+user	0m25.281s
+sys	0m0.850s

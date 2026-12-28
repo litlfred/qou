@@ -3,7 +3,9 @@ import QOU.EightfoldWay.SymSquareHolonomyIsRealType
 /-!
 # QOU.Eightfold.KnotHolonomySelfDualRoutes — the symmetric-square route
 
-The statement of `prop:knot-holonomy-self-dual-routes` in one theorem. The symmetric square of a
+The conclusion holds without any of the hypotheses below, over every nonzero commutative ring:
+`MathlibExt.SymSq.exists_symm_invariant_form_of_rank_two`, which `prop:knot-holonomy-self-dual-routes`
+cites. This file keeps the argument through Frobenius–Schur types. The symmetric square of a
 representation through `SL(2)` is self-dual, and a self-dual three-dimensional candidate whose
 simples have self-dual Frobenius–Schur type cannot pass the `Sym²` gate.
 

@@ -5,10 +5,9 @@ import Mathlib.Data.Real.Basic
 /-!
 # PhiQPiece — Φ_q-piece sub-link of a braid closure
 
-For a braid `β ∈ B_n` and a subset `S ⊆ {0, …, n-2}` of its crossing
-indices, the **Φ_q-piece** `K_S ⊆ S³` is the link obtained by smoothing
-(L₀-resolution) every crossing of `β` outside `S` and keeping the
-crossings indexed by `S` intact.
+For a braid word `β` on `n` strands and a set `S ⊆ {0, …, n-2}` of generators, the **Φ_q-piece** `K_S ⊆ S³` is the link obtained by smoothing
+(L₀-resolution) every crossing `σ_i^{±1}` of `β` with `i ∉ S` and keeping the
+crossings with `i ∈ S` intact.
 
 **Formal-chain version.**  This file lives under `lean/QOU/` and is
 compiled by `lake build`.  The co-located documentation stub at

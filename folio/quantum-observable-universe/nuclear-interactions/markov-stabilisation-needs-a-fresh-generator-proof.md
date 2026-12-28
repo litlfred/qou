@@ -1,4 +1,4 @@
-Markov stabilisation, $\mathrm{tr}(W\sigma) = z\,\mathrm{tr}(W)$, is the rule that a trace on a tower of Hecke algebras obeys when $\sigma$ is the new generator added at the top of the tower and $W$ lives below it. The proposition tests what happens if the rule is applied to a word that already contains $\sigma$. The quickest such word is $W = \sigma$ itself, and there the Hecke relation computes the left-hand side independently, so the two evaluations can be compared.
+Markov stabilisation, $\mathrm{tr}(W\sigma) = z\,\mathrm{tr}(W)$, is the rule that a trace on a tower of Hecke algebras obeys when $\sigma$ is the new generator added at the top of the tower and $W$ lives below it. The proposition tests what happens if the rule is applied to a word that already contains $\sigma$. The simplest such word is $W = \sigma$ itself, and there the Hecke relation computes the left-hand side independently, so the two evaluations can be compared.
 
 **The forced equation.** By the Hecke relation $\sigma^2 = h\,\sigma + 1$, linearity of the trace and the normalisations $\mathrm{tr}(1) = 1$, $\mathrm{tr}(\sigma) = z$,
 

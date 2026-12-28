@@ -77,6 +77,34 @@
         "reviewed_at": "2026-11-17T18:13:35.332Z",
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "evidence": "Re-read 2026-11-17. Conjecture block; its Lean is a conjecture carrier, not a proof, so statement-to-Lean equivalence does not apply."
+      },
+      {
+        "field_hash": {
+          "md": "4dfdac9bd00a",
+          "ts": "c3e131665684"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
+        "evidence": "Conjecture block. Only a citation was replaced by a link to thm:complex-volume-cusped."
+      },
+      {
+        "field_hash": {
+          "md": "f767c026c031",
+          "ts": "380d82eff144"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
+        "evidence": "Only the label of a linked theorem changed (thm:complex-volume-finite-volume). The conjecture and its Lean placeholder are unchanged."
       }
     ],
     "proof-statement-integrity": [

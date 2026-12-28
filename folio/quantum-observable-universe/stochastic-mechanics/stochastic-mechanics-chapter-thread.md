@@ -6,4 +6,4 @@ The chapter collects exact computations in the Hecke algebra on two and three st
 
 Bar and the braid action meet in [the figure-eight section](#sec:reeb-infinitesimal-galois-braid-commutation), which proves that bar intertwines the braid action on the $(2,2)$ cell with its barred action, as a semilinear map.
 
-That intertwining pairs $q$ with $q^{-1}$, and [the last section](#sec:canonical-basis-reverse-limits) uses it to pose conjectures on the boundary limits: the Lusztig canonical basis at $q = 1$, the identification of the Faddeev and Rogers machinery with the AJ conjecture, a reverse crystal at $q \to \infty$, and a graded Baer-$*$ structure on $\mathcal{H}_q$.
+That intertwining pairs $q$ with $q^{-1}$, and [the last section](#sec:canonical-basis-reverse-limits) studies the boundary values of $q$. It proves that the Hecke algebra has a Kazhdan–Lusztig basis with a value at $q = 1$, that a crystal at $q \to 0$ has a reverse crystal at $q \to \infty$, and that each Jackson depth piece generates a Baer-$*$-ring. The identification of the Faddeev and Rogers machinery with the AJ conjecture stays a conjecture.

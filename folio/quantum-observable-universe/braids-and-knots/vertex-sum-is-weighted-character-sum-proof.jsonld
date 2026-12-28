@@ -14,9 +14,11 @@
   "kind": "proof",
   "title": "Proof: On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum"
+    "papers/quantum-observable-universe/blocks/prop-vertex-sum-is-weighted-character-sum",
+    "papers/quantum-observable-universe/blocks/prop-hecke-standard-basis"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass.ocneanu_frobenius_markov_H3_universal",
+  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum",
+  "leanVerified": true,
   "text": "vertex-sum-is-weighted-character-sum-proof.md",
   "provenance": "authored"
 }

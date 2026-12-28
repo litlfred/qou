@@ -22,5 +22,10 @@
   },
   "DOI": "10.26421/QIC3.1-7",
   "URL": "https://arxiv.org/abs/quant-ph/0205115",
-  "note": "arXiv:quant-ph/0205115 (2002). THE source for Toffoli+Hadamard quantum universality. Added 2026-08-29 (bean qou-nmqd): the q-GoL proof cited fredkin1982 + toffoli1980 for this result, which are classical reversible-computation papers predating it by two decades and cannot carry it. Note the theorem is about the STANDARD Toffoli; a q-deformed gate needs its own argument."
+  "note": "arXiv:quant-ph/0205115 (2002). THE source for Toffoli+Hadamard quantum universality. Added 2026-08-29 (bean qou-nmqd): the q-GoL proof cited fredkin1982 + toffoli1980 for this result, which are classical reversible-computation papers predating it by two decades and cannot carry it. Note the theorem is about the STANDARD Toffoli; a q-deformed gate needs its own argument.",
+  "library": {
+    "docId": "arxiv-quant-ph-0205115v2",
+    "dir": "library/arxiv-quant-ph-0205115v2",
+    "stage": "candidates"
+  }
 }

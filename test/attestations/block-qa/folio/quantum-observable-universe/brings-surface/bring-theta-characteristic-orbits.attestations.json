@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "8b02578b424be337076d2471a4bb503027193163",
         "evidence": "Items 1 and 2 match bring_odd_tritangent_orbits_bdh and bring_even_spin_orbits_bdh (counts 120 and 136, orbit sizes, closure under the two generators, fixed elements of the 5-cycle). The scope note on the surface matches bring_theta_orbits (fourteen orbits, sizes, dimension 0 or 1) and bring_theta_count (136 even, 120 odd); it says that the passage from the model and the completeness of the tritangent planes are not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "f349c1941766",
+          "ts": "528576ce2f8a",
+          "lean": "890c0620e325",
+          "lean_statement": "2645a344ffdb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd5a78b3470d125cd1cceefdc4b6791104cc162e",
+        "evidence": "The three items are unchanged and agree with bring_odd_tritangent_orbits_bdh and bring_even_spin_orbits_bdh: orbit sizes 20,20,20,60 and 1,5,5,5,10,10,10,30,30,30 on H, the values of Q, the fixed elements of the 5-cycle. Only the Scope changed: it now says that the tritangent planes correspond to the odd theta characteristics in Lean, which is RiemannRoch.IsBring.tritangent_theta (120 planes, bijection onto the odd classes), and still says that the passage from H to theta characteristics by quadratic forms is not formalised, which is correct."
       }
     ]
   }

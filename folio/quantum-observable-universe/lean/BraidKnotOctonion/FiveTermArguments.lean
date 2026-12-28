@@ -11,7 +11,7 @@ The arguments are `x, y, y/x, (1 - x⁻¹)/(1 - y⁻¹), (1 - x)/(1 - y)`. This 
 the lifted five-term relation uses: the fourth argument without inverses, the complements
 `1 - z`, the values at `0 < y < x < 1`, and the sign of the imaginary part of a quotient.
 
--- Ref: [neumann-2003] W. D. Neumann, arXiv:math/0307092, §2.
+-- Ref: [neumann2004] W. D. Neumann, arXiv:math/0307092 (Geom. Topol. 8 (2004)), §2.
 -/
 
 set_option autoImplicit false

@@ -9,4 +9,4 @@ Where $n = 0$ in $R$ the identity matrix is itself traceless, and the two summan
 
 This is the decomposition as $R$-modules. That the traceless part is the adjoint representation, and
 not merely a complement of the right rank, is the irreducibility statement of the proposition,
-which is proved separately in the proposition's proof, not in this Lean file.
+which is proved separately in the proposition's proof.

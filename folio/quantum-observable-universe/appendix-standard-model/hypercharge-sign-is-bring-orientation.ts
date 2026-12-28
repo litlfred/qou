@@ -9,10 +9,11 @@ export default proposition({
   title: "The hypercharge sign is the orientation of Bring's surface",
   uses: ["prop:bring-twist-flips-hypercharge", "prop:bring-reflection-parity"],
   lean: {
-    ref: "qou:QOU.StandardModel.BringOrientation.minus_copy_restores_colour_isospin",
+    ref: "qou:QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item",
   },
   tags: ["appendix", "standard-model", "brings-surface"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item. Axioms propext, Classical.choice, Quot.sound at most. Issue #21205." },
     {
       kind: "status",
       date: "2026-11-28",

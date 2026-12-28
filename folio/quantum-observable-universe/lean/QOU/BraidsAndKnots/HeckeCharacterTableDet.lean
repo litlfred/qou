@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # The Hecke character table on cycle-type words is invertible at `n = 4, 5`
 
-The Jones–Markov system of `conj:alpha-k-derivation-procedure` is
+The Jones–Markov system of `prop:jones-markov-weights-unique` is
 `Σ_λ χ_λ(w_μ) y_λ = z^{n − len μ}`, where `w_μ` is the cycle-type word
 (`σ₁ ⋯ σ_{μ₁−1}`, then the same on the next block of strands, …) and `χ_λ` is the
 character of the Hecke algebra `H_n(q)` with `(T − q)(T + q⁻¹) = 0`.

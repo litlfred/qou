@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-vacuum-network-principles"
   ],
-  "leanRef": "qou:MathlibExt.Electrical.VacuumPrinciples.thomson_min",
+  "leanRef": "qou:MathlibExt.Electrical.VacuumPrinciples.vacuum_network_principles",
   "text": "vacuum-network-principles-proof.md",
   "provenance": "authored"
 }

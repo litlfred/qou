@@ -36,4 +36,12 @@ $$
   = \frac{(-1)^k \mu_{2k}^p\,\{2k+1\}}{\{n+k+1\}!\,\{n-k\}!}
   = \frac{(-1)^k \mu_{2k}^p}{(-1)^k\, Q_{n,k}} = \frac{\mu_{2k}^p}{Q_{n,k}} ,
 $$
-using the node product in the third step and $(-1)^k(-1)^k = 1$. Summing over $k \le n$ gives $c_{n,p} = \delta_n$, which proves both parts.
+using the node product in the third step and $(-1)^k(-1)^k = 1$. Summing over $k \le n$ gives $c_{n,p} = \delta_n$, which proves parts 1 and 2.
+
+*Strands.* The projector $f = f_s$ satisfies $e_i f = 0$ for every $i$. So for $y \in \mathrm{TL}_s$ one has $y f = \varepsilon(y) f$, where $\varepsilon: \mathrm{TL}_s \to K$ is the algebra homomorphism with $\varepsilon(e_i) = 0$. It is enough to compute $\varepsilon$, and $\varepsilon(\sigma_i) = A$.
+
+Let $h_{s+1} = \sigma_s \cdots \sigma_1\sigma_1 \cdots \sigma_s$ be the braid in which the last strand goes once around $s$ others. Closing this strand means to put $h_{s+1}$ between two copies of $e_{s+1}$ in $\mathrm{TL}_{s+2}$, and the closed loop $z_s$ is the element with $e_{s+1} h_{s+1} e_{s+1} = z_s e_{s+1}$. To find it, expand the two outer crossings $\sigma_s = A + A^{-1}e_s$. With $h_1 = 1$ and the loop value $\delta = -a - a^{-1}$, this gives $z_1 = A^2\delta + 2 + A^{-2}\delta$ and $z_s = (A^2\delta + 2) h_s + A^{-2} z_{s-1}$ for $s \ge 2$. We take this recursion as the definition of $z_s$. Here $A^2\delta + 2 = 1 - a^2$, and $\varepsilon(h_s) = A^{2(s-1)} = a^{s-1}$. Induction on $s$ gives $\varepsilon(z_s) = -a^{s+1} - a^{-s-1} = \lambda_s$: indeed $(1 - a^2)a^{s-1} + a^{-1}(-a^{s} - a^{-s}) = -a^{s+1} - a^{-s-1}$.
+
+For the twist, $e_i\sigma_{i+1}e_i = (A\delta + A^{-1})e_i = -A^3 e_i$ is the curl, and the full twist has $s(s-1)$ crossings. So $\varepsilon(t_s) = (-A^3)^s A^{s(s-1)} = (-1)^s A^{s^2+2s} = \mu_s$. This proves part 3.
+
+Since $\varepsilon$ is a homomorphism, $R_n(z_{2m}) f_{2m} = R_n(\lambda_{2m}) f_{2m}$, and this is $0$ for $n > m$. Also $t_{2m}^{\,p} f_{2m} = \mu_{2m}^{\,p} f_{2m}$. So part 4 is part 1 multiplied by $f_{2m}$. For part 5, apply $\varepsilon$ to the hypothesis. Since $\varepsilon(f_{2m}) = 1$, this gives $\sum_{n \le m} d_n R_n(\lambda_{2m}) = \mu_{2m}^{\,p}$ for $m \ge 1$. For $m = 0$ the equation is $d_0 = 1$. Part 2 then gives $d_n = c_{n,p}$.

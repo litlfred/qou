@@ -1,4 +1,4 @@
-**Proof.** The idea is to describe the curve by two charts and to compare the differentials on them. The comparison shows that $\omega$ is the restriction of $\mathcal{O}(1)$. Sections of its powers are then forms in the coordinates, and the first cohomology is what remains of the functions on the overlap.
+The idea is to describe the curve by two charts and to compare the differentials on them. The comparison shows that $\omega$ is the restriction of $\mathcal{O}(1)$. Sections of its powers are then forms in the coordinates, and the first cohomology is what remains of the functions on the overlap.
 
 *Two charts are enough.* Each of $x_0, x_1, x_2$ is a root of $\prod_{i \le 2} (T - x_i)$, whose lower coefficients lie in the ideal $(x_3, x_4)$. So its cube lies in $(x_3, x_4)$, and there is no point with $x_3 = x_4 = 0$. The charts $x_4 = 1$ and $x_3 = 1$ cover $\mathcal{B}$. The equations are symmetric in the coordinates, so both charts have the same coordinate ring $A$. On the overlap $u = x_3/x_4$ is invertible.
 
@@ -8,7 +8,7 @@ It remains to see that the minors have no common zero. A division with remainder
 $$
 \sum_a c_a\, m_a = 50 .
 $$
-Put $\eta = \tfrac{1}{50} \sum_a c_a\, dx_a$. Then $m_b\, \eta = \tfrac{1}{50} \sum_a c_a m_a\, dx_b = dx_b$, so $\eta$ generates the differentials. The derivation above sends $\eta$ to $1$, so $f \eta = 0$ only for $f = 0$. The number $50$ is natural here: the curve becomes singular modulo $2$ and modulo $5$.
+Since $10w = 1$ for some $w$, the number $50$ is invertible, with inverse $2w^2$. Put $\eta = \tfrac{1}{50} \sum_a c_a\, dx_a$. Then $m_b\, \eta = \tfrac{1}{50} \sum_a c_a m_a\, dx_b = dx_b$, so $\eta$ generates the differentials. The derivation above sends $\eta$ to $1$, so $f \eta = 0$ only for $f = 0$. The number $50$ is natural here: the curve becomes singular modulo $2$ and modulo $5$.
 
 *The transition.* On the chart $x_3 = 1$ let $\eta'$ be the generator given by the same formula. In the coordinates of the first chart, its functions are $x_a/u$ for $a \le 2$ and $1/u$. The rule $d(x_a/u) = u^{-2}(u\, dx_a - x_a\, du)$ and the equations of the curve, for example
 $$
@@ -18,13 +18,13 @@ show that every coordinate function of the second chart has the differential $-u
 $$
 \eta' = -u\, \eta .
 $$
-Up to the sign, which we absorb in $\eta'$, this is the rule $x_3 = u\, x_4$ for the coordinates themselves.
+Up to the sign, which one absorbs in $\eta'$, this is the rule $x_3 = u\, x_4$ for the coordinates themselves.
 
 *Canonical ring.* A section of $\omega^{\otimes m}$ is thus a pair $f, g \in A$ with $f = u^m g$ on the overlap, where $g$ is read in the second chart. An element $r \in R$ of degree $m$ gives such a pair, by setting $x_4 = 1$ and $x_3 = 1$. Conversely, multiply $f$ and $g$ by powers of $x_4$ and $x_3$ to clear denominators. This gives $a, b \in R$ with
 $$
 x_3^p\, a = x_4^q\, b, \qquad f = a/x_4^q, \quad g = b/x_3^p .
 $$
-The ring $R$ is free over $k[x_3, x_4]$ by [the proposition on the classical limit and the canonical ring](#prop:aether-classical-limit-canonical-ring), and in the polynomial ring $x_3^p f = x_4^q g$ forces $x_4^q$ to divide $f$. So $a = x_4^q\, r$ and $b = x_3^p\, r$ for one $r \in R$, and $r$ is the section we want. It is unique because $x_4$ does not divide zero. The products match, so this is an isomorphism of rings.
+The ring $R$ is free over $k[x_3, x_4]$ by [the proposition on the classical limit and the canonical ring](#prop:aether-classical-limit-canonical-ring), and in the polynomial ring $x_3^p f = x_4^q g$ forces $x_4^q$ to divide $f$. So $a = x_4^q\, r$ and $b = x_3^p\, r$ for one $r \in R$, and $r$ is the section one wants. It is unique because $x_4$ does not divide zero. The products match, so this is an isomorphism of rings.
 
 *Serre duality.* Let $B$ be the ring of functions on the overlap. The products $u^e x_0^i x_1^j$, with $e \in \mathbb{Z}$, $i \le 2$ and $j \le 1$, form a basis of $B$. The sections $f\eta^m$ that extend to the first chart are spanned by the products with $e \ge 0$. Those that extend to the second are spanned by the products with $e \le m - i - j$, because $x_0$ and $x_1$ each lose a factor $u$ there. The first cohomology of $\omega^{\otimes m}$ is the quotient of $B$ by both spans, so the products with
 $$

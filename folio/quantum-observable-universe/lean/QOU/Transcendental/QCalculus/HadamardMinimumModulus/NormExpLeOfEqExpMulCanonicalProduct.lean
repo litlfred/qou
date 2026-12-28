@@ -24,16 +24,16 @@ entire, and `‖f z‖ ≤ A exp (C ‖z‖^ρ)`, then for every `τ > σ` with 
 `‖exp (g z)‖ ≤ A' exp (C' ‖z‖^τ)`. No lower bound on `P` or `Re g` is assumed: it is
 produced by `exp_neg_le_norm_canonicalProduct` on the separated circles of
 `exists_separated_radius`, and propagated inside by the maximum modulus principle. -/
-theorem norm_exp_le_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a : ℕ → ℂ} (p : ℕ)
-    {ρ σ τ A C : ℝ} (hg : Differentiable ℂ g) (ha : ∀ n, a n ≠ 0) (hσ0 : 0 < σ)
-    (hpσ : (p : ℝ) ≤ σ) (hσp : σ ≤ (p : ℝ) + 1) (hs : Summable (fun n => ‖a n‖ ^ (-σ)))
+theorem norm_exp_le_of_eq_exp_mul_canonicalProduct {ι : Type*} [Countable ι] {a : ι → ℂ} {f g : ℂ → ℂ} (p : ℕ)
+    {ρ σ τ A C : ℝ} (hg : Differentiable ℂ g) (ha : ∀ i, a i ≠ 0) (hσ0 : 0 < σ)
+    (hpσ : (p : ℝ) ≤ σ) (hσp : σ ≤ (p : ℝ) + 1) (hs : Summable (fun i => ‖a i‖ ^ (-σ)))
     (hρτ : ρ ≤ τ) (hστ : σ < τ) (hC : 0 < C)
     (hbound : ∀ z, ‖f z‖ ≤ A * Real.exp (C * ‖z‖ ^ ρ))
-    (hfac : ∀ z, f z = Complex.exp (g z) * ∏' n, weierstrassFactor p (z / a n)) :
+    (hfac : ∀ z, f z = Complex.exp (g z) * ∏' i, weierstrassFactor p (z / a i)) :
     ∃ A' C' : ℝ, 0 < A' ∧ 0 < C' ∧
       ∀ z, ‖Complex.exp (g z)‖ ≤ A' * Real.exp (C' * ‖z‖ ^ τ) := by
-  set S := ∑' n, ‖a n‖ ^ (-σ) with hSdef
-  have hS : 0 ≤ S := tsum_nonneg fun n => Real.rpow_nonneg (norm_nonneg _) _
+  set S := ∑' i, ‖a i‖ ^ (-σ) with hSdef
+  have hS : 0 ≤ S := tsum_nonneg fun i => Real.rpow_nonneg (norm_nonneg _) _
   set M : ℝ := 2 * S + 2 with hM
   have hM0 : 0 ≤ M := by linarith
   set A1 := max A 1 with hA1
@@ -51,7 +51,6 @@ theorem norm_exp_le_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a : ℕ 
     have : max ‖z‖ 1 ≤ ‖z‖ + 1 := max_le (by linarith) (by linarith [norm_nonneg z])
     rw [hM]; linarith
   have hr0 : 0 < r := by linarith
-  -- the bound on the separated circle
   set B := C * r ^ ρ + minModConst p σ r * S * r ^ σ with hB
   have hcircle : ∀ w ∈ frontier (Metric.ball (0 : ℂ) r),
       ‖Complex.exp (g w)‖ ≤ A1 * Real.exp B := by
@@ -60,7 +59,7 @@ theorem norm_exp_le_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a : ℕ 
     have hP := exp_neg_le_norm_canonicalProduct p ha hσ0 hpσ hσp hs
       (by rw [hw]; norm_num; linarith) (separated_of_norm_eq hsep hw)
     rw [hw] at hP
-    set P := ∏' n, weierstrassFactor p (w / a n)
+    set P := ∏' i, weierstrassFactor p (w / a i)
     set e := ‖Complex.exp (g w)‖
     have he : 0 ≤ e := norm_nonneg _
     have hfw : e * ‖P‖ ≤ A1 * Real.exp (C * r ^ ρ) := by
@@ -80,7 +79,6 @@ theorem norm_exp_le_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a : ℕ 
   have hmax := Complex.norm_le_of_forall_mem_frontier_norm_le Metric.isBounded_ball
     (hg.cexp.diffContOnCl) hcircle hzmem
   refine hmax.trans ?_
-  -- real bookkeeping
   have hBD : B ≤ D * r ^ τ := exponent_le_growthD p hrge hσ0.le hστ hρτ hC.le hS
   have hrτ : r ^ τ ≤ (‖z‖ + M) ^ τ := Real.rpow_le_rpow hr0.le hrM hτ0
   have hsum := add_rpow_le_two_rpow_mul (norm_nonneg z) hM0 hτ0

@@ -19,8 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "cites": [
-    "references/kassel2008",
-    "references/turaev1994"
+    "references/kassel2008"
   ],
   "tags": [
     "hecke-algebra",
@@ -28,7 +27,7 @@
     "vacuum-ring",
     "photon"
   ],
-  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.heckeH3Rel_of_braiding",
+  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.hecke_relations_from_braiding",
   "text": "hecke-relations-from-braiding.md",
   "provenance": "authored"
 }

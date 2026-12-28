@@ -1,4 +1,4 @@
-A categorical connection equips the observable algebra $A$ with a covariant-derivative structure. The abstract triple carries the same differential geometry as a bundle with connection. Here $\Omega^1(A)$ plays the role of one-forms, and $\nabla$ sends an observable to its differential. The statement below is the case of a commutative observable algebra, where $\Omega^1(A)$ is the module of Kähler differentials and $A \otimes_A \Omega^1(A) = \Omega^1(A)$.
+A categorical connection is a covariant derivative on the observable algebra $A$, as for a bundle with connection: $\Omega^1(A)$ plays the role of one-forms, and $\nabla$ sends an observable to its differential. The statement below is the case of a commutative observable algebra, where $\Omega^1(A)$ is the module of Kähler differentials and $A \otimes_A \Omega^1(A) = \Omega^1(A)$.
 
 *Let $A$ be a commutative algebra over a commutative ring $R$, let $\Omega^1(A) = \Omega^1_{A/R}$ be its module of Kähler differentials, and let $d \colon A \to \Omega^1(A)$ be the de Rham differential. Then:*
 

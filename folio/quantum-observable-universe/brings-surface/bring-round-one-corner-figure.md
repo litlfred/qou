@@ -1,0 +1,1 @@
+This is the neighbourhood of one corner in [the previous figure](#fig:bring-plane-to-sphere). The even permutations keep the two kinds of pentagon apart, and these are the sixty rotations of the icosahedron. An odd permutation exchanges the kinds, so it does not descend to the sphere.

@@ -6,6 +6,7 @@ from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-li
 set_compute_dps()
 from qou_substrate.constants import q_at
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = q_at(); P = q + 1 / q - 2
 hc = mpf("197.3269804"); me = mpf(M_E_MEV_STR)
 M = mpf(_codata_value("proton-electron mass ratio")) * me
@@ -27,4 +28,4 @@ for _ in range(2000):
 res = {"n": len(fam), "P": str(P)[:10], "hits_1pct": hits,
        "closest5": {n: str(v)[:8] for n, v in closest}, "null_mean_hits": sum(cnt) / len(cnt)}
 print(res["hits_1pct"], res["closest5"], res["null_mean_hits"])
-json.dump(res, open("docs/audits/length-dimensional/2026-12-19-proton-radius-pressure-output.json", "w"), indent=1)
+json.dump(res, open("docs/audits/length-dimensional/2026-12-19-proton-radius-pressure-output.json", "w"), indent=1, default=_mpf_strict_json_default)

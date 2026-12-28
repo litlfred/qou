@@ -25,7 +25,7 @@
     "coproduct",
     "matrix-coefficients"
   ],
-  "leanRef": "qou:QOU.UqSl2.comul_unique",
+  "leanRef": "qou:QOU.UqSl2.uq_sl2_bialgebra",
   "text": "uq-sl2-bialgebra.md",
   "provenance": "authored"
 }

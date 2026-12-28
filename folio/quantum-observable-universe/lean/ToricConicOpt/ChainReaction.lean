@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Card
 import Mathlib.Logic.Relation
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.Linarith
@@ -11,9 +12,11 @@ Two generic facts, independent of the Hecke algebra:
 
 * `exists_stable_of_potential`, `no_infinite_cascade`: if every move strictly
   lowers a natural-number potential, every cascade stops, after at most
-  `E s` moves, at a stable state (no improving move leaves it).  Any strict
-  order on a FINITE state space (such as lexicographic (violation, crossing
-  cost) on bounded powers) is of this kind, by ranking the states.
+  `E s` moves (`cascade_length_le`), at a stable state (no improving move leaves it).
+* `exists_potential_iff`: on a FINITE state space there is such a potential if and only
+  if no cascade returns to its start.  In particular the moves can be contained in any
+  strict order (`exists_potential_of_strictOrder`), such as lexicographic (violation,
+  crossing cost) on bounded powers.
 * `light_cone`: if one synchronous round updates each particle from its
   bond-graph neighbours only, then after `t` rounds a change at a set `D` can
   only have reached particles within `t` bond steps of `D`.
@@ -49,6 +52,43 @@ theorem exists_stable_of_potential (step : S → S → Prop) (E : S → ℕ)
       have hlt : E u < n := by rw [← hs]; exact hE s u hu
       obtain ⟨t, hut, ht⟩ := ih (E u) hlt u rfl
       exact ⟨t, Relation.ReflTransGen.head hu hut, ht⟩
+
+/-- **A cascade that starts at `f 0` has at most `E (f 0)` moves.** -/
+theorem cascade_length_le (step : S → S → Prop) (E : S → ℕ)
+    (hE : ∀ s t, step s t → E t < E s) (f : ℕ → S) (n : ℕ)
+    (hf : ∀ k < n, step (f k) (f (k + 1))) : E (f n) + n ≤ E (f 0) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have h1 := ih fun k hk => hf k (Nat.lt_succ_of_lt hk)
+    have h2 := hE _ _ (hf n (Nat.lt_succ_self n))
+    omega
+
+/-- **On a finite set a potential exists exactly when no cascade returns to its start.** The number of states that can be
+reached from `s` by at least one move is a potential. -/
+theorem exists_potential_iff [Finite S] (step : S → S → Prop) :
+    (∃ E : S → ℕ, ∀ s t, step s t → E t < E s) ↔ ∀ s, ¬ Relation.TransGen step s s := by
+  constructor
+  · rintro ⟨E, hE⟩ s hs
+    have key : ∀ t, Relation.TransGen step s t → E t < E s := fun t ht => by
+      induction ht with
+      | single h => exact hE _ _ h
+      | tail _ h ih => exact (hE _ _ h).trans ih
+    exact lt_irrefl _ (key s hs)
+  · intro h
+    refine ⟨fun s => {t | Relation.TransGen step s t}.ncard, fun s t hst => ?_⟩
+    refine Set.ncard_lt_ncard ⟨fun u hu => Relation.TransGen.head hst hu, fun hsub => ?_⟩ (Set.toFinite _)
+    exact h t (hsub (Relation.TransGen.single hst))
+
+/-- **Moves on a finite set that go down in a strict order have a potential.** -/
+theorem exists_potential_of_strictOrder [Finite S] (step lt : S → S → Prop) [IsStrictOrder S lt]
+    (h : ∀ s t, step s t → lt t s) : ∃ E : S → ℕ, ∀ s t, step s t → E t < E s := by
+  refine (exists_potential_iff step).2 fun s hs => irrefl (r := lt) s ?_
+  have key : ∀ t, Relation.TransGen step s t → lt t s := fun t ht => by
+    induction ht with
+    | single hst => exact h _ _ hst
+    | tail _ hst ih => exact _root_.trans (h _ _ hst) ih
+  exact key s hs
 
 /-- Along any cascade, after `k` moves the potential has dropped by at least `k`. -/
 theorem potential_drop (step : S → S → Prop) (E : S → ℕ)
@@ -116,5 +156,34 @@ theorem light_cone (adj : ι → ι → Prop) (F : (ι → α) → (ι → α))
     exact hi ⟨j, hj, hjt⟩
 
 end LightCone
+
+/-- **Cascades end, and changes spread one step at a time**, every item of `prop:cascade-termination-light-cone`. With a
+potential: (1) every state reaches a stable one, (2) a stable state admits no first move, (3) no cascade is infinite and
+(5) a cascade from `s` has at most `E s` moves. (4) The light cone of a local update. (6) On a finite set a potential
+exists exactly when no cascade returns, in particular when every move goes down in a strict order. -/
+theorem cascade_termination_light_cone {S : Type*} (step : S → S → Prop) :
+    (∀ E : S → ℕ, (∀ s t, step s t → E t < E s) →
+      (∀ s, ∃ t, Relation.ReflTransGen step s t ∧ Stable step t) ∧
+      (∀ f : ℕ → S, (∀ k, step (f k) (f (k + 1))) → ∀ k, E (f k) + k ≤ E (f 0)) ∧
+      (¬ ∃ f : ℕ → S, ∀ k, step (f k) (f (k + 1))) ∧
+      ∀ (f : ℕ → S) (n : ℕ), (∀ k < n, step (f k) (f (k + 1))) → E (f n) + n ≤ E (f 0) ∧ n ≤ E (f 0)) ∧
+    (∀ s, Stable step s → (∀ t, Relation.ReflTransGen step s t → t = s) ∧ ∀ t, ¬ Relation.TransGen step s t) ∧
+    (∀ {ι α : Type*} (adj : ι → ι → Prop) (F : (ι → α) → (ι → α)),
+      (∀ x y i, (∀ j, adj i j → x j = y j) → F x i = F y i) → ∀ (D : ι → Prop) (x y : ι → α),
+        (∀ i, ¬ D i → x i = y i) → ∀ t i, ¬ Reach adj D t i → F^[t] x i = F^[t] y i) ∧
+    ∀ [Finite S], ((∃ E : S → ℕ, ∀ s t, step s t → E t < E s) ↔ ∀ s, ¬ Relation.TransGen step s s) ∧
+      ∀ (lt : S → S → Prop) [IsStrictOrder S lt], (∀ s t, step s t → lt t s) →
+        ∃ E : S → ℕ, ∀ s t, step s t → E t < E s := by
+  refine ⟨fun E hE => ⟨exists_stable_of_potential step E hE, potential_drop step E hE,
+      fun ⟨f, hf⟩ => no_infinite_cascade step E hE f hf, fun f n hf => ?_⟩, fun s hs => ⟨fun t h => ?_, fun t h => ?_⟩,
+    fun adj F hloc D x y => light_cone adj F hloc D x y,
+    ⟨exists_potential_iff step, fun lt _ => exists_potential_of_strictOrder step lt⟩⟩
+  · have := cascade_length_le step E hE f n hf
+    exact ⟨this, by omega⟩
+  · rcases h.cases_head with h' | ⟨u, hu, _⟩
+    · exact h'.symm
+    · exact absurd hu (hs u)
+  · obtain ⟨u, hu, _⟩ := Relation.TransGen.head'_iff.1 h
+    exact hs u hu
 
 end QOU.Optimization.ChainReaction
