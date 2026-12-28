@@ -460,31 +460,6 @@ noncomputable def gramScaledEntry (u : ℝ) : Fin 6 → Fin 6 → ℝ
 noncomputable def gramScaled (u : ℝ) : Matrix (Fin 6) (Fin 6) ℝ :=
   Matrix.of (gramScaledEntry u)
 
-set_option maxHeartbeats 4000000 in
-set_option maxRecDepth 8000 in
-/-- Determinant of a `6 × 6` matrix unchanged by swapping the indices `1 ↔ 2` and `3 ↔ 4`:
-the two antisymmetric directions split off, leaving a `4 × 4` determinant. -/
-private theorem det_six_of_swap_symm {R : Type*} [CommRing R]
-    (a b c d e f g h k l m n p r s t v w : R) :
-    (!![a, b, b, c, c, d;
-        e, f, g, h, h, k;
-        e, g, f, h, h, k;
-        l, m, m, n, p, r;
-        l, m, m, p, n, r;
-        s, t, t, v, v, w] : Matrix (Fin 6) (Fin 6) R).det =
-      (f - g) * (n - p) *
-        (a * ((f + g) * ((n + p) * w - 2 * v * r) - 2 * h * (2 * m * w - 2 * t * r)
-            + k * (4 * m * v - 2 * t * (n + p)))
-          - 2 * b * (e * ((n + p) * w - 2 * v * r) - 2 * h * (l * w - s * r)
-            + k * (2 * l * v - s * (n + p)))
-          + 2 * c * (e * (2 * m * w - 2 * t * r) - (f + g) * (l * w - s * r)
-            + k * (2 * l * t - 2 * s * m))
-          - d * (e * (4 * m * v - 2 * t * (n + p)) - (f + g) * (2 * l * v - s * (n + p))
-            + 2 * h * (2 * l * t - 2 * s * m))) := by
-  rw [Matrix.det_fin_six]
-  simp only [Matrix.of_apply, Matrix.cons_val]
-  ring
-
 set_option maxHeartbeats 40000000 in
 set_option maxRecDepth 8000 in
 /-- Determinant of the polynomial scaled Gram matrix, by splitting
@@ -492,23 +467,58 @@ set_option maxRecDepth 8000 in
 theorem gramScaled_det (u : ℝ) :
     (gramScaled u).det =
       -((u-1)*(u+1)*(u^3+u-1)^5*(u^3+u^2+1)^5*(u^6-u^5+u^4-u^3+2*u^2-u+1)*(u^6+u^5+2*u^4+u^3+u^2+u+1))*u^8 := by
-  have hM : gramScaled u = !![gramScaledEntry u 0 0, gramScaledEntry u 0 1, gramScaledEntry u 0 1,
-        gramScaledEntry u 0 3, gramScaledEntry u 0 3, gramScaledEntry u 0 5;
-      gramScaledEntry u 1 0, gramScaledEntry u 1 1, gramScaledEntry u 1 2,
-        gramScaledEntry u 1 3, gramScaledEntry u 1 3, gramScaledEntry u 1 5;
-      gramScaledEntry u 1 0, gramScaledEntry u 1 2, gramScaledEntry u 1 1,
-        gramScaledEntry u 1 3, gramScaledEntry u 1 3, gramScaledEntry u 1 5;
-      gramScaledEntry u 3 0, gramScaledEntry u 3 1, gramScaledEntry u 3 1,
-        gramScaledEntry u 3 3, gramScaledEntry u 3 4, gramScaledEntry u 3 5;
-      gramScaledEntry u 3 0, gramScaledEntry u 3 1, gramScaledEntry u 3 1,
-        gramScaledEntry u 3 4, gramScaledEntry u 3 3, gramScaledEntry u 3 5;
-      gramScaledEntry u 5 0, gramScaledEntry u 5 1, gramScaledEntry u 5 1,
-        gramScaledEntry u 5 3, gramScaledEntry u 5 3, gramScaledEntry u 5 5] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-  rw [hM, det_six_of_swap_symm]
-  simp only [gramScaledEntry]
-  ring
+  rw [gramScaled, Matrix.det_fin_six]
+  simp only [Matrix.of_apply]
+  rw [show gramScaledEntry u 0 2 = gramScaledEntry u 0 1 from rfl,
+    show gramScaledEntry u 0 4 = gramScaledEntry u 0 3 from rfl,
+    show gramScaledEntry u 2 0 = gramScaledEntry u 1 0 from rfl,
+    show gramScaledEntry u 2 1 = gramScaledEntry u 1 2 from rfl,
+    show gramScaledEntry u 2 2 = gramScaledEntry u 1 1 from rfl,
+    show gramScaledEntry u 1 4 = gramScaledEntry u 1 3 from rfl,
+    show gramScaledEntry u 2 3 = gramScaledEntry u 1 3 from rfl,
+    show gramScaledEntry u 2 4 = gramScaledEntry u 1 3 from rfl,
+    show gramScaledEntry u 2 5 = gramScaledEntry u 1 5 from rfl,
+    show gramScaledEntry u 3 2 = gramScaledEntry u 3 1 from rfl,
+    show gramScaledEntry u 4 0 = gramScaledEntry u 3 0 from rfl,
+    show gramScaledEntry u 4 1 = gramScaledEntry u 3 1 from rfl,
+    show gramScaledEntry u 4 2 = gramScaledEntry u 3 1 from rfl,
+    show gramScaledEntry u 4 3 = gramScaledEntry u 3 4 from rfl,
+    show gramScaledEntry u 4 4 = gramScaledEntry u 3 3 from rfl,
+    show gramScaledEntry u 4 5 = gramScaledEntry u 3 5 from rfl,
+    show gramScaledEntry u 5 2 = gramScaledEntry u 5 1 from rfl,
+    show gramScaledEntry u 5 4 = gramScaledEntry u 5 3 from rfl]
+  -- the two swap-antisymmetric directions split off
+  trans
+      (gramScaledEntry u 1 1 - gramScaledEntry u 1 2) * (gramScaledEntry u 3 3 - gramScaledEntry u 3 4) *
+        (gramScaledEntry u 0 0 * ((gramScaledEntry u 1 1 + gramScaledEntry u 1 2) * ((gramScaledEntry u 3 3 + gramScaledEntry u 3 4) * gramScaledEntry u 5 5 - 2 * gramScaledEntry u 5 3 * gramScaledEntry u 3 5) - 2 * gramScaledEntry u 1 3 * (2 * gramScaledEntry u 3 1 * gramScaledEntry u 5 5 - 2 * gramScaledEntry u 5 1 * gramScaledEntry u 3 5)
+            + gramScaledEntry u 1 5 * (4 * gramScaledEntry u 3 1 * gramScaledEntry u 5 3 - 2 * gramScaledEntry u 5 1 * (gramScaledEntry u 3 3 + gramScaledEntry u 3 4)))
+          - 2 * gramScaledEntry u 0 1 * (gramScaledEntry u 1 0 * ((gramScaledEntry u 3 3 + gramScaledEntry u 3 4) * gramScaledEntry u 5 5 - 2 * gramScaledEntry u 5 3 * gramScaledEntry u 3 5) - 2 * gramScaledEntry u 1 3 * (gramScaledEntry u 3 0 * gramScaledEntry u 5 5 - gramScaledEntry u 5 0 * gramScaledEntry u 3 5)
+            + gramScaledEntry u 1 5 * (2 * gramScaledEntry u 3 0 * gramScaledEntry u 5 3 - gramScaledEntry u 5 0 * (gramScaledEntry u 3 3 + gramScaledEntry u 3 4)))
+          + 2 * gramScaledEntry u 0 3 * (gramScaledEntry u 1 0 * (2 * gramScaledEntry u 3 1 * gramScaledEntry u 5 5 - 2 * gramScaledEntry u 5 1 * gramScaledEntry u 3 5) - (gramScaledEntry u 1 1 + gramScaledEntry u 1 2) * (gramScaledEntry u 3 0 * gramScaledEntry u 5 5 - gramScaledEntry u 5 0 * gramScaledEntry u 3 5)
+            + gramScaledEntry u 1 5 * (2 * gramScaledEntry u 3 0 * gramScaledEntry u 5 1 - 2 * gramScaledEntry u 5 0 * gramScaledEntry u 3 1))
+          - gramScaledEntry u 0 5 * (gramScaledEntry u 1 0 * (4 * gramScaledEntry u 3 1 * gramScaledEntry u 5 3 - 2 * gramScaledEntry u 5 1 * (gramScaledEntry u 3 3 + gramScaledEntry u 3 4)) - (gramScaledEntry u 1 1 + gramScaledEntry u 1 2) * (2 * gramScaledEntry u 3 0 * gramScaledEntry u 5 3 - gramScaledEntry u 5 0 * (gramScaledEntry u 3 3 + gramScaledEntry u 3 4))
+            + 2 * gramScaledEntry u 1 3 * (2 * gramScaledEntry u 3 0 * gramScaledEntry u 5 1 - 2 * gramScaledEntry u 5 0 * gramScaledEntry u 3 1)))
+  · generalize gramScaledEntry u 0 0 = a
+    generalize gramScaledEntry u 0 1 = b
+    generalize gramScaledEntry u 0 3 = c
+    generalize gramScaledEntry u 0 5 = d
+    generalize gramScaledEntry u 1 0 = e
+    generalize gramScaledEntry u 1 1 = f
+    generalize gramScaledEntry u 1 2 = g
+    generalize gramScaledEntry u 1 3 = h
+    generalize gramScaledEntry u 1 5 = k
+    generalize gramScaledEntry u 3 0 = l
+    generalize gramScaledEntry u 3 1 = m
+    generalize gramScaledEntry u 3 3 = n
+    generalize gramScaledEntry u 3 4 = p
+    generalize gramScaledEntry u 3 5 = r
+    generalize gramScaledEntry u 5 0 = s
+    generalize gramScaledEntry u 5 1 = t
+    generalize gramScaledEntry u 5 3 = v
+    generalize gramScaledEntry u 5 5 = w
+    ring
+  · simp only [gramScaledEntry]
+    ring
 
 set_option maxHeartbeats 40000000 in
 set_option maxRecDepth 8000 in
@@ -517,11 +527,33 @@ set_option maxRecDepth 8000 in
 theorem gram_scale_rel (u : ℝ) (hu : u ≠ 0) :
     Matrix.diagonal (Lval u) * gramMatrix u = gramScaled u := by
   have h1 : (u^2+1) ≠ 0 := by positivity
+  have rui := mul_inv_cancel₀ hu
+  have rd := mul_inv_cancel₀ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Matrix.diagonal, gramMatrix,
       gramScaled, gramScaledEntry, gramEntry, Lval] <;>
-    (try field_simp) <;> (try ring1)
+    (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (try generalize u⁻¹ = ui at *) <;> (try generalize (u ^ 2 + 1)⁻¹ = d at *) <;>
+    first
+      | ring1
+      | linear_combination (u*(u^2 + 1)) * rd
+      | linear_combination (u^2*(d*u^2 + d + 1)) * rd
+      | linear_combination ((u^2 + 1)*(u^2 + u - 1)) * rd
+      | linear_combination (u^3*(u^2 + 1)) * rd
+      | linear_combination (u*(u^2 + 1)^2*(u^2 + u - 1)) * rui
+      | linear_combination (u^4*(d*u^2 + d + 1)) * rd
+      | linear_combination (u^2*(u^2 + 1)*(u^2 + u - 1)) * rd
+      | linear_combination (d^2*(u^2 + 1)^2*(ui*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * rui + ((u^4 + u - 1)*(u^4 + u^3 - 1)*(d*u^2 + d + 1)) * rd
+      | linear_combination (u^6*(d*u^2 + d + 1)) * rd
+      | linear_combination (u^4*(u^2 + 1)*(u^2 + u - 1)) * rd
+      | linear_combination (d^2*u^2*(u^2 + 1)^2*(ui*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * rui + (u^2*(u^4 + u - 1)*(u^4 + u^3 - 1)*(d*u^2 + d + 1)) * rd
+      | linear_combination (u^2*(u^2 + 1)^2*(ui*u + 1)*(u^2 + u - 1)^2) * rui
+      | linear_combination (d*(u^2 + 1)^2*(ui*u + 1)*(ui^2*u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * rui + ((u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * rd
+      | linear_combination (u^6*(u^2 + 1)*(u^2 + u - 1)) * rd
+      | linear_combination (d^2*u^4*(u^2 + 1)^2*(ui*u + 1)*(u^4 + u - 1)*(u^4 + u^3 - 1)) * rui + (u^4*(u^4 + u - 1)*(u^4 + u^3 - 1)*(d*u^2 + d + 1)) * rd
+      | linear_combination (d*u^2*(u^2 + 1)^2*(ui*u + 1)*(ui^2*u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * rui + (u^2*(u^2 + 1)*(u^10 + u^9 - u^8 - u^5 + u^2 + u - 1)) * rd
+      | linear_combination ((u^2 + 1)^2*(ui*u + 1)*(ui^2*u^2 - ui*u + 1)*(ui^2*u^2 + ui*u + 1)*(u^12 + u^11 - 2*u^10 - u^9 + 2*u^8 + u^7 - u^6 - u^5 + 2*u^4 + u^3 - 2*u^2 - u + 1)) * rui
 
 set_option maxHeartbeats 40000000 in
 set_option maxRecDepth 8000 in
@@ -717,10 +749,16 @@ set_option maxHeartbeats 2000000 in
 theorem gramMatrixD_mulVec_radical (q : ℝ) :
     (gramMatrixD q).mulVec (gramRadicalD q) = 0 := by
   have hd : (q^2 + 1) ≠ 0 := by positivity
+  have rd := mul_inv_cancel₀ hd
   ext i
   simp only [Matrix.mulVec, dotProduct, gramMatrixD, Matrix.of_apply,
     Fin.sum_univ_six, gramRadicalD, Pi.zero_apply]
-  fin_cases i <;> simp only [gramEntryD] <;> (try field_simp) <;> (try ring1)
+  fin_cases i <;> simp only [gramEntryD] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (try generalize (q ^ 2 + 1)⁻¹ = d at *) <;>
+    first
+      | ring1
+      | linear_combination (-q^3*(d*q^2 - d - 1)) * rd
+      | linear_combination (-d*q^2) * rd
 
 /-- **THEOREM.** `det G_D(q) = 0` for every real `q`.
 
@@ -771,18 +809,40 @@ set_option maxHeartbeats 1600000 in
 theorem gramMatrixD_eq_general (q : ℝ) (hq : q ≠ 0) :
     gramMatrixD q = QOU.Machinery.H3.gramMatrix (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) := by
   have hd : (q ^ 2 + 1) ≠ 0 := by positivity
+  have rqi := mul_inv_cancel₀ hq
+  have rd := mul_inv_cancel₀ hd
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gramMatrixD, gramEntryD, QOU.Machinery.H3.gramMatrix] <;> (try field_simp) <;> (try ring1)
+    simp [gramMatrixD, gramEntryD, QOU.Machinery.H3.gramMatrix] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (try generalize q⁻¹ = qi at *) <;> (try generalize (q ^ 2 + 1)⁻¹ = d at *) <;>
+    first
+      | ring1
+      | linear_combination (d*qi*q^4) * rd + (-d*q^3*(d - 1)) * rqi
+      | linear_combination (qi*q) * rd + (1 - d) * rqi
+      | linear_combination (d*qi^2*q^4*(q - 1)*(q + 1)) * rd + (-d*q^2*(d*qi*q^5 + d*qi*q^3 - d*qi*q - d*q^4 + d*q^2 - d - qi*q^3 + qi*q - q^2)) * rqi
+      | linear_combination (qi^2*q^2*(2*d*q^4 - d*q^2 + d + 1)) * rd + (-2*d^2*qi*q^7 - 2*d^2*qi*q^5 - d^2*qi*q - 2*d^2*q^4 - d^2 + 2*d*qi*q^5 - 2*d*qi*q^3 + 2*d*q^4 + qi*q + 1) * rqi
+      | linear_combination (d*qi^3*q^4*(q^4 - q^2 + 1)) * rd + (-d*q*(d*qi^2*q^8 - d*qi^2*q^4 + d*qi^2*q^2 + d*qi*q^7 + 3*d*qi*q^5 - d*qi*q^3 + d*qi*q - 2*d*q^6 + d*q^4 - d*q^2 + d - qi^2*q^6 + qi^2*q^4 - qi^2*q^2 - qi*q^5 + qi*q^3 - q^4 - q^2)) * rqi
+      | linear_combination (qi^4*q^4*(d*q^6 + d*q^2 + 1)) * rd + (-d^2*qi^3*q^11 - d^2*qi^3*q^9 - d^2*qi^3*q^7 - 2*d^2*qi^3*q^5 - d^2*qi^2*q^10 - d^2*qi^2*q^8 + 3*d^2*qi^2*q^6 - 2*d^2*qi^2*q^4 - d^2*qi*q^9 - 7*d^2*qi*q^7 - 2*d^2*qi*q^3 + 3*d^2*q^8 - d^2*q^6 - 2*d^2*q^2 + d*qi^3*q^9 - d*qi^3*q^3 + d*qi^2*q^8 + d*qi*q^7 - 3*d*qi*q^3 + d*q^6 + 3*d*q^4 + qi^3*q^3 + qi^2*q^2 + qi*q + 1) * rqi
 
 set_option maxHeartbeats 1600000 in
 /-- **Convention C is the general Gram at `z = u/(u²+1)`**, with `u = √q`. -/
 theorem gramMatrix_eq_general (u : ℝ) (hu : u ≠ 0) :
     gramMatrix u = QOU.Machinery.H3.gramMatrix (u / (u ^ 2 + 1)) (u ^ 2 - (u ^ 2)⁻¹) := by
   have hd : (u ^ 2 + 1) ≠ 0 := by positivity
+  have rui := mul_inv_cancel₀ hu
+  have rd := mul_inv_cancel₀ hd
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gramMatrix, gramEntry, QOU.Machinery.H3.gramMatrix] <;> (try field_simp) <;> (try ring1)
+    simp [gramMatrix, gramEntry, QOU.Machinery.H3.gramMatrix] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]) <;>
+    (try generalize u⁻¹ = ui at *) <;> (try generalize (u ^ 2 + 1)⁻¹ = d at *) <;>
+    first
+      | ring1
+      | linear_combination (-d*ui^2*u^2*(u - 1)*(u + 1)) * rd + (d*(ui*u + 1)*(d*u^4 - u^2 + 1)) * rui
+      | linear_combination (d*(ui + u^3 + u^2 + 1)) * rui + (-ui*u^2 - ui*u + ui + 1) * rd
+      | linear_combination (d^2*(ui*u + 1)*(-ui^2 + u^6 + u^5 + u^3 + u^2)) * rui + (d*u*(-ui + u)*(ui + u)) * rd
+      | linear_combination (d^2*(ui*u + 1)*(-ui + u^3 + u^2 + 1)*(ui + u^3 + u^2 + 1)) * rui + (-ui^2*d*u^6 - 2*ui^2*d*u^5 - ui^2*d - ui^2*u^4 - 2*ui^2*u^3 + ui^2*u^2 + 2*ui^2*u - ui^2 + 2*d*u^3 + d*u^2 + d + 1) * rd
+      | linear_combination (d^2*(ui*u + 1)*(ui^4 + ui^2*u^10 + ui^2*u^9 + ui^2*u^7 - ui^2*u^6 - ui^2*u^5 - ui^2*u^3 - 2*ui^2*u^2 + u^8 + u^7 + u^5 + 2*u^4 + u^3 + u)) * rui + (-d*(ui^4*u^10 + ui^4*u^9 - ui^4*u^8 - ui^4*u^5 + ui^4*u^2 - ui^4 + 2*ui^2*u^3 - u^5 - u)) * rd
+      | linear_combination (d^2*(ui*u + 1)*(-ui^6 + ui^4*u^14 + ui^4*u^13 + ui^4*u^11 - ui^4*u^10 + ui^4*u^8 + 2*ui^4*u^6 + ui^4*u^4 + 3*ui^4*u^2 + ui^2*u^12 + ui^2*u^11 + ui^2*u^9 - ui^2*u^8 + ui^2*u^6 - 4*ui^2*u^4 - 3*ui^2*u^3 + ui^2*u^2 - 3*ui^2*u + u^10 + u^9 + u^7 + 3*u^6 + 3*u^5 + u^4 + 3*u^3 + 2*u^2 + 1)) * rui + (-ui^6*d*u^14 - ui^6*d*u^13 + ui^6*d*u^12 - ui^6*d*u^8 - ui^6*d*u^6 + ui^6*d*u^2 - ui^6*d - ui^6*u^12 - ui^6*u^11 + 2*ui^6*u^10 + ui^6*u^9 - 2*ui^6*u^8 - ui^6*u^7 + ui^6*u^6 + ui^6*u^5 - 2*ui^6*u^4 - ui^6*u^3 + 2*ui^6*u^2 + ui^6*u - ui^6 + 3*ui^4*d*u^3 - 3*ui^2*d*u^5 - 3*ui^2*d*u + d*u^7 + 3*d*u^3 + d*u^2 + d + 1) * rd
 
 /-- **The D-frame determinant, reached through the general form.**
 
