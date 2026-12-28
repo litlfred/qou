@@ -10,7 +10,7 @@ export default remark({
     "prop:categorical-mass-markov",
     "thm:jones-markov-trace",
     "prop:q-hecke-seminormal-character-closure",
-    "conj:unified-curvature-rank-mass-formula",
+    "prop:unified-curvature-rank-mass-formula",
     "prop:curvature-rank-no-gb-stratification",
   ],
   authorNotes: [

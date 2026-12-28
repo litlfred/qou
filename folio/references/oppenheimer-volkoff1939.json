@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "oppenheimer-volkoff1939",
+  "type": "article-journal",
+  "title": "On massive neutron cores",
+  "author": [
+    {
+      "family": "Oppenheimer",
+      "given": "J. R."
+    },
+    {
+      "family": "Volkoff",
+      "given": "G. M."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1939,
+        2,
+        15
+      ]
+    ]
+  },
+  "volume": "55",
+  "page": "374-381",
+  "URL": "https://jila.colorado.edu/~ajsh/courses/astr1120_03/text/chapter7/oppenheimer.html",
+  "note": "verified 2026-12-27 on a JILA course reproduction of the article (title, authors, Physical Review 55, 15 Feb 1939). The pages 374-381 are from the Lean site; no DOI was checked."
+}
