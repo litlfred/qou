@@ -39,3 +39,10 @@ Next honest step: decide or derive which map 𝔡_{n+1} is in the Hecke realisat
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-ncxf`: old parent `qou-27ys` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+## 2026-12-28: the statement of conj:topological-mass no longer fits the definition of mass (independent review, session_01Qmmkt9PdEQ9PEGgumienYD)
+Three defects in mass-endomorphism/topological-mass.md on main 518facb83cf. All need the owner's yes, since they change a conjecture.
+1. The displayed formula sets m(rho), an element of the ground ring R (def:mass-identity), equal to a sum of norms, a real number. The transcribed trace value |phi(tr alpha)| has to stand on the left, as in prop:topological-mass-upper-bound.
+2. "This equals the mass of the base-level cycle rho_0" is false in general: rem:topological-mass-cat-descended-mass-reading gives the dual numbers as a counterexample.
+3. The upper bound is quoted without the ring homomorphism phi and without hypothesis (T), that the mass is the trace of the integrand.
+Smaller, same topic: topological-mass-eigenspace-decomp-proof.md says "by the mass identity" where the statement has it as a hypothesis.
