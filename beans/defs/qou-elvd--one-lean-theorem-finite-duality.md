@@ -25,3 +25,5 @@ Read at 4fb7cd95bb: the seven pages against their theorems, with the definitions
 - Ordered-ring duality: `∀ r > 0, ∃ r', r' * r = 1` says that positive elements are invertible, and such an r' is positive because r' r = 1 > 0. "Exactly one is positive and the other is 0" is the disjunction 0 < u ∧ v = 0 or u = 0 ∧ 0 < v, for both families of slacks. Optimality of x and λ is stated against all feasible points. For a feasible and bounded primal the last conjunct gives a feasible dual, and the first then gives both optima with equal values, as the page says. Denominator one in the hypotheses of item 3 loses nothing, since a point with positive denominator can be divided by it.
 - Dual function: the unique active index on a cell is right, from the strict inequalities.
 - Cascades: the strict order in item 6 is any strict order on the finite set.
+
+**Signature holds at 4b6f679dcb.** The pages and Lean files of this work are the same as at 4fb7cd95bb.

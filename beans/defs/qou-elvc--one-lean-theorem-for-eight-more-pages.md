@@ -30,3 +30,5 @@ Checked on the other six:
 - Hypercharge glue: 30 = 5 · 6 elements k(0,0,12) + j(1,1,5) give the quotient ℤ/5 with form 2k²/5. The new sentence in the proof is right: 2k² = 0 only for k = 0 in ℤ/5, so there is no Lagrangian and the order is exactly two. The passage from metric groups to the Witt group stays a citation, as the page says.
 - Channel ranks and maps between strands: two-strand chirality is a hypothesis in Lean and part of axiom 5 in the definition on the page. The index shifts of the Chebyshev conditions agree.
 - Quark slots, twisted transport, chirality pullback: every item is stated.
+
+**Clause settled, read at 1f980ddb3f.** `vortex_lines_move` states the invariance of the vorticity form in every normed space as its last conjunct. It compiles; axioms propext, Classical.choice, Quot.sound. No other page or Lean text of this work has changed since 807787dfea.
