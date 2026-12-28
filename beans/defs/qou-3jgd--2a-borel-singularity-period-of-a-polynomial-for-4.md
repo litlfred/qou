@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-30T01:05:37Z
-updated_at: 2026-12-28T00:47:03Z
+updated_at: 2026-12-28T01:01:23Z
 parent: c7vs
 ---
 
@@ -48,3 +48,6 @@ Details are in §4 and §5 of docs/audits/2026-12-07-41-borel-singularity-deriva
 
 ## 2026-12-28 00:47Z claimed
 Claimed by 'Clear stalled milestone items, part 1' (session_01Qmmkt7PMZNBmBucEeLrTrE) for the three open steps.
+
+## 2026-12-28 claimed (thread "Clear stalled milestone items, part 1", issue litlfred/qou#21098)
+Working on the three open steps: continuation up to the gap, singularity, Stokes constant 3. Route: J_m(tau) = state integral at shift m/b, b^2 = tau. J_1 + J_-1 = J_0 (difference equation); the lateral sums are J_0 + J_-1 and J_0 + J_1, and they add to 3 J_0. Then a Cauchy integral over three sectors. Session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
