@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:c1-theta-zero-locus-and-pole-divisor",
   lean: {
-    ref: "qou:QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm",
+    ref: "qou:QOU.QBeta.C1Analytic.c1_connection_every_item",
     validation: "validated",
   },
   title:
@@ -14,7 +14,8 @@ export default proposition({
     // conj:qdifference-kernel-prolongation-symbol removed (qou-tm3c): the conjecture consumes this block's theta growth, not the reverse.
   ],
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `connChi_c1ConnMatrix_eq_closedForm` proves item 6, the closed form of the connection cross-ratio $\\chi$ away from the zero and pole orbits; items 1–5 (zeros of $\\theta_p$, winding increment, exact zero divisor, analyticity of the canonical solutions, and the pole divisor of $P$) are not formalised by this declaration." },
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item: QOU.QBeta.C1Analytic.c1_connection_every_item (QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge/C1ConnectionEveryItem.lean); before, it named connChi_c1ConnMatrix_eq_closedForm only. Items 1 to 6 with the two series, the theta-normalised solutions, both determinants, the meromorphic elliptic connection matrix, the theta form on the whole punctured plane with a pole at every point of its two orbits, and the orders of the cross-ratio at every point of the fundamental annulus. In Lean p = P^2 and q = P^4. Axioms propext, Classical.choice, Quot.sound at most. Issue #21383." },
+    { kind: "caveat", date: "2026-11-29", body: "(Superseded 2026-12-28.) The Lean declaration `connChi_c1ConnMatrix_eq_closedForm` proves item 6, the closed form of the connection cross-ratio $\\chi$ away from the zero and pole orbits; items 1–5 (zeros of $\\theta_p$, winding increment, exact zero divisor, analyticity of the canonical solutions, and the pole divisor of $P$) are not formalised by this declaration." },
     {
       kind: "status",
       date: "2026-08-08",

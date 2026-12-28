@@ -228,6 +228,22 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement items 1–6 (q = p², 1 < q < 5; zeros of θ_p exactly −p^ℤ, simple; θ_p(pw) = wθ_p(w); analytic canonical solutions; p-elliptic connection matrix; theta factorisation; χ closed form with unit prefactor, elliptic order 2). Lean (P with p = P², q = P⁴, P⁴ < 5): C1ThetaZeroLocus qThetaC_eq_zero_iff, qThetaC_analyticOrderAt_neg_zpow (items 1–3); C1SeriesConvergence analyticity of both series, c1ZeroSol/c1InfSol_satisfiesRamifiedC1, det_c1Fund*, c1ConnMatrix_elliptic (item 4); c1ConnMatrix_theta_closedForm (item 5); connChi_c1ConnMatrix_eq_closedForm and c1ChiClosedForm_fundamental_annulus_order_two (item 6). Hypotheses agree (hT is T²p³ = p² − 1 with p = P²). Inline proof follows the same route.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "8797e076c000",
+          "ts": "bce01c9a1b10",
+          "lean": "e7e5bc253d5c",
+          "lean_statement": "6fd146969f60"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89480176a93ee6e7cc97198ed5bca902413a0b48",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
