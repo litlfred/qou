@@ -2132,6 +2132,16 @@ import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS6.HasFDerivAtCompNeg
 import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS6.FderivMet
 import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS6.FderivCpx
 import QOU.Transcendental.BraidKnotOctonion.ButruilleModelS6
+import MathlibExt.CrossSevenIsotropy
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.FderivStabiliser
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.BilinStabiliser
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.DotESymm
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.DotEJ₀
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.DotEPos
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.DotEExt
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.InvariantMetric
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6.InvariantComplex
+import QOU.Transcendental.BraidKnotOctonion.ButruilleUniqueS6
 import MathlibExt.SmoothnessOrder
 import MathlibExt.ThreeSymmetricIdentification
 import MathlibExt.ThreeSymmetricModelFlag

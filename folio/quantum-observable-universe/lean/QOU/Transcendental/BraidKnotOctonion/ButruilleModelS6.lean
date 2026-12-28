@@ -17,7 +17,8 @@ where `d` is the differential of the central projection at `q`. The metric is ev
 first derivative at `0` is `0`, and the derivative of `J` at `0` is `(X, v) ↦ (0, X) × (0, v)`
 without its first component. It is skew in `X` and `v`, which is the nearly Kähler condition.
 
-This is the second of the four models in Theorem 1 of Butruille.
+This is the second of the four models in Theorem 1 of Butruille. `ButruilleUniqueS6` proves that
+the invariant structure is unique up to homothety.
 
 ## References
 
