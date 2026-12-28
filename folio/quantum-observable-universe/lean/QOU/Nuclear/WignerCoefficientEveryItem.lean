@@ -1,4 +1,4 @@
-import QOU.Nuclear.SpechtStates
+import BraidKnotOctonion.SpechtStates
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
 
 /-!

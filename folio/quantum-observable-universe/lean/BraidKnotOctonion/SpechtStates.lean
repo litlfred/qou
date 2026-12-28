@@ -1,4 +1,4 @@
-import QOU.Nuclear.FourEqualRows
+import BraidKnotOctonion.FourEqualRows
 import QOU.Nuclear.EvenPairCount
 import HeckeTemperleyLieb.OVBaseSeminormalVector
 import HeckeTemperleyLieb.SpechtCrossKappa

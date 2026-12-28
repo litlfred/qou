@@ -45,6 +45,8 @@ import BraidKnotOctonion.CentralIdempotentInvolution
 import BraidKnotOctonion.CentralIdempotentLaurent
 import BraidKnotOctonion.CentralIdempotentSignTwist
 import BraidKnotOctonion.BlockCenter
+import BraidKnotOctonion.FourEqualRows
+import BraidKnotOctonion.SpechtStates
 import BraidKnotOctonion.StandardTableauUnique
 import BraidKnotOctonion.ClassicalMarkovTrace
 import BraidKnotOctonion.CoendRibbonFunctional
@@ -5509,8 +5511,6 @@ import QOU.Nuclear.NucleonFlavourIsDetermined
 import QOU.Nuclear.NucleonFlavourTypedLetters
 import QOU.Nuclear.NucleonMotion
 import QOU.Nuclear.NucleonPairSums
-import QOU.Nuclear.FourEqualRows
-import QOU.Nuclear.SpechtStates
 import QOU.Nuclear.WignerCoefficientEveryItem
 import QOU.Nuclear.NucleonSU4Characters
 import QOU.Nuclear.NucleonSU4TwoCoupling
