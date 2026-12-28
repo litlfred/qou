@@ -15,14 +15,18 @@ factorial `[n]_q!` (the Poincaré polynomial of `H_n(q)`), and the
 
   `[n]_q! ≠ 0  ⟺  q` is not a `k`-th root of unity for any `2 ≤ k ≤ n`,
 
-for `q ≠ 1` over an integral domain.  This is exactly the *parameter-side*
+for `q ≠ 1` over an integral domain.  This is the *parameter-side*
 condition of Wenzl's semisimplicity criterion
-([`WenzlSchurElement.WenzlGeneric`](WenzlSchurElement.lean),
-[`wenzl1988`]): `H_n(q)` is semisimple iff `[n]_q! ≠ 0`.  The **hard**
-half — `[n]_q! ≠ 0 ⟹ H_n(q)` semisimple — needs the Hecke algebra +
-Gram/Schur machinery (beans `qou-phir`/`qou-0y6h`/`qou-q5bp`); this
-brick discharges the arithmetic side, sorry-free, over a commutative ring
-(§7c: no archimedean input until the real `1 < q` corollary).
+(`PNeqNpEquivalence.WenzlGeneric`, [`wenzl1988`]).  Let `Q = q²` with a
+unit `q`, and let `H_n(Q)` have the relation `(T − Q)(T + 1) = 0`.  Over a
+field, `H_n(Q)` is semisimple iff `[n]_Q! ≠ 0`
+(`isSemisimpleRing_hecke_iff_of_isField` in
+`BraidKnotOctonion.HeckeSemisimpleCriterion`, in the symmetric
+normalisation).  Over a commutative ring `R` with `Q − 1` zero or a unit,
+`H_n(Q)` is semisimple iff `R` is semisimple and `[n]_Q!` is a unit
+(`isSemisimpleRing_hecke_iff`, stated factor by factor).  This file
+supplies the arithmetic side (§7c: no archimedean input until the real
+`1 < q` corollary).
 -/
 
 namespace QOU.MathlibExt
@@ -76,7 +80,7 @@ theorem qFactorial_succ (q : K) (n : ℕ) :
     qFactorial q (n + 1) = qFactorial q n * qIntGeo q (n + 1) := by
   rw [qFactorial, qFactorial, Finset.prod_range_succ]
 
-/-- **Parameter genericity** (field form of `WenzlSchurElement.WenzlGeneric`):
+/-- **Parameter genericity** (`PNeqNpEquivalence.WenzlGeneric` for a ring):
     `q` is not a `k`-th root of unity for any `2 ≤ k ≤ n`. -/
 def QGeneric (q : K) (n : ℕ) : Prop := ∀ k, 2 ≤ k → k ≤ n → q ^ k ≠ 1
 
@@ -131,8 +135,7 @@ theorem qFactorial_pos {q : ℝ} (hq : 0 < q) (n : ℕ) : 0 < qFactorial q n := 
     real `q > 1` — in particular the substrate `q₀ ≈ 1.10998` — has
     `[n]_q! ≠ 0` for every `n` (indeed `> 0` by `qFactorial_pos`): no
     quantum integer vanishes, so the parameter-side hypothesis of
-    Wenzl's criterion is discharged.  Bridges to
-    `WenzlSchurElement.wenzlGeneric_of_one_lt`. -/
+    Wenzl's criterion holds over `ℝ`. -/
 theorem qFactorial_ne_zero_of_one_lt {q : ℝ} (hq : 1 < q) (n : ℕ) :
     qFactorial q n ≠ 0 :=
   ne_of_gt (qFactorial_pos (lt_trans one_pos hq) n)
@@ -140,9 +143,7 @@ theorem qFactorial_ne_zero_of_one_lt {q : ℝ} (hq : 1 < q) (n : ℕ) :
 /-- **Genericity from positivity (sorry-free).**  For real `q > 1`, the
     parameter genericity `QGeneric q n` holds — the form Wenzl's
     criterion consumes — recovered here from the quantum-factorial
-    route (`qFactorial_ne_zero_of_one_lt` + `qFactorial_ne_zero_iff`),
-    agreeing with the direct order-arithmetic proof in
-    `WenzlSchurElement`. -/
+    route (`qFactorial_ne_zero_of_one_lt` + `qFactorial_ne_zero_iff`). -/
 theorem qGeneric_of_one_lt {q : ℝ} (hq : 1 < q) (n : ℕ) : QGeneric q n :=
   (qFactorial_ne_zero_iff hq.ne' n).mp (qFactorial_ne_zero_of_one_lt hq n)
 

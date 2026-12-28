@@ -44,6 +44,9 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FigureEightGrowth/GrowthFunction.lean": {
    "compact": "growthG_quadratic: no saddle is located by compactness; the saddle is the closed form 2 pi - arccos(cosh u - 1/2), proved to be the only maximiser in growthG_lt; compactness gives the largest value of the difference quotient, which is the constant of the quadratic bound"
   },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/MurakamiYokota/Complex/GrowthRate/ExistsGap.lean": {
+   "compact": "exists_gap: no saddle is located by compactness; the saddle at u = 0 is the closed form y = 5 pi / 3, proved to be the only maximiser in neg_Cl_2_lt; compactness gives the largest value on the set of y at distance at least eta from it"
+  },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/StateAxis/BentLe.lean": {
    "decimal": "The decimals are bounds of an isolating interval, or bounds derived from it. The point itself is exact: -1 + ic with c = (3/pi) log p, p the real root of the explicit Z-polynomial p^3 - p - 1 (1.32 < p < 1.33); the critical equation upperDer 2 (-1) (-1 + ic) = 0 is proved from it in SaddleNegOne.lean."
   },

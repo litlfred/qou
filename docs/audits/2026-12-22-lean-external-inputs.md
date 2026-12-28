@@ -1,6 +1,6 @@
 # Published theorems that Lean assumes as hypotheses
 
-Bean `qou-fpjy`. Measured on `3a75027f21` (2026-12-28) with [`scripts/lean-external-input-inventory.py`](../../scripts/lean-external-input-inventory.py), which defines the states and the limits of the textual match. Rerun it for current figures.
+Bean `qou-fpjy`. Measured on `ee1e0eb219` (2026-12-28) with [`scripts/lean-external-input-inventory.py`](../../scripts/lean-external-input-inventory.py), which defines the states and the limits of the textual match. Rerun it for current figures.
 
 `#print axioms` does not show a cited theorem that is carried as a `Prop` hypothesis, so a result conditional on the literature prints the same axioms as an unconditional one. The script lists these hypotheses and what assumes them.
 
@@ -8,11 +8,11 @@ Bean `qou-fpjy`. Measured on `3a75027f21` (2026-12-28) with [`scripts/lean-exter
 
 - 46 hypotheses name the exact cited result. The script finds 44 of them concluded somewhere in the corpus. The other two are `JohanssonLemma39`, which is proved under a statement that writes the definition out, and `KhesinTheorem25`, which fails as stated for some choice of the linking number and is proved in corrected form.
 - "Concluded" can mean a special case or a reduction, for example `DeligneGoncharovBound`, which is proved in weight one only: read the concluding theorem before writing "proved". The rows with a note say so where it was read.
-- 74 further classes and structures name a source but not the result, and 47 of them are assumed by some declaration. 23 of these 47 are open for the script. They need reading: some state a cited theorem and need the `Cited result:` link, others are a defined notion or a conjecture of this paper.
-- 5 of the 23 open ones are assumed by a declaration that a content block names.
+- 70 further classes and structures name a source but not the result, and 44 of them are assumed by some declaration. 20 of these 44 are open for the script. They need reading: some state a cited theorem and need the `Cited result:` link, others are a defined notion or a conjecture of this paper.
+- 5 of the 20 open ones are assumed by a declaration that a content block names.
 - Every citation key resolves to a reference record or a library entry.
 
-The state of a row comes from the script, except where a note names the theorem that was read. Rows of the earlier version that are missing here belong to hypotheses that no longer exist in Lean or no longer meet the script's definition.
+The state of a row comes from the script, except where a note names the theorem that was read. Rows of the earlier version that are missing here belong to hypotheses that no longer exist in Lean or no longer meet the script's definition. A row marked "retired" is kept to say what replaced the hypothesis.
 
 ## Linked hypotheses
 
@@ -97,19 +97,20 @@ The state of a row comes from the script, except where a note names the theorem 
 | `QOU.BraidKnot.QbetaC4StructuralFormClass` | [jones1985] | open | 1 | none |
 | `QOU.BraidKnot.SnWedderburnPartitionBridge.SnIsotypicSpechtSplit` | [vershik-kerov1977] | concluded | 17 | none |
 | `QOU.BraidsAndKnots.BorromeanBlochGroupElement` | [neumann-zagier1985] | concluded | 3 | none |
-| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | [kassel1995] | open | 1 | none |
+| `QOU.BraidsAndKnots.CategoricalLinkingOperation` | kassel1995 | retired 2026-12-28: `linking_operation_properties` proves when each property holds | 0 | `prop:categorical-linking-operation` |
+| `QOU.BraidsAndKnots.M1DescentDPPConvergence.DescentDPPMarginConvergence` | ivanov-olshanski2003, johansson2001 | retired 2026-12-28: `QOU.BraidsAndKnots.FirstOddMoment.m1_pos` proves the positivity for every `n ≥ 3` without it | 0 | none |
 | `QOU.BraidsAndKnots.PoincareLefschetzBorromean` | [lefschetz1926], [neumann-zagier1985] | concluded | 3 | none |
 | `QOU.BraidsAndKnots.TypeBFoldingCpt` | [lusztig2003] | concluded in type A (`TypeBFold.instTypeBFoldingCpt`) | 7 | none |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | [jones1987] | open | 1 | conj:categorical-higgs-mechanism |
 | `QOU.BraidsAndKnots.WeinbergAngleCategorical` | [jones1987] | open | 1 | none |
-| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | [donagi-markman1994], [donagi1997] | open | 2 | none |
+| `QOU.Brings.CategoricalLagrangianDMCubic.QDonagiMarkmanCubicCondition` | donagi-markman1994, donagi1997 | retired 2026-12-28: the criterion is proved, `QOU.DividedPowerPotential.donagi_markman_tfae` | 0 | none |
 | `QOU.BringsSurface.MISWAbelianisation` | [yekutieli2015] | derived for ordered products and along paths (`misw_abelianisation_path`) | 1 | none |
 | `QOU.Machinery.StrongAJFigureEight.TransferLemmas` | [nguyen-tran-2021] | concluded over a localisation of the coefficients: `QOU.BraidsAndKnots.FigureEightJones.transferLemmas_recOp`, 2026-12-28; over the Laurent polynomials it fails for this operator (`not_transferLemmas_recOp`) | 1 | none |
 | `QOU.MassTheory.NucleonSplittingLegendreCoulomb.TwoChannelNucleonSplittingHypothesis` | [cottingham1963] | open | 1 | none |
 | `QOU.MathlibExt.SDPRealUniqueness.SDPSlaterUniqueness` | [alizadeh-haeberly-overton-1997], [boyd-vandenberghe-2004] | concluded | 2 | none |
 | `QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass` | [behrens-buhring1971] | open | 1 | none |
 | `QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass` | [behrens-buhring1982] | open | 1 | none |
-| `QOU.Observations.NVBringAction` | [bring1786] | open | 1 | none |
+| `QOU.Observations.NVBringAction` | bring1786 | retired 2026-12-28: replaced by `exists_traceFixing_action` | 0 | `prop:trace-fixing-symmetric-group-action` |
 | `QOU.QBeta.CKRecursion.HabiroLadderRecursion` | [habiro2004] | concluded | 1 | none |
 | `QOU.QuantumSu2Relations` | [kassel1995] | concluded | 12 | none |
 | `QOU.StandardModel.ComplexSkewCayleyJarlskog.ComplexSkewCayleyJarlskogClass` | [kobayashi-maskawa1973] | concluded | 1 | none |

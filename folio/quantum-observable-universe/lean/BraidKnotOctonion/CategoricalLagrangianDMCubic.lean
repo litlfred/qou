@@ -1,3 +1,4 @@
+import QOU.Core.DividedPowerPotential
 import Mathlib.Tactic
 
 /-!
@@ -7,8 +8,8 @@ import Mathlib.Tactic
 SCAFFOLD** for an *open research route*, not a proof of anything about the
 keystone binding kernel.  It states — honestly, as content-bearing conjecture
 carriers with **no instances** — the structural chain by which the
-Donagi–Markman "cubic condition" (`[donagi-markman1996cubics]` §1;
-`[donagi1997swintegrable]`) would give the keystone binding kernel **C1** an
+Donagi–Markman "cubic condition" (`[donagi-markman1994]` §1;
+`[donagi1997]`) would give the keystone binding kernel **C1** an
 **independent geometric origin**, de-tautologizing the QDM-3 result.
 
 **Why de-tautologize.**  `QOU.Machinery.QProlongation.symbol_eq_recurrence_kernel`
@@ -34,13 +35,14 @@ holomorphic-symplectic **2-form**, NOT the 4-form.
 
 ## The structural chain (each item stated honestly)
 
-1. `QDonagiMarkmanCubicCondition` — **primary conjecture class** (§3b-tax).  The
-   q-analogue of DM's cubic condition on a q-Lagrangian fibration: there is a
-   *field of totally-symmetric cubics* `c ∈ Sym³ T*B` whose contraction is the
-   differential of the (q-)period map.  Content-bearing: the field asserts the
-   period differential is *totally* symmetric (the integrability that is
-   equivalent to the fibration being Lagrangian / the period matrix being a
-   Hessian), which is FALSE for a generic fibration.  No instance (open).
+1. `exists_cubic_iff` — the Donagi–Markman **criterion**, proved: a totally
+   symmetric cubic `c` with `∂_k τ_{ij} = c_{ijk}` exists exactly when
+   `∂_k τ_{ij} = ∂_j τ_{ik}`.  Every prepotential satisfies it
+   (`ofPrepotential_symm`), it is automatic in dimension one
+   (`symm_of_dim_le_one`), and from dimension two on it can fail
+   (`exists_not_symm`).  The equivalence with Lagrangian period lattices and with
+   the existence of a prepotential is
+   `QOU.DividedPowerPotential.donagi_markman_tfae`.
 
 2. `BringHolomorphicSymplectic` — **primary conjecture class** (§3b-tax).  The
    Bring hyperkähler cone carries a non-degenerate holomorphic-symplectic 2-form
@@ -48,16 +50,12 @@ holomorphic-symplectic **2-form**, NOT the 4-form.
    (`def:categorical-lagrangian`, `rem:wavefront-propagation`) is **Lagrangian**
    (isotropic + half-dimensional) w.r.t. it.  Content-bearing; no instance.
 
-3. `categorical_lagrangian_dm_cubic` — **conditional theorem** (§3b-cond),
-   proved sorry-free *modulo* classes (1)+(2) taken as explicit `[Instance]`
-   hypotheses (the binders ARE the dependency edges, §3b-tax).  It composes the
-   two class fields: it extracts the DM q-cubic of the Bring fibration, *derives*
-   its full `S₃`/3-cycle symmetry from the two transposition symmetries (a
-   genuine composition, not a self-assuming projection), and carries through the
-   Lagrangian isotropy of the wavefront from class (2).
+3. `categorical_lagrangian_dm_cubic` — **conditional theorem**: for a fibration
+   whose period derivative is symmetric as in (1), and with (2) as an instance
+   hypothesis, it gives the cubic with its 3-cycle symmetry and the isotropy of
+   the wavefront.
 
-4. `QCubicEqBindingKernel` — **THE TARGET, dependent conjecture class** (§3b-tax;
-   depends on class (1) via an `[Instance]` binder).  It asserts the open
+4. `QCubicEqBindingKernel` — **THE TARGET, open conjecture class** (§3b-tax).  It asserts the open
    identity: the DM q-cubic of the Bring fibration equals the binding kernel
    **C1** — concretely, the q-cubic's leading self-contraction is the nonzero
    recurrence-kernel weight κ = `QOU.Machinery.QProlongation.recurrenceKernelLead`
@@ -75,9 +73,9 @@ holomorphic-symplectic **2-form**, NOT the 4-form.
   (`proof-no-empty-prop-carrier` / `proof-claims-unencoded` would flag a bare
   marker).
 * **No fake instances** to "close" a primary/target conjecture; **no
-  `native_decide`**; **no relabelling** a conjecture as a theorem.  The one
-  theorem here is genuinely conditional (§3b-cond) and derives its conclusion
-  from the class fields.
+  `native_decide`**; **no relabelling** a conjecture as a theorem.  The
+  theorem `categorical_lagrangian_dm_cubic` is conditional, and its hypotheses
+  are in its statement.
 * Nothing here is wired to production; C1 gets no geometric origin from this
   file — the scaffold *narrows the search*, it does not close the keystone.
 
@@ -91,10 +89,10 @@ substrate→archimedean wall.
 
 ## References
 
-- [donagi-markman1996cubics] https://arxiv.org/abs/alg-geom/9408004 (§1 "The
+- [donagi-markman1994] https://arxiv.org/abs/alg-geom/9408004 (§1 "The
   cubic condition": a family of abelian varieties admits a Lagrangian ACIHS
   structure iff there is a field of cubics on `TB` such that `dPeriod = ⟨c,·⟩`).
-- [donagi1997swintegrable] https://arxiv.org/abs/alg-geom/9705010 (SW
+- [donagi1997] https://arxiv.org/abs/alg-geom/9705010 (SW
   specialisation: `c_{ijk} = ∂³F`, `τ_{ij} = ∂²F`).
 - [grassi-gu-marino2019qsw] https://doi.org/10.1007/JHEP07(2020)106 (quantum SW
   curve as a difference operator — the difference-kernel touch-point).
@@ -116,8 +114,7 @@ namespace QOU.Brings.CategoricalLagrangianDMCubic
 /-! ### Geometric data carriers (data structures — NOT conjectures)
 
 These are the geometric objects the conjectures are stated *about*, analogous to
-`QOU.AlgebraicSubstrate.ReebEpsilon`.  Naming data does not assert anything; the
-logical content lives entirely in the conjecture classes below.
+`QOU.AlgebraicSubstrate.ReebEpsilon`.  Naming data does not assert anything.
 -/
 
 /-- **q-Lagrangian fibration data.**  A base of dimension `dim` together with the
@@ -125,8 +122,7 @@ logical content lives entirely in the conjecture classes below.
     `τ_{ij}` is the (symmetric) q-period matrix.  We record only the symmetry the
     period matrix carries a priori — symmetry in the first two slots
     (`τ_{ij} = τ_{ji}`).  The *third-slot* symmetry is exactly the Donagi–Markman
-    cubic condition and is therefore NOT recorded here — it is the content of the
-    conjecture class `QDonagiMarkmanCubicCondition`. -/
+    cubic condition (`exists_cubic_iff`) and is therefore not recorded here. -/
 structure QLagrangianFibration (R : Type*) [CommRing R] where
   /-- Complex dimension of the fibration base `B`. -/
   dim : ℕ
@@ -154,41 +150,54 @@ structure BringHKData (R : Type*) [CommRing R] where
       tangent directions. -/
   onShell : Fin dim → Prop
 
-/-! ### (1) Primary conjecture — the q-analogue Donagi–Markman cubic condition -/
+/-! ### (1) The Donagi–Markman cubic condition: a criterion, not a conjecture -/
 
-/-- **§3b primary conjecture class — the q-Donagi–Markman cubic condition.**
+/-- **The cubic condition.** A totally symmetric cubic `c` with `∂_k τ_{ij} = c_{ijk}` exists exactly
+when the derivative of the period matrix is symmetric in its last two indices. The equivalence with
+Lagrangian period lattices and with a prepotential is
+`QOU.DividedPowerPotential.donagi_markman_tfae`. -/
+-- Ref: [donagi-markman1994] §1
+theorem exists_cubic_iff {R : Type*} [CommRing R] (F : QLagrangianFibration R) :
+    (∃ c : Fin F.dim → Fin F.dim → Fin F.dim → R,
+      (∀ i j k, c i j k = c j i k) ∧ (∀ i j k, c i j k = c i k j) ∧
+        ∀ i j k, F.dPeriod i j k = c i j k) ↔
+      ∀ i j k, F.dPeriod i j k = F.dPeriod i k j := by
+  constructor
+  · rintro ⟨c, -, h, e⟩ i j k
+    rw [e, e, h]
+  · exact fun h => ⟨F.dPeriod, F.dPeriod_symm_ij, h, fun _ _ _ => rfl⟩
 
-    `@conjecture: primary`
+/-- Over a base of dimension at most one the condition always holds. -/
+theorem symm_of_dim_le_one {R : Type*} [CommRing R] (F : QLagrangianFibration R) (h : F.dim ≤ 1)
+    (i j k : Fin F.dim) : F.dPeriod i j k = F.dPeriod i k j := by
+  have : j = k := Fin.ext (by omega)
+  rw [this]
 
-    The q-analogue of the Donagi–Markman cubic condition
-    (`[donagi-markman1996cubics]` §1): for the q-Lagrangian fibration `F`, there
-    is a **field of totally-symmetric cubics** `c ∈ Sym³ T*B` — symmetric under
-    every transposition of its three slots — whose contraction reproduces the
-    differential of the q-period map, `dPeriod = ⟨c, ·⟩` (i.e. `∂_k τ_{ij} =
-    c_{ijk}`).
+/-- The fibration data at the origin of a prepotential `Φ`: the period matrix is `∂_i ∂_j Φ`. -/
+noncomputable def ofPrepotential {R : Type*} [CommRing R] {n : ℕ}
+    (Φ : DividedPowerPotential.Series n R) : QLagrangianFibration R where
+  dim := n
+  dPeriod i j k := DividedPowerPotential.pd k
+    (DividedPowerPotential.pd i (DividedPowerPotential.pd j Φ)) 0
+  dPeriod_symm_ij i j k := by rw [DividedPowerPotential.pd_comm i j]
 
-    **Content (not a marker).**  `F` records only that `dPeriod` is symmetric in
-    its first two slots (the period matrix is symmetric).  The class asserts the
-    STRONGER, non-automatic fact that `dPeriod` is *totally* symmetric — the
-    integrability equivalent to `τ` being a Hessian `∂²F` and the fibration being
-    Lagrangian (an ACIHS).  This is FALSE for a generic `dPeriod`, so the class
-    genuinely constrains `F`; it is not dischargeable for an arbitrary fibration.
+/-- **A prepotential gives the cubic condition**: the cubic is the third derivative. -/
+-- Ref: [donagi1997]
+theorem ofPrepotential_symm {R : Type*} [CommRing R] {n : ℕ} (Φ : DividedPowerPotential.Series n R)
+    (i j k : Fin n) : (ofPrepotential Φ).dPeriod i j k = (ofPrepotential Φ).dPeriod i k j := by
+  have h := (DividedPowerPotential.pd_comm k i (DividedPowerPotential.pd j Φ)).trans
+    ((congrArg (DividedPowerPotential.pd i) (DividedPowerPotential.pd_comm k j Φ)).trans
+      (DividedPowerPotential.pd_comm i j _))
+  exact congrFun h 0
 
-    No instance is supplied — the honest open state of the cubic-condition
-    conjecture. -/
--- Ref: [donagi-markman1994] https://arxiv.org/abs/alg-geom/9408004 §1
--- Ref: [donagi1997] https://arxiv.org/abs/alg-geom/9705010
--- Ref: [leitner2026] conj:categorical-lagrangian-dm-cubic
-class QDonagiMarkmanCubicCondition {R : Type*} [CommRing R]
-    (F : QLagrangianFibration R) : Prop where
-  /-- There is a totally-symmetric cubic `c` realising the period differential:
-      `c` is symmetric under the (1 2) and (2 3) transpositions (which generate
-      `S₃`), and `∂_k τ_{ij} = c_{ijk}`. -/
-  exists_cubic :
-    ∃ c : Fin F.dim → Fin F.dim → Fin F.dim → R,
-      (∀ i j k, c i j k = c j i k) ∧
-      (∀ i j k, c i j k = c i k j) ∧
-      (∀ i j k, F.dPeriod i j k = c i j k)
+/-- **From dimension two on the condition is a real restriction**: the period matrix whose only
+non-constant entry is `τ_{00} = x_1` has no cubic. -/
+theorem exists_not_symm (R : Type*) [CommRing R] [Nontrivial R] :
+    ∃ F : QLagrangianFibration R, F.dim = 2 ∧
+      ¬ ∀ i j k, F.dPeriod i j k = F.dPeriod i k j := by
+  refine ⟨⟨2, fun i j k => if i = 0 ∧ j = 0 ∧ k = 1 then 1 else 0, fun i j k => ?_⟩, rfl, fun h => ?_⟩
+  · simp only [and_left_comm]
+  · simpa using h 0 0 1
 
 /-! ### (2) Primary conjecture — the Bring holomorphic-symplectic 2-form -/
 
@@ -231,36 +240,29 @@ class BringHolomorphicSymplectic {R : Type*} [CommRing R]
 
 /-! ### (3) Conditional theorem (§3b-cond) — the DM cubic of the Bring fibration -/
 
-/-- **Conditional on `QDonagiMarkmanCubicCondition F` and
-    `BringHolomorphicSymplectic D`** (both taken as explicit `[Instance]`
-    hypotheses — the binders ARE the dependency edges, §3b-tax): applying the
-    Donagi–Markman cubic condition to the Bring q-Lagrangian fibration `F`
-    (whose base is Lagrangian for `Ω_ℂ` by `D`) yields a q-cubic `c` on the base
-    that
+/-- **The cubic of a fibration that satisfies the cubic condition**, with the wavefront isotropic by
+    `BringHolomorphicSymplectic D` (an instance hypothesis). There is a cubic `c` on the base that
 
     * reproduces the period differential (`∂_k τ_{ij} = c_{ijk}`), and
     * is fully `S₃`-symmetric — here witnessed by the 3-cycle symmetry
       `c_{ijk} = c_{jki}`, **derived** by composing the two transposition
-      symmetries of the class (a genuine composition of the class fields, not a
-      self-assuming projection), and
+      symmetries, and
 
     while the wavefront stays isotropic for `Ω_ℂ` (carried through from `D`).
 
-    This is a §3b-cond *rigorous conditional result*: fully verified by Lean
-    modulo the two named, class-axiomatised conjectural inputs.  It does **NOT**
+    It does **NOT**
     identify `c` with the binding kernel — that is the separate open target
     `QCubicEqBindingKernel` below. -/
 -- Ref: [donagi-markman1994] https://arxiv.org/abs/alg-geom/9408004 §1
 -- Ref: [leitner2026] conj:categorical-lagrangian-dm-cubic
 theorem categorical_lagrangian_dm_cubic {R : Type*} [CommRing R]
     (F : QLagrangianFibration R) (D : BringHKData R)
-    [QDonagiMarkmanCubicCondition F] [BringHolomorphicSymplectic D] :
+    (hF : ∀ i j k, F.dPeriod i j k = F.dPeriod i k j) [BringHolomorphicSymplectic D] :
     ∃ c : Fin F.dim → Fin F.dim → Fin F.dim → R,
       (∀ i j k, F.dPeriod i j k = c i j k) ∧
       (∀ i j k, c i j k = c j k i) ∧
       (∀ i j : Fin D.dim, D.onShell i → D.onShell j → D.omega i j = 0) := by
-  obtain ⟨c, hswap12, hswap23, hcond⟩ :=
-    QDonagiMarkmanCubicCondition.exists_cubic (F := F)
+  obtain ⟨c, hswap12, hswap23, hcond⟩ := (exists_cubic_iff F).2 hF
   refine ⟨c, hcond, ?_, ?_⟩
   · -- 3-cycle symmetry `c i j k = c j k i`, derived from the two transpositions:
     -- `c i j k = c j i k` (swap 1↔2) `= c j k i` (swap 2↔3).
@@ -274,13 +276,12 @@ theorem categorical_lagrangian_dm_cubic {R : Type*} [CommRing R]
 /-- **§3b dependent target conjecture class — the q-cubic equals the binding
     kernel C1.**
 
-    `@conjecture: dependent` (depends on `QDonagiMarkmanCubicCondition F` via the
-    `[Instance]` binder — the dependency edge, §3b-tax).
+    `@conjecture: primary`
 
     **THIS IS THE GENUINE OPEN WALL.**  It asserts the identity that would give
     the keystone binding kernel **C1** an *independent geometric origin*: the
     Donagi–Markman q-cubic `c` of the Bring q-Lagrangian fibration `F` (which
-    exists by `[QDonagiMarkmanCubicCondition F]`) equals the binding kernel C1 —
+    exists exactly under the condition of `exists_cubic_iff`) equals the binding kernel C1 —
     concretely, `c` has a distinguished base direction `d` whose self-contraction
     `c_{ddd}` is the **nonzero** leading recurrence-kernel weight
     `κ = QOU.Machinery.QProlongation.recurrenceKernelLead` (the top-shift term of
@@ -303,7 +304,7 @@ theorem categorical_lagrangian_dm_cubic {R : Type*} [CommRing R]
 --      QOU.Mass.QDifferenceConfluentObstruction;
 --      docs/audits/2026-07-20-qprolongation-definitional-sharpening.md
 class QCubicEqBindingKernel {R : Type*} [CommRing R]
-    (F : QLagrangianFibration R) (κ : R) [QDonagiMarkmanCubicCondition F] : Prop where
+    (F : QLagrangianFibration R) (κ : R) : Prop where
   /-- For any DM q-cubic `c` of `F` (any cubic realising the period differential),
       there is a distinguished base direction `d` whose self-contraction is the
       **nonzero** binding-kernel leading weight: `c_{ddd} = κ ≠ 0`.  The open
