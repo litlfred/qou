@@ -261,6 +261,8 @@ export default chapter({
         "archimedean-lifting-intro",
         "jet-prolongation-C",
         "jet-prolongation-C-proof",
+        "fibre-jet-connection",
+        "fibre-jet-connection-proof",
         "qu-to-qou-proof",
         "brane-boundary-structure-proof",
         "outro-lifting-and-descent",
