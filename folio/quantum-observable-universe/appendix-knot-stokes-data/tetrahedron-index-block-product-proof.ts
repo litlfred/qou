@@ -5,5 +5,5 @@ export default proof({
   of: "prop:tetrahedron-index-block-product",
   title: "Proof: The tetrahedron index is the product of two infinite products",
   uses: ["prop:tetrahedron-index-block-product"],
-  lean: { ref: "qou:QOU.QBeta.TetBlockFactorisation.tet_block" },
+  lean: { ref: "qou:QOU.QBeta.TetBlockFactorisation.tetrahedron_index_block_product" },
 });

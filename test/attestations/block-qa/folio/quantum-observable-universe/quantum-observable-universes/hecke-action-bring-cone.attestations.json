@@ -10,6 +10,23 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
+          "md": "a3a9d9c2046e",
+          "ts": "a1b4a5b71d93",
+          "lean": "a06ebde7277d",
+          "lean_statement": "27afc264d781"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:12:19.885Z",
+        "reviewed_sha": "ad88935341366607cc38b599213c8cf97e70f312",
+        "notes": "Item 1: DL_poly (polynomial values), T_add, T_esymm_mul. Item 2: T_quadratic ((C Q - 1) T + C Q), T_braid (i : Fin 3), T_far_comm (i+2 <= j). Item 3: T_bringIdeal for span{e1,e2,e3}. Item 4: T_classical (T at Q = 1 is rename (swap i i+1)). R an integral domain, Q in R, 5 variables, as in the narrative. Lean is substantive (abstract dl relations proved by expansion, divisibility by induction), sorry-free, axioms propext/choice/Quot.sound."
+      },
+      {
+        "field_hash": {
           "md": "cd38642ed703",
           "ts": "30113b42de82"
         },
@@ -23,6 +40,38 @@
         "reviewed_sha": "fe2371e4125ce21ecbce1966475c3294fca72a97",
         "evidence": "Read statement, narrative proof and QOU/BringsSurface/DemazureLusztigBring.lean, MathlibExt/MvPolynomialSubRegular.lean side by side.",
         "notes": "Reviewed by the agent that edited the block. Any commutative ring: DL_poly, T_add, T_esymm_mul (item 1), T_quadratic, T_braid, T_far_comm (item 2, in the localisation, disc_mem_nonZeroDivisors), T_symmIdeal and T_bringIdeal (item 3), T_classical (item 4)."
+      },
+      {
+        "field_hash": {
+          "md": "cd38642ed703",
+          "ts": "7ce05e78c491",
+          "lean": "4aaf61477dca",
+          "lean_statement": "3eefd669079c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "89af11ab449ff4cbb24a8304e5cd226571e8f957",
+        "evidence": "Read page, proof page and Lean statement side by side on 2026-12-28: the theorem named by lean.ref states every numbered item under the hypotheses of the page, and the narrative proof follows the same steps as the lemmas it combines"
+      },
+      {
+        "field_hash": {
+          "md": "cd38642ed703",
+          "ts": "7ce05e78c491",
+          "lean": "8ea0f5d64303",
+          "lean_statement": "23eabf56b16a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "d62f2706e78811909493c679c217b1acb1aefb93",
+        "evidence": "The theorem in lean.ref states every statement of the page as one conjunction, including the one the second reader asked for; the proof page names the same theorem. I compared each statement with its conjunct and the proof steps with the lemmas used. Compiled with lean-direct; axioms propext, Classical.choice, Quot.sound only."
       }
     ]
   }

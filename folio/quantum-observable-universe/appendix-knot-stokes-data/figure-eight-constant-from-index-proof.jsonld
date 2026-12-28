@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-figure-eight-constant-from-index",
     "papers/quantum-observable-universe/blocks/prop-tetrahedron-index-triality"
   ],
-  "leanRef": "qou:QOU.QBeta.TetIndexTriality.stokes41_three_unconditional",
+  "leanRef": "qou:QOU.QBeta.FourOneIndex.figure_eight_constant_from_index",
   "text": "figure-eight-constant-from-index-proof.md",
   "provenance": "authored"
 }

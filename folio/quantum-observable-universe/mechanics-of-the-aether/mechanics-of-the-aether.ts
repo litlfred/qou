@@ -209,6 +209,8 @@ export default chapter({
         "blockwise-functional-calculus-proof",
         "q-heat-kernel-spectral-decomposition",
         "q-heat-kernel-spectral-decomposition-proof",
+        "q-heat-kernel-habiro-expansion",
+        "q-heat-kernel-habiro-expansion-proof",
         "q-heat-tower-convergence",
         "q-heat-tower-convergence-proof",
         "q-heat-kernel-peter-weyl-table-data",

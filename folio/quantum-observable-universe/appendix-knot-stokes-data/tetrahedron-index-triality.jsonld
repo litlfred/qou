@@ -26,7 +26,7 @@
     "triality",
     "stokes"
   ],
-  "leanRef": "qou:QOU.QBeta.TetIndexTriality.triality_holds",
+  "leanRef": "qou:QOU.QBeta.TetIndexModule.tetrahedron_index_triality",
   "text": "tetrahedron-index-triality.md",
   "provenance": "authored"
 }

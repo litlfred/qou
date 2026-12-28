@@ -20,8 +20,9 @@ import BraidKnotOctonion.JimboGL
 Over a field the condition in 2 says that `q` is not a root of unity.
 
 This packages `JimboGL.jimboMarkovOf`, `HeckeCoset.markovTrace_unique`,
-`WenzlRingTransfer.SeminormalRep.eq_wenzlWtraceOf_of_markov` and `JimboGL.jimboTraceOf_eq_wenzl`. What it does not say: that the fibre-functor trace of an arbitrary
-QOU aether is this Jimbo trace. That identification is `conj:wenzl-bridge-applicability-qou`.
+`WenzlRingTransfer.SeminormalRep.eq_wenzlWtraceOf_of_markov` and `JimboGL.jimboTraceOf_eq_wenzl`.
+That the trace of a quantum observable universe is this Jimbo trace for `d = 2` is
+`prop:wenzl-bridge-applicability-qou`.
 
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247–252.
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457

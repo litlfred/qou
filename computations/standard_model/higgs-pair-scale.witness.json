@@ -1,0 +1,148 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-28T04:54:01.972403+00:00",
+  "commitSha": "42bea600037a52650419b7c81b6e7d968dd941ad",
+  "assertions": [
+    {
+      "name": "one_loop_slopes_of_the_pair_stage",
+      "computed": "['9/2', '-19/6', '-19/6', '-7']",
+      "expected": "['9/2', '-19/6', '-19/6', '-7']",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Hall and Harigaya, arXiv:1803.08119, eq. (27)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 10,
+  "computation": "higgs-pair-scale",
+  "scriptFile": "higgs_pair_scale_probe.py",
+  "scriptHash": "dd9987b50f7c",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/higgs_pair_scale_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/higgs_pair_scale_probe.py"
+  },
+  "description": "sin^2 theta_W at M_Z when a left-right stage with a pair of Higgs doublets begins at the energy where the Higgs self-coupling vanishes, at one and two loops.",
+  "contentBlock": "rem:higgs-pair-scale-comparison",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "runs": {
+      "1loop": {
+        "rows": {
+          "arm_upward_as_0_11795_2L": {
+            "log10_MR_GeV": "10.5426042744506",
+            "sin2_thetaW_MZ": "0.229068791007533",
+            "log10_MU_GeV": "16.7887459621197"
+          },
+          "arm_upward_as_0_11795_3L_NNLO_est": {
+            "log10_MR_GeV": "10.7926042744506",
+            "sin2_thetaW_MZ": "0.227815735835983",
+            "log10_MU_GeV": "16.6746155273371"
+          },
+          "arm_cks_as_0_117702_2L": {
+            "log10_MR_GeV": "10.4151905196270",
+            "sin2_thetaW_MZ": "0.229753954569270",
+            "log10_MU_GeV": "16.8384356417142"
+          },
+          "arm_cks_as_0_117702_3L_NNLO_est": {
+            "log10_MR_GeV": "10.6651905196270",
+            "sin2_thetaW_MZ": "0.228500899397721",
+            "log10_MU_GeV": "16.7243052069316"
+          }
+        },
+        "sin2_min": "0.227815735835983",
+        "sin2_max": "0.229753954569270",
+        "log10_MU_min": "16.6746155273371",
+        "one_sigma_shifts": {
+          "m_t": "0.00213166259664106",
+          "m_H": "-0.000452768447551474",
+          "alpha_s": "-0.00254877937210085"
+        },
+        "one_sigma_total": "0.00335339544054432",
+        "log10_MR_needed_by_measured_angle": "10.1115442644620",
+        "log10_MU_at_measured_angle": "16.9872390783848"
+      },
+      "2loop": {
+        "rows": {
+          "arm_upward_as_0_11795_2L": {
+            "log10_MR_GeV": "10.5426042744506",
+            "sin2_thetaW_MZ": "0.231099820422023",
+            "log10_MU_GeV": "16.4642655222760"
+          },
+          "arm_upward_as_0_11795_3L_NNLO_est": {
+            "log10_MR_GeV": "10.7926042744506",
+            "sin2_thetaW_MZ": "0.229844381342812",
+            "log10_MU_GeV": "16.3514357418984"
+          },
+          "arm_cks_as_0_117702_2L": {
+            "log10_MR_GeV": "10.4151905196270",
+            "sin2_thetaW_MZ": "0.231783722572764",
+            "log10_MU_GeV": "16.5136952341784"
+          },
+          "arm_cks_as_0_117702_3L_NNLO_est": {
+            "log10_MR_GeV": "10.6651905196270",
+            "sin2_thetaW_MZ": "0.230528301090011",
+            "log10_MU_GeV": "16.4008596432480"
+          }
+        },
+        "sin2_min": "0.229844381342812",
+        "sin2_max": "0.231783722572764",
+        "log10_MU_min": "16.3514357418984",
+        "one_sigma_shifts": {
+          "m_t": "0.00213569751269762",
+          "m_H": "-0.000453638259156503",
+          "alpha_s": "-0.00254451364777976"
+        },
+        "one_sigma_total": "0.00335284077159218",
+        "log10_MR_needed_by_measured_angle": "10.5169071845972",
+        "log10_MU_at_measured_angle": "16.4774883649407"
+      }
+    },
+    "comparison_boundary": {
+      "alpha_em_inv_MZ": "127.951",
+      "alpha_s_MZ": "0.1180",
+      "sin2_thetaW_MSbar_MZ": "0.23122",
+      "M_Z_GeV": "91.1876",
+      "sigma_m_t_GeV": "0.29",
+      "sigma_m_H_GeV": "0.11",
+      "sigma_alpha_s": "0.0009"
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "higgs-vacuum-stability-and-rge-bridge.witness.json",
+        "sha256": "a99bbc8c7bfed76adf5ef8ed6a46e74a0f58127608ecc855ed2205f76b7353aa",
+        "size_bytes": 14184,
+        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
+        "scriptCommitSha": "a3225ba73a87c30a5334b17247f6bb7b8ae8ae37",
+        "computedAt": "2026-12-26T16:38:43.933246+00:00"
+      }
+    ]
+  },
+  "caveats": [
+    "Measured alpha_EM and alpha_s at M_Z; m_H and m_t are the paper's values. Not a prediction from q0.",
+    "No corrections at M_R or M_U, neither to the self-coupling nor to the gauge couplings.",
+    "The third-loop shift of the vanishing scale is an estimate in the upstream witness."
+  ],
+  "q0Anchor": "proton",
+  "work_dps": 30,
+  "out_dps": 15,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
