@@ -102,8 +102,9 @@ export default chapter({
       label: "sec:q-gl-classical-limit",
       blocks: [
         "q-gl-classical-limit-intro",
+        "q-gl-rank-one",
+        "q-gl-rank-one-proof",
         "q-gl-classical-limit",
-        "q-gl-classical-limit-proof",
         "q-gl-obstruction-classical-compatibility",
         "q-gl-physical-interpretation",
         "q-gl-automorphic-observability",
