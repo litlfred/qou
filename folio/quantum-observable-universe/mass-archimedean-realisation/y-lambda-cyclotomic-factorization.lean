@@ -1,6 +1,11 @@
 /-
-  Cyclotomic factorisation of y_λ at H_n(R, q) for small n via the
-  Wenzl bridge.
+  (Superseded.) The block's theorem is
+  `QOU.MassTheory.Backing.YLambdaCyclotomicFactorization.y_lambda_cyclotomic_every_item`
+  in `QOU/MassTheory/Backing/YLambdaCyclotomicEveryItem.lean`, for every n.
+
+  The text and the declarations below belong to an earlier Markov parameter,
+  z = t/(t² + 1), and to n = 2 only. At the present parameter
+  z = t⁶/(t⁴ + 1) the denominator is Φ_8^n for every shape.
 
   Statement: with t = q^(1/2) and y_λ given by the Wenzl-bridge formula
   (prop:y-lambda-closed-form-wenzl-bridge),

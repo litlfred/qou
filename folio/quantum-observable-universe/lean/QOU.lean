@@ -4450,6 +4450,8 @@ import QOU.MassTheory.B2LiftAutomaticIngredients
 import QOU.MassTheory.B4CumulantBarEven
 import QOU.MassTheory.B4MultiplicativeCumulant
 import QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ
+import QOU.MassTheory.Backing.YLambdaCyclotomicEveryItem
+import QOU.MassTheory.MassCategoricalDescentEveryItem
 import QOU.MassTheory.Backing.BirthdayAxiomsUnderdetermine
 import QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation
 import QOU.MassTheory.Backing.BorromeanHeckeTrace
