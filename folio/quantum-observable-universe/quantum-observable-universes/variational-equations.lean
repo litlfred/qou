@@ -5,13 +5,17 @@ import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 
 /-!
-# QOU.Core.variational_equations — Three variational equations
+# QOU.Core.variational_equations — Variational equations of the action
 
-From δS_q = 0, three variational equations emerge:
+The theorem `QOU.VariationalEquations.variational_equations` derives two equations from the action:
 
-1. Gravity: R_λ - ½ tr(R_λ) id_A = T_q[∇, ψ]  (Einstein)
-2. Gauge: d_∇ ⋆_q F_∇ = ⋆_q J_ψ  (Yang–Mills, (n−1)-forms)
-3. Matter: D_∇ ψ = 0  (transport)
+1. Matter: `D_∇ ψ = 0` (transport), from the variation of `ψ*`.
+2. Gauge, abelian and on a finite cochain complex: `d₁ᵀ d₁ A = J` (discrete Ampère law), from the
+   variation of the potential.
+
+The gravity equation is not derived here. The structures `GravitationalEquation`, `GaugeEquation`,
+`MatterEquation` and `UnifiedAction` only record data for three equations; they prove nothing about
+an action.
 
 LaTeX label: `prop:variational-equations`
 
@@ -39,8 +43,7 @@ def q_param : R_q := LaurentPolynomial.T 1
 /-- The inverse indeterminate `q⁻¹` of `R_q`. -/
 def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- **Variational equations**: the three Euler–Lagrange equations
-    from the unified categorical action S_q. -/
+/-- Labels for the three kinds of equation. They carry no derivation from an action. -/
 -- Ref: [leitner2026] §1
 inductive VariationalEquationType
   | gravity    -- Einstein field equation
@@ -101,7 +104,10 @@ theorem matter_eq_zero_source (m : MatterEquation) :
     m.kinematic = 0 := by
   rw [m.equation, m.source_zero]
 
-/-- All three equations emerge from a single variational principle. -/
+/-- Data for a gravity, a gauge and a matter equation with the same parameter `q`. This is a record;
+    it does not say that the three equations follow from one action. In this file the matter equation
+    and the abelian gauge equation are derived (`variational_equations`), and the gravity equation is
+    not. -/
 -- Ref: [leitner2026] §1
 structure UnifiedAction where
   /-- The substrate parameter. (Positivity `0 < q` is archimedean and
