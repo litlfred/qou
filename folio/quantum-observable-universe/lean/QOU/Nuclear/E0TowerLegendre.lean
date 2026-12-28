@@ -33,8 +33,8 @@ series of `E0TowerGeometricSeries` at `k = 0`, so they are not restated here.
    velocity, has `β = v/c_q = 1 - q⁻¹ = ℏ_q`, the Dirac operator's Reeb (time) weight; and
    it lies inside the cone (`spaceWeight_in_cone`).
 2. `energy_mul_one_sub_beta_sq` — `E(v)(1 - β²) = -L(v)`, i.e. `E/(-L) = 1/(1 - β²)`. The mass
-   cancels, so no inertial-mass identification
-   (`BraidBoostInertialEquivalence`, bean `qou-2k68`) is needed for the RATIO.
+   cancels, so the inertial-mass definition
+   (`braidInertialMass`, bean `qou-2k68`) is not used for the RATIO.
 3. `spaceWeight_beta` with item 2 — at `v = q⁻¹` this is exactly the ruled factor
    `(1 - ℏ_q²)⁻¹`.
 4. `momentum_velocity_mul_one_sub_beta_sq` — the Legendre split
@@ -134,8 +134,8 @@ theorem gamma_sq_mul_one_sub_beta_sq (hS : S ^ 2 = c ^ 2 - v ^ 2) (hSi : S * Si 
   linear_combination (S * Si + 1) * hSi - Si ^ 2 * hS - (Si ^ 2 * v ^ 2 * (c * ci + 1)) * hci
 
 /-- **The Legendre construction is mass-blind:** `E(m₁) m₂ = E(m₂) m₁` at any common velocity.
-So an energy-ratio route to `m_μ/m_e` returns the ratio of the inertial masses put in, i.e. it
-needs `BraidBoostInertialEquivalence` (bean `qou-2k68`) and then reduces to the mass-trace
+So an energy-ratio route to `m_μ/m_e` returns the ratio of the inertial masses put in; with inertial mass defined as
+holonomy mass (`braidInertialMass`, bean `qou-2k68`) it reduces to the mass-trace
 ratio `𝔪(σ₀⁴σ₁⁻¹)/𝔪(σ₀σ₁σ₀)`. -/
 theorem energy_ratio_eq_mass_ratio (m₁ m₂ : R) :
     legE m₁ c v S Si * m₂ = legE m₂ c v S Si * m₁ := by

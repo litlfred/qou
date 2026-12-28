@@ -6,8 +6,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 The per-braid mass-tower formula:
 
-  𝔪(W) = |tr_M(W)| + Σ_{ξ ∈ S_1} Φ_q(|tr_M(ξ)|)
-                    + z² Σ_{(ξ,ξ') ∈ S_2} Φ_q(|tr_M(ξ ξ')|)
+  𝔪(W) = |tr_M(W)| + Σ_{ξ ∈ S_1} φ(|tr_M(ξ)|)
+                    + z² Σ_{(ξ,ξ') ∈ S_2} φ(|tr_M(ξ ξ')|),   φ(x) = -Li₂^q(-x),
 
 where S_ℓ is the depth-ℓ algebraic-JSJ stratification of W into
 sub-braids. For an atom built from A nucleons:
@@ -18,7 +18,7 @@ sub-braids. For an atom built from A nucleons:
 
 This Lean stub records the proposition as a class. The full
 formalisation requires the Hecke-algebra Markov trace, the
-quantum dilogarithm Φ_q, and the algebraic-JSJ stratification —
+symmetric q-dilogarithm Li₂^q, and the algebraic-JSJ stratification —
 all currently formalised at the prop-class level in upstream
 modules.
 
@@ -49,8 +49,8 @@ structure JSJStratification (W : Braid) where
     An instance asserts that the mass functional `mass` factors
     along the JSJ stratification:
 
-      mass W = |trM W| + Σ_{ξ ∈ S_1} Φ_q (|trM ξ|)
-                       + z^2 · Σ_{(ξ,ξ') ∈ S_2} Φ_q (|trM (ξ * ξ')|)
+      mass W = |trM W| + Σ_{ξ ∈ S_1} φ (|trM ξ|)
+                       + z^2 · Σ_{(ξ,ξ') ∈ S_2} φ (|trM (ξ * ξ')|)
 
     The class is left abstract (`trM`, `phiQ`, `mark_z` are supplied
     by an instance); its purpose is to record the *per-braid*
@@ -59,7 +59,7 @@ structure JSJStratification (W : Braid) where
 class PerBraidMassTower (W : Braid) where
   /-- Markov trace of a sub-braid as a real value. -/
   trM : Braid → ℝ
-  /-- Quantum dilogarithm Φ_q at the substrate parameter. -/
+  /-- The function `φ(x) = -Li₂^q(-x)` of the symmetric q-dilogarithm (the field name is historical). -/
   phiQ : ℝ → ℝ
   /-- Markov weight `z = 1/(q^{1/2} + q^{-1/2})`. -/
   mark_z : ℝ

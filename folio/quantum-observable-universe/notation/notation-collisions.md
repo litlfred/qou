@@ -51,22 +51,13 @@ A handful of common letters carry overloaded meanings in the literature. One enf
     - **cascade depth** $N_{\mathrm{eff}} = \lfloor \log_q(\mathrm{Re}(N)^{3/4}) \rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above.
     - **Kummer divisibility level** $n$ — the torsion/monodromy divisibility index of $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X)$ ([Kummer filtration on $q$-local systems](speculative-open-problems:prop:q-gl-kummer-filtration), [the Kummer tower](#rem:kummer-tower)), ordered by the multiplicative divisibility poset $(\mathbb{N}_+, \mid)$ rather than the linear order $(\mathbb{N}, \le)$: $m \mid n$ implies $\mathrm{LocSys}_{\check{G}_q}^{(n)}(X) \subseteq \mathrm{LocSys}_{\check{G}_q}^{(m)}(X)$, whereas non-dividing levels $m < n$ need not nest.
     - **triangulation size** $n$ — the number of ideal tetrahedra in a hyperbolic
-      triangulation of the $\Phi_q$-piece $K_S$. This is the sense the
-      pole-to-cusp correspondence counts: [Shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)'s
-      table row 4 reads "$n$ ideal tetrahedra in JSJ piece", and
-      the cusp seeding takes $n$ to be the number of tetrahedra of the SnapPy
-      triangulation and emits one algebraic seed per tetrahedron — **eight**
-      for the eight-tetrahedron $\mathtt{L6a4}$, not three for its three cusps.
-      It collides head-on with the **GB-depth** $k_\star(T_w) = n$ that the same
-      conjecture's own hypothesis fixes, and with **transcendence depth** $n$
-      above: for the figure-eight $4_1$ the triangulation has **2** tetrahedra
-      and **1** cusp, while the braid whose closure it is,
-      $(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating triangulation size
-      and GB-depth as equal ("GB-PL bijection" in [thurston-relaxation](#sec:thurston-relaxation))
-      rests on no dedicated proposition: the link at that passage points to
-      [Algebraic-geometric dilogarithm equivalence](#conj:algebraic-geometric-dilog-equivalence),
-      whose clause (1) *depends* on the identification rather than establishing it.
-      The identification is therefore an unproved premise, not a theorem.
+      triangulation of the $\Phi_q$-piece $K_S$. It differs from the
+      **GB-depth** $k_\star(T_w) = n$ and from **transcendence depth** $n$ above: for the
+      figure-eight $4_1$ the triangulation has **2** tetrahedra and **1** cusp, while the
+      braid whose closure it is, $(\sigma_1\sigma_2^{-1})^2$, lives in $H_3(q)$. Treating
+      triangulation size and GB-depth as equal ("GB-PL bijection" in
+      [thurston-relaxation](#sec:thurston-relaxation)) is an unproved premise, not a
+      theorem.
       Never write a bare $n$ in this arc.
 
     - **tower depth** $N$ — the brane-tower truncation index, as in $\mathfrak{E}_0^{(N)}$ and $N_v = 120\,q_0^{90}$. This is the one sense the register already carried, inside the energy row of the fraktur table, where nothing marked it as a claim on the word.
@@ -97,7 +88,7 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 - **$u$** = LP shadow-price $u_\lambda, u_0$ (Schrijver convention for operator-selection LP dual variables, see Table 3 row 15) or the $Q_\beta$ precision-ladder step variable $u_{\text{ladder}} = b\,\hbar_q^2$ with $Q_\beta = Q_{\text{base}} \prod_k (1 + c_k\,u_{\text{ladder}}^k)$, $b$ the Hoefsmit coupling and $\hbar_q = (q-1)/q$. At $q_0$, $u_{\text{ladder}} \approx 0.00852$. The Habiro convention $u = q^{1/2}$ is not used. The Habiro-ring expansion is written as $\mathrm{tr}_M = \sum_m a_m(\check{q})\,(\check{q};\check{q})_m / D(\check{q})$ with $\check{q}$ the spinor rate above. When a computation uses both the ladder step and either the LP shadow-price $u_\lambda$ or the older Habiro $u$, the ladder variable is written $u_{\text{ladder}}$ to keep contexts unambiguous.
 - **"Borel"** = three unrelated senses, never to be cross-linked: (i) the Lie-theoretic **Borel subalgebra** (Armand Borel) of the $q$-oper chapter ([$q$-Oper](speculative-open-problems:def:q-oper)); (ii) the K-theoretic **Borel regulator** (Armand Borel, 1977) of [Borel's theorem partially discharges the depth correspondence's sharpness target — explicit dimensions](../appendix-surreals/borel-partial-resolution.md) and [Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)](../predicted-spectra/borel-zagier-qou-volumes.md); (iii) **Écalle–Borel resummation** (Émile Borel) — the Borel transform $\mathcal{B}$, lateral/median Laplace–Borel sums, alien derivatives $\Delta_\omega$ ([Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums](../appendix-surreals/ecalle-borel-resummation.md)). Resummation statements bear neither on regulator transcendence (ℚ-linear independence of volumes) nor on flag/oper data; conflating the senses is a notation violation.
 - **$\ell$** = Wenzl principal-specialisation length (number of points in $s_\lambda(1, q^2, \ldots, q^{2(\ell-1)})$). Older text writes $r_W$ for this quantity.
-- **$\mathcal{A}$ vs $\mathcal{B}_K$ — two different braids, never both called "the atomic braid" or both written $\mathcal{A}$.** $\mathcal{A} \in H_{A+Z}(q)$ is the **neutral atom**: $Z$ protons, $N$ neutrons and $Z$ **electrons** on $A + Z$ strands, with the six crossing types of [Atomic braid $H_{A+Z}(q)$](../knots-particles-confinement/atomic-braid.md) including the three electronic ones ($\mathfrak{p}e$, $\mathfrak{n}e$, $ee$). $\mathcal{B}_K \in H_{3A}(q)$ is the **electron-free nuclear core** — three quark strands per nucleon, no :refterm[electron]{#electron-knot} content — and keeps the entry it already has in Table 3. They are not two conventions for one object: $H_{A+Z}$ cannot hold the $3A$ word at any $A$ (the proton's word needs $3$ strands and $A+Z$ gives it $2$), and $A+Z < 3A$ strictly for every $Z \geq 1$. **Convention: $\mathcal{A}$ denotes the $A+Z$ neutral-atom braid; a $3A$ nuclear-core element is written $\mathcal{B}_K$ and never $\mathcal{A}$.** On the recorded $\Phi_3$ column of the $Z=1$–$20$ mass table, the $A+Z$ strand count reproduces all $19$ rows parameter-free whereas the nucleon-only, $3A$, and $3A+Z$ counts reproduce none.
+- **$\mathcal{A}$ vs $\mathcal{B}_K$ — two different braids, never both called "the atomic braid" or both written $\mathcal{A}$.** $\mathcal{A} \in H_{A+Z}(q)$ is the **neutral atom**: $Z$ protons, $N$ neutrons and $Z$ **electrons** on $A + Z$ strands, with the six crossing types of [Atomic braid $H_{A+Z}(q)$](../knots-particles-confinement/atomic-braid.md) including the three electronic ones ($\mathfrak{p}e$, $\mathfrak{n}e$, $ee$). $\mathcal{B}_K \in H_{3A}(q)$ is the **electron-free nuclear core** — three quark strands per nucleon, no :refterm[electron]{#electron-knot} content — and keeps the entry it already has in Table 3. They are not two conventions for one object: $H_{A+Z}$ cannot hold the $3A$ word at any $A$ (the proton's word needs $3$ strands and $A+Z$ gives it $2$), and $A+Z < 3A$ strictly for every $Z \geq 1$. **Convention: $\mathcal{A}$ denotes the $A+Z$ neutral-atom braid; a $3A$ nuclear-core element is written $\mathcal{B}_K$ and never $\mathcal{A}$.** The [derived atom](#def:derived-atom) is a third object: its six steps place three quark strands on each nucleon and one strand on each electron, so it lies in $H_{3A+Z}(q)$, and it is written \mathcal{A}^{\mathrm{der}}$(Z, N)$. Its electron-free part after step 5 is $\mathcal{B}_K$. On the recorded $\Phi_3$ column of the $Z=1$–$20$ mass table, the $A+Z$ strand count reproduces all $19$ rows parameter-free whereas the nucleon-only, $3A$, and $3A+Z$ counts reproduce none.
 - One does not use numerical $q \approx 1.110$ (or any specific value of the aether deformation parameter) outside the introduction, [Information-Theoretic Perspectives](#chap:info-theory) (for falsifiability computations), and [Physical Observations](#chap:observations). Geometry chapters use symbolic $q$.
 
 **Approximation convention (derived / observed values).** Numerical values derived from the aether deformation parameter $q_0$ or compared to experimental data use $\approx$ (or $\simeq$), never $=$, unless an explicit error term is present. Exact algebraic identities (e.g. $c_q = 1/(q-1)$) use $=$ since they hold for all $q$.
@@ -380,10 +371,10 @@ spatial qualification denotes algebraic or representation dimension.
 **Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$**
 
 [Demand profile of a derived atom](#def:demand-profile) defines, for a derived atom in
-normal form $\mathcal{A}(Z,N) = \sum_w c_w \cdot w$,
+normal form $\mathcal{A}^{\mathrm{der}}(Z,N) = \sum_w c_w \cdot w$,
 
 $$
-  \mathrm{dem}(\mathcal{A}) = \{(w, c_w) : c_w < 0\},
+  \mathrm{dem}(\mathcal{A}^{\mathrm{der}}) = \{(w, c_w) : c_w < 0\},
   \qquad
   |\mathrm{dem}| = \sum_{c_w < 0} |c_w| ,
 $$

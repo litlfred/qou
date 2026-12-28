@@ -21,14 +21,13 @@ import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge.HessianNegDefin
   one-line constructor nobody had written, and with it the concavity result
   transports to the shape parameter for free (`hessian_neg_definite_ofShape`).
 
-  WHY IT MATTERS FOR `z_q`.  `conj:crossing-graded-mass-expansion` fixes "the
-  universal shape parameter `z_q` from the Descartes elliptic curve" and builds
-  the depth scalar `ξ(q) = D(z_q)/ℏ_q²` from it — `D` being Bloch–Wigner, i.e.
-  the volume of the ideal tetrahedron of shape `z_q`.  `𝓔_q` is the chiral
+  WHY IT MATTERS FOR `z_q`.  The shape parameter `z_q` comes from the Descartes
+  elliptic curve `𝓔_q`, and `D(z_q)`, with `D` Bloch–Wigner, is the volume of
+  the ideal tetrahedron of shape `z_q`.  `𝓔_q` is the chiral
   fibration of Bring's surface, so the chain is
 
       Bring's surface → chiral fibration 𝓔_q → shape z_q
-                      → ideal tetrahedron of shape z_q → volume D(z_q) → ξ(q)
+                      → ideal tetrahedron of shape z_q → volume D(z_q)
 
   `ofShape` is the fourth arrow, made mechanical.  Given `Im z_q > 0`, the
   tetrahedron at `z_q` is a legitimate `AngleTriple` and every theorem in
@@ -45,10 +44,8 @@ import QOU.Transcendental.MassTheory.IdealTetrahedronShapeBridge.HessianNegDefin
   * **`Vol = Λ(α)+Λ(β)+Λ(γ)` is still not proved** (bean `qou-idvt` T2).  This
     file transports the *concavity of the cotangent Hessian* to shape
     coordinates; it does not identify that Hessian with a hyperbolic volume.
-  * **No mass or binding claim.**  `conj:crossing-graded-mass-expansion` is a
-    conjecture and is not wired to production; the canonical absolute-mass route
-    is the muon-anchored Hecke energy via `computations/canonical_mass.py`, which
-    does not pass through `ξ(q)` at all.
+  * **No mass or binding claim.**  Powers of `D(z_q)/ℏ_q²` do not give masses:
+    see `QOU.Torsion.CrossingGradedMass.massClass_ne_exponential`.
 
   Archimedean (ℝ, ℂ): `arg`, ordering — §7c.
 

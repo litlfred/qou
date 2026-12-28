@@ -27,7 +27,7 @@ def main() -> int:
     m_e = P.codata("electron mass energy equivalent in mev").value
     u = P.codata("atomic mass constant energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(q0)
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(q0)
     err = {k: [] for k in laws}
     print("pair       " + "".join(f"{k:>16}" for k in laws))
     for nm, z1, z2, A in P.MIR.PAIRS:

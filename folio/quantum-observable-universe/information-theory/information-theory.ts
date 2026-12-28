@@ -169,19 +169,18 @@ export default chapter({
       ],
     }),
     section({
-      title: "Legendre mass--energy equivalence and photon threading",
+      title: "Legendre mass--energy equivalence",
       label: "sec:speed-of-light",
       blocks: [
         "speed-of-light-intro",
-        "braid-boost-inertial-equivalence",
+        "braid-inertial-mass",
+        "braid-inertial-mass-routes",
         "braid-rest-energy",
         "braid-rest-energy-proof",
         "mass-energy-equivalence-proof",
         "mass-energy-equivalence-interpretation",
         "mass-energy-electron-check",
         "mass-energy-pair-creation",
-        "photon-threading-mass",
-        "photon-threading-mass-interpretation",
       ],
     }),
     section({

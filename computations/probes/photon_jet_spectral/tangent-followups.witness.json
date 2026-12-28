@@ -24,6 +24,13 @@
  "P10_dim_R": 7,
  "P10_rank_I3": 27,
  "P10_dim_degree3_of_quadratic_algebra": 0,
+ "scriptFile": "tangent_followups_probe.py",
+ "scriptHash": "49e56926566f",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+ "engine": "sympy 1.14.0",
+ "computedAt": "2026-12-27T14:30:56.224888+00:00",
+ "durationMs": 0,
  "P10b_dim_R_cap_tauR": 5,
  "P10b_dim_R_cap_Sym2": 4,
  "P10b_dim_R_cap_Alt2": 1

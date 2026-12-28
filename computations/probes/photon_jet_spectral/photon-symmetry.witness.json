@@ -39,6 +39,13 @@
  "P13_det_G_on_complement": "q**2*(q**4 - 2)*(q**2 - q + 1)**2*(q**2 + q + 1)**2/(q**2 + 1)**6",
  "P13_sign_det_complement_q=111/100": -1,
  "P13_sign_det_complement_q=3/2": 1,
+ "scriptFile": "photon_symmetry_probe.py",
+ "scriptHash": "4bba44ae9907",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "commitSha": "cd9ef64ab997c0a5235625975564f05ecbac4e67",
+ "engine": "sympy 1.14.0",
+ "computedAt": "2026-12-27T14:30:54.829415+00:00",
+ "durationMs": 0,
  "P13b_dim_lie_O(G)_stab(l)": 1,
  "P13b_J_preserves_cubic_trace": false,
  "P13b_theta_rho_on_colour_weights": [

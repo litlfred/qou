@@ -117,6 +117,11 @@ fill order); every site of a shell below `nval` is strictly cheaper than every s
 def CostSeparation {ι : Type*} [Preorder ι] (c : S → R) (shell : S → ι) (nval : ι) : Prop :=
   ∀ s t, shell s < nval → shell t = nval → c s < c t
 
+/-- **Carrier of `conj:shell-filling-cost-separation`** (§3b-cond item 1): the costs
+separate the shells. No instance; an open input. -/
+class CostSeparates {ι : Type*} [Preorder ι] (c : S → R) (shell : S → ι) (nval : ι) : Prop where
+  holds : CostSeparation c shell nval
+
 /-- **Aufbau from cost separation.** If the costs separate the shells and some site of the
 valence shell is occupied at an optimum, then every site of every inner shell is full. -/
 theorem inner_full {ι : Type*} [Preorder ι] {c : S → R} {Z : R} {x : S → R}
@@ -131,6 +136,11 @@ second-electron slot `(o, 1)` of a valence orbital costs strictly more than ever
 first-electron slot `(o', 0)` of a valence orbital. A hypothesis, never an instance. -/
 def PairingGap {O : Type*} (c : O × Fin 2 → R) (valence : O → Prop) : Prop :=
   ∀ o o', valence o → valence o' → c (o', 0) < c (o, 1)
+
+/-- **Carrier of `conj:shell-filling-pairing-gap`** (§3b-cond item 1): a second electron
+in a valence orbital costs more than any first one. No instance; an open input. -/
+class HasPairingGap {O : Type*} (c : O × Fin 2 → R) (valence : O → Prop) : Prop where
+  holds : PairingGap c valence
 
 /-- **Hund from the pairing gap.** If some valence orbital holds a second electron at an
 optimum, every valence orbital holds a full first electron: no valence orbital is paired

@@ -1,0 +1,215 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-gr-qc-0002040v3",
+ "status": "determined",
+ "body_size": 10.0,
+ "footnotes": [],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 2,
+   "mark": "i",
+   "context": "FIG.1.Diagrammaticrepresentationofcompositionofspinsj"
+  },
+  {
+   "page": 2,
+   "mark": "k",
+   "context": "G.1.DiagrammaticrepresentationofcompositionofspinsjiforSU(2)"
+  },
+  {
+   "page": 2,
+   "mark": "i",
+   "context": "[φ"
+  },
+  {
+   "page": 2,
+   "mark": "j",
+   "context": "[φi]⊗[φ"
+  },
+  {
+   "page": 2,
+   "mark": "r",
+   "context": "ij[φ"
+  },
+  {
+   "page": 2,
+   "mark": "†",
+   "context": "SisSjsS"
+  },
+  {
+   "page": 2,
+   "mark": "1",
+   "context": "Sj"
+  },
+  {
+   "page": 2,
+   "mark": "2",
+   "context": "Sj1rSj"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "(S0r)"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "Q"
+  },
+  {
+   "page": 2,
+   "mark": "p",
+   "context": "\u0011i"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "AH=8πβl"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "2.Thus,for"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "4l"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "3.Inthisapproximation,thesetofpuncturesP"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "lnNP"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "withNP"
+  },
+  {
+   "page": 3,
+   "mark": "l",
+   "context": "withNP0beinggivenbyeq.(7)withj"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "ObservethatNP"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "NP"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "NP0=2"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "NP0=2p"
+  },
+  {
+   "page": 3,
+   "mark": "o",
+   "context": "k + 2[F(k, p"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "k + 2[F(k, po)−F(k, p"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "cos"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "umoverνineq.(12)canbeapproximatedbyanintegralinthelimitk→∞,p"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "dxcos"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "dxcosp"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "F(k, p"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "2"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "2p"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "π(p0 + 2)B(p"
+  },
+  {
+   "page": 3,
+   "mark": "1",
+   "context": ","
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "NP"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "lnNP"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "lnNP0=p"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "2ln"
+  },
+  {
+   "page": 3,
+   "mark": "0",
+   "context": "2lnp"
+  },
+  {
+   "page": 3,
+   "mark": "p",
+   "context": "2"
+  },
+  {
+   "page": 3,
+   "mark": "2",
+   "context": "where,SBH= AH/4l"
+  },
+  {
+   "page": 4,
+   "mark": "k",
+   "context": "H)mightgetaﬀected.Thesameappearstobetrueforvaluesofthelevel"
+  }
+ ]
+}

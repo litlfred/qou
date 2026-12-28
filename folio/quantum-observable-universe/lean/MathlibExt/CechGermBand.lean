@@ -55,7 +55,7 @@ theorem germPresheaf_comm (V : (Opens X)ᵒᵖ) (f g : (germPresheaf 𝓖).obj V
   Subtype.ext (mul_comm (f : 𝓖.sections V.unop).1 (g : 𝓖.sections V.unop).1)
 
 /-- The value of a section at a point. -/
-def val {V : (Opens X)ᵒᵖ} (f : (germPresheaf 𝓖).obj V) (x : V.unop) : A :=
+def germVal {V : (Opens X)ᵒᵖ} (f : (germPresheaf 𝓖).obj V) (x : V.unop) : A :=
   ((f : 𝓖.sections V.unop).1 x).toAdd
 
 end Presheaf
@@ -65,18 +65,18 @@ variable {X I A : Type} [TopologicalSpace X] [LinearOrder I] {U : I → Opens X}
 /-- The values of a 2-cocycle are regular functions that satisfy the cocycle identity. -/
 theorem exists_value (𝓖 : GermClass X A) (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖)) :
     ∃ W : I → I → I → X → A, (∀ (i j k : I) (x : X) {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
-        (d : T ⟶ U k) (h : x ∈ T), W i j k x = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩) ∧
+        (d : T ⟶ U k) (h : x ∈ T), W i j k x = germVal 𝓖 (c.ev i j k a b d) ⟨x, h⟩) ∧
       (∀ i j k x, x ∈ U i → x ∈ U j → x ∈ U k → 𝓖.At (W i j k) x) ∧
       ∀ x, IsCocycle (fun s => ∀ i ∈ s, x ∈ U i) fun i j k => W i j k x := by
   have h : ∀ (i j k : I) (x : X), ∃ z : A, ∀ {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
-      (d : T ⟶ U k) (h : x ∈ T), z = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩ := by
+      (d : T ⟶ U k) (h : x ∈ T), z = germVal 𝓖 (c.ev i j k a b d) ⟨x, h⟩ := by
     intro i j k x
     by_cases hx : x ∈ U i ⊓ U j ⊓ U k
-    · refine ⟨val 𝓖 (c.ev i j k (homOfLE (inf_le_left.trans inf_le_left))
+    · refine ⟨germVal 𝓖 (c.ev i j k (homOfLE (inf_le_left.trans inf_le_left))
         (homOfLE (inf_le_left.trans inf_le_right)) (homOfLE inf_le_right)) ⟨x, hx⟩,
         fun {T} a b d h => ?_⟩
       have hT : T ≤ U i ⊓ U j ⊓ U k := le_inf (le_inf (leOfHom a) (leOfHom b)) (leOfHom d)
-      exact congrArg (fun f => val 𝓖 f ⟨x, h⟩)
+      exact congrArg (fun f => germVal 𝓖 f ⟨x, h⟩)
         (c.ev_precomp i j k (homOfLE hT) (homOfLE (inf_le_left.trans inf_le_left))
           (homOfLE (inf_le_left.trans inf_le_right)) (homOfLE inf_le_right))
     · exact ⟨0, fun a b d h => absurd ⟨⟨leOfHom a h, leOfHom b h⟩, leOfHom d h⟩ hx⟩
@@ -96,7 +96,7 @@ theorem exists_value (𝓖 : GermClass X A) (c : CechGerbe.TwoCocycle U (germPre
     let b : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U j := homOfLE (inf_le_left.trans inf_le_right)
     let d : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U k := homOfLE (inf_le_right.trans inf_le_left)
     let f : U i ⊓ U j ⊓ (U k ⊓ U l) ⟶ U l := homOfLE (inf_le_right.trans inf_le_right)
-    have h := congrArg (fun g => val 𝓖 g ⟨x, hx⟩) (c.cocycle i j k l a b d f)
+    have h := congrArg (fun g => germVal 𝓖 g ⟨x, hx⟩) (c.cocycle i j k l a b d f)
     dsimp only
     rw [hW i j k x a b d hx, hW i k l x a d f hx, hW j k l x b d f hx, hW i j l x a b f hx]
     exact h
@@ -107,7 +107,7 @@ is about functions; the conclusion is about the class of the pullback. -/
 theorem pull_class_eq_one_of_value (𝓖 : GermClass X A) {J : Type} {V : J → Opens X} (r : J → I)
     (f : ∀ j, V j ⟶ U (r j)) (c : CechGerbe.TwoCocycle U (germPresheaf 𝓖))
     {W : I → I → I → X → A} (hW : ∀ (i j k : I) (x : X) {T : Opens X} (a : T ⟶ U i) (b : T ⟶ U j)
-      (d : T ⟶ U k) (h : x ∈ T), W i j k x = val 𝓖 (c.ev i j k a b d) ⟨x, h⟩)
+      (d : T ⟶ U k) (h : x ∈ T), W i j k x = germVal 𝓖 (c.ev i j k a b d) ⟨x, h⟩)
     {g : J → J → X → A} (hg : ∀ i j x, x ∈ V i → x ∈ V j → 𝓖.At (g i j) x)
     (hgW : ∀ i j k x, x ∈ V i → x ∈ V j → x ∈ V k →
       W (r i) (r j) (r k) x = g i j x + g j k x - g i k x) :

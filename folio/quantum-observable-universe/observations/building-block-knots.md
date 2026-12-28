@@ -14,7 +14,7 @@ Throughout Tables 1, 3, and 5, $J(q)$ denotes the unknot-normalized Jones polyno
 
 See [Table 1](#tbl:building-block-knots-table1-data).
 
-Torus knots have $\mathrm{Vol} = 0$. Their mass arises entirely from crossing energy at $q \neq 1$.
+Torus knots have $\mathrm{Vol} = 0$, so their mass has no volume term. It is still not zero at $q = 1$ ([the mass is not a multiple of $q - 1$](#prop:mass-not-multiple-of-q-minus-one)).
 
 **Table 2: Derived knots**
 
@@ -55,7 +55,7 @@ Evaluating the exact polynomials $J(q)$ of Tables 1--3 at the proton-anchored ae
 
 **Categorical action at $q = q_0$**
 
-The categorical action $\mathfrak{S}_q(K) = \mathrm{tr}_\tau(\rho(\mathcal{B}_K))$ decomposes into a hyperbolic volume term and a crossing energy term.
+The column $\mathfrak{S}_q(K)$ of Table 7 records the model energy above, a hyperbolic volume term plus a crossing energy term. It is an assignment and not the trace $\mathrm{tr}_\tau(\rho(\mathcal{B}_K))$.
 
 **Fundamental constants from $q$:**
 

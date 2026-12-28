@@ -1,28 +1,28 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:20:43.159938+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T18:08:38.586780+00:00",
+  "commitSha": "df04f57807e26865c8ee650378cc2d741fc79776",
   "assertions": [
     {
       "name": "derived_b_matches_NgeZ_chain_within_5pct",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "source": "b = q0^10+q0^-10 vs T-chain interior b"
     },
     {
       "name": "two_seed_DT_predicts_4He_within_5pct",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "source": "derived-b recurrence, no fit"
     },
     {
       "name": "3He_is_Z_outlier_gt_10pct",
-      "computed": false,
+      "computed": true,
       "expected": true,
-      "passed": false,
+      "passed": true,
       "source": "proton-rich 3He needs the Z-dependent correction"
     },
     {
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 6,
   "computation": "qlommel-delta-lambda-two-seed",
   "scriptFile": "qlommel_delta_lambda_two_seed_test.py",
   "scriptHash": "2036614f69ac",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -46,15 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -73,93 +73,93 @@
       {
         "atom": "D",
         "A": 2,
-        "Delta_lambda": "5.1092",
+        "Delta_lambda": "19.3374",
         "q0_pow_10A_5": "4.7832049",
-        "exp_actual": "15.6319",
+        "exp_actual": "28.3882",
         "exp_law": 15,
-        "exp_dev": "0.6319"
+        "exp_dev": "13.39"
       },
       {
         "atom": "T",
         "A": 3,
-        "Delta_lambda": "12.2017",
+        "Delta_lambda": "96.0051",
         "q0_pow_10A_5": "13.578912",
-        "exp_actual": "23.9751",
+        "exp_actual": "43.7452",
         "exp_law": 25,
-        "exp_dev": "-1.025"
+        "exp_dev": "18.75"
       },
       {
         "atom": "3He",
         "A": 3,
-        "Delta_lambda": "11.0486",
+        "Delta_lambda": "76.1323",
         "q0_pow_10A_5": "13.578912",
-        "exp_actual": "23.0236",
+        "exp_actual": "41.5224",
         "exp_law": 25,
-        "exp_dev": "-1.976"
+        "exp_dev": "16.52"
       },
       {
         "atom": "4He",
         "A": 4,
-        "Delta_lambda": "32.2986",
+        "Delta_lambda": "462.6724",
         "q0_pow_10A_5": "38.548809",
-        "exp_actual": "33.3046",
+        "exp_actual": "58.8171",
         "exp_law": 35,
-        "exp_dev": "-1.695"
+        "exp_dev": "23.82"
       },
       {
         "atom": "6Li",
         "A": 6,
-        "Delta_lambda": "29.119",
+        "Delta_lambda": "1578.7382",
         "q0_pow_10A_5": "310.6726",
-        "exp_actual": "32.3114",
+        "exp_actual": "70.5801",
         "exp_law": 55,
-        "exp_dev": "-22.69"
+        "exp_dev": "15.58"
       },
       {
         "atom": "7Li",
         "A": 7,
-        "Delta_lambda": "35.4829",
+        "Delta_lambda": "3999.2765",
         "q0_pow_10A_5": "881.9601",
-        "exp_actual": "34.2057",
+        "exp_actual": "79.4883",
         "exp_law": 65,
-        "exp_dev": "-30.79"
+        "exp_dev": "14.49"
       },
       {
         "atom": "7Be",
         "A": 7,
-        "Delta_lambda": "29.5018",
+        "Delta_lambda": "2912.0538",
         "q0_pow_10A_5": "881.9601",
-        "exp_actual": "32.4365",
+        "exp_actual": "76.4478",
         "exp_law": 65,
-        "exp_dev": "-32.56"
+        "exp_dev": "11.45"
       }
     ],
     "chains": {
       "T": {
-        "interior_b_emp": "3.0657859",
-        "b_derived_rel_err_pct": "4.0883"
+        "interior_b_emp": "5.0206687",
+        "b_derived_rel_err_pct": "-36.44"
       },
       "3He": {
-        "interior_b_emp": "3.3857502",
-        "b_derived_rel_err_pct": "-5.7483"
+        "interior_b_emp": "6.3312129",
+        "b_derived_rel_err_pct": "-49.597"
       }
     },
     "two_seed_predictions": {
       "T": {
-        "pred_4He": "33.827957",
-        "actual_4He": "32.2986",
-        "err_pct": "4.7351"
+        "pred_4He": "287.02693",
+        "actual_4He": "462.6724",
+        "err_pct": "-37.963"
       },
       "3He": {
-        "pred_4He": "30.14827",
-        "actual_4He": "32.2986",
-        "err_pct": "-6.6577"
+        "pred_4He": "223.61033",
+        "actual_4He": "462.6724",
+        "err_pct": "-51.67"
       }
     },
     "second_kind_admixture": {
-      "alpha": "0.51905591",
-      "beta": "7.4630145",
-      "beta_over_alpha": "14.3781"
+      "alpha": "4.450732",
+      "beta": "-133.23426",
+      "beta_over_alpha": "-29.9354"
     },
     "alpha_cluster_recurrence": {
       "8Be": {

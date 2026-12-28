@@ -106,6 +106,38 @@
         "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
         "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.StandardModel.HeckeRelationsFromBraiding.heckeH3Rel_of_braiding (read from folio/quantum-observable-universe/lean/QOU/StandardModel/HeckeRelationsFromBraiding.lean). Lean: if c o c = h c + 1 for the self-braiding of V, then sigma_0 = c |> V and sigma_1 = alpha (V <| c) alpha^-1 satisfy the H_3(q) relations. The edit inserts 'First,' to pair with the existing 'Second,' in the commentary; no mathematical content changes.",
         "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "0ba35f76cab8",
+          "ts": "5e514f6e03da",
+          "lean": "28ac8e524775",
+          "lean_statement": "0992819de867"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "50d779609424429d93642880de44d147e650656c",
+        "evidence": "Citations replaced by links to proved statements; the statements of the block are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "0ba35f76cab8",
+          "ts": "4eeb99aee5e4",
+          "lean": "af413e89302b",
+          "lean_statement": "c69220cd6dd9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
       }
     ]
   }

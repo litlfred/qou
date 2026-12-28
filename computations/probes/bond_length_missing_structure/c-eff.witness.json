@@ -49,5 +49,10 @@
   }
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-27T10:54:40.789374+00:00",
+ "scriptFile": "c_eff_probe.py",
+ "scriptHash": "1f31a86f433c",
+ "commitSha": "b1d78481947ae0dc7cc3a40277c895ae922eba0e"
 }

@@ -177,5 +177,10 @@
  ],
  "passed": 4,
  "total": 4,
- "ms": 255182
+ "ms": 225573,
+ "engine": "python",
+ "computedAt": "2026-12-27T17:28:10.980750+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_opp_sign_large_n.py",
+ "scriptHash": "15e7926457f0",
+ "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39"
 }

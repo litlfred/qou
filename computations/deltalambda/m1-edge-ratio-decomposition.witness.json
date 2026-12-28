@@ -494,5 +494,10 @@
  ],
  "passed": 10,
  "total": 10,
- "ms": 466053
+ "ms": 196399,
+ "engine": "python",
+ "computedAt": "2026-12-27T20:04:01.569291+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_edge_ratio_decomposition.py",
+ "scriptHash": "510a52859906",
+ "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39"
 }

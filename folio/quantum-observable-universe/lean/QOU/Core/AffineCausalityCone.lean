@@ -30,9 +30,9 @@ written `x * Ring.inverse y`.
 
 What this does NOT give: the mass. The einbein elimination of `coneForm`
 (`ReebWorldlineSignature.einbein_stationary_value`) produces `-m √(c² ω² - u²)` with `m` a free
-parameter, so `BraidBoostInertialEquivalence` stays open. It now has a well-posed form: a braid's
-inertial mass is the coefficient `m` once its traced Lagrangian along a worldline is shown to be
-boost-covariant in this sense.
+parameter. A braid's inertial mass is therefore taken by definition to be its holonomy mass
+(`CategoricalHamiltonianLegendre.braidInertialMass`); deriving it would need a traced Lagrangian
+along a worldline shown to be boost-covariant in this sense.
 -/
 
 namespace QOU.Core.AffineCausalityCone

@@ -15,7 +15,7 @@
       "num_obstruction_classes": 2,
       "num_ptolemy_variables": 15,
       "num_equations": 16,
-      "elapsed_ms": 57625,
+      "elapsed_ms": 27842,
       "error": null,
       "dimension": 0,
       "num_eliminants": 15,
@@ -123,7 +123,7 @@
       "num_obstruction_classes": 2,
       "num_ptolemy_variables": 15,
       "num_equations": 16,
-      "elapsed_ms": 64221,
+      "elapsed_ms": 34785,
       "error": null,
       "dimension": 0,
       "num_eliminants": 15,
@@ -293,12 +293,12 @@
       "gate": "G1",
       "claim": "ROUTE 76 REACHES 14 TETRAHEDRA. The sibling probe records 10_100 as TIMEOUT > 600s under minAssGTZ and TIMEOUT at 1500s under finduni, and concludes the route is 'less far-reaching'. Under modStd it completes on BOTH obstruction classes in tens of seconds. The wall was the characteristic-0 coefficient growth, which the modular algorithm does not incur -- not the manifold, and not the budget",
       "modstd_elapsed_ms": {
-        "class_0": 57625,
-        "class_1": 64221
+        "class_0": 27842,
+        "class_1": 34785
       },
       "g6_minassgtz_budget_ms": 600000,
       "g6_finduni_budget_ms": 1500000,
-      "speedup_vs_finduni_budget_at_least": 23,
+      "speedup_vs_finduni_budget_at_least": 43,
       "both_classes_zero_dimensional": true,
       "independent_confirmation": {
         "probe": "qbeta_route76_strategy_matrix_probe.py",
@@ -347,7 +347,7 @@
         24
       ],
       "degree_14_in_every_factorization": true,
-      "factorization_elapsed_ms": 15,
+      "factorization_elapsed_ms": 11,
       "pass": true
     },
     {
@@ -394,5 +394,14 @@
     "shape_field_agrees_with_route75": true,
     "g6_ceiling_rescoped": "(b) structural exclusion -> (a) scope-limited negative about two algorithm settings",
     "not_established": "that any triangulation is a triangulation of a manifold"
-  }
+  },
+  "scriptFile": "qbeta_route76_modstd_reach_probe.py",
+  "scriptHash": "1dacc23150e9",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "cf417d5c26b6fde480815e20b1d459727b1481b5",
+  "engine": "python",
+  "computedAt": "2026-12-27T17:30:15.240693+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -32,7 +32,7 @@
     "amphichirality",
     "ring-generic"
   ],
-  "leanRef": "qou:QCalculus.HabiroSeries.bar_bar",
+  "leanRef": "qou:QCalculus.HabiroSeries.habiro_bar_involution",
   "text": "habiro-bar-involution.md",
   "provenance": "authored"
 }
