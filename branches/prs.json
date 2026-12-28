@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T04:47:47Z",
- "generatedBy": "preview-index.yml run 52226566126",
+ "generatedAt": "2026-12-28T05:06:56Z",
+ "generatedBy": "preview-index.yml run 52228875386",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,166 @@
   }
  },
  "prs": [
+  {
+   "number": 21187,
+   "title": "Three proof sketches on the mass spectrum: proofs and corrected statements",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "dd70bdc3250e62d2d405cf46c2aba83b97f9af6b",
+   "branch": "claude/mass-spectra-sketches",
+   "updatedAt": "2026-12-28T05:06:00Z",
+   "createdAt": "2026-12-28T04:58:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21193,
+   "title": "One Lean theorem for every item on six pages: Hecke action on Bring's cone, fibre-functor gerbe, colour triality",
+   "stage": "draft",
+   "labels": [],
+   "head": "e6826db76d509d2b2f20231e64d1a0b2671f9b37",
+   "branch": "claude/six-pages-hecke-gerbe-g0novz",
+   "updatedAt": "2026-12-28T05:05:33Z",
+   "createdAt": "2026-12-28T05:05:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21192,
+   "title": "One Lean theorem for every item on seven pages: Lagrangian duality, linear programming, cascade termination",
+   "stage": "draft",
+   "labels": [],
+   "head": "b589febf7886012b0059df5c6ae2c6add0709948",
+   "branch": "claude/seven-pages-finite-duality-g0novz",
+   "updatedAt": "2026-12-28T05:03:57Z",
+   "createdAt": "2026-12-28T05:03:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21191,
+   "title": "One Lean theorem for every item on seven pages: vortex lines, channel ranks, hypercharge glue",
+   "stage": "draft",
+   "labels": [],
+   "head": "c6399607cf13d034160e4d7afb171d72f67c83d7",
+   "branch": "claude/seven-pages-vortex-ranks-g0novz",
+   "updatedAt": "2026-12-28T05:02:29Z",
+   "createdAt": "2026-12-28T05:02:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21190,
+   "title": "Prove how the two trace expansions of the Borromean braid are related",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "149d6625804954f7a9f7edfbe27004087ab55a6c",
+   "branch": "claude/borromean-trace-convolution",
+   "updatedAt": "2026-12-28T05:02:23Z",
+   "createdAt": "2026-12-28T05:02:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 21124,
+   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "1378f6767ca1d4b86d7e5616a58dbc9f2ffd7a38",
+   "branch": "claude/ten-pages-fermi-kron-g0novz",
+   "updatedAt": "2026-12-28T05:00:40Z",
+   "createdAt": "2026-12-28T01:43:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 21188,
+   "title": "One Lean theorem for every item on five pages: gap collapse, nucleon tensor element, shaped tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "0cccba257a845072c329fb5a591f86c7f7570fa3",
+   "branch": "claude/five-pages-gap-collapse-g0novz",
+   "updatedAt": "2026-12-28T04:58:47Z",
+   "createdAt": "2026-12-28T04:58:45Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21173,
+   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "124854b5c12ae328a9fd6a413f279b2533e45c7b",
+   "branch": "claude/pawlei-embedding-independence",
+   "updatedAt": "2026-12-28T04:56:07Z",
+   "createdAt": "2026-12-28T04:15:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21175,
+   "title": "Row F35: q\u2080 is real by the lepton relation",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "c5eee00c7121e2541220c2b7bd96fd26c029d3e4",
+   "branch": "claude/project-thread-pkixp2",
+   "updatedAt": "2026-12-28T04:54:40Z",
+   "createdAt": "2026-12-28T04:17:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
+   }
+  },
+  {
+   "number": 21154,
+   "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "80d6a7bf41679688309c28cd0353f8c03df7e1e0",
+   "branch": "claude/eleven-pages-growth-bounds-g0novz",
+   "updatedAt": "2026-12-28T04:53:53Z",
+   "createdAt": "2026-12-28T03:16:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
+   }
+  },
+  {
+   "number": 20776,
+   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5bdb0b48a63b3e9f4745d3871a1326f67a3dc8c0",
+   "branch": "claude/project-thread-rx1xkx",
+   "updatedAt": "2026-12-28T04:53:46Z",
+   "createdAt": "2026-12-27T14:09:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
+   }
+  },
   {
    "number": 21168,
    "title": "lean: move the 7 crossing-free paper modules into QOU/Electrical (qou-en17)",
@@ -122,38 +282,6 @@
    }
   },
   {
-   "number": 21124,
-   "title": "One Lean theorem stating every item for ten pages (Fermi pairs, strand slots, cell expansion, Gram distance, Kron tower)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1378f6767ca1d4b86d7e5616a58dbc9f2ffd7a38",
-   "branch": "claude/ten-pages-fermi-kron-g0novz",
-   "updatedAt": "2026-12-28T04:35:06Z",
-   "createdAt": "2026-12-28T01:43:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21159,
-   "title": "Give the connection on the first jets of the projective state bundle",
-   "stage": "ready",
-   "labels": [],
-   "head": "1c9429b75be6b670b39eca1a98a8f9b2100769d2",
-   "branch": "claude/project-thread-9aspad",
-   "updatedAt": "2026-12-28T04:34:45Z",
-   "createdAt": "2026-12-28T03:26:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
-   }
-  },
-  {
    "number": 21183,
    "title": "Probe + audit: cap and cup as lids over a facet of Bring's surface",
    "stage": "ready",
@@ -184,20 +312,6 @@
    }
   },
   {
-   "number": 21173,
-   "title": "The trace of a hadron does not depend on the embeddings of its constituents",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6fc73856823b7d050bd188108ef7628dc18cd8cf",
-   "branch": "claude/pawlei-embedding-independence",
-   "updatedAt": "2026-12-28T04:33:53Z",
-   "createdAt": "2026-12-28T04:15:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20831,
    "title": "q_0: two rows (proton bare, muon q_0^(\u03bc)) per owner card; re-apply qou-26f2",
    "stage": "owner",
@@ -212,21 +326,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu5dF17Lx8o6YdKRaKtuB6U9"
-   }
-  },
-  {
-   "number": 21175,
-   "title": "Row F35: q\u2080 is real by the lepton relation",
-   "stage": "ready",
-   "labels": [],
-   "head": "8164212729ba38f23e171a990fedfb6d962eb536",
-   "branch": "claude/project-thread-pkixp2",
-   "updatedAt": "2026-12-28T04:28:01Z",
-   "createdAt": "2026-12-28T04:17:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt5KtPtDigr7KY9h8VB"
    }
   },
   {
@@ -260,18 +359,6 @@
    }
   },
   {
-   "number": 21154,
-   "title": "One Lean theorem for every item of eleven pages (quantum-integer bounds, live blocks, Bring twist, Heisenberg relation)",
-   "stage": "draft",
-   "labels": [],
-   "head": "80d6a7bf41679688309c28cd0353f8c03df7e1e0",
-   "branch": "claude/eleven-pages-growth-bounds-g0novz",
-   "updatedAt": "2026-12-28T03:16:27Z",
-   "createdAt": "2026-12-28T03:16:26Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 21151,
    "title": "Prove the first Borel singularity of the figure-eight knot, with Stokes constant 3",
    "stage": "merge",
@@ -300,21 +387,6 @@
    "createdAt": "2026-12-27T21:54:54Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20776,
-   "title": "Wire 2,942 unreached Lean modules into the QOU root (2,991 -> 47 outside)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7d4b00c817aba2b1d4d986b41c1f63666b6c6e3c",
-   "branch": "claude/project-thread-rx1xkx",
-   "updatedAt": "2026-12-28T02:09:13Z",
-   "createdAt": "2026-12-27T14:09:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuP9cZK8VwsECqqi9XvZ9NZ8"
-   }
   },
   {
    "number": 21129,
