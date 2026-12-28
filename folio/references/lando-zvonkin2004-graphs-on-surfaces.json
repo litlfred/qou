@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lando-zvonkin2004-graphs-on-surfaces",
+  "type": "book",
+  "title": "Graphs on Surfaces and Their Applications",
+  "author": [
+    {
+      "family": "Lando",
+      "given": "Sergei K."
+    },
+    {
+      "family": "Zvonkin",
+      "given": "Alexander K."
+    }
+  ],
+  "collection-title": "Encyclopaedia of Mathematical Sciences",
+  "collection-number": "141",
+  "publisher": "Springer",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-3-540-38361-1",
+  "URL": "https://doi.org/10.1007/978-3-540-38361-1",
+  "note": "WHY: chapter 1, dictionary between dessins, hypermaps and permutation triples with product 1. Light ingest 2026-12-28 (owner rule 2026-12-04): bibliography entry only, no open licence; metadata from Crossref. Needed for the cap and cup proposal on Bring's dessin, issue 21119."
+}

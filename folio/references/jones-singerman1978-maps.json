@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jones-singerman1978-maps",
+  "type": "article-journal",
+  "title": "Theory of Maps on Orientable Surfaces",
+  "author": [
+    {
+      "family": "Jones",
+      "given": "Gareth A."
+    },
+    {
+      "family": "Singerman",
+      "given": "David"
+    }
+  ],
+  "container-title": "Proceedings of the London Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "volume": "s3-37",
+  "issue": "2",
+  "page": "273-307",
+  "DOI": "10.1112/plms/s3-37.2.273",
+  "URL": "https://doi.org/10.1112/plms/s3-37.2.273",
+  "note": "WHY: a map is a quotient of a triangle group; one loop round a flag triangle is the relation xyz = 1. Light ingest 2026-12-28 (owner rule 2026-12-04): bibliography entry only, no open licence; metadata from Crossref. Needed for the cap and cup proposal on Bring's dessin, issue 21119."
+}
