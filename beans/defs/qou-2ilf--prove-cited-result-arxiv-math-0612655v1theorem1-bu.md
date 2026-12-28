@@ -103,3 +103,8 @@ Plan for the two open cases (not proved yet):
 2026-12-28 (12): the model S³ × S³ is PR #21141 (DR-3608). Its uniqueness (Prop. 2.5) is proved on branch claude/project-thread-e5cdx0-nk21: `uniqueInvariant_modelS3S3`. The owner is asked on one card whether to open and merge it.
 - General for all four models: `InvariantNK.exists_data`, an invariant structure is the structure of its data at the base point.
 - Still missing for Theorem 1: S⁶, CP³, the flag manifold, each with uniqueness; Myers-Steenrod; coverings.
+
+2026-12-28 (13): the uniqueness on S³ × S³ is PR #21152 (DR-3609). The model S⁶ = G₂/SU(3) and its uniqueness are proved on branch claude/project-thread-e5cdx0-nk22: `modelS6`, `uniqueInvariant_modelS6`. The owner is asked on one card whether to open and merge it.
+- `InvariantTensorNearlyKahler`: a second general step, from invariant tensor fields in one chart, with no section of the group. It is the shorter route for CP³ and the flag manifold.
+- `CrossSevenAutomorphism`: the stabiliser of the 3-form is in O(7), over each linearly ordered commutative ring.
+- Still missing for Theorem 1: CP³, the flag manifold, each with uniqueness; Myers-Steenrod; coverings.
