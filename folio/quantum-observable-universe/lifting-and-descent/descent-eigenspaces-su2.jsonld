@@ -24,6 +24,7 @@
     "eigenspaces",
     "involution"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SL2Coordinate.eigenspaces_every_item",
   "text": "descent-eigenspaces-su2.md",
   "provenance": "authored"
 }
