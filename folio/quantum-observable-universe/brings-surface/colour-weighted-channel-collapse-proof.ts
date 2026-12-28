@@ -5,5 +5,5 @@ export default proof({
   of: "prop:colour-weighted-channel-collapse",
   title: "Proof that a colour-weighted crossing collapses to one Hecke parameter",
   uses: ["prop:colour-weighted-channel-collapse"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.ColourWeightedChannelCollapse.two_smul_colourWeighted" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.ColourWeightedChannelCollapse.colour_weighted_collapse" },
 });
