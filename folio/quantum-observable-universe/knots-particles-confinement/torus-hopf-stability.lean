@@ -109,4 +109,18 @@ theorem torus_hopf_all_positive_unstable (np : ℕ) (q : Rˣ) (hq : 0 < (q : R))
 
 end CrossingCount
 
+/-- **Every item of `prop:torus-hopf-stability`.** For `q > 0` the crossing energy is negative if and
+only if `n₊ q² < n₋`. For `q > 1` a stable composite has `n₊ < n₋`. A composite with `n₋ = 0` is
+never stable. -/
+theorem torus_hopf_every_item {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (q : Rˣ) (hq : 0 < (q : R)) :
+    (∀ np nm : ℕ, QOU.Observations.CrossingEnergyBarSplit.crossingEnergyR (np : R) (nm : R) q < 0 ↔
+      (np : R) * (q : R) ^ 2 < nm) ∧
+    (1 < (q : R) → ∀ np nm : ℕ,
+      QOU.Observations.CrossingEnergyBarSplit.crossingEnergyR (np : R) (nm : R) q < 0 → np < nm) ∧
+    ∀ np : ℕ, ¬ QOU.Observations.CrossingEnergyBarSplit.crossingEnergyR (np : R) ((0 : ℕ) : R) q < 0 :=
+  ⟨fun np nm => torus_hopf_stability np nm q hq,
+    fun h1 np nm => torus_hopf_stable_more_negative np nm q h1,
+    fun np => torus_hopf_all_positive_unstable np q hq⟩
+
 end QOU.Archimedean

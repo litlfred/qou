@@ -42,4 +42,12 @@ theorem spectral_chart_classical (x y : Aˣ) (hxy : (x : A) * y = (y : A) * x) :
   have := spectral_chart_correspondence (R := ℤ) 1 x y (by simpa using hxy)
   simpa using this
 
+/-- **Every item of the chart statement.** With `x y = q y x` the chart coordinates satisfy
+`(x y⁻¹)(x⁻¹ y) = q⁻¹`; when `x` and `y` commute the transition is `z w = 1`. -/
+theorem spectral_chart_every_item (x y : Aˣ) :
+    (∀ q : Rˣ, (x : A) * y = (q : R) • ((y : A) * x) →
+      ((x : A) * ↑y⁻¹) * (↑x⁻¹ * y) = (↑q⁻¹ : R) • (1 : A)) ∧
+    ((x : A) * y = (y : A) * x → ((x : A) * ↑y⁻¹) * (↑x⁻¹ * y) = 1) :=
+  ⟨fun q h => spectral_chart_correspondence q x y h, spectral_chart_classical x y⟩
+
 end QOU.SpectralChartCorrespondence

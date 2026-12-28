@@ -5,5 +5,5 @@ export default proof({
   of: "prop:q-casimir-classical-limit",
   title: "Proof of the classical limit of the q-Casimir eigenvalue",
   uses: ["prop:q-casimir-classical-limit"],
-  lean: { ref: "qou:QOU.QCasimirEigenvalue_classical_limit" },
+  lean: { ref: "qou:QOU.q_casimir_classical_every_item" },
 });

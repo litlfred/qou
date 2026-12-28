@@ -778,4 +778,40 @@ theorem bernoulli_integer_recursion_every_item :
   · have h4 : (n ! : ℚ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
     rw [← h1 n, mul_comm (n ! : ℚ), mul_assoc, mul_div_cancel₀ _ h4]
 
+/-- **Every item of the `q`-Pochhammer expansion.** Over a commutative `ℚ`-algebra, for each `m ≥ 1`
+exactly one power series `F` satisfies `F (1 - e^{-mħ}) = ħ / m`; its coefficients are
+`B'_n / n! · m^{n-2}`, with `B'_n = (-1)ⁿ B_n`; and the series `∑ F_m xᵐ` over `m ≥ 1` is
+`∑ B'_n / n! · ħⁿ Li_{2-n}(x)`, where `Li_{2-n}` has the coefficient `m^{n-2}` at `xᵐ`, `m ≥ 1`. -/
+theorem todd_expansion_every_item (A : Type*) [CommRing A] [Algebra ℚ A] :
+    (∀ n : ℕ, bernoulli' n = (-1) ^ n * bernoulli n) ∧
+    (∀ m : ℕ, m ≠ 0 → ∃! F : PowerSeries A,
+      F * (1 - rescale (m : A) (evalNegHom (exp A))) = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X) ∧
+    (∀ m : ℕ, m ≠ 0 → ∀ F : PowerSeries A,
+      F * (1 - rescale (m : A) (evalNegHom (exp A))) = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X →
+      ∀ n : ℕ, coeff n F = algebraMap ℚ A (bernoulli' n / n.factorial * (m : ℚ) ^ ((n : ℤ) - 2))) ∧
+    ∀ (F : ℕ → PowerSeries A) (Li : ℕ → PowerSeries A), F 0 = 0 →
+      (∀ m : ℕ, m ≠ 0 →
+        F m * (1 - rescale (m : A) (evalNegHom (exp A))) = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X) →
+      (∀ n, coeff 0 (Li n) = 0) →
+      (∀ n m : ℕ, m ≠ 0 → coeff m (Li n) = algebraMap ℚ A ((m : ℚ) ^ ((n : ℤ) - 2))) →
+      (mk F : PowerSeries (PowerSeries A)) = mk fun m => mk fun n =>
+        algebraMap ℚ A (bernoulli' n / n.factorial) * coeff m (Li n) := by
+  have co : ∀ m : ℕ, m ≠ 0 → ∀ F : PowerSeries A,
+      F * (1 - rescale (m : A) (evalNegHom (exp A))) = C (algebraMap ℚ A ((m : ℚ)⁻¹)) * X →
+      ∀ n : ℕ, coeff n F =
+        algebraMap ℚ A (bernoulli' n / n.factorial * (m : ℚ) ^ ((n : ℤ) - 2)) := by
+    intro m hm F hF n
+    have hm' : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hm
+    rw [hbarLogPochCoeff_unique A m hm hF, coeff_hbarLogPochCoeff, polylogNeg, coeff_mk, ← map_mul,
+      zpow_sub₀ hm', zpow_natCast]
+    norm_cast
+  refine ⟨fun n => ?_, fun m hm => ⟨_, hbarLogPochCoeff_spec A m hm, fun F hF =>
+    hbarLogPochCoeff_unique A m hm hF⟩, co, fun F Li h0 hF hL0 hL => ?_⟩
+  · rw [bernoulli, ← mul_assoc, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_mul]
+  · ext m n
+    rw [coeff_mk, coeff_mk, coeff_mk]
+    rcases eq_or_ne m 0 with rfl | hm
+    · rw [h0, hL0, mul_zero, map_zero]
+    · rw [co m hm _ (hF m hm), hL n m hm, ← map_mul]
+
 end QOU.QBeta.ToddDilogExpansion
