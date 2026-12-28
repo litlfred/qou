@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-casimir-classical-limit"
   ],
-  "leanRef": "qou:QOU.QCasimirEigenvalue_classical_limit",
+  "leanRef": "qou:QOU.q_casimir_classical_every_item",
   "text": "q-casimir-classical-limit-proof.md",
   "provenance": "authored"
 }

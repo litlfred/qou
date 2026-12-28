@@ -24,7 +24,7 @@
     "no-go",
     "q-deformation"
   ],
-  "leanRef": "qou:QOU.Observations.RydbergContentLadder.qdim_ladder_ne_rydberg",
+  "leanRef": "qou:QOU.Observations.RydbergContentLadder.qdim_ladder_every_item",
   "text": "rydberg-qdim-ladder-not-rydberg.md",
   "provenance": "authored"
 }

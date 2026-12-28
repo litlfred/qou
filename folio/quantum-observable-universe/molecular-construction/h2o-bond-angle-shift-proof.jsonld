@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-tetrahedral-hbond-directions",
     "papers/quantum-observable-universe/blocks/def-h2o-molecular-braid"
   ],
+  "leanRef": "qou:QOU.Molecular.bond_angle_every_item",
   "text": "h2o-bond-angle-shift-proof.md",
   "provenance": "authored"
 }

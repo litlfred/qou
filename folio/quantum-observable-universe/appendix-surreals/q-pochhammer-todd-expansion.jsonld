@@ -27,7 +27,7 @@
     "bernoulli-numbers",
     "todd-series"
   ],
-  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion",
+  "leanRef": "qou:QOU.QBeta.ToddDilogExpansion.todd_expansion_every_item",
   "text": "q-pochhammer-todd-expansion.md",
   "provenance": "authored"
 }

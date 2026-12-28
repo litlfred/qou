@@ -32,7 +32,7 @@
     "figure-eight",
     "eisenstein"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightTri.figureEightTriangulation_volume",
+  "leanRef": "qou:QOU.Knot.FigureEightTri.figure_eight_triangulation_every_item",
   "text": "figure-eight-ideal-triangulation.md",
   "provenance": "authored"
 }

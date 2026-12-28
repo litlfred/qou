@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
     "papers/quantum-observable-universe/blocks/def-hadron"
   ],
+  "leanRef": "qou:QOU.Archimedean.torus_hopf_every_item",
   "text": "torus-hopf-stability-proof.md",
   "provenance": "authored"
 }

@@ -23,7 +23,7 @@
     "q-deformation",
     "exterior-derivative"
   ],
-  "leanRef": "qou:QOU.dq_squared_operator",
+  "leanRef": "qou:QOU.dq_squared_every_item",
   "text": "dq-squared.md",
   "leanSource": "dq-squared.lean",
   "provenance": "authored"
