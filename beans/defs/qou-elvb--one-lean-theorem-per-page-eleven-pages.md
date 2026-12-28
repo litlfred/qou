@@ -34,3 +34,5 @@ The other changed hypotheses are right:
 ## Both clauses applied, 2026-12-28
 
 Head d3bdf0aa8c. Item 5 of `live_blocks_audible` no longer assumes non-degeneracy (`live_character_mod_radical` lost the hypothesis), and the written proof uses the proposed argument. `markov_trace_keeps_both_channels` now begins with `channel_idempotents` and `trace_on_idempotents`. Both compile with the same axioms.
+
+**Clauses settled, read at d3bdf0aa8c.** Item 5 of `live_blocks_audible` holds for every live block without the condition on the character form, and the new sentence in the written proof is right: with z = 1 the computation of item 3 gives y_μ χ_μ(x) = 0, and a live weight is not a zero divisor. `markov_trace_keeps_both_channels` states the idempotents, their eigenvalues and the values of the trace on them. Both files and the importer TwistBlockConstraints compile; axioms propext, Classical.choice, Quot.sound.
