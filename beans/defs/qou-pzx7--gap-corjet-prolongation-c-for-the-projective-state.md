@@ -28,3 +28,5 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 Done, reviewed and checked; waits for the owner's card in 'Prove Bloch group and Borel regulator results'.
 - In Lean, over any commutative ring: the connection exists on the jets of any fibre bundle whose structure group acts by isometries.
 - (C, Θ̃, G, S′) is not an archimedean quantum universe, because the fibre of S′ is O(r), never P¹(ℂ).
+
+2026-12-28 05:06Z: merged, PR 21159 (issue #21158, owner tap 03:20Z).
