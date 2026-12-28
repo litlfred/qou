@@ -27,7 +27,7 @@
     "comonad",
     "brane-tower"
   ],
-  "leanRef": "qou:TangentAlgebra.tangentGroup_cosimplicial",
+  "leanRef": "qou:TangentAlgebra.tangent_cosimplicial_group",
   "text": "tangent-cosimplicial-group.md",
   "provenance": "authored"
 }

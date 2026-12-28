@@ -1116,6 +1116,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Morton 1986 ───────────────────────────────────────────────
   { id: "morton1986" },
+  { id: "morton1995" },
   { id: "morton1999" },
 
   // ── Cromwell 1989 ─────────────────────────────────────────────
@@ -1322,6 +1323,12 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Bufetov 2020 (ASEP and Hecke algebras) ──────────────────
   { id: "bufetov2020" },
+  { id: "borodin-corwin-sasamoto2014" },
+  { id: "tracy-widom2008-asep" },
+  { id: "corteel-williams2011" },
+  { id: "cantini-degier-wheeler2015" },
+  { id: "radford1994" },
+  { id: "carlson1916" },
 
   // ── Hoefsmit 1974 (seminormal Hecke representations) ──────────
   { id: "hoefsmit1974" },
@@ -1371,6 +1378,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Mostow 1968 (rigidity for hyperbolic manifolds) ───────────
   { id: "mostow1968" },
+
+  // ── Meyerhoff 1986 (Chern–Simons invariant of cusped manifolds) ─
+  { id: "meyerhoff1986" },
 
   // ── Gromov 1982 (Volume and bounded cohomology) ───────────────
   { id: "gromov1982" },
@@ -3273,6 +3283,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-11-23: relational space, trace-radical quotient, and Rieffel–Kantorovich prior art (bean qou-u58f).
   { id: "leibniz-clarke1717" },
   { id: "temperley-lieb1971" },
+  { id: "bhmv1992" },
   { id: "bhmv1995" },
   { id: "gelfand-naimark1943" },
   { id: "segal1947" },
@@ -3347,6 +3358,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brzezinski-majid1993" },
   { id: "majid2005" },
   { id: "mesland-rennie2024" },
+  { id: "majid2017-hodge-braided-fourier" },
+  { id: "zampini2012-hodge-quantum-spheres" },
   { id: "obuachalla2016" },
   { id: "landi-zampini2011" },
   { id: "chakraborty-pal2003" },
@@ -3674,6 +3687,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "quillen1968" },
   { id: "quillen1969" },
   { id: "malcev1949" },
+  { id: "hain1994" },
   { id: "hain1997-malcev" },
   { id: "papadima-suciu2004" },
   { id: "vershik-okounkov2005" },
@@ -4131,6 +4145,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kazhdan-lusztig1993-tensor-ii" },
   { id: "kazhdan-lusztig1994-tensor-iv" },
   { id: "maes-vandaele1998" },
+  { id: "neshveyev-tuset2010-autoequivalences" },
   { id: "neshveyev-tuset2014-cqg" },
   { id: "roche1990" },
   { id: "soltan2007-bohr" },
@@ -4852,6 +4867,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jones-lim2023" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
+  // 2026-12-27: keys cited by Lean -- Ref: lines with no entry (check-citation-keys.py), bean qou-m8gh.
+  { id: "yukawa1935" },
+  { id: "wigner1934" },
+  { id: "ward1950" },
+  { id: "weinberg1979" },
+  { id: "weinberg-treiman1959" },
+  { id: "whitney1937" },
+  { id: "witten1982" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

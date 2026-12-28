@@ -23,7 +23,7 @@ export default conjecture({
       kind: "status",
       date: "2026-11-15",
       body:
-        "Demoted from proposition to conjecture (owner ruling 2026-11-15). Nothing derives the three claims: the Lean class `VorticityLowerBoundContext` carries (a), (b), (c) as fields and `vorticity_lower_bound_conditional` returns them, and the block depends on `conj:q-aubin-lions`. The class stays as the conjecture's carrier.",
+        "Demoted from proposition to conjecture (owner ruling 2026-11-15). Nothing derives the three claims: the Lean class `VorticityBlowupContext` carries (a), (b), (c) as fields and `vorticity_lower_bound_conditional` returns them, and the block depends on `conj:q-aubin-lions`. The class stays as the conjecture's carrier.",
     },
     {
       kind: "note",

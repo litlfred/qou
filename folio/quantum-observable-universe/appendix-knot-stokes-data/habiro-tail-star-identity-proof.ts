@@ -6,4 +6,5 @@ export default proof({
   uses: ["prop:habiro-tail-star-identity"],
   cites: ["masbaum2003"],
   tags: ["habiro-tail", "masbaum", "gaussian-binomial", "bar-involution"],
+  citedSteps: [{ cite: "masbaum2003" }],
 });

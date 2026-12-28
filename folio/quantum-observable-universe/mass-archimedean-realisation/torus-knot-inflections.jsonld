@@ -18,7 +18,7 @@
     "total-curvature",
     "framing"
   ],
-  "leanRef": "qou:QOU.Mass.TorusKnotInflections.inflection_point_iff",
+  "leanRef": "qou:QOU.Mass.TorusKnotInflections.torus_knot_inflections",
   "text": "torus-knot-inflections.md",
   "provenance": "authored"
 }

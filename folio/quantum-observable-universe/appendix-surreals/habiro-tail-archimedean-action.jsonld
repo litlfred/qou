@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Archimedean $\\rho_\\infty$ Habiro-tail action of $4_1$ is $\\pi^2/5$ (golden-ratio dilogarithm), distinct from the geometric $\\mathrm{Vol}$ face",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation"
+    "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
+    "papers/quantum-observable-universe/blocks/thm-torus-knot-kashaev-resurgence"
   ],
   "cites": [
     "references/hakimoglu-brown2025",
