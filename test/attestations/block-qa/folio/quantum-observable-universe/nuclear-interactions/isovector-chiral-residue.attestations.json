@@ -59,6 +59,23 @@
         "reviewed_tree": "d5562579d79d72b1fbf68c2e01c187b94997d242",
         "evidence": "Re-read statement, proof and binding_isovector_mirror_from_chiral. The Lean derives b(Z,N)-b(N,Z)=4 kappa (Z-N) from the assumed identification; I3=(Z-N)/2 is only the name of the projection, so the slope 4 kappa is unchanged. The text states the identification as an assumption.",
         "notes": "The reviewer also wrote the change: only the name of the label moved from T3 to the nuclear isospin I3."
+      },
+      {
+        "field_hash": {
+          "md": "22b5b42f8ae2",
+          "ts": "0e78a8f5f706",
+          "lean": "7c294aa4d523",
+          "lean_statement": "f4ec107eea12"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "610e281a4e0a56f7a479751eeef97c5c287cdb07",
+        "evidence": "BindingIsovectorChiralResidue.lean binding_isovector_mirror_from_chiral: b(Z,N) - b(N,Z) = 4 kappa (Z-N) from the assumption b = 2 kappa (Z-N), as in the text.",
+        "notes": "Refreshes a verdict that was stale because the label of one linked block changed from conj: to prop:. Written by the author of that change."
       }
     ]
   }
