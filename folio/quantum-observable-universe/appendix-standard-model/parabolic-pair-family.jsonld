@@ -26,7 +26,7 @@
     "quantum-integers",
     "scope"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.sum_qIntU_even_eq_pairProduct",
+  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family",
   "text": "parabolic-pair-family.md",
   "provenance": "authored"
 }
