@@ -14,6 +14,7 @@ particle at the places from `m` on. `mixed` counts the crossings between the two
   particles never cross.
 * `joining_cost`: so a joined neutral pair costs at least four crossings more than its two particles.
 * `sixteen_le_of_joined`: for two nucleons this is sixteen.
+* `apart_least`: with no condition of being joined the least is twelve, and it is reached side by side.
 * `bond_spec`, `two_nucleons`: the two cores with the bond `(σ₂ σ₃⁻¹)³` reach sixteen, and they are joined.
 
 That a pair is joined is a hypothesis of the bound. Without it the cheapest word is two separate particles.
@@ -328,5 +329,24 @@ theorem two_nucleons :
     BraidEq bonded bond ∧ bond.length = 16 ∧ after (first 3) bond = first 3 ∧ net (first 3) bond = 0 ∧
       Joined 3 bond ∧ del (first 3) bond = nucleon ∧ BraidEq (del (fun j => !first 3 j) bond) nucleon :=
   ⟨fun _ h1 h2 h3 h4 h5 h6 h7 => sixteen_le_of_joined h1 h2 h3 h4 h5 h6 h7, bonded_eq_bond, bond_spec⟩
+
+/-- Both cores with no crossing between them. -/
+def apart : Word := triple 0 ++ triple 3
+
+/-- **Side by side is cheapest.** Whether or not the two are joined, two nucleons have at least twelve crossings, and the
+two cores next to each other reach twelve without ever crossing. -/
+theorem apart_least :
+    (∀ w : Word, ZeroLinking (del (first 3) w) → ¬ BraidEq (del (first 3) w) [] →
+      ZeroLinking (del (fun j => !first 3 j) w) → ¬ BraidEq (del (fun j => !first 3 j) w) [] → 12 ≤ w.length) ∧
+    apart.length = 12 ∧ SideBySide 3 apart ∧ del (first 3) apart = nucleon ∧
+      del (fun j => !first 3 j) apart = nucleon := by
+  refine ⟨fun w hA hA' hB hB' => ?_, by decide, ?_, by decide +kernel, by decide +kernel⟩
+  · have h1 : 6 ≤ (del (first 3) w).length := by
+      by_contra h; exact hA' (short_trivial hA (by omega))
+    have h2 : 6 ≤ (del (fun j => !first 3 j) w).length := by
+      by_contra h; exact hB' (short_trivial hB (by omega))
+    have := length_split (first 3) w
+    omega
+  · unfold SideBySide; decide
 
 end QOU.JoiningCost

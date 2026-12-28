@@ -20,8 +20,10 @@ written `q * p = 1`.
 * `bond_reading`, `mirror_reading`: the bond `(σ₂ σ₃⁻¹)³` between them reads `[3] - q² h³ [4]` and its mirror reads
   `[3] + q⁻² h³ [4]`, where side by side reads `[3]` and `h = q - q⁻¹`.
 * `nucleon_readings`: the cores of the two particles do not change these three readings.
+* `nucleon_order`: over an ordered ring with `q > q⁻¹ > 0` the bond reads below side by side and the mirror above.
 * `loop_reading`: one loop between the facing strands reads `q⁴ + 1 + q⁻²`, or `q² + 1 + q⁻⁴` in the other direction.
 * `loop_ge`: in the normalisation in which a colourless particle is not seen, a loop never reads below side by side.
+* `one_loop`: both statements for `q = u³`.
 -/
 
 namespace QOU.TwoParticleReading
@@ -205,5 +207,52 @@ theorem loop_ge {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
       y ^ 9 + y ^ 3 + 1 - y * (y ^ 6 + y ^ 3 + 1) by ring]
   · linarith [show (y - 1) ^ 2 * ((y + 1) * (y ^ 2 + 1) * (y ^ 4 + y + 1)) =
       y ^ 9 + y ^ 6 + 1 - y ^ 2 * (y ^ 6 + y ^ 3 + 1) by ring]
+
+/-- **Order of the three readings**, with both cores: the bond, side by side, the mirror bond. -/
+theorem nucleon_order {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q p : K}
+    (h : q * p = 1) (hp : 0 < p) (hq : p < q) :
+    read (coreA q p (step q p (step q p (step q p (coreB q p (singlets (q + p))))))) <
+        read (coreA q p (coreB q p (singlets (q + p)))) ∧
+      read (coreA q p (coreB q p (singlets (q + p)))) <
+        read (coreA q p (step' q p (step' q p (step' q p (coreB q p (singlets (q + p))))))) := by
+  have := bond_lt_side_lt_mirror h hp hq
+  obtain ⟨h1, h2, h3⟩ := nucleon_readings h
+  rw [h1, h2, h3]; rwa [bond_reading h, mirror_reading h, side_reading h] at this
+
+/-- **One loop between the facing strands.** With `q = u³` the two loops read `q⁴ + 1 + q⁻²` and `q² + 1 + q⁻⁴`. In the
+normalisation in which a colourless particle is not seen, a crossing carries `u⁻¹` and its inverse `u`, and for `u > 0`
+neither loop reads below side by side. -/
+theorem one_loop {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {u v : K}
+    (h : u * v = 1) (hu : 0 < u) :
+    let q := u ^ 3
+    let p := v ^ 3
+    read (pos q p 2 (pos q p 2 (singlets (q + p)))) = q ^ 4 + 1 + p ^ 2 ∧
+    read (neg q p 2 (neg q p 2 (singlets (q + p)))) = q ^ 2 + 1 + p ^ 4 ∧
+    read (singlets (q + p)) ≤ v ^ 2 * read (pos q p 2 (pos q p 2 (singlets (q + p)))) ∧
+    read (singlets (q + p)) ≤ u ^ 2 * read (neg q p 2 (neg q p 2 (singlets (q + p)))) := by
+  intro q p
+  have hqp : q * p = 1 := by simp only [q, p]; rw [← mul_pow, h, one_pow]
+  have hv : 0 < v := by
+    by_contra hn
+    have := mul_nonpos_of_nonneg_of_nonpos hu.le (not_lt.1 hn)
+    rw [h] at this; exact absurd this (not_le.2 one_pos)
+  obtain ⟨r1, r2⟩ := loop_reading hqp
+  have k : ∀ n, u ^ n * v ^ n = 1 := fun n => by rw [← mul_pow, h, one_pow]
+  obtain ⟨l1, l2⟩ := loop_ge (pow_pos hu 2)
+  have m1 := mul_le_mul_of_nonneg_left l1 (pow_pos hv 8).le
+  have m2 := mul_le_mul_of_nonneg_left l2 (pow_pos hv 10).le
+  refine ⟨r1, r2, ?_, ?_⟩
+  · rw [r1, side_reading hqp]
+    calc (u ^ 3) ^ 2 + 1 + (v ^ 3) ^ 2 = v ^ 8 * (u ^ 2 * ((u ^ 2) ^ 6 + (u ^ 2) ^ 3 + 1)) := by
+          linear_combination (-u ^ 6 - 1) * k 8 - v ^ 6 * k 2
+      _ ≤ v ^ 8 * ((u ^ 2) ^ 9 + (u ^ 2) ^ 3 + 1) := m1
+      _ = v ^ 2 * ((u ^ 3) ^ 4 + 1 + (v ^ 3) ^ 2) := by
+          linear_combination u ^ 10 * k 8 + v ^ 2 * k 6 - u ^ 10 * k 2
+  · rw [r2, side_reading hqp]
+    calc (u ^ 3) ^ 2 + 1 + (v ^ 3) ^ 2 = v ^ 10 * ((u ^ 2) ^ 2 * ((u ^ 2) ^ 6 + (u ^ 2) ^ 3 + 1)) := by
+          linear_combination (-u ^ 6 - 1) * k 10 - v ^ 6 * k 4
+      _ ≤ v ^ 10 * ((u ^ 2) ^ 9 + (u ^ 2) ^ 6 + 1) := m2
+      _ = u ^ 2 * ((u ^ 3) ^ 2 + 1 + (v ^ 3) ^ 4) := by
+          linear_combination (u ^ 8 + u ^ 2) * k 10 - v ^ 10 * k 2
 
 end QOU.TwoParticleReading
