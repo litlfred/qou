@@ -2,6 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:whitehead-lemmas",
+  lean: { ref: "qou:LieCohomology.whitehead_lemmas" },
   title: "Proof of the Casimir homotopy, Whitehead's lemmas and Weyl's theorem",
   uses: ["thm:whitehead-lemmas"],
   authorNotes: [
