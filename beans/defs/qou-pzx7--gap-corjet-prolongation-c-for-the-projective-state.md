@@ -1,13 +1,13 @@
 ---
 # qou-pzx7
 title: 'GAP: cor:jet-prolongation-C for the projective state bundle'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:44Z
-updated_at: 2026-12-28T02:38:12Z
+updated_at: 2026-12-28T05:17:38Z
 parent: qou-uisz
 ---
 
@@ -30,3 +30,8 @@ Done, reviewed and checked; waits for the owner's card in 'Prove Bloch group and
 - (C, Θ̃, G, S′) is not an archimedean quantum universe, because the fibre of S′ is O(r), never P¹(ℂ).
 
 2026-12-28 05:06Z: merged, PR 21159 (issue #21158, owner tap 03:20Z).
+
+
+
+## 2026-12-28 05:18Z: litlfred/qou#21159 merged
+Closed.

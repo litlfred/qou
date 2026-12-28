@@ -1,12 +1,11 @@
 ---
 # qou-mlun
-$schema: bean/1.0.0
 title: 'GAP: mass = |tr_M| needs Frobenius-Hopf structure on H_n/rad'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-14T23:38:54Z
+updated_at: 2026-12-28T05:17:38Z
 parent: qou-mfx1
 ---
 
@@ -31,3 +30,12 @@ Claimed as backup after qou-694w. First step: re-measure which OPEN items are st
 BraidKnotOctonion/BraidTraceWtrace.lean, sorry-free, standard axioms, lean-direct exit 0, strangler clean. braidTrace_eq_jimboTraceOf (any CommRing, q*qi=1, Ring.inverse(1+q^2)): braidTrace at Jimbo weight (1,q^2) = jimboTraceOf of heckeImageOf beta (skeinCoxAEquivOf.symm of heckeRep beta). braidTrace_eq_wtrace and abs_braidTrace_eq_singleLevelMass over R (generic q). Remaining OPEN: why mass is the modulus of a linear link-invariant amplitude (M1-M5 reading); modulus=bar-even excision consent. Math PR waits on an owner card. Keep open.
 
 2026-12-19 15:45Z: owner tapped Open the PR; PR #16012 (issue #16011) handed to the merge steward. Claim released; bean stays open (M1-M5 reading).
+
+
+
+## 2026-12-28 05:18Z claimed
+Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ9PEGgumienYD).
+
+## 2026-12-28 05:30Z: plan (thread "Correct the q-dilogarithm tower results")
+Re-measured on main 30b6beaa4d1: the sentence "modulus = bar-even" is already gone; rem:categorical-mass-markov-framing says the modulus is not the bar-even part. def:mass-identity is ring-valued (owner ruling 2026-11-27), so the modulus belongs to the comparison only; prop:categorical-mass-markov still defines the mass with it.
+In work: (1) the Frobenius object V^n ⊗ (V^n)* of a pivotal category: its form is the counit, density u = 1, and the mass of the cycle named by f is the quantum trace of f, so M1-M5 follow; (2) the forms compatible with adding strands are the scalar multiples of this one (answers qou-xapv); (3) for every Markov trace with parameter z, n >= 2, any commutative ring: the descended trace is not the counit of a weak bialgebra either, unless (z-q)(z+1/q) = 0.
