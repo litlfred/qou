@@ -3,11 +3,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:generation-twist-trace",
   title: "The generation twist acts on traces by a recurrence with eigenvalues q² and q⁻²",
-  lean: { ref: "qou:QOU.MassTheory.GenerationTwistTrace.trace_twist_step" },
+  lean: { ref: "qou:QOU.MassTheory.GenerationTwistTrace.generation_twist_trace" },
   uses: ["prop:lepton-connector-monodromy", "prop:lepton-mass-rule-loop-form"],
   tags: ["muon", "tau", "lepton-generations", "hecke-algebra", "markov-trace", "ring-first"],
   proofs: ["prf:generation-twist-trace"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.MassTheory.GenerationTwistTrace.generation_twist_trace. Axioms propext, Classical.choice, Quot.sound at most. Issue #21145." },
     {
       kind: "status",
       date: "2026-12-15",
