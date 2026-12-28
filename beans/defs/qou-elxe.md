@@ -34,5 +34,7 @@ One clause:
 
 1. `observability-duality-degree-one-remark`: "Rigidity together with the non-degenerate Haar pairing gives an isomorphism Ad = Ad^dual on
    each truncation". The theorem takes this isomorphism as a hypothesis, and the page gives no source for it. For the levels `F_n` it is
-   item 5 of `prop:aether-filtration`, under the condition that every `q^k - 1` with `k >= 1` is a unit. Link that result with its
+   item 5 of `thm:aether-filtration`, under the condition that every `q^k - 1` with `k >= 1` is a unit. Link that result with its
    condition and say which object `Ad` is, or write the isomorphism as a hypothesis.
+
+Not read: `f-bor-borromean-observable-normaliser`. The bean names it, but it did not change at this head and was not sent for reading.
