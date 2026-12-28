@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T17:05:24Z",
- "generatedBy": "preview-index.yml run 52343202584",
+ "generatedAt": "2026-12-28T17:18:12Z",
+ "generatedBy": "preview-index.yml run 52345697460",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -32,16 +32,143 @@
   {
    "number": 21296,
    "title": "Lean 4.35 port: repair the group 5 files and what depends on them",
-   "stage": "draft",
+   "stage": "ready",
    "labels": [],
    "head": "97930214bc9766b606583620d9655b82acc2048a",
    "branch": "claude/project-thread-8i0qd2",
-   "updatedAt": "2026-12-28T17:04:17Z",
+   "updatedAt": "2026-12-28T17:17:50Z",
    "createdAt": "2026-12-28T13:26:15Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgE6vnXfWzz5BRTinMnYWuJU"
+   }
+  },
+  {
+   "number": 21297,
+   "title": "Lean v4.35 port: simplicial homology and group homology files",
+   "stage": "draft",
+   "labels": [],
+   "head": "a478261060c8d14a44e09a27af5be4145ea28943",
+   "branch": "claude/project-thread-qmp2wr",
+   "updatedAt": "2026-12-28T17:16:45Z",
+   "createdAt": "2026-12-28T13:33:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
+   }
+  },
+  {
+   "number": 20482,
+   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b8de909ee12eee83b489a913efd3a47b49dd99e5",
+   "branch": "claude/lean-v4-35-verso-2026-12-11",
+   "updatedAt": "2026-12-28T17:13:51Z",
+   "createdAt": "2026-12-27T06:25:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
+   }
+  },
+  {
+   "number": 21332,
+   "title": "Link three cited results to their proofs and fix the external-input inventory",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5be63a4f2aee1f0eabd2707dabbabd9f1b86a2d4",
+   "branch": "claude/cited-result-links",
+   "updatedAt": "2026-12-28T17:11:58Z",
+   "createdAt": "2026-12-28T16:54:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21311,
+   "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "710199bcf7e11f8432b7df19cdc19d745aee234a",
+   "branch": "claude/surreal-premises",
+   "updatedAt": "2026-12-28T17:11:58Z",
+   "createdAt": "2026-12-28T16:01:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21346,
+   "title": "QA: per-Lean-block Mathlib reuse / contribute audit",
+   "stage": "ready",
+   "labels": [],
+   "head": "24e6551d935d4649ea488cf0465f86ad73725a75",
+   "branch": "claude/project-thread-128ien",
+   "updatedAt": "2026-12-28T17:10:50Z",
+   "createdAt": "2026-12-28T17:10:42Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfUK8mVEsyjuqiK76Ku3oF"
+   }
+  },
+  {
+   "number": 21343,
+   "title": "Correct what six Lean files say about when the Hecke algebra is semisimple",
+   "stage": "draft",
+   "labels": [],
+   "head": "ff11947ec7faac4038554f758734bc9e81c20f83",
+   "branch": "claude/project-thread-9aspad",
+   "updatedAt": "2026-12-28T17:08:22Z",
+   "createdAt": "2026-12-28T17:08:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgEvhFu72ssFcSQxFEyGdZn9"
+   }
+  },
+  {
+   "number": 21341,
+   "title": "N48 through the nucleon: the point reflection of the Borromean rings gives FCC",
+   "stage": "draft",
+   "labels": [],
+   "head": "5be457fe1f28400fb780a130a57f1a00452057d0",
+   "branch": "claude/project-thread-hum21x",
+   "updatedAt": "2026-12-28T17:07:32Z",
+   "createdAt": "2026-12-28T17:07:32Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21340,
+   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
+   "stage": "draft",
+   "labels": [],
+   "head": "11d68e0244d45e294c15671213c14accbfbb017b",
+   "branch": "claude/nineteen-pages-every-item-g0novz",
+   "updatedAt": "2026-12-28T17:06:31Z",
+   "createdAt": "2026-12-28T17:06:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21339,
+   "title": "Test the mixing angle with the bottom and tau masses",
+   "stage": "draft",
+   "labels": [],
+   "head": "6b3454090fc9635a014c018c1e82d1a995be6a42",
+   "branch": "claude/project-thread-r2g0xi",
+   "updatedAt": "2026-12-28T17:05:53Z",
+   "createdAt": "2026-12-28T17:05:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6vRGqG4PpMFpkgXat6Xq2Y"
    }
   },
   {
@@ -164,35 +291,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgKJ37iNgrDTZbNyTvH6zqXn"
-   }
-  },
-  {
-   "number": 21332,
-   "title": "Link three cited results to their proofs and fix the external-input inventory",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5be63a4f2aee1f0eabd2707dabbabd9f1b86a2d4",
-   "branch": "claude/cited-result-links",
-   "updatedAt": "2026-12-28T16:54:15Z",
-   "createdAt": "2026-12-28T16:54:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 20482,
-   "title": "Lean v4.35 + Mathlib 56a0058 port, Rad\u00f3 carry-over and Verso blueprint pilot (redo of #9400)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b8de909ee12eee83b489a913efd3a47b49dd99e5",
-   "branch": "claude/lean-v4-35-verso-2026-12-11",
-   "updatedAt": "2026-12-28T16:53:00Z",
-   "createdAt": "2026-12-27T06:25:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
   },
   {
@@ -343,35 +441,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
    }
-  },
-  {
-   "number": 21297,
-   "title": "Lean v4.35 port: simplicial homology and group homology files",
-   "stage": "draft",
-   "labels": [],
-   "head": "bf8847a480c9b9866fcb42dade2023d2d077ef8f",
-   "branch": "claude/project-thread-qmp2wr",
-   "updatedAt": "2026-12-28T16:24:39Z",
-   "createdAt": "2026-12-28T13:33:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgRtDsuWg8DWezgnT1xNM7x7"
-   }
-  },
-  {
-   "number": 21311,
-   "title": "Surreal universes and the Reeb infinitesimal: a theorem, a corrected definition, and Conway's power series",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8ab00d17177ce698026052e88b781bcc351d2515",
-   "branch": "claude/surreal-premises",
-   "updatedAt": "2026-12-28T16:01:59Z",
-   "createdAt": "2026-12-28T16:01:55Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21305,
