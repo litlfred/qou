@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-fake-degree-parity",
+  "branch": "claude/fake-degree-parity",
+  "pr": 21288,
+  "prClosedAt": "2026-12-28T13:39:20Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T14:43:46Z",
+    "commit": "5cc253c5ef6303e5154c3d0c790f035d6cc3d478",
+    "base": "dd655eb74aa920fba6d136d9a28d37a0c160cc07",
+    "builder": "agent"
+  }
+}

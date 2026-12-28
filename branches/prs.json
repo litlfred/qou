@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T14:43:02Z",
- "generatedBy": "preview-index.yml run 52317732865",
+ "generatedAt": "2026-12-28T14:49:54Z",
+ "generatedBy": "preview-index.yml run 52318921524",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -16,11 +16,6 @@
    "commit": "479dc8a542be90b072358ca9a9642a78e92f6dcc",
    "builtAt": "2026-12-28T14:32:28Z",
    "newPages": 24
-  },
-  "claude-time-step-counts-20261228": {
-   "commit": "2a23eb455c0a9d4fa500dc83e14794c236165ab4",
-   "builtAt": "2026-12-28T14:19:11Z",
-   "newPages": 17
   },
   "claude-project-thread-l02lr3": {
    "commit": "cc66024b6e0107c839425c47167509e545c64dfa",
@@ -39,6 +34,52 @@
   }
  },
  "prs": [
+  {
+   "number": 21246,
+   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "c9fb70a7b44050cf426673d6162d3095ac878436",
+   "branch": "claude/pair-coordinates-20261228",
+   "updatedAt": "2026-12-28T14:49:00Z",
+   "createdAt": "2026-12-28T07:18:13Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-pair-coordinates-20261228"
+  },
+  {
+   "number": 21278,
+   "title": "Lean 4.35 port: fix parked analysis files, first half",
+   "stage": "draft",
+   "labels": [],
+   "head": "25cac707a210a2f0b106953507e71c633df3dc36",
+   "branch": "claude/project-thread-zrki88",
+   "updatedAt": "2026-12-28T14:47:26Z",
+   "createdAt": "2026-12-28T13:10:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
+   }
+  },
+  {
+   "number": 20392,
+   "title": "Restate six new T3 Lean modules without linear maps or submodules",
+   "stage": "ready",
+   "labels": [],
+   "head": "a1fbe154fae7c307e711c32ad2c8644e3eaa676c",
+   "branch": "claude/pretx-six-restate-2026-12-27",
+   "updatedAt": "2026-12-28T14:45:17Z",
+   "createdAt": "2026-12-27T03:15:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
   {
    "number": 21296,
    "title": "Lean 4.35 port, group 5: parked algebra, topology and combinatorics files",
@@ -100,37 +141,6 @@
    }
   },
   {
-   "number": 21278,
-   "title": "Lean 4.35 port: fix parked analysis files, first half",
-   "stage": "draft",
-   "labels": [],
-   "head": "31204eff3985e07525d8c142e2430484367e58bb",
-   "branch": "claude/project-thread-zrki88",
-   "updatedAt": "2026-12-28T14:36:47Z",
-   "createdAt": "2026-12-28T13:10:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCFcDKMn2DUS1fvcafsq1DK"
-   }
-  },
-  {
-   "number": 21245,
-   "title": "Time 3 of 4: one step is a share 1\u22121/q of a turn; six overlapping pages become two",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "ff07d77cefacff22b61cf84cb42925cf4c96012e",
-   "branch": "claude/time-step-counts-20261228",
-   "updatedAt": "2026-12-28T14:30:12Z",
-   "createdAt": "2026-12-28T07:18:12Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-time-step-counts-20261228"
-  },
-  {
    "number": 21297,
    "title": "Lean v4.35 port: simplicial homology and group homology files",
    "stage": "draft",
@@ -159,21 +169,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSvaGg5yrsbkZAZQuUybP8R"
    }
-  },
-  {
-   "number": 21246,
-   "title": "Time 4 of 4: Bring's x\u2080, x\u2081 are pair coordinates, not spacetime",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "c9fb70a7b44050cf426673d6162d3095ac878436",
-   "branch": "claude/pair-coordinates-20261228",
-   "updatedAt": "2026-12-28T13:15:58Z",
-   "createdAt": "2026-12-28T07:18:13Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-pair-coordinates-20261228"
   },
   {
    "number": 21268,
@@ -1423,27 +1418,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20392,
-   "title": "Restate six new T3 Lean modules without linear maps or submodules",
-   "stage": "ready",
-   "labels": [],
-   "head": "ad76120c506f35ffb60aaecde3460453f79e87cc",
-   "branch": "claude/pretx-six-restate-2026-12-27",
-   "updatedAt": "2026-12-27T03:56:49Z",
-   "createdAt": "2026-12-27T03:15:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    },
    "checks": {
     "preflight": "",

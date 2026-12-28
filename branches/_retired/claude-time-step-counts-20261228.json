@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-time-step-counts-20261228",
+  "branch": "claude/time-step-counts-20261228",
+  "pr": 21245,
+  "prClosedAt": "2026-12-28T14:48:36Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T14:19:11Z",
+    "commit": "2a23eb455c0a9d4fa500dc83e14794c236165ab4",
+    "base": "45824c1f1f7c77a8fdd9433d2070e3a8989457c5",
+    "builder": "agent"
+  }
+}
