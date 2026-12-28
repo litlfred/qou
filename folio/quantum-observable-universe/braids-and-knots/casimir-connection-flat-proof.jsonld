@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-casimir-connection-flat",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:casimir-connection-flat",
+  "kind": "proof",
+  "title": "Proof: The Casimir connection of a semisimple Lie algebra is flat",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-casimir-connection-flat"
+  ],
+  "leanRef": "qou:CasimirRoots.casimir_connection_flat",
+  "text": "casimir-connection-flat-proof.md",
+  "provenance": "authored"
+}

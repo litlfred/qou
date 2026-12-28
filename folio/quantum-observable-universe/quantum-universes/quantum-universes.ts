@@ -194,6 +194,8 @@ export default chapter({
         "higher-forms-su2",
         "fundamental-object-su2",
         "vacuum-algebra-quantum-plane",
+        "quantum-plane-pbw-basis",
+        "quantum-plane-pbw-basis-proof",
         "tannaka-dual-su2",
         "frobenius-relation-su2",
         "involutive-structure-example",

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electrical-star-triangle-type-b",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electrical-star-triangle-type-b",
+  "kind": "proposition",
+  "title": "The star–triangle move of type B",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation",
+    "papers/quantum-observable-universe/blocks/prop-electrical-lie-algebra-finite-type"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-star-triangle-type-b"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-network",
+    "braid-relation",
+    "type-b",
+    "star-triangle",
+    "lam-pylyavskyy"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.TypeB.typeB_move",
+  "text": "electrical-star-triangle-type-b.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-reversible-chain-potentials-capacities",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:reversible-chain-potentials-capacities",
+  "kind": "theorem",
+  "title": "Symmetry of capacities for a reversible chain",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reversible-chain-potentials-capacities"
+  ],
+  "cites": [
+    "references/bovier-eckhoff-gayrard-klein2002",
+    "references/doyle-snell1984"
+  ],
+  "tags": [
+    "reversible-markov-chain",
+    "potential-theory",
+    "capacity",
+    "green-identity",
+    "ring-first"
+  ],
+  "leanRef": "qou:MathlibExt.ReversibleChain.capacity_symm",
+  "text": "reversible-chain-potentials-capacities.md",
+  "provenance": "authored"
+}

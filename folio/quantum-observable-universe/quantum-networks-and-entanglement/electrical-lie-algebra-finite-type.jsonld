@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electrical-lie-algebra-finite-type",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electrical-lie-algebra-finite-type",
+  "kind": "proposition",
+  "title": "Electrical Lie algebras of finite type have at most one dimension per positive root",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-electrical-lie-algebra-symplectic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-lie-algebra-finite-type"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-lie-algebra",
+    "cartan-matrix",
+    "positive-roots",
+    "serre-relations",
+    "lam-pylyavskyy"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.finrank_electricalLieCartan_le_of_finite",
+  "text": "electrical-lie-algebra-finite-type.md",
+  "provenance": "authored"
+}

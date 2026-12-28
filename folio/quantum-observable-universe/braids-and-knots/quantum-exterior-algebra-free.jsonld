@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quantum-exterior-algebra-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quantum-exterior-algebra-free",
+  "kind": "proposition",
+  "title": "The quantum exterior algebra of $R^n \\otimes R^m$ is free of rank $2^{nm}$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-skew-howe-duality"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-exterior-algebra-free"
+  ],
+  "cites": [
+    "references/cautis-kamnitzer-morrison2014"
+  ],
+  "tags": [
+    "quantum-exterior-algebra",
+    "howe-duality",
+    "flatness",
+    "quantum-group",
+    "ring-first"
+  ],
+  "leanRef": "qou:MathlibExt.QuantumExterior.finrank_qExt",
+  "text": "quantum-exterior-algebra-free.md",
+  "provenance": "authored"
+}

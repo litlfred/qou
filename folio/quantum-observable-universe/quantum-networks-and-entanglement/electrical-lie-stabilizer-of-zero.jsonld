@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electrical-lie-stabilizer-of-zero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electrical-lie-stabilizer-of-zero",
+  "kind": "proposition",
+  "title": "The stabilizer of the zero matrix in the electrical Lie algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electrical-lie-response-derivations",
+    "papers/quantum-observable-universe/blocks/thm-electrical-lie-algebra-symplectic"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-lie-stabilizer-of-zero"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-lie-algebra",
+    "stabilizer",
+    "derivation",
+    "response-matrix",
+    "lam-pylyavskyy"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.lieSpan_eq_stabilizer",
+  "text": "electrical-lie-stabilizer-of-zero.md",
+  "provenance": "authored"
+}

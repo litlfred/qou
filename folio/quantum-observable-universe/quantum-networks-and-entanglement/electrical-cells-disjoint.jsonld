@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-electrical-cells-disjoint",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:electrical-cells-disjoint",
+  "kind": "proposition",
+  "title": "The cells of the electrical group are disjoint",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-cells-disjoint"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-network",
+    "electrical-group",
+    "reduced-word",
+    "bruhat-cell",
+    "relative-position"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.Cells.eq_of_evalWord_eq",
+  "text": "electrical-cells-disjoint.md",
+  "provenance": "authored"
+}

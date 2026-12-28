@@ -1,0 +1,3 @@
+Let $R$ be a commutative ring and $q \in R$ any element; $q$ need not be a unit. Let $\mathcal{O}_q = R\langle u, v\rangle / (uv - q\,vu)$ be the quantum plane. Then the ordered monomials $v^b u^a$, for $a, b \ge 0$, are linearly independent over $R$ and span $\mathcal{O}_q$: they are an $R$-basis. If $R \ne 0$, the degree-$k$ part of $\mathcal{O}_q$, the span of the words of length $k$ in $u$ and $v$, is free of rank $k + 1$, with basis the $v^b u^a$ with $a + b = k$.
+
+This is the basis of the quantum plane of Manin \cite{manin1988}, see \cite[§IV.1]{kassel1995}. The vacuum algebra of a rank-two cup in Example \ref{ex:vacuum-algebra-quantum-plane} is $\mathcal{O}_q$ over $R = S$, with $u = x$, $v = y$ and $q = -a^{-1} b$.

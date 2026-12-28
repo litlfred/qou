@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-electrical-lie-response-derivations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:electrical-lie-response-derivations",
+  "kind": "proof",
+  "title": "Proof: the electrical Lie algebra acts by derivations on symmetric matrices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electrical-lie-response-derivations",
+    "papers/quantum-observable-universe/blocks/thm-electrical-lie-algebra-symplectic"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.proposition_4_9",
+  "text": "electrical-lie-response-derivations-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-kenyon-wilson-grove-polynomials",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:kenyon-wilson-grove-polynomials",
+  "kind": "theorem",
+  "title": "Grove sums are integer polynomials in the response matrix (Kenyon–Wilson)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kenyon-wilson-grove-polynomials"
+  ],
+  "cites": [
+    "references/kenyon-wilson2011"
+  ],
+  "tags": [
+    "electrical-network",
+    "groves",
+    "noncrossing-partition",
+    "response-matrix",
+    "kron-reduction",
+    "matrix-tree"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.AllMinors.kenyon_wilson_response",
+  "text": "kenyon-wilson-grove-polynomials.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-cellular-algebra-blocks",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cellular-algebra-blocks",
+  "kind": "theorem",
+  "title": "Linkage classes of cells are the blocks of a cellular algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cellular-algebra-simple-modules"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cellular-algebra-blocks"
+  ],
+  "cites": [
+    "references/grahamlehrer1996",
+    "references/mathas1999"
+  ],
+  "tags": [
+    "cellular-algebra",
+    "cell-module",
+    "blocks",
+    "central-idempotent",
+    "ring-first"
+  ],
+  "leanRef": "qou:MathlibExt.CellularAlgebra.CellularBasis.theorem_2_21",
+  "text": "cellular-algebra-blocks.md",
+  "provenance": "authored"
+}

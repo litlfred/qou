@@ -363,6 +363,8 @@ export default chapter({
         "collision-gap-threshold-proof",
         "collision-no-metastability",
         "collision-no-metastability-proof",
+        "reversible-chain-potentials-capacities",
+        "reversible-chain-potentials-capacities-proof",
         "collision-lagrangian-height",
         "collision-augmented-dirichlet-separation",
         "collision-augmented-dirichlet-separation-proof",

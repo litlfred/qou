@@ -126,6 +126,8 @@ export default chapter({
         "pentagon-pachner-moebius",
         "quantum-six-j-identities",
         "quantum-six-j-identities-proof",
+        "quantum-six-j-tetrahedral-symmetry",
+        "quantum-six-j-tetrahedral-symmetry-proof",
         "quantum-six-j-root-of-unity",
         "quantum-six-j-root-of-unity-proof",
         "quantum-six-j-q-racah",

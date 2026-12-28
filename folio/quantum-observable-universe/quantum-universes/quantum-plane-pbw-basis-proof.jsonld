@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-quantum-plane-pbw-basis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-plane-pbw-basis",
+  "kind": "proof",
+  "title": "Proof: The ordered monomials are a basis of the quantum plane",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-plane-pbw-basis"
+  ],
+  "leanRef": "qou:QuantumPlane.mono_linearIndependent",
+  "text": "quantum-plane-pbw-basis-proof.md",
+  "provenance": "authored"
+}

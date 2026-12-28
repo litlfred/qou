@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-pbw-crystal-bracketing-rule",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pbw-crystal-bracketing-rule",
+  "kind": "proof",
+  "title": "Proof: The bracketing rule for $\\tilde f_i$ on PBW monomials of a simply braided word",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-pbw-crystal-bracketing-rule"
+  ],
+  "leanRef": "qou:QuantumWeight.PBWCrystal.Bracketing.theorem_4_5",
+  "text": "pbw-crystal-bracketing-rule-proof.md",
+  "provenance": "authored"
+}

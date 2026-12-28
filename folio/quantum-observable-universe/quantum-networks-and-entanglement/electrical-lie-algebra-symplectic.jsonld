@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-electrical-lie-algebra-symplectic",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:electrical-lie-algebra-symplectic",
+  "kind": "theorem",
+  "title": "The electrical Lie algebra is symplectic exactly when 2 is a unit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-electrical-braid-relation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-electrical-lie-algebra-symplectic"
+  ],
+  "cites": [
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-lie-algebra",
+    "symplectic-lie-algebra",
+    "generators-and-relations",
+    "ground-ring",
+    "lam-pylyavskyy"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.ElectricalLie.nonempty_equiv_symplectic_iff",
+  "text": "electrical-lie-algebra-symplectic.md",
+  "provenance": "authored"
+}

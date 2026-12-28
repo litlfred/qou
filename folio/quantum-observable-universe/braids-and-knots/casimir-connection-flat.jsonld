@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-casimir-connection-flat",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:casimir-connection-flat",
+  "kind": "theorem",
+  "title": "The Casimir connection of a semisimple Lie algebra is flat",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-colour-tube-casimir-monodromy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-casimir-connection-flat"
+  ],
+  "cites": [
+    "references/toledano-laredo2000",
+    "references/kohno1987"
+  ],
+  "tags": [
+    "casimir-connection",
+    "flat-connection",
+    "root-system",
+    "kohno-lemma",
+    "monodromy"
+  ],
+  "leanRef": "qou:CasimirRoots.casimir_connection_flat",
+  "text": "casimir-connection-flat.md",
+  "provenance": "authored"
+}

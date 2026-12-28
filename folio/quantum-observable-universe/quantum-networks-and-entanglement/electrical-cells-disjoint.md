@@ -1,0 +1,6 @@
+Let $k$ be a commutative ring and $V$ a $k$-module with an alternating bilinear form $\omega$. Let $x_0, \dots, x_{m-1} \in V$ be a *path*, $\omega(x_i, x_{i+1}) = 1$ and $\omega(x_i, x_j) = 0$ for $j > i + 1$, with a *left end* $y \in V$: $\omega(y, x_0) = 1$ and $\omega(y, x_i) = 0$ for $i > 0$. Put $e_i = (-1)^i\, \omega(x_i, \cdot)\, x_i$ and $u_i(a) = 1 + a\, e_i$ for $a \in k$, and $\psi_l(a) = u_{i_1}(a_1) \cdots u_{i_\ell}(a_\ell)$ for a word $l = (i_1, \dots, i_\ell)$ in $0, \dots, m-1$. Let $s_i$ be the transposition of $i$ and $i + 1$ in the symmetric group $S_{m+1}$ of $\{0, \dots, m\}$. Let $l$ and $l'$ be reduced words for $w, w' \in S_{m+1}$, that is $w = s_{i_1} \cdots s_{i_\ell}$ with $\ell$ least, and let every entry of $a$ and of $a'$ be a non-zero-divisor of $k$.
+
+1. If $k \ne 0$ and $\psi_l(a) = \psi_{l'}(a')$, then $w = w'$.
+2. If $\psi_l(a) = \psi_l(a')$, then $a = a'$.
+
+This is the algebraic part of Proposition 4.2 of Lam and Pylyavskyy \cite{lam-pylyavskyy2015}, who work over $\mathbb R$. The $u_i$ satisfy the electrical braid relation of Proposition \ref{prop:electrical-braid-relation}. Over an ordered ring every positive element is a non-zero-divisor, so the cells $E(w) = \{\psi_l(a) : \text{all } a_j > 0\}$ are pairwise disjoint and each $\psi_l$ is injective on positive parameters.
