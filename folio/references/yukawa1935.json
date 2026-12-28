@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "yukawa1935",
+  "type": "article-journal",
+  "title": "On the Interaction of Elementary Particles. I",
+  "author": [
+    {
+      "family": "Yukawa",
+      "given": "Hideki"
+    }
+  ],
+  "container-title": "Proceedings of the Physico-Mathematical Society of Japan. 3rd Series",
+  "issued": {
+    "date-parts": [
+      [
+        1935
+      ]
+    ]
+  },
+  "volume": "17",
+  "page": "48-57",
+  "DOI": "10.11429/ppmsj1919.17.0_48",
+  "URL": "https://doi.org/10.11429/ppmsj1919.17.0_48",
+  "note": "Metadata and DOI verified 2026-12-27 on the J-STAGE article page (jstage.jst.go.jp/article/ppmsj1919/17/0/17_0_48)."
+}

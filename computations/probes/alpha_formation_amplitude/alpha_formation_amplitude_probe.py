@@ -108,7 +108,7 @@ def main() -> int:
     F2 = c2 * Rn**2 / brel**3
     s_th = rt**3 * F2 / 3
     # S_req for 212Po (comparison only; NUBASE2020 294.4 ns)
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(P.q_at(dps=P.WORK_DPS))
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(P.q_at(dps=P.WORK_DPS))
     ame = P.ALPHA.load_ame2020_by_za(P.ALPHA.AME_JSON_PATH)
     ea, ep, ed = ame[(2, 4)], ame[(84, 212)], ame[(82, 208)]
     Q = (mp.mpf(ep["mass_excess_keV"]) - mp.mpf(ed["mass_excess_keV"]) - mp.mpf(ea["mass_excess_keV"])) / 1000

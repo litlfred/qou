@@ -212,6 +212,22 @@
         "reviewed_at": "2026-12-08T00:06:06.134Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md/-proof.md; Lean QuantumCharClasses.defect_cohomologous (sibling, exit 0 sorry-free): beta = xi' xi^-1 kernel-valued and defect' = (delta beta) * defect, the displayed identity of the proof; refinement-independence is cited (yekutieli2010) and disclosed. Correct. Note: .ts caveat 2026-11-29 (about QuantumCharClasses.unique) is stale."
+      },
+      {
+        "field_hash": {
+          "md": "470206810a62",
+          "ts": "a384f1c987cc",
+          "lean": "0bbbba8068c7",
+          "lean_statement": "311d7e326fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "968d669efa39085984998c60ecd4e117ae0e3d5c",
+        "evidence": "Read against obstructionClass_wellDefined: items 1, 2 and 3 are its three conjuncts (one cocycle for a gluing; cohomologous cocycles for two gluings of the same local lifts; equal classes in the colimit over covers for any two covers, local lifts and gluings). Proof compared step by step with exists_represents, rel_of_represents, exists_pull and cechClass_eq."
       }
     ],
     "proof-rater-strategy-clarity": [

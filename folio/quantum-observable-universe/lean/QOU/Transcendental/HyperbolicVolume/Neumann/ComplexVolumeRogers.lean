@@ -19,7 +19,7 @@ The steps are in the folder `ExtendedClass`:
    (`QOU.Core.NeumannGluing.sum_alternating_eq_zero`).
 5. `Surgery.re_complexVolume`: the real part of the complex volume of a frame field is the volume.
 6. `TileLabels.sum_flags_form`: the extended Dehn invariant over the flags of the triangulation is the one over the tetrahedra. The faces cancel.
-7. `LabelData.sum_edgeLog_form`: this invariant is `0`, because the logarithms of the two curves at a cusp are multiples of one number.
+7. `LabelData.sum_edgeLog_form_of_dep`: this invariant is `0`, because the logarithms of any two curves at a cusp are multiples of one number.
 8. `Surgery.exists_extendedClass`: the sum of the Rogers dilogarithms over the flags is the value on a class in the extended Bloch group.
 9. `complexVolume_eq_rogers`, in this file.
 

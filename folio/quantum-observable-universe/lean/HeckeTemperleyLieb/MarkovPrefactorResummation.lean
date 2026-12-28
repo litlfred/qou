@@ -115,19 +115,19 @@ theorem prefactorSeries_ne_dilog (q : Rˣ) {z : R} (hz : z * ((q : R) ^ 2 + 1) =
   intro h
   have h1 : z = 1 := by
     have := congrArg (coeff 1) h
-    simpa [prefactorSeries, negLi2qNeg, coeff_one, qInt] using this
+    simpa [prefactorSeries, negLi2qNeg, coeff_one] using this
   subst h1
-  have h2 : (1 : R) = -Ring.inverse (2 * qInt q 2) := by
+  have h2 : (1 : R) = -Ring.inverse (2 * QStep.qIntSym (q : R) (↑q⁻¹ : R) 2) := by
     have := congrArg (coeff 2) h
     simpa [prefactorSeries, negLi2qNeg, coeff_one, pow_succ] using this
-  have hu : IsUnit (2 * qInt q 2) := by
+  have hu : IsUnit (2 * QStep.qIntSym (q : R) (↑q⁻¹ : R) 2) := by
     by_contra hn
     rw [Ring.inverse_non_unit _ hn, neg_zero] at h2
     exact one_ne_zero h2
-  have h3 : 2 * qInt q 2 = -1 := by
+  have h3 : 2 * QStep.qIntSym (q : R) (↑q⁻¹ : R) 2 = -1 := by
     have := Ring.mul_inverse_cancel _ hu
-    linear_combination (2 * qInt q 2) * h2 - this
-  rw [qInt_two] at h3
+    linear_combination (2 * QStep.qIntSym (q : R) (↑q⁻¹ : R) 2) * h2 - this
+  rw [QStep.qIntSym_two] at h3
   have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have h4 : 2 * (q : R) ^ 2 + q + 2 = 0 := by linear_combination (q : R) * h3 - 2 * hq
   have h5 : (q : R) = 2 := by

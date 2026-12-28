@@ -21,6 +21,8 @@ set_option autoImplicit false
 
 namespace QMat
 
+open QStep (qIntSym)
+
 /-! ### Products over rows and columns -/
 
 section Lists
@@ -165,7 +167,7 @@ theorem rowAct_k_mon (i : Fin k) (m : Fin n → Fin k → ℕ) :
 /-- (5.18) -/
 theorem rowAct_e_mon (a : Adj (Fin k)) (m : Fin n → Fin k → ℕ) :
     rowAct _ _ hq (UqGl.gen q qi (.e a)) (mon m) =
-      ∑ j, (qInt q qi (m j a.1.2) * ∏ j' with j < j', q ^ m j' a.1.1 * qi ^ m j' a.1.2) •
+      ∑ j, (qIntSym q qi (m j a.1.2) * ∏ j' with j < j', q ^ m j' a.1.1 * qi ^ m j' a.1.2) •
         mon (shift m a.1.1 j a.1.2 j) := by
   rw [rowAct_gen, mon_eq_cp, rowOp_e_cp hq a (finRange_lt k) (List.mem_finRange _)
     (List.mem_finRange _) m _ (finRange_lt n), Fin.sum_univ_def]
@@ -174,7 +176,7 @@ theorem rowAct_e_mon (a : Adj (Fin k)) (m : Fin n → Fin k → ℕ) :
 /-- (5.19) -/
 theorem rowAct_f_mon (a : Adj (Fin k)) (m : Fin n → Fin k → ℕ) :
     rowAct _ _ hq (UqGl.gen q qi (.f a)) (mon m) =
-      ∑ j, (qInt q qi (m j a.1.1) * ∏ j' with j' < j, qi ^ m j' a.1.1 * q ^ m j' a.1.2) •
+      ∑ j, (qIntSym q qi (m j a.1.1) * ∏ j' with j' < j, qi ^ m j' a.1.1 * q ^ m j' a.1.2) •
         mon (shift m a.1.2 j a.1.1 j) := by
   rw [rowAct_gen, mon_eq_cp, rowOp_f_cp hq a (finRange_lt k) (List.mem_finRange _)
     (List.mem_finRange _) m _ (finRange_lt n), Fin.sum_univ_def]
@@ -202,7 +204,7 @@ theorem colAct_k_mon (j : Fin n) (m : Fin n → Fin k → ℕ) :
 /-- (5.21) -/
 theorem colAct_e_mon (b : Adj (Fin n)) (m : Fin n → Fin k → ℕ) :
     colAct _ _ hq (UqGl.gen q qi (.e b)) (mon m) =
-      ∑ i, (qInt q qi (m b.1.2 i) * ∏ i' with i < i', q ^ m b.1.1 i' * qi ^ m b.1.2 i') •
+      ∑ i, (qIntSym q qi (m b.1.2 i) * ∏ i' with i < i', q ^ m b.1.1 i' * qi ^ m b.1.2 i') •
         mon (shift m i b.1.1 i b.1.2) := by
   rw [colAct_mon, rowAct_e_mon, map_sum]
   simp only [map_smul, transpose_symm_mon, shift_transpose]
@@ -210,7 +212,7 @@ theorem colAct_e_mon (b : Adj (Fin n)) (m : Fin n → Fin k → ℕ) :
 /-- (5.22) -/
 theorem colAct_f_mon (b : Adj (Fin n)) (m : Fin n → Fin k → ℕ) :
     colAct _ _ hq (UqGl.gen q qi (.f b)) (mon m) =
-      ∑ i, (qInt q qi (m b.1.1 i) * ∏ i' with i' < i, qi ^ m b.1.1 i' * q ^ m b.1.2 i') •
+      ∑ i, (qIntSym q qi (m b.1.1 i) * ∏ i' with i' < i, qi ^ m b.1.1 i' * q ^ m b.1.2 i') •
         mon (shift m i b.1.2 i b.1.1) := by
   rw [colAct_mon, rowAct_f_mon, map_sum]
   simp only [map_smul, transpose_symm_mon, shift_transpose]

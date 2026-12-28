@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:24:02.295405+00:00",
-  "commitSha": "fff15d100096d8aa7b8a6c2f8520f3fb5957e9e0",
+  "computedAt": "2026-12-27T12:45:36.341872+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "fast_integer_multiplicity_matches_direct_95dps_cell_sum",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 134,
+  "durationMs": 80,
   "computation": "state-keyed-tl46-fcc-2548-binding",
   "scriptFile": "state_keyed_tl46_fcc_2548_binding_probe.py",
   "scriptHash": "e41605305da9",
@@ -50,7 +50,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -68,7 +68,7 @@
   "parameters": {
     "work_dps": 95,
     "output_dps": 85,
-    "duration_ms": 47203
+    "duration_ms": 5061
   },
   "data": {
     "anti_fit_protocol": {

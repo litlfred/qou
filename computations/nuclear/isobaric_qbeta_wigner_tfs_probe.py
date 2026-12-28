@@ -12,7 +12,7 @@ STRICT CALIBRATION & ANTI-FIT PROTOCOL (`NO FITTING, EXCEPT CAL-1/2/3`, `selecte
 - Working precision: `95` dps (`QOU_OUTPUT_DPS = 85`), zero `float64` paths, zero numeric root-finders,
   zero quadratures, zero fitted nuclear or atomic parameters (`selected = "none"`).
 - Physical inputs: `m_e` (CAL-1), proton-pinned `q_0` from `m_p / m_e`, and `m_{pi^+-}` (CAL-3) only;
-  electromagnetic fine-structure root `alpha_EM(q_0)` from Form-B Bring-Schwinger cubic (`0` CODATA
+  electromagnetic fine-structure root `alpha_EM(q_0)` from Form-C Bring-Schwinger cubic (`0` CODATA
   `alpha_EM`), categorical Hartree scale `E_h(q_0) = m_e c^2 alpha_EM(q_0)^2`.
 """
 from __future__ import annotations
@@ -72,7 +72,7 @@ from simplicial_regime_topological_splice_probe import (  # noqa: E402
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     TetrahedralSimplicialEvaluator,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from unified_bstarstar_joint_probe import (  # noqa: E402
     build_tfcg_oct_complex,
@@ -234,7 +234,7 @@ def main() -> int:
 
     hbar_c_mev_fm = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c_mev_fm / m_pi
-    alpha_q = solve_form_b_alpha(q0)
+    alpha_q = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_q * hbar_c_mev_fm
 
     # Unit-exact Cottingham + Reeb Foldy-Darwin free-neutron endpoint Q_n(q_0) (#13305):
@@ -1087,7 +1087,7 @@ def main() -> int:
     })
     wb.add_data("scales_and_stage_t2_identities", {
         "q0": fmt(q0),
-        "alpha_EM_FormB_q0": fmt(alpha_q),
+        "alpha_EM_FormC_q0": fmt(alpha_q),
         "E_hartree_q0_eV": fmt(e_hartree_mev * (mp.mpf(10) ** 6)),
         "c_TF_Roberts": fmt(c_tf_roberts),
         "delta_Be_TFS_Z1_eV": fmt(delta_b_elec_tfs_mev(1) * (mp.mpf(10) ** 6)),

@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/bring-lattice-ranks",
+    "path": "folio/quantum-observable-universe/observations/bring-lattice-ranks"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0f025372bc01",
+          "ts": "a4ca032e4bac"
+        },
+        "result": "pass",
+        "evidence": "Against four_dvd_finrank_of_stable and finrank_ne_magic_of_stable: any k, any subgroup L of (Z^8)^k stable under the Riera-Rodriguez matrix A of the order-5 automorphism, 4 divides the Z-rank of L; the four numbers leave remainder 2. S5-stable implies A-stable, so the statement follows. The narrative proof is the Lean one: the powers of A sum to zero (A_geom_sum), so L tensor Q is a vector space over Q[x]/Phi_5 of degree 4 (sub_one_dvd_finrank_of_geom_sum_eq_zero). The Riemann-Hurwitz step 6 = 5(2h-2) + 4f has the one solution h = 0, f = 4; it explains the matrix identity. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:26:37.000Z",
+        "reviewed_sha": "d1509b4dcff8326f79bfb61d6c9819fcb7bdf8a7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "0f025372bc01",
+          "ts": "a4ca032e4bac"
+        },
+        "result": "pass",
+        "evidence": "Against four_dvd_finrank_of_stable and finrank_ne_magic_of_stable: any k, any subgroup L of (Z^8)^k stable under the Riera-Rodriguez matrix A of the order-5 automorphism, 4 divides the Z-rank of L; the four numbers leave remainder 2. S5-stable implies A-stable, so the statement follows. The narrative proof is the Lean one: the powers of A sum to zero (A_geom_sum), so L tensor Q is a vector space over Q[x]/Phi_5 of degree 4 (sub_one_dvd_finrank_of_geom_sum_eq_zero). The Riemann-Hurwitz step 6 = 5(2h-2) + 4f has the one solution h = 0, f = 4; it explains the matrix identity. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T23:26:37.000Z",
+        "reviewed_sha": "d1509b4dcff8326f79bfb61d6c9819fcb7bdf8a7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

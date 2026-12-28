@@ -29,7 +29,7 @@
     "torus-link",
     "commutative-ring"
   ],
-  "leanRef": "qou:MathlibExt.AlexanderOneVariable.minorIdeal_const",
+  "leanRef": "qou:MathlibExt.AlexanderOneVariable.one_variable_alexander",
   "text": "one-variable-alexander-torus-links.md",
   "provenance": "authored"
 }

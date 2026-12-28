@@ -27,7 +27,7 @@
     "integral",
     "counterexample"
   ],
-  "leanRef": "qou:QOU.LiftingDescent.jet_laurent_no_bialgebra",
+  "leanRef": "qou:QOU.LiftingDescent.jet_no_bialgebra_group_like",
   "text": "jet-no-bialgebra-group-like.md",
   "provenance": "authored"
 }
