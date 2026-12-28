@@ -6214,7 +6214,11 @@ import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.QuantumGroup.HaarConsecutiveDegrees
 import QOU.QuantumGroup.PairSumWordIndependent
+import QOU.LeastAction.AlternatingWordDegree
+import QOU.LeastAction.DiracActionMinimum
+import QOU.LeastAction.PricedOrder
 import QOU.QuantumGroup.OverUnder
+import QOU.QuantumGroup.SuperTime
 import QOU.QuantumGroup.PairInteraction
 import QOU.QuantumGroup.PodlesFields
 import QOU.QuantumGroup.PodlesForms
