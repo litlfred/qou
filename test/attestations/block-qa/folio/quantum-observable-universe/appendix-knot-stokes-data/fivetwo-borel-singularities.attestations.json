@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities",
+    "path": "folio/quantum-observable-universe/appendix-knot-stokes-data/fivetwo-borel-singularities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ed8e644a0784",
+          "ts": "844d5127efcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "6a72411bb9a628a1330f21a9c259dd6405698e08",
+        "evidence": "Compared clause by clause with QOU.QCalculus.FiveTwoResurgence.fiveTwo_borel. F_1..F_4 are lf G' 0 e0, lf G 0 conj e0, lf G (-1) (I s), lf G' 1 (-(I s)) at -t; e0 = expo z, s = thirdExpo c with StateHeight.saddle_value for the dilogarithm form; integers p,k,l,k',l' are selfPlus, thirdPlus, conjPlus, thirdMinus, conjMinus; centres cenP, cenM, cenR, cenR' equal 2 pi i, w, a + 2 pi i, conj w + 2 pi i, -conj w, w, -w + 2 pi i; signs sgn and sgnR; constants 4, -4, 0, 0. Parts 1 to 4 are IsBorelSum, the leading coefficient clause, the local form, and eq_sum with the vanishing facR 0, facR' 0. Hypotheses satisfiable by fiveTwo_hypotheses."
+      }
+    ]
+  }
+}
