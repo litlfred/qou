@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T03:20:50Z",
- "generatedBy": "preview-index.yml run 52216017249",
+ "generatedAt": "2026-12-28T03:23:26Z",
+ "generatedBy": "preview-index.yml run 52216356805",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -90,23 +90,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   }
-  },
-  {
-   "number": 21144,
-   "title": "references(qou-m8gh): repoint duplicate citation keys, split georgi1979",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "8b1e372f6a84bd02152b6ff4eb10d44662178ee6",
-   "branch": "claude/cite-repoint-split-2026-12-28",
-   "updatedAt": "2026-12-28T03:15:09Z",
-   "createdAt": "2026-12-28T02:17:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_0151ZZJyjnZMK9NuavehPVTU"
    }
   },
   {
