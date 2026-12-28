@@ -88,18 +88,19 @@ section Closure
 variable {R : Type*} [CommRing R] {C : Type*} [Category C] [MonoidalCategory C]
 
 /-- The partial closure of the last strand with a cup `c` and a cap `d`. -/
-def closeLast {X : C} (c : 𝟙_ C ⟶ X ⊗ X) (d : X ⊗ X ⟶ 𝟙_ C) {Y : C} (f : End (Y ⊗ X)) : End Y :=
+def closeLast {X : C} (c : 𝟙_ C ⟶ X ⊗ X) (d : X ⊗ X ⟶ 𝟙_ C) {Y : C}
+    (f : Y ⊗ X ⟶ Y ⊗ X) : Y ⟶ Y :=
   (ρ_ Y).inv ≫ Y ◁ c ≫ (α_ Y X X).inv ≫ f ▷ X ≫ (α_ Y X X).hom ≫ Y ◁ d ≫ (ρ_ Y).hom
 
 variable {X : C} (c : 𝟙_ C ⟶ X ⊗ X) (d : X ⊗ X ⟶ 𝟙_ C)
 
-theorem closeLast_whisker_comp {Y : C} (a : End Y) (f : End (Y ⊗ X)) :
+theorem closeLast_whisker_comp {Y : C} (a : Y ⟶ Y) (f : Y ⊗ X ⟶ Y ⊗ X) :
     closeLast c d ((a ▷ X) ≫ f) = a ≫ closeLast c d f := by
   simp only [closeLast, comp_whiskerRight, Category.assoc]
   rw [← associator_inv_naturality_left_assoc, whisker_exchange_assoc,
     ← rightUnitor_inv_naturality_assoc]
 
-theorem closeLast_comp_whisker {Y : C} (a : End Y) (f : End (Y ⊗ X)) :
+theorem closeLast_comp_whisker {Y : C} (a : Y ⟶ Y) (f : Y ⊗ X ⟶ Y ⊗ X) :
     closeLast c d (f ≫ (a ▷ X)) = closeLast c d f ≫ a := by
   simp only [closeLast, comp_whiskerRight, Category.assoc]
   rw [associator_naturality_left_assoc, ← whisker_exchange_assoc, rightUnitor_naturality]
@@ -135,9 +136,9 @@ theorem closeLast_smul {Y : C} (r : R) (f : Y ⊗ X ⟶ Y ⊗ X) :
 variable (R) in
 /-- The partial closure as a linear map. -/
 def closeLastLin (Y : C) : End (Y ⊗ X) →ₗ[R] End Y where
-  toFun f := closeLast c d f
-  map_add' f g := closeLast_add c d f g
-  map_smul' r f := closeLast_smul c d r f
+  toFun f := .of (closeLast c d f.asHom)
+  map_add' f g := End.ext (closeLast_add c d f.asHom g.asHom)
+  map_smul' r f := End.ext (closeLast_smul c d r f.asHom)
 
 theorem closeLast_id {δ : R} (hδ : c ≫ d = δ • 𝟙 (𝟙_ C)) (Y : C) :
     closeLast c d (𝟙 (Y ⊗ X)) = δ • 𝟙 Y := by
@@ -164,7 +165,7 @@ theorem closeLast_kauffman {a s δ : R} (hδ : c ≫ d = δ • 𝟙 (𝟙_ C)) 
 
 /-- Close all strands of `tpow X (n + 1)`, from the last to the first, and read the scalar with `ev`. -/
 def closeAll (ev : (𝟙_ C ⟶ 𝟙_ C) →ₗ[R] R) : (n : ℕ) → End (WenzlBridgeRibbonTrace.tpow X (n + 1)) →ₗ[R] R
-  | 0 => ev ∘ₗ closeLastLin R c d (𝟙_ C)
+  | 0 => ev ∘ₗ ⟨⟨End.asHom, fun _ _ => rfl⟩, fun _ _ => rfl⟩ ∘ₗ closeLastLin R c d (𝟙_ C)
   | n + 1 => closeAll ev n ∘ₗ closeLastLin R c d (WenzlBridgeRibbonTrace.tpow X (n + 1))
 
 omit [MonoidalPreadditive C] [MonoidalLinear R C] [MonoidalCategory C] in
@@ -201,7 +202,7 @@ theorem closure_eq_markov {a ai δ δi : R} (hδ : c ≫ d = δ • 𝟙 (𝟙_ 
     linear_combination hi - δi * h
   have hz : wenzlZR (a ^ 2) 2 = (a * (a * δ + ai)) * δi := by
     have hinv : Ring.inverse (a ^ 2 * levelBracket 2 ((a ^ 2) ^ 2)) = -(δi * ai ^ 4) := by
-      have hU : IsUnit (a ^ 2 * levelBracket 2 ((a ^ 2) ^ 2)) := isUnit_of_mul_eq_one _ _ hu
+      have hU : IsUnit (a ^ 2 * levelBracket 2 ((a ^ 2) ^ 2)) := .of_mul_eq_one _ hu
       calc _ = Ring.inverse (a ^ 2 * levelBracket 2 ((a ^ 2) ^ 2)) *
             ((a ^ 2 * levelBracket 2 ((a ^ 2) ^ 2)) * (-(δi * ai ^ 4))) := by rw [hu, mul_one]
         _ = _ := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hU, one_mul]
@@ -215,14 +216,15 @@ theorem closure_eq_markov {a ai δ δi : R} (hδ : c ≫ d = δ • 𝟙 (𝟙_ 
     (fun n => WenzlBridgeRibbonTrace.whiskerRightAlgHom R (WenzlBridgeRibbonTrace.tpow X (n + 1)) X)
     (fun n => closeLastLin R c d (WenzlBridgeRibbonTrace.tpow X (n + 1))) (closeAll c d ev)
     (WenzlBridgeRibbonTrace.heckeRepScaled_incl X hβ) ?_ ?_ ?_ ?_ (fun _ _ => rfl) ?_ hi
-  · exact fun n f y => closeLast_whisker_comp c d f y
-  · exact fun n f y => closeLast_comp_whisker c d f y
-  · exact fun n => closeLast_id c d hδ _
+  · exact fun n f y => End.ext (closeLast_whisker_comp c d f.asHom y.asHom)
+  · exact fun n f y => End.ext (closeLast_comp_whisker c d f.asHom y.asHom)
+  · exact fun n => End.ext (closeLast_id c d hδ _)
   · intro n
-    show closeLast c d (WenzlBridgeRibbonTrace.heckeRepScaled X hβ (n + 1) (σ R _ _ (n + 1) (Fin.last n))) = _
+    refine End.ext ?_
+    show closeLast c d (WenzlBridgeRibbonTrace.heckeRepScaled X hβ (n + 1) (σ R _ _ (n + 1) (Fin.last n))).asHom = _
     rw [WenzlBridgeRibbonTrace.heckeRepScaled_last]
-    refine (closeLast_smul c d a (WenzlBridgeRibbonTrace.cross X (WenzlBridgeRibbonTrace.tpow X n))).trans ?_
-    rw [show closeLast c d (WenzlBridgeRibbonTrace.cross X (WenzlBridgeRibbonTrace.tpow X n)) = (a * δ + ai) • 𝟙 _ from
+    refine (closeLast_smul c d a (WenzlBridgeRibbonTrace.cross X (WenzlBridgeRibbonTrace.tpow X n)).asHom).trans ?_
+    rw [show closeLast c d (WenzlBridgeRibbonTrace.cross X (WenzlBridgeRibbonTrace.tpow X n)).asHom = (a * δ + ai) • 𝟙 _ from
       closeLast_kauffman c d hδ hb hl hr _, smul_smul]
     rfl
   · show ev (closeLast c d (𝟙 (𝟙_ C ⊗ X))) = δ
@@ -264,7 +266,7 @@ theorem wenzl_bridge_aether (hχ : Q.TwoStrandChiral) {m : ℕ}
     letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst; letI := Q.braidedInst
     letI := Q.fibreMonoidal; letI := Q.fibreFaithful; letI := Q.fibreAdditive; letI := Q.fibreLinear
     letI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-    letI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+    letI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
     let d : Q.fundamentalObj ⊗ Q.fundamentalObj ⟶ 𝟙_ Q.C := Q.exteriorSquareProj ≫ Q.volumeIso.hom
     let β := (β_ Q.fundamentalObj Q.fundamentalObj).hom
     (∀ f : Q.fundamentalObj ⊗ Q.fundamentalObj ⟶ Q.fundamentalObj ⊗ Q.fundamentalObj,
@@ -279,7 +281,7 @@ theorem wenzl_bridge_aether (hχ : Q.TwoStrandChiral) {m : ℕ}
   letI := Q.catInst; letI := Q.monInst; letI := Q.preInst; letI := Q.linInst; letI := Q.braidedInst
   letI := Q.fibreMonoidal; letI := Q.fibreFaithful; letI := Q.fibreAdditive; letI := Q.fibreLinear
   haveI : MonoidalPreadditive Q.C := monoidalPreadditive_of_faithful Q.fibreFunctor
-  haveI : MonoidalLinear R Q.C := monoidalLinearOfFaithful R Q.fibreFunctor
+  haveI : MonoidalLinear R Q.C := MonoidalLinear.ofFaithful R Q.fibreFunctor
   intro d β
   obtain ⟨⟨⟨a, ai⟩, hb, -⟩, hs, -, hfull⟩ :=
     QOU.QuantumObservableUniverses.crossing_of_quantumObservableUniverse Q hχ b h4
@@ -290,7 +292,7 @@ theorem wenzl_bridge_aether (hχ : Q.TwoStrandChiral) {m : ℕ}
   have hβ : (a • β) ≫ (a • β) = (a ^ 2 - ai ^ 2) • (a • β) + (a ^ 2 * ai ^ 2) • 𝟙 _ :=
     kauffman_quadratic ha hd hE hb
   have hu : IsUnit (levelBracket 2 ((a ^ 2) ^ 2)) := by
-    refine isUnit_of_mul_eq_one _ (-(ai ^ 2 * δi)) ?_
+    refine .of_mul_eq_one (-(ai ^ 2 * δi)) ?_
     rw [levelBracket_two]
     linear_combination hi - δi * hd + (-(δi * a ^ 2 * (a * ai + 1))) * ha
   have hq : a ^ 2 * ai ^ 2 = 1 := by linear_combination (a * ai + 1) * ha
