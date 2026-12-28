@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2026-12-28T00:46:11Z",
- "generatedBy": "preview-index.yml run 52197012815",
+ "generatedAt": "2026-12-28T00:48:31Z",
+ "generatedBy": "preview-index.yml run 52197369271",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -29,6 +29,23 @@
   }
  },
  "prs": [
+  {
+   "number": 19854,
+   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "108543242f2d04c22efc3df853f20799ad4ebaf2",
+   "branch": "claude/project-thread-6y4fbw",
+   "updatedAt": "2026-12-28T00:48:12Z",
+   "createdAt": "2026-12-26T12:28:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
+   }
+  },
   {
    "number": 20973,
    "title": "Bring wording in line with nuclear isospin and the log-mass slope",
@@ -258,23 +275,6 @@
    }
   },
   {
-   "number": 19854,
-   "title": "Lamb shift: derive the Uehling 5\u03c0/48 term at \u03b1(Z\u03b1)\u2075 (conditional)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "00f9498d0544473be2c577b93380d87e58750e14",
-   "branch": "claude/project-thread-6y4fbw",
-   "updatedAt": "2026-12-27T23:41:25Z",
-   "createdAt": "2026-12-26T12:28:10Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9zU5au7xcvGupEUnKLxcSe"
-   }
-  },
-  {
    "number": 20860,
    "title": "Register row F38: list every reading tested against the even bond split",
    "stage": "merge",
@@ -458,23 +458,6 @@
    "createdAt": "2026-12-27T16:48:43Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 20828,
-   "title": "a-K quotient arm (qou-kvs7); q-step convention (qou-pa4q); braid inertial mass as a definition (qou-2k68)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5106b0adecf363091896fc945131273d972e3a13",
-   "branch": "claude/project-thread-7h87pd",
-   "updatedAt": "2026-12-27T20:45:17Z",
-   "createdAt": "2026-12-27T15:07:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuU3iJQw3xKMvW4YFupvfRh1"
-   }
   },
   {
    "number": 21001,
@@ -903,26 +886,6 @@
    "thread": {},
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20830,
-   "title": "def:hadron: pure-braid closure, one unknot per strand; prop:hadron-exists witness \u03c3\u2080\u207b\u00b2",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "73ce9f0d6f30fada67ee699191dff9928d781a08",
-   "branch": "claude/hadron-pure-braid-2026-12-27",
-   "updatedAt": "2026-12-27T16:40:28Z",
-   "createdAt": "2026-12-27T15:09:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
