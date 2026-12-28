@@ -113,11 +113,21 @@ theorem exists_hom {A : Type*} [Ring A] [Algebra R A] {h : R} {a b : A} (H : Hec
   · simp [pres]
   · simp [pres]
 
+/-- Over a nontrivial ring `[σ₀, σ₁]` is not a combination of `1`, `σ₀`, `σ₁`, `V` in `H₃(q)`:
+its coefficient on `T₁₀` is `-1`. So `W` is not closed under the commutator. -/
+theorem commutator_ne_combination [Nontrivial R] (h x y z t : R) :
+    pres h 0 * pres h 1 - pres h 1 * pres h 0 ≠
+      x • 1 + y • pres h 0 + z • pres h 1 + t • vertex h (pres h 0) (pres h 1) := fun e => by
+  obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
+  have k := congrArg (fun u => QOU.HeckeH3Model.coord (f u) 4) e
+  simp [f0, f1, vertex, QOU.HeckeH3Model.coord, QOU.HeckeH3Model.te, Module.End.mul_apply] at k
+
 /-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy
 `σ_i² = h σ_i + 1` and the braid relation, and `V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of
 `σ₁`. (2) `[σ₀ + σ₁, V - h σ₁] = σ₁ - σ₀`; the two elements and their commutator are
 `R`-combinations of `σ₀`, `σ₁`, `V`, that is, they lie in the span `W`. (3) In the presented
-algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`, so the two elements do not commute there. -/
+algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`, so the two elements do not commute there, and
+`[σ₀, σ₁]` is not a combination of `1`, `σ₀`, `σ₁`, `V`: `W` is not closed. -/
 theorem photon_lie_closure_every_item (h : R) :
     (∀ {A : Type*} [Ring A] [Algebra R A] {a b : A}, HeckeH3Rel h a b →
       (b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1) ∧ vertex h a b = a * (b - h • 1) ∧
@@ -128,7 +138,9 @@ theorem photon_lie_closure_every_item (h : R) :
     HeckeH3Rel h (pres h 0) (pres h 1) ∧
     (Nontrivial R → pres h 1 - pres h 0 ≠ 0 ∧
       (pres h 0 + pres h 1) * (vertex h (pres h 0) (pres h 1) - h • pres h 1)
-        ≠ (vertex h (pres h 0) (pres h 1) - h • pres h 1) * (pres h 0 + pres h 1)) := by
+        ≠ (vertex h (pres h 0) (pres h 1) - h • pres h 1) * (pres h 0 + pres h 1) ∧
+      ∀ x y z t : R, pres h 0 * pres h 1 - pres h 1 * pres h 0 ≠
+        x • 1 + y • pres h 0 + z • pres h 1 + t • vertex h (pres h 0) (pres h 1)) := by
   refine ⟨fun {A} _ _ a b H => ?_, pres_rel h, fun _ => ?_⟩
   · exact ⟨⟨H.mul_inv, H.inv_mul⟩, rfl, bracket_lands_in_W H, ⟨1, 1, 0, by simp⟩,
       ⟨0, -h, 1, by simp [sub_eq_neg_add]⟩, ⟨-1, 1, 0, by simp [sub_eq_neg_add]⟩⟩
@@ -136,7 +148,8 @@ theorem photon_lie_closure_every_item (h : R) :
       obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
       refine model_s1_sub_s0_ne_zero h ?_
       rw [← f0, ← f1, ← map_sub, e, map_zero]
-    exact ⟨h0, fun e => h0 (by rw [← bracket_lands_in_W (pres_rel h), e, sub_self])⟩
+    exact ⟨h0, fun e => h0 (by rw [← bracket_lands_in_W (pres_rel h), e, sub_self]),
+      commutator_ne_combination h⟩
 
 end Presented
 

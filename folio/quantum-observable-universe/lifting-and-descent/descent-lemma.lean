@@ -7,6 +7,7 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Algebra.Star.Subalgebra
+import Mathlib.CategoryTheory.Linear.Basic
 import MathlibExt.TangentHopfAlgebra
 import MathlibExt.MatrixUnitsDivide
 
@@ -539,15 +540,66 @@ theorem not_surjective_matrix_algHom {K : Type*} [Field K] {k j : ℕ}
   simp [Module.finrank_matrix] at this
   nlinarith
 
+namespace DescentCategory
+open CategoryTheory
+universe v u
+variable {C : Type u} [Category.{v} C] [Preadditive C] {S : Type*} [CommRing S] [Linear S C] {X Y : C} (l : Y ⟶ X) (r : X ⟶ Y)
+
+/-- The compression `𝔡(φ) = r ∘ φ ∘ ℓ` along `ℓ : Y ⟶ X`, `r : X ⟶ Y` in a linear category. -/
+def compress : End X →ₗ[S] End Y where
+  toFun φ := l ≫ φ ≫ r
+  map_add' φ ψ := (by simp : ∀ φ ψ : X ⟶ X, l ≫ (φ + ψ) ≫ r = l ≫ φ ≫ r + l ≫ ψ ≫ r) φ ψ
+  map_smul' s φ := (by simp : ∀ φ : X ⟶ X, l ≫ (s • φ) ≫ r = s • (l ≫ φ ≫ r)) φ
+
+/-- The endomorphisms that commute with `e = ℓ ∘ r`. -/
+def block (S : Type*) [CommRing S] [Linear S C] (l : Y ⟶ X) (r : X ⟶ Y) : Subalgebra S (End X) :=
+  Subalgebra.centralizer S {(r ≫ l : End X)}
+
+theorem mem_block {φ : End X} : φ ∈ block S l r ↔ (r ≫ l) ≫ φ = φ ≫ r ≫ l := by
+  rw [block, Subalgebra.mem_centralizer_iff]
+  simp only [Set.mem_singleton_iff, forall_eq]
+  exact eq_comm
+
+/-- **Descent in a linear category.** For a split pair `ℓ ≫ r = 𝟙` compression is a surjective linear map on the endomorphisms, and
+on those that commute with `e` it is a surjective algebra homomorphism. -/
+theorem descent (h : l ≫ r = 𝟙 Y) :
+    Function.Surjective (compress (S := S) l r) ∧
+    ∃ F : block S l r →ₐ[S] End Y, (∀ φ, F φ = l ≫ (φ : End X) ≫ r) ∧ Function.Surjective F := by
+  have hs : ∀ ψ : Y ⟶ Y, l ≫ (r ≫ ψ ≫ l) ≫ r = ψ := fun ψ => by
+    simp only [Category.assoc, h, Category.comp_id]; rw [← Category.assoc, h, Category.id_comp]
+  refine ⟨fun ψ => ⟨(r ≫ ψ ≫ l : X ⟶ X), hs ψ⟩, AlgHom.ofLinearMap ((compress (S := S) l r).comp (block S l r).val.toLinearMap)
+    ?_ ?_, fun _ => rfl, fun ψ => ⟨⟨(r ≫ ψ ≫ l : X ⟶ X), (mem_block l r).2 ?_⟩, hs ψ⟩⟩
+  · change l ≫ 𝟙 X ≫ r = 𝟙 Y
+    rw [Category.id_comp, h]
+  · rintro ⟨φ, hφ⟩ ⟨ψ, hψ⟩
+    have hψ' := (mem_block l r).1 hψ
+    change l ≫ (ψ ≫ φ) ≫ r = (l ≫ ψ ≫ r) ≫ l ≫ φ ≫ r
+    have : (l ≫ ψ ≫ r) ≫ l ≫ φ ≫ r = l ≫ (ψ ≫ r ≫ l) ≫ φ ≫ r := by simp only [Category.assoc]
+    rw [this, ← hψ']
+    simp only [Category.assoc]
+    rw [← Category.assoc l r, h, Category.id_comp]
+  · have e : l ≫ r ≫ l = l := by rw [← Category.assoc, h, Category.id_comp]
+    have e2 : ∀ g : Y ⟶ X, l ≫ r ≫ g = g := fun g => by rw [← Category.assoc, h, Category.id_comp]
+    simp only [Category.assoc, e, e2]
+
+end DescentCategory
+
 section EveryItem
 open TangentAlgebra TensorProduct CategoryTheory CategoryTheory.Limits
 universe w v
+
+/-- `ℓₙ` and `rₙ` respect the counits. -/
+theorem tower_counit {R : Type w} [CommRing R] (A : CommHopf.{w, v} R) (n : ℕ) :
+    (∀ x, Coalgebra.counit (R := R) (towerIncl A n x) = Coalgebra.counit (R := R) x) ∧
+      ∀ x, Coalgebra.counit (R := R) (towerRetr A n x) = Coalgebra.counit (R := R) x :=
+  ⟨CoalgHomClass.counit_comp_apply (towerIncl A n), CoalgHomClass.counit_comp_apply (towerRetr A n)⟩
 
 /-- **Every item of `lem:descent`.**
 (1) At every level of the brane tower of a commutative Hopf algebra `A`, with `A₀ = A`: `rₙ ∘ ℓₙ = id`,
 the two maps respect the comultiplications and the antipodes (they are algebra maps by their
 type), `𝔡(φ) = r ∘ φ ∘ ℓ` is a surjective linear map, and on the subalgebra of the `φ` that commute
-with `e = ℓ ∘ r` it is a surjective algebra homomorphism.
+with `e = ℓ ∘ r` it is a surjective algebra homomorphism. The two maps respect the counits. The same
+holds for the endomorphisms of a split pair of objects in any linear category.
 (2) Compression along a split pair is not multiplicative in general.
 (3) Between sums of `k` and of `j` copies of an object whose endomorphisms are the scalars of a
 nonzero commutative ring, a unital ring homomorphism of the endomorphism rings needs `k ∣ j`; for
@@ -576,6 +628,17 @@ theorem descent_lemma_every_item :
         (ℓ.toLinearMap ∘ₗ r.toLinearMap) * φ = φ * (ℓ.toLinearMap ∘ₗ r.toLinearMap)) ∧
       ∃ F : blockEnd ℓ.toLinearMap r.toLinearMap →ₐ[R] Module.End R (tower A n).carrier,
         (∀ φ, F φ = descentCompression ℓ.toLinearMap r.toLinearMap φ) ∧ Function.Surjective F) ∧
+    (∀ {R : Type w} [CommRing R] (A : CommHopf.{w, v} R) (n : ℕ),
+      (∀ x, Coalgebra.counit (R := R) (towerIncl A n x) = Coalgebra.counit (R := R) x) ∧
+      ∀ x, Coalgebra.counit (R := R) (towerRetr A n x) = Coalgebra.counit (R := R) x) ∧
+    (∀ {C : Type w} [Category.{v} C] [Preadditive C] {S : Type v} [CommRing S] [Linear S C]
+      {X Y : C} (ℓ : Y ⟶ X) (r : X ⟶ Y), ℓ ≫ r = 𝟙 Y →
+      (∀ φ : CategoryTheory.End X, QOU.DescentCategory.compress (S := S) ℓ r φ = ℓ ≫ (φ : X ⟶ X) ≫ r) ∧
+      Function.Surjective (QOU.DescentCategory.compress (S := S) ℓ r) ∧
+      (∀ φ : CategoryTheory.End X, φ ∈ QOU.DescentCategory.block S ℓ r ↔
+        (r ≫ ℓ) ≫ (φ : X ⟶ X) = (φ : X ⟶ X) ≫ r ≫ ℓ) ∧
+      ∃ F : QOU.DescentCategory.block S ℓ r →ₐ[S] CategoryTheory.End Y,
+        (∀ φ, F φ = ℓ ≫ ((φ : CategoryTheory.End X) : X ⟶ X) ≫ r) ∧ Function.Surjective F) ∧
     (∃ (ℓ : ℤ →ₗ[ℤ] ℤ × ℤ) (r : ℤ × ℤ →ₗ[ℤ] ℤ) (φ : Module.End ℤ (ℤ × ℤ)), r ∘ₗ ℓ = LinearMap.id ∧
       descentCompression ℓ r (φ * φ) ≠ descentCompression ℓ r φ * descentCompression ℓ r φ) ∧
     (∀ {C : Type w} [Category.{v} C] [Preadditive C] {S : Type v} [CommRing S] [Nontrivial S]
@@ -626,6 +689,9 @@ theorem descent_lemma_every_item :
       CoalgHomClass.map_comp_comul (towerIncl A n), LinearMap.ext (towerIncl_antipode A n),
       fun _ => rfl, descentCompression_surjective (tower_retraction A n), fun _ => Iff.rfl,
       descentHom (tower_retraction A n), fun _ => rfl, tower_descentHom_surjective A n⟩⟩,
+    fun A n => tower_counit A n, fun {C} _ _ {S} _ _ {X Y} ℓ r h => ⟨fun _ => rfl,
+      (QOU.DescentCategory.descent (S := S) ℓ r h).1, fun _ => QOU.DescentCategory.mem_block ℓ r,
+      (QOU.DescentCategory.descent (S := S) ℓ r h).2⟩,
     ⟨_, _, _, descentCompression_not_multiplicative⟩,
     fun {C} _ _ {S} _ _ _ {k j} X _ _ hX => ⟨fun ⟨f⟩ => MathlibExt.dvd_of_end_biproduct X hX f,
       fun h0 h => MathlibExt.isEmpty_end_biproduct X hX h0 h⟩,

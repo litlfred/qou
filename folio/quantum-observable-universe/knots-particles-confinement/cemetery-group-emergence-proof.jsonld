@@ -20,7 +20,7 @@
   "cites": [
     "references/khovanovlauda2009"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_group_every_item",
+  "leanRef": "qou:QOU.BraidKnotOctonion.KLRInductionCharacter.cemetery_group_modules_every_item",
   "text": "cemetery-group-emergence-proof.md",
   "provenance": "authored"
 }

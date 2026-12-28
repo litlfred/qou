@@ -109,6 +109,22 @@
         },
         "reviewed_tree": "b4778e39b75d36944de2b1b381411c0fa1728ab1",
         "evidence": "The theorem named in lean.ref states each item of the page, with the span W stated as combinations of the three elements; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "9261b66ba941",
+          "ts": "1a3c977be7d8",
+          "lean": "697f24aad69e",
+          "lean_statement": "1675f080c704"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "e670439216423f2a1de14bc5241ccb94a544db01",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
       }
     ]
   }
