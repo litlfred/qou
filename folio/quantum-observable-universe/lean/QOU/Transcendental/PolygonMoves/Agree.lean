@@ -37,7 +37,7 @@ theorem exists_homeomorph_of_agree {P Q : List Edge} {c : ℤ} {p q : List Pt} {
   refine ⟨((e₁.trans e₃).trans e₂.symm).trans e₄.symm, ?_⟩
   have k : ∀ (e : (Fin 3 → ℝ) ≃ₜ (Fin 3 → ℝ)) (s : Set (Fin 3 → ℝ)), e.symm '' (e '' s) = s := fun e s => by
     rw [← image_comp]; simp
-  rw [Homeomorph.coe_trans, Homeomorph.coe_trans, Homeomorph.coe_trans, image_comp, image_comp, image_comp, he₁, same h1, he₃, same h3, ← he₂, k, ← he₄, k,
-    ← same h2]
+  change (e₄.symm ∘ e₂.symm ∘ e₃ ∘ e₁) '' _ = _
+  rw [image_comp, image_comp, image_comp, he₁, same h1, he₃, same h3, ← he₂, k, ← he₄, k, ← same h2]
 
 end QOU.Core.PolygonMoves

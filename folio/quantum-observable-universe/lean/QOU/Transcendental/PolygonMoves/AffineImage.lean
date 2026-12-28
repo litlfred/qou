@@ -95,8 +95,7 @@ theorem exists_homeomorph_affine (B : Affine) (hB : B.det ≠ 0) :
   · rintro ⟨x, ⟨s, hs, hx⟩, rfl⟩
     obtain ⟨u, u0, u1, rfl⟩ := mem_segment_iff.1 hx
     exact ⟨_, List.mem_map.2 ⟨s, hs, rfl⟩, mem_segment_iff.2 ⟨u, u0, u1, by
-      change _ = f _
-      rw [el, ep, ep]⟩⟩
+      rw [ee, el, ep, ep]⟩⟩
   · rintro ⟨s', hs', hy⟩
     obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hs'
     obtain ⟨u, u0, u1, rfl⟩ := mem_segment_iff.1 hy
