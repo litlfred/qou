@@ -32,7 +32,7 @@ theorem figureEight_surgery_chernSimons : ∀ᶠ u : ℂ in 𝓝 0, ∀ M : Surg
   have hv := M.volume (isSolution_fig ℂ)
   set s := simplicialSum (fun i => (figP i : ℂ)) (fun i => (figQ i : ℂ)) M.tiling.shape
   have h0 : alphaZero (fun i => (figP i : ℂ)) (fun i => (figQ i : ℂ)) = 0 := by
-    simp [alphaZero, Fin.sum_univ_two, figP, figQ]
+    simp [alphaZero, figP, figQ]
   rw [h0, zero_add, Fintype.sum_unique, neg_mul, neg_re, I_mul_re, neg_neg] at hv
   rw [Fintype.sum_unique] at hk
   refine ⟨-1 - k, ?_⟩
