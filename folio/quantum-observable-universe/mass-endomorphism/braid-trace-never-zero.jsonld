@@ -25,7 +25,7 @@
     "braid",
     "root-of-unity"
   ],
-  "leanRef": "qou:QOU.Torsion.BraidTraceNeverZero.massClass_ne_zero",
+  "leanRef": "qou:QOU.Torsion.BraidTraceNeverZero.braid_trace_never_zero_every_item",
   "text": "braid-trace-never-zero.md",
   "provenance": "authored"
 }

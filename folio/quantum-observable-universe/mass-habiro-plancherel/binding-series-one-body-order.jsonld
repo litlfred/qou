@@ -20,7 +20,7 @@
     "recurrence",
     "jet-order-filtration"
   ],
-  "leanRef": "qou:QCalculus.PolynomialKernel.periods_monomial",
+  "leanRef": "qou:QCalculus.PolynomialKernel.binding_series_every_item",
   "text": "binding-series-one-body-order.md",
   "provenance": "authored"
 }

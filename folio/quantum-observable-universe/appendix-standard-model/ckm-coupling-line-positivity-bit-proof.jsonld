@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-ckm-coupling-line-positivity-bit",
     "papers/quantum-observable-universe/blocks/rem-ckm-coupling-line-stabiliser"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCouplingLinePositivity.marks_one_line",
+  "leanRef": "qou:QOU.Transcendental.StandardModel.CkmCouplingLine.ckm_positivity_bit_every_item",
   "leanVerified": true,
   "text": "ckm-coupling-line-positivity-bit-proof.md",
   "provenance": "authored"
