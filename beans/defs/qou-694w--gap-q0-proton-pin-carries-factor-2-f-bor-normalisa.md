@@ -8,7 +8,7 @@ priority: high
 tags:
     - fitted-input
 created_at: 2026-12-04T07:53:55Z
-updated_at: 2026-12-27T19:33:07Z
+updated_at: 2026-12-28T07:55:38Z
 parent: qou-myts
 targets:
     - 'prop:proton-identity-second-mass-functional'
@@ -54,3 +54,5 @@ PR #14842 (six negative probes) and PR #16084 (rem:proton-twelve-weight-zero-sea
 - 2026-12-27T17:13Z: the power q^-3 is narrowed, not derived (PR #20864, merged 17:13Z; issue #20852; owner tap "Add proof and wording"). The powers q^-3, q^0, q^3 are one colour singlet in three scalings (prop:three-scalings-of-the-singlet, Lean T2SingletScale.singlet_scales). N34 fixes the singlet only up to a unit (read from the row, not in Lean), so colour alone cannot select the power. What stays chosen: coefficient 1 on the identity braid. The labelled mass trace uses the projector (factor 1) for the same singlet; the two are not reconciled. The factor 2 and the 12 are untouched.
 
 - 2026-12-27T19:33Z: the two uses of the colour singlet are compared (PR #20929, merged 19:32Z; issue #20914; owner tap "Add proof and wording"). The labelled mass trace uses the projector and the proton relation uses the singlet with coefficient 1 on the identity braid; they differ by one factor [3]_q!/q^3 per baryon, independent of the word (prop:colour-factor-per-baryon, Lean T2BaryonFactor.baryon_factor). The factor cancels in baryon-to-baryon ratios and stays in baryon-to-lepton ratios. Which scaling is right is still chosen. The factor 2 and the 12 are untouched.
+
+- 2026-12-28T07:55Z: the mass relations exclude one of the three normalisers (PR #21213, merged 07:54Z; issue #21211; owner tap "Add proof and wording"). prop:normaliser-power-from-mass-relations, Lean T2NormaliserPower.normaliser_power: with m_mu >= 16 Vol(4_1) m_e and m_p + 12 m_e < 12 m_mu, the lepton and proton relations have no solution with [3]_q!; with q^-3 they give q > 1, with q^3 they give q < 1. Both relations are conjectures. Open: q^-3 or q^3, that is, why the singlet is scaled as S.
