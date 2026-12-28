@@ -102,8 +102,12 @@ theorem kauf_eq : kauf δ A = (A : K) • 𝟙 (obj δ 1 ⊗ obj δ 1) + ((A⁻�
     rw [dg_comp Cap_comp_Cup, pow_zero, one_smul]
   rw [h]; rfl
 
-theorem zig : obj δ 1 ◁ cupU ⊗≫ capU ▷ obj δ 1 = (ρ_ (obj δ 1)).hom ≫ (λ_ (obj δ 1)).inv :=
-  zigOf (obj δ 1) (obj δ 1)
+theorem zig : obj δ 1 ◁ cupU ⊗≫ capU ▷ obj δ 1 = (ρ_ (obj δ 1)).hom ≫ (λ_ (obj δ 1)).inv := by
+  have h := ExactPairing.coevaluation_evaluation (obj δ 1) (obj δ 1)
+  rw [assoc_inv_comp] at h
+  have e : (𝟙 (obj δ 1) ▷ (obj δ 1 ⊗ obj δ 1)) ≫ (capU ▷ obj δ 1) = (capU ▷ obj δ 1 : obj δ 3 ⟶ _) :=
+    (congrArg (· ≫ _) (id_whiskerRight _ _)).trans (Category.id_comp _)
+  exact (congrArg (obj δ 1 ◁ cupU ≫ ·) e).trans h
 
 theorem zag : cupU ▷ obj δ 1 ⊗≫ obj δ 1 ◁ capU = (λ_ (obj δ 1)).hom ≫ (ρ_ (obj δ 1)).inv :=
   zagOf (obj δ 1) (obj δ 1)
@@ -115,7 +119,8 @@ theorem ring_succ (n : ℕ) : ring A hδ (n + 1) =
   have hσ : (β_ (obj δ 1) (obj δ 1)).hom = (A : K) • 𝟙 (obj δ 1 ⊗ obj δ 1) + ((A⁻¹ : Kˣ) : K) • (capU ≫ cupU) :=
     (kaufBraided_one_one A hδ).trans (kauf_eq A)
   have hl : (cupU ≫ capU : 𝟙_ (TLCat K δ) ⟶ 𝟙_ (TLCat K δ)) = δ • 𝟙 (𝟙_ (TLCat K δ)) := cupH_capH 0
-  have h := ringAt_tensor (K := K) hl zig zag hσ (obj δ n)
+  have h := ringAt_tensor (K := K) (η := cupU) (ε := capU) hl
+    (zigOf (obj δ 1) (obj δ 1)) (zagOf (obj δ 1) (obj δ 1)) hσ (obj δ n)
   have e1 : (A : K) * A * δ + 2 * ((A : K) * ((A⁻¹ : Kˣ) : K)) = 1 - (A : K) ^ 4 := by
     rw [hδ]; linear_combination (-(A : K) * ((A⁻¹ : Kˣ) : K) + 1) * hab
   rw [e1, ← sq] at h

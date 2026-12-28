@@ -441,12 +441,11 @@ theorem eq_zero_of_ballot {N : ℕ} {F : ((Fin 0 → Fin 2) → K) →ₗ[K] ((F
       simp only [tpow_torus, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ,
         if_true] at h
       by_contra h0
-      have h2 := congrArg (fun f : LaurentPolynomial K => f 0) h
-      have e1 : ∀ (c : K) (z : ℤ), (c • (LaurentPolynomial.T z : LaurentPolynomial K)) 0 =
+      have h2 := congrArg (fun f : LaurentPolynomial K => f.coeff 0) h
+      have e1 : ∀ (c : K) (z : ℤ), (c • (LaurentPolynomial.T z : LaurentPolynomial K)).coeff 0 =
           if z = 0 then c else 0 := fun c z => by
         rw [LaurentPolynomial.smul_eq_C_mul, ← LaurentPolynomial.single_eq_C_mul_T,
-          Finsupp.single_apply]
-      dsimp only at h2
+          AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
       rw [e1, e1, if_pos rfl, if_neg (by simpa using h0)] at h2
       exact hne h2
     · have h := congrArg (fun G => (G (Finsupp.single l (1 : K))) k) (hu w w0)

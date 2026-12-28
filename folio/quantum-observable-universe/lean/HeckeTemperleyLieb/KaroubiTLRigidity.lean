@@ -453,7 +453,7 @@ squares to zero. -/
 noncomputable def toDual : TLFin K 0 1 →ₐ[K] K[ε] :=
   lift K 0 adjFin (fun _ => ε) (fun _ => by rw [eps_mul_eps, map_zero, zero_mul])
     (fun i j h => absurd h (not_adjFin_one i j))
-    (fun i j _ => by obtain rfl := Subsingleton.elim i j; rfl)
+    (fun _ _ _ => rfl)
 
 /-- The `ε`-coordinate of the image in the dual numbers. -/
 noncomputable def epsCoord : TLFin K 0 1 →ₗ[K] K :=
