@@ -1,22 +1,15 @@
 ---
 # qou-11n7
-$schema: bean/1.0.0
-title: 'Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)'
+title: Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)
 status: in-progress
 type: task
-parent: b9cj
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:32:11Z
-updated_at: 2026-12-27T11:45:00Z
-targets:
-    - 'conj:wenzl-bridge-applicability-qou'
-    - 'cor:lr-tensor-character-bridge'
-    - 'prop:hecke-branching-trace-decomposition'
-    - 'prop:wenzl-bridge-jimbo-model'
-    - 'prop:wenzl-bridge-ribbon-trace'
+updated_at: 2026-12-28T04:31:45Z
+parent: b9cj
 ---
 
 Restated from prop:wenzl-bridge-applicability-qou under the result-completeness standing rule (1) (owner 2026-12-11). The Lean only re-applies the unique field of an assumed class MarkovTraceFamilyOneDim; SchurWeylSetup and FibreFunctorMarkovTrace have no instance. Argument: rem:wenzl-bridge-applicability-qou-argument (Schur–Weyl surjection H_n → End_H(V^⊗n), Tannaka–Krein, uniqueness of a Markov trace with given parameter, Wenzl's formula). Dependents that list it in uses: cor:lr-tensor-character-bridge, prop:hecke-branching-trace-decomposition (their text does not use it).
@@ -58,3 +51,8 @@ Owner card 11:02Z chose option A. PR https://github.com/litlfred/qou/pull/20602:
 ## 2026-12-27 backup option B (torus test): not a model
 
 Torus O(T), V = L ⊕ L⁻¹, braiding q^{ab}·flip. End(V⊗V) has rank 6, so it is not TL-full. But it is not a model of the axioms: O(T) is commutative, so the adjoint coaction a ↦ a₂ ⊗ S(a₁)a₃ is trivial on group-likes, and ker ε is all invariant. Hom(1, Ad(A)) ≠ 0, so observability 3(a) fails. Scope (a): this candidate does not show independence. 3(a) excludes abelian Hopf objects, so a counterexample must be non-abelian, with a non-TL braiding on a rank-2 self-dual V. No such candidate is in hand. By hand, no Lean.
+
+
+
+## 2026-12-28 04:32Z claimed
+Claimed by 'Prove volume additivity over blocks' (session_01Qmmkt96R8sZagXRxRgRnJo) as part of the qou-skf0 third slice. The conjecture looks settled by two theorems already on main: crossing-from-loop-value and the existence model.
