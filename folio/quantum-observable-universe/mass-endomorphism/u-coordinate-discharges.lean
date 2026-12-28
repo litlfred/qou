@@ -116,6 +116,18 @@ theorem dimQ_sq_sum_H3_in_u (q : R) (hq : IsUnit q) :
   unfold dimQ_V3 dimQ_V111
   ring
 
+/-- **The identities of the table**, at a unit `q` of a commutative ring, with `u = q²`; the first one also needs `q² + 1` to
+be a unit. -/
+theorem u_coordinate_every_item (q : R) (hq : IsUnit q) :
+    (IsUnit (q ^ 2 + 1) → hoefsmit_b_sq q = ((uCoord q) ^ 2 + uCoord q + 1) * Ring.inverse (uCoord q + 1) ^ 2) ∧
+    (dimQ_V21 q) ^ 2 = uCoord q + 2 + Ring.inverse (uCoord q) ∧
+    q * (q - Ring.inverse q) = uCoord q - 1 ∧
+    (∀ i, (sigma_eigval_V3 q i) ^ 2 = uCoord q) ∧
+    (∀ i, (sigma_eigval_V111 q i) ^ 2 = Ring.inverse (uCoord q)) ∧
+    (dimQ_V3 q) ^ 2 + (dimQ_V21 q) ^ 2 + (dimQ_V111 q) ^ 2 = uCoord q + 4 + Ring.inverse (uCoord q) :=
+  ⟨hoefsmit_b_sq_in_u q hq, dimQ_V21_sq_in_u q hq, hecke_root_sum_times_q q hq, sigma_eigval_V3_sq_eq_u q,
+    sigma_eigval_V111_sq_eq_u_inv q, dimQ_sq_sum_H3_in_u q hq⟩
+
 /-! ## Status
 
 This module **substantively backs** the abstract `⟨0, rfl⟩`
