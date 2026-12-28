@@ -77,7 +77,7 @@
    "section_title": "The skein C of the annulus",
    "pages": "4-6",
    "formalization_candidate": true,
-   "formalization_note": "Deductive math claim (evidence: in-paper, Stated in sections/sec-003-4-the-skein-c-of-the-annulus.md (p. 4-6)). Attribute to the source. If the folio uses it, state it in Lean with `-- Ref:` to this document or prove it. Ingestion creates no Lean.",
+   "formalization_note": "Proved for every Young diagram: `BraidKnotOctonion/OS/LukacIdempotent.lean`, theorems `lukac_idempotent_meridian` and `lukac_empty_meridian`.",
    "route_to": "formalizer"
   },
   {
@@ -191,7 +191,7 @@
    "section_title": "Determinantal calculations in C\u2032",
    "pages": "11-17",
    "formalization_candidate": true,
-   "formalization_note": "Deductive math claim (evidence: in-paper, Stated in sections/sec-006-7-determinantal-calculations-in-c.md (p. 11-17)). Attribute to the source. If the folio uses it, state it in Lean with `-- Ref:` to this document or prove it. Ingestion creates no Lean.",
+   "formalization_note": "Proved: `BraidKnotOctonion/OS/LukacMeridian.lean`, theorem `lukac_meridian`.",
    "route_to": "formalizer"
   },
   {

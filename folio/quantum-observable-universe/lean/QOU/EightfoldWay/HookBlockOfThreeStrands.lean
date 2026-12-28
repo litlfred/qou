@@ -277,4 +277,73 @@ theorem models_equivalent_iff {q qi u : R} (hq : q * qi = 1) (hu : u * (q + qi) 
     · change 0 * -(q + qi) + v * qBracket3 q qi = 1
       linear_combination hv
 
+/-- **The block of three strands with the two-dimensional module.** `ρ` is a representation; the
+product with `e` factors through `ρ`; when `[3]_q` is a unit the block of `e` is the algebra of all
+`2 × 2` arrays; and the comparison with the two diagonal models when `[2]_q` is a unit. -/
+theorem hook_block_of_three_strands {q qi : R} (hq : q * qi = 1) :
+    (rho q qi H3NF.s0 = ⟨-qi, -1, 0, q⟩ ∧ rho q qi H3NF.s1 = ⟨q, 0, -1, -qi⟩ ∧
+      rho q qi H3NF.one = 1 ∧
+      (∀ x y, rho q qi (H3NF.add x y) = rho q qi x + rho q qi y) ∧
+      (∀ r x, rho q qi (H3NF.smul r x) = Op2.smul r (rho q qi x)) ∧
+      ∀ x y, rho q qi (H3NF.mul (q - qi) x y) = rho q qi x * rho q qi y) ∧
+    ((∀ M N, blockElt q qi (M + N) = H3NF.add (blockElt q qi M) (blockElt q qi N)) ∧
+      (∀ r M, blockElt q qi (Op2.smul r M) = H3NF.smul r (blockElt q qi M)) ∧
+      (∀ x, H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = blockElt q qi (rho q qi x)) ∧
+      (∀ M, rho q qi (blockElt q qi M) = Op2.smul (qBracket3 q qi) M) ∧
+      rho q qi (hookIdemp21 (q - qi)) = Op2.smul (qBracket3 q qi) 1) ∧
+    (IsUnit (qBracket3 q qi) →
+      (∀ x : H3NF R, (∃ y, x = H3NF.mul (q - qi) (hookIdemp21 (q - qi)) y) ↔
+        H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = H3NF.smul (qBracket3 q qi) x) ∧
+      ∀ M : Op2 R, ∃! x : H3NF R,
+        H3NF.mul (q - qi) (hookIdemp21 (q - qi)) x = H3NF.smul (qBracket3 q qi) x ∧
+          rho q qi x = M) ∧
+    ∀ u : R, u * (q + qi) = 1 →
+      ((∃ S' : Op2 R, (⟨1, 1, 0, -(q + qi)⟩ : Op2 R) * S' = 1 ∧ S' * ⟨1, 1, 0, -(q + qi)⟩ = 1) ∧
+        rho q qi H3NF.s0 * ⟨1, 1, 0, -(q + qi)⟩ = ⟨1, 1, 0, -(q + qi)⟩ * ⟨-qi, 0, 0, q⟩ ∧
+        rho q qi H3NF.s1 * ⟨1, 1, 0, -(q + qi)⟩ = ⟨1, 1, 0, -(q + qi)⟩ *
+          ⟨q ^ 2 * u, qBracket3 q qi * u, u, -(qi ^ 2 * u)⟩) ∧
+      (∀ x, (image ⟨-qi, 0, 0, q⟩ ⟨q ^ 2 * u, 1, qBracket3 q qi * u ^ 2, -(qi ^ 2 * u)⟩ x).trace =
+        (rho q qi x).trace) ∧
+      ((∃ P P' : Op2 R, P * P' = 1 ∧ P' * P = 1 ∧
+          P * rho q qi H3NF.s0 = ⟨-qi, 0, 0, q⟩ * P ∧ P * rho q qi H3NF.s1 =
+            ⟨q ^ 2 * u, 1, qBracket3 q qi * u ^ 2, -(qi ^ 2 * u)⟩ * P) ↔
+        IsUnit (qBracket3 q qi)) := by
+  have h0 : rho q qi H3NF.s0 = ⟨-qi, -1, 0, q⟩ := by
+    rw [rho_eq hq]; ext <;> simp [H3NF.s0]
+  have h1 : rho q qi H3NF.s1 = ⟨q, 0, -1, -qi⟩ := by
+    rw [rho_eq hq]; ext <;> simp [H3NF.s1]
+  refine ⟨⟨h0, h1, rho_one hq, fun x y => ?_, rho_smul hq, rho_mul hq⟩,
+    ⟨fun M N => ?_, fun r M => ?_, hook_mul_eq hq, rho_blockElt hq, ?_⟩, ?_, fun u hu => ?_⟩
+  · simp only [rho_eq hq, H3NF.add]
+    ext <;> change _ = _ + _ <;> ring
+  · ext <;> simp only [blockElt, H3NF.add] <;>
+      simp only [show ∀ M N : Op2 R, (M + N).a00 = M.a00 + N.a00 from fun _ _ => rfl,
+        show ∀ M N : Op2 R, (M + N).a01 = M.a01 + N.a01 from fun _ _ => rfl,
+        show ∀ M N : Op2 R, (M + N).a10 = M.a10 + N.a10 from fun _ _ => rfl,
+        show ∀ M N : Op2 R, (M + N).a11 = M.a11 + N.a11 from fun _ _ => rfl] <;> ring
+  · ext <;> simp only [blockElt, H3NF.smul, Op2.smul] <;> ring
+  · rw [rho_eq hq]
+    ext
+    · change _ = qBracket3 q qi * 1
+      simp only [hookIdemp21, qBracket3]; linear_combination (-2 : R) * hq
+    · change _ = qBracket3 q qi * 0
+      simp only [hookIdemp21]; ring
+    · change _ = qBracket3 q qi * 0
+      simp only [hookIdemp21]; ring
+    · change _ = qBracket3 q qi * 1
+      simp only [hookIdemp21, qBracket3]; linear_combination (-2 : R) * hq
+  · rintro ⟨w, hw⟩
+    have hs : ∀ (r : R) (M : Op2 R),
+        blockElt q qi (Op2.smul r M) = H3NF.smul r (blockElt q qi M) := fun r M => by
+      ext <;> simp only [blockElt, H3NF.smul, Op2.smul] <;> ring
+    refine ⟨fun x => ⟨?_, fun hx => ⟨H3NF.smul ((w⁻¹ : Rˣ) : R) x, ?_⟩⟩, fun M => ?_⟩
+    · rintro ⟨y, rfl⟩
+      rw [hook_mul_eq hq, hook_mul_eq hq, rho_blockElt hq, hs]
+    · rw [hook_mul_eq hq, rho_smul hq, hs, ← hook_mul_eq hq, hx, ← hw]
+      ext <;> simp only [H3NF.smul, ← mul_assoc, Units.inv_mul, one_mul]
+    exact hook_block hq (u := ((w⁻¹ : Rˣ) : R)) (by rw [← hw]; exact w.inv_mul) M
+  · rw [h0, h1]
+    exact ⟨triangular_diagonal_equivalent hq hu, trace_image_diag hq hu,
+      models_equivalent_iff hq hu⟩
+
 end QOU.EightfoldWay.HookBlock

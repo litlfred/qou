@@ -1,0 +1,56 @@
+{
+  "target": "S₄, in its irreducible 3-dimensional representation and acting on P², has no orbit of size ≤ 2; so no smooth plane quartic with a faithful S₄ action carries an S₄-stable pair of points",
+  "target_value": "commutant dimension 1 and character norm 1 for S₄ and for A₄ on ℚ³; hence no S₄-stable pair {p, q} ⊂ P²",
+  "target_tolerance": 0.0,
+  "description": "Chain for the exact linear algebra the producer checks (integer matrices, Fraction row reduction). Scope-(b) structural exclusion under the chapter's premises H1 (one S₄-invariant non-separating node), H2 (S₄ faithful on the normalisation) and H3 (non-hyperelliptic, so Aut acts through PGL₃). Not excluded: hyperelliptic genus-3 targets, multi-node or separating pinches, non-faithful actions, and anything about the Bring surface itself (bean qou-8p1b). Two standard facts are cited, not recomputed: the 2-dimensional irreducible of S₄ has kernel V₄, and 3-dimensional projective representations of S₄ lift to linear ones.",
+  "steps": [
+    {
+      "name": "The monomial S₄",
+      "operation": "G = {diag(ε)·P_σ : σ ∈ S₃, ε ∈ {±1}³, ε₁ε₂ε₃ = 1} ⊂ GL₃(ℤ) is a group of order 24; its derived subgroup has order 12, so it is A₄, the unique subgroup of index 2.",
+      "inputs": [],
+      "output_name": "monomial_s4",
+      "output_value": "|G| = 24, [G, G] = A₄ of order 12",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Absolute irreducibility by Schur",
+      "operation": "The commutant {M : Mg = gM for all g} has dimension 1 over ℚ for G and for A₄. Commutant dimension does not change under field extension, so both representations are absolutely irreducible (Schur's lemma); equivalently the character norm (1/|H|) Σ χ(h)² equals 1 for both.",
+      "inputs": ["monomial_s4", "Schur"],
+      "output_name": "abs_irreducible",
+      "output_value": "dim End_G = dim End_{A₄} = 1; ⟨χ, χ⟩ = 1 for both",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "serre1977"
+    },
+    {
+      "name": "No stable pair",
+      "operation": "A G-stable pair {p, q} ⊂ P² gives G → S₂ with kernel of index 1 or 2, so the kernel is G or A₄; either way the line in ℚ̄³ over p is invariant under an absolutely irreducible group, which is impossible.",
+      "inputs": ["abs_irreducible"],
+      "output_name": "no_small_orbit",
+      "output_value": "no G-orbit of size ≤ 2 on P²",
+      "trust_basis": "derived",
+      "jet_order": 0
+    },
+    {
+      "name": "Every faithful S₄ ⊂ PGL₃ is this one",
+      "operation": "A reducible 3-dimensional representation splits (Maschke) as 1+1+1, with kernel ⊇ A₄, or 1+2, with kernel ⊇ A₄ ∩ V₄ = V₄; neither is faithful. 3-dimensional projective representations of S₄ lift to linear ones. So under H2 and H3 the S₄ on any genus-3 target is an irreducible 3-dimensional representation and the previous step applies. The kernel V₄ of the 2-dimensional irreducible and the lifting statement are cited, not recomputed.",
+      "inputs": ["no_small_orbit"],
+      "output_name": "obstruction",
+      "output_value": "no non-hyperelliptic genus-3 target, Klein quartic included, carries an S₄-stable pair",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "fulton-harris1991"
+    },
+    {
+      "name": "Exact checks",
+      "operation": "Checks |G| = 24 with element-order profile {1:1, 2:9, 3:8, 4:6}, |A₄| = 12 and A₄ contains every square, commutant dimension 1 and character norm 1 for G and A₄; all pass. Integer matrices and Fraction linear algebra only.",
+      "inputs": ["obstruction"],
+      "output_name": "checked",
+      "output_value": "all_checks_pass = true",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/s4_marked_pair_obstruction.py; witness s4-marked-pair-obstruction.witness.json"
+    }
+  ]
+}

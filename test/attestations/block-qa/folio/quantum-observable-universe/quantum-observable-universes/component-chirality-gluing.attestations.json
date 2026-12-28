@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/component-chirality-gluing",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/component-chirality-gluing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fcac43537120",
+          "ts": "dd6e1f6ee789",
+          "lean": "43b91094e374",
+          "lean_statement": "7667b92d9a41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-13",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T23:23:46.737Z",
+        "reviewed_sha": "175428e04193e76d90a09d2b4b3951fbc9d3938e",
+        "evidence": "Item 1 = root_prod_iff; item 2 = partner_isRoot and root_eq_or_partner (u^{-1} = -u-delta from vacuum-loop-extension); item 3 = ringHom_prod_kills_factor; item 4 = mixed_chirality_obstruction (same hypotheses) and, for the clause delta^2 = 4 there, mixed_chirality_obstruction_delta_sq (added after review: (2u+delta)^2 = delta^2-4 pushed through g_i). Narrative proof names both. No sorry."
+      },
+      {
+        "field_hash": {
+          "md": "fcac43537120",
+          "ts": "8dcd76766405",
+          "lean": "617a4232f234",
+          "lean_statement": "d08428da8c97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
+        "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      }
+    ]
+  }
+}

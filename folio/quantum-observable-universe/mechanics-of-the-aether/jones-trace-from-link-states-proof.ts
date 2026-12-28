@@ -5,5 +5,5 @@ export default proof({
   of: "prop:jones-trace-from-link-states",
   title: "Proof: Jones's trace on the Temperley–Lieb tower from link states",
   uses: ["prop:jones-trace-from-link-states"],
-  lean: { ref: "qou:QOU.FluidDynamics.AetherTLCell.tl_markov" },
+  lean: { ref: "qou:QOU.FluidDynamics.AetherTLCell.jones_trace_from_link_states" },
 });

@@ -11,7 +11,7 @@ indices below `N`, because an index below `N` stays below `N` along its strand.
 * `even_wr_add`: the exponent sum plus `n` is even, by the sign of the cycle.
 * `nF_symm`: **at a root of unity of order `K` the values for `N` and `K - N` agree**.
 
--- Ref: [habiro2008] Theorem 3.1
+-- Ref: [habiro2008] Section 6.2, formula (6.5)
 -/
 
 namespace MathlibExt.HabiroKnot

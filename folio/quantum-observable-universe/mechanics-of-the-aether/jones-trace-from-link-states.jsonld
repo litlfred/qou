@@ -30,7 +30,7 @@
     "cell-module",
     "fusion-graph"
   ],
-  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.tl_markov",
+  "leanRef": "qou:QOU.FluidDynamics.AetherTLCell.jones_trace_from_link_states",
   "text": "jones-trace-from-link-states.md",
   "provenance": "authored"
 }
