@@ -1,7 +1,7 @@
 ---
 # qou-elvq
 $schema: bean/1.0.0
-title: "One Lean theorem stating every item: fourteen pages (volume-form charges, surface state sum, Cole-Hopf, cell expansion and others)"
+title: "One Lean theorem stating every item: thirteen pages (volume-form charges, surface state sum, Cole-Hopf, cell expansion and others)"
 status: in-progress
 type: task
 priority: normal
