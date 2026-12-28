@@ -1,13 +1,13 @@
 ---
 # qou-qz4w
 title: Align conj:phi-q-tower-jsj-bridge with the Li_2^q tower
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:49Z
-updated_at: 2026-12-28T01:54:06Z
+updated_at: 2026-12-28T02:38:12Z
 parent: qou-uisz
 ---
 
@@ -32,3 +32,8 @@ Claimed by 'Prove Bloch group and Borel regulator results' (session_01Qmmkt9PdEQ
 litlfred/qou#21104 merged at 01:51Z: the false bridge conjecture is replaced by a proved proposition. The follow-on, the other texts that write the tower with Φ_q instead of Li₂^q, is ready and waits for the owner's card. Keep the bean open until then.
 
 2026-12-28 02:35Z: follow-on merged, PR 21133 (issue #21132, owner tap 01:57Z). The rewrites named in this bean are done. Left are the older points for the owner listed above.
+
+
+
+## 2026-12-28 02:38Z
+The follow-on merged as litlfred/qou#21133 at 02:35Z, so the rewrites are done. The bean stays open for the four older points above that need the owner. Claim released.
