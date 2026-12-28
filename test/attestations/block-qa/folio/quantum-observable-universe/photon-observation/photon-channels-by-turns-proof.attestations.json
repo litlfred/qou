@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/photon-observation/photon-channels-by-turns-proof",
+    "path": "folio/quantum-observable-universe/photon-observation/photon-channels-by-turns-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "86a4678541ac",
+          "ts": "8b5603b425df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e86d0d1c111c6bdeb4479a4beb708277a0348e1",
+        "evidence": "channels_statement: T on S_+ and S_-; the two products equal kappa times S_+ and S_-; photon on S_+ and S_-; trace with central k reads w, s, phi_01. Proof: crossing eigenvalue c, six-braid expansion T_eq, listen_sym, photon_mul_sym, three_numbers via conjugation by sigma0 sigma1."
+      }
+    ]
+  }
+}

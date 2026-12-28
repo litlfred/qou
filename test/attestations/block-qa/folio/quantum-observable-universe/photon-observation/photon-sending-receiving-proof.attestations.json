@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/photon-observation/photon-sending-receiving-proof",
+    "path": "folio/quantum-observable-universe/photon-observation/photon-sending-receiving-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49a4d9f87eb0",
+          "ts": "cad4754dcea4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e86d0d1c111c6bdeb4479a4beb708277a0348e1",
+        "evidence": "reception_statement: items 1-4 in order (closed numbers agree; filter form and commutation with every endomorphism of Y; two receptors in either order; turns pass through and cancel). Proof steps: symmetry of the reading, operator form, commuting filters, turns as a process on Y."
+      }
+    ]
+  }
+}
