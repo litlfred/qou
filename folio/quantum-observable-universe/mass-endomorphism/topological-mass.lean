@@ -7,28 +7,20 @@ import Mathlib.Tactic
 
 
 /-!
-# QOU.Torsion.topological_mass — Topological decomposition of mass
+# The trace value under an idempotent splitting
 
-The mass m(γ) of a closed cycle γ : 𝟙 → A decomposes via the descent
-projection τₙ into descended and transient contributions:
+An idempotent `τ` splits an element as `τ x + (x - τ x)`, and a trace splits with it
+(`idempotent_gives_mass_decomposition`). After a norm this gives an upper bound (`mass_upper_bound`), and
+an equality when both values are non-negative reals (`mass_decomposition_exact`). Here `categoricalMass`
+is the norm of a trace value. It is not the mass of `def:mass-identity`, which is a value of the
+Frobenius form and an element of the ground ring.
 
-  m(γ) = ‖tr_desc(γ)‖ + Σᵢ ‖tr_trans(γ, pᵢ)‖
-
-where the first term is the trace restricted to 𝒜^desc (the baseline
-drag from the Frobenius–Hopf structure) and each summand extracts the
-transient contribution localised at the i-th blow-up centre.
-
-This is a categorical statement: the decomposition follows from the
-idempotent splitting of End_𝒞(A_{n+1}) and the linearity of the trace.
+How the mass itself splits along the brane tower, and why traces do not compute it, is
+`prop:topological-mass`, proved in `MathlibExt/AugmentedMassSplit.lean`.
 
 ## References
 
 - [leitner2026] §3 Lifting and Descent
-
-**Ground ring**: `ℝ` (geometric/analytic realisation).
-Uses ℝ-specific analysis (trig, norms, real powers).
-NOT part of the formal proof chain.
-See `GroundRingAnnotations.lean`.
 -/
 
 namespace QOU.Torsion
@@ -138,35 +130,5 @@ theorem idempotent_gives_mass_decomposition
     (tr : M →ₗ[R] R) (x : M) :
     tr x = tr (τ x) + tr (x - τ x) := by
   rw [map_sub, add_sub_cancel]
-
-/-- **Conjecture carrier** for `conj:topological-mass` (draft for owner
-    review, bean qou-prop3b).
-
-    Data: an idempotent descent projection `τ` on `M`, a trace `tr`, and
-    `N` localisations `loc i` of the transient complement at the blow-up
-    centres `p_i`, which together recover the transient part. The open
-    claim, for a GIVEN cycle `x`: the norm of its trace is exactly the
-    descended norm plus the per-centre transient norms. The triangle
-    inequality (`prop:topological-mass-upper-bound`) gives `≤`; equality
-    is the conjecture, and it fails for general data, so the class is not
-    vacuous. -/
--- Ref: [leitner2026] conj:topological-mass
-class TopologicalMassExact {M : Type*} [AddCommGroup M] [Module R M]
-    (τ : M →ₗ[R] M) (tr : M →ₗ[R] R) {N : ℕ} (loc : Fin N → M →ₗ[R] M)
-    (x : M) : Prop where
-  idempotent : τ ∘ₗ τ = τ
-  localises : (Finset.univ.sum fun i => loc i (x - τ x)) = x - τ x
-  norm_additive : ‖tr x‖ = ‖tr (τ x)‖ +
-    Finset.univ.sum (fun i => ‖tr (loc i (x - τ x))‖)
-
-/-- Under the conjecture, the mass of `x` is at least its descended
-    (base-level) mass. -/
-theorem TopologicalMassExact.descended_le {M : Type*} [AddCommGroup M] [Module R M]
-    (τ : M →ₗ[R] M) (tr : M →ₗ[R] R) {N : ℕ} (loc : Fin N → M →ₗ[R] M)
-    (x : M) [h : TopologicalMassExact τ tr loc x] :
-    categoricalMass (tr (τ x)) ≤ categoricalMass (tr x) := by
-  unfold categoricalMass
-  rw [h.norm_additive]
-  exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => norm_nonneg _)
 
 end QOU.Torsion

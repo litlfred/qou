@@ -2,7 +2,7 @@
 ([Hecke mass element](#def:hecke-mass-element)) decomposes via the
 :refterm[descent projection]{#descent-involution} into descended and transient contributions.  The
 transient trace localises to blow-up centres $p$ in the :refterm[brane]{#brane} tower
-([topological decomposition](#conj:topological-mass)); integrating the
+([localisation of the transient trace](#lem:topological-mass-cat-transient)); integrating the
 $q$-deformed expansion flow $\ln_q(1+t)/t$ along the radial
 coordinate of the Briggs--Klein chart
 ([Briggs--Klein chart](#def:briggs-klein-chart)) over each resolved
@@ -66,4 +66,4 @@ size one and two. This is a choice of the model:
   dilogarithm absorbed them, as proposed in the
   [jet-tower reformulation](#rem:mass-endomorphism-jet-tower); that is not proved.
 
-Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs the localisation of the transient trace to blow-up centres, which is the content of the open [topological decomposition](#conj:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on that conjecture.
+Only the integral identity is proved. The evaluation of $\mathfrak{m}(\varrho)$ additionally needs that the mass of $\varrho$ is the value of this trace, which [fails for some cycles](#prop:topological-mass), and a proof that generator subsets of size at least $3$ contribute nothing at level $n$; the formula is therefore at best conditional on both.

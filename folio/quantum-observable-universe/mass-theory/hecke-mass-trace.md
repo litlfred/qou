@@ -10,4 +10,4 @@ $$
 $$
 3. *If $\int_A$ is the counit of $\Delta$, then $\mathfrak{m}(\varrho_\beta) = \mathrm{tr}_M(\beta)$. Such a $\Delta$ exists when $A$ has finite families $(b_i)$, $(b_i')$ with $\sum_i \int_A(b_i)\, b_i' = 1$, for instance dual bases of a nondegenerate form.*
 
-The equalities hold in $R$. No absolute value and no norm is taken, and none is needed: a comparison with a measured value applies them [after the mass is computed](#def:mass-identity). In particular item 2 is a splitting of the value. It does not split a norm, which is [the topological decomposition of mass](#conj:topological-mass).
+The equalities hold in $R$. No absolute value and no norm is taken, and none is needed: a comparison with a measured value applies them [after the mass is computed](#def:mass-identity). In particular item 2 is a splitting of the value. It does not split an absolute value. Along the brane tower [no formula in absolute values of traces](#prop:topological-mass) gives the mass of every cycle.

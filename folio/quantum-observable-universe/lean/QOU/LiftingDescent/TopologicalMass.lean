@@ -60,10 +60,9 @@ theorem qNumber_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hn : 0 < n) :
         linarith
       · linarith
 
-/-- **Topological Decomposition of Mass** (conjecture carrier).
-    LaTeX: `\label{conj:topological-mass}` (demoted from `thm:` 2026-11-20,
-    bean `qou-27ys`; the label in this docstring read `thm:` until bean
-    `qou-dx7g`).
+/-- **A total that is the sum of a baseline and of exceptional contributions**, as a hypothesis on free
+    reals. It is not a statement on the mass of `def:mass-identity`: how that mass splits along the tower,
+    and why traces do not compute it, is `prop:topological-mass`.
 
     **Vacuity status (bean `qou-dx7g`, 2026-11-20).**  `decomposition` carries
     the open equality `m = baseline + Σ exceptional` as a hypothesis, and every

@@ -11,7 +11,7 @@ export default definition({
   },
   uses: [
     "prop:markov-pair-z2",
-    "conj:topological-mass",
+    "prop:topological-mass",
   ],
   computation: {
     engine: "sympy",

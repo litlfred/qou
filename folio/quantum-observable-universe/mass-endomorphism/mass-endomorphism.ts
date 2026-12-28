@@ -57,6 +57,7 @@ export default chapter({
         "symmetric-dilogarithm-log-product",
         "symmetric-dilogarithm-log-product-proof",
         "topological-mass",
+        "topological-mass-splitting-proof",
         "topological-mass-proportional",
         "topological-mass-proportional-proof",
         "topological-mass-jet-level",
