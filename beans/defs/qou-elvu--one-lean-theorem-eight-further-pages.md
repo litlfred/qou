@@ -29,3 +29,5 @@ Signed on one clause:
 1. **Bar and braid action on the figure-eight cell.** The page calls `ρ` a representation of `H₄(q)` with `(σ_i − q)(σ_i + q⁻¹) = 0`. In Lean `rho22`, `rho31` and `rho211` are homomorphisms from the free group, and the file says that the braid relations "are not used and not restated here". `hoefsmit-braid-relations.lean` proves for all three cells, over any commutative ring with the page's units, the two braid relations, the commutation of `σ₁` and `σ₃`, and the quadratic relation. Add it to the theorem, and correct that sentence of the file.
 
 The file is in the project folder `second-readings/`, with the same three axioms.
+
+**Clause settled, read at fd1f1b487b.** `bar_braid_every_item` has the relations of `H₄(q)` for the three cells, and the sentence at the top of the file is corrected. The added last item of `ballot_every_item` is also right: `x · ((k+d+1)! k!) = (d+1) n!` holds exactly when `x` is the ballot number, with `k = n/2 − j` and `k + d = n/2 + j`. Compiled here; axioms propext, Classical.choice, Quot.sound.

@@ -33,3 +33,5 @@ Signed on three clauses:
 Also read: the new proofs of `gaugeL_XL` and `XR_gaugeR` in `StokesIndexCount52.lean`. The statements are unchanged, both compile here within the standard limit, and both have the same three axioms. Signed.
 
 The files are in the project folder `second-readings/`, with the same three axioms.
+
+**Three clauses settled, read at fd1f1b487b.** (1) `pressure_every_item` has the one-site formula for every additive `A` with a left inverse. (2) `decuplet_every_item` has the symmetric channel in two letters. (3) `path_action_every_item` has the action on every `H_n`-module and the conditional expectation of the Hecke tower. Compiled here; axioms propext, Classical.choice, Quot.sound.
